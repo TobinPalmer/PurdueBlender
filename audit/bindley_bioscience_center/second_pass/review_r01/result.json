@@ -1,0 +1,227 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/bindley_bioscience_center.blend",
+  "asset_sha256": "2ee44268e3f14afcdfd4c00813147b5ddafc33ba6c0d61d0adf616361c68ddc7",
+  "reviewer": "independent_second_pass_reviewer",
+  "reviewed_at": "2026-12-08T13:12:00Z",
+  "score": 7.0,
+  "exterior_score": 7.2,
+  "interior_score": 6.8,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 7.2,
+    "exterior_facade_fenestration_and_details": 6.8,
+    "exterior_materials_and_neutral_daylight": 7.5,
+    "interior_spatial_completeness_and_enclosure": 6.2,
+    "interior_architectural_detail_and_furnishings": 6.4,
+    "interior_native_lighting_and_ceilings": 7.8,
+    "technical_gates_and_portability": 7.5
+  },
+  "evidence": {
+    "inspection_report": "audit/bindley_bioscience_center/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/bindley_bioscience_center/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/bindley_bioscience_center/second_pass/review_r01/renders/",
+    "counts": {
+      "objects": 99,
+      "meshes": 6,
+      "lights": 92,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "verts": 145594,
+      "faces": 101247,
+      "materials": 52,
+      "packed_images": 2,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_diff_mat_4mm": 0,
+      "same_facing_sat_diff_mat_6mm": 0,
+      "same_facing_sat_same_mat_xobj_4mm": 0,
+      "same_facing_sat_same_mat_xobj_6mm": 0,
+      "same_object_same_mat_coplanar_4mm_interior_structure": 166,
+      "interior_verts_checked": 114918,
+      "interior_protrusions_count": 6,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 2125
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_east_elevation.png",
+    "revision_r01/renders_exterior/ext_02_west_elevation.png",
+    "revision_r01/renders_exterior/ext_03_north_elevation.png",
+    "revision_r01/renders_exterior/ext_04_south_elevation.png",
+    "revision_r01/renders_exterior/ext_05_ne_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_06_se_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_07_nw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_08_sw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_09_ne_entrance_signage.png",
+    "revision_r01/renders_exterior/ext_10_mcrf_stair_signage.png",
+    "revision_r01/renders_exterior/ext_11_rooftop_mechanical.png",
+    "revision_r01/renders_exterior/ext_12_roof_ortho.png",
+    "revision_r01/renders_interior/int_01_cutaway_f1.png",
+    "revision_r01/renders_interior/int_02_cutaway_f2.png",
+    "revision_r01/renders_interior/int_03_cutaway_f3_mech.png",
+    "revision_r01/renders_interior/int_04_ne_atrium_stair.png",
+    "revision_r01/renders_interior/int_05_reception_lobby.png",
+    "revision_r01/renders_interior/int_06_mcrf_stair_atrium.png",
+    "revision_r01/renders_interior/int_07_open_wet_lab_1f.png",
+    "revision_r01/renders_interior/int_08_core_imaging_suite.png",
+    "revision_r01/renders_interior/int_09_drum_conference_room.png",
+    "revision_r01/renders_interior/int_10_breakroom_kitchenette.png",
+    "revision_r01/renders_interior/int_11_2f_skybridge_office.png",
+    "revision_r01/renders_interior/int_12_ada_restroom.png",
+    "revision_r01/renders_interior/int_13_enclosed_stairwell.png",
+    "review_r01/renders/ext_01_ne_tower_signage_closeup.png",
+    "review_r01/renders/ext_02_east_drum_and_mcrf_curtainwall.png",
+    "review_r01/renders/ext_03_west_skybridge_and_loading_dock.png",
+    "review_r01/renders/ext_04_south_mcrf_and_se_corner.png",
+    "review_r01/renders/ext_05_rooftop_penthouses_ducts_stacks.png",
+    "review_r01/renders/ext_06_north_facade_and_nw_corner.png",
+    "review_r01/renders/int_01_ne_atrium_stair_mezz.png",
+    "review_r01/renders/int_02_mcrf_glass_stair_atrium.png",
+    "review_r01/renders/int_03_1f_wet_lab_fume_hoods.png",
+    "review_r01/renders/int_04_2f_mcrf_wet_lab.png",
+    "review_r01/renders/int_05_drum_conference_2f.png",
+    "review_r01/renders/int_06_ne_tower_conference_1f.png",
+    "review_r01/renders/int_07_breakroom_kitchenette.png",
+    "review_r01/renders/int_08_2f_west_skybridge_lounge.png",
+    "review_r01/renders/int_09_2f_faculty_pi_office.png",
+    "review_r01/renders/int_10_ada_restroom_closeup.png",
+    "review_r01/renders/int_11_3f_mechanical_plant.png"
+  ],
+  "findings": [
+    {
+      "id": "TECH-1",
+      "severity": "critical",
+      "area": "interior_enclosure_and_exterior_west",
+      "title": "6 vertices of BIND_InteriorStructure 2F floor slab protrude outside the exterior wall envelope",
+      "description": "Independent interior-containment raycast check caught 6 vertices of BIND_InteriorStructure (2F slab Z=4.35..4.85 at (-12.37, -18.82), (-15.75, -22.38), and (-12.39, 34.67)) poking physically outside the exterior shell footprint. The protruding white 2F floor slab is clearly visible jutting straight out into the recessed West service court above the loading dock.",
+      "evidence": [
+        "review_r01/inspection_report.json (interior_protrusions_count=6)",
+        "review_r01/renders/ext_03_west_skybridge_and_loading_dock.png (far right edge)",
+        "review_r01/renders/ext_05_rooftop_penthouses_ducts_stacks.png (bottom right edge)"
+      ],
+      "fix": "Trim the 2F floor/ceiling slab polygons strictly inside the recessed GIS exterior wall inner face (inset >= 0.15 m from every step-in at Y=-22.38..-18.82 and Y=34.67) and verify 0 interior vertices protrude outside the exterior envelope."
+    },
+    {
+      "id": "TECH-2",
+      "severity": "critical",
+      "area": "interior_and_exterior_zfighting",
+      "title": "Massive 26.62 m² same-object coplanar drywall duplicate at X=-2.85 produces jet-black Cycles Z-fighting visible through the West 2F window and blocks the 2F elevator door",
+      "description": "BIND_InteriorStructure contains 166 same-object same-material coplanar overlaps (<= 4 mm). Specifically, at X=-2.8500 (Y=-12.5..-6.15, Z=4.85..9.05), a full 26.62 m² solid drywall face sits at 0.000 mm on top of five smaller drywall faces framing the elevator doorway. This renders as stark jet-black Z-fighting directly visible through the West central 2F window above the brick plinth (and in the background of 2F wet labs) and seals off the 2F stainless elevator door at X=-2.84 behind solid drywall.",
+      "evidence": [
+        "revision_r01/renders_exterior/ext_02_west_elevation.png",
+        "review_r01/renders/ext_03_west_skybridge_and_loading_dock.png",
+        "review_r01/renders/int_04_2f_mcrf_wet_lab.png (background center-left)"
+      ],
+      "fix": "Remove the redundant solid wall panel at X=-2.85 (keep only the doorway-framed segments leaving the elevator opening Y=-10.1..-8.5 clear) and audit/eliminate all 166 same-object same-material coplanar overlaps across BIND_InteriorStructure."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "ada_restrooms",
+      "title": "ADA restroom vanity countertop and framed mirror slice straight across the entry doorway, and sinks are flat non-recessed discs",
+      "description": "In the ADA restrooms, the quartz vanity slab and wall mirror extend directly across the wood entry door and metal door frame, making the doorway physically impassable. In addition, the restroom sinks are solid flat white pancake discs sitting flush on top of a solid countertop (no recessed porcelain basin), and the far toilet stall lacks proper side/divider wall closure.",
+      "evidence": [
+        "review_r01/renders/int_10_ada_restroom_closeup.png",
+        "revision_r01/renders_interior/int_12_ada_restroom.png"
+      ],
+      "fix": "Shorten or relocate the vanity/mirror assembly to provide >= 0.95 m clear door swing/entry clearance on all 1F/2F restrooms, cut true recessed oval/rectangular basin voids into the vanity countertop with sunken porcelain bowls and drains, and fully enclose every toilet stall with floor-anchored divider panels, hinged doors, sculpted toilets, and ADA grab bars."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "rooftop_mechanical",
+      "title": "Rooftop north-south duct slices rawly through the transverse parapet wall and east stub duct terminates abruptly in mid-air",
+      "description": "The galvanized north-south rooftop duct running between the North and South mechanical penthouses interpenetrates directly through the solid white transverse parapet wall without a framed penetration sleeve or over-parapet bridge. Additionally, the east rooftop duct emerges from the North penthouse louver wall and ends abruptly in a blank flat cap on sleepers instead of turning down into a roof curb, and roof-edge parapet coping/dark-bronze counterflashing is discontinuous.",
+      "evidence": [
+        "review_r01/renders/ext_05_rooftop_penthouses_ducts_stacks.png",
+        "revision_r01/renders_exterior/ext_11_rooftop_mechanical.png",
+        "revision_r01/renders_interior/int_03_cutaway_f3_mech.png"
+      ],
+      "fix": "Route the inter-penthouse duct cleanly up and over the transverse parapet wall on elevated steel pipe/duct supports (or through a proper flanged sheet-metal collar), terminate the east duct cleanly down into a curbed roof penetration with 90-degree mitered elbow, and make perimeter parapet coping and inner counterflashing continuous."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "area": "east_drum_and_ne_tower_fidelity",
+      "title": "East curved silver drum and NE corner tower deviate materially from verified Flad/Purdue photographs",
+      "description": "Cross-checking against flad_bindley_1/2/4/5.jpg and purdue_bindley_photo.jpg reveals major architectural fidelity gaps: (1) The iconic East curved silver drum is solid curved silver aluminum rainscreen panels with only a low recessed dark strip window at the base (not two tall floor-to-ceiling glass bands exposing interior TV graphics); (2) The NE corner tower has a dark charcoal stone outer L-frame wrapping a silver aluminum facade with a projecting silver rainscreen box containing narrow vertical and horizontal slit windows over a gridded glazed ground floor (not a full grey block tower with a bulky white-framed 2x2 window); (3) The protruding dark slate fin on the North face of the NE tower literally sits right in front of the center of the NE tower conference room's North window; (4) BIND_DarkSlate renders too pale/flat mid-grey in direct sunlight and near-black in shadow; (5) The NE sign wall includes an unverified gold 'PURDUE DISCOVERY PARK' subtitle absent in purdue_bindley_photo.jpg, and the NE entry vestibule protrudes as a glass box onto a pad instead of recessing behind a cantilevered silver canopy.",
+      "evidence": [
+        "review_r01/renders/ext_01_ne_tower_signage_closeup.png",
+        "review_r01/renders/ext_02_east_drum_and_mcrf_curtainwall.png",
+        "review_r01/renders/ext_06_north_facade_and_nw_corner.png",
+        "review_r01/renders/int_06_ne_tower_conference_1f.png",
+        "sources/flad_bindley_1.jpg, flad_bindley_2.jpg, flad_bindley_4.jpg, flad_bindley_5.jpg, purdue_bindley_photo.jpg"
+      ],
+      "fix": "Restore the solid curved silver aluminum panel drum with low recessed base glazing; rebuild the NE corner tower as a dark charcoal cleft slate L-frame enclosing a silver aluminum facade with the signature asymmetric vertical/horizontal slit window box and remove the North-window-blocking slate fin; darken BIND_DarkSlate to authentic deep charcoal cleft slate with subtle micro-relief; recess the NE double-door entry cleanly under a cantilevered silver canopy and remove the unverified subtitle."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "major",
+      "area": "south_mcrf_and_west_service",
+      "title": "South MCRF SE limestone blade wall, MCRF vertical louver column, West loading dock, and F2 skybridge portal need refinement",
+      "description": "(1) On the South MCRF facade (compare flad_bindley_3.jpg & flad_bindley_5.jpg), the SE Indiana limestone blade wall is modeled as a skinny vertical chimney post inset from the corner instead of a wide bold corner blade wall rising cleanly at the SE edge beside the corner glazed stairwell, and the SE exterior steps & aluminum slat canopy are undersized and oriented sideways; (2) On the MCRF East facade (compare flad_bindley_1.jpg), the vertical metallic louver column immediately north of the two horizontal louver bands is missing; (3) On the West elevation (ext_03), the recessed loading dock sectional door lacks articulated insulated door panels and has yellow bollards blocking the center of the raised dock deck instead of flanking the ground apron, and the F2 West Birck skybridge collar is only a shallow window trim around fixed glass with no skybridge portal doors.",
+      "evidence": [
+        "review_r01/renders/ext_02_east_drum_and_mcrf_curtainwall.png",
+        "review_r01/renders/ext_03_west_skybridge_and_loading_dock.png",
+        "review_r01/renders/ext_04_south_mcrf_and_se_corner.png",
+        "review_r01/renders/int_08_2f_west_skybridge_lounge.png",
+        "sources/flad_bindley_1.jpg, flad_bindley_3.jpg, flad_bindley_5.jpg"
+      ],
+      "fix": "Widen and reposition the SE limestone blade wall to anchor the SE corner cleanly with proper SE concrete entry steps + cheek wall + stainless handrails + cantilevered horizontal slat canopy; add the MCRF East vertical louver column beside the limestone shear tower; build an articulated multi-panel insulated sectional dock door with black rubber dock bumpers and ground-level side bollards; add glazed double-door skybridge connector portal framing inside the West F2 Birck collar."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "3f_mechanical_plant",
+      "title": "3F Mechanical Penthouse is pitch dark due to lights trapped above giant floating duct boxes, and uses an office ACT ceiling",
+      "description": "Inside the North 3F mechanical penthouse, LT_3F_Pent_1/2/3 (Z=12.73) are placed directly above huge solid horizontal duct boxes (Z=12.01) spanning the ceiling, blocking light from reaching the AHUs and service aisle so the plant renders nearly pitch black. The penthouse also features a dropped office 2x4 ACT ceiling grid instead of exposed industrial penthouse framing/lighting, and AHU stub ducts terminate disconnected mid-room.",
+      "evidence": [
+        "review_r01/renders/int_11_3f_mechanical_plant.png",
+        "revision_r01/renders_interior/int_03_cutaway_f3_mech.png"
+      ],
+      "fix": "Relocate penthouse AREA lights cleanly into the unobstructed service aisles and bays below duct elevation (or suspend industrial high-bay linear strip fixtures), replace the dropped ACT ceiling with exposed industrial deck/beams, and connect AHU supply/exhaust plenums cleanly to the rooftop exhaust stacks and louver walls with insulated piping and pump skids."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "area": "interior_furnishings_and_openings",
+      "title": "Non-recessed kitchenette sink, raw unframed doorway holes, and primitive/blocky lab instruments, appliances, chairs, and cloud-ball trees",
+      "description": "(1) The 1F breakroom kitchenette has a flat grey non-recessed sink, a blank grey cube microwave, a featureless silver monolith fridge, boxy office swivel chairs colliding with walls/columns around round café tables, and a raw unframed drywall cutout opening directly onto the restroom vestibule (int_07); (2) Several lab, imaging, and atrium doorways are raw unframed rectangular cutouts without jambs/doors (int_05, int_06, int_08); (3) Core imaging instruments (int_08) are plain solid grey shoeboxes, wet-lab reagent bins/centrifuges/microscopes (int_03, int_04) are basic colored cubes and sticks, potted trees (int_01, int_02, int_05, int_08) are low-poly 3-sphere green blobs on sticks, conference chairs (int_05, int_06) are blocky rectangular slabs colliding with the wall in the NE tower room, and 2F PI offices (int_09) are overly sparse with flat T-slab monitors.",
+      "evidence": [
+        "review_r01/renders/int_01_ne_atrium_stair_mezz.png",
+        "review_r01/renders/int_03_1f_wet_lab_fume_hoods.png",
+        "review_r01/renders/int_06_ne_tower_conference_1f.png",
+        "review_r01/renders/int_07_breakroom_kitchenette.png",
+        "review_r01/renders/int_08_2f_west_skybridge_lounge.png",
+        "review_r01/renders/int_09_2f_faculty_pi_office.png",
+        "revision_r01/renders_interior/int_08_core_imaging_suite.png"
+      ],
+      "fix": "Cut a true recessed stainless sink basin in the breakroom counter; detail the microwave (dark glass door, keypad, handle) and refrigerator (upper/lower door split, handles); add proper aluminum/wood frames and doors to every doorway (especially separating the breakroom from the restroom vestibule); refine lab microscopes/centrifuges/reagent racks, core imaging mass-spec/confocal rigs, contoured ergonomic chairs & café stools with proper wall clearances, realistic multi-leaf indoor planters (or remove cartoon sphere blobs), and enrich 2F PI offices with bookcases, whiteboards, guest chairs, keyboards, and task lamps."
+    }
+  ],
+  "uncertainties": [
+    "West Birck-facing elevation and North Mitch Daniels Blvd elevation have limited direct close-up reference photography in audit/bindley_bioscience_center/sources/, so detailed window cadence on those two facades follows GIS footprint + Flad architectural vocabulary."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": false,
+    "zero_interior_protrusions": false,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
