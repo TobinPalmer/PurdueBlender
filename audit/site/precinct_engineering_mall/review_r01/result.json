@@ -1,0 +1,59 @@
+{
+  "module_id": "precinct_engineering_mall",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_engineering_mall.blend",
+  "asset_sha256": "8cf6ff8c4ccd59f0ada6bb8af1c909e619c99f638ac25d2a2c21f2b809ad4564",
+  "builder_script_sha256": "cdeb6600b4afea5f2d30d46450471566109d0411e94b2ecde5ae567ac453ecff",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T18:42:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_arboretum_alignment_and_building_clearance": {
+      "score": 1.9,
+      "max_score": 2.0,
+      "notes": "0 building clipping across 533 footprints, 0 OOB instances across 1,215 linked collection instances, exact Engineering Fountain coordinates, seamless road curb alignment. Minor -0.1 for static walkway/plaza meshes overshooting precinct bounds [-160, 280) x [90, 380) by up to 2.15 m (EM_Walks_Concrete & EM_Walks_Brick_Soldier_Border down to Y=87.85 and X=-161.56 and Y=381.01; EM_Fountain_Plaza_Brick_Herringbone down to Y=88.91)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Phenomenal Engineering Fountain dry-deck concrete + 4 concentric flush drain rings + herringbone brick ring + curved Bedford limestone seatwalls (06), crisp 5x5 ft concrete spine with brick borders (02, 03, 04), and 4 sunken rain gardens (07). Minor -0.1 for overlapping parallel brick soldier borders cutting through the concrete walk center on the MSEE/EE east promenade (05)."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "556 surveyed Purdue Arboretum plants species-matched across LOD0/LOD1, lush vibrant Midwest turf completely solving v1 brown grass, 183 mulch beds, 104 mulch rings, 23 cast-iron tree grates, and dense rain-garden plantings with zero bare-paving orphan shrubs."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "All Purdue acorn single/double lampposts, teak/limestone and steel-slat benches on concrete alcoves, Code Blue towers, unobstructed Wayfinding Monoliths, waste/recycling stations, Wave-5 bike racks, and bollards cleanly instanced and grounded."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "33,981 static faces (<<150k cap), 0 local duplicate materials (72 linked), 1,215/1,215 linked instances, 7/7 verify_site_module.py gates PASS. Minor -0.1 for static walkway/brick mesh boundary overshoot across Y=90 (overlapping precinct_centennial_walc by 2.15 m at identical Z=+0.030..0.032 m)."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "ECN Cam05 oblique (02), Fountain close-up (06), north/south spines (03, 04), and Forney north parterre (08) look breathtakingly authentic. Advisory: raise Cycles transparent_max_bounces=16 in the audit render script so dense grass alpha cards in 07 have zero black alpha cutoff tips."
+    }
+  },
+  "findings": [
+    "Clip static walkway/plaza meshes (EM_Walks_Concrete, EM_Walks_Brick_Soldier_Border, EM_Fountain_Plaza_Brick_Herringbone) strictly inside [-160.0, 280.0) x [90.0, 380.0) so zero polygons overshoot Y=90 into precinct_centennial_walc (currently Y=87.85), X=-160 (currently -161.56), or Y=380 (currently 381.01).",
+    "Clean up the overlapping double brick soldier borders cutting through the concrete walk center on the MSEE/EE east promenade (05) so soldier borders sit strictly on outer walk edges.",
+    "Advisory render polish: set scene.cycles.transparent_max_bounces = 16 in render_precinct_engineering_mall_audit.py so overlapping ornamental grass cards in 07 render without dark alpha-cutoff tips."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "instance_only_foliage_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_static_boundary_clipping": false
+  },
+  "accepted": false
+}
