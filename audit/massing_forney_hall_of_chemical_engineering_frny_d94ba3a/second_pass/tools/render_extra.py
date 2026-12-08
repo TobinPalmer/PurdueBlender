@@ -139,6 +139,10 @@ persp('match_A425', 'matched', (-28.5, -19.7, 1.6), (-8.7, 2.8, 1.6), 33.7, aspe
       note='A425 e-Archives PPBUC00372; camera solved from the S corner, portal and W end (approx.; reference has border/caption)')
 persp('match_A427', 'matched', (-54.0, -144.0, 1.6), (-37.1, -119.2, 1.6), 47, aspect=448 / 560, shift=(0.0, 0.036),
       note='A427 e-Archives PPBUC00374 from the old fountain plaza; camera solved from the facade spans (approx.; reference has border/caption)')
+# r03: P03 camera fitted by the modeler (hand-written numpy Levenberg-Marquardt, zero roll, 36 mm sensor fit to width) to
+# 40 window head/sill points of NE bays 2-9 (z 15.75/14.0/11.0/9.2/6.35) + the NE-wall N corner: RMS 2.3 px (estimate).
+persp('match_P03', 'matched', (74.14, 12.19, 3.21), (59.37, 25.03, 7.31), 32.84, aspect=581 / 1103, shift=(0.0, -0.0657),
+      note='P03 2005 photo of the addition NE wall, vestibule and crescent; camera fitted to bays 2-9 + N corner, RMS 2.3 px (approx.)')
 
 
 def world_bounds(objs):

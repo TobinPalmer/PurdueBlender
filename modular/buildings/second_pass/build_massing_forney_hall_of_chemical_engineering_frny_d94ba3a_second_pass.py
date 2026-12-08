@@ -1799,6 +1799,7 @@ def _gaps(a0, a1, doors, dw=1.0, need=2.8):
 
 PIN = [(-0.85, 0.30, 0.28, 0.20, 'art_a'), (-0.45, 0.62, 0.22, 0.30, 'poster'), (0.05, 0.25, 0.30, 0.22, 'art_b'),
        (0.55, 0.70, 0.26, 0.20, 'accent_orange'), (0.80, 0.30, 0.20, 0.28, 'art_a'), (-0.10, 0.85, 0.40, 0.25, 'art_b')]
+PIN_M = ('art_a', 'art_b', 'poster', 'accent_orange', 'gold_hex', 'frame_art', 'art_b', 'art_a')
 
 
 def corridor_board(ax, f, sg, c, w, z0, k):
@@ -1813,9 +1814,18 @@ def corridor_board(ax, f, sg, c, w, z0, k):
         return
     if k % 2 == 0:
         bx(c - w / 2, c + w / 2, 0.0, 0.02, z0 + 1.05, z0 + 2.35, 'display_white')
-        for u, v, pw, ph, mat in PIN:
-            if abs(u) + pw / 2 < w / 2 - 0.05:
-                bx(c + u - pw / 2, c + u + pw / 2, 0.02, 0.026, z0 + 1.15 + v, z0 + 1.15 + v + ph, mat)
+        # r03: denser I02 collage (photos, flyers, posters) on a jittered grid, deterministic per board (estimate)
+        nc = max(3, int((w - 0.16) / 0.27)); sp = (w - 0.16) / nc; sd = 7 + 13 * k
+        for i in range(nc):
+            for j in range(4):
+                sd = (sd * 1103515245 + 12345) % 2147483648
+                if sd % 7 == 0:
+                    continue
+                pw = min(sp - 0.06, 0.15 + 0.07 * ((sd >> 8) % 4) / 3); ph = 0.14 + 0.10 * ((sd >> 12) % 4) / 3
+                u = -w / 2 + 0.08 + (i + 0.5) * sp + 0.015 * (((sd >> 16) % 3) - 1)
+                v = 0.06 + j * 0.30 + 0.03 * (((sd >> 20) % 3) - 1)
+                bx(c + u - pw / 2, c + u + pw / 2, 0.02, 0.026 + 0.002 * (j % 2), z0 + 1.05 + v, z0 + 1.05 + v + ph,
+                   PIN_M[(sd >> 24) % len(PIN_M)])
     else:
         for u in (-0.55, 0.55):
             bx(c + u - 0.42, c + u + 0.42, 0.0, 0.03, z0 + 1.35, z0 + 2.05, 'frame_art')
@@ -2292,6 +2302,36 @@ for fi, (z0, _z1) in enumerate(FLOORS_N[1:], 1):      # 2004 addition offices (F
         if fi > 1 or c > 32.85:
             DESKS.append(((c, 61.0, z0), -90.0))
 dup_set(desk, 'FRNY_Desk_%03d', DESKS)
+
+# r03: office dressing (estimate, era-typical): a bookcase with books plus a 4-drawer filing cabinet against each
+# cross wall of the 1939 outer offices (r01 review: the generic rooms read as empty shells)
+bcase = MB('FRNY_Bookcase_Unit', local=True)     # 0.9 m wide, 0.34 m deep, 1.95 m tall; back on local y 0, opens to +y
+bcase.box(-0.45, -0.43, 0.0, 0.34, 0.0, 1.95, 'wood'); bcase.box(0.43, 0.45, 0.0, 0.34, 0.0, 1.95, 'wood')
+bcase.box(-0.43, 0.43, 0.0, 0.02, 0.0, 1.95, 'wood')
+for zs in (0.0, 0.08, 0.52, 0.96, 1.40, 1.93):
+    bcase.box(-0.43, 0.43, 0.02, 0.34, zs, zs + 0.02, 'wood')
+BOOKS = ('art_a', 'art_b', 'poster', 'accent_orange', 'dark_panel', 'art_b')
+for si, zs in enumerate((0.10, 0.54, 0.98, 1.42)):
+    u = -0.42
+    for bi in range(6):
+        w = (0.11, 0.17, 0.09, 0.14, 0.12)[(bi + si) % 5]
+        h = (0.30, 0.26, 0.33, 0.28, 0.24)[(bi + 2 * si) % 5]
+        if u + w > 0.42:
+            break
+        bcase.box(u, u + w, 0.05, 0.28, zs, zs + h, BOOKS[(bi + si) % 6])
+        u += w + 0.03
+bcase.box(0.55, 1.0, 0.0, 0.6, 0.0, 1.32, 'cabinet')
+for zd in (0.33, 0.66, 0.99):
+    bcase.box(0.56, 0.99, 0.6, 0.605, zd - 0.01, zd + 0.01, 'steel')
+SHELF = []
+SWX = [(SW_P[k], (1, -1)) for k in (1, 3, 5, 11, 13)] + [(28.2, (-1,)), (SW_P[9], (1,))]
+SEX = [(SE_P[k], (1, -1)) for k in (4, 8, 10, 12)] + [(26.6, (-1,)), (30.35, (1,))]
+for z0, _z1 in FLOORS:
+    for p, sides in SWX:
+        SHELF += [((3.6, p + 0.075 * s, z0), 0.0 if s > 0 else 180.0) for s in sides]
+    for p, sides in SEX:
+        SHELF += [((p + 0.075 * s, 3.6, z0), -90.0 if s > 0 else 90.0) for s in sides]
+dup_set(bcase, 'FRNY_Bookcase_%03d', SHELF)
 
 tset = MB('FRNY_Classroom_Table_Unit', local=True)   # 1.8 x 0.6 m table on steel end frames, two sled chairs on local +x
 tset.box(-0.3, 0.3, -0.9, 0.9, 0.72, 0.75, 'wood')
