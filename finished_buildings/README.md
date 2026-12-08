@@ -76,3 +76,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Harvey W. Wiley Residence Hall (WILY, 500 N. Martin Jischke Dr.) | `wiley_hall` | `revision_r02` | 8 |
 | Jimmy John's Gourmet Sandwiches (311 W. State St.) | `massing_jimmy_john_s_12edba1` | `revision_r01` | 8 |
 | Hi Vine (302 Vine St.) | `massing_hi_vine_dbdf0c5` | `revision_r02` | 8 |
+| Bindley Bioscience Center (BIND, 1203 Mitch Daniels Blvd.) | `bindley_bioscience_center` | `revision_r02` | 8 |
