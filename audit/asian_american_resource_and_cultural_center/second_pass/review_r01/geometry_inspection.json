@@ -1,0 +1,218 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\asian_american_resource_and_cultural_center.blend",
+  "asset_sha256": "62a0cf3d9de9c1c258a3a42d813d1c699ea17f71e493b6f659538972eec5ab58",
+  "expected_collection": "Asset_asian_american_resource_and_cultural_center",
+  "collection_found": true,
+  "object_count": 19,
+  "mesh_count": 3,
+  "light_count": 15,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 29036,
+  "total_faces": 21735,
+  "bounds_min": [
+    -6.3239,
+    -6.0934,
+    0.0
+  ],
+  "bounds_max": [
+    6.3329,
+    6.164,
+    10.06
+  ],
+  "size_m": [
+    12.6569,
+    12.2574,
+    10.06
+  ],
+  "packed_images": [
+    "AACC_Bulletin_Board_Tex",
+    "AACC_Conf_Poster_A_Tex",
+    "AACC_Conf_Poster_B_Tex",
+    "AACC_HouseNum_915_Tex",
+    "AACC_IT_Screen_Tex",
+    "AACC_Mural_A_Tex",
+    "AACC_Mural_B_Tex",
+    "AACC_Sign_Purdue_Tex",
+    "AACC_Wallpaper_Botanical_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 15,
+  "true_2d_diff_mat_coplanar_top": {
+    "AAARCC_Interior:AACC_Trim_White vs AAARCC_Interior:AACC_Wood_DarkWalnut": 10,
+    "AAARCC_Exterior:AACC_Glass vs AAARCC_Exterior:AACC_Trim_White": 4,
+    "AAARCC_Interior:AACC_Porcelain vs AAARCC_Interior:AACC_Trim_White": 1
+  },
+  "true_2d_diff_mat_samples": [
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.002,
+      "overlap_area_m2": 0.0016,
+      "center_a": [
+        3.605,
+        2.538,
+        0.664
+      ]
+    },
+    {
+      "a": "AAARCC_Exterior:AACC_Trim_White",
+      "b": "AAARCC_Exterior:AACC_Glass",
+      "plane_dist": 0.003,
+      "overlap_area_m2": 0.02704,
+      "center_a": [
+        6.03,
+        0.439,
+        7.09
+      ]
+    },
+    {
+      "a": "AAARCC_Exterior:AACC_Trim_White",
+      "b": "AAARCC_Exterior:AACC_Glass",
+      "plane_dist": 0.00301,
+      "overlap_area_m2": 0.01008,
+      "center_a": [
+        6.03,
+        0.329,
+        7.365
+      ]
+    },
+    {
+      "a": "AAARCC_Exterior:AACC_Trim_White",
+      "b": "AAARCC_Exterior:AACC_Glass",
+      "plane_dist": 0.003,
+      "overlap_area_m2": 0.01008,
+      "center_a": [
+        6.03,
+        0.549,
+        7.365
+      ]
+    },
+    {
+      "a": "AAARCC_Exterior:AACC_Trim_White",
+      "b": "AAARCC_Exterior:AACC_Glass",
+      "plane_dist": 0.003,
+      "overlap_area_m2": 0.01352,
+      "center_a": [
+        6.03,
+        0.439,
+        7.36
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        3.017,
+        1.194,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        3.017,
+        1.194,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        3.585,
+        2.783,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        3.585,
+        2.783,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.00155,
+      "center_a": [
+        3.585,
+        2.783,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "b": "AAARCC_Interior:AACC_Trim_White",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.00057,
+      "center_a": [
+        4.11,
+        2.782,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        4.117,
+        1.192,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.0036,
+      "center_a": [
+        4.117,
+        1.192,
+        3.474
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Wood_DarkWalnut",
+      "plane_dist": 0.004,
+      "overlap_area_m2": 0.0035,
+      "center_a": [
+        4.081,
+        1.192,
+        3.502
+      ]
+    },
+    {
+      "a": "AAARCC_Interior:AACC_Trim_White",
+      "b": "AAARCC_Interior:AACC_Porcelain",
+      "plane_dist": 0.0,
+      "overlap_area_m2": 0.00448,
+      "center_a": [
+        0.704,
+        -0.881,
+        1.054
+      ]
+    }
+  ],
+  "glazing_checked": 37,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

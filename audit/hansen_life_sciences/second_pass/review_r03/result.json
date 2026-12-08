@@ -1,0 +1,193 @@
+{
+  "building_id": "hansen_life_sciences",
+  "revision": "r03",
+  "asset_path": "modular/buildings/hansen_life_sciences.blend",
+  "asset_sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T14:27:00-08:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
+          "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_01_east_hero.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_02_east_entrance.png"
+        ],
+        "notes": "Signature Scholer Corp. stepped-drop ('inverted-L') dark-bronze horizontal ribbon windows on F2-F4 w/ crisp single-sheet glazing, recessed ground-floor glazed arcade under cantilevered brick piers, twin 1-story glazed East entrance vestibules revealing Lobby seating & fluted oak reception desk, recessed stairwell slit windows on inward tower faces, lower intake louver pairs, and twin sectional overhead SW loading-dock doors."
+      },
+      "signature_architecture": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
+          "audit/hansen_life_sciences/second_pass/sources/ortho_2023_closeup.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_01_east_hero.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_02_east_entrance.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_04_roof_ortho.png"
+        ],
+        "notes": "All 6 projecting 20-course deep chocolate-espresso anodized bronze towers (Z=21.05 m) w/ sunken inner TPO roof wells matching 2018 3DEP LiDAR, East fascia canopy + Purdue pole lantern + crisp black-and-gold Hansen/Cancer Research monument sign, smooth organically layered crimson-burgundy Japanese maple & tufted evergreen shrubs (EXT-1 fully resolved), SW rooftop mechanical penthouse + 7 lab fume-hood exhaust stack arrays + L-shaped NW white duct + twin west blowers matching ortho_2023_closeup.png, and SW loading dock w/ bumpers & bollards."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/sources/ortho_2023_closeup.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_04_roof_ortho.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/geometry_audit.json"
+        ],
+        "notes": "Exact 26-vertex GIS FID 237 footprint (62.4329 x 46.1194 x 27.5700 m) in manifest local coordinates at (0,0,0) (axis -1.2814 deg) with LiDAR-verified tower and penthouse heights."
+      },
+      "material_color_trim_depth": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
+          "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_01_east_hero.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_02_east_entrance.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_03_nw_oblique.png"
+        ],
+        "notes": "Deepened burnt terracotta Purdue running-bond brick (HANS_Brick) w/ crisp warm-grey recessed mortar & kiln-lot variation and deep chocolate-espresso anodized bronze tower cladding (HANS_Bronze_Panel) hold authentic value cleanly across all sunlit and shaded elevations under neutral physical daylight (AgX - Base Contrast, exposure=0.0, bg=0.16)."
+      },
+      "whole_building_consistency": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/review_r03/geometry_audit.json"
+        ],
+        "notes": "0 non-ground true-2D SAT different-material coplanar overlaps (down from 39 in review_r02), 0 stray objects, 4 self-contained packed RGBA PNGs, 0 external image/library links."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_basement.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f1.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f2.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f3.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f4.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_03_f2_restroom.png"
+        ],
+        "notes": "Complete walkable 5-level life-sciences research facility (Basement NMR Core/Imaging/Chiller, F1 East Main Lobby/Seminar 105/Admin/Dock, F2-F4 Wet Labs, F3 Break Lounge, F4 Library & populated Confocal Microscopy core, NE/NW Stairwells, SW Elevator Core, and complete stacked Men's & Women's Restrooms on F1-F4) cleanly aligned with all exterior fenestration."
+      },
+      "architectural_structure": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_03_f2_restroom.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_04_f2_elev_lobby.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_08_stairwell_ne.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/int_f2_corridor_elevator.png"
+        ],
+        "notes": "Smooth sloped concrete stair waist soffits + dense IBC vertical stainless balusters (<=0.102 m) + bright stairwell shaft illumination across all levels; tiled Men's & Women's Restrooms w/ horizontal running-bond glazed subway-tile wainscot, square ceramic floor tile, floor-pilastered toilet stalls + continuous overhead brushed-stainless headrail + hinged doors/latches; open-ajar walnut institutional corridor doors w/ stainless kickplates, levers & vision-lites; brushed-stainless SW elevator doors w/ hall call panel & illuminated lanterns; procedural 2x2 T-bar ACT ceilings & physical 4-way ceiling HVAC supply diffusers throughout."
+      },
+      "signature_spaces_and_furnishings": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_01_f1_lobby.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_02_f2_wet_lab.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_03_f2_restroom.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_05_f3_lounge.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_06_f4_library.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_07_bsmt_nmr.png"
+        ],
+        "notes": "Sculpted 5-star splayed caster ergonomic swivel chairs, 4-legged splayed café chairs & plump beveled upholstered lounge armchairs building-wide; fluted oak reception desk w/ gold reveal & dual monitors + smooth multi-lobe organic ficus trees in East Lobby; detailed 3F Break Lounge kitchenette w/ shaker walnut cabinets, glazed subway-tile backsplash, recessed sink/faucet, microwave, espresso machine, French-door stainless fridge & 32-seg smooth round walnut café tables; F2 Wet Labs w/ double-door yellow flammable cabinet + red FLAMMABLE band & 3-pt latch, translucent borosilicate Erlenmeyer flasks/bottles, upright compound microscopes, recessed cup sinks + gooseneck faucets + gas/vac turrets & 5-star lab stools; Basement NMR Core w/ 12-sample autosampler carousel, top cryogen valves/brass gauges, yellow/red 5-Gauss gantry warning placard, RF/cryo floor conduits & operator workstations; 4F Library w/ stepped-brass emerald-glass banker's lamps, hinged dark-UI laptops & populated confocal microscopy benches."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/review_r03/geometry_audit.json",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_01_f1_lobby.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_02_f2_wet_lab.png",
+          "audit/hansen_life_sciences/second_pass/review_r03/renders/int_08_stairwell_ne.png"
+        ],
+        "notes": "100% native Cycles architectural illumination (61 invisible Cycles AREA lights, 0 bad lights with visible_camera=visible_glossy=visible_transmission=False) and 4 crisp self-contained packed graphics delivering balanced, bright lighting across every lab, lounge, library, restroom, elevator lobby, NMR core, and stairwell shaft with zero verifier-added lights."
+      },
+      "whole_interior_completeness_walkthrough": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_basement.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f1.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f2.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f3.png",
+          "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f4.png"
+        ],
+        "notes": "All 5 levels are completely built out, code-guarded, unobstructed, illuminated, and richly outfitted."
+      }
+    }
+  },
+  "exterior_criteria": {
+    "windows_and_openings": { "score": 3.0, "max": 3.0 },
+    "signature_architecture": { "score": 2.5, "max": 2.5 },
+    "proportions_wings_roof_silhouette": { "score": 2.0, "max": 2.0 },
+    "material_color_trim_depth": { "score": 1.5, "max": 1.5 },
+    "whole_building_consistency": { "score": 1.0, "max": 1.0 }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": { "score": 3.0, "max": 3.0 },
+    "architectural_structure": { "score": 2.5, "max": 2.5 },
+    "signature_spaces_and_furnishings": { "score": 2.0, "max": 2.0 },
+    "interior_materials_lighting_realism": { "score": 1.5, "max": 1.5 },
+    "whole_interior_completeness_walkthrough": { "score": 1.0, "max": 1.0 }
+  },
+  "evidence": [
+    "audit/hansen_life_sciences/second_pass/sources/purdue_hansen_event_photo_2022.jpg",
+    "audit/hansen_life_sciences/second_pass/sources/purdue_earchives_hansen_hall_2000s.jpg",
+    "audit/hansen_life_sciences/second_pass/sources/ortho_2023_closeup.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_01_east_hero.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_02_east_entrance.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_03_nw_oblique.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/ext_04_roof_ortho.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_01_f1_lobby.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_02_f2_wet_lab.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_03_f2_restroom.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_04_f2_elev_lobby.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_05_f3_lounge.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_06_f4_library.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_07_bsmt_nmr.png",
+    "audit/hansen_life_sciences/second_pass/review_r03/renders/int_08_stairwell_ne.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders/southeast.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders/closeup_west_dock.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/int_f1_seminar_105.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/int_f2_corridor_elevator.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_basement.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f1.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f2.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f3.png",
+    "audit/hansen_life_sciences/second_pass/revision_r03/renders_interior/plan_f4.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Exact interior partitions and room schedules for upper-floor laboratories, offices, and basement plant/NMR spaces are not publicly documented by measured drawings and were verified for architectural realism, safety/walkability, and consistency with Purdue GIS FID 237, 2018 3DEP LiDAR, and Purdue Hansen Research references."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "PASS",
+    "no_material_interior_discrepancies": "PASS",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "PASS"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

@@ -1,0 +1,316 @@
+{
+  "asset_path": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "asset_sha256": "2a8037989a2d2871ce73ea24ce059b8f2cd052bceca4a7d47e26879ed395b048",
+  "scene": "Building_massing_chi_omega_a9eb08d",
+  "collection": "Asset_massing_chi_omega_a9eb08d",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_chi_omega_a9eb08d",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 48,
+  "mesh_count": 6,
+  "light_count": 41,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 58192,
+  "total_faces": 45294,
+  "bounds_min": [
+    -337.1366,
+    113.5554,
+    -0.25
+  ],
+  "bounds_max": [
+    -310.7339,
+    144.4857,
+    15.02
+  ],
+  "size_m": [
+    26.4027,
+    30.9303,
+    15.27
+  ],
+  "materials_count": 55,
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "non_ground_diff_mat_coplanar_total": 2,
+  "non_ground_diff_mat_coplanar_top": {
+    "CO_InteriorFurnishings:CO_PlasterCeiling vs CO_InteriorFurnishings:CO_WhiteTrim": 2
+  },
+  "coplanar_samples": [
+    {
+      "a": "CO_InteriorFurnishings:CO_WhiteTrim",
+      "b": "CO_InteriorFurnishings:CO_PlasterCeiling",
+      "area_m2": 0.2978,
+      "delta_mm": 3.77,
+      "normal": [
+        -1.0,
+        0.002,
+        0.0
+      ],
+      "uvz": [
+        20.8,
+        16.37,
+        7.2
+      ]
+    },
+    {
+      "a": "CO_InteriorFurnishings:CO_WhiteTrim",
+      "b": "CO_InteriorFurnishings:CO_PlasterCeiling",
+      "area_m2": 0.2911,
+      "delta_mm": 2.47,
+      "normal": [
+        1.0,
+        -0.002,
+        0.0
+      ],
+      "uvz": [
+        12.35,
+        12.75,
+        3.86
+      ]
+    }
+  ],
+  "glazing_checked": 166,
+  "blocked_glazing_count": 71,
+  "blocked_glazing_sample": [
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.697,
+      "uvz": [
+        0.17,
+        2.73,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.504,
+      "uvz": [
+        0.17,
+        2.73,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.697,
+      "uvz": [
+        0.03,
+        20.05,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.504,
+      "uvz": [
+        0.03,
+        20.05,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.564,
+      "uvz": [
+        0.89,
+        7.85,
+        1.88
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.564,
+      "uvz": [
+        0.89,
+        14.93,
+        1.88
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        0.89,
+        7.85,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        0.89,
+        11.39,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        0.89,
+        14.93,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        1.9,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        1.9,
+        0.17,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        5.65,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        5.65,
+        0.17,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        8.4,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        8.4,
+        0.17,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        11.15,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        11.15,
+        0.17,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        15.65,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.443,
+      "uvz": [
+        15.65,
+        0.17,
+        5.89
+      ],
+      "hit_dist": 0.001
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 1.522,
+      "uvz": [
+        18.95,
+        0.17,
+        1.89
+      ],
+      "hit_dist": 0.001
+    }
+  ]
+}

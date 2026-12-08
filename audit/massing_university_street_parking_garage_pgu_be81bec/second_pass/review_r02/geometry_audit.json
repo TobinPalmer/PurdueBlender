@@ -1,0 +1,46 @@
+{
+  "asset_path": "modular/buildings/massing_university_street_parking_garage_pgu_be81bec.blend",
+  "asset_sha256": "0ab2aa32de1b64339e40615ff9b1b8c3f5ad0078f71d91889a4b33e6899f315d",
+  "scene_name": "Building_massing_university_street_parking_garage_pgu_be81bec",
+  "collection_found": true,
+  "collection_name": "Asset_massing_university_street_parking_garage_pgu_be81bec",
+  "collection_objects": 110,
+  "scene_objects": 110,
+  "stray_objects": [],
+  "mesh_objects": 6,
+  "light_objects": 104,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 32,
+  "total_verts": 75224,
+  "total_faces": 54475,
+  "packed_images": [
+    "PGU_Packed_Clearance_Bar",
+    "PGU_Packed_Elevator_Dir",
+    "PGU_Packed_Garage_Name",
+    "PGU_Packed_Sign_Enter",
+    "PGU_Packed_Sign_Exit",
+    "PGU_Packed_Wayfinding"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -42.5273,
+    -49.9147,
+    0.0
+  ],
+  "bbox_max": [
+    41.422,
+    48.0008,
+    20.87
+  ],
+  "bbox_size": [
+    83.9493,
+    97.9155,
+    20.87
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": []
+}

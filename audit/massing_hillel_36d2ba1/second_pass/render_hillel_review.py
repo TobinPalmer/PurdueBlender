@@ -58,7 +58,9 @@ _add_gquad(-110, 110,  13.752, 110)    # North lawn
 _add_gquad(-110, -15.26, -11.215, 13.752)  # West lawn
 _add_gquad( 15.85, 110,  -11.215, 13.752)  # East lawn
 _add_gquad(-15.26, 1.494, -11.215, -10.039) # SW front grass strip
+_add_gquad(-15.26, -14.44, -10.039, -8.520) # SW recessed corner notch lawn
 _add_gquad(-7.246, 15.85,  7.629,  13.752)  # NE rear parking/lawn court
+_add_gquad(  8.997, 15.85,  7.133,   7.629) # NE setback notch lawn
 gnd_me = bpy.data.meshes.new("Tmp_Ground")
 gnd_bm.to_mesh(gnd_me); gnd_bm.free()
 gnd = bpy.data.objects.new("Tmp_Ground", gnd_me)
@@ -138,14 +140,14 @@ int_views = [
     ("int_fireside_lounge",      uvz( 11.4, -7.2, 1.55), uvz( 3.2, -7.6, 1.35), 24.0),
     ("int_se_glass_library",     uvz(  5.2, -2.4, 1.65), uvz(13.5, -7.8, 1.40), 22.0),
     ("int_coffee_bar_library",   uvz(  7.2, -5.2, 1.60), uvz( 6.8,  0.8, 1.45), 22.0),
-    ("int_kosher_kitchen",       uvz(-11.2,  1.8, 1.65), uvz(-11.0, 6.2, 1.35), 22.0),
-    ("int_office_and_conf",      uvz( 12.6,  6.2, 1.55), uvz(14.5,  4.4, 1.25), 22.0),
-    ("int_restroom_l1",          uvz(  0.6,  4.3, 1.55), uvz( 1.4,  6.6, 1.25), 20.0),
+    ("int_kosher_kitchen",       uvz(-11.0,  1.6, 1.70), uvz(-11.0, 5.8, 1.30), 19.0),
+    ("int_office_and_conf",      uvz( 12.6,  6.4, 1.58), uvz(14.5,  4.5, 1.20), 21.0),
+    ("int_restroom_l1",          uvz(  0.65, 3.45, 1.55), uvz( 1.45, 5.95, 1.20), 19.0),
     ("int_stairwell",            uvz( -3.5,  3.6, 1.65), uvz(-1.9,  6.8, -0.65), 22.0),
     ("int_bsm_rec_lounge",       uvz( -3.2, -1.6, -1.35), uvz(-11.5, -5.0, -1.70), 22.0),
     ("int_bsm_music_and_vault",  uvz(  5.8, -1.4, -1.35), uvz( -0.4, -5.2, -1.75), 22.0),
     ("int_bsm_kosher_vault",     uvz(  8.8,  0.2, -1.35), uvz( 12.6, -6.2, -1.75), 22.0),
-    ("int_bsm_mechanical",       uvz(  8.2,  3.5, -1.35), uvz( 11.8,  5.6, -1.65), 22.0),
+    ("int_bsm_mechanical",       uvz( 14.3,  3.55, -1.35), uvz( 7.8,  5.3, -1.65), 20.0),
     ("int_bsm_archives_laundry", uvz( -5.8,  2.2, -1.35), uvz(-12.5,  5.0, -1.70), 22.0),
 ]
 

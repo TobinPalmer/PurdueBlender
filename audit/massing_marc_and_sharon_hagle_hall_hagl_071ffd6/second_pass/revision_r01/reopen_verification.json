@@ -1,0 +1,39 @@
+{
+  "asset_path": "modular\\buildings\\massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+  "sha256": "c2330a9acebfa2bca25165d4f08bef02f42246907c006cec949e30373710dcd2",
+  "scene_name": "Building_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "collection_name": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "root_name": "AssetRoot_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "object_count": 51,
+  "mesh_count": 9,
+  "light_count": 41,
+  "camera_count": 0,
+  "total_verts": 76095,
+  "total_faces": 54459,
+  "leaked_objects": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "HAGL_Atrium_Mural_Tex",
+    "HAGL_Drumhead_Tex",
+    "HAGL_Screen_UI_Tex"
+  ],
+  "external_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -450.1648,
+      -416.206
+    ],
+    "y": [
+      -50.7057,
+      -20.9989
+    ],
+    "z": [
+      -0.38,
+      19.35
+    ]
+  },
+  "true_2d_sat_diff_mat_overlaps": 0,
+  "overlap_samples": []
+}

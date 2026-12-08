@@ -1,0 +1,23 @@
+{
+  "asset_path": "modular/buildings/massing_pi_kappa_phi_50e4645.blend",
+  "asset_sha256": "4a55858c4dbfc57ccd0ef0ef30ddd9111b2a3e5019f1e35aabed4034a4c34665",
+  "collection": "Asset_massing_pi_kappa_phi_50e4645",
+  "object_count": 100,
+  "mesh_objects": 65,
+  "bounds_min": [
+    300.0026550292969,
+    -89.39949798583984,
+    0.0
+  ],
+  "bounds_max": [
+    318.54010009765625,
+    -65.55438995361328,
+    10.550000190734863
+  ],
+  "size_m": [
+    18.537445068359375,
+    23.845108032226562,
+    10.550000190734863
+  ],
+  "blender": "5.3.0"
+}

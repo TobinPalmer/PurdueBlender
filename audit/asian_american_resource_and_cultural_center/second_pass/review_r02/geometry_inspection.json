@@ -1,0 +1,49 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\asian_american_resource_and_cultural_center.blend",
+  "asset_sha256": "f961fb8948b7cfbc21bad02a01004fa6193a1b0e59a98da459dacd2c55b5a50d",
+  "expected_collection": "Asset_asian_american_resource_and_cultural_center",
+  "collection_found": true,
+  "object_count": 19,
+  "mesh_count": 3,
+  "light_count": 15,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 35726,
+  "total_faces": 26461,
+  "bounds_min": [
+    -6.3239,
+    -6.0934,
+    0.0
+  ],
+  "bounds_max": [
+    6.3329,
+    6.164,
+    10.06
+  ],
+  "size_m": [
+    12.6569,
+    12.2574,
+    10.06
+  ],
+  "packed_images": [
+    "AACC_ADA_Sign_Tex",
+    "AACC_Bulletin_Board_Tex",
+    "AACC_Conf_Poster_A_Tex",
+    "AACC_Conf_Poster_B_Tex",
+    "AACC_HouseNum_915_Tex",
+    "AACC_IT_Screen_Tex",
+    "AACC_Mural_A_Tex",
+    "AACC_Mural_B_Tex",
+    "AACC_Sign_Purdue_Tex",
+    "AACC_Wallpaper_Botanical_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 37,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

@@ -1,0 +1,40 @@
+{
+  "asset_path": "modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend",
+  "asset_sha256": "a6d12c2bb1eb552e955c0f4214fbd0efb3512253d80bad16c811519c4c0d535e",
+  "scene_name": "Building_massing_cary_quadrangle_east_cqe_230c813",
+  "collection_name": "Asset_massing_cary_quadrangle_east_cqe_230c813",
+  "objects_in_collection": 99,
+  "mesh_objects": 9,
+  "light_objects": 89,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "packed_images": [
+    "CQE_Frieze_Tex",
+    "CQE_Painting_Tex",
+    "CQE_Plaque_Tex",
+    "CQE_Rug_Tex"
+  ],
+  "unpacked_images": [],
+  "libraries": 0,
+  "total_verts": 190532,
+  "total_faces": 134302,
+  "bounds_world_m": {
+    "x": [
+      -288.2127,
+      -267.5401
+    ],
+    "y": [
+      507.2491,
+      596.5585
+    ],
+    "z": [
+      -1.83,
+      18.45
+    ]
+  },
+  "sat_diff_mat_overlaps": 0,
+  "sat_same_mat_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": []
+}

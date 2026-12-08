@@ -1,0 +1,22 @@
+# Chi Omega (`massing_chi_omega_a9eb08d`) — Second-Pass `revision_r01` Summary
+
+- **Asset Path:** `modular/buildings/massing_chi_omega_a9eb08d.blend`
+- **Asset SHA-256:** `2a8037989a2d2871ce73ea24ce059b8f2cd052bceca4a7d47e26879ed395b048`
+- **Scene / Collection / Root:** `Building_massing_chi_omega_a9eb08d` / `Asset_massing_chi_omega_a9eb08d` / `AssetRoot_massing_chi_omega_a9eb08d` (identity campus-world transform, exact Purdue GIS FID 781 14-vertex footprint `704.18 m²`)
+- **World Bounds:** `min=[-337.1366, 113.5554, -0.25]`, `max=[-310.7339, 144.4857, 15.02]`
+- **Reopened Strict Audit (`verify_report.json`, `area >= 0.01 m²`):**
+  - `48` objects (`6` procedural PBR meshes [`58,192` verts / `45,294` faces], `41` invisible native Cycles `AREA` lights, `1` root empty)
+  - `55` 100% portable procedural PBR materials, `0` unpacked images, `0` external libraries
+  - `0` stray/leaked objects, `0` materialless meshes, `0` visible lights (`visible_camera = visible_glossy = visible_transmission = False`)
+  - **`0` true-2D different-material SAT coplanar overlaps (`area >= 0.01 m²`)**
+
+## Exterior Fidelity (20 Verified Sources + 2018 3DEP LiDAR NDHM)
+- **Measured LiDAR Roof Profile:** Main N–S slate gable ridge `13.70 m` (twin brick chimneys `14.50 m` S & `14.80 m` N), SE E–W slate gable ridge `12.50 m` with mitered valley & 3 punched South dormers, NE 3-story flat EPDM roof `9.76 m` (white cornice & parapet `10.04 m`, brick mechanical penthouse `11.24 m`, twin white rooftop HVAC units), SW/NW flat-roofed balustraded corner bays (`7.90 m`), and NW 1-story brick sun room (`4.18 m` blue-grey terrace deck + `5.12 m` white rooftop balustrade).
+- **West Front (Waldron St):** Symmetrical 5-bay Georgian Revival red-brown brick facade with monumental 2-story recessed portico supported by **4 pairs (8 total) of slender square white classical columns**, centered 3D dark-bronze **`Χ Ω`** on the white frieze, **`402`** pilastered classical doorway with mahogany paneled door, sidelights, brass lanterns & miniature decorative Juliet balcony, tall round-arched 6-over-6 fanlight 1F windows, rectangular 6-over-6 2F windows, dark charcoal shutters on outer bays, continuous white rooftop balustrade, and 5-window West attic clerestory band.
+- **South (5th St), East (Alley) & North Facades:** Exact 7-bay South elevation (SW balustraded corner bay + main South brick gable with iconic **triple Palladian window** + 3-bay SE wing with 3 South dormers & seam downspout), blank solid red-brick SE East gable + 3-story 4-bay NE East wing with recessed semicircular brick arched service portal, and NW 1-story sun room with shuttered windows & rooftop terrace door.
+- **Neutral Physical Daylight Calibration (`MULTIPLE_SCATTERING`, `bg=0.16`, `AgX exp=0.0`):** Calibrated rich Georgian red-brown brick, weathered grey-slate shingles, deep charcoal shutters, warm buff Indiana limestone sills/keystones, crisp white trim, and stained mahogany door.
+
+## Complete Walkable 3-Level Interior (100% Native Illumination)
+- **Floor 1 (`Z = 0.45..3.65`):** Checkered-marble Grand Entry Foyer & sweeping oak/white-spindle staircase (floral centerpiece urn, framed art, radial brass chandelier), Formal Living Parlor (white-mantel fireplace w/ glowing firebox, stocked bookcases, Georgian sofas, single-prism gloss-black baby grand piano w/ keys), Library & sunlit 5-window Sun Room Conservatory, Formal Chapter Dining Hall (3 long banquet tables w/ cardinal runners & porcelain settings, mahogany buffet, 3 brass chandeliers), Commercial Chapter Kitchen (subway-tile wainscot, 6-burner range + stock pot + ceiling-ducted hood, stainless prep island w/ butcher block & bowl, twin reach-in coolers, dish shelving, double sink), rear service stairwell, and tiled 1F Powder Room.
+- **Floor 2 (`Z = 3.98..7.00`):** Upper Stair Gallery w/ 3-sided white-spindle wrap balustrade & 2F→3F staircase, Formal Chapter/Study Lounge (meeting table, solid-wall 75" display & credenza, whiteboard, bookcase, sofa), 5 furnished sorority bedrooms, tiled 3-basin/3-stall 2F Community Bathroom, and 2F Laundry Room.
+- **Floor 3 (`Z = 7.32..9.60/10.88`):** Sealed sloped white-plaster attic ceilings & knee walls (zero shingle/brick leaks), South Gable **Palladian Window Study Suite**, SE **3-Dormer Attic Bedroom Suite** w/ bright plastered dormer alcoves & sunlit desks, West Clerestory Lounge, NE 3F residential bedrooms, 3F Study Alcove, and 3F Community Bathroom.

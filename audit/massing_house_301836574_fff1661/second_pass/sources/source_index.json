@@ -1,0 +1,150 @@
+{
+  "building_id": "massing_house_301836574_fff1661",
+  "building_name": "Phi Mu (Delta Epsilon Chapter)",
+  "address": "201 Waldron St, West Lafayette, IN 47906",
+  "gis_fid": 772,
+  "generated_date": "2026-12-07",
+  "source_count": 20,
+  "sources": [
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/aerial_esri_z20_gis_overlay.png",
+      "provider": "Esri World Imagery z20 + Purdue GIS FID 772",
+      "description": "Exact 18-vertex GIS FID 772 ground perimeter overlaid on leaf-off z20 roof aerial",
+      "bytes": 461222,
+      "sha256": "82bec57b28f8b3d2e6266c1444bf1c15c4ca1fe886718b33c4238afc277d6171"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/aerial_esri_z20_raw.png",
+      "provider": "Esri World Imagery z20 (context)",
+      "description": "Broader neighborhood aerial showing NW corner of Waldron St & 2nd St, rear alley & neighboring buildings",
+      "bytes": 1730653,
+      "sha256": "fb0546d4c7af9c1e6521d82bd64c48626eef1fc98a50100765ee40abfef57413"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/aerial_esri_z20_roof.png",
+      "provider": "Esri World Imagery z20 (leaf-off)",
+      "description": "High-res top-down roof aerial showing 7 East dormers, West shed+2 gable dormers, white West roof deck, dark-membrane North wing, twin brick chimneys & portico roof",
+      "bytes": 463125,
+      "sha256": "4d194e6606c246f7b249f19749966ee890b32d78adbd47ab5a6cdc74c2a92acf"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/gis_fid772_4326.json",
+      "provider": "Purdue ArcGIS BuildingShapesZip4 (FID 772)",
+      "description": "Official 18-vertex footprint polygon for Phi Mu (SOFM, 201 Waldron St, 801.36 m2)",
+      "bytes": 15575,
+      "sha256": "9fdd468e48c39577bcb40eec85a189ad3ac3c186ba20ab64b08a0a9b8ccce264"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif, 5ft)",
+      "description": "Measured roof heights: main ridge 10.7-10.8 m, eaves 6.3-6.4 m, S chimney 11.8 m, N chimney 11.6 m, portico ridge 7.6 m, W addition 3.85 m (parapet 4.5 m), N wing 6.5-6.8 m",
+      "bytes": 12801,
+      "sha256": "c7c029164d4aa58e8f65ea23e0c11da2128c28fb0e8624b1ab013780e427910b"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/source_phi_mu_2010_portico.jpg",
+      "provider": "Historical Chapter Photograph (2010, West Lafayette)",
+      "description": "Close-up of classical pedimented portico, dentil cornice, round Tuscan columns, \u03a6M letters & upper portico windows",
+      "bytes": 335243,
+      "sha256": "ede991743e73b0a78d1e9037c2b59de169ec7398077798865342ae905112ad8d"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_01_east_front_straight.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "East front straight-on from Waldron St showing 2.5-story main Georgian house, 7 East dormers, portico, SE brick steps, NE courtyard & glowing gold Phi Mu quatrefoil badge on North Wing",
+      "bytes": 128303,
+      "sha256": "4034dffb7ad9f165629234002d8782b91fb167f442f12d77da572d8295b6841c"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_02_east_portico_closeup.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "Close-up of East facade bay window, colossal portico, white entrance door, shutters & dormers",
+      "bytes": 175097,
+      "sha256": "39dc2afb9211e37c5134da1cfc76efaa11e7eae09b6d69229bb490280703a5fd"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_03_se_oblique_waldron.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SE oblique from Waldron St showing full 4-column pedimented portico w/ gold \u03a6M letters, brick stairs w/ white rails, North Wing courtyard & gold quatrefoil badge",
+      "bytes": 156781,
+      "sha256": "3b293ff33dcaf4ee54e1e8e61d73c77ed6a28a1478fb8eb735721989fb177ede"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_04_ne_wing_and_court.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "East elevation of 2-story flat-roofed North Addition Wing (3x2 white-shuttered windows & white cornice)",
+      "bytes": 186385,
+      "sha256": "adda2105b59f610ef89333269ae3a9df85353a4c8aef38ed7e673e53fc912eb7"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_05_ne_far_north_wing.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NE oblique from Waldron St confirming full 3x2 East window bays on North Addition Wing",
+      "bytes": 189795,
+      "sha256": "f3feab4f3405399d2bd6070590d45f8a76bbfcf383d5379f9f6a30e75365663a"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_06_se_corner_2nd_waldron.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SE corner of Waldron St & Second St showing brick 'PHI MU / Founded 1929' corner monument sign, South gable end & chimney",
+      "bytes": 132468,
+      "sha256": "c825235ac6af0c75e56fcd8a232e66f98f6836443cbe19e5054d20c5c715057b"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_07_south_gable_straight.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "South gable end from 2nd St showing 1-story SW addition w/ shuttered window, full-height projecting exterior brick chimney, 1F/2F/3F window pattern & cornice returns",
+      "bytes": 142022,
+      "sha256": "3c0ffe86bcd00cf0da848ec4d8dd8a67686bf294f359b47a5c8f9c7e6af5d769"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_08_sw_corner_2nd_alley.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "SW oblique showing 1-story West addition topped by white vertical-panel sundeck parapet, rear entrance, picture windows, West 4-window shed dormer flanked by 2 gabled dormers",
+      "bytes": 126203,
+      "sha256": "7090dd4a4c7e4bfa8938785564a1619682e9bbf0fe54c5e203b03f4deaeb0859"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_09_west_alley_south_rear.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "West rear alley close-up of twin wide multi-pane dining picture windows, glazed rear entry door + steps, kitchen awnings & West 3F shed+gable dormers",
+      "bytes": 137695,
+      "sha256": "5d9796c235c5501ec284603dcb7fc4b590d3133769e820b4eaaab599c70d1896"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_10_west_alley_mid_notch.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "West rear alley showing 3 kitchen windows w/ dark-navy scalloped awnings, stainless exhaust fan, mini-splits, white sundeck parapet & West courtyard notch to North Wing",
+      "bytes": 136375,
+      "sha256": "ba6e70fcd877dc3db61565fe526378508f2bb0e2a7d044042c0fd3cff5c5d631"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_11_west_alley_north_wing.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "West elevation of 2-story North Addition Wing showing 2x2 windows & twin stacked red mechanical louvers",
+      "bytes": 140424,
+      "sha256": "2cdf0ed8f5c3b414335b81e2b38642e7e7de107c4c73666d7cc180268d334ead"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_12_nw_rear_oblique.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "NW rear oblique showing North elevation 1F/2F window rhythm on North Wing and upper main gable chimney",
+      "bytes": 118410,
+      "sha256": "9070e1cb15261c3472a0e90329580eddffa9ad3292a5345d11305a00874952ea"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_13_west_wide_from_russell.jpg",
+      "provider": "Google Street View (Apr 2026 leaf-off)",
+      "description": "Wide context view from Russell St showing North Wing brick rear behind neighboring buildings",
+      "bytes": 114830,
+      "sha256": "23d699746d0d48b89757d4401f7000be224e6f811deda53241b789af98efd26c"
+    },
+    {
+      "file": "audit/massing_house_301836574_fff1661/second_pass/sources/sv_panos.json",
+      "provider": "Google Maps Internal Street View API (Apr 2026)",
+      "description": "Metadata for 14 April 2026 leaf-off panoramas completely encircling 201 Waldron St",
+      "bytes": 2789,
+      "sha256": "81dc31b8760565483550202622be9a4fc88e6c52dfc9906f092bb1b46b0b5f5c"
+    }
+  ]
+}

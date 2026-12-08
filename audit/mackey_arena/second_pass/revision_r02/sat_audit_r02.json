@@ -1,0 +1,60 @@
+{
+  "asset_sha256": "cd8b4bdbfacac4851f22d788dbba4deb44c7a6bf2337f18f44af1395bb477772",
+  "expected_collection": "Asset_mackey_arena",
+  "collection_found": true,
+  "root_found": true,
+  "object_count": 111,
+  "mesh_count": 84,
+  "light_count": 26,
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 193813,
+  "total_faces": 55217,
+  "bounds_min": [
+    -64.2409,
+    -73.929,
+    0.0
+  ],
+  "bounds_max": [
+    66.0333,
+    139.5329,
+    28.5269
+  ],
+  "size_m": [
+    130.2743,
+    213.4619,
+    28.5269
+  ],
+  "packed_images": [
+    "MACK_ArenaBanner_Tex",
+    "MACK_Banner_44_Tex",
+    "MACK_Banner_60_Tex",
+    "MACK_Banner_EastCenter_Tex",
+    "MACK_Concessions_Tex",
+    "MACK_EastBeamSign_Tex",
+    "MACK_Heritage_1_Tex",
+    "MACK_Heritage_2_Tex",
+    "MACK_Heritage_3_Tex",
+    "MACK_Heritage_4_Tex",
+    "MACK_Jumbotron_Tex",
+    "MACK_KeadyCourt_Tex",
+    "MACK_LaptopUI_Tex",
+    "MACK_NorthSign_Tex",
+    "MACK_Playbook_Tex",
+    "MACK_PracticeCourt_Tex",
+    "MACK_RibbonLED_Tex",
+    "MACK_SWSign_Tex",
+    "MACK_SpurgeonSign_Tex",
+    "MACK_TowerP_Tex",
+    "MACK_Wayfinding_Tex",
+    "MACK_WestAnnexP_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 198,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

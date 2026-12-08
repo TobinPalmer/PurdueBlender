@@ -1,0 +1,44 @@
+{
+  "sv_07_west_alley_south.jpg": {
+    "pano": "fa5sBnYZeFUY7Q2FiS8F5g",
+    "lat": 40.43035971405181,
+    "lon": -86.91732355937071,
+    "heading": 180.34154,
+    "date": [
+      2017,
+      8
+    ],
+    "dims": [
+      6656,
+      13312
+    ]
+  },
+  "sv_08_west_alley_north.jpg": {
+    "pano": "B8ktzD5LMSv1Mc4z5vNelg",
+    "lat": 40.43072592935898,
+    "lon": -86.91731277873072,
+    "heading": 177.68044,
+    "date": [
+      2017,
+      8
+    ],
+    "dims": [
+      6656,
+      13312
+    ]
+  },
+  "sv_09_north_ne_side.jpg": {
+    "pano": "ZKShzMHHj-Y_HHM2j-N2rw",
+    "lat": 40.43084292462256,
+    "lon": -86.91668596830134,
+    "heading": 357.95276,
+    "date": [
+      2026,
+      4
+    ],
+    "dims": [
+      8192,
+      16384
+    ]
+  }
+}

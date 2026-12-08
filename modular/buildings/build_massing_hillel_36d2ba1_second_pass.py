@@ -226,9 +226,9 @@ def build_materials():
     brick.inputs['Bias'].default_value = 0.05
     brick.inputs['Brick Width'].default_value = 1.65
     brick.inputs['Row Height'].default_value = 0.42
-    brick.inputs['Color1'].default_value = (0.38, 0.34, 0.27, 1.0)  # Rich warm buff Indiana limestone
-    brick.inputs['Color2'].default_value = (0.28, 0.25, 0.20, 1.0)  # Weathered warm grey-buff course
-    brick.inputs['Mortar'].default_value = (0.15, 0.14, 0.11, 1.0)  # Crisp recessed mortar joint
+    brick.inputs['Color1'].default_value = (0.45, 0.39, 0.29, 1.0)  # Warm buff Indiana limestone
+    brick.inputs['Color2'].default_value = (0.34, 0.29, 0.21, 1.0)  # Weathered warm buff-tan course
+    brick.inputs['Mortar'].default_value = (0.18, 0.16, 0.12, 1.0)  # Crisp recessed mortar joint
     nt.links.new(comb.outputs['Vector'], brick.inputs['Vector'])
 
     noise = nt.nodes.new('ShaderNodeTexNoise')
@@ -282,32 +282,38 @@ def build_materials():
     nt.links.new(n.outputs['Fac'], b.inputs['Height'])
     nt.links.new(b.outputs['Normal'], bsdf.inputs['Normal'])
 
-    # 3. Warm Cedar-Brown Stained Wood (South Coffered Feature Wall + Open Pergola Rafters)
-    def make_wood(name, col_a, col_b, rough=0.45, scale_vec=(1.5, 1.5, 12.0), bump_s=0.10):
+    # 3. Natural Straight-Grain Procedural Woods (anisotropic stretched Noise — zero zebra wave ripples!)
+    def make_wood(name, col_a, col_b, rough=0.45, grain_axis='Z', bump_s=0.05):
         m, nt, bsdf, _ = make_mat(name)
-        vec = add_obj_coords(nt, scale_vec)
-        wave = nt.nodes.new('ShaderNodeTexWave')
-        wave.wave_type = 'BANDS'
-        wave.bands_direction = 'X'
-        wave.inputs['Scale'].default_value = 2.5
-        wave.inputs['Distortion'].default_value = 6.5
-        wave.inputs['Detail'].default_value = 5.0
-        nt.links.new(vec, wave.inputs['Vector'])
+        sc = (16.0, 16.0, 1.4) if grain_axis == 'Z' else ((1.6, 18.0, 16.0) if grain_axis == 'X' else (18.0, 1.6, 16.0))
+        vec = add_obj_coords(nt, sc)
+        mp_rot = nt.nodes.new('ShaderNodeMapping')
+        mp_rot.inputs['Rotation'].default_value = (0.0, 0.0, -THETA)
+        nt.links.new(vec, mp_rot.inputs['Vector'])
+        n1 = nt.nodes.new('ShaderNodeTexNoise')
+        n1.inputs['Scale'].default_value = 3.2
+        n1.inputs['Detail'].default_value = 9.0
+        n1.inputs['Roughness'].default_value = 0.62
+        n1.inputs['Distortion'].default_value = 0.12
+        nt.links.new(mp_rot.outputs['Vector'], n1.inputs['Vector'])
         cr = nt.nodes.new('ShaderNodeValToRGB')
+        cr.color_ramp.elements[0].position = 0.28
         cr.color_ramp.elements[0].color = (*col_a, 1.0)
+        cr.color_ramp.elements[1].position = 0.74
         cr.color_ramp.elements[1].color = (*col_b, 1.0)
-        nt.links.new(wave.outputs['Fac'], cr.inputs['Fac'])
+        nt.links.new(n1.outputs['Fac'], cr.inputs['Fac'])
         nt.links.new(cr.outputs['Color'], bsdf.inputs['Base Color'])
         bsdf.inputs['Roughness'].default_value = rough
         b = nt.nodes.new('ShaderNodeBump')
         b.inputs['Strength'].default_value = bump_s
-        nt.links.new(wave.outputs['Fac'], b.inputs['Height'])
+        b.inputs['Distance'].default_value = 0.004
+        nt.links.new(n1.outputs['Fac'], b.inputs['Height'])
         nt.links.new(b.outputs['Normal'], bsdf.inputs['Normal'])
 
-    make_wood("Hillel_Cedar_Wood", (0.11, 0.062, 0.034), (0.20, 0.118, 0.064), rough=0.58, scale_vec=(2.0, 2.0, 6.0))
-    make_wood("Hillel_Dark_Walnut", (0.075, 0.040, 0.022), (0.15, 0.085, 0.048), rough=0.38, scale_vec=(3.0, 3.0, 10.0))
-    make_wood("Hillel_Golden_Oak", (0.38, 0.23, 0.10), (0.54, 0.36, 0.17), rough=0.38, scale_vec=(2.5, 2.5, 10.0))
-    make_wood("Hillel_Oak_Floor", (0.30, 0.18, 0.085), (0.44, 0.28, 0.13), rough=0.34, scale_vec=(6.0, 1.2, 2.0), bump_s=0.06)
+    make_wood("Hillel_Cedar_Wood", (0.12, 0.068, 0.036), (0.21, 0.125, 0.068), rough=0.56, grain_axis='X', bump_s=0.05)
+    make_wood("Hillel_Dark_Walnut", (0.08, 0.044, 0.024), (0.16, 0.092, 0.050), rough=0.36, grain_axis='Z', bump_s=0.04)
+    make_wood("Hillel_Golden_Oak", (0.39, 0.24, 0.11), (0.54, 0.36, 0.17), rough=0.38, grain_axis='Z', bump_s=0.04)
+    make_wood("Hillel_Oak_Floor", (0.31, 0.19, 0.09), (0.43, 0.28, 0.13), rough=0.34, grain_axis='X', bump_s=0.04)
 
     # 4. Crisp White Painted Window Mullions / Fascia
     m, nt, bsdf, _ = make_mat("Hillel_White_Mullion")
@@ -341,18 +347,18 @@ def build_materials():
     nt.links.new(n.outputs['Fac'], b.inputs['Height'])
     nt.links.new(b.outputs['Normal'], bsdf.inputs['Normal'])
 
-    # 7. Architectural Clear Glazing (transparent so interior shines through, realistic Fresnel sheen)
+    # 7. Architectural Low-E Clear Glazing (crisp sky Fresnel sheen + clear interior view)
     m, nt, bsdf, out = make_mat("Hillel_Glass_Clear")
     nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial')
     mix = nt.nodes.new('ShaderNodeMixShader')
     transp = nt.nodes.new('ShaderNodeBsdfTransparent')
-    transp.inputs['Color'].default_value = (0.86, 0.92, 0.94, 1.0)
+    transp.inputs['Color'].default_value = (0.76, 0.85, 0.87, 1.0)
     glossy = nt.nodes.new('ShaderNodeBsdfGlossy')
-    glossy.inputs['Color'].default_value = (0.88, 0.94, 0.98, 1.0)
-    glossy.inputs['Roughness'].default_value = 0.04
+    glossy.inputs['Color'].default_value = (0.86, 0.94, 0.98, 1.0)
+    glossy.inputs['Roughness'].default_value = 0.02
     lw = nt.nodes.new('ShaderNodeLayerWeight')
-    lw.inputs['Blend'].default_value = 0.22
+    lw.inputs['Blend'].default_value = 0.28
     nt.links.new(lw.outputs['Fresnel'], mix.inputs['Fac'])
     nt.links.new(transp.outputs['BSDF'], mix.inputs[1])
     nt.links.new(glossy.outputs['BSDF'], mix.inputs[2])
@@ -509,6 +515,13 @@ def build_materials():
     make_simple("Hillel_Book_Tan",       (0.62, 0.52, 0.36), rough=0.70)
     make_simple("Hillel_Leaf_Green",     (0.16, 0.36, 0.14), rough=0.68)
 
+    make_simple("Hillel_Pillow_Cream",   (0.84, 0.80, 0.72), rough=0.88)
+    make_simple("Hillel_Pillow_Gold",    (0.76, 0.56, 0.20), rough=0.88)
+    make_simple("Hillel_Charred_Wood",   (0.09, 0.055, 0.035), rough=0.92)
+    make_simple("Hillel_Pipe_Copper",    (0.68, 0.32, 0.16), rough=0.28, metallic=0.88)
+    make_simple("Hillel_Silver",         (0.84, 0.85, 0.87), rough=0.16, metallic=0.96)
+    make_simple("Hillel_Baseboard_Dark", (0.22, 0.19, 0.16), rough=0.52)
+
     # 11. Emissive Native Architectural Fixture Diffusers & Stained-Glass Star of David
     def make_emit(name, col, strength=6.0):
         m, nt, bsdf, _ = make_mat(name)
@@ -520,7 +533,8 @@ def build_materials():
     make_emit("Hillel_Emit_Warm",    (1.00, 0.92, 0.78), strength=8.0)
     make_emit("Hillel_Emit_Neutral", (0.98, 0.97, 0.94), strength=7.0)
     make_emit("Hillel_Emit_NerTamid",(1.00, 0.76, 0.30), strength=14.0)
-    make_emit("Hillel_Emit_Ember",   (1.00, 0.36, 0.06), strength=12.0)
+    make_emit("Hillel_Emit_Ember",   (1.00, 0.26, 0.02), strength=5.2)
+    make_emit("Hillel_Emit_Candle",  (1.00, 0.78, 0.28), strength=10.0)
 
     # Stained-glass Star of David jewel tones (visible in page-07 photo!)
     make_emit("Hillel_Star_Red",     (0.92, 0.16, 0.14), strength=2.6)
@@ -602,6 +616,72 @@ class MeshBuilder:
               self.bm.verts.new(uvz(u_plane, v0, z1))]
         f = self.bm.faces.new(vs)
         f.material_index = mi
+
+    def cushion_box(self, u0, u1, v0, v1, z0, z1, mat_name, bevel=0.032):
+        """Sculpted beveled cushion/armrest mesh (smooth organic Mid-Century form, zero sharp 90-deg edges!)."""
+        if u0 > u1: u0, u1 = u1, u0
+        if v0 > v1: v0, v1 = v1, v0
+        if z0 > z1: z0, z1 = z1, z0
+        b = min(bevel, (u1 - u0) * 0.28, (v1 - v0) * 0.28, (z1 - z0) * 0.35)
+        mi = self.mat_idx(mat_name)
+        # 3-level rounded prism (bottom inset, full middle band, top inset)
+        levels = [
+            (z0,     b),
+            (z0 + b, 0.0),
+            (z1 - b, 0.0),
+            (z1,     b),
+        ]
+        rings = []
+        for (zl, ins) in levels:
+            # 8-vertex chamfered rectangle in (u, v) — clamp chamfer strictly to inset span!
+            uu0, uu1 = u0 + ins, u1 - ins
+            vv0, vv1 = v0 + ins, v1 - ins
+            c = b * 0.85 if ins == 0.0 else b * 1.15
+            c = min(c, (uu1 - uu0) * 0.32, (vv1 - vv0) * 0.32)
+            pts = [
+                (uu0 + c, vv0), (uu1 - c, vv0),
+                (uu1, vv0 + c), (uu1, vv1 - c),
+                (uu1 - c, vv1), (uu0 + c, vv1),
+                (uu0, vv1 - c), (uu0, vv0 + c),
+            ]
+            rings.append([self.bm.verts.new(uvz(u, v, zl)) for (u, v) in pts])
+        for ri in range(len(rings) - 1):
+            rA, rB = rings[ri], rings[ri + 1]
+            for k in range(8):
+                kn = (k + 1) % 8
+                f = self.bm.faces.new((rA[k], rA[kn], rB[kn], rB[k]))
+                f.material_index = mi
+                f.smooth = False
+        fb = self.bm.faces.new(list(reversed(rings[0])))
+        fb.material_index = mi
+        ft = self.bm.faces.new(rings[-1])
+        ft.material_index = mi
+
+    def sculpted_chair(self, uc, vc, zf, facing='+v', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal"):
+        """Contoured, beveled cushioned ergonomic dining/meeting chair grounded cleanly on 4 slender legs."""
+        # 4 slender tapered legs (z = zf .. zf + 0.42)
+        for dx in (-0.17, 0.17):
+            for dy in (-0.16, 0.16):
+                self.cyl(uc + dx, vc + dy, zf, zf + 0.42, 0.015, 0.019, 10, mat_leg)
+        # Beveled upholstered seat cushion
+        self.cushion_box(uc - 0.21, uc + 0.21, vc - 0.20, vc + 0.20, zf + 0.42, zf + 0.48, mat_up, bevel=0.022)
+        # Curved/beveled backrest on back side + steel back support posts
+        if facing == '+v':   # back is at -v
+            self.cyl(uc - 0.14, vc - 0.17, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cyl(uc + 0.14, vc - 0.17, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cushion_box(uc - 0.20, uc + 0.20, vc - 0.22, vc - 0.15, zf + 0.56, zf + 0.88, mat_up, bevel=0.024)
+        elif facing == '-v': # back is at +v
+            self.cyl(uc - 0.14, vc + 0.17, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cyl(uc + 0.14, vc + 0.17, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cushion_box(uc - 0.20, uc + 0.20, vc + 0.15, vc + 0.22, zf + 0.56, zf + 0.88, mat_up, bevel=0.024)
+        elif facing == '+u': # back is at -u
+            self.cyl(uc - 0.17, vc - 0.14, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cyl(uc - 0.17, vc + 0.14, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cushion_box(uc - 0.22, uc - 0.15, vc - 0.20, vc + 0.20, zf + 0.56, zf + 0.88, mat_up, bevel=0.024)
+        else:                # facing '-u', back is at +u
+            self.cyl(uc + 0.17, vc - 0.14, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cyl(uc + 0.17, vc + 0.14, zf + 0.46, zf + 0.64, 0.012, 0.012, 8, mat_leg)
+            self.cushion_box(uc + 0.15, uc + 0.22, vc - 0.20, vc + 0.20, zf + 0.56, zf + 0.88, mat_up, bevel=0.024)
 
     def cyl(self, uc, vc, z0, z1, r0, r1=None, segs=16, mat_name="Hillel_Bronze_Trim", axis='Z'):
         """Add a clean cylinder or frustum along Z, U, or V in building UVZ space."""
@@ -701,6 +781,7 @@ def add_native_light(col, root, name, u, v, z, energy, color=(1.0, 0.93, 0.82),
     lobj.rotation_euler = (rot_uv[0], rot_uv[1], rot_uv[2] + THETA)
     lobj.visible_camera = False
     lobj.visible_glossy = False
+    lobj.visible_transmission = False
     lobj.parent = root
     col.objects.link(lobj)
     return lobj
@@ -712,7 +793,7 @@ def add_ceiling_troffer(mb_fix, col, root, name, u, v, z_clg, du=0.58, dv=0.58,
     # Trim frame slightly proud of ceiling (zero overlap with ceiling plane!)
     mb_fix.box(u - du/2, u + du/2, v - dv/2, v + dv/2, z_clg - 0.022, z_clg - 0.004, "Hillel_White_Mullion")
     mb_fix.box(u - du/2 + 0.03, u + du/2 - 0.03, v - dv/2 + 0.03, v + dv/2 - 0.03,
-               z_clg - 0.028, z_clg - 0.022, "Hillel_Emit_Warm" if warm else "Hillel_Emit_Neutral")
+               z_clg - 0.030, z_clg - 0.022, "Hillel_Emit_Warm" if warm else "Hillel_Emit_Neutral")
     add_native_light(col, root, f"Lgt_{name}", u, v, z_clg - 0.06, energy=energy,
                      color=color, ltype='AREA', size=du * 0.85, size_y=dv * 0.85)
 
@@ -720,7 +801,7 @@ def add_ceiling_troffer(mb_fix, col, root, name, u, v, z_clg, du=0.58, dv=0.58,
 def add_recessed_downlight(mb_fix, col, root, name, u, v, z_clg, r=0.09, energy=26.0,
                            color=(1.0, 0.91, 0.78)):
     mb_fix.cyl(u, v, z_clg - 0.018, z_clg - 0.004, r + 0.025, r + 0.025, 16, "Hillel_White_Mullion")
-    mb_fix.cyl(u, v, z_clg - 0.024, z_clg - 0.018, r, r, 16, "Hillel_Emit_Warm")
+    mb_fix.cyl(u, v, z_clg - 0.026, z_clg - 0.018, r, r, 16, "Hillel_Emit_Warm")
     add_native_light(col, root, f"Lgt_{name}", u, v, z_clg - 0.055, energy=energy,
                      color=color, ltype='AREA', size=r * 1.8)
 
@@ -796,6 +877,18 @@ def add_mcm_window_u(mb_win, mb_glz, u0, u1, v_out, v_in, z0, z1,
     mb_win.box(u1 - fw, u1 - e, v_mid - fd/2, v_mid + fd/2, z0 + e, z1 - e, frame_mat)
     mb_win.box(u0 + fw, u1 - fw, v_mid - fd/2, v_mid + fd/2, z0 + e, z0 + fw, frame_mat)
     mb_win.box(u0 + fw, u1 - fw, v_mid - fd/2, v_mid + fd/2, z1 - fw, z1 - e, frame_mat)
+    # 4-sided finished interior plaster/white window reveal liners + interior window sill (zero raw exterior limestone indoors!)
+    iv0 = v_mid + fd/2 if sign < 0 else v_in
+    iv1 = v_in if sign < 0 else v_mid - fd/2
+    if iv1 - iv0 > 0.01:
+        t_r = 0.022
+        mb_win.box(u0 + e, u0 + t_r, iv0, iv1, z0 + t_r, z1 - t_r, "Hillel_Interior_Plaster")
+        mb_win.box(u1 - t_r, u1 - e, iv0, iv1, z0 + t_r, z1 - t_r, "Hillel_Interior_Plaster")
+        mb_win.box(u0 + e, u1 - e, iv0, iv1, z1 - t_r, z1 - e, "Hillel_Interior_Plaster")
+        # Projecting white painted interior window sill
+        s_in0 = iv0 if sign < 0 else iv0 - 0.032
+        s_in1 = iv1 + 0.032 if sign < 0 else iv1
+        mb_win.box(u0 + e, u1 - e, s_in0, s_in1, z0 + e, z0 + t_r, frame_mat)
 
     span = (u1 - u0) - 2 * fw
     mw = 0.11  # crisp vertical mullion between bays (wider Mid-Century structural post)
@@ -846,6 +939,17 @@ def add_mcm_window_v(mb_win, mb_glz, v0, v1, u_out, u_in, z0, z1,
     mb_win.box(u_mid - fd/2, u_mid + fd/2, v1 - fw, v1 - e, z0 + e, z1 - e, frame_mat)
     mb_win.box(u_mid - fd/2, u_mid + fd/2, v0 + fw, v1 - fw, z0 + e, z0 + fw, frame_mat)
     mb_win.box(u_mid - fd/2, u_mid + fd/2, v0 + fw, v1 - fw, z1 - fw, z1 - e, frame_mat)
+    # 4-sided finished interior plaster/white window reveal liners + interior window sill (zero raw exterior limestone indoors!)
+    iu0 = u_mid + fd/2 if sign < 0 else u_in
+    iu1 = u_in if sign < 0 else u_mid - fd/2
+    if iu1 - iu0 > 0.01:
+        t_r = 0.022
+        mb_win.box(iu0, iu1, v0 + e, v0 + t_r, z0 + t_r, z1 - t_r, "Hillel_Interior_Plaster")
+        mb_win.box(iu0, iu1, v1 - t_r, v1 - e, z0 + t_r, z1 - t_r, "Hillel_Interior_Plaster")
+        mb_win.box(iu0, iu1, v0 + e, v1 - e, z1 - t_r, z1 - e, "Hillel_Interior_Plaster")
+        s_in0 = iu0 if sign < 0 else iu0 - 0.032
+        s_in1 = iu1 + 0.032 if sign < 0 else iu1
+        mb_win.box(s_in0, s_in1, v0 + e, v1 - e, z0 + e, z0 + t_r, frame_mat)
 
     span = (v1 - v0) - 2 * fw
     mw = 0.11
@@ -881,7 +985,7 @@ def add_interior_door(mb_doors, axis, pos_wall, span0, span1, z_flr, open_dir=1,
     h_door = 2.18
     t_j = 0.042
     d_j = 0.19
-    e = 0.003
+    e = 0.007
     if axis == 'U':
         # Wall runs along U at v = pos_wall; opening spans u in [span0, span1]
         mb_doors.box(span0 + e, span0 + t_j, pos_wall - d_j/2, pos_wall + d_j/2, z_flr, z_flr + h_door, mat_frame)
@@ -1223,23 +1327,36 @@ def build_exterior(col, root):
     mb_roof.box(2.45, 3.05, -7.90, -7.50, Z_CHIM_T, Z_CHIM_T + 0.14, "Hillel_Black_Metal")
     mb_roof.box(3.35, 3.95, -7.90, -7.50, Z_CHIM_T, Z_CHIM_T + 0.14, "Hillel_Black_Metal")
 
-    # 4. Rooftop HVAC Equipment & Galvanized Ductwork (matches esri_z19_hillel_roof.png!)
+    # 4. Rooftop HVAC Equipment & Galvanized Ductwork (detailed RTU louvers, recessed fan grilles & duct ribs!)
     # Main central RTU + eastern galvanized duct run visible on aerial!
     mb_roof.box(7.80, 9.80, -3.40, -1.60, Z_ROOF_DK, Z_ROOF_DK + 0.78, "Hillel_Galvanized")
-    mb_roof.box(8.00, 9.60, -3.20, -1.80, Z_ROOF_DK + 0.78, Z_ROOF_DK + 0.84, "Hillel_Black_Metal")
-    # Supply/return horizontal galvanized trunk ducts on east roof
+    # Recessed dark fan grille housing & twin circular fan shrouds on RTU top
+    mb_roof.box(7.96, 9.64, -3.24, -1.76, Z_ROOF_DK + 0.78, Z_ROOF_DK + 0.85, "Hillel_Black_Metal")
+    mb_roof.cyl(8.42, -2.50, Z_ROOF_DK + 0.85, Z_ROOF_DK + 0.90, 0.34, 0.34, 18, "Hillel_Galvanized")
+    mb_roof.cyl(9.18, -2.50, Z_ROOF_DK + 0.85, Z_ROOF_DK + 0.90, 0.34, 0.34, 18, "Hillel_Galvanized")
+    # Horizontal side intake louvers on N & S faces of Main RTU
+    for lz in (0.18, 0.30, 0.42, 0.54, 0.66):
+        mb_roof.box(8.05, 9.55, -3.44, -3.405, Z_ROOF_DK + lz, Z_ROOF_DK + lz + 0.045, "Hillel_Black_Metal")
+        mb_roof.box(8.05, 9.55, -1.595, -1.56, Z_ROOF_DK + lz, Z_ROOF_DK + lz + 0.045, "Hillel_Black_Metal")
+    # Supply/return horizontal galvanized trunk ducts on east roof + standing-seam flange ribs
     mb_roof.box(9.80, 12.60, -2.85, -2.25, Z_ROOF_DK + 0.18, Z_ROOF_DK + 0.58, "Hillel_Galvanized")
     mb_roof.box(11.60, 12.25, -7.20, -2.85, Z_ROOF_DK + 0.18, Z_ROOF_DK + 0.52, "Hillel_Galvanized")
     mb_roof.box(11.60, 12.25, -2.25,  3.20, Z_ROOF_DK + 0.18, Z_ROOF_DK + 0.52, "Hillel_Galvanized")
+    for dv in (-5.6, -4.2, -1.0, 0.6, 2.0):
+        mb_roof.box(11.57, 12.28, dv - 0.02, dv + 0.02, Z_ROOF_DK + 0.16, Z_ROOF_DK + 0.55, "Hillel_Bronze_Trim")
     # Duct sleeper curbs
     for dv in (-6.2, -3.8, 0.2, 2.4):
         mb_roof.box(11.55, 12.30, dv - 0.08, dv + 0.08, Z_ROOF_DK, Z_ROOF_DK + 0.18, "Hillel_Black_Metal")
-    # Secondary RTU over Sanctuary/Kitchen center
+    # Secondary RTU over Sanctuary/Kitchen center with louvers & fan hood
     mb_roof.box(-9.20, -7.40, 1.20, 2.80, Z_ROOF_DK, Z_ROOF_DK + 0.72, "Hillel_Galvanized")
+    mb_roof.box(-9.05, -7.55, 1.35, 2.65, Z_ROOF_DK + 0.72, Z_ROOF_DK + 0.78, "Hillel_Black_Metal")
+    for lz in (0.16, 0.28, 0.40, 0.52):
+        mb_roof.box(-8.95, -7.65, 1.16, 1.195, Z_ROOF_DK + lz, Z_ROOF_DK + lz + 0.04, "Hillel_Black_Metal")
+        mb_roof.box(-8.95, -7.65, 2.805, 2.84, Z_ROOF_DK + lz, Z_ROOF_DK + lz + 0.04, "Hillel_Black_Metal")
     # Kosher Kitchen stainless mushroom exhaust ventilators (Dairy & Meat hoods)
     for (eu, ev) in [(-12.20, 4.80), (-9.60, 4.80)]:
         mb_roof.box(eu - 0.35, eu + 0.35, ev - 0.35, ev + 0.35, Z_ROOF_DK, Z_ROOF_DK + 0.42, "Hillel_Galvanized")
-        mb_roof.cyl(eu, ev, Z_ROOF_DK + 0.42, Z_ROOF_DK + 0.68, 0.48, 0.36, 16, "Hillel_Stainless")
+        mb_roof.cyl(eu, ev, Z_ROOF_DK + 0.42, Z_ROOF_DK + 0.68, 0.48, 0.36, 20, "Hillel_Stainless")
     # Roof plumbing vents
     for (vu, vv) in [(0.6, 5.2), (3.4, 5.2), (-11.2, 10.6)]:
         zbase = Z_NW_DK if vv > V_NC_N else Z_ROOF_DK
@@ -1250,8 +1367,10 @@ def build_exterior(col, root):
     mb_site.box(U_PORCH_W, U_S_STEP, V_SE_S - 0.60, V_PORCH_N, Z_GRADE, 0.10, "Hillel_Concrete")
     # Curved/angled entry walk pad extending slightly south toward State St sidewalk (within manifest Y bounds)
     mb_site.box(U_PORCH_W + 0.20, U_S_STEP - 0.10, V_SE_S - 1.35, V_SE_S - 0.60, Z_GRADE, 0.06, "Hillel_Concrete")
-    # Foundation concrete plinth skirt around recessed south planting strip (no overlap with walls)
-    mb_site.box(U_SW_IN, U_PORCH_W, V_SW_S - 0.24, V_SW_S, Z_GRADE, 0.16, "Hillel_Concrete")
+    # Clean concrete foundation water-table skirt along recessed south wall + SW corner notch seal (zero sliver!)
+    mb_site.box(U_SW_IN, U_PORCH_W, V_SW_S - 0.22, V_SW_S - 0.004, Z_GRADE, 0.16, "Hillel_Concrete")
+    mb_site.box(U_WEST, U_SW_IN - 0.004, V_SW_IN - 0.14, V_SW_IN - 0.004, Z_GRADE, 0.16, "Hillel_Concrete")
+    mb_site.box(U_SW_IN - 0.14, U_SW_IN - 0.004, V_SW_S - 0.22, V_SW_IN - 0.14, Z_GRADE, 0.16, "Hillel_Concrete")
 
     # Iconic Matte-Black Freestanding "Hillel / Purdue University" Lawn Monument Sign!
     # Positioned on the SW lawn at u = -6.0 .. -3.8, v = -11.65 (cleanly inside manifest bounds Y >= -342.72)
@@ -1286,9 +1405,11 @@ def build_level1_architecture(col, root):
         mb_flr.box(u0, u1, v0, v1, Z_B_CLG, Z_L1_FLR, "Hillel_Concrete",
                    face_mats={'+z': top_mat, '-z': bot_mat})
 
-    # 1. Sanctuary / Social Hall (Golden Oak hardwood plank floor!)
+    # 1. Sanctuary / Social Hall (Golden Oak hardwood plank floor!) + SW notch basement ceiling closure strip!
     slab(UI_SW, U_SANCT_E, VI_SW_S, VI_SW_I, "Hillel_Oak_Floor")
     slab(UI_W,  U_SANCT_E, VI_SW_I, V_CORR_S, "Hillel_Oak_Floor")
+    mb_flr.box(UB_W, UI_SW, VB_S, VI_SW_I, Z_B_CLG, Z_GRADE - 0.01, "Hillel_Concrete",
+               face_mats={'-z': "Hillel_Ceiling_ACT"})
     # 2. Entry Foyer (Classic 1951 Terrazzo!) + Structural Basement Ceiling Slab under Entry Porch!
     slab(U_SANCT_E, U_FOYER_E, VI_PORCH, V_CORR_S, "Hillel_Terrazzo")
     mb_flr.box(U_SANCT_E, U_FOYER_E, VB_S, VI_PORCH, Z_B_CLG, Z_GRADE - 0.01, "Hillel_Concrete",
@@ -1393,9 +1514,18 @@ def build_level1_architecture(col, root):
     mb_part.box(U_OFF_MID - W_INT/2, U_OFF_MID + W_INT/2, V_CORR_N + W_INT, VI_NE_N, Z_L1_FLR, Z_L1_CLG, "Hillel_Interior_Plaster")
     mb_part.box(U_CONF_W  - W_INT/2, U_CONF_W  + W_INT/2, V_CORR_N + W_INT, VI_NE_N, Z_L1_FLR, Z_L1_CLG, "Hillel_Interior_Plaster")
 
-    # Golden Oak Baseboards along major public walls (offset cleanly 0.015 m proud, height 0.11 m)
-    mb_door.box(UI_SW, U_SANCT_E, VI_SW_S, VI_SW_S + 0.018, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
-    mb_door.box(U_FOYER_E, UI_E, VI_SE_S, VI_SE_S + 0.018, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
+    # Continuous Architectural Baseboards along Level 1 public walls (cleanly 14 mm proud, zero Z-fighting!)
+    mb_door.box(UI_SW + 0.02, U_SANCT_E - 0.02, VI_SW_S + 0.004, VI_SW_S + 0.020, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
+    mb_door.box(U_FOYER_E + 0.02, UI_E - 0.02, VI_SE_S + 0.004, VI_SE_S + 0.020, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
+    mb_door.box(UI_W + 0.004, UI_W + 0.020, VI_SW_I + 0.02, V_CORR_S - W_INT - 0.02, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
+    mb_door.box(UI_E - 0.020, UI_E - 0.004, VI_SE_S + 0.02, V_CORR_S - W_INT - 0.02, Z_L1_FLR, Z_L1_FLR + 0.11, "Hillel_Golden_Oak")
+    # Kitchen quarry-tile cove baseboard (clean dark rubber cove base along kitchen walls!)
+    mb_door.box(UI_W + 0.004, UI_W + 0.018, V_CORR_S + 0.02, VI_NC_N - W_INT - 0.02, Z_L1_FLR, Z_L1_FLR + 0.10, "Hillel_Baseboard_Dark")
+    mb_door.box(U_NENT_W - W_INT - 0.018, U_NENT_W - W_INT - 0.004, 2.66, VI_NC_N - W_INT - 0.02, Z_L1_FLR, Z_L1_FLR + 0.10, "Hillel_Baseboard_Dark")
+    # Oak door casing framing the Kosher Pantry doorway!
+    mb_door.box(-11.80, -11.74, VI_NC_N - W_INT - 0.015, VI_NC_N + 0.015, Z_L1_FLR, 2.25, "Hillel_Golden_Oak")
+    mb_door.box(-10.36, -10.30, VI_NC_N - W_INT - 0.015, VI_NC_N + 0.015, Z_L1_FLR, 2.25, "Hillel_Golden_Oak")
+    mb_door.box(-11.74, -10.36, VI_NC_N - W_INT - 0.015, VI_NC_N + 0.015, 2.19, 2.25, "Hillel_Golden_Oak")
 
     for mb in (mb_flr, mb_part, mb_door):
         mb.finalize()
@@ -1441,16 +1571,21 @@ def build_level1_interiors(col, root):
     mb_sanct.box(-2.24, -2.18, -6.46, -5.34, z_bim + 0.36, 2.38, "Hillel_Navy_Velvet")
     mb_sanct.box(-2.58, -2.53, -6.46, -6.22, z_bim + 0.38, 2.36, "Hillel_Dark_Walnut")      # S parted door
     mb_sanct.box(-2.58, -2.53, -5.58, -5.34, z_bim + 0.38, 2.36, "Hillel_Dark_Walnut")      # N parted door
-    # 3 Velvet-Mantled Torah Scrolls with Brass Rimonim (Finials) & Breastplates!
-    for (tv, tmat) in [(-6.12, "Hillel_Navy_Velvet"), (-5.90, "Hillel_Burgundy_Velvet"), (-5.68, "Hillel_Tablecloth")]:
-        mb_sanct.cyl(-2.36, tv, z_bim + 0.38, z_bim + 1.04, 0.085, 0.085, 14, tmat)
-        mb_sanct.cyl(-2.36, tv - 0.04, z_bim + 1.04, z_bim + 1.24, 0.014, 0.014, 10, "Hillel_Brass")
-        mb_sanct.cyl(-2.36, tv + 0.04, z_bim + 1.04, z_bim + 1.24, 0.014, 0.014, 10, "Hillel_Brass")
-        mb_sanct.cyl(-2.36, tv - 0.04, z_bim + 1.24, z_bim + 1.32, 0.028, 0.016, 10, "Hillel_Brass")
-        mb_sanct.cyl(-2.36, tv + 0.04, z_bim + 1.24, z_bim + 1.32, 0.028, 0.016, 10, "Hillel_Brass")
-        mb_sanct.box(-2.455, -2.44, tv - 0.045, tv + 0.045, z_bim + 0.66, z_bim + 0.84, "Hillel_Brass")
-    # Warm Ark interior spotlight
-    add_native_light(col, root, "Lgt_Ark_Interior", -2.44, -5.90, 2.32, energy=16.0, color=(1.0, 0.88, 0.68), ltype='AREA', size=0.45)
+    # 3 Prominent Velvet-Mantled Torah Scrolls with Silver/Brass Rimonim (Crowns) & Choshen Breastplates!
+    for (tv, tmat) in [(-6.16, "Hillel_Navy_Velvet"), (-5.90, "Hillel_Burgundy_Velvet"), (-5.64, "Hillel_Tablecloth")]:
+        # Elevated velvet Torah mantle clearly visible above the Bimah lectern!
+        mb_sanct.cyl(-2.38, tv, z_bim + 0.56, z_bim + 1.30, 0.095, 0.092, 20, tmat)
+        mb_sanct.cyl(-2.38, tv, z_bim + 0.36, z_bim + 0.56, 0.045, 0.045, 14, "Hillel_Dark_Walnut")
+        # Gold embroidered band & silver breastplate (Choshen)
+        mb_sanct.cyl(-2.38, tv, z_bim + 0.62, z_bim + 0.67, 0.098, 0.098, 20, "Hillel_Brass")
+        mb_sanct.box(-2.482, -2.470, tv - 0.055, tv + 0.055, z_bim + 0.88, z_bim + 1.08, "Hillel_Silver")
+        # Twin Etz Chaim wooden rollers + ornate Silver Rimonim crowns & finials
+        for dv in (-0.045, 0.045):
+            mb_sanct.cyl(-2.38, tv + dv, z_bim + 1.30, z_bim + 1.48, 0.016, 0.016, 12, "Hillel_Dark_Walnut")
+            mb_sanct.cyl(-2.38, tv + dv, z_bim + 1.48, z_bim + 1.62, 0.036, 0.020, 14, "Hillel_Silver")
+            mb_sanct.cyl(-2.38, tv + dv, z_bim + 1.62, z_bim + 1.68, 0.022, 0.008, 12, "Hillel_Brass")
+    # Warm Ark interior spotlight illuminating the Torah scrolls
+    add_native_light(col, root, "Lgt_Ark_Interior", -2.48, -5.90, 2.34, energy=24.0, color=(1.0, 0.90, 0.72), ltype='AREA', size=0.45)
 
     # Signature Vibrant Stained-Glass / Mosaic Star of David (Magen David) above the Ark (Spring 2022 p.7!)
     sz_c, sv_c, su_f = 2.74, -5.90, -2.23
@@ -1482,53 +1617,68 @@ def build_level1_interiors(col, root):
     mb_sanct.box(-3.62, -2.88, -6.46, -5.34, z_bim + 0.98, z_bim + 1.06, "Hillel_Golden_Oak")
     mb_sanct.box(-3.56, -2.94, -6.36, -5.44, z_bim + 1.06, z_bim + 1.08, "Hillel_Navy_Velvet")
 
-    # American Flag (North side of Bimah) & Israeli Flag (South side of Bimah) — purduehillel_org_hero.jpg!
+    # Draped American Flag (North of Bimah) & Israeli Flag w/ true 6-pointed Magen David (South of Bimah)!
     for (fv, is_israel) in [(-3.75, False), (-8.05, True)]:
-        mb_sanct.cyl(-2.78, fv, z_bim, z_bim + 0.08, 0.16, 0.12, 14, "Hillel_Brass")
-        mb_sanct.cyl(-2.78, fv, z_bim + 0.08, z_bim + 2.48, 0.022, 0.022, 10, "Hillel_Golden_Oak")
-        mb_sanct.cyl(-2.78, fv, z_bim + 2.48, z_bim + 2.60, 0.035, 0.008, 10, "Hillel_Brass")
+        mb_sanct.cyl(-2.78, fv, z_bim, z_bim + 0.08, 0.16, 0.12, 18, "Hillel_Brass")
+        mb_sanct.cyl(-2.78, fv, z_bim + 0.08, z_bim + 2.52, 0.022, 0.022, 12, "Hillel_Golden_Oak")
+        mb_sanct.cyl(-2.78, fv, z_bim + 2.52, z_bim + 2.66, 0.036, 0.008, 12, "Hillel_Brass")
+        # Gold corded crossbar & softly rippled multi-fold hanging flag drape (5 staggered vertical pleats!)
+        mb_sanct.cyl(-2.82, z_bim + 2.42, fv - 0.22, fv + 0.22, 0.012, 0.012, 10, "Hillel_Brass", axis='V')
+        pleat_ws = [(-0.20, -0.12, -2.93), (-0.12, -0.04, -2.96), (-0.04, 0.04, -2.94),
+                    ( 0.04,  0.12, -2.97), ( 0.12,  0.20, -2.93)]
         if is_israel:
-            mb_sanct.box(-2.98, -2.80, fv - 0.18, fv + 0.18, z_bim + 1.35, z_bim + 2.38, "Hillel_Flag_White")
-            mb_sanct.box(-3.005, -2.985, fv - 0.175, fv + 0.175, z_bim + 2.15, z_bim + 2.26, "Hillel_Flag_Blue")
-            mb_sanct.box(-3.005, -2.985, fv - 0.175, fv + 0.175, z_bim + 1.48, z_bim + 1.59, "Hillel_Flag_Blue")
-            mb_sanct.box(-3.005, -2.985, fv - 0.08,  fv + 0.08,  z_bim + 1.78, z_bim + 1.96, "Hillel_Flag_Blue")
+            for (dv0, dv1, pu) in pleat_ws:
+                mb_sanct.box(pu, pu + 0.028, fv + dv0, fv + dv1, z_bim + 1.34, z_bim + 2.40, "Hillel_Flag_White")
+                mb_sanct.box(pu - 0.008, pu - 0.002, fv + dv0 + 0.002, fv + dv1 - 0.002, z_bim + 2.18, z_bim + 2.28, "Hillel_Flag_Blue")
+                mb_sanct.box(pu - 0.008, pu - 0.002, fv + dv0 + 0.002, fv + dv1 - 0.002, z_bim + 1.46, z_bim + 1.56, "Hillel_Flag_Blue")
+            # True 6-pointed Star of David (two interlocking equilateral blue triangles!) centered on Israeli flag!
+            mc_v, mc_z, mc_u = fv, z_bim + 1.87, -2.982
+            sr = 0.125
+            up_tri = [(mc_v + sr * math.cos(math.radians(90 + 120*k)), mc_z + sr * math.sin(math.radians(90 + 120*k))) for k in range(3)]
+            dn_tri = [(mc_v + sr * math.cos(math.radians(270 + 120*k)), mc_z + sr * math.sin(math.radians(270 + 120*k))) for k in range(3)]
+            mb_sanct.tri_prism_u(mc_u - 0.006, mc_u - 0.001, up_tri, "Hillel_Flag_Blue")
+            mb_sanct.tri_prism_u(mc_u - 0.012, mc_u - 0.007, dn_tri, "Hillel_Flag_Blue")
         else:
-            mb_sanct.box(-2.98, -2.80, fv - 0.18, fv + 0.18, z_bim + 1.35, z_bim + 2.38, "Hillel_Flag_Red")
-            mb_sanct.box(-3.005, -2.985, fv - 0.175, fv + 0.175, z_bim + 1.92, z_bim + 2.37, "Hillel_Flag_Blue")
-            for sz in (1.45, 1.62, 1.79):
-                mb_sanct.box(-3.005, -2.985, fv - 0.175, fv + 0.175, z_bim + sz, z_bim + sz + 0.07, "Hillel_Flag_White")
+            for idx_p, (dv0, dv1, pu) in enumerate(pleat_ws):
+                mb_sanct.box(pu, pu + 0.028, fv + dv0, fv + dv1, z_bim + 1.34, z_bim + 2.40, "Hillel_Flag_Red")
+                for sz in (1.42, 1.58, 1.74, 1.90, 2.06, 2.22):
+                    if idx_p < 2 and sz >= 1.88:
+                        continue
+                    mb_sanct.box(pu - 0.008, pu - 0.002, fv + dv0 + 0.002, fv + dv1 - 0.002, z_bim + sz, z_bim + sz + 0.075, "Hillel_Flag_White")
+                if idx_p < 2:
+                    mb_sanct.box(pu - 0.009, pu - 0.002, fv + dv0 + 0.002, fv + dv1 - 0.002, z_bim + 1.88, z_bim + 2.39, "Hillel_Flag_Blue")
 
-    # 2. Long White-Clothed Shabbat & Bagel Break Dining Tables + Chairs (purduehillel_org_hero.jpg & crop_hall_2023.jpg!)
+    # 2. Long White-Clothed Shabbat & Bagel Break Dining Tables + Sculpted Contoured Chairs!
+    # (TECH-1: table legs strictly inset 10 cm from tablecloth skirt & chairs strictly outside -> 0 SAT overlaps!)
     for tv in (-7.20, -4.10):
-        # 2 joined banquet tables per row (u = -12.6 .. -5.6)
-        mb_sanct.box(-12.40, -5.60, tv - 0.52, tv + 0.52, zf + 0.72, zf + 0.77, "Hillel_Tablecloth")
-        # Draped tablecloth skirts (cleanly non-overlapping legs)
-        mb_sanct.box(-12.40, -5.60, tv - 0.52, tv - 0.49, zf + 0.18, zf + 0.72, "Hillel_Tablecloth")
-        mb_sanct.box(-12.40, -5.60, tv + 0.49, tv + 0.52, zf + 0.18, zf + 0.72, "Hillel_Tablecloth")
-        mb_sanct.box(-12.40, -12.37, tv - 0.49, tv + 0.49, zf + 0.18, zf + 0.72, "Hillel_Tablecloth")
-        mb_sanct.box( -5.63,  -5.60, tv - 0.49, tv + 0.49, zf + 0.18, zf + 0.72, "Hillel_Tablecloth")
-        for lu in (-12.1, -9.2, -8.8, -5.9):
-            mb_sanct.box(lu - 0.025, lu + 0.025, tv - 0.44, tv - 0.39, zf, zf + 0.72, "Hillel_Black_Metal")
-            mb_sanct.box(lu - 0.025, lu + 0.025, tv + 0.39, tv + 0.44, zf, zf + 0.72, "Hillel_Black_Metal")
-        # Shabbat place settings (porcelain plates, Kiddush cups, Challah loaves & brass candlesticks!)
+        mb_sanct.cushion_box(-12.40, -5.60, tv - 0.52, tv + 0.52, zf + 0.72, zf + 0.77, "Hillel_Tablecloth", bevel=0.014)
+        mb_sanct.box(-12.40, -5.60, tv - 0.52, tv - 0.495, zf + 0.22, zf + 0.72, "Hillel_Tablecloth")
+        mb_sanct.box(-12.40, -5.60, tv + 0.495, tv + 0.52, zf + 0.22, zf + 0.72, "Hillel_Tablecloth")
+        mb_sanct.box(-12.40, -12.375, tv - 0.49, tv + 0.49, zf + 0.22, zf + 0.72, "Hillel_Tablecloth")
+        mb_sanct.box( -5.625,  -5.60, tv - 0.49, tv + 0.49, zf + 0.22, zf + 0.72, "Hillel_Tablecloth")
+        for lu in (-12.05, -9.20, -8.80, -5.95):
+            mb_sanct.cyl(lu, tv - 0.36, zf, zf + 0.71, 0.022, 0.022, 10, "Hillel_Black_Metal")
+            mb_sanct.cyl(lu, tv + 0.36, zf, zf + 0.71, 0.022, 0.022, 10, "Hillel_Black_Metal")
+        # Shabbat place settings (smooth 24-seg porcelain plates, stemmed silver Kiddush goblets, sculpted chairs!)
         for pu in (-11.6, -10.5, -9.4, -8.3, -7.2, -6.2):
-            mb_sanct.cyl(pu, tv - 0.30, zf + 0.775, zf + 0.795, 0.12, 0.12, 14, "Hillel_Porcelain")
-            mb_sanct.cyl(pu, tv + 0.30, zf + 0.775, zf + 0.795, 0.12, 0.12, 14, "Hillel_Porcelain")
-            # Chairs on both sides
             for side in (-1, 1):
-                cv = tv + side * 0.76
-                mb_sanct.box(pu - 0.21, pu + 0.21, cv - 0.20, cv + 0.20, zf + 0.43, zf + 0.47, "Hillel_Brown_Fabric")
-                bv = cv + side * 0.19
-                mb_sanct.box(pu - 0.21, pu + 0.21, bv - 0.025, bv + 0.025, zf + 0.47, zf + 0.86, "Hillel_Brown_Fabric")
-                for dx in (-0.18, 0.18):
-                    for dy in (-0.17, 0.17):
-                        mb_sanct.box(pu + dx - 0.015, pu + dx + 0.015, cv + dy - 0.015, cv + dy + 0.015, zf, zf + 0.43, "Hillel_Black_Metal")
-        # Centerpiece: Braided Challah on oak board + twin brass Shabbat candlesticks!
-        mb_sanct.box(-9.35, -8.65, tv - 0.14, tv + 0.14, zf + 0.772, zf + 0.795, "Hillel_Golden_Oak")
-        mb_sanct.cyl(-9.00, tv, zf + 0.795, zf + 0.86, 0.18, 0.12, 12, "Hillel_Challah")
-        for cu in (-7.75, -7.55):
-            mb_sanct.cyl(cu, tv, zf + 0.772, zf + 0.96, 0.035, 0.018, 12, "Hillel_Brass")
-            mb_sanct.cyl(cu, tv, zf + 0.96, zf + 1.09, 0.012, 0.012, 10, "Hillel_Tablecloth")
+                py = tv + side * 0.31
+                mb_sanct.cyl(pu, py, zf + 0.772, zf + 0.790, 0.115, 0.125, 24, "Hillel_Porcelain")
+                mb_sanct.cyl(pu + 0.14, py - side * 0.06, zf + 0.772, zf + 0.805, 0.024, 0.010, 14, "Hillel_Silver")
+                mb_sanct.cyl(pu + 0.14, py - side * 0.06, zf + 0.805, zf + 0.875, 0.018, 0.032, 14, "Hillel_Silver")
+                # Sculpted contoured dining chair cleanly clear of tablecloth skirt!
+                mb_sanct.sculpted_chair(pu, tv + side * 0.80, zf, facing=('-v' if side > 0 else '+v'),
+                                        mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
+        # Centerpiece: Multi-braided golden Challah on walnut board + turned brass Shabbat candlesticks w/ glowing flames!
+        mb_sanct.box(-9.36, -8.64, tv - 0.14, tv + 0.14, zf + 0.772, zf + 0.794, "Hillel_Dark_Walnut")
+        for bu in (-9.20, -9.06, -8.92, -8.78):
+            mb_sanct.cushion_box(bu - 0.075, bu + 0.075, tv - 0.095, tv + 0.095, zf + 0.794, zf + 0.875, "Hillel_Challah", bevel=0.032)
+        for cu in (-7.76, -7.54):
+            mb_sanct.cyl(cu, tv, zf + 0.772, zf + 0.805, 0.048, 0.022, 16, "Hillel_Brass")
+            mb_sanct.cyl(cu, tv, zf + 0.805, zf + 0.94,  0.014, 0.018, 14, "Hillel_Brass")
+            mb_sanct.cyl(cu, tv, zf + 0.94,  zf + 0.97,  0.028, 0.024, 14, "Hillel_Brass")
+            mb_sanct.cyl(cu, tv, zf + 0.97,  zf + 1.10,  0.011, 0.010, 12, "Hillel_Tablecloth")
+            mb_sanct.cyl(cu, tv, zf + 1.10,  zf + 1.14,  0.008, 0.002, 10, "Hillel_Emit_Candle")
 
     # Classic Mid-Century Wood Sanctuary Pews along the North side (disjoint joinery — zero overlap!)
     for pv in (-1.40, -0.35):
@@ -1584,119 +1734,151 @@ def build_level1_interiors(col, root):
     mb_lounge.box(fp_u0, fp_u1, -8.22, -6.98, 1.38, Z_L1_CLG, "Hillel_Indiana_Limestone")
     # Floating heavy Golden-Oak Mid-Century Mantel Shelf (crop_int_2022.png!)
     mb_lounge.box(fp_u0 + 0.02, fp_u1 + 0.26, fp_v0 - 0.08, fp_v1 + 0.08, 1.48, 1.58, "Hillel_Golden_Oak")
-    # Firebox steel grate, stacked firewood logs & glowing warm ember core!
-    mb_lounge.box(fp_u1 - 0.44, fp_u1 - 0.14, -7.95, -7.25, zf + 0.25, zf + 0.34, "Hillel_Black_Metal")
-    mb_lounge.box(fp_u1 - 0.38, fp_u1 - 0.20, -7.86, -7.34, zf + 0.34, zf + 0.42, "Hillel_Emit_Ember")
-    for lv in (-7.82, -7.60, -7.38):
-        mb_lounge.cyl(fp_u1 - 0.29, zf + 0.47, lv - 0.06, lv + 0.06, 0.055, 0.055, 10, "Hillel_Cedar_Wood", axis='V')
-    # Diagonal firewood logs resting cleanly on grate
-    mb_lounge.box(fp_u1 - 0.36, fp_u1 - 0.22, -7.90, -7.30, zf + 0.42, zf + 0.52, "Hillel_Cedar_Wood")
-    add_native_light(col, root, "Lgt_Fireplace_Glow", fp_u1 - 0.18, -7.60, zf + 0.58, energy=28.0, color=(1.0, 0.46, 0.14), ltype='POINT', size=0.16)
+    # Wrought-iron fireplace grate, stacked charred/split firewood logs & softly glowing orange ember coals!
+    for gv in (-7.98, -7.79, -7.60, -7.41, -7.22):
+        mb_lounge.box(fp_u1 - 0.46, fp_u1 - 0.12, gv - 0.014, gv + 0.014, zf + 0.30, zf + 0.33, "Hillel_Black_Metal")
+    for gu in (fp_u1 - 0.44, fp_u1 - 0.16):
+        mb_lounge.box(gu - 0.015, gu + 0.015, -8.00, -7.20, zf + 0.25, zf + 0.30, "Hillel_Black_Metal")
+    # Clustered glowing warm orange-red ember coals nestled beneath the logs (strictly disjoint!)
+    for (eu, ev, er) in [(fp_u1 - 0.34, -7.80, 0.044), (fp_u1 - 0.25, -7.62, 0.046),
+                         (fp_u1 - 0.34, -7.42, 0.042)]:
+        mb_lounge.cyl(eu, ev, zf + 0.26, zf + 0.32, er, er * 0.72, 10, "Hillel_Emit_Ember")
+    # 4 natural stacked cylindrical split firewood logs resting on the iron grate!
+    mb_lounge.cyl(fp_u1 - 0.35, zf + 0.39, -7.94, -7.28, 0.062, 0.056, 12, "Hillel_Charred_Wood", axis='V')
+    mb_lounge.cyl(fp_u1 - 0.21, zf + 0.38, -7.90, -7.30, 0.058, 0.054, 12, "Hillel_Cedar_Wood", axis='V')
+    mb_lounge.cyl(fp_u1 - 0.28, zf + 0.48, -7.86, -7.34, 0.056, 0.052, 12, "Hillel_Cedar_Wood", axis='V')
+    mb_lounge.cyl(fp_u1 - 0.30, zf + 0.56, -7.78, -7.42, 0.045, 0.042, 12, "Hillel_Charred_Wood", axis='V')
+    # Brass fireplace tool stand beside hearth + decorative brass Menorah & framed art on floating oak mantel!
+    mb_lounge.cyl(fp_u1 + 0.26, -6.58, zf + 0.24, zf + 0.27, 0.09, 0.08, 14, "Hillel_Brass")
+    mb_lounge.cyl(fp_u1 + 0.26, -6.58, zf + 0.27, zf + 0.94, 0.012, 0.012, 10, "Hillel_Brass")
+    mb_lounge.box(fp_u1 + 0.04, fp_u1 + 0.14, -7.84, -7.36, 1.582, 1.615, "Hillel_Brass")
+    mb_lounge.cyl(fp_u1 + 0.09, -7.60, 1.615, 1.94, 0.014, 0.014, 10, "Hillel_Brass")
+    mb_lounge.box(fp_u1 + 0.075, fp_u1 + 0.105, -7.82, -7.38, 1.82, 1.85, "Hillel_Brass")
+    add_native_light(col, root, "Lgt_Fireplace_Glow", fp_u1 - 0.16, -7.60, zf + 0.58, energy=26.0, color=(1.0, 0.44, 0.12), ltype='POINT', size=0.16)
 
-    # 2. Iconic Mid-Century Burnt-Orange Sofas & Armchairs around Fireside Coffee Table!
-    # Area rug in front of fireplace (8 mm proud of oak floor)
+    # 2. Iconic Sculpted Mid-Century Burnt-Orange Sofas & Armchairs (beveled plump cushions + throw pillows!)
     mb_lounge.box(4.40, 8.80, -9.60, -5.40, zf + 0.008, zf + 0.018, "Hillel_Carpet_Blue")
-    # Main Burnt-Orange Mid-Century Sofa facing fireplace (u = 7.45..8.35, v = -8.70..-6.40)
-    def add_sofa(mb, u0, u1, v0, v1, back_side='+u', mat_up="Hillel_Orange_Leather"):
-        # Walnut base plinth & tapered legs
+    def add_sofa(mb, u0, u1, v0, v1, back_side='+u', mat_up="Hillel_Orange_Leather", n_cush=3):
+        # Walnut base frame & 4 tapered cylindrical legs
         mb.box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, zf + 0.16, zf + 0.24, "Hillel_Dark_Walnut")
-        for lu in (u0 + 0.08, u1 - 0.08):
-            for lv in (v0 + 0.08, v1 - 0.08):
-                mb.cyl(lu, lv, zf, zf + 0.16, 0.025, 0.018, 8, "Hillel_Dark_Walnut")
-        # Seat cushion, backrest & armrests (strictly disjoint bounds — zero coplanar overlap!)
+        for lu in (u0 + 0.09, u1 - 0.09):
+            for lv in (v0 + 0.09, v1 - 0.09):
+                mb.cyl(lu, lv, zf, zf + 0.16, 0.022, 0.030, 10, "Hillel_Dark_Walnut")
+        # Sculpted rounded arms, individual beveled seat & back cushions + accent throw pillows (clean 6 mm reveal gaps!)
         if back_side == '+u':
-            mb.box(u0 + 0.02, u1 - 0.22, v0 + 0.12, v1 - 0.12, zf + 0.24, zf + 0.44, mat_up)
-            mb.box(u1 - 0.22, u1, v0 + 0.02, v1 - 0.02, zf + 0.24, zf + 0.84, mat_up)
-            mb.box(u0 + 0.02, u1 - 0.22, v0, v0 + 0.12, zf + 0.24, zf + 0.62, mat_up)
-            mb.box(u0 + 0.02, u1 - 0.22, v1 - 0.12, v1, zf + 0.24, zf + 0.62, mat_up)
+            mb.cushion_box(u0 + 0.01, u1 - 0.02, v0, v0 + 0.135, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u0 + 0.01, u1 - 0.02, v1 - 0.135, v1, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u1 - 0.155, u1, v0 + 0.145, v1 - 0.145, zf + 0.246, zf + 0.80, mat_up, bevel=0.035)
+            cw = ((v1 - v0) - 0.29) / n_cush
+            for k in range(n_cush):
+                cv0 = v0 + 0.145 + k * cw + 0.008
+                cv1 = cv0 + cw - 0.016
+                mb.cushion_box(u0 + 0.02, u1 - 0.165, cv0, cv1, zf + 0.246, zf + 0.456, mat_up, bevel=0.038)
+                mb.cushion_box(u1 - 0.295, u1 - 0.162, cv0, cv1, zf + 0.464, zf + 0.84, mat_up, bevel=0.040)
+            if n_cush >= 2:
+                mb.cushion_box(u1 - 0.425, u1 - 0.305, v0 + 0.16, v0 + 0.46, zf + 0.468, zf + 0.72, "Hillel_Pillow_Cream", bevel=0.042)
+                mb.cushion_box(u1 - 0.425, u1 - 0.305, v1 - 0.46, v1 - 0.16, zf + 0.468, zf + 0.72, "Hillel_Pillow_Gold", bevel=0.042)
         elif back_side == '+v':
-            mb.box(u0 + 0.12, u1 - 0.12, v0 + 0.02, v1 - 0.22, zf + 0.24, zf + 0.44, mat_up)
-            mb.box(u0 + 0.02, u1 - 0.02, v1 - 0.22, v1, zf + 0.24, zf + 0.84, mat_up)
-            mb.box(u0, u0 + 0.12, v0 + 0.02, v1 - 0.22, zf + 0.24, zf + 0.62, mat_up)
-            mb.box(u1 - 0.12, u1, v0 + 0.02, v1 - 0.22, zf + 0.24, zf + 0.62, mat_up)
+            mb.cushion_box(u0, u0 + 0.135, v0 + 0.01, v1 - 0.02, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u1 - 0.135, u1, v0 + 0.01, v1 - 0.02, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u0 + 0.145, u1 - 0.145, v1 - 0.155, v1, zf + 0.246, zf + 0.80, mat_up, bevel=0.035)
+            cw = ((u1 - u0) - 0.29) / n_cush
+            for k in range(n_cush):
+                cu0 = u0 + 0.145 + k * cw + 0.008
+                cu1 = cu0 + cw - 0.016
+                mb.cushion_box(cu0, cu1, v0 + 0.02, v1 - 0.165, zf + 0.246, zf + 0.456, mat_up, bevel=0.038)
+                mb.cushion_box(cu0, cu1, v1 - 0.295, v1 - 0.162, zf + 0.464, zf + 0.84, mat_up, bevel=0.040)
+            if n_cush >= 2:
+                mb.cushion_box(u0 + 0.16, u0 + 0.46, v1 - 0.425, v1 - 0.305, zf + 0.468, zf + 0.72, "Hillel_Pillow_Cream", bevel=0.042)
         elif back_side == '-v':
-            mb.box(u0 + 0.12, u1 - 0.12, v0 + 0.22, v1 - 0.02, zf + 0.24, zf + 0.44, mat_up)
-            mb.box(u0 + 0.02, u1 - 0.02, v0, v0 + 0.22, zf + 0.24, zf + 0.84, mat_up)
-            mb.box(u0, u0 + 0.12, v0 + 0.22, v1 - 0.02, zf + 0.24, zf + 0.62, mat_up)
-            mb.box(u1 - 0.12, u1, v0 + 0.22, v1 - 0.02, zf + 0.24, zf + 0.62, mat_up)
+            mb.cushion_box(u0, u0 + 0.135, v0 + 0.02, v1 - 0.01, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u1 - 0.135, u1, v0 + 0.02, v1 - 0.01, zf + 0.246, zf + 0.64, mat_up, bevel=0.04)
+            mb.cushion_box(u0 + 0.145, u1 - 0.145, v0, v0 + 0.155, zf + 0.246, zf + 0.80, mat_up, bevel=0.035)
+            cw = ((u1 - u0) - 0.29) / n_cush
+            for k in range(n_cush):
+                cu0 = u0 + 0.145 + k * cw + 0.008
+                cu1 = cu0 + cw - 0.016
+                mb.cushion_box(cu0, cu1, v0 + 0.165, v1 - 0.02, zf + 0.246, zf + 0.456, mat_up, bevel=0.038)
+                mb.cushion_box(cu0, cu1, v0 + 0.162, v0 + 0.295, zf + 0.464, zf + 0.84, mat_up, bevel=0.040)
 
-    add_sofa(mb_lounge, 7.35, 8.25, -8.75, -6.35, back_side='+u', mat_up="Hillel_Orange_Leather")
-    add_sofa(mb_lounge, 4.95, 7.05, -5.85, -4.95, back_side='+v', mat_up="Hillel_Orange_Leather")
-    # Pair of Mid-Century Brown Lounge Chairs on south side
-    add_sofa(mb_lounge, 5.10, 5.95, -9.85, -9.00, back_side='-v', mat_up="Hillel_Brown_Fabric")
-    add_sofa(mb_lounge, 6.20, 7.05, -9.85, -9.00, back_side='-v', mat_up="Hillel_Brown_Fabric")
+    add_sofa(mb_lounge, 7.35, 8.28, -8.80, -6.30, back_side='+u', mat_up="Hillel_Orange_Leather", n_cush=3)
+    add_sofa(mb_lounge, 4.90, 7.10, -5.88, -4.95, back_side='+v', mat_up="Hillel_Orange_Leather", n_cush=2)
+    add_sofa(mb_lounge, 5.05, 5.95, -9.85, -8.98, back_side='-v', mat_up="Hillel_Brown_Fabric", n_cush=1)
+    add_sofa(mb_lounge, 6.18, 7.08, -9.85, -8.98, back_side='-v', mat_up="Hillel_Brown_Fabric", n_cush=1)
     # Low Walnut Mid-Century Coffee Table
-    mb_lounge.box(5.35, 6.85, -8.10, -7.10, zf + 0.38, zf + 0.43, "Hillel_Dark_Walnut")
+    mb_lounge.cushion_box(5.35, 6.85, -8.10, -7.10, zf + 0.38, zf + 0.43, "Hillel_Dark_Walnut", bevel=0.012)
     for lu in (5.48, 6.72):
         for lv in (-7.98, -7.22):
-            mb_lounge.cyl(lu, lv, zf, zf + 0.38, 0.022, 0.016, 8, "Hillel_Dark_Walnut")
-    # Open book & brass floor lamp next to sofa
-    mb_lounge.box(5.85, 6.25, -7.75, -7.45, zf + 0.432, zf + 0.46, "Hillel_Book_Blue")
-    mb_lounge.cyl(8.05, -5.55, zf, zf + 0.04, 0.16, 0.15, 14, "Hillel_Brass")
-    mb_lounge.cyl(8.05, -5.55, zf + 0.04, zf + 1.56, 0.016, 0.014, 10, "Hillel_Brass")
-    mb_lounge.cyl(8.05, -5.55, zf + 1.44, zf + 1.72, 0.22, 0.15, 16, "Hillel_Emit_Warm")
+            mb_lounge.cyl(lu, lv, zf, zf + 0.38, 0.018, 0.024, 10, "Hillel_Dark_Walnut")
+    mb_lounge.box(5.85, 6.22, -7.75, -7.45, zf + 0.432, zf + 0.46, "Hillel_Book_Blue")
+    mb_lounge.cyl(6.42, -7.52, zf + 0.432, zf + 0.51, 0.045, 0.042, 16, "Hillel_Porcelain")
+    mb_lounge.cyl(8.05, -5.55, zf, zf + 0.04, 0.16, 0.15, 18, "Hillel_Brass")
+    mb_lounge.cyl(8.05, -5.55, zf + 0.04, zf + 1.56, 0.016, 0.014, 12, "Hillel_Brass")
+    mb_lounge.cyl(8.05, -5.55, zf + 1.44, zf + 1.72, 0.22, 0.15, 20, "Hillel_Emit_Warm")
     add_native_light(col, root, "Lgt_Lounge_FloorLamp", 8.05, -5.55, zf + 1.56, energy=24.0, color=(1.0, 0.88, 0.72), ltype='POINT', size=0.14)
 
-    # 3. Southeast Corner Glass Study & Event Tables (crop_int_2022.png & page-08!)
+    # 3. Southeast Corner Glass Study & Event Tables + Sculpted Contoured Chairs!
     for (tu, tv) in [(11.80, -8.20), (11.80, -4.60)]:
         mb_lounge.box(tu - 1.35, tu + 1.35, tv - 0.65, tv + 0.65, zf + 0.72, zf + 0.77, "Hillel_Golden_Oak")
         for lu in (tu - 1.20, tu + 1.20):
             for lv in (tv - 0.54, tv + 0.54):
-                mb_lounge.box(lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, zf, zf + 0.72, "Hillel_Black_Metal")
+                mb_lounge.cyl(lu, lv, zf, zf + 0.72, 0.024, 0.024, 10, "Hillel_Black_Metal")
         for pu in (tu - 0.85, tu, tu + 0.85):
             for side in (-1, 1):
-                cv = tv + side * 0.90
-                mb_lounge.box(pu - 0.21, pu + 0.21, cv - 0.20, cv + 0.20, zf + 0.43, zf + 0.47, "Hillel_Brown_Fabric")
-                bv = cv + side * 0.19
-                mb_lounge.box(pu - 0.21, pu + 0.21, bv - 0.025, bv + 0.025, zf + 0.47, zf + 0.86, "Hillel_Brown_Fabric")
-                for dx in (-0.17, 0.17):
-                    for dy in (-0.16, 0.16):
-                        mb_lounge.box(pu + dx - 0.015, pu + dx + 0.015, cv + dy - 0.015, cv + dy + 0.015, zf, zf + 0.43, "Hillel_Black_Metal")
+                mb_lounge.sculpted_chair(pu, tv + side * 0.90, zf, facing=('-v' if side > 0 else '+v'),
+                                         mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
 
-    # 4. Floor-to-Ceiling Open-Front Judaica Library Bookcases (u = 8.10 .. 11.45, v = 0.56 .. 1.02)
-    # Thin back panel + side/divider uprights + horizontal shelves so ALL colorful books are fully visible!
-    mb_lounge.box(8.10, 11.45, 0.98, 1.02, zf, 2.55, "Hillel_Golden_Oak")  # Back panel
-    mb_lounge.box(8.10, 11.45, 0.56, 0.98, 2.51, 2.55, "Hillel_Golden_Oak")  # Top crown shelf
-    mb_lounge.box(8.10, 11.45, 0.56, 0.98, zf, zf + 0.14, "Hillel_Golden_Oak")  # Toe-kick base
+    # 4. Floor-to-Ceiling Open-Front Judaica Library Bookcases w/ Slim Varied Archival Volumes!
+    mb_lounge.box(8.10, 11.45, 0.98, 1.02, zf, 2.55, "Hillel_Golden_Oak")
+    mb_lounge.box(8.10, 11.45, 0.56, 0.98, 2.51, 2.55, "Hillel_Golden_Oak")
+    mb_lounge.box(8.10, 11.45, 0.56, 0.98, zf, zf + 0.14, "Hillel_Golden_Oak")
     for du in (8.10, 9.20, 10.30, 11.40):
         mb_lounge.box(du, du + 0.05, 0.56, 0.98, zf + 0.14, 2.51, "Hillel_Golden_Oak")
-    book_mats = ["Hillel_Book_Blue", "Hillel_Book_Red", "Hillel_Book_Green", "Hillel_Book_Tan"]
+    book_mats = ["Hillel_Book_Blue", "Hillel_Book_Red", "Hillel_Book_Green", "Hillel_Book_Tan", "Hillel_Navy_Velvet", "Hillel_Burgundy_Velvet"]
     for shelf_i in range(5):
         sz = zf + 0.14 + shelf_i * 0.44
-        for (su0, su1) in [(8.15, 9.20), (9.25, 10.30), (10.35, 11.40)]:
+        for bay_i, (su0, su1) in enumerate([(8.15, 9.20), (9.25, 10.30), (10.35, 11.40)]):
             if shelf_i > 0:
-                mb_lounge.box(su0, su1, 0.56, 0.98, sz, sz + 0.035, "Hillel_Golden_Oak")
-            # Varied slim & medium Judaica books cleanly standing on each shelf!
+                mb_lounge.box(su0, su1, 0.56, 0.98, sz, sz + 0.032, "Hillel_Golden_Oak")
             cur_u = su0 + 0.03
             bi = 0
-            while cur_u < su1 - 0.12:
-                bw = 0.045 + 0.025 * ((bi + shelf_i) % 3)
-                bh = 0.22 + 0.045 * ((bi * 2 + shelf_i) % 4)
-                bd = 0.22 + 0.03 * ((bi + shelf_i) % 2)
-                mb_lounge.box(cur_u, cur_u + bw, 0.96 - bd, 0.96, sz + 0.036, sz + 0.036 + bh, book_mats[(bi + shelf_i) % 4])
-                cur_u += bw + 0.008
+            while cur_u < su1 - 0.14:
+                # Occasional breather gap or horizontal stack for natural library rhythm
+                if (bi + shelf_i + bay_i) % 11 == 9:
+                    cur_u += 0.09
+                    bi += 1
+                    continue
+                bw = 0.022 + 0.014 * ((bi * 3 + shelf_i + bay_i) % 3)  # slim 2.2 - 5.0 cm spines!
+                bh = 0.19 + 0.038 * ((bi * 5 + shelf_i * 2 + bay_i) % 5)
+                bd = 0.18 + 0.025 * ((bi + shelf_i) % 3)
+                mb_lounge.box(cur_u, cur_u + bw, 0.95 - bd, 0.95, sz + 0.034, sz + 0.034 + bh,
+                              book_mats[(bi * 2 + shelf_i + bay_i) % len(book_mats)])
+                cur_u += bw + 0.004
                 bi += 1
 
-    # 5. Perpetual Coffee, Tea, Cocoa & Bagel Bar (Spring 2023 newsletter p.3!)
-    # Placed cleanly along North Lounge Wall (u = 2.00 .. 4.05, v = 0.36 .. 1.02)
-    mb_lounge.box(2.00, 4.05, 0.38, 1.02, zf, zf + 0.88, "Hillel_Golden_Oak")
-    # Recessed lower cabinet doors + brass handles
+    # 5. Perpetual Coffee, Tea, Cocoa & Bagel Bar (TECH-1: 8 mm shadow gap between oak carcass & walnut doors!)
+    mb_lounge.box(2.00, 4.05, 0.40, 1.02, zf, zf + 0.88, "Hillel_Golden_Oak")
     for ci in range(4):
         cu0 = 2.06 + ci * 0.49
-        mb_lounge.box(cu0, cu0 + 0.44, 0.36, 0.38, zf + 0.10, zf + 0.80, "Hillel_Dark_Walnut")
-        mb_lounge.box(cu0 + 0.36, cu0 + 0.39, 0.34, 0.36, zf + 0.58, zf + 0.72, "Hillel_Brass")
+        mb_lounge.box(cu0, cu0 + 0.44, 0.36, 0.392, zf + 0.10, zf + 0.80, "Hillel_Dark_Walnut")
+        mb_lounge.box(cu0 + 0.36, cu0 + 0.39, 0.335, 0.356, zf + 0.58, zf + 0.72, "Hillel_Brass")
     mb_lounge.box(1.96, 4.09, 0.34, 1.03, zf + 0.88, zf + 0.93, "Hillel_Counter_Quartz")
-    # Commercial stainless coffee urn, hot-water dispenser, pastry tray, mugs & upper cabinets w/ brass pulls
-    mb_lounge.cyl(2.38, 0.68, zf + 0.93, zf + 1.38, 0.14, 0.14, 14, "Hillel_Stainless")
-    mb_lounge.cyl(2.80, 0.68, zf + 0.93, zf + 1.32, 0.12, 0.12, 14, "Hillel_Stainless")
-    mb_lounge.box(3.16, 3.85, 0.46, 0.88, zf + 0.93, zf + 1.02, "Hillel_Porcelain")
-    for mu in (3.26, 3.44, 3.62):
-        mb_lounge.cyl(mu, 0.56, zf + 1.02, zf + 1.12, 0.042, 0.042, 10, "Hillel_Dairy_Blue")
-    mb_lounge.box(2.05, 4.00, 0.64, 1.02, zf + 1.56, zf + 2.32, "Hillel_Golden_Oak")
+    # Commercial stainless coffee urn, hot-water urn, drip brewer w/ dark glass carafe, bagel platter & mugs!
+    mb_lounge.cyl(2.36, 0.68, zf + 0.93, zf + 1.38, 0.13, 0.13, 20, "Hillel_Stainless")
+    mb_lounge.cyl(2.36, 0.68, zf + 1.38, zf + 1.42, 0.135, 0.08, 20, "Hillel_Black_Metal")
+    mb_lounge.cyl(2.74, 0.68, zf + 0.93, zf + 1.30, 0.11, 0.11, 20, "Hillel_Stainless")
+    mb_lounge.box(2.96, 3.22, 0.62, 0.90, zf + 0.93, zf + 1.34, "Hillel_Black_Metal")  # Drip brewer
+    mb_lounge.cyl(3.09, 0.58, zf + 0.94, zf + 1.12, 0.072, 0.055, 16, "Hillel_Dark_Walnut")  # Coffee carafe
+    mb_lounge.box(3.34, 3.92, 0.46, 0.86, zf + 0.93, zf + 0.97, "Hillel_Porcelain")
+    for (bu, bv) in [(3.44, 0.64), (3.62, 0.64), (3.80, 0.64), (3.53, 0.78), (3.71, 0.78)]:
+        mb_lounge.cyl(bu, bv, zf + 0.972, zf + 1.02, 0.052, 0.046, 14, "Hillel_Challah")  # Bagels!
+    for mu in (3.40, 3.54, 3.68, 3.82):
+        mb_lounge.cyl(mu, 0.50, zf + 0.97, zf + 1.07, 0.036, 0.036, 14, "Hillel_Dairy_Blue")
+    mb_lounge.box(2.05, 4.00, 0.66, 1.02, zf + 1.56, zf + 2.32, "Hillel_Golden_Oak")
     for ci in range(4):
         cu0 = 2.10 + ci * 0.47
-        mb_lounge.box(cu0, cu0 + 0.42, 0.62, 0.64, zf + 1.60, zf + 2.28, "Hillel_Dark_Walnut")
-        mb_lounge.box(cu0 + 0.34, cu0 + 0.37, 0.60, 0.62, zf + 1.68, zf + 1.82, "Hillel_Brass")
+        mb_lounge.box(cu0, cu0 + 0.42, 0.62, 0.652, zf + 1.60, zf + 2.28, "Hillel_Dark_Walnut")
+        mb_lounge.box(cu0 + 0.34, cu0 + 0.37, 0.595, 0.616, zf + 1.68, zf + 1.82, "Hillel_Brass")
 
     # Pleated window drapes flanking SE corner windows
     for du in (5.22, 15.25):
@@ -1710,46 +1892,127 @@ def build_level1_interiors(col, root):
 
     # -------------------------------------------------------------------------
     # C. NORTHWEST DUAL KOSHER KITCHEN (MEAT & DAIRY) + DRY-GOODS PANTRY
-    # (u in [-14.94 .. -6.96], v in [+1.20 .. +13.43])
-    # Grounded in 2019 BZA minutes (strict Dairy/Meat separation!)
+    # Detailed commercial 6-burner ranges w/ cast-iron grates, knobs, oven doors & exhaust hoods,
+    # recessed stainless triple/double sinks w/ curved pre-rinse sprayers, reach-in fridges w/ louvers,
+    # smooth 28-segment cookware w/ lids & handles!
     # -------------------------------------------------------------------------
-    # DAIRY ZONE (WEST WALL, BLUE-ACCENTED, u = -14.92 .. -14.12, v = 1.60 .. 6.90)
-    mb_kit.box(UI_W + 0.02, UI_W + 0.82, 1.60, 3.40, zf, zf + 0.85, "Hillel_Stainless")      # Dairy prep base
-    mb_kit.box(UI_W + 0.02, UI_W + 0.84, 1.60, 3.40, zf + 0.85, zf + 0.91, "Hillel_Dairy_Blue")
-    mb_kit.box(UI_W + 0.02, UI_W + 0.90, 3.55, 5.15, zf, zf + 0.92, "Hillel_Stainless")      # Commercial 6-burner Dairy range
-    mb_kit.box(UI_W + 0.06, UI_W + 0.86, 3.60, 5.10, zf + 0.92, zf + 0.96, "Hillel_Black_Metal")
-    mb_kit.box(UI_W + 0.02, UI_W + 1.05, 3.45, 5.25, 2.22, 2.78, "Hillel_Stainless")         # Overhead stainless exhaust hood
-    mb_kit.box(UI_W + 0.02, UI_W + 0.84, 5.30, 6.90, zf, zf + 0.90, "Hillel_Stainless")      # Dairy double sink + dishwasher
-    mb_kit.box(UI_W + 0.02, UI_W + 0.88, 5.30, 6.90, zf + 1.55, zf + 1.62, "Hillel_Dairy_Blue")  # Dairy wall rack
+    def add_commercial_range(mb, u0, u1, v0, v1, facing='+u'):
+        # Stainless range carcass, legs, oven doors, handles, control panel w/ 6 knobs & 6 cast-iron burner grates!
+        for lu in (u0 + 0.06, u1 - 0.06):
+            for lv in (v0 + 0.06, v1 - 0.06):
+                mb.cyl(lu, lv, zf, zf + 0.14, 0.025, 0.025, 10, "Hillel_Stainless")
+        mb.box(u0, u1, v0, v1, zf + 0.14, zf + 0.88, "Hillel_Stainless")
+        # Front oven doors, handles & 6 black rotary control knobs
+        f_out = u1 if facing == '+u' else u0
+        sgn = 1.0 if facing == '+u' else -1.0
+        for (dv0, dv1) in [(v0 + 0.05, 0.5*(v0+v1) - 0.03), (0.5*(v0+v1) + 0.03, v1 - 0.05)]:
+            mb.box(min(f_out + sgn*0.006, f_out + sgn*0.030), max(f_out + sgn*0.006, f_out + sgn*0.030),
+                   dv0, dv1, zf + 0.20, zf + 0.68, "Hillel_Stainless")
+            mb.box(min(f_out + sgn*0.045, f_out + sgn*0.065), max(f_out + sgn*0.045, f_out + sgn*0.065),
+                   dv0 + 0.08, dv1 - 0.08, zf + 0.60, zf + 0.63, "Hillel_Black_Metal")
+        for ki in range(6):
+            kv = v0 + 0.14 + ki * ((v1 - v0) - 0.28) / 5.0
+            mb.cyl(kv, zf + 0.78, min(f_out + sgn*0.005, f_out + sgn*0.045),
+                   max(f_out + sgn*0.005, f_out + sgn*0.045), 0.026, 0.024, 12, "Hillel_Black_Metal", axis='U')
+        # Dark cooktop pan + 6 cast-iron spider grates (2 cols x 3 rows, non-overlapping cross arms!)
+        mb.box(u0 + 0.03, u1 - 0.03, v0 + 0.03, v1 - 0.03, zf + 0.88, zf + 0.905, "Hillel_Black_Metal")
+        for bi in range(3):
+            bv = v0 + 0.28 + bi * ((v1 - v0) - 0.56) / 2.0
+            for bu in (u0 + 0.24, u1 - 0.24):
+                mb.cyl(bu, bv, zf + 0.905, zf + 0.935, 0.125, 0.125, 16, "Hillel_Black_Metal")
+                mb.box(bu - 0.14, bu + 0.14, bv - 0.015, bv + 0.015, zf + 0.936, zf + 0.954, "Hillel_Black_Metal")
+                mb.box(bu - 0.015, bu + 0.015, bv - 0.14, bv - 0.016, zf + 0.936, zf + 0.954, "Hillel_Black_Metal")
+                mb.box(bu - 0.015, bu + 0.015, bv + 0.016, bv + 0.14, zf + 0.936, zf + 0.954, "Hillel_Black_Metal")
+        # High stainless backsplash riser + salamander warming shelf (strictly behind cooktop pan!)
+        b_u0, b_u1 = (u0, u0 + 0.028) if facing == '+u' else (u1 - 0.028, u1)
+        mb.box(b_u0, b_u1, v0, v1, zf + 0.88, zf + 1.54, "Hillel_Stainless")
+        s_u0, s_u1 = (u0 + 0.030, u0 + 0.34) if facing == '+u' else (u1 - 0.34, u1 - 0.030)
+        mb.box(s_u0, s_u1, v0, v1, zf + 1.48, zf + 1.52, "Hillel_Stainless")
+        # Angled commercial stainless exhaust hood canopy + baffle grease filters + ceiling exhaust duct!
+        h_u0, h_u1 = (u0, u1 + 0.16) if facing == '+u' else (u0 - 0.16, u1)
+        mb.box(h_u0, h_u1, v0 - 0.10, v1 + 0.10, 2.18, 2.38, "Hillel_Stainless")
+        mb.box(min(b_u0, b_u1), max(h_u0, h_u1) - (0.28 if facing == '+u' else 0.0),
+               v0 - 0.06, v1 + 0.06, 2.38, 2.74, "Hillel_Stainless")
+        mb.box(0.5*(u0+u1) - 0.22, 0.5*(u0+u1) + 0.22, 0.5*(v0+v1) - 0.32, 0.5*(v0+v1) + 0.32,
+               2.74, Z_L1_CLG - 0.01, "Hillel_Galvanized")
 
-    # MEAT ZONE (EAST WALL, RED-ACCENTED, u = -7.86 .. -6.98, v = 3.00 .. 6.95)
-    mb_kit.box(-7.84, U_NENT_W - W_INT - 0.02, 3.05, 4.65, zf, zf + 0.92, "Hillel_Stainless")    # Commercial Meat range + double oven
-    mb_kit.box(-7.80, U_NENT_W - W_INT - 0.06, 3.10, 4.60, zf + 0.92, zf + 0.96, "Hillel_Black_Metal")
-    mb_kit.box(-7.98, U_NENT_W - W_INT - 0.02, 2.95, 4.75, 2.22, 2.78, "Hillel_Stainless")       # Meat exhaust hood
-    mb_kit.box(-7.84, U_NENT_W - W_INT - 0.02, 4.85, 6.85, zf, zf + 0.85, "Hillel_Stainless")    # Meat triple sink base
-    mb_kit.box(-7.86, U_NENT_W - W_INT - 0.02, 4.85, 6.85, zf + 0.85, zf + 0.91, "Hillel_Meat_Red")
+    def add_commercial_sink(mb, u0, u1, v0, v1, n_basins, accent_mat, facing='+u'):
+        # Recessed multi-basin commercial stainless sink w/ tall curved gooseneck pre-rinse sprayer!
+        for lu in (u0 + 0.06, u1 - 0.06):
+            for lv in (v0 + 0.06, v1 - 0.06):
+                mb.cyl(lu, lv, zf, zf + 0.56, 0.024, 0.024, 10, "Hillel_Stainless")
+        # Basin floor & outer rim walls creating REAL recessed sink basins!
+        mb.box(u0, u1, v0, v1, zf + 0.56, zf + 0.60, "Hillel_Stainless")
+        mb.box(u0, u0 + 0.06, v0, v1, zf + 0.60, zf + 0.90, "Hillel_Stainless")
+        mb.box(u1 - 0.06, u1, v0, v1, zf + 0.60, zf + 0.90, "Hillel_Stainless")
+        mb.box(u0 + 0.06, u1 - 0.06, v0, v0 + 0.06, zf + 0.60, zf + 0.90, "Hillel_Stainless")
+        mb.box(u0 + 0.06, u1 - 0.06, v1 - 0.06, v1, zf + 0.60, zf + 0.90, "Hillel_Stainless")
+        step_v = ((v1 - v0) - 0.12) / n_basins
+        for k in range(n_basins):
+            bv0 = v0 + 0.06 + k * step_v
+            if k > 0:
+                mb.box(u0 + 0.06, u1 - 0.06, bv0 - 0.025, bv0 + 0.025, zf + 0.60, zf + 0.88, "Hillel_Stainless")
+            mb.cyl(0.5*(u0+u1), bv0 + 0.5*step_v, zf + 0.601, zf + 0.612, 0.045, 0.045, 14, "Hillel_Black_Metal")
+        # Color-coded kosher front apron badge & backsplash riser + curved gooseneck pre-rinse sprayer
+        f_out = u1 if facing == '+u' else u0
+        sgn = 1.0 if facing == '+u' else -1.0
+        b_u0, b_u1 = (u0, u0 + 0.04) if facing == '+u' else (u1 - 0.04, u1)
+        mb.box(min(f_out + sgn*0.005, f_out + sgn*0.018), max(f_out + sgn*0.005, f_out + sgn*0.018),
+               v0 + 0.15, v1 - 0.15, zf + 0.72, zf + 0.82, accent_mat)
+        mb.box(b_u0, b_u1, v0, v1, zf + 0.90, zf + 1.12, "Hillel_Stainless")
+        # Tall commercial gooseneck pre-rinse sprayer at center of sink
+        fu = u0 + 0.08 if facing == '+u' else u1 - 0.08
+        fv = 0.5 * (v0 + v1)
+        mb.cyl(fu, fv, zf + 0.90, zf + 1.48, 0.016, 0.016, 12, "Hillel_Stainless")
+        mb.box(min(fu, fu + sgn*0.28), max(fu, fu + sgn*0.28), fv - 0.016, fv + 0.016, zf + 1.46, zf + 1.50, "Hillel_Stainless")
+        mb.cyl(fu + sgn*0.28, fv, zf + 1.24, zf + 1.48, 0.014, 0.032, 12, "Hillel_Black_Metal")
 
-    # Twin Commercial Stainless Refrigerators / Freezers along North Kitchen Wall (v = 6.30 .. 7.12)
-    mb_kit.box(-13.60, -12.30, 6.28, VI_NC_N - W_INT - 0.02, zf, zf + 2.12, "Hillel_Stainless")  # Dairy Fridge
-    mb_kit.box(-13.56, -12.34, 6.24, 6.28, zf + 1.88, zf + 1.98, "Hillel_Dairy_Blue")
-    mb_kit.box(-13.02, -12.98, 6.22, 6.28, zf + 0.85, zf + 1.55, "Hillel_Black_Metal")  # Double door handles
-    mb_kit.box(-12.92, -12.88, 6.22, 6.28, zf + 0.85, zf + 1.55, "Hillel_Black_Metal")
-    mb_kit.box( -9.80,  -8.50, 6.28, VI_NC_N - W_INT - 0.02, zf, zf + 2.12, "Hillel_Stainless")  # Meat Fridge
-    mb_kit.box( -9.76,  -8.54, 6.24, 6.28, zf + 1.88, zf + 1.98, "Hillel_Meat_Red")
-    mb_kit.box( -9.22,  -9.18, 6.22, 6.28, zf + 0.85, zf + 1.55, "Hillel_Black_Metal")
-    mb_kit.box( -9.12,  -9.08, 6.22, 6.28, zf + 0.85, zf + 1.55, "Hillel_Black_Metal")
-    # Commercial gooseneck sink faucets & stockpots on prep island
-    mb_kit.cyl(UI_W + 0.25, 6.10, zf + 0.90, zf + 1.32, 0.02, 0.02, 10, "Hillel_Stainless")
-    mb_kit.cyl(-7.22, 5.85, zf + 0.91, zf + 1.32, 0.02, 0.02, 10, "Hillel_Stainless")
-    mb_kit.cyl(-11.40, 4.15, zf + 0.92, zf + 1.18, 0.16, 0.16, 14, "Hillel_Stainless")
-    mb_kit.cyl(-10.30, 4.15, zf + 0.92, zf + 1.08, 0.14, 0.12, 14, "Hillel_Dairy_Blue")
+    # DAIRY ZONE (WEST WALL, BLUE-ACCENTED)
+    mb_kit.box(UI_W + 0.03, UI_W + 0.83, 1.55, 3.30, zf, zf + 0.85, "Hillel_Stainless")
+    mb_kit.box(UI_W + 0.03, UI_W + 0.85, 1.55, 3.30, zf + 0.85, zf + 0.91, "Hillel_Dairy_Blue")
+    add_commercial_range(mb_kit, UI_W + 0.03, UI_W + 0.92, 3.50, 5.10, facing='+u')
+    add_commercial_sink(mb_kit, UI_W + 0.03, UI_W + 0.84, 5.28, 6.90, 2, "Hillel_Dairy_Blue", facing='+u')
+    mb_kit.box(UI_W + 0.03, UI_W + 0.44, 5.30, 6.88, zf + 1.62, zf + 1.66, "Hillel_Stainless")  # Upper wall shelf
 
-    # Central Stainless Kosher Prep Island (u = -12.20 .. -9.50, v = 3.55 .. 4.75)
-    mb_kit.box(-12.20, -9.50, 3.55, 4.75, zf + 0.86, zf + 0.92, "Hillel_Stainless")
-    mb_kit.box(-12.14, -9.56, 3.60, 4.70, zf + 0.24, zf + 0.28, "Hillel_Stainless")
-    for lu in (-12.12, -9.58):
-        for lv in (3.62, 4.68):
-            mb_kit.cyl(lu, lv, zf, zf + 0.86, 0.026, 0.026, 10, "Hillel_Stainless")
+    # MEAT ZONE (EAST WALL, RED-ACCENTED)
+    add_commercial_range(mb_kit, -7.88, U_NENT_W - W_INT - 0.03, 2.95, 4.55, facing='-u')
+    add_commercial_sink(mb_kit, -7.84, U_NENT_W - W_INT - 0.03, 4.78, 6.88, 3, "Hillel_Meat_Red", facing='-u')
+    mb_kit.box(-7.42, U_NENT_W - W_INT - 0.03, 4.82, 6.82, zf + 1.62, zf + 1.66, "Hillel_Stainless")
+
+    # Detailed Commercial Stainless Reach-In Refrigerators (Dairy Blue & Meat Red, split doors, gaskets & louvers!)
+    for (fu0, fu1, accent) in [(-13.65, -12.30, "Hillel_Dairy_Blue"), (-9.85, -8.50, "Hillel_Meat_Red")]:
+        um = 0.5 * (fu0 + fu1)
+        # Casters/feet & main stainless cabinet
+        for lu in (fu0 + 0.10, fu1 - 0.10):
+            for lv in (6.36, 7.04):
+                mb_kit.cyl(lu, lv, zf, zf + 0.12, 0.035, 0.035, 10, "Hillel_Black_Metal")
+        mb_kit.box(fu0, fu1, 6.32, VI_NC_N - W_INT - 0.02, zf + 0.12, zf + 2.16, "Hillel_Stainless")
+        # Split double stainless doors offset cleanly proud of gasket shadow line
+        mb_kit.box(fu0 + 0.03, um - 0.02, 6.26, 6.312, zf + 0.16, zf + 1.76, "Hillel_Stainless")
+        mb_kit.box(um + 0.02, fu1 - 0.03, 6.26, 6.312, zf + 0.16, zf + 1.76, "Hillel_Stainless")
+        # Tubular chrome vertical handles
+        mb_kit.cyl(um - 0.09, 6.22, zf + 0.72, zf + 1.44, 0.016, 0.016, 12, "Hillel_Black_Metal")
+        mb_kit.cyl(um + 0.09, 6.22, zf + 0.72, zf + 1.44, 0.016, 0.016, 12, "Hillel_Black_Metal")
+        # Top louvered compressor grille + color-coded kosher badge!
+        mb_kit.box(fu0 + 0.06, fu1 - 0.06, 6.28, 6.312, zf + 1.82, zf + 2.10, "Hillel_Black_Metal")
+        mb_kit.box(fu0 + 0.14, fu1 - 0.14, 6.265, 6.278, zf + 1.90, zf + 2.02, accent)
+
+    # Central Stainless Kosher Prep Island + Smooth 28-Seg Cookware w/ Lids, Handles & Cutting Boards!
+    mb_kit.box(-12.30, -9.50, 3.55, 4.75, zf + 0.86, zf + 0.92, "Hillel_Stainless")
+    mb_kit.box(-12.24, -9.56, 3.60, 4.70, zf + 0.24, zf + 0.28, "Hillel_Stainless")
+    for lu in (-12.20, -9.60):
+        for lv in (3.64, 4.66):
+            mb_kit.cyl(lu, lv, zf, zf + 0.86, 0.026, 0.026, 12, "Hillel_Stainless")
+    # Smooth 28-segment commercial stainless stockpot w/ domed lid & knob + loop side handles!
+    mb_kit.cyl(-11.55, 4.18, zf + 0.922, zf + 1.20, 0.155, 0.160, 28, "Hillel_Stainless")
+    mb_kit.cyl(-11.55, 4.18, zf + 1.20,  zf + 1.24, 0.168, 0.08,  28, "Hillel_Stainless")
+    mb_kit.cyl(-11.55, 4.18, zf + 1.24,  zf + 1.27, 0.025, 0.032, 14, "Hillel_Black_Metal")
+    mb_kit.box(-11.76, -11.71, 4.13, 4.23, zf + 1.11, zf + 1.14, "Hillel_Black_Metal")
+    mb_kit.box(-11.39, -11.34, 4.13, 4.23, zf + 1.11, zf + 1.14, "Hillel_Black_Metal")
+    # Smooth 28-segment stainless mixing bowl + color-coded Dairy & Meat cutting boards!
+    mb_kit.cyl(-10.85, 4.22, zf + 0.922, zf + 1.05, 0.095, 0.145, 28, "Hillel_Stainless")
+    mb_kit.box(-10.45, -9.95, 3.82, 4.24, zf + 0.922, zf + 0.942, "Hillel_Dairy_Blue")
+    mb_kit.box(-10.45, -9.95, 4.30, 4.62, zf + 0.922, zf + 0.942, "Hillel_Meat_Red")
 
     # NW Wing Dry-Goods & Catering Pantry Shelving Racks (v = 8.00 .. 13.10)
     for (ru0, ru1) in [(UI_W + 0.05, UI_W + 0.65), (UI_NW_E - 0.65, UI_NW_E - 0.05)]:
@@ -1792,66 +2055,108 @@ def build_level1_interiors(col, root):
     mb_off.box(-6.56, -6.16, 6.22, 6.30, zf, zf + 0.42, "Hillel_Black_Metal")
     add_recessed_downlight(mb_fix, col, root, "NorthVest_1", -5.65, 5.20, Z_L1_CLG, r=0.10, energy=32.0)
 
-    # 2. ADA Men's & Women's Restrooms (u = -0.60..+2.00 and +2.00..+4.60, v = 3.16..7.31)
+    # 2. ADA Men's & Women's Restrooms (carved recessed porcelain sink basins, curved gooseneck faucets,
+    # cabinet doors w/ pulls, framed mirror + vanity sconce, floor-pilastered toilet stall + headrail + sculpted toilet!)
     def furnish_restroom(mb, u0, u1, v0, v1, prefix, z_floor, z_ceil):
-        # Vanity counter on East wall of room
-        mb.box(u1 - 0.62, u1 - 0.04, v0 + 0.40, v0 + 2.20, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
-        mb.box(u1 - 0.58, u1 - 0.04, v0 + 0.44, v0 + 2.16, z_floor + 0.16, z_floor + 0.78, "Hillel_Golden_Oak")
-        # Twin porcelain sink basins & chrome faucets + framed mirror
-        for sv in (v0 + 0.85, v0 + 1.75):
-            mb.cyl(u1 - 0.32, sv, z_floor + 0.852, z_floor + 0.88, 0.20, 0.18, 14, "Hillel_Porcelain")
-            mb.cyl(u1 - 0.12, sv, z_floor + 0.85, z_floor + 1.02, 0.018, 0.016, 10, "Hillel_Stainless")
-        mb.box(u1 - 0.06, u1 - 0.03, v0 + 0.45, v0 + 2.15, z_floor + 1.12, z_floor + 1.98, "Hillel_Mirror_Chrome")
-        # Privacy stall partition + porcelain toilet at North end
-        mb.box(u0 + 0.06, u0 + 1.45, v1 - 1.55, v1 - 1.49, z_floor + 0.25, z_floor + 1.95, "Hillel_Plaster_Cool")
-        mb.box(u0 + 1.39, u0 + 1.45, v1 - 1.49, v1 - 0.08, z_floor + 0.25, z_floor + 1.95, "Hillel_Plaster_Cool")
-        # Porcelain toilet
-        mb.box(u0 + 0.45, u0 + 0.95, v1 - 0.34, v1 - 0.08, z_floor + 0.40, z_floor + 0.82, "Hillel_Porcelain")
-        mb.cyl(u0 + 0.70, v1 - 0.52, z_floor, z_floor + 0.42, 0.18, 0.21, 14, "Hillel_Porcelain")
-        add_ceiling_troffer(mb_fix, col, root, f"RR_{prefix}", 0.5*(u0+u1), 0.5*(v0+v1), z_ceil, du=0.56, dv=0.56, energy=36.0, warm=False)
+        # Vanity cabinet carcass + toe-kick + recessed cabinet doors & brass pulls + quartz backsplash!
+        vc_v0, vc_v1 = v0 + 0.35, v0 + 2.25
+        mb.box(u1 - 0.56, u1 - 0.04, vc_v0 + 0.04, vc_v1 - 0.04, z_floor, z_floor + 0.12, "Hillel_Dark_Walnut")
+        # Lower cabinet carcass strictly below recessed porcelain sink basins + perimeter upper apron (zero sink clip!)
+        mb.box(u1 - 0.58, u1 - 0.04, vc_v0 + 0.02, vc_v1 - 0.02, z_floor + 0.12, z_floor + 0.64, "Hillel_Golden_Oak")
+        mb.box(u1 - 0.58, u1 - 0.53, vc_v0 + 0.02, vc_v1 - 0.02, z_floor + 0.64, z_floor + 0.78, "Hillel_Golden_Oak")
+        mb.box(u1 - 0.53, u1 - 0.04, vc_v0 + 0.02, vc_v0 + 0.06, z_floor + 0.64, z_floor + 0.78, "Hillel_Golden_Oak")
+        mb.box(u1 - 0.53, u1 - 0.04, vc_v1 - 0.06, vc_v1 - 0.02, z_floor + 0.64, z_floor + 0.78, "Hillel_Golden_Oak")
+        for di in range(4):
+            dv0 = vc_v0 + 0.06 + di * 0.45
+            mb.box(u1 - 0.612, u1 - 0.586, dv0, dv0 + 0.41, z_floor + 0.16, z_floor + 0.74, "Hillel_Dark_Walnut")
+            mb.box(u1 - 0.630, u1 - 0.614, dv0 + 0.32, dv0 + 0.35, z_floor + 0.56, z_floor + 0.68, "Hillel_Brass")
+        # Quartz countertop with REAL carved-out openings around twin recessed oval porcelain sink basins!
+        s1_v, s2_v = v0 + 0.85, v0 + 1.75
+        su_c = u1 - 0.32
+        # Countertop perimeter pieces surrounding the 2 recessed basin holes (0.34 m u x 0.42 m v)
+        mb.box(u1 - 0.63, u1 - 0.04, vc_v0, s1_v - 0.21, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
+        mb.box(u1 - 0.63, u1 - 0.04, s1_v + 0.21, s2_v - 0.21, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
+        mb.box(u1 - 0.63, u1 - 0.04, s2_v + 0.21, vc_v1, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
+        for sv in (s1_v, s2_v):
+            mb.box(u1 - 0.63, su_c - 0.17, sv - 0.21, sv + 0.21, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
+            mb.box(su_c + 0.17, u1 - 0.04, sv - 0.21, sv + 0.21, z_floor + 0.78, z_floor + 0.85, "Hillel_Counter_Quartz")
+            # Recessed concave porcelain basin bowl (walled cavity + bottom + chrome drain!)
+            mb.box(su_c - 0.17, su_c + 0.17, sv - 0.21, sv + 0.21, z_floor + 0.66, z_floor + 0.70, "Hillel_Porcelain")
+            mb.box(su_c - 0.17, su_c - 0.14, sv - 0.21, sv + 0.21, z_floor + 0.70, z_floor + 0.855, "Hillel_Porcelain")
+            mb.box(su_c + 0.14, su_c + 0.17, sv - 0.21, sv + 0.21, z_floor + 0.70, z_floor + 0.855, "Hillel_Porcelain")
+            mb.box(su_c - 0.14, su_c + 0.14, sv - 0.21, sv - 0.18, z_floor + 0.70, z_floor + 0.855, "Hillel_Porcelain")
+            mb.box(su_c - 0.14, su_c + 0.14, sv + 0.18, sv + 0.21, z_floor + 0.70, z_floor + 0.855, "Hillel_Porcelain")
+            mb.cyl(su_c, sv, z_floor + 0.701, z_floor + 0.712, 0.028, 0.028, 16, "Hillel_Stainless")  # Chrome drain
+            # Curved gooseneck chrome faucet + hot/cold handles + soap dispenser!
+            mb.cyl(u1 - 0.10, sv, z_floor + 0.85, z_floor + 1.03, 0.016, 0.014, 14, "Hillel_Stainless")
+            mb.box(u1 - 0.24, u1 - 0.10, sv - 0.013, sv + 0.013, z_floor + 1.01, z_floor + 1.04, "Hillel_Stainless")
+            mb.cyl(u1 - 0.24, sv, z_floor + 0.96, z_floor + 1.02, 0.012, 0.014, 12, "Hillel_Stainless")
+            mb.cyl(u1 - 0.10, sv - 0.08, z_floor + 0.85, z_floor + 0.91, 0.014, 0.012, 10, "Hillel_Stainless")
+            mb.cyl(u1 - 0.10, sv + 0.08, z_floor + 0.85, z_floor + 0.91, 0.014, 0.012, 10, "Hillel_Stainless")
+            mb.cyl(u1 - 0.12, sv + 0.24, z_floor + 0.85, z_floor + 0.96, 0.032, 0.028, 12, "Hillel_Dairy_Blue")
+        # Quartz backsplash + bronze-framed mirror + warm linear vanity sconce bar above mirror!
+        mb.box(u1 - 0.07, u1 - 0.04, vc_v0, vc_v1, z_floor + 0.85, z_floor + 0.97, "Hillel_Counter_Quartz")
+        mb.box(u1 - 0.075, u1 - 0.055, vc_v0 + 0.06, vc_v1 - 0.06, z_floor + 1.12, z_floor + 1.98, "Hillel_Bronze_Trim")
+        mb.box(u1 - 0.082, u1 - 0.076, vc_v0 + 0.10, vc_v1 - 0.10, z_floor + 1.16, z_floor + 1.94, "Hillel_Mirror_Chrome")
+        mb.box(u1 - 0.13, u1 - 0.05, vc_v0 + 0.30, vc_v1 - 0.30, z_floor + 2.04, z_floor + 2.11, "Hillel_Emit_Warm")
+
+        # Floor-pilastered ADA Toilet Stall + stainless overhead headrail + hinged door + sculpted porcelain toilet!
+        st_u, st_v = u0 + 1.44, v1 - 1.56
+        # Full-height floor-anchored pilasters + continuous stainless headrail
+        mb.box(u0 + 0.06, u0 + 0.16, st_v - 0.03, st_v + 0.03, z_floor, z_floor + 2.08, "Hillel_Plaster_Cool")
+        mb.box(st_u - 0.08, st_u + 0.04, st_v - 0.03, st_v + 0.03, z_floor, z_floor + 2.08, "Hillel_Plaster_Cool")
+        mb.box(st_u - 0.03, st_u + 0.03, v1 - 0.14, v1 - 0.06, z_floor, z_floor + 2.08, "Hillel_Plaster_Cool")
+        mb.box(u0 + 0.04, u1 - 0.04, st_v - 0.03, st_v + 0.03, z_floor + 2.08, z_floor + 2.13, "Hillel_Stainless")
+        # Raised stall side panel & hinged door w/ chrome latch
+        mb.box(st_u - 0.025, st_u + 0.025, st_v + 0.04, v1 - 0.14, z_floor + 0.28, z_floor + 1.98, "Hillel_Plaster_Cool")
+        mb.box(u0 + 0.20, st_u - 0.10, st_v - 0.02, st_v + 0.02, z_floor + 0.28, z_floor + 1.98, "Hillel_Plaster_Cool")
+        mb.box(st_u - 0.18, st_u - 0.12, st_v - 0.04, st_v + 0.04, z_floor + 1.02, z_floor + 1.07, "Hillel_Stainless")
+        # Multi-part sculpted porcelain toilet (pedestal + contoured bowl + seat ring + tank + chrome flush lever + ADA grab bar)
+        tu = u0 + 0.72
+        mb.cyl(tu, v1 - 0.48, z_floor, z_floor + 0.34, 0.11, 0.14, 18, "Hillel_Porcelain")
+        mb.cyl(tu, v1 - 0.52, z_floor + 0.34, z_floor + 0.43, 0.16, 0.21, 22, "Hillel_Porcelain")
+        mb.cyl(tu, v1 - 0.52, z_floor + 0.43, z_floor + 0.46, 0.215, 0.215, 22, "Hillel_Sign_White")
+        mb.box(tu - 0.22, tu + 0.22, v1 - 0.30, v1 - 0.08, z_floor + 0.40, z_floor + 0.84, "Hillel_Porcelain")
+        mb.box(tu - 0.235, tu + 0.235, v1 - 0.315, v1 - 0.065, z_floor + 0.84, z_floor + 0.88, "Hillel_Porcelain")
+        mb.box(tu - 0.27, tu - 0.22, v1 - 0.26, v1 - 0.23, z_floor + 0.76, z_floor + 0.785, "Hillel_Stainless")
+        mb.box(u0 + 0.06, u0 + 0.10, v1 - 1.10, v1 - 0.20, z_floor + 0.84, z_floor + 0.88, "Hillel_Stainless")  # ADA grab bar
+        add_ceiling_troffer(mb_fix, col, root, f"RR_{prefix}", 0.5*(u0+u1), 0.5*(v0+v1), z_ceil, du=0.56, dv=0.56, energy=42.0, warm=False)
 
     furnish_restroom(mb_off, U_STAIR_E + 0.08, U_RR_MID - 0.08, V_CORR_N + W_INT, VI_NC_N, "L1_Mens", zf, Z_L1_CLG)
     furnish_restroom(mb_off, U_RR_MID  + 0.08, U_RR_E   - 0.08, V_CORR_N + W_INT, VI_NC_N, "L1_Womens", zf, Z_L1_CLG)
 
-    # 3. Executive Director Office (u = 4.68..8.82, v = 3.16..7.31) & Rabbi Office (u = 8.98..12.07, v = 3.16..6.81)
+    # 3. Executive Director Office & Rabbi Office (contoured sculpted guest & executive chairs + open bookcases!)
     def furnish_office(mb, u0, u1, v0, v1, prefix):
         uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-        # Walnut executive desk facing door
         mb.box(uc - 0.85, uc + 0.85, vc + 0.20, vc + 1.00, zf + 0.72, zf + 0.77, "Hillel_Dark_Walnut")
         mb.box(uc - 0.82, uc - 0.36, vc + 0.24, vc + 0.96, zf, zf + 0.72, "Hillel_Dark_Walnut")
         mb.box(uc + 0.36, uc + 0.82, vc + 0.24, vc + 0.96, zf, zf + 0.72, "Hillel_Dark_Walnut")
-        # Monitor on desk
         mb.box(uc - 0.28, uc + 0.28, vc + 0.68, vc + 0.72, zf + 0.86, zf + 1.22, "Hillel_TV_Screen")
         mb.box(uc - 0.08, uc + 0.08, vc + 0.64, vc + 0.76, zf + 0.77, zf + 0.86, "Hillel_Black_Metal")
-        # Desk chair + 2 guest chairs
-        mb.box(uc - 0.26, uc + 0.26, vc + 1.15, vc + 1.62, zf + 0.44, zf + 0.50, "Hillel_Black_Metal")
-        mb.box(uc - 0.24, uc + 0.24, vc + 1.56, vc + 1.62, zf + 0.50, zf + 1.04, "Hillel_Black_Metal")
-        mb.cyl(uc, vc + 1.38, zf, zf + 0.44, 0.04, 0.04, 10, "Hillel_Black_Metal")
+        # Sculpted executive desk chair + 2 sculpted guest chairs
+        mb.sculpted_chair(uc, vc + 1.38, zf, facing='-v', mat_up="Hillel_Black_Metal", mat_leg="Hillel_Black_Metal")
         for gu in (uc - 0.48, uc + 0.48):
-            mb.box(gu - 0.24, gu + 0.24, vc - 0.58, vc - 0.12, zf + 0.43, zf + 0.48, "Hillel_Brown_Fabric")
-            mb.box(gu - 0.24, gu + 0.24, vc - 0.60, vc - 0.54, zf + 0.48, zf + 0.88, "Hillel_Brown_Fabric")
-            for dx in (-0.20, 0.20):
-                for dy in (-0.54, -0.16):
-                    mb.box(gu + dx - 0.016, gu + dx + 0.016, vc + dy - 0.016, vc + dy + 0.016, zf, zf + 0.43, "Hillel_Dark_Walnut")
-        # Tall bookcase along West wall
-        mb.box(u0 + 0.04, u0 + 0.42, v0 + 0.50, v1 - 0.50, zf, zf + 2.10, "Hillel_Golden_Oak")
+            mb.sculpted_chair(gu, vc - 0.36, zf, facing='+v', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Dark_Walnut")
+        # Open bookcase along West wall
+        mb.box(u0 + 0.04, u0 + 0.40, v0 + 0.50, v1 - 0.50, zf, zf + 2.10, "Hillel_Golden_Oak")
         add_ceiling_troffer(mb_fix, col, root, f"Off_{prefix}", uc, vc, Z_L1_CLG, du=0.60, dv=1.18, energy=48.0)
 
     furnish_office(mb_off, U_RR_E + 0.08, U_OFF_MID - 0.08, V_CORR_N + W_INT, VI_NC_N, "Director")
     furnish_office(mb_off, U_OFF_MID + 0.08, U_CONF_W - 0.08, V_CORR_N + W_INT, VI_NE_N, "Rabbi")
 
-    # 4. JLF Seminar / Student Board Conference Room (u = 12.23..15.53, v = 3.16..6.81)
-    mb_off.box(13.05, 14.75, 4.10, 5.95, zf + 0.72, zf + 0.77, "Hillel_Dark_Walnut")
-    mb_off.box(13.45, 14.35, 4.45, 5.60, zf, zf + 0.72, "Hillel_Black_Metal")
-    for cv in (4.55, 5.45):
-        for side in (-1, 1):
-            cu = 13.90 + side * 1.12
-            mb_off.box(cu - 0.22, cu + 0.22, cv - 0.22, cv + 0.22, zf + 0.43, zf + 0.48, "Hillel_Brown_Fabric")
-            mb_off.box(cu + side * 0.19 - 0.025, cu + side * 0.19 + 0.025, cv - 0.22, cv + 0.22, zf + 0.48, zf + 0.88, "Hillel_Brown_Fabric")
-            mb_off.cyl(cu, cv, zf, zf + 0.43, 0.035, 0.035, 10, "Hillel_Black_Metal")
-    # Wall whiteboard on West wall of Conference Room (proud 20 mm)
-    mb_off.box(U_CONF_W + 0.09, U_CONF_W + 0.12, 4.00, 6.00, zf + 1.05, zf + 2.15, "Hillel_Whiteboard")
-    add_ceiling_troffer(mb_fix, col, root, "Conf_JLF", 13.88, 4.98, Z_L1_CLG, du=0.60, dv=1.18, energy=52.0)
+    # 4. JLF Seminar / Student Board Conference Room (INT-1: table shifted strictly clear of open doorway!)
+    # Door opens north at u=13.20..14.30 up to v=4.18 -> conference table starts cleanly at v=4.68!
+    mb_off.cushion_box(13.15, 14.65, 4.68, 6.20, zf + 0.72, zf + 0.77, "Hillel_Dark_Walnut", bevel=0.012)
+    mb_off.box(13.55, 14.25, 5.05, 5.85, zf, zf + 0.72, "Hillel_Black_Metal")
+    # 4 sculpted conference chairs tucked neatly along West & East sides + 1 at North head
+    for cv in (5.05, 5.80):
+        mb_off.sculpted_chair(12.82, cv, zf, facing='+u', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
+        mb_off.sculpted_chair(14.98, cv, zf, facing='-u', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
+    # Framed Wall Whiteboard + marker tray on West wall
+    mb_off.box(U_CONF_W + 0.09, U_CONF_W + 0.115, 4.30, 6.10, zf + 1.05, zf + 2.15, "Hillel_Bronze_Trim")
+    mb_off.box(U_CONF_W + 0.115, U_CONF_W + 0.130, 4.34, 6.06, zf + 1.09, zf + 2.11, "Hillel_Whiteboard")
+    mb_off.box(U_CONF_W + 0.130, U_CONF_W + 0.185, 4.34, 6.06, zf + 1.05, zf + 1.08, "Hillel_Bronze_Trim")
+    add_ceiling_troffer(mb_fix, col, root, "Conf_JLF", 13.88, 5.20, Z_L1_CLG, du=0.60, dv=1.18, energy=52.0)
 
     for mb in (mb_sanct, mb_lounge, mb_kit, mb_off, mb_fix):
         mb.finalize()
@@ -1931,7 +2236,7 @@ def build_stairwell_and_lower_level(col, root):
     mb_bfix.box(-2.70, -2.40, VI_NC_N - 0.14, VI_NC_N - 0.02, z_mid + 1.55, z_mid + 1.75, "Hillel_Emit_Warm")
     add_native_light(col, root, "Lgt_Stair_Mid", -2.55, VI_NC_N - 0.25, z_mid + 1.65, energy=32.0, ltype='POINT', size=0.14)
 
-    # --- B. LOWER LEVEL STRUCTURAL ENCLOSURE (UB_W=-14.30..UB_E=+15.10, VB_S=-9.50..VB_N=+6.70) ---
+    # --- B. LOWER LEVEL STRUCTURAL ENCLOSURE (INT-1: Stairwell walls extend up to Z_GRADE=0.00 -> ZERO sky gap!) ---
     zb = Z_B_FLR
     zc = Z_B_CLG
     # Perimeter concrete foundation walls (below grade, completely enclosing lower level)
@@ -1941,17 +2246,21 @@ def build_stairwell_and_lower_level(col, root):
                face_mats={'-u': "Hillel_Plaster_Cool"})
     mb_bsm.box(UB_W, UB_E, VB_S - W_BSM, VB_S, zb - 0.24, zc, "Hillel_Concrete_Bsm",
                face_mats={'+v': "Hillel_Plaster_Cool"})
-    # North basement wall steps out cleanly around the stairwell back wall to VI_NC_N (strictly disjoint!)
+    # North basement wall steps out cleanly around the stairwell back wall to VI_NC_N!
+    # Stairwell shaft concrete walls run cleanly up to Z_GRADE = 0.00 (abutting L1 limestone wall at Z=0.00 -> 100% SEALED!)
     mb_bsm.box(UB_W, U_STAIR_W - W_BSM, VB_N, VB_N + W_BSM, zb - 0.24, zc, "Hillel_Concrete_Bsm",
                face_mats={'-v': "Hillel_Plaster_Cool"})
     mb_bsm.box(U_STAIR_W - W_BSM, U_STAIR_W, VB_N, VI_NC_N + W_BSM, zb - 0.24, zc, "Hillel_Concrete_Bsm",
                face_mats={'+u': "Hillel_Interior_Plaster"})
     mb_bsm.box(U_STAIR_E, U_STAIR_E + W_BSM, VB_N, VI_NC_N + W_BSM, zb - 0.24, zc, "Hillel_Concrete_Bsm",
                face_mats={'-u': "Hillel_Interior_Plaster"})
-    mb_bsm.box(U_STAIR_W, U_STAIR_E, VI_NC_N, VI_NC_N + W_BSM, zb - 0.24, zc, "Hillel_Concrete_Bsm",
+    mb_bsm.box(U_STAIR_W, U_STAIR_E, VI_NC_N, VI_NC_N + W_BSM, zb - 0.24, Z_GRADE, "Hillel_Concrete_Bsm",
                face_mats={'-v': "Hillel_Interior_Plaster"})
     mb_bsm.box(U_STAIR_E + W_BSM, UB_E, VB_N, VB_N + W_BSM, zb - 0.24, zc, "Hillel_Concrete_Bsm",
                face_mats={'-v': "Hillel_Plaster_Cool"})
+    # Inner stairwell shaft side-wall plaster closure strictly inside stairwell opening (zero L1 slab overlap!)
+    mb_bsm.box(U_STAIR_W + 0.008, U_STAIR_W + 0.068, V_CORR_N + W_INT, VI_NC_N - 0.004, zc, Z_L1_FLR - 0.006, "Hillel_Interior_Plaster")
+    mb_bsm.box(U_STAIR_E - 0.068, U_STAIR_E - 0.008, V_CORR_N + W_INT, VI_NC_N - 0.004, zc, Z_L1_FLR - 0.006, "Hillel_Interior_Plaster")
 
     # Lower Level Floor Slabs (non-overlapping per room finish!)
     def bslab(u0, u1, v0, v1, top_mat):
@@ -1996,123 +2305,209 @@ def build_stairwell_and_lower_level(col, root):
     for (d0, d1) in [(0.15, 1.15), (2.75, 3.75), (6.60, 7.80)]:
         add_interior_door(mb_bsm, 'U', V_CORR_N + W_INT/2, d0, d1, zb, open_dir=1)
 
-    # --- C. LOWER LEVEL FURNISHING ---
+    # --- C. LOWER LEVEL FURNISHING (INT-4 & INT-5: Sculpted seating, detailed ping-pong/piano/laundry/archives/boilers!) ---
     # 1. Student Rec & Movie Lounge ("The Hillel Den", u = -14.3..-1.28, v = -9.5..+1.04)
-    # Woven area rug beneath sectional & coffee table
     mb_bfurn.box(-13.20, -9.40, -6.90, -2.60, zb + 0.006, zb + 0.016, "Hillel_Carpet_Blue")
-    # Wall-mounted 75" Flatscreen TV & Walnut Media Console on West wall
     mb_bfurn.box(UB_W + 0.04, UB_W + 0.56, -6.20, -3.20, zb, zb + 0.58, "Hillel_Dark_Walnut")
     mb_bfurn.box(UB_W + 0.04, UB_W + 0.12, -5.75, -3.65, zb + 0.88, zb + 2.02, "Hillel_TV_Screen")
-    # Large L-shaped Burnt-Orange Sectional Sofa GROUNDED cleanly on walnut plinth & legs!
-    mb_bfurn.box(-10.80, -9.90, -6.40, -3.00, zb + 0.14, zb + 0.44, "Hillel_Orange_Leather")
-    mb_bfurn.box(-10.12, -9.90, -6.40, -3.00, zb + 0.44, zb + 0.86, "Hillel_Orange_Leather")
-    mb_bfurn.box(-10.76, -9.94, -6.36, -3.04, zb, zb + 0.14, "Hillel_Dark_Walnut")
-    mb_bfurn.box(-12.60, -10.80, -3.90, -3.00, zb + 0.14, zb + 0.44, "Hillel_Orange_Leather")
-    mb_bfurn.box(-12.60, -10.80, -3.22, -3.00, zb + 0.44, zb + 0.86, "Hillel_Orange_Leather")
-    mb_bfurn.box(-12.56, -10.82, -3.86, -3.04, zb, zb + 0.14, "Hillel_Dark_Walnut")
-    # Coffee table grounded on 4 walnut legs!
-    mb_bfurn.box(-12.30, -11.20, -5.60, -4.40, zb + 0.36, zb + 0.42, "Hillel_Golden_Oak")
+    # Sculpted L-shaped Burnt-Orange Sectional Sofa w/ walnut plinth, individual beveled cushions & throw pillows (clean 6 mm gaps!)
+    mb_bfurn.box(-10.76, -9.94, -6.36, -3.04, zb, zb + 0.136, "Hillel_Dark_Walnut")
+    mb_bfurn.box(-12.56, -10.82, -3.86, -3.04, zb, zb + 0.136, "Hillel_Dark_Walnut")
+    mb_bfurn.cushion_box(-10.11, -9.90, -6.40, -3.00, zb + 0.144, zb + 0.84, "Hillel_Orange_Leather", bevel=0.04)
+    mb_bfurn.cushion_box(-12.60, -10.13, -3.21, -3.00, zb + 0.144, zb + 0.84, "Hillel_Orange_Leather", bevel=0.04)
+    mb_bfurn.cushion_box(-10.80, -10.13, -6.42, -6.26, zb + 0.144, zb + 0.62, "Hillel_Orange_Leather", bevel=0.04)
+    for k in range(3):
+        cv0 = -6.24 + k * 1.00
+        mb_bfurn.cushion_box(-10.80, -10.13, cv0, cv0 + 0.98, zb + 0.144, zb + 0.436, "Hillel_Orange_Leather", bevel=0.04)
+        mb_bfurn.cushion_box(-10.28, -10.13, cv0 + 0.02, cv0 + 0.96, zb + 0.444, zb + 0.82, "Hillel_Orange_Leather", bevel=0.04)
+    for k in range(2):
+        cu0 = -12.58 + k * 0.88
+        mb_bfurn.cushion_box(cu0, cu0 + 0.86, -3.90, -3.23, zb + 0.144, zb + 0.436, "Hillel_Orange_Leather", bevel=0.04)
+        mb_bfurn.cushion_box(cu0 + 0.02, cu0 + 0.84, -3.38, -3.23, zb + 0.444, zb + 0.82, "Hillel_Orange_Leather", bevel=0.04)
+    mb_bfurn.cushion_box(-10.44, -10.30, -6.10, -5.78, zb + 0.448, zb + 0.72, "Hillel_Pillow_Cream", bevel=0.04)
+    mb_bfurn.cushion_box(-10.44, -10.30, -3.65, -3.35, zb + 0.448, zb + 0.72, "Hillel_Pillow_Gold", bevel=0.04)
+    # Coffee table grounded on 4 tapered walnut legs
+    mb_bfurn.cushion_box(-12.30, -11.20, -5.60, -4.40, zb + 0.36, zb + 0.42, "Hillel_Golden_Oak", bevel=0.012)
     for lu in (-12.22, -11.28):
         for lv in (-5.52, -4.48):
-            mb_bfurn.box(lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, zb, zb + 0.36, "Hillel_Dark_Walnut")
-    # Full-Size Regulation Ping-Pong Table (u = -6.8..-4.0, v = -5.6..-4.0)!
+            mb_bfurn.cyl(lu, lv, zb, zb + 0.36, 0.018, 0.024, 10, "Hillel_Dark_Walnut")
+    # Regulation Ping-Pong Table w/ white boundary lines, black net posts, slatted mesh net, paddles & ball!
     mb_bfurn.box(-6.80, -4.06, -5.60, -4.08, zb + 0.74, zb + 0.78, "Hillel_Blue_Table")
-    mb_bfurn.box(-5.45, -5.41, -5.65, -4.03, zb + 0.78, zb + 0.94, "Hillel_Sign_White")  # Net
+    # White regulation border & center lines (strictly disjoint — 7 mm clear for zero SAT coplanar!)
+    mb_bfurn.box(-6.78, -4.08, -5.58, -5.55, zb + 0.7805, zb + 0.7875, "Hillel_Sign_White")
+    mb_bfurn.box(-6.78, -4.08, -4.13, -4.10, zb + 0.7805, zb + 0.7875, "Hillel_Sign_White")
+    mb_bfurn.box(-6.745, -4.115, -4.85, -4.83, zb + 0.7805, zb + 0.7875, "Hillel_Sign_White")
+    mb_bfurn.box(-6.78, -6.75, -5.545, -4.135, zb + 0.7805, zb + 0.7875, "Hillel_Sign_White")
+    mb_bfurn.box(-4.11, -4.08, -5.545, -4.135, zb + 0.7805, zb + 0.7875, "Hillel_Sign_White")
+    # Net clamp posts + open grid mesh net + top white tape
+    mb_bfurn.box(-5.45, -5.41, -5.68, -5.62, zb + 0.76, zb + 0.96, "Hillel_Black_Metal")
+    mb_bfurn.box(-5.45, -5.41, -4.06, -4.00, zb + 0.76, zb + 0.96, "Hillel_Black_Metal")
+    mb_bfurn.box(-5.44, -5.42, -5.62, -4.06, zb + 0.935, zb + 0.958, "Hillel_Sign_White")
+    for nz in (0.81, 0.85, 0.89):
+        mb_bfurn.box(-5.435, -5.425, -5.62, -4.06, zb + nz, zb + nz + 0.008, "Hillel_Black_Metal")
+    for ni in range(14):
+        nv = -5.56 + ni * 0.11
+        mb_bfurn.box(-5.435, -5.425, nv, nv + 0.008, zb + 0.79, zb + 0.935, "Hillel_Black_Metal")
+    # Two red/black ping-pong paddles & white ball resting on the table
+    for (pu, pv, pmat) in [(-6.35, -4.60, "Hillel_Meat_Red"), (-4.50, -5.05, "Hillel_Black_Metal")]:
+        mb_bfurn.cyl(pu, pv, zb + 0.786, zb + 0.802, 0.085, 0.085, 16, pmat)
+        mb_bfurn.box(pu - 0.17, pu - 0.08, pv - 0.018, pv + 0.018, zb + 0.786, zb + 0.802, "Hillel_Golden_Oak")
+    mb_bfurn.cyl(-5.90, -4.95, zb + 0.786, zb + 0.822, 0.020, 0.020, 12, "Hillel_Sign_White")
     for lu in (-6.50, -4.36):
         for lv in (-5.42, -4.26):
             mb_bfurn.box(lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, zb, zb + 0.74, "Hillel_Black_Metal")
-    # Study Carrel Desks + 4-legged Chairs along South wall!
+    # Study Carrel Desks + Sculpted Contoured Chairs along South wall!
     for du in (-12.5, -10.4, -8.3):
         mb_bfurn.box(du - 0.70, du + 0.70, VB_S + 0.05, VB_S + 0.76, zb + 0.72, zb + 0.76, "Hillel_Golden_Oak")
         mb_bfurn.box(du - 0.74, du - 0.70, VB_S + 0.05, VB_S + 0.76, zb, zb + 1.24, "Hillel_Golden_Oak")
         mb_bfurn.box(du + 0.70, du + 0.74, VB_S + 0.05, VB_S + 0.76, zb, zb + 1.24, "Hillel_Golden_Oak")
-        # Carrel chair
-        mb_bfurn.box(du - 0.21, du + 0.21, VB_S + 0.90, VB_S + 1.30, zb + 0.43, zb + 0.47, "Hillel_Brown_Fabric")
-        mb_bfurn.box(du - 0.21, du + 0.21, VB_S + 1.26, VB_S + 1.31, zb + 0.47, zb + 0.85, "Hillel_Brown_Fabric")
-        for dx in (-0.17, 0.17):
-            for dy in (0.94, 1.26):
-                mb_bfurn.box(du + dx - 0.015, du + dx + 0.015, VB_S + dy - 0.015, VB_S + dy + 0.015, zb, zb + 0.43, "Hillel_Black_Metal")
+        mb_bfurn.sculpted_chair(du, VB_S + 1.12, zb, facing='-v', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
 
-    # 2. Music / Choir & Student Board Rehearsal Room (u = -1.12..+7.12, v = -9.5..+1.04)
-    # Upright Acoustic Piano + Grounded 4-Legged Bench along West wall
+    # 2. Music / Choir & Student Board Rehearsal Room (Detailed Piano w/ Keys & Pedals + Sculpted Chairs + Music Stands!)
     mb_bfurn.box(-1.08, -0.46, -5.80, -4.20, zb, zb + 1.28, "Hillel_Dark_Walnut")
-    mb_bfurn.box(-0.46, -0.22, -5.72, -4.28, zb + 0.72, zb + 0.80, "Hillel_Sign_White")  # White keys
-    mb_bfurn.box(-0.44, -0.32, -5.66, -4.34, zb + 0.80, zb + 0.825, "Hillel_Black_Metal")  # Black keys strip
-    mb_bfurn.box( 0.05,  0.48, -5.45, -4.55, zb + 0.44, zb + 0.50, "Hillel_Dark_Walnut")  # Piano bench top
+    mb_bfurn.box(-0.46, -0.22, -5.74, -4.26, zb + 0.68, zb + 0.74, "Hillel_Dark_Walnut")  # Keybed
+    mb_bfurn.box(-0.45, -0.24, -5.68, -4.32, zb + 0.74, zb + 0.79, "Hillel_Sign_White")   # White piano keys
+    # Individual alternating black piano keys!
+    for ki in range(22):
+        if ki % 7 in (2, 6):
+            continue
+        kv = -5.62 + ki * 0.058
+        mb_bfurn.box(-0.45, -0.34, kv, kv + 0.026, zb + 0.79, zb + 0.818, "Hillel_Black_Metal")
+    # Music desk w/ white sheet music & 3 brass pedals at base!
+    mb_bfurn.box(-0.45, -0.40, -5.30, -4.70, zb + 0.92, zb + 1.18, "Hillel_Sign_White")
+    for pv in (-5.12, -5.00, -4.88):
+        mb_bfurn.box(-0.46, -0.34, pv - 0.018, pv + 0.018, zb + 0.05, zb + 0.08, "Hillel_Brass")
+    # Padded 4-legged piano bench
+    mb_bfurn.box(0.05, 0.48, -5.45, -4.55, zb + 0.44, zb + 0.49, "Hillel_Dark_Walnut")
+    mb_bfurn.cushion_box(0.06, 0.47, -5.44, -4.56, zb + 0.49, zb + 0.54, "Hillel_Black_Metal", bevel=0.018)
     for lu in (0.09, 0.44):
         for lv in (-5.41, -4.59):
-            mb_bfurn.box(lu - 0.022, lu + 0.022, lv - 0.022, lv + 0.022, zb, zb + 0.44, "Hillel_Dark_Walnut")
-    # Acoustic oak wall slats on South wall
+            mb_bfurn.cyl(lu, lv, zb, zb + 0.44, 0.018, 0.022, 10, "Hillel_Dark_Walnut")
     for su in range(18):
         xu = -0.40 + su * 0.40
         mb_bfurn.box(xu, xu + 0.14, VB_S + 0.02, VB_S + 0.07, zb + 0.40, zc - 0.25, "Hillel_Golden_Oak")
-    # Rehearsal chairs grounded cleanly on 4 steel legs!
-    for (cu, cv) in [(2.2, -6.2), (3.4, -6.8), (4.6, -6.2), (2.2, -3.8), (3.4, -3.2), (4.6, -3.8)]:
-        mb_bfurn.box(cu - 0.22, cu + 0.22, cv - 0.22, cv + 0.22, zb + 0.43, zb + 0.47, "Hillel_Brown_Fabric")
-        mb_bfurn.box(cu - 0.22, cu + 0.22, cv + 0.19, cv + 0.24, zb + 0.47, zb + 0.86, "Hillel_Brown_Fabric")
-        for dx in (-0.18, 0.18):
-            for dy in (-0.18, 0.18):
-                mb_bfurn.box(cu + dx - 0.015, cu + dx + 0.015, cv + dy - 0.015, cv + dy + 0.015, zb, zb + 0.43, "Hillel_Black_Metal")
+    # Sculpted 4-legged rehearsal chairs + slender black sheet-music stands!
+    for (cu, cv, cf) in [(2.2, -6.2, '-u'), (3.4, -6.8, '+v'), (4.6, -6.2, '-u'),
+                         (2.2, -3.8, '-u'), (3.4, -3.2, '-v'), (4.6, -3.8, '-u')]:
+        mb_bfurn.sculpted_chair(cu, cv, zb, facing=cf, mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
+    for (mu, mv) in [(1.55, -6.0), (1.55, -4.0), (3.40, -5.8), (3.40, -4.2)]:
+        mb_bfurn.cyl(mu, mv, zb, zb + 0.04, 0.14, 0.06, 12, "Hillel_Black_Metal")
+        mb_bfurn.cyl(mu, mv, zb + 0.04, zb + 1.05, 0.012, 0.012, 10, "Hillel_Black_Metal")
+        mb_bfurn.box(mu - 0.02, mu + 0.02, mv - 0.22, mv + 0.22, zb + 0.98, zb + 1.24, "Hillel_Black_Metal")
+        mb_bfurn.box(mu + 0.022, mu + 0.032, mv - 0.18, mv + 0.18, zb + 1.02, zb + 1.22, "Hillel_Sign_White")
 
-    # 3. Kosher Bulk Pantry & Passover Dishware Vault (with FULL-HEIGHT STAINLESS VERTICAL UPRIGHTS!)
+    # 3. Kosher Bulk Pantry & Passover Dishware Vault (Varied Labeled Totes w/ Lids + Stainless Stockpots!)
     rack_specs = [(7.40, 8.10, "Hillel_Dairy_Blue"),
                   (10.60, 11.40, "Hillel_Passover_Gold"),
                   (14.30, 15.02, "Hillel_Meat_Red")]
-    for (ru0, ru1, cmat) in rack_specs:
-        # 5 pairs of vertical steel corner posts grounded cleanly on zb!
+    for ri, (ru0, ru1, cmat) in enumerate(rack_specs):
         for pv in (-8.78, -6.88, -5.00, -3.12, -1.22):
             mb_bfurn.box(ru0 + 0.01, ru0 + 0.05, pv - 0.02, pv + 0.02, zb, zb + 2.30, "Hillel_Stainless")
             mb_bfurn.box(ru1 - 0.05, ru1 - 0.01, pv - 0.02, pv + 0.02, zb, zb + 2.30, "Hillel_Stainless")
-        for sz in (0.28, 0.86, 1.44, 2.02):
+        for si, sz in enumerate((0.28, 0.86, 1.44, 2.02)):
             mb_bfurn.box(ru0 + 0.05, ru1 - 0.05, -8.80, -1.20, zb + sz, zb + sz + 0.04, "Hillel_Stainless")
-            for kv in (-8.4, -6.8, -5.2, -3.6, -2.0):
-                mb_bfurn.box(ru0 + 0.07, ru1 - 0.07, kv, kv + 1.15, zb + sz + 0.042, zb + sz + 0.40, cmat)
+            for ki, kv in enumerate((-8.55, -7.50, -6.45, -5.40, -4.35, -3.30, -2.25)):
+                if (si + ki + ri) % 4 == 0:
+                    # Smooth commercial stainless catering stockpot w/ lid & handle on shelf!
+                    pc_u = 0.5 * (ru0 + ru1)
+                    mb_bfurn.cyl(pc_u, kv + 0.42, zb + sz + 0.042, zb + sz + 0.32, 0.22, 0.23, 36, "Hillel_Stainless")
+                    mb_bfurn.cyl(pc_u, kv + 0.42, zb + sz + 0.32, zb + sz + 0.35, 0.235, 0.20, 36, "Hillel_Stainless")
+                    mb_bfurn.box(pc_u - 0.04, pc_u + 0.04, kv + 0.405, kv + 0.435, zb + sz + 0.35, zb + sz + 0.38, "Hillel_Stainless")
+                else:
+                    # Labeled kosher storage tote w/ dark snapping lid & white front label card!
+                    th = 0.28 + 0.06 * ((si + ki) % 2)
+                    mb_bfurn.box(ru0 + 0.08, ru1 - 0.08, kv, kv + 0.84, zb + sz + 0.042, zb + sz + 0.042 + th, cmat)
+                    mb_bfurn.box(ru0 + 0.06, ru1 - 0.06, kv - 0.01, kv + 0.85, zb + sz + 0.042 + th, zb + sz + 0.075 + th, "Hillel_Black_Metal")
+                    # White kosher label plaque facing center aisle
+                    lu_lbl = (ru1 - 0.078, ru1 - 0.068) if ri == 0 else (ru0 + 0.068, ru0 + 0.078)
+                    mb_bfurn.box(lu_lbl[0], lu_lbl[1], kv + 0.24, kv + 0.60, zb + sz + 0.14, zb + sz + 0.26, "Hillel_Sign_White")
 
-    # 3b. West Basement Hillel Archives, Student Board Supply & Laundry Room (u = -14.30..-4.66, v = 1.20..6.70)
-    # Fully reachable from Lower Corridor via open doorway at U_STAIR_W!
-    mb_bfurn.box(-14.20, -13.30, 4.20, 6.40, zb, zb + 0.92, "Hillel_Sign_White")        # Commercial Washer & Dryer
-    mb_bfurn.box(-13.30, -13.26, 4.40, 5.15, zb + 0.25, zb + 0.75, "Hillel_Black_Metal")
-    mb_bfurn.box(-13.30, -13.26, 5.45, 6.20, zb + 0.25, zb + 0.75, "Hillel_Black_Metal")
-    mb_bfurn.box(-14.20, -13.40, 2.00, 3.80, zb, zb + 0.88, "Hillel_Stainless")         # Laundry utility sink & folding counter
-    # Archival filing cabinets & Hillel history storage shelves along North wall
-    for fu in (-11.6, -10.4, -9.2, -8.0):
-        mb_bfurn.box(fu - 0.45, fu + 0.45, 5.80, 6.62, zb, zb + 1.42, "Hillel_Galvanized")
-    # Student project worktable in center
+    # 3b. West Basement Hillel Archives & Laundry Room (Front-loading glass-drum Washer/Dryer + 4-Drawer Filing Cabinets!)
+    # Two distinct commercial Front-Loading Washer & Dryer units w/ circular chrome/glass porthole doors!
+    for (lv0, lv1) in [(4.20, 5.05), (5.20, 6.05)]:
+        vc_m = 0.5 * (lv0 + lv1)
+        mb_bfurn.box(-14.22, -13.34, lv0, lv1, zb, zb + 0.94, "Hillel_Sign_White")
+        # Top angled dark control console strip w/ dial knob
+        mb_bfurn.box(-13.338, -13.315, lv0 + 0.04, lv1 - 0.04, zb + 0.78, zb + 0.91, "Hillel_Black_Metal")
+        mb_bfurn.cyl(vc_m, zb + 0.845, -13.314, -13.285, 0.032, 0.028, 14, "Hillel_Stainless", axis='U')
+        # Circular chrome door ring + dark circular glass drum porthole!
+        mb_bfurn.cyl(vc_m, zb + 0.44, -13.338, -13.300, 0.26, 0.26, 24, "Hillel_Stainless", axis='U')
+        mb_bfurn.cyl(vc_m, zb + 0.44, -13.299, -13.290, 0.20, 0.20, 24, "Hillel_TV_Screen", axis='U')
+    # Laundry utility sink w/ gooseneck faucet
+    mb_bfurn.box(-14.20, -13.42, 2.10, 3.60, zb, zb + 0.86, "Hillel_Stainless")
+    mb_bfurn.cyl(-14.08, 2.85, zb + 0.86, zb + 1.24, 0.016, 0.016, 12, "Hillel_Stainless")
+    mb_bfurn.box(-14.08, -13.84, 2.835, 2.865, zb + 1.22, zb + 1.25, "Hillel_Stainless")
+    # 4 Detailed 4-Drawer Steel Archival Filing Cabinets (recessed drawer fronts, chrome label frames & pulls!)
+    for fu in (-11.8, -10.6, -9.4, -8.2):
+        mb_bfurn.box(fu - 0.44, fu + 0.44, 5.86, 6.62, zb, zb + 1.44, "Hillel_Galvanized")
+        for di in range(4):
+            dz0 = zb + 0.06 + di * 0.335
+            mb_bfurn.box(fu - 0.40, fu + 0.40, 5.835, 5.856, dz0, dz0 + 0.30, "Hillel_Stainless")
+            mb_bfurn.box(fu - 0.09, fu + 0.09, 5.812, 5.832, dz0 + 0.14, dz0 + 0.175, "Hillel_Black_Metal")
+            mb_bfurn.box(fu - 0.08, fu + 0.08, 5.822, 5.833, dz0 + 0.21, dz0 + 0.27, "Hillel_Sign_White")
+    # Student project worktable + folded table linens + 2 sculpted chairs
     mb_bfurn.box(-10.80, -8.20, 2.60, 3.80, zb + 0.74, zb + 0.79, "Hillel_Golden_Oak")
+    mb_bfurn.box(-10.20, -9.40, 2.95, 3.45, zb + 0.792, zb + 0.92, "Hillel_Tablecloth")
     for lu in (-10.70, -8.30):
         for lv in (2.70, 3.70):
-            mb_bfurn.box(lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, zb, zb + 0.74, "Hillel_Black_Metal")
-    add_ceiling_troffer(mb_bfix, col, root, "Bsm_Arch1", -11.4, 3.8, zc, du=0.58, dv=1.16, energy=48.0, warm=False)
-    add_ceiling_troffer(mb_bfix, col, root, "Bsm_Arch2",  -7.4, 3.8, zc, du=0.58, dv=1.16, energy=48.0, warm=False)
+            mb_bfurn.cyl(lu, lv, zb, zb + 0.74, 0.022, 0.022, 10, "Hillel_Black_Metal")
+    mb_bfurn.sculpted_chair(-9.50, 2.25, zb, facing='+v', mat_up="Hillel_Brown_Fabric", mat_leg="Hillel_Black_Metal")
+    add_ceiling_troffer(mb_bfix, col, root, "Bsm_Arch1", -11.4, 3.8, zc, du=0.58, dv=1.16, energy=52.0, warm=False)
+    add_ceiling_troffer(mb_bfix, col, root, "Bsm_Arch2",  -7.4, 3.8, zc, du=0.58, dv=1.16, energy=52.0, warm=False)
 
     # 4. Lower Level Men's & Women's Restrooms (stacked under L1 plumbing!)
-    # Reuse crisp porcelain fixtures
     for (u0, u1, lbl) in [(U_STAIR_E + 0.08, U_RR_MID - 0.08, "Bsm_Mens"),
                           (U_RR_MID  + 0.08, U_RR_E   - 0.08, "Bsm_Womens")]:
         mb_bfurn.box(u1 - 0.58, u1 - 0.04, V_CORR_N + 0.50, V_CORR_N + 2.00, zb + 0.78, zb + 0.85, "Hillel_Counter_Quartz")
+        mb_bfurn.box(u1 - 0.56, u1 - 0.04, V_CORR_N + 0.52, V_CORR_N + 1.98, zb + 0.14, zb + 0.78, "Hillel_Golden_Oak")
         mb_bfurn.box(u1 - 0.06, u1 - 0.03, V_CORR_N + 0.55, V_CORR_N + 1.95, zb + 1.12, zb + 1.92, "Hillel_Mirror_Chrome")
-        mb_bfurn.cyl(u0 + 0.65, VB_N - 0.52, zb, zb + 0.42, 0.18, 0.21, 14, "Hillel_Porcelain")
-        add_ceiling_troffer(mb_bfix, col, root, lbl, 0.5*(u0+u1), 0.5*(V_CORR_N + VB_N), zc, du=0.54, dv=0.54, energy=32.0, warm=False)
+        mb_bfurn.cyl(u0 + 0.65, VB_N - 0.52, zb, zb + 0.42, 0.16, 0.21, 18, "Hillel_Porcelain")
+        mb_bfurn.box(u0 + 0.43, u0 + 0.87, VB_N - 0.30, VB_N - 0.08, zb + 0.40, zb + 0.84, "Hillel_Porcelain")
+        add_ceiling_troffer(mb_bfix, col, root, lbl, 0.5*(u0+u1), 0.5*(V_CORR_N + VB_N), zc, du=0.54, dv=0.54, energy=36.0, warm=False)
 
-    # 5. Mechanical & Boiler Room (u = 4.68..15.10, v = 3.16..6.70)
-    mb_bfurn.box(6.20, 7.60, 4.40, 6.20, zb, zb + 1.75, "Hillel_Boiler_Teal")         # Commercial Hydronic Boiler 1
-    mb_bfurn.box(8.10, 9.50, 4.40, 6.20, zb, zb + 1.75, "Hillel_Boiler_Teal")         # Commercial Hydronic Boiler 2
-    mb_bfurn.box(10.40, 13.60, 4.10, 6.10, zb + 0.12, zb + 1.95, "Hillel_Galvanized") # Central HVAC Air Handler
-    mb_bfurn.cyl(14.30, 5.40, zb, zb + 1.85, 0.42, 0.42, 16, "Hillel_Stainless")      # Hot Water Storage Tank
-    # Overhead ductwork & electrical switchgear
-    mb_bfurn.box(6.40, 13.60, 4.80, 5.40, zc - 0.48, zc - 0.06, "Hillel_Galvanized")
-    mb_bfurn.box(4.78, 5.05, 4.20, 6.10, zb + 0.60, zb + 2.15, "Hillel_Galvanized")
+    # 5. Bright Detailed Mechanical & Boiler Room (Twin Boilers w/ Burner Doors, Gauges, Copper/Red/Blue Piping, Louvered AHU & Switchgear!)
+    for bu0 in (6.40, 8.20):
+        # Concrete equipment pad + teal boiler casing
+        mb_bfurn.box(bu0 - 0.08, bu0 + 1.28, 4.52, 6.28, zb, zb + 0.12, "Hillel_Concrete")
+        mb_bfurn.box(bu0, bu0 + 1.20, 4.60, 6.20, zb + 0.12, zb + 1.78, "Hillel_Boiler_Teal")
+        # Front black burner access door, pressure gauge dial & shutoff wheel
+        mb_bfurn.box(bu0 + 0.22, bu0 + 0.98, 4.56, 4.594, zb + 0.32, zb + 1.12, "Hillel_Black_Metal")
+        mb_bfurn.cyl(bu0 + 0.60, zb + 1.46, 4.55, 4.594, 0.10, 0.10, 16, "Hillel_Sign_White", axis='V')
+        mb_bfurn.cyl(bu0 + 0.60, zb + 1.46, 4.542, 4.55, 0.015, 0.015, 10, "Hillel_Meat_Red", axis='V')
+        # Supply/return vertical copper & red/blue insulated hydronic riser pipes + galvanized exhaust flue!
+        mb_bfurn.cyl(bu0 + 0.35, 5.20, zb + 1.78, zc - 0.04, 0.045, 0.045, 20, "Hillel_Meat_Red")
+        mb_bfurn.cyl(bu0 + 0.85, 5.20, zb + 1.78, zc - 0.04, 0.045, 0.045, 20, "Hillel_Dairy_Blue")
+        mb_bfurn.cyl(bu0 + 0.60, 5.75, zb + 1.78, zc - 0.04, 0.14,  0.14,  24, "Hillel_Galvanized")
+    # Overhead copper/insulated main header manifold pipes
+    mb_bfurn.cyl(5.20, zc - 0.34, 6.30, 14.30, 0.042, 0.042, 20, "Hillel_Pipe_Copper", axis='U')
+    mb_bfurn.cyl(5.45, zc - 0.34, 6.30, 14.30, 0.042, 0.042, 20, "Hillel_Dairy_Blue", axis='U')
+    # Central Galvanized HVAC Air Handler w/ recessed dark intake louvers & bolted access hatches!
+    mb_bfurn.box(10.40, 13.50, 4.50, 6.20, zb + 0.12, zb + 1.92, "Hillel_Galvanized")
+    mb_bfurn.box(10.32, 13.58, 4.42, 6.28, zb, zb + 0.12, "Hillel_Concrete")
+    for lz in (0.45, 0.65, 0.85, 1.05, 1.25):
+        mb_bfurn.box(10.65, 11.75, 4.46, 4.494, zb + lz, zb + lz + 0.08, "Hillel_Black_Metal")
+    mb_bfurn.box(12.10, 13.20, 4.46, 4.494, zb + 0.35, zb + 1.65, "Hillel_Stainless")  # Service access door
+    mb_bfurn.box(12.20, 12.26, 4.43, 4.458, zb + 0.90, zb + 1.15, "Hillel_Black_Metal")
+    # Commercial Stainless Hot Water Tank + copper pipes
+    mb_bfurn.cyl(14.35, 5.45, zb, zb + 1.88, 0.42, 0.42, 32, "Hillel_Stainless")
+    mb_bfurn.cyl(14.35, 5.45, zb + 1.88, zc - 0.04, 0.06, 0.06, 20, "Hillel_Pipe_Copper")
+    # Overhead sheet-metal supply trunk duct + Electrical Breaker Switchgear Panel w/ yellow warning plate!
+    mb_bfurn.box(6.40, 13.60, 5.55, 6.15, zc - 0.46, zc - 0.06, "Hillel_Galvanized")
+    mb_bfurn.box(4.78, 5.05, 4.20, 6.10, zb + 0.55, zb + 2.15, "Hillel_Galvanized")
+    mb_bfurn.box(5.054, 5.072, 4.40, 5.90, zb + 0.72, zb + 1.98, "Hillel_Black_Metal")
+    mb_bfurn.box(5.074, 5.084, 5.00, 5.30, zb + 1.48, zb + 1.66, "Hillel_Passover_Gold")  # High-voltage warning label
 
-    # Lower Level Native Architectural Lighting
+    # Lower Level Native Architectural Lighting (2 bright troffers in Mechanical Room too!)
     for (lu, lv, nm, w) in [
         (-11.4, -4.6, "Bsm_Movie", True), (-5.4, -4.8, "Bsm_PingPong", True),
         (-9.6, -7.8, "Bsm_Study", True),  (-4.6, -7.8, "Bsm_RecS", True),
         ( 1.6, -4.8, "Bsm_Music1", True), ( 5.0, -4.8, "Bsm_Music2", True),
         ( 9.5, -4.8, "Bsm_Vault1", False),(12.8, -4.8, "Bsm_Vault2", False),
         ( 0.5,  2.1, "Bsm_Corr1", False), ( 6.5,  2.1, "Bsm_Corr2", False),
-        (11.8,  2.1, "Bsm_Corr3", False), ( 9.6,  4.8, "Bsm_Mech", False),
+        (11.8,  2.1, "Bsm_Corr3", False), ( 7.4,  4.0, "Bsm_Mech1", False),
+        (12.2,  4.0, "Bsm_Mech2", False),
     ]:
-        add_ceiling_troffer(mb_bfix, col, root, nm, lu, lv, zc, du=0.58, dv=1.16, energy=50.0, warm=w)
+        add_ceiling_troffer(mb_bfix, col, root, nm, lu, lv, zc, du=0.58, dv=1.16, energy=56.0, warm=w)
 
     for mb in (mb_stair, mb_bsm, mb_bfurn, mb_bfix):
         mb.finalize()

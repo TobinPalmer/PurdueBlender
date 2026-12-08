@@ -1,0 +1,257 @@
+{
+  "asset_path": "modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend",
+  "asset_sha256": "a6d12c2bb1eb552e955c0f4214fbd0efb3512253d80bad16c811519c4c0d535e",
+  "scene_name": "Building_massing_cary_quadrangle_east_cqe_230c813",
+  "collection_found": true,
+  "collection_name": "Asset_massing_cary_quadrangle_east_cqe_230c813",
+  "collection_objects": 99,
+  "scene_objects": 99,
+  "stray_objects": [],
+  "mesh_objects": 9,
+  "light_objects": 89,
+  "empty_objects": [
+    "AssetRoot_massing_cary_quadrangle_east_cqe_230c813"
+  ],
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 54,
+  "total_verts": 190532,
+  "total_faces": 134302,
+  "packed_images": [
+    "CQE_Frieze_Tex",
+    "CQE_Painting_Tex",
+    "CQE_Plaque_Tex",
+    "CQE_Rug_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_world_min": [
+    -288.2127,
+    507.2491,
+    -1.83
+  ],
+  "bbox_world_max": [
+    -267.5401,
+    596.5585,
+    18.45
+  ],
+  "bbox_size": [
+    20.6725,
+    89.3094,
+    20.28
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "buried_underside_diff_overlaps": 104,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": [],
+  "mesh_summary": [
+    {
+      "name": "CQE_Exterior_Masonry",
+      "verts": 5616,
+      "faces": 3904,
+      "materials": [
+        "CQE_Limestone_Ashlar",
+        "CQE_Brick_Red"
+      ]
+    },
+    {
+      "name": "CQE_Exterior_Trim_Stone",
+      "verts": 12084,
+      "faces": 8909,
+      "materials": [
+        "CQE_Limestone",
+        "CQE_Frieze_Mat",
+        "CQE_Door_Oak",
+        "CQE_Bronze_Trim",
+        "CQE_Brass",
+        "CQE_Wrought_Iron",
+        "CQE_Lamp_Glow",
+        "CQE_Concrete",
+        "CQE_Terracotta"
+      ]
+    },
+    {
+      "name": "CQE_Exterior_Glazing",
+      "verts": 34336,
+      "faces": 25752,
+      "materials": [
+        "CQE_Bronze_Trim",
+        "CQE_Glass_Clear",
+        "CQE_Limestone",
+        "CQE_Plaster_White",
+        "CQE_Oak_Dark"
+      ]
+    },
+    {
+      "name": "CQE_Exterior_Roof",
+      "verts": 628,
+      "faces": 284,
+      "materials": [
+        "CQE_Roof_Slate",
+        "CQE_Bronze_Trim",
+        "CQE_Roof_Membrane",
+        "CQE_HVAC_Metal"
+      ]
+    },
+    {
+      "name": "CQE_Interior_Structure",
+      "verts": 10560,
+      "faces": 7920,
+      "materials": [
+        "CQE_Concrete",
+        "CQE_Ceiling_ACT",
+        "CQE_Carpet_Suite",
+        "CQE_Oak_Floor",
+        "CQE_Ceiling_Plaster",
+        "CQE_Carpet_Hall",
+        "CQE_Terrazzo_Foyer",
+        "CQE_Plaster_Cream",
+        "CQE_Plaster_White"
+      ]
+    },
+    {
+      "name": "CQE_Interior_Basement",
+      "verts": 6812,
+      "faces": 4926,
+      "materials": [
+        "CQE_Carpet_Lounge",
+        "CQE_Terrazzo_Foyer",
+        "CQE_Oak_Floor",
+        "CQE_Tile_Bath",
+        "CQE_Oak_Dark",
+        "CQE_Plaster_Cream",
+        "CQE_Fabric_Tan",
+        "CQE_Walnut",
+        "CQE_Black_Metal",
+        "CQE_Screen_Dark",
+        "CQE_Oak_Honey",
+        "CQE_Fabric_Burgundy",
+        "CQE_Lamp_Glow",
+        "CQE_Brass",
+        "CQE_Felt_Pool",
+        "CQE_Book_Gold",
+        "CQE_Book_Red",
+        "CQE_Fabric_Navy",
+        "CQE_Book_Green",
+        "CQE_Porcelain",
+        "CQE_PingPong_Blue",
+        "CQE_Leather_Cognac",
+        "CQE_Stainless",
+        "CQE_Chrome"
+      ]
+    },
+    {
+      "name": "CQE_Interior_F1_Commons",
+      "verts": 42096,
+      "faces": 29341,
+      "materials": [
+        "CQE_Terrazzo_Foyer",
+        "CQE_Oak_Dark",
+        "CQE_Brass",
+        "CQE_Lamp_Glow",
+        "CQE_Limestone",
+        "CQE_Black_Metal",
+        "CQE_Fire_Glow",
+        "CQE_Painting_Mat",
+        "CQE_Plaque_Mat",
+        "CQE_Fabric_Burgundy",
+        "CQE_Rug_Mat",
+        "CQE_Leather_Cognac",
+        "CQE_Walnut",
+        "CQE_Book_Gold",
+        "CQE_Porcelain",
+        "CQE_Plant_Leaf",
+        "CQE_Plant_Leaf_Dark",
+        "CQE_Concrete",
+        "CQE_Plaster_Cream",
+        "CQE_Wrought_Iron",
+        "CQE_Carpet_Hall",
+        "CQE_Oak_Honey",
+        "CQE_Fabric_Navy",
+        "CQE_Fabric_Cream",
+        "CQE_Screen_Dark",
+        "CQE_Book_Green",
+        "CQE_Chrome",
+        "CQE_Fabric_Charcoal",
+        "CQE_Tile_Bath",
+        "CQE_Tile_Subway",
+        "CQE_Quartz_White",
+        "CQE_Mirror",
+        "CQE_Glass_Clear"
+      ]
+    },
+    {
+      "name": "CQE_Interior_F2_Suites",
+      "verts": 39200,
+      "faces": 26633,
+      "materials": [
+        "CQE_Oak_Dark",
+        "CQE_Wrought_Iron",
+        "CQE_Carpet_Hall",
+        "CQE_Brass",
+        "CQE_Lamp_Glow",
+        "CQE_Oak_Honey",
+        "CQE_Porcelain",
+        "CQE_Fabric_Burgundy",
+        "CQE_Fabric_Cream",
+        "CQE_Fabric_Navy",
+        "CQE_Black_Metal",
+        "CQE_Screen_Dark",
+        "CQE_Book_Green",
+        "CQE_Chrome",
+        "CQE_Fabric_Charcoal",
+        "CQE_Walnut",
+        "CQE_Painting_Mat",
+        "CQE_Tile_Bath",
+        "CQE_Tile_Subway",
+        "CQE_Quartz_White",
+        "CQE_Mirror",
+        "CQE_Glass_Clear",
+        "CQE_Rug_Mat",
+        "CQE_Book_Red",
+        "CQE_Book_Gold",
+        "CQE_Whiteboard",
+        "CQE_Leather_Cognac",
+        "CQE_Plant_Leaf",
+        "CQE_Plant_Leaf_Dark"
+      ]
+    },
+    {
+      "name": "CQE_Interior_F3_Suites",
+      "verts": 39200,
+      "faces": 26633,
+      "materials": [
+        "CQE_Oak_Dark",
+        "CQE_Wrought_Iron",
+        "CQE_Carpet_Hall",
+        "CQE_Brass",
+        "CQE_Lamp_Glow",
+        "CQE_Oak_Honey",
+        "CQE_Porcelain",
+        "CQE_Fabric_Navy",
+        "CQE_Fabric_Cream",
+        "CQE_Fabric_Burgundy",
+        "CQE_Black_Metal",
+        "CQE_Screen_Dark",
+        "CQE_Book_Green",
+        "CQE_Chrome",
+        "CQE_Fabric_Charcoal",
+        "CQE_Walnut",
+        "CQE_Painting_Mat",
+        "CQE_Tile_Bath",
+        "CQE_Tile_Subway",
+        "CQE_Quartz_White",
+        "CQE_Mirror",
+        "CQE_Glass_Clear",
+        "CQE_Rug_Mat",
+        "CQE_Book_Red",
+        "CQE_Book_Gold",
+        "CQE_Whiteboard",
+        "CQE_Leather_Cognac",
+        "CQE_Plant_Leaf",
+        "CQE_Plant_Leaf_Dark"
+      ]
+    }
+  ]
+}

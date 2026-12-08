@@ -1,0 +1,27 @@
+{
+  "building_id": "asian_american_resource_and_cultural_center",
+  "sha256": "62a0cf3d9de9c1c258a3a42d813d1c699ea17f71e493b6f659538972eec5ab58",
+  "objects_in_collection": 19,
+  "meshes": 3,
+  "lights": 15,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "packed_images": 9,
+  "external_libs": 0,
+  "bounds_local_min": [
+    -6.3239,
+    -6.0934,
+    0.0
+  ],
+  "bounds_local_max": [
+    6.3329,
+    6.164,
+    10.06
+  ],
+  "total_faces": 19979,
+  "diff_mat_coplanar_overlaps": 0,
+  "overlap_samples": [],
+  "glass_faces_checked": 37,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": []
+}
