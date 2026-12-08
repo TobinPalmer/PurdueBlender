@@ -1,0 +1,203 @@
+{
+  "building_id": "massing_house_301840870_c45a5f4",
+  "frame": "Purdue campus world metres (massing asset, placement_transform: identity; root at [0,0,0]): +X east, +Y north, +Z up, geographic origin (-86.9137, 40.4274); GIS FID 785 bounds X [-436.873, -413.695] m, Y [46.099, 83.938] m (building axes rotated +1.39 deg CCW, az 358.61 deg); z = 0.00 m at surrounding sidewalk/lawn grade (624.21 ftUS = 190.260 m NAVD88)",
+  "note": "Camera positions are reconstructed in Purdue campus world metres from GIS FID 785 facade vanishing points, N. Russell St & 4th St curb/walkway geometry, 2018 QL2 3DEP LiDAR elevations, and 3-inch IndianaMap orthophotos. Repeated crops are grouped as detail close-ups rather than counted as separate camera locations.",
+  "viewpoints": [
+    {
+      "reference": "COMMONS-2009",
+      "also": ["COMMONS-2009-ZOOMS"],
+      "faces": [
+        "Complete 9-bay West (N. Russell St) elevation under diffuse overcast light (Bays 1-4 1920 North wing, Bay 5 Gothic Entry Tower, Bay 6 1920 South bay, Bays 7-9 1963 Addition)",
+        "Through-the-cornice crow-stepped wall dormers D-W1, D-W2, and D-W5",
+        "Truncated 50.3-deg simulated-slate hip roofs (13.13 m & 11.95 m decks) and chimneys CH-1, CH-2, CH-3",
+        "West platform terrace brick parapet, limestone coping, and central limestone entry stair"
+      ],
+      "estimated_camera": {
+        "loc": [-462.5, 65.6, 1.68],
+        "target": [-434.5, 65.2, 6.2],
+        "heading_deg": 88.6,
+        "pitch_deg": 9.2,
+        "lens_mm_36": 35.0,
+        "basis": "Taken 2009-11-06 by User:Nyttend (Canon PowerShot A540, 2816x2112 native) from West sidewalk of N. Russell St dead-on opposite the Gothic entry tower"
+      },
+      "matched_view": "m_commons_2009_west_frontal",
+      "official_views": ["west", "eye_west"]
+    },
+    {
+      "reference": "BIL-2023",
+      "faces": [
+        "Low-angle axial view up the West concrete front walkway (2 street steps + long walk + 4 limestone stoop steps)",
+        "Full 9-bay West facade (Bays 1-9) verifying intact pre-Revive-314 exterior condition in 2022-2023"
+      ],
+      "estimated_camera": {
+        "loc": [-454.0, 66.2, 0.85],
+        "target": [-435.5, 66.2, 6.0],
+        "heading_deg": 88.6,
+        "pitch_deg": 15.5,
+        "lens_mm_36": 24.0,
+        "basis": "Low wide-angle axial camera on the Russell St sidewalk step aligned with the central entry walk"
+      },
+      "matched_view": "m_bil_2023_axial_walkway",
+      "official_views": ["eye_west", "west"]
+    },
+    {
+      "reference": "NPS-2000-P03",
+      "faces": [
+        "Full West elevation oblique from SW across Russell St: Bays 7-9 (1963 addition), Y=59.29 m seam, Bay 6, Tower South & West faces, Bays 1-4, South parking lot & brick screen wall"
+      ],
+      "estimated_camera": {
+        "loc": [-463.0, 41.5, 1.65],
+        "target": [-434.0, 63.5, 6.2],
+        "heading_deg": 52.8,
+        "pitch_deg": 7.2,
+        "lens_mm_36": 45.0,
+        "basis": "Taken 2000-04-17 by Chad M. Rinker from West side of N. Russell St south of the property looking NE (1535x942 native scan)"
+      },
+      "matched_view": "m_nps_p03_sw_oblique",
+      "official_views": ["southwest", "west", "eye_west"]
+    },
+    {
+      "reference": "NPS-2000-P02",
+      "parent_snapshot": "NPS-2000-P01-P02-P10",
+      "faces": [
+        "NW intersection oblique showing both North (4th St) and West (Russell St) elevations, CH-1 3-story exterior chimney, 1940s 1-story East kitchen wing, and NW brick ATO monument sign"
+      ],
+      "estimated_camera": {
+        "loc": [-459.0, 96.5, 1.65],
+        "target": [-431.0, 72.0, 6.2],
+        "heading_deg": 131.0,
+        "pitch_deg": 7.0,
+        "lens_mm_36": 42.0,
+        "basis": "Taken 2000-04-17 by Chad M. Rinker from NW side of Russell St & 4th St intersection looking SE (770x539 native scan)"
+      },
+      "matched_view": "m_nps_p02_nw_intersection",
+      "official_views": ["northwest", "north", "west", "eye_north"]
+    },
+    {
+      "reference": "NPS-2000-P10",
+      "parent_snapshot": "NPS-2000-P01-P02-P10",
+      "faces": [
+        "Close SW lawn/driveway oblique of Bays 1-4, D-W1 & D-W2, Gothic Entry Tower (45-deg buttresses, West & South faces), Bay 6 door+sidelight, and West brick terrace parapet"
+      ],
+      "estimated_camera": {
+        "loc": [-448.5, 55.5, 1.65],
+        "target": [-435.0, 69.5, 5.8],
+        "heading_deg": 44.0,
+        "pitch_deg": 12.0,
+        "lens_mm_36": 38.0,
+        "basis": "Taken 2000-11-17 by Chad M. Rinker from SW driveway parking apron looking NE"
+      },
+      "matched_view": "m_nps_p10_close_sw",
+      "official_views": ["southwest", "eye_west"]
+    },
+    {
+      "reference": "NPS-2000-P04",
+      "parent_snapshot": "NPS-2000-P04-P05",
+      "faces": [
+        "1:1 close-up of West entry stairs, 2-order Gothic pointed limestone arch, radial voussoirs, solid oak door with wrought-iron grille & brass ATO letters, copper lanterns, and 45-deg buttress bases"
+      ],
+      "estimated_camera": {
+        "loc": [-444.2, 66.27, 1.60],
+        "target": [-436.85, 66.27, 2.85],
+        "heading_deg": 88.6,
+        "pitch_deg": 9.5,
+        "lens_mm_36": 55.0,
+        "basis": "Taken 2000-04-17 by Chad M. Rinker on front walk ~7.4 m West of tower door (1084x1253 native scan)"
+      },
+      "matched_view": "c_tower_gothic_arch_door",
+      "official_views": ["eye_west"]
+    },
+    {
+      "reference": "NPS-2000-P05",
+      "parent_snapshot": "NPS-2000-P04-P05",
+      "faces": [
+        "1:1 upward close-up of Tower F2 transom & carved limestone label lintel, 5-boss carved floral limestone stringcourse, 17-course brick parapet, 3-merlon crenellations, and 45-deg chamfered stone quoins"
+      ],
+      "estimated_camera": {
+        "loc": [-446.5, 66.27, 1.65],
+        "target": [-436.85, 66.27, 8.20],
+        "heading_deg": 88.6,
+        "pitch_deg": 34.0,
+        "lens_mm_36": 70.0,
+        "basis": "Taken 2000-04-17 by Chad M. Rinker looking steeply up at the tower crown (1420x915 native scan)"
+      },
+      "matched_view": "c_tower_crown_and_bosses",
+      "official_views": ["eye_west", "west"]
+    },
+    {
+      "reference": "NPS-2000-P11",
+      "faces": [
+        "Full North (4th St) elevation: 1940s 1-story flat-roofed brick kitchen wing & exhaust drum, East bay windows, CH-1 3-story exterior brick/limestone chimney, F2 jettied wood/stucco half-timber overhang, F3 divided shed dormer (SD-N1/SD-N2), and NW French doors"
+      ],
+      "estimated_camera": {
+        "loc": [-434.5, 97.5, 1.65],
+        "target": [-426.5, 83.2, 6.2],
+        "heading_deg": 151.0,
+        "pitch_deg": 16.0,
+        "lens_mm_36": 35.0,
+        "basis": "Taken 2000-11-17 by Chad M. Rinker from 4th St sidewalk looking SSE across the North parking apron (767x542 native scan)"
+      },
+      "matched_view": "m_nps_p11_north_4th_st",
+      "official_views": ["north", "northwest", "northeast", "eye_north"]
+    },
+    {
+      "reference": "NPS-2000-P12",
+      "faces": [
+        "Full East (Rear) elevation & SE corner: 1963 3-story brick rear wall dormer (SD-E3) with 2 F3 windows, 2 round vents, recessed service door, and SE shingled hip corner skirt; 1920 East hip roof with 2 wood/stucco shed dormers (SD-E1, SD-E2), F1/F2 rear windows & NE fire escape; 1940s 1-story brick kitchen wing & service door"
+      ],
+      "estimated_camera": {
+        "loc": [-409.5, 42.5, 1.65],
+        "target": [-420.3, 64.0, 6.2],
+        "heading_deg": 333.5,
+        "pitch_deg": 10.5,
+        "lens_mm_36": 35.0,
+        "basis": "Taken 2000-11-17 by Chad M. Rinker from SE corner of rear alley/parking lot looking NNW along the entire East rear wall (1535x1074 native scan)"
+      },
+      "matched_view": "m_nps_p12_east_rear_alley",
+      "official_views": ["east", "southeast", "eye_east", "south"]
+    },
+    {
+      "reference": "NPS-2000-P01",
+      "also": ["DEBRIS-1949-1954"],
+      "parent_snapshot": "NPS-2000-P01-P02-P10",
+      "faces": [
+        "Historical pre-1963 dead-frontal West elevation (original 6-bay 1920 Daggett manor, original graduated slate shingles, leaded casements/sidelights, and Maltese Cross parapet crest)"
+      ],
+      "estimated_camera": {
+        "loc": [-464.0, 71.0, 1.70],
+        "target": [-435.0, 71.0, 6.2],
+        "heading_deg": 88.6,
+        "pitch_deg": 8.8,
+        "lens_mm_36": 50.0,
+        "basis": "c. 1930s Purdue Exponent/Debris archival photo before 1963 South addition (1512x838 native scan)"
+      },
+      "matched_view": "m_historic_1930s_west",
+      "official_views": ["west"]
+    },
+    {
+      "reference": "IND-ORT-2012-2023",
+      "also": ["IND-ORT-2005-2018", "WL-HPC-2022", "SITE-FID785-OVERLAY"],
+      "faces": [
+        "Complete overhead roof plan: 1920 (13.13 m) & 1963 (11.95 m) flat dark membrane decks, Tower sunken well (7.75 m) & crenellated rim (9.81 m), 1940s kitchen flat deck (4.13 m), all dormers, all 3 chimneys (CH-1..CH-3), West terrace, and South blind wall / outside-FID-785 bulkhead"
+      ],
+      "estimated_camera": {
+        "type": "near-nadir 3-inch (0.0762 m/px) leaf-off orthophotography across 4 epochs (2005, 2011-2013, 2018, 2023)",
+        "extent": "campus X [-480, -370] m, Y [10, 120] m"
+      },
+      "matched_view": "m_ortho_roof_plan",
+      "official_views": ["roof", "northeast", "southeast", "south"]
+    }
+  ],
+  "close_up_views": {
+    "c_tower_gothic_arch_door": "Gothic Entry Tower pointed limestone arch, oak ATO door, copper lanterns & 45-deg stepped buttresses (NPS-2000-P04 & COMMONS-2009-ZOOMS)",
+    "c_tower_crown_and_bosses": "Tower F2 12+12+12-light window, carved label lintel, 5-boss floral stringcourse & 3-merlon parapet (NPS-2000-P05)",
+    "c_west_crow_stepped_dormers": "1920 wall dormers D-W1 & D-W2 cut-limestone spandrels, crow-stepped stone-coped brick gables & stucco cheeks (COMMONS-2009-ZOOMS)",
+    "c_north_chimney_and_oriel": "North 4th St exterior chimney CH-1 (15.00 m), F2 half-timbered overhang & divided shed dormer (NPS-2000-P11)",
+    "c_east_rear_dormers": "East rear 1963 3-story brick wall dormer SD-E3 & 1920 shed dormers SD-E1/SD-E2 (NPS-2000-P12)"
+  },
+  "official_set": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west",
+  "uncovered_faces": [
+    "East narrow alley wall (V07-V08, 7.59 m) of the 1-story 1940s kitchen wing (flat 4.13 m roof, 4.33 m parapet, North exhaust drum, and South/SE service door directly photographed; alley wall below coping estimated as dark brick with 1-2 small service windows)",
+    "Ground-floor sill heights along central 1920 East rear wall where parked SUVs/trucks partially screen the lowest ~1.4 m in NPS-2000-P12 (window heads, jambs, brick openings, and F2/F3 bays directly visible)"
+  ]
+}

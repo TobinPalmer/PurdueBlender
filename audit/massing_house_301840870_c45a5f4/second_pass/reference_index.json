@@ -1,0 +1,313 @@
+{
+  "building_id": "massing_house_301840870_c45a5f4",
+  "building_name": "Alpha Tau Omega Fraternity House (Maltese Manor, Indiana Gamma Omicron Chapter, SOATO), 314 N. Russell Street, West Lafayette, IN 47906",
+  "mode": "exterior_only",
+  "updated": "2026-12-08",
+  "frame": "Purdue campus world metres (massing asset, placement_transform: identity; root at [0,0,0]): +X east, +Y north, +Z up, geographic origin (-86.9137, 40.4274); X = (lon + 86.9137) * 111412.84 * cos(radians(40.4274)), Y = (lat - 40.4274) * 111040.0; z = 0.00 m at surrounding sidewalk/lawn grade (624.210 ftUS = 190.260 m NAVD88). GIS FID 785 campus bounds: X [-436.873, -413.695] m, Y [46.099, 83.938] m (building axes rotated +1.39 deg CCW, az 358.61 deg).",
+  "sources": [
+    {
+      "id": "COMMONS-2009",
+      "title": "Alpha Tau Omega Fraternity House, 314 Russell Street, West Lafayette — Frontal Overcast Color Elevation (6.0 MP)",
+      "url": "https://commons.wikimedia.org/wiki/File:Alpha_Tau_Omega_Fraternity_House,_West_Lafayette.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Alpha_Tau_Omega_Fraternity_House%2C_West_Lafayette.jpg",
+      "provider": "Wikimedia Commons",
+      "author": "User:Nyttend",
+      "license": "Public domain (PD-self)",
+      "captured": "2009-11-06 (Canon PowerShot A540, diffuse overcast daylight)",
+      "retrieved": "2026-12-08",
+      "native_px": [2816, 2112],
+      "stored_px": [1600, 1200],
+      "bytes": 420486,
+      "sha256": "4bf5023f806fa31a6b31bc3caf7a5c85824330d02246bdf7ca797036ec8a565a",
+      "faces": [
+        "F-W Complete 9-bay West (N. Russell St) elevation: Bays 1-4 (1920 North wing), Bay 5 (Gothic Entry Tower), Bay 6 (1920 recessed South bay), and Bays 7-9 (1963 South addition)",
+        "Through-the-cornice crow-stepped brick/limestone wall dormers D-W1, D-W2, and D-W5",
+        "Post-reroofing dark charcoal simulated-slate hip slopes (confirming removal of pre-2008 mini tower-cheek dormers), stepped flat upper decks (13.13 m & 11.95 m), and chimneys CH-1, CH-2, CH-3",
+        "Diffuse overcast color calibration for 1920 & 1963 brick, Indiana limestone, charcoal shingles, dark-bronze sashes, white French doors, and golden-oak entry door"
+      ],
+      "viewpoint": {"pos_campus_m": [-462.5, 65.6, 1.68], "heading_deg": 88.6, "pitch_deg": 9.2, "lens_mm_36_est": 35, "note": "West sidewalk of N. Russell St dead-on opposite Gothic entry tower"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/COMMONS-2009_west_frontal_color_1600.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/photos/commons_ato_west_lafayette_full.jpg"
+    },
+    {
+      "id": "COMMONS-2009-ZOOMS",
+      "title": "1:1 Pixel Detail Sheet from Wikimedia Commons 2816x2112 Photo (Bays 1-4, Gothic Tower, Bays 6-9 & Roofline)",
+      "url": "https://commons.wikimedia.org/wiki/File:Alpha_Tau_Omega_Fraternity_House,_West_Lafayette.jpg",
+      "provider": "Wikimedia Commons (1:1 detail crops)",
+      "author": "User:Nyttend",
+      "license": "Public domain (PD-self)",
+      "captured": "2009-11-06",
+      "retrieved": "2026-12-08",
+      "native_px": [2816, 2112],
+      "stored_px": [1600, 1200],
+      "bytes": 400829,
+      "sha256": "91dfac4f022cc935c5d36ad28afd38392a1effa497d1f9d1112635c3d748db21",
+      "faces": [
+        "1:1 glazing, mullion, limestone quoin, crow-stepped dormer, 45-deg buttress, pointed arch, oak ATO door, and 1920/1963 masonry-seam verification on F-W"
+      ],
+      "viewpoint": {"pos_campus_m": [-462.5, 65.6, 1.68], "heading_deg": 88.6, "pitch_deg": 9.2, "note": "Four 1:1 sub-crops of COMMONS-2009; logged under the same single camera position"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/COMMONS-2009_tower_and_bay_zooms_1600.jpg"
+    },
+    {
+      "id": "BIL-2023",
+      "title": "Based in Lafayette (2023) — Low-Angle Axial Front Walkway View & KJG 'Revive 314' Adaptive Reuse Comparison",
+      "url": "https://www.basedinlafayette.com/p/new-plan-surfaces-to-save-redevelop",
+      "provider": "Based in Lafayette (Dave Bangert / KJG Architecture filing)",
+      "author": "Dave Bangert / KJG Architecture",
+      "license": "Published municipal preservation reporting; research snapshot",
+      "captured": "2022-2023",
+      "retrieved": "2026-12-08",
+      "native_px": [980, 544],
+      "stored_px": [980, 544],
+      "bytes": 140094,
+      "sha256": "07c0e154cd0f439afc6e210f73c82cf60fb6a5d35ec8551f1c039af302cacb86",
+      "faces": [
+        "F-W axial low-angle view up the Russell St steps and front walkway",
+        "Documents intact pre-redevelopment 1920+1963 exterior vs. KJG's proposed post-2023 'Revive 314' 5-story addition (proving FID 785 corresponds strictly to the historic ATO house)"
+      ],
+      "viewpoint": {"pos_campus_m": [-454.0, 66.2, 0.85], "heading_deg": 88.6, "pitch_deg": 15.5, "lens_mm_36_est": 24, "note": "Low wide-angle camera on Russell St sidewalk steps"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/BIL-2023_front_walk_and_reuse_context.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/photos/bil_2023_img_01.png"
+    },
+    {
+      "id": "NPS-2000-P03",
+      "aliases": ["NRHP-02000197"],
+      "title": "National Register Photo #3 (April 17, 2000) — Full SW Oblique of 9-Bay West Facade, 1963 Wing & Parking Wall",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "nomination_url": "https://npgallery.nps.gov/GetAsset/cc869c53-05ea-4ad1-8495-b156bc7fb81b/",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker (ATO Gamma Omicron)",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17",
+      "retrieved": "2026-10-26 (native JPX stream decoded 2026-12-08)",
+      "native_px": [1535, 942],
+      "stored_px": [1535, 942],
+      "bytes": 342663,
+      "sha256": "4e84fa2365c659e897af6074673cca234ec32d15bdfca0d33337c6be96e8f796",
+      "faces": [
+        "F-W Full SW oblique: Bays 7-9 (1963 South addition), D-W5 crow-stepped dormer, Y=59.29 m seam, Bay 6 setback, Tower South & West faces, Bays 1-4, and SW brick parking screen wall"
+      ],
+      "viewpoint": {"pos_campus_m": [-463.0, 41.5, 1.65], "heading_deg": 52.8, "pitch_deg": 7.2, "lens_mm_36_est": 45, "note": "West side of N. Russell St looking NE"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P03_sw_full_facade_1535.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/nps_historic_photos.pdf"
+    },
+    {
+      "id": "NPS-2000-P04-P05",
+      "aliases": ["NPS-2000-P04", "NPS-2000-P05"],
+      "title": "National Register Photos #4 & #5 (April 17, 2000) — 1:1 Gothic Pointed Arch, Oak ATO Door, 5-Boss Stringcourse & Parapet",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17",
+      "retrieved": "2026-10-26 (native 1084x1253 & 1420x915 JPX streams decoded 2026-12-08)",
+      "native_px": [2504, 1253],
+      "stored_px": [1560, 960],
+      "bytes": 277991,
+      "sha256": "79b225dad079976227af56b0557d2664d50a36c6bc9e05df6e0f27a84daf465c",
+      "faces": [
+        "Bay 5 Gothic Entry Tower lower close-up (Photo #4): 4 limestone treads, brick/limestone cheek walls, 2-order pointed limestone arch with radial voussoirs, solid oak door with wrought-iron grille & diagonal brass ATO letters, copper lanterns, and 45-deg buttress bases",
+        "Bay 5 Gothic Entry Tower upper close-up (Photo #5): F2 12-light transom, carved limestone Tudor label lintel, 5-boss carved floral limestone stringcourse (+1 per chamfer), 17-course solid brick parapet, and 3-merlon / 2-crenel limestone coping"
+      ],
+      "viewpoint": {"pos_campus_m": [-444.2, 66.27, 1.60], "heading_deg": 88.6, "pitch_deg": 9.5, "lens_mm_36_est": 55, "note": "Two distinct close-up camera pitches (9.5 deg & 34 deg) on the front walk"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P04-P05_tower_arch_and_parapet_1560.jpg"
+    },
+    {
+      "id": "NPS-2000-P01-P02-P10",
+      "aliases": ["NPS-2000-P01", "NPS-2000-P02", "NPS-2000-P10"],
+      "title": "National Register Photos #1 (c. 1930s Frontal), #2 (2000 NW Russell & 4th Intersection), & #10 (2000 Close SW Oblique)",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service / Purdue University Archives",
+      "author": "Purdue Exponent/Debris (Photo #1); Chad M. Rinker (Photos #2 & #10)",
+      "license": "U.S. National Register public archive record",
+      "captured": "c. 1930s (Photo #1); 2000-04-17 (Photo #2); 2000-11-17 (Photo #10)",
+      "retrieved": "2026-10-26 (decoded 2026-12-08)",
+      "stored_px": [1560, 1180],
+      "bytes": 384297,
+      "sha256": "d3a5f807244584caf63c6d70061d44125536bba75ed08b2d564136b4b6d0021e",
+      "faces": [
+        "Photo #1: Pre-1963 dead-frontal West elevation of original 6-bay 1920 Daggett manor",
+        "Photo #2: NW intersection oblique exposing North (4th St) + West (Russell St) facades, CH-1 chimney, 1940s kitchen wing, and NW brick ATO lawn sign",
+        "Photo #10: Close SW oblique showing Tower South F1/F2 windows, Bay 6 door+sidelight, and pre-2008 tower cheek dormers"
+      ],
+      "viewpoint": {"pos_campus_m": [-459.0, 96.5, 1.65], "heading_deg": 131.0, "pitch_deg": 7.0, "note": "Three distinct exterior camera viewpoints (#1 frontal, #2 NW corner, #10 SW apron)"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P01-P02-P10_west_and_nw_views_1560.jpg"
+    },
+    {
+      "id": "NPS-2000-P11",
+      "title": "National Register Photo #11 (Nov 17, 2000) — North (4th Street) Elevation, Exterior Chimney CH-1 & Half-Timber Overhang",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-11-17",
+      "retrieved": "2026-10-26 (native 767x542 JPX decoded 2026-12-08)",
+      "native_px": [767, 542],
+      "stored_px": [1480, 590],
+      "bytes": 155042,
+      "sha256": "a3bf26cdf9f7e74fd0911ee1f730401c20c51431acb1be86610bd6f118dff41c",
+      "faces": [
+        "F-N Complete North (4th St) elevation: NW terrace return & F1 French doors, center-west F1 24-lt window, F2 jettied wood/stucco half-timber overhang with paired 12-lt windows, 3-story exterior brick/limestone kitchen chimney CH-1 (15.00 m), divided F3 shed dormer (SD-N1/SD-N2), East bay F1/F2 windows, and 1940s kitchen North wall + circular exhaust drum"
+      ],
+      "viewpoint": {"pos_campus_m": [-434.5, 97.5, 1.65], "heading_deg": 151.0, "pitch_deg": 16.0, "lens_mm_36_est": 35, "note": "4th Street sidewalk looking SSE across North parking apron"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P11_north_elevation_4th_st_1480.jpg"
+    },
+    {
+      "id": "NPS-2000-P12",
+      "title": "National Register Photo #12 (Nov 17, 2000) — Complete East (Rear) & SE Corner Elevation (1535x1074 Native Scan)",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-11-17",
+      "retrieved": "2026-10-26 (native 1535x1074 JPX decoded 2026-12-08)",
+      "native_px": [1535, 1074],
+      "stored_px": [1535, 1074],
+      "bytes": 436308,
+      "sha256": "349a7d6fd4969d8d839c7c0217402af66b2bffc4e4ddc844fc238a016adae89a",
+      "faces": [
+        "F-E2 1963 Addition East Rear Elevation: full 3-story brick rear wall dormer SD-E3, 2 F3 double-hungs, 2 round exhaust vents, recessed N ground service door, and SE shingled hip corner skirt over paired F1/F2 windows",
+        "F-E1 1920 Original East Rear Elevation: 50.3-deg hip slope, 2 wood/stucco half-timber shed dormers (SD-E1 3-win, SD-E2 2-win), F1/F2 rear windows, NE steel fire escape, and CH-1 chimney",
+        "F-K 1940s 1-Story Kitchen Wing South/SE wall & service door, plus SE edge of blind South brick wall F-S"
+      ],
+      "viewpoint": {"pos_campus_m": [-409.5, 42.5, 1.65], "heading_deg": 333.5, "pitch_deg": 10.5, "lens_mm_36_est": 35, "note": "SE corner of rear mid-block alley looking NNW"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P12_east_rear_and_south_elevations_1535.jpg"
+    },
+    {
+      "id": "DEBRIS-1949-1954",
+      "title": "Purdue Debris Yearbooks (1949 p. 283, 1952 p. 318, 1954 p. 348) — Historical Exterior Views of Maltese Manor",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/35864",
+      "provider": "Purdue University Libraries Archives and Special Collections (The Debris)",
+      "author": "Purdue Debris photographers",
+      "license": "Purdue University e-Archives historical yearbook collection",
+      "captured": "1949, 1952, and 1954",
+      "retrieved": "2026-12-08",
+      "stored_px": [1560, 980],
+      "bytes": 316962,
+      "sha256": "e4f4f655ff469d348d9ac965473ffdcaf5e911062c5d76f15359de59ba160b58",
+      "faces": [
+        "Pre-1963 NW oblique (1949), SW oblique showing original 1920 South wall (1952), and close-up of West terrace brick wall & original leaded casements/transoms (1954)"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 90, "note": "Historical pre-1963 reference vignettes"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/DEBRIS-1949-1954_historic_maltese_manor_1560.jpg"
+    },
+    {
+      "id": "WL-HPC-2022",
+      "title": "City of West Lafayette Ordinance No. 14-22 (May 2022) — 314 N. Russell Street Historic District Parcel Map & Aerial",
+      "url": "https://d3n9y02raazwpg.cloudfront.net/westlafayette/400608e0-ccac-11ec-bbb4-0050569183fa-109477ba-f636-4eb6-8e84-46bf82167f28-1652195969.pdf",
+      "provider": "City of West Lafayette Historic Preservation Commission / Schneider Geospatial",
+      "captured": "2022-05-03",
+      "retrieved": "2026-10-26",
+      "stored_px": [935, 1210],
+      "bytes": 176634,
+      "sha256": "c5539aca3f92fafef6e1c53758c6c9d722cd6488cdf2fc5425f09c677a3f1bcb",
+      "faces": [
+        "Confirms Parcel 79-07-19-127-023.000-026 (Alt ID 164-01800-0300, Lots 29-31), 314 N RUSSELL ST address, and intact May 2022 historic chapter-house roof/lot boundaries"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/WL-HPC-2022_historic_district_map.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/west_lafayette_2022_review.pdf"
+    },
+    {
+      "id": "IND-ORT-2012-2023",
+      "title": "IndianaMap 2011-2013 & 2023 3-inch (0.0762 m/px) Leaf-Off Orthophoto Roof Comparison",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "license": "Public domain (IndianaMap Open Data)",
+      "captured": "2011-2013 and 2023 leaf-off flights",
+      "retrieved": "2026-12-08",
+      "native_px": [1200, 1200],
+      "stored_px": [1560, 820],
+      "bytes": 232103,
+      "sha256": "71240919623fc93f3e132aa976a37cc0e66a42aaf88a1b049408a4855afa4617",
+      "faces": [
+        "Proves intact pre-Revive-314 envelope in 2023, stepped dark EPDM flat decks (1920 & 1963), Tower sunken roof well & crenellated rim, 1940s kitchen flat deck & parapet, all dormers (D-W1, D-W2, D-W5, SD-N1/2, SD-E1/2/3), all 3 chimneys (CH-1..3), West terrace, and outside-FID-785 South bulkhead"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/IND-ORT-2012_and_2023_roof_comparison_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/orthos/IND_2023.jpg"
+    },
+    {
+      "id": "IND-ORT-2005-2018",
+      "title": "IndianaMap 2005 & 2018 Leaf-Off Orthophoto Comparison (Documents c. 2005-2008 Re-Roofing)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "license": "Public domain (IndianaMap Open Data)",
+      "captured": "2005 and 2018 leaf-off flights",
+      "retrieved": "2026-12-08",
+      "stored_px": [1520, 800],
+      "bytes": 224382,
+      "sha256": "91a397ea9fb948a92965b169339bf0114a8569dcfd61dac1bf787a7b9a9f6612",
+      "faces": [
+        "Reconciles 2005 pre-reroof tower cheek dormers (matching NRHP 2000) vs. 2018 contemporaneous LiDAR roof geometry"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/IND-ORT-2005_and_2018_comparison_1520.jpg"
+    },
+    {
+      "id": "SITE-FID785-OVERLAY",
+      "aliases": ["GIS-FID785", "OSM-301840870"],
+      "title": "2023 Campus Block Context & Registered 17-Vertex Purdue GIS FID 785 (V00..V16) Overlay",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D785&outFields=*&returnGeometry=true&f=pjson",
+      "provider": "Purdue University GIS & IGIO IndianaMap",
+      "retrieved": "2026-12-08 (GIS FID 785 snapshot 2026-10-26)",
+      "stored_px": [1560, 820],
+      "bytes": 259893,
+      "sha256": "fab89b42fe201548d5fb867add51e9451274aaeed965c07e29a6c5253400925f",
+      "faces": [
+        "Registers all 17 vertices V00..V16 (566.911 m2, +1.39 deg CCW rotation az 358.61 deg) to 2023 3-inch orthophoto and surrounding campus streets/neighbors"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/SITE-CTX_and_FID785_ortho_overlay_1560.jpg"
+    },
+    {
+      "id": "GIS-PLAN-DIAGRAM",
+      "title": "Measured Purdue Campus World-Metre Plan, Wing Chronology, Bay Centers & Roof Deck Diagram (FID 785)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Derived from Purdue GIS FID 785, IND-ORT-2023, and LIDAR-2018",
+      "retrieved": "2026-12-08",
+      "stored_px": [1400, 1480],
+      "bytes": 129898,
+      "sha256": "27229c9526bf82a9c7551598cf23ac3961e61831925c62b9382ab8d6fcdc59fc",
+      "faces": [
+        "17-vertex FID 785 campus-metre coordinates, 1920/1940s/1963 wings, Bays B1-B9, dormers D-W1/2/5 & SD-N/E, flat decks (13.13 m & 11.95 m), chimneys CH-1..3, and outside-FID-785 terrace/bulkhead boundaries"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/GIS-FID785_campus_plan_and_wings.jpg"
+    },
+    {
+      "id": "LIDAR-2018",
+      "title": "2018 Indiana Statewide QL2 3DEP LiDAR Heightmap & N-S / W-E Cross-Sections (tile in2018_29951885_12)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951885_12.copc.laz",
+      "provider": "USGS 3DEP / Indiana Geographic Information Office / Purdue GIS Data Service Lab",
+      "license": "Public domain",
+      "captured": "2018 (CRS EPSG:2968 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "retrieved": "2026-12-08",
+      "stored_px": [1560, 1140],
+      "bytes": 414373,
+      "sha256": "9513934b4753c61fa80822fdef77d2b79ac8eb09e9983cb787333391b8c96123",
+      "faces": [
+        "1,361 returns inside FID 785 above z0 = 624.210 ftUS (190.260 m NAVD88): RANSAC plane fits for 1920 flat deck (13.13 m, RMS 0.042 m), 1963 flat deck (11.95 m, RMS 0.042 m), 50.3-deg hip slopes, Tower parapet (9.81 m, RMS 0.039 m) & sunken well (7.75 m), 1940s kitchen flat deck (4.13 m, RMS 0.023 m), West terrace (1.12 m), dormers D-W1/2/5 (10.76/10.74/10.96 m), and chimneys CH-1 (15.00 m), CH-2 (14.11 m), CH-3 (13.01 m)"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/LIDAR-2018_heightmap_and_sections.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/lidar/ato_fid785_lidar_returns.csv"
+    },
+    {
+      "id": "BASELINE-R0",
+      "title": "First-Pass Asset Previews & GIS Footprint Comparison (SHA 99c798326ed74f49bc635308eeac1a962906bdfd74d71e240b4c9a8b895a78b4)",
+      "url": "audit/alpha_tau_omega/previews/ato_exterior_front.png",
+      "provider": "PurdueBlender first-pass audit (origin/master)",
+      "captured": "2026-10-26",
+      "retrieved": "2026-12-08",
+      "stored_px": [1560, 1160],
+      "bytes": 202437,
+      "sha256": "bedf735eedaf1024acdae49f2093d93f240e5d5bf2e6f03f9e08af245e92c7de",
+      "faces": [
+        "Baseline model diagnostic only (NOT real-building truth): documents split hip roofs, 12.05 m oversized square brick tower, floating 'A T' text, stucco-front dormers, IoU 0.942 unrotated boxes, and partial schematic interior"
+      ],
+      "viewpoint": {"pos_campus_m": [-475.0, 57.0, 27.0], "heading_deg": 80, "note": "Orthographic review renders from build_massing_house_301840870_c45a5f4.py"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/BASELINE-R0_renders_and_defects_1560.jpg"
+    }
+  ]
+}
