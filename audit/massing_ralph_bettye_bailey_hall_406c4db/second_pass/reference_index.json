@@ -634,6 +634,45 @@
         "basis": "calibrated to SW (-12.202 m), 2-story step (+7.85 m), SE (+14.022 m), and South canopy (-3.45..+5.55 m)"
       },
       "design_intent_only": false
+    },
+    {
+      "id": "D5",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D5_se_well_lidar_ahu_ducts_and_frieze.jpg",
+        "bytes": 509593,
+        "width_px": 1580,
+        "height_px": 1130,
+        "original_width_px": 1580,
+        "original_height_px": 1130,
+        "sha256": "c2f602cfed9d701c473359c4c9db33aa4914f3c4f996ce6b2c8108c102d03a97"
+      },
+      "url": "Derived from 2018 3DEP QL2 LiDAR point returns + lossless IGIO 2018 & 2023 6-inch PNGs + P5 e3 parapet close-up",
+      "page_url": null,
+      "provider": "Derived LiDAR + multi-sun orthophoto radiometric & elevation overlay by research lead",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-07",
+      "capture_date": "Computed 2026-12-07",
+      "faces_shown": [
+        "SE mechanical well (deck, 4-fan AHU, south hood, west & north duct bridges)",
+        "east 1-story north return (e3 frieze coursing)"
+      ],
+      "features_shown": [
+        "Point-by-point 2018 LiDAR Z overlay on 0.5m local grid over both 2018 (SE sun) and 2023 (SSW sun) lossless PNGs",
+        "Proves SE well deck (Z=+5.45 m, n=74) is the same bright white TPO membrane as MAIN and LR1 (darkness in 2023 is wall/AHU cast shadow)",
+        "Measures AHU main cabinet (Z=+8.33 m, n=43), stepped south intake hood (Z=+8.15 m, n=7), 4 flush bellmouth fan shrouds (Z=+8.32..+8.35 m, n=17), west & north duct bridges, AHU cool-grey reflectance (~0.65x linear of white TPO), and e3 10.5-course frieze stack (Z=+6.51/+6.92 m)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          10.8,
+          -11.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic 0.5m local XY grid with point-elevation labels + P5 oblique crop",
+        "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
+      },
+      "design_intent_only": false
     }
   ]
 }
