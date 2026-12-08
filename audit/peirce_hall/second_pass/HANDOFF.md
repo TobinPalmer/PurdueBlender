@@ -87,3 +87,16 @@ then `analyze` in plain Python) finds same-facing coincident faces, which render
   r02/comparisons and r02/colour_check_p1_match.json (sRGB-mean wall (168.1, 102.3, 88.0), inside the P1-ORIG range).
 - Frozen builder re-copied: `build_peirce_hall_second_pass_r02.py` = live builder (sha256 f3ce12c2...).
 - Change log: "r02 pre-review rebuild 2" section. Next: fresh primary reviewer r02 in `review_r02/`.
+
+## PAUSED 2026-12-08 03:20Z (coordinator: user paused all agents)
+
+- Asset on disk = r02, sha 86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c (committed 414d5860; r02 renders,
+  comparisons, frozen builder, change_log in cf58bab5; status 87e09d2d). Cache copy `assets/r02_86275803271d.blend`.
+- Where I stopped: the r02 primary review is in progress. Reviewer conversation dffca039-0a5f-48b9-a0e9-421824cabb94
+  (started 02:00Z, resumed 02:18Z after the 02:15Z restart). It has been told to PAUSE (kill queued Blender jobs, keep notes).
+  Its partial files: `audit/peirce_hall/second_pass/review_r02/` (uncommitted reviewer WIP; commit only when its result.json is
+  written) and `cache/peirce_hall/review_r02/` (review copy, inspect json, refs).
+- Modeler Blender jobs: none running or queued. A peirce_hall queue ticket (pid 32036, since 02:40Z) belongs to the reviewer.
+- On resume: (1) git_sync --sync-only; (2) send the reviewer a RESUME message (sha unchanged, re-queue its own renders);
+  (3) when its result arrives: verify result.json (sha, sums, gates), commit review_r02, add the review to status.json, then
+  fix findings (r03) or start the blind confirmation review if accepted.
