@@ -336,11 +336,13 @@ def build_materials():
 
     # 13. Fixtures, Metals, Porcelain, Marble, Mirrors, Fabrics
     _new_mat("MRDH_Marble", (0.82, 0.81, 0.78), rough=0.16, spec=0.55)
-    _new_mat("MRDH_Porcelain", (0.90, 0.90, 0.89), rough=0.10, spec=0.65)
+    _new_mat("MRDH_Porcelain", (0.91, 0.91, 0.90), rough=0.08, spec=0.70)
+    _new_mat("MRDH_Chrome", (0.84, 0.86, 0.88), rough=0.10, metal=0.96, spec=0.65)
     _new_mat("MRDH_Stainless", (0.70, 0.72, 0.74), rough=0.24, metal=0.92)
     _new_mat("MRDH_Brass", (0.76, 0.56, 0.22), rough=0.22, metal=0.94)
     _new_mat("MRDH_Mirror", (0.92, 0.94, 0.96), rough=0.02, metal=0.98)
     _new_mat("MRDH_StallPanel", (0.64, 0.62, 0.58), rough=0.38)
+    _new_mat("MRDH_Curtain", (0.90, 0.89, 0.85), rough=0.82)
     _new_mat("MRDH_PianoBlack", (0.022, 0.022, 0.025), rough=0.06, spec=0.75)
     _new_mat("MRDH_ScreenDark", (0.035, 0.04, 0.05), rough=0.14)
     _new_mat("MRDH_Whiteboard", (0.88, 0.89, 0.90), rough=0.14)
@@ -348,6 +350,11 @@ def build_materials():
     MATS["MRDH_LightDiffuser"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.95, 0.86, 1.0)
     MATS["MRDH_LightDiffuser"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2.4
     MATS["MRDH_LightDiffuser"].cycles.emission_sampling = "NONE"
+
+    _new_mat("MRDH_MenuGlow", (0.14, 0.16, 0.19), rough=0.22)
+    MATS["MRDH_MenuGlow"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (0.95, 0.90, 0.78, 1.0)
+    MATS["MRDH_MenuGlow"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.85
+    MATS["MRDH_MenuGlow"].cycles.emission_sampling = "NONE"
 
     _new_mat("MRDH_Ember", (0.98, 0.36, 0.05), rough=0.50)
     MATS["MRDH_Ember"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.38, 0.06, 1.0)
@@ -364,8 +371,10 @@ def build_materials():
     _new_mat("MRDH_BedSheet", (0.87, 0.86, 0.83), rough=0.86)
     _new_mat("MRDH_BedBlush", (0.64, 0.40, 0.42), rough=0.85)
     _new_mat("MRDH_BedTeal", (0.14, 0.32, 0.36), rough=0.85)
-    _new_mat("MRDH_LeafGreen", (0.11, 0.26, 0.09), rough=0.58)
-    _new_mat("MRDH_Planter", (0.44, 0.22, 0.14), rough=0.72)
+    _new_mat("MRDH_LeafGreen", (0.11, 0.27, 0.09), rough=0.56)
+    _new_mat("MRDH_LeafDark", (0.055, 0.16, 0.045), rough=0.60)
+    _new_mat("MRDH_SoilDark", (0.09, 0.06, 0.038), rough=0.95)
+    _new_mat("MRDH_Planter", (0.46, 0.22, 0.13), rough=0.65)
 
     # Procedural Mid-Century Geometric Artwork Canvas (0 images!)
     m, nt, bsdf = _new_mat("MRDH_ArtMidCentury", (0.76, 0.72, 0.64), rough=0.65)
@@ -783,15 +792,27 @@ def build_punched_edge_floor(
                                       z1, z_clg, "MRDH_Plaster",
                                       cap_start=False, cap_end=False)
 
-        # Limestone sill & interior window stool (ZERO SAT overlap: brick stopped at z_brick_sill_bot!)
+        # Limestone sill & interior window stool + clean drywall/wood reveal casing (ZERO exposed brick indoors & 0 SAT!)
         if has_sill and z0 > z_brick_sill_bot + 0.01:
-            # Exterior Indiana limestone sill: spans u0..u1, depth -0.050 (protruding) to +0.250 (inside brick)
-            g_ext.add_oriented_box(oA, t_hat, n_in, u0, u1, -0.050, WALL_BRICK_T - 0.010,
+            # Exterior Indiana limestone sill: -0.050 to +0.155 (under window frame 0.075..0.165)
+            g_ext.add_oriented_box(oA, t_hat, n_in, u0, u1, -0.050, 0.155,
                                    z_brick_sill_bot, z0, "MRDH_Limestone")
-            # Interior oak window stool: depth +0.265 to +0.390 (clean 15 mm separation from exterior sill!)
+            # Interior oak window stool: +0.172 to +0.395 (covers inner reveal completely, 17 mm clear of exterior sill!)
             if z0 > z_flr + 0.02:
-                g_int.add_oriented_box(oA, t_hat, n_in, u0, u1, WALL_BRICK_T + 0.008, WALL_T + 0.032,
+                g_int.add_oriented_box(oA, t_hat, n_in, u0 - 0.05, u1 + 0.05, 0.172, WALL_T + 0.036,
                                        z_brick_sill_bot, z0, "MRDH_Oak")
+
+        # Line interior window jambs & head from behind window frame (0.172) to plaster face (0.376) -> ZERO brick indoors!
+        if kind in ("window", "tall_window", "stair_ribbon"):
+            rc_t = 0.020
+            g_int.add_oriented_box(oA, t_hat, n_in, u0, u0 + rc_t, 0.172, WALL_T + 0.018, z0, z1, "MRDH_Baseboard")
+            g_int.add_oriented_box(oA, t_hat, n_in, u1 - rc_t, u1, 0.172, WALL_T + 0.018, z0, z1, "MRDH_Baseboard")
+            g_int.add_oriented_box(oA, t_hat, n_in, u0 + rc_t, u1 - rc_t, 0.172, WALL_T + 0.018, z1 - rc_t, z1, "MRDH_Baseboard")
+            # Crisp mitered interior wood trim casing on the room wall face (proud 18 mm -> 0 SAT with plaster!)
+            trim_w = 0.055
+            g_int.add_oriented_box(oA, t_hat, n_in, u0 - trim_w, u0, WALL_T + 0.006, WALL_T + 0.022, z0, z1 + trim_w, "MRDH_Baseboard")
+            g_int.add_oriented_box(oA, t_hat, n_in, u1, u1 + trim_w, WALL_T + 0.006, WALL_T + 0.022, z0, z1 + trim_w, "MRDH_Baseboard")
+            g_int.add_oriented_box(oA, t_hat, n_in, u0, u1, WALL_T + 0.006, WALL_T + 0.022, z1, z1 + trim_w, "MRDH_Baseboard")
 
         # Build crisp recessed mid-century window / storefront / door assembly
         w_span = u1 - u0
@@ -992,24 +1013,50 @@ def add_mesh_text(g: MeshGroup, text: str, center_origin: Vector,
 # ==============================================================================
 def add_adirondack_chair(g: MeshGroup, pos: Vector, facing_dir: Vector, z0: float,
                          mat_name: str = "MRDH_PorchWhite"):
-    """Iconic Purdue Meredith Hall Front Porch Adirondack chair."""
+    """Iconic Purdue Meredith Hall Front Porch Adirondack chair (clean 0.64 m width for crisp 3-chair bay spacing)."""
     f = Vector((facing_dir.x, facing_dir.y, 0.0)).normalized()
     r = Vector((f.y, -f.x, 0.0))  # right side when facing f
-    # Wide flat armrests
+    # Wide flat armrests (total width ±0.315 m = 0.63 m)
     for side in (-1.0, 1.0):
-        g.add_oriented_box(pos, r, f, side * 0.30 - 0.075, side * 0.30 + 0.075, -0.34, 0.38, z0 + 0.50, z0 + 0.54, mat_name)
+        g.add_oriented_box(pos, r, f, side * 0.255 - 0.06, side * 0.255 + 0.06, -0.32, 0.34, z0 + 0.50, z0 + 0.54, mat_name)
         # Front vertical leg
-        g.add_oriented_box(pos, r, f, side * 0.29 - 0.035, side * 0.29 + 0.035, 0.24, 0.31, z0, z0 + 0.50, mat_name)
+        g.add_oriented_box(pos, r, f, side * 0.25 - 0.03, side * 0.25 + 0.03, 0.22, 0.28, z0, z0 + 0.50, mat_name)
         # Rear sloped support leg/frame
-        g.add_oriented_box(pos, r, f, side * 0.29 - 0.035, side * 0.29 + 0.035, -0.34, -0.27, z0, z0 + 0.34, mat_name)
+        g.add_oriented_box(pos, r, f, side * 0.25 - 0.03, side * 0.25 + 0.03, -0.32, -0.26, z0, z0 + 0.34, mat_name)
         # Side stretcher rail
-        g.add_oriented_box(pos, r, f, side * 0.27 - 0.025, side * 0.27 + 0.025, -0.27, 0.24, z0 + 0.24, z0 + 0.34, mat_name)
+        g.add_oriented_box(pos, r, f, side * 0.23 - 0.022, side * 0.23 + 0.022, -0.26, 0.22, z0 + 0.24, z0 + 0.34, mat_name)
     # Slatted seat
-    g.add_oriented_box(pos, r, f, -0.25, 0.25, -0.22, 0.28, z0 + 0.34, z0 + 0.38, mat_name)
+    g.add_oriented_box(pos, r, f, -0.22, 0.22, -0.20, 0.26, z0 + 0.34, z0 + 0.38, mat_name)
     # Fan-slat high backrest (5 distinct vertical slats!)
-    for k, rx in enumerate((-0.20, -0.10, 0.0, 0.10, 0.20)):
-        h_top = 0.94 - abs(rx) * 0.35
-        g.add_oriented_box(pos, r, f, rx - 0.038, rx + 0.038, -0.34, -0.28, z0 + 0.38, z0 + h_top, mat_name)
+    for rx in (-0.18, -0.09, 0.0, 0.09, 0.18):
+        h_top = 0.94 - abs(rx) * 0.38
+        g.add_oriented_box(pos, r, f, rx - 0.034, rx + 0.034, -0.32, -0.265, z0 + 0.38, z0 + h_top, mat_name)
+
+
+def add_monitor_unit(g: MeshGroup, origin: Vector, ux: Vector, uy: Vector,
+                     u_ctr: float, v_ctr: float, face_v_sign: float, z_desk: float,
+                     width: float = 0.44):
+    """3-piece modern desktop monitor (flat base plate + angled stand neck + thin bezel/screen + keyboard)."""
+    hw = width * 0.5
+    # Base plate resting on desk
+    g.add_oriented_box(origin, ux, uy, u_ctr - 0.09, u_ctr + 0.09, v_ctr - 0.06, v_ctr + 0.06,
+                       z_desk, z_desk + 0.015, "MRDH_DarkBronze")
+    # Slim vertical stand neck
+    nv = v_ctr - face_v_sign * 0.025
+    g.add_oriented_box(origin, ux, uy, u_ctr - 0.024, u_ctr + 0.024, nv - 0.018, nv + 0.018,
+                       z_desk + 0.015, z_desk + 0.14, "MRDH_DarkBronze")
+    # Elevated widescreen housing + glossy display face
+    sv = v_ctr + face_v_sign * 0.010
+    g.add_oriented_box(origin, ux, uy, u_ctr - hw, u_ctr + hw, sv - 0.014, sv + 0.014,
+                       z_desk + 0.10, z_desk + 0.36, "MRDH_DarkBronze")
+    sf0 = sv + face_v_sign * 0.014
+    sf1 = sv + face_v_sign * 0.022
+    g.add_oriented_box(origin, ux, uy, u_ctr - hw + 0.014, u_ctr + hw - 0.014,
+                       min(sf0, sf1), max(sf0, sf1), z_desk + 0.114, z_desk + 0.346, "MRDH_ScreenDark")
+    # Slim keyboard in front of monitor
+    kv = v_ctr + face_v_sign * 0.17
+    g.add_oriented_box(origin, ux, uy, u_ctr - 0.16, u_ctr + 0.16, kv - 0.055, kv + 0.055,
+                       z_desk, z_desk + 0.014, "MRDH_DarkBronze")
 
 
 def add_dorm_bed(g: MeshGroup, origin: Vector, ux: Vector, uy: Vector,
@@ -1056,9 +1103,9 @@ def add_desk_and_chair(g: MeshGroup, origin: Vector, ux: Vector, uy: Vector,
     g.add_oriented_box(origin, ux, uy, u1 - 0.36, u1, v0 + 0.02, v1 - 0.02, z0, z0 + 0.72, wood_mat)
     # Tabletop
     g.add_oriented_box(origin, ux, uy, u0 - 0.02, u1 + 0.02, v0 - 0.01, v1 + 0.01, z0 + 0.72, z0 + 0.76, wood_mat)
-    # Study laptop/monitor on desk
-    mv = v_back + face_v_sign * 0.14
-    g.add_oriented_box(origin, ux, uy, u_ctr - 0.18, u_ctr + 0.18, mv - 0.02, mv + 0.02, z0 + 0.76, z0 + 1.02, "MRDH_ScreenDark")
+    # 3-piece stand-mounted student desktop monitor + keyboard
+    mv = v_back + face_v_sign * 0.16
+    add_monitor_unit(g, origin, ux, uy, u_ctr, mv, face_v_sign, z0 + 0.76, width=0.42)
     # Study chair pulled slightly out in front of desk
     cv = v_back + face_v_sign * (desk_d + 0.24)
     g.add_oriented_box(origin, ux, uy, u_ctr - 0.22, u_ctr + 0.22, cv - 0.22, cv + 0.22, z0 + 0.43, z0 + 0.48, chair_mat)
@@ -1121,26 +1168,174 @@ def add_dining_chair(g: MeshGroup, pos: Vector, facing_dir: Vector, z0: float,
 
 
 def add_potted_plant(g: MeshGroup, x: float, y: float, z0: float, h: float = 1.35):
-    p = Vector((x, y, 0.0))
-    ux, uy = Vector((1, 0, 0)), Vector((0, 1, 0))
-    g.add_oriented_box(p, ux, uy, -0.20, 0.20, -0.20, 0.20, z0, z0 + 0.42, "MRDH_Planter")
-    g.add_oriented_box(p, ux, uy, -0.035, 0.035, -0.035, 0.035, z0 + 0.42, z0 + h * 0.72, "MRDH_Walnut")
-    # Tiered lush foliage crown
-    g.add_oriented_box(p, ux, uy, -0.28, 0.28, -0.28, 0.28, z0 + h * 0.56, z0 + h * 0.84, "MRDH_LeafGreen")
-    g.add_oriented_box(p, ux, uy, -0.20, 0.20, -0.20, 0.20, z0 + h * 0.84, z0 + h, "MRDH_LeafGreen")
+    """Natural architectural indoor plant: tapered 10-sided ceramic planter, rolled rim, soil bed,
+    multi-stem woody trunks & 18 layered organically fanned foliage blades in two lush greens."""
+    cx, cy = x, y
+    n_seg = 10
+    # Tapered ceramic planter vessel (bottom r=0.14 -> rim r=0.22, height 0.40 m) + rolled collar rim
+    z_pot = z0 + 0.40
+    r_bot, r_top, r_rim = 0.14, 0.21, 0.23
+    ring_bot = [Vector((cx + r_bot * math.cos(2 * math.pi * i / n_seg), cy + r_bot * math.sin(2 * math.pi * i / n_seg), z0)) for i in range(n_seg)]
+    ring_top = [Vector((cx + r_top * math.cos(2 * math.pi * i / n_seg), cy + r_top * math.sin(2 * math.pi * i / n_seg), z_pot - 0.04)) for i in range(n_seg)]
+    ring_rim_b = [Vector((cx + r_rim * math.cos(2 * math.pi * i / n_seg), cy + r_rim * math.sin(2 * math.pi * i / n_seg), z_pot - 0.04)) for i in range(n_seg)]
+    ring_rim_t = [Vector((cx + r_rim * math.cos(2 * math.pi * i / n_seg), cy + r_rim * math.sin(2 * math.pi * i / n_seg), z_pot)) for i in range(n_seg)]
+    ring_in = [Vector((cx + (r_top - 0.025) * math.cos(2 * math.pi * i / n_seg), cy + (r_top - 0.025) * math.sin(2 * math.pi * i / n_seg), z_pot - 0.03)) for i in range(n_seg)]
+    for i in range(n_seg):
+        j = (i + 1) % n_seg
+        g.add_quad(ring_bot[i], ring_bot[j], ring_top[j], ring_top[i], "MRDH_Planter")
+        g.add_quad(ring_rim_b[i], ring_rim_b[j], ring_rim_t[j], ring_rim_t[i], "MRDH_Planter")
+        g.add_quad(ring_rim_t[i], ring_rim_t[j], ring_in[j], ring_in[i], "MRDH_Planter")
+    g.add_poly(list(reversed(ring_bot)), "MRDH_Planter")
+    g.add_poly(ring_in, "MRDH_SoilDark")
+
+    # Multi-stem woody trunks rising from soil bed
+    p = Vector((cx, cy, 0.0))
+    for dx, dy, sh in ((0.0, 0.0, h * 0.72), (0.045, 0.03, h * 0.58), (-0.04, 0.025, h * 0.52)):
+        sp = Vector((cx + dx, cy + dy, 0.0))
+        g.add_oriented_box(sp, Vector((1, 0, 0)), Vector((0, 1, 0)), -0.016, 0.016, -0.016, 0.016,
+                           z_pot - 0.03, z0 + sh, "MRDH_Walnut")
+
+    # 3 tiered rings of organically angled diamond/blade foliage fronds (18 distinct leaves!)
+    tiers = [
+        (z0 + h * 0.54, 0.30, 0.12, 7, 0.0, "MRDH_LeafDark"),
+        (z0 + h * 0.72, 0.26, 0.14, 6, 0.45, "MRDH_LeafGreen"),
+        (z0 + h * 0.88, 0.18, 0.13, 5, 0.90, "MRDH_LeafGreen"),
+    ]
+    for tz, rad, rise, cnt, ph, lmat in tiers:
+        for k in range(cnt):
+            ang = ph + 2.0 * math.pi * k / cnt
+            ca, sa = math.cos(ang), math.sin(ang)
+            tx, ty = -sa, ca
+            p_base = Vector((cx + ca * 0.02, cy + sa * 0.02, tz - 0.02))
+            p_mid_l = Vector((cx + ca * (rad * 0.55) + tx * 0.075, cy + sa * (rad * 0.55) + ty * 0.075, tz + rise * 0.75))
+            p_mid_r = Vector((cx + ca * (rad * 0.55) - tx * 0.075, cy + sa * (rad * 0.55) - ty * 0.075, tz + rise * 0.75))
+            p_tip = Vector((cx + ca * rad, cy + sa * rad, tz + rise * 0.35))
+            # Double-sided leaf frond (top + slight thickness underneath)
+            dz = Vector((0, 0, 0.012))
+            g.add_quad(p_base + dz, p_mid_r + dz, p_tip + dz, p_mid_l + dz, lmat)
+            g.add_quad(p_base, p_mid_l, p_tip, p_mid_r, lmat)
 
 
 def add_bookcase(g: MeshGroup, x0: float, x1: float, y0: float, y1: float, z0: float, h: float = 1.95):
-    g.add_world_box(x0, x1, y0, y1, z0, z0 + h, "MRDH_Oak")
-    # Colorful recessed book spines proud by 16 mm on the front-facing long side
+    """Real hollow open-front oak bookcase with recessed back panel, 4 shelves & varied individual books."""
     dx, dy = x1 - x0, y1 - y0
-    book_mats = ("MRDH_SofaNavy", "MRDH_SofaTerracotta", "MRDH_SofaSage", "MRDH_SofaGold")
-    for s_idx, zs in enumerate((0.35, 0.72, 1.09, 1.46)):
-        bm = book_mats[s_idx % len(book_mats)]
-        if dx >= dy:
-            g.add_world_box(x0 + 0.08, x1 - 0.08, y0 - 0.015, y1 + 0.015, z0 + zs, z0 + zs + 0.26, bm)
-        else:
-            g.add_world_box(x0 - 0.015, x1 + 0.015, y0 + 0.08, y1 - 0.08, z0 + zs, z0 + zs + 0.26, bm)
+    # Carcass thickness
+    ct = 0.036
+    # Determine open front direction (for South/North walls dx > dy, open front faces -Y into lounge!)
+    if dx >= dy:
+        # Back panel on +Y side, left/right side panels, top/bottom + 4 shelves
+        g.add_world_box(x0, x1, y1 - ct, y1, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x0, x0 + ct, y0, y1 - ct, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x1 - ct, x1, y0, y1 - ct, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1 - ct, y0, y1 - ct, z0, z0 + 0.08, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1 - ct, y0, y1 - ct, z0 + h - ct, z0 + h, "MRDH_Oak")
+        shelf_zs = [z0 + 0.08 + k * ((h - 0.12) / 5.0) for k in range(1, 5)]
+        for sz in shelf_zs:
+            g.add_world_box(x0 + ct, x1 - ct, y0 + 0.01, y1 - ct, sz - 0.026, sz, "MRDH_Oak")
+        # Populate each shelf with varied vertical book clusters + occasional gaps & horizontal stacks!
+        book_mats = ("MRDH_SofaNavy", "MRDH_SofaTerracotta", "MRDH_SofaSage", "MRDH_SofaGold", "MRDH_SofaCream", "MRDH_Walnut", "MRDH_BedTeal")
+        base_zs = [z0 + 0.08] + shelf_zs
+        for s_idx, bsz in enumerate(base_zs):
+            bx = x0 + ct + 0.06
+            b_k = 0
+            while bx < x1 - ct - 0.14:
+                # Occasional natural gap between book groups
+                if (b_k + s_idx * 3) % 7 == 5:
+                    bx += 0.16
+                    b_k += 1
+                    continue
+                # Occasional horizontal stack of 2 books
+                if (b_k + s_idx * 2) % 9 == 4 and bx + 0.24 < x1 - ct - 0.06:
+                    bm1 = book_mats[(b_k + s_idx) % len(book_mats)]
+                    bm2 = book_mats[(b_k + s_idx + 2) % len(book_mats)]
+                    g.add_world_box(bx, bx + 0.21, y0 + 0.05, y1 - ct - 0.03, bsz, bsz + 0.042, bm1)
+                    g.add_world_box(bx + 0.015, bx + 0.195, y0 + 0.06, y1 - ct - 0.04, bsz + 0.042, bsz + 0.080, bm2)
+                    bx += 0.25
+                    b_k += 1
+                    continue
+                bw = 0.042 + ((b_k * 17 + s_idx * 11) % 4) * 0.012
+                bh = 0.20 + ((b_k * 23 + s_idx * 7) % 5) * 0.024
+                bd_off = 0.04 + ((b_k * 13 + s_idx) % 3) * 0.022
+                bm = book_mats[(b_k * 3 + s_idx * 2) % len(book_mats)]
+                if bx + bw < x1 - ct - 0.04:
+                    g.add_world_box(bx, bx + bw, y0 + bd_off, y1 - ct - 0.02, bsz, bsz + bh, bm)
+                bx += bw + 0.008
+                b_k += 1
+    else:
+        g.add_world_box(x0, x0 + ct, y0, y1, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1, y0, y0 + ct, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1, y1 - ct, y1, z0, z0 + h, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1, y0 + ct, y1 - ct, z0, z0 + 0.08, "MRDH_Oak")
+        g.add_world_box(x0 + ct, x1, y0 + ct, y1 - ct, z0 + h - ct, z0 + h, "MRDH_Oak")
+        for k in range(1, 5):
+            sz = z0 + 0.08 + k * ((h - 0.12) / 5.0)
+            g.add_world_box(x0 + ct, x1 - 0.01, y0 + ct, y1 - ct, sz - 0.026, sz, "MRDH_Oak")
+
+
+def add_fire_stair_door(g_furn: MeshGroup, g_glass: MeshGroup, origin: Vector,
+                        run_dir: Vector, across_dir: Vector,
+                        s_ctr: float, t0: float, t1: float, z_flr: float,
+                        corr_dir_sign: float = -1.0):
+    """Commercial double-leaf steel-framed fire stairwell door with vertical vision-glass lites,
+    stainless kickplates, panic push-bar, corridor lever handles, and overhead door closers."""
+    # Wrap-around commercial dark bronze steel frame (0.16 m deep spanning the 0.14 m wall cleanly)
+    f_s0, f_s1 = s_ctr - 0.082, s_ctr + 0.082
+    jf = 0.055
+    z_top = z_flr + 2.18
+    g_furn.add_oriented_box(origin, run_dir, across_dir, f_s0, f_s1, t0, t0 + jf, z_flr, z_top, "MRDH_DarkBronze")
+    g_furn.add_oriented_box(origin, run_dir, across_dir, f_s0, f_s1, t1 - jf, t1, z_flr, z_top, "MRDH_DarkBronze")
+    g_furn.add_oriented_box(origin, run_dir, across_dir, f_s0, f_s1, t0 + jf, t1 - jf, z_top - jf, z_top, "MRDH_DarkBronze")
+    # Center meeting astragal strip
+    tm = 0.5 * (t0 + t1)
+    g_furn.add_oriented_box(origin, run_dir, across_dir, s_ctr - 0.028, s_ctr + 0.028, tm - 0.016, tm + 0.016, z_flr + 0.006, z_top - jf, "MRDH_DarkBronze")
+
+    # Twin fire-rated door leaves with punched vertical vision glass lites!
+    ds0, ds1 = s_ctr - 0.024, s_ctr + 0.024
+    for leaf_idx, (la, lb) in enumerate(((t0 + jf + 0.004, tm - 0.020), (tm + 0.020, t1 - jf - 0.004))):
+        lm = 0.5 * (la + lb)
+        # Vision lite opening in upper half (0.20 m wide x 1.06 m tall, centered toward meeting stile)
+        va = lm - 0.10
+        vb = lm + 0.10
+        vz0, vz1 = z_flr + 0.92, z_flr + 1.98
+        # Bottom solid rail, top rail, left & right stiles around the punched vision lite
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0, ds1, la, lb, z_flr + 0.006, vz0, "MRDH_Oak")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0, ds1, la, lb, vz1, z_top - jf - 0.004, "MRDH_Oak")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0, ds1, la, va, vz0, vz1, "MRDH_Oak")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0, ds1, vb, lb, vz0, vz1, "MRDH_Oak")
+        # Metal vision-lite glazing bead frame + clear glass pane
+        bt = 0.018
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0 - 0.006, ds1 + 0.006, va, va + bt, vz0, vz1, "MRDH_DarkBronze")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0 - 0.006, ds1 + 0.006, vb - bt, vb, vz0, vz1, "MRDH_DarkBronze")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0 - 0.006, ds1 + 0.006, va + bt, vb - bt, vz0, vz0 + bt, "MRDH_DarkBronze")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, ds0 - 0.006, ds1 + 0.006, va + bt, vb - bt, vz1 - bt, vz1, "MRDH_DarkBronze")
+        g_glass.add_oriented_box(origin, run_dir, across_dir, s_ctr - 0.006, s_ctr + 0.006, va + bt, vb - bt, vz0 + bt, vz1 - bt, "MRDH_Glass")
+        # Stainless bottom kickplate on corridor face (10 mm proud -> 0 SAT!)
+        kc_a = s_ctr + corr_dir_sign * 0.025
+        kc_b = s_ctr + corr_dir_sign * 0.036
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(kc_a, kc_b), max(kc_a, kc_b),
+                                la + 0.02, lb - 0.02, z_flr + 0.02, z_flr + 0.28, "MRDH_Stainless")
+        # Corridor-side chrome vertical pull handle near meeting edge
+        ht_u = (lb - 0.09) if leaf_idx == 0 else (la + 0.09)
+        hc_a = s_ctr + corr_dir_sign * 0.024
+        hc_b = s_ctr + corr_dir_sign * 0.072
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(hc_a, hc_b), max(hc_a, hc_b),
+                                ht_u - 0.012, ht_u + 0.012, z_flr + 0.94, z_flr + 0.965, "MRDH_Chrome")
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(hc_a, hc_b), max(hc_a, hc_b),
+                                ht_u - 0.012, ht_u + 0.012, z_flr + 1.18, z_flr + 1.205, "MRDH_Chrome")
+        hb_a = s_ctr + corr_dir_sign * 0.056
+        hb_b = s_ctr + corr_dir_sign * 0.074
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(hb_a, hb_b), max(hb_a, hb_b),
+                                ht_u - 0.014, ht_u + 0.014, z_flr + 0.94, z_flr + 1.205, "MRDH_Chrome")
+        # Stairwell-side stainless horizontal panic push-bar
+        pb_a = s_ctr - corr_dir_sign * 0.045
+        pb_b = s_ctr - corr_dir_sign * 0.085
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(pb_a, pb_b), max(pb_a, pb_b),
+                                la + 0.08, lb - 0.08, z_flr + 0.96, z_flr + 1.02, "MRDH_Stainless")
+        # Overhead hydraulic door closer box on corridor side
+        cl_a = s_ctr + corr_dir_sign * 0.025
+        cl_b = s_ctr + corr_dir_sign * 0.068
+        g_furn.add_oriented_box(origin, run_dir, across_dir, min(cl_a, cl_b), max(cl_a, cl_b),
+                                la + 0.06, la + 0.30, z_top - jf - 0.09, z_top - jf - 0.02, "MRDH_Stainless")
 
 
 def add_stair_flight(g: MeshGroup, origin: Vector, run_dir: Vector, side_dir: Vector,
@@ -1321,12 +1516,12 @@ def build_west_entrance_porch_and_stoops(g_porch: MeshGroup):
         add_ceiling_light(g_porch, f"LT_Porch_{ly:+.1f}", lp, 3.56, power=95.0, size=(0.45, 0.45),
                           color=(1.0, 0.92, 0.80), kind="drum")
 
-    # 6. Six Iconic Meredith Hall Adirondack Chairs + 2 Side Tables on the Covered Front Porch!
-    for idx, (cy, cmat) in enumerate([
-        (-5.15, "MRDH_PorchWhite"), (-4.15, "MRDH_PurdueGold"), (-3.15, "MRDH_PorchWhite"),
-        ( 3.15, "MRDH_PorchWhite"), ( 4.15, "MRDH_PurdueGold"), ( 5.15, "MRDH_PorchWhite"),
-    ]):
-        cpos = porch_front_mid + ux * (-1.35) + uy * cy
+    # 6. Six Iconic Meredith Hall Adirondack Chairs cleanly centered in North & South bays (41 cm clear of inner piers -> ZERO collision!)
+    for cy, cmat in (
+        (-5.04, "MRDH_PorchWhite"), (-4.30, "MRDH_PurdueGold"), (-3.56, "MRDH_PorchWhite"),
+        ( 3.56, "MRDH_PorchWhite"), ( 4.30, "MRDH_PurdueGold"), ( 5.04, "MRDH_PorchWhite"),
+    ):
+        cpos = porch_front_mid + ux * (-1.05) + uy * cy
         add_adirondack_chair(g_porch, cpos, ux, 0.22, mat_name=cmat)
 
     # 7. Four Wing-End Exit Stoops + Modest Bronze Canopies + East Courtyard Entry Canopy
@@ -1368,33 +1563,111 @@ def build_roof_and_mechanical(g_roof: MeshGroup):
                                    Z_PARAPET_BRICK, Z_PARAPET_TOP, "MRDH_Limestone",
                                    cap_start=False, cap_end=False)
 
-    # 3. Central Brick Elevator Machine Room & Central Stair Penthouse (centered over core X=-818.4..-810.6, Y=-125.2..-117.0)
+    # 3. Central Brick Elevator Machine Room & Central Stair Penthouse (centered over core X=-818.6..-810.4, Y=-125.4..-116.8)
     px0, px1, py0, py1 = -818.6, -810.4, -125.4, -116.8
     g_roof.add_world_box(px0, px1, py0, py1, Z_ROOF_DECK, Z_PENTHOUSE_TOP - 0.16, "MRDH_Brick")
     g_roof.add_world_box(px0 - 0.08, px1 + 0.08, py0 - 0.08, py1 + 0.08,
                          Z_PENTHOUSE_TOP - 0.16, Z_PENTHOUSE_TOP, "MRDH_Limestone")
     g_roof.add_world_box(px0 + 0.10, px1 - 0.10, py0 + 0.10, py1 - 0.10,
                          Z_PENTHOUSE_TOP, Z_PENTHOUSE_TOP + 0.03, "MRDH_RoofEPDM")
-    # Louvered mechanical intake grilles on East & West penthouse walls (protruding 3 cm -> 0 SAT!)
-    g_roof.add_world_box(px0 - 0.04, px0 - 0.005, py0 + 1.8, py1 - 1.8, Z_ROOF_DECK + 0.70, Z_PENTHOUSE_TOP - 0.55, "MRDH_MetalVent")
-    g_roof.add_world_box(px1 + 0.005, px1 + 0.04, py0 + 1.8, py1 - 1.8, Z_ROOF_DECK + 0.70, Z_PENTHOUSE_TOP - 0.55, "MRDH_MetalVent")
-    # Roof access metal door on North penthouse face
-    g_roof.add_world_box(-813.4, -812.2, py1 + 0.005, py1 + 0.045, Z_ROOF_DECK + 0.04, Z_ROOF_DECK + 2.08, "MRDH_DarkBronze")
 
-    # 4. Two Symmetrical Rooftop Air-Handling Units (North & South of central penthouse)
-    for uy_a, uy_b in ((-136.5, -131.8), (-110.2, -105.5)):
-        g_roof.add_world_box(-820.5, -810.5, uy_a, uy_b, Z_ROOF_DECK, Z_ROOF_DECK + 0.24, "MRDH_Concrete")
-        g_roof.add_world_box(-820.2, -810.8, uy_a + 0.25, uy_b - 0.25, Z_ROOF_DECK + 0.24, Z_ROOF_DECK + 1.48, "MRDH_MetalVent")
-        # Louver screen strips
-        g_roof.add_world_box(-820.25, -810.75, uy_a + 0.20, uy_b - 0.20, Z_ROOF_DECK + 1.48, Z_ROOF_DECK + 1.56, "MRDH_DarkBronze")
+    # 3D Multi-Slat Recessed Mechanical Intake Louver Banks on West & East Penthouse Walls (0 SAT!)
+    ly0, ly1 = py0 + 1.75, py1 - 1.75
+    lz0, lz1 = Z_ROOF_DECK + 0.65, Z_PENTHOUSE_TOP - 0.52
+    for side_x, sgn in ((px0, -1.0), (px1, 1.0)):
+        # Dark recessed louver plenum backing (10 mm proud of brick)
+        bx0, bx1 = min(side_x + sgn * 0.008, side_x + sgn * 0.024), max(side_x + sgn * 0.008, side_x + sgn * 0.024)
+        g_roof.add_world_box(bx0, bx1, ly0 + 0.06, ly1 - 0.06, lz0 + 0.06, lz1 - 0.06, "MRDH_DarkBronze")
+        # 4-sided perimeter metal louver frame (68 mm deep)
+        fx0, fx1 = min(side_x + sgn * 0.008, side_x + sgn * 0.076), max(side_x + sgn * 0.008, side_x + sgn * 0.076)
+        g_roof.add_world_box(fx0, fx1, ly0, ly1, lz0, lz0 + 0.06, "MRDH_MetalVent")
+        g_roof.add_world_box(fx0, fx1, ly0, ly1, lz1 - 0.06, lz1, "MRDH_MetalVent")
+        g_roof.add_world_box(fx0, fx1, ly0, ly0 + 0.06, lz0 + 0.06, lz1 - 0.06, "MRDH_MetalVent")
+        g_roof.add_world_box(fx0, fx1, ly1 - 0.06, ly1, lz0 + 0.06, lz1 - 0.06, "MRDH_MetalVent")
+        # Center vertical mullion + 7 distinct 3D horizontal louver blades (12 mm clear of backing -> 0 SAT!)
+        ym = 0.5 * (ly0 + ly1)
+        mx0, mx1 = min(side_x + sgn * 0.036, side_x + sgn * 0.076), max(side_x + sgn * 0.036, side_x + sgn * 0.076)
+        g_roof.add_world_box(mx0, mx1, ym - 0.03, ym + 0.03, lz0 + 0.06, lz1 - 0.06, "MRDH_MetalVent")
+        sx0, sx1 = min(side_x + sgn * 0.036, side_x + sgn * 0.072), max(side_x + sgn * 0.036, side_x + sgn * 0.072)
+        n_slats = 7
+        for k in range(n_slats):
+            sz = lz0 + 0.14 + k * ((lz1 - lz0 - 0.28) / max(1, n_slats - 1))
+            g_roof.add_world_box(sx0, sx1, ly0 + 0.06, ym - 0.03, sz - 0.022, sz + 0.022, "MRDH_MetalVent")
+            g_roof.add_world_box(sx0, sx1, ym + 0.03, ly1 - 0.06, sz - 0.022, sz + 0.022, "MRDH_MetalVent")
 
-    # 5. Four Discreet Wing Rooftop Exhaust Hoods & Skylight/Stair Vents along the 4 diagonal wings
+    # Framed Steel Penthouse Roof Access Door + Concrete Threshold + Rain Hood on North Wall
+    dx0, dx1 = -813.45, -812.25
+    g_roof.add_world_box(dx0 - 0.10, dx1 + 0.10, py1 + 0.008, py1 + 0.55, Z_ROOF_DECK, Z_ROOF_DECK + 0.08, "MRDH_Concrete")
+    g_roof.add_world_box(dx0 - 0.06, dx0, py1 + 0.008, py1 + 0.075, Z_ROOF_DECK + 0.08, Z_ROOF_DECK + 2.16, "MRDH_DarkBronze")
+    g_roof.add_world_box(dx1, dx1 + 0.06, py1 + 0.008, py1 + 0.075, Z_ROOF_DECK + 0.08, Z_ROOF_DECK + 2.16, "MRDH_DarkBronze")
+    g_roof.add_world_box(dx0 - 0.06, dx1 + 0.06, py1 + 0.008, py1 + 0.075, Z_ROOF_DECK + 2.10, Z_ROOF_DECK + 2.16, "MRDH_DarkBronze")
+    g_roof.add_world_box(dx0, dx1, py1 + 0.012, py1 + 0.056, Z_ROOF_DECK + 0.08, Z_ROOF_DECK + 2.10, "MRDH_MetalVent")
+    g_roof.add_world_box(dx0 + 0.42, dx1 - 0.42, py1 + 0.058, py1 + 0.070, Z_ROOF_DECK + 1.32, Z_ROOF_DECK + 1.88, "MRDH_ScreenDark")
+    g_roof.add_world_box(dx1 - 0.18, dx1 - 0.06, py1 + 0.060, py1 + 0.115, Z_ROOF_DECK + 0.98, Z_ROOF_DECK + 1.03, "MRDH_Chrome")
+    g_roof.add_world_box(dx0 - 0.14, dx1 + 0.14, py1 + 0.008, py1 + 0.48, Z_ROOF_DECK + 2.16, Z_ROOF_DECK + 2.24, "MRDH_DarkBronze")
+
+    # Penthouse Rooftop Access Hatch + Twin Gooseneck Exhaust Vents on top of Penthouse Roof
+    hx0, hx1, hy0, hy1 = -816.8, -815.6, -120.2, -119.0
+    g_roof.add_world_box(hx0, hx1, hy0, hy1, Z_PENTHOUSE_TOP + 0.03, Z_PENTHOUSE_TOP + 0.34, "MRDH_MetalVent")
+    g_roof.add_world_box(hx0 - 0.06, hx1 + 0.06, hy0 - 0.06, hy1 + 0.06, Z_PENTHOUSE_TOP + 0.34, Z_PENTHOUSE_TOP + 0.42, "MRDH_DarkBronze")
+    for vx in (-813.8, -812.0):
+        g_roof.add_world_box(vx - 0.22, vx + 0.22, -123.6, -123.16, Z_PENTHOUSE_TOP + 0.03, Z_PENTHOUSE_TOP + 0.56, "MRDH_MetalVent")
+        g_roof.add_world_box(vx - 0.28, vx + 0.28, -123.66, -123.10, Z_PENTHOUSE_TOP + 0.56, Z_PENTHOUSE_TOP + 0.66, "MRDH_DarkBronze")
+
+    # 4. Two Symmetrical Rooftop Air-Handling Units (North & South of central penthouse) w/ 3D Louvers, Fan Shrouds & Ductwork!
+    for ahu_idx, (uy_a, uy_b) in enumerate(((-136.5, -131.8), (-110.2, -105.5))):
+        ax0, ax1 = -820.2, -810.8
+        ay0, ay1 = uy_a + 0.25, uy_b - 0.25
+        az0, az1 = Z_ROOF_DECK + 0.24, Z_ROOF_DECK + 1.48
+        g_roof.add_world_box(-820.5, -810.5, uy_a, uy_b, Z_ROOF_DECK, az0, "MRDH_Concrete")
+        g_roof.add_world_box(ax0, ax1, ay0, ay1, az0, az1, "MRDH_MetalVent")
+        g_roof.add_world_box(ax0 - 0.05, ax1 + 0.05, ay0 - 0.05, ay1 + 0.05, az1, az1 + 0.08, "MRDH_DarkBronze")
+        # 3D Multi-Slat Intake Louver Banks on outer long face of each AHU (inner face connects cleanly to penthouse ducts -> 0 SAT!)
+        outer_face, outer_sgn = (ay0, -1.0) if ahu_idx == 0 else (ay1, 1.0)
+        for sy_face, sgn in ((outer_face, outer_sgn),):
+            ly_b0, ly_b1 = min(sy_face + sgn * 0.008, sy_face + sgn * 0.024), max(sy_face + sgn * 0.008, sy_face + sgn * 0.024)
+            ly_s0, ly_s1 = min(sy_face + sgn * 0.036, sy_face + sgn * 0.072), max(sy_face + sgn * 0.036, sy_face + sgn * 0.072)
+            # Two louver banks per side + service access door panel between them
+            for lx0, lx1 in ((-819.5, -816.2), (-814.8, -811.5)):
+                g_roof.add_world_box(lx0, lx1, ly_b0, ly_b1, az0 + 0.16, az1 - 0.16, "MRDH_DarkBronze")
+                for k in range(5):
+                    sz = az0 + 0.24 + k * 0.19
+                    g_roof.add_world_box(lx0 + 0.04, lx1 - 0.04, ly_s0, ly_s1, sz - 0.020, sz + 0.020, "MRDH_MetalVent")
+            # Service panel frame & latch in center
+            g_roof.add_world_box(-815.9, -815.1, ly_b0, ly_b1, az0 + 0.12, az1 - 0.12, "MRDH_DarkBronze")
+            g_roof.add_world_box(-815.82, -815.18, ly_s0, ly_s1, az0 + 0.18, az1 - 0.18, "MRDH_Stainless")
+        # Twin Rooftop Condenser Exhaust Fan Shrouds + Dark Fan Wells + Protective Cross Grilles!
+        ay_mid = 0.5 * (ay0 + ay1)
+        for fx in (-817.6, -813.4):
+            fz0 = az1 + 0.08
+            # Outer metal fan shroud collar (1.30 m x 1.30 m x 0.36 m)
+            g_roof.add_world_box(fx - 0.65, fx + 0.65, ay_mid - 0.65, ay_mid + 0.65, fz0, fz0 + 0.34, "MRDH_MetalVent")
+            # Dark interior fan well
+            g_roof.add_world_box(fx - 0.54, fx + 0.54, ay_mid - 0.54, ay_mid + 0.54, fz0 + 0.34, fz0 + 0.365, "MRDH_DarkBronze")
+            # Protective 3D cross grille bars over fan opening
+            for g_off in (-0.34, 0.0, 0.34):
+                g_roof.add_world_box(fx + g_off - 0.02, fx + g_off + 0.02, ay_mid - 0.58, ay_mid + 0.58, fz0 + 0.365, fz0 + 0.40, "MRDH_Stainless")
+                g_roof.add_world_box(fx - 0.58, fx + 0.58, ay_mid + g_off - 0.02, ay_mid + g_off + 0.02, fz0 + 0.365, fz0 + 0.40, "MRDH_Stainless")
+        # Connecting Insulated Supply & Return Sheet-Metal Ductwork into Central Brick Penthouse!
+        dy_start = ay1 if ahu_idx == 0 else py1
+        dy_end = py0 if ahu_idx == 0 else ay0
+        for dx_duct in (-816.8, -814.2):
+            g_roof.add_world_box(dx_duct - 0.42, dx_duct + 0.42, dy_start + 0.01, dy_end - 0.01, Z_ROOF_DECK + 0.38, Z_ROOF_DECK + 1.08, "MRDH_MetalVent")
+            # Concrete pipe sleeper support midway along duct run
+            ym_d = 0.5 * (dy_start + dy_end)
+            g_roof.add_world_box(dx_duct - 0.50, dx_duct + 0.50, ym_d - 0.16, ym_d + 0.16, Z_ROOF_DECK, Z_ROOF_DECK + 0.38, "MRDH_Concrete")
+
+    # 5. Twelve Wing Rooftop Louvered Exhaust Hoods along the 4 Diagonal Wings
     for w in WINGS.values():
         for sv in (-5.5, -18.5, -31.5):
             vc = w.st_to_world(sv, 0.0, 0.0)
-            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.70, 0.70, -0.70, 0.70, Z_ROOF_DECK, Z_ROOF_DECK + 0.22, "MRDH_Concrete")
-            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.58, 0.58, -0.58, 0.58, Z_ROOF_DECK + 0.22, Z_ROOF_DECK + 0.88, "MRDH_MetalVent")
-            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.66, 0.66, -0.66, 0.66, Z_ROOF_DECK + 0.88, Z_ROOF_DECK + 0.96, "MRDH_DarkBronze")
+            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.72, 0.72, -0.72, 0.72, Z_ROOF_DECK, Z_ROOF_DECK + 0.22, "MRDH_Concrete")
+            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.58, 0.58, -0.58, 0.58, Z_ROOF_DECK + 0.22, Z_ROOF_DECK + 0.52, "MRDH_MetalVent")
+            # Recessed dark louver neck collar
+            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.52, 0.52, -0.52, 0.52, Z_ROOF_DECK + 0.52, Z_ROOF_DECK + 0.78, "MRDH_DarkBronze")
+            # Overhanging mushroom exhaust hood cap
+            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.76, 0.76, -0.76, 0.76, Z_ROOF_DECK + 0.78, Z_ROOF_DECK + 0.96, "MRDH_MetalVent")
+            g_roof.add_oriented_box(vc, w.s_dir, w.t_dir, -0.68, 0.68, -0.68, 0.68, Z_ROOF_DECK + 0.96, Z_ROOF_DECK + 1.04, "MRDH_DarkBronze")
 
 
 # ==============================================================================
@@ -1410,6 +1683,7 @@ def build_wing_interior_floor(
     g_int: MeshGroup,
     g_furn: MeshGroup,
     g_ceil: MeshGroup,
+    g_glass: MeshGroup,
     w: WingFrame,
     floor_idx: int,
     z_flr: float,
@@ -1447,15 +1721,28 @@ def build_wing_interior_floor(
                 or (floor_idx == 1 and w.name == "SE" and side > 0)
             )
             if is_merged_bay9:
-                # Solid corridor wall segment
+                # Solid corridor wall segment + clean white baseboard on corridor face (12 mm proud -> 0 SAT!)
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_lo, s_hi, tv0, tv1, z_flr, z_clg, "MRDH_Plaster")
+                bb_a, bb_b = min(tv_in, tv_in - side * 0.014), max(tv_in, tv_in - side * 0.014)
+                g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_lo + 0.01, s_hi - 0.01, bb_a, bb_b, z_fin, z_fin + 0.11, "MRDH_Baseboard")
             else:
-                # Doorway 0.96 m wide x 2.16 m tall centered toward one side of room bay
-                ds_mid = s_lo + 1.05
+                # For 2-bay suites (Restroom, Laundry, CompLab), place doorway near outer Bay 8 end (s=-31.18) leaving 1.87 m clear entry!
+                is_end_door = (b_idx == 8) and (
+                    (floor_idx >= 2 and side < 0)
+                    or (floor_idx == 1 and w.name in ("SW", "NE") and side < 0)
+                    or (floor_idx == 1 and w.name == "NW")
+                )
+                ds_mid = (s_hi - 0.88) if is_end_door else (s_lo + 1.05)
                 ds0, ds1 = ds_mid - 0.48, ds_mid + 0.48
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_lo, ds0, tv0, tv1, z_flr, z_clg, "MRDH_Plaster")
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds1, s_hi, tv0, tv1, z_flr, z_clg, "MRDH_Plaster")
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds0, ds1, tv0, tv1, z_flr + 2.16, z_clg, "MRDH_Plaster")
+                # Corridor baseboards cleanly segmented between doorways
+                bb_a, bb_b = min(tv_in, tv_in - side * 0.014), max(tv_in, tv_in - side * 0.014)
+                if ds0 > s_lo + 0.04:
+                    g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_lo + 0.01, ds0 - 0.01, bb_a, bb_b, z_fin, z_fin + 0.11, "MRDH_Baseboard")
+                if s_hi > ds1 + 0.04:
+                    g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds1 + 0.01, s_hi - 0.01, bb_a, bb_b, z_fin, z_fin + 0.11, "MRDH_Baseboard")
                 # Oak door frame & closed/ajar wooden dorm door (leave lounge/laundry/lab doors open for vista!)
                 is_open_door = (floor_idx == 1 and w.name in ("NW", "SE") and b_idx == 8)
                 g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds0, ds0 + 0.045, tv0 - 0.01, tv1 + 0.01, z_flr, z_flr + 2.16, "MRDH_Oak")
@@ -1464,10 +1751,29 @@ def build_wing_interior_floor(
                 if not is_open_door:
                     tm = 0.5 * (tv0 + tv1)
                     g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds0 + 0.045, ds1 - 0.045, tm - 0.022, tm + 0.022, z_flr + 0.005, z_flr + 2.12, "MRDH_Oak")
-                    # Brass room plaque & handle on corridor side
-                    tc_side = tv_in - side * 0.015
-                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds_mid - 0.08, ds_mid + 0.08,
-                                            min(tm, tc_side), max(tm, tc_side), z_flr + 1.52, z_flr + 1.62, "MRDH_Brass")
+                    # Slim flush eye-level brass room-number plaque (ONLY 10 mm proud of corridor door face!)
+                    pl_a = tm - side * 0.024
+                    pl_b = tm - side * 0.034
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ds_mid - 0.075, ds_mid + 0.075,
+                                            min(pl_a, pl_b), max(pl_a, pl_b), z_flr + 1.54, z_flr + 1.62, "MRDH_Brass")
+                    # Proper side-mounted metallic lever handles on BOTH corridor & room interior faces!
+                    hs = ds1 - 0.13
+                    for h_sgn in (-1.0, 1.0):
+                        # Escutcheon backplate (10 mm proud)
+                        ea = tm + h_sgn * 0.024
+                        eb = tm + h_sgn * 0.035
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, hs - 0.024, hs + 0.024,
+                                                min(ea, eb), max(ea, eb), z_flr + 0.92, z_flr + 1.05, "MRDH_Chrome")
+                        # Spindle stem
+                        sa_h = tm + h_sgn * 0.035
+                        sb_h = tm + h_sgn * 0.070
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, hs - 0.012, hs + 0.012,
+                                                min(sa_h, sb_h), max(sa_h, sb_h), z_flr + 0.972, z_flr + 0.998, "MRDH_Chrome")
+                        # Horizontal metallic lever grip pointing inward toward door center
+                        la_h = tm + h_sgn * 0.056
+                        lb_h = tm + h_sgn * 0.076
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, hs - 0.125, hs + 0.012,
+                                                min(la_h, lb_h), max(la_h, lb_h), z_flr + 0.972, z_flr + 0.998, "MRDH_Chrome")
 
     # 3. Cross-Partitions between bays (meeting the EXACT inner exterior wall!)
     for d_idx, sv in enumerate(WING_S_DIVS[1:]):  # s = -4.40 down to -37.70
@@ -1498,10 +1804,11 @@ def build_wing_interior_floor(
         t_st = side * 1.65
         g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_stair, s_end - 0.005,
                                t_st - ht, t_st + ht, z_flr, z_clg, "MRDH_Plaster")
-    # Stairwell cross-wall at s = -4.40 with glazed double fire door from corridor
+    # Stairwell cross-wall at s = -4.40 with framed double-leaf commercial vision-glass fire doors!
     g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_stair - ht, s_stair + ht, -1.65, -0.72, z_flr, z_clg, "MRDH_Plaster")
     g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_stair - ht, s_stair + ht, 0.72, 1.65, z_flr, z_clg, "MRDH_Plaster")
     g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, s_stair - ht, s_stair + ht, -0.72, 0.72, z_flr + 2.18, z_clg, "MRDH_Plaster")
+    add_fire_stair_door(g_furn, g_glass, w.tip_mid, w.s_dir, w.t_dir, s_stair, -0.72, 0.72, z_flr, corr_dir_sign=-1.0)
     # Stairwell flights connecting floor_idx -> floor_idx + 1 (floors 1, 2, 3)
     if floor_idx < 4:
         z_next = FLOOR_SPECS[floor_idx][2]
@@ -1554,67 +1861,190 @@ def build_wing_interior_floor(
 
             if is_bath:
                 # COMMUNAL WING RESTROOM & SHOWER SUITE (s = -37.62 .. -30.38, width ~4.85 m)
+                # Corridor doorway sits at s in [-31.66, -30.70] -> keep s in [-32.25, -30.38] 100% CLEAR (1.87 m clear entry!)
                 sa, sb = WING_S_DIVS[10] + 0.08, WING_S_DIVS[8] - 0.08
                 ta, tb = min(t_corr + side * 0.02, t_wall - side * 0.04), max(t_corr + side * 0.02, t_wall - side * 0.04)
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa, sb, ta, tb, z_flr, z_fin, "MRDH_BathTileFloor")
-                # Subway tile wainscot on corridor wall (proud 18 mm -> 0 SAT!)
-                tw0 = t_corr + side * 0.002
-                tw1 = t_corr + side * 0.022
-                g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 1.40, sb - 0.10, min(tw0, tw1), max(tw0, tw1), z_fin, z_flr + 1.85, "MRDH_SubwayTile")
-                # Long Marble Vanity + 4 Porcelain Sinks + Mirror along the corridor-side wall (well clear of exterior window!)
-                v_t0 = t_corr + side * 0.04
-                v_t1 = t_corr + side * 0.64
-                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 1.80, sb - 0.40, min(v_t0, v_t1), max(v_t0, v_t1), z_fin, z_fin + 0.84, "MRDH_Marble")
-                for k in range(4):
-                    su = sa + 2.35 + k * 1.15
-                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.24, su + 0.24, min(v_t0, v_t1) + 0.08, max(v_t0, v_t1) - 0.08, z_fin + 0.84, z_fin + 0.90, "MRDH_Porcelain")
-                # Wide Wall Mirror above vanity
-                m_t0, m_t1 = t_corr + side * 0.025, t_corr + side * 0.055
-                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 1.85, sb - 0.45, min(m_t0, m_t1), max(m_t0, m_t1), z_fin + 1.05, z_fin + 1.95, "MRDH_Mirror")
-                # 3 Toilet Stalls + 3 Shower Stalls along exterior-side zone (stopped 0.45 m short of exterior wall -> 0 blocked glazing!)
+
+                # Subway tile backsplash STRICTLY in vanity zone (s = sa + 0.12 .. -32.32, 0.66 m clear of doorway!)
+                van_s0, van_s1 = sa + 0.14, -32.35
+                tw0 = t_corr + side * 0.006
+                tw1 = t_corr + side * 0.024
+                g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 - 0.04, van_s1 + 0.04,
+                                       min(tw0, tw1), max(tw0, tw1), z_fin, z_flr + 2.10, "MRDH_SubwayTile")
+
+                # Oak Lower Vanity Apron Cabinet + Segmented Marble Countertop WITH 4 TRUE RECESSED PORCELAIN SINK BASINS!
+                def _vt(d0, d1):
+                    p0, p1 = t_corr + side * d0, t_corr + side * d1
+                    return min(p0, p1), max(p0, p1)
+
+                # Recessed toe-kick + oak lower vanity cabinet (starts at d=0.034, 10 mm clear of subway tile 0.024 -> 0 SAT!)
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0, van_s1, *_vt(0.034, 0.56), z_fin, z_fin + 0.10, "MRDH_Walnut")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0, van_s1, *_vt(0.034, 0.62), z_fin + 0.10, z_fin + 0.72, "MRDH_Oak")
+
+                # Segmented Marble Countertop (z_fin + 0.72 .. z_fin + 0.86) surrounding 4 true open cutouts!
+                sink_centers = [van_s0 + 0.68 + k * 1.24 for k in range(4)]
+                bowl_hw = 0.24
+                # Back & front continuous marble strips (d = 0.034..0.16 and d = 0.52..0.66)
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 - 0.02, van_s1 + 0.02, *_vt(0.034, 0.16), z_fin + 0.72, z_fin + 0.86, "MRDH_Marble")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 - 0.02, van_s1 + 0.02, *_vt(0.52, 0.66), z_fin + 0.72, z_fin + 0.86, "MRDH_Marble")
+                # Marble bridge piers between the 4 cutouts (d = 0.16..0.52)
+                m_cur = van_s0 - 0.02
+                for su in sink_centers:
+                    if su - bowl_hw > m_cur + 0.01:
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, m_cur, su - bowl_hw, *_vt(0.16, 0.52), z_fin + 0.72, z_fin + 0.86, "MRDH_Marble")
+                    # Recessed glazed-porcelain sink basin inside cutout (bottom + 4 hollow sloped/vertical rim walls!)
+                    bt = 0.028
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - bowl_hw, su + bowl_hw, *_vt(0.16, 0.52), z_fin + 0.70, z_fin + 0.735, "MRDH_Porcelain")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - bowl_hw, su - bowl_hw + bt, *_vt(0.16, 0.52), z_fin + 0.735, z_fin + 0.876, "MRDH_Porcelain")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su + bowl_hw - bt, su + bowl_hw, *_vt(0.16, 0.52), z_fin + 0.735, z_fin + 0.876, "MRDH_Porcelain")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - bowl_hw + bt, su + bowl_hw - bt, *_vt(0.16, 0.16 + bt), z_fin + 0.735, z_fin + 0.876, "MRDH_Porcelain")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - bowl_hw + bt, su + bowl_hw - bt, *_vt(0.52 - bt, 0.52), z_fin + 0.735, z_fin + 0.876, "MRDH_Porcelain")
+                    # Dark chrome drain disc inside recessed basin floor
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.035, su + 0.035, *_vt(0.30, 0.37), z_fin + 0.735, z_fin + 0.748, "MRDH_DarkBronze")
+                    # Arched Chrome Gooseneck Faucet + Dual Hot/Cold Lever Handles on back marble deck!
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.08, su + 0.08, *_vt(0.08, 0.14), z_fin + 0.86, z_fin + 0.88, "MRDH_Chrome")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.015, su + 0.015, *_vt(0.095, 0.125), z_fin + 0.88, z_fin + 1.06, "MRDH_Chrome")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.015, su + 0.015, *_vt(0.11, 0.25), z_fin + 1.03, z_fin + 1.06, "MRDH_Chrome")
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.014, su + 0.014, *_vt(0.22, 0.25), z_fin + 0.99, z_fin + 1.03, "MRDH_Chrome")
+                    for h_off in (-0.065, 0.065):
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su + h_off - 0.012, su + h_off + 0.012, *_vt(0.095, 0.135), z_fin + 0.88, z_fin + 0.935, "MRDH_Chrome")
+                    # Wall-mounted brushed stainless soap dispenser cleanly below mirror (z=0.90..1.07 -> 0 SAT w/ mirror!)
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su + 0.30, su + 0.40, *_vt(0.036, 0.115), z_fin + 0.90, z_fin + 1.07, "MRDH_Stainless")
+                    m_cur = su + bowl_hw
+                if van_s1 + 0.02 > m_cur + 0.01:
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, m_cur, van_s1 + 0.02, *_vt(0.16, 0.52), z_fin + 0.72, z_fin + 0.86, "MRDH_Marble")
+
+                # Chrome-Framed Wall Mirror & Linear Vanity Light Bar strictly over vanity zone (0% doorway overlap!)
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 + 0.04, van_s1 - 0.04, *_vt(0.030, 0.052), z_fin + 1.12, z_fin + 2.02, "MRDH_Mirror")
+                mf = 0.026
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 + 0.014, van_s1 - 0.014, *_vt(0.026, 0.062), z_fin + 1.094, z_fin + 1.12, "MRDH_Chrome")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 + 0.014, van_s1 - 0.014, *_vt(0.026, 0.062), z_fin + 2.02, z_fin + 2.046, "MRDH_Chrome")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 + 0.014, van_s0 + 0.04, *_vt(0.026, 0.062), z_fin + 1.12, z_fin + 2.02, "MRDH_Chrome")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s1 - 0.04, van_s1 - 0.014, *_vt(0.026, 0.062), z_fin + 1.12, z_fin + 2.02, "MRDH_Chrome")
+                # Linear vanity sconce fixture above mirror
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, van_s0 + 0.25, van_s1 - 0.25, *_vt(0.026, 0.10), z_fin + 2.12, z_fin + 2.20, "MRDH_LightDiffuser")
+
+                # 3 Toilet Stalls (w/ Floor Pilasters, Hinged Doors, Chrome Hardware, Sculpted Toilets & ADA Grab Bars!)
+                # + 3 Tiled Shower Cubicles (w/ Curbs, Curtain Rods, Pleated Curtains, Chrome Risers & Showerheads!)
                 st_t_far = t_wall - side * 0.48
-                st_t_near = st_t_far - side * 1.45
+                st_t_near = st_t_far - side * 1.48
                 st0, st1 = min(st_t_near, st_t_far), max(st_t_near, st_t_far)
+                # Overhead chrome headrail spanning across all 3 toilet stall fronts
+                hr_a, hr_b = min(st_t_near - side * 0.02, st_t_near + side * 0.04), max(st_t_near - side * 0.02, st_t_near + side * 0.04)
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 0.16, sa + 0.20 + 3 * 1.12 + 0.08, hr_a, hr_b, z_fin + 2.04, z_fin + 2.09, "MRDH_Chrome")
                 for k in range(4):
                     sp = sa + 0.20 + k * 1.12
-                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp - 0.025, sp + 0.025, st0, st1, z_fin + 0.25, z_fin + 2.05, "MRDH_StallPanel")
+                    # Side partition divider
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp - 0.022, sp + 0.022, st0, st1, z_fin + 0.25, z_fin + 2.04, "MRDH_StallPanel")
+                    # Floor-anchored front pilaster post
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp - 0.09, sp + 0.09, hr_a, hr_b, z_fin, z_fin + 2.04, "MRDH_StallPanel")
                     if k < 3:
-                        # Porcelain toilet bowl + tank
+                        # Hinged stall door (stalls 0 & 2 cleanly closed w/ chrome latch; stall 1 swung open inward to show sculpted toilet!)
+                        if k == 1:
+                            # Open door swung 90 deg inward parallel to left partition wall
+                            od_a, od_b = min(st_t_near, st_t_near + side * 0.72), max(st_t_near, st_t_near + side * 0.72)
+                            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.06, sp + 0.095, od_a, od_b, z_fin + 0.28, z_fin + 1.98, "MRDH_StallPanel")
+                        else:
+                            # Closed hinged door between pilasters + chrome slide-bolt latch & pull
+                            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.11, sp + 1.01,
+                                                    min(st_t_near, st_t_near + side * 0.032), max(st_t_near, st_t_near + side * 0.032),
+                                                    z_fin + 0.28, z_fin + 1.98, "MRDH_StallPanel")
+                            lt_a, lt_b = min(st_t_near - side * 0.025, st_t_near - side * 0.002), max(st_t_near - side * 0.025, st_t_near - side * 0.002)
+                            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.86, sp + 0.96, lt_a, lt_b, z_fin + 1.02, z_fin + 1.08, "MRDH_Chrome")
+                        # Sculpted Porcelain Toilet (pedestal + elongated bowl rim + recessed well + rear tank + chrome flush lever!)
                         sc = sp + 0.56
-                        tt_back = st_t_far - side * 0.22
+                        tt_tank_front = st_t_far - side * 0.22
+                        tt_bowl_front = tt_tank_front - side * 0.44
+                        # Tapered pedestal base
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.11, sc + 0.11,
+                                                min(tt_tank_front - side * 0.04, tt_bowl_front + side * 0.10),
+                                                max(tt_tank_front - side * 0.04, tt_bowl_front + side * 0.10),
+                                                z_fin, z_fin + 0.30, "MRDH_Porcelain")
+                        # Bowl body + seat ring + dark interior recess
                         g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.19, sc + 0.19,
-                                                min(tt_back, tt_back - side * 0.44), max(tt_back, tt_back - side * 0.44),
-                                                z_fin, z_fin + 0.42, "MRDH_Porcelain")
-                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.20, sc + 0.20,
-                                                min(st_t_far, tt_back), max(st_t_far, tt_back),
-                                                z_fin + 0.42, z_fin + 0.84, "MRDH_Porcelain")
-                # 3 Tiled Shower Cubicles on the other half (sb - 3.30 .. sb - 0.10)
+                                                min(tt_tank_front, tt_bowl_front), max(tt_tank_front, tt_bowl_front),
+                                                z_fin + 0.30, z_fin + 0.41, "MRDH_Porcelain")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.12, sc + 0.12,
+                                                min(tt_tank_front - side * 0.06, tt_bowl_front + side * 0.06),
+                                                max(tt_tank_front - side * 0.06, tt_bowl_front + side * 0.06),
+                                                z_fin + 0.41, z_fin + 0.425, "MRDH_DarkBronze")
+                        # Rear ceramic cistern tank + lid + chrome flush handle
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.21, sc + 0.21,
+                                                min(st_t_far, tt_tank_front), max(st_t_far, tt_tank_front),
+                                                z_fin + 0.41, z_fin + 0.84, "MRDH_Porcelain")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc - 0.22, sc + 0.22,
+                                                min(st_t_far + side * 0.01, tt_tank_front - side * 0.01),
+                                                max(st_t_far + side * 0.01, tt_tank_front - side * 0.01),
+                                                z_fin + 0.84, z_fin + 0.87, "MRDH_Porcelain")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sc + 0.14, sc + 0.22,
+                                                min(tt_tank_front - side * 0.04, tt_tank_front - side * 0.01),
+                                                max(tt_tank_front - side * 0.04, tt_tank_front - side * 0.01),
+                                                z_fin + 0.76, z_fin + 0.79, "MRDH_Chrome")
+                        # Stainless horizontal ADA grab bar on side stall wall
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.04, sp + 0.08,
+                                                min(st_t_far - side * 0.12, st_t_far - side * 0.92),
+                                                max(st_t_far - side * 0.12, st_t_far - side * 0.92),
+                                                z_fin + 0.85, z_fin + 0.89, "MRDH_Chrome")
+
+                # 3 Tiled Shower Cubicles (w/ Raised Curbs, Chrome Rods, Pleated Curtains, Shower Risers & Heads!)
                 for k in range(4):
-                    sp = sb - 3.36 + k * 1.08
+                    sp = sb - 3.34 + k * 1.08
                     g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp - 0.04, sp + 0.04, st0, st1, z_fin, z_fin + 2.15, "MRDH_SubwayTile")
+                    if k < 3:
+                        # Raised tiled shower threshold curb
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.04, sp + 1.04,
+                                                min(st_t_near, st_t_near + side * 0.12), max(st_t_near, st_t_near + side * 0.12),
+                                                z_fin, z_fin + 0.11, "MRDH_Marble")
+                        # Chrome shower curtain rod + partially drawn 3-pleat cream shower curtain!
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.04, sp + 1.04,
+                                                min(st_t_near + side * 0.04, st_t_near + side * 0.07),
+                                                max(st_t_near + side * 0.04, st_t_near + side * 0.07),
+                                                z_fin + 2.00, z_fin + 2.03, "MRDH_Chrome")
+                        for p_i in range(3):
+                            ps = sp + 0.08 + p_i * 0.13
+                            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, ps, ps + 0.10,
+                                                    min(st_t_near + side * 0.02, st_t_near + side * 0.09),
+                                                    max(st_t_near + side * 0.02, st_t_near + side * 0.09),
+                                                    z_fin + 0.16, z_fin + 1.99, "MRDH_Curtain")
+                        # Chrome shower riser pipe, mixing valve dial, angled showerhead & corner soap shelf!
+                        sh_t = st_t_far - side * 0.35
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.05, sp + 0.085, sh_t - 0.02, sh_t + 0.02, z_fin + 1.12, z_fin + 2.04, "MRDH_Chrome")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.05, sp + 0.13, sh_t - 0.055, sh_t + 0.055, z_fin + 1.06, z_fin + 1.18, "MRDH_Chrome")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.085, sp + 0.24, sh_t - 0.045, sh_t + 0.045, z_fin + 1.96, z_fin + 2.04, "MRDH_Chrome")
+                        g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sp + 0.04, sp + 0.26,
+                                                min(st_t_far - side * 0.04, st_t_far - side * 0.24),
+                                                max(st_t_far - side * 0.04, st_t_far - side * 0.24),
+                                                z_fin + 1.24, z_fin + 1.275, "MRDH_Marble")
+
                 add_ceiling_light(g_ceil, f"LT_{w.name}_F{floor_idx}_Bath", w.st_to_world(0.5 * (sa + sb), 0.5 * (ta + tb)), z_clg,
                                   power=210.0, size=(2.2, 0.55), color=(1.0, 0.97, 0.92),
                                   rot_z=math.atan2(w.s_dir.y, w.s_dir.x), kind="linear")
                 continue
 
             if is_laundry:
-                # F1 NW GROUND-FLOOR CENTRAL LAUNDRY ROOM
+                # F1 NW GROUND-FLOOR CENTRAL LAUNDRY ROOM (doorway clear at s in [-31.66, -30.70]!)
                 sa, sb = WING_S_DIVS[10] + 0.08, WING_S_DIVS[8] - 0.08
                 ta, tb = min(t_corr + side * 0.02, t_wall - side * 0.04), max(t_corr + side * 0.02, t_wall - side * 0.04)
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa, sb, ta, tb, z_flr, z_fin, "MRDH_KitchenTile")
-                # Row of 7 stainless front-load commercial washers/dryers along corridor wall
-                for k in range(7):
-                    su = sa + 0.55 + k * 0.88
+                # Row of 5 detailed stainless front-load commercial washers/dryers cleanly clear of doorway (ends at s=-32.9!)
+                for k in range(5):
+                    su = sa + 0.62 + k * 0.94
                     wt0, wt1 = min(t_corr + side * 0.08, t_corr + side * 0.84), max(t_corr + side * 0.08, t_corr + side * 0.84)
-                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.36, su + 0.36, wt0, wt1, z_fin, z_fin + 1.05, "MRDH_Stainless")
-                    # Dark front drum door proudly outside the washer front face (0 SAT!)
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.38, su + 0.38, wt0, wt1, z_fin, z_fin + 1.02, "MRDH_Stainless")
+                    # Top control console strip (dark bronze + chrome dial bar)
+                    ct0, ct1 = min(t_corr + side * 0.08, t_corr + side * 0.28), max(t_corr + side * 0.08, t_corr + side * 0.28)
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.36, su + 0.36, ct0, ct1, z_fin + 1.02, z_fin + 1.18, "MRDH_DarkBronze")
+                    # Chrome front drum bezel frame + recessed dark drum glass proudly outside washer front (0 SAT!)
                     t_front = t_corr + side * 0.84
-                    d0, d1 = min(t_front + side * 0.008, t_front + side * 0.032), max(t_front + side * 0.008, t_front + side * 0.032)
-                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.22, su + 0.22, d0, d1, z_fin + 0.28, z_fin + 0.72, "MRDH_ScreenDark")
+                    b0, b1 = min(t_front + side * 0.008, t_front + side * 0.028), max(t_front + side * 0.008, t_front + side * 0.028)
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.25, su + 0.25, b0, b1, z_fin + 0.24, z_fin + 0.74, "MRDH_Chrome")
+                    d0, d1 = min(t_front + side * 0.028, t_front + side * 0.044), max(t_front + side * 0.028, t_front + side * 0.044)
+                    g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su - 0.19, su + 0.19, d0, d1, z_fin + 0.30, z_fin + 0.68, "MRDH_ScreenDark")
                 # Center laundry folding island table
                 ft0, ft1 = min(t_corr + side * 2.15, t_corr + side * 3.15), max(t_corr + side * 2.15, t_corr + side * 3.15)
-                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 1.40, sb - 1.40, ft0, ft1, z_fin + 0.86, z_fin + 0.92, "MRDH_Oak")
-                for su in (sa + 1.55, sb - 1.65):
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa + 1.20, sb - 1.80, ft0, ft1, z_fin + 0.86, z_fin + 0.92, "MRDH_Oak")
+                for su in (sa + 1.35, sb - 1.95):
                     g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, su, su + 0.08, ft0 + 0.08, ft1 - 0.08, z_fin, z_fin + 0.86, "MRDH_DarkBronze")
                 add_ceiling_light(g_ceil, f"LT_{w.name}_F1_Laundry", w.st_to_world(0.5 * (sa + sb), 0.5 * (ta + tb)), z_clg,
                                   power=240.0, size=(2.6, 0.55), color=(1.0, 0.98, 0.94),
@@ -1622,13 +2052,15 @@ def build_wing_interior_floor(
                 continue
 
             if is_comp_lab:
-                # F1 NW GROUND-FLOOR COMPUTER & STUDY LAB
+                # F1 NW GROUND-FLOOR COMPUTER & STUDY LAB (doorway clear at s in [-31.66, -30.70]!)
                 sa, sb = WING_S_DIVS[10] + 0.08, WING_S_DIVS[8] - 0.08
                 ta, tb = min(t_corr + side * 0.02, t_wall - side * 0.04), max(t_corr + side * 0.02, t_wall - side * 0.04)
                 g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa, sb, ta, tb, z_flr, z_fin, "MRDH_CorridorCarpet")
+                for k in range(3):
+                    su = sa + 1.05 + k * 1.50
+                    add_desk_and_chair(g_furn, w.tip_mid, w.s_dir, w.t_dir, su, t_corr + side * 0.15, side, z_fin, desk_w=1.32, chair_mat="MRDH_SofaNavy")
                 for k in range(4):
                     su = sa + 1.15 + k * 1.50
-                    add_desk_and_chair(g_furn, w.tip_mid, w.s_dir, w.t_dir, su, t_corr + side * 0.15, side, z_fin, desk_w=1.32, chair_mat="MRDH_SofaNavy")
                     add_desk_and_chair(g_furn, w.tip_mid, w.s_dir, w.t_dir, su, t_corr + side * 3.10, -side, z_fin, desk_w=1.32, chair_mat="MRDH_SofaGold")
                 add_ceiling_light(g_ceil, f"LT_{w.name}_F1_CompLab", w.st_to_world(0.5 * (sa + sb), 0.5 * (ta + tb)), z_clg,
                                   power=240.0, size=(2.6, 0.55), color=(1.0, 0.97, 0.92),
@@ -1660,10 +2092,26 @@ def build_wing_interior_floor(
             tb = max(t_corr + side * 0.02, t_wall - side * 0.05)
             g_int.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sa, sb, ta, tb, z_flr, z_fin, "MRDH_FloorWood")
 
-            # Two built-in closets / wardrobes flanking the corridor wall (authentic Meredith 3'5" x 2'6" closets!)
+            # Detailed Built-In Oak Wardrobe (dark toe-kick + twin raised doors w/ center seam, upper luggage shelf & bronze pulls!)
+            cl_s0, cl_s1 = sb - 1.18, sb - 0.10
+            cl_sm = 0.5 * (cl_s0 + cl_s1)
             cl_t0 = t_corr + side * 0.05
-            cl_t1 = t_corr + side * 0.75
-            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, sb - 1.15, sb - 0.12, min(cl_t0, cl_t1), max(cl_t0, cl_t1), z_fin, z_fin + 2.18, "MRDH_Oak")
+            cl_t1 = t_corr + side * 0.72
+            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, cl_s0 + 0.02, cl_s1 - 0.02,
+                                    min(cl_t0, t_corr + side * 0.66), max(cl_t0, t_corr + side * 0.66),
+                                    z_fin, z_fin + 0.08, "MRDH_Walnut")
+            g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, cl_s0, cl_s1,
+                                    min(cl_t0, cl_t1), max(cl_t0, cl_t1),
+                                    z_fin + 0.08, z_fin + 2.18, "MRDH_Oak")
+            # Twin raised door panels (lower main doors + upper luggage cabinet doors) w/ crisp 14 mm center seam!
+            df_a, df_b = min(cl_t1 + side * 0.004, cl_t1 + side * 0.024), max(cl_t1 + side * 0.004, cl_t1 + side * 0.024)
+            hp_a, hp_b = min(cl_t1 + side * 0.024, cl_t1 + side * 0.050), max(cl_t1 + side * 0.024, cl_t1 + side * 0.050)
+            for da, db, pull_s in ((cl_s0 + 0.015, cl_sm - 0.008, cl_sm - 0.055), (cl_sm + 0.008, cl_s1 - 0.015, cl_sm + 0.055)):
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, da, db, df_a, df_b, z_fin + 0.10, z_fin + 1.70, "MRDH_Oak")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, da, db, df_a, df_b, z_fin + 1.72, z_fin + 2.16, "MRDH_Oak")
+                # Vertical dark bronze door pull handle
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, pull_s - 0.010, pull_s + 0.010, hp_a, hp_b, z_fin + 0.96, z_fin + 1.18, "MRDH_DarkBronze")
+                g_furn.add_oriented_box(w.tip_mid, w.s_dir, w.t_dir, pull_s - 0.010, pull_s + 0.010, hp_a, hp_b, z_fin + 1.76, z_fin + 1.88, "MRDH_DarkBronze")
 
             # Two Twin Wood Dorm Beds along the two side partition walls (head toward corridor/middle, >= 0.55 m clear of exterior window!)
             q1 = QUILT_PALETTE[(b_idx + floor_idx * 2 + (0 if side < 0 else 3)) % len(QUILT_PALETTE)]
@@ -1710,6 +2158,7 @@ def build_central_core_interior_floor(
     g_int: MeshGroup,
     g_furn: MeshGroup,
     g_ceil: MeshGroup,
+    g_glass: MeshGroup,
     floor_idx: int,
     z_flr: float,
     z_clg: float,
@@ -1742,12 +2191,14 @@ def build_central_core_interior_floor(
     # Elevator call button panel between doors
     g_furn.add_world_box(ex0 - 0.025, ex0 - 0.005, -121.25, -120.95, z_flr + 1.02, z_flr + 1.30, "MRDH_Brass")
 
-    # Central Stairwell Walls (South & North walls + open East entry)
+    # Central Stairwell Walls (South & North walls + framed East double-leaf vision-glass fire door!)
     g_int.add_world_box(sx0, sx1, sy0, sy0 + 0.18, z_flr, z_clg, "MRDH_Plaster")
     g_int.add_world_box(sx0, sx1, sy1 - 0.18, sy1, z_flr, z_clg, "MRDH_Plaster")
-    g_int.add_world_box(sx1 - 0.18, sx1, sy0 + 0.18, -122.4, z_flr, z_clg, "MRDH_Plaster")
-    g_int.add_world_box(sx1 - 0.18, sx1, -119.8, sy1 - 0.18, z_flr, z_clg, "MRDH_Plaster")
-    g_int.add_world_box(sx1 - 0.18, sx1, -122.4, -119.8, z_flr + 2.25, z_clg, "MRDH_Plaster")
+    g_int.add_world_box(sx1 - 0.18, sx1, sy0 + 0.18, -122.0, z_flr, z_clg, "MRDH_Plaster")
+    g_int.add_world_box(sx1 - 0.18, sx1, -120.2, sy1 - 0.18, z_flr, z_clg, "MRDH_Plaster")
+    g_int.add_world_box(sx1 - 0.18, sx1, -122.0, -120.2, z_flr + 2.18, z_clg, "MRDH_Plaster")
+    add_fire_stair_door(g_furn, g_glass, Vector((0.0, 0.0, 0.0)), Vector((1.0, 0.0, 0.0)), Vector((0.0, 1.0, 0.0)),
+                        sx1 - 0.09, -122.0, -120.2, z_flr, corr_dir_sign=+1.0)
     if floor_idx < 4:
         z_next = FLOOR_SPECS[floor_idx][2]
         z_mid = 0.5 * (z_flr + z_next)
@@ -1782,17 +2233,39 @@ def build_central_core_interior_floor(
         # Return wings of front desk
         g_furn.add_world_box(-823.3, -821.0, -124.2, -123.4, z_flr, z_flr + 0.98, "MRDH_Oak")
         g_furn.add_world_box(-823.3, -821.0, -118.8, -118.0, z_flr, z_flr + 0.98, "MRDH_Oak")
-        # Dual computer monitors & reception chairs behind desk
+        # Dual 3-piece stand-mounted computer monitors + keyboards & reception chairs behind desk
         for my in (-122.4, -119.8):
-            g_furn.add_world_box(-823.7, -823.5, my - 0.25, my + 0.25, z_flr + 1.12, z_flr + 1.44, "MRDH_ScreenDark")
+            add_monitor_unit(g_furn, Vector((0.0, 0.0, 0.0)), Vector((0.0, 1.0, 0.0)), Vector((1.0, 0.0, 0.0)),
+                             my, -823.72, +1.0, z_flr + 1.12, width=0.48)
             add_dining_chair(g_furn, Vector((-822.4, my, 0.0)), Vector((-1, 0, 0)), z_flr, seat_mat="MRDH_SofaNavy")
-        # Warm Oak-Paneled Mailroom & Key-Cubby Feature Wall behind Front Desk (X = -820.9..-820.6)
+        # Warm Walnut-Paneled Mailroom & True 3D Recessed 36-Slot Pigeonhole Cubby Wall behind Front Desk!
         g_furn.add_world_box(-820.95, -820.65, -124.4, -117.8, z_flr, z_clg - 0.02, "MRDH_Walnut")
-        # Brass mail cubby grid + 3D "MEREDITH HALL" lobby crest lettering on the walnut feature wall!
-        for gy in (-123.6, -122.6, -121.6, -120.6, -119.6, -118.6):
-            g_furn.add_world_box(-821.02, -820.95, gy - 0.35, gy + 0.35, z_flr + 0.85, z_flr + 1.75, "MRDH_Brass")
+        # True recessed pigeonhole mailroom cubby bank (Y = -123.9..-118.3, z = z_flr + 0.92..1.88, 12 cols x 3 rows!)
+        cy0, cy1 = -123.90, -118.30
+        cz0, cz1 = z_flr + 0.92, z_flr + 1.88
+        # Dark recessed cubby backplate (-820.985..-820.96) + oak shelves/dividers (-821.14..-820.996, 11 mm clear -> 0 SAT!)
+        g_furn.add_world_box(-820.985, -820.96, cy0 + 0.03, cy1 - 0.03, cz0 + 0.03, cz1 - 0.03, "MRDH_DarkBronze")
+        # 4 Horizontal walnut shelf dividers with brass front trim lip
+        n_rows = 3
+        for r in range(n_rows + 1):
+            rz = cz0 + r * ((cz1 - cz0) / n_rows)
+            g_furn.add_world_box(-821.14, -820.996, cy0, cy1, rz - 0.016, rz + 0.016, "MRDH_Oak")
+            g_furn.add_world_box(-821.158, -821.14, cy0, cy1, rz - 0.012, rz + 0.012, "MRDH_Brass")
+        # 13 Vertical dividers forming 12 columns x 3 rows = 36 real recessed mail slots!
+        n_cols = 12
+        col_w = (cy1 - cy0) / n_cols
+        for c in range(n_cols + 1):
+            ry = cy0 + c * col_w
+            g_furn.add_world_box(-821.13, -820.996, ry - 0.014, ry + 0.014, cz0 + 0.016, cz1 - 0.016, "MRDH_Oak")
+            # Place crisp white mail/envelope stacks inside select cubbies for authentic lived-in detail!
+            if c < n_cols:
+                for r in range(n_rows):
+                    if (c * 5 + r * 3) % 4 != 0:
+                        rz_b = cz0 + r * ((cz1 - cz0) / n_rows) + 0.018
+                        mh = 0.028 + ((c + r) % 3) * 0.018
+                        g_furn.add_world_box(-821.10, -820.99, ry + 0.04, ry + col_w - 0.04, rz_b, rz_b + mh, "MRDH_BedSheet")
         add_mesh_text(g_furn, "MEREDITH HALL", Vector((-820.95, -121.1, 0.0)),
-                      Vector((0, -1, 0)), Vector((-1, 0, 0)), z_center=z_flr + 2.45,
+                      Vector((0, -1, 0)), Vector((-1, 0, 0)), z_center=z_flr + 2.48,
                       char_h=0.34, depth=0.03, mat_name="MRDH_Brass")
         # Lobby flanking armchairs, coffee tables & tall potted ficus plants!
         add_potted_plant(g_furn, -832.8, -126.8, z_flr, h=1.55)
@@ -1883,18 +2356,73 @@ def build_central_core_interior_floor(
         add_ceiling_light(g_ceil, "LT_F1_PianoRoom", Vector((-822.4, -106.0)), z_clg, power=290.0, size=(1.3, 1.3), color=(1.0, 0.94, 0.84))
         add_ceiling_light(g_ceil, "LT_F1_MediaRoom", Vector((-811.2, -106.0)), z_clg, power=290.0, size=(1.3, 1.3), color=(1.0, 0.94, 0.84))
 
-        # 4. EAST RETAIL DINING CAFE ("SUSHI BOSS / 1BOWL") & PRODUCTION KITCHEN (X = -807.5..-795.2, Y = -129.6..-112.6)
-        g_int.add_world_box(-807.5, -795.2, -129.6, -112.6, z_flr, z_fin, "MRDH_KitchenTile")
-        # Serving Counter facing East dining seating (X = -805.2..-804.2, Y = -128.5..-113.5)
+        # 4. EAST RETAIL DINING CAFE ("SUSHI BOSS / 1BOWL") & FULLY EQUIPPED ENCLOSED PRODUCTION KITCHEN!
+        g_int.add_world_box(-807.36, -795.2, -129.6, -112.6, z_flr, z_fin, "MRDH_KitchenTile")
+        # Enclosing full-height Kitchen Back Partition Wall + Subway Tile Backsplash (blocks view into central stairwell!)
+        g_int.add_world_box(-807.56, -807.38, -129.5, -112.7, z_flr, z_clg, "MRDH_Plaster")
+        g_int.add_world_box(-807.372, -807.352, -129.4, -112.8, z_fin, z_fin + 2.28, "MRDH_SubwayTile")
+        # South & North kitchen return side walls framing the commercial cookline cleanly (start at z_fin -> 0 SAT w/ quarry tile!)
+        g_int.add_world_box(-807.38, -805.2, -129.5, -129.34, z_fin, z_clg, "MRDH_Plaster")
+        g_int.add_world_box(-807.38, -805.2, -112.86, -112.7, z_fin, z_clg, "MRDH_Plaster")
+
+        # Oak & Stainless Front Serving Counter facing East dining seating (X = -805.2..-804.2, Y = -128.5..-113.5)
         g_furn.add_world_box(-805.2, -804.2, -128.5, -113.5, z_fin, z_fin + 0.96, "MRDH_Oak")
         g_furn.add_world_box(-805.3, -804.1, -128.6, -113.4, z_fin + 0.96, z_fin + 1.03, "MRDH_Stainless")
-        # Glass sneeze guard along serving counter
-        g_furn.add_world_box(-804.35, -804.28, -128.0, -114.0, z_fin + 1.03, z_fin + 1.48, "MRDH_Glass")
-        # Back-of-house stainless commercial kitchen prep counters & double-door coolers (X = -807.4..-806.4)
-        g_furn.add_world_box(-807.4, -806.5, -128.2, -122.0, z_fin, z_fin + 2.18, "MRDH_Stainless")
-        g_furn.add_world_box(-807.4, -806.5, -120.5, -113.8, z_fin, z_fin + 0.94, "MRDH_Stainless")
-        # Overhead stainless exhaust hood
-        g_furn.add_world_box(-807.4, -805.8, -120.5, -113.8, z_fin + 2.15, z_clg, "MRDH_Stainless")
+        # Refrigerated Glass Sushi & Poke/Bowl Display Case on South Half of Serving Counter (Y = -128.0..-121.6)!
+        g_furn.add_world_box(-805.12, -804.24, -128.0, -121.6, z_fin + 1.03, z_fin + 1.13, "MRDH_DarkBronze")
+        # Colorful sushi & bowl ingredient prep pans inside the refrigerated case
+        pan_mats = ("MRDH_SofaTerracotta", "MRDH_SofaSage", "MRDH_SofaGold", "MRDH_BedSheet", "MRDH_BedBlush")
+        for p_i in range(10):
+            py_pan = -127.65 + p_i * 0.60
+            g_furn.add_world_box(-805.00, -804.40, py_pan - 0.22, py_pan + 0.22, z_fin + 1.13, z_fin + 1.22, "MRDH_Stainless")
+            g_furn.add_world_box(-804.96, -804.44, py_pan - 0.18, py_pan + 0.18, z_fin + 1.22, z_fin + 1.25, pan_mats[p_i % len(pan_mats)])
+        # Glass display case top, front & end shields (using MRDH_Glass!)
+        g_glass.add_world_box(-804.30, -804.25, -128.0, -121.6, z_fin + 1.13, z_fin + 1.54, "MRDH_Glass")
+        g_glass.add_world_box(-805.12, -804.25, -128.0, -121.6, z_fin + 1.54, z_fin + 1.565, "MRDH_Glass")
+        # North half sneeze guard + POS register terminal
+        g_glass.add_world_box(-804.34, -804.28, -121.2, -114.0, z_fin + 1.03, z_fin + 1.48, "MRDH_Glass")
+        add_monitor_unit(g_furn, Vector((0.0, 0.0, 0.0)), Vector((0.0, 1.0, 0.0)), Vector((1.0, 0.0, 0.0)),
+                         -115.2, -804.75, -1.0, z_fin + 1.03, width=0.38)
+
+        # Back-of-House Commercial Cookline & Prep Equipment along the Tiled Kitchen Back Wall (X = -807.30..-806.30)!
+        # Double-door stainless commercial reach-in cooler/freezer on South end (Y = -128.8..-125.2) w/ vertical chrome door handles
+        g_furn.add_world_box(-807.30, -806.35, -128.8, -125.2, z_fin, z_fin + 2.18, "MRDH_Stainless")
+        for ry_c in (-127.9, -126.1):
+            g_furn.add_world_box(-806.34, -806.32, ry_c - 0.84, ry_c + 0.84, z_fin + 0.14, z_fin + 2.12, "MRDH_MetalVent")
+            g_furn.add_world_box(-806.31, -806.26, ry_c - 0.04, ry_c + 0.04, z_fin + 0.96, z_fin + 1.46, "MRDH_Chrome")
+        # Stainless Prep Table + Undershelf + Cutting Boards (Y = -124.8..-120.8)
+        g_furn.add_world_box(-807.30, -806.35, -124.8, -120.8, z_fin + 0.88, z_fin + 0.94, "MRDH_Stainless")
+        g_furn.add_world_box(-807.26, -806.40, -124.7, -120.9, z_fin + 0.26, z_fin + 0.30, "MRDH_Stainless")
+        for ly_t in (-124.72, -122.80, -120.90):
+            for lx_t in (-807.25, -806.44):
+                g_furn.add_world_box(lx_t, lx_t + 0.05, ly_t, ly_t + 0.05, z_fin, z_fin + 0.88, "MRDH_Stainless")
+        # Commercial Wok / Griddle Cookline & Rice Cookers under Exhaust Hood (Y = -120.4..-113.6)
+        g_furn.add_world_box(-807.30, -806.35, -120.4, -113.6, z_fin, z_fin + 0.92, "MRDH_Stainless")
+        g_furn.add_world_box(-807.22, -806.42, -120.0, -116.4, z_fin + 0.92, z_fin + 1.00, "MRDH_DarkBronze")  # flat-top grill burners
+        for ry_rc in (-115.6, -114.6):
+            g_furn.add_world_box(-807.12, -806.58, ry_rc - 0.24, ry_rc + 0.24, z_fin + 0.92, z_fin + 1.24, "MRDH_Chrome")  # commercial rice cookers
+        # Wall-mounted stainless storage shelves stacked with ceramic bowls on tiled back wall (Y = -124.6..-121.0)
+        for sz_sh in (1.42, 1.82):
+            g_furn.add_world_box(-807.34, -806.92, -124.6, -121.0, z_fin + sz_sh, z_fin + sz_sh + 0.035, "MRDH_Stainless")
+            for by_st in (-124.2, -123.5, -122.8, -122.1, -121.4):
+                g_furn.add_world_box(-807.24, -807.00, by_st - 0.12, by_st + 0.12, z_fin + sz_sh + 0.035, z_fin + sz_sh + 0.20, "MRDH_Porcelain")
+
+        # Continuous Overhead Stainless Exhaust Hood & Illuminated Retail Menu Boards ("SUSHI BOSS" & "1BOWL" zone!)
+        g_furn.add_world_box(-807.36, -805.75, -128.4, -113.6, z_fin + 2.24, z_clg, "MRDH_Stainless")
+        for mb_y0, mb_y1, accent_m in (
+            (-127.6, -124.2, "MRDH_SofaTerracotta"),
+            (-123.4, -119.6, "MRDH_PurdueGold"),
+            (-118.8, -114.6, "MRDH_SofaSage"),
+        ):
+            # Dark framed menu board housing proudly mounted on East hood face
+            g_furn.add_world_box(-805.74, -805.68, mb_y0, mb_y1, z_fin + 2.34, z_fin + 3.12, "MRDH_DarkBronze")
+            g_furn.add_world_box(-805.68, -805.65, mb_y0 + 0.06, mb_y1 - 0.06, z_fin + 2.40, z_fin + 2.94, "MRDH_MenuGlow")
+            g_furn.add_world_box(-805.68, -805.65, mb_y0 + 0.06, mb_y1 - 0.06, z_fin + 2.94, z_fin + 3.06, accent_m)
+        # Under-hood warm commercial cookline lighting
+        add_ceiling_light(g_ceil, "LT_F1_Kitchen_S", Vector((-806.1, -124.0)), z_fin + 2.24,
+                          power=180.0, size=(0.55, 2.2), color=(1.0, 0.97, 0.92), kind="linear")
+        add_ceiling_light(g_ceil, "LT_F1_Kitchen_N", Vector((-806.1, -117.5)), z_fin + 2.24,
+                          power=180.0, size=(0.55, 2.2), color=(1.0, 0.97, 0.92), kind="linear")
         # 6 Sunny East Cafe Dining Tables + 24 Mid-Century Chairs along the East Windows!
         for row_idx, cy in enumerate((-127.8, -124.2, -118.0, -114.4)):
             for col_idx, cx in enumerate((-801.8, -798.2)):
@@ -2053,11 +2581,11 @@ def build_all():
                                      z_brick_bot, z_brick_top, ops, add_f1_plinth=(f_idx == 1))
 
         # 5. Central Core Hub Interior (Lobby/Front Desk, Main Lounge, Piano/Media, Dining Cafe / Upper Lounges)
-        build_central_core_interior_floor(g_int, g_furn, g_ceil, f_idx, z_flr, z_clg)
+        build_central_core_interior_floor(g_int, g_furn, g_ceil, g_glass, f_idx, z_flr, z_clg)
 
         # 6. All 4 Radiating Residential Wings (SW, SE, NE, NW)
         for w in WINGS.values():
-            build_wing_interior_floor(g_int, g_furn, g_ceil, w, f_idx, z_flr, z_clg)
+            build_wing_interior_floor(g_int, g_furn, g_ceil, g_glass, w, f_idx, z_flr, z_clg)
 
     # Build Flat Roof Deck, Parapets, Limestone Coping, Elevator Penthouse & Rooftop Mechanical
     build_roof_and_mechanical(g_roof)
