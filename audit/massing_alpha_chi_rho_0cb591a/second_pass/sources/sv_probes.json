@@ -1,0 +1,173 @@
+{
+  "sv_01_east_front_russell.jpg": {
+    "pano": "7Uvodw-LfJQ6V95jTDIOZg",
+    "lat": 40.42503808333154,
+    "lon": -86.91910087932641,
+    "pano_yaw_deg": 359.7985,
+    "date": [
+      2019,
+      8
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42505,
+    "target_lon": -86.9194,
+    "bearing_deg": 273.0,
+    "fov_deg": 72.0,
+    "pitch_deg": 9.0
+  },
+  "sv_02_east_portico_close.jpg": {
+    "pano": "7Uvodw-LfJQ6V95jTDIOZg",
+    "lat": 40.42503808333154,
+    "lon": -86.91910087932641,
+    "pano_yaw_deg": 359.7985,
+    "date": [
+      2019,
+      8
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42509,
+    "target_lon": -86.91934,
+    "bearing_deg": 285.92,
+    "fov_deg": 52.0,
+    "pitch_deg": 10.0
+  },
+  "sv_03_ne_corner_1st_russell.jpg": {
+    "pano": "lSU0KQTy2E5i6e69ardx2g",
+    "lat": 40.42529916889205,
+    "lon": -86.91913704281863,
+    "pano_yaw_deg": 175.01607,
+    "date": [
+      2026,
+      4
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42506,
+    "target_lon": -86.91944,
+    "bearing_deg": 223.96,
+    "fov_deg": 68.0,
+    "pitch_deg": 7.0
+  },
+  "sv_04_north_first_st.jpg": {
+    "pano": "yP9j19O4vSITm72A7x0lPA",
+    "lat": 40.42524685839799,
+    "lon": -86.91945723763077,
+    "pano_yaw_deg": 272.50885,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42508,
+    "target_lon": -86.91947,
+    "bearing_deg": 183.33,
+    "fov_deg": 74.0,
+    "pitch_deg": 8.0
+  },
+  "sv_05_nw_corner_first_st.jpg": {
+    "pano": "k4ClVelBTKubKDWcAXMlog",
+    "lat": 40.42525050307024,
+    "lon": -86.91981665148228,
+    "pano_yaw_deg": 270.2328,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42507,
+    "target_lon": -86.91952,
+    "bearing_deg": 128.64,
+    "fov_deg": 66.0,
+    "pitch_deg": 7.0
+  },
+  "sv_06_se_oblique_russell.jpg": {
+    "pano": "MGbX7Li_quinA_jeyD_Luw",
+    "lat": 40.424774419519714,
+    "lon": -86.91909927375848,
+    "pano_yaw_deg": 359.406,
+    "date": [
+      2019,
+      8
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42502,
+    "target_lon": -86.91944,
+    "bearing_deg": 313.43,
+    "fov_deg": 64.0,
+    "pitch_deg": 7.0
+  },
+  "sv_07_south_east_russell.jpg": {
+    "pano": "fKUnizXzX5Uhy3ZRS6sR-Q",
+    "lat": 40.424865791191294,
+    "lon": -86.9191003441371,
+    "pano_yaw_deg": 359.44968,
+    "date": [
+      2019,
+      8
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "target_lat": 40.42498,
+    "target_lon": -86.9194,
+    "bearing_deg": 296.6,
+    "fov_deg": 68.0,
+    "pitch_deg": 8.0
+  },
+  "sv_09_south_west_probe.jpg": {
+    "pano": "phkd-Xq_J40i63L7x5NLtw",
+    "lat": 40.42474147651857,
+    "lon": -86.91959592689223,
+    "pano_yaw_deg": 92.17516,
+    "date": [
+      2017,
+      9
+    ],
+    "dims": [
+      6656,
+      13312
+    ],
+    "target_lat": 40.42502,
+    "target_lon": -86.91948,
+    "bearing_deg": 17.58,
+    "fov_deg": 68.0,
+    "pitch_deg": 7.0
+  },
+  "sv_08_sw_west_balconies.jpg": {
+    "pano": "phkd-Xq_J40i63L7x5NLtw",
+    "lat": 40.42474147651857,
+    "lon": -86.91959592689223,
+    "pano_yaw_deg": 92.17516,
+    "date": [
+      2017,
+      9
+    ],
+    "dims": [
+      6656,
+      13312
+    ],
+    "target_lat": 40.42507,
+    "target_lon": -86.91962,
+    "bearing_deg": 356.81,
+    "fov_deg": 72.0,
+    "pitch_deg": 10.0
+  }
+}

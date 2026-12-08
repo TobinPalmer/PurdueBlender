@@ -1,0 +1,135 @@
+{
+  "building_id": "massing_baptist_student_foundation_c3d8114",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_baptist_student_foundation_c3d8114.blend",
+  "asset_sha256": "5275f69e3f3a7fc540248545dacc83e05ae14938e6e8c941e6136b8b983d35e4",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T22:15:00-08:00",
+  "score": 7.75,
+  "exterior_score": 8.3,
+  "interior_score": 7.2,
+  "max_score": 10,
+  "criteria": {
+    "footprint_and_massing": 9.5,
+    "exterior_materials_and_fenestration": 7.8,
+    "exterior_details_and_site": 7.6,
+    "interior_envelope_and_structure": 6.8,
+    "interior_program_and_craftsmanship": 7.5,
+    "lighting_and_portability": 9.8,
+    "technical_gates": 8.0
+  },
+  "evidence": {
+    "inspection_report": "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/inspect_and_render.py",
+    "independent_probes": [
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/ext_p01_sw_entry_sign_close.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/ext_p02_west_fins_windows.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/ext_p03_se_courtyard_close.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/ext_p04_ne_north_well_close.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p01_vestibule_down_stairs.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p02_vestibule_up_gap.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p03_sanctuary_north_back.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p04_seminar_room.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p05_fellowship_east_wall.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p06_coffeehouse_bar.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p07_ace_pantry_sw_corner.png",
+      "audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r01/renders/int_p08_lower_restroom.png"
+    ]
+  },
+  "reviewed_views": [
+    "revision_r01/renders/ext_01_west_russell.png",
+    "revision_r01/renders/ext_02_sw_corner_entry.png",
+    "revision_r01/renders/ext_03_south_2nd_west.png",
+    "revision_r01/renders/ext_04_south_2nd_east.png",
+    "revision_r01/renders/ext_05_east_alley.png",
+    "revision_r01/renders/ext_06_ne_rear.png",
+    "revision_r01/renders/ext_07_north_rear.png",
+    "revision_r01/renders/ext_08_nw_oblique.png",
+    "revision_r01/renders/ext_09_se_aerial.png",
+    "revision_r01/renders/ext_10_roof_ortho.png",
+    "revision_r01/renders_interior/cutaway_main_level.png",
+    "revision_r01/renders_interior/cutaway_lower_level.png",
+    "revision_r01/renders_interior/int_01_entry_vestibule.png",
+    "revision_r01/renders_interior/int_02_main_sanctuary.png",
+    "revision_r01/renders_interior/int_03_main_west_lounge.png",
+    "revision_r01/renders_interior/int_04_main_fellowship.png",
+    "revision_r01/renders_interior/int_05_main_pastor_study.png",
+    "revision_r01/renders_interior/int_06_main_restroom.png",
+    "revision_r01/renders_interior/int_07_bsm_coffeehouse.png",
+    "revision_r01/renders_interior/int_08_bsm_ace_pantry.png",
+    "revision_r01/renders_interior/int_09_bsm_game_lounge.png",
+    "review_r01/renders/ext_p01_sw_entry_sign_close.png",
+    "review_r01/renders/ext_p02_west_fins_windows.png",
+    "review_r01/renders/ext_p03_se_courtyard_close.png",
+    "review_r01/renders/ext_p04_ne_north_well_close.png",
+    "review_r01/renders/int_p01_vestibule_down_stairs.png",
+    "review_r01/renders/int_p02_vestibule_up_gap.png",
+    "review_r01/renders/int_p03_sanctuary_north_back.png",
+    "review_r01/renders/int_p04_seminar_room.png",
+    "review_r01/renders/int_p05_fellowship_east_wall.png",
+    "review_r01/renders/int_p06_coffeehouse_bar.png",
+    "review_r01/renders/int_p07_ace_pantry_sw_corner.png",
+    "review_r01/renders/int_p08_lower_restroom.png"
+  ],
+  "findings": [
+    {
+      "id": "TECH-1",
+      "severity": "blocker",
+      "area": "Lower Level — ACE Campus Food Pantry South Basement Window",
+      "description": "Independent 4-quadrant BVH glazing raycast detected 1 / 41 blocked exterior glazing pane at UVZ=[20.05, 10.47, 0.51] (East Wing South basement window), hit on all 4 quadrants at dist=0.195 m by Int_WoodTrim [BSF_Iron_Black] — the ACE CAMPUS FOOD PANTRY banner frame directly covers the South basement window from behind (also visible in int_08_bsm_ace_pantry.png and ext_p03_se_courtyard_close.png).",
+      "remediation": "Relocate the ACE CAMPUS FOOD PANTRY banner cleanly onto a solid non-window wall (e.g. East wall or North wall above check-in desk, or strictly below/between windows clear of both South basement windows) and re-verify 0 / 41 blocked glazing across all exterior panes including basement hoppers."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "All Exterior Facades — Brick & Door Color Calibration",
+      "description": "Under neutral physical daylight (bg=0.16, AgX 0.0), BSF_Brick_Tan renders overly pale washed-out beige-sand with weak contrast against the cream Indiana limestone spandrel panels and ground plane, whereas sv_01..sv_11 show rich warm medium golden-tan/honey-amber brick. BSF_Door_Red on the East alley and SE courtyard doors reads bright coral rather than the deep oxblood-maroon in sv_09.",
+      "remediation": "Deepen BSF_Brick_Tan to warm medium golden-tan/caramel brick with subtle brick-to-brick tonal variation and realistic mortar contrast so cream limestone spandrels and crisp white soffits/rafters pop cleanly. Deepen BSF_Door_Red to rich oxblood-maroon."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "area": "SW Entry Return Wall, SE Courtyard & NE North Railing",
+      "description": "(1) In ext_p03_se_courtyard_close.png, the rightmost SE wall-mounted mini-split condenser overlaps/clips across the white jamb of the red SE courtyard exit door; mini-splits and SW/SE white window AC boxes also lack dark intake/fan grilles. (2) The 3 SE courtyard evergreen shrubs (ext_04, ext_05, ext_p03) are spiky low-poly stacked-pyramid Christmas cones rather than the plump, lush rounded-dome arborvitae bushes in sv_07..sv_09. (3) The Main Wing West entry return wall (ext_p01) displays two blank dark gray horizontal bars instead of actual 3-line raised lettering 'BAPTIST / STUDENT / FOUNDATION' (sv_04, sv_05). (4) On the NE North facade (ext_p04), the black iron railing sits on flat solid ground with no sunken concrete window well/steps or grate beneath it, reading like a floating metal rack.",
+      "remediation": "Shift the 3 SE mini-splits south cleanly clear of the red door jamb (matching sv_09) and add circular fan grilles/louvers to both mini-splits and window AC units; rebuild the 3 SE shrubs as dense, plump, rounded ovoid/dome multi-clump arborvitae bushes; replace the two blank horizontal bars on the SW return wall with real 3D or crisp packed-alpha 'BAPTIST / STUDENT / FOUNDATION' lettering; add a recessed dark concrete window-well curb/grate or stairwell steps beneath the NE North iron guardrail."
+    },
+    {
+      "id": "INT-1",
+      "severity": "blocker",
+      "area": "Worship Sanctuary, Lower Coffeehouse & Entry Vestibule Envelope",
+      "description": "(1) Independent probes exposed raw exterior tan brick indoors on both levels despite changelog claims: in int_p03_sanctuary_north_back.png, the upper-West Sanctuary wall has a prominent black horizontal slit/gap separating lower white plaster from raw exterior brick above it, and the SE brick chimney protrudes as raw exterior tan brick inside the NE corner of the Sanctuary (int_p03) AND inside the NE corner of the Lower-Level Coffeehouse (int_p06_coffeehouse_bar.png, also visible through the ACE Pantry West doorway in int_08). (2) In int_01 and int_p02_vestibule_up_gap.png, the UP stairs show a thin horizontal slit beneath the top tread and beneath the left landing slab edge, and the Main-Level wood baseboard on the right (East) wall continues horizontally at Z=+1.05 overhanging empty air above the Z=+0.08 vestibule wall.",
+      "remediation": "Extend Sanctuary West interior plaster continuously up to the sloped cedar ceiling sealing the black slit and hiding all exterior brick; case the SE brick chimney in finished interior plaster inside the Sanctuary and painted CMU inside the Coffeehouse (matching the cased chimney in Main Restroom and ACE Pantry); seal the top stair riser and landing underside watertight in the Entry Vestibule and terminate the Main-Level East-wall baseboard cleanly at the stair nosing/door casing (never overhanging the lower vestibule)."
+    },
+    {
+      "id": "INT-2",
+      "severity": "blocker",
+      "area": "Universal Curved Chairs, Main Restroom Archway & Lower Restroom Vanity",
+      "description": "(1) Every curved-back chair across Fellowship Hall (int_04, int_p05), Pastor's Study (int_05), Seminar Room (int_p04), Coffeehouse (int_p06), and Game Lounge (int_09) has vertical black backrest support rods slicing straight through the rear face of the curved backrest shell. (2) In int_04_main_fellowship.png, the doorway on the left wall opens directly into the Main-Level ADA Restroom with NO door leaf, giving diners a direct view into the toilet stall partition. (3) In int_p08_lower_restroom.png, the Lower-Level ADA Restroom oak vanity has a wide open rectangular slot at the top of its South side panel exposing the floating underside of the recessed porcelain sink basin, and its West subway tile stops abruptly behind the vanity edge.",
+      "remediation": "Offset or shorten the chair backrest support brackets strictly to the rear/outer surface of the backrest shell (zero penetration through the curved back); close off the Main-Level ADA Restroom with a solid cased oak door & brass lever (preferably entered from the Main Corridor rather than open directly to the Fellowship Hall dining tables); enclose the Lower-Level Restroom oak vanity side panel continuously up to the underside of the quartz countertop and wrap/trim the West subway-tile wainscot cleanly."
+    },
+    {
+      "id": "INT-3",
+      "severity": "minor",
+      "area": "Interior Prop & Material Craftsmanship Polish",
+      "description": "(1) Sanctuary lacks continuous baseboards along its East, South, and West walls (int_02, int_p03). (2) Coffeehouse B&W student gallery (int_07) is a single blue-backed rectangular plaque with repeating silhouette blobs instead of individual black-framed B&W photos arranged directly on the slate-blue CMU wall (official_int_basement_lounge.jpg), its North/West partition shifts abruptly from slate-blue CMU to plain beige plaster, and its Espresso Bar (int_p06) features two featureless boxes instead of an articulated espresso machine/pastry display. (3) Game Lounge ping-pong net (int_09) is a thick solid opaque white plank with overly proud 3D white court bars and a blank matte-gray TV screen; West Lounge white armchair (int_03) is un-beveled stark-white blocks and bookcase spines are overly bright neon-pastel candy colors.",
+      "remediation": "Add continuous baseboards around Sanctuary walls; mount individual varied black-framed B&W photo frames directly onto continuous slate-blue CMU walls in the Coffeehouse and detail the espresso bar with an articulated dual-group espresso machine, cup stack & clear acrylic pastry display; thin the ping-pong court markings flush (~1-2 mm) and give the net a realistic dark-mesh frame + glossy dark TV glass; bevel the West Lounge armchair with warm cream upholstery and tone down bookcase spines to natural muted book-cloth colors."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "reopened_asset_verified": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "footprint_bounds_verified": true,
+    "zero_stray_or_camera_objects": true,
+    "zero_bad_visible_lights": true,
+    "portable_pbr_and_packed_textures": true,
+    "zero_sat_coplanar_overlaps_6mm": true,
+    "zero_blocked_exterior_glazing": false,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

@@ -1,0 +1,165 @@
+{
+  "building_id": "massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "name": "FarmHouse Fraternity, Purdue Chapter",
+  "address": "1028 Mitch Daniels Blvd (formerly 1028 W. State St.), West Lafayette, IN 47906",
+  "architect": "KJG Architecture (West Lafayette, IN)",
+  "contractor": "Shiel Sexton ($6.5M total demolition & ground-up rebuild, completed 2016, ~26,000 sq ft, 56 beds)",
+  "osm_way_id": 301923755,
+  "purdue_gis_legacy_fid": 778,
+  "footprint_resolution": "OSM Way 301923755 (17 vertices, 27.674 x 38.986 m, 740.24 m2) matches the current 2016 rebuilt L-shaped chapter house 1:1 on both Esri z20 and IndianaMap 6-inch leaf-off orthophotos; Purdue GIS FID 778 (29.90 x 21.85 m) reflects the demolished pre-2015 1966 structure.",
+  "coordinate_frame": "campus_world_identity",
+  "export_scene": "Building_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "export_collection": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "export_root": "AssetRoot_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "osm_bounds_xy_m": {
+    "x": [-506.4974, -478.8237],
+    "y": [-338.8830, -299.8968]
+  },
+  "building_axis_rotation_deg_ccw": 0.55,
+  "calibrated_elevations_m": {
+    "bsmt_floor": -3.05,
+    "f1_floor": 0.00,
+    "f1_limestone_base_top": 1.02,
+    "f1_belt_course": [3.52, 3.76],
+    "f2_floor": 3.76,
+    "f3_floor": 6.86,
+    "f3_belt_course": [9.72, 9.96],
+    "f4_floor": 9.96,
+    "main_eave": 12.15,
+    "main_ridge": 16.00,
+    "cross_gable_peaks_large": 14.95,
+    "cross_gable_peaks_mid": 14.45
+  },
+  "sources": [
+    {
+      "id": "E1",
+      "file": "sv_2026-03_se_corner.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (March 2026, leaf-off)",
+      "panoid": "s5xMvL3PX01DG31ZdvtSXA",
+      "notes": "Hero SE corner view from Mitch Daniels Blvd & Russell St intersection showing full 4-story brick massing, 45-deg chamfered SE corner w/ giant silver FarmHouse Crest (1905) at top, wrap-around white-columned SE porch w/ gabled 'FH' corner entry portico, arched limestone monument sign, flagpole, South & East projecting cross-gables w/ circular limestone medallions, and 2F white balustrade balcony along Russell St."
+    },
+    {
+      "id": "E2",
+      "file": "sv_2026-05_south_front.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (May 2026)",
+      "panoid": "SVQZFYB0uXPMhaiq3MDdiQ",
+      "notes": "Direct South elevation along Mitch Daniels Blvd: SW flush bay (2 vertical columns of single tall windows on 1F/2F/3F, 2 small square 4F windows, SW quoins), projecting South-Center cross-gable bay (quoins both sides, 'FARMHOUSE' carved on 1F limestone belt course, wide triple/quad windows 1F-4F, circular limestone medallion in brick gable peak), and SE wrap-around porch bay."
+    },
+    {
+      "id": "E3",
+      "file": "sv_2019-08_east_mid.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "panoid": "SUUawM57A8FrpofXmgMIwQ",
+      "notes": "Full East elevation along Russell St showing all 4 bays: SE wrap-around porch bay, South-Center projecting cross-gable ('FARMHOUSE' belt course, wide triple windows, circular medallion), Mid-East recessed bay (1F 3-bay white-columned colonnade topped by iconic 2F white classical balustrade balcony, 3 single windows on 2F/3F, shorter center cross-gable w/ arched fanlight window), and NE projecting cross-gable (paired double windows, circular medallion)."
+    },
+    {
+      "id": "E4",
+      "file": "sv_2019-08_ne_russell.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "panoid": "MGbX7Li_quinA_jeyD_Luw",
+      "notes": "NE oblique confirming full red-brick North gable end of the East wing, alternating NE corner quoins, centered North window column, 1F NE kitchen exhaust louver, and white-columned gabled North rear entry canopy/porte-cochere."
+    },
+    {
+      "id": "E5",
+      "file": "sv_2019-08_north_far.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "panoid": "ZumnSU0GKkOLuwKoQTbp5g",
+      "notes": "North-East rear overview showing complete North red-brick gable end, 4-column white gabled North rear entry canopy over rear walk, and continuous 1F & 3F limestone belt courses."
+    },
+    {
+      "id": "E6",
+      "file": "sv_2026-05_sw_state.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (May 2026)",
+      "panoid": "V-8lDShkrNZF1Bh1027Jog",
+      "notes": "SW oblique along Mitch Daniels Blvd confirming full red-brick West gable end on South wing, alternating limestone quoins, rooftop plumbing vents, and dark-fenced West service enclosure."
+    },
+    {
+      "id": "E7",
+      "file": "sv_2026-05_west_far.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (May 2026)",
+      "panoid": "jgFOsuR4muOx7AoORZVkYQ",
+      "notes": "Far West oblique revealing full West red-brick gable end (centered 2F/3F window column + 4F attic window), black-fenced service enclosure, and West-facing courtyard cross-gable of the East wing rising behind."
+    },
+    {
+      "id": "E8",
+      "file": "ext_se_entry_portico_kjg.jpg",
+      "type": "architectural_portfolio_photo",
+      "provider": "KJG Architecture (2016)",
+      "url": "https://www.kjgarchitecture.com/portfolio-1/farmhouse-fraternity",
+      "notes": "Close-up of 45-deg SE main entrance portico: white vertical beadboard gable pediment w/ '1028' numerals, tapered white Craftsman square columns on brick-and-limestone plinths, black cylindrical porch lantern, mahogany raised-panel front door w/ twin arched-glass leaded sidelights + 3-pane transom, split-face cream limestone base wainscot, and brushed-aluminum tubular handrails."
+    },
+    {
+      "id": "E9",
+      "file": "ext_nw_courtyard_arcade_kjg.jpg",
+      "type": "architectural_portfolio_photo",
+      "provider": "KJG Architecture (2016)",
+      "url": "https://www.kjgarchitecture.com/portfolio-1/farmhouse-fraternity",
+      "notes": "NW inner courtyard view: continuous L-shaped white-columned covered courtyard porch arcade w/ dark charcoal-shingle shed roof, split-face limestone base, Dining Hall & Parlor white French double doors, 2F/3F single windows, 3F limestone belt course, small 4F square windows, twin inner courtyard cross-gables w/ arched windows, and green/gold 'FH' basketball court w/ twin Goalrilla hoops."
+    },
+    {
+      "id": "E10",
+      "file": "ext_se_monument_flag_purdue.jpg",
+      "type": "chapter_photo",
+      "provider": "Purdue FarmHouse Chapter",
+      "url": "https://www.purduefarmhousefraternity.com/",
+      "notes": "Close-up of SE arched Indiana limestone monument sign ('FarmHouse / Fraternity / Purdue Chapter / 1952') set in red-brick flanking walls and diagonal green/white FH flag mounted on white portico column."
+    },
+    {
+      "id": "E11",
+      "file": "ext_monument_sign_closeup_kjg.jpg",
+      "type": "architectural_portfolio_photo",
+      "provider": "KJG Architecture (2016)",
+      "notes": "Straight-on close-up of carved Indiana limestone monument sign lettering and variegated red-brown brick masonry bond."
+    },
+    {
+      "id": "E12",
+      "file": "ext_sw_crest_gable_drone.jpg",
+      "type": "drone_photo",
+      "provider": "Purdue FarmHouse Chapter",
+      "url": "https://www.purduefarmhousefraternity.com/",
+      "notes": "High-res drone close-up of the 45-deg SE corner brick gable bearing the sculpted brushed-silver FarmHouse Coat-of-Arms Crest ('1905 / FARMHOUSE'), brick soldier course atop 3F limestone belt course, white eaves/gutters, and dark charcoal architectural shingle roof overlooking Mitch Daniels Blvd."
+    },
+    {
+      "id": "A1",
+      "file": "aerial_indiana_6in_leafoff.png",
+      "type": "aerial_orthophoto_6in",
+      "provider": "IndianaMap Current 6-Inch Leaf-Off Orthophoto (di-ingov.img.arcgis.com)",
+      "notes": "Razor-sharp 6-inch overhead orthophoto confirming exact L-shaped gabled roof ridges, 3 East cross-gables, 1 South cross-gable, 2 inner courtyard cross-gables, 45-deg SE wrap-around porch & portico, North rear entry canopy, and NW green/gold basketball court."
+    },
+    {
+      "id": "A2",
+      "file": "aerial_indiana_6in_osm_overlay.png",
+      "type": "aerial_osm_overlay",
+      "provider": "IndianaMap 6-Inch Ortho + OSM Way 301923755",
+      "notes": "All 17 OSM Way 301923755 vertices overlaid 1:1 on the 6-inch aerial proving exact alignment with the 2016 rebuilt L-shaped footprint, SE porch perimeter, North entry canopy, and NW courtyard arcade."
+    },
+    {
+      "id": "A3",
+      "file": "esri_aerial_z20.jpg",
+      "type": "aerial_orthophoto",
+      "provider": "Esri World Imagery (zoom 20)",
+      "notes": "Corroborating high-res satellite aerial confirming roof color, courtyard basketball court markings, and Mitch Daniels Blvd / Russell St intersection geometry."
+    },
+    {
+      "id": "I1",
+      "file": "int_f1_dining_hall_kjg.jpg",
+      "type": "official_interior_photo",
+      "provider": "KJG Architecture (2016)",
+      "notes": "1F Grand Dining Hall: coffered white drywall & ACT grid ceiling w/ dark walnut perimeter crown molding, 4 circular dark-bronze drum bowl chandeliers w/ square cutouts, rows of dark-walnut solid dining tables & espresso slat-back chairs, warm tan ceramic floor tiles, centered walnut-trimmed kitchen serving pass-through window into stainless commercial kitchen, recessed left beverage/cereal/ice alcove, right dish-return window, Roman window valances, wall sconces, and courtyard French doors."
+    },
+    {
+      "id": "I2",
+      "file": "int_f1_parlor_lounge_kjg.jpg",
+      "type": "official_interior_photo",
+      "provider": "KJG Architecture (2016)",
+      "notes": "1F Grand Parlor / Commons Lounge: rich multi-toned dark-walnut plank flooring, coffered white ACT ceiling w/ walnut crown, 2-tier circular black-iron candle-ring chandelier, twin built-in walnut-framed illuminated glass trophy cases packed w/ gold & silver trophies, stainless elevator shaft door in back hall next to recessed wall-mounted flat-screen TV over paneled walnut credenza, white multi-pane courtyard double French doors w/ glowing red EXIT sign, dark-walnut glazed French doors to hall w/ framed landscape art, plush brown/taupe sofas, brass lamps, and glass-top industrial console table w/ decorative propeller."
+    }
+  ]
+}
