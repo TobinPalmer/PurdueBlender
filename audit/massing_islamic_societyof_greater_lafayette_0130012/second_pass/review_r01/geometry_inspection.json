@@ -1,0 +1,557 @@
+{
+  "asset_path": "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend",
+  "asset_sha256": "b095ef8a0c788169d0bced62ced935ee971eda3bf8feb636787726d401bdc400",
+  "scene_name": "Building_massing_islamic_societyof_greater_lafayette_0130012",
+  "expected_collection": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+  "collection_found": true,
+  "object_count": 77,
+  "mesh_count": 57,
+  "light_count": 20,
+  "empty_count": 0,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 106189,
+  "total_faces": 32066,
+  "bounds_world_m": {
+    "x": [
+      -444.9937,
+      -418.6686
+    ],
+    "y": [
+      -227.3216,
+      -202.6094
+    ],
+    "z": [
+      0.0,
+      9.65
+    ]
+  },
+  "packed_images": [
+    "isgl_islamic_medallion.png",
+    "isgl_sign_plaque.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 3,
+  "sat_diff_samples": [
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 2.979,
+      "area_m2": 0.8987,
+      "uvz": [
+        8.65,
+        0.11,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 2.919,
+      "area_m2": 0.8987,
+      "uvz": [
+        11.75,
+        0.11,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_IntWall_Plaster:ISGL_Plaster",
+      "plane_dist_mm": 4.949,
+      "area_m2": 1.2863,
+      "uvz": [
+        21.05,
+        11.15,
+        2.17
+      ]
+    }
+  ],
+  "sat_same_material_total": 58,
+  "sat_same_samples": [
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 5.0,
+      "area_m2": 0.0232,
+      "uvz": [
+        13.08,
+        -0.05,
+        0.39
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 2.012,
+      "area_m2": 0.2012,
+      "uvz": [
+        21.92,
+        -0.04,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 0.0,
+      "area_m2": 2.2739,
+      "uvz": [
+        8.55,
+        5.16,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 0.0,
+      "area_m2": 2.2739,
+      "uvz": [
+        11.85,
+        5.16,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 4.903,
+      "area_m2": 0.1724,
+      "uvz": [
+        -0.03,
+        21.16,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 1.961,
+      "area_m2": 0.1722,
+      "uvz": [
+        -0.04,
+        20.81,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_Concrete:ISGL_Concrete",
+      "b": "ISGL_ExtTrim_Concrete:ISGL_Concrete",
+      "plane_dist_mm": 0.0,
+      "area_m2": 1.4573,
+      "uvz": [
+        2.21,
+        1.92,
+        0.01
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_Concrete:ISGL_Concrete",
+      "b": "ISGL_ExtTrim_Concrete:ISGL_Concrete",
+      "plane_dist_mm": 0.0,
+      "area_m2": 1.4573,
+      "uvz": [
+        2.21,
+        1.93,
+        0.13
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 1.4079,
+      "uvz": [
+        0.15,
+        10.75,
+        6.55
+      ]
+    },
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 0.0,
+      "area_m2": 2.2036,
+      "uvz": [
+        4.96,
+        8.9,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 0.0,
+      "area_m2": 2.2036,
+      "uvz": [
+        4.96,
+        12.3,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "b": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "plane_dist_mm": 0.047,
+      "area_m2": 0.0559,
+      "uvz": [
+        21.72,
+        3.6,
+        1.23
+      ]
+    },
+    {
+      "a": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "b": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "plane_dist_mm": 0.042,
+      "area_m2": 0.0559,
+      "uvz": [
+        21.72,
+        6.8,
+        1.23
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0415,
+      "uvz": [
+        22.1,
+        5.21,
+        0.0
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0415,
+      "uvz": [
+        22.1,
+        5.21,
+        6.55
+      ]
+    }
+  ],
+  "glazing_checked": 120,
+  "blocked_glazing_count": 26,
+  "blocked_glazing_samples": [
+    {
+      "obj": "ISGL_IntLight_EmeraldGlass",
+      "mat": "ISGL_EmeraldGlass",
+      "uvz": [
+        8.18,
+        17.33,
+        4.65
+      ],
+      "hits": 3,
+      "blocker": "ISGL_IntFurn_Charcoal:ISGL_Charcoal",
+      "dist_m": 0.13
+    },
+    {
+      "obj": "ISGL_IntLight_EmeraldGlass",
+      "mat": "ISGL_EmeraldGlass",
+      "uvz": [
+        7.98,
+        17.33,
+        4.65
+      ],
+      "hits": 3,
+      "blocker": "ISGL_IntLight_BrassGold:ISGL_BrassGold",
+      "dist_m": 0.091
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        2.98,
+        0.14,
+        5.69
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        5.78,
+        0.14,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        5.78,
+        0.14,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        9.14,
+        0.14,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        9.14,
+        0.14,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        11.32,
+        0.14,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        11.32,
+        0.14,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        15.12,
+        0.14,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        15.12,
+        0.14,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        18.72,
+        0.14,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        18.72,
+        0.14,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        2.98,
+        5.69
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        9.24,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        9.24,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        11.52,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        11.52,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        19.22,
+        0.74
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        0.14,
+        19.22,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        2.54,
+        3.99,
+        1.74
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.132
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        3.33,
+        20.98,
+        1.65
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        3.33,
+        20.98,
+        5.38
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        15.87,
+        20.84,
+        1.7
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        21.94,
+        16.47,
+        1.7
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    },
+    {
+      "obj": "ISGL_ExtTrim_Glass",
+      "mat": "ISGL_Glass",
+      "uvz": [
+        21.94,
+        14.27,
+        1.7
+      ],
+      "hits": 4,
+      "blocker": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "dist_m": 0.056
+    }
+  ]
+}
