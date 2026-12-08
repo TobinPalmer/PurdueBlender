@@ -1,0 +1,84 @@
+{
+  "rank": 158,
+  "building_name": "Unitarian Universalist Church of Tippecanoe County",
+  "address": "333 Meridian St, West Lafayette, IN 47906",
+  "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "revision": "revision_r01",
+  "builder_script": "modular/buildings/build_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d_second_pass.py",
+  "asset_path": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+  "asset_sha256": "274d1141e87dda0367245d9b821f7c532463ecac20476e43f1ae5b9b4ca288f7",
+  "baseline_backup": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/baseline/baseline.blend",
+  "research_dossier": "research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md",
+  "sources_summary": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/sources/README.md",
+  "contract": {
+    "coordinate_space": "CAMPUS_WORLD_COORDINATES",
+    "scene_name": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "collection_name": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "only_target_collection": true,
+    "root_name": "AssetRoot_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "osm_way_id": 860918857,
+    "footprint_vertices": 19,
+    "footprint_area_m2": 1542.82
+  },
+  "counts": {
+    "objects": 62,
+    "meshes": 10,
+    "lights": 51,
+    "empties": 1,
+    "cameras": 0,
+    "materials": 49,
+    "total_verts": 28418,
+    "total_faces": 20605
+  },
+  "world_bounds": {
+    "x": [358.1976, 418.9047],
+    "y": [708.8118, 756.9557],
+    "z": [0.0, 10.385],
+    "notes": "All 19 perimeter walls match exact baseline OSM footprint at Z=0.000; minor XY extension is cantilevered west/south entrance canopies, stoops, and roof overhangs; ridge cap Z=10.385 matches baseline 10.390."
+  },
+  "baseline_bounds": {
+    "x": [360.0464, 418.2605],
+    "y": [710.6449, 756.7435],
+    "z": [0.0, 10.39]
+  },
+  "self_checks": {
+    "scene_match": true,
+    "only_target_collection": true,
+    "stray_objects": 0,
+    "cameras": 0,
+    "bad_visible_lights": 0,
+    "packed_images": 0,
+    "unpacked_images": 0,
+    "external_fonts": 0,
+    "external_libs": 0,
+    "sat_coplanar_4mm": 0,
+    "sat_coplanar_6mm": 0,
+    "exterior_glazing_tris_checked": 636,
+    "blocked_exterior_glazing": 0,
+    "visual_inspection_passed": true
+  },
+  "renders_exterior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_01_west_meridian_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_02_north_smiley_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_03_south_parking_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_04_east_fellowship_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_05_hero_nw_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_06_hero_sw_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_07_hero_se_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_08_hero_ne_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_09_closeup_west_sanctuary_foyer.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_10_closeup_south_entrance.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_exterior/ext_11_top_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_00_floorplan_cutaway.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_01_sanctuary_nave_to_chancel.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_02_sanctuary_chancel_to_stained.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_03_sanctuary_balcony_av.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_04_main_foyer_skylight.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_05_fellowship_hall_stage.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_06_commercial_kitchen_passthrough.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_07_room_101_103_forum.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r01/renders_interior/int_08_ada_restroom.png"
+  ]
+}
