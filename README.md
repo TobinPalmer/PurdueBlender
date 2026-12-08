@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **42 / 232 buildings verified 10/10 (190 remaining).** Tobin: **42 / 116** (74 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **43 / 232 buildings verified 10/10 (189 remaining).** Tobin: **43 / 116** (73 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **42** | **74** | 36.2% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **43** | **73** | 37.1% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **42** | **190** | **18.1%** |
+| **All campus buildings** | **232** | **43** | **189** | **18.5%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -117,7 +117,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Rossen | Remaining |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | **[10.0/10 (r02)](audit/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/) |
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Rossen | Remaining |
-| 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | In progress |
+| 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841253_f0b3be3/) |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Rossen | Remaining |
 | 85 | [Phi Mu](modular/buildings/massing_house_301836574_fff1661.blend) | Tobin | In progress |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Rossen | Remaining |
@@ -139,7 +139,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Rossen | Remaining |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | In progress |
 | 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Rossen | Remaining |
-| 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | Remaining |
+| 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | In progress |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Rossen | Remaining |
 | 107 | [Alpha Chi Rho](modular/buildings/massing_alpha_chi_rho_0cb591a.blend) | Tobin | Remaining |
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Rossen | Remaining |

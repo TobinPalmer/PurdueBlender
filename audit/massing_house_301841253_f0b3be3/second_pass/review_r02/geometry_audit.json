@@ -1,0 +1,52 @@
+{
+  "asset_path": "modular/buildings/massing_house_301841253_f0b3be3.blend",
+  "asset_sha256": "e98119e79e0eddbb5ce42eb731e5962acbc27329c056d726dcfe426ca40d3578",
+  "scene_name": "Building_massing_house_301841253_f0b3be3",
+  "collection_found": true,
+  "collection_name": "Asset_massing_house_301841253_f0b3be3",
+  "collection_objects": 51,
+  "scene_objects": 51,
+  "stray_objects": [],
+  "mesh_objects": 8,
+  "light_objects": 42,
+  "empty_objects": [
+    "AssetRoot_massing_house_301841253_f0b3be3"
+  ],
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 64,
+  "total_verts": 125342,
+  "total_faces": 97164,
+  "packed_images": [
+    "AGR_Addr607_Tex",
+    "AGR_Composite_Tex",
+    "AGR_CornerSign_Tex",
+    "AGR_Cornerstone_Tex",
+    "AGR_CrestBanner_Tex",
+    "AGR_SuiteArt_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -16.98,
+    -19.866,
+    -3.05
+  ],
+  "bbox_max": [
+    12.7,
+    20.0,
+    13.35
+  ],
+  "bbox_size": [
+    29.68,
+    39.866,
+    16.4
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": [],
+  "glazing_panes_checked": 85,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
