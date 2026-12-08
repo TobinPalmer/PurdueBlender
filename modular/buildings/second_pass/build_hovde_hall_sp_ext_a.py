@@ -32,6 +32,11 @@ B_REAR = [(0.0, 14.45, "lime"), (14.45, 16.13, "lime_s")]
 ZAT = (12.35, 13.95)
 BB = [17.325, 19.48, 21.635]
 PIL_B = [16.25, 18.40, 20.56, 22.71]
+# r02 (r01 review L2, research answer 8): F01 doorway of the enclosed Elliott Hall bridge in the centre bump bay. The
+# doorway is hidden inside the bridge enclosure in every photo, so it is an estimate: a double door filling the 1.39 m
+# slot (the research estimate of ~1.8-2.0 m would cut the pilasters), head 2.48 m above the F01 floor. The bridge
+# itself is outside the asset scope and is not modelled.
+ZBD = (3.99, 6.47)
 RP_BELT = [(12.68, -10.03), (12.68, -10.47), (15.84, -10.47), (15.84, -11.07), (23.12, -11.07), (23.12, -10.47),
            (26.28, -10.47), (26.28, -10.03)]
 ED = [(-2.55, -1.11), (0.31, 1.75)]            # end-face twin G doors (v ranges) for the base moulding gaps
@@ -517,16 +522,23 @@ def strip_op(b, w=1.30):
     return (b - w / 2, b + w / 2, Z1[0], Z2[1], "OPEN", False)
 
 
-def strip_fill(c, pl, b, th, w=1.30, ww=None):
+def strip_fill(c, pl, b, th, w=1.30, ww=None, door=False):
+    """Fill one slot: F01 and F02 windows (or, with door=True, the estimated F01 bridge doorway ZBD across the whole
+    slot width, no sill), the brick spandrel between them and brick margins beside the narrower windows."""
     a0, a1 = b - w / 2, b + w / 2
     ww = w if ww is None else ww
     w0, w1 = b - ww / 2, b + ww / 2
-    for zz, kind in ((Z1, "F1"), (Z2, "F2")):
-        window(c, pl, w0, w1, zz[0], zz[1], kind, True)
-    lbox(c.wall, pl, a0, a1, -0.20, -0.09, Z1[1], Z2[0], "brick", "blr")
-    lbox(c.wall, pl, a0, a1, -th, -0.20, Z1[1], Z2[0], "plaster", "flr")
+    if door:
+        zl = ZBD
+        window(c, pl, a0, a1, zl[0], zl[1], "D2", False)
+    else:
+        zl = Z1
+        window(c, pl, w0, w1, zl[0], zl[1], "F1", True)
+    window(c, pl, w0, w1, Z2[0], Z2[1], "F2", True)
+    lbox(c.wall, pl, a0, a1, -0.20, -0.09, zl[1], Z2[0], "brick", "blr")
+    lbox(c.wall, pl, a0, a1, -th, -0.20, zl[1], Z2[0], "plaster", "flr")
     if ww < w - 1e-6:
-        for zz in (Z1, Z2):
+        for zz in ((Z2,) if door else (Z1, Z2)):
             for (m0, m1, sk) in ((a0, w0, "l"), (w1, a1, "r")):
                 lbox(c.wall, pl, m0, m1, -0.20, -0.09, zz[0], zz[1], "brick", "blrzZ")
                 lbox(c.wall, pl, m0, m1, -th, -0.20, zz[0], zz[1], "plaster", "f" + sk + "zZ")
@@ -563,13 +575,17 @@ def central(c):
     pl = Plane("v", -11.07, -1)
     # bump (r02, research answer 7): G windows (estimated; no exit door per the BEP), one 1.39 m recessed slot per
     # bay with 1.19 m F01/F02 windows, brick margins and spandrel, F02 keystones, attic windows between short piers
-    # above the belt, four 0.76 m colossal pilasters, the belt course run around the whole projection
+    # above the belt, four 0.76 m colossal pilasters, the belt course run around the whole projection. The centre
+    # slot starts at the F01 floor for the estimated bridge doorway ZBD (r01 review L2).
     ops = []
     for b in BB:
-        ops += [op(b, 1.30, ZG, "G"), strip_op(b, 1.39), (b - 0.62, b + 0.62, ZAT[0], ZAT[1], "F3", False)]
+        so = strip_op(b, 1.39)
+        if b == BB[1]:
+            so = (so[0], so[1], ZBD[0]) + so[3:]
+        ops += [op(b, 1.30, ZG, "G"), so, (b - 0.62, b + 0.62, ZAT[0], ZAT[1], "F3", False)]
     facade(c, pl, 15.84, 23.12, 0.0, ZCR, ops, B_REAR, omat="lime", th=1.2)
     for b in BB:
-        strip_fill(c, pl, b, 1.2, 1.39, 1.19)
+        strip_fill(c, pl, b, 1.2, 1.39, 1.19, door=(b == BB[1]))
         keystone(t, pl, b, 10.50, 10.96)
     for a in PIL_B:
         pilaster(t, pl, a, 0.76, 3.80, 10.99, proj=0.10, cap=0.5)

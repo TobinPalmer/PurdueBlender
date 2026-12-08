@@ -44,7 +44,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code committed through 5b06bb39 (colours c899b17c; portico glazed doors, door hoods, acroteria, stair-foot blocks, aerial-matched rooftop units). Now coding the r01 interior findings: Trustees reeded panelling + fluted piers, fireplace and seal removal, plain lobby ceiling, John Purdue sitter, central G-F01 stairs, bridge door, G end vestibules, elevator, restrooms, HOVD 200 reception, corridor dado. Test chain chain_r02t2 (task-1935) queued for a Blender slot; official r02 after the fixes are verified.",
+  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code committed: colours c899b17c; portico doors, hoods, acroteria, rooftop units 5b06bb39; Trustees reeded panelling + fluted pilasters, plain lobby ceiling, John Purdue sitter, fireplace and seal removed 5cfb31e0; now G-F01 side stairs and the estimated F01 Elliott bridge doorway (this commit). Next: G end vestibules, elevator, restrooms, HOVD 200 reception, corridor dado (new module build_hovde_hall_sp_int2.py). Test chain chain_r02t2 (task-2503) queued for a Blender slot; official r02 after the fixes are verified.",
   "blockers": [],
-  "updated_at": "2026-12-08T00:37:35Z"
+  "updated_at": "2026-12-08T01:13:43Z"
 }

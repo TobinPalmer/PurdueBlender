@@ -142,15 +142,22 @@ def central(s, w, d, st, b, lt, cof, pan):
             slab(s, 16.9, 22.06, -2.6, -2.0, top, th, "terrazzo", "ceil_plaster")
             for (u0, u1) in ((13.08, 16.9), (22.06, 25.88)):
                 slab(s, u0, u1, -5.5, -2.0, top, th, "terrazzo", "ceil_plaster")
+        elif li == 1:  # r02: wells of the G-F01 side stairs (u 13.28-15.08 and 23.88-25.68, v -8.81..-2.1)
+            for (u0, u1, v0, v1) in ((13.08, 25.88, -2.1, 11.0), (13.08, 25.88, -10.17, -8.81),
+                                     (15.08, 23.88, -8.81, -2.1), (13.08, 13.28, -8.81, -2.1),
+                                     (25.68, 25.88, -8.81, -2.1)):
+                slab(s, u0, u1, v0, v1, top, th, "marble", below)
         else:
-            slab(s, 13.08, 25.88, -10.17, 11.0, top, th, "marble" if li == 1 else "terrazzo", below)
+            slab(s, 13.08, 25.88, -10.17, 11.0, top, th, "terrazzo", below)
     z = [lv[0] for lv in LV]
     c = [lv[2] for lv in LV]
     # G: rear entrance hall and offices
     pwall(w, d, "v", 1.1, 13.28, 25.68, z[0], c[0], [(16.4, 1.0), (22.56, 1.0)], opens=[(18.48, 20.48, 2.6)])
-    pwall(w, d, "v", -2.0, 13.28, 25.68, z[0], c[0], [(14.6, 1.0), (24.36, 1.0)], opens=[(18.28, 20.68, 2.6)])
+    # r02 (r01 review L1): the G side rooms become the wells of the two G-F01 stairs, open to the G corridor
+    pwall(w, d, "v", -2.0, 13.28, 25.68, z[0], c[0],
+          opens=[(13.38, 14.98, 2.6), (18.28, 20.68, 2.6), (23.98, 25.58, 2.6)])
     pwall(w, d, "u", 19.38, 1.2, 10.7, z[0], c[0])
-    for x in (15.5, 23.26):
+    for x in (15.18, 23.78):
         pwall(w, d, "u", x, -9.87, -2.0, z[0], c[0])
     # F01: lobby and stair hall open to the cross corridor
     pwall(w, d, "v", 1.1, 13.28, 25.68, z[1], c[1], opens=[(15.0, 23.96, 3.2)])
@@ -167,11 +174,26 @@ def central(s, w, d, st, b, lt, cof, pan):
         pwall(w, d, "u", x, 1.2, 10.7, z[3], c[3])
     pwall(w, d, "u", 19.38, -9.87, -2.0, z[3], c[3])
     imperial_stair(st, b)
+    # r02 (r01 review L1): G-F01 stairs under the stair hall, one along each side wall (the BEP basement main stair
+    # leads to G; position, width and run are estimates): 24 risers of 0.165 m rising toward the rear, arriving on F01
+    # under the imperial landing (headroom 2.61 m); plaster guards with a walnut cap round the F01 wells
+    for (lane, rs) in (((13.38, 14.98), 1), ((23.98, 25.58), -1)):
+        flight(st, b, lane, -2.6, -1, 0.02, 24, 3.97 / 24, 0.27, rs)
+    for (u0, u1) in ((15.08, 15.24), (23.72, 23.88)):
+        box(b, u0, u1, -8.81, -2.1, 3.99, 4.94, "plaster", "z")
+        box(b, u0 - 0.03, u1 + 0.03, -8.81, -2.1, 4.94, 5.00, "wood_dark", "")
+    # r02 (r01 review L2): Elliott Hall bridge doorway in the F01 rear wall under the landing (ext_a ZBD: 1.39 x
+    # 2.48 m, an estimate); limestone architrave on the hall side. The way to the cross-axis runs under the landing
+    # and along both sides of the central flight.
+    pb = Plane("v", -9.87, 1)
+    for (a0, a1) in ((18.625, 18.785), (20.175, 20.335)):
+        lbox(pan, pb, a0, a1, 0.0, 0.04, 3.99, 6.59, "lime_s", "b")
+    lbox(pan, pb, 18.785, 20.175, 0.0, 0.04, 6.47, 6.59, "lime_s", "b")
     lobby(cof, pan, lt)
     # stair hall: limestone dado on the F01 side walls and a plaster cornice under the 11.30 ceiling (estimate)
-    for x, sg in ((13.28, 1), (25.68, -1)):
-        box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), -9.87, -2.1, 3.99, 5.10, "lime_s", "")
-        box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), -9.87, -2.1, 5.10, 5.16, "lime_s", "")
+    for x, sg in ((13.28, 1), (25.68, -1)):  # r02: the dado stops at the G-stair wells (v -8.81)
+        box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), -9.87, -8.81, 3.99, 5.10, "lime_s", "")
+        box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), -9.87, -8.81, 5.10, 5.16, "lime_s", "")
         box(pan, min(x, x + 0.14 * sg), max(x, x + 0.14 * sg), -9.87, -2.1, 11.10, 11.30, "ceil_plaster", "Z")
     for (v0, v1) in ((-9.87, -9.73), (-2.24, -2.1)):
         box(pan, 13.42, 25.54, v0, v1, 11.10, 11.30, "ceil_plaster", "Z")
@@ -634,8 +656,7 @@ def place_furniture(ws_ob, sto_ob, ms_ob, coll, parent):
                     vt = 1.2 + 2.3 if front else -2.0 - 2.3
                     dup(ms_ob, mu((a0 + a1) / 2), vt, top, 0.0, "HOVD2_Meeting_Set_%03d" % n)
                     n += 1
-    for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (14.4, -6.0, 0.02, math.pi),
-                         (24.6, -6.0, 0.02, math.pi), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
+    for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
                          (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi),
                          (14.34, 6.6, 7.97, math.pi / 2), (24.62, 8.3, 7.97, -math.pi / 2)):
         dup(ws_ob, u, v, z, t, "HOVD2_Workstation_%03d" % n)
