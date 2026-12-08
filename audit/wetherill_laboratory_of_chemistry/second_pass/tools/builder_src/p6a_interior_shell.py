@@ -31,7 +31,7 @@ S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall;
 HOLE_OVR = {'S8': S8_HOLE, 'S3': (-38.05, 5.83, -33.0, 8.53)}    # slab holes that run to the west-wall glass
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
 W_CUTS = [-17.06, -7.76, 3.48, 5.83, 8.53, 11.74, 20.1]     # all on brick piers of the r02 west rhythm
-E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
+E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 12.7, 17.7]     # on piers of the r02 east rhythm (p3b E_*)
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
 TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 and S5 stop at the 4th floor)
@@ -194,7 +194,7 @@ def attic_lines():
         L.append(('x', x, -20.075, wall_line_y_south(x), 1))
     for y in (-7.76, 11.74):
         L.append(('y', y, -29.575, -38.457, 1))
-    for y in (-11.41, 1.26):
+    for y in (-11.41, 0.665):
         L.append(('y', y, 29.675, 38.473, -1))
     for x in (-24.78, -4.65, 13.35, 24.9):
         L.append(('x', x, 19.675, wall_line_y_north(x), -1))
@@ -355,10 +355,12 @@ def build_stairs_and_cores(B):
         z0 = ZB if n == 1 else FFL[n] - 0.35
         for (axis, c, a, b) in core_lines(n):
             if n == 1 and axis == 'x' and abs(c - 36.5) < 0.01:
-                # 1S02 grade exit (wthr_floorplan_1.jpg; research RR1/RR9): the east end of the SE stair opens to
-                # the exterior door in the east wall (p3b east_exit_door). Simplification (deviations.md): the
-                # real east landing is at grade; the model keeps its mid-landing over this end and leaves the
-                # end wall open on the 1st floor instead of sealing the door off in a closed pocket.
+                # 1S02 grade exit (wthr_floorplan_1.jpg; research README.md:200-201): the glazed east door (p3b
+                # east_door, y -18.85) opens into a vestibule closed by this wall, with a door through to the
+                # stair, and by a short wall to the SE room. Simplification (deviations.md A13): the real stair
+                # has its landing at grade at this end; the model's S7 mid-landing sits over it instead.
+                thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], [D(-18.85)], mat='plaster', t=0.2, leaf=cw)
+                thin_wall(cw, 'y', -20.175, 36.6, 38.023, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
                 continue
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
         if n == 5:
