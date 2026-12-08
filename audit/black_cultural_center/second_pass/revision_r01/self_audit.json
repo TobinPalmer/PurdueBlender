@@ -1,0 +1,52 @@
+{
+  "sha256": "7758c04e561891e70c5937b7544de44d49b88fc5eff99d91a4ec51112478de8d",
+  "scene": "Scene",
+  "collection": "Asset_black_cultural_center",
+  "objects_in_collection": 28,
+  "lights": 24,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "packed_images": 11,
+  "external_libs": 0,
+  "bounds_local_min": [
+    -17.7838,
+    -15.669,
+    0.0
+  ],
+  "bounds_local_max": [
+    17.7834,
+    14.8062,
+    12.15
+  ],
+  "size_m": [
+    35.5673,
+    30.4752,
+    12.15
+  ],
+  "total_faces": 41867,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 1,
+  "overlap_samples": [],
+  "same_overlap_samples": [
+    {
+      "mat": "BCC_Limestone_Ashlar",
+      "obj_a": "BCC_Exterior",
+      "obj_b": "BCC_Exterior",
+      "center_a": [
+        5.553,
+        -10.465,
+        9.64
+      ],
+      "center_b": [
+        5.359,
+        -10.293,
+        9.636
+      ],
+      "plane_dist": 0.004,
+      "overlap_area_m2": 0.11602
+    }
+  ],
+  "glass_faces_checked": 55,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": []
+}
