@@ -23,46 +23,45 @@ def draw_centered(dr, box, text, fnt, fill):
     dr.text((x0 + (x1 - x0 - tw) / 2 - bb[0], y0 + (y1 - y0 - th) / 2 - bb[1]), text, font=fnt, fill=fill)
 
 
-# 1. East Entrance Silver Canopy Lettering (sv_01 & architect_east_entry_reference.jpg)
-im = Image.new("RGBA", (2048, 256), (192, 195, 198, 255))
+# 1. East Entrance Silver Canopy Lettering — exact 16:1 aspect matching 12.80m x 0.80m fascia, bold high-contrast charcoal!
+im = Image.new("RGBA", (2560, 160), (186, 190, 195, 255))
 dr = ImageDraw.Draw(im)
-dr.rectangle([0, 0, 2048, 12], fill=(155, 158, 162, 255))
-dr.rectangle([0, 244, 2048, 256], fill=(140, 143, 148, 255))
-draw_centered(dr, (64, 20, 1984, 236), "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER", font(66, True), (42, 46, 52, 255))
+dr.rectangle([0, 0, 2560, 8], fill=(142, 146, 152, 255))
+dr.rectangle([0, 152, 2560, 160], fill=(128, 132, 138, 255))
+draw_centered(dr, (48, 14, 2512, 146), "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER", font(78, True), (16, 18, 22, 255))
 im.save(OUT / "crec_canopy_sign_east.png")
 
-# 2. West Roundabout Entrance Dark Canopy Lettering (sv_07)
-im = Image.new("RGBA", (2048, 256), (34, 38, 44, 255))
+# 2. West Roundabout Entrance Dark Canopy Lettering — exact 16:1 aspect matching 10.80m x 0.68m fascia!
+im = Image.new("RGBA", (2560, 160), (26, 30, 36, 255))
 dr = ImageDraw.Draw(im)
-dr.rectangle([0, 0, 2048, 14], fill=(185, 188, 192, 255))
-dr.rectangle([0, 242, 2048, 256], fill=(185, 188, 192, 255))
-draw_centered(dr, (64, 20, 1984, 236), "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER", font(66, True), (240, 242, 245, 255))
+dr.rectangle([0, 0, 2560, 10], fill=(182, 186, 192, 255))
+dr.rectangle([0, 150, 2560, 160], fill=(182, 186, 192, 255))
+draw_centered(dr, (48, 14, 2512, 146), "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER", font(78, True), (244, 246, 248, 255))
 im.save(OUT / "crec_canopy_sign_west.png")
 
-# 3. SE Brick Wall Iconic Purdue "PERSISTENTLY PURSUING GIANT LEAPS" Climber Mural (sv_04)
-im = Image.new("RGBA", (1024, 768), (28, 32, 38, 255))
+# 3. SE Brick Wall Iconic Purdue "PERSISTENTLY PURSUING GIANT LEAPS" Architectural Banner Mural (sv_04 — refined modern athletic graphic!)
+im = Image.new("RGBA", (1024, 840), (24, 28, 34, 255))
 dr = ImageDraw.Draw(im)
-# Stylized angled rock wall background & dynamic gold diagonal accent + bold climber graphic
-dr.polygon([(0, 0), (620, 0), (420, 768), (0, 768)], fill=(44, 52, 64, 255))
-dr.polygon([(0, 480), (540, 120), (610, 120), (140, 768), (0, 768)], fill=(58, 68, 82, 255))
-dr.line([(80, 680), (580, 110)], fill=(207, 185, 145, 255), width=12)
-# Stylized rock holds & climber silhouette on left half
-for hx, hy, col in [(180, 220, (210, 165, 65, 255)), (340, 170, (220, 95, 50, 255)), (270, 390, (70, 170, 210, 255)), (440, 300, (207, 185, 145, 255))]:
-    dr.ellipse([hx - 22, hy - 16, hx + 22, hy + 16], fill=col)
-# Climber stylized torso, arms reaching to holds, and legs
-dr.ellipse([270, 415, 345, 490], fill=(22, 24, 28, 255))
-dr.polygon([(265, 480), (355, 480), (405, 660), (225, 660)], fill=(22, 24, 28, 255))
-dr.line([(280, 495), (190, 235)], fill=(195, 145, 115, 255), width=38)
-dr.line([(345, 495), (340, 185)], fill=(195, 145, 115, 255), width=38)
-dr.line([(255, 650), (195, 760)], fill=(30, 32, 36, 255), width=42)
-dr.line([(375, 650), (455, 760)], fill=(30, 32, 36, 255), width=42)
-# Bold Purdue Giant Leaps typography on right half
-dr.text((575, 250), "PERSISTENTLY", font=font(44, True), fill=(228, 230, 234, 255))
-dr.text((595, 305), "PURSUING", font=font(44, True), fill=(228, 230, 234, 255))
-dr.text((565, 370), "GIANT", font=font(110, True), fill=(248, 248, 250, 255))
-dr.text((565, 488), "LEAPS", font=font(110, True), fill=(207, 185, 145, 255))
-dr.rectangle([568, 622, 935, 632], fill=(207, 185, 145, 255))
-dr.text((575, 650), "PURDUE UNIVERSITY", font=font(30, True), fill=(207, 185, 145, 255))
+# Dynamic multi-tone faceted slate & Purdue Old Gold geometric architectural pinnacle graphic on left half
+dr.polygon([(0, 0), (540, 0), (340, 840), (0, 840)], fill=(38, 46, 58, 255))
+dr.polygon([(0, 840), (145, 220), (365, 520), (495, 160), (545, 840)], fill=(52, 62, 76, 255))
+dr.polygon([(0, 840), (145, 220), (255, 370), (165, 840)], fill=(70, 82, 98, 255))
+dr.polygon([(275, 840), (495, 160), (520, 840)], fill=(62, 74, 88, 255))
+# Crisp Purdue Old Gold dynamic upward ascent beams & diagonal accent bands
+dr.polygon([(55, 840), (475, 115), (508, 115), (118, 840)], fill=(207, 185, 145, 255))
+dr.polygon([(145, 840), (495, 240), (512, 240), (178, 840)], fill=(168, 142, 96, 255))
+# Subtle gold geometric Purdue "P" emblem badge at top-left
+dr.rectangle([48, 48, 178, 178], fill=(20, 22, 26, 255), outline=(207, 185, 145, 255), width=6)
+draw_centered(dr, (54, 52, 172, 172), "P", font(92, True), (207, 185, 145, 255))
+# Gold horizontal framing rules & bold Purdue Giant Leaps typography on right half
+dr.rectangle([545, 165, 960, 173], fill=(207, 185, 145, 255))
+dr.text((548, 200), "PERSISTENTLY", font=font(46, True), fill=(228, 232, 238, 255))
+dr.text((548, 260), "PURSUING", font=font(46, True), fill=(228, 232, 238, 255))
+dr.text((542, 336), "GIANT", font=font(118, True), fill=(250, 250, 252, 255))
+dr.text((542, 466), "LEAPS", font=font(118, True), fill=(207, 185, 145, 255))
+dr.rectangle([545, 616, 960, 626], fill=(207, 185, 145, 255))
+dr.text((548, 650), "PURDUE UNIVERSITY", font=font(34, True), fill=(207, 185, 145, 255))
+dr.text((548, 700), "RECREATION & WELLNESS", font=font(24, True), fill=(176, 182, 192, 255))
 im.save(OUT / "crec_giant_leaps_mural.png")
 
 # 4. Atrium Welcome Reception Plaque

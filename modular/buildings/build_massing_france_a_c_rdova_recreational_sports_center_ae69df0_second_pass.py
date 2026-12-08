@@ -251,7 +251,7 @@ class MeshBank:
         self.add_poly(group, mat_key, [v[3], v[0], v[4], v[7]])
         self.add_poly(group, mat_key, [v[1], v[2], v[6], v[5]])
 
-    def add_sphere(self, group, mat_key, cu, cv, cz, ru, rv, rz, u_segs=10, v_segs=7):
+    def add_sphere(self, group, mat_key, cu, cv, cz, ru, rv, rz, u_segs=10, v_segs=7, yaw_off=0.0):
         g = self._grp(group)
         top_i = len(g["verts"]); g["verts"].append(to_world(cu, cv, cz + rz))
         bot_i = len(g["verts"]); g["verts"].append(to_world(cu, cv, cz - rz))
@@ -262,7 +262,7 @@ class MeshBank:
             rs = len(g["verts"])
             rings.append(rs)
             for i in range(u_segs):
-                th = 2.0 * math.pi * i / u_segs
+                th = 2.0 * math.pi * i / u_segs + yaw_off
                 g["verts"].append(to_world(cu + ru * sp * math.cos(th), cv + rv * sp * math.sin(th), cz + rz * cp))
         for i in range(u_segs):
             ni = (i + 1) % u_segs
@@ -416,9 +416,9 @@ def build_materials():
         mats[key] = m
         return m
 
-    # Exterior Masonry, Limestone, Metal & Glazing (deepened & calibrated to sv_01..sv_10 & Moody Nolan!)
-    make_brick_pbr("brick", "CREC_Ext_Brick", (0.068, 0.014, 0.007), (0.032, 0.008, 0.004), (0.130, 0.110, 0.088),
-                   scale=2.2, bw=0.50, rh=0.17, ms=0.012, rough=0.84, bump=0.34, var_fac=0.34, var_scale=1.4)
+    # Exterior Masonry, Limestone, Metal & Glazing (deepened Purdue crimson-brown brick calibrated to sv_01..sv_10!)
+    make_brick_pbr("brick", "CREC_Ext_Brick", (0.046, 0.0085, 0.0045), (0.022, 0.0050, 0.0025), (0.110, 0.095, 0.080),
+                   scale=2.2, bw=0.50, rh=0.17, ms=0.012, rough=0.84, bump=0.36, var_fac=0.34, var_scale=1.4)
     make_pbr("limestone", "CREC_Ext_Limestone", (0.42, 0.39, 0.32), rough=0.66, noise_scale=2.6, col2=(0.50, 0.46, 0.39), bump=0.08)
     make_pbr("precast_soffit", "CREC_Ext_PrecastSoffit", (0.50, 0.50, 0.48), rough=0.54, noise_scale=4.0, col2=(0.56, 0.56, 0.54))
     make_pbr("alum_silver", "CREC_Ext_AnodizedSilver", (0.56, 0.58, 0.61), rough=0.28, metal=0.84)
@@ -526,7 +526,7 @@ def add_cavity_wall_u(bank, u0, u1, v_out, thick, z0, z1, ext_dir=1, mat_out="br
     vi0, vi1 = (v_out - thick, v_out - thick + 0.10) if ext_dir > 0 else (v_out + thick - 0.10, v_out + thick)
     bank.add_box(grp_out, mat_out, u0, u1, vo0, vo1, z0, z1)
     if mat_in:
-        bank.add_box(grp_in, mat_in, u0 + 0.02, u1 - 0.02, vi0, vi1, max(Z_L1 + 0.015, z0 + 0.02), z1 - 0.16)
+        bank.add_box(grp_in, mat_in, u0 + 0.02, u1 - 0.02, vi0, vi1, max(Z_L1 - 0.02, z0 + 0.02), z1 - 0.16)
     if coping:
         cy0 = min(v_out + ext_dir * 0.06, v_out - ext_dir * (thick + 0.02))
         cy1 = max(v_out + ext_dir * 0.06, v_out - ext_dir * (thick + 0.02))
@@ -543,7 +543,7 @@ def add_cavity_wall_v(bank, v0, v1, u_out, thick, z0, z1, ext_dir=1, mat_out="br
         iv0 = v0 + (0.39 if coping_trim[0] > 0.0 else 0.02)
         iv1 = v1 - (0.39 if coping_trim[1] > 0.0 else 0.02)
         if iv1 > iv0 + 0.05:
-            bank.add_box(grp_in, mat_in, ui0, ui1, iv0, iv1, max(Z_L1 + 0.015, z0 + 0.02), z1 - 0.16)
+            bank.add_box(grp_in, mat_in, ui0, ui1, iv0, iv1, max(Z_L1 - 0.02, z0 + 0.02), z1 - 0.16)
     if coping:
         cx0 = min(u_out + ext_dir * 0.06, u_out - ext_dir * (thick + 0.02))
         cx1 = max(u_out + ext_dir * 0.06, u_out - ext_dir * (thick + 0.02))
@@ -596,17 +596,17 @@ def add_curtainwall_u(bank, u0, u1, v_mid, z0, z1, ext_dir=1, n_cols=4, transoms
 
 
 def add_louver_panel_v(bank, v0, v1, u_face, z0, z1, ext_dir=1, mat="maroon_louver", n_blades=10):
-    """Recessed 3D horizontal slatted ventilation louver panel on an N-S exterior wall (ZERO SAT!)."""
+    """Recessed 3D horizontal slatted ventilation louver panel on an N-S exterior wall (>=10mm clear -> ZERO SAT!)."""
     if ext_dir > 0:
-        ba, bb = u_face + 0.014, u_face + 0.030
-        fa, fb = u_face + 0.018, u_face + 0.076
-        sa, sb = u_face + 0.044, u_face + 0.084
+        ba, bb = u_face + 0.012, u_face + 0.024
+        fa, fb = u_face + 0.034, u_face + 0.080
+        sa, sb = u_face + 0.046, u_face + 0.088
     else:
-        ba, bb = u_face - 0.030, u_face - 0.014
-        fa, fb = u_face - 0.076, u_face - 0.018
-        sa, sb = u_face - 0.084, u_face - 0.044
-    # Strictly inset dark backing plenum (clear of frame in V, Z and clear of slats in U!)
-    bank.add_box("Ext_Frames", "iron", ba, bb, v0 + 0.080, v1 - 0.080, z0 + 0.080, z1 - 0.080)
+        ba, bb = u_face - 0.024, u_face - 0.012
+        fa, fb = u_face - 0.080, u_face - 0.034
+        sa, sb = u_face - 0.088, u_face - 0.046
+    # Strictly inset dark backing plenum (>=10mm clear of frame in U, V and Z!)
+    bank.add_box("Ext_Frames", "iron", ba, bb, v0 + 0.085, v1 - 0.085, z0 + 0.085, z1 - 0.085)
     # 4-sided perimeter frame + proud horizontal slats
     bank.add_box("Ext_Frames", mat, fa, fb, v0, v0 + 0.070, z0, z1)
     bank.add_box("Ext_Frames", mat, fa, fb, v1 - 0.070, v1, z0, z1)
@@ -614,27 +614,94 @@ def add_louver_panel_v(bank, v0, v1, u_face, z0, z1, ext_dir=1, mat="maroon_louv
     bank.add_box("Ext_Frames", mat, fa, fb, v0 + 0.078, v1 - 0.078, z1 - 0.070, z1)
     for k in range(n_blades):
         zb = z0 + 0.11 + (z1 - z0 - 0.22) * (k + 0.5) / n_blades
-        bank.add_box("Ext_Frames", mat, sa, sb, v0 + 0.080, v1 - 0.080, zb - 0.026, zb + 0.026)
+        bank.add_box("Ext_Frames", mat, sa, sb, v0 + 0.085, v1 - 0.085, zb - 0.026, zb + 0.026)
 
 
 def add_louver_panel_u(bank, u0, u1, v_face, z0, z1, ext_dir=1, mat="alum_silver", n_blades=8):
-    """Recessed 3D horizontal slatted louver panel on an E-W exterior wall (ZERO SAT!)."""
+    """Recessed 3D horizontal slatted louver panel on an E-W exterior wall (>=10mm clear -> ZERO SAT!)."""
     if ext_dir > 0:
-        ba, bb = v_face + 0.014, v_face + 0.030
-        fa, fb = v_face + 0.018, v_face + 0.076
-        sa, sb = v_face + 0.044, v_face + 0.084
+        ba, bb = v_face + 0.012, v_face + 0.024
+        fa, fb = v_face + 0.034, v_face + 0.080
+        sa, sb = v_face + 0.046, v_face + 0.088
     else:
-        ba, bb = v_face - 0.030, v_face - 0.014
-        fa, fb = v_face - 0.076, v_face - 0.018
-        sa, sb = v_face - 0.084, v_face - 0.044
-    bank.add_box("Ext_Frames", "iron", u0 + 0.080, u1 - 0.080, ba, bb, z0 + 0.080, z1 - 0.080)
+        ba, bb = v_face - 0.024, v_face - 0.012
+        fa, fb = v_face - 0.080, v_face - 0.034
+        sa, sb = v_face - 0.088, v_face - 0.046
+    bank.add_box("Ext_Frames", "iron", u0 + 0.085, u1 - 0.085, ba, bb, z0 + 0.085, z1 - 0.085)
     bank.add_box("Ext_Frames", mat, u0, u0 + 0.070, fa, fb, z0, z1)
     bank.add_box("Ext_Frames", mat, u1 - 0.070, u1, fa, fb, z0, z1)
     bank.add_box("Ext_Frames", mat, u0 + 0.078, u1 - 0.078, fa, fb, z0, z0 + 0.070)
     bank.add_box("Ext_Frames", mat, u0 + 0.078, u1 - 0.078, fa, fb, z1 - 0.070, z1)
     for k in range(n_blades):
         zb = z0 + 0.11 + (z1 - z0 - 0.22) * (k + 0.5) / n_blades
-        bank.add_box("Ext_Frames", mat, u0 + 0.080, u1 - 0.080, sa, sb, zb - 0.026, zb + 0.026)
+        bank.add_box("Ext_Frames", mat, u0 + 0.085, u1 - 0.085, sa, sb, zb - 0.026, zb + 0.026)
+
+
+def add_cased_double_door_u(bank, u0, u1, v_mid, z0, h=2.55, thick=0.38, open_deg=24.0, mat_leaf="oak_warm", glazed=True):
+    """3-sided brushed-aluminum cased double doorway along an E-W interior wall (w/ ajar door leaf & pulls!)."""
+    ht = thick * 0.5 + 0.016
+    bank.add_box("Int_Fixtures", "alum_silver", u0, u0 + 0.08, v_mid - ht, v_mid + ht, z0, z0 + h)
+    bank.add_box("Int_Fixtures", "alum_silver", u1 - 0.08, u1, v_mid - ht, v_mid + ht, z0, z0 + h)
+    bank.add_box("Int_Fixtures", "alum_silver", u0 + 0.088, u1 - 0.088, v_mid - ht, v_mid + ht, z0 + h - 0.08, z0 + h)
+    # If wide opening (> 2.4m), flank central 2.2m double doors with crisp glazed aluminum sidelights!
+    span = (u1 - u0) - 0.16
+    if span > 2.60:
+        um = 0.5 * (u0 + u1)
+        du_l, du_r = um - 1.12, um + 1.12
+        bank.add_box("Int_Fixtures", "alum_silver", du_l - 0.06, du_l, v_mid - ht + 0.02, v_mid + ht - 0.02, z0, z0 + h - 0.088)
+        bank.add_box("Int_Fixtures", "alum_silver", du_r, du_r + 0.06, v_mid - ht + 0.02, v_mid + ht - 0.02, z0, z0 + h - 0.088)
+        bank.add_quad("Int_Glass", "glass_int", (u0 + 0.09, v_mid, z0 + 0.04), (du_l - 0.07, v_mid, z0 + 0.04),
+                      (du_l - 0.07, v_mid, z0 + h - 0.095), (u0 + 0.09, v_mid, z0 + h - 0.095))
+        bank.add_quad("Int_Glass", "glass_int", (du_r + 0.07, v_mid, z0 + 0.04), (u1 - 0.09, v_mid, z0 + 0.04),
+                      (u1 - 0.09, v_mid, z0 + h - 0.095), (du_r + 0.07, v_mid, z0 + h - 0.095))
+        d0, d1 = du_l + 0.015, du_r - 0.015
+    else:
+        d0, d1 = u0 + 0.095, u1 - 0.095
+    dm = 0.5 * (d0 + d1)
+    lw = (dm - d0) - 0.015
+    # Left leaf closed + stainless push bar / pull handle
+    if glazed:
+        bank.add_box("Int_FurnWood", mat_leaf, d0, d0 + lw, v_mid - 0.024, v_mid + 0.024, z0 + 0.02, z0 + 0.92)
+        bank.add_box("Int_FurnWood", mat_leaf, d0, d0 + 0.14, v_mid - 0.024, v_mid + 0.024, z0 + 0.928, z0 + h - 0.22)
+        bank.add_box("Int_FurnWood", mat_leaf, d0 + lw - 0.14, d0 + lw, v_mid - 0.024, v_mid + 0.024, z0 + 0.928, z0 + h - 0.22)
+        bank.add_box("Int_FurnWood", mat_leaf, d0, d0 + lw, v_mid - 0.024, v_mid + 0.024, z0 + h - 0.212, z0 + h - 0.095)
+        bank.add_quad("Int_Glass", "glass_int", (d0 + 0.145, v_mid, z0 + 0.935), (d0 + lw - 0.145, v_mid, z0 + 0.935),
+                      (d0 + lw - 0.145, v_mid, z0 + h - 0.225), (d0 + 0.145, v_mid, z0 + h - 0.225))
+    else:
+        bank.add_box("Int_FurnWood", mat_leaf, d0, d0 + lw, v_mid - 0.024, v_mid + 0.024, z0 + 0.02, z0 + h - 0.095)
+    bank.add_cyl("Int_Fixtures", "stainless", d0 + lw - 0.08, v_mid + 0.055, z0 + 0.88, z0 + 1.32, 0.014, 0.014, segs=8)
+    bank.add_cyl("Int_Fixtures", "stainless", d0 + lw - 0.08, v_mid - 0.055, z0 + 0.88, z0 + 1.32, 0.014, 0.014, segs=8)
+    # Right leaf gracefully ajar by open_deg!
+    ang = math.radians(open_deg)
+    tx, ty = (-math.cos(ang), -math.sin(ang)), (math.sin(ang), -math.cos(ang))
+    bank.add_local_box("Int_FurnWood", mat_leaf, (d1, v_mid, z0), tx, ty, 0.0, lw, -0.024, 0.024, 0.02, h - 0.095)
+    bank.add_local_box("Int_Fixtures", "stainless", (d1, v_mid, z0), tx, ty, lw - 0.10, lw - 0.06, -0.06, -0.036, 0.88, 1.32)
+
+
+def add_cased_double_door_v(bank, v0, v1, u_mid, z0, h=2.55, thick=0.38, open_deg=24.0, mat_leaf="oak_warm", glazed=True):
+    """3-sided brushed-aluminum cased double doorway along an N-S interior wall (w/ ajar door leaf & pulls!)."""
+    ht = thick * 0.5 + 0.016
+    bank.add_box("Int_Fixtures", "alum_silver", u_mid - ht, u_mid + ht, v0, v0 + 0.08, z0, z0 + h)
+    bank.add_box("Int_Fixtures", "alum_silver", u_mid - ht, u_mid + ht, v1 - 0.08, v1, z0, z0 + h)
+    bank.add_box("Int_Fixtures", "alum_silver", u_mid - ht, u_mid + ht, v0 + 0.088, v1 - 0.088, z0 + h - 0.08, z0 + h)
+    d0, d1 = v0 + 0.095, v1 - 0.095
+    dm = 0.5 * (d0 + d1)
+    lw = (dm - d0) - 0.015
+    if glazed:
+        bank.add_box("Int_FurnWood", mat_leaf, u_mid - 0.024, u_mid + 0.024, d0, d0 + lw, z0 + 0.02, z0 + 0.92)
+        bank.add_box("Int_FurnWood", mat_leaf, u_mid - 0.024, u_mid + 0.024, d0, d0 + 0.14, z0 + 0.928, z0 + h - 0.22)
+        bank.add_box("Int_FurnWood", mat_leaf, u_mid - 0.024, u_mid + 0.024, d0 + lw - 0.14, d0 + lw, z0 + 0.928, z0 + h - 0.22)
+        bank.add_box("Int_FurnWood", mat_leaf, u_mid - 0.024, u_mid + 0.024, d0, d0 + lw, z0 + h - 0.212, z0 + h - 0.095)
+        bank.add_quad("Int_Glass", "glass_int", (u_mid, d0 + 0.145, z0 + 0.935), (u_mid, d0 + lw - 0.145, z0 + 0.935),
+                      (u_mid, d0 + lw - 0.145, z0 + h - 0.225), (u_mid, d0 + 0.145, z0 + h - 0.225))
+    else:
+        bank.add_box("Int_FurnWood", mat_leaf, u_mid - 0.024, u_mid + 0.024, d0, d0 + lw, z0 + 0.02, z0 + h - 0.095)
+    bank.add_cyl("Int_Fixtures", "stainless", u_mid + 0.055, d0 + lw - 0.08, z0 + 0.88, z0 + 1.32, 0.014, 0.014, segs=8)
+    bank.add_cyl("Int_Fixtures", "stainless", u_mid - 0.055, d0 + lw - 0.08, z0 + 0.88, z0 + 1.32, 0.014, 0.014, segs=8)
+    ang = math.radians(open_deg)
+    tx, ty = (-math.sin(ang), -math.cos(ang)), (math.cos(ang), -math.sin(ang))
+    bank.add_local_box("Int_FurnWood", mat_leaf, (u_mid, d1, z0), tx, ty, 0.0, lw, -0.024, 0.024, 0.02, h - 0.095)
+    bank.add_local_box("Int_Fixtures", "stainless", (u_mid, d1, z0), tx, ty, lw - 0.10, lw - 0.06, 0.036, 0.06, 0.88, 1.32)
 
 
 # ---------------------------------------------------------------------------
@@ -658,9 +725,13 @@ def build_exterior_envelope(bank):
     for (tu0, tu1) in ((-39.19, -31.48), (32.74, 39.85)):
         add_cavity_wall_u(bank, tu0, tu1, 95.56, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=1, mat_out="brick")
         bank.add_box("Ext_FlatRoof", "tpo_white", tu0 + 0.24, tu1 - 0.24, 92.52, 95.32, Z_NORTH_GYM - 0.55, Z_NORTH_GYM - 0.35)
-    # Tower inner return cheeks (V = 92.52..95.15, strictly clear of North tower plaster leaf & copings!)
-    add_cavity_wall_v(bank, 92.52, 95.15, -31.48, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=1, mat_out="brick", coping_trim=(0.44, 0.44))
-    add_cavity_wall_v(bank, 92.52, 95.15, 32.74, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=-1, mat_out="brick", coping_trim=(0.44, 0.44))
+    # Tower inner return cheeks (watertight overlapping brick corner -> ZERO sky seam in ext_p02 & ZERO SAT!)
+    bank.add_box("Ext_Walls", "brick", -31.70, -31.49, 92.42, 95.46, -0.012, Z_NORTH_GYM - 0.01)
+    bank.add_box("Int_Walls", "plaster_white", -31.86, -31.76, 92.90, 94.96, Z_L1 - 0.02, Z_NORTH_GYM - 0.16)
+    bank.add_box("Ext_Limestone", "limestone", -31.88, -31.42, 92.58, 95.14, Z_NORTH_GYM + 0.010, Z_NORTH_GYM + 0.16)
+    bank.add_box("Ext_Walls", "brick", 32.75, 32.96, 92.42, 95.46, -0.012, Z_NORTH_GYM - 0.01)
+    bank.add_box("Int_Walls", "plaster_white", 33.02, 33.12, 92.90, 94.96, Z_L1 - 0.02, Z_NORTH_GYM - 0.16)
+    bank.add_box("Ext_Limestone", "limestone", 32.68, 33.14, 92.58, 95.14, Z_NORTH_GYM + 0.010, Z_NORTH_GYM + 0.16)
     # Recessed long North brick wall (U = -31.46..+32.72, V = 92.51) w/ tall silver corrugated metal clerestory fascia (Z=8.40..11.45, sv_09/sv_10!)
     add_cavity_wall_u(bank, -31.46, 32.72, 92.51, WALL_T, Z_GRADE, 8.38, ext_dir=1, mat_out="brick", coping=False)
     add_cavity_wall_u(bank, -31.46, 32.72, 92.51, WALL_T, 8.40, Z_NORTH_GYM, ext_dir=1, mat_out="metal_ribbed", coping=True)
@@ -685,9 +756,9 @@ def build_exterior_envelope(bank):
     # Punched for NW glazed student entry (V = 82.0..88.5, Z = 0.20..3.60) beneath silver-pillared canopy!
     add_cavity_wall_v(bank, 60.12, 82.00, -39.19, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=-1, mat_out="brick")
     add_cavity_wall_v(bank, 88.50, 95.33, -39.19, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=-1, mat_out="brick", coping_trim=(0.0, 0.62))
-    # Seal NW Wing <-> North Gym internal/step wall along U = -39.19, V = 43.05..59.62 (ZERO open void in ext_07 & ZERO SAT!)
-    add_cavity_wall_v(bank, 43.05, 59.62, -39.19, WALL_T, Z_L1 + 0.012, Z_NORTH_GYM, ext_dir=-1, mat_out="plaster_white", mat_in="plaster_white", coping=False)
-    bank.add_box("Ext_Limestone", "limestone", -39.24, -38.94, 43.05, 59.62, Z_NORTH_GYM - 0.34, Z_NW_WING + 0.14)
+    # Seal NW Wing <-> North Gym internal/step wall along U = -39.19, V = 43.08..59.62 (trimmed 20mm below limestone -> ZERO SAT!)
+    add_cavity_wall_v(bank, 43.08, 59.62, -39.19, WALL_T, Z_L1 - 0.02, Z_NORTH_GYM - 0.36, ext_dir=-1, mat_out="plaster_white", mat_in="plaster_white", coping=False)
+    bank.add_box("Ext_Limestone", "limestone", -39.24, -38.94, 43.08, 59.62, Z_NORTH_GYM - 0.34, Z_NW_WING + 0.14)
     add_cavity_wall_v(bank, 82.00, 88.50, -39.19, WALL_T, 3.60, Z_NORTH_GYM, ext_dir=-1, mat_out="brick")
     add_curtainwall_v(bank, 82.00, 88.50, -39.19 - 0.16, Z_L1, 3.59, ext_dir=-1, n_cols=4, transoms=(2.35,))
     # Large NW tower maroon ventilation louver banks + slender silver-pillared NW entry canopy (sv_09!)
@@ -726,9 +797,11 @@ def build_exterior_envelope(bank):
     ]
     bank.add_sloped_prism_uv("Ext_Limestone", "limestone", eyebrow_poly,
                              lambda u, v: atrium_roof_z(v) - 0.36, lambda u, v: atrium_roof_z(v) + 0.12)
-    # North & South structural cream-limestone end frame piers enclosing the cantilevered East Atrium hood (sv_01!)
+    # North & South structural cream-limestone end frame piers + step parapet wall sealing East Atrium Prow (ZERO sky triangle in ext_p01!)
     bank.add_box("Ext_Limestone", "limestone", 39.25, 40.30, 41.85, 42.90, Z_GRADE, Z_ATR_N - 0.37)
-    bank.add_box("Ext_Limestone", "limestone", 39.25, 42.10, 8.88, 9.32, Z_L2 + 0.20, Z_ATR_S - 0.37)
+    bank.add_box("Ext_Limestone", "limestone", 21.02, 39.23, 8.86, 9.23, Z_SE_FIT - 0.34, Z_ATR_S - 0.37)
+    bank.add_box("Ext_Limestone", "limestone", 39.25, 42.10, 8.86, 9.23, 4.95, Z_ATR_S - 0.37)
+    bank.add_box("Ext_Limestone", "limestone", 39.25, 39.82, 8.86, 9.98, Z_GRADE, 4.64)
     # Iconic 3-Story East Atrium Glazed Curtain Wall (U = 40.15, V = 9.25..41.85):
     # Upper clear panoramic glass (Z = 4.95 .. sloped atrium_roof_z(v) - 0.38) showing the 55-ft Climbing Pinnacle!
     n_ebays = 10
@@ -754,32 +827,34 @@ def build_exterior_envelope(bank):
     add_curtainwall_v(bank, 38.60, 41.80, 39.55, Z_L1, 4.64, ext_dir=1, n_cols=2, transoms=(2.55, 3.65))
     add_cavity_wall_v(bank, 28.55, 38.55, 39.65, WALL_T, Z_GRADE, 4.64, ext_dir=1, mat_out="iron", mat_in="plaster_white", coping=False)
     add_louver_panel_v(bank, 28.80, 38.30, 39.65, 0.35, 4.50, ext_dir=1, mat="alum_silver", n_blades=16)
-    # Iconic Projecting Silver East Entrance Canopy w/ Crisp Packed Sign "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER" (sv_01!)
-    bank.add_box("Ext_Frames", "alum_silver", 39.60, 45.20, 10.20, 23.80, 4.05, 4.78)
-    bank.add_box("Ext_Frames", "precast_soffit", 39.68, 45.12, 10.28, 23.72, 3.98, 4.04)
-    # Crisp East-facing canopy nameplate quad (strictly proud 12mm -> ZERO SAT!)
+    # Iconic Projecting Silver East Entrance Canopy w/ Exact 16:1 High-Contrast Sign "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER"
+    bank.add_box("Ext_Frames", "alum_silver", 39.60, 45.20, 10.20, 23.80, 4.00, 4.82)
+    bank.add_box("Ext_Frames", "precast_soffit", 39.68, 45.12, 10.28, 23.72, 3.92, 3.99)
+    # Crisp East-facing canopy nameplate quad (12.80 x 0.78 m = 16.4:1 matching 2560x160 texture, strictly proud 12mm -> ZERO SAT!)
     bank.add_quad("Ext_Signage", "sign_canopy_e",
-                  (45.212, 10.40, 4.08), (45.212, 23.60, 4.08),
-                  (45.212, 23.60, 4.75), (45.212, 10.40, 4.75), uv=True)
+                  (45.212, 10.60, 4.02), (45.212, 23.40, 4.02),
+                  (45.212, 23.40, 4.80), (45.212, 10.60, 4.80), uv=True)
     # Slender structural canopy support columns (resting ON TOP of 0.14m concrete plaza -> ZERO SAT!)
     for py in (10.60, 23.40):
-        bank.add_cyl("Ext_Frames", "alum_silver", 44.80, py, 0.148, 3.97, 0.14, 0.14, segs=16)
+        bank.add_cyl("Ext_Frames", "alum_silver", 44.80, py, 0.148, 3.91, 0.14, 0.14, segs=16)
     # East Entrance Plaza concrete slab strictly outside North limestone pier (40.35+) & SE Fitness plinth (8.90+)!
     bank.add_box("Ext_Site", "concrete", 40.35, 47.40, 8.90, 42.50, Z_GRADE, 0.14)
-    bank.add_box("Ext_Site", "concrete", 39.75, 40.33, 9.30, 41.80, Z_GRADE, 0.14)
+    bank.add_box("Ext_Site", "concrete", 39.84, 40.33, 9.30, 41.80, Z_GRADE, 0.14)
     for (by0, by1) in ((12.0, 16.5), (27.5, 32.5), (35.5, 40.5)):
         bank.add_box("Ext_Site", "bench_stone", 45.80, 46.60, by0, by1, 0.15, 0.62)
         bank.add_box("Ext_Limestone", "limestone", 44.22, 45.78, by0 - 0.06, by1 + 0.06, 0.15, 0.28)
         bank.add_box("Ext_Landscaping", "mulch", 44.30, 45.70, by0, by1, 0.288, 0.33)
-        n_b = int((by1 - by0) * 2.6)
+        n_b = int((by1 - by0) * 2.2)
         for bk in range(n_b):
-            ym = by0 + 0.28 + (by1 - by0 - 0.56) * bk / max(1, n_b - 1)
+            ym = by0 + 0.30 + (by1 - by0 - 0.60) * bk / max(1, n_b - 1)
             for ti in range(3):
                 du_j = 0.22 * math.sin(bk * 2.3 + ti * 2.1)
                 dv_j = 0.18 * math.cos(bk * 1.7 + ti * 2.5)
                 rz_j = 0.26 + 0.12 * math.sin(bk * 3.1 + ti * 1.4)
                 ru_j = 0.40 + 0.14 * math.cos(bk * 1.9 + ti * 1.8)
-                bank.add_sphere("Ext_Landscaping", "juniper", 45.00 + du_j, ym + dv_j, 0.34 + rz_j * 0.72, ru_j, ru_j * 0.85, rz_j, u_segs=7, v_segs=5)
+                bank.add_sphere("Ext_Landscaping", "juniper", 45.00 + du_j, ym + dv_j, 0.34 + rz_j * 0.72,
+                                ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
+                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.73 + ti * 1.19)
 
     # ==================================================================
     # (3) SE 3-STORY LIMESTONE-PILASTERED GLAZED FITNESS WING (U=+21.0..+39.66, V=-35.79..+8.82, Z=13.60 m!)
@@ -806,14 +881,16 @@ def build_exterior_envelope(bank):
     for (by0, by1) in ((-28.0, -18.0), (-11.0, -1.0)):
         bank.add_box("Ext_Limestone", "limestone", 41.10, 42.90, by0 - 0.08, by1 + 0.08, 0.15, 0.30)
         bank.add_box("Ext_Landscaping", "mulch", 41.20, 42.80, by0, by1, 0.308, 0.35)
-        for bk in range(16):
-            ym = by0 + 0.35 + (by1 - by0 - 0.70) * bk / 15.0
+        for bk in range(14):
+            ym = by0 + 0.35 + (by1 - by0 - 0.70) * bk / 13.0
             for ti in range(3):
                 du_j = 0.26 * math.sin(bk * 2.1 + ti * 2.3)
                 dv_j = 0.20 * math.cos(bk * 1.9 + ti * 2.0)
                 rz_j = 0.28 + 0.14 * math.sin(bk * 2.7 + ti * 1.5)
                 ru_j = 0.46 + 0.16 * math.cos(bk * 1.5 + ti * 1.9)
-                bank.add_sphere("Ext_Landscaping", "juniper", 42.0 + du_j, ym + dv_j, 0.36 + rz_j * 0.72, ru_j, ru_j * 0.84, rz_j, u_segs=7, v_segs=5)
+                bank.add_sphere("Ext_Landscaping", "juniper", 42.0 + du_j, ym + dv_j, 0.36 + rz_j * 0.72,
+                                ru_j, ru_j * (0.79 + 0.07 * ti), rz_j,
+                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.81 + ti * 1.27)
 
     # ==================================================================
     # (4) CENTRAL HIGH-BAY GYMNASIUM CORE (West MAC Z=16.65 / East Upper Gym Z=17.60)
@@ -855,13 +932,38 @@ def build_exterior_envelope(bank):
     bank.add_box("Ext_Walls", "brick", 37.17, 39.20, -39.80, -35.82, Z_GRADE, Z_SE_BRICK)
     bank.add_box("Ext_Limestone", "limestone", 37.23, 39.24, -39.84, -35.82, Z_SE_BRICK + 0.010, Z_SE_BRICK + 0.16)
     bank.add_box("Ext_FlatRoof", "tpo_white", 21.02, 36.75, -78.14, -36.02, Z_SE_BRICK - 0.55, Z_SE_BRICK - 0.35)
-    # Iconic Purdue "PERSISTENTLY PURSUING GIANT LEAPS" Climber Mural on South Brick Wall (V=-78.54, sv_04!)
+    # Iconic Purdue "PERSISTENTLY PURSUING GIANT LEAPS" Architectural Mural strictly on unobstructed brick (U=27.45..36.45, ZERO clip!)
     bank.add_quad("Ext_Signage", "mural_leaps",
-                  (24.80, -78.565, 1.40), (35.80, -78.565, 1.40),
-                  (35.80, -78.565, 9.10), (24.80, -78.565, 9.10), uv=True)
+                  (27.45, -78.565, 1.45), (36.45, -78.565, 1.45),
+                  (36.45, -78.565, 8.85), (27.45, -78.565, 8.85), uv=True)
     # Recessed Glazed Stair Connector between SE Brick Wing & South Wellness Pavilion (U=24.5..27.0, V=-86.5..-78.55, sv_04!)
-    add_curtainwall_v(bank, -86.50, -78.56, 27.05, Z_L1, Z_SE_BRICK - 0.30, ext_dir=1, n_cols=3, transoms=(3.4, 6.6))
-    bank.add_box("Ext_Limestone", "limestone", 24.48, 27.20, -86.52, -78.56, Z_SE_BRICK - 0.28, Z_SE_BRICK + 0.05)
+    add_curtainwall_v(bank, -86.50, -78.56, 27.05, Z_L1, Z_SE_BRICK - 0.28, ext_dir=1, n_cols=3, transoms=(3.4, 6.6))
+    bank.add_box("Ext_Limestone", "limestone", 24.48, 27.22, -86.52, -78.56, Z_SE_BRICK - 0.26, Z_SE_BRICK + 0.06)
+    bank.add_box("Ext_Limestone", "limestone", 27.15, 27.25, -86.52, -78.56, Z_SE_BRICK - 0.42, Z_SE_BRICK - 0.27)
+    bank.add_box("Ext_Limestone", "limestone", 26.62, 27.14, -86.62, -86.51, Z_GRADE, Z_SOUTH_WELL)
+    # REAL 3D Switchback Terrazzo & Steel Architectural Staircase inside SE Glazed Stair Link (visible through glass in ext_p03!)
+    bank.add_box("Int_Ceilings", "ceiling_white", 24.56, 26.95, -86.48, -78.62, Z_SE_BRICK - 0.48, Z_SE_BRICK - 0.36)
+    # Lower flight (V = -80.22 -> -84.58, U = 25.85..26.90, Z = 0.20 -> 2.78) + mid-landing (-86.35..-84.60, Z=2.78)
+    for sk in range(12):
+        sv0 = -80.22 - sk * (4.36 / 12.0)
+        sv1 = sv0 - (4.36 / 12.0)
+        sz0 = Z_L1 + sk * ((2.78 - Z_L1) / 12.0)
+        sz1 = sz0 + ((2.78 - Z_L1) / 12.0)
+        bank.add_box("Int_Stairs", "terrazzo_light", 25.85, 26.90, sv1, sv0, sz0, sz1)
+    bank.add_box("Int_Stairs", "terrazzo_light", 24.62, 26.92, -86.35, -84.60, 2.54, 2.78)
+    bank.add_rod("Int_Fixtures", "stainless", (25.92, -80.22, Z_L1 + 1.00), (25.92, -84.58, 3.78), r=0.024, segs=8)
+    bank.add_rod("Int_Fixtures", "stainless", (26.82, -80.22, Z_L1 + 1.00), (26.82, -84.58, 3.78), r=0.024, segs=8)
+    # Upper flight (V = -84.58 -> -80.22, U = 24.65..25.70, Z = 2.78 -> 5.35) + L2 landing (-80.20..-78.65, Z=5.35)
+    for sk in range(12):
+        sv0 = -84.58 + sk * (4.36 / 12.0)
+        sv1 = sv0 + (4.36 / 12.0)
+        sz0 = 2.78 + sk * ((5.35 - 2.78) / 12.0)
+        sz1 = sz0 + ((5.35 - 2.78) / 12.0)
+        bank.add_box("Int_Stairs", "terrazzo_light", 24.65, 25.70, sv0, sv1, sz0, sz1)
+    bank.add_box("Int_Stairs", "terrazzo_light", 24.62, 26.92, -80.20, -78.65, 5.10, 5.35)
+    bank.add_rod("Int_Fixtures", "stainless", (25.64, -84.60, 3.78), (25.64, -80.20, 6.35), r=0.024, segs=8)
+    bank.add_rod("Int_Fixtures", "stainless", (26.82, -86.25, 3.78), (26.82, -84.65, 3.78), r=0.024, segs=8)
+    bank.add_rod("Int_Fixtures", "stainless", (24.70, -86.25, 3.78), (26.82, -86.25, 3.78), r=0.024, segs=8)
 
     # ==================================================================
     # (6) SOUTH CANTILEVERED WELLNESS & ADMIN PAVILION (U=-12.87..+27.00, V=-95.2..-78.54, Z=10.05 m!)
@@ -869,11 +971,14 @@ def build_exterior_envelope(bank):
     # ==================================================================
     # Recessed dark basement clerestory ribbon (Z = 0.0..1.55 m, recessed inward to V = -93.40) + 6 cream limestone piers!
     add_curtainwall_u(bank, -12.20, 26.20, -93.40, Z_L1, 1.54, ext_dir=-1, n_cols=16)
+    add_curtainwall_v(bank, -93.18, -86.64, 26.40, Z_L1, 1.54, ext_dir=1, n_cols=4)
     for pu in (-12.25, -5.20, 2.20, 10.60, 18.60, 26.60):
         bank.add_box("Ext_Limestone", "limestone", pu - 0.35, pu + 0.35, -95.10, -93.30, Z_GRADE, 1.55)
-    # Cantilevered cream-limestone floor soffit & fascia (Z = 1.56..2.05) + upper cornice hood (Z = 9.25..10.05) — cleanly East of -12.65 West wall!
+    # Cantilevered cream-limestone floor soffit & fascia (Z = 1.56..2.05) + upper cornice hood (Z = 9.25..10.05) + East return bands (ZERO sky slot in ext_p03!)
     bank.add_box("Ext_Limestone", "limestone", -12.63, 27.00, -95.20, -93.20, 1.56, 2.05)
     bank.add_box("Ext_Limestone", "limestone", -12.63, 27.00, -95.20, -93.20, 9.25, Z_SOUTH_WELL)
+    bank.add_box("Ext_Limestone", "limestone", 26.52, 27.00, -93.18, -86.64, 1.56, 2.05)
+    bank.add_box("Ext_Limestone", "limestone", 26.52, 27.00, -93.18, -86.64, 9.25, Z_SOUTH_WELL)
     bank.add_box("Ext_Limestone", "limestone", -12.90, 27.04, -95.24, -86.56, Z_SOUTH_WELL + 0.01, Z_SOUTH_WELL + 0.16)
     bank.add_box("Ext_Limestone", "limestone", -12.90, 24.44, -86.54, -78.58, Z_SOUTH_WELL + 0.01, Z_SOUTH_WELL + 0.16)
     # End cheek frames (East U=26.20..27.00 glazed corner return! West U=-12.87..-12.10 limestone end wall w/ vertical slot!)
@@ -932,14 +1037,14 @@ def build_exterior_envelope(bank):
     bank.add_box("Ext_Limestone", "limestone", -44.60, -43.75, 26.85, 27.60, Z_GRADE, Z_WEST_PORT - 0.49)
     # Recessed soaring West Atrium Glass Curtain Wall (U = -43.55, V = 15.10..26.85, Z = 0.20..15.20)
     add_curtainwall_v(bank, 15.10, 26.85, -43.55, Z_L1, Z_WEST_PORT - 0.50, ext_dir=-1, n_cols=6, transoms=(2.55, 4.30, 7.60, 11.20))
-    # Dark-Fascia / Silver West Entrance Canopy bearing "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER" (sv_07!)
-    bank.add_box("Ext_Frames", "bronze_dark", -47.60, -43.55, 14.60, 25.80, 3.85, 4.55)
-    bank.add_box("Ext_Frames", "alum_silver", -47.64, -43.55, 14.58, 25.82, 4.56, 4.66)
+    # Dark-Fascia / Silver West Entrance Canopy bearing Exact 16:1 "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER" (sv_07!)
+    bank.add_box("Ext_Frames", "bronze_dark", -47.60, -43.55, 14.60, 25.80, 3.84, 4.56)
+    bank.add_box("Ext_Frames", "alum_silver", -47.64, -43.55, 14.58, 25.82, 4.57, 4.67)
     bank.add_quad("Ext_Signage", "sign_canopy_w",
-                  (-47.615, 25.60, 3.88), (-47.615, 14.80, 3.88),
-                  (-47.615, 14.80, 4.52), (-47.615, 25.60, 4.52), uv=True)
+                  (-47.615, 25.60, 3.86), (-47.615, 14.80, 3.86),
+                  (-47.615, 14.80, 4.54), (-47.615, 25.60, 4.54), uv=True)
     for py in (15.0, 25.4):
-        bank.add_cyl("Ext_Frames", "alum_silver", -47.20, py, 0.148, 3.84, 0.12, 0.12, segs=14)
+        bank.add_cyl("Ext_Frames", "alum_silver", -47.20, py, 0.148, 3.83, 0.12, 0.12, segs=14)
     # West Roundabout Concrete Entry Plaza strictly OUTSIDE West Portal (-44.65) & NW Angled Wing (-51.95)!
     west_plaza_poly = [
         (-53.80, 14.50), (-44.65, 14.50), (-44.65, 27.52), (-52.00, 57.10), (-53.80, 57.10),
@@ -956,7 +1061,9 @@ def build_exterior_envelope(bank):
                 dv_j = 0.16 * math.cos(bk * 1.8 + ti * 2.4)
                 rz_j = 0.25 + 0.11 * math.sin(bk * 2.9 + ti * 1.3)
                 ru_j = 0.38 + 0.13 * math.cos(bk * 1.6 + ti * 1.7)
-                bank.add_sphere("Ext_Landscaping", "juniper", -50.85 + du_j, ym + dv_j, 0.34 + rz_j * 0.72, ru_j, ru_j * 0.85, rz_j, u_segs=7, v_segs=5)
+                bank.add_sphere("Ext_Landscaping", "juniper", -50.85 + du_j, ym + dv_j, 0.34 + rz_j * 0.72,
+                                ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
+                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.67 + ti * 1.13)
 
     # NW Angled Glazed Feature Pavilion (follows exact GIS angle (-44.39, 27.58) -> (-51.71, 56.99) -> (-39.19, 60.11), Z = 13.55 m, sv_08!)
     # Inset flat TPO roof 0.44m from angled limestone fascia AND lift bottom 50mm above cornice bottom -> ZERO SAT!
@@ -1085,14 +1192,14 @@ def add_treadmill(bank, cu, cv, z0, face_east=True):
 
 
 def add_power_rack(bank, cu, cv, z0):
-    """Commercial Purdue black-and-gold power squat rack w/ Olympic barbell, weight plates & flat bench!"""
+    """Commercial Purdue black-and-gold power squat rack w/ Olympic barbell, weight plates & flat bench (ZERO SAT!)."""
     for du in (-0.65, 0.65):
         for dv in (-0.62, 0.62):
             bank.add_box("Int_Equipment", "iron", cu + du - 0.04, cu + du + 0.04, cv + dv - 0.04, cv + dv + 0.04, z0 + 0.02, z0 + 2.32)
-    # Top crossbars + pull-up bar
-    bank.add_box("Int_Equipment", "purdue_gold", cu - 0.68, cu + 0.68, cv - 0.66, cv - 0.58, z0 + 2.24, z0 + 2.34)
-    bank.add_box("Int_Equipment", "purdue_gold", cu - 0.68, cu + 0.68, cv + 0.58, cv + 0.66, z0 + 2.24, z0 + 2.34)
-    bank.add_rod("Int_Equipment", "chrome", (cu - 0.60, cv - 0.60, z0 + 2.28), (cu - 0.60, cv + 0.60, z0 + 2.28), r=0.018, segs=8)
+    # Top Purdue Gold crossbars seated cleanly ON TOP of the 4 black posts (10mm clear of 2.32 -> ZERO SAT!)
+    bank.add_box("Int_Equipment", "purdue_gold", cu - 0.69, cu + 0.69, cv - 0.66, cv - 0.58, z0 + 2.33, z0 + 2.43)
+    bank.add_box("Int_Equipment", "purdue_gold", cu - 0.69, cu + 0.69, cv + 0.58, cv + 0.66, z0 + 2.33, z0 + 2.43)
+    bank.add_rod("Int_Equipment", "chrome", (cu - 0.60, cv - 0.56, z0 + 2.38), (cu - 0.60, cv + 0.56, z0 + 2.38), r=0.018, segs=8)
     # Olympic chrome barbell + TRUE ROUND HORIZONTAL 45-lb & 25-lb black bumper plates!
     bank.add_rod("Int_Equipment", "chrome", (cu + 0.58, cv - 1.08, z0 + 1.18), (cu + 0.58, cv + 1.08, z0 + 1.18), r=0.016, segs=10)
     for (pv0, pv1, pr) in ((-0.88, -0.83, 0.225), (-0.81, -0.77, 0.190), (0.77, 0.81, 0.190), (0.83, 0.88, 0.225)):
@@ -1121,17 +1228,35 @@ def add_spin_bike(bank, cu, cv, z0, face_east=True):
 
 
 def add_potted_plant(bank, cu, cv, z0, scale=1.0):
-    """Architectural indoor planter with cylindrical stone pot & organic multi-cluster leafy crown (ZERO SAT!)."""
-    bank.add_cyl("Int_FurnWood", "planter_pot", cu, cv, z0 + 0.02, z0 + 0.56 * scale, 0.24 * scale, 0.30 * scale, segs=16)
-    bank.add_cyl("Int_FurnWood", "mulch", cu, cv, z0 + 0.568 * scale, z0 + 0.59 * scale, 0.26 * scale, 0.26 * scale, segs=12)
-    for k in range(6):
-        ang = 2.0 * math.pi * k / 6.0 + 0.17 * k
-        rr = (0.20 + 0.05 * (k % 2)) * scale
-        hz = z0 + (0.86 + 0.16 * (k % 3)) * scale
-        bank.add_sphere("Int_FurnWood", "plant_leaf", cu + rr * math.cos(ang), cv + rr * math.sin(ang), hz,
-                        (0.18 + 0.02 * (k % 2)) * scale, (0.17 + 0.02 * ((k + 1) % 2)) * scale, (0.21 + 0.03 * (k % 3)) * scale,
-                        u_segs=8 + (k % 2), v_segs=6)
-    bank.add_sphere("Int_FurnWood", "plant_leaf", cu, cv, z0 + 1.24 * scale, 0.22 * scale, 0.22 * scale, 0.24 * scale, u_segs=9, v_segs=6)
+    """Architectural indoor parlor palm planter w/ tapered stone pot, multi-stem trunk & 14 arching leafy fronds (ZERO SAT!)."""
+    bank.add_cyl("Int_FurnWood", "planter_pot", cu, cv, z0 + 0.02, z0 + 0.54 * scale, 0.22 * scale, 0.29 * scale, segs=18)
+    bank.add_cyl("Int_FurnWood", "mulch", cu, cv, z0 + 0.548 * scale, z0 + 0.57 * scale, 0.25 * scale, 0.25 * scale, segs=12)
+    # 3 slender slightly splayed walnut palm canes rising cleanly from the soil
+    for sk in range(3):
+        sa = sk * 2.094 + 0.35
+        h_s = (0.86 + 0.14 * sk) * scale
+        bank.add_rod("Int_FurnWood", "walnut",
+                     (cu + 0.04 * scale * math.cos(sa), cv + 0.04 * scale * math.sin(sa), z0 + 0.56 * scale),
+                     (cu + 0.10 * scale * math.cos(sa), cv + 0.10 * scale * math.sin(sa), z0 + h_s),
+                     r=0.020 * scale, segs=7)
+    # 14 gracefully arching elongated lancet leaf fronds in 2 tiers (golden-angle azimuths -> ZERO parallel-plane SAT!)
+    for k in range(14):
+        ang = k * 2.399963 + 0.21
+        ca, sa = math.cos(ang), math.sin(ang)
+        tu, tv = -sa, ca
+        tier = 0 if k < 8 else 1
+        r0 = (0.06 if tier == 0 else 0.04) * scale
+        r_mid = (0.38 + 0.06 * (k % 3) if tier == 0 else 0.26 + 0.05 * (k % 2)) * scale
+        r_tip = (0.64 + 0.08 * (k % 3) if tier == 0 else 0.46 + 0.06 * (k % 2)) * scale
+        z_base = z0 + (0.82 + 0.04 * (k % 3) if tier == 0 else 1.06 + 0.05 * (k % 3)) * scale
+        z_mid = z_base + (0.28 + 0.05 * (k % 2) if tier == 0 else 0.38 + 0.04 * (k % 2)) * scale
+        z_tip = z_mid - (0.14 if tier == 0 else 0.06) * scale
+        w_mid = (0.105 if tier == 0 else 0.085) * scale
+        p_base = (cu + r0 * ca, cv + r0 * sa, z_base)
+        p_ml = (cu + r_mid * ca - w_mid * tu, cv + r_mid * sa - w_mid * tv, z_mid - 0.015 * scale)
+        p_mr = (cu + r_mid * ca + w_mid * tu, cv + r_mid * sa + w_mid * tv, z_mid + 0.015 * scale)
+        p_tip = (cu + r_tip * ca, cv + r_tip * sa, z_tip)
+        bank.add_poly("Int_FurnWood", "plant_leaf", [p_base, p_ml, p_tip, p_mr], smooth=True)
 
 
 def add_lounge_sofa(bank, cu, cv, z0, length=2.2, face_dir=1, mat="lounge_charcoal", along_u=True):
@@ -1156,52 +1281,69 @@ def add_lounge_sofa(bank, cu, cv, z0, length=2.2, face_dir=1, mat="lounge_charco
 
 def add_climbing_pinnacle(bank, cu, cv, z0):
     """
-    Signature 55-FOOT CONTINUOUS LOFTED NATURAL-ROCK CLIMBING PINNACLE (Z = 0.20..14.6 m, 1:1 to architect_east_entry_reference.jpg!)
-    Directly visible through the soaring East Atrium glass curtain wall!
-    Single continuous 10-ring x 14-vertex sculpted angular sandstone rock formation with natural overhangs,
-    color-varied rock strata, 96 colorful climbing holds embedded strictly ON rock facets, & hanging top-rope belay lines!
+    Signature 55-FOOT CONTINUOUS SUBDIVIDED NATURAL-ROCK CLIMBING PINNACLE (Z = 0.20..15.26 m, flush to Atrium ceiling!)
+    Single continuous 18-strata x 22-ridge smooth-shaded stratified natural sandstone rock formation with organic
+    overhangs, 108 colorful climbing holds, flush ceiling top-rope anchor rails & hanging belay lines!
     """
     # Deep black foam crash-pad apron surrounding the climbing spire base (strictly above terrazzo!)
     bank.add_box("Int_Climbing", "crash_mat", cu - 4.8, cu + 4.8, cv - 8.2, cv + 8.2, z0 + 0.028, z0 + 0.34)
-    # Continuous lofted faceted natural sandstone rock spire (10 elevation strata, 14 angular ridges -> ZERO wedding-cake steps!)
+    # Continuous subdivided 18-strata x 22-ridge natural sandstone rock spire reaching cleanly into sloped Atrium ceiling!
     strata = [
         # (z, ru, rv, du, dv)
-        (0.35, 3.65, 6.20,  0.00,  0.00),
-        (1.90, 3.35, 5.75,  0.22,  0.15),
-        (3.55, 3.70, 5.55,  0.40,  0.22),  # lower East overhang!
-        (5.25, 3.15, 5.05,  0.10, -0.10),
-        (6.95, 3.55, 4.90, -0.22, -0.25),  # dramatic mid-height bulge & dihedral!
-        (8.65, 3.00, 4.35,  0.18,  0.05),
-        (10.35, 2.55, 3.85,  0.12,  0.12),
-        (11.95, 2.25, 3.35, -0.08, -0.05),
-        (13.35, 1.80, 2.65, -0.05,  0.02),
-        (14.38, 1.25, 1.90,  0.00,  0.00),
+        (0.35, 3.68, 6.22,  0.00,  0.00),
+        (1.22, 3.52, 5.98,  0.12,  0.08),
+        (2.10, 3.38, 5.75,  0.24,  0.15),
+        (2.98, 3.58, 5.66,  0.34,  0.20),
+        (3.86, 3.72, 5.52,  0.38,  0.18),  # lower East overhang!
+        (4.74, 3.35, 5.26,  0.20,  0.02),
+        (5.62, 3.16, 5.04,  0.06, -0.12),
+        (6.50, 3.44, 4.96, -0.14, -0.22),
+        (7.38, 3.56, 4.84, -0.20, -0.24),  # mid-height dihedral & bulge!
+        (8.26, 3.22, 4.56,  0.02, -0.08),
+        (9.14, 2.94, 4.28,  0.16,  0.06),
+        (10.02, 2.68, 3.96, 0.14,  0.11),
+        (10.90, 2.48, 3.68, 0.04,  0.06),
+        (11.78, 2.28, 3.36, -0.06, -0.04),
+        (12.66, 2.02, 2.98, -0.08, -0.02),
+        (13.54, 1.74, 2.58, -0.04,  0.02),
+        (14.42, 1.44, 2.14,  0.00,  0.00),
+        (15.26, 1.18, 1.76,  0.00,  0.00),  # meets sloped Atrium ceiling cleanly!
     ]
-    n_sides = 14
+    n_sides = 22
+    g = bank._grp("Int_Climbing")
+    ring_idx = []
     rings = []
     for ri, (zs, ru, rv, du, dv) in enumerate(strata):
-        ring = []
+        r_pts = []
+        r_ids = []
         for k in range(n_sides):
-            a = 2.0 * math.pi * k / n_sides + 0.12 * math.sin(ri * 0.9)
-            crag = 1.0 + 0.16 * math.sin(k * 3.0 + ri * 1.4) + 0.09 * math.cos(k * 5.0 - ri * 1.1)
-            ring.append((cu + du + ru * crag * math.cos(a), cv + dv + rv * crag * math.sin(a), zs))
-        rings.append(ring)
-    # Stitch continuous angular rock cliff facets (alternating warm sandstone & shaded crevice rock!)
+            a = 2.0 * math.pi * k / n_sides + 0.06 * math.sin(ri * 0.65)
+            crag = (1.0 + 0.12 * math.sin(k * 3.0 + ri * 0.85)
+                    + 0.06 * math.cos(k * 5.0 - ri * 0.72)
+                    + 0.03 * math.sin(k * 7.0 + ri * 1.1))
+            pt = (cu + du + ru * crag * math.cos(a), cv + dv + rv * crag * math.sin(a), zs)
+            r_pts.append(pt)
+            r_ids.append(len(g["verts"]))
+            g["verts"].append(to_world(*pt))
+        rings.append(r_pts)
+        ring_idx.append(r_ids)
+    # Shared-vertex smooth-shaded geological sandstone strata bands (ZERO checkerboard & ZERO blocky flat steps!)
     for ri in range(len(rings) - 1):
-        r0, r1 = rings[ri], rings[ri + 1]
+        i0, i1 = ring_idx[ri], ring_idx[ri + 1]
+        rmat = "rock_pinnacle" if (ri % 4 != 2) else "rock_accent"
         for k in range(n_sides):
             nk = (k + 1) % n_sides
-            rmat = "rock_pinnacle" if ((ri + k) % 3 != 0) else "rock_accent"
-            # Two crisp rock triangles per facet for true jagged crag relief!
-            bank.add_poly("Int_Climbing", rmat, [r0[k], r0[nk], r1[nk]], smooth=False)
-            bank.add_poly("Int_Climbing", rmat, [r0[k], r1[nk], r1[k]], smooth=False)
+            u0_t, u1_t = k / n_sides, (k + 1) / n_sides
+            v0_t, v1_t = ri / len(rings), (ri + 1) / len(rings)
+            bank._add_indexed("Int_Climbing", rmat, (i0[k], i0[nk], i1[nk], i1[k]),
+                              [(u0_t, v0_t), (u1_t, v0_t), (u1_t, v1_t), (u0_t, v1_t)], smooth=True)
     bank.add_poly("Int_Climbing", "rock_pinnacle", rings[-1], smooth=False)
-    # 96 Vibrant Climbing Holds studded cleanly ON the East, South & West rock facets!
+    # Vibrant Climbing Holds studded cleanly ON the rock spire faces (unique yaw_off -> ZERO SAT!)
     hold_mats = ["hold_red", "hold_gold", "hold_blue", "hold_green"]
-    for ri in range(len(rings) - 1):
+    for ri in range(1, len(rings) - 2):
         r0, r1 = rings[ri], rings[ri + 1]
         for k in range(n_sides):
-            if (ri + k) % 2 == 0 or k in (0, 1, 2, 11, 12, 13):
+            if (ri * 5 + k * 3) % 4 == 0:
                 p0, p1 = r0[k], r1[(k + 1) % n_sides]
                 hx = 0.5 * (p0[0] + p1[0])
                 hy = 0.5 * (p0[1] + p1[1])
@@ -1210,19 +1352,20 @@ def add_climbing_pinnacle(bank, cu, cv, z0):
                 dl = max(0.1, math.hypot(du_o, dv_o))
                 bank.add_sphere("Int_Climbing", hold_mats[(ri * 3 + k) % 4],
                                 hx + 0.08 * du_o / dl, hy + 0.08 * dv_o / dl, hz,
-                                0.13, 0.11, 0.09, u_segs=6, v_segs=5)
-    # Overhead steel top-rope belay anchor beam + 6 hanging climbing ropes down the East & South faces!
-    bank.add_box("Int_Fixtures", "truss_gray", cu - 1.5, cu + 3.6, cv - 4.5, cv + 4.5, 14.42, 14.62)
+                                0.12, 0.10, 0.08, u_segs=6, v_segs=5, yaw_off=ri * 0.77 + k * 1.13)
+    # Sleek flush brushed-steel top-rope anchor rails tucked cleanly against Atrium ceiling (NO hovering dark slab!)
+    bank.add_rod("Int_Fixtures", "alum_silver", (cu + 2.95, cv - 4.0, 15.16), (cu + 2.95, cv + 4.0, 15.16), r=0.055, segs=12)
+    bank.add_rod("Int_Fixtures", "alum_silver", (cu - 1.20, cv - 3.6, 15.16), (cu - 1.20, cv + 3.6, 15.16), r=0.055, segs=12)
     for rk in range(6):
         ry = cv - 3.6 + rk * 1.44
-        bank.add_rod("Int_Climbing", hold_mats[rk % 4], (cu + 3.45, ry, 0.45), (cu + 2.95, ry, 14.40), r=0.015, segs=6)
+        bank.add_rod("Int_Climbing", hold_mats[rk % 4], (cu + 3.45, ry, 0.45), (cu + 2.95, ry, 15.14), r=0.015, segs=6)
     # Companion 12-ft Bouldering Wall (V = +36.5..+41.5, U = +22..+35, Z = 0.20..3.90 m!)
     bank.add_box("Int_Climbing", "crash_mat", 22.0, 35.0, 35.8, 39.2, z0 + 0.028, z0 + 0.34)
     bank.add_box("Int_Climbing", "rock_accent", 22.2, 34.8, 39.25, 41.20, z0 + 0.030, z0 + 3.85)
     for bk in range(24):
         bx = 22.8 + (bk % 12) * 1.05
         bz = 0.90 + (bk // 12) * 1.45 + (bk % 3) * 0.22
-        bank.add_sphere("Int_Climbing", hold_mats[bk % 4], bx, 39.14, bz, 0.12, 0.09, 0.08, u_segs=6, v_segs=5)
+        bank.add_sphere("Int_Climbing", hold_mats[bk % 4], bx, 39.14, bz, 0.12, 0.09, 0.08, u_segs=6, v_segs=5, yaw_off=bk * 0.91)
     # Crisp Illuminated "THE PINNACLE" Wayfinding Sign above the Bouldering Wall
     bank.add_box("Int_FurnWood", "iron", 25.0, 32.0, 39.15, 39.24, 4.10, 5.45)
     bank.add_quad("Int_Signage", "sign_climb", (31.90, 39.13, 4.18), (25.10, 39.13, 4.18),
@@ -1253,12 +1396,17 @@ def add_locker_restroom_suite(bank, u0, u1, v0, v1, z0):
             bank.add_box("Int_Fixtures", "iron", lu + 1.50, lu + 1.85, bv - 0.04, bv + 0.04, z0 + 0.026, z0 + 0.435)
     # Clean white acoustic ceiling below L2 maple deck (eliminating raw maple ceiling underside in int_10!)
     bank.add_box("Int_Ceilings", "ceiling_white", u0 - 0.02, u1 + 0.02, v0 - 0.02, v1 + 0.02, 4.96, 5.04)
-    # Triple-Basin Quartz & Walnut Vanity w/ 3 TRUE 3D Hollow Recessed White Porcelain Basins + Goosenecks + Mirror + Soap/Towel!
+    # Triple-Basin Quartz & Walnut Vanity w/ Flush Walnut Apron (ZERO black floating gap!) & 3 TRUE 3D Hollow Recessed Basins!
     vx0, vx1 = u1 - 0.72, u1 - 0.05
     vc = 0.5 * (v0 + v1) - 1.5
     vy0, vy1 = vc - 2.20, vc + 2.20
     zv = z0 + 0.86
-    bank.add_box("Int_FurnWood", "walnut", vx0 + 0.06, vx1, vy0, vy1, z0 + 0.11, zv - 0.20)
+    bank.add_box("Int_FurnWood", "walnut", vx0 + 0.06, vx1, vy0, vy1, z0 + 0.11, zv - 0.19)
+    # Flush upper walnut front apron & end cheeks (8mm below zv-0.036 quartz underside -> ZERO SAT & ZERO dark void!)
+    bank.add_box("Int_FurnWood", "walnut", vx0 + 0.06, vx0 + 0.12, vy0, vy1, zv - 0.182, zv - 0.044)
+    bank.add_box("Int_FurnWood", "walnut", vx0 + 0.128, vx1, vy0, vy0 + 0.06, zv - 0.182, zv - 0.044)
+    bank.add_box("Int_FurnWood", "walnut", vx0 + 0.128, vx1, vy1 - 0.06, vy1, zv - 0.182, zv - 0.044)
+    bank.add_box("Int_FurnWood", "walnut", vx1 - 0.08, vx1, vy0 + 0.068, vy1 - 0.068, zv - 0.182, zv - 0.044)
     bank.add_box("Int_FurnWood", "iron", vx0 + 0.12, vx1, vy0 + 0.02, vy1 - 0.02, z0 + 0.026, z0 + 0.105)
     sink_vs = [vc - 1.40, vc, vc + 1.40]
     cur_v = vy0 - 0.02
@@ -1374,8 +1522,9 @@ def build_interior(bank):
         bank.add_cyl("Int_Chairs", "iron", mu, 25.35, Z_L1 + 0.02, Z_L1 + 0.46, 0.035, 0.035, segs=10)
         bank.add_box("Int_Chairs", "lounge_charcoal", mu - 0.24, mu + 0.24, 25.12, 25.58, Z_L1 + 0.465, Z_L1 + 0.54)
         bank.add_box("Int_Chairs", "lounge_charcoal", mu - 0.24, mu + 0.24, 25.52, 25.60, Z_L1 + 0.545, Z_L1 + 0.96)
-    # Welcome Wall & Directory Kiosk behind Member Services
-    bank.add_box("Int_Walls", "plaster_warm", 6.5, 17.0, 27.6, 28.0, Z_L1 + 0.02, Z_L1 + 4.40)
+    # Welcome Wall & Directory Kiosk behind Member Services (grounded at Z_L1 - 0.02 -> ZERO floor gap!)
+    bank.add_box("Int_Walls", "plaster_warm", 6.5, 17.0, 27.6, 28.0, Z_L1 - 0.02, Z_L1 + 4.40)
+    bank.add_box("Int_FurnWood", "iron", 6.5, 17.0, 27.56, 27.59, Z_L1 + 0.02, Z_L1 + 0.14)
     bank.add_quad("Int_Signage", "sign_welcome",
                   (7.2, 27.58, Z_L1 + 2.35), (16.3, 27.58, Z_L1 + 2.35),
                   (16.3, 27.58, Z_L1 + 3.95), (7.2, 27.58, Z_L1 + 3.95), uv=True)
@@ -1397,17 +1546,26 @@ def build_interior(bank):
     for bu_b in (-18.0, -17.0, -16.0):
         bank.add_box("Int_Fixtures", "iron", bu_b - 0.12, bu_b + 0.12, 24.95, 25.25, Z_L1 + 1.10, Z_L1 + 1.32)
         bank.add_cyl("Int_Fixtures", "chrome", bu_b, 25.10, Z_L1 + 1.328, Z_L1 + 1.62, 0.08, 0.10, segs=12)
-    bank.add_box("Int_Walls", "plaster_warm", -22.0, -12.0, 28.2, 28.6, Z_L1 + 0.02, Z_L1 + 4.30)
+    bank.add_box("Int_Walls", "plaster_warm", -22.0, -12.0, 28.2, 28.6, Z_L1 - 0.02, Z_L1 + 4.30)
+    bank.add_box("Int_FurnWood", "iron", -22.0, -12.0, 28.16, 28.19, Z_L1 + 0.02, Z_L1 + 0.14)
     bank.add_quad("Int_Signage", "sign_bistro", (-20.8, 28.18, Z_L1 + 2.15), (-13.2, 28.18, Z_L1 + 2.15),
                   (-13.2, 28.18, Z_L1 + 3.85), (-20.8, 28.18, Z_L1 + 3.85), uv=True)
-    # Bistro cafe tables, modern Atrium lounge seating clusters & lush potted indoor palms!
+    # Bistro cafe tables w/ Grounded Contoured Pedestal Cafe Chairs (base plate, footrest ring, contoured backrest!)
     for (lu, lv) in ((-28.0, 22.0), (-24.0, 22.0), (-18.0, 20.5), (-13.5, 20.5), (-6.0, 22.0)):
         bank.add_cyl("Int_Tables", "iron", lu, lv, Z_L1 + 0.02, Z_L1 + 0.05, 0.30, 0.25, segs=14)
         bank.add_cyl("Int_Tables", "iron", lu, lv, Z_L1 + 0.058, Z_L1 + 0.74, 0.045, 0.045, segs=12)
         bank.add_cyl("Int_Tables", "oak_warm", lu, lv, Z_L1 + 0.746, Z_L1 + 0.79, 0.56, 0.56, segs=22)
-        for sa in (0.0, 1.57, 3.14, 4.71):
-            bank.add_cyl("Int_Chairs", "lounge_charcoal", lu + 0.80 * math.cos(sa), lv + 0.80 * math.sin(sa), Z_L1 + 0.42, Z_L1 + 0.48, 0.22, 0.22, segs=14)
-            bank.add_cyl("Int_Chairs", "chrome", lu + 0.80 * math.cos(sa), lv + 0.80 * math.sin(sa), Z_L1 + 0.02, Z_L1 + 0.415, 0.025, 0.025, segs=10)
+        for sa in (0.0, 1.5708, 3.1416, 4.7124):
+            ca, sna = math.cos(sa), math.sin(sa)
+            su_c, sv_c = lu + 0.84 * ca, lv + 0.84 * sna
+            bank.add_cyl("Int_Chairs", "chrome", su_c, sv_c, Z_L1 + 0.02, Z_L1 + 0.044, 0.21, 0.17, segs=14)
+            bank.add_cyl("Int_Chairs", "chrome", su_c, sv_c, Z_L1 + 0.050, Z_L1 + 0.42, 0.030, 0.030, segs=10)
+            bank.add_cyl("Int_Chairs", "chrome", su_c, sv_c, Z_L1 + 0.17, Z_L1 + 0.19, 0.15, 0.15, segs=14)
+            bank.add_cyl("Int_Chairs", "lounge_charcoal", su_c, sv_c, Z_L1 + 0.428, Z_L1 + 0.495, 0.23, 0.23, segs=16)
+            # Contoured backrest facing table center
+            tx_c, ty_c = (-sna, ca), (ca, sna)
+            bank.add_local_box("Int_Chairs", "lounge_charcoal", (su_c, sv_c, Z_L1), tx_c, ty_c,
+                               -0.20, 0.20, 0.16, 0.23, 0.505, 0.84)
     # Tailored Purdue Gold & Charcoal Lounge Seating Clusters in Central Atrium & NW Glazed Lounge!
     for (su, sv) in ((-26.0, 33.0), (-12.0, 33.0), (12.0, 33.0), (-43.0, 44.0)):
         add_lounge_sofa(bank, su, sv - 1.5, Z_L1, length=2.4, face_dir=1, mat="lounge_charcoal", along_u=True)
@@ -1436,10 +1594,51 @@ def build_interior(bank):
     for rv in (10.26, 12.94):
         bank.add_rod("Int_Fixtures", "stainless", (-6.0, rv, Z_L1 + 1.02), (1.2, rv, Z_L2 + 1.02), r=0.026, segs=10)
         bank.add_quad("Int_Glass", "glass_int", (-6.0, rv, Z_L1 + 0.12), (1.2, rv, Z_L2 + 0.12), (1.2, rv, Z_L2 + 0.96), (-6.0, rv, Z_L1 + 0.96))
-    # L2 Atrium Mezzanine Bridge (starts cleanly at top of monumental stair U=+1.26..+20.80, ZERO overlap!)
+    # L2 Atrium Mezzanine Bridge (starts cleanly at top of monumental stair U=+1.26..+20.80, FULLY GUARDED on North, South & West!)
     bank.add_box("Int_Floors", "terrazzo_light", 1.26, 20.80, 8.95, 13.20, Z_L2 - 0.30, Z_L2)
-    bank.add_rod("Int_Fixtures", "stainless", (1.26, 13.12, Z_L2 + 1.04), (20.8, 13.12, Z_L2 + 1.04), r=0.028, segs=10)
-    bank.add_quad("Int_Glass", "glass_int", (1.26, 13.12, Z_L2 + 0.04), (20.8, 13.12, Z_L2 + 0.04), (20.8, 13.12, Z_L2 + 1.00), (1.26, 13.12, Z_L2 + 1.00))
+    # North guardrail (facing Atrium) + stanchion posts
+    bank.add_rod("Int_Fixtures", "stainless", (1.26, 13.12, Z_L2 + 1.04), (20.80, 13.12, Z_L2 + 1.04), r=0.028, segs=10)
+    bank.add_quad("Int_Glass", "glass_int", (1.26, 13.12, Z_L2 + 0.04), (20.80, 13.12, Z_L2 + 0.04), (20.80, 13.12, Z_L2 + 1.00), (1.26, 13.12, Z_L2 + 1.00))
+    for gp_u in (1.35, 5.20, 9.10, 13.00, 16.90, 20.70):
+        bank.add_cyl("Int_Fixtures", "stainless", gp_u, 13.12, Z_L2 + 0.02, Z_L2 + 1.04, 0.022, 0.022, segs=8)
+    # South guardrail (sealing 4.5m cliff drop-off facing Feature Gym in int_p06!) + West return guardrail
+    bank.add_rod("Int_Fixtures", "stainless", (1.32, 9.03, Z_L2 + 1.04), (20.72, 9.03, Z_L2 + 1.04), r=0.028, segs=10)
+    bank.add_quad("Int_Glass", "glass_int", (1.32, 9.03, Z_L2 + 0.04), (20.72, 9.03, Z_L2 + 0.04), (20.72, 9.03, Z_L2 + 1.00), (1.32, 9.03, Z_L2 + 1.00))
+    for gp_u in (1.35, 5.20, 9.10, 13.00, 16.90, 20.70):
+        bank.add_cyl("Int_Fixtures", "stainless", gp_u, 9.03, Z_L2 + 0.02, Z_L2 + 1.04, 0.022, 0.022, segs=8)
+    bank.add_rod("Int_Fixtures", "stainless", (1.32, 9.03, Z_L2 + 1.04), (1.32, 10.22, Z_L2 + 1.04), r=0.028, segs=10)
+    bank.add_quad("Int_Glass", "glass_int", (1.32, 9.03, Z_L2 + 0.04), (1.32, 10.22, Z_L2 + 0.04), (1.32, 10.22, Z_L2 + 1.00), (1.32, 9.03, Z_L2 + 1.00))
+    # Watertight Atrium-to-MAC & Atrium-to-Feature-Gym Glass/Plaster Partition Wall along V = 8.52..8.78 (ZERO floor crack in int_p06!)
+    bank.add_box("Int_Floors", "terrazzo_light", -34.55, 20.65, 8.47, 8.83, Z_FL_BOT, Z_L1)
+    # MAC North Atrium Wall (U = -34.53..-6.15): grounded knee wall + cased glass entry door (-14.0..-10.8) + mullioned spectator viewing glass!
+    bank.add_box("Int_Walls", "plaster_white", -34.53, -14.00, 8.52, 8.78, Z_L1 - 0.02, Z_L1 + 1.15)
+    bank.add_box("Int_Walls", "plaster_white", -10.80, -6.15, 8.52, 8.78, Z_L1 - 0.02, Z_L1 + 1.15)
+    bank.add_box("Int_FurnWood", "iron", -34.48, -14.02, 8.79, 8.82, Z_L1 + 0.02, Z_L1 + 0.14)
+    bank.add_box("Int_FurnWood", "iron", -10.78, -6.17, 8.79, 8.82, Z_L1 + 0.02, Z_L1 + 0.14)
+    add_cased_double_door_u(bank, -14.00, -10.80, 8.65, Z_L1, h=2.55, thick=0.26, open_deg=22.0, mat_leaf="oak_warm", glazed=True)
+    # Full-height spectator glass ribbon overlooking MAC soccer court (Z = Z_L1+1.16..Z_L3-0.38)
+    bank.add_box("Int_Fixtures", "alum_silver", -34.50, -14.00, 8.58, 8.72, Z_L1 + 1.155, Z_L1 + 1.24)
+    bank.add_box("Int_Fixtures", "alum_silver", -10.80, -6.15, 8.58, 8.72, Z_L1 + 1.155, Z_L1 + 1.24)
+    bank.add_box("Int_Fixtures", "alum_silver", -34.50, -6.15, 8.58, 8.72, Z_L3 - 0.46, Z_L3 - 0.38)
+    for mu_m in (-31.0, -27.5, -24.0, -20.5, -17.0, -14.0, -10.8, -8.5):
+        z_mb = (Z_L1 + 1.248) if mu_m not in (-14.0, -10.8) else (Z_L1 + 2.56)
+        bank.add_box("Int_Fixtures", "alum_silver", mu_m - 0.04, mu_m + 0.04, 8.58, 8.72, z_mb, Z_L3 - 0.47)
+    bank.add_quad("Int_Glass", "glass_int", (-34.44, 8.65, Z_L1 + 1.25), (-14.05, 8.65, Z_L1 + 1.25), (-14.05, 8.65, Z_L3 - 0.47), (-34.44, 8.65, Z_L3 - 0.47))
+    bank.add_quad("Int_Glass", "glass_int", (-10.75, 8.65, Z_L1 + 1.25), (-6.20, 8.65, Z_L1 + 1.25), (-6.20, 8.65, Z_L3 - 0.47), (-10.75, 8.65, Z_L3 - 0.47))
+    bank.add_quad("Int_Glass", "glass_int", (-13.95, 8.65, Z_L1 + 2.57), (-10.85, 8.65, Z_L1 + 2.57), (-10.85, 8.65, Z_L3 - 0.47), (-13.95, 8.65, Z_L3 - 0.47))
+    # Feature Gym North Atrium Wall (U = -5.85..+20.63): grounded plaster wall w/ cased double door (6.0..9.6) + L2 glazed overlook!
+    bank.add_box("Int_Walls", "plaster_white", -5.85, 6.00, 8.52, 8.78, Z_L1 - 0.02, Z_L2 - 0.02)
+    bank.add_box("Int_Walls", "plaster_white", 9.60, 20.63, 8.52, 8.78, Z_L1 - 0.02, Z_L2 - 0.02)
+    bank.add_box("Int_Walls", "plaster_white", 6.00, 9.60, 8.52, 8.78, Z_L1 + 2.56, Z_L2 - 0.02)
+    bank.add_box("Int_FurnWood", "iron", -5.83, 5.98, 8.79, 8.82, Z_L1 + 0.02, Z_L1 + 0.14)
+    bank.add_box("Int_FurnWood", "iron", 9.62, 20.63, 8.79, 8.82, Z_L1 + 0.02, Z_L1 + 0.14)
+    add_cased_double_door_u(bank, 6.00, 9.60, 8.65, Z_L1, h=2.55, thick=0.26, open_deg=26.0, mat_leaf="oak_warm", glazed=True)
+    # Upper L2 glass spectator ribbon along V = 8.65 facing Feature Gym (Z = Z_L2..Z_L3-0.38)
+    bank.add_box("Int_Fixtures", "alum_silver", -5.85, 20.65, 8.58, 8.72, Z_L2 - 0.01, Z_L2 + 0.08)
+    bank.add_box("Int_Fixtures", "alum_silver", -5.85, 20.65, 8.58, 8.72, Z_L3 - 0.46, Z_L3 - 0.38)
+    for mu_f in (-2.0, 2.0, 6.0, 10.0, 14.0, 18.0):
+        bank.add_box("Int_Fixtures", "alum_silver", mu_f - 0.04, mu_f + 0.04, 8.58, 8.72, Z_L2 + 0.088, Z_L3 - 0.47)
+    bank.add_quad("Int_Glass", "glass_int", (-5.80, 8.65, Z_L2 + 0.09), (20.60, 8.65, Z_L2 + 0.09), (20.60, 8.65, Z_L3 - 0.47), (-5.80, 8.65, Z_L3 - 0.47))
 
     # SIGNATURE ELEVATED SUSPENDED INDOOR ATRIUM JOGGING TRACK (Z = 8.40 m, 100% UNOBSTRUCTED, Purdue Gold & Charcoal Lanes!)
     Z_TRK = 8.40
@@ -1474,13 +1673,15 @@ def build_interior(bank):
     # ------------------------------------------------------------------
     # (3) NORTH HISTORIC GYMNASIUM — GOLD & BLACK GYMS (4 Full Hardwood Courts + Exposed Trusses!)
     # ------------------------------------------------------------------
-    # Partition wall separating Atrium from Gold & Black Gyms (V = 42.65..43.00) tightly sealed to East & West walls!
-    bank.add_box("Int_Walls", "plaster_white", -38.80, -14.00, 42.65, 43.00, Z_L1 + 0.01, Z_NORTH_GYM - 0.56)
-    bank.add_box("Int_Walls", "plaster_white", -8.00, 10.00, 42.65, 43.00, Z_L1 + 0.01, Z_NORTH_GYM - 0.56)
-    bank.add_box("Int_Walls", "plaster_white", 16.00, 39.46, 42.65, 43.00, Z_L1 + 0.01, Z_NORTH_GYM - 0.56)
+    # Partition wall separating Atrium from Gold & Black Gyms (V = 42.65..43.00) tightly sealed to East (39.62!) & West walls + cased double doors!
+    bank.add_box("Int_Walls", "plaster_white", -38.80, -14.00, 42.65, 43.00, Z_L1 - 0.02, Z_NORTH_GYM - 0.56)
+    bank.add_box("Int_Walls", "plaster_white", -8.00, 10.00, 42.65, 43.00, Z_L1 - 0.02, Z_NORTH_GYM - 0.56)
+    bank.add_box("Int_Walls", "plaster_white", 16.00, 39.62, 42.65, 43.00, Z_L1 - 0.02, Z_NORTH_GYM - 0.56)
+    # Seal 5cm corner daylight seam between Atrium partition (V=43.00) and East Gym brick wall (V=43.05) -> ZERO slit in int_05!
+    bank.add_box("Int_Walls", "plaster_white", 39.44, 39.74, 43.01, 43.04, Z_L1 - 0.02, Z_NORTH_GYM - 0.56)
     for (pu0, pu1) in ((-14.0, -8.0), (10.0, 16.0)):
-        bank.add_box("Int_Walls", "plaster_white", pu0, pu1, 42.65, 43.00, Z_L1 + 3.20, Z_NORTH_GYM - 0.56)
-        bank.add_box("Int_Fixtures", "alum_silver", pu0, pu1, 42.60, 43.05, Z_L1 + 3.08, Z_L1 + 3.20)
+        bank.add_box("Int_Walls", "plaster_white", pu0, pu1, 42.65, 43.00, Z_L1 + 3.00, Z_NORTH_GYM - 0.56)
+        add_cased_double_door_u(bank, pu0, pu1, 42.825, Z_L1, h=2.98, thick=0.35, open_deg=25.0, mat_leaf="oak_warm", glazed=True)
     # 4 Full-Size Gleaming Maple Hardwood Basketball/Volleyball Courts side-by-side (U = -28, -9.5, +9.5, +28, V = 68.0!)
     for cu_c in (-28.0, -9.5, 9.5, 28.0):
         add_basketball_court(bank, cu_c, 68.0, length=26.0, width=15.0, z0=Z_L1, along_v=True)
@@ -1550,30 +1751,66 @@ def build_interior(bank):
     # (5) CENTRAL HIGH-BAY CORE — FEATURE GYM, MAC SOCCER & SEALED UPPER GYM!
     # ------------------------------------------------------------------
     # Watertight interior walls separating MAC (-34.5..-6.15), Feature Gym (-5.85..+20.65), and South SW/SE Zones (V = -51.65)!
-    bank.add_box("Int_Walls", "plaster_white", -6.15, -5.85, -51.52, 8.45, Z_L1 + 0.01, Z_L3 - 0.38)
-    bank.add_box("Int_Walls", "plaster_white", 20.65, 20.98, -51.52, 8.45, Z_L1 + 0.01, Z_SE_FIT - 0.38)
-    # Seal South wall of MAC & Feature Gym on L1 (V = -51.85..-51.55) w/ cased double gym doors (eliminating dark void in int_08!)
-    bank.add_box("Int_Walls", "plaster_white", -34.55, 4.50, -51.85, -51.55, Z_L1 + 0.01, Z_L3 - 0.38)
-    bank.add_box("Int_Walls", "plaster_white", 10.50, 21.14, -51.85, -51.55, Z_L1 + 0.01, Z_L3 - 0.38)
-    bank.add_box("Int_Walls", "plaster_white", 4.50, 10.50, -51.85, -51.55, Z_L1 + 2.80, Z_L3 - 0.38)
-    bank.add_box("Int_Fixtures", "alum_silver", 4.50, 10.50, -51.88, -51.52, Z_L1 + 2.70, Z_L1 + 2.80)
+    bank.add_box("Int_Walls", "plaster_white", -6.15, -5.85, -51.52, 8.48, Z_L1 - 0.02, Z_L3 - 0.38)
+    bank.add_box("Int_Walls", "plaster_white", 20.65, 20.98, -51.53, 8.48, Z_L1 - 0.02, Z_SE_FIT - 0.38)
+    # Full-height interior plaster West wall of MAC along Aquatic Connector (-3.90..8.50 -> ZERO raw exterior red brick indoors!)
+    bank.add_box("Int_Walls", "plaster_white", -34.72, -34.58, -3.90, 3.80, Z_L1 - 0.02, Z_L3 - 0.38)
+    bank.add_box("Int_Walls", "plaster_white", -34.72, -34.58, 7.00, 8.52, Z_L1 - 0.02, Z_L3 - 0.38)
+    bank.add_box("Int_Walls", "plaster_white", -34.72, -34.58, 3.80, 7.00, Z_L1 + 2.62, Z_L3 - 0.38)
+    add_cased_double_door_v(bank, 3.80, 7.00, -34.65, Z_L1, h=2.60, thick=0.14, open_deg=20.0, mat_leaf="oak_warm", glazed=True)
+    # Seal South wall of MAC & Feature Gym on L1 (V = -51.85..-51.55) w/ cased glazed double gym doors & SE corner post!
+    bank.add_box("Int_Walls", "plaster_white", -34.55, 4.50, -51.85, -51.55, Z_L1 - 0.02, Z_L3 - 0.38)
+    bank.add_box("Int_Walls", "plaster_white", 10.50, 21.14, -51.85, -51.55, Z_L1 - 0.02, Z_L3 - 0.38)
+    bank.add_box("Int_Walls", "plaster_white", 4.50, 10.50, -51.85, -51.55, Z_L1 + 2.82, Z_L3 - 0.38)
+    add_cased_double_door_u(bank, 4.50, 10.50, -51.70, Z_L1, h=2.80, thick=0.30, open_deg=26.0, mat_leaf="oak_warm", glazed=True)
+    # Feature Gym SE corner closure post (sealing int_08 back-left corner!)
+    bank.add_box("Int_Walls", "plaster_white", 20.52, 20.64, -51.54, -51.42, Z_L1 - 0.02, Z_L3 - 0.38)
     # Feature Gym Maple Court (East High-Bay L1: U = +7.4, V = -18.0) + Black Gym Wall Padding & Scoreboard!
     add_basketball_court(bank, 7.40, -18.0, length=26.0, width=15.0, z0=Z_L1, along_v=True)
     bank.add_box("Int_Fixtures", "pad_black", -5.83, -5.75, -51.40, 8.20, Z_L1 + 0.04, Z_L1 + 2.15)
-    bank.add_box("Int_Fixtures", "pad_black", 20.55, 20.63, -51.40, 8.20, Z_L1 + 0.04, Z_L1 + 2.15)
+    bank.add_box("Int_Fixtures", "pad_black", 20.55, 20.63, -51.38, 8.20, Z_L1 + 0.04, Z_L1 + 2.15)
     bank.add_box("Int_Fixtures", "iron", 5.60, 9.20, -51.52, -51.42, 4.80, 6.20)
     bank.add_quad("Int_Signage", "tv_recwell", (5.68, -51.40, 4.88), (9.12, -51.40, 4.88),
                   (9.12, -51.40, 6.12), (5.68, -51.40, 6.12), uv=True)
-    # MAC Indoor Soccer / Multi-Activity Court dasher boards, white field lines & twin tubular soccer goals!
+    # MAC Indoor Soccer / Multi-Activity Court: wall padding, scoreboard, dasher boards, field lines & NETTED soccer goals!
+    bank.add_box("Int_Fixtures", "pad_black", -34.54, -34.46, -51.20, 3.60, Z_L1 + 0.04, Z_L1 + 2.15)
+    bank.add_box("Int_Fixtures", "pad_black", -6.24, -6.16, -51.20, 8.20, Z_L1 + 0.04, Z_L1 + 2.15)
+    bank.add_box("Int_Fixtures", "iron", -6.26, -6.18, -24.0, -20.0, 4.60, 6.00)
+    bank.add_quad("Int_Signage", "tv_recwell", (-6.28, -20.10, 4.68), (-6.28, -23.90, 4.68),
+                  (-6.28, -23.90, 5.92), (-6.28, -20.10, 5.92), uv=True)
     bank.add_box("Int_Courts", "court_line_w", -31.5, -9.5, -44.0, -43.8, Z_L1 + 0.02, Z_L1 + 1.15)
     bank.add_box("Int_Courts", "court_line_w", -31.5, -9.5, -0.2, 0.0, Z_L1 + 0.02, Z_L1 + 1.15)
     bank.add_box("Int_Courts", "court_line_w", -31.5, -31.3, -43.78, -0.22, Z_L1 + 0.02, Z_L1 + 1.15)
     bank.add_box("Int_Courts", "court_line_w", -9.7, -9.5, -43.78, -0.22, Z_L1 + 0.02, Z_L1 + 1.15)
     bank.add_box("Int_Courts", "court_line_w", -31.2, -9.8, -22.06, -21.94, Z_L1 + 0.010, Z_L1 + 0.016)
-    for gv_s in (-43.2, -0.8):
+    # Twin tubular MAC soccer goals w/ rear net stanchions + crisp WHITE BRAIDED NET GRID CORDS!
+    for gv_s, ndir in ((-42.2, -1.0), (-1.8, 1.0)):
+        gv_back = gv_s + ndir * 1.10
+        gv_top = gv_s + ndir * 0.72
+        # Front posts, crossbar & rear ground/top support frame
         bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_s, Z_L1 + 0.02), (-22.5, gv_s, Z_L1 + 2.15), r=0.05, segs=8)
         bank.add_rod("Int_Fixtures", "court_line_w", (-18.5, gv_s, Z_L1 + 0.02), (-18.5, gv_s, Z_L1 + 2.15), r=0.05, segs=8)
         bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_s, Z_L1 + 2.15), (-18.5, gv_s, Z_L1 + 2.15), r=0.05, segs=8)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_s, Z_L1 + 0.04), (-22.5, gv_back, Z_L1 + 0.04), r=0.032, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-18.5, gv_s, Z_L1 + 0.04), (-18.5, gv_back, Z_L1 + 0.04), r=0.032, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_back, Z_L1 + 0.04), (-18.5, gv_back, Z_L1 + 0.04), r=0.032, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_s, Z_L1 + 2.15), (-22.5, gv_top, Z_L1 + 2.08), r=0.028, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-18.5, gv_s, Z_L1 + 2.15), (-18.5, gv_top, Z_L1 + 2.08), r=0.028, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_top, Z_L1 + 2.08), (-18.5, gv_top, Z_L1 + 2.08), r=0.028, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-22.5, gv_back, Z_L1 + 0.04), (-22.5, gv_top, Z_L1 + 2.08), r=0.028, segs=6)
+        bank.add_rod("Int_Fixtures", "court_line_w", (-18.5, gv_back, Z_L1 + 0.04), (-18.5, gv_top, Z_L1 + 2.08), r=0.028, segs=6)
+        # Back & top braided white net vertical cords + horizontal rows + side net cords!
+        for nk in range(1, 12):
+            nu = -22.5 + 4.0 * nk / 12.0
+            bank.add_rod("Int_Fixtures", "court_line_w", (nu, gv_back, Z_L1 + 0.05), (nu, gv_top, Z_L1 + 2.07), r=0.011, segs=5)
+            bank.add_rod("Int_Fixtures", "court_line_w", (nu, gv_top, Z_L1 + 2.07), (nu, gv_s, Z_L1 + 2.14), r=0.011, segs=5)
+        for hk in range(1, 7):
+            frac = hk / 7.0
+            hz = Z_L1 + 0.05 + frac * 2.02
+            hv = gv_back + frac * (gv_top - gv_back)
+            bank.add_rod("Int_Fixtures", "court_line_w", (-22.48, hv, hz), (-18.52, hv, hz), r=0.010, segs=5)
+            bank.add_rod("Int_Fixtures", "court_line_w", (-22.48, gv_s, hz), (-22.48, hv, hz), r=0.010, segs=5)
+            bank.add_rod("Int_Fixtures", "court_line_w", (-18.52, gv_s, hz), (-18.52, hv, hz), r=0.010, segs=5)
     # Upper Gym Structural Deck (Z = Z_L3 = 9.05 m) + 4-Wall Sealed Interior Envelope (ZERO horizontal/Atrium slits in int_09!)
     bank.add_box("Int_Floors", "plaster_white", -34.50, 20.60, -51.60, 8.40, Z_L3 - 0.36, Z_L3 - 0.02)
     bank.add_box("Int_Floors", "maple_court", -34.45, 20.55, -51.55, 8.35, Z_L3 - 0.015, Z_L3 + 0.01)
@@ -1610,8 +1847,8 @@ def build_interior(bank):
         # Red service box & front tin lines
         bank.add_box("Int_Courts", "court_red", su0 + 0.08, su1 - 0.08, -64.05, -63.95, Z_L1 + 0.026, Z_L1 + 0.032)
         bank.add_box("Int_Courts", "court_red", su0 + 0.08, su1 - 0.08, -56.10, -56.04, Z_L1 + 0.04, Z_L1 + 0.50)
-        # Court side dividing walls + rear viewing glass wall (V = -72.0)
-        bank.add_box("Int_Walls", "plaster_white", su1 - 0.04, su1 + 0.16, -72.0, -55.8, Z_L1 + 0.02, 4.94)
+        # Court side dividing walls (grounded & embedded cleanly into ceiling 4.99!) + rear viewing glass wall (V = -72.0)
+        bank.add_box("Int_Walls", "plaster_white", su1 - 0.04, su1 + 0.16, -72.0, -55.8, Z_L1 - 0.02, 4.99)
         bank.add_quad("Int_Glass", "glass_int", (su0 + 0.10, -72.0, Z_L1 + 0.04), (su1 - 0.10, -72.0, Z_L1 + 0.04),
                       (su1 - 0.10, -72.0, Z_L1 + 3.20), (su0 + 0.10, -72.0, Z_L1 + 3.20))
         bank.add_box("Int_Fixtures", "lamp_led", 0.5 * (su0 + su1) - 0.8, 0.5 * (su0 + su1) + 0.8, -65.0, -63.0, 4.86, 4.94)
@@ -1626,71 +1863,189 @@ def build_interior(bank):
         bank.add_rod("Int_Equipment", "purdue_gold", (tu_s + 0.35, -66.3, Z_L1 + 0.18), (tu_s + 0.35, -66.3, Z_L1 + 1.05), r=0.028, segs=8)
         bank.add_box("Int_Equipment", "oak_warm", tu_s - 0.40, tu_s + 0.40, -59.5, -58.7, Z_L1 + 0.03, Z_L1 + 0.65)
         bank.add_box("Int_Fixtures", "lamp_led", tu_s - 0.22, tu_s + 0.22, -73.0, -57.0, 4.86, 4.94)
-    # Full-height demising wall separating SW Turf Zone from SE Locker Room (flush to -51.86 corner -> ZERO slit!)
-    bank.add_box("Int_Walls", "plaster_white", 20.86, 21.14, -78.10, -51.86, Z_L1 + 0.02, 4.94)
+    # Full-height demising wall separating SW Turf Zone from SE Locker Room & Checkout (strictly clear of V=-51.85 -> ZERO SAT!)
+    bank.add_box("Int_Walls", "plaster_white", 20.86, 21.14, -78.10, -51.87, Z_L1 - 0.02, 4.99)
     bank.add_box("Int_FurnWood", "iron", 20.82, 20.85, -77.90, -51.88, Z_L1 + 0.02, Z_L1 + 0.14)
-    # SW L2 Spin Cycling & Multi-Purpose Studio Deck (Z = 5.35 m across U=-27.6..+20.4, V=-78.0..-52.2!)
-    bank.add_box("Int_Ceilings", "ceiling_white", -27.60, 20.40, -78.00, -52.20, 4.96, 5.04)
-    bank.add_box("Int_Floors", "rubber_gym", -27.60, 20.40, -78.00, -52.20, 5.06, 5.35)
-    bank.add_box("Int_Ceilings", "ceiling_white", -27.60, 20.40, -78.00, -52.20, 9.20, 9.32)
-    # 20 Articulated 3D Spin Bikes in 4 rows + Instructor Podium + Wall Mirrors + Overhead Linear LEDs!
-    for r_i, rv_sp in enumerate((-72.0, -68.0, -64.0, -60.0)):
-        for c_i, cu_sp in enumerate((-20.0, -14.0, -8.0, -2.0, 4.0)):
+    bank.add_box("Int_FurnWood", "iron", 21.15, 21.18, -55.82, -51.89, Z_L1 + 0.02, Z_L1 + 0.14)
+    bank.add_box("Int_FurnWood", "iron", 20.99, 21.02, -51.50, -36.10, Z_L1 + 0.02, Z_L1 + 0.14)
+    # SW L2 Spin Cycling & Multi-Purpose Studio Deck (watertight 4-wall studio inset 20mm inside floor/ceiling -> ZERO SAT!)
+    bank.add_box("Int_Ceilings", "ceiling_white", -27.72, 20.56, -78.12, -52.08, 4.96, 5.04)
+    bank.add_box("Int_Floors", "rubber_gym", -27.72, 20.56, -78.12, -52.08, 5.06, 5.35)
+    bank.add_box("Int_Ceilings", "ceiling_white", -27.72, 20.56, -78.12, -52.08, 9.18, 9.32)
+    # 4 Watertight L2 Spin Studio Plaster Perimeter Walls (sealing both left ceiling trough & right wall slit in int_p03!)
+    bank.add_box("Int_Walls", "plaster_white", -27.68, 20.50, -78.10, -77.92, 5.33, 9.24)
+    bank.add_box("Int_Walls", "plaster_white", -27.68, 20.50, -52.28, -52.10, 5.33, 9.24)
+    bank.add_box("Int_Walls", "plaster_white", -27.70, -27.56, -77.90, -52.30, 5.33, 9.24)
+    # East wall split cleanly for cased glazed double entry door (V = -60.0..-57.2)
+    bank.add_box("Int_Walls", "plaster_white", 20.36, 20.52, -77.90, -60.00, 5.33, 9.24)
+    bank.add_box("Int_Walls", "plaster_white", 20.36, 20.52, -57.20, -52.30, 5.33, 9.24)
+    bank.add_box("Int_Walls", "plaster_white", 20.36, 20.52, -60.00, -57.20, 7.92, 9.24)
+    add_cased_double_door_v(bank, -60.00, -57.20, 20.44, 5.35, h=2.55, thick=0.16, open_deg=24.0, mat_leaf="oak_warm", glazed=True)
+    # Continuous dark baseboards on all 4 L2 Spin Studio walls
+    bank.add_box("Int_FurnWood", "iron", -27.54, 20.34, -77.91, -77.88, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", -27.54, 20.34, -52.32, -52.29, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", -27.55, -27.52, -77.86, -52.34, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", 20.32, 20.35, -77.86, -60.04, 5.36, 5.48)
+    # 18 Articulated 3D Spin Bikes in 3 studio-scaled rows + Instructor Bike on Oak Stage + Glowing AV Leaderboard + Acoustic Wall Panels + Weight Rack!
+    for rv_sp in (-70.0, -65.5, -61.0):
+        for cu_sp in (-18.5, -13.5, -8.5, -3.5, 1.5, 6.5):
             add_spin_bike(bank, cu_sp, rv_sp, 5.36, face_east=False)
-    bank.add_box("Int_FurnWood", "oak_warm", -26.2, -23.5, -70.0, -62.0, 5.36, 5.66)
-    bank.add_box("Int_Mirror", "mirror", -27.55, -27.48, -74.0, -56.0, 5.55, 7.85)
+    bank.add_box("Int_FurnWood", "oak_warm", -26.4, -23.0, -70.5, -60.5, 5.36, 5.66)
+    add_spin_bike(bank, -24.6, -65.5, 5.67, face_east=True)
+    bank.add_box("Int_Mirror", "mirror", -27.52, -27.46, -74.5, -56.5, 5.60, 7.55)
+    # Glowing wall AV leaderboard screen on West stage wall + acoustic wall panels & kettlebell rack on North/South walls!
+    bank.add_box("Int_Fixtures", "iron", -27.52, -27.44, -68.8, -62.2, 7.65, 8.95)
+    bank.add_quad("Int_Signage", "tv_recwell", (-27.42, -68.7, 7.72), (-27.42, -62.3, 7.72),
+                  (-27.42, -62.3, 8.88), (-27.42, -68.7, 8.88), uv=True)
+    for ap_u in (-20.0, -11.0, -2.0, 7.0, 14.5):
+        bank.add_box("Int_Fixtures", "lounge_charcoal", ap_u - 2.6, ap_u + 2.6, -52.36, -52.30, 6.20, 8.40)
+        bank.add_box("Int_Fixtures", "lounge_charcoal", ap_u - 2.6, ap_u + 2.6, -77.90, -77.84, 6.20, 8.40)
+    # Loaded kettlebell/dumbbell rack & towel station along Spin Studio North wall
+    bank.add_box("Int_Equipment", "iron", -14.0, -8.0, -53.20, -52.45, 5.36, 6.18)
+    for kb_i in range(8):
+        ku = -13.5 + kb_i * 0.72
+        bank.add_sphere("Int_Equipment", "purdue_gold" if kb_i % 2 == 0 else "iron", ku, -52.82, 6.32, 0.11, 0.11, 0.11, u_segs=8, v_segs=6, yaw_off=kb_i * 0.85)
     for lu_sp in (-18.0, -6.0, 6.0, 14.0):
-        bank.add_box("Int_Fixtures", "lamp_led", lu_sp - 1.5, lu_sp + 1.5, -71.0, -61.0, 9.10, 9.18)
+        bank.add_box("Int_Fixtures", "lamp_led", lu_sp - 1.5, lu_sp + 1.5, -71.0, -61.0, 9.08, 9.16)
 
     # ------------------------------------------------------------------
     # (7) SE EQUIPMENT CHECKOUT, LOCKER ROOM & GROUP-X + SOUTH WELLNESS & ADMIN OFFICES!
     # ------------------------------------------------------------------
-    # SE Brick Wing L1 North: Equipment Checkout Desk & Locker Entry Vestibule (U=21.1..36.6, V=-55.8..-36.0!)
-    bank.add_box("Int_Ceilings", "ceiling_white", 21.10, 36.65, -55.90, -36.00, 4.96, 5.04)
-    bank.add_box("Int_FurnWood", "walnut", 23.0, 30.5, -46.5, -45.3, Z_L1 + 0.02, Z_L1 + 1.04)
-    bank.add_box("Int_Counters", "quartz", 22.9, 30.6, -46.6, -45.2, Z_L1 + 1.048, Z_L1 + 1.11)
-    bank.add_box("Int_FurnWood", "oak_warm", 23.2, 30.2, -42.5, -41.9, Z_L1 + 0.02, Z_L1 + 2.15)
-    bank.add_box("Int_Walls", "plaster_white", 21.15, 27.20, -56.10, -55.85, Z_L1 + 0.02, 4.94)
-    bank.add_box("Int_Walls", "plaster_white", 30.60, 36.65, -56.10, -55.85, Z_L1 + 0.02, 4.94)
-    bank.add_box("Int_Walls", "plaster_white", 27.20, 30.60, -56.10, -55.85, Z_L1 + 2.45, 4.94)
+    # SE Brick Wing L1 North: Stocked Equipment Checkout Desk & Locker Entry Vestibule (U=21.1..36.7, V=-55.8..-36.0!)
+    bank.add_box("Int_Ceilings", "ceiling_white", 21.10, 36.75, -55.90, -36.00, 4.96, 5.04)
+    bank.add_box("Int_FurnWood", "walnut", 23.0, 30.8, -46.5, -45.3, Z_L1 + 0.02, Z_L1 + 1.04)
+    bank.add_box("Int_Counters", "quartz", 22.9, 30.9, -46.6, -45.2, Z_L1 + 1.048, Z_L1 + 1.11)
+    # 2 POS Checkout Terminals + Grounded Staff Chairs behind Equipment Checkout Counter!
+    for pu_eq in (25.2, 28.6):
+        bank.add_box("Int_Fixtures", "iron", pu_eq - 0.26, pu_eq + 0.26, -45.95, -45.88, Z_L1 + 1.24, Z_L1 + 1.58)
+        bank.add_box("Int_Fixtures", "iron", pu_eq - 0.06, pu_eq + 0.06, -45.96, -45.84, Z_L1 + 1.116, Z_L1 + 1.236)
+        bank.add_cyl("Int_Chairs", "iron", pu_eq, -44.65, Z_L1 + 0.02, Z_L1 + 0.05, 0.25, 0.20, segs=12)
+        bank.add_cyl("Int_Chairs", "iron", pu_eq, -44.65, Z_L1 + 0.055, Z_L1 + 0.46, 0.032, 0.032, segs=10)
+        bank.add_box("Int_Chairs", "lounge_charcoal", pu_eq - 0.24, pu_eq + 0.24, -44.88, -44.42, Z_L1 + 0.466, Z_L1 + 0.54)
+        bank.add_box("Int_Chairs", "lounge_charcoal", pu_eq - 0.24, pu_eq + 0.24, -44.48, -44.40, Z_L1 + 0.546, Z_L1 + 0.96)
+    # 4-Tier Open Stocked Athletic Equipment Shelving Unit (basketballs, volleyballs, folded gym towels, kettlebells & rackets!)
+    bank.add_box("Int_FurnWood", "walnut", 23.0, 31.0, -41.92, -41.80, Z_L1 + 0.02, Z_L1 + 2.35)
+    for su_sh in (23.05, 25.02, 27.00, 28.98, 30.95):
+        bank.add_box("Int_Fixtures", "iron", su_sh - 0.035, su_sh + 0.035, -42.62, -41.94, Z_L1 + 0.02, Z_L1 + 2.35)
+    for zs_sh in (0.28, 0.88, 1.48, 2.08):
+        bank.add_box("Int_FurnWood", "oak_warm", 23.10, 30.90, -42.60, -41.95, Z_L1 + zs_sh, Z_L1 + zs_sh + 0.045)
+    # Stocked athletic gear on shelves (unique yaw_off on spheres -> ZERO SAT!)
+    for bi in range(6):
+        bu_b = 23.55 + bi * 0.56
+        bank.add_sphere("Int_Equipment", "hold_red", bu_b, -42.28, Z_L1 + 1.66, 0.125, 0.125, 0.125, u_segs=8, v_segs=6, yaw_off=bi * 0.87)
+        bank.add_sphere("Int_Equipment", "hold_gold", bu_b + 3.60, -42.28, Z_L1 + 1.65, 0.115, 0.115, 0.115, u_segs=8, v_segs=6, yaw_off=bi * 0.93 + 0.4)
+    # Folded crisp white gym towel stacks on middle shelf + blue kettlebells on lower shelf
+    for ti_s in range(5):
+        tu_t = 23.50 + ti_s * 0.64
+        bank.add_box("Int_BathFix", "porcelain", tu_t - 0.22, tu_t + 0.22, -42.48, -42.06, Z_L1 + 0.935, Z_L1 + 1.32)
+    for ki_s in range(6):
+        ku_k = 27.30 + ki_s * 0.58
+        bank.add_sphere("Int_Equipment", "hold_blue", ku_k, -42.28, Z_L1 + 1.06, 0.11, 0.11, 0.11, u_segs=8, v_segs=6, yaw_off=ki_s * 0.79)
+    # Framed horizontal "PURDUE RECREATION & WELLNESS" Sign (exact 3.4:1 aspect -> ZERO stretch!) + Leafy Potted Plant + Right Baseboard!
+    bank.add_box("Int_Fixtures", "iron", 24.8, 29.2, -41.94, -41.86, Z_L1 + 2.52, Z_L1 + 3.80)
+    bank.add_quad("Int_Signage", "sign_welcome", (24.90, -41.96, Z_L1 + 2.59), (29.10, -41.96, Z_L1 + 2.59),
+                  (29.10, -41.96, Z_L1 + 3.73), (24.90, -41.96, Z_L1 + 3.73), uv=True)
+    bank.add_box("Int_FurnWood", "iron", 36.71, 36.74, -55.82, -36.10, Z_L1 + 0.02, Z_L1 + 0.14)
+    add_potted_plant(bank, 22.05, -45.8, Z_L1, scale=1.05)
+    # Grounded Locker Room divider wall (Z_L1-0.02..4.99, inset 30mm from 36.75 floor edge -> ZERO SAT!) + Cased Double Door into Lockers!
+    bank.add_box("Int_Walls", "plaster_white", 21.15, 27.20, -56.10, -55.85, Z_L1 - 0.02, 4.99)
+    bank.add_box("Int_Walls", "plaster_white", 30.60, 36.72, -56.10, -55.85, Z_L1 - 0.02, 4.99)
+    bank.add_box("Int_Walls", "plaster_white", 27.20, 30.60, -56.10, -55.85, Z_L1 + 2.58, 4.99)
+    add_cased_double_door_u(bank, 27.20, 30.60, -55.975, Z_L1, h=2.56, thick=0.25, open_deg=26.0, mat_leaf="oak_warm", glazed=True)
+    bank.add_box("Int_FurnWood", "iron", 21.18, 27.16, -55.84, -55.81, Z_L1 + 0.02, Z_L1 + 0.14)
+    bank.add_box("Int_FurnWood", "iron", 30.64, 36.68, -55.84, -55.81, Z_L1 + 0.02, Z_L1 + 0.14)
     for lv_eq in (-51.0, -42.0):
         bank.add_box("Int_Fixtures", "lamp_led", 24.0, 34.0, lv_eq - 0.20, lv_eq + 0.20, 4.88, 4.95)
     # Tiled Locker Room & Multi-Fixture ADA Restroom in SE Brick Wing (U=21.2..36.6, V=-77.8..-56.0, L1!)
     add_locker_restroom_suite(bank, 21.20, 36.60, -77.80, -56.00, Z_L1)
-    # L2 Group-X Studio above SE Brick Wing (Z = 5.35 m) w/ Mirrors, Stretch Barres, 16 Fitness Mats & Instructor Stage!
-    bank.add_box("Int_Floors", "maple_court", 21.15, 36.65, -77.90, -36.10, 5.06, 5.35)
-    bank.add_box("Int_Ceilings", "ceiling_white", 21.15, 36.65, -77.90, -36.10, 9.35, 9.50)
+    # L2 Group-X Studio above SE Brick Wing (Z = 5.35 m) — WATERTIGHT 4-wall studio (NO gray ceiling fin over mirror in int_p04!)
+    bank.add_box("Int_Floors", "maple_court", 21.14, 36.76, -77.96, -36.04, 5.06, 5.35)
+    bank.add_box("Int_Ceilings", "ceiling_white", 21.14, 36.76, -77.96, -36.04, 9.26, 9.42)
+    # Full-height plaster dividing walls on West (cleanly behind mirror!), North (w/ cased double door!) & South (inset 30mm from 36.76 -> ZERO SAT!)
+    bank.add_box("Int_Walls", "plaster_white", 20.96, 21.16, -78.02, -36.02, 5.33, 9.32)
+    bank.add_box("Int_Walls", "plaster_white", 21.18, 36.73, -78.08, -77.90, 5.33, 9.32)
+    bank.add_box("Int_Walls", "plaster_white", 21.18, 27.60, -36.20, -36.02, 5.33, 9.32)
+    bank.add_box("Int_Walls", "plaster_white", 30.40, 36.73, -36.20, -36.02, 5.33, 9.32)
+    bank.add_box("Int_Walls", "plaster_white", 27.60, 30.40, -36.20, -36.02, 7.92, 9.32)
+    add_cased_double_door_u(bank, 27.60, 30.40, -36.11, 5.35, h=2.55, thick=0.18, open_deg=24.0, mat_leaf="oak_warm", glazed=True)
+    # Continuous dark baseboards on all 4 L2 Group-X walls
+    bank.add_box("Int_FurnWood", "iron", 21.17, 21.20, -77.88, -36.22, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", 36.72, 36.75, -77.88, -36.22, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", 21.22, 27.56, -36.24, -36.21, 5.36, 5.48)
+    bank.add_box("Int_FurnWood", "iron", 30.44, 36.70, -36.24, -36.21, 5.36, 5.48)
+    # Full-length Studio Mirror + Stainless Stretch Barre + Oak Instructor Stage + Audio Podium & Mic!
     bank.add_box("Int_Mirror", "mirror", 21.22, 21.28, -74.0, -40.0, 5.55, 7.95)
     bank.add_rod("Int_Fixtures", "stainless", (21.55, -73.0, 6.38), (21.55, -41.0, 6.38), r=0.022, segs=8)
     bank.add_box("Int_FurnWood", "oak_warm", 22.5, 25.0, -61.0, -53.0, 5.36, 5.58)
+    bank.add_box("Int_FurnWood", "walnut", 23.4, 24.1, -55.2, -54.4, 5.59, 6.62)
+    bank.add_rod("Int_Fixtures", "chrome", (23.8, -54.8, 6.63), (24.0, -54.8, 7.02), r=0.014, segs=8)
+    # Enriched East wall: framed dark acoustic panels, wall-mounted PA speakers, loaded dumbbell/kettlebell rack & mat rack!
+    for ap_v in (-70.0, -61.5, -53.0, -44.5):
+        bank.add_box("Int_Fixtures", "lounge_charcoal", 36.68, 36.74, ap_v - 3.0, ap_v + 3.0, 6.40, 8.40)
+    for sp_v in (-66.0, -48.0):
+        bank.add_box("Int_Fixtures", "iron", 36.32, 36.72, sp_v - 0.25, sp_v + 0.25, 8.20, 8.85)
+    bank.add_box("Int_Equipment", "iron", 35.85, 36.65, -66.0, -56.0, 5.36, 6.20)
+    for dk_g in range(10):
+        dv_g = -65.2 + dk_g * 0.92
+        bank.add_sphere("Int_Equipment", "purdue_gold" if dk_g % 2 == 0 else "iron", 36.25, dv_g, 6.34, 0.11, 0.11, 0.11, u_segs=8, v_segs=6, yaw_off=dk_g * 0.77)
+    # Glowing North wall AV screen + 16 Group-X fitness mats
+    bank.add_box("Int_Fixtures", "iron", 22.5, 26.8, -36.28, -36.21, 6.80, 8.35)
+    bank.add_quad("Int_Signage", "tv_recwell", (26.7, -36.30, 6.88), (22.6, -36.30, 6.88),
+                  (22.6, -36.30, 8.28), (26.7, -36.30, 8.28), uv=True)
     for mv_g in range(-72, -40, 4):
         bank.add_box("Int_Equipment", "pad_black", 27.5, 29.4, float(mv_g) - 0.45, float(mv_g) + 0.45, 5.36, 5.39)
         bank.add_box("Int_Equipment", "purdue_gold", 31.8, 33.7, float(mv_g) - 0.45, float(mv_g) + 0.45, 5.36, 5.39)
     for lv_g in (-70.0, -60.0, -50.0, -42.0):
-        bank.add_box("Int_Fixtures", "lamp_led", 23.5, 34.5, lv_g - 0.20, lv_g + 0.20, 9.24, 9.33)
+        bank.add_box("Int_Fixtures", "lamp_led", 23.5, 34.5, lv_g - 0.20, lv_g + 0.20, 9.16, 9.24)
 
-    # South Cantilevered Wellness & Admin Pavilion (U = -12.40..+26.60, V = -94.60..-78.60, L1 Wellness + L2 Admin!)
-    bank.add_box("Int_Floors", "terrazzo_light", -12.30, 26.50, -94.40, -78.70, 5.05, 5.35)
-    bank.add_box("Int_Ceilings", "ceiling_white", -12.35, 26.55, -94.50, -78.65, 9.20, 9.35)
-    # Seal SE stair link interior opening cleanly at U = 24.45 so exterior brick doesn't poke indoors (int_11/int_12!)
-    bank.add_box("Int_Walls", "plaster_warm", 24.25, 24.55, -86.40, -78.72, Z_L1 + 0.02, 9.18)
-    # L1 Wellness Suite & Articulated Demonstration Kitchen (sink, cooktop, overhead hood, lounge sofas & potted palms!)
-    bank.add_box("Int_FurnWood", "walnut", -4.0, 6.0, -86.5, -84.8, Z_L1 + 0.02, Z_L1 + 0.92)
-    bank.add_box("Int_Counters", "quartz", -4.1, 6.1, -86.6, -84.7, Z_L1 + 0.928, Z_L1 + 0.98)
-    # Induction cooktop, stainless prep sink rim & gooseneck faucet + suspended stainless Demo Kitchen exhaust hood!
+    # South Cantilevered Wellness & Admin Pavilion (L2 floor cleanly split around SE Glazed Stair Link -> ZERO SAT & open stairwell!)
+    bank.add_box("Int_Floors", "terrazzo_light", -12.30, 24.24, -94.40, -78.70, 5.05, 5.35)
+    bank.add_box("Int_Floors", "terrazzo_light", 24.26, 26.50, -94.40, -86.56, 5.05, 5.35)
+    bank.add_box("Int_Ceilings", "ceiling_white", -12.35, 24.24, -94.50, -78.65, 9.20, 9.35)
+    bank.add_box("Int_Ceilings", "ceiling_white", 24.26, 26.55, -94.50, -86.56, 9.20, 9.35)
+    # Seal SE stair link interior opening cleanly at U = 24.45 (grounded at Z_L1 - 0.02 -> ZERO floor gap!)
+    bank.add_box("Int_Walls", "plaster_warm", 24.25, 24.55, -86.40, -78.72, Z_L1 - 0.02, 9.18)
+    # L1 Wellness Suite & Articulated Demonstration Kitchen w/ TRUE 3D HOLLOW RECESSED STAINLESS SINK BASIN!
+    # Walnut island base cleanly notched around U = 2.45..3.75, V = -86.10..-85.20 sink bowl
+    bank.add_box("Int_FurnWood", "walnut", -4.0, 6.0, -86.5, -84.8, Z_L1 + 0.02, Z_L1 + 0.71)
+    bank.add_box("Int_FurnWood", "walnut", -4.0, 2.40, -86.5, -84.8, Z_L1 + 0.718, Z_L1 + 0.92)
+    bank.add_box("Int_FurnWood", "walnut", 3.80, 6.0, -86.5, -84.8, Z_L1 + 0.718, Z_L1 + 0.92)
+    bank.add_box("Int_FurnWood", "walnut", 2.408, 3.792, -86.5, -86.18, Z_L1 + 0.718, Z_L1 + 0.92)
+    bank.add_box("Int_FurnWood", "walnut", 2.408, 3.792, -85.12, -84.8, Z_L1 + 0.718, Z_L1 + 0.92)
+    # Split quartz countertop framing the hollow sink cutout (U = 2.45..3.75, V = -86.10..-85.20 -> ZERO solid cap!)
+    bank.add_box("Int_Counters", "quartz", -4.10, 2.45, -86.60, -84.70, Z_L1 + 0.928, Z_L1 + 0.98)
+    bank.add_box("Int_Counters", "quartz", 3.75, 6.10, -86.60, -84.70, Z_L1 + 0.928, Z_L1 + 0.98)
+    bank.add_box("Int_Counters", "quartz", 2.458, 3.742, -86.60, -86.10, Z_L1 + 0.928, Z_L1 + 0.98)
+    bank.add_box("Int_Counters", "quartz", 2.458, 3.742, -85.20, -84.70, Z_L1 + 0.928, Z_L1 + 0.98)
+    # TRUE 3D Hollow Recessed Stainless Sink Basin + Dark Strainer Drain + Arched Chrome Gooseneck Faucet!
+    bank.add_box("Int_Fixtures", "stainless", 2.46, 3.74, -86.09, -85.21, Z_L1 + 0.728, Z_L1 + 0.752)
+    bank.add_box("Int_Fixtures", "stainless", 2.46, 2.482, -86.09, -85.21, Z_L1 + 0.758, Z_L1 + 0.976)
+    bank.add_box("Int_Fixtures", "stainless", 3.718, 3.74, -86.09, -85.21, Z_L1 + 0.758, Z_L1 + 0.976)
+    bank.add_box("Int_Fixtures", "stainless", 2.488, 3.712, -86.09, -86.068, Z_L1 + 0.758, Z_L1 + 0.976)
+    bank.add_box("Int_Fixtures", "stainless", 2.488, 3.712, -85.232, -85.21, Z_L1 + 0.758, Z_L1 + 0.976)
+    bank.add_cyl("Int_Fixtures", "iron", 3.10, -85.65, Z_L1 + 0.758, Z_L1 + 0.768, 0.065, 0.065, segs=12)
+    bank.add_cyl("Int_Fixtures", "chrome", 3.10, -85.05, Z_L1 + 0.986, Z_L1 + 1.30, 0.018, 0.018, segs=10)
+    bank.add_rod("Int_Fixtures", "chrome", (3.10, -85.05, Z_L1 + 1.30), (3.10, -85.36, Z_L1 + 1.34), r=0.015, segs=8)
+    bank.add_rod("Int_Fixtures", "chrome", (3.10, -85.36, Z_L1 + 1.34), (3.10, -85.44, Z_L1 + 1.24), r=0.014, segs=8)
+    bank.add_rod("Int_Fixtures", "chrome", (3.12, -85.05, Z_L1 + 1.04), (3.24, -85.05, Z_L1 + 1.09), r=0.010, segs=6)
+    # Induction cooktop, oak cutting board, stainless prep bowl & suspended stainless Demo Kitchen exhaust hood!
     bank.add_box("Int_Fixtures", "iron", -2.2, 0.2, -86.1, -85.2, Z_L1 + 0.986, Z_L1 + 1.01)
-    bank.add_box("Int_Fixtures", "stainless", 2.4, 3.8, -86.1, -85.2, Z_L1 + 0.986, Z_L1 + 1.01)
-    bank.add_cyl("Int_Fixtures", "chrome", 3.1, -85.15, Z_L1 + 0.986, Z_L1 + 1.28, 0.016, 0.016, segs=10)
+    bank.add_box("Int_FurnWood", "oak_warm", 0.70, 1.85, -86.05, -85.35, Z_L1 + 0.986, Z_L1 + 1.022)
+    bank.add_cyl("Int_Fixtures", "stainless", 4.65, -85.65, Z_L1 + 0.986, Z_L1 + 1.16, 0.14, 0.22, segs=16, cap_top=False)
     bank.add_box("Int_Fixtures", "stainless", -2.5, 0.5, -86.2, -85.1, 2.75, 3.05)
     bank.add_box("Int_Fixtures", "stainless", -1.4, -0.6, -85.9, -85.4, 3.06, 5.04)
-    bank.add_box("Int_Walls", "plaster_warm", -12.2, 24.24, -78.70, -78.48, Z_L1 + 0.02, 9.18)
+    bank.add_box("Int_Walls", "plaster_warm", -12.2, 24.24, -78.70, -78.48, Z_L1 - 0.02, 9.18)
     bank.add_quad("Int_Signage", "art_wellness", (-4.0, -78.72, Z_L1 + 1.40), (6.0, -78.72, Z_L1 + 1.40),
                   (6.0, -78.72, Z_L1 + 3.80), (-4.0, -78.72, Z_L1 + 3.80), uv=True)
-    # Demo Kitchen Bar Stools w/ backrests + Modern Wellness Lounge Seating Clusters + Potted Plants!
+    # Grounded Contoured Demo Kitchen Bar Stools (pedestal plate, footrest ring, plush gold seat & contoured backrest!)
     for su in (-2.5, 0.0, 2.5, 5.0):
-        bank.add_cyl("Int_Chairs", "chrome", su, -87.3, Z_L1 + 0.02, Z_L1 + 0.65, 0.025, 0.025, segs=10)
-        bank.add_cyl("Int_Chairs", "lounge_gold", su, -87.3, Z_L1 + 0.655, Z_L1 + 0.72, 0.21, 0.21, segs=14)
-        bank.add_box("Int_Chairs", "lounge_gold", su - 0.18, su + 0.18, -87.52, -87.46, Z_L1 + 0.725, Z_L1 + 0.94)
+        bank.add_cyl("Int_Chairs", "chrome", su, -87.3, Z_L1 + 0.02, Z_L1 + 0.044, 0.23, 0.19, segs=16)
+        bank.add_cyl("Int_Chairs", "chrome", su, -87.3, Z_L1 + 0.050, Z_L1 + 0.64, 0.032, 0.032, segs=10)
+        bank.add_cyl("Int_Chairs", "chrome", su, -87.3, Z_L1 + 0.22, Z_L1 + 0.24, 0.18, 0.18, segs=16)
+        bank.add_cyl("Int_Chairs", "lounge_gold", su, -87.3, Z_L1 + 0.648, Z_L1 + 0.725, 0.23, 0.23, segs=16)
+        bank.add_box("Int_Chairs", "lounge_gold", su - 0.21, su + 0.21, -87.55, -87.48, Z_L1 + 0.735, Z_L1 + 1.00)
+        bank.add_rod("Int_Chairs", "chrome", (su - 0.12, -87.48, Z_L1 + 0.68), (su - 0.12, -87.51, Z_L1 + 0.76), r=0.014, segs=6)
+        bank.add_rod("Int_Chairs", "chrome", (su + 0.12, -87.48, Z_L1 + 0.68), (su + 0.12, -87.51, Z_L1 + 0.76), r=0.014, segs=6)
     for (wu, wv) in ((12.5, -86.5), (19.0, -86.5), (-8.5, -84.0)):
         add_lounge_sofa(bank, wu, wv - 1.6, Z_L1, length=2.3, face_dir=1, mat="lounge_charcoal", along_u=True)
         add_lounge_sofa(bank, wu, wv + 1.6, Z_L1, length=2.3, face_dir=-1, mat="lounge_gold", along_u=True)
@@ -1699,31 +2054,52 @@ def build_interior(bank):
             bank.add_box("Int_Tables", "iron", wu + du_t - 0.03, wu + du_t + 0.03, wv - 0.30, wv + 0.30, Z_L1 + 0.02, Z_L1 + 0.415)
     for (pu_w, pv_w) in ((-10.8, -80.2), (8.2, -80.2), (22.5, -80.2), (22.5, -91.5)):
         add_potted_plant(bank, pu_w, pv_w, Z_L1, scale=1.15)
-    # L2 RecWell Administration Suite: Conference Table w/ Ergonomic Backed Chairs + Presentation Screen + Glass-Fronted Director/Staff Offices!
+    # L2 RecWell Administration Suite: Conference Table w/ Grounded Ergonomic Armchairs + Framed Glass-Fronted Director/Staff Offices + Bookcases!
     bank.add_box("Int_Tables", "walnut", 6.0, 14.0, -88.2, -85.8, 5.35 + 0.72, 5.35 + 0.78)
     for lu in (7.4, 10.0, 12.6):
-        bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.35 + 0.02, 5.35 + 0.715, 0.06, 0.06, segs=12)
+        bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.35 + 0.02, 5.35 + 0.055, 0.32, 0.24, segs=14)
+        bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.35 + 0.062, 5.35 + 0.715, 0.065, 0.065, segs=12)
         for dv in (-1.65, 1.65):
-            bank.add_cyl("Int_Chairs", "iron", lu, -87.0 + dv, 5.35 + 0.02, 5.35 + 0.44, 0.03, 0.03, segs=10)
-            bank.add_box("Int_Chairs", "lounge_charcoal", lu - 0.25, lu + 0.25, -87.0 + dv - 0.24, -87.0 + dv + 0.24, 5.35 + 0.445, 5.35 + 0.51)
-            by_ch = (-87.0 + dv - 0.24, -87.0 + dv - 0.18) if dv < 0 else (-87.0 + dv + 0.18, -87.0 + dv + 0.24)
-            bank.add_box("Int_Chairs", "lounge_charcoal", lu - 0.24, lu + 0.24, by_ch[0], by_ch[1], 5.35 + 0.515, 5.35 + 0.94)
-    # Wall presentation monitor + Glass-Fronted Private Director & Staff Offices (U = -11.5..+22.0, V = -83.2..-78.7)
+            cy_ch = -87.0 + dv
+            bank.add_cyl("Int_Chairs", "iron", lu, cy_ch, 5.35 + 0.02, 5.35 + 0.055, 0.27, 0.20, segs=14)
+            bank.add_cyl("Int_Chairs", "iron", lu, cy_ch, 5.35 + 0.062, 5.35 + 0.44, 0.036, 0.036, segs=10)
+            bank.add_box("Int_Chairs", "lounge_charcoal", lu - 0.26, lu + 0.26, cy_ch - 0.25, cy_ch + 0.25, 5.35 + 0.448, 5.35 + 0.525)
+            by_ch = (cy_ch - 0.26, cy_ch - 0.19) if dv < 0 else (cy_ch + 0.19, cy_ch + 0.26)
+            bank.add_box("Int_Chairs", "lounge_charcoal", lu - 0.25, lu + 0.25, by_ch[0], by_ch[1], 5.35 + 0.532, 5.35 + 0.98)
+            for arm_s in (-0.27, 0.27):
+                bank.add_box("Int_Chairs", "iron", lu + arm_s - 0.025, lu + arm_s + 0.025, cy_ch - 0.20, cy_ch + 0.20, 5.35 + 0.64, 5.35 + 0.68)
+                bank.add_box("Int_Chairs", "iron", lu + arm_s - 0.02, lu + arm_s + 0.02, cy_ch - 0.03, cy_ch + 0.03, 5.35 + 0.525, 5.35 + 0.635)
+    # Wall presentation monitor + Brushed-Aluminum Framed Glass-Fronted Director & Staff Offices w/ Stocked Bookcases!
     bank.add_box("Int_Fixtures", "iron", 8.2, 11.8, -78.82, -78.74, 5.35 + 1.35, 5.35 + 2.95)
     bank.add_quad("Int_Signage", "tv_recwell", (8.3, -78.84, 5.35 + 1.42), (11.7, -78.84, 5.35 + 1.42),
                   (11.7, -78.84, 5.35 + 2.88), (8.3, -78.84, 5.35 + 2.88), uv=True)
     for ou in (-9.0, -3.5, 2.0, 18.5):
-        # Office dividing walls + walnut desk + dual monitor + task chair + bookcase
-        bank.add_box("Int_Walls", "plaster_white", ou - 2.6, ou - 2.45, -83.0, -78.75, 5.36, 9.18)
-        bank.add_quad("Int_Glass", "glass_int", (ou - 2.40, -83.0, 5.38), (ou + 1.40, -83.0, 5.38),
-                      (ou + 1.40, -83.0, 8.80), (ou - 2.40, -83.0, 8.80))
+        # Office dividing walls + brushed-aluminum storefront framing + glass front + door pull + stocked walnut bookcase!
+        bank.add_box("Int_Walls", "plaster_white", ou - 2.6, ou - 2.45, -83.04, -78.72, 5.33, 9.18)
+        bank.add_box("Int_Fixtures", "alum_silver", ou - 2.44, ou + 2.35, -83.05, -82.95, 5.35, 5.42)
+        bank.add_box("Int_Fixtures", "alum_silver", ou - 2.44, ou + 2.35, -83.05, -82.95, 8.80, 9.18)
+        for om_u in (ou - 2.40, ou - 0.50, ou + 1.40, ou + 2.32):
+            bank.add_box("Int_Fixtures", "alum_silver", om_u - 0.035, om_u + 0.035, -83.05, -82.95, 5.428, 8.792)
+        bank.add_quad("Int_Glass", "glass_int", (ou - 2.36, -83.0, 5.43), (ou + 1.36, -83.0, 5.43),
+                      (ou + 1.36, -83.0, 8.79), (ou - 2.36, -83.0, 8.79))
+        # Framed glass office entry door w/ stainless pull bar
+        bank.add_quad("Int_Glass", "glass_int", (ou + 1.44, -83.0, 5.43), (ou + 2.28, -83.0, 5.43),
+                      (ou + 2.28, -83.0, 7.80), (ou + 1.44, -83.0, 7.80))
+        bank.add_box("Int_Fixtures", "alum_silver", ou + 1.44, ou + 2.28, -83.05, -82.95, 7.80, 7.86)
+        bank.add_cyl("Int_Fixtures", "stainless", ou + 1.54, -83.06, 5.35 + 0.85, 5.35 + 1.35, 0.014, 0.014, segs=8)
+        # Walnut executive desk + dual monitor + grounded gold executive chair + 4-shelf walnut bookcase!
         bank.add_box("Int_Tables", "walnut", ou - 1.2, ou + 0.8, -81.4, -80.4, 5.35 + 0.72, 5.35 + 0.77)
         bank.add_box("Int_Tables", "iron", ou - 1.15, ou - 1.05, -81.35, -80.45, 5.36, 5.35 + 0.715)
         bank.add_box("Int_Tables", "iron", ou + 0.65, ou + 0.75, -81.35, -80.45, 5.36, 5.35 + 0.715)
         bank.add_box("Int_Fixtures", "iron", ou - 0.55, ou + 0.15, -80.75, -80.68, 5.35 + 0.86, 5.35 + 1.24)
-        bank.add_cyl("Int_Chairs", "iron", ou - 0.2, -79.85, 5.36, 5.35 + 0.44, 0.03, 0.03, segs=10)
-        bank.add_box("Int_Chairs", "lounge_gold", ou - 0.44, ou + 0.04, -80.08, -79.62, 5.35 + 0.445, 5.35 + 0.52)
-        bank.add_box("Int_Chairs", "lounge_gold", ou - 0.44, ou + 0.04, -79.68, -79.62, 5.35 + 0.525, 5.35 + 0.94)
+        bank.add_cyl("Int_Chairs", "iron", ou - 0.2, -79.85, 5.35 + 0.02, 5.35 + 0.055, 0.26, 0.20, segs=12)
+        bank.add_cyl("Int_Chairs", "iron", ou - 0.2, -79.85, 5.35 + 0.062, 5.35 + 0.44, 0.034, 0.034, segs=10)
+        bank.add_box("Int_Chairs", "lounge_gold", ou - 0.45, ou + 0.05, -80.08, -79.62, 5.35 + 0.448, 5.35 + 0.525)
+        bank.add_box("Int_Chairs", "lounge_gold", ou - 0.45, ou + 0.05, -79.68, -79.61, 5.35 + 0.532, 5.35 + 0.98)
+        # 4-shelf walnut office bookcase along dividing wall
+        bank.add_box("Int_FurnWood", "walnut", ou - 2.42, ou - 2.02, -80.40, -78.88, 5.36, 7.28)
+        for z_bk in (5.80, 6.26, 6.72):
+            bank.add_box("Int_FurnWood", "oak_warm", ou - 2.01, ou - 1.98, -80.32, -78.96, z_bk, z_bk + 0.22)
     # L2 Admin Lounge seating + potted plants
     add_lounge_sofa(bank, -4.5, -88.0, 5.35, length=2.4, face_dir=1, mat="lounge_gold", along_u=True)
     add_lounge_sofa(bank, -4.5, -85.0, 5.35, length=2.4, face_dir=-1, mat="lounge_charcoal", along_u=True)

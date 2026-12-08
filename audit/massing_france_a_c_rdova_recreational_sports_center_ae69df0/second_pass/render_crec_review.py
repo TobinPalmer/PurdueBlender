@@ -121,6 +121,10 @@ if MODE == "exterior":
         ("ext_10_aerial_se",           ( 125.0, -120.0, 82.0), (  0.0,   5.0,  6.0), (1200, 800), 32.0, None, 135.0),
         ("ext_11_aerial_nw",           (-125.0,  135.0, 82.0), (  0.0,   5.0,  6.0), (1200, 800), 32.0, None, 315.0),
         ("ext_12_roof_ortho",          (  -2.0,    0.0,220.0), ( -2.0,   0.0,  0.0), (1000,1400), 35.0,215.0, 135.0),
+        # Exact Verifier-3 exterior close-up probes (r02 verification parity!)
+        ("ext_p01_east_canopy_pinnacle_close", ( 64.0,  14.0,  3.2), ( 34.0,  22.0,  6.2), (1080, 720), 28.0, None, 115.0),
+        ("ext_p02_north_tower_seam_close",     (-26.0, 124.0,  5.5), (-26.0,  94.0,  6.0), (1080, 720), 30.0, None, 345.0),
+        ("ext_p03_se_mural_and_stair_link",    ( 48.0,-102.0,  3.8), ( 26.0, -78.0,  5.0), (1080, 720), 28.0, None, 150.0),
     ]
     for name, pos, tgt, res, lens, osc, srot in views:
         if FILTER and name not in FILTER:
@@ -146,6 +150,13 @@ elif MODE == "interior":
         ("int_12_south_admin_l2",         ( -6.0, -91.0,  7.05), ( 14.0, -86.0,  6.65), (1080, 720), 22.0, 185.0),
         ("int_13_restroom_vanity_stalls", ( 32.5, -63.0,  1.68), ( 36.2, -74.5,  1.25), (1080, 720), 20.0, 150.0),
         ("int_14_squash_turf_zone",       ( -3.0, -75.5,  1.85), ( 11.0, -59.5,  1.50), (1080, 720), 21.0, 185.0),
+        # Exact Verifier-3 interior probes (r02 verification parity!)
+        ("int_p01_l1_mac_soccer_court",   (-29.0, -40.0,  2.20), (-16.0, -10.0,  2.00), (1080, 720), 21.0, 220.0),
+        ("int_p02_l1_squash_courts",      (-25.0, -75.5,  1.80), (-11.0, -61.0,  1.60), (1080, 720), 21.0, 185.0),
+        ("int_p03_l2_spin_cycling_studio",( 13.0, -74.5,  7.00), (-15.0, -63.0,  6.40), (1080, 720), 21.0, 185.0),
+        ("int_p04_l2_groupx_studio",      ( 25.5, -74.5,  7.00), ( 29.0, -48.0,  6.50), (1080, 720), 21.0, 150.0),
+        ("int_p05_l1_equipment_checkout", ( 24.0, -53.5,  1.80), ( 27.5, -42.5,  1.50), (1080, 720), 21.0, 150.0),
+        ("int_p06_atrium_stair_and_l2",   (-14.0,  18.5,  2.20), (  2.0,  11.0,  3.40), (1080, 720), 21.0, 115.0),
     ]
     for name, pos, tgt, res, lens, srot in views:
         if FILTER and name not in FILTER:
