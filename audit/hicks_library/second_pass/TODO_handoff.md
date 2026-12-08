@@ -24,3 +24,4 @@
 
 ## r03 built 2026-12-08T02:29:37Z
 - r03 built: asset sha256 4baa83081fa4..., 347 objects, fresh-open pass on that SHA (r03/fresh_open.json). Reduced-cost renders (job_r03.json). Next: fresh primary review review_r03 (not told earlier scores).
+- 2026-12-08T02:36Z: r03 committed in 78c1f599. Primary review review_r03 started: reviewer subagent conversation c6be197b-b70e-42fa-9d36-e86fd21a2b49 (SHA 4baa83081fa4..., commit 78c1f599). After a restart: send_message that reviewer to resume (it re-queues its own killed Blender job); if it cannot resume, start a fresh primary reviewer on the same SHA in a new folder (review_r03b).
