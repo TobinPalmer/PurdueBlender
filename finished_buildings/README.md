@@ -79,3 +79,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Bindley Bioscience Center (BIND, 1203 Mitch Daniels Blvd.) | `bindley_bioscience_center` | `revision_r02` | 8 |
 | First Street Towers, Central (FSTC, 1250 W. State St.) | `massing_first_street_towers_central_fstc_929924d` | `revision_r02` | 8 |
 | Hobart and Russell Creighton Hall of Animal Sciences (CRTN, 270 S. Russell St.) | `massing_creighton_hall_of_animal_sciences_crtn_a88d450` | `revision_r02` | 8 |
+| Sigma Chi Fraternity (Delta Delta Chapter, 202 Littleton St.) | `massing_sigma_chi_fid828` | `revision_r03` | 8 |
