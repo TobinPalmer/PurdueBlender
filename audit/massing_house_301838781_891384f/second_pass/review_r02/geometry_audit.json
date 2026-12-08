@@ -1,0 +1,50 @@
+{
+  "asset_path": "modular/buildings/massing_house_301838781_891384f.blend",
+  "asset_sha256": "3514642a7aee894daab5816cb28c9544b030a0fa23642ae6c0038710fdce84d7",
+  "scene_name": "Building_massing_house_301838781_891384f",
+  "collection_found": true,
+  "collection_name": "Asset_massing_house_301838781_891384f",
+  "collection_objects": 59,
+  "scene_objects": 59,
+  "stray_objects": [],
+  "mesh_objects": 7,
+  "light_objects": 51,
+  "empty_objects": [
+    "AssetRoot_massing_house_301838781_891384f"
+  ],
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 58,
+  "total_verts": 101719,
+  "total_faces": 90066,
+  "packed_images": [
+    "PBP_CampusArt_Tex",
+    "PBP_Composite_Tex",
+    "PBP_Crest_Tex",
+    "PBP_MonumentSign_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -12.7136,
+    -24.845,
+    -2.77
+  ],
+  "bbox_max": [
+    16.0427,
+    16.776,
+    13.18
+  ],
+  "bbox_size": [
+    28.7564,
+    41.6211,
+    15.95
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": [],
+  "glazing_tris_checked": 946,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

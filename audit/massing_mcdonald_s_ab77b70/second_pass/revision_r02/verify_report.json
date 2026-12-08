@@ -1,0 +1,49 @@
+{
+  "asset_id": "massing_mcdonald_s_ab77b70",
+  "asset_path": "modular\\buildings\\massing_mcdonald_s_ab77b70.blend",
+  "sha256": "360a84ac5816ee0013fe552a93f85a9f27c2a272789c69502f46c9c0de208f51",
+  "scene": "Building_massing_mcdonald_s_ab77b70",
+  "collection": "Asset_massing_mcdonald_s_ab77b70",
+  "object_count": 34,
+  "mesh_count": 6,
+  "total_verts": 23666,
+  "total_faces": 19222,
+  "light_count": 27,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "materialless_meshes": [],
+  "material_count": 58,
+  "packed_images": [
+    "MCD_ClearanceSign_Tex",
+    "MCD_DiningTV_Tex",
+    "MCD_DriveThruMenu_Tex",
+    "MCD_KVSOrder_Tex",
+    "MCD_KioskUI_Tex",
+    "MCD_MenuBoard_Tex",
+    "MCD_PickupScreen_Tex",
+    "MCD_RestroomSign_Tex",
+    "MCD_ScheduleBoard_Tex",
+    "MCD_WetFloor_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_world_m": {
+    "min": [
+      29.2146,
+      390.1869,
+      0.0
+    ],
+    "max": [
+      61.9478,
+      419.1607,
+      6.89
+    ]
+  },
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_checked": 64,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

@@ -53,100 +53,107 @@ def poly_area_2d(pts):
     for k in range(len(pts)):
         x1, y1 = pts[k]; x2, y2 = pts[(k + 1) % len(pts)]
         a += x1 * y2 - x2 * y1
-    return 0.5 * abs(a)
+    return 0.5 * a
 
 def clip_poly_2d(subject, clip):
-    def inside(p, a, b):
-        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-9
-    def intersect(p1, p2, a, b):
-        dcx, dcy = a[0] - b[0], a[1] - b[1]
-        dpx, dpy = p1[0] - p2[0], p1[1] - p2[1]
-        n1 = a[0] * b[1] - a[1] * b[0]
-        n2 = p1[0] * p2[1] - p1[1] * p2[0]
-        denom = dcx * dpy - dcy * dpx
-        if abs(denom) < 1e-12: return p2
-        return ((n1 * dpx - n2 * dcx) / denom, (n1 * dpy - n2 * dcy) / denom)
-    s = sum(clip[k][0]*clip[(k+1)%len(clip)][1] - clip[(k+1)%len(clip)][0]*clip[k][1] for k in range(len(clip)))
-    if s < 0: clip = list(reversed(clip))
-    output = list(subject)
-    for k in range(len(clip)):
-        if not output: return []
-        a = clip[k]; b = clip[(k + 1) % len(clip)]
-        inp = output; output = []
-        S = inp[-1]
-        for E in inp:
-            if inside(E, a, b):
-                if not inside(S, a, b): output.append(intersect(S, E, a, b))
-                output.append(E)
-            elif inside(S, a, b):
-                output.append(intersect(S, E, a, b))
-            S = E
-    return output
+    out = list(subject)
+    for i in range(len(clip)):
+        a = clip[i]; b = clip[(i + 1) % len(clip)]
+        inp, out = out, []
+        if not inp: break
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        def inside(p): return dx * (p[1] - a[1]) - dy * (p[0] - a[0]) >= -1e-9
+        def intersect(s, e):
+            d1 = dx * (s[1] - a[1]) - dy * (s[0] - a[0])
+            d2 = dx * (e[1] - a[1]) - dy * (e[0] - a[0])
+            denom = d1 - d2
+            t = d1 / denom if abs(denom) > 1e-12 else 0.0
+            return (s[0] + t * (e[0] - s[0]), s[1] + t * (e[1] - s[1]))
+        s = inp[-1]
+        for e in inp:
+            if inside(e):
+                if not inside(s): out.append(intersect(s, e))
+                out.append(e)
+            elif inside(s):
+                out.append(intersect(s, e))
+            s = e
+    return out
 
-def check_sat_coplanar(mesh_objs, area_thresh=0.005, plane_tol=0.0045):
-    buckets = defaultdict(list)
+def check_sat_coplanar(mesh_objs, center_xy, dist_tol=0.006, area_tol=0.004):
+    """Exact @verifier-3 triangle-based shared-basis SAT audit (BOTH diff-mat & same-mat, <=6mm, NO bucket cap!)."""
+    cx, cy = center_xy
+    tris = []
     for o in mesh_objs:
-        mw = o.matrix_world
         me = o.data
-        verts = [mw @ v.co for v in me.vertices]
+        mw = o.matrix_world
         mats = [m.name if m else "NONE" for m in me.materials]
-        for p in me.polygons:
-            if len(p.vertices) < 3: continue
-            pts3 = [verts[vi] for vi in p.vertices]
-            n = (pts3[1] - pts3[0]).cross(pts3[2] - pts3[0])
-            nl = n.length
-            if nl < 1e-9: continue
-            n /= nl
-            rel_pts = [Vector((q.x - OX, q.y - OY, q.z)) for q in pts3]
-            d = n.dot(rel_pts[0])
-            nk = (round(n.x * 20), round(n.y * 20), round(n.z * 20))
-            dk = round(d * 100.0)
-            mname = mats[p.material_index] if p.material_index < len(mats) else "NONE"
-            xs = [v.x for v in pts3]; ys = [v.y for v in pts3]; zs = [v.z for v in pts3]
-            item = (o.name, mname, n, d, pts3, rel_pts, (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs)))
-            for off in (-1, 0, 1):
-                buckets[(nk, dk + off)].append(item)
+        me.calc_loop_triangles()
+        wverts = [mw @ v.co for v in me.vertices]
+        for lt in me.loop_triangles:
+            p0, p1, p2 = wverts[lt.vertices[0]], wverts[lt.vertices[1]], wverts[lt.vertices[2]]
+            cr = (p1 - p0).cross(p2 - p0)
+            area = 0.5 * cr.length
+            if area < area_tol: continue
+            n = cr.normalized()
+            c = (p0 + p1 + p2) / 3.0
+            if abs(n.z) > 0.99 and abs(c.z) < 0.025: continue
+            r0 = Vector((p0.x - cx, p0.y - cy, p0.z))
+            r1 = Vector((p1.x - cx, p1.y - cy, p1.z))
+            r2 = Vector((p2.x - cx, p2.y - cy, p2.z))
+            d = n.dot(r0)
+            mn = (min(r0.x, r1.x, r2.x), min(r0.y, r1.y, r2.y), min(r0.z, r1.z, r2.z))
+            mx = (max(r0.x, r1.x, r2.x), max(r0.y, r1.y, r2.y), max(r0.z, r1.z, r2.z))
+            mat = mats[lt.material_index] if lt.material_index < len(mats) else "NONE"
+            tris.append((o.name, mat, n, d, (r0, r1, r2), mn, mx, c))
 
-    overlaps = []
+    buckets = {}
+    for idx, t in enumerate(tris):
+        n = t[2]
+        key = (round(n.x, 2), round(n.y, 2), round(n.z, 2))
+        buckets.setdefault(key, []).append(idx)
+
+    diff_hits, same_hits = [], []
     seen = set()
-    for (nk, dk), faces in buckets.items():
-        if len(faces) < 2 or len(faces) > 1500: continue
-        n_ref = faces[0][2]
-        up = Vector((0, 0, 1)) if abs(n_ref.z) < 0.9 else Vector((1, 0, 0))
-        u_ax = n_ref.cross(up).normalized()
-        v_ax = n_ref.cross(u_ax).normalized()
-        nf = len(faces)
-        for i in range(nf):
-            o1, m1, n1, d1, pts1, rpts1, bb1 = faces[i]
-            for j in range(i + 1, nf):
-                o2, m2, n2, d2, pts2, rpts2, bb2 = faces[j]
-                if m1 == m2: continue
-                if n1.dot(n2) < 0.996: continue
-                true_dist = abs(n1.dot(rpts2[0] - rpts1[0]))
-                if true_dist > plane_tol: continue
-                if bb1[1] < bb2[0] + 1e-4 or bb2[1] < bb1[0] + 1e-4: continue
-                if bb1[3] < bb2[2] + 1e-4 or bb2[3] < bb1[2] + 1e-4: continue
-                if bb1[5] < bb2[4] + 1e-4 or bb2[5] < bb1[4] + 1e-4: continue
-                pid = (id(pts1), id(pts2)) if id(pts1) < id(pts2) else (id(pts2), id(pts1))
-                if pid in seen: continue
-                seen.add(pid)
-                p1 = [(p.dot(u_ax), p.dot(v_ax)) for p in rpts1]
-                p2 = [(p.dot(u_ax), p.dot(v_ax)) for p in rpts2]
-                area = poly_area_2d(clip_poly_2d(p1, p2))
-                if area >= area_thresh:
-                    ctr = sum(pts1, Vector()) / len(pts1)
-                    if abs(n1.z) > 0.99 and abs(ctr.z) < 0.05: continue
-                    rx, ry = ctr.x - OX, ctr.y - OY
+    for key, idxs in buckets.items():
+        if len(idxs) < 2: continue
+        idxs.sort(key=lambda i: tris[i][3])
+        n0 = tris[idxs[0]][2]
+        ref = Vector((1, 0, 0)) if abs(n0.x) < 0.8 else Vector((0, 1, 0))
+        t1 = n0.cross(ref).normalized()
+        t2 = n0.cross(t1).normalized()
+        for a_i, ia in enumerate(idxs):
+            oa, ma, na, da, ptsa, mna, mxa, ca = tris[ia]
+            for b_i in range(a_i + 1, len(idxs)):
+                ib = idxs[b_i]
+                ob, mb, nb, db, ptsb, mnb, mxb, cb = tris[ib]
+                if db - da > dist_tol: break
+                if na.dot(nb) < 0.995: continue
+                if (mxa[0] < mnb[0] - dist_tol or mxb[0] < mna[0] - dist_tol or
+                        mxa[1] < mnb[1] - dist_tol or mxb[1] < mna[1] - dist_tol or
+                        mxa[2] < mnb[2] - dist_tol or mxb[2] < mna[2] - dist_tol):
+                    continue
+                q1 = [(p.dot(t1), p.dot(t2)) for p in ptsa]
+                q2 = [(p.dot(t1), p.dot(t2)) for p in ptsb]
+                if poly_area_2d(q1) < 0: q1 = list(reversed(q1))
+                if poly_area_2d(q2) < 0: q2 = list(reversed(q2))
+                ov_area = abs(poly_area_2d(clip_poly_2d(q1, q2)))
+                if ov_area >= area_tol:
+                    sig = (tuple(sorted([ma, mb])), round(ca.x, 1), round(ca.y, 1), round(ca.z, 1))
+                    if sig in seen: continue
+                    seen.add(sig)
+                    rx, ry = ca.x - OX, ca.y - OY
                     lu = rx * COS_U + ry * SIN_U
                     lv = -rx * SIN_U + ry * COS_U
-                    overlaps.append({
-                        "a": f"{o1}:{m1}", "b": f"{o2}:{m2}",
-                        "area_m2": round(area, 4), "delta_mm": round(true_dist * 1000.0, 2),
-                        "normal": [round(n1.x, 3), round(n1.y, 3), round(n1.z, 3)],
-                        "uvz": [round(lu, 2), round(lv, 2), round(ctr.z, 2)],
-                    })
-    overlaps.sort(key=lambda x: -x["area_m2"])
-    return overlaps
+                    rec = {
+                        "obj_a": oa, "mat_a": ma, "obj_b": ob, "mat_b": mb,
+                        "dist_mm": round((db - da) * 1000.0, 2),
+                        "area_m2": round(ov_area, 4),
+                        "uvz": [round(lu, 2), round(lv, 2), round(ca.z, 2)],
+                        "normal": [round(na.x, 2), round(na.y, 2), round(na.z, 2)],
+                    }
+                    if ma != mb: diff_hits.append(rec)
+                    else: same_hits.append(rec)
+    return diff_hits, same_hits
 
 def check_blocked_glazing(mesh_objs):
     ext_wall_bm = bmesh.new()
@@ -216,7 +223,8 @@ for o in meshes:
             bmax[k] = max(bmax[k], w[k])
 
 if not SKIP_AUDIT:
-    sat_overlaps = check_sat_coplanar(meshes, area_thresh=0.005, plane_tol=0.0045)
+    center_xy = (0.5 * (bmin[0] + bmax[0]), 0.5 * (bmin[1] + bmax[1]))
+    sat_diff, sat_same = check_sat_coplanar(meshes, center_xy, dist_tol=0.006, area_tol=0.004)
     glazing_checked, blocked_glazing = check_blocked_glazing(meshes)
     report = {
         "asset_id": ASSET_ID,
@@ -237,8 +245,10 @@ if not SKIP_AUDIT:
         "unpacked_images": unpacked_imgs,
         "external_libraries": ext_libs,
         "bounds_world_m": {"min": [round(x, 4) for x in bmin], "max": [round(x, 4) for x in bmax]},
-        "sat_coplanar_count": len(sat_overlaps),
-        "sat_overlaps": sat_overlaps[:15],
+        "sat_6mm_diff_count": len(sat_diff),
+        "sat_6mm_same_count": len(sat_same),
+        "sat_6mm_diff_samples": sat_diff[:15],
+        "sat_6mm_same_samples": sat_same[:15],
         "glazing_checked": glazing_checked,
         "blocked_glazing_count": len(blocked_glazing),
         "blocked_glazing_sample": blocked_glazing[:10],
@@ -330,6 +340,7 @@ ext_views = [
     ("ext_06_nw_drivethru_canop", (6.5, 44.0, 2.8),   (6.5, 21.0, 2.5),  32.0, 330.0, None),
     ("ext_07_ne_nw_oblique",      (28.0, 34.0, 4.2),  (10.0, 15.0, 2.5), 30.0, 35.0,  None),
     ("ext_08_roof_aerial_ortho",  (10.2, 11.5, 48.0), (10.2, 11.5, 0.0), 35.0, 215.0, 36.0),
+    ("ext_09_nw_clearance_close", (10.8, 32.5, 2.2),  (10.2, 24.5, 2.3), 38.0, 330.0, None),
 ]
 bg_n.inputs["Strength"].default_value = 0.16
 for name, eye, tgt, lens, sun_rot, ortho in ext_views:
@@ -353,6 +364,9 @@ int_views = [
     ("int_06_kitchen_drivethru",     (5.80, 16.40, 1.65), (1.40, 6.20, 1.55),  20.0),
     ("int_07_ada_restroom_mens",     (16.10, 14.65, 1.58),(17.80, 17.20, 1.38),20.0),
     ("int_08_office_and_crew",       (8.10, 18.20, 1.60), (14.20, 20.20, 1.45),21.0),
+    ("int_09_pastry_and_drink_bar",  (11.60, 7.60, 1.55), (9.35, 8.20, 1.40),  26.0),
+    ("int_10_walkin_cooler_and_sink",(1.40, 18.20, 1.55), (4.60, 21.20, 1.45), 21.0),
+    ("int_11_crew_break_room",       (14.80, 18.10, 1.55),(13.50, 21.20, 1.25),22.0),
 ]
 for name, eye, tgt, lens in int_views:
     if ONLY_SET and name not in ONLY_SET: continue
