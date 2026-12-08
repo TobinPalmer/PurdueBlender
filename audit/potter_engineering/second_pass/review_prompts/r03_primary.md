@@ -3,13 +3,13 @@ You are the Independent second-pass visual review agent for one building of the 
 - Building: A. A. Potter Engineering Center (building_id `potter_engineering`, README rank 8)
 - Revision: r03
 - Asset path (relative to the working copy): `modular/buildings/potter_engineering.blend`
-- Expected SHA-256: `__SHA__`
+- Expected SHA-256: `0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a`
 - Review type: primary
 - Review mode: exterior and interior
-- Working copy: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30` (branch `second-pass-rossen-next30`). Shell commands start in the scratch root, so begin every run_command with `Set-Location <working copy>;`.
+- Working copy: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30` (branch `master`). Shell commands start in the scratch root, so begin every run_command with `Set-Location <working copy>;`.
 - Review folder to create (write only here and in your cache folder): `audit/potter_engineering/second_pass/review_r03/`
 - Cache folder for your copy of the asset and your temporary renders: `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\potter_engineering\review_r03\`
-- Modeler's conversation id (send your one final message there with send_message): `1463f8f8-c3e0-48b5-8ca0-fa6236444b1b`
+- Modeler's conversation id (send your one final message there with send_message): `658a8275-184e-48db-aa56-ec597fff717a` (if the coordinator workflow gave you another reply target, use that)
 
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Follow its section 10 "Reviewer rules" (copied verbatim below) and read the sections that rule 1 names.
 

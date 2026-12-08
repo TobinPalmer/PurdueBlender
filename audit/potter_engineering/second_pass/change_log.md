@@ -159,7 +159,8 @@ The r02 renders were not finalized or committed.
   full-resolution SE photo DSCF1157, civil plan p.67, the 2016 CAD sheets (p.175), the SMART-lab sheet for room 141 and
   the 2016 lab photos (`interior_layout.md`). Labels: M = measured from registered plans/ortho, E = shown in a photo or
   named in a source, Est = estimate.
-- **Asset SHA-256:** __R03_SHA__
+- **Asset SHA-256:** 0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a (1,476,837 bytes; exact copy
+  `cache/potter_engineering/assets/r03_0d24efae659c.blend`)
 - **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r03.py` (written 22:48Z, re-written
   ~23:15Z after the brick material change below, at ~23:27Z after the penthouse fin pitch change, at ~23:41Z after the
   west-face fin rhythm and room 141 pool/arena changes, at ~23:44Z after the roof hatch/vent change, at ~23:53Z after
@@ -170,7 +171,17 @@ The r02 renders were not finalized or committed.
   each rewrite), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
   sections now render at 12 samples in a second details step). Queued 22:54Z.
-- **Result:** __R03_RESULT__
+- **Result:** built in the 2026-12-07 22:17 local session (build 42.7 s, then reopen and fresh-open check); that session
+  stopped during the coplanar export, so the asset was committed in 9fdb16aa and the post-build half ran as a separate
+  Blender session on the saved asset (`tools/plans/renders_after_build.json`, 2026-12-08 00:21-02:33 local, exit 0,
+  logs `cache/diag/blender_r03_renders2.log`, `pipe_r03_renders2.log`; a first attempt at 00:09 stopped after 6
+  official views with no error in its log; the process was gone at 00:16, cause not recorded). 167 objects (133 second-pass + 33 kept room-205 vignette + root), 165 meshes,
+  186,718 verts, 47,583 faces; world bounds x 0.36..58.80, y -8.07..59.37, z 0.0..18.98; no fallback materials;
+  below_grade nothing dropped or clipped. Fresh-open check (`r03/fresh_open.json`): SHA matches, collection, root at
+  identity, no linked libraries, no external images, no objects without material. Review set: 13 official views, 34
+  details (9 interiors, 6 glazing/entrance, 12 matched, 3 plan cuts, 4 sections; `r03/render_meta.json`), 15
+  comparisons, 13 before/after pairs (against r02 official where present, else the baseline), 4 contact sheets.
+  Not reviewed yet.
 
 ### Exterior changes
 
@@ -260,7 +271,15 @@ are estimates chosen to frame the saved crops).
     camera sits in or against a wall; the room 205 view now has the corner of the new 205A enclosure near its
     centre (two other targets tried in scratch also showed it; camera kept).
 
-__R03_QA__
+- Post-build checks (2026-12-08):
+  - `coplanar_analyze.py cache/diag/faces_r03.json --ground -0.02` -> 5 overlapping coplanar pairs: roof equipment
+    curb tops 3.05 m2 at z 17.01 (same material, same object, seen only from above), and four rail pairs of
+    0.018-0.022 m2 (same object and material). No pair between different materials.
+  - `sha_check.py` against the r03 snapshot reports MISMATCH on the raw bytes because the 2026-12-08 checkout to
+    master wrote the modules with CRLF line endings; the LF-normalised sha256 of lib (1b3f4a7cf771), int_b
+    (55ae151cfc56) and main (e1f61dafc416) equal the snapshot headers (checked with Python), so the content is the
+    one that was built.
+  - Official contact sheet looked at (`r03/contact_official.jpg`): ground at grade in every view, no plinth.
 
 ### Not changed on purpose
 
