@@ -1,0 +1,27 @@
+{
+  "building_id": "massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "building_name": "Marc and Sharon Hagle Hall (HAGL)",
+  "address": "1091 3rd St, West Lafayette, IN 47907 (SE corner of Third St & Russell St)",
+  "gis_fid": 430,
+  "architect": "Browning Day",
+  "builder": "Gilbane Building Company",
+  "sources": [
+    {"file": "esri_z19_hagle_aerial.png", "kind": "aerial", "notes": "Esri World Imagery z19 aerial of Hagle Hall roof & site"},
+    {"file": "esri_z19_hagle_gis_overlay.png", "kind": "aerial_gis_overlay", "notes": "Esri z19 aerial overlaid with exact 74-vertex GIS FID 430 polygon"},
+    {"file": "purdue_bands_hagle_1.jpg", "kind": "exterior_nw_day", "notes": "Completed Third & Russell St NW hero daylight view"},
+    {"file": "purdue_bands_hagle_2.jpg", "kind": "exterior_nw_dusk", "notes": "Completed NW hero dusk view illuminating interior drum showcase, atrium chandelier & 3F boardroom"},
+    {"file": "purduetoday_hagle_construction_2022.jpg", "kind": "exterior_west_oblique", "notes": "West (Russell St) & NW rotunda oblique view showing West brick wing & recessed glass slot"},
+    {"file": "purdue_bands_dedication.jpg", "kind": "exterior_entry_detail", "notes": "Main North entrance dark metal canopy w/ raised HAGLE HALL letters & corner bay window"},
+    {"file": "purdue_news_03.jpg", "kind": "exterior_drum_detail", "notes": "Close-up of World's Largest Drum visible behind curved NW rotunda glazing"},
+    {"file": "purdue_bands_atrium.jpg", "kind": "interior_atrium_1", "notes": "Castagna Student Atrium gold lettering, gold column & café seating"},
+    {"file": "purdue_bands_hagle_4.jpg", "kind": "interior_atrium_2", "notes": "Double-height Castagna Atrium w/ criss-cross linear LED chandelier, Marching Band mural & Drum showcase"},
+    {"file": "browningday_01_Purdue-University-Hagle-Hall-Interior-13-scaled.jpg", "kind": "interior_atrium_3", "notes": "Browning Day wide shot of Castagna Atrium, heritage photo pillar & World's Largest Drum on carriage"},
+    {"file": "bd_interior_01.jpg", "kind": "interior_rehearsal_1", "notes": "Dr. Al G. Wright Rehearsal Hall w/ coffered acoustic ceiling, clerestories, gold acoustic panels, twin displays & marimbas"},
+    {"file": "bd_interior_02.jpg", "kind": "interior_rehearsal_2", "notes": "Dr. Al G. Wright Rehearsal Hall opposite angle showing concert bass drum, timpani, piano & Purdue Bands chairs"},
+    {"file": "bd_interior_03.jpg", "kind": "interior_percussion", "notes": "Double-height Percussion Studio w/ oak lockers, gray acoustic panels, marimbas, congas & chimes"},
+    {"file": "bd_interior_04.jpg", "kind": "interior_rotunda_boardroom", "notes": "3F Circular NW Rotunda Boardroom w/ 180-deg curved glazing, circular ceiling cove & oval conference table"},
+    {"file": "bd_interior_15.jpg", "kind": "interior_2f_lounge_stair", "notes": "2F Student Lounge, teal wall, ribbed wave kitchenette & open Hollaender glass-railed grand staircase"},
+    {"file": "bd_interior_18.jpg", "kind": "interior_1f_trophy_gallery", "notes": "1F Heritage Display Corridor w/ 4-bay recessed maple-framed illuminated glass trophy cases"},
+    {"file": "purdue_bands_practice_rooms.jpg", "kind": "interior_practice_room", "notes": "Glazed ensemble practice room overlooking Third & Russell St"}
+  ]
+}
