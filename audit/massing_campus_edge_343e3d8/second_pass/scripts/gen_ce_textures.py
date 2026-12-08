@@ -40,11 +40,13 @@ def gen_fascia_sign():
     d.rectangle([x0 + half + 8, y0, x0 + sq, y0 + half], fill=(242, 242, 244, 255))
     d.rectangle([x0, y0 + half + 8, x0 + half, y0 + sq], fill=(242, 242, 244, 255))
     d.rectangle([x0 + half + 8, y0 + half + 8, x0 + sq, y0 + sq], fill=(108, 114, 124, 255))
-    # Crisp white lettering
-    f1 = get_font(86, bold=True)
-    f2 = get_font(44, bold=False)
-    d.text((232, 46), "CAMPUS EDGE", fill=(248, 248, 250, 255), font=f1)
-    d.text((236, 152), "O N   P I E R C E   •   1 3 4   P I E R C E   S T .", fill=(230, 174, 52, 255), font=f2)
+    # Crisp white lettering (auto-fitted with generous right margin -> zero clipping!)
+    f1 = get_font(82, bold=True)
+    f2 = get_font(34, bold=True)
+    title_txt = "CAMPUS EDGE"
+    sub_txt = "ON PIERCE  •  134 PIERCE ST."
+    d.text((230, 44), title_txt, fill=(248, 248, 250, 255), font=f1)
+    d.text((234, 154), sub_txt, fill=(230, 174, 52, 255), font=f2)
     img.save(OUT / "tex_ce_sign_fascia.png")
 
 

@@ -85,7 +85,8 @@ def build_views():
         ("ext_08_sw_portico_close", (-12.0, -10.0, 2.5),  ( 4.0,  4.0,  5.5),  28.0, None, 145, -0.35, None),
         ("ext_09_roof_ortho",       ( 20.0,  45.0, 125.0),(20.0, 45.0, 35.6),  35.0, 108.0, 140, -0.40, None),
         ("ext_10_aerial_sw",        (-52.0, -45.0, 58.0), (18.0, 42.0, 16.0),  28.0, None, 138, -0.35, None),
-        # --- COURTYARDS & INTERIORS (12 Views matching official_gallery_01..18!) ---
+        ("ext_11_pool_acrylic_close",(-12.0, 55.5, 8.8),  ( 3.0, 55.5,  9.8),  36.0, None, 125, -0.35, None),
+        # --- COURTYARDS & INTERIORS (13 Views matching official_gallery_01..18 + L2 podium proof!) ---
         ("int_01_l4_pool_deck",     ( 16.5,  62.5, 12.6), ( 7.0, 54.0, 10.3),  22.0, None, 130, -0.25, None),
         ("int_02_l4_pool_pierce",   (-14.0,  55.5, 11.5), ( 5.5, 55.5, 10.6),  28.0, None, 125, -0.30, None),
         ("int_03_l4_social_deck",   ( 18.5,  19.2, 12.6), (13.0, 27.5, 11.2),  22.0, None, 135, -0.20, None),
@@ -95,11 +96,13 @@ def build_views():
         ("int_07_l1_fitness",       (  6.8,  30.8,  1.7), (12.0, 41.5,  1.6),  22.0, None, 130,  0.00, None),
         ("int_08_l5_apt_living",    (  2.0,   1.8, 15.1), ( 7.5,  5.5, 14.9),  22.0, None, 140,  0.00, None),
         ("int_09_l5_apt_bedroom",   (  5.8,   1.3, 15.1), ( 9.8,  3.2, 14.6),  22.0, None, 140,  0.00, None),
-        ("int_10_l5_apt_bath",      (  8.65,  5.3, 15.1), (10.35, 6.1, 14.5),  18.0, None, 140,  0.00, None),
+        ("int_10_l5_apt_bath",      (  8.62,  6.70, 15.15),(10.20, 5.15, 14.55), 18.0, None, 140,  0.00, None),
         ("int_11_l5_corridor",      ( 30.8,  16.0, 15.1), (30.8, 46.0, 15.0),  24.0, None, 140,  0.00, None),
         ("int_12_l5_stairwell",     ( 29.0,  10.8, 15.3), (24.5, 13.0, 14.6),  20.0, None, 140,  0.00, None),
-        # --- FLOOR CUTAWAY PLANS (4 Levels: L1, L4 Amenity/Courtyard, L5 Typical E-Tower, L11 Top) ---
+        ("int_13_l2_podium_unit",   ( 18.5,  50.2,  5.1), (25.5, 54.0,  4.8),  22.0, None, 140,  0.00, None),
+        # --- FLOOR CUTAWAY PLANS (5 Levels: L1, L2 Podium, L4 Amenity/Courtyard, L5 Typical E-Tower, L11 Top) ---
         ("plan_01_l1",              ( 20.0,  45.0, 120.0), (20.0, 45.0,  0.0),  35.0, 102.0, 140,  0.00,  2.95),
+        ("plan_01b_l2_podium",      ( 20.0,  45.0, 120.0), (20.0, 45.0,  3.5),  35.0, 102.0, 140,  0.00,  6.05),
         ("plan_02_l4_courtyards",   ( 20.0,  45.0, 120.0), (20.0, 45.0, 10.0),  35.0, 102.0, 140, -0.15, 13.15),
         ("plan_03_l5_typical",      ( 20.0,  45.0, 120.0), (20.0, 45.0, 13.5),  35.0, 102.0, 140,  0.00, 16.35),
         ("plan_04_l11_top",         ( 20.0,  45.0, 120.0), (20.0, 45.0, 32.4),  35.0, 102.0, 140,  0.00, 35.10),
