@@ -1,0 +1,139 @@
+{
+  "building_id": "massing_house_301836574_fff1661",
+  "rank": "R85",
+  "building_name": "Phi Mu Fraternity \u2014 Delta Epsilon Chapter (201 Waldron St, SOFM)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "collection_name": "Asset_massing_house_301836574_fff1661",
+  "asset_sha256": "f047d8ec91df1b68992395d8ac93e2cc45509d2ef466ef1170d50501300013c2",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 772,
+    "bldg_abbr": "SOFM",
+    "address": "201 Waldron Street, West Lafayette, IN 47906 (NW corner of Waldron St & Second St)",
+    "cached_footprint": "audit/massing_house_301836574_fff1661/second_pass/sources/gis_fid772_4326.json",
+    "aerial_reference": "audit/massing_house_301836574_fff1661/second_pass/sources/aerial_esri_z20_gis_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -402.6184,
+        -375.7489
+      ],
+      [
+        -115.6922,
+        -74.8832
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -389.1837,
+      -95.2877
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -391.2383,
+      -93.669
+    ],
+    "gis_area_m2": 801.36,
+    "gis_heading_mod90_deg": 0.5586,
+    "location_conflict_resolution": "PRIORITY LOCATION CONFLICT RESOLVED: Verified official address is 201 Waldron St (confirmed via phimu.org, Purdue GIS FID 772 SOFM, Esri z20 aerial, and 13 April 2026 Google Street View panoramas). Root cause of conflict flag was a transposed bounds_world_m entry in modular/manifest.json ([[-404.0, -116.042], [-375.199, -71.683]] storing [[xmin,ymin],[xmax,ymax]] instead of [[xmin,xmax],[ymin,ymax]]). Actual saved .blend and live purdue_campus_master.blend place structural brick walls at X=[-402.6183, -375.7485], Y=[-115.6926, -74.8832], matching GIS FID 772 within 0.0003 m (0.3 mm)."
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_house_301836574_fff1661.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -403.134,
+        -374.407
+      ],
+      [
+        -116.772,
+        -74.641
+      ],
+      [
+        0.0,
+        12.06
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -389.1834,
+    -95.2879
+  ],
+  "after_world_xy_centroid": [
+    -389.1834,
+    -95.2879
+  ],
+  "before_world_bounds_m": [
+    [
+      -403.1345,
+      -374.407
+    ],
+    [
+      -116.7722,
+      -74.6409
+    ],
+    [
+      0.0,
+      12.06
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -403.1345,
+      -374.407
+    ],
+    [
+      -116.7722,
+      -74.6409
+    ],
+    [
+      0.0,
+      12.06
+    ]
+  ],
+  "structural_wall_objects": [
+    "PM_Exterior_Brick_Walls"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -402.6183,
+      -375.7485
+    ],
+    [
+      -115.6926,
+      -74.8832
+    ],
+    [
+      0.0,
+      10.59
+    ]
+  ],
+  "xy_error_m": 0.0003,
+  "xy_delta_m": [
+    0.0003,
+    -0.0002
+  ],
+  "rotation_err_deg": 0.0004,
+  "z_min_m": 0.0,
+  "z_max_m": 12.06,
+  "ground_elevation_notes": "Georgian brick base, East colossal portico platform & entry steps, SE brick monument sign, and shrubs all sit flush at Z = 0.000 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 4.45,
+    "raised_curbs_min_m": 4.27,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_house_301836572_9834d6c": 3.26,
+      "massing_baptist_student_foundation_c3d8114": 17.25
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Recommend @integrator fix transposed bounds_world_m & exterior_bounds_world_m in modular/manifest.json to [[-403.1345, -374.407], [-116.7722, -74.6409], [0.0, 12.06]] (currently stored transposed as [[-404.0, -116.042], [-375.199, -71.683], [0.0, 9.4]]).",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_house_301836574_fff1661/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301836574_fff1661/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301836574_fff1661/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

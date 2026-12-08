@@ -1,0 +1,150 @@
+{
+  "building_id": "class_of_1950",
+  "rank": "R25",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/class_of_1950.blend",
+  "collection_name": "Asset_class_of_1950",
+  "asset_sha256": "403cb8a75e7c9eee3f6d71eadc683fc25f0f3bcd570fc136d8a1440ebb2ed75b",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 230,
+    "bldg_abbr": "CL50",
+    "address": "648 Oval Drive, West Lafayette, IN 47907",
+    "cached_footprint": "research/second_pass/buildings/class_of_1950/sources/purdue_footprint.json",
+    "aerial_reference": "research/second_pass/buildings/class_of_1950/sources/aerial_world_imagery.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -138.0,
+        -94.699
+      ],
+      [
+        -135.346,
+        -98.02
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -116.349,
+      -116.683
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -116.341,
+      -115.994
+    ],
+    "gis_area_m2": 1528.8,
+    "gis_dominant_heading_deg": -0.152
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_class_of_1950",
+    "master_location_xyz_m": [
+      -107.690002,
+      -116.994995,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -107.690002,
+      -116.994995
+    ],
+    "master_vs_manifest_delta_m": 0.0,
+    "library_filepath": "//modular\\buildings\\class_of_1950.blend",
+    "instance_collection": "Asset_class_of_1950",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -116.35,
+    -116.573
+  ],
+  "after_world_xy_centroid_m": [
+    -116.35,
+    -116.573
+  ],
+  "before_world_bounds_m": [
+    [
+      -138.213,
+      -94.488
+    ],
+    [
+      -135.365,
+      -97.965
+    ],
+    [
+      0.0,
+      10.96
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -138.213,
+      -94.488
+    ],
+    [
+      -135.365,
+      -97.965
+    ],
+    [
+      0.0,
+      10.96
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -138.16,
+      -94.539
+    ],
+    [
+      -135.182,
+      -97.965
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.11,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": 0.15,
+  "z_min_m": 0.0,
+  "z_max_m": 10.96,
+  "ground_elevation_notes": "All exterior limestone bases, 8 curved south colonnade plinths, colonnade paving, and ground-level doors sit cleanly at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 34.79,
+    "nearest_road": "Oval Drive (Purdue_Road_Asphalt_Surface: 34.79m clear)",
+    "nearest_neighbors": [
+      {
+        "id": "peirce_hall",
+        "min_dist_m": 0.08,
+        "overlap": false,
+        "note": "Connected north interface per Purdue GIS / aerial (clean 0.08m separation, zero mesh clash)"
+      },
+      {
+        "id": "stanley_coulter_hall",
+        "min_dist_m": 9.02,
+        "overlap": false
+      },
+      {
+        "id": "massing_schleman_hall_schm_ad4b05b",
+        "min_dist_m": 14.6,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -107.690002,
+    -116.994995
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/class_of_1950/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/class_of_1950/ground_elevation_check.png"
+  },
+  "notes": "Stepped NW/NE wings, straight east/west returns, and 8-column curved south Memorial Mall arc match Purdue GIS FID 230 and Esri World Imagery cleanly (99.6% of slice points within 0.15m, max excursion 0.25m, 0 points >0.30m outside GIS). Clean 0.08m separation at real connected north interface with Peirce Hall; 9.02m clear of Stanley Coulter Hall."
+}

@@ -1,0 +1,41 @@
+{
+  "building_id": "wiley_hall",
+  "rank": 123,
+  "verifier": "verifier-2",
+  "asset_sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+  "passed": true,
+  "xy_error_m": 0.391,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -1.15,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location conflict resolved: true site confirmed 500 N Martin Jischke Dr (WILY, purdue.edu + live Purdue GIS + Esri z19 aerial between Tarkington & WDCT); conflict flag came from local X offset (-147.8m) + stale r1 manifest bounds. Live Placement_wiley_hall (-447.585, 234.070) lands directly on GIS (wall err 0.39m, rot 0.00 deg); authentic 1958 split-level grounding (stairs/grade Z=0.00m, basement -1.15m); roads >=3.36m, NW pavilion abuts Tarkington per aerial. No geometry fix needed (refresh stale manifest bounds).",
+  "findings": {
+    "location_conflict_verification": "Confirmed official address 500 N Martin Jischke Drive, West Lafayette, IN 47906 via purdue.edu, live Purdue GIS BLDG_ABBR='WILY' (bbox X=[-640.174,-549.8482], Y=[174.4628,293.678]), and esri_z19_gis_overlay_wiley.jpg (between Tarkington Hall N and Wiley Dining Court S, across Martin Jischke Dr from CoRec). Root cause of conflict flag independently confirmed: Placement_wiley_hall=[-447.585266, 234.070374] plus local geometry X=[-194.980,-100.612] lands directly on live GIS world coordinates X=[-642.565,-548.197], Y=[174.374,293.843]; modular/manifest.json carried stale r1 bounds_world_m X=[-651.05,+39.84].",
+    "independent_blender_check": {
+      "collection_name": "Asset_wiley_hall",
+      "master_placement_obj": "Placement_wiley_hall",
+      "master_placement_loc": [-447.585266, 234.070374, 0.0],
+      "master_placement_rot_deg": [0.0, 0.0, 0.0],
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\wiley_hall.blend",
+      "master_eval_world_bounds_x": [-642.565, -548.1973],
+      "master_eval_world_bounds_y": [174.3739, 293.8431],
+      "master_eval_world_bounds_z": [-1.15, 11.06]
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "WILY",
+      "address": "500 N Martin Jischke Drive",
+      "gis_bbox_x": [-640.174, -549.8482],
+      "gis_bbox_y": [174.4628, 293.678],
+      "gis_bbox_center": [-595.0111, 234.0704],
+      "structural_wall_center": [-595.4004, 234.1085],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.27,
+      "gis_heading_deg": -0.106,
+      "model_heading_deg": -0.106
+    },
+    "ground_elevation_check": "Intentional authentic 1958 split-level grounding: exterior concrete entry stairs and grade meet Z=0.000m flush, daylit basement windows sit cleanly above grade (ground_elevation_check.png), and intentional half-submerged lower-level basement slab/walls extend to Z=-1.15m.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=3.36m, curb >=3.36m. NW limestone connecting pavilion cleanly abuts Tarkington Hall's south wing at Y=293.7m exactly as seen in Esri z19 aerial; WDCT >=26.5m south."
+  }
+}

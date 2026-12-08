@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_student_health_center_push_1200c3b",
+  "rank": 43,
+  "verifier": "verifier-1",
+  "asset_sha256": "5fc6f6610bf93ba21a5e6dc569897d4db22e67724f4e675adee8168d35bbc15a",
+  "passed": true,
+  "xy_error_m": 0.029,
+  "rotation_err_deg": 0.056,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 274 (PUSH, 601 Stadium Mall Dr) & Esri aerial; wall center err 0.029m (98.0% <=0.30m), rot +0.06 deg (39.34 deg rotated L), clean Z_min=0.000m flush, structural walls 2.14m clear of SW patient drop-off loop (porte-cochere spans drop-off edge per aerial), neighbors clear (RHPH 11.3m, ARMS 14.5m). Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_student_health_center_push_1200c3b",
+    "mesh_object_count": 3,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -229.5036,
+        -172.6153
+      ],
+      [
+        294.0197,
+        365.219
+      ],
+      [
+        0.0,
+        17.44
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 98.0,
+    "road_clearance_walls_m": 2.14,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; rotated L-wing matches GIS/aerial tightly and walls ground cleanly at Z=0.0."
+  }
+}

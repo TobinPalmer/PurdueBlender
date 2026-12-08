@@ -1,0 +1,114 @@
+{
+  "building_id": "massing_schleman_hall_schm_ad4b05b",
+  "rank": 29,
+  "name": "Helen B. Schleman Hall (SCHM)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_schleman_hall_schm_ad4b05b.blend",
+  "collection_name": "Asset_massing_schleman_hall_schm_ad4b05b",
+  "asset_sha256": "f4916886512d3c81dfff61f5776c51bf943ee5f62ba818ded305bde339bd418f",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 522,
+    "bldg_abbr": "SCHM",
+    "building_name": "Helen B. Schleman Hall",
+    "address": "656 Oval Drive",
+    "gis_bbox_world_xy_m": [
+      [
+        -140.956,
+        -114.6549
+      ],
+      [
+        -203.922,
+        -149.609
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -127.8054,
+      -176.7655
+    ],
+    "gis_heading_deg": 1.28
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_schleman_hall_schm_ad4b05b.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -127.79,
+    -176.765
+  ],
+  "after_world_xy_centroid_m": [
+    -127.79,
+    -176.765
+  ],
+  "before_world_bounds_m": [
+    [
+      -141.8705,
+      -113.7104
+    ],
+    [
+      -204.8494,
+      -148.6808
+    ],
+    [
+      -0.15,
+      16.73
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -141.8705,
+      -113.7104
+    ],
+    [
+      -204.8494,
+      -148.6808
+    ],
+    [
+      -0.15,
+      16.73
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -141.06,
+      -114.52
+    ],
+    [
+      -203.95,
+      -149.58
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.015,
+  "model_heading_deg": 1.24,
+  "rotation_err_deg": -0.041,
+  "z_min_m": -0.15,
+  "z_max_m": 16.73,
+  "ground_elevation_notes": "Intentional -0.15 m below-grade limestone water-table plinth foundation skirt (Z_PLINTH_BOT=-0.15..+0.29m) and concrete entrance ramp/step base in SCHM_Exterior_Shell to prevent terrain floating; exterior entrances, threshold steps, and water-table band sit cleanly flush at Z = 0.000 m with zero floating or unintended sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 10.39,
+    "min_curb_dist_m": 10.21,
+    "min_bike_lane_dist_m": 29.73,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "university_hall": 9.2,
+      "class_of_1950": 13.34
+    },
+    "neighbor_overlap": false,
+    "notes": "10.39m clear of Oval Drive asphalt to the east, 9.20m clear of University Hall (S), and 13.34m clear of Class of 1950 (N)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_schleman_hall_schm_ad4b05b/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_schleman_hall_schm_ad4b05b/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_schleman_hall_schm_ad4b05b/ground_elevation_check.png"
+  },
+  "notes": "16-vertex stepped footprint matches live Purdue GIS FID 522 (SCHM, 656 Oval Drive, formerly Recitation Building) within 0.015m center offset and -0.041 deg heading; verified on Esri World Imagery aerial and live master link. No geometry changes required."
+}

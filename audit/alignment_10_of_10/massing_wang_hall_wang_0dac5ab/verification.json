@@ -1,0 +1,42 @@
+{
+  "building_id": "massing_wang_hall_wang_0dac5ab",
+  "rank": 35,
+  "verifier": "verifier-2",
+  "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
+  "passed": true,
+  "xy_error_m": 0.035,
+  "rotation_err_deg": 0.17,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (516 Northwestern Ave): Esri aerial confirms OSM way 301932787 matches true walls (Purdue GIS WANG is ~4.1m SE-shifted into alley). Wall center err 0.035m (p90 0.00m), rot +0.17 deg, flush Z=0.00m, roads >=3.83m curb / 6.01m asphalt, neighbors >=16.3m clear. Placement_massing_wang_hall_wang_0dac5ab (98.295, 339.910) visible & exact in master; no geometry fix needed (stale manifest metadata flagged).",
+  "findings": {
+    "location_proxy_verification": "Confirmed official address 516 Northwestern Ave via purdue.edu. Visual inspection of footprint_overlay_on_aerial.png independently confirms OSM way 301932787 locks directly onto Wang Hall's true NW/SW/SE roof and wall footprint, whereas live Purdue GIS WANG (FID 894/895) is offset ~4.1m SE into the parking-garage alley and truncates the NW bay.",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_wang_hall_wang_0dac5ab",
+      "master_placement_obj": "Placement_massing_wang_hall_wang_0dac5ab",
+      "master_placement_loc": [98.295486, 339.910095, 0.0],
+      "master_placement_rot_deg": [0.0, 0.0, 0.0],
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_wang_hall_wang_0dac5ab.blend",
+      "master_eval_world_bounds_x": [51.6121, 144.8663],
+      "master_eval_world_bounds_y": [289.9485, 389.9388],
+      "master_eval_world_bounds_z": [0.0, 25.23],
+      "related_collections_in_master": [],
+      "manifest_stale_metadata_note": "manifest.json has stale master_visibility='superseded by detailed wang_hall' (no other wang_hall exists in master) and stale cached z_min=-0.028 (actual .blend & master Z_min=0.000m)."
+    },
+    "independent_osm_check": {
+      "osm_way_id": 301932787,
+      "osm_bbox_x": [51.7684, 144.8226],
+      "osm_bbox_y": [290.1142, 389.706],
+      "osm_bbox_center": [98.2955, 339.9101],
+      "structural_wall_center": [98.2853, 339.9437],
+      "wall_slice_p50_dist_to_osm_m": 0.0,
+      "wall_slice_p90_dist_to_osm_m": 0.0,
+      "osm_heading_deg": 39.403,
+      "model_heading_deg": 39.573
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms ground-floor limestone colonnade piers and atrium canopy base rest flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: Northwestern Ave asphalt >=6.01m, curb >=3.83m, bike lane >=4.01m; neighbors McDonald's, PGSC, and PHYS cleanly clear."
+  }
+}

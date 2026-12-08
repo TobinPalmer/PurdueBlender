@@ -1,0 +1,140 @@
+{
+  "building_id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "rank": "R33",
+  "building_name": "Delon and Elizabeth Hampton Hall of Civil Engineering (HAMP)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+  "collection_name": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "asset_sha256": "1104984ac4d4b0d2b649b7895f25422db877f3d5a352860f1788cdd40c418b68",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 272,
+    "bldg_abbr": "HAMP",
+    "address": "550 Stadium Mall Drive, West Lafayette, IN 47907",
+    "cached_footprint": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/sources/official_footprint_feature_272_raw.json",
+    "aerial_reference": "audit/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/second_pass/sources/esri_aerial_gis_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -142.0595,
+        -38.67
+      ],
+      [
+        260.1601,
+        370.3582
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -90.3647,
+      315.2592
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -94.5281,
+      317.6418
+    ],
+    "gis_area_m2": 5103.79,
+    "gis_heading_mod90_deg": 39.2419
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -142.335,
+        -38.421
+      ],
+      [
+        259.925,
+        370.571
+      ],
+      [
+        0.0,
+        20.65
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -90.3779,
+    315.2481
+  ],
+  "after_world_xy_centroid": [
+    -90.3779,
+    315.2481
+  ],
+  "before_world_bounds_m": [
+    [
+      -142.3349,
+      -38.421
+    ],
+    [
+      259.9254,
+      370.5708
+    ],
+    [
+      0.0,
+      20.65
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -142.3349,
+      -38.421
+    ],
+    [
+      259.9254,
+      370.5708
+    ],
+    [
+      0.0,
+      20.65
+    ]
+  ],
+  "structural_wall_objects": [
+    "HAMP_Ext_brick"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -142.0948,
+      -38.6611
+    ],
+    [
+      260.1656,
+      370.3306
+    ],
+    [
+      0.0,
+      20.42
+    ]
+  ],
+  "xy_error_m": 0.0172,
+  "xy_delta_m": [
+    -0.0132,
+    -0.0111
+  ],
+  "rotation_err_deg": 0.0645,
+  "z_min_m": 0.0,
+  "z_max_m": 20.65,
+  "ground_elevation_notes": "Structural brick walls, limestone base, SW 5-bay portal steps, and side entrances sit flush at Z = 0.000 m with zero floating or subgrade protrusion.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 5.58,
+    "raised_curbs_min_m": 3.8,
+    "bike_lanes_min_m": 3.98,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_forney_hall_of_chemical_engineering_frny_d94ba3a": 16.26,
+      "neil_armstrong_hall": 16.5,
+      "physics_building": 24.53
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_hampton_hall_of_civil_engineering_hamp_9715f0e/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

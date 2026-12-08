@@ -1,0 +1,42 @@
+{
+  "building_id": "massing_hillel_36d2ba1",
+  "rank": 61,
+  "verifier": "verifier-2",
+  "asset_sha256": "abd5d33bbddf1c4d89046b41529ae94823e67687d75e8b876bb1564b2be4450b",
+  "passed": true,
+  "xy_error_m": 0.024,
+  "rotation_err_deg": 0.04,
+  "z_min_m": -3.12,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved: confirmed true site 912 Mitch Daniels Blvd / 912 W State St (SOHIL, purduehillel.org + live Purdue GIS FID 729 + Esri z19 aerial). Limestone shell center err 0.024m (p90 0.069m), rot +0.04 deg, exterior shell/terrace flush Z=0.00m (intentional modeled lower-level basement to Z=-3.12m), public streets >15m & east alley walls 0.184m clear (only Z>=2.74m roof eave overhangs curb), neighbors >=5.1m. Linked in master; no geometry fix needed (stale manifest bounds_world_m noted).",
+  "findings": {
+    "location_proxy_verification": "Confirmed official address 912 Mitch Daniels Blvd (formerly 912 W State St), West Lafayette, IN 47906 via purduehillel.org, purdue.edu, live Purdue GIS FID 729 (SOHIL), and Esri z19 aerial (NE corner of Russell St & Mitch Daniels Blvd).",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_hillel_36d2ba1",
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_hillel_36d2ba1.blend",
+      "master_eval_world_bounds_x": [-338.0374, -305.1602],
+      "master_eval_world_bounds_y": [-342.5907, -315.4879],
+      "master_eval_world_bounds_z": [-3.12, 5.42],
+      "manifest_stale_metadata_note": "manifest.json cached bounds_world_m has stale X_max=+0.86, Y_max=+0.13; actual evaluated master bounds are cleanly X=[-338.04,-305.16], Y=[-342.59,-315.49], Z=[-3.12,5.42]."
+    },
+    "independent_gis_check": {
+      "fid": 729,
+      "bldg_abbr": "SOHIL",
+      "address": "912 W. STATE ST.",
+      "gis_bbox_x": [-337.3959, -305.9977],
+      "gis_bbox_y": [-341.5393, -315.9576],
+      "gis_bbox_center": [-321.6968, -328.7484],
+      "structural_wall_obj": "Hillel_Exterior_Limestone_Shell",
+      "structural_wall_err_m": 0.0244,
+      "wall_slice_p90_dist_to_gis_m": 0.069,
+      "gis_heading_deg": -1.235,
+      "model_heading_deg": -1.195
+    },
+    "ground_elevation_check": "Hillel_Exterior_Limestone_Shell and Hillel_Entry_Terrace_And_Sign sit flush on Z=0.000m; intentional full lower-level basement extends to Z=-3.12m. ground_elevation_check.png confirms crisp Z=0.0 contact.",
+    "road_and_neighbor_check": "Zero ground-level overlaps. Public streets >15m clear; Hillel_Exterior_Limestone_Shell (X_max=-306.011m) clears the narrow east alley asphalt by 0.184m (only Hillel_Roof_Canopy_And_Chimney at Z=2.74..5.42m overhangs the alley curb to X=-305.16m). Neighbors MRRT (5.13m) and SOLDS (8.77m) clear."
+  }
+}

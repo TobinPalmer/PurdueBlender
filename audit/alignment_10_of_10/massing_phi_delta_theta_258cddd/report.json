@@ -1,0 +1,170 @@
+{
+  "building_id": "massing_phi_delta_theta_258cddd",
+  "rank": 55,
+  "official_code": "SOFDH",
+  "official_name": "Phi Delta Theta (Indiana Theta Chapter House)",
+  "address": "503 Mitch Daniels Blvd (503 W State St), West Lafayette, IN",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_phi_delta_theta_258cddd.blend",
+  "collection": "Asset_massing_phi_delta_theta_258cddd",
+  "asset_sha256": "0ff3d5dbd2f1f0230a48a13bb26789cb5af89bea37cfebabad46a7a775c4edbb",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 714, legacy FID 796) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      714
+    ],
+    "legacy_feature_ids": [
+      796
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_phi_delta_theta_258cddd/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        67.3106,
+        110.8965
+      ],
+      [
+        -418.0652,
+        -391.4449
+      ],
+      [
+        0.0,
+        15.41
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        67.595,
+        110.592
+      ],
+      [
+        -417.754,
+        -393.113
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      89.0935,
+      -405.4335
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        67.577,
+        110.5754
+      ],
+      [
+        -417.5177,
+        -392.9709
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      89.0762,
+      -405.2443
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      90.5348,
+      -404.4278
+    ],
+    "gis_primary_area_m2": 625.48,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.018,
+      "dx_max": 0.0166,
+      "dy_min": -0.2363,
+      "dy_max": -0.1421
+    },
+    "wall_vs_gis_ref_center_err_m": 0.19,
+    "primary_ground_truth_xy_err_m": 0.19
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        67.3106,
+        110.8965
+      ],
+      [
+        -418.0652,
+        -391.4449
+      ],
+      [
+        0.0,
+        15.41
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        67.595,
+        110.592
+      ],
+      [
+        -417.754,
+        -393.113
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      89.0935,
+      -405.4335
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        67.577,
+        110.5754
+      ],
+      [
+        -417.5177,
+        -392.9709
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      89.0762,
+      -405.2443
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      90.5348,
+      -404.4278
+    ],
+    "gis_primary_area_m2": 625.48,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.018,
+      "dx_max": 0.0166,
+      "dy_min": -0.2363,
+      "dy_max": -0.1421
+    },
+    "wall_vs_gis_ref_center_err_m": 0.19,
+    "primary_ground_truth_xy_err_m": 0.19
+  },
+  "rotation_err_deg": 0.097,
+  "z_min_m": 0.0,
+  "z_max_m": 15.41,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 43 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=15.4100 m; note manifest.json had stale cached Z_min=-0.028 and world-origin empty in bounds_world_m, while evaluated Blender 5.3 & master bounds are cleanly X=[67.31, 110.90], Y=[-418.07, -391.44], Z=[0.0, 15.41]). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 4.94,
+      "min_road_dist_upper_m": 4.715,
+      "notes": "Zero road overlaps. Clears Mitch Daniels Blvd (north) by >14m, Marsteller St (east) by >9m, and south alley by 4.72m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (St. Thomas Aquinas 23.1m west, Hawkins Hall >39m east)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_phi_delta_theta_258cddd/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_phi_delta_theta_258cddd/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

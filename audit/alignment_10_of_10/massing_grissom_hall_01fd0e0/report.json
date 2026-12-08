@@ -1,0 +1,207 @@
+{
+  "building_id": "massing_grissom_hall_01fd0e0",
+  "rank": 27,
+  "official_code": "GRIS",
+  "official_name": "Grissom Hall",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_grissom_hall_01fd0e0.blend",
+  "collection": "Asset_massing_grissom_hall_01fd0e0",
+  "asset_sha256": "45f03ad6783cdeadcc6f8ed73f6214129adedd34bfa5d4200986cae0ce8b6a0a",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (layer 0, EPSG:4326 -> campus local tangent plane)",
+    "live_feature_ids": [
+      545
+    ],
+    "legacy_feature_ids": [
+      236
+    ],
+    "aerial_reference": "Esri World Imagery MapServer (visually overlaid & verified in overlay_topdown.png)",
+    "research_dossier": "research/second_pass/buildings/massing_grissom_hall_01fd0e0/README.md"
+  },
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        212.7836,
+        258.3257
+      ],
+      [
+        -140.3412,
+        -74.4298
+      ],
+      [
+        -0.07,
+        20.6
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        214.547,
+        257.839
+      ],
+      [
+        -139.938,
+        -74.511
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      236.193,
+      -107.2245
+    ],
+    "gis_bbox_world_m": [
+      [
+        214.5425,
+        257.6343
+      ],
+      [
+        -138.2622,
+        -74.5043
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      236.0884,
+      -106.3833
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      240.0349,
+      -111.6901
+    ],
+    "gis_primary_area_m2": 1926.07,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": 0.0045,
+      "dx_max": 0.2047,
+      "dy_min": -1.6758,
+      "dy_max": -0.0067
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.8477,
+    "structural_brick_shell_check": {
+      "brick_shell_bbox_world_m": [
+        [
+          214.5037,
+          257.7495
+        ],
+        [
+          -138.3716,
+          -74.4681
+        ]
+      ],
+      "brick_shell_vs_gis_delta_m": {
+        "dx_min": -0.0388,
+        "dx_max": 0.1152,
+        "dy_min": -0.1094,
+        "dy_max": 0.0362
+      },
+      "brick_shell_center_err_m": 0.0529,
+      "note": "Z=5.0m slice bbox dy_min=-1.676m is solely the decorative south portico cornice/columns; the structural brick wall shell (GRIS_Ext_Brick_brick) matches Purdue GIS FID 545 within millimeters."
+    }
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        212.7836,
+        258.3257
+      ],
+      [
+        -140.3412,
+        -74.4298
+      ],
+      [
+        -0.07,
+        20.6
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        214.547,
+        257.839
+      ],
+      [
+        -139.938,
+        -74.511
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      236.193,
+      -107.2245
+    ],
+    "gis_bbox_world_m": [
+      [
+        214.5425,
+        257.6343
+      ],
+      [
+        -138.2622,
+        -74.5043
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      236.0884,
+      -106.3833
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      240.0349,
+      -111.6901
+    ],
+    "gis_primary_area_m2": 1926.07,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": 0.0045,
+      "dx_max": 0.2047,
+      "dy_min": -1.6758,
+      "dy_max": -0.0067
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.8477,
+    "structural_brick_shell_check": {
+      "brick_shell_bbox_world_m": [
+        [
+          214.5037,
+          257.7495
+        ],
+        [
+          -138.3716,
+          -74.4681
+        ]
+      ],
+      "brick_shell_vs_gis_delta_m": {
+        "dx_min": -0.0388,
+        "dx_max": 0.1152,
+        "dy_min": -0.1094,
+        "dy_max": 0.0362
+      },
+      "brick_shell_center_err_m": 0.0529,
+      "note": "Z=5.0m slice bbox dy_min=-1.676m is solely the decorative south portico cornice/columns; the structural brick wall shell (GRIS_Ext_Brick_brick) matches Purdue GIS FID 545 within millimeters."
+    }
+  },
+  "rotation_err_deg": -0.003,
+  "z_min_m": -0.07,
+  "z_max_m": 20.6,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All structural brick walls (GRIS_Ext_Brick_brick) and perimeter walls sit cleanly at Z=0.000 m. Subgrade objects (Z_min=-0.070 m) are intentional foundation skirt/plinth/column footing/ground slab at Z=-0.04..0.00+ m (GRIS_Ext_Limestone_limestone, GRIS_Ext_IonicColumns_limestone, GRIS_Int_FloorSlabs_ceil_grid) and interior steel stair base at Z=-0.07 m inside the building footprint. Terrain ground at site is Z=0.000 m. Note: AssetRoot empty sits at world (0,0,0) as standard for world-mode assets; all mesh geometry lies strictly within X=[212.78, 258.33], Y=[-140.34, -74.43].",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 12.043,
+      "min_road_dist_upper_m": 11.808,
+      "notes": "Zero road overlaps. Clears Oval Drive to south by 11.81m and Grant St to east by >20m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighboring buildings (Brown Lab ~12m west, Dudley Hall ~31m north, University Church >38m east)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_grissom_hall_01fd0e0/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_grissom_hall_01fd0e0/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

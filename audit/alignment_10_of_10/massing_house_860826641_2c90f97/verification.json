@@ -1,0 +1,40 @@
+{
+  "building_id": "massing_house_860826641_2c90f97",
+  "rank": 57,
+  "verifier": "verifier-2",
+  "asset_sha256": "7decbd12d1f9d3a3d557fdb9e69ca7d43837f533809601fc5b0a5e193f8365ad",
+  "passed": true,
+  "xy_error_m": 0.023,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 719 (Delta Sigma Phi / SODSF, 341 Northwestern Ave) & Esri z19 aerial; masonry center err 0.023m, rot 0.00 deg, flush Z=0.00m, roads >=2.57m curb / 2.75m asphalt, SOSH 3.22m clear. Placement_massing_house_860826641_2c90f97 (357.740, -73.830) verified in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_house_860826641_2c90f97",
+      "master_placement_obj": "Placement_massing_house_860826641_2c90f97",
+      "master_placement_loc": [357.740051, -73.829742, 0.0],
+      "master_placement_rot_deg": [0.0, 0.0, 0.0],
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_house_860826641_2c90f97.blend",
+      "master_eval_world_bounds_x": [337.6617, 378.2584],
+      "master_eval_world_bounds_y": [-90.2195, -57.5645],
+      "master_eval_world_bounds_z": [0.0, 12.18]
+    },
+    "independent_gis_check": {
+      "fid": 719,
+      "bldg_abbr": "SODSF",
+      "address": "341 Northwestern Av",
+      "gis_bbox_x": [338.2678, 377.5964],
+      "gis_bbox_y": [-89.5737, -58.2128],
+      "gis_bbox_center": [357.9321, -73.8933],
+      "structural_wall_obj": "DSP_Exterior_Masonry",
+      "structural_wall_err_m": 0.0229,
+      "gis_heading_deg": 39.445,
+      "model_heading_deg": 39.445
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms masonry base, entry stairs, and flagpole sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: walls >=3.34m asphalt / 3.16m curb (full footprint >=2.75m / 2.57m); Shoemaker Cooperative (SOSH) cleanly separated to NW (3.22m)."
+  }
+}

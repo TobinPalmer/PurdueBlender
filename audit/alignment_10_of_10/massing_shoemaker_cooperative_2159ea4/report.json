@@ -1,0 +1,170 @@
+{
+  "building_id": "massing_shoemaker_cooperative_2159ea4",
+  "rank": 53,
+  "official_code": "SOSH",
+  "official_name": "Shoemaker Cooperative House",
+  "address": "351 Northwestern Ave, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_shoemaker_cooperative_2159ea4.blend",
+  "collection": "Asset_massing_shoemaker_cooperative_2159ea4",
+  "asset_sha256": "20cb5684390605fffc98e29108122d779d7ceefb082f969404bab4cbf390aafb",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 723, legacy FID 800) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      723
+    ],
+    "legacy_feature_ids": [
+      800
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_shoemaker_cooperative_2159ea4/README.md"
+  },
+  "location_proxy_resolution": "Resolved: verified genuine 351 Northwestern Ave cooperative house site matching live Purdue GIS FID 723 (SOSH) and Esri z=19 aerial within 0.054m (rot_err=+0.005 deg).",
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        333.7766,
+        358.4864
+      ],
+      [
+        -60.6477,
+        -32.5209
+      ],
+      [
+        -2.34,
+        11.42
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        334.353,
+        357.898
+      ],
+      [
+        -59.482,
+        -33.64
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      346.1255,
+      -46.561
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        334.4442,
+        357.8188
+      ],
+      [
+        -59.5781,
+        -33.6508
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      346.1315,
+      -46.6144
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      346.109,
+      -46.9579
+    ],
+    "gis_primary_area_m2": 288.59,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0912,
+      "dx_max": 0.0792,
+      "dy_min": 0.0961,
+      "dy_max": 0.0108
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0537,
+    "primary_ground_truth_xy_err_m": 0.0537
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        333.7766,
+        358.4864
+      ],
+      [
+        -60.6477,
+        -32.5209
+      ],
+      [
+        -2.34,
+        11.42
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        334.353,
+        357.898
+      ],
+      [
+        -59.482,
+        -33.64
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      346.1255,
+      -46.561
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        334.4442,
+        357.8188
+      ],
+      [
+        -59.5781,
+        -33.6508
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      346.1315,
+      -46.6144
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      346.109,
+      -46.9579
+    ],
+    "gis_primary_area_m2": 288.59,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0912,
+      "dx_max": 0.0792,
+      "dy_min": 0.0961,
+      "dy_max": 0.0108
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0537,
+    "primary_ground_truth_xy_err_m": 0.0537
+  },
+  "rotation_err_deg": 0.005,
+  "z_min_m": -2.34,
+  "z_max_m": 11.42,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "First-floor front porch stairs, monument sign, and daylit basement windows sit cleanly at Z=0.000 m. Subzero geometry (Z_min=-2.340 m) is an intentional modeled walkable basement level (SOSH_Interior_Basement_Level Z=-2.26..0.52m, SOSH_Exterior_Stucco_Shell foundation wall Z=-2.10..8.73m, SOSH_Interior_Main_Stairwell Z=-2.34..5.03m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.0,
+      "min_road_dist_upper_m": 0.0,
+      "notes": "Northwestern Ave (NE) is >7m clear. Behind the house to the west, campus_site.blend models the narrow paved service alley as an oversized ~7m wide road strip (X=328.3..335.16m) that clips the westernmost corner of the official Purdue GIS FID 723 polygon itself by 0.72m (335.16 - 334.44m). Esri z=19 aerial confirms the real alley curb at X~333.0m clears Shoemaker's west corner by ~1.5m; building is accurately locked to GIS FID 723 & aerial."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Delta Sigma Phi 3.22m SE, Bailey Hall >12m NW, Kappa Delta >15m NE across Northwestern Ave)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_shoemaker_cooperative_2159ea4/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_shoemaker_cooperative_2159ea4/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

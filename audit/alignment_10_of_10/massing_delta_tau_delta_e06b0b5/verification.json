@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_delta_tau_delta_e06b0b5",
+  "rank": 51,
+  "verifier": "verifier-1",
+  "asset_sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
+  "passed": true,
+  "xy_error_m": 0.08,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (DTD, 400 Northwestern Ave \u2014 private fraternity absent from Purdue GIS): Esri Wayback 2025-03 z=20 leaf-off ortho confirms exact wall/roof registration (<0.10m, cardinal heading <0.7 deg; OSM Way 860901808 volunteer trace is shifted ~1.5m W/1.4m S into lawn). Clean Z_min=0.000m flush; walls 0.15m clear of campus_site E alley (real alley curb ~1.0m E; two ground stoops touch over-wide site alley edge); neighbors >=8.7m clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_delta_tau_delta_e06b0b5",
+    "mesh_object_count": 42,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        312.665,
+        336.2
+      ],
+      [
+        61.06,
+        104.22
+      ],
+      [
+        0.0,
+        17.39
+      ]
+    ],
+    "osm_way_checked": 860901808,
+    "road_clearance_walls_m": 0.15,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; all Tudor gables, chimneys, and additions lock dead-on Esri Wayback z=20 ortho and ground cleanly at Z=0.0."
+  }
+}

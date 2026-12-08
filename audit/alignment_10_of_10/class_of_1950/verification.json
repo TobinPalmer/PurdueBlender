@@ -1,0 +1,42 @@
+{
+  "building_id": "class_of_1950",
+  "rank": 25,
+  "verifier": "verifier-1",
+  "asset_sha256": "403cb8a75e7c9eee3f6d71eadc683fc25f0f3bcd570fc136d8a1440ebb2ed75b",
+  "passed": true,
+  "xy_error_m": 0.07,
+  "rotation_err_deg": 0.117,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 230 (CL50, 648 Oval Dr) & Esri aerial; wall center err 0.07m (100% slice <=0.30m, max 0.19m), rot +0.12 deg, flush Z=0.000m, Oval Dr 34.8m clear, SC 9.0m clear, north wall cleanly meets connected Peirce Hall at real-world GIS/aerial interface. Placement_class_of_1950 (-107.690, -116.995) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_class_of_1950",
+    "mesh_object_count": 66,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -107.690002,
+      -116.994995,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 0.0,
+    "evaluated_world_bounds_m": [
+      [
+        -138.2125,
+        -94.4875
+      ],
+      [
+        -135.365,
+        -97.965
+      ],
+      [
+        0.0,
+        10.96
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 34.79,
+    "neighbor_note": "North structural wall at Y=-98.065m matches GIS Y_max=-98.020m cleanly; connected neighbor Asset_peirce_hall south connector reaches Y=-98.33m along their real-world enclosed link.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; curved south colonnade and stepped wings align tightly to GIS/aerial and sit flush on Z=0.0."
+  }
+}

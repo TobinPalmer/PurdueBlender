@@ -1,0 +1,47 @@
+{
+  "building_id": "massing_latino_cultural_center_lcc_9cc71b3",
+  "rank": 131,
+  "verifier": "verifier-2",
+  "asset_sha256": "8cb406bb7071ea67370a3bb7f07a0ad50c2214af86c50585c601e69883498ce9",
+  "passed": true,
+  "xy_error_m": 0.148,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location conflict resolved: true current address confirmed 426 Waldron St (LCCP/426W, purdue.edu + live Purdue GIS + Esri z20 aerial); demolished 600 N Russell St site properly excluded in manifest. LCC_Exterior_Walls err 0.148m (all GIS verts <=0.178m), rot 0.00 deg, flush Z=0.00m, Waldron St >=9.68m curb / 9.86m asphalt, AARCC north 2.76m from wall (0.57m from NW ADA ramp). Linked in master; no geometry fix needed (refresh stale manifest bounds/z_min).",
+  "findings": {
+    "location_conflict_verification": "Confirmed current Latino Cultural Center official address 426 Waldron St, West Lafayette, IN 47906 via purdue.edu, live Purdue GIS BLDG_ABBR='LCCP' (426 Waldron Street, bbox X=[-342.7321,-324.817], Y=[173.4352,183.3527]), and esri_z20_fid925_overlay.png (immediately south of AARCC, facing W onto Waldron St). Confirmed historical 600 N Russell St site (demolished 2017) is properly excluded in modular/manifest.json excluded_assets as massing_latino_cultural_center_5f0d139 and absent from purdue_campus_master.blend.",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_latino_cultural_center_lcc_9cc71b3",
+      "standalone_world_bounds_x": [-345.4527, -324.2952],
+      "standalone_world_bounds_y": [172.7515, 185.72],
+      "standalone_bounds_z": [0.0, 8.06],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_latino_cultural_center_lcc_9cc71b3.blend",
+      "master_eval_world_bounds_x": [-345.4527, -324.2952],
+      "master_eval_world_bounds_y": [172.7515, 185.72],
+      "master_eval_world_bounds_z": [0.0, 8.06],
+      "related_collections_in_master": [],
+      "manifest_stale_metadata_note": "manifest.json has stale r1 bounds_world_m and z_min=0.01; actual saved .blend and live master are cleanly Z_min=0.000m."
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "LCCP",
+      "address": "426 Waldron Street",
+      "gis_bbox_x": [-342.7321, -324.817],
+      "gis_bbox_y": [173.4352, 183.3527],
+      "gis_bbox_center": [-333.7746, 178.3939],
+      "structural_wall_obj": "LCC_Exterior_Walls",
+      "structural_wall_center": [-333.7749, 178.5423],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.138,
+      "gis_verts_max_dist_to_wall_m": 0.178,
+      "gis_heading_deg": -0.169,
+      "model_heading_deg": -0.169
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms brick base, front entry stairs, switchback ADA ramp, pole sign, and shrubs meet Z=0.0 cleanly.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: Waldron St asphalt >=9.86m, curb >=9.68m; north neighbor AARCC clears structural walls by 2.76m and projecting NW ADA ramp deck by 0.567m."
+  }
+}

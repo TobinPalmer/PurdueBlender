@@ -1,0 +1,148 @@
+{
+  "building_id": "heine_pharmacy",
+  "rank": "R37",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/heine_pharmacy.blend",
+  "collection_name": "Asset_heine_pharmacy",
+  "asset_sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 606,
+    "bldg_abbr": "RHPH",
+    "address": "575 Stadium Mall Drive, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -230.011,
+        -157.673
+      ],
+      [
+        225.614,
+        293.596
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -193.842,
+      259.605
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -197.859,
+      258.22
+    ],
+    "gis_area_m2": 2672.0,
+    "gis_dominant_heading_deg": 36.476
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_heine_pharmacy",
+    "master_location_xyz_m": [
+      -193.842194,
+      259.60495,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -193.842186,
+      259.60496
+    ],
+    "master_vs_manifest_delta_m": 1.3e-05,
+    "library_filepath": "//modular\\buildings\\heine_pharmacy.blend",
+    "instance_collection": "Asset_heine_pharmacy",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -193.985,
+    259.587
+  ],
+  "after_world_xy_centroid_m": [
+    -193.985,
+    259.587
+  ],
+  "before_world_bounds_m": [
+    [
+      -230.292,
+      -157.547
+    ],
+    [
+      225.459,
+      293.723
+    ],
+    [
+      -0.25,
+      23.35
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -230.292,
+      -157.547
+    ],
+    [
+      225.459,
+      293.723
+    ],
+    [
+      -0.25,
+      23.35
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -230.062,
+      -157.908
+    ],
+    [
+      225.812,
+      293.361
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.144,
+  "model_heading_deg": 36.476,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.25,
+  "z_max_m": 23.35,
+  "ground_elevation_notes": "Exterior brick base, arched colonnade entry, and NW loading bay sit cleanly at Z=0.00m. Intentional below-grade foundation/slab skirt extends to Z_min=-0.250m (RHPH_Exterior_Shell -0.25m, RHPH_Interior_SlabsAndCeilings -0.22m, RHPH_Interior_StairsAndElevators -0.18m); confirmed flush visually.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 0.9,
+    "nearest_road": "West service loading apron (0.90m clear, matching GIS 0.94m; Stadium Mall Dr >18m clear)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_student_health_center_push_1200c3b",
+        "min_dist_m": 11.27,
+        "overlap": false
+      },
+      {
+        "id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
+        "min_dist_m": 14.0,
+        "overlap": false,
+        "note": "Clear diagonally per Esri aerial & GIS (bbox-only overlap from 36.5 deg wing rotation)"
+      },
+      {
+        "id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+        "min_dist_m": 15.61,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -193.842186,
+    259.60496
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/heine_pharmacy/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/heine_pharmacy/ground_elevation_check.png"
+  },
+  "notes": "All structural wings (36.5 deg diagonal NE tower, north-south west wing, curved auditorium, west recessed loading bay) match Purdue GIS FID 606 and Esri World Imagery within 0.19m mean vertex distance (97.8% of slice within 0.25m). Small NE exterior step/plaza deck matches aerial. Superseded massing_heine_pharmacy_rhph_2f36735 is not linked in master."
+}

@@ -1,0 +1,172 @@
+{
+  "building_id": "electrical_engineering",
+  "rank": 7,
+  "official_code": "BHEE",
+  "official_name": "Max W & Maileen Brown Family Hall of Electrical Engineering",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/electrical_engineering.blend",
+  "collection": "Asset_electrical_engineering",
+  "asset_sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (layer 0, EPSG:4326 -> campus local tangent plane)",
+    "live_feature_ids": [
+      661,
+      302
+    ],
+    "legacy_feature_ids": [
+      292,
+      109
+    ],
+    "aerial_reference": "Esri World Imagery MapServer (visually overlaid & verified in overlay_topdown.png)",
+    "research_dossier": "research/second_pass/buildings/electrical_engineering/README.md"
+  },
+  "master_placement_world_m": [
+    143.85001,
+    135.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    143.8499984741211,
+    135.0
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        99.5442,
+        196.3691
+      ],
+      [
+        83.0108,
+        191.8676
+      ],
+      [
+        -0.18,
+        19.15
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        100.501,
+        195.666
+      ],
+      [
+        83.714,
+        190.911
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      148.0835,
+      137.3125
+    ],
+    "gis_bbox_world_m": [
+      [
+        100.5104,
+        195.651
+      ],
+      [
+        83.7364,
+        190.9409
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      148.0807,
+      137.3387
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      148.397,
+      138.9674
+    ],
+    "gis_primary_area_m2": 4632.28,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0094,
+      "dx_max": 0.015,
+      "dy_min": -0.0224,
+      "dy_max": -0.0299
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0263
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        99.5442,
+        196.3691
+      ],
+      [
+        83.0108,
+        191.8676
+      ],
+      [
+        -0.18,
+        19.15
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        100.501,
+        195.666
+      ],
+      [
+        83.714,
+        190.911
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      148.0835,
+      137.3125
+    ],
+    "gis_bbox_world_m": [
+      [
+        100.5104,
+        195.651
+      ],
+      [
+        83.7364,
+        190.9409
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      148.0807,
+      137.3387
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      148.397,
+      138.9674
+    ],
+    "gis_primary_area_m2": 4632.28,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0094,
+      "dx_max": 0.015,
+      "dy_min": -0.0224,
+      "dy_max": -0.0299
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0263
+  },
+  "rotation_err_deg": -0.035,
+  "z_min_m": -0.18,
+  "z_max_m": 19.15,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All exterior structural walls sit cleanly at Z=0.000 m. Subgrade objects (Z_min=-0.180 m) are intentional ground-level entry paver/walkway slabs (Z=-0.18..+0.012 m), interior ground slabs (Z=-0.14..0.00 m), lightwell concrete (Z=-0.10..0.00 m), and FID109 canopy footing (Z=-0.04..4.30 m). Terrain ground at site is Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 3.653,
+      "min_road_dist_upper_m": 0.571,
+      "notes": "Zero road overlaps. Closest road is SW service drive stub (3.65m clear at ground Z=0.25..2.5m; 0.57m clear from curved SW FID109 canopy). Northwestern Ave is >12m NE."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero polygon overlaps with neighboring buildings (ME ~15m SW, MSEE ~12m NW connected via site skybridge, KNOY ~10m SE). Axis-aligned bbox overlaps with ME/KNOY are purely due to BHEE's +39.2 deg rotation."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/electrical_engineering/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/electrical_engineering/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

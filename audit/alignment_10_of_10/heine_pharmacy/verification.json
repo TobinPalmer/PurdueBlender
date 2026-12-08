@@ -1,0 +1,42 @@
+{
+  "building_id": "heine_pharmacy",
+  "rank": 37,
+  "verifier": "verifier-1",
+  "asset_sha256": "463070cb24efdfb6413862273356e4ae5cbe758129b8508151dea910c20bc0f6",
+  "passed": true,
+  "xy_error_m": 0.121,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.25,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 606 (RHPH, 575 Stadium Mall Dr) & Esri aerial; Z=2m wall center err 0.12m (97.8% <=0.30m), rot 0.00 deg, exterior brick/colonnade flush Z=0.00m (intentional -0.25m foundation skirt), W service apron 0.94m clear (matches GIS), neighbors clear (PUSH 11.3m, JNSN 14.0m). Placement_heine_pharmacy (-193.842, 259.605) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_heine_pharmacy",
+    "mesh_object_count": 12,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -193.842194,
+      259.60495,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.3e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -230.2922,
+        -157.5467
+      ],
+      [
+        225.4594,
+        293.7225
+      ],
+      [
+        -0.25,
+        23.35
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 97.8,
+    "road_clearance_min_m": 0.94,
+    "subgrade_note": "Intentional foundation skirt and interior slab/stair footings to Z=-0.25m; exterior brick walls and arched colonnade sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; diagonal NE wing, west wing, and curved auditorium lock cleanly onto GIS/aerial and ground flush at Z=0.0."
+  }
+}

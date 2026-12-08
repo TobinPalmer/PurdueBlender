@@ -1,0 +1,43 @@
+{
+  "building_id": "beering_hall",
+  "rank": 11,
+  "verifier": "verifier-1",
+  "asset_sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+  "passed": true,
+  "xy_error_m": 0.012,
+  "rotation_err_deg": 0.14,
+  "z_min_m": -0.25,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 251 (BRNG, 100 N University St) & Esri aerial; wall center err 0.012m (99.8% <=0.30m), rot <=0.14 deg on 75m west wall, exterior walls/doors flush Z=0.00m (intentional -0.25m interior Floor 1 slab/stairwell footings), N service drive 1.40m clear (matches GIS), neighbors >=15.4m, superseded massing hidden in master. Placement_beering_hall (-201.350, -206.150) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_beering_hall",
+    "mesh_object_count": 18,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -201.350006,
+      -206.149994,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 8e-06,
+    "evaluated_world_bounds_m": [
+      [
+        -238.8141,
+        -162.5452
+      ],
+      [
+        -241.1706,
+        -163.5916
+      ],
+      [
+        -0.25,
+        36.15
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.8,
+    "road_clearance_min_m": 1.4,
+    "subgrade_note": "Intentional interior Floor 1 slab underside and stairwell footings at Z=-0.25m; exterior walls sit flush at Z=0.00m (-0.012m masonry skirt).",
+    "superseded_massing_hidden": true,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; all wings and curved auditorium match GIS/aerial cleanly and ground flush on Z=0.0."
+  }
+}

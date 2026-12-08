@@ -1,0 +1,170 @@
+{
+  "building_id": "brown_laboratory_of_chemistry",
+  "rank": 23,
+  "official_code": "BRWN",
+  "official_name": "Herbert C. Brown Laboratory of Chemistry",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/brown_laboratory_of_chemistry.blend",
+  "collection": "Asset_brown_laboratory_of_chemistry",
+  "asset_sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (layer 0, EPSG:4326 -> campus local tangent plane)",
+    "live_feature_ids": [
+      568
+    ],
+    "legacy_feature_ids": [
+      247
+    ],
+    "aerial_reference": "Esri World Imagery MapServer (visually overlaid & verified in overlay_topdown.png)",
+    "research_dossier": "research/second_pass/buildings/brown_laboratory_of_chemistry/README.md"
+  },
+  "master_placement_world_m": [
+    145.59868,
+    -90.65124,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    145.5986824,
+    -90.6512413
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        89.4485,
+        203.865
+      ],
+      [
+        -110.4065,
+        -70.9444
+      ],
+      [
+        0.0,
+        24.08
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        89.449,
+        201.725
+      ],
+      [
+        -108.696,
+        -72.568
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      145.587,
+      -90.632
+    ],
+    "gis_bbox_world_m": [
+      [
+        89.4883,
+        201.709
+      ],
+      [
+        -108.5326,
+        -72.7699
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      145.5986,
+      -90.6513
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      149.0595,
+      -90.6863
+    ],
+    "gis_primary_area_m2": 3241.4,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0393,
+      "dx_max": 0.016,
+      "dy_min": -0.1634,
+      "dy_max": 0.2019
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0225
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        89.4485,
+        203.865
+      ],
+      [
+        -110.4065,
+        -70.9444
+      ],
+      [
+        0.0,
+        24.08
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        89.449,
+        201.725
+      ],
+      [
+        -108.696,
+        -72.568
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      145.587,
+      -90.632
+    ],
+    "gis_bbox_world_m": [
+      [
+        89.4883,
+        201.709
+      ],
+      [
+        -108.5326,
+        -72.7699
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      145.5986,
+      -90.6513
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      149.0595,
+      -90.6863
+    ],
+    "gis_primary_area_m2": 3241.4,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0393,
+      "dx_max": 0.016,
+      "dy_min": -0.1634,
+      "dy_max": 0.2019
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0225
+  },
+  "rotation_err_deg": 0.141,
+  "z_min_m": 0.0,
+  "z_max_m": 24.08,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 175 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=24.0800 m). Zero floating, zero sinking. Terrain ground at site is Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 30.0,
+      "min_road_dist_upper_m": 30.0,
+      "notes": "Zero road overlaps. Located inside pedestrian campus core (>30m from Oval Dr and Grant St). West skybridge cleanly spans above the N-S pedestrian walkway at Z=3.8..18.5m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero unintended overlaps. West elevated skybridge intentionally abuts Wetherill Laboratory of Chemistry (WTHR, X_max=89.70m in GIS / 90.41m eaves in master) at X=89.45m matching official Purdue GIS FID 568/589 junction. Grissom Hall is >12m east."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/brown_laboratory_of_chemistry/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/brown_laboratory_of_chemistry/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

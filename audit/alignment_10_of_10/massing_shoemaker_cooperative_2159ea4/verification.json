@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_shoemaker_cooperative_2159ea4",
+  "rank": 53,
+  "verifier": "verifier-1",
+  "asset_sha256": "20cb5684390605fffc98e29108122d779d7ceefb082f969404bab4cbf390aafb",
+  "passed": true,
+  "xy_error_m": 0.054,
+  "rotation_err_deg": 0.005,
+  "z_min_m": -2.34,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (SOSH, 351 Northwestern Ave): verified against Purdue GIS FID 800/723 & Esri z=19 aerial (Z=2m wall err 0.006m, Z=5m err 0.054m, 100% <=0.30m, rot 0.00 deg at 38.56 deg). 1F porch/sign/foundation flush Z=0.00m (intentional walkable basement Z=-2.34..0.00m); Northwestern Ave >7m clear (campus_site over-wide W alley mesh clips official GIS NW tip by 0.72m; real alley ~1.5m W); neighbors clear (DSP 3.22m SE). Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_shoemaker_cooperative_2159ea4",
+    "mesh_object_count": 13,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        333.7766,
+        358.4864
+      ],
+      [
+        -60.6477,
+        -32.5209
+      ],
+      [
+        -2.34,
+        11.42
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "subgrade_note": "Intentional walkable basement level (Z=-2.34..0.00m); front porch stairs, monument sign, and daylit basement windows sit cleanly at Z=0.000m.",
+    "road_note": "Northwestern Ave >7m clear; campus_site.blend west service alley (X=328.3..335.16m) clips official Purdue GIS FID 800/723 NW corner by 0.72m while real alley curb on aerial clears by ~1.5m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; house locks onto GIS/aerial within centimeters and grounds flush at Z=0.0."
+  }
+}

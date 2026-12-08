@@ -1,0 +1,42 @@
+{
+  "building_id": "brown_laboratory_of_chemistry",
+  "rank": 23,
+  "verifier": "verifier-1",
+  "asset_sha256": "52313c58a0f869627760253585945fe07732b7f78a0d7ed25ae5a32d64c96b0c",
+  "passed": true,
+  "xy_error_m": 0.023,
+  "rotation_err_deg": 0.138,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 247/568 (BRWN, 425 Central Dr) & Esri aerial; wall center err 0.023m (99.6% <=0.30m), rot +0.14 deg, clean Z_min=0.000m flush, pedestrian core (>44m to roads), ground level 3.0m clear of WTHR while elevated skybridge joins WTHR cleanly at Z=3.8..18.5m. Placement_brown_laboratory_of_chemistry (145.599, -90.651) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_brown_laboratory_of_chemistry",
+    "mesh_object_count": 4,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      145.598679,
+      -90.651237,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 5e-06,
+    "evaluated_world_bounds_m": [
+      [
+        89.4485,
+        203.865
+      ],
+      [
+        -110.4065,
+        -70.9444
+      ],
+      [
+        0.0,
+        24.08
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.6,
+    "road_clearance_min_m": 44.39,
+    "neighbor_note": "Ground-level clearance to Asset_wetherill_laboratory_of_chemistry is 3.00m under skybridge; elevated skybridge abuts WTHR cleanly at X=89.45m matching GIS/aerial.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; footprint and skybridge align tightly to GIS/aerial and sit flush on Z=0.0."
+  }
+}

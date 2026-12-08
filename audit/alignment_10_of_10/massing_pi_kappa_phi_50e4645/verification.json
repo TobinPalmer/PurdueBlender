@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_pi_kappa_phi_50e4645",
+  "rank": 49,
+  "verifier": "verifier-1",
+  "asset_sha256": "4a55858c4dbfc57ccd0ef0ef30ddd9111b2a3e5019f1e35aabed4034a4c34665",
+  "passed": true,
+  "xy_error_m": 0.219,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 799/721 (SOPKF, 330 N Grant St) & Esri aerial; wall center err 0.219m (E/N/S <=0.002m, W bay porch -0.44m; 95.7% <=0.30m, p95 0.12m), rot 0.00 deg (+0.55 deg CCW), clean Z_min=0.000m flush, roads >=11.0m & neighbors >19m clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_pi_kappa_phi_50e4645",
+    "mesh_object_count": 65,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        300.0027,
+        318.5401
+      ],
+      [
+        -89.3995,
+        -65.5544
+      ],
+      [
+        0.0,
+        10.55
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 95.7,
+    "road_clearance_min_m": 11.01,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; stone house matches GIS/aerial tightly and grounds flush at Z=0.0."
+  }
+}

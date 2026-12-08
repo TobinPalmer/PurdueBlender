@@ -1,0 +1,41 @@
+{
+  "building_id": "bell_tower",
+  "rank": 3,
+  "verifier": "verifier-1",
+  "asset_sha256": "c663fd9c3c80b19122e55aadd3439b945166cc79b82b4f1b754e7b53627691c1",
+  "passed": true,
+  "xy_error_m": 0.004,
+  "rotation_err_deg": 0.049,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 290 (BELL, 325 Centennial Mall Dr) & Esri aerial; wall center err 0.004m (100% slice <=0.30m), rot +0.05 deg (39.36 deg CCW diamond), flush Z=0.000m, roads 28.8m & neighbors >36m clear. Placement_bell_tower (-31.122, -12.984) verified in master; no fix needed (note stale manifest local_bounds_m).",
+  "findings": {
+    "collection_verified": "Asset_bell_tower",
+    "mesh_object_count": 1176,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -31.121593,
+      -12.983627,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1e-06,
+    "evaluated_world_bounds_m": [
+      [
+        -35.3763,
+        -26.8669
+      ],
+      [
+        -17.2383,
+        -8.7289
+      ],
+      [
+        0.0,
+        48.768
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 28.8,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 4-pier rotated base matches GIS/aerial cleanly and plinths sit flush on Z=0.0."
+  }
+}

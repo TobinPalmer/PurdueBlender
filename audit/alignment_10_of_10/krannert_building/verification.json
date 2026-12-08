@@ -1,0 +1,42 @@
+{
+  "building_id": "krannert_building",
+  "rank": 45,
+  "verifier": "verifier-1",
+  "asset_sha256": "cc60d21db8cae5ee882412a2eeed33a37f343952862a2c82494437a8f96d2473",
+  "passed": true,
+  "xy_error_m": 0.05,
+  "rotation_err_deg": -0.488,
+  "z_min_m": -0.2,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 54 (KRAN, 403 Mitch Daniels Blvd) & Esri aerial; 99.9% of Z=2m wall slice <=0.30m of GIS (X span match 0.025m), rot -0.49 deg, ground brick/doors flush Z=0.00m (intentional -0.20m concrete footings), roads >=3.32m clear, elevated 2F E skybridge joins Rawls Hall over Grant St cleanly. Placement_krannert_building (234.535, -412.719) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_krannert_building",
+    "mesh_object_count": 522,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      234.5345,
+      -412.718994,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.5e-05,
+    "evaluated_world_bounds_m": [
+      [
+        196.0045,
+        275.4745
+      ],
+      [
+        -438.119,
+        -388.319
+      ],
+      [
+        -0.2,
+        37.0
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.9,
+    "road_clearance_min_m": 3.32,
+    "subgrade_note": "Intentional concrete footing strips at Z=-0.20..-0.02m; exterior brick walls, hexagonal north canopy columns, and entries sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 7-story bar, SW dock, hexagonal north canopy, and Rawls skybridge match GIS/aerial cleanly."
+  }
+}

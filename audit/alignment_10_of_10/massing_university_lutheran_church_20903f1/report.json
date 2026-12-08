@@ -1,0 +1,148 @@
+{
+  "building_id": "massing_university_lutheran_church_20903f1",
+  "rank": "R39",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/massing_university_lutheran_church_20903f1.blend",
+  "collection_name": "Asset_massing_university_lutheran_church_20903f1",
+  "asset_sha256": "8d7976749b73a28b5d30ce1ee3e4debab6859cee38d4893b55c1155ec35dbcee",
+  "gis_source": {
+    "provider": "OpenStreetMap Way 301932784 + Esri World Imagery orthoimagery (private church at 460 Northwestern Ave; absent from Purdue-owned BuildingShapesZip4)",
+    "fid": "OSM:301932784",
+    "bldg_abbr": "ULu",
+    "address": "460 Northwestern Avenue, West Lafayette, IN 47906",
+    "gis_bbox_world_xy_m": [
+      [
+        208.914,
+        237.962
+      ],
+      [
+        155.245,
+        185.359
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      223.438,
+      170.302
+    ],
+    "gis_polygon_centroid_xy_m": [
+      224.074,
+      171.336
+    ],
+    "gis_area_m2": 520.9,
+    "gis_dominant_heading_deg": 19.364
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_massing_university_lutheran_church_20903f1",
+    "master_location_xyz_m": [
+      223.372147,
+      170.302063,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      223.372147,
+      170.302055
+    ],
+    "master_vs_manifest_delta_m": 8e-06,
+    "library_filepath": "//modular\\buildings\\massing_university_lutheran_church_20903f1.blend",
+    "instance_collection": "Asset_massing_university_lutheran_church_20903f1",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    223.465,
+    170.27
+  ],
+  "after_world_xy_centroid_m": [
+    223.465,
+    170.27
+  ],
+  "before_world_bounds_m": [
+    [
+      208.178,
+      238.244
+    ],
+    [
+      155.159,
+      185.768
+    ],
+    [
+      -2.84,
+      13.94
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      208.178,
+      238.244
+    ],
+    [
+      155.159,
+      185.768
+    ],
+    [
+      -2.84,
+      13.94
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      208.91,
+      238.02
+    ],
+    [
+      155.18,
+      185.36
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.042,
+  "model_heading_deg": 19.4,
+  "rotation_err_deg": 0.04,
+  "z_min_m": -2.84,
+  "z_max_m": 13.94,
+  "ground_elevation_notes": "1F Fuel Coffee storefront, North parking-lot vestibule, brick walls, and HVAC units sit dead-flush at Z=0.00m. Evaluated Z_min=-2.840m is solely the intentional full walkable Basement Fellowship Hall & Commercial Kitchen below grade (Z=-2.60..0.00m, foundation slab bottom -2.84m).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 2.47,
+    "nearest_road": "Northwestern Avenue & North parking lot driveway (2.47m clear of asphalt; GIS 3.47m)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_house_301932783_497fc8a",
+        "min_dist_m": 3.5,
+        "overlap": false,
+        "note": "Adjacent commercial building south along Northwestern Ave; separated by real ~3.5m alley on Esri aerial (diagonal bbox-only contact)"
+      },
+      {
+        "id": "massing_house_301932786_5e0e793",
+        "min_dist_m": 5.49,
+        "overlap": false
+      },
+      {
+        "id": "electrical_engineering",
+        "min_dist_m": 11.8,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    223.372147,
+    170.302055
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_university_lutheran_church_20903f1/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_university_lutheran_church_20903f1/ground_elevation_check.png"
+  },
+  "notes": "LOCATION PROXY RESOLVED: Verified real-world site at 460 Northwestern Avenue (University Lutheran Church & Fuel Coffee, directly across Northwestern Ave from BHEE / south of Northwestern Ave Parking Garage). Old location_proxy flag existed solely because this private church is absent from Purdue-owned GIS. Stepped 3-bay Northwestern Ave facade (-70.60 deg / +19.40 deg) locks onto OSM Way 301932784 and Esri World Imagery within 0.15m mean vertex distance; slight SW overhang (~0.7m) is solely the twin sloped silver entrance canopies."
+}

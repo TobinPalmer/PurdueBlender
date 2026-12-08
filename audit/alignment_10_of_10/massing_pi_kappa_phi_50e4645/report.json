@@ -1,0 +1,170 @@
+{
+  "building_id": "massing_pi_kappa_phi_50e4645",
+  "rank": 49,
+  "official_code": "SOPKF",
+  "official_name": "Pi Kappa Phi (Omega Chapter)",
+  "address": "330 N Grant St, West Lafayette, IN",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_pi_kappa_phi_50e4645.blend",
+  "collection": "Asset_massing_pi_kappa_phi_50e4645",
+  "asset_sha256": "4a55858c4dbfc57ccd0ef0ef30ddd9111b2a3e5019f1e35aabed4034a4c34665",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 721, legacy FID 799) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      721
+    ],
+    "legacy_feature_ids": [
+      799
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_pi_kappa_phi_50e4645/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        300.0027,
+        318.5401
+      ],
+      [
+        -89.3995,
+        -65.5544
+      ],
+      [
+        0.0,
+        10.55
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        300.532,
+        317.464
+      ],
+      [
+        -89.092,
+        -65.886
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      308.998,
+      -77.489
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        300.9718,
+        317.4623
+      ],
+      [
+        -89.0919,
+        -65.8866
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      309.217,
+      -77.4892
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      308.6887,
+      -77.4697
+    ],
+    "gis_primary_area_m2": 341.97,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.4398,
+      "dx_max": 0.0017,
+      "dy_min": -0.0001,
+      "dy_max": 0.0006
+    },
+    "wall_vs_gis_ref_center_err_m": 0.219,
+    "primary_ground_truth_xy_err_m": 0.219
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        300.0027,
+        318.5401
+      ],
+      [
+        -89.3995,
+        -65.5544
+      ],
+      [
+        0.0,
+        10.55
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        300.532,
+        317.464
+      ],
+      [
+        -89.092,
+        -65.886
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      308.998,
+      -77.489
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        300.9718,
+        317.4623
+      ],
+      [
+        -89.0919,
+        -65.8866
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      309.217,
+      -77.4892
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      308.6887,
+      -77.4697
+    ],
+    "gis_primary_area_m2": 341.97,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.4398,
+      "dx_max": 0.0017,
+      "dy_min": -0.0001,
+      "dy_max": 0.0006
+    },
+    "wall_vs_gis_ref_center_err_m": 0.219,
+    "primary_ground_truth_xy_err_m": 0.219
+  },
+  "rotation_err_deg": 0.032,
+  "z_min_m": 0.0,
+  "z_max_m": 10.55,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 100 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=10.5500 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 11.194,
+      "min_road_dist_upper_m": 11.194,
+      "notes": "Zero road overlaps. Clears N Grant St (west) by >14m and east alley by 11.19m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Delta Sigma Phi 19.1m east, Bailey Hall 21.5m north, University Church 30.0m south)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_pi_kappa_phi_50e4645/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_pi_kappa_phi_50e4645/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

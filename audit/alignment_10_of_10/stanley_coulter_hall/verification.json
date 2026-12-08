@@ -1,0 +1,42 @@
+{
+  "building_id": "stanley_coulter_hall",
+  "rank": 9,
+  "verifier": "verifier-1",
+  "asset_sha256": "87c2c7305191e0849fa391ba1d5048160960d8d97f0589566a4d901ec3a34541",
+  "passed": true,
+  "xy_error_m": 0.015,
+  "rotation_err_deg": -0.001,
+  "z_min_m": -0.2,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 56 (SC, 640 Oval Dr) & Esri aerial; wall center err 0.015m (foundation ring 0.00m, 99.7% <=0.30m), rot 0.00 deg (+0.89 deg CCW), intentional -0.20m foundation plinth skirt / -0.15m basement (exterior grade/doors flush Z=0.00m), roads clear 5.94m from N service enclosure / 8.76m from walls, neighbors >=9.0m. Placement_stanley_coulter_hall (-57.557, -99.148) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_stanley_coulter_hall",
+    "mesh_object_count": 14,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -57.556896,
+      -99.147934,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 2e-06,
+    "evaluated_world_bounds_m": [
+      [
+        -86.7347,
+        -28.2659
+      ],
+      [
+        -125.0444,
+        -67.6133
+      ],
+      [
+        -0.2,
+        16.25
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.7,
+    "road_clearance_min_m": 5.94,
+    "subgrade_note": "Intentional foundation skirt/plinth (-0.20m), portico/service/trim (-0.18m), and interior basement (-0.15m); finished grade contact is flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 12-vertex footprint matches GIS/aerial cleanly and sits flush on Z=0.0."
+  }
+}

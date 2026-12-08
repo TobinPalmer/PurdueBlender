@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_phi_delta_theta_258cddd",
+  "rank": 55,
+  "verifier": "verifier-1",
+  "asset_sha256": "0ff3d5dbd2f1f0230a48a13bb26789cb5af89bea37cfebabad46a7a775c4edbb",
+  "passed": true,
+  "xy_error_m": 0.033,
+  "rotation_err_deg": -0.006,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 796/714 (SOFDH, 503 Mitch Daniels Blvd) & Esri aerial; Z=2m wall center err 0.033m (100% <=0.30m, p95 0.00m), rot -0.01 deg (+0.82 deg CCW), clean Z_min=0.000m flush, roads >=4.94m & neighbors >23m clear. Linked in master; no fix needed (note stale manifest.json z_min=-0.028 & origin empty in bounds).",
+  "findings": {
+    "collection_verified": "Asset_massing_phi_delta_theta_258cddd",
+    "mesh_object_count": 4,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        67.3106,
+        110.8965
+      ],
+      [
+        -418.0652,
+        -391.4449
+      ],
+      [
+        0.0,
+        15.41
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 4.94,
+    "manifest_metadata_note": "manifest.json cached z_min=-0.028 and world-origin empty in bounds_world_m; evaluated Blender 5.3 & master bounds are cleanly X=[67.31,110.90], Y=[-418.07,-391.44], Z=[0.0,15.41].",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; classical portico and brick wings align cleanly to GIS/aerial and ground flush at Z=0.0."
+  }
+}

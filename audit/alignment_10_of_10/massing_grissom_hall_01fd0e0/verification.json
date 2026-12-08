@@ -1,0 +1,47 @@
+{
+  "building_id": "massing_grissom_hall_01fd0e0",
+  "rank": 27,
+  "verifier": "verifier-1",
+  "asset_sha256": "45f03ad6783cdeadcc6f8ed73f6214129adedd34bfa5d4200986cae0ce8b6a0a",
+  "passed": true,
+  "xy_error_m": 0.053,
+  "rotation_err_deg": -0.004,
+  "z_min_m": -0.07,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 236/545 (GRIS, 315 N Grant St) & Esri aerial; brick shell center err 0.053m (Z=5m slice 0.85m solely from decorative south entry portico), rot 0.00 deg (+0.61 deg CCW), exterior brick walls flush Z=0.00m (intentional -0.04m plinth skirt/slab, -0.07m interior stair), Oval Dr 11.81m clear, neighbors >12m. World-space library linked in master; no fix needed (note stale manifest bounds included AssetRoot empty at origin).",
+  "findings": {
+    "collection_verified": "Asset_massing_grissom_hall_01fd0e0",
+    "mesh_object_count": 63,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        212.7836,
+        258.3257
+      ],
+      [
+        -140.3412,
+        -74.4298
+      ],
+      [
+        -0.07,
+        20.6
+      ]
+    ],
+    "brick_shell_bbox_world_xy_m": [
+      [
+        214.5037,
+        257.7495
+      ],
+      [
+        -138.3716,
+        -74.4681
+      ]
+    ],
+    "road_clearance_min_m": 11.81,
+    "subgrade_note": "Intentional limestone plinth skirt, Ionic column footings, and interior floor slab at Z=-0.04m, plus interior steel stair base at Z=-0.07m; structural brick walls sit flush at Z=0.00m.",
+    "manifest_metadata_note": "manifest.json cached bounds_world_m spans X=[-0.52,258.33], Y=[-140.34,0.23] due to world-origin AssetRoot empty; evaluated mesh bounds are cleanly X=[212.78,258.33], Y=[-140.34,-74.43].",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; brick shell matches GIS/aerial within millimeters and porticos ground cleanly on Z=0.0."
+  }
+}

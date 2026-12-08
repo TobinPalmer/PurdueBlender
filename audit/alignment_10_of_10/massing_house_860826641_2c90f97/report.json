@@ -1,0 +1,132 @@
+{
+  "building_id": "massing_house_860826641_2c90f97",
+  "rank": 57,
+  "name": "Delta Sigma Phi (SODSF)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/massing_house_860826641_2c90f97.blend",
+  "collection_name": "Asset_massing_house_860826641_2c90f97",
+  "asset_sha256": "7decbd12d1f9d3a3d557fdb9e69ca7d43837f533809601fc5b0a5e193f8365ad",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 719,
+    "bldg_abbr": "SODSF",
+    "building_name": "Delta Sigma Phi",
+    "address": "341 Northwestern Av",
+    "gis_bbox_world_xy_m": [
+      [
+        338.2678,
+        377.5964
+      ],
+      [
+        -89.5737,
+        -58.2128
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      357.9321,
+      -73.8933
+    ],
+    "gis_heading_deg": 40.25
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_massing_house_860826641_2c90f97",
+    "library_filepath": "//modular\\buildings\\massing_house_860826641_2c90f97.blend",
+    "location_m": [
+      357.740051,
+      -73.829742,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    357.9545,
+    -73.8975
+  ],
+  "after_world_xy_centroid_m": [
+    357.9545,
+    -73.8975
+  ],
+  "before_world_bounds_m": [
+    [
+      337.6618,
+      378.2584
+    ],
+    [
+      -90.2195,
+      -57.5645
+    ],
+    [
+      0.0,
+      12.18
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      337.6618,
+      378.2584
+    ],
+    [
+      -90.2195,
+      -57.5645
+    ],
+    [
+      0.0,
+      12.18
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      338.304,
+      377.605
+    ],
+    [
+      -89.578,
+      -58.217
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.023,
+  "model_heading_deg": 40.06,
+  "rotation_err_deg": -0.192,
+  "z_min_m": 0.0,
+  "z_max_m": 12.18,
+  "ground_elevation_notes": "All 9 exterior and interior meshes rest flush on Z = 0.000 m (289 exterior base vertices at Z=0.00m); limestone/brick plinth, front entry stairs, and flagpole sit cleanly on grade with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 2.75,
+    "min_curb_dist_m": 2.57,
+    "min_bike_lane_dist_m": 10.93,
+    "min_sidewalk_dist_m": 6.35,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_shoemaker_cooperative_2159ea4": 3.22,
+      "massing_pi_kappa_phi_50e4645": 19.12,
+      "massing_university_church_84b2a1b": 29.15
+    },
+    "neighbor_overlap": false,
+    "notes": "Clean separation from Northwestern Ave (NE) and rear drive (W) (>=2.57m curb / 2.75m asphalt) and Shoemaker Cooperative (SOSH, 3.22m NW). Rear courtyard bay/terrace matches Esri z19 aerial."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    357.740051,
+    -73.829742
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_house_860826641_2c90f97/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_860826641_2c90f97/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_860826641_2c90f97/ground_elevation_check.png"
+  },
+  "notes": "DSP_Exterior_Masonry matches live Purdue GIS FID 719 (SODSF, 341 Northwestern Ave) within 0.023m center offset and -0.192 deg heading; verified on Esri z19 aerial and live Placement_massing_house_860826641_2c90f97=(357.740051, -73.829742, 0.0) in purdue_campus_master.blend. No geometry or manifest changes required."
+}

@@ -1,0 +1,136 @@
+{
+  "building_id": "physics_building",
+  "rank": 31,
+  "name": "Physics Building (PHYS)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/physics_building_phys_3bf42f3.blend",
+  "collection_name": "Asset_physics_building",
+  "asset_sha256": "9c822c2ffea441014debcc5d1f7b02db258867b6c38ffddf0d279a4fbc9e4461",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 621,
+    "bldg_abbr": "PHYS",
+    "building_name": "Physics Building",
+    "address": "525 Northwestern Avenue",
+    "gis_bbox_world_xy_m": [
+      [
+        -32.3277,
+        73.7924
+      ],
+      [
+        240.2266,
+        360.4217
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      20.7324,
+      300.3241
+    ],
+    "gis_heading_deg": 39.2
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_physics_building",
+    "library_filepath": "//modular\\buildings\\physics_building_phys_3bf42f3.blend",
+    "location_m": [
+      20.732372,
+      300.324127,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    20.8,
+    300.275
+  ],
+  "after_world_xy_centroid_m": [
+    20.8,
+    300.275
+  ],
+  "before_world_bounds_m": [
+    [
+      -33.4801,
+      74.9065
+    ],
+    [
+      239.1823,
+      361.5357
+    ],
+    [
+      -0.18,
+      19.91
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -33.4801,
+      74.9065
+    ],
+    [
+      239.1823,
+      361.5357
+    ],
+    [
+      -0.18,
+      19.91
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -32.38,
+      73.98
+    ],
+    [
+      240.11,
+      360.44
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.084,
+  "model_heading_deg": 39.18,
+  "rotation_err_deg": -0.016,
+  "z_min_m": -0.18,
+  "z_max_m": 19.91,
+  "ground_elevation_notes": "Structural exterior walls sit flush at Z = 0.000 m (1,836 exterior base vertices at Z=0.00m). Intentional below-grade foundation thickness (-0.18..+0.16m) on entrance plazas/aprons/courtyard concrete pads and -0.14m underside on interior ground slabs prevents floating; low eye-level renders confirm clean Z=0.0 contact at NE entrance and SW courtyard/loading dock.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 0.0,
+    "min_public_street_asphalt_dist_m": 2.91,
+    "min_bike_lane_dist_m": 2.91,
+    "road_overlap": false,
+    "site_road_context_note": "Public streets (Northwestern Ave NE, Stadium Ave NW) are >=2.91m clear. In campus_site.blend, a service-driveway spur of Purdue_Road_Asphalt_Surface entering the SW loading-dock courtyard (X=6.5..18.4, Y=272.5..281.3) extends slightly across the official Purdue GIS polygon boundary itself (2 asphalt / 5 curb polys); this is a campus_site service-spur artifact, not a Physics Building misalignment.",
+    "neighbor_clearances_m": {
+      "materials_science_and_electrical_engineering_msee_walls": 15.84,
+      "materials_science_and_electrical_engineering_msee_skybridge_seam": 0.03,
+      "massing_forney_hall_of_chemical_engineering_frny_d94ba3a": 16.14,
+      "massing_hampton_hall_of_civil_engineering_hamp_9715f0e": 24.02,
+      "neil_armstrong_hall": 30.83,
+      "massing_wang_hall_wang_0dac5ab": 35.13,
+      "legacy_osm_skybridge_box_massing_house_1033674918_d029bd0": 0.07
+    },
+    "neighbor_overlap": false,
+    "notes": "Main walls clear all neighboring campus buildings by >=15.84m; elevated SE skybridge connects cleanly to MSEE (0.03m seam). Superseded massing_physics_building_phys_3bf42f3 is not present in purdue_campus_master.blend. Flagged for @integrator: legacy uncleaned OSM box Asset_massing_house_1033674918_d029bd0 (X=[57.04,70.26], Y=[248.34,263.21], Z=[0,10.1]) representing the OSM skybridge footprint is still visible in purdue_campus_master.blend right beside/under the Physics-MSEE skybridge (0.07m clearance)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    20.732372,
+    300.324127
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/physics_building/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/physics_building/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/physics_building/ground_elevation_check.png"
+  },
+  "notes": "Multi-wing complex matches live Purdue GIS FID 621 (PHYS, 525 Northwestern Ave) within 0.084m center offset and -0.016 deg heading; verified against Esri World Imagery aerial and live Placement_physics_building=(20.732372, 300.324127, 0.0) in purdue_campus_master.blend. No geometry or manifest changes required."
+}

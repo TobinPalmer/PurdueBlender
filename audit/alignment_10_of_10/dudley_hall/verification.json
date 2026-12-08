@@ -1,0 +1,37 @@
+{
+  "building_id": "dudley_hall",
+  "rank": 15,
+  "verifier": "verifier-1",
+  "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+  "passed": true,
+  "xy_error_m": 0.053,
+  "rotation_err_deg": 0.25,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 432/35 (DUDL, 363 N Grant St) & Esri aerial; wall center err 0.053m (97.9% <=0.30m), straight-wall rot ~0.25 deg, clean Z_min=0.000m flush, Grant St 21.66m clear, north wall cleanly meets connected Gateway partner LMBS at shared GIS seam. World-space library linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_dudley_hall",
+    "mesh_object_count": 23,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        159.0552,
+        256.555
+      ],
+      [
+        -42.9764,
+        -10.78
+      ],
+      [
+        0.0,
+        26.25
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 97.9,
+    "road_clearance_min_m": 21.66,
+    "heading_note": "Longest straight N/E/W GIS walls are +0.21..+0.26 deg vs 0.0 deg model walls (sawtooth south facade matches GIS bays closely).",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; sawtooth south facade and Gateway seam align cleanly and ground flush on Z=0.0."
+  }
+}

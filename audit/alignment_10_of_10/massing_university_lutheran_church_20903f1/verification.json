@@ -1,0 +1,43 @@
+{
+  "building_id": "massing_university_lutheran_church_20903f1",
+  "rank": 39,
+  "verifier": "verifier-1",
+  "asset_sha256": "8d7976749b73a28b5d30ce1ee3e4debab6859cee38d4893b55c1155ec35dbcee",
+  "passed": true,
+  "xy_error_m": 0.034,
+  "rotation_err_deg": 0.048,
+  "z_min_m": -2.84,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (ULu, 460 Northwestern Ave \u2014 private church absent from Purdue GIS): live OSM Way 301932784 & Esri aerial confirm exact footprint (Z=5m wall center err 0.034m, 97.4% <=0.30m, rot +0.05 deg at +19.40 deg). 1F Fuel Coffee & entries flush Z=0.00m (intentional walkable Basement Fellowship Hall Z=-2.60..0.00m, slab -2.84m); roads >=2.57m & neighbors clear. Placement verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_university_lutheran_church_20903f1",
+    "mesh_object_count": 19,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      223.372147,
+      170.302063,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 8e-06,
+    "evaluated_world_bounds_m": [
+      [
+        208.1778,
+        238.2436
+      ],
+      [
+        155.1589,
+        185.768
+      ],
+      [
+        -2.84,
+        13.94
+      ]
+    ],
+    "osm_way_verified": 301932784,
+    "slice_pts_within_030m_osm_pct": 97.4,
+    "road_clearance_min_m": 2.57,
+    "subgrade_note": "Intentional full walkable Basement Fellowship Hall & Commercial Kitchen (Z=-2.60..0.00m, foundation slab underside Z=-2.84m); 1F storefront and doors sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; stepped 3-bay Northwestern Ave facade locks onto OSM/aerial cleanly and grounds flush on Z=0.0."
+  }
+}

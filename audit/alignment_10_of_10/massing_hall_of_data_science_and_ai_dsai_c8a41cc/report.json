@@ -1,0 +1,117 @@
+{
+  "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "rank": 21,
+  "name": "Hall of Data Science and AI (DSAI)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+  "collection_name": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "asset_sha256": "5b17f875675c49f0d9927f5eac22fbb4d676c2900cabe83e0c6cefd41993d5c0",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 467,
+    "bldg_abbr": "DSAI",
+    "building_name": "Hall of Data Science and AI",
+    "address": "475 Stadium Mall Drive",
+    "gis_bbox_world_xy_m": [
+      [
+        -129.8575,
+        -65.9004
+      ],
+      [
+        139.6624,
+        210.9352
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -97.8789,
+      175.2988
+    ],
+    "gis_heading_deg": 40.11
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -97.95,
+    175.245
+  ],
+  "after_world_xy_centroid_m": [
+    -97.95,
+    175.245
+  ],
+  "before_world_bounds_m": [
+    [
+      -131.1525,
+      -64.6043
+    ],
+    [
+      138.366,
+      212.2318
+    ],
+    [
+      0.0,
+      17.64
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -131.1525,
+      -64.6043
+    ],
+    [
+      138.366,
+      212.2318
+    ],
+    [
+      0.0,
+      17.64
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -130.22,
+      -65.68
+    ],
+    [
+      139.33,
+      211.16
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.089,
+  "model_heading_deg": 40.09,
+  "rotation_err_deg": -0.023,
+  "z_min_m": 0.0,
+  "z_max_m": 17.64,
+  "ground_elevation_notes": "All 102 evaluated exterior/interior meshes rest cleanly at Z >= 0.000 m (866 exterior base vertices at Z=0.00m); limestone water-table plinth and SW/NE entry portals meet Z=0.0 flush with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 2.52,
+    "min_curb_dist_m": 0.75,
+    "min_bike_lane_dist_m": 0.92,
+    "third_street_promenade_dist_m": 4.05,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_chaney_hale_hall_of_science_chas_6bb9ef7": 21.34,
+      "hovde_hall": 26.79,
+      "massing_johnson_hall_of_nursing_jnsn_823fca7": 33.29,
+      "massing_forney_hall_of_chemical_engineering_frny_d94ba3a": 36.53
+    },
+    "neighbor_overlap": false,
+    "notes": "Cleanly clears Stadium Mall Drive curb/bike lane/asphalt to the NW (0.75m curb, 2.52m asphalt), Third Street Promenade to the S (4.05m), and all neighboring buildings (>21m). Note: manifest.json cached bounds_world_m incorrectly listed X_max=+2.48, Y_min=-0.17, Z_min=-0.022 due to un-transformed local vertices of 3 portal Sign meshes; evaluated world bounds in Blender 5.3 and purdue_campus_master.blend are cleanly X=[-131.1525, -64.6043], Y=[138.3660, 212.2318], Z=[0.0, 17.64]."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_hall_of_data_science_and_ai_dsai_c8a41cc/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_hall_of_data_science_and_ai_dsai_c8a41cc/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_hall_of_data_science_and_ai_dsai_c8a41cc/ground_elevation_check.png"
+  },
+  "notes": "Diagonal multi-wing footprint matches live Purdue GIS FID 467 (DSAI, 475 Stadium Mall Drive, former Schleman Hall of Student Services) within 0.089m center offset and -0.023 deg main-facade heading; verified on Esri World Imagery aerial and live master link. No geometry changes required."
+}

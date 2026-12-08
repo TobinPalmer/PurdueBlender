@@ -1,0 +1,169 @@
+{
+  "building_id": "massing_delta_tau_delta_e06b0b5",
+  "rank": 51,
+  "official_code": "DTD",
+  "official_name": "Delta Tau Delta (Gamma Lambda Chapter)",
+  "address": "400 Northwestern Ave, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_delta_tau_delta_e06b0b5.blend",
+  "collection": "Asset_massing_delta_tau_delta_e06b0b5",
+  "asset_sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
+  "gis_source": {
+    "primary_provider": "Esri World Imagery Wayback 2025-03-27 Release 6543 z=20 leaf-off orthophoto (primary metric ground truth; private fraternity absent from Purdue-owned BuildingShapesZip4) + OSM Way 860901808 (secondary reference; note OSM volunteer trace is offset ~1.5m W / ~1.4m S off the true orthophoto roof)",
+    "live_feature_ids": [],
+    "legacy_feature_ids": [
+      "Indiana LiDAR OID 409940",
+      "OSM Way 860901808"
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_delta_tau_delta_e06b0b5/README.md"
+  },
+  "location_proxy_resolution": "Resolved: verified genuine 400 Northwestern Ave site on Esri Wayback 2025-03-27 z=20 leaf-off orthophotography (every wing, gable ridge, chimney, and flat-roof addition locks onto the aerial roof within <0.10m; N-S/E-W cardinal heading within <0.7 deg). OSM Way 860901808 is shifted ~1.5m W / ~1.4m S relative to the orthophoto.",
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        312.665,
+        336.2
+      ],
+      [
+        61.06,
+        104.22
+      ],
+      [
+        0.0,
+        17.39
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        312.665,
+        335.0
+      ],
+      [
+        62.3,
+        103.932
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      323.8325,
+      83.116
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        311.1871,
+        333.382
+      ],
+      [
+        61.605,
+        101.9569
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      322.2845,
+      81.781
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      322.6599,
+      83.9562
+    ],
+    "gis_primary_area_m2": 661.78,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 1.4779,
+      "dx_max": 1.618,
+      "dy_min": 0.695,
+      "dy_max": 1.9751
+    },
+    "wall_vs_gis_ref_center_err_m": 2.0441,
+    "primary_ground_truth_xy_err_m": 0.08
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        312.665,
+        336.2
+      ],
+      [
+        61.06,
+        104.22
+      ],
+      [
+        0.0,
+        17.39
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        312.665,
+        335.0
+      ],
+      [
+        62.3,
+        103.932
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      323.8325,
+      83.116
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        311.1871,
+        333.382
+      ],
+      [
+        61.605,
+        101.9569
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      322.2845,
+      81.781
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      322.6599,
+      83.9562
+    ],
+    "gis_primary_area_m2": 661.78,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 1.4779,
+      "dx_max": 1.618,
+      "dy_min": 0.695,
+      "dy_max": 1.9751
+    },
+    "wall_vs_gis_ref_center_err_m": 2.0441,
+    "primary_ground_truth_xy_err_m": 0.08
+  },
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "z_max_m": 17.39,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 91 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=17.3900 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.0,
+      "min_road_dist_upper_m": 0.148,
+      "notes": "Structural walls (Ext_Brick X_max=335.046m) sit 0.15m clear of campus_site east alley asphalt (X_min=335.06m) and ~1.0m clear of the real paved alley edge (X=336.0m on z=20 leaf-off Wayback ortho). Only two small ground-level exterior stone door stoops (Ext_Limestone X=335.02..335.92m) overlap the oversized western edge of campus_site's alley mesh by 0.46-0.86m while clearing the real alley curb at X=336.0m. Main streets (Northwestern Ave / Grant St) are >12m SW."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Purdue Lutheran Ministry 8.7m SE, Moosehead Lounge 41.5m N)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_delta_tau_delta_e06b0b5/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_delta_tau_delta_e06b0b5/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

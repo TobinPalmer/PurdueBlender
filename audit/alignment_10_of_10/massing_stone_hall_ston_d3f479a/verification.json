@@ -1,0 +1,44 @@
+{
+  "building_id": "massing_stone_hall_ston_d3f479a",
+  "rank": 19,
+  "verifier": "verifier-2",
+  "asset_sha256": "0854b89544edd60a5cab9ea7da7697eab9a6bc6588043e0fd9e0530d6fd689b5",
+  "passed": true,
+  "xy_error_m": 0.014,
+  "rotation_err_deg": 0.01,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 553 (STON, 700 Mitch Daniels Blvd) & aerial; masonry center err 0.014m (95% walls <=0.015m), rot +0.01 deg, flush Z=0.00m, roads >=10.17m asphalt, neighbors clear. Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_stone_hall_ston_d3f479a",
+      "standalone_world_bounds_x": [-171.8451, -113.2672],
+      "standalone_world_bounds_y": [-338.6902, -273.7156],
+      "standalone_bounds_z": [0.0, 14.51],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_stone_hall_ston_d3f479a.blend",
+      "master_eval_world_bounds_x": [-171.8451, -113.2672],
+      "master_eval_world_bounds_y": [-338.6902, -273.7156],
+      "master_eval_world_bounds_z": [0.0, 14.51]
+    },
+    "independent_gis_check": {
+      "fid": 553,
+      "bldg_abbr": "STON",
+      "building_name": "Winthrop E. Stone Hall",
+      "address": "700 Mitch Daniels Blvd",
+      "gis_bbox_x": [-170.6545, -114.4298],
+      "gis_bbox_y": [-332.8017, -273.877],
+      "gis_bbox_center": [-142.5422, -303.3394],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p95_dist_to_gis_m": 0.015,
+      "gis_heading_deg": 1.245,
+      "model_heading_deg": 1.242,
+      "notes": "95% of exterior wall vertices lie within 0.015m of GIS FID 553 polygon; projecting South Main Portal terrace/steps extend south to Y=-338.69m matching Esri aerial."
+    },
+    "ground_elevation_check": "All exterior meshes sit flush at Z=0.000m (zero neg-Z objects); ground_elevation_check.png confirms South portal steps and East facade rest cleanly on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: Mitch Daniels Blvd asphalt >=10.17m, curb >=9.99m, bike lane >=16.77m; University Hall >=14.96m north, west service shed clear."
+  }
+}
