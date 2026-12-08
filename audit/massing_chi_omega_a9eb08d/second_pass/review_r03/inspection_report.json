@@ -1,0 +1,63 @@
+{
+  "asset_path": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "asset_sha256": "0b231045d7c549b765f1930e500f1f6490678f0aef677e1ad4dbae7bc0ab2fc3",
+  "scene": "Building_massing_chi_omega_a9eb08d",
+  "collection": "Asset_massing_chi_omega_a9eb08d",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_chi_omega_a9eb08d",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 54,
+  "mesh_count": 6,
+  "light_count": 47,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 83818,
+  "total_faces": 68370,
+  "bounds_min": [
+    -337.1366,
+    113.5554,
+    -0.25
+  ],
+  "bounds_max": [
+    -310.7339,
+    144.4857,
+    15.02
+  ],
+  "size_m": [
+    26.4027,
+    30.9303,
+    15.27
+  ],
+  "materials_count": 57,
+  "packed_images": [
+    "CO_Art_ChiOmegaCrest",
+    "CO_Art_GeorgianFloral",
+    "CO_Art_WabashLandscape"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "non_ground_diff_mat_coplanar_total": 0,
+  "coplanar_samples": [],
+  "glazing_checked": 166,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

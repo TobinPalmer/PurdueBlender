@@ -1,0 +1,85 @@
+{
+  "building_id": "massing_chi_omega_a9eb08d",
+  "revision": "revision_r03",
+  "asset_path": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "asset_sha256": "0b231045d7c549b765f1930e500f1f6490678f0aef677e1ad4dbae7bc0ab2fc3",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T19:58:00-08:00",
+  "score": 9.75,
+  "exterior_score": 10.0,
+  "interior_score": 9.75,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 10.0,
+    "exterior_facade_fenestration_and_details": 10.0,
+    "exterior_materials_and_neutral_daylight": 10.0,
+    "interior_spatial_completeness_and_enclosure": 9.5,
+    "interior_architectural_detail_and_furnishings": 10.0,
+    "interior_native_lighting_and_ceilings": 10.0,
+    "technical_gates_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/massing_chi_omega_a9eb08d/second_pass/review_r03/inspection_report.json",
+    "evaluator_script": "audit/massing_chi_omega_a9eb08d/second_pass/review_r03/inspect_and_render.py",
+    "independent_renders_dir": "audit/massing_chi_omega_a9eb08d/second_pass/review_r03/renders/",
+    "counts": {
+      "objects": 54,
+      "meshes": 6,
+      "lights": 47,
+      "cameras": 0,
+      "stray_objects": 0,
+      "verts": 83818,
+      "faces": 68370,
+      "materials": 57,
+      "packed_images": 3,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps": 0,
+      "blocked_glazing_count": 0,
+      "glazing_checked": 166
+    }
+  },
+  "reviewed_views": [
+    "revision_r03/renders/ext_08_roof_aerial_ortho.png",
+    "revision_r03/renders_interior/plan_03_third.png",
+    "revision_r03/renders_interior/int_09_f2_community_bath.png",
+    "revision_r03/renders_interior/int_12_f3_west_lounge.png",
+    "revision_r03/renders_interior/int_13_f3_archives.png",
+    "review_r03/renders/ext_01_west_front.png",
+    "review_r03/renders/ext_02_roof_ortho.png",
+    "review_r03/renders/int_01_f3_west_lounge.png",
+    "review_r03/renders/int_02_f3_archives.png",
+    "review_r03/renders/int_03_f3_community_bath.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Main Block North gable brick & East slate roof eave poking into 3F Community Bathroom vanity",
+      "evidence": [
+        "review_r03/renders/int_03_f3_community_bath.png"
+      ],
+      "description": "All review_r02 issues (3F West Clerestory Lounge, 3F Archives, 0 SAT overlaps, 0/166 blocked glazing) are 100% resolved! However, our new independent probe inside the 3F Community Bathroom (review_r03/renders/int_03_f3_community_bath.png) caught the Main Block North gable brick rake, white eave trim, and East slate roof eave (around v=22.4..23.2, u~12.2..13.2) protruding straight through the West wall into the 3F Community Bathroom marble vanity countertop (triangle of red brick between the two mirrors) and shaker cabinet base (slate shingle + white cornice wedge on the floor). Trim the North gable brick, East slate eave, and rake trim cleanly West of the 3F Bathroom West wall (keeping exterior roof intact) so the 3F Community Bathroom is 100% spotless."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": true,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
