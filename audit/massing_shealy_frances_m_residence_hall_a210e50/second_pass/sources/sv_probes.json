@@ -1,0 +1,155 @@
+{
+  "sv_01_north_center_3rd_st.jpg": {
+    "pano": "6SRnlVu2qlHo0__7jfhPgA",
+    "lat": 40.426288,
+    "lon": -86.920712,
+    "yaw": 90.66,
+    "date": [
+      2007,
+      9
+    ],
+    "dims": [
+      1664,
+      3328
+    ],
+    "bearing": 181.68,
+    "pitch": 16.0,
+    "fov": 82.0
+  },
+  "sv_02_nw_wing_3rd_st.jpg": {
+    "pano": "Eoj6az7I8cCsYMhmvADztQ",
+    "lat": 40.426357,
+    "lon": -86.921079,
+    "yaw": 221.98,
+    "date": [
+      2007,
+      9
+    ],
+    "dims": [
+      1664,
+      3328
+    ],
+    "bearing": 146.42,
+    "pitch": 12.0,
+    "fov": 74.0
+  },
+  "sv_03_ne_wing_3rd_st.jpg": {
+    "pano": "eUD2tlUVUTlrtvctGVDe5g",
+    "lat": 40.426275,
+    "lon": -86.92023,
+    "yaw": 90.33,
+    "date": [
+      2007,
+      9
+    ],
+    "dims": [
+      1664,
+      3328
+    ],
+    "bearing": 223.69,
+    "pitch": 11.0,
+    "fov": 74.0
+  },
+  "sv_04_west_wing_nw_close.jpg": {
+    "pano": "1IlfVXAlHDYuk7zpV59MpA",
+    "lat": 40.426258,
+    "lon": -86.921038,
+    "yaw": 113.8,
+    "date": [
+      2007,
+      9
+    ],
+    "dims": [
+      1664,
+      3328
+    ],
+    "bearing": 165.44,
+    "pitch": 13.0,
+    "fov": 78.0
+  },
+  "sv_05_south_courtyard_2023.jpg": {
+    "pano": "eBdfzcyTEIgO1NP-gCABRQ",
+    "lat": 40.42527,
+    "lon": -86.920771,
+    "yaw": 270.4,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "bearing": 2.85,
+    "pitch": 8.0,
+    "fov": 58.0
+  },
+  "sv_06_sw_wing_2023.jpg": {
+    "pano": "T3FAANX9Wp_6YRiBMZaERA",
+    "lat": 40.425281,
+    "lon": -86.92125,
+    "yaw": 271.6,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "bearing": 17.62,
+    "pitch": 9.0,
+    "fov": 56.0
+  },
+  "sv_07_se_wing_2023.jpg": {
+    "pano": "Og_IMXvrstWijGQSlw5AWg",
+    "lat": 40.425266,
+    "lon": -86.920413,
+    "yaw": 272.3,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "bearing": 353.67,
+    "pitch": 9.0,
+    "fov": 58.0
+  },
+  "sv_08_east_russell_2026.jpg": {
+    "pano": "nneqNAiXrAO52sKpdZO9pg",
+    "lat": 40.425715,
+    "lon": -86.919169,
+    "yaw": 176.22,
+    "date": [
+      2026,
+      4
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "bearing": 286.29,
+    "pitch": 7.0,
+    "fov": 50.0
+  },
+  "sv_09_sw_courtyard_2023.jpg": {
+    "pano": "Ep7gTxvmOs5xJ9bgemat7Q",
+    "lat": 40.425274,
+    "lon": -86.92101,
+    "yaw": 271.8,
+    "date": [
+      2023,
+      7
+    ],
+    "dims": [
+      8192,
+      16384
+    ],
+    "bearing": 14.86,
+    "pitch": 9.0,
+    "fov": 62.0
+  }
+}
