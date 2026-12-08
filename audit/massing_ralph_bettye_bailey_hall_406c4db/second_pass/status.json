@@ -11,8 +11,8 @@
     "evidence": [],
     "checked_revision": "baseline"
   },
-  "phase": "building",
-  "current_revision": "r04 (frozen; build + official set + matched views + cutaways + swatches queued as job A); r02 and r03 frozen but never built; official asset still r01",
+  "phase": "paused",
+  "current_revision": "r04 (frozen, not built; job A and job B killed unstarted at the 03:17Z pause and must be re-queued on resume); r02 and r03 frozen but never built; official asset still r01",
   "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
   "reviews": [],
   "best_score": null,
@@ -36,7 +36,8 @@
     "Server restart ~01:06Z cancelled both queued jobs before they started; re-queued 01:07Z as task-1446 (job A, r04, position 17 of 17) and task-1447 (job B, baseline, 19 of 19). Code check of the flush F2 window path found no crash path; r04 unchanged.",
     "PAUSED 2026-12-08T01:22:28Z by the coordinator (halve running agents). Resume point: r04 frozen, official asset still r01; job A (task-1446, r04) and job B (task-1447, baseline) were queued at 01:07Z before the pause and left queued; no new jobs while paused. On resume check their logs/outputs (HANDOFF PAUSED section) and continue with HANDOFF next step 1, or re-queue them if they were cancelled.",
     "2026-12-08T01:23:44Z: at the coordinator's request both queued jobs (task-1446 job A r04, task-1447 job B baseline) were killed before they started; no run_blender process remains, official asset still r01. On resume job A (r04) AND job B (baseline set) must be re-queued (HANDOFF PAUSED section).",
-    "2026-12-08T02:22:33Z: UNPAUSED by the coordinator. Official asset re-checked = r01 SHA, r04 frozen SHAs re-checked; re-queued job A (task-1545, r04, position 9 of 9) and job B (task-1547, baseline, 14 of 14)."
+    "2026-12-08T02:22:33Z: UNPAUSED by the coordinator. Official asset re-checked = r01 SHA, r04 frozen SHAs re-checked; re-queued job A (task-1545, r04, position 9 of 9) and job B (task-1547, baseline, 14 of 14).",
+    "2026-12-08T03:18:44Z: PAUSED by the coordinator (user paused all agents). Killed the unstarted queued jobs task-1545 (job A r04, position 4 of 30) and task-1547 (job B baseline, 9 of 30); no Blender process remains; official asset r01. On resume re-queue job A and job B (HANDOFF PAUSED section)."
   ],
-  "updated_at": "2026-12-08T02:22:33Z"
+  "updated_at": "2026-12-08T03:18:44Z"
 }
