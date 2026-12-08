@@ -116,13 +116,13 @@ def main():
             for b_pos in range(a_pos + 1, len(idxs)):
                 ib = idxs[b_pos]
                 ob, mb, nb, db, ptsb, mnb, mxb, cb = faces[ib]
-                if db - da > 0.005:
+                if db - da > 0.006:
                     break
                 if na.dot(nb) < 0.999:
                     continue
-                if (mxa.x < mnb.x - 0.005 or mxb.x < mna.x - 0.005 or
-                        mxa.y < mnb.y - 0.005 or mxb.y < mna.y - 0.005 or
-                        mxa.z < mnb.z - 0.005 or mxb.z < mna.z - 0.005):
+                if (mxa.x < mnb.x - 0.006 or mxb.x < mna.x - 0.006 or
+                        mxa.y < mnb.y - 0.006 or mxb.y < mna.y - 0.006 or
+                        mxa.z < mnb.z - 0.006 or mxb.z < mna.z - 0.006):
                     continue
                 p1 = [(p.dot(uax), p.dot(vax)) for p in ptsa]
                 p2 = [(p.dot(uax), p.dot(vax)) for p in ptsb]
@@ -169,6 +169,19 @@ def main():
 
     glass_total = 0
     blocked_glass = []
+    # Exact local footprint test (check which side of each glass quad is OUTSIDE the building!)
+    cos_t = math.cos(math.radians(1.651927))
+    sin_t = math.sin(math.radians(1.651927))
+    ox, oy = -445.138961, -113.036819
+    def is_inside(wpt):
+        dx, dy = wpt.x - ox, wpt.y - oy
+        u = dx * cos_t + dy * sin_t
+        v = -dx * sin_t + dy * cos_t
+        in_main = (4.136 <= u <= 17.060 and 0.0 <= v <= 23.018)
+        in_west = (0.0 <= u <= 4.136 and 8.535 <= v <= 23.018)
+        in_east = (17.060 <= u <= 24.040 and 10.345 <= v <= 23.018)
+        return in_main or in_west or in_east
+
     for o in mesh_objs:
         if "Glass" not in o.name:
             continue
@@ -183,21 +196,23 @@ def main():
             if abs(n.z) > 0.5:
                 continue
             c = sum(pts, Vector((0, 0, 0))) / len(pts)
-            # Only test outward-facing face of double-sided glass box (points away from building center)
-            b_ctr = Vector((-433.3, -101.0, 2.0))
-            if (c - b_ctr).dot(n) < 0:
-                continue
+            # Determine true inward direction (points INTO building footprint; skip interior cooler glass!)
+            in_plus = is_inside(c + n * 0.50)
+            in_minus = is_inside(c - n * 0.50)
+            if in_plus and in_minus:
+                continue  # interior glass (e.g. pantry cooler doors)
+            inward = n if in_plus else -n
             glass_total += 1
             hits = []
             for pt in pts:
                 q = c * 0.55 + pt * 0.45
-                loc, hn, idx, dist = bvh.ray_cast(q - n * 0.05, -n, 0.40)
+                loc, hn, idx, dist = bvh.ray_cast(q + inward * 0.04, inward, 0.42)
                 if loc is not None:
                     hits.append((round(dist, 3), tri_meta[idx][0], tri_meta[idx][1]))
             if len(hits) >= 2:
                 blocked_glass.append({
                     "pos": [round(c.x, 2), round(c.y, 2), round(c.z, 2)],
-                    "normal": [round(n.x, 2), round(n.y, 2), round(n.z, 2)],
+                    "inward": [round(inward.x, 2), round(inward.y, 2), round(inward.z, 2)],
                     "area": round(p.area, 3),
                     "hits": hits[:4],
                 })
