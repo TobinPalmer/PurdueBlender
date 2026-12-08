@@ -11,7 +11,6 @@ CORR = (8.975, 11.325)
 END_A = 62.29   # r04: corridor and mall-side rooms end on the NE pier pair (r03's EK(18) line cut the 64.05 window)
 END_C = 1.7 + 3.4911 * 18   # 64.54: court-side rooms keep the r03 pier line; the NE end room runs the full depth
 ST1, ST1_LV = (12.3, 11.55, 15.55, 19.1), [0.05, 3.45, 7.9, 11.85, 15.45]
-ST2, ST2_LV = (43.7, 11.55, 47.0, 19.1), [0.05, 3.45, 7.9, 11.85]
 HALL = (52.2, 55.9)   # portal stair hall (p12-p15) between wall lines: H1 52.275-54.0, divider 54.0-54.1, H2 54.1-55.825
 OUT_F1 = [(0.35, 0.35), (52.275, 0.35), (52.275, 8.52), (54.05, 8.52), (54.05, 4.6), (55.825, 4.6), (55.825, 0.35),
           (69.38, 0.35), (69.38, 19.2), (0.35, 19.2)]   # F1: notch over the G->F1 flight, F1 landing on the east half
@@ -49,14 +48,17 @@ M_ROOMS = {
                                      (49.6, 52.2, "office"), (52.2, 55.9, "hall"), (55.9, 58.92, "office"),
                                      (58.92, END_A, "office")],
 }
-# court side unchanged except F1: one restroom EK(13)-EK(15) behind the I40 navy alcove and donor wall
-# r04 (research REQ 12g): no second court stair - its bay EK(12)-EK(13) is a closed shaft / custodial room
+# r04 (research REQ 12g): no second court stair - its bay EK(12)-EK(13) is a closed shaft / custodial room. F1 court
+# side per the lead's I11 sequence, snapped to the court piers (the lead's u values run ~1.2-1.5 m higher than this
+# model's exterior-tied grid): ST1, class 1006, class 1012, 3D print lab 1020/1022, connector 1023 toward the 1929
+# wing, restroom core 1062/1064 with the I40 navy alcove at its NE corner, then the class behind the donor wall
+# (door moved past the donor wall: optional 4th item = door centre) and the offices.
 C_ROOMS = {
     0: [(0.35, EK(3), "lab"), (EK(3), EK(4), "stair"), (EK(4), EK(7), "lab"), (EK(7), EK(12), "lab"),
         (EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_C, "lab")],
-    1: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(7), "class"), (EK(7), EK(10), "class"),
-                               (EK(10), EK(12), "class"), (EK(12), EK(13), "shaft"), (EK(13), EK(15), "rest"),
-                               (EK(15), EK(17), "class")] + offices(EK(17), END_C),
+    1: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(6), "class"), (EK(6), EK(9), "class"),
+                               (EK(9), EK(11), "lab"), (EK(11), EK(12), "corr"), (EK(12), EK(15), "core"),
+                               (EK(15), EK(17), "class", EK(17) - 1.0)] + offices(EK(17), END_C),
     2: [(0.35, EK(3), "class"), (EK(3), EK(4), "stair")] + offices(EK(4), EK(7)) + [(EK(7), EK(10), "class")] +
        offices(EK(10), EK(12)) + [(EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest")] +
        offices(EK(15), END_C),
@@ -299,7 +301,8 @@ def build_bar_interior(mb):
         for rooms, (b0, b1), bw, win, ae in ((M_ROOMS[i], (BM0, BM1), 8.9, "-b", END_A),
                                              (C_ROOMS[i], (BC0, BC1), 11.4, "+b", END_C)):
             doors, holes = [], []
-            for (a0, a1, kind) in rooms:
+            for room in rooms:
+                a0, a1, kind = room[:3]
                 if kind == "hall":   # G: passage on the east half; F1-F3: landings open to the corridor
                     holes.append((54.15, 55.75, z0, z0 + 2.6) if i == 0 else (HALL[0] + 0.1, HALL[1] - 0.1, z0, z0 + 2.75))
                 elif kind == "elev":   # shaft b 3.6-8.825 with doors on the corridor, small office at the facade
@@ -310,15 +313,22 @@ def build_bar_interior(mb):
                     lights(mb, F, a0 + 0.4, b0 + 0.4, a1 - 0.4, ELEV[2] - 0.4, z1)
                 elif kind == "stair":
                     doors.append((a0 + a1) / 2)
+                elif kind == "corr":   # r04 (REQ 12g): connector 1023 toward the 1929 wing
+                    holes.append((a0 + 0.1, a1 - 0.1, z0, z0 + 2.6))
+                    connector_1023(mb, F, a0, b0, a1, b1, z0, z1)
+                elif kind == "core":   # r04 (REQ 12g): restroom core 1062 / 1064, open navy alcove at the NE corner
+                    holes.append((a1 - 1.75, a1 - 0.075, z0, z0 + 2.75))
+                    core_f1(mb, F, a0, b0, a1, b1, z0, z1)
                 else:
                     # r04: doors stay inside the corridor (it ends at END_A; the last court room runs to END_C)
-                    doors.append(min(a0 + 1.0 if a1 - a0 > 2.6 else (a0 + a1) / 2, END_A - 0.65))
+                    doors.append(room[3] if len(room) > 3 else
+                                 min(a0 + 1.0 if a1 - a0 > 2.6 else (a0 + a1) / 2, END_A - 0.65))
                     room_fill(mb, F, kind, a0 + 0.075, b0, a1 - 0.075, b1, z0, win)
                     lights(mb, F, a0 + 0.4, b0 + 0.4, a1 - 0.4, b1 - 0.4, z1)
             pwall(mb, F, 0.35, bw, ae, bw, z0, z1, holes=holes, doors=doors, dmat="oak_door", fmat="frame_grey",
                   lite=(0.3, 0.55, 1.95))
-            for (_, _, pk), (a0, a1, kind) in zip(rooms, rooms[1:]):
-                wall(mb, F, a0, b0, a0, b1, z0, z1, doors=(2.0,) if pk == "elev" else ())
+            for r0, r1 in zip(rooms, rooms[1:]):
+                wall(mb, F, r1[0], b0, r1[0], b1, z0, z1, doors=(2.0,) if r0[2] == "elev" else ())
         # r04: NE end room - mall side from the NE pier (END_A), court side from the r03 pier line (END_C)
         wall(mb, F, END_A, 0.35, END_A, 11.475, z0, z1, doors=(10.15,))
         wall(mb, F, END_C, 11.475, END_C, 19.2, z0, z1)
@@ -394,8 +404,9 @@ def collab(mb, F, a0, b0, a1, b1, z):
 
 def bar_features(mb):
     """r04 corridor features from the post-2025 photos, fitted to the model's doors (positions are estimates):
-    G 'One Brick Higher' history wall on the court-side wall u 16-35 (I38); F1 donor wall u 49-53, navy-tiled
-    restroom alcove u 47.15-49.0 and a flag sign at u 42 (I40)."""
+    G 'One Brick Higher' history wall on the court-side wall u 16-35 (I38); F1 donor wall u 54.2-58.2 just NE of the
+    navy-tiled restroom alcove (core_f1; research REQ 12g, I40 camera at the NE end looking SW; r04 draft: u 49-53
+    with a tiled restroom door) and a flag sign beside the 1023 connector opening."""
     F = BAR
     bf = CORR[1]                      # court-side (SE) corridor wall face; the corridor lies at b < bf
     h = math.atan2(-V2.x, V2.y)       # FONT heading: faces -v (toward the corridor), reads toward -u
@@ -415,18 +426,66 @@ def bar_features(mb):
                                    ("Int_History_Wall_Subtitle", "THE HISTORY OF PURDUE MECHANICAL ENGINEERING", 0.10,
                                     2.12, "letter_gold")):
         TEXTS.append((nm, body, size, (*F.p(31.3, bf - 0.025), z0 + zl), h, mk))
-    # ---- F1: black donor wall with standoff glass name panels, navy vertical tile around the restroom door
+    # ---- F1: black donor wall with standoff glass name panels (the navy alcove is drawn by core_f1)
     z0, z1 = BAR_LV[1][0], BAR_CEIL[1]
-    F.box(mb, "donor_black", 49.0, bf - 0.03, 53.0, bf, z0, z1)
+    F.box(mb, "donor_black", 54.2, bf - 0.03, 58.2, bf, z0, z1)
     for i in range(4):
         for j in range(3):
-            a, zb = 49.3 + 0.875 * i, z0 + 1.2 + 0.55 * j
+            a, zb = 54.5 + 0.875 * i, z0 + 1.2 + 0.55 * j
             F.box(mb, "rail_glass", a, bf - 0.07, a + 0.7, bf - 0.06, zb, zb + 0.42)
             for k in range(3):
                 F.box(mb, "letter_white", a + 0.12, bf - 0.036, a + 0.58, bf - 0.03, zb + 0.1 + 0.1 * k,
                       zb + 0.118 + 0.1 * k)
-    TEXTS.append(("Int_Donor_Wall_Title", "IN GRATITUDE TO OUR DONORS", 0.15, (*F.p(51.0, bf - 0.045), z0 + 2.95), h,
+    TEXTS.append(("Int_Donor_Wall_Title", "IN GRATITUDE TO OUR DONORS", 0.15, (*F.p(56.2, bf - 0.045), z0 + 2.95), h,
                   "letter_white"))
-    for (sa, sb, za, zb) in rect_fill(47.15, 49.0, z0, z0 + 2.75, [(47.53, 48.63, z0, z0 + 2.25)]):
-        F.box(mb, "tile_navy", sa, bf - 0.015, sb, bf, za, zb)
-    F.box(mb, "panel_black", 41.98, bf - 0.40, 42.02, bf - 0.012, z0 + 2.25, z0 + 2.55)   # flag sign
+    F.box(mb, "panel_black", 43.98, bf - 0.40, 44.02, bf - 0.012, z0 + 2.25, z0 + 2.55)   # flag sign
+
+
+
+def connector_1023(mb, F, a0, b0, a1, b1, z0, z1):
+    """r04 (research REQ 12g, I11 plan p13): connector 1023 from the bar corridor through the court-side rooms toward
+    the 1929 wing. The 1929 floor 1 is 1.55 m higher; that level change is not modelled: the connector ends at a
+    closed oak pair on the court party wall. a0 / a1 = partition lines, b0..b1 = corridor wall face to party wall."""
+    c0, c1 = a0 + 0.075, a1 - 0.075
+    F.box(mb, "terrazzo_check", c0, b0, c1, b1, z0, z0 + 0.008, skip=("bottom",))
+    F.box(mb, "ceil_corr", c0, b0, c1, b1, z1 - 0.012, z1 - 0.004, skip=("top", "f0", "f1", "f2", "f3"))
+    for k in range(3):
+        cb = b0 + (b1 - b0) * (k + 0.5) / 3
+        F.box(mb, "led_slot", c0 + 0.3, cb - 0.05, c1 - 0.3, cb + 0.05, z1 - 0.017, z1 - 0.012, skip=("top",))
+    m = (a0 + a1) / 2
+    for l0, l1 in ((m - 0.865, m - 0.005), (m + 0.005, m + 0.865)):
+        lc = (l0 + l1) / 2
+        for (sa, sb, za, zb) in rect_fill(l0, l1, z0, z0 + 2.16, [(lc - 0.15, lc + 0.15, z0 + 0.55, z0 + 1.95)]):
+            F.box(mb, "oak_door", sa, b1 - 0.05, sb, b1 - 0.006, za, zb)
+        F.box(mb, "rail_glass", lc - 0.15, b1 - 0.034, lc + 0.15, b1 - 0.022, z0 + 0.55, z0 + 1.95)
+    for s in (m - 0.915, m + 0.865):
+        F.box(mb, "frame_grey", s, b1 - 0.07, s + 0.05, b1, z0, z0 + 2.16)
+    F.box(mb, "frame_grey", m - 0.915, b1 - 0.07, m + 0.915, b1, z0 + 2.16, z0 + 2.22)
+
+
+def core_f1(mb, F, a0, b0, a1, b1, z0, z1):
+    """r04 (research REQ 12g; I40 gallery_18 and I11 p13): F1 restroom core 1062 / 1064 between the partition lines
+    a0..a1, with an open navy-tiled entry alcove (1.75 x 1.725 m, photo estimate) at its NE corner on the corridor:
+    restroom 1062 is entered from the alcove's SW side through a small vestibule, 1064 lies behind the alcove.
+    The 1062 / 1064 wall sits on the court pier one bay west of a1 (EK(14)), so no partition ends behind the
+    court-face glass (drycheck dry_r04i); the exact 1062 / 1064 split is an estimate."""
+    aw, bb, e = a1 - 1.75, b0 + 1.725, a1 - 0.075
+    ap = a1 - 3.4911   # court pier one bay west of a1 (EK(14) for the F1 core)
+    zt = z0 + 2.75
+    dm = (aw + a1) / 2
+    wall(mb, F, aw - 0.075, b0, aw - 0.075, bb, z0, z1, doors=(b0 + 0.55,), dw=0.9)
+    wall(mb, F, ap + 0.075, bb + 0.075, e, bb + 0.075, z0, z1, doors=(dm,), dw=0.9)
+    wall(mb, F, ap, bb, ap, b1, z0, z1)
+    F.box(mb, "terrazzo_check", aw, b0, e, bb, z0, z0 + 0.008, skip=("bottom",))
+    F.box(mb, "ceil_corr", aw, b0, e, bb, zt, zt + 0.008, skip=("top",))
+    for (sa, sb, za, zb) in rect_fill(b0 + 0.015, bb, z0, zt, [(b0 + 0.1, b0 + 1.0, z0, z0 + 2.2)]):
+        F.box(mb, "tile_navy", aw, sa, aw + 0.015, sb, za, zb)
+    for (sa, sb, za, zb) in rect_fill(aw + 0.015, e - 0.015, z0, zt, [(dm - 0.45, dm + 0.45, z0, z0 + 2.2)]):
+        F.box(mb, "tile_navy", sa, bb - 0.015, sb, bb, za, zb)
+    F.box(mb, "tile_navy", e - 0.015, b0 + 0.015, e, bb, z0, zt)
+    lights(mb, F, aw + 0.3, b0 + 0.3, e - 0.3, bb - 0.3, zt, sa=1.2, sb=1.2)
+    restroom(mb, F, a0 + 0.075, bb, ap - 0.075, b1, z0)   # 1062: fixtures clear of the vestibule strip b0..bb
+    lights(mb, F, a0 + 0.4, b0 + 0.4, ap - 0.4, b1 - 0.4, z1)
+    lights(mb, F, ap + 0.3, b0 + 0.3, aw - 0.45, bb - 0.3, z1, sa=1.2, sb=1.2)   # vestibule
+    restroom(mb, F, ap + 0.075, bb + 0.15, e, b1, z0)   # 1064
+    lights(mb, F, ap + 0.4, bb + 0.55, e - 0.4, b1 - 0.4, z1)

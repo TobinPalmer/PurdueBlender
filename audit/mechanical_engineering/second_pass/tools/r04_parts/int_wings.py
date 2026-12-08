@@ -110,6 +110,12 @@ F2_ROOMS = [
     (27.15, VK(2) + 0.075, 45.525, 41.65, "complab", "-a"), (27.15, 43.75, 45.525, VK(8) - 0.075, "lab", "-a"),
     (27.15, VK(8) + 0.075, 41.3, 67.03, "lab", "-a"), (41.45, VK(8) + 0.075, 45.525, 60.28, "office", "+a")]
 UP_COMMON = [(36.275, 19.55, 44.525, 21.675, None, ""), (36.275, 21.825, 45.525, 23.825, None, "")]
+# r04 (research REQ 12h; I28, I31, I37): pods 1034 / 1044 - white drywall outside, royal blue inside, a single oak
+# door with a lite in the NW end, solid SE end with the TV, two 2-panel storefronts (frosted band) in BOTH long walls
+# (spans are photo estimates kept clear of the lab partitions VK(4) / VK(8) behind the SW walls)
+PF34 = [(36.45, 38.75), (39.35, 41.7)]
+PF44S, PF44N = [(52.0, 54.3), (54.75, 56.8)], [(52.0, 54.3), (54.75, 57.05)]
+PODS = [(34.6, 43.3, PF34, PF34, 44.05), (51.0, 59.0, PF44S, PF44N, 44.55)]
 
 
 def upper_walls(f2):
@@ -117,23 +123,21 @@ def upper_walls(f2):
          (36.2, 23.9, 45.6, 23.9, (39.0, 43.5), ()), (41.375, 23.9, 41.375, VK(2), (), ()),
          (27.15, VK(2), 45.6, VK(2), (), ()), (41.425, 60.355, 45.6, 60.355, (), ()),
          (41.425, 60.355, 41.425, 67.03, (66.4,), ())]
-    if not f2:   # floor 1 (r04, I28 / I31): labs on the u 42.5 line, pod 1034 (royal blue), pod 1044, open alcoves
+    if not f2:   # floor 1 (r04, I28 / I31): labs on the u 42.5 line, pods 1034 / 1044 (REQ 12h), open alcoves
         S = dict(dmat="oak_door", fmat="frame_grey", lite=(0.3, 0.55, 1.95))
-        B = dict(S, mat="royal_blue")
         return w + [
             (36.2, 19.55, 36.2, VK(2), (20.7,), ()), (45.6, 23.9, 45.6, VK(2), (), ()),
             (45.6, 60.355, 45.6, 65.73, (), ()), (27.15, VK(4), 42.5, VK(4), (), ()),
             (27.15, VK(6), 42.5, VK(6), (), ()), (27.15, VK(8), 42.5, VK(8), (), ()),
             (42.5, VK(2), 42.5, 34.6, (31.0,), (), 1.8, dict(S, fronts=[(32.05, 34.45)], pair=True)),
-            (42.5, 34.6, 42.5, 43.3, (), (), 1.0, B),
-            (42.5, 43.3, 42.5, VK(6), (44.2,), (), 1.0, dict(S, fronts=[(44.9, 47.8)])),
+            (42.5, 34.6, 42.5, 43.3, (), (), 1.0, dict(S, fronts=PF34)),
+            (42.5, 43.3, 42.5, VK(6), (44.3,), (), 1.8, dict(S, fronts=[(45.35, 47.85)], pair=True)),
             (42.5, VK(6), 42.5, 51.0, (50.0,), (), 1.8, dict(S, fronts=[(48.1, 48.95)], pair=True)),
-            (42.5, 51.0, 42.5, 59.0, (), ()), (42.5, 59.0, 42.5, 60.355, (59.7,), (), 1.0, S),
-            (42.5, 34.6, 45.6, 34.6, (), (), 1.0, B), (42.5, 43.3, 45.6, 43.3, (), (), 1.0, B),
-            (45.6, 34.6, 45.6, 43.3, (35.5,), (), 1.0, dict(B, fronts=[(36.3, 39.6), (39.9, 43.1)])),
-            (42.5, 51.0, 44.35, 51.0, (43.4,), (), 1.6, dict(S, pair=True)),
-            (44.35, 51.0, 45.6, 51.0, (45.0,), (), 0.9, S), (44.35, 51.0, 44.35, 53.0, (), ()),
-            (44.35, 53.0, 45.6, 53.0, (), ()), (45.6, 51.0, 45.6, 59.0, (), ()), (42.5, 59.0, 45.6, 59.0, (), ())]
+            (42.5, 51.0, 42.5, 59.0, (), (), 1.0, dict(S, fronts=PF44S)), (42.5, 59.0, 42.5, 60.355, (59.7,), (), 1.0, S),
+            (42.5, 34.6, 45.6, 34.6, (44.05,), (), 1.0, S), (42.5, 43.3, 45.6, 43.3, (), ()),
+            (45.6, 34.6, 45.6, 43.3, (), (), 1.0, dict(S, fronts=PF34)),
+            (42.5, 51.0, 45.6, 51.0, (44.55,), (), 1.0, S),
+            (45.6, 51.0, 45.6, 59.0, (), (), 1.0, dict(S, fronts=PF44N)), (42.5, 59.0, 45.6, 59.0, (), ())]
     return w + [   # floor 2: rooms 2024-2048 and the cross corridor toward Gatewood east
         (36.2, 19.55, 36.2, VK(2), (21.0, 26.0), ()), (27.15, 23.9, 36.2, 23.9, (), ()),
         (27.15, 41.725, 45.6, 41.725, (), ()), (27.15, 43.675, 45.6, 43.675, (), ()),
@@ -344,16 +348,23 @@ def wing_f1(mb, z0, z1):
     chair(mb, F, 44.05, 41.75, z0, face="-b", mat="chair_yellow")
     wall_tv(mb, F, 43.35, 43.17, 44.75, 43.225, z0 + 1.1, z0 + 1.9, "-b")
     lights(mb, F, 42.975, 35.075, 45.125, 42.825, z1)
-    # pod 1044: conference room behind the double door, store room behind the single door
+    # pod 1044: conference room (same construction as 1034, REQ 12h): grey chairs, TV on the SE end wall
     F.box(mb, "carpet_blue", 42.575, 51.075, 45.525, 58.925, z0, z0 + 0.01, skip=("bottom",))
-    table(mb, F, 43.4, 54.0, 1.2, 3.8, z0, top="desk")
+    table(mb, F, 43.4, 53.1, 1.2, 3.8, z0, top="desk")
     for k in range(4):
-        cb = 54.45 + 0.95 * k
+        cb = 53.55 + 0.95 * k
         chair(mb, F, 42.95, cb, z0, face="+a", mat="chair_grey")
         chair(mb, F, 45.05, cb, z0, face="-a", mat="chair_grey")
-    wboard(mb, F, 43.0, 58.9, 45.1, 58.925, z0)
-    lights(mb, F, 42.975, 53.4, 45.125, 58.525, z1)
-    lights(mb, F, 42.975, 51.475, 44.0, 53.4, z1, sa=1.0, sb=1.9)
+    wall_tv(mb, F, 43.35, 58.87, 44.75, 58.925, z0 + 1.1, z0 + 1.9, "-b")
+    lights(mb, F, 42.975, 51.475, 45.125, 58.525, z1)
+    # pods: royal-blue 6 mm facing on the inner faces, cut around the storefronts and the NW door (outside: white)
+    for (v0, v1, sw, ne, dn) in PODS:
+        for ua, fr in ((42.575, sw), (45.519, ne)):
+            for (sa, sb, za, zb) in rect_fill(v0 + 0.075, v1 - 0.075, z0, z1, [(f0, f1, z0, z0 + 2.75) for f0, f1 in fr]):
+                F.box(mb, "royal_blue", ua, sa, ua + 0.006, sb, za, zb)
+        for (sa, sb, za, zb) in rect_fill(42.581, 45.519, z0, z1, [(dn - 0.5, dn + 0.5, z0, z0 + 2.2)]):
+            F.box(mb, "royal_blue", sa, v0 + 0.075, sb, v0 + 0.081, za, zb)
+        F.box(mb, "royal_blue", 42.581, v1 - 0.081, 45.519, v1 - 0.075, z0, z1)
     # corridor: bench and TV on the SE stair wall, flag sign at pod 1044
     uph_bench(mb, F, 45.675, 61.6, 46.125, 63.6, z0)
     wall_tv(mb, F, 45.675, 62.0, 45.73, 63.2, z0 + 1.45, z0 + 2.15, "+a")

@@ -75,9 +75,9 @@ IV = [
     # r04 corridor features (poses near the photo viewpoints, estimates): I38 history wall (bar G), I40 donor wall
     # (bar F1), I32 room 1057, I28 1929 F1 corridor, I31 pod 1034, I35 1929 G corridor
     ("int_bar_history_wall_g", uv(36.0, 9.6, 1.65), uv(16.0, 11.0, 1.9), 18),
-    ("int_bar_f1_donor", uv(55.5, 9.4, 5.05), uv(30.0, 10.6, 4.6), 18),
+    ("int_bar_f1_donor", uv(59.4, 9.3, 5.05), uv(50.0, 13.8, 4.7), 18),   # REQ 12g: I40 camera near u 58.5
     ("int_bar_1057_collab", uv(57.4, 8.3, 5.05), uv(57.4, 0.5, 4.8), 16),
-    ("int_1929_f1_corridor", uv(47.0, 43.0, 6.55), uv(43.5, 60.0, 5.6), 17),
+    ("int_1929_f1_corridor", uv(47.2, 40.9, 6.55), uv(38.7, 55.6, 6.35), 17),   # I28: axis ~30 deg left of centre
     ("int_1929_pod_1034", uv(44.05, 35.0, 6.5), uv(44.05, 43.0, 6.0), 16),
     ("int_1929_g_corridor", uv(37.2, 50.0, 2.8), uv(37.6, 30.0, 2.6), 18),
 ]
