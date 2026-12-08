@@ -1,0 +1,303 @@
+{
+  "building_id": "massing_windsor_halls_80aeb51",
+  "building_name": "Windsor Halls (Warren FID 63, Wood FID 64, Vawter FID 65, and Windsor Dining Court FID 66)",
+  "mode": "exterior_only",
+  "target_reference_condition": "Contemporary (2023-2026) post-renovation 4-component exterior state: 1939 Walter Scholer English Tudor Revival Wood Hall (FID 64, including 1-story flat-roofed SW wing D14-D20; renovated c. 2008-2009 by RGCollaborative) + 1951 Walter Scholer Warren Hall (FID 63; renovated 2011 by A2SO4/Scholer) + 1951 Walter Scholer Vawter Hall (FID 65, including 1-story NW vestibule VAWT7) + 2005 Scholer Corporation Windsor Dining Court expansion (FID 66: +2.12m concrete plaza decks, +9.83/+11.09m steep 48.0-deg E-W slate gable pavilion with recessed +5.72m HVAC court, and 1-story slate-roofed NW Tudor entrance vestibule behind 'WINDSOR DINING' wrought-iron arch).",
+  "distinct_viewpoint_count": 14,
+  "duplicate_or_derived_views_excluded_from_count": [
+    "Purdue e-Archives pbuildings/2822 (exact byte-identical duplicate catalog entry of pbuildings/1163 / VP-09 / S13)",
+    "Purdue e-Archives pbuildings/2828 (exact byte-identical duplicate catalog entry of pbuildings/1164 / VP-06 / S10)",
+    "Purdue e-Archives pbuildings/2839 (exact byte-identical duplicate catalog entry of pbuildings/1172 / VP-04 / S08)",
+    "Purdue e-Archives pbuildings/2132 (PPBUC01998, duplicate print scan of 1952 East aerial pbuildings/2131 / VP-10 / S14)",
+    "Wikimedia Commons File:Windsor Hall, Purdue University.jpg (1019x513 cropped derivative of File:Windsor Halls.jpg / VP-03 / S06)",
+    "Purdue Housing windsor-exterior-640x360.jpg & Shealy audit source_windsor_exterior.jpg (downscaled copies of 1920x1080 windsor-exterior.jpg / VP-02 / S05)"
+  ],
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_ids": ["S04"],
+      "description": "Contemporary ground-level wide frontal elevation from East edge of Tired Boy circular fountain plaza looking due West across Wood Hall inner courtyard",
+      "camera_position_local_m_est": [14.0, -24.3, 1.6],
+      "camera_position_campus_m_est": [-603.8, -120.9, 1.6],
+      "heading_deg_est": 270.0,
+      "distance_m_est": 54.0,
+      "camera_height_above_local_grade_m_est": 1.45,
+      "perspective": "wide frontal elevation",
+      "capture_date": "c. 2022 (contemporary color)",
+      "faces_covered": [
+        "Wood Hall (FID 64) East Central Gable & 3-story 7-light limestone entrance/oriel bay (D34-D40)",
+        "Wood Hall SE inner courtyard wing (D25-D33: 3 regular bays, 2 wall dormers, crenellated stone-turret bay D29, massive exterior-shoulder Tudor brick chimney, SE cross-gable)",
+        "Wood Hall NE inner courtyard wing (D43-D57: 2 regular bays, 2-bay crenellated parapet D48 with 1-story faceted limestone bay window on F1, 2-bay cross-gable with circular limestone oculus in F4 peak, NE brick chimney)"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S04_starrez_wood_east_courtyard_contemporary.jpg"
+      ],
+      "visibility_limits": "Ornamental plaza trees partially screen two F1 window bays flanking Wood's central terrace; outer NE/SE wing tips crop at frame edges."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_ids": ["S05"],
+      "description": "Ground-level axial vista from East pedestrian mall (Third Street corridor) looking due West between Warren SE wing end and Shealy NE wing end toward Wood Hall",
+      "camera_position_local_m_est": [82.0, -24.5, 1.6],
+      "camera_position_campus_m_est": [-535.8, -121.1, 1.6],
+      "heading_deg_est": 270.0,
+      "distance_m_est": 42.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close oblique on Warren W41; distant axial frontal on Wood",
+      "capture_date": "c. 2019-2023",
+      "faces_covered": [
+        "Warren Hall (FID 63) SE Gable End (W41: steep limestone-coped gable, 2-story projecting faceted limestone oriel bay on F2-F3, F4 twin lights) and outer SE return (W38-W40)",
+        "Wood Hall (FID 64) distant East Central Gable & inner wings",
+        "Shealy Hall (FID 277, excluded neighbor) NE Gable End at left"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S05_purdue_housing_east_mall_warren_wood.jpg"
+      ],
+      "visibility_limits": "Evergreen shrub screens F1 below Warren's W41 2-story stone oriel; flowering cherry trees partially screen Wood's F1 bays in distance."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_ids": ["S06"],
+      "description": "Ground-level overcast daylight view from SE plaza walkway looking West-Northwest across plaza at Wood Hall and catching Warren South Gable at right",
+      "camera_position_local_m_est": [28.0, -30.5, 1.6],
+      "camera_position_campus_m_est": [-589.8, -127.1, 1.6],
+      "heading_deg_est": 278.0,
+      "distance_m_est": 68.0,
+      "camera_height_above_local_grade_m_est": 1.55,
+      "perspective": "wide plaza oblique",
+      "capture_date": "c. 2023 (diffuse overcast daylight)",
+      "faces_covered": [
+        "Wood Hall (FID 64) full East courtyard wings (D25-D59) under shadow-free diffuse sky",
+        "Warren Hall (FID 63) South Central Gable (W19) right edge & 2-story limestone oriel"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S06_wikimedia_windsor_halls_plaza_west.jpg"
+      ],
+      "visibility_limits": "Conifer at right foreground screens center/left of Warren South Gable."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_ids": ["S07"],
+      "description": "Close ground-level architectural detail elevation of Wood Hall East Central Gable, Tudor portal, balustrades, and 7-light faceted limestone oriel",
+      "camera_position_local_m_est": [-18.0, -24.3, 1.8],
+      "camera_position_campus_m_est": [-635.8, -120.9, 1.8],
+      "heading_deg_est": 270.0,
+      "distance_m_est": 22.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close architectural frontal",
+      "capture_date": "c. 2008-2010",
+      "faces_covered": [
+        "Wood Hall (FID 64) East Central Gable (D34-D40): 4-centered Tudor stone arch, shield crest, 6-pane double oak doors, verdigris bronze lanterns, 5-baluster stone terrace rails, 2+3+2 diamond-leaded limestone bay, Gothic statue niche, double stone gable bands, kneelers, and apex finial"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S07_rgc_wood_central_bay_closeup.jpg"
+      ],
+      "visibility_limits": "Tight framing focuses on central pavilion D34-D40."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_ids": ["S08", "S09"],
+      "description": "Medium-distance sunlit afternoon oblique (2004 Nikon D1X) and historic c. 1940 postcard view of Wood Hall East Central Gable & SE inner wing",
+      "camera_position_local_m_est": [-6.0, -22.5, 1.8],
+      "camera_position_campus_m_est": [-623.8, -119.1, 1.8],
+      "heading_deg_est": 266.0,
+      "distance_m_est": 34.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium frontal-oblique",
+      "capture_date": "2004-06-24 (S08) & c. 1940 (S09)",
+      "faces_covered": [
+        "Wood Hall (FID 64) East Central Gable (D34-D40) and SE inner courtyard wing (D28-D33), basement windows, water-table sill band, wall dormers, and stepped chimney flues"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S08_earchives_pb1172_wood_east_2004.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S09_wikimedia_wood_hall_historic_postcard.jpg"
+      ],
+      "visibility_limits": "Temporary welcome banner hangs on F2 spandrel in S08 (uncovered in S04/S07/S09); tree at right screens NE inner wing."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_ids": ["S10"],
+      "description": "Medium-close three-quarter sunlit oblique from SW side of Tired Boy fountain island looking North-Northeast at Warren Hall SW Outer Wing & South Central Gable",
+      "camera_position_local_m_est": [-2.0, -29.0, 1.7],
+      "camera_position_campus_m_est": [-619.8, -125.6, 1.7],
+      "heading_deg_est": 38.0,
+      "distance_m_est": 26.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium three-quarter oblique",
+      "capture_date": "2004-06-14",
+      "faces_covered": [
+        "Warren Hall (FID 63) SW Outer Wing (W03-W18: SE edge of NW cross-gable, crenellated shield bay + chimney, 3 wall dormers, 1-story 5-sided patinated-copper bay window + basement windows, narrow knuckle bay)",
+        "Warren Hall South Central Gable (W19: steep stone-coped gable, arched south lobby portal, 2-story 1+2+1 limestone oriel bay, F4 twin casements + boss, flanking single bays)",
+        "Warren Hall SE return bay (W20-W24)"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S10_earchives_pb1164_warren_sw_and_south_2004.jpg"
+      ],
+      "visibility_limits": "Tree at far left screens NW tip W00-W02 of Warren's SW wing."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_ids": ["S11"],
+      "description": "Historic 1950s ground-level oblique from plaza looking North-Northeast at Warren Hall prior to mature tree growth",
+      "camera_position_local_m_est": [-1.0, -32.0, 1.7],
+      "camera_position_campus_m_est": [-618.8, -128.6, 1.7],
+      "heading_deg_est": 36.0,
+      "distance_m_est": 29.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium three-quarter oblique",
+      "capture_date": "c. 1952-1958",
+      "faces_covered": [
+        "Warren Hall (FID 63) SW Outer Wing (W03-W18), South Central Gable (W19), and SE return corner (W20-W24) with unobstructed basement window wells"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S11_earchives_pb1413_warren_historic_unobstructed.jpg"
+      ],
+      "visibility_limits": "Pre-2005 Windsor Dining Court era; B&W print."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_ids": ["S12"],
+      "description": "Leaf-off winter three-quarter oblique from SE lawn looking Northwest across Warren Hall South Gable & entire SE Outer Wing",
+      "camera_position_local_m_est": [46.0, -26.0, 1.7],
+      "camera_position_campus_m_est": [-571.8, -122.6, 1.7],
+      "heading_deg_est": 325.0,
+      "distance_m_est": 34.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "leaf-off medium three-quarter oblique",
+      "capture_date": "c. 1952-1958",
+      "faces_covered": [
+        "Warren Hall (FID 63) South Central Gable (W19) at left",
+        "Warren Hall full SE Outer Wing (W24-W40: 3 dormer bays including central stone-corbeled F3 dormer oriel, 2-bay crenellated parapet W30 with 1-story rectangular stone-balustraded bay window, chimney, 2-bay steep cross-gable W35-W36 with 4-light F1 lounge window, and recessed end bay W38-W40)"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S12_earchives_pb2006_warren_se_wing_snow.jpg"
+      ],
+      "visibility_limits": "Young spruce trees partially screen F1 of the two leftmost SE bays W24-W25."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_ids": ["S13"],
+      "description": "Ground-level frontal elevation from North across Third Street sidewalk looking due South at Vawter Hall North Central Gable",
+      "camera_position_local_m_est": [21.5, 95.0, 1.3],
+      "camera_position_campus_m_est": [-596.3, -1.6, 1.3],
+      "heading_deg_est": 180.0,
+      "distance_m_est": 24.0,
+      "camera_height_above_local_grade_m_est": 1.65,
+      "perspective": "frontal elevation",
+      "capture_date": "2004-06-14",
+      "faces_covered": [
+        "Vawter Hall (FID 65) North Central Gable (V36): steep brick gable with double stone upper bands, kneelers & finial, F4 twin 2-light casements + 3-shield vertical stone plaque, 3x2-light F2/F3 bays, stepped limestone north portal + split concrete stairs, flanking 3-wide transomed F1 lounge windows, basement plinth window, and adjacent crenellated parapet bays + flat roof dormer"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S13_earchives_pb1163_vawter_north_gable_2004.jpg"
+      ],
+      "visibility_limits": "Summer trees screen outer NE (V19-V33) and outer NW (V45-V55) arms beyond the central knuckle."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_ids": ["S14"],
+      "description": "Elevated 1952 East oblique aerial looking due West into the courtyard between Vawter Hall (right) and Warren Hall (left), with Wood NE end behind",
+      "camera_position_local_m_est": [92.0, 29.0, 52.0],
+      "camera_position_campus_m_est": [-525.8, -67.6, 52.0],
+      "heading_deg_est": 270.0,
+      "distance_m_est": 65.0,
+      "camera_height_above_local_grade_m_est": 52.0,
+      "perspective": "elevated oblique aerial",
+      "capture_date": "1952",
+      "faces_covered": [
+        "Vawter Hall (FID 65) SE Gable End (V18: 2-column 2-light windows F1-F4 + basement stair bulkhead), entire NE Outer Wing (V19-V35 including 2-story NE limestone oriel V28), and entire Inner South Courtyard (V01-V17)",
+        "Warren Hall (FID 63) NE Gable End (W41: 2-story limestone oriel + F4 twin lights), SE Outer Wing (W24-W40), and entire Inner North Courtyard (W42-W59)",
+        "Wood Hall (FID 64) NE Gable End (D59: 2-column 2-light windows F1-F4)"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S14_earchives_pb2131_1952_east_aerial_vawter_warren.jpg"
+      ],
+      "visibility_limits": "Pre-2005 Windsor Dining Court expansion (shows original 1951 1-story west courtyard connector; modern 2005 E-W gable pavilion & plaza decks reconciled via S01-S03 & S16)."
+    },
+    {
+      "viewpoint_id": "VP-11",
+      "source_ids": ["S15"],
+      "description": "Ground-level close views looking West at the curved brick courtyard wall & wrought-iron lantern gate between Vawter SE (V18) and Warren NE (W41)",
+      "camera_position_local_m_est": [64.0, 29.5, 1.6],
+      "camera_position_campus_m_est": [-553.8, -67.1, 1.6],
+      "heading_deg_est": 272.0,
+      "distance_m_est": 14.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close ground view",
+      "capture_date": "1950s (S15a) & 2005-01-06 (S15b)",
+      "faces_covered": [
+        "Vawter Hall (FID 65) SE Gable End (V18) F1-F3 paired casements & basement bulkhead",
+        "Warren Hall (FID 63) NE Gable End (W41) brick wall edge",
+        "East courtyard curved brick garden wall, stone coping, and wrought-iron gate/lantern"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S15_earchives_pb2007_east_gate_vawter_warren.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S15b_earchives_pb2837_courtyard_gate_lantern_2005.jpg"
+      ],
+      "visibility_limits": "Cropped to gate and lower wing ends."
+    },
+    {
+      "viewpoint_id": "VP-12",
+      "source_ids": ["S16"],
+      "description": "Ground-level axial entry view from NW Russell Street parking walk looking due South through 'WINDSOR DINING' wrought-iron arch into Windsor Dining Court NW Vestibule, with Vawter VAWT7 projection at left",
+      "camera_position_local_m_est": [-25.0, 56.0, 1.4],
+      "camera_position_campus_m_est": [-642.8, -40.6, 1.4],
+      "heading_deg_est": 182.0,
+      "distance_m_est": 20.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "close axial entry view",
+      "capture_date": "c. 2005-2006",
+      "faces_covered": [
+        "Windsor Dining Court (FID 66) 1-story Tudor brick/limestone slate-gabled NW public entrance vestibule (C44-C47), stone-coped brick ramp cheek walls, and 'WINDSOR DINING' iron arch",
+        "Vawter Hall (FID 65) 1-story NW brick vestibule/plinth & limestone bay window (V48-V50, VAWT7) and SW wing wall (V53-V55) at left"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S16_schooldesigns_windsor_dining_nw_arch_entry.jpg"
+      ],
+      "visibility_limits": "Low web showcase resolution (238x330); SW service apron behind vestibule is hidden."
+    },
+    {
+      "viewpoint_id": "VP-13",
+      "source_ids": ["S17"],
+      "description": "Distant 2025 street-level view from Krach Leadership Center lawn looking Southeast across Third Street toward Vawter Hall North Gable",
+      "camera_position_local_m_est": [-15.0, 118.0, 1.5],
+      "camera_position_campus_m_est": [-632.8, 21.4, 1.5],
+      "heading_deg_est": 148.0,
+      "distance_m_est": 60.0,
+      "camera_height_above_local_grade_m_est": 1.65,
+      "perspective": "distant street-level background",
+      "capture_date": "2025-04-10",
+      "faces_covered": [
+        "Vawter Hall (FID 65) North Central Gable (V36) upper brick/stone peak and slate roof (confirming unchanged 2025 condition)"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S17_wikimedia_krach_lawn_2025_vawter_bg.jpg"
+      ],
+      "visibility_limits": "Shallow depth-of-field crowd foreground blurs lower stories."
+    },
+    {
+      "viewpoint_id": "VP-14",
+      "source_ids": ["S01", "S02", "S03"],
+      "description": "Near-nadir 2023 leaf-off 3-inch statewide orthophotos (Esri Z20 & IndianaMap EPSG:3857) combined with 2018 USGS 3DEP QL2 airborne LiDAR point cloud",
+      "camera_position_local_m_est": [0.0, 0.0, 1200.0],
+      "camera_position_campus_m_est": [-617.8, -96.6, 1200.0],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 1200.0,
+      "camera_height_above_local_grade_m_est": 1200.0,
+      "perspective": "near-nadir orthophoto (slight S-to-N off-nadir) + 3D LiDAR point cloud",
+      "capture_date": "2023-02-11 (ortho) & 2018-04 (LiDAR)",
+      "faces_covered": [
+        "All roofs, ridges, hips, cross-gables, dormers, skylights, chimneys, and flat membranes across FIDs 63, 64, 65, 66",
+        "Off-nadir sunlit exposure of Vawter inner S courtyard, Warren outer SW/S/SE walls, Wood inner SE & outer SW walls (including 1F flat-roofed SW wing D14-D20), and WDC central E-W gable south slope + plaza decks"
+      ],
+      "local_files": [
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S01_esri_2023_ortho_clean.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S01b_esri_2023_gis_fids63_66_overlay.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S02_indianamap_2023_ortho_3857.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S03_indiana_3dep_2018_lidar_heightmap.jpg",
+        "audit/massing_windsor_halls_80aeb51/second_pass/sources/S03b_indiana_3dep_2018_lidar_sections.jpg"
+      ],
+      "visibility_limits": "Vertical wall mullion detail on north/west-facing shadows cannot be resolved from nadir imagery alone."
+    }
+  ]
+}
