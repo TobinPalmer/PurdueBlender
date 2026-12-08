@@ -15,7 +15,15 @@
     - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
   - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
-## Paused 2026-12-08 01:24Z (coordinator pause, user request to halve running agents)
+## State 2026-12-08 02:45Z (resumed after the 02:20Z unpause)
+
+- **r01 primary review: finished** (reviewer `11ecfda2-…`, 02:33Z). `review_r01/result.json`: 7.60, valid, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy. Do not reuse that reviewer.
+- **r03 builders:** committed in e998f566 and e4e19771. e4e19771 adds the removal of the 2 scene lights outside the asset (LWSN_Sun, LWSN_Sky_Fill; review_r01 finding 12) and a 5th cricket on the south bay (research answer 8, research commit 6886cedd).
+- **r03 chain:** queued at 02:20:52Z as one main-lane job (the command is below under "Re-run first"); it was first in the queue at 02:41Z with 5 slots busy. Log: `cache/lawson_hall/scratch/r03_chain.log`.
+- **Research answer 8 received (6886cedd):** 3 CC BY 2.0 Flickr oblique aerials of the west and SW faces (2015), the north street-level exhaustion register, 5 crickets, the SE paver fan photo and the Commons L2 void edge (x +1.25, Y -0.80..-16.8). The next request number is 9.
+- **Next:** check the r03 outputs (build report, fresh open, probes), run post_r/snapshot, write the change_log entry, promote r03 to the official path and start a new primary reviewer.
+
+## Paused 2026-12-08 01:24Z (coordinator pause, user request to halve running agents) [resolved 02:20Z]
 
 - **Where I stopped:**
   - The r03 builder edits are committed (e998f566):
