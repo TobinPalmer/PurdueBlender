@@ -1,0 +1,174 @@
+{
+  "building_id": "massing_sigma_chi_fid828",
+  "rank": 176,
+  "building_name": "Sigma Chi Fraternity — Delta Delta Chapter",
+  "address": "202 Littleton St, West Lafayette, IN 47906",
+  "review_round": "review_r02",
+  "reviewed_revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_sigma_chi_fid828.blend",
+  "asset_sha256": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "accepted": false,
+  "verdict": "REJECT (NEAR-PASS — Huge leap from r01; passes SAT 0/0/0 at 4mm & 6mm, 0/0/0 interior containment, and 0/60 blocked building glazing, but 1 exposed exterior stucco hit indoors in 3F North Corridor plus 6 surgical exterior/interior visual defects block 10.0/10.0 museum-grade acceptance). Needs targeted polish pass in revision_r03.",
+  "overall_score": 8.75,
+  "exterior_score": 9.3,
+  "interior_score": 8.2,
+  "criterion_scores": {
+    "ext_footprint_and_massing": 10.0,
+    "ext_roof_dormers_and_drainage": 9.0,
+    "ext_facade_tudor_and_trim": 9.3,
+    "ext_entry_portal_and_signage": 9.6,
+    "ext_materials_and_lighting": 9.2,
+    "int_3f_enclosure_and_ceilings": 8.6,
+    "int_circulation_stairs_and_safety": 8.4,
+    "int_room_layout_and_clearances": 9.2,
+    "int_architectural_trim_and_hardware": 8.0,
+    "int_furniture_fixtures_and_art": 7.6,
+    "int_materials_and_lighting": 8.2
+  },
+  "technical_gates": {
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "zero_unparented_or_stray_objects": true,
+    "zero_cameras_and_fonts": true,
+    "zero_unpacked_images_and_external_libs": true,
+    "native_invisible_cycles_lights_only": true,
+    "gis_footprint_accuracy_within_1mm": true,
+    "gis_footprint_max_dev_m": 0.00003,
+    "sat_diff_mat_4mm_same_facing_zero": true,
+    "sat_diff_mat_4mm_same_facing_count": 0,
+    "sat_diff_mat_6mm_same_facing_zero": true,
+    "sat_diff_mat_6mm_same_facing_count": 0,
+    "sat_cross_obj_same_mat_4mm_same_facing_zero": true,
+    "sat_cross_obj_same_mat_4mm_same_facing_count": 0,
+    "sat_cross_obj_same_mat_6mm_same_facing_zero": true,
+    "sat_cross_obj_same_mat_6mm_same_facing_count": 0,
+    "sat_same_obj_same_mat_4mm_same_facing_zero": true,
+    "sat_same_obj_same_mat_4mm_same_facing_count": 0,
+    "sat_same_obj_same_mat_6mm_same_facing_zero": true,
+    "sat_same_obj_same_mat_6mm_same_facing_count": 0,
+    "zero_interior_xy_protrusions": true,
+    "zero_interior_roof_protrusions": true,
+    "zero_interior_below_floor1_protrusions": true,
+    "min_interior_z_m": 0.557,
+    "zero_blocked_exterior_glazing": true,
+    "building_window_panes_checked": 60,
+    "lantern_glass_components_excluded": 8,
+    "zero_exposed_exterior_brick_slate_stucco_indoors": false,
+    "exposed_exterior_indoors_hits": 1,
+    "all_stairs_and_corridors_lit": true
+  },
+  "r01_findings_verification": {
+    "F01": "MOSTLY FIXED — All 3F sloped ceilings, dormer alcoves & room partitions are now cleanly sealed (probe_15, probe_16), except 1 exposed Ext_Shell:SC_Stucco hit at the North end of 3F North Corridor (see R2-I01).",
+    "F02": "MOSTLY FIXED — Outer fascia gutters, gooseneck elbows & true breaking-the-eave rear dormers look great, except a small limestone lintel corner poking through the dormer roof slate (see R2-E01).",
+    "F03": "MOSTLY FIXED — 2F->3F main stair now has full double-sided balustrades, 1F rear stair balusters grounded, min interior Z=0.557m; minor remaining gap on 3F rear stairwell right walkway (see R2-I03).",
+    "F04": "FIXED — Dedicated 2F South Corridor separates Bed203/204 from Chapter Hall; lectern moved to South focal podium; 2F/3F bath vanities shortened cleanly clear of entry doors.",
+    "F05": "FIXED — Independently verified 0 / 0 / 0 same-facing triangulated SAT overlaps across all 3 categories at BOTH 4mm and 6mm.",
+    "F06": "MOSTLY FIXED — 3F bath troffer flush-mounted, 3F rear stair lit, 2F North/South corridors lit; 1 ceiling drum clips into sloped ceiling on 3F landing (see R2-I02).",
+    "F07": "PARTIALLY FIXED — Huge upgrades to sculpted toilets, front-load washers, pleated shower curtains, dining settings/candelabras, glazed trophy cases, fireplace logs & 1024x768 art/composites; vanity sinks regressed to flat solid raised disks, kitchen range/island regressed, and lounge pillows/nightstands remain boxy (see R2-I04, R2-I06).",
+    "F08": "PARTIALLY FIXED — Added 4-sided window casings, cased openings, framed raised-panel wainscoting, dual-side brass door levers, and clean corner-closed bath subway tile; exterior-wall baseboards still missing in several rooms and floor/ceiling slab gaps are visible (see R2-I05, R2-I06).",
+    "F09": "FIXED — Closed timber/cream soffits on porch & eaves, glazed Edison carriage lanterns, paneled dual-side front doors & detailed East service door with kickplate/handle, authentic Tudor half-timbering & clean 3F eave window clearance.",
+    "F10": "FIXED — 44/53 materials now have PBR bump/normal maps; brushed stainless steel & desaturated woven Persian rug eliminated the pink GI cast."
+  },
+  "inspection_report_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/inspection_report.json",
+  "probe_renders_dir": "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders",
+  "probe_render_count": 18,
+  "builder_render_count_inspected": 29,
+  "findings": [
+    {
+      "id": "R2-I01",
+      "severity": "MAJOR",
+      "category": "technical_exposed_exterior_indoors",
+      "location": "3F North Corridor North end gable wall — (u=8.02, v=29.97, z=10.00)",
+      "summary": "Exterior SC_Stucco gable face exposed directly indoors at top of 3F North Corridor.",
+      "details": "Independent 62-direction raycast from LT_3F_Corr_N2 hit Ext_Shell:SC_Stucco indoors at (u=8.02, v=29.97, z=10.00, dist=2.079m). The interior plaster wall liner at the North exterior gable wall does not reach all the way up to the 3F collar ceiling.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/inspection_report.json"
+      ],
+      "required_fix": "Extend the interior plaster wall liner on the North exterior gable end (and verify South/East gable ends) cleanly up to the 3F collar/sloped ceiling so zero exterior materials (SC_Brick, SC_SlateRoof, SC_Stucco) are reachable from any interior room."
+    },
+    {
+      "id": "R2-I02",
+      "severity": "MAJOR",
+      "category": "interior_lighting_fixture_clipping",
+      "location": "3F Upper Stair Landing / Rear Dormer ceiling",
+      "summary": "Ceiling drum luminaire is half-embedded/clipped inside the 3F sloped drywall ceiling.",
+      "details": "In probe_17_int_3f_stair_landing_wall_top.png (upper center, directly above the rear dormer window), a round ceiling drum luminaire intersects the angled sloped ceiling plane so half of the fixture disappears into the drywall.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_17_int_3f_stair_landing_wall_top.png"
+      ],
+      "required_fix": "Move the 3F landing drum luminaire inward onto the flat collar ceiling (or mount a slope-aligned ceiling pendant/can) so the entire luminaire housing sits cleanly flush against a single ceiling plane."
+    },
+    {
+      "id": "R2-I03",
+      "severity": "MAJOR",
+      "category": "interior_stairs_safety",
+      "location": "3F Rear Service Stairwell top landing",
+      "summary": "Unguarded right-hand stairwell drop-off along the narrow 3F rear landing walkway plus awkward twin left newel posts.",
+      "details": "In int_19_3f_rear_stair_lit.png, the narrow oak floor strip along the right side of the 3F rear stairwell opening has no guardrail/balustrade separating it from the stair drop-off, and the left railing terminates with two closely spaced disconnected newel posts.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_19_3f_rear_stair_lit.png"
+      ],
+      "required_fix": "Add a continuous oak guardrail & balusters along the open right edge of the 3F rear stairwell opening (or close off the unused narrow floor ledge with a partition wall) and merge the left balustrade cleanly into a single terminal newel post."
+    },
+    {
+      "id": "R2-I04",
+      "severity": "MAJOR",
+      "category": "interior_bathroom_fixtures",
+      "location": "1F Powder Room, 2F Communal Bathroom, 3F Communal Bathroom",
+      "summary": "Bathroom vanity sinks regressed to flat solid raised white oval disks sitting on top of the solid marble counter instead of recessed hollow basins; faucets remain boxy 90-degree sticks.",
+      "details": "Across int_07, int_14, int_18, probe_14, and probe_18, every vanity sink appears as a flat raised white oval lid resting on top of an uncut marble slab rather than a recessed concave porcelain basin with a chrome drain, paired with pale blocky 90-degree faucet pipes.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_14_2f_bath_vanity_shower.png",
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_18_3f_bath_flush_troffer.png",
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_07_1f_powder_toilet.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_14_int_2f_bath_vanity_door_curtain.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_18_int_3f_bath_troffer_wall_vanity.png"
+      ],
+      "required_fix": "Build true recessed hollow undermount porcelain sink bowls (cut cleanly through the marble counter slab) with metallic chrome drains and smoothly curved gooseneck chrome faucets + hot/cold lever handles (keeping 0 SAT overlaps)."
+    },
+    {
+      "id": "R2-E01",
+      "severity": "MODERATE",
+      "category": "exterior_dormer_trim_clipping",
+      "location": "East rear courtyard gabled dormer (left roof slope)",
+      "summary": "Corner of dormer window limestone lintel protrudes ~4 cm through the dormer slate roof slope.",
+      "details": "In probe_03_ext_rear_dormers_gutter_elbows.png and ext_07_rear_dormers_gutter.png, a small rectangular white nub of the dormer window's limestone lintel pokes straight through the left slate shingle roof plane of the rear gabled dormer.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_03_ext_rear_dormers_gutter_elbows.png",
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_07_rear_dormers_gutter.png"
+      ],
+      "required_fix": "Reduce the dormer window lintel end-overhang slightly (or widen the dormer roof gable by ~6 cm) so the entire limestone lintel stays strictly beneath the dormer rake soffit with zero roof penetration."
+    },
+    {
+      "id": "R2-I05",
+      "severity": "MODERATE",
+      "category": "interior_floor_ceiling_seams",
+      "location": "2F Stair Gallery, 2F North Corridor, 3F Stair Landing, 3F Bed305, 3F Rear Stair, 1F Public Ceilings",
+      "summary": "Visible bright white horizontal floor-slab gap lines across oak floors and thin dark seam grooves across flat ceilings.",
+      "details": "To eliminate SAT overlaps, adjacent oak floor slab boxes and flat ceiling boxes were inset by ~1–2 cm from each other, leaving noticeable bright white seams running straight across the oak floors (int_09, probe_10, probe_12, probe_17, int_17, int_19) and hairline dark grooves across ceilings (int_01, int_02, int_04, probe_09).",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_10_int_2f_stair_double_balustrade.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_12_int_2f_north_corridor_lighting.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_17_int_3f_stair_landing_wall_top.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_09_int_1f_rear_stair_balusters.png"
+      ],
+      "required_fix": "Join coplanar floor slabs and ceiling slabs cleanly at shared welded/exact boundary edges (zero gap and zero overlap — e.g. single continuous polygon with stairwell cutouts or flush-butted non-overlapping quads sharing exact edge coordinates) so floors and ceilings read as seamless continuous surfaces while preserving 0/0/0 SAT."
+    },
+    {
+      "id": "R2-I06",
+      "severity": "MODERATE",
+      "category": "interior_kitchen_baseboards_furniture_polish",
+      "location": "1F Commercial Kitchen, exterior walls on Floors 1–3, Great Hall/3F Lounge seating, Bed303 nightstand",
+      "summary": "Commercial kitchen lost subway-tile backsplash, range oven doors/knobs & island props; exterior walls still miss baseboards in several rooms; lounge armchairs/pillows & nightstand remain boxy.",
+      "details": "In int_06_1f_commercial_kitchen.png, the range is a bare silver box with 4 black burner discs against plain plaster (no subway-tile backsplash, oven doors, control knobs, backguard, or cookware), and the prep island is completely empty. Exterior window walls in Foyer (int_01), Library (int_04), Dining (int_05, probe_07), 2F Gallery (probe_10), 2F Chapter Hall (int_10), 3F Lounge (probe_15), 3F Bed303 (probe_16), and 3F Landing (probe_17) lack baseboards. Lounge armchairs/sofas still have razor-sharp square arms and upright rectangular brick pillows (int_02, int_03, probe_15), and Bed303's nightstand (probe_16) is a plain featureless wood cube.",
+      "evidence": [
+        "audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_06_1f_commercial_kitchen.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_06_int_1f_greathall_hearth_trophies.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_15_int_3f_gable_lounge_ceiling.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_16_int_3f_bed303_ceiling_partitions.png",
+        "audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_17_int_3f_stair_landing_wall_top.png"
+      ],
+      "required_fix": "Restore full-height white subway-tile backsplash behind the commercial range/sink wall plus range backguard, oven doors, burner grates, control knobs, stainless stockpots, cutting board & mixing bowls on the prep island; extend continuous oak baseboards onto ALL exterior room walls across Floors 1–3; soften/bevel lounge sofa/armchair arms & pillows (tilted contoured cushions instead of upright rectangular bricks); and add drawer fronts, brass pulls & bedside lamp to bedroom nightstands."
+    }
+  ]
+}

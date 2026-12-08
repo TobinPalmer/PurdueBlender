@@ -1,0 +1,1061 @@
+{
+  "sha256_actual": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "sha256_expected": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "sha256_metadata": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "sha256_match": true,
+  "contract": {
+    "scenes": [
+      "Building_massing_sigma_chi_fid828"
+    ],
+    "scene_ok": true,
+    "collections": [
+      "Asset_massing_sigma_chi_fid828"
+    ],
+    "collection_ok": true,
+    "root_ok": true,
+    "unparented_objects": [],
+    "stray_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "fonts": [],
+    "packed_images": [
+      [
+        "SC_ArtComposite",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtCrest",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtLandscape",
+        [
+          1024,
+          768
+        ]
+      ]
+    ],
+    "unpacked_images": [],
+    "external_libs": [],
+    "light_count": 47,
+    "bad_lights": [],
+    "mesh_count": 6,
+    "total_verts": 82379,
+    "total_faces": 62639,
+    "total_triangles": 132060,
+    "material_count": 53,
+    "materials_with_bump": 44
+  },
+  "bounds_comparison": {
+    "asset_min": [
+      860.8793,
+      -284.5447,
+      0.0
+    ],
+    "asset_max": [
+      900.4269,
+      -250.9303,
+      16.96
+    ],
+    "asset_size_m": [
+      39.5475,
+      33.6144,
+      16.96
+    ],
+    "baseline": {
+      "bounds_min": [
+        860.896,
+        -284.8993,
+        0.0
+      ],
+      "bounds_max": [
+        900.2807,
+        -249.5157,
+        16.96
+      ],
+      "size_m": [
+        39.3847,
+        35.3835,
+        16.96
+      ]
+    },
+    "manifest_bounds_world_m": [
+      [
+        860.89599609375,
+        900.2807006835938
+      ],
+      [
+        -284.8992614746094,
+        -249.5157470703125
+      ],
+      [
+        0.0,
+        16.96000099182129
+      ]
+    ],
+    "ext_shell_base_max_dev_from_gis_m": 3e-05
+  },
+  "sat_coplanar_audit": {
+    "4mm": {
+      "diff_mat_same_facing": 0,
+      "diff_mat_opp_facing": 3930,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 12,
+      "same_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_opp_facing": 5866,
+      "samples": {
+        "diff_mat": [],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": []
+      }
+    },
+    "6mm": {
+      "diff_mat_same_facing": 0,
+      "diff_mat_opp_facing": 5157,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 12,
+      "same_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_opp_facing": 6562,
+      "samples": {
+        "diff_mat": [],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": []
+      }
+    }
+  },
+  "interior_protrusions": {
+    "xy_outside_footprint_verts": 0,
+    "xy_samples": [],
+    "above_roof_envelope_verts": 0,
+    "roof_samples": [],
+    "below_floor1_slab_verts": 0,
+    "min_interior_z": 0.557,
+    "below_floor1_samples": []
+  },
+  "glazing_audit": {
+    "total_ext_glass_panes": 68,
+    "total_glass_components": 124,
+    "blocked_inward_count": 8,
+    "blocked_outward_count": 4,
+    "blocked_inward": [
+      {
+        "pane_idx": 18,
+        "uvz": [
+          -0.25,
+          12.96,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 9,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.223
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.064
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.223
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.055
+          ]
+        ]
+      },
+      {
+        "pane_idx": 19,
+        "uvz": [
+          -0.11,
+          12.96,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 9,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.077
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.077
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.077
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.077
+          ]
+        ]
+      },
+      {
+        "pane_idx": 20,
+        "uvz": [
+          -0.18,
+          12.89,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 7,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.293
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.065
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.057
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.056
+          ]
+        ]
+      },
+      {
+        "pane_idx": 21,
+        "uvz": [
+          -0.18,
+          13.03,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 6,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.064
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.056
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.108
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.059
+          ]
+        ]
+      },
+      {
+        "pane_idx": 22,
+        "uvz": [
+          -0.25,
+          16.8,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 9,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.224
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.064
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.224
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.056
+          ]
+        ]
+      },
+      {
+        "pane_idx": 23,
+        "uvz": [
+          -0.11,
+          16.8,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 9,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.076
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.076
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.076
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.076
+          ]
+        ]
+      },
+      {
+        "pane_idx": 24,
+        "uvz": [
+          -0.18,
+          16.73,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 6,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.147
+          ]
+        ]
+      },
+      {
+        "pane_idx": 25,
+        "uvz": [
+          -0.18,
+          16.87,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 7,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.065
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.055
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.108
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.059
+          ]
+        ]
+      }
+    ],
+    "blocked_outward": [
+      {
+        "pane_idx": 19,
+        "uvz": [
+          -0.11,
+          12.96,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 5,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.064
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.055
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.108
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.053
+          ]
+        ]
+      },
+      {
+        "pane_idx": 21,
+        "uvz": [
+          -0.18,
+          13.03,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 6,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ],
+          [
+            "Ext_Trim",
+            "SC_Limestone",
+            0.146
+          ]
+        ]
+      },
+      {
+        "pane_idx": 23,
+        "uvz": [
+          -0.11,
+          16.8,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 5,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.064
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.056
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.108
+          ],
+          [
+            "Ext_Trim",
+            "SC_DarkBronze",
+            0.054
+          ]
+        ]
+      },
+      {
+        "pane_idx": 24,
+        "uvz": [
+          -0.18,
+          16.73,
+          2.35
+        ],
+        "size_wh": [
+          0.13,
+          0.25
+        ],
+        "rays_hit": 6,
+        "sample_hits": [
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.065
+          ],
+          [
+            "Ext_Trim",
+            "SC_Brass",
+            0.056
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.108
+          ],
+          [
+            "Ext_Trim",
+            "SC_LampWarm",
+            0.059
+          ]
+        ]
+      }
+    ]
+  },
+  "f3_lights_and_exposed": {
+    "light_placement_issues": [],
+    "has_3f_rear_stair_light": true,
+    "exposed_exterior_material_hits": 1,
+    "exposed_samples": [
+      {
+        "from_light": "LT_3F_Corr_N2",
+        "hit_obj": "Ext_Shell",
+        "hit_mat": "SC_Stucco",
+        "dist": 2.079,
+        "hit_uvz": [
+          8.02,
+          29.97,
+          10.0
+        ]
+      }
+    ]
+  },
+  "materials_summary": {
+    "SC_ArtComposite": {
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_ArtCrest": {
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_ArtLandscape": {
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_BathTileFloor": {
+      "metallic": 0.0,
+      "roughness": 0.26,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_BedSlate": {
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "base_color": [
+        0.18,
+        0.24,
+        0.32
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_BedWhite": {
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": [
+        0.84,
+        0.83,
+        0.8
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_BookBlue": {
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.075,
+        0.145,
+        0.29
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_BookGold": {
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "base_color": [
+        0.52,
+        0.39,
+        0.14
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_BookGreen": {
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.085,
+        0.2,
+        0.12
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_BookRed": {
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.32,
+        0.065,
+        0.058
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Brass": {
+      "metallic": 0.96,
+      "roughness": "linked",
+      "base_color": [
+        0.76,
+        0.56,
+        0.2
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Brick": {
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_CastIron": {
+      "metallic": 0.78,
+      "roughness": "linked",
+      "base_color": [
+        0.055,
+        0.055,
+        0.06
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_CharredLog": {
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "base_color": [
+        0.035,
+        0.022,
+        0.015
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Chrome": {
+      "metallic": 0.98,
+      "roughness": "linked",
+      "base_color": [
+        0.84,
+        0.86,
+        0.88
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Concrete": {
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": [
+        0.26,
+        0.25,
+        0.23
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_CreamSoffit": {
+      "metallic": 0.0,
+      "roughness": 0.68,
+      "base_color": [
+        0.62,
+        0.58,
+        0.5
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_CurtainWhite": {
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": [
+        0.84,
+        0.84,
+        0.82
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_DarkBronze": {
+      "metallic": 0.86,
+      "roughness": "linked",
+      "base_color": [
+        0.028,
+        0.022,
+        0.018
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_DarkTimber": {
+      "metallic": 0.0,
+      "roughness": "linked",
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_Ember": {
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "base_color": "linked",
+      "has_bump_or_normal": false
+    },
+    "SC_Flagstone": {
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_Flame": {
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "base_color": [
+        1.0,
+        0.56,
+        0.1
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_FoyerTile": {
+      "metallic": 0.0,
+      "roughness": 0.22,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_Glass": {
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "base_color": [
+        0.88,
+        0.94,
+        0.98
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_KitchenTile": {
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_LampCrisp": {
+      "metallic": 0.0,
+      "roughness": 0.22,
+      "base_color": [
+        0.98,
+        0.98,
+        0.96
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_LampWarm": {
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "base_color": [
+        1.0,
+        0.94,
+        0.82
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_LeafGreen": {
+      "metallic": 0.0,
+      "roughness": 0.58,
+      "base_color": [
+        0.1,
+        0.23,
+        0.085
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Leather": {
+      "metallic": 0.0,
+      "roughness": "linked",
+      "base_color": [
+        0.2,
+        0.088,
+        0.036
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Limestone": {
+      "metallic": 0.0,
+      "roughness": "linked",
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_MarbleWhite": {
+      "metallic": 0.0,
+      "roughness": 0.14,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_Mirror": {
+      "metallic": 0.98,
+      "roughness": 0.02,
+      "base_color": [
+        0.92,
+        0.94,
+        0.95
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_OakFloor": {
+      "metallic": 0.0,
+      "roughness": 0.34,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_OakWood": {
+      "metallic": 0.0,
+      "roughness": "linked",
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_OldGold": {
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.68,
+        0.52,
+        0.16
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_PlasterCeiling": {
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "base_color": [
+        0.87,
+        0.86,
+        0.83
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_PlasterWall": {
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.81,
+        0.78,
+        0.72
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Porcelain": {
+      "metallic": 0.0,
+      "roughness": 0.09,
+      "base_color": [
+        0.9,
+        0.9,
+        0.89
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_RugBlue": {
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_RugPersian": {
+      "metallic": 0.0,
+      "roughness": 0.92,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_ScreenDark": {
+      "metallic": 0.0,
+      "roughness": 0.14,
+      "base_color": [
+        0.035,
+        0.04,
+        0.052
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_SigBlue": {
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "base_color": [
+        0.045,
+        0.135,
+        0.33
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_SlateRoof": {
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_SofaNavy": {
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "base_color": [
+        0.06,
+        0.095,
+        0.18
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_SoilDark": {
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "base_color": [
+        0.055,
+        0.038,
+        0.024
+      ],
+      "has_bump_or_normal": false
+    },
+    "SC_Stainless": {
+      "metallic": 0.94,
+      "roughness": "linked",
+      "base_color": [
+        0.62,
+        0.65,
+        0.68
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_StallPanel": {
+      "metallic": 0.0,
+      "roughness": 0.36,
+      "base_color": [
+        0.66,
+        0.65,
+        0.62
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Stucco": {
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_SubwayTile": {
+      "metallic": 0.0,
+      "roughness": 0.16,
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_Terracotta": {
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "base_color": [
+        0.44,
+        0.18,
+        0.1
+      ],
+      "has_bump_or_normal": true
+    },
+    "SC_Walnut": {
+      "metallic": 0.0,
+      "roughness": "linked",
+      "base_color": "linked",
+      "has_bump_or_normal": true
+    },
+    "SC_WhiteTrim": {
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": [
+        0.82,
+        0.81,
+        0.77
+      ],
+      "has_bump_or_normal": true
+    }
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_01_ext_portal_soffit_lanterns.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_02_ext_front_gables_timber.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_03_ext_rear_dormers_gutter_elbows.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_04_ext_east_service_door_patio.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_05_int_1f_foyer_inside_doors.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_06_int_1f_greathall_hearth_trophies.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_07_int_1f_dining_and_kitchen_trim.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_08_int_1f_powder_sculpted_toilet.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_09_int_1f_rear_stair_balusters.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_10_int_2f_stair_double_balustrade.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_11_int_2f_chapter_hall_south_corr.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_12_int_2f_north_corridor_lighting.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_13_int_2f_laundry_frontload.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_14_int_2f_bath_vanity_door_curtain.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_15_int_3f_gable_lounge_ceiling.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_16_int_3f_bed303_ceiling_partitions.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_17_int_3f_stair_landing_wall_top.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r02/renders/probe_18_int_3f_bath_troffer_wall_vanity.png"
+  ]
+}
