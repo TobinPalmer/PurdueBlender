@@ -106,6 +106,8 @@ def render_exterior(out_dir: Path, samples: int, only: set):
         ("ext_08_nw_oblique",      (-20.0, 40.0, 5.5),  ( 8.0, 14.0, 2.8), 34.0, None, 295.0),
         ("ext_09_se_aerial",       ( 40.0, -18.0, 16.0),(12.0, 12.0, 2.5), 34.0, None, 135.0),
         ("ext_10_roof_ortho",      ( 12.0, 12.0, 55.0), (12.0, 12.0, 3.0), 35.0, 30.0, 140.0),
+        ("ext_11_sw_entry_close",  ( -6.8,  -3.5,  2.1),( 3.5,  6.5, 2.3), 30.0, None, 225.0),
+        ("ext_12_se_courtyard_cl", ( 23.2,   0.8,  2.1),(17.6,  8.5, 2.3), 30.0, None, 145.0),
     ]
     for name, loc, tgt, lens, oscale, az in views:
         if only and name not in only:
@@ -161,10 +163,13 @@ def render_interior(out_dir: Path, samples: int, only: set):
         ("int_03_main_west_lounge",    ( 1.25, 16.40, 2.60), ( 3.20, 21.60, 2.30), 20.0),
         ("int_04_main_fellowship",     (18.00, 11.50, 2.65), (21.50, 21.80, 2.30), 21.0),
         ("int_05_main_pastor_study",   ( 5.20, 17.20, 2.60), ( 9.60, 21.20, 2.30), 21.0),
-        ("int_06_main_restroom",       (13.80, 16.00, 2.60), (14.40, 12.20, 2.30), 20.0),
+        ("int_06_main_restroom",       (15.05, 16.02, 2.52), (12.40, 14.40, 2.15), 18.0),
         ("int_07_bsm_coffeehouse",     (15.60, 10.60, -0.15),( 6.40,  3.20, -0.45), 21.0),
         ("int_08_bsm_ace_pantry",      (17.80, 21.20, -0.15),(21.60, 11.60, -0.35), 21.0),
         ("int_09_bsm_game_lounge",     ( 5.40, 12.60, -0.15),(14.20, 20.50, -0.45), 21.0),
+        ("int_10_sanctuary_north",     (10.65,  3.20, 2.65), (10.65, 11.60, 2.55), 20.0),
+        ("int_11_coffeehouse_bar",     ( 6.80,  4.20, -0.15),(11.60, 10.80, -0.45), 20.0),
+        ("int_12_lower_restroom",      ( 2.35, 17.20, -0.20),( 1.45, 21.60, -0.45), 20.0),
     ]
     for name, loc, tgt, lens in views:
         if only and name not in only:
