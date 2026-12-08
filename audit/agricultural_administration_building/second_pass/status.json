@@ -1,54 +1,74 @@
 {
-  "building_id": "agricultural_administration_building",
-  "rank": 38,
-  "agent_conversation_id": "85b3a03a-9f27-45d9-a166-f246bcd8ec4b",
-  "research_lead_conversation_id": "98fcd542-4240-4195-8003-82eea6ad5c86",
-  "mode": "exterior_only",
-  "split_research_mode": true,
-  "interior_status": {
-    "level": "none",
-    "summary": "Provisional (baseline inspection done; cutaway renders pending): baseline_next30/inspect_detail.json lists 6 asset meshes - the 24-vertex GIS ring extruded 0-17.2 m as one closed shell, merged facade box details (glazing, frames, limestone, 2 rail posts) and a flat roof cap. No floor slabs, partitions, rooms or furnishings exist. First-pass build_evidence.json: 'Interior: Not modeled'.",
-    "evidence": [
-      "audit/agricultural_administration_building/second_pass/baseline_next30/inspect_detail.json"
-    ],
-    "checked_revision": "baseline"
-  },
-  "baseline_findings": {
-    "asset_root_present": false,
-    "asset_collection_objects": 6,
-    "non_asset_collections": ["AGAD_Preview_Only (ground plane 300x300 m, area light, camera; renders in full-scene renders)"],
-    "render_filepath": "absolute C:/Users/gotse/Documents/Codex/... path (non-portable)",
-    "scene_engine": "BLENDER_EEVEE",
-    "linked_libraries": [],
-    "external_images": [],
-    "world_bounds": [[-34.49, 29.587], [-28.783, 16.887], [-0.065, 17.22]],
-    "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba"
-  },
-  "phase": "building",
-  "current_revision": "baseline",
-  "current_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
-  "r01_builder_sha256": "bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19",
-  "pending_jobs": [
-    "r01 chain A (main lane, queued 17:35 EST after the 17:10 server restart; position 7 of 28 at 18:57, not started): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:58 EST with research answer 2 applied, sha256 bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
-    "r01 chain B (main lane, queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy (needs r01/build_record.json)"
+ "building_id": "agricultural_administration_building",
+ "rank": 38,
+ "agent_conversation_id": "85b3a03a-9f27-45d9-a166-f246bcd8ec4b",
+ "research_lead_conversation_id": "98fcd542-4240-4195-8003-82eea6ad5c86",
+ "mode": "exterior_only",
+ "split_research_mode": true,
+ "interior_status": {
+  "level": "none",
+  "summary": "Provisional (baseline inspection done; cutaway renders pending): baseline_next30/inspect_detail.json lists 6 asset meshes - the 24-vertex GIS ring extruded 0-17.2 m as one closed shell, merged facade box details (glazing, frames, limestone, 2 rail posts) and a flat roof cap. No floor slabs, partitions, rooms or furnishings exist. First-pass build_evidence.json: 'Interior: Not modeled'.",
+  "evidence": [
+   "audit/agricultural_administration_building/second_pass/baseline_next30/inspect_detail.json"
   ],
-  "builder_dry_runs": [
-    "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
-    "express-lane in-memory builds 18:28-18:35 EST (r01 frozen 5a077197, superseded): 20 objects, footprint ring exact, bounds unchanged; inscription orientation checked from exported vertices",
-    "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north"
+  "checked_revision": "baseline"
+ },
+ "baseline_findings": {
+  "asset_root_present": false,
+  "asset_collection_objects": 6,
+  "non_asset_collections": [
+   "AGAD_Preview_Only (ground plane 300x300 m, area light, camera; renders in full-scene renders)"
   ],
-  "research_requests": [
-    "REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum, (c) modillions 0.30 @ 0.60, (d) pediment width",
-    "ANSWER 2 received 18:38 EST (research commits 1bedff0d, 52e50fce): all of (a)-(d) applied in the r01 builder re-frozen 18:58 EST (sha bd7c13b3). One deviation: pediment wing blocks at 15.85 instead of ~15.55 (modeler S03/S09 crops read >= 15.9); research lead asked to re-check (non-blocking)"
+  "render_filepath": "absolute C:/Users/gotse/Documents/Codex/... path (non-portable)",
+  "scene_engine": "BLENDER_EEVEE",
+  "linked_libraries": [],
+  "external_images": [],
+  "world_bounds": [
+   [
+    -34.49,
+    29.587
+   ],
+   [
+    -28.783,
+    16.887
+   ],
+   [
+    -0.065,
+    17.22
+   ]
   ],
-  "reviews": [],
-  "best_score": null,
-  "best_interior_score": null,
-  "accepted": false,
-  "confirmed": false,
-  "final_status": null,
-  "final_revision": null,
-  "final_asset_sha256": null,
-  "blockers": [],
-  "updated_at": "2026-12-08T00:00:00Z"
+  "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba"
+ },
+ "phase": "building",
+ "current_revision": "baseline",
+ "current_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
+ "r01_builder_sha256": "bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19",
+ "pending_jobs": [
+  "r01 chain A (main lane, queued 17:35 EST after the 17:10 server restart; position 7 of 28 at 18:57, not started): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:58 EST with research answer 2 applied, sha256 bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
+  "r01 chain B (main lane, queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy (needs r01/build_record.json)"
+ ],
+ "builder_dry_runs": [
+  "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
+  "express-lane in-memory builds 18:28-18:35 EST (r01 frozen 5a077197, superseded): 20 objects, footprint ring exact, bounds unchanged; inscription orientation checked from exported vertices",
+  "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north"
+ ],
+ "research_requests": [
+  "REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum, (c) modillions 0.30 @ 0.60, (d) pediment width",
+  "ANSWER 2 received 18:38 EST (research commits 1bedff0d, 52e50fce): all of (a)-(d) applied in the r01 builder re-frozen 18:58 EST (sha bd7c13b3). One deviation: pediment wing blocks at 15.85 instead of ~15.55 (modeler S03/S09 crops read >= 15.9); research lead asked to re-check (non-blocking)",
+  "UPDATE 8441666b received 19:05 EST: wing blocks 15.85 confirmed (S09 15.85-15.90, S03 15.95); V09 camera refit with no horizontal offset (overlay checked by the modeler 19:07 EST)",
+  "NOTE sent 19:12 EST: research camera fits use u = k*x/d + shift; Blender lens shift has the opposite sign (tools/probe_shift_sign.py); agad_chain.py negates unless fit.shift_convention == blender"
+ ],
+ "reviews": [],
+ "best_score": null,
+ "best_interior_score": null,
+ "accepted": false,
+ "confirmed": false,
+ "final_status": null,
+ "final_revision": null,
+ "final_asset_sha256": null,
+ "blockers": [],
+ "updated_at": "2026-12-08T00:15:00Z",
+ "chain_fixes": [
+  "19:11 EST agad_chain.py matched(): Blender camera shift = -fit shift (proof: tools/probe_shift_sign.py express job, cache tmp/probe_shift_sign.json); chain A dry rerun (pin bd7c13b3) errors [] with blender_shift_xy recorded"
+ ]
 }

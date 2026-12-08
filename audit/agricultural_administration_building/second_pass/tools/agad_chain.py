@@ -208,6 +208,8 @@ class Chain:
         meta = {'blend': blend, 'blend_sha256': sha256(blend), 'samples': MATCH_SAMPLES,
                 'fits_from': os.path.relpath(VIEWLOG, REPO).replace('\\', '/'),
                 'convention': 'sensor_fit AUTO, sensor width on max(W,H), shifts in max(W,H) units, Euler XYZ deg; '
+                              'fit shifts are in the overlay convention (u = k*x/d + shift) and are negated for '
+                              'the Blender camera unless fit.shift_convention == "blender"; '
                               'render = photo aspect scaled to longest side <= %d px' % MATCH_MAX,
                 'cameras': {}}
         mpath = os.path.join(self.out, 'comparisons', 'matched_render_meta.json')
@@ -224,7 +226,10 @@ class Chain:
             cd.lens = f['focal_length_mm']
             cd.sensor_width = f.get('sensor_width_mm', 36.0)
             cd.sensor_fit = 'AUTO'
-            cd.shift_x, cd.shift_y = f['shift_x'], f['shift_y']
+            # research fits use the overlay convention u = k*x/d + shift (overlay_preview.py); Blender's lens shift
+            # moves the frame, i.e. u = k*x/d - shift (verified: tools/probe_shift_sign.py, express job 19:09 EST)
+            sgn = 1.0 if f.get('shift_convention') == 'blender' else -1.0
+            cd.shift_x, cd.shift_y = sgn * f['shift_x'], sgn * f['shift_y']
             cd.clip_start, cd.clip_end = 0.1, 5000
             cam = bpy.data.objects.new('SP_CamFit', cd)
             sc.collection.objects.link(cam)
@@ -236,6 +241,7 @@ class Chain:
             t0 = time.time()
             ok = self.shoot(sc, path, rx, ry, MATCH_SAMPLES)
             meta['cameras'][sid] = {'view_id': vid, 'file': os.path.basename(path), 'res': [rx, ry], 'fit': f,
+                                    'blender_shift_xy': [cd.shift_x, cd.shift_y],
                                     'written': ok, 'seconds': round(time.time() - t0, 1)}
             wjson(mpath, meta)
         wjson(mpath, meta)

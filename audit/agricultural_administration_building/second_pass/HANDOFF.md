@@ -1,6 +1,6 @@
 # AGAD second pass: handoff (Opus modeler 85b3a03a)
 
-Updated 2026-12-07 19:00 EST. Read this file and `status.json` to resume after a restart.
+Updated 2026-12-07 19:15 EST. Read this file and `status.json` to resume after a restart.
 
 ## Where things are
 - **Builder:** `modular/buildings/build_agricultural_administration_building_second_pass.py`.
@@ -16,6 +16,9 @@ Updated 2026-12-07 19:00 EST. Read this file and `status.json` to resume after a
   - `inspect_detail.py`
   - `evidence_pack.py`: labelled diagnostic crops for research requests.
 - **Evidence for research request 2:** `second_pass/r01/evidence/` (index.json).
+- **Camera-fit sign (19:11 EST):** research `blender_camera_fit` shifts use the overlay convention (u = k*x/d + shift); Blender's lens shift is the opposite sign (`tools/probe_shift_sign.py`). `agad_chain.py` negates them unless a fit has `shift_convention: blender`. Research lead told not to flip the numbers without that key.
+- **Sheets:** `tools/make_sheets.py <rev> [--prev baseline|rNN]` (plain Python; tested on copies in `cache/<id>/tmp/sheets_test`).
+- **Change log:** `second_pass/change_log.md` (baseline + r01; r01 asset SHA filled after chain A).
 
 ## Queue (main lane)
 - r01 chain A (task 473) and r01 chain B (task 474), re-queued 17:35 EST after the server restart. At 18:57, A was at position 7 of 28 and had not started.
@@ -43,7 +46,7 @@ Updated 2026-12-07 19:00 EST. Read this file and `status.json` to resume after a
   - Plain brick corner piers to the architrave with console pendants c±(4.55–5.60): a 4-block drop 11.05–12.48 and paired scroll consoles 12.52–13.84.
 - **Pediment:**
   - Finial cap to 17.05.
-  - Brick wing blocks behind the eave ends (u 0–1.30 and 10.32–11.62) to **15.85**. Research said about 15.55; my S03/S09 crops read at least 15.9. Logged, and the research lead was asked to re-check.
+  - Brick wing blocks behind the eave ends (u 0–1.30 and 10.32–11.62) to **15.85**. Research said about 15.55; my S03/S09 crops read at least 15.9. Research re-checked and confirmed 15.85–15.95 (8441666b).
 - **Terrace and porch walls** now start at Z_BASE, so there is no coplanar overlap with the shell top.
 
 ## Open
