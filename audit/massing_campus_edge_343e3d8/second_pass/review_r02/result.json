@@ -1,0 +1,275 @@
+{
+  "building_id": "massing_campus_edge_343e3d8",
+  "building_name": "Campus Edge on Pierce (134 Pierce St., R145)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_campus_edge_343e3d8.blend",
+  "asset_sha256": "8c4aab4b7b430626fdd1500c228452421d3d8b837b3d5e26a86ad62109f16cf5",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T22:38:00Z",
+  "score": 9.15,
+  "exterior_score": 9.15,
+  "interior_score": 7.95,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 2.95,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood_2019.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_03_west_mid_pierce.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st_2019.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st_2019.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_01_sw_hero_sv01.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_02_west_pierce_mid.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_11_pool_acrylic_close.png"
+      ],
+      "deductions": [
+        "-0.05: Two thin dark vertical seam notches remain at the bottom-left and bottom-right corners where the acrylic infinity pool window frame meets the corrugated podium parapet (ext_11_pool_acrylic_close.png, int_02_l4_pool_pierce.png)."
+      ]
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.3,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood_2019.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_03_west_mid_pierce.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_02_west_pierce_mid.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_08_sw_portico_close.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_11_pool_acrylic_close.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_02_l4_pool_pierce.png"
+      ],
+      "deductions": [
+        "-0.20: Acrylic infinity-edge pool window overlooking Pierce St. reads as a flat pale milky pastel ice-blue slab (ext_02, ext_11, int_02) rather than the deep vibrant translucent sapphire/turquoise water clearly visible in sv_03_west_mid_pierce.jpg."
+      ]
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/orthophoto_uv_grid.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_04_north_diag.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_09_roof_ortho.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_10_aerial_sw.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.25,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_03_west_mid_pierce.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st_2019.jpg",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_08_sw_portico_close.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_11_pool_acrylic_close.png"
+      ],
+      "deductions": [
+        "-0.15: Street tree foliage tufts and planter shrubs show sharp flat-shaded low-poly faceted diamond/octahedron chunks at close range (ext_08_sw_portico_close.png).",
+        "-0.10: Pale milky acrylic pool window shader lacks deep translucent turquoise underwater depth and subtle caustics (ext_11)."
+      ]
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 0.65,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_09_roof_ortho.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_10_aerial_sw.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_11_pool_acrylic_close.png"
+      ],
+      "deductions": [
+        "-0.15: Visual mismatch between vibrant turquoise pool water from above (ext_09, ext_10) and pale milky white-blue acrylic window from Pierce St. (ext_02, ext_11, int_02).",
+        "-0.20: All 29 review PNGs (13:44-14:11) pre-date the final saved .blend timestamp (14:12:43); all views must be freshly rendered strictly AFTER saving the final .blend."
+      ]
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 2.65,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_06_l1_lobby.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_08_l5_apt_living.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_09_l5_apt_bedroom.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_10_l5_apt_bath.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_12_l5_stairwell.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_13_l2_podium_unit.png"
+      ],
+      "deductions": [
+        "-0.15: Missing baseboards & dark floor-wall slits in L2 podium unit (int_13, plus bright glowing upper-left ceiling/wall seam strip), L5 apartment left wall (int_08), L5 bedroom right corner stop (int_09), and L5 bath behind toilet (int_10).",
+        "-0.10: L5 stairwell (int_12) bottom-right black handrail cantilevers past its vertical post into mid-air, and the upper LED ceiling light clips directly across the upper handrail/balusters.",
+        "-0.10: Two dark front-to-back seam cracks flank the vanity sink on the L5 bath countertop (int_10), and a dark floor/seam line cuts straight through the L1 Lobby rug (int_06)."
+      ]
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 2.4,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_11_l5_corridor.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_13_l2_podium_unit.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_01_l1.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_01b_l2_podium.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_02_l4_courtyards.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_03_l5_typical.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_04_l11_top.png"
+      ],
+      "deductions": [
+        "-0.30: L2 podium unit (int_13) is a huge barren room containing only a bare bed and empty table (missing desk chair, nightstand/lamp, rug, wall art, sofa, and kitchen), and L1 East spine rooms (plan_01_l1.png) appear nearly bare.",
+        "-0.15: Unlit dark black core/corridor zones remain visible in plan_01b, plan_02, plan_03, and plan_04, and L5 corridor (int_11) lacks apartment unit number plaques and ceiling EXIT signs.",
+        "-0.15: All 29 review PNGs pre-date the final saved .blend timestamp (14:12:43)."
+      ]
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 1.45,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_05_l4_clubhouse.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_06_l1_lobby.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_07_l1_fitness.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_08_l5_apt_living.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_09_l5_apt_bedroom.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_10_l5_apt_bath.png"
+      ],
+      "deductions": [
+        "-0.25: Harsh flat-shaded 45-degree chamfer facets make sofas, armchairs, bed mattresses, pillows, lampshades, and potted plant leaves read as chunky origami polyhedra (int_05, int_06, int_08, int_09).",
+        "-0.15: L5 apartment kitchen (int_08 left) shows a blank floating pale-blue box under the upper cabinet and a bare black cutout oven without handles/knobs/cooktop detail; L1 Fitness (int_07) has intersecting diagonal ceiling LED strips colliding into columns and an empty foreground without a dumbbell rack.",
+        "-0.15: Bare empty side/rear walls in L1 Lobby (int_06) and missing shower mixing valve/controls/drain in L5 Bath (int_10)."
+      ]
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 1.45,
+      "citations": [
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_05_l4_clubhouse.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_06_l1_lobby.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_07_l1_fitness.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_08_l5_apt_living.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_09_l5_apt_bedroom.png",
+        "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_01b_l2_podium.png"
+      ],
+      "deductions": [
+        "-0.25: Harsh flat shading on upholstered sofas, armchairs, mattresses, pillows, and lampshades.",
+        "-0.15: Intersecting diagonal ceiling LED light strips colliding into columns in Fitness (int_07) and dark unlit core/vestibule zones in plan_01b..04.",
+        "-0.15: All 29 review PNGs pre-date final .blend save (14:12:43)."
+      ]
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/fresh_open_check.json",
+    "sha256_verified_on_disk": "8c4aab4b7b430626fdd1500c228452421d3d8b837b3d5e26a86ad62109f16cf5",
+    "blend_mtime": "2026-12-08T14:12:43-08:00",
+    "stale_renders_predating_blend": 29,
+    "mesh_count": 60,
+    "total_verts": 455648,
+    "total_faces": 345430,
+    "light_count": 319,
+    "bad_lights": 0,
+    "camera_count": 0,
+    "font_count": 0,
+    "stray_objects": 0,
+    "images_count": 9,
+    "unpacked_images": 0,
+    "sat_checked_polys": 319882,
+    "sat_diff_mat_count": 0,
+    "sat_same_mat_count": 0,
+    "glazing_checked": 5828,
+    "glazing_blocked_count": 0
+  },
+  "reviewed_views": [
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/orthophoto_uv_grid.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood_2019.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_03_west_mid_pierce.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_05_nw_corner_pierce.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st_2019.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st_2019.jpg",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_01_sw_hero_sv01.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_02_west_pierce_mid.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_03_nw_corner_sv05.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_04_north_diag.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_05_south_wood_sv06.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_06_se_corner_sv07.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_07_east_spine.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_08_sw_portico_close.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_09_roof_ortho.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_10_aerial_sw.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/ext_11_pool_acrylic_close.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_01_l4_pool_deck.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_02_l4_pool_pierce.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_03_l4_social_deck.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_04_l4_bbq_pingpong.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_05_l4_clubhouse.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_06_l1_lobby.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_07_l1_fitness.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_08_l5_apt_living.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_09_l5_apt_bedroom.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_10_l5_apt_bath.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_11_l5_corridor.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_12_l5_stairwell.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/int_13_l2_podium_unit.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_01_l1.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_01b_l2_podium.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_02_l4_courtyards.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_03_l5_typical.png",
+    "audit/massing_campus_edge_343e3d8/second_pass/revision_r02/renders/plan_04_l11_top.png"
+  ],
+  "findings": [
+    {
+      "id": "GATE-R2-1",
+      "severity": "critical",
+      "scope": "gate",
+      "title": "All 29 review PNGs pre-date the final saved .blend timestamp",
+      "details": "modular/buildings/massing_campus_edge_343e3d8.blend was saved at 14:12:43, whereas all 29 PNGs in revision_r02/renders/ have mtimes from 13:44 to 14:11. In r03, render ALL 29 views freshly strictly AFTER saving the final .blend so every PNG corresponds to the exact audited SHA-256."
+    },
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Acrylic infinity pool window reads pale milky ice-blue + 2 corner frame notches",
+      "details": "Deepen the underwater pool volume & liner shading behind the Pierce St. acrylic window (ext_02, ext_11, int_02) to rich deep translucent sapphire/turquoise with subtle caustic ripple matching sv_03_west_mid_pierce.jpg (instead of flat pale milky pastel blue), and seal the two thin dark vertical seam notches at the bottom-left and bottom-right corners of the acrylic frame."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Flat-shaded low-poly diamond/octahedron foliage tufts on street trees & planters",
+      "details": "Smooth-shade and subdivide the organic leaf tufts on the Pierce/Wood St. street trees and planter shrubs so close-up views (ext_08_sw_portico_close.png) read naturally lush rather than faceted origami chunks."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Harsh flat-shaded faceted chamfer furniture, pillows, lampshades & unfinished L5 Kitchen",
+      "details": "(a) Apply smooth shading (with sharp/auto-smooth edge splits or multi-step bevels) to all upholstered sofas, armchairs, bed mattresses, rounded pillows, lampshades, and potted plant leaves across int_05, int_06, int_08, and int_09 so they look plush rather than sharp origami polyhedra; (b) detail the L5 apartment kitchen (int_08 left) by replacing the blank floating pale-blue box under the upper cabinet with a clean stainless hood/microwave and detailing the range/oven door, handles, knobs, cooktop burners, and backsplash."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Barren L2 podium unit, missing baseboards/floor-wall slits, bath countertop cracks & Lobby rug seam",
+      "details": "(a) Fully furnish the L2 podium unit (int_13: add desk chair, laptop, nightstand + glowing lamp, rug, wall art, sofa/coffee table, kitchen cabinetry) and furnish the sparse East-spine L1 units (plan_01_l1.png); (b) add continuous baseboards and eliminate dark floor-wall slits in int_13 (plus close the bright upper-left glowing seam strip), int_08 (left wall), int_09 (extend baseboard to right corner), and int_10 (behind toilet); (c) merge the L5 bath vanity countertop cleanly flush around the sink (eliminating the 2 dark front-to-back countertop cracks in int_10) + add shower mixing valve/drain, and raise/clean the L1 Lobby rug slightly so no floor seam slices across it (int_06)."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Stairwell handrail cantilever & light clip, Fitness ceiling LED collision, bare Lobby/Corridor & unlit core voids",
+      "details": "(a) Fix the L5 stairwell (int_12) bottom-right black handrail so it terminates cleanly into the newel post (not cantilevered past it into mid-air) and shift the upper ceiling LED fixture clear of the upper handrail/balusters; (b) align L1 Fitness (int_07) ceiling linear LED strips cleanly parallel between columns (eliminating diagonal intersections colliding into column tops) and add a loaded 2-tier dumbbell rack in the foreground; (c) add framed Purdue/architectural wall art to the bare Lobby side walls (int_06), add apartment door unit numbers + ceiling EXIT signs in L5 Corridor (int_11), and illuminate the dark central core/vestibule patches visible in plan_01b..04."
+    }
+  ],
+  "uncertainties": [
+    "Completed exterior cladding is verified against 2019 finished Street View imagery (sv_01_2019, sv_06_2019, sv_07_2019) rather than 2025/2026 temporary recladding remediation scaffolding."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": false,
+    "fresh_open_check": false,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
