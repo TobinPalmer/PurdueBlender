@@ -57,7 +57,7 @@ V_BUMP_N  =  3.69    # NE rear bump North wall
 
 # Verified Photogrammetric Elevations (m above grade Z = 0.0)
 Z_GRADE      = 0.00
-Z_PLINTH     = 0.96
+Z_PLINTH     = 0.34   # Low muted weathered foundation base matching N/E/S GSV & garden photos (white clapboard runs nearly to grade!)
 Z_F1         = 1.02   # Raised residential 1F finished floor (+1.02 m = 6 concrete steps!)
 Z_C1         = 3.72   # Interior finished ceiling (2.70 m clear headroom!)
 Z_PORCH_EAVE = 3.66   # Front sun-porch white cornice eave
@@ -395,19 +395,20 @@ def make_image_mat(name, img_filename, roughness=0.36, metallic=0.0, emission=0.
 
 def build_materials():
     M = {}
-    # Exterior iconic vibrant LCC palette (AgX-calibrated to March/July GSV & Purdue hero photo!)
+    # Exterior iconic vibrant LCC palette (deep AgX-calibrated to purdue_lcc_house_hero_1200x600.png & GSV!)
     M["turq_brick"] = make_brick_mat(
         "LCC_Turquoise_Brick",
-        col1=(0.004, 0.145, 0.155), col2=(0.002, 0.110, 0.120),
-        mortar=(0.002, 0.075, 0.082), scale=4.2, rough=0.76, spec=0.14, mortar_sz=0.022, bump_s=0.34
+        col1=(0.000, 0.092, 0.100), col2=(0.000, 0.064, 0.072),
+        mortar=(0.000, 0.036, 0.042), scale=4.2, rough=0.68, spec=0.14, mortar_sz=0.022, bump_s=0.38
     )
     M["fnd_brick"] = make_brick_mat(
         "LCC_Foundation_Brick",
-        col1=(0.135, 0.032, 0.018), col2=(0.075, 0.018, 0.010),
-        mortar=(0.20, 0.18, 0.16), scale=4.2, rough=0.88, spec=0.14, mortar_sz=0.018, bump_s=0.30
+        col1=(0.120, 0.028, 0.015), col2=(0.068, 0.016, 0.008),
+        mortar=(0.18, 0.16, 0.14), scale=4.2, rough=0.88, spec=0.14, mortar_sz=0.018, bump_s=0.30
     )
-    M["yellow_trim"] = make_pbr_mat("LCC_Marigold_Yellow", (0.62, 0.30, 0.004), roughness=0.52, spec=0.26)
-    M["pink_door"]   = make_pbr_mat("LCC_Magenta_Door", (0.42, 0.012, 0.135), roughness=0.40, coat=0.18)
+    M["fnd_base"]    = make_pbr_mat("LCC_Weathered_Foundation", (0.42, 0.40, 0.36), roughness=0.90, bump_scale=24.0, bump_strength=0.18, noise_var=0.14)
+    M["yellow_trim"] = make_pbr_mat("LCC_Marigold_Yellow", (0.68, 0.24, 0.000), roughness=0.46, spec=0.22)
+    M["pink_door"]   = make_pbr_mat("LCC_Magenta_Door", (0.46, 0.002, 0.115), roughness=0.38, coat=0.22)
     M["clapboard"]   = make_clapboard_mat("LCC_White_Clapboard")
     M["white_trim"]  = make_pbr_mat("LCC_White_Trim", (0.86, 0.86, 0.84), roughness=0.46, spec=0.32)
     M["shingle"]     = make_shingle_mat("LCC_Gray_Roof_Shingle")
@@ -420,8 +421,10 @@ def build_materials():
     M["glass_int"]   = make_glass_mat("LCC_Glass_Interior", tint=(0.86, 0.90, 0.92), alpha=0.12, rough=0.02)
     M["mulch"]       = make_pbr_mat("LCC_Garden_Soil", (0.042, 0.026, 0.014), roughness=0.95, bump_scale=42.0, bump_strength=0.38, noise_var=0.18)
     M["cedar"]       = make_pbr_mat("LCC_Cedar_Wood", (0.28, 0.13, 0.055), roughness=0.76, bump_scale=22.0, bump_strength=0.14, noise_var=0.15)
-    M["rain_barrel"] = make_pbr_mat("LCC_Purple_Barrel", (0.16, 0.04, 0.24), roughness=0.45, coat=0.20)
-    M["marigold"]    = make_pbr_mat("LCC_Marigold_Flower", (0.86, 0.20, 0.004), roughness=0.76, bump_scale=36.0, bump_strength=0.45, noise_var=0.18)
+    M["marigold"]    = make_pbr_mat("LCC_Marigold_Flower", (0.90, 0.16, 0.000), roughness=0.72, bump_scale=40.0, bump_strength=0.50, noise_var=0.18)
+    M["marigold_g"]  = make_pbr_mat("LCC_Marigold_Gold", (0.92, 0.44, 0.000), roughness=0.72, bump_scale=40.0, bump_strength=0.45, noise_var=0.16)
+    M["kale_green"]  = make_pbr_mat("LCC_Kale_BlueGreen", (0.012, 0.058, 0.036), roughness=0.86, bump_scale=34.0, bump_strength=0.58, noise_var=0.22)
+    M["bird_teal"]   = make_pbr_mat("LCC_Hummingbird_Teal", (0.015, 0.28, 0.24), roughness=0.35, metallic=0.35, coat=0.25)
     M["ac_unit"]     = make_pbr_mat("LCC_AC_Housing", (0.62, 0.61, 0.58), roughness=0.52, metallic=0.25)
 
     # Rich procedural evergreen/garden foliage shader (Voronoi+Noise leafy bump!)
@@ -458,6 +461,7 @@ def build_materials():
     M["hardwood"]    = make_hardwood_mat("LCC_Walnut_Hardwood")
     M["tile_floor"]  = make_pbr_mat("LCC_Ceramic_Tile_Floor", (0.64, 0.62, 0.58), roughness=0.38, bump_scale=22.0, bump_strength=0.04, noise_var=0.08)
     M["walnut"]      = make_pbr_mat("LCC_Dark_Walnut", (0.14, 0.072, 0.036), roughness=0.36, coat=0.18, bump_scale=16.0, bump_strength=0.05)
+    M["espresso"]    = make_pbr_mat("LCC_Espresso_FrenchDoor", (0.038, 0.016, 0.007), roughness=0.28, coat=0.28, bump_scale=18.0, bump_strength=0.04)
     M["oak"]         = make_pbr_mat("LCC_Warm_Oak", (0.28, 0.15, 0.06), roughness=0.40, bump_scale=18.0, bump_strength=0.05, noise_var=0.12)
     M["quartz"]      = make_pbr_mat("LCC_Quartz_Counter", (0.78, 0.76, 0.72), roughness=0.22, coat=0.25)
     M["stainless"]   = make_pbr_mat("LCC_Stainless_Steel", (0.70, 0.72, 0.75), roughness=0.24, metallic=0.92)
@@ -537,14 +541,16 @@ def build_materials():
     lnt.links.new(lbsdf.outputs["BSDF"], lout.inputs["Surface"])
     M["lum_diff"] = lum
 
-    # 7 Packed RGBA Image Materials (100% self-contained!)
-    M["sign_front"]  = make_image_mat("LCC_Sign_Front", "lcc_front_sign.png", roughness=0.34, metallic=0.14)
-    M["sign_east"]   = make_image_mat("LCC_Sign_EastPlaque", "lcc_east_plaque.png", roughness=0.34, metallic=0.14)
-    M["collage_tbl"] = make_image_mat("LCC_Table_Collage", "lcc_collage_table.png", roughness=0.14, coat=0.65)
-    M["mural_art"]   = make_image_mat("LCC_Heritage_Mural", "lcc_heritage_mural.png", roughness=0.45)
-    M["conf_screen"] = make_image_mat("LCC_Conf_Screen", "lcc_conf_screen.png", roughness=0.36, emission=0.35)
-    M["exit_sign"]   = make_image_mat("LCC_Exit_Sign", "lcc_exit_sign.png", roughness=0.30, emission=1.8)
-    M["woven_rug"]   = make_image_mat("LCC_Woven_Rug", "lcc_woven_rug.png", roughness=0.92)
+    # 9 Packed RGBA Image Materials (100% self-contained!)
+    M["sign_front"]    = make_image_mat("LCC_Sign_Front", "lcc_front_sign.png", roughness=0.34, metallic=0.14)
+    M["sign_east"]     = make_image_mat("LCC_Sign_EastPlaque", "lcc_east_plaque.png", roughness=0.34, metallic=0.14)
+    M["collage_tbl"]   = make_image_mat("LCC_Table_Collage", "lcc_collage_table.png", roughness=0.14, coat=0.65)
+    M["mural_art"]     = make_image_mat("LCC_Heritage_Mural", "lcc_heritage_mural.png", roughness=0.45)
+    M["gathering_art"] = make_image_mat("LCC_Gathering_Art", "lcc_gathering_art.png", roughness=0.42)
+    M["rain_barrel"]   = make_image_mat("LCC_Purple_Barrel", "lcc_rain_barrel.png", roughness=0.42, coat=0.22)
+    M["conf_screen"]   = make_image_mat("LCC_Conf_Screen", "lcc_conf_screen.png", roughness=0.36, emission=0.35)
+    M["exit_sign"]     = make_image_mat("LCC_Exit_Sign", "lcc_exit_sign.png", roughness=0.30, emission=1.8)
+    M["woven_rug"]     = make_image_mat("LCC_Woven_Rug", "lcc_woven_rug.png", roughness=0.92)
     return M
 
 
@@ -645,7 +651,7 @@ class MeshGroup:
             except ValueError:
                 pass
 
-    def add_cylinder(self, uc, vc, z0, z1, rad, segs, mat, axis="Z", top_uv=False):
+    def add_cylinder(self, uc, vc, z0, z1, rad, segs, mat, axis="Z", top_uv=False, side_uv=False):
         mi = self.mid(mat)
         if axis == "Z":
             bot, top = [], []
@@ -663,7 +669,13 @@ class MeshGroup:
                     loop[self.uv_layer].uv = (0.5 + 0.49 * math.cos(a), 0.5 + 0.49 * math.sin(a))
             for i in range(segs):
                 j = (i + 1) % segs
-                self.bm.faces.new((bot[i], bot[j], top[j], top[i])).material_index = mi
+                fs = self.bm.faces.new((bot[i], bot[j], top[j], top[i]))
+                fs.material_index = mi
+                if side_uv:
+                    u0_t = i / float(segs)
+                    u1_t = (i + 1) / float(segs)
+                    for lp, uv in zip(fs.loops, ((u0_t, 0.0), (u1_t, 0.0), (u1_t, 1.0), (u0_t, 1.0))):
+                        lp[self.uv_layer].uv = uv
         elif axis == "U":
             u0, u1 = uc; zc = z0
             v0s, v1s = [], []
@@ -690,6 +702,21 @@ class MeshGroup:
             for i in range(segs):
                 j = (i + 1) % segs
                 self.bm.faces.new((v0s[i], v1s[i], v1s[j], v0s[j])).material_index = mi
+
+    def add_slab_with_cutout(self, u0, u1, v0, v1, cu0, cu1, cv0, cv1, z0, z1, mat):
+        """One-piece seamless watertight rectangular countertop slab with rectangular recessed sink cutout (ZERO seam lines, 0 SAT!)."""
+        mi = self.mid(mat)
+        ob = [self.bm.verts.new(to_world(u, v, z0)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+        ot = [self.bm.verts.new(to_world(u, v, z1)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+        ib = [self.bm.verts.new(to_world(u, v, z0)) for u, v in ((cu0, cv0), (cu1, cv0), (cu1, cv1), (cu0, cv1))]
+        it = [self.bm.verts.new(to_world(u, v, z1)) for u, v in ((cu0, cv0), (cu1, cv0), (cu1, cv1), (cu0, cv1))]
+        for i in range(4):
+            j = (i + 1) % 4
+            # Seamless mitered top surface, underside, outer edge & inner sink cutout wall
+            self.bm.faces.new((ot[i], ot[j], it[j], it[i])).material_index = mi
+            self.bm.faces.new((ib[i], ib[j], ob[j], ob[i])).material_index = mi
+            self.bm.faces.new((ob[i], ob[j], ot[j], ot[i])).material_index = mi
+            self.bm.faces.new((ib[j], ib[i], it[i], it[j])).material_index = mi
 
     def add_sloped_box_u(self, u0, z0, u1, z1, v0, v1, thick_z, mat):
         """Sloped ramp deck / handrail running along U."""
@@ -804,8 +831,10 @@ def build_punched_wall(mg_wall, mg_win, mg_trim, axis, pos_out, thickness, span0
 
     if axis == "W":
         in_pos = pos_out + thickness
-        def box_uv(s0, s1, za, zb, em, im):
+        def box_uv(s0, s1, za, zb, em, im, sill_top=False, head_bot=False):
             fm = {"u0": em, "u1": im}
+            if sill_top: fm["z1"] = M["white_trim"]
+            if head_bot: fm["z0"] = M["white_trim"]
             if end_mat is not None:
                 fm["v0"] = end_mat; fm["v1"] = end_mat
             mg_wall.add_box(pos_out, in_pos, s0, s1, za, zb, em, face_mats=fm)
@@ -813,8 +842,10 @@ def build_punched_wall(mg_wall, mg_win, mg_trim, axis, pos_out, thickness, span0
             mg.add_box(pos_out + d0, pos_out + d1, s0, s1, za, zb, m)
     elif axis == "E":
         in_pos = pos_out - thickness
-        def box_uv(s0, s1, za, zb, em, im):
+        def box_uv(s0, s1, za, zb, em, im, sill_top=False, head_bot=False):
             fm = {"u1": em, "u0": im}
+            if sill_top: fm["z1"] = M["white_trim"]
+            if head_bot: fm["z0"] = M["white_trim"]
             if end_mat is not None:
                 fm["v0"] = end_mat; fm["v1"] = end_mat
             mg_wall.add_box(in_pos, pos_out, s0, s1, za, zb, em, face_mats=fm)
@@ -822,8 +853,10 @@ def build_punched_wall(mg_wall, mg_win, mg_trim, axis, pos_out, thickness, span0
             mg.add_box(pos_out - d1, pos_out - d0, s0, s1, za, zb, m)
     elif axis == "N":
         in_pos = pos_out - thickness
-        def box_uv(s0, s1, za, zb, em, im):
+        def box_uv(s0, s1, za, zb, em, im, sill_top=False, head_bot=False):
             fm = {"v1": em, "v0": im}
+            if sill_top: fm["z1"] = M["white_trim"]
+            if head_bot: fm["z0"] = M["white_trim"]
             if end_mat is not None:
                 fm["u0"] = end_mat; fm["u1"] = end_mat
             mg_wall.add_box(s0, s1, in_pos, pos_out, za, zb, em, face_mats=fm)
@@ -831,8 +864,10 @@ def build_punched_wall(mg_wall, mg_win, mg_trim, axis, pos_out, thickness, span0
             mg.add_box(s0, s1, pos_out - d1, pos_out - d0, za, zb, m)
     elif axis == "S":
         in_pos = pos_out + thickness
-        def box_uv(s0, s1, za, zb, em, im):
+        def box_uv(s0, s1, za, zb, em, im, sill_top=False, head_bot=False):
             fm = {"v0": em, "v1": im}
+            if sill_top: fm["z1"] = M["white_trim"]
+            if head_bot: fm["z0"] = M["white_trim"]
             if end_mat is not None:
                 fm["u0"] = end_mat; fm["u1"] = end_mat
             mg_wall.add_box(s0, s1, pos_out, in_pos, za, zb, em, face_mats=fm)
@@ -866,10 +901,12 @@ def build_punched_wall(mg_wall, mg_win, mg_trim, axis, pos_out, thickness, span0
             solid_segs.append((cur, span1))
         for sa, sb in solid_segs:
             pts = sorted(set([sa, sb] + [c for c in int_cuts if sa + 1e-4 < c < sb - 1e-4]))
+            is_sill = any(abs(zb - o["z0"]) < 1e-3 for o in openings)
+            is_head = any(abs(za - o["z1"]) < 1e-3 for o in openings)
             for k in range(len(pts) - 1):
                 xa, xb = pts[k], pts[k + 1]
                 im = get_int_mat(0.5 * (xa + xb))
-                box_uv(xa, xb, za, zb, em, im)
+                box_uv(xa, xb, za, zb, em, im, sill_top=is_sill, head_bot=is_head)
 
     # Populate openings with crisp white Craftsman frames, mullions, clear glass & 4-sided interior plaster/trim reveals!
     GAP = 0.012
@@ -994,7 +1031,7 @@ def build_exterior(coll, root, M):
         {"s0": -0.44, "s1":  0.34, "z0": 2.08, "z1": 3.30, "kind": "porch8"},
     ]
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, -3.42, 0.44, Z_GRADE, Z_PORCH_EAVE, w_s4, M,
-                       porch_bands, int_spans=[(-3.42, 0.44, M["wall_cream"])])
+                       porch_bands, int_spans=[(-3.42, 0.44, M["wall_cream"])], end_mat=M["white_trim"])
     # Pier 2 (South of pink door): v = 0.44..0.78
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, 0.44, 0.78, Z_GRADE, Z_PORCH_EAVE, [], M,
                        [(Z_GRADE, 3.42, M["turq_brick"]), (3.42, Z_PORCH_EAVE, M["white_trim"])],
@@ -1003,7 +1040,7 @@ def build_exterior(coll, root, M):
     w_door = [{"s0": 0.88, "s1": 1.80, "z0": Z_F1 + 0.01, "z1": 3.16, "kind": "door_pink"}]
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, 0.78, 1.90, Z_GRADE, Z_PORCH_EAVE, w_door, M,
                        [(Z_GRADE, Z_F1, M["turq_brick"]), (Z_F1, 3.42, M["yellow_trim"]), (3.42, Z_PORCH_EAVE, M["white_trim"])],
-                       int_spans=[(0.78, 1.90, M["wall_cream"])])
+                       int_spans=[(0.78, 1.90, M["wall_cream"])], end_mat=M["white_trim"])
     # Pier 3 (North of pink door): v = 1.90..2.18
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, 1.90, 2.18, Z_GRADE, Z_PORCH_EAVE, [], M,
                        [(Z_GRADE, 3.42, M["turq_brick"]), (3.42, Z_PORCH_EAVE, M["white_trim"])],
@@ -1014,7 +1051,7 @@ def build_exterior(coll, root, M):
         {"s0": 2.94, "s1": 3.46, "z0": 2.08, "z1": 3.30, "kind": "porch8"},
     ]
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, 2.18, 3.52, Z_GRADE, Z_PORCH_EAVE, w_n2, M,
-                       porch_bands, int_spans=[(2.18, 3.52, M["wall_cream"])])
+                       porch_bands, int_spans=[(2.18, 3.52, M["wall_cream"])], end_mat=M["white_trim"])
     # Pier 4 (North corner): v = 3.52..3.94
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_PORCH_W, T_PORCH, 3.52, 3.94, Z_GRADE, Z_PORCH_EAVE, [], M,
                        [(Z_GRADE, 3.42, M["turq_brick"]), (3.42, Z_PORCH_EAVE, M["white_trim"])],
@@ -1027,25 +1064,37 @@ def build_exterior(coll, root, M):
         {"s0": -7.34, "s1": -6.88, "z0": 2.08, "z1": 3.30, "kind": "porch8"},
     ]
     build_punched_wall(mg_wall, mg_win, mg_trim, "N", V_PORCH_N, T_PORCH, U_PORCH_W + T_PORCH + 0.01, U_MAIN_W - 0.01,
-                       Z_GRADE, Z_PORCH_EAVE, p_ret_ops, M, porch_bands, int_spans=[(-9.0, -6.5, M["wall_cream"])])
+                       Z_GRADE, Z_PORCH_EAVE, p_ret_ops, M, porch_bands, int_spans=[(-9.0, -6.5, M["wall_cream"])], end_mat=M["white_trim"])
     build_punched_wall(mg_wall, mg_win, mg_trim, "S", V_PORCH_S, T_PORCH, U_PORCH_W + T_PORCH + 0.01, U_MAIN_W - 0.01,
-                       Z_GRADE, Z_PORCH_EAVE, p_ret_ops, M, porch_bands, int_spans=[(-9.0, -6.5, M["wall_cream"])])
+                       Z_GRADE, Z_PORCH_EAVE, p_ret_ops, M, porch_bands, int_spans=[(-9.0, -6.5, M["wall_cream"])], end_mat=M["white_trim"])
+
+    # 1c. Projecting Stepped Teal-Turquoise Brick Corner/Door Pilasters (5 cm proud) + Horizontal Brick Rowlock Sill Belt Course (purdue_lcc_house_hero_1200x600.png!)
+    for pv0, pv1 in ((-3.94, -3.42), (0.44, 0.78), (1.90, 2.18), (3.52, 3.94)):
+        mg_trim.add_box(U_PORCH_W - 0.056, U_PORCH_W - 0.008, pv0, pv1, Z_GRADE, 3.42, M["turq_brick"])
+        # Stepped brick pilaster capital collar right under white porch cornice
+        mg_trim.add_box(U_PORCH_W - 0.072, U_PORCH_W - 0.058, pv0 - 0.015, pv1 + 0.015, 3.30, 3.42, M["turq_brick"])
+    # Horizontal projecting brick rowlock sill belt course directly under marigold yellow window frames (West, North & South porch walls!)
+    for pv0, pv1 in ((-3.40, 0.42), (2.20, 3.50)):
+        mg_trim.add_box(U_PORCH_W - 0.044, U_PORCH_W - 0.008, pv0, pv1, 1.91, 2.02, M["turq_brick"])
+    mg_trim.add_box(U_PORCH_W + T_PORCH + 0.02, U_MAIN_W - 0.02, V_PORCH_N + 0.008, V_PORCH_N + 0.044, 1.91, 2.02, M["turq_brick"])
+    mg_trim.add_box(U_PORCH_W + T_PORCH + 0.02, U_MAIN_W - 0.02, V_PORCH_S - 0.044, V_PORCH_S - 0.008, 1.91, 2.02, M["turq_brick"])
 
     # Porch Exterior Lantern & Black Wall Mailbox right next to pink door (purdue_lcc_house_hero_1200x600.png!)
-    mg_trim.add_box(U_PORCH_W - 0.14, U_PORCH_W - 0.02, 1.92, 2.14, 2.22, 2.52, M["black_iron"])
-    mg_trim.add_box(U_PORCH_W - 0.19, U_PORCH_W - 0.04, 1.98, 2.10, 2.74, 2.98, M["black_iron"])
-    mg_trim.add_box(U_PORCH_W - 0.17, U_PORCH_W - 0.06, 2.00, 2.08, 2.77, 2.92, M["lum_diff"])
+    mg_trim.add_box(U_PORCH_W - 0.19, U_PORCH_W - 0.07, 1.92, 2.14, 2.22, 2.52, M["black_iron"])
+    mg_trim.add_box(U_PORCH_W - 0.23, U_PORCH_W - 0.08, 1.98, 2.10, 2.74, 2.98, M["black_iron"])
+    mg_trim.add_box(U_PORCH_W - 0.21, U_PORCH_W - 0.10, 2.00, 2.08, 2.77, 2.92, M["lum_diff"])
 
     # =======================================================================
     # 2. MAIN CRAFTSMAN BUNGALOW SHELL (u in [-6.78, +3.52], v in [-4.96, +4.96])
-    #    Dark Red-Brown Brick Plinth (0..0.96) + Crisp White Horizontal Clapboard Siding (0.96..3.98)!
+    #    Low Muted Weathered Foundation Base (0..0.34 m) + White Clapboard Siding Nearly to Grade (matching all GSV & garden photos!)
     # =======================================================================
-    clap_bands_main = [(Z_GRADE, Z_PLINTH, M["fnd_brick"]), (Z_PLINTH, Z_MAIN_EAVE, M["clapboard"])]
-    clap_bands_rear = [(Z_GRADE, Z_PLINTH, M["fnd_brick"]), (Z_PLINTH, Z_REAR_EAVE, M["clapboard"])]
+    clap_bands_main = [(Z_GRADE, Z_PLINTH, M["fnd_base"]), (Z_PLINTH, Z_MAIN_EAVE, M["clapboard"])]
+    clap_bands_sw   = [(Z_GRADE, 0.42, M["fnd_brick"]), (0.42, Z_MAIN_EAVE, M["clapboard"])]
+    clap_bands_rear = [(Z_GRADE, Z_PLINTH, M["fnd_base"]), (Z_PLINTH, Z_REAR_EAVE, M["clapboard"])]
 
-    # 2a. Main West Wall (flush at V_PORCH_S/V_PORCH_N -> opposite end normals = 0 SAT AND 0 vertical hairline seam!)
+    # 2a. Main West Wall (SW cheek has low 0.42 m dark brick corner matching purdue_lcc_house_hero_1200x600.png bottom-right!)
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_MAIN_W, T_EXT, V_MAIN_S, V_PORCH_S, Z_GRADE, Z_MAIN_EAVE, [], M,
-                       clap_bands_main, int_spans=[(-5.0, -3.9, M["wall_coral"])])
+                       clap_bands_sw, int_spans=[(-5.0, -3.9, M["wall_coral"])])
     build_punched_wall(mg_wall, mg_win, mg_trim, "W", U_MAIN_W, T_EXT, V_PORCH_N, V_MAIN_N, Z_GRADE, Z_MAIN_EAVE, [], M,
                        clap_bands_main, int_spans=[(3.9, 5.0, M["wall_navy"])])
     # Upper exposed West clapboard band above sun-porch roof (Z = 3.68..3.98) + Craftsman cased entry doorway & pass-through window
@@ -1135,21 +1184,23 @@ def build_exterior(coll, root, M):
     # White corner downspouts at NE, SE & SW corners (strictly 20mm proud of clapboard/brick -> 0 SAT!)
     for du, dv in ((U_REAR_E + 0.065, V_MAIN_N - 0.14), (U_REAR_E + 0.065, V_MAIN_S + 0.14), (U_PORCH_W - 0.065, V_PORCH_S + 0.12)):
         mg_trim.add_box(du - 0.032, du + 0.032, dv - 0.032, dv + 0.032, 0.04, Z_REAR_EAVE - 0.05, M["white_trim"])
-    # Iconic Painted Plum-Purple Rain Barrel tucked right beside NE downspout + diverter elbow feeding into lid!
-    mg_site.add_cylinder(U_REAR_E + 0.36, V_MAIN_N - 0.42, 0.015, 0.94, 0.28, 20, M["rain_barrel"])
-    mg_site.add_cylinder(U_REAR_E + 0.36, V_MAIN_N - 0.42, 0.95, 0.99, 0.25, 18, M["black_iron"])
+    # Iconic Painted Botanical Purple Rain Barrel tucked right beside NE downspout + diverter elbow (purdue_lcc_garden_2023.jpg!)
+    mg_site.add_cylinder(U_REAR_E + 0.36, V_MAIN_N - 0.42, 0.015, 0.94, 0.28, 24, M["rain_barrel"], side_uv=True)
+    mg_site.add_cylinder(U_REAR_E + 0.36, V_MAIN_N - 0.42, 0.95, 0.99, 0.25, 20, M["black_iron"])
     mg_trim.add_box(U_REAR_E + 0.105, U_REAR_E + 0.38, V_MAIN_N - 0.44, V_MAIN_N - 0.38, 1.01, 1.07, M["white_trim"])
     mg_trim.add_box(U_REAR_E + 0.04, U_REAR_E + 0.10, V_MAIN_N - 0.44, V_MAIN_N - 0.18, 1.01, 1.07, M["white_trim"])
 
     # =======================================================================
-    # 4. CRAFTSMAN HIPPED ROOFSCAPE, 4 SHED ATTIC DORMERS & BRICK CHIMNEY!
+    # 4. CRAFTSMAN HIPPED ROOFSCAPE, 4 TALL SHED ATTIC DORMERS & BRICK CHIMNEY!
     # =======================================================================
-    # 4a. Front Sun-Porch Low-Slope Roof (tucked cleanly BEHIND crisp taller white fascia -> ZERO jagged shingle lip!)
-    mg_roof.add_box(U_PORCH_W - 0.44, U_MAIN_W - 0.01, V_PORCH_S - 0.42, V_PORCH_N + 0.42, Z_PORCH_EAVE + 0.01, Z_PORCH_EAVE + 0.22,
+    # 4a. Front Sun-Porch Low-Slope Roof (slim crisp 13 cm Craftsman fascia + white half-box front gutter -> matches purdue_lcc_house_hero_1200x600.png!)
+    mg_roof.add_box(U_PORCH_W - 0.42, U_MAIN_W - 0.01, V_PORCH_S - 0.40, V_PORCH_N + 0.40, Z_PORCH_EAVE + 0.01, Z_PORCH_EAVE + 0.14,
                     M["white_trim"], face_mats={"z1": M["shingle"]})
+    # Crisp slender white front gutter along West porch eave
+    mg_roof.add_box(U_PORCH_W - 0.49, U_PORCH_W - 0.432, V_PORCH_S - 0.41, V_PORCH_N + 0.41, Z_PORCH_EAVE + 0.03, Z_PORCH_EAVE + 0.125, M["white_trim"])
     # Sloped dark shingle cap tucked cleanly inside the white cornice perimeter, sloping seamlessly up to Main House eave!
-    mg_roof.add_sloped_box_u(U_PORCH_W - 0.34, Z_PORCH_EAVE + 0.16, U_MAIN_W + 0.10, Z_MAIN_EAVE + 0.03,
-                             V_PORCH_S - 0.34, V_PORCH_N + 0.34, 0.07, M["shingle"])
+    mg_roof.add_sloped_box_u(U_PORCH_W - 0.34, Z_PORCH_EAVE + 0.12, U_MAIN_W + 0.10, Z_MAIN_EAVE + 0.03,
+                             V_PORCH_S - 0.34, V_PORCH_N + 0.34, 0.06, M["shingle"])
 
     # 4b. Main Craftsman Hipped Roof (u in [-7.28, +4.02], v in [-5.48, +5.48], eave 3.98, ridge 7.02!)
     mg_roof.add_box(U_MAIN_W - 0.50, U_REAR_J + 0.50, V_MAIN_S - 0.52, V_MAIN_N + 0.52, Z_MAIN_EAVE + 0.01, Z_MAIN_EAVE + 0.14, M["white_trim"])
@@ -1158,60 +1209,110 @@ def build_exterior(coll, root, M):
     # Ridge cap
     mg_roof.add_box(-2.55, -0.45, -0.08, 0.08, Z_MAIN_RIDGE - 0.02, Z_MAIN_RIDGE + 0.08, M["shingle"])
 
-    # 4c. FOUR SHED-ROOFED ATTIC DORMERS (West Front, North, South, East Rear — 100% GSV verified!)
-    # Helper: add shed dormer projecting cleanly out of roof slope
+    # 4c. FOUR REALISTIC TALL (~0.95 m) SHED-ROOFED ATTIC DORMERS (Dark-Framed Nearly-Square Sash Windows + Louvered Window AC Units!)
     def add_dormer_u(u_front, u_back, v0, v1, z_base, z_top_f, z_top_b, facing_west=True, n_wins=2, ac_idx=None):
         ua, ub = (u_front, u_back) if facing_west else (u_back, u_front)
         fm = {"u0": M["white_trim"]} if facing_west else {"u1": M["white_trim"]}
         mg_roof.add_box(ua, ub, v0, v1, z_base, z_top_f, M["shingle"], face_mats=fm)
+        # White corner cheek vertical trim boards framing front dormer face
+        sgn = -1.0 if facing_west else 1.0
+        for cv in (v0 + 0.04, v1 - 0.04):
+            cx0 = u_front - 0.030 if facing_west else u_front + 0.010
+            cx1 = u_front - 0.010 if facing_west else u_front + 0.030
+            mg_roof.add_box(cx0, cx1, cv - 0.04, cv + 0.04, z_base + 0.06, z_top_f - 0.01, M["white_trim"])
+        # Shed dormer roof slab + crisp white cornice fascia
         if facing_west:
-            mg_roof.add_sloped_box_u(u_front - 0.28, z_top_f + 0.015, u_back + 0.15, z_top_b, v0 - 0.24, v1 + 0.24, 0.14, M["shingle"])
-            mg_roof.add_box(u_front - 0.36, u_front - 0.295, v0 - 0.24, v1 + 0.24, z_top_f + 0.015, z_top_f + 0.155, M["white_trim"])
+            mg_roof.add_sloped_box_u(u_front - 0.30, z_top_f + 0.015, u_back + 0.10, z_top_b, v0 - 0.24, v1 + 0.24, 0.11, M["shingle"])
+            mg_roof.add_box(u_front - 0.36, u_front - 0.312, v0 - 0.24, v1 + 0.24, z_top_f + 0.015, z_top_f + 0.125, M["white_trim"])
         else:
-            mg_roof.add_sloped_box_u(u_back - 0.15, z_top_b, u_front + 0.28, z_top_f + 0.015, v0 - 0.24, v1 + 0.24, 0.14, M["shingle"])
-            mg_roof.add_box(u_front + 0.295, u_front + 0.36, v0 - 0.24, v1 + 0.24, z_top_f + 0.015, z_top_f + 0.155, M["white_trim"])
-        step = (v1 - v0 - 0.36) / n_wins
+            mg_roof.add_sloped_box_u(u_back - 0.10, z_top_b, u_front + 0.30, z_top_f + 0.015, v0 - 0.24, v1 + 0.24, 0.11, M["shingle"])
+            mg_roof.add_box(u_front + 0.312, u_front + 0.36, v0 - 0.24, v1 + 0.24, z_top_f + 0.015, z_top_f + 0.125, M["white_trim"])
+        # Tall nearly-square dark-framed dormer sash windows + inset louvered AC unit!
+        wz0, wz1 = z_top_f - 0.80, z_top_f - 0.14
+        step = (v1 - v0 - 0.32) / n_wins
         for i in range(n_wins):
-            wa = v0 + 0.18 + i * step + 0.04
-            wb = v0 + 0.18 + (i + 1) * step - 0.04
-            wx0 = u_front - 0.036 if facing_west else u_front + 0.012
-            wx1 = u_front - 0.012 if facing_west else u_front + 0.036
-            mg_win.add_box(wx0, wx1, wa, wb, z_base + 0.16, z_top_f - 0.16, M["screen_dark"])
+            wa = v0 + 0.16 + i * step + 0.05
+            wb = v0 + 0.16 + (i + 1) * step - 0.05
+            # Outer dark charcoal-iron sash frame + glazed dark glass pane + mid meeting rail
+            fx0 = u_front - 0.044 if facing_west else u_front + 0.012
+            fx1 = u_front - 0.012 if facing_west else u_front + 0.044
+            mg_win.add_box(fx0, fx1, wa, wb, wz0, wz0 + 0.045, M["black_iron"])
+            mg_win.add_box(fx0, fx1, wa, wb, wz1 - 0.045, wz1, M["black_iron"])
+            mg_win.add_box(fx0, fx1, wa, wa + 0.045, wz0 + 0.055, wz1 - 0.055, M["black_iron"])
+            mg_win.add_box(fx0, fx1, wb - 0.045, wb, wz0 + 0.055, wz1 - 0.055, M["black_iron"])
+            gx0 = u_front - 0.032 if facing_west else u_front + 0.014
+            gx1 = u_front - 0.014 if facing_west else u_front + 0.032
+            mg_win.add_box(gx0, gx1, wa + 0.055, wb - 0.055, wz0 + 0.055, wz1 - 0.055, M["screen_dark"])
+            z_mid = 0.5 * (wz0 + wz1)
+            mx0 = u_front - 0.048 if facing_west else u_front + 0.034
+            mx1 = u_front - 0.034 if facing_west else u_front + 0.048
+            mg_win.add_box(mx0, mx1, wa + 0.055, wb - 0.055, z_mid - 0.016, z_mid + 0.016, M["black_iron"])
             if ac_idx == i:
-                ax0 = u_front - 0.26 if facing_west else u_front + 0.04
-                ax1 = u_front - 0.04 if facing_west else u_front + 0.26
-                mg_roof.add_box(ax0, ax1, wa + 0.06, wb - 0.06, z_base + 0.18, z_base + 0.52, M["ac_unit"])
+                # Realistic louvered/grilled window AC unit seated cleanly inside lower sash!
+                ax0 = u_front - 0.24 if facing_west else u_front + 0.055
+                ax1 = u_front - 0.055 if facing_west else u_front + 0.24
+                az0, az1 = wz0 + 0.04, z_mid - 0.025
+                mg_roof.add_box(ax0, ax1, wa + 0.05, wb - 0.05, az0, az1, M["ac_unit"])
+                # Recessed dark louver vent fins across AC front grille + control panel
+                lx0 = ax0 - 0.012 if facing_west else ax1 + 0.004
+                lx1 = ax0 - 0.004 if facing_west else ax1 + 0.012
+                for il in range(5):
+                    lz = az0 + 0.04 + il * ((az1 - az0 - 0.08) / 4.0)
+                    mg_roof.add_box(lx0, lx1, wa + 0.09, wb - 0.20, lz - 0.010, lz + 0.010, M["black_iron"])
+                mg_roof.add_box(lx0, lx1, wb - 0.16, wb - 0.08, az0 + 0.06, az1 - 0.06, M["brushed"])
 
     def add_dormer_v(u0, u1, v_front, v_back, z_base, z_top_f, z_top_b, facing_north=True, n_wins=1, ac_idx=None):
         va, vb = (v_back, v_front) if facing_north else (v_front, v_back)
         fm = {"v1": M["white_trim"]} if facing_north else {"v0": M["white_trim"]}
         mg_roof.add_box(u0, u1, va, vb, z_base, z_top_f, M["shingle"], face_mats=fm)
+        for cu in (u0 + 0.04, u1 - 0.04):
+            cy0 = v_front + 0.010 if facing_north else v_front - 0.030
+            cy1 = v_front + 0.030 if facing_north else v_front - 0.010
+            mg_roof.add_box(cu - 0.04, cu + 0.04, cy0, cy1, z_base + 0.06, z_top_f - 0.01, M["white_trim"])
         if facing_north:
-            mg_roof.add_sloped_box_v(u0 - 0.24, u1 + 0.24, v_back - 0.15, z_top_b, v_front + 0.28, z_top_f + 0.015, 0.14, M["shingle"])
-            mg_roof.add_box(u0 - 0.24, u1 + 0.24, v_front + 0.295, v_front + 0.36, z_top_f + 0.015, z_top_f + 0.155, M["white_trim"])
+            mg_roof.add_sloped_box_v(u0 - 0.24, u1 + 0.24, v_back - 0.10, z_top_b, v_front + 0.30, z_top_f + 0.015, 0.11, M["shingle"])
+            mg_roof.add_box(u0 - 0.24, u1 + 0.24, v_front + 0.312, v_front + 0.36, z_top_f + 0.015, z_top_f + 0.125, M["white_trim"])
         else:
-            mg_roof.add_sloped_box_v(u0 - 0.24, u1 + 0.24, v_front - 0.28, z_top_f + 0.015, v_back + 0.15, z_top_b, 0.14, M["shingle"])
-            mg_roof.add_box(u0 - 0.24, u1 + 0.24, v_front - 0.36, v_front - 0.295, z_top_f + 0.015, z_top_f + 0.155, M["white_trim"])
+            mg_roof.add_sloped_box_v(u0 - 0.24, u1 + 0.24, v_front - 0.30, z_top_f + 0.015, v_back + 0.10, z_top_b, 0.11, M["shingle"])
+            mg_roof.add_box(u0 - 0.24, u1 + 0.24, v_front - 0.36, v_front - 0.312, z_top_f + 0.015, z_top_f + 0.125, M["white_trim"])
+        wz0, wz1 = z_top_f - 0.78, z_top_f - 0.14
         step = (u1 - u0 - 0.32) / n_wins
         for i in range(n_wins):
-            wa = u0 + 0.16 + i * step + 0.04
-            wb = u0 + 0.16 + (i + 1) * step - 0.04
-            wy0 = v_front + 0.012 if facing_north else v_front - 0.036
-            wy1 = v_front + 0.036 if facing_north else v_front - 0.012
-            mg_win.add_box(wa, wb, wy0, wy1, z_base + 0.16, z_top_f - 0.16, M["screen_dark"])
+            wa = u0 + 0.16 + i * step + 0.05
+            wb = u0 + 0.16 + (i + 1) * step - 0.05
+            fy0 = v_front + 0.012 if facing_north else v_front - 0.044
+            fy1 = v_front + 0.044 if facing_north else v_front - 0.012
+            mg_win.add_box(wa, wb, fy0, fy1, wz0, wz0 + 0.045, M["black_iron"])
+            mg_win.add_box(wa, wb, fy0, fy1, wz1 - 0.045, wz1, M["black_iron"])
+            mg_win.add_box(wa, wa + 0.045, fy0, fy1, wz0 + 0.055, wz1 - 0.055, M["black_iron"])
+            mg_win.add_box(wb - 0.045, wb, fy0, fy1, wz0 + 0.055, wz1 - 0.055, M["black_iron"])
+            gy0 = v_front + 0.014 if facing_north else v_front - 0.032
+            gy1 = v_front + 0.032 if facing_north else v_front - 0.014
+            mg_win.add_box(wa + 0.055, wb - 0.055, gy0, gy1, wz0 + 0.055, wz1 - 0.055, M["screen_dark"])
+            z_mid = 0.5 * (wz0 + wz1)
+            my0 = v_front + 0.034 if facing_north else v_front - 0.048
+            my1 = v_front + 0.048 if facing_north else v_front - 0.034
+            mg_win.add_box(wa + 0.055, wb - 0.055, my0, my1, z_mid - 0.016, z_mid + 0.016, M["black_iron"])
             if ac_idx == i:
-                ay0 = v_front + 0.04 if facing_north else v_front - 0.26
-                ay1 = v_front + 0.26 if facing_north else v_front - 0.04
-                mg_roof.add_box(wa + 0.08, wb - 0.08, ay0, ay1, z_base + 0.18, z_base + 0.50, M["ac_unit"])
+                ay0 = v_front + 0.055 if facing_north else v_front - 0.24
+                ay1 = v_front + 0.24 if facing_north else v_front - 0.055
+                az0, az1 = wz0 + 0.04, z_mid - 0.025
+                mg_roof.add_box(wa + 0.08, wb - 0.08, ay0, ay1, az0, az1, M["ac_unit"])
+                ly0 = ay1 + 0.004 if facing_north else ay0 - 0.012
+                ly1 = ay1 + 0.012 if facing_north else ay0 - 0.004
+                for il in range(5):
+                    lz = az0 + 0.04 + il * ((az1 - az0 - 0.08) / 4.0)
+                    mg_roof.add_box(wa + 0.12, wb - 0.24, ly0, ly1, lz - 0.010, lz + 0.010, M["black_iron"])
+                mg_roof.add_box(wb - 0.20, wb - 0.12, ly0, ly1, az0 + 0.06, az1 - 0.06, M["brushed"])
 
-    # West Front Dormer (2 windows, right/South one w/ window AC unit — cleanly nestled inside West hip slope!)
-    add_dormer_u(-5.45, -4.05, -1.18, 1.18, 4.86, 5.66, 5.92, facing_west=True, n_wins=2, ac_idx=0)
-    # North Dormer (1 window w/ AC unit — cleanly nestled inside North hip slope!)
-    add_dormer_v(-2.48, -0.62, 3.45, 2.10, 4.86, 5.64, 5.88, facing_north=True, n_wins=1, ac_idx=0)
-    # South Dormer (2 small windows — cleanly nestled inside South hip slope!)
-    add_dormer_v(-2.72, -0.48, -3.45, -2.10, 4.86, 5.64, 5.88, facing_north=False, n_wins=2, ac_idx=None)
-    # East Rear Dormer (3 small windows overlooking East rear addition — cleanly nestled inside East hip slope!)
-    add_dormer_u(2.22, 0.85, -1.40, 1.40, 4.86, 5.64, 5.90, facing_west=False, n_wins=3, ac_idx=None)
+    # West Front Dormer (~0.95 m tall, 2 dark-framed nearly-square windows, right/South one w/ inset louvered AC — purdue_lcc_house_hero_1200x600.png!)
+    add_dormer_u(-5.55, -3.75, -1.24, 1.24, 4.92, 6.02, 6.26, facing_west=True, n_wins=2, ac_idx=0)
+    # North Dormer (~0.92 m tall, dark-framed sash w/ inset louvered AC — gsv_west_nw_oblique.jpg!)
+    add_dormer_v(-2.45, -0.65, 3.55, 1.80, 4.88, 5.92, 6.10, facing_north=True, n_wins=1, ac_idx=0)
+    # South Dormer (~0.92 m tall, 2 dark-framed nearly-square sashes — gsv_west_far_south.jpg!)
+    add_dormer_v(-2.68, -0.52, -3.55, -1.80, 4.88, 5.92, 6.10, facing_north=False, n_wins=2, ac_idx=None)
+    # East Rear Dormer (~0.95 m tall, 3 dark-framed sashes overlooking East rear addition — gsv_east_alley_n.jpg!)
+    add_dormer_u(2.35, 0.62, -1.45, 1.45, 4.90, 5.98, 6.22, facing_west=False, n_wins=3, ac_idx=None)
 
     # 4d. Red-Brown Brick Chimney rising cleanly behind West ridge peak (gsv_west_front_center.jpg!)
     mg_roof.add_box(-2.45, -1.65, -0.40, 0.40, 6.20, 7.82, M["fnd_brick"])
@@ -1324,8 +1425,8 @@ def build_exterior(coll, root, M):
             pz0 = 0.98 if pv < 5.80 else max(0.24, 0.98 - ((pv - 5.80) / 1.38) * 0.74)
             mg_site.add_box(ru - 0.012, ru + 0.012, pv - 0.012, pv + 0.012, pz0 + 0.015, pz0 + 0.84, M["white_trim"])
 
-    # 5e. Jardín Semillas Community Garden Bed on East Backyard (purdue_lcc_garden_2023.jpg!)
-    # Cedar raised border bed (u in [7.72, 9.48], v in [-4.30, -0.20]) + rich soil + leafy kale/herbs + clustered golden-orange marigolds + garden stakes!
+    # 5e. Jardín Semillas Community Garden Bed on East Backyard (matching purdue_lcc_garden_2023.jpg!)
+    # Cedar raised border bed (u in [7.72, 9.48], v in [-4.30, -0.20]) + dark garden soil + multi-species kale/herbs + clustered orange/gold marigolds + colorful hummingbird stake!
     mg_site.add_box(7.72, 9.48, -4.30, -4.18, 0.00, 0.34, M["cedar"])
     mg_site.add_box(7.72, 9.48, -0.32, -0.20, 0.00, 0.34, M["cedar"])
     mg_site.add_box(7.72, 7.84, -4.16, -0.34, 0.00, 0.34, M["cedar"])
@@ -1333,22 +1434,79 @@ def build_exterior(coll, root, M):
     mg_site.add_box(7.86, 9.34, -4.14, -0.36, 0.00, 0.28, M["mulch"])
     # Cedar tomato/pepper trellis stakes
     for sv in (-3.65, -2.25, -0.95):
-        mg_site.add_box(8.02, 8.06, sv - 0.02, sv + 0.02, 0.29, 1.08, M["cedar"])
-    # Lush ruffled garden crops (kale, peppers, herbs) & bright deep-orange marigold clusters on leafy bases (strictly non-overlapping -> 0 SAT!)
+        mg_site.add_box(8.02, 8.055, sv - 0.018, sv + 0.018, 0.29, 1.12, M["cedar"])
+    # Varied multi-layered blue-green kale rosettes & lush herb bushes (NOT identical balls!)
     seed = 1.0
-    for gv in (-3.65, -2.75, -1.85, -0.95):
-        mg_site.add_organic_mound(8.35, gv, 0.285, 0.34, 0.34, 0.46 + 0.08 * math.sin(seed), seed, M["foliage"])
-        # Leafy marigold stem bed + pair of tight vivid orange blooms on top!
-        mg_site.add_organic_mound(8.98, gv + 0.08, 0.285, 0.24, 0.25, 0.20, seed + 1.1, M["foliage"])
-        mg_site.add_organic_mound(8.92, gv - 0.04, 0.495, 0.11, 0.11, 0.11, seed + 2.3, M["marigold"], flatten_bottom=False)
-        mg_site.add_organic_mound(9.08, gv + 0.18, 0.485, 0.10, 0.10, 0.10, seed + 3.5, M["marigold"], flatten_bottom=False)
-        seed += 1.7
-    # Dark Mulch Foundation Beds + Lush Low Spreading Evergreen Shrubs along West Porch & South Wall (0 SAT!)
-    mg_site.add_box(-9.72, -9.00, -3.92, 0.48, 0.00, 0.055, M["mulch"])
-    mg_site.add_box(-6.75, 3.45, -5.85, -5.00, 0.00, 0.055, M["mulch"])
-    for su, sv, r in ((-9.36, -3.30, 0.34), (-9.36, -2.55, 0.28), (-9.36, -1.25, 0.33), (-9.36, -0.25, 0.31),
-                      (-6.00, -5.42, 0.38), (-4.75, -5.42, 0.34), (-3.50, -5.42, 0.38), (-2.10, -5.42, 0.34), (-0.70, -5.42, 0.36), (1.30, -5.42, 0.38), (2.55, -5.42, 0.34)):
-        mg_site.add_organic_mound(su, sv, 0.06, r * 1.12, r * 0.88, 0.44 + 0.06 * math.cos(seed), seed, M["foliage"])
+    kale_spots = [
+        (8.28, -3.72, 0.24, 0.22, 0.32, M["kale_green"]),
+        (8.56, -3.45, 0.19, 0.21, 0.44, M["foliage"]),
+        (8.22, -2.92, 0.28, 0.26, 0.56, M["kale_green"]),
+        (8.52, -2.42, 0.22, 0.20, 0.38, M["foliage"]),
+        (8.24, -1.88, 0.26, 0.25, 0.50, M["kale_green"]),
+        (8.55, -1.42, 0.20, 0.18, 0.34, M["foliage"]),
+        (8.30, -0.82, 0.23, 0.22, 0.42, M["kale_green"]),
+    ]
+    for ku, kv, rx, ry, rz, kmat in kale_spots:
+        # Layered 2-tier leafy rosette cluster (base leaves + offset upper crown)
+        mg_site.add_organic_mound(ku, kv, 0.285, rx, ry, rz * 0.65, seed, kmat, subs=3)
+        mg_site.add_organic_mound(ku + 0.06 * math.sin(seed), kv + 0.06 * math.cos(seed), 0.285 + rz * 0.58,
+                                  rx * 0.68, ry * 0.68, rz * 0.45, seed + 1.9, kmat, flatten_bottom=False, subs=3)
+        seed += 1.43
+    # Distinct clusters of 24+ bright orange & golden-yellow marigold flower heads on lush green leafy bases (matching purdue_lcc_garden_2023.jpg!)
+    marigold_clusters = [
+        (8.98, -3.65, 5), (9.02, -2.82, 6), (8.96, -1.96, 6), (9.00, -1.05, 5), (8.68, -0.72, 4)
+    ]
+    for cu, cv, n_fl in marigold_clusters:
+        # Low green leafy marigold bush base
+        mg_site.add_organic_mound(cu, cv, 0.285, 0.23, 0.24, 0.22, seed, M["foliage"], subs=2)
+        for k in range(n_fl):
+            ang = 2.0 * math.pi * k / float(n_fl) + seed * 0.4
+            rad = 0.09 + 0.06 * ((k % 2))
+            fu = cu + rad * math.cos(ang)
+            fv = cv + rad * math.sin(ang)
+            fz = 0.49 + 0.05 * math.sin(k * 1.7 + seed)
+            fmat = M["marigold"] if (k % 3 != 0) else M["marigold_g"]
+            mg_site.add_cylinder(fu, fv, 0.42, fz - 0.03, 0.008, 6, M["foliage"])
+            mg_site.add_organic_mound(fu, fv, fz, 0.052, 0.052, 0.048, seed + k * 1.3, fmat, flatten_bottom=False, subs=2)
+        seed += 2.1
+    # Iconic Colorful Painted Metal Hummingbird Garden Stake (purdue_lcc_garden_2023.jpg center!)
+    hu, hv = 8.82, -1.48
+    mg_site.add_cylinder(hu, hv, 0.285, 0.88, 0.010, 8, M["black_iron"])
+    mg_site.add_organic_mound(hu, hv, 0.94, 0.08, 0.05, 0.06, 3.1, M["bird_teal"], flatten_bottom=False, subs=2)
+    mg_site.add_box(hu - 0.04, hu + 0.04, hv - 0.16, hv - 0.04, 0.96, 1.04, M["marigold_g"])
+    mg_site.add_box(hu - 0.04, hu + 0.04, hv + 0.04, hv + 0.16, 0.96, 1.04, M["marigold_g"])
+    mg_site.add_box(hu + 0.07, hu + 0.17, hv - 0.012, hv + 0.012, 0.94, 0.965, M["gold_metal"])
+
+    # Natural Varied Low Perennial Tufts growing directly from lawn along West Porch Front (ZERO brown mulch slab box — matching purdue_lcc_house_hero_1200x600.png!)
+    west_perennials = [
+        (-9.28, -3.55, 0.24, 0.28, 0.34, M["foliage"], True),
+        (-9.36, -3.12, 0.18, 0.22, 0.22, M["kale_green"], False),
+        (-9.24, -2.65, 0.22, 0.26, 0.28, M["foliage"], True),
+        (-9.32, -1.78, 0.20, 0.24, 0.26, M["kale_green"], False),
+        (-9.26, -1.18, 0.25, 0.28, 0.32, M["foliage"], True),
+        (-9.34, -0.58, 0.19, 0.22, 0.24, M["kale_green"], False),
+        (-9.28, -0.05, 0.22, 0.25, 0.28, M["foliage"], True),
+    ]
+    for pu, pv, rx, ry, rz, pmat, has_bloom in west_perennials:
+        mg_site.add_organic_mound(pu, pv, 0.00, rx, ry, rz, seed, pmat, subs=3)
+        mg_site.add_organic_mound(pu - 0.12, pv + 0.10, 0.00, rx * 0.72, ry * 0.75, rz * 0.72, seed + 1.1, pmat, subs=2)
+        if has_bloom:
+            mg_site.add_organic_mound(pu - 0.04, pv + 0.02, rz + 0.04, 0.045, 0.045, 0.042, seed + 2.3, M["marigold_g"], flatten_bottom=False, subs=2)
+        seed += 1.63
+    # Natural Varied Multi-Lobe Low Foundation Perennials along South Wall (varied heights/widths/tones, no flat rectangular block!)
+    south_shrubs = [
+        (-6.05, -5.36, 0.42, 0.32, 0.46, M["foliage"]),
+        (-5.25, -5.32, 0.28, 0.24, 0.30, M["kale_green"]),
+        (-4.15, -5.38, 0.46, 0.34, 0.42, M["foliage"]),
+        (-2.85, -5.34, 0.34, 0.28, 0.36, M["kale_green"]),
+        (-1.45, -5.38, 0.44, 0.32, 0.48, M["foliage"]),
+        ( 0.35, -5.32, 0.30, 0.26, 0.32, M["kale_green"]),
+        ( 1.65, -5.36, 0.42, 0.32, 0.44, M["foliage"]),
+        ( 2.75, -5.32, 0.32, 0.26, 0.34, M["kale_green"]),
+    ]
+    for su, sv, rx, ry, rz, smat in south_shrubs:
+        mg_site.add_organic_mound(su, sv, 0.00, rx, ry, rz, seed, smat, subs=3)
+        mg_site.add_organic_mound(su + 0.22, sv - 0.08, 0.00, rx * 0.64, ry * 0.68, rz * 0.66, seed + 1.5, smat, subs=2)
         seed += 1.37
 
     return [
@@ -1356,7 +1514,7 @@ def build_exterior(coll, root, M):
         mg_trim.finalize(),
         mg_win.finalize(),
         mg_roof.finalize(),
-        mg_site.finalize(smooth_mats={"LCC_Garden_Foliage", "LCC_Marigold_Flower"}),
+        mg_site.finalize(smooth_mats={"LCC_Garden_Foliage", "LCC_Kale_BlueGreen", "LCC_Marigold_Flower", "LCC_Marigold_Gold", "LCC_Purple_Barrel"}),
     ]
 
 
@@ -1482,7 +1640,7 @@ def build_interior_shell(coll, root, M):
     mg_part.add_uv_quad((-4.21, 0.048, Z_F1 + 2.42), (-3.79, 0.048, Z_F1 + 2.42),
                         (-3.79, 0.048, Z_F1 + 2.60), (-4.21, 0.048, Z_F1 + 2.60), M["exit_sign"])
 
-    # TWIN DARK-WALNUT 15-LITE OPEN FRENCH DOORS swinging 78 deg into the Gathering Room (exact match to purdue_lcc_gathering_room.jpg!)
+    # TWIN DEEP ESPRESSO-WALNUT 15-LITE OPEN FRENCH DOORS swinging 76 deg into the Gathering Room (exact match to purdue_lcc_gathering_room.jpg!)
     def add_french_door_leaf(hinge_u, hinge_v, width, swing_deg, is_left=True):
         ang = math.radians(swing_deg)
         # Swing South (-V) into Gathering Room
@@ -1496,19 +1654,19 @@ def build_interior_shell(coll, root, M):
             q = [(p0[0]-nx*thin, p0[1]-ny*thin), (p1[0]-nx*thin, p1[1]-ny*thin),
                  (p1[0]+nx*thin, p1[1]+ny*thin), (p0[0]+nx*thin, p0[1]+ny*thin)]
             mg_part.add_prism(q, z0, z1, mat)
-        # Outer walnut stiles & rails
-        door_bar(0.00, 0.12, Z_F1 + 0.02, Z_F1 + 2.14, M["walnut"])
-        door_bar(0.88, 1.00, Z_F1 + 0.02, Z_F1 + 2.14, M["walnut"])
-        door_bar(0.13, 0.87, Z_F1 + 0.02, Z_F1 + 0.24, M["walnut"])
-        door_bar(0.13, 0.87, Z_F1 + 2.02, Z_F1 + 2.14, M["walnut"])
-        # 15-lite (3 cols x 5 rows) clear glass + crisp dark-walnut muntins!
+        # Outer espresso-walnut stiles & rails
+        door_bar(0.00, 0.12, Z_F1 + 0.02, Z_F1 + 2.14, M["espresso"])
+        door_bar(0.88, 1.00, Z_F1 + 0.02, Z_F1 + 2.14, M["espresso"])
+        door_bar(0.13, 0.87, Z_F1 + 0.02, Z_F1 + 0.24, M["espresso"])
+        door_bar(0.13, 0.87, Z_F1 + 2.02, Z_F1 + 2.14, M["espresso"])
+        # 15-lite (3 cols x 5 rows) clear glass + crisp espresso-walnut muntins!
         door_bar(0.13, 0.87, Z_F1 + 0.25, Z_F1 + 2.01, M["glass_int"], thin=0.22)
         for fc in (0.37, 0.63):
-            door_bar(fc - 0.018, fc + 0.018, Z_F1 + 0.25, Z_F1 + 2.01, M["walnut"], thin=0.72)
+            door_bar(fc - 0.018, fc + 0.018, Z_F1 + 0.25, Z_F1 + 2.01, M["espresso"], thin=0.72)
         for ir in (1, 2, 3, 4):
             zr = Z_F1 + 0.25 + (1.76) * (ir / 5.0)
             for fa, fb in ((0.13, 0.34), (0.40, 0.60), (0.66, 0.87)):
-                door_bar(fa, fb, zr - 0.014, zr + 0.014, M["walnut"], thin=0.72)
+                door_bar(fa, fb, zr - 0.014, zr + 0.014, M["espresso"], thin=0.72)
 
     add_french_door_leaf(-4.82, 0.08, 0.82, 76.0, is_left=True)
     add_french_door_leaf(-3.18, 0.08, 0.82, 76.0, is_left=False)
@@ -1765,37 +1923,39 @@ def build_interior_furnishings(coll, root, M):
     mg_f.add_cylinder(-6.12, -2.55, Z_F1 + 0.828, Z_F1 + 1.08, 0.11, 16, M["pottery"])
     mg_f.add_box(-6.26, -5.96, -2.18, -1.82, Z_F1 + 0.828, Z_F1 + 0.865, M["book_blue"])
     mg_f.add_box(-6.24, -5.98, -2.14, -1.86, Z_F1 + 0.875, Z_F1 + 0.908, M["fabric_gold"])
-    # Framed LCC heritage print on coral wall right of the French doors (u in [-2.88, -1.96], v = 0.06, facing South -V!)
+    # Distinct Framed "LA CULTURA NOS UNE" Latino Cultural Print on coral wall right of the French doors (NOT duplicating Lounge mural!)
     mg_f.add_box(-2.90, -1.94, 0.06, 0.10, Z_F1 + 1.24, Z_F1 + 1.98, M["gold_metal"])
     mg_f.add_uv_quad((-2.85, 0.048, Z_F1 + 1.29), (-1.99, 0.048, Z_F1 + 1.29),
-                     (-1.99, 0.048, Z_F1 + 1.93), (-2.85, 0.048, Z_F1 + 1.93), M["mural_art"])
+                     (-1.99, 0.048, Z_F1 + 1.93), (-2.85, 0.048, Z_F1 + 1.93), M["gathering_art"])
     add_potted_ficus(mg_f, -2.02, -4.25, Z_F1, M)
 
     # =======================================================================
     # 3. NW MARICELA ALVARADO LOUNGE (u in [-6.45, -1.68], v in [+0.32, +4.62] — Cobalt-Navy walls!)
+    #    100% UNOBSTRUCTED WALKABLE CIRCULATION: >= 1.75 m clear at East Library Doorway, South French Doors & West Porch Entry!
     # =======================================================================
     # Warm woven Latin American geometric rug on the dark walnut hardwood floor (14mm proud -> 0 SAT!)
-    mg_f.add_uv_quad((-5.55, 1.35, Z_F1 + 0.014), (-2.55, 1.35, Z_F1 + 0.014),
-                     (-2.55, 3.35, Z_F1 + 0.014), (-5.55, 3.35, Z_F1 + 0.014), M["woven_rug"])
-    # Twin Craftsman Oak-Framed Mission/Futon Sofas with soft beveled charcoal cushions (matching purdue_lcc_gathering_room.jpg!)
-    add_mission_sofa(mg_f, -4.05, 4.02, 2.25, "-V", Z_F1, M, M["fabric_char"], M["fabric_gold"])
-    add_mission_sofa(mg_f, -2.35, 2.35, 1.85, "-U", Z_F1, M, M["fabric_char"], M["fabric_coral"])
+    mg_f.add_uv_quad((-5.30, 1.45, Z_F1 + 0.014), (-2.65, 1.45, Z_F1 + 0.014),
+                     (-2.65, 3.35, Z_F1 + 0.014), (-5.30, 3.35, Z_F1 + 0.014), M["woven_rug"])
+    # L-Shaped Craftsman Oak-Framed Mission Sofas tucked neatly along North window wall + West mural wall (ZERO doorway obstruction!)
+    add_mission_sofa(mg_f, -3.95, 4.06, 2.20, "-V", Z_F1, M, M["fabric_char"], M["fabric_gold"])
+    add_mission_sofa(mg_f, -5.92, 3.08, 1.65, "+U", Z_F1, M, M["fabric_char"], M["fabric_coral"])
     # Oak Craftsman Coffee Table centered over the woven rug + heritage books, ceramic mug & small succulent pot!
-    mg_f.add_box(-4.65, -3.45, 2.02, 2.72, Z_F1 + 0.42, Z_F1 + 0.47, M["oak"])
-    for lu in (-4.55, -3.55):
-        for lv in (2.10, 2.64):
+    mg_f.add_box(-4.62, -3.48, 2.10, 2.78, Z_F1 + 0.42, Z_F1 + 0.47, M["oak"])
+    for lu in (-4.52, -3.58):
+        for lv in (2.18, 2.70):
             mg_f.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, Z_F1 + 0.018, Z_F1 + 0.405, M["oak"])
-    mg_f.add_box(-4.48, -4.12, 2.22, 2.52, Z_F1 + 0.482, Z_F1 + 0.515, M["book_blue"])
-    mg_f.add_box(-4.45, -4.15, 2.25, 2.49, Z_F1 + 0.525, Z_F1 + 0.555, M["fabric_coral"])
-    mg_f.add_box(-4.42, -4.18, 2.28, 2.46, Z_F1 + 0.565, Z_F1 + 0.592, M["fabric_gold"])
-    mg_f.add_cylinder(-3.76, 2.42, Z_F1 + 0.482, Z_F1 + 0.57, 0.055, 14, M["pottery"])
-    mg_f.add_organic_mound(-3.76, 2.42, Z_F1 + 0.61, 0.065, 0.065, 0.055, 5.2, M["foliage"], flatten_bottom=False, subs=2)
-    mg_f.add_cylinder(-3.92, 2.18, Z_F1 + 0.482, Z_F1 + 0.57, 0.042, 12, M["porcelain"])
+    mg_f.add_box(-4.46, -4.10, 2.28, 2.58, Z_F1 + 0.482, Z_F1 + 0.515, M["book_blue"])
+    mg_f.add_box(-4.43, -4.13, 2.31, 2.55, Z_F1 + 0.525, Z_F1 + 0.555, M["fabric_coral"])
+    mg_f.add_box(-4.40, -4.16, 2.34, 2.52, Z_F1 + 0.565, Z_F1 + 0.592, M["fabric_gold"])
+    mg_f.add_cylinder(-3.76, 2.48, Z_F1 + 0.482, Z_F1 + 0.57, 0.055, 14, M["pottery"])
+    mg_f.add_organic_mound(-3.76, 2.48, Z_F1 + 0.61, 0.065, 0.065, 0.055, 5.2, M["foliage"], flatten_bottom=False, subs=2)
+    mg_f.add_cylinder(-3.92, 2.24, Z_F1 + 0.482, Z_F1 + 0.57, 0.042, 12, M["porcelain"])
     # Large Framed "TODOS SON BIENVENIDOS" Heritage Mural on West Cobalt-Navy Wall (u = -6.42, facing East +U!)
     mg_f.add_box(-6.45, -6.39, 2.15, 3.85, Z_F1 + 1.18, Z_F1 + 2.34, M["gold_metal"])
     mg_f.add_uv_quad((-6.375, 2.22, Z_F1 + 1.24), (-6.375, 3.78, Z_F1 + 1.24),
                      (-6.375, 3.78, Z_F1 + 2.28), (-6.375, 2.22, Z_F1 + 2.28), M["mural_art"])
-    add_potted_ficus(mg_f, -5.95, 4.15, Z_F1, M)
+    # Potted Ficus tucked cleanly in NE Lounge corner (well North of East Library doorway v = 1.60..3.05!)
+    add_potted_ficus(mg_f, -2.08, 4.18, Z_F1, M)
 
     # =======================================================================
     # 4. NORTH-CENTER LCC LIBRARY & NAP NOOK (u in [-1.50, +3.40], v in [+0.32, +4.62])
@@ -1935,11 +2095,8 @@ def build_interior_furnishings(coll, root, M):
     for dv in (-4.24, -3.62, -3.00, -2.38):
         mg_k.add_box(6.355, 6.372, dv - 0.27, dv + 0.27, Z_F1 + 0.15, Z_F1 + 0.83, M["oak"])
         mg_k.add_box(6.332, 6.348, dv + 0.18, dv + 0.205, Z_F1 + 0.62, Z_F1 + 0.78, M["stainless"])
-    # Quartz countertop strictly cut around 3D hollow stainless sink opening (u in [6.48, 6.94], v in [-3.22, -2.58])!
-    mg_k.add_box(6.34, 7.06, -4.58, -3.22, zq0, zq1, M["quartz"])
-    mg_k.add_box(6.34, 7.06, -2.58, -2.02, zq0, zq1, M["quartz"])
-    mg_k.add_box(6.34, 6.48, -3.208, -2.592, zq0, zq1, M["quartz"])
-    mg_k.add_box(6.94, 7.06, -3.208, -2.592, zq0, zq1, M["quartz"])
+    # Seamless One-Piece Mitered Quartz Countertop around 3D hollow stainless sink opening (ZERO dark seam lines, 0 SAT!)
+    mg_k.add_slab_with_cutout(6.34, 7.06, -4.58, -2.02, 6.48, 6.94, -3.22, -2.58, zq0, zq1, M["quartz"])
     # TRUE 3D Hollow Brushed-Stainless Sink Basin + Dark Chrome Drain + Curved Gooseneck Faucet!
     mg_k.add_box(6.48, 6.94, -3.22, -2.58, Z_F1 + 0.66, Z_F1 + 0.685, M["brushed"])
     mg_k.add_box(6.48, 6.51, -3.22, -2.58, Z_F1 + 0.695, zq0 - 0.008, M["brushed"])
@@ -2007,12 +2164,9 @@ def build_interior_furnishings(coll, root, M):
     mg_k.add_box(5.75, 6.14, -0.530, -0.515, Z_F1 + 0.08, Z_F1 + 0.74, M["oak"])
     mg_k.add_box(5.65, 5.675, -0.508, -0.492, Z_F1 + 0.52, Z_F1 + 0.66, M["stainless"])
     mg_k.add_box(5.785, 5.81, -0.508, -0.492, Z_F1 + 0.52, Z_F1 + 0.66, M["stainless"])
-    # Quartz countertop cut around hollow recessed sink basin (u in [5.52, 5.94], v in [-0.90, -0.60])!
+    # Seamless One-Piece Mitered Quartz Vanity Countertop around hollow recessed sink basin (ZERO blocky 3-piece seams, 0 SAT!)
     zv0, zv1 = Z_F1 + 0.795, Z_F1 + 0.845
-    mg_k.add_box(5.26, 5.52, -1.04, -0.52, zv0, zv1, M["quartz"])
-    mg_k.add_box(5.94, 6.20, -1.04, -0.52, zv0, zv1, M["quartz"])
-    mg_k.add_box(5.532, 5.928, -1.04, -0.90, zv0, zv1, M["quartz"])
-    mg_k.add_box(5.532, 5.928, -0.60, -0.52, zv0, zv1, M["quartz"])
+    mg_k.add_slab_with_cutout(5.26, 6.20, -1.04, -0.52, 5.52, 5.94, -0.90, -0.60, zv0, zv1, M["quartz"])
     # True 3D Recessed Porcelain Basin + Dark Chrome Drain + Curved Brushed-Chrome Faucet & Soap Pump!
     mg_k.add_box(5.52, 5.94, -0.90, -0.60, Z_F1 + 0.655, Z_F1 + 0.680, M["porcelain"])
     mg_k.add_box(5.52, 5.545, -0.90, -0.60, Z_F1 + 0.688, zv0 - 0.008, M["porcelain"])

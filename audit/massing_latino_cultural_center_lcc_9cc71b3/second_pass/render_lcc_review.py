@@ -312,7 +312,7 @@ def render_views(rev_dir, only_list, samples, width, height):
         ("int_02_gathering_room_hero",   (-2.55, -4.15, 2.25), (-4.25, -0.35, 1.95), 21.0, None, None, 0.30),
         ("int_03_gathering_room_wide",   (-5.95, -4.15, 2.20), (-2.30, -0.50, 2.05), 22.0, None, None, 0.30),
         ("int_04_alvarado_lounge",       (-2.15,  0.90, 2.20), (-5.60,  3.40, 2.05), 22.0, None, None, 0.35),
-        ("int_05_alvarado_mural_view",   (-2.15,  4.10, 2.20), (-6.30,  2.20, 2.10), 22.0, None, None, 0.35),
+        ("int_05_alvarado_mural_view",   (-1.35,  2.35, 2.20), (-6.30,  2.35, 2.05), 21.0, None, None, 0.35),
         ("int_06_library_nap_nook",      (-0.75,  0.80, 2.20), ( 2.20,  3.80, 2.10), 22.0, None, None, 0.30),
         ("int_07_conference_room",       ( 2.95, -4.10, 2.25), (-0.80, -0.50, 2.15), 22.0, None, None, 0.30),
         ("int_08_itap_computer_lab",     ( 4.15,  3.95, 2.20), ( 7.80,  1.65, 2.00), 22.0, None, None, 0.30),
