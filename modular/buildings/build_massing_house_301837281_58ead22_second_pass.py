@@ -143,69 +143,70 @@ def _make_buff_brick_mat(name):
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
     brk.squash = 1.0
-    brk.inputs["Scale"].default_value = 2.8
+    brk.inputs["Scale"].default_value = 3.2
     brk.inputs["Mortar Size"].default_value = 0.018
-    brk.inputs["Mortar Smooth"].default_value = 0.12
-    brk.inputs["Bias"].default_value = -0.10
+    brk.inputs["Mortar Smooth"].default_value = 0.14
+    brk.inputs["Bias"].default_value = -0.15
     brk.inputs["Brick Width"].default_value = 0.44
     brk.inputs["Row Height"].default_value = 0.14
-    # Warm weathered buff-tan / ochre-brown brick tones matching April 2026 Street View!
-    brk.inputs["Color1"].default_value = (0.31, 0.23, 0.145, 1.0)
-    brk.inputs["Color2"].default_value = (0.17, 0.125, 0.080, 1.0)
-    brk.inputs["Mortar"].default_value = (0.26, 0.235, 0.205, 1.0)
+    # Authentic rich warm golden-tan / weathered ochre-brown 1926 Indiana buff brick (matched 1:1 to sv_02 & sv_07!)
+    brk.inputs["Color1"].default_value = (0.215, 0.135, 0.068, 1.0)
+    brk.inputs["Color2"].default_value = (0.115, 0.072, 0.036, 1.0)
+    brk.inputs["Mortar"].default_value = (0.185, 0.160, 0.130, 1.0)
     nt.links.new(comb.outputs["Vector"], brk.inputs["Vector"])
 
     # Subtle large-scale weathering variation
     nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 0.45
-    nz.inputs["Detail"].default_value = 4.0
+    nz.inputs["Scale"].default_value = 0.55
+    nz.inputs["Detail"].default_value = 5.0
     nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
-    mix.inputs[0].default_value = 0.28
+    mix.inputs[0].default_value = 0.34
     nt.links.new(brk.outputs["Color"], mix.inputs[6])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.25
-    ramp.color_ramp.elements[0].color = (0.72, 0.68, 0.62, 1.0)
+    ramp.color_ramp.elements[0].color = (0.68, 0.63, 0.56, 1.0)
     ramp.color_ramp.elements[1].position = 0.80
-    ramp.color_ramp.elements[1].color = (1.0, 0.98, 0.94, 1.0)
+    ramp.color_ramp.elements[1].color = (1.0, 0.96, 0.90, 1.0)
     nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], mix.inputs[7])
     nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
 
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.18
-    bump.inputs["Distance"].default_value = 0.012
+    bump.inputs["Strength"].default_value = 0.28
+    bump.inputs["Distance"].default_value = 0.014
     nt.links.new(brk.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return m
 
 
 def _make_slate_roof_mat(name):
-    """Weathered dark charcoal-gray architectural slate roof tiles (matched to sv_02, sv_04, sv_08)."""
+    """Weathered dark charcoal-gray architectural slate shingle roof tiles (matched to sv_02, sv_04, sv_08)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.66
+    bsdf.inputs["Roughness"].default_value = 0.72
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.35
+        bsdf.inputs["Specular IOR Level"].default_value = 0.28
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brk = nt.nodes.new("ShaderNodeTexBrick")
     brk.offset = 0.5
-    brk.inputs["Scale"].default_value = 3.2
-    brk.inputs["Mortar Size"].default_value = 0.012
-    brk.inputs["Brick Width"].default_value = 0.36
-    brk.inputs["Row Height"].default_value = 0.22
-    brk.inputs["Color1"].default_value = (0.085, 0.088, 0.095, 1.0)
-    brk.inputs["Color2"].default_value = (0.045, 0.048, 0.055, 1.0)
-    brk.inputs["Mortar"].default_value = (0.032, 0.034, 0.038, 1.0)
+    brk.inputs["Scale"].default_value = 5.2
+    brk.inputs["Mortar Size"].default_value = 0.016
+    brk.inputs["Mortar Smooth"].default_value = 0.15
+    brk.inputs["Brick Width"].default_value = 0.34
+    brk.inputs["Row Height"].default_value = 0.20
+    brk.inputs["Color1"].default_value = (0.068, 0.072, 0.080, 1.0)
+    brk.inputs["Color2"].default_value = (0.036, 0.039, 0.045, 1.0)
+    brk.inputs["Mortar"].default_value = (0.022, 0.024, 0.028, 1.0)
     nt.links.new(tc.outputs["Object"], brk.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
     bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.20
-    bump.inputs["Distance"].default_value = 0.015
+    bump.inputs["Strength"].default_value = 0.36
+    bump.inputs["Distance"].default_value = 0.018
     nt.links.new(brk.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return m
@@ -402,10 +403,13 @@ def build_materials():
     MATS["grass"] = _bsdf("FIJI_Lawn_Grass", (0.09, 0.20, 0.055), 0.92, 0.0, 0.08)
     MATS["mulch"] = _bsdf("FIJI_Mulch", (0.055, 0.032, 0.018), 0.95, 0.0, 0.06)
     _add_noise_bump(MATS["mulch"], 36.0, 0.14, (0.035, 0.020, 0.010))
-    MATS["foliage"] = _bsdf("FIJI_Shrub_Foliage", (0.028, 0.075, 0.022), 0.84, 0.0, 0.08)
-    _add_noise_bump(MATS["foliage"], 38.0, 0.22, (0.015, 0.046, 0.012))
-    MATS["ivy"] = _bsdf("FIJI_Wall_Ivy", (0.024, 0.065, 0.018), 0.86, 0.0, 0.08)
-    _add_noise_bump(MATS["ivy"], 42.0, 0.22, (0.045, 0.048, 0.018))
+    MATS["foliage"] = _bsdf("FIJI_Shrub_Foliage", (0.018, 0.056, 0.015), 0.88, 0.0, 0.06)
+    _add_noise_bump(MATS["foliage"], 52.0, 0.28, (0.010, 0.034, 0.008))
+    MATS["ivy"] = _bsdf("FIJI_Wall_Ivy", (0.045, 0.038, 0.024), 0.90, 0.0, 0.06)
+    _add_noise_bump(MATS["ivy"], 46.0, 0.22, (0.025, 0.048, 0.018))
+    MATS["boiler_blue"] = _bsdf("FIJI_Boiler_Blue", (0.06, 0.16, 0.34), 0.38, 0.45, 0.45)
+    MATS["copper"] = _bsdf("FIJI_Copper_Pipe", (0.58, 0.26, 0.14), 0.28, 0.88, 0.55)
+    MATS["cardboard"] = _bsdf("FIJI_Archive_Box", (0.52, 0.42, 0.28), 0.88, 0.0, 0.10)
 
     # 8 Packed RGBA Textures
     MATS["tex_crest"] = _make_tex_mat("FIJI_Tex_Crest_Stone", "tex_fiji_crest_stone.png", 0.70, 0.0)
@@ -562,50 +566,63 @@ class MeshGroup:
             f = bm.faces.new((c0[i], c0[j], c1[j], c1[i]))
             f.smooth = True
 
-    def ivy_puff(self, grp, mat_key, uc, vc, zc, rx, ry, rz, seed=1):
-        """Full closed organic ruffled climbing-ivy foliage cluster (NO flat horizontal bottom edge!)."""
+    def extrude_u(self, grp, mat_key, u0, u1, pts_vz, smooth_sides=True):
+        """Extrude a closed 2D polygon in (v, z) cleanly along U ∈ [u0, u1] (for true smooth curved arches!)."""
+        if u1 <= u0 + 1e-5 or len(pts_vz) < 3:
+            return
+        a2 = sum(pts_vz[i][0] * pts_vz[(i + 1) % len(pts_vz)][1] - pts_vz[(i + 1) % len(pts_vz)][0] * pts_vz[i][1] for i in range(len(pts_vz)))
+        pts = list(pts_vz) if a2 > 0 else list(reversed(pts_vz))
+        bm = self._get(grp, mat_key)
+        f0 = [bm.verts.new(uvz(u0, v, z)) for v, z in pts]
+        f1 = [bm.verts.new(uvz(u1, v, z)) for v, z in pts]
+        bm.faces.new(list(reversed(f0)))
+        bm.faces.new(f1)
+        n = len(pts)
+        for i in range(n):
+            j = (i + 1) % n
+            sf = bm.faces.new((f0[i], f0[j], f1[j], f1[i]))
+            if smooth_sides:
+                sf.smooth = True
+
+    def extrude_v(self, grp, mat_key, v0, v1, pts_uz, smooth_sides=True):
+        """Extrude a closed 2D polygon in (u, z) cleanly along V ∈ [v0, v1] (for true smooth curved arches!)."""
+        if v1 <= v0 + 1e-5 or len(pts_uz) < 3:
+            return
+        a2 = sum(pts_uz[i][0] * pts_uz[(i + 1) % len(pts_uz)][1] - pts_uz[(i + 1) % len(pts_uz)][0] * pts_uz[i][1] for i in range(len(pts_uz)))
+        pts = list(pts_uz) if a2 > 0 else list(reversed(pts_uz))
+        bm = self._get(grp, mat_key)
+        f0 = [bm.verts.new(uvz(u, v0, z)) for u, z in pts]
+        f1 = [bm.verts.new(uvz(u, v1, z)) for u, z in pts]
+        bm.faces.new(f0)
+        bm.faces.new(list(reversed(f1)))
+        n = len(pts)
+        for i in range(n):
+            j = (i + 1) % n
+            sf = bm.faces.new((f0[i], f1[i], f1[j], f0[j]))
+            if smooth_sides:
+                sf.smooth = True
+
+    def shrub_cluster(self, grp, mat_key, uc, vc, z0, rx, ry, rz, seed=1):
+        """Smooth rounded trimmed evergreen boxwood cushion (subdiv=3, strictly monotonic convex bottom -> ZERO folded faces & 0 SAT!)."""
         bm = self._get(grp, mat_key)
         tmp = bmesh.new()
-        bmesh.ops.create_icosphere(tmp, subdivisions=2, radius=1.0)
+        bmesh.ops.create_icosphere(tmp, subdivisions=3, radius=1.0)
         for v in tmp.verts:
             ang = math.atan2(v.co.y, v.co.x)
-            n1 = 1.0 + 0.24 * math.sin(3.0 * ang + seed * 1.9) * math.cos(3.0 * v.co.z + seed * 1.3)
-            n2 = 1.0 + 0.16 * math.cos(5.0 * ang - seed * 2.7 + 2.0 * v.co.z)
-            scale = n1 * n2
-            v.co.x *= rx * scale
-            v.co.y *= ry * scale
-            v.co.z *= rz * scale
-        vmap = {v: bm.verts.new(uvz(uc + v.co.x, vc + v.co.y, zc + v.co.z)) for v in tmp.verts}
+            n1 = 1.0 + 0.05 * math.sin(3.0 * ang + seed * 1.7) * math.cos(2.0 * v.co.z + seed)
+            n2 = 1.0 + 0.03 * math.cos(5.0 * ang - seed * 2.3)
+            sc = n1 * n2
+            # Smooth strictly-convex rounded boxwood dome (no clamped/folded vertices!)
+            t_z = max(0.0, min(1.0, 0.5 * (v.co.z + 1.0)))
+            r_bulge = 1.0 + 0.10 * (1.0 - v.co.z * v.co.z)
+            v.co.x = v.co.x * rx * r_bulge * sc
+            v.co.y = v.co.y * ry * r_bulge * sc
+            v.co.z = z0 + rz * (t_z ** 0.72) * sc
+        vmap = {v: bm.verts.new(uvz(uc + v.co.x, vc + v.co.y, v.co.z)) for v in tmp.verts}
         for f in tmp.faces:
             nf = bm.faces.new([vmap[v] for v in f.verts])
             nf.smooth = True
         tmp.free()
-
-    def shrub_cluster(self, grp, mat_key, uc, vc, z0, rx, ry, rz, seed=1):
-        """Organic multi-lobe evergreen boxwood shrub composed of 3 varied irregular foliage clusters."""
-        lobe_defs = [
-            (0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 0),
-            (-0.34 * rx, -0.32 * ry, -0.04 * rz, 0.72, 0.76, 0.82, 37),
-            ( 0.30 * rx,  0.34 * ry, -0.05 * rz, 0.74, 0.74, 0.78, 73),
-        ]
-        bm = self._get(grp, mat_key)
-        for dx, dy, dz, sx, sy, sz, s_off in lobe_defs:
-            tmp = bmesh.new()
-            bmesh.ops.create_icosphere(tmp, subdivisions=2, radius=1.0)
-            sd = seed + s_off
-            for v in tmp.verts:
-                ang = math.atan2(v.co.y, v.co.x)
-                n1 = 1.0 + 0.22 * math.sin(3.0 * ang + sd * 1.7) * math.cos(2.8 * v.co.z + sd)
-                n2 = 1.0 + 0.14 * math.cos(5.0 * ang - sd * 2.3)
-                sc = n1 * n2
-                v.co.x = dx + v.co.x * rx * sx * sc
-                v.co.y = dy + v.co.y * ry * sy * sc
-                v.co.z = max(-0.22, v.co.z) * rz * sz * sc + z0 + rz * sz * 0.26 + dz
-            vmap = {v: bm.verts.new(uvz(uc + v.co.x, vc + v.co.y, v.co.z)) for v in tmp.verts}
-            for f in tmp.faces:
-                nf = bm.faces.new([vmap[v] for v in f.verts])
-                nf.smooth = True
-            tmp.free()
 
     def flush(self):
         objs = []
@@ -673,6 +690,184 @@ def build_punched_wall_u(mg, grp, u_out, u_in, v_min, v_max, z_bot, z_top, openi
             _add_opening_u(mg, grp, va, vb, z0c, z1c, u_out, u_in, sgn, kind, add_liner)
 
 
+def _add_smooth_arch_u(mg, grp, va, vb, z1, u_out, u_in, sgn, fmat, add_liner, is_portal=False):
+    """Build razor-smooth 12-segment semicircular arched brick+plaster spandrels, curved sash ring & radial sunburst fanlight!"""
+    vm = 0.5 * (va + vb)
+    rad = 0.5 * (vb - va)
+    z_sp = z1 - rad
+    brick_t = 0.24
+    u_brk_in = u_out - sgn * brick_t
+    u0b, u1b = min(u_out, u_brk_in), max(u_out, u_brk_in)
+    u_dry_out = u_brk_in - sgn * 0.012
+    u0d, u1d = min(u_in, u_dry_out), max(u_in, u_dry_out)
+    uf0, uf1 = min(u_out - sgn * 0.07, u_out - sgn * 0.175), max(u_out - sgn * 0.07, u_out - sgn * 0.175)
+    n_seg = 10
+
+    # Left & Right smooth curved masonry spandrel wedges (brick exterior + plaster interior)
+    # Long orthogonal corner edges placed FIRST so polygon normal has ZERO float32 tilt -> 0 SAT!
+    r_op = rad - 0.004
+    l_pts = [(va + 0.008, z1 - 0.008), (va + 0.008, z_sp)]
+    for k in range(1, n_seg):
+        th = math.pi * (1.0 - 0.5 * k / n_seg)
+        l_pts.append((vm + r_op * math.cos(th), z_sp + r_op * math.sin(th)))
+    l_pts.append((vm - 0.008, z1 - 0.008))
+
+    r_pts = [(vb - 0.008, z_sp), (vb - 0.008, z1 - 0.008), (vm + 0.008, z1 - 0.008)]
+    for k in range(1, n_seg):
+        th = math.pi * (0.5 - 0.5 * k / n_seg)
+        r_pts.append((vm + r_op * math.cos(th), z_sp + r_op * math.sin(th)))
+
+    # Inset curved arch spandrels 14 mm inside brick & plaster planes -> authentic recessed masonry arch reveal & 0 SAT guaranteed!
+    u0b_s = min(u_out - sgn * 0.014, u_brk_in + sgn * 0.014)
+    u1b_s = max(u_out - sgn * 0.014, u_brk_in + sgn * 0.014)
+    u0d_s = min(u_in + sgn * 0.014, u_dry_out - sgn * 0.014)
+    u1d_s = max(u_in + sgn * 0.014, u_dry_out - sgn * 0.014)
+    mg.extrude_u(grp, "brick", u0b_s, u1b_s, l_pts)
+    mg.extrude_u(grp, "brick", u0b_s, u1b_s, r_pts)
+    if add_liner and abs(u1d_s - u0d_s) > 0.02:
+        mg.extrude_u(grp + "_Int", "plaster", u0d_s, u1d_s, l_pts)
+        mg.extrude_u(grp + "_Int", "plaster", u0d_s, u1d_s, r_pts)
+
+    # Smooth curved semicircular window/portal sash ring (outer r_op -> inner r_op - ft)
+    ft = 0.068 if is_portal else 0.052
+    r_in = max(0.12, r_op - ft)
+    n_ring = 16
+    for k in range(n_ring):
+        t0 = math.pi * k / n_ring
+        t1 = math.pi * (k + 1) / n_ring
+        seg = [
+            (vm + r_op * math.cos(t0), z_sp + r_op * math.sin(t0)),
+            (vm + r_op * math.cos(t1), z_sp + r_op * math.sin(t1)),
+            (vm + r_in * math.cos(t1), z_sp + r_in * math.sin(t1)),
+            (vm + r_in * math.cos(t0), z_sp + r_in * math.sin(t0)),
+        ]
+        mg.extrude_u(grp + "_Fr", fmat, uf0, uf1, seg)
+
+    # Inner concentric semicircular fanlight ring + 4 symmetric radial sunburst spokes (center clear -> 0 blocked glazing!)
+    r_hub_o, r_hub_i = 0.40 * r_in, 0.34 * r_in
+    for k in range(12):
+        t0 = math.pi * k / 12
+        t1 = math.pi * (k + 1) / 12
+        seg = [
+            (vm + r_hub_o * math.cos(t0), z_sp + r_hub_o * math.sin(t0)),
+            (vm + r_hub_o * math.cos(t1), z_sp + r_hub_o * math.sin(t1)),
+            (vm + r_hub_i * math.cos(t1), z_sp + r_hub_i * math.sin(t1)),
+            (vm + r_hub_i * math.cos(t0), z_sp + r_hub_i * math.sin(t0)),
+        ]
+        mg.extrude_u(grp + "_Fr", fmat, uf0 + 0.014, uf1 - 0.014, seg)
+    for deg in (36.0, 72.0, 108.0, 144.0):
+        th = math.radians(deg)
+        cv, cz = math.cos(th), math.sin(th)
+        pv, pz = -cz * 0.013, cv * 0.013
+        ra, rb = r_hub_o + 0.004, r_in - 0.004
+        spoke = [
+            (vm + ra * cv - pv, z_sp + ra * cz - pz),
+            (vm + rb * cv - pv, z_sp + rb * cz - pz),
+            (vm + rb * cv + pv, z_sp + rb * cz + pz),
+            (vm + ra * cv + pv, z_sp + ra * cz + pz),
+        ]
+        mg.extrude_u(grp + "_Fr", fmat, uf0 + 0.014, uf1 - 0.014, spoke)
+
+    # Proud smooth curved Indiana limestone archivolt surround on West Main Entry Portal (sv_02!)
+    if is_portal:
+        ps0, ps1 = min(u_out + sgn * 0.012, u_out + sgn * 0.115), max(u_out + sgn * 0.012, u_out + sgn * 0.115)
+        ra_o, ra_i = rad + 0.22, rad - 0.005
+        for k in range(16):
+            t0 = math.pi * k / 16
+            t1 = math.pi * (k + 1) / 16
+            seg = [
+                (vm + ra_o * math.cos(t0), z_sp + ra_o * math.sin(t0)),
+                (vm + ra_o * math.cos(t1), z_sp + ra_o * math.sin(t1)),
+                (vm + ra_i * math.cos(t1), z_sp + ra_i * math.sin(t1)),
+                (vm + ra_i * math.cos(t0), z_sp + ra_i * math.sin(t0)),
+            ]
+            mg.extrude_u(grp + "_Trim", "limestone", ps0, ps1, seg)
+        # Proud carved portal keystone cleanly in front of archivolt (12 mm proud -> 0 SAT!)
+        ks0, ks1 = min(u_out + sgn * 0.125, u_out + sgn * 0.170), max(u_out + sgn * 0.125, u_out + sgn * 0.170)
+        mg.box(grp + "_Trim", "limestone", ks0, ks1, vm - 0.12, vm + 0.12, z1 - 0.04, z1 + 0.28)
+    else:
+        ks0, ks1 = min(u_out + sgn * 0.008, u_out + sgn * 0.048), max(u_out + sgn * 0.008, u_out + sgn * 0.048)
+        mg.box(grp + "_Trim", "limestone", ks0, ks1, vm - 0.085, vm + 0.085, z1 - 0.04, z1 + 0.15)
+
+
+def _add_smooth_arch_v(mg, grp, ua, ub, z1, v_out, v_in, sgn, fmat, add_liner, is_portal=False):
+    """Build razor-smooth 12-segment semicircular arched brick+plaster spandrels, curved sash ring & radial sunburst fanlight along V!"""
+    um = 0.5 * (ua + ub)
+    rad = 0.5 * (ub - ua)
+    z_sp = z1 - rad
+    brick_t = 0.24
+    v_brk_in = v_out - sgn * brick_t
+    v0b, v1b = min(v_out, v_brk_in), max(v_out, v_brk_in)
+    v_dry_out = v_brk_in - sgn * 0.012
+    v0d, v1d = min(v_in, v_dry_out), max(v_in, v_dry_out)
+    vf0, vf1 = min(v_out - sgn * 0.07, v_out - sgn * 0.175), max(v_out - sgn * 0.07, v_out - sgn * 0.175)
+    n_seg = 10
+
+    r_op = rad - 0.004
+    l_pts = [(ua + 0.008, z1 - 0.008), (ua + 0.008, z_sp)]
+    for k in range(1, n_seg):
+        th = math.pi * (1.0 - 0.5 * k / n_seg)
+        l_pts.append((um + r_op * math.cos(th), z_sp + r_op * math.sin(th)))
+    l_pts.append((um - 0.008, z1 - 0.008))
+
+    r_pts = [(ub - 0.008, z_sp), (ub - 0.008, z1 - 0.008), (um + 0.008, z1 - 0.008)]
+    for k in range(1, n_seg):
+        th = math.pi * (0.5 - 0.5 * k / n_seg)
+        r_pts.append((um + r_op * math.cos(th), z_sp + r_op * math.sin(th)))
+
+    v0b_s = min(v_out - sgn * 0.014, v_brk_in + sgn * 0.014)
+    v1b_s = max(v_out - sgn * 0.014, v_brk_in + sgn * 0.014)
+    v0d_s = min(v_in + sgn * 0.014, v_dry_out - sgn * 0.014)
+    v1d_s = max(v_in + sgn * 0.014, v_dry_out - sgn * 0.014)
+    mg.extrude_v(grp, "brick", v0b_s, v1b_s, l_pts)
+    mg.extrude_v(grp, "brick", v0b_s, v1b_s, r_pts)
+    if add_liner and abs(v1d_s - v0d_s) > 0.02:
+        mg.extrude_v(grp + "_Int", "plaster", v0d_s, v1d_s, l_pts)
+        mg.extrude_v(grp + "_Int", "plaster", v0d_s, v1d_s, r_pts)
+
+    ft = 0.068 if is_portal else 0.052
+    r_in = max(0.12, r_op - ft)
+    n_ring = 16
+    for k in range(n_ring):
+        t0 = math.pi * k / n_ring
+        t1 = math.pi * (k + 1) / n_ring
+        seg = [
+            (um + r_op * math.cos(t0), z_sp + r_op * math.sin(t0)),
+            (um + r_op * math.cos(t1), z_sp + r_op * math.sin(t1)),
+            (um + r_in * math.cos(t1), z_sp + r_in * math.sin(t1)),
+            (um + r_in * math.cos(t0), z_sp + r_in * math.sin(t0)),
+        ]
+        mg.extrude_v(grp + "_Fr", fmat, vf0, vf1, seg)
+
+    r_hub_o, r_hub_i = 0.40 * r_in, 0.34 * r_in
+    for k in range(12):
+        t0 = math.pi * k / 12
+        t1 = math.pi * (k + 1) / 12
+        seg = [
+            (um + r_hub_o * math.cos(t0), z_sp + r_hub_o * math.sin(t0)),
+            (um + r_hub_o * math.cos(t1), z_sp + r_hub_o * math.sin(t1)),
+            (um + r_hub_i * math.cos(t1), z_sp + r_hub_i * math.sin(t1)),
+            (um + r_hub_i * math.cos(t0), z_sp + r_hub_i * math.sin(t0)),
+        ]
+        mg.extrude_v(grp + "_Fr", fmat, vf0 + 0.014, vf1 - 0.014, seg)
+    for deg in (36.0, 72.0, 108.0, 144.0):
+        th = math.radians(deg)
+        cu, cz = math.cos(th), math.sin(th)
+        pu, pz = -cz * 0.013, cu * 0.013
+        ra, rb = r_hub_o + 0.004, r_in - 0.004
+        spoke = [
+            (um + ra * cu - pu, z_sp + ra * cz - pz),
+            (um + rb * cu - pu, z_sp + rb * cz - pz),
+            (um + rb * cu + pu, z_sp + rb * cz + pz),
+            (um + ra * cu + pu, z_sp + ra * cz + pz),
+        ]
+        mg.extrude_v(grp + "_Fr", fmat, vf0 + 0.014, vf1 - 0.014, spoke)
+
+    if not is_portal:
+        ks0, ks1 = min(v_out + sgn * 0.008, v_out + sgn * 0.048), max(v_out + sgn * 0.008, v_out + sgn * 0.048)
+        mg.box(grp + "_Trim", "limestone", um - 0.085, um + 0.085, ks0, ks1, z1 - 0.04, z1 + 0.15)
+
+
 def _add_opening_u(mg, grp, va, vb, z0, z1, u_out, u_in, sgn, kind, add_liner):
     # Cast-stone slip sill cleanly inside opening pocket (8mm clear of brick jambs -> 0 SAT!)
     if kind in ("rect", "attic", "arch_win", "pair"):
@@ -681,107 +876,100 @@ def _add_opening_u(mg, grp, va, vb, z0, z1, u_out, u_in, sgn, kind, add_liner):
         mg.box(grp + "_Trim", "limestone", min(us0, us1), max(us0, us1), va + 0.008, vb - 0.008, z0 - 0.088, z0 - 0.008)
 
     if kind == "entry_portal":
-        # Monumental dark-iron glazed French entry doors + fanlight arch surround (sv_01, sv_02!)
-        uf0, uf1 = min(u_out - sgn * 0.06, u_out - sgn * 0.18), max(u_out - sgn * 0.06, u_out - sgn * 0.18)
+        # Monumental SEMICIRCULAR ARCHED dark-iron glazed French entry portal + limestone archivolt surround (sv_02!)
+        uf0, uf1 = min(u_out - sgn * 0.07, u_out - sgn * 0.175), max(u_out - sgn * 0.07, u_out - sgn * 0.175)
         ug = 0.5 * (uf0 + uf1)
-        ft = 0.075
-        mg.box(grp + "_Fr", "iron_black", uf0, uf1, va + 0.008, vb - 0.008, z1 - ft, z1 - 0.008)
-        mg.box(grp + "_Fr", "iron_black", uf0, uf1, va + 0.008, va + ft, z0 + 0.01, z1 - ft - 0.004)
-        mg.box(grp + "_Fr", "iron_black", uf0, uf1, vb - ft, vb - 0.008, z0 + 0.01, z1 - ft - 0.004)
-        # Transom bar + double dark-iron doors w/ glass panes + brass handles
-        zt = z0 + 2.24
+        ft = 0.068
+        rad = 0.5 * (vb - va)
+        z_sp = z1 - rad
         vm = 0.5 * (va + vb)
-        mg.box(grp + "_Fr", "iron_black", uf0, uf1, va + ft + 0.004, vb - ft - 0.004, zt - 0.032, zt + 0.032)
-        mg.box(grp + "_Fr", "iron_black", uf0 + 0.01, uf1 - 0.01, vm - 0.032, vm + 0.032, z0 + 0.245, zt - 0.036)
+        _add_smooth_arch_u(mg, grp, va, vb, z1, u_out, u_in, sgn, "iron_black", add_liner, is_portal=True)
+        # Side jamb frames up to arch springline z_sp
+        mg.box(grp + "_Fr", "iron_black", uf0, uf1, va + 0.006, va + ft, z0 + 0.01, z_sp)
+        mg.box(grp + "_Fr", "iron_black", uf0, uf1, vb - ft, vb - 0.006, z0 + 0.01, z_sp)
+        # Transom bar at springline + double dark-iron French doors + brass handles
+        mg.box(grp + "_Fr", "iron_black", uf0, uf1, va + ft + 0.004, vb - ft - 0.004, z_sp - 0.032, z_sp + 0.032)
+        mg.box(grp + "_Fr", "iron_black", uf0 + 0.01, uf1 - 0.01, vm - 0.032, vm + 0.032, z0 + 0.245, z_sp - 0.036)
         mg.box(grp + "_Fr", "iron_black", uf0 + 0.01, uf1 - 0.01, va + ft + 0.004, vb - ft - 0.004, z0 + 0.018, z0 + 0.24)
-        mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.036, z0 + 0.245, zt - 0.036)
-        mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.036, vb - ft - 0.004, z0 + 0.245, zt - 0.036)
-        mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, zt + 0.036, z1 - ft - 0.004)
+        mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.036, z0 + 0.245, z_sp - 0.036)
+        mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.036, vb - ft - 0.004, z0 + 0.245, z_sp - 0.036)
+        # Semicircular arched fanlight glass pane (extruded semicircular disc inside arch -> 0 blocked glazing!)
+        r_gl = rad - ft - 0.006
+        fan_pts = [(vm + r_gl * math.cos(math.pi * k / 12), z_sp + 0.036 + (r_gl - 0.036) * math.sin(math.pi * k / 12)) for k in range(13)]
+        mg.extrude_u(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, fan_pts, smooth_sides=False)
         # Brass pull handles
         hp0, hp1 = (u_out - sgn * 0.02, u_out + sgn * 0.03)
         mg.box(grp + "_Brass", "brass", min(hp0, hp1), max(hp0, hp1), vm - 0.14, vm - 0.10, z0 + 0.94, z0 + 1.26)
         mg.box(grp + "_Brass", "brass", min(hp0, hp1), max(hp0, hp1), vm + 0.10, vm + 0.14, z0 + 0.94, z0 + 1.26)
-        # Proud carved Indiana limestone arch surround pilasters & lintel
-        ps0, ps1 = u_out + sgn * 0.01, u_out + sgn * 0.12
-        mg.box(grp + "_Trim", "limestone", min(ps0, ps1), max(ps0, ps1), va - 0.22, va - 0.01, z0, z1 + 0.22)
-        mg.box(grp + "_Trim", "limestone", min(ps0, ps1), max(ps0, ps1), vb + 0.01, vb + 0.22, z0, z1 + 0.22)
-        mg.box(grp + "_Trim", "limestone", min(ps0, ps1), max(ps0, ps1), va - 0.22, vb + 0.22, z1 + 0.225, z1 + 0.48)
+        # Proud carved Indiana limestone side pilasters up to springline z_sp
+        ps0, ps1 = u_out + sgn * 0.012, u_out + sgn * 0.12
+        mg.box(grp + "_Trim", "limestone", min(ps0, ps1), max(ps0, ps1), va - 0.22, va - 0.008, z0, z_sp - 0.005)
+        mg.box(grp + "_Trim", "limestone", min(ps0, ps1), max(ps0, ps1), vb + 0.008, vb + 0.22, z0, z_sp - 0.005)
     else:
         fmat = "iron_black" if kind == "dark_door" else "trim_white"
-        uf0, uf1 = min(u_out - sgn * 0.08, u_out - sgn * 0.18), max(u_out - sgn * 0.08, u_out - sgn * 0.18)
+        uf0, uf1 = min(u_out - sgn * 0.07, u_out - sgn * 0.175), max(u_out - sgn * 0.07, u_out - sgn * 0.175)
         ug = 0.5 * (uf0 + uf1)
-        ft = 0.055
-        mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, vb - 0.008, z0 + 0.008, z0 + ft)
-        mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, vb - 0.008, z1 - ft, z1 - 0.008)
-        mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, va + ft, z0 + ft + 0.004, z1 - ft - 0.004)
-        mg.box(grp + "_Fr", fmat, uf0, uf1, vb - ft, vb - 0.008, z0 + ft + 0.004, z1 - ft - 0.004)
+        ft = 0.052
         if kind in ("arch_win", "arch_door"):
-            # Iconic FIJI arched French window/door with fanlight transom + twin French mullions + limestone keystone!
-            zt = z1 - 0.52 * (vb - va)
+            # True smooth curved semicircular Roman arch window/French door w/ radial sunburst fanlight (sv_02, sv_07!)
+            rad = 0.5 * (vb - va)
+            z_sp = z1 - rad
             vm = 0.5 * (va + vb)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, va + ft + 0.004, vb - ft - 0.004, zt - 0.024, zt + 0.024)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, vm - 0.022, vm + 0.022, z0 + ft + 0.004, zt - 0.028)
-            # Horizontal French muntins
+            _add_smooth_arch_u(mg, grp, va, vb, z1, u_out, u_in, sgn, fmat, add_liner, is_portal=False)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.006, vb - 0.006, z0 + 0.008, z0 + ft)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.006, va + ft, z0 + ft + 0.004, z_sp)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, vb - ft, vb - 0.006, z0 + ft + 0.004, z_sp)
+            mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, va + ft + 0.004, vb - ft - 0.004, z_sp - 0.024, z_sp + 0.024)
+            mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, vm - 0.022, vm + 0.022, z0 + ft + 0.004, z_sp - 0.028)
             for frac in (0.33, 0.67):
-                zm = z0 + ft + frac * (zt - 0.028 - (z0 + ft))
+                zm = z0 + ft + frac * (z_sp - 0.028 - (z0 + ft))
                 mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, va + ft + 0.004, vm - 0.026, zm - 0.012, zm + 0.012)
                 mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, vm + 0.026, vb - ft - 0.004, zm - 0.012, zm + 0.012)
-            # Decorative fanlight spandrel corners & radial mullion hint
-            mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, vm - 0.014, vm + 0.014, zt + 0.028, z1 - ft - 0.004)
-            # Crisp thin-sheet glass panes
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.026, z0 + ft + 0.004, zt - 0.028)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.026, vb - ft - 0.004, z0 + ft + 0.004, zt - 0.028)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.018, zt + 0.028, z1 - ft - 0.004)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.018, vb - ft - 0.004, zt + 0.028, z1 - ft - 0.004)
-            # Curved Italian Renaissance semicircular limestone arch spandrels & proud keystone (0 blocked glazing, 0 SAT!)
-            rad = 0.5 * (vb - va) - 0.01
-            z_sp = z1 - rad
-            # 6 stepped curved spandrel segments per upper corner cleanly forming a true Roman arch!
-            sp0, sp1 = min(u_out - sgn * 0.065, u_out + sgn * 0.018), max(u_out - sgn * 0.065, u_out + sgn * 0.018)
-            n_arc = 7
-            for ai in range(n_arc):
-                f0 = ai / float(n_arc)
-                f1 = (ai + 1) / float(n_arc)
-                zz0 = z_sp + f0 * (z1 - 0.012 - z_sp)
-                zz1 = z_sp + f1 * (z1 - 0.012 - z_sp)
-                zm_a = 0.5 * (zz0 + zz1) - z_sp
-                rx = math.sqrt(max(0.0, rad * rad - zm_a * zm_a))
-                # Left corner spandrel (va+0.01 .. vm - rx) & Right corner spandrel (vm + rx .. vb-0.01)
-                if (vm - rx) > (va + 0.025):
-                    mg.box(grp + "_Arch", "limestone", sp0, sp1, va + 0.010, vm - rx, zz0 + 0.002, zz1 - 0.002)
-                if (vb - 0.010) > (vm + rx + 0.015):
-                    mg.box(grp + "_Arch", "limestone", sp0, sp1, vm + rx, vb - 0.010, zz0 + 0.002, zz1 - 0.002)
-            # Proud carved limestone keystone at arch crown
-            ks0, ks1 = u_out + sgn * 0.022, u_out + sgn * 0.068
-            mg.box(grp + "_Trim", "limestone", min(ks0, ks1), max(ks0, ks1), vm - 0.11, vm + 0.11, z1 - 0.08, z1 + 0.16)
-        elif kind == "pair":
-            vm = 0.5 * (va + vb)
-            zm = 0.5 * (z0 + z1)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, vm - 0.028, vm + 0.028, z0 + ft + 0.004, z1 - ft - 0.004)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, va + ft + 0.004, vm - 0.032, zm - 0.016, zm + 0.016)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, vm + 0.032, vb - ft - 0.004, zm - 0.016, zm + 0.016)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.032, z0 + ft + 0.004, zm - 0.020)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.032, zm + 0.020, z1 - ft - 0.004)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.032, vb - ft - 0.004, z0 + ft + 0.004, zm - 0.020)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.032, vb - ft - 0.004, zm + 0.020, z1 - ft - 0.004)
-        elif kind == "rect":
-            zm = 0.5 * (z0 + z1)
-            mg.box(grp + "_Fr", fmat, uf0 + 0.010, uf1 - 0.010, va + ft + 0.004, vb - ft - 0.004, zm - 0.018, zm + 0.018)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, z0 + ft + 0.004, zm - 0.022)
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, zm + 0.022, z1 - ft - 0.004)
+            # Lower rectangular French panes + smooth semicircular fanlight glass pane!
+            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.026, z0 + ft + 0.004, z_sp - 0.028)
+            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.026, vb - ft - 0.004, z0 + ft + 0.004, z_sp - 0.028)
+            r_gl = rad - ft - 0.006
+            fan_pts = [(vm + r_gl * math.cos(math.pi * k / 12), z_sp + 0.028 + (r_gl - 0.028) * math.sin(math.pi * k / 12)) for k in range(13)]
+            mg.extrude_u(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, fan_pts, smooth_sides=False)
         else:
-            mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, z0 + ft + 0.004, z1 - ft - 0.004)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, vb - 0.008, z0 + 0.008, z0 + ft)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, vb - 0.008, z1 - ft, z1 - 0.008)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, va + 0.008, va + ft, z0 + ft + 0.004, z1 - ft - 0.004)
+            mg.box(grp + "_Fr", fmat, uf0, uf1, vb - ft, vb - 0.008, z0 + ft + 0.004, z1 - ft - 0.004)
+            if kind == "pair":
+                vm = 0.5 * (va + vb)
+                zm = 0.5 * (z0 + z1)
+                mg.box(grp + "_Fr", fmat, uf0 + 0.006, uf1 - 0.006, vm - 0.028, vm + 0.028, z0 + ft + 0.004, z1 - ft - 0.004)
+                mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, va + ft + 0.004, vm - 0.032, zm - 0.016, zm + 0.016)
+                mg.box(grp + "_Fr", fmat, uf0 + 0.012, uf1 - 0.012, vm + 0.032, vb - ft - 0.004, zm - 0.016, zm + 0.016)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.032, z0 + ft + 0.004, zm - 0.020)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vm - 0.032, zm + 0.020, z1 - ft - 0.004)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.032, vb - ft - 0.004, z0 + ft + 0.004, zm - 0.020)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, vm + 0.032, vb - ft - 0.004, zm + 0.020, z1 - ft - 0.004)
+            elif kind == "rect":
+                zm = 0.5 * (z0 + z1)
+                mg.box(grp + "_Fr", fmat, uf0 + 0.010, uf1 - 0.010, va + ft + 0.004, vb - ft - 0.004, zm - 0.018, zm + 0.018)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, z0 + ft + 0.004, zm - 0.022)
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, zm + 0.022, z1 - ft - 0.004)
+            else:
+                mg.box(grp + "_Glass", "glass", ug - 0.009, ug + 0.009, va + ft + 0.004, vb - ft - 0.004, z0 + ft + 0.004, z1 - ft - 0.004)
 
-    # 4-Sided Smooth Interior Cream Plaster & White Trim Window Reveal (ZERO raw brick indoors!)
+    # Interior Smooth White Trim Window Reveal protruding 10 mm proud of plaster wall (ZERO Plaster<->Trim SAT & ZERO raw brick indoors!)
     if add_liner:
         uc_o = u_out - sgn * 0.20
-        uc_i = u_in
+        uc_i = u_in - sgn * 0.010
         u0c, u1c = min(uc_o, uc_i), max(uc_o, uc_i)
+        z_top_trim = (z1 - 0.5 * (vb - va)) if kind in ("arch_win", "arch_door", "entry_portal") else (z1 - 0.008)
         if u1c - u0c > 0.02:
-            mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, vb - 0.008, z0 + 0.008, z0 + 0.032)
-            mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, vb - 0.008, z1 - 0.032, z1 - 0.008)
-            mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, va + 0.032, z0 + 0.036, z1 - 0.036)
-            mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, vb - 0.032, vb - 0.008, z0 + 0.036, z1 - 0.036)
+            if kind != "entry_portal":
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, vb - 0.008, z0 + 0.008, z0 + 0.032)
+            if kind not in ("arch_win", "arch_door", "entry_portal"):
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, vb - 0.008, z1 - 0.032, z1 - 0.008)
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, va + 0.032, z0 + 0.036, z1 - 0.036)
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, vb - 0.032, vb - 0.008, z0 + 0.036, z1 - 0.036)
+            else:
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, va + 0.008, va + 0.032, z0 + 0.036, z_top_trim - 0.004)
+                mg.box(grp + "_IntTrim", "trim_white", u0c, u1c, vb - 0.032, vb - 0.008, z0 + 0.036, z_top_trim - 0.004)
 
 
 def build_punched_wall_v(mg, grp, v_out, v_in, u_min, u_max, z_bot, z_top, openings, add_liner=True):
@@ -836,80 +1024,79 @@ def _add_opening_v(mg, grp, ua, ub, z0, z1, v_out, v_in, sgn, kind, add_liner):
         mg.box(grp + "_Trim", "limestone", ua + 0.008, ub - 0.008, min(vs0, vs1), max(vs0, vs1), z0 - 0.088, z0 - 0.008)
 
     if kind == "entry_portal":
-        vf0, vf1 = min(v_out - sgn * 0.06, v_out - sgn * 0.18), max(v_out - sgn * 0.06, v_out - sgn * 0.18)
+        # Monumental SEMICIRCULAR ARCHED dark-iron glazed South Entry Portal (sv_04!)
+        vf0, vf1 = min(v_out - sgn * 0.07, v_out - sgn * 0.175), max(v_out - sgn * 0.07, v_out - sgn * 0.175)
         vg = 0.5 * (vf0 + vf1)
-        ft = 0.075
-        mg.box(grp + "_Fr", "iron_black", ua + 0.008, ub - 0.008, vf0, vf1, z1 - ft, z1 - 0.008)
-        mg.box(grp + "_Fr", "iron_black", ua + 0.008, ua + ft, vf0, vf1, z0 + 0.01, z1 - ft - 0.004)
-        mg.box(grp + "_Fr", "iron_black", ub - ft, ub - 0.008, vf0, vf1, z0 + 0.01, z1 - ft - 0.004)
-        zt = z0 + 2.24
+        ft = 0.068
+        rad = 0.5 * (ub - ua)
+        z_sp = z1 - rad
         um = 0.5 * (ua + ub)
-        mg.box(grp + "_Fr", "iron_black", ua + ft + 0.004, ub - ft - 0.004, vf0, vf1, zt - 0.032, zt + 0.032)
-        mg.box(grp + "_Fr", "iron_black", um - 0.032, um + 0.032, vf0 + 0.01, vf1 - 0.01, z0 + 0.245, zt - 0.036)
+        _add_smooth_arch_v(mg, grp, ua, ub, z1, v_out, v_in, sgn, "iron_black", add_liner, is_portal=True)
+        mg.box(grp + "_Fr", "iron_black", ua + 0.006, ua + ft, vf0, vf1, z0 + 0.01, z_sp)
+        mg.box(grp + "_Fr", "iron_black", ub - ft, ub - 0.006, vf0, vf1, z0 + 0.01, z_sp)
+        mg.box(grp + "_Fr", "iron_black", ua + ft + 0.004, ub - ft - 0.004, vf0, vf1, z_sp - 0.032, z_sp + 0.032)
+        mg.box(grp + "_Fr", "iron_black", um - 0.032, um + 0.032, vf0 + 0.01, vf1 - 0.01, z0 + 0.245, z_sp - 0.036)
         mg.box(grp + "_Fr", "iron_black", ua + ft + 0.004, ub - ft - 0.004, vf0 + 0.01, vf1 - 0.01, z0 + 0.018, z0 + 0.24)
-        mg.box(grp + "_Glass", "glass", ua + ft + 0.004, um - 0.036, vg - 0.009, vg + 0.009, z0 + 0.245, zt - 0.036)
-        mg.box(grp + "_Glass", "glass", um + 0.036, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + 0.245, zt - 0.036)
-        mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, zt + 0.036, z1 - ft - 0.004)
+        mg.box(grp + "_Glass", "glass", ua + ft + 0.004, um - 0.036, vg - 0.009, vg + 0.009, z0 + 0.245, z_sp - 0.036)
+        mg.box(grp + "_Glass", "glass", um + 0.036, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + 0.245, z_sp - 0.036)
+        r_gl = rad - ft - 0.006
+        fan_pts = [(um + r_gl * math.cos(math.pi * k / 12), z_sp + 0.036 + (r_gl - 0.036) * math.sin(math.pi * k / 12)) for k in range(13)]
+        mg.extrude_v(grp + "_Glass", "glass", vg - 0.009, vg + 0.009, fan_pts, smooth_sides=False)
         hp0, hp1 = (v_out - sgn * 0.02, v_out + sgn * 0.03)
         mg.box(grp + "_Brass", "brass", um - 0.14, um - 0.10, min(hp0, hp1), max(hp0, hp1), z0 + 0.94, z0 + 1.26)
         mg.box(grp + "_Brass", "brass", um + 0.10, um + 0.14, min(hp0, hp1), max(hp0, hp1), z0 + 0.94, z0 + 1.26)
     else:
         fmat = "iron_black" if kind == "dark_door" else "trim_white"
-        vf0, vf1 = min(v_out - sgn * 0.08, v_out - sgn * 0.18), max(v_out - sgn * 0.08, v_out - sgn * 0.18)
+        vf0, vf1 = min(v_out - sgn * 0.07, v_out - sgn * 0.175), max(v_out - sgn * 0.07, v_out - sgn * 0.175)
         vg = 0.5 * (vf0 + vf1)
-        ft = 0.055
-        mg.box(grp + "_Fr", fmat, ua + 0.008, ub - 0.008, vf0, vf1, z0 + 0.008, z0 + ft)
-        mg.box(grp + "_Fr", fmat, ua + 0.008, ub - 0.008, vf0, vf1, z1 - ft, z1 - 0.008)
-        mg.box(grp + "_Fr", fmat, ua + 0.008, ua + ft, vf0, vf1, z0 + ft + 0.004, z1 - ft - 0.004)
-        mg.box(grp + "_Fr", fmat, ub - ft, ub - 0.008, vf0, vf1, z0 + ft + 0.004, z1 - ft - 0.004)
+        ft = 0.052
         if kind in ("arch_win", "arch_door"):
-            zt = z1 - 0.52 * (ub - ua)
+            rad = 0.5 * (ub - ua)
+            z_sp = z1 - rad
             um = 0.5 * (ua + ub)
-            mg.box(grp + "_Fr", fmat, ua + ft + 0.004, ub - ft - 0.004, vf0 + 0.006, vf1 - 0.006, zt - 0.024, zt + 0.024)
-            mg.box(grp + "_Fr", fmat, um - 0.022, um + 0.022, vf0 + 0.006, vf1 - 0.006, z0 + ft + 0.004, zt - 0.028)
+            _add_smooth_arch_v(mg, grp, ua, ub, z1, v_out, v_in, sgn, fmat, add_liner, is_portal=False)
+            mg.box(grp + "_Fr", fmat, ua + 0.006, ub - 0.006, vf0, vf1, z0 + 0.008, z0 + ft)
+            mg.box(grp + "_Fr", fmat, ua + 0.006, ua + ft, vf0, vf1, z0 + ft + 0.004, z_sp)
+            mg.box(grp + "_Fr", fmat, ub - ft, ub - 0.006, vf0, vf1, z0 + ft + 0.004, z_sp)
+            mg.box(grp + "_Fr", fmat, ua + ft + 0.004, ub - ft - 0.004, vf0 + 0.006, vf1 - 0.006, z_sp - 0.024, z_sp + 0.024)
+            mg.box(grp + "_Fr", fmat, um - 0.022, um + 0.022, vf0 + 0.006, vf1 - 0.006, z0 + ft + 0.004, z_sp - 0.028)
             for frac in (0.33, 0.67):
-                zm = z0 + ft + frac * (zt - 0.028 - (z0 + ft))
+                zm = z0 + ft + frac * (z_sp - 0.028 - (z0 + ft))
                 mg.box(grp + "_Fr", fmat, ua + ft + 0.004, um - 0.026, vf0 + 0.012, vf1 - 0.012, zm - 0.012, zm + 0.012)
                 mg.box(grp + "_Fr", fmat, um + 0.026, ub - ft - 0.004, vf0 + 0.012, vf1 - 0.012, zm - 0.012, zm + 0.012)
-            mg.box(grp + "_Fr", fmat, um - 0.014, um + 0.014, vf0 + 0.012, vf1 - 0.012, zt + 0.028, z1 - ft - 0.004)
-            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, um - 0.026, vg - 0.009, vg + 0.009, z0 + ft + 0.004, zt - 0.028)
-            mg.box(grp + "_Glass", "glass", um + 0.026, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, zt - 0.028)
-            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, um - 0.018, vg - 0.009, vg + 0.009, zt + 0.028, z1 - ft - 0.004)
-            mg.box(grp + "_Glass", "glass", um + 0.018, ub - ft - 0.004, vg - 0.009, vg + 0.009, zt + 0.028, z1 - ft - 0.004)
-            rad = 0.5 * (ub - ua) - 0.01
-            z_sp = z1 - rad
-            sp0, sp1 = min(v_out - sgn * 0.065, v_out + sgn * 0.018), max(v_out - sgn * 0.065, v_out + sgn * 0.018)
-            n_arc = 7
-            for ai in range(n_arc):
-                f0 = ai / float(n_arc)
-                f1 = (ai + 1) / float(n_arc)
-                zz0 = z_sp + f0 * (z1 - 0.012 - z_sp)
-                zz1 = z_sp + f1 * (z1 - 0.012 - z_sp)
-                zm_a = 0.5 * (zz0 + zz1) - z_sp
-                rx = math.sqrt(max(0.0, rad * rad - zm_a * zm_a))
-                if (um - rx) > (ua + 0.025):
-                    mg.box(grp + "_Arch", "limestone", ua + 0.010, um - rx, sp0, sp1, zz0 + 0.002, zz1 - 0.002)
-                if (ub - 0.010) > (um + rx + 0.015):
-                    mg.box(grp + "_Arch", "limestone", um + rx, ub - 0.010, sp0, sp1, zz0 + 0.002, zz1 - 0.002)
-            ks0, ks1 = v_out + sgn * 0.022, v_out + sgn * 0.068
-            mg.box(grp + "_Trim", "limestone", um - 0.11, um + 0.11, min(ks0, ks1), max(ks0, ks1), z1 - 0.08, z1 + 0.16)
-        elif kind == "rect":
-            zm = 0.5 * (z0 + z1)
-            mg.box(grp + "_Fr", fmat, ua + ft + 0.004, ub - ft - 0.004, vf0 + 0.010, vf1 - 0.010, zm - 0.018, zm + 0.018)
-            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, zm - 0.022)
-            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, zm + 0.022, z1 - ft - 0.004)
+            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, um - 0.026, vg - 0.009, vg + 0.009, z0 + ft + 0.004, z_sp - 0.028)
+            mg.box(grp + "_Glass", "glass", um + 0.026, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, z_sp - 0.028)
+            r_gl = rad - ft - 0.006
+            fan_pts = [(um + r_gl * math.cos(math.pi * k / 12), z_sp + 0.028 + (r_gl - 0.028) * math.sin(math.pi * k / 12)) for k in range(13)]
+            mg.extrude_v(grp + "_Glass", "glass", vg - 0.009, vg + 0.009, fan_pts, smooth_sides=False)
         else:
-            mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, z1 - ft - 0.004)
+            mg.box(grp + "_Fr", fmat, ua + 0.008, ub - 0.008, vf0, vf1, z0 + 0.008, z0 + ft)
+            mg.box(grp + "_Fr", fmat, ua + 0.008, ub - 0.008, vf0, vf1, z1 - ft, z1 - 0.008)
+            mg.box(grp + "_Fr", fmat, ua + 0.008, ua + ft, vf0, vf1, z0 + ft + 0.004, z1 - ft - 0.004)
+            mg.box(grp + "_Fr", fmat, ub - ft, ub - 0.008, vf0, vf1, z0 + ft + 0.004, z1 - ft - 0.004)
+            if kind == "rect":
+                zm = 0.5 * (z0 + z1)
+                mg.box(grp + "_Fr", fmat, ua + ft + 0.004, ub - ft - 0.004, vf0 + 0.010, vf1 - 0.010, zm - 0.018, zm + 0.018)
+                mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, zm - 0.022)
+                mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, zm + 0.022, z1 - ft - 0.004)
+            else:
+                mg.box(grp + "_Glass", "glass", ua + ft + 0.004, ub - ft - 0.004, vg - 0.009, vg + 0.009, z0 + ft + 0.004, z1 - ft - 0.004)
 
     if add_liner:
         vc_o = v_out - sgn * 0.20
-        vc_i = v_in
+        vc_i = v_in - sgn * 0.010
         v0c, v1c = min(vc_o, vc_i), max(vc_o, vc_i)
+        z_top_trim = (z1 - 0.5 * (ub - ua)) if kind in ("arch_win", "arch_door", "entry_portal") else (z1 - 0.008)
         if v1c - v0c > 0.02:
-            mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ub - 0.008, v0c, v1c, z0 + 0.008, z0 + 0.032)
-            mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ub - 0.008, v0c, v1c, z1 - 0.032, z1 - 0.008)
-            mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ua + 0.032, v0c, v1c, z0 + 0.036, z1 - 0.036)
-            mg.box(grp + "_IntTrim", "trim_white", ub - 0.032, ub - 0.008, v0c, v1c, z0 + 0.036, z1 - 0.036)
+            if kind != "entry_portal":
+                mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ub - 0.008, v0c, v1c, z0 + 0.008, z0 + 0.032)
+            if kind not in ("arch_win", "arch_door", "entry_portal"):
+                mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ub - 0.008, v0c, v1c, z1 - 0.032, z1 - 0.008)
+                mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ua + 0.032, v0c, v1c, z0 + 0.036, z1 - 0.036)
+                mg.box(grp + "_IntTrim", "trim_white", ub - 0.032, ub - 0.008, v0c, v1c, z0 + 0.036, z1 - 0.036)
+            else:
+                mg.box(grp + "_IntTrim", "trim_white", ua + 0.008, ua + 0.032, v0c, v1c, z0 + 0.036, z_top_trim - 0.004)
+                mg.box(grp + "_IntTrim", "trim_white", ub - 0.032, ub - 0.008, v0c, v1c, z0 + 0.036, z_top_trim - 0.004)
 
 
 def add_hipped_roof(mg, grp, u0, u1, v0, v1, z_eave, z_ridge, overhang=0.68, soffit_u0=None, skip_gutters=()):
@@ -967,28 +1154,29 @@ def build_exterior_shell_and_roofs(mg):
         (10.62, 14.69), (18.72, 14.69), (18.72, 12.08), (24.81, 12.08),
         (24.81, 25.29), (0.36, 25.29),
     ]
-    # Basement foundation slab (excavated everywhere except NW unexcavated earth u<10.5, v>14.5 matching A1.41!)
+    # Complete Basement foundation slab across 100% of building footprint (incl. NW Exist. Lounge 015 / Mechanical 016 -> ZERO black void in plan_00_bsmt!)
     mg.box("Slab_Bsmt_S", "concrete_flr", 0.36, 22.40, -12.64, 10.37, Z_BSMT - 0.22, Z_BSMT)
     mg.box("Slab_Bsmt_Mid", "concrete_flr", 0.36, 10.62, 10.38, 14.68, Z_BSMT - 0.22, Z_BSMT)
+    mg.box("Slab_Bsmt_NW", "concrete_flr", 0.36, 10.60, 14.69, 25.29, Z_BSMT - 0.22, Z_BSMT)
     mg.box("Slab_Bsmt_NE", "concrete_flr", 10.62, 24.81, 14.69, 25.29, Z_BSMT - 0.22, Z_BSMT)
     mg.box("Slab_Bsmt_NE2", "concrete_flr", 18.72, 24.81, 12.08, 14.68, Z_BSMT - 0.22, Z_BSMT)
-    # Basement perimeter foundation walls (Z_BSMT..Z_F1 - 0.22) — 100% airtight around East Lightwell Notch!
-    mg.box("Fnd_W", "concrete_flr", 0.00, 0.35, -13.00, 25.65, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_N", "concrete_flr", 0.36, 25.17, 25.30, 25.65, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_S", "concrete_flr", 0.36, 22.76, -13.00, -12.65, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_E1", "concrete_flr", 22.41, 22.76, -12.64, 10.73, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_E2", "concrete_flr", 24.82, 25.17, 11.72, 25.29, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_NotchW", "concrete_flr", 10.63, 10.98, 10.73, 14.33, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_NotchN2", "plaster_bsmt", 10.70, 18.71, 14.33, 14.67, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_NotchSt", "plaster_bsmt", 18.36, 18.71, 11.72, 14.32, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_NotchN1", "plaster_bsmt", 18.72, 24.81, 11.72, 12.07, Z_BSMT - 0.22, -0.22)
-    mg.box("Fnd_NotchS", "plaster_bsmt", 10.99, 22.40, 10.38, 10.73, Z_BSMT - 0.22, -0.22)
+    # Basement perimeter foundation walls rising cleanly to Z = -0.008 (sealing 100% of subterranean daylight ceiling slits in int_11 & int_12!)
+    mg.box("Fnd_W", "concrete_flr", 0.00, 0.35, -13.00, 25.65, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_N", "concrete_flr", 0.36, 25.17, 25.30, 25.65, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_S", "concrete_flr", 0.36, 22.76, -13.00, -12.65, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_E1", "concrete_flr", 22.41, 22.76, -12.64, 10.73, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_E2", "concrete_flr", 24.82, 25.17, 11.72, 25.29, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_NotchW", "concrete_flr", 10.63, 10.98, 10.73, 14.33, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_NotchN2", "plaster_bsmt", 10.688, 18.71, 14.33, 14.67, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_NotchSt", "plaster_bsmt", 18.36, 18.71, 11.72, 14.32, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_NotchN1", "plaster_bsmt", 18.72, 24.81, 11.72, 12.07, Z_BSMT - 0.22, -0.008)
+    mg.box("Fnd_NotchS", "plaster_bsmt", 10.99, 22.40, 10.38, 10.73, Z_BSMT - 0.22, -0.008)
 
     # 1F Main Structural Slab (with clean cutouts for Stair S12 [u=6.9..10.5, v=11.0..14.0], S_NE [u=19.2..24.4, v=22.4..25.0], S11 [u=11.4..14.6, v=-4.3..-1.2])
     # Built as non-overlapping slabs strictly around the 3 stair shafts!
-    mg.box("Slab_F1_NW", "concrete_flr", 0.36, 18.80, 14.69, 25.29, -0.21, -0.022)
+    mg.box("Slab_F1_NW", "concrete_flr", 0.36, 18.80, 14.68, 25.29, -0.21, -0.022)
     mg.box("Slab_F1_NE", "concrete_flr", 18.81, 24.81, 12.08, 22.10, -0.21, -0.022)
-    mg.box("Slab_F1_Wmid", "concrete_flr", 0.36, 6.75, 10.38, 14.68, -0.21, -0.022)
+    mg.box("Slab_F1_Wmid", "concrete_flr", 0.36, 6.75, 10.38, 14.51, -0.21, -0.022)
     mg.box("Slab_F1_S", "concrete_flr", 0.36, 22.40, 0.05, 10.37, -0.21, -0.022)
     mg.box("Slab_F1_AddW", "concrete_flr", 0.80, 11.20, -4.55, 0.04, -0.21, -0.022)
     mg.box("Slab_F1_AddE", "concrete_flr", 14.80, 22.40, -4.55, 0.04, -0.21, -0.022)
@@ -1015,16 +1203,16 @@ def build_exterior_shell_and_roofs(mg):
     # Bays from South (v=0) -> North (v=25.65):
     # v_bays = [2.1, 4.9, 7.7, 10.6, 14.9, 17.8, 20.6, 23.4], Center portal at v = 12.75!
     w_ops = [
-        # 1F: [rect][ARCHED DOOR][rect] | [slit][PORTAL][slit] | [rect][ARCHED DOOR][rect]
-        (2.10, 1.15, 0.88, 2.38, "rect"),
+        # 1F: [rect][ARCHED DOOR][rect] | [slit][MONUMENTAL ARCHED PORTAL][slit] | [rect][ARCHED DOOR][rect]
+        (2.10, 1.18, 0.88, 2.38, "rect"),
         (4.90, 1.72, 0.08, 2.86, "arch_door"),
-        (7.70, 1.15, 0.88, 2.38, "rect"),
+        (7.70, 1.18, 0.88, 2.38, "rect"),
         (10.65, 0.48, 0.95, 2.25, "rect"),
-        (12.75, 1.90, 0.04, 2.95, "entry_portal"),
+        (12.75, 1.96, 0.04, 3.22, "entry_portal"),
         (14.85, 0.48, 0.95, 2.25, "rect"),
-        (17.80, 1.15, 0.88, 2.38, "rect"),
+        (17.80, 1.18, 0.88, 2.38, "rect"),
         (20.60, 1.72, 0.08, 2.86, "arch_door"),
-        (23.40, 1.15, 0.88, 2.38, "rect"),
+        (23.40, 1.18, 0.88, 2.38, "rect"),
         # 2F: 8 crisp rectangular 6-over-1 windows flanking centered carved FIJI crest at v=12.75!
         (2.10, 1.18, 4.52, 5.92, "rect"), (4.90, 1.18, 4.52, 5.92, "rect"),
         (7.70, 1.18, 4.52, 5.92, "rect"), (10.65, 1.18, 4.52, 5.92, "rect"),
@@ -1043,71 +1231,69 @@ def build_exterior_shell_and_roofs(mg):
                (-0.102, 13.30, 4.50), (-0.102, 12.20, 4.50),
                (-0.102, 12.20, 5.90), (-0.102, 13.30, 5.90))
     # Twin Wrought-Iron Entry Lantern Sconces flanking West Main Portal
-    for lv in (11.42, 14.08):
+    for lv in (11.35, 14.15):
         mg.box("Ext_West_Lant", "iron_black", -0.24, -0.02, lv - 0.11, lv + 0.11, 2.05, 2.55)
         mg.box("Ext_West_LantG", "led_emit", -0.20, -0.06, lv - 0.07, lv + 0.07, 2.12, 2.46)
 
     # B. NORTH FACADE FACING W. STADIUM AVE (v_out=25.65, v_in=25.30, u=0.36..25.17, EXACT 5-BAY RHYTHM sv_05..sv_08!)
-    # West 3 bays (Living Room 119): 3 grand arched French windows; East 2 bays (Library 121): 2 rectangular windows!
+    # Aligned stacked widths (1.22 m on 2F/3F & East 1F) -> ZERO narrow wall slivers & ZERO SAT!
     n_ops = [
-        (3.20, 1.65, 0.10, 2.86, "arch_door"), (6.80, 1.65, 0.10, 2.86, "arch_door"), (10.40, 1.65, 0.10, 2.86, "arch_door"),
-        (16.60, 1.25, 0.88, 2.38, "rect"), (21.60, 1.25, 0.88, 2.38, "rect"),
-        # 2F & 3F aligned 5 bays
+        (3.20, 1.66, 0.10, 2.86, "arch_door"), (6.80, 1.66, 0.10, 2.86, "arch_door"), (10.40, 1.66, 0.10, 2.86, "arch_door"),
+        (16.60, 1.22, 0.88, 2.38, "rect"), (21.60, 1.22, 0.88, 2.38, "rect"),
+        # 2F & 3F strictly aligned 1.22 m across all 5 bays
         (3.20, 1.22, 4.52, 5.92, "rect"), (6.80, 1.22, 4.52, 5.92, "rect"), (10.40, 1.22, 4.52, 5.92, "rect"),
         (16.60, 1.22, 4.52, 5.92, "rect"), (21.60, 1.22, 4.52, 5.92, "rect"),
-        (3.20, 1.20, 7.50, 8.38, "attic"), (6.80, 1.20, 7.50, 8.38, "attic"), (10.40, 1.20, 7.50, 8.38, "attic"),
-        (16.60, 1.20, 7.50, 8.38, "attic"), (21.60, 1.20, 7.50, 8.38, "attic"),
+        (3.20, 1.22, 7.50, 8.38, "attic"), (6.80, 1.22, 7.50, 8.38, "attic"), (10.40, 1.22, 7.50, 8.38, "attic"),
+        (16.60, 1.22, 7.50, 8.38, "attic"), (21.60, 1.22, 7.50, 8.38, "attic"),
     ]
     build_punched_wall_v(mg, "Ext_North", 25.65, 25.30, 0.36, 25.17, 0.00, z_top_h, n_ops)
 
-    # C. EAST NE WING FACADE (u_out=25.17, u_in=24.82, v=11.72..25.29, EXACT PAIRED 2F/3F WINDOWS sv_08/sv_09!)
+    # C. EAST NE WING FACADE (u_out=25.17, u_in=24.82, v=11.72..25.29, strictly aligned 1.92 m 2F/3F -> 0 SAT!)
     e_ne_ops = [
-        (15.20, 1.15, 0.88, 2.38, "rect"), (20.80, 1.15, 0.88, 2.38, "rect"),
-        (15.20, 1.95, 4.52, 5.92, "pair"), (20.80, 1.95, 4.52, 5.92, "pair"),
-        (15.20, 1.90, 7.50, 8.38, "pair"), (20.80, 1.90, 7.50, 8.38, "pair"),
+        (15.20, 1.18, 0.88, 2.38, "rect"), (20.80, 1.18, 0.88, 2.38, "rect"),
+        (15.20, 1.92, 4.52, 5.92, "pair"), (20.80, 1.92, 4.52, 5.92, "pair"),
+        (15.20, 1.92, 7.50, 8.38, "pair"), (20.80, 1.92, 7.50, 8.38, "pair"),
     ]
     build_punched_wall_u(mg, "Ext_East_NE", 25.17, 24.82, 11.72, 25.29, 0.00, z_top_h, e_ne_ops)
     # NE Wing South Stub & Recessed Central East Lightwell Courtyard Walls (strictly disjoint corner butt-joints & ZERO raw brick indoors -> 0 SAT!)
-    build_punched_wall_v(mg, "Ext_Notch_N1", 11.72, 12.07, 18.72, 24.81, 0.00, z_top_h, [(21.5, 1.15, 4.52, 5.92, "rect"), (21.5, 1.15, 7.50, 8.38, "attic")])
+    build_punched_wall_v(mg, "Ext_Notch_N1", 11.72, 12.07, 18.72, 24.81, 0.00, z_top_h, [(21.5, 1.18, 4.52, 5.92, "rect"), (21.5, 1.18, 7.50, 8.38, "attic")])
     build_punched_wall_u(mg, "Ext_Notch_Step", 18.36, 18.71, 11.72, 14.68, 0.00, z_top_h, [])
-    build_punched_wall_v(mg, "Ext_Notch_N2", 14.33, 14.68, 10.99, 18.34, 0.00, z_top_h, [(14.6, 1.25, 4.52, 5.92, "rect"), (14.6, 1.25, 7.50, 8.38, "attic")])
-    build_punched_wall_u(mg, "Ext_Notch_W", 10.98, 10.63, 10.74, 14.32, 0.00, z_top_h, [(12.5, 1.45, 1.50, 3.00, "rect"), (12.5, 1.45, 4.80, 6.10, "rect"), (12.5, 1.45, 7.50, 8.38, "attic")])
+    build_punched_wall_v(mg, "Ext_Notch_N2", 14.33, 14.68, 10.99, 18.34, 0.00, z_top_h, [(14.6, 1.24, 4.52, 5.92, "rect"), (14.6, 1.24, 7.50, 8.38, "attic")])
+    build_punched_wall_u(mg, "Ext_Notch_W", 10.98, 10.63, 10.74, 14.32, 0.00, z_top_h, [(12.5, 1.44, 1.50, 3.00, "rect"), (12.5, 1.44, 4.80, 6.10, "rect"), (12.5, 1.44, 7.50, 8.38, "attic")])
     # Interior smooth plaster corner columns sealing notch return corners (ZERO raw exterior brick visible indoors on 1F/2F/3F!)
     mg.box("Ext_Notch_CorS", "plaster", 10.63, 10.98, 10.38, 10.72, 0.00, z_top_h)
     mg.box("Ext_Notch_CorN", "plaster", 10.63, 10.98, 14.34, 14.68, 0.00, z_top_h)
     build_punched_wall_v(mg, "Ext_Notch_S", 10.73, 10.38, 11.00, 22.40, 0.00, z_top_h, [(15.2, 1.20, 4.52, 5.92, "rect"), (19.2, 1.20, 4.52, 5.92, "rect"), (15.2, 1.20, 7.50, 8.38, "attic"), (19.2, 1.20, 7.50, 8.38, "attic")])
 
-    # D. EAST SOUTH WING FACADE (u_out=22.76, u_in=22.41, v=0.00..10.37)
+    # D. EAST SOUTH WING FACADE (u_out=22.76, u_in=22.41, v=0.00..10.73, strictly aligned 1.18 m -> ZERO corner gap & 0 SAT!)
     e_s_ops = [
         (3.20, 1.18, 1.10, 2.38, "rect"), (7.20, 1.18, 1.10, 2.38, "rect"),
-        (3.20, 1.20, 4.52, 5.92, "rect"), (7.20, 1.20, 4.52, 5.92, "rect"),
+        (3.20, 1.18, 4.52, 5.92, "rect"), (7.20, 1.18, 4.52, 5.92, "rect"),
         (3.20, 1.18, 7.50, 8.38, "attic"), (7.20, 1.18, 7.50, 8.38, "attic"),
     ]
-    build_punched_wall_u(mg, "Ext_East_S", 22.76, 22.41, 0.00, 10.37, 0.00, z_top_h, e_s_ops)
+    build_punched_wall_u(mg, "Ext_East_S", 22.76, 22.41, 0.00, 10.73, 0.00, z_top_h, e_s_ops)
 
-    # E. HISTORIC SOUTH FACADE ABOVE 1F ADDITION (v_out=0.00, v_in=0.35, u=0.36..22.40, Z=3.65..z_top_h, construction_progress_june_2025.jpg!)
-    # 1F opens seamlessly into the new Lyles Addition (New Dining 113 & Stair S11/Restrooms!)
+    # E. HISTORIC SOUTH FACADE ABOVE 1F ADDITION (v_out=0.00, v_in=0.35, u=0.36..22.40, Z=3.65..z_top_h, aligned 1.20 m -> 0 SAT!)
     s_up_ops = [
         (3.20, 1.20, 4.52, 5.92, "rect"), (6.80, 1.20, 4.52, 5.92, "rect"),
         (10.40, 1.20, 4.52, 5.92, "rect"), (19.60, 1.20, 4.52, 5.92, "rect"),
-        (3.20, 1.18, 7.50, 8.38, "attic"), (6.80, 1.18, 7.50, 8.38, "attic"),
-        (10.40, 1.18, 7.50, 8.38, "attic"), (14.00, 1.18, 7.50, 8.38, "attic"), (19.60, 1.18, 7.50, 8.38, "attic"),
+        (3.20, 1.20, 7.50, 8.38, "attic"), (6.80, 1.20, 7.50, 8.38, "attic"),
+        (10.40, 1.20, 7.50, 8.38, "attic"), (14.00, 1.20, 7.50, 8.38, "attic"), (19.60, 1.20, 7.50, 8.38, "attic"),
     ]
     build_punched_wall_v(mg, "Ext_South_Up", 0.00, 0.35, 0.36, 22.40, 3.60, z_top_h, s_up_ops)
 
-    # Rusticated Horizontal Brick Corner Quoins & Subtle Story Belt Courses (sv_02, sv_08!)
+    # Rusticated Horizontal Brick Corner Quoins & Subtle Story Belt Courses (matched to sv_02, probe_ext_03 clean flush corners!)
     for qz in [0.6, 1.2, 1.8, 2.4, 3.0, 3.8, 4.4, 5.0, 5.6, 6.2, 7.0, 7.6, 8.2]:
-        # SW, NW, NE, SE corners
-        mg.box("Ext_Quoin", "limestone", -0.035, 0.00, 0.02, 0.62, qz, qz + 0.28)
-        mg.box("Ext_Quoin", "limestone", -0.035, 0.00, 25.03, 25.63, qz, qz + 0.28)
-        mg.box("Ext_Quoin", "limestone", 0.02, 0.62, 25.65, 25.685, qz, qz + 0.28)
-        mg.box("Ext_Quoin", "limestone", 24.55, 25.15, 25.65, 25.685, qz, qz + 0.28)
-        mg.box("Ext_Quoin", "limestone", 25.17, 25.205, 25.03, 25.63, qz, qz + 0.28)
-    # Subtle continuous limestone watertable plinth & 2F/3F cornice belt course
+        mg.box("Ext_Quoin", "limestone", -0.030, -0.002, 0.02, 0.62, qz, qz + 0.28)
+        mg.box("Ext_Quoin", "limestone", -0.030, -0.002, 25.03, 25.63, qz, qz + 0.28)
+        mg.box("Ext_Quoin", "limestone", 0.02, 0.62, 25.652, 25.680, qz, qz + 0.28)
+        mg.box("Ext_Quoin", "limestone", 24.55, 25.15, 25.652, 25.680, qz, qz + 0.28)
+        mg.box("Ext_Quoin", "limestone", 25.172, 25.200, 25.03, 25.63, qz, qz + 0.28)
+    # Subtle continuous limestone 2F/3F cornice belt course (strictly flush with East corner -> ZERO overhang in probe_ext_03!)
     mg.box("Ext_Belt_W", "limestone", -0.045, -0.006, 0.00, 25.65, 6.68, 6.84)
     mg.box("Ext_Belt_N", "limestone", 0.00, 25.17, 25.656, 25.695, 6.68, 6.84)
     mg.box("Ext_Belt_E1", "limestone", 25.176, 25.215, 11.72, 25.65, 6.68, 6.84)
-    mg.box("Ext_Belt_E2", "limestone", 22.766, 22.805, 0.00, 10.73, 6.68, 6.84)
+    mg.box("Ext_Belt_E2", "limestone", 22.766, 22.805, 0.00, 10.72, 6.68, 6.84)
 
     # =========================================================================
     # 3. COMPLETED 2026 1-STORY SOUTH LYLES ADDITION (v = -13.00..0.00, sv_02 & sv_04!)
@@ -1138,29 +1324,43 @@ def build_exterior_shell_and_roofs(mg):
     # North cheek returning from u=0.00 to recessed glazed connector u=0.45 at v=-4.60
     mg.box("Add_NW_Cheek", "brick", 0.00, 0.42, -4.60, -4.35, 0.00, z_add_wall)
 
-    # South Face (v_out=-13.00, v_in=-12.65): 2 arched Brotherhood Lounge windows + Projecting Limestone Entry Portal + 2 arched Crowder Study windows (sv_04!)
+    # South Face (v_out=-13.00, v_in=-12.65): 2 arched Brotherhood Lounge windows + Projecting Semicircular Arched Limestone Entry Portal + 2 arched Crowder Study windows (sv_04!)
     add_s_ops = [
-        (2.40, 1.65, 0.42, 3.45, "arch_win"),
-        (5.55, 1.65, 0.42, 3.45, "arch_win"),
-        (13.00, 1.95, 0.04, 3.10, "entry_portal"),
-        (17.60, 1.65, 0.42, 3.45, "arch_win"),
-        (20.55, 1.65, 0.42, 3.45, "arch_win"),
+        (2.40, 1.66, 0.42, 3.45, "arch_win"),
+        (5.55, 1.66, 0.42, 3.45, "arch_win"),
+        (13.00, 1.96, 0.04, 3.28, "entry_portal"),
+        (17.60, 1.66, 0.42, 3.45, "arch_win"),
+        (20.55, 1.66, 0.42, 3.45, "arch_win"),
     ]
     build_punched_wall_v(mg, "Add_South", -13.00, -12.65, 0.36, 22.40, 0.00, z_add_wall, add_s_ops)
     # Decorative recessed blind brick arch between Brotherhood Lounge & South Entry (u=8.70, sv_04!)
     mg.box("Add_S_BlindArch", "limestone", 8.05, 9.35, -13.045, -13.008, 0.42, 0.52)
     mg.box("Add_S_BlindKey", "limestone", 8.60, 8.80, -13.045, -13.008, 3.25, 3.45)
 
-    # MONUMENTAL PROJECTING LIMESTONE SOUTH ENTRY PORTAL (u=11.05..14.95, v=-14.10..-13.01, Z=0.00..5.40, sv_04 & official_addition_render_2024.png!)
-    # Seamless full-width upper entablature resting flush on piers -> ZERO vertical shadow seam lines & 0 SAT!
+    # MONUMENTAL PROJECTING SEMICIRCULAR ARCHED LIMESTONE SOUTH ENTRY PORTAL (u=11.05..14.95, v=-14.10..-13.01, Z=0.00..5.46, sv_04 & official_addition_render_2024.png!)
     mg.box("Add_Portal_PierW", "limestone", 11.05, 11.98, -14.10, -13.01, 0.00, 3.342)
     mg.box("Add_Portal_PierE", "limestone", 14.02, 14.95, -14.10, -13.01, 0.00, 3.342)
+    # Smooth 12-segment curved semicircular Indiana limestone portal arch spandrels (opening u=12.00..14.00, spring Z=2.32, crown Z=3.32!)
+    r_sp = 1.00
+    z_psp = 2.32
+    pl_pts = [(11.99, z_psp)]
+    for k in range(11):
+        th = math.pi * (1.0 - 0.5 * k / 10.0)
+        pl_pts.append((13.00 + r_sp * math.cos(th), z_psp + r_sp * math.sin(th)))
+    pl_pts.append((11.99, 3.342))
+    pr_pts = [(14.01, 3.342)]
+    for k in range(11):
+        th = math.pi * (0.5 - 0.5 * k / 10.0)
+        pr_pts.append((13.00 + r_sp * math.cos(th), z_psp + r_sp * math.sin(th)))
+    pr_pts.append((14.01, z_psp))
+    mg.extrude_v("Add_Portal_Arch", "limestone", -14.10, -13.01, pl_pts)
+    mg.extrude_v("Add_Portal_Arch", "limestone", -14.10, -13.01, pr_pts)
     mg.box("Add_Portal_Hdr", "limestone", 11.05, 14.95, -14.10, -13.01, 3.350, 5.25)
     mg.box("Add_Portal_Cap", "limestone", 10.95, 15.05, -14.20, -13.01, 5.26, 5.46)
-    # Carved Limestone FIJI Crest Panel mounted proudly on South Portal Entablature!
+    # High-Relief Carved Limestone FIJI Crest Panel mounted proudly on South Portal Entablature!
     mg.quad_uv("Add_Portal_Crest", "tex_crest",
-               (12.35, -14.112, 3.55), (13.65, -14.112, 3.55),
-               (13.65, -14.112, 5.10), (12.35, -14.112, 5.10))
+               (12.32, -14.112, 3.52), (13.68, -14.112, 3.52),
+               (13.68, -14.112, 5.12), (12.32, -14.112, 5.12))
 
     # East Face of South Addition (u_out=22.76, u_in=22.41, v=-13.00..-4.60): 3 grand arched Crowder Study Room windows!
     add_e_ops = [(-11.45, 1.65, 0.42, 3.45, "arch_win"), (-8.80, 1.65, 0.42, 3.45, "arch_win"), (-6.15, 1.65, 0.42, 3.45, "arch_win")]
@@ -1178,15 +1378,15 @@ def build_exterior_shell_and_roofs(mg):
     add_hipped_roof(mg, "Roof_West", 0.00, 11.00, 0.00, 25.65, Z_EAVE, Z_RIDGE, overhang=0.68, skip_gutters=("E",))
     add_hipped_roof(mg, "Roof_North", 5.50, 25.17, 14.33, 25.65, Z_EAVE, Z_RIDGE - 0.02, overhang=0.68, soffit_u0=11.69, skip_gutters=("W", "S"))
     add_hipped_roof(mg, "Roof_South", 5.50, 22.76, 0.00, 10.73, Z_EAVE, Z_RIDGE - 0.02, overhang=0.68, soffit_u0=11.69, skip_gutters=("W", "N"))
-    # Clean low-pitched hipped slate extension over NE projecting stub (strictly disjoint soffit/gutters -> 0 SAT!)
+    # Seamless hipped charcoal-slate roof extension over NE stub meeting Roof_North smoothly (ZERO protruding flat box in ext_09!)
     mg.box("Roof_NEStub_Sof", "eave_soffit", 18.36, 25.85, 11.58, 13.62, Z_EAVE - 0.14, Z_EAVE - 0.006)
     mg.box("Roof_NEStub_Gut", "bronze_dark", 25.858, 25.93, 11.58, 13.55, Z_EAVE - 0.13, Z_EAVE - 0.018)
     mg.box("Roof_NEStub_Gut", "bronze_dark", 18.36, 25.85, 11.50, 11.572, Z_EAVE - 0.13, Z_EAVE - 0.018)
-    z_st_top = Z_EAVE + 0.72
-    mg.poly_face("Roof_NEStub_Sl", "slate", [(18.36, 11.58, Z_EAVE), (25.85, 11.58, Z_EAVE), (24.00, 13.65, z_st_top), (18.36, 13.65, z_st_top)])
-    mg.poly_face("Roof_NEStub_Sl", "slate", [(25.85, 11.58, Z_EAVE), (25.85, 13.65, Z_EAVE), (24.00, 13.65, z_st_top)])
-    mg.poly_face("Roof_NEStub_Sl", "slate", [(18.36, 13.65, z_st_top), (24.00, 13.65, z_st_top), (25.85, 13.65, Z_EAVE), (18.36, 13.65, Z_EAVE)])
-    mg.poly_face("Roof_NEStub_Sl", "slate", [(18.36, 11.58, Z_EAVE), (18.36, 13.65, z_st_top), (18.36, 13.65, Z_EAVE)])
+    # Slope cleanly up to intersect Roof_North at v = 16.50, Z = Z_EAVE + 1.48 (continuous hip valley, zero boxy ridge!)
+    z_st_top = Z_EAVE + 1.48
+    mg.poly_face("Roof_NEStub_Sl", "slate", [(18.36, 11.58, Z_EAVE), (25.85, 11.58, Z_EAVE), (21.60, 16.50, z_st_top), (18.36, 16.50, z_st_top)])
+    mg.poly_face("Roof_NEStub_Sl", "slate", [(25.85, 11.58, Z_EAVE), (25.85, 16.50, Z_EAVE), (21.60, 16.50, z_st_top)])
+    mg.poly_face("Roof_NEStub_Sl", "slate", [(18.36, 11.58, Z_EAVE), (18.36, 16.50, z_st_top), (18.36, 16.50, Z_EAVE)])
     # 2026 South Lyles Addition low-pitched hipped slate roof (Z_ADD_EAVE=4.65 -> Z_ADD_RIDGE=6.55, sv_02/sv_04!)
     add_hipped_roof(mg, "Roof_Add", 0.00, 22.76, -13.00, -4.60, Z_ADD_EAVE, Z_ADD_RIDGE, overhang=0.58)
 
@@ -1200,41 +1400,6 @@ def build_exterior_shell_and_roofs(mg):
     # Brotherhood Lounge fireplace chimney rising cleanly out of South Addition roof
     mg.box("Chim_Add_Body", "brick", 10.10, 11.15, -9.30, -8.35, 4.65, 6.70)
     mg.box("Chim_Add_Cap", "limestone", 10.02, 11.23, -9.38, -8.27, 6.71, 6.86)
-
-    # Natural Organic Climbing Ivy Vines on West & North 1F-2F Brick (iconic FIJI feature, sv_01/sv_08!)
-    # Slender dark woody vine stems + irregular overlapping full-closed ivy_puff foliage tufts (NO flat-bottom semicircles, 0 SAT!)
-    ivy_w_strips = [(0.74, 1.36, 4.9), (3.20, 3.84, 5.8), (6.12, 6.88, 6.1), (8.72, 9.92, 5.4),
-                    (15.58, 16.96, 5.7), (18.68, 19.48, 6.0), (21.82, 22.58, 5.3), (24.22, 24.90, 4.7)]
-    for si, (va, vb, zmax) in enumerate(ivy_w_strips):
-        vc = 0.5 * (va + vb)
-        hw = 0.42 * (vb - va)
-        mg.box("Ext_Ivy_Stem", "charred_log", -0.022, -0.010, vc - 0.015, vc + 0.015, 0.20, zmax - 0.25)
-        n_cl = int((zmax - 0.30) / 0.34)
-        for ci in range(n_cl):
-            frac = ci / max(1, n_cl - 1)
-            zc = 0.34 + ci * 0.34 + 0.09 * math.sin(si * 2.1 + ci * 1.9)
-            voff = 0.48 * hw * math.sin(si * 1.7 + ci * 2.6)
-            taper = 1.0 - 0.48 * frac
-            ry = max(0.08, (0.18 + 0.14 * abs(math.cos(si * 1.3 + ci * 2.1))) * taper)
-            rz = max(0.10, (0.17 + 0.09 * abs(math.sin(si * 2.3 + ci * 1.4))) * (1.0 - 0.25 * frac))
-            mg.ivy_puff("Ext_Ivy_W", "ivy", -0.032, max(va + ry, min(vb - ry, vc + voff)), zc, 0.018, ry, rz, seed=100 + si * 29 + ci)
-    ivy_n_strips = [(0.78, 2.10, 5.2), (4.44, 5.66, 5.8), (8.04, 9.26, 6.0),
-                    (11.75, 15.45, 5.6), (17.75, 20.45, 5.7), (22.65, 24.35, 5.1)]
-    for si, (ua, ub, zmax) in enumerate(ivy_n_strips):
-        n_cols = 2 if (ub - ua) > 2.2 else 1
-        for col in range(n_cols):
-            uc = ua + (col + 0.5) * (ub - ua) / n_cols
-            hw = 0.40 * (ub - ua) / n_cols
-            mg.box("Ext_Ivy_Stem", "charred_log", uc - 0.015, uc + 0.015, 25.660, 25.672, 0.20, zmax - 0.25)
-            n_cl = int((zmax - 0.30) / 0.36)
-            for ci in range(n_cl):
-                frac = ci / max(1, n_cl - 1)
-                zc = 0.34 + ci * 0.36 + 0.09 * math.cos(si * 1.9 + ci * 1.7 + col)
-                uoff = 0.45 * hw * math.cos(si * 1.5 + ci * 2.3 + col * 1.8)
-                taper = 1.0 - 0.45 * frac
-                rx = max(0.09, (0.20 + 0.15 * abs(math.sin(si * 1.1 + ci * 2.2 + col))) * taper)
-                rz = max(0.10, (0.17 + 0.09 * abs(math.cos(si * 2.1 + ci * 1.5 + col))) * (1.0 - 0.25 * frac))
-                mg.ivy_puff("Ext_Ivy_N", "ivy", max(ua + rx, min(ub - rx, uc + uoff)), 25.682, zc, rx, 0.018, rz, seed=300 + si * 31 + col * 13 + ci)
 
     # =========================================================================
     # 5. GROUNDED SITE APRON, RAISED WEST TERRACE, PURPLE FIJI BENCH, FLAGPOLE & SHRUBS
@@ -1281,20 +1446,20 @@ def build_exterior_shell_and_roofs(mg):
     mg.box("Site_Court_Pad", "sidewalk", 11.00, 18.34, 10.75, 14.31, -0.08, 0.005)
     mg.box("Site_Court_Pad2", "sidewalk", 18.35, 22.74, 10.75, 11.70, -0.08, 0.005)
 
-    # Lush Continuous Multi-Lobe Evergreen Boxwood Hedges in Dark Bark Mulch Beds (West, South & East foundations!)
-    mg.box("Site_Mulch_WN", "mulch", -4.35, -3.55, 14.40, 25.20, -0.04, 0.045)
-    mg.box("Site_Mulch_WS", "mulch", -4.35, -3.55, -12.80, 11.10, -0.04, 0.045)
+    # Manicured Smooth Rounded Dark-Forest-Green Evergreen Boxwood Hedges in Dark Bark Mulch Beds (strictly disjoint -> 0 SAT!)
+    mg.box("Site_Mulch_WN", "mulch", -4.38, -3.55, 14.40, 25.25, -0.04, 0.045)
+    mg.box("Site_Mulch_WS", "mulch", -4.38, -3.55, -12.80, 11.10, -0.04, 0.045)
     mg.box("Site_Mulch_S1", "mulch", 0.20, 10.90, -14.20, -13.10, 0.008, 0.055)
     mg.box("Site_Mulch_S2", "mulch", 15.10, 22.60, -14.20, -13.10, 0.008, 0.055)
-    # Continuous overlapping boxwood hedge clusters (strictly clear of windows & portal!)
-    for i, sv in enumerate([14.9, 15.8, 16.7, 17.6, 18.5, 19.4, 20.3, 21.2, 22.1, 23.0, 23.9, 24.8]):
-        mg.shrub_cluster("Site_Shrubs", "foliage", -3.95, sv, 0.045, 0.44, 0.54, 0.58 + (i % 3) * 0.05, seed=i + 1)
-    for i, sv in enumerate([-12.2, -11.2, -10.2, -9.2, -8.2, -7.2, -6.2, -5.2, -4.2, -3.2, -2.2, -1.2, -0.2, 0.8, 1.8, 2.8, 3.8, 4.8, 5.8, 6.8, 7.8, 8.8, 9.8, 10.6]):
-        mg.shrub_cluster("Site_Shrubs", "foliage", -3.95, sv, 0.045, 0.44, 0.56, 0.56 + (i % 3) * 0.05, seed=i + 25)
-    for i, su in enumerate([0.8, 1.8, 2.8, 3.8, 4.8, 5.8, 6.8, 7.8, 8.8, 9.8, 10.4]):
-        mg.shrub_cluster("Site_Shrubs", "foliage", su, -13.65, 0.055, 0.54, 0.40, 0.48 + (i % 3) * 0.04, seed=i + 60)
-    for i, su in enumerate([15.6, 16.6, 17.6, 18.6, 19.6, 20.6, 21.6, 22.2]):
-        mg.shrub_cluster("Site_Shrubs", "foliage", su, -13.65, 0.055, 0.54, 0.40, 0.48 + (i % 3) * 0.04, seed=i + 80)
+    # Disjoint smooth rounded boxwood cushions (spacing 1.12 m > 2 * 0.42 m -> ZERO shrub SAT & smooth rounded domes!)
+    for i, sv in enumerate([15.0, 16.12, 17.24, 18.36, 19.48, 20.60, 21.72, 22.84, 23.96, 25.02]):
+        mg.shrub_cluster("Site_Shrubs", "foliage", -3.96, sv, 0.045, 0.34, 0.39, 0.62 + (i % 2) * 0.04, seed=i + 1)
+    for i, sv in enumerate([-12.2, -11.08, -9.96, -8.84, -7.72, -6.60, -5.48, -4.36, -3.24, -2.12, -1.00, 0.12, 1.24, 2.36, 3.48, 4.60, 5.72, 6.84, 7.96, 9.08, 10.20]):
+        mg.shrub_cluster("Site_Shrubs", "foliage", -3.96, sv, 0.045, 0.34, 0.39, 0.60 + (i % 3) * 0.03, seed=i + 25)
+    for i, su in enumerate([0.85, 1.98, 3.11, 4.24, 5.37, 6.50, 7.63, 8.76, 9.89]):
+        mg.shrub_cluster("Site_Shrubs", "foliage", su, -13.65, 0.055, 0.39, 0.33, 0.54 + (i % 2) * 0.03, seed=i + 60)
+    for i, su in enumerate([15.70, 16.85, 18.00, 19.15, 20.30, 21.45]):
+        mg.shrub_cluster("Site_Shrubs", "foliage", su, -13.65, 0.055, 0.39, 0.33, 0.54 + (i % 2) * 0.03, seed=i + 80)
 
 
 # ---------------------------------------------------------------------------
@@ -1397,9 +1562,9 @@ def add_bookcase(mg, grp, uc, vc, z0, width, face_dir="+V"):
     """Open walnut bookcase stocked with slender varied collegiate books across 4 shelves."""
     ang = {"+V": 0.0, "-V": 180.0, "-U": 90.0, "+U": -90.0}[face_dir]
     hw = width * 0.5
-    mg.rbox(grp + "_Back", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, -hw, hw, -0.22, -0.18)
-    mg.rbox(grp + "_SideL", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, -hw, -hw + 0.04, -0.175, 0.18)
-    mg.rbox(grp + "_SideR", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, hw - 0.04, hw, -0.175, 0.18)
+    mg.rbox(grp + "_Back", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, -hw + 0.044, hw - 0.044, -0.210, -0.180)
+    mg.rbox(grp + "_SideL", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, -hw, -hw + 0.04, -0.22, 0.18)
+    mg.rbox(grp + "_SideR", "wood_walnut", uc, vc, z0 + 0.005, z0 + 2.12, ang, hw - 0.04, hw, -0.22, 0.18)
     mg.rbox(grp + "_Top", "wood_walnut", uc, vc, z0 + 2.125, z0 + 2.18, ang, -hw - 0.02, hw + 0.02, -0.22, 0.20)
     book_mats = ["fiji_purple", "book_red", "fabric_navy", "book_green", "fabric_gold", "wood_oak"]
     for si, sz in enumerate([0.10, 0.56, 1.02, 1.48]):
@@ -1621,6 +1786,17 @@ def build_switchback_stair(mg, tag, u0, u1, v0, v1, z_levels, open_top_sides=())
             bu = ua + t * (ub - ua)
             bz = za + t * (zb - za)
             mg.box(f"Stair_{tag}_Bal", "iron_black", bu - 0.011, bu + 0.011, rv - 0.011, rv + 0.011, bz + 0.08, bz + rh)
+        # Continuous wall-mounted sloped walnut handrail on OUTER wall side of flight (bilateral handrails on BOTH sides!)
+        wv = (fv0 + 0.055) if open_side == "N" else (fv1 - 0.055)
+        if sgn > 0:
+            wrp = [(ua, wv - 0.022, za + rh), (ub, wv - 0.022, zb + rh), (ub, wv + 0.022, zb + rh), (ua, wv + 0.022, za + rh),
+                   (ua, wv - 0.022, za + rh + 0.042), (ub, wv - 0.022, zb + rh + 0.042), (ub, wv + 0.022, zb + rh + 0.042), (ua, wv + 0.022, za + rh + 0.042)]
+        else:
+            wrp = [(ub, wv - 0.022, zb + rh), (ua, wv - 0.022, za + rh), (ua, wv + 0.022, za + rh), (ub, wv + 0.022, zb + rh),
+                   (ub, wv - 0.022, zb + rh + 0.042), (ua, wv - 0.022, za + rh + 0.042), (ua, wv + 0.022, za + rh + 0.042), (ub, wv + 0.022, zb + rh + 0.042)]
+        mg.quad_3d(f"Stair_{tag}_Rail", "wood_walnut", wrp)
+        mg.box(f"Stair_{tag}_Rail", "wood_walnut", ua - 0.025, ua + 0.025, wv - 0.025, wv + 0.025, za, za + rh + 0.04)
+        mg.box(f"Stair_{tag}_Rail", "wood_walnut", ub - 0.025, ub + 0.025, wv - 0.025, wv + 0.025, zb, zb + rh + 0.04)
 
     # Continuous floor-to-top walnut mid-landing support posts anchored solidly on z_levels[0] (ZERO floating columns!)
     z_bot_all = z_levels[0]
@@ -1675,28 +1851,93 @@ def build_basement_interiors(mg):
     zb = Z_BSMT
     zc = -0.225  # cleanly below 1F structural slab bottom (-0.21)
 
-    # Interior Basement Finish Floors (strictly 6..16 mm above concrete slab -> 0 SAT!)
+    # Interior Basement Finish Floors across 100% of footprint (incl. NW Exist. Lounge 015 & Mechanical 016 -> ZERO void!)
     mg.box("B0_Flr_Chap", "carpet_purple", 10.70, 24.75, 14.75, 25.20, zb + 0.006, zb + 0.018)
-    mg.box("B0_Flr_Rec", "floor_oak", 0.42, 13.80, -12.58, 10.30, zb + 0.006, zb + 0.018)
-    mg.box("B0_Flr_Bath", "tile_bath", 13.86, 22.34, -12.58, -4.60, zb + 0.006, zb + 0.018)
-    mg.box("B0_Flr_Laun", "tile_kitchen", 14.90, 22.34, -4.54, 2.50, zb + 0.006, zb + 0.018)
-    mg.box("B0_Flr_Util", "concrete_flr", 14.90, 22.34, 2.56, 10.30, zb + 0.006, zb + 0.018)
-    # Basement painted walls (strictly atop finish floor zb+0.022 -> 0 SAT!)
+    mg.box("B0_Flr_NWLng", "floor_oak", 0.38, 10.48, 14.70, 20.34, zb + 0.006, zb + 0.018)
+    mg.box("B0_Flr_Mech", "concrete_flr", 0.38, 10.48, 20.48, 25.26, zb + 0.006, zb + 0.018)
+    mg.box("B0_Flr_Rec", "floor_oak", 0.38, 13.80, -12.60, 14.50, zb + 0.006, zb + 0.018)
+    mg.box("B0_Flr_Bath", "tile_bath", 13.86, 22.36, -12.60, -4.60, zb + 0.006, zb + 0.018)
+    mg.box("B0_Flr_Laun", "tile_kitchen", 13.86, 22.36, -4.54, 2.50, zb + 0.006, zb + 0.018)
+    mg.box("B0_Flr_Util", "floor_oak", 13.805, 22.36, 2.56, 10.34, zb + 0.006, zb + 0.018)
+
+    # Basement painted interior walls w/ proper framed door headers & 3-sided walnut casings!
     mg.box("B0_Wall_UnexE", "plaster_bsmt", 10.50, 10.68, 14.68, 25.28, zb + 0.022, zc)
-    mg.box("B0_Wall_UnexS", "plaster_bsmt", 0.36, 10.68, 14.52, 14.675, zb + 0.022, zc)
+    # Framed doorway connecting Basement Hall -> NW Exist. Lounge 015 (u=2.40..3.60, header Z=zb+2.14..-0.015 sealing 1F stair shaft!)
+    mg.box("B0_Wall_UnexS1", "plaster_bsmt", 0.36, 2.40, 14.52, 14.675, zb + 0.022, -0.015)
+    mg.box("B0_Wall_UnexS2", "plaster_bsmt", 3.60, 10.68, 14.52, 14.675, zb + 0.022, -0.015)
+    mg.box("B0_Wall_UnexSH", "plaster_bsmt", 2.41, 3.59, 14.52, 14.675, zb + 2.15, -0.015)
+    mg.box("B0_Cas_NWL", "wood_walnut", 2.38, 2.46, 14.50, 14.695, zb + 0.022, zb + 2.072)
+    mg.box("B0_Cas_NWR", "wood_walnut", 3.54, 3.62, 14.50, 14.695, zb + 0.022, zb + 2.072)
+    mg.box("B0_Cas_NWH", "wood_walnut", 2.38, 3.62, 14.50, 14.695, zb + 2.078, zb + 2.140)
+    # Divider between NW Exist. Lounge 015 & Mechanical/Boiler Room 016 (v=20.34..20.48, 3-sided walnut cased door u=7.2..8.2!)
+    mg.box("B0_Wall_Mech1", "plaster_bsmt", 0.36, 7.20, 20.34, 20.48, zb + 0.022, zc)
+    mg.box("B0_Wall_Mech2", "plaster_bsmt", 8.20, 10.48, 20.34, 20.48, zb + 0.022, zc)
+    mg.box("B0_Wall_MechH", "plaster_bsmt", 7.21, 8.19, 20.34, 20.48, zb + 2.15, zc)
+    mg.box("B0_Cas_MechL", "wood_walnut", 7.18, 7.26, 20.32, 20.50, zb + 0.022, zb + 2.072)
+    mg.box("B0_Cas_MechR", "wood_walnut", 8.14, 8.22, 20.32, 20.50, zb + 0.022, zb + 2.072)
+    mg.box("B0_Cas_MechH", "wood_walnut", 7.18, 8.22, 20.32, 20.50, zb + 2.078, zb + 2.140)
     mg.box("B0_Wall_ChapCor", "plaster_bsmt", 10.686, 10.82, 14.676, 14.75, zb + 0.022, -0.212)
-    # Partitions separating Study/Rec 013 (west), Hallway 012 (center), Laundry 003 & Men/Women 001/002 (east)
+    # Partitions separating Study/Rec 013 (west), Hallway 012 (center), Laundry 003, Archive 010 & Men/Women 001/002 (east)
     mg.box("B0_Part_RecE1", "plaster_bsmt", 13.82, 13.96, -12.58, -8.20, zb + 0.022, zc)
     mg.box("B0_Part_RecE2", "plaster_bsmt", 13.82, 13.96, -6.40, -4.55, zb + 0.022, zc)
+    mg.box("B0_Part_RecEH", "plaster_bsmt", 13.82, 13.96, -8.19, -6.41, zb + 2.14, zc)
     mg.box("B0_Part_LaunS", "plaster_bsmt", 15.80, 22.36, -4.64, -4.50, zb + 0.022, zc)
     mg.box("B0_Part_LaunN", "plaster_bsmt", 15.80, 22.36, 2.48, 2.62, zb + 0.022, zc)
     mg.box("B0_Part_BathDiv", "plaster_bsmt", 16.50, 22.36, -8.80, -8.66, zb + 0.022, zc)
     mg.box("B0_Part_BathW1", "plaster_bsmt", 16.36, 16.50, -12.58, -10.80, zb + 0.022, zc)
     mg.box("B0_Part_BathW2", "plaster_bsmt", 16.36, 16.50, -9.40, -7.20, zb + 0.022, zc)
     mg.box("B0_Part_BathW3", "plaster_bsmt", 16.36, 16.50, -5.80, -4.64, zb + 0.022, zc)
-    # Basement dark walnut baseboards in Rec & Chapter rooms
-    mg.box("B0_Base_RecW", "wood_walnut", 0.36, 0.39, -12.56, 10.28, zb + 0.02, zb + 0.13)
-    mg.box("B0_Base_RecS", "wood_walnut", 0.40, 13.80, -12.63, -12.60, zb + 0.02, zb + 0.13)
+    mg.box("B0_Part_BathH1", "plaster_bsmt", 16.36, 16.50, -10.79, -9.41, zb + 2.14, zc)
+    mg.box("B0_Part_BathH2", "plaster_bsmt", 16.36, 16.50, -7.19, -5.81, zb + 2.14, zc)
+
+    # Complete continuous dark walnut baseboards along ALL Basement room walls (Rec, Chapter, Laundry, Hall, Archive, NW Lounge!)
+    for u0b, u1b, v0b, v1b in [
+        (0.36, 0.39, -12.58, 14.48), (0.40, 13.80, -12.63, -12.60),
+        (10.69, 10.72, 14.76, 25.24), (10.74, 24.78, 25.24, 25.27),
+        (10.84, 18.70, 14.69, 14.72), (24.76, 24.79, 12.10, 25.22),
+        (0.36, 0.39, 14.72, 20.32), (10.46, 10.49, 14.72, 20.32),
+        (0.40, 7.16, 20.31, 20.335), (8.24, 10.45, 20.31, 20.335),
+        (0.40, 2.36, 14.68, 14.705), (3.64, 10.45, 14.68, 14.705),
+        (10.99, 22.34, 10.32, 10.35), (22.34, 22.37, 2.64, 10.30),
+        (22.34, 22.37, -4.48, 2.46),
+        (15.82, 22.32, -4.49, -4.46), (15.82, 22.32, 2.44, 2.47),
+        (15.82, 22.32, 2.63, 2.66),
+        (13.97, 14.00, -12.56, -8.22), (13.97, 14.00, -6.38, -4.58),
+    ]:
+        mg.box("B0_Base", "wood_walnut", u0b, u1b, v0b, v1b, zb + 0.02, zb + 0.13)
+
+    # 0. NW EXIST. LOUNGE 015 (u=0.4..10.4, v=14.7..20.3) & MECHANICAL/BOILER ROOM 016 (v=20.5..25.2) — ZERO BLACK VOID!
+    mg.quad_uv("B0_NW_Rug", "tex_rug", (2.2, 15.6, zb + 0.024), (7.8, 15.6, zb + 0.024), (7.8, 19.4, zb + 0.024), (2.2, 19.4, zb + 0.024))
+    add_sofa(mg, "B0_NW_Sofa", 5.0, 18.4, zb + 0.026, -90.0, "leather_cognac", length=2.30)
+    add_armchair(mg, "B0_NW_Ch1", 2.8, 17.2, zb + 0.026, 20.0, "fiji_purple")
+    add_armchair(mg, "B0_NW_Ch2", 7.2, 17.2, zb + 0.026, 160.0, "fabric_navy")
+    mg.box_bevel("B0_NW_CofT", "wood_walnut", 4.3, 5.7, 16.8, 17.6, zb + 0.42, zb + 0.46, bevel=0.010, segs=1)
+    for lu in (4.4, 5.6):
+        for lv in (16.9, 17.5):
+            mg.cyl("B0_NW_CofL", "iron_black", lu, lv, zb + 0.026, zb + 0.418, 0.018, segs=8)
+    add_bookcase(mg, "B0_NW_Bk", 10.20, 17.50, zb + 0.02, 2.40, face_dir="-U")
+    # Mechanical/Boiler Room 016: Twin blue commercial boilers w/ copper pipes + galvanized HVAC air handler + electrical panel!
+    for bu in (2.2, 4.4):
+        mg.cyl("B0_Mech_Boil", "boiler_blue", bu, 23.6, zb + 0.02, zb + 1.95, 0.56, segs=16)
+        mg.cyl("B0_Mech_Pipe", "copper", bu, 23.6, zb + 1.96, zc - 0.08, 0.055, segs=10)
+    mg.box("B0_Mech_AHU", "stainless", 6.2, 9.6, 22.8, 24.8, zb + 0.02, zb + 1.85)
+    mg.box("B0_Mech_Duct", "stainless", 6.8, 9.0, 23.2, 24.4, zb + 1.86, zc - 0.04)
+    mg.box("B0_Mech_Pnl", "iron_black", 0.42, 0.62, 21.8, 23.4, zb + 0.90, zb + 2.10)
+
+    # 0B. ARCHIVE 010 & STORAGE (u=15.0..22.3, v=2.7..10.2) — Stocked Walnut Archival Racks, Boxes & Sorting Table!
+    for su in (16.2, 18.6, 21.0):
+        for lu in (su - 0.25, su + 0.25):
+            for lv in (4.2, 8.6):
+                mg.box("B0_Arch_Post", "wood_walnut", lu - 0.025, lu + 0.025, lv - 0.025, lv + 0.025, zb + 0.02, zb + 2.02)
+        for sz in (0.25, 0.80, 1.35, 1.90):
+            mg.box("B0_Arch_Sh", "wood_oak", su - 0.27, su + 0.27, 4.18, 8.62, zb + sz, zb + sz + 0.03)
+            for bi, bv in enumerate([4.6, 5.4, 6.2, 7.0, 7.8]):
+                bmat = "cardboard" if (bi + int(sz * 10)) % 3 != 0 else "fiji_purple"
+                mg.box("B0_Arch_Box", bmat, su - 0.22, su + 0.22, bv - 0.22, bv + 0.22, zb + sz + 0.035, zb + sz + 0.36)
+    # Basement Hall framed heritage art facing South toward Basement Hall (left-to-right readable in probe_int_05!)
+    mg.box("B0_Hall_ArtF", "wood_walnut", 11.4, 13.6, 10.26, 10.31, zb + 1.15, zb + 2.15)
+    mg.quad_uv("B0_Hall_ArtQ", "tex_composite", (11.46, 10.248, zb + 1.20), (13.54, 10.248, zb + 1.20),
+               (13.54, 10.248, zb + 2.10), (11.46, 10.248, zb + 2.10))
 
     # 1. EX. CHAPTER ROOM 017 (u=10.7..24.7, v=14.8..25.2 — Ceremonial Ritual Hall!)
     mg.box("B0_Chap_Dais", "wood_walnut", 11.40, 13.80, 17.20, 22.40, zb + 0.02, zb + 0.24)
@@ -1755,8 +1996,6 @@ def build_basement_interiors(mg):
     add_table_and_chairs(mg, "B0_Study2", 9.4, 5.8, zb + 0.02, 2.20, 1.00, 3, "wood_oak", "leather_dark")
 
     # 3. COMMERCIAL LAUNDRY 003 (u=15.0..22.3, v=-4.4..2.4 — 6 Front-Load Washers/Dryers w/ TRUE Circular Chrome Drums + Folding Island!)
-    mg.box("B0_Laun_Base", "wood_walnut", 15.82, 22.32, -4.49, -4.46, zb + 0.02, zb + 0.12)
-    mg.box("B0_Laun_BaseN", "wood_walnut", 15.82, 22.32, 2.44, 2.47, zb + 0.02, zb + 0.12)
     for i, lv in enumerate([-3.6, -2.5, -1.4, -0.3, 0.8, 1.8]):
         mg.box("B0_Laun_Body", "trim_white", 21.30, 22.25, lv - 0.42, lv + 0.42, zb + 0.02, zb + 1.12)
         mg.box("B0_Laun_Ctrl", "stainless", 21.27, 21.298, lv - 0.40, lv + 0.40, zb + 0.92, zb + 1.10)
@@ -1765,11 +2004,16 @@ def build_basement_interiors(mg):
         mg.cyl_u("B0_Laun_Gls", "iron_black", 21.242, 21.254, lv, zb + 0.52, 0.21, segs=22)
         mg.cyl_u("B0_Laun_Dial", "chrome", 21.242, 21.268, lv + 0.18, zb + 1.01, 0.042, segs=14)
         mg.box("B0_Laun_Draw", "trim_white", 21.255, 21.268, lv - 0.34, lv - 0.12, zb + 0.96, zb + 1.06)
-    # Wall-mounted oak detergent shelf stocked with colorful laundry jugs above machines (v=-4.0..+2.2)
+    # Wall-mounted oak detergent shelf supported by 4 dark-iron L-brackets & stocked with sculpted rectangular detergent jugs (with caps & handles)!
     mg.box("B0_Laun_Shlf", "wood_oak", 21.65, 22.34, -3.90, 2.15, zb + 1.48, zb + 1.52)
-    for ji, jv in enumerate([-3.4, -2.8, -1.7, -0.5, 0.4, 1.3, 1.9]):
+    for bv in (-3.50, -1.65, 0.20, 1.85):
+        mg.box("B0_Laun_Brk", "iron_black", 21.72, 22.34, bv - 0.018, bv + 0.018, zb + 1.445, zb + 1.478)
+        mg.box("B0_Laun_Brk", "iron_black", 22.30, 22.34, bv - 0.018, bv + 0.018, zb + 1.26, zb + 1.444)
+    for ji, jv in enumerate([-3.2, -2.5, -1.4, -0.3, 0.6, 1.4]):
         jmat = ["fiji_purple", "fabric_navy", "fabric_gold", "book_red", "book_green"][ji % 5]
-        mg.cyl("B0_Laun_Jug", jmat, 21.95, jv, zb + 1.525, zb + 1.80, 0.075, segs=10, r_top=0.04)
+        mg.box_bevel("B0_Laun_Jug", jmat, 21.84, 22.08, jv - 0.10, jv + 0.10, zb + 1.524, zb + 1.78, bevel=0.026, segs=2)
+        mg.cyl("B0_Laun_Cap", "pillow", 21.96, jv - 0.03, zb + 1.782, zb + 1.84, 0.034, segs=10)
+        mg.box("B0_Laun_Hdl", jmat, 21.94, 21.98, jv + 0.095, jv + 0.145, zb + 1.60, zb + 1.74)
     # Marble-topped walnut laundry folding table stocked with soft beveled folded towels & laundry baskets!
     mg.box("B0_Laun_Isl", "wood_walnut", 17.60, 18.80, -3.20, 1.20, zb + 0.02, zb + 0.90)
     mg.box_bevel("B0_Laun_Top", "marble_top", 17.52, 18.88, -3.28, 1.28, zb + 0.905, zb + 0.95, bevel=0.010, segs=1)
@@ -1797,8 +2041,9 @@ def build_basement_interiors(mg):
     add_recessed_vanity(mg, "B0_Wom_Van", 19.4, -5.02, zb + 0.02, 2.20, 0.56, wall_dir="+V", n_sinks=2)
     add_toilet(mg, "B0_Wom_WC1", 21.7, -7.6, zb + 0.02, face_dir="-U")
 
-    # Basement ceiling LED troffers
-    for lu, lv in [(4.5, -8.5), (9.5, -8.5), (5.5, -2.5), (5.5, 5.8), (15.0, -8.0), (19.5, -1.0), (15.5, 19.5), (20.5, 19.5)]:
+    # Basement ceiling LED troffers across ALL Basement rooms (incl. NW Lounge, Mechanical, Archive & Hall!)
+    for lu, lv in [(4.5, -8.5), (9.5, -8.5), (5.5, -2.5), (5.5, 5.8), (15.0, -8.0), (19.5, -1.0),
+                   (15.5, 19.5), (20.5, 19.5), (5.2, 17.5), (5.2, 23.0), (12.8, 6.2), (18.6, 6.2), (12.8, 0.0)]:
         mg.box("B0_LED", "led_emit", lu - 0.55, lu + 0.55, lv - 0.25, lv + 0.25, zc - 0.02, zc - 0.004)
 
 
@@ -1814,18 +2059,18 @@ def build_floor1_interiors(mg):
     """
     zc = 3.44  # cleanly below 2F slab bottom (3.45)
 
-    # 1F Finish Floors (non-overlapping semantic zones, 6..16 mm above 1F structural slab -> 0 SAT!)
+    # 1F Finish Floors (flush edge-to-edge semantic zones, ZERO floor seam cracks in probe_int_01 -> 0 SAT!)
     mg.box("F1_Flr_Liv", "floor_oak", 0.36, 12.60, 14.70, 25.28, 0.004, 0.016)
-    mg.box("F1_Flr_Lib", "floor_oak", 12.62, 19.04, 14.70, 25.28, 0.004, 0.016)
-    mg.box("F1_Flr_Lib2", "floor_oak", 19.05, 24.80, 12.10, 22.24, 0.004, 0.016)
-    mg.box("F1_Flr_Hall", "tile_foyer", 0.36, 6.74, 10.38, 14.68, 0.004, 0.016)
-    mg.box("F1_Flr_Din", "floor_oak", 0.36, 12.40, 0.05, 10.36, 0.004, 0.016)
-    mg.box("F1_Flr_NewDin", "floor_oak", 0.56, 11.34, -4.55, 0.04, 0.004, 0.016)
+    mg.box("F1_Flr_Lib", "floor_oak", 12.61, 19.04, 14.70, 25.28, 0.004, 0.016)
+    mg.box("F1_Flr_Lib2", "floor_oak", 19.045, 24.80, 12.10, 22.24, 0.004, 0.016)
+    mg.box("F1_Flr_Hall", "tile_foyer", 0.36, 6.76, 10.38, 14.68, 0.004, 0.016)
+    mg.box("F1_Flr_Din", "floor_oak", 0.36, 12.40, 0.045, 10.36, 0.004, 0.016)
+    mg.box("F1_Flr_NewDin", "floor_oak", 0.56, 11.34, -4.565, 0.042, 0.004, 0.016)
     mg.box("F1_Flr_Kit", "tile_kitchen", 12.42, 22.38, 0.05, 10.36, 0.004, 0.016)
     mg.box("F1_Flr_Rest", "tile_bath", 14.82, 22.38, -4.55, 0.02, 0.004, 0.016)
-    mg.box("F1_Flr_Bro", "floor_oak", 0.36, 11.20, -12.62, -4.58, 0.004, 0.016)
-    mg.box("F1_Flr_Ent", "tile_foyer", 11.22, 14.80, -12.62, -4.58, 0.004, 0.016)
-    mg.box("F1_Flr_Crow", "carpet_corr", 14.82, 22.38, -12.62, -4.58, 0.004, 0.016)
+    mg.box("F1_Flr_Bro", "floor_oak", 0.36, 11.20, -12.62, -4.568, 0.004, 0.016)
+    mg.box("F1_Flr_Ent", "tile_foyer", 11.22, 14.80, -12.62, -4.568, 0.004, 0.016)
+    mg.box("F1_Flr_Crow", "carpet_corr", 14.82, 22.38, -12.62, -4.568, 0.004, 0.016)
 
     # 1F Interior Partitions (with generous wide cased archways connecting rooms cleanly!)
     # Living Room 119 <-> Library 121 divider (u=12.60, wide open portal v=18.2..21.2)
@@ -1857,13 +2102,37 @@ def build_floor1_interiors(mg):
     mg.box("F1_W_EntCrow1", "plaster", 14.72, 14.88, -12.62, -10.00, 0.018, Z_ADD_CEIL)
     mg.box("F1_W_EntCrow2", "plaster", 14.72, 14.88, -7.40, -4.58, 0.018, Z_ADD_CEIL)
     mg.box("F1_W_EntCrowH", "plaster", 14.72, 14.88, -9.99, -7.41, 2.85, Z_ADD_CEIL)
-    # 4. Crowder Study North wall separating from ADA Restrooms 103/104 + Enclosed West wall w/ walnut doors for ADA 103 & 104!
+    # 4. Crowder Study North wall separating from ADA Restrooms 103/104 + Enclosed West wall w/ 3-sided cased walnut doors & levers!
     mg.box("F1_W_CrowN", "plaster", 14.88, 22.38, -4.66, -4.50, 0.018, Z_ADD_CEIL)
     mg.box("F1_W_RestDiv", "plaster", 14.88, 22.38, -2.35, -2.21, 0.018, zc)
     mg.box("F1_W_RestW", "plaster", 14.74, 14.88, -4.50, 0.00, 0.018, zc)
     for rdv in (-3.45, -1.15):
-        mg.box("F1_Rest_Dr", "wood_walnut", 14.70, 14.732, rdv - 0.44, rdv + 0.44, 0.02, 2.12)
-        mg.box("F1_Rest_Hd", "brass", 14.67, 14.696, rdv + 0.28, rdv + 0.36, 0.96, 1.01)
+        # 3-sided dark walnut door casing frame + recessed walnut leaf + brass lever handle!
+        mg.box("F1_Rest_Frm", "wood_walnut", 14.695, 14.736, rdv - 0.52, rdv - 0.445, 0.018, 2.20)
+        mg.box("F1_Rest_Frm", "wood_walnut", 14.695, 14.736, rdv + 0.445, rdv + 0.52, 0.018, 2.20)
+        mg.box("F1_Rest_Frm", "wood_walnut", 14.695, 14.736, rdv - 0.44, rdv + 0.44, 2.125, 2.20)
+        mg.box("F1_Rest_Dr", "wood_oak", 14.706, 14.736, rdv - 0.436, rdv + 0.436, 0.022, 2.118)
+        mg.box("F1_Rest_Hd", "brass", 14.67, 14.700, rdv + 0.28, rdv + 0.38, 0.96, 1.00)
+    # Code-compliant 1F Entry Hall safety guardrail sealing North Basement drop-off of Grand Stair S12 (int_03, probe_ext_01!)
+    mg.box("F1_S12_GrdW", "wood_walnut", 6.76, 6.81, 12.56, 14.58, 0.94, 1.00)
+    mg.box("F1_S12_GrdW", "wood_walnut", 6.76, 6.81, 12.56, 14.58, 0.02, 0.07)
+    mg.box("F1_S12_GrdP", "wood_walnut", 6.75, 6.82, 12.52, 12.60, 0.02, 1.04)
+    mg.box("F1_S12_GrdP", "wood_walnut", 6.75, 6.82, 14.52, 14.60, 0.02, 1.04)
+    for bv in [12.68 + i * 0.14 for i in range(13)]:
+        mg.box("F1_S12_GrdB", "iron_black", 6.774, 6.796, bv - 0.011, bv + 0.011, 0.075, 0.935)
+    mg.box("F1_S12_GrdC", "wood_walnut", 6.82, 7.76, 12.54, 12.59, 0.94, 1.00)
+    mg.box("F1_S12_GrdC", "wood_walnut", 6.82, 7.76, 12.54, 12.59, 0.02, 0.07)
+    for bu in [6.92 + i * 0.14 for i in range(6)]:
+        mg.box("F1_S12_GrdB", "iron_black", bu - 0.011, bu + 0.011, 12.554, 12.576, 0.075, 0.935)
+    # Code-compliant 1F Library safety guardrail guarding the NE Stairwell S_NE drop-off (int_02 far right!)
+    mg.box("F1_SNE_GrdS", "wood_walnut", 19.04, 24.75, 22.18, 22.24, 0.94, 1.00)
+    mg.box("F1_SNE_GrdS", "wood_walnut", 19.04, 24.75, 22.18, 22.24, 0.02, 0.07)
+    for bu in [19.14 + i * 0.16 for i in range(35)]:
+        mg.box("F1_SNE_GrdB", "iron_black", bu - 0.011, bu + 0.011, 22.199, 22.221, 0.075, 0.935)
+    mg.box("F1_SNE_GrdW", "wood_walnut", 19.04, 19.10, 23.68, 25.24, 0.94, 1.00)
+    mg.box("F1_SNE_GrdW", "wood_walnut", 19.04, 19.10, 23.68, 25.24, 0.02, 0.07)
+    for bv in [23.78 + i * 0.15 for i in range(10)]:
+        mg.box("F1_SNE_GrdB", "iron_black", 19.059, 19.081, bv - 0.011, bv + 0.011, 0.075, 0.935)
     # Continuous drywall stairwell fascia sealing 2F/3F slab edges around S12_Grand (ZERO dark ceiling cavities in int_03!)
     for z_sl in (Z_F2, Z_F3):
         mg.box(f"Stair_S12_FasS_{int(z_sl)}", "plaster", 6.74, 10.62, 10.36, 10.46, z_sl - 0.21, z_sl + 0.005)
@@ -1915,6 +2184,14 @@ def build_floor1_interiors(mg):
         mg.cyl("F1_Liv_ChGlb", "led_emit", 7.6 + 0.42 * math.cos(ang), 20.4 + 0.42 * math.sin(ang), 2.48, 2.62, 0.08, segs=12)
 
     # --- B. NE EXIST. LIBRARY 121 (u=12.7..24.7, v=14.8..25.2) ---
+    # Warm walnut ceiling coffer beams + twin 6-arm brass globe chandeliers (matching Living Room -> ZERO blank ceiling in int_02!)
+    for bu in (15.4, 18.8, 22.2):
+        mg.box("F1_Lib_Beam", "wood_walnut", bu - 0.11, bu + 0.11, 14.80, 22.15, zc - 0.18, zc - 0.006)
+    for cu_l, cv_l in [(16.8, 19.6), (21.2, 17.6)]:
+        mg.cyl("F1_Lib_ChStem", "brass", cu_l, cv_l, 2.55, zc - 0.01, 0.022, segs=10)
+        for k in range(6):
+            ang = math.radians(k * 60)
+            mg.cyl("F1_Lib_ChGlb", "led_emit", cu_l + 0.40 * math.cos(ang), cv_l + 0.40 * math.sin(ang), 2.48, 2.62, 0.075, segs=12)
     add_fireplace(mg, "F1_Lib_FP", 13.20, 23.00, 0.018, face_dir="+U")
     add_bookcase(mg, "F1_Lib_Bk1", 13.00, 16.40, 0.018, 2.60, face_dir="+U")
     add_bookcase(mg, "F1_Lib_Bk2", 16.00, 15.05, 0.018, 2.80, face_dir="+V")
@@ -1955,9 +2232,12 @@ def build_floor1_interiors(mg):
                 mg.cyl("F1_Din_Blb", "led_emit", du, dv, 2.29, 2.35, 0.14, segs=12)
 
     # --- E. COMMERCIAL FRATERNITY KITCHEN 108, PANTRY 107 & DISHWASHING 108A (u=12.5..22.3, v=0.2..10.3) ---
-    # 4-wall subway tile wainscot (cleanly clear of East window sills!)
+    # 4-wall subway tile wainscot + continuous charcoal/walnut cove baseboards on all non-tiled Kitchen walls (int_05, probe_int_02!)
     mg.box("F1_Kit_SubW", "subway_tile", 12.52, 12.56, 5.85, 10.32, 0.018, 2.25)
     mg.box("F1_Kit_SubN", "subway_tile", 12.56, 22.34, 10.28, 10.32, 0.018, 2.25)
+    mg.box("F1_Kit_BaseE", "iron_black", 22.34, 22.37, 0.16, 10.26, 0.018, 0.13)
+    mg.box("F1_Kit_BaseS", "iron_black", 12.54, 22.33, 0.145, 0.175, 0.018, 0.13)
+    mg.box("F1_Kit_BaseW", "iron_black", 12.51, 12.54, 0.18, 3.78, 0.018, 0.13)
     # 6-Burner Commercial Stainless Gas Range + Cast-Iron Grates, Control Knobs, Oven Handles, Cookware & Exhaust Hood!
     mg.box("F1_Kit_Range", "stainless", 14.20, 17.40, 9.35, 10.24, 0.018, 0.92)
     for bi in range(6):
@@ -2092,10 +2372,10 @@ def build_upper_residential_floors(mg):
     - Furnished 2-man Brother Study/Sleeping Suites across West, North & South arms + West Upper Lounge!
     """
     for fi, zf, zh in [(2, Z_F2, 6.24), (3, Z_F3, Z_F3_CEIL - 0.01)]:
-        # C-shaped carpeted residential corridors
-        mg.box(f"F{fi}_Corr_W", "carpet_corr", 4.60, 6.72, 4.20, 21.20, zf - 0.015, zf)
-        mg.box(f"F{fi}_Corr_N", "carpet_corr", 6.74, 18.95, 19.20, 21.20, zf - 0.015, zf)
-        mg.box(f"F{fi}_Corr_S", "carpet_corr", 6.74, 17.50, 4.20, 6.20, zf - 0.015, zf)
+        # C-shaped carpeted residential corridors (flush with S12_Grand 3F oak landing at u=6.78 -> ZERO step gap in int_10!)
+        mg.box(f"F{fi}_Corr_W", "carpet_corr", 4.60, 6.77, 4.20, 21.20, zf - 0.015, zf)
+        mg.box(f"F{fi}_Corr_N", "carpet_corr", 6.775, 18.95, 19.20, 21.20, zf - 0.015, zf)
+        mg.box(f"F{fi}_Corr_S", "carpet_corr", 6.775, 17.50, 4.20, 6.20, zf - 0.015, zf)
         # Ceiling troffers along all corridors
         for lu, lv in [(5.6, 6.0), (5.6, 12.5), (5.6, 19.0), (11.5, 20.2), (17.0, 20.2), (11.5, 5.2), (15.5, 5.2)]:
             mg.box(f"F{fi}_CLED", "led_emit", lu - 0.45, lu + 0.45, lv - 0.18, lv + 0.18, zh - 0.02, zh - 0.004)
@@ -2106,75 +2386,111 @@ def build_upper_residential_floors(mg):
         mg.box(f"F{fi}_CW_NS", "plaster", 6.72, 18.95, 19.06, 19.20, zf + 0.002, zh)
         mg.box(f"F{fi}_CW_S", "plaster", 6.72, 17.42, 4.06, 4.20, zf + 0.002, zh)
         mg.box(f"F{fi}_CW_SN", "plaster", 6.72, 17.42, 6.20, 6.34, zf + 0.002, zh)
-        # Baseboards along corridor sides (cleanly segmented clear of West suite doors -> 0 SAT!)
-        mg.box(f"F{fi}_CBaseN", "wood_walnut", 6.74, 18.98, 21.17, 21.195, zf + 0.002, zf + 0.11)
+        # Baseboards along corridor sides (cleanly segmented clear of doors -> 0 SAT!)
+        for bua, bub in [(6.74, 9.10), (10.30, 15.10), (16.30, 18.92)]:
+            mg.box(f"F{fi}_CBaseN", "wood_walnut", bua, bub, 21.17, 21.195, zf + 0.002, zf + 0.11)
 
-        # West Wing Brother Suites (u=0.38..4.44, split cleanly on solid piers between the 8 West windows!)
+        # West Wing Brother Suites (u=0.38..4.44) w/ 3-sided dark-walnut door casings, oak door leaves & brass levers!
         w_piers = [0.38, 6.30, 11.40, 16.40, 21.80, 25.26]
         for vp in w_piers[1:-1]:
             mg.box(f"F{fi}_WPart", "plaster", 0.36, 4.45, vp - 0.06, vp + 0.06, zf + 0.002, zh)
         for bi in range(len(w_piers) - 1):
             va, vb = w_piers[bi] + 0.06, w_piers[bi + 1] - 0.06
             vm = 0.5 * (va + vb)
-            # Walnut corridor door leaf & brass handle cleanly proud of corridor wall (4.608..4.648, zf+0.012 -> 0 SAT!)
-            mg.box(f"F{fi}_WDr", "wood_walnut", 4.608, 4.648, vm - 0.44, vm + 0.44, zf + 0.012, zf + 2.08)
-            mg.box(f"F{fi}_WHd", "brass", 4.652, 4.678, vm + 0.28, vm + 0.36, zf + 0.94, zf + 0.99)
+            if 4.60 < vm < 20.80:
+                mg.box(f"F{fi}_WCFrm", "wood_walnut", 4.608, 4.652, vm - 0.52, vm - 0.445, zf + 0.004, zf + 2.16)
+                mg.box(f"F{fi}_WCFrm", "wood_walnut", 4.608, 4.652, vm + 0.445, vm + 0.52, zf + 0.004, zf + 2.16)
+                mg.box(f"F{fi}_WCFrm", "wood_walnut", 4.608, 4.652, vm - 0.44, vm + 0.44, zf + 2.085, zf + 2.16)
+                mg.box(f"F{fi}_WDr", "wood_oak", 4.608, 4.642, vm - 0.436, vm + 0.436, zf + 0.012, zf + 2.078)
+                mg.box(f"F{fi}_WHd", "brass", 4.646, 4.678, vm + 0.28, vm + 0.38, zf + 0.94, zf + 0.99)
             add_dorm_suite(mg, f"F{fi}_WS{bi}", 0.38, 4.44, va, vb, zf, win_side="-U",
                            bed_mat="fiji_purple" if bi % 2 == 0 else "fabric_navy")
 
-        # North Wing Brother Suites (v=21.36..25.26, u=6.74..19.00)
-        n_piers = [6.74, 12.80, 19.00]
+        # North Wing Brother Suites (v=21.36..25.26, u=6.74..18.95) w/ cased corridor doors!
+        n_piers = [6.74, 12.80, 18.95]
         mg.box(f"F{fi}_NPart", "plaster", 12.74, 12.86, 21.35, 25.28, zf + 0.002, zh)
+        for ndu in (9.70, 15.70):
+            mg.box(f"F{fi}_NCFrm", "wood_walnut", ndu - 0.52, ndu - 0.445, 21.152, 21.192, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_NCFrm", "wood_walnut", ndu + 0.445, ndu + 0.52, 21.152, 21.192, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_NCFrm", "wood_walnut", ndu - 0.44, ndu + 0.44, 21.152, 21.192, zf + 2.085, zf + 2.16)
+            mg.box(f"F{fi}_NDr", "wood_oak", ndu - 0.436, ndu + 0.436, 21.162, 21.192, zf + 0.012, zf + 2.078)
+            mg.box(f"F{fi}_NHd", "brass", ndu + 0.28, ndu + 0.38, 21.128, 21.158, zf + 0.94, zf + 0.99)
         for bi in range(2):
             ua, ub = n_piers[bi] + 0.06, n_piers[bi + 1] - 0.06
             add_dorm_suite(mg, f"F{fi}_NS{bi}", ua, ub, 21.36, 25.26, zf, win_side="+V",
                            bed_mat="fabric_navy" if bi == 0 else "fiji_purple")
 
-        # South Wing Brother Suites (v=0.38..4.04, u=6.74..17.50)
+        # South Wing Brother Suites (v=0.38..4.04, u=6.74..17.50) w/ cased corridor doors!
         mg.box(f"F{fi}_SPart", "plaster", 12.14, 12.26, 0.36, 4.05, zf + 0.002, zh)
+        for sdu in (9.50, 14.80):
+            mg.box(f"F{fi}_SCFrm", "wood_walnut", sdu - 0.52, sdu - 0.445, 4.208, 4.248, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_SCFrm", "wood_walnut", sdu + 0.445, sdu + 0.52, 4.208, 4.248, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_SCFrm", "wood_walnut", sdu - 0.44, sdu + 0.44, 4.208, 4.248, zf + 2.085, zf + 2.16)
+            mg.box(f"F{fi}_SDr", "wood_oak", sdu - 0.436, sdu + 0.436, 4.208, 4.238, zf + 0.012, zf + 2.078)
+            mg.box(f"F{fi}_SHd", "brass", sdu + 0.28, sdu + 0.38, 4.242, 4.272, zf + 0.94, zf + 0.99)
         add_dorm_suite(mg, f"F{fi}_SS0", 6.80, 12.12, 0.38, 4.04, zf, win_side="-V", bed_mat="fiji_purple")
         add_dorm_suite(mg, f"F{fi}_SS1", 12.28, 17.44, 0.38, 4.04, zf, win_side="-V", bed_mat="fabric_navy")
 
-        # Center-North Courtyard Suites (u=6.74..18.70, v=14.72..19.04) — 100% enclosed from S12 Stairwell & North Corridor!
+        # Center-North Courtyard Suites (u=6.74..18.70, v=14.72..19.04) — 100% enclosed w/ cased doors!
         mg.box(f"F{fi}_Stair_WallN", "plaster", 6.72, 10.62, 14.62, 14.71, zf + 0.002, zh)
         mg.box(f"F{fi}_Stair_WallS", "plaster", 6.72, 10.62, 10.35, 10.44, zf + 0.002, zh)
         mg.box(f"F{fi}_CN_W", "plaster", 6.72, 6.86, 14.72, 19.05, zf + 0.002, zh)
         mg.box(f"F{fi}_CN_Div", "plaster", 12.64, 12.78, 14.72, 19.05, zf + 0.002, zh)
         mg.box(f"F{fi}_CN_E", "plaster", 18.68, 18.82, 14.72, 19.05, zf + 0.002, zh)
         for cdu in (9.70, 15.70):
-            mg.box(f"F{fi}_CNDr", "wood_walnut", cdu - 0.44, cdu + 0.44, 19.208, 19.248, zf + 0.012, zf + 2.08)
-            mg.box(f"F{fi}_CNHd", "brass", cdu + 0.28, cdu + 0.36, 19.252, 19.278, zf + 0.94, zf + 0.99)
+            mg.box(f"F{fi}_CNCFrm", "wood_walnut", cdu - 0.52, cdu - 0.445, 19.208, 19.252, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_CNCFrm", "wood_walnut", cdu + 0.445, cdu + 0.52, 19.208, 19.252, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_CNCFrm", "wood_walnut", cdu - 0.44, cdu + 0.44, 19.208, 19.252, zf + 2.085, zf + 2.16)
+            mg.box(f"F{fi}_CNDr", "wood_oak", cdu - 0.436, cdu + 0.436, 19.208, 19.242, zf + 0.012, zf + 2.078)
+            mg.box(f"F{fi}_CNHd", "brass", cdu + 0.28, cdu + 0.38, 19.246, 19.278, zf + 0.94, zf + 0.99)
         add_dorm_suite(mg, f"F{fi}_CN0", 6.88, 12.62, 14.72, 19.04, zf, win_side="-V", bed_mat="fabric_navy")
         add_dorm_suite(mg, f"F{fi}_CN1", 12.80, 18.66, 14.72, 19.04, zf, win_side="-V", bed_mat="fiji_purple")
 
-        # Center-South Courtyard Suites (u=6.74..17.44, v=6.36..10.34) — 100% enclosed from S12 Stairwell & South Corridor!
+        # Center-South Courtyard Suites (u=6.74..17.44, v=6.36..10.34) — 100% enclosed w/ cased doors!
         mg.box(f"F{fi}_CS_W", "plaster", 6.72, 6.86, 6.35, 10.34, zf + 0.002, zh)
         mg.box(f"F{fi}_CS_Div", "plaster", 12.14, 12.28, 6.35, 10.34, zf + 0.002, zh)
         for cdu in (9.50, 14.80):
-            mg.box(f"F{fi}_CSDr", "wood_walnut", cdu - 0.44, cdu + 0.44, 6.152, 6.192, zf + 0.012, zf + 2.08)
-            mg.box(f"F{fi}_CSHd", "brass", cdu + 0.28, cdu + 0.36, 6.122, 6.148, zf + 0.94, zf + 0.99)
+            mg.box(f"F{fi}_CSCFrm", "wood_walnut", cdu - 0.52, cdu - 0.445, 6.148, 6.192, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_CSCFrm", "wood_walnut", cdu + 0.445, cdu + 0.52, 6.148, 6.192, zf + 0.004, zf + 2.16)
+            mg.box(f"F{fi}_CSCFrm", "wood_walnut", cdu - 0.44, cdu + 0.44, 6.148, 6.192, zf + 2.085, zf + 2.16)
+            mg.box(f"F{fi}_CSDr", "wood_oak", cdu - 0.436, cdu + 0.436, 6.158, 6.192, zf + 0.012, zf + 2.078)
+            mg.box(f"F{fi}_CSHd", "brass", cdu + 0.28, cdu + 0.38, 6.122, 6.154, zf + 0.94, zf + 0.99)
         add_dorm_suite(mg, f"F{fi}_CS0", 6.88, 12.12, 6.36, 10.34, zf, win_side="+V", bed_mat="fiji_purple")
         add_dorm_suite(mg, f"F{fi}_CS1", 12.30, 17.42, 6.36, 10.34, zf, win_side="+V", bed_mat="fabric_navy")
 
-        # East NE Wing Suites (u=19.00..24.80, v=12.10..22.02) — 2 Spacious Corner Suites aligned with paired East windows!
-        mg.box(f"F{fi}_ES_W", "plaster", 18.96, 19.10, 12.10, 19.05, zf + 0.002, zh)
+        # East NE Wing Suites (u=19.00..24.80, v=12.10..22.02) & Enclosed NE Stairwell Fire-Wall (ZERO unframed ceiling-height cutout in probe_int_04 & ZERO open drop-off in int_10!)
+        mg.box(f"F{fi}_ES_W", "plaster", 18.96, 19.10, 12.10, 19.65, zf + 0.002, zh)
+        mg.box(f"F{fi}_ES_W2", "plaster", 18.96, 19.10, 20.65, 25.28, zf + 0.002, zh)
+        # Solid drywall door header + 3-sided walnut casing + paneled oak door w/ brass levers on BOTH sides at East end of North Corridor (v=19.65..20.65)!
+        mg.box(f"F{fi}_ES_WH", "plaster", 18.96, 19.10, 19.66, 20.64, zf + 2.14, zh)
+        mg.box(f"F{fi}_ES_Frm", "wood_walnut", 18.945, 19.115, 19.64, 19.72, zf + 0.004, zf + 2.18)
+        mg.box(f"F{fi}_ES_Frm", "wood_walnut", 18.945, 19.115, 20.58, 20.66, zf + 0.004, zf + 2.18)
+        mg.box(f"F{fi}_ES_Frm", "wood_walnut", 18.945, 19.115, 19.725, 20.575, zf + 2.10, zf + 2.18)
+        mg.box(f"F{fi}_ES_Dr", "wood_oak", 19.00, 19.06, 19.725, 20.575, zf + 0.012, zf + 2.094)
+        mg.box(f"F{fi}_ES_HdW", "brass", 18.96, 18.995, 20.42, 20.52, zf + 0.95, zf + 1.00)
+        mg.box(f"F{fi}_ES_HdE", "brass", 19.065, 19.100, 20.42, 20.52, zf + 0.95, zf + 1.00)
         mg.box(f"F{fi}_ES_Div", "plaster", 19.12, 24.80, 17.50, 17.64, zf + 0.002, zh)
-        mg.box(f"F{fi}_ES_N", "plaster", 19.00, 24.80, 22.04, 22.18, zf + 0.002, zh)
+        mg.box(f"F{fi}_ES_N", "plaster", 19.12, 24.80, 22.04, 22.18, zf + 0.002, zh)
         add_dorm_suite(mg, f"F{fi}_ES0", 19.12, 24.78, 12.10, 17.48, zf, win_side="+U", bed_mat="fiji_purple")
         add_dorm_suite(mg, f"F{fi}_ES1", 19.12, 24.78, 17.66, 22.02, zf, win_side="+U", bed_mat="fabric_navy")
 
-        # Segmented corridor walnut baseboards cleanly clear of all suite doors + framed Purdue corridor art near Grand Stair S12!
-        for bva, bvb in [(4.22, 8.35), (9.35, 13.40), (14.40, 18.60), (19.60, 21.18)]:
+        # Segmented corridor walnut baseboards cleanly clear of all cased suite doors + framed Purdue corridor art near Grand Stair S12!
+        for bva, bvb in [(4.22, 8.20), (9.45, 13.30), (14.50, 18.45), (19.75, 21.18)]:
             mg.box(f"F{fi}_CBaseW", "wood_walnut", 4.605, 4.63, bva, bvb, zf + 0.002, zf + 0.11)
-        for bua, bub in [(6.74, 9.00), (10.00, 14.30), (15.30, 17.40)]:
+        for bua, bub in [(6.78, 8.90), (10.10, 14.20), (15.40, 17.40)]:
             mg.box(f"F{fi}_CBaseSN", "wood_walnut", bua, bub, 6.17, 6.195, zf + 0.002, zf + 0.11)
-        mg.box(f"F{fi}_CArtF", "wood_walnut", 4.608, 4.645, 11.70, 13.38, zf + 1.15, zf + 1.98)
-        mg.quad_uv(f"F{fi}_CArtQ", "tex_art", (4.656, 11.75, zf + 1.20), (4.656, 13.33, zf + 1.20),
-                   (4.656, 13.33, zf + 1.93), (4.656, 11.75, zf + 1.93))
+        mg.box(f"F{fi}_CArtF", "wood_walnut", 4.608, 4.645, 11.70, 13.28, zf + 1.15, zf + 1.98)
+        mg.quad_uv(f"F{fi}_CArtQ", "tex_art", (4.656, 11.75, zf + 1.20), (4.656, 13.23, zf + 1.20),
+                   (4.656, 13.23, zf + 1.93), (4.656, 11.75, zf + 1.93))
 
         # East South-Wing Modernized Multi-Fixture Tiled Community Bathroom (u=17.56..22.38, v=0.38..10.34, renovated 2024!)
+        # Proper framed entry doorway w/ solid drywall header & 3-sided dark walnut casing (fixing unframed slot in int_08!)
         mg.box(f"F{fi}_Bath_WallW", "plaster", 17.44, 17.58, 0.36, 4.40, zf + 0.002, zh)
         mg.box(f"F{fi}_Bath_WallW2", "plaster", 17.44, 17.58, 5.80, 10.36, zf + 0.002, zh)
+        mg.box(f"F{fi}_Bath_Hdr", "plaster", 17.44, 17.58, 4.41, 5.79, zf + 2.14, zh)
+        mg.box(f"F{fi}_Bath_Frm", "wood_walnut", 17.425, 17.595, 4.39, 4.47, zf + 0.004, zf + 2.18)
+        mg.box(f"F{fi}_Bath_Frm", "wood_walnut", 17.425, 17.595, 5.73, 5.81, zf + 0.004, zf + 2.18)
+        mg.box(f"F{fi}_Bath_Frm", "wood_walnut", 17.425, 17.595, 4.475, 5.725, zf + 2.10, zf + 2.18)
         mg.box(f"F{fi}_Bath_Flr", "tile_bath", 17.58, 22.36, 0.38, 10.34, zf - 0.015, zf)
         # 4-Wall Ceramic Subway Tile Wainscot (strictly below ALL exterior window sills Z=zf+0.87 -> 0 blocked glazing!)
         mg.box(f"F{fi}_Bath_SubW", "subway_tile", 17.585, 17.62, 0.40, 4.38, zf + 0.004, zf + 1.40)
@@ -2245,7 +2561,11 @@ def build_native_lighting(col, root):
     add_area("L_B0_Laundry",  19.2, -1.0, -0.35, 3.2, 4.2, 400)
     add_area("L_B0_RestM",    19.4, -10.5,-0.35, 2.8, 2.4, 340)
     add_area("L_B0_RestW",    19.4, -6.5, -0.35, 2.8, 2.4, 340)
-    add_area("L_B0_Hall",     15.0, -8.0, -0.35, 1.8, 4.8, 300)
+    add_area("L_B0_Hall",     15.0, -8.0, -0.35, 1.8, 4.8, 340)
+    add_area("L_B0_HallN",    12.8,  5.5, -0.35, 2.2, 5.5, 380)
+    add_area("L_B0_Archive",  18.6,  6.4, -0.35, 3.8, 4.4, 380)
+    add_area("L_B0_NWLounge",  5.2, 17.5, -0.35, 4.4, 3.6, 420)
+    add_area("L_B0_Mech",      5.2, 23.0, -0.35, 4.4, 3.2, 360)
 
     # First Floor (Historic 1926 + 2026 South Lyles Addition)
     add_area("L_F1_Living1",  7.6,  20.4, 3.28, 4.4, 4.4, 520)

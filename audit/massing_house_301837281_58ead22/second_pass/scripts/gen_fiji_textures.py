@@ -18,27 +18,39 @@ def center_text(d, text, y, font, fill, w):
     bb = d.textbbox((0, 0), text, font=font)
     d.text(((w - (bb[2] - bb[0])) / 2.0, y), text, font=font, fill=fill)
 
-# 1. Carved Indiana Limestone Phi Gamma Delta Crest Shield (512x640)
-im = Image.new("RGBA", (512, 640), (206, 198, 182, 255))
+# 1. High-Relief Carved Indiana Limestone Phi Gamma Delta Crest Shield (512x640)
+im = Image.new("RGBA", (512, 640), (192, 180, 158, 255))
 d = ImageDraw.Draw(im)
-d.rectangle([14, 14, 498, 626], outline=(142, 134, 120, 255), width=8)
-d.rectangle([28, 28, 484, 612], outline=(168, 160, 144, 255), width=3)
-# Shield polygon
-shield = [(96, 118), (416, 118), (416, 340), (350, 445), (256, 510), (162, 445), (96, 340)]
-d.polygon(shield, fill=(184, 175, 158, 255), outline=(105, 98, 86, 255))
-d.line(shield + [shield[0]], fill=(96, 90, 78, 255), width=7)
-# Inner chevron & Greek letters
-d.polygon([(128, 265), (256, 195), (384, 265), (384, 305), (256, 235), (128, 305)], fill=(138, 130, 116, 255))
-# White star at top crest
-cx, cy = 256, 72
+# Deep carved architectural stone molding frame w/ bevel shadow
+d.rectangle([10, 10, 502, 630], outline=(76, 68, 56, 255), width=12)
+d.rectangle([26, 26, 486, 614], outline=(112, 102, 86, 255), width=5)
+d.rectangle([34, 34, 478, 606], outline=(228, 220, 202, 255), width=3)
+# Drop-shadow behind carved shield
+shield = [(92, 122), (420, 122), (420, 344), (352, 452), (256, 518), (160, 452), (92, 344)]
+shield_sh = [(x + 6, y + 8) for x, y in shield]
+d.polygon(shield_sh, fill=(96, 86, 72, 255))
+d.polygon(shield, fill=(166, 153, 132, 255), outline=(64, 56, 46, 255))
+d.line(shield + [shield[0]], fill=(58, 50, 40, 255), width=9)
+# Inner recessed shield panel
+shield_in = [(112, 140), (400, 140), (400, 336), (338, 434), (256, 492), (174, 434), (112, 336)]
+d.polygon(shield_in, fill=(144, 132, 112, 255), outline=(88, 78, 64, 255))
+# Bold carved chevron + shadow
+chev = [(126, 266), (256, 190), (386, 266), (386, 308), (256, 232), (126, 308)]
+d.polygon([(x + 4, y + 5) for x, y in chev], fill=(64, 56, 46, 255))
+d.polygon(chev, fill=(214, 204, 184, 255), outline=(72, 64, 52, 255))
+# Crisp carved 5-point star at top crest
+cx, cy = 256, 74
 star = []
 for k in range(10):
     a = math.radians(k * 36 - 90)
-    r = 32 if k % 2 == 0 else 13
+    r = 34 if k % 2 == 0 else 14
     star.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-d.polygon(star, fill=(236, 232, 222, 255), outline=(108, 100, 88, 255))
-center_text(d, "Φ Γ Δ", 318, fnt(FONT_SERIF, 74), (86, 78, 68, 255), 512)
-center_text(d, "LAMBDA IOTA • 1902", 542, fnt(FONT_BOLD, 28), (94, 86, 76, 255), 512)
+d.polygon([(x + 4, y + 4) for x, y in star], fill=(78, 70, 58, 255))
+d.polygon(star, fill=(238, 232, 216, 255), outline=(68, 60, 48, 255))
+# Deeply incised Greek letters Φ Γ Δ & chapter inscription
+center_text(d, "Φ Γ Δ", 322, fnt(FONT_SERIF, 82), (46, 40, 32, 255), 512)
+center_text(d, "Φ Γ Δ", 320, fnt(FONT_SERIF, 82), (56, 48, 38, 255), 512)
+center_text(d, "LAMBDA IOTA • 1902", 542, fnt(FONT_BOLD, 30), (54, 46, 38, 255), 512)
 im.save(os.path.join(OUT, "tex_fiji_crest_stone.png"))
 
 # 2. Royal Purple & Silver Ceremonial Chapter Banner (1024x512)

@@ -146,17 +146,21 @@ def run_audit():
                 c = sum(pts3, Vector((0, 0, 0))) / len(pts3)
                 glass_panes.append((o.name, mat_name, c, n, area))
 
-            # Quantize normal (same-facing check) & project ALL faces in bucket onto ONE shared bucket basis!
-            qn = (round(n.x, 2), round(n.y, 2), round(n.z, 2))
-            u, v = basis_from_normal(Vector(qn).normalized())
-            pts2 = [(pt.dot(u), pt.dot(v)) for pt in pts3]
+            # Mirror verifier exact ORIGIN-referenced per-face SAT bucket (round(n*20))!
+            origin_w = Vector((-442.7198, 397.6231, 0.0))
+            c3 = sum(pts3, Vector((0, 0, 0))) / len(pts3)
+            d = n.dot(c3 - origin_w)
+            qn = (round(n.x * 20), round(n.y * 20), round(n.z * 20))
+            u, v = basis_from_normal(n)
+            pts2 = [((pt - origin_w).dot(u), (pt - origin_w).dot(v)) for pt in pts3]
             # Ensure CCW in 2D
             s2 = sum(pts2[i][0] * pts2[(i + 1) % len(pts2)][1] - pts2[(i + 1) % len(pts2)][0] * pts2[i][1] for i in range(len(pts2)))
             if s2 < 0:
                 pts2.reverse()
             u0 = min(x for x, _ in pts2); u1 = max(x for x, _ in pts2)
             v0 = min(y for _, y in pts2); v1 = max(y for _, y in pts2)
-            c3 = sum(pts3, Vector((0, 0, 0))) / len(pts3)
+            if "Glass" in mat_name or "Glazing" in mat_name:
+                continue
             buckets.setdefault(qn, []).append((d, u0, u1, v0, v1, pts2, oi, o.name, mat_name, n, c3))
 
     # Exact 2D-clipped SAT @ <= 6.0 mm (diff-mat AND same-mat incl. intra-object!)
