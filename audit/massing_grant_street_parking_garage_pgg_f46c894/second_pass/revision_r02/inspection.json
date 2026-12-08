@@ -1,0 +1,53 @@
+{
+  "blend_path": "modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend",
+  "sha256": "9e86e13bcda8c57119a634de1c9956b0c3a515445266669e8fe2a2566816ed80",
+  "scene_name": "Building_massing_grant_street_parking_garage_pgg_f46c894",
+  "collection_name": "Asset_massing_grant_street_parking_garage_pgg_f46c894",
+  "root_present": true,
+  "total_objects": 143,
+  "mesh_objects": 43,
+  "native_lights": 99,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "cameras": [],
+  "verts": 126318,
+  "polys": 39029,
+  "materials": 34,
+  "packed_images": [
+    "PGG_Clearance_Tex",
+    "PGG_ElevatorDir_Tex",
+    "PGG_Level_1_Tex",
+    "PGG_Level_2_Tex",
+    "PGG_Level_3_Tex",
+    "PGG_Level_4_Tex",
+    "PGG_Level_5_Tex",
+    "PGG_Monument_Tex",
+    "PGG_Wayfinding_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_min": [
+    295.1941,
+    -293.7538,
+    -0.28
+  ],
+  "bounds_max": [
+    372.4524,
+    -189.5392,
+    20.31
+  ],
+  "size_m": [
+    77.2583,
+    104.2146,
+    20.59
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "sat_opp_diff_touching": 45,
+  "sat_opp_same_touching": 10,
+  "glass_panes_checked": 18,
+  "blocked_glazing_panes": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "blocked_samples": []
+}

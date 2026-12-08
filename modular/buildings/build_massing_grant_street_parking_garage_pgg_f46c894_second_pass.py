@@ -269,6 +269,7 @@ def build_materials():
     quick_pbr("terrazzo",   "PGG_Lobby_Terrazzo",    (0.62, 0.59, 0.53, 1.0), 0.24, 0.0, 24.0, 0.04, spec=0.45)
     quick_pbr("plaster",    "PGG_Lobby_Plaster",     (0.82, 0.80, 0.76, 1.0), 0.86, 0.0, 12.0, 0.03, spec=0.18)
     quick_pbr("frame",      "PGG_Frame_Bronze",      (0.075, 0.065, 0.058, 1.0), 0.38, 0.68)
+    quick_pbr("sign_metal", "PGG_Sign_DarkBronze",   (0.025, 0.022, 0.020, 1.0), 0.52, 0.35, spec=0.22)
     quick_pbr("steel_dark", "PGG_Steel_Dark",        (0.08, 0.085, 0.092, 1.0), 0.42, 0.70)
     quick_pbr("stainless",  "PGG_Stainless",         (0.76, 0.78, 0.80, 1.0), 0.22, 0.92)
     quick_pbr("stripe_w",   "PGG_Stripe_White",      (0.84, 0.83, 0.80, 1.0), 0.78, 0.0, 8.0, 0.05, spec=0.16)
@@ -318,17 +319,7 @@ def build_materials():
             bsdf.inputs["Emission Strength"].default_value = emit_str
         MATS[key] = m
 
-    # A. South/East ENTER Fascia Sign (sleek dark bronze architectural plaque w/ Purdue Gold trim & bold cream lettering!)
-    cv_en = Canvas("PGG_Sign_Enter_Tex", 512, 128, bg_rgb=(26, 24, 22))
-    cv_en.border(8, (206, 174, 102))
-    cv_en.text("ENTER", 256, 22, 11.8, (244, 240, 232))
-    img_mat("sign_enter", "PGG_Mat_Sign_Enter", cv_en.to_image(), rough=0.38)
-
-    # B. North EXIT Fascia Sign
-    cv_ex = Canvas("PGG_Sign_Exit_Tex", 512, 128, bg_rgb=(26, 24, 22))
-    cv_ex.border(8, (206, 174, 102))
-    cv_ex.text("EXIT", 256, 22, 11.8, (244, 240, 232))
-    img_mat("sign_exit", "PGG_Mat_Sign_Exit", cv_ex.to_image(), rough=0.38)
+    # A & B: South/East ENTER & North EXIT are now built as real 3D dimensional dark-bronze block lettering directly on red-brick spandrels (sv_05, sv_08)!
 
     # C. Overhead Clearance Bar ("CLEARANCE 7'-6"")
     cv_cl = Canvas("PGG_Clearance_Tex", 1024, 128, bg_rgb=(232, 182, 24))
@@ -486,6 +477,21 @@ class MeshBuilder:
             fs.normal_update()
             self._auto_uv(bm, fs)
 
+    def extrude_z_prism(self, top_mat, bot_mat, side_mat, poly_xy, z0, z1):
+        """Extrude a clean single-piece 2D CCW/CW XY polygon from z0 to z1 with separate top/bottom/side materials (ZERO SAT!)."""
+        pts = list(poly_xy)
+        signed = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+                     for i in range(len(pts)))
+        if signed < 0:
+            pts = list(reversed(pts))
+        # Top (+Z) and Bottom (-Z) faces
+        self.poly_flat(top_mat, pts, z1, flip=False)
+        self.poly_flat(bot_mat, pts, z0, flip=True)
+        n = len(pts)
+        for k in range(n):
+            p0 = pts[k]; p1 = pts[(k + 1) % n]
+            self.quad(side_mat, [(p0[0], p0[1], z0), (p1[0], p1[1], z0), (p1[0], p1[1], z1), (p0[0], p0[1], z1)])
+
     def cyl_z(self, mat_key, xc, yc, rad, z0, z1, segs=16, smooth=True):
         if rad <= 1e-5 or z1 <= z0 + 1e-5:
             return
@@ -547,6 +553,67 @@ def seg_frame(A, B):
 # ---------------------------------------------------------------------------
 # 5. ARCHITECTURAL FACADE MODULE HELPERS (ARCHES, COFFERED SPANDRELS, PIERS!)
 # ---------------------------------------------------------------------------
+def add_3d_masonry_word(mb, mat_key, word, A, t, n, u_center, z_bot, height=0.54, depth=0.055):
+    """Build crisp 3D dimensional dark-bronze block letters mounted directly onto red-brick spandrel (sv_05, sv_08) with ZERO stroke overlap!"""
+    # Clean non-overlapping rectangular stroke definitions in normalized [0..1] x [0..1] letter box!
+    sw = 0.21  # stroke width
+    sh = 0.17  # horizontal bar height
+    gap = 0.025  # strict separation between adjacent strokes -> ZERO SAT even at <= 6mm!
+    GLYPHS_3D = {
+        "E": [
+            (0.0, 0.0, sw, 1.0),
+            (sw + gap, 1.0 - sh, 1.0, 1.0),
+            (sw + gap, 0.5 - 0.5 * sh, 0.86, 0.5 + 0.5 * sh),
+            (sw + gap, 0.0, 1.0, sh),
+        ],
+        "N": [
+            (0.0, 0.0, sw, 1.0),
+            (1.0 - sw, 0.0, 1.0, 1.0),
+            # Stepped non-overlapping diagonal connector segments cleanly between vertical stems
+            (sw + gap, 0.62, 0.50 - 0.5 * gap, 0.88),
+            (0.50 + 0.5 * gap, 0.14, 1.0 - sw - gap, 0.42),
+            (0.38, 0.435, 0.62, 0.605),
+        ],
+        "T": [
+            (0.0, 1.0 - sh, 1.0, 1.0),
+            (0.5 - 0.5 * sw, 0.0, 0.5 + 0.5 * sw, 1.0 - sh - gap),
+        ],
+        "R": [
+            (0.0, 0.0, sw, 1.0),
+            (sw + gap, 1.0 - sh, 0.92, 1.0),
+            (sw + gap, 0.48, 0.92, 0.48 + sh),
+            (0.92 - sw, 0.48 + sh + gap, 0.92, 1.0 - sh - gap),
+            (0.56, 0.22, 0.78, 0.465),
+            (0.76, 0.0, 1.0, 0.205),
+        ],
+        "X": [
+            (0.0, 0.64, 0.28, 1.0),
+            (0.72, 0.64, 1.0, 1.0),
+            (0.32, 0.36, 0.68, 0.62),
+            (0.0, 0.0, 0.28, 0.34),
+            (0.72, 0.0, 1.0, 0.34),
+        ],
+        "I": [
+            (0.18, 1.0 - sh, 0.82, 1.0),
+            (0.5 - 0.5 * sw, sh + gap, 0.5 + 0.5 * sw, 1.0 - sh - gap),
+            (0.18, 0.0, 0.82, sh),
+        ],
+    }
+    char_w = height * 0.72
+    char_sp = height * 0.28
+    tot_w = len(word) * char_w + max(0, len(word) - 1) * char_sp
+    u_cur = u_center - 0.5 * tot_w
+    p_base = A + n * 0.018  # 18mm proud of brick spandrel -> ZERO SAT!
+    for ch in word:
+        for (x0, y0, x1, y1) in GLYPHS_3D.get(ch, []):
+            ua = u_cur + x0 * char_w
+            ub = u_cur + x1 * char_w
+            za = z_bot + y0 * height
+            zb = z_bot + y1 * height
+            mb.box_ax(mat_key, p_base + t * ua, t, n, ub - ua, depth, za, zb)
+        u_cur += char_w + char_sp
+
+
 def add_facade_bay(mb, A, B, is_vehicular=False, sign_key=None, ground_curb=True):
     """Build ONE complete 5-level Grant St Garage facade bay (A -> B, outward = n, inward = -n)
     matching sv_01..11 & arsee_grant_street_garage.jpg with ZERO SAT coplanar overlaps!
@@ -599,18 +666,16 @@ def add_facade_bay(mb, A, B, is_vehicular=False, sign_key=None, ground_curb=True
 
     # Signature cream limestone dentil cornice at top of L1 (strictly 40mm clear below L2 precast spandrel!)
     mb.box_ax("lime",  A + t * u0 + inw * 0.01, t, inw, bw, 0.46, z_sp_top + 0.015, z_sp_top + 0.14)
-    # Bold exterior ENTER / EXIT fascia signage mounted on sleek 24mm dark-bronze backing frame!
-    if sign_key is not None:
-        sw_s = min(bw * 0.50, 5.2)
-        su0, su1 = um - 0.5 * sw_s, um + 0.5 * sw_s
-        mb.box_ax("frame", A + t * (su0 - 0.04) + n * 0.008, t, n, (su1 - su0) + 0.08, 0.024, 2.71, 3.35)
-        p_s = A + n * 0.040
-        mb.quad(sign_key, [
-            (p_s.x + t.x * su0, p_s.y + t.y * su0, 2.74),
-            (p_s.x + t.x * su1, p_s.y + t.y * su1, 2.74),
-            (p_s.x + t.x * su1, p_s.y + t.y * su1, 3.32),
-            (p_s.x + t.x * su0, p_s.y + t.y * su0, 3.32),
-        ], uv_rect=True)
+    # Authentic carved Indiana limestone dentil blocks strictly proud of brick spandrel beneath L1 cornice (sv_05, sv_08)!
+    n_den = max(4, int(bw / 0.44))
+    for kd in range(n_den):
+        ud = u0 + 0.16 + (bw - 0.32) * kd / max(1, n_den - 1)
+        mb.box_ax("lime", A + t * (ud - 0.06) + inw * 0.025, t, n, 0.12, 0.070, z_sp_top - 0.11, z_sp_top - 0.008)
+    # 3D dimensional dark-bronze ENTER / EXIT lettering mounted directly on red-brick spandrel (sv_05, sv_08)!
+    if sign_key == "sign_enter":
+        add_3d_masonry_word(mb, "sign_metal", "ENTER", A, t, n, um, 2.75, height=0.46, depth=0.055)
+    elif sign_key == "sign_exit":
+        add_3d_masonry_word(mb, "sign_metal", "EXIT", A, t, n, um, 2.75, height=0.46, depth=0.055)
 
     # --- B. LEVELS 2, 3 & 4 — 3 Coffered Warm-Buff Precast Concrete Spandrel Bands! ---
     for lv_z in (LEVEL_Z[1], LEVEL_Z[2], LEVEL_Z[3]):
@@ -648,17 +713,18 @@ def add_brick_pier(mb, pt_xy, t, n, width=1.18, depth=0.68, z_top=PIER_TOP):
     mb.box_ax("lime", o + t * 0.14 - n * 0.14, t, inw, width - 0.28, depth - 0.28, z_top + 0.014, z_top + 0.18)
 
 
-def add_curtain_wall(mb, A, B, z0, z1, mullions=2, transoms=None, arched_top=False, inset=0.16):
+def add_curtain_wall(mb, A, B, z0, z1, mullions=2, transoms=None, arched_top=False, inset=0.16, glass_z1=None):
     """Clean smoked-bronze curtain wall with zero SAT coplanar overlaps (strictly inset frames & recessed glass)."""
     A, t, n, L = seg_frame(A, B)
     inw = -n
     fw, fd = 0.075, 0.095
     p_fr = A + inw * inset
-    # Outer vertical jambs + sill + head
+    # Outer vertical jambs + sill + head (omit top horizontal head when arched_top=True so semicircle arch is pure!)
     mb.box_ax("frame", p_fr + t * 0.02, t, inw, fw, fd, z0 + 0.02, z1 - 0.02)
     mb.box_ax("frame", p_fr + t * (L - 0.02 - fw), t, inw, fw, fd, z0 + 0.02, z1 - 0.02)
     mb.box_ax("frame", p_fr + t * (0.02 + fw + 0.01), t, inw, max(0.05, L - 2 * fw - 0.06), fd, z0 + 0.02, z0 + 0.02 + fw)
-    mb.box_ax("frame", p_fr + t * (0.02 + fw + 0.01), t, inw, max(0.05, L - 2 * fw - 0.06), fd, z1 - 0.02 - fw, z1 - 0.02)
+    if not arched_top:
+        mb.box_ax("frame", p_fr + t * (0.02 + fw + 0.01), t, inw, max(0.05, L - 2 * fw - 0.06), fd, z1 - 0.02 - fw, z1 - 0.02)
     # Interior vertical mullions + cleanly segmented horizontal transoms BETWEEN mullions (0/0 SAT at any tolerance!)
     m_edges = [0.02 + fw]
     for k in range(1, mullions + 1):
@@ -668,76 +734,141 @@ def add_curtain_wall(mb, A, B, z0, z1, mullions=2, transoms=None, arched_top=Fal
     m_edges.append(L - 0.02 - fw)
     t_list = transoms if transoms is not None else [3.55, 6.70, 9.85, 13.00, 15.80]
     for zt in t_list:
-        if z0 + 0.30 < zt < z1 - 0.30:
+        if z0 + 0.30 < zt < z1 - 0.15:
             for si in range(0, len(m_edges), 2):
                 ua, ub = m_edges[si] + 0.010, m_edges[si + 1] - 0.010
                 if ub - ua > 0.05:
                     mb.box_ax("frame", p_fr + t * ua + inw * 0.020, t, inw, ub - ua, fd - 0.040, zt - 0.04, zt + 0.04)
-    # Single-sheet recessed smoked-bronze glazing cleanly centered in frame
+    # Single-sheet recessed smoked-bronze glazing cleanly centered in frame (fills arch cleanly when glass_z1 is set!)
+    gz_top = glass_z1 if glass_z1 is not None else (z1 - 0.02 - fw)
     p_gl = A + inw * (inset + 0.048)
     mb.quad("glass", [
         (p_gl.x + t.x * (0.02 + fw), p_gl.y + t.y * (0.02 + fw), z0 + 0.02 + fw),
         (p_gl.x + t.x * (L - 0.02 - fw), p_gl.y + t.y * (L - 0.02 - fw), z0 + 0.02 + fw),
-        (p_gl.x + t.x * (L - 0.02 - fw), p_gl.y + t.y * (L - 0.02 - fw), z1 - 0.02 - fw),
-        (p_gl.x + t.x * (0.02 + fw), p_gl.y + t.y * (0.02 + fw), z1 - 0.02 - fw),
+        (p_gl.x + t.x * (L - 0.02 - fw), p_gl.y + t.y * (L - 0.02 - fw), gz_top),
+        (p_gl.x + t.x * (0.02 + fw), p_gl.y + t.y * (0.02 + fw), gz_top),
     ])
 
 
 # ---------------------------------------------------------------------------
 # 6. CORNER TOWERS & PEDESTRIAN ENTRY PAVILIONS (SW, NW, SE, NE — 100% VERIFIED!)
 # ---------------------------------------------------------------------------
+def add_arched_flank_header(mb, A, B, z_spring, z_top, depth=1.05):
+    """Smooth extruded semicircular brick arch spandrel + limestone voussoir + bronze arch rib above SW/NW flanking tower windows (sv_01, sv_04)!"""
+    A, t, n, L = seg_frame(A, B)
+    inw = -n
+    r = 0.5 * L
+    n_seg = 12
+    # Semicircular arch curve rising from z_spring at ends to z_spring + r*0.88 at crown
+    rise = min(r * 0.88, 1.15)
+    arc_pts = [(0.5 * L - r * math.cos(math.pi * k / n_seg),
+                z_spring + rise * math.sin(math.pi * k / n_seg)) for k in range(n_seg + 1)]
+    # Smooth extruded brick spandrel filling from curved arch up to z_top
+    mb.extrude_profile_ax("brick", A, t, inw, depth, arc_pts + [(L, z_top), (0.0, z_top)])
+    # Subtle recessed bronze curved window arch head strip cleanly below brick arch
+    arc_in = [(u, z - 0.014) for (u, z) in arc_pts]
+    arc_lo = [(u, z - 0.095) for (u, z) in reversed(arc_pts)]
+    mb.extrude_profile_ax("frame", A + inw * 0.16, t, inw, 0.095, arc_in + arc_lo)
+
+
+def add_l5_roof_exit_door(mb, A, B, z0=ROOF_Z + 0.038):
+    """Framed weatherproof glazed dark-bronze double exit doors w/ kickplates, stainless panic bars & transom on L5 roof towers (EXT-2)!"""
+    A, t, n, L = seg_frame(A, B)
+    inw = -n
+    z_door_top = z0 + 2.13
+    z_head = z0 + 2.49  # strictly 22mm clear below ROOF_Z + 2.55 brick header -> ZERO SAT!
+    # Brick side cheek infill piers narrowing bay cleanly down to a crisp 2.08m commercial double-door opening
+    dw = min(2.08, L - 0.24)
+    u0 = 0.5 * (L - dw)
+    u1 = u0 + dw
+    if u0 > 0.08:
+        mb.box_ax("brick", A + t * 0.01, t, inw, u0 - 0.02, 0.44, z0, z_head)
+        mb.box_ax("brick", A + t * (u1 + 0.01), t, inw, L - u1 - 0.02, 0.44, z0, z_head)
+    # Dark-bronze perimeter aluminum doorframe (left jamb, right jamb, head, transom bar, center mullion)
+    pf = A + inw * 0.14
+    fw, fd = 0.075, 0.12
+    mb.box_ax("frame", pf + t * u0, t, inw, fw, fd, z0, z_head)
+    mb.box_ax("frame", pf + t * (u1 - fw), t, inw, fw, fd, z0, z_head)
+    mb.box_ax("frame", pf + t * (u0 + fw + 0.01), t, inw, dw - 2 * fw - 0.02, fd, z_head - fw, z_head)
+    mb.box_ax("frame", pf + t * (u0 + fw + 0.01), t, inw, dw - 2 * fw - 0.02, fd, z_door_top - 0.04, z_door_top + 0.04)
+    um = 0.5 * (u0 + u1)
+    mb.box_ax("frame", pf + t * (um - 0.03), t, inw, 0.06, fd - 0.01, z0 + 0.01, z_door_top - 0.05)
+    # Twin weatherproof glazed commercial door leaves (bottom bronze kickplates + dark stiles + glass vision lites + stainless panic bars!)
+    for (da, db) in ((u0 + fw + 0.015, um - 0.04), (um + 0.04, u1 - fw - 0.015)):
+        lw_d = db - da
+        mb.box_ax("frame", pf + t * da + inw * 0.02, t, inw, lw_d, 0.06, z0 + 0.015, z0 + 0.52)  # kickplate
+        mb.box_ax("frame", pf + t * da + inw * 0.02, t, inw, 0.08, 0.06, z0 + 0.535, z_door_top - 0.055)
+        mb.box_ax("frame", pf + t * (db - 0.08) + inw * 0.02, t, inw, 0.08, 0.06, z0 + 0.535, z_door_top - 0.055)
+        # Exterior pull handle & interior stainless horizontal panic crash bar!
+        mb.box_ax("stainless", pf + t * (da + 0.14) + inw * 0.095, t, inw, lw_d - 0.28, 0.04, z0 + 0.96, z0 + 1.04)
+        mb.box_ax("stainless", pf + t * (da + 0.14) - inw * 0.035, t, n, 0.04, 0.04, z0 + 0.92, z0 + 1.18)
+        # Smoked-bronze vision glass lite inside door leaf
+        pg = pf + inw * 0.05
+        mb.quad("glass", [
+            (pg.x + t.x * (da + 0.08), pg.y + t.y * (da + 0.08), z0 + 0.535),
+            (pg.x + t.x * (db - 0.08), pg.y + t.y * (db - 0.08), z0 + 0.535),
+            (pg.x + t.x * (db - 0.08), pg.y + t.y * (db - 0.08), z_door_top - 0.055),
+            (pg.x + t.x * (da + 0.08), pg.y + t.y * (da + 0.08), z_door_top - 0.055),
+        ])
+    # Overhead glazed transom lite
+    pg = pf + inw * 0.05
+    mb.quad("glass", [
+        (pg.x + t.x * (u0 + fw + 0.01), pg.y + t.y * (u0 + fw + 0.01), z_door_top + 0.045),
+        (pg.x + t.x * (u1 - fw - 0.01), pg.y + t.y * (u1 - fw - 0.01), z_door_top + 0.045),
+        (pg.x + t.x * (u1 - fw - 0.01), pg.y + t.y * (u1 - fw - 0.01), z_head - fw - 0.01),
+        (pg.x + t.x * (u0 + fw + 0.01), pg.y + t.y * (u0 + fw + 0.01), z_head - fw - 0.01),
+    ])
+
+
 def build_west_corner_tower(mb, corner="SW"):
     """Monumental SW or NW 3-faceted chamfered red-brick elevator/stair tower + gabled slate entry pavilion!
     Matches sv_01_sw_corner_hero.jpg, sv_04_nw_corner_tower.jpg & arsee_grant_street_garage.jpg 1:1!
     """
     is_sw = (corner == "SW")
-    sy = 1.0 if is_sw else -1.0  # +1 for SW (runs North from Y0), -1 for NW (runs South from Y1)
-    y_edge = Y0 if is_sw else Y1
-    # Exact GIS OID 216 tower extents:
-    # SW: X in [296.86..306.51], Y in [-292.57..-282.76]
-    # NW: X in [296.36..306.13], Y in [-200.62..-190.73]
     x_out = 296.86 if is_sw else 296.36
     x_in  = 306.50 if is_sw else 306.12
     y_out = -292.57 if is_sw else -190.73
     y_in  = -282.76 if is_sw else -200.62
     H = TOWER_W_H
 
-    # 1) Massive brick tower corner piers & solid masonry back/inner return walls sealing seamlessly to garage!
-    # West projecting brick cheek pier (at y_in -> y_in - sy*3.8)
+    # 1) Massive brick tower corner piers + WIDE semicircular arched flanking curtain walls + limestone medallions (sv_01, sv_04)!
     y_w0, y_w1 = (y_in - 3.85, y_in) if is_sw else (y_in, y_in + 3.85)
-    # South/North projecting brick cheek pier (at x_in - 3.65 -> x_in)
     x_s0, x_s1 = x_in - 3.65, x_in
+    pw = 0.62  # slimmed flanking pilasters so flanking glazed bays are full authentic width (~2.57m W / ~2.37m S-N)!
 
-    # Outer West wing brick pilasters + smoked-bronze glazed West shaft (z = 0.02..16.25)
-    mb.box("brick", x_out, x_out + 1.05, y_w1 - 0.90 if is_sw else y_w0, y_w1 if is_sw else y_w0 + 0.90, 0.0, H)
-    mb.box("brick", x_out, x_out + 1.05, y_w0 if is_sw else y_w1 - 0.90, y_w0 + 0.90 if is_sw else y_w1, 0.0, H)
-    # Brick spandrel & crenellated parapet crown above West glass bay
-    mb.box("brick", x_out, x_out + 1.05, y_w0 + 0.92, y_w1 - 0.92, 16.25, H)
+    # Outer West wing brick pilasters + wide semicircular arched smoked-bronze glazed shaft + limestone medallion!
+    mb.box("brick", x_out, x_out + 1.05, y_w1 - pw if is_sw else y_w0, y_w1 if is_sw else y_w0 + pw, 0.0, H)
+    mb.box("brick", x_out, x_out + 1.05, y_w0 if is_sw else y_w1 - pw, y_w0 + pw if is_sw else y_w1, 0.0, H)
+    add_arched_flank_header(mb, (x_out, y_w1 - pw - 0.015), (x_out, y_w0 + pw + 0.015), 15.05, H, depth=1.05)
     mb.box("lime",  x_out - 0.06, x_out + 1.10, y_w0 - 0.05, y_w1 + 0.05, H + 0.015, H + 0.24)
-    # West side closing return wall into garage West facade (strictly non-overlapping w/ outer pilaster!)
+    # Matching square limestone tablet medallion above West flanking arched window (sv_01, sv_04)!
+    ym_w = 0.5 * (y_w0 + y_w1)
+    mb.box("lime", x_out - 0.065, x_out - 0.012, ym_w - 0.34, ym_w + 0.34, 17.25, 17.95)
     if is_sw:
-        mb.box("brick", x_out + 1.065, X0 + 0.45, y_w1 - 0.65, y_w1, 0.0, H)
-        add_curtain_wall(mb, (x_out, y_w1 - 0.92), (x_out, y_w0 + 0.92), 0.02, 16.23, mullions=1)
+        mb.box("brick", x_out + 1.065, X0 + 0.45, y_w1 - 0.62, y_w1, 0.0, H)
+        add_curtain_wall(mb, (x_out, y_w1 - pw - 0.015), (x_out, y_w0 + pw + 0.015), 0.02, 15.04, mullions=1, transoms=[3.55, 6.70, 9.85, 13.00], arched_top=True, glass_z1=16.02)
     else:
-        mb.box("brick", x_out + 1.065, X0 + 0.45, y_w0, y_w0 + 0.65, 0.0, H)
-        add_curtain_wall(mb, (x_out, y_w1 - 0.92), (x_out, y_w0 + 0.92), 0.02, 16.23, mullions=1)
+        mb.box("brick", x_out + 1.065, X0 + 0.45, y_w0, y_w0 + 0.62, 0.0, H)
+        add_curtain_wall(mb, (x_out, y_w1 - pw - 0.015), (x_out, y_w0 + pw + 0.015), 0.02, 15.04, mullions=1, transoms=[3.55, 6.70, 9.85, 13.00], arched_top=True, glass_z1=16.02)
 
-    # Outer South/North wing brick pilasters + smoked-bronze glazed shaft (z = 0.02..16.25)
+    # Outer South/North wing brick pilasters + wide semicircular arched smoked-bronze glazed shaft + limestone medallion!
     y_sn0, y_sn1 = (y_out, y_out + 1.05) if is_sw else (y_out - 1.05, y_out)
-    mb.box("brick", x_s0, x_s0 + 0.90, y_sn0, y_sn1, 0.0, H)
-    mb.box("brick", x_s1 - 0.90, x_s1, y_sn0, y_sn1, 0.0, H)
-    mb.box("brick", x_s0 + 0.92, x_s1 - 0.92, y_sn0, y_sn1, 16.25, H)
+    mb.box("brick", x_s0, x_s0 + pw, y_sn0, y_sn1, 0.0, H)
+    mb.box("brick", x_s1 - pw, x_s1, y_sn0, y_sn1, 0.0, H)
     mb.box("lime",  x_s0 - 0.05, x_s1 + 0.05, y_sn0 - 0.06, y_sn1 + 0.06, H + 0.015, H + 0.24)
-    # East return wall closing South/North wing seamlessly into South/North garage facade (strictly non-overlapping!)
+    xm_sn = 0.5 * (x_s0 + x_s1)
     if is_sw:
-        mb.box("brick", x_s1 - 0.65, x_s1, y_out + 1.065, Y0 + 0.45, 0.0, H)
-        add_curtain_wall(mb, (x_s0 + 0.92, y_out), (x_s1 - 0.92, y_out), 0.02, 16.23, mullions=1)
+        add_arched_flank_header(mb, (x_s0 + pw + 0.015, y_out), (x_s1 - pw - 0.015, y_out), 15.05, H, depth=1.05)
+        mb.box("lime", xm_sn - 0.34, xm_sn + 0.34, y_out - 0.065, y_out - 0.012, 17.25, 17.95)
+        mb.box("brick", x_s1 - 0.62, x_s1, y_out + 1.065, Y0 + 0.45, 0.0, H)
+        add_curtain_wall(mb, (x_s0 + pw + 0.015, y_out), (x_s1 - pw - 0.015, y_out), 0.02, 15.04, mullions=1, transoms=[3.55, 6.70, 9.85, 13.00], arched_top=True, glass_z1=16.02)
     else:
-        mb.box("brick", x_s1 - 0.65, x_s1, Y1 - 0.45, y_out - 1.065, 0.0, H)
-        add_curtain_wall(mb, (x_s1 - 0.92, y_out), (x_s0 + 0.92, y_out), 0.02, 16.23, mullions=1)
+        add_arched_flank_header(mb, (x_s1 - pw - 0.015, y_out), (x_s0 + pw + 0.015, y_out), 15.05, H, depth=1.05)
+        mb.box("lime", xm_sn - 0.34, xm_sn + 0.34, y_out + 0.012, y_out + 0.065, 17.25, 17.95)
+        mb.box("brick", x_s1 - 0.62, x_s1, Y1 - 0.45, y_out - 1.065, 0.0, H)
+        add_curtain_wall(mb, (x_s1 - pw - 0.015, y_out), (x_s0 + pw + 0.015, y_out), 0.02, 15.04, mullions=1, transoms=[3.55, 6.70, 9.85, 13.00], arched_top=True, glass_z1=16.02)
 
     # 2) Center 45°-chamfered 5-story smoked-bronze glass tower core connecting West & South/North wings!
-    # Chamfered face runs between (x_out + 0.90, y_w0) and (x_s0, y_out + 0.90) for SW (and mirrored for NW!)
     if is_sw:
         pA = Vector((x_out + 0.95, y_w0))
         pB = Vector((x_s0, y_out + 0.95))
@@ -755,43 +886,47 @@ def build_west_corner_tower(mb, corner="SW"):
     # Ground-floor recessed glass double entry doors inside chamfered vestibule opening (z = 0.02..3.50)
     add_curtain_wall(mb, pA + inwc * 0.35, pB + inwc * 0.35, 0.02, 3.50, mullions=3, transoms=[2.45])
 
-    # Tower roof cap & full-footprint interior dark ceiling soffit sealing top of SW/NW towers 100% light-tight!
+    # STRICTLY INSET tower roof cap & interior ceiling soffit (0.65m inside outer masonry -> ZERO protruding wedges!)
     if is_sw:
-        t_poly = [(x_out + 0.08, y_w1 - 0.08), (x_out + 0.08, y_w0 + 0.08), (pB.x, pB.y),
-                  (x_s1 - 0.08, y_out + 0.08), (x_s1 - 0.08, y_in - 0.08)]
-        mb.poly_flat("deck", t_poly, H - 0.85, flip=True)
-        mb.poly_flat("plaster", t_poly, H - 0.92, flip=False)
+        pa_in = pA + inwc * 0.70 + tc * 0.10
+        pb_in = pB + inwc * 0.70 - tc * 0.10
+        t_poly = [(x_out + 1.08, y_w1 - 0.66), (x_out + 1.08, y_w0 + 0.45), (pa_in.x, pa_in.y), (pb_in.x, pb_in.y),
+                  (x_s0 + 0.45, y_out + 1.08), (x_s1 - 0.66, y_out + 1.08), (x_s1 - 0.66, y_in - 0.58)]
+        mb.extrude_z_prism("deck", "plaster", "deck", t_poly, H - 0.92, H - 0.84)
         mb.box("brick", x_s1 - 0.55, x_s1 - 0.10, Y0 + 0.35, y_in - 0.10, ROOF_Z + 0.028, H - 0.35)
         mb.box("brick", X0 + 0.35, x_s1 - 0.57, y_in - 0.55, y_in - 0.10, ROOF_Z + 2.55, H - 0.35)
         mb.box("lime",  x_s1 - 0.58, x_s1 - 0.06, Y0 + 0.32, y_in - 0.06, H - 0.335, H - 0.12)
         mb.box("lime",  X0 + 0.32, x_s1 - 0.60, y_in - 0.58, y_in - 0.06, H - 0.335, H - 0.12)
+        # Framed glazed weatherproof double exit doors in L5 SW tower roof exit opening (clear of East lobby plaster wall!)
+        add_l5_roof_exit_door(mb, (x_s1 - 0.78, y_in - 0.10), (X0 + 0.36, y_in - 0.10))
     else:
-        t_poly = [(x_out + 0.08, y_w0 + 0.08), (x_s1 - 0.08, y_in + 0.08), (x_s1 - 0.08, y_out - 0.08),
-                  (pA.x, pA.y), (x_out + 0.08, y_w1 - 0.08)]
-        mb.poly_flat("deck", t_poly, H - 0.85, flip=True)
-        mb.poly_flat("plaster", t_poly, H - 0.92, flip=False)
+        pa_in = pA + inwc * 0.70 + tc * 0.10
+        pb_in = pB + inwc * 0.70 - tc * 0.10
+        t_poly = [(x_out + 1.08, y_w0 + 0.66), (x_s1 - 0.66, y_in + 0.58), (x_s1 - 0.66, y_out - 1.08),
+                  (x_s0 + 0.45, y_out - 1.08), (pa_in.x, pa_in.y), (pb_in.x, pb_in.y), (x_out + 1.08, y_w1 - 0.45)]
+        mb.extrude_z_prism("deck", "plaster", "deck", t_poly, H - 0.92, H - 0.84)
         mb.box("brick", x_s1 - 0.55, x_s1 - 0.10, y_in + 0.10, Y1 - 0.35, ROOF_Z + 0.028, H - 0.35)
         mb.box("brick", X0 + 0.35, x_s1 - 0.57, y_in + 0.10, y_in + 0.55, ROOF_Z + 2.55, H - 0.35)
         mb.box("lime",  x_s1 - 0.58, x_s1 - 0.06, y_in + 0.06, Y1 - 0.32, H - 0.335, H - 0.12)
         mb.box("lime",  X0 + 0.32, x_s1 - 0.60, y_in + 0.06, y_in + 0.58, H - 0.335, H - 0.12)
+        # Framed glazed weatherproof double exit doors in L5 NW tower roof exit opening (clear of East lobby plaster wall!)
+        add_l5_roof_exit_door(mb, (X0 + 0.36, y_in + 0.10), (x_s1 - 0.78, y_in + 0.10))
 
     # 3) ICONIC GABLED SLATE-ROOFED BRICK PEDESTRIAN ENTRY PAVILION (sv_01, sv_04, arsee_grant_street_garage.jpg!)
-    # Projects outward along nc from chamfered face pA..pB (depth 2.85 m, width Lc, eave z = 3.55 m, ridge z = 6.15 m!)
     pv_d = 2.75
     pv_fA = pA + nc * pv_d
     pv_fB = pB + nc * pv_d
-    # 2 square front brick piers supporting gabled entry canopy + limestone plinths & capitals
     for pt_p in (pv_fA, pv_fB - tc * 0.62):
         mb.box_ax("lime",  pt_p, tc, inwc, 0.62, 0.62, 0.00, 0.42)
         mb.box_ax("brick", pt_p + tc * 0.02 + inwc * 0.02, tc, inwc, 0.58, 0.58, 0.435, 3.35)
         mb.box_ax("lime",  pt_p - tc * 0.03 + nc * 0.03, tc, inwc, 0.68, 0.68, 3.365, 3.56)
-    # Front lintel beam & warm white plaster entry soffit (strictly 15mm clear below lintel -> ZERO SAT!)
     mb.box_ax("lime", pv_fA, tc, inwc, Lc, 0.58, 3.575, 3.85)
     mb.box_ax("plaster", pA + nc * (pv_d - 0.45), tc, inwc, Lc, pv_d - 0.50, 3.46, 3.56)
+    # Twin bronze entry sconces (16mm strict separation between steel_dark housing & led_warm lens -> 0 SAT!)
     for uf_l in (0.28, 0.72):
         lp = pv_fA + tc * (Lc * uf_l) + nc * 0.04
         mb.box_ax("steel_dark", lp - tc * 0.10, tc, nc, 0.20, 0.14, 3.88, 4.30)
-        mb.box_ax("led_warm", lp - tc * 0.07 + nc * 0.145, tc, nc, 0.14, 0.03, 3.94, 4.24)
+        mb.box_ax("led_warm", lp - tc * 0.07 + nc * 0.156, tc, nc, 0.14, 0.03, 3.94, 4.24)
     # Smooth extruded triangular brick front gable + pitched dark charcoal slate gable roof + smooth limestone raking cornice!
     pm_f = 0.5 * (pv_fA + pv_fB)
     pm_b = 0.5 * (pA + pB)
@@ -840,16 +975,19 @@ def build_east_corner_towers(mb):
     mb.box_ax("lime",  p_s + t_se * (0.5 * L_se - 0.35) + n_se * 0.03, t_se, n_se, 0.70, 0.05, 16.50, 17.30)
     # 5-story smoked-bronze curtain-wall glass bay on SE chamfered face!
     add_curtain_wall(mb, p_s + t_se * 0.12, p_e - t_se * 0.12, 0.02, 15.58, mullions=1, transoms=[3.55, 6.70, 9.85, 13.00])
-    # Seal SE tower roof + ceiling soffit & inner shaft above roof deck (100% light-tight!)
-    se_poly = [(364.25, -289.15), (p_s.x, p_s.y), (p_e.x, p_e.y), (369.45, -282.85), (364.25, -282.85)]
-    mb.poly_flat("deck", se_poly, H_se - 0.75, flip=True)
-    mb.poly_flat("plaster", se_poly, H_se - 0.82, flip=False)
-    mb.box("brick", 364.25, 369.40, -283.35, -282.85, 14.55, H_se - 0.30)
-    mb.box("brick", 364.28, 364.75, -289.10, -283.37, 14.55, H_se - 0.30)
+    # Strictly INSET SE tower roof + ceiling soffit (0.75m inside outer masonry -> ZERO protruding wedge!)
+    ps_in = p_s + inw_se * 0.85 + t_se * 0.15
+    pe_in = p_e + inw_se * 0.85 - t_se * 0.15
+    se_poly = [(364.80, -288.55), (ps_in.x, ps_in.y), (pe_in.x, pe_in.y), (368.75, -283.40), (364.80, -283.40)]
+    mb.extrude_z_prism("deck", "plaster", "deck", se_poly, H_se - 0.82, H_se - 0.74)
+    # L5 SE tower enclosure walls + framed glazed weatherproof exit doors onto L5 roof deck (EXT-2)!
+    mb.box("brick", 364.25, 369.40, -283.35, -282.85, ROOF_Z + 0.028, H_se - 0.30)
+    mb.box("brick", 364.28, 364.75, -289.10, -283.37, ROOF_Z + 2.55, H_se - 0.30)
     mb.box("lime",  364.28, 369.45, -283.40, -282.80, H_se - 0.285, H_se - 0.10)
     mb.box("lime",  364.28, 364.80, -289.15, -283.42, H_se - 0.285, H_se - 0.10)
+    add_l5_roof_exit_door(mb, (364.28, -283.38), (364.28, -289.08))
 
-    # 2) NE RECESSED SOLID BRICK CORNER BASTION (exact GIS OID 216 notch — sealed airtight on roof deck!)
+    # 2) NE RECESSED ARTICULATED BRICK CORNER BASTION (exact GIS OID 216 notch + projecting pilasters, caps, string courses & relief panels matching sv_07!)
     H_ne = TOWER_NE_H
     mb.box("brick", 363.70, 364.35, -199.73, -194.32, 0.0, H_ne)
     mb.box("brick", 363.70, 369.28, -200.40, -199.75, 0.0, H_ne)
@@ -858,14 +996,45 @@ def build_east_corner_towers(mb):
     mb.box("brick", 358.20, 364.35, -194.30, -193.70, 0.0, H_ne)
     mb.box("brick", 358.20, 358.80, -205.60, -194.32, 13.07, H_ne)
     mb.box("brick", 358.82, 363.68, -205.60, -205.00, 13.07, H_ne)
+    # 5 projecting full-height brick corner & step pilasters strictly proud of NE bastion face (sv_07, 0 SAT!)
+    ne_pilasters = [
+        ((369.92, -205.15), Vector((0.0, 1.0)),  Vector((1.0, 0.0))),   # East south end
+        ((369.92, -200.18), Vector((0.0, 1.0)),  Vector((1.0, 0.0))),   # East outer corner
+        ((364.37, -199.20), Vector((0.0, 1.0)),  Vector((1.0, 0.0))),   # Step inner corner
+        ((364.37, -194.15), Vector((0.0, 1.0)),  Vector((1.0, 0.0))),   # NE outer corner
+        ((358.65, -193.68), Vector((-1.0, 0.0)), Vector((0.0, 1.0))),   # North west end
+    ]
+    for (p_xy, tp, np) in ne_pilasters:
+        # Place pilaster strictly proud (+0.015..+0.255 along np, z=0.015) so ZERO brick/brick overlap at z=0!
+        o_p = Vector((p_xy[0], p_xy[1])) - tp * 0.46 + np * 0.015
+        z_pt = H_ne + 0.45
+        mb.box_ax("brick", o_p, tp, np, 0.92, 0.24, 0.015, z_pt - 0.56)
+        mb.box_ax("lime",  o_p - tp * 0.05 - np * 0.005, tp, np, 1.02, 0.30, z_pt - 0.545, z_pt - 0.38)
+        mb.box_ax("brick", o_p + tp * 0.02, tp, np, 0.88, 0.22, z_pt - 0.365, z_pt - 0.18)
+        mb.box_ax("lime",  o_p - tp * 0.06 - np * 0.005, tp, np, 1.04, 0.32, z_pt - 0.165, z_pt)
+        mb.box_ax("lime",  o_p + tp * 0.14 + np * 0.04, tp, np, 0.64, 0.18, z_pt + 0.014, z_pt + 0.18)
+    # Horizontal Indiana limestone belt string-courses aligning w/ L1 cornice (z=3.40) & L5 parapet (z=14.45) on East & North faces!
+    for zb_s in (3.38, 14.42):
+        mb.box("lime", 369.915, 370.06, -204.65, -200.68, zb_s, zb_s + 0.16)
+        mb.box("lime", 364.365, 364.51, -198.70, -194.65, zb_s, zb_s + 0.16)
+        mb.box("lime", 359.15,  363.85, -193.685, -193.54, zb_s, zb_s + 0.16)
+        mb.box("lime", 364.88,  369.42, -199.735, -199.59, zb_s, zb_s + 0.16)
+    # Subtle framed brick relief surround strips on East & North bastion walls (matching sv_07!)
+    for (za_p, zb_p) in ((4.20, 13.70),):
+        mb.box("brick", 369.915, 370.02, -204.55, -204.35, za_p, zb_p)
+        mb.box("brick", 369.915, 370.02, -200.98, -200.78, za_p, zb_p)
+        mb.box("brick", 364.365, 364.47, -198.60, -198.40, za_p, zb_p)
+        mb.box("brick", 364.365, 364.47, -194.95, -194.75, za_p, zb_p)
+        mb.box("brick", 359.25,  359.45, -193.685, -193.58, za_p, zb_p)
+        mb.box("brick", 363.55,  363.75, -193.685, -193.58, za_p, zb_p)
     # Stepped limestone coping cleanly partitioned around entire NE bastion perimeter (zero overlap!)
-    mb.box("lime", 358.12, 364.42, -194.38, -193.62, H_ne + 0.015, H_ne + 0.24)
-    mb.box("lime", 363.62, 364.42, -199.66, -194.40, H_ne + 0.015, H_ne + 0.24)
-    mb.box("lime", 363.62, 369.20, -200.48, -199.68, H_ne + 0.015, H_ne + 0.24)
-    mb.box("lime", 369.22, 369.98, -205.68, -199.68, H_ne + 0.015, H_ne + 0.24)
+    mb.box("lime", 359.14, 363.85, -194.38, -193.62, H_ne + 0.015, H_ne + 0.24)
+    mb.box("lime", 363.62, 364.42, -198.70, -194.65, H_ne + 0.015, H_ne + 0.24)
+    mb.box("lime", 364.86, 369.42, -200.48, -199.68, H_ne + 0.015, H_ne + 0.24)
+    mb.box("lime", 369.22, 369.98, -204.65, -200.68, H_ne + 0.015, H_ne + 0.24)
     mb.box("lime", 358.12, 358.88, -205.68, -194.40, H_ne + 0.015, H_ne + 0.24)
     mb.box("lime", 358.90, 369.20, -205.68, -204.92, H_ne + 0.015, H_ne + 0.24)
-    mb.poly_flat("deck", [(358.5, -205.4), (369.6, -205.4), (369.6, -199.9), (363.9, -199.9), (363.9, -193.9), (358.5, -193.9)], H_ne - 0.65)
+    mb.poly_flat("deck", [(358.85, -204.95), (369.25, -204.95), (369.25, -200.45), (363.65, -200.45), (363.65, -194.35), (358.85, -194.35)], H_ne - 0.65)
 
 
 # ---------------------------------------------------------------------------
@@ -1040,13 +1209,14 @@ def build_interior(coll, root):
             # Deep precast inverted-T girders spanning N-S along column lines + non-intersecting transverse double-tee ribs!
             for cx in col_xs:
                 mb.box("ceil_conc", cx - 0.26, cx + 0.26, Y0 + 1.2, Y1 - 1.2, z_ceil - 0.42, z_ceil - 0.008)
-            # Transverse double-tee ceiling ribs strictly segmented BETWEEN girders & clamped inside NE GIS notch!
+            # Transverse double-tee ceiling ribs strictly segmented BETWEEN girders & clamped clear of NE notch AND SW/NW elevator lobbies!
             rib_spans = [(X0 + 1.2, 312.10), (312.70, 323.50), (346.00, 356.80), (357.40, X1 - 1.2)]
             for cy_r in range(-282, -196, 5):
                 for (rx_a, rx_b) in rib_spans:
+                    xa_cl = max(rx_a, 306.85) if (rx_a < 307.0 and (cy_r < -281.5 or cy_r > -201.5)) else rx_a
                     xb_cl = min(rx_b, 363.40) if cy_r > -200.5 else rx_b
-                    if xb_cl > rx_a + 0.5:
-                        mb.box("ceil_conc", rx_a, xb_cl, cy_r - 0.10, cy_r + 0.10, z_ceil - 0.26, z_ceil - 0.008)
+                    if xb_cl > xa_cl + 0.5:
+                        mb.box("ceil_conc", xa_cl, xb_cl, cy_r - 0.10, cy_r + 0.10, z_ceil - 0.26, z_ceil - 0.008)
             # Overhead vapor-tight linear LED garage light bars cleanly hung below ceiling (ZERO coplanar w/ ribs!)
             for ax_l in (309.2, 321.5, 348.0, 360.2):
                 for ay_l in range(-278, -200, 12):
@@ -1072,24 +1242,71 @@ def build_interior(coll, root):
             (351.4,      356.1,     -274.0, -208.0, +1),   # East-center island east stalls
             (X1 - 5.65,  X1 - 0.85, -278.0, -208.0, -1),   # East perimeter stalls
         ]
-        for (sx0, sx1, sy0, sy1, wheel_side) in stall_rows:
-            # Continuous spine line (cross-stall ticks stop strictly 0.075m clear of spine -> ZERO striping SAT!)
-            sp_x = sx0 if wheel_side > 0 else sx1
-            cx0 = (sx0 + 0.075) if wheel_side > 0 else sx0
-            cx1 = sx1 if wheel_side > 0 else (sx1 - 0.075)
-            mb.box("stripe_w", sp_x - 0.06, sp_x + 0.06, sy0, sy1, zs, zs + 0.008)
-            n_st = int((sy1 - sy0) / 2.85)
-            for ks in range(n_st + 1):
-                yy = sy0 + ks * 2.85
-                is_ada = (sx0 < 306.0 and (yy < -268.0 or yy > -214.0))
-                st_m = "stripe_ada" if is_ada else "stripe_w"
-                mb.box(st_m, cx0, cx1, yy - 0.06, yy + 0.06, zs, zs + 0.008)
-                # Concrete wheel stop inside every 2nd stall (and all ADA stalls!) — strictly clear of striping top!
-                if ks < n_st and (ks % 2 == 0 or is_ada):
-                    wx = sx0 + 0.72 if wheel_side > 0 else sx1 - 0.72
-                    mb.box("col_conc", wx - 0.09, wx + 0.09, yy + 0.55, yy + 2.30, z_lv + 0.026, z_lv + 0.155)
-                    if is_ada:
-                        mb.box("stripe_ada", 0.5 * (sx0 + sx1) - 0.45, 0.5 * (sx0 + sx1) + 0.45, yy + 0.95, yy + 1.85, zs, zs + 0.010)
+        if is_r:
+            # LEVEL 5 ROOFTOP: Exact 60° angled herringbone stalls + cross-hatched end islands + N/S angled perimeter stalls (esri_z19_aerial_pgg.jpg!)
+            ang = math.radians(30.0)
+            ca_s, sa_s = math.cos(ang), math.sin(ang)
+            for (sx0, sx1, sy0, sy1, wheel_side) in stall_rows:
+                sp_x = sx0 if wheel_side > 0 else sx1
+                mb.box("stripe_w", sp_x - 0.06, sp_x + 0.06, sy0, sy1, zs, zs + 0.008)
+                w_st = (sx1 - sx0) - 0.14
+                # Herringbone slant direction alternates between left/right of spine matching real aerial!
+                dir_y = 1.0 if wheel_side > 0 else -1.0
+                ux = Vector((wheel_side * ca_s, dir_y * sa_s))
+                uy = Vector((-ux.y, ux.x))
+                L_line = w_st / ca_s
+                n_st = int((sy1 - sy0 - 2.6) / 3.10)
+                for ks in range(n_st + 1):
+                    yy = sy0 + 1.3 + ks * 3.10
+                    is_ada = (sx0 < 306.0 and (yy < -268.0 or yy > -214.0))
+                    st_m = "stripe_ada" if is_ada else "stripe_w"
+                    p0 = Vector((sp_x + wheel_side * 0.12, yy))
+                    mb.box_ax(st_m, p0 - uy * 0.055, ux, uy, L_line, 0.11, zs, zs + 0.008)
+                    if ks < n_st and (ks % 2 == 0 or is_ada):
+                        wx = sx0 + 0.72 if wheel_side > 0 else sx1 - 0.72
+                        mb.box("col_conc", wx - 0.09, wx + 0.09, yy + 0.65, yy + 2.25, z_lv + 0.026, z_lv + 0.155)
+                        if is_ada:
+                            mb.box("stripe_ada", 0.5 * (sx0 + sx1) - 0.45, 0.5 * (sx0 + sx1) + 0.45, yy + 1.05, yy + 1.90, zs, zs + 0.010)
+            # 4 Cross-hatched white safety end islands strictly clear of angled herringbone stall endpoints (0 SAT!)
+            for (ix0, ix1) in ((313.4, 323.0), (346.5, 356.1)):
+                for (iy_end, d_out) in ((-276.6, -1.0), (-205.4, 1.0)):
+                    y_a = min(iy_end, iy_end + d_out * 2.8)
+                    y_b = max(iy_end, iy_end + d_out * 2.8)
+                    mb.box("stripe_w", ix0, ix1, y_a, y_a + 0.11, zs, zs + 0.008)
+                    mb.box("stripe_w", ix0, ix1, y_b - 0.11, y_b, zs, zs + 0.008)
+                    mb.box("stripe_w", ix0, ix0 + 0.11, y_a + 0.125, y_b - 0.125, zs, zs + 0.008)
+                    mb.box("stripe_w", ix1 - 0.11, ix1, y_a + 0.125, y_b - 0.125, zs, zs + 0.008)
+                    for kh in range(1, 7):
+                        xh = ix0 + 0.25 + (ix1 - ix0 - 0.50) * kh / 7.0
+                        mb.box("stripe_w", xh - 0.055, xh + 0.055, y_a + 0.20, y_b - 0.20, zs, zs + 0.008)
+            # Angled North & South perimeter parking stalls along L5 parapet walls (matching parked cars in esri_z19_aerial_pgg.jpg!)
+            for (py_wall, d_in, px_a, px_b) in ((Y1 - 0.90, -1.0, 309.0, 356.5), (Y0 + 0.90, +1.0, 309.0, 361.0)):
+                mb.box("stripe_w", px_a, px_b, py_wall - 0.055, py_wall + 0.055, zs, zs + 0.008)
+                ux_p = Vector((0.35 * d_in, d_in * 0.936)).normalized()
+                uy_p = Vector((-ux_p.y, ux_p.x))
+                n_p = int((px_b - px_a - 2.0) / 3.15)
+                for kp in range(n_p + 1):
+                    xx = px_a + 1.0 + kp * 3.15
+                    mb.box_ax("stripe_w", Vector((xx, py_wall + d_in * 0.12)) - uy_p * 0.055, ux_p, uy_p, 4.65, 0.11, zs, zs + 0.008)
+        else:
+            for (sx0, sx1, sy0, sy1, wheel_side) in stall_rows:
+                # Continuous spine line (cross-stall ticks stop strictly 0.075m clear of spine -> ZERO striping SAT!)
+                sp_x = sx0 if wheel_side > 0 else sx1
+                cx0 = (sx0 + 0.075) if wheel_side > 0 else sx0
+                cx1 = sx1 if wheel_side > 0 else (sx1 - 0.075)
+                mb.box("stripe_w", sp_x - 0.06, sp_x + 0.06, sy0, sy1, zs, zs + 0.008)
+                n_st = int((sy1 - sy0) / 2.85)
+                for ks in range(n_st + 1):
+                    yy = sy0 + ks * 2.85
+                    is_ada = (sx0 < 306.0 and (yy < -268.0 or yy > -214.0))
+                    st_m = "stripe_ada" if is_ada else "stripe_w"
+                    mb.box(st_m, cx0, cx1, yy - 0.06, yy + 0.06, zs, zs + 0.008)
+                    # Concrete wheel stop inside every 2nd stall (and all ADA stalls!) — strictly clear of striping top!
+                    if ks < n_st and (ks % 2 == 0 or is_ada):
+                        wx = sx0 + 0.72 if wheel_side > 0 else sx1 - 0.72
+                        mb.box("col_conc", wx - 0.09, wx + 0.09, yy + 0.55, yy + 2.30, z_lv + 0.026, z_lv + 0.155)
+                        if is_ada:
+                            mb.box("stripe_ada", 0.5 * (sx0 + sx1) - 0.45, 0.5 * (sx0 + sx1) + 0.45, yy + 0.95, yy + 1.85, zs, zs + 0.010)
         # Painted white directional drive-aisle arrows strictly inside the clean open drive aisles (zero shaft/head overlap!)
         for (ax_a, ay_a, dy_a) in ((309.5, -264.0, 1.0), (309.5, -220.0, 1.0),
                                    (360.0, -220.0, -1.0), (360.0, -264.0, -1.0)):
@@ -1193,27 +1410,106 @@ def build_interior(coll, root):
             kn = (k + 1) % 4
             bm_r.faces.new([p0[k], p0[kn], p1[kn], p1[k]])
 
+    # Helper: strictly convex smooth-soffit concrete stair flight (ZERO sawtooth undersides + full anchored balustrades!)
+    def add_stair_flight(fx0, fx1, fy0, fy1, z_start, z_end, n_st=9, rising_pos_y=True, rail_left=True, rail_right=True):
+        bm_s = mb._bm("col_conc")
+        y_lo, y_hi = (fy0, fy1) if rising_pos_y else (fy1, fy0)
+        dy_s = (y_hi - y_lo) / n_st
+        dz_s = (z_end - z_start) / n_st
+        waist_t = 0.24  # 24cm solid concrete structural waist cleanly beneath EVERY step inner corner!
+
+        def z_pitch(y_val):
+            frac = (y_val - y_lo) / (y_hi - y_lo)
+            return z_start + frac * (z_end - z_start)
+
+        # Build each step cleanly as a convex upper step prism + convex waist quad directly below -> 100% smooth soffit!
+        for k in range(n_st):
+            ya_s = y_lo + k * dy_s
+            yb_s = y_lo + (k + 1) * dy_s
+            zp_a = z_pitch(ya_s)
+            zp_b = z_pitch(yb_s)  # == z_start + (k+1)*dz_s == tread top!
+            zs_a = zp_a - waist_t
+            zs_b = zp_b - waist_t
+            # Convex 2D profile (ya, zs_a) -> (ya, zp_b) -> (yb, zp_b) -> (yb, zs_b) — wait:
+            # At ya, vertical riser runs from zs_a up to zp_b, tread runs horizontal (ya, zp_b)->(yb, zp_b),
+            # soffit runs straight diagonal (yb, zs_b)->(ya, zs_a)! Strictly CONVEX 4-gon per step, zero internal seam!
+            # Only emit outer end caps at k==0 and k==n_st-1 so ZERO internal vertical faces exist between steps!
+            v0a = bm_s.verts.new(Vector((fx0, ya_s, zs_a)))
+            v1a = bm_s.verts.new(Vector((fx0, ya_s, zp_b)))
+            v2a = bm_s.verts.new(Vector((fx0, yb_s, zp_b)))
+            v3a = bm_s.verts.new(Vector((fx0, yb_s, zs_b)))
+            v0b = bm_s.verts.new(Vector((fx1, ya_s, zs_a)))
+            v1b = bm_s.verts.new(Vector((fx1, ya_s, zp_b)))
+            v2b = bm_s.verts.new(Vector((fx1, yb_s, zp_b)))
+            v3b = bm_s.verts.new(Vector((fx1, yb_s, zs_b)))
+            if rising_pos_y:
+                bm_s.faces.new([v0a, v3a, v2a, v1a])  # -X side
+                bm_s.faces.new([v0b, v1b, v2b, v3b])  # +X side
+                bm_s.faces.new([v1a, v2a, v2b, v1b])  # tread top
+                bm_s.faces.new([v0a, v0b, v3b, v3a])  # smooth continuous sloped waist soffit!
+                # Exposed step riser face (above previous tread top zp_a)
+                vr0a = bm_s.verts.new(Vector((fx0, ya_s, zp_a if k > 0 else zs_a)))
+                vr0b = bm_s.verts.new(Vector((fx1, ya_s, zp_a if k > 0 else zs_a)))
+                bm_s.faces.new([vr0a, v1a, v1b, vr0b])
+                if k == n_st - 1:
+                    bm_s.faces.new([v2a, v3a, v3b, v2b])
+            else:
+                bm_s.faces.new([v0a, v1a, v2a, v3a])  # -X side
+                bm_s.faces.new([v0b, v3b, v2b, v1b])  # +X side
+                bm_s.faces.new([v1a, v1b, v2b, v2a])  # tread top
+                bm_s.faces.new([v0a, v3a, v3b, v0b])  # smooth continuous sloped waist soffit!
+                vr0a = bm_s.verts.new(Vector((fx0, ya_s, zp_a if k > 0 else zs_a)))
+                vr0b = bm_s.verts.new(Vector((fx1, ya_s, zp_a if k > 0 else zs_a)))
+                bm_s.faces.new([vr0a, vr0b, v1b, v1a])
+                if k == n_st - 1:
+                    bm_s.faces.new([v2a, v2b, v3b, v3a])
+            # Dark anti-slip stair nosing cleanly 8mm above tread top
+            if rising_pos_y:
+                mb.box("nosing", fx0 + 0.03, fx1 - 0.03, ya_s + 0.012, ya_s + 0.065, zp_b + 0.008, zp_b + 0.020)
+            else:
+                mb.box("nosing", fx0 + 0.03, fx1 - 0.03, ya_s - 0.065, ya_s - 0.012, zp_b + 0.008, zp_b + 0.020)
+
+        # Complete anchored code-compliant balustrades on requested edges (solid 3D top rail + bottom shoe rail + 18 balusters + end newels!)
+        rail_xs = []
+        if rail_left:
+            rail_xs.append(fx0 + 0.045)
+        if rail_right:
+            rail_xs.append(fx1 - 0.045)
+        for rx in rail_xs:
+            add_sloped_rail("stainless", rx, y_lo, z_start + 0.99, y_hi, z_end + 0.99, hw=0.028, hh=0.026)
+            add_sloped_rail("steel_dark", rx, y_lo, z_start + 0.14, y_hi, z_end + 0.14, hw=0.018, hh=0.018)
+            # Solid corner vertical newel posts anchoring both ends cleanly to concrete stair!
+            mb.cyl_z("steel_dark", rx, y_lo, 0.020, z_start + 0.01, z_start + 0.96, segs=8)
+            mb.cyl_z("steel_dark", rx, y_hi, 0.020, z_end + 0.01, z_end + 0.96, segs=8)
+            for kb in range(1, 17):
+                fb = kb / 17.0
+                mb.cyl_z("steel_dark", rx, y_lo + fb * (y_hi - y_lo), 0.011,
+                         z_start + fb * (z_end - z_start) + 0.155, z_start + fb * (z_end - z_start) + 0.96, segs=6)
+
     # 4) SW & NW 5-LEVEL GLAZED TERRAZZO ELEVATOR LOBBIES + CODE-COMPLIANT SWITCHBACK STAIRWELLS!
     def add_elevator_stair_core(corner="SW"):
         is_sw = (corner == "SW")
         xa, xb = (300.05, 306.42) if is_sw else (300.05, 306.05)
         ya, yb = (-289.15, -282.85) if is_sw else (-200.55, -193.75)
-        # Chamfered outer lobby bay corner matching SW/NW 45° curtain wall (strictly 0.35m clear of glass -> ZERO blocked glazing!)
+        # SINGLE seamless 6-sided chamfered terrazzo/plaster pentagon slab strictly 0.35m INSIDE chamfered brick/curtain-wall plane!
+        # (Eliminates ANY protruding L5 ceiling line above SW/NW limestone medallion & keeps 0/0 SAT!)
         if is_sw:
-            ch_poly = [(300.04, -289.15), (300.04, -287.20), (298.35, -287.20), (302.30, -291.15), (302.30, -289.15)]
+            lobby_poly = [
+                (xb, ya), (xb, yb), (xa, yb), (xa, -287.20),
+                (298.88, -287.20), (302.30, -290.62), (302.30, ya),
+            ]
         else:
-            ch_poly = [(300.04, -193.75), (301.95, -193.75), (301.95, -192.15), (298.00, -196.10), (300.04, -196.10)]
-        # Elevator shaft bank sits on inner side; glazed terrazzo lobby opens toward chamfered glass curtain wall!
+            lobby_poly = [
+                (xb, ya), (xb, yb), (301.95, yb), (301.95, -192.68),
+                (298.52, -196.10), (xa, -196.10), (xa, ya),
+            ]
         for lv_idx, z_lv in enumerate(LEVEL_Z):
-            # Polished terrazzo elevator lobby slab (strictly disjoint from concrete deck -> ZERO SAT coplanar!)
             z_bot_l = -0.14 if lv_idx == 0 else (z_lv - SLAB_T)
-            mb.box("terrazzo", xa, xb, ya, yb, z_bot_l, z_lv + 0.016)
-            # Chamfered terrazzo landing extension filling the diagonal glazed atrium bay cleanly!
-            mb.poly_flat("terrazzo", ch_poly, z_lv + 0.016, flip=not is_sw)
-            mb.poly_flat("plaster",  ch_poly, z_bot_l + 0.01, flip=is_sw)
-            # Ceiling plaster soffit & recessed warm lobby LED downlights (strictly 12mm clear -> ZERO SAT!)
-            z_top_l = (LEVEL_Z[lv_idx + 1] - SLAB_T - 0.02) if lv_idx < 4 else (TOWER_W_H - 1.10)
-            mb.box("plaster", xa + 0.05, xb - 0.05, ya + 0.05, yb - 0.05, z_top_l, z_top_l + 0.06)
+            mb.extrude_z_prism("terrazzo", "plaster", "plaster", lobby_poly, z_bot_l, z_lv + 0.016)
+            # Ceiling height is bottom face of level above (L1..L4); add dedicated top ceiling soffit ONLY on L5!
+            z_top_l = (LEVEL_Z[lv_idx + 1] - SLAB_T) if lv_idx < 4 else (TOWER_W_H - 1.10)
+            if lv_idx == 4:
+                mb.extrude_z_prism("plaster", "plaster", "plaster", lobby_poly, z_top_l, z_top_l + 0.06)
             for lx_d in (xa + 1.8, xa + 4.4):
                 mb.cyl_z("led_strip", lx_d, 0.5 * (ya + yb), 0.24, z_top_l - 0.055, z_top_l - 0.012, segs=12)
             # Twin brushed-stainless passenger elevator doors along East wall of lobby (strictly clear of outer brick shaft wall!)
@@ -1221,85 +1517,36 @@ def build_interior(coll, root):
             mb.box("plaster", ex_d, xb - 0.52, ya + 0.15, yb - 0.15, z_lv + 0.028, z_top_l - 0.015)
             for ky_e in (-1.45, 1.45):
                 ey_c = 0.5 * (ya + yb) + ky_e
-                # Dark-bronze elevator doorframe + twin recessed brushed-stainless door leaves + glowing hall lantern!
                 mb.box("frame", ex_d - 0.05, ex_d - 0.01, ey_c - 0.68, ey_c + 0.68, z_lv + 0.028, z_lv + 2.28)
                 mb.box("stainless", ex_d - 0.080, ex_d - 0.062, ey_c - 0.58, ey_c - 0.015, z_lv + 0.036, z_lv + 2.18)
                 mb.box("stainless", ex_d - 0.080, ex_d - 0.062, ey_c + 0.015, ey_c + 0.58, z_lv + 0.036, z_lv + 2.18)
                 mb.box("led_warm",  ex_d - 0.075, ex_d - 0.055, ey_c - 0.18, ey_c + 0.18, z_lv + 2.34, z_lv + 2.48)
-            # Call button panel & packed PGG Elevator Lobby Directory Plaque between twin elevators!
             ym_e = 0.5 * (ya + yb)
             mb.box("stainless", ex_d - 0.065, ex_d - 0.04, ym_e - 0.10, ym_e + 0.10, z_lv + 1.02, z_lv + 1.32)
             mb.quad("sign_elev_dir", [(ex_d - 0.072, ym_e + 0.52, z_lv + 1.42), (ex_d - 0.072, ym_e - 0.52, z_lv + 1.42),
                                       (ex_d - 0.072, ym_e - 0.52, z_lv + 2.08), (ex_d - 0.072, ym_e + 0.52, z_lv + 2.08)], uv_rect=True)
-            # Illuminated green EXIT sign above lobby-to-garage portal
             y_ex = yb - 0.12 if is_sw else ya + 0.12
             mb.box("exit_grn", xa + 2.2, xa + 2.75, y_ex - 0.06, y_ex + 0.06, z_lv + 2.48, z_lv + 2.70)
 
-        # Adjoining Code-Compliant Multi-Level Switchback Concrete Stairwell (strictly clear of brick return walls!)
-        sx0, sx1 = (297.6, 300.0) if is_sw else (297.2, 299.9)
+        # Adjoining Code-Compliant Multi-Level Switchback Concrete Stairwell (smooth soffits + anchored mid-landings + ZERO floating rails!)
+        sx0, sx1 = (297.65, 299.95) if is_sw else (297.25, 299.92)
         sy0, sy1 = (-286.75, -283.48) if is_sw else (-199.90, -196.65)
+        fx0, fx1 = sx0 + 0.08, 0.5 * (sx0 + sx1) - 0.06
+        gx0, gx1 = 0.5 * (sx0 + sx1) + 0.06, sx1 - 0.08
+        fy0, fy1 = sy0 + 0.10, sy1 - 1.158
+        # Structural corner concrete columns anchoring ALL 4 mid-landings cleanly down to Level 1!
+        for cx_l in (sx0 + 0.12, sx1 - 0.12):
+            mb.box("col_conc", cx_l - 0.10, cx_l + 0.10, sy1 - 1.14, sy1 - 0.94, 0.02, LEVEL_Z[3] + 1.55)
         for lv_idx in range(4):
             za, zb = LEVEL_Z[lv_idx], LEVEL_Z[lv_idx + 1]
             zm = 0.5 * (za + zb)
-            # Mid-landing slab at North/South half of shaft
+            # Mid-landing slab tucked solidly against tower masonry & anchored by corner support columns!
             mb.box("col_conc", sx0, sx1, sy1 - 1.15, sy1, zm - 0.18, zm)
-            # Flight 1 (lower half -> mid-landing, 8mm control joint clear of mid-landing -> ZERO SAT!)
-            n_st = 9
-            fx0, fx1 = sx0 + 0.10, 0.5 * (sx0 + sx1) - 0.06
-            fy0, fy1 = sy0 + 0.10, sy1 - 1.158
-            bm_s = mb._bm("col_conc")
-            prof = []
-            dy_s = (fy1 - fy0) / n_st
-            dz_s = (zm - za) / n_st
-            for k in range(n_st):
-                prof.append((fy0 + k * dy_s, za + k * dz_s))
-                prof.append((fy0 + k * dy_s, za + (k + 1) * dz_s))
-            prof += [(fy1, zm), (fy1, zm - 0.22), (fy0, za - 0.10)]
-            va = [bm_s.verts.new(Vector((fx0, py, pz))) for (py, pz) in prof]
-            vb = [bm_s.verts.new(Vector((fx1, py, pz))) for (py, pz) in prof]
-            bm_s.faces.new(list(reversed(va))); bm_s.faces.new(vb)
-            for k in range(len(prof)):
-                kn = (k + 1) % len(prof)
-                bm_s.faces.new([va[k], va[kn], vb[kn], vb[k]])
-            for k in range(n_st):
-                py = fy0 + k * dy_s; pz = za + (k + 1) * dz_s
-                mb.box("nosing", fx0 + 0.03, fx1 - 0.03, py + 0.012, py + 0.065, pz + 0.008, pz + 0.020)
-            # Solid 3D brushed-stainless top handrail + sloped bottom shoe rail + dense vertical steel balusters (<= 0.11 m)!
-            rx = fx1 - 0.04
-            add_sloped_rail("stainless", rx, fy0, za + 0.99, fy1, zm + 0.99, hw=0.028, hh=0.026)
-            add_sloped_rail("steel_dark", rx, fy0, za + 0.12, fy1, zm + 0.12, hw=0.018, hh=0.018)
-            for kb in range(18):
-                fb = kb / 17.0
-                mb.cyl_z("steel_dark", rx, fy0 + fb * (fy1 - fy0), 0.011, za + fb * (zm - za) + 0.14, za + fb * (zm - za) + 0.96, segs=6)
-
-            # Flight 2 (mid-landing -> upper deck, smooth sloped waist soffit + 9 steps + dense balusters!)
-            gx0, gx1 = 0.5 * (sx0 + sx1) + 0.06, sx1 - 0.10
-            prof2 = []
-            dz2 = (zb - zm) / n_st
-            for k in range(n_st):
-                prof2.append((fy1 - k * dy_s, zm + k * dz2))
-                prof2.append((fy1 - k * dy_s, zm + (k + 1) * dz2))
-            prof2 += [(fy0, zb), (fy0, zb - 0.22), (fy1, zm - 0.14)]
-            va2 = [bm_s.verts.new(Vector((gx0, py, pz))) for (py, pz) in prof2]
-            vb2 = [bm_s.verts.new(Vector((gx1, py, pz))) for (py, pz) in prof2]
-            bm_s.faces.new(va2); bm_s.faces.new(list(reversed(vb2)))
-            for k in range(len(prof2)):
-                kn = (k + 1) % len(prof2)
-                bm_s.faces.new([va2[k], va2[kn], vb2[kn], vb2[k]])
-            for k in range(n_st):
-                py = fy1 - k * dy_s; pz = zm + (k + 1) * dz2
-                mb.box("nosing", gx0 + 0.03, gx1 - 0.03, py - 0.065, py - 0.012, pz + 0.008, pz + 0.020)
-            rx2 = gx0 + 0.04
-            add_sloped_rail("stainless", rx2, fy1, zm + 0.99, fy0, zb + 0.99, hw=0.028, hh=0.026)
-            add_sloped_rail("steel_dark", rx2, fy1, zm + 0.12, fy0, zb + 0.12, hw=0.018, hh=0.018)
-            for kb in range(18):
-                fb = kb / 17.0
-                mb.cyl_z("steel_dark", rx2, fy1 - fb * (fy1 - fy0), 0.011, zm + fb * (zb - zm) + 0.14, zm + fb * (zb - zm) + 0.96, segs=6)
-            # Outer wall-mounted solid 3D stainless steel handrails along both flights!
-            add_sloped_rail("stainless", fx0 + 0.055, fy0, za + 0.95, fy1, zm + 0.95, hw=0.024, hh=0.022)
-            add_sloped_rail("stainless", gx1 - 0.055, fy1, zm + 0.95, fy0, zb + 0.95, hw=0.024, hh=0.022)
-            # Mid-landing center well safety guardrail joining Flight 1 & Flight 2 handrails
-            mb.box("stainless", rx - 0.028, rx2 + 0.028, fy1 - 0.028, fy1 + 0.028, zm + 0.965, zm + 1.018)
+            # Flight 1 (West side, rising +Y) & Flight 2 (East lobby side, rising -Y -> full balustrade on BOTH sides, zero floating wall rails!)
+            add_stair_flight(fx0, fx1, fy0, fy1, za, zm, n_st=9, rising_pos_y=True,  rail_left=True, rail_right=True)
+            add_stair_flight(gx0, gx1, fy0, fy1, zm, zb, n_st=9, rising_pos_y=False, rail_left=True, rail_right=True)
+            # Mid-landing center well safety guardrail joining Flight 1 & Flight 2 handrails cleanly
+            mb.box("stainless", fx1 - 0.07, gx0 + 0.07, fy1 - 0.028, fy1 + 0.028, zm + 0.965, zm + 1.018)
             # Topmost-floor safety guardrail across open stairwell drop-off (keeps intermediate flights 100% walkable!)
             if lv_idx == 3:
                 mb.box("stainless", fx0, fx1, fy0 - 0.03, fy0 + 0.03, zb + 1.02, zb + 1.07)
@@ -1308,66 +1555,23 @@ def build_interior(coll, root):
                     mb.cyl_z("steel_dark", px_g, fy0, 0.011, zb + 0.015, zb + 1.02, segs=6)
 
     def add_se_stair_core():
-        """Code-compliant 5-level switchback concrete stairwell inside SE 45°-chamfered glazed tower (visible through glass!)."""
-        sx0, sx1 = 365.10, 368.30
-        sy0, sy1 = -288.10, -284.10
+        """Code-compliant 5-level switchback concrete stairwell inside SE 45°-chamfered glazed tower (smooth soffits + full balustrades + anchored columns!)."""
+        sx0, sx1 = 365.15, 368.25
+        sy0, sy1 = -288.05, -284.15
+        fx0, fx1 = sx0 + 0.10, 0.5 * (sx0 + sx1) - 0.08
+        gx0, gx1 = 0.5 * (sx0 + sx1) + 0.08, sx1 - 0.10
+        fy0, fy1 = sy0 + 0.12, sy1 - 1.258
+        # Structural corner concrete columns anchoring SE mid-landings cleanly down to L1!
+        for cx_l in (sx0 + 0.12, sx1 - 0.12):
+            mb.box("col_conc", cx_l - 0.10, cx_l + 0.10, sy1 - 1.24, sy1 - 1.04, 0.02, LEVEL_Z[3] + 1.55)
         for lv_idx in range(4):
             za, zb = LEVEL_Z[lv_idx], LEVEL_Z[lv_idx + 1]
             zm = 0.5 * (za + zb)
             mb.box("col_conc", sx0, sx1, sy1 - 1.25, sy1, zm - 0.18, zm)
-            n_st = 9
-            fx0, fx1 = sx0 + 0.12, 0.5 * (sx0 + sx1) - 0.08
-            gx0, gx1 = 0.5 * (sx0 + sx1) + 0.08, sx1 - 0.12
-            fy0, fy1 = sy0 + 0.12, sy1 - 1.258
-            bm_s = mb._bm("col_conc")
-            dy_s = (fy1 - fy0) / n_st
-            dz1 = (zm - za) / n_st
-            dz2 = (zb - zm) / n_st
-            # Flight 1
-            prof = []
-            for k in range(n_st):
-                prof.append((fy0 + k * dy_s, za + k * dz1))
-                prof.append((fy0 + k * dy_s, za + (k + 1) * dz1))
-            prof += [(fy1, zm), (fy1, zm - 0.22), (fy0, za - 0.10)]
-            va = [bm_s.verts.new(Vector((fx0, py, pz))) for (py, pz) in prof]
-            vb = [bm_s.verts.new(Vector((fx1, py, pz))) for (py, pz) in prof]
-            bm_s.faces.new(list(reversed(va))); bm_s.faces.new(vb)
-            for k in range(len(prof)):
-                kn = (k + 1) % len(prof)
-                bm_s.faces.new([va[k], va[kn], vb[kn], vb[k]])
-            for k in range(n_st):
-                py = fy0 + k * dy_s; pz = za + (k + 1) * dz1
-                mb.box("nosing", fx0 + 0.03, fx1 - 0.03, py + 0.012, py + 0.065, pz + 0.008, pz + 0.020)
-            rx = fx1 - 0.04
-            add_sloped_rail("stainless", rx, fy0, za + 0.99, fy1, zm + 0.99, hw=0.028, hh=0.026)
-            add_sloped_rail("steel_dark", rx, fy0, za + 0.12, fy1, zm + 0.12, hw=0.018, hh=0.018)
-            for kb in range(20):
-                fb = kb / 19.0
-                mb.cyl_z("steel_dark", rx, fy0 + fb * (fy1 - fy0), 0.011, za + fb * (zm - za) + 0.14, za + fb * (zm - za) + 0.96, segs=6)
-            # Flight 2
-            prof2 = []
-            for k in range(n_st):
-                prof2.append((fy1 - k * dy_s, zm + k * dz2))
-                prof2.append((fy1 - k * dy_s, zm + (k + 1) * dz2))
-            prof2 += [(fy0, zb), (fy0, zb - 0.22), (fy1, zm - 0.14)]
-            va2 = [bm_s.verts.new(Vector((gx0, py, pz))) for (py, pz) in prof2]
-            vb2 = [bm_s.verts.new(Vector((gx1, py, pz))) for (py, pz) in prof2]
-            bm_s.faces.new(va2); bm_s.faces.new(list(reversed(vb2)))
-            for k in range(len(prof2)):
-                kn = (k + 1) % len(prof2)
-                bm_s.faces.new([va2[k], va2[kn], vb2[kn], vb2[k]])
-            for k in range(n_st):
-                py = fy1 - k * dy_s; pz = zm + (k + 1) * dz2
-                mb.box("nosing", gx0 + 0.03, gx1 - 0.03, py - 0.065, py - 0.012, pz + 0.008, pz + 0.020)
-            rx2 = gx0 + 0.04
-            add_sloped_rail("stainless", rx2, fy1, zm + 0.99, fy0, zb + 0.99, hw=0.028, hh=0.026)
-            add_sloped_rail("steel_dark", rx2, fy1, zm + 0.12, fy0, zb + 0.12, hw=0.018, hh=0.018)
-            for kb in range(20):
-                fb = kb / 19.0
-                mb.cyl_z("steel_dark", rx2, fy1 - fb * (fy1 - fy0), 0.011, zm + fb * (zb - zm) + 0.14, zm + fb * (zb - zm) + 0.96, segs=6)
-            add_sloped_rail("stainless", fx0 + 0.055, fy0, za + 0.95, fy1, zm + 0.95, hw=0.024, hh=0.022)
-            add_sloped_rail("stainless", gx1 - 0.055, fy1, zm + 0.95, fy0, zb + 0.95, hw=0.024, hh=0.022)
-            mb.box("stainless", rx - 0.028, rx2 + 0.028, fy1 - 0.028, fy1 + 0.028, zm + 0.965, zm + 1.018)
+            # Both flights get complete anchored balustrades on BOTH left & right edges (ZERO floating diagonal rails!)
+            add_stair_flight(fx0, fx1, fy0, fy1, za, zm, n_st=9, rising_pos_y=True,  rail_left=True, rail_right=True)
+            add_stair_flight(gx0, gx1, fy0, fy1, zm, zb, n_st=9, rising_pos_y=False, rail_left=True, rail_right=True)
+            mb.box("stainless", fx1 - 0.07, gx0 + 0.07, fy1 - 0.028, fy1 + 0.028, zm + 0.965, zm + 1.018)
             if lv_idx == 3:
                 mb.box("stainless", fx0, fx1, fy0 - 0.03, fy0 + 0.03, zb + 1.02, zb + 1.07)
                 for kp in range(10):

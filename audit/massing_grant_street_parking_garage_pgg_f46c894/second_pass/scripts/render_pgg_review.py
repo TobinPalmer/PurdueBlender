@@ -145,6 +145,9 @@ def render_ext_batch(scene, out_dir, samples, res_x, only_set=None):
         ("ext_07_south_enter_match.png",(328.0, -328.0, 2.2), (328.0, -288.0, 7.2),  28.0, None, 195.0, res_x, res_y),
         ("ext_08_se_tower_match.png",  (404.0, -320.0, 2.2),  (362.0, -280.0, 9.2),  30.0, None, 140.0, res_x, res_y),
         ("ext_09_roof_ortho.png",      (334.0, -242.0, 140.0),(334.0, -242.0, 13.0), 35.0, 118.0, 220.0, res_x, res_x),
+        # Dedicated r02 closeups verifying EXT-1 (arched flanking tower windows, zero wedges, articulated NE bastion, 3D masonry ENTER/EXIT)!
+        ("ext_10_sw_tower_closeup.png",(276.0, -314.0, 6.5),  (303.0, -286.0, 10.5), 32.0, None, 215.0, res_x, res_y),
+        ("ext_11_ne_bastion_close.png",(394.0, -172.0, 6.0),  (364.0, -198.0, 8.5),  32.0, None, 55.0,  res_x, res_y),
     ]
     for (fn, loc, tgt, lens, ortho, srot, rx, ry) in views:
         if only_set and os.path.splitext(fn)[0] not in only_set:
@@ -175,8 +178,14 @@ def render_int_batch(scene, out_dir, samples, res_x, only_set=None):
         ("int_06_north_exit_portal.png",   (338.67, -203.0, 1.75), (338.67, -189.0, 1.75), 24.0),
         # 7. Level 5 Open-Air Rooftop Parking Deck (eye-level vista of brick arch parapet, pier caps, ramp parapets, stall striping & light poles!)
         ("int_07_l5_roof_deck_oblique.png",(309.5,  -278.0, 15.20),(345.0,  -222.0, 14.50), 24.0),
-        # 8. SE Glazed Corner Stairwell (strictly inside SE stairwell shaft clear of South brick pier!)
+        # 8. SE Glazed Corner Stairwell (verifying smooth soffits + anchored balustrades + zero floating diagonal rails!)
         ("int_08_se_glazed_stairwell.png", (366.8,  -287.8, 5.30), (366.7,  -284.1, 6.00), 18.0),
+        # 9. NW L3 Elevator Lobby (exact verifier-3 probe verifying stray ceiling beam removed!)
+        ("int_09_nw_elevator_lobby_l3.png",(301.2,  -194.6, 8.35), (305.4,  -197.4, 8.20), 22.0),
+        # 10. SW Stairwell Wide (exact verifier-3 probe verifying smooth soffits, anchored mid-landing & full balustrades!)
+        ("int_10_sw_stairwell_wide.png",   (300.6,  -287.2, 4.95), (298.6,  -284.2, 6.10), 18.0),
+        # 11. L5 SW Tower Roof Exit Entry (exact verifier-3 probe verifying framed glazed weatherproof exit doors!)
+        ("int_11_l5_sw_tower_roof_entry.png",(307.2, -275.5, 14.85),(302.5, -284.5, 15.10), 26.0),
     ]
     for (fn, loc, tgt, lens) in views:
         if only_set and os.path.splitext(fn)[0] not in only_set:
