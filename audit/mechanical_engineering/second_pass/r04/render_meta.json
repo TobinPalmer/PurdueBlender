@@ -1,0 +1,1637 @@
+{
+ "revision": "r04",
+ "asset_sha256": "bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608",
+ "written_at": "2026-12-08T06:31:11+00:00",
+ "official": {
+  "script": "scripts/second_pass/sp_render.py",
+  "out": "audit/mechanical_engineering/second_pass/r04",
+  "inspection": {
+   "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\mechanical_engineering.blend",
+   "asset_sha256": "bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608",
+   "collection": "Asset_mechanical_engineering",
+   "object_count": 296,
+   "mesh_objects": 287,
+   "bounds_min": [
+    -55.175865173339844,
+    -33.89518737792969,
+    0.0
+   ],
+   "bounds_max": [
+    62.784996032714844,
+    58.600364685058594,
+    23.299999237060547
+   ],
+   "size_m": [
+    117.96086120605469,
+    92.49555206298828,
+    23.299999237060547
+   ],
+   "blender": "5.2.3 LTS"
+  },
+  "settings": {
+   "engine": "CYCLES CPU",
+   "samples": 24,
+   "res_x": 1100,
+   "res_y": 682,
+   "world": "uniform sky 0.6 + sun 2.6 @ elev 40deg az 35deg, Standard view, exposure -0.4",
+   "cameras": {
+    "north": {
+     "loc": [
+      3.8045654296875,
+      226.05144119262695,
+      10.484999656677246
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 35
+    },
+    "south": {
+     "loc": [
+      3.8045654296875,
+      -201.34626388549805,
+      10.484999656677246
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 35
+    },
+    "east": {
+     "loc": [
+      230.2360725402832,
+      12.352588653564453,
+      10.484999656677246
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 35
+    },
+    "west": {
+     "loc": [
+      -222.6269416809082,
+      12.352588653564453,
+      10.484999656677246
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 35
+    },
+    "northeast": {
+     "loc": [
+      133.86738357543945,
+      142.4154067993164,
+      26.969999313354492
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 32
+    },
+    "northwest": {
+     "loc": [
+      -126.25825271606445,
+      142.4154067993164,
+      26.969999313354492
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 32
+    },
+    "southeast": {
+     "loc": [
+      133.86738357543945,
+      -117.7102294921875,
+      26.969999313354492
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 32
+    },
+    "southwest": {
+     "loc": [
+      -126.25825271606445,
+      -117.7102294921875,
+      26.969999313354492
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      9.319999694824219
+     ],
+     "lens_or_ortho": 32
+    },
+    "roof": {
+     "loc": [
+      3.8045654296875,
+      12.352588653564453,
+      259.2217216491699
+     ],
+     "target": [
+      3.8045654296875,
+      12.352588653564453,
+      0.0
+     ],
+     "lens_or_ortho": 135.65499038696288
+    },
+    "eye_south": {
+     "loc": [
+      -25.685649871826172,
+      -85.18148880004883,
+      1.7
+     ],
+     "target": [
+      15.60065155029297,
+      -33.89518737792969,
+      10.484999656677246
+     ],
+     "lens_or_ortho": 28
+    },
+    "eye_north": {
+     "loc": [
+      33.29478073120117,
+      109.88666610717773,
+      1.7
+     ],
+     "target": [
+      -7.9915206909179695,
+      58.600364685058594,
+      10.484999656677246
+     ],
+     "lens_or_ortho": 28
+    },
+    "eye_east": {
+     "loc": [
+      114.07129745483398,
+      -10.771299362182617,
+      1.7
+     ],
+     "target": [
+      62.784996032714844,
+      21.602143859863283,
+      10.484999656677246
+     ],
+     "lens_or_ortho": 28
+    },
+    "eye_west": {
+     "loc": [
+      -106.46216659545898,
+      35.47647666931152,
+      1.7
+     ],
+     "target": [
+      -55.175865173339844,
+      3.1030334472656254,
+      10.484999656677246
+     ],
+     "lens_or_ortho": 28
+    }
+   }
+  }
+ },
+ "base_official": {
+  "asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
+  "out_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp",
+  "inspection": {
+   "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\assets\\base_tobin_r02_e8439df6be09.blend",
+   "asset_sha256": "e8439df6be091ad681ee535df571e692758734c0f6e50d8cfba9bda6ba569bc9",
+   "collection": "Asset_mechanical_engineering",
+   "object_count": 106,
+   "mesh_objects": 104,
+   "bounds_min": [
+    -54.329193115234375,
+    -34.062767028808594,
+    0.0
+   ],
+   "bounds_max": [
+    62.83061981201172,
+    58.03279113769531,
+    18.915000915527344
+   ],
+   "size_m": [
+    117.1598129272461,
+    92.0955581665039,
+    18.915000915527344
+   ],
+   "blender": "5.2.3 LTS"
+  },
+  "note": "same script and settings; PNGs kept in the cache, only before/after sheets are committed; framing follows each asset's own bounds"
+ },
+ "me_views": {
+  "script": "audit/mechanical_engineering/second_pass/tools/me_views.py",
+  "out": "audit/mechanical_engineering/second_pass/r04/interior",
+  "scale": 0.5,
+  "samples_override": 12,
+  "meta": {
+   "engine": "CYCLES",
+   "device": "CPU",
+   "denoiser": "OPENIMAGEDENOISE",
+   "view_transform": "AgX",
+   "sun": "3.5, 40 deg elevation from SW",
+   "world": "flat sky 1.0",
+   "scale": 0.45,
+   "views": [
+    {
+     "name": "int_atrium_clock",
+     "type": "perspective",
+     "eye": [
+      -30.19370460510254,
+      -4.543039321899414,
+      1.600000023841858
+     ],
+     "target": [
+      -5.4768218994140625,
+      -9.495452880859375,
+      9.800000190734863
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.1626,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_atrium_f2_balcony",
+     "type": "perspective",
+     "eye": [
+      -9.193546295166016,
+      -0.3874359130859375,
+      9.5
+     ],
+     "target": [
+      -24.63536262512207,
+      -9.943082809448242,
+      9.0
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0138,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_atrium_clock_close",
+     "type": "perspective",
+     "eye": [
+      -17.700368881225586,
+      -7.361240386962891,
+      9.600000381469727
+     ],
+     "target": [
+      -5.4768218994140625,
+      -9.495452880859375,
+      9.800000190734863
+     ],
+     "lens_mm": 35,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.0157,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_classroom_1130",
+     "type": "perspective",
+     "eye": [
+      -5.83946418762207,
+      9.086219787597656,
+      2.5999999046325684
+     ],
+     "target": [
+      5.699012756347656,
+      -4.988706588745117,
+      3.0
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.011,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_portal_hall",
+     "type": "perspective",
+     "eye": [
+      13.941822052001953,
+      42.371360778808594,
+      1.649999976158142
+     ],
+     "target": [
+      8.286813735961914,
+      47.69215393066406,
+      2.200000047683716
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.0354,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_portal_stair",
+     "type": "perspective",
+     "eye": [
+      15.110864639282227,
+      41.260799407958984,
+      5.099999904632568
+     ],
+     "target": [
+      8.104268074035645,
+      47.28388977050781,
+      5.0
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0054,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_bar_elev_f1",
+     "type": "perspective",
+     "eye": [
+      3.355980396270752,
+      31.624271392822266,
+      5.099999904632568
+     ],
+     "target": [
+      17.78342056274414,
+      42.41727066040039,
+      4.599999904632568
+     ],
+     "lens_mm": 20,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0154,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_bar_corridor_f2",
+     "type": "perspective",
+     "eye": [
+      -24.13584327697754,
+      8.375570297241211,
+      9.5
+     ],
+     "target": [
+      19.171621322631836,
+      43.878570556640625,
+      9.300000190734863
+     ],
+     "lens_mm": 24,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0024,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_1929_shop",
+     "type": "perspective",
+     "eye": [
+      13.479475021362305,
+      18.328975677490234,
+      2.9000000953674316
+     ],
+     "target": [
+      37.165531158447266,
+      0.6351737976074219,
+      1.600000023841858
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.022,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_1942_hall",
+     "type": "perspective",
+     "eye": [
+      45.570960998535156,
+      25.24104118347168,
+      1.9500000476837158
+     ],
+     "target": [
+      38.920166015625,
+      19.788793563842773,
+      3.0
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.061,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_g1_lab1164",
+     "type": "perspective",
+     "eye": [
+      -33.91719436645508,
+      6.111125946044922,
+      3.0
+     ],
+     "target": [
+      -45.51741027832031,
+      -3.3986072540283203,
+      3.5
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.0167,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_g3_f1",
+     "type": "perspective",
+     "eye": [
+      -36.75655746459961,
+      -9.921163558959961,
+      1.7999999523162842
+     ],
+     "target": [
+      -8.892847061157227,
+      -12.680455207824707,
+      1.7999999523162842
+     ],
+     "lens_mm": 20,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.0,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_g3_f3_lab",
+     "type": "perspective",
+     "eye": [
+      -37.04252624511719,
+      -22.956432342529297,
+      14.199999809265137
+     ],
+     "target": [
+      -9.188482284545898,
+      -15.665854454040527,
+      13.5
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0122,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_east_f1",
+     "type": "perspective",
+     "eye": [
+      -4.500970840454102,
+      -21.884872436523438,
+      1.7999999523162842
+     ],
+     "target": [
+      12.23394775390625,
+      -10.751922607421875,
+      2.0
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.005,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_bar_history_wall_g",
+     "type": "perspective",
+     "eye": [
+      0.2625908851623535,
+      29.088340759277344,
+      1.649999976158142
+     ],
+     "target": [
+      -14.316787719726562,
+      15.326010704040527,
+      1.899999976158142
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.0062,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_bar_f1_donor",
+     "type": "perspective",
+     "eye": [
+      18.16872787475586,
+      44.15553283691406,
+      5.050000190734863
+     ],
+     "target": [
+      13.752182006835938,
+      34.716033935546875,
+      4.699999809265137
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0168,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_bar_1057_collab",
+     "type": "perspective",
+     "eye": [
+      15.988054275512695,
+      43.66091537475586,
+      5.050000190734863
+     ],
+     "target": [
+      11.04299259185791,
+      49.69302749633789,
+      4.800000190734863
+     ],
+     "lens_mm": 16,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0142,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_1929_f1_corridor",
+     "type": "perspective",
+     "eye": [
+      28.76772689819336,
+      11.983160018920898,
+      6.550000190734863
+     ],
+     "target": [
+      31.513811111450195,
+      -4.773895263671875,
+      6.349999904632568
+     ],
+     "lens_mm": 17,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0056,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_1929_pod_1034",
+     "type": "perspective",
+     "eye": [
+      22.591188430786133,
+      14.548868179321289,
+      6.5
+     ],
+     "target": [
+      27.66304588317871,
+      8.36208724975586,
+      6.0
+     ],
+     "lens_mm": 16,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0278,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "int_1929_g_corridor",
+     "type": "perspective",
+     "eye": [
+      26.803489685058594,
+      -1.3941230773925781,
+      2.799999952316284
+     ],
+     "target": [
+      14.433181762695312,
+      14.326419830322266,
+      2.5999999046325684
+     ],
+     "lens_mm": 18,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.005,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "glz_gw_mall",
+     "type": "perspective",
+     "eye": [
+      -48.80483627319336,
+      12.914663314819336,
+      1.7000000476837158
+     ],
+     "target": [
+      -41.64083480834961,
+      4.175835609436035,
+      6.0
+     ],
+     "lens_mm": 28,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.296,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "glz_bar_mall",
+     "type": "perspective",
+     "eye": [
+      -15.53558349609375,
+      38.895362854003906,
+      1.7000000476837158
+     ],
+     "target": [
+      -10.463726043701172,
+      32.70858383178711,
+      6.5
+     ],
+     "lens_mm": 30,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.5,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "glz_g3_south",
+     "type": "perspective",
+     "eye": [
+      -31.55478858947754,
+      -38.5732421875,
+      1.7000000476837158
+     ],
+     "target": [
+      -30.480634689331055,
+      -27.726299285888672,
+      6.0
+     ],
+     "lens_mm": 28,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.3068,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "glz_1942_east",
+     "type": "perspective",
+     "eye": [
+      53.56294250488281,
+      33.473793029785156,
+      1.7000000476837158
+     ],
+     "target": [
+      45.38092803955078,
+      26.766260147094727,
+      4.0
+     ],
+     "lens_mm": 28,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": 0.1691,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "match_m01_old_portal",
+     "type": "perspective",
+     "eye": [
+      -0.7722949981689453,
+      51.64469528198242,
+      1.399999976158142
+     ],
+     "target": [
+      8.483291625976562,
+      48.24114990234375,
+      8.0
+     ],
+     "lens_mm": 18,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": false,
+     "shift_y": 0.0,
+     "res": [
+      607,
+      405
+     ]
+    },
+    {
+     "name": "match_m11_old_portal",
+     "type": "perspective",
+     "eye": [
+      -0.005786895751953125,
+      59.385005950927734,
+      1.7000000476837158
+     ],
+     "target": [
+      8.09661865234375,
+      47.92416000366211,
+      3.4000000953674316
+     ],
+     "lens_mm": 22,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": false,
+     "shift_y": 0.0,
+     "res": [
+      720,
+      360
+     ]
+    },
+    {
+     "name": "match_m02_gatewood",
+     "type": "perspective",
+     "eye": [
+      -63.62249755859375,
+      -1.818861961364746,
+      1.5
+     ],
+     "target": [
+      -39.93946838378906,
+      5.570596694946289,
+      8.5
+     ],
+     "lens_mm": 20,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": false,
+     "shift_y": 0.0,
+     "res": [
+      675,
+      450
+     ]
+    },
+    {
+     "name": "match_ne_corner_2015",
+     "type": "perspective",
+     "eye": [
+      21.15332794189453,
+      79.31718444824219,
+      1.7000000476837158
+     ],
+     "target": [
+      -1.4622849225997925,
+      37.501712799072266,
+      8.0
+     ],
+     "lens_mm": 24,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": false,
+     "shift_y": 0.0,
+     "res": [
+      675,
+      405
+     ]
+    },
+    {
+     "name": "match_m13_aerial",
+     "type": "perspective",
+     "eye": [
+      -35.85036849975586,
+      92.06781768798828,
+      78.0
+     ],
+     "target": [
+      6.019811630249023,
+      12.601545333862305,
+      0.0
+     ],
+     "lens_mm": 30,
+     "exposure": 0.0,
+     "samples": 10,
+     "level_camera": false,
+     "shift_y": 0.0,
+     "res": [
+      720,
+      495
+     ]
+    },
+    {
+     "name": "match_i14_atrium",
+     "type": "perspective",
+     "eye": [
+      -30.62621307373047,
+      -6.57861328125,
+      9.5
+     ],
+     "target": [
+      -5.4768218994140625,
+      -9.495452880859375,
+      9.0
+     ],
+     "lens_mm": 20,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.011,
+     "res": [
+      576,
+      460
+     ]
+    },
+    {
+     "name": "match_i15_classroom",
+     "type": "perspective",
+     "eye": [
+      -7.869023323059082,
+      5.094865798950195,
+      3.200000047683716
+     ],
+     "target": [
+      6.667470932006836,
+      -2.384462356567383,
+      2.0
+     ],
+     "lens_mm": 16,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0326,
+     "res": [
+      576,
+      360
+     ]
+    },
+    {
+     "name": "match_i25_clock",
+     "type": "perspective",
+     "eye": [
+      -13.214954376220703,
+      -3.68414306640625,
+      9.199999809265137
+     ],
+     "target": [
+      -5.457309722900391,
+      -9.298425674438477,
+      8.930000305175781
+     ],
+     "lens_mm": 67,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0525,
+     "res": [
+      405,
+      607
+     ]
+    },
+    {
+     "name": "match_i27_portal_stair",
+     "type": "perspective",
+     "eye": [
+      15.110864639282227,
+      41.260799407958984,
+      5.099999904632568
+     ],
+     "target": [
+      8.104268074035645,
+      47.28388977050781,
+      5.0
+     ],
+     "lens_mm": 22,
+     "exposure": 2.0,
+     "samples": 10,
+     "level_camera": true,
+     "shift_y": -0.0066,
+     "res": [
+      576,
+      432
+     ]
+    },
+    {
+     "name": "cut_plan_z02_6",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      0.0,
+      0.0,
+      2.5999999046325684
+     ],
+     "removed_side_normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "camera_dir": "top",
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      517
+     ]
+    },
+    {
+     "name": "cut_plan_z05_8",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      0.0,
+      0.0,
+      5.800000190734863
+     ],
+     "removed_side_normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "camera_dir": "top",
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      517
+     ]
+    },
+    {
+     "name": "cut_plan_z10_0",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "removed_side_normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "camera_dir": "top",
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      517
+     ]
+    },
+    {
+     "name": "cut_plan_z14_0",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "removed_side_normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "camera_dir": "top",
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      517
+     ]
+    },
+    {
+     "name": "cut_sec_bar_v9_8",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      -27.451128005981445,
+      6.110311508178711,
+      0.0
+     ],
+     "removed_side_normal": [
+      -0.633982241153717,
+      0.7733476161956787,
+      -0.0
+     ],
+     "camera_dir": [
+      0.633982241153717,
+      -0.7733476161956787,
+      0.0
+     ],
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      288
+     ]
+    },
+    {
+     "name": "cut_sec_atrium_v30",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      -14.64468765258789,
+      -9.511309623718262,
+      0.0
+     ],
+     "removed_side_normal": [
+      0.633982241153717,
+      -0.7733476161956787,
+      0.0
+     ],
+     "camera_dir": [
+      -0.633982241153717,
+      0.7733476161956787,
+      -0.0
+     ],
+     "ortho_scale": 118,
+     "samples": 10,
+     "res": [
+      810,
+      288
+     ]
+    },
+    {
+     "name": "cut_sec_u33",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      -8.143682479858398,
+      34.610530853271484,
+      0.0
+     ],
+     "removed_side_normal": [
+      0.7733476161956787,
+      0.633982241153717,
+      0.0
+     ],
+     "camera_dir": [
+      -0.7733476161956787,
+      -0.633982241153717,
+      -0.0
+     ],
+     "ortho_scale": 75,
+     "samples": 10,
+     "res": [
+      675,
+      288
+     ]
+    },
+    {
+     "name": "cut_sec_u_m14",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      -44.49102020263672,
+      4.813366889953613,
+      0.0
+     ],
+     "removed_side_normal": [
+      0.7733476161956787,
+      0.633982241153717,
+      0.0
+     ],
+     "camera_dir": [
+      -0.7733476161956787,
+      -0.633982241153717,
+      -0.0
+     ],
+     "ortho_scale": 75,
+     "samples": 10,
+     "res": [
+      675,
+      288
+     ]
+    },
+    {
+     "name": "cut_sec_g3_a17",
+     "type": "cutaway_ortho",
+     "plane_point": [
+      -21.632476806640625,
+      -9.40909194946289,
+      0.0
+     ],
+     "removed_side_normal": [
+      -0.9951324462890625,
+      0.09854619950056076,
+      -0.0
+     ],
+     "camera_dir": [
+      0.9951324462890625,
+      -0.09854619950056076,
+      0.0
+     ],
+     "ortho_scale": 75,
+     "samples": 10,
+     "res": [
+      675,
+      315
+     ]
+    }
+   ]
+  }
+ },
+ "comparisons": [
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+   "reference": "M01",
+   "reference_file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_2025_current.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_m01_old_portal.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_M11_old_portal.jpg",
+   "reference": "M11",
+   "reference_file": "research/second_pass/buildings/mechanical_engineering/sources/pepper_completed_exterior.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_m11_old_portal.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+   "reference": "M02",
+   "reference_file": "research/second_pass/buildings/mechanical_engineering/sources/commons_2024.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_m02_gatewood.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+   "reference": "M05-M07",
+   "reference_file": "research/second_pass/buildings/mechanical_engineering/sources/study_2015_pdf_page_65.png",
+   "crop": [
+    148,
+    406,
+    851,
+    800
+   ],
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_ne_corner_2015.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+   "reference": "M13",
+   "reference_file": "research/second_pass/buildings/mechanical_engineering/sources/purdue_five_wings_diagram.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_m13_aerial.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+   "reference": "I14",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-24_atrium.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_i14_atrium.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I15_classroom.jpg",
+   "reference": "I15",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-22_tiered_classroom.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_i15_classroom.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I18_atrium_clock.jpg",
+   "reference": "I18",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/purdue_me/purdue_gatewood_atrium.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_atrium_clock.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I02_2015_p43_ground.jpg",
+   "reference": "I02",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p43_existing_ground.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z02_6.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I03_2015_p44_first.jpg",
+   "reference": "I03",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p44_existing_first.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z05_8.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I04_2015_p45_second.jpg",
+   "reference": "I04",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p45_existing_second.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z10_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I05_2015_p46_third.jpg",
+   "reference": "I05",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/study_2015/study2015_p46_existing_third.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z14_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I10_2025_p12_ground.jpg",
+   "reference": "I10",
+   "reference_file": "audit/complete_me/me_safety2025_page_12.png",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z02_6.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I11_2025_p13_first.jpg",
+   "reference": "I11",
+   "reference_file": "audit/complete_me/me_safety2025_page_13.png",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z05_8.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I12_2025_p14_second.jpg",
+   "reference": "I12",
+   "reference_file": "audit/complete_me/me_safety2025_page_14.png",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z10_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I13_2025_p15_third.jpg",
+   "reference": "I13",
+   "reference_file": "audit/complete_me/me_safety2025_page_15.png",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/cut_plan_z14_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I25_clock.jpg",
+   "reference": "I25",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/tour_2025/tour_clock_closeup.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_i25_clock.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+   "reference": "I27",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v15_portal_stair.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/match_i27_portal_stair.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I28_1929_f1_corridor.jpg",
+   "reference": "I28",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v17_bar_corridor.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_1929_f1_corridor.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg",
+   "reference": "I31",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v16_blue_conf_room.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_1929_pod_1034.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg",
+   "reference": "I32",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/msktd_2025/msktd_v14_stair_and_collab.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_bar_1057_collab.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I35_1929_g_corridor.jpg",
+   "reference": "I35",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/interior/gallery_20.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_1929_g_corridor.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I38_history_wall.jpg",
+   "reference": "I38",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/tour_2025/tour_historywall.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_bar_history_wall_g.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/match_I40_bar_f1_donor_wall.jpg",
+   "reference": "I40",
+   "reference_file": "audit/mechanical_engineering/second_pass/sources/interior/gallery_18.jpg",
+   "crop": null,
+   "render": "audit/mechanical_engineering/second_pass/r04/interior/int_bar_f1_donor.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_north.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\north.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/north.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_south.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\south.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/south.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_east.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\east.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/east.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_west.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\west.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/west.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_northeast.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\northeast.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/northeast.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_northwest.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\northwest.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/northwest.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_southeast.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\southeast.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/southeast.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_southwest.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\southwest.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/southwest.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_roof.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\roof.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/roof.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_eye_south.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\eye_south.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/eye_south.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_eye_north.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\eye_north.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/eye_north.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_eye_east.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\eye_east.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/eye_east.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_eye_west.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\mechanical_engineering\\baseline_sp\\eye_west.png",
+   "after": "audit/mechanical_engineering/second_pass/r04/eye_west.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_plan_z02_6.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_plan_z02_6.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_plan_z02_6.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_plan_z05_8.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_plan_z05_8.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_plan_z05_8.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_plan_z10_0.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_plan_z10_0.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_plan_z10_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_plan_z14_0.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_plan_z14_0.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_plan_z14_0.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_sec_atrium_v30.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_sec_atrium_v30.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_sec_atrium_v30.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_sec_bar_v9_8.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_sec_bar_v9_8.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_sec_bar_v9_8.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_sec_g3_a17.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_sec_g3_a17.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_sec_g3_a17.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_sec_u33.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_sec_u33.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_sec_u33.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_cut_sec_u_m14.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\cut_sec_u_m14.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\cut_sec_u_m14.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_glz_1942_east.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\glz_1942_east.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\glz_1942_east.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_glz_bar_mall.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\glz_bar_mall.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\glz_bar_mall.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_glz_g3_south.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\glz_g3_south.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\glz_g3_south.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_glz_gw_mall.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\glz_gw_mall.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\glz_gw_mall.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_1929_shop.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_1929_shop.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_1929_shop.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_1942_hall.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_1942_hall.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_1942_hall.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_atrium_clock.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_atrium_clock.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_atrium_clock.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_atrium_clock_close.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_atrium_clock_close.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_atrium_clock_close.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_atrium_f2_balcony.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_atrium_f2_balcony.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_atrium_f2_balcony.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_bar_corridor_f2.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_bar_corridor_f2.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_bar_corridor_f2.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_bar_elev_f1.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_bar_elev_f1.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_bar_elev_f1.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_classroom_1130.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_classroom_1130.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_classroom_1130.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_east_f1.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_east_f1.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_east_f1.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_g1_lab1164.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_g1_lab1164.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_g1_lab1164.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_g3_f1.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_g3_f1.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_g3_f1.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_g3_f3_lab.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_g3_f3_lab.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_g3_f3_lab.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_portal_hall.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_portal_hall.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_portal_hall.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_int_portal_stair.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\int_portal_stair.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\int_portal_stair.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_i14_atrium.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_i14_atrium.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_i14_atrium.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_i15_classroom.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_i15_classroom.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_i15_classroom.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_m01_old_portal.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_m01_old_portal.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_m01_old_portal.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_m02_gatewood.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_m02_gatewood.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_m02_gatewood.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_m11_old_portal.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_m11_old_portal.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_m11_old_portal.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_m13_aerial.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_m13_aerial.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_m13_aerial.png"
+  },
+  {
+   "sheet": "audit/mechanical_engineering/second_pass/r04/comparisons/before_after_test_match_ne_corner_2015.jpg",
+   "before": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r03\\interior\\match_ne_corner_2015.png",
+   "after": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\mechanical_engineering\\second_pass\\r04\\interior\\match_ne_corner_2015.png"
+  }
+ ],
+ "notes": [
+  "matched camera poses are estimated from the photos, not solved",
+  "plan sheets are compared for topology only; the 2025 evacuation plans are not to scale"
+ ]
+}

@@ -3,6 +3,71 @@
 Agent: Rossen second-pass agent, conversation 39cc46f6-be52-46b7-8f55-e8f13170cd6d. Mode: exterior and interior
 (brief section 1.5). Source ids (M.., I.., T..) refer to `reference_index.json` in this folder.
 
+## r04 (2026-12-08)
+
+### Identity
+
+- **Asset:** `modular/buildings/mechanical_engineering.blend`, SHA-256
+  `bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608`, 3,536,785 bytes (exact copy:
+  `cache/mechanical_engineering/assets/r04_bd651d9006e5.blend`, same SHA).
+- **Builder:** `modular/buildings/build_mechanical_engineering_second_pass_r04.py` (sha256 CEBE2519...; identical copy:
+  `build_mechanical_engineering_second_pass.py`), assembled by `tools/assemble_r03.py --rev r04` from the r5 base plus
+  `tools/r04_parts/` (ext, ext_r04, portal_r04, int_core, int_bar, int_wings, int_gw, int_gw2, int_atrium, clock_r04,
+  main). Base asset: Tobin r02 `e8439df6be09...` (byte copy `cache/.../assets/base_tobin_r02_e8439df6be09.blend`).
+- **How it was built:** `tools/rev_job.py --rev r04 --build` on a byte copy of the base in
+  `cache/.../stage_r04/me_r04_stage.blend` (job 2026-12-08 00:09 EST, log
+  `blender_mechanical_engineering_20261208_000935_22240.log`: build 3 s, in-process reopen, fresh-open check clean).
+  That job was killed after 5 views; the stage file was then byte-copied to the official path (SHA checked) and all
+  renders were made from the official asset in a new process (`rev_job.py --rev r04 --sp --views 0.45 10`, which also
+  re-ran `post_check.py` = fresh-open check: `r04/fresh_open_r04.json`).
+- **Renders:** 13 official views (`sp_render.py`, 1100 px, 24 samples) in `r04/`; 42 interior, glazing, matched and
+  cutaway views (`tools/me_views.py`, scale 0.45, 10 samples) in `r04/interior/`; contact sheets `r04/contact_*.jpg`;
+  71 sheets in `r04/comparisons/` (matched `match_*` / `plan_*`, before/after against the Tobin r02 base
+  `before_after_<view>`, before/after against r03 `before_after_test_*`); settings in `r04/render_meta.json`.
+- **r03 was never reviewed** (its reviewer vanished during the 2026-12-07 pause; `review_r03/` holds partial notes
+  only). r04 supersedes it. Research inputs: ANSWER 10 (1932 bay rhythm) and research request 12 a-i (lead commit
+  cb3aa35f).
+
+### Exterior
+
+- **1932 north wing rhythm** re-spaced to ANSWER 10 (court piers EK(k) = 1.7 + 3.4911 k, mall piers
+  PK(j) = 3.6875 + 3.515 j); partitions and stair halls moved onto the new piers.
+- **Portal (12a/b/d/f):** portal and crest rebuilt; 0.78 m flanking windows (G 0.40-2.15, F1 4.05-6.35, F2 with the
+  keystone/crest; no F3 flank); the floor-2 slab edge is slotted behind the flanking windows with guard rails; R3 arch
+  2.15 m with a smooth extrados. Heights tied to the eave and slab levels (photo estimates, M01/M11).
+- **Roof:** five pyramid skylights with a coffer below; duct run, roof hatches and exhaust per the study photos.
+- **FID108 annex (12e)** and the SE-end openings G044 / G044B / GS03 with the annex canopy (heights estimated).
+- **1929 NE facade (12c):** paired 1.775 m sashes between 1.15 m pilasters on all three rows (G/F1 17 pairs, F2 15).
+- **I25 clock:** twin round-tube arches with mesh numerals, steel bezel, pulley weight and pendulum bob in its vitrine.
+
+### Interior
+
+- **1932 bar F1 (12g, I11 p13, I38, I40):** court-side stair EK3-4, classrooms, lab, connector 1023 (EK11-12; level
+  step to the 1929 wing not modelled), restroom core 1062 / 1064 (EK12-15) with the navy-tiled entry alcove of I40,
+  donor wall u 54.2-58.2, flag sign u 44.0, room 1057, G corridor observation windows. Rooms snapped to the exterior
+  piers (about 1.2-1.5 m off the lead's plan read; uncertainty).
+- **1929 wing F1 (12h/i, I28, I31):** pods 1034 and 1044 with storefronts on both long walls, NW oak door, royal-blue
+  inner faces; pod 1044 table, yellow chairs and wall TV (I31); lab storefront; slate-painted brick window wall re-cut
+  to the paired sashes; grey riser pipes in place of the earlier free-standing columns (I28).
+- **1929 / 1942 finishes** per I28/I31/I35; 1942 cross walls and SW stair hall on the facade piers; SE vestibule.
+- **Partitions off the glass:** walls that ended behind exterior glass moved onto piers or solid wall.
+- **Clock (I25)** in the Gatewood floor-2 landing.
+
+### Checks
+
+- 296 objects, 287 meshes (188 interior objects; 42 superseded first-pass interior objects kept hidden); world bounds
+  x [-55.176, 62.785], y [-33.895, 58.600], z [0, 23.3] m; no linked libraries, no external images, no objects without
+  material, root at identity (stage `fresh_open_r04.json` in-process and official new-process `r04/fresh_open_r04.json`).
+- Drycheck (`tools/drycheck_builder.py`, code check only): the 6 behind-glass hits that predate r04 remain (Gatewood
+  skirtings behind door glass, Gatewood W floor-3 board and chairs, 1929 SE stair wall 0.06 m sliver).
+
+### Remaining uncertainties
+
+- Room positions in the bar are snapped to the exterior piers; storefront, pod, corridor, alcove and clock dimensions
+  are photo estimates (I25, I28, I31, I40); G044B / SE-end opening and annex canopy heights estimated.
+- Portal heights follow the eave and slab levels; slab fascia 0.6 m vs ~0.38-0.45 m in photos.
+- Gatewood floor-1 level vs I22; connector 1023 level change and the 1929 H-columns not modelled.
+
 ## r03 (2026-12-07)
 
 ### Identity
