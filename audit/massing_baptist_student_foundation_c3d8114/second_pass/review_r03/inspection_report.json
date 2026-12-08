@@ -1,0 +1,47 @@
+{
+  "asset_id": "massing_baptist_student_foundation_c3d8114",
+  "asset_sha256": "488d001fda1212c05805192ddb093882065cd9800b1cc07a928768f1cc7a9637",
+  "scene_name": "Building_massing_baptist_student_foundation_c3d8114",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 48,
+  "mesh_objects": 28,
+  "light_objects": 19,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 64,
+  "packed_images": [
+    "BSF_ACE_Sign_Tex",
+    "BSF_Bulletin_Tex",
+    "BSF_FoundBanner_Tex",
+    "BSF_Photo1_Tex",
+    "BSF_Photo2_Tex",
+    "BSF_Photo3_Tex",
+    "BSF_SignSlat1_Tex",
+    "BSF_SignSlat2_Tex",
+    "BSF_SignSlat3_Tex",
+    "BSF_WallLetters_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 52580,
+  "total_faces": 44470,
+  "bounds_min": [
+    -446.4287,
+    -113.4934,
+    -1.85
+  ],
+  "bounds_max": [
+    -420.247,
+    -88.2967,
+    6.82
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "glazing_panes_checked": 42,
+  "blocked_glazing_045m": []
+}
