@@ -74,3 +74,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | FUSE (720 Northwestern Ave.) | `massing_fuse_39cf4b5` | `revision_r02` | 8 |
 | Phi Gamma Delta (FIJI, 640 N. Russell St.) | `massing_house_301837281_58ead22` | `revision_r02` | 8 |
 | Harvey W. Wiley Residence Hall (WILY, 500 N. Martin Jischke Dr.) | `wiley_hall` | `revision_r02` | 8 |
+| Jimmy John's Gourmet Sandwiches (311 W. State St.) | `massing_jimmy_john_s_12edba1` | `revision_r01` | 8 |

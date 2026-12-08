@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **70 / 232 buildings verified 10/10 (162 remaining).** Tobin: **63 / 116** (53 remaining, incl. user-handled R1 WALC). Tobin Mac: **7 / 35** (28 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **71 / 232 buildings verified 10/10 (161 remaining).** Tobin: **64 / 116** (52 remaining, incl. user-handled R1 WALC). Tobin Mac: **7 / 35** (28 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **63** | **53** | 54.3% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **64** | **52** | 55.2% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **7** | **28** | 20.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **70** | **162** | **30.2%** |
+| **All campus buildings** | **232** | **71** | **161** | **30.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -175,13 +175,13 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | Remaining |
 | 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | In progress |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Rossen | Remaining |
-| 141 | [Jimmy John's](modular/buildings/massing_jimmy_john_s_12edba1.blend) | Tobin | In progress |
+| 141 | [Jimmy John's](modular/buildings/massing_jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/massing_jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Rossen | Remaining |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | In progress |
 | 144 | [Wood Street Parking Garage](modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend) | Rossen | Remaining |
 | 145 | [Campus Edge](modular/buildings/massing_campus_edge_343e3d8.blend) | Tobin | In progress |
 | 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Rossen | Remaining |
-| 147 | [Harrison Street Parking Garage](modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend) | Tobin | Remaining |
+| 147 | [Harrison Street Parking Garage](modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend) | Tobin | In progress |
 | 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Rossen | Remaining |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | Remaining |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Rossen | Remaining |

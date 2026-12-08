@@ -1,0 +1,111 @@
+{
+  "building_id": "massing_jimmy_john_s_12edba1",
+  "asset_path": "modular/buildings/massing_jimmy_john_s_12edba1.blend",
+  "asset_sha256": "ca649c938a588b879757e07e512a33f1ae3fc6157b230a86eaf392e8aafadd36",
+  "scene": "Building_massing_jimmy_john_s_12edba1",
+  "expected_scene": "Building_massing_jimmy_john_s_12edba1",
+  "collection": "Asset_massing_jimmy_john_s_12edba1",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 24,
+  "mesh_objects": 9,
+  "mesh_names": [
+    "JJ_Ceiling_Luminaires",
+    "JJ_Exterior_Glazing_Frames",
+    "JJ_Exterior_Walls",
+    "JJ_Gable_Roof_Mechanicals",
+    "JJ_Interior_Counter_Kitchen_Restrooms",
+    "JJ_Interior_Dining_Booths_Signs",
+    "JJ_Interior_Floors_Ceilings",
+    "JJ_Interior_Partitions_Beams",
+    "JJ_Patio_Pylon_Signage"
+  ],
+  "light_objects": 14,
+  "total_vertices": 12112,
+  "total_polygons": 9261,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "jj_exit_sign.png",
+    "jj_free_smells_neon.png",
+    "jj_medallion_sign.png",
+    "jj_menu_board.png",
+    "jj_pylon_sign.png",
+    "jj_wall_sign_1.png",
+    "jj_wall_sign_2.png",
+    "jj_window_poster.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    441.1205,
+    -411.6749,
+    0.0
+  ],
+  "bounds_max": [
+    457.9797,
+    -389.5259,
+    5.6194
+  ],
+  "size_m": [
+    16.8592,
+    22.149,
+    5.6194
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_diff_pairs": {},
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_count": 0,
+  "sat_6mm_same_pairs": {},
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 64,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "JJ_Glass_Frosted": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "JJ_Glass_SneezeGuard": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "JJ_Glass_Storefront": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
