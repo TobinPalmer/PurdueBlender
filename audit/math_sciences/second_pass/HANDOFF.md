@@ -6,6 +6,18 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **PAUSED 03:20Z (12-08), coordinator PAUSE (03:17Z, user paused all agents).** status.json phase "paused".
+  Where I stopped: the r02 builders are complete and committed (RA9 ground storey ec39a26e, dry run clean: 0 errors,
+  54 objects, 8881 faces, same_normal 0, outside []). r02 is NOT built. The queued job (task-1825, position 11 of 30)
+  was killed before Blender started (`<cache>\multi_r02_blender.log` absent). The wrapper reaps its leftover ticket
+  `*_31996.json` (dead pid). Asset on disk is still r01 604fd8fde85f. No partial outputs (`r02/` is empty and untracked).
+  No timers or subagents running. Jobs cancelled: 1.
+  **Resume:** re-queue exactly this (one main-lane job):
+  `python audit/math_sciences/second_pass/tools/make_revision.py r02 --prev r01 --build --coplanar <cache>\coplanar_r02.json > <cache>\make_rev_r02.log 2>&1`
+  Then follow "Next steps" (check the log markers, coplanar_summary, inspect the renders, fill ASSET_LINE_R02, commit,
+  fresh primary reviewer r02 from `reviewer_prompt_template.md`). Optional r03 ideas: two planters by P9 (EVENTS),
+  soffit panel joints, roof hatch, W canopy lobe at x −7.55.
+
 - **03:10Z (12-08): RESEARCH ANSWER 9 installed before Blender started.** RL answer 03:00Z (research commit 197de67e).
   Ground builder now: 12 columns x −2.45/5.88/14.21 by y −16.85/−10.74/−4.63/+1.46 (0.86 m); breezeway open to y 6.87
   (x < 9.80) / −2.45 (x > 9.80); solid north core y 6.87..13.35; E lobby wing x 9.80..13.30, y −2.45..6.87 with door
