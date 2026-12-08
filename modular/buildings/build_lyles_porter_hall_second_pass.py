@@ -250,6 +250,55 @@ def build_packed_graphics():
     c.text(256, 68, "PURDUE HEALTH SCIENCES PARK", scale=2, col=(36, 32, 28, 255), center=True)
     c.text(256, 38, "LYLES-PORTER HALL - EST. 2014", scale=2, col=(112, 84, 42, 255), center=True)
     imgs["campus_art"] = c.to_packed_image("LYLE_Packed_Campus_Art")
+
+    # 7. Glowing Clinical ECG & Vital-Signs Patient Monitor Display
+    c = PixelCanvas(512, 320, (12, 18, 22, 255))
+    c.rect(6, 6, 506, 314, (36, 48, 56, 255))
+    c.rect(12, 12, 500, 308, (10, 16, 20, 255))
+    # Subtle grid lines
+    for gx in range(28, 356, 32):
+        c.rect(gx, 28, gx + 1, 296, (22, 34, 40, 255))
+    for gy in range(28, 298, 32):
+        c.rect(24, gy, 356, gy + 1, (22, 34, 40, 255))
+    # Bright green ECG Lead-II QRS sinus rhythm trace (top wave)
+    ecg_pts = []
+    for rep in range(3):
+        bx = 26 + rep * 108
+        for dx, dy in [(0,0),(18,0),(26,10),(34,0),(42,-8),(48,54),(54,-22),(62,0),(74,14),(86,0),(108,0)]:
+            ecg_pts.append((bx + dx, 222 + dy))
+    for i in range(len(ecg_pts) - 1):
+        c.line(ecg_pts[i][0], ecg_pts[i][1], ecg_pts[i+1][0], ecg_pts[i+1][1], (48, 245, 118, 255), thick=3)
+    # Cyan SpO2 plethysmograph wave (middle wave)
+    spo_pts = [(26 + k * 6, int(132 + 24 * math.sin(k * 0.42) + 8 * math.sin(k * 0.84))) for k in range(55)]
+    for i in range(len(spo_pts) - 1):
+        c.line(spo_pts[i][0], spo_pts[i][1], spo_pts[i+1][0], spo_pts[i+1][1], (52, 212, 248, 255), thick=3)
+    # Amber arterial respiration wave (bottom wave)
+    resp_pts = [(26 + k * 8, int(62 + 16 * math.sin(k * 0.35))) for k in range(41)]
+    for i in range(len(resp_pts) - 1):
+        c.line(resp_pts[i][0], resp_pts[i][1], resp_pts[i+1][0], resp_pts[i+1][1], (244, 196, 62, 255), thick=3)
+    # Right-column numeric vital readouts
+    c.rect(364, 18, 366, 302, (46, 62, 70, 255))
+    c.text(432, 288, "HR 74", scale=3, col=(56, 248, 126, 255), center=True, bold=True)
+    c.text(432, 244, "BPM", scale=2, col=(142, 222, 168, 255), center=True)
+    c.text(432, 188, "SPO2 99", scale=2, col=(72, 222, 252, 255), center=True, bold=True)
+    c.text(432, 128, "BP 118/76", scale=2, col=(248, 108, 108, 255), center=True, bold=True)
+    c.text(432, 68, "RR 14", scale=3, col=(248, 206, 82, 255), center=True, bold=True)
+    imgs["ecg_monitor"] = c.to_packed_image("LYLE_Packed_ECG_Monitor")
+
+    # 8. Colorful Pediatric Speech-Language Therapy Geometric Play Rug
+    c = PixelCanvas(512, 256, (238, 234, 222, 255))
+    c.rect(0, 0, 512, 256, (56, 118, 138, 255))
+    c.rect(14, 14, 498, 242, (242, 238, 226, 255))
+    pal = [(214, 168, 72, 255), (68, 142, 162, 255), (198, 108, 86, 255), (118, 158, 112, 255), (168, 134, 178, 255)]
+    for row in range(2):
+        for col in range(5):
+            xa = 26 + col * 92; xb = xa + 84
+            ya = 26 + row * 104; yb = ya + 96
+            c.rect(xa, ya, xb, yb, pal[(row * 3 + col) % len(pal)])
+            c.rect(xa + 12, ya + 12, xb - 12, yb - 12, (246, 242, 234, 255))
+            ch = "ABCDEFGHIJ"[row * 5 + col]
+            c.text((xa + xb) // 2, ya + 68, ch, scale=5, col=pal[(row * 3 + col) % len(pal)], center=True, bold=True)
+    imgs["play_mat"] = c.to_packed_image("LYLE_Packed_PlayMat")
     return imgs
 
 
@@ -579,6 +628,16 @@ def build_materials(imgs):
     mats["sign_iusm"]     = make_packed_sign_mat("LYLE_Sign_IUSM", imgs["iusm_sign"], rough=0.35)
     mats["sign_audio"]    = make_packed_sign_mat("LYLE_Sign_Audiogram", imgs["audiogram_art"], rough=0.32)
     mats["sign_art"]      = make_packed_sign_mat("LYLE_Sign_CampusArt", imgs["campus_art"], rough=0.36)
+    # Emissive ECG waveform monitor material + colorful Pediatric Speech-Language play rug material!
+    m_ecg, nt_e, bsdf_e, _ = _new_mat("LYLE_Screen_ECG")
+    tx_e = nt_e.nodes.new("ShaderNodeTexImage"); tx_e.image = imgs["ecg_monitor"]; tx_e.extension = "CLIP"
+    nt_e.links.new(tx_e.outputs["Color"], bsdf_e.inputs["Base Color"])
+    if "Emission Color" in bsdf_e.inputs:
+        nt_e.links.new(tx_e.outputs["Color"], bsdf_e.inputs["Emission Color"])
+        bsdf_e.inputs["Emission Strength"].default_value = 2.2
+    bsdf_e.inputs["Roughness"].default_value = 0.16
+    mats["screen_ecg"]    = m_ecg
+    mats["play_mat"]      = make_packed_sign_mat("LYLE_Pediatric_PlayMat", imgs["play_mat"], rough=0.90)
     return mats
 
 
@@ -1190,6 +1249,201 @@ def add_av_lectern(furn_mb, cu, cv, z_fl):
     furn_mb.box(cu - 0.22, cu + 0.22, cv + 0.04, cv + 0.10, z_fl + 1.13, z_fl + 1.42, "bronze_metal")
     furn_mb.box(cu - 0.19, cu + 0.19, cv + 0.102, cv + 0.112, z_fl + 1.16, z_fl + 1.39, "screen_blue")
 
+def add_organic_bush(mb, cu, cv, z_base, rx=0.46, ry=0.44, h=0.68, seed=0, mat_key="shrub_green"):
+    """Organic rounded ruffled evergreen boxwood dome seated firmly on mulch (ZERO octagonal drums, ZERO SAT!)."""
+    mi = mb._mi(mat_key)
+    res = bmesh.ops.create_icosphere(mb.bm, subdivisions=2, radius=1.0)
+    verts = res["verts"]
+    for v in verts:
+        x, y, z = v.co.x, v.co.y, v.co.z
+        # Organic multi-lobe foliage undulation + flat bottom seated into mulch
+        ang = math.atan2(y, x)
+        ruff = 1.0 + 0.14 * math.sin(3.0 * ang + seed * 1.7) * math.cos(2.2 * z + seed) + 0.09 * math.cos(5.0 * ang - seed * 2.3)
+        zn = max(-0.15, z)
+        lu = cu + x * rx * ruff * (1.0 - 0.15 * max(0.0, zn))
+        lv = cv + y * ry * ruff * (1.0 - 0.15 * max(0.0, zn))
+        lz = z_base + (zn + 0.15) / 1.15 * h * (0.94 + 0.08 * math.sin(4.0 * ang + seed))
+        v.co = W(lu, lv, max(z_base + 0.004, lz))
+    for v in verts:
+        for f in v.link_faces:
+            f.material_index = mi
+            f.smooth = True
+
+def add_columnar_arborvitae(mb, cu, cv, z_base, r=0.42, h=2.75, seed=0, mat_key="shrub_green"):
+    """Slender organic columnar evergreen arborvitae matching SE corner & South courtyard (sv_04, sv_07, sv_14!)."""
+    mi = mb._mi(mat_key)
+    res = bmesh.ops.create_icosphere(mb.bm, subdivisions=2, radius=1.0)
+    verts = res["verts"]
+    for v in verts:
+        x, y, z = v.co.x, v.co.y, v.co.z
+        t = (z + 1.0) * 0.5  # 0 at base -> 1 at tip
+        ang = math.atan2(y, x)
+        taper = (1.0 - 0.72 * (t ** 1.35)) * (0.72 + 0.28 * math.sin(min(1.0, t * 2.4) * math.pi * 0.5))
+        ruff = 1.0 + 0.14 * math.sin(4.0 * ang + t * 5.0 + seed) + 0.08 * math.cos(6.0 * ang - seed)
+        lu = cu + x * r * taper * ruff
+        lv = cv + y * r * taper * ruff
+        lz = z_base + t * h
+        v.co = W(lu, lv, max(z_base + 0.004, lz))
+    for v in verts:
+        for f in v.link_faces:
+            f.material_index = mi
+            f.smooth = True
+
+def add_glazed_double_entry_ew(glz_mb, u_ctr, v0, v1, z0, z1, sgn_ext=1):
+    """Commercial glazed aluminum double entry storefront w/ kick rails, center stiles, pulls, push bars, sidelights & transom!"""
+    vm = 0.5 * (v0 + v1)
+    zh = z0 + 2.26  # Standard commercial door head height
+    # Outer perimeter frame + transom bar
+    glz_mb.box(u_ctr - 0.09, u_ctr + 0.09, v0 + 0.01, v1 - 0.01, z0, z0 + 0.05, "mullion_champ")
+    glz_mb.box(u_ctr - 0.09, u_ctr + 0.09, v0 + 0.01, v1 - 0.01, z1 - 0.08, z1, "mullion_champ")
+    glz_mb.box(u_ctr - 0.09, u_ctr + 0.09, v0 + 0.01, v0 + 0.08, z0 + 0.05, z1 - 0.08, "mullion_champ")
+    glz_mb.box(u_ctr - 0.09, u_ctr + 0.09, v1 - 0.08, v1 - 0.01, z0 + 0.05, z1 - 0.08, "mullion_champ")
+    glz_mb.box(u_ctr - 0.08, u_ctr + 0.08, v0 + 0.08, v1 - 0.08, zh - 0.045, zh + 0.045, "mullion_champ")
+    # Center pair of double doors (vm - 0.96 .. vm + 0.96) + flanking sidelight mullions (split cleanly around transom -> ZERO SAT!)
+    da, db = vm - 0.96, vm + 0.96
+    for v_j in (da, db):
+        glz_mb.box(u_ctr - 0.08, u_ctr + 0.08, v_j - 0.04, v_j + 0.04, z0 + 0.05, zh - 0.05, "mullion_champ")
+        glz_mb.box(u_ctr - 0.08, u_ctr + 0.08, v_j - 0.04, v_j + 0.04, zh + 0.05, z1 - 0.08, "mullion_champ")
+    # Two articulated door leaves w/ wide 24cm bottom kick rails, meeting stiles, vertical exterior pulls & horizontal interior push bars!
+    for s_l, la, lb in [(-1, da + 0.05, vm - 0.015), (+1, vm + 0.015, db - 0.05)]:
+        glz_mb.box(u_ctr - 0.035, u_ctr + 0.035, la, lb, z0 + 0.05, z0 + 0.28, "mullion_champ")  # Bottom kick rail
+        glz_mb.box(u_ctr - 0.035, u_ctr + 0.035, la, lb, zh - 0.14, zh - 0.05, "mullion_champ")  # Top rail
+        glz_mb.box(u_ctr - 0.035, u_ctr + 0.035, la, la + 0.075, z0 + 0.28, zh - 0.14, "mullion_champ")
+        glz_mb.box(u_ctr - 0.035, u_ctr + 0.035, lb - 0.075, lb, z0 + 0.28, zh - 0.14, "mullion_champ")
+        # Exterior vertical brushed-stainless pull handle near center meeting stile
+        vh = (lb - 0.11) if s_l < 0 else (la + 0.11)
+        u_ext_h = u_ctr + sgn_ext * 0.095
+        glz_mb.cylinder(u_ext_h, vh, z0 + 0.92, z0 + 1.38, 0.016, "chrome", 10)
+        glz_mb.box(min(u_ctr + sgn_ext*0.036, u_ext_h), max(u_ctr + sgn_ext*0.036, u_ext_h), vh - 0.014, vh + 0.014, z0 + 0.96, z0 + 0.99, "chrome")
+        glz_mb.box(min(u_ctr + sgn_ext*0.036, u_ext_h), max(u_ctr + sgn_ext*0.036, u_ext_h), vh - 0.014, vh + 0.014, z0 + 1.31, z0 + 1.34, "chrome")
+        # Interior horizontal crash/push bar across door leaf
+        u_in_h = u_ctr - sgn_ext * 0.085
+        glz_mb.box(min(u_ctr - sgn_ext*0.04, u_in_h), max(u_ctr - sgn_ext*0.04, u_in_h), la + 0.09, lb - 0.09, z0 + 0.96, z0 + 1.02, "steel_bright")
+    # Clear exterior glazing across doors, sidelights & transom (edges None -> ZERO SAT!)
+    glz_mb.box(u_ctr - 0.008, u_ctr + 0.008, v0 + 0.085, v1 - 0.085, z0 + 0.055, z1 - 0.085, "glass_ext",
+               face_mats={"top": None, "bottom": None, "north": None, "south": None})
+
+def add_glazed_double_entry_ns(glz_mb, u0, u1, v_ctr, z0, z1, sgn_ext=1):
+    """Commercial glazed aluminum double entry storefront along E-W facade (North & South Atrium portals!)."""
+    um = 0.5 * (u0 + u1)
+    zh = z0 + 2.30
+    glz_mb.box(u0 + 0.01, u1 - 0.01, v_ctr - 0.09, v_ctr + 0.09, z0, z0 + 0.05, "mullion_champ")
+    glz_mb.box(u0 + 0.01, u1 - 0.01, v_ctr - 0.09, v_ctr + 0.09, z1 - 0.08, z1, "mullion_champ")
+    glz_mb.box(u0 + 0.01, u0 + 0.08, v_ctr - 0.09, v_ctr + 0.09, z0 + 0.05, z1 - 0.08, "mullion_champ")
+    glz_mb.box(u1 - 0.08, u1 - 0.01, v_ctr - 0.09, v_ctr + 0.09, z0 + 0.05, z1 - 0.08, "mullion_champ")
+    glz_mb.box(u0 + 0.08, u1 - 0.08, v_ctr - 0.08, v_ctr + 0.08, zh - 0.045, zh + 0.045, "mullion_champ")
+    da, db = um - 1.02, um + 1.02
+    for u_j in (da, db):
+        glz_mb.box(u_j - 0.04, u_j + 0.04, v_ctr - 0.08, v_ctr + 0.08, z0 + 0.05, zh - 0.05, "mullion_champ")
+        glz_mb.box(u_j - 0.04, u_j + 0.04, v_ctr - 0.08, v_ctr + 0.08, zh + 0.05, z1 - 0.08, "mullion_champ")
+    for s_l, la, lb in [(-1, da + 0.05, um - 0.015), (+1, um + 0.015, db - 0.05)]:
+        glz_mb.box(la, lb, v_ctr - 0.035, v_ctr + 0.035, z0 + 0.05, z0 + 0.28, "mullion_champ")
+        glz_mb.box(la, lb, v_ctr - 0.035, v_ctr + 0.035, zh - 0.14, zh - 0.05, "mullion_champ")
+        glz_mb.box(la, la + 0.075, v_ctr - 0.035, v_ctr + 0.035, z0 + 0.28, zh - 0.14, "mullion_champ")
+        glz_mb.box(lb - 0.075, lb, v_ctr - 0.035, v_ctr + 0.035, z0 + 0.28, zh - 0.14, "mullion_champ")
+        uh = (lb - 0.11) if s_l < 0 else (la + 0.11)
+        v_ext_h = v_ctr + sgn_ext * 0.095
+        glz_mb.cylinder(uh, v_ext_h, z0 + 0.92, z0 + 1.38, 0.016, "chrome", 10)
+        glz_mb.box(uh - 0.014, uh + 0.014, min(v_ctr + sgn_ext*0.036, v_ext_h), max(v_ctr + sgn_ext*0.036, v_ext_h), z0 + 0.96, z0 + 0.99, "chrome")
+        glz_mb.box(uh - 0.014, uh + 0.014, min(v_ctr + sgn_ext*0.036, v_ext_h), max(v_ctr + sgn_ext*0.036, v_ext_h), z0 + 1.31, z0 + 1.34, "chrome")
+        v_in_h = v_ctr - sgn_ext * 0.085
+        glz_mb.box(la + 0.09, lb - 0.09, min(v_ctr - sgn_ext*0.04, v_in_h), max(v_ctr - sgn_ext*0.04, v_in_h), z0 + 0.96, z0 + 1.02, "steel_bright")
+    glz_mb.box(u0 + 0.085, u1 - 0.085, v_ctr - 0.008, v_ctr + 0.008, z0 + 0.055, z1 - 0.085, "glass_ext",
+               face_mats={"top": None, "bottom": None, "east": None, "west": None})
+
+def add_stationary_bike(furn_mb, cu, cv, z_fl):
+    """Articulated commercial cardiac stationary bike (stabilizer bars, circular flywheel, angled frame, saddle, pedals, drop handlebars & LCD)."""
+    # Front & rear floor stabilizer bars + center spine rail
+    furn_mb.box(cu - 0.56, cu - 0.44, cv - 0.30, cv + 0.30, z_fl + 0.025, z_fl + 0.085, "bronze_metal", face_mats={"bottom": None})
+    furn_mb.box(cu + 0.44, cu + 0.56, cv - 0.30, cv + 0.30, z_fl + 0.025, z_fl + 0.085, "bronze_metal", face_mats={"bottom": None})
+    furn_mb.box(cu - 0.44, cu + 0.44, cv - 0.045, cv + 0.045, z_fl + 0.04, z_fl + 0.11, "bronze_metal")
+    # Front heavy circular flywheel disc (16-segment horizontal-axis wheel in U-Z plane!)
+    mi_fw = furn_mb._mi("bronze_metal"); mi_hub = furn_mb._mi("chrome")
+    fx, fz, fr = cu + 0.36, z_fl + 0.42, 0.23
+    v_f0 = [furn_mb._v(fx + fr*math.cos(2*math.pi*k/16), cv - 0.032, fz + fr*math.sin(2*math.pi*k/16)) for k in range(16)]
+    v_f1 = [furn_mb._v(fx + fr*math.cos(2*math.pi*k/16), cv + 0.032, fz + fr*math.sin(2*math.pi*k/16)) for k in range(16)]
+    for k in range(16):
+        kn = (k + 1) % 16
+        f = furn_mb.bm.faces.new([v_f0[k], v_f0[kn], v_f1[kn], v_f1[k]]); f.material_index = mi_fw
+    furn_mb.bm.faces.new(list(reversed(v_f0))).material_index = mi_fw
+    furn_mb.bm.faces.new(v_f1).material_index = mi_fw
+    # Angled metallic main frame diagonal + rear seat tube + front fork/handlebar mast
+    furn_mb.ramp_u(cu - 0.28, cu + 0.36, cv - 0.04, cv + 0.04, z_fl + 0.11, z_fl + 0.21, z_fl + 0.38, z_fl + 0.48, "steel_bright")
+    furn_mb.ramp_u(cu - 0.36, cu - 0.18, cv - 0.032, cv + 0.032, z_fl + 0.88, z_fl + 0.92, z_fl + 0.14, z_fl + 0.20, "steel_bright")
+    furn_mb.ramp_u(cu + 0.24, cu + 0.44, cv - 0.032, cv + 0.032, z_fl + 1.06, z_fl + 1.12, z_fl + 0.44, z_fl + 0.50, "steel_bright")
+    # Ergonomic contoured bike saddle (tapered nose toward +U!)
+    furn_mb.prism_poly([(cu - 0.48, cv - 0.12), (cu - 0.26, cv - 0.07), (cu - 0.18, cv), (cu - 0.26, cv + 0.07), (cu - 0.48, cv + 0.12)],
+                       z_fl + 0.92, z_fl + 0.985, "fabric_char")
+    # Crank arms + left/right foot pedals
+    furn_mb.box(cu - 0.08, cu + 0.08, cv - 0.16, cv + 0.16, z_fl + 0.26, z_fl + 0.30, "chrome")
+    furn_mb.box(cu - 0.08, cu + 0.06, cv - 0.24, cv - 0.15, z_fl + 0.20, z_fl + 0.24, "bronze_metal")
+    furn_mb.box(cu - 0.04, cu + 0.10, cv + 0.15, cv + 0.24, z_fl + 0.34, z_fl + 0.38, "bronze_metal")
+    # Curved bullhorn/triathlon handlebars + angled LCD readout console!
+    furn_mb.box(cu + 0.22, cu + 0.28, cv - 0.26, cv + 0.26, z_fl + 1.08, z_fl + 1.13, "bronze_metal")
+    for sv_h in (-0.24, 0.24):
+        furn_mb.box(cu + 0.06, cu + 0.24, cv + sv_h - 0.02, cv + sv_h + 0.02, z_fl + 1.10, z_fl + 1.15, "bronze_metal")
+    furn_mb.ramp_u(cu + 0.26, cu + 0.42, cv - 0.13, cv + 0.13, z_fl + 1.14, z_fl + 1.24, z_fl + 1.22, z_fl + 1.32, "bronze_metal")
+    furn_mb.box(cu + 0.245, cu + 0.265, cv - 0.10, cv + 0.10, z_fl + 1.16, z_fl + 1.26, "screen_blue")
+
+def add_articulated_credenza(furn_mb, u_back, v_ctr, z_fl, length=3.80, depth=0.52, height=0.84, facing="-U"):
+    """4-door architectural walnut credenza w/ recessed toe-kick, recessed Shaker doors, vertical brass pulls, stone top & books!"""
+    hl = 0.5 * length
+    if facing == "-U":
+        ua, ub = u_back - depth, u_back
+        # Recessed plinth toe-kick + main carcass + beveled limestone top
+        furn_mb.box(ua + 0.06, ub - 0.01, v_ctr - hl + 0.05, v_ctr + hl - 0.05, z_fl + 0.025, z_fl + 0.10, "bronze_metal", face_mats={"bottom": None})
+        furn_mb.box(ua + 0.02, ub - 0.01, v_ctr - hl, v_ctr + hl, z_fl + 0.10, z_fl + height - 0.04, "walnut_wood")
+        furn_mb.box(ua - 0.02, ub, v_ctr - hl - 0.03, v_ctr + hl + 0.03, z_fl + height - 0.04, z_fl + height, "limestone")
+        # 4 Articulated Cabinet Doors + recessed dark reveal + vertical brushed-brass pulls
+        dw = (length - 0.16) / 4.0
+        for kd in range(4):
+            va = v_ctr - hl + 0.08 + kd * dw + 0.012
+            vb = v_ctr - hl + 0.08 + (kd + 1) * dw - 0.012
+            furn_mb.box(ua - 0.014, ua + 0.018, va, vb, z_fl + 0.14, z_fl + height - 0.075, "oak_wood")
+            vp = (vb - 0.08) if kd % 2 == 0 else (va + 0.08)
+            furn_mb.cylinder(ua - 0.032, vp, z_fl + 0.50, z_fl + 0.68, 0.010, "purdue_gold", 8)
+        # Stack of neatly styled clinical binders/books on credenza top
+        for kb, (dv_b, bh, bmat) in enumerate([(-1.25, 0.22, "fabric_teal"), (-1.12, 0.24, "fabric_gold"), (-0.98, 0.20, "door_red"), (1.15, 0.24, "fabric_char")]):
+            furn_mb.box(ua + 0.14, ua + 0.36, v_ctr + dv_b - 0.04, v_ctr + dv_b + 0.04, z_fl + height + 0.004, z_fl + height + bh, bmat, face_mats={"bottom": None})
+
+def add_open_laptop(furn_mb, cu, cv, z_top, facing="+V"):
+    """Open-hinged sleek aluminum laptop w/ keyboard deck, angled 110-deg bezel lid & glowing blue screen!"""
+    s = 1 if facing == "+V" else -1
+    furn_mb.box(cu - 0.19, cu + 0.19, cv - 0.13, cv + 0.13, z_top + 0.004, z_top + 0.020, "steel_bright", face_mats={"bottom": None})
+    furn_mb.box(cu - 0.15, cu + 0.15, cv - 0.08, cv + 0.06, z_top + 0.0205, z_top + 0.025, "bronze_metal", face_mats={"bottom": None})
+    # Hinged angled display lid at back edge
+    v_hinge = cv + s * 0.12
+    v_tip   = cv + s * 0.19
+    furn_mb.ramp_v(cu - 0.19, cu + 0.19, min(v_hinge, v_tip), max(v_hinge, v_tip),
+                   z_top + (0.018 if s > 0 else 0.24), z_top + (0.032 if s > 0 else 0.255),
+                   z_top + (0.24 if s > 0 else 0.018), z_top + (0.255 if s > 0 else 0.032), "bronze_metal")
+    furn_mb.ramp_v(cu - 0.17, cu + 0.17, min(v_hinge - s*0.006, v_tip - s*0.006), max(v_hinge - s*0.006, v_tip - s*0.006),
+                   z_top + (0.035 if s > 0 else 0.225), z_top + (0.042 if s > 0 else 0.232),
+                   z_top + (0.225 if s > 0 else 0.035), z_top + (0.232 if s > 0 else 0.042), "screen_blue")
+
+def add_stocked_bookcase(furn_mb, u_back, v_ctr, z_fl, length=2.20, depth=0.36, height=1.88, facing="-U"):
+    """Open oak bookcase w/ 5 shelves & varied muted-cloth academic reference volumes."""
+    hl = 0.5 * length
+    ua, ub = (u_back - depth, u_back) if facing == "-U" else (u_back, u_back + depth)
+    furn_mb.box(ua, ub, v_ctr - hl, v_ctr - hl + 0.04, z_fl + 0.025, z_fl + height, "oak_wood", face_mats={"bottom": None})
+    furn_mb.box(ua, ub, v_ctr + hl - 0.04, v_ctr + hl, z_fl + 0.025, z_fl + height, "oak_wood", face_mats={"bottom": None})
+    back_a, back_b = (ub - 0.025, ub) if facing == "-U" else (ua, ua + 0.025)
+    furn_mb.box(back_a, back_b, v_ctr - hl + 0.042, v_ctr + hl - 0.042, z_fl + 0.025, z_fl + height, "walnut_wood", face_mats={"bottom": None})
+    bmats = ["fabric_char", "fabric_teal", "fabric_gold", "door_red", "walnut_wood", "booth_steel"]
+    for ks in range(5):
+        zs = z_fl + 0.08 + ks * 0.43
+        furn_mb.box(ua + 0.01, ub - 0.028 if facing == "-U" else ub - 0.01, v_ctr - hl + 0.042, v_ctr + hl - 0.042, zs, zs + 0.032, "oak_wood")
+        if ks < 4:
+            cur_v = v_ctr - hl + 0.08
+            bi = ks * 7
+            while cur_v < v_ctr + hl - 0.16:
+                bw = 0.036 + 0.014 * (bi % 3)
+                bh = 0.22 + 0.07 * ((bi * 5) % 3)
+                if (bi % 9) != 4:
+                    furn_mb.box(ua + 0.06, ub - 0.05, cur_v, cur_v + bw, zs + 0.034, zs + 0.034 + bh, bmats[bi % len(bmats)], face_mats={"bottom": None})
+                cur_v += bw + 0.012
+                bi += 1
+
 
 # ============================================================================
 # 5. MAIN BUILDING BUILDER (1:1 EXTERIOR + COMPLETE WALKABLE 3-STORY INTERIOR)
@@ -1319,7 +1573,7 @@ def build_lyles_porter_hall():
     int_mb.box(U_WM0 + WT + 0.016, U_WM0 + WT + 0.06, V_WG0, V_WG1, Z_F3 + 0.03, Z_EAVE - 0.32, "plaster")
     # South Facade of West Main Wing (v = V_WM0 = 1.81):
     #   - East of SW Block (u = U_SW1..U_WM1 = -12.80..-3.69): full 3F punched brick wall (3 bays, sv_09!)
-    add_brick_wall_with_windows_ns(ext_mb, glz_mb, int_mb, U_SW1 + 0.06, U_WM1, V_WM0, V_WM0 + WT, n_bays=3, has_3f=True)
+    add_brick_wall_with_windows_ns(ext_mb, glz_mb, int_mb, U_SW1 + 0.06, U_WM1, V_WM0, V_WM0 + WT, n_bays=3, has_3f=True, ip_e=0.01)
     #   - West of SW Block (u = U_WM0+WT..U_SW0 = -35.86..-32.22): full 3F punched brick (1 bay)
     add_brick_wall_with_windows_ns(ext_mb, glz_mb, int_mb, U_WM0 + WT + 0.02, U_SW0 - 0.06, V_WM0, V_WM0 + WT, n_bays=1, has_3f=True)
     #   - Recessed 3F upper South wall ABOVE the 2-story SW Pediatric Block (u = U_SW0..U_SW1, z = 9.22..Z_EAVE, 5 shorter 3F windows, sv_10!)
@@ -1342,10 +1596,18 @@ def build_lyles_porter_hall():
 
     # Closed 4-Sided Terracotta Clay-Tile Perimeter Hipped Roof on West Main Wing (zero open gable wedge, exact match to ortho!)
     add_u_hipped_perimeter_roof(roof_mb, U_WM0, U_WM1, V_WM0, V_WM1, Z_EAVE, Z_RIDGE, overhang=1.25, band_w=6.2, open_side=None, well_z=13.55)
-    # Close West Main Wing East return cheek North of West-Center Connector (v = V_WC1..V_WM1 = 31.99..32.81)
+    # Close West Main Wing East return cheek North of West-Center Connector (v = V_WC1..V_WM1 = 31.99..32.81) + interior corner trim (ZERO raw brick in probe_04!)
     ext_mb.box(U_WM1 - WT, U_WM1, V_WC1 + 0.01, V_WM1 - WT - 0.01, 0.00, 1.02, "limestone", face_mats={"bottom": None})
     ext_mb.box(U_WM1 - WT, U_WM1, V_WC1 + 0.01, V_WM1 - WT - 0.01, 1.02, 12.15, "brick")
     ext_mb.box(U_WM1 - WT, U_WM1 + 0.02, V_WC1 + 0.01, V_WM1 - WT - 0.01, 12.15, Z_EAVE - 0.14, "limestone")
+    # Clean interior plaster lining over West Main Wing East return cheek & SW Pediatric wall end-caps (ZERO brick in int_04 / probe_04!)
+    for z_a, z_b in [(Z_F1 + 0.03, Z_F2 - 0.30), (Z_F2 + 0.03, Z_F3 - 0.30), (Z_F3 + 0.03, 13.30)]:
+        int_mb.box(U_WM1 - WT - 0.055, U_WM1 - WT - 0.016, V_WC1 - WT - 0.04, V_WM1 - WT - 0.06, z_a, z_b, "plaster")
+    for z_a, z_b in [(Z_F1 + 0.03, Z_F2 - 0.30), (Z_F2 + 0.03, 8.94)]:
+        int_mb.box(U_SW1 + 0.016, U_SW1 + 0.055, V_WM0 + 0.01, V_WM0 + WT + 0.05, z_a, z_b, "plaster")
+        int_mb.box(U_SW0 - 0.055, U_SW0 - 0.016, V_WM0 + 0.01, V_WM0 + WT + 0.05, z_a, z_b, "plaster")
+    # Watertight 3F ceiling step closure wall between West Main Wing (13.31) & West-Center Connector (12.35) -> ZERO sky slit in probe_05!
+    ext_mb.box(U_WM1 - 0.28, U_WM1 - 0.01, V_WC0 + WT + 0.075, V_WC1 - WT - 0.02, 12.35, 13.55, "limestone", face_mats={"west": "plaster"})
     # Recessed rooftop AHU chiller & galvanized ductwork inside West Mechanical Well (indiana_current_ortho_lyle.jpg!)
     roof_mb.box(-26.5, -14.5, 11.5, 16.5, 13.56, 15.65, "steel_bright", face_mats={"bottom": None})
     roof_mb.box(-28.0, -24.0, 17.5, 22.0, 13.56, 15.10, "steel_bright", face_mats={"bottom": None})
@@ -1398,12 +1660,24 @@ def build_lyles_porter_hall():
         ext_mb.box(U_WC1 - 0.95, U_WC1 - 0.01, va_c, vb_c, 0.75, 12.15, "brick")
         ext_mb.box(U_WC0 + 0.95, U_WC1 - 0.95, va_c, vb_c, 3.95, 4.75, "brick")
         ext_mb.box(U_WC0 + 0.01, U_WC1 - 0.01, va_c - 0.03, vb_c + 0.03, 12.15, 12.95, "limestone")
-        # Watertight interior warm-white plaster lining over brick cheeks (ZERO raw brick indoors!)
+        # Watertight interior warm-white plaster lining over brick cheeks, headers & curtain-wall return jambs (ZERO raw brick in int_01 / probe_01!)
         vi_ca = (v_c_in - 0.055) if sgn_c > 0 else (v_c_in + 0.016)
         vi_cb = (v_c_in - 0.016) if sgn_c > 0 else (v_c_in + 0.055)
         for z_a, z_b in [(Z_F1 + 0.03, Z_F2 - 0.30), (Z_F2 + 0.03, Z_F3 - 0.30), (Z_F3 + 0.03, 12.34)]:
             int_mb.box(U_WC0 + 0.03, U_WC0 + 0.95, vi_ca, vi_cb, z_a, z_b, "plaster")
             int_mb.box(U_WC1 - 0.95, U_WC1 - (WT + 0.04 if side_c == "N" else 0.03), vi_ca, vi_cb, z_a, z_b, "plaster")
+            if side_c == "S":
+                # Cover East end-cap of Wing 4 South brick pier facing Central Atrium (ZERO dark brick sliver in probe_06!)
+                int_mb.box(U_WC1 + 0.008, U_WC1 + 0.038, V_WC0 + 0.01, V_WC0 + WT + 0.055, z_a, z_b, "plaster")
+            # Cover exposed interior half of brick cheek return strictly clear of curtain-wall mullion (±0.09 -> ±0.105) & brick (10mm) -> ZERO SAT!
+            vr_a = (0.5*(va_c+vb_c) + 0.105) if sgn_c < 0 else (v_c_in - 0.055)
+            vr_b = (v_c_in + 0.055) if sgn_c < 0 else (0.5*(va_c+vb_c) - 0.105)
+            int_mb.box(U_WC0 + 0.960, U_WC0 + 0.985, min(vr_a, vr_b), max(vr_a, vr_b), z_a, z_b, "white_frame")
+            int_mb.box(U_WC1 - 0.985, U_WC1 - 0.960, min(vr_a, vr_b), max(vr_a, vr_b), z_a, z_b, "white_frame")
+        # Cover 1F/2F horizontal brick spandrel interior face strictly between white jamb trim (0.992 -> ZERO SAT!)
+        int_mb.box(U_WC0 + 0.992, U_WC1 - 0.992, vi_ca, vi_cb, 3.95, Z_F2 - 0.30, "plaster")
+        int_mb.box(U_WC0 + 0.992, U_WC1 - 0.992, vi_ca, vi_cb, Z_F2 + 0.03, 4.75, "plaster")
+        int_mb.box(U_WC0 + 0.992, U_WC1 - 0.992, vi_ca, vi_cb, 12.16, 12.34, "plaster")
         # 1F glazed storefront + giant 2F-3F vertical champagne-fin curtain wall (sv_02 & sv_14!)
         add_vertical_fin_curtainwall_ns(glz_mb, U_WC0 + 0.95, U_WC1 - 0.95, 0.5*(va_c+vb_c), 0.75, 3.95, n_bays=4, sgn_ext=sgn_c, n_transoms=2)
         add_vertical_fin_curtainwall_ns(glz_mb, U_WC0 + 0.95, U_WC1 - 0.95, 0.5*(va_c+vb_c), 4.75, 12.15, n_bays=6, sgn_ext=sgn_c, n_transoms=4)
@@ -1433,8 +1707,8 @@ def build_lyles_porter_hall():
         ext_mb.box(U_AT0 + 1.45, U_AT1 - 1.45, va_p, vb_p, 13.25, Z_AT_EAVE, "limestone")
         # Horizontal beam over main double entry doors
         ext_mb.box(U_AT0 + 1.45, U_AT1 - 1.45, va_p, vb_p, 3.60, 4.10, "limestone")
-        # 1F Glazed Double Entry Doors + sidelights
-        add_vertical_fin_curtainwall_ns(glz_mb, U_AT0 + 1.45, U_AT1 - 1.45, 0.5*(va_p+vb_p), 0.08, 3.60, n_bays=4, sgn_ext=sgn_p, n_transoms=2)
+        # 1F Articulated Glazed Double Entry Doors w/ kick rails, stainless pulls, push bars & sidelights!
+        add_glazed_double_entry_ns(glz_mb, U_AT0 + 1.45, U_AT1 - 1.45, 0.5*(va_p+vb_p), 0.08, 3.60, sgn_ext=sgn_p)
         # Tall 2F-3F Recessed Vertical-Fin Atrium Curtain Wall (4.10..12.10)
         add_vertical_fin_curtainwall_ns(glz_mb, U_AT0 + 1.45, U_AT1 - 1.45, 0.5*(va_p+vb_p), 4.10, 12.10, n_bays=4, sgn_ext=sgn_p, n_transoms=4)
         # 3 Iconic Square Carved Limestone Filigree Lattice Panels above glass (12.10..13.25)!
@@ -1468,8 +1742,11 @@ def build_lyles_porter_hall():
     for pu_g in (U_AT0 + 1.2, U_AT1 - 1.2):
         site_mb.box(pu_g - 0.42, pu_g + 0.42, -23.8, -22.96, 0.00, 1.55, "brick", face_mats={"bottom": None})
         site_mb.box(pu_g - 0.48, pu_g + 0.48, -23.86, -22.90, 1.55, 1.72, "limestone")
-    # Iconic Sharp-Ridged N-S Pitched Terracotta Clay-Tile Hipped Spine Roof over Central Atrium (exact match to ortho + sv_02 + sv_09!)
-    roof_mb.box(U_AT0 + 0.44, U_AT1 - 0.44, V_AT0 + 0.44, V_AT1 - 0.44, 13.45, 13.75, "roof_tpo", face_mats={"bottom": "plaster_ceil"})
+    # Watertight 3F Central Atrium ceiling-step side closure walls (seals BOTH West & East 1.1m sky strips in probe_06!)
+    ext_mb.box(U_AT0 + 0.01, U_AT0 + 0.30, V_WC0 + 0.01, V_AT1 - WT - 0.01, 12.35, 13.75, "limestone", face_mats={"east": "plaster"})
+    ext_mb.box(U_AT1 - 0.30, U_AT1 - 0.01, V_AT0 + WT + 0.01, V_EC1 - 0.01, 12.45, 13.75, "limestone", face_mats={"west": "plaster"})
+    # Iconic Sharp-Ridged N-S Pitched Terracotta Clay-Tile Hipped Spine Roof over Central Atrium (watertight flush between side closures!)
+    roof_mb.box(U_AT0 + 0.31, U_AT1 - 0.31, V_AT0 + WT + 0.03, V_AT1 - WT - 0.03, 13.45, 13.75, "roof_tpo", face_mats={"bottom": "plaster_ceil"})
     add_hipped_roof_box(roof_mb, U_AT0, U_AT1, V_AT0, V_AT1, z_eave=Z_AT_EAVE, z_ridge=Z_AT_RIDGE, overhang=1.10, inset_u=5.30, inset_v=4.6, bracket_pitch=3.4)
 
     # --- WING 6: EAST-CENTER COURTYARD CURTAIN-WALL WING (official_02, sv_03, sv_08, sv_09, sv_14!) ---
@@ -1503,14 +1780,24 @@ def build_lyles_porter_hall():
     ext_mb.box(U_EC1 - 0.90, U_EC1 - 0.01, V_EC1 - WT, V_EC1, 4.66, 12.15, "brick")
     add_vertical_fin_curtainwall_ns(glz_mb, U_EC0 + 0.90, U_EC1 - 0.90, V_EC1 - 0.21, 1.02, 3.95, n_bays=3, sgn_ext=+1, n_transoms=2)
     add_vertical_fin_curtainwall_ns(glz_mb, U_EC0 + 0.90, U_EC1 - 0.90, V_EC1 - 0.21, 4.65, 12.15, n_bays=5, sgn_ext=+1, n_transoms=4)
-    # Interior warm-white plaster lining over Wing 6 brick corner cheeks (ZERO raw brick indoors!)
+    # Interior warm-white plaster lining over Wing 6 brick corner cheeks + curtain-wall jamb return trim (ZERO raw brick in int_07!)
     for z_a, z_b in [(Z_F1 + 0.03, Z_F2 - 0.30), (Z_F2 + 0.03, Z_F3 - 0.30), (Z_F3 + 0.03, 12.44)]:
         int_mb.box(U_EC0 + WT + 0.016, U_EC0 + WT + 0.055, V_EC0 + WT + 0.08, V_EC0 + 0.85, z_a, z_b, "plaster")
         int_mb.box(U_EC0 + WT + 0.016, U_EC0 + WT + 0.055, V_AT0 - 0.65, V_AT0 - 0.02, z_a, z_b, "plaster")
+        # Cover North end-cap of Wing 6 West brick pier facing Central Atrium (ZERO dark brick sliver in probe_01!)
+        int_mb.box(U_EC0 + 0.01, U_EC0 + WT + 0.055, V_AT0 + 0.008, V_AT0 + 0.045, z_a, z_b, "plaster")
+        int_mb.box(U_EC0 + 0.315, U_EC0 + WT + 0.055, V_AT0 - 0.685, V_AT0 - 0.660, z_a, z_b, "white_frame")
+        int_mb.box(U_EC0 + 0.315, U_EC0 + WT + 0.055, V_EC0 + 0.860, V_EC0 + 0.885, z_a, z_b, "white_frame")
         int_mb.box(U_EC0 + WT + 0.08, U_EC0 + 1.05, V_EC0 + WT + 0.016, V_EC0 + WT + 0.055, z_a, z_b, "plaster")
         int_mb.box(U_EC1 - 0.85, U_EC1 - 0.02, V_EC0 + WT + 0.016, V_EC0 + WT + 0.055, z_a, z_b, "plaster")
+        int_mb.box(U_EC0 + 1.060, U_EC0 + 1.085, V_EC0 + 0.315, V_EC0 + WT + 0.055, z_a, z_b, "white_frame")
+        int_mb.box(U_EC1 - 0.885, U_EC1 - 0.860, V_EC0 + 0.315, V_EC0 + WT + 0.055, z_a, z_b, "white_frame")
         int_mb.box(U_EC0 + 0.03, U_EC0 + 0.90, V_EC1 - WT - 0.055, V_EC1 - WT - 0.016, z_a, z_b, "plaster")
         int_mb.box(U_EC1 - 0.90, U_EC1 - 0.02, V_EC1 - WT - 0.055, V_EC1 - WT - 0.016, z_a, z_b, "plaster")
+        int_mb.box(U_EC0 + 0.910, U_EC0 + 0.935, V_EC1 - WT - 0.055, V_EC1 - 0.315, z_a, z_b, "white_frame")
+        int_mb.box(U_EC1 - 0.935, U_EC1 - 0.910, V_EC1 - WT - 0.055, V_EC1 - 0.315, z_a, z_b, "white_frame")
+    # Watertight 3F ceiling step closure wall between East-Center (12.45) & East Wing (13.31)
+    ext_mb.box(U_EW0 + 0.01, U_EW0 + 0.28, V_EC0 + WT + 0.02, V_EC1 - WT - 0.08, 12.45, 13.55, "limestone", face_mats={"east": "plaster"})
     # Flat white-membrane roof over East-Center Curtain-Wall Wing
     roof_mb.box(U_EC0 + WT + 0.02, U_EC1 - 0.02, V_EC0 + WT + 0.02, V_EC1 - WT - 0.02, 12.45, 12.75, "roof_tpo", face_mats={"bottom": "plaster_ceil"})
 
@@ -1535,7 +1822,7 @@ def build_lyles_porter_hall():
     ext_mb.box(U_ET1 - WT, U_ET1, V_ET0 + WT + 0.01, V_ET0 + 2.60, 0.00, 4.62, "limestone", face_mats={"bottom": None})
     ext_mb.box(U_ET1 - WT, U_ET1, V_ET1 - 2.60, V_ET1 - WT - 0.01, 0.00, 4.62, "limestone", face_mats={"bottom": None})
     ext_mb.box(U_ET1 - WT, U_ET1, V_ET0 + 2.60, V_ET1 - 2.60, 3.25, 4.62, "limestone")
-    add_vertical_fin_curtainwall_ew(glz_mb, U_ET1 - 0.21, V_ET0 + 2.60, V_ET1 - 2.60, 0.08, 3.25, n_bays=3, sgn_ext=+1, n_transoms=2)
+    add_glazed_double_entry_ew(glz_mb, U_ET1 - 0.21, V_ET0 + 2.60, V_ET1 - 2.60, 0.08, 3.25, sgn_ext=+1)
     ext_mb.box(U_ET1 - WT, U_ET1, V_ET0 + WT + 0.01, V_ET0 + 1.15, 4.62, 12.15, "brick")
     ext_mb.box(U_ET1 - WT, U_ET1, V_ET1 - 1.15, V_ET1 - WT - 0.01, 4.62, 12.15, "brick")
     add_vertical_fin_curtainwall_ew(glz_mb, U_ET1 - 0.21, V_ET0 + 1.15, V_ET1 - 1.15, 4.62, 12.15, n_bays=5, sgn_ext=+1, n_transoms=4)
@@ -1607,31 +1894,38 @@ def build_lyles_porter_hall():
     add_monument_sign(ext_mb, furn_mb, 44.2,  27.8)
     add_monument_sign(ext_mb, furn_mb, 44.2, -34.2)
 
-    # 5. Lush Organic Evergreen Foundation Boxwood Shrubs Seated Firmly in Dark Mulch Beds (sv_02, sv_07, sv_09 -> ZERO flat lime blocks, ZERO SAT!)
+    # 5. Lush Organic Rounded Dark-Forest-Green Boxwood Hedges + Slender Columnar Arborvitae Seated in Dark Mulch Beds (sv_04, sv_07, sv_14!)
     for bed_idx, (h_ua, h_ub, h_va, h_vb) in enumerate([
         (-33.5, -6.5, V_WM1 + 0.30, V_WM1 + 1.35),
         ( 24.5, 40.5, V_EW0 - 1.35, V_EW0 - 0.30),
         ( 15.0, 21.8, V_EC0 - 1.25, V_EC0 - 0.30),
     ]):
         site_mb.box(h_ua, h_ub, h_va, h_vb, 0.00, 0.07, "mulch_dark", face_mats={"bottom": None})
-        n_sh = max(5, int((h_ub - h_ua) / 1.18))
+        n_sh = max(6, int((h_ub - h_ua) / 0.98))
         vm_sh = 0.5 * (h_va + h_vb)
         for ks in range(n_sh):
-            uc_s = h_ua + 0.55 + ks * ((h_ub - h_ua - 1.10) / max(1, n_sh - 1))
-            r_b = 0.40 + 0.05 * ((ks * 7 + bed_idx * 3) % 3)
-            h_s = 0.52 + 0.14 * ((ks * 5 + bed_idx) % 3)
-            # Grounded 2-tier sculpted evergreen boxwood bush (octagonal rounded mound w/ staggered cap -> zero coplanar SAT!)
-            site_mb.cylinder(uc_s, vm_sh, 0.072, 0.072 + 0.58 * h_s, r_b, "shrub_green", segs=10, cap_bot=False)
-            site_mb.cylinder(uc_s + 0.04 * ((ks % 3) - 1), vm_sh + 0.03 * (((ks + 1) % 3) - 1),
-                             0.072 + 0.58 * h_s + 0.008, 0.072 + h_s, r_b * 0.76, "shrub_green", segs=10, cap_bot=False)
+            uc_s = h_ua + 0.48 + ks * ((h_ub - h_ua - 0.96) / max(1, n_sh - 1))
+            r_b = 0.44 + 0.07 * ((ks * 7 + bed_idx * 3) % 3)
+            h_s = 0.58 + 0.14 * ((ks * 5 + bed_idx) % 3)
+            add_organic_bush(site_mb, uc_s, vm_sh + 0.05 * ((ks % 3) - 1), 0.068, rx=r_b, ry=r_b * 0.92, h=h_s, seed=ks * 3 + bed_idx)
+    # Tall slender columnar evergreen arborvitae at SE corner, East-Center courtyard & NE corner (exact match to sv_04, sv_07, sv_14!)
+    for ai, (au, av, ah) in enumerate([
+        (42.85, -33.30, 2.85), (41.35, -33.50, 2.45),
+        (14.35, -28.60, 2.65), (15.40, -28.70, 2.35),
+        (42.85,  26.75, 2.75), (41.40,  26.85, 2.40),
+    ]):
+        site_mb.cylinder(au, av, 0.00, 0.056, 0.50, "mulch_dark", segs=12, cap_bot=False)
+        add_columnar_arborvitae(site_mb, au, av, 0.058, r=0.40, h=ah, seed=ai * 5 + 2)
 
 
     # ========================================================================
     # PART C: COMPLETE WALKABLE 3-STORY INTERIOR (100% NATIVE ILLUMINATION!)
     # ========================================================================
     # --- 1. CENTRAL TRIPLE-HEIGHT SUNLIT ATRIUM SPINE (u = U_AT0..U_AT1 = 5.44..13.77, v = -8.6..26.9) ---
-    # Honed cream terrazzo floor + dark bronze & Purdue Old Gold geometric lobby inlay bands!
-    int_mb.box(U_AT0 + WT + 0.04, U_AT1 - WT - 0.04, V_AT0 + WT + 0.08, V_AT1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "terrazzo", face_mats={"bottom": None})
+    # Honed cream terrazzo floor + flush bronze transition threshold into East-Center Commons (ZERO floor step in int_02!)
+    int_mb.box(U_AT0 + WT + 0.04, U_AT1 - 0.02, V_AT0 + WT + 0.08, V_EC1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "terrazzo", face_mats={"bottom": None})
+    int_mb.box(U_AT0 + WT + 0.04, U_AT1 - WT - 0.04, V_EC1 - WT - 0.07, V_AT1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "terrazzo", face_mats={"bottom": None})
+    int_mb.box(U_AT1 - 0.018, U_AT1 + 0.018, V_AT0 + WT + 0.08, V_EC1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "bronze_metal", face_mats={"bottom": None})
     int_mb.box(U_AT0 + 1.40, U_AT1 - 1.40, 23.60, 23.76, Z_F1 + 0.026, Z_F1 + 0.032, "bronze_metal", face_mats={"bottom": None})
     int_mb.box(U_AT0 + 1.40, U_AT1 - 1.40, -5.80, -5.64, Z_F1 + 0.026, Z_F1 + 0.032, "bronze_metal", face_mats={"bottom": None})
     int_mb.box(U_AT0 + 1.40, U_AT0 + 1.56, -5.64, 23.60, Z_F1 + 0.026, Z_F1 + 0.032, "purdue_gold", face_mats={"bottom": None})
@@ -1655,23 +1949,20 @@ def build_lyles_porter_hall():
     furn_mb.quad((U_AT1 - 0.395, 20.22, Z_F1 + 1.55), (U_AT1 - 0.395, 16.78, Z_F1 + 1.55),
                  (U_AT1 - 0.395, 16.78, Z_F1 + 2.61), (U_AT1 - 0.395, 20.22, Z_F1 + 2.61), "sign_atrium", uv=True)
 
-    # Monumental Open Walnut, Steel & Tempered-Glass Feature Atrium Staircase (L1 -> L2 -> L3 inside central triple-height Atrium!)
-    # Flight A (L1 -> L2): climbs South -> North along West Atrium edge (u = 6.10..8.10, v = 1.0..10.5 -> lands on L2 bridge!)
+    # Monumental Open Walnut, Steel & Tempered-Glass Feature Atrium Staircase (L1 -> L2 Cross-Bridge -> L3 North Bridge, ZERO collision!)
     for fl_idx, z_a, z_b, u_s0, u_s1, v_s0, v_s1 in [
         (1, Z_F1, Z_F2, 6.10, 8.10, 0.20, 9.75),
-        (2, Z_F2, Z_F3, 6.10, 8.10, 10.25, 19.90),
+        (2, Z_F2, Z_F3, 6.10, 8.10, 12.38, 20.58),
     ]:
         n_as = 18
         dv_as = (v_s1 - v_s0) / n_as
         dz_as = (z_b - z_a) / n_as
-        # Smooth continuous architectural steel/oak sloped stair stringer soffit
         int_mb.ramp_v(u_s0 + 0.04, u_s1 - 0.04, v_s0, v_s1, max(0.02, z_a - 0.24), z_a + 0.02, z_b - 0.24, z_b, "walnut_wood")
         for ks in range(n_as):
             vs_a = v_s0 + ks * dv_as
             zs_a = z_a + (ks + 1) * dz_as
             int_mb.box(u_s0, u_s1, vs_a, vs_a + dv_as + 0.01, max(0.02, zs_a - dz_as + 0.02), zs_a, "oak_wood")
             int_mb.box(u_s0 + 0.02, u_s1 - 0.02, vs_a + 0.005, vs_a + 0.04, zs_a + 0.006, zs_a + 0.012, "bronze_metal", face_mats={"bottom": None})
-        # Grounded steel guardrail stanchions, clear glass balustrade & warm walnut top handrails on BOTH sides!
         for u_rg in (u_s0 + 0.04, u_s1 - 0.04):
             int_mb.ramp_v(u_rg - 0.03, u_rg + 0.03, v_s0, v_s1, z_a + 0.96, z_a + 1.02, z_b + 0.96, z_b + 1.02, "walnut_wood")
             glz_mb.ramp_v(u_rg - 0.008, u_rg + 0.008, v_s0 + 0.06, v_s1 - 0.06, z_a + 0.06, z_a + 0.95, z_b + 0.06, z_b + 0.95, "glass_int")
@@ -1679,17 +1970,38 @@ def build_lyles_porter_hall():
                 fp = kp / 7.0
                 vp = v_s0 + fp * (v_s1 - v_s0); zp = z_a + fp * (z_b - z_a)
                 int_mb.box(u_rg - 0.024, u_rg + 0.024, vp - 0.024, vp + 0.024, zp + 0.01, zp + 0.96, "bronze_metal")
-    # L2 Mid-Landing connecting Flight 1 top (v=9.80) across to East Atrium walkway (u=11.62) + L2/L3 Glass Balcony Guardrails!
-    int_mb.box(6.05, U_AT1 - 2.15, 9.78, 12.10, Z_F2 - 0.24, Z_F2 + 0.01, "oak_wood", face_mats={"bottom": "plaster_ceil"})
-    int_mb.cylinder(6.25, 11.90, Z_F1 + 0.02, Z_F2 - 0.24, 0.14, "bronze_metal", 12)
-    int_mb.cylinder(11.40, 11.90, Z_F1 + 0.02, Z_F2 - 0.24, 0.14, "bronze_metal", 12)
-    for z_bg in (Z_F2, Z_F3):
-        # Clear glass + walnut handrail balcony guards overlooking central triple-height atrium (North bridge, South bridge, East walkway!)
-        for ga_u, gb_u, ga_v, gb_v in [
-            (U_AT0 + 0.15, U_AT1 - 2.15, 20.62, 20.68),  # North bridge South edge
+    # Connected Full-Width L2 Cross-Atrium Sky-Bridge (links West Connector, Flight 1 top, Flight 2 base & East Balcony cleanly w/ perimeter guards!)
+    int_mb.box(U_AT0 + 0.02, U_AT1 - 2.16, 9.76, 12.36, Z_F2 - 0.28, Z_F2, "oak_wood", face_mats={"bottom": "plaster_ceil"})
+    for cu_b in (U_AT0 + 0.35, U_AT1 - 2.40):
+        for cv_b in (9.98, 12.14):
+            int_mb.cylinder(cu_b, cv_b, Z_F1 + 0.025, Z_F2 - 0.28, 0.13, "bronze_metal", 12)
+    # Full glass-and-walnut guardrails on BOTH South & North edges of L2 Cross-Atrium Sky-Bridge (clear of stair openings 6.10..8.10!)
+    for ga_u, gb_u, ga_v, gb_v in [
+        (U_AT0 + 0.04, 6.04, 9.77, 9.83),
+        (8.14, U_AT1 - 2.16, 9.77, 9.83),
+        (U_AT0 + 0.04, 6.04, 12.29, 12.35),
+        (8.14, U_AT1 - 2.16, 12.29, 12.35),
+    ]:
+        int_mb.box(ga_u, gb_u, ga_v, gb_v, Z_F2 + 0.98, Z_F2 + 1.04, "walnut_wood")
+        int_mb.box(ga_u, gb_u, ga_v, gb_v, Z_F2 + 0.02, Z_F2 + 0.08, "bronze_metal")
+        glz_mb.box(ga_u + 0.01, gb_u - 0.01, ga_v + 0.01, gb_v - 0.01, Z_F2 + 0.08, Z_F2 + 0.98, "glass_int")
+    for z_bg, is_l3_bg in [(Z_F2, False), (Z_F3, True)]:
+        # Continuous glass + walnut handrail balcony guards around ALL 4 sides of triple-height Atrium (incl. ENTIRE 2F & 3F West edges!)
+        guards = [
+            (U_AT0 + 0.15, U_AT1 - 2.15, 20.62, 20.68),  # North bridge South edge (split around L3 stair landing!)
             (U_AT0 + 0.15, U_AT1 - 2.15, -2.28, -2.22),  # South bridge North edge
             (U_AT1 - 2.14, U_AT1 - 2.08, -2.20, 20.60),  # East balcony West edge
-        ]:
+        ]
+        if is_l3_bg:
+            # L3 North bridge guard leaves open landing at Flight 2 top (6.10..8.10); ENTIRE L3 West balcony is guarded!
+            guards[0] = (8.14, U_AT1 - 2.15, 20.62, 20.68)
+            guards.append((U_AT0 + 0.04, 6.04, 20.62, 20.68))
+            guards.append((U_AT0 - 0.06, U_AT0, V_WC0 + WT + 0.06, 20.60))
+        else:
+            # L2 West balcony guarded continuously South & North of the L2 Cross-Atrium Sky-Bridge (9.76..12.36)!
+            guards.append((U_AT0 - 0.06, U_AT0, V_WC0 + WT + 0.06, 9.75))
+            guards.append((U_AT0 - 0.06, U_AT0, 12.37, 20.60))
+        for ga_u, gb_u, ga_v, gb_v in guards:
             int_mb.box(ga_u, gb_u, ga_v, gb_v, z_bg + 0.98, z_bg + 1.04, "walnut_wood")
             int_mb.box(ga_u, gb_u, ga_v, gb_v, z_bg + 0.02, z_bg + 0.08, "bronze_metal")
             glz_mb.box(ga_u + 0.01, gb_u - 0.01, ga_v + 0.01, gb_v - 0.01, z_bg + 0.08, z_bg + 0.98, "glass_int")
@@ -1794,19 +2106,34 @@ def build_lyles_porter_hall():
     for lx_t in (-17.2, -14.8):
         for ly_t in (10.15, 10.65):
             furn_mb.cylinder(lx_t, ly_t, Z_F1 + 0.025, Z_F1 + 0.40, 0.022, "bronze_metal", 8)
-    # Pediatric Speech-Language Therapy Tables, Soft Play Rug & Low Wooden Toy/Book Cubby Shelf in SW Pediatric Clinic!
-    furn_mb.box(-29.5, -15.5, -5.2, -0.4, Z_F1 + 0.024, Z_F1 + 0.030, "carpet_clinic", face_mats={"bottom": None})
-    furn_mb.box(-25.5, -19.5, -6.78, -6.28, Z_F1 + 0.025, Z_F1 + 0.86, "oak_wood", face_mats={"bottom": None})
+    # Pediatric Speech-Language Therapy Tables, Colorful Alphabet Play Rug & Articulated 5-Cubby Oak Storage Bench (int_04!)
+    furn_mb.quad((-29.5, -5.2, Z_F1 + 0.028), (-15.5, -5.2, Z_F1 + 0.028),
+                 (-15.5, -0.4, Z_F1 + 0.028), (-29.5, -0.4, Z_F1 + 0.028), "play_mat", uv=True)
+    # Articulated 5-compartment open oak pediatric cubby bench w/ recessed plinth, vertical dividers, colorful bins & teal seat cushion!
+    furn_mb.box(-25.45, -19.55, -6.72, -6.30, Z_F1 + 0.025, Z_F1 + 0.10, "bronze_metal", face_mats={"bottom": None})
+    furn_mb.box(-25.50, -19.50, -6.78, -6.26, Z_F1 + 0.10, Z_F1 + 0.14, "oak_wood")
+    furn_mb.box(-25.50, -19.50, -6.78, -6.26, Z_F1 + 0.68, Z_F1 + 0.72, "oak_wood")
+    furn_mb.box(-25.50, -19.50, -6.78, -6.74, Z_F1 + 0.14, Z_F1 + 0.68, "walnut_wood")
+    furn_mb.box(-25.46, -19.54, -6.74, -6.28, Z_F1 + 0.725, Z_F1 + 0.82, "fabric_teal")
+    cb_mats = ["fabric_gold", "fabric_teal", "door_red", "fabric_gold", "fabric_teal"]
+    for kc in range(6):
+        uc_d = -25.50 + kc * 1.20
+        furn_mb.box(uc_d - 0.025, uc_d + 0.025, -6.74, -6.26, Z_F1 + 0.14, Z_F1 + 0.68, "oak_wood")
+        if kc < 5:
+            # Colorful pediatric toy/therapy storage bin inside each cubby compartment!
+            furn_mb.box(uc_d + 0.14, uc_d + 1.06, -6.68, -6.32, Z_F1 + 0.145, Z_F1 + 0.44, cb_mats[kc], face_mats={"bottom": None})
+            furn_mb.box(uc_d + 0.46, uc_d + 0.74, -6.318, -6.298, Z_F1 + 0.34, Z_F1 + 0.38, "white_frame")
     for up_t in (-27.0, -22.0, -17.0):
         furn_mb.cylinder(up_t, -2.8, Z_F1 + 0.56, Z_F1 + 0.62, 0.92, "oak_wood", 18)
-        furn_mb.cylinder(up_t, -2.8, Z_F1 + 0.025, Z_F1 + 0.56, 0.08, "bronze_metal", 10)
+        furn_mb.cylinder(up_t, -2.8, Z_F1 + 0.036, Z_F1 + 0.56, 0.08, "bronze_metal", 10, cap_bot=False)
         for ang_p in (0, 90, 180, 270):
             ap = math.radians(ang_p)
-            add_ergo_chair(furn_mb, up_t + 1.25*math.cos(ap), -2.8 + 1.25*math.sin(ap), Z_F1 + 0.025, facing_deg=ang_p+180, fab="fabric_gold")
+            add_ergo_chair(furn_mb, up_t + 1.25*math.cos(ap), -2.8 + 1.25*math.sin(ap), Z_F1 + 0.036, facing_deg=ang_p+180, fab="fabric_gold")
 
     # --- 3. LEVEL 1 EAST WING: ISMAIL PREVENTIVE MEDICINE FITNESS CLINIC + NURSING EXAM SUITE + STUDENT COMMONS + ADA RESTROOM ---
-    # Seamless clinical vinyl finish across Wing 6 & Wing 7 (no diagonal seam across U_EW0!)
-    int_mb.box(U_EC0 + WT + 0.08, U_EW1 - WT - 0.08, V_EC0 + WT + 0.08, V_EC1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "vinyl_med", face_mats={"bottom": None})
+    # Seamless clinical vinyl finish FLUSH with Atrium terrazzo transition at U_EC0 + 0.02 (ZERO step in int_02!)
+    int_mb.box(U_EC0 + 0.02, U_EW1 - WT - 0.08, V_AT0 + WT + 0.08, V_EC1 - WT - 0.08, Z_F1 + 0.008, Z_F1 + 0.022, "vinyl_med", face_mats={"bottom": None})
+    int_mb.box(U_EC0 + WT + 0.08, U_EW1 - WT - 0.08, V_EC0 + WT + 0.08, V_AT0 + WT + 0.06, Z_F1 + 0.008, Z_F1 + 0.022, "vinyl_med", face_mats={"bottom": None})
     int_mb.box(U_EW0 + WT + 0.08, U_EW1 - WT - 0.08, V_EW0 + WT + 0.08, V_EC0 + WT + 0.06, Z_F1 + 0.008, Z_F1 + 0.022, "vinyl_med", face_mats={"bottom": None})
     # East-Center Ground-Floor Student Commons & Clinical Waiting Lounge (u=15.0..22.2, v=2.0..12.0 — visible in int_02 right!)
     for vc_e in (3.5, 9.5):
@@ -1828,45 +2155,75 @@ def build_lyles_porter_hall():
     furn_mb.box(27.4, 33.6, 1.42, 2.45, Z_F1 + 1.04, Z_F1 + 1.12, "limestone")
     for un_s in (29.2, 31.8):
         add_ergo_chair(furn_mb, un_s, 0.70, Z_F1 + 0.025, facing_deg=90.0, fab="fabric_char")
-    # A.H. Ismail Center Fitness & Lifestyle Assessment Clinic (South-East, u=29..41, v=-31..-10.5): 4 Treadmills + 3 Stationary Bikes + Dumbbell Rack!
+    # A.H. Ismail Center Fitness & Lifestyle Assessment Clinic (South-East, u=29..41, v=-31..-10.5): 4 Treadmills w/ Handrails + 3 Articulated Bikes + 2-Tier Stocked Dumbbell Rack!
     for kt_m, vt_m in enumerate((-26.0, -23.0, -20.0, -17.0)):
         furn_mb.box(34.5, 36.7, vt_m - 0.48, vt_m + 0.48, Z_F1 + 0.03, Z_F1 + 0.22, "bronze_metal", face_mats={"bottom": None})
         furn_mb.box(34.6, 36.2, vt_m - 0.40, vt_m + 0.40, Z_F1 + 0.225, Z_F1 + 0.245, "fabric_char", face_mats={"bottom": None})
-        furn_mb.box(36.3, 36.65, vt_m - 0.44, vt_m + 0.44, Z_F1 + 0.22, Z_F1 + 1.38, "steel_bright")
-        furn_mb.box(36.15, 36.58, vt_m - 0.36, vt_m + 0.36, Z_F1 + 1.32, Z_F1 + 1.56, "bronze_metal")
-        furn_mb.box(36.12, 36.145, vt_m - 0.28, vt_m + 0.28, Z_F1 + 1.36, Z_F1 + 1.52, "screen_blue")
+        # Twin side upright columns + brushed-steel safety handrails on BOTH sides of treadmill!
+        for sv_r in (-0.43, 0.43):
+            furn_mb.box(36.32, 36.52, vt_m + sv_r - 0.04, vt_m + sv_r + 0.04, Z_F1 + 0.22, Z_F1 + 1.36, "steel_bright")
+            furn_mb.box(35.35, 36.35, vt_m + sv_r - 0.022, vt_m + sv_r + 0.022, Z_F1 + 0.96, Z_F1 + 1.01, "bronze_metal")
+            furn_mb.cylinder(35.42, vt_m + sv_r, Z_F1 + 0.22, Z_F1 + 0.96, 0.018, "steel_bright", 8)
+        furn_mb.box(36.15, 36.58, vt_m - 0.42, vt_m + 0.42, Z_F1 + 1.28, Z_F1 + 1.54, "bronze_metal")
+        furn_mb.box(36.12, 36.145, vt_m - 0.30, vt_m + 0.30, Z_F1 + 1.32, Z_F1 + 1.50, "screen_blue")
     for vb_k in (-25.0, -22.0, -19.0):
-        # Upright cardiac-assessment stationary bikes facing East
-        furn_mb.box(30.4, 31.6, vb_k - 0.26, vb_k + 0.26, Z_F1 + 0.03, Z_F1 + 0.14, "bronze_metal", face_mats={"bottom": None})
-        furn_mb.box(30.65, 30.82, vb_k - 0.08, vb_k + 0.08, Z_F1 + 0.14, Z_F1 + 0.86, "steel_bright")
-        furn_mb.box(30.55, 30.92, vb_k - 0.14, vb_k + 0.14, Z_F1 + 0.86, Z_F1 + 0.94, "fabric_char")
-        furn_mb.box(31.28, 31.46, vb_k - 0.08, vb_k + 0.08, Z_F1 + 0.14, Z_F1 + 1.18, "steel_bright")
-        furn_mb.box(31.22, 31.48, vb_k - 0.24, vb_k + 0.24, Z_F1 + 1.18, Z_F1 + 1.34, "bronze_metal")
-    # Commercial dumbbell rack along North gym wall (v=-10.8)
-    furn_mb.box(31.5, 36.5, -11.0, -10.35, Z_F1 + 0.028, Z_F1 + 0.84, "bronze_metal", face_mats={"bottom": None})
-    # 3 Nursing Family Health Clinic Examination Bays (u=16..27.5, v=-24..-10) w/ Padded Medical Exam Tables, Cabinetry & Divider Screens!
+        add_stationary_bike(furn_mb, 31.1, vb_k, Z_F1)
+    # Articulated 2-Tier Open A-Frame Dumbbell Rack Stocked w/ 10 Individual Graduated Hex Dumbbells (int_05 back wall!)
+    for ua_r in (31.6, 34.0, 36.4):
+        furn_mb.box(ua_r - 0.04, ua_r + 0.04, -10.95, -10.38, Z_F1 + 0.028, Z_F1 + 0.09, "bronze_metal", face_mats={"bottom": None})
+        furn_mb.ramp_v(ua_r - 0.035, ua_r + 0.035, -10.88, -10.45, Z_F1 + 0.09, Z_F1 + 0.16, Z_F1 + 0.78, Z_F1 + 0.85, "bronze_metal")
+    for zt_r, vt_r in [(0.42, -10.72), (0.76, -10.56)]:
+        furn_mb.box(31.55, 36.45, vt_r - 0.10, vt_r + 0.10, Z_F1 + zt_r, Z_F1 + zt_r + 0.04, "steel_bright")
+        for kd_b in range(10):
+            ud_b = 31.85 + kd_b * 0.48
+            rad_d = 0.048 + 0.004 * (kd_b % 5)
+            furn_mb.box(ud_b - 0.016, ud_b + 0.016, vt_r - 0.08, vt_r + 0.08, Z_F1 + zt_r + 0.04 + rad_d - 0.014, Z_F1 + zt_r + 0.04 + rad_d + 0.014, "chrome")
+            for sv_w in (-0.095, 0.095):
+                furn_mb.box(ud_b - rad_d, ud_b + rad_d, vt_r + sv_w - 0.025, vt_r + sv_w + 0.025, Z_F1 + zt_r + 0.042, Z_F1 + zt_r + 0.042 + 2.0*rad_d, "fabric_char")
+    # 3 Enriched Nursing Family Health Clinic Examination Bays (u=16..27.5, v=-24..-10 — probe_02!)
     for idx_e, ue_b in enumerate((17.5, 22.0, 26.2)):
-        furn_mb.box(ue_b - 0.44, ue_b + 0.44, -19.2, -17.2, Z_F1 + 0.028, Z_F1 + 0.72, "white_frame", face_mats={"bottom": None})
+        # Articulated exam table (recessed plinth + drawers + padded teal cushion + backrest + paper roll!)
+        furn_mb.box(ue_b - 0.40, ue_b + 0.40, -19.1, -17.3, Z_F1 + 0.028, Z_F1 + 0.12, "bronze_metal", face_mats={"bottom": None})
+        furn_mb.box(ue_b - 0.44, ue_b + 0.44, -19.2, -17.2, Z_F1 + 0.12, Z_F1 + 0.72, "white_frame")
         furn_mb.box(ue_b - 0.46, ue_b + 0.46, -19.25, -17.15, Z_F1 + 0.72, Z_F1 + 0.84, "fabric_teal")
-        furn_mb.box(ue_b + 0.85, ue_b + 1.45, -18.8, -18.2, Z_F1 + 0.028, Z_F1 + 0.86, "steel_bright", face_mats={"bottom": None})
+        furn_mb.box(ue_b - 0.42, ue_b + 0.42, -17.45, -17.18, Z_F1 + 0.84, Z_F1 + 0.94, "porcelain")
+        # 2-Shelf Rolling Stainless Medical Instrument Cart on 4 legs + blue medical tray
+        for cx_i in (ue_b + 0.88, ue_b + 1.42):
+            for cy_i in (-18.78, -18.22):
+                furn_mb.cylinder(cx_i, cy_i, Z_F1 + 0.028, Z_F1 + 0.84, 0.016, "chrome", 8)
+        furn_mb.box(ue_b + 0.85, ue_b + 1.45, -18.80, -18.20, Z_F1 + 0.24, Z_F1 + 0.28, "steel_bright")
+        furn_mb.box(ue_b + 0.85, ue_b + 1.45, -18.80, -18.20, Z_F1 + 0.82, Z_F1 + 0.86, "steel_bright")
+        furn_mb.box(ue_b + 0.94, ue_b + 1.36, -18.68, -18.32, Z_F1 + 0.862, Z_F1 + 0.91, "fabric_teal", face_mats={"bottom": None})
         add_ergo_chair(furn_mb, ue_b - 1.15, -18.2, Z_F1 + 0.025, facing_deg=0.0, fab="fabric_char")
+        # Wall-mounted oak clinical cabinetry + upper cabinet + diagnostic blood-pressure panel on North bay back!
+        furn_mb.box(ue_b - 0.95, ue_b + 0.95, -15.68, -15.16, Z_F1 + 0.028, Z_F1 + 0.86, "oak_wood", face_mats={"bottom": None})
+        furn_mb.box(ue_b - 0.98, ue_b + 0.98, -15.72, -15.14, Z_F1 + 0.86, Z_F1 + 0.91, "limestone")
+        furn_mb.box(ue_b - 0.90, ue_b + 0.90, -15.52, -15.16, Z_F1 + 1.56, Z_F1 + 2.18, "oak_wood")
+        furn_mb.box(ue_b - 0.35, ue_b + 0.35, -15.20, -15.14, Z_F1 + 1.05, Z_F1 + 1.42, "bronze_metal")
         if idx_e < 2:
-            int_mb.box(ue_b + 2.10, ue_b + 2.24, -22.0, -15.2, Z_F1 + 0.025, Z_F1 + 2.25, "plaster")
+            int_mb.box(ue_b + 2.10, ue_b + 2.24, -22.0, -15.14, Z_F1 + 0.025, Z_F1 + 2.25, "plaster")
+            int_mb.box(ue_b + 2.078, ue_b + 2.098, -21.96, -15.18, Z_F1 + 0.026, Z_F1 + 0.16, "walnut_wood", face_mats={"bottom": None})
+            int_mb.box(ue_b + 2.242, ue_b + 2.262, -21.96, -15.18, Z_F1 + 0.026, Z_F1 + 0.16, "walnut_wood", face_mats={"bottom": None})
 
-    # Multi-Fixture Tiled ADA Restroom Suite (North-East L1: u=23.5..35.5, v=14.5..24.8 — dark grouted slate floor + urinals + vanity + stalls!)
-    int_mb.box(23.50, 35.50, 14.40, 14.62, Z_F1 + 0.025, Z_F2 - 0.30, "plaster")  # South wall w/ entry doorway at u=23.5..25.5
+    # Multi-Fixture Tiled ADA Restroom Suite (North-East L1: u=23.5..35.5, v=14.5..25.6 — 4-WALL SUBWAY TILE + GROUNDED STALLS!)
+    int_mb.box(23.50, 35.50, 14.40, 14.62, Z_F1 + 0.025, Z_F2 - 0.30, "plaster")
     int_mb.box(23.40, 23.62, 14.62, 23.40, Z_F1 + 0.025, Z_F2 - 0.30, "plaster")
-    int_mb.box(35.38, 35.60, 14.62, 25.50, Z_F1 + 0.025, Z_F2 - 0.30, "plaster")
-    int_mb.box(23.64, 35.36, 14.64, 25.50, Z_F1 + 0.024, Z_F1 + 0.036, "tile_floor", face_mats={"bottom": None})
-    # Subway-tile wainscot + Purdue Gold mosaic accent stripe along South & West Restroom walls!
+    int_mb.box(35.38, 35.60, 14.62, 25.56, Z_F1 + 0.025, Z_F2 - 0.30, "plaster")
+    int_mb.box(23.64, 35.36, 14.64, 25.56, Z_F1 + 0.024, Z_F1 + 0.036, "tile_floor", face_mats={"bottom": None})
+    # Continuous 4-Wall Subway-Tile Wainscot + Purdue Gold Mosaic Stripe (South, West, East & North below window sills!)
     int_mb.box(23.65, 35.35, 14.63, 14.70, Z_F1 + 0.038, Z_F1 + 2.35, "tile_wall")
     int_mb.box(23.68, 35.32, 14.702, 14.716, Z_F1 + 1.44, Z_F1 + 1.56, "purdue_gold")
     int_mb.box(23.63, 23.70, 14.72, 23.35, Z_F1 + 0.038, Z_F1 + 2.35, "tile_wall")
     int_mb.box(23.702, 23.716, 14.75, 23.30, Z_F1 + 1.44, Z_F1 + 1.56, "purdue_gold")
+    int_mb.box(35.30, 35.37, 14.72, 25.54, Z_F1 + 0.038, Z_F1 + 2.35, "tile_wall")
+    int_mb.box(35.284, 35.298, 14.75, 25.50, Z_F1 + 1.44, Z_F1 + 1.56, "purdue_gold")
+    # North window wall lower subway tile wainscot + gold stripe strictly below 1.02m sills (8mm clear of wood baseboard -> ZERO SAT!)
+    int_mb.box(23.72, 35.28, V_EW1 - WT - 0.130, V_EW1 - WT - 0.092, Z_F1 + 0.038, 0.96, "tile_wall")
+    int_mb.box(23.74, 35.26, V_EW1 - WT - 0.146, V_EW1 - WT - 0.132, 0.84, 0.94, "purdue_gold")
     # 2 Stainless Square Floor Drains
     for u_dr, v_dr in [(28.5, 18.5), (31.5, 21.5)]:
         furn_mb.box(u_dr - 0.14, u_dr + 0.14, v_dr - 0.14, v_dr + 0.14, Z_F1 + 0.038, Z_F1 + 0.044, "steel_bright", face_mats={"bottom": None})
-    # Shaker Oak Vanity + Limestone Counter + 3 Hollow-Rim Porcelain Sinks + Gooseneck Faucets + Framed Chrome Mirror + Soap/Towel!
+    # Shaker Oak Vanity + Limestone Counter + 3 Hollow-Rim Porcelain Sinks + Soap Dispensers + Framed Mirror + Paper-Towel/Waste Station!
     furn_mb.box(26.20, 32.80, 14.74, 15.38, Z_F1 + 0.038, Z_F1 + 0.14, "bronze_metal", face_mats={"bottom": None})
     furn_mb.box(26.15, 32.85, 14.74, 15.48, Z_F1 + 0.14, Z_F1 + 0.84, "oak_wood")
     for kd in range(6):
@@ -1881,13 +2238,18 @@ def build_lyles_porter_hall():
         furn_mb.cylinder(us_k, 15.16, Z_F1 + 0.918, Z_F1 + 0.924, 0.036, "chrome", 10, cap_bot=False)
         furn_mb.cylinder(us_k, 14.88, Z_F1 + 0.906, Z_F1 + 1.14, 0.018, "chrome", 10)
         furn_mb.box(us_k - 0.016, us_k + 0.016, 14.88, 15.10, Z_F1 + 1.10, Z_F1 + 1.14, "chrome")
-        furn_mb.cylinder(us_k + 0.34, 14.95, Z_F1 + 0.906, Z_F1 + 1.04, 0.022, "chrome", 10)
+        # Wall-mounted automatic chrome/bronze soap dispenser right of each faucet!
+        furn_mb.box(us_k + 0.30, us_k + 0.44, 14.74, 14.86, Z_F1 + 1.06, Z_F1 + 1.32, "bronze_metal")
+        furn_mb.box(us_k + 0.33, us_k + 0.41, 14.862, 14.88, Z_F1 + 1.08, Z_F1 + 1.24, "chrome")
     furn_mb.box(26.20, 32.80, 14.72, 14.77, Z_F1 + 1.12, Z_F1 + 2.24, "bronze_metal")
     furn_mb.box(26.28, 32.72, 14.775, 14.80, Z_F1 + 1.18, Z_F1 + 2.18, "chrome")
     furn_mb.box(26.50, 32.50, 14.72, 14.84, Z_F1 + 2.28, Z_F1 + 2.36, "led_warm")
-    # Recessed Stainless Paper-Towel Dispenser & Waste Bin right of vanity
-    furn_mb.box(33.25, 33.85, 14.72, 14.88, Z_F1 + 1.18, Z_F1 + 1.84, "steel_bright")
-    furn_mb.box(33.25, 33.85, 14.76, 15.26, Z_F1 + 0.038, Z_F1 + 0.72, "steel_bright", face_mats={"bottom": None})
+    # Recessed Stainless Paper-Towel Dispenser & Stainless Waste Bin on BOTH ends of vanity (cleanly visible in int_06!)
+    for ut_d in (25.15, 33.25):
+        furn_mb.box(ut_d, ut_d + 0.62, 14.72, 14.88, Z_F1 + 1.18, Z_F1 + 1.88, "steel_bright")
+        furn_mb.box(ut_d + 0.08, ut_d + 0.54, 14.882, 14.90, Z_F1 + 1.24, Z_F1 + 1.30, "bronze_metal")
+        furn_mb.box(ut_d, ut_d + 0.62, 14.76, 15.22, Z_F1 + 0.038, Z_F1 + 0.72, "steel_bright", face_mats={"bottom": None})
+        furn_mb.box(ut_d + 0.08, ut_d + 0.54, 14.84, 15.14, Z_F1 + 0.722, Z_F1 + 0.732, "bronze_metal", face_mats={"bottom": None})
     # 3 Sculpted Wall-Hung Porcelain Urinals w/ Chrome Flushometers & Privacy Dividers on West tiled wall (u = 23.72)!
     for idx_u, vu_u in enumerate((16.8, 18.6, 20.4)):
         furn_mb.box(23.72, 23.86, vu_u - 0.24, vu_u + 0.24, Z_F1 + 0.56, Z_F1 + 1.24, "porcelain")
@@ -1896,20 +2258,28 @@ def build_lyles_porter_hall():
         furn_mb.box(23.72, 23.90, vu_u - 0.05, vu_u + 0.05, Z_F1 + 1.48, Z_F1 + 1.56, "chrome")
         if idx_u < 2:
             furn_mb.box(23.72, 24.32, vu_u + 0.87, vu_u + 0.93, Z_F1 + 0.48, Z_F1 + 1.72, "booth_steel")
-    # 3 Partitioned Toilet Stalls along East Restroom wall (u = 33.1..35.3, v = 16.5..23.5, middle stall ajar showing porcelain toilet!)
+    # 3 GROUNDED Partitioned Toilet Stalls along East Restroom wall (full floor-mounted pilasters + continuous overhead headrail + open middle stall showing porcelain toilet!)
+    furn_mb.box(33.04, 33.16, 16.50, 23.45, Z_F1 + 2.14, Z_F1 + 2.20, "steel_bright")  # Continuous brushed-stainless overhead headrail!
     for ks in range(4):
         vs_p = 16.6 + ks * 2.25
-        furn_mb.box(33.10, 35.34, vs_p - 0.03, vs_p + 0.03, Z_F1 + 0.25, Z_F1 + 2.08, "booth_steel")
+        # Grounded floor-to-headrail vertical pilaster w/ chrome floor shoe (ZERO floating stalls!)
+        furn_mb.box(33.03, 33.17, vs_p - 0.085, vs_p + 0.085, Z_F1 + 0.038, Z_F1 + 0.14, "chrome", face_mats={"bottom": None})
+        furn_mb.box(33.04, 33.16, vs_p - 0.08, vs_p + 0.08, Z_F1 + 0.14, Z_F1 + 2.138, "booth_steel")
+        furn_mb.box(33.17, 35.29, vs_p - 0.03, vs_p + 0.03, Z_F1 + 0.28, Z_F1 + 2.02, "booth_steel")
         if ks < 3:
             if ks == 1:
-                furn_mb.box(33.06, 33.12, vs_p + 0.06, vs_p + 0.75, Z_F1 + 0.28, Z_F1 + 2.02, "booth_steel")
+                # Middle stall door swung wide open inward cleanly revealing sculpted porcelain toilet + seat + flush valve + grab bar!
+                furn_mb.box(33.17, 34.08, vs_p + 0.12, vs_p + 0.18, Z_F1 + 0.28, Z_F1 + 2.02, "booth_steel")
+                furn_mb.box(33.96, 34.04, vs_p + 0.182, vs_p + 0.22, Z_F1 + 1.02, Z_F1 + 1.10, "chrome")
             else:
-                furn_mb.box(33.06, 33.12, vs_p + 0.06, vs_p + 2.18, Z_F1 + 0.28, Z_F1 + 2.02, "booth_steel")
-                furn_mb.box(33.02, 33.06, vs_p + 1.98, vs_p + 2.12, Z_F1 + 1.02, Z_F1 + 1.10, "chrome")
+                furn_mb.box(33.06, 33.12, vs_p + 0.10, vs_p + 2.15, Z_F1 + 0.28, Z_F1 + 2.02, "booth_steel")
+                furn_mb.box(33.02, 33.058, vs_p + 1.94, vs_p + 2.08, Z_F1 + 1.02, Z_F1 + 1.10, "chrome")
             vt_c = vs_p + 1.12
-            furn_mb.cylinder(34.72, vt_c, Z_F1 + 0.038, Z_F1 + 0.42, 0.20, "porcelain", 14)
-            furn_mb.box(34.86, 35.22, vt_c - 0.24, vt_c + 0.24, Z_F1 + 0.42, Z_F1 + 0.86, "porcelain")
-            furn_mb.cylinder(35.04, vt_c, Z_F1 + 0.86, Z_F1 + 1.06, 0.018, "chrome", 8)
+            furn_mb.cylinder(34.62, vt_c, Z_F1 + 0.038, Z_F1 + 0.42, 0.21, "porcelain", 14, cap_bot=False)
+            add_oval_ring(furn_mb, 34.62, vt_c, 0.13, 0.21, Z_F1 + 0.425, Z_F1 + 0.46, "porcelain", segs=14)
+            furn_mb.box(34.84, 35.22, vt_c - 0.24, vt_c + 0.24, Z_F1 + 0.42, Z_F1 + 0.88, "porcelain")
+            furn_mb.cylinder(35.02, vt_c, Z_F1 + 0.88, Z_F1 + 1.12, 0.020, "chrome", 8)
+            furn_mb.box(33.80, 35.15, vs_p + 0.035, vs_p + 0.09, Z_F1 + 0.86, Z_F1 + 0.90, "chrome")  # ADA grab bar!
 
     # --- 4. LEVEL 2: WEST SLHS RESEARCH LABS + SW GRADUATE SEMINAR + EAST SUNLIT CURTAIN-WALL LOUNGE, CLASSROOM & HHS OFFICES ---
     int_mb.box(U_WM0 + WT + 0.08, -8.60, V_WM0 + WT + 0.08, V_WM1 - WT - 0.08, Z_F2 + 0.008, Z_F2 + 0.022, "carpet_dark", face_mats={"bottom": None})
@@ -1933,18 +2303,18 @@ def build_lyles_porter_hall():
     # Sunlit 2F Courtyard Student Collaboration Lounge (directly behind the iconic long West Curtain Wall, u=14.4..22.2, v=-26..-10!)
     for vl_2 in (-23.0, -17.5, -12.0):
         add_trestle_table(furn_mb, 18.2, vl_2, Z_F2, length=3.40, depth=1.20, height=0.78, n_trestles=2)
-        # Subtle laptops on collaboration tables
-        furn_mb.box(17.15, 17.65, vl_2 - 0.18, vl_2 + 0.18, Z_F2 + 0.784, Z_F2 + 0.805, "bronze_metal", face_mats={"bottom": None})
-        furn_mb.box(18.85, 19.35, vl_2 - 0.18, vl_2 + 0.18, Z_F2 + 0.784, Z_F2 + 0.805, "bronze_metal", face_mats={"bottom": None})
+        # Open-hinged laptops w/ angled displays on collaboration tables (int_07!)
+        add_open_laptop(furn_mb, 17.35, vl_2 - 0.22, Z_F2 + 0.78, facing="+V")
+        add_open_laptop(furn_mb, 19.05, vl_2 + 0.22, Z_F2 + 0.78, facing="-V")
         for ux_c in (17.2, 19.2):
             add_ergo_chair(furn_mb, ux_c, vl_2 - 1.05, Z_F2 + 0.025, facing_deg=90.0, fab="fabric_teal")
             add_ergo_chair(furn_mb, ux_c, vl_2 + 1.05, Z_F2 + 0.025, facing_deg=-90.0, fab="fabric_gold")
-    # Partition wall separating 2F Courtyard Lounge (u<23.0) & 2F Clinical Seminar Classroom (u=23.5..41.5, v=-31..-10) + walnut baseboards & wall art!
+    # Partition wall separating 2F Courtyard Lounge (u<23.0) & 2F Clinical Seminar Classroom (u=23.5..41.5, v=-31..-10) + walnut baseboards & articulated credenza!
     int_mb.box(22.90, 23.12, -32.2, -14.5, Z_F2 + 0.025, Z_F3 - 0.30, "plaster")
     int_mb.box(22.878, 22.898, -32.15, -14.55, Z_F2 + 0.026, Z_F2 + 0.16, "walnut_wood", face_mats={"bottom": None})
     int_mb.box(23.122, 23.142, -32.15, -14.55, Z_F2 + 0.026, Z_F2 + 0.16, "walnut_wood", face_mats={"bottom": None})
-    # Framed Campus Art & Walnut Credenza along 2F Courtyard Lounge East plaster wall (int_07 right wall!)
-    furn_mb.box(22.32, 22.86, -22.5, -18.5, Z_F2 + 0.025, Z_F2 + 0.82, "walnut_wood", face_mats={"bottom": None})
+    # Framed Campus Art & Articulated 4-Door Walnut Credenza w/ brass pulls & books along 2F Courtyard Lounge East plaster wall (int_07!)
+    add_articulated_credenza(furn_mb, 22.87, -20.5, Z_F2, length=3.90, depth=0.54, height=0.84, facing="-U")
     furn_mb.box(22.81, 22.89, -21.8, -19.2, Z_F2 + 1.28, Z_F2 + 2.40, "walnut_wood")
     furn_mb.quad((22.795, -19.28, Z_F2 + 1.34), (22.795, -21.72, Z_F2 + 1.34),
                  (22.795, -21.72, Z_F2 + 2.34), (22.795, -19.28, Z_F2 + 2.34), "sign_art", uv=True)
@@ -1978,14 +2348,29 @@ def build_lyles_porter_hall():
     for uc_f2 in (24.5, 26.5, 28.5):
         add_ergo_chair(furn_mb, uc_f2, -3.80, Z_F2 + 0.025, facing_deg=90.0, fab="fabric_teal")
         add_ergo_chair(furn_mb, uc_f2, -1.20, Z_F2 + 0.025, facing_deg=-90.0, fab="fabric_teal")
-    # 2F West SLHS Research Labs (NOISE / BRAiN / Aphasia Labs, u=-34..-12, v=8..28): 6 Dual-Monitor Research Workstations!
+    # 2F West SLHS Research Labs (NOISE / BRAiN / Aphasia Labs, u=-34..-10, v=8..28 — enriched w/ stands, keyboards, bookcases & audiogram chart!)
     for rl_u in (-30.0, -23.0, -16.0):
         for rl_v in (12.0, 22.0):
             add_trestle_table(furn_mb, rl_u, rl_v, Z_F2, length=3.20, depth=1.10, height=0.78, n_trestles=2)
             for dm_x in (-0.48, 0.48):
-                furn_mb.box(rl_u + dm_x - 0.34, rl_u + dm_x + 0.34, rl_v + 0.16, rl_v + 0.23, Z_F2 + 0.86, Z_F2 + 1.30, "bronze_metal")
-                furn_mb.box(rl_u + dm_x - 0.31, rl_u + dm_x + 0.31, rl_v + 0.148, rl_v + 0.158, Z_F2 + 0.89, Z_F2 + 1.27, "screen_blue")
+                furn_mb.cylinder(rl_u + dm_x, rl_v + 0.19, Z_F2 + 0.782, Z_F2 + 0.90, 0.022, "bronze_metal", 8)
+                furn_mb.box(rl_u + dm_x - 0.14, rl_u + dm_x + 0.14, rl_v + 0.12, rl_v + 0.25, Z_F2 + 0.782, Z_F2 + 0.80, "bronze_metal", face_mats={"bottom": None})
+                furn_mb.box(rl_u + dm_x - 0.34, rl_u + dm_x + 0.34, rl_v + 0.16, rl_v + 0.23, Z_F2 + 0.90, Z_F2 + 1.34, "bronze_metal")
+                furn_mb.box(rl_u + dm_x - 0.31, rl_u + dm_x + 0.31, rl_v + 0.148, rl_v + 0.158, Z_F2 + 0.93, Z_F2 + 1.31, "screen_blue")
+            # Keyboard, mouse & acoustic lab oscilloscope unit on workstation desk!
+            furn_mb.box(rl_u - 0.32, rl_u + 0.22, rl_v - 0.26, rl_v - 0.08, Z_F2 + 0.784, Z_F2 + 0.806, "bronze_metal", face_mats={"bottom": None})
+            furn_mb.box(rl_u + 0.32, rl_u + 0.44, rl_v - 0.22, rl_v - 0.10, Z_F2 + 0.784, Z_F2 + 0.808, "bronze_metal", face_mats={"bottom": None})
+            furn_mb.box(rl_u + 0.96, rl_u + 1.42, rl_v - 0.10, rl_v + 0.32, Z_F2 + 0.784, Z_F2 + 1.06, "booth_steel", face_mats={"bottom": None})
+            furn_mb.box(rl_u + 1.02, rl_u + 1.36, rl_v - 0.112, rl_v - 0.102, Z_F2 + 0.86, Z_F2 + 1.02, "screen_vitals")
             add_ergo_chair(furn_mb, rl_u, rl_v - 0.92, Z_F2 + 0.025, facing_deg=90.0, fab="fabric_char")
+    # Stocked Oak Reference Bookcases + Framed Clinical Audiogram Wall Graphic on West Stairwell Wall (probe_04 right!)
+    add_stocked_bookcase(furn_mb, -8.62, 18.0, Z_F2, length=2.40, depth=0.38, height=1.92, facing="-U")
+    add_stocked_bookcase(furn_mb, -8.62, 21.6, Z_F2, length=2.40, depth=0.38, height=1.92, facing="-U")
+    furn_mb.box(-8.66, -8.60, 18.6, 21.2, Z_F2 + 2.04, Z_F2 + 3.08, "bronze_metal")
+    furn_mb.quad((-8.675, 21.12, Z_F2 + 2.10), (-8.675, 18.68, Z_F2 + 2.10),
+                 (-8.675, 18.68, Z_F2 + 3.02), (-8.675, 21.12, Z_F2 + 3.02), "sign_audio", uv=True)
+    # Walnut baseboard along 2F West Stairwell outer wall
+    int_mb.box(-8.622, -8.602, 16.54, 23.16, Z_F2 + 0.026, Z_F2 + 0.16, "walnut_wood", face_mats={"bottom": None})
 
     # --- 5. LEVEL 3: IU SCHOOL OF MEDICINE — WEST LAFAYETTE MEDICAL SIMULATION SUITE, EXAM ROOMS & DEBRIEFING CONFERENCE ROOM ---
     int_mb.box(U_WM0 + WT + 0.08, -8.60, V_WM0 + WT + 0.08, V_WM1 - WT - 0.08, Z_F3 + 0.008, Z_F3 + 0.022, "carpet_dark", face_mats={"bottom": None})
@@ -2026,25 +2411,41 @@ def build_lyles_porter_hall():
             furn_mb.box(35.15, 36.25, vm_b + s_gr - 0.015, vm_b + s_gr + 0.015, Z_F3 + 0.88, Z_F3 + 0.92, "chrome")
             furn_mb.cylinder(35.30, vm_b + s_gr, Z_F3 + 0.52, Z_F3 + 0.88, 0.014, "chrome", 8)
             furn_mb.cylinder(36.10, vm_b + s_gr, Z_F3 + 0.52, Z_F3 + 0.88, 0.014, "chrome", 8)
-        # Glowing green ECG/vital-signs patient monitor on rolling tripod stand!
+        # Glowing green ECG/vital-signs patient monitor w/ packed live waveform graphics on rolling tripod stand!
         furn_mb.cylinder(36.15, vm_b + 0.92, Z_F3 + 0.025, Z_F3 + 1.55, 0.025, "chrome", 8)
         furn_mb.cylinder(36.15, vm_b + 0.92, Z_F3 + 0.025, Z_F3 + 0.08, 0.22, "bronze_metal", 10, cap_bot=False)
-        furn_mb.box(35.85, 36.35, vm_b + 0.85, vm_b + 0.96, Z_F3 + 1.38, Z_F3 + 1.76, "bronze_metal")
-        furn_mb.box(35.89, 36.31, vm_b + 0.835, vm_b + 0.848, Z_F3 + 1.42, Z_F3 + 1.72, "screen_vitals")
-        # Articulated Medical Crash Cart (4 casters, 5 recessed drawers w/ chrome pulls & top defibrillator!)
+        furn_mb.box(35.80, 36.40, vm_b + 0.85, vm_b + 0.96, Z_F3 + 1.36, Z_F3 + 1.78, "bronze_metal")
+        furn_mb.quad((35.84, vm_b + 0.840, Z_F3 + 1.40), (36.36, vm_b + 0.840, Z_F3 + 1.40),
+                     (36.36, vm_b + 0.840, Z_F3 + 1.74), (35.84, vm_b + 0.840, Z_F3 + 1.74), "screen_ecg", uv=True)
+        # Articulated 5-Drawer Medical Crash Cart (4 casters, 5 recessed drawers w/ chrome pulls on -V aisle front, side chrome push handle & detailed cardiac defibrillator!)
         for cx_c in (34.68, 35.32):
             for cy_c in (vm_b - 1.38, vm_b - 1.02):
                 furn_mb.cylinder(cx_c, cy_c, Z_F3 + 0.025, Z_F3 + 0.10, 0.032, "bronze_metal", 8)
         furn_mb.box(34.60, 35.40, vm_b - 1.45, vm_b - 0.95, Z_F3 + 0.10, Z_F3 + 0.92, "door_red")
         for kd_c in range(5):
             zd_c = Z_F3 + 0.14 + kd_c * 0.15
-            furn_mb.box(34.575, 34.598, vm_b - 1.40, vm_b - 1.00, zd_c, zd_c + 0.12, "door_red")
-            furn_mb.box(34.560, 34.574, vm_b - 1.30, vm_b - 1.10, zd_c + 0.045, zd_c + 0.072, "chrome")
+            # Front (-V aisle-facing) recessed drawers + wide brushed-chrome pulls (cleanly visible in int_09!)
+            furn_mb.box(34.65, 35.35, vm_b - 1.472, vm_b - 1.452, zd_c, zd_c + 0.125, "door_red")
+            furn_mb.box(34.78, 35.22, vm_b - 1.494, vm_b - 1.474, zd_c + 0.048, zd_c + 0.074, "chrome")
+        # Side chrome push handle bar (+U side of crash cart)
+        furn_mb.box(35.44, 35.48, vm_b - 1.38, vm_b - 1.02, Z_F3 + 0.82, Z_F3 + 0.86, "chrome")
+        furn_mb.box(35.40, 35.46, vm_b - 1.36, vm_b - 1.32, Z_F3 + 0.82, Z_F3 + 0.86, "chrome")
+        furn_mb.box(35.40, 35.46, vm_b - 1.08, vm_b - 1.04, Z_F3 + 0.82, Z_F3 + 0.86, "chrome")
+        # Stainless worktop + detailed cardiac defibrillator (angled screen, control knobs & twin red/white defibrillator paddles!)
         furn_mb.box(34.58, 35.42, vm_b - 1.47, vm_b - 0.93, Z_F3 + 0.92, Z_F3 + 0.96, "steel_bright")
-        furn_mb.box(34.78, 35.22, vm_b - 1.34, vm_b - 1.06, Z_F3 + 0.96, Z_F3 + 1.18, "white_frame")
+        furn_mb.box(34.76, 35.24, vm_b - 1.34, vm_b - 1.04, Z_F3 + 0.96, Z_F3 + 1.22, "white_frame")
+        furn_mb.box(34.81, 35.12, vm_b - 1.352, vm_b - 1.342, Z_F3 + 1.02, Z_F3 + 1.18, "bronze_metal")
+        furn_mb.quad((34.83, vm_b - 1.362, Z_F3 + 1.035), (35.10, vm_b - 1.362, Z_F3 + 1.035),
+                     (35.10, vm_b - 1.362, Z_F3 + 1.165), (34.83, vm_b - 1.362, Z_F3 + 1.165), "screen_ecg", uv=True)
+        furn_mb.cylinder(35.18, vm_b - 1.355, Z_F3 + 1.08, Z_F3 + 1.13, 0.025, "door_red", 10)  # Shock button
+        # Twin side defibrillator paddles docked on top
+        furn_mb.box(34.78, 34.94, vm_b - 1.28, vm_b - 1.10, Z_F3 + 1.22, Z_F3 + 1.28, "door_red")
+        furn_mb.box(35.06, 35.22, vm_b - 1.28, vm_b - 1.10, Z_F3 + 1.22, Z_F3 + 1.28, "door_red")
         if idx_b < 2:
-            # Clinical bay divider partition between simulation beds
+            # Clinical bay divider partition + continuous walnut baseboards on BOTH sides!
             int_mb.box(33.2, 37.5, vm_b + 2.94, vm_b + 3.06, Z_F3 + 0.025, Z_F3 + 2.35, "plaster")
+            int_mb.box(33.22, 37.48, vm_b + 2.918, vm_b + 2.938, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
+            int_mb.box(33.22, 37.48, vm_b + 3.062, vm_b + 3.082, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
     # 3F Standardized Patient Clinical Exam Rooms (East Wing North-Half u=23..37, v=-8..+20 -> strictly disjoint T-junctions!)
     for v_sp in (-2.0, 5.0, 12.0):
         int_mb.box(24.22, 36.5, v_sp, v_sp + 0.20, Z_F3 + 0.025, 13.30, "plaster")
@@ -2053,18 +2454,25 @@ def build_lyles_porter_hall():
         furn_mb.box(30.5, 32.5, v_eb - 0.44, v_eb + 0.44, Z_F3 + 0.028, Z_F3 + 0.72, "white_frame", face_mats={"bottom": None})
         furn_mb.box(30.45, 32.55, v_eb - 0.46, v_eb + 0.46, Z_F3 + 0.72, Z_F3 + 0.84, "fabric_teal")
         add_ergo_chair(furn_mb, 28.8, v_eb, Z_F3 + 0.025, facing_deg=0.0, fab="fabric_char")
-    # 3F Executive Medical Debriefing Conference Room (enclosed cleanly in West Wing u=-28..-12, v=12..26) + Medical Faculty Offices!
-    int_mb.box(-28.0, -12.0, 12.20, 12.40, Z_F3 + 0.025, 13.30, "plaster")
-    int_mb.box(-28.0, -12.0, 25.60, 25.80, Z_F3 + 0.025, 13.30, "plaster")
+    # 3F Executive Medical Debriefing Conference Room (enclosed cleanly in West Wing u=-28..-13.8, v=12.2..25.8 w/ baseboards & articulated credenza!)
+    int_mb.box(-28.0, -13.80, 12.20, 12.40, Z_F3 + 0.025, 13.30, "plaster")
+    int_mb.box(-28.0, -13.80, 25.60, 25.80, Z_F3 + 0.025, 13.30, "plaster")
     int_mb.box(-28.0, -27.80, 12.42, 25.58, Z_F3 + 0.025, 13.30, "plaster")
+    int_mb.box(-13.98, -13.78, 12.42, 22.80, Z_F3 + 0.025, 13.30, "plaster")  # Grounded East wall behind credenza & campus art (probe_05!)
+    # Walnut baseboards inside 3F Debriefing Conference Room
+    int_mb.box(-27.78, -14.00, 12.402, 12.422, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
+    int_mb.box(-27.78, -14.00, 25.578, 25.598, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
+    int_mb.box(-27.798, -27.778, 12.44, 25.56, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
+    int_mb.box(-14.002, -13.982, 12.44, 22.76, Z_F3 + 0.026, Z_F3 + 0.16, "walnut_wood", face_mats={"bottom": None})
     add_trestle_table(furn_mb, -20.0, 19.0, Z_F3, length=6.00, depth=1.65, height=0.78, n_trestles=3, top_mat="walnut_wood")
     furn_mb.box(-22.0, -18.0, 18.92, 19.08, Z_F3 + 0.782, Z_F3 + 0.790, "purdue_gold", face_mats={"bottom": None})
     for cx_3 in (-22.0, -20.0, -18.0):
         add_ergo_chair(furn_mb, cx_3, 17.55, Z_F3 + 0.025, facing_deg=90.0, fab="fabric_char")
         add_ergo_chair(furn_mb, cx_3, 20.45, Z_F3 + 0.025, facing_deg=-90.0, fab="fabric_char")
-    furn_mb.box(-26.5, -26.40, 17.2, 20.8, Z_F3 + 1.15, Z_F3 + 2.55, "bronze_metal")
-    furn_mb.box(-26.395, -26.38, 17.3, 20.7, Z_F3 + 1.22, Z_F3 + 2.48, "screen_blue")
-    furn_mb.box(-14.6, -14.0, 17.0, 21.0, Z_F3 + 0.025, Z_F3 + 0.85, "walnut_wood", face_mats={"bottom": None})
+    furn_mb.box(-27.75, -27.65, 17.2, 20.8, Z_F3 + 1.15, Z_F3 + 2.55, "bronze_metal")
+    furn_mb.box(-27.645, -27.63, 17.3, 20.7, Z_F3 + 1.22, Z_F3 + 2.48, "screen_blue")
+    # Articulated 4-door walnut credenza w/ brass pulls & books + framed campus art cleanly against East wall (probe_05!)
+    add_articulated_credenza(furn_mb, -14.00, 19.0, Z_F3, length=3.90, depth=0.54, height=0.84, facing="-U")
     furn_mb.box(-14.08, -14.00, 17.8, 20.2, Z_F3 + 1.30, Z_F3 + 2.42, "walnut_wood")
     furn_mb.quad((-14.095, 20.12, Z_F3 + 1.36), (-14.095, 17.88, Z_F3 + 1.36),
                  (-14.095, 17.88, Z_F3 + 2.36), (-14.095, 20.12, Z_F3 + 2.36), "sign_art", uv=True)
@@ -2083,12 +2491,19 @@ def build_lyles_porter_hall():
         int_mb.box(su0, su1, sv1 - 0.10, sv1, Z_F1 + 0.032, 13.30, "plaster")
         add_switchback_stair(int_mb, su0 + 0.04, su1 - 0.04, sv0 + 0.06, sv1 - 0.16, [Z_F1, Z_F2, Z_F3])
 
-    # --- 7. RECESSED CEILING LED TROFFERS ACROSS L1, L2, L3 ROOMS (3F seated cleanly below 13.31m roof deck!) ---
+    # --- 7. RECESSED CEILING LED TROFFERS ACROSS L1, L2, L3 ROOMS (zero wall clipping + Pediatric Clinic troffers!) ---
     for z_cl in (Z_F2 - 0.30, Z_F3 - 0.30, 13.30):
         pts_tr = [
             (-30.0, 24.0), (-20.0, 24.0), (-12.0, 24.0), (-28.0, 10.0), (-18.0, 10.0),
-            (18.0, -22.0), (18.0, -14.0), (28.0, -24.0), (36.0, -24.0), (28.0, -14.0), (36.0, -14.0), (29.5, 19.0),
+            (18.0, -22.0), (18.0, -14.0),
+            (31.2, -24.0), (36.8, -24.0), (31.2, -14.0), (36.8, -14.0), (29.5, 19.0),
         ]
+        if z_cl < Z_F2:
+            # L1 Nursing Clinic corridor troffers (strictly clear of L2/L3 u=22.90..23.12 partition wall!)
+            pts_tr.extend([(25.0, -22.0), (25.0, -15.0)])
+        if z_cl < Z_F3:
+            # 1F & 2F SW Pediatric Clinic ceiling LED troffers (brightly illuminates int_04!)
+            pts_tr.extend([(-27.0, -2.8), (-22.0, -2.8), (-17.0, -2.8)])
         for tu, tv in pts_tr:
             if z_cl > Z_F3 and tv > 22.5 and tu > 20.0:
                 continue
@@ -2123,7 +2538,8 @@ def build_lyles_porter_hall():
 
     # 2. L1 West Audiology & Pediatric Clinics + L1 East Ismail Fitness/Nursing Clinics & Restroom
     for u_l, v_l, en in [
-        (-30.0, 22.0, 620), (-20.0, 22.0, 620), (-12.0, 22.0, 620), (-22.0, 10.0, 620), (-22.0, -2.5, 580),
+        (-30.0, 22.0, 620), (-20.0, 22.0, 620), (-12.0, 22.0, 620), (-22.0, 10.0, 620),
+        (-26.5, -2.8, 560), (-17.5, -2.8, 560),  # Bright dual Pediatric Clinic lights!
         (18.0, -20.0, 620), (26.0, -20.0, 620), (35.0, -22.0, 650), (32.0, -10.0, 620),
         (27.5, 17.5, 380), (31.5, 21.0, 380),  # Balanced Restroom lights (zero blowout!)
     ]:

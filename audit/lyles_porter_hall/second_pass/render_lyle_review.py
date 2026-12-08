@@ -333,6 +333,16 @@ render_view("int_08_2f_seminar_classroom.png",    ( 39.5, -30.5, 6.25), ( 28.5, 
 render_view("int_09_3f_iusm_simulation.png",      ( 37.8, -29.5,11.00), ( 28.0, -23.0,10.45), lens=19, samples=22, exposure=0.14)
 render_view("int_10_switchback_stairwell.png",    ( 38.0,   7.0, 7.25), ( 40.2,  12.2, 4.10), lens=19, samples=24, exposure=0.16)
 
+# --- B2. 6 DEDICATED VERIFICATION PROBES (MATCHING ALL REVIEW_R01 FINDINGS!) ---
+render_view("ext_10_se_monument_shrubs.png",      ( 48.0, -45.0, 2.20), ( 38.0, -32.0, 2.40), lens=34, samples=20, sun_rot_deg=130)
+render_view("ext_11_east_entry_doors.png",        ( 56.0,  10.0, 2.40), ( 45.2,  10.0, 2.80), lens=30, samples=20, sun_rot_deg=95)
+render_view("probe_01_atrium_l2_balcony.png",     (  9.8,  23.5, 6.25), (  8.5,   4.0, 5.80), lens=20, samples=22, exposure=0.12, sun_rot_deg=150)
+render_view("probe_02_1f_nursing_exams.png",      ( 15.5, -24.5, 1.72), ( 24.5, -17.0, 1.35), lens=20, samples=22, exposure=0.14)
+render_view("probe_03_1f_restroom_stalls.png",    ( 26.0,  19.5, 1.65), ( 34.0,  20.0, 1.30), lens=20, samples=22, exposure=0.12)
+render_view("probe_04_2f_west_slhs_labs.png",     (-33.5,  14.0, 6.25), (-14.0,  19.0, 5.95), lens=20, samples=22, exposure=0.14)
+render_view("probe_05_3f_debrief_conf.png",       (-26.2,  15.5,10.85), (-14.5,  19.2,10.55), lens=20, samples=22, exposure=0.14)
+render_view("probe_06_3f_atrium_bridges.png",     (  9.6,  -5.5,10.95), (  9.6,  16.0,11.10), lens=20, samples=22, exposure=0.12, sun_rot_deg=150)
+
 # --- C. 3 BISECTED ORTHOGRAPHIC FLOOR-PLAN CUTAWAYS (L1, L2, L3) ---
 def render_cutaway(fname, z_cut):
     if ONLY_VIEWS is not None and fname not in ONLY_VIEWS:
