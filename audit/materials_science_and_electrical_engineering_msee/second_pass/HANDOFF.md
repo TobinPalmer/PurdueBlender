@@ -5,6 +5,24 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-08 ~01:15Z, r03 queued)
+
+- The 00:53Z server restart killed chain4 after 21 of the r02 views. The r02 build is complete: 22ac1274, committed in dc06a978, with the official set and the fresh-open check. The extra views (`r02/views/`) are committed as they stand.
+- r02 is not being reviewed. r03 (research answers RA4-RA8) replaced it before a review slot was free. The r02 renders stay as the "before" set for before/after pairs.
+- `cache/<id>/r03/chain1.py` installed the r03 builder at 00:59Z (SHA-256 `517c85f9d168d2f85fe8d446557422d855396a59816cb35f0ad37cb032366ffc`).
+  - Work copy: `cache/<id>/r03/work/builder_r03.py`, made by the patch scripts `patch_a.py` / `patch_b.py`.
+  - Mock dry run (`mock_r03.json`): faces 36422, z_min -0.02, warnings [].
+- Queued as task-2938: one main-lane job, timeout 18000 s.
+  - Inside Blender: ensure build from the r00 base -> stock sp_render official set -> msee_views in the priority ORDER, plus `r03/views/extra_views.txt`.
+  - Afterwards: cache copy, fresh-open check (express lane), contact sheets.
+  - Log: `cache/<id>/r03/chain1.log`.
+- msee_views.py changes:
+  - New r03 views: i_brown_r03, i_starbucks, i_recess, i_passage, i_core_2F, i_jog_3F, c_core_stair.
+  - m_ECE2019_BROWN refit (estimate; `cache/<id>/r03/work/solve_brown_cam.py`).
+  - `extra_views.txt` lets a queued job pick up views added later.
+- RESEARCH REQUEST 9 sent 01:10Z, with a 45-minute timer. Topic: Brown wall ceiling and band height. The camera fit implies about 4.6-4.8 m to the band top; the model has 3.60.
+- If interrupted: re-run `chain1.py`. It re-installs the builder only if the SHA differs, ensure reuses a valid r03 build, and views already done are skipped.
+
 ## State (2026-12-07 ~22:50Z, r02c builder installed, r02 queued)
 
 - Installed builder = r02c (SHA-256 `723990109D37110BC6A9589A61C04C3B7C65B8CCEAA0BF1A116C84DBB321AD3C`, 130,357 bytes, LastWriteTime 22:44:58Z): r02b + Rice studio beam ceiling, cone pendants, perimeter downlights, square column, rolling boards, NW-wall displays, ring_light 2.5 (change_log "r02c additions"). Work copy `cache/<id>/r02/work/builder_r02c.py`, patch `patch_r02c.py`.
