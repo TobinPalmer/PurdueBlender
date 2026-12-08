@@ -10,6 +10,8 @@ r02: bay and window positions follow the research lead's answers (commit 9d4b812
 L02 plan fit S = 18.186 px/m, RMS 0.216 m, registered photos and the 2020 west-patio 360 crops).
 r02 also folds in the research answers of commit 9e109186 (A8 F bay, A9(1) canted bay, A9(2) 8Eleven
 curtain wall, A10(c) D bay); the schedules are in research/second_pass/buildings/<id>/README.md.
+Research commit a2b4574c (REQUEST 11(a)/(b)): the canted bay on the full GIS ring with measured
+openings.
 """
 import bmesh
 
@@ -19,7 +21,9 @@ EAVE = 10.2
 
 S_BODY = [(5.22, 8.76), (21.35, 8.76), (21.35, 40.85), (14.2, 40.85), (14.2, 44.16), (8.83, 44.16),
           (8.85, 41.55), (5.24, 41.57)]
-CANTED = [(4.71, 0.41), (4.71, 4.29), (4.50, 4.29), (3.53, 3.31), (3.54, 0.98), (4.10, 0.41)]
+# canted bay: full GIS ring (research a2b4574c, REQUEST 11(a)/(b), +-0.05 m): front x 3.53, y 0.97-3.31;
+# both splays 1.37 m; the SW splay reaches y 0.00 (r02 clipped it at y 0.41)
+CANTED = [(4.71, 0.00), (4.71, 4.29), (4.50, 4.29), (3.53, 3.31), (3.53, 0.97), (4.50, 0.00)]
 BLOCK_A = [(14.5, 0.43), (25.11, 0.61), (25.10, 2.75), (25.24, 2.75), (25.24, 4.81), (22.98, 4.81),
            (22.98, 4.67), (14.5, 4.67)]
 
@@ -199,12 +203,12 @@ def build_south(A, L, K):
     trim3(L, W, edges=live_edges(W))
     pairs(L, W, [(4.71, 6.5)])
     W.build()
-    # r02 (research 9e109186 A9(1); ANSWER 11 crop): smooth limestone on all three faces. Per floor
-    # a single on each splay and a stone-mullioned pair on the west front; recessed spandrel panels
+    # research 9e109186 A9(1) + ANSWER 11 crop: smooth limestone on all three faces. Per floor a
+    # single on each splay and a stone-mullioned pair on the west front; recessed spandrel panels
     # (carved relief kept from ANSWER 11, est.), a dentil course and an F2 sill band; a recessed
-    # frieze, a cornice necking and a flat coping to 10.75. CANTED's SW splay is only 0.80 m long, so
-    # its single is 0.55 m wide, not the measured 0.82 (RESEARCH REQUEST 11); the front pair sits at
-    # y 2.35, not the measured 2.40, so that its north jamb stays on the 0.98-3.31 front.
+    # frieze, a cornice necking and a flat coping to 10.75. Openings (research a2b4574c, REQUEST
+    # 11(a)/(b), measured +-0.04 m): front pair 0.65 + 0.22 + 0.65 centred on the front (y 2.14),
+    # splay singles 0.58 m at the splay centres; plain 0.05 m ashlar reveals, no projecting surround.
     cb_floors = ((0.35, 1.47, (2, 2), 0.73), (3.08, 2.30, (3, 5), None), (7.78, 1.62, (3, 4), None))
     W = K.Wing(A, 'CantedBay', CANTED, 0, 10.30, wall_mat='stone')
     ed = [e for e in live_edges(W) if W.edge(e)[2].x < 0.5]       # not the face hidden in SouthEnd
@@ -212,13 +216,21 @@ def build_south(A, L, K):
     L.dentils(W, 2.68, 2.82, step=0.40, bw=0.16, proj=0.06, edges=ed)
     L.string_course(W, 2.82, 0.26, proj=0.05, edges=ed)           # F2 sill band
     L.string_course(W, 10.30, 0.18, proj=0.08, edges=ed)          # cornice necking
-    for (x, y), lw, gap, n, sw in (((3.535, 2.35), 0.72, 0.24, 2, 0.10), ((4.015, 3.80), 0.82, 0.0, 1, 0.13),
-                                   ((3.82, 0.695), 0.55, 0.0, 1, 0.10)):
+    for (x, y), lw, gap, n in (((3.53, 2.14), 0.65, 0.22, 2), ((4.015, 3.80), 0.58, 0.0, 1),
+                               ((4.015, 0.485), 0.58, 0.0, 1)):
         i, u = L.edge_for(W, x, y)
         a, t, nn, ln = W.edge(i)
         tot = n * lw + (n - 1) * gap
+        u0 = u - tot / 2
         for zb, h, mull, trn in cb_floors:
-            L.pair(W, x, y, zb, h, lw=lw, gap=gap, sw=sw, mull=mull, transom=trn, n=n)
+            mulls = []
+            for k in range(n):
+                uc = u0 + lw / 2 + k * (lw + gap)
+                W.opening(i, uc, zb, lw, h, mull=mull, frame_w=0.05, sill=False, transom=trn)
+                if k < n - 1:
+                    mulls.append((uc + lw / 2 + gap / 2, gap))
+            L.surround(W, i, u0, u0 + tot, zb, zb + h, sw=0.05, proj=0.0, mullions=mulls, sill=False,
+                       head=False)
         for z0, z1 in ((1.98, 2.68), (5.75, 7.35)):                 # recessed spandrel panels
             W.cutters.append((a, t, nn, [(u - tot / 2, z0), (u + tot / 2, z0), (u + tot / 2, z1),
                                          (u - tot / 2, z1)], 0.04))

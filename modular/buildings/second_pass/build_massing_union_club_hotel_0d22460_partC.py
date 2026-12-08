@@ -15,6 +15,8 @@ five step-outs (W-S, W-N, N-NW, N-NE, NCrossBay) carry stone-coped cross gables 
 louvres whose ridges die into the mansard; N_proj has one window stack (south return) and blank
 east and north walls; the stair tower has a 19.45 string course and a 21.25 coped parapet on all
 faces and, on the east face only, a central peak, four stone strips and a framed louvred vent.
+Research commit a2b4574c (REQUEST 11): north-face axes in three grouped pairs from x 13.02; no
+machine room on the stair-tower deck (an open membrane deck with a small roof-hatch curb).
 """
 import math
 import bmesh
@@ -183,11 +185,9 @@ def build(A, L):
     # central stone-coped east peak (1.90 wide, springing at the 21.0 parapet line, coping top 21.55)
     L.gable_wall(A, 'StairTowerE', (17.5, 78.72), (17.5, 80.62), 20.44, 21.0, apex_for(21.55, 21.0, 0.95),
                  thick=0.3, kneeler=False, out=0.012)
-    mb = rectp(9.0, 78.2, 14.0, 81.5)
-    K.box(A, 'StairMachineRoom', mb, 20.44, 21.5, 'brick')
-    st = bmesh.new()
-    K.bm_prism(st, K.offset_poly(K.ccw(mb), 0.06), 21.5, 21.6)
-    L.add(A, 'StairMachineCoping', st, 'stone')
+    # open membrane deck inside the parapet (research a2b4574c, REQUEST 11(e): LiDAR flat at
+    # 20.29-20.49 across x 6.5-15.5, y 78.0-81.2; no machine room); a ~1 x 1 m roof-hatch curb only
+    K.box(A, 'StairRoofHatch', rectp(6.0, 79.0, 7.0, 80.0), 20.44, 20.86, 'stone')
 
     # ---- North block (1955), five storeys, running bond ----------------------------------------
     # r02 window axes: research 9d4b8125 (west x 0.02, courtyard x 15.33 / y 103.93, north y 119.38);
@@ -198,9 +198,10 @@ def build(A, L):
         nb_win(L, W, 0.02, y)
     for y in (85.22, 86.92, 92.48, 94.13, 99.72, 101.36):
         nb_win(L, W, 15.33, y)
-    # north face: 9d4b8125 put the first axis at 11.33, inside the N-NW step-out (x 6.59-11.21,
-    # 9e109186); moved to 12.08 = 13.78 - 1.70 (the grouped-pair spacing; est., RESEARCH REQUEST 11)
-    for x in (12.08, 13.78, 17.41, 19.75, 22.30, 24.81):
+    # north face (research a2b4574c, REQUEST 11(c), L01 img_9, +-0.10 m): three grouped pairs of 1.05 m
+    # singles, pitch 5.44, 1.71 c-to-c, the first axis 1.29 m clear of the N-NW step-out (9d4b8125's
+    # 11.33 / 13.78 had picked up the step-back and an interior partition)
+    for x in (13.02, 14.73, 18.48, 20.19, 23.89, 25.60):
         nb_win(L, W, x, 119.38)
     for x in (16.68, 18.41, 23.88, 25.70):                    # courtyard windows, same 1955 pattern
         nb_win(L, W, x, 103.93)
