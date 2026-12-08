@@ -1,0 +1,32 @@
+{
+  "building_id": "massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+  "sha256": "e51a4784f2d80c05ab722f7e97e554b6610745625577a8043d1540e3bccb760e",
+  "meshes": 13,
+  "lights": 52,
+  "bad_visible_lights": 0,
+  "bad_light_names": [],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "bounds_world_m": {
+    "x": [
+      -181.9044,
+      -121.7224
+    ],
+    "y": [
+      -682.0744,
+      -611.2724
+    ],
+    "z": [
+      0.0,
+      20.92
+    ]
+  },
+  "sat_polygon_diff_count": 0,
+  "sat_polygon_same_count": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "exterior_glass_faces_checked": 272,
+  "blocked_exterior_glazing": 0,
+  "blocked_glazing_samples": []
+}
