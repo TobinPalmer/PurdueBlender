@@ -1,0 +1,46 @@
+{
+  "asset": "modular\\buildings\\massing_wiley_dining_court_wdct_8a6c669.blend",
+  "sha256": "de46b94f3f4f1e5b737525a16139d3d31d18827f31d5e0ec73fc100250c258d3",
+  "scene": "Building_massing_wiley_dining_court_wdct_8a6c669",
+  "collection": "Asset_massing_wiley_dining_court_wdct_8a6c669",
+  "total_objects": 59,
+  "mesh_objects": 28,
+  "light_objects": 30,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "WDCT_Sign_CaffeOrigins_Tex",
+    "WDCT_Sign_Churrascaria_Tex",
+    "WDCT_Sign_Classics_Tex",
+    "WDCT_Sign_Delectables_Tex",
+    "WDCT_Sign_KitchenSched_Tex",
+    "WDCT_Sign_LaFonda_Tex",
+    "WDCT_Sign_Lobby_Tex",
+    "WDCT_Sign_MenuBoard_Tex",
+    "WDCT_Sign_Mozzarella_Tex",
+    "WDCT_Sign_TVPurdue_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 129960,
+  "total_faces": 30134,
+  "bounds_min": [
+    -40.7349,
+    -22.25,
+    0.0
+  ],
+  "bounds_max": [
+    41.14,
+    24.45,
+    10.85
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "exterior_glass_panes_checked": 40,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "diff_group_counts": {},
+  "diff_group_samples": {},
+  "same_overlap_samples": []
+}
