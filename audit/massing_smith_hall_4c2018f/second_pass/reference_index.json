@@ -1,0 +1,384 @@
+{
+  "building_id": "massing_smith_hall_4c2018f",
+  "building_name": "Smith Hall (SMTH)",
+  "former_names": [
+    "William C. Smith Hall (Dairy Building / Purdue University Creamery, 1913-1969)"
+  ],
+  "address": "901 Mitch Daniels Blvd (formerly 901 W. State Street), West Lafayette, IN 47907-2089",
+  "compiled_at": "2026-12-08",
+  "mode": "exterior_only",
+  "coordinate_frame": "Campus world frame retained (kind=massing in modular/manifest.json; placement_transform=identity): metres, +X east, +Y north, +Z up. Origin (40.4274, -86.9137); X=(lon+86.9137)*111412.84*cos(radians(40.4274)), Y=(lat-40.4274)*111040.0. Global LiDAR ground median datum g_ref = 189.635 m NAVD88 (622.16 ft; GIS Elevation = 622.6 ft).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Esri World Imagery Z20 leaf-off 3-inch orthophoto (Indiana GIO 2023-02-11) clean & GIS FID 249 edge/grid overlay",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO) via Esri World Imagery",
+      "author": "Indiana GIO",
+      "license": "Public statewide orthophoto reference via Esri World Imagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023-02-11 (OBJECTID 1294854, SRC_RES=0.0762 m, SRC_ACC=0.15 m)",
+      "faces_shown": [
+        "roof (all 5 structural masses, hips, ridges, parapets, 2 monitors, NE penthouse, SW exhaust spine)",
+        "south facades (slight off-nadir exposure of E18, E26, E40-E44)",
+        "approach walks, North Y-walk, SMTH6 South ADA ramp, E18 sunken service ramp, E41-E43 South vestibule"
+      ],
+      "viewpoint_approx": {
+        "type": "near-nadir orthophoto (slight south-to-north off-nadir)",
+        "scale_m_per_px": 0.0714,
+        "box_campus_xy_m": [-325.0, -505.0, -215.0, -390.0]
+      },
+      "local_path": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S01_esri_2023_ortho_clean.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S01b_esri_2023_gis_fid249_overlay.jpg"
+      ],
+      "size_px": [1473, 1540],
+      "bytes": [310750, 368363],
+      "sha256": [
+        "0acd04288ebac280a654202ce4f9f04b9b46f853c25e00df0e7d21803580a599",
+        "e12c9f97dda4f2eab7171cb0edc988dfcc1db9a1918a19b22d18dcdd1ac47bf3"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Indiana Geographic Information Office Current Imagery EPSG:3857 direct ImageServer export",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage?bbox=-86.91755,40.42295,-86.91620,40.42390&bboxSR=4326&size=1400,1300&imageSR=3857&format=jpg&f=image",
+      "provider": "Indiana Geographic Information Office (IndianaMap)",
+      "author": "Indiana GIO",
+      "license": "Public domain (State of Indiana)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023-02-11 (3-inch leaf-off statewide mosaic)",
+      "faces_shown": [
+        "roof (terracotta 1913 main hip, charcoal 1913 creamery cross-hip, white TPO 1950 NW/NE & 1972 SW flat decks)",
+        "south wall slivers, Biochemistry SE neighbor separation, West Lilly green mall"
+      ],
+      "viewpoint_approx": {
+        "type": "near-nadir orthophoto (EPSG:3857)",
+        "bbox_wgs84": [-86.91755, 40.42295, -86.91620, 40.42390]
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S02_indianamap_current_ortho_3857.jpg",
+      "size_px": [1400, 1300],
+      "bytes": 177330,
+      "sha256": "44f9d2d05f33dfce881f3719113e121b5aba0c65e72ab0fb1e82bfa1591d3a0c"
+    },
+    {
+      "id": "S03",
+      "title": "Indiana Statewide USGS 3DEP QL2 LiDAR (2018) merged COPC point cloud heightmap & N-S/E-W cross-sections",
+      "url": [
+        "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+        "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz"
+      ],
+      "provider": "Indiana Geographic Information Office / USGS 3DEP QL2 LiDAR",
+      "author": "State of Indiana / USGS",
+      "license": "Public domain",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04-20 (EPSG:2966 NAD83(HARN) Indiana West ftUS, NAVD88 ftUS)",
+      "faces_shown": [
+        "3D roof planes (18,226 returns inside FID 249): 26.3 deg 1913 main hip (ridge +14.87m, eave +8.95-9.10m, twin south monitors +13.28m), 25.6 deg 1913 creamery cross-hip (ridge +8.86m, eave +4.15m), 1950 NW flat deck (+5.58m / +5.07m step), 1950 NE flat deck (+5.08m, parapet +6.00m, penthouse +7.73m), 1972 SW flat deck (+6.62-6.72m, parapet +7.05-7.15m, S vestibule +4.16m, E dock +4.07m)",
+        "perimeter bare-earth ground (class 2)"
+      ],
+      "viewpoint_approx": {
+        "type": "airborne LiDAR point cloud + orthographic E-W and N-S elevation sections"
+      },
+      "local_path": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S03_indiana_3dep_2018_lidar_heightmap.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S03b_indiana_3dep_2018_lidar_sections.jpg"
+      ],
+      "size_px": [[1473, 1540], [1500, 960]],
+      "bytes": [1203036, 173163],
+      "sha256": [
+        "010cb5314936c201837c4a8eec086d73051c24ca77e6796041dfdd6509e16872",
+        "171054da8920235f07cab4ef1a90fd212093af5a98f02e058cd5c5b3d245ca25"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Purdue Events official Smith Hall contemporary color entrance & North courtyard photograph (original 1200x798)",
+      "url": "https://events.purdue.edu/smith_hall",
+      "image_url": "https://localist-images.azureedge.net/photos/40247442357223/original/3d420f77d630918299df3e69bf06c2e7e594bd28.jpg",
+      "provider": "Purdue University Events Calendar (Localist)",
+      "author": "Purdue University Marketing and Media (uncredited)",
+      "license": "Purdue University copyright (official public venue reference)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Contemporary (c. 2018-2023 summer foliage)",
+      "faces_shown": [
+        "North main facade (E09: center SMITH HALL limestone portal, brick forecourt cheek walls, L2 tripartite window, 5 eastern bays + 2 western bays, Daggett soldier/limestone sill band, pilaster stone capitals, modern dark olive-bronze 4-pane + spandrel windows)",
+        "1950 NE Wing West courtyard return wall (E10: modernized white-spandrel + dark-frame window, limestone sill band)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-274.5, -398.5, 2.1],
+        "heading_deg": 152,
+        "type": "ground close oblique looking SE"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S04_purdue_events_north_portal_original.jpg",
+      "size_px": [1200, 798],
+      "bytes": 445239,
+      "sha256": "3b2cd50a447c254653cfadfea50d3980c562e057bd5b8d4d502e37fab9dc963c"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue e-Archives pbuildings/1302 post-1950 winter NE oblique photograph showing 1950 NE & NW Wings + 1913 Main Block",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1302",
+      "provider": "Purdue University Libraries, Archives and Special Collections (MSP 43 Campus Photographs)",
+      "author": "Purdue University Photographic Service",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 1950-1962 (catalogued '1913' in error; depicts completed 1950 Kuhne-Simmons NE/NW wings and 1959 Lilly Hall background)",
+      "faces_shown": [
+        "1950 NE Wing North face (E11: all 5 window bays, plinth, continuous sill band, double limestone parapet fascia)",
+        "1950 NE Wing East step (E12/E13 partial)",
+        "1913 Main Block North facade (E09: center portal + all 5 West bays + 2 East bays) & East L2 clerestory windows",
+        "1950 NW Wing East courtyard return wall (E08)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-234.0, -380.0, 2.2],
+        "heading_deg": 222,
+        "type": "ground medium oblique looking SW across W. State St"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S05_earchives_pb1302_ne_1950wing_snow.jpg",
+      "size_px": [588, 510],
+      "bytes": 64549,
+      "sha256": "d4acd2446e04e56a688e983101f94f33cbdd2e8ba630f39ea9c341674abb1454"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue e-Archives pbuildings/1298 1929 NE three-quarter photograph of 1913 Main Block & Rear Creamery Wing",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1298",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Archives",
+      "license": "Public domain / Purdue Archives",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1929",
+      "faces_shown": [
+        "1913 Main Block full 11-bay North facade (5+1+5) and full 6-bay East facade (3+3) before 1950 1-story wing attachment",
+        "1913 Creamery Wing East elevation & cross-hipped roof (pre-1969 smokestack later demolished)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-222.0, -384.0, 2.1],
+        "heading_deg": 232,
+        "type": "ground three-quarter oblique looking WSW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S06_earchives_pb1298_ne_oblique_1929.jpg",
+      "size_px": [638, 474],
+      "bytes": 44282,
+      "sha256": "ba177bffc222b2e513ac8ca6fe3335d3cb1c08258b4549611167b7ca587d562c"
+    },
+    {
+      "id": "S07",
+      "title": "Purdue e-Archives pbuildings/1299 'SMITH HALL—DAIRY' closer ENE oblique photograph",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1299",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Archives",
+      "license": "Public domain (pre-1930 publication)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 1915-1925",
+      "faces_shown": [
+        "1913 Main Block 6-bay East facade & 11-bay North facade, hip roof overhang, downspout division",
+        "1913 Connecting Neck & Creamery East eaves"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-226.0, -395.0, 2.1],
+        "heading_deg": 240,
+        "type": "ground medium-close oblique looking WSW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S07_earchives_pb1299_ne_oblique_dairy.jpg",
+      "size_px": [638, 434],
+      "bytes": 67560,
+      "sha256": "ebff1ebc21c00e832d692d1e13ec56e563ca69ab08257f07a4734728bc87691d"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue e-Archives pbuildings/1300 steeper North-Northeast front oblique of 1913 Main Block",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1300",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Archives",
+      "license": "Public domain / Purdue Archives",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 1920-1929",
+      "faces_shown": [
+        "1913 Main Block full 11-bay North facade (symmetric 2+3 + Portal + 3+2 rhythm) & 6-bay East facade"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-232.0, -376.0, 2.1],
+        "heading_deg": 220,
+        "type": "ground medium oblique looking SW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S08_earchives_pb1300_nnw_oblique_front.jpg",
+      "size_px": [638, 417],
+      "bytes": 46298,
+      "sha256": "dba43a11f6a77ca168f7811ea44165e16954837836049781713bf726d811427c"
+    },
+    {
+      "id": "S09",
+      "title": "Purdue e-Archives pbuildings/1301 (also Wikipedia File:Smith_Hall_3.jpg) 1913 hand-tinted ESE view",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1301",
+      "secondary_url": "https://en.wikipedia.org/wiki/File:Smith_Hall_3.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections / English Wikipedia",
+      "author": "Unknown (PD-US 1913)",
+      "license": "Public domain (published 1913)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1913",
+      "faces_shown": [
+        "1913 Creamery Wing East & South-East roofs/walls, connecting neck, and 1913 Main Block 6-bay East & North facades showing original terracotta tile roof color"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-205.0, -432.0, 2.0],
+        "heading_deg": 278,
+        "type": "ground medium-far ESE view looking WNW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S09_earchives_pb1301_ese_creamery_1913.jpg",
+      "size_px": [610, 510],
+      "bytes": 28820,
+      "sha256": "eb269a623a8f43ef7d24e3c8a53ad5c323e1d6119ceb16e5d3b4072005dc49f8"
+    },
+    {
+      "id": "S10",
+      "title": "Purdue e-Archives pbuildings/68 1912-1913 East broadside construction photograph ('Creamery')",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/68",
+      "provider": "Purdue University Libraries, Archives and Special Collections (W. E. Stone Album)",
+      "author": "Purdue University Archives",
+      "license": "Public domain (1912-1913)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1912-1913",
+      "faces_shown": [
+        "Orthographic-like East broadside of 1913 Main Block (6 bays, basement windows in limestone plinth, Daggett sill band) and 1913 Creamery Wing + Connecting Neck truss/window framing"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-198.0, -428.0, 2.5],
+        "heading_deg": 270,
+        "type": "ground frontal East elevation looking due West"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S10_earchives_pb68_east_construction_1913.jpg",
+      "size_px": [640, 462],
+      "bytes": 39475,
+      "sha256": "ddd3a23ae31150116146d37df96617802f7ced3237a310ac7cd4765298c97cf5"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue e-Archives pbuildings/65 1912-1913 East-Southeast construction photograph (W. E. Stone Album)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/65",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Archives",
+      "license": "Public domain (1912-1913)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1912-1913",
+      "faces_shown": [
+        "1913 Creamery East wall grouped windows, boiler house wing, and 1913 Main Block East elevation prior to hip roof framing"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-196.0, -438.0, 2.5],
+        "heading_deg": 280,
+        "type": "ground ESE oblique looking WNW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S11_earchives_pb65_se_construction_1913.jpg",
+      "size_px": [639, 418],
+      "bytes": 34754,
+      "sha256": "c56153674f16453d0c08303223831ee1108bc3188b3704aabeb03dab6fbb093e"
+    },
+    {
+      "id": "S12",
+      "title": "Purdue e-Archives pbuildings/2117 September 16, 1978 NNE oblique campus aerial showing completed 1913+1950+1972 Smith Hall",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2117",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Photographic Service",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1978-09-16",
+      "faces_shown": [
+        "North & East facades of 1950 NE Wing (E11, E12, E14), 1913 Main Block North facade & hip roof, 1950 NW Wing North face (E07), 1972 SW Wing flat roof step-up, and 1913 Creamery cross-hip roof"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-190.0, -180.0, 145.0],
+        "heading_deg": 200,
+        "type": "elevated NNE oblique aerial looking SSW"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S12_earchives_pb2117_nne_aerial_1978.jpg",
+      "size_px": [1300, 750],
+      "bytes": 153900,
+      "sha256": "9cf6caba07749472d29d24241730e1d3c897e13f161db54691bab090509de6ed"
+    },
+    {
+      "id": "S13",
+      "title": "Annual Report of Purdue University (1913), p. 40 (ua35/5816) & p. 52 (ua35/5828); Board of Trustees Minutes 1912-1976; Historic DB #211",
+      "url": [
+        "https://earchives.lib.purdue.edu/digital/collection/ua35/id/5816",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/29570",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/18288",
+        "https://earchives.lib.purdue.edu/digital/collection/bot/id/26525",
+        "https://collections.lib.purdue.edu/campus/buildings/211"
+      ],
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University President & Board of Trustees",
+      "license": "Public archival records",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1912-09-14 to 1977-03-18 (compiled DB updated 2018-10-19)",
+      "faces_shown": [
+        "Documentary specifications: R. P. Daggett & Co. 1912-13 design (60x120 ft 2-story front, 23x30 ft neck, 72x118 ft 1-story rear creamery, dark brick, Bedford limestone, tile roof); 1949-50 Kuhne-Simmons E & W north additions; 1971-77 Scholer Corp. / J. L. Simmons / Kemmer Construction Food Sciences SW addition"
+      ],
+      "viewpoint_approx": {
+        "type": "archival text & dimensional records"
+      },
+      "local_path": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S13_earchives_ua35_5816_annual_report_1913_p40.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S14_earchives_ua35_1976_ag_report_1972_p1.jpg"
+      ],
+      "size_px": [[900, 1400], [1054, 1400]],
+      "bytes": [243153, 212465],
+      "sha256": [
+        "8da3dadc1ff63032273c07ca74b57a350001d94ee515f2b1c5eb52b6e735e2bb",
+        "8e52a37f254f13882477c97ab2ca5108daa80f0fa580421db0b257f850d7fbbd"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Purdue e-Archives pbuildings/2088 November 4, 1978 South oblique campus aerial showing Smith Hall South & East elevations",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2088",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "author": "Purdue University Photographic Service",
+      "license": "Purdue University Archives public digital collection",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1978-11-04",
+      "faces_shown": [
+        "1913 Main Block South L2/L1 facade & twin south roof monitors, 1913 Creamery South facade (E26), 1972 SW Wing East & South facades + 1-story South vestibule (E41-E43)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [-260.0, -980.0, 220.0],
+        "heading_deg": 0,
+        "type": "distant high-oblique aerial looking due North"
+      },
+      "local_path": "audit/massing_smith_hall_4c2018f/second_pass/sources/S15_earchives_pb2088_south_aerial_1978.jpg",
+      "size_px": [720, 360],
+      "bytes": 44144,
+      "sha256": "e39d7854892a685f6e89f068bc9980ca8734f6919a494e89982af800b834898a"
+    },
+    {
+      "id": "S16",
+      "title": "Purdue GIS BuildingShapesZip4 (FID 249), BldgAccessibleEntry_view (SMTH2, SMTH6, SMTH7), SMTH BEP, and OpenStreetMap Way 117396598",
+      "url": [
+        "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+        "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+        "https://www.purdue.edu/operations/emergency-preparedness/smth/",
+        "https://api.openstreetmap.org/api/0.6/map.json?bbox=-86.9182,40.4225,-86.9155,40.4243"
+      ],
+      "provider": "Purdue University Facilities GIS / Office of Emergency Preparedness / OpenStreetMap Contributors",
+      "author": "Purdue GIS / OSM",
+      "license": "Official campus map service / ODbL",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026 current service",
+      "faces_shown": [
+        "46-vertex EPSG:4326 footprint, vertical attributes (B=-12, G=0, F01=0, F02=12.9, R=16.4, Extrution=26, NUM_LEVELS=3), accessible doors SMTH2 (-267.12, -414.79), SMTH6 (-267.63, -450.76), SMTH7 (-281.23, -438.14), OSM doors (-233.79, -412.07) & (-243.22, -441.40)"
+      ],
+      "viewpoint_approx": {
+        "type": "vector geospatial footprint & entrance coordinates"
+      },
+      "local_path": "audit/smith_hall/source_feature_249_raw.json"
+    }
+  ],
+  "exhausted_or_negative_searches": [
+    "Wikimedia Commons API geosearch (450 m radius around 40.42345, -86.91685) & Category:Purdue_University: 0 files depicting post-1972 Smith Hall (en.wikipedia File:Smith_Hall_3.jpg confirmed to be a 1913 crop of pbuildings/1301).",
+    "Flickr public feeds (tags purdue+smith, purdue+entomology, courthouselover NSID 99491151@N00 westlafayette/tippecanoecounty): 0 exterior photos of Smith Hall (english106/4357601664 shows an interior yellow glazed-tile basement/ground corridor; bug_girl/15816363094 shows interior Bug Barn).",
+    "Purdue Stories & Purdue Alumnus WP-JSON media APIs: 4 historic interior Purdue Creamery counter/churn photos (150_FA19_Gone_Creamery.jpg, Creamery2.jpg), 0 post-1972 exterior facades.",
+    "Purdue Entomology (ag.purdue.edu/department/entm/) & SMTH Building Emergency Plan (purdue.edu/operations/emergency-preparedness/smth/): confirms address 901 Mitch Daniels Blvd, EAA in South parking lot, and rooms B22/G079/100/108/124/127/174/178; CAD floor-plan PDFs require Purdue login."
+  ]
+}

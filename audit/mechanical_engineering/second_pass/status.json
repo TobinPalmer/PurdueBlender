@@ -18,7 +18,9 @@
     ],
     "checked_revision": "r03"
   },
-  "phase": "building",
+  "phase": "in_review",
+  "next_review_folder": "audit/mechanical_engineering/second_pass/review_r04",
+  "session_2026_12_08_review_rounds_used": 0,
   "current_revision": "r04",
   "current_asset_sha256": "bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608",
   "unreviewed_revisions": [
@@ -63,6 +65,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "2026-12-08 session (3-review cap, workflow spawns reviewers): r04 built in the stage copy (job 2026-12-08 00:09 EST, sha bd651d9006e5), promoted byte-for-byte to the official asset; official + me_views render job on the official asset running. Earlier: r03 (fc9eb2ff2530) in primary review review_r03 (reviewer 9989e49d, resumed after the 02:10Z restart; its Blender job started 02:39Z). r04 parts batches 1-4 committed (245089ce; REQ 12 a-i folded in), builder _r04.py sha 6D620C8F, dry-run checked without Blender (tools/drycheck_builder.py: compiles, no undefined globals, 254 built objects, only the 6 behind-glass hits that predate r04). Staged r04 build + full render job (task-3036) killed by the 03:17Z pause while still waiting for a slot; re-queue it first on resume (HANDOFF). PAUSED 03:20Z; official asset untouched until review_r03 returns. Split research mode: lead c72e1e2a (REQ 1-12 answered; REQ 13 after review_r03).",
-  "updated_at": "2026-12-08T00:25:00-05:00"
+  "notes": "2026-12-08 session (3-review cap, workflow spawns reviewers): r04 built in the stage copy (job 2026-12-08 00:09 EST, sha bd651d9006e5), promoted byte-for-byte to the official asset; 13 official views + 42 me_views + 71 sheets rendered from the official asset (new-process fresh-open clean); ready for review_r04 (round 1 of 3). Earlier: r03 (fc9eb2ff2530) in primary review review_r03 (reviewer 9989e49d, resumed after the 02:10Z restart; its Blender job started 02:39Z). r04 parts batches 1-4 committed (245089ce; REQ 12 a-i folded in), builder _r04.py sha 6D620C8F, dry-run checked without Blender (tools/drycheck_builder.py: compiles, no undefined globals, 254 built objects, only the 6 behind-glass hits that predate r04). Staged r04 build + full render job (task-3036) killed by the 03:17Z pause while still waiting for a slot; re-queue it first on resume (HANDOFF). PAUSED 03:20Z; official asset untouched until review_r03 returns. Split research mode: lead c72e1e2a (REQ 1-12 answered; REQ 13 after review_r03).",
+  "updated_at": "2026-12-08T01:35:00-05:00"
 }

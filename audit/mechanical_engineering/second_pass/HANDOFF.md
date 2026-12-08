@@ -2,6 +2,14 @@
 
 Updated: 2026-12-08 03:20Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
 
+## r04 READY FOR REVIEW 2026-12-08 06:35Z
+
+- r04 sha `bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608` on disk; renders complete in `r04/`
+  (13 official, 42 me_views, 71 sheets, render_meta.json, new-process `fresh_open_r04.json` clean).
+- Next review folder: `review_r04` (session round 1 of 3; the workflow spawns the reviewer). Do not change the asset
+  or `r04/` until it returns. Then: check result.json (SHA, sums), commit the folder, record it in status.json,
+  send evidence gaps to the research lead as REQUEST 13, fold findings into `tools/r05_parts/` (copy of r04_parts).
+
 ## RESUMED 2026-12-08 05:15Z (builder 1e8b242e, replacing ea965837)
 
 - The staged r04 job (log `blender_mechanical_engineering_20261208_000935_22240.log`) built the stage file

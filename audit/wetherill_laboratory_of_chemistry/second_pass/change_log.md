@@ -3,6 +3,38 @@
 Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`
 (exact copy `cache/wetherill_laboratory_of_chemistry/assets/base_e94d053c69ce.blend`; recoverable from git history).
 
+## r02 (2026-12-08, built 05:09Z; renders finished in a second session)
+
+- **Asset SHA-256:** `6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af`
+  (14,104,180 bytes = 13.45 MiB, compressed; 211 objects, 194 meshes, 422,002 faces, 741,894 verts, 120 materials,
+  no libraries or file images; bounds (-39.33, -38.05, -0.62)..(39.37, 31.79, 22.30); build log
+  `cache/.../session_r02_blender.log` lines 57-65). Exact copy: `cache/wetherill_laboratory_of_chemistry/assets/r02_6e18481186d4.blend`.
+- **Builder:** frozen `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass_r02.py` (committed e0e4f785),
+  run from the base asset `base_e94d053c69ce.blend` (SHA-checked).
+- **Session:** first session (build, fresh-open, probe, monitor gate 0.683 vs court roof 0.673 -> PASS) stopped during
+  render_extra when the previous builder session ended; a second session (`--steps extra,sp`, log
+  `cache/.../session_r02b_blender.log`) re-rendered all extra views and the official 13-view sp_render set from the
+  unchanged asset. `r02/session_steps.json` is from the second session.
+- **Fresh-open check:** `r02/fresh_open_check.json` (refers to 6e18481186d4).
+- **Review status:** r01 was never scored (its review stopped before result.json), so r02 is the first revision for
+  independent review in the 2026-12-08 session.
+
+### What changed from r01 (commits 05c8eb22 .. e0e4f785)
+
+- WTHR 200 tiered hall rebuilt to the registrar seating chart: per-row seat arcs from the RR11 grid, balcony, booth.
+- First-floor lecture rooms 172/160/104/120 (p6b3) with tiered seating.
+- Room 281 West Study Lounge extended to the 277 wall (RR11d), 277 Brown Archive office, F2 west corridor doors,
+  counter soffit + downlights, 3 drums per Commons photo 1; RR12 281 alcove/door; Mellon Library 301/301D.
+- SW stair S8 (1S06) replaces the SWL rooms; S3 mid-landings kept off the glass; S5 stair removed (no CAD evidence).
+- West facade rework: 14 brick columns, plain NW corner, 4 Ionic pilaster bays, 1S05/1S06 grade doors with lanterns,
+  surface vents, Row D windows per RR13b.
+- East facade rework: 5 Ionic pilasters, 2.77 m brick pitch from the plan, glazed 1S02 with CHEMISTRY hood, S7 vestibule.
+- Roof equipment from the 2018 LiDAR (2 overruns, 26 exhaust fans in 5 clusters, 13 duct runs, 10 vents),
+  LiDAR penthouse position, aerial roof colours; first-pass rooftop units deleted.
+- C6 Brown-link breezeway (door 1H02 at y 7.49 + 5 Row D windows per CAD F1, stub raised to 2.30), F1 1H02
+  vestibule and 116B/D/F offices; colour corrections from the r01 reviewer's draft notes.
+- Portal head +2.6 m and west parapet 1.20-1.48 m per Commons photo 1; per-wall court window schedule.
+
 ## r01 (2026-12-07, built 22:25Z in one Blender session, task-2029)
 
 - **Asset SHA-256:** `7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd`

@@ -1,0 +1,43 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "revision": "r02",
+ "steps": [
+  {
+   "step": "extra",
+   "script": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\tools\\render_extra.py",
+   "argv": [
+    "--out",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r02\\extra",
+    "--scale",
+    "0.6",
+    "--samples",
+    "12"
+   ],
+   "started": "00:16:19",
+   "ok": true,
+   "seconds": 2754.2
+  },
+  {
+   "step": "sp",
+   "script": "scripts\\second_pass\\sp_render.py",
+   "argv": [
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r02\\renders",
+    "--res",
+    "1100",
+    "--samples",
+    "24",
+    "--collection",
+    "Asset_wetherill_laboratory_of_chemistry"
+   ],
+   "started": "01:02:13",
+   "ok": true,
+   "seconds": 2229.7
+  }
+ ],
+ "blender": "5.2.3 LTS",
+ "builder": "modular\\buildings\\build_wetherill_laboratory_of_chemistry_second_pass_r02.py",
+ "asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+ "asset_sha256_after": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+ "asset_unchanged_after_renders": true
+}

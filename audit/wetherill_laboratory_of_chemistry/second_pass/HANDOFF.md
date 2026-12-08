@@ -3,6 +3,24 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
+## r02 READY FOR REVIEW 2026-12-08 ~06:42Z (builder turn 1 of the coordinator workflow)
+
+- r02 asset sha `6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af` (14,104,180 B; cache copy
+  `assets/r02_6e18481186d4.blend`). First session built + fresh-open + probe + gate PASS, then stopped mid render_extra;
+  second session `--steps extra,sp` (log `cache/.../session_r02b_blender.log`) rendered 38 extra + 13 official views,
+  SHA unchanged. `make_package.py r02 --prev r01` wrote 14 comparison sheets. change_log r02 entry written.
+- Next reviewer folder: `audit/wetherill_laboratory_of_chemistry/second_pass/review_r02` (review 1 of 3 this session;
+  the workflow spawns reviewers). After it: fix findings -> r03 (start with the per-floor CAD layouts below).
+
+## RESUMED 2026-12-08 ~05:15Z (addendum SESSION_2026-12-08: coordinator workflow spawns reviewers, cap 3 reviews)
+
+- r01 review never finished (no result.json); its partial folder was committed in ff558d40 and does not count.
+- Building the frozen r02 builder as-is (`build_..._second_pass_r02.py`, identical to builder_src assembly apart
+  from CRLF; dry run OK, 389,468 faces, 112 materials) in one run_blender session:
+  `blender_session.py --rev r02 --scale 0.6 --samples 12 --gate-min 0.1`, logs `cache/.../session_r02.log` and
+  `session_r02_blender.log`. Then `make_package.py r02 --prev r01 --skip-sp --skip-extra --scale 0.6 --samples 12`.
+- The per-floor CAD layouts below (resume point of the pause) are deferred to r03, after review 1 of r02.
+
 ## PAUSED 2026-12-08 ~03:20Z (coordinator: the user paused all agents)
 
 - Official asset is still **r01** (sha 7d83dc50..., 12,674,201 B); do not overwrite it until

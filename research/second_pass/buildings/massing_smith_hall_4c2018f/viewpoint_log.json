@@ -1,0 +1,212 @@
+{
+  "building_id": "massing_smith_hall_4c2018f",
+  "building_name": "Smith Hall (SMTH)",
+  "mode": "exterior_only",
+  "target_reference_condition": "Contemporary (2023-2026) 5-mass exterior state: 1913 R. P. Daggett 2-story hipped Main Block + 1913 1-story cross-hipped Creamery Wing + 1950 symmetrical NW & NE 1-story flat-roofed Wings + 1972 Scholer 2-story flat-roofed SW Food Sciences Wing, with modernized dark olive-bronze windows and terracotta/charcoal/white-TPO roofs.",
+  "distinct_viewpoint_count": 10,
+  "duplicate_or_derived_views_excluded_from_count": [
+    "en.wikipedia File:Smith_Hall_3.jpg (cropped duplicate of VP-07 / S09 pbuildings/1301)",
+    "audit/smith_hall/sources/purdue_events_entrance.jpg (960x639 downscaled copy of VP-01 / S04 1200x798 original)",
+    "pbuildings/63, 64, 67 (same 1912-13 East/SE construction camera cluster as VP-08 / S10 & VP-09 / S11)"
+  ],
+  "viewpoints": [
+    {
+      "viewpoint_id": "VP-01",
+      "source_ids": ["S04"],
+      "description": "Ground-level close oblique from North-Northwest approach walk looking Southeast into North Main Entrance Portal (SMTH2) and East Courtyard",
+      "camera_position_campus_m_est": [-274.5, -398.5, 2.1],
+      "heading_deg_est": 152.0,
+      "distance_m_est": 15.0,
+      "camera_height_above_local_grade_m_est": 1.55,
+      "perspective": "close oblique",
+      "capture_date": "c. 2018-2023 (contemporary color)",
+      "faces_covered": [
+        "1913 Main Block North facade (E09: center SMITH HALL portal, brick forecourt cheek walls, L2 tripartite window, East bays E1-E5, West bays W1-W2)",
+        "1950 NE Wing West courtyard return wall (E10: modernized white-spandrel + dark sash window)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S04_purdue_events_north_portal_original.jpg"
+      ],
+      "visibility_limits": "Summer tree foliage screens upper L2 eaves on East bays E1-E4 and crops West bays W3-W5 and the 1950 NW Wing."
+    },
+    {
+      "viewpoint_id": "VP-02",
+      "source_ids": ["S05"],
+      "description": "Ground-level leaf-off winter medium oblique from Northeast across W. State St (Mitch Daniels Blvd) looking Southwest",
+      "camera_position_campus_m_est": [-234.0, -380.0, 2.2],
+      "heading_deg_est": 222.0,
+      "distance_m_est": 36.0,
+      "camera_height_above_local_grade_m_est": 1.65,
+      "perspective": "medium three-quarter oblique",
+      "capture_date": "c. 1959-1962 (post-1950 NE/NW wings & post-1959 Lilly Hall)",
+      "faces_covered": [
+        "1950 NE Wing North facade (E11: all 5 window bays, plinth, sill band, double-stone parapet fascia)",
+        "1913 Main Block North facade (E09: center portal + all 5 West bays W1-W5 + East bays E4-E5) & hipped roof",
+        "1913 Main Block East L2 clerestory windows above 1950 NE Wing flat roof",
+        "1950 NW Wing East courtyard return wall (E08)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S05_earchives_pb1302_ne_1950wing_snow.jpg"
+      ],
+      "visibility_limits": "Foreground elm trunks cross E11 Bay 1-2; pre-dates modern dark-bronze window sash replacement and 1972 SW Wing."
+    },
+    {
+      "viewpoint_id": "VP-03",
+      "source_ids": ["S06"],
+      "description": "Ground-level 1929 three-quarter Northeast oblique from State & University intersection lawn looking West-Southwest",
+      "camera_position_campus_m_est": [-222.0, -384.0, 2.1],
+      "heading_deg_est": 232.0,
+      "distance_m_est": 45.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium-far three-quarter oblique",
+      "capture_date": "1929",
+      "faces_covered": [
+        "1913 Main Block full 11-bay North facade (E09) and full 6-bay East facade (3+3 bays)",
+        "1913 Creamery Wing East facade & cross-hipped roof"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S06_earchives_pb1298_ne_oblique_1929.jpg"
+      ],
+      "visibility_limits": "Pre-1950 historic state (L1 of East 6-bay facade was enclosed inside 1950 NE Wing, while L2 6-bay clerestory remains visible today; historic Creamery smokestack removed post-1969)."
+    },
+    {
+      "viewpoint_id": "VP-04",
+      "source_ids": ["S07"],
+      "description": "Ground-level closer East-Northeast oblique looking West-Southwest ('SMITH HALL—DAIRY')",
+      "camera_position_campus_m_est": [-226.0, -395.0, 2.1],
+      "heading_deg_est": 240.0,
+      "distance_m_est": 32.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium-close oblique",
+      "capture_date": "c. 1915-1925",
+      "faces_covered": [
+        "1913 Main Block 6-bay East elevation, NE corner pilaster capitals, boxed eave overhang, and 11-bay North facade",
+        "1913 Connecting Neck East face"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S07_earchives_pb1299_ne_oblique_dairy.jpg"
+      ],
+      "visibility_limits": "Pre-1950 historic state; tree at left partially screens Creamery wing."
+    },
+    {
+      "viewpoint_id": "VP-05",
+      "source_ids": ["S08"],
+      "description": "Ground-level steeper North-Northeast oblique from State Street curb looking Southwest across full 11-bay front",
+      "camera_position_campus_m_est": [-232.0, -376.0, 2.1],
+      "heading_deg_est": 220.0,
+      "distance_m_est": 44.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium frontal-oblique",
+      "capture_date": "c. 1920-1929",
+      "faces_covered": [
+        "1913 Main Block full 11-bay North elevation (clearer view of West bays W1-W5 than VP-03/VP-04) and 6-bay East elevation"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S08_earchives_pb1300_nnw_oblique_front.jpg"
+      ],
+      "visibility_limits": "Shrubbery obscures lower basement plinth on central/west bays; pre-1950 state."
+    },
+    {
+      "viewpoint_id": "VP-06",
+      "source_ids": ["S09"],
+      "description": "Ground-level East-Southeast view looking West-Northwest at 1913 Creamery Wing, Connecting Neck, and Main Block East elevation",
+      "camera_position_campus_m_est": [-205.0, -432.0, 2.0],
+      "heading_deg_est": 278.0,
+      "distance_m_est": 52.0,
+      "camera_height_above_local_grade_m_est": 1.6,
+      "perspective": "medium-far ESE oblique",
+      "capture_date": "1913",
+      "faces_covered": [
+        "1913 Creamery Wing East & South-East roofs/walls, Connecting Neck, and 1913 Main Block 6-bay East & North elevations"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S09_earchives_pb1301_ese_creamery_1913.jpg"
+      ],
+      "visibility_limits": "Hand-tinted 1913 print; pre-1950/1972 additions."
+    },
+    {
+      "viewpoint_id": "VP-07",
+      "source_ids": ["S10", "S11"],
+      "description": "Ground-level frontal East broadside looking due West at 1913 Main Block, Connecting Neck, and Creamery Wing during construction",
+      "camera_position_campus_m_est": [-198.0, -428.0, 2.5],
+      "heading_deg_est": 270.0,
+      "distance_m_est": 55.0,
+      "camera_height_above_local_grade_m_est": 2.0,
+      "perspective": "frontal East elevation",
+      "capture_date": "1912-1913",
+      "faces_covered": [
+        "1913 Main Block 6-bay East facade (including 6 rectangular basement windows in limestone plinth), Connecting Neck, and 1913 Creamery East facade"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S10_earchives_pb68_east_construction_1913.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S11_earchives_pb65_se_construction_1913.jpg"
+      ],
+      "visibility_limits": "Construction-era view prior to 1950 NE Wing."
+    },
+    {
+      "viewpoint_id": "VP-08",
+      "source_ids": ["S12"],
+      "description": "Elevated North-Northeast oblique aerial looking South-Southwest across completed 5-mass Smith Hall complex",
+      "camera_position_campus_m_est": [-190.0, -180.0, 145.0],
+      "heading_deg_est": 200.0,
+      "distance_m_est": 245.0,
+      "camera_height_above_local_grade_m_est": 144.0,
+      "perspective": "elevated three-quarter aerial oblique",
+      "capture_date": "1978-09-16",
+      "faces_covered": [
+        "1950 NE Wing North (E11) & East (E12, E14) facades (showing regular window rhythm along E14!)",
+        "1913 Main Block North facade (E09) & hipped roof",
+        "1950 NW Wing North facade (E07) & flat roof",
+        "1972 SW Wing flat roof step-up & northern overlap",
+        "1913 Creamery cross-hipped roof"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S12_earchives_pb2117_nne_aerial_1978.jpg"
+      ],
+      "visibility_limits": "Medium archival aerial grain; West wall (E45) faces away from camera."
+    },
+    {
+      "viewpoint_id": "VP-09",
+      "source_ids": ["S15"],
+      "description": "High-altitude South oblique aerial looking due North at South & East elevations of completed 5-mass Smith Hall complex",
+      "camera_position_campus_m_est": [-260.0, -980.0, 220.0],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 560.0,
+      "camera_height_above_local_grade_m_est": 220.0,
+      "perspective": "distant South elevated aerial oblique",
+      "capture_date": "1978-11-04",
+      "faces_covered": [
+        "1913 Main Block South facade (L1/L2 sunlit windows) & twin south roof monitors",
+        "1913 Creamery Wing South facade (E26)",
+        "1972 SW Wing South facade (E40-E44 + E41-E43 1-story vestibule) & East facade (E35-E39)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S15_earchives_pb2088_south_aerial_1978.jpg"
+      ],
+      "visibility_limits": "Distant crop (~145 px building width); confirms massing, 2-story fenestration bands, monitors, and S vestibule, but cannot resolve fine mullion subdivisions."
+    },
+    {
+      "viewpoint_id": "VP-10",
+      "source_ids": ["S01", "S02", "S03"],
+      "description": "Near-nadir 3-inch 2023 leaf-off orthophotos ( slight south-to-north off-nadir) paired with 2018 USGS 3DEP QL2 airborne LiDAR point cloud",
+      "camera_position_campus_m_est": [-268.6, -445.0, 1500.0],
+      "heading_deg_est": 0.0,
+      "distance_m_est": 1500.0,
+      "camera_height_above_local_grade_m_est": 1500.0,
+      "perspective": "overhead orthophoto + 3D LiDAR point cloud",
+      "capture_date": "2023-02-11 (ortho) / 2018-04-20 (LiDAR)",
+      "faces_covered": [
+        "All roof slopes, ridges, eaves, parapets, 2 roof monitors, NE penthouse, rooftop HVAC vents",
+        "Off-nadir South wall bands on E18 (sunken ramp + SE entry), E26 (SMTH6 ADA ramp + porch), and E40-E44 (red brick + S vestibule E41-E43)"
+      ],
+      "local_files": [
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S01_esri_2023_ortho_clean.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S01b_esri_2023_gis_fid249_overlay.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S02_indianamap_current_ortho_3857.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S03_indiana_3dep_2018_lidar_heightmap.jpg",
+        "audit/massing_smith_hall_4c2018f/second_pass/sources/S03b_indiana_3dep_2018_lidar_sections.jpg"
+      ],
+      "visibility_limits": "Vertical North, East, and West facades are not resolved in near-nadir ortho."
+    }
+  ]
+}
