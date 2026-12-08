@@ -1,0 +1,106 @@
+[
+  {
+    "name": "sv_01_sw_hero_corner",
+    "pano_id": "T2uIdtMFu-0EMzLsFjBzPw",
+    "date": "2026-04",
+    "lat": 40.433350045301935,
+    "lon": -86.91509765018745,
+    "yaw": 34.5,
+    "hdg": 298.4,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_02_west_front_south",
+    "pano_id": "rF5_k1CREmzvh1hMgat9QQ",
+    "date": "2026-04",
+    "lat": 40.43344691716919,
+    "lon": -86.91513374021808,
+    "yaw": 52.5,
+    "hdg": 359.5,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_03_west_front_center",
+    "pano_id": "X4N8jg3LihtUApuomw8-IQ",
+    "date": "2026-04",
+    "lat": 40.433645805428874,
+    "lon": -86.91514826797703,
+    "yaw": 102.6,
+    "hdg": 356.4,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_04_nw_oblique",
+    "pano_id": "2o2ES2iHa_kNMBxjMKFy_w",
+    "date": "2026-04",
+    "lat": 40.433836348738865,
+    "lon": -86.91516149588007,
+    "yaw": 137.2,
+    "hdg": 356.4,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_05_south_dodge_front",
+    "pano_id": "WGCJ4Lyba1ZaNpgLiWTMIQ",
+    "date": "2026-04",
+    "lat": 40.43333200596922,
+    "lon": -86.91489250231838,
+    "yaw": 3.0,
+    "hdg": 271.5,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_06_se_oblique_dodge",
+    "pano_id": "cQnnzXd6bl18OjO3XcoYcg",
+    "date": "2026-04",
+    "lat": 40.4333260484874,
+    "lon": -86.91455186164582,
+    "yaw": 318.0,
+    "hdg": 270.7,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_07_east_dodge_far",
+    "pano_id": "8SMd2GQAPOdZS0DKTr-uJA",
+    "date": "2026-04",
+    "lat": 40.43332160495202,
+    "lon": -86.91431192071208,
+    "yaw": 302.9,
+    "hdg": 271.4,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  },
+  {
+    "name": "sv_08_north_nw_far",
+    "pano_id": "ufHHKv9Sc36UgczbHb9vYw",
+    "date": "2026-04",
+    "lat": 40.4339287743628,
+    "lon": -86.91516768929006,
+    "yaw": 145.8,
+    "hdg": 357.0,
+    "dims_z3": [
+      2048,
+      4096
+    ]
+  }
+]
