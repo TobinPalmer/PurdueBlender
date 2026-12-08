@@ -1,0 +1,222 @@
+{
+  "asset_path": "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend",
+  "asset_sha256": "deedef827921e73c4d02bfa65a3c7c5b86d5d096ce21a78b732dea240ddef8bc",
+  "scene_name": "Building_massing_islamic_societyof_greater_lafayette_0130012",
+  "expected_collection": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+  "collection_found": true,
+  "object_count": 82,
+  "mesh_count": 60,
+  "light_count": 22,
+  "empty_count": 0,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 119433,
+  "total_faces": 34140,
+  "bounds_world_m": {
+    "x": [
+      -444.9937,
+      -418.6686
+    ],
+    "y": [
+      -227.3216,
+      -202.6094
+    ],
+    "z": [
+      0.0,
+      9.65
+    ]
+  },
+  "packed_images": [
+    "isgl_islamic_medallion.png",
+    "isgl_sign_plaque.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 1,
+  "sat_diff_samples": [
+    {
+      "a": "ISGL_IntWall_Plaster:ISGL_Plaster",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 1.785,
+      "area_m2": 0.3157,
+      "uvz": [
+        20.77,
+        11.38,
+        2.17
+      ]
+    }
+  ],
+  "sat_same_material_total": 52,
+  "sat_same_samples": [
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 3.64,
+      "area_m2": 1.8921,
+      "uvz": [
+        11.85,
+        5.16,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 5.0,
+      "area_m2": 0.0232,
+      "uvz": [
+        13.08,
+        -0.05,
+        0.39
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 2.012,
+      "area_m2": 0.2012,
+      "uvz": [
+        21.92,
+        -0.04,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 4.903,
+      "area_m2": 0.1724,
+      "uvz": [
+        -0.03,
+        21.16,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "b": "ISGL_ExtTrim_BuffBlock:ISGL_BuffBlock",
+      "plane_dist_mm": 1.961,
+      "area_m2": 0.1722,
+      "uvz": [
+        -0.04,
+        20.81,
+        3.66
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 1.3552,
+      "uvz": [
+        0.15,
+        10.75,
+        6.55
+      ]
+    },
+    {
+      "a": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "b": "ISGL_ExtRoof_RoofShingle:ISGL_RoofShingle",
+      "plane_dist_mm": 3.755,
+      "area_m2": 1.833,
+      "uvz": [
+        4.96,
+        12.3,
+        7.88
+      ]
+    },
+    {
+      "a": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "b": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "plane_dist_mm": 0.047,
+      "area_m2": 0.0559,
+      "uvz": [
+        21.72,
+        3.6,
+        1.23
+      ]
+    },
+    {
+      "a": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "b": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "plane_dist_mm": 0.042,
+      "area_m2": 0.0559,
+      "uvz": [
+        21.72,
+        6.8,
+        1.23
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0415,
+      "uvz": [
+        22.1,
+        5.21,
+        6.55
+      ]
+    },
+    {
+      "a": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "b": "ISGL_IntFurn_Walnut:ISGL_Walnut",
+      "plane_dist_mm": 0.061,
+      "area_m2": 0.0585,
+      "uvz": [
+        3.6,
+        20.58,
+        4.74
+      ]
+    },
+    {
+      "a": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "b": "ISGL_ExtWall_Brick:ISGL_Brick",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0374,
+      "uvz": [
+        5.75,
+        20.97,
+        6.55
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "b": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.015,
+      "uvz": [
+        16.06,
+        17.53,
+        8.35
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "b": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.015,
+      "uvz": [
+        16.06,
+        18.57,
+        8.35
+      ]
+    },
+    {
+      "a": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "b": "ISGL_ExtTrim_DarkBronze:ISGL_DarkBronze",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.015,
+      "uvz": [
+        16.93,
+        19.44,
+        8.35
+      ]
+    }
+  ],
+  "glazing_checked": 48,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

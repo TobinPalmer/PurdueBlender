@@ -45,3 +45,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Marc and Sharon Hagle Hall (HAGL, 1091 3rd St.) | `massing_marc_and_sharon_hagle_hall_hagl_071ffd6` | `revision_r02` | 8 |
 | Chi Omega — Chi Beta Chapter (402 Waldron St.) | `massing_chi_omega_a9eb08d` | `revision_r04` | 8 |
 | Grant Street Parking Garage (PGG, 120 N. Grant St.) | `massing_grant_street_parking_garage_pgg_f46c894` | `revision_r02` | 8 |
+| Islamic Society of Greater Lafayette (ISGL, 1022 First Street) | `massing_islamic_societyof_greater_lafayette_0130012` | `revision_r02` | 8 |
