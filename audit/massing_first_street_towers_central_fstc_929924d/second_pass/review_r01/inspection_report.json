@@ -1,0 +1,365 @@
+{
+  "building_id": "massing_first_street_towers_central_fstc_929924d",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_first_street_towers_central_fstc_929924d.blend",
+  "asset_sha256": "5ceef37dc6f056887f77a81713c8a60390cb5d93fe584df7f00ab4264b10d90c",
+  "expected_sha256": "5ceef37dc6f056887f77a81713c8a60390cb5d93fe584df7f00ab4264b10d90c",
+  "sha256_verified": true,
+  "scene_name": "Building_massing_first_street_towers_central_fstc_929924d",
+  "all_scenes": [
+    "Building_massing_first_street_towers_central_fstc_929924d"
+  ],
+  "scene_match": true,
+  "collection_name": "Asset_massing_first_street_towers_central_fstc_929924d",
+  "all_collections": [
+    "Asset_massing_first_street_towers_central_fstc_929924d"
+  ],
+  "sole_collection_match": true,
+  "root_name": "AssetRoot_massing_first_street_towers_central_fstc_929924d",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "root_identity": true,
+  "unparented_objects": [],
+  "object_count": 286,
+  "mesh_count": 12,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "total_verts": 215232,
+  "total_faces": 156322,
+  "material_count": 56,
+  "emissive_materials": [
+    {
+      "material": "FSTC_Ember",
+      "emission_strength": 14.0
+    },
+    {
+      "material": "FSTC_LampLED",
+      "emission_strength": 5.5
+    },
+    {
+      "material": "FSTC_LampWarm",
+      "emission_strength": 6.5
+    }
+  ],
+  "lights": {
+    "count": 273,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 85.0,
+    "max_energy": 280.0
+  },
+  "packed_images": [
+    {
+      "name": "FSTC_Art_CampusBellTower",
+      "size": [
+        384,
+        288
+      ],
+      "packed_bytes": 5962
+    },
+    {
+      "name": "FSTC_Art_PurdueModern",
+      "size": [
+        384,
+        288
+      ],
+      "packed_bytes": 4694
+    }
+  ],
+  "invalid_packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -958.5475,
+      -884.1044
+    ],
+    "y": [
+      -289.8644,
+      -252.1722
+    ],
+    "z": [
+      0.0,
+      24.68
+    ],
+    "dx": 74.4431,
+    "dy": 37.6922,
+    "dz": 24.68
+  },
+  "baseline_bounds": {
+    "x": [
+      -958.6918,
+      -883.9602
+    ],
+    "y": [
+      -289.7712,
+      -252.0277
+    ],
+    "z": [
+      0.0,
+      24.68
+    ],
+    "dx": 74.7316,
+    "dy": 37.7435,
+    "dz": 24.68
+  },
+  "manifest_bounds": [
+    [
+      -958.691772,
+      -883.960205
+    ],
+    [
+      -289.77121,
+      -252.027695
+    ],
+    [
+      0.0,
+      24.68
+    ]
+  ],
+  "bounds_delta_vs_baseline": {
+    "dx_min": 0.1443,
+    "dx_max": -0.1442,
+    "dy_min": -0.0932,
+    "dy_max": -0.1445,
+    "dz_min": 0.0,
+    "dz_max": 0.0
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "cross_obj_same_mat_coplanar_4mm": 0,
+  "cross_obj_same_mat_coplanar_6mm": 0,
+  "diff_mat_coplanar_samples": [],
+  "cross_obj_same_mat_coplanar_samples": [],
+  "interior_verts_checked": 150428,
+  "protruding_interior_verts_count": 0,
+  "protruding_interior_verts_samples": [],
+  "exterior_glazing_tris_checked": 1732,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "FSTC_ExteriorShell",
+      "role": "exterior",
+      "verts": 20800,
+      "faces": 15600,
+      "materials": 5,
+      "bounds_z": [
+        0.0,
+        24.54
+      ],
+      "bounds_uv": [
+        0.03,
+        74.259,
+        -0.11,
+        37.332
+      ]
+    },
+    {
+      "name": "FSTC_ExteriorTrim",
+      "role": "exterior",
+      "verts": 27896,
+      "faces": 20916,
+      "materials": 5,
+      "bounds_z": [
+        0.0,
+        24.68
+      ],
+      "bounds_uv": [
+        -0.043,
+        74.332,
+        -0.421,
+        37.405
+      ]
+    },
+    {
+      "name": "FSTC_RoofsAndMech",
+      "role": "exterior",
+      "verts": 1888,
+      "faces": 1312,
+      "materials": 8,
+      "bounds_z": [
+        21.468,
+        23.98
+      ],
+      "bounds_uv": [
+        0.378,
+        73.911,
+        0.239,
+        36.983
+      ]
+    },
+    {
+      "name": "FSTC_Glazing",
+      "role": "exterior",
+      "verts": 3440,
+      "faces": 2580,
+      "materials": 1,
+      "bounds_z": [
+        0.231,
+        21.189
+      ],
+      "bounds_uv": [
+        0.187,
+        74.102,
+        0.048,
+        37.175
+      ]
+    },
+    {
+      "name": "FSTC_F1_Structure",
+      "role": "interior",
+      "verts": 3576,
+      "faces": 2682,
+      "materials": 13,
+      "bounds_z": [
+        0.0,
+        5.29
+      ],
+      "bounds_uv": [
+        0.378,
+        73.911,
+        0.239,
+        36.983
+      ]
+    },
+    {
+      "name": "FSTC_F1_Furnishings",
+      "role": "interior",
+      "verts": 15736,
+      "faces": 11355,
+      "materials": 43,
+      "bounds_z": [
+        0.164,
+        3.95
+      ],
+      "bounds_uv": [
+        0.83,
+        73.381,
+        0.594,
+        36.894
+      ]
+    },
+    {
+      "name": "FSTC_F2_Structure",
+      "role": "interior",
+      "verts": 5896,
+      "faces": 4422,
+      "materials": 12,
+      "bounds_z": [
+        4.18,
+        8.79
+      ],
+      "bounds_uv": [
+        0.378,
+        73.911,
+        0.239,
+        36.983
+      ]
+    },
+    {
+      "name": "FSTC_F2_Furnishings",
+      "role": "interior",
+      "verts": 20588,
+      "faces": 14215,
+      "materials": 28,
+      "bounds_z": [
+        4.264,
+        7.45
+      ],
+      "bounds_uv": [
+        0.529,
+        73.837,
+        1.425,
+        36.895
+      ]
+    },
+    {
+      "name": "FSTC_F3_F6_Structure",
+      "role": "interior",
+      "verts": 22504,
+      "faces": 16878,
+      "materials": 12,
+      "bounds_z": [
+        7.68,
+        21.458
+      ],
+      "bounds_uv": [
+        0.378,
+        73.911,
+        0.239,
+        36.983
+      ]
+    },
+    {
+      "name": "FSTC_F3_F6_Furnishings",
+      "role": "interior",
+      "verts": 82128,
+      "faces": 56732,
+      "materials": 28,
+      "bounds_z": [
+        7.764,
+        21.45
+      ],
+      "bounds_uv": [
+        0.529,
+        73.837,
+        1.425,
+        36.895
+      ]
+    },
+    {
+      "name": "FSTC_Sign_Main",
+      "role": "exterior",
+      "verts": 8390,
+      "faces": 7499,
+      "materials": 1,
+      "bounds_z": [
+        4.351,
+        4.641
+      ],
+      "bounds_uv": [
+        34.896,
+        39.392,
+        0.045,
+        0.115
+      ]
+    },
+    {
+      "name": "FSTC_Sign_Sub",
+      "role": "exterior",
+      "verts": 2390,
+      "faces": 2131,
+      "materials": 1,
+      "bounds_z": [
+        4.025,
+        4.194
+      ],
+      "bounds_uv": [
+        36.6,
+        37.679,
+        0.056,
+        0.104
+      ]
+    }
+  ],
+  "audit_elapsed_s": 11.78
+}
