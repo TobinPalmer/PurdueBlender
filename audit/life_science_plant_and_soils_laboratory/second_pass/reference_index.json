@@ -1,0 +1,527 @@
+{
+  "building_id": "life_science_plant_and_soils_laboratory",
+  "building_name": "Life Science Plant and Soils Laboratory (LSPS)",
+  "official_codes": [
+    "LSPS",
+    "Building 1109",
+    "4000-WADM-1109"
+  ],
+  "addresses": [
+    "150 S Russell Street, West Lafayette, IN 47907-2043 (Purdue GIS FID 917/916)",
+    "177 S Russell Street, West Lafayette, IN 47906 (Purdue BEP 2026-05-05)",
+    "915 Mitch Daniels Boulevard, LSPS 116, West Lafayette, IN 47907-2054 (Complex/Mailing Address shared with Lilly Hall)"
+  ],
+  "rank": 106,
+  "owner": "Rossen",
+  "mode": "exterior_only",
+  "compiled": "2026-12-08",
+  "local_frame": "Local coordinates in metres (+X east, +Y north, +Z up) centered on the Purdue GIS FID 917/916 bounding-box midpoint at campus world XY = [-426.819, -466.398] m (lat 40.4231997, lon -86.9187326). Reference perimeter ground datum G_REF = 189.60 m NAVD88 (West Lot 47 = 189.37-189.48 m; North/East asphalt = 189.68-189.74 m; GIS Elevation = 621.4 ft = 189.40 m).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue PPDL Official East Entrance & Ground-Floor Window Close-Up (space.jpg)",
+      "url": "https://ag.purdue.edu/department/btny/ppdl/contact-us/parking-and-map.html",
+      "media_url": "https://ag.purdue.edu/department/btny/ppdl/contact-us/space.jpg",
+      "provider": "Purdue University College of Agriculture, Plant and Pest Diagnostic Laboratory (PPDL)",
+      "author_license": "Purdue University official public facility navigation photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2021-2024 (post-white aluminum sash replacement & Reserved Parking signage)",
+      "faces": [
+        "East elevation (V07-V08, north-central entry & window bay)"
+      ],
+      "features": "Ultra-sharp (2700x1857 original, 611 px/m brick-course gauge) close-up of the East Hallway Exit / PPDL Room 116 double insulated-metal entrance doors with vision lites, 3-sided buff Indiana limestone door portal surround, dark-bronze clamshell wall-pack luminaire above lintel, 6-course Common/American bond (5 stretchers + 1 header) variegated red-brown Purdue brick with pale buff-grey mortar, complete 4-sided Indiana limestone window surround (1.33 m x 2.01 m outer, 0.94 m x 1.63 m opening), white-framed 1-over-1 sash window with pale horizontal venetian blinds, and 'Reserved Parking Plant & Pest Diagnostic Lab Visitor' sign.",
+      "viewpoint": {
+        "position_local_m": [
+          34.8,
+          -2.8,
+          1.5
+        ],
+        "heading_deg": 269,
+        "height_m": 1.5,
+        "distance_m": 3.9,
+        "perspective": "near_frontal_architectural_closeup"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s01_ppdl_east_entrance_and_window_closeup.jpg",
+      "dimensions_px": [
+        1600,
+        1100
+      ],
+      "bytes": 464322,
+      "sha256": "e9fc9780c6aae97af7b543d8ff3a268ea56e9e2cd3df0e1ac8e5408b4f37a6c5"
+    },
+    {
+      "id": "S02",
+      "title": "Purdue Lilly Greenhouse Page Elevated SW-to-NE Color Aerial Oblique (greenhouse-aerial.jpg)",
+      "url": "https://ag.purdue.edu/department/btny/lilly-greenhouse/index.html",
+      "media_url": "https://ag.purdue.edu/department/btny/lilly-greenhouse/_media/greenhouse-aerial.jpg",
+      "provider": "Purdue University College of Agriculture, Department of Botany and Plant Pathology",
+      "author_license": "Purdue University official facility photograph",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2018-2022 (post-2018 AAPF completion, pre-2024 Range #3/#4 phenotyping demolition; early-spring leaf-off)",
+      "faces": [
+        "South elevation (V08-V09 F02 ribbon bays S07-S12)",
+        "South Connector (V09-V10-V11-V12, 2018 dark-charcoal 1S box)",
+        "Main flat roof & parapet coping",
+        "North Ramp Corridor (V03-V06 sloped roof to Lilly Hall)"
+      ],
+      "features": "Contemporary daylight color oblique establishing LSPS's true 2-story height relative to 3-story Lilly Hall behind it and 1-story/high-bay AAPF (with white rooftop penthouse) to the SW; confirms white-framed 4-window-per-bay 1-over-1 replacement sashes in continuous buff Indiana limestone ribbon frame on F02 South, continuous limestone parapet coping over red-brown brick, white membrane roof with silver metal exhaust flues, and the dark-charcoal flat-roofed 1-story South Connector replacing the pre-2017 glass corridor.",
+      "viewpoint": {
+        "position_local_m": [
+          -95.0,
+          -195.0,
+          26.0
+        ],
+        "heading_deg": 28,
+        "height_m": 26.0,
+        "distance_m": 215.0,
+        "perspective": "elevated_sw_to_ne_oblique"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s02_purdue_aerial_sw_oblique_lsps_and_ranges.jpg",
+      "dimensions_px": [
+        1600,
+        1067
+      ],
+      "bytes": 333791,
+      "sha256": "af953f268a50cb81ac0e5e2f64b23f73f1452e164aa1e4902eff29f145fe7f6b"
+    },
+    {
+      "id": "S03",
+      "title": "Purdue e-Archives pbuildings:793 (PPBUC00720) \u2014 Full South & East Elevated Oblique of LSPS",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/793",
+      "media_url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:793/full/594,/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (Purdue Buildings and Campus Scenes)",
+      "author_license": "Copyright Purdue University Libraries (archival educational/research access)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 1957-1959 (1957/1958 automobiles parked at East wall; cataloged under Lilly Hall of Life Sciences complex)",
+      "faces": [
+        "Full South elevation (V08->V01, all 12 bays on F01 & F02)",
+        "East elevation (V07-V08 southern bay)",
+        "Main flat roof & central curb bulkhead",
+        "North Ramp Corridor (V03-V06 East face & sloped parapet into Lilly Hall)"
+      ],
+      "features": "Primary structural schedule photograph: proves exact 12-bay Walter Scholer rhythm (4.75 m module, 2.40 m corner brick piers) on South elevation with ONE continuous 12-bay 4-sided limestone ribbon surround on F02 (12 x 4 = 48 sashes), TWO symmetrical 5-bay 4-sided limestone ribbon surrounds on F01 (5 x 4 = 20 sashes West + 5 x 4 = 20 sashes East) flanking solid brick bays S05/S07 and the central 1-story South Connector (S06), basement window light-well areaways at grade, punched limestone-surrounded windows on East end wall (V07-V08), continuous limestone parapet coping, and the 2-story sloped North Ramp Corridor rising northward into Lilly Hall.",
+      "viewpoint": {
+        "position_local_m": [
+          48.0,
+          -34.0,
+          14.5
+        ],
+        "heading_deg": 302,
+        "height_m": 14.5,
+        "distance_m": 32.0,
+        "perspective": "elevated_se_to_nw_close_oblique"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s03_earchives_pb793_se_elevated_oblique.jpg",
+      "dimensions_px": [
+        594,
+        510
+      ],
+      "bytes": 106600,
+      "sha256": "1e95803c64390deb7daed0eb6ad4695518d0bcb67d762fd76da0377a91f0bb7a"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue e-Archives pbuildings:791 (PPBUC00718) & pbuildings:792 (PPBUC00719) \u2014 Northwest Facade Context",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/791",
+      "media_url": "https://earchives.lib.purdue.edu/iiif/2/pbuildings:791/full/588,/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections",
+      "author_license": "Copyright Purdue University Libraries",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 1955-1960",
+      "faces": [
+        "North elevation \u2014 West half (V02-V03, right edge of pbuildings:791)"
+      ],
+      "features": "Ground-level NW oblique past Lilly Hall's West Wing confirming that LSPS's North elevation (V02-V03) uses the identical 2-story Walter Scholer fenestration system as the South elevation: continuous 4-sided Indiana limestone ribbon surrounds on both F01 and F02 divided into 4-window bays by narrow red-brick structural piers.",
+      "viewpoint": {
+        "position_local_m": [
+          -62.0,
+          74.0,
+          1.7
+        ],
+        "heading_deg": 148,
+        "height_m": 1.7,
+        "distance_m": 78.0,
+        "perspective": "ground_nw_to_se_oblique"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s04_earchives_pb791_792_nw_context.jpg",
+      "dimensions_px": [
+        1210,
+        560
+      ],
+      "bytes": 168046,
+      "sha256": "2eb807046e04b99ce3ce1fe9e782a69780130f97c128b0af2087022dacd70064"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue ECN WebCam cam92 (MJIS Roof Looking ENE, 2026-12-07 12:50 EST \u2014 4K Capture + 1:1 Inset)",
+      "url": "https://engineering.purdue.edu/ECN/WebCam/cam92/index_new",
+      "media_url": "https://engineering.purdue.edu/ECN/WebCam/cam92/2026_12_07_12_50.jpg",
+      "provider": "Purdue University Engineering Computer Network (ECN) Construction Webcams",
+      "author_license": "Purdue University public webcam archive",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026-12-07T12:50:00-05:00",
+      "faces": [
+        "Northwest corner (V02)",
+        "West elevation upper-north bay (V01-V02)",
+        "North elevation westernmost bay (V02-V03)"
+      ],
+      "features": "Current December 2026 daylight 4K view from Martin Jischke Hall of Biomedical Engineering looking ENE past Nursing & Pharmacy (125 S Russell St) and AAPF's dark-brown west corner, directly exposing LSPS's 2-story red-brown brick NW corner (V02), cream-buff limestone parapet coping, and white-sash F02 window corners sitting ~5 m below 3-story Lilly Hall behind it.",
+      "viewpoint": {
+        "position_local_m": [
+          -145.0,
+          -88.0,
+          22.0
+        ],
+        "heading_deg": 56,
+        "height_m": 22.0,
+        "distance_m": 145.0,
+        "perspective": "elevated_wsw_to_ene_telephoto"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s05_ecn_cam92_2026_mjis_to_lsps_west_nw.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 224613,
+      "sha256": "40ed9464a2d005f1640e641c2a7d1e29bdc7058af250c86e2948812301a3ebe0"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue ECN WebCam cam87 (Lilly Hall Looking WSW Across S Russell St & Lot 47, 2026-12-07 12:50 EST)",
+      "url": "https://engineering.purdue.edu/ECN/WebCam/cam87/index_new",
+      "media_url": "https://engineering.purdue.edu/ECN/WebCam/cam87/2026_12_07_12_50.jpg",
+      "provider": "Purdue University Engineering Computer Network (ECN) Construction Webcams",
+      "author_license": "Purdue University public webcam archive",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026-12-07T12:50:00-05:00",
+      "faces": [
+        "West approach context: Surface Parking Lot 47 ('West of LSPS') & S Russell Street"
+      ],
+      "features": "Current December 2026 elevated view from Lilly Hall's west wing roof showing the completed exterior of the Nursing & Pharmacy Education Building across S Russell Street and the northern ADA stalls of Parking Lot 47 immediately northwest of LSPS.",
+      "viewpoint": {
+        "position_local_m": [
+          -28.0,
+          42.0,
+          17.5
+        ],
+        "heading_deg": 255,
+        "height_m": 17.5,
+        "distance_m": 45.0,
+        "perspective": "elevated_ene_to_wsw_context"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s06_ecn_cam87_2026_lily_to_lot47_and_russell.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 323782,
+      "sha256": "300cc81f2e8b0455c2ee6da7c552c54acc85d792cbd2dd35625efafd044c3e7c"
+    },
+    {
+      "id": "S07",
+      "title": "Indiana GIO 2013 3-Inch Leaf-Off Orthophoto \u2014 Tight Roof, West Wall Oblique & North Ramp Windows",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2011_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) Statewide 2011-2013 Orthophotography (3-in Tippecanoe County)",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "faces": [
+        "All roof planes & equipment",
+        "West elevation (V01-V02, slight W->E off-nadir oblique)",
+        "North Ramp Corridor West face (V03-V04, slight W->E oblique)",
+        "East fenced mechanical yard",
+        "South & West basement light-well areaways"
+      ],
+      "features": "At ~5.2 cm/px resampled export, slight off-nadir camera west of LSPS directly resolves: (1) West Wall (V01-V02) symmetrical 3-bay composition \u2014 South paired window stack (F01+F02), Center ground-level West Exit Door aligned with concrete walk, North paired window stack (F01+F02); (2) North Ramp Corridor West Wall (V03-V04) \u2014 4 stepped paired window bays on F01 and 4 on F02; (3) 1-story dark-roofed utility annex in NE re-entrant corner (X=[+0.55,+3.1], Y=[+3.6,+10.1]); (4) East fenced chiller/generator pad (X=[+31.0,+38.2], Y=[-11.2,-5.2]); and (5) crisp NW shadows locating all rooftop Quad Curbs, south-center bulkhead, 4 round exhaust fans, and ~14 fume-hood/dryer stacks.",
+      "viewpoint": {
+        "position_local_m": [
+          -120.0,
+          -20.0,
+          1400.0
+        ],
+        "heading_deg": 85,
+        "height_m": 1400.0,
+        "distance_m": 1405.0,
+        "perspective": "near_nadir_orthophoto_slight_west_oblique"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s07_iggio_2013_3inch_ortho_lsps_and_west_oblique.jpg",
+      "dimensions_px": [
+        1600,
+        952
+      ],
+      "bytes": 227444,
+      "sha256": "212912c8d649c7fb3f7969a51cf55ea2b43d3f027669f9c00bc9f7eba5351838"
+    },
+    {
+      "id": "S08",
+      "title": "Indiana GIO 2023 6-Inch Leaf-Off Orthophoto with Purdue GIS FID 917/916 12-Vertex Overlay",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (2023 ortho) + Purdue University GIS (BuildingShapesZip4 FID 917 / live FID 916)",
+      "author_license": "State of Indiana IGIO + Purdue University GIS",
+      "retrieval_date": "2026-10-24 / verified 2026-12-08",
+      "capture_date": "2023 (Tippecanoe County 6-in leaf-off orthophoto)",
+      "faces": [
+        "All 12 GIS footprint edges (V01-V12)",
+        "Current white TPO roof & 4 drainage crickets",
+        "2018 AAPF & 1-story South Connector",
+        "East PPDL reserved parking stalls"
+      ],
+      "features": "Verifies exact alignment of the 12-vertex GIS polygon (61.81 m x 16.61 m main bar + 3.19 m x 14.13 m north ramp corridor + 4.23 m x 4.88 m south connector) against current roof edges, confirms post-2018 South Connector interface with AAPF, and confirms boundary exclusions (East fenced chiller pad, West transformer pads, NE re-entrant 1S shed).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "annotated_nadir_orthophoto"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s08_iggio_2023_ortho_gis_fid917_overlay.jpg",
+      "dimensions_px": [
+        1360,
+        1040
+      ],
+      "bytes": 164572,
+      "sha256": "56545116b4d95fc9646550fea0343d7934cb4c0256608b4ef8befcedd33fc322"
+    },
+    {
+      "id": "S09",
+      "title": "Esri World Imagery Zoom-20 Campus Context Mosaic (tools/tiles.py)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "provider": "Esri World Imagery (Maxar / IGIO / Earthstar Geographics)",
+      "author_license": "Esri World Imagery academic research citation",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023 mosaic",
+      "faces": [
+        "Complete roof plan & surrounding Life Sciences campus block"
+      ],
+      "features": "Shows full spatial relationship of LSPS between Lilly Hall (north & east), AAPF (southwest), Life Science Ranges #1-#6 (south), Parking Lot 47 & S Russell St (west), and Parking Lot 46 / Lilly Loading Dock (east).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "nadir_tile_mosaic"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s09_esri_z20_campus_context_mosaic.jpg",
+      "dimensions_px": [
+        1280,
+        1280
+      ],
+      "bytes": 235482,
+      "sha256": "81cf87c244e4be34654329fea71f906bfbc6d5c31632b2348a10504ad66413c5"
+    },
+    {
+      "id": "S10",
+      "title": "Multi-Epoch Indiana GIO Orthophoto Comparison (2005, 2013, 2018, 2023)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "provider": "Indiana Geographic Information Office (2005, 2011-2013, 2018, and 2023 ImageServers)",
+      "author_license": "State of Indiana public domain GIS orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2005, 2013, 2018, 2023",
+      "faces": [
+        "Roof plan",
+        "South Connector pre- vs post-2018 transition",
+        "North & West shadow profiles"
+      ],
+      "features": "Documents 20-year invariance of LSPS's main 2-story envelope, parapet, North Ramp Corridor, and rooftop quad curbs/exhaust layout, while isolating the exact 2017-2018 replacement of Greenhouse Range #2 and the old pitched-glass South Spine by AAPF and the flat-roofed 1-story South Connector.",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1500.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1500.0,
+        "distance_m": 1500.0,
+        "perspective": "multi_epoch_nadir_grid"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s10_multi_epoch_iggio_orthos_2005_2023.jpg",
+      "dimensions_px": [
+        1600,
+        1220
+      ],
+      "bytes": 460650,
+      "sha256": "f54da503bf9002447d2e836d83aaffd4eb77b121cfd939134bc14b146fb6076d"
+    },
+    {
+      "id": "S11",
+      "title": "2018 Indiana Statewide 3DEP QL2 LiDAR DSM and E-W / N-S Elevation Cross-Sections",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+      "secondary_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP Statewide LiDAR 2018 (QL2 COPC)",
+      "author_license": "U.S. Geological Survey / State of Indiana public domain 3DEP elevation data",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04-20 (EPSG:2968 NAD83 HARN Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "faces": [
+        "All roof decks, parapets, sloped ramp bridge, south connector, east chiller skid, neighboring roofs, and perimeter ground grades"
+      ],
+      "features": "55,104-point cloud segmentation establishing perimeter ground datum G_REF = 189.60 m NAVD88 (West Lot 47 = 189.37-189.48 m, North/East asphalt = 189.68-189.74 m), bare flat roof deck = 197.26 m (+7.66 m rel. G_REF), parapet coping = 197.85-197.92 m (+8.25-8.32 m rel. G_REF), sloped 2-story North Ramp Corridor rising from 197.31 m (+7.71 m) at Y=+4 m to 198.56 m (+8.96 m) at Lilly Hall Y=+17.8 m, 1-story South Connector roof = 193.14-194.10 m (+3.54-4.50 m), East chiller skid = +3.70 m, and rooftop exhaust units up to 200.22 m (+2.96 m above deck).",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          0.0,
+          1000.0
+        ],
+        "heading_deg": 0,
+        "height_m": 1000.0,
+        "distance_m": 1000.0,
+        "perspective": "orthographic_dsm_and_sections"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s11_lidar_3dep_2018_dsm_and_sections.jpg",
+      "dimensions_px": [
+        1220,
+        1140
+      ],
+      "bytes": 431346,
+      "sha256": "f147f0dde1afaa1c5e061c1010eaead2d8bd51839e69a30ef8c6b1d9961780e2"
+    },
+    {
+      "id": "S12",
+      "title": "Purdue Official PPDL Access Map (maptoppdl2.jpg) & 2022 Board of Trustees Exhibit A Site Plan",
+      "url": "https://ag.purdue.edu/department/btny/ppdl/contact-us/maptoppdl2.jpg",
+      "secondary_url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/01.%20feb/pfc/LSR%20Phenotyping%20Greenhouse.pdf",
+      "provider": "Purdue University PPDL & Purdue Board of Trustees Physical Facilities Committee",
+      "author_license": "Purdue University public institutional records",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2022-02-04 (BOT Exhibit A) & ca. 2023-2024 (PPDL access map)",
+      "faces": [
+        "East PPDL Entrance location",
+        "Site plan boundaries between LILY, LSPS, AAPF (2017), and LSR Ranges #1-#14"
+      ],
+      "features": "Directly locates the PPDL Reserved Parking sign and East Entrance on the east side of LSPS and documents official Physical Facilities plan boundaries between LSPS, Lilly Hall, AAPF, and Range #1.",
+      "viewpoint": {
+        "position_local_m": [
+          0.0,
+          -40.0,
+          800.0
+        ],
+        "heading_deg": 0,
+        "height_m": 800.0,
+        "distance_m": 800.0,
+        "perspective": "plan_diagram_sheet"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s12_purdue_ppdl_map_and_bot_site_plan.jpg",
+      "dimensions_px": [
+        1600,
+        600
+      ],
+      "bytes": 152117,
+      "sha256": "1a6a7029955a7ecc81401b1348682a46019eb8380a2d00ddc309a2344c42cbd9"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue e-Archives Historical Campus Aerial Obliques (pbuildings:2117 ENE 1978, pbuildings:2088 SSE 1978, pbuildings:1127/2782 2003)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2117",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2088",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections",
+      "author_license": "Copyright Purdue University Libraries",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1978-09-16 (pb:2117), 1978-11-04 (pb:2088), 2003-10-01 (pb:2782), 2003-10-22 (pb:1127)",
+      "faces": [
+        "East & South massing from ENE (pb:2117)",
+        "South massing from SSE (pb:2088)"
+      ],
+      "features": "Multi-directional distant campus aerial obliques confirming low 2-story flat-roofed bar massing tucked immediately south of 3-story Lilly Hall and north of the 6 glass greenhouse ranges.",
+      "viewpoint": {
+        "position_local_m": [
+          280.0,
+          140.0,
+          220.0
+        ],
+        "heading_deg": 240,
+        "height_m": 220.0,
+        "distance_m": 350.0,
+        "perspective": "distant_aerial_oblique_sheet"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s13_earchives_campus_aerial_obliques_1978_2003.jpg",
+      "dimensions_px": [
+        1400,
+        1000
+      ],
+      "bytes": 261033,
+      "sha256": "e95bef8aa65035062e464251f0546141c37e7a856e6f8764024c1648795fdb2a"
+    },
+    {
+      "id": "S14",
+      "title": "Erdy McHenry Architecture Site-Context Photogrammetry Mesh Crop (Secondary Architectural Context \u2014 NOT a Raw Photograph)",
+      "url": "https://em-arc.com/PHENOTYPING-GREENHOUSE",
+      "media_url": "https://freight.cargo.site/t/original/i/f8210f26e0bc8c519f7b3756e1f3d521471d060ad0d549582ef2684e93b01b72/1200_2022-08-23_Street-perspective-02.jpg",
+      "provider": "Erdy McHenry Architecture (LSR Phenotyping Greenhouse Master Plan portfolio)",
+      "author_license": "Erdy McHenry Architecture portfolio visual (explicitly labeled secondary 3D photogrammetry context, never used for uncalibrated material color)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2022-08-23 (master-plan render incorporating pre-2018 aerial photogrammetry mesh of surrounding campus)",
+      "faces": [
+        "South elevation (V08-V09)",
+        "East elevation (V07-V08)",
+        "North Ramp Corridor West face (V03-V04)"
+      ],
+      "features": "Captured 3D aerial photogrammetry mesh of existing LSPS & Lilly Hall in the background of Erdy McHenry's master plan, independently corroborating the 2-story ribbon fenestration on South, punched end-wall windows on East, and 2-story stepped windows on the West face of the North Ramp Corridor. Note: mesh shows older dark roof membrane prior to white TPO re-roofing; current roof is white TPO per S02, S07-S10.",
+      "viewpoint": {
+        "position_local_m": [
+          -65.0,
+          -110.0,
+          95.0
+        ],
+        "heading_deg": 32,
+        "height_m": 95.0,
+        "distance_m": 158.0,
+        "perspective": "aerial_sw_site_photogrammetry_context"
+      },
+      "local_path": "audit/life_science_plant_and_soils_laboratory/second_pass/sources/s14_erdy_mchenry_site_photogrammetry_context.jpg",
+      "dimensions_px": [
+        1459,
+        756
+      ],
+      "bytes": 485322,
+      "sha256": "2cc598fda3ecce5c056db403a962e08ea9043e096f312ebf85d7ed692eab0711"
+    }
+  ],
+  "text_and_vector_records": [
+    {
+      "id": "D01",
+      "title": "Purdue University GIS BuildingShapesZip4 (FID 917 / Live FID 916) + Parking Lots 46/47 + HandicapVehicleSpaces + BldgAccessibleEntry_view (LILY15)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "local_path": "audit/batchC_life_science_plant_soils_official_footprint.json",
+      "retrieval_date": "2026-10-24 / live re-queried 2026-12-08",
+      "notes": "12-vertex WGS84 polygon ring (BLDG_ABBR=LSPS, BUILDING_1=1109, Building_F=4000-WADM-1109, ADDRESS='150 S Russell Street', BUILT=1950-07-01, Elevation=621.4 ftUS = 189.40 m NAVD88). Live query also records Surface Parking Lot 47 ('West of LSPS'), Lot 46 ('East of LSPS Between Greenhouses and LSA'), 13 ADA spaces, and Accessible Entry LILY15 at local (-0.52, +19.10) m where the North Ramp Corridor meets Lilly Hall."
+    },
+    {
+      "id": "D02",
+      "title": "Purdue Office of Emergency Preparedness \u2014 Official LSPS & LILY Building Emergency Plans (BEP)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/lsps/",
+      "secondary_url": "https://www.purdue.edu/operations/emergency-preparedness/lily/",
+      "retrieval_date": "2026-12-08",
+      "source_date": "2026-05-05 (LSPS BEP revision) & 2026-04-07 (LILY BEP revision)",
+      "notes": "Authoritative Purdue structural/program description: 'LSPS is a linear building containing three floors: basement, first and second. The first floor is at street level. It has one main hallway, and the stairwells are at its east and west ends. There is a north fire exit up the ramps on each floor connecting to Lilly Hall. These ramps are at the center of the building. There is a south exit to the greenhouses located in the center of the first floor hallway. The basement is mainly used for storage, and contains many walk-in cold rooms (seed storage, sample storage) and two walk-in freezers (plant tissue and soil core storage). Wet and dry labs occupy most of the rooms on the first and second floors.' Lists PPDL in Rooms 108 & 116, USDA lab in Room 111, AEDs east of Rooms 122 & 217."
+    },
+    {
+      "id": "D03",
+      "title": "Purdue Department of Agronomy \u2014 Background Information: Facilities & Equipment (p. 30) & Research Facilities Page",
+      "url": "https://www.agry.purdue.edu/csrees/bg-facilities.pdf",
+      "secondary_url": "https://ag.purdue.edu/department/agry/research/research-facilities.html",
+      "retrieval_date": "2026-10-24 / 2026-12-08",
+      "notes": "Documents LSPS interior research equipment: 15 large sample dryers, 4 soil grinding units with dust arresters, 1,163 sq ft (108.05 m2) basement walk-in climate-controlled seed-storage room completed 2004, and 790 sq ft long-term seed storage started fall 2008."
+    },
+    {
+      "id": "D04",
+      "title": "Purdue Plant and Pest Diagnostic Laboratory (PPDL) Contact & Parking Instructions",
+      "url": "https://ag.purdue.edu/department/btny/ppdl/contact-us/parking-and-map.html",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms street mailing address '915 Mitch Daniels Boulevard, LSPS 116, West Lafayette IN 47907-2054' and confirms that the Reserved PPDL Visitor parking space and photographed PPDL entrance door (S01) sit on the east side of LSPS near the Lilly Hall loading dock."
+    },
+    {
+      "id": "D05",
+      "title": "Purdue e-Archives Architectural & Historical Records (Walter Scholer Oral History php:1336 & BOT Minutes)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/php/id/1336",
+      "retrieval_date": "2026-12-08",
+      "notes": "Documents Walter Scholer & Associates as architect of the Life Sciences Building complex (begun 1950 with the Plant and Soils Laboratory / Agronomy unit, completed through 1959 and named Lilly Hall of Life Sciences), explaining the shared 6-course Common bond brick, buff Indiana limestone ribbon surrounds, and 4-sash lab bay module."
+    }
+  ]
+}
