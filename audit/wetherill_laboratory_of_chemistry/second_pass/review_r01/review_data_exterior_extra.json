@@ -1,0 +1,160 @@
+{
+ "window_counts": {
+  "method": "Model counts come from horizontal ray sweeps through every window row on the reviewer's cache copy (inspect/inspect_wthr.json via rv_an.py 'win'; glass runs split by window AC units are merged; grey-panel 1st-floor infills counted from the renders), checked on the reviewer's orthographic and close renders named per row. Reference counts come from the photos and CAD sheets named per row, read by the reviewer on enlarged crops (cache inspect/ folder: sergeev_west_ruler.jpg, west1170_A.jpg, w1170_leftstrip.jpg, oep_sw_westface_full.jpg, cad1_westwall_3row.jpg, cad1_eastwall_3row.jpg, se_andrew_east.jpg). Rows: D = 1st floor, C = 2nd, B = 3rd, A = 4th; the 5th floor sits inside the tile roof band (no outer-wall windows in model or references).",
+  "facades": [
+   {
+    "facade": "South (main front)",
+    "row": "A / B / C (each)",
+    "reference": 21,
+    "model": 21,
+    "match": true,
+    "detail": "SW wing 7 + BOYLE end bay 1 + pavilion 5 + BERZELIUS end bay 1 + SE wing 7, in both",
+    "reference_source": "front_full_1600.jpg, front_pavilion_crop.jpg, south_west_wing_7_cols_proof.jpg, oep_wthr_southwest_view.jpg",
+    "view": "cmp_south.jpg (rv_ortho_S, m_far_south)"
+   },
+   {
+    "facade": "South (main front)",
+    "row": "D",
+    "reference": "21 openings (14 wing windows, 2 end bays, pavilion 2 grilled windows + 3 doors)",
+    "model": "21 openings (14 wing grey-panel windows, 2 end bays, pavilion 2 grilled windows + 3 doors)",
+    "match": true,
+    "reference_source": "front_full_1600.jpg, front_pavilion_crop.jpg",
+    "view": "cmp_south.jpg, cmp_portico.jpg"
+   },
+   {
+    "facade": "West",
+    "row": "A / B / C (each)",
+    "reference": "about 19 (14 brick-section windows on a narrow pitch of about 2.9 m + 4 bays between 5 giant Ionic pilasters + 1 SW corner bay); minimum defensible count 17",
+    "model": "12 (y -24.3 ... +27.4 on a 4.4-4.9 m pitch: 4 bays between 5 pilasters + 8 brick-section bays; no SW corner bay, the pilaster row runs to the corner)",
+    "match": false,
+    "detail": "Sergeev 1999 is the only reference that shows the whole west face (NW corner to SW corner): 14 brick-section windows plus 5 in the pilastered section in each upper row, on a smooth perspective series. The 1170 archival photo (the dossier's '14 columns' source) does NOT show the NW end: the facade runs out of the left edge of the frame after 10 brick-section windows. The CAD 1st-floor west wall shows window units on a pitch of about 40 px = 2.8 m. The model has wide brick piers (about 3.2 m) between windows where the reference has narrow piers (about 1.4 m).",
+    "reference_source": "sergeev_1999_june_nw_west.jpg (crop inspect/sergeev_west_ruler.jpg), earchives_pbuildings_1170_west_14cols.jpg panel A (frame cut at the NW end), wthr_floorplan_1.jpg west wall (inspect/cad1_westwall_3row.jpg), oep_wthr_southwest_view.jpg (12 visible before the trees)",
+    "view": "cmp_west.jpg (rv_ortho_W, rv_W_north, rv_W_south)"
+   },
+   {
+    "facade": "West",
+    "row": "D",
+    "reference": "about 19 openings including 2 double doors with overdoor lanterns: 1S05 under a brick-section bay near the NW stair, 1S06 under the 3rd pilastered bay (SW stair)",
+    "model": "12 grey-panel windows, 0 doors, 0 lanterns",
+    "match": false,
+    "reference_source": "earchives_pbuildings_1170_west_14cols.jpg panels A/B, wthr_floorplan_1.jpg (two double-swing doors on the west wall)",
+    "view": "cmp_west.jpg (rv_W_north, rv_W_south)"
+   },
+   {
+    "facade": "East",
+    "row": "A / B / C (each)",
+    "reference": "12-13 visible (south of the Brown link: SE corner bay + about 4 limestone-pier bays with brick strips + 4-5 brick bays = 9-10; north of the link: 3)",
+    "model": "13 (10 on a uniform 3.17 m pitch at y -25.4 ... +3.1; 3 north at y 22.1 / 25.3 / 28.4)",
+    "match": "count within +-1; rhythm and pattern do not match",
+    "detail": "The count is close, but the model uses the uniform south-wing brick-pier pitch over the whole south section; the reference has a distinct SE section (corner bay + wide limestone pier bays with brick strips, the east twin of the west pilaster group) followed by plainer bays.",
+    "reference_source": "southeast_andrew_2019_crop.jpg (inspect/se_andrew_east.jpg: 9-10 windows from the SE corner to the connector), east_door_1s02_and_east_facade_1411.jpg, wthr_floorplan_1.jpg east wall (inspect/cad1_eastwall_3row.jpg), streetview_northeast_connection_2017.jpg",
+    "view": "cmp_east.jpg (rv_ortho_E, rv_E_south, rv_E_north)"
+   },
+   {
+    "facade": "East",
+    "row": "D",
+    "reference": "south of the link 8-9 windows + door 1S02 (about 1.7 m double leaf, lanterns) at bay E-3; link zone: open piered breezeway with door 1H02 + windows; north 3",
+    "model": "south 9 openings + a narrow single door (about 1.0 m, y -19.1) with hood and 2 lanterns; link zone: solid connector stub from grade; north 3 grey panels",
+    "match": false,
+    "reference_source": "east_door_1s02_and_east_facade_1411.jpg, southeast_andrew_2019_crop.jpg, streetview_northeast_connection_2017.jpg (open breezeway), wthr_floorplan_1.jpg",
+    "view": "cmp_east.jpg (rv_E_south, rv_E_north, m_northeast)"
+   },
+   {
+    "facade": "North",
+    "row": "A / B / C (each)",
+    "reference": 23,
+    "model": 23,
+    "match": true,
+    "detail": "NW block 6 + recess 11 + NE block 6",
+    "reference_source": "streetview_north_service_2017.jpg, streetview_northwest_2017.jpg, streetview_northeast_connection_2017.jpg, sergeev_1999_june_nw_west.jpg",
+    "view": "cmp_north.jpg (rv_ortho_N, m_north_service, m_northwest, m_northeast)"
+   },
+   {
+    "facade": "North",
+    "row": "D",
+    "reference": "NW 6 + recess bays (panels, louvers, tall service door, drive-under dock at the east end) + NE 6",
+    "model": "NW 6 + recess 9 bays (panels/louvers/service door) + drive-under dock + NE 6",
+    "match": true,
+    "reference_source": "streetview_north_service_2017.jpg, streetview_northwest_2017.jpg",
+    "view": "cmp_north.jpg (m_north_service, det_dock)"
+   }
+  ],
+  "courts_low_confidence": {
+   "note": "Light-court and WTHR 200 well walls are visible only from the air; no photo shows their windows. The modeler's per-wall CAD transcription (interior_layout.md lines 30-32) disagrees with the model on several walls (e.g. east court: CAD 6/4/4/0 per floor on N/E/S/W vs model 3/4/3/4 on floors 3-5 and none on floor 2), but the CAD upper-floor symbols are ambiguous, so this is recorded as a low-weight item and an uncertainty.",
+   "reference_source": "wthr_floorplan_2..5.jpg, aerial_esri_z20_plain.jpg",
+   "view": "rv_hi_SE, rv_hi_NW, inspect/probe_courts.json"
+  },
+  "summary": "South and North match exactly. The West face is badly wrong: about 19 windows per upper row in the reference (Sergeev 1999 full oblique, CAD 2.8 m pitch) against 12 on a 4.6 m pitch in the model, no SW corner bay, and none of its two 1st-floor doors. The East face count is within one window, but its SE limestone-pier section is replaced by the uniform south-wing brick-pier bay, the 1S02 door is too narrow, and the open Brown-link breezeway is a solid stub. Court walls are low-confidence."
+ },
+ "findings": [
+  {
+   "facade_or_feature": "West facade (rows A-C)",
+   "problem": "12 windows per row on a 4.4-4.9 m pitch with wide brick piers; reference about 19 per row (14 brick-section windows on about 2.9 m with narrow piers + 4 pilastered bays + SW corner bay). No SW corner bay.",
+   "required_correction": "Rebuild the west face from Sergeev 1999 + the CAD 1st-floor wall: SW corner bay, 5 giant Ionic pilasters with 4 bays, then 14 brick-section bays on about 2.8-2.9 m with narrow brick piers, plain brick spandrels with vent grilles, limestone belt only under row A. Do not use the 1170 frame for the total (it is cut at the NW end).",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "West facade (row D doors)",
+   "problem": "Doors 1S05 and 1S06 missing; 12 grey panels only.",
+   "required_correction": "Add both double doors with limestone surrounds and overdoor lanterns: 1S05 in the brick section at the NW stair (about y +6..+8.5), 1S06 under the 3rd pilastered bay at the SW stair, per the 1170 photo and wthr_floorplan_1.",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "East facade SE section",
+   "problem": "Uniform south-wing brick-pier bay (10 x 3.17 m) instead of the SE corner bay + about 4 wide limestone-pier bays with brick strips, then plainer bays.",
+   "required_correction": "Model the SE section as the east twin of the west pilaster group per southeast_andrew_2019 and the 1411 photo; keep 9-10 windows per row south of the link.",
+   "priority": "high"
+  },
+  {
+   "facade_or_feature": "Roof equipment",
+   "problem": "About 10 low boxes, 2 small fans and a short-stack penthouse; nothing reads on the skyline.",
+   "required_correction": "Add the multi-cap exhaust-fan clusters and stack rows visible from the street (oep SW view), the overruns x -14..-9.5 and 9.5..14.5, the duct network and fan clusters from the aerial.",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Brown-link breezeway (east)",
+   "problem": "Connector stub is solid from grade.",
+   "required_correction": "Open the 1st floor under the bridge as a piered breezeway with door 1H02 and its windows.",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "Limestone and brick colour",
+   "problem": "Limestone cool neutral grey; brick 10-25 % too light.",
+   "required_correction": "Warm the limestone to cream-buff (about 210,200,185 sRGB in full light) and darken the brick toward about 130,104,94.",
+   "priority": "medium"
+  },
+  {
+   "facade_or_feature": "East door 1S02",
+   "problem": "About 1.0 m single opening.",
+   "required_correction": "Make it a 1.7 m double-leaf glazed door under the existing hood and lanterns.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Roof membrane and court skylights",
+   "problem": "Light grey membrane; no west-court skylights.",
+   "required_correction": "Dark grey membrane per the aerial; add the west-court skylights.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Portico emblem panels",
+   "problem": "No incised department labels or foliage.",
+   "required_correction": "Add the labels (ANALYTICAL, BIOLOGICAL, ...) and the foliage relief per front_west_wing_panels / front_pavilion_crop; drop the extra key band.",
+   "priority": "low"
+  },
+  {
+   "facade_or_feature": "Court and hall-well walls",
+   "problem": "One uniform pitch on every wall.",
+   "required_correction": "Use the per-wall counts from interior_layout.md lines 30-32 (deviations.md C4).",
+   "priority": "low"
+  }
+ ],
+ "uncertainties": [
+  "West total per row: about 19 (at least 17) rests on one low-resolution full-length oblique (Sergeev 1999) cross-checked with the CAD wall pitch; the modern photos are cut by trees. Even the minimum reading (17) is far from the model's 12.",
+  "The 1170 archival photo is cut at the NW end, so it gives a minimum (10+ brick bays), not a total; the dossier's '14 columns' figure is therefore not a full count.",
+  "Light-court and hall-well windows: no photograph; CAD upper-floor symbols are ambiguous; scored at low weight.",
+  "Door 1S06 is partly hidden by trees in modern photos; its position rests on the 1170 photo and the CAD plan.",
+  "East face north of the link: 3 windows per row visible; one more could be hidden by the connector in the 2017 street view.",
+  "No interior photograph of WTHR 200 exists publicly; its section rests on the Registrar chart, CAD plans and the dossier's derived ceiling height.",
+  "Colour medians are taken from photos under different light; the limestone and brick deductions are kept small for that reason."
+ ]
+}
