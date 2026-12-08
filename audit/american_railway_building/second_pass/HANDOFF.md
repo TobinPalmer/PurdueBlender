@@ -10,15 +10,16 @@ Updated: 2026-12-07 ~22:40Z (after the 22:10Z server restart; the coordinator co
 
 ## State
 
-- **Phase:** fixing (r02 being finalised).
-- **Asset on disk:** still r01. SHA-256 `fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c`.
+- **Phase:** in_review (r02 built and rendered; primary review r02 next).
+- **Asset on disk:** r02. SHA-256 `d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d`, cache copy `cache/american_railway_building/assets/r02_d3daff2cde17.blend`.
+- **r01** (reviewed 8.80): SHA-256 `fbd1abc7cfc26d5d574dfd57b5208c5e0f543494acb6b9e6dbfdff23cf6b135c`.
   - Cache copy: `cache/american_railway_building/assets/r01_fbd1abc7cfc2.blend`.
   - Baseline cache copy: `cache/american_railway_building/assets/r00_baseline_27999a009409.blend` (first pass, graded 8.5).
 - **Commits:** f5a1ecd baseline, a289706 research, e35f9ef research checkpoint, 24c294e dev tools, 072a734 r01, d51b9c9 review_r01 + status, 1dbdf1e r02 WIP, 8265192 pause note, 46e759f5 r02e builder WIP (coordinator commit after the restart). No per-building branch any more: the coordinator pushes committed work straight to master.
 - **Primary review r01** (`review_r01/`, reviewer conversation `7c7f1247-8bdb-4b00-8523-7aa7d4d563e6`): exterior **8.80** (windows 2.65, signature 1.90, proportions 1.95, materials 1.30, consistency 1.00); failed gate `no_unresolved_material_discrepancy`.
 - **interior_status:** provisional `partial`; re-check with cutaways at the end (`tools/interior_cutaways.py`).
 - **Dev builds of r02:** r02c complete (cache `dev/r02c`); r02d partial (build, fresh-open check and S03 only; killed after 3.5 h on an overloaded machine); r02e cancelled while still queued (no outputs).
-- **Final r02 build queued at 22:35Z** as ONE chained main-lane job (brief 4 "Current load"): builder + `tools/chain_rev.py` (fresh-open check -> S03 matched view at scale 1.0 -> all matched/close-up views at scale 0.6 into `cache/.../dev/r02_final` -> the 13 official views into `r02/`), then `package_rev.py r02 --prev r01 --skip-official --skip-matched` (frozen builder copy, comparison JPEGs, `r02/render_meta.json`). If it is lost, re-run exactly that (command in the chain_rev.py header; outputs `r02/`, `r02/fresh_open_check.json`, `cache/.../dev/r02_final`).
+- **Final r02 build** (first queued 22:35Z; that job reached queue position 1 and was killed by the 00:58Z server restart without starting; re-queued 00:58Z; finished 01:55Z, CHAIN_OK, PACKAGE_DONE) as ONE chained main-lane job (brief 4 "Current load"): builder + `tools/chain_rev.py` (fresh-open check -> S03 matched view at scale 1.0 -> all matched/close-up views at scale 0.6 into `cache/.../dev/r02_final` -> the 13 official views into `r02/`), then `package_rev.py r02 --prev r01 --skip-official --skip-matched` (frozen builder copy, comparison JPEGs, `r02/render_meta.json`). If it is lost, re-run exactly that (command in the chain_rev.py header; outputs `r02/`, `r02/fresh_open_check.json`, `cache/.../dev/r02_final`).
 
 ## r02 contents
 
@@ -42,8 +43,8 @@ The tools are in `tools/`. Run them from the working copy, starting with `Set-Lo
 
 ## Next steps
 
-1. When the chained r02 job ends: check BUILD_OK, CHAIN_SUMMARY, `r02/fresh_open_check.json` (SHA = asset = cache copy), the 13 official PNGs, the comparisons and the close-ups; fix defects if any (still r02, not reviewed yet).
-2. Fill in the SHA in `r02/change_log.md`; status.json in_review; commit with `--paths`.
+1. Primary review r02 (`review_r02/`), fresh reviewer, rules 1-13 verbatim.
+2. Iterate (r03...) on its findings.
 3. Fresh primary review (`review_r02/`), with the current reviewer rules 1-13 verbatim (rule 1 includes the think-like-claude line).
 4. Iterate (r03...) until a primary review reaches 9.5 with every gate passing; then a confirmation review; then brief 1.2 / 1.3.
 5. Finish: restore the best confirmed asset byte-for-byte, interior cutaways, README, TODO_handoff, final_report.md (skill section 10), status.json done fields, DONE to the coordinator, FINISHED to the research lead.

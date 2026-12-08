@@ -1,7 +1,7 @@
 # american_railway_building r02: change log
 
 - **Revision:** r02 (exterior-only mode, brief 1.6). Builder: `modular/buildings/second_pass/build_american_railway_building_second_pass.py` (frozen copy `..._second_pass_r02.py`).
-- **Asset SHA-256:** ASSET_SHA_PENDING (cache copy `cache/american_railway_building/assets/r02_<sha12>.blend`).
+- **Asset SHA-256:** `d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d` (cache copy `cache/american_railway_building/assets/r02_d3daff2cde17.blend`). Built 2026-12-08 00:58-01:55Z in one chained job (builder + `tools/chain_rev.py`): fresh-open check [fresh_open_check.json](fresh_open_check.json) (314 objects, 313 meshes, no libraries, no images, 0 objects without material, AssetRoot identity, bounds z 0-9.66), the 13 official views in this folder, matched views and close-ups in `cache/american_railway_building/dev/r02_final/`, comparison sheets in [comparisons/](comparisons/).
 - **Starts from:** the r00 baseline cache copy (SHA check), as r01. Interior objects kept unchanged (291 first-pass objects).
 - **Addresses:** every finding of the r01 primary review ([review_r01/result.json](../review_r01/result.json), exterior 8.80, failed gate `no_unresolved_material_discrepancy`).
 - **Research inputs:** RESEARCH ANSWERS 1-6 of the research lead (`research/second_pass/buildings/american_railway_building/findings_r02_requests.md`, commit 405cde47), sources S10-S16 in [reference_index.json](../reference_index.json). "Answer n.m" below means item m of RESEARCH REQUEST n in that file.
