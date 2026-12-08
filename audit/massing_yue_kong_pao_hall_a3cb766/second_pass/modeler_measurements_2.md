@@ -134,9 +134,20 @@ Either those volumes are misplaced, or the camera is wrong.
   That is about 1-2.5 m at its depth, while the LiDAR puts the west face within +-0.25 m of the model. So I
   read it as a camera-model residual (possibly lens distortion; untested), not as a box A error.
 
-### 11.4 Plan for the matched view (not done yet)
-- Adopt the joint fit (a 0.737, sx -0.0407).
-- Make `camera_fit/PTF_p01_unsqueezed.jpg` by resizing the photo to round(1600 / a) x 833 = 2171 x 833.
-- Render m_ptf01 at 2171 x 833 with Blender lens = lens * a and shift_x = sx, shift_y = sy * a (derivation:
-  the principal point scales with the width, and the vertical focal length in px is unchanged).
-- Until then, m_ptf01 matched renders are valid for the SW wall plane only.
+### 11.4 Matched view m_ptf01 (done 2026-12-07 21:25 EST, before the r02 matched step)
+- Adopted the joint fit (wall + west face + vanishing points). Exact parameters (`ptf_aspect_fit3.py` PARAMS):
+  camera (-14.880, -574.013, 1.252), heading 57.423, pitch = roll = 0, lens 36.840, sx -0.0407, sy 0.16286,
+  a 0.73744. Stored as camera_fit.json record `m_ptf01_aspect` by `ptf_sw/ptf_aspect_record.py` (the record
+  also lists every residual, the vanishing points and the two held-out checks). The old `m_ptf01` record
+  (wall only, a = 1) is kept as history.
+- `camera_fit/PTF_p01_unsqueezed.jpg`: the photo resized (PIL LANCZOS, q92) to round(1600 / 0.73744) x 833 =
+  **2170 x 833** (2171 in the earlier plan came from the rounded a = 0.737).
+- Blender (sensor_fit HORIZONTAL, sensor 36): lens = 36.840 x 1600 / 2170 = 27.163, shift_x = sx = -0.0407,
+  shift_y = 0.16286 x 1600 / 2170 = 0.1201. The fit squeezes x about the shifted principal point
+  (cx = W/2 - sx W), so un-squeezing about the image centre leaves shift_x = sx; Blender shifts are in units
+  of the width, so shift_y scales by 1600 / 2170. Now in `tools/render_matched.py` (m_ptf01).
+- Check (`ptf_sw/ptf_unsq_check.py`): a plain pinhole with these Blender values at 2170 x 833 reproduces
+  the photo picks (x scaled by 2170 / 1600): wall rms 1.72 px (max 3.1 / 3.2 px), west face rms 4.90 px
+  (max 6.1 px), in un-squeezed pixels. This checks the conversion arithmetic against `cam_fit.project`;
+  the Blender render itself is checked when the r02 matched render exists.
+- Box A's held-out residual (+36 px in the squeezed photo, about +49 px un-squeezed) stays unresolved (11.3).

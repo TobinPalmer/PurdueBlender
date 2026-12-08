@@ -26,3 +26,6 @@ read relative paths, so run them from `cache/<id>/scratch`:
 - ptf_vp.py: vanishing point of the siding/coursing lines in a photo region (profile sharpness search).
 - ptf_aspect_fit.py, ptf_aspect_fit2.py, ptf_aspect_proj.py: first fits with a horizontal pixel-aspect factor a.
 - ptf_aspect_fit3.py: joint fit (SW wall points + west-face points + box A siding vanishing points), checks held out.
+- ptf_aspect_record.py: writes the adopted fit to camera_fit.json (`m_ptf01_aspect`, with the Blender values for an
+  un-squeezed render) and makes camera_fit/PTF_p01_unsqueezed.jpg (section 11.4). Runs from any folder.
+- ptf_unsq_check.py: checks those Blender values with a plain pinhole against the photo picks (section 11.4).
