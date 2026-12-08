@@ -1,0 +1,29 @@
+# Coverage Matrix — Purdue Lutheran Ministry (`massing_purdue_lutheran_ministry_5425b3c`)
+
+**Address:** 330 West Fowler Avenue ("The Little Yellow House") · **Queue Rank:** 56 · **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6) · **Updated:** `2026-12-08`
+
+Legend:
+- **OBS-F:** Directly observed in near-frontal / orthogonal street or official photograph
+- **OBS-O:** Observed in oblique photograph or off-nadir 3-inch aerial sliver
+- **AER:** Constrained in georeferenced 3-inch/6-inch IGIO orthophotos (`A1` 2013, `A2` 2018 & 2023) and Esri `z20`
+- **LID:** Directly measured in 2018 USGS 3DEP / Indiana QL2 LiDAR (`D1`, `in2018_30001885_12`, `EPSG:2968` / `NAVD88`)
+- **EST:** Estimated from architectural continuity / functional egress geometry (explicitly labeled)
+- **UNSEEN:** Physically occluded from all public street and aerial viewpoints
+
+| Face / Architectural Volume / Feature | `V1` (2026 S Frontal) | `V2` (2026 W+SW Oblique) | `V3` (2026 SE Oblique) | `P1` (2017 S Close-up) | `P2` / `P3` (2025 Live Steps & Logo) | `A1` / `A2` (2013–2023 3in Orthos) | `D1` / `G1` (2018 LiDAR + OSM) | Overall Evidence Status |
+|---|---|---|---|---|---|---|---|---|
+| **Site Identity, OSM Anchor & Neighbor Separation** | **OBS-F** | **OBS-O** | **OBS-O** | **OBS-F** | **OBS-F** | **AER** | **LID + GIS** | **Verified** (`330 W Fowler Ave`; `326 W Fowler` excluded ~0.85 m E; `400 Northwestern` across W lot) |
+| **3-Volume Massing Subdivision (`S Porch + 2F Main + N Deck Wing`)** | **OBS-F** (S+Main) | **OBS-O** (All 3!) | **OBS-O** (S+Main) | OBS-F | OBS-F | **AER** (All 3) | **LID** (All 3) | **Verified** (`1F S Porch y∈[-7.75,-5.85]`, `2F Main y∈[-5.85,+3.65]`, `1F N Wing y∈[+3.65,+6.06] m`) |
+| **South — 2nd Floor Main Wall (`S2_W1, S2_W2` + Navy Shutters)** | **OBS-F** | **OBS-O** | **OBS-O** (E bay) | **OBS-F** | — | AER (eave) | **LID** (`+6.35 m` eave) | **Verified** (Two `1.12×1.47 m` `1/1` white sash windows at `x=-2.14` & `+1.85 m`, `Z=+4.50..+5.97 m`, `0.38 m` 2-panel louvered navy shutters) |
+| **South — 1-Story Enclosed Front Porch (`Door + Sidelight + Sign + 4-Pane Box Window`)** | **OBS-F** | **OBS-O** | **OBS-O** (E half) | **OBS-F** | **OBS-F** | **AER** | **LID** (`+3.55→+4.18 m`) | **Verified** (Enclosed yellow lap-sided vestibule; left glazed door+sidelight; current house/heart PLM sign + mailbox; right projecting white **4-pane** box window on corbels) |
+| **South — West Entry Stairs, Wood Railings, Cheek Wall & Patio** | **OBS-F** | **OBS-O** | OBS-O (patio) | OBS-F (top rail) | **OBS-F** | **AER** | **LID** (`+1.98 m` rail) | **Verified** (`6-riser` concrete steps `x∈[-3.95,-1.75] m` up to `Z≈+1.08 m` threshold, open vertical-picket wood rails, black cheek wall, ground patio `x>-1.75 m`) |
+| **West — 2-Story Main Wall (`2×2 Shuttered 1/1 Windows + PLM Sign`)** | Shadow glimpse | **OBS-F/O** | — | — | — | **OBS-O** (`A1`) | **LID** (`+6.35 m` eave) | **Verified** (2 bays at `y=+1.45` & `-2.95 m`, `1/1` windows w/ navy shutters on F1 & F2; central white Lutheran Rose `Purdue Lutheran Ministry` sign; gray foundation vent) |
+| **West — 1-Story South Porch Return (`1 Small Window`)** | Shadow | **OBS-F/O** | — | — | — | AER | LID | **Verified (`V2`)** (Single white `~0.68×0.62 m` 2-light window centered at `y≈-6.75 m, Z≈+1.95..+2.57 m`, no shutters) |
+| **West — 1-Story North Rear Wing Wall & Balcony Guardrail** | — | **OBS-F/O** | — | — | — | **AER** (`A1, A2`) | **LID** (`+3.91/+4.97 m`) | **Verified (`V2 + A1 + D1`)** (Windowless yellow lap siding over black foundation; flat deck `Z=+3.91 m`; open picket guardrail to `Z=+4.97 m`) |
+| **East — 1-Story South Porch Return Wall** | **OBS-O** | — | **OBS-O** | — | — | AER | LID | **Verified (`V1 + V3`)** (Solid yellow horizontal lap siding, **0 windows**, white SE corner board, white gutter/downspout, gas meter at foundation) |
+| **East — 2-Story Main Wall & 1-Story Rear Wing (`x ≈ +4.16 m`)** | **OBS-O** (S third) | — | **OBS-O** (S third) | — | — | AER (eave slot) | **LID** (`~0.85 m` gap) | **Partial / Occluded** (Visible southern third `y∈[-5.85,-2.5] m` verified **0 windows**; `y∈[-2.5,+6.06] m` **UNSEEN** inside `~0.85 m` slot next to `326 W Fowler Ave`) |
+| **North — 1-Story Rear Roof Deck, Guardrail, Curb Box & Stair** | — | **OBS-O** (W rail) | — | — | — | **AER** (`A1, A2`) | **LID** (`D1`) | **Verified (`A1 + A2 + D1`)** (`Z=+3.91 m` dark membrane deck, `+4.97 m` guardrail, `+4.67 m` (`0.76 m` high) E sloped skylight/curb box, top landing `y→+7.00 m`, W-to-E stair `x=-0.2→+2.8 m` to grade, NW pad) |
+| **North — 2nd-Floor Wall (`y=+3.65 m`) & 1st-Floor Wall (`y=+6.06 m`)** | — | — | — | — | — | AER (deck alignment) | LID | **Functional Egress [EST] / Wall Unseen** (2F balcony egress door `[EST]` at `x∈[-1.55,-0.65] m` aligned w/ open W deck & stair landing; other N wall openings **UNSEEN**) |
+| **Main Roof, Chimney & Vents** | **OBS-F** | **OBS-O** | **OBS-O** | OBS-F (porch) | **P3** (motif) | **AER** (`A1, A2`) | **LID** (`D1`) | **Verified** (`8.2:12` / `34.4°` 4-sided hipped grey shingle roof, `1.39 m` N–S ridge at `Z=+9.25..+9.35 m`, dual-flue red-brick chimney on W slope to `Z=+9.91 m`, static vents + NW pipe) |
+| **Materials — Yellow Lap Siding, Trim, Navy Shutters, Charcoal Base, Shingles** | **OBS-F** (sun) | **OBS-F/O** (shade) | **OBS-O** (sun) | **OBS-F** (close) | **OBS-F** (overcast) | **AER** (roofs) | — | **Verified across 4 lighting conditions** (sunlit `V1/V3`, open shade `V2`, overcast `P2`, close `P1`) |
+| **Interior (Unscored Presence Note — Brief §1.6)** | Blinds thru glass | Blinds thru glass | Blinds thru glass | Blinds | `img_4056` (cache) | — | — | **Out of Scope (`exterior_only`)** (Keep existing `PLM | illustrative interior` lounge/table; add F2 slab & blind/room backing behind windows so zero voids/leaks show) |

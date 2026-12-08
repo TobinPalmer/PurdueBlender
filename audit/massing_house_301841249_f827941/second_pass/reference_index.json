@@ -1,0 +1,422 @@
+{
+  "building_id": "massing_house_301841249_f827941",
+  "building_name": "Glenwood Cooperative",
+  "rank": 64,
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "sources": [
+    {
+      "id": "GLEN-SV-S26",
+      "provider": "Google Maps Street View (retained from repository dossier research/second_pass/buildings/massing_house_301841249_f827941/sources/streetview/)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.4292582,-86.9170921",
+      "pano_id": "Z6Z3HXdLaFHgsd8xhaDm-g",
+      "author": "Google",
+      "license": "Proprietary Street View capture retained in repository on 2026-10-30 for academic audit",
+      "capture_date": "2026-04",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_south_front.jpg",
+      "sha256": "ab5de41135ceeaf69ed73ec175fd5c27b5bd7fb82c58ac6a2f4260e3b7541634",
+      "resolution_px": [900, 600],
+      "shows_faces": ["south", "roof_south", "east_wing_south_partial"],
+      "shows_features": [
+        "Current post-2024 triangular-gable front portico with barrel-arched soffit and 2 Tuscan columns",
+        "South 2F 6-bay window run (S2-1 paired sash behind branches, S2-2..S2-6 single 1/1 sash with black shutters)",
+        "South 1F 5 window groups + recessed door/sidelights/transom + basement hopper window",
+        "South 3 dormers (2 arched eyebrow dormers + 1 central paired-window shed/box dormer)",
+        "Both red-brown brick chimneys (interior ridge chimney + east-wall chimney)",
+        "1-story East wing recessed south wall and window",
+        "South grass berm, 2-flight concrete steps, and black metal handrails"
+      ],
+      "viewpoint": {
+        "station": "903 W 5th St",
+        "lat": 40.4292582,
+        "lon": -86.9170921,
+        "campus_xy_m": [-287.64, 206.33],
+        "heading_deg": 0.0,
+        "camera_height_m_est": 2.5,
+        "distance_to_wall_m": 15.1
+      },
+      "limitations": "Conifer partially screens SW bay S1-1/S2-1 (resolved with GLEN-FSCL-UND and AXD-SV-SW26); far east edge of 1F East wing cropped."
+    },
+    {
+      "id": "GLEN-SV-S23",
+      "provider": "Google Maps Street View (retained from repository dossier)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.4292582,-86.9170921",
+      "pano_id": "PMF7obsfuKPsv0aRlySOIg",
+      "author": "Google",
+      "license": "Proprietary Street View capture retained in repository on 2026-10-30",
+      "capture_date": "2023-07",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2023_07_south_front_prior_porch.jpg",
+      "sha256": "d0e0d30e7a87af28ed78b4b3272666acd7a950a8b892af4267377d2789f6975d",
+      "resolution_px": [900, 600],
+      "shows_faces": ["south", "roof_south"],
+      "shows_features": [
+        "Pre-August-2024 curved/segmental-arch entry canopy with purple Glenwood plaque (superseded in current 2026 state)",
+        "Direct sunny-daylight comparison of pale/white horizontal lap siding, black shutters, and gray-brown asphalt roof shingles"
+      ],
+      "viewpoint": {
+        "station": "903 W 5th St",
+        "lat": 40.4292582,
+        "lon": -86.9170921,
+        "campus_xy_m": [-287.64, 206.33],
+        "heading_deg": 0.0,
+        "camera_height_m_est": 2.5,
+        "distance_to_wall_m": 15.1
+      },
+      "limitations": "Same camera station as GLEN-SV-S26; shows superseded pre-2024 porch canopy."
+    },
+    {
+      "id": "GLEN-SV-NE26",
+      "provider": "Google Maps Street View (retained from repository dossier)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.4295484,-86.916706",
+      "pano_id": "1h3Ywq1HzNg-ffCeexwJ3w",
+      "author": "Google",
+      "license": "Proprietary Street View capture retained in repository on 2026-10-30",
+      "capture_date": "2026-04",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_ne_east_and_north.jpg",
+      "sha256": "fcb4c2f6ad4cb0ba033594022ce3810e87bc587891b7630dfac228031370c3e9",
+      "resolution_px": [900, 600],
+      "shows_faces": ["east", "east_wing_east", "east_wing_north", "north", "roof_east", "roof_north"],
+      "shows_features": [
+        "1-story East sunroom wing with 3-sided hip roof, multi-mulled East windows, paired North return window, concrete block base, and white vinyl patio fence",
+        "2F East main wall with central red-brown brick chimney breast bearing white-and-purple inverted triangular Glenwood crest, flanked by shuttered 2F windows",
+        "North 3F continuous 15.8 m shed dormer with 6 unshuttered windows in 3 pairs (2+2+2) and white lap-sided East cheek wall",
+        "North 1F and 2F unshuttered window rhythm, North rear pedestrian door with small canopy, brick foundation, utility meters, and yellow parking bollards"
+      ],
+      "viewpoint": {
+        "station": "509 N University St",
+        "lat": 40.4295484,
+        "lon": -86.916706,
+        "campus_xy_m": [-255.12, 238.55],
+        "heading_deg": 270.0,
+        "camera_height_m_est": 2.5,
+        "distance_to_wall_m": 18.0
+      },
+      "limitations": "Bare foreground tree trunk crosses center of 1F East sunroom; steep oblique foreshortens westmost 5 m of North wall."
+    },
+    {
+      "id": "AXD-SV-SW26",
+      "provider": "Google Maps Street View (retained from neighbor dossier origin/master:audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_sw_west_rear.jpg)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=NggPQ2CqFY7QZKzD6UfcXw",
+      "pano_id": "NggPQ2CqFY7QZKzD6UfcXw",
+      "author": "Google",
+      "license": "Proprietary Street View capture retained in repository",
+      "capture_date": "2026-04",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_sw_west_alley.jpg",
+      "sha256": "0c142a6f5a2303fb9894391b8b1c20a0b5ca970d44a1d64bd724a7977cce545e",
+      "resolution_px": [1200, 780],
+      "shows_faces": ["west", "south_west_corner", "roof_west"],
+      "shows_features": [
+        "West hipped attic dormer flush with West wall plane",
+        "Black steel external fire-escape balcony (X-braced railing), stairs, and support posts on north-central West wall",
+        "West alley concrete retaining curb, painted tan-brown foundation band, white horizontal lap siding, and gray utility enclosure",
+        "SW corner shuttered 1F South window (S1-1)"
+      ],
+      "viewpoint": {
+        "station": "W 5th St & West Alley (SW of Glenwood)",
+        "lat": 40.42929,
+        "lon": -86.91736,
+        "campus_xy_m": [-310.2, 209.9],
+        "heading_deg": 25.0,
+        "camera_height_m_est": 2.5,
+        "distance_to_wall_m": 15.5
+      },
+      "limitations": "Flowering ornamental tree screens middle 1F/2F portion of West wall; resolved in combination with AXD-SV-NW26."
+    },
+    {
+      "id": "AXD-SV-NW26",
+      "provider": "Google Maps Street View (retained from neighbor dossier origin/master:audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_nw_west_rear.jpg)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SNKYtjrNLaN0LJmNUfzuNA",
+      "pano_id": "SNKYtjrNLaN0LJmNUfzuNA",
+      "author": "Google",
+      "license": "Proprietary Street View capture retained in repository",
+      "capture_date": "2026-04",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_nw_west_alley.jpg",
+      "sha256": "af75d4dfa6a962b90c38356f9820ae96b13d2e2487b5a04c8fec03d18636bb79",
+      "resolution_px": [1200, 780],
+      "shows_faces": ["west", "north_west_corner", "roof_west"],
+      "shows_features": [
+        "North half of West wall: blank 1F white lap siding, single unshuttered 2F 1/1 window, continuous 2F boxed eave",
+        "West hipped attic dormer above 2F eave and black steel fire escape descending southward across West wall",
+        "NW hip ridge and West cheek of North shed dormer"
+      ],
+      "viewpoint": {
+        "station": "West Alley north of Alpha Xi Delta",
+        "lat": 40.42982,
+        "lon": -86.91735,
+        "campus_xy_m": [-309.4, 268.7],
+        "heading_deg": 168.0,
+        "camera_height_m_est": 2.5,
+        "distance_to_wall_m": 39.0
+      },
+      "limitations": "Distant telephoto/cropped alley view (~39 m); parked truck partially screens lowest 1.5 m at center-west."
+    },
+    {
+      "id": "GLEN-FSCL-UND",
+      "provider": "Purdue University Fraternity, Sorority and Cooperative Life (FSCL)",
+      "url": "https://www.purdue.edu/fscl/images/_hero/fscl-glenwood-hero.jpg",
+      "author": "Purdue University Marketing / FSCL",
+      "license": "Public university web media",
+      "capture_date": "pre-2024 (shows earlier curved porch canopy)",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/purdue_fscl_south_oblique.jpg",
+      "sha256": "db8fb17a97c46c18803632dfe1929ca539495fb58881bb1cde1cee7e577485de",
+      "resolution_px": [1600, 900],
+      "shows_faces": ["south", "roof_south"],
+      "shows_features": [
+        "High-resolution close oblique of South facade from SE lawn",
+        "Confirms Westmost 2F bay S2-1 is a paired double-hung window ([1/1][1/1]) with shutters, above S1-1 shuttered window",
+        "Shows exact sash/mullion profiles, louvered shutter slats, boxed eave soffit, eyebrow dormer arched window muntins, and brick foundation basement hopper window"
+      ],
+      "viewpoint": {
+        "station": "SE front lawn on berm",
+        "lat": 40.42934,
+        "lon": -86.91696,
+        "campus_xy_m": [-276.5, 215.4],
+        "heading_deg": 295.0,
+        "camera_height_m_est": 1.6,
+        "distance_to_wall_m": 6.5
+      },
+      "limitations": "Predates August 2024 porch gable replacement; use for wall/window/dormer/siding details, not current porch roof."
+    },
+    {
+      "id": "GLEN-AG-25",
+      "provider": "Purdue University College of Agriculture (Department of Agricultural Economics)",
+      "url": "https://ag.purdue.edu/department/agecon/undergraduate-program/success-2025-26/cooperation-is-key.html",
+      "author": "Purdue Agriculture",
+      "license": "Public university web article",
+      "capture_date": "ca. 2024-2025",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/purdue_ag_se_corner_and_sign.jpg",
+      "sha256": "e0c1cc22ab40714972431a6524f145009093827f9b191de8be0f7e5499550b92",
+      "resolution_px": [1111, 1468],
+      "shows_faces": ["east_wing_south", "east", "south_east_corner"],
+      "shows_features": [
+        "SE corner yard monument sign ('Glenwood COOPERATIVE SINCE 1939' teal/purple/white oval sign on CMU wall)",
+        "1-story East sunroom South wall (shuttered window, concrete stoop steps, downspout, white vinyl patio fence)",
+        "2F East brick chimney breast with white-framed V/triangle crest tip visible behind branches"
+      ],
+      "viewpoint": {
+        "station": "SE corner at N University St & W 5th St",
+        "lat": 40.42932,
+        "lon": -86.91683,
+        "campus_xy_m": [-265.6, 213.2],
+        "heading_deg": 315.0,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 11.0
+      },
+      "limitations": "Foreground tree trunk and subject partially screen middle height of East wall."
+    },
+    {
+      "id": "GLEN-WEEBLY-S1",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/background-images/1998395029.jpg",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media",
+      "capture_date": "ca. 2018-2019 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_entry_and_east_wing.jpg",
+      "sha256": "992877e3151a877ee9466f3fa5be545f322028896671d095356380f7a0def82c",
+      "resolution_px": [1600, 1200],
+      "shows_faces": ["south", "east_wing_south"],
+      "shows_features": [
+        "High-res frontal view of East half of South facade AND full South wall of 1-story East sunroom wing",
+        "1-story East wing South wall: 2-light horizontal sliding/casement window with right black louvered shutter, concrete stoop at junction, SE downspout",
+        "Red-brown running-bond brick foundation course, basement hopper window below S1-5, gas meter piping, 9-lite entry door + sidelights + transoms"
+      ],
+      "viewpoint": {
+        "station": "South sidewalk at entry stair foot",
+        "lat": 40.42930,
+        "lon": -86.91699,
+        "campus_xy_m": [-279.0, 211.0],
+        "heading_deg": 2.0,
+        "camera_height_m_est": 1.6,
+        "distance_to_wall_m": 10.2
+      },
+      "limitations": "Darkened CSS hero overlay in original upload; predates 2024 porch gable replacement."
+    },
+    {
+      "id": "GLEN-WEEBLY-S2",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/background-images/634838381.jpg",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media",
+      "capture_date": "ca. 2018-2019 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_portico_closeup.jpg",
+      "sha256": "361f4f275838a22ec611def2dc70a102fabb8803392df1e577739f06f241a347",
+      "resolution_px": [1600, 1066],
+      "shows_faces": ["south"],
+      "shows_features": [
+        "Close-up of front door assembly (9-lite glass over 2 vertical panels, sidelights, 3-part transom, '5 0 3' vertical numbers, carriage light)",
+        "Close-up of horizontal lap siding exposure (~18-20 cm course height), shutter louver count, and brick foundation bond"
+      ],
+      "viewpoint": {
+        "station": "South berm in front of entry",
+        "lat": 40.42933,
+        "lon": -86.91700,
+        "campus_xy_m": [-279.9, 214.3],
+        "heading_deg": 0.0,
+        "camera_height_m_est": 1.6,
+        "distance_to_wall_m": 6.8
+      },
+      "limitations": "Shows pre-2024 curved portico entablature; lower porch deck screened by group."
+    },
+    {
+      "id": "GLEN-ORT-23",
+      "provider": "Indiana Geographic Information Office (IGIO) ArcGIS ImageServer (Indiana_2023_Imagery / Indiana_Current_Imagery)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675605,4928515,-9675520,4928580&bboxSR=3857&imageSR=3857&size=1400,1070&format=jpg&f=image",
+      "author": "State of Indiana Orthoimagery Program",
+      "license": "Public domain / IndianaMap open government data",
+      "capture_date": "Spring 2023 (leaf-off, 3-inch / 0.0762 m pixel resolution)",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2023_ortho_3in_clean.jpg",
+      "sha256": "4a22e26e44dd77bdfd17c1d3e7b6f4882c8fec1836bf989df8e9f913b6555bae",
+      "resolution_px": [1400, 1070],
+      "shows_faces": ["roof", "south_oblique_nadir", "site_context"],
+      "shows_features": [
+        "Sharp 7.6 cm/px leaf-off roof plan: 4-sided main hip roof, 3 South dormers (2 eyebrow + 1 box), 15.8 m North shed dormer, West hipped dormer, 1-story East hipped sunroom wing, both chimneys, East fenced patio, West fire-escape landing, North parking lot"
+      ],
+      "viewpoint": {
+        "station": "Nadir orthophoto (slight south-looking sensor angle)",
+        "lat": 40.42944,
+        "lon": -86.91707,
+        "campus_xy_m": [-285.57, 226.22],
+        "heading_deg": 0.0,
+        "camera_height_m_est": null,
+        "distance_to_wall_m": null
+      },
+      "limitations": "Captured Spring 2023 (prior to Aug 2024 front porch roof change, though porch plan footprint at entry walk is unchanged)."
+    },
+    {
+      "id": "GLEN-ORT-23-OVR",
+      "provider": "Derived overlay: IGIO 2023 3-inch Orthophoto + Purdue GIS FID 794 + OSM Way 301841249",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D794&outFields=*&returnGeometry=true&outSR=4326&f=pjson",
+      "author": "IGIO / Purdue GIS / OpenStreetMap contributors",
+      "license": "Public / ODbL",
+      "capture_date": "2023 ortho + 2026-10-30 GIS/OSM",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2023_ortho_footprint_overlay.jpg",
+      "sha256": "0e6c652bd7a9a439db0b8f63944a399b17b44d60c06ccd218f3ecfa32004a811",
+      "resolution_px": [1400, 1070],
+      "shows_faces": ["roof", "footprint"],
+      "shows_features": [
+        "Registered v0..v7 GIS vertices (cyan) and OSM way 301841249 (yellow) confirming v0-v1-v2-v3 = 2.5-story main block and v4-v5-v6-v7 = 1-story East sunroom wing"
+      ],
+      "viewpoint": {
+        "station": "Nadir orthophoto overlay",
+        "lat": 40.42944,
+        "lon": -86.91707,
+        "campus_xy_m": [-285.57, 226.22],
+        "heading_deg": 0.0,
+        "camera_height_m_est": null,
+        "distance_to_wall_m": null
+      },
+      "limitations": "Approximate Web Mercator / campus-XY registration; roof eaves overhang base wall footprint by ~0.42-0.55 m."
+    },
+    {
+      "id": "GLEN-ESRI-Z20",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics, zoom 20 via tools/tiles.py)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/393770/271110",
+      "author": "Esri / Maxar",
+      "license": "Esri World Imagery terms",
+      "capture_date": "Leaf-off aerial mosaic",
+      "retrieval_date": "2026-12-08",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/esri_world_imagery_z20_aerial.jpg",
+      "sha256": "21ab2b1ff727650cd6464a576a5426dbaa181839a34efda7d6c4b8a1f0374602",
+      "resolution_px": [768, 512],
+      "shows_faces": ["roof", "south_oblique_nadir"],
+      "shows_features": [
+        "Independent leaf-off aerial corroborating roof hips, dormers, chimneys, East patio, and West fire escape"
+      ],
+      "viewpoint": {
+        "station": "Zoom-20 tile mosaic",
+        "lat": 40.42944,
+        "lon": -86.91707,
+        "campus_xy_m": [-285.57, 226.22],
+        "heading_deg": 0.0,
+        "camera_height_m_est": null,
+        "distance_to_wall_m": null
+      },
+      "limitations": "Lower native resolution (~0.15 m/px) than GLEN-ORT-23."
+    },
+    {
+      "id": "GLEN-ORT-18",
+      "provider": "Indiana Geographic Information Office ArcGIS ImageServer (Indiana_2018_Imagery)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "author": "State of Indiana Orthoimagery Program",
+      "license": "Public domain / IndianaMap open government data",
+      "capture_date": "2018",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2018_ortho_context.jpg",
+      "sha256": "a71b3a5c10c37ab91f370add0a5ae662703f77c736978a1a991a8b107c5df069",
+      "resolution_px": [1400, 1400],
+      "shows_faces": ["roof", "site_context"],
+      "shows_features": [
+        "Broader block context showing N University St, W 5th St, West alley, and separation from Alpha Xi Delta"
+      ],
+      "viewpoint": {
+        "station": "Nadir orthophoto",
+        "lat": 40.42944,
+        "lon": -86.91707,
+        "campus_xy_m": [-285.57, 226.22],
+        "heading_deg": 0.0,
+        "camera_height_m_est": null,
+        "distance_to_wall_m": null
+      },
+      "limitations": "2018 capture; softer resolution than GLEN-ORT-23."
+    },
+    {
+      "id": "GLEN-LIDAR-18",
+      "provider": "Indiana DNR / USGS 3DEP 2018 LiDAR (Tippecanoe County COPC tile in2018_29951885_12.copc.laz via iDiF at Purdue)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951885_12.copc.laz",
+      "author": "USGS 3DEP / State of Indiana",
+      "license": "Public domain",
+      "capture_date": "2018",
+      "retrieval_date": "2026-10-30",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/lidar_2018_roof_and_sections.jpg",
+      "raw_las_path": "research/second_pass/buildings/massing_house_301841249_f827941/sources/indiana_2018_copc_glenwood_12m_buffer.las",
+      "sha256": "a421119b63f9f423203ab42a84bddf5d05e896230b984ef925108ba3db246c26",
+      "resolution_px": [1500, 1080],
+      "shows_faces": ["roof", "elevations_metric", "site_grade"],
+      "shows_features": [
+        "Measured single/last-return roof plane & dormer elevations above immediate foundation grade z0=190.64 m NAVD88",
+        "Main ridge h=10.02 m (u=5.0..21.0 m), main eaves h=6.49-6.52 m, South/North pitch 33.2 deg, East/West hip pitch ~31 deg",
+        "South central box dormer (u=10.8..16.4 m, eave h=9.03 m), South eyebrow dormers (u=7.25 m & 19.75 m, crest h=8.70-8.85 m)",
+        "North continuous shed dormer (u=5.2..21.0 m, eave h=8.89 m, 13.6 deg slope), West hipped dormer (v=2.6..6.7 m, eave h=8.70 m)",
+        "1-story East sunroom wing hipped roof (eave h=3.40 m, wall plate h=4.40 m), two chimneys (h=11.03 m & 10.85 m), and South berm drop (-1.08 m to 5th St sidewalk)"
+      ],
+      "viewpoint": {
+        "station": "Airborne LiDAR point cloud plan + E-W & S-N sections",
+        "lat": 40.42944,
+        "lon": -86.91707,
+        "campus_xy_m": [-285.57, 226.22],
+        "heading_deg": null,
+        "camera_height_m_est": null,
+        "distance_to_wall_m": null
+      },
+      "limitations": "0.5 ftUS query spacing (~0.4-0.6 m effective point spacing); 2018 acquisition predates 2024 front porch roof replacement."
+    },
+    {
+      "id": "GLEN-PERMIT-24",
+      "provider": "City of West Lafayette Building Commissioner (August 2024 Permit Log, p. 28)",
+      "url": "https://d3n9y02raazwpg.cloudfront.net/westlafayette/66afc9cf-dbcc-11ee-98bb-0050569183fa-cff30912-cddf-4b95-ab44-f6b7a2c8f869-1725452432.pdf",
+      "author": "City of West Lafayette",
+      "license": "Public municipal record",
+      "capture_date": "2024-08-14",
+      "retrieval_date": "2026-10-30",
+      "local_path": "research/second_pass/buildings/massing_house_301841249_f827941/sources/west_lafayette_building_permits_august_2024_page28.pdf",
+      "sha256": "afa39c100722389c05092db56bb6dfeab4a5fe2d905a2e72b1595662db8f21f4",
+      "shows_faces": ["south"],
+      "shows_features": [
+        "Permit #27013 issued 2024-08-14 to Glenwood Co-Op / Heartland Contractors Inc., 503 N University St, parcel 79-07-19-127-060.000-026, scope: 'Place front porch, electrical upgrade, insulation' ($83,000)"
+      ],
+      "viewpoint": null,
+      "limitations": "Tabular permit log only; architectural construction drawings are not published online."
+    }
+  ]
+}

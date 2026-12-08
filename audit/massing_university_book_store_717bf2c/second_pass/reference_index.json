@@ -1,0 +1,625 @@
+{
+  "building_id": "massing_university_book_store_717bf2c",
+  "building_name": "University Book Store",
+  "address": "360 W State Street (main store) & 356 W State Street (east annex, formerly #348), West Lafayette, IN 47906",
+  "compiled_at": "2026-12-08T05:45:00Z",
+  "compiled_by": "Rossen second-pass research agent (addendum section C; exterior-only mode, brief 1.6 & 1.8)",
+  "coordinate_frame": "Building-local metres (local_coordinates=true in manifest.json; placement_origin_xy_m=[306.4291939108263, -351.85244799958355] at Nominatim point 40.4242313, -86.9100869): +X east, +Y north, +Z up above SW Grant/State entrance sidewalk datum (186.975 m NAVD88 = 613.43 US survey ft).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Full-length West (N. Grant Street) facade of University Book Store (leaf-off 5K telephoto)",
+      "url": "https://www.flickr.com/photos/wacamerabuff/55031235923/",
+      "image_url": "https://live.staticflickr.com/65535/55031235923_032152ad71_5k.jpg",
+      "provider": "Flickr",
+      "author": "wacamerabuff",
+      "license": "All Rights Reserved (Flickr public page; downscaled reference snapshot retained for academic review)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2025-12-20 15:30:58",
+      "faces_shown": [
+        "west (entire 35.55 m N. Grant St facade V0->V1: Bays W1-W4, Pilasters WP0-WP4, Doors D_W1 & D_W2, Windows W2a-c & W3a-b, raised W1 parapet)",
+        "southwest_turret (upper cupola & west edge)",
+        "north (NW brick corner return sliver at V0)",
+        "roof (tall rectangular red-brick chimney stack + smaller flue cap above Bay W1)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          256.0,
+          -342.0,
+          1.65
+        ],
+        "heading_deg": 96,
+        "type": "ground frontal"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s01_flickr_55031235923_west_full_2025.jpg",
+      "size_px": [
+        2048,
+        1363
+      ],
+      "original_size_px": [
+        5120,
+        3407
+      ],
+      "bytes": 1032251,
+      "sha256": "f62cd1ab2ce951f59c49d9a73070e6f47533ede82a5af70c10eafcb97d242bf1"
+    },
+    {
+      "id": "S02",
+      "title": "Close frontal view of southern half of West (N. Grant Street) facade & SW Corner Glazed Turret",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=rvc0QR9QDp.jpg",
+      "image_url": "https://s1.localdatacdn.com/in/west-lafayette/2957801/original/rvc0QR9QDp.jpg",
+      "provider": "Loc8NearMe business gallery (Google-credited street-level business photo)",
+      "author": "Uncredited business listing contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-08 (also cited 2026-10-26 in first-pass audit, where street orientation was misidentified as State St)",
+      "capture_date": "c. January 2020 (window poster advertises 'UBS 3 POINT THURSDAY January 2nd, 2020', matching L09 poster in same gallery)",
+      "faces_shown": [
+        "west (Bay W3 Windows W3a-W3b & Door D_W2, Pilaster WP3, Bay W4 UNIVERSITY BOOK STORE brick sign wall, concrete sidewalk retaining curb, Pilaster WP4 + cyma scroll)",
+        "southwest_turret (West glass facet, 45-deg SW chamfer facet, clerestory band, lower octagonal cupola lantern; Rawls Hall visible south across State St at right)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          278.5,
+          -360.5,
+          1.6
+        ],
+        "heading_deg": 88,
+        "type": "ground frontal-oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s02_loc8_west_south_turret_frontal.jpg",
+      "size_px": [
+        2000,
+        1500
+      ],
+      "original_size_px": [
+        2000,
+        1500
+      ],
+      "bytes": 503866,
+      "sha256": "80b74926fa1706ab45dc54f7e1ceeefe589cf61525a16f1003d0632bc17e0010"
+    },
+    {
+      "id": "S03",
+      "title": "Close-up of West (N. Grant Street) Bay W1 raised entrance parapet, Door D_W1, Pilaster WP1 & Window W2a",
+      "url": "https://www.flickr.com/photos/purdueadmissions/4427165647/",
+      "image_url": "https://live.staticflickr.com/4048/4427165647_f59907754f_b.jpg",
+      "provider": "Flickr (Purdue University Admissions official photostream)",
+      "author": "Purdue University Admissions",
+      "license": "Copyright Purdue University (All Rights Reserved on Flickr)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2010-03-01",
+      "faces_shown": [
+        "west (Bay W1 raised EIFS parapet with white UNIVERSITY BOOK STORE letters, 8-panel awning AW_W1, recessed aluminum door D_W1 + transom, Pilaster WP1 on soldier-capped brick base, Window W2a)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          279.0,
+          -334.0,
+          1.6
+        ],
+        "heading_deg": 92,
+        "type": "ground close-up"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s03_flickr_4427165647_west_north_entry_2010.jpg",
+      "size_px": [
+        800,
+        600
+      ],
+      "original_size_px": [
+        800,
+        600
+      ],
+      "bytes": 116658,
+      "sha256": "98913c65725b8d9d8de481e58f35422873aa352b8c3f8838b310c125ce412ab4"
+    },
+    {
+      "id": "S04",
+      "title": "Close frontal view of West (N. Grant Street) Bay W4 running-bond brick wall & UNIVERSITY BOOK STORE serif lettering",
+      "url": "https://www.flickr.com/photos/63905758@N07/5836012320/",
+      "image_url": "https://live.staticflickr.com/3391/5836012320_7026875d55_b.jpg",
+      "provider": "Flickr",
+      "author": "MAXinLafayette",
+      "license": "All Rights Reserved (Flickr public page)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2011-05-12 12:25:39",
+      "faces_shown": [
+        "west (Bay W4 brick bond, mortar color, pin-mounted white serif UNIVERSITY BOOK STORE dimensional letters, concrete retaining curb start)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          285.0,
+          -360.0,
+          1.5
+        ],
+        "heading_deg": 90,
+        "type": "ground close-up"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s04_flickr_5836012320_west_sign_brick_2011.jpg",
+      "size_px": [
+        1024,
+        683
+      ],
+      "original_size_px": [
+        1024,
+        683
+      ],
+      "bytes": 239283,
+      "sha256": "299f3b786915a4fce42e83c442b273b69fa9261bcab82b9e4091d9db24c00f5f"
+    },
+    {
+      "id": "S05",
+      "title": "Under-awning close view along West (N. Grant Street) sidewalk looking North toward Grant Street Parking Garage",
+      "url": "https://www.flickr.com/photos/dashdrum/3117372778/",
+      "image_url": "https://live.staticflickr.com/3291/3117372778_86f418670e_b.jpg",
+      "provider": "Flickr",
+      "author": "Dash Drum (dashdrum)",
+      "license": "All Rights Reserved (Flickr public page)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2008-12-17 13:43:58",
+      "faces_shown": [
+        "west (flat cream underside soffit of Bay W4 awning with recessed circular downlight, open gap at Pilaster WP3, 3D depth of pin-mounted white lettering; Krannert across Grant St at left)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          291.5,
+          -361.5,
+          1.55
+        ],
+        "heading_deg": 355,
+        "type": "ground close-up"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s05_flickr_3117372778_west_soffit_north_2008.jpg",
+      "size_px": [
+        1024,
+        768
+      ],
+      "original_size_px": [
+        1024,
+        768
+      ],
+      "bytes": 123764,
+      "sha256": "edfe9dab2590b853059e08397c6fd4bcdc1d0a6f3e12de0ab56eb11da4237ef6"
+    },
+    {
+      "id": "S06",
+      "title": "Frontal South (W. State Street) elevation of 360 W State St & SW Corner Glazed Turret",
+      "url": "https://www.flickr.com/photos/thoth188/1262058632/",
+      "image_url": "https://live.staticflickr.com/1085/1262058632_88a2b8c85e_o.jpg",
+      "provider": "Flickr",
+      "author": "Shih-Pei Chang (thoth188)",
+      "license": "CC BY-NC-SA 2.0",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2007-08-29 05:31:16",
+      "faces_shown": [
+        "south (entire 360 W State St frontage: SW Turret South & 45-deg facets + cupola, Pilaster SP0 + cyma scroll, Bay S1 display window + 5-panel awning, Pilaster SP1, Bay S2 tall 11-panel entrance canopy + 3 brick steps + splayed storefront & double doors D_S1, Pilaster SP2, Bay S3 UNIVERSITY BOOK STORE brick wall + 11-panel awning, Pilaster SP3; sliver of 356 W State St at far right)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          303.0,
+          -384.5,
+          1.6
+        ],
+        "heading_deg": 2,
+        "type": "ground frontal"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s06_flickr_1262058632_south_frontal_2007.jpg",
+      "size_px": [
+        1024,
+        768
+      ],
+      "original_size_px": [
+        1024,
+        768
+      ],
+      "bytes": 195710,
+      "sha256": "bdf6431580facfb425b6ae08e886c90e531a003ab70967f697c6ea277618c739"
+    },
+    {
+      "id": "S07",
+      "title": "Wide SSW-to-NNE oblique of South (W. State Street) facade showing full SW Turret pyramidal roof, 360 W State St, 356/348 W State St 1F awning & storefront, and 2F brick wing D1",
+      "url": "https://www.flickr.com/photos/blakegumprecht/27284073620/",
+      "image_url": "https://live.staticflickr.com/7628/27284073620_6e93a49cd8_o.jpg",
+      "provider": "Flickr",
+      "author": "Blake Gumprecht",
+      "license": "All Rights Reserved (Flickr public page)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2016-05-27 09:12:45",
+      "faces_shown": [
+        "southwest_turret (full height including standing-seam pyramidal metal cap roof, 2x2 cupola sash, clerestory band, lower showcase)",
+        "south (all of 360 W State St + western bays of 356/348 W State St 1-story wing D2 with lower standing-seam tan awning, splayed aluminum storefront #348, buff brick sill base)",
+        "d1_south_upper (recessed 2-story red-brick south wall of D1 at Y=-9.5 m with wall louver, metal parapet cap, and rooftop HVAC condenser on D2 roof)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          294.5,
+          -383.5,
+          1.65
+        ],
+        "heading_deg": 26,
+        "type": "ground oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s07_flickr_27284073620_south_oblique_356_2016.jpg",
+      "size_px": [
+        1024,
+        708
+      ],
+      "original_size_px": [
+        1024,
+        708
+      ],
+      "bytes": 166693,
+      "sha256": "a9d0e97d5f517817d197223339c28da05cde1c759d2104d4820a3e591f65f114"
+    },
+    {
+      "id": "S08",
+      "title": "Upward close-up of South (W. State Street) Pilaster SP2, tall Bay S2 entrance canopy vs Bay S3 awning soffit, lighting, fire strobe & masonry",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/",
+      "image_url": "https://s4.localdatacdn.com/in/west-lafayette/2957801/original/2S69FzDvYX.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo; downscaled snapshot retained for review",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 2019-2022",
+      "faces_shown": [
+        "south (close-up of Pilaster SP2 sand-textured EIFS finish & soldier-capped brick base, Bay S2 tall canopy flank & splayed glass doorway/transom with square soffit lights, Bay S3 standing-seam ribs, circular soffit lights, red fire-alarm horn/strobe, and white dimensional letters)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          306.5,
+          -370.2,
+          1.5
+        ],
+        "heading_deg": 335,
+        "type": "ground close-up upward oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s08_loc8_south_canopy_soffit_closeup.jpg",
+      "size_px": [
+        1440,
+        1920
+      ],
+      "original_size_px": [
+        1440,
+        1920
+      ],
+      "bytes": 584342,
+      "sha256": "1c11064988e159e6556593148c8e92af278ab54b3287b5bc99bf516bfdfb9b01"
+    },
+    {
+      "id": "S09",
+      "title": "Distant West-to-East view along W. State Street showing full SW Turret silhouette & cupola transparency at sunrise",
+      "url": "https://www.flickr.com/photos/zhellman/15296581719/",
+      "image_url": "https://live.staticflickr.com/3932/15296581719_de9f4b33f2_b.jpg",
+      "provider": "Flickr",
+      "author": "Zach Hellman",
+      "license": "All Rights Reserved (Flickr public page)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2014-10-07",
+      "faces_shown": [
+        "southwest_turret (West silhouette of pyramidal standing-seam cap, see-through multi-sided glazed cupola lantern, clerestory, and lower glass corner opposite Rawls Hall)",
+        "south (distant foreshortened awning line down State St)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          215.0,
+          -372.0,
+          1.65
+        ],
+        "heading_deg": 88,
+        "type": "ground distant"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s09_flickr_15296581719_state_st_turret_silhouette_2014.jpg",
+      "size_px": [
+        1023,
+        685
+      ],
+      "original_size_px": [
+        1023,
+        685
+      ],
+      "bytes": 142285,
+      "sha256": "01f94aa4113e84f899514a1b0d2aeb348e325cb37609add02adc72baef680587"
+    },
+    {
+      "id": "S10",
+      "title": "W. State Street north curb context right in front of University Book Store (post-2018 State Street Redevelopment cycletrack & bus reflection)",
+      "url": "https://commons.wikimedia.org/wiki/File:6002_-_Happy_Hollow_-_10-18-18_-1.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/6002_-_Happy_Hollow_-_10-18-18_-1.jpg",
+      "provider": "Wikimedia Commons",
+      "author": "CobyH17",
+      "license": "CC BY-SA 4.0",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-10-18",
+      "faces_shown": [
+        "site_context (modern W. State Street north sidewalk/cycletrack immediately in front of 360/356 W State St looking SE toward Rawls Hall; UBS standing-seam awning reflected in CityBus window)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          312.5,
+          -369.5,
+          1.6
+        ],
+        "heading_deg": 135,
+        "type": "ground context"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s10_commons_happy_hollow_state_st_context_2018.jpg",
+      "size_px": [
+        2048,
+        1536
+      ],
+      "original_size_px": [
+        3840,
+        2880
+      ],
+      "bytes": 689296,
+      "sha256": "064b62308839cd3ea2b199a0baf56dae71a990bb253917823b1916a0abcc30ad"
+    },
+    {
+      "id": "S11",
+      "title": "Elevated NW aerial oblique from Purdue Memorial Union tower looking NE across Grant St at UBS NW parapet, North white TPO roof strip B, RTUs, Main EPDM roof A & 2-story brick wing D1",
+      "url": "https://www.arsee-engineers.com/images/Parking/Purdue%20Grant%20Street%20Parking%20Garage.jpg",
+      "image_url": "https://www.arsee-engineers.com/images/Parking/Purdue%20Grant%20Street%20Parking%20Garage.jpg",
+      "provider": "ARSEE Engineers, Inc. portfolio (also cited in repo Grant Street Parking Garage audit)",
+      "author": "ARSEE Engineers, Inc.",
+      "license": "Architect/engineer portfolio reference",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 2005-2012 (autumn foliage)",
+      "faces_shown": [
+        "west (Bay W1 raised UNIVERSITY BOOK STORE parapet & back of West EIFS freestanding parapet wall with metal coping)",
+        "north (North low brick parapet wall along V8->V0 with silver sheet-metal coping)",
+        "roof (White TPO/PVC North roof strip B with teal & white packaged HVAC units, internal brick step-wall at Y=+16.4 m, black EPDM main roof A with plumbing vents, and NW corner of 2-story dark red-brick wing D1 with silver metal coping)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          248.0,
+          -285.0,
+          28.0
+        ],
+        "heading_deg": 62,
+        "type": "elevated oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s11_arsee_nw_aerial_parapet_roof_oblique.jpg",
+      "size_px": [
+        1440,
+        1080
+      ],
+      "original_size_px": [
+        1440,
+        1080
+      ],
+      "bytes": 338326,
+      "sha256": "0638d5a52be12ffbab6f6b9f4f159f8564ac5e1401d3b677db8a255fc9f21c6c"
+    },
+    {
+      "id": "S12",
+      "title": "5K photograph of The Varsity (101 Andrew Pl) showing East walls of 356 W State St (1F D2 & 2F D1) at far left edge across Andrew Place",
+      "url": "https://www.flickr.com/photos/eridony/46643440915/",
+      "image_url": "https://live.staticflickr.com/7833/46643440915_a676a855e2_5k.jpg",
+      "provider": "Flickr",
+      "author": "Brandon Bartoszek (Eridony)",
+      "license": "All Rights Reserved (Flickr public page)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-05-28 11:10:26",
+      "faces_shown": [
+        "east (far-left edge x=0..80 px of 5K frame shows East wall V3->V4 of 1-story wing D2 in tan/buff painted CMU block with dark metal coping and a white-framed 2-sash window, plus upper East wall V5->V6 of 2-story wing D1 in pale grey painted masonry with silver metal coping)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          368.0,
+          -379.0,
+          1.65
+        ],
+        "heading_deg": 322,
+        "type": "ground context oblique"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s12_flickr_46643440915_varsity_east_context_2018.jpg",
+      "size_px": [
+        2048,
+        1232
+      ],
+      "original_size_px": [
+        5120,
+        3081
+      ],
+      "bytes": 842585,
+      "sha256": "070a7ec49b8fb5b6b69f13270833f5e873d43aad740912392e170f431f5dfb1b"
+    },
+    {
+      "id": "S13",
+      "title": "Indiana GIO 2023 leaf-off high-resolution orthophoto of University Book Store (360 & 356 W State St)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "image_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-86.91065,40.42388,-86.90945,40.42462&bboxSR=4326&imageSR=3857&size=1600,1300&format=jpg&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (Indiana state government geospatial data)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "faces_shown": [
+        "roof (all 5 sub-volumes A, B, C, D1, D2; pyramidal SW turret cap; West & South tan standing-seam awnings including deeper Bay S2 canopy; all rooftop HVAC units & brick chimney; East parking cutout & NE transformer pad)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          309.0,
+          -349.0,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir orthophoto"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s13_indiana_gio_2023_leafoff_ortho_close.jpg",
+      "size_px": [
+        1600,
+        1300
+      ],
+      "original_size_px": [
+        1600,
+        1300
+      ],
+      "bytes": 167915,
+      "sha256": "939b22be0c37ace5b305d2148672be9e166aa473c98f254d15490158076f191a"
+    },
+    {
+      "id": "S14",
+      "title": "Indiana GIO 2018 high-resolution orthophoto of University Book Store (contemporaneous with 2018 3DEP LiDAR)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "image_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-86.91065,40.42388,-86.90945,40.42462&bboxSR=4326&imageSR=3857&size=1600,1300&format=jpg&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) Statewide Orthophotography",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (Indiana state government geospatial data)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2018",
+      "faces_shown": [
+        "roof (confirms zero structural roof/footprint change between 2018 LiDAR epoch and 2023/2025)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          309.0,
+          -349.0,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir orthophoto"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s14_indiana_gio_2018_ortho_close.jpg",
+      "size_px": [
+        1600,
+        1300
+      ],
+      "original_size_px": [
+        1600,
+        1300
+      ],
+      "bytes": 202978,
+      "sha256": "be6b7ea0569567aa02f40721fce16a0513c45d90a0c662db6d854b2b584da2d3"
+    },
+    {
+      "id": "S15",
+      "title": "Esri World Imagery zoom-20 mosaic with OSM Way 117396621 vertices (V0-V8) and Tippecanoe County Parcel polygons (360 & 356 W State St)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "image_url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/396523/270773",
+      "provider": "Esri World Imagery (Maxar/Earthstar Geographics) + OpenStreetMap + Tippecanoe County GIS",
+      "author": "Derived registration overlay by research agent",
+      "license": "Esri academic/GIS terms + ODbL (OSM) + Public record (Tippecanoe County)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 2022-2023",
+      "faces_shown": [
+        "roof_and_footprint (proves OSM Way 117396621 unites Parcel 79-07-19-282-005.000-026 [360 W State St] and Parcel 79-07-19-282-004.000-026 [356 W State St], both labeled UNIVERSITY BOOKSTORE in county GIS)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          309.0,
+          -349.0,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir registration overlay"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s15_esri_z20_osm_parcel_overlay.jpg",
+      "size_px": [
+        1100,
+        1000
+      ],
+      "original_size_px": [
+        1100,
+        1000
+      ],
+      "bytes": 177279,
+      "sha256": "21fef587fc3e8b61dc8a0627d4e2efdb4f2acc204f11b54f5e108c9d4d41759d"
+    },
+    {
+      "id": "S16",
+      "title": "Indiana 2018 USGS 3DEP QL2 LiDAR DSM plan & E-W / N-S elevation cross-sections",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+      "image_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001880_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP Statewide QL2 LiDAR (2018)",
+      "author": "Derived metric elevation section diagram from native EPSG:2968 point cloud (135,462 pts)",
+      "license": "Public domain (US/Indiana government LiDAR)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018 (Tippecanoe County QL2 acquisition)",
+      "faces_shown": [
+        "elevation_metrics (SW Turret eave 10.95 m / peak 12.71 m, Brick Chimney 8.35 m, W1 raised parapet 7.64 m, standard W/S EIFS parapet 6.98-7.02 m, D1 2F deck 6.75 m / RTUs 7.60 m, Main EPDM deck A 5.15->4.35 m, North TPO roof B 4.66 m / RTUs 5.68 m, SE 1F deck D2 4.06 m, perimeter sidewalk slopes)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          306.4,
+          -351.9,
+          500.0
+        ],
+        "heading_deg": 0,
+        "type": "orthographic LiDAR DSM & sections"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s16_indiana_3dep_2018_lidar_dsm_sections.jpg",
+      "size_px": [
+        1600,
+        1150
+      ],
+      "original_size_px": [
+        1600,
+        1150
+      ],
+      "bytes": 429539,
+      "sha256": "8d1fc8e0ddd33f3171ab1524f8ed450285817e990cdce046bf8e9ba68d0a9c56"
+    },
+    {
+      "id": "S17",
+      "title": "Interior sales floor context photo (for exterior-only through-glazing ceiling/lighting support)",
+      "url": "https://www.loc8nearme.com/indiana/west-lafayette/university-book-store/2957801/gallery/#id=AINaABL3YS.jpg",
+      "image_url": "https://s1.localdatacdn.com/in/west-lafayette/2957801/original/AINaABL3YS.jpg",
+      "provider": "Loc8NearMe business gallery",
+      "author": "Uncredited contributor",
+      "license": "Public business directory gallery photo",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "c. 2019-2021",
+      "faces_shown": [
+        "interior_glazing_context (white acoustic drop ceiling at ~3.35 m with recessed 2x4 fluorescent troffers, pale beige walls, warm wood/black apparel & textbook fixtures visible faintly through storefront windows)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          300.0,
+          -355.0,
+          1.6
+        ],
+        "heading_deg": 45,
+        "type": "interior context (exterior-only glazing reference)"
+      },
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s17_loc8_interior_retail_ceiling_context.jpg",
+      "size_px": [
+        1000,
+        750
+      ],
+      "original_size_px": [
+        1000,
+        750
+      ],
+      "bytes": 132529,
+      "sha256": "a97697e777f3fd5d5896924593f7dca3c33fd2858ea5464e2abde14f4b2ac29c"
+    },
+    {
+      "id": "S18",
+      "title": "OpenStreetMap Way 117396621 v4 building footprint snapshot",
+      "url": "https://api.openstreetmap.org/api/0.6/way/117396621/full.json",
+      "provider": "OpenStreetMap Contributors",
+      "author": "Clarke22 / xoko",
+      "license": "ODbL 1.0",
+      "retrieval_date": "2026-10-26 (re-verified via Overpass API 2026-12-08, still v4)",
+      "capture_date": "2022-10-31T23:34:55Z",
+      "faces_shown": [
+        "footprint_9_vertices (V0..V8 in WGS84 -> project campus & local XY)"
+      ],
+      "local_path": "audit/purdue_university_book_store/osm_way_117396621_full.json"
+    },
+    {
+      "id": "S19",
+      "title": "Tippecanoe County Assessor / Schneider WFS Parcels & Street Addresses (Layers 58, 63, 80)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
+      "provider": "Tippecanoe County GIS / Beacon Schneider Corp",
+      "author": "Tippecanoe County Assessor & Area Plan Commission",
+      "license": "Public government record",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2024-2026 roll (address 356 W State St corrected 2021-12-08)",
+      "faces_shown": [
+        "parcel_identity (confirms Parcel 79-07-19-282-005.000-026 [360 W State St, 8,263.7 sq ft] and Parcel 79-07-19-282-004.000-026 [356 W State St, 7,329.9 sq ft] are both UNIVERSITY BOOKSTORE, ClassCode 429)"
+      ],
+      "local_path": "cache/massing_university_book_store_717bf2c/refs/tippecanoe_wfs_layer_58.json"
+    }
+  ]
+}

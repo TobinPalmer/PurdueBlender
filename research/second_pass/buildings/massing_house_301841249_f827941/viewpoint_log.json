@@ -1,0 +1,195 @@
+{
+  "building_id": "massing_house_301841249_f827941",
+  "building_name": "Glenwood Cooperative",
+  "rank": 64,
+  "updated_at": "2026-12-08",
+  "distinct_camera_positions_count": 9,
+  "note": "Street View yaw rotations from the same panorama ID or re-captures at the exact same station are grouped under one camera position rather than counted as separate viewpoints.",
+  "viewpoints": [
+    {
+      "position_id": "VP-01",
+      "primary_source_id": "GLEN-SV-S26",
+      "related_source_ids": ["GLEN-SV-S23"],
+      "description": "Near-frontal street-level view of South (W 5th St) principal facade across two dates (Jul 2023 pre-renovation canopy vs Apr 2026 triangular-gable portico)",
+      "location_label": "903 W 5th St roadway",
+      "lat": 40.4292582,
+      "lon": -86.9170921,
+      "campus_xy_m": [-287.64, 206.33],
+      "heading_deg": 0.0,
+      "perspective": "frontal",
+      "camera_height_m_est": 2.5,
+      "ground_elevation_note": "Roadway is ~1.15 m below house foundation grade; camera eye is ~1.35 m above house foundation datum (z0)",
+      "distance_m": 15.1,
+      "faces_covered": ["south", "roof_south", "east_wing_south_partial"],
+      "capture_dates": ["2026-04", "2023-07"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_south_front.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/sv_2023_07_south_front_prior_porch.jpg"
+      ],
+      "visibility_limits": "Pine tree partially screens westmost bays S1-1 and S2-1; far east edge of 1-story East sunroom is cropped."
+    },
+    {
+      "position_id": "VP-02",
+      "primary_source_id": "GLEN-FSCL-UND",
+      "related_source_ids": [],
+      "description": "Close upward oblique across South facade from SE front lawn berm",
+      "location_label": "SE front lawn at 503 N University St",
+      "lat": 40.42934,
+      "lon": -86.91696,
+      "campus_xy_m": [-276.5, 215.4],
+      "heading_deg": 295.0,
+      "perspective": "oblique_low_close",
+      "camera_height_m_est": 1.6,
+      "distance_m": 6.5,
+      "faces_covered": ["south", "roof_south"],
+      "capture_dates": ["pre-2024"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/purdue_fscl_south_oblique.jpg"
+      ],
+      "visibility_limits": "Predates Aug 2024 front porch roof alteration; East 1-story wing is behind camera."
+    },
+    {
+      "position_id": "VP-03",
+      "primary_source_id": "GLEN-WEEBLY-S1",
+      "related_source_ids": ["GLEN-WEEBLY-S2"],
+      "description": "Eye-level frontal detail views of South entrance bay, brick foundation/hopper window, and full 1-story East sunroom South wall",
+      "location_label": "South sidewalk / berm foot at entry steps",
+      "lat": 40.42930,
+      "lon": -86.91699,
+      "campus_xy_m": [-279.0, 211.0],
+      "heading_deg": 2.0,
+      "perspective": "frontal_close",
+      "camera_height_m_est": 1.6,
+      "distance_m": 10.2,
+      "faces_covered": ["south", "east_wing_south"],
+      "capture_dates": ["ca. 2018-2019"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_entry_and_east_wing.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_portico_closeup.jpg"
+      ],
+      "visibility_limits": "Covers eastern ~12 m of South elevation and East sunroom south wall; predates 2024 porch gable."
+    },
+    {
+      "position_id": "VP-04",
+      "primary_source_id": "GLEN-AG-25",
+      "related_source_ids": [],
+      "description": "SE corner oblique across Glenwood yard monument sign toward 1-story East sunroom, SE patio fence, and 2F East chimney breast",
+      "location_label": "NW corner of N University St & W 5th St intersection",
+      "lat": 40.42932,
+      "lon": -86.91683,
+      "campus_xy_m": [-265.6, 213.2],
+      "heading_deg": 315.0,
+      "perspective": "oblique_corner",
+      "camera_height_m_est": 1.5,
+      "distance_m": 11.0,
+      "faces_covered": ["east_wing_south", "east", "south_east_corner"],
+      "capture_dates": ["ca. 2024-2025"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/purdue_ag_se_corner_and_sign.jpg"
+      ],
+      "visibility_limits": "Monument sign, person, and deciduous tree trunk partially occlude lower East sunroom and middle East wall."
+    },
+    {
+      "position_id": "VP-05",
+      "primary_source_id": "GLEN-SV-NE26",
+      "related_source_ids": ["GLEN-SV-NE23"],
+      "description": "NE oblique looking West from N University St across East 1-story sunroom, 2F East brick chimney/crest, and full North 1F/2F/3F rear elevation",
+      "location_label": "509 N University St roadway",
+      "lat": 40.4295484,
+      "lon": -86.916706,
+      "campus_xy_m": [-255.12, 238.55],
+      "heading_deg": 270.0,
+      "perspective": "oblique_two_face",
+      "camera_height_m_est": 2.5,
+      "distance_m": 18.0,
+      "faces_covered": ["east", "east_wing_east", "east_wing_north", "north", "roof_east", "roof_north"],
+      "capture_dates": ["2026-04", "2023-07"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_ne_east_and_north.jpg"
+      ],
+      "visibility_limits": "Bare tree trunk bisects East sunroom wall; steep foreshortening on westmost 5 m of North wall."
+    },
+    {
+      "position_id": "VP-06",
+      "primary_source_id": "AXD-SV-SW26",
+      "related_source_ids": [],
+      "description": "SW alley oblique looking NNE across SW corner, West elevation, West hipped dormer, and black steel fire escape",
+      "location_label": "W 5th St at West Alley entrance",
+      "lat": 40.42929,
+      "lon": -86.91736,
+      "campus_xy_m": [-310.2, 209.9],
+      "heading_deg": 25.0,
+      "perspective": "oblique_corner",
+      "camera_height_m_est": 2.5,
+      "distance_m": 15.5,
+      "faces_covered": ["west", "south_west_corner", "roof_west"],
+      "capture_dates": ["2026-04"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_sw_west_alley.jpg"
+      ],
+      "visibility_limits": "Ornamental flowering tree partially screens lower/middle center of West wall."
+    },
+    {
+      "position_id": "VP-07",
+      "primary_source_id": "AXD-SV-NW26",
+      "related_source_ids": [],
+      "description": "NW alley telephoto view looking SSE past Alpha Xi Delta onto north half of Glenwood West wall, 2F window, West hipped dormer, and fire escape",
+      "location_label": "West Alley behind Alpha Xi Delta",
+      "lat": 40.42982,
+      "lon": -86.91735,
+      "campus_xy_m": [-309.4, 268.7],
+      "heading_deg": 168.0,
+      "perspective": "oblique_distant",
+      "camera_height_m_est": 2.5,
+      "distance_m": 39.0,
+      "faces_covered": ["west", "north_west_corner", "roof_west"],
+      "capture_dates": ["2026-04"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_nw_west_alley.jpg"
+      ],
+      "visibility_limits": "Distant ~39 m alley angle; parked pickup screens lower center-west wall below fire-escape landing."
+    },
+    {
+      "position_id": "VP-08",
+      "primary_source_id": "GLEN-ORT-23",
+      "related_source_ids": ["GLEN-ESRI-Z20", "GLEN-ORT-18"],
+      "description": "High-resolution 3-inch (0.0762 m/px) leaf-off overhead orthophoto plus Esri z20 and 2018 orthophotos",
+      "location_label": "Overhead / Nadir",
+      "lat": 40.42944,
+      "lon": -86.91707,
+      "campus_xy_m": [-285.57, 226.22],
+      "heading_deg": 0.0,
+      "perspective": "overhead_orthographic",
+      "camera_height_m_est": null,
+      "distance_m": null,
+      "faces_covered": ["roof", "south_oblique_nadir", "site_context"],
+      "capture_dates": ["2023-04", "2018"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2023_ortho_3in_clean.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/esri_world_imagery_z20_aerial.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2018_ortho_context.jpg"
+      ],
+      "visibility_limits": "Plan/roof geometry only; predates Aug 2024 front porch roof swap."
+    },
+    {
+      "position_id": "VP-09",
+      "primary_source_id": "GLEN-LIDAR-18",
+      "related_source_ids": [],
+      "description": "Airborne 3DEP QL2 LiDAR 3D point cloud (single/last-return roof & dormer plane segmentation + class-2 ground)",
+      "location_label": "Tippecanoe County 3DEP tile in2018_29951885_12",
+      "lat": 40.42944,
+      "lon": -86.91707,
+      "campus_xy_m": [-285.57, 226.22],
+      "heading_deg": null,
+      "perspective": "3d_point_cloud",
+      "camera_height_m_est": null,
+      "distance_m": null,
+      "faces_covered": ["roof", "elevations_metric", "site_grade"],
+      "capture_dates": ["2018"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/lidar_2018_roof_and_sections.jpg"
+      ],
+      "visibility_limits": "~0.4-0.6 m horizontal point spacing; cannot measure window muntins or post-2018 porch roof."
+    }
+  ]
+}

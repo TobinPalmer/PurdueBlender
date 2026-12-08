@@ -1,0 +1,393 @@
+{
+  "building_id": "massing_purdue_lutheran_ministry_5425b3c",
+  "building_name": "Purdue Lutheran Ministry (PLM \u2014 'The Little Yellow House')",
+  "address": "330 West Fowler Avenue, West Lafayette, IN 47906",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "coordinate_frame_note": "Local metres relative to placement_origin_xy_m [345.768593, 45.942800] (centroid of OSM way/860901812 under project equirectangular transform from 40.4274, -86.9137); +X East, +Y North, Z=0 at South front patio / sidewalk grade (186.54 m NAVD88).",
+  "references": [
+    {
+      "id": "V1",
+      "kind": "street_level_photo",
+      "file_meta": {
+        "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_p96xZR5Qx7JJ1MCKPoKlpQ_yaw0.jpg",
+        "bytes": 113509,
+        "sha256": "e75dfb6024a38657e4a95f0c6d498b11a7d616c88091319f322af285715f3088",
+        "width_px": 900,
+        "height_px": 600
+      },
+      "url": "https://www.google.com/maps/@40.427612,-86.9096698,188a,90y,90t/data=!3m7!1e1!3m5!1sp96xZR5Qx7JJ1MCKPoKlpQ!2e0",
+      "provider": "Google Street View (existing repository dossier snapshot, pano p96xZR5Qx7JJ1MCKPoKlpQ)",
+      "author_license": "Provider street-level reference retained in existing 2026-10-30 repository dossier",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "south (complete 2-story main facade and 1-story enclosed front porch)",
+        "east (southern oblique of porch east return and narrow gap to 326 W Fowler Ave)",
+        "west (deep shadow glimpse down west driveway)"
+      ],
+      "features_shown": [
+        "4-sided hipped main roof, south static roof vent, and west-slope red-brick chimney",
+        "Two 2nd-floor 1/1 double-hung windows with dark navy shutters",
+        "1-story enclosed hipped-roof front vestibule in yellow horizontal lap siding",
+        "Glazed white-framed entry door + full-height right sidelight, 6-riser concrete steps, and wood picket railings",
+        "Updated white PLM house/heart sign and black wall mailbox",
+        "Projecting white 4-pane box window on corbel brackets over dark charcoal foundation and concrete patio"
+      ],
+      "interior_spaces_shown": [
+        "Horizontal window blinds behind south 1st- and 2nd-floor glazing; entry foyer glass door reflection"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -3.9,
+          -22.4
+        ],
+        "position_basis": "pano metadata coordinate 40.427612, -86.9096698",
+        "heading_deg": 5.0,
+        "camera_height_m": 2.45,
+        "perspective": "near-frontal south elevation looking due north across W Fowler Ave"
+      }
+    },
+    {
+      "id": "V2",
+      "kind": "street_level_photo",
+      "file_meta": {
+        "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_Ss1pkaQoKLWinLtzPWBBxA_yaw90.jpg",
+        "bytes": 115212,
+        "sha256": "6b2ebc4b5eae6d252589439916de2f3f219935e9f91403f34f1da6ea8a551c29",
+        "width_px": 900,
+        "height_px": 600
+      },
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.42780,-86.90982",
+      "provider": "Google Street View (existing repository dossier snapshot, pano Ss1pkaQoKLWinLtzPWBBxA)",
+      "author_license": "Provider street-level reference retained in existing 2026-10-30 repository dossier",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "west (complete 2-story main block west elevation, 1-story north rear wing west wall, and 1-story south porch west wall)",
+        "south (steep oblique of front stairs/landing and upper windows)"
+      ],
+      "features_shown": [
+        "West 2-story elevation with 2x2 bays of 1/1 double-hung windows and dark navy shutters",
+        "Large rectangular white West wall sign with Lutheran Rose seal and 'Purdue Lutheran Ministry / www.plm.org'",
+        "West-slope red-brick chimney centered above the sign",
+        "1-story North rear wing in yellow lap siding with dark charcoal foundation and rooftop balcony guardrail",
+        "1-story South enclosed porch west wall with single small white 2-light window and wood stair/landing guardrail over black cheek wall",
+        "Dark charcoal foundation with gray rectangular basement vent/block infill beneath north window bay"
+      ],
+      "interior_spaces_shown": [
+        "Faint blinds/curtains behind West 1st- and 2nd-floor windows"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -21.5,
+          -14.0
+        ],
+        "position_basis": "estimated from perspective convergence along W Fowler Ave / Northwestern Ave corner",
+        "heading_deg": 62.0,
+        "camera_height_m": 2.45,
+        "perspective": "three-quarter WSW oblique / near-frontal West elevation looking ENE across west parking lot"
+      }
+    },
+    {
+      "id": "V3",
+      "kind": "street_level_photo",
+      "file_meta": {
+        "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_f_8SoJLQYfaU5IqFa12efw_yaw0.jpg",
+        "bytes": 158786,
+        "sha256": "86f375e1340498de1abd60332121d33293685a84fb592e8f8998d752e90729e4",
+        "width_px": 900,
+        "height_px": 600
+      },
+      "url": "https://www.google.com/maps/@40.4276042,-86.9094332,188a,90y,90t/data=!3m7!1e1!3m5!1sf_8SoJLQYfaU5IqFa12efw!2e0",
+      "provider": "Google Street View (existing repository dossier snapshot, pano f_8SoJLQYfaU5IqFa12efw)",
+      "author_license": "Provider street-level reference retained in existing 2026-10-30 repository dossier",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "south (eastern half of 1st- and 2nd-floor south elevation)",
+        "east (1-story enclosed porch east return and southern end of 2-story east wall beside 326 W Fowler Ave)"
+      ],
+      "features_shown": [
+        "Windowless yellow horizontal-lap-sided east return wall of 1-story enclosed front porch",
+        "Southern bay of 2-story East wall (windowless yellow lap siding, white boxed eave, white gutter/downspout)",
+        "Clear separation (~0.85 m gap) between PLM and neighboring 326 W Fowler Ave house to the east"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "local_xy_m": [
+          16.1,
+          -23.3
+        ],
+        "position_basis": "pano metadata coordinate 40.4276042, -86.9094332",
+        "heading_deg": 325.0,
+        "camera_height_m": 2.45,
+        "perspective": "SE oblique looking NW across W Fowler Ave showing SE corner and neighbor relationship"
+      }
+    },
+    {
+      "id": "P1",
+      "kind": "official_archival_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P1_plm_archived_south_closeup_2017.jpg",
+        "bytes": 309386,
+        "width_px": 1536,
+        "height_px": 922,
+        "sha256": "2c6589a59ed4eb98883ff9654d1cab48f13deb89d9909ad8e580ab30df8b3474"
+      },
+      "url": "https://web.archive.org/web/20240212095923im_/https://plm.org/wp-content/uploads/2017/06/cropped-PLM-House-resized-1536x922.jpg",
+      "original_url": "https://plm.org/wp-content/uploads/2017/06/cropped-PLM-House-resized-1536x922.jpg",
+      "provider": "Purdue Lutheran Ministry official website (preserved by Internet Archive Wayback Machine)",
+      "author_license": "Official Purdue Lutheran Ministry website header photograph; retained for academic reference",
+      "retrieval_date": "2026-10-30 (indexed 2026-12-08)",
+      "capture_date": "ca. 2017-06 (Wayback capture 2024-02-12)",
+      "faces_shown": [
+        "south (close-up of central and upper facade, porch roof, door, sign, and 4-pane window)"
+      ],
+      "features_shown": [
+        "High-resolution lap-siding courses (~0.095-0.102 m exposure), corner boards, and perforated white vinyl soffit",
+        "Two 2nd-floor 1/1 white windows with 2-panel louvered dark navy shutters",
+        "3-tab/architectural shingle slope of 1-story enclosed porch roof and white K-style gutter",
+        "Glazed entry door with pull handle, push bar, hinges, and right full-height glass sidelight",
+        "2017-era LuMin / Purdue Lutheran Ministry sign, wall sconce light, keypad, and dual black mailboxes (330 & 1/2)",
+        "Projecting white 4-pane lower box window (panes 1-3 + left edge of pane 4)"
+      ],
+      "interior_spaces_shown": [
+        "Horizontal blinds behind south windows"
+      ],
+      "viewpoint": {
+        "local_xy_m": [
+          -0.5,
+          -15.5
+        ],
+        "position_basis": "estimated from close frontal perspective",
+        "heading_deg": 0.0,
+        "camera_height_m": 2.2,
+        "perspective": "close near-orthogonal frontal crop looking north at South facade"
+      }
+    },
+    {
+      "id": "P2",
+      "kind": "official_live_photo",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P2_plm_live_front_steps_group_2025.jpg",
+        "bytes": 93894,
+        "width_px": 800,
+        "height_px": 480,
+        "sha256": "b9240d7e1b2056e1b3a379aef32479430af23d214f7e7e8e611e8c6c58ad46a8"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/library/design_assets/img_0624_1.jpg",
+      "page_url": "https://www.plm.org/",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "author_license": "Official Purdue Lutheran Ministry website photograph; downscaled snapshot retained for academic reference",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. 2024-2025",
+      "faces_shown": [
+        "south (close-up of front entry stairs, door/sidelight head, current sign, and box-window left corbel)"
+      ],
+      "features_shown": [
+        "Current white square/rectangular sign with yellow house-and-chimney outline, rainbow watercolor heart/cross, and cursive 'plm.org'",
+        "Clean unlettered glass sidelight beside white-framed entry door",
+        "Perforated white vinyl soffit panels, porch light sconce, and black horizontal mailbox",
+        "White sloped wood support corbel/bracket under the projecting 4-pane window sill apron",
+        "Open vertical-picket wood stair railings with flat top cap rails over concrete steps"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "local_xy_m": [
+          -2.4,
+          -13.0
+        ],
+        "position_basis": "estimated from close eye-level view in front of West entry steps",
+        "heading_deg": 2.0,
+        "camera_height_m": 1.65,
+        "perspective": "close eye-level frontal view looking north up the front entry stairs"
+      }
+    },
+    {
+      "id": "P3",
+      "kind": "official_graphic",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P3_plm_live_rebranded_logo_2025.jpg",
+        "bytes": 84454,
+        "width_px": 1200,
+        "height_px": 1080,
+        "sha256": "9589fd2dbabbda504de0250b6a95a162a46281e9b3666bc9705a545b18e9c3d0"
+      },
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/library/design_assets/plm_logo_horiz_color_1@2x.png",
+      "page_url": "https://www.plm.org/",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "author_license": "Official Purdue Lutheran Ministry brand emblem; composited reference sheet for sign accuracy",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2025",
+      "faces_shown": [
+        "south (current front identity sign artwork)"
+      ],
+      "features_shown": [
+        "Exact vector/raster geometry of the current PLM sign logo ('The Little Yellow House' roofline + left chimney + rainbow cross-heart + 'Purdue LUTHERAN MINISTRY')"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    },
+    {
+      "id": "A1",
+      "kind": "orthophoto_3in",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/A1_igio_2013_3in_ortho_and_shadow_grid.jpg",
+        "bytes": 251101,
+        "width_px": 1450,
+        "height_px": 975,
+        "sha256": "2941c5db404963442f13dbd7aa55a2d4589e64f17865f9428099e36799a8e811"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage?bbox=-9674772.909,4928275.349,-9674702.909,4928345.349&bboxSR=3857&imageSR=3857&size=1400,1400&format=png&interpolation=RSP_BilinearInterpolation&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) \u2014 Indiana_2013_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
+      "author_license": "Public domain State of Indiana orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "faces_shown": [
+        "roof (all 2-story, south porch, and north deck roof surfaces)",
+        "west (slight eastward off-nadir slant resolves both 2x2 window bays and West PLM sign)",
+        "north (resolves 1-story rear roof deck, perimeter guardrail, 0.76m-high east sloped roof curb/skylight box, NW ground pad, and W-to-E exterior stair)"
+      ],
+      "features_shown": [
+        "4-sided hipped architectural-shingle main roof with ~1.35 m N-S ridge",
+        "Dual-flue rectangular brick chimney on West hip facet with concrete cap",
+        "Static slant-back attic vents on South, East, and near-ridge facets + NW plumbing vent stack",
+        "1-story North rear wing flat dark-grey deck, white-top guardrail, 0.76m-high east sloped roof curb/skylight box, and W-to-E exterior rear staircase",
+        "1-story South hipped porch roof and West entry stair rails"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "position_basis": "georeferenced EPSG:3857 state orthophoto (slight ~9 deg eastward off-nadir sensor angle)",
+        "heading_deg": 0.0,
+        "camera_height_m": null,
+        "perspective": "high-resolution 3-inch overhead aerial with slight West-facing oblique relief"
+      }
+    },
+    {
+      "id": "A2",
+      "kind": "orthophoto_comparison",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/A2_igio_2018_2023_and_esri_z20_comparison.jpg",
+        "bytes": 121878,
+        "width_px": 1460,
+        "height_px": 665,
+        "sha256": "5ef097ea3012684ca7b1ebb84a6181e7bb04b7fc218839a3cf6f8bc73664082d"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer & Indiana_2018_Imagery/ImageServer & Esri World_Imagery z20",
+      "provider": "Indiana Geographic Information Office (2018 6-inch & 2023 3-inch) + Esri World Imagery",
+      "author_license": "Public domain State of Indiana orthoimagery + Esri basemap context",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2018 & Spring 2023",
+      "faces_shown": [
+        "roof",
+        "north (rear stair and deck footprint)",
+        "south (patio and entry stair footprint)"
+      ],
+      "features_shown": [
+        "True near-nadir plan verification across 2018 and 2023 confirming unchanged 3-volume massing, hipped roofs, chimney, and rear deck/stair"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "position_basis": "georeferenced EPSG:3857 nadir orthophotos",
+        "heading_deg": 0.0,
+        "camera_height_m": null,
+        "perspective": "nadir overhead orthophoto comparison"
+      }
+    },
+    {
+      "id": "D1",
+      "kind": "lidar_elevation_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/D1_lidar_2018_roof_planes_and_zones.jpg",
+        "bytes": 277759,
+        "width_px": 1560,
+        "height_px": 980,
+        "sha256": "21252a1e5dedfded4c8e7a089753e866b470353040c07cc112c18aa79dbe2193"
+      },
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/tippecanoe/las/in2018_30001885_12.las",
+      "provider": "Purdue iDiF / USGS 3DEP Indiana Statewide QL2 LiDAR (tile in2018_30001885_12, EPSG:2968 / NAVD88 Geoid12B ftUS)",
+      "author_license": "Public domain USGS 3DEP / State of Indiana elevation dataset",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04-20",
+      "faces_shown": [
+        "roof (measured 3D elevations of all roof planes, chimney, deck, guardrail, and stairs)",
+        "site_grade (South patio/sidewalk, West driveway, North lot, East gap)"
+      ],
+      "features_shown": [
+        "321 above-ground building returns: main eaves +6.35 m, short N-S ridge +9.24..+9.35 m (34.4 deg / 8.2:12 hip slopes), chimney +9.91 m, South porch roof +3.55..+4.18 m (21.1 deg), North flat deck +3.91 m, balcony rail +4.97 m, East deck sloped curb/skylight box +4.67 m, N stair descent +3.95 -> +0.53 m"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    },
+    {
+      "id": "D2",
+      "kind": "discrepancy_comparison",
+      "file_meta": {
+        "local_path": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/D2_baseline_vs_evidence_discrepancy_sheet.jpg",
+        "bytes": 270696,
+        "width_px": 1560,
+        "height_px": 1020,
+        "sha256": "0bbdf5dbbe2d55c5fcd91d51e5832b6ccfaaa6c5af4b679e7fe388a78e00fcc5"
+      },
+      "url": "local_derived_comparison",
+      "provider": "Derived comparison of baseline asset 7af28c9b8afe renders (audit/purdue_lutheran_ministry/review_preview*.png) vs V1 & V2",
+      "author_license": "Repository audit comparison artifact",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "faces_shown": [
+        "south",
+        "west",
+        "east",
+        "roof"
+      ],
+      "features_shown": [
+        "Visual side-by-side proof of baseline asset discrepancies against real building photographs"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    }
+  ],
+  "additional_gis_and_text_sources": [
+    {
+      "id": "G1",
+      "provider": "OpenStreetMap Contributors (ODbL), way/860901812",
+      "url": "https://api.openstreetmap.org/api/0.6/way/860901812/full.json",
+      "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/osm_way_860901812_full_2026-10-30.json",
+      "retrieval_date": "2026-10-30",
+      "notes": "4-vertex closed polygon tagged building=church, name='Purdue Lutheran Ministry' (8.37 m E-W x 12.16 m N-S); defines project placement anchor [345.768593, 45.942800]."
+    },
+    {
+      "id": "G2",
+      "provider": "Purdue University ArcGIS BuildingShapesZip4 FeatureServer/0",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&geometry=-86.9100,40.4275,-86.9093,40.4281&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&f=geojson",
+      "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/purdue_gis_plm_area_2026-10-30.geojson",
+      "retrieval_date": "2026-10-30",
+      "notes": "Zero features returned (independent non-university ministry property)."
+    },
+    {
+      "id": "G3",
+      "provider": "Tippecanoe County Assessor GIS MapServer Layers 58, 63, 68, 69, 80",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer/69/query",
+      "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/tippecanoe_330w_fowler_assessor_record_2026-10-30.json",
+      "retrieval_date": "2026-12-08",
+      "notes": "330 W FOWLER AVE (StKey 790719233004000026, Lutz Plat, Wabash Twp): Year_Built=1910, ClassCode=685, FinishLivingArea=1616 sq ft; east neighbor confirmed as 326 W Fowler Ave (Year_Built=1910); west neighbor across lot confirmed as 400 Northwestern Ave (Year_Built=1928)."
+    },
+    {
+      "id": "I1",
+      "provider": "Our Saviour Lutheran Church & Purdue Lutheran Ministry official pages + Purdue Fall 2022 Resource Guide",
+      "url": "https://www.plm.org/ & https://osluth.org/locations/purdue-lutheran-ministry-plm/",
+      "local_path": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/official_plm_location_page_2026-10-26.html",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms identity ('The Little Yellow House', 330 W Fowler Ave, pin 40.4277913, -86.909616), distinct from Our Saviour Lutheran Church (300 W Fowler Ave) and University Lutheran Church (460 Northwestern Ave). Also confirms interior photo img_4056_2.jpg exists in cache (candlelight table on speckled beige/grey tile floor; unscored per exterior-only mode)."
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "building_id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+  "building_name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
+  "address": "14 Waldron Street, West Lafayette, IN 47906",
+  "updated_at": "2026-12-08",
+  "mode": "exterior_only",
+  "sources": [
+    {
+      "id": "REF-01",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=900&h=600&pitch=0&panoid=Ov50qeYVM1LLfbXMiXOb8w&yaw=90",
+      "source_page": "origin/master:research/second_pass/buildings/massing_hillel_36d2ba1/sources/streetview_Ov50qeYVM1LLfbXMiXOb8w_yaw90.jpg",
+      "provider": "Retained repository Google Street View snapshot (pano Ov50qeYVM1LLfbXMiXOb8w, extracted via git show origin/master per AGENT_BRIEF.md section 6)",
+      "author": "Google",
+      "license": "Retained legacy repository reference snapshot",
+      "retrieval_date": "2026-10-30 (extracted from repo origin/master 2026-12-08)",
+      "capture_date": "2017-09",
+      "faces_shown": [
+        "Complete West (Waldron St) elevation from NW corner to SW corner without 2023 south-tree droop",
+        "All 6 West windows (W-1, W-2 north of entry; W-3, W-4, W-5, W-6 south of entry)",
+        "Symmetric 3-bay recessed glazed entry (sidelight | brick pier | paired glass doors + transom | brick pier | sidelight)",
+        "Limestone identification plaque, 4-riser concrete steps, sloped ADA ramp with white steel guardrails, and projecting entry mansard hood"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.9179092,
+          40.4248305
+        ],
+        "campus_xy_m_approx": [
+          -356.99,
+          -285.31
+        ],
+        "heading_deg_approx": 90.67,
+        "height_m_approx": 2.45,
+        "type": "orthogonal ground elevation"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref01_sv_2017_west_orthogonal_yaw90.jpg",
+      "bytes": 138265,
+      "sha256": "5a293d3982f88ae52622ec55c0360616c081ac577feb2c10c638246c15266bce",
+      "dimensions_px": [
+        900,
+        600
+      ]
+    },
+    {
+      "id": "REF-02",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=900&h=600&pitch=0&panoid=iyVJi-tEDx_csjeK3GVwsA&yaw=90",
+      "source_page": "origin/master:research/second_pass/buildings/massing_hillel_36d2ba1/sources/streetview_iyVJi-tEDx_csjeK3GVwsA_yaw90.jpg",
+      "provider": "Retained repository Google Street View snapshot (pano iyVJi-tEDx_csjeK3GVwsA, extracted via git show origin/master per AGENT_BRIEF.md section 6)",
+      "author": "Google",
+      "license": "Retained legacy repository reference snapshot",
+      "retrieval_date": "2026-10-30 (extracted from repo origin/master 2026-12-08)",
+      "capture_date": "2023-07",
+      "faces_shown": [
+        "Current July 2023 orthogonal West (Waldron St) elevation from NW corner to SW corner",
+        "Windows W-1, W-2, W-3, W-4, W-6 (W-5 partially behind small tree), 3-bay recessed entry, plaque, steps, ramp, and north white fence context"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.9179101,
+          40.4248225
+        ],
+        "campus_xy_m_approx": [
+          -357.07,
+          -286.2
+        ],
+        "heading_deg_approx": 90.0,
+        "height_m_approx": 2.45,
+        "type": "orthogonal ground elevation (same pano as REF-03, yaw=90)"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref02_sv_2023_west_orthogonal_yaw90.jpg",
+      "bytes": 164482,
+      "sha256": "d9045bcefbee52f80a6e53491cfd3609a5968d306d3764e62df8b85e9814c124",
+      "dimensions_px": [
+        900,
+        600
+      ]
+    },
+    {
+      "id": "REF-03",
+      "url": "https://www.google.com/maps/@40.4248225,-86.9179101,191a,75y,114.6h,90t",
+      "source_page": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/google_street_view_23_waldron_2023.jpg",
+      "provider": "Retained dossier Google Street View snapshot (pano iyVJi-tEDx_csjeK3GVwsA, yaw=114.6)",
+      "author": "Google",
+      "license": "Retained legacy repository reference snapshot",
+      "retrieval_date": "2026-10-26",
+      "capture_date": "2023-07",
+      "faces_shown": [
+        "Higher-resolution (1024x682) oblique view of West facade recessed entry, north brick cheek wall intercom/fixture, white pipe guardrails, 4-riser concrete steps, plaque, mansard shingles, and scupper/vent"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.9179101,
+          40.4248225
+        ],
+        "campus_xy_m_approx": [
+          -357.07,
+          -286.2
+        ],
+        "heading_deg_approx": 114.6,
+        "height_m_approx": 2.45,
+        "type": "ground oblique (same pano station as REF-02, yaw=114.6)"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref03_sv_2023_west_oblique_v1.jpg",
+      "bytes": 195176,
+      "sha256": "8df492363f851f88c8be2a955161581f5e22b7677a8ee69de51d67dfe867c330",
+      "dimensions_px": [
+        1024,
+        682
+      ]
+    },
+    {
+      "id": "REF-04",
+      "url": "https://www.google.com/maps/@40.4251724,-86.9173697,191a,90y,90t",
+      "source_page": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw202.jpg",
+      "provider": "Retained dossier Google Street View snapshot (917 1st Street station, pano YOHVhoh0qFKfbkmSxmYq2A, yaw=202)",
+      "author": "Google",
+      "license": "Retained legacy repository reference snapshot",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2023-07",
+      "faces_shown": [
+        "Complete North elevation (17.97m): windowless eastern ~11.8m brick run + 1.58m full-height dark-bronze glazed North secondary entrance bay + 4.6m western brick run to NW corner",
+        "Complete East elevation (32.51m) in oblique view: 6 window groups (E-1..E-6), 7 foundation shrubs, NE mansard hip corner, and white-roofed Hillel beyond SE corner"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.9173697,
+          40.4251724
+        ],
+        "campus_xy_m_approx": [
+          -311.21,
+          -247.34
+        ],
+        "heading_deg_approx": 202.35,
+        "height_m_approx": 2.45,
+        "type": "northeast ground oblique across 917 1st St gravel lot"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref04_sv_2023_northeast_oblique_v2_yaw202.jpg",
+      "bytes": 128198,
+      "sha256": "b575ae452b36408cf78efad8bbb4000b4e15cbd2c98c2ec2520a20f7ab614910",
+      "dimensions_px": [
+        900,
+        600
+      ]
+    },
+    {
+      "id": "REF-05",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer/exportImage?bbox=-9675641.29,4927848.87,-9675577.29,4927912.87&bboxSR=3857&imageSR=3857&size=1600,1600&format=jpg&f=image",
+      "source_page": "https://www.indianamap.org/",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap 2023 Leaf-Off Orthophotography (3.05 cm/px) + USGS 3DEP / Indiana Statewide 2018 QL2 LiDAR (in2018_29951885_12.copc.laz)",
+      "author": "State of Indiana IGIO / U.S. Geological Survey",
+      "license": "Public domain (State of Indiana Open Data & U.S. Government)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2023 leaf-off ortho + 2018 QL2 LiDAR (NAVD88 Geoid12B)",
+      "faces_shown": [
+        "Nadir 3.05 cm/px plan of flat dark membrane roof, 17.31m x 31.83m inner metallic coping ring, perimeter sloped dark shingled mansard skirt, 0.50m West entry canopy overhang, 2x3 diamond tapered-insulation roof drains, 2 SE rooftop vents, West concrete ramp/steps/plaza, North/East sidewalks, and South 2-unit HVAC condenser pad",
+        "3,484-point clean LiDAR roof plan and E-W cross-section measuring wall grade 189.39m NAVD88 (z=0.00m), lower mansard eave z=+3.15m, inner flat deck z=+4.11m, and upper coping rim z=+4.15m"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.917573,
+          40.424786
+        ],
+        "campus_xy_m_approx": [
+          -328.49,
+          -290.25
+        ],
+        "heading_deg_approx": 0.0,
+        "height_m_approx": 1500.0,
+        "type": "nadir 3.05 cm/px leaf-off orthophoto + airborne LiDAR section"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref05_indianamap_2023_ortho_and_lidar_section.jpg",
+      "bytes": 245209,
+      "sha256": "b9dfc1cfeea97e4ff4604ae8b7ff2c792fd485e8fa161dabe4e7c0fc0426c866",
+      "dimensions_px": [
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "REF-06",
+      "url": "https://www.google.com/maps/@40.4245476,-86.9179131,191a,90y,90t",
+      "source_page": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_5Lq9rA5K-J4QjYH9TAloYw_yaw45.jpg",
+      "provider": "Retained dossier Google Street View snapshot (8 Waldron Street station, pano 5Lq9rA5K-J4QjYH9TAloYw, yaw=45)",
+      "author": "Google",
+      "license": "Retained legacy repository reference snapshot",
+      "retrieval_date": "2026-10-30",
+      "capture_date": "2023-07",
+      "faces_shown": [
+        "SW corner close oblique: West facade windows W-5 and W-6 with pale precast/limestone sills",
+        "Continuous wrap-around dark shingled mansard skirt + upper bronze/black metal coping & SW corner hip cap",
+        "Western 4.54m of South elevation verified as solid windowless red-brown brick"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.9179131,
+          40.4245476
+        ],
+        "campus_xy_m_approx": [
+          -357.33,
+          -316.72
+        ],
+        "heading_deg_approx": 44.67,
+        "height_m_approx": 2.45,
+        "type": "southwest corner ground oblique"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref06_sv_2023_southwest_corner_v3_yaw45.jpg",
+      "bytes": 176768,
+      "sha256": "b7e2b75272df9ab4083fdbf4a4d4780741d26e0ea13ded078f914bb0e43d99ff",
+      "dimensions_px": [
+        900,
+        600
+      ]
+    },
+    {
+      "id": "REF-07",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer/exportImage?bbox=-9675669.29,4927820.87,-9675549.29,4927940.87&bboxSR=3857&imageSR=3857&size=1200,1200&format=jpg&f=image",
+      "source_page": "https://www.indianamap.org/",
+      "provider": "IndianaMap 2005 Statewide Leaf-Off Color Orthophotography (IGIO)",
+      "author": "State of Indiana IGIO",
+      "license": "Public domain (State of Indiana Open Data)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2005 spring leaf-off",
+      "faces_shown": [
+        "Historical leaf-off nadir verification proving identical 14 Waldron St roof/mansard/6-drain/2-vent/entry-plaza configuration since at least 2005 (prior to 2010 Marriott Hall construction and 917 1st St house demolition)"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.917573,
+          40.424786
+        ],
+        "campus_xy_m_approx": [
+          -328.49,
+          -290.25
+        ],
+        "heading_deg_approx": 0.0,
+        "height_m_approx": 1800.0,
+        "type": "historical leaf-off nadir orthophoto"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref07_indianamap_2005_leafoff_ortho.jpg",
+      "bytes": 299828,
+      "sha256": "8d9af5fe72ce0d059b77ff8b760b827a7b0baee907eb2dbd6f8c8903c1b9f758",
+      "dimensions_px": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "id": "REF-08",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "source_page": "audit/second_pass_rossen_next30/tools/tiles.py (zoom 20)",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics)",
+      "author": "Esri / Maxar",
+      "license": "Esri World Imagery terms of use (academic campus research reference)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2022-2024 leaf-off mosaic",
+      "faces_shown": [
+        "Campus block context showing 14 Waldron St, Waldron St angled parking, 917 1st St north gravel lot, 18-stall east asphalt lot, 12-ft alley, 4-story Marriott Hall (FID 847) to east, and 1-story Hillel (FID 729) to south"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.917573,
+          40.424786
+        ],
+        "campus_xy_m_approx": [
+          -320.0,
+          -290.0
+        ],
+        "heading_deg_approx": 0.0,
+        "height_m_approx": 2000.0,
+        "type": "nadir zoom-20 tile mosaic"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref08_esri_world_imagery_z20_block_context.jpg",
+      "bytes": 260655,
+      "sha256": "0efab2135e3c454ca068b7b36f72427ea61dd8232fed7f376b8a30dab6c20294",
+      "dimensions_px": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "id": "REF-09",
+      "url": "https://www.tippecanoe.in.gov/AgendaCenter/ViewFile/Item/8816?fileID=16761",
+      "source_page": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/adjacent_hillel_minor_subdivision_staff_report_2019.pdf",
+      "provider": "TBird Design Services Corp. (Patrick E. Williams, PLS #20800122) / Tippecanoe County Area Plan Commission S-4850 Sheet V101",
+      "author": "TBird Design Services Corp.",
+      "license": "Public municipal/county planning record",
+      "retrieval_date": "2026-10-30 (cropped 2026-12-08 from repo raster plan_page-2.png)",
+      "capture_date": "2019-05-20 survey plat",
+      "faces_shown": [
+        "PLS-certified parcel & site context for Stockton's Plat Lots 6 & 7 (Corporation of the Presiding Bishop of Church of Jesus Christ of Latter-day Saints, State ID 79-07-19-176-028.000-026, Deed Book 313 Pages 17 & 18)",
+        "1-ft elevation contours (619 ft Waldron gutter -> 620-621 ft West lawn -> 621-622 ft East/South lot lines) and surveyed monument table confirming 132.59 ft parcel width and 12-ft east alley separation"
+      ],
+      "viewpoint": {
+        "wgs84_lon_lat": [
+          -86.917573,
+          40.424786
+        ],
+        "campus_xy_m_approx": [
+          -328.49,
+          -290.25
+        ],
+        "heading_deg_approx": 0.0,
+        "height_m_approx": 0.0,
+        "type": "PLS subdivision survey sketch plan (1 in = 20 ft)"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref09_tbird_2019_certified_survey_lots6_7.jpg",
+      "bytes": 135808,
+      "sha256": "a3de3bd5a80a469b7400c2992deed72e244d84d7847121792aadfcb9203d1166",
+      "dimensions_px": [
+        773,
+        658
+      ]
+    },
+    {
+      "id": "REF-10",
+      "url": "Derived multi-view pixel-ruler & pinhole camera-ray calibration sheet from REF-01, REF-04, and REF-06",
+      "source_page": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/reference_index.json",
+      "provider": "Derived second-pass photogrammetric calibration sheet",
+      "author": "Second-pass research calibration",
+      "license": "Derived reference verification graphic",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2017-09 / 2023-07",
+      "faces_shown": [
+        "Pixel-grid verification of West (W-1..W-6, 3-bay entry, plaque, steps, ramp, canopy hood), North (1.58m secondary glazed entry), East (E-1..E-6), and SW/South (blank western 4.54m brick span)"
+      ],
+      "viewpoint": {
+        "type": "multi-view photogrammetric calibration sheet"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref10_annotated_all_facades_calibration_sheet.jpg",
+      "bytes": 434219,
+      "sha256": "371333b5fdd8688f40eb16a624ba7cdd62c5f475c80cf2c54b903afa09dbfaa1",
+      "dimensions_px": [
+        1584,
+        1514
+      ]
+    },
+    {
+      "id": "REF-11",
+      "url": "https://www.csoarchitects.com/",
+      "source_page": "origin/master:research/second_pass/buildings/massing_marriot_hall_7cd3eb5/sources/cso_marriott_08.jpg",
+      "provider": "CSO Architects (Marriott Hall exterior photograph) + IndianaMap 2023 Ortho + REF-03 comparison",
+      "author": "CSO Architects / State of Indiana IGIO / Google",
+      "license": "Derived target-vs-neighbor roof attribution proof",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2010-2023",
+      "faces_shown": [
+        "Definitive visual & LiDAR (+16.96m ridge) proof that the 'higher reddish roof' visible behind 14 Waldron St in V1 is 4-story Marriott Hall (FID 847, 900 Mitch Daniels Blvd) across the 12-ft east alley, refuting the first-pass asset's fictional raised red secondary gable"
+      ],
+      "viewpoint": {
+        "type": "target-neighbor attribution comparison"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref11_neighbor_marriott_red_roof_proof.jpg",
+      "bytes": 171683,
+      "sha256": "1e5366451060abe0034a676f25aaf43dfbf3cce1ecc474485785ba6642851869",
+      "dimensions_px": [
+        1580,
+        410
+      ]
+    },
+    {
+      "id": "GIS-01",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D779&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "provider": "Purdue University Campus Map / ArcGIS FeatureServer (BuildingShapesZip4)",
+      "author": "Purdue University GIS",
+      "license": "Public university GIS service",
+      "retrieval_date": "2026-10-30 (re-verified live 2026-12-08 as FID 678 / BLDG_ABBR=SOLDS)",
+      "capture_date": "Queried 2026-10-30 & 2026-12-08",
+      "faces_shown": [
+        "Official 4-corner structural wall ring (17.970 m x 32.506 m, 584.14 m^2, bearing 1.41 deg), BUILDING_1=5014, BLDG_ABBR=SOLDS, ADDRESS=14 WALDRON ST., NUM_LEVELS=1, Elevation=622"
+      ],
+      "viewpoint": {
+        "type": "GIS vector footprint"
+      },
+      "local_path": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/purdue_gis_fid779_2026-10-30_wgs84.json",
+      "bytes": 8977,
+      "sha256": "9fd4665951f25e5d3e5c1cd3dbfb5015b250cc75776538dba649cb70706ee03e"
+    },
+    {
+      "id": "OSM-01",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-86.9192,40.4238,-86.9155,40.4258",
+      "source_page": "https://www.openstreetmap.org/way/301838025",
+      "provider": "OpenStreetMap contributors",
+      "author": "OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "faces_shown": [
+        "Independent 4-corner building footprint way/301838025 (14 Waldron Street, The Church of Jesus Christ of Latter-day Saints), plus Waldron St (way/5331816), 12-ft East Alley (way/301838780), Marriott Hall (way/159752224), and Hillel (way/301838026)"
+      ],
+      "viewpoint": {
+        "type": "OSM vector map"
+      },
+      "local_path": null
+    },
+    {
+      "id": "CHURCH-01",
+      "url": "https://local.churchofjesuschrist.org/en/us/in/west-lafayette",
+      "provider": "The Church of Jesus Christ of Latter-day Saints",
+      "author": "The Church of Jesus Christ of Latter-day Saints",
+      "license": "First-party public directory snapshot",
+      "retrieval_date": "2026-10-26",
+      "capture_date": "2026",
+      "faces_shown": [
+        "Confirms 14 Waldron St Institute / Lafayette YSA Ward identity and separates it from the 3224 Jasper St stake/meetinghouse"
+      ],
+      "viewpoint": {
+        "type": "official directory HTML"
+      },
+      "local_path": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/church_location_index.html",
+      "bytes": 68469,
+      "sha256": "3766a0a25076488eb3ad648d62b8c523cf0b0a7c0dd1e73f1cbc3f53bd35603f"
+    }
+  ]
+}

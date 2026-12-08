@@ -1,0 +1,157 @@
+{
+  "building_id": "massing_triangle_fraternity_8477ad9",
+  "coordinate_frame": "campus world coordinates directly (placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above reference perimeter ground Z0 = 188.784 m NAVD88 / 619.37 ftUS)",
+  "footprint_centroid_campus_xy_m": [-289.425, -222.577],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_ESRI_2023",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [-283.0, -220.0, 500.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_north_wing_tpo", "roof_sw_wing_epdm", "roof_nw_garage_shed", "canopy_aframe_roof", "se_terrace_and_sunken_patio", "west_at_grade_pad"],
+      "limitations": "Near-nadir 0.076 m/px leaf-off orthophoto; resolves all roof tiers, HVAC curbs, skylight hatches, walkways, and eave outlines, but not vertical window muntins."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [-283.0, -220.0, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_all_planes", "nw_1story_garage_roof", "reentrant_hyphen_roof", "se_raised_terrace", "se_sunken_walkout_patio", "perimeter_ground"],
+      "limitations": "QL2 point spacing (~0.5 m); measures North Wing roof (+10.55 m, RMSE 0.026 m), SW Wing roof (+8.67 m, RMSE 0.045 m), NW garage (+3.85 m), hyphen (+7.85 m), terrace (+1.20 m), and sunken patio (-2.27 m), not fine wall trim."
+    },
+    {
+      "view_id": "V03_SE_CORNER_HERO_POST2023",
+      "source_id": "S03",
+      "type": "ground_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-261.5, -240.5, 1.6],
+      "compass_bearing_deg": 315.0,
+      "blender_camera_estimate": {
+        "image_size": [1600, 865],
+        "location_xyz_m": [-261.5, -240.5, 1.6],
+        "rotation_euler_xyz_deg": [91.5, 0.0, 45.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 32.0
+      },
+      "faces_covered": ["south_wing_S_E16", "south_wing_SE_step_E15_E14", "south_wing_E_E13", "reentrant_hyphen_E12_canopy", "north_wing_S_E10", "north_wing_E_E09_corner"],
+      "limitations": "Mature locust trees partially screen outer bays and E09; temporary white chapter banner covers upper spandrels of E13 Bays 5-7 (resolved by banner-free V05 and V07). Overcast lighting provides neutral color reference."
+    },
+    {
+      "view_id": "V04_EAST_FRONTAL_UNIV_ST",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-236.0, -217.5, 1.6],
+      "compass_bearing_deg": 270.0,
+      "blender_camera_estimate": {
+        "image_size": [1482, 853],
+        "location_xyz_m": [-236.0, -217.5, 1.6],
+        "rotation_euler_xyz_deg": [92.5, 0.0, 90.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 42.0
+      },
+      "faces_covered": ["north_wing_E_E09_full", "reentrant_hyphen_E12_canopy_frontal", "south_wing_E_E13_full", "east_stairs_and_ada_ramp"],
+      "limitations": "Dusk sky shifts color warmth; small ornamental tree on E09 lawn screens lower-right brick area (verified solid brick above and below). Provides direct 48.27 px/m orthographic calibration on E09."
+    },
+    {
+      "view_id": "V05_SE_CORNER_DUSK_BANNERFREE",
+      "source_id": "S05",
+      "type": "ground_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-263.5, -238.5, 1.5],
+      "compass_bearing_deg": 315.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["south_wing_E_E13_all_8_bays", "reentrant_canopy", "north_wing_S_E10_strips_1_3"],
+      "limitations": "Slightly closer along SE corner axis than V03; dusk interior illumination shifts color, but exposes all 8 bays of E13 with zero banner occlusion."
+    },
+    {
+      "view_id": "V06_SE_LAWN_OBLIQUE_POST2023",
+      "source_id": "S06",
+      "type": "ground_photo",
+      "capture_date": "post-2023",
+      "approx_campus_xyz_m": [-267.0, -234.0, 1.7],
+      "compass_bearing_deg": 312.0,
+      "focal_mm_35mm_equiv": 26.0,
+      "faces_covered": ["south_wing_S_E16_letters", "south_wing_E_E13", "se_sunken_walkout_retaining_wall", "se_raised_terrace", "north_wing_S_E10_strips_1_4"],
+      "limitations": "Wide-angle lens inside street tree line; students in foreground lawn partially overlap lower wall."
+    },
+    {
+      "view_id": "V07_COURTYARD_SUNKEN_WALKOUT_PRE2023",
+      "source_id": "S07",
+      "type": "ground_photo",
+      "capture_date": "pre-2023-04",
+      "approx_campus_xyz_m": [-269.5, -232.0, 1.6],
+      "compass_bearing_deg": 305.0,
+      "blender_camera_estimate": {
+        "image_size": [1200, 900],
+        "location_xyz_m": [-269.5, -232.0, 1.6],
+        "rotation_euler_xyz_deg": [93.0, 0.0, 35.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0
+      },
+      "faces_covered": ["south_wing_E_E13_close", "se_sunken_basement_doors", "reentrant_canopy", "north_wing_S_E10_strips_1_3"],
+      "limitations": "Pre-2023 paint scheme (unpainted tan pilasters, tan CMU base, green canopy roof, cream E10 spandrels); geometry is identical to current condition and yields 0.69 px RMSE homography on E13."
+    },
+    {
+      "view_id": "V08_REENTRANT_WALK_CLOSEUP",
+      "source_id": "S08",
+      "type": "ground_photo",
+      "capture_date": "pre-2023",
+      "approx_campus_xyz_m": [-269.0, -228.5, 1.5],
+      "compass_bearing_deg": 318.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["south_wing_E_E13_bays_3_8", "reentrant_hyphen_E12_window", "aframe_canopy_truss", "north_wing_S_E10_strips_1_3"],
+      "limitations": "Foreground subjects obscure lower terrace rail; upper half gives crisp brick-course and window-mullion detail, including the 2F window on hyphen E12."
+    },
+    {
+      "view_id": "V09_WEST_PARKING_NW_GARAGE",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "contemporary",
+      "approx_campus_xyz_m": [-304.0, -217.5, 1.4],
+      "compass_bearing_deg": 70.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["nw_1story_garage_E05_E04", "sw_wing_W_E03_north_bay"],
+      "limitations": "Tight close-up cropped around NW 1-story garage door, green shed roof eave, and northernmost pilastered window bay of E03; does not cover southern bays of E03 or North Wing E07/E08."
+    },
+    {
+      "view_id": "V10_FLICKR_2015_NW_AERIAL",
+      "source_id": "S10",
+      "type": "oblique_aerial",
+      "capture_date": "2015-09",
+      "approx_campus_xyz_m": [-560.0, 20.0, 280.0],
+      "compass_bearing_deg": 130.0,
+      "focal_mm_35mm_equiv": 85.0,
+      "faces_covered": ["north_wing_N_E08", "north_wing_W_E07", "nw_1story_garage_E05_E06", "sw_wing_W_E03_E19", "roof_both_wings"],
+      "limitations": "Distant airborne crop (~2.5 px/m); clearly establishes solid brick E07, window strips along E08, 4 upper window bays along E03/E19, and white/black roof split, but does not resolve ground-floor service doors or fine sash muntins on N/W faces."
+    },
+    {
+      "view_id": "V11_BCR_2024_EAST_DRONE",
+      "source_id": "S11",
+      "type": "oblique_aerial",
+      "capture_date": "2024",
+      "approx_campus_xyz_m": [-135.0, -205.0, 45.0],
+      "compass_bearing_deg": 258.0,
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": ["se_street_corner_context", "north_parking_lot_context"],
+      "limitations": "Summer street trees along N. University St screen most of Triangle's East and North walls in DJI_0528/0529/0543; verifies SE monument sign and street-corner geometry."
+    },
+    {
+      "view_id": "V12_ARCHIVAL_1969_1972_DEBRIS",
+      "source_id": "S13, S14",
+      "type": "archival_drawing_and_photo",
+      "capture_date": "1969 / 1972",
+      "approx_campus_xyz_m": [-262.0, -239.0, 1.6],
+      "compass_bearing_deg": 315.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["south_wing_S_E16", "south_wing_E_E13", "reentrant_1968_original_entry", "north_wing_S_E10", "north_wing_E_E09"],
+      "limitations": "Pre-1990s terrace/canopy state; confirms original 8-bay E13, 4-strip E10, windowless E16 and E09, and high Delta sign on E09."
+    }
+  ]
+}

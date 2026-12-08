@@ -1,0 +1,410 @@
+{
+  "building_id": "massing_university_book_store_717bf2c",
+  "building_name": "University Book Store",
+  "updated_at": "2026-12-08T05:45:00Z",
+  "frame": "Campus metres (+X east, +Y north) and building-local metres (origin [306.429, -351.852] m, +Z up above 186.975 m NAVD88 SW sidewalk datum). Headings clockwise from +Y north (0=N, 90=E, 180=S, 270=W).",
+  "distinct_camera_positions_count": 15,
+  "viewpoints": [
+    {
+      "id": "S01",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s01_flickr_55031235923_west_full_2025.jpg",
+      "faces": [
+        "west (full 35.55 m N. Grant St facade V0->V1)",
+        "southwest_turret (upper cupola)",
+        "north (NW corner sliver)",
+        "roof (brick chimney stacks)"
+      ],
+      "position_campus_m": [
+        256.0,
+        -342.0,
+        1.65
+      ],
+      "position_local_m": [
+        -50.4,
+        9.9,
+        1.65
+      ],
+      "heading_deg": 96,
+      "pitch_deg": 2,
+      "distance_m": 37.5,
+      "elevation_type": "eye_level",
+      "perspective": "frontal (5120x3407 telephoto; negligible vertical distortion)",
+      "capture_date": "2025-12-20",
+      "limitations": "Three bare street saplings partially cross upper frieze of Bays W2-W4; three parked SUVs overlap lower 1.2 m of brick sill wall under W2a, W3a-D_W2, and W4 (fully exposed in S02, S03, S04)."
+    },
+    {
+      "id": "S02",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s02_loc8_west_south_turret_frontal.jpg",
+      "faces": [
+        "west (Bays W3-W4, Pilasters WP3-WP4, concrete curb)",
+        "southwest_turret (West & SW facets, clerestory, lower cupola)"
+      ],
+      "position_campus_m": [
+        278.5,
+        -360.5,
+        1.6
+      ],
+      "position_local_m": [
+        -27.9,
+        -8.6,
+        1.6
+      ],
+      "heading_deg": 88,
+      "pitch_deg": 7,
+      "distance_m": 14.5,
+      "elevation_type": "eye_level",
+      "perspective": "frontal-oblique (wide-angle lens with slight upward convergence; top peak of turret cupola clipped at upper frame edge)",
+      "capture_date": "c. 2020-01",
+      "limitations": "Cuts off north of Window W3a; clips pyramidal cap of SW turret above cupola sash (resolved by S07 & S09)."
+    },
+    {
+      "id": "S03",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s03_flickr_4427165647_west_north_entry_2010.jpg",
+      "faces": [
+        "west (Bay W1 raised entrance parapet, Door D_W1 + transom, Pilaster WP1, Window W2a)"
+      ],
+      "position_campus_m": [
+        279.0,
+        -334.0,
+        1.6
+      ],
+      "position_local_m": [
+        -27.4,
+        17.9,
+        1.6
+      ],
+      "heading_deg": 92,
+      "pitch_deg": 8,
+      "distance_m": 13.5,
+      "elevation_type": "eye_level",
+      "perspective": "close_frontal",
+      "capture_date": "2010-03-01",
+      "limitations": "Covers northernmost 10 m of West facade only."
+    },
+    {
+      "id": "S04",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s04_flickr_5836012320_west_sign_brick_2011.jpg",
+      "faces": [
+        "west (Bay W4 brick wall, white serif lettering, concrete curb end)"
+      ],
+      "position_campus_m": [
+        285.0,
+        -360.0,
+        1.5
+      ],
+      "position_local_m": [
+        -21.4,
+        -8.1,
+        1.5
+      ],
+      "heading_deg": 90,
+      "pitch_deg": 0,
+      "distance_m": 7.6,
+      "elevation_type": "eye_level",
+      "perspective": "close_frontal",
+      "capture_date": "2011-05-12",
+      "limitations": "Close detail of masonry bond and pin-mounted lettering only; two promotional figures stand in front of central brick courses."
+    },
+    {
+      "id": "S05",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s05_flickr_3117372778_west_soffit_north_2008.jpg",
+      "faces": [
+        "west (under-awning soffit of Bay W4, recessed downlight, gap at Pilaster WP3, letter extrusion depth)"
+      ],
+      "position_campus_m": [
+        291.5,
+        -361.5,
+        1.55
+      ],
+      "position_local_m": [
+        -14.9,
+        -9.6,
+        1.55
+      ],
+      "heading_deg": 355,
+      "pitch_deg": 10,
+      "distance_m": 2.2,
+      "elevation_type": "eye_level",
+      "perspective": "close_oblique",
+      "capture_date": "2008-12-17",
+      "limitations": "Foreground pedestrian selfie obscures center of frame; useful specifically for soffit plane, recessed can light, and 3D letter thickness."
+    },
+    {
+      "id": "S06",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s06_flickr_1262058632_south_frontal_2007.jpg",
+      "faces": [
+        "south (full 360 W State St frontage: SW Turret, Pilasters SP0-SP3, Bays S1-S3, splayed entrance & steps)",
+        "southwest_turret (SW & S facets + cupola)"
+      ],
+      "position_campus_m": [
+        303.0,
+        -384.5,
+        1.6
+      ],
+      "position_local_m": [
+        -3.4,
+        -32.6,
+        1.6
+      ],
+      "heading_deg": 2,
+      "pitch_deg": 6,
+      "distance_m": 16.5,
+      "elevation_type": "eye_level",
+      "perspective": "frontal",
+      "capture_date": "2007-08-29",
+      "limitations": "Clips pyramidal roof peak of SW turret at top-left; stops just east of Pilaster SP3 at the 360/356 W State St boundary (both resolved by S07)."
+    },
+    {
+      "id": "S07",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s07_flickr_27284073620_south_oblique_356_2016.jpg",
+      "faces": [
+        "southwest_turret (complete height with pyramidal standing-seam roof)",
+        "south (all of 360 W State St + western #348 storefront & awning of 356 W State St)",
+        "d1_south_upper (recessed 2-story brick south wall, louver & rooftop AC)"
+      ],
+      "position_campus_m": [
+        294.5,
+        -383.5,
+        1.65
+      ],
+      "position_local_m": [
+        -11.9,
+        -31.6,
+        1.65
+      ],
+      "heading_deg": 26,
+      "pitch_deg": 8,
+      "distance_m": 18.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique",
+      "capture_date": "2016-05-27",
+      "limitations": "Right frame edge cuts off inside the #348/356 W State St doorway, leaving the eastern ~10 m of D2 South wall unseen from street level; street lamp pole overlaps 'U'/'B' of Bay S3 sign."
+    },
+    {
+      "id": "S08",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s08_loc8_south_canopy_soffit_closeup.jpg",
+      "faces": [
+        "south (Pilaster SP2, Bay S2 tall canopy flank & splayed glass door/transom, Bay S3 standing-seam awning soffit, can lights, fire strobe, brick & EIFS textures)"
+      ],
+      "position_campus_m": [
+        306.5,
+        -370.2,
+        1.5
+      ],
+      "position_local_m": [
+        0.1,
+        -18.3,
+        1.5
+      ],
+      "heading_deg": 335,
+      "pitch_deg": 28,
+      "distance_m": 3.0,
+      "elevation_type": "low_upward",
+      "perspective": "close_oblique",
+      "capture_date": "c. 2019-2022",
+      "limitations": "Close upward detail shot of central South junction only."
+    },
+    {
+      "id": "S09",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s09_flickr_15296581719_state_st_turret_silhouette_2014.jpg",
+      "faces": [
+        "southwest_turret (West & NW cupola facets, pyramidal cap silhouette, transparency through cupola)",
+        "west (southern corner obscured by trees)"
+      ],
+      "position_campus_m": [
+        215.0,
+        -372.0,
+        1.65
+      ],
+      "position_local_m": [
+        -91.4,
+        -20.1,
+        1.65
+      ],
+      "heading_deg": 88,
+      "pitch_deg": 3,
+      "distance_m": 78.0,
+      "elevation_type": "eye_level",
+      "perspective": "distant_silhouette",
+      "capture_date": "2014-10-07",
+      "limitations": "Signal mast pole partially crosses center of turret; sunrise backlight."
+    },
+    {
+      "id": "S10",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s10_commons_happy_hollow_state_st_context_2018.jpg",
+      "faces": [
+        "site_context (W. State Street north sidewalk/cycletrack in front of UBS, awning reflection in bus window)"
+      ],
+      "position_campus_m": [
+        312.5,
+        -369.5,
+        1.6
+      ],
+      "position_local_m": [
+        6.1,
+        -17.6,
+        1.6
+      ],
+      "heading_deg": 135,
+      "pitch_deg": -2,
+      "distance_m": 4.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique_context",
+      "capture_date": "2018-10-18",
+      "limitations": "Looks SE away from UBS facade; confirms post-2018 cycletrack curb context and reflected awning."
+    },
+    {
+      "id": "S11",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s11_arsee_nw_aerial_parapet_roof_oblique.jpg",
+      "faces": [
+        "west (Bay W1 raised parapet & rear of freestanding EIFS parapet)",
+        "north (V8->V0 brick parapet & metal coping)",
+        "roof (North white TPO roof B + 2 RTUs, internal step wall, black EPDM main roof A, NW corner of 2F brick wing D1)"
+      ],
+      "position_campus_m": [
+        248.0,
+        -285.0,
+        28.0
+      ],
+      "position_local_m": [
+        -58.4,
+        66.9,
+        28.0
+      ],
+      "heading_deg": 148,
+      "pitch_deg": -24,
+      "distance_m": 65.0,
+      "elevation_type": "elevated_oblique",
+      "perspective": "aerial_oblique",
+      "capture_date": "c. 2005-2012",
+      "limitations": "Bottom-right corner of wider Grant St Garage photo; cuts off south of Y ~ +5 m on UBS roof and hides lower North brick wall below Z ~ 3.5 m behind street trees/hedges."
+    },
+    {
+      "id": "S12",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s12_flickr_46643440915_varsity_east_context_2018.jpg",
+      "faces": [
+        "east (V3->V4 tan painted CMU wall with white-framed 2-sash window & dark coping; V5->V6 upper pale-grey painted 2F wall with silver coping)"
+      ],
+      "position_campus_m": [
+        368.0,
+        -379.0,
+        1.65
+      ],
+      "position_local_m": [
+        61.6,
+        -27.1,
+        1.65
+      ],
+      "heading_deg": 308,
+      "pitch_deg": 6,
+      "distance_m": 48.0,
+      "elevation_type": "eye_level",
+      "perspective": "oblique_sliver",
+      "capture_date": "2018-05-28",
+      "limitations": "Captures only the southernmost ~2.5 m sliver of V3->V4 and V5->V6 at the far-left frame margin past The Varsity (101 Andrew Pl)."
+    },
+    {
+      "id": "S13",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s13_indiana_gio_2023_leafoff_ortho_close.jpg",
+      "faces": [
+        "roof (all 5 sub-volumes A, B, C, D1, D2, awnings, RTUs, chimney, parking cutout)"
+      ],
+      "position_campus_m": [
+        309.0,
+        -349.0,
+        500.0
+      ],
+      "position_local_m": [
+        2.6,
+        2.9,
+        500.0
+      ],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 500.0,
+      "elevation_type": "aerial_nadir",
+      "perspective": "orthophoto",
+      "capture_date": "2023-03",
+      "limitations": "Nadir orthophoto (~7.5 cm/px); Rawls Hall shadow darkens South sidewalk in front of 356 W State St."
+    },
+    {
+      "id": "S14",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s14_indiana_gio_2018_ortho_close.jpg",
+      "faces": [
+        "roof (all 5 sub-volumes A, B, C, D1, D2 in 2018 LiDAR epoch)"
+      ],
+      "position_campus_m": [
+        309.0,
+        -349.0,
+        500.0
+      ],
+      "position_local_m": [
+        2.6,
+        2.9,
+        500.0
+      ],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 500.0,
+      "elevation_type": "aerial_nadir",
+      "perspective": "orthophoto",
+      "capture_date": "2018-04",
+      "limitations": "Nadir orthophoto; confirms roof equipment and awnings match 2018 LiDAR."
+    },
+    {
+      "id": "S16",
+      "file": "audit/massing_university_book_store_717bf2c/second_pass/sources/s16_indiana_3dep_2018_lidar_dsm_sections.jpg",
+      "faces": [
+        "roof_and_massing (calibrated 3D point cloud elevations across all faces, parapets, awnings, chimneys, and ground slopes)"
+      ],
+      "position_campus_m": [
+        306.4,
+        -351.9,
+        500.0
+      ],
+      "position_local_m": [
+        0.0,
+        0.0,
+        500.0
+      ],
+      "heading_deg": 0,
+      "pitch_deg": -90,
+      "distance_m": 500.0,
+      "elevation_type": "lidar_3d",
+      "perspective": "orthographic_plan_and_sections",
+      "capture_date": "2018",
+      "limitations": "QL2 point spacing (~0.6-0.8 m nominal) resolves roof decks to +-0.03 m and wall boundaries to +-0.35 m, but does not resolve vertical window openings directly."
+    }
+  ],
+  "missing_viewpoints": [
+    {
+      "faces_affected": [
+        "south_east_wing_D2 (local X = +10.0 .. +19.74 m along V2->V3)"
+      ],
+      "reason": "S07 captures the western #348 storefront bay (X = +4.95 .. +10.0 m) of the 356 W State St 1-story wing, while S16 LiDAR proves its lower standing-seam awning continues to X = +19.79 m (V3). No authorized public ground-level photo (Commons, Flickr, KartaView, e-Archives, Loc8NearMe) frames X = +10 .. +19.74 m directly.",
+      "sources_tried": [
+        "Flickr (131 candidates + 3 user photostreams)",
+        "Wikimedia Commons (500 m geosearch + category/keyword searches)",
+        "KartaView API (0 photos within 220 m)",
+        "Purdue e-Archives",
+        "Loc8NearMe (all 27 gallery items)",
+        "petescustomprinting.com",
+        "purdueu.com",
+        "Tippecanoe County WFS Layer 49 (file paths not publicly hosted on HTTP)"
+      ]
+    },
+    {
+      "faces_affected": [
+        "east_parking_cutout (V4->V5 north return, V5->V6 ground level, V6->V7 north wall of D1, V7->V8 east wall of A/B)",
+        "north_wall_lower (V8->V0 below Z = 3.5 m)"
+      ],
+      "reason": "Interior of private off-street parking lot (356 W State St) and Grant St Parking Garage exit drive; upper walls/copings of V8->V0, V5->V6, and V3->V4 are observed in S01, S11, and S12, while ground-level rear service doors/windows are screened by trees, parked cars, and private-lot geometry.",
+      "sources_tried": [
+        "ARSEE Grant St Garage aerial S11",
+        "Purdue e-Archives Grant St Garage construction/completion photos (pbuildings/1,2,3,930-932,944)",
+        "Flickr The Varsity 5K S12",
+        "Indiana GIO 2018 & 2023 leaf-off orthophotos S13-S14"
+      ]
+    }
+  ]
+}

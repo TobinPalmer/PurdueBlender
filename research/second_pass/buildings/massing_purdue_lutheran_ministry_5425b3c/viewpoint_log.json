@@ -1,0 +1,163 @@
+{
+  "building_id": "massing_purdue_lutheran_ministry_5425b3c",
+  "building_name": "Purdue Lutheran Ministry (PLM — 'The Little Yellow House', 330 W Fowler Ave)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "coordinate_note": "Local XY in metres relative to placement_origin_xy_m [345.768593, 45.942800] (OSM way/860901812 centroid under project equirectangular approximation from 40.4274, -86.9137); +X East, +Y North, Z=0.00 m at South front patio / sidewalk grade (186.54 m NAVD88). Camera positions with panorama coordinates are converted to local XY; unreferenced photos are estimated from perspective geometry and labeled accordingly.",
+  "viewpoints": [
+    {
+      "id": "V1",
+      "source_file": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_p96xZR5Qx7JJ1MCKPoKlpQ_yaw0.jpg",
+      "provider": "Google Street View (pano p96xZR5Qx7JJ1MCKPoKlpQ, existing repository dossier snapshot)",
+      "url": "https://www.google.com/maps/@40.427612,-86.9096698,188a,90y,90t/data=!3m7!1e1!3m5!1sp96xZR5Qx7JJ1MCKPoKlpQ!2e0",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-10-30",
+      "resolution_px": [900, 600],
+      "faces_covered": [
+        "south (complete 2-story main facade and 1-story enclosed front porch)",
+        "east (oblique glimpse of 1-story porch east return and southern bay of 2-story east wall beside 326 W Fowler Ave)",
+        "roof (south hip facet, south static vent, and west-slope brick chimney)"
+      ],
+      "camera_position_local_xy_m": [-3.9, -22.4],
+      "camera_position_status": "measured_from_pano_metadata (40.427612, -86.9096698)",
+      "camera_height_m": 2.45,
+      "distance_m": 16.5,
+      "heading_deg": 5.0,
+      "perspective": "near-frontal south elevation looking almost due north across W Fowler Ave",
+      "lighting": "clear sunny March daylight from SSE",
+      "limitations": "Overhead utility wires cross west sky; movable patio table/chairs and terracotta planter pot sit in front of foundation (exclude from fixed architecture); middle/north East wall occluded by adjacent 326 W Fowler Ave."
+    },
+    {
+      "id": "V2",
+      "source_file": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_Ss1pkaQoKLWinLtzPWBBxA_yaw90.jpg",
+      "provider": "Google Street View (pano Ss1pkaQoKLWinLtzPWBBxA, existing repository dossier snapshot)",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.42780,-86.90982",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-10-30",
+      "resolution_px": [900, 600],
+      "faces_covered": [
+        "west (complete 2-story main block west elevation, 1-story north rear wing west wall + balcony rail, and 1-story south porch west wall)",
+        "south (steep oblique of front entry stairs/railings and upper south windows)",
+        "roof (west hip facet, tall red-brick chimney, and south hip facet oblique)"
+      ],
+      "camera_position_local_xy_m": [-21.5, -14.0],
+      "camera_position_status": "estimated_from_perspective_and_corner_curb",
+      "camera_height_m": 2.45,
+      "distance_m": 20.0,
+      "heading_deg": 62.0,
+      "perspective": "medium WSW oblique / near-frontal West elevation looking ENE across west parking apron",
+      "lighting": "clear sunny March daylight; West wall in open sky shade (excellent neutral color reference)",
+      "limitations": "Parked black SUV overlaps lower portion of south-west ground-floor shutter/foundation; far northern corner of rear deck rail clipped at left frame edge (resolved in A1)."
+    },
+    {
+      "id": "V3",
+      "source_file": "research/second_pass/buildings/massing_purdue_lutheran_ministry_5425b3c/sources/streetview_f_8SoJLQYfaU5IqFa12efw_yaw0.jpg",
+      "provider": "Google Street View (pano f_8SoJLQYfaU5IqFa12efw, existing repository dossier snapshot)",
+      "url": "https://www.google.com/maps/@40.4276042,-86.9094332,188a,90y,90t/data=!3m7!1e1!3m5!1sf_8SoJLQYfaU5IqFa12efw!2e0",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-10-30",
+      "resolution_px": [900, 600],
+      "faces_covered": [
+        "south (eastern half of 1st- and 2nd-floor south elevation)",
+        "east (windowless east return of 1-story enclosed front porch and southern bay of 2-story east wall)",
+        "roof (south and east hip slopes, chimney top)"
+      ],
+      "camera_position_local_xy_m": [16.1, -23.3],
+      "camera_position_status": "measured_from_pano_metadata (40.4276042, -86.9094332)",
+      "camera_height_m": 2.45,
+      "distance_m": 23.0,
+      "heading_deg": 325.0,
+      "perspective": "medium SE oblique looking NW across W Fowler Ave",
+      "lighting": "clear sunny March daylight from SSE",
+      "limitations": "West half of PLM clipped at left image edge; neighboring 326 W Fowler Ave screens middle and northern two-thirds of PLM's East elevation."
+    },
+    {
+      "id": "P1",
+      "source_file": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P1_plm_archived_south_closeup_2017.jpg",
+      "provider": "Purdue Lutheran Ministry official website (Wayback Machine archive of 2017/06 upload)",
+      "url": "https://web.archive.org/web/20240212095923im_/https://plm.org/wp-content/uploads/2017/06/cropped-PLM-House-resized-1536x922.jpg",
+      "capture_date": "ca. 2017-06",
+      "retrieval_date": "2026-10-30",
+      "resolution_px": [1536, 922],
+      "faces_covered": [
+        "south (high-resolution close-up of upper shuttered windows, porch shingle slope, entry door/sidelight, sign/mailboxes, and 4-pane window)"
+      ],
+      "camera_position_local_xy_m": [-0.5, -15.5],
+      "camera_position_status": "estimated",
+      "camera_height_m": 2.2,
+      "distance_m": 8.0,
+      "heading_deg": 0.0,
+      "perspective": "close near-orthogonal frontal detail view looking north",
+      "lighting": "direct warm sunlight with heavy contrast/saturation post-processing (do not use raw RGB for siding albedo)",
+      "limitations": "Cropped above 2nd-floor window heads, below door threshold, and through 4th pane of right box window; shows 2017 LuMin sign and sidelight lettering superseded by 2024-2026 sign in V1/P2."
+    },
+    {
+      "id": "P2",
+      "source_file": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/P2_plm_live_front_steps_group_2025.jpg",
+      "provider": "Purdue Lutheran Ministry live official website (www.plm.org)",
+      "url": "https://faithconnector.s3.amazonaws.com/12158/images/library/design_assets/img_0624_1.jpg",
+      "capture_date": "ca. 2024-2025",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [800, 480],
+      "faces_covered": [
+        "south (close eye-level view of entry steps, wood railings, door/sidelight, current rebranded sign, soffit, and box-window corbel)"
+      ],
+      "camera_position_local_xy_m": [-2.4, -13.0],
+      "camera_position_status": "estimated",
+      "camera_height_m": 1.65,
+      "distance_m": 5.5,
+      "heading_deg": 2.0,
+      "perspective": "close eye-level frontal view looking north up front stairs",
+      "lighting": "diffuse overcast daylight (accurate neutral color reference for soft buttery-yellow lap siding, white trim, and perforated soffit)",
+      "limitations": "Group of people stands on steps partially occluding lower door panels and left half of sign; yellow pop-up tent on right patio."
+    },
+    {
+      "id": "A1",
+      "source_file": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/A1_igio_2013_3in_ortho_and_shadow_grid.jpg",
+      "provider": "Indiana Geographic Information Office (IGIO) — Indiana_2013_Imagery (3-inch / 0.076 m lossless PNG)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1450, 975],
+      "faces_covered": [
+        "roof (complete 2-story hipped roof, chimney flues, vents, south porch roof, and north flat roof deck)",
+        "west (off-nadir slant exposes both 2x2 window bays and West PLM sign)",
+        "north (overhead/oblique exposes 1-story rear deck, guardrail, east 0.76m sloped roof curb/skylight box, NW ground pad, and W-to-E exterior stair)"
+      ],
+      "camera_position_local_xy_m": [0.0, 0.0],
+      "camera_position_status": "measured_georeferenced_epsg3857 (approx 9 deg eastward off-nadir sensor angle)",
+      "camera_height_m": null,
+      "distance_m": null,
+      "heading_deg": 0.0,
+      "perspective": "high-resolution 3-inch aerial orthophoto with slight eastward off-nadir relief",
+      "lighting": "clear morning/midday sun from SE casting crisp NW roof and chimney shadows",
+      "limitations": "Elevated features exhibit ~0.16*Z eastward relief lean relative to ground (use D1/A2 nadir for true X plan coordinates); vertical wall faces under North deck and East gap remain in shadow/nadir occlusion."
+    },
+    {
+      "id": "A2",
+      "source_file": "audit/massing_purdue_lutheran_ministry_5425b3c/second_pass/sources/A2_igio_2018_2023_and_esri_z20_comparison.jpg",
+      "provider": "IGIO Indiana_2018_Imagery (6-inch) & Indiana_2023_Imagery (3-inch) + Esri World Imagery z20",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "capture_date": "Spring 2018 & Spring 2023",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1460, 665],
+      "faces_covered": [
+        "roof (true near-nadir plan geometry across all 3 building volumes)",
+        "north (rear stair and deck plan)",
+        "south (front patio and entry stair plan)"
+      ],
+      "camera_position_local_xy_m": [0.0, 0.0],
+      "camera_position_status": "measured_georeferenced_epsg3857",
+      "camera_height_m": null,
+      "distance_m": null,
+      "heading_deg": 0.0,
+      "perspective": "near-nadir overhead orthophotos",
+      "lighting": "sunny leaf-off spring conditions",
+      "limitations": "Near-nadir viewing angle shows roof plan and stair/patio footprints without vertical facade openings."
+    }
+  ],
+  "missing_viewpoint_summary": [
+    "North ground-floor wall (y = +6.06 m beneath the Z = +3.91 m deck and behind the W-to-E exterior staircase) and North 2nd-floor wall (y = +3.65 m above the Z = +3.91 m deck): private interior parking/rear court with no public street-view station, Commons, Flickr, or PLM archive photo.",
+    "East 2-story and 1-story rear walls north of y = -2.5 m (x = +4.16 m): separated by only ~0.85 m from neighboring 326 W Fowler Ave, physically inaccessible to street and aerial sightlines."
+  ]
+}

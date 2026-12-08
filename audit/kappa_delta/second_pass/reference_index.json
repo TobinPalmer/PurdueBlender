@@ -1,0 +1,243 @@
+{
+  "building_id": "kappa_delta",
+  "name": "Kappa Delta (Theta Nu Chapter)",
+  "address": "358 Northwestern Avenue, West Lafayette, IN 47906",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior-only mode, brief 1.6 / addendum C)",
+  "local_frame": "Asset coordinates are metres (+X east, +Y north, +Z up) centred on placement_origin_xy_m = [379.0652355612492, -12.38651211152874] (approx lon -86.90923045, lat 40.42728845). Building-aligned plan axes: u_axis = [+0.633795, -0.773501] (bearing 140.67 deg, from NW Fowler front u=-17.46 m to SE parking lot u=+17.45 m, total span 34.91 m) and v_axis = [+0.773501, +0.633795] (bearing 50.67 deg, from SW Northwestern front v=-11.27 m to NE rear alley v=+11.80 m, main span 22.44 m).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Wells & Wells Construction project portfolio 'Kappa Delta Purdue' — Photo 22 (West Aerial View, December 10, 2022)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_d5cd4526b9a14e8aadfc8cc0a24a3b7d~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; retained as downscaled research reference",
+      "retrieved": "2026-10-30 (repo snapshot); re-indexed 2026-12-08 (1280 x 720, 333,807 bytes, sha256 faa449f3eda7792bbef7240ccad29f249028c57181ec67d9b921f27ec1a1ad2a)",
+      "capture_date": "2022-12-10 (embedded image caption: '358 Northwestern Ave. / West Lafayette, IN / December 10th, 2022 / West View')",
+      "faces": ["SW (Northwestern Ave principal front, full 4-zone elevation)", "roof (front & side slopes, dormers, chimney, central sunken HVAC roof well)", "NW patio & SE parking lot context"],
+      "features": "Full 4-zone SW elevation: Zone SW-1 (3-bay taller hipped NW corner tower with 2 ground arches, 3 tall F2 windows, 3 F3 Juliet-balcony windows, brick dentil frieze, round-headed dormer), Zone SW-2 (recessed 2-story white panelled 'KAPPA DELTA' portal with metal hood, 7-riser stairs & curved brick cheek walls, 2 F3 windows, eyebrow dormer), Zone SW-3 (projecting front gable with wide 4-mullion ground window, 2x2 paired F2/F3 windows, blind gable brick panel, pale brick chimney on SE slope), Zone SW-4 (set-back 3-bay SE wing with 2 ground arches behind switchback ADA ramp + inset South corner loggia, 3 single F2/F3 windows); central sunken white TPO mechanical roof well with VRV/condensing units.",
+      "viewpoint": "Elevated drone oblique across Northwestern Ave (~u=-1.5 m, v=-52 m, z=+22 m), heading ~50.7 deg NE, downward pitch ~20 deg (see viewpoint_log.json V01).",
+      "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_22_sw_aerial_2022.jpg"
+    },
+    {
+      "id": "S02",
+      "title": "Wells & Wells Construction 'Kappa Delta Purdue' — Photo 18 (SW Northwestern Ave Oblique)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_f98cb866db804fb586d7ff32df3f835c~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-10-30; downscaled 2026-12-08 (1800 x 1199, 623,987 bytes, sha256 60ba5737c631d4dd385cabb46e71a1139dd7d6c05282b766af50f27a2e31831b)",
+      "capture_date": "late 2022 / 2023 (post-completion; Wix upload metadata 2024-10-31)",
+      "faces": ["SW (Northwestern Ave full 4-zone elevation, upward crisp oblique)", "SE return of Zone SW-1 & NW return of Zone SW-3"],
+      "features": "High-resolution detail of SW-1 3x3 segmental-arched ground windows with soldier arches, wall lantern, limestone F1-F2 belt course, 2x3 F2 & F3 dark-bronze windows, 3 black iron Juliet guards, dentil brick frieze; SW-2 1.01 m brick recess and 0.61 m projecting 2-story white panelled portal, eyebrow dormer; SW-3 gable return, 4-light wide ground window, paired upper windows, ADA ramp brick walls; SW-4 ground arches and corner loggia.",
+      "viewpoint": "Low lawn position west of Zone SW-1 (~u=-14.5 m, v=-21.0 m, z=+1.3 m), looking ESE/E upward along SW facade (V02).",
+      "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_18_sw_oblique.jpg"
+    },
+    {
+      "id": "S03",
+      "title": "Wells & Wells Construction 'Kappa Delta Purdue' — Photo 19 (NW Fowler Ave Lawn Facade)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": "https://static.wixstatic.com/media/8a6348_62543f12809945bc9fc13484b0292ee5~mv2.jpg",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-10-30; downscaled 2026-12-08 (1800 x 1199, 513,807 bytes, sha256 86b73450ea22be89daf23abcfb6ce41c5ca1bab710d0f7036b06d2d9c1cff913)",
+      "capture_date": "late 2022 / 2023 (post-completion; Wix upload metadata 2024-10-31)",
+      "faces": ["NW (Fowler Ave secondary front, full 3-zone tripartite composition)"],
+      "features": "Full NW facade (7.51 m + 6.30 m + 7.52 m): left projecting front-gabled wing with 4-column white wood pergola/trellis, oval bullseye window, double glass door, semicircular Solis-brick seat wall with limestone coping, 2 paired 4-pane windows per upper floor and recessed brick gable niche; middle 1.22 m recessed connector with 2 segmental-arched dining windows, 3 wall lanterns, circular 'KD' stone medallion, 2 wide ornamental iron balcony railings along the F1-F2 belt course, and 1 single window per bay on F2 & F3; right taller 3-bay corner tower pavilion with double glass entry + sidelights/transom under curved standing-seam metal ogee canopy on 4 white scroll-cut brackets, 3 tall 2x3 F2 windows, 3 tall 2x3 F3 windows with Juliet guards, dentil brick frieze, and round-headed dormer.",
+      "viewpoint": "NW lawn near semicircular terrace (~u=-27.5 m, v=-2.5 m, z=+1.4 m), looking SE at NW facade (V03).",
+      "local_path": "audit/kappa_delta/second_pass/sources/ww_photo_19_nw_fowler_facade.jpg"
+    },
+    {
+      "id": "S04",
+      "title": "Wells & Wells Construction 'Kappa Delta Purdue' — Photos 20 & 21 (NW/SW Cornerstone & Walk Approach)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "image_url": [
+        "https://static.wixstatic.com/media/8a6348_a715d9082c7446bea1221d741c76de88~mv2.jpg",
+        "https://static.wixstatic.com/media/8a6348_9cdcad9c5998442bb6b5e4ca7a0d49d1~mv2.jpg"
+      ],
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; downscaled research reference",
+      "retrieved": "2026-10-30; downscaled 2026-12-08 (Photo 20: 1800 x 1199, sha256 56a266265b2f9d4031b9f513d16e67f1b991751a964cb534b31534976c1beaf0; Photo 21: 1199 x 1800, sha256 369d48aaa79b4276d55b37b597ac6f16e803570b1eb6efe8dc2023ec9792c34d)",
+      "capture_date": "late 2022 (yellow step ladder still on SW terrace in both shots)",
+      "faces": ["NW (full 3-zone facade)", "SW (full 4-zone facade)", "West corner junction (u=-17.46, v=-11.26)"],
+      "features": "Proves exact 90-degree junction between NW facade (Photo 19, left) and SW facade (Photo 18/22, right) at the West corner downspout, including the incised limestone cornerstone ('KAPPA DELTA / THETA NU / CHAPTER / EST. 2015 / cornerstone / set 2022') on the SW face just right of the corner downspout, BOTH round-headed dormers on the NW and SW slopes of the corner tower roof, and the curved NW concrete approach walk.",
+      "viewpoint": "Photo 20: ~8.5 m west of corner (u=-23.5, v=-17.5, z=+1.5 m) looking East; Photo 21: ~14 m west along curved walk (u=-28.0, v=-19.0, z=+1.4 m) looking East (V04, V05).",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/ww_photo_20_nw_sw_corner.jpg",
+        "audit/kappa_delta/second_pass/sources/ww_photo_21_nw_walk_approach.jpg"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Wells & Wells Construction 'Kappa Delta Purdue' — Project Description & Outward-Looking Interior Photographs (Photos 3, 4, 6, 9, 16, 17)",
+      "url": "https://www.wellsandwells.com/copy-of-825-hilltop-drive",
+      "provider": "Wells & Wells Construction / Cline Design Associates",
+      "author_license": "Wells & Wells Construction, Inc.; copyright reserved; composite proof sheet",
+      "retrieved": "2026-10-30 (audit/kappa_delta/sources/architect_images/); composite built 2026-12-08 (1600 x 1067, sha256 987efe592c1f3056709ed5829483f0cb6e9cdfa84a644cbd6597fac66377d04b)",
+      "capture_date": "late 2022 / 2023",
+      "faces": ["SW (outward through lobby 2-story glazing #16 and SE dining arches #3)", "SE South Corner Loggia (outward through inner window #4 showing hanging lantern)", "NW + SW corner pavilion (dining #6 & F2 lounge #17)", "First-floor House Director's Apartment window (#9)"],
+      "features": "Project text names Cline Design as architect, October 2022 completion, 28 bedrooms, 64 beds, 28,411 SF, '4 Story New Construction Sorority... House Directors Apartment and Parking Area on the First Floor.' Photo #4 proves a single 2x2 rectangular window on the inner SE-facing wall (u=+14.51 m) inside the South Corner Loggia; Photo #3 proves white interior wainscot behind the 2 SW-4 ground arches; Photo #16 proves the 1+4+1 (6-column x 3-row) 2nd-floor stair-hall window and 6-lite white double doors.",
+      "viewpoint": "Interior views looking outward through exterior fenestration.",
+      "local_path": "audit/kappa_delta/second_pass/sources/ww_interior_outward_window_proofs.jpg"
+    },
+    {
+      "id": "S06",
+      "title": "Lanz, Inc. MEP/HVAC Case Studies ('Kappa Delta Purdue 358 Northwestern Ave' & 'West Lafayette, IN Plumbing')",
+      "url": [
+        "https://lanzinc.com/case-studies/kappa-delta-purdue-358-northwestern-ave-west-lafayette-in-47906/",
+        "https://lanzinc.com/case-studies/west-lafayette-in/"
+      ],
+      "provider": "Lanz, Inc. (mechanical & plumbing contractor, Champaign, IL)",
+      "author_license": "Lanz, Inc.; copyright reserved; retained as small research snapshots",
+      "retrieved": "2026-12-08 (5 images, 41 KB to 151 KB)",
+      "capture_date": "2022 late construction (NE rear alley, kitchen & roof well) and 2025-04-30 upload (SW entry signage & NW monument sign)",
+      "faces": ["NE (Rear / Alley full 5-zone elevation!)", "central sunken mechanical roof well (close-up on deck!)", "SW (main portal close-up with '358' house numbers)", "NW (overcast daylight & freestanding 'K-Delta' monument sign)"],
+      "features": "Resolves three major prior gaps: (1) Text explicitly confirms '3 story sorority / Basement / Post tension construction with wood framed walls / Project completed fall of 2022', reconciling Wells & Wells' '4 Story' total level count. (2) Kappa-Delta-Purdue-IN-1.png photographs the entire NE Rear Alley facade from NW looking SE: NE-5 right brick wing + white door, NE-4 narrow white horizontal lap-siding hyphen (F1 white louver, 1 window F2/F3), NE-3 projecting 1-story brick kitchen base (2 square windows + round stainless exhaust fan + 3 wall vents) under a 2-story white vertical board-and-batten gable (2 paired windows F2/F3), NE-2 2-bay white horizontal lap-siding hyphen (3 F1 openings + rear door, 2 paired windows F2/F3), and NE-1 left full-height brick gable wing (2 single windows per floor). (3) roof-top-hvac-units.png shows the sunken cream TPO flat roof well enclosed by ~1.1 m white parapet walls and inward dark shingle slopes, holding two central rows of beige Daikin VRV towers and perimeter grey condensing cubes. (4) Shows black '358' numbers right of SW portal and freestanding brick/limestone 'K-Delta' monument sign on NW corner lawn.",
+      "viewpoint": "V08 (NE alley ground view from ~u=-15, v=+21 looking SE), V09 (NW street corner looking ESE), V10 (SW sidewalk close-up), V11 (standing inside central roof well looking NW).",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/lanz_ne_rear_alley_facade.jpg",
+        "audit/kappa_delta/second_pass/sources/lanz_nw_overcast_monument_sign.jpg",
+        "audit/kappa_delta/second_pass/sources/lanz_sw_main_entry_portal.jpg",
+        "audit/kappa_delta/second_pass/sources/lanz_sw_entry_signage_detail.jpg",
+        "audit/kappa_delta/second_pass/sources/lanz_central_roof_well_hvac.jpg"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Prior-dossier Street View curb snapshots (Station A: 351 Northwestern Ave, pano hREHEY1Bc2p97mZ0kGFryg; Station B: 372 Northwestern Ave, pano p96xZR5Qx7JJ1MCKPoKlpQ)",
+      "url": "research/second_pass/buildings/kappa_delta/sources/source_manifest.json (archived repo snapshots retrieved 2026-10-30)",
+      "provider": "Google Street View (retained from existing repo dossier; no unofficial endpoint queried in this session)",
+      "author_license": "Google; retained repo verification thumbnails (900 x 600)",
+      "retrieved": "2026-10-30 (repo)",
+      "capture_date": "2026-03",
+      "faces": ["SW (Zones SW-2, SW-3, SW-4 & ADA ramp/stairs in Station A yaw 0)", "SE (raking view along SE parking-lot wall, brick piers, bollards & upper windows in Station A yaw 90)", "NW (full tripartite facade, pergola & adjacent 6-story 4-UP building in Station B yaw 90 & yaw 180)"],
+      "features": "Calibrated 90-deg HFOV (f=450 px) pinhole geometry from known WGS84 station coordinates locks vertical Z datums to +/-0.12 m (Tower eave +12.29 m above F1 threshold, Main eave +11.44 m, F1-F2 belt +4.56..4.74 m). Station A yaw 0 resolves the SW-4 ground arches, 6-riser stair, switchback ADA ramp, and South Corner Loggia (2 hanging lanterns + inner East door). Station A yaw 90 resolves the SE parking-lot retaining wall, open ground-floor tuck-under parking piers, steel bollards, SE downspout, and raking upper-floor windows.",
+      "viewpoint": "Two distinct curb stations only (yaw rotations grouped per station): V06 = Station A local (-9.88, -30.86) m; V07 = Station B local (-37.26, +35.93) m.",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/sv_2026_351nw_sw_se_wing.jpg",
+        "audit/kappa_delta/second_pass/sources/sv_2026_351nw_se_parking_raking.jpg",
+        "audit/kappa_delta/second_pass/sources/sv_2026_372nw_fowler_east.jpg",
+        "audit/kappa_delta/second_pass/sources/sv_2026_372nw_nw_pavilion_frontal.jpg"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Indiana Geographic Information Office (IGIO) 2023 Statewide 3-inch Leaf-Off Orthoimagery",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author_license": "Creative Commons Zero (CC0, public domain)",
+      "retrieved": "2026-12-08 (1200 x 1200 over 80 x 80 m EPSG:3857 window, 0.067 m/px display from 0.0762 m/px native 3-inch GSD; sha256 d1326e74828edd62ffe6301fe7df4d23f6eba99268aa1d9841ecaeb6ed77e113)",
+      "capture_date": "spring 2023 leaf-off campaign (post-completion)",
+      "faces": ["roof (all slopes, 3 dormers, chimney, central sunken TPO well & HVAC layout)", "SW oblique facade", "NW patio, SE parking lot & dumpster enclosure, NE alley stalls"],
+      "features": "At 7.62 cm native resolution, resolves every hip, valley, ridge, gable, both round-headed dormers on the NW tower, the SW-2 eyebrow dormer, the rectangular chimney on the SE slope of SW-3, the white sloped curb at the SE end of the central mechanical roof well, 12 Daikin HVAC units inside the sunken well, the NW semicircular terrace, SW stairs/ramp, SE 11-stall concrete lot + masonry trash enclosure, and NE alley parking.",
+      "viewpoint": "Near-vertical aerial orthophoto with slight SW->NE off-nadir sensor lean (V12).",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/ortho_indiana_2023_3in.jpg",
+        "audit/kappa_delta/second_pass/sources/ortho_indiana_2023_3in_uv_grid.jpg"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Indiana Geographic Information Office (IGIO) 2025 Statewide 6-inch Leaf-On Cloud-Optimized GeoTIFF (tile in2025_30001885_06.tif)",
+      "url": "https://gisimageryleafoningov.s3.us-east-2.amazonaws.com/imageryoptimized/2025/SPW/06in/in2025_30001885_06.tif",
+      "provider": "Indiana Geographic Information Office (IGIO) AWS Open Data Registry",
+      "author_license": "Creative Commons Zero (CC0, public domain)",
+      "retrieved": "2026-12-08 (320 x 320 native 0.5 ftUS / 0.1524 m px window via HTTP Range read, upscaled 3x to 960 x 960; sha256 2223f4fd1c0d25528835a9e08740a1c942b338bfb84150625bf75531fbca47d5)",
+      "capture_date": "summer 2025 leaf-on campaign",
+      "faces": ["roof", "NE (Rear / Alley full sunlit oblique!)", "SE (Parking-Lot sunlit oblique showing ground tuck-under shadow bays!)", "adjacent completed 4-UP building"],
+      "features": "Opposite off-nadir lean (NE/SE -> NW/SW) relative to 2023 ortho: directly exposes all 5 zones and window columns along the NE Rear Alley facade (matching S06 LANZ-01) AND illuminates the SE Parking-Lot facade, confirming the South Corner Loggia arch, recessed mid-SE bay, and 3 open ground-floor tuck-under parking bays along u=+17.45 m.",
+      "viewpoint": "Orthophoto in EPSG:2968 NAD83(HARN) Indiana West ftUS with slight ENE/ESE off-nadir lean (V13).",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/ortho_indiana_2025_6in.jpg",
+        "audit/kappa_delta/second_pass/sources/ortho_indiana_2025_6in_uv_grid.jpg",
+        "audit/kappa_delta/second_pass/sources/proof_se_parking_facade_composite.jpg"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "TBIRD Design Services Vector CAD Site Plan of 358 Northwestern Ave (Sheet L101 in 4-UP Planned Development Preliminary Plan Z-2848, dated 2022-07-14) & S-4898 Minor Subdivision Survey (2020-01-16)",
+      "url": [
+        "https://www.tippecanoe.in.gov/AgendaCenter/ViewFile/Item/13106?fileID=26100",
+        "https://www.tippecanoe.in.gov/AgendaCenter/ViewFile/Item/9628?fileID=17969"
+      ],
+      "provider": "TBIRD Design Services Corp. / Tippecanoe County Area Plan Commission",
+      "author_license": "Public government record (Tippecanoe County APC)",
+      "retrieved": "2026-10-30 (PDFs in repo); 311,180 vector CAD segments extracted & calibrated 2026-12-08 (sha256 7698c1b5b23221ebd47a13370b74b3e0119cb6dc720fd4d9bb632e7bbcb1ecf2)",
+      "capture_date": "2020-01-16 (S-4898 survey) and 2022-07-14 (L101 vector CAD plan)",
+      "faces": ["complete multi-wing wall perimeter (SW, NW, NE, SE)", "SE 3-stall first-floor tuck-under parking bay", "South Corner Loggia", "SW stairs & switchback ADA ramp", "NW semicircular patio", "NE & SE parking stalls"],
+      "features": "Exact vector CAD plan at 1\"=20' (1.100000 PDF pt = 1.000000 ftUS = 0.304801 m): outer wall envelope is 34.91 m x 22.445 m, agreeing with OSM way 860903232 (34.67 x 22.442 m) to +/-0.04 m on all 4 sides while supplying exact meter coordinates of every wing projection, recess, stair, ramp, patio, corner loggia, and the 3 covered first-floor tuck-under parking stalls (u=+10.42..+17.45 m, v=+1.60..+10.81 m). Note: 6-story renderings on Sheet A100 of the same packet depict the adjacent 4-UP apartment building, NOT Kappa Delta.",
+      "viewpoint": "Orthographic engineering plan.",
+      "local_path": [
+        "audit/kappa_delta/second_pass/sources/plan_tbird_l101_cad_uv_grid.jpg",
+        "audit/kappa_delta/second_pass/sources/plan_s4898_parcel_survey_2020.jpg"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "OpenStreetMap Way 860903232, Tippecanoe County GIS Address Point FID 61768 & Parcel 79-07-19-287-001.000-026, and Purdue GIS BuildingShapes Query",
+      "url": [
+        "https://www.openstreetmap.org/way/860903232",
+        "https://api.openstreetmap.org/api/0.6/way/860903232/full.json"
+      ],
+      "provider": "OpenStreetMap Contributors (ODbL 1.0), Tippecanoe County GIS, Purdue GIS",
+      "author_license": "ODbL 1.0 (OSM); public GIS data",
+      "retrieved": "2026-10-27 / 2026-10-30; live OSM v2 re-verified 2026-12-08",
+      "capture_date": "2022-10-12T20:53:03Z (OSM way v2)",
+      "faces": ["outer 4-corner bounding envelope & campus placement origin"],
+      "features": "4-corner bounding polygon (34.51-34.75 m x 22.23-22.44 m, area 773.29 m2) establishing the verified asset origin [379.06523556, -12.38651211]. Purdue BuildingShapes has no polygon for 358 Northwestern Ave.",
+      "viewpoint": "GIS plan.",
+      "local_path": "research/second_pass/buildings/kappa_delta/sources/osm_way_860903232_snapshot_2026-10-27.osm"
+    },
+    {
+      "id": "S12",
+      "title": "Esri World Imagery z20 Tiles & Indiana Statewide 2018 QL2 3DEP LiDAR COPC (in2018_30001885_12.copc.laz)",
+      "url": [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+        "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz"
+      ],
+      "provider": "Esri World Imagery; Indiana GIO / USGS 3DEP",
+      "author_license": "Esri reference only; LiDAR public domain",
+      "retrieved": "2026-12-08 (Esri 12-tile mosaic sha256 e25c335596b1fb9cb668dfd3e5fe195476fbbb405ba77923b687e987cfba98ed; 26,917 class-2 ground returns queried from 61.9 MB COPC in cache)",
+      "capture_date": "2017-2018 leaf-off (LiDAR, pre-construction); current mosaic (Esri)",
+      "faces": ["roof context", "surveyed NAVD88 site ground slope"],
+      "features": "USGS TNM query confirms only 2013 and 2017/2018 LiDAR exist for Tippecanoe County (no post-2022 building roof points). However, 2018 QL2 ground returns establish the 1.43 m NW-to-NE natural grade rise across the parcel (NW Fowler corner 186.50 m, SW Northwestern curb 187.04 m, SE parking curb 187.85 m, NE alley 187.93 m NAVD88), explaining the elevated SW retaining terrace and ADA ramp.",
+      "viewpoint": "Nadir aerial / airborne LiDAR.",
+      "local_path": "audit/kappa_delta/second_pass/sources/aerial_esri_z20_context.jpg"
+    },
+    {
+      "id": "S13",
+      "title": "Masonry & Chapter Documentation: Taylor Clay Products 'Solis Blend' Custom Brick (Brick Works Inc.), Official Chapter Site, & BZA-2031 Minutes (2020-02-26)",
+      "url": [
+        "https://purdue.kappadelta.org/",
+        "https://www.tippecanoe.in.gov/AgendaCenter/ViewFile/Item/9961?fileID=18463"
+      ],
+      "provider": "Kappa Delta Theta Nu; Taylor Clay Products / Brick Works Inc. (indexed project credit); Tippecanoe County BZA",
+      "author_license": "Public web & municipal records",
+      "retrieved": "2026-10-30 & 2026-12-08",
+      "capture_date": "2020-2023",
+      "faces": ["all brick facades (masonry product identity)", "chronology reconciliation"],
+      "features": "Identifies the exterior pale warm-greige/cream brick as custom 'Solis Blend' manufactured by Taylor Clay Products (Salisbury, NC) and supplied via Brick Works, Inc. BZA-2031 records the superseded Feb 2020 3-story/60-bed concept.",
+      "viewpoint": "Textual & archival metadata.",
+      "local_path": "research/second_pass/buildings/kappa_delta/sources/county_bza_2031_minutes_2020-02-26.pdf"
+    },
+    {
+      "id": "S14",
+      "title": "Negative / Unsuccessful Source Searches Logged for Completeness",
+      "url": [
+        "https://commons.wikimedia.org/w/api.php (250 m geosearch & text search: 0 hits for 358 Northwestern / Kappa Delta)",
+        "https://clinedesignassoc.com (no public Kappa Delta Purdue portfolio page)",
+        "https://tnmaccess.nationalmap.gov/api/v1/products (no post-2018 LiDAR for Tippecanoe County)",
+        "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0 (no Purdue GIS polygon for 358 Northwestern)"
+      ],
+      "provider": "Wikimedia Commons, Cline Design, USGS TNM, Purdue GIS",
+      "author_license": "N/A",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "faces": [],
+      "features": "Documents exhausted public repositories; leaves only a direct close-up ground photo of the upper SE parking-lot bedroom windows and as-built architectural elevation sheets as explicit minor gaps.",
+      "viewpoint": "N/A",
+      "local_path": "cache only"
+    }
+  ]
+}

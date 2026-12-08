@@ -1,0 +1,227 @@
+{
+  "building_id": "kappa_delta",
+  "local_origin_campus_xy_m": [379.0652355612492, -12.38651211152874],
+  "local_axes": "+X east, +Y north, +Z up (metres; recommend Z = 0.00 m at SW sidewalk/apron min_z datum, with F1 threshold slab at Z = +0.95 m so SP_Ground never cuts stairs/ramp)",
+  "building_uv_axes": {
+    "u_axis_east_north": [0.63379473, -0.77350129],
+    "u_bearing_deg": 140.67,
+    "u_description": "Parallel to Northwestern Ave, from NW Fowler face (u = -17.46 m) to SE parking-lot face (u = +17.45 m)",
+    "v_axis_east_north": [0.77350129, 0.63379473],
+    "v_bearing_deg": 50.67,
+    "v_description": "Perpendicular to Northwestern Ave, from SW front face (v = -11.27 m) to NE rear alley face (v = +11.80 m)"
+  },
+  "station_grouping_policy": "Panorama yaw rotations at a single Street View station share one station_group and count as one camera position, never multiple independent viewpoints.",
+  "viewpoints": [
+    {
+      "view_id": "V01_SW_DRONE_FRONTAL_2022",
+      "source_id": "S01",
+      "file": "audit/kappa_delta/second_pass/sources/ww_photo_22_sw_aerial_2022.jpg",
+      "type": "elevated_drone_oblique",
+      "capture_date": "2022-12-10",
+      "approx_local_xyz_m": [-41.2, -31.8, 23.0],
+      "approx_bldg_uvz_m": [-1.5, -52.0, 23.0],
+      "compass_bearing_deg": 50.7,
+      "blender_camera_estimate": {
+        "image_size": [1280, 720],
+        "location_xyz_m": [-41.2, -31.8, 23.0],
+        "rotation_euler_xyz_deg": [70.0, 0.0, -50.7],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 32.0
+      },
+      "faces_covered": ["SW_all_4_zones", "roof_SW_NW_SE_slopes", "roof_central_HVAC_well", "NW_terrace_edge", "SE_parking_lot"],
+      "limitations": "Downward ~20 deg pitch foreshortens vertical wall heights slightly; hides NE rear wall and lower SE wall."
+    },
+    {
+      "view_id": "V02_SW_LAWN_UPWARD_OBLIQUE",
+      "source_id": "S02",
+      "file": "audit/kappa_delta/second_pass/sources/ww_photo_18_sw_oblique.jpg",
+      "type": "ground_photo",
+      "capture_date": "2022-12 / 2023",
+      "approx_local_xyz_m": [-25.4, -2.1, 1.3],
+      "approx_bldg_uvz_m": [-14.5, -21.0, 1.3],
+      "compass_bearing_deg": 92.0,
+      "blender_camera_estimate": {
+        "image_size": [1800, 1199],
+        "location_xyz_m": [-25.4, -2.1, 1.3],
+        "rotation_euler_xyz_deg": [108.0, 0.0, -92.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 20.0
+      },
+      "faces_covered": ["SW_zone1_tower", "SW_zone2_portal", "SW_zone3_gable", "SW_zone4_se_wing"],
+      "limitations": "Wide-angle upward perspective; SW-4 ground arches partially foreshortened behind ADA ramp cheek walls."
+    },
+    {
+      "view_id": "V03_NW_FOWLER_LAWN_FRONTAL",
+      "source_id": "S03",
+      "file": "audit/kappa_delta/second_pass/sources/ww_photo_19_nw_fowler_facade.jpg",
+      "type": "ground_photo",
+      "capture_date": "2022-12 / 2023",
+      "approx_local_xyz_m": [-19.4, 19.6, 1.4],
+      "approx_bldg_uvz_m": [-27.5, -2.5, 1.4],
+      "compass_bearing_deg": 135.0,
+      "blender_camera_estimate": {
+        "image_size": [1800, 1199],
+        "location_xyz_m": [-19.4, 19.6, 1.4],
+        "rotation_euler_xyz_deg": [104.0, 0.0, -135.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 18.0
+      },
+      "faces_covered": ["NW_left_pergola_gable", "NW_mid_KD_connector", "NW_right_tower_pavilion", "NW_semicircular_seat_wall"],
+      "limitations": "Low camera hides main hip roof behind eaves except the round-headed dormer on the right pavilion."
+    },
+    {
+      "view_id": "V04_WEST_CORNER_TWO_FACE_CLOSE",
+      "source_id": "S04",
+      "file": "audit/kappa_delta/second_pass/sources/ww_photo_20_nw_sw_corner.jpg",
+      "type": "ground_photo",
+      "capture_date": "late 2022",
+      "approx_local_xyz_m": [-28.4, 7.1, 1.5],
+      "approx_bldg_uvz_m": [-23.5, -17.5, 1.5],
+      "compass_bearing_deg": 88.0,
+      "blender_camera_estimate": {
+        "image_size": [1800, 1199],
+        "location_xyz_m": [-28.4, 7.1, 1.5],
+        "rotation_euler_xyz_deg": [105.0, 0.0, -88.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 18.0
+      },
+      "faces_covered": ["NW_all_3_zones", "SW_all_4_zones", "West_cornerstone_2022", "NW_and_SW_round_dormers"],
+      "limitations": "Steep raking perspective toward NE pergola end and SE loggia end; directly proves NW-to-SW 90-degree corner continuity."
+    },
+    {
+      "view_id": "V05_WEST_WALK_APPROACH_PORTRAIT",
+      "source_id": "S04",
+      "file": "audit/kappa_delta/second_pass/sources/ww_photo_21_nw_walk_approach.jpg",
+      "type": "ground_photo",
+      "capture_date": "late 2022",
+      "approx_local_xyz_m": [-32.4, 9.7, 1.4],
+      "approx_bldg_uvz_m": [-28.0, -19.0, 1.4],
+      "compass_bearing_deg": 86.0,
+      "faces_covered": ["NW_all_3_zones", "SW_zones_1_to_3", "NW_curved_concrete_walk"],
+      "limitations": "Vertical portrait framing along approach walk; distant raking angle on SW-3/SW-4."
+    },
+    {
+      "view_id": "V06_CURB_351_NORTHWESTERN",
+      "source_id": "S07",
+      "station_group": "hREHEY1Bc2p97mZ0kGFryg",
+      "file": [
+        "audit/kappa_delta/second_pass/sources/sv_2026_351nw_sw_se_wing.jpg",
+        "audit/kappa_delta/second_pass/sources/sv_2026_351nw_se_parking_raking.jpg"
+      ],
+      "type": "street_curb_panorama_station",
+      "capture_date": "2026-03",
+      "approx_local_xyz_m": [-9.88, -30.86, 2.5],
+      "approx_bldg_uvz_m": [17.61, -27.20, 2.5],
+      "compass_bearing_deg": 0.0,
+      "blender_camera_fit": {
+        "image_size": [900, 600],
+        "location_xyz_m": [-9.876, -30.864, 2.5],
+        "rotation_euler_xyz_deg_yaw0": [90.0, 0.0, 0.0],
+        "rotation_euler_xyz_deg_yaw90": [90.0, 0.0, -90.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 18.0,
+        "note": "Exact 90-deg horizontal FOV rectilinear projection (f_px = 450.0 on 900x600)."
+      },
+      "faces_covered": ["SW_zones_1_to_4_close", "SW_ADA_ramp_and_SE_stairs", "South_corner_loggia_interior", "SE_parking_facade_raking_left_edge"],
+      "limitations": "Dormant young street tree partially screens SW-2 portal in yaw 0; yaw 90 views SE parking facade at a steep ~82-deg raking angle."
+    },
+    {
+      "view_id": "V07_CURB_372_NORTHWESTERN_FOWLER",
+      "source_id": "S07",
+      "station_group": "p96xZR5Qx7JJ1MCKPoKlpQ",
+      "file": [
+        "audit/kappa_delta/second_pass/sources/sv_2026_372nw_nw_pavilion_frontal.jpg",
+        "audit/kappa_delta/second_pass/sources/sv_2026_372nw_fowler_east.jpg"
+      ],
+      "type": "street_curb_panorama_station",
+      "capture_date": "2026-03",
+      "approx_local_xyz_m": [-37.26, 35.93, 2.5],
+      "approx_bldg_uvz_m": [-51.41, -6.05, 2.5],
+      "compass_bearing_deg": 180.0,
+      "blender_camera_fit": {
+        "image_size": [900, 600],
+        "location_xyz_m": [-37.262, 35.927, 2.5],
+        "rotation_euler_xyz_deg_yaw180": [90.0, 0.0, 180.0],
+        "rotation_euler_xyz_deg_yaw90": [90.0, 0.0, -90.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 18.0,
+        "note": "Exact 90-deg HFOV (f_px = 450.0, vertical scale 0.06038 m/px at NW Pavilion center d_y = 27.17 m)."
+      },
+      "faces_covered": ["NW_right_tower_pavilion", "NW_left_pergola_gable", "NW_mid_connector", "NW_monument_sign_and_4UP_context"],
+      "limitations": "Overhead utility wires cross upper wall in yaw 180; split between yaw 90 (left wing) and yaw 180 (right wing) from one station."
+    },
+    {
+      "view_id": "V08_NE_REAR_ALLEY_GROUND",
+      "source_id": "S06",
+      "file": "audit/kappa_delta/second_pass/sources/lanz_ne_rear_alley_facade.jpg",
+      "type": "ground_photo",
+      "capture_date": "fall 2022 (late construction)",
+      "approx_local_xyz_m": [6.7, 24.9, 1.6],
+      "approx_bldg_uvz_m": [-15.0, 21.0, 1.6],
+      "compass_bearing_deg": 155.0,
+      "faces_covered": ["NE_zone5_NW_brick_corner", "NE_zone4_narrow_lap_hyphen", "NE_zone3_kitchen_brick_and_board_batten_gable", "NE_zone2_lap_hyphen", "NE_zone1_SE_brick_gable"],
+      "limitations": "450 x 337 web resolution and late-construction foreground (protective stickers on glass, open rear doors); clear on massing, siding vs brick boundaries, window counts, louvers, and kitchen exhaust hood."
+    },
+    {
+      "view_id": "V09_NW_CORNER_MONUMENT_OVERCAST",
+      "source_id": "S06",
+      "file": "audit/kappa_delta/second_pass/sources/lanz_nw_overcast_monument_sign.jpg",
+      "type": "ground_photo",
+      "capture_date": "2023-2025",
+      "approx_local_xyz_m": [-33.0, 24.0, 1.5],
+      "approx_bldg_uvz_m": [-39.5, -10.5, 1.5],
+      "compass_bearing_deg": 115.0,
+      "faces_covered": ["NW_all_3_zones_overcast", "SW_zone1_oblique", "NW_freestanding_KDelta_monument_sign"],
+      "limitations": "Monument sign and yellow guy-wire guards occlude lower middle NW bays; ideal overcast color reference."
+    },
+    {
+      "view_id": "V10_SW_PORTAL_CLOSEUP",
+      "source_id": "S06",
+      "file": [
+        "audit/kappa_delta/second_pass/sources/lanz_sw_main_entry_portal.jpg",
+        "audit/kappa_delta/second_pass/sources/lanz_sw_entry_signage_detail.jpg"
+      ],
+      "type": "ground_closeup",
+      "capture_date": "2023-2025",
+      "approx_local_xyz_m": [-19.5, -10.5, 1.6],
+      "approx_bldg_uvz_m": [-4.2, -21.8, 1.6],
+      "compass_bearing_deg": 42.0,
+      "faces_covered": ["SW_zone2_portal_and_stairs_detail", "address_numbers_358"],
+      "limitations": "Tight framing on Zone SW-2 entrance surround, curved brick stair cheek walls, lanterns, and '358' numbers."
+    },
+    {
+      "view_id": "V11_ROOF_WELL_DECK_INTERIOR",
+      "source_id": "S06",
+      "file": "audit/kappa_delta/second_pass/sources/lanz_central_roof_well_hvac.jpg",
+      "type": "rooftop_closeup",
+      "capture_date": "2022-2023",
+      "approx_local_xyz_m": [3.5, -4.5, 14.5],
+      "approx_bldg_uvz_m": [5.7, -0.1, 14.5],
+      "compass_bearing_deg": 320.0,
+      "faces_covered": ["central_sunken_TPO_roof_well", "inward_shingle_roof_slopes", "Daikin_VRV_and_condenser_units"],
+      "limitations": "Shows interior of sunken rooftop equipment well only."
+    },
+    {
+      "view_id": "V12_ORTHO_INDIANA_2023_3IN",
+      "source_id": "S08",
+      "file": "audit/kappa_delta/second_pass/sources/ortho_indiana_2023_3in.jpg",
+      "type": "orthophoto_3inch",
+      "capture_date": "spring 2023",
+      "approx_local_xyz_m": [-25.0, -20.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "faces_covered": ["roof_all_planes_7cm_GSD", "SW_facade_oblique", "site_walks_patio_parking_dumpster"],
+      "limitations": "Slight SW->NE off-nadir lean shifts roof ~2.2 m toward +v relative to ground footprint; NE alley in winter shadow."
+    },
+    {
+      "view_id": "V13_ORTHO_INDIANA_2025_6IN",
+      "source_id": "S09",
+      "file": "audit/kappa_delta/second_pass/sources/ortho_indiana_2025_6in.jpg",
+      "type": "orthophoto_6inch",
+      "capture_date": "summer 2025",
+      "approx_local_xyz_m": [30.0, 20.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "faces_covered": ["roof_all_planes", "NE_rear_alley_facade_oblique", "SE_parking_facade_oblique_and_tuck_under_bays"],
+      "limitations": "0.152 m native GSD; slight ENE/ESE off-nadir lean shifts roof toward -u/-v while exposing NE and SE walls."
+    }
+  ]
+}
