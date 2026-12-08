@@ -1033,7 +1033,7 @@
    "license": "Purdue University Libraries archival reference use",
    "capture_date": "c. 1962 (post-1955 completion, 1961-62 cars in foreground)",
    "shows": [
-    "tree-free SW oblique of full 14-column West facade (1 NW quoined + 8 brick-pier + 4 pilastered [5 pilasters] + 1 SW quoined; double-leaf doors with central overdoor lanterns at Col 4 [1S05] and Col 12 [1S06]), 7-column South-West wing, central pavilion, and South-East wing"
+    "tree-free SW oblique showing southern 13-14 of the 19 West-facade columns (northernmost 5-6 brick columns outside left frame edge; see sergeev_1999_june_nw_west), including 1S05 and 1S06 limestone entrance doors with central overdoor lanterns, 5 giant Ionic pilasters framing 4 bays, SW corner bay, and 7-column South-West wing"
    ],
    "faces": [
     "west",
@@ -1051,7 +1051,7 @@
     "height_m": 2.0
    },
    "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/earchives_pbuildings_1170_west_14cols.jpg",
-   "sha256": "58f8705679d4543d0b7c6299a21b8fb4214bf1c93c0ad2f4a77e463ec99279b3",
+   "sha256": "4ece2c0a758a201c273295c5eb40398ab53945b95c9e174eb4d4e35d0e16507e",
    "retrieved": "2026-12-07"
   },
   {
@@ -1143,6 +1143,31 @@
    ],
    "sha256": "8a773327b08b4a28678f55b917afc9f087c23a0fde7f26507fc5e34332dbb95c",
    "retrieved": "2026-12-07"
+  },
+  {
+   "id": "rr12_rr13_west19_belts_281_proof",
+   "kind": "georeferenced CAD & photo measurement sheet",
+   "provider": "Derived from Purdue Chemistry BiblePlan wthr-2/3.jpg, Purdue e-Archives pbuildings:1170/1408, and Sergeev June 1999",
+   "url": "https://www.chem.purdue.edu/images/building/wthr-2.jpg",
+   "author": "Purdue University / A. Sergeev (annotated measurement sheet)",
+   "license": "Purdue reference use",
+   "capture_date": "1955-2026",
+   "shows": [
+    "RR12 3x pixel-calibrated Floor 2 SW wing & Room 281/277 boundaries (x=-21.1 partition, doors, north entry alcove & enclosed room); RR13(a) 19-column West facade & 17-column East facade verification; RR13(f) pixel-measured vertical belt/sill schedule proving 0.90 m brick band (z=+2.35..+3.25 m) between Row D limestone belt and Row C sills"
+   ],
+   "faces": [
+    "west",
+    "east",
+    "south (west wing)"
+   ],
+   "interior": [
+    "Leighty Commons 281",
+    "Brown Archive 277"
+   ],
+   "viewpoint": null,
+   "local_path": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/rr12_rr13_west19_belts_281_proof.jpg",
+   "sha256": "51984bc8539c3dd7d702dfad2ce2adcb9adf191e0ff23bcaff24041ab347c612",
+   "retrieved": "2026-12-08"
   }
  ]
 }
