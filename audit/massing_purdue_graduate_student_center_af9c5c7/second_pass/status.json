@@ -13,7 +13,7 @@
     ],
     "checked_revision": "baseline"
   },
-  "phase": "building",
+  "phase": "paused",
   "current_revision": "baseline",
   "current_asset_sha256": "f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b",
   "reviews": [],
@@ -34,7 +34,8 @@
     "Before the queued r01 job started, the builder gained the Bay 2 long precast bench and two bowl planters centred under W1/W2 (REF-01 back-projection; estimates; evidence/ref01_bay2_bench_planters_2x.jpg). Mock geometry test passes (19 objects, bounds unchanged); express probe confirmed the planter smoothing code in Blender 5.2.3. r01 job still queued (9 of 27 at 19:50 EST).",
     "Server restart at 00:53Z cancelled both queued jobs before they started (asset still the baseline, sha f3133fc4...); both re-queued at 20:07 EST (main lane positions 18 and 20 of 20).",
     "PAUSED 2026-12-07 20:23 EST on the coordinator's pause order (user request to halve running agents). Both main-lane jobs were still waiting (positions 17 and 19, never started), so they were cancelled to keep Blender slots free; nothing was built or rendered and the asset on disk is still the baseline (sha f3133fc4...). Resume point: re-queue the r01 job and the baseline render with the exact commands in HANDOFF.md, then continue with HANDOFF 'Next steps'.",
-    "RESUMED 2026-12-07 21:22 EST (coordinator unpause): r01 job and baseline render re-queued in the main lane (positions 8 and 10 of 10). Asset on disk still the baseline (sha f3133fc4...), builder still the r01 version (98D46D753B17)."
+    "RESUMED 2026-12-07 21:22 EST (coordinator unpause): r01 job and baseline render re-queued in the main lane (positions 8 and 10 of 10). Asset on disk still the baseline (sha f3133fc4...), builder still the r01 version (98D46D753B17).",
+    "PAUSED again 2026-12-07 22:18 EST (coordinator: user paused all agents). Both main-lane jobs were still waiting (positions 3 and 5 of 30, never started) and were cancelled; nothing built or rendered, asset on disk still the baseline (sha f3133fc4...). Resume point: re-queue both jobs with the commands in the HANDOFF PAUSED section, then HANDOFF 'Next steps'."
   ],
-  "updated_at": "2026-12-07T21:23:00-05:00"
+  "updated_at": "2026-12-07T22:19:00-05:00"
 }
