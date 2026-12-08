@@ -1,0 +1,212 @@
+{
+  "asset_path": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "asset_sha256": "2a6fae960bd3490fed611629e1611ea1f81d6156950179b72149504a2563232d",
+  "scene_name": "Building_massing_house_301836574_fff1661",
+  "expected_collection": "Asset_massing_house_301836574_fff1661",
+  "collection_found": true,
+  "object_count": 67,
+  "mesh_count": 13,
+  "light_count": 53,
+  "empty_count": 1,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 100226,
+  "total_faces": 83427,
+  "bounds_world_m": {
+    "x": [
+      -403.1345,
+      -374.4248
+    ],
+    "y": [
+      -116.7638,
+      -74.6409
+    ],
+    "z": [
+      0.0,
+      12.06
+    ]
+  },
+  "packed_images": [
+    "phimu_composite_wall.png",
+    "phimu_monument_plaque.png",
+    "phimu_quatrefoil_badge.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_material_total": 37,
+  "sat_same_samples": [
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0128,
+      "center": [
+        -392.459,
+        -109.475,
+        3.48
+      ]
+    },
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0128,
+      "center": [
+        -390.092,
+        -110.202,
+        3.48
+      ]
+    },
+    {
+      "a": "PM_Exterior_Brick_Walls:PM_Int_Plaster",
+      "b": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "plane_dist_mm": 0.003,
+      "area_m2": 0.5296,
+      "center": [
+        -397.457,
+        -100.873,
+        2.085
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0056,
+      "center": [
+        -396.833,
+        -92.555,
+        3.498
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0056,
+      "center": [
+        -396.833,
+        -92.555,
+        3.638
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.005,
+      "area_m2": 0.0098,
+      "center": [
+        -396.833,
+        -92.595,
+        3.568
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0056,
+      "center": [
+        -401.527,
+        -79.922,
+        3.498
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.0056,
+      "center": [
+        -401.527,
+        -79.922,
+        3.638
+      ]
+    },
+    {
+      "a": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "b": "PM_F2_Furnishing_Suites_And_Baths:PM_Porcelain",
+      "plane_dist_mm": 0.005,
+      "area_m2": 0.0098,
+      "center": [
+        -401.526,
+        -79.962,
+        3.568
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 0.269,
+      "area_m2": 0.0055,
+      "center": [
+        -384.68,
+        -111.597,
+        0.267
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 0.415,
+      "area_m2": 0.0067,
+      "center": [
+        -384.577,
+        -94.19,
+        0.267
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 1.519,
+      "area_m2": 0.0056,
+      "center": [
+        -384.193,
+        -91.993,
+        0.246
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.104,
+      "area_m2": 0.0072,
+      "center": [
+        -384.798,
+        -104.15,
+        1.65
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.104,
+      "area_m2": 0.0072,
+      "center": [
+        -384.817,
+        -102.22,
+        1.65
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 2.574,
+      "area_m2": 0.0068,
+      "center": [
+        -375.114,
+        -82.407,
+        0.414
+      ]
+    }
+  ],
+  "glazing_checked": 159,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "dining_table_uv_bounds": []
+}
