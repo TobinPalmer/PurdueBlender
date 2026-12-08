@@ -311,7 +311,9 @@ def build_south(A, L, K):
     pairs(L, W, [(4.83, 38.73)], lw=0.66, gap=0.18)
     W.build()
     L.gable_roof(A, 'WBay', (5.0, 38.82), (7.6, 38.82), 2.73, EAVE, 12.3, ov_side=0.1)
-    L.gable_wall(A, 'WBayW', (4.83, 41.55), (4.83, 36.09), 9.9, EAVE, 12.65, thick=0.35)
+    # r03: README 12.65 is the coping top (as for D/F bays): masonry apex = partC.apex_for(12.65,
+    # EAVE, 2.73) = 12.443 (r02 passed 12.65 as the apex, putting the coping top at 12.865)
+    L.gable_wall(A, 'WBayW', (4.83, 41.55), (4.83, 36.09), 9.9, EAVE, 12.443, thick=0.35)
 
 
 def build_east(A, L, K):

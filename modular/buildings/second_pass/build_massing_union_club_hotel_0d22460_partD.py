@@ -18,7 +18,7 @@ BAND2 = (4.26, 0.18)
 EAVE = 5.14                      # gable eave band 4.98-5.14 = beam caps
 APEX = 7.68                      # gable apex (coping top ~7.88)
 RIDGE = 7.50
-ROOF_EAVE = 5.20
+ROOF_EAVE = 5.28                 # slate top at the eave edge: the 0.14 slab edge sits on the beam cap
 BEAM = (4.0, 5.0)                # south / north / west limestone beams
 BEAM_D = 0.45
 SOFFIT = 4.25
@@ -121,7 +121,10 @@ def build(A, L, K):
     K.box(A, 'PorteSoffit', rectp(PXW + BEAM_D, PY0 + BEAM_D, PXE - PW, PY1 - BEAM_D), SOFFIT, SOFFIT + 0.06,
           'soffit')
     # ---- roof and the two coped gables
-    L.gable_roof(A, 'Porte', (PXE - 0.3, PYC), (PXW + 0.1, PYC), HALF, ROOF_EAVE, RIDGE, ov_side=0.15)
+    # r03: SHIEL-EXT (2024) shows the slate starting on top of the beam caps with no drip edge past
+    # the cap face (r02 hung a 0.10 m slate overhang over the caps). ov_side 0 puts the slab edge
+    # 0.05 behind the cap face at z 5.14-5.28 (LiDAR eave 5.3-5.5).
+    L.gable_roof(A, 'Porte', (PXE - 0.3, PYC), (PXW + 0.1, PYC), HALF, ROOF_EAVE, RIDGE, ov_side=0.0)
     L.gable_wall(A, 'PorteE', (PXE, PY0), (PXE, PY1), LINTEL[1], EAVE, APEX, thick=PW,
                  bands=(BAND2, (4.98, 0.16), (6.18, 0.17)))
     # r03: the (6.18, 0.17) course is the limestone band across the east gable triangle: DD33 (2012,

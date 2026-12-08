@@ -103,7 +103,8 @@ def build(A, L):
     pairs(L, W, [(31.0, 74.22)], lw=0.7)
     W.build()
     L.gable_roof(A, 'MidGableBay', (30.85, 74.41), (27.6, 74.41), 2.52, 10.4, 12.65, ov_side=0.05)
-    L.gable_wall(A, 'MidGableBayE', (31.0, 71.89), (31.0, 76.93), 10.1, 10.4, 12.9, thick=0.45)
+    # r03: README 12.9 is the coping top: apex = partC.apex_for(12.9, 10.4, 2.52) = 12.684 (r02: top 13.125)
+    L.gable_wall(A, 'MidGableBayE', (31.0, 71.89), (31.0, 76.93), 10.1, 10.4, 12.684, thick=0.45)
     # west gabled step-out (research 9d4b8125: x 13.78-14.16, y 71.78-76.64, pair 74.00);
     # the wing runs on to the StairTower south face (76.70)
     W = K.Wing(A, 'MidWestBay', rectp(13.78, 71.78, 14.16, 76.70), 0, 10.4)
@@ -111,7 +112,8 @@ def build(A, L):
     pairs(L, W, [(13.78, 74.00)], lw=0.7)
     W.build()
     L.gable_roof(A, 'MidWestBay', (13.95, 74.21), (17.2, 74.21), 2.43, 10.4, 12.65, ov_side=0.1)
-    L.gable_wall(A, 'MidWestBayW', (13.78, 76.64), (13.78, 71.78), 10.1, 10.4, 12.9, thick=0.45)
+    # r03: coping top 12.9 (README): apex = partC.apex_for(12.9, 10.4, 2.43) = 12.681 (r02: top 13.13)
+    L.gable_wall(A, 'MidWestBayW', (13.78, 76.64), (13.78, 71.78), 10.1, 10.4, 12.681, thick=0.45)
 
     # ---- Tower: walls to the 14.0 deck, flat stone-coped parapet with carved panels -----------
     # MARR-EXT-01 crop (~69 px/m): sill band 10.25-10.45, arched pairs 0.76 m wide to ~12.65 in a
