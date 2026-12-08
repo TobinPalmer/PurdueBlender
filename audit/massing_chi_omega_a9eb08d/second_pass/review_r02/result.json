@@ -1,0 +1,118 @@
+{
+  "building_id": "massing_chi_omega_a9eb08d",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "asset_sha256": "84e56c8eeb7473120dd97c8be5dcf5389e3ef1ffa45698921603363656abd6e4",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T17:54:00-08:00",
+  "score": 9.25,
+  "exterior_score": 10.0,
+  "interior_score": 9.25,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 10.0,
+    "exterior_facade_fenestration_and_details": 10.0,
+    "exterior_materials_and_neutral_daylight": 10.0,
+    "interior_spatial_completeness_and_enclosure": 8.8,
+    "interior_architectural_detail_and_furnishings": 9.8,
+    "interior_native_lighting_and_ceilings": 9.9,
+    "technical_gates_and_portability": 9.6
+  },
+  "evidence": {
+    "inspection_report": "audit/massing_chi_omega_a9eb08d/second_pass/review_r02/inspection_report.json",
+    "evaluator_script": "audit/massing_chi_omega_a9eb08d/second_pass/review_r02/inspect_and_render.py",
+    "independent_renders_dir": "audit/massing_chi_omega_a9eb08d/second_pass/review_r02/renders/",
+    "counts": {
+      "objects": 54,
+      "meshes": 6,
+      "lights": 47,
+      "cameras": 0,
+      "stray_objects": 0,
+      "verts": 83574,
+      "faces": 68189,
+      "materials": 57,
+      "packed_images": 3,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps": 1,
+      "blocked_glazing_count": 4,
+      "glazing_checked": 166
+    }
+  },
+  "reviewed_views": [
+    "revision_r02/renders/ext_01_west_front.png",
+    "revision_r02/renders/ext_02_west_portico_close.png",
+    "revision_r02/renders/ext_03_sw_oblique.png",
+    "revision_r02/renders/ext_04_south_5th_st.png",
+    "revision_r02/renders/ext_05_se_east_oblique.png",
+    "revision_r02/renders/ext_06_ne_north_oblique.png",
+    "revision_r02/renders/ext_07_nw_terrace_oblique.png",
+    "revision_r02/renders/ext_08_roof_aerial_ortho.png",
+    "revision_r02/renders_interior/plan_01_first.png",
+    "revision_r02/renders_interior/plan_02_second.png",
+    "revision_r02/renders_interior/plan_03_third.png",
+    "revision_r02/renders_interior/int_01_f1_grand_foyer.png",
+    "revision_r02/renders_interior/int_02_f1_formal_parlor.png",
+    "revision_r02/renders_interior/int_03_f1_library_sunroom.png",
+    "revision_r02/renders_interior/int_04_f1_dining_hall.png",
+    "revision_r02/renders_interior/int_05_f1_commercial_kitchen.png",
+    "revision_r02/renders_interior/int_06_f2_chapter_lounge.png",
+    "revision_r02/renders_interior/int_07_f2_stair_gallery.png",
+    "revision_r02/renders_interior/int_08_f2_bedroom_suite.png",
+    "revision_r02/renders_interior/int_09_f2_community_bath.png",
+    "revision_r02/renders_interior/int_10_f3_palladian_suite.png",
+    "revision_r02/renders_interior/int_11_f3_dormer_suite.png",
+    "review_r02/renders/ext_01_west_front.png",
+    "review_r02/renders/ext_02_se_east_portal_gable.png",
+    "review_r02/renders/ext_03_roof_ortho.png",
+    "review_r02/renders/int_01_f1_parlor_hearth.png",
+    "review_r02/renders/int_02_f1_sunroom_east.png",
+    "review_r02/renders/int_03_f1_kitchen.png",
+    "review_r02/renders/int_04_f2_stair_gallery.png",
+    "review_r02/renders/int_05_f2_bath.png",
+    "review_r02/renders/int_06_f3_dormer_and_west_lounge.png",
+    "review_r02/renders/int_07_f3_west_lounge.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Raw exterior West slate roof intruding into 3F West Clerestory Lounge + open black eave gap",
+      "evidence": [
+        "review_r02/renders/int_07_f3_west_lounge.png",
+        "revision_r02/renders_interior/plan_03_third.png"
+      ],
+      "description": "Our independent interior probe of the newly furnished 3F West Clerestory Lounge (review_r02/renders/int_07_f3_west_lounge.png, also visible along the left edge of plan_03_third.png) reveals the dark sloped exterior West slate roof plane cutting directly down inside the room right behind the blue sofa as exposed black roof shingles, with a black unsealed void gap at its North end (v~17..18) where the West knee wall terminates. Seal the West side of the 3F West Lounge & North Study Alcove cleanly behind a continuous cream-plaster knee wall / sloped plaster ceiling (with neat framed clerestory alcoves if exposed) so zero raw exterior slate shingles or dark attic gaps are visible indoors; also verify no dark slate sliver enters the west wall of the 3F Central Archives room (plan_03 center)."
+    },
+    {
+      "id": "TECH-1",
+      "severity": "minor",
+      "scope": "technical",
+      "title": "Eliminate 1 residual SAT coplanar overlap and verify 2 flagged 3F Bathroom glazing panes",
+      "evidence": [
+        "review_r02/inspection_report.json"
+      ],
+      "description": "1) Offset the single residual same-facing SAT overlap (CO_ArchitecturalTrim:CO_WhiteTrim vs CO_InteriorStructure:CO_PlasterWall, delta=2.01 mm, area=0.0084 m2 at uvz=[18.95, 0.34, 5.04], normal=[0, -1, 0]) so independent strict SAT (<=4.5 mm, >=0.005 m2) is 0. 2) Verify the two 3F Community Bathroom windows at uvz=[15.1, 27.53, 8.68] and [12.55, 26.2, 8.6] (4 triangles flagged at 0.15-0.17 m behind glass in blocked_glazing_sample) have no opaque mirror/partition/trim intruding across the glazing so blocked_glazing_count == 0."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": false,
+    "zero_blocked_exterior_glazing": false,
+    "visual_exterior_10_of_10": true,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
