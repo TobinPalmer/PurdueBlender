@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **66 / 232 buildings verified 10/10 (166 remaining).** Tobin: **60 / 116** (56 remaining, incl. user-handled R1 WALC). Tobin Mac: **6 / 35** (29 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **67 / 232 buildings verified 10/10 (165 remaining).** Tobin: **60 / 116** (56 remaining, incl. user-handled R1 WALC). Tobin Mac: **7 / 35** (28 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231; master blend owner) | 116 | **60** | **56** | 51.7% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **6** | **29** | 17.1% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **7** | **28** | 20.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **66** | **166** | **28.4%** |
+| **All campus buildings** | **232** | **67** | **165** | **28.9%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -202,7 +202,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | Remaining |
 | 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | **[10.0/10 (r03)](audit/birck_nanotechnology_center/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/birck_nanotechnology_center/) |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | Remaining |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | In progress |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | **[10.0/10 (r02)](audit/animal_disease_diagnostic_laboratory/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/animal_disease_diagnostic_laboratory/) |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | Remaining |
 | 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | **[10.0/10 (r03)](audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_veterinary_medicine_isolation_facility_66d1305/) |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | Remaining |
@@ -212,7 +212,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | Remaining |
 | 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Tobin Mac | In progress |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | Remaining |
-| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin Mac | Remaining |
+| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin Mac | In progress |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | Remaining |
 | 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Rossen | Remaining |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | Remaining |

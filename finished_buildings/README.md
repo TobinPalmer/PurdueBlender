@@ -70,3 +70,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Sigma Kappa Sorority (Phi Chapter, 427 N. Russell St.) | `massing_house_301840869_1b80ace` | `revision_r03` | 8 |
 | Latino Cultural Center at Purdue (LCC, 426 Waldron St.) | `massing_latino_cultural_center_lcc_9cc71b3` | `revision_r02` | 8 |
 | Veterinary Medicine Isolation Facility (VMIF, 625 Harrison St.) | `massing_veterinary_medicine_isolation_facility_66d1305` | `revision_r03` | 8 |
+| Willie M. Reed Animal Disease Diagnostic Laboratory (ADDL, 406 S. University St.) | `animal_disease_diagnostic_laboratory` | `revision_r02` | 8 |
