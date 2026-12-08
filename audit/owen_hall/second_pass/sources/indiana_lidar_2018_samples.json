@@ -1,0 +1,232 @@
+[
+  {
+    "name": "grade_north_courtyard",
+    "local_xy": [
+      -3.0,
+      38.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "grade_south_courtyard",
+    "local_xy": [
+      -3.0,
+      -38.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "grade_west_lawn",
+    "local_xy": [
+      -52.0,
+      0.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "grade_east_lawn",
+    "local_xy": [
+      46.0,
+      0.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_wing_north",
+    "local_xy": [
+      -39.2,
+      42.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_wing_mid_north",
+    "local_xy": [
+      -39.2,
+      25.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_wing_center",
+    "local_xy": [
+      -39.2,
+      2.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_wing_south",
+    "local_xy": [
+      -39.2,
+      -38.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_wing_north",
+    "local_xy": [
+      34.5,
+      42.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_wing_mid_north",
+    "local_xy": [
+      34.5,
+      25.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_wing_center",
+    "local_xy": [
+      34.5,
+      2.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_wing_south",
+    "local_xy": [
+      34.5,
+      -38.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "central_core_north",
+    "local_xy": [
+      -3.0,
+      22.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "central_core_center",
+    "local_xy": [
+      -3.0,
+      2.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "central_core_south",
+    "local_xy": [
+      -3.0,
+      -18.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_link_mid",
+    "local_xy": [
+      -27.0,
+      2.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_link_mid",
+    "local_xy": [
+      22.0,
+      2.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_stair_n",
+    "local_xy": [
+      -46.2,
+      46.2
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_stair_c",
+    "local_xy": [
+      -46.2,
+      1.9
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "west_stair_s",
+    "local_xy": [
+      -46.2,
+      -42.5
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_stair_n",
+    "local_xy": [
+      40.3,
+      46.0
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_stair_c",
+    "local_xy": [
+      40.1,
+      1.7
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  },
+  {
+    "name": "east_stair_s",
+    "local_xy": [
+      40.0,
+      -42.5
+    ],
+    "dsm_ft": null,
+    "dtm_ft": null,
+    "ndhm_m": null
+  }
+]
