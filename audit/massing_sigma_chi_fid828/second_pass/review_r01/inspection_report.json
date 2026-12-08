@@ -1,0 +1,2925 @@
+{
+  "sha256_actual": "68b47fa1af80c161a0c08cc2e65f55b0aa66f6b2098ce9a4c52b9d616426ac56",
+  "sha256_expected": "68b47fa1af80c161a0c08cc2e65f55b0aa66f6b2098ce9a4c52b9d616426ac56",
+  "sha256_metadata": "68b47fa1af80c161a0c08cc2e65f55b0aa66f6b2098ce9a4c52b9d616426ac56",
+  "sha256_match": true,
+  "contract": {
+    "scenes": [
+      "Building_massing_sigma_chi_fid828"
+    ],
+    "scene_ok": true,
+    "collections": [
+      "Asset_massing_sigma_chi_fid828"
+    ],
+    "collection_ok": true,
+    "root_ok": true,
+    "unparented_objects": [],
+    "stray_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "fonts": [],
+    "packed_images": [
+      [
+        "SC_Art_DeltaDeltaComp",
+        [
+          512,
+          384
+        ]
+      ],
+      [
+        "SC_Art_SigmaChiCrest",
+        [
+          512,
+          384
+        ]
+      ],
+      [
+        "SC_Art_WabashBluff",
+        [
+          512,
+          384
+        ]
+      ]
+    ],
+    "unpacked_images": [],
+    "external_libs": [],
+    "light_count": 44,
+    "bad_lights": [],
+    "mesh_count": 6,
+    "total_verts": 73032,
+    "total_faces": 57663,
+    "total_triangles": 117402,
+    "material_count": 56
+  },
+  "bounds_comparison": {
+    "asset_min": [
+      860.8812,
+      -284.5264,
+      0.0
+    ],
+    "asset_max": [
+      900.4269,
+      -250.9488,
+      16.96
+    ],
+    "asset_size_m": [
+      39.5457,
+      33.5776,
+      16.96
+    ],
+    "baseline": {
+      "bounds_min": [
+        860.896,
+        -284.8993,
+        0.0
+      ],
+      "bounds_max": [
+        900.2807,
+        -249.5157,
+        16.96
+      ],
+      "size_m": [
+        39.3847,
+        35.3835,
+        16.96
+      ],
+      "gis_wall_base_xy_count": 6,
+      "gis_wall_base_xy": [
+        [
+          899.8546,
+          -261.8155
+        ],
+        [
+          896.2358,
+          -269.4694
+        ],
+        [
+          883.9357,
+          -264.1866
+        ],
+        [
+          874.437,
+          -283.9963
+        ],
+        [
+          861.3872,
+          -278.1862
+        ],
+        [
+          874.5032,
+          -251.4737
+        ]
+      ]
+    },
+    "manifest_bounds_world_m": [
+      [
+        860.89599609375,
+        900.2807006835938
+      ],
+      [
+        -284.8992614746094,
+        -249.5157470703125
+      ],
+      [
+        0.0,
+        16.96000099182129
+      ]
+    ],
+    "manifest_source_bounds_world_m": [
+      [
+        861.3871961076584,
+        899.8546409735677
+      ],
+      [
+        -283.996331470928,
+        -251.47369900770627
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "ext_shell_base_max_dev_from_gis_m": 3e-05
+  },
+  "sat_coplanar_audit": {
+    "4mm": {
+      "diff_mat_same_facing": 25,
+      "diff_mat_opp_facing": 10266,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 0,
+      "same_obj_same_mat_same_facing": 3326,
+      "same_obj_same_mat_opp_facing": 9836,
+      "samples": {
+        "diff_mat": [
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.0033,
+            "center_uvz": [
+              0.125,
+              6.375,
+              6.9
+            ],
+            "center_world": [
+              864.309,
+              -272.519,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.00295,
+            "center_uvz": [
+              0.065,
+              6.375,
+              7.117
+            ],
+            "center_world": [
+              864.255,
+              -272.492,
+              7.117
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.0017,
+            "center_uvz": [
+              0.048,
+              6.375,
+              7.146
+            ],
+            "center_world": [
+              864.24,
+              -272.485,
+              7.146
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.076,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              8.425,
+              6.9
+            ],
+            "center_world": [
+              865.143,
+              -270.645,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.076,
+            "overlap_area_m2": 0.00626,
+            "center_uvz": [
+              0.065,
+              8.425,
+              6.93
+            ],
+            "center_world": [
+              865.159,
+              -270.652,
+              6.93
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00331,
+            "center_uvz": [
+              0.125,
+              21.375,
+              6.9
+            ],
+            "center_world": [
+              870.92,
+              -259.054,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00295,
+            "center_uvz": [
+              0.065,
+              21.375,
+              7.117
+            ],
+            "center_world": [
+              870.866,
+              -259.028,
+              7.117
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              21.375,
+              7.146
+            ],
+            "center_world": [
+              870.851,
+              -259.02,
+              7.146
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.092,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              23.425,
+              6.9
+            ],
+            "center_world": [
+              871.754,
+              -257.18,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.092,
+            "overlap_area_m2": 0.00626,
+            "center_uvz": [
+              0.065,
+              23.425,
+              6.93
+            ],
+            "center_world": [
+              871.77,
+              -257.188,
+              6.93
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00597,
+            "center_uvz": [
+              0.37,
+              4.633,
+              9.71
+            ],
+            "center_world": [
+              863.761,
+              -274.19,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 4e-05,
+            "center_uvz": [
+              0.37,
+              3.783,
+              9.727
+            ],
+            "center_world": [
+              863.387,
+              -274.953,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              10.137,
+              9.71
+            ],
+            "center_world": [
+              866.187,
+              -269.25,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00546,
+            "center_uvz": [
+              0.37,
+              9.72,
+              9.727
+            ],
+            "center_world": [
+              866.003,
+              -269.624,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00046,
+            "center_uvz": [
+              0.37,
+              9.733,
+              9.871
+            ],
+            "center_world": [
+              866.009,
+              -269.612,
+              9.871
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00593,
+            "center_uvz": [
+              0.37,
+              11.367,
+              9.71
+            ],
+            "center_world": [
+              866.729,
+              -268.146,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              10.95,
+              9.727
+            ],
+            "center_world": [
+              866.546,
+              -268.52,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              18.837,
+              9.71
+            ],
+            "center_world": [
+              870.021,
+              -261.441,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 0.00546,
+            "center_uvz": [
+              0.37,
+              18.42,
+              9.727
+            ],
+            "center_world": [
+              869.838,
+              -261.815,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 0.00046,
+            "center_uvz": [
+              0.37,
+              18.433,
+              9.871
+            ],
+            "center_world": [
+              869.844,
+              -261.803,
+              9.871
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 0.61,
+            "overlap_area_m2": 0.00593,
+            "center_uvz": [
+              0.37,
+              20.067,
+              9.71
+            ],
+            "center_world": [
+              870.564,
+              -260.337,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 0.61,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              19.65,
+              9.727
+            ],
+            "center_world": [
+              870.38,
+              -260.711,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 2.289,
+            "overlap_area_m2": 4e-05,
+            "center_uvz": [
+              0.37,
+              26.003,
+              9.71
+            ],
+            "center_world": [
+              873.18,
+              -255.008,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 2.289,
+            "overlap_area_m2": 0.0055,
+            "center_uvz": [
+              0.37,
+              25.153,
+              9.727
+            ],
+            "center_world": [
+              872.806,
+              -255.771,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 2.289,
+            "overlap_area_m2": 0.00046,
+            "center_uvz": [
+              0.37,
+              25.167,
+              9.871
+            ],
+            "center_world": [
+              872.811,
+              -255.759,
+              9.871
+            ]
+          }
+        ],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": [
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00045,
+            "center_uvz": [
+              2.359,
+              5.034,
+              0.49
+            ],
+            "center_world": [
+              865.724,
+              -274.707,
+              0.49
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00045,
+            "center_uvz": [
+              2.359,
+              5.034,
+              0.6
+            ],
+            "center_world": [
+              865.724,
+              -274.707,
+              0.6
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00051,
+            "center_uvz": [
+              11.877,
+              4.088,
+              0.49
+            ],
+            "center_world": [
+              873.85,
+              -279.751,
+              0.49
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00051,
+            "center_uvz": [
+              11.877,
+              4.088,
+              0.6
+            ],
+            "center_world": [
+              873.85,
+              -279.751,
+              0.6
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              0.64
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              0.64
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.059
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.059
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.079
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.079
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.497
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.497
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.517
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.517
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.936
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.936
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.956
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.956
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              2.374
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              2.374
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              2.394
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              2.394
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              2.812
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              2.812
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              2.832
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              2.832
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              3.251
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              3.251
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              3.271
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              3.271
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              3.69
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              3.69
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              3.71
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              3.71
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              4.128
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              4.128
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              4.148
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              4.148
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              4.567
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              4.567
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              4.587
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              4.587
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              5.005
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              5.005
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              5.025
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              5.025
+            ]
+          }
+        ]
+      },
+      "same_obj_same_mat_same_facing_by_pair": {
+        "Ext_Trim:SC_DarkBronze <-> Ext_Trim:SC_DarkBronze": 1110,
+        "Int_Furnishings:SC_Walnut <-> Int_Furnishings:SC_Walnut": 593,
+        "Ext_Trim:SC_Limestone <-> Ext_Trim:SC_Limestone": 581,
+        "Int_Furnishings:SC_OakWood <-> Int_Furnishings:SC_OakWood": 484,
+        "Int_Furnishings:SC_Brass <-> Int_Furnishings:SC_Brass": 324,
+        "Int_Structure:SC_PlasterWall <-> Int_Structure:SC_PlasterWall": 77,
+        "Ext_Roof:SC_SlateRoof <-> Ext_Roof:SC_SlateRoof": 62,
+        "Ext_Trim:SC_DarkTimber <-> Ext_Trim:SC_DarkTimber": 48,
+        "Int_Furnishings:SC_Limestone <-> Int_Furnishings:SC_Limestone": 26,
+        "Int_Furnishings:SC_PlasterCeiling <-> Int_Furnishings:SC_PlasterCeiling": 7,
+        "Int_Furnishings:SC_Chrome <-> Int_Furnishings:SC_Chrome": 6,
+        "Int_Structure:SC_OakFloor <-> Int_Structure:SC_OakFloor": 4,
+        "Int_Structure:SC_PlasterCeiling <-> Int_Structure:SC_PlasterCeiling": 4
+      },
+      "diff_mat_same_facing_by_pair": {
+        "Ext_Trim:SC_Limestone <-> Ext_Shell:SC_Brick": 10,
+        "Int_Structure:SC_PlasterWall <-> Int_Structure:SC_PlasterCeiling": 9,
+        "Int_Structure:SC_PlasterCeiling <-> Int_Structure:SC_PlasterWall": 6
+      }
+    },
+    "6mm": {
+      "diff_mat_same_facing": 29,
+      "diff_mat_opp_facing": 13665,
+      "cross_obj_same_mat_same_facing": 0,
+      "cross_obj_same_mat_opp_facing": 0,
+      "same_obj_same_mat_same_facing": 3763,
+      "same_obj_same_mat_opp_facing": 11186,
+      "samples": {
+        "diff_mat": [
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_OakFloor",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 6.0,
+            "overlap_area_m2": 2e-05,
+            "center_uvz": [
+              7.515,
+              2.419,
+              0.553
+            ],
+            "center_world": [
+              869.199,
+              -279.327,
+              0.553
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_OakFloor",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 6.0,
+            "overlap_area_m2": 4e-05,
+            "center_uvz": [
+              11.693,
+              4.83,
+              0.553
+            ],
+            "center_world": [
+              874.012,
+              -279.005,
+              0.553
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_OakFloor",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 6.0,
+            "overlap_area_m2": 4e-05,
+            "center_uvz": [
+              12.96,
+              15.731,
+              0.553
+            ],
+            "center_world": [
+              879.953,
+              -269.778,
+              0.553
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_OakFloor",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 6.0,
+            "overlap_area_m2": 3e-05,
+            "center_uvz": [
+              12.952,
+              16.536,
+              0.553
+            ],
+            "center_world": [
+              880.301,
+              -269.052,
+              0.553
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.0033,
+            "center_uvz": [
+              0.125,
+              6.375,
+              6.9
+            ],
+            "center_world": [
+              864.309,
+              -272.519,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.00295,
+            "center_uvz": [
+              0.065,
+              6.375,
+              7.117
+            ],
+            "center_world": [
+              864.255,
+              -272.492,
+              7.117
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.046,
+            "overlap_area_m2": 0.0017,
+            "center_uvz": [
+              0.048,
+              6.375,
+              7.146
+            ],
+            "center_world": [
+              864.24,
+              -272.485,
+              7.146
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.076,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              8.425,
+              6.9
+            ],
+            "center_world": [
+              865.143,
+              -270.645,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.076,
+            "overlap_area_m2": 0.00626,
+            "center_uvz": [
+              0.065,
+              8.425,
+              6.93
+            ],
+            "center_world": [
+              865.159,
+              -270.652,
+              6.93
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00331,
+            "center_uvz": [
+              0.125,
+              21.375,
+              6.9
+            ],
+            "center_world": [
+              870.92,
+              -259.054,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00295,
+            "center_uvz": [
+              0.065,
+              21.375,
+              7.117
+            ],
+            "center_world": [
+              870.866,
+              -259.028,
+              7.117
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.031,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              21.375,
+              7.146
+            ],
+            "center_world": [
+              870.851,
+              -259.02,
+              7.146
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.092,
+            "overlap_area_m2": 0.00171,
+            "center_uvz": [
+              0.048,
+              23.425,
+              6.9
+            ],
+            "center_world": [
+              871.754,
+              -257.18,
+              6.9
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Shell",
+            "mat_b": "SC_Brick",
+            "same_facing": true,
+            "plane_dist_mm": 0.092,
+            "overlap_area_m2": 0.00626,
+            "center_uvz": [
+              0.065,
+              23.425,
+              6.93
+            ],
+            "center_world": [
+              871.77,
+              -257.188,
+              6.93
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00597,
+            "center_uvz": [
+              0.37,
+              4.633,
+              9.71
+            ],
+            "center_world": [
+              863.761,
+              -274.19,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 4e-05,
+            "center_uvz": [
+              0.37,
+              3.783,
+              9.727
+            ],
+            "center_world": [
+              863.387,
+              -274.953,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              10.137,
+              9.71
+            ],
+            "center_world": [
+              866.187,
+              -269.25,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00546,
+            "center_uvz": [
+              0.37,
+              9.72,
+              9.727
+            ],
+            "center_world": [
+              866.003,
+              -269.624,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00046,
+            "center_uvz": [
+              0.37,
+              9.733,
+              9.871
+            ],
+            "center_world": [
+              866.009,
+              -269.612,
+              9.871
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 0.00593,
+            "center_uvz": [
+              0.37,
+              11.367,
+              9.71
+            ],
+            "center_world": [
+              866.729,
+              -268.146,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 1.152,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              10.95,
+              9.727
+            ],
+            "center_world": [
+              866.546,
+              -268.52,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 7e-05,
+            "center_uvz": [
+              0.37,
+              18.837,
+              9.71
+            ],
+            "center_world": [
+              870.021,
+              -261.441,
+              9.71
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 0.00546,
+            "center_uvz": [
+              0.37,
+              18.42,
+              9.727
+            ],
+            "center_world": [
+              869.838,
+              -261.815,
+              9.727
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterWall",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterCeiling",
+            "same_facing": true,
+            "plane_dist_mm": 0.511,
+            "overlap_area_m2": 0.00046,
+            "center_uvz": [
+              0.37,
+              18.433,
+              9.871
+            ],
+            "center_world": [
+              869.844,
+              -261.803,
+              9.871
+            ]
+          },
+          {
+            "obj_a": "Int_Structure",
+            "mat_a": "SC_PlasterCeiling",
+            "obj_b": "Int_Structure",
+            "mat_b": "SC_PlasterWall",
+            "same_facing": true,
+            "plane_dist_mm": 0.61,
+            "overlap_area_m2": 0.00593,
+            "center_uvz": [
+              0.37,
+              20.067,
+              9.71
+            ],
+            "center_world": [
+              870.564,
+              -260.337,
+              9.71
+            ]
+          }
+        ],
+        "cross_obj_same_mat": [],
+        "same_obj_same_mat": [
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00045,
+            "center_uvz": [
+              2.359,
+              5.034,
+              0.49
+            ],
+            "center_world": [
+              865.724,
+              -274.707,
+              0.49
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00045,
+            "center_uvz": [
+              2.359,
+              5.034,
+              0.6
+            ],
+            "center_world": [
+              865.724,
+              -274.707,
+              0.6
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00051,
+            "center_uvz": [
+              11.877,
+              4.088,
+              0.49
+            ],
+            "center_world": [
+              873.85,
+              -279.751,
+              0.49
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00051,
+            "center_uvz": [
+              11.877,
+              4.088,
+              0.6
+            ],
+            "center_world": [
+              873.85,
+              -279.751,
+              0.6
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              0.64
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              0.64
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.059
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.059
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.079
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.079
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.497
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.497
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.517
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.517
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              1.936
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              1.936
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              1.956
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              1.956
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              2.374
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              2.374
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              2.394
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              2.394
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              2.812
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              2.812
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              2.832
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              2.832
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              3.251
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              3.251
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              3.271
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              3.271
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              3.69
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              3.69
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              3.71
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              3.71
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              4.128
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              4.128
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              4.148
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              4.148
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              4.567
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              4.567
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              4.587
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              4.587
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.026,
+              0.031,
+              5.005
+            ],
+            "center_world": [
+              861.424,
+              -278.17,
+              5.005
+            ]
+          },
+          {
+            "obj_a": "Ext_Trim",
+            "mat_a": "SC_Limestone",
+            "obj_b": "Ext_Trim",
+            "mat_b": "SC_Limestone",
+            "same_facing": true,
+            "plane_dist_mm": 0.0,
+            "overlap_area_m2": 0.00029,
+            "center_uvz": [
+              0.056,
+              0.062,
+              5.025
+            ],
+            "center_world": [
+              861.465,
+              -278.155,
+              5.025
+            ]
+          }
+        ]
+      },
+      "same_obj_same_mat_same_facing_by_pair": {
+        "Ext_Trim:SC_DarkBronze <-> Ext_Trim:SC_DarkBronze": 1162,
+        "Int_Furnishings:SC_OakWood <-> Int_Furnishings:SC_OakWood": 612,
+        "Ext_Trim:SC_Limestone <-> Ext_Trim:SC_Limestone": 595,
+        "Int_Furnishings:SC_Walnut <-> Int_Furnishings:SC_Walnut": 593,
+        "Int_Furnishings:SC_Brass <-> Int_Furnishings:SC_Brass": 567,
+        "Int_Structure:SC_PlasterWall <-> Int_Structure:SC_PlasterWall": 77,
+        "Ext_Roof:SC_SlateRoof <-> Ext_Roof:SC_SlateRoof": 62,
+        "Ext_Trim:SC_DarkTimber <-> Ext_Trim:SC_DarkTimber": 48,
+        "Int_Furnishings:SC_Limestone <-> Int_Furnishings:SC_Limestone": 26,
+        "Int_Furnishings:SC_PlasterCeiling <-> Int_Furnishings:SC_PlasterCeiling": 7,
+        "Int_Furnishings:SC_Chrome <-> Int_Furnishings:SC_Chrome": 6,
+        "Int_Structure:SC_OakFloor <-> Int_Structure:SC_OakFloor": 4,
+        "Int_Structure:SC_PlasterCeiling <-> Int_Structure:SC_PlasterCeiling": 4
+      },
+      "diff_mat_same_facing_by_pair": {
+        "Ext_Trim:SC_Limestone <-> Ext_Shell:SC_Brick": 10,
+        "Int_Structure:SC_PlasterWall <-> Int_Structure:SC_PlasterCeiling": 9,
+        "Int_Structure:SC_PlasterCeiling <-> Int_Structure:SC_PlasterWall": 6,
+        "Int_Structure:SC_OakFloor <-> Ext_Shell:SC_Brick": 4
+      }
+    }
+  },
+  "interior_protrusions": {
+    "xy_outside_footprint_verts": 0,
+    "xy_samples": [],
+    "above_roof_envelope_verts": 0,
+    "roof_samples": [],
+    "below_floor1_slab_verts": 8,
+    "below_floor1_min_z": 0.322,
+    "below_floor1_samples": [
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.322,
+        "uvz": [
+          8.566,
+          15.582,
+          0.322
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.322,
+        "uvz": [
+          8.566,
+          17.818,
+          0.322
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.332,
+        "uvz": [
+          8.566,
+          15.514,
+          0.332
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.332,
+        "uvz": [
+          8.566,
+          15.548,
+          0.332
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.322,
+        "uvz": [
+          9.866,
+          26.832,
+          0.322
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.322,
+        "uvz": [
+          9.866,
+          28.868,
+          0.322
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.332,
+        "uvz": [
+          9.866,
+          26.764,
+          0.332
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.332,
+        "uvz": [
+          9.866,
+          26.798,
+          0.332
+        ]
+      }
+    ]
+  },
+  "glazing_audit": {
+    "total_glass_panes": 60,
+    "blocked_inward_count": 0,
+    "blocked_outward_count": 0,
+    "blocked_inward": [],
+    "blocked_outward": []
+  },
+  "ceiling_and_lights_audit": {
+    "sloped_3f_ceiling_polys": 62,
+    "flat_3f_ceiling_z_values": [
+      10.25,
+      10.35,
+      10.42,
+      10.52,
+      10.65,
+      10.77
+    ],
+    "light_placement_issues": [],
+    "has_3f_rear_stair_light": false
+  },
+  "exposed_exterior_indoors": {
+    "exposed_exterior_material_hits": 1,
+    "samples": [
+      {
+        "from_light": "LT_3F_Bed302",
+        "hit_obj": "Ext_Roof",
+        "hit_mat": "SC_SlateRoof",
+        "dist": 2.473,
+        "hit_uvz": [
+          1.49,
+          9.05,
+          11.14
+        ]
+      }
+    ]
+  },
+  "materials_summary": {
+    "SC_ArtComposite": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_ArtCrest": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_ArtLandscape": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BathTileFloor": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.28,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BedBurg": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "base_color": [
+        0.32,
+        0.075,
+        0.085
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BedForest": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "base_color": [
+        0.12,
+        0.24,
+        0.16
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BedSlate": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "base_color": [
+        0.2,
+        0.26,
+        0.34
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BedWhite": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": [
+        0.85,
+        0.84,
+        0.81
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BookBlue": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "base_color": [
+        0.08,
+        0.16,
+        0.32
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BookGold": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.7,
+      "base_color": [
+        0.56,
+        0.42,
+        0.15
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BookGreen": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "base_color": [
+        0.09,
+        0.22,
+        0.13
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_BookRed": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.75,
+      "base_color": [
+        0.36,
+        0.07,
+        0.06
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Brass": {
+      "use_nodes": true,
+      "metallic": 0.95,
+      "roughness": 0.22,
+      "base_color": [
+        0.76,
+        0.56,
+        0.2
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Brick": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": "linked",
+      "has_bump_or_normal": true,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_CarpetWarm": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.94,
+      "base_color": [
+        0.46,
+        0.42,
+        0.37
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_CastIron": {
+      "use_nodes": true,
+      "metallic": 0.78,
+      "roughness": 0.55,
+      "base_color": [
+        0.055,
+        0.055,
+        0.06
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Chrome": {
+      "use_nodes": true,
+      "metallic": 0.96,
+      "roughness": 0.12,
+      "base_color": [
+        0.82,
+        0.84,
+        0.86
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Concrete": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": [
+        0.26,
+        0.25,
+        0.23
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_CurtainWhite": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.85,
+      "base_color": [
+        0.84,
+        0.84,
+        0.82
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_DarkBronze": {
+      "use_nodes": true,
+      "metallic": 0.86,
+      "roughness": 0.34,
+      "base_color": [
+        0.028,
+        0.022,
+        0.018
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_DarkTimber": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.62,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_DiningWall": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.72,
+        0.73,
+        0.69
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Ember": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.5,
+      "base_color": [
+        0.98,
+        0.38,
+        0.05
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_FireboxDark": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.95,
+      "base_color": [
+        0.04,
+        0.035,
+        0.032
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Flagstone": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_FoyerTile": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.22,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Glass": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.04,
+      "base_color": [
+        0.88,
+        0.94,
+        0.98
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_KitchenTile": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_LampCrisp": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.22,
+      "base_color": [
+        0.98,
+        0.98,
+        0.96
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_LampWarm": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.2,
+      "base_color": [
+        1.0,
+        0.94,
+        0.82
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_LeafDark": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.62,
+      "base_color": [
+        0.065,
+        0.16,
+        0.055
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_LeafGreen": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.6,
+      "base_color": [
+        0.11,
+        0.24,
+        0.09
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Leather": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.42,
+      "base_color": [
+        0.24,
+        0.105,
+        0.045
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Limestone": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "base_color": "linked",
+      "has_bump_or_normal": true,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_MarbleWhite": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.16,
+      "base_color": [
+        0.8,
+        0.79,
+        0.76
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Mirror": {
+      "use_nodes": true,
+      "metallic": 0.98,
+      "roughness": 0.02,
+      "base_color": [
+        0.92,
+        0.94,
+        0.95
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_OakFloor": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.34,
+      "base_color": "linked",
+      "has_bump_or_normal": true,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_OakWood": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.34,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_OldGold": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.72,
+      "base_color": [
+        0.74,
+        0.56,
+        0.16
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_PlasterCeiling": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "base_color": [
+        0.87,
+        0.86,
+        0.83
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_PlasterWall": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.74,
+      "base_color": [
+        0.81,
+        0.78,
+        0.72
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Porcelain": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.1,
+      "base_color": [
+        0.88,
+        0.88,
+        0.87
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_RugBlue": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "base_color": [
+        0.075,
+        0.135,
+        0.25
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_RugPersian": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.9,
+      "base_color": [
+        0.26,
+        0.065,
+        0.075
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_ScreenDark": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.14,
+      "base_color": [
+        0.04,
+        0.045,
+        0.055
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_SigBlue": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.8,
+      "base_color": [
+        0.045,
+        0.145,
+        0.36
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_SlateRoof": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": "linked",
+      "has_bump_or_normal": true,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_SofaCharc": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.86,
+      "base_color": [
+        0.16,
+        0.17,
+        0.19
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_SofaNavy": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.84,
+      "base_color": [
+        0.065,
+        0.105,
+        0.2
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Stainless": {
+      "use_nodes": true,
+      "metallic": 0.92,
+      "roughness": 0.25,
+      "base_color": [
+        0.68,
+        0.7,
+        0.72
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_StallPanel": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.38,
+      "base_color": [
+        0.64,
+        0.63,
+        0.6
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Stucco": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.88,
+      "base_color": "linked",
+      "has_bump_or_normal": true,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_SubwayTile": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.18,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Terracotta": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.78,
+      "base_color": [
+        0.44,
+        0.18,
+        0.1
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_Walnut": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.3,
+      "base_color": "linked",
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    },
+    "SC_WhiteTrim": {
+      "use_nodes": true,
+      "metallic": 0.0,
+      "roughness": 0.4,
+      "base_color": [
+        0.8,
+        0.79,
+        0.75
+      ],
+      "has_bump_or_normal": false,
+      "transmission": 0.0,
+      "ior": 1.5
+    }
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_01_ext_portal_signage_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_02_ext_front_gables_valleys.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_03_ext_rear_dormers_gutter.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_04_ext_rear_patio_service_door.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_05_ext_roof_overview_ne.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_06_int_1f_foyer_doors_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_07_int_1f_greathall_hearth_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_08_int_1f_library_reading.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_09_int_1f_dining_and_kitchen_pass.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_10_int_1f_kitchen_full.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_11_int_1f_powder_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_12_int_1f_rear_stairwell.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_13_int_2f_stair_gallery_guards.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_14_int_2f_chapter_meeting_hall.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_15_int_2f_corridor_doors.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_16_int_2f_laundry_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_17_int_2f_bath_showers_vanity.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_18_int_2f_bedroom_205_double.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_19_int_3f_gable_lounge_arched.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_20_int_3f_stair_landing_guards.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_21_int_3f_bedroom_sloped_window.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/review_r01/renders/probe_22_int_3f_communal_bath.png"
+  ]
+}
