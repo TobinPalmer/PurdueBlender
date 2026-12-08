@@ -1,0 +1,558 @@
+{
+  "building_id": "massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "asset_path": "modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend",
+  "asset_sha256": "83d9f99ea2900c90f85d2de95326f2e137778e56cbd428068fc5417aeaee4a92",
+  "scene": "Building_massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "expected_scene": "Building_massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "collection": "Asset_massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 139,
+  "mesh_objects": 4,
+  "mesh_names": [
+    "DUHME_Exterior_Shell",
+    "DUHME_Glazing",
+    "DUHME_Interior_Walkable",
+    "DUHME_Signage_Art"
+  ],
+  "light_objects": 134,
+  "total_vertices": 287562,
+  "total_polygons": 83002,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "DUHME_Carpet_Amber.png",
+    "DUHME_Earhart_Tribute.png",
+    "DUHME_Exit_Sign.png",
+    "DUHME_Floral_Upholstery.png",
+    "DUHME_Plaque_Bronze.png",
+    "DUHME_Purdue_Art.png",
+    "DUHME_Stained_Glass.png",
+    "DUHME_Tudor_Crest.png",
+    "DUHME_Tunnel_Sign.png",
+    "DUHME_Windsor_Dir.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -629.1613,
+    -223.2697,
+    -1.47
+  ],
+  "bounds_max": [
+    -561.082,
+    -183.7697,
+    18.72
+  ],
+  "size_m": [
+    68.0793,
+    39.5,
+    20.19
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 104,
+  "same_mat_overlap_pairs": {
+    "DUHME_Wall_Cream (DUHME_Interior_Walkable <-> DUHME_Interior_Walkable)": 44,
+    "DUHME_Brick (DUHME_Exterior_Shell <-> DUHME_Exterior_Shell)": 60
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0163,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -588.034,
+        -218.506,
+        8.15
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0075,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -588.034,
+        -218.506,
+        10.529
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0057,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -588.034,
+        -218.506,
+        9.635
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0215,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -588.034,
+        -218.506,
+        0.111
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0095,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -588.034,
+        -218.506,
+        4.56
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0101,
+      "plane_delta_mm": 0.04,
+      "sample_pt": [
+        -602.803,
+        -218.581,
+        0.111
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0064,
+      "plane_delta_mm": 0.04,
+      "sample_pt": [
+        -602.803,
+        -218.581,
+        6.125
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0077,
+      "plane_delta_mm": 0.04,
+      "sample_pt": [
+        -602.803,
+        -218.581,
+        8.15
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0068,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -601.943,
+        -218.577,
+        0.111
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0051,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -601.943,
+        -218.577,
+        8.15
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.014,
+      "plane_delta_mm": 0.01,
+      "sample_pt": [
+        -587.224,
+        -218.502,
+        0.111
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0062,
+      "plane_delta_mm": 0.01,
+      "sample_pt": [
+        -587.224,
+        -218.502,
+        4.56
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Wall_Cream",
+        "DUHME_Wall_Cream"
+      ],
+      "objs": [
+        "DUHME_Interior_Walkable",
+        "DUHME_Interior_Walkable"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0106,
+      "plane_delta_mm": 0.01,
+      "sample_pt": [
+        -587.224,
+        -218.502,
+        8.15
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0153,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        8.15
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0129,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        6.125
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0203,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        0.105
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0054,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        9.635
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0089,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        4.56
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0072,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -587.172,
+        -218.721,
+        10.535
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "DUHME_Brick",
+        "DUHME_Brick"
+      ],
+      "objs": [
+        "DUHME_Exterior_Shell",
+        "DUHME_Exterior_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0066,
+      "plane_delta_mm": 0.01,
+      "sample_pt": [
+        -601.942,
+        -218.797,
+        4.56
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 505,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "DUHME_Glass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "DUHME_Glass_Leaded": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
