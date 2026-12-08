@@ -168,7 +168,7 @@ def lw_finishes(fin, lt, zf):
 
 def lw_furniture(fu, lt, art, zf):
     sz = SOFFIT[4]
-    # study counter behind the reeded west parapet, bar stools, four drum pendants over it (photo 1)
+    # study counter behind the reeded west parapet, bar stools, three drum pendants over it (photo 1)
     fu.box(-5.70, -29.85, zf + 1.02, -5.05, -24.15, zf + 1.06, 'counter_stone')
     fu.box(-5.66, -29.85, zf + 0.80, -5.63, -24.15, zf + 1.02, 'oak')
     for yp in (-29.75, -27.0, -24.25):
@@ -208,9 +208,16 @@ def lw_furniture(fu, lt, art, zf):
     chair(fu, fu, fu, -8.68, -28.2, 'W', zf, 'accent_green')
     # round tables with lime chairs
     for (x, y, ch) in ((-11.75, -28.65, 'WN'), (-12.3, -25.0, 'WEN'), (-10.5, -25.1, 'NES'),
-                       (-7.9, -22.0, 'WES'), (-11.6, -22.1, 'WEN'), (-16.9, -21.45, 'WE'),
+                       (-10.65, -21.25, 'WE'), (-16.9, -21.45, 'WE'),
                        (-18.9, -21.45, 'WS'), (-19.25, -25.8, 'WEN')):
         lw_round_table(fu, x, y, zf, ch)
+    # 281 north alcove (RESEARCH ANSWER 12f): square column ending the x -13.3 partition (p6a corridor_lines),
+    # built-in bar x -11.3..-8.0, y -22.9..-22.3 with the open pass-through west of it; stools are an ESTIMATE
+    fu.box(-13.5, -22.7, zf, -13.1, -22.3, L_CEIL, 'plaster')
+    fu.box(-11.3, -22.85, zf, -8.075, -22.35, zf + 1.02, 'oak')
+    fu.box(-11.3, -22.9, zf + 1.02, -8.075, -22.3, zf + 1.06, 'counter_stone')
+    for x in (-10.5, -9.6, -8.7):
+        lw_bar_stool(fu, x, -23.25, zf)
     # slatted oak bench on dark legs along the return wall, grey cushion; green and teal cubes (photo 3)
     bx0, bx1, by0, by1 = -13.79, -13.37, -28.9, -27.6
     for k in range(6):

@@ -43,6 +43,8 @@ def s_cuts(n):
     and 281 | 277 at x -21.1 (wthr_floorplan_2.jpg room labels; RR11d grid wthr_281_and_mellon_library_grid.jpg
     reads the 277 | 281 wall at x -21.07). Both sit on piers (SW-3|SW-4, SW-5|SW-6 of p3b S_W_COLS); the
     research text's x -22.2 would cut the SW-5 window column (deviations.md A6)."""
+    if n == 3:      # Mellon Library (p6b4): 301D x -20.2..-4.95 (on the SW-6|SW-7 pier), 301 x -4.95..13.837
+        return sorted([x for x in S_CUTS if x not in (-17.555, -13.837, 4.95)] + [-20.2])
     if n != 2:
         return S_CUTS
     m = ((-23.895, -26.6), (-17.555, -21.1))
@@ -109,6 +111,16 @@ def corridor_lines(n):
                       [D(u) for u in dS if u > 14.0]))
         else:
             L.append(('y', -20.0, 4.95, 29.675, [D(u) for u in [9.394] + dS if u > 0]))
+    elif n == 3:
+        # Mellon Library floor (p6b4; interior_layout.md:78-79): no corridor doors at x 0 / 9.394; the 301
+        # entrance is a recess x -0.8..1.0 to a double door at y -22.8; 301A door (ESTIMATE); the S3_1 door
+        # moves off the new x -20.2 partition
+        ds = [(-21.6 if abs(u + 20.725) < 1e-6 else u) for u in dS] + [-4.5]
+        L.append(('y', -20.0, -29.575, 29.675, sorted([D(u) for u in ds] + [(-0.725, 0.925, 0.0, 2.6, 'open')])))
+        L.append(('x', -4.95, -30.585, -22.8, [D(-29.2)]))
+        L.append(('y', -22.8, -14.175, 1.075, [D(0.1, 1.5)]))
+        for x in (-14.1, -8.2, -0.8, 1.0):
+            L.append(('x', x, -22.8, -20.075, []))
     else:
         L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [0.0, 9.394])]))
     if n == 1:
@@ -127,8 +139,13 @@ def corridor_lines(n):
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
         L.append(('x', 26.45, -17.45, -15.45, []))
         L.append(('x', 26.45, -2.55, 5.75, [D(1.6)]))
-        if n == 2:      # 281 | 277 with the door seen in Commons photo 1 (y -23.4..-22.1) and on the RR11d grid
-            L.append(('x', -21.1, -27.81, -20.075, [D(-22.6)]))
+        if n == 2:      # 281 | 277 with its door at y -22.6..-21.6 (RESEARCH ANSWER 12c, RR11d grid reading)
+            L.append(('x', -21.1, -27.81, -20.075, [D(-22.1)]))
+            # 281 north alcove and the enclosed 285 remnant (RESEARCH ANSWER 12f): partition at x -13.3 to a
+            # square column at y -22.5 (p6b2), room x -8.0..lobby wall, y -22.6..corridor, south door at x -6.0
+            L.append(('x', -13.3, -22.3, -20.075, []))
+            L.append(('x', -8.0, -22.6, -20.075, []))
+            L.append(('y', -22.6, -8.075, -5.05, [D(-6.0)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
@@ -154,6 +171,8 @@ def suite_lines(n):
             continue                      # lobby walls are built with the lobby
         if n == 2 and abs(x + 21.1) < 1e-6:
             continue                      # 281 | 277 is built in corridor_lines with its door
+        if n == 3 and abs(x + 4.95) < 1e-6:
+            continue                      # 301 | 301D is built in corridor_lines with its door
         if n == 2 and abs(x + 13.837) < 1e-6:
             continue                      # room 281 runs on west past this line (Commons photo 3)
         y0 = -30.585 if abs(x) < 13.8 else -27.81

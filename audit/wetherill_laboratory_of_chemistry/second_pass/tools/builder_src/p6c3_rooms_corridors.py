@@ -108,6 +108,9 @@ def build_labs(B):
             if n == 2 and R.key in COMMONS_ROOMS:
                 cnt['lounge'] = cnt.get('lounge', 0) + 1
                 continue                      # room 281 lounge (Commons photos 1 and 3): build_commons_west
+            if n == 3 and R.key in LIBRARY_ROOMS:
+                cnt['library'] = cnt.get('library', 0) + 1
+                continue                      # Mellon Library 301 / 301D: build_mellon_library (p6b4)
             fit_room(R, A)
             cnt[R.kind] = cnt.get(R.kind, 0) + 1
     store_racks(B('WTHR2_Lab_Fittings_F1'), FFL[1])
