@@ -275,7 +275,7 @@ def render_view(fname, loc_uv, tgt_uv, lens=26.0, res=(864, 576), samples=20,
     bpy.ops.render.render(write_still=True)
     print("RENDERED:", out_p)
 
-# --- A. 8 MATCHED EXTERIOR & AERIAL VIEWS ---
+# --- A. 10 MATCHED EXTERIOR, CLOSEUP & AERIAL VIEWS ---
 render_view("ext_01_south_front_stadium.png",  (  0.0, -98.0,  5.5), (  0.0, -40.0,  8.5), lens=28, sun_rot_deg=150)
 render_view("ext_02_sw_oblique_matched.png",   (-74.0, -76.0,  6.5), ( -8.0, -10.0,  9.0), lens=26, sun_rot_deg=210)
 render_view("ext_03_west_gable_spectator.png", (-86.0,  20.0,  6.5), (-44.0,  20.3, 10.5), lens=26, sun_rot_deg=255)
@@ -284,17 +284,22 @@ render_view("ext_05_ne_north_facade.png",      ( 76.0,  82.0,  7.5), (  6.0,  22
 render_view("ext_06_east_gable_spectator.png", ( 86.0,  16.0,  6.5), ( 44.0,  18.0, 10.5), lens=26, sun_rot_deg=100)
 render_view("ext_07_se_oblique_matched.png",   ( 74.0, -76.0,  6.5), (  8.0, -10.0,  9.0), lens=26, sun_rot_deg=135)
 render_view("ext_08_roof_ortho_matched.png",   (  0.0,   0.0, 140.0),(  0.0,   0.0, 14.0), ortho_scale=118.0, res=(800, 800), samples=18, sun_rot_deg=145, sun_elev_deg=44.0)
+render_view("ext_09_south_pavilion_close.png", (  8.5, -66.0,  3.2), ( -1.5, -45.5,  6.8), lens=32, sun_rot_deg=148)
+render_view("ext_10_west_spectator_close.png", (-66.0,  10.5,  2.8), (-49.5,  20.5,  3.2), lens=32, sun_rot_deg=245)
 
-# --- B. 9 100%-NATIVE-LIT EYE-LEVEL INTERIOR VIEWS ---
+# --- B. 12 100%-NATIVE-LIT EYE-LEVEL INTERIOR & PROBE VIEWS ---
 render_view("int_01_fieldhouse_track_hero.png",     (-38.0,  16.0, 3.20), ( 22.0,  20.3, 7.50), lens=20, samples=24, exposure=0.10, sun_rot_deg=120)
 render_view("int_02_fieldhouse_infield_east.png",   ( 34.0,  28.0, 2.80), (-12.0,  10.0, 5.20), lens=20, samples=24, exposure=0.10, sun_rot_deg=240)
 render_view("int_03_south_art_deco_lobby.png",      (  0.0, -43.5, 1.70), (  0.0, -24.0, 1.90), lens=22, samples=24, exposure=0.12, sun_rot_deg=165)
 render_view("int_04_blake_wrestling_center.png",    (-29.0, -25.0, 1.75), (-18.0,  -9.0, 1.65), lens=22, samples=24, exposure=0.14)
 render_view("int_05_upper_gymnasium_courts.png",    (-28.0, -23.5, 6.40), ( 16.0, -12.0, 7.20), lens=20, samples=24, exposure=0.12, sun_rot_deg=145)
 render_view("int_06_biomechanics_lab_l1.png",       ( 13.0, -25.0, 1.70), ( 26.0, -36.0, 1.35), lens=22, samples=22, exposure=0.14)
-render_view("int_07_tiled_locker_restroom.png",     ( 30.6, -15.2, 1.68), ( 24.8, -16.2, 1.25), lens=18, samples=24, exposure=0.14)
+render_view("int_07_tiled_locker_restroom.png",     ( 30.4, -12.8, 1.68), ( 22.8, -19.2, 1.25), lens=18, samples=24, exposure=0.12)
 render_view("int_08_academic_classroom_2f.png",     ( 13.2, -37.2, 6.25), ( 26.0, -28.0, 5.95), lens=22, samples=22, exposure=0.14)
 render_view("int_09_headhouse_switchback_stair.png",(  8.4, -32.4, 6.45), ( 10.2, -27.5, 3.80), lens=20, samples=24, exposure=0.16)
+render_view("int_10_2f_pavilion_conf.png",          ( -4.2, -39.2, 6.25), (  1.5, -45.5, 6.10), lens=20, samples=22, exposure=0.14, sun_rot_deg=155)
+render_view("int_11_3f_west_classroom.png",         (-13.5, -28.5,10.75), (-26.5, -36.5,10.60), lens=20, samples=22, exposure=0.14, sun_rot_deg=210)
+render_view("int_12_upper_gym_skylights.png",       ( -8.0, -24.5, 6.45), ( 16.0, -13.5, 9.60), lens=18, samples=24, exposure=0.12, sun_rot_deg=145)
 
 # --- C. 3 BISECTED ORTHOGRAPHIC FLOOR-PLAN CUTAWAYS (L1, L2, L3) ---
 def render_cutaway(fname, z_cut):
