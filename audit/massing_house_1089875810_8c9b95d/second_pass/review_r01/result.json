@@ -1,0 +1,310 @@
+{
+  "building_id": "massing_house_1089875810_8c9b95d",
+  "building_name": "Stewart Cooperative House (SOST, 800 Northwestern Ave., R139)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_1089875810_8c9b95d.blend",
+  "asset_sha256": "6f2d701ac819f7ba374559aaf6ccf41a7a50dcacbd51d1930e144318d4e1f753",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T22:18:00Z",
+  "score": 8.6,
+  "exterior_score": 8.6,
+  "interior_score": 8.35,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 2.65,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_02_west_front_south.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_02_west_front.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_04_north_facade.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_10_close_bay_nw.png"
+      ],
+      "deductions": [
+        "-0.20: NW Bay Tower 1F entry doorway is a flat-topped rectangular transom opening (revealing the kitchen range directly inside the front door in ext_10) rather than the segmental-arched limestone doorway seen in sv_02 and sv_04, and the angled SE facet beside it has a giant full-height window instead of the small compact mid-height accent window in sv_02/sv_04.",
+        "-0.10: North 1F West-most window (right bay in ext_04) is modeled as a narrow vertical window instead of the wider horizontal double window clearly visible in sv_04 and sv_08_north_nw_far.jpg.",
+        "-0.05: Exterior glazing lacks subtle Fresnel exterior sky reflectance, making exterior windows read overly open/dollhouse-exposed in bright daylight (ext_02, ext_05, ext_07, ext_10)."
+      ]
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.15,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_05_south_dodge_front.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_06_se_oblique_dodge.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/official_about_stewart_sign.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_01_sw_hero.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_04_north_facade.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_05_south_dodge.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_06_se_oblique.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_09_close_sw_sign.png"
+      ],
+      "deductions": [
+        "-0.20: Twin North 3F Tudor half-timbered gabled dormers are disconnected standalone dormers with open slate roof between them (ext_03, ext_04), whereas sv_04 and sv_08_north_nw_far.jpg clearly show a continuous half-timbered stucco shed-dormer bridge linking the two gables right in front of the North chimney.",
+        "-0.15: Identical pointy teardrop/gumdrop shrub blobs sitting on flat dark-brown rectangular slab boxes (ext_01, ext_02, ext_05, ext_09) detract from the otherwise authentic limestone house and crisp STEWART sign compared to official_about_stewart_sign.jpg."
+      ]
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 1.95,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/esri_z19_fid802_overlay.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/ndhm_heights_2018.json",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_06_se_oblique.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_08_aerial_roof.png"
+      ],
+      "deductions": [
+        "-0.05: Missing continuous roof bridge linking the twin North 3F gabled dormers in front of the North chimney (ext_04, ext_08)."
+      ]
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.15,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_02_west_front.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_07_east_rear.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_08_aerial_roof.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_10_close_bay_nw.png"
+      ],
+      "deductions": [
+        "-0.35: Procedural slate roof shingle courses are rotated 90 degrees vertically (running straight up-and-down the roof slope instead of horizontally parallel to the eaves) on ALL East-facing and West-facing roof planes — clearly visible in ext_02, ext_07, ext_08, ext_10, and plan_03."
+      ]
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 0.7,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_01_sw_hero.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_03_nw_oblique.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_06_se_oblique.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_08_aerial_roof.png"
+      ],
+      "deductions": [
+        "-0.15: Inconsistent horizontal vs. vertical slate shingle coursing across perpendicular roof slopes at corner views.",
+        "-0.15: 7 of 10 exterior renders (ext_02, ext_03, ext_04, ext_06, ext_07, ext_08, ext_10) have timestamps (13:35-13:37) earlier than the final saved .blend (13:54:10); every review view must be freshly rendered from the exact saved .blend."
+      ]
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 2.55,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_03_f1_dining_hall.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_05_f2_sw_terracotta.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_06_f2_nw_sage_study.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_10_f3_east_dormer.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_15_f1_stair_foyer.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_00_bsm.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_01_f1.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_02_f2.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_03_f3.png"
+      ],
+      "deductions": [
+        "-0.25: 1F->2F grand staircase (int_15_f1_stair_foyer.png) shows dark hollow open cutouts beneath the lower treads above the stringer, uneven baluster junctions, and a vertical ribbed mid-landing fascia with a vertical seam crack beneath; also a stray gray tile strip bleeds along the lower stairwell wall edge in int_10_f3_east_dormer.png.",
+        "-0.10: Top-right corner of right-most 2F bay window casing has a stepped misaligned header notch in BOTH int_05_f2_sw_terracotta.png and int_06_f2_nw_sage_study.png, accompanied by a visible floor seam line at the bay-to-room transition and vertical chase seam in int_05.",
+        "-0.10: White ceiling crown molding in 1F Dining Hall (int_03) is broken into short disjointed floating bars with bare wall gaps over doorways and corners."
+      ]
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 2.7,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_11_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_02_f1_foyer_winseat.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_04_f1_kitchen.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_11_bsm_laundry.png"
+      ],
+      "deductions": [
+        "-0.15: Basement Laundry (int_11) has an unmotivated thick floating white horizontal box beam extending from the window trim above the washers, a random flat light-blue vertical rectangle on the back corner wall, and a flat tan disc sitting on the floor.",
+        "-0.15: 9 interior/cutaway renders (int_04, int_07, int_08, int_09, int_12, int_13, plan_00..03) have timestamps (13:39-13:49) earlier than the saved .blend (13:54:10); also missing views confirming the 1F Kitchen 3D double sink and Foyer 4x4 bookcase/trophy."
+      ]
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 1.5,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_10_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_01_f1_great_room.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_02_f1_foyer_winseat.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_04_f1_kitchen.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_05_f2_sw_terracotta.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_11_bsm_laundry.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_12_bsm_chapter.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_14_bsm_laundry_cubby.png"
+      ],
+      "deductions": [
+        "-0.15: Throw pillows across Great Room, Foyer window seat, 2F Terracotta daybed, and 3F Lounge (int_01, int_02, int_05, int_10) have awkward 4-corner pinched/notched star-ear geometry, and Basement Chapter Room chair backs (int_12) have notched top-corner tabs.",
+        "-0.15: 1F Kitchen (int_04) shows low-poly 10-sided barstool seats, solid octagonal cylinder 'bowls', and a bare dark cube coffee maker; Basement Laundry (int_11, int_14) has flat-square non-porthole dryer doors and 20 identical blocky detergent cubes (plus a solid white brick on the folding table).",
+        "-0.10: Great Room fireplace (int_01) logs sit on a bright flat glowing orange wedge without wrought-iron grate bars.",
+        "-0.10: Exact same blue medallion rug (STW_RugBlue_Tex) is copy-pasted across 7+ distinct rooms across all 4 levels (int_01, int_02, int_05, int_06, int_07, int_10, int_12)."
+      ]
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 1.6,
+      "citations": [
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_09_room.jpg",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_02_f1_foyer_winseat.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_07_f2_loft_bedroom.png",
+        "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_14_bsm_laundry_cubby.png"
+      ],
+      "deductions": [
+        "-0.20: Copy-paste blue medallion rug across every floor and repetitive solid-brick detergent bottles (int_14).",
+        "-0.10: 1F Foyer square columns lack subtle top capitals/molded plinths (int_02 vs tour_03), and 2F room ceilings are flat untextured plaster rather than subtle 12-inch acoustic tile grid visible in tour_01 and tour_09.",
+        "-0.10: 16 stale renders pre-dating final .blend save prevent complete final-state verification."
+      ]
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/massing_house_1089875810_8c9b95d/second_pass/r01/fresh_open_check.json",
+    "research_dossier": "research/second_pass/buildings/massing_house_1089875810_8c9b95d/README.md",
+    "sha256_verified_on_disk": "6f2d701ac819f7ba374559aaf6ccf41a7a50dcacbd51d1930e144318d4e1f753",
+    "blend_mtime": "2026-12-08T13:54:10-08:00",
+    "stale_renders_predating_blend": 16,
+    "mesh_count": 123,
+    "verts": 60006,
+    "faces": 48863,
+    "light_count": 42,
+    "bad_visible_lights": 0,
+    "camera_count": 0,
+    "font_count": 0,
+    "packed_images_count": 9,
+    "unpacked_images_count": 0,
+    "libraries_count": 0,
+    "sat_diff_count": 0,
+    "sat_same_count": 0,
+    "glazing_total_panes": 118,
+    "glazing_blocked_count": 0
+  },
+  "reviewed_views": [
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/esri_z19_fid802_overlay.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/official_about_stewart_sign.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_01_sw_hero_corner.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_02_west_front_south.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_03_west_front_center.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_04_nw_oblique.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_05_south_dodge_front.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_06_se_oblique_dodge.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/sv_08_north_nw_far.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_01_great_room.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_03_interior_c.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_06_interior_f.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_09_room.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_10_room.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_11_room.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/sources/tour_12_room.jpg",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_01_sw_hero.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_02_west_front.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_03_nw_oblique.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_04_north_facade.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_05_south_dodge.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_06_se_oblique.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_07_east_rear.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_08_aerial_roof.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_09_close_sw_sign.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/ext_10_close_bay_nw.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_01_f1_great_room.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_02_f1_foyer_winseat.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_03_f1_dining_hall.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_04_f1_kitchen.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_05_f2_sw_terracotta.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_06_f2_nw_sage_study.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_07_f2_loft_bedroom.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_08_f2_community_bath.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_09_f3_hall_psalm.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_10_f3_east_dormer.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_11_bsm_laundry.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_12_bsm_chapter.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_13_f1_piano_console.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_14_bsm_laundry_cubby.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/int_15_f1_stair_foyer.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_00_bsm.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_01_f1.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_02_f2.png",
+    "audit/massing_house_1089875810_8c9b95d/second_pass/r01/plan_03_f3.png"
+  ],
+  "findings": [
+    {
+      "id": "GATE-R1-1",
+      "severity": "critical",
+      "scope": "gate",
+      "title": "16 of 29 review renders pre-date the final saved .blend timestamp",
+      "details": "modular/buildings/massing_house_1089875810_8c9b95d.blend was saved at 13:54:10, whereas ext_02..04, ext_06..08, ext_10, int_04, int_07..09, int_12..13, and plan_00..03 are dated 13:35-13:49. In r02, render ALL exterior, interior, and floorplan views freshly AFTER saving the final .blend so every PNG corresponds to the exact audited SHA-256."
+    },
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "East & West roof slate shingle courses rotated 90 degrees vertically",
+      "details": "On all East-facing and West-facing roof planes (West main slope, West/East cross-gable slopes, East dormer roof in ext_02, ext_07, ext_08, ext_10, plan_03), procedural slate shingle bricks run vertically up-and-down the roof slope instead of horizontally parallel to the eaves. Assign slope-aligned horizontal UVs (U horizontal along eave, V up-slope) on every roof surface."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "North twin 3F Tudor dormers missing continuous half-timbered linking bridge & North 1F window width",
+      "details": "(a) In sv_04_nw_oblique.jpg and sv_08_north_nw_far.jpg, the twin North 3F Tudor gabled dormers are linked by a continuous tan stucco + dark-brown vertical half-timbered shed-dormer bridge spanning directly between them in front of the North chimney (not two disconnected doghouses with open gray slate between them as in ext_04); (b) widen the West-most North 1F window (right bay in ext_04) to match the horizontal double window in sv_04/sv_08_north_nw_far.jpg."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "NW Bay Tower 1F segmental-arched entry doorway & small SE accent window + subtle exterior glass Fresnel",
+      "details": "(a) Rebuild the NW Bay Tower 1F doorway with a segmental-arched limestone opening matching sv_02/sv_04 (eliminating the square transom showing the kitchen range directly inside the front door in ext_10), and resize the angled SE facet window beside it to the small compact mid-height accent window seen in sv_02/sv_04; (b) add subtle Fresnel sky reflectance on exterior glass faces so midday exterior windows read like architectural glass rather than open cutouts (ext_02, ext_05, ext_07, ext_10)."
+    },
+    {
+      "id": "EXT-R1-4",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Pointy teardrop/gumdrop shrubs on flat slab mulch boxes",
+      "details": "Replace the identical pointy teardrop/gumdrop blobs sitting on flat dark-brown rectangular slab boxes (ext_01, ext_02, ext_05, ext_09) with organic low spreading multi-clump boxwoods, ornamental grass tufts, and natural contoured mulch mounds matching official_about_stewart_sign.jpg and sv_05."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "scope": "interior",
+      "title": "1F->2F grand stair open tread cutouts & mid-landing seam, 3F stair tile bleed, 2F bay casing notch & broken Dining crown",
+      "details": "(a) Close the dark hollow cutouts beneath the lower treads of the 1F->2F grand stair (int_15_f1_stair_foyer.png), seat balusters cleanly, and wrap the underside/mid-landing fascia in smooth white plaster trim without vertical ribbed seam cracks; (b) eliminate the stray gray tile strip bleeding along the lower stairwell wall edge in int_10_f3_east_dormer.png; (c) fix the stepped misaligned top-right header notch on the right-most 2F bay window casing in BOTH int_05 and int_06, flush the bay-to-room floor transition seam, and seal the vertical chase seam in int_05; (d) make the 1F Dining Hall white ceiling crown molding continuous around all 4 walls (int_03)."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Basement Laundry floating white wall box & flat blue slab + dryer portholes & cubby variety",
+      "details": "(a) Remove/replace the chunky floating white horizontal box beam above the washers, the random flat light-blue vertical rectangle on the back corner wall, and the solid tan floor disc in int_11_bsm_laundry.png; (b) give the Speed Queen front-load dryers proper recessed dark circular glass porthole doors with chrome trim rings; (c) vary the 20 laundry cubbies (sloped-handle detergent jugs, round bottles, dryer-sheet boxes, plus hollow basket w/ folded towels on the folding table instead of a solid white brick in int_14 vs tour_12)."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Pinched star-ear pillows, notched Chapter chairs, low-poly Kitchen props, fireplace grate & rug variety",
+      "details": "(a) Replace the awkward 4-corner pinched/notched star-ear throw pillows (int_01, int_02, int_05, int_10) with smooth naturally rounded plush pillows and smooth out the notched top corners on the Basement Chapter Room chairs (int_12); (b) in 1F Kitchen (int_04), upgrade 10-sided barstool seats and solid octagonal cylinder 'bowls' to smooth 32-segment rounded stools and hollow stainless bowls/pots, detail the coffee maker, verify range hood clearance from the North window casing, and show the 3D double sink clearly; (c) add wrought-iron grate bars and darker charred logs over subtle embers in the 1F Great Room fireplace (int_01); (d) diversify area rugs across floors (avoid repeating STW_RugBlue_Tex in 7+ rooms), add molded plinths/capitals to 1F Foyer columns (int_02 vs tour_03) & show the Foyer bookcase/trophy, and add subtle 12-inch ceiling tile texture in 2F rooms (tour_01, tour_09)."
+    }
+  ],
+  "uncertainties": [
+    "No interior tour photos exist for the 3F East/West sleeping rooms or Basement Chapter Room; their layout and furnishings are sensibly extrapolated from Stewart Cooperative's documented Christian women's cooperative house program and verified 1F/2F/3F/Basement floor elevations."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": false,
+    "fresh_open_check": false,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
