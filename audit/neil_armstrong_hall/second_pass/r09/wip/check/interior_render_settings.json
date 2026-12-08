@@ -1,0 +1,302 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543",
+ "engine": "CYCLES CPU",
+ "samples": 12,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -1.419999976158142,
+ "cameras": [
+  {
+   "name": "atrium_balcony",
+   "loc": [
+    -46.6,
+    -3.2,
+    7.55
+   ],
+   "look": [
+    -24.0,
+    -9.5,
+    7.0
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.05
+   ],
+   "file": "atrium_balcony.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "arms1010",
+   "loc": [
+    -53.82,
+    -28.52,
+    3.5
+   ],
+   "look": [
+    -62.1,
+    -18.89,
+    2.0
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.05
+   ],
+   "exposure": 0.3,
+   "file": "arms1010.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "classroom_e",
+   "loc": [
+    40.0,
+    0.7,
+    1.6
+   ],
+   "look": [
+    35.8,
+    -12.0,
+    1.3
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.1
+   ],
+   "exposure": 0.3,
+   "file": "classroom_e.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "corridor_l2",
+   "loc": [
+    28.0,
+    2.7,
+    7.6
+   ],
+   "look": [
+    45.0,
+    2.7,
+    7.6
+   ],
+   "lens": 20,
+   "shift": [
+    0,
+    0.05
+   ],
+   "exposure": 0.5,
+   "file": "corridor_l2.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "w3_office",
+   "loc": [
+    -49.74,
+    -14.86,
+    13.55
+   ],
+   "look": [
+    -75.97,
+    -24.23,
+    13.8
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.08
+   ],
+   "file": "w3_office.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "east_lobby",
+   "loc": [
+    66.0,
+    1.0,
+    1.65
+   ],
+   "look": [
+    81.0,
+    -10.0,
+    1.65
+   ],
+   "lens": 18,
+   "shift": [
+    0,
+    0.2
+   ],
+   "exposure": 0.3,
+   "file": "east_lobby.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "north_glass_ext",
+   "loc": [
+    -58.0,
+    34.0,
+    2.5
+   ],
+   "look": [
+    -60.5,
+    16.0,
+    6.5
+   ],
+   "lens": 28,
+   "file": "north_glass_ext.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "south_cw_ext",
+   "loc": [
+    -30.0,
+    -32.0,
+    2.0
+   ],
+   "look": [
+    -34.0,
+    -12.5,
+    6.5
+   ],
+   "lens": 28,
+   "file": "south_cw_ext.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_2016_01_NW",
+   "loc": [
+    -96,
+    43,
+    1.7
+   ],
+   "look": [
+    -70,
+    8,
+    14
+   ],
+   "lens": 24,
+   "sun": [
+    60,
+    120
+   ],
+   "file": "match_2016_01_NW.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "match_user_rear_mid",
+   "loc": [
+    2,
+    -45,
+    2
+   ],
+   "look": [
+    9,
+    -13,
+    9
+   ],
+   "lens": 28,
+   "sun": [
+    50,
+    20
+   ],
+   "file": "match_user_rear_mid.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_SE_wing",
+   "loc": [
+    75,
+    -60,
+    6
+   ],
+   "look": [
+    50,
+    -22,
+    10
+   ],
+   "lens": 35,
+   "sun": [
+    45,
+    45
+   ],
+   "file": "close_SE_wing.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  },
+  {
+   "name": "close_north_windows",
+   "loc": [
+    -2,
+    34,
+    1.7
+   ],
+   "look": [
+    -8,
+    17,
+    7.5
+   ],
+   "lens": 32,
+   "sun": [
+    55,
+    160
+   ],
+   "file": "close_north_windows.png",
+   "res": [
+    800,
+    496
+   ],
+   "hidden_objects": 0
+  }
+ ]
+}

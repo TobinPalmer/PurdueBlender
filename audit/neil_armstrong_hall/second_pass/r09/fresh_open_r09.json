@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 1672,
+ "mesh_count": 1638,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -93.808,
+   89.695
+  ],
+  [
+   -42.32,
+   21.632
+  ],
+  [
+   -1.4,
+   22.911
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

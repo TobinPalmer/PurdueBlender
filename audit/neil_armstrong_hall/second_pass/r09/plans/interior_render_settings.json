@@ -1,0 +1,142 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\neil_armstrong_hall.blend",
+ "asset_sha256": "98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543",
+ "engine": "CYCLES CPU",
+ "samples": 24,
+ "denoiser": "OpenImageDenoise",
+ "bounces": {
+  "max": 6,
+  "diffuse": 3,
+  "glossy": 3,
+  "transmission": 6
+ },
+ "view_transform": "AgX",
+ "world": "uniform sky (0.62, 0.72, 0.85) x 0.6 unless a camera sets 'sky'; sun 2.6 at elev 40 az 35 unless set",
+ "ground_z": -1.419999976158142,
+ "cameras": [
+  {
+   "name": "plan_L1",
+   "loc": [
+    -2.05,
+    -10.35,
+    60.0
+   ],
+   "look": [
+    -2.05,
+    -10.35,
+    0.0
+   ],
+   "ortho": 190,
+   "clip_start": 58.4,
+   "plan_light": {
+    "z": 1.57,
+    "rect": [
+     -95,
+     -44,
+     91,
+     23
+    ],
+    "irr": 2.5
+   },
+   "res": [
+    1800,
+    1116
+   ],
+   "file": "plan_L1.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "plan_L2",
+   "loc": [
+    -2.05,
+    -10.35,
+    60.0
+   ],
+   "look": [
+    -2.05,
+    -10.35,
+    0.0
+   ],
+   "ortho": 190,
+   "clip_start": 52.55,
+   "plan_light": {
+    "z": 7.42,
+    "rect": [
+     -95,
+     -44,
+     91,
+     23
+    ],
+    "irr": 2.5
+   },
+   "res": [
+    1800,
+    1116
+   ],
+   "file": "plan_L2.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "plan_W2",
+   "loc": [
+    -2.05,
+    -10.35,
+    60.0
+   ],
+   "look": [
+    -2.05,
+    -10.35,
+    0.0
+   ],
+   "ortho": 190,
+   "clip_start": 50.15,
+   "plan_light": {
+    "z": 9.82,
+    "rect": [
+     -95,
+     -44,
+     91,
+     23
+    ],
+    "irr": 2.5
+   },
+   "res": [
+    1800,
+    1116
+   ],
+   "file": "plan_W2.png",
+   "hidden_objects": 0
+  },
+  {
+   "name": "plan_L3",
+   "loc": [
+    -2.05,
+    -10.35,
+    60.0
+   ],
+   "look": [
+    -2.05,
+    -10.35,
+    0.0
+   ],
+   "ortho": 190,
+   "clip_start": 46.4,
+   "plan_light": {
+    "z": 13.57,
+    "rect": [
+     -95,
+     -44,
+     91,
+     23
+    ],
+    "irr": 2.5
+   },
+   "res": [
+    1800,
+    1116
+   ],
+   "file": "plan_L3.png",
+   "hidden_objects": 0
+  }
+ ]
+}
