@@ -34,3 +34,10 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | George A. Hawkins Hall (HAWK) | `massing_hawkins_hall_282335f` | `revision_r02` | 8 |
 | Telecommunications Building (TEL) | `massing_telecommunications_building_tel_8dfaccf` | `revision_r02` | 8 |
 | Shoemaker Cooperative House (SOSH) | `massing_shoemaker_cooperative_2159ea4` | `revision_r02` | 8 |
+| Arthur G. Hansen Life Sciences Research Building (HANS) | `hansen_life_sciences` | `revision_r03` | 8 |
+| Purdue Hillel Foundation (SOHIL, 912 W State St) | `massing_hillel_36d2ba1` | `revision_r02` | 8 |
+| Pi Kappa Phi (Omega Chapter, 330 N. Grant St) | `massing_pi_kappa_phi_50e4645` | `revision_r03` | 8 |
+| Mackey Arena & Mackey Complex / SDAC | `mackey_arena` | `revision_r03` | 8 |
+| Asian American and Asian Resource and Cultural Center (AAARCC, 915 Fifth St) | `asian_american_resource_and_cultural_center` | `revision_r02` | 8 |
+| University Street Parking Garage (PGU, 201 N. University St) | `massing_university_street_parking_garage_pgu_be81bec` | `revision_r02` | 8 |
+| Alpha Xi Delta — Alpha Eta Chapter House (519 N. University St) | `massing_house_301841248_fe939c7` | `revision_r02` | 8 |
