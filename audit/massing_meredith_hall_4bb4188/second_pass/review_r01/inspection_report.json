@@ -1,0 +1,328 @@
+{
+  "building_id": "massing_meredith_hall_4bb4188",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_meredith_hall_4bb4188.blend",
+  "asset_sha256": "0173f22eb35aa9df13bd2fb3ebd3676733a5c0cf11c0228e0e5593b09ff42b3d",
+  "expected_sha256": "0173f22eb35aa9df13bd2fb3ebd3676733a5c0cf11c0228e0e5593b09ff42b3d",
+  "sha256_match": true,
+  "scene_name": "Building_massing_meredith_hall_4bb4188",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_meredith_hall_4bb4188"
+  ],
+  "sole_collection_match": true,
+  "collection_name": "Asset_massing_meredith_hall_4bb4188",
+  "root_name": "AssetRoot_massing_meredith_hall_4bb4188",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 455,
+  "mesh_count": 22,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "other_object_types": [],
+  "stray_objects": [],
+  "total_verts": 658892,
+  "total_faces": 164788,
+  "material_count": 46,
+  "broken_image_nodes": [],
+  "lights": {
+    "count": 432,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 95.0,
+    "max_energy": 300.0
+  },
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -866.7998,
+      -766.1987
+    ],
+    "y": [
+      -171.4676,
+      -70.508
+    ],
+    "z": [
+      -0.2,
+      16.75
+    ],
+    "dx": 100.6011,
+    "dy": 100.9596,
+    "dz": 16.95
+  },
+  "baseline_bounds": {
+    "file": "baseline.blend",
+    "x": [
+      -866.9352,
+      -766.0626
+    ],
+    "y": [
+      -171.6018,
+      -70.3731
+    ],
+    "z": [
+      -0.13,
+      15.66
+    ],
+    "dx": 100.8726,
+    "dy": 101.2286,
+    "dz": 15.79
+  },
+  "bounds_delta_vs_baseline": {
+    "x_min_delta": 0.1354,
+    "x_max_delta": -0.1361,
+    "y_min_delta": 0.1342,
+    "y_max_delta": -0.1349,
+    "z_min_delta": -0.07,
+    "z_max_delta": 1.09
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 13602,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "MRDH_Porch_and_Stoops",
+      "verts": 6152,
+      "faces": 1540,
+      "materials": 9,
+      "bounds_z": [
+        -0.2,
+        4.12
+      ]
+    },
+    {
+      "name": "MRDH_Roof_and_Penthouse",
+      "verts": 1812,
+      "faces": 460,
+      "materials": 6,
+      "bounds_z": [
+        14.04,
+        16.75
+      ]
+    },
+    {
+      "name": "MRDH_Exterior_F1",
+      "verts": 9168,
+      "faces": 2292,
+      "materials": 2,
+      "bounds_z": [
+        -0.2,
+        3.92
+      ]
+    },
+    {
+      "name": "MRDH_Glazing_F1",
+      "verts": 38688,
+      "faces": 9672,
+      "materials": 4,
+      "bounds_z": [
+        0.22,
+        3.48
+      ]
+    },
+    {
+      "name": "MRDH_Interior_F1",
+      "verts": 21836,
+      "faces": 5466,
+      "materials": 10,
+      "bounds_z": [
+        -0.2,
+        4.86
+      ]
+    },
+    {
+      "name": "MRDH_Furnishings_F1",
+      "verts": 93432,
+      "faces": 23358,
+      "materials": 30,
+      "bounds_z": [
+        0.22,
+        3.62
+      ]
+    },
+    {
+      "name": "MRDH_Ceiling_F1",
+      "verts": 5284,
+      "faces": 1328,
+      "materials": 4,
+      "bounds_z": [
+        3.545,
+        3.74
+      ]
+    },
+    {
+      "name": "MRDH_Exterior_F2",
+      "verts": 9064,
+      "faces": 2266,
+      "materials": 2,
+      "bounds_z": [
+        3.92,
+        7.28
+      ]
+    },
+    {
+      "name": "MRDH_Glazing_F2",
+      "verts": 38160,
+      "faces": 9540,
+      "materials": 2,
+      "bounds_z": [
+        4.26,
+        6.8
+      ]
+    },
+    {
+      "name": "MRDH_Interior_F2",
+      "verts": 22228,
+      "faces": 5564,
+      "materials": 10,
+      "bounds_z": [
+        3.78,
+        8.28
+      ]
+    },
+    {
+      "name": "MRDH_Furnishings_F2",
+      "verts": 87264,
+      "faces": 21816,
+      "materials": 24,
+      "bounds_z": [
+        3.94,
+        6.204
+      ]
+    },
+    {
+      "name": "MRDH_Ceiling_F2",
+      "verts": 5284,
+      "faces": 1328,
+      "materials": 4,
+      "bounds_z": [
+        6.965,
+        7.16
+      ]
+    },
+    {
+      "name": "MRDH_Exterior_F3",
+      "verts": 9064,
+      "faces": 2266,
+      "materials": 2,
+      "bounds_z": [
+        7.28,
+        10.7
+      ]
+    },
+    {
+      "name": "MRDH_Glazing_F3",
+      "verts": 38160,
+      "faces": 9540,
+      "materials": 2,
+      "bounds_z": [
+        7.68,
+        10.22
+      ]
+    },
+    {
+      "name": "MRDH_Interior_F3",
+      "verts": 22228,
+      "faces": 5564,
+      "materials": 10,
+      "bounds_z": [
+        7.2,
+        11.7
+      ]
+    },
+    {
+      "name": "MRDH_Furnishings_F3",
+      "verts": 87264,
+      "faces": 21816,
+      "materials": 24,
+      "bounds_z": [
+        7.36,
+        9.624
+      ]
+    },
+    {
+      "name": "MRDH_Ceiling_F3",
+      "verts": 5284,
+      "faces": 1328,
+      "materials": 4,
+      "bounds_z": [
+        10.385,
+        10.58
+      ]
+    },
+    {
+      "name": "MRDH_Exterior_F4",
+      "verts": 9064,
+      "faces": 2266,
+      "materials": 2,
+      "bounds_z": [
+        10.7,
+        14.3
+      ]
+    },
+    {
+      "name": "MRDH_Glazing_F4",
+      "verts": 38160,
+      "faces": 9540,
+      "materials": 2,
+      "bounds_z": [
+        11.1,
+        13.64
+      ]
+    },
+    {
+      "name": "MRDH_Interior_F4",
+      "verts": 18748,
+      "faces": 4694,
+      "materials": 8,
+      "bounds_z": [
+        10.62,
+        13.88
+      ]
+    },
+    {
+      "name": "MRDH_Furnishings_F4",
+      "verts": 87264,
+      "faces": 21816,
+      "materials": 24,
+      "bounds_z": [
+        10.78,
+        13.044
+      ]
+    },
+    {
+      "name": "MRDH_Ceiling_F4",
+      "verts": 5284,
+      "faces": 1328,
+      "materials": 4,
+      "bounds_z": [
+        13.805,
+        14.0
+      ]
+    }
+  ],
+  "audit_seconds": 22.42
+}
