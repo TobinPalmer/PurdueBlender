@@ -1,0 +1,241 @@
+{
+  "asset_id": "horticulture_building",
+  "blend_path": "modular/buildings/horticulture_building.blend",
+  "sha256": "d69336ba6e4a92820bf809abcd971cc4754de334c67a48079a56cd87ca93eb05",
+  "scene_name": "Scene",
+  "scene_ok": true,
+  "collection_ok": true,
+  "object_count": 111,
+  "mesh_count": 67,
+  "light_count": 43,
+  "verts": 323758,
+  "faces": 75129,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "hort_botanical_exhibit.png",
+    "hort_chalkboard_lecture.png",
+    "hort_la_masterplan.png",
+    "hort_lobby_directory.png",
+    "hort_portal_inscription.png"
+  ],
+  "unpacked_images": [],
+  "external_libs": [],
+  "external_fonts": [],
+  "bounds_local_m": {
+    "x": [
+      -33.2307,
+      33.277
+    ],
+    "y": [
+      -22.4127,
+      21.7457
+    ],
+    "z": [
+      0.0,
+      17.5
+    ]
+  },
+  "z_min_ok": true,
+  "plane_tol_m": 0.0055,
+  "sat_diff_mat_overlaps": 0,
+  "sat_diff_same_dir": 0,
+  "sat_same_mat_overlaps": 4138,
+  "top_diff_overlaps": [],
+  "top_same_overlaps": [
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 7.6172,
+      "uvz": [
+        -31.612,
+        -5.138,
+        0.2
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 6.011,
+      "uvz": [
+        -14.048,
+        -10.583,
+        0.98
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 6.011,
+      "uvz": [
+        -14.048,
+        -10.582,
+        3.44
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 5.3861,
+      "uvz": [
+        -31.612,
+        5.757,
+        0.2
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 4.4453,
+      "uvz": [
+        31.692,
+        1.27,
+        0.2
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 4.4285,
+      "uvz": [
+        31.692,
+        9.092,
+        0.2
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 3.8207,
+      "uvz": [
+        11.685,
+        1.78,
+        5.86
+      ],
+      "n": [
+        -0.023,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 3.7464,
+      "uvz": [
+        -4.898,
+        3.218,
+        0.2
+      ],
+      "n": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 3.7464,
+      "uvz": [
+        1.898,
+        3.218,
+        0.2
+      ],
+      "n": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtWall_Brick",
+      "mat1": "HORT_Brick",
+      "obj2": "HORT_ExtWall_Brick",
+      "mat2": "HORT_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 3.3264,
+      "uvz": [
+        -24.615,
+        -20.922,
+        0.2
+      ],
+      "n": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "glass_faces": 966,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
