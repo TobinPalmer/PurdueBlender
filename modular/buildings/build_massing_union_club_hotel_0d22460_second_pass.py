@@ -259,6 +259,24 @@ def main():
             hi = Vector(map(max, hi, w))
     print(f'OBJECTS {len(A.col.all_objects)} meshes {nmesh}')
     print(f'BOUNDS x {lo.x:.3f}..{hi.x:.3f} y {lo.y:.3f}..{hi.y:.3f} z {lo.z:.3f}..{hi.z:.3f}')
+    # r03: fail closed before saving. r02 saved an EMPTY UCH_CantedBay_Walls (0 verts) whose origin
+    # stretched the fresh-open world bounds to (0, 0) and mis-framed every view (tools/canted_probe.py).
+    empty = sorted(ob.name for ob in A.col.all_objects if ob.type == 'MESH' and len(ob.data.vertices) == 0)
+    if empty:
+        raise SystemExit(f'empty meshes (0 vertices): {empty}')
+    if not (235.0 <= lo.x and hi.x <= 280.0 and -286.0 <= lo.y and hi.y <= -160.0
+            and -0.5 <= lo.z and hi.z <= 25.0):
+        raise SystemExit('mesh bounds outside the expected box x 235..280, y -286..-160, z -0.5..25')
+    nm = {}
+    for ob in A.col.all_objects:
+        if ob.type == 'MESH' and ob.name.endswith('_Walls'):
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            k = sum(1 for e in bm.edges if not e.is_manifold)
+            bm.free()
+            if k:
+                nm[ob.name] = k
+    print('NONMANIFOLD_WALLS', sorted(nm.items()))
     A.save()
     print('SAVED', A.path)
 

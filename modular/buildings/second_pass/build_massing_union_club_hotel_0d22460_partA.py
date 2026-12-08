@@ -235,9 +235,14 @@ def build_south(A, L, K):
             W.cutters.append((a, t, nn, [(u - tot / 2, z0), (u + tot / 2, z0), (u + tot / 2, z1),
                                          (u - tot / 2, z1)], 0.04))
             L._box(W.part('carved'), a, t, nn, u - tot / 2, u + tot / 2, z0, z1, -0.07, -0.035)
+    # r03: the r02 frieze cutters spanned u 0..ln and overlapped at the canted corners, and the
+    # EXACT boolean then returned an EMPTY UCH_CantedBay_Walls (0 verts, r02/inspect_copy.json).
+    # tools/canted_probe.py (r02/canted_probe.txt): stopping each cutter 0.03 m short of the
+    # corners gives 193 verts / 0 non-manifold edges, so the profile now runs 0.03..ln-0.03.
     for i in ed:                                                     # recessed frieze 9.65-10.25
         a, t, nn, ln = W.edge(i)
-        W.cutters.append((a, t, nn, [(0.0, 9.65), (ln, 9.65), (ln, 10.25), (0.0, 10.25)], 0.04))
+        W.cutters.append((a, t, nn, [(0.03, 9.65), (ln - 0.03, 9.65), (ln - 0.03, 10.25),
+                                     (0.03, 10.25)], 0.04))
     W.build()
     K.flat_roof(A, 'CantedBay', CANTED, 10.30, parapet=0.18, coping=0.27, thick=0.3, wall_mat='stone')
 

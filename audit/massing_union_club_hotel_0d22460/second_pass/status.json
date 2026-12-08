@@ -14,7 +14,7 @@
     ],
     "checked_revision": "r02"
   },
-  "phase": "paused",
+  "phase": "fixing",
   "current_revision": "r02",
   "current_asset_sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
   "reviews": [
@@ -49,7 +49,8 @@
     "r01 built from the r00 baseline (716e12ab...) with modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py; frozen copy build_massing_union_club_hotel_0d22460_r01.py (+ second_pass/*_r01_{lib,partA,partB,partC}.py).",
     "review_r01 (primary, 15:48Z): 6.55/10, not accepted; failed gates reference_coverage (west, north and courtyard faces have no photographs, about 70 % of facade area) and no_unresolved_material_discrepancy (S_body and middle-block east window counts, F bay position, dormer positions/form, tower parapet). r02 addresses the findings; more research for west/north/courtyard photographs is in progress.",
     "r02 built 2026-12-08 00:11Z from the r00 baseline with builder commit 37a5f064 (research 9d4b8125, 9e109186 and a2b4574c folded in); sha eb2f1130...; frozen copies *_r02*.py. The 00:53Z server restart killed the render job after the 13 standard views and 9 of 19 reviewer views. Next: fresh primary review in review_r02/.",
-    "2026-12-08T01:23:53Z: PAUSED (coordinator request to halve running agents). r02 defect found before any scoring: UCH_CantedBay_Walls has 0 vertices (r02/inspect_copy.json), which drags world_bounds to the origin and mis-frames every r02 standard view. Cause proven by tools/canted_probe.py (r02/canted_probe.txt): the recessed-frieze cutters span the full canted edges and overlap at the corners, so the EXACT boolean returns an empty mesh; stopping them 0.03 m short of each corner gives 193 verts / 0 non-manifold edges. review_r02 was cancelled before scoring (review_r02/CANCELLED.md; reviewer 29ff83e5 killed; no result.json). Fix and fail-closed checks planned for r03. No Blender jobs queued or running; jobs_cancelled=0."
+    "2026-12-08T01:23:53Z: PAUSED (coordinator request to halve running agents). r02 defect found before any scoring: UCH_CantedBay_Walls has 0 vertices (r02/inspect_copy.json), which drags world_bounds to the origin and mis-frames every r02 standard view. Cause proven by tools/canted_probe.py (r02/canted_probe.txt): the recessed-frieze cutters span the full canted edges and overlap at the corners, so the EXACT boolean returns an empty mesh; stopping them 0.03 m short of each corner gives 193 verts / 0 non-manifold edges. review_r02 was cancelled before scoring (review_r02/CANCELLED.md; reviewer 29ff83e5 killed; no result.json). Fix and fail-closed checks planned for r03. No Blender jobs queued or running; jobs_cancelled=0.",
+    "2026-12-08T02:22:39Z: RESUMED (coordinator UNPAUSE 02:20Z). r03 builder fixes: partA canted-bay frieze cutters now stop 0.03 m short of each corner (r02 empty UCH_CantedBay_Walls); main builder fails closed on 0-vertex meshes and out-of-box bounds and prints non-manifold *_Walls; build_and_render.py line-buffers stdout. r03 build queued next."
   ],
-  "updated_at": "2026-12-08T01:23:53Z"
+  "updated_at": "2026-12-08T02:22:39Z"
 }
