@@ -1,14 +1,14 @@
 # Mechanical Engineering second pass (Rossen batch): handoff
 
-Updated: 2026-12-08 01:35Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
+Updated: 2026-12-08 02:50Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
 
 ## State
 
 - Mode: exterior_and_interior. Split research mode since 17:37Z: research lead `c72e1e2a-8577-4580-a4d6-243c757a51f3`
   owns `research/second_pass/buildings/mechanical_engineering/`, `second_pass/sources/` and `reference_index.json`.
-  REQ 1-11 answered (lead commit 8bd2e1c1). REQ 12 (portal flanking windows, sash width, portal R3, FID108 extent and
-  door, outer-order extrados, restroom core vs ST2, pod 1044 walls, 1929 columns) open. Next request number: 13
-  (review_r03 evidence gaps).
+  REQ 1-12 answered (REQ 12 a-i in lead commit cb3aa35f; all folded into the r04 parts, commits 587f7a65, 194adf72,
+  245089ce). Next request number: 13 (review_r03 evidence gaps). Leads do not wake from agent messages: after a
+  request, also send the coordinator `RR-PENDING mechanical_engineering <n>`.
 - **r03 built and rendered:** asset sha `fc9eb2ff2530a6fd20f86a7f8ec2473e27c595d138d48c4e99661156985e3dab`
   (cache copy `cache/mechanical_engineering/assets/r03_fc9eb2ff2530.blend`), outputs in `r03/` (see change_log.md).
 - **r03 primary review:** reviewer `9989e49d-ac8a-4f12-97f3-1ca865c99fd8` (folder `review_r03/`), resumed after the
@@ -20,11 +20,19 @@ Updated: 2026-12-08 01:35Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
   `python audit/mechanical_engineering/second_pass/tools/drycheck_builder.py <builder.py> --out <txt>` (fake bpy;
   checks exceptions, material keys, degenerate polys, lost doors/windows, interior faces right behind glass). It is a
   code check only, not proof of the Blender result.
-- **Staged r04 job** (background task-2714, queued 20:04:10 EST): runs the r04 builder on
+- **r04 builder state:** batches 1-4 committed (245089ce), `_r04.py` BUILDER_SHA 6D620C8F...; drycheck
+  `dry_r04j` shows only the 6 hits that predate r04 (Gatewood skirtings/board/chairs, 1929 SE stair wall sliver).
+- **Staged r04 job** (background task-3036, queued 21:21 EST = 02:21Z, still waiting for a slot at 02:45Z; earlier
+  task-2714 was killed by the 02:10Z restart): runs the r04 builder on
   `cache/mechanical_engineering/stage_r04/me_r04_stage.blend` (a byte copy of the base Tobin r02 asset), reopens it,
   writes `fresh_open_r04.json` / `diag_bounds_r04.json`, the 13 official views and the me_views set to
   `cache/mechanical_engineering/stage_r04/r04/`. rev_job reads the builder when the job starts, so keep `_r04.py`
-  compiled. If the job is lost, re-queue it with the same command (HANDOFF history / task-2714 command line).
+  compiled. If the job is lost: rename an old `stage_r04/r04`, byte-copy `assets/base_tobin_r02_e8439df6be09.blend`
+  to `stage_r04/me_r04_stage.blend`, then `python audit/second_pass_rossen_next30/tools/run_blender.py --building
+  mechanical_engineering --no-quick --timeout 14400 --tail 60 -- <stage>\me_r04_stage.blend --python
+  <WC>\audit\mechanical_engineering\second_pass\tools\rev_job.py -- --rev r04 --build --builder
+  <WC>\modular\buildings\build_mechanical_engineering_second_pass_r04.py --asset <stage>\me_r04_stage.blend --out
+  <stage>\r04 --sp --views 0.45 10` (absolute paths).
 
 ## Next steps
 
