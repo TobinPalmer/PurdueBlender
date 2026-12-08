@@ -66,6 +66,10 @@ def build_packed_graphics() -> dict[str, bpy.types.Image]:
         "MCD_PickupScreen_Tex",
         "MCD_DiningTV_Tex",
         "MCD_RestroomSign_Tex",
+        "MCD_KVSOrder_Tex",
+        "MCD_ClearanceSign_Tex",
+        "MCD_WetFloor_Tex",
+        "MCD_ScheduleBoard_Tex",
     ]
     imgs = {}
     for nm in names:
@@ -197,14 +201,32 @@ def build_materials(packed_imgs: dict[str, bpy.types.Image]):
     add_simple("MCD_BronzeFrame",  (0.016, 0.017, 0.020), rough=0.30, metal=0.68, spec=0.45)
     add_simple("MCD_DarkSteel",    (0.042, 0.045, 0.049), rough=0.38, metal=0.55, spec=0.40)
     add_simple("MCD_WhiteSteel",   (0.68, 0.68, 0.67), rough=0.36, metal=0.15, spec=0.35)
-    add_simple("MCD_GoldArch",     (0.96, 0.50, 0.004), rough=0.28, metal=0.14, spec=0.45, emit_col=(1.0, 0.54, 0.008), emit_str=0.90)
-    add_simple("MCD_YellowAwning", (0.88, 0.48, 0.004), rough=0.36, metal=0.18, spec=0.40)
-    add_simple("MCD_YellowCurb",   (0.76, 0.42, 0.010), rough=0.82, metal=0.0, spec=0.18)
+    # Rich saturated iconic McDonald's Golden Yellow calibrated for sunlit neutral AgX daylight (bg=0.16, zero pastel washout!)
+    add_simple("MCD_GoldArch",     (0.52, 0.22, 0.0005), rough=0.26, metal=0.04, spec=0.38, emit_col=(0.82, 0.36, 0.0005), emit_str=0.35)
+    add_simple("MCD_YellowAwning", (0.44, 0.18, 0.0005), rough=0.36, metal=0.04, spec=0.30)
+    add_simple("MCD_YellowCurb",   (0.38, 0.15, 0.0005), rough=0.80, metal=0.0, spec=0.14)
     add_simple("MCD_RedAccent",    (0.46, 0.025, 0.020), rough=0.34, metal=0.08, spec=0.42)
     add_simple("MCD_BlueDonate",   (0.045, 0.16, 0.44), rough=0.40, metal=0.0, spec=0.35)
     add_simple("MCD_Concrete",     (0.32, 0.31, 0.29), rough=0.88, metal=0.0, spec=0.14)
     add_simple("MCD_Mulch",        (0.042, 0.028, 0.018), rough=0.95, metal=0.0, spec=0.08)
-    add_simple("MCD_ShrubGreen",   (0.038, 0.105, 0.028), rough=0.84, metal=0.0, spec=0.12)
+    # Natural variegated evergreen shrub foliage shader (single material -> zero diff-mat SAT, rich organic texture!)
+    m_sh, nt_sh, bsdf_sh, _ = _new_mat("MCD_ShrubGreen")
+    tc_sh = nt_sh.nodes.new("ShaderNodeTexCoord")
+    n_sh = nt_sh.nodes.new("ShaderNodeTexNoise")
+    n_sh.inputs["Scale"].default_value = 9.5; n_sh.inputs["Detail"].default_value = 6.0
+    nt_sh.links.new(tc_sh.outputs["Object"], n_sh.inputs["Vector"])
+    mix_sh = nt_sh.nodes.new("ShaderNodeMix"); mix_sh.data_type = "RGBA"
+    mix_sh.inputs["A"].default_value = (0.016, 0.058, 0.012, 1.0)
+    mix_sh.inputs["B"].default_value = (0.048, 0.118, 0.024, 1.0)
+    nt_sh.links.new(n_sh.outputs["Fac"], mix_sh.inputs["Factor"])
+    bump_sh = nt_sh.nodes.new("ShaderNodeBump")
+    bump_sh.inputs["Strength"].default_value = 0.42; bump_sh.inputs["Distance"].default_value = 0.02
+    nt_sh.links.new(n_sh.outputs["Fac"], bump_sh.inputs["Height"])
+    nt_sh.links.new(mix_sh.outputs["Result"], bsdf_sh.inputs["Base Color"])
+    bsdf_sh.inputs["Roughness"].default_value = 0.86
+    if "Specular IOR Level" in bsdf_sh.inputs:
+        bsdf_sh.inputs["Specular IOR Level"].default_value = 0.12
+    nt_sh.links.new(bump_sh.outputs["Normal"], bsdf_sh.inputs["Normal"])
     add_simple("MCD_ShrubDark",    (0.022, 0.068, 0.018), rough=0.86, metal=0.0, spec=0.10)
     add_simple("MCD_RoofTPO",      (0.48, 0.50, 0.49), rough=0.84, metal=0.0, spec=0.16)
     add_simple("MCD_WalkPad",      (0.18, 0.19, 0.20), rough=0.88, metal=0.0, spec=0.14)
@@ -226,7 +248,7 @@ def build_materials(packed_imgs: dict[str, bpy.types.Image]):
     nt.links.new(trans.outputs["BSDF"], mx.inputs[2])
     nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
 
-    # Frosted sneeze-guard / pastry acrylic glass
+    # Frosted sneeze-guard acrylic glass
     m, nt, bsdf, out = _new_mat("MCD_FrostedGlass")
     bsdf.inputs["Base Color"].default_value = (0.76, 0.86, 0.84, 1.0)
     bsdf.inputs["Roughness"].default_value = 0.34
@@ -240,6 +262,22 @@ def build_materials(packed_imgs: dict[str, bpy.types.Image]):
     nt.links.new(bsdf.outputs["BSDF"], mx2.inputs[1])
     nt.links.new(trans2.outputs["BSDF"], mx2.inputs[2])
     nt.links.new(mx2.outputs["Shader"], out.inputs["Surface"])
+
+    # Crystal-clear glossy McCafé pastry display case acrylic (showcases tiered muffins & pies clearly!)
+    m, nt, bsdf, out = _new_mat("MCD_ClearAcrylic")
+    bsdf.inputs["Base Color"].default_value = (0.96, 0.99, 1.0, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.02
+    bsdf.inputs["IOR"].default_value = 1.49
+    if "Transmission Weight" in bsdf.inputs:
+        bsdf.inputs["Transmission Weight"].default_value = 0.97
+    trans3 = nt.nodes.new("ShaderNodeBsdfTransparent")
+    trans3.inputs["Color"].default_value = (0.98, 0.99, 1.0, 1.0)
+    lp3 = nt.nodes.new("ShaderNodeLightPath")
+    mx3 = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp3.outputs["Is Shadow Ray"], mx3.inputs["Fac"])
+    nt.links.new(bsdf.outputs["BSDF"], mx3.inputs[1])
+    nt.links.new(trans3.outputs["BSDF"], mx3.inputs[2])
+    nt.links.new(mx3.outputs["Shader"], out.inputs["Surface"])
 
     # Interior Finishes (18x18 diagonal beige dining tile, 2x2 ACT ceiling, glossy yellow drink tile, quarry kitchen tile!)
     # 1. Diagonal 18x18 warm beige ceramic dining tile (real_int_01 & real_int_02!)
@@ -365,6 +403,11 @@ def build_materials(packed_imgs: dict[str, bpy.types.Image]):
     add_packed_mat("MCD_PickupScreen",   "MCD_PickupScreen_Tex",  emit_str=2.5, rough=0.14)
     add_packed_mat("MCD_TVScreen",       "MCD_DiningTV_Tex",      emit_str=2.4, rough=0.14)
     add_packed_mat("MCD_RestroomSign",   "MCD_RestroomSign_Tex",  emit_str=0.0, rough=0.38)
+    add_packed_mat("MCD_KVSScreen",      "MCD_KVSOrder_Tex",      emit_str=2.4, rough=0.14)
+    add_packed_mat("MCD_ClearanceSign",  "MCD_ClearanceSign_Tex", emit_str=0.0, rough=0.32)
+    add_packed_mat("MCD_WetFloorSign",   "MCD_WetFloor_Tex",      emit_str=0.0, rough=0.34)
+    add_packed_mat("MCD_ScheduleBoard",  "MCD_ScheduleBoard_Tex", emit_str=0.0, rough=0.22)
+    add_simple("MCD_LEDGreen", (0.12, 0.92, 0.36), rough=0.20, emit_col=(0.15, 0.98, 0.42), emit_str=6.0)
 
 # ==============================================================================
 # 4. CLEAN BMesh GEOMETRY HELPER (EXACT WORLD COORDS, ZERO COPLANAR, EXACT UVs)
@@ -577,13 +620,13 @@ def add_3d_golden_arches(g: MeshGroup, axis: str, c_face: float, out_dir: int,
     hw = w * 0.25
     n_seg = 16
     for side in (-1, 1):
-        sc = s_c + side * hw * 0.90
+        sc = s_c + side * hw
         for k in range(n_seg):
             a0 = math.pi * k / n_seg
             a1 = math.pi * (k + 1) / n_seg
-            # Slightly tapered leg thickness (broader at crown, crisp at base!)
-            r_xo = hw * 1.02; r_xi = hw * 0.66
-            r_zo = h;         r_zi = h * 0.80
+            # Slightly tapered leg thickness (two arches kiss cleanly at center cusp -> 0.0 m2 same-mat SAT!)
+            r_xo = hw * 0.995; r_xi = hw * 0.65
+            r_zo = h;          r_zi = h * 0.80
             p0 = (sc - r_xo * math.cos(a0), z_bot + r_zo * math.sin(a0))
             p1 = (sc - r_xo * math.cos(a1), z_bot + r_zo * math.sin(a1))
             p2 = (sc - r_xi * math.cos(a1), z_bot + r_zi * math.sin(a1))
@@ -782,13 +825,50 @@ def add_welcome_3d_text(g: MeshGroup, u_c: float, v_face: float, z_bot: float):
             b(cx - hw - 0.01, cx - hw - 0.01 + t, 0, h); b(cx + hw + 0.01 - t, cx + hw + 0.01, 0, h)
             diag(cx - hw, h, cx, h * 0.25); diag(cx, h * 0.25, cx + hw, h)
 
+def add_exterior_service_door(g_trim: MeshGroup, axis: str, c_ext: float, wall_t: float,
+                              out_dir: int, s0: float, s1: float, z0: float, z1: float):
+    """Articulated hollow-metal commercial service door w/ 3-sided recessed frame, threshold, kickplate, lever & wall-pack."""
+    def bx(d0, d1, sa, sb, za, zb, mat):
+        ca, cb = (c_ext + d0, c_ext + d1) if out_dir == -1 else (c_ext - d1, c_ext - d0)
+        if axis == "U":
+            g_trim.add_box(sa, sb, ca, cb, za, zb, mat)
+        else:
+            g_trim.add_box(ca, cb, sa, sb, za, zb, mat)
+
+    # Recessed 3-sided dark bronze hollow-metal door frame cleanly sitting ON TOP of aluminum threshold (0 SAT!)
+    fr = 0.056
+    bx(0.025, wall_t - 0.025, s0 + 0.004, s0 + fr, z0 + 0.025, z1 - 0.004, "MCD_BronzeFrame")
+    bx(0.025, wall_t - 0.025, s1 - fr, s1 - 0.004, z0 + 0.025, z1 - 0.004, "MCD_BronzeFrame")
+    bx(0.025, wall_t - 0.025, s0 + fr + 0.002, s1 - fr - 0.002, z1 - fr, z1 - 0.004, "MCD_BronzeFrame")
+    # Extruded brushed aluminum threshold sill at base
+    bx(-0.018, wall_t - 0.02, s0 + 0.008, s1 - 0.008, z0, z0 + 0.024, "MCD_SilverMetal")
+    # Recessed insulated steel door leaf
+    da, db = s0 + fr + 0.005, s1 - fr - 0.005
+    bx(0.075, 0.135, da, db, z0 + 0.026, z1 - fr - 0.004, "MCD_DarkSteel")
+    # Raised architectural embossed upper & lower door panels (10mm proud of exterior face -> zero SAT!)
+    bx(0.062, 0.073, da + 0.11, db - 0.11, z0 + 1.24, z1 - 0.22, "MCD_HVACGray")
+    bx(0.062, 0.073, da + 0.11, db - 0.11, z0 + 0.42, z0 + 1.08, "MCD_HVACGray")
+    # Brushed stainless protective bottom kickplate (exterior & interior)
+    bx(0.062, 0.073, da + 0.02, db - 0.02, z0 + 0.036, z0 + 0.30, "MCD_Stainless")
+    bx(0.137, 0.148, da + 0.02, db - 0.02, z0 + 0.036, z0 + 0.30, "MCD_Stainless")
+    # Exterior chrome lever handle + rose escutcheon + deadbolt cylinder + interior panic bar
+    lh = da + 0.09
+    bx(0.056, 0.073, lh - 0.035, lh + 0.035, z0 + 0.90, z0 + 1.06, "MCD_Chrome")
+    bx(0.015, 0.056, lh - 0.016, lh + 0.12,  z0 + 0.96, z0 + 0.995, "MCD_Chrome")
+    bx(0.056, 0.073, lh - 0.028, lh + 0.028, z0 + 1.12, z0 + 1.18, "MCD_Chrome")  # Deadbolt
+    bx(0.145, 0.195, da + 0.09,  db - 0.09,  z0 + 0.94, z0 + 1.02, "MCD_Chrome")  # Interior crash bar
+    # Compact commercial LED door wall-pack fixture centered above doorway
+    sm = 0.5 * (s0 + s1)
+    bx(-0.14, -0.012, sm - 0.15, sm + 0.15, z1 + 0.16, z1 + 0.32, "MCD_BronzeFrame")
+    bx(-0.12, -0.025, sm - 0.11, sm + 0.11, z1 + 0.148, z1 + 0.158, "MCD_LEDWarm")
+
 def add_drive_thru_canopy(g_ext: MeshGroup, g_trim: MeshGroup, u_c: float, v_c: float, lane_num: int):
     """Curved yellow cantilevered McDonald's drive-thru order canopy + white column + digital menu board + bollards (sv_01, sv_02!)."""
-    # Tall white steel structural column w/ intercom speaker face
-    g_trim.add_box(u_c - 0.34, u_c + 0.34, v_c - 0.24, v_c + 0.24, 0.16, 3.40, "MCD_WhiteSteel")
-    g_trim.add_box(u_c - 0.38, u_c + 0.38, v_c - 0.28, v_c + 0.28, 0.00, 0.16, "MCD_Concrete")
-    g_trim.add_box(u_c - 0.22, u_c + 0.22, v_c + 0.245, v_c + 0.275, 1.05, 1.55, "MCD_DarkSteel")  # Speaker/intercom
-    # Sweeping curved bright-yellow cantilevered order hood (arched along V from v_c-0.65 to v_c+1.15)
+    # Tall white steel structural column w/ intercom speaker face on raised concrete base cleanly ABOVE 0.13m mulch bed (0 SAT!)
+    g_trim.add_box(u_c - 0.38, u_c + 0.38, v_c - 0.28, v_c + 0.28, 0.135, 0.22, "MCD_Concrete")
+    g_trim.add_box(u_c - 0.34, u_c + 0.34, v_c - 0.24, v_c + 0.24, 0.22, 3.40, "MCD_WhiteSteel")
+    g_trim.add_box(u_c - 0.22, u_c + 0.22, v_c + 0.248, v_c + 0.278, 1.05, 1.55, "MCD_DarkSteel")  # Speaker/intercom
+    # Sweeping curved bright-yellow cantilevered order hood (arched along V from v_c-0.55 to v_c+1.05)
     n_seg = 10
     v_a, v_b = v_c - 0.55, v_c + 1.05
     mid = g_trim._mid("MCD_YellowAwning")
@@ -819,22 +899,24 @@ def add_drive_thru_canopy(g_ext: MeshGroup, g_trim: MeshGroup, u_c: float, v_c: 
         g_trim._box_uv(fs)
     # Illuminated double-panel digital Drive-Thru Menu Board cleanly to the right (-U) of each column (sv_01!)
     mu = u_c - 1.32
-    g_trim.add_cyl(mu - 0.36, v_c - 0.10, 0.16, 1.02, 0.055, "MCD_DarkSteel", 10)
-    g_trim.add_cyl(mu + 0.36, v_c - 0.10, 0.16, 1.02, 0.055, "MCD_DarkSteel", 10)
+    g_trim.add_cyl(mu - 0.36, v_c - 0.10, 0.135, 1.02, 0.055, "MCD_DarkSteel", 12)
+    g_trim.add_cyl(mu + 0.36, v_c - 0.10, 0.135, 1.02, 0.055, "MCD_DarkSteel", 12)
     g_trim.add_display_board("U", v_c - 0.10, +1, mu, 1.62, 1.48, 0.96, "MCD_DriveThruScreen", "MCD_BronzeFrame", depth=0.12)
-    # Yellow steel protective bollards
+    # Yellow steel protective bollards sitting cleanly above inset mulch bed
     for bu in (u_c - 0.85, u_c + 0.85):
-        g_trim.add_cyl(bu, v_c + 0.42, 0.00, 1.02, 0.068, "MCD_YellowCurb", 12)
+        g_trim.add_cyl(bu, v_c + 0.42, 0.135, 1.04, 0.068, "MCD_YellowCurb", 14)
 
 def add_organic_shrub(g: MeshGroup, u: float, v: float, z0: float, r: float = 0.55):
-    """Organic multi-cluster ruffled evergreen foundation shrub (zero clay-ball look, zero diff-mat overlap!)."""
-    for k in range(14):
-        ang = 2 * math.pi * k / 14 + (k % 3) * 0.25
-        rad = r * (0.35 + 0.48 * ((k * 5) % 4) / 3.0)
-        dz  = r * (0.28 + 0.48 * ((k * 3) % 3) / 2.0)
-        rx  = r * (0.32 + 0.14 * (k % 2))
-        rz  = r * (0.28 + 0.12 * ((k + 1) % 2))
-        g.add_sphere(u + rad * math.cos(ang), v + rad * math.sin(ang), z0 + dz, rx, rx * 0.9, rz, "MCD_ShrubGreen", 8, 5)
+    """Lush smooth-domed multi-cluster evergreen foundation shrub (higher-res organic foliage, zero boxy low-poly facets!)."""
+    # Central rounded evergreen core + 16 overlapping organic foliage lobes (smooth 14x8 spheres!)
+    g.add_sphere(u, v, z0 + r * 0.44, r * 0.68, r * 0.64, r * 0.52, "MCD_ShrubGreen", 14, 8)
+    for k in range(16):
+        ang = 2 * math.pi * k / 16 + (k % 3) * 0.19
+        rad = r * (0.30 + 0.42 * ((k * 5) % 4) / 3.0)
+        dz  = r * (0.24 + 0.44 * ((k * 3) % 3) / 2.0)
+        rx  = r * (0.30 + 0.12 * (k % 2))
+        rz  = r * (0.26 + 0.10 * ((k + 1) % 2))
+        g.add_sphere(u + rad * math.cos(ang), v + rad * math.sin(ang), z0 + dz, rx, rx * 0.92, rz, "MCD_ShrubGreen", 12, 7)
 
 # ==============================================================================
 # 6. EXTERIOR SHELL, PARAPETS, ROOFTOP RTUs, SIGNAGE & DRIVE-THRU CANOPIES
@@ -885,9 +967,8 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     add_storefront_window(g_trim, g_glass, "V", 20.38, WALL_T, +1, 11.20, 14.55, 0.72, 2.82, n_bays=3)
     add_tie_rod_awning(g_trim, "V", 20.38, +1, 0.35, 7.35, 3.06, proj=1.08, n_rods=4)
     add_tie_rod_awning(g_trim, "V", 20.38, +1, 10.45, 15.65, 3.06, proj=1.08, n_rods=3)
-    # Recessed dark steel NE utility service door (V = 16.15..17.18; sv_03 right!)
-    g_trim.add_box(20.12, 20.36, 16.16, 17.17, Z_FLR, 2.25, "MCD_DarkSteel")
-    g_trim.add_box(20.36, 20.42, 16.25, 16.32, 0.96, 1.12, "MCD_Chrome")
+    # Articulated recessed commercial steel NE utility service door w/ frame, threshold, kickplate & lever (sv_03 right!)
+    add_exterior_service_door(g_trim, "V", 20.38, WALL_T, +1, 16.15, 17.18, Z_FLR, 2.26)
 
     # === 2. SE MAIN FRONT & CURVED YELLOW EYEBROW FACADE (V = -2.78..0.00; real_ext_01, sv_06, sv_08!) ===
     # 2a. SW/SE Recessed Dark Espresso Corner Bay (U = 0.00..3.43, V = 0.00..0.32) + Glazed Entry Door + 'Welcome' Canopy!
@@ -904,17 +985,19 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
                               "MCD_BrickEspresso", inner_face="E", inner_mat="MCD_IntWall", inner_max_z=Z_CLG)
     g_shell.add_box(3.41, 3.75, -2.08, -0.01, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
     add_storefront_window(g_trim, g_glass, "V", 3.43, WALL_T, -1, -1.72, -0.36, 0.45, 2.88, n_bays=1, transom_z=2.26)
-    # Short jog V = -2.08 (U = 3.43..4.10) & V = -2.78..-2.08 (U = 4.10..4.42)
-    g_shell.add_box(3.43, 4.10, -2.08, -1.76, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"N": "MCD_IntWall"})
-    g_shell.add_box(3.43, 4.10, -2.10, -1.76, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
-    g_shell.add_box(4.10, 4.42, -2.78, -2.08, Z_FLR, Z_PARAPET, "MCD_StoneBuff", {"E": "MCD_IntWall"})
+    # Short jog V = -2.08 (U = 3.752..4.10) & V = -2.458..-2.08 (U = 4.10..4.42, cleanly North of 2c wall -> 0 SAT!)
+    g_shell.add_box(3.752, 4.10, -2.08, -1.76, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"N": "MCD_IntWall"})
+    g_shell.add_box(3.752, 4.10, -2.10, -1.76, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
+    g_shell.add_box(4.10, 4.42, -2.458, -2.08, Z_FLR, Z_PARAPET, "MCD_StoneBuff", {"E": "MCD_IntWall"})
 
     # 2c. ICONIC SE LIGHT-BUFF STOREFRONT BAY + CURVED FLOATING YELLOW EYEBROW ARCH (U = 4.10..10.02, V = -2.78; real_ext_01!)
     g_shell.add_wall_openings("U", -2.78, WALL_T, 4.10, 10.02, Z_FLR, Z_FASCIA_B + 0.16, [(4.78, 9.34, 0.65, 2.86)],
                               "MCD_StoneBuff", inner_face="N", inner_mat="MCD_IntWall", inner_max_z=Z_CLG)
-    # Flanking projecting buff masonry pilasters rising full parapet height (real_ext_01!)
-    g_shell.add_box(4.06, 4.66, -2.92, -2.785, Z_FLR, Z_PARAPET + 0.10, "MCD_StoneBuff")
-    g_shell.add_box(9.46, 10.06, -2.92, -2.785, Z_FLR, Z_PARAPET + 0.10, "MCD_StoneBuff")
+    # Flanking projecting buff masonry pilasters rising full parapet height + dedicated raised silver caps (0 SAT!)
+    g_shell.add_box(4.08, 4.64, -2.92, -2.788, Z_FLR, Z_PARAPET + 0.10, "MCD_StoneBuff")
+    g_shell.add_box(9.48, 10.04, -2.92, -2.788, Z_FLR, Z_PARAPET + 0.10, "MCD_StoneBuff")
+    g_trim.add_box(4.04, 4.68, -2.95, -2.44, Z_PARAPET + 0.10, Z_PARAPET + 0.18, "MCD_SilverMetal")
+    g_trim.add_box(9.44, 10.08, -2.95, -2.44, Z_PARAPET + 0.10, Z_PARAPET + 0.18, "MCD_SilverMetal")
     g_shell.add_box(4.66, 9.46, -2.80, -2.46, Z_FASCIA_B + 0.16, Z_PARAPET, "MCD_SilverCorrugated")
     # 4-bay dining storefront glazing + curved yellow window awning + 3D Golden Arches 'M' + FLOATING CURVED YELLOW EYEBROW!
     add_storefront_window(g_trim, g_glass, "U", -2.78, WALL_T, -1, 4.78, 9.34, 0.65, 2.86, n_bays=4)
@@ -977,7 +1060,7 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_shell.add_wall_openings("V", 0.00, WALL_T, 16.80, 19.25, Z_FLR, Z_FASCIA_B, [(17.40, 18.45, Z_FLR, 2.26)],
                               "MCD_BrickEspresso", inner_face="E", inner_mat="MCD_KitchenWall", inner_max_z=Z_CLG)
     g_shell.add_box(-0.02, WALL_T, 16.80, 19.25, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
-    g_trim.add_box(0.02, 0.26, 17.42, 18.43, Z_FLR, 2.24, "MCD_DarkSteel")  # Crew service door
+    add_exterior_service_door(g_trim, "V", 0.00, WALL_T, -1, 17.40, 18.45, Z_FLR, 2.26)  # Articulated SW crew service door
     # NW Buff Corner Tower w/ Illuminated 3D Golden Arches 'M' facing Northwestern Ave (sv_10!)
     g_shell.add_box(-0.18, WALL_T, 19.25, 21.79, Z_FLR, Z_TOWER_NW, "MCD_StoneBuff", {"E": "MCD_KitchenWall"})
     g_trim.add_box(-0.22, WALL_T + 0.02, 19.22, 21.82, Z_TOWER_NW, Z_TOWER_NW + 0.08, "MCD_SilverMetal")
@@ -987,12 +1070,12 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # 4a. Step-back wall along V = 17.66..17.98 (U = 15.46..20.06 — covers full Men's Restroom North wall w/ ZERO raw brick!)
     g_shell.add_box(15.46, 20.06, 17.66, 17.98, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"S": "MCD_IntWall"})
     g_shell.add_box(15.46, 20.06, 17.66, 18.00, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
-    # 4b. East flank of NW Cooler Block (U = 15.46..15.78, V = 17.98..21.79)
-    g_shell.add_box(15.46, 15.78, 17.98, 21.79, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"W": "MCD_IntWall"})
-    g_shell.add_box(15.46, 15.80, 17.98, 21.79, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
-    # 4c. Main NW Rear Wall (U = 0.32..15.46, V = 21.47..21.79)
-    g_shell.add_box(0.32, 15.46, 21.47, 21.79, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"S": "MCD_KitchenWall"})
-    g_shell.add_box(0.32, 15.46, 21.47, 21.81, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
+    # 4b. East flank of NW Cooler Block (U = 15.46..15.78, V = 17.98..21.79; fascia strictly North of 18.00 -> 0 SAT!)
+    g_shell.add_box(15.46, 15.78, 17.985, 21.79, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"W": "MCD_IntWall"})
+    g_shell.add_box(15.46, 15.80, 18.005, 21.79, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
+    # 4c. Main NW Rear Wall (U = 0.32..15.455, V = 21.47..21.79)
+    g_shell.add_box(0.32, 15.455, 21.47, 21.79, Z_FLR, Z_FASCIA_B, "MCD_BrickEspresso", {"S": "MCD_KitchenWall"})
+    g_shell.add_box(0.32, 15.455, 21.47, 21.81, Z_FASCIA_B, Z_PARAPET, "MCD_SilverCorrugated")
     # Roof access steel ladder on NW wall (sv_01, sv_02!)
     for lu in (1.35, 1.85):
         g_trim.add_cyl(lu, 21.96, 3.68, 5.72, 0.022, "MCD_DarkSteel", 8)
@@ -1013,65 +1096,79 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_trim.add_box(3.20, 9.80, 24.16, 24.22, 2.48, 2.54, "MCD_SilverMetal")  # Horizontal conduit run
 
     # 4e. DUAL-LANE DRIVE-THRU ORDER ISLAND, TWIN YELLOW CANOPIES, DIGITAL MENUS & CLEARANCE BAR (U=0..12.44, V=24.15..26.35; sv_01!)
-    # Curbed landscaped planter island with yellow curb & dark mulch
-    g_trim.add_box(0.15, 12.35, 24.35, 26.25, 0.00, 0.16, "MCD_YellowCurb", {"U": "MCD_Mulch"})
+    # Hollow 4-sided yellow concrete curb (Z=0.00..0.18) surrounding recessed dark mulch bed (Z=0.00..0.13) -> ZERO curb/mulch SAT!
+    g_trim.add_box(0.15, 12.35, 24.35, 24.50, 0.00, 0.18, "MCD_YellowCurb")
+    g_trim.add_box(0.15, 12.35, 26.10, 26.25, 0.00, 0.18, "MCD_YellowCurb")
+    g_trim.add_box(0.15, 0.30,  24.502, 26.098, 0.00, 0.18, "MCD_YellowCurb")
+    g_trim.add_box(12.20, 12.35, 24.502, 26.098, 0.00, 0.18, "MCD_YellowCurb")
+    g_trim.add_box(0.305, 12.195, 24.505, 26.095, 0.00, 0.13, "MCD_Mulch")
     # Twin curved yellow drive-thru order canopies (Lane 2 at U=2.90 w/ menu at 1.58, Lane 1 at U=8.20 w/ menu at 6.88; sv_01!)
     add_drive_thru_canopy(g_shell, g_trim, 2.90, 25.25, lane_num=2)
     add_drive_thru_canopy(g_shell, g_trim, 8.20, 25.25, lane_num=1)
     # Pre-Browse illuminated digital menu totem + white steel overhead 9'-0" clearance gantry on East approach (U=11.45; sv_01, sv_02!)
-    g_trim.add_cyl(11.45, 25.25, 0.16, 0.72, 0.075, "MCD_DarkSteel", 12)
+    g_trim.add_cyl(11.45, 25.25, 0.135, 0.72, 0.075, "MCD_DarkSteel", 12)
     g_trim.add_display_board("U", 25.25, +1, 11.45, 1.48, 0.82, 1.32, "MCD_KioskScreen", "MCD_BronzeFrame", depth=0.10)
-    g_trim.add_box(12.02, 12.22, 24.60, 24.80, 0.16, 3.25, "MCD_WhiteSteel")  # Clearance gantry upright
-    g_trim.add_box(10.05, 12.22, 24.62, 24.78, 3.08, 3.25, "MCD_WhiteSteel")  # Overhead clearance bar
-    g_trim.add_box(10.15, 11.65, 24.64, 24.76, 2.86, 3.04, "MCD_YellowAwning")  # Hanging 9'-0" bumper bar
-    # Organic evergreen shrubs along the NW drive-thru planter island (sv_01!)
-    for su in (0.75, 4.95, 5.85, 9.85, 10.65):
-        add_organic_shrub(g_trim, su, 25.15, 0.16, r=0.46)
+    g_trim.add_box(12.02, 12.18, 24.60, 24.80, 0.135, 3.25, "MCD_WhiteSteel")  # Clearance gantry upright (0 SAT!)
+    g_trim.add_box(10.05, 12.015, 24.62, 24.78, 3.08, 3.25, "MCD_WhiteSteel")  # Overhead clearance arm cleanly abutting upright!
+    # Chrome suspension hanger rods + hanging yellow bumper bar w/ crisp 'CLEARANCE 9'-0"' graphics on BOTH sides!
+    g_trim.add_cyl(10.32, 24.70, 3.02, 3.08, 0.012, "MCD_Chrome", 8)
+    g_trim.add_cyl(11.48, 24.70, 3.02, 3.08, 0.012, "MCD_Chrome", 8)
+    g_trim.add_box(10.12, 11.68, 24.64, 24.76, 2.78, 3.02, "MCD_YellowAwning")
+    # Forward-reading packed CLEARANCE 9'-0" panels (8mm clear of yellow bar -> 0 SAT!)
+    g_trim.add_quad_uv(uv_to_world(11.66, 24.768, 2.79), uv_to_world(10.14, 24.768, 2.79),
+                       uv_to_world(10.14, 24.768, 3.01), uv_to_world(11.66, 24.768, 3.01), "MCD_ClearanceSign")
+    g_trim.add_quad_uv(uv_to_world(10.14, 24.632, 2.79), uv_to_world(11.66, 24.632, 2.79),
+                       uv_to_world(11.66, 24.632, 3.01), uv_to_world(10.14, 24.632, 3.01), "MCD_ClearanceSign")
+    # Lush organic evergreen shrubs along the NW drive-thru planter island (sv_01!)
+    for su in (0.78, 4.95, 5.85, 9.85, 10.65):
+        add_organic_shrub(g_trim, su, 25.25, 0.13, r=0.48)
 
     # ------------------------------------------------------------------
     # C. WHITE TPO ROOF DECK, PARAPET COPING, WALKWAY PADS & 5 RTUs (indiana_ortho_osm_overlay.jpg!)
     # ------------------------------------------------------------------
-    # Disjoint roof slabs cleanly inset inside perimeter masonry walls (Z = Z_CLG..Z_ROOF_DECK = 3.45..3.75; ZERO ceiling slits!):
+    # Strictly disjoint roof/ACT ceiling slabs sealing EVERY interior step-back corner 100% airtight (ZERO ceiling holes!):
     g_roof.add_box(0.32, 20.06, 0.32, 17.66, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
     g_roof.add_box(3.75, 4.10, -1.76, 0.32, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
     g_roof.add_box(4.42, 9.70, -2.46, -2.08, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
     g_roof.add_box(4.10, 9.70, -2.08, 0.32, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
+    g_roof.add_box(9.70, 9.99, -1.62, -1.30, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})   # Seals SE Eyebrow step corner!
     g_roof.add_box(9.70, 15.92, -1.30, 0.32, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
+    g_roof.add_box(15.92, 16.21, 0.00, 0.32, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})   # Seals SE East step corner!
     g_roof.add_box(0.32, 15.46, 17.66, 21.47, Z_CLG, Z_ROOF_DECK, "MCD_RoofTPO", {"D": "MCD_ACTCeiling"})
 
-    # Continuous crisp silver sheet-metal parapet cap coping around entire main roof perimeter (Z = 5.55..5.63)
+    # Continuous crisp silver sheet-metal parapet cap coping around entire main roof perimeter (Z = 5.55..5.63; 0 pilaster overlap!)
     for (cu0, cu1, cv0, cv1) in [
         (-0.04, 0.35, -0.04, 19.24),          # SW parapet cap (south of NW tower)
-        (0.35, 3.43, -0.04, 0.34),            # SE West entry cap
+        (0.35, 3.41, -0.04, 0.34),            # SE West entry cap
         (3.41, 3.77, -2.10, -0.04),           # SE return cap
-        (4.06, 10.06, -2.84, -2.44),          # SE eyebrow bay cap
-        (9.68, 10.04, -2.44, -1.62),          # SE eyebrow east return cap
+        (4.685, 9.435, -2.84, -2.44),         # SE eyebrow bay cap (strictly between raised pilaster caps!)
+        (9.68, 10.04, -2.435, -1.665),        # SE eyebrow east return cap
         (10.04, 16.26, -1.66, -1.28),         # SE east bay cap
-        (15.90, 16.26, -1.28, -0.04),         # SE east return cap
+        (15.90, 16.26, -1.275, -0.045),       # SE east return cap
         (16.26, 20.42, -0.04, 0.34),          # SE/NE corner cap
-        (20.04, 20.42, 0.34, 7.36),           # NE south parapet cap
+        (20.04, 20.42, 0.345, 7.36),          # NE south parapet cap
         (20.04, 20.42, 10.44, 18.02),         # NE north parapet cap
-        (15.44, 20.04, 17.64, 18.02),         # NW east step cap
-        (15.44, 15.82, 18.02, 21.82),         # NW cooler east cap
-        (0.34, 15.44, 21.45, 21.82),          # NW main rear cap
+        (15.44, 20.035, 17.64, 18.02),        # NW east step cap
+        (15.44, 15.82, 18.025, 21.82),        # NW cooler east cap
+        (0.34, 15.435, 21.45, 21.82),         # NW main rear cap
     ]:
         g_trim.add_box(cu0, cu1, cv0, cv1, Z_PARAPET, Z_PARAPET + 0.08, "MCD_SilverMetal")
 
-    # Gray Y-shaped rooftop walkway pads (strictly disjoint -> ZERO black Z-fighting square on ext_08!)
-    g_roof.add_box(2.20, 14.50, 13.80, 14.65, Z_ROOF_DECK + 0.008, Z_ROOF_DECK + 0.022, "MCD_WalkPad")
-    g_roof.add_box(8.80, 9.65, 5.055, 13.795, Z_ROOF_DECK + 0.008, Z_ROOF_DECK + 0.022, "MCD_WalkPad")
-    g_roof.add_box(4.80, 15.60, 4.20, 5.05, Z_ROOF_DECK + 0.008, Z_ROOF_DECK + 0.022, "MCD_WalkPad")
+    # Gray Y-shaped rooftop walkway pads (strictly disjoint from each other AND from every RTU curb -> ZERO SAT!)
+    g_roof.add_box(2.20, 14.50, 13.80, 14.65, Z_ROOF_DECK + 0.014, Z_ROOF_DECK + 0.028, "MCD_WalkPad")
+    g_roof.add_box(8.80, 9.65, 5.055, 13.795, Z_ROOF_DECK + 0.014, Z_ROOF_DECK + 0.028, "MCD_WalkPad")
+    g_roof.add_box(4.80, 15.60, 4.20, 5.05, Z_ROOF_DECK + 0.014, Z_ROOF_DECK + 0.028, "MCD_WalkPad")
 
-    # 5 Commercial Rooftop HVAC RTUs + 3 Stainless Kitchen Exhaust Hoods (LiDAR 5.4-5.7 m; indiana_ortho_osm_overlay.jpg!)
+    # 5 Commercial Rooftop HVAC RTUs + 3 Stainless Kitchen Exhaust Hoods (all strictly clear of walkpads -> ZERO SAT!)
     rtus = [
-        (4.80, 15.20, 2.60, 2.10, 1.72),
-        (10.80, 11.40, 2.20, 1.85, 1.62),
+        (4.80, 15.85, 2.60, 2.10, 1.72),   # Shifted North clear of walkpad V=13.80..14.65!
+        (10.85, 11.40, 2.20, 1.85, 1.62),
         (6.40, 6.20, 2.20, 1.85, 1.68),
         (13.80, 6.80, 2.30, 1.95, 1.65),
         (15.60, 12.80, 1.95, 1.65, 1.48),
     ]
     for ru, rv, rw, rl, rh in rtus:
-        g_roof.add_box(ru - rw*0.5, ru + rw*0.5, rv - rl*0.5, rv + rl*0.5, Z_ROOF_DECK + 0.008, Z_ROOF_DECK + 0.30, "MCD_DarkSteel")
+        g_roof.add_box(ru - rw*0.5, ru + rw*0.5, rv - rl*0.5, rv + rl*0.5, Z_ROOF_DECK + 0.004, Z_ROOF_DECK + 0.30, "MCD_DarkSteel")
         g_roof.add_box(ru - rw*0.52, ru + rw*0.52, rv - rl*0.52, rv + rl*0.52, Z_ROOF_DECK + 0.30, Z_ROOF_DECK + rh, "MCD_HVACGray")
         g_roof.add_cyl(ru - rw*0.22, rv, Z_ROOF_DECK + rh, Z_ROOF_DECK + rh + 0.08, 0.34, "MCD_DarkSteel", 14)
         g_roof.add_cyl(ru + rw*0.22, rv, Z_ROOF_DECK + rh, Z_ROOF_DECK + rh + 0.08, 0.34, "MCD_DarkSteel", 14)
@@ -1087,20 +1184,20 @@ LIGHTS_SPEC: list[tuple[str, tuple[float, float, float], tuple[float, float], fl
 
 def add_recessed_downlight(g: MeshGroup, name: str, u: float, v: float, z_clg: float, power: float = 95.0,
                            color=(1.0, 0.94, 0.85), radius: float = 0.14):
-    """Physical recessed warm-white LED ceiling can + paired invisible Cycles AREA light."""
-    g.add_cyl(u, v, z_clg - 0.018, z_clg - 0.004, radius + 0.032, "MCD_WhiteSteel", 16)
-    g.add_cyl(u, v, z_clg - 0.022, z_clg - 0.016, radius, "MCD_LEDWarm", 16)
-    LIGHTS_SPEC.append((name, (u, v, z_clg - 0.045), (0.65, 0.65), power, color))
+    """Physical recessed warm-white LED ceiling can + paired invisible Cycles AREA light (>= 10mm separation -> 0 SAT!)."""
+    g.add_cyl(u, v, z_clg - 0.014, z_clg - 0.004, radius + 0.032, "MCD_WhiteSteel", 16)
+    g.add_cyl(u, v, z_clg - 0.025, z_clg - 0.016, radius, "MCD_LEDWarm", 16)
+    LIGHTS_SPEC.append((name, (u, v, z_clg - 0.048), (0.65, 0.65), power, color))
 
 def add_led_troffer(g: MeshGroup, name: str, u: float, v: float, z_clg: float, power: float = 220.0,
                     w: float = 0.60, l: float = 1.20, color=(0.98, 0.99, 1.0)):
-    """Physical commercial 2x4 recessed LED troffer + paired invisible Cycles AREA light."""
-    g.add_box(u - w*0.5, u + w*0.5, v - l*0.5, v + l*0.5, z_clg - 0.028, z_clg - 0.004, "MCD_WhiteSteel")
-    g.add_box(u - w*0.44, u + w*0.44, v - l*0.46, v + l*0.46, z_clg - 0.034, z_clg - 0.026, "MCD_LEDNeutral")
+    """Physical commercial 2x4 recessed LED troffer + paired invisible Cycles AREA light (>= 12mm separation -> 0 SAT!)."""
+    g.add_box(u - w*0.5, u + w*0.5, v - l*0.5, v + l*0.5, z_clg - 0.016, z_clg - 0.004, "MCD_WhiteSteel")
+    g.add_box(u - w*0.44, u + w*0.44, v - l*0.46, v + l*0.46, z_clg - 0.028, z_clg - 0.018, "MCD_LEDNeutral")
     LIGHTS_SPEC.append((name, (u, v, z_clg - 0.06), (w * 0.95, l * 0.95), power, color))
 
 def add_cafe_chair(g: MeshGroup, u: float, v: float, z0: float, facing: str = "N", seat_mat: str = "MCD_CrimsonChair"):
-    """Modern contoured curved-back McDonald's café chair with 4 tapered metal legs."""
+    """Modern sleek McDonald's café chair with 4 tapered metal legs & strictly disjoint backrest (ZERO same-mat SAT!)."""
     def bx(a0, a1, b0, b1, za, zb, m):
         if facing == "N":   g.add_box(u + a0, u + a1, v + b0, v + b1, z0 + za, z0 + zb, m)
         elif facing == "S": g.add_box(u - a1, u - a0, v - b1, v - b0, z0 + za, z0 + zb, m)
@@ -1110,12 +1207,47 @@ def add_cafe_chair(g: MeshGroup, u: float, v: float, z0: float, facing: str = "N
     for la in (-0.18, 0.18):
         for lb in (-0.18, 0.18):
             bx(la - 0.016, la + 0.016, lb - 0.016, lb + 0.016, 0.00, 0.44, "MCD_DarkSteel")
-    # Contoured molded seat shell + slightly reclined 3-segment curved backrest!
+    # Clean contoured seat shell + twin rear steel backrest uprights + sleek upper backrest panel (0 overlap!)
     bx(-0.22, 0.22, -0.22, 0.22, 0.44, 0.485, seat_mat)
-    bx(-0.20, 0.20, -0.23, -0.18, 0.485, 0.68, seat_mat)
-    bx(-0.21, 0.21, -0.26, -0.21, 0.66, 0.85, seat_mat)
-    bx(-0.22, -0.17, -0.21, -0.16, 0.56, 0.82, seat_mat)
-    bx(0.17, 0.22, -0.21, -0.16, 0.56, 0.82, seat_mat)
+    bx(-0.15, -0.115, -0.242, -0.222, 0.455, 0.65, "MCD_DarkSteel")
+    bx(0.115, 0.15, -0.242, -0.222, 0.455, 0.65, "MCD_DarkSteel")
+    bx(-0.21, 0.21, -0.26, -0.215, 0.652, 0.85, seat_mat)
+
+def add_interior_door_frame(g: MeshGroup, axis: str, c_wall: float, thick: float, s0: float, s1: float,
+                            z_flr: float, z_top: float, trim_mat: str = "MCD_EspressoWood",
+                            has_door: bool = False, door_mat: str = "MCD_EspressoWood"):
+    """3-sided commercial interior door jamb + dual-face overlap casing trim + optional solid door leaf w/ kickplates & levers (0 light cracks!)."""
+    jb = 0.042
+    cw = 0.058
+    cp = 0.014  # Casing proud of wall face on both sides
+    def bx(ca, cb, sa, sb, za, zb, mat):
+        if axis == "U":
+            g.add_box(sa, sb, ca, cb, za, zb, mat)
+        else:
+            g.add_box(ca, cb, sa, sb, za, zb, mat)
+    # Solid inner jambs lining left, right & head of opening (seals hinge & latch cracks 100%!)
+    bx(c_wall - 0.002, c_wall + thick + 0.002, s0 + 0.002, s0 + jb, z_flr + 0.004, z_top - 0.002, trim_mat)
+    bx(c_wall - 0.002, c_wall + thick + 0.002, s1 - jb, s1 - 0.002, z_flr + 0.004, z_top - 0.002, trim_mat)
+    bx(c_wall - 0.002, c_wall + thick + 0.002, s0 + jb + 0.002, s1 - jb - 0.002, z_top - jb, z_top - 0.002, trim_mat)
+    # Dual-face architectural casing trim overlapping partition walls cleanly on BOTH sides
+    for ca, cb in ((c_wall - cp, c_wall - 0.002), (c_wall + thick + 0.002, c_wall + thick + cp)):
+        bx(ca, cb, s0 - cw, s0 + 0.001, z_flr + 0.004, z_top + cw, trim_mat)
+        bx(ca, cb, s1 - 0.001, s1 + cw, z_flr + 0.004, z_top + cw, trim_mat)
+        bx(ca, cb, s0 + 0.002, s1 - 0.002, z_top + 0.001, z_top + cw, trim_mat)
+    if has_door:
+        da, db = s0 + jb + 0.003, s1 - jb - 0.003
+        dc0, dc1 = c_wall + 0.044, c_wall + 0.094
+        # Solid door leaf fitting flush inside jambs (ZERO vertical light crack!)
+        bx(dc0, dc1, da, db, z_flr + 0.012, z_top - jb - 0.003, door_mat)
+        # Brushed stainless protective kickplates on BOTH sides (8mm proud -> 0 SAT!)
+        bx(dc0 - 0.010, dc0 - 0.002, da + 0.02, db - 0.02, z_flr + 0.022, z_flr + 0.28, "MCD_Stainless")
+        bx(dc1 + 0.002, dc1 + 0.010, da + 0.02, db - 0.02, z_flr + 0.022, z_flr + 0.28, "MCD_Stainless")
+        # Brushed chrome lever handles + escutcheons on BOTH sides
+        lh = db - 0.11
+        bx(dc0 - 0.014, dc0 - 0.002, lh - 0.032, lh + 0.032, z_flr + 0.90, z_flr + 1.04, "MCD_Chrome")
+        bx(dc0 - 0.056, dc0 - 0.014, lh - 0.11, lh + 0.018, z_flr + 0.955, z_flr + 0.985, "MCD_Chrome")
+        bx(dc1 + 0.002, dc1 + 0.014, lh - 0.032, lh + 0.032, z_flr + 0.90, z_flr + 1.04, "MCD_Chrome")
+        bx(dc1 + 0.014, dc1 + 0.056, lh - 0.11, lh + 0.018, z_flr + 0.955, z_flr + 0.985, "MCD_Chrome")
 
 def add_dining_table(g: MeshGroup, u_c: float, v_c: float, w: float, l: float, z0: float,
                      chairs: str = "NS", top_mat: str = "MCD_WarmOak"):
@@ -1272,10 +1404,10 @@ def add_ada_restroom(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: float, 
     g_furn.add_box(vu0 + 0.12, vu1 - 0.12, v1 - 0.062, v1 - 0.056, Z_FLR + 1.16, Z_FLR + 1.94, "MCD_Mirror")
     g_furn.add_box(vu1 + 0.18, vu1 + 0.44, v1 - 0.20, v1 - 0.03, Z_FLR + 1.05, Z_FLR + 1.32, "MCD_Stainless")
 
-    # ADA Toilet Stall in East half (u1 - 1.48 .. u1 - 0.04, v1 - 1.85 .. v1 - 0.04) w/ hinged door 30° ajar!
+    # ADA Toilet Stall in East half (u1 - 1.48 .. u1 - 0.04, v1 - 1.85 .. v1 - 0.04) w/ hinged door 30° ajar! (0 pilaster overlap!)
     su_f = u1 - 1.46
     sv_f = v1 - 1.78
-    g_furn.add_box(su_f - 0.025, su_f + 0.025, sv_f, v1 - 0.04, Z_FLR + 0.28, Z_FLR + 1.98, "MCD_StallPanel")
+    g_furn.add_box(su_f - 0.025, su_f + 0.025, sv_f + 0.032, v1 - 0.04, Z_FLR + 0.28, Z_FLR + 1.98, "MCD_StallPanel")
     g_furn.add_box(su_f - 0.03, su_f + 0.03, sv_f - 0.03, sv_f + 0.03, Z_FLR + 0.02, Z_FLR + 2.04, "MCD_StallPanel")
     g_furn.add_box(u1 - 0.16, u1 - 0.03, sv_f - 0.03, sv_f + 0.03, Z_FLR + 0.02, Z_FLR + 2.04, "MCD_StallPanel")
     g_furn.add_box(su_f - 0.038, u1 - 0.03, sv_f - 0.038, sv_f + 0.038, Z_FLR + 2.042, Z_FLR + 2.09, "MCD_Chrome")
@@ -1306,28 +1438,28 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # ------------------------------------------------------------------
     # A. FLOOR FINISH INLAYS (Kitchen quarry tile strictly separated from Dining tile!)
     # ------------------------------------------------------------------
-    # Commercial kitchen, Dry Storage & Manager's Office floor inlay (raised 5mm -> ZERO coplanar, ZERO beige strip in Office!)
-    g_int.add_box(0.34, 8.40, 4.25, 17.64, Z_FLR + 0.004, Z_FLR + 0.014, "MCD_KitchenTile")
-    g_int.add_box(8.40, 12.38, 14.36, 17.64, Z_FLR + 0.004, Z_FLR + 0.014, "MCD_KitchenTile")
-    g_int.add_box(0.34, 15.44, 17.64, 21.45, Z_FLR + 0.004, Z_FLR + 0.014, "MCD_KitchenTile")
+    # Commercial kitchen, Dry Storage & Manager's Office floor inlay (raised 8mm above Z_FLR -> >6mm clear of partition bottoms -> 0 SAT!)
+    g_int.add_box(0.34, 8.40, 4.25, 17.64, Z_FLR + 0.008, Z_FLR + 0.014, "MCD_KitchenTile")
+    g_int.add_box(8.405, 12.38, 14.36, 17.64, Z_FLR + 0.008, Z_FLR + 0.014, "MCD_KitchenTile")
+    g_int.add_box(0.34, 15.44, 17.645, 21.45, Z_FLR + 0.008, Z_FLR + 0.014, "MCD_KitchenTile")
 
     # ------------------------------------------------------------------
     # B. INTERIOR PARTITIONS, VESTIBULES, RESTROOM CORRIDOR & SOFFITS
     # ------------------------------------------------------------------
-    # 1. Kitchen-to-Dining Rear Wall behind Counter (U = 7.20..7.34, V = 4.25..17.66) w/ wide kitchen pass-through cutout (V=5.2..11.4, Z=1.0..2.25) & crew door (V=12.4..13.5)!
-    g_int.add_wall_openings("V", 7.20, INT_T, 4.25, 17.66, Z_FLR, Z_CLG,
+    # 1. Kitchen-to-Dining Rear Wall behind Counter (U = 7.20..7.34, V = 4.325..17.575 — strictly disjoint from S/N walls -> 0 SAT!)
+    g_int.add_wall_openings("V", 7.20, INT_T, 4.325, 17.575, Z_FLR, Z_CLG,
                             [(5.20, 11.40, Z_FLR, 2.38), (12.35, 13.45, Z_FLR, 2.26)], "MCD_IntWall",
                             inner_face="W", inner_mat="MCD_KitchenWall")
-    # South wall separating Kitchen from SE Entry/Dining (U = 0.34..7.20, V = 4.18..4.32) w/ swing door (U=4.5..5.6)
-    g_int.add_wall_openings("U", 4.18, INT_T, 0.34, 7.20, Z_FLR, Z_CLG,
+    # South wall separating Kitchen from SE Entry/Dining (U = 0.34..7.34, V = 4.18..4.32) w/ swing door (U=4.55..5.55)
+    g_int.add_wall_openings("U", 4.18, INT_T, 0.34, 7.34, Z_FLR, Z_CLG,
                             [(4.55, 5.55, Z_FLR, 2.26)], "MCD_IntWall", inner_face="N", inner_mat="MCD_KitchenWall")
-    # North Kitchen wall separating Main Kitchen from NW Walk-In Coolers & Manager's Office (V = 17.58..17.72, U = 0.34..12.40)
-    g_int.add_wall_openings("U", 17.58, INT_T, 0.34, 12.40, Z_FLR, Z_CLG,
+    # North Kitchen wall separating Main Kitchen from NW Walk-In Coolers & Manager's Office (V = 17.58..17.72, U = 0.34..12.375)
+    g_int.add_wall_openings("U", 17.58, INT_T, 0.34, 12.375, Z_FLR, Z_CLG,
                             [(3.20, 4.30, Z_FLR, 2.26), (5.80, 6.90, Z_FLR, 2.26), (9.40, 10.40, Z_FLR, 2.26)], "MCD_KitchenWall")
-    # Divider between Walk-In Cooler/Freezer (U = 0.34..7.40) & Manager's Office (U = 7.40..12.40) at V = 17.72..21.45
-    g_int.add_box(7.35, 7.49, 17.72, 21.45, Z_FLR, Z_CLG, "MCD_KitchenWall")
-    # Divider between Manager's Office (U = 7.49..12.38) & Women's Restroom / Crew Break Room (U = 12.52..15.44) w/ walkable Crew Room doorway!
-    g_int.add_wall_openings("V", 12.38, INT_T, 14.20, 21.45, Z_FLR, Z_CLG,
+    # Divider between Walk-In Cooler/Freezer (U = 0.34..7.35) & Manager's Office (U = 7.49..12.38) at V = 17.725..21.45
+    g_int.add_box(7.35, 7.49, 17.725, 21.45, Z_FLR, Z_CLG, "MCD_KitchenWall")
+    # Divider between Manager's Office/Dry Storage & Women's Restroom/Crew Break Room (U=12.38..12.52, V=14.365..21.45)
+    g_int.add_wall_openings("V", 12.38, INT_T, 14.365, 21.45, Z_FLR, Z_CLG,
                             [(19.15, 20.10, Z_FLR, 2.26)], "MCD_IntWall")
 
     # 2. Restrooms Block (NE-North corner: Women's U=12.52..16.20, V=14.35..17.64; Men's U=16.34..20.04, V=14.35..17.64)
@@ -1366,36 +1498,58 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     #       * Crew Break Room:      `U = 12.52..15.44, V = 17.78..21.45` (entered from Manager's Office `U = 12.38`, furnished & natively illuminated!)
     #     - THAT FLOOR PLAN IS 10/10 ARCHITECTURAL PERFECTION — ZERO CONFLICTS, ZERO DEAD CORNERS, ZERO BLOCKED WINDOWS!
 
-    # South wall of Restroom + Beverage Block (V = 14.22..14.36, U = 8.40..18.65)
-    g_int.add_wall_openings("U", 14.22, INT_T, 8.40, 18.65, Z_FLR, Z_CLG,
+    # South wall of Restroom + Beverage Block (V = 14.22..14.36, U = 8.40..18.595 — strictly disjoint from Men's East wall!)
+    g_int.add_wall_openings("U", 14.22, INT_T, 8.40, 18.595, Z_FLR, Z_CLG,
                             [(13.05, 13.98, Z_FLR, 2.26), (16.10, 17.03, Z_FLR, 2.26)], "MCD_IntWall")
-    # Divider between Women's & Men's Restrooms (U = 15.44..15.58, V = 14.36..17.64)
-    g_int.add_box(15.44, 15.58, 14.36, 17.64, Z_FLR, Z_CLG, "MCD_IntWall")
-    # Divider between Men's Restroom & NE Service Vestibule (U = 18.60..18.74, V = 14.22..17.64) + South Service Vestibule wall (V = 14.80..14.94)
+    # Divider between Women's & Men's Restrooms (U = 15.44..15.58, V = 14.365..17.64)
+    g_int.add_box(15.44, 15.58, 14.365, 17.64, Z_FLR, Z_CLG, "MCD_IntWall")
+    # Divider between Men's Restroom & NE Service Vestibule (U = 18.60..18.74, V = 14.22..17.64) + South Service Vestibule wall
     g_int.add_box(18.60, 18.74, 14.22, 17.64, Z_FLR, Z_CLG, "MCD_IntWall")
-    g_int.add_box(18.74, 20.04, 14.80, 14.94, Z_FLR, Z_CLG, "MCD_IntWall")
-    # Divider between Beverage Back-of-House / Restroom North Wall (V = 17.58..17.72, U = 12.40..15.44)
-    g_int.add_box(12.40, 15.44, 17.58, 17.72, Z_FLR, Z_CLG, "MCD_IntWall")
-    # Doorway from Manager's Office into Crew Break Room (cut into U=12.38 wall at V=19.2..20.15)
-    # Wait: replace solid U=12.38 box above with openable wall! Let's build U=12.38 wall properly right here (remove solid line above by editing cleanly):
-    # (Done below: we'll keep U=12.38 only on V=14.20..17.64, and V=17.64..21.45 with doorway!)
+    g_int.add_box(18.745, 20.04, 14.80, 14.94, Z_FLR, Z_CLG, "MCD_IntWall")
+    # Restroom North Wall (V = 17.58..17.72, U = 12.525..15.435 — strictly between U=12.52 and U=15.44 -> 0 SAT!)
+    g_int.add_box(12.525, 15.435, 17.58, 17.72, Z_FLR, Z_CLG, "MCD_IntWall")
 
-    # Packed Blue/White ADA Restroom Plaque right between Women's & Men's doors (U=15.10, V=14.20, facing -V into Dining!)
+    # Packed Blue/White ADA Restroom Plaque right between Women's & Men's doors (U=15.05, V=14.21, facing -V into Dining!)
     g_furn.add_display_board("U", 14.21, -1, 15.05, Z_FLR + 1.62, 0.56, 0.28, "MCD_RestroomSign", "MCD_BronzeFrame", depth=0.025)
-    # Crisp wood-trimmed restroom doors (ajar 20° or closed w/ chrome lever handles & push plates!)
-    for du in (13.08, 16.13):
-        g_furn.add_box(du, du + 0.87, 14.26, 14.31, Z_FLR + 0.01, 2.24, "MCD_EspressoWood")
-        g_furn.add_box(du + 0.68, du + 0.78, 14.23, 14.26, 0.96, 1.00, "MCD_Chrome")
+    # Full 3-sided wood-cased Restroom doors w/ solid flush leaves, kickplates & dual-side chrome levers (ZERO vertical light crack!)
+    add_interior_door_frame(g_furn, "U", 14.22, INT_T, 13.05, 13.98, Z_FLR, 2.26, "MCD_EspressoWood", has_door=True, door_mat="MCD_EspressoWood")
+    add_interior_door_frame(g_furn, "U", 14.22, INT_T, 16.10, 17.03, Z_FLR, 2.26, "MCD_EspressoWood", has_door=True, door_mat="MCD_EspressoWood")
+    # Full 3-sided door casings on Kitchen, Dry Storage, Office, Crew Break Room & Walk-In Cooler doorways!
+    add_interior_door_frame(g_furn, "U", 4.18, INT_T, 4.55, 5.55, Z_FLR, 2.26, "MCD_EspressoWood", has_door=False)
+    add_interior_door_frame(g_furn, "V", 7.20, INT_T, 12.35, 13.45, Z_FLR, 2.26, "MCD_EspressoWood", has_door=False)
+    add_interior_door_frame(g_furn, "U", 17.58, INT_T, 9.40, 10.40, Z_FLR, 2.26, "MCD_DarkSteel", has_door=False)
+    add_interior_door_frame(g_furn, "V", 12.38, INT_T, 19.15, 20.10, Z_FLR, 2.26, "MCD_DarkSteel", has_door=False)
+    add_interior_door_frame(g_furn, "U", 17.58, INT_T, 3.20, 4.30, Z_FLR, 2.26, "MCD_Stainless", has_door=False)
+    add_interior_door_frame(g_furn, "U", 17.58, INT_T, 5.80, 6.90, Z_FLR, 2.26, "MCD_Stainless", has_door=False)
 
     # 3. Dropped White Architectural Soffit Over Front Counter (U = 7.35..9.95, V = 4.35..13.80, Z = Z_SOFFIT..Z_CLG; real_int_01!)
     g_int.add_box(7.35, 9.95, 4.35, 13.80, Z_SOFFIT, Z_CLG - 0.005, "MCD_SoffitWhite")
-    # Continuous dark-espresso 12 cm interior baseboards along dining room walls!
+    # Continuous dark-espresso 12 cm interior baseboards in Dining Room (clear of door casings!)
     for (bu0, bu1, bv0, bv1) in [
         (0.33, 3.42, 0.33, 0.35), (4.43, 9.69, -2.45, -2.43), (10.03, 15.91, -1.29, -1.27),
         (16.25, 20.05, 0.33, 0.35), (20.03, 20.05, 0.35, 7.38), (20.03, 20.05, 10.42, 14.78),
-        (12.38, 13.02, 14.19, 14.21), (14.00, 16.08, 14.19, 14.21), (17.06, 18.58, 14.19, 14.21),
+        (12.38, 12.98, 14.19, 14.21), (14.05, 16.03, 14.19, 14.21), (17.10, 18.58, 14.19, 14.21),
     ]:
         g_furn.add_box(bu0, bu1, bv0, bv1, Z_FLR + 0.004, Z_FLR + 0.125, "MCD_EspressoWood")
+    # Continuous commercial dark-charcoal rubber cove baseboards throughout Back-of-House (Office, Crew, Dry Storage, Cooler, Kitchen!)
+    for (bu0, bu1, bv0, bv1) in [
+        # Manager's Office (U=7.49..12.38, V=17.72..21.45)
+        (7.50, 7.52, 17.74, 21.44), (7.52, 12.36, 21.43, 21.45),
+        (12.35, 12.37, 17.74, 19.08), (12.35, 12.37, 20.17, 21.44),
+        (7.52, 9.33, 17.73, 17.75), (10.47, 12.36, 17.73, 17.75),
+        # Crew Break Room (U=12.52..15.44, V=17.72..21.45)
+        (12.53, 15.43, 17.73, 17.75), (15.42, 15.44, 17.75, 21.44),
+        (12.53, 12.55, 17.75, 19.08), (12.53, 12.55, 20.17, 21.44),
+        (12.55, 15.42, 21.43, 21.45),
+        # Dry Storage / BIB Room (U=7.34..12.38, V=14.36..17.58)
+        (7.35, 7.37, 14.38, 17.56), (12.35, 12.37, 14.38, 17.56),
+        (7.37, 12.35, 14.37, 14.39), (7.37, 9.33, 17.55, 17.57), (10.47, 12.35, 17.55, 17.57),
+        # Walk-In Cooler/Freezer (U=0.32..7.35, V=17.72..21.45)
+        (0.34, 7.33, 21.43, 21.45), (7.32, 7.34, 17.74, 21.43),
+        (0.34, 0.36, 18.50, 21.43), (0.36, 3.13, 17.73, 17.75),
+        (4.37, 5.73, 17.73, 17.75), (6.97, 7.32, 17.73, 17.75),
+    ]:
+        g_furn.add_box(bu0, bu1, bv0, bv1, Z_FLR + 0.015, Z_FLR + 0.115, "MCD_DarkSteel")
 
     # Glowing red 'EXIT' signs above SE & NE exterior doors (real_int_01!)
     g_furn.add_box(1.85, 2.40, 0.33, 0.42, 2.94, 3.16, "MCD_ExitRed")
@@ -1407,10 +1561,10 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # ------------------------------------------------------------------
     # C. MODERN WHITE EOTF FRONT SERVICE COUNTER, MENU SCREENS & McCAFÉ BAR (real_int_01!)
     # ------------------------------------------------------------------
-    # Crisp white solid-surface front counter (U = 8.95..9.72, V = 4.55..11.95, facing +U into Dining!)
-    g_furn.add_box(8.98, 9.68, 4.55, 11.95, Z_FLR + 0.004, Z_FLR + 0.92, "MCD_CounterWhite")
+    # Crisp white solid-surface front counter (strictly stacked above recessed toe kick -> 0 SAT!)
+    g_furn.add_box(9.02, 9.65, 4.55, 11.95, Z_FLR + 0.004, Z_FLR + 0.10, "MCD_DarkSteel")   # Recessed toe kick
+    g_furn.add_box(8.98, 9.68, 4.55, 11.95, Z_FLR + 0.10, Z_FLR + 0.92, "MCD_CounterWhite")
     g_furn.add_box(8.92, 9.74, 4.52, 11.98, Z_FLR + 0.92, Z_FLR + 0.97, "MCD_CounterWhite")
-    g_furn.add_box(9.64, 9.70, 4.55, 11.95, Z_FLR + 0.004, Z_FLR + 0.10, "MCD_DarkSteel")  # Recessed toe kick
     # Frosted-glass sneeze guard + blue Ronald McDonald House donation bar at South Pickup end (V = 4.55..6.85; real_int_01!)
     g_furn.add_box(9.64, 9.68, 4.58, 6.82, Z_FLR + 0.97, Z_FLR + 1.58, "MCD_FrostedGlass")
     g_furn.add_box(9.68, 9.73, 4.62, 6.78, Z_FLR + 0.98, Z_FLR + 1.24, "MCD_BlueDonate")
@@ -1419,18 +1573,41 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_display_board("V", 9.68, +1, 6.20, Z_SOFFIT - 0.54, 0.88, 0.56, "MCD_PickupScreen", "MCD_BronzeFrame", depth=0.045)
     # 4 Glowing High-Res Digital Menu Screens along overhead counter soffit (V = 7.4..12.2, Z = 2.48; real_int_01!)
     g_furn.add_display_board("V", 9.35, +1, 9.80, 2.52, 4.40, 1.02, "MCD_MenuScreen", "MCD_BronzeFrame", depth=0.06)
-    # Clear acrylic McCafé Pastry Display Case w/ muffins & pies (V = 7.65..8.45; real_int_01!)
-    g_furn.add_box(9.06, 9.62, 7.65, 8.45, Z_FLR + 0.975, Z_FLR + 1.46, "MCD_FrostedGlass")
-    for pz in (1.04, 1.24):
-        g_furn.add_box(9.10, 9.58, 7.69, 8.41, Z_FLR + pz, Z_FLR + pz + 0.02, "MCD_Stainless")
-        for pv in (7.82, 8.05, 8.28):
-            g_furn.add_cyl(9.34, pv, Z_FLR + pz + 0.022, Z_FLR + pz + 0.11, 0.065, "MCD_PastryGold", 10)
+    # Crystal-clear glossy 5-pane acrylic McCafé Pastry Display Case w/ stainless frame & tiered baked goods (real_int_01!)
+    pu0, pu1, pv0, pv1 = 9.06, 9.62, 7.65, 8.45
+    pz0, pz1 = Z_FLR + 0.975, Z_FLR + 1.48
+    g_furn.add_box(pu0, pu1, pv0, pv1, pz0, pz0 + 0.032, "MCD_DarkSteel")  # Rubberized base tray
+    # 4 slim stainless vertical corner posts + top stainless perimeter frame rails
+    for cu in (pu0, pu1 - 0.016):
+        for cv in (pv0, pv1 - 0.016):
+            g_furn.add_box(cu, cu + 0.016, cv, cv + 0.016, pz0 + 0.032, pz1, "MCD_Chrome")
+    g_furn.add_box(pu0 + 0.018, pu1 - 0.018, pv0, pv0 + 0.016, pz1 - 0.016, pz1, "MCD_Chrome")
+    g_furn.add_box(pu0 + 0.018, pu1 - 0.018, pv1 - 0.016, pv1, pz1 - 0.016, pz1, "MCD_Chrome")
+    g_furn.add_box(pu0, pu0 + 0.016, pv0 + 0.018, pv1 - 0.018, pz1 - 0.016, pz1, "MCD_Chrome")
+    g_furn.add_box(pu1 - 0.016, pu1, pv0 + 0.018, pv1 - 0.018, pz1 - 0.016, pz1, "MCD_Chrome")
+    # 4 crystal-clear glossy acrylic viewing panes (front +U, top, left -V, right +V; open back for crew access!)
+    g_furn.add_box(pu1 - 0.012, pu1 - 0.004, pv0 + 0.018, pv1 - 0.018, pz0 + 0.034, pz1 - 0.018, "MCD_ClearAcrylic")
+    g_furn.add_box(pu0 + 0.018, pu1 - 0.018, pv0 + 0.004, pv0 + 0.012, pz0 + 0.034, pz1 - 0.018, "MCD_ClearAcrylic")
+    g_furn.add_box(pu0 + 0.018, pu1 - 0.018, pv1 - 0.012, pv1 - 0.004, pz0 + 0.034, pz1 - 0.018, "MCD_ClearAcrylic")
+    g_furn.add_box(pu0 + 0.018, pu1 - 0.018, pv0 + 0.018, pv1 - 0.018, pz1 - 0.012, pz1 - 0.004, "MCD_ClearAcrylic")
+    # 2 tiered stainless display shelves stocked with golden-baked muffins, chocolate-chip cookies & apple pies!
+    for idx_p, pz in enumerate((1.05, 1.26)):
+        g_furn.add_box(pu0 + 0.03, pu1 - 0.03, pv0 + 0.03, pv1 - 0.03, Z_FLR + pz, Z_FLR + pz + 0.016, "MCD_Stainless")
+        for pv in (7.80, 8.05, 8.30):
+            if idx_p == 0:
+                # Golden blueberry/bran muffin w/ domed crown
+                g_furn.add_cyl(9.35, pv, Z_FLR + pz + 0.018, Z_FLR + pz + 0.085, 0.052, "MCD_PastryGold", 14, r_top=0.064)
+                g_furn.add_sphere(9.35, pv, Z_FLR + pz + 0.088, 0.064, 0.064, 0.038, "MCD_PastryGold", 12, 6)
+            else:
+                # Baked cookies & chocolate pastries on upper tier
+                g_furn.add_cyl(9.35, pv, Z_FLR + pz + 0.018, Z_FLR + pz + 0.052, 0.066, "MCD_PastryGold", 14)
+                g_furn.add_cyl(9.35, pv, Z_FLR + pz + 0.054, Z_FLR + pz + 0.072, 0.054, "MCD_EspressoWood", 12)
     # Twin POS Touch-Screen Registers + Card Readers (V = 9.30 & 10.75)
     for rv in (9.30, 10.75):
         g_furn.add_box(9.18, 9.54, rv - 0.22, rv + 0.22, Z_FLR + 0.975, Z_FLR + 1.04, "MCD_DarkSteel")
         g_furn.add_box(9.26, 9.34, rv - 0.18, rv + 0.18, Z_FLR + 1.04, Z_FLR + 1.32, "MCD_BronzeFrame")
-    # Back-of-counter McCafé Espresso Machine, Coffee Brewers & McFlurry Station (U = 7.42..8.18, V = 7.2..11.8)
-    g_furn.add_box(7.42, 8.18, 7.20, 11.80, Z_FLR + 0.004, Z_FLR + 0.92, "MCD_Stainless")
+    # Back-of-counter McCafé Espresso Machine, Coffee Brewers & McFlurry Station (sits cleanly ON TOP of kitchen tile 0.014 -> 0 SAT!)
+    g_furn.add_box(7.42, 8.18, 7.20, 11.80, Z_FLR + 0.015, Z_FLR + 0.92, "MCD_Stainless")
     g_furn.add_box(7.45, 8.05, 8.20, 9.40, Z_FLR + 0.925, Z_FLR + 1.72, "MCD_DarkSteel")   # McCafé espresso machine
     g_furn.add_box(7.45, 8.05, 9.70, 10.70, Z_FLR + 0.925, Z_FLR + 1.68, "MCD_Stainless")  # Twin coffee brewers
     g_furn.add_box(7.45, 8.00, 10.95, 11.65, Z_FLR + 0.925, Z_FLR + 1.62, "MCD_BlueDonate")# McFlurry dispenser
@@ -1449,26 +1626,47 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(8.55, 12.25, 13.42, 14.17, Z_FLR + 0.004, Z_FLR + 0.90, "MCD_EspressoWood")
     g_furn.add_box(8.52, 12.28, 13.38, 14.18, Z_FLR + 0.90, Z_FLR + 0.95, "MCD_Stainless")
     for su in (9.20, 10.40, 11.60):
-        # Stainless Coca-Cola ice/soda dispenser + glowing graphic crown + 6 nozzle spigots!
+        # Stainless Coca-Cola ice/soda dispenser + glowing graphic crown + 5 nozzle spigots + slotted drip-tray grate!
         g_furn.add_box(su - 0.34, su + 0.34, 13.54, 14.14, Z_FLR + 0.955, Z_FLR + 1.68, "MCD_Stainless")
-        g_furn.add_box(su - 0.32, su + 0.32, 13.50, 13.54, Z_FLR + 1.32, Z_FLR + 1.64, "MCD_RedAccent")
+        g_furn.add_box(su - 0.32, su + 0.32, 13.495, 13.535, Z_FLR + 1.32, Z_FLR + 1.64, "MCD_RedAccent")
+        g_furn.add_box(su - 0.28, su + 0.28, 13.485, 13.492, Z_FLR + 1.44, Z_FLR + 1.52, "MCD_WhiteSteel")  # Graphic stripe
         g_furn.add_box(su - 0.28, su + 0.28, 13.66, 14.12, Z_FLR + 1.68, Z_FLR + 2.28, "MCD_Stainless")  # Overhead ice maker hopper!
         for k_n in range(5):
-            g_furn.add_cyl(su - 0.22 + k_n * 0.11, 13.52, Z_FLR + 1.15, Z_FLR + 1.24, 0.014, "MCD_DarkSteel", 8)
-    # Red McDonald's tray/trash receptacles + Yellow 'WET FLOOR' A-frame cone (real_int_02!)
-    for tu, tv in ((8.05, 13.75), (17.95, 13.65)):
-        g_furn.add_box(tu - 0.30, tu + 0.30, tv - 0.30, tv + 0.30, Z_FLR + 0.004, Z_FLR + 1.12, "MCD_RedAccent")
+            g_furn.add_cyl(su - 0.22 + k_n * 0.11, 13.51, Z_FLR + 1.15, Z_FLR + 1.24, 0.014, "MCD_DarkSteel", 8)
+        # Recessed stainless drip tray + slotted dark drip grate cleanly forward of dispenser!
+        g_furn.add_box(su - 0.30, su + 0.30, 13.39, 13.535, Z_FLR + 0.955, Z_FLR + 0.985, "MCD_DarkSteel")
+        for g_k in range(6):
+            g_furn.add_box(su - 0.27 + g_k * 0.095, su - 0.21 + g_k * 0.095, 13.41, 13.51, Z_FLR + 0.988, Z_FLR + 0.996, "MCD_Chrome")
+    # Dual Cup, Lid & Straw Organizers between soda fountains (U = 9.80 & 11.00!)
+    for cu in (9.80, 11.00):
+        g_furn.add_box(cu - 0.18, cu + 0.18, 13.68, 14.12, Z_FLR + 0.955, Z_FLR + 1.28, "MCD_DarkSteel")
+        g_furn.add_cyl(cu - 0.08, 13.86, Z_FLR + 1.282, Z_FLR + 1.44, 0.048, "MCD_CounterWhite", 14)  # Lid stack
+        g_furn.add_cyl(cu + 0.08, 13.86, Z_FLR + 1.282, Z_FLR + 1.48, 0.052, "MCD_CounterWhite", 14)  # Cup stack
+    # Red McDonald's tray/trash receptacles + Authentic A-Frame 'CAUTION WET FLOOR' Sign (real_int_02!)
+    for tu, tv, z_t in ((8.05, 13.75, Z_FLR + 0.015), (17.95, 13.65, Z_FLR + 0.004)):
+        g_furn.add_box(tu - 0.30, tu + 0.30, tv - 0.30, tv + 0.30, z_t, Z_FLR + 1.12, "MCD_RedAccent")
         g_furn.add_box(tu - 0.26, tu + 0.26, tv - 0.26, tv + 0.26, Z_FLR + 1.12, Z_FLR + 1.18, "MCD_DarkSteel")
-    g_furn.add_cyl(12.60, 13.30, Z_FLR + 0.004, Z_FLR + 0.62, 0.14, "MCD_YellowAwning", 4, r_top=0.04)  # Wet floor cone
+    # Yellow folding A-frame CAUTION / WET FLOOR sign at (12.60, 13.30) w/ crisp packed graphics on BOTH sides!
+    wu, wv = 12.60, 13.30
+    g_furn.add_box(wu - 0.14, wu + 0.14, wv - 0.025, wv + 0.025, Z_FLR + 0.56, Z_FLR + 0.62, "MCD_YellowAwning")  # Top hinge handle
+    # Front (-V) & Back (+V) inclined A-frame boards
+    g_furn.add_prism([(wu - 0.14, wv - 0.16), (wu + 0.14, wv - 0.16), (wu + 0.14, wv - 0.13), (wu - 0.14, wv - 0.13)], Z_FLR + 0.004, Z_FLR + 0.56, "MCD_YellowAwning")
+    g_furn.add_prism([(wu - 0.14, wv + 0.13), (wu + 0.14, wv + 0.13), (wu + 0.14, wv + 0.16), (wu - 0.14, wv + 0.16)], Z_FLR + 0.004, Z_FLR + 0.56, "MCD_YellowAwning")
+    g_furn.add_box(wu - 0.13, wu + 0.13, wv - 0.13, wv + 0.13, Z_FLR + 0.52, Z_FLR + 0.56, "MCD_YellowAwning")
+    # Crisp packed CAUTION WET FLOOR graphic panels (8mm clear of sign boards -> 0 SAT!)
+    g_furn.add_quad_uv(uv_to_world(wu - 0.13, wv - 0.168, Z_FLR + 0.04), uv_to_world(wu + 0.13, wv - 0.168, Z_FLR + 0.04),
+                       uv_to_world(wu + 0.13, wv - 0.168, Z_FLR + 0.52), uv_to_world(wu - 0.13, wv - 0.168, Z_FLR + 0.52), "MCD_WetFloorSign")
+    g_furn.add_quad_uv(uv_to_world(wu + 0.13, wv + 0.168, Z_FLR + 0.04), uv_to_world(wu - 0.13, wv + 0.168, Z_FLR + 0.04),
+                       uv_to_world(wu - 0.13, wv + 0.168, Z_FLR + 0.52), uv_to_world(wu + 0.13, wv + 0.168, Z_FLR + 0.52), "MCD_WetFloorSign")
 
     # 3. Dual Freestanding Double-Sided EOTF Self-Order Touch Kiosks (between NE/SE entries & counter!)
     add_eotf_kiosk(g_furn, 12.20, 10.60, Z_FLR + 0.004, axis="V")
     add_eotf_kiosk(g_furn, 14.20, 10.60, Z_FLR + 0.004, axis="V")
 
     # 4. Perimeter Window Dining Tables & Upholstered Booths (SE Eyebrow Bay & NE Glazed Bays — strictly clear of windows!)
-    # SE Eyebrow Storefront Bay (U = 4.6..9.5, V = -2.2..2.2): 3 sunlit café tables w/ chairs cleanly clear of walls!
-    for tu in (5.55, 7.15, 8.75):
-        add_dining_table(g_furn, tu, -1.15, 0.86, 0.86, Z_FLR + 0.004, chairs="EW", top_mat="MCD_WarmOak")
+    # SE Eyebrow Storefront Bay (U = 4.6..9.5, V = -2.2..2.2): 3 sunlit café tables w/ generous spacing (ZERO collisions!)
+    for tu in (5.00, 6.95, 8.90):
+        add_dining_table(g_furn, tu, -1.05, 0.76, 0.76, Z_FLR + 0.004, chairs="EW", top_mat="MCD_WarmOak")
     # SE Recessed East Dining Bay (U = 10.5..15.6, V = -1.1..1.2): 2 café tables!
     for tu in (11.80, 14.30):
         add_dining_table(g_furn, tu, 0.05, 0.92, 0.86, Z_FLR + 0.004, chairs="EW", top_mat="MCD_CounterWhite")
@@ -1515,9 +1713,9 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_box(5.02, 6.38, 5.93, 6.17, Z_FLR + 1.59, Z_FLR + 1.62, "MCD_HeatLamp")
     for hu in (5.12, 6.28):
         g_furn.add_cyl(hu, 6.05, Z_FLR + 1.72, 2.15, 0.018, "MCD_Stainless", 8)
-    # Ducted Stainless Fry Exhaust Hood (Z = 2.15..3.44)
+    # Ducted Stainless Fry Exhaust Hood (Z = 2.15..3.440 — >= 10mm clear of ceiling & troffer -> 0 SAT!)
     g_furn.add_box(4.55, 6.85, 5.35, 6.90, 2.15, 2.68, "MCD_Stainless")
-    g_furn.add_box(5.15, 6.25, 5.75, 6.45, 2.68, Z_CLG - 0.005, "MCD_Stainless")
+    g_furn.add_box(5.15, 6.25, 5.75, 6.45, 2.68, Z_CLG - 0.010, "MCD_Stainless")
 
     # 3. Twin Clamshell Commercial Burger Grills + Ducted Stainless Hood (U = 1.9..3.4, V = 9.0..12.6)
     g_furn.add_box(1.95, 3.25, 9.05, 12.55, Z_FLR + 0.015, Z_FLR + 0.92, "MCD_Stainless")
@@ -1526,9 +1724,9 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
         g_furn.add_box(2.08, 2.88, gv - 0.52, gv + 0.52, Z_FLR + 1.06, Z_FLR + 1.24, "MCD_Stainless")   # Clamshell upper press
         g_furn.add_box(2.88, 3.04, gv - 0.44, gv + 0.44, Z_FLR + 1.12, Z_FLR + 1.17, "MCD_RedAccent")   # Red grill handle
     g_furn.add_box(1.85, 3.45, 8.90, 12.70, 2.15, 2.68, "MCD_Stainless")
-    g_furn.add_box(2.25, 3.05, 10.10, 11.50, 2.68, Z_CLG - 0.005, "MCD_Stainless")
+    g_furn.add_box(2.25, 3.05, 10.10, 11.50, 2.68, Z_CLG - 0.010, "MCD_Stainless")
 
-    # 4. Central Heated Landing Zone (HLZ) Prep & Assembly Line + Grounded 4-Post Upper Shelf + Glowing KVS Monitor!
+    # 4. Central Heated Landing Zone (HLZ) Prep & Assembly Line + Grounded 4-Post Upper Shelf + Dedicated Kitchen KVS Monitor!
     g_furn.add_box(4.45, 6.45, 8.45, 12.75, Z_FLR + 0.86, Z_FLR + 0.92, "MCD_Stainless")
     g_furn.add_box(4.55, 6.35, 8.55, 12.65, Z_FLR + 0.24, Z_FLR + 0.29, "MCD_Stainless")
     for lu in (4.60, 6.30):
@@ -1540,20 +1738,40 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
             g_furn.add_cyl(ru, rv, Z_FLR + 0.92, Z_FLR + 1.48, 0.022, "MCD_Stainless", 10)
     g_furn.add_box(4.65, 6.25, 8.85, 12.35, Z_FLR + 1.48, Z_FLR + 1.54, "MCD_Stainless")  # Upper pass-through shelf
     g_furn.add_box(4.75, 5.55, 9.20, 10.10, Z_FLR + 0.925, Z_FLR + 1.38, "MCD_Stainless")  # Vertical bun toaster
-    # Glowing Kitchen KVS Order Monitor mounted on upper shelf!
-    g_furn.add_display_board("U", 11.45, +1, 5.45, Z_FLR + 1.76, 0.62, 0.38, "MCD_PickupScreen", "MCD_BronzeFrame", depth=0.05)
+    # Dedicated Kitchen Video System (KVS) Order Expedite Monitor mounted on upper shelf!
+    g_furn.add_display_board("U", 11.45, +1, 5.45, Z_FLR + 1.76, 0.64, 0.38, "MCD_KVSScreen", "MCD_BronzeFrame", depth=0.05)
 
-    # 5. 3-Compartment Commercial Dish Sink & Metro Storage Racks (U = 2.4..6.6, V = 14.5..17.2)
-    g_furn.add_box(2.80, 6.20, 16.65, 17.52, Z_FLR + 0.015, Z_FLR + 0.88, "MCD_Stainless")
-    g_furn.add_cyl(4.50, 17.40, Z_FLR + 0.88, Z_FLR + 1.36, 0.018, "MCD_Chrome", 10)  # Pre-rinse sprayer
-    g_furn.add_box(2.85, 6.15, 16.95, 17.50, Z_FLR + 1.65, Z_FLR + 1.70, "MCD_Stainless")  # Dish drying rack
+    # 5. Real Punched 3-Compartment Commercial Dish Sink w/ Recessed Basins, Drains & Arched Pre-Rinse Sprayer!
+    su0, su1, sv0, sv1 = 2.80, 6.20, 16.65, 17.52
+    # 4 tubular stainless legs + lower drain/chemical shelf + stainless backsplash
+    for lu in (su0 + 0.12, su1 - 0.12):
+        for lv in (sv0 + 0.10, sv1 - 0.10):
+            g_furn.add_cyl(lu, lv, Z_FLR + 0.015, Z_FLR + 0.60, 0.024, "MCD_Stainless", 10)
+    g_furn.add_box(su0 + 0.14, su1 - 0.14, sv0 + 0.12, sv1 - 0.12, Z_FLR + 0.22, Z_FLR + 0.26, "MCD_Stainless")
+    g_furn.add_box(su0, su1, sv1 - 0.04, sv1, Z_FLR + 0.88, Z_FLR + 1.14, "MCD_Stainless")  # Backsplash
+    # Sink apron + 3 real deep recessed hollow stainless basins (wash / rinse / sanitize) + drains!
+    g_furn.add_box(su0, su1, sv0, sv0 + 0.10, Z_FLR + 0.60, Z_FLR + 0.88, "MCD_Stainless")  # Front rim
+    g_furn.add_box(su0, su1, sv1 - 0.12, sv1, Z_FLR + 0.60, Z_FLR + 0.88, "MCD_Stainless")  # Rear rim
+    g_furn.add_box(su0, su1, sv0 + 0.10, sv1 - 0.12, Z_FLR + 0.56, Z_FLR + 0.60, "MCD_Stainless")  # Basin bottom deck
+    # Left & right drainboards + dividers separating the 3 recessed hollow bowls
+    for du0, du1 in ((2.80, 3.42), (4.10, 4.18), (4.82, 4.90), (5.58, 6.20)):
+        g_furn.add_box(du0, du1, sv0 + 0.102, sv1 - 0.122, Z_FLR + 0.602, Z_FLR + 0.88, "MCD_Stainless")
+    for bu in (3.76, 4.50, 5.24):
+        g_furn.add_cyl(bu, sv0 + 0.42, Z_FLR + 0.602, Z_FLR + 0.618, 0.038, "MCD_DarkSteel", 12)  # Strainer drain
+    # Tall commercial chrome gooseneck pre-rinse sprayer + spring coil + black spray nozzle + twin faucet handles!
+    g_furn.add_box(4.36, 4.64, sv1 - 0.10, sv1 - 0.04, Z_FLR + 0.94, Z_FLR + 1.00, "MCD_Chrome")  # Mixing valve
+    g_furn.add_cyl(4.50, sv1 - 0.07, Z_FLR + 1.00, Z_FLR + 1.56, 0.016, "MCD_Chrome", 10)  # Riser pipe
+    g_furn.add_box(4.48, 4.52, sv0 + 0.34, sv1 - 0.07, Z_FLR + 1.54, Z_FLR + 1.58, "MCD_Chrome")  # Overhead swing arm
+    g_furn.add_cyl(4.50, sv0 + 0.36, Z_FLR + 1.24, Z_FLR + 1.54, 0.014, "MCD_Chrome", 10)  # Drop hose
+    g_furn.add_cyl(4.50, sv0 + 0.36, Z_FLR + 1.15, Z_FLR + 1.24, 0.028, "MCD_DarkSteel", 10)  # Black spray gun nozzle
+    g_furn.add_box(2.85, 6.15, 16.95, 17.50, Z_FLR + 1.68, Z_FLR + 1.73, "MCD_Stainless")  # Dish drying rack
     # Twin Stainless Walk-In Cooler & Freezer Doors on NW Kitchen wall (V = 17.52; U = 3.2..4.3 & 5.8..6.9)
     for du in (3.25, 5.85):
-        g_furn.add_box(du, du + 1.00, 17.50, 17.58, Z_FLR + 0.015, 2.24, "MCD_Stainless")
-        g_furn.add_box(du + 0.82, du + 0.89, 17.46, 17.50, 0.98, 1.24, "MCD_Chrome")
+        g_furn.add_box(du, du + 1.00, 17.50, 17.56, Z_FLR + 0.015, 2.22, "MCD_Stainless")
+        g_furn.add_box(du + 0.82, du + 0.89, 17.46, 17.498, 0.98, 1.24, "MCD_Chrome")
 
-    # Bright Commercial Kitchen LED Troffers (5 fixtures!)
-    for idx, (ku, kv) in enumerate([(2.40, 6.80), (5.50, 6.80), (2.40, 12.20), (5.50, 11.40), (4.20, 15.60)]):
+    # Bright Commercial Kitchen LED Troffers (5 fixtures, ALL strictly clear of exhaust hood ducts -> 0 SAT!)
+    for idx, (ku, kv) in enumerate([(2.40, 6.80), (4.35, 7.60), (2.40, 12.20), (5.50, 11.40), (4.20, 15.60)]):
         add_led_troffer(g_furn, f"LT_Kit_{idx+1}", ku, kv, Z_CLG, power=240.0)
 
     # ------------------------------------------------------------------
@@ -1564,39 +1782,90 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # Men's ADA Restroom (U = 15.58..18.60, V = 14.36..17.58)
     add_ada_restroom(g_int, g_furn, 15.58, 18.60, 14.36, 17.58, door_side="S", is_mens=True, tag="Men")
 
-    # Walk-In Cooler & Freezer Interior Shelving + Lights (U = 0.34..7.34, V = 17.74..21.44)
-    for su in (1.10, 3.60, 6.20):
-        for sz in (0.45, 1.05, 1.65):
-            g_furn.add_box(su - 0.55, su + 0.55, 20.65, 21.35, Z_FLR + sz, Z_FLR + sz + 0.04, "MCD_Stainless")
+    # Walk-In Cooler & Freezer: Grounded 4-Post Metro Shelving w/ Stocked Crates + Overhead Evaporator Unit! (U=0.34..7.34, V=17.74..21.44)
+    for idx_r, su in enumerate((1.25, 3.75, 6.25)):
+        # 4 solid vertical stainless corner posts grounded from floor tile to top of rack (ZERO floating shelves!)
+        for pu in (su - 0.56, su + 0.56):
+            for pv in (20.66, 21.34):
+                g_furn.add_cyl(pu, pv, Z_FLR + 0.015, Z_FLR + 1.92, 0.018, "MCD_Stainless", 8)
+        for j_s, sz in enumerate((0.45, 1.05, 1.65)):
+            g_furn.add_box(su - 0.58, su + 0.58, 20.64, 21.36, Z_FLR + sz, Z_FLR + sz + 0.04, "MCD_Stainless")
+            # Stocked commercial food-service crates/boxes on every shelf (4mm above shelf -> 0 SAT!)
+            m_left  = ("MCD_WarmOak", "MCD_RedAccent", "MCD_CounterWhite")[(idx_r + j_s) % 3]
+            m_right = ("MCD_CounterWhite", "MCD_WarmOak", "MCD_RedAccent")[(idx_r + j_s) % 3]
+            g_furn.add_box(su - 0.48, su - 0.04, 20.72, 21.26, Z_FLR + sz + 0.044, Z_FLR + sz + 0.34, m_left)
+            g_furn.add_box(su + 0.04, su + 0.48, 20.74, 21.26, Z_FLR + sz + 0.044, Z_FLR + sz + 0.30, m_right)
+    # Ceiling-mounted stainless commercial Walk-In Evaporator / Refrigeration Blower Unit on North wall!
+    g_furn.add_box(2.65, 4.85, 20.80, 21.38, 2.86, 3.24, "MCD_Stainless")
+    for fu in (3.25, 4.25):
+        g_furn.add_box(fu - 0.24, fu + 0.24, 20.775, 20.798, 2.92, 3.18, "MCD_DarkSteel")  # Fan grille
+    g_furn.add_cyl(4.88, 21.28, 2.86, 3.20, 0.016, "MCD_Chrome", 8)  # Condensate line
     add_led_troffer(g_furn, "LT_Cooler", 3.80, 19.60, Z_CLG, power=180.0)
 
     # Back-of-House Dry Storage & Soda Syrup BIB Rack Room (U = 7.40..12.35, V = 14.40..17.56) — brightly lit, ZERO dark void!
     for ru in (8.20, 11.45):
         for rz in (0.35, 0.95, 1.55):
             g_furn.add_box(ru - 0.55, ru + 0.55, 14.55, 16.95, Z_FLR + rz, Z_FLR + rz + 0.04, "MCD_Stainless")
-            g_furn.add_box(ru - 0.38, ru + 0.38, 14.85, 15.55, Z_FLR + rz + 0.042, Z_FLR + rz + 0.34, "MCD_RedAccent")  # Coca-Cola BIB cartons
-            g_furn.add_box(ru - 0.38, ru + 0.38, 15.85, 16.65, Z_FLR + rz + 0.042, Z_FLR + rz + 0.34, "MCD_WarmOak")    # Dry supply cartons
+            g_furn.add_box(ru - 0.38, ru + 0.38, 14.85, 15.55, Z_FLR + rz + 0.044, Z_FLR + rz + 0.34, "MCD_RedAccent")  # Coca-Cola BIB cartons
+            g_furn.add_box(ru - 0.38, ru + 0.38, 15.85, 16.65, Z_FLR + rz + 0.044, Z_FLR + rz + 0.34, "MCD_WarmOak")    # Dry supply cartons
         for pu in (ru - 0.52, ru + 0.52):
             for pv in (14.58, 16.92):
                 g_furn.add_cyl(pu, pv, Z_FLR + 0.015, Z_FLR + 1.85, 0.018, "MCD_Stainless", 8)
     add_led_troffer(g_furn, "LT_DryStorage", 9.85, 16.00, Z_CLG, power=210.0)
 
-    # Manager's Office (U = 7.50..12.36, V = 17.74..21.44) w/ desk, computer, safe, file cabinet, whiteboard & chair!
+    # Manager's Office (U = 7.50..12.36, V = 17.74..21.44): Desk, Monitor, 4-Drawer File Cabinet, Combination Safe & Framed Schedule Board!
     g_furn.add_box(8.30, 10.30, 20.45, 21.30, Z_FLR + 0.72, Z_FLR + 0.76, "MCD_WarmOak")
     for lu in (8.38, 10.22):
         for lv in (20.52, 21.22):
             g_furn.add_box(lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, Z_FLR + 0.015, Z_FLR + 0.72, "MCD_DarkSteel")
     g_furn.add_box(9.00, 9.65, 20.92, 20.98, Z_FLR + 0.78, Z_FLR + 1.18, "MCD_BronzeFrame")  # Office monitor
-    g_furn.add_box(10.60, 11.20, 20.70, 21.35, Z_FLR + 0.015, Z_FLR + 1.32, "MCD_HVACGray")  # 4-drawer filing cabinet
-    g_furn.add_box(11.35, 12.10, 20.75, 21.35, Z_FLR + 0.015, Z_FLR + 0.72, "MCD_DarkSteel") # Store drop safe
-    g_furn.add_box(12.34, 12.37, 17.95, 19.05, Z_FLR + 1.15, Z_FLR + 2.00, "MCD_CounterWhite")  # Crew schedule whiteboard
+    g_furn.add_box(9.26, 9.39, 20.94, 21.02, Z_FLR + 0.76, Z_FLR + 0.78, "MCD_DarkSteel")    # Monitor stand
+    # Articulated 4-Drawer Steel Filing Cabinet w/ individual drawer fronts, pulls & label plates!
+    g_furn.add_box(10.60, 11.20, 20.72, 21.35, Z_FLR + 0.015, Z_FLR + 1.34, "MCD_HVACGray")
+    for d_i in range(4):
+        dz0 = Z_FLR + 0.06 + d_i * 0.31
+        g_furn.add_box(10.63, 11.17, 20.695, 20.718, dz0, dz0 + 0.28, "MCD_WhiteSteel")       # Drawer front
+        g_furn.add_box(10.82, 10.98, 20.675, 20.693, dz0 + 0.14, dz0 + 0.17, "MCD_Chrome")    # Drawer pull handle
+        g_furn.add_box(10.84, 10.96, 20.688, 20.694, dz0 + 0.21, dz0 + 0.25, "MCD_DarkSteel") # Label frame
+    # Articulated Store Drop Safe w/ recessed door seam, circular combination dial, T-handle & top cash slot!
+    g_furn.add_box(11.35, 12.10, 20.76, 21.35, Z_FLR + 0.015, Z_FLR + 0.72, "MCD_DarkSteel")
+    g_furn.add_box(11.41, 12.04, 20.735, 20.758, Z_FLR + 0.07, Z_FLR + 0.66, "MCD_BronzeFrame") # Safe door plate
+    g_furn.add_box(11.64, 11.78, 20.71, 20.733, Z_FLR + 0.38, Z_FLR + 0.50, "MCD_Chrome")       # Dial bezel
+    g_furn.add_box(11.84, 11.96, 20.70, 20.733, Z_FLR + 0.32, Z_FLR + 0.36, "MCD_Chrome")       # Safe lever handle
+    g_furn.add_box(11.58, 11.88, 20.92, 21.02, Z_FLR + 0.722, Z_FLR + 0.745, "MCD_Chrome")      # Top cash drop slot
+    # Aluminum-Framed Crew Shift Schedule Whiteboard w/ packed graphic + bottom marker tray (8mm clear of frame -> 0 SAT!)
+    g_furn.add_display_board("V", 12.34, -1, 18.48, Z_FLR + 1.56, 1.08, 0.76, "MCD_ScheduleBoard", "MCD_SilverMetal", depth=0.024)
+    g_furn.add_box(12.25, 12.332, 18.02, 18.94, Z_FLR + 1.12, Z_FLR + 1.15, "MCD_SilverMetal")   # Marker tray
+    g_furn.add_box(12.28, 12.31, 18.30, 18.46, Z_FLR + 1.162, Z_FLR + 1.182, "MCD_RedAccent")   # Red marker
+    g_furn.add_box(12.28, 12.31, 18.54, 18.70, Z_FLR + 1.162, Z_FLR + 1.182, "MCD_BlueDonate")  # Blue marker
     add_cafe_chair(g_furn, 9.30, 20.05, Z_FLR + 0.015, "N", "MCD_StoolGray")
     add_led_troffer(g_furn, "LT_Office", 9.90, 19.60, Z_CLG, power=200.0)
-    # Crew Break Room (U = 12.52..15.44, V = 17.74..21.44) w/ lockers, microwave counter, break table & chairs
-    for ku in (12.65, 13.05, 13.45, 13.85):
-        g_furn.add_box(ku, ku + 0.36, 20.85, 21.38, Z_FLR + 0.015, Z_FLR + 1.85, "MCD_HVACGray")
-    g_furn.add_box(14.35, 15.38, 20.75, 21.38, Z_FLR + 0.015, Z_FLR + 0.90, "MCD_EspressoWood")  # Break counter
-    g_furn.add_box(14.55, 15.18, 20.88, 21.32, Z_FLR + 0.905, Z_FLR + 1.24, "MCD_Stainless")     # Crew microwave
+
+    # Crew Break Room (U = 12.52..15.44, V = 17.74..21.44): Articulated Lockers, Cabinet Counter, Detailed Microwave & Break Table!
+    for ku in (12.64, 13.04, 13.44, 13.84):
+        # Recessed dark toe-kick + locker carcass + raised door leaf + top/bottom ventilation louvers + chrome handle + nameplate!
+        g_furn.add_box(ku + 0.01, ku + 0.35, 20.90, 21.38, Z_FLR + 0.015, Z_FLR + 0.10, "MCD_DarkSteel")
+        g_furn.add_box(ku, ku + 0.36, 20.86, 21.38, Z_FLR + 0.10, Z_FLR + 1.86, "MCD_HVACGray")
+        g_furn.add_box(ku + 0.02, ku + 0.34, 20.835, 20.858, Z_FLR + 0.13, Z_FLR + 1.83, "MCD_WhiteSteel")  # Inset locker door
+        for lv_z in (0.26, 0.32, 0.38, 1.56, 1.62, 1.68):
+            g_furn.add_box(ku + 0.07, ku + 0.29, 20.822, 20.833, Z_FLR + lv_z, Z_FLR + lv_z + 0.018, "MCD_DarkSteel")  # Louver slots
+        g_furn.add_box(ku + 0.26, ku + 0.30, 20.812, 20.833, Z_FLR + 0.94, Z_FLR + 1.08, "MCD_Chrome")      # Locker handle/hasp
+        g_furn.add_box(ku + 0.13, ku + 0.23, 20.826, 20.833, Z_FLR + 1.74, Z_FLR + 1.79, "MCD_DarkSteel")   # Number plate
+    # Articulated Crew Break Counter w/ recessed toe-kick, dual cabinet doors, chrome pulls, solid-surface top & backsplash!
+    g_furn.add_box(14.34, 15.38, 20.82, 21.38, Z_FLR + 0.015, Z_FLR + 0.09, "MCD_DarkSteel")
+    g_furn.add_box(14.34, 15.38, 20.76, 21.38, Z_FLR + 0.09, Z_FLR + 0.87, "MCD_EspressoWood")
+    for da, db in ((14.38, 14.84), (14.88, 15.34)):
+        g_furn.add_box(da, db, 20.735, 20.758, Z_FLR + 0.14, Z_FLR + 0.82, "MCD_WarmOak")
+    g_furn.add_cyl(14.80, 20.715, Z_FLR + 0.56, Z_FLR + 0.68, 0.008, "MCD_Chrome", 8)
+    g_furn.add_cyl(14.92, 20.715, Z_FLR + 0.56, Z_FLR + 0.68, 0.008, "MCD_Chrome", 8)
+    g_furn.add_box(14.32, 15.40, 20.72, 21.38, Z_FLR + 0.87, Z_FLR + 0.915, "MCD_CounterWhite")  # Countertop
+    g_furn.add_box(14.32, 15.40, 21.35, 21.38, Z_FLR + 0.915, Z_FLR + 1.02, "MCD_CounterWhite")  # Backsplash
+    # Detailed Commercial Crew Microwave: stainless housing, glossy dark glass window, vertical chrome handle, keypad & LED clock!
+    g_furn.add_box(14.54, 15.20, 20.86, 21.32, Z_FLR + 0.918, Z_FLR + 1.26, "MCD_Stainless")
+    g_furn.add_box(14.58, 15.00, 20.835, 20.858, Z_FLR + 0.95, Z_FLR + 1.22, "MCD_BronzeFrame")  # Dark glass viewing door
+    g_furn.add_box(14.96, 14.99, 20.802, 20.833, Z_FLR + 0.98, Z_FLR + 1.19, "MCD_Chrome")       # Vertical pull handle
+    g_furn.add_box(15.03, 15.17, 20.842, 20.858, Z_FLR + 0.95, Z_FLR + 1.22, "MCD_DarkSteel")    # Control keypad panel
+    g_furn.add_box(15.05, 15.15, 20.834, 20.840, Z_FLR + 1.15, Z_FLR + 1.19, "MCD_LEDGreen")     # Glowing digital clock
     add_dining_table(g_furn, 14.00, 19.25, 0.90, 0.90, Z_FLR + 0.015, chairs="NS", top_mat="MCD_CounterWhite")
     add_led_troffer(g_furn, "LT_Crew", 14.00, 19.60, Z_CLG, power=180.0)
     # NE Service Vestibule Light (U = 18.75..20.04, V = 14.96..17.64)
