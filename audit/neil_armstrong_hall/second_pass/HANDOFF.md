@@ -95,3 +95,42 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
   arguments are unchanged). Then: verify the log and check views, copy the builders to `*_r09.py` from 3b29271e, build
   the comparison sheets (`tools/sheets.py r09/sheet_pairs.json r09/comparisons`), update the docs, commit, and start the
   primary review_r03.
+
+## State 2026-12-07T23:40Z (supersedes the 22:31Z entry)
+
+- task-1975 (r09 build + final_pass) built the asset: SHA-256 98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543,
+  1,294,885 bytes; `r09/fresh_open_r09.json` written; at 23:30Z the interior set had 9/13 views, then plans, matched,
+  views. Backup copy: `cache/neil_armstrong_hall/assets/r09_98cdcb520153.blend`.
+- `*_r09.py` builder copies (from 3b29271e, INTERIOR_MODULE -> `_r09`) exist in the working copy, not committed yet.
+- The working builders now hold r10 WIP (ARMS 1010 rebuilt as the 150-seat tiered hall; all dimensions estimates).
+  Do NOT commit them as r09.
+- r10 job queued at 23:37Z as task-2196 (position 29 of 29). It builds on the cache copy
+  `cache/neil_armstrong_hall/assets/r10_cand.blend` (copied from the r09 asset), never on the asset, and runs
+  `modular/buildings/build_neil_armstrong_hall_second_pass_r10.py` + `..._interior_r10.py`. These are frozen copies made
+  by `cache/neil_armstrong_hall/scratch/mk_release.py r10 <tag>` (atomic replace; the interior copy prints
+  "ARMS_INT release <tag>" in the Blender log). Blender reads them when the job starts, so they can be refreshed until
+  then. Release r10 a = working interior sha12 5d389fc5a5be (23:37Z). Cameras: `r10/cams_*.json`, `r10/wip/cams_check.json`
+  (new arms1010 camera on the cross aisle, new arms1010_stage view).
+- If task-2196 is lost: re-run the same run_blender command on a fresh Copy-Item of the r09 asset to r10_cand.blend.
+
+## State 2026-12-07T23:50Z (r09 bounds defect; release r10 b)
+- r09 interior set done (13 views, 2813 s); plans/matched/views still running in task-1975.
+- Found (express inspects on the r09 cache copy, scratch `inspect_rawbounds.py`, `inspect_strays.py`): the hidden r8 strays
+  `ARMS_Apollo_Service_Module` / `ARMS_Apollo_Engine_Nozzle` are viewport-disabled, so they are not in the depsgraph and
+  their matrix_world reads (0,0,0) after a fresh open, although matrix_basis is (-35.5,-5.8,8.35)/(…,6.65). sp_render
+  world_bounds therefore sees the service module mesh at the origin down to z -1.40 and puts SP_Ground at -1.42: the
+  r09 official views show the building ~1.3 m above the harness ground. Also `ARMS_SP_Int_Lobby_whitepanel` (NW lobby
+  feature-stair stringer foot) reached z -0.25.
+- Fix in the working interior module (r10 WIP): `bake_pose()` bakes the strays' pose into their meshes after the
+  capsule placement (undo-able via `sp_baked`, identity transform left); straight_stair's first-flight stringer foot
+  stops at z0 - 0.05. Expected r10 bounds min z -0.10 (SW wing plinth) -> ground -0.12. Verify in r10 fresh_open and
+  views/inspection.json.
+- Release refreshed: `RELEASE = "r10 b src 0b976b45c978 2026-12-07T18:47:51-0500"`, interior_r10 sha256 175fed54…,
+  104,614 bytes; exterior_r10 unchanged (c8ffcbdd…). task-2196 still queued (position 27 of 27).
+
+## 2026-12-08 00:06Z - r10 release "c"
+- Released the NW doors-bay edit (2 door pairs + Sea Wolf pier, canopy u 3.0-9.4; an estimate from 2016_01 / purdue_bep_2026_arms_nw) into the r10 copies: `mk_release.py r10 c`.
+  - ext_src f314664280c8 -> `build_neil_armstrong_hall_second_pass_r10.py` sha256 69b7030b1f1e...
+  - int_src 0b976b45c978 -> `build_neil_armstrong_hall_interior_r10.py` sha256 513ac07d1908... (RELEASE "r10 c ...")
+- Static checks: py_compile OK, undef_check 0 problems on both builders; facade harness 0 conflicts on all 9 faces (same opening counts as r09).
+- task-1975 (r09) is in the plans stage; task-2196 (r10) is queued at position 27 of 28.

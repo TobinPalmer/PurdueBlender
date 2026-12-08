@@ -689,8 +689,15 @@ def glass_face(mb, A, B, H, doors=False):
     ops = [(0.1, L - 0.1, 4.6 if doors else 0.4, H - 0.4, "win")]
     if doors:
         ops += [(0.4, L - 0.4, 0.0, 3.3, "door"), (0.1, 0.4, 0.4, 4.4, "win")]
-        mb.box("seawolf", A + t * 0.2 + nn * 0.05, t, -nn, L - 0.4, 0.35, 3.3, 4.5)   # flat door head / canopy
-        mb.box("seawolf", A + t * 0.2, t, nn, L - 0.4, 2.2, 3.9, 4.3)
+        mb.box("seawolf", A + t * 0.2 + nn * 0.05, t, -nn, L - 0.4, 0.35, 3.3, 4.5)   # flat door head band
+        # r10 (README row 189, photo 2016_01; positions are estimates scaled from the photo): two pairs of glazed
+        # aluminium doors whose meeting stiles sit on the 3rd and 5th mullions, a Sea Wolf pier between the pairs and
+        # the projecting flat canopy over the doors only (the two panes next to the corner are plain glass)
+        m = (L - 0.8) / 6
+        for c in (0.4 + 3 * m, 0.4 + 5 * m):
+            door_leaves(mb, A + nn * 0.03, t, nn, c - 1.0, c + 1.0, 2)
+        mb.box("seawolf", A + t * (0.4 + 3 * m + 1.0) + nn * 0.05, t, -nn, 2 * m - 2.0, 0.3, 0.0, 3.3)   # pier
+        mb.box("seawolf", A + t * 3.0, t, nn, L - 3.2, 2.2, 3.9, 4.3)   # flat canopy
     wall(mb, A, B, 0.0, H, 0.25, ops, mullions=max(1, int(L / 1.6)) - 1, inset=0.12)
     for (za, zb) in ((5.7, 6.1), (8.9, 8.97), (11.7, 12.1), (14.85, 14.92)) + (() if doors else ((2.95, 3.02),)):
         mb.box("frame", A + nn * 0.02, t, -nn, L, 0.1, za, zb)

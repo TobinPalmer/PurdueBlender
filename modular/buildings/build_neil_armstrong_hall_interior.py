@@ -27,6 +27,7 @@ ROOT = None
 SLABS = []      # (outer, holes, ztop, thickness, label) for the window check
 INST = []       # instanced furniture objects
 LOG = []
+RELEASE = "dev"  # the frozen per-revision copy gets its tag here (cache scratch mk_release.py)
 
 
 # ---------------------------------------------------------------- first-pass capture
@@ -81,6 +82,24 @@ def capture_first_pass(root):
 def r8m(ob):
     v = list(ob[FP_TAG])
     return Matrix([v[0:4], v[4:8], v[8:12], v[12:16]])
+
+
+def bake_pose(ob):
+    """Viewport-disabled objects are left out of the depsgraph, so after a fresh open their matrix_world reads as
+    identity: the r09 harness bounds saw the hidden service module at the origin, 1.4 m below grade, and sp_render put
+    its ground plane at -1.42 (scratch inspect_strays, r09). Bake the pose into the mesh (undoing an earlier bake)."""
+    if ob.type != "MESH":
+        return
+    w = ob.matrix_world.copy()
+    if "sp_baked" in ob:
+        v = list(ob["sp_baked"])
+        ob.data.transform(Matrix([v[0:4], v[4:8], v[8:12], v[12:16]]).inverted())
+    elif ob.data.users > 1:
+        ob.data = ob.data.copy()
+    ob.data.transform(w)
+    ob["sp_baked"] = [x for row in w for x in row]
+    ob.matrix_world = Matrix()
+    LOG.append("baked hidden %s pose into its mesh at (%.2f, %.2f, %.2f)" % ((ob.name,) + tuple(w.translation)))
 
 
 # ---------------------------------------------------------------- materials
@@ -702,8 +721,10 @@ def straight_stair(mb, p0, d, w, z0, z1, n1, tread=0.28, land=2.0, mat="terrazzo
             a, b = p0 + d * s0 + nl * side, p0 + d * (s0 + Lf) + nl * side
             sloped_quad(mb, "intglass", a, b, za + r, ze + r, 1.0)
             sloped_quad(mb, "stainless", a, b, za + r + 1.0, ze + r + 1.0, 0.05)
-            sloped_quad(mb, "whitepanel", a - nl * (0.02 if side == 0 else -0.02), b - nl * (0.02 if side == 0 else -0.02),
-                        za - 0.3, ze - 0.3, 0.42)
+            pa, pb = a - nl * (0.02 if side == 0 else -0.02), b - nl * (0.02 if side == 0 else -0.02)
+            zs = max(za - 0.3, z0 - 0.05)   # r10: the first flight's stringer foot stops at the floor (r09: 0.3 below it)
+            mb.quad("whitepanel", [Vector((pa.x, pa.y, zs)), Vector((pb.x, pb.y, ze - 0.3)), Vector((pb.x, pb.y, ze + 0.12)),
+                                   Vector((pa.x, pa.y, za + 0.12))])
     zl = z0 + n1 * r
     mb.box(mat, p0 + d * Lf, d, nl, land, w, zl - 0.3, zl)
     for side in (0.0, w):
@@ -823,54 +844,355 @@ def clusters(obs, gap=1.5):
     return [c[0] for c in cs]
 
 
-def place_aud1010():
-    """ARMS 1010 (first-pass hall) into the west wing: rigid r8 -> wing-frame move (a = x - 21, b = y + 13.615), seating
-    rows re-ordered so the rake rises away from the stage (the first pass had its highest riser at the stage) and moved
-    1 m back from the dais, risers closed up, chairs and desks lifted out of the risers, partitions up to the W2 soffit."""
-    U = G["U_W"]
+# ================================================================ r10 ARMS 1010: 150-seat tiered lecture hall
+# Layout after the Purdue 360-tour photo of the hall and the registrar seating chart (rows A-I, 150 seats); every
+# dimension below is an estimate (change_log r10). Wing frame: a across the hall (stage axis a = 16), b toward the
+# stage (front wall b = 19.5, back wall b = 3.35); the audience faces +b and its right hand is +a.
+AUD_AX, AUD_B0, AUD_P, AUD_H = 16.0, 15.0, 1.10, 0.26     # axis, row A table front, row pitch, riser per row
+AUD_TH = math.radians(20.0)                                # side banks turn this far toward the stage
+AUD_W0, AUD_SP, AUD_XW = 5.6, 0.8, 1.0                     # row A centre-bank length, seat pitch, wheelchair space
+AUD_AISLE, AUD_AW = 8.6, 10.1                              # stepped aisles beyond |a - 16| = 8.6; tiers run into walls
+AUD_ROWS = ("X" + "S" * 12 + "X", "S" * 16, "S" * 17, "S" * 17, "S" * 18, "S" * 19, "S" * 20, "S" * 20,
+            "S" * 6 + "XX" + "S" * 5)                      # registrar chart rows A-I (X = wheelchair space)
+AUD_TOP, AUD_MOD, AUD_SEAT = (-0.04, 0.48), (0.0, 0.025), 0.76   # table top, modesty panel, seat: offsets behind line
+
+
+def aud_materials():
+    """ARMS 1010 finishes (Purdue 360-tour photo): white table tops, grey modesty panels, black chairs and pedestals,
+    concrete tiers, charcoal carpet, honey maple panels, light grey walls, black chalkboard, green exit signs."""
+    if "aud_white" in M:
+        return
+    M["aud_white"] = _mat("ARMS_SP_Int_Aud_TableWhite", (0.75, 0.75, 0.74), 0.35)[0]
+    M["aud_grey"] = _mat("ARMS_SP_Int_Aud_Modesty", (0.19, 0.20, 0.21), 0.45, 0.3)[0]
+    M["aud_black"] = _mat("ARMS_SP_Int_Aud_Black", (0.025, 0.025, 0.025), 0.4, 0.5)[0]
+    m, nt, b = _mat("ARMS_SP_Int_Aud_Concrete", (0.40, 0.38, 0.33), 0.75)
+    _speckle(nt, b, (0.36, 0.34, 0.30), (0.45, 0.43, 0.38), 40.0)
+    M["aud_conc"] = m
+    m, nt, b = _mat("ARMS_SP_Int_Aud_Carpet", (0.035, 0.036, 0.04), 0.95)
+    _speckle(nt, b, (0.03, 0.031, 0.035), (0.06, 0.06, 0.065), 300.0)
+    M["aud_carpet"] = m
+    m, nt, b = _mat("ARMS_SP_Int_Aud_Maple", (0.58, 0.34, 0.12), 0.45)
+    _speckle(nt, b, (0.55, 0.32, 0.11), (0.62, 0.37, 0.14), 6.0)
+    M["aud_maple"] = m
+    M["aud_fabric"] = _mat("ARMS_SP_Int_Aud_WallGrey", (0.58, 0.59, 0.61), 0.85)[0]
+    M["aud_chalk"] = _mat("ARMS_SP_Int_Aud_Chalkboard", (0.02, 0.022, 0.022), 0.8)[0]
+    M["aud_wall"] = _mat("ARMS_SP_Int_Aud_Wall", (0.6, 0.6, 0.6), 0.8)[0]
+    M["aud_exit"] = _mat("ARMS_SP_Int_Aud_Exit", (0.05, 0.6, 0.15), 0.5, 0.0, 4.0)[0]
+
+
+def aud_w(r):
+    """Centre-bank length of row (tier) r: the rows are parallel offsets, so each is 2 P tan(TH / 2) longer."""
+    return AUD_W0 + 2.0 * r * AUD_P * math.tan(AUD_TH / 2)
+
+
+def aud_z(r):
+    return L1 + r * AUD_H
+
+
+def aud_f(r, x):
+    """b of tier r's riser line at lateral offset x from the axis (straight across the aisles); r = 10: back wall."""
+    if r > len(AUD_ROWS):
+        return 3.35
+    return AUD_B0 - r * AUD_P + max(0.0, min(abs(x), AUD_AISLE) - aud_w(r) / 2) * math.tan(AUD_TH)
+
+
+def aud_pt(r, s, off=0.0, mitre=False):
+    """Wing-frame (a, b, turn) at arc length s along row r (centred on the axis), off metres behind the row line.
+    mitre: s is a bend (|s| = w / 2) and the point lies on the bend's bisector."""
+    w2 = aud_w(r) / 2
+    B = AUD_B0 - r * AUD_P
+    sg = 1.0 if s >= 0 else -1.0
+    if mitre:
+        return AUD_AX + sg * (w2 + off * math.tan(AUD_TH / 2)), B - off, 0.0
+    if abs(s) <= w2:
+        return AUD_AX + s, B - off, 0.0
+    d, c, sn = abs(s) - w2, math.cos(AUD_TH), math.sin(AUD_TH)
+    return AUD_AX + sg * (w2 + d * c + sn * off), B + d * sn - c * off, sg * AUD_TH
+
+
+def aw(a, b, z=0.0):
+    p = V2(wpt(a, b))
+    return Vector((p.x, p.y, z))
+
+
+def aud_seats(r):
+    """(s, kind) of each place in row r laid out by arc length and centred on the axis, and the row's half length."""
+    ws = [AUD_XW if k == "X" else AUD_SP for k in AUD_ROWS[r]]
+    s, out = -sum(ws) / 2, []
+    for k, w in zip(AUD_ROWS[r], ws):
+        out.append((s + w / 2, k))
+        s += w
+    return out, sum(ws) / 2
+
+
+def aud_prism(mb, mat, pts, z0, z1, bottom=True):
+    """Vertical prism over a convex world-XY polygon (either winding)."""
+    P = [V2(p) for p in pts]
+    if sum(P[i - 1].x * P[i].y - P[i].x * P[i - 1].y for i in range(len(P))) < 0:
+        P = P[::-1]
+    lo = [Vector((p.x, p.y, z0)) for p in P]
+    hi = [Vector((p.x, p.y, z1)) for p in P]
+    mb.quad(mat, hi)
+    if bottom:
+        mb.quad(mat, lo[::-1])
+    for i in range(len(P)):
+        mb.quad(mat, [lo[i - 1], lo[i], hi[i], hi[i - 1]])
+
+
+def aud_breaks(r, se):
+    w2 = aud_w(r) / 2
+    return [-se] + ([-w2, w2] if w2 < se else []) + [se]
+
+
+def aud_band(mb, mat, r, se, o0, o1, z0, z1, centre=True):
+    """Prism along row r between offsets o0..o1 behind its line, |s| <= se, mitred at the bends; centre=False leaves
+    out the centre-bank piece (a first-pass desk is re-fitted there) and fills the mitre wedges beside it instead."""
+    w2 = aud_w(r) / 2
+    ss = aud_breaks(r, se)
+    for i in range(len(ss) - 1):
+        if not centre and len(ss) == 4 and i == 1:
+            continue
+        q = [aw(*aud_pt(r, s, o, mitre=(len(ss) == 4 and abs(s) == w2))[:2])
+             for s, o in ((ss[i], o0), (ss[i + 1], o0), (ss[i + 1], o1), (ss[i], o1))]
+        aud_prism(mb, mat, q, z0, z1)
+    if not centre and len(ss) == 4:
+        B = AUD_B0 - r * AUD_P
+        for sg in (-1.0, 1.0):
+            q = [aw(AUD_AX + sg * w2, B - o0), aw(AUD_AX + sg * w2, B - o1), aw(*aud_pt(r, sg * w2, o1, mitre=True)[:2])]
+            aud_prism(mb, mat, q, z0, z1)
+
+
+def aud_box(mb, mat, r, s, off, hs, ho, z0, z1):
+    """Box centred on row r's point (s, off), hs along the row and ho across it."""
+    a, b, t = aud_pt(r, s, off)
+    U, V = G["U_W"], G["V_W"]
+    tx = U * math.cos(t) + V * math.sin(t)          # along the row (world)
+    fx = U * -math.sin(t) + V * math.cos(t)         # toward the stage (world)
+    c = V2(wpt(a, b))
+    mb.box(mat, c - tx * hs - fx * ho, tx, fx, 2 * hs, 2 * ho, z0, z1)
+
+
+def aud_posts(mb, r, se, z):
+    """Black table pedestals (post and foot) at most 2 m apart along row r."""
+    ss = aud_breaks(r, se)
+    for s0, s1 in zip(ss, ss[1:]):
+        n = max(1, int(math.ceil((s1 - s0) / 2.0)))
+        for k in range(n):
+            s = s0 + (k + 0.5) * (s1 - s0) / n
+            aud_box(mb, "aud_black", r, s, 0.24, 0.035, 0.035, z, z + 0.71)
+            aud_box(mb, "aud_black", r, s, 0.24, 0.03, 0.22, z, z + 0.03)
+
+
+def aud_tiers(mb, ncov):
+    """Concrete tiers 1-9 (9 = rear cross aisle, up to the back wall): one block per cell between the riser lines,
+    and a half step in front of each riser in the side aisles. Tiers 1..ncov: the centre block is a first-pass riser."""
+    n = len(AUD_ROWS)
+    for r in range(1, n + 1):
+        z, zp = aud_z(r), aud_z(r - 1)
+        xs = {0.0, aud_w(r) / 2, AUD_AISLE, AUD_AW}
+        if r < n:
+            xs.add(aud_w(r + 1) / 2)
+        xs = sorted(xs)
+        hc = aud_w(r) / 2 if r <= ncov else -1.0
+        for sg in (-1.0, 1.0):
+            for x0, x1 in zip(xs, xs[1:]):
+                if x1 <= hc + 1e-6:
+                    continue
+                a0, a1 = AUD_AX + sg * x0, AUD_AX + sg * x1
+                q = [aw(a0, aud_f(r + 1, x0)), aw(a1, aud_f(r + 1, x1)), aw(a1, aud_f(r, x1)), aw(a0, aud_f(r, x0))]
+                aud_prism(mb, "aud_conc", q, zp, z, bottom=False)
+            am, aM = sorted((AUD_AX + sg * AUD_AISLE, AUD_AX + sg * AUD_AW))
+            fa, fb = aud_f(r, AUD_AISLE), aud_f(r - 1, AUD_AISLE)
+            wbx(mb, "aud_conc", am, fa, aM, (fa + fb) / 2, zp, zp + AUD_H / 2)
+
+
+def aud_srail(mb, a, b0, z0, b1, z1, w=0.05, h=0.05):
+    """Sloped square stainless hand rail on the side wall, wing frame (b0, z0) -> (b1, z1)."""
+    p = [V2(wpt(a, b0)), V2(wpt(a, b1)), V2(wpt(a + w, b1)), V2(wpt(a + w, b0))]
+    sloped_quad(mb, "stainless", p[0], p[1], z0, z1, h)
+    sloped_quad(mb, "stainless", p[3], p[2], z0, z1, h)
+    mb.quad("stainless", [Vector((q.x, q.y, zz + h)) for q, zz in zip(p, (z0, z1, z1, z0))])
+    mb.quad("stainless", [Vector((q.x, q.y, zz)) for q, zz in zip(p, (z0, z1, z1, z0))][::-1])
+
+
+def aud_fit(ob, a0, b0, a1, b1, z0, z1, mat=None):
+    """Re-fit a first-pass box object: its local bounds -> the wing-frame box (local x along a, y along b)."""
+    if ob.type != "MESH" or not ob.data.vertices:
+        ob.matrix_world = Matrix.Translation(aw((a0 + a1) / 2, (b0 + b1) / 2, z0))
+        return
+    co = [v.co for v in ob.data.vertices]
+    lo = Vector([min(c[i] for c in co) for i in range(3)])
+    d = [max(1e-6, max(c[i] for c in co) - lo[i]) for i in range(3)]
+    ob.matrix_world = (Matrix.Translation(aw(a0, b0, z0)) @ Matrix.Rotation(G["PHI_AUD"], 4, "Z") @
+                       Matrix.Diagonal(Vector(((a1 - a0) / d[0], (b1 - b0) / d[1], (z1 - z0) / d[2], 1.0))) @
+                       Matrix.Translation(-lo))
+    if mat:
+        aud_refinish(ob, mat)
+
+
+def aud_refinish(ob, mat):
+    """New finish for a first-pass object (every slot but the reshape's chair-black base); a mesh that objects
+    outside ARMS 1010 share is copied first (one copy per mesh)."""
+    if ob.type != "MESH":
+        return
+    cp = G["AUD_CP"]
+    me = ob.data
+    if me.name in cp:
+        ob.data = me = cp[me.name]
+    elif me.users > 1 and any(o.data == me and not o.name.startswith("ARMS_Aud1010_") for o in bpy.data.objects):
+        cp[me.name] = me.copy()
+        ob.data = me = cp[me.name]
+    if not me.materials:
+        me.materials.append(mat)
+    for i, m in enumerate(me.materials):
+        if i == 0 or m != M["chair"]:
+            me.materials[i] = mat
+    for sl in ob.material_slots:
+        if sl.link == "OBJECT":
+            sl.material = mat
+
+
+def aud_fp(phi):
+    """Re-fit, re-place and re-finish the first-pass ARMS 1010 objects (none deleted); returns the chairs (seated by
+    aud1010) and the numbers of desks and risers re-fitted into rows / tiers."""
+    obs = {ob.name: ob for ob in fp("ARMS_Aud1010_", "ARMS_Light_Aud1010_")}
+    used, cnt = set(), {}
+
+    def take(key):
+        hit = sorted((ob for nm, ob in obs.items() if key in nm and nm not in used), key=lambda o: o.name)
+        used.update(o.name for o in hit)
+        cnt[key.strip("_")] = len(hit)
+        return hit
+
+    for ob in take("_Floor"):
+        aud_fit(ob, 6.0, 3.425, 26.0, 19.385, L1 - 0.03, L1 + 0.004, M["aud_carpet"])
+    for ob in take("_Stage_Dais"):
+        aud_fit(ob, 9.0, 17.6, 23.0, 19.385, L1 - 0.02, L1 + 0.15, M["aud_carpet"])
+    for ob in take("_Partition_W"):
+        aud_fit(ob, 6.0, 3.425, 6.045, 16.75, L1, 7.4, M["aud_fabric"])
+    for ob in take("_Partition_N"):
+        aud_fit(ob, 6.0, 19.385, 26.0, 19.425, L1, 7.4, M["aud_wall"])
+    for ob in take("_Partition_S"):
+        aud_fit(ob, 6.0, 3.425, 26.0, 3.465, L1, 7.4, M["aud_wall"])
+    risers = take("_Riser_")[:len(AUD_ROWS)]
+    for k, ob in enumerate(risers):
+        r = k + 1
+        w2, B = aud_w(r) / 2, AUD_B0 - r * AUD_P
+        aud_fit(ob, AUD_AX - w2, B - AUD_P, AUD_AX + w2, B, aud_z(r - 1), aud_z(r), M["aud_conc"])
+    desks = take("_Desk_")[:len(AUD_ROWS)]
+    for k, ob in enumerate(desks):
+        w2, B, z = aud_w(k) / 2, AUD_B0 - k * AUD_P, aud_z(k)
+        aud_fit(ob, AUD_AX - w2, B - AUD_TOP[1], AUD_AX + w2, B - AUD_TOP[0], z + 0.71, z + 0.74, M["aud_white"])
+    for ob in take("_Screen_L"):
+        aud_fit(ob, 11.45, 19.30, 20.55, 19.38, L1 + 2.3, L1 + 5.7)
+    for ob in take("_Screen_R"):
+        aud_fit(ob, 11.25, 19.18, 20.75, 19.38, L1 + 5.75, L1 + 5.97)
+    for ob in take("_Chalkboard"):
+        aud_fit(ob, 11.45, 19.345, 20.55, 19.385, L1 + 1.0, L1 + 2.15, M["aud_chalk"])
+    for i, ob in enumerate(take("CeilingLight")):
+        ac = AUD_AX + (-9.0, -5.4, -1.8, 1.8, 5.4, 9.0)[i % 6]
+        aud_fit(ob, ac - 0.08, 4.0, ac + 0.08, 18.8, 7.36, 7.39, M["lamp"])
+    for i, ob in enumerate(take("ARMS_Light_")):
+        a, b = ((10.6, 8.0), (16.0, 8.0), (21.4, 8.0), (10.6, 14.0), (16.0, 14.0), (21.4, 14.0))[i % 6]
+        ob.matrix_world = Matrix.Translation(aw(a, b, 6.9))
+    pod = take("_Smart_Podium") + take("_Podium_Seal")
+    p = V2(wpt(19.3, 18.4))
+    place(pod, (p.x, p.y), L1 + 0.15, phi, tag="aud1010 lectern")
+    chairs = take("_Chair_")
+    for ob in chairs:
+        aud_refinish(ob, M["aud_black"])
+    rest = [ob for nm, ob in sorted(obs.items()) if nm not in used]
     o = V2(wpt(-21.0, 13.615))
-    X = Matrix.Translation((o.x, o.y, 0.0)) @ Matrix.Rotation(math.atan2(U.y, U.x), 4, "Z")
-    n = 0
-    for ob in fp("ARMS_Aud1010_", "ARMS_Light_Aud1010_"):
-        nm, P = ob.name, Matrix()
-        for key in ("_Riser_", "_Desk_", "_Chair_"):
-            if key in nm:
-                k = int(nm.split(key)[1].split("_")[0])
-                P = Matrix.Translation((0.0, 7.0 - 4.0 * k, 0.0 if key == "_Riser_" else 0.16))
-                if key == "_Riser_":
-                    lo, hi = r8box([ob])
-                    cy = (lo.y + hi.y) / 2
-                    P = P @ Matrix.Translation((0.0, cy, 0.0)) @ Matrix.Diagonal(Vector((1.0, 2.0 / 1.9, 1.0, 1.0))) \
-                        @ Matrix.Translation((0.0, -cy, 0.0))
-        if "_Partition_" in nm:
-            P = Matrix.Diagonal(Vector((1.0, 1.0, 1.6, 1.0)))
-        elif "CeilingLight" in nm or nm.startswith("ARMS_Light_"):
-            P = Matrix.Translation((0.0, 0.0, 2.56))
-        ob.matrix_world = X @ P @ r8m(ob)
-        n += 1
-    LOG.append("ARMS 1010: %d first-pass objects moved into the west wing; rake re-ordered" % n)
+    X0 = Matrix.Translation((o.x, o.y, 0.0)) @ Matrix.Rotation(phi, 4, "Z")
+    for ob in rest:
+        ob.matrix_world = X0 @ r8m(ob)
+    LOG.append("ARMS 1010 first pass: %d objects (%s); %d left on the r09 rigid move %s" % (
+        len(obs), ", ".join("%s %d" % kv for kv in sorted(cnt.items())), len(rest), [ob.name for ob in rest][:6]))
+    return chairs, len(desks), len(risers)
 
 
-def arms1010_room(mb):
-    """Walls, rear cross-aisle platform, side-aisle steps and ceiling round the first-pass ARMS 1010 objects."""
-    mt = "fpterr"
-    wbx(mb, mt, 6.3, 3.725, 26.0, 4.925, 0.0, 1.88)                       # rear cross aisle on top of the rake
-    for s in range(5):                                                     # side aisles: two steps per seating row
-        h = 1.88 - 0.42 * s
-        for a0, a1 in ((6.3, 8.0), (24.0, 26.0)):
-            for j in range(2):
-                zt = h - 0.21 * j
-                if zt > 0.17:
-                    b0 = 4.925 + 2.0 * s + 1.0 * j
-                    wbx(mb, mt, a0, b0, a1, b0 + 1.0, 0.0, zt)
-    for a0, a1 in ((6.3, 8.0), (24.0, 26.0)):                              # aisle hand rails along the rake
-        A, B = wpt(a0 + 0.05 if a0 < 10 else a1 - 0.05, 4.925), wpt(a0 + 0.05 if a0 < 10 else a1 - 0.05, 14.9)
-        sloped_quad(mb, "stainless", V2(A), V2(B), 2.78, 0.95, 0.05)
-    iwall(mb, wpt(5.925, 3.3), wpt(5.925, 19.5), L1, W2 - 0.25, doors=((14.2, 1.8),))
-    iwall(mb, wpt(26.075, 3.3), wpt(26.075, 19.5), L1, W2 - 0.25, doors=((14.2, 1.8),))
+def aud1010(mb):
+    """ARMS 1010 (r10) after the 360-tour photo and the seating chart: nine faceted rows (A-I) of white tables with
+    grey modesty panels and black chairs on concrete tiers - a straight centre bank and side banks turned 20 deg toward
+    the stage - stepped aisles along both side walls, a rear cross aisle with two oak exit-door pairs, a maple panel
+    wall on the audience's right and a light grey left wall, a charcoal-carpet stage with a wide screen over a black
+    chalkboard, the lectern right of centre and linear ceiling lights. The first-pass objects are re-fitted as the
+    floor, stage, wall linings, centre tiers 1-5, row A-E centre table tops, 40 of the chairs, screen, chalkboard and
+    lights. All dimensions are estimates (change_log r10)."""
+    aud_materials()
+    T, U = G["T"], G["U_W"]
+    phi = math.atan2(U.y, U.x)
+    G["PHI_AUD"], G["AUD_CP"] = phi, {}
+    if "audchair" not in T:
+        T["audchair"] = template("AudChair", [
+            ("aud_black", -0.23, -0.21, 0.42, 0.23, 0.23, 0.48), ("aud_black", -0.22, -0.27, 0.46, 0.22, -0.21, 0.88),
+            ("aud_black", -0.03, -0.03, 0.04, 0.03, 0.03, 0.42), ("aud_black", -0.28, -0.03, 0.0, 0.28, 0.03, 0.04),
+            ("aud_black", -0.03, -0.28, 0.0, 0.03, 0.28, 0.04)])
+    chairs, ndesk, nris = aud_fp(phi)
+    aud_tiers(mb, nris)
+    k = nx = 0
+    for r in range(len(AUD_ROWS)):
+        z = aud_z(r)
+        seats, half = aud_seats(r)
+        se = half + 0.1
+        aud_band(mb, "aud_white", r, se, AUD_TOP[0], AUD_TOP[1], z + 0.71, z + 0.74, centre=r >= ndesk)
+        aud_band(mb, "aud_grey", r, se, AUD_MOD[0], AUD_MOD[1], z + 0.10, z + 0.71)
+        aud_posts(mb, r, se, z)
+        for s, kind in seats:
+            if kind == "X":
+                nx += 1
+                continue
+            a, b, t = aud_pt(r, s, AUD_SEAT)
+            p = V2(wpt(a, b))
+            if k < len(chairs):
+                ob = chairs[k]
+                lo, hi = r8box([ob])
+                anc = ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)
+                ob.matrix_world = xform((p.x, p.y, z), anc, phi + t, (1.0, 1.0, 1.15)) @ r8m(ob)
+            else:
+                inst(T["audchair"], "AudChair", p, phi + t, z)
+            k += 1
+    # stage nosing, chalk tray, instructor table, ceiling projector, light strip across the front
+    wbx(mb, "aud_white", 9.0, 17.57, 23.0, 17.6, L1, L1 + 0.15)
+    wbx(mb, "stainless", 11.45, 19.28, 20.55, 19.345, L1 + 0.95, L1 + 1.0)
+    inst(T["table"], "aud1010", wpt(13.0, 18.3), phi, L1 + 0.15)
+    wbx(mb, "aud_black", 15.8, 10.3, 16.2, 10.75, 6.70, 6.92)
+    wbx(mb, "aud_black", 15.97, 10.5, 16.03, 10.56, 6.92, 7.4)
+    wbx(mb, "lamp", 6.5, 17.9, 25.5, 18.05, 7.36, 7.39)
+    # maple panel wall on the audience's right: ten panels of alternating depth on a dark reveal backing
+    wbx(mb, "aud_black", 25.985, 4.2, 26.0, 16.75, L1, L1 + 5.4)
+    for i in range(10):
+        b0, b1 = 4.2 + 1.255 * i, 4.2 + 1.255 * (i + 1)
+        wbx(mb, "aud_maple", 26.0 - (0.06 if i % 2 else 0.10), b0 + 0.006, 25.985, b1 - 0.006, L1, L1 + 5.4)
+    # hand rails along both stepped aisles (0.9 m over the nosings), exit signs over the side doors
+    n9 = len(AUD_ROWS)
+    for ar in (6.12, 25.83):
+        aud_srail(mb, ar, aud_f(n9, AUD_AISLE), aud_z(n9) + 0.9, aud_f(1, AUD_AISLE), aud_z(1) + 0.9)
+    for a0, a1 in ((6.0, 6.08), (25.92, 26.0)):
+        wbx(mb, "aud_exit", a0, 17.6, a1, 18.0, L1 + 2.45, L1 + 2.67)
+    # rear cross aisle: two oak exit-door pairs with jamb-and-head frames and exit signs (shown closed; what lies
+    # behind them is not documented)
+    zc = aud_z(n9)
+    for ac in (8.2, 23.8):
+        wbx(mb, "oak", ac - 1.0, 3.465, ac - 0.9, 3.6, zc, zc + 2.2)
+        wbx(mb, "oak", ac + 0.9, 3.465, ac + 1.0, 3.6, zc, zc + 2.2)
+        wbx(mb, "oak", ac - 0.9, 3.465, ac + 0.9, 3.6, zc + 2.1, zc + 2.2)
+        for s0 in (-0.9, 0.0):
+            wbx(mb, "oak", ac + s0 + 0.01, 3.465, ac + s0 + 0.89, 3.51, zc + 0.01, zc + 2.09)
+            l0 = ac - 0.27 if s0 < 0 else ac + 0.15
+            wbx(mb, "intglass", l0, 3.505, l0 + 0.12, 3.515, zc + 1.0, zc + 1.8)
+            wbx(mb, "stainless", ac + s0 + 0.08, 3.51, ac + s0 + 0.82, 3.56, zc + 0.98, zc + 1.04)
+        wbx(mb, "aud_exit", ac - 0.17, 3.465, ac + 0.17, 3.55, zc + 2.3, zc + 2.48)
+    # walls (side doors centred at b 17.8, clear of the aisle steps) and the ceiling
+    iwall(mb, wpt(5.925, 3.3), wpt(5.925, 19.5), L1, W2 - 0.25, doors=((14.5, 1.8),))
+    iwall(mb, wpt(26.075, 3.3), wpt(26.075, 19.5), L1, W2 - 0.25, doors=((14.5, 1.8),))
     iwall(mb, wpt(-3.0, 19.5), wpt(31.5, 19.5), L1, W2 - 0.25, doors=((5.0, 1.8), (31.0, 1.8)), poly=wing_out())
     iwall(mb, wpt(5.925, 3.35), wpt(26.075, 3.35), L1, W2 - 0.25)
-    ceiling(mb, wrect(5.925, 3.425, 26.075, 19.425), [], 7.4, ax=G["U_W"], lamps=False, label="arms1010")
+    ceiling(mb, wrect(5.925, 3.425, 26.075, 19.425), [], 7.4, ax=U, lamps=False, label="arms1010")
+    LOG.append("ARMS 1010 r10: %d rows, %d seats (%d first-pass chairs, %d new), %d wheelchair spaces; centre tiers "
+               "1-%d and row A-%s table tops from first-pass risers/desks; cross aisle z %.2f; %d chairs unused" % (
+                   len(AUD_ROWS), k, min(k, len(chairs)), max(0, k - len(chairs)), nx, nris, "ABCDEFGHI"[max(0, ndesk - 1)],
+                   zc, max(0, len(chairs) - k)))
 
 
 def wing_out():
@@ -1181,6 +1503,8 @@ def place_atrium_fp(mb):
         lo, hi = r8box(vis)
         a = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
         X = place(vis + fp(*STRAYS), C, z0=CAP_Z, anchor=a, tag="capsule")
+        for ob in fp(*STRAYS):
+            bake_pose(ob)
         capsule_marks(mb, X, cm[0])
         for ob in vis:
             if "Docking" not in ob.name:
@@ -1197,11 +1521,31 @@ def place_atrium_fp(mb):
         ztop = max(p.z for p in ws)
         rt = max(math.hypot(p.x - a.x, p.y - a.y) for p in ws if p.z > ztop - 0.03)
         zt = CAP_Z + (ztop - a.z)
-        for ob in fp("ARMS_Suspension_Cable_"):
-            p0 = r8m(ob).translation
-            d = Vector((p0.x - a.x, p0.y - a.y)).normalized()
-            q = C + d * 1.3
-            fit(ob, Vector((C.x + d.x * 0.8 * rt, C.y + d.y * 0.8 * rt, zt - 0.01)), Vector((q.x, q.y, zred(q.y) - 0.02)))
+        # r10: 1 vertical apex cable + 3 diagonal stays from rim lugs up to the white trusses (interior_layout row 176;
+        # r09 hung four near-vertical cables from the hatch ring). The apex cable ends on a short spreader between the
+        # x -36 / -32 trusses; stay anchors are bottom-chord points on the trusses (positions are estimates).
+        def rig13():
+            cables = sorted(fp("ARMS_Suspension_Cable_"), key=lambda o: o.name)
+            radial = lambda p: math.hypot(p.x - a.x, p.y - a.y)
+            rb = max(radial(p) for p in ws)
+            zr = CAP_Z + (min(p.z for p in ws if radial(p) > rb - 0.03) - a.z)
+            chord = lambda y: zred(y) - 0.12 - 0.9 - 0.06       # underside of a truss bottom chord
+            rig = []
+            if cables:
+                zs = zred(C.y) - 0.12 - 0.9
+                beam(mb, "whitesteel", (-36.0, C.y, zs), (-32.0, C.y, zs), w=0.12)
+                fit(cables[0], Vector((C.x, C.y, zt - 0.01)), Vector((C.x, C.y, zs - 0.06)))
+                rig.append("apex z %.2f-%.2f" % (zt - 0.01, zs - 0.06))
+            for ob, q in zip(cables[1:], ((-32.0, -1.63), (-40.0, -5.01), (-36.0, -10.8))):
+                q = Vector(q)
+                d = (q - C).normalized()
+                P = Vector((C.x + d.x * (rb + 0.02), C.y + d.y * (rb + 0.02), zr + 0.06))
+                Q = Vector((q.x, q.y, chord(q.y)))
+                fit(ob, P, Q)
+                rig.append("stay (%.2f, %.2f, %.2f)->(%.1f, %.2f, %.2f) %.0f deg" % (
+                    P.x, P.y, P.z, Q.x, Q.y, Q.z, math.degrees(math.atan2(Q.z - P.z, (Q - P).to_2d().length))))
+            LOG.append("capsule rig 1+3: rim r %.2f z %.2f; %s" % (rb, zr, "; ".join(rig)))
+        soft("capsule_rig", rig13)
         cans = sorted(fp("ARMS_Apollo_RCS_Block_"), key=lambda o: o.name)
         spots = sorted(fp("ARMS_Light_Spacecraft_Spot_"), key=lambda o: o.name)
         aim = Vector((C.x, C.y, CAP_Z + 1.4))
@@ -1231,6 +1575,112 @@ def nw_lobby(mb):
         rail(mb, [(bar_line_x(LOB_Y[0]) + 0.3, LOB_Y[0]), (LOB_X, LOB_Y[0]), (LOB_X, LOB_Y[1])], z)
         if z == L3:
             rail(mb, [(GAL_X[1], LOB_Y[1]), (LOB_X, LOB_Y[1])], z)
+
+
+# ---------------------------------------------------------------- r10 NW entry: vestibule and X-37B (estimates)
+NW_VEST = (22.4, 28.8, 38.3, 41.45, 0.9)   # wing frame a0, a1, b0, b1, chamfer: ACM box round the two NW door pairs
+X37 = (26.8, 38.4, 8.4, 1.0)               # X-37B display: centre a, b; axis z; scale (8.9 m x 4.5 m vehicle)
+
+
+def soft(name, f):
+    """Optional r10 feature: an exception is printed (ARMS_INT_SOFT_ERROR) and logged but does not fail the stage."""
+    import traceback
+    try:
+        f()
+    except Exception:
+        print("ARMS_INT_SOFT_ERROR", name)
+        traceback.print_exc()
+        LOG.append("SOFT ERROR in %s" % name)
+
+
+def plate(mb, mat, pts, n, th):
+    """Thin prism from a planar 3D polygon pts, th thick along the unit normal n."""
+    top = [p + n * (th / 2) for p in pts]
+    bot = [p - n * (th / 2) for p in pts]
+    mb.quad(mat, top)
+    mb.quad(mat, bot[::-1])
+    for k in range(len(pts)):
+        mb.quad(mat, [bot[k - 1], bot[k], top[k], top[k - 1]])
+
+
+def nw_vestibule(mb):
+    """Grey ACM (Sea Wolf) vestibule round the two NW door pairs: solid side walls to the curtain wall, chamfered glass
+    front with two glass door pairs, flat roof (frp_nw_lobby_bridges_02, 2016_01 crop; size and position estimates)."""
+    a0, a1, b0, b1, c = NW_VEST
+    P = [V2(wpt(a, b)) for a, b in ((a0, b1), (a0, b0 + c), (a0 + c, b0), (a1 - c, b0), (a1, b0 + c), (a1, b1))]
+    zg, zf = L1 + 2.65, L1 + 3.25
+    for k, (A, B) in enumerate(zip(P, P[1:])):
+        if k in (0, 4):
+            iwall(mb, A, B, L1, zf, t=0.12, mat="seawolf")
+            continue
+        glasswall(mb, A, B, L1, zg, pitch=2.3 if k == 2 else 0.9)
+        tt = (B - A).normalized()
+        nr = Vector((-tt.y, tt.x))
+        mb.box("seawolf", A - nr * 0.08, tt, nr, (B - A).length, 0.16, zg, zf)
+    A, B = P[2], P[3]
+    tt = (B - A).normalized()
+    nr = Vector((-tt.y, tt.x))
+    for u in (0.2, 1.1, 2.0, 2.6, 3.5, 4.4):              # door stiles: two pairs of 0.9 m leaves
+        mb.box("frame", A + tt * (u - 0.03) - nr * 0.04, tt, nr, 0.06, 0.08, L1, L1 + 2.45)
+    mb.box("frame", A - nr * 0.04, tt, nr, (B - A).length, 0.08, L1 + 2.4, L1 + 2.5)
+    for u in (0.65, 1.55, 3.05, 3.95):                    # push bars on both faces
+        for s in (-1.0, 1.0):
+            mb.box("stainless", A + tt * (u - 0.3) + nr * (s * 0.07 - 0.015), tt, nr, 0.6, 0.03, L1 + 1.0, L1 + 1.04)
+    G["poly_holes"](mb, "seawolf", G["ccw"]([tuple(p) for p in P]), [], zf + 0.12, under="seawolf", thick=0.12,
+                    edge="seawolf")
+    LOG.append("NW vestibule (estimate): a %.1f-%.1f, b %.2f-%.2f, roof %.2f; inner face %.2f m with 2 door pairs" % (
+        a0, a1, b0, b1, zf + 0.12, (B - A).length))
+
+
+def x37b(mb):
+    """Full-scale X-37B model hung in the NW lobby (2016_01 crop: 'U.S. AIR' lettering ~8 m up behind the doors-bay
+    glass), nose toward the bar, port side to the glass; simplified hull, delta wings, V-tails and body flap after the
+    published 8.9 m x 4.5 m vehicle. Position, height and scale are estimates."""
+    M["x37"] = _mat("ARMS_SP_Int_X37B_Black", (0.035, 0.035, 0.04), 0.55)[0]
+    ca, cb, cz, s = X37
+    e1 = Vector((G["U_W"][0], G["U_W"][1], 0.0)).normalized()
+    e2 = Vector((G["V_W"][0], G["V_W"][1], 0.0)).normalized()
+    e3 = Vector((0.0, 0.0, 1.0))
+    o = V2(wpt(ca, cb))
+    O = Vector((o.x, o.y, cz))
+    P = lambda x, y, z: O + (e1 * x + e2 * y + e3 * z) * s
+    half = [(0.6, -0.6), (0.85, -0.35), (0.85, 0.25), (0.55, 0.6)]
+    sec = half + [(-y, z) for (y, z) in half[::-1]]
+    R = [[P(x, y * k, z * k + dz) for (y, z) in sec] for (x, k, dz) in
+         ((-4.45, 1.0, 0.0), (1.9, 1.0, 0.0), (3.6, 0.55, -0.1), (4.45, 0.12, -0.25))]
+    for r0, r1 in zip(R, R[1:]):
+        for i in range(len(sec)):
+            mb.quad("x37", [r0[i - 1], r0[i], r1[i], r1[i - 1]])
+    mb.quad("x37", R[0][::-1])
+    mb.quad("x37", R[-1])
+    for sg in (1.0, -1.0):
+        plate(mb, "x37", [P(x, sg * y, -0.45) for (x, y) in ((0.4, 0.7), (-3.2, 2.27), (-4.0, 2.27), (-4.1, 0.7))],
+              e3, 0.12 * s)
+        r = P(0.0, sg * 0.55, 0.6)
+        fd = e2 * (0.643 * sg) + e3 * 0.766
+        fin = [r - e1 * (2.7 * s), r - e1 * (4.45 * s), r - e1 * (4.45 * s) + fd * (1.3 * s),
+               r - e1 * (3.7 * s) + fd * (1.3 * s)]
+        plate(mb, "x37", fin, fd.cross(e1).normalized(), 0.08 * s)
+    plate(mb, "x37", [P(-4.4, -0.7, -0.56), P(-4.4, 0.7, -0.56), P(-4.75, 0.7, -0.56), P(-4.75, -0.7, -0.56)], e3,
+          0.06 * s)
+    for x in (-2.6, 1.6):
+        for y in (-0.3, 0.3):
+            p = P(x, y, 0.6)
+            mb.box("stainless", (p.x - 0.006, p.y - 0.006), (1, 0), (0, 1), 0.012, 0.012, p.z, 11.84)
+    for sg in (1.0, -1.0):
+        cu = bpy.data.curves.new("ARMS_SP_Int_X37B_Text", "FONT")
+        cu.body, cu.size, cu.extrude = "U.S. AIR FORCE", 0.36 * s, 0.003
+        cu.align_x, cu.align_y = "CENTER", "CENTER"
+        cu.materials.append(M["whitepanel"])
+        ob = bpy.data.objects.new("ARMS_SP_Int_X37B_Text", cu)
+        bpy.data.collections[G["COLL"]].objects.link(ob)
+        ob.parent = ROOT
+        nrm = e2 * sg
+        m = Matrix((-e1 * sg, e3, nrm)).transposed().to_4x4()
+        m.translation = P(-0.6, 0.85 * sg, -0.05) + nrm * 0.012
+        ob.matrix_world = m
+    LOG.append("X-37B (estimate): centre a %.1f b %.1f z %.2f; nose a %.2f, tail a %.2f; span %.2f m; hangers to 11.84" % (
+        ca, cb, cz, ca + 4.45 * s, ca - 4.75 * s, 4.54 * s))
 
 
 def place_lobby_fp():
@@ -1271,8 +1721,7 @@ def west_wing(mb):
     zt1, zt2 = W2 - TH, 11.85
     n = 0
     # ---- L1: ARMS 1010 with the lounge strip, SE passage and east foyer round it (double height to the W2 slab)
-    place_aud1010()
-    arms1010_room(mb)
+    aud1010(mb)
     for b in (6.0, 10.0, 14.0, 17.5):
         inst(T["sofa"], "lounge", wpt(0.9, b), phi + math.pi / 2, L1)
         inst(T["table"], "lounge", wpt(2.4, b), phi + math.pi / 2, L1)
@@ -1648,6 +2097,7 @@ def run(G_in, MM, root, mb):
     global ROOT, M
     import traceback
     G.update(G_in)
+    print("ARMS_INT release", RELEASE, __file__)
     ROOT, M = root, MM
     M["fpterr"] = bpy.data.materials.get("ARMS_Terrazzo_Cream") or M["terrazzo"]
     M["spandrel"] = _mat("ARMS_SP_Int_Spandrel", (0.08, 0.08, 0.09), 0.5)[0]
@@ -1669,6 +2119,8 @@ def run(G_in, MM, root, mb):
     stage("ARMS_SP_Int_Bar", *[(lambda z=z: (bar_level(mb, z), bar_ceilings(mb, z))) for z in (L1, L2, L3)])
     stage("ARMS_SP_Int_Atrium", lambda: atrium(mb), lambda: place_atrium_fp(mb))
     stage("ARMS_SP_Int_Lobby", lambda: nw_lobby(mb), place_lobby_fp)
+    stage("ARMS_SP_Int_NWEntry", lambda: soft("nw_vestibule", lambda: nw_vestibule(mb)),
+          lambda: soft("x37b", lambda: x37b(mb)))
     stage("ARMS_SP_Int_Wing", lambda: west_wing(mb))
     stage("ARMS_SP_Int_HighBay", lambda: high_bay(mb))
     stage("ARMS_SP_Int_SE", lambda: se_wing(mb))
