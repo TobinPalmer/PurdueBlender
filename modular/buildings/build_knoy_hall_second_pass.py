@@ -264,7 +264,7 @@ def mat_brick(name="KNOY2_Brick_RedBrown"):
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
     mix.inputs[0].default_value = 0.25
-    L.new(br.outputs["Color"], mix.inputs[6])
+    L.new(add_flashing(nt, br), mix.inputs[6])     # r02: dark flashed bricks
     L.new(noise.outputs["Color"], mix.inputs[7])
     L.new(mix.outputs[2], b.inputs["Base Color"])
     bump = nt.nodes.new("ShaderNodeBump")
@@ -301,20 +301,41 @@ def mat_glass(name="KNOY2_Glass_BronzeTint"):
     return m
 
 
-def mat_checker(name, c1, c2, scale, rough=0.5):
-    m, nt, out = _new_mat(name)
+FLASH_FRACTION = 0.18                 # r01 review (materials): 15-20 % dark flashed stretchers
+FLASH_TINT = (0.50, 0.55, 0.62)       # multiplier: darker, browner brick (estimate)
+
+
+def add_flashing(nt, br):
+    """r02: dark flashed bricks.  A second brick texture with the same layout (so the same
+    per-brick hash) gives each brick its tint value; a constant colour ramp turns the lowest
+    FLASH_FRACTION of bricks into a darkening multiplier.  The mask's mortar is white, so the
+    joints keep their colour.  Returns the socket with the flashed brick colour."""
     L = nt.links
-    b = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    b.inputs["Roughness"].default_value = rough
-    ch = nt.nodes.new("ShaderNodeTexChecker")
-    ch.inputs["Color1"].default_value = (*c1, 1)
-    ch.inputs["Color2"].default_value = (*c2, 1)
-    ch.inputs["Scale"].default_value = scale
-    L.new(uv_node(nt), ch.inputs["Vector"])
-    L.new(ch.outputs["Color"], b.inputs["Base Color"])
-    L.new(b.outputs[0], out.inputs[0])
-    m.diffuse_color = (*c1, 1)
-    return m
+    mk = nt.nodes.new("ShaderNodeTexBrick")
+    mk.offset = br.offset
+    mk.squash = br.squash
+    mk.offset_frequency = br.offset_frequency
+    mk.squash_frequency = br.squash_frequency
+    for nm in ("Scale", "Mortar Size", "Mortar Smooth", "Bias", "Brick Width", "Row Height"):
+        mk.inputs[nm].default_value = br.inputs[nm].default_value
+    mk.inputs["Color1"].default_value = (0.0, 0.0, 0.0, 1)
+    mk.inputs["Color2"].default_value = (1.0, 1.0, 1.0, 1)
+    mk.inputs["Mortar"].default_value = (1.0, 1.0, 1.0, 1)
+    L.new(uv_node(nt), mk.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.interpolation = "CONSTANT"
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (*FLASH_TINT, 1)
+    ramp.color_ramp.elements[1].position = FLASH_FRACTION
+    ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1)
+    L.new(mk.outputs["Color"], ramp.inputs[0])
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs[0].default_value = 1.0
+    L.new(br.outputs["Color"], mul.inputs[6])
+    L.new(ramp.outputs[0], mul.inputs[7])
+    return mul.outputs[2]
 
 
 def mat_speckle(name, base, speck, scale, rough=0.35):
@@ -392,7 +413,7 @@ def mat_soldier(name="KNOY2_Brick_SoldierCourse"):
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
     mix.inputs[0].default_value = 0.25
-    L.new(br.outputs["Color"], mix.inputs[6])
+    L.new(add_flashing(nt, br), mix.inputs[6])     # r02: dark flashed bricks
     L.new(noise.outputs["Color"], mix.inputs[7])
     L.new(mix.outputs[2], b.inputs["Base Color"])
     L.new(b.outputs[0], out.inputs[0])
@@ -482,8 +503,11 @@ def make_materials():
     M["walk"] = principled("KNOY2_Walk_Concrete", (0.33, 0.31, 0.27), 0.9)
     M["membrane"] = principled("KNOY2_Roof_Membrane_LightGrey", (0.55, 0.55, 0.53), 0.9)
     M["paint"] = principled("KNOY2_Interior_Paint_Warm", (0.70, 0.68, 0.62), 0.85)
-    M["vct"] = mat_checker("KNOY2_Floor_VCT", (0.56, 0.54, 0.49), (0.44, 0.42, 0.38), 1 / 0.305, 0.45)
-    M["terrazzo"] = mat_speckle("KNOY2_Floor_Terrazzo", (0.60, 0.57, 0.52), (0.25, 0.22, 0.2), 60.0, 0.3)
+    # r02 (r01 review, interior materials): near-uniform light VCT with faint mottling instead of
+    # the r01 checkerboard; warm tan terrazzo with dark specks (psd 4198 lobby photo, about sRGB
+    # #B5A28B; r01 was a neutral grey-beige)
+    M["vct"] = mat_speckle("KNOY2_Floor_VCT", (0.60, 0.58, 0.53), (0.50, 0.48, 0.44), 40.0, 0.45)
+    M["terrazzo"] = mat_speckle("KNOY2_Floor_Terrazzo", (0.46, 0.37, 0.27), (0.10, 0.07, 0.05), 60.0, 0.3)
     M["ceiling"] = mat_grid_ceiling()
     M["troffer"] = principled("KNOY2_Light_Troffer", (0.9, 0.9, 0.88), 0.4, 0.0,
                               emit=(1.0, 0.97, 0.9), emit_strength=1.6)
@@ -499,7 +523,8 @@ def make_materials():
     M["limestone"] = principled("KNOY2_Limestone_Cap", (0.53, 0.52, 0.54), 0.75)
     # r02: pale porch / recess soffit (p38, featured); r01 had a dark grey soffit
     M["soffit"] = principled("KNOY2_Soffit_Pale", (0.55, 0.54, 0.52), 0.8)
-    M["locker"] = principled("KNOY2_Locker_Blue", (0.04, 0.10, 0.32), 0.45, 0.3)
+    # r02: medium blue lockers (psd 4198, about sRGB #3F6FAD; r01 review: r01 navy read too dark)
+    M["locker"] = principled("KNOY2_Locker_Blue", (0.05, 0.16, 0.42), 0.45, 0.3)
     M["bench_top"] = principled("KNOY2_LabBench_EpoxyTop", (0.025, 0.025, 0.025), 0.35)
     M["cabinet"] = principled("KNOY2_LabCabinet_Beige", (0.55, 0.5, 0.42), 0.6)
     M["cmu"] = principled("KNOY2_CMU_Painted", (0.62, 0.6, 0.55), 0.9)
@@ -2018,9 +2043,75 @@ def process_partitions(coll, root):
     log("partitions:", out)
 
 
+def ray_poly_entry(o, r, poly):
+    """Smallest t >= 0 with o + t*r inside polygon poly (0 if o is inside), or None.
+    Same parametrisation as clip_segment."""
+    if G.point_in_poly(o, poly):
+        return 0.0
+    best = None
+    n = len(poly)
+    for i in range(n):
+        c, e = poly[i], poly[(i + 1) % n]
+        f = G.sub(e, c)
+        den = G.cross(r, f)
+        if abs(den) < 1e-12:
+            continue
+        ca = G.sub(c, o)
+        t = G.cross(ca, f) / den
+        s = G.cross(ca, r) / den
+        if t >= 0.0 and -1e-9 <= s <= 1.0 + 1e-9 and (best is None or t < best):
+            best = t
+    return best
+
+
+def glass_clearance(min_clear=1.5, reach=60.0):
+    """r02 diagnostic (r01 review: partitions 0.46-1.43 m behind the NW_9_10 and D glass; sight
+    lines through the W3 / SB_E L1 glass that leave the building).  For every strip pane on L1-L4
+    a 2D ray runs from the pane centre along the inward normal: distance from the face line to the
+    first partition (PART_RECTS), or 'open' if the ray leaves the storey footprint first."""
+    out = {"min_clear": min_clear, "panes": 0, "close": [], "open": [], "by_face": {}}
+    for o in G.openings():
+        if o["kind"] != "strip" or o["k"] not in (1, 2, 3, 4):
+            continue
+        k = o["k"]
+        A, d, ni, _ = face_axes(o["face"])
+        d0 = T + 0.02 + o.get("inset", 0.0)
+        raw = G.region_polys(k)
+        rects = PART_RECTS.get(k, [])
+        key = "%s_L%d" % (o["face"], k)
+        bf = out["by_face"].setdefault(key, {"panes": 0, "close": 0, "open": 0, "min": None})
+        for i in range(o["n"]):
+            u = o["u0"] + (i + 0.5) * (o["u1"] - o["u0"]) / o["n"]
+            p = fpt(A, d, ni, u, d0)
+            far = None
+            for (a, b) in clip_segment(p, G.add(p, G.mul(ni, reach)), raw):
+                if G.length(G.sub(a, p)) < 1e-6:
+                    far = G.length(G.sub(b, p))
+                    break
+            ts = [t for t in (ray_poly_entry(p, ni, q) for q in rects) if t is not None]
+            hit = min(ts) if ts else None
+            out["panes"] += 1
+            bf["panes"] += 1
+            if hit is None or (far is not None and hit >= far):
+                out["open"].append([key, round(u, 2), None if far is None else round(d0 + far, 2)])
+                bf["open"] += 1
+                continue
+            dist = d0 + hit
+            if bf["min"] is None or dist < bf["min"]:
+                bf["min"] = round(dist, 2)
+            if dist < min_clear:
+                out["close"].append([key, round(u, 2), round(dist, 2)])
+                bf["close"] += 1
+    INFO["glass_clearance"] = out
+    log("glass clearance: %d panes, %d closer than %.1f m, %d open (no partition before the far wall)"
+        % (out["panes"], len(out["close"]), min_clear, len(out["open"])))
+    return out
+
+
 def relevel_doors_fixtures(coll, root, old):
     rx = re.compile(r"^KNOY_L(\d)_(TypicalPlan_Door|PlanFixture)")
     n_ok = 0
+    n_fix, clashes = 0, []
     for ob in sorted(list(coll.all_objects), key=lambda o: o.name):
         m = rx.match(ob.name)
         if not m:
@@ -2036,6 +2127,17 @@ def relevel_doors_fixtures(coll, root, old):
         if in_rect(c, ELEV_RECT):
             delete_object(ob, "inside the elevator shaft (estimate)")
             continue
+        if m.group(2) == "PlanFixture":
+            # r02 (r01 review: WC_A05 clashed with the relocated stair B): no fixture may overlap a
+            # stair hall on its level; the overlaps found are logged (empty list = no clash)
+            bb = world_bbox(ob)
+            fr = (bb[0][0], bb[0][1], bb[1][0], bb[1][1])
+            hit = [s["name"] for s in STAIR_RECTS if k in (s["k0"], s["k1"]) and aabb_overlap(fr, s["rect"])]
+            n_fix += 1
+            if hit:
+                clashes.append({"fixture": ob.name, "stairs": hit})
+                delete_object(ob, "overlaps stair hall %s on L%d" % (hit[0], k))
+                continue
         if m.group(2) == "TypicalPlan_Door":
             dm = min([seg_dist(c, p, q) - hw for (p, q, hw) in PART_SEGS.get(k, [])] or [99.0])
             if dm > 1.0:
@@ -2047,7 +2149,9 @@ def relevel_doors_fixtures(coll, root, old):
         ob.matrix_basis = Matrix.Translation((0.0, 0.0, G.FFL[k] - old[k])) @ W
         HANDLED.add(ob.name)
         n_ok += 1
-    log("doors/fixtures re-levelled: %d" % n_ok)
+    INFO["fixture_stair_check"] = {"fixtures_checked": n_fix, "clashes": clashes}
+    log("doors/fixtures re-levelled: %d; fixtures checked against stair halls: %d, clashes: %d"
+        % (n_ok, n_fix, len(clashes)))
 
 
 def fix_stair_landings(obs):
@@ -2820,6 +2924,7 @@ def main():
         log("plaza: material -> KNOY2_Plaza_Concrete_MidGrey")
     relevel_stairs(coll, root, old)
     process_partitions(coll, root)
+    glass_clearance()
     relevel_doors_fixtures(coll, root, old)
     rebuild_columns()
     new = []
