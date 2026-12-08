@@ -194,3 +194,7 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
   update change_log, status and HANDOFF; commit; start the primary review. The prompt is ready:
   `cache/.../scratch/reviewer_prompt_r10.md` (review folder **review_r10**, per brief section 7; confirmation folder review_r10_confirm).
 - No reviewer subagent is running, no research request is pending (the next request number is 9), and no timers are set.
+
+## Placement audit finding (coordinator, 2026-12-08) - fix in the next revision
+Read-only placement audit (cache\_placement_audit\report.md, overlay cache\_placement_audit\overlays\r018_neil_armstrong_hall.jpg) rated this asset **misplaced** (centroid 8.86 m, rot 1.57 deg, IoU 0.722 vs Purdue GIS FID 399 ARMS). The marker is correct: do NOT move it (placement is Tobin-only anyway).
+The problem is asset geometry in build_neil_armstrong_hall_second_pass.py: the curved SW wing and NW red roof point overshoot ~12.8 m west (X_min -202.81 m vs GIS -189.97 m) across the Stadium Mall promenade (check W_W = W_W0 - U_DIAG * 10.9 and SW_SAG = 4.0). Also below-grade geometry reaches z_min -1.40 m; raise it. Verify the footprint against the GIS polygon after fixing.
