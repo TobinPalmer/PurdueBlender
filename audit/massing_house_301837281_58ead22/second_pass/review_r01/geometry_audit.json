@@ -1,0 +1,766 @@
+{
+  "building_id": "massing_house_301837281_58ead22",
+  "asset_path": "modular/buildings/massing_house_301837281_58ead22.blend",
+  "asset_sha256": "ad89b0b71bb25d2378c58a828c01aaf8bbda96b02c41df29c064e3a0c11620bc",
+  "scene": "Building_massing_house_301837281_58ead22",
+  "expected_scene": "Building_massing_house_301837281_58ead22",
+  "collection": "Asset_massing_house_301837281_58ead22",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 786,
+  "mesh_objects": 712,
+  "light_objects": 73,
+  "total_vertices": 82568,
+  "total_polygons": 83208,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "tex_fiji_chapter_banner.png",
+    "tex_fiji_composite.png",
+    "tex_fiji_crest_stone.png",
+    "tex_fiji_monument.png",
+    "tex_fiji_purdue_art.png",
+    "tex_fiji_rug.png",
+    "tex_fiji_tv_game.png",
+    "tex_fiji_whiteboard.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -447.9893,
+    380.786,
+    -3.27
+  ],
+  "bounds_max": [
+    -415.7329,
+    425.7222,
+    12.42
+  ],
+  "size_m": [
+    32.2564,
+    44.9362,
+    15.69
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 9,
+  "diff_mat_overlap_pairs": {
+    "FIJI_Plaster_Cream <-> FIJI_Trim_White": 9
+  },
+  "diff_mat_samples": [
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_plaster",
+        "FIJI_Ext_North_trim_white"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0199,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -425.787,
+        423.115,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_plaster",
+        "FIJI_Ext_North_trim_white"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0114,
+      "plane_delta_mm": 0.05,
+      "sample_pt": [
+        -425.787,
+        423.115,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0242,
+      "plane_delta_mm": 0.11,
+      "sample_pt": [
+        -433.194,
+        423.032,
+        5.22
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0505,
+      "plane_delta_mm": 1.04,
+      "sample_pt": [
+        -433.409,
+        423.029,
+        1.48
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0246,
+      "plane_delta_mm": 0.11,
+      "sample_pt": [
+        -436.794,
+        422.991,
+        5.22
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0289,
+      "plane_delta_mm": 0.14,
+      "sample_pt": [
+        -440.394,
+        422.951,
+        5.22
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0157,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -426.995,
+        423.101,
+        5.22
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0157,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -421.995,
+        423.157,
+        5.22
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Plaster_Cream",
+        "FIJI_Trim_White"
+      ],
+      "objs": [
+        "FIJI_Ext_North_trim_white",
+        "FIJI_Ext_North_plaster"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0081,
+      "plane_delta_mm": 0.06,
+      "sample_pt": [
+        -421.985,
+        423.157,
+        7.94
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    }
+  ],
+  "same_mat_overlap_count": 212,
+  "same_mat_overlap_pairs": {
+    "FIJI_Wall_Ivy (FIJI_Ext_Ivy_ivy <-> FIJI_Ext_Ivy_ivy)": 12,
+    "FIJI_Brick_Buff (FIJI_Ext_North_brick <-> FIJI_Ext_North_brick)": 62,
+    "FIJI_Plaster_Cream (FIJI_Ext_North_plaster <-> FIJI_Ext_North_plaster)": 62,
+    "FIJI_Plaster_Cream (FIJI_Ext_East_plaster <-> FIJI_Ext_East_plaster)": 22,
+    "FIJI_Brick_Buff (FIJI_Ext_East_brick <-> FIJI_Ext_East_brick)": 22,
+    "FIJI_Shrub_Foliage (FIJI_Site_Shrubs_foliage <-> FIJI_Site_Shrubs_foliage)": 32
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "FIJI_Wall_Ivy",
+        "FIJI_Wall_Ivy"
+      ],
+      "objs": [
+        "FIJI_Ext_Ivy_ivy",
+        "FIJI_Ext_Ivy_ivy"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0089,
+      "plane_delta_mm": 0.1,
+      "sample_pt": [
+        -437.827,
+        423.347,
+        0.278
+      ],
+      "normal": [
+        -0.02,
+        -1.0,
+        -0.02
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Wall_Ivy",
+        "FIJI_Wall_Ivy"
+      ],
+      "objs": [
+        "FIJI_Ext_Ivy_ivy",
+        "FIJI_Ext_Ivy_ivy"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0066,
+      "plane_delta_mm": 0.49,
+      "sample_pt": [
+        -437.827,
+        423.347,
+        0.278
+      ],
+      "normal": [
+        -0.02,
+        -1.0,
+        -0.02
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Wall_Ivy",
+        "FIJI_Wall_Ivy"
+      ],
+      "objs": [
+        "FIJI_Ext_Ivy_ivy",
+        "FIJI_Ext_Ivy_ivy"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.005,
+      "plane_delta_mm": 0.24,
+      "sample_pt": [
+        -437.818,
+        423.345,
+        0.347
+      ],
+      "normal": [
+        -0.02,
+        -1.0,
+        -0.02
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0307,
+      "plane_delta_mm": 0.68,
+      "sample_pt": [
+        -420.789,
+        423.281,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0223,
+      "plane_delta_mm": 0.68,
+      "sample_pt": [
+        -420.789,
+        423.281,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0064,
+      "plane_delta_mm": 0.68,
+      "sample_pt": [
+        -420.789,
+        423.281,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0118,
+      "plane_delta_mm": 0.68,
+      "sample_pt": [
+        -420.789,
+        423.281,
+        0.393
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0289,
+      "plane_delta_mm": 0.19,
+      "sample_pt": [
+        -433.211,
+        423.141,
+        7.363
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0157,
+      "plane_delta_mm": 0.19,
+      "sample_pt": [
+        -433.211,
+        423.141,
+        3.643
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0118,
+      "plane_delta_mm": 0.64,
+      "sample_pt": [
+        -425.789,
+        423.225,
+        0.393
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0306,
+      "plane_delta_mm": 0.64,
+      "sample_pt": [
+        -425.789,
+        423.225,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0064,
+      "plane_delta_mm": 0.64,
+      "sample_pt": [
+        -425.789,
+        423.225,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0223,
+      "plane_delta_mm": 0.64,
+      "sample_pt": [
+        -425.789,
+        423.225,
+        5.593
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0156,
+      "plane_delta_mm": 1.26,
+      "sample_pt": [
+        -439.2,
+        423.074,
+        3.643
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0148,
+      "plane_delta_mm": 1.26,
+      "sample_pt": [
+        -439.2,
+        423.074,
+        7.363
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0156,
+      "plane_delta_mm": 0.22,
+      "sample_pt": [
+        -440.41,
+        423.061,
+        3.643
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0288,
+      "plane_delta_mm": 0.22,
+      "sample_pt": [
+        -440.41,
+        423.061,
+        7.363
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0079,
+      "plane_delta_mm": 0.6,
+      "sample_pt": [
+        -421.406,
+        423.274,
+        0.393
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0118,
+      "plane_delta_mm": 0.59,
+      "sample_pt": [
+        -421.406,
+        423.274,
+        0.393
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "FIJI_Brick_Buff",
+        "FIJI_Brick_Buff"
+      ],
+      "objs": [
+        "FIJI_Ext_North_brick",
+        "FIJI_Ext_North_brick"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0205,
+      "plane_delta_mm": 0.6,
+      "sample_pt": [
+        -421.406,
+        423.274,
+        3.403
+      ],
+      "normal": [
+        0.01,
+        -1.0,
+        0.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 382,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "FIJI_Glass_Arch": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "FIJI_Glass_Clear": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
