@@ -31,7 +31,19 @@
   height MEASURED(S10, method below), font EST. Express dry run 21:54 EST: exit 0, 41 meshes, 34676 faces, 47557 verts,
   same cutters / main wall / consoles / bounds / dsp_shifts (log
   `.git/next30/logs/blender_<id>_20261207_215408_37292.log`); preview `pv7_e_n7` reads "P Matthews Hall" unbroken. The
-  cache copy is `scratch/build_good_a4d.py`. This is the builder state the queued r01 build will run.
+  cache copy is `scratch/build_good_a4d.py`.
+- 22:00 EST, r01 build step still not started (queue position 8): East portal and arch window brought in line with
+  research answer 3 (72377119), which r01 had missed (it still used A2 / D3.1 values there). Portal: cornice top 5.73
+  -> 5.38 (A3: 5.38-5.50, abutting the belt, so the belt top now shows above it as on the S portico); order heights
+  as the A3 S portico (capitals 3.54-3.98, architrave 3.98-4.32, frieze 4.32-4.91, cornice 4.91-5.38; were
+  3.65-4.08 / 4.08-4.46 / 4.46-5.23 / 5.23-5.73), frieze reliefs re-centred (4.445-4.785). The 0.29 m brick strip
+  between the door tops (3.79) and the old soffit (4.08), seen on preview `pv6_e_portal`, is replaced by a limestone
+  back wall to the 3.98 soffit with stone door reveals (EST, as the A3 S portico). Arch: glazing bottom 6.65 -> 6.60
+  on a limestone slip sill 6.48-6.60 (A3; was 6.49-6.65). Express dry run 22:00 EST: exit 0, 41 meshes, 34760 faces
+  (+84 = 14 stone boxes), 47669 verts, same cutters / main wall / consoles / bounds / dsp_shifts (log
+  `.git/next30/logs/blender_<id>_20261207_220025_3152.log`); preview `pv7_e_portal` shows the stone lintel, the
+  capitals under a 3.98 soffit and the belt above the cap. The cache copy is `scratch/build_good_a4e.py`. This is
+  the builder state the queued r01 build will run.
 - Previous express-lane dry run of this builder (in memory, not saved), 19:35 EST (after adopting research answer 3, section
   below): 39 meshes, 34178 faces, 145 cutters, main wall 802 faces (fail-loud floor 5 x 145 = 725), 172 consoles, roof
   top 17.911, bounds (-241.340, -333.802, 0.000)..(-214.007, -255.916, 19.348) (min Y: portico now 1.95 + 0.27 deep;
@@ -55,8 +67,8 @@
 | South portico | 7.614-16.094 (8.48 m) x 1.95 m to the pier / frieze face, cornice cap 0.27 beyond (2.22 deep); loggia floor 0-0.18. Each end: outer pier 0.53, recessed panel 0.31 with a blue-grey carved panel + rosette at 3.58-3.93, inner pier 0.51, wall pilaster 0.53 behind; plinths 0-0.24, attic bases 0.24-0.52, shafts from 0.52; Corinthian capitals 3.54-3.98 on all piers, pilasters and the 2 columns (0.46 at 10.779 / 12.929, axis 1.65 from the wall; plinth 0-0.24, two tori 0.24-0.52, tapered shaft 0.52-3.52). Entablature: 3-step architrave 3.98-4.32, frieze 4.32-4.91, dentil course 4.91-5.09 (118 front teeth 0.043 wide x 0.134 tall at 0.0719 pitch, plus corner and flank returns), ovolo / corona / cyma, cap top 5.38 (0.35 below the belt top, which shows above the portico roof). Blue-grey frieze reliefs 1.04 x 0.34 centred 0.68 from each end (round medallion r 0.145, two horn scrolls). Limestone back wall to 3.98 with stone door reveals; 3 soffit lights; lanterns 2.04-2.81 at 8.214 / 15.494. 3 double doors 1.62 at 9.704 / 11.854 / 14.004: leaves to 2.58 (glazed 0.36-2.40, diamond lattice), bar 2.58-2.68 with the centre-door sign (gold sheared P 0.11 + white "Matthews Hall" 0.09 at 2.63), diamond-lattice transom 2.68-3.46; one continuous pierced scroll header 3.46-3.68 across the loggia (dark ground, stone fillets, bronze-toned sine vine and rosettes, colour EST from the S01 crop). Downspouts 5.869 / 17.839, built at 5.990 / 17.718 (nudged 0.121 toward the centre to clear the 26-console rhythm; EST) | depth, order heights, door / header zones, lanterns MEASURED(A3: S01 3D fit + S02); width MEASURED(A3 8.48 +- 0.12 adopted; own S06 8.47-8.68, S01 perspective fit ~8.15, method below); door spacing MEASURED(S06; A3 2.14 / 1.60 agree within 0.01 / 0.02); pier group, relief size / position, dentil pitch MEASURED(own S01 crops, method below; A3 differs, deviation 7); ornament shapes EST |
 | East face | 6 + portal + 8 bays, module 3.35, S corner 3.32 (centres 3.32..20.07), portal centre 25.16 (campus Y -306.21), N centres 30.25..53.70; windows 1.68 m; 1.20 m soldier tablets over the 13 F1 windows (A3; was 1.05) | MEASURED(D3.2 answer 1); FIT agrees to 0.03 m |
 | N7 door | 50.35 m: 1.68 x 3.79 recessed double glazed door, leaves 0-2.36, bar 2.36-2.48, 2-pane transom 2.48-3.79; one-line sign just above the bar, in front of the transom's centre bar: gold sheared "P" (0.11) + white "Matthews Hall" (Bfont 0.085), ~0.57 m wide at z 2.63, centred on the door; water table stops at the opening | layout MEASURED(A2); bar, sign width / height MEASURED(S10, method below); font, letter shapes EST |
-| East portal | 7.12 m between outer pier faces (21.60-28.72), 1.10 deep, outer piers 0.57, 2 round columns 0.45 at 25.16 +- 1.10 (0.85 from the wall), 0.48 wall pilasters behind them, cornice cap 7.50 (0.19 overhang), entablature as the S portico; 3 recessed double doors 1.56 at 23.00 / 25.16 / 27.32 (midway in each opening), transom bar 2.81-2.89, transom top 3.79; 3 small frieze reliefs over the doors | MEASURED(A2); relief size, pilasters EST |
-| East stair window | round head 2.90 m wide, sill 6.65, springline 10.68, glazed crown 12.13, limestone keystone 12.11-12.72 (0.36 m at the base), 3 columns x 4 tiers + radial fanlight; 3F band gapped | MEASURED(A2) heights; width D3.2; keystone width S11 |
+| East portal | 7.12 m between outer pier faces (21.60-28.72), 1.10 deep, outer piers 0.57, 2 round columns 0.45 at 25.16 +- 1.10 (0.85 from the wall), 0.48 wall pilasters behind them, cornice cap 7.50 (0.19 overhang); order heights as the A3 S portico: capitals 3.54-3.98, architrave 3.98-4.32, frieze 4.32-4.91, cornice 4.91-5.38 (belt top shows above it); limestone back wall to the 3.98 soffit with stone door reveals; 3 recessed double doors 1.56 at 23.00 / 25.16 / 27.32 (midway in each opening), transom bar 2.81-2.89, transom top 3.79; 3 small frieze reliefs 0.60 x 0.34 over the doors | plan MEASURED(A2); cornice top MEASURED(A3 5.38-5.50); order split = S order EST; back wall material, relief size, pilasters EST |
+| East stair window | round head 2.90 m wide, limestone slip sill 6.48-6.60, glazing from 6.60, springline 10.68, glazed crown 12.13, limestone keystone 12.11-12.72 (0.36 m at the base), 3 columns x 4 tiers + radial fanlight; 3F band gapped | MEASURED(A2, A3) heights (A3 keystone base 12.22 on the brick intrados; kept on the 12.13 crown, 0.09); width D3.2; keystone width S11 |
 | East downspouts | Y_local 5.00, 18.40, 31.92, 45.32, built at 5.065 / 18.400 / 32.035 / 45.320 (nudged +0.065 / 0 / +0.115 / 0 so each gooseneck clears the 0.93 console rhythm by 0.01 m; W mirror nudged -0.074 / 0 / -0.173 / 0 in its own u; S leaders +-0.121). Every leader steps out 0.20 in front of the belt (z 4.90-5.98); its gooseneck leaves the wall at 13.22-13.35 and runs under the fascia into the gutter (top 14.08) | positions MEASURED(D3.2 answer 1; FIT back-projection 4.92 / 31.93); nudge EST; belt jog MEASURED(S01 r_s01_beltL, S12) presence, offsets EST |
 | West face | EST mirror of the east schedule with tablets on all 14 F1 windows; centre door 1.80 m (bar 2.81-2.89, top 3.79) with a flush limestone surround at Y_local 25.16; landing 3.5 x 2.15 m + 4 m ramp running south, 1.8 m wide, rail | D3.5 (S15 ortho, S21 trim); schedule and door heights EST (no modern W photo, A2) |
 | North returns | one 1.68 m window column per floor at the NE (3.66 m, 0.99 piers) and NW (3.79 m) returns, same levels as the long faces, 1.20 m soldier tablet over each F1 window | MEASURED(A3 / S10) NE; NW EST mirror (A3); tablet width EST |
@@ -156,8 +168,9 @@
    1.60 at 2.14, portico 8.48 +- 0.12); r01 uses A3's 8.48 and keeps its own 1.62 / 2.15 (within 0.02 / 0.01).
 2. **Levels** (D2.2: water table 0.95, belt 5.23-5.73, F2 sill 6.65 on a slip sill, F2 head 9.24). Six photos show the
    F2 windows on the belt and the water table / F1 sill at ~1.40 (STACK). Resolved: A3 confirms both on 7 photos.
-3. **East portal and arch**: now A2 (7.12 m portal, 1.10 deep, 0.45 columns at +-1.10, 1.56 doors to 3.79; arch
-   6.65 / 10.68 / 12.13, keystone to 12.72). The r01-draft values (7.00 m, 0.60 deep, arch 10.65 / 12.10) are gone.
+3. **East portal and arch**: A2 plan (7.12 m portal, 1.10 deep, 0.45 columns at +-1.10, 1.56 doors to 3.79) with A3's
+   cornice top 5.38 and arch slip sill 6.48-6.60 / glazing 6.60 (arch spring 10.68, crown 12.13, keystone to 12.72).
+   The r01-draft values (7.00 m, 0.60 deep, arch 10.65 / 12.10) and A2's 5.73 cornice top / 6.65 sill are gone.
 4. **No east pavilion step.** Dossier answer 1 confirms the upper wall is flush; r01 has none.
 5. **West landing** shortened to the D3.5 extents (landing to -308.0, ramp to -312.0) and centred on the EST west door.
 6. **No chimney.** The 1923 photos (S04, S07) show a chimney / roof penthouse; D2/D4 say it is gone today.
@@ -190,3 +203,5 @@
 - S11's apparent brick under F2 near the portal: A3 explains it as foliage + a lamp post + an interior blind (closed).
 - Roof hood count/positions, bracket profile, E portal capitals and frieze reliefs, lettering font/size and the
   soldier-brick joint pattern (vertical joints, no radiating skewback joints) are EST.
+- E portal: the split of its 1.40 m entablature (S portico order assumed) and the limestone back wall / reveals are
+  EST; no photo resolves the area behind the columns (S07 is 1923 and blurred, S11 is screened by trees).

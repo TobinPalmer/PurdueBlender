@@ -106,7 +106,7 @@ Z = dict(
     tablet=(4.65, 4.91),        # soldier-brick tablets above F1 windows (MEASURED A3; D3.1 4.72-4.96)
     belt=(5.13, 5.73),          # belt course; top D2.2, thickness MEASURED(STACK) 0.59-0.63 (s01, s10)
     f2=(5.73, 8.40),            # MEASURED(STACK): sill ON the belt; head 8.05-8.66 on 5 photos (dossier 6.65-9.24)
-    arch_sill=6.65,             # MEASURED(A2) east stair-hall arch window sill (s07: ~1 m above the F2 sills)
+    arch_sill=6.60,             # MEASURED(A3) stair-hall arch glazing bottom on a 6.48-6.60 slip sill (A2 6.65)
     band3=(10.08, 10.31),       # 3F continuous sill band, projection 0.08
     f3=(10.31, 12.81),
     bed=(13.42, 13.66),         # bed mould, projection 0.10; brick frieze 13.66-14.17
@@ -630,7 +630,9 @@ def door(W, i, u, w, z_leaf, z_top, depth=0.30, lattice=None, grille=None, surro
 
 
 def arch_window(W, i, u):
-    """East stair-hall window: round head, 3 columns x 4 tiers + fanlight (D3.2); levels MEASURED(A2)."""
+    """East stair-hall window: round head, 3 columns x 4 tiers + fanlight (D3.2); levels MEASURED(A2, A3: sill
+    6.60 on a limestone slip sill 6.48-6.60, spring 10.68, glazed crown 12.13). A3 puts the keystone base on the brick
+    intrados at 12.22; r01 keeps it on the 12.13 crown of the opening (0.09, within A3's +-0.08 plus the frame)."""
     a, t, n, L = W.edge(i)
     R = ARCH_W / 2
     zb, zs = Z['arch_sill'], ARCH_SPRING
@@ -661,7 +663,7 @@ def arch_window(W, i, u):
     kw = 0.36                                      # MEASURED(S11) keystone 0.36 wide; MEASURED(A2) top 12.72 (EST flare)
     K.bm_profile_extrude(st, a, t, n, [(u - kw / 2, zs + R - 0.02), (u + kw / 2, zs + R - 0.02),
                                        (u + kw * 0.68, 12.72), (u - kw * 0.68, 12.72)], -0.02, 0.10, 0)
-    K.bm_box_oriented(st, a, t, n, u - R - 0.12, u + R + 0.12, zb - 0.16, zb, -0.02, 0.07)
+    K.bm_box_oriented(st, a, t, n, u - R - 0.12, u + R + 0.12, zb - 0.12, zb, -0.02, 0.07)   # A3 slip sill
 
 
 def louver(W, i, u):
@@ -1027,27 +1029,29 @@ def s_portico(W, i):
 
 
 def porch(W, i, u0, u1, D, piers, cols, panels=(), cap=0.28):
-    """Limestone porch / portal: piers (u_a,u_b,d_a,d_b), round columns (u,d,dia), entablature
-    capitals 3.65-4.08, architrave 4.08-4.46, frieze 4.46-5.23, cornice 5.23-5.73 (MEASURED D3.1);
-    `cap` = cornice-cap overhang beyond the frieze (S 0.28 D3.1, E 0.19 A2)."""
+    """Limestone east portal: piers (u_a,u_b,d_a,d_b), round columns (u,d,dia), entablature. A3: cornice top
+    5.38-5.50, abutting the 5.13-5.73 belt (A2 had 5.73); r01 uses the A3 S portico order heights (capitals
+    3.54-3.98, architrave 3.98-4.32, frieze 4.32-4.91, cornice 4.91-5.38; same order on both porticos EST).
+    S07 1923 crop (own, 10.46 px/m, base hidden by shrubs, EST): soffit ~3.98-4.07, entablature ~1.2-1.4 m.
+    `cap` = cornice-cap overhang beyond the frieze (E 0.19 A2)."""
     a, t, n, L = W.edge(i)
     st = W.part('stone')
     for (pa, pb, da, db) in piers:
-        K.bm_box_oriented(st, a, t, n, pa, pb, 0.0, 3.65, da, db)
+        K.bm_box_oriented(st, a, t, n, pa, pb, 0.0, 3.54, da, db)
         K.bm_box_oriented(st, a, t, n, pa - 0.04, pb + 0.04, 0.0, 0.32, max(-0.02, da - 0.04), db + 0.04)
-        K.bm_box_oriented(st, a, t, n, pa - 0.05, pb + 0.05, 3.65, 4.08, max(-0.02, da - 0.05), db + 0.05)
+        K.bm_box_oriented(st, a, t, n, pa - 0.05, pb + 0.05, 3.54, 3.98, max(-0.02, da - 0.05), db + 0.05)
     for (cu, cd, dia) in cols:
         c = Vector(a) + Vector(t) * cu + Vector(n) * cd
         bm_tube(st, (c.x, c.y, 0.32), (c.x, c.y, 3.50), dia / 2, dia * 0.87 / 2, 24)
         K.bm_box_oriented(st, a, t, n, cu - dia * 0.66, cu + dia * 0.66, 0.0, 0.32, cd - dia * 0.66, cd + dia * 0.66)
-        bm_tube(st, (c.x, c.y, 3.50), (c.x, c.y, 3.80), dia * 0.45, dia * 0.62, 24)
-        K.bm_box_oriented(st, a, t, n, cu - dia * 0.68, cu + dia * 0.68, 3.80, 4.08, cd - dia * 0.68, cd + dia * 0.68)
-    K.bm_box_oriented(st, a, t, n, u0, u1, 4.08, 4.46, -0.02, D)
-    K.bm_box_oriented(st, a, t, n, u0 + 0.03, u1 - 0.03, 4.46, 5.23, -0.02, D - 0.03)
-    K.bm_box_oriented(st, a, t, n, u0 - 0.10, u1 + 0.10, 5.23, 5.40, -0.02, D + 0.10)
-    K.bm_box_oriented(st, a, t, n, u0 - cap, u1 + cap, 5.40, 5.73, -0.02, D + cap)
-    for (p0, p1) in panels:
-        K.bm_box_oriented(st, a, t, n, p0, p1, 4.585, 5.105, D - 0.05, D + 0.01)
+        bm_tube(st, (c.x, c.y, 3.50), (c.x, c.y, 3.84), dia * 0.45, dia * 0.62, 24)
+        K.bm_box_oriented(st, a, t, n, cu - dia * 0.68, cu + dia * 0.68, 3.84, 3.98, cd - dia * 0.68, cd + dia * 0.68)
+    K.bm_box_oriented(st, a, t, n, u0, u1, 3.98, 4.32, -0.02, D)
+    K.bm_box_oriented(st, a, t, n, u0 + 0.03, u1 - 0.03, 4.32, 4.91, -0.02, D - 0.03)
+    K.bm_box_oriented(st, a, t, n, u0 - 0.10, u1 + 0.10, 4.91, 5.09, -0.02, D + 0.10)
+    K.bm_box_oriented(st, a, t, n, u0 - cap, u1 + cap, 5.09, 5.38, -0.02, D + cap)
+    for (p0, p1) in panels:                        # 0.34 tall, centred in the frieze (size EST)
+        K.bm_box_oriented(st, a, t, n, p0, p1, 4.445, 4.785, D - 0.05, D + 0.01)
 
 
 def portal_door_centres():
@@ -1121,6 +1125,19 @@ def main_block(A):
           cols=[(E_P - cu, cd, dia), (E_P + cu, cd, dia)],
           panels=[(u - 0.30, u + 0.30) for u in pdoors],   # D3.2: 3 small frieze reliefs (size EST)
           cap=PORTAL_CAP)
+    # Limestone back wall inside the portal up to the architrave soffit, door gaps cut out, stone reveal linings
+    # (EST, as the A3 S portico 'limestone back wall with stone door reveals'; S07 cannot resolve it).
+    a, t, n, _ = W.edge(eE)
+    st = W.part('stone')
+    xa, xb = E_P - hw + PORTAL_PIER, E_P + hw - PORTAL_PIER
+    phw = PORTAL_DOOR_W / 2
+    for s0, s1 in cut_gaps(xa, xb, [(u - phw, u + phw) for u in pdoors]):
+        K.bm_box_oriented(st, a, t, n, s0, s1, 0.0, 3.79, -0.02, 0.02)
+    K.bm_box_oriented(st, a, t, n, xa, xb, 3.79, 3.98, -0.02, 0.02)
+    for u in pdoors:
+        K.bm_box_oriented(st, a, t, n, u - phw, u - phw + 0.008, 0.0, 3.79, -0.24, 0.02)
+        K.bm_box_oriented(st, a, t, n, u + phw - 0.008, u + phw, 0.0, 3.79, -0.24, 0.02)
+        K.bm_box_oriented(st, a, t, n, u - phw, u + phw, 3.79 - 0.008, 3.79, -0.24, 0.02)
     # --- West: EST mirror of the east bay grid (D3.5); centre door with flush limestone surround (D3.5)
     for u in E_S + E_N:
         window(W, eW, wu(u), *Z['f1'], E_WIN_W, rows=2)

@@ -1,5 +1,5 @@
 {
- "elapsed_s": 0.8,
+ "elapsed_s": 0.9,
  "objects": [
   {
    "name": "AssetRoot",
@@ -181,8 +181,8 @@
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 6730,
-   "faces": 4923,
+   "verts": 6842,
+   "faces": 5007,
    "mats": [
     "MTHW_SP_Stone"
    ]
