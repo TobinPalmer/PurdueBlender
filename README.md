@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **85 / 232 buildings verified 10/10 (147 remaining).** Tobin: **71 / 116** (45 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **86 / 232 buildings verified 10/10 (146 remaining).** Tobin: **72 / 116** (44 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **71** | **45** | 61.2% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **72** | **44** | 62.1% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **85** | **147** | **36.6%** |
+| **All campus buildings** | **232** | **86** | **146** | **37.1%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -178,7 +178,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Rossen | Remaining |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | Remaining |
-| 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | [8.6/10 ext · 8.35/10 int (r01)](audit/massing_house_1089875810_8c9b95d/second_pass/review_r01/result.json) |
+| 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_1089875810_8c9b95d/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_1089875810_8c9b95d/) |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Rossen | Remaining |
 | 141 | [Jimmy John's](modular/buildings/massing_jimmy_john_s_12edba1.blend) | Tobin | **[10.0/10 (r01)](audit/massing_jimmy_john_s_12edba1/second_pass/review_r01/result.json)** · [Gallery](finished_buildings/massing_jimmy_john_s_12edba1/) |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Rossen | Remaining |
@@ -190,11 +190,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Rossen | Remaining |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | [8.85/10 ext · 8.2/10 int (r01)](audit/owen_hall/second_pass/review_r01/result.json) |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Rossen | Remaining |
-| 151 | [Slayter Center for Performing Arts](modular/buildings/massing_slayter_center_for_performing_arts_f45259b.blend) | Tobin | In progress |
+| 151 | [Slayter Center for Performing Arts](modular/buildings/massing_slayter_center_for_performing_arts_f45259b.blend) | Tobin | [8.9/10 ext · 7.65/10 int (r02)](audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/review_r02/result.json) |
 | 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Rossen | Remaining |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/massing_hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | In progress |
 | 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Rossen | Remaining |
-| 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | Remaining |
+| 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | In progress |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Rossen | Remaining |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | Remaining |
 | 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | **[10.0/10 (r03)](audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/) |

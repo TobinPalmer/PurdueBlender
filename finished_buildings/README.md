@@ -89,3 +89,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Harrison Street Parking Garage (PGH, 719 Clinic Dr.) | `massing_harrison_street_parking_garage_823c7d2` | `r02` | 11 |
 | Duhme (Ophelia) Residence Hall (DUHM, Windsor Halls) | `massing_duhme_ophelia_residence_hall_1bb4e9c` | `r04` | 11 |
 | Campus Edge on Pierce (134 Pierce St.) | `massing_campus_edge_343e3d8` | `r03` | 11 |
+| Stewart Cooperative House (SOST, 800 Northwestern Ave.) | `massing_house_1089875810_8c9b95d` | `r02` | 11 |
