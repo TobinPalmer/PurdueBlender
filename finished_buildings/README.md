@@ -57,4 +57,5 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Horticulture Building (HORT, 625 Agriculture Mall Dr.) | `horticulture_building` | `revision_r02` | 8 |
 | Franklin Levering Cary Quadrangle South (CQS, 1016 W. Stadium Ave.) | `massing_cary_quadrangle_south_cqs_7ee2283` | `revision_r02` | 8 |
 | Frieda Parker Hall (PKRF, 401 N. Russell St.) | `frieda_parker_hall` | `revision_r02` | 8 |
+| Morgan J. Burke Boilermaker Aquatic Center (AQUA, 355 N. Martin Jischke Dr.) | `morgan_j_burke_boilermaker_aquatic_center` | `revision_r02` | 8 |
 | Alpha Chi Rho Fraternity — Alpha Phi Chapter (27 N. Russell St.) | `massing_alpha_chi_rho_0cb591a` | `revision_r02` | 8 |
