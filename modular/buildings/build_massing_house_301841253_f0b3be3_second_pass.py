@@ -3174,16 +3174,16 @@ def main():
     scene = bpy.context.scene
     scene.name = SCENE_NAME
     scene.render.engine = "CYCLES"
-    # Preserve exact local coordinate metadata from baseline blend!
+    # World-space massing asset: AssetRoot placed directly at campus XY origin!
     scene["placement_origin_xy_m"] = PLACEMENT_ORIGIN_XY
-    scene["coordinate_frame"] = "local; master placement marker supplies XY origin"
+    scene["coordinate_frame"] = "world; AssetRoot translated to campus XY origin"
 
     col = bpy.data.collections.new(COLLECTION_NAME)
     scene.collection.children.link(col)
 
     root = bpy.data.objects.new(ROOT_NAME, None)
     root.empty_display_type = "PLAIN_AXES"
-    root.location = (0.0, 0.0, 0.0)
+    root.location = (PLACEMENT_ORIGIN_XY[0], PLACEMENT_ORIGIN_XY[1], 0.0)
     col.objects.link(root)
 
     textures = create_packed_textures()

@@ -1,0 +1,40 @@
+{
+  "building_id": "massing_university_street_parking_garage_pgu_be81bec",
+  "rank": 79,
+  "verifier": "verifier-1",
+  "asset_sha256": "0ab2aa32de1b64339e40615ff9b1b8c3f5ad0078f71d91889a4b33e6899f315d",
+  "passed": true,
+  "xy_error_m": 0.223,
+  "rotation_err_deg": -0.029,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 260 (PGU, 201 N University St) & Esri aerial; wall center err 0.223m (all 4 octagonal stair towers aligned), rot -0.03 deg (-1.58 deg), clean Z_min=0.000m flush, public roads >=4.88m (W edge meets intentional vehicle ENTER/EXIT garage lane), neighbors >=15.3m clear. Placement (-303.866, -72.763) verified; recommend clearing stale manifest.json master_visibility=superseded.",
+  "findings": {
+    "collection_verified": "Asset_massing_university_street_parking_garage_pgu_be81bec",
+    "mesh_object_count": 6,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -303.865845,
+      -72.763428,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 2e-06,
+    "evaluated_world_bounds_m": [
+      [
+        -346.3932,
+        -262.4438
+      ],
+      [
+        -122.6781,
+        -24.7626
+      ],
+      [
+        0.0,
+        20.87
+      ]
+    ],
+    "manifest_metadata_note": "Clear stale master_visibility='superseded' in manifest.json; asset is active & visible in purdue_campus_master.blend.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; all 4 octagonal stair towers and concrete decks align cleanly to GIS/aerial and ground flush at Z=0.0."
+  }
+}

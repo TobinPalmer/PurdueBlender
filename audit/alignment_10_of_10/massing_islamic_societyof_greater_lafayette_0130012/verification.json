@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_islamic_societyof_greater_lafayette_0130012",
+  "rank": 87,
+  "verifier": "verifier-1",
+  "asset_sha256": "deedef827921e73c4d02bfa65a3c7c5b86d5d096ce21a78b732dea240ddef8bc",
+  "passed": true,
+  "xy_error_m": 0.169,
+  "rotation_err_deg": -0.01,
+  "z_min_m": 0.0,
+  "overlap_clear": false,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (ISGL / SOMSA, 1022 First St, NE corner Russell & First): verified against Purdue GIS FID 771 & Esri aerial (Z=5m err 0.169m, 98.9% <=0.30m, main walls 0.001m, authentic SW domed gazebo matches aerial; rot -0.01 deg at -1.75 deg), clean Z_min=0.000m flush, roads >=4.17m clear. Linked in master; master cleanup required by @integrator to hide legacy OSM gazebo cube Asset_massing_house_1089328580_bcd08c0.",
+  "findings": {
+    "collection_verified": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+    "mesh_object_count": 60,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -444.9937,
+        -418.6686
+      ],
+      [
+        -227.3216,
+        -202.6094
+      ],
+      [
+        0.0,
+        9.65
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 98.9,
+    "road_clearance_min_m": 4.17,
+    "integrator_action_required": "Hide/exclude legacy OSM cube Asset_massing_house_1089328580_bcd08c0 (4.23 m2 overlap at SW domed gazebo) in purdue_campus_master.blend.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; main mosque and SW domed gazebo align tightly to GIS FID 771 / Esri aerial and sit flush at Z=0.0."
+  }
+}

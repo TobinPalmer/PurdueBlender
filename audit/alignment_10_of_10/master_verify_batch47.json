@@ -1,0 +1,124 @@
+{
+  "verification": {
+    "status": "PASS",
+    "date": "2026-12-08",
+    "blender_version": "5.3.0",
+    "asset_count": 1994,
+    "building_count": 1993,
+    "detailed_asset_count": 110,
+    "master_placement_markers": 110,
+    "library_count": 837,
+    "missing_library_count": 0,
+    "verified_10_of_10_integrated_count": 76,
+    "pgsc_garage_master_override": {
+      "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
+      "status": "PASS"
+    },
+    "errors": []
+  },
+  "checked": {
+    "mackey_arena": {
+      "collection": "Asset_mackey_arena",
+      "library_filepath": "//modular\\buildings\\mackey_arena.blend",
+      "marker_loc": [
+        -209.59,
+        671.8375,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -273.8309,
+          -143.5567
+        ],
+        [
+          597.9085,
+          811.3704
+        ],
+        [
+          0.0,
+          28.5269
+        ]
+      ]
+    },
+    "massing_university_street_parking_garage_pgu_be81bec": {
+      "collection": "Asset_massing_university_street_parking_garage_pgu_be81bec",
+      "library_filepath": "//modular\\buildings\\massing_university_street_parking_garage_pgu_be81bec.blend",
+      "marker_loc": [
+        -303.8658,
+        -72.7634,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -346.3932,
+          -262.4438
+        ],
+        [
+          -122.6781,
+          -24.7626
+        ],
+        [
+          0.0,
+          20.87
+        ]
+      ]
+    },
+    "massing_marc_and_sharon_hagle_hall_hagl_071ffd6": {
+      "collection": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+      "library_filepath": "//modular\\buildings\\massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -451.0702,
+          -416.206
+        ],
+        [
+          -50.7057,
+          -19.8207
+        ],
+        [
+          -0.38,
+          19.34
+        ]
+      ]
+    },
+    "massing_house_301841253_f0b3be3": {
+      "collection": "Asset_massing_house_301841253_f0b3be3",
+      "library_filepath": "//modular\\buildings\\massing_house_301841253_f0b3be3.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -297.3516,
+          -267.6716
+        ],
+        [
+          326.1346,
+          366.0006
+        ],
+        [
+          -3.05,
+          13.35
+        ]
+      ]
+    },
+    "massing_islamic_societyof_greater_lafayette_0130012": {
+      "collection": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+      "library_filepath": "//modular\\buildings\\massing_islamic_societyof_greater_lafayette_0130012.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -444.9937,
+          -418.6686
+        ],
+        [
+          -227.3216,
+          -202.6094
+        ],
+        [
+          0.0,
+          9.65
+        ]
+      ]
+    }
+  }
+}

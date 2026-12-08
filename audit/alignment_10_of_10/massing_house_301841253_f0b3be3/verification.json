@@ -1,0 +1,38 @@
+{
+  "building_id": "massing_house_301841253_f0b3be3",
+  "rank": 83,
+  "verifier": "verifier-1",
+  "asset_sha256": "43f1f7ecda2865819bd0452f0951fe72c3395d1cfaec593493582f81eb63d143",
+  "passed": true,
+  "xy_error_m": 0.025,
+  "rotation_err_deg": -0.22,
+  "z_min_m": -3.05,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED 445.9m world-origin displacement (was at campus origin 0,0 on WALC): translated world-space .blend to Purdue GIS FID 792 (Alpha Gamma Rho / SOAGR, 607 N University St) & Esri aerial; fresh-open verified Z=2m wall err 0.025m (Z=5m 0.66m incl. S chimney bay), rot -0.22 deg, portico/sign/steps flush Z=0.00m (intentional walkable basement Z=-3.05..0.00m), roads >=2.00m & neighbors >16m clear. Recommend @integrator refresh manifest.json bounds_world_m and fresh-open verify master.",
+  "findings": {
+    "collection_verified": "Asset_massing_house_301841253_f0b3be3",
+    "mesh_object_count": 8,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "fix_verified_fresh_open": true,
+    "evaluated_world_bounds_m": [
+      [
+        -297.3516,
+        -267.6716
+      ],
+      [
+        326.1346,
+        366.0006
+      ],
+      [
+        -3.05,
+        13.35
+      ]
+    ],
+    "road_clearance_min_m": 2.0,
+    "subgrade_note": "Intentional walkable basement level (Z=-3.05..0.00m); Georgian portico, brick monument sign, patio walls, and NW entry steps sit dead-flush at Z=0.00m.",
+    "integrator_action_required": "Refresh manifest.json bounds_world_m and save fresh-open master neighborhood verification render (asset moved 445.9m from (0,0) to 607 N University St).",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; fixed footprint locks cleanly onto GIS FID 792 and Esri aerial at 607 N University St with clean Z=0.0 grounding."
+  }
+}

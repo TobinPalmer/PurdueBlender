@@ -1,0 +1,121 @@
+{
+  "building_id": "massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "rank": "R81",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+  "collection_name": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "asset_sha256": "97bedff3b4ccbf7afa0cc9bf5647c20c992efb3c822156859a3c42f2f340bf96",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 430,
+    "bldg_abbr": "HAGL",
+    "address": "1091 3rd Street, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -450.138,
+        -416.272
+      ],
+      [
+        -50.595,
+        -21.862
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -433.205,
+      -36.229
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -432.849,
+      -36.527
+    ],
+    "gis_area_m2": 845.7,
+    "gis_dominant_heading_deg": -1.682
+  },
+  "master_placement_check": {
+    "placement_empty": null,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+    "collection_name": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -433.164,
+    -36.175
+  ],
+  "after_world_xy_centroid_m": [
+    -433.164,
+    -36.175
+  ],
+  "before_world_bounds_m": [
+    [
+      -451.07,
+      -416.206
+    ],
+    [
+      -50.706,
+      -19.821
+    ],
+    [
+      -0.38,
+      19.34
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -451.07,
+      -416.206
+    ],
+    [
+      -50.706,
+      -19.821
+    ],
+    [
+      -0.38,
+      19.34
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -450.123,
+      -416.206
+    ],
+    [
+      -50.701,
+      -21.648
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 0.068,
+  "structural_wall_vs_gis_center_err_m": 0.068,
+  "model_heading_deg": -1.68,
+  "rotation_err_deg": 0.05,
+  "z_min_m": -0.38,
+  "z_max_m": 19.34,
+  "ground_elevation_notes": "Limestone base walls, curved NW glass rotunda showcasing Worlds Largest Drum, and all doorways sit dead-flush at Z=0.00m. Evaluated Z_min=-0.380m is solely intentional below-grade foundation skirt on HAGL_Exterior_Shell (-0.38m) and stair footings (-0.24m).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 3.59,
+    "nearest_road": "East service alley (3.59m clear, matching GIS 3.64m); Russell St W & 3rd St N >8m clear",
+    "nearest_neighbors": [
+      {
+        "id": "massing_house_301836571_50b7700",
+        "min_dist_m": 15.3,
+        "overlap": false
+      },
+      {
+        "id": "bechtel_innovation_design_center_bidc",
+        "min_dist_m": 18.54,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/ground_elevation_check.png"
+  },
+  "notes": "All structural walls, curved NW drum rotunda, west entrance notch, and south bay match Purdue GIS FID 430 and Esri aerial within <=0.21m (93.7% slice <=0.30m; minor NE projecting canopy/plaza columns visible on aerial). World-space collection linked cleanly in master; zero overlaps."
+}

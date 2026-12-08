@@ -181,9 +181,15 @@ def apply_manifest_updates(
     manifest: dict,
     verifications: dict[str, dict],
     snapshot_by_id: dict[str, dict],
+    supersede_map: dict[str, str] | None = None,
 ) -> list[str]:
     by_id = {a["id"]: a for a in manifest["assets"]}
     updated: list[str] = []
+    for sid, reason in (supersede_map or {}).items():
+        rec = by_id.get(sid)
+        if rec is not None and rec.get("master_visibility") != reason:
+            rec["master_visibility"] = reason
+            updated.append(sid)
     for bid, v in verifications.items():
         rec = by_id.get(bid)
         if rec is None:
@@ -217,9 +223,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--message", "-m", required=True, help="Commit message")
     ap.add_argument("--extra", nargs="*", default=[], help="Extra repo-relative paths to stage (e.g. .blend, master, scripts)")
+    ap.add_argument("--supersede", nargs="*", default=[], help="Mark manifest assets as superseded: <asset_id>=<reason>")
+    ap.add_argument("--note-override", nargs="*", default=[], help="Override README note for a bid: <bid>::<text>")
     ap.add_argument("--no-push", action="store_true", help="Create commit without pushing")
     ap.add_argument("bids", nargs="+", help="Verified building IDs")
     args = ap.parse_args()
+
+    note_overrides: dict[str, str] = {}
+    for item in args.note_override:
+        k, v = item.split("::", 1)
+        note_overrides[k] = v
+
+    supersede_map: dict[str, str] = {}
+    for item in args.supersede:
+        k, v = item.split("=", 1)
+        supersede_map[k] = v
 
     # 1. Load & validate all verification.json records
     verifications: dict[str, dict] = {}
@@ -230,6 +248,9 @@ def main() -> None:
         v = json.loads(vp.read_text(encoding="utf-8"))
         if not v.get("passed"):
             raise RuntimeError(f"Building {bid} has passed != true in {vp}")
+        if bid in note_overrides:
+            v = dict(v)
+            v["readme_notes"] = note_overrides[bid]
         verifications[bid] = v
 
     snapshot_by_id: dict[str, dict] = {}
@@ -256,7 +277,7 @@ def main() -> None:
     new_remote_readme, verified_total, total, updated_bids = apply_readme_alignment_updates(
         remote_readme, verifications
     )
-    manifest_updates = apply_manifest_updates(remote_manifest, verifications, snapshot_by_id)
+    manifest_updates = apply_manifest_updates(remote_manifest, verifications, snapshot_by_id, supersede_map)
     new_manifest_text = json.dumps(remote_manifest, indent=2)
 
     # Also update local working-tree README.md (preserving any local Section 1 edits!) and modular/manifest.json

@@ -16327,16 +16327,16 @@
       "object_count": 111,
       "bounds_world_m": [
         [
-          -273.83094787597656,
-          -143.55667877197266
+          -273.8309,
+          -143.5567
         ],
         [
-          597.9084930419922,
-          811.370361328125
+          597.9085,
+          811.3704
         ],
         [
           0.0,
-          28.526880264282227
+          28.5269
         ]
       ],
       "exterior_bounds_world_m": [
@@ -44878,7 +44878,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded_by_massing_islamic_societyof_greater_lafayette_0130012"
     },
     {
       "id": "massing_house_1089873412_fa01af5",
@@ -83888,7 +83889,8 @@
           0.0,
           10.0
         ]
-      ]
+      ],
+      "master_visibility": "superseded_by_mackey_arena"
     },
     {
       "id": "massing_house_256639576_9afc35e",
@@ -90443,16 +90445,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -295.76849365234375,
-          -270.732421875
+          -16.98,
+          12.7
         ],
         [
-          327.5902099609375,
-          364.41107177734375
+          -19.866,
+          20.0
         ],
         [
-          0.0,
-          16.0
+          -3.05,
+          13.35
         ]
       ],
       "exterior_bounds_world_m": [
@@ -130911,16 +130913,16 @@
       "object_count": 3,
       "bounds_world_m": [
         [
-          -441.9336853027344,
-          -419.0837707519531
+          -444.9937,
+          -418.6686
         ],
         [
-          -225.12615966796875,
-          -201.3453369140625
+          -227.3216,
+          -202.6094
         ],
         [
           0.0,
-          8.149999618530273
+          9.65
         ]
       ],
       "exterior_bounds_world_m": [
@@ -132810,16 +132812,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -451.5719,
-          -416.1238
+          -451.0702,
+          -416.206
         ],
         [
-          -50.7448,
-          -19.3621
+          -50.7057,
+          -19.8207
         ],
         [
-          0.0,
-          15.1
+          -0.38,
+          19.34
         ]
       ],
       "exterior_bounds_world_m": [
@@ -141433,16 +141435,16 @@
       "object_count": 110,
       "bounds_world_m": [
         [
-          -346.3931655536945,
-          -262.443824733382
+          -346.3932,
+          -262.4438
         ],
         [
-          -122.67808735294557,
-          -24.76262867374635
+          -122.6781,
+          -24.7626
         ],
         [
           0.0,
-          20.8700008392334
+          20.87
         ]
       ],
       "exterior_bounds_world_m": [
@@ -141493,8 +141495,7 @@
           20.8700008392334
         ]
       ],
-      "local_coordinates": true,
-      "master_visibility": "superseded by detailed university_street_parking_garage_pgu"
+      "local_coordinates": true
     },
     {
       "id": "massing_utility_plant_office_facility_e219ef5",

@@ -1,0 +1,125 @@
+{
+  "building_id": "massing_house_301841253_f0b3be3",
+  "rank": "R83",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_house_301841253_f0b3be3.blend",
+  "collection_name": "Asset_massing_house_301841253_f0b3be3",
+  "asset_sha256": "43f1f7ecda2865819bd0452f0951fe72c3395d1cfaec593493582f81eb63d143",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 792,
+    "bldg_abbr": "SOAGR",
+    "address": "607 N University Street, West Lafayette, IN 47906",
+    "gis_bbox_world_xy_m": [
+      [
+        -295.655,
+        -270.992
+      ],
+      [
+        328.839,
+        364.572
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -283.323,
+      346.706
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -282.831,
+      346.846
+    ],
+    "gis_area_m2": 662.7,
+    "gis_dominant_heading_deg": 0.22
+  },
+  "master_placement_check": {
+    "placement_empty": null,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_house_301841253_f0b3be3.blend",
+    "collection_name": "Asset_massing_house_301841253_f0b3be3",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -2.875,
+    0.005
+  ],
+  "after_world_xy_centroid_m": [
+    -283.247,
+    346.006
+  ],
+  "before_world_bounds_m": [
+    [
+      -16.98,
+      12.7
+    ],
+    [
+      -19.866,
+      20.0
+    ],
+    [
+      -3.05,
+      13.35
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -297.352,
+      -267.672
+    ],
+    [
+      326.135,
+      366.001
+    ],
+    [
+      -3.05,
+      13.35
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -295.772,
+      -270.722
+    ],
+    [
+      327.591,
+      364.421
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 445.929,
+  "structural_wall_vs_gis_center_err_m": 0.704,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": 0.22,
+  "z_min_m": -3.05,
+  "z_max_m": 13.35,
+  "ground_elevation_notes": "Exterior Georgian portico, brick monument sign (ALPHA GAMMA RHO), patio walls, and NW entry steps sit dead-flush at Z=0.00m. Evaluated Z_min=-3.050m is solely the intentional modeled walkable Basement level.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 1.8,
+    "nearest_road": "North parking driveway (1.80m clear of site trim / 3.26m from GIS walls); N University St E & 7th St S >8m clear",
+    "nearest_neighbors": [
+      {
+        "id": "massing_house_301841252_e4f8f05",
+        "min_dist_m": 16.11,
+        "overlap": false
+      },
+      {
+        "id": "massing_house_301841250_d63b09a",
+        "min_dist_m": 17.79,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [
+    "CRITICAL WORLD-ORIGIN FIX: Asset_massing_house_301841253_f0b3be3 is linked directly in purdue_campus_master.blend scene tree (world-space massing, no Placement_ empty), but second-pass build had placed AssetRoot_massing_house_301841253_f0b3be3 at (0,0,0), piling Alpha Gamma Rho onto Centennial Mall/WALC 445.3m from 607 N University St.",
+    "Translated AssetRoot_massing_house_301841253_f0b3be3.location from (0.0, 0.0, 0.0) to (-280.37159729003906, 346.0006408691406, 0.0) inside modular/buildings/massing_house_301841253_f0b3be3.blend (moving all 50 parented meshes & interior lights cleanly into campus world space while preserving collection name & hierarchy), saved and fresh-reopen verified in Blender 5.3.",
+    "Updated modular/buildings/build_massing_house_301841253_f0b3be3_second_pass.py to set root.location = (PLACEMENT_ORIGIN_XY[0], PLACEMENT_ORIGIN_XY[1], 0.0) so future rebuilds preserve world-space placement."
+  ],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "fixed_and_verified",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301841253_f0b3be3/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301841253_f0b3be3/ground_elevation_check.png"
+  },
+  "notes": "After world-space translation to (-280.3716, +346.0006, 0.0), AGR_Ext_Brick_Shell locks directly onto Purdue GIS FID 792 (607 N University St) and Esri World Imagery (X=[-295.77,-270.72] vs GIS [-295.66,-270.99]; Y_N=364.42 vs 364.57; south main wall 328.49 vs 328.84 + 0.9m chimney bay), 0 overlaps with WALC/roads/neighbors. Recommend @integrator refresh manifest.json bounds_world_m."
+}

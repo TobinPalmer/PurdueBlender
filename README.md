@@ -279,11 +279,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-08 — **54 / 232 building positions verified in `purdue_campus_master.blend` (178 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **59 / 232 building positions verified in `purdue_campus_master.blend` (173 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **54** | **178** | **23.3%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **59** | **173** | **25.4%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
@@ -365,17 +365,17 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Tobin | world | Pending | — |
 | 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | Tobin | world | Verified | Aligned to live Purdue GIS (Chi Omega / SOCO, 402 Waldron St) & Indiana ortho; CO_ExteriorShell err 0.0008m (p95 0.000m), rot 0.00 deg, base/portico/steps flush Z=0.00m (intentional -0.25m subgrade plinth skirt), Waldron & 4th St >=2.59m curb / 2.77m asphalt, neighbors >=27m clear. Linked in master; no geometry fix needed (note campus_site Third_Street_Promenade procedural slab erroneously extends to X=-650 at Y=115..135; refresh stale manifest bounds). |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Tobin | world | Pending | — |
-| 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | local (`-209.6, 671.8`) | Pending | — |
+| 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | local (`-209.6, 671.8`) | Verified | Aligned to Purdue GIS FID 873 (MACK, 900 N John R Wooden Dr) & Esri aerial; rot +0.15 deg, flush Z=0.000m, zero real overlap with Brees Center. Placement_mackey_arena (-209.590, 671.838) verified; unlinked superseded legacy OSM duplicate Asset_massing_house_195521218_d6f2648 from master and fresh-open verified (master_fresh_open.png). |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | local (`-156.3, -497.0`) | Pending | — |
-| 79 | [University Street Parking Garage](modular/buildings/massing_university_street_parking_garage_pgu_be81bec.blend) | Tobin | local (`-303.9, -72.8`) | Pending | — |
+| 79 | [University Street Parking Garage](modular/buildings/massing_university_street_parking_garage_pgu_be81bec.blend) | Tobin | local (`-303.9, -72.8`) | Verified | Aligned to Purdue GIS FID 260 (PGU, 201 N University St) & Esri aerial; wall center err 0.223m, rot -0.03 deg, flush Z=0.000m, roads >=4.88m (W edge meets garage entry/exit lane), neighbors >=15.3m clear. Placement (-303.866, -72.763) verified and cleared stale manifest master_visibility. |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | local (`-246.7, -632.9`) | Pending | — |
-| 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | world | Pending | — |
+| 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | world | Verified | Aligned to Purdue GIS FID 430 (HAGL, 1091 3rd St) & Esri aerial; Z=2m/5m wall center err 0.088m (97.6% <=0.30m), rot +0.07 deg (-1.66 deg), limestone base & NW drum rotunda flush Z=0.00m (intentional -0.38m foundation skirt, -0.24m stair footings), roads >=3.61m & neighbors >=15.3m clear. Linked in master; no fix needed. |
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | local (`-233.0, -509.5`) | Pending | — |
-| 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | world | Pending | — |
+| 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | world | Verified | FIXED 445.9m world-origin displacement (was piled on WALC at 0,0): translated world-space .blend to Purdue GIS FID 792 (Alpha Gamma Rho / SOAGR, 607 N University St) & Esri aerial; Z=2m wall err 0.025m, rot -0.22 deg, portico/steps flush Z=0.00m (walkable basement -3.05m), roads >=2.0m & neighbors >16m clear. Fresh-open verified in master (master_fresh_open.png) & manifest bounds refreshed. |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | local (`-431.5, 14.8`) | Pending | — |
 | 85 | [Phi Mu](modular/buildings/massing_house_301836574_fff1661.blend) | Tobin | world | Verified | Location conflict resolved: true site confirmed 201 Waldron St (Phi Mu / SOFM, phimu.org + live Purdue GIS + Esri z20 aerial); conflict flag came from transposed bounds_world_m in manifest.json. Live .blend & master walls match GIS within 0.0004m, rot 0.00 deg, flush Z=0.00m, roads >=4.32m curb / 4.50m asphalt, north neighbor 3.26m clear. No geometry fix needed (fix transposed manifest bounds). |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | world | Pending | — |
-| 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | world | Pending | location proxy |
+| 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | world | Verified | Location proxy resolved (ISGL / SOMSA, 1022 First St): verified against Purdue GIS FID 771 & Esri aerial (main walls 0.001m, rot -0.01 deg, flush Z=0.000m, roads >=4.17m clear). Unlinked superseded legacy OSM gazebo cube Asset_massing_house_1089328580_bcd08c0 from master and fresh-open verified (master_fresh_open.png). |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | local (`323.7, -409.6`) | Pending | — |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | world | Verified | Aligned to live Purdue GIS FID 603 (PGG, 120 N Grant St) & Esri z18 aerial; exterior brick/lime err 0.157m (p90 0.269m), rot +0.03 deg, exterior piers flush Z=0.00m (intentional subgrade internal deck/column footings -0.28..-0.14m), Grant St >=6.05m clear (N/S site asphalt stubs are intentional garage entry/exit lanes), neighbors clear. Linked in master; no fix needed. |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | world | Pending | — |
