@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **63 / 232 buildings verified 10/10 (169 remaining).** Tobin: **58 / 116** (58 remaining, incl. user-handled R1 WALC). Tobin Mac: **5 / 35** (30 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **64 / 232 buildings verified 10/10 (168 remaining).** Tobin: **59 / 116** (57 remaining, incl. user-handled R1 WALC). Tobin Mac: **5 / 35** (30 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **58** | **58** | 50.0% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **59** | **57** | 50.9% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **5** | **30** | 14.3% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **63** | **169** | **27.2%** |
+| **All campus buildings** | **232** | **64** | **168** | **27.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -151,7 +151,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | **[10.0/10 (r02)](audit/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/) |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | Remaining |
-| 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | In progress |
+| 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301840869_1b80ace/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301840869_1b80ace/) |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Rossen | Remaining |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | **[10.0/10 (r02)](audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_wiley_dining_court_wdct_8a6c669/) |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | Remaining |
@@ -173,7 +173,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Rossen | Remaining |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | In progress |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | Remaining |
-| 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | Remaining |
+| 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | In progress |
 | 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Rossen | Remaining |
 | 141 | [Jimmy John's](modular/buildings/massing_jimmy_john_s_12edba1.blend) | Tobin | Remaining |
 | 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Rossen | Remaining |

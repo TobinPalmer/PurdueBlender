@@ -67,3 +67,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Virginia C. Meredith Residence Hall (MRDH, 201 N. Russell St.) | `massing_meredith_hall_4bb4188` | `revision_r02` | 8 |
 | Birck Nanotechnology Center (BRK, 1205 Mitch Daniels Blvd.) | `birck_nanotechnology_center` | `revision_r03` | 8 |
 | Ernest C. Young Hall (YONG, 155 S. Grant St.) | `massing_young_hall_yong_cae1b95` | `revision_r02` | 8 |
+| Sigma Kappa Sorority (Phi Chapter, 427 N. Russell St.) | `massing_house_301840869_1b80ace` | `revision_r03` | 8 |
