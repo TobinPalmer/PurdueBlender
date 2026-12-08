@@ -1,0 +1,37 @@
+{
+  "building_id": "lambert_fieldhouse",
+  "rank": 93,
+  "verifier": "verifier-2",
+  "asset_sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+  "passed": true,
+  "xy_error_m": 0.343,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 597 (LAMB, 800 W Stadium Ave) & Esri z18 aerial; main walls match GIS within 0.025m X / 0.34m center (south entry steps, median GIS vert dist 0.019m), rot 0.00 deg, flush Z=0.00m, roads >=7.21m curb / 7.39m asphalt / 10.49m bike lane, neighbors clear (Mackey 19m, CQE 25.9m). Placement_lambert_fieldhouse (-190.035, 531.692) verified; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_lambert_fieldhouse",
+      "standalone_shifted_bounds_x": [-241.6136, -138.4632],
+      "standalone_shifted_bounds_y": [482.7041, 578.8796],
+      "standalone_bounds_z": [0.0, 21.6083],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_flags": [],
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "fid": 597,
+      "bldg_abbr": "LAMB",
+      "address": "800 W Stadium Avenue",
+      "gis_bbox_x": [-239.6909, -140.3796],
+      "gis_bbox_y": [484.7722, 578.6117],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.356,
+      "gis_verts_median_dist_to_wall_m": 0.019,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms limestone plinth, south headhouse steps, and west entrance meet Z=0.0 flush.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=7.39m, curb >=7.21m, bike lane >=10.49m; neighbors Mackey (19.0m N) and CQE (25.9m W) cleanly clear."
+  }
+}

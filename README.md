@@ -279,11 +279,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-08 — **45 / 232 building positions verified in `purdue_campus_master.blend` (187 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **50 / 232 building positions verified in `purdue_campus_master.blend` (182 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **45** | **187** | **19.4%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **50** | **182** | **21.6%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
@@ -377,15 +377,15 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | world | Pending | — |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | world | Pending | location proxy |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | local (`323.7, -409.6`) | Pending | — |
-| 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | world | Pending | — |
+| 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | world | Verified | Aligned to live Purdue GIS FID 603 (PGG, 120 N Grant St) & Esri z18 aerial; exterior brick/lime err 0.157m (p90 0.269m), rot +0.03 deg, exterior piers flush Z=0.00m (intentional subgrade internal deck/column footings -0.28..-0.14m), Grant St >=6.05m clear (N/S site asphalt stubs are intentional garage entry/exit lanes), neighbors clear. Linked in master; no fix needed. |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | world | Pending | — |
-| 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | local (`-493.9, 14.1`) | Pending | — |
+| 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | local (`-493.9, 14.1`) | Verified | Aligned to live Purdue GIS FID 405 (BCC, 1100 3rd St) & Esri z19 aerial; BCC_Exterior err 0.03m X / 0.43m total (projecting south portal planters), rot +0.19 deg, flush Z=0.00m, roads >=5.05m curb / 5.23m asphalt, zero wall overlap with Winifred Parker (5.19m clear) & neighbors. Placement_black_cultural_center (-493.868, 14.068) verified; no fix needed. |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | world | Pending | — |
-| 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | local (`-190.0, 531.7`) | Pending | — |
+| 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | local (`-190.0, 531.7`) | Verified | Aligned to live Purdue GIS FID 597 (LAMB, 800 W Stadium Ave) & Esri z18 aerial; main walls match GIS within 0.025m X / 0.34m center (south entry steps, median GIS vert dist 0.019m), rot 0.00 deg, flush Z=0.00m, roads >=7.21m curb / 7.39m asphalt / 10.49m bike lane, neighbors clear (Mackey 19m, CQE 25.9m). Placement_lambert_fieldhouse (-190.035, 531.692) verified; no fix needed. |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | world | Pending | location proxy |
-| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | world | Pending | — |
+| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | world | Verified | Aligned to live Purdue GIS FID 657 (SOBSF, 200 N Russell St) & Esri z19 aerial; Ext_Walls err 0.405m (Z=2-5m wall 0.106m), rot +0.43 deg, 1F entry/plinth/sign flush Z=0.00m (intentional modeled lower-level basement ACE Food Pantry to Z=-1.85m), roads >=6.46m curb / 6.64m asphalt, neighbors clear (210 Russell 4.32m, Phi Mu 17.1m). Linked in master; no fix needed. |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | world | Pending | location proxy |
-| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | world | Pending | — |
+| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | world | Verified | Aligned to live Purdue GIS FID 429 (CQS, 1016 W Stadium Ave) & Esri z18 aerial; 170m wing matches GIS within 0.202m (p90 0.153m), rot +0.02 deg, flush Z=0.00m, W Stadium Ave >=24.96m clear (NE campus_site service-drive stub clips official GIS poly itself; curb 0.59m clear), neighbors clear (CQE 15.0m, CQW 18.1m). Linked in master; no fix needed. |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | local (`-325.7, 363.0`) | Pending | — |
 | 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | local (`-429.6, -311.9`) | Verified | Aligned to Purdue GIS FID 774/668 (Pi Beta Phi / SOPBF, 1012 W State St) & Esri aerial; Z=2m wall center err 0.157m (100% <=0.30m), rot +0.01 deg, exterior walls/porches flush Z=0.000m (intentional walkable basement Z=-2.77..0.00m), roads >=1.48m & neighbors >=6.0m clear. Placement_massing_house_301838781_891384f (-429.578, -311.880) verified; no fix needed. |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | world | Pending | location proxy |

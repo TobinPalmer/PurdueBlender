@@ -1,0 +1,130 @@
+{
+  "building_id": "lambert_fieldhouse",
+  "rank": 93,
+  "name": "Ward L. Lambert Fieldhouse and Gymnasium (LAMB)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/lambert_fieldhouse.blend",
+  "collection_name": "Asset_lambert_fieldhouse",
+  "asset_sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 597,
+    "bldg_abbr": "LAMB",
+    "building_name": "Ward L. Lambert Field House & Gymnasium",
+    "address": "800 W Stadium Avenue",
+    "gis_bbox_world_xy_m": [
+      [
+        -239.6909,
+        -140.3796
+      ],
+      [
+        484.7722,
+        578.6117
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -190.0353,
+      531.6919
+    ],
+    "gis_heading_deg": 89.38
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_lambert_fieldhouse",
+    "library_filepath": "//modular\\buildings\\lambert_fieldhouse.blend",
+    "location_m": [
+      -190.035004,
+      531.692017,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -190.06,
+    531.35
+  ],
+  "after_world_xy_centroid_m": [
+    -190.06,
+    531.35
+  ],
+  "before_world_bounds_m": [
+    [
+      -241.6136,
+      -138.4632
+    ],
+    [
+      482.7041,
+      578.8796
+    ],
+    [
+      0.0,
+      21.6083
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -241.6136,
+      -138.4632
+    ],
+    [
+      482.7041,
+      578.8796
+    ],
+    [
+      0.0,
+      21.6083
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -240.04,
+      -140.08
+    ],
+    [
+      484.0,
+      578.7
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.343,
+  "model_heading_deg": 89.37,
+  "rotation_err_deg": -0.014,
+  "z_min_m": 0.0,
+  "z_max_m": 21.608,
+  "ground_elevation_notes": "All 6 meshes (LAMB_Exterior_Brick_Limestone, Fieldhouse_Trusses_Track, Headhouse_Rooms_Stairs, etc.) rest cleanly at Z >= 0.000 m; limestone plinth, Art Deco south headhouse steps, and west fieldhouse entrance meet Z = 0.000 m flush.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 7.1,
+    "min_curb_dist_m": 6.92,
+    "min_bike_lane_dist_m": 10.09,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "mackey_arena": 19.03,
+      "massing_cary_quadrangle_east_cqe_230c813": 25.93
+    },
+    "neighbor_overlap": false,
+    "notes": "7.10m clear of surrounding drive asphalt (6.92m curb, 10.09m bike lane), 19.03m clear of Mackey Arena (N), and 25.93m clear of Cary Quad East (W). Main brick/limestone walls align to GIS FID 597 within 0.025m X and -0.014 deg (south entrance stair projection accounts for -0.34m Y delta)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -190.035004,
+    531.692017
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/lambert_fieldhouse/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/lambert_fieldhouse/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/lambert_fieldhouse/ground_elevation_check.png"
+  },
+  "notes": "Matches live Purdue GIS FID 597 (LAMB, 800 W Stadium Ave) within 0.025m X / 0.34m center (with south entry steps) and -0.014 deg heading via live Placement_lambert_fieldhouse=(-190.035004, 531.692017, 0.0); verified on Esri z18 aerial. No geometry or manifest changes required."
+}

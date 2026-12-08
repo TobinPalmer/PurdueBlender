@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_baptist_student_foundation_c3d8114",
+  "rank": 95,
+  "name": "Baptist Student Foundation (SOBSF)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_baptist_student_foundation_c3d8114.blend",
+  "collection_name": "Asset_massing_baptist_student_foundation_c3d8114",
+  "asset_sha256": "488d001fda1212c05805192ddb093882065cd9800b1cc07a928768f1cc7a9637",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 657,
+    "bldg_abbr": "SOBSF",
+    "building_name": "Baptist Student Foundation",
+    "address": "200 RUSSELL ST.",
+    "gis_bbox_world_xy_m": [
+      [
+        -445.2778,
+        -422.7252
+      ],
+      [
+        -111.8197,
+        -90.2683
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -434.0015,
+      -101.044
+    ],
+    "gis_heading_deg": 89.8
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_baptist_student_foundation_c3d8114.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -433.6055,
+    -101.1265
+  ],
+  "after_world_xy_centroid_m": [
+    -433.6055,
+    -101.1265
+  ],
+  "before_world_bounds_m": [
+    [
+      -446.426,
+      -420.5464
+    ],
+    [
+      -113.3399,
+      -88.3483
+    ],
+    [
+      -1.85,
+      6.82
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -446.426,
+      -420.5464
+    ],
+    [
+      -113.3399,
+      -88.3483
+    ],
+    [
+      -1.85,
+      6.82
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -445.803,
+      -421.408
+    ],
+    [
+      -112.918,
+      -89.335
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.404,
+  "model_heading_deg": 90.23,
+  "rotation_err_deg": 0.428,
+  "z_min_m": -1.85,
+  "z_max_m": 6.82,
+  "ground_elevation_notes": "First-floor entry curtain wall, brick plinth, monument sign, picnic table, and rear service door sit flush on Z = 0.000 m; intentional full modeled lower-level basement (ACE Campus Food Pantry / fellowship hall with daylit grade-level basement windows) extends cleanly underground to Z = -1.85 m.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 6.64,
+    "min_curb_dist_m": 6.46,
+    "min_bike_lane_dist_m": 19.51,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_house_301934830_7cb26ae_210_russell": 4.32,
+      "massing_house_301836574_fff1661_phi_mu": 17.12,
+      "massing_honors_college_and_residences_south_c663781": 29.88
+    },
+    "neighbor_overlap": false,
+    "notes": "6.64m clear of Russell St / 2nd St / east alley asphalt (6.46m curb) and completely clear of neighboring buildings (210 Russell St house 4.32m N, Phi Mu 17.12m E, Honors South 29.88m SW)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_baptist_student_foundation_c3d8114/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_baptist_student_foundation_c3d8114/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_baptist_student_foundation_c3d8114/ground_elevation_check.png"
+  },
+  "notes": "Matches live Purdue GIS FID 657 (SOBSF, 200 N Russell St) and Esri z19 aerial (wall 2-5m center err 0.106m, Ext_Walls full bbox center err 0.404m, rot_err +0.428 deg); grounded flush at Z=0.00m with intentional modeled basement to Z=-1.85m. Linked in purdue_campus_master.blend; no geometry changes required."
+}
