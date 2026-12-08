@@ -1,0 +1,170 @@
+[
+  {
+    "pano_id": "FmyRbVxMFseyOz3Qt8RINw",
+    "lat": 40.4314867342019,
+    "lon": -86.92066544165763,
+    "pano_yaw": 269.73526,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_01_south_courtyard_center",
+    "heading": 355.8,
+    "pitch": 6.0,
+    "fov": 78.0
+  },
+  {
+    "pano_id": "QdHSug8Rzh9W0qTsbo87ng",
+    "lat": 40.431493581194246,
+    "lon": -86.92139418743909,
+    "pano_yaw": 270.5235,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_02_sw_oblique_stadium",
+    "heading": 31.3,
+    "pitch": 7.0,
+    "fov": 74.0
+  },
+  {
+    "pano_id": "qQqA_wtoN2U0JizRlEXVZQ",
+    "lat": 40.431488460055014,
+    "lon": -86.92006956224077,
+    "pano_yaw": 270.465,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_03_se_oblique_stadium",
+    "heading": 332.7,
+    "pitch": 7.0,
+    "fov": 74.0
+  },
+  {
+    "pano_id": "YSKpcP2Yi25nKVv2S8yiyQ",
+    "lat": 40.431843943444164,
+    "lon": -86.92154999632346,
+    "pano_yaw": 0.35699615,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_04_west_south_jischke",
+    "heading": 62.9,
+    "pitch": 7.0,
+    "fov": 76.0
+  },
+  {
+    "pano_id": "HGzGJK8FqUPSoGrAOTrF8A",
+    "lat": 40.432298890809655,
+    "lon": -86.92154105146982,
+    "pano_yaw": 0.9074661,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_05_west_center_jischke",
+    "heading": 93.6,
+    "pitch": 7.0,
+    "fov": 76.0
+  },
+  {
+    "pano_id": "G0ZCeTuJQ4eScj_Vz-jOpA",
+    "lat": 40.43274235640531,
+    "lon": -86.92152392627531,
+    "pano_yaw": 1.3545929,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_06_west_north_jischke",
+    "heading": 119.7,
+    "pitch": 7.0,
+    "fov": 76.0
+  },
+  {
+    "pano_id": "D0E6Abeof-vX8i_nabV1DQ",
+    "lat": 40.43299517349372,
+    "lon": -86.92164777799142,
+    "pano_yaw": 283.9259,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_07_nw_corner_tower",
+    "heading": 134.4,
+    "pitch": 6.0,
+    "fov": 76.0
+  },
+  {
+    "pano_id": "I9p9PKkUS7YYEq4t8YgFVg",
+    "lat": 40.43297202661682,
+    "lon": -86.9206649064857,
+    "pano_yaw": 90.51822,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_08_north_center_lot",
+    "heading": 184.2,
+    "pitch": 6.0,
+    "fov": 78.0
+  },
+  {
+    "pano_id": "RS0f0ZT_4pF7fOzKbxmk_Q",
+    "lat": 40.43297275768666,
+    "lon": -86.91992926880057,
+    "pano_yaw": 60.44537,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_09_ne_corner_tower",
+    "heading": 217.1,
+    "pitch": 6.0,
+    "fov": 74.0
+  },
+  {
+    "pano_id": "YjAWl-NmAVED9VJ6FdZKLQ",
+    "lat": 40.43148724016651,
+    "lon": -86.91994761782956,
+    "pano_yaw": 271.00037,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_10_east_ford_walk_south",
+    "heading": 336.4,
+    "pitch": 8.0,
+    "fov": 74.0
+  },
+  {
+    "pano_id": "95kT5bDQ09HY0OOXh81mKQ",
+    "lat": 40.431487373296854,
+    "lon": -86.92090007575935,
+    "pano_yaw": 270.04626,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_11_south_courtyard_close",
+    "heading": 15.1,
+    "pitch": 7.0,
+    "fov": 60.0
+  },
+  {
+    "pano_id": "HGzGJK8FqUPSoGrAOTrF8A",
+    "lat": 40.432298890809655,
+    "lon": -86.92154105146982,
+    "pano_yaw": 0.9074661,
+    "date": [
+      2026,
+      4
+    ],
+    "name": "sv_12_west_stair_closeup",
+    "heading": 94.2,
+    "pitch": 8.0,
+    "fov": 52.0
+  }
+]

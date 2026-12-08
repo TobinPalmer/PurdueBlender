@@ -1,0 +1,56 @@
+{
+  "asset_id": "owen_hall",
+  "rank": 149,
+  "official_name": "Richard Owen Residence Hall (OWEN)",
+  "address": "1160 W. Stadium Avenue, West Lafayette, IN 47906",
+  "built": "1955-1958 (occupied 1957; Men's Residence Hall H-1, Walter Scholer & Associates; sister H-plan hall to Wiley & Tarkington)",
+  "manifest_contract": {
+    "asset_file": "modular/buildings/owen_hall.blend",
+    "scene": "Building_owen_hall",
+    "collection": "Asset_owen_hall",
+    "root_empty": "AssetRoot_owen_hall",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [-591.1124877929688, 537.5999908447266]
+  },
+  "gis_feature": {
+    "service": "Purdue Campus GIS Layer 0",
+    "objectid": 38,
+    "bldg_abbr": "OWEN",
+    "buildingidlong": 25,
+    "vertices": 44,
+    "local_bounds_xy_m": [[-46.808, 40.815], [-51.970, 55.588]],
+    "span_xy_m": [87.623, 107.558],
+    "principal_angle_deg": -0.157
+  },
+  "lidar_2018_ndhm_heights_m": {
+    "source_tile": "in2018_29951885_12_ndhm.tif (Indiana 2018 5-ft 3DEP LiDAR NDHM, EPSG:2966)",
+    "west_wing_roof": 10.15,
+    "east_wing_roof": 10.12,
+    "stairwell_tower_parapet": 10.42,
+    "central_commons_roof": 5.68,
+    "central_commons_south_mech": 6.75,
+    "se_entrance_pavilion_roof": 6.16,
+    "corridor_links_roof": 4.80,
+    "north_loading_canopy_roof": 4.22
+  },
+  "sources": [
+    {"file": "official_owen_exterior_purdue.jpg", "type": "official_photo", "view": "Official Purdue exterior photo showing 4-tier split-level facade: buff Indiana limestone base w/ awning windows, 3 brick upper floors w/ signature teal-green porcelain spandrels, limestone stringcourses & coping, projecting limestone glazed stairwell tower w/ 6 steps, handrails & double white doors"},
+    {"file": "official_owen_ground_plan_purdue.png", "type": "architectural_plan", "view": "Official Purdue ground-level floor plan of Owen Hall showing West Wing (150-199), East Wing (100-149), 6 stair towers (S1W-S3W, S1E-S3E), 4 corridor links (C100A/M/E/R), Central Commons (C100-C153), and central wing restrooms (172/174 & 122/124)"},
+    {"file": "esri_z19_aerial_clean.png", "type": "orthophoto", "view": "Esri World Imagery z19 leaf-off aerial confirming exact H-plan massing, light-gray flat membrane roofs, 4 narrow corridor links creating 2 open-air inner courtyards/lightwells, SE entrance pavilion, South mechanical bar, North loading dock & South X-walkway lawn"},
+    {"file": "esri_z19_footprint_overlay.png", "type": "gis_overlay", "view": "Purdue GIS OBJECTID 38 polygon overlaid onto Esri z19 aerial"},
+    {"file": "purdue_gis_fid38.json", "type": "gis_footprint", "view": "Exact 44-vertex Purdue GIS OBJECTID 38 polygon and attributes"},
+    {"file": "ndhm_heights_owen.json", "type": "lidar_ndhm", "view": "Indiana 2018 5-ft 3DEP LiDAR NDHM height matrix across 23 structural zones of Owen Hall"},
+    {"file": "sv_01_south_courtyard_center.jpg", "type": "street_view", "date": "2026-04", "view": "South Courtyard straight-on view of 7-bay recessed buff limestone loggia w/ teal-green spandrels + SE all-limestone 3-bay glazed Main Entrance Pavilion"},
+    {"file": "sv_02_sw_oblique_stadium.jpg", "type": "street_view", "date": "2026-04", "view": "SW Corner oblique from W. Stadium Ave confirming 1 centered vertical teal-spandrel window column on South end of West Wing + boxwood hedge"},
+    {"file": "sv_03_se_oblique_stadium.jpg", "type": "street_view", "date": "2026-04", "view": "SE Corner oblique from W. Stadium Ave confirming 1 centered vertical teal-spandrel window column on South end of East Wing"},
+    {"file": "sv_04_west_south_jischke.jpg", "type": "street_view", "date": "2026-04", "view": "West Facade South half along N. Martin Jischke Dr confirming 2 + [Stair S1W] + 10 bays, teal spandrels, white double stair doors, concrete steps & picnic tables"},
+    {"file": "sv_05_west_center_jischke.jpg", "type": "street_view", "date": "2026-04", "view": "West Facade Center confirming 4-tier window rhythm, teal spandrels, thin limestone stringcourses & Center projecting stair tower S2W"},
+    {"file": "sv_06_west_north_jischke.jpg", "type": "street_view", "date": "2026-04", "view": "West Facade North half confirming 2 bays north of North stair tower S3W + foundation hedges"},
+    {"file": "sv_07_nw_corner_tower.jpg", "type": "street_view", "date": "2026-04", "view": "NW Corner confirming 2 symmetric vertical teal-spandrel window columns on North end of West Wing"},
+    {"file": "sv_08_north_center_lot.jpg", "type": "street_view", "date": "2026-04", "view": "North Parking Court straight-on view of Central Commons brick North wall, projecting flat-canopy concrete loading dock, overhead freight door, service door & paired awning windows"},
+    {"file": "sv_09_ne_corner_tower.jpg", "type": "street_view", "date": "2026-04", "view": "NE Corner confirming 2 symmetric vertical teal-spandrel window columns on North end of East Wing"},
+    {"file": "sv_10_east_ford_walk_south.jpg", "type": "street_view", "date": "2026-04", "view": "East Facade looking north along Ford Dining Court walkway"},
+    {"file": "sv_11_south_courtyard_close.jpg", "type": "street_view", "date": "2026-04", "view": "South Courtyard closeup confirming 7-bay limestone loggia fins, teal spandrels, South rooftop mechanical screen bar & SW glazed entry link"},
+    {"file": "sv_12_west_stair_closeup.jpg", "type": "street_view", "date": "2026-04", "view": "West facade bay closeup showing 4-pane horizontal aluminum awning windows, teal-green porcelain spandrels, red-brown brick & limestone coping"}
+  ]
+}
