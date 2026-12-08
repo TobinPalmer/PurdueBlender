@@ -14,7 +14,7 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "paused",
+  "phase": "building",
   "current_revision": "r01",
   "current_asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
   "reviews": [
@@ -44,7 +44,12 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "PAUSED ~03:18Z by the coordinator (user paused all agents). r01 primary review: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy. r02 code is complete and committed (742b9ce9; builder copy build_hovde_hall_second_pass_r02.py in 8473a344). The official r02 chain was still waiting for a Blender slot and was killed unstarted; nothing was built or rendered, and the repo asset is still r01. On resume: re-queue the official r02 chain (cache/hovde_hall/tests/chain_r02.json; command in HANDOFF.md), then verify, post_rev, docs, commit and a fresh primary reviewer in review_r02/.",
+  "work_in_progress": "Resumed 2026-12-08 ~05:10Z (session 2026-12-08, 3-review cap). Official r02 chain re-queued unchanged (cache/hovde_hall/tests/chain_r02.json, builder build_hovde_hall_second_pass_r02.py from r00). Repo asset is still r01 until build_r02 saves.",
   "blockers": [],
-  "updated_at": "2026-12-08T03:18:33Z"
+  "updated_at": "2026-12-08T05:09:26Z",
+  "session_2026_12_08": {
+    "builder_conversation_id": "37515240-3a86-4aea-931a-14771b5ff5c6",
+    "review_cap": 3,
+    "reviews_this_session": 0
+  }
 }
