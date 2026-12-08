@@ -68,8 +68,8 @@ def ensure_ccw_2d(pts):
     s = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
     return pts if s >= 0 else list(reversed(pts))
 
-def audit_coplanar_sat(mesh_objs, max_dist=0.005, min_area=0.005):
-    """Exact sorted sweep-line Sutherland-Hodgman 2D-clipped SAT matching @verifier-2."""
+def audit_coplanar_sat(mesh_objs, max_dist=0.0065, min_area=0.005):
+    """Exact sorted sweep-line Sutherland-Hodgman 2D-clipped SAT @ <= 6.5 mm (incl. intra-object pairs!)."""
     groups = {}
     for obj in mesh_objs:
         mw = obj.matrix_world
@@ -109,8 +109,6 @@ def audit_coplanar_sat(mesh_objs, max_dist=0.005, min_area=0.005):
                 if dj - di > max_dist + 0.02:
                     break
                 if xi1 <= xj0 + 1e-4 or xj1 <= xi0 + 1e-4 or yi1 <= yj0 + 1e-4 or yj1 <= yi0 + 1e-4:
-                    continue
-                if mi == mj and oi == oj:
                     continue
                 if ni.dot(nj) < 0.998:
                     continue
@@ -302,8 +300,12 @@ def main():
         for k, hs in sorted(seen.items()):
             print(f"  DIFF_OVERLAP {k} ({len(hs)}): {hs[0]}")
     if same_hits:
-        for h in same_hits[:8]:
-            print(f"  SAME_OVERLAP: {h}")
+        seen_s = {}
+        for h in same_hits:
+            k = f"{h['pair'][0]} ({h['objs'][0]} <-> {h['objs'][1]})"
+            seen_s.setdefault(k, []).append(h)
+        for k, hs in sorted(seen_s.items()):
+            print(f"  SAME_OVERLAP {k} ({len(hs)}): {hs[0]}")
     if blocked_gl:
         for b in blocked_gl[:10]:
             print(f"  BLOCKED_GLAZING: {b}")
@@ -338,6 +340,9 @@ def main():
         ("ext_07_sw_courtyard_match",  (-16.0, -30.0,  3.4), (-3.0, -4.0, 5.2), 28.0, None, 215.0),
         ("ext_08_west_rear_tower",     (-36.0,   2.5,  5.0), (-8.0,  2.5, 5.8), 34.0, None, 265.0),
         ("ext_09_roof_aerial_ortho",   (  0.0,  -2.5, 65.0), ( 0.0, -2.5, 8.0), None, 44.0, 145.0),
+        ("ext_10_portico_close_probe", ( 20.5,  -0.5,  4.0), (10.5,  4.2, 4.6), 30.0, None, 118.0),
+        ("ext_11_north_detail_probe",  (  2.5,  21.5,  3.2), ( 2.5,  9.9, 3.8), 32.0, None,  35.0),
+        ("ext_12_west_balconies_probe",(-21.5,  15.5,  6.2), (-11.0, 5.5, 6.2), 30.0, None, 315.0),
     ]
     for name, loc, tgt, lens, ortho, sun_rot in ext_views:
         if only_views is not None and name not in only_views:
@@ -363,12 +368,16 @@ def main():
         ("int_04_f1_commercial_kitchen", ( 1.4,  2.2, 2.25), (-4.8,  5.6, 1.85), 22.0),
         ("int_05_f2_study_lounge",       ( 9.4, -1.2, 5.35), ( 6.4,  6.8, 4.95), 22.0),
         ("int_06_f2_community_bath",     ( 1.6, -1.3, 5.35), (-3.8,  2.4, 4.90), 20.0),
-        ("int_07_f2_chapter_suite",      ( 4.6, -12.6, 5.35), ( 8.4, -14.8, 4.85), 22.0),
+        ("int_07_f2_chapter_suite",      ( 4.6, -13.0, 5.35), ( 8.4, -15.2, 4.85), 22.0),
         ("int_08_f3_cold_air_dorm",      ( 6.6, -3.0, 8.45), ( 6.6, -15.5, 7.95), 22.0),
         ("int_09_f3_stair_landing",      ( 3.9,  0.4, 8.45), ( 3.9,  7.2, 8.15), 22.0),
         ("int_10_bsmt_billiards_rec",    ( 1.0,  0.2, -0.95), ( 8.2,  4.5, -1.45), 22.0),
         ("int_11_bsmt_chapter_hall",     ( 8.8, -4.0, -0.95), ( 6.5, -15.8, -1.25), 22.0),
         ("int_12_bsmt_laundry",          (-6.2,  5.8, -0.95), (-10.6, -1.5, -1.55), 22.0),
+        ("int_13_f1_west_lounge_probe",  (-8.6, -4.2, 2.25), (-8.6,  6.5, 2.00), 22.0),
+        ("int_14_f1_sw_study_probe",     ( 1.2, -0.8, 2.25), (-4.2, -4.2, 1.80), 22.0),
+        ("int_15_f2_west_landing_probe", (-6.8,  3.8, 5.35), (-13.0, 3.8, 5.10), 22.0),
+        ("int_16_f3_portico_lounge",     ( 9.2, -1.0, 8.45), ( 6.8,  6.8, 8.10), 22.0),
     ]
     for name, loc, tgt, lens in int_views:
         if only_views is not None and name not in only_views:

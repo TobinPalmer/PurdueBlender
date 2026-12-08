@@ -351,10 +351,10 @@ def create_packed_textures():
             c.fill_rect(px0 + 26, py0 + 16, px0 + 52, py0 + 28, (54 + rng2.randint(0, 42), 38 + rng2.randint(0, 26), 26, 255))
     tex["AXP_Composite_Tex"] = c.to_packed_image("AXP_Composite_Tex")
 
-    # 5. Doorway Address Plaque "27" (East Portico)
-    c = PixelCanvas(256, 128, bg=(232, 228, 218, 255))
-    c.draw_rect_outline(6, 6, 250, 122, 5, (72, 20, 24, 255))
-    c.draw_serif_text("27", 128, 24, 78, (30, 20, 20, 255), aspect=0.66, spacing=0.22, stroke=5.0)
+    # 5. Doorway Address Plaque "27" (East Portico — bold crisp black transom numerals!)
+    c = PixelCanvas(384, 160, bg=(236, 234, 228, 255))
+    c.draw_rect_outline(6, 6, 378, 154, 4, (36, 34, 34, 255))
+    c.draw_serif_text("27", 192, 24, 112, (12, 12, 14, 255), aspect=0.72, spacing=0.26, stroke=7.5)
     tex["AXP_Addr27_Tex"] = c.to_packed_image("AXP_Addr27_Tex")
 
     # 6. Framed Painterly Purdue Campus Bell Tower Art Print (Suites & Lounges)
@@ -469,9 +469,9 @@ def create_materials(tex):
     nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
     bk = nt.nodes.new("ShaderNodeTexBrick")
     bk.offset = 0.5
-    bk.inputs["Color1"].default_value = (0.135, 0.036, 0.022, 1.0)
-    bk.inputs["Color2"].default_value = (0.088, 0.024, 0.015, 1.0)
-    bk.inputs["Mortar"].default_value = (0.25, 0.22, 0.19, 1.0)
+    bk.inputs["Color1"].default_value = (0.180, 0.036, 0.015, 1.0)
+    bk.inputs["Color2"].default_value = (0.110, 0.022, 0.009, 1.0)
+    bk.inputs["Mortar"].default_value = (0.19, 0.16, 0.13, 1.0)
     bk.inputs["Scale"].default_value = 2.6
     bk.inputs["Brick Width"].default_value = 0.62
     bk.inputs["Row Height"].default_value = 0.19
@@ -485,17 +485,47 @@ def create_materials(tex):
     mx_b = nt.nodes.new("ShaderNodeMix")
     mx_b.data_type = "RGBA"
     mx_b.blend_type = "MULTIPLY"
-    mx_b.inputs["Factor"].default_value = 0.22
+    mx_b.inputs["Factor"].default_value = 0.24
     nt.links.new(bk.outputs["Color"], mx_b.inputs[6])
     nt.links.new(ns_b.outputs["Fac"], mx_b.inputs[7])
     nt.links.new(mx_b.outputs[2], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.84
+    bsdf.inputs["Roughness"].default_value = 0.86
+    bsdf.inputs["Specular IOR Level"].default_value = 0.20
     bm = nt.nodes.new("ShaderNodeBump")
-    bm.inputs["Strength"].default_value = 0.22
-    bm.inputs["Distance"].default_value = 0.008
+    bm.inputs["Strength"].default_value = 0.26
+    bm.inputs["Distance"].default_value = 0.009
     nt.links.new(bk.outputs["Fac"], bm.inputs["Height"])
     nt.links.new(bm.outputs["Normal"], bsdf.inputs["Normal"])
     mats["AXP_Brick"] = mat
+
+    # 2b. Weathered Tan-Brown Split-Face Masonry Retaining Wall Block (W. First St. sv_03..05!)
+    mat, nt, bsdf, _ = _new_mat("AXP_Retaining_Block")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+    add_xy = nt.nodes.new("ShaderNodeMath"); add_xy.operation = "ADD"
+    nt.links.new(sep.outputs["X"], add_xy.inputs[0]); nt.links.new(sep.outputs["Y"], add_xy.inputs[1])
+    comb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(add_xy.outputs["Value"], comb.inputs["X"]); nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+    rb = nt.nodes.new("ShaderNodeTexBrick")
+    rb.offset = 0.5
+    rb.inputs["Color1"].default_value = (0.175, 0.142, 0.102, 1.0)
+    rb.inputs["Color2"].default_value = (0.115, 0.092, 0.066, 1.0)
+    rb.inputs["Mortar"].default_value = (0.068, 0.058, 0.046, 1.0)
+    rb.inputs["Scale"].default_value = 2.0
+    rb.inputs["Brick Width"].default_value = 0.72
+    rb.inputs["Row Height"].default_value = 0.28
+    rb.inputs["Mortar Size"].default_value = 0.022
+    nt.links.new(comb.outputs["Vector"], rb.inputs["Vector"])
+    ns_rb = nt.nodes.new("ShaderNodeTexNoise"); ns_rb.inputs["Scale"].default_value = 14.0; ns_rb.inputs["Detail"].default_value = 8.0
+    nt.links.new(tc.outputs["Object"], ns_rb.inputs["Vector"])
+    mx_rb = nt.nodes.new("ShaderNodeMix"); mx_rb.data_type = "RGBA"; mx_rb.blend_type = "MULTIPLY"; mx_rb.inputs["Factor"].default_value = 0.25
+    nt.links.new(rb.outputs["Color"], mx_rb.inputs[6]); nt.links.new(ns_rb.outputs["Fac"], mx_rb.inputs[7])
+    nt.links.new(mx_rb.outputs[2], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.90; bsdf.inputs["Specular IOR Level"].default_value = 0.14
+    bm_rb = nt.nodes.new("ShaderNodeBump"); bm_rb.inputs["Strength"].default_value = 0.36; bm_rb.inputs["Distance"].default_value = 0.012
+    nt.links.new(ns_rb.outputs["Fac"], bm_rb.inputs["Height"]); nt.links.new(bm_rb.outputs["Normal"], bsdf.inputs["Normal"])
+    mats["AXP_Retaining_Block"] = mat
 
     # 3. Medium-Cool Weathered Gray Architectural Asphalt Roof Shingles (matches sv_01..08 & esri_z20!)
     mat, nt, bsdf, _ = _new_mat("AXP_Roof_Shingle")
@@ -674,21 +704,60 @@ def create_materials(tex):
     bsdf.inputs["Specular IOR Level"].default_value = 0.05
     mats["AXP_Rug_Oriental"] = mat
 
+    # 10b. Warm Woven Herringbone/Traditional Area Rug (replaces sterile white rugs in lounges & suites!)
+    mat, nt, bsdf, _ = _new_mat("AXP_Rug_Warm")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    rw = nt.nodes.new("ShaderNodeTexBrick")
+    rw.offset = 0.5
+    rw.inputs["Color1"].default_value = (0.34, 0.29, 0.22, 1.0)
+    rw.inputs["Color2"].default_value = (0.27, 0.22, 0.16, 1.0)
+    rw.inputs["Mortar"].default_value = (0.20, 0.16, 0.12, 1.0)
+    rw.inputs["Scale"].default_value = 26.0
+    rw.inputs["Brick Width"].default_value = 0.55
+    rw.inputs["Row Height"].default_value = 0.30
+    rw.inputs["Mortar Size"].default_value = 0.025
+    nt.links.new(tc.outputs["Object"], rw.inputs["Vector"])
+    nt.links.new(rw.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = 0.96
+    bsdf.inputs["Specular IOR Level"].default_value = 0.04
+    bm_rw = nt.nodes.new("ShaderNodeBump"); bm_rw.inputs["Strength"].default_value = 0.14; bm_rw.inputs["Distance"].default_value = 0.004
+    nt.links.new(rw.outputs["Fac"], bm_rw.inputs["Height"]); nt.links.new(bm_rw.outputs["Normal"], bsdf.inputs["Normal"])
+    mats["AXP_Rug_Warm"] = mat
+
+    # 10c. Translucent Frosted Architectural Glass Block (Zero TIR BsdfGlass -> thin-sheet glossy+transparent!)
+    mat = bpy.data.materials.new("AXP_Glass_Block")
+    mat.use_nodes = True
+    nt = mat.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (0.68, 0.78, 0.80, 1.0)
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy")
+    gl.inputs["Color"].default_value = (0.80, 0.88, 0.90, 1.0)
+    gl.inputs["Roughness"].default_value = 0.18
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.34
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], mx.inputs["Fac"])
+    nt.links.new(tr.outputs["BSDF"], mx.inputs[1])
+    nt.links.new(gl.outputs["BSDF"], mx.inputs[2])
+    nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+    mats["AXP_Glass_Block"] = mat
+
     # Solid Architectural & Interior Furnishing PBR Materials
     mats["AXP_Trim_White"]    = _simple_mat("AXP_Trim_White",    (0.78, 0.77, 0.74), rough=0.42, spec=0.38)
-    mats["AXP_Shutter_Garnet"]= _simple_mat("AXP_Shutter_Garnet",(0.052, 0.006, 0.009), rough=0.52, spec=0.28)
-    mats["AXP_Door_Silver"]   = _simple_mat("AXP_Door_Silver",   (0.42, 0.45, 0.47), rough=0.38, metal=0.22)
+    mats["AXP_Shutter_Garnet"]= _simple_mat("AXP_Shutter_Garnet",(0.052, 0.006, 0.009), rough=0.54, spec=0.22)
+    mats["AXP_Door_Silver"]   = _simple_mat("AXP_Door_Silver",   (0.38, 0.41, 0.44), rough=0.38, metal=0.24)
     mats["AXP_Roof_Flat"]     = _simple_mat("AXP_Roof_Flat",     (0.11, 0.115, 0.12), rough=0.88)
-    mats["AXP_Limestone"]     = _simple_mat("AXP_Limestone",     (0.64, 0.60, 0.52), rough=0.76)
+    mats["AXP_Limestone"]     = _simple_mat("AXP_Limestone",     (0.60, 0.56, 0.48), rough=0.78)
     mats["AXP_Concrete"]      = _simple_mat("AXP_Concrete",      (0.46, 0.45, 0.42), rough=0.84)
     mats["AXP_Iron_Black"]    = _simple_mat("AXP_Iron_Black",    (0.032, 0.034, 0.038), rough=0.40, metal=0.78)
     mats["AXP_Bronze_Dark"]   = _simple_mat("AXP_Bronze_Dark",   (0.055, 0.045, 0.038), rough=0.38, metal=0.65)
     mats["AXP_Cedar_Rail"]    = _simple_mat("AXP_Cedar_Rail",    (0.18, 0.125, 0.082), rough=0.76)
-    mats["AXP_Blossom_White"] = _simple_mat("AXP_Blossom_White", (0.80, 0.80, 0.74), rough=0.82)
-    mats["AXP_Glass_Block"]   = _simple_mat("AXP_Glass_Block",   (0.32, 0.38, 0.42), rough=0.16, spec=0.75)
-    mats["AXP_Plaster_Cream"] = _simple_mat("AXP_Plaster_Cream", (0.72, 0.69, 0.62), rough=0.78, spec=0.18)
+    mats["AXP_Blossom_White"] = _simple_mat("AXP_Blossom_White", (0.82, 0.81, 0.75), rough=0.84, spec=0.12)
+    mats["AXP_Foliage_Dark"]  = _simple_mat("AXP_Foliage_Dark",  (0.012, 0.044, 0.010), rough=0.82, spec=0.14)
+    mats["AXP_Mirror"]        = _simple_mat("AXP_Mirror",        (0.90, 0.92, 0.94), rough=0.015, metal=0.98)
+    mats["AXP_Plaster_Cream"] = _simple_mat("AXP_Plaster_Cream", (0.72, 0.69, 0.62), rough=0.78, spec=0.16)
     mats["AXP_Ceiling_White"] = _simple_mat("AXP_Ceiling_White", (0.82, 0.81, 0.78), rough=0.84, spec=0.12)
-    mats["AXP_Wood_Walnut"]   = _simple_mat("AXP_Wood_Walnut",   (0.135, 0.072, 0.036), rough=0.38)
+    mats["AXP_Wood_Walnut"]   = _simple_mat("AXP_Wood_Walnut",   (0.125, 0.066, 0.032), rough=0.38)
     mats["AXP_Wood_Oak"]      = _simple_mat("AXP_Wood_Oak",      (0.36, 0.22, 0.11), rough=0.40)
     mats["AXP_Stainless"]     = _simple_mat("AXP_Stainless",     (0.68, 0.70, 0.72), rough=0.22, metal=0.88)
     mats["AXP_Gold_Brass"]    = _simple_mat("AXP_Gold_Brass",    (0.68, 0.50, 0.16), rough=0.26, metal=0.85)
@@ -698,18 +767,22 @@ def create_materials(tex):
     mats["AXP_Stall_Door"]    = _simple_mat("AXP_Stall_Door",    (0.60, 0.64, 0.62), rough=0.48)
     mats["AXP_Rubber_Cove"]   = _simple_mat("AXP_Rubber_Cove",   (0.08, 0.08, 0.085), rough=0.62)
     mats["AXP_Epoxy_Kitchen"] = _simple_mat("AXP_Epoxy_Kitchen", (0.48, 0.50, 0.52), rough=0.32)
-    mats["AXP_Carpet_Tan"]    = _simple_mat("AXP_Carpet_Tan",    (0.54, 0.50, 0.43), rough=0.94, spec=0.06)
-    mats["AXP_Carpet_Garnet"] = _simple_mat("AXP_Carpet_Garnet", (0.095, 0.015, 0.020), rough=0.94, spec=0.06)
-    mats["AXP_Fabric_Garnet"] = _simple_mat("AXP_Fabric_Garnet", (0.110, 0.012, 0.018), rough=0.84)
-    mats["AXP_Fabric_Navy"]   = _simple_mat("AXP_Fabric_Navy",   (0.028, 0.055, 0.130), rough=0.84)
-    mats["AXP_Fabric_Green"]  = _simple_mat("AXP_Fabric_Green",  (0.016, 0.092, 0.038), rough=0.84)
-    mats["AXP_Leather_Brown"] = _simple_mat("AXP_Leather_Brown", (0.145, 0.068, 0.032), rough=0.46)
-    mats["AXP_Linen_White"]   = _simple_mat("AXP_Linen_White",   (0.82, 0.80, 0.76), rough=0.88)
-    mats["AXP_Felt_Green"]    = _simple_mat("AXP_Felt_Green",    (0.022, 0.145, 0.062), rough=0.92)
-    mats["AXP_Screen_Dark"]   = _simple_mat("AXP_Screen_Dark",   (0.025, 0.032, 0.045), rough=0.14, spec=0.70)
-    mats["AXP_Emerald_Lamp"]  = _simple_mat("AXP_Emerald_Lamp",  (0.04, 0.28, 0.12), rough=0.22, emit=(0.08, 0.45, 0.20), emit_s=1.2)
+    mats["AXP_Carpet_Tan"]    = _simple_mat("AXP_Carpet_Tan",    (0.46, 0.42, 0.35), rough=0.95, spec=0.04)
+    mats["AXP_Carpet_Garnet"] = _simple_mat("AXP_Carpet_Garnet", (0.055, 0.005, 0.008), rough=0.95, spec=0.04)
+    mats["AXP_Fabric_Garnet"] = _simple_mat("AXP_Fabric_Garnet", (0.048, 0.004, 0.007), rough=0.92, spec=0.06)
+    mats["AXP_Fabric_Navy"]   = _simple_mat("AXP_Fabric_Navy",   (0.015, 0.032, 0.088), rough=0.90, spec=0.07)
+    mats["AXP_Fabric_Green"]  = _simple_mat("AXP_Fabric_Green",  (0.008, 0.044, 0.017), rough=0.92, spec=0.06)
+    mats["AXP_Leather_Brown"] = _simple_mat("AXP_Leather_Brown", (0.125, 0.058, 0.026), rough=0.48, spec=0.28)
+    mats["AXP_Linen_White"]   = _simple_mat("AXP_Linen_White",   (0.80, 0.78, 0.73), rough=0.90, spec=0.08)
+    mats["AXP_Felt_Green"]    = _simple_mat("AXP_Felt_Green",    (0.012, 0.080, 0.030), rough=0.95, spec=0.05)
+    mats["AXP_Screen_Dark"]   = _simple_mat("AXP_Screen_Dark",   (0.020, 0.026, 0.038), rough=0.12, spec=0.75)
+    mats["AXP_Charred_Log"]   = _simple_mat("AXP_Charred_Log",   (0.024, 0.018, 0.014), rough=0.92, spec=0.08)
+    mats["AXP_Emerald_Lamp"]  = _simple_mat("AXP_Emerald_Lamp",  (0.03, 0.24, 0.10), rough=0.22, emit=(0.06, 0.38, 0.16), emit_s=1.1)
     mats["AXP_LED_Warm"]      = _simple_mat("AXP_LED_Warm",      (0.95, 0.90, 0.80), rough=0.20, emit=(1.0, 0.93, 0.82), emit_s=5.0)
-    mats["AXP_Ember_Glow"]    = _simple_mat("AXP_Ember_Glow",    (0.95, 0.32, 0.04), rough=0.40, emit=(1.0, 0.34, 0.05), emit_s=18.0)
+    mats["AXP_Ember_Glow"]    = _simple_mat("AXP_Ember_Glow",    (0.65, 0.08, 0.01), rough=0.60, emit=(1.0, 0.14, 0.01), emit_s=5.2)
+    mats["AXP_Flame_Amber"]   = _simple_mat("AXP_Flame_Amber",   (0.95, 0.32, 0.02), rough=0.40, emit=(1.0, 0.30, 0.02), emit_s=4.2)
+    mats["AXP_Detergent_Blue"]= _simple_mat("AXP_Detergent_Blue",(0.06, 0.24, 0.62), rough=0.32)
+    mats["AXP_Detergent_Org"] = _simple_mat("AXP_Detergent_Org", (0.76, 0.24, 0.03), rough=0.32)
     mats["AXP_Knob_Red"]      = _simple_mat("AXP_Knob_Red",      (0.55, 0.04, 0.03), rough=0.28)
     mats["AXP_Book_Red"]      = _simple_mat("AXP_Book_Red",      (0.32, 0.04, 0.04), rough=0.72)
     mats["AXP_Book_Navy"]     = _simple_mat("AXP_Book_Navy",     (0.04, 0.08, 0.24), rough=0.72)
@@ -1044,17 +1117,17 @@ def _emit_punched_wall_bands(mb_ext, mb_int, axis, out_c, in_c, a0, a1, z0, z1, 
             if axis == "u":
                 mb_ext.add_box(u_lo, u_hi, sa, sb, za, zb, mat_ext)
                 if add_plaster and zb > Z_F1 + 0.02:
-                    pza = max(za + 0.010, Z_F1 + 0.030)
-                    pzb = zb - 0.010
-                    if pzb > pza + 0.005 and sb - sa > 0.024:
-                        mb_int.add_box(pl_lo, pl_hi, sa + 0.010, sb - 0.010, pza, pzb, "AXP_Plaster_Cream")
+                    pza = max(za, Z_F1 + 0.028)
+                    pzb = zb
+                    if pzb > pza + 0.005 and sb - sa > 0.008:
+                        mb_int.add_quad_u(pl_b, sa, sb, pza, pzb, "AXP_Plaster_Cream", face_pos=(sign_in > 0))
             else:
                 mb_ext.add_box(sa, sb, u_lo, u_hi, za, zb, mat_ext)
                 if add_plaster and zb > Z_F1 + 0.02:
-                    pza = max(za + 0.010, Z_F1 + 0.030)
-                    pzb = zb - 0.010
-                    if pzb > pza + 0.005 and sb - sa > 0.024:
-                        mb_int.add_box(sa + 0.010, sb - 0.010, pl_lo, pl_hi, pza, pzb, "AXP_Plaster_Cream")
+                    pza = max(za, Z_F1 + 0.028)
+                    pzb = zb
+                    if pzb > pza + 0.005 and sb - sa > 0.008:
+                        mb_int.add_quad_v(pl_b, sa, sb, pza, pzb, "AXP_Plaster_Cream", face_pos=(sign_in > 0))
 
 
 def _add_window_or_door_detail(mb_trim, mb_glass, axis, out_c, in_c, op):
@@ -1103,37 +1176,64 @@ def _add_window_or_door_detail(mb_trim, mb_glass, axis, out_c, in_c, op):
         z_mh = 0.5 * (zm + z1 - ft)
         box_ax(mid - 0.014, mid + 0.014, a + ft, b - ft, z_mh - 0.010, z_mh + 0.010, "AXP_Trim_White")
         quad_ax(mid, a + ft + 0.006, b - ft - 0.006, z0 + 0.038, z1 - ft - 0.006, "AXP_Glass_Window", fp=(sign_out > 0))
-        # Optional Deep-Garnet Louvered Shutters (matching sv_01..sv_07!)
+        # Optional Deep-Garnet True 3D Louvered Shutters (stiles + rails + horizontal louver slats, ZERO SAT!)
         if op.get("shutter"):
             sw = min(0.36, 0.34 * (b - a))
             s0 = out_c + sign_out * 0.014
-            s1 = out_c + sign_out * 0.054
+            s1 = out_c + sign_out * 0.056
+            sb_in = out_c + sign_out * 0.028
+            st_w = 0.048
+            sz0, sz1 = z0 + 0.02, z1 + 0.02
+            szm = 0.5 * (sz0 + sz1)
             for sa, sb in [(a - 0.065 - sw, a - 0.065), (b + 0.065, b + 0.065 + sw)]:
-                box_ax(s0, s1, sa, sb, z0 + 0.02, z1 + 0.02, "AXP_Shutter_Garnet")
-                # Louver frame stiles for authentic relief
-                box_ax(s1, s1 + sign_out * 0.010, sa, sa + 0.04, z0 + 0.02, z1 + 0.02, "AXP_Shutter_Garnet")
-                box_ax(s1, s1 + sign_out * 0.010, sb - 0.04, sb, z0 + 0.02, z1 + 0.02, "AXP_Shutter_Garnet")
+                # Outer vertical stiles (full height)
+                box_ax(s0, s1, sa, sa + st_w, sz0, sz1, "AXP_Shutter_Garnet")
+                box_ax(s0, s1, sb - st_w, sb, sz0, sz1, "AXP_Shutter_Garnet")
+                # Top, middle & bottom horizontal rails strictly between stiles (0 intra-object SAT!)
+                ia, ib = sa + st_w + 0.001, sb - st_w - 0.001
+                box_ax(s0, s1, ia, ib, sz0, sz0 + 0.065, "AXP_Shutter_Garnet")
+                box_ax(s0, s1, ia, ib, szm - 0.032, szm + 0.032, "AXP_Shutter_Garnet")
+                box_ax(s0, s1, ia, ib, sz1 - 0.065, sz1, "AXP_Shutter_Garnet")
+                # Recessed backing panel + crisp horizontal louver slats in upper & lower louver bays
+                for bz0, bz1 in [(sz0 + 0.067, szm - 0.034), (szm + 0.034, sz1 - 0.067)]:
+                    box_ax(s0, sb_in, ia + 0.002, ib - 0.002, bz0, bz1, "AXP_Shutter_Garnet")
+                    n_sl = max(5, int((bz1 - bz0) / 0.062))
+                    for ks in range(n_sl):
+                        lz = bz0 + (ks + 0.5) * (bz1 - bz0) / n_sl
+                        box_ax(sb_in + sign_out * 0.004, s1 - sign_out * 0.004, ia + 0.004, ib - 0.004,
+                               lz - 0.011, lz + 0.011, "AXP_Shutter_Garnet")
     else:
         door_kind = op.get("door_kind", "pane")
         door_mat = op.get("door_mat", "AXP_Door_Silver")
-        box_ax(out_c + sign_out * 0.008, out_c + sign_out * 0.036, a - 0.07, b + 0.07, z1 - 0.01, z1 + 0.075, "AXP_Trim_White")
+        box_ax(out_c + sign_out * 0.008, out_c + sign_out * 0.036, a - 0.07, b + 0.07, z1 - 0.004, z1 + 0.078, "AXP_Trim_White")
         if door_kind == "entry_sidelights":
-            # Iconic 27 N Russell East Portico Silver-Gray Entry Door w/ Flanking Glass Sidelights (sv_02!)
+            # Iconic 27 N Russell East Portico Silver-Gray Entry Door w/ Dark-Framed Sidelights & Lever Hardware (sv_02!)
             mc = 0.5 * (a + b)
             dl_a, dl_b = mc - 0.52, mc + 0.52
-            box_ax(mid - 0.035, mid + 0.035, dl_a - 0.045, dl_a, z0, z1 - ft, "AXP_Trim_White")
-            box_ax(mid - 0.035, mid + 0.035, dl_b, dl_b + 0.045, z0, z1 - ft, "AXP_Trim_White")
-            # Flanking narrow glass sidelights
-            quad_ax(mid, a + ft + 0.008, dl_a - 0.048, z0 + 0.14, z1 - ft - 0.008, "AXP_Glass_Window", fp=(sign_out > 0))
-            quad_ax(mid, dl_b + 0.048, b - ft - 0.008, z0 + 0.14, z1 - ft - 0.008, "AXP_Glass_Window", fp=(sign_out > 0))
-            # Silver-gray commercial aluminum/steel main door w/ upper vision window, push pull & stainless kickplate
-            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.01, dl_b - 0.01, z0 + 0.01, z0 + 1.12, door_mat)
-            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.01, dl_a + 0.20, z0 + 1.12, z1 - ft - 0.01, door_mat)
-            box_ax(mid - 0.026, mid + 0.026, dl_b - 0.20, dl_b - 0.01, z0 + 1.12, z1 - ft - 0.01, door_mat)
-            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.01, dl_b - 0.01, z1 - ft - 0.20, z1 - ft - 0.01, door_mat)
+            # Dark anodized aluminum sidelight & door perimeter frame
+            box_ax(mid - 0.042, mid + 0.042, a + ft + 0.004, a + ft + 0.046, z0, z1 - ft - 0.004, "AXP_Bronze_Dark")
+            box_ax(mid - 0.042, mid + 0.042, b - ft - 0.046, b - ft - 0.004, z0, z1 - ft - 0.004, "AXP_Bronze_Dark")
+            box_ax(mid - 0.042, mid + 0.042, dl_a - 0.048, dl_a, z0, z1 - ft - 0.004, "AXP_Bronze_Dark")
+            box_ax(mid - 0.042, mid + 0.042, dl_b, dl_b + 0.048, z0, z1 - ft - 0.004, "AXP_Bronze_Dark")
+            box_ax(mid - 0.042, mid + 0.042, a + ft + 0.048, dl_a - 0.050, z0, z0 + 0.16, "AXP_Bronze_Dark")
+            box_ax(mid - 0.042, mid + 0.042, dl_b + 0.050, b - ft - 0.048, z0, z0 + 0.16, "AXP_Bronze_Dark")
+            box_ax(mid - 0.038, mid + 0.038, a + ft + 0.048, dl_a - 0.050, z0 + 1.10, z0 + 1.14, "AXP_Bronze_Dark")
+            box_ax(mid - 0.038, mid + 0.038, dl_b + 0.050, b - ft - 0.048, z0 + 1.10, z0 + 1.14, "AXP_Bronze_Dark")
+            # Flanking clear glass sidelights
+            quad_ax(mid, a + ft + 0.050, dl_a - 0.052, z0 + 0.165, z1 - ft - 0.010, "AXP_Glass_Window", fp=(sign_out > 0))
+            quad_ax(mid, dl_b + 0.052, b - ft - 0.050, z0 + 0.165, z1 - ft - 0.010, "AXP_Glass_Window", fp=(sign_out > 0))
+            # Silver-gray commercial main door (stiles full-height, rails strictly between stiles -> 0 intra-object SAT!)
+            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.01, dl_a + 0.20, z0 + 0.01, z1 - ft - 0.01, door_mat)
+            box_ax(mid - 0.026, mid + 0.026, dl_b - 0.20, dl_b - 0.01, z0 + 0.01, z1 - ft - 0.01, door_mat)
+            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.202, dl_b - 0.202, z0 + 0.01, z0 + 1.12, door_mat)
+            box_ax(mid - 0.026, mid + 0.026, dl_a + 0.202, dl_b - 0.202, z1 - ft - 0.20, z1 - ft - 0.01, door_mat)
             quad_ax(mid, dl_a + 0.205, dl_b - 0.205, z0 + 1.125, z1 - ft - 0.205, "AXP_Glass_Window", fp=(sign_out > 0))
-            box_ax(mid + sign_out * 0.030, mid + sign_out * 0.042, dl_a + 0.04, dl_b - 0.04, z0 + 0.02, z0 + 0.22, "AXP_Stainless")
-            box_ax(mid + sign_out * 0.035, mid + sign_out * 0.075, dl_a + 0.11, dl_a + 0.15, z0 + 0.94, z0 + 1.24, "AXP_Stainless")
+            # Brushed stainless kickplate + vertical D-pull & deadbolt plate
+            box_ax(mid + sign_out * 0.032, mid + sign_out * 0.044, dl_a + 0.04, dl_b - 0.04, z0 + 0.02, z0 + 0.24, "AXP_Stainless")
+            box_ax(mid + sign_out * 0.032, mid + sign_out * 0.044, dl_a + 0.07, dl_a + 0.16, z0 + 0.88, z0 + 1.24, "AXP_Bronze_Dark")
+            box_ax(mid + sign_out * 0.056, mid + sign_out * 0.084, dl_a + 0.10, dl_a + 0.13, z0 + 0.92, z0 + 1.20, "AXP_Stainless")
+            box_ax(mid + sign_out * 0.042, mid + sign_out * 0.058, dl_a + 0.10, dl_a + 0.13, z0 + 0.92, z0 + 0.95, "AXP_Stainless")
+            box_ax(mid + sign_out * 0.042, mid + sign_out * 0.058, dl_a + 0.10, dl_a + 0.13, z0 + 1.17, z0 + 1.20, "AXP_Stainless")
         elif door_kind == "glass_balcony":
             # Sliding/French clear glazed balcony door (2F/3F West balconies & 3F East portico balcony!)
             mc = 0.5 * (a + b)
@@ -1181,21 +1281,34 @@ def add_picket_railing(mb, u0, v0, u1, v1, z_base, height=1.02, mat_rail="AXP_Tr
 
 
 def add_shrub_cluster(mb, uc, vc, z_gnd, radius=0.65, height=0.85, seed=10, white_blossoms=False):
+    """Lush layered multi-cluster botanical shrub w/ 2-tone foliage & dense white hydrangea panicles (sv_01/02!)."""
     rng = random.Random(seed)
-    n = 11 if white_blossoms else 9
-    for k in range(n):
-        ang = 2.0 * math.pi * k / n + rng.uniform(-0.3, 0.3)
-        dist = rng.uniform(0.0, radius * 0.65)
-        ru = rng.uniform(radius * 0.32, radius * 0.50)
-        rz = rng.uniform(height * 0.32, height * 0.52)
-        mb.add_sphere(uc + dist * math.cos(ang), vc + dist * math.sin(ang), z_gnd + rz * 0.85 + rng.uniform(0.0, height * 0.25),
-                      ru, ru * rng.uniform(0.85, 1.15), rz, "AXP_Foliage_Green", u_segs=9, v_segs=6, organic_seed=seed * 31 + k)
+    # Dark mulch collar at base
+    mb.add_cyl(uc, vc, z_gnd + 0.005, z_gnd + 0.045, radius * 0.82, "AXP_Leather_Brown", segs=14)
+    # 30 layered varied leafy foliage sub-clusters (deep forest + mid green for lush natural texture!)
+    n_leaf = 32 if white_blossoms else 26
+    for k in range(n_leaf):
+        ang = 2.0 * math.pi * k / n_leaf + rng.uniform(-0.35, 0.35)
+        layer = (k % 3) / 2.0  # 0=lower outer skirt, 0.5=mid, 1.0=upper crown
+        dist = rng.uniform(radius * 0.08, radius * (0.78 - 0.34 * layer))
+        ru = rng.uniform(radius * 0.18, radius * 0.29)
+        rz = rng.uniform(height * 0.16, height * 0.26)
+        cz = z_gnd + 0.12 + layer * height * 0.56 + rng.uniform(-0.04, 0.08)
+        m_leaf = "AXP_Foliage_Dark" if (k % 3 == 0) else "AXP_Foliage_Green"
+        mb.add_sphere(uc + dist * math.cos(ang), vc + dist * math.sin(ang), cz,
+                      ru, ru * rng.uniform(0.82, 1.18), rz, m_leaf, u_segs=7, v_segs=5, organic_seed=seed * 53 + k)
     if white_blossoms:
-        for k in range(10):
-            ang = rng.uniform(0, 2.0 * math.pi)
-            dist = rng.uniform(radius * 0.15, radius * 0.72)
-            mb.add_sphere(uc + dist * math.cos(ang), vc + dist * math.sin(ang), z_gnd + rng.uniform(height * 0.40, height * 0.95),
-                          0.11, 0.11, 0.095, "AXP_Blossom_White", u_segs=7, v_segs=5, organic_seed=seed * 97 + k)
+        # Dense overlapping creamy-white hydrangea panicles (7 panicle clusters × 4 small florets = 28 blossoms!)
+        for pc in range(7):
+            pa = 2.0 * math.pi * pc / 7.0 + rng.uniform(-0.25, 0.25)
+            pr = rng.uniform(radius * 0.20, radius * 0.68)
+            pu = uc + pr * math.cos(pa)
+            pv = vc + pr * math.sin(pa)
+            pz = z_gnd + rng.uniform(height * 0.42, height * 0.88)
+            for fl in range(4):
+                fa = 2.0 * math.pi * fl / 4.0 + rng.uniform(-0.3, 0.3)
+                mb.add_sphere(pu + 0.055 * math.cos(fa), pv + 0.055 * math.sin(fa), pz + rng.uniform(-0.03, 0.05),
+                              0.065, 0.065, 0.058, "AXP_Blossom_White", u_segs=6, v_segs=4, organic_seed=seed * 131 + pc * 7 + fl)
 
 
 def add_raised_axp_letters_east(mb, u_face, vc, z_bot, h=0.62, mat="AXP_Shutter_Garnet"):
@@ -1238,8 +1351,9 @@ def add_raised_chirho_west(mb, u_face, vc, z_bot, h=1.85, mat="AXP_Trim_White"):
     pts = [(vc - r_p * math.cos(math.radians(a)), zc_p + r_p * math.sin(math.radians(a))) for a in range(-90, 95, 15)]
     for i in range(len(pts) - 1):
         mb.add_bar((um, pts[i][0], pts[i][1]), (um, pts[i + 1][0], pts[i + 1][1]), 0.055, mat, segs=8)
-    # Horizontal cross-bar on lower stem (matching sv_05 Labarum cross!)
-    mb.add_box(u0, u1, vc - 0.36, vc + 0.36, z_bot + h * 0.24 - 0.05, z_bot + h * 0.24 + 0.05, mat)
+    # Horizontal cross-bar on lower stem split cleanly left/right of stem (0 intra-object SAT!)
+    mb.add_box(u0, u1, vc - 0.36, vc - 0.062, z_bot + h * 0.24 - 0.05, z_bot + h * 0.24 + 0.05, mat)
+    mb.add_box(u0, u1, vc + 0.062, vc + 0.36, z_bot + h * 0.24 - 0.05, z_bot + h * 0.24 + 0.05, mat)
 
 
 # ---------------------------------------------------------------------------
@@ -1316,11 +1430,23 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
         mb_trim.add_cyl(U_PORT_E + 2.28, rv, 0.00, 0.92, 0.022, "AXP_Iron_Black", segs=8)
     # 4 Colossal Square Paneled White Wood Portico Columns (v = -2.18, +1.76, +5.70, +9.64; Z = 0.67..6.95 m!)
     col_vs = [-2.18, 1.76, 5.70, 9.64]
+    u_c0, u_c1 = U_PORT_E - 0.56, U_PORT_E - 0.08
+    z_sh0, z_sh1 = Z_F1 + 0.36, Z_PORT_DECK - 0.68
     for cv in col_vs:
-        # Molded base plinth + recessed paneled shaft + capital collar
-        mb_trim.add_box(U_PORT_E - 0.62, U_PORT_E - 0.02, cv - 0.30, cv + 0.30, Z_F1 + 0.02, Z_F1 + 0.34, "AXP_Trim_White")
-        mb_trim.add_box(U_PORT_E - 0.54, U_PORT_E - 0.10, cv - 0.22, cv + 0.22, Z_F1 + 0.34, Z_PORT_DECK - 0.62, "AXP_Trim_White")
-        mb_trim.add_box(U_PORT_E - 0.62, U_PORT_E - 0.02, cv - 0.30, cv + 0.30, Z_PORT_DECK - 0.62, Z_PORT_DECK - 0.42, "AXP_Trim_White")
+        # 2-tier stepped molded base plinth
+        mb_trim.add_box(u_c0 - 0.08, u_c1 + 0.08, cv - 0.32, cv + 0.32, Z_F1 + 0.02, Z_F1 + 0.22, "AXP_Trim_White")
+        mb_trim.add_box(u_c0 - 0.04, u_c1 + 0.04, cv - 0.28, cv + 0.28, Z_F1 + 0.222, z_sh0, "AXP_Trim_White")
+        # Recessed paneled shaft core + 4 proud corner stiles + top/bottom panel rails (ZERO intra-object SAT!)
+        mb_trim.add_box(u_c0 + 0.028, u_c1 - 0.028, cv - 0.212, cv + 0.212, z_sh0 + 0.002, z_sh1 - 0.002, "AXP_Trim_White")
+        for su0, su1 in [(u_c0, u_c0 + 0.085), (u_c1 - 0.085, u_c1)]:
+            for sv0, sv1 in [(cv - 0.24, cv - 0.155), (cv + 0.155, cv + 0.24)]:
+                mb_trim.add_box(su0, su1, sv0, sv1, z_sh0 + 0.010, z_sh1 - 0.010, "AXP_Trim_White")
+        for rz0, rz1 in [(z_sh0 + 0.018, z_sh0 + 0.12), (z_sh1 - 0.12, z_sh1 - 0.018)]:
+            mb_trim.add_box(u_c0, u_c1, cv - 0.153, cv + 0.153, rz0, rz1, "AXP_Trim_White")
+            mb_trim.add_box(u_c0 + 0.087, u_c1 - 0.087, cv - 0.24, cv + 0.24, rz0 + 0.008, rz1 - 0.008, "AXP_Trim_White")
+        # Molded necking ring + 2-tier stepped capital collar
+        mb_trim.add_box(u_c0 - 0.03, u_c1 + 0.03, cv - 0.27, cv + 0.27, z_sh1, Z_PORT_DECK - 0.56, "AXP_Trim_White")
+        mb_trim.add_box(u_c0 - 0.08, u_c1 + 0.08, cv - 0.32, cv + 0.32, Z_PORT_DECK - 0.558, Z_PORT_DECK - 0.422, "AXP_Trim_White")
     # F1 White Picket Porch Railings flanking the front steps (North bay & South bay per sv_01/02!)
     add_picket_railing(mb_trim, U_PORT_E - 0.32, -2.00, U_PORT_E - 0.32, 1.56, Z_F1 + 0.02, height=0.92)
     add_picket_railing(mb_trim, U_PORT_E - 0.32,  5.90, U_PORT_E - 0.32, 9.46, Z_F1 + 0.02, height=0.92)
@@ -1333,9 +1459,9 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     add_picket_railing(mb_trim, U_PORT_E - 0.08, V_MID_S + 0.08, U_PORT_E - 0.08, V_NORTH - 0.08, Z_PORT_DECK + 0.08, height=1.02)
     add_picket_railing(mb_trim, U_EAST + 0.08, V_NORTH - 0.08, U_PORT_E - 0.10, V_NORTH - 0.08, Z_PORT_DECK + 0.08, height=1.02)
     add_picket_railing(mb_trim, U_EAST + 0.08, V_MID_S + 0.08, U_PORT_E - 0.10, V_MID_S + 0.08, Z_PORT_DECK + 0.08, height=1.02)
-    # Dark Framed "ALPHA CHI RHO" Balcony Plaque centered on 3F East Balcony Rail (sv_03!)
+    # Dark Framed "ALPHA CHI RHO" Balcony Plaque centered on 3F East Balcony Rail (sv_03! 10 mm proud -> 0 SAT!)
     mb_trim.add_box(U_PORT_E - 0.04, U_PORT_E + 0.03, 2.75, 4.71, Z_PORT_DECK + 0.34, Z_PORT_DECK + 0.96, "AXP_Bronze_Dark")
-    mb_trim.add_quad_u(U_PORT_E + 0.036, 2.78, 4.68, Z_PORT_DECK + 0.37, Z_PORT_DECK + 0.93, "AXP_BalconySign_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    mb_trim.add_quad_u(U_PORT_E + 0.040, 2.78, 4.68, Z_PORT_DECK + 0.37, Z_PORT_DECK + 0.93, "AXP_BalconySign_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
 
     # 2c. South 3-Story Wing East Facade (v = V_SOUTH..-16.77 .. V_MID_S..-2.52, Z = 0.65..Z_SW_EAVE)
     # 4 evenly spaced deep-garnet-shuttered windows on F1, F2 & F3 + small square 3F hall window beside portico (sv_01, sv_07!)
@@ -1372,15 +1498,15 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     add_wall_u(mb_wall, mb_trim, mb_glass, mb_int, U_SW_W, U_SW_W + WALL_T, V_SOUTH + WALL_T, V_SW_S, Z_F1, Z_SW_EAVE, sw_w_ops)
     # Seal upper 2F/3F South Wing West re-entrant wall above SW 1-story flat roof (v = V_SW_S..V_MID_S) -> 100% watertight!
     add_wall_u(mb_wall, mb_trim, mb_glass, mb_int, U_SW_W, U_SW_W + WALL_T, V_SW_S, V_MID_S, Z_SW_1F_TOP + 0.01, Z_SW_EAVE, [])
-    # Seal West 3-Story Wing East cheek wall above SW 1-story flat roof (24 mm clear of slab edge at U_WMID -> 0 SAT!)
-    add_wall_u(mb_wall, mb_trim, mb_glass, mb_int, U_WMID + 0.024, U_WMID - WALL_T + 0.024, V_W_S, V_MID_S, Z_SW_1F_TOP + 0.014, Z_WEST_EAVE, [], add_plaster=False)
+    # Seal West 3-Story Wing East cheek wall above SW 1-story flat roof (trimmed clear of V_W_S wall & Z_WEST_EAVE -> 0 SAT!)
+    add_wall_u(mb_wall, mb_trim, mb_glass, mb_int, U_WMID + 0.024, U_WMID - WALL_T + 0.024, V_W_S + WALL_T + 0.008, V_MID_S, Z_SW_1F_TOP + 0.014, Z_WEST_EAVE - 0.010, [], add_plaster=False)
     # Iconic Exterior Black Steel Open Fire-Escape Staircase in SW Courtyard (sv_08, sv_09!)
     fe_u0, fe_u1 = U_SW_W - 1.25, U_SW_W - 0.04
-    # 3F & 2F steel grate landings + guardrails + support brackets
+    # 3F & 2F steel grate landings + guardrails (corner post clear -> 0 intra-object SAT!) + support brackets
     for z_fe, v_fe0, v_fe1 in [(Z_F3, -8.50, -6.20), (Z_F2, -10.20, -6.20)]:
         mb_trim.add_box(fe_u0, fe_u1, v_fe0, v_fe1, z_fe - 0.06, z_fe + 0.02, "AXP_Iron_Black")
         add_picket_railing(mb_trim, fe_u0 + 0.04, v_fe0 + 0.04, fe_u0 + 0.04, v_fe1 - 0.04, z_fe + 0.02, height=0.98, mat_rail="AXP_Iron_Black", mat_bal="AXP_Iron_Black", spacing=0.18)
-        add_picket_railing(mb_trim, fe_u0 + 0.04, v_fe0 + 0.04, fe_u1 - 0.04, v_fe0 + 0.04, z_fe + 0.02, height=0.98, mat_rail="AXP_Iron_Black", mat_bal="AXP_Iron_Black", spacing=0.18)
+        add_picket_railing(mb_trim, fe_u0 + 0.10, v_fe0 + 0.04, fe_u1 - 0.04, v_fe0 + 0.04, z_fe + 0.02, height=0.98, mat_rail="AXP_Iron_Black", mat_bal="AXP_Iron_Black", spacing=0.18)
         mb_trim.add_cyl(fe_u0 + 0.05, v_fe0 + 0.05, 0.00, z_fe - 0.06, 0.032, "AXP_Iron_Black", segs=8)
     # Sloped steel stringers & treads descending 3F -> 2F -> 1F terrace!
     for z_top, z_bot, v_top, v_bot in [(Z_F3, Z_F2, -6.40, -9.80), (Z_F2, 0.08, -9.80, -6.50)]:
@@ -1412,25 +1538,38 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     north_main_ops = [
         # F1 East Polygonal Bay Window cutout (u = 6.20..9.20, open void behind 3-sided bay!)
         {"a": 6.20, "b": 9.20, "z0": Z_F1 + 0.58, "z1": Z_F1 + 2.48, "is_open_void": True},
-        # F1 Gabled Side Porch Maroon Door (u = 3.55..4.65) + adjacent narrow 1F window (u = 1.65..2.50)
+        # F1 Gabled Side Porch Maroon Door (u = 3.55..4.65) + adjacent narrow 1F window (u = 1.05..1.85, 100% clear of u=2.22 wall!)
         {"a": 3.55, "b": 4.65, "z0": Z_F1 + 0.02, "z1": Z_F1 + 2.28, "is_door": True, "door_kind": "pane", "door_mat": "AXP_Shutter_Garnet"},
-        {"a": 1.65, "b": 2.50, "z0": Z_F1 + 0.88, "z1": Z_F1 + 2.38, "shutter": False},
-        # F2 Windows: above bay window (u = 7.70), above gabled porch (u = 3.50..4.70 paired!), & mid window (u = 1.90)
+        {"a": 1.05, "b": 1.85, "z0": Z_F1 + 0.88, "z1": Z_F1 + 2.38, "shutter": False},
+        # F2 Windows: above bay window (u = 7.70), open void behind 2F projecting hipped bay above porch (u = 3.45..4.75), & mid window (u = 1.05..1.85)
         {"a": 7.15, "b": 8.25, "z0": Z_F2 + 0.88, "z1": Z_F2 + 2.40, "shutter": False},
-        {"a": 3.45, "b": 4.75, "z0": Z_F2 + 0.72, "z1": Z_F2 + 2.16, "shutter": False},
-        {"a": 1.45, "b": 2.35, "z0": Z_F2 + 0.88, "z1": Z_F2 + 2.20, "shutter": False},
+        {"a": 3.45, "b": 4.75, "z0": Z_F2 + 0.68, "z1": Z_F2 + 2.22, "is_open_void": True},
+        {"a": 1.05, "b": 1.85, "z0": Z_F2 + 0.88, "z1": Z_F2 + 2.20, "shutter": False},
         # F3 Windows along North wall
         {"a": 7.15, "b": 8.25, "z0": Z_F3 + 0.86, "z1": Z_F3 + 2.18, "shutter": False},
-        {"a": 1.45, "b": 2.35, "z0": Z_F3 + 0.86, "z1": Z_F3 + 2.18, "shutter": False},
+        {"a": 1.05, "b": 1.85, "z0": Z_F3 + 0.86, "z1": Z_F3 + 2.18, "shutter": False},
     ]
     add_wall_v(mb_wall, mb_trim, mb_glass, mb_int, V_NORTH, V_NORTH - WALL_T, U_WMID, U_EAST - WALL_T, Z_F1, Z_MAIN_EAVE, north_main_ops)
 
     # 5b. Projecting 1F 3-Sided Polygonal White Bay Window on North First St (u = 6.10..9.30, sv_03/04!)
     bay_u0, bay_u1 = 6.10, 9.30
     bay_v1 = V_NORTH + 0.86
-    # Red-brick foundation + basement glass-block window below bay!
-    mb_brick.add_box(bay_u0 + 0.25, bay_u1 - 0.25, V_NORTH + 0.01, bay_v1 - 0.04, 0.00, Z_F1, "AXP_Brick")
-    mb_trim.add_box(7.35, 8.05, bay_v1 - 0.05, bay_v1 + 0.01, 0.14, 0.56, "AXP_Glass_Block")
+    # Red-brick foundation w/ recessed translucent glass-block basement window below bay (sv_04!)
+    mb_brick.add_box(bay_u0 + 0.25, 7.22, V_NORTH + 0.01, bay_v1 - 0.04, 0.00, Z_F1, "AXP_Brick")
+    mb_brick.add_box(8.18, bay_u1 - 0.25, V_NORTH + 0.01, bay_v1 - 0.04, 0.00, Z_F1, "AXP_Brick")
+    mb_brick.add_box(7.222, 8.178, V_NORTH + 0.01, bay_v1 - 0.04, 0.00, 0.12, "AXP_Brick")
+    mb_brick.add_box(7.222, 8.178, V_NORTH + 0.01, bay_v1 - 0.04, 0.56, Z_F1, "AXP_Brick")
+    mb_brick.add_box(7.222, 8.178, V_NORTH + 0.01, bay_v1 - 0.18, 0.122, 0.558, "AXP_Iron_Black")  # dark basement backing
+    # Recessed bronze perimeter frame + 4x3 translucent frosted glass-block grid + center vent bar
+    mb_trim.add_box(7.23, 8.17, bay_v1 - 0.14, bay_v1 - 0.05, 0.122, 0.155, "AXP_Concrete")
+    mb_trim.add_box(7.23, 8.17, bay_v1 - 0.14, bay_v1 - 0.05, 0.525, 0.558, "AXP_Bronze_Dark")
+    mb_trim.add_box(7.23, 7.26, bay_v1 - 0.14, bay_v1 - 0.05, 0.157, 0.523, "AXP_Bronze_Dark")
+    mb_trim.add_box(8.14, 8.17, bay_v1 - 0.14, bay_v1 - 0.05, 0.157, 0.523, "AXP_Bronze_Dark")
+    for gb_u in (7.48, 7.70, 7.92):
+        mb_trim.add_box(gb_u - 0.012, gb_u + 0.012, bay_v1 - 0.12, bay_v1 - 0.06, 0.158, 0.522, "AXP_Concrete")
+    for gb_z in (0.28, 0.40):
+        mb_trim.add_box(7.265, 8.135, bay_v1 - 0.12, bay_v1 - 0.06, gb_z - 0.010, gb_z + 0.010, "AXP_Concrete")
+    mb_glass.add_quad_v(bay_v1 - 0.09, 7.265, 8.135, 0.16, 0.52, "AXP_Glass_Block", face_pos=True)
     # Lower white wainscot + interior cream plaster liner + flat bay roof cap + 4 white mullions + 3 clear glass bays!
     mb_wall.add_box(bay_u0 + 0.12, bay_u1 - 0.12, V_NORTH + 0.01, bay_v1, Z_F1, Z_F1 + 0.78, "AXP_Siding_White")
     mb_int.add_box(bay_u0 + 0.24, bay_u1 - 0.24, V_NORTH - WALL_T + 0.01, bay_v1 - 0.06, Z_F1 + 0.028, Z_F1 + 0.76, "AXP_Plaster_Cream")
@@ -1448,7 +1587,7 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     mb_wall.add_box(bay_u1 - 0.22, bay_u1 - 0.12, V_NORTH + 0.01, bay_v1 - 0.12, Z_F1 + 0.78, Z_F1 + 2.52, "AXP_Siding_White")
     mb_int.add_box(bay_u1 - 0.26, bay_u1 - 0.23, V_NORTH - WALL_T + 0.02, bay_v1 - 0.13, Z_F1 + 0.805, Z_F1 + 2.51, "AXP_Plaster_Cream")
 
-    # 5c. 1F Gabled North Side Entrance Porch w/ 2 Round White Tuscan Columns & Steps (u = 3.10..5.10, sv_03/04!)
+    # 5c. 1F Gabled North Side Entrance Porch + Projecting 2F Hipped Stair-Landing Bay Above (u = 3.10..5.10, sv_03/04!)
     mb_trim.add_box(3.15, 5.05, V_NORTH + 0.01, V_NORTH + 1.45, 0.00, Z_F1 - 0.04, "AXP_Concrete")
     mb_trim.add_box(3.40, 4.80, V_NORTH + 1.45, V_NORTH + 1.85, 0.00, 0.34, "AXP_Concrete")
     for cu in (3.32, 4.88):
@@ -1457,9 +1596,58 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     mb_trim.add_box(3.05, 5.15, V_NORTH + 0.01, V_NORTH + 1.52, Z_F1 + 2.58, Z_F1 + 2.78, "AXP_Trim_White")
     mb_trim.add_gable_prism_v(3.08, 5.12, V_NORTH + 0.02, V_NORTH + 1.50, Z_F1 + 2.78, Z_F1 + 3.55, "AXP_Trim_White")
     mb_roof.add_gable_roof_shell_v(2.92, 5.28, V_NORTH + 0.01, V_NORTH + 1.64, Z_F1 + 2.74, Z_F1 + 3.60, thick=0.10, mat_roof="AXP_Roof_Shingle", mat_trim="AXP_Trim_White")
-    # Commercial Kitchen Stainless Make-Up Air Housing & Curved Exhaust Duct along North wall (sv_03/04!)
-    mb_trim.add_box(-1.65, 0.45, V_NORTH + 0.08, V_NORTH + 1.15, 0.00, 1.45, "AXP_Stainless")
-    mb_trim.add_box(-0.75, -0.35, V_NORTH + 0.08, V_NORTH + 0.72, 1.45, 3.15, "AXP_Stainless")
+    # Projecting 2F Hipped-Roof Stair-Landing Bay directly above North Side Porch (sv_03, sv_04! V_NORTH+0.030 -> 0 SAT!)
+    b2_u0, b2_u1, b2_v0, b2_v1 = 3.18, 5.02, V_NORTH + 0.030, V_NORTH + 0.56
+    b2_z0, b2_z1 = Z_F2 + 0.25, Z_F2 + 2.48
+    mb_wall.add_box(b2_u0, b2_u1, b2_v0, b2_v1, b2_z0, Z_F2 + 0.68, "AXP_Siding_White")
+    mb_wall.add_box(b2_u0, b2_u1, b2_v0, b2_v1, Z_F2 + 2.22, b2_z1, "AXP_Siding_White")
+    mb_wall.add_box(b2_u0, b2_u0 + 0.24, b2_v0, b2_v1, Z_F2 + 0.682, Z_F2 + 2.218, "AXP_Siding_White")
+    mb_wall.add_box(b2_u1 - 0.24, b2_u1, b2_v0, b2_v1, Z_F2 + 0.682, Z_F2 + 2.218, "AXP_Siding_White")
+    # Paired 6-over-6 windows on projecting 2F North landing bay face
+    mb_trim.add_box(b2_u0 + 0.24, b2_u1 - 0.24, b2_v1 - 0.08, b2_v1 + 0.04, Z_F2 + 0.66, Z_F2 + 0.72, "AXP_Trim_White")
+    mb_trim.add_box(b2_u0 + 0.24, b2_u1 - 0.24, b2_v1 - 0.08, b2_v1 + 0.04, Z_F2 + 2.18, Z_F2 + 2.24, "AXP_Trim_White")
+    mb_trim.add_box(4.06, 4.14, b2_v1 - 0.08, b2_v1 + 0.02, Z_F2 + 0.722, Z_F2 + 2.178, "AXP_Trim_White")
+    for ga, gb in [(b2_u0 + 0.26, 4.05), (4.15, b2_u1 - 0.26)]:
+        mb_trim.add_box(ga, gb, b2_v1 - 0.05, b2_v1 - 0.01, Z_F2 + 1.44, Z_F2 + 1.48, "AXP_Trim_White")
+        mb_glass.add_quad_v(b2_v1 - 0.03, ga, gb, Z_F2 + 0.73, Z_F2 + 2.17, "AXP_Glass_Window", face_pos=True)
+    # 2F bay cornice + hipped gray-shingled roof cap
+    mb_trim.add_box(b2_u0 - 0.08, b2_u1 + 0.08, b2_v0, b2_v1 + 0.12, b2_z1 + 0.004, b2_z1 + 0.11, "AXP_Trim_White")
+    for s_i in range(4):
+        ins = s_i * 0.12
+        mb_roof.add_box(b2_u0 - 0.04 + ins, b2_u1 + 0.04 - ins, b2_v0, b2_v1 + 0.08 - ins * 0.9,
+                        b2_z1 + 0.112 + s_i * 0.12, b2_z1 + 0.230 + s_i * 0.12, "AXP_Roof_Shingle")
+
+    # Sculpted Commercial Kitchen Stainless Make-Up Air Unit w/ Cantilevered Sloped Intake Hood & Curved Cylindrical Riser (sv_03/04!)
+    mb_trim.add_box(-1.85, 0.55, V_NORTH + 0.04, V_NORTH + 1.28, 0.00, 0.10, "AXP_Concrete")
+    mb_trim.add_box(-1.60, 0.25, V_NORTH + 0.12, V_NORTH + 1.12, 0.102, 1.38, "AXP_Stainless")
+    # Recessed dark framed intake louver panel & service access door w/ black latch on North face
+    mb_trim.add_box(-1.46, -0.56, V_NORTH + 1.124, V_NORTH + 1.15, 0.34, 1.22, "AXP_Bronze_Dark")
+    for lv_i in range(6):
+        lz_u = 0.42 + lv_i * 0.13
+        mb_trim.add_box(-1.42, -0.60, V_NORTH + 1.152, V_NORTH + 1.18, lz_u, lz_u + 0.04, "AXP_Stall_Grey")
+    mb_trim.add_box(-0.44, 0.14, V_NORTH + 1.124, V_NORTH + 1.148, 0.26, 1.24, "AXP_Stall_Grey")
+    mb_trim.add_box(-0.40, -0.34, V_NORTH + 1.150, V_NORTH + 1.178, 0.72, 0.88, "AXP_Iron_Black")
+    # Cantilevered sloped intake duct hood projecting East toward side porch (sv_04!)
+    for hd_i in range(5):
+        hu0 = 0.252 + hd_i * 0.14
+        hu1 = hu0 + 0.138
+        hz0 = 0.72 + hd_i * 0.11
+        mb_trim.add_box(hu0, hu1, V_NORTH + 0.30, V_NORTH + 0.94, hz0, 1.34, "AXP_Stainless")
+    # Curved segmented cylindrical vertical exhaust riser curving smoothly into North wall collar (sv_03/04!)
+    mb_trim.add_box(-1.05, -0.45, V_NORTH + 0.28, V_NORTH + 0.86, 1.384, 1.62, "AXP_Stainless")
+    riser_pts = [
+        (-0.75, V_NORTH + 0.56, 1.62),
+        (-0.75, V_NORTH + 0.56, 2.25),
+        (-0.75, V_NORTH + 0.48, 2.70),
+        (-0.75, V_NORTH + 0.30, 3.04),
+        (-0.75, V_NORTH + 0.04, 3.18),
+    ]
+    for ri in range(len(riser_pts) - 1):
+        mb_trim.add_bar(riser_pts[ri], riser_pts[ri + 1], 0.22, "AXP_Stainless", segs=14)
+    mb_trim.add_cyl(-0.75, V_NORTH + 0.06, 2.90, 3.44, 0.28, "AXP_Bronze_Dark", segs=14)
+    # Adjacent utility gas meter & vertical wall conduit West of make-up air unit (sv_04!)
+    mb_trim.add_cyl(-2.18, V_NORTH + 0.38, 0.00, 0.88, 0.20, "AXP_Stall_Grey", segs=12)
+    mb_trim.add_cyl(-2.18, V_NORTH + 0.16, 0.88, 3.10, 0.032, "AXP_Stainless", segs=8)
 
     # 5d. Full-Height Stepped Red-Brick Exterior Chimney on North First St (u = -5.45..-3.95, Z = 0.00..12.15 m, sv_03/04/05!)
     mb_brick.add_box(-5.45, -3.95, V_NORTH + 0.01, V_NORTH + 0.85, 0.00, 3.85, "AXP_Brick")
@@ -1488,8 +1676,9 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     add_wall_v(mb_wall, mb_trim, mb_glass, mb_int, V_W_S, V_W_S + WALL_T, U_WEST, U_WMID, Z_F1, Z_F2, sw_r_1f_ops)
     sw_r_23_ops = _win_band([-8.05], 1.06, [Z_F2, Z_F3], h=1.42, sill_off=0.88, shutter=False)
     add_wall_v(mb_wall, mb_trim, mb_glass, mb_int, V_W_S, V_W_S + WALL_T, -9.85, U_WMID, Z_F2, Z_WEST_EAVE, sw_r_23_ops)
-    # SW 3F White Triangular Pediment Gable facing South over SW Wing (sv_08!)
-    mb_wall.add_gable_prism_v(U_WEST, U_WMID, V_W_S, V_W_S + WALL_T, Z_WEST_EAVE + 0.01, 12.05, "AXP_Siding_White")
+    # Seal 2F & 3F Exterior Clapboard Walls separating West Stair Landing from NW & SW Recessed Corner Balconies (EXT-1 / INT-1!)
+    add_wall_v(mb_wall, mb_trim, mb_glass, mb_int, V_TOW_N, V_TOW_N - WALL_T, U_WEST, -9.85, Z_F2, Z_WEST_EAVE, [])
+    add_wall_v(mb_wall, mb_trim, mb_glass, mb_int, V_TOW_S, V_TOW_S + WALL_T, U_WEST, -9.85, Z_F2, Z_WEST_EAVE, [])
 
     # 6c. West Wing West Walls (1F enclosed at u = U_WEST; 2F/3F stepped back to u = -9.85 behind NW & SW Corner Balconies!)
     # 1F NW West Wall (v = V_TOW_N..V_NORTH) + 1F SW West Wall (v = V_W_S..V_TOW_S): paired 6-over-6 windows (sv_05!)
@@ -1511,14 +1700,14 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     # Open Recessed 2F & 3F Corner Balcony Decks, White Corner Posts & Cedar/White Balustrades (NW & SW corners per sv_05/08!)
     for va_b, vb_b, corner_v in [(V_TOW_N + 0.04, V_NORTH - 0.04, V_NORTH - 0.12), (V_W_S + 0.04, V_TOW_S - 0.04, V_W_S + 0.12)]:
         for z_bal in (Z_F2, Z_F3):
-            mb_trim.add_box(U_WEST + 0.02, -9.86, va_b, vb_b, z_bal - 0.16, z_bal + 0.02, "AXP_Trim_White")
-            # Corner white square post supporting upper floor & roof eave!
-            mb_trim.add_box(U_WEST + 0.02, U_WEST + 0.24, corner_v - 0.11, corner_v + 0.11, z_bal + 0.02, z_bal + 3.10 if z_bal == Z_F2 else Z_WEST_EAVE - 0.012, "AXP_Trim_White")
+            mb_trim.add_box(U_WEST + 0.030, -9.86, va_b, vb_b, z_bal - 0.16, z_bal + 0.02, "AXP_Trim_White")
+            # Corner white square post supporting upper floor & overhead soffit ceiling (strictly below soffit -> 0 SAT!)
+            mb_trim.add_box(U_WEST + 0.02, U_WEST + 0.24, corner_v - 0.11, corner_v + 0.11, z_bal + 0.022, z_bal + 2.93 if z_bal == Z_F2 else Z_WEST_EAVE - 0.362, "AXP_Trim_White")
             # Warm weathered cedar/wood vertical balcony railings on West & outer end (sv_05!)
             add_picket_railing(mb_trim, U_WEST + 0.12, va_b + 0.08, U_WEST + 0.12, vb_b - 0.08, z_bal + 0.02, height=0.98, mat_rail="AXP_Cedar_Rail", mat_bal="AXP_Cedar_Rail", spacing=0.11)
             add_picket_railing(mb_trim, U_WEST + 0.24, corner_v, -9.90, corner_v, z_bal + 0.02, height=0.98, mat_rail="AXP_Cedar_Rail", mat_bal="AXP_Cedar_Rail", spacing=0.11)
-        # Overhead fascia & full white soffit ceiling closing top of 3F balcony cleanly 12 mm below Z_WEST_EAVE -> 0 SAT!
-        mb_trim.add_box(U_WEST + 0.01, -9.86, va_b - 0.02, vb_b + 0.02, Z_WEST_EAVE - 0.34, Z_WEST_EAVE - 0.012, "AXP_Trim_White")
+        # Overhead fascia & full airtight white soffit ceiling sealing BOTH 3F NW & SW balcony tops cleanly below roof eaves (EXT-1!)
+        mb_trim.add_box(U_WEST + 0.01, -9.86, va_b - 0.04, vb_b + 0.04, Z_WEST_EAVE - 0.36, Z_WEST_EAVE - 0.012, "AXP_Trim_White")
 
     # 6d. ICONIC 3-STORY WEST RED-BRICK STAIR TOWER (V00-V01-V02-V03: u = -14.49..-11.80, v = 0.94..6.64 — sv_05, sv_08!)
     # Solid variegated red-brown Purdue brick on West, North & South walls + interior cream plaster liners!
@@ -1558,10 +1747,10 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     mb_roof.add_gable_roof_shell_v(U_SW_W - 0.28, U_EAST + 0.28, V_SOUTH - 0.28, V_MID_S + 2.60, Z_SW_EAVE - 0.04, Z_SW_RIDGE, thick=0.16, hip_south=True)
 
     # 7c. West 3-Story Raised Rear Wing E-W Main Roof (u = U_WEST..U_WMID, v = V_W_S..V_NORTH, eave 10.35 -> ridge 12.40 m, sv_03/05/08!)
-    mb_wall.add_gable_prism_u(U_WEST, U_WEST + WALL_T, V_W_S, V_NORTH, Z_WEST_EAVE + 0.008, Z_WEST_RIDGE - 0.16, "AXP_Siding_White")
-    mb_wall.add_gable_prism_u(U_WMID - WALL_T, U_WMID, V_W_S, V_NORTH, Z_WEST_EAVE + 0.008, Z_WEST_RIDGE - 0.16, "AXP_Siding_White")
-    # Close step wall between Main Block (9.85) and taller West Raised Wing (10.35) along u = U_WMID!
-    mb_wall.add_box(U_WMID - WALL_T, U_WMID, V_W_S, V_NORTH, Z_MAIN_EAVE - 0.04, Z_WEST_EAVE, "AXP_Siding_White")
+    mb_wall.add_gable_prism_u(U_WEST, U_WEST + WALL_T, V_W_S, V_NORTH, Z_WEST_EAVE + 0.010, Z_WEST_RIDGE - 0.16, "AXP_Siding_White")
+    mb_wall.add_gable_prism_u(U_WMID - WALL_T, U_WMID, V_W_S, V_NORTH, Z_WEST_EAVE + 0.010, Z_WEST_RIDGE - 0.16, "AXP_Siding_White")
+    # Close step wall between Main Block (9.85) and taller West Raised Wing (10.35) along u = U_WMID (North of cheek wall -> 0 SAT!)
+    mb_wall.add_box(U_WMID - WALL_T + 0.008, U_WMID - 0.008, V_MID_S + 0.010, V_NORTH - WALL_T - 0.008, Z_MAIN_EAVE - 0.04, Z_WEST_EAVE - 0.010, "AXP_Siding_White")
     mb_roof.add_gable_roof_shell_u(U_WEST - 0.26, U_WMID + 0.26, V_W_S - 0.28, V_NORTH + 0.28, Z_WEST_EAVE - 0.04, Z_WEST_RIDGE, thick=0.18)
 
     # 8. SIGNATURE SITE ARCHITECTURE (NE Corner ALPHA CHI RHO Monument Sign, First St Retaining Wall, Shrubs & Hydrangeas — sv_01..03!)
@@ -1576,9 +1765,13 @@ def build_exterior(mb_wall, mb_brick, mb_trim, mb_roof, mb_glass, mb_site, mb_in
     mb_site.add_box(ms_u0 + 0.06, ms_u1 - 0.06, ms_v0 + 0.43, ms_v1 - 0.43, 0.26, 1.18, "AXP_Limestone")
     mb_site.add_quad_u(ms_u1 - 0.052, ms_v0 + 0.46, ms_v1 - 0.46, 0.30, 1.14, "AXP_Monument_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     mb_site.add_quad_u(ms_u0 + 0.052, ms_v0 + 0.46, ms_v1 - 0.46, 0.30, 1.14, "AXP_Monument_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
-    # Low Concrete/Block Retaining Wall along North First St. lawn edge (sv_03/04/05!)
-    mb_site.add_box(-11.80, 3.20, V_NORTH + 3.40, V_NORTH + 3.72, 0.00, 0.52, "AXP_Limestone")
-    mb_site.add_box( 5.00, 14.30, V_NORTH + 3.40, V_NORTH + 3.72, 0.00, 0.52, "AXP_Limestone")
+    # Weathered Tan-Brown Split-Face Masonry Retaining Wall w/ Limestone Coping Cap & Entry Steps along W. First St. (sv_03..05!)
+    mb_site.add_box(-11.80, 3.20, V_NORTH + 3.40, V_NORTH + 3.72, 0.00, 0.46, "AXP_Retaining_Block")
+    mb_site.add_box(-11.84, 3.24, V_NORTH + 3.36, V_NORTH + 3.76, 0.462, 0.54, "AXP_Limestone")
+    mb_site.add_box( 5.00, 14.30, V_NORTH + 3.40, V_NORTH + 3.72, 0.00, 0.46, "AXP_Retaining_Block")
+    mb_site.add_box( 4.96, 14.34, V_NORTH + 3.36, V_NORTH + 3.76, 0.462, 0.54, "AXP_Limestone")
+    for st_n in range(3):
+        mb_site.add_box(3.26, 4.94, V_NORTH + 3.32 + st_n * 0.24, V_NORTH + 3.56 + st_n * 0.24, 0.00, 0.45 - st_n * 0.14, "AXP_Concrete")
     # Lush Organic Evergreen Foundation Shrubs & White Hydrangea Bushes flanking East Front Steps & South Wing (100% OUTSIDE portico!)
     add_shrub_cluster(mb_site, U_PORT_E + 0.74,  1.20, 0.0, radius=0.66, height=0.88, seed=101, white_blossoms=True)
     add_shrub_cluster(mb_site, U_PORT_E + 0.74,  6.30, 0.0, radius=0.66, height=0.88, seed=102, white_blossoms=True)
@@ -1614,7 +1807,7 @@ def add_ceiling_luminaire(mb_int, lights_spec, uc, vc, z_ceil, energy=440.0, col
 
 
 def add_partition_u(mb_int, u_mid, v0, v1, z_fl, z_ceil, door_vs=(), door_leaf_dir=1):
-    """Interior plaster partition wall parallel to V (at u = u_mid) w/ walnut baseboards & cased oak doors."""
+    """Interior plaster partition wall parallel to V (at u = u_mid) w/ walnut baseboards & cased oak doors (0 SAT!)."""
     ht = 0.068
     z_bot = z_fl + 0.024
     z_top = z_ceil - 0.006
@@ -1624,41 +1817,41 @@ def add_partition_u(mb_int, u_mid, v0, v1, z_fl, z_ceil, door_vs=(), door_leaf_d
         mb_int.add_box(u_mid - ht - 0.018, u_mid - ht - 0.004, sa + 0.01, sb - 0.01, z_fl + 0.032, z_fl + 0.145, "AXP_Wood_Walnut")
         mb_int.add_box(u_mid + ht + 0.004, u_mid + ht + 0.018, sa + 0.01, sb - 0.01, z_fl + 0.032, z_fl + 0.145, "AXP_Wood_Walnut")
     for da, db in door_vs:
-        mb_int.add_box(u_mid - ht, u_mid + ht, da, db, z_dh, z_top, "AXP_Plaster_Cream")
-        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, da, da + 0.05, z_bot, z_dh, "AXP_Wood_Walnut")
-        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, db - 0.05, db, z_bot, z_dh, "AXP_Wood_Walnut")
-        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, da, db, z_dh - 0.05, z_dh + 0.01, "AXP_Wood_Walnut")
+        mb_int.add_box(u_mid - ht, u_mid + ht, da, db, z_dh + 0.012, z_top, "AXP_Plaster_Cream")
+        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, da, da + 0.05, z_bot, z_dh - 0.054, "AXP_Wood_Walnut")
+        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, db - 0.05, db, z_bot, z_dh - 0.054, "AXP_Wood_Walnut")
+        mb_int.add_box(u_mid - ht - 0.014, u_mid + ht + 0.014, da, db, z_dh - 0.050, z_dh + 0.010, "AXP_Wood_Walnut")
         if db - da < 1.35:
             lw = min(0.84, (db - da) - 0.12)
-            la = u_mid + (ht + 0.02) if door_leaf_dir > 0 else u_mid - (ht + 0.02) - lw
+            la = u_mid + (ht + 0.012) if door_leaf_dir > 0 else u_mid - (ht + 0.012) - lw
             lb = la + lw
-            mb_int.add_box(la, lb, db - 0.095, db - 0.055, z_fl + 0.046, z_dh - 0.06, "AXP_Wood_Oak")
+            mb_int.add_box(la, lb, db - 0.092, db - 0.052, z_fl + 0.045, z_dh - 0.056, "AXP_Wood_Oak")
             hu = lb - 0.10 if door_leaf_dir > 0 else la + 0.10
-            mb_int.add_box(hu - 0.04, hu + 0.04, db - 0.125, db - 0.025, z_fl + 0.96, z_fl + 1.00, "AXP_Gold_Brass")
+            mb_int.add_box(hu - 0.04, hu + 0.04, db - 0.122, db - 0.022, z_fl + 0.96, z_fl + 1.00, "AXP_Gold_Brass")
 
 
 def add_partition_v(mb_int, v_mid, u0, u1, z_fl, z_ceil, door_us=(), door_leaf_dir=1):
-    """Interior plaster partition wall parallel to U (at v = v_mid) w/ walnut baseboards & cased oak doors."""
+    """Interior plaster partition wall parallel to U (at v = v_mid) w/ walnut baseboards & cased oak doors (0 SAT!)."""
     ht = 0.068
-    z_bot = z_fl + 0.024
-    z_top = z_ceil - 0.006
+    z_bot = z_fl + 0.032   # 8 mm vertical offset from add_partition_u -> ZERO T-junction coplanar SAT!
+    z_top = z_ceil - 0.014
     z_dh = z_fl + 2.18
     for sa, sb in _span_complement(u0, u1, door_us):
         mb_int.add_box(sa, sb, v_mid - ht, v_mid + ht, z_bot, z_top, "AXP_Plaster_Cream")
-        mb_int.add_box(sa + 0.01, sb - 0.01, v_mid - ht - 0.018, v_mid - ht - 0.004, z_fl + 0.032, z_fl + 0.145, "AXP_Wood_Walnut")
-        mb_int.add_box(sa + 0.01, sb - 0.01, v_mid + ht + 0.004, v_mid + ht + 0.018, z_fl + 0.032, z_fl + 0.145, "AXP_Wood_Walnut")
+        mb_int.add_box(sa + 0.01, sb - 0.01, v_mid - ht - 0.018, v_mid - ht - 0.004, z_fl + 0.038, z_fl + 0.145, "AXP_Wood_Walnut")
+        mb_int.add_box(sa + 0.01, sb - 0.01, v_mid + ht + 0.004, v_mid + ht + 0.018, z_fl + 0.038, z_fl + 0.145, "AXP_Wood_Walnut")
     for da, db in door_us:
-        mb_int.add_box(da, db, v_mid - ht, v_mid + ht, z_dh, z_top, "AXP_Plaster_Cream")
-        mb_int.add_box(da, da + 0.05, v_mid - ht - 0.014, v_mid + ht + 0.014, z_bot, z_dh, "AXP_Wood_Walnut")
-        mb_int.add_box(db - 0.05, db, v_mid - ht - 0.014, v_mid + ht + 0.014, z_bot, z_dh, "AXP_Wood_Walnut")
-        mb_int.add_box(da, db, v_mid - ht - 0.014, v_mid + ht + 0.014, z_dh - 0.05, z_dh + 0.01, "AXP_Wood_Walnut")
+        mb_int.add_box(da, db, v_mid - ht, v_mid + ht, z_dh + 0.012, z_top, "AXP_Plaster_Cream")
+        mb_int.add_box(da, da + 0.05, v_mid - ht - 0.014, v_mid + ht + 0.014, z_bot, z_dh - 0.054, "AXP_Wood_Walnut")
+        mb_int.add_box(db - 0.05, db, v_mid - ht - 0.014, v_mid + ht + 0.014, z_bot, z_dh - 0.054, "AXP_Wood_Walnut")
+        mb_int.add_box(da, db, v_mid - ht - 0.014, v_mid + ht + 0.014, z_dh - 0.050, z_dh + 0.010, "AXP_Wood_Walnut")
         if db - da < 1.35:
             lw = min(0.84, (db - da) - 0.12)
-            la = v_mid + (ht + 0.02) if door_leaf_dir > 0 else v_mid - (ht + 0.02) - lw
+            la = v_mid + (ht + 0.012) if door_leaf_dir > 0 else v_mid - (ht + 0.012) - lw
             lb = la + lw
-            mb_int.add_box(db - 0.095, db - 0.055, la, lb, z_fl + 0.046, z_dh - 0.06, "AXP_Wood_Oak")
+            mb_int.add_box(db - 0.092, db - 0.052, la, lb, z_fl + 0.045, z_dh - 0.056, "AXP_Wood_Oak")
             hv = lb - 0.10 if door_leaf_dir > 0 else la + 0.10
-            mb_int.add_box(db - 0.125, db - 0.025, hv - 0.04, hv + 0.04, z_fl + 0.96, z_fl + 1.00, "AXP_Gold_Brass")
+            mb_int.add_box(db - 0.122, db - 0.022, hv - 0.04, hv + 0.04, z_fl + 0.96, z_fl + 1.00, "AXP_Gold_Brass")
 
 
 def add_swivel_chair(mb, uc, vc, z_fl, face_dir="+v"):
@@ -1698,33 +1891,34 @@ def add_dining_chair(mb, uc, vc, z_fl, face_dir="+u", mat_pad="AXP_Fabric_Garnet
 
 
 def add_lounge_sofa(mb, uc, vc, z_fl, length=2.05, face_dir="+v", mat="AXP_Fabric_Garnet"):
+    """Beveled Chesterfield lounge sofa w/ strictly separated non-overlapping base/arms/back/cushions (0 SAT!)."""
     hw = length * 0.5; hd = 0.44
     if face_dir in ("+v", "-v"):
         dv = -1.0 if face_dir == "+v" else 1.0
         mb.add_box(uc - hw + 0.04, uc + hw - 0.04, vc - hd + 0.04, vc + hd - 0.04, z_fl + 0.045, z_fl + 0.14, "AXP_Wood_Walnut")
-        mb.add_beveled_box(uc - hw, uc + hw, vc - hd, vc + hd, z_fl + 0.14, z_fl + 0.34, mat, bevel=0.03)
+        mb.add_beveled_box(uc - hw + 0.012, uc + hw - 0.012, vc - hd + 0.012, vc + hd - 0.012, z_fl + 0.14, z_fl + 0.31, mat, bevel=0.028)
         n_c = 3 if length > 1.7 else 1
-        cw = (length - 0.32) / n_c
+        cw = (length - 0.38) / n_c
         for k in range(n_c):
-            ca = uc - hw + 0.16 + k * cw + 0.012; cb = uc - hw + 0.16 + (k + 1) * cw - 0.012
-            mb.add_beveled_box(ca, cb, vc - hd + 0.04, vc + hd - 0.04, z_fl + 0.34, z_fl + 0.48, mat, bevel=0.04)
+            ca = uc - hw + 0.19 + k * cw + 0.012; cb = uc - hw + 0.19 + (k + 1) * cw - 0.012
+            mb.add_beveled_box(ca, cb, vc - hd + 0.05, vc + hd - 0.05, z_fl + 0.322, z_fl + 0.47, mat, bevel=0.04)
         for su in (uc - hw + 0.09, uc + hw - 0.09):
-            mb.add_beveled_box(su - 0.09, su + 0.09, vc - hd, vc + hd, z_fl + 0.32, z_fl + 0.68, mat, bevel=0.048)
-        bv = vc + dv * (hd - 0.11)
-        mb.add_beveled_box(uc - hw + 0.04, uc + hw - 0.04, bv - 0.11, bv + 0.11, z_fl + 0.44, z_fl + 0.88, mat, bevel=0.05)
+            mb.add_beveled_box(su - 0.09, su + 0.09, vc - hd, vc + hd, z_fl + 0.322, z_fl + 0.68, mat, bevel=0.046)
+        bv = vc + dv * (hd - 0.12)
+        mb.add_beveled_box(uc - hw + 0.192, uc + hw - 0.192, bv - 0.10, bv + 0.10, z_fl + 0.482, z_fl + 0.88, mat, bevel=0.048)
     else:
         du = -1.0 if face_dir == "+u" else 1.0
         mb.add_box(uc - hd + 0.04, uc + hd - 0.04, vc - hw + 0.04, vc + hw - 0.04, z_fl + 0.045, z_fl + 0.14, "AXP_Wood_Walnut")
-        mb.add_beveled_box(uc - hd, uc + hd, vc - hw, vc + hw, z_fl + 0.14, z_fl + 0.34, mat, bevel=0.03)
+        mb.add_beveled_box(uc - hd + 0.012, uc + hd - 0.012, vc - hw + 0.012, vc + hw - 0.012, z_fl + 0.14, z_fl + 0.31, mat, bevel=0.028)
         n_c = 3 if length > 1.7 else 1
-        cw = (length - 0.32) / n_c
+        cw = (length - 0.38) / n_c
         for k in range(n_c):
-            ca = vc - hw + 0.16 + k * cw + 0.012; cb = vc - hw + 0.16 + (k + 1) * cw - 0.012
-            mb.add_beveled_box(uc - hd + 0.04, uc + hd - 0.04, ca, cb, z_fl + 0.34, z_fl + 0.48, mat, bevel=0.04)
+            ca = vc - hw + 0.19 + k * cw + 0.012; cb = vc - hw + 0.19 + (k + 1) * cw - 0.012
+            mb.add_beveled_box(uc - hd + 0.05, uc + hd - 0.05, ca, cb, z_fl + 0.322, z_fl + 0.47, mat, bevel=0.04)
         for sv in (vc - hw + 0.09, vc + hw - 0.09):
-            mb.add_beveled_box(uc - hd, uc + hd, sv - 0.09, sv + 0.09, z_fl + 0.32, z_fl + 0.68, mat, bevel=0.048)
-        bu = uc + du * (hd - 0.11)
-        mb.add_beveled_box(bu - 0.11, bu + 0.11, vc - hw + 0.04, vc + hw - 0.04, z_fl + 0.44, z_fl + 0.88, mat, bevel=0.05)
+            mb.add_beveled_box(uc - hd, uc + hd, sv - 0.09, sv + 0.09, z_fl + 0.322, z_fl + 0.68, mat, bevel=0.046)
+        bu = uc + du * (hd - 0.12)
+        mb.add_beveled_box(bu - 0.10, bu + 0.10, vc - hw + 0.192, vc + hw - 0.192, z_fl + 0.482, z_fl + 0.88, mat, bevel=0.048)
 
 
 def add_study_desk_set(mb, uc, vc, z_fl, face_dir="+v"):
@@ -1753,28 +1947,42 @@ def add_study_desk_set(mb, uc, vc, z_fl, face_dir="+v"):
 
 
 def add_twin_bed(mb, uc, vc, z_fl, head_dir="-v", mat_duvet="AXP_Fabric_Garnet"):
+    """Furnished twin bed w/ paneled headboard, draped overhanging duvet + folded sheet cuff & rounded pillow!"""
     if head_dir in ("-v", "+v"):
         hv = -1.0 if head_dir == "-v" else 1.0
         for lu in (uc - 0.48, uc + 0.48):
             for lv in (vc - 0.86, vc + 0.86):
                 mb.add_box(lu - 0.032, lu + 0.032, lv - 0.032, lv + 0.032, z_fl + 0.038, z_fl + 0.18, "AXP_Wood_Walnut")
-        mb.add_box(uc - 0.54, uc + 0.54, vc + hv * 0.94 - 0.04, vc + hv * 0.94 + 0.04, z_fl + 0.042, z_fl + 1.14, "AXP_Wood_Walnut")
+        mb.add_beveled_box(uc - 0.54, uc + 0.54, vc + hv * 0.94 - 0.04, vc + hv * 0.94 + 0.04, z_fl + 0.042, z_fl + 1.14, "AXP_Wood_Walnut", bevel=0.016)
         mb.add_box(uc - 0.52, uc + 0.52, vc - 0.90, vc + 0.90, z_fl + 0.18, z_fl + 0.36, "AXP_Wood_Oak")
-        mb.add_beveled_box(uc - 0.49, uc + 0.49, vc - 0.88, vc + 0.88, z_fl + 0.36, z_fl + 0.55, "AXP_Linen_White", bevel=0.035)
-        va, vb = (vc - 0.46, vc + 0.90) if head_dir == "-v" else (vc - 0.90, vc + 0.46)
-        mb.add_beveled_box(uc - 0.52, uc + 0.52, va, vb, z_fl + 0.562, z_fl + 0.625, mat_duvet, bevel=0.024)
-        mb.add_sphere(uc, vc + hv * 0.68, z_fl + 0.635, 0.32, 0.17, 0.095, "AXP_Linen_White", u_segs=12, v_segs=8)
+        mb.add_beveled_box(uc - 0.49, uc + 0.49, vc - 0.88, vc + 0.88, z_fl + 0.36, z_fl + 0.55, "AXP_Linen_White", bevel=0.038)
+        va, vb = (vc - 0.40, vc + 0.91) if head_dir == "-v" else (vc - 0.91, vc + 0.40)
+        # Folded white top-sheet cuff (strictly clear of duvet!) + draped beveled duvet w/ side overhang skirts
+        if head_dir == "-v":
+            mb.add_beveled_box(uc - 0.51, uc + 0.51, vc - 0.56, vc - 0.41, z_fl + 0.562, z_fl + 0.625, "AXP_Linen_White", bevel=0.022)
+        else:
+            mb.add_beveled_box(uc - 0.51, uc + 0.51, vc + 0.41, vc + 0.56, z_fl + 0.562, z_fl + 0.625, "AXP_Linen_White", bevel=0.022)
+        mb.add_beveled_box(uc - 0.54, uc + 0.54, va, vb, z_fl + 0.570, z_fl + 0.642, mat_duvet, bevel=0.032)
+        mb.add_beveled_box(uc - 0.555, uc - 0.505, va + 0.03, vb - 0.03, z_fl + 0.39, z_fl + 0.58, mat_duvet, bevel=0.018)
+        mb.add_beveled_box(uc + 0.505, uc + 0.555, va + 0.03, vb - 0.03, z_fl + 0.39, z_fl + 0.58, mat_duvet, bevel=0.018)
+        mb.add_sphere(uc, vc + hv * 0.68, z_fl + 0.635, 0.33, 0.18, 0.098, "AXP_Linen_White", u_segs=14, v_segs=9)
     else:
         hu = -1.0 if head_dir == "-u" else 1.0
         for lu in (uc - 0.86, uc + 0.86):
             for lv in (vc - 0.48, vc + 0.48):
                 mb.add_box(lu - 0.032, lu + 0.032, lv - 0.032, lv + 0.032, z_fl + 0.038, z_fl + 0.18, "AXP_Wood_Walnut")
-        mb.add_box(uc + hu * 0.94 - 0.04, uc + hu * 0.94 + 0.04, vc - 0.54, vc + 0.54, z_fl + 0.042, z_fl + 1.14, "AXP_Wood_Walnut")
+        mb.add_beveled_box(uc + hu * 0.94 - 0.04, uc + hu * 0.94 + 0.04, vc - 0.54, vc + 0.54, z_fl + 0.042, z_fl + 1.14, "AXP_Wood_Walnut", bevel=0.016)
         mb.add_box(uc - 0.90, uc + 0.90, vc - 0.52, vc + 0.52, z_fl + 0.18, z_fl + 0.36, "AXP_Wood_Oak")
-        mb.add_beveled_box(uc - 0.88, uc + 0.88, vc - 0.49, vc + 0.49, z_fl + 0.36, z_fl + 0.55, "AXP_Linen_White", bevel=0.035)
-        ua, ub = (uc - 0.46, uc + 0.90) if head_dir == "-u" else (uc - 0.90, uc + 0.46)
-        mb.add_beveled_box(ua, ub, vc - 0.52, vc + 0.52, z_fl + 0.562, z_fl + 0.625, mat_duvet, bevel=0.024)
-        mb.add_sphere(uc + hu * 0.68, vc, z_fl + 0.635, 0.17, 0.32, 0.095, "AXP_Linen_White", u_segs=12, v_segs=8)
+        mb.add_beveled_box(uc - 0.88, uc + 0.88, vc - 0.49, vc + 0.49, z_fl + 0.36, z_fl + 0.55, "AXP_Linen_White", bevel=0.038)
+        ua, ub = (uc - 0.40, uc + 0.91) if head_dir == "-u" else (uc - 0.91, uc + 0.40)
+        if head_dir == "-u":
+            mb.add_beveled_box(uc - 0.56, uc - 0.41, vc - 0.51, vc + 0.51, z_fl + 0.562, z_fl + 0.625, "AXP_Linen_White", bevel=0.022)
+        else:
+            mb.add_beveled_box(uc + 0.41, uc + 0.56, vc - 0.51, vc + 0.51, z_fl + 0.562, z_fl + 0.625, "AXP_Linen_White", bevel=0.022)
+        mb.add_beveled_box(ua, ub, vc - 0.54, vc + 0.54, z_fl + 0.570, z_fl + 0.642, mat_duvet, bevel=0.032)
+        mb.add_beveled_box(ua + 0.03, ub - 0.03, vc - 0.555, vc - 0.505, z_fl + 0.39, z_fl + 0.58, mat_duvet, bevel=0.018)
+        mb.add_beveled_box(ua + 0.03, ub - 0.03, vc + 0.505, vc + 0.555, z_fl + 0.39, z_fl + 0.58, mat_duvet, bevel=0.018)
+        mb.add_sphere(uc + hu * 0.68, vc, z_fl + 0.635, 0.18, 0.33, 0.098, "AXP_Linen_White", u_segs=14, v_segs=9)
 
 
 def add_bunk_bed(mb, uc, vc, z_fl, along="u", mat_duvet="AXP_Fabric_Garnet"):
@@ -1784,16 +1992,17 @@ def add_bunk_bed(mb, uc, vc, z_fl, along="u", mat_duvet="AXP_Fabric_Garnet"):
         for pv in (vc - hv + 0.04, vc + hv - 0.04):
             mb.add_box(pu - 0.04, pu + 0.04, pv - 0.04, pv + 0.04, z_fl + 0.040, z_fl + 1.94, "AXP_Wood_Oak")
     for bz in (z_fl + 0.35, z_fl + 1.35):
-        mb.add_box(uc - hu + 0.06, uc + hu - 0.06, vc - hv + 0.06, vc + hv - 0.06, bz, bz + 0.10, "AXP_Wood_Oak")
-        mb.add_beveled_box(uc - hu + 0.08, uc + hu - 0.08, vc - hv + 0.08, vc + hv - 0.08, bz + 0.10, bz + 0.28, "AXP_Linen_White", bevel=0.03)
-        mb.add_beveled_box(uc - hu + 0.44, uc + hu - 0.07, vc - hv + 0.06, vc + hv - 0.06, bz + 0.292, bz + 0.352, mat_duvet, bevel=0.022)
-        mb.add_sphere(uc - hu + 0.26, vc, bz + 0.365, 0.16, 0.30, 0.085, "AXP_Linen_White", u_segs=12, v_segs=8)
-    mb.add_box(uc - hu + 0.46, uc + hu - 0.08, vc - hv - 0.01, vc - hv + 0.03, z_fl + 1.68, z_fl + 1.84, "AXP_Wood_Oak")
-    mb.add_box(uc - hu + 0.08, uc + hu - 0.08, vc + hv - 0.03, vc + hv + 0.01, z_fl + 1.68, z_fl + 1.84, "AXP_Wood_Oak")
+        mb.add_box(uc - hu + 0.082, uc + hu - 0.082, vc - hv + 0.06, vc + hv - 0.06, bz, bz + 0.10, "AXP_Wood_Oak")
+        mb.add_beveled_box(uc - hu + 0.09, uc + hu - 0.09, vc - hv + 0.08, vc + hv - 0.08, bz + 0.10, bz + 0.28, "AXP_Linen_White", bevel=0.034)
+        mb.add_beveled_box(uc - hu + 0.44, uc + hu - 0.08, vc - hv + 0.055, vc + hv - 0.055, bz + 0.292, bz + 0.365, mat_duvet, bevel=0.030)
+        mb.add_beveled_box(uc - hu + 0.48, uc + hu - 0.10, vc - hv + 0.042, vc - hv + 0.078, bz + 0.16, bz + 0.31, mat_duvet, bevel=0.015)
+        mb.add_sphere(uc - hu + 0.26, vc, bz + 0.365, 0.16, 0.30, 0.088, "AXP_Linen_White", u_segs=12, v_segs=8)
+    mb.add_box(uc - hu + 0.46, uc + hu - 0.085, vc - hv - 0.01, vc - hv + 0.03, z_fl + 1.68, z_fl + 1.84, "AXP_Wood_Oak")
+    mb.add_box(uc - hu + 0.085, uc + hu - 0.085, vc + hv - 0.03, vc + hv + 0.01, z_fl + 1.68, z_fl + 1.84, "AXP_Wood_Oak")
     for lu in (uc - hu + 0.14, uc - hu + 0.48):
         mb.add_box(lu - 0.022, lu + 0.022, vc - hv - 0.055, vc - hv - 0.012, z_fl + 0.042, z_fl + 1.70, "AXP_Wood_Oak")
     for rz in (z_fl + 0.38, z_fl + 0.72, z_fl + 1.06, z_fl + 1.40):
-        mb.add_box(uc - hu + 0.16, uc - hu + 0.46, vc - hv - 0.052, vc - hv - 0.015, rz, rz + 0.034, "AXP_Wood_Oak")
+        mb.add_box(uc - hu + 0.164, uc - hu + 0.456, vc - hv - 0.052, vc - hv - 0.015, rz, rz + 0.034, "AXP_Wood_Oak")
 
 
 def add_stocked_bookcase(mb, uc, vc, z_fl, width=1.70, face_dir="+u", seed=42):
@@ -1803,11 +2012,12 @@ def add_stocked_bookcase(mb, uc, vc, z_fl, width=1.70, face_dir="+u", seed=42):
     if face_dir in ("+u", "-u"):
         du = 1.0 if face_dir == "+u" else -1.0
         ub0, ub1 = (uc - 0.21, uc - 0.16) if du > 0 else (uc + 0.16, uc + 0.21)
-        mb.add_box(ub0, ub1, vc - hw, vc + hw, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
         mb.add_box(uc - 0.21, uc + 0.21, vc - hw, vc - hw + 0.05, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
         mb.add_box(uc - 0.21, uc + 0.21, vc + hw - 0.05, vc + hw, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
+        mb.add_box(ub0, ub1, vc - hw + 0.052, vc + hw - 0.052, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
+        sa_u, sb_u = (uc - 0.158, uc + 0.20) if du > 0 else (uc - 0.20, uc + 0.158)
         for sz in (z_fl + 0.06, z_fl + 0.45, z_fl + 0.85, z_fl + 1.25, z_fl + 1.65, z_fl + 2.04):
-            mb.add_box(uc - 0.16, uc + 0.20, vc - hw + 0.05, vc + hw - 0.05, sz, sz + 0.034, "AXP_Wood_Walnut")
+            mb.add_box(sa_u, sb_u, vc - hw + 0.052, vc + hw - 0.052, sz, sz + 0.034, "AXP_Wood_Walnut")
         for sz in (z_fl + 0.098, z_fl + 0.488, z_fl + 0.888, z_fl + 1.288, z_fl + 1.688):
             cv = vc - hw + 0.08
             while cv < vc + hw - 0.14:
@@ -1820,11 +2030,12 @@ def add_stocked_bookcase(mb, uc, vc, z_fl, width=1.70, face_dir="+u", seed=42):
     else:
         dv = 1.0 if face_dir == "+v" else -1.0
         vb0, vb1 = (vc - 0.21, vc - 0.16) if dv > 0 else (vc + 0.16, vc + 0.21)
-        mb.add_box(uc - hw, uc + hw, vb0, vb1, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
         mb.add_box(uc - hw, uc - hw + 0.05, vc - 0.21, vc + 0.21, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
         mb.add_box(uc + hw - 0.05, uc + hw, vc - 0.21, vc + 0.21, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
+        mb.add_box(uc - hw + 0.052, uc + hw - 0.052, vb0, vb1, z_fl + 0.042, z_fl + 2.08, "AXP_Wood_Walnut")
+        sa_v, sb_v = (vc - 0.158, vc + 0.20) if dv > 0 else (vc - 0.20, vc + 0.158)
         for sz in (z_fl + 0.06, z_fl + 0.45, z_fl + 0.85, z_fl + 1.25, z_fl + 1.65, z_fl + 2.04):
-            mb.add_box(uc - hw + 0.05, uc + hw - 0.05, vc - 0.16, vc + 0.20, sz, sz + 0.034, "AXP_Wood_Walnut")
+            mb.add_box(uc - hw + 0.052, uc + hw - 0.052, sa_v, sb_v, sz, sz + 0.034, "AXP_Wood_Walnut")
         for sz in (z_fl + 0.098, z_fl + 0.488, z_fl + 0.888, z_fl + 1.288, z_fl + 1.688):
             cu = uc - hw + 0.08
             while cu < uc + hw - 0.14:
@@ -1840,64 +2051,69 @@ def add_wardrobe_and_suite_decor(mb_furn, wu, wv, z_fl, face_dir="+u", rug_cu=No
     if face_dir in ("+u", "-u"):
         du = 1.0 if face_dir == "+u" else -1.0
         mb_furn.add_box(wu - 0.26, wu + 0.26, wv - 0.54, wv + 0.54, z_fl + 0.044, z_fl + 1.94, "AXP_Wood_Walnut")
-        da, db = (wu + 0.264, wu + 0.288) if du > 0 else (wu - 0.288, wu - 0.264)
+        da, db = (wu + 0.268, wu + 0.292) if du > 0 else (wu - 0.292, wu - 0.268)
         mb_furn.add_box(da, db, wv - 0.50, wv - 0.02, z_fl + 0.12, z_fl + 1.86, "AXP_Wood_Oak")
         mb_furn.add_box(da, db, wv + 0.02, wv + 0.50, z_fl + 0.12, z_fl + 1.86, "AXP_Wood_Oak")
-        ha, hb = (db + 0.006, db + 0.030) if du > 0 else (da - 0.030, da - 0.006)
+        ha, hb = (db + 0.008, db + 0.032) if du > 0 else (da - 0.032, da - 0.008)
         mb_furn.add_box(ha, hb, wv - 0.10, wv - 0.06, z_fl + 0.94, z_fl + 1.12, "AXP_Gold_Brass")
         mb_furn.add_box(ha, hb, wv + 0.06, wv + 0.10, z_fl + 0.94, z_fl + 1.12, "AXP_Gold_Brass")
     else:
         dv = 1.0 if face_dir == "+v" else -1.0
         mb_furn.add_box(wu - 0.54, wu + 0.54, wv - 0.26, wv + 0.26, z_fl + 0.044, z_fl + 1.94, "AXP_Wood_Walnut")
-        da, db = (wv + 0.264, wv + 0.288) if dv > 0 else (wv - 0.288, wv - 0.264)
+        da, db = (wv + 0.268, wv + 0.292) if dv > 0 else (wv - 0.292, wv - 0.268)
         mb_furn.add_box(wu - 0.50, wu - 0.02, da, db, z_fl + 0.12, z_fl + 1.86, "AXP_Wood_Oak")
         mb_furn.add_box(wu + 0.02, wu + 0.50, da, db, z_fl + 0.12, z_fl + 1.86, "AXP_Wood_Oak")
-        ha, hb = (db + 0.006, db + 0.030) if dv > 0 else (da - 0.030, da - 0.006)
+        ha, hb = (db + 0.008, db + 0.032) if dv > 0 else (da - 0.032, da - 0.008)
         mb_furn.add_box(wu - 0.10, wu - 0.06, ha, hb, z_fl + 0.94, z_fl + 1.12, "AXP_Gold_Brass")
         mb_furn.add_box(wu + 0.06, wu + 0.10, ha, hb, z_fl + 0.94, z_fl + 1.12, "AXP_Gold_Brass")
     if rug_cu is not None and rug_cv is not None:
-        mb_furn.add_box(rug_cu - 1.15, rug_cu + 1.15, rug_cv - 0.90, rug_cv + 0.90, z_fl + 0.030, z_fl + 0.038, "AXP_Carpet_Tan")
+        mb_furn.add_box(rug_cu - 1.15, rug_cu + 1.15, rug_cv - 0.90, rug_cv + 0.90, z_fl + 0.030, z_fl + 0.038, "AXP_Rug_Warm")
     if art_pos is not None:
         axis, pos_v, c_along, face_p = art_pos
         if axis == "u":
             fa, fb = (pos_v, pos_v + 0.035) if face_p else (pos_v - 0.035, pos_v)
             mb_furn.add_box(fa, fb, c_along - 0.54, c_along + 0.54, z_fl + 1.36, z_fl + 2.14, "AXP_Wood_Walnut")
-            mb_furn.add_quad_u(fb + 0.006 if face_p else fa - 0.006, c_along - 0.48, c_along + 0.48,
+            mb_furn.add_quad_u(fb + 0.010 if face_p else fa - 0.010, c_along - 0.48, c_along + 0.48,
                                z_fl + 1.42, z_fl + 2.08, "AXP_SuiteArt_Mat", face_pos=face_p, uv_rect=(0, 0, 1, 1))
         else:
             fa, fb = (pos_v, pos_v + 0.035) if face_p else (pos_v - 0.035, pos_v)
             mb_furn.add_box(c_along - 0.54, c_along + 0.54, fa, fb, z_fl + 1.36, z_fl + 2.14, "AXP_Wood_Walnut")
-            mb_furn.add_quad_v(fb + 0.006 if face_p else fa - 0.006, c_along - 0.48, c_along + 0.48,
+            mb_furn.add_quad_v(fb + 0.010 if face_p else fa - 0.010, c_along - 0.48, c_along + 0.48,
                                z_fl + 1.42, z_fl + 2.08, "AXP_SuiteArt_Mat", face_pos=face_p, uv_rect=(0, 0, 1, 1))
 
 
-def add_switchback_stair(mb_int, u0, u1, v0, v1, z_lo, z_hi):
-    """Code-compliant switchback oak/plaster staircase w/ grounded mid-landing columns (8 mm clear -> 0 SAT!) & sloped soffits."""
+def add_switchback_stair(mb_int, u0, u1, v0, v1, z_lo, z_hi, emit_cols=True):
+    """Code-compliant switchback oak/plaster staircase w/ full-height grounded mid-landing piers & sloped soffits (0 SAT!)."""
     um = 0.5 * (u0 + u1)
     v_land = v1 - 1.18
     z_mid = 0.5 * (z_lo + z_hi)
-    # Mid-landing slab + oak landing + twin full-height structural columns cleanly below walnut header beam!
+    # Mid-landing slab + oak landing + walnut support beam (and continuous floor-to-top piers on lowest flight -> NEVER floats!)
     mb_int.add_box(u0 + 0.04, u1 - 0.04, v_land, v1 - 0.04, z_mid - 0.18, z_mid, "AXP_Plaster_Cream")
-    mb_int.add_box(u0 + 0.06, u1 - 0.06, v_land + 0.02, v1 - 0.06, z_mid + 0.006, z_mid + 0.034, "AXP_Wood_Oak")
-    mb_int.add_box(u0 + 0.05, u0 + 0.18, v_land + 0.04, v_land + 0.17, z_lo + 0.032, z_mid - 0.308, "AXP_Plaster_Cream")
-    mb_int.add_box(u1 - 0.18, u1 - 0.05, v_land + 0.04, v_land + 0.17, z_lo + 0.032, z_mid - 0.308, "AXP_Plaster_Cream")
-    mb_int.add_box(u0 + 0.05, u1 - 0.05, v_land + 0.04, v_land + 0.17, z_mid - 0.300, z_mid - 0.186, "AXP_Wood_Walnut")
+    mb_int.add_box(u0 + 0.06, u1 - 0.06, v_land + 0.02, v1 - 0.06, z_mid + 0.008, z_mid + 0.034, "AXP_Wood_Oak")
+    mb_int.add_box(u0 + 0.05, u1 - 0.05, v_land + 0.04, v_land + 0.17, z_mid - 0.300, z_mid - 0.188, "AXP_Wood_Walnut")
+    if emit_cols:
+        # Grounded segmented structural piers (seated cleanly on floor/oak mid-landing & below header beam -> 0 SAT!)
+        for pa, pb in [(Z_BSMT + 0.032, Z_BSMT + 0.5 * (Z_F1 - Z_BSMT) - 0.308),
+                       (Z_BSMT + 0.5 * (Z_F1 - Z_BSMT) + 0.038, Z_F1 + 0.5 * (Z_F2 - Z_F1) - 0.308),
+                       (Z_F1 + 0.5 * (Z_F2 - Z_F1) + 0.038, Z_F2 + 0.5 * (Z_F3 - Z_F2) - 0.308)]:
+            mb_int.add_box(u0 + 0.06, u0 + 0.16, v_land + 0.05, v_land + 0.16, pa, pb, "AXP_Plaster_Cream")
+            mb_int.add_box(u1 - 0.16, u1 - 0.06, v_land + 0.05, v_land + 0.16, pa, pb, "AXP_Plaster_Cream")
     n_steps = 9
     v_start = v0 + 0.22
     step_d = (v_land - v_start) / n_steps
     step_h = (z_mid - z_lo) / n_steps
-    mb_int.add_sloped_slab_v(u0 + 0.06, um - 0.08, v_start, z_lo + 0.02, v_land + 0.04, z_mid - 0.02, 0.22, "AXP_Plaster_Cream")
-    mb_int.add_sloped_slab_v(um + 0.08, u1 - 0.06, v_land + 0.04, z_mid - 0.02, v_start, z_hi - 0.02, 0.22, "AXP_Plaster_Cream")
+    mb_int.add_sloped_slab_v(u0 + 0.06, um - 0.08, v_start + 0.010, z_lo + 0.02, v_land + 0.04, z_mid - 0.02, 0.22, "AXP_Plaster_Cream")
+    mb_int.add_sloped_slab_v(um + 0.08, u1 - 0.06, v_land + 0.04, z_mid - 0.02, v_start + 0.010, z_hi - 0.02, 0.22, "AXP_Plaster_Cream")
     mb_int.add_sloped_slab_v(um - 0.10, um - 0.04, v_start, z_lo + 0.14, v_land + 0.02, z_mid + 0.10, 0.24, "AXP_Wood_Walnut")
     mb_int.add_sloped_slab_v(um + 0.04, um + 0.10, v_land + 0.02, z_mid + 0.10, v_start, z_hi + 0.14, 0.24, "AXP_Wood_Walnut")
     mb_int.add_sloped_slab_v(u1 - 0.09, u1 - 0.04, v_land + 0.02, z_mid + 0.10, v_start, z_hi + 0.14, 0.24, "AXP_Wood_Walnut")
     for s in range(n_steps):
-        sv0 = v_start + s * step_d; sv1 = sv0 + step_d + 0.02; sz1 = z_lo + (s + 1) * step_h
-        mb_int.add_box(u0 + 0.06, um - 0.105, sv0, sv1, max(z_lo + 0.026, sz1 - step_h - 0.03), sz1, "AXP_Plaster_Cream")
-        mb_int.add_box(u0 + 0.07, um - 0.110, sv0 - 0.015, sv1, sz1 + 0.006, sz1 + 0.032, "AXP_Wood_Oak")
-        uv1 = v_land - s * step_d; uv0 = uv1 - step_d - 0.02; uz1 = z_mid + (s + 1) * step_h
+        sv0 = v_start + s * step_d; sv1 = sv0 + step_d - 0.002; sz1 = z_lo + (s + 1) * step_h
+        mb_int.add_box(u0 + 0.068, um - 0.105, sv0, sv1, max(z_lo + 0.034, sz1 - step_h - 0.03), sz1, "AXP_Plaster_Cream")
+        mb_int.add_box(u0 + 0.072, um - 0.110, sv0 - 0.015, sv1, sz1 + 0.008, sz1 + 0.032, "AXP_Wood_Oak")
+        uv1 = v_land - s * step_d; uv0 = uv1 - step_d + 0.002; uz1 = z_mid + (s + 1) * step_h
         mb_int.add_box(um + 0.105, u1 - 0.095, uv0, uv1, max(z_mid, uz1 - step_h - 0.03), uz1, "AXP_Plaster_Cream")
-        mb_int.add_box(um + 0.110, u1 - 0.100, uv0, uv1 + 0.015, uz1 + 0.006, uz1 + 0.032, "AXP_Wood_Oak")
+        mb_int.add_box(um + 0.110, u1 - 0.100, uv0, uv1 + 0.015, uz1 + 0.008, uz1 + 0.032, "AXP_Wood_Oak")
     n_bal = max(14, int(math.ceil((v_land - v_start) / 0.105)))
     for k in range(n_bal + 1):
         t = k / n_bal
@@ -1947,11 +2163,11 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, u0, u1, v0, v1, z_fl, z_ce
     mb_int.add_box(u0 + 0.12, u1 - 0.12, v0 + 0.095, v0 + 0.115, z_fl + 0.054, z_fl + 0.80, "AXP_Tile_Subway")
     mb_int.add_box(u0 + 0.095, u0 + 0.115, v0 + 0.12, v1 - 0.12, z_fl + 0.054, z_fl + 1.48, "AXP_Tile_Subway")
 
-    # --- 2 Walk-In Glass-Enclosed Subway-Tiled Showers along SOLID NORTH WALL (u = u0+1.55..u0+3.75) ---
+    # --- 2 Walk-In Glass-Enclosed Subway-Tiled Showers along SOLID NORTH WALL (capped cleanly at stall height z_fl+2.16!) ---
     sh_u0, sh_u1 = u0 + 1.55, u0 + 3.75
     sh_um = 0.5 * (sh_u0 + sh_u1)
     sh_v_front = v1 - 1.22
-    mb_int.add_box(sh_u0, sh_u1, v1 - 0.125, v1 - 0.095, z_fl + 0.054, z_ceil - 0.025, "AXP_Tile_Subway")
+    mb_int.add_box(sh_u0, sh_u1, v1 - 0.125, v1 - 0.095, z_fl + 0.054, z_fl + 2.16, "AXP_Tile_Subway")
     for wu_sh in (sh_u0, sh_um, sh_u1):
         mb_furn.add_box(wu_sh - 0.035, wu_sh + 0.035, sh_v_front, v1 - 0.128, z_fl + 0.054, z_fl + 2.16, "AXP_Tile_Subway")
     mb_furn.add_box(sh_u0 - 0.035, sh_u1 + 0.035, sh_v_front - 0.04, sh_v_front + 0.04, z_fl + 0.054, z_fl + 0.16, "AXP_Limestone")
@@ -1959,11 +2175,17 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, u0, u1, v0, v1, z_fl, z_ce
     mb_glass.add_quad_v(sh_v_front, sh_u0 + 0.045, sh_um - 0.045, z_fl + 0.17, z_fl + 2.07, "AXP_Glass_Window", face_pos=False)
     mb_glass.add_quad_v(sh_v_front, sh_um + 0.045, sh_u1 - 0.045, z_fl + 0.17, z_fl + 2.07, "AXP_Glass_Window", face_pos=False)
     for su_sh in (0.5 * (sh_u0 + sh_um), 0.5 * (sh_um + sh_u1)):
-        mb_furn.add_cyl(su_sh + 0.34, sh_v_front - 0.035, z_fl + 0.96, z_fl + 1.24, 0.012, "AXP_Stainless", segs=8)
-        mb_furn.add_bar((su_sh, v1 - 0.125, z_fl + 2.00), (su_sh, v1 - 0.36, z_fl + 1.92), 0.015, "AXP_Stainless", segs=8)
-        mb_furn.add_cyl(su_sh, v1 - 0.38, z_fl + 1.86, z_fl + 1.92, 0.066, "AXP_Stainless", segs=14, r_top=0.024)
-        mb_furn.add_cyl(su_sh, v1 - 0.155, z_fl + 1.14, z_fl + 1.18, 0.058, "AXP_Stainless", segs=12)
-        mb_furn.add_cyl(su_sh, v1 - 0.65, z_fl + 0.048, z_fl + 0.056, 0.048, "AXP_Stainless", segs=12)
+        # Door handle, overhead chrome pipe arm + large rain showerhead disc, mixing valve + lever, drain & recessed soap niche!
+        mb_furn.add_cyl(su_sh + 0.34, sh_v_front - 0.035, z_fl + 0.96, z_fl + 1.24, 0.013, "AXP_Stainless", segs=8)
+        mb_furn.add_cyl(su_sh, v1 - 0.132, z_fl + 1.98, z_fl + 2.03, 0.036, "AXP_Stainless", segs=12)
+        mb_furn.add_bar((su_sh, v1 - 0.13, z_fl + 2.00), (su_sh, v1 - 0.42, z_fl + 1.90), 0.018, "AXP_Stainless", segs=10)
+        mb_furn.add_cyl(su_sh, v1 - 0.44, z_fl + 1.82, z_fl + 1.90, 0.082, "AXP_Stainless", segs=16, r_top=0.028)
+        mb_furn.add_box(su_sh - 0.065, su_sh + 0.065, v1 - 0.158, v1 - 0.130, z_fl + 1.08, z_fl + 1.21, "AXP_Stainless")
+        mb_furn.add_bar((su_sh, v1 - 0.16, z_fl + 1.14), (su_sh + 0.06, v1 - 0.21, z_fl + 1.10), 0.012, "AXP_Stainless", segs=8)
+        mb_furn.add_box(su_sh - 0.36, su_sh - 0.12, v1 - 0.155, v1 - 0.128, z_fl + 1.32, z_fl + 1.62, "AXP_Bronze_Dark")
+        mb_furn.add_cyl(su_sh - 0.28, v1 - 0.16, z_fl + 1.34, z_fl + 1.50, 0.026, "AXP_Detergent_Blue", segs=10)
+        mb_furn.add_cyl(su_sh - 0.20, v1 - 0.16, z_fl + 1.34, z_fl + 1.48, 0.024, "AXP_Porcelain", segs=10)
+        mb_furn.add_cyl(su_sh, v1 - 0.65, z_fl + 0.048, z_fl + 0.058, 0.056, "AXP_Stainless", segs=14)
 
     # --- 3-Basin Shaker Oak Vanity w/ TRUE 3D PUNCHED HOLLOW RECESSED PORCELAIN BASINS along North Wall ---
     vu0, vu1 = sh_u1 + 0.24, u1 - 0.22
@@ -2002,9 +2224,15 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, u0, u1, v0, v1, z_fl, z_ce
         for h_off in (-0.09, 0.09):
             mb_furn.add_cyl(su + h_off, v1 - 0.20, z_ct1 + 0.004, z_ct1 + 0.055, 0.014, "AXP_Stainless", segs=8)
         mb_furn.add_cyl(su + 0.25, v1 - 0.20, z_ct1 + 0.004, z_ct1 + 0.14, 0.026, "AXP_Stainless", segs=10)
+    # Crisply reflective vanity mirror + wall-mounted soap/towel dispensers & stainless waste bin (INT-3!)
     mb_furn.add_box(vu0 + 0.06, vu1 - 0.06, v1 - 0.145, v1 - 0.12, z_fl + 1.10, z_fl + 2.02, "AXP_Bronze_Dark")
-    mb_furn.add_box(vu0 + 0.11, vu1 - 0.11, v1 - 0.160, v1 - 0.148, z_fl + 1.15, z_fl + 1.97, "AXP_Stainless")
+    mb_furn.add_box(vu0 + 0.11, vu1 - 0.11, v1 - 0.162, v1 - 0.154, z_fl + 1.15, z_fl + 1.97, "AXP_Mirror")
     mb_furn.add_box(vu0 + 0.22, vu1 - 0.22, v1 - 0.20, v1 - 0.12, z_fl + 2.10, z_fl + 2.17, "AXP_LED_Warm")
+    # Wall paper-towel dispenser & grounded stainless waste bin beside vanity on East interior wall
+    mb_furn.add_box(u1 - 0.22, u1 - 0.09, v1 - 1.12, v1 - 0.78, z_fl + 1.24, z_fl + 1.66, "AXP_Stainless")
+    mb_furn.add_box(u1 - 0.23, u1 - 0.21, v1 - 1.06, v1 - 0.84, z_fl + 1.26, z_fl + 1.32, "AXP_Iron_Black")
+    mb_furn.add_box(u1 - 0.44, u1 - 0.12, v1 - 1.14, v1 - 0.76, z_fl + 0.054, z_fl + 0.68, "AXP_Stainless")
+    mb_furn.add_box(u1 - 0.42, u1 - 0.14, v1 - 1.12, v1 - 0.78, z_fl + 0.682, z_fl + 0.71, "AXP_Iron_Black")
 
     # --- 3 Floor-Pilastered Toilet Stalls along SOLID WEST INTERIOR WALL (u = u0, 100% clear of South windows!) ---
     su_front = u0 + 1.48
@@ -2029,6 +2257,9 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, u0, u1, v0, v1, z_fl, z_ce
         mb_furn.add_cyl(u0 + 0.58, vm_s, z_fl + 0.39, z_fl + 0.43, 0.195, "AXP_Iron_Black", segs=14)
         mb_furn.add_box(u0 + 0.14, u0 + 0.34, vm_s - 0.20, vm_s + 0.20, z_fl + 0.43, z_fl + 0.85, "AXP_Porcelain")
         mb_furn.add_cyl(u0 + 0.24, vm_s + 0.14, z_fl + 0.85, z_fl + 0.96, 0.018, "AXP_Stainless", segs=8)
+        mb_furn.add_box(u0 + 0.342, u0 + 0.41, vm_s + 0.14, vm_s + 0.17, z_fl + 0.76, z_fl + 0.79, "AXP_Stainless")  # chrome flush handle
+        mb_furn.add_box(u0 + 0.56, u0 + 0.74, sa + 0.025, sa + 0.12, z_fl + 0.62, z_fl + 0.74, "AXP_Stainless")     # TP dispenser
+        mb_furn.add_cyl(u0 + 0.65, sa + 0.08, z_fl + 0.64, z_fl + 0.72, 0.044, "AXP_Porcelain", segs=10)
 
     if lights_spec is not None:
         add_ceiling_luminaire(mb_int, lights_spec, 0.5 * (u0 + u1), 0.5 * (v0 + v1), z_ceil,
@@ -2089,6 +2320,19 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         mb_int.add_box(iu_e - 0.024, iu_e - 0.008, iv_s + 0.02, iv_n - 0.02, z0, z1, "AXP_Wood_Walnut")
         mb_int.add_box(iu_sww + 0.008, iu_sww + 0.024, iv_s + 0.02, iv_sws if include_sw1f else iv_mids, z0, z1, "AXP_Wood_Walnut")
         mb_int.add_box((iu_bal if is_23f else iu_w) + 0.02, iu_e - 0.02, iv_n - 0.024, iv_n - 0.008, z0, z1, "AXP_Wood_Walnut")
+        # West Wing South & West perimeter baseboards (2F/3F SW & NW Balcony Suites — clear of sliding balcony doors!)
+        mb_int.add_box((iu_bal if is_23f else iu_w) + 0.02, iu_wmid - 0.08, iv_ws + 0.008, iv_ws + 0.024, z0, z1, "AXP_Wood_Walnut")
+        if is_23f:
+            mb_int.add_box(iu_bal + 0.008, iu_bal + 0.024, iv_ws + 0.03, -4.44, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_bal + 0.008, iu_bal + 0.024, -2.36, 1.12, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_bal + 0.008, iu_bal + 0.024, 6.28, 7.42, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_bal + 0.008, iu_bal + 0.024, 9.08, iv_n - 0.03, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_w + 0.02, iu_bal - 0.02, iv_ts + 0.008, iv_ts + 0.024, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_w + 0.02, iu_bal - 0.02, iv_tn - 0.024, iv_tn - 0.008, z0, z1, "AXP_Wood_Walnut")
+        else:
+            mb_int.add_box(iu_w + 0.008, iu_w + 0.024, iv_ws + 0.03, iv_ts - 0.03, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_w + 0.008, iu_w + 0.024, iv_tn + 0.03, iv_n - 0.03, z0, z1, "AXP_Wood_Walnut")
+            mb_int.add_box(iu_wmid + 0.08, iu_sww - 0.02, iv_sws + 0.008, iv_sws + 0.024, z0, z1, "AXP_Wood_Walnut")
         if not include_sw1f:
             mb_int.add_box(iu_wmid + 0.02, iu_sww - 0.02, iv_mids + 0.008, iv_mids + 0.024, z0, z1, "AXP_Wood_Walnut")
 
@@ -2097,10 +2341,14 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     _emit_level_plates(mb_struct, Z_F2 - 0.22, Z_F2, "AXP_Concrete", include_sw1f=False, is_23f=True,  cut_stairs=True)
     _emit_level_plates(mb_struct, Z_F3 - 0.22, Z_F3, "AXP_Concrete", include_sw1f=False, is_23f=True,  cut_stairs=True)
 
-    # Full-Height Switchback Staircases (Basement -> 1F -> 2F -> 3F) + Code-Compliant Guardrails on F1, F2 & F3!
+    # Full-Height Switchback Staircases (Basement -> 1F -> 2F -> 3F) + Code-Compliant Guardrails on ALL Floors (1F, 2F & 3F)!
     for z_lo, z_hi in [(Z_BSMT, Z_F1), (Z_F1, Z_F2), (Z_F2, Z_F3)]:
-        add_switchback_stair(mb_int, st_main[0], st_main[1], st_main[2], st_main[3], z_lo, z_hi)
-        add_switchback_stair(mb_int, st_west[0], st_west[1], st_west[2], st_west[3], z_lo, z_hi)
+        add_switchback_stair(mb_int, st_main[0], st_main[1], st_main[2], st_main[3], z_lo, z_hi, emit_cols=(z_lo == Z_BSMT))
+        add_switchback_stair(mb_int, st_west[0], st_west[1], st_west[2], st_west[3], z_lo, z_hi, emit_cols=(z_lo == Z_BSMT))
+    # Plaster-line BOTH East end-faces of West Red-Brick Stair Tower walls inside stairwell (ZERO raw brick indoors! INT-1!)
+    for z_seg0, z_seg1 in [(Z_BSMT + 0.032, Z_F1 - 0.23), (Z_F1 + 0.012, Z_F2 - 0.23), (Z_F2 + 0.012, Z_F3 - 0.23), (Z_F3 + 0.012, Z_WEST_EAVE - 0.02)]:
+        mb_int.add_box(U_WEST + 0.008, U_WEST + 0.028, V_TOW_S + 0.01, V_TOW_S + WALL_T - 0.01, z_seg0, z_seg1, "AXP_Plaster_Cream")
+        mb_int.add_box(U_WEST + 0.008, U_WEST + 0.028, V_TOW_N - WALL_T + 0.01, V_TOW_N - 0.01, z_seg0, z_seg1, "AXP_Plaster_Cream")
     for fz in (Z_F1, Z_F2, Z_F3):
         su0, su1, sv0, sv1 = st_main
         um_st = 0.5 * (su0 + su1)
@@ -2108,17 +2356,17 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         mb_int.add_box(su0 + 0.01, su1 - 0.01, sv1 - 0.045, sv1 - 0.01, fz - 0.23, fz + 0.032, "AXP_Wood_Walnut")
         mb_int.add_box(su0 + 0.01, su0 + 0.045, sv0 + 0.046, sv1 - 0.046, fz - 0.23, fz + 0.032, "AXP_Wood_Walnut")
         mb_int.add_box(su1 - 0.045, su1 - 0.01, sv0 + 0.046, sv1 - 0.046, fz - 0.23, fz + 0.032, "AXP_Wood_Walnut")
-        # Guard East, West & North perimeter edges on F1, F2, F3 + South-left half on F3 (leaving ONLY [um..su1] arrival gate open!)
+        # Guard East, West & North perimeter edges on F1, F2, F3 + South-left half on F3 (offset corner posts -> 0 SAT!)
         add_guardrail_run(mb_int, su1 + 0.02, sv0 - 0.02, su1 + 0.02, sv1 + 0.02, fz)
         add_guardrail_run(mb_int, su0 - 0.02, sv0 - 0.02, su0 - 0.02, sv1 + 0.02, fz)
-        add_guardrail_run(mb_int, su0 - 0.02, sv1 + 0.02, su1 + 0.02, sv1 + 0.02, fz)
+        add_guardrail_run(mb_int, su0 + 0.05, sv1 + 0.02, su1 - 0.05, sv1 + 0.02, fz)
         if fz == Z_F3:
-            add_guardrail_run(mb_int, su0 - 0.02, sv0 - 0.02, um_st + 0.02, sv0 - 0.02, fz)
+            add_guardrail_run(mb_int, su0 + 0.05, sv0 - 0.02, um_st + 0.02, sv0 - 0.02, fz)
         elif fz == Z_F1:
             mb_int.add_cyl(um_st, sv0 - 0.02, fz + 0.036, fz + 1.03, 0.028, "AXP_Wood_Walnut", segs=10)
-        # Guard East landing edge of West Brick Stair Tower on F3!
-        if fz == Z_F3:
-            add_guardrail_run(mb_int, st_west[1] + 0.04, st_west[2] + 0.90, st_west[1] + 0.04, st_west[3] - 0.02, fz)
+        # Guard FULL open East landing edge of West Brick Stair Tower on ALL 3 FLOORS (1F, 2F & 3F! INT-1!)
+        mb_int.add_box(st_west[1] - 0.02, st_west[1] + 0.02, st_west[2] + 0.02, st_west[3] - 0.02, fz - 0.23, fz + 0.032, "AXP_Wood_Walnut")
+        add_guardrail_run(mb_int, st_west[1] + 0.08, st_west[2] + 0.92, st_west[1] + 0.08, st_west[3] - 0.06, fz)
 
     # =========================================================================
     # LEVEL 0: BASEMENT (Z = -2.45 m) — Chapter Ritual Hall, Billiards Rec & Laundry
@@ -2153,15 +2401,21 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_int.add_box(iu_e - 0.152, iu_e - 0.132, iv_s + 0.16, -2.72, zb + 0.038, zb + 0.15, "AXP_Wood_Walnut")
     mb_int.add_box(iu_sww + 0.16, iu_e - 0.16, iv_s + 0.132, iv_s + 0.152, zb + 0.038, zb + 0.15, "AXP_Wood_Walnut")
     mb_furn.add_box(4.6, 8.8, -16.1, -14.0, zb + 0.040, zb + 0.22, "AXP_Wood_Oak")
-    mb_furn.add_box(6.3, 7.1, -14.5, -14.0, zb + 0.222, zb + 1.18, "AXP_Wood_Walnut")
+    # Articulated paneled walnut chapter lectern w/ brass front crest plate & beveled reading desk!
+    mb_furn.add_box(6.32, 7.08, -14.52, -14.04, zb + 0.224, zb + 1.12, "AXP_Wood_Walnut")
+    mb_furn.add_beveled_box(6.24, 7.16, -14.58, -13.98, zb + 1.122, zb + 1.21, "AXP_Wood_Walnut", bevel=0.018)
+    mb_furn.add_box(6.48, 6.92, -14.032, -14.010, zb + 0.66, zb + 0.98, "AXP_Gold_Brass")
     mb_furn.add_box(5.3, 8.1, -16.22, -16.15, zb + 1.12, zb + 2.52, "AXP_Wood_Walnut")
-    mb_furn.add_quad_v(-16.142, 5.40, 8.00, zb + 1.18, zb + 2.46, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    mb_furn.add_quad_v(-16.140, 5.40, 8.00, zb + 1.18, zb + 2.46, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     for rv in (-12.2, -10.3, -8.4, -6.5):
         for bu in (5.2, 8.2):
-            mb_furn.add_box(bu - 1.15, bu + 1.15, rv - 0.24, rv + 0.24, zb + 0.42, zb + 0.48, "AXP_Fabric_Garnet")
-            mb_furn.add_box(bu - 1.15, bu + 1.15, rv + 0.18, rv + 0.25, zb + 0.48, zb + 0.88, "AXP_Wood_Walnut")
-            for lu in (bu - 1.00, bu + 1.00):
-                mb_furn.add_box(lu - 0.05, lu + 0.05, rv - 0.20, rv + 0.20, zb + 0.040, zb + 0.42, "AXP_Wood_Walnut")
+            # Articulated beveled walnut chapter pews w/ shaped end-standards, cap rail & tufted deep-garnet cushions!
+            mb_furn.add_beveled_box(bu - 1.12, bu + 1.12, rv - 0.24, rv + 0.20, zb + 0.38, zb + 0.43, "AXP_Wood_Walnut", bevel=0.012)
+            mb_furn.add_beveled_box(bu - 1.08, bu + 1.08, rv - 0.22, rv + 0.17, zb + 0.434, zb + 0.49, "AXP_Fabric_Garnet", bevel=0.020)
+            mb_furn.add_beveled_box(bu - 1.12, bu + 1.12, rv + 0.18, rv + 0.24, zb + 0.434, zb + 0.86, "AXP_Wood_Walnut", bevel=0.015)
+            mb_furn.add_beveled_box(bu - 1.15, bu + 1.15, rv + 0.16, rv + 0.26, zb + 0.864, zb + 0.91, "AXP_Wood_Walnut", bevel=0.014)
+            for lu in (bu - 1.15, bu + 1.15):
+                mb_furn.add_beveled_box(lu - 0.04, lu + 0.04, rv - 0.26, rv + 0.25, zb + 0.040, zb + 0.72, "AXP_Wood_Walnut", bevel=0.016)
     add_ceiling_luminaire(mb_int, lights_spec, 6.7, -12.0, zbc, energy=560.0, kind="troffer", size=2.0)
     add_ceiling_luminaire(mb_int, lights_spec, 6.7,  -6.8, zbc, energy=540.0, kind="troffer", size=2.0)
 
@@ -2193,7 +2447,16 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     for cv_q in (3.45, 3.80, 4.15, 4.50, 4.85):
         mb_furn.add_cyl(iu_e - 0.18, cv_q, zb + 0.54, zb + 1.98, 0.014, "AXP_Wood_Oak", segs=8, r_top=0.007)
     mb_furn.add_box(iu_e - 0.18, iu_e - 0.13, 6.2, 7.6, zb + 1.15, zb + 2.10, "AXP_Wood_Walnut")
-    mb_furn.add_quad_u(iu_e - 0.186, 6.26, 7.54, zb + 1.21, zb + 2.04, "AXP_SuiteArt_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
+    mb_furn.add_quad_u(iu_e - 0.190, 6.26, 7.54, zb + 1.21, zb + 2.04, "AXP_SuiteArt_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
+    # Enrich Billiards Rec foreground w/ warm patterned rug, pub high-top table + 2 barstools & leather spectator armchair (INT-3!)
+    mb_furn.add_box(3.4, 9.4, -1.6, 1.4, zb + 0.028, zb + 0.036, "AXP_Rug_Warm")
+    mb_furn.add_cyl(5.2, -0.3, zb + 0.038, zb + 0.075, 0.24, "AXP_Iron_Black", segs=16)
+    mb_furn.add_cyl(5.2, -0.3, zb + 0.075, zb + 0.98, 0.042, "AXP_Iron_Black", segs=10)
+    mb_furn.add_cyl(5.2, -0.3, zb + 0.98, zb + 1.03, 0.46, "AXP_Wood_Walnut", segs=20)
+    for st_u, st_v in [(4.45, -0.3), (5.95, -0.3)]:
+        mb_furn.add_cyl(st_u, st_v, zb + 0.038, zb + 0.68, 0.028, "AXP_Iron_Black", segs=8)
+        mb_furn.add_cyl(st_u, st_v, zb + 0.68, zb + 0.74, 0.18, "AXP_Leather_Brown", segs=14)
+    add_lounge_sofa(mb_furn, 8.2, -0.6, zb, length=1.15, face_dir="+v", mat="AXP_Leather_Brown")
     # Cohesive Leather Sectional Lounge on Woven Oriental Rug in Center-West Rec Area
     mb_furn.add_box(-4.2, 1.4, -2.0, 2.8, zb + 0.028, zb + 0.036, "AXP_Rug_Oriental")
     add_lounge_sofa(mb_furn, -3.2,  0.4, zb, length=2.40, face_dir="+u", mat="AXP_Leather_Brown")
@@ -2205,20 +2468,40 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_ceiling_luminaire(mb_int, lights_spec,  7.6, 4.2, zbc, energy=560.0, kind="drum", size=2.0)
     add_ceiling_luminaire(mb_int, lights_spec, -1.2, 0.8, zbc, energy=480.0, kind="drum", size=1.8)
 
-    # --- Basement Hero 3: West Commercial Laundry Room (u=-11.2..-5.7, v=-5.2..9.4) ---
+    # --- Basement Hero 3: West Commercial Laundry Room (circular front-load drums, utility sink, detergent shelves & soft towels!) ---
     for wv in (-3.6, -2.4, -1.2, 0.0, 1.2, 2.4):
         mb_furn.add_box(-11.15, -10.16, wv - 0.44, wv + 0.44, zb + 0.032, zb + 1.12, "AXP_Trim_White")
         mb_furn.add_box(-10.152, -10.12, wv - 0.42, wv + 0.42, zb + 0.94, zb + 1.10, "AXP_Stall_Grey")
-        mb_furn.add_box(-10.152, -10.126, wv - 0.25, wv + 0.25, zb + 0.26, zb + 0.76, "AXP_Stainless")
-        mb_furn.add_box(-10.118, -10.104, wv - 0.17, wv + 0.17, zb + 0.34, zb + 0.68, "AXP_Screen_Dark")
-        mb_furn.add_box(-10.122, -10.096, wv + 0.20, wv + 0.24, zb + 0.44, zb + 0.58, "AXP_Bronze_Dark")
+        # Rotary control dial & detergent drawer on upper control panel
+        mb_furn.add_box(-10.118, -10.095, wv - 0.36, wv - 0.14, zb + 0.97, zb + 1.07, "AXP_Trim_White")
+        mb_furn.add_bar((-10.12, wv + 0.18, zb + 1.02), (-10.09, wv + 0.18, zb + 1.02), 0.036, "AXP_Bronze_Dark", segs=12)
+        # Circular brushed-chrome porthole drum & dark curved glass window (INT-3!)
+        mb_furn.add_bar((-10.16, wv, zb + 0.50), (-10.112, wv, zb + 0.50), 0.255, "AXP_Stainless", segs=20)
+        mb_furn.add_bar((-10.114, wv, zb + 0.50), (-10.096, wv, zb + 0.50), 0.185, "AXP_Screen_Dark", segs=20)
+        mb_furn.add_box(-10.106, -10.082, wv + 0.21, wv + 0.25, zb + 0.44, zb + 0.56, "AXP_Bronze_Dark")
     for ftv in (-2.0, 2.2):
         mb_furn.add_box(-8.4, -7.3, ftv - 1.30, ftv + 1.30, zb + 0.84, zb + 0.90, "AXP_Wood_Oak")
         for lu in (-8.28, -7.42):
             for lv in (ftv - 1.18, ftv + 1.18):
                 mb_furn.add_cyl(lu, lv, zb + 0.032, zb + 0.84, 0.026, "AXP_Stainless", segs=8)
-        mb_furn.add_box(-8.10, -7.60, ftv - 0.70, ftv - 0.20, zb + 0.904, zb + 1.06, "AXP_Linen_White")
-        mb_furn.add_box(-8.10, -7.60, ftv + 0.20, ftv + 0.70, zb + 0.904, zb + 1.04, "AXP_Fabric_Garnet")
+        # Soft layered beveled folded towel stacks & laundry basket (not rigid bricks!)
+        for ly in range(3):
+            mb_furn.add_beveled_box(-8.08, -7.62, ftv - 0.72, ftv - 0.22, zb + 0.904 + ly * 0.056, zb + 0.956 + ly * 0.056, "AXP_Linen_White", bevel=0.018)
+            mb_furn.add_beveled_box(-8.08, -7.62, ftv + 0.18, ftv + 0.68, zb + 0.904 + ly * 0.052, zb + 0.952 + ly * 0.052, "AXP_Fabric_Garnet", bevel=0.018)
+        mb_furn.add_cyl(-7.85, ftv + 1.00, zb + 0.904, zb + 1.16, 0.19, "AXP_Carpet_Tan", segs=14, r_top=0.23)
+    # Stainless commercial laundry utility sink & wall detergent shelving on South back wall (v = iv_ws + 0.18!)
+    mb_furn.add_box(-10.2, -8.8, iv_ws + 0.16, iv_ws + 0.76, zb + 0.56, zb + 0.88, "AXP_Stainless")
+    for lu in (-10.12, -8.88):
+        for lv in (iv_ws + 0.22, iv_ws + 0.70):
+            mb_furn.add_cyl(lu, lv, zb + 0.032, zb + 0.56, 0.024, "AXP_Stainless", segs=8)
+    mb_furn.add_cyl(-9.50, iv_ws + 0.22, zb + 0.884, zb + 1.18, 0.015, "AXP_Stainless", segs=8)
+    mb_furn.add_bar((-9.50, iv_ws + 0.22, zb + 1.18), (-9.50, iv_ws + 0.44, zb + 1.14), 0.013, "AXP_Stainless", segs=8)
+    for sh_z in (zb + 1.38, zb + 1.78):
+        mb_furn.add_box(-10.4, -7.4, iv_ws + 0.14, iv_ws + 0.46, sh_z, sh_z + 0.032, "AXP_Wood_Oak")
+    for b_i, bu_d in enumerate([-10.1, -9.75, -9.2, -8.7, -8.1, -7.7]):
+        bm_d = ["AXP_Detergent_Blue", "AXP_Detergent_Org", "AXP_Porcelain"][b_i % 3]
+        mb_furn.add_cyl(bu_d, iv_ws + 0.30, zb + 1.416, zb + 1.66, 0.075, bm_d, segs=12)
+        mb_furn.add_cyl(bu_d, iv_ws + 0.30, zb + 1.816, zb + 2.04, 0.070, "AXP_Detergent_Blue" if b_i % 2 else "AXP_Detergent_Org", segs=12)
     add_ceiling_luminaire(mb_int, lights_spec, -8.5, -1.8, zbc, energy=480.0, color=(0.98, 0.99, 1.0), kind="troffer", size=1.8)
     add_ceiling_luminaire(mb_int, lights_spec, -8.5,  3.6, zbc, energy=480.0, color=(0.98, 0.99, 1.0), kind="troffer", size=1.8)
 
@@ -2235,8 +2518,8 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # F1 Room Partitions (100% clear of EVERY exterior window AND BOTH stairwells st_main & st_west!)
     add_partition_v(mb_int, -2.20, iu_sww + 0.08, iu_e - 0.08, z1, z1c, door_us=[(5.6, 7.6)])          # Foyer <-> South Dining Hall
     add_partition_v(mb_int,  4.10,  5.58, iu_e - 0.08, z1, z1c, door_us=[(6.6, 8.6)])                  # Foyer <-> NE Formal Parlor (East of st_main!)
-    add_partition_u(mb_int,  5.58,  4.18,  8.28, z1, z1c, door_vs=[])                                  # st_main East stairwell alcove wall
-    add_partition_v(mb_int,  8.28,  2.22,  5.58, z1, z1c, door_us=[(3.5, 4.7)])                        # st_main North alcove wall w/ door from North porch!
+    add_partition_u(mb_int,  5.58,  4.18,  9.54, z1, z1c, door_vs=[(8.16, 9.52)])                      # st_main East stairwell wall w/ open cased North vestibule archway!
+    add_partition_v(mb_int,  8.28,  2.22,  5.50, z1, z1c, door_us=[(3.5, 4.7)], door_leaf_dir=-1)      # st_main North alcove wall w/ door from North porch!
     add_partition_u(mb_int,  2.22, -2.12,  9.52, z1, z1c, door_vs=[(-1.3, -0.1), (2.2, 3.4)])        # Foyer/Stair <-> SW Study & Commercial Kitchen
     add_partition_v(mb_int,  1.12, -5.52,  2.14, z1, z1c, door_us=[(-2.4, -1.0)])                      # Commercial Kitchen <-> SW Courtyard Lounge
     add_partition_u(mb_int, -5.60, iv_ws + 0.08, iv_n - 0.08, z1, z1c, door_vs=[(-1.8, -0.4), (7.5, 8.6)], door_leaf_dir=-1) # West 1F Brother Lounge / Office
@@ -2247,7 +2530,7 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_quad_v(-2.014, 3.08, 5.12, z1 + 1.18, z1 + 2.26, "AXP_Composite_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     # Framed Alpha Chi Rho Crest Banner mounted cleanly ABOVE walnut console table against solid u=2.22 plaster wall!
     mb_furn.add_box(2.30, 2.36, 0.65, 1.85, z1 + 1.44, z1 + 2.66, "AXP_Wood_Walnut")
-    mb_furn.add_quad_u(2.366, 0.72, 1.78, z1 + 1.50, z1 + 2.60, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    mb_furn.add_quad_u(2.370, 0.72, 1.78, z1 + 1.50, z1 + 2.60, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     # Walnut Welcome Console Table w/ Brass Table Lamp & Botanical Urn
     mb_furn.add_box(2.45, 3.12, 0.55, 1.95, z1 + 0.78, z1 + 0.84, "AXP_Wood_Walnut")
     for lv in (0.65, 1.85):
@@ -2282,14 +2565,25 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_box(5.68, 6.04, fv - 1.02, fv + 1.02, z1 + 1.186, z1 + 1.44, "AXP_Trim_White")
     mb_furn.add_box(5.68, 6.14, fv - 1.12, fv + 1.12, z1 + 1.442, z1 + 1.58, "AXP_Wood_Walnut")
     mb_furn.add_box(5.68, 5.82, fv - 0.50, fv + 0.50, z1 + 0.13, z1 + 1.18, "AXP_Brick")
-    mb_furn.add_box(5.84, 6.10, fv - 0.36, fv + 0.36, z1 + 0.19, z1 + 0.26, "AXP_Iron_Black")
-    for lz in (z1 + 0.31, z1 + 0.38):
-        mb_furn.add_bar((5.96, fv - 0.32, lz), (5.96, fv + 0.32, lz + 0.04), 0.055, "AXP_Wood_Walnut", segs=8)
-    mb_furn.add_sphere(5.96, fv, z1 + 0.36, 0.12, 0.26, 0.14, "AXP_Ember_Glow", u_segs=10, v_segs=7)
-    mb_furn.add_sphere(5.96, fv - 0.12, z1 + 0.48, 0.08, 0.10, 0.13, "AXP_Ember_Glow", u_segs=8, v_segs=6)
+    # Wrought-iron fireplace grate, dark charred split logs, red-orange ember bed & sculpted amber flames (INT-3!)
+    for gv in (fv - 0.30, fv - 0.10, fv + 0.10, fv + 0.30):
+        mb_furn.add_box(5.84, 6.10, gv - 0.016, gv + 0.016, z1 + 0.18, z1 + 0.21, "AXP_Iron_Black")
+    mb_furn.add_box(5.85, 6.08, fv - 0.34, fv + 0.34, z1 + 0.132, z1 + 0.175, "AXP_Ember_Glow")
+    mb_furn.add_bar((5.96, fv - 0.34, z1 + 0.24), (5.92, fv + 0.30, z1 + 0.28), 0.056, "AXP_Charred_Log", segs=10)
+    mb_furn.add_bar((6.02, fv - 0.26, z1 + 0.25), (5.98, fv + 0.34, z1 + 0.23), 0.050, "AXP_Charred_Log", segs=10)
+    mb_furn.add_bar((5.94, fv - 0.18, z1 + 0.32), (6.00, fv + 0.24, z1 + 0.37), 0.044, "AXP_Charred_Log", segs=10)
+    # Organic layered flickering amber-orange flames tucked naturally among charred logs (no stiff cones, no white blob!)
+    for fi, (fl_u, fl_v, fl_z, ru_f, rv_f, rz_f, fm) in enumerate([
+        (5.96, fv - 0.16, z1 + 0.34, 0.045, 0.068, 0.115, "AXP_Flame_Amber"),
+        (5.95, fv - 0.02, z1 + 0.38, 0.052, 0.082, 0.155, "AXP_Flame_Amber"),
+        (5.98, fv + 0.12, z1 + 0.35, 0.044, 0.066, 0.120, "AXP_Flame_Amber"),
+        (5.94, fv - 0.08, z1 + 0.30, 0.048, 0.095, 0.075, "AXP_Ember_Glow"),
+        (5.97, fv + 0.06, z1 + 0.31, 0.046, 0.088, 0.080, "AXP_Ember_Glow"),
+    ]):
+        mb_furn.add_sphere(fl_u, fl_v, fl_z, ru_f, rv_f, rz_f, fm, u_segs=8, v_segs=6, organic_seed=910 + fi)
     mb_furn.add_box(5.68, 5.75, fv - 0.62, fv + 0.62, z1 + 1.68, z1 + 2.74, "AXP_Wood_Walnut")
-    mb_furn.add_quad_u(5.758, fv - 0.56, fv + 0.56, z1 + 1.74, z1 + 2.68, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
-    # Garnet Chesterfield Lounge Sofas + Walnut Coffee Table w/ Books & Brass Tray!
+    mb_furn.add_quad_u(5.760, fv - 0.56, fv + 0.56, z1 + 1.74, z1 + 2.68, "AXP_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    # Deep Oxblood-Garnet & Hunter-Green Chesterfield Lounge Sofas + Walnut Coffee Table w/ Books & Brass Tray!
     add_lounge_sofa(mb_furn, 8.8, 6.85, z1, length=2.20, face_dir="-u", mat="AXP_Fabric_Garnet")
     add_lounge_sofa(mb_furn, 7.6, 5.15, z1, length=1.70, face_dir="+v", mat="AXP_Fabric_Green")
     mb_furn.add_box(7.1, 7.9, 6.2, 7.5, z1 + 0.40, z1 + 0.46, "AXP_Wood_Walnut")
@@ -2298,14 +2592,21 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
             mb_furn.add_cyl(lu, lv, z1 + 0.048, z1 + 0.40, 0.024, "AXP_Wood_Walnut", segs=8)
     mb_furn.add_box(7.32, 7.62, 6.50, 6.80, z1 + 0.464, z1 + 0.506, "AXP_Book_Red")
     mb_furn.add_cyl(7.52, 7.12, z1 + 0.464, z1 + 0.482, 0.14, "AXP_Gold_Brass", segs=14)
-    add_ceiling_luminaire(mb_int, lights_spec, 7.8, 6.9, z1c, energy=720.0, color=(1.0, 0.96, 0.91), kind="chandelier", size=2.2)
+    add_ceiling_luminaire(mb_int, lights_spec, 7.8, 6.9, z1c, energy=520.0, color=(1.0, 0.96, 0.91), kind="chandelier", size=2.2)
 
     # --- F1 HERO 3: SOUTH WING FORMAL DINING HALL (u = 3.3..10.0, v = -16.3..-2.3, 4 sunlit East windows!) ---
-    # Long Walnut Trophy & Buffet Sideboard against real blank South wall (v = -16.2)!
+    # Articulated Walnut Trophy & Buffet Sideboard w/ 4 Recessed Panel Doors, Brass Pulls & Serving Trays (INT-3!)
     mb_furn.add_box(4.6, 8.8, iv_s + 0.06, iv_s + 0.66, z1 + 0.040, z1 + 0.92, "AXP_Wood_Walnut")
     mb_furn.add_box(4.56, 8.84, iv_s + 0.04, iv_s + 0.70, z1 + 0.922, z1 + 0.97, "AXP_Granite_Top")
+    for k_sb in range(4):
+        sba = 4.72 + k_sb * 1.00; sbb = sba + 0.92
+        mb_furn.add_box(sba, sbb, iv_s + 0.664, iv_s + 0.692, z1 + 0.14, z1 + 0.84, "AXP_Wood_Oak")
+        mb_furn.add_box(0.5 * (sba + sbb) - 0.04, 0.5 * (sba + sbb) + 0.04, iv_s + 0.696, iv_s + 0.720, z1 + 0.68, z1 + 0.72, "AXP_Gold_Brass")
+    mb_furn.add_cyl(5.4, iv_s + 0.36, z1 + 0.974, z1 + 1.00, 0.22, "AXP_Stainless", segs=18)
+    mb_furn.add_cyl(8.0, iv_s + 0.36, z1 + 0.974, z1 + 1.00, 0.22, "AXP_Stainless", segs=18)
+    mb_furn.add_cyl(6.7, iv_s + 0.36, z1 + 0.974, z1 + 1.26, 0.055, "AXP_Gold_Brass", segs=12, r_top=0.095)
     mb_furn.add_box(5.7, 7.7, iv_s + 0.05, iv_s + 0.11, z1 + 1.24, z1 + 2.42, "AXP_Wood_Walnut")
-    mb_furn.add_quad_v(iv_s + 0.118, 5.78, 7.62, z1 + 1.30, z1 + 2.36, "AXP_SuiteArt_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    mb_furn.add_quad_v(iv_s + 0.120, 5.78, 7.62, z1 + 1.30, z1 + 2.36, "AXP_SuiteArt_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     for tv in (-12.8, -8.8, -4.8):
         tu = 6.7
         mb_furn.add_box(tu - 1.55, tu + 1.55, tv - 0.60, tv + 0.60, z1 + 0.72, z1 + 0.78, "AXP_Wood_Walnut")
@@ -2320,42 +2621,42 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_ceiling_luminaire(mb_int, lights_spec, 6.7, -12.6, z1c, energy=560.0, kind="chandelier", size=2.2)
     add_ceiling_luminaire(mb_int, lights_spec, 6.7,  -6.4, z1c, energy=560.0, kind="chandelier", size=2.2)
 
-    # --- F1 HERO 4: COMMERCIAL FRATERNITY KITCHEN (u = -5.4..2.0, v = 1.25..9.5, aligned w/ North exhaust!) ---
+    # --- F1 HERO 4: COMMERCIAL FRATERNITY KITCHEN (hood & backsplash strictly clear of v=7.5..8.6 doorway! INT-2!) ---
     mb_int.add_box(-5.45, 2.08, 1.26, iv_n - 0.06, z1 + 0.032, z1 + 0.042, "AXP_Epoxy_Kitchen")
-    mb_int.add_box(-5.48, -5.45, 2.20, 7.36, z1 + 0.92, z1 + 2.14, "AXP_Tile_Subway")
-    # 6-Burner Commercial Gas Range (cast-iron grates, red knobs, framed oven doors w/ tubular chrome handles & hood!)
-    ru, rv = -4.90, 6.2
-    mb_furn.add_box(ru - 0.46, ru + 0.46, rv - 0.95, rv + 0.95, z1 + 0.046, z1 + 0.90, "AXP_Stainless")
-    for ov0, ov1 in [(rv - 0.86, rv - 0.06), (rv + 0.06, rv + 0.86)]:
-        mb_furn.add_box(ru + 0.462, ru + 0.495, ov0, ov1, z1 + 0.14, z1 + 0.68, "AXP_Stall_Grey")
-        mb_furn.add_box(ru + 0.496, ru + 0.506, ov0 + 0.05, ov1 - 0.05, z1 + 0.19, z1 + 0.63, "AXP_Bronze_Dark")
+    mb_int.add_box(-5.48, -5.45, 2.05, 6.72, z1 + 0.92, z1 + 2.14, "AXP_Tile_Subway")
+    # 6-Burner Commercial Gas Range shifted cleanly South (rv=5.65, hood ends at 6.61 -> 89 cm clear of doorway!)
+    ru, rv = -4.90, 5.65
+    mb_furn.add_box(ru - 0.46, ru + 0.46, rv - 0.92, rv + 0.92, z1 + 0.046, z1 + 0.90, "AXP_Stainless")
+    for ov0, ov1 in [(rv - 0.84, rv - 0.06), (rv + 0.06, rv + 0.84)]:
+        mb_furn.add_box(ru + 0.464, ru + 0.495, ov0, ov1, z1 + 0.14, z1 + 0.68, "AXP_Stall_Grey")
+        mb_furn.add_box(ru + 0.498, ru + 0.508, ov0 + 0.05, ov1 - 0.05, z1 + 0.19, z1 + 0.63, "AXP_Bronze_Dark")
         mb_furn.add_bar((ru + 0.555, ov0 + 0.08, z1 + 0.60), (ru + 0.555, ov1 - 0.08, z1 + 0.60), 0.014, "AXP_Stainless", segs=8)
-    for kv in [rv - 0.76 + k * 0.30 for k in range(6)]:
+    for kv in [rv - 0.74 + k * 0.296 for k in range(6)]:
         mb_furn.add_cyl(ru + 0.49, kv, z1 + 0.76, z1 + 0.81, 0.025, "AXP_Knob_Red", segs=10)
     for gu in (ru - 0.18, ru + 0.18):
-        for gv in (rv - 0.58, rv, rv + 0.58):
-            mb_furn.add_box(gu - 0.14, gu + 0.14, gv - 0.18, gv + 0.18, z1 + 0.905, z1 + 0.932, "AXP_Iron_Black")
+        for gv in (rv - 0.56, rv, rv + 0.56):
+            mb_furn.add_box(gu - 0.14, gu + 0.14, gv - 0.17, gv + 0.17, z1 + 0.905, z1 + 0.932, "AXP_Iron_Black")
     mb_furn.add_cyl(ru + 0.16, rv, z1 + 0.934, z1 + 1.24, 0.16, "AXP_Stainless", segs=24)
-    mb_furn.add_box(ru - 0.52, ru + 0.58, rv - 1.15, rv + 1.15, z1 + 2.02, z1 + 2.48, "AXP_Stainless")
-    mb_furn.add_box(ru - 0.22, ru + 0.22, rv - 0.32, rv + 0.32, z1 + 2.48, z1c - 0.01, "AXP_Stainless")
+    mb_furn.add_box(ru - 0.52, ru + 0.56, rv - 0.96, rv + 0.96, z1 + 2.02, z1 + 2.48, "AXP_Stainless")
+    mb_furn.add_box(ru - 0.22, ru + 0.22, rv - 0.30, rv + 0.30, z1 + 2.482, z1c - 0.01, "AXP_Stainless")
     # TRUE 3D PUNCHED RECESSED DOUBLE STAINLESS COMMERCIAL SINK w/ 4 Under-Sink Doors & Pre-Rinse Sprayer!
-    mb_furn.add_box(-5.38, -4.42, 2.40, 4.90, z1 + 0.046, z1 + 0.62, "AXP_Stainless")
+    mb_furn.add_box(-5.38, -4.42, 2.10, 4.46, z1 + 0.046, z1 + 0.62, "AXP_Stainless")
     for k in range(4):
-        dv0 = 2.48 + k * 0.59; dv1 = dv0 + 0.54
+        dv0 = 2.16 + k * 0.56; dv1 = dv0 + 0.51
         mb_furn.add_box(-4.415, -4.385, dv0, dv1, z1 + 0.12, z1 + 0.78, "AXP_Stall_Grey")
         mb_furn.add_box(-4.382, -4.358, dv0 + 0.06, dv0 + 0.10, z1 + 0.44, z1 + 0.66, "AXP_Bronze_Dark")
-    mb_furn.add_box(-4.60, -4.42, 2.40, 4.90, z1 + 0.622, z1 + 0.88, "AXP_Stainless")
-    mb_furn.add_box(-5.38, -5.20, 2.40, 4.90, z1 + 0.622, z1 + 0.88, "AXP_Stainless")
-    for va_s, vb_s in [(2.40, 2.70), (3.52, 3.78), (4.60, 4.90)]:
+    mb_furn.add_box(-4.60, -4.42, 2.10, 4.46, z1 + 0.622, z1 + 0.88, "AXP_Stainless")
+    mb_furn.add_box(-5.38, -5.20, 2.10, 4.46, z1 + 0.622, z1 + 0.88, "AXP_Stainless")
+    for va_s, vb_s in [(2.10, 2.38), (3.14, 3.40), (4.18, 4.46)]:
         mb_furn.add_box(-5.198, -4.602, va_s, vb_s, z1 + 0.622, z1 + 0.88, "AXP_Stainless")
-    for sv_k in (3.11, 4.19):
-        mb_furn.add_box(-5.19, -4.61, sv_k - 0.40, sv_k + 0.40, z1 + 0.622, z1 + 0.645, "AXP_Stall_Grey")
+    for sv_k in (2.76, 3.79):
+        mb_furn.add_box(-5.19, -4.61, sv_k - 0.37, sv_k + 0.37, z1 + 0.622, z1 + 0.645, "AXP_Stall_Grey")
         mb_furn.add_cyl(-4.90, sv_k, z1 + 0.648, z1 + 0.658, 0.042, "AXP_Stainless", segs=12)
         mb_furn.add_cyl(-4.90, sv_k, z1 + 0.660, z1 + 0.665, 0.022, "AXP_Iron_Black", segs=10)
-    mb_furn.add_cyl(-5.28, 3.65, z1 + 0.884, z1 + 1.42, 0.016, "AXP_Stainless", segs=8)
-    mb_furn.add_bar((-5.28, 3.65, z1 + 1.42), (-4.92, 3.65, z1 + 1.46), 0.014, "AXP_Stainless", segs=8)
-    mb_furn.add_bar((-4.92, 3.65, z1 + 1.46), (-4.86, 3.65, z1 + 1.24), 0.013, "AXP_Stainless", segs=8)
-    # Stainless Commercial Prep Island + Twin Reach-In Refrigerators (cleanly clear of North window!)
+    mb_furn.add_cyl(-5.28, 3.27, z1 + 0.884, z1 + 1.42, 0.016, "AXP_Stainless", segs=8)
+    mb_furn.add_bar((-5.28, 3.27, z1 + 1.42), (-4.92, 3.27, z1 + 1.46), 0.014, "AXP_Stainless", segs=8)
+    mb_furn.add_bar((-4.92, 3.27, z1 + 1.46), (-4.86, 3.27, z1 + 1.24), 0.013, "AXP_Stainless", segs=8)
+    # Stainless Commercial Prep Island + Articulated Twin Reach-In Commercial Refrigerators (split doors, louvers & kickplate!)
     mb_furn.add_box(-2.4, -1.0, 3.2, 6.8, z1 + 0.86, z1 + 0.92, "AXP_Stainless")
     mb_furn.add_box(-2.3, -1.1, 3.3, 6.7, z1 + 0.22, z1 + 0.26, "AXP_Stainless")
     for lu in (-2.25, -1.15):
@@ -2365,28 +2666,52 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_cyl(-1.70, 5.45, z1 + 0.924, z1 + 1.08, 0.15, "AXP_Stainless", segs=18, r_top=0.19)
     mb_furn.add_cyl(-1.70, 6.15, z1 + 0.924, z1 + 1.10, 0.13, "AXP_Porcelain", segs=16)
     for fu_r in (-3.20, -0.45):
-        mb_furn.add_box(fu_r - 0.62, fu_r + 0.62, 8.55, 9.45, z1 + 0.042, z1 + 2.15, "AXP_Stainless")
-        mb_furn.add_box(fu_r - 0.08, fu_r - 0.03, 8.48, 8.54, z1 + 0.95, z1 + 1.65, "AXP_Bronze_Dark")
-        mb_furn.add_box(fu_r + 0.03, fu_r + 0.08, 8.48, 8.54, z1 + 0.95, z1 + 1.65, "AXP_Bronze_Dark")
+        mb_furn.add_box(fu_r - 0.60, fu_r + 0.60, 8.62, 9.45, z1 + 0.044, z1 + 0.18, "AXP_Iron_Black")   # kickplate
+        mb_furn.add_box(fu_r - 0.62, fu_r + 0.62, 8.58, 9.45, z1 + 0.182, z1 + 2.16, "AXP_Stainless")
+        # Dual split reach-in doors w/ dark gasket recess, upper compressor louver grille & vertical bar handles
+        for d_u0, d_u1 in [(fu_r - 0.58, fu_r - 0.025), (fu_r + 0.025, fu_r + 0.58)]:
+            mb_furn.add_box(d_u0, d_u1, 8.545, 8.572, z1 + 0.22, z1 + 1.84, "AXP_Stall_Grey")
+            mb_furn.add_box(d_u0 + 0.03, d_u1 - 0.03, 8.532, 8.542, z1 + 0.25, z1 + 1.81, "AXP_Stainless")
+        mb_furn.add_box(fu_r - 0.56, fu_r + 0.56, 8.545, 8.575, z1 + 1.90, z1 + 2.12, "AXP_Bronze_Dark")
+        mb_furn.add_box(fu_r - 0.09, fu_r - 0.05, 8.48, 8.528, z1 + 0.94, z1 + 1.56, "AXP_Bronze_Dark")
+        mb_furn.add_box(fu_r + 0.05, fu_r + 0.09, 8.48, 8.528, z1 + 0.94, z1 + 1.56, "AXP_Bronze_Dark")
     add_ceiling_luminaire(mb_int, lights_spec, -1.7, 5.4, z1c, energy=560.0, color=(0.98, 0.99, 1.0), kind="troffer", size=2.2)
 
-    # --- F1 SW COURTYARD STUDY & WEST 1F BROTHER LOUNGE ---
-    mb_furn.add_box(-4.6, 1.8, -4.8, -0.2, z1 + 0.028, z1 + 0.036, "AXP_Carpet_Tan")
+    # --- F1 SW COURTYARD STUDY & WEST 1F BROTHER LOUNGE (warm woven rugs + enriched furnishings! INT-3!) ---
+    mb_furn.add_box(-4.6, 1.8, -4.8, -0.2, z1 + 0.028, z1 + 0.036, "AXP_Rug_Warm")
     add_study_desk_set(mb_furn, -3.2, -3.6, z1, face_dir="-v")
     add_study_desk_set(mb_furn,  0.2, -3.6, z1, face_dir="-v")
+    # Central walnut collaboration study table + 4 chairs & framed campus art on East wall!
+    mb_furn.add_cyl(-1.5, -1.5, z1 + 0.038, z1 + 0.72, 0.065, "AXP_Wood_Walnut", segs=12)
+    mb_furn.add_cyl(-1.5, -1.5, z1 + 0.72, z1 + 0.77, 0.72, "AXP_Wood_Walnut", segs=22)
+    add_dining_chair(mb_furn, -2.45, -1.5, z1, face_dir="+u")
+    add_dining_chair(mb_furn, -0.55, -1.5, z1, face_dir="-u")
+    add_dining_chair(mb_furn, -1.5, -2.45, z1, face_dir="+v")
+    add_dining_chair(mb_furn, -1.5, -0.55, z1, face_dir="-v")
+    mb_furn.add_box(2.08, 2.13, -3.9, -2.5, z1 + 1.32, z1 + 2.18, "AXP_Wood_Walnut")
+    mb_furn.add_quad_u(2.070, -3.84, -2.56, z1 + 1.38, z1 + 2.12, "AXP_SuiteArt_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
     add_stocked_bookcase(mb_furn, -2.0, 0.80, z1, width=2.20, face_dir="-v", seed=141)
     add_ceiling_luminaire(mb_int, lights_spec, -1.5, -2.5, z1c, energy=440.0, kind="drum", size=1.8)
-    # West 1F Brother Lounge & Study (u = -11.3..-5.7, v = -5.2..9.5)
-    mb_furn.add_box(-10.1, -6.9, -3.5, 0.2, z1 + 0.026, z1 + 0.034, "AXP_Rug_Oriental")
+    # West 1F Brother Lounge & Study (u = -11.3..-5.7, v = -5.2..9.5 — enriched w/ garnet armchair, lamp & media console!)
+    mb_furn.add_box(-10.1, -6.9, -3.5, 0.4, z1 + 0.026, z1 + 0.034, "AXP_Rug_Oriental")
     add_lounge_sofa(mb_furn, -8.5, -2.6, z1, length=2.10, face_dir="+v", mat="AXP_Fabric_Navy")
+    add_lounge_sofa(mb_furn, -6.9, -0.9, z1, length=1.12, face_dir="-u", mat="AXP_Fabric_Garnet")
     mb_furn.add_box(-9.2, -7.8, -1.25, -0.55, z1 + 0.40, z1 + 0.46, "AXP_Wood_Walnut")
     for lu in (-9.08, -7.92):
         for lv in (-1.15, -0.65):
             mb_furn.add_cyl(lu, lv, z1 + 0.038, z1 + 0.40, 0.024, "AXP_Wood_Walnut", segs=8)
+    mb_furn.add_box(-8.8, -8.45, -1.05, -0.75, z1 + 0.464, z1 + 0.50, "AXP_Book_Navy")
+    # Brass floor lamp beside sofa + walnut media console on West wall (clear of windows!)
+    mb_furn.add_cyl(-9.75, -2.55, z1 + 0.038, z1 + 0.068, 0.14, "AXP_Gold_Brass", segs=12)
+    mb_furn.add_cyl(-9.75, -2.55, z1 + 0.068, z1 + 1.56, 0.016, "AXP_Gold_Brass", segs=8)
+    mb_furn.add_cyl(-9.75, -2.55, z1 + 1.48, z1 + 1.76, 0.18, "AXP_Linen_White", segs=14, r_top=0.13)
+    mb_furn.add_box(-9.4, -7.6, 0.12, 0.62, z1 + 0.038, z1 + 0.58, "AXP_Wood_Walnut")
+    mb_furn.add_box(-9.2, -7.8, 0.34, 0.40, z1 + 0.62, z1 + 1.32, "AXP_Screen_Dark")
     add_study_desk_set(mb_furn, -8.4, 7.6, z1, face_dir="+v")
     add_stocked_bookcase(mb_furn, -5.92, 1.8, z1, width=2.10, face_dir="-u", seed=142)
     add_ceiling_luminaire(mb_int, lights_spec, -8.5, -1.5, z1c, energy=420.0, kind="drum", size=1.6)
     add_ceiling_luminaire(mb_int, lights_spec, -8.5,  6.2, z1c, energy=420.0, kind="drum", size=1.6)
+    add_ceiling_luminaire(mb_int, lights_spec, -10.4, 3.8, z1c, energy=360.0, kind="drum", size=1.4)
 
     # =========================================================================
     # LEVEL 2: SECOND FLOOR (Z = 3.75 m) — 2F Study Lounge (East Portico Windows),
@@ -2401,11 +2726,11 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # F2 Corridor Runners & Suite Partitions (subdividing South Wing, West Wing & Central Block!)
     mb_int.add_box(3.45, 5.25, -11.6, 4.05, z2 + 0.034, z2 + 0.042, "AXP_Carpet_Garnet")
     mb_int.add_box(-5.45, 2.15, 4.10, 5.72, z2 + 0.034, z2 + 0.042, "AXP_Carpet_Garnet")
-    # East Study Lounge wall (u = 5.60, v = -2.1..9.5) + South Wing suite partitions!
-    add_partition_u(mb_int,  5.60, -11.8, 9.52, z2, z2c, door_vs=[(-10.8, -9.8), (-6.2, -5.2), (0.8, 2.4)], door_leaf_dir=1)
+    # East Study Lounge wall (u = 5.60, v = -2.1..9.5) + South Wing suite partitions (clear of EVERY East window!)
+    add_partition_u(mb_int,  5.60, -12.3, 9.52, z2, z2c, door_vs=[(-10.8, -9.8), (-6.2, -5.2), (0.8, 2.4)], door_leaf_dir=1)
     add_partition_v(mb_int, -2.20,  5.68, iu_e - 0.08, z2, z2c, door_us=[])
     add_partition_v(mb_int, -7.20,  5.68, iu_e - 0.08, z2, z2c, door_us=[])
-    add_partition_v(mb_int, -11.80, iu_sww + 0.08, iu_e - 0.08, z2, z2c, door_us=[(4.0, 5.0)])  # South-End Master Suite
+    add_partition_v(mb_int, -12.30, iu_sww + 0.08, iu_e - 0.08, z2, z2c, door_us=[(4.0, 5.0)])  # South-End Master Suite (clear of -11.45 window!)
     # West Wing 2F Suite Partitions (NW Suite & SW Suite opening onto real NW & SW 2F corner balconies!)
     add_partition_u(mb_int, -5.60, iv_ws + 0.08, iv_n - 0.08, z2, z2c, door_vs=[(-1.4, -0.4), (4.4, 5.4)], door_leaf_dir=-1)
     add_partition_v(mb_int,  1.20, iu_bal + 0.08, -5.68, z2, z2c, door_us=[])   # divides SW vs West-Center/NW suites
@@ -2414,27 +2739,28 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_partition_v(mb_int,  5.85, -5.52, 2.22, z2, z2c, door_us=[(-2.2, -1.2)], door_leaf_dir=1)
 
     # --- F2 HERO 1: 2F BROTHER STUDY & COLLABORATION LOUNGE (u = 5.7..10.0, v = -2.1..9.5, 3 paired East portico windows!) ---
-    mb_furn.add_box(6.2, 9.5, -1.2, 8.2, z2 + 0.026, z2 + 0.035, "AXP_Carpet_Tan")
+    mb_furn.add_box(6.2, 9.5, -1.2, 8.2, z2 + 0.026, z2 + 0.035, "AXP_Rug_Warm")
     add_lounge_sofa(mb_furn, 6.7, 3.6, z2, length=1.15, face_dir="+u", mat="AXP_Fabric_Garnet")
     add_lounge_sofa(mb_furn, 9.2, 3.6, z2, length=1.15, face_dir="-u", mat="AXP_Fabric_Garnet")
-    mb_furn.add_box(7.55, 8.35, 3.15, 4.05, z2 + 0.38, z2 + 0.44, "AXP_Trim_White")
+    mb_furn.add_box(7.55, 8.35, 3.15, 4.05, z2 + 0.38, z2 + 0.44, "AXP_Wood_Walnut")
     for lu in (7.65, 8.25):
         for lv in (3.25, 3.95):
             mb_furn.add_cyl(lu, lv, z2 + 0.036, z2 + 0.38, 0.022, "AXP_Wood_Walnut", segs=8)
+    mb_furn.add_box(7.72, 8.04, 3.40, 3.68, z2 + 0.444, z2 + 0.482, "AXP_Book_Navy")
     add_study_desk_set(mb_furn, 7.9, -0.6, z2, face_dir="-v")
     add_study_desk_set(mb_furn, 7.9,  7.6, z2, face_dir="+v")
     add_stocked_bookcase(mb_furn, 5.90, 6.4, z2, width=1.80, face_dir="+u", seed=201)
     add_stocked_bookcase(mb_furn, 5.90, 0.0, z2, width=1.60, face_dir="+u", seed=202)
-    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 3.6, z2c, energy=540.0, kind="drum", size=2.0)
-    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 7.6, z2c, energy=420.0, kind="drum", size=1.6)
+    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 3.6, z2c, energy=480.0, kind="drum", size=2.0)
+    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 7.6, z2c, energy=400.0, kind="drum", size=1.6)
 
-    # --- F2 HERO 2: 2F TILED MULTI-FIXTURE COMMUNITY BATHROOM (u = -5.5..+2.2, v = -2.1..+3.8, South windows 100% OPEN!) ---
-    add_community_bathroom(mb_int, mb_furn, mb_glass, -5.50, 2.20, iv_mids, 3.80, z2, z2c, lights_spec=lights_spec, emit_light=True)
+    # --- F2 HERO 2: 2F TILED MULTI-FIXTURE COMMUNITY BATHROOM (u = -5.40..+2.2, v = -2.1..+3.8, South windows 100% OPEN!) ---
+    add_community_bathroom(mb_int, mb_furn, mb_glass, -5.40, 2.20, iv_mids, 3.80, z2, z2c, lights_spec=lights_spec, emit_light=True)
 
-    # --- F2 6 SUBDIVIDED & FURNISHED BROTHER SUITES (Beds + Desks + Wardrobes + Rugs + Framed Art + Dedicated Lights!) ---
+    # --- F2 6 SUBDIVIDED & FURNISHED BROTHER SUITES (Wardrobe strictly against solid interior wall -> 0 window overlap!) ---
     suite_specs_f2 = [
         # (bed_u, bed_v, hdir, dmat, desk_u, desk_v, ddir, wu, wv, wdir, rg_u, rg_v, art)
-        ( 8.4, -14.8, "-v", "AXP_Fabric_Garnet",  5.2, -14.8, "-v",  8.8, -12.4, "-v",  6.8, -13.8, ("v", -11.90,  6.8, False)),  # South-End Master Suite
+        ( 8.4, -14.8, "-v", "AXP_Fabric_Garnet",  5.2, -14.8, "-v",  6.4, -12.68, "-v",  6.8, -14.2, ("v", -12.40,  8.2, False)),  # South-End Master Suite
         ( 8.2,  -9.6, "+u", "AXP_Fabric_Navy",    7.0,  -8.0, "+v",  6.0, -11.1, "+u",  7.6,  -9.4, ("v",  -7.30,  7.8, False)),  # Mid-South East Suite
         ( 8.2,  -4.6, "+u", "AXP_Fabric_Garnet",  7.0,  -3.0, "+v",  6.0,  -6.2, "+u",  7.6,  -4.6, ("v",  -2.30,  7.8, False)),  # Upper-South East Suite
         (-1.6,   8.2, "+v", "AXP_Fabric_Navy",    0.6,   8.2, "+v", -4.8,   7.8, "+u", -1.6,   7.6, ("v",   5.95, -0.2, True)),   # North-Center Suite
@@ -2448,7 +2774,8 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
         add_ceiling_luminaire(mb_int, lights_spec, rgu, rgv, z2c, energy=380.0, kind="drum", emit_light=True, size=1.6)
     add_ceiling_luminaire(mb_int, lights_spec,  4.3, -4.5, z2c, energy=340.0, kind="drum", size=1.4)
     add_ceiling_luminaire(mb_int, lights_spec, -1.6,  4.9, z2c, energy=340.0, kind="drum", size=1.4)
-    add_ceiling_luminaire(mb_int, lights_spec, -8.0,  3.8, z2c, energy=320.0, kind="drum", size=1.4)
+    add_ceiling_luminaire(mb_int, lights_spec, -8.0,  3.8, z2c, energy=360.0, kind="drum", size=1.4)
+    add_ceiling_luminaire(mb_int, lights_spec, -10.5, 3.8, z2c, energy=360.0, kind="drum", size=1.4)
 
     # =========================================================================
     # LEVEL 3: THIRD FLOOR (Z = 6.85 m) — COLD-AIR BUNK DORMITORY, PORTICO BALCONY
@@ -2478,14 +2805,24 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_ceiling_luminaire(mb_int, lights_spec, 6.65, -12.2, z3c, energy=520.0, kind="drum", size=2.0)
     add_ceiling_luminaire(mb_int, lights_spec, 6.65,  -6.2, z3c, energy=520.0, kind="drum", size=2.0)
 
-    # --- F3 PORTICO BALCONY LOUNGE (u = 5.7..10.0, v = -2.1..9.5, opening onto full 3F East Portico Roof Balcony!) ---
-    mb_furn.add_box(6.4, 9.2, 0.6, 6.8, z3 + 0.026, z3 + 0.034, "AXP_Carpet_Tan")
+    # --- F3 PORTICO BALCONY LOUNGE (u = 5.7..10.0, v = -2.1..9.5 — warmly furnished w/ rug, coffee table, armchair, bookcase & art!) ---
+    mb_furn.add_box(6.2, 9.4, -0.6, 6.8, z3 + 0.026, z3 + 0.034, "AXP_Rug_Warm")
     add_lounge_sofa(mb_furn, 6.8, 3.7, z3, length=2.10, face_dir="+u", mat="AXP_Fabric_Navy")
+    add_lounge_sofa(mb_furn, 8.8, 1.5, z3, length=1.15, face_dir="-u", mat="AXP_Fabric_Garnet")
+    mb_furn.add_box(7.8, 8.6, 3.0, 4.4, z3 + 0.40, z3 + 0.46, "AXP_Wood_Walnut")
+    for lu in (7.92, 8.48):
+        for lv in (3.12, 4.28):
+            mb_furn.add_cyl(lu, lv, z3 + 0.038, z3 + 0.40, 0.024, "AXP_Wood_Walnut", segs=8)
+    mb_furn.add_box(8.02, 8.36, 3.45, 3.78, z3 + 0.464, z3 + 0.506, "AXP_Book_Red")
+    add_stocked_bookcase(mb_furn, 7.9, -1.85, z3, width=2.00, face_dir="+v", seed=305)
+    mb_furn.add_box(5.68, 5.73, 3.05, 4.35, z3 + 1.36, z3 + 2.18, "AXP_Wood_Walnut")
+    mb_furn.add_quad_u(5.740, 3.12, 4.28, z3 + 1.42, z3 + 2.12, "AXP_SuiteArt_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     add_study_desk_set(mb_furn, 7.9, 7.8, z3, face_dir="+v")
-    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 3.7, z3c, energy=480.0, kind="drum", size=1.8)
+    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 1.8, z3c, energy=440.0, kind="drum", size=1.8)
+    add_ceiling_luminaire(mb_int, lights_spec, 7.9, 5.8, z3c, energy=440.0, kind="drum", size=1.8)
 
     # --- F3 STACKED COMMUNITY BATHROOM + 3 FURNISHED F3 WEST/NORTH SUITES ---
-    add_community_bathroom(mb_int, mb_furn, mb_glass, -5.50, 2.20, iv_mids, 3.80, z3, z3c, lights_spec=lights_spec, emit_light=True)
+    add_community_bathroom(mb_int, mb_furn, mb_glass, -5.40, 2.20, iv_mids, 3.80, z3, z3c, lights_spec=lights_spec, emit_light=True)
     for su, sv, hdir, dmat, du_s, dv_s, ddir, wu, wv, wdir, rgu, rgv, art in suite_specs_f2[3:]:
         add_twin_bed(mb_furn, su, sv, z3, head_dir=hdir, mat_duvet=dmat)
         add_study_desk_set(mb_furn, du_s, dv_s, z3, face_dir=ddir)
