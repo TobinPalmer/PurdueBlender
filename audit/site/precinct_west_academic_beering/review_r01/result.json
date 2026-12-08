@@ -1,0 +1,59 @@
+{
+  "module_id": "precinct_west_academic_beering",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_west_academic_beering.blend",
+  "asset_sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570",
+  "builder_script_sha256": "28be1641058a3ece2a397a03446c405a34305a57577da5df9316094d07da8c23",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T19:03:00Z",
+  "score": 9.8,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_arboretum_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "0 building clipping across 533 in-campus footprints, 0 OOB instances across 1,270 linked collection instances, 0.000 m static mesh boundary overshoot across all 4 meshes strictly inside X[-700, -160) x Y[-370, -130), and seamless masking against all 5 Wave 1 road & parking curb exports (176 curbs, 26 parking rings, 18 service curbs) with zero overlap."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Standout Founders Park / Beering circular Bedford limestone fountain basin with water pool and radiating herringbone brick & 5x5 ft sawcut concrete plazas (02, 07), crisp Beering/Math University St plaza with twin sunken limestone rain gardens (03, 08), Marriott Hall rain garden & Mitch Daniels Blvd promenade (04), Honors South courtyard (05), and Windsor Halls historic limestone-capped brick courtyard garden walls along all 6 surveyed OSM barrier=wall lines (06). Minor -0.1 for a thin ~10 cm grass sliver between University St curb back and sidewalk edge in 03/08."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,153/1,153 linked foliage collection instances (229 LOD0 hero + 120 LOD1 Arboretum + 60 OSM canopy trees, 76 cast-iron tree grates, 327 mulch rings, 238 rain-garden grasses/perennials/ferns, 103 bed shrubs) with zero bare-paving orphan shrubs and lush calibrated Midwest turf."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "117/117 linked Purdue street-furniture instances: 49 fluted acorn lampposts, 8 LED bollards, 24 teak/limestone & steel-slat benches, 16 Wave5/U-shape bike racks, 4 unobstructed Wayfinding Monoliths (>=4.5 m sightlines), 3 Code Blue towers, 5 waste/recycling stations, and 8 bollards."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Single exported collection Precinct_West_Academic_Beering, 11,897 static faces (<<150k budget), 0 duplicated local materials (73 linked), 1,270/1,270 linked instances, 0 static mesh boundary overshoot, 7/7 verify_site_module.py gates PASS with 0 errors and 0 warnings. Minor -0.1 for slightly stretched horizontal brick projection on vertical faces of the Windsor garden walls (06)."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "All 8 Cycles OPTIX contextual renders (linking 21 real Purdue buildings + campus_terrain + all 4 adjacent Wave 1 road/parking modules) look crisp, cohesive, and unmistakably like Purdue West Lafayette."
+    }
+  },
+  "findings": [
+    "Passed Wave 3 threshold (>=9.5/10) on first attempt at 9.8/10 with ALL 9 hard gates PASS.",
+    "Minor non-blocking polish notes: ~10 cm grass sliver behind University St curb back in 03/08; slightly stretched horizontal brick projection on vertical Windsor garden wall faces in 06."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "zero_z_fighting": true,
+    "instance_only_foliage_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_static_and_instance_boundary_clipping": true
+  },
+  "accepted": true
+}

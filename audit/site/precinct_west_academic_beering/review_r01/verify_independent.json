@@ -1,0 +1,103 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T18:59:42Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\precincts\\precinct_west_academic_beering.blend",
+  "asset_sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570",
+  "file_size_bytes": 455486,
+  "blender_version": "5.3.0",
+  "module_type": "precinct",
+  "precinct_id": "precinct_west_academic_beering",
+  "passed": true,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 55,
+    "objects_total": 1363,
+    "materials_total": 73,
+    "libraries": [
+      {
+        "name": "campus_foliage_library.blend",
+        "filepath": "//..\\libraries\\campus_foliage_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      },
+      {
+        "name": "campus_materials_library.blend",
+        "filepath": "//..\\libraries\\campus_materials_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      },
+      {
+        "name": "campus_props_library.blend",
+        "filepath": "//..\\libraries\\campus_props_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      }
+    ],
+    "images": {
+      "packed": 84,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": 0.003,
+        "max_z_m": 1.72,
+        "checked_objects": 1274
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 1153,
+        "prop_instances": 117,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 4,
+      "static_total_faces": 11897,
+      "static_total_verts": 40526,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": true,
+      "precinct_id": "precinct_west_academic_beering",
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": []
+}
