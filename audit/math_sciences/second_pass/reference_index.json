@@ -231,6 +231,45 @@
       "local_path": "audit/math_sciences/second_pass/sources/brng_dji_0529_math_sw_crop.jpg",
       "sha256": "82c9e78e8567cf6f579f075997ed092187db55da01ec271c9d08008abf3879a1",
       "use": "SW West Dock, South Projection 7.60 m enclosure, and south/east upper roof verification"
+    },
+    {
+      "id": "EARCH_2617_SW",
+      "title": "Purdue eArchives 2007 oblique aerial from SW (item 2617)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (retained in psychological_sciences second-pass sources)",
+      "url": "audit/psychological_sciences/second_pass/sources/EARCH-2617_2007_aerial_sw_1600.jpg",
+      "author": "Purdue University Libraries", "license": "retained repo reference",
+      "retrieved": "2026-12-08 (cross-building repo inspection)", "capture_date": "2007 (pre-2008/09 rooftop screen & brick penthouse clad)",
+      "shows": ["central south face & central block crown (36.58-37.40 m precast cornice + cap, precast drops over central S pair, pale louver/blank panels directly below F10 on central S pair)", "clean central block roof edges with zero screen/rail/louvre above 37.40 m coping and low ~0.25 m hatch curb north of penthouse frame", "full west facade, SW West Dock south/east walls, and West plaza"],
+      "viewpoint": "elevated aerial from SW looking NE",
+      "local_path": "audit/psychological_sciences/second_pass/sources/EARCH-2617_2007_aerial_sw_1600.jpg",
+      "sha256": "2faa36dcc48afd6812aecae8546da928b450f75dd12a3fe32a2bfbf198893e32",
+      "use": "central south crown, central roof north low hatch/curb height, and SW West Dock verification (note: pre-2008/09 side-zone screen & penthouse brick wall)"
+    },
+    {
+      "id": "EARCH_2621_NE",
+      "title": "Purdue eArchives 2007 oblique aerial from NE (item 2621)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (retained in psychological_sciences second-pass sources)",
+      "url": "audit/psychological_sciences/second_pass/sources/EARCH-2621_2007_aerial_ne_1600.jpg",
+      "author": "Purdue University Libraries", "license": "retained repo reference",
+      "retrieved": "2026-12-08 (cross-building repo inspection)", "capture_date": "2007",
+      "shows": ["previously unseen East side-zone North end face (y = +13.35, single punched window column F02-F08+)", "East face north of lobby (y = +6.87..+13.35, solid white precast ground wall)", "glazed East Neck storefront beneath white projecting canopy", "North Wing north-east brick corner & roof"],
+      "viewpoint": "elevated aerial from NE looking SW",
+      "local_path": "audit/psychological_sciences/second_pass/sources/EARCH-2621_2007_aerial_ne_1600.jpg",
+      "sha256": "a2ef05bc9c949f52968dc52199765f2d16cf7bb2df374e6d8c476bdf6320df95",
+      "use": "direct photographic verification of East side-zone North end window column, East Neck storefront, and East ground north end"
+    },
+    {
+      "id": "EA_2770_SE",
+      "title": "Purdue eArchives 2005 oblique aerial from SE (item 2770)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (retained in stewart_center second-pass sources)",
+      "url": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg",
+      "author": "Purdue University Libraries", "license": "retained repo reference",
+      "retrieved": "2026-12-08 (cross-building repo inspection)", "capture_date": "2005 (pre-2008/09 rooftop screen & penthouse clad)",
+      "shows": ["central south & central east precast cornice + cap (36.58-37.40 m), central south precast drops, and pale panels immediately below F10 on central south pair"],
+      "viewpoint": "elevated aerial from SE looking NW",
+      "local_path": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg",
+      "sha256": "16ad5e2783412cc12b0902d4e6b8119ab579c9e06c8365efb796840f04a58538",
+      "use": "confirms central south & east precast cornice, central south drops, and pre-2008/09 rooftop timeline"
     }
   ]
 }

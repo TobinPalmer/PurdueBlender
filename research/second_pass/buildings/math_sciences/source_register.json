@@ -230,6 +230,27 @@
       "image_url": "https://purduealumnus.org/wp-content/uploads/150_FA19_Hate_MATH.jpg",
       "retained_path": null,
       "note": "Copyright Purdue Alumni Association; inspected in cache only."
+    },
+    {
+      "id": "EARCH_2617_SW",
+      "url": "audit/psychological_sciences/second_pass/sources/EARCH-2617_2007_aerial_sw_1600.jpg",
+      "retained_path": "audit/psychological_sciences/second_pass/sources/EARCH-2617_2007_aerial_sw_1600.jpg",
+      "bytes": 622523,
+      "sha256": "2faa36dcc48afd6812aecae8546da928b450f75dd12a3fe32a2bfbf198893e32"
+    },
+    {
+      "id": "EARCH_2621_NE",
+      "url": "audit/psychological_sciences/second_pass/sources/EARCH-2621_2007_aerial_ne_1600.jpg",
+      "retained_path": "audit/psychological_sciences/second_pass/sources/EARCH-2621_2007_aerial_ne_1600.jpg",
+      "bytes": 641542,
+      "sha256": "a2ef05bc9c949f52968dc52199765f2d16cf7bb2df374e6d8c476bdf6320df95"
+    },
+    {
+      "id": "EA_2770_SE",
+      "url": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg",
+      "retained_path": "audit/stewart_center/second_pass/sources/ea_2770_aerial_2005.jpg",
+      "bytes": 589141,
+      "sha256": "16ad5e2783412cc12b0902d4e6b8119ab579c9e06c8365efb796840f04a58538"
     }
   ]
 }
