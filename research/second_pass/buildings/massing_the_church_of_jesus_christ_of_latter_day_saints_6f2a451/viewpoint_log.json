@@ -1,0 +1,207 @@
+{
+  "building_id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+  "building_name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
+  "updated_at": "2026-12-08",
+  "coordinate_frame": "Campus-world metres (+X east, +Y north, +Z up above perimeter wall grade 189.39 m NAVD88; GIS FID 779 centroid at [-328.4901, -290.2452])",
+  "distinct_camera_stations_count": 7,
+  "pano_rotation_note": "Multiple yaw projections from a single Street View panorama share one physical camera center and are grouped as one station per research_standard.md.",
+  "viewpoints": [
+    {
+      "view_id": "VP-01 (REF-01)",
+      "station_group": "Ov50qeYVM1LLfbXMiXOb8w",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref01_sv_2017_west_orthogonal_yaw90.jpg"
+      ],
+      "raw_resolution": "900x600",
+      "provider": "Retained repository Google Street View snapshot (23 Waldron St curb, Sept 2017)",
+      "capture_date": "2017-09",
+      "camera_station_type": "orthogonal_ground_elevation",
+      "position_wgs84_lon_lat": [
+        -86.9179092,
+        40.4248305
+      ],
+      "position_campus_xy_m": [
+        -356.99,
+        -285.31
+      ],
+      "distance_to_facade_m": 19.8,
+      "height_m_estimated": 2.45,
+      "heading_deg_calibrated": 90.67,
+      "solved_hfov_deg": 93.8,
+      "faces_resolved": [
+        "Complete 32.51m West (Waldron St) elevation from NW corner (s=0.00m) to SW corner (s=32.51m)",
+        "All 6 West windows (W-1, W-2, W-3, W-4, W-5, W-6) \u2014 exposes W-5 cleanly before 2023 ornamental tree growth",
+        "Symmetric 3-bay recessed glazed entry, limestone plaque, 4-riser steps, ADA ramp + white rails, and projecting entry mansard hood"
+      ],
+      "limitations": "900x600 resolution hides fine mortar joints; two curbside 'NO PARKING' signs overlap lower left jamb of W-1 and right edge of plaque (both cross-checked in REF-03 and REF-06)."
+    },
+    {
+      "view_id": "VP-02 (REF-02 & REF-03)",
+      "station_group": "iyVJi-tEDx_csjeK3GVwsA",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref02_sv_2023_west_orthogonal_yaw90.jpg",
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref03_sv_2023_west_oblique_v1.jpg"
+      ],
+      "raw_resolution": "900x600 (yaw 90) and 1024x682 (yaw 114.6)",
+      "provider": "Retained repository Google Street View snapshots (23 Waldron St curb, July 2023)",
+      "capture_date": "2023-07",
+      "camera_station_type": "ground_elevation_and_oblique_same_pano",
+      "position_wgs84_lon_lat": [
+        -86.9179101,
+        40.4248225
+      ],
+      "position_campus_xy_m": [
+        -357.07,
+        -286.2
+      ],
+      "distance_to_facade_m": 19.9,
+      "height_m_estimated": 2.45,
+      "heading_deg_calibrated": [
+        90.0,
+        114.6
+      ],
+      "faces_resolved": [
+        "Current 2023 West frontage condition confirming zero architectural changes between 2017 and 2023",
+        "Higher-res oblique detail of entry recess depth, north brick return wall intercom/sconce, white pipe guardrails, dark shingle courses, and roof scupper above W-3"
+      ],
+      "limitations": "Station is 0.9m south of VP-01 (nearly coincident curb lane, counted separately by capture year/vehicle pass but provides same West aspect); REF-02 and REF-03 are two yaw projections of one pano."
+    },
+    {
+      "view_id": "VP-03 (REF-04)",
+      "station_group": "YOHVhoh0qFKfbkmSxmYq2A",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref04_sv_2023_northeast_oblique_v2_yaw202.jpg",
+        "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/streetview_YOHVhoh0qFKfbkmSxmYq2A_yaw180.jpg"
+      ],
+      "raw_resolution": "900x600",
+      "provider": "Retained dossier Google Street View snapshot (917 1st Street curb, July 2023)",
+      "capture_date": "2023-07",
+      "camera_station_type": "northeast_ground_oblique",
+      "position_wgs84_lon_lat": [
+        -86.9173697,
+        40.4251724
+      ],
+      "position_campus_xy_m": [
+        -311.21,
+        -247.34
+      ],
+      "distance_to_facade_m": 27.8,
+      "height_m_estimated": 2.45,
+      "heading_deg_calibrated": 202.35,
+      "solved_hfov_deg": 92.62,
+      "faces_resolved": [
+        "Complete 17.97m North elevation: 11.8m windowless east/center brick wall + 1.58m full-height glazed North secondary entrance (s_NW=4.61..6.18m) + 4.6m west brick wall",
+        "Complete 32.51m East elevation in oblique foreshortening: 6 dark window/door openings (E-1..E-6), 7 foundation shrubs, and NE mansard hip corner"
+      ],
+      "limitations": "Steep (~21 deg) grazing angle along the East wall creates \u00b10.6-1.0m stationing uncertainty on E-2..E-6 and hides lower sills behind the white fence and 7 shrubs; utility pole at px=418 partially overlaps E-1."
+    },
+    {
+      "view_id": "VP-04 (REF-06)",
+      "station_group": "5Lq9rA5K-J4QjYH9TAloYw",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref06_sv_2023_southwest_corner_v3_yaw45.jpg"
+      ],
+      "raw_resolution": "900x600",
+      "provider": "Retained dossier Google Street View snapshot (8 Waldron Street curb, July 2023)",
+      "capture_date": "2023-07",
+      "camera_station_type": "southwest_corner_ground_oblique",
+      "position_wgs84_lon_lat": [
+        -86.9179131,
+        40.4245476
+      ],
+      "position_campus_xy_m": [
+        -357.33,
+        -316.72
+      ],
+      "distance_to_facade_m": 22.6,
+      "height_m_estimated": 2.45,
+      "heading_deg_calibrated": 44.67,
+      "solved_hfov_deg": 90.0,
+      "faces_resolved": [
+        "SW brick corner & mansard hip return proving identical mansard profile wraps onto South elevation",
+        "Close view of West windows W-5 and W-6 and pale precast/limestone window sills",
+        "Western 4.54m of South elevation verified as windowless red-brown brick"
+      ],
+      "limitations": "Dense deciduous trees/shrubs east of s_SW = 4.54m occlude the central and eastern ~13.4m of the South wall from street level."
+    },
+    {
+      "view_id": "VP-05 (REF-05)",
+      "station_group": "IndianaMap_2023_LeafOff_Ortho",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref05_indianamap_2023_ortho_and_lidar_section.jpg"
+      ],
+      "raw_resolution": "1600x1600 (3.05 cm/px)",
+      "provider": "Indiana Geographic Information Office (IGIO) IndianaMap Current Leaf-Off Orthophotography",
+      "capture_date": "2023 leaf-off",
+      "camera_station_type": "nadir_high_res_orthophoto",
+      "position_wgs84_lon_lat": [
+        -86.917573,
+        40.424786
+      ],
+      "position_campus_xy_m": [
+        -328.49,
+        -290.25
+      ],
+      "distance_to_facade_m": 1500.0,
+      "height_m_estimated": 1500.0,
+      "heading_deg_calibrated": 0.0,
+      "faces_resolved": [
+        "3.05 cm/px plan of entire roof, 17.31m x 31.83m inner metallic coping ring, perimeter dark shingled mansard skirt, 0.50m West entry canopy step, 6 diamond-cricket roof drains, and 2 SE rooftop vents",
+        "Site hardscape on all 4 sides: West 4-riser steps + 3.05m ADA ramp + plaza walks, North sidewalk + white fence, East sidewalk + 7 shrubs + 18-stall lot, South threshold pad (s_SW ~ 11.0m) + 2-unit HVAC condenser pad (s_SW ~ 12.1..16.1m)"
+      ],
+      "limitations": "Nadir projection cannot show vertical window heights/mullions under the eave overhang; mature south oak branches cast bare-branch shadows across southern roof deck."
+    },
+    {
+      "view_id": "VP-06 (REF-07 & REF-08)",
+      "station_group": "IndianaMap_2005_and_Esri_Z20_Nadir",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref07_indianamap_2005_leafoff_ortho.jpg",
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref08_esri_world_imagery_z20_block_context.jpg"
+      ],
+      "raw_resolution": "1200x1200 (2005) and 1280x1280 (Esri z20)",
+      "provider": "IndianaMap 2005 Leaf-Off Orthophotography & Esri World Imagery",
+      "capture_date": "2005 / 2022-2024",
+      "camera_station_type": "multi_epoch_nadir_aerials",
+      "position_wgs84_lon_lat": [
+        -86.917573,
+        40.424786
+      ],
+      "position_campus_xy_m": [
+        -328.49,
+        -290.25
+      ],
+      "height_m_estimated": 1800.0,
+      "heading_deg_calibrated": 0.0,
+      "faces_resolved": [
+        "Multi-epoch roof & shadow cross-check confirming zero roof/footprint alterations from 2005 through 2023",
+        "Block-wide neighbor separation against Marriott Hall (FID 847) and Hillel Foundation (FID 729)"
+      ],
+      "limitations": "Nadir view only; vertical wall elevations not exposed."
+    },
+    {
+      "view_id": "VP-07 (REF-05 LiDAR)",
+      "station_group": "USGS_3DEP_IN_Statewide_2018_QL2_LiDAR",
+      "source_files": [
+        "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref05_indianamap_2023_ortho_and_lidar_section.jpg"
+      ],
+      "raw_resolution": "3,484 clean roof last-returns + 8,467 Class 2 ground points (in2018_29951885_12.copc.laz)",
+      "provider": "USGS 3DEP / State of Indiana QL2 Airborne LiDAR",
+      "capture_date": "2018 leaf-off",
+      "camera_station_type": "airborne_3d_lidar_point_cloud",
+      "position_wgs84_lon_lat": [
+        -86.917573,
+        40.424786
+      ],
+      "position_campus_xy_m": [
+        -328.49,
+        -290.25
+      ],
+      "height_m_estimated": 0.0,
+      "heading_deg_calibrated": 0.0,
+      "faces_resolved": [
+        "Measured 3D NAVD88 elevations: Waldron gutter 188.72m, West sidewalk 189.12m, perimeter wall base 189.39m (z=0.00m), mansard lower eave 192.54m (z=+3.15m), inner flat roof deck 193.50m (z=+4.11m), upper coping rim 193.54m (z=+4.15m), West entry overhang step (~0.55m), and Marriott Hall neighbor ridge 206.35m (+16.96m)"
+      ],
+      "limitations": "~0.35-0.45m QL2 point spacing does not resolve thin window mullions or small <0.3m plumbing vents."
+    }
+  ]
+}
