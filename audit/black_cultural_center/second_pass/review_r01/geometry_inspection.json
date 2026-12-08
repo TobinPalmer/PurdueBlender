@@ -1,0 +1,70 @@
+{
+  "asset_path": "modular/buildings/black_cultural_center.blend",
+  "asset_sha256": "7758c04e561891e70c5937b7544de44d49b88fc5eff99d91a4ec51112478de8d",
+  "scene_name": "Scene",
+  "expected_collection": "Asset_black_cultural_center",
+  "collection_found": true,
+  "object_count": 28,
+  "mesh_count": 3,
+  "light_count": 24,
+  "empty_count": 1,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 57488,
+  "total_faces": 41935,
+  "bounds_local_m": {
+    "x": [
+      -17.7838,
+      17.7834
+    ],
+    "y": [
+      -15.669,
+      14.8062
+    ],
+    "z": [
+      0.0,
+      12.15
+    ]
+  },
+  "size_m": [
+    35.5673,
+    30.4752,
+    12.15
+  ],
+  "packed_images": [
+    "BCC_ADA_Restroom_Tex",
+    "BCC_Artwork_Diaspora_Tex",
+    "BCC_Artwork_Kente_Tex",
+    "BCC_Banner_Art_Tex",
+    "BCC_Banner_Gold_Tex",
+    "BCC_Brick_Pattern_Tex",
+    "BCC_Gallery_Header_Tex",
+    "BCC_Gallery_Mural_Tex",
+    "BCC_IT_Screen_Tex",
+    "BCC_Medallion_Carved_Tex",
+    "BCC_Sign_North_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_material_total": 1,
+  "sat_same_samples": [
+    {
+      "a": "BCC_Exterior:BCC_Limestone_Ashlar",
+      "b": "BCC_Exterior:BCC_Limestone_Ashlar",
+      "plane_dist_mm": 4.001,
+      "area_m2": 0.116,
+      "center": [
+        5.553,
+        -10.465,
+        9.64
+      ]
+    }
+  ],
+  "glazing_checked": 55,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
