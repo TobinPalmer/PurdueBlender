@@ -1,0 +1,145 @@
+[
+  {
+    "file": "sv_01_south_front_state_st.jpg",
+    "panoid": "cRN6xApEcWAvfYGwjlyV6A",
+    "date": [
+      2026,
+      5
+    ],
+    "lat": 40.42414230022383,
+    "lon": -86.9187362611218,
+    "yaw": 359.5,
+    "pitch": 7.0,
+    "fov": 60.0
+  },
+  {
+    "file": "sv_02_south_portico_closeup.jpg",
+    "panoid": "cRN6xApEcWAvfYGwjlyV6A",
+    "date": [
+      2026,
+      5
+    ],
+    "lat": 40.42414230022383,
+    "lon": -86.9187362611218,
+    "yaw": 359.4,
+    "pitch": 5.5,
+    "fov": 32.0
+  },
+  {
+    "file": "sv_03_sw_oblique_state_russell.jpg",
+    "panoid": "s5xMvL3PX01DG31ZdvtSXA",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.42410802687025,
+    "lon": -86.91912725650629,
+    "yaw": 33.7,
+    "pitch": 6.5,
+    "fov": 56.0
+  },
+  {
+    "file": "sv_04_se_oblique_state_st.jpg",
+    "panoid": "SpDw09daPHUL3CmIdtMhtw",
+    "date": [
+      2026,
+      5
+    ],
+    "lat": 40.4241341100396,
+    "lon": -86.91837836835703,
+    "yaw": 326.5,
+    "pitch": 6.5,
+    "fov": 56.0
+  },
+  {
+    "file": "sv_05_west_russell_south.jpg",
+    "panoid": "GL1EgqoBvzEcfQ_lRe9W3w",
+    "date": [
+      2019,
+      8
+    ],
+    "lat": 40.42431329618453,
+    "lon": -86.91910011477026,
+    "yaw": 54.2,
+    "pitch": 8.0,
+    "fov": 62.0
+  },
+  {
+    "file": "sv_06_west_russell_mid.jpg",
+    "panoid": "_O30T0gkchWpcEPobeKVhQ",
+    "date": [
+      2019,
+      8
+    ],
+    "lat": 40.42459206614748,
+    "lon": -86.91909720945675,
+    "yaw": 95.2,
+    "pitch": 9.0,
+    "fov": 66.0
+  },
+  {
+    "file": "sv_07_west_russell_north.jpg",
+    "panoid": "fKUnizXzX5Uhy3ZRS6sR-Q",
+    "date": [
+      2019,
+      8
+    ],
+    "lat": 40.424865791191294,
+    "lon": -86.9191003441371,
+    "yaw": 129.8,
+    "pitch": 8.0,
+    "fov": 62.0
+  },
+  {
+    "file": "sv_08_nw_oblique_russell.jpg",
+    "panoid": "7Uvodw-LfJQ6V95jTDIOZg",
+    "date": [
+      2019,
+      8
+    ],
+    "lat": 40.42503808333154,
+    "lon": -86.91910087932641,
+    "yaw": 146.7,
+    "pitch": 6.0,
+    "fov": 52.0
+  },
+  {
+    "file": "sv_09_north_rear_first_st.jpg",
+    "panoid": "pHvlq33hvIw9TC_mMa0SOw",
+    "date": [
+      2026,
+      4
+    ],
+    "lat": 40.425205004574984,
+    "lon": -86.91879406196875,
+    "yaw": 176.0,
+    "pitch": 4.0,
+    "fov": 48.0
+  },
+  {
+    "file": "sv_10_ne_rear_first_st.jpg",
+    "panoid": "u5VZVwYAheoZ-_cJJTlSOw",
+    "date": [
+      2026,
+      4
+    ],
+    "lat": 40.42519416905213,
+    "lon": -86.91831032179292,
+    "yaw": 206.5,
+    "pitch": 4.0,
+    "fov": 46.0
+  },
+  {
+    "file": "sv_11_east_side_lot.jpg",
+    "panoid": "5Lq9rA5K-J4QjYH9TAloYw",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42454762832987,
+    "lon": -86.91791312673126,
+    "yaw": 272.0,
+    "pitch": 5.0,
+    "fov": 50.0
+  }
+]
