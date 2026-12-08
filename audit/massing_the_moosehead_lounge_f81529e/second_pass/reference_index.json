@@ -218,6 +218,87 @@
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s08_weida_442_grant_context.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/weida_442_grant.jpg",
       "sha256": "7c0a246d0b99b3668557c8d9bf5cb715ab6613e5a36567bc0661e125eb3b5908"
+    },
+    {
+      "id": "S09",
+      "title": "Indiana Statewide 2013 Leaf-Off High-Resolution Orthophoto & 2005–2025 Multi-Year Roof/Chimney Comparison",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "additional_urls": [
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer"
+      ],
+      "provider": "Indiana Geographic Information Office (IGIO) DynamicWebMercator Orthophoto Archive (2005, 2013, 2018, 2023)",
+      "author_license": "Public domain (State of Indiana / IGIO)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2005 (Indiana_2005_Imagery), Spring 2013 leaf-off (Indiana_2013_Imagery), 2018, and 2023-02-11",
+      "faces": [
+        "roof (shingle course directions on all facets, valleys, central masonry chimney, North cellar bulkhead)",
+        "West front porch concrete entry steps",
+        "South 2F main gable wall and white rake trim"
+      ],
+      "features": "Sharp low-sun leaf-off 2013 orthophoto resolves N–S shingle courses on the West main slope vs E–W shingle courses on the West & East gable dormers and 1-story East wing; pinpoints the square central masonry chimney (~0.55 x 0.55 m brick shaft + concrete cap + dark flue pot at X~304.4 m, Y~152.1 m, casting a ~1.7 m due-North shadow to Y~153.8 m in S01); and compares 2005 light-gray shingles (with unobstructed North cellar bulkhead) against 2013/2018/2023 imagery.",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 151.0],
+        "height_above_z0_m": 600.0,
+        "heading_deg": 0.0,
+        "perspective": "multi-epoch leaf-off aerial orthophotos (0.05-0.15 m/px)"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref03_indiana_2013_leafoff_ortho.jpg",
+      "additional_local_paths": [
+        "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref04_multiyear_roof_comparison_2005_2025.jpg",
+        "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref01_indiana_current_ortho_site.jpg",
+        "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref02_indiana_current_south_gable_and_roof_zoom.jpg",
+        "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref05_esri_world_imagery_z20_site.jpg"
+      ],
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/ortho_indiana_2013.png",
+      "sha256": "7e3e84a79b0c6cf6e45c3cab987ab8d142848e94ecc5b321fbd93549cbe86ccb"
+    },
+    {
+      "id": "S10",
+      "title": "Independent 2018 USGS 3DEP QL2 LiDAR RANSAC Plane & Chimney Calibration (West Sidewalk Datum 188.434 m NAVD88)",
+      "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/IN_Statewide_Opt2_B2_2017/LAZ/USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_30001885_12.laz",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR 2017-2018 QL2",
+      "author_license": "Public domain (CC0, USGS / State of Indiana)",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04-20",
+      "faces": [
+        "roof (all facets; independent RANSAC check on West sidewalk datum 188.434 m NAVD88)",
+        "surrounding Grant St, W Lutz Ave, and East parking lot grades"
+      ],
+      "features": "Independent RANSAC plane calibration confirming symmetric 6.2:12 (27.2 deg) N–S main gable slopes (RMSE 0.033-0.036 m), West and East E–W gable dormers, and 1-story East wing 2.25:12 E–W gable (RMSE 0.025 m). Intensity check (int=6390 vs roof 9500-11800) also confirms isolated point (304.60, 150.33, Z_Z0=8.96 m) is a lower twig of the 14.5 m SE yard tree, while the ~0.55 m chimney at (304.4, 152.1) sits between ~0.65 m LiDAR posts.",
+      "viewpoint": {
+        "position_campus_xy_m": [308.0, 152.0],
+        "height_above_z0_m": 1200.0,
+        "heading_deg": null,
+        "perspective": "plan + E-W and N-S analytical RANSAC elevation sections"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref06_lidar_2018_planes_and_sections.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/moosehead_lidar_2018_crop.npz",
+      "sha256": "4c7d8fbff00644ce3e45ad9fd4a18814d9b8297806736ae44de1c495d5f03703"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue ECN 4K Construction WebCam Archive (cam67, 2020-03-17) Pinhole Camera Occlusion Proof",
+      "url": "https://engineering.purdue.edu/ECN/WebCam/cam67/2020_03_17_13.jpg",
+      "citation_url": "https://engineering.purdue.edu/ECN/WebCam/cam67",
+      "provider": "Purdue University College of Engineering (Engineering Computer Network WebCam Archive)",
+      "author_license": "Purdue University College of Engineering; public archival reference",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2020-03-17 (leaf-off, post-MGL demolition, pre-Dudley/Lambertus superstructure)",
+      "faces": [
+        "campus sightline occlusion proof only (434 N Grant St is 100% occluded behind Knoy Hall)"
+      ],
+      "features": "5-anchor 3D pinhole camera calibration on 3840x2160 cam67 proves 434 N Grant St (308.3, 152.2, Z=7.5 m) projects to u=1092, v=619 at depth 280.8 m directly behind Knoy Hall's 4-story West brick mass (u=885..2565, depth 85..115 m), preventing misattribution of residential gables visible right of Knoy (which lie south of Northwestern Ave near Delta Tau Delta).",
+      "viewpoint": {
+        "position_campus_xy_m": [95.7, -48.5],
+        "height_above_z0_m": 14.2,
+        "heading_deg": 60.8,
+        "perspective": "elevated 4K campus webcam looking ENE across MGL demolition & Knoy Hall"
+      },
+      "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/ref07_ecn_cam67_occlusion_proof.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/cam67_2020_pm2.jpg",
+      "sha256": "5f5e38198ebdda9ff4cd40117e11c8684745c70a2b883bb70f064be8d95b321c"
     }
   ],
   "checked_unobtainable_or_negative_sources": [
