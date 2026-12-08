@@ -75,6 +75,46 @@ def ceiling_tile(name, rot_deg, c=(0.80, 0.80, 0.78), line=(0.50, 0.50, 0.49), s
     return m
 
 
+def checker_mat(name, light, dark, size, rot_deg=0.0, loc=(0.0, 0.0), rough=0.3, spec=0.45, scale=40.0):
+    """r04: two-tone checkerboard floor (terrazzo squares of 'size' metres) on rotated metre UVs; each tone is a
+    speckled noise ramp between the two colours of its pair (light, dark = (colour_a, colour_b))."""
+    m, nt, b = principled(name, light[0], rough=rough, spec=spec)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Location"].default_value = (loc[0], loc[1], 0.0)
+    mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(rot_deg))
+    ck = nt.nodes.new("ShaderNodeTexChecker")
+    ck.inputs["Scale"].default_value = 1.0 / size
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = scale
+    nz.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], ck.inputs["Vector"])
+    nt.links.new(tc.outputs["UV"], nz.inputs["Vector"])
+    for pair, slot in ((light, "Color1"), (dark, "Color2")):
+        cr = nt.nodes.new("ShaderNodeValToRGB")
+        cr.color_ramp.elements[0].position = 0.38
+        cr.color_ramp.elements[0].color = (*pair[0], 1)
+        cr.color_ramp.elements[1].position = 0.62
+        cr.color_ramp.elements[1].color = (*pair[1], 1)
+        nt.links.new(nz.outputs["Fac"], cr.inputs["Fac"])
+        nt.links.new(cr.outputs["Color"], ck.inputs[slot])
+    nt.links.new(ck.outputs["Color"], b.inputs["Base Color"])
+    m.diffuse_color = (*[(x + y) / 2 for x, y in zip(light[0], dark[0])], 1)
+    return m
+
+
+def gloss(m, rough, spec=0.5, offset=None):
+    """r04: retune a brick() material - glazed finish (lower roughness) and an optional bond offset (0 = stack)."""
+    for n in m.node_tree.nodes:
+        if n.type == "BSDF_PRINCIPLED":
+            n.inputs["Roughness"].default_value = rough
+            n.inputs["Specular IOR Level"].default_value = spec
+        elif n.type == "TEX_BRICK" and offset is not None:
+            n.offset = offset
+    return m
+
+
 def emit(name, color=(1.0, 0.96, 0.88), strength=1.0):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
@@ -172,6 +212,37 @@ def mats():
     M["oak_door"] = principled(PFX + "Int_Door_Red_Oak_Veneer", (0.42, 0.18, 0.06), rough=0.45, spec=0.4)[0]
     M["frame_grey"] = principled(PFX + "Int_Frame_Hollow_Metal_LightGray", (0.42, 0.44, 0.45), rough=0.4, metal=0.5)[0]
     M["frost"] = principled(PFX + "Int_Glass_Frosted_Film", (0.78, 0.80, 0.80), rough=0.3, spec=0.5)[0]
+    # ---- r04 finishes from the post-2025 corridor and room photos (I28, I31, I32/I42, I35, I38, I40; research
+    # ANSWER 9/11); colours are photo estimates. Terrazzo squares 3 ft on the bar axis, a square edge on the
+    # corridor centre line (b 10.15): Location maps world xy to (u, 10.15 - v) after the -BAR_DEG rotation.
+    o, c, s = uv(0, 0), U2.x, U2.y
+    tz_loc = (-(c * o.x + s * o.y), (s * o.x - c * o.y) + 10.15)
+    M["terrazzo_check"] = checker_mat(PFX + "Int_Floor_Terrazzo_Checkerboard", ((0.58, 0.57, 0.54), (0.70, 0.69, 0.66)),
+                                      ((0.33, 0.33, 0.32), (0.43, 0.43, 0.41)), 0.9144, -BAR_DEG, tz_loc)
+    M["brick_glazed"] = gloss(brick(PFX + "Int_Brick_Salt_Glazed_Buff", (0.50, 0.30, 0.10), (0.42, 0.24, 0.08),
+                                    (0.45, 0.42, 0.36), bump=0.15), 0.25, 0.6)
+    M["tile_navy"] = gloss(brick(PFX + "Int_Tile_Navy_Vertical_Stack", (0.015, 0.03, 0.09), (0.02, 0.04, 0.11),
+                                 (0.05, 0.06, 0.08), w=0.075, h=0.30, bump=0.1), 0.2, 0.6, offset=0.0)
+    M["brick_slate"] = brick(PFX + "Int_Brick_Painted_Slate_Blue", (0.10, 0.13, 0.15), (0.09, 0.115, 0.135),
+                             (0.085, 0.11, 0.13), bump=0.3)
+    M["donor_black"] = principled(PFX + "Int_Donor_Wall_Black", (0.018, 0.02, 0.024), rough=0.35, spec=0.5)[0]
+    M["panel_black"] = principled(PFX + "Int_Exhibit_Panel_Black", (0.025, 0.025, 0.025), rough=0.6)[0]
+    M["letter_white"] = principled(PFX + "Int_Wall_Letters_White", (0.85, 0.85, 0.83), rough=0.5)[0]
+    M["letter_gold"] = principled(PFX + "Int_Wall_Letters_Gold", (0.62, 0.45, 0.15), rough=0.3, metal=0.9)[0]
+    M["red_box"] = principled(PFX + "Int_Exhibit_Case_Red", (0.45, 0.04, 0.03), rough=0.5)[0]
+    M["royal_blue"] = principled(PFX + "Int_Wall_Royal_Blue", (0.01, 0.07, 0.40), rough=0.8, spec=0.2)[0]
+    M["sage"] = principled(PFX + "Int_Wall_Sage_Green", (0.19, 0.35, 0.16), rough=0.8, spec=0.2)[0]
+    M["carpet_blue"] = noise_mat(PFX + "Int_Carpet_Blue_Marbled", (0.01, 0.03, 0.20), (0.14, 0.18, 0.34), 4.0, 1.0)
+    M["carpet_marble"] = noise_mat(PFX + "Int_Carpet_Grey_Marbled", (0.16, 0.16, 0.17), (0.34, 0.34, 0.35), 5.0, 1.0)
+    M["chair_yellow"] = principled(PFX + "Int_Chair_Yellow", (0.80, 0.50, 0.03), rough=0.5)[0]
+    M["chair_grey"] = principled(PFX + "Int_Chair_Grey", (0.24, 0.25, 0.26), rough=0.6)[0]
+    M["cabinet_yellow"] = principled(PFX + "Int_Safety_Cabinet_Yellow", (0.85, 0.62, 0.02), rough=0.4, metal=0.3)[0]
+    M["pipe_red"] = principled(PFX + "Int_Sprinkler_Main_Red", (0.45, 0.03, 0.02), rough=0.4, metal=0.3)[0]
+    M["col_grey"] = principled(PFX + "Int_Steel_Column_Grey", (0.33, 0.35, 0.36), rough=0.45, metal=0.3)[0]
+    M["duct_white"] = principled(PFX + "Int_Duct_White", (0.82, 0.82, 0.80), rough=0.5, metal=0.2)[0]
+    M["tv_black"] = principled(PFX + "Int_TV_Bezel_Black", (0.01, 0.01, 0.012), rough=0.3, spec=0.6)[0]
+    M["tv_screen"] = emit(PFX + "Int_TV_Screen", (0.30, 0.42, 0.62), 0.8)
+    M["bench_blue"] = principled(PFX + "Int_Bench_Blue_Upholstery", (0.03, 0.10, 0.30), rough=0.8)[0]
     return M
 
 

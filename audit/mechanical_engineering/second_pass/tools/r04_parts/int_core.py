@@ -162,17 +162,17 @@ def table(mb, F, a, b, la, lb, z, top="desk", h=0.74):
             F.box(mb, "furn_dark", a + 0.08, s, a + la - 0.08, s + 0.05, z, z + h - 0.04)
 
 
-def chair(mb, F, a, b, z, face="+b"):
-    """Black task chair centred at (a, b); the back is on the side opposite 'face'."""
-    F.box(mb, "chair", a - 0.23, b - 0.23, a + 0.23, b + 0.23, z + 0.42, z + 0.49)
+def chair(mb, F, a, b, z, face="+b", mat="chair"):
+    """Task chair centred at (a, b); the back is on the side opposite 'face' (r04: mat = shell colour)."""
+    F.box(mb, mat, a - 0.23, b - 0.23, a + 0.23, b + 0.23, z + 0.42, z + 0.49)
     F.box(mb, "furn_dark", a - 0.03, b - 0.03, a + 0.03, b + 0.03, z, z + 0.42)
     off = {"+b": (0, -1), "-b": (0, 1), "+a": (-1, 0), "-a": (1, 0)}[face]
     if off[1]:
         bb = b + off[1] * 0.21
-        F.box(mb, "chair", a - 0.22, bb - 0.03, a + 0.22, bb + 0.03, z + 0.49, z + 0.92)
+        F.box(mb, mat, a - 0.22, bb - 0.03, a + 0.22, bb + 0.03, z + 0.49, z + 0.92)
     else:
         aa = a + off[0] * 0.21
-        F.box(mb, "chair", aa - 0.03, b - 0.22, aa + 0.03, b + 0.22, z + 0.49, z + 0.92)
+        F.box(mb, mat, aa - 0.03, b - 0.22, aa + 0.03, b + 0.22, z + 0.49, z + 0.92)
 
 
 def bench(mb, F, a, b, la, lb, z, top="lab_top"):
