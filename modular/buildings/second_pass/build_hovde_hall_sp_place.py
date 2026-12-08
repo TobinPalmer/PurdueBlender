@@ -4,8 +4,8 @@ Deletes the first-pass shell, site props and placeholder rooms (replaced by the 
 first-pass furniture into the second-pass rooms:
   boardroom set   -> Trustees' Room (F02, NW front, u 25.88-38.92, v 1.2-8.58, floor 7.97)
   President's set -> President's office (F02 centre, u 15.6-23.4, v 1.2-10.7, floor 7.97)
-  seal, chandeliers, portraits -> F01 lobby (u 13.28-25.68, v 1.2-10.7, floor 3.99, coffers 7.40-7.67); the seal is
-  cut to 2.6 m (brass rings on dark marble) and the pendants to 2.0 m rings with globe bulbs
+  seal, chandeliers, portraits -> F01 lobby (u 13.28-25.68, v 1.2-10.7, floor 3.99, ceiling 7.67); the pendants are
+  cut to 1.1 m rings with globe bulbs. r02 deletes the first-pass floor seal and the President's fireplace (no source)
 Positions are in the building frame (u, v, z) of build_hovde_hall_sp_lib (see interior_layout.md).
 """
 import math
@@ -27,7 +27,11 @@ DELETE = ("HOVD_Wall_", "HOVD_Base_North", "HOVD_Base_South", "HOVD_Base_East", 
           "HOVD_Pres_Room_", "HOVD_Board_Floor", "HOVD_Board_Ceiling", "HOVD_Board_Wainscot_", "HOVD_Board_Room_",
           # r02: the 2.8 m walnut 'acoustic panel' with a 1.3 m gold seal on the corridor wall has no source; pada 179
           # shows that wall panelled with one continuous row of framed photographs (sp_int trustees)
-          "HOVD_Board_Acoustic_Panel", "HOVD_Board_Gold_Seal_")
+          "HOVD_Board_Acoustic_Panel", "HOVD_Board_Gold_Seal_",
+          # r02 (r01 review Lobby, IM2, P): the lobby floor seal and the President's fireplace are first-pass inventions
+          # with no photograph or record (the 1936 specification, bot/27769, lists no seal or chimney-piece)
+          "HOVD_Rotunda_Seal_", "HOVD_Pres_Fireplace_Mantel", "HOVD_Pres_Firebox", "HOVD_Pres_Embers",
+          "HOVD_Pres_Mantel_Clock")
 KEEP = ("AssetRoot_hovde_hall", "HOVD_Root")
 DZ = 3.47  # first-pass room floor 4.50 -> second-pass F02 floor 7.97
 F2 = 7.97
@@ -267,15 +271,6 @@ def presidents(coll, g, log):
     for sd, tu in (("L", 18.99), ("R", 19.97)):
         grp = [g("HOVD_Pres_Guest_%s_%s" % (p, sd)) for p in ("Seat", "Back", "Legs")]
         place(grp, [grp[0]], tu, 6.27, rot=-90)
-    fp = [g(n) for n in ("HOVD_Pres_Fireplace_Mantel", "HOVD_Pres_Firebox", "HOVD_Pres_Embers",
-                         "HOVD_Pres_Mantel_Clock")]
-    place(fp, [fp[0]], 19.47, 1.47, rot=-90)
-    fit_z([fp[0]], F2, ext([fp[0]])[5])
-    shift(fp, 0.0, 1.205 - ext([fp[0]])[2], 0.0)  # mantel back against the corridor wall face (v 1.2)
-    front = ext([fp[0]])[3]
-    for o, gap in ((fp[1], 0.01), (fp[2], 0.02)):
-        shift([o], 0.0, front + gap - ext([o])[3], 0.0)
-    shift([fp[3]], 0.0, 0.0, ext([fp[0]])[5] - ext([fp[3]])[4])  # clock standing on the mantel shelf
     bc = pre("HOVD_Pres_Interpretive_Bookcase", "HOVD_Pres_Bookcase_", "HOVD_Pres_Book_Spine")
     carc = g("HOVD_Pres_Interpretive_Bookcase_Carcass")
     place(bc, [carc], 22.73, 5.94, rot=-90)
@@ -518,7 +513,7 @@ def desk(g, wood, brass, lea, green, sage, log):
 
 
 def fireplace(g, stone, soot, log):
-    """Limestone chimney-piece in place of the first-pass 2.0 m block: a breast at least 0.36 m deep, pilasters with
+    """(Not called since r02: the fireplace objects are deleted, r01 review P.) Limestone chimney-piece in place of the first-pass 2.0 m block: a breast at least 0.36 m deep, pilasters with
     plinths and capitals, an architrave round a 0.90 x 0.78 m opening, a frieze tablet, a moulded shelf at 1.17 m, a
     raised overmantel panel and a hearth slab; a sooted firebox and a low bed of coals. No photograph of this
     fireplace has been found: form and sizes are estimates."""
@@ -572,7 +567,6 @@ def pres_furniture(coll, g, log):
     lea = mat_noise("HOVD2_Pres_Leather", (0.06, 0.035, 0.025), 0.4, 14.0, 0.15)
     brass = new_mat("HOVD2_Pres_Brass", (0.62, 0.45, 0.20), 0.32, 1.0)[0]
     green = mat_noise("HOVD2_Desk_Blotter", (0.03, 0.08, 0.05), 0.6, 12.0, 0.1)
-    soot = new_mat("HOVD2_Firebox_Soot", (0.02, 0.018, 0.016), 0.9)[0]
     fab = {k: new_mat("HOVD2_Flag_" + k, c, r, mt)[0] for (k, c, r, mt) in (
         ("Red", (0.42, 0.035, 0.045), 0.7, 0.0), ("White", (0.74, 0.73, 0.69), 0.7, 0.0),
         ("Navy", (0.025, 0.04, 0.14), 0.7, 0.0), ("Gold", (0.62, 0.45, 0.16), 0.45, 0.35),
@@ -585,11 +579,6 @@ def pres_furniture(coll, g, log):
     remesh(g("HOVD_Chesterfield_Chair_Back"), b, [sage])
     remesh(g("HOVD_Coffee_Table"), coffee_geo(19.48, 3.0), wood)
     desk(g, wood, brass, lea, green, sage, log)
-    mt = g("HOVD_Pres_Fireplace_Mantel")
-    stone = mt.material_slots[0].material if mt.material_slots else None
-    if stone is None:
-        stone = mat_noise("HOVD2_Mantel_Limestone", (0.62, 0.58, 0.50), 0.7, 8.0, 0.15)
-    fireplace(g, stone, soot, log)
     k = math.hypot(1.0, 0.36)
     flags = []
     for old, new, tu, eu, design, mats in (("US", "US", 20.78, 1.0, us_design, ("Red", "White", "Navy", "Gold")),
@@ -721,31 +710,11 @@ def globes(bulbs, centres, r=0.05):
 
 
 def lobby(coll, g, log):
-    """Seal: a 2.6 m inlay (dark marble disc, two brass bands, the first-pass P scaled into the centre) in place of the
-    first-pass 4.5 m gold disc. Pendants: the first-pass parts rebuilt as a brass stem, a 1.1 m ring of eight globes
-    on four spokes and an alabaster bowl with a brass rim (the first pass hung 3.6 m saturated-gold rings)."""
+    """Pendants: the first-pass parts rebuilt as a brass stem, a 1.1 m ring of eight globes on four spokes and an
+    alabaster bowl with a brass rim (the first pass hung 3.6 m saturated-gold rings). The first-pass floor seal is
+    deleted (r02, see DELETE)."""
     brass = new_mat("HOVD2_Antique_Brass", (0.50, 0.36, 0.17), 0.38, 1.0)[0]
-    marble = mat_noise("HOVD2_Seal_Marble_Dark", (0.03, 0.05, 0.045), 0.15, 4.0, 0.3)
     alab = new_mat("HOVD2_Alabaster_Bowl", (0.85, 0.78, 0.62), 0.5, emit=(1.0, 0.88, 0.70), estr=1.5)[0]
-    seal = [o for o in coll.all_objects if o.name.startswith("HOVD_Rotunda_Seal_")]
-    ring = g("HOVD_Rotunda_Seal_Gold_Ring_Outer")
-    e = ext([ring])
-    s0 = min(1.0, 1.3 / (max(e[1] - e[0], e[3] - e[2]) / 2))
-    c = ctr([ring])
-    xform(seal, (c[0], c[1], 0.0), (19.48, 5.95, 3.495), 0.0, s0)
-    cu, cv, z = 19.48, 5.95, 3.99  # lobby floor top
-    med, inner, p = g("HOVD_Rotunda_Seal_Medallion"), g("HOVD_Rotunda_Seal_Gold_Ring_Inner"), g("HOVD_Rotunda_Seal_Center_P")
-    remesh(med, ring_geo(cu, cv, z - 0.01, z + 0.003, 1.22), marble)
-    remesh(ring, ring_geo(cu, cv, z - 0.01, z + 0.005, 1.30, 1.22), brass)
-    remesh(inner, ring_geo(cu, cv, z - 0.01, z + 0.005, 0.96, 0.92), brass)
-    e = ext([p])
-    s = min(1.0, 0.45 / max(1e-6, max(e[1] - e[0], e[3] - e[2]) / 2))
-    xform([p], ((e[0] + e[1]) / 2, (e[2] + e[3]) / 2, e[4]), (cu, cv, z + 0.002), 0.0, s)
-    fit_z([p], z + 0.002, z + 0.006)
-    others = [o for o in seal if o not in (med, ring, inner)]
-    restyle(others, brass)
-    log["seal"] = {"group_scale": round(s0, 3), "P_scale": round(s, 3), "P_type": p.type,
-                   "brass": [o.name for o in others], "P_ext": [round(x, 3) for x in ext([p])]}
     bulbs = [o for o in coll.all_objects if o.name.startswith("HOVD_Chandelier_Bulb")]
     R, zr, v, d, h = 0.55, 7.10, 5.94, 0.008, 0.018
     for tag, tu in (("-5.0", 15.68), ("5.0", 23.28)):

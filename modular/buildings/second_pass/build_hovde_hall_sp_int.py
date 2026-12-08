@@ -212,19 +212,19 @@ def imperial_stair(st, b):
 
 
 def lobby(cof, pan, lt):
-    for k in range(9):
-        u = 13.28 + 0.12 + k * 1.52
-        box(cof, u - 0.12, u + 0.12, 1.2, 10.7, 7.40, 7.67, "ceil_plaster", "Z")
-    for k in range(8):  # 1 cm above the u-beam soffits, so the soffits do not overlap coplanar at the crossings
-        v = 1.2 + 0.12 + k * 1.32
-        box(cof, 13.28, 25.68, v - 0.12, v + 0.12, 7.41, 7.67, "ceil_plaster", "Z")
+    """F01 lobby (r02): a flat plastered ceiling with a two-step plaster cornice round the walls (bot/27769, 1936
+    specification: "acoustical ceilings"; cornice profile estimated). The r01 coffers had no source and are removed."""
+    for (d, zb) in ((0.10, 7.43), (0.20, 7.55)):
+        for (u0, u1, v0, v1) in ((13.28, 25.68, 1.2, 1.2 + d), (13.28, 25.68, 10.7 - d, 10.7),
+                                 (13.28, 13.28 + d, 1.2 + d, 10.7 - d), (25.68 - d, 25.68, 1.2 + d, 10.7 - d)):
+            box(cof, u0, u1, v0, v1, zb, 7.67, "ceil_plaster", "Z")
     for x, sg in ((13.28, 1), (25.68, -1)):
         box(pan, min(x, x + 0.03 * sg), max(x, x + 0.03 * sg), 1.2, 9.5, 3.99, 5.10, "lime_s", "")
         box(pan, min(x, x + 0.05 * sg), max(x, x + 0.05 * sg), 1.2, 9.5, 5.10, 5.16, "lime_s", "")
     for (u0, u1) in ((13.28, 15.0), (23.96, 25.68)):
         box(pan, u0, u1, 1.20, 1.23, 3.99, 5.10, "lime_s", "")
         box(pan, u0, u1, 1.20, 1.25, 5.10, 5.16, "lime_s", "")
-    # recessed panels in coffers clear of the chandeliers (coffer centres u 14.16 + 1.52k, v 1.98 + 1.32k)
+    # recessed ceiling panels clear of the chandeliers
     for (u, v) in ((17.20, 3.30), (21.76, 3.30), (17.20, 8.58), (21.76, 8.58)):
         light(lt, u, v, 7.67, 0.4, 0.4)
 
@@ -244,6 +244,18 @@ BUST = (
     (0.007, "tie", [(-0.022, 0.975), (0.0, 0.76), (0.022, 0.975)]),
     (0.007, "skin", _ell(0.0, 1.20, 0.09, 0.125)),
 )
+# John Purdue (bot/18840, 1942: his portrait hung in the main lobby; that portrait was not found, so this is a generic
+# likeness): grey hair, clean-shaven, white high collar points standing above a black stock
+PURDUE = (
+    BUST[0],
+    (0.0045, "hair", _ell(0.0, 1.215, 0.112, 0.15)),
+    (0.005, "skin", [(-0.055, 0.95), (0.055, 0.95), (0.055, 1.10), (-0.055, 1.10)]),
+    (0.006, "shirt", [(-0.08, 0.99), (0.0, 0.83), (0.08, 0.99)]),
+    (0.0065, "shirt", [(-0.075, 1.0), (-0.03, 1.0), (-0.035, 1.075), (-0.065, 1.10)]),
+    (0.0065, "shirt", [(0.03, 1.0), (0.075, 1.0), (0.065, 1.10), (0.035, 1.075)]),
+    (0.007, "suit", [(-0.06, 0.95), (0.06, 0.95), (0.055, 1.03), (-0.055, 1.03)]),
+    (0.0075, "skin", _ell(0.0, 1.20, 0.09, 0.125)),
+)
 
 
 def portrait_canvases(art):
@@ -261,7 +273,9 @@ def portrait_canvases(art):
         fu, sg = (b, 1.0) if se else (a, -1.0)
         vc, zb = (v0 + v1) / 2, z0 + 0.14
         swap = {"hair": "hair" if k in (1, 3) else "hair2", "suit": "suit2" if k == 3 else "suit"}
-        for off, mat, pts in BUST:
+        if k == 1:  # John Purdue: a small dark title plate on the bottom rail of the frame
+            box(art, u1, u1 + 0.005, vc - 0.15, vc + 0.15, z0 + 0.035, z0 + 0.105, "bronze", "")
+        for off, mat, pts in (PURDUE if k == 1 else BUST):
             uu = fu + sg * off
             art.face([(uu, vc + dv, zb + dz) for (dv, dz) in pts], swap.get(mat, mat), (sg, 0.0, 0.0))
 
@@ -282,18 +296,18 @@ def spans(a0, a1, gaps):
     return out
 
 
-def panelling(pan, wallsegs, z0, z1, ledge=True, gaps=()):
+def panelling(pan, wallsegs, z0, z1, ledge=True, gaps=(), mat="panel"):
     """wallsegs: (axis, face, sign, a0, a1) with sign = direction into the room; gaps: (a0, a1, ztop) door
     openings kept clear below ztop (a panel strip continues above them)."""
     for (axis, f, sg, a0, a1) in wallsegs:
         pl = Plane(axis, f, sg)
         mine = [g for g in gaps if g[1] > a0 and g[0] < a1]
         for (b0, b1) in spans(a0, a1, mine):
-            lbox(pan, pl, b0, b1, 0.0, 0.03, z0, z1, "panel", "b")
+            lbox(pan, pl, b0, b1, 0.0, 0.03, z0, z1, mat, "b")
             lbox(pan, pl, b0, b1, 0.0, 0.05, z0, z0 + 0.18, "wood_dark", "b")
         for (g0, g1, zt) in mine:
             if zt < z1:
-                lbox(pan, pl, max(g0, a0), min(g1, a1), 0.0, 0.03, zt, z1, "panel", "b")
+                lbox(pan, pl, max(g0, a0), min(g1, a1), 0.0, 0.03, zt, z1, mat, "b")
         if ledge:
             lbox(pan, pl, a0, a1, 0.0, 0.09, z1, z1 + 0.06, "wood_dark", "b")
 
@@ -368,19 +382,22 @@ def trustees(t, pan, rad, art):
     z0, zp, zc = 7.97, 10.57, 11.30
     c, h, dh = TR_DOOR
     wins = [1.48, 4.56, 7.64, 10.72]
-    panelling(pan, [("v", 1.2, 1, 0.04, 13.08)], z0, zp)
+    rd = "panel_reed"  # r02 (r01 review T): reeded walnut panelling; reed pitch estimated
+    panelling(pan, [("v", 1.2, 1, 0.04, 13.08)], z0, zp, mat=rd)
     panelling(pan, [("u", 0.04, 1, 1.2, 8.58), ("u", 13.08, -1, 1.2, c - h - 0.34),
-                    ("u", 13.08, -1, c + h + 0.34, 8.58)], z0, zp)
+                    ("u", 13.08, -1, c + h + 0.34, 8.58)], z0, zp, mat=rd)
     tr_door(t, c, h, z0, dh)
     edges = [0.04] + [x for b in wins for x in (b - 0.71, b + 0.71)] + [13.08]
     for i in range(0, len(edges), 2):
-        panelling(pan, [("v", 8.58, -1, edges[i], edges[i + 1])], z0, zp)
+        panelling(pan, [("v", 8.58, -1, edges[i], edges[i + 1])], z0, zp, mat=rd)
     for b in wins:
-        panelling(pan, [("v", 8.58, -1, b - 0.71, b + 0.71)], z0, 8.40, ledge=False)
+        panelling(pan, [("v", 8.58, -1, b - 0.71, b + 0.71)], z0, 8.40, ledge=False, mat=rd)
         box(rad, b - 0.6, b + 0.6, 8.30, 8.42, 8.05, 8.40, "radiator", "")
-    for a in (3.02, 6.10, 9.18):
-        box(t, a - 0.22, a + 0.22, 8.46, 8.58, z0, zp, "panel", "V")
-        box(t, a - 0.27, a + 0.27, 8.42, 8.58, zp - 0.25, zp, "wood_dark", "V")
+    pw = Plane("v", 8.58, -1)
+    for a in (3.02, 6.10, 9.18):  # fluted pilasters between the windows (r01 review T); width and capital estimated
+        fluted_strip(t, pw, a, z0, zp - 0.22, w=0.44, n=8)
+        lbox(t, pw, a - 0.26, a + 0.26, 0.0, 0.075, zp - 0.22, zp - 0.04, "wood_dark", "b")
+        lbox(t, pw, a - 0.29, a + 0.29, 0.0, 0.10, zp - 0.04, zp, "wood_dark", "b")
     for a in [0.55 + 0.40 * k for k in range(31)]:  # one continuous dense row along the corridor wall (pada 179)
         box(t, a - 0.16, a + 0.16, 1.20, 1.225, 10.70, 11.10, "brass", "v")
         box(t, a - 0.12, a + 0.12, 1.225, 1.23, 10.74, 11.06, "photo", "v")
@@ -417,7 +434,7 @@ PRES_VARIANTS = [("hair2", "suit", True, False), ("hair", "suit", True, False), 
 
 def corridor_portraits(pf, pf_nw):
     pl = Plane("v", 1.0, -1)  # corridor face of the front corridor wall, d > 0 into the corridor
-    spots = [(pf, a) for a in (16.0, 18.1, 20.86, 22.96, 9.45, 11.55)]
+    spots = [(pf, a) for a in (16.0, 18.1, 20.86, 22.96, 10.45, 12.25)]  # SE pair clear of the HOVD 200 doors
     spots += [(pf_nw, a) for a in (1.6, 3.6, 5.6, 7.6, 9.6, 11.6)]
     for (m, a), var in zip(spots, PRES_VARIANTS):
         framed_portrait(m, pl, a, 9.11, 0.76, 0.96, 0.09, var)
@@ -632,7 +649,7 @@ def build_interior(M, coll, parent, build):
     mb["slab"].name, mb["wall"].name = "HOVD2_Floor_Slabs", "HOVD2_Interior_Walls"
     mb["door"].name, mb["stair"].name = "HOVD2_Interior_Doors", "HOVD2_Interior_Stairs"
     mb["bal"].name, mb["light"].name = "HOVD2_Stair_Balustrades", "HOVD2_Ceiling_Light_Panels"
-    mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Coffers", "HOVD2_Wood_Panelling"
+    mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Cornice", "HOVD2_Wood_Panelling"
     mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
     mb["rad"].name, mb["art"].name = "HOVD2_Radiators", "HOVD2_Lobby_Portrait_Canvases"
     mb["pf"].name = "HOVD2_Portraits_And_Plaque"

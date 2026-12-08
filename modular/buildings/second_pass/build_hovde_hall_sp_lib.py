@@ -665,5 +665,24 @@ def make_materials():
     M["hair2"] = mat_noise("HOVD2_Portrait_Paint_Hair_Dark", (0.10, 0.07, 0.05), 0.6, 12.0, 0.25)
     M["tie"] = new_mat("HOVD2_Portrait_Paint_Tie", (0.25, 0.04, 0.05), 0.5)[0]
     M["photo"] = mat_noise("HOVD2_Framed_Photo", (0.35, 0.33, 0.30), 0.4, 15.0, 0.4)
+    # r02 interior additions (r01 review T, L4, L5, IM3): reeded walnut panelling (reed pitch ~0.075 m, estimate),
+    # restroom finishes, reception carpet/counter/upholstery, signage and lift trim
+    M["panel_reed"] = mat_wave("HOVD2_Wood_Reeded_Panelling", (0.13, 0.065, 0.035), (0.085, 0.042, 0.022), 4.19,
+                               0.35, 0.25, axis="X", fac_noise=0.15, dist=0.006)
+    M["porcelain"] = new_mat("HOVD2_Porcelain_White", (0.82, 0.82, 0.80), 0.12)[0]
+    M["partition"] = mat_noise("HOVD2_Toilet_Partition_Grey", (0.50, 0.49, 0.46), 0.4, 6.0, 0.05)
+    M["wall_tile"] = mat_brick("HOVD2_Restroom_Wall_Tile", (0.80, 0.79, 0.74), (0.78, 0.77, 0.72), (0.62, 0.61, 0.58),
+                               bw=0.15, rh=0.15, msize=0.003, rough=0.2, bump=0.05, offset=0.0, noise=0.04)
+    M["floor_tile"] = mat_brick("HOVD2_Restroom_Floor_Tile", (0.42, 0.42, 0.40), (0.39, 0.39, 0.37),
+                                (0.30, 0.30, 0.28), bw=0.30, rh=0.30, msize=0.004, rough=0.4, bump=0.05, offset=0.0,
+                                noise=0.06)
+    M["carpet_tan"] = mat_wave("HOVD2_Carpet_Tan_Linear", (0.36, 0.29, 0.20), (0.30, 0.24, 0.165), 2.0, 1.0, 0.05,
+                               axis="X", fac_noise=0.3, dist=0.003)
+    M["counter_top"] = new_mat("HOVD2_Counter_Top_Dark", (0.035, 0.033, 0.03), 0.25)[0]
+    M["uph_cream"] = mat_noise("HOVD2_Upholstery_Cream", (0.66, 0.60, 0.48), 0.85, 25.0, 0.08)
+    M["sign_dark"] = new_mat("HOVD2_Sign_Dark", (0.04, 0.04, 0.045), 0.35)[0]
+    M["sign_white"] = new_mat("HOVD2_Sign_Letters_White", (0.85, 0.85, 0.82), 0.4)[0]
+    M["stainless"] = new_mat("HOVD2_Stainless_Steel", (0.55, 0.55, 0.53), 0.3, 1.0)[0]
+    M["mirror"] = new_mat("HOVD2_Mirror", (0.9, 0.9, 0.9), 0.03, 1.0)[0]
     M["base_wood"] = M["wood_dark"]
     return M
