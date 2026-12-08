@@ -1,8 +1,16 @@
 # knoy_hall second pass: handoff
 
-Updated 2026-12-08 01:25Z. Modeler conversation a13ac93f-37d1-4e5b-b2b7-fd857a1ca218. Mode: exterior and interior. Target 10/10 both; acceptance 9.5/9.5 plus a confirmation review (brief 1.1).
+Updated 2026-12-08 03:20Z. Modeler conversation a13ac93f-37d1-4e5b-b2b7-fd857a1ca218. Mode: exterior and interior. Target 10/10 both; acceptance 9.5/9.5 plus a confirmation review (brief 1.1).
 
-## Paused 2026-12-08 01:25Z (coordinator: halve running agents); resumed 02:23Z
+## PAUSED 2026-12-08 03:18Z (coordinator: user paused all agents)
+
+- Stopped at a safe point. Commit 513e62cd (after the 02:23Z resume) = L1 rooms + doors, verified: py_compile, geometry `--selftest` exit 0, express dry run dry5 exit 0 (175 L1 wall pieces, 81 doors placed / 3 skipped, 31 L1 trace pieces dropped with reasons, 0 stair clashes, warnings []).
+- The pause commit adds `glass_fix` / `emit_wall` in the main builder (storeys 2-4: a partition end closer than 1.5 m to strip glass is cut back to 1.65 m and joined to the glass square to the face on the nearest mullion; walls with both ends in that band are dropped) and a `close_detail` list in `glass_clearance`. **Checked with py_compile only; NOT yet dry-run.** Before: dry6 (513e62cd + close_detail) = 27 close panes, 22 open; per-pane hits in `cache/knoy_hall/iter/dry6/close_detail.txt`.
+- Killed: the r02d chain (task-2922). It was still waiting for a slot (queue position 10 of 30) and never started, so there are no partial outputs.
+- The r01 reviewer `fe15887a-2049-4a04-9c54-883d113814fe` was sent PAUSE (kill its render if still queued, save notes, wait). Do not change the asset or the r01 renders, and do not commit `review_r01/` until it reports.
+- **Resume order:** (1) express dry run dry7 of the current builder (`--quick ... -- --dry --log <cache>/iter/dry7/build_log.json`); check `INFO.glass_fix` notes and `glass_clearance` close/open counts against dry6. If it fails, fix one hypothesis at a time (stop after two failed fixes; 513e62cd is the last verified builder). (2) Re-queue the r02d chain with the command in the history section below (unchanged). (3) Continue r02: per-room lab fit-outs (ANSWER 12), roof PV / solar thermal / pavers (ANSWER 13), ANSWER 11 items, brick colour.
+
+## Earlier pause 2026-12-08 01:25Z (history); resumed 02:23Z
 
 - Resumed 02:23Z (coordinator UNPAUSE; the building is listed as blocked on facade photo evidence: keep improving with the evidence held and document the gap). The r01 reviewer was messaged to resume and re-queue its killed render; r02d was re-queued as task-2922 (queue position 15 of 15). Research leads are asleep: any RESEARCH REQUEST also needs `RR-PENDING knoy_hall <n>` to the coordinator.
 
@@ -43,5 +51,5 @@ Updated 2026-12-08 01:25Z. Modeler conversation a13ac93f-37d1-4e5b-b2b7-fd857a1c
 
 - S/W/N/NW opening schedules are estimates (no public photos; blocker in status.json; research lead is re-trying).
 - r02 candidates: warmer brick (done in builder), darker walk concrete, stair B underside lighting, int_lab_L3 camera (views file), cutaway renders.
-- Next builder edits (plan; D and E are done): lobby vestibule inner doors, low-contrast VCT, lab fit-outs, partitions pulled back from the NW_9_10 and D glass, PV, brick/mortar colours, dark-bronze copings (r01 reviewer draft findings).
+- Next builder edits (plan; D and E are done; L1 room fill done in 513e62cd): lobby vestibule inner doors, low-contrast VCT, lab fit-outs, partitions pulled back from the NW_9_10 and D glass (glass_fix, unverified), PV, brick/mortar colours, dark-bronze copings (r01 reviewer draft findings).
 - Below grade: upper/lower basement, B029, G007 and the high-bay lab are documented, not modelled (brief 1.5); r01 min z is -0.15 m, no ground drop.

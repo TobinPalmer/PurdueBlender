@@ -1881,6 +1881,69 @@ def _new_stats():
             "degenerate": 0, "short": 0, "hug": 0, "pieces": 0}
 
 
+GLASS_CLEAR = 1.5      # r02 (r01 review: partitions 0.46-1.43 m behind the NW_9_10 / D glass)
+GLASS_CUT = GLASS_CLEAR + 0.15   # cut depth: a connector there keeps its near face >= 1.5 m
+_GLAZED = {}
+
+
+def glazed_strips(k):
+    """Strip windows of storey k as (face, A, d, ni, u0, u1, n), cached."""
+    if k not in _GLAZED:
+        out = []
+        for o in G.openings():
+            if o["kind"] == "strip" and o["k"] == k:
+                A, d, ni, _ = face_axes(o["face"])
+                out.append((o["face"], A, d, ni, o["u0"], o["u1"], o["n"]))
+        _GLAZED[k] = out
+    return _GLAZED[k]
+
+
+def glass_fix(k, p, q):
+    """r02: a storey-k partition end closer than GLASS_CLEAR to a strip window (within its
+    u range +-0.3 m) is cut back to GLASS_CUT and joined to the glass by a wall square to the
+    face on the nearest mullion, plus a connector along the face of at most half a pane, so no
+    partition stands in front of a pane.  A wall with both ends in that band is dropped; one
+    whose other end is shallow but beyond the strip is cut at the strip edge.
+    Returns (segments, note); note is None when nothing changed."""
+    for face, A, d, ni, u0, u1, n in glazed_strips(k):
+        (ua, da) = (G.dot(G.sub(p, A), d), G.dot(G.sub(p, A), ni))
+        (ub, db) = (G.dot(G.sub(q, A), d), G.dot(G.sub(q, A), ni))
+        za = u0 - 0.3 <= ua <= u1 + 0.3 and -0.05 < da < GLASS_CLEAR
+        zb = u0 - 0.3 <= ub <= u1 + 0.3 and -0.05 < db < GLASS_CLEAR
+        if not (za or zb):
+            continue
+        if za and zb:
+            return [], "%s: dropped (both ends within %.1f m of the glass)" % (face, GLASS_CLEAR)
+        e, f, ue, uf, de, df = (p, q, ua, ub, da, db) if za else (q, p, ub, ua, db, da)
+        if df < GLASS_CUT + 0.2:
+            edge = u0 - 0.3 if uf < u0 - 0.3 else u1 + 0.3
+            m = G.add(f, G.mul(G.sub(e, f), (edge - uf) / (ue - uf)))
+            if G.length(G.sub(m, f)) < 0.2:
+                return [], "%s: dropped (shallow, ends at the strip edge)" % face
+            return [(f, m)], "%s: cut at the strip edge u %.2f" % (face, edge)
+        m = G.add(f, G.mul(G.sub(e, f), (df - GLASS_CUT) / (df - de)))
+        pitch = (u1 - u0) / n
+        i = min(n, max(0, int(round((G.dot(G.sub(m, A), d) - u0) / pitch))))
+        um = u0 + i * pitch
+        m2, s = fpt(A, d, ni, um, GLASS_CUT), fpt(A, d, ni, um, INSET_PART)
+        segs = [(a, b) for (a, b) in ((f, m), (m, m2), (m2, s)) if G.length(G.sub(b, a)) > 0.05]
+        return segs, "%s: cut at %.2f m, square to the mullion at u %.2f" % (face, GLASS_CUT, um)
+    return [(p, q)], None
+
+
+def emit_wall(mb, k, p, q, hw, z0, z1, mat, label):
+    """oriented_box + PART_RECTS / PART_SEGS bookkeeping; storeys 2-4 go through glass_fix."""
+    segs, note = glass_fix(k, p, q) if k >= 2 else ([(p, q)], None)
+    if note:
+        INFO.setdefault("glass_fix", []).append([label, k, [round(c, 2) for c in p + q], note])
+    for (a, b) in segs:
+        mb.oriented_box(a, b, hw, z0, z1, mat)
+        o = G.mul(G.n_in(G.unit(G.sub(b, a))), hw)
+        PART_RECTS.setdefault(k, []).append([G.sub(a, o), G.sub(b, o), G.add(b, o), G.add(a, o)])
+        PART_SEGS.setdefault(k, []).append((a, b, hw))
+    return len(segs)
+
+
 def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats, drop=None):
     """Rebuild one first-pass partition object as clean wall boxes at the new
     level, clipped to the storey footprint and the cut rectangles."""
@@ -1946,12 +2009,8 @@ def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats, drop=Non
             if hugs_exterior(p, q, raw_polys):
                 stats["hug"] += 1
                 continue
-            mb.oriented_box(p, q, hw, z0, z1, mat)
-            d = G.unit(G.sub(q, p))
-            o = G.mul(G.n_in(d), hw)
-            PART_RECTS.setdefault(k, []).append([G.sub(p, o), G.sub(q, o), G.add(q, o), G.add(p, o)])
-            PART_SEGS.setdefault(k, []).append((p, q, hw))
-            stats["pieces"] += 1
+            if emit_wall(mb, k, p, q, hw, z0, z1, mat, ob.name):
+                stats["pieces"] += 1
     return mb
 
 
@@ -1987,12 +2046,8 @@ def add_walls(mb, k, walls, z0, z1, mat, stats, min_len=0.6, cuts=()):
             if G.length(G.sub(q, p)) < min_len:
                 stats["added_short"] = stats.get("added_short", 0) + 1
                 continue
-            mb.oriented_box(p, q, hw, z0, z1, mat)
-            d = G.unit(G.sub(q, p))
-            o = G.mul(G.n_in(d), hw)
-            PART_RECTS.setdefault(k, []).append([G.sub(p, o), G.sub(q, o), G.add(q, o), G.add(p, o)])
-            PART_SEGS.setdefault(k, []).append((p, q, hw))
-            stats["added"] = stats.get("added", 0) + 1
+            if emit_wall(mb, k, p, q, hw, z0, z1, mat, mb.name):
+                stats["added"] = stats.get("added", 0) + 1
 
 
 def build_l1_rooms(coll, root, cuts, mat, stats):
@@ -2134,8 +2189,8 @@ def glass_clearance(min_clear=1.5, reach=60.0):
                 if G.length(G.sub(a, p)) < 1e-6:
                     far = G.length(G.sub(b, p))
                     break
-            ts = [t for t in (ray_poly_entry(p, ni, q) for q in rects) if t is not None]
-            hit = min(ts) if ts else None
+            ts = [(t, j) for j, t in enumerate(ray_poly_entry(p, ni, q) for q in rects) if t is not None]
+            hit, hj = min(ts) if ts else (None, None)
             out["panes"] += 1
             bf["panes"] += 1
             if hit is None or (far is not None and hit >= far):
@@ -2148,6 +2203,14 @@ def glass_clearance(min_clear=1.5, reach=60.0):
             if dist < min_clear:
                 out["close"].append([key, round(u, 2), round(dist, 2)])
                 bf["close"] += 1
+                R = rects[hj]  # [p-o, q-o, q+o, p+o]: angle of the hit wall to the face, its axis ends
+                e = G.sub(R[1], R[0])
+                L = G.length(e)
+                ang = math.degrees(math.acos(min(1.0, abs(G.dot(e, d)) / L))) if L > 1e-9 else None
+                c0, c1 = G.mul(G.add(R[0], R[3]), 0.5), G.mul(G.add(R[1], R[2]), 0.5)
+                out.setdefault("close_detail", []).append(
+                    [key, round(u, 2), round(dist, 2), None if ang is None else round(ang, 1),
+                     [round(c0[0], 2), round(c0[1], 2)], [round(c1[0], 2), round(c1[1], 2)], round(L, 2)])
     INFO["glass_clearance"] = out
     log("glass clearance: %d panes, %d closer than %.1f m, %d open (no partition before the far wall)"
         % (out["panes"], len(out["close"]), min_clear, len(out["open"])))
