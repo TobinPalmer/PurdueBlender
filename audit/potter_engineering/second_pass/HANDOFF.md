@@ -3,6 +3,10 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
+## Resumed (2026-12-08 02:20Z, coordinator UNPAUSE)
+- r03 pipeline relaunched unchanged at 02:21Z (task-2830; queued, position 6 of 6, no Blender output yet). The
+  corridor/partition re-trace continues in the scratch wc while it waits (plan in "Paused" below).
+
 ## Paused (2026-12-08 01:23Z, coordinator PAUSE to halve the number of running agents)
 - **Stopped at:** the r03 pipeline was still queued (task-2721, queue position 3, no Blender output). I killed it at
   01:22Z per the pause; no potter python/blender process is left. The live builder is r03b, committed in ab56bd0d
