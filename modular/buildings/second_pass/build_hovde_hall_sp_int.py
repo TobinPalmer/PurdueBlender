@@ -84,27 +84,38 @@ def sec_stair(s, st, b):
         box(b, u0 - 0.03, u1 + 0.03, v0 - 0.03, v1 + 0.03, zt + 0.95, zt + 1.01, "wood_dark", "")
 
 
-def wing(s, w, d, st, b, lt, nw):
-    """SE wing interior (the NW wing is the same code through Mirror; nw=True adds the Trustees' Room)."""
+def wing(s, w, d, st, b, lt, nw, f=None):
+    """SE wing interior (the NW wing is the same code through Mirror; nw=True adds the Trustees' Room).
+    r02 (r01 review L3, L4, L5, IM3): corridor end bays, HOVD7 foyer and elevator (SE) and restrooms (int2); the
+    HOVD 200 reception (SE F02) and the corridor wainscot (int3). All of these are estimates (see those modules)."""
+    from build_hovde_hall_sp_int2 import EB_U, rear_doors, rear_slab, service_walls, service_fittings
+    from build_hovde_hall_sp_int3 import RECEP_OPEN, RECEP_LINK, RECEP_SIDE, reception, wainscot
     for li, (top, th, ceil) in enumerate(LV):
         trustees = nw and li == 2
+        recep = (not nw) and li == 2
         fl = "floor_office"
         cm = "ceiling" if li < 3 else "ceil_plaster"
         cm_below = "plaster" if li == 0 else "ceiling"
         slab(s, -15.26, 13.08, -2.0, 1.2, top, th, "terrazzo", cm_below)
         slab(s, -15.26, -3.38, 1.2, 9.74, top, th, fl, cm_below)
         slab(s, -3.38, 13.08, 1.2, 8.88, top, th, "carpet_red" if trustees else fl, cm_below)
-        slab(s, -15.26, -3.48, -10.60, -2.0, top, th, fl, cm_below)
+        rear_slab(s, li, nw, top, th, fl, cm_below)
         slab(s, 0.24, 13.08, -9.73, -2.0, top, th, fl, cm_below)
         z0, z1 = top, ceil
-        fdoors = [(-13.9, 1.0), (-2.4, 1.0), (1.1, 1.0), (7.3, 1.0)]
+        fdoors, fopens = [(-12.2, 1.0), (-2.4, 1.0), (1.1, 1.0), (7.3, 1.0)], []
         if trustees:  # pada 196 (1942): the room is entered by one double door in its end wall, not from the corridor
-            fdoors = [(-13.9, 1.0), (-2.4, 1.0)]
-        pwall(w, d, "v", 1.1, -14.96, 13.08, z0, z1, fdoors)
-        pwall(w, d, "v", -2.0, -14.96, 13.08, z0, z1, [(-13.9, 1.0), (1.5, 1.0), (7.3, 1.0)],
-              opens=[(-3.40, 0.16, 2.45)])
+            fdoors = fdoors[:2]
+        if recep:  # HOVD 200: the glazed entry replaces the office door
+            fdoors, fopens = fdoors[:3], [RECEP_OPEN]
+        rdoors, ropens = rear_doors(li, nw)
+        pwall(w, d, "v", 1.1, EB_U, 13.08, z0, z1, fdoors, opens=fopens)
+        pwall(w, d, "v", -2.0, EB_U, 13.08, z0, z1, rdoors, opens=ropens)
+        service_walls(w, d, li, nw, z0, z1)
         for (c, vin) in PART_F:
             if trustees and c > 5:
+                continue
+            if recep and c > 5:
+                pwall(w, d, "u", c, 1.2, vin, z0, z1, [RECEP_SIDE], leaf=False)
                 continue
             pwall(w, d, "u", c, 1.2, vin, z0, z1)
         for (c, vin) in PART_R:
@@ -112,9 +123,16 @@ def wing(s, w, d, st, b, lt, nw):
         eo = [(-1.9, 1.0, 2.6)]
         if trustees:
             eo.append((TR_DOOR[0] - TR_DOOR[1], TR_DOOR[0] + TR_DOOR[1], TR_DOOR[2]))
+        if recep:
+            eo.append(RECEP_LINK)
         pwall(w, d, "u", 13.18, -9.87, 9.18, z0, z1, opens=eo)
+        if f is not None:
+            service_fittings(f, s, li, nw, z0)
+            wainscot(f, z0, fdoors, fopens, rdoors, ropens)
+            if recep:
+                reception(f, lt, z0, z1)
         for (a0, a1, vin) in FRONT + REAR:
-            if trustees and a0 > -0.1 and vin > 0:
+            if vin > 0 and ((trustees and a0 > -0.1) or (recep and a0 > 6.0)):
                 continue
             vlo, vhi = (1.2, vin) if vin > 0 else (vin, -2.0)
             nu = max(1, int(round((a1 - a0) / 3.4)))
@@ -456,7 +474,7 @@ PRES_VARIANTS = [("hair2", "suit", True, False), ("hair", "suit", True, False), 
 
 def corridor_portraits(pf, pf_nw):
     pl = Plane("v", 1.0, -1)  # corridor face of the front corridor wall, d > 0 into the corridor
-    spots = [(pf, a) for a in (16.0, 18.1, 20.86, 22.96, 10.45, 12.25)]  # SE pair clear of the HOVD 200 doors
+    spots = [(pf, a) for a in (16.0, 18.1, 20.86, 22.96, 7.7, 9.5)]  # r02: SE pair clear of the HOVD 200 glazed entry
     spots += [(pf_nw, a) for a in (1.6, 3.6, 5.6, 7.6, 9.6, 11.6)]
     for (m, a), var in zip(spots, PRES_VARIANTS):
         framed_portrait(m, pl, a, 9.11, 0.76, 0.96, 0.09, var)
@@ -640,10 +658,17 @@ def place_furniture(ws_ob, sto_ob, ms_ob, coll, parent):
             for (a0, a1, vin) in FRONT + REAR:
                 if nw and li == 2 and vin > 0 and a0 > -0.1:
                     continue
+                if (not nw) and li == 2 and vin > 0 and a0 > 6.0:  # r02: HOVD 200 reception (int3)
+                    continue
+                if vin < 0 and a0 > 0.0 and a1 < 6.5:  # r02: rear-wing bay 4 holds the restrooms (int2)
+                    continue
                 front = vin > 0
+                core = (not nw) and (not front) and a0 < -14.0  # SE REAR[0]: HOVD7 foyer / elevator lobby (int2)
                 k = max(1, int((a1 - a0) / 3.4))
                 for i in range(k):
                     u = a0 + (i + 0.5) * (a1 - a0) / k
+                    if core and li == 0 and abs(u + 9.32) < 0.5:
+                        continue
                     v = vin - 1.7 if front else vin + 1.7
                     dup(ws_ob, mu(u), v, top, 0.0 if front else math.pi, "HOVD2_Workstation_%03d" % n)
                     n += 1
@@ -652,20 +677,20 @@ def place_furniture(ws_ob, sto_ob, ms_ob, coll, parent):
                 th_uv = -math.pi / 2 if not nw else math.pi / 2
                 dup(sto_ob, mu(ua), vs, top, th_uv, "HOVD2_Storage_%03d" % n)
                 n += 1
-                if a1 - a0 > 3.0:
+                if a1 - a0 > 3.0 and not (core and li == 0):
                     vt = 1.2 + 2.3 if front else -2.0 - 2.3
-                    dup(ms_ob, mu((a0 + a1) / 2), vt, top, 0.0, "HOVD2_Meeting_Set_%03d" % n)
+                    dup(ms_ob, mu(-12.0 if core else (a0 + a1) / 2), vt, top, 0.0, "HOVD2_Meeting_Set_%03d" % n)
                     n += 1
     for (u, v, z, t) in ((15.2, 6.0, 0.02, 0.0), (23.8, 6.0, 0.02, 0.0), (15.7, 7.0, 11.60, 0.0), (19.4, 7.0, 11.60, 0.0),
                          (23.2, 7.0, 11.60, 0.0), (16.4, -7.5, 11.60, math.pi), (22.6, -7.5, 11.60, math.pi),
-                         (14.34, 6.6, 7.97, math.pi / 2), (24.62, 8.3, 7.97, -math.pi / 2)):
+                         (14.34, 4.4, 7.97, math.pi / 2), (24.62, 8.3, 7.97, -math.pi / 2)):
         dup(ws_ob, u, v, z, t, "HOVD2_Workstation_%03d" % n)
         n += 1
     return out
 
 
 def build_interior(M, coll, parent, build):
-    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad", "art", "pf")
+    names = ("slab", "wall", "door", "stair", "bal", "light", "cof", "pan", "tr", "po", "rad", "art", "pf", "fit")
     mb = {k: MB("HOVD2_Int_" + k.capitalize()) for k in names}
     mb["slab"].name, mb["wall"].name = "HOVD2_Floor_Slabs", "HOVD2_Interior_Walls"
     mb["door"].name, mb["stair"].name = "HOVD2_Interior_Doors", "HOVD2_Interior_Stairs"
@@ -673,15 +698,17 @@ def build_interior(M, coll, parent, build):
     mb["cof"].name, mb["pan"].name = "HOVD2_Lobby_Cornice", "HOVD2_Wood_Panelling"
     mb["tr"].name, mb["po"].name = "HOVD2_Trustees_Room_Fittings", "HOVD2_Presidents_Office_Fittings"
     mb["rad"].name, mb["art"].name = "HOVD2_Radiators", "HOVD2_Lobby_Portrait_Canvases"
-    mb["pf"].name = "HOVD2_Portraits_And_Plaque"
+    mb["pf"].name, mb["fit"].name = "HOVD2_Portraits_And_Plaque", "HOVD2_Service_Fittings"
     for k, c, r, mt in (("frame_pale", (0.60, 0.60, 0.56), 0.35, 0.3), ("paint_ochre", (0.50, 0.33, 0.13), 0.6, 0.0),
                         ("paint_slate", (0.09, 0.11, 0.15), 0.6, 0.0), ("paint_sun", (0.80, 0.66, 0.34), 0.6, 0.0),
-                        ("paint_cream", (0.78, 0.74, 0.62), 0.6, 0.0), ("paint_umber", (0.26, 0.17, 0.08), 0.6, 0.0)):
+                        ("paint_cream", (0.78, 0.74, 0.62), 0.6, 0.0), ("paint_umber", (0.26, 0.17, 0.08), 0.6, 0.0),
+                        ("cherry", (0.45, 0.16, 0.06), 0.45, 0.0), ("bronze_dark", (0.05, 0.04, 0.03), 0.35, 0.7),
+                        ("carpet_beige", (0.46, 0.41, 0.31), 0.9, 0.0)):
         if k not in M:
             M[k] = new_mat("HOVD2_Office_" + k.title().replace("_", ""), c, r, mt)[0]
     for nw in (False, True):
         g = (lambda k: Mirror(mb[k])) if nw else (lambda k: mb[k])
-        wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw)
+        wing(g("slab"), g("wall"), g("door"), g("stair"), g("bal"), g("light"), nw, g("fit"))
     trustees(Mirror(mb["tr"]), Mirror(mb["pan"]), Mirror(mb["rad"]), Mirror(mb["pf"]))
     corridor_portraits(mb["pf"], Mirror(mb["pf"]))
     hovde_plaque(mb["pf"])
