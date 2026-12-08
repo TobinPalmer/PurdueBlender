@@ -1,0 +1,43 @@
+{
+  "asset_path": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "asset_sha256": "f047d8ec91df1b68992395d8ac93e2cc45509d2ef466ef1170d50501300013c2",
+  "scene_name": "Building_massing_house_301836574_fff1661",
+  "collection_name": "Asset_massing_house_301836574_fff1661",
+  "objects_in_collection": 67,
+  "mesh_objects": 13,
+  "light_objects": 53,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "packed_images": [
+    "phimu_composite_wall.png",
+    "phimu_monument_plaque.png",
+    "phimu_quatrefoil_badge.png"
+  ],
+  "unpacked_external_images": [],
+  "external_fonts": [],
+  "libraries": 0,
+  "total_verts": 100218,
+  "total_faces": 83421,
+  "bounds_world_m": {
+    "x": [
+      -403.134,
+      -374.407
+    ],
+    "y": [
+      -116.772,
+      -74.641
+    ],
+    "z": [
+      0.0,
+      12.06
+    ]
+  },
+  "same_facing_zfighting_total": 0,
+  "true_2d_diff_mat_sat_total": 0,
+  "glass_faces_checked": 157,
+  "blocked_glass_count": 0,
+  "zfighting_samples": [],
+  "sat_diff_samples": [],
+  "blocked_glass_samples": []
+}
