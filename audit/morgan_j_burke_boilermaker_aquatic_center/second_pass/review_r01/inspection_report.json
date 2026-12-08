@@ -1,0 +1,691 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "asset_sha256": "a192df21caa9aad58b7da26a1bb73b4d639ad12280ad122540163dd037ed5be1",
+  "expected_sha256": "a192df21caa9aad58b7da26a1bb73b4d639ad12280ad122540163dd037ed5be1",
+  "sha256_match": true,
+  "scene_name": "Scene",
+  "all_scenes": [
+    "Scene"
+  ],
+  "scene_match": true,
+  "all_collections": [
+    "Asset_morgan_j_burke_boilermaker_aquatic_center"
+  ],
+  "single_collection_only": true,
+  "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+  "root_name": "AssetRoot_morgan_j_burke_boilermaker_aquatic_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 61,
+  "mesh_count": 8,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "total_verts": 81108,
+  "total_faces": 63016,
+  "material_count": 51,
+  "lights": {
+    "count": 52,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 320.0,
+    "max_energy": 4200.0
+  },
+  "packed_images": [
+    {
+      "name": "AQUA_Banner_BigTen",
+      "size": [
+        256,
+        512
+      ],
+      "packed_bytes": 6064,
+      "valid": true
+    },
+    {
+      "name": "AQUA_Banner_Holloway",
+      "size": [
+        256,
+        512
+      ],
+      "packed_bytes": 5981,
+      "valid": true
+    },
+    {
+      "name": "AQUA_Banner_NCAA",
+      "size": [
+        256,
+        512
+      ],
+      "packed_bytes": 5972,
+      "valid": true
+    },
+    {
+      "name": "AQUA_Banner_Purdue",
+      "size": [
+        256,
+        512
+      ],
+      "packed_bytes": 6063,
+      "valid": true
+    },
+    {
+      "name": "AQUA_Daktronics_Scoreboard",
+      "size": [
+        1024,
+        384
+      ],
+      "packed_bytes": 17791,
+      "valid": true
+    },
+    {
+      "name": "AQUA_Lobby_Crest",
+      "size": [
+        512,
+        256
+      ],
+      "packed_bytes": 5854,
+      "valid": true
+    }
+  ],
+  "invalid_packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -30.1958,
+      30.1787
+    ],
+    "y": [
+      -51.3173,
+      53.6718
+    ],
+    "z": [
+      -5.53,
+      15.71
+    ],
+    "dx": 60.3745,
+    "dy": 104.9892,
+    "dz": 21.24
+  },
+  "exterior_shell_bounds_m": {
+    "x": [
+      -30.1345,
+      30.1013
+    ],
+    "y": [
+      -51.2558,
+      51.2549
+    ],
+    "z": [
+      -0.35,
+      15.45
+    ],
+    "dx": 60.2358,
+    "dy": 102.5107,
+    "dz": 15.8
+  },
+  "baseline_comparison": {
+    "file": "baseline.blend",
+    "all_meshes_bounds_local_m": {
+      "x": [
+        -92.5,
+        92.5
+      ],
+      "y": [
+        -105.0,
+        105.0
+      ],
+      "z": [
+        -5.0016,
+        12.39
+      ],
+      "dx": 185.0,
+      "dy": 210.0,
+      "dz": 17.3916
+    },
+    "building_only_bounds_local_m": {
+      "mesh_count": 1074,
+      "x": [
+        -31.285,
+        30.454
+      ],
+      "y": [
+        -51.5547,
+        82.6
+      ],
+      "z": [
+        -5.0016,
+        12.39
+      ],
+      "dx": 61.7389,
+      "dy": 134.1547,
+      "dz": 17.3916
+    },
+    "envelope_bounds_local_m": {
+      "meshes": [
+        "AQUA R1 | continuous brick and concrete high-bay envelope",
+        "AQUA R1 | north entrance dark portal",
+        "AQUA R1 | north entry glazed door leaf 1",
+        "AQUA R1 | north entry glazed door leaf 2",
+        "AQUA R1 | north entry glazed door leaf 3",
+        "AQUA R1 | north entry glazed door leaf 4",
+        "AQUA R1 | north entry vertical frame",
+        "AQUA R1 | north entry vertical frame.001",
+        "AQUA R1 | north entry vertical frame.002",
+        "AQUA R1 | north entry lintel",
+        "AQUA R1 | north entry canopy",
+        "AQUA R1 | dive pool basin 17ft deep",
+        "AQUA R1 | dive pool water",
+        "AQUA R1 | dive lane rope 1",
+        "AQUA R1 | dive lane rope 2",
+        "AQUA R1 | dive lane rope 3",
+        "AQUA R1 | dive lane rope 4",
+        "AQUA R1 | dive lane rope 5",
+        "AQUA R1 | dive lane rope 6",
+        "AQUA R1 | dive lane rope 7",
+        "AQUA R1 | dive lane starting block",
+        "AQUA R1 | dive lane starting block.001",
+        "AQUA R1 | dive lane starting block.002",
+        "AQUA R1 | dive lane starting block.003",
+        "AQUA R1 | dive lane starting block.004",
+        "AQUA R1 | dive lane starting block.005",
+        "AQUA R1 | dive lane starting block.006",
+        "AQUA R1 | dive lane starting block.007",
+        "AQUA R1 | dive lane starting block.008",
+        "AQUA R1 | dive lane starting block.009",
+        "AQUA R1 | dive lane starting block.010",
+        "AQUA R1 | dive lane starting block.011",
+        "AQUA R1 | dive platform tower steel column",
+        "AQUA R1 | dive platform tower steel column.001",
+        "AQUA R1 | dive platform tower steel column.002",
+        "AQUA R1 | dive platform tower steel column.003",
+        "AQUA R1 | 1m diving platform",
+        "AQUA R1 | 1m platform edge",
+        "AQUA R1 | 3m diving platform",
+        "AQUA R1 | 3m platform edge",
+        "AQUA R1 | 3m platform guardrail post",
+        "AQUA R1 | 3m platform guardrail",
+        "AQUA R1 | 3m platform guardrail post.001",
+        "AQUA R1 | 3m platform guardrail.001",
+        "AQUA R1 | 5m diving platform",
+        "AQUA R1 | 5m platform edge",
+        "AQUA R1 | 5m platform guardrail post",
+        "AQUA R1 | 5m platform guardrail",
+        "AQUA R1 | 5m platform guardrail post.001",
+        "AQUA R1 | 5m platform guardrail.001",
+        "AQUA R1 | 7.5m diving platform",
+        "AQUA R1 | 7.5m platform edge",
+        "AQUA R1 | 7.5m platform guardrail post",
+        "AQUA R1 | 7.5m platform guardrail",
+        "AQUA R1 | 7.5m platform guardrail post.001",
+        "AQUA R1 | 7.5m platform guardrail.001",
+        "AQUA R1 | 10m diving platform",
+        "AQUA R1 | 10m platform edge",
+        "AQUA R1 | 10m platform guardrail post",
+        "AQUA R1 | 10m platform guardrail",
+        "AQUA R1 | 10m platform guardrail post.001",
+        "AQUA R1 | 10m platform guardrail.001",
+        "AQUA R1 | 1m springboard support",
+        "AQUA R1 | 1m springboard",
+        "AQUA R1 | 1m springboard support.001",
+        "AQUA R1 | 1m springboard.001",
+        "AQUA R1 | 3m springboard support",
+        "AQUA R1 | 3m springboard",
+        "AQUA R1 | 3m springboard support.001",
+        "AQUA R1 | 3m springboard.001",
+        "AQUA R1 | 12-person spa shell",
+        "AQUA R1 | spa water surface",
+        "AQUA R1 | spa seat 1",
+        "AQUA R1 | spa seat 2",
+        "AQUA R1 | spa seat 3",
+        "AQUA R1 | spa seat 4",
+        "AQUA R1 | spa seat 5",
+        "AQUA R1 | spa seat 6",
+        "AQUA R1 | spa seat 7",
+        "AQUA R1 | spa seat 8",
+        "AQUA R1 | spa seat 9",
+        "AQUA R1 | spa seat 10",
+        "AQUA R1 | spa seat 11",
+        "AQUA R1 | spa seat 12",
+        "AQUA R1 | north_end deck section",
+        "AQUA R1 | south_end deck section",
+        "AQUA R1 | east_side deck section",
+        "AQUA R1 | west_margin deck section",
+        "AQUA R1 | west_south_deck deck section",
+        "AQUA R1 | west_north_deck deck section",
+        "AQUA R1 | inter_pool_walkway deck section",
+        "AQUA R1 | north_end deck section.001",
+        "AQUA R1 | south_end deck section.001",
+        "AQUA R1 | east_side deck section.001",
+        "AQUA R1 | west_margin deck section.001",
+        "AQUA R1 | west_south_deck deck section.001",
+        "AQUA R1 | west_north_deck deck section.001",
+        "AQUA R1 | inter_pool_walkway deck section.001",
+        "AQUA R1 | north entry threshold"
+      ],
+      "x": [
+        -30.0977,
+        30.0977
+      ],
+      "y": [
+        -51.2521,
+        51.65
+      ],
+      "z": [
+        -5.0016,
+        12.1685
+      ]
+    }
+  },
+  "manifest_comparison": {
+    "massing_gis_bounds_in_local_m": {
+      "x": [
+        -30.2296,
+        24.5665
+      ],
+      "y": [
+        -51.5776,
+        50.5681
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    "detailed_entry": {
+      "id": "morgan_j_burke_boilermaker_aquatic_center",
+      "kind": "detailed",
+      "scene": "Scene",
+      "collection": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+      "local_coordinates": true,
+      "placement_origin_xy_m": [
+        -808.683,
+        80.337
+      ],
+      "local_bounds_m": [
+        [
+          -60.0,
+          60.0
+        ],
+        [
+          -51.85505294799805,
+          92.4000015258789
+        ],
+        [
+          -5.00160026550293,
+          12.389999389648438
+        ]
+      ]
+    }
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "cross_obj_same_mat_coplanar_4mm": 202,
+  "same_mat_coplanar_samples": [
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.3526,
+      "pos_xyz": [
+        -16.584,
+        -5.944,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0069,
+      "pos_xyz": [
+        -16.361,
+        2.453,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.1591,
+      "pos_xyz": [
+        -16.503,
+        -5.646,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0434,
+      "pos_xyz": [
+        -16.207,
+        2.716,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.3891,
+      "pos_xyz": [
+        -15.983,
+        11.113,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.396,
+      "pos_xyz": [
+        -15.76,
+        19.51,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.2369,
+      "pos_xyz": [
+        -16.126,
+        3.014,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.396,
+      "pos_xyz": [
+        -15.902,
+        11.411,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.396,
+      "pos_xyz": [
+        -15.678,
+        19.808,
+        1.78
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0064,
+      "pos_xyz": [
+        -17.01,
+        11.14,
+        2.11
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.3526,
+      "pos_xyz": [
+        -16.778,
+        19.837,
+        2.11
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.1591,
+      "pos_xyz": [
+        -16.713,
+        19.535,
+        2.11
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.396,
+      "pos_xyz": [
+        -17.309,
+        -5.625,
+        2.11
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.3896,
+      "pos_xyz": [
+        -17.094,
+        2.472,
+        2.11
+      ]
+    },
+    {
+      "obj_a": "AQUA_InteriorStructure",
+      "mat_a": "AQUA_Concrete",
+      "obj_b": "AQUA_InteriorFurnishings",
+      "mat_b": "AQUA_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0434,
+      "pos_xyz": [
+        -16.862,
+        11.169,
+        2.11
+      ]
+    }
+  ],
+  "exterior_glazing_tris_checked": 1707,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "AQUA_ExteriorShell",
+      "verts": 2944,
+      "faces": 2208,
+      "materials": 4,
+      "bounds_x": [
+        -30.135,
+        30.101
+      ],
+      "bounds_y": [
+        -51.256,
+        51.255
+      ],
+      "bounds_z": [
+        -0.35,
+        15.45
+      ]
+    },
+    {
+      "name": "AQUA_RoofsAndMEP",
+      "verts": 1868,
+      "faces": 1122,
+      "materials": 8,
+      "bounds_x": [
+        -29.504,
+        29.67
+      ],
+      "bounds_y": [
+        -49.825,
+        50.814
+      ],
+      "bounds_z": [
+        4.2,
+        15.2
+      ]
+    },
+    {
+      "name": "AQUA_ArchitecturalTrim",
+      "verts": 5584,
+      "faces": 4138,
+      "materials": 10,
+      "bounds_x": [
+        -30.196,
+        30.179
+      ],
+      "bounds_y": [
+        -51.317,
+        53.672
+      ],
+      "bounds_z": [
+        -0.35,
+        15.71
+      ]
+    },
+    {
+      "name": "AQUA_Glazing",
+      "verts": 3464,
+      "faces": 2598,
+      "materials": 1,
+      "bounds_x": [
+        -29.634,
+        24.255
+      ],
+      "bounds_y": [
+        -49.912,
+        51.031
+      ],
+      "bounds_z": [
+        0.33,
+        14.235
+      ]
+    },
+    {
+      "name": "AQUA_InteriorStructure",
+      "verts": 6284,
+      "faces": 4136,
+      "materials": 12,
+      "bounds_x": [
+        -29.504,
+        24.08
+      ],
+      "bounds_y": [
+        -49.716,
+        50.814
+      ],
+      "bounds_z": [
+        -5.53,
+        14.94
+      ]
+    },
+    {
+      "name": "AQUA_InteriorFurnishings",
+      "verts": 28712,
+      "faces": 19014,
+      "materials": 31,
+      "bounds_x": [
+        -28.725,
+        24.015
+      ],
+      "bounds_y": [
+        -49.127,
+        48.801
+      ],
+      "bounds_z": [
+        -2.6,
+        13.69
+      ]
+    },
+    {
+      "name": "AQUA_PoolWater",
+      "verts": 24,
+      "faces": 18,
+      "materials": 1,
+      "bounds_x": [
+        -22.613,
+        20.567
+      ],
+      "bounds_y": [
+        -42.488,
+        32.824
+      ],
+      "bounds_z": [
+        0.14,
+        0.87
+      ]
+    },
+    {
+      "name": "AQUA_ExteriorSignage",
+      "verts": 32228,
+      "faces": 29782,
+      "materials": 1,
+      "bounds_x": [
+        -14.151,
+        2.268
+      ],
+      "bounds_y": [
+        -50.076,
+        53.601
+      ],
+      "bounds_z": [
+        3.943,
+        8.364
+      ]
+    }
+  ]
+}

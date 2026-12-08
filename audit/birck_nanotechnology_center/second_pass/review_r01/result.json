@@ -1,0 +1,213 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/birck_nanotechnology_center.blend",
+  "asset_sha256": "559065b5ee27906d1a8d537b9798b96a8d3bb9ec2b50e1a4bee4af8d260bc30d",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T09:16:00Z",
+  "score": 7.2,
+  "exterior_score": 8.4,
+  "interior_score": 5.8,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 8.0,
+    "exterior_facade_fenestration_and_details": 8.2,
+    "exterior_materials_and_neutral_daylight": 9.0,
+    "interior_spatial_completeness_and_enclosure": 5.5,
+    "interior_architectural_detail_and_furnishings": 5.8,
+    "interior_native_lighting_and_ceilings": 6.2,
+    "technical_gates_and_portability": 9.8
+  },
+  "evidence": {
+    "inspection_report": "audit/birck_nanotechnology_center/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/birck_nanotechnology_center/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/birck_nanotechnology_center/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 126,
+      "meshes": 34,
+      "lights": 91,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "verts": 64302,
+      "faces": 48506,
+      "materials": 42,
+      "packed_images": 0,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "same_mat_cross_obj_coplanar_4mm": 14,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 694
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_north_elevation.png",
+    "revision_r01/renders_exterior/ext_02_nw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_03_ne_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_04_north_entrance_closeup.png",
+    "revision_r01/renders_exterior/ext_05_east_elevation.png",
+    "revision_r01/renders_exterior/ext_06_west_elevation.png",
+    "revision_r01/renders_exterior/ext_07_south_elevation.png",
+    "revision_r01/renders_exterior/ext_08_se_oblique.png",
+    "revision_r01/renders_exterior/ext_09_sw_oblique.png",
+    "revision_r01/renders_exterior/ext_10_roof_ortho.png",
+    "revision_r01/renders_interior/int_01_cutaway_f1.png",
+    "revision_r01/renders_interior/int_02_cutaway_f2.png",
+    "revision_r01/renders_interior/int_03_cutaway_f3.png",
+    "revision_r01/renders_interior/int_04_atrium_hero.png",
+    "revision_r01/renders_interior/int_05_atrium_bridge_view.png",
+    "revision_r01/renders_interior/int_06_cleanroom_viewing_gallery.png",
+    "revision_r01/renders_interior/int_07_photolithography_yellow_bay.png",
+    "revision_r01/renders_interior/int_08_cleanroom_white_bay.png",
+    "revision_r01/renders_interior/int_09_auditorium_brk1001.png",
+    "revision_r01/renders_interior/int_10_optics_research_lab.png",
+    "revision_r01/renders_interior/int_11_conference_office_suite.png",
+    "revision_r01/renders_interior/int_12_ada_restroom.png",
+    "revision_r01/renders_interior/int_13_f3_ahu_mechanical_gallery.png",
+    "review_r01/renders/ext_01_north_prow_signage_nw.png",
+    "review_r01/renders/ext_02_nw_splayed_wing_louvers.png",
+    "review_r01/renders/ext_03_east_bindley_stair_portal.png",
+    "review_r01/renders/ext_04_south_loading_dock_screen.png",
+    "review_r01/renders/ext_05_rooftop_penthouses_stacks.png",
+    "review_r01/renders/int_01_atrium_nw_to_se_stairs.png",
+    "review_r01/renders/int_02_atrium_f2_stair_junction.png",
+    "review_r01/renders/int_03_cleanroom_corridor_dual_bay.png",
+    "review_r01/renders/int_04_auditorium_stage_reverse.png",
+    "review_r01/renders/int_05_f2_characterization_lab.png",
+    "review_r01/renders/int_06_nw_conference_room.png",
+    "review_r01/renders/int_07_west_ada_restroom.png",
+    "review_r01/renders/int_08_f2_east_bindley_lounge.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "category": "interior_spatial_completeness_and_enclosure",
+      "title": "Unsupported floating atrium F2-to-F3 staircase, orphaned floating treads, and balustrade clipping",
+      "detail": "The F2-to-F3 atrium stair flight consists of thin unsupported treads floating in mid-air with zero stringers, risers, or guardrails, and clips directly through the F2 and F3 glass balustrades. In addition, orphaned floating treads stick out into mid-air both along the sides of the F1-to-F2 monumental stair and projecting above the F3 glass balustrade. The F1-to-F2 side stairs also lack continuous handrails/guardrails.",
+      "evidence_views": [
+        "review_r01/renders/int_01_atrium_nw_to_se_stairs.png",
+        "review_r01/renders/int_02_atrium_f2_stair_junction.png",
+        "revision_r01/renders_interior/int_04_atrium_hero.png",
+        "revision_r01/renders_interior/int_05_atrium_bridge_view.png"
+      ],
+      "required_fix_for_r02": "Rebuild the atrium stair geometry cleanly with solid structural steel stringers/under-carriage, continuous stainless handrails + glass guardrails on both F1-to-F2 and F2-to-F3 flights, proper landing cutouts in the F2/F3 balustrades (zero clipping), and remove all orphaned/stray floating treads."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "category": "interior_spatial_completeness_and_enclosure",
+      "title": "Massive unpartitioned empty warehouse voids on F2/F3 and exposed exterior brick/cladding on interior wall faces",
+      "detail": "Large portions of F2 (entire ~40m x 50m East wing and NW/NE back zones) and F3 (entire East wing) are completely unpartitioned empty floor plates with isolated furniture/benches dropped in dark open space, and NW/NE conference rooms lack enclosing corridor/atrium walls. Furthermore, Ext_Walls_Envelope uses only exterior facade materials (BRK_PurdueBrick, BRK_MetalPanel, BRK_Limestone) with no interior drywall lining, causing bare exterior dark red brick and exterior cladding panel seams to show directly inside labs, lounges, and conference rooms.",
+      "evidence_views": [
+        "review_r01/renders/int_08_f2_east_bindley_lounge.png",
+        "review_r01/renders/int_05_f2_characterization_lab.png",
+        "review_r01/renders/int_06_nw_conference_room.png",
+        "revision_r01/renders_interior/int_02_cutaway_f2.png",
+        "revision_r01/renders_interior/int_03_cutaway_f3.png",
+        "revision_r01/renders_interior/int_10_optics_research_lab.png"
+      ],
+      "required_fix_for_r02": "Assign finished interior drywall (BRK_Drywall) and window sill/jamb trims to all inward-facing polygons of exterior walls. Partition F2 and F3 East/West/North wings into believable enclosed corridors, faculty offices, computational/characterization labs, conference rooms (with glazed storefront walls and doors), and a properly framed F2 Bindley connector lounge."
+    },
+    {
+      "id": "INT-3",
+      "severity": "high",
+      "category": "interior_native_lighting_and_ceilings",
+      "title": "Zero visible ceiling lighting fixtures, troffers, or acoustic ceiling grids across almost all rooms",
+      "detail": "Aside from the cleanroom HEPA grid and atrium skylight/baffles, every interior room (auditorium BRK 1001, optics & characterization labs, conference rooms, ADA restrooms, cleanroom viewing gallery, F2 Bindley lounge, F3 AHU plant) has a 100% blank, smooth flat white ceiling slab illuminated by invisible area lights with zero physical troffers, downlights, linear pendants, acoustic grid tees, or HVAC diffusers. F2 East and F2 West lab ceilings are also noticeably dim/underlit.",
+      "evidence_views": [
+        "review_r01/renders/int_03_cleanroom_corridor_dual_bay.png",
+        "review_r01/renders/int_04_auditorium_stage_reverse.png",
+        "review_r01/renders/int_05_f2_characterization_lab.png",
+        "review_r01/renders/int_06_nw_conference_room.png",
+        "review_r01/renders/int_07_west_ada_restroom.png",
+        "review_r01/renders/int_08_f2_east_bindley_lounge.png",
+        "revision_r01/renders_interior/int_09_auditorium_brk1001.png",
+        "revision_r01/renders_interior/int_10_optics_research_lab.png",
+        "revision_r01/renders_interior/int_13_f3_ahu_mechanical_gallery.png"
+      ],
+      "required_fix_for_r02": "Add physical recessed LED troffers, linear architectural pendants, ceiling acoustic tile grids/baffles, auditorium ceiling clouds + downlights + ceiling projector, and industrial strip fixtures in the F3 AHU plant aligned with the invisible Cycles area lights, and rebalance F2 wing lighting."
+    },
+    {
+      "id": "INT-4",
+      "severity": "high",
+      "category": "interior_architectural_detail_and_furnishings",
+      "title": "Rudimentary block-out furniture, restroom stalls, lab/cleanroom tools, auditorium rear wall, and F3 AHU cubes",
+      "detail": "Multiple hero interior spaces read as early massing blockouts: (1) ADA restrooms have floating doorless stall partitions with no floor pilasters, latches, or grab bars, and sink faucets are vertical sticks with no spouts/basins; (2) conference chairs and lab stools sit on single vertical sticks with no 5-star caster bases or footrings; (3) F2 characterization lab, F1 optics lab, and cleanroom bays use plain repetitive boxes/cylinders without fume-hood glass sashes/handles, optical mounts/microscopes, wafer cassettes, shelving, or control monitors; (4) auditorium BRK 1001 has boxy cubic seats, a plain cube podium, and a completely blank rear wall with no entry doors or AV booth; (5) F3 AHU mechanical plant (294 faces total) consists of plain gray boxes with flat blue rectangles and no supply/return ductwork, fans, catwalks, or railings.",
+      "evidence_views": [
+        "review_r01/renders/int_04_auditorium_stage_reverse.png",
+        "review_r01/renders/int_05_f2_characterization_lab.png",
+        "review_r01/renders/int_06_nw_conference_room.png",
+        "review_r01/renders/int_07_west_ada_restroom.png",
+        "revision_r01/renders_interior/int_07_photolithography_yellow_bay.png",
+        "revision_r01/renders_interior/int_08_cleanroom_white_bay.png",
+        "revision_r01/renders_interior/int_09_auditorium_brk1001.png",
+        "revision_r01/renders_interior/int_10_optics_research_lab.png",
+        "revision_r01/renders_interior/int_13_f3_ahu_mechanical_gallery.png"
+      ],
+      "required_fix_for_r02": "Upgrade interior assets to second-pass hero fidelity: grounded restroom stall pilasters + doors + hardware + ADA grab bars + recessed basin sinks with curved faucets; 5-star office/conference chair bases & ringed lab stools; detailed cleanroom steppers/wet-benches/wafer stations/microscopes & glass-sashed fume hoods with lab shelving; contoured auditorium seating + rear doors/AV booth; and ducted F3 AHU equipment with headers, dampers, and maintenance catwalk railings."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "high",
+      "category": "exterior_facade_fenestration_and_details",
+      "title": "South loading dock overhead door buried sideways in brick corner and adjacent F1 window backed by close blank wall",
+      "detail": "In the SW recessed loading dock alcove between the concrete screen wall and south brick facade, no overhead sectional dock door is visible on the south wall face; instead, a thin vertical aluminum strip juts sideways out of the inside brick corner next to two yellow safety bollards while the dock face itself is solid brick. Immediately west of the dock, the F1 ribbon window looks directly onto a blank light-gray wall just behind the mullions.",
+      "evidence_views": [
+        "review_r01/renders/ext_04_south_loading_dock_screen.png",
+        "revision_r01/renders_exterior/ext_09_sw_oblique.png"
+      ],
+      "required_fix_for_r02": "Correct the orientation and recess of the South overhead sectional loading dock door(s) cleanly on the south brick dock wall with dock bumpers, steel header/jamb frame, concrete dock apron/platform, and properly positioned yellow bollards; open or properly finish the space behind the adjacent SW F1 ribbon window."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "high",
+      "category": "exterior_massing_footprint_and_roof",
+      "title": "Floating open-ended rooftop ducts, unscreened blank penthouse boxes, and undersized stubby exhaust stacks",
+      "detail": "Pairs of long horizontal gray square ducts extend ~8m out from the east and west sides of the main mechanical penthouse and terminate in mid-air over the roof membrane with zero roof supports/sleepers or downward elbows. The 3 rooftop penthouses are smooth blank boxes lacking architectural louver screens, and the 14 laboratory exhaust stacks are tiny ~0.5m stubby knobs instead of recognizable high-plume lab exhaust stacks with conical discharge shrouds. A small coping corner notch is also visible at the SE parapet corner, alongside 14 minor same-material coplanar overlaps between Ext_Walls_Envelope and Ext_Roof_Parapet_Skylight at z=13.515m.",
+      "evidence_views": [
+        "review_r01/renders/ext_05_rooftop_penthouses_stacks.png",
+        "revision_r01/renders_exterior/ext_10_roof_ortho.png",
+        "revision_r01/renders_exterior/ext_08_se_oblique.png"
+      ],
+      "required_fix_for_r02": "Terminate rooftop ducts cleanly into roof-mounted curbs/elbows on structural sleeper supports (zero floating dead-ends), add louvered architectural screening panels around the mechanical penthouses, upgrade the 14 high-plume lab exhaust stacks with realistic cylindrical risers/conical nozzles (staying within the 16.20m Z envelope), close the SE parapet coping miter, and clear the 14 same-material coplanar overlaps at z=13.515m and z=0.185m."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "medium",
+      "category": "exterior_facade_fenestration_and_details",
+      "title": "East F2 Bindley skybridge portal lacks architectural collar/framing and empty interior bays show through East/NW glazing",
+      "detail": "The F2 Bindley Bioscience Center skybridge connector portal on the East elevation reads only as a slightly taller flush brick window rather than a distinct glazed connector portal/vestibule frame. Additionally, looking through East F2/F3 and NW wing windows reveals empty unpartitioned rooms (with sky/horizon visible straight across East F2) and NW office partitions/tall cabinets terminating awkwardly against continuous window bays.",
+      "evidence_views": [
+        "review_r01/renders/ext_03_east_bindley_stair_portal.png",
+        "review_r01/renders/ext_02_nw_splayed_wing_louvers.png",
+        "revision_r01/renders_exterior/ext_05_east_elevation.png"
+      ],
+      "required_fix_for_r02": "Frame the F2 East Bindley skybridge connector portal with a crisp projecting metal/aluminum architectural collar, double-height/full-height transom mullions, and recessed vestibule detail (staying within GIS bounds); align NW wing office partitions with vertical window mullions and furnish all visible perimeter bays so no hollow voids show from the exterior."
+    }
+  ],
+  "uncertainties": [
+    "Official photographic references in audit/birck_nanotechnology_center/sources/ cover the North frontage (copper prow, signage, curved curtain wall, twin vestibules, flanking pale metal-panel wings) thoroughly; exact rear South loading dock bay geometry and rooftop penthouse louver patterns are inferred from GIS Feature 604 notches and HDR Discovery Park typologies."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
