@@ -1,0 +1,1193 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/birck_nanotechnology_center.blend",
+  "asset_sha256": "559065b5ee27906d1a8d537b9798b96a8d3bb9ec2b50e1a4bee4af8d260bc30d",
+  "expected_sha256": "559065b5ee27906d1a8d537b9798b96a8d3bb9ec2b50e1a4bee4af8d260bc30d",
+  "sha256_match": true,
+  "scene_name": "Scene",
+  "scene_match": true,
+  "all_collections": [
+    "Asset_birck_nanotechnology_center"
+  ],
+  "scene_child_collections": [
+    "Asset_birck_nanotechnology_center"
+  ],
+  "sole_collection_match": true,
+  "collection_name": "Asset_birck_nanotechnology_center",
+  "root_name": "AssetRoot_birck_nanotechnology_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 126,
+  "mesh_count": 34,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "orphan_data_objects": [],
+  "total_verts": 64302,
+  "total_faces": 48506,
+  "material_count": 42,
+  "materials": [
+    "BRK_AccentWall",
+    "BRK_AcousticTile",
+    "BRK_Aluminum",
+    "BRK_AudFabric",
+    "BRK_Carpet",
+    "BRK_ChairDark",
+    "BRK_CleanroomFloor",
+    "BRK_CleanroomWall",
+    "BRK_Concrete",
+    "BRK_CopperProw",
+    "BRK_DarkBronze",
+    "BRK_Drywall",
+    "BRK_DuctGalv",
+    "BRK_EPDM",
+    "BRK_EpoxyBlack",
+    "BRK_EquipAmber",
+    "BRK_EquipBlue",
+    "BRK_EquipWhite",
+    "BRK_GlassAmber",
+    "BRK_GlassExt",
+    "BRK_GlassInt",
+    "BRK_LabEpoxy",
+    "BRK_Limestone",
+    "BRK_LoungeFabric",
+    "BRK_Louvers",
+    "BRK_MetalPanel",
+    "BRK_Mirror",
+    "BRK_OakWood",
+    "BRK_PartitionSlate",
+    "BRK_PipeBlue",
+    "BRK_PipeGreen",
+    "BRK_Porcelain",
+    "BRK_ProjScreen",
+    "BRK_PurdueBrick",
+    "BRK_RestroomTile",
+    "BRK_SafetyYellow",
+    "BRK_ScreenDark",
+    "BRK_SignWhite",
+    "BRK_Stainless",
+    "BRK_SteelStruct",
+    "BRK_Terrazzo",
+    "BRK_Walnut"
+  ],
+  "lights": {
+    "count": 91,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 650.0,
+    "max_energy": 3200.0,
+    "z_levels": [
+      3.92,
+      4.05,
+      8.2,
+      8.25,
+      12.1,
+      12.4
+    ]
+  },
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -57.6736,
+      57.2136
+    ],
+    "y": [
+      -50.21,
+      50.9457
+    ],
+    "z": [
+      0.0,
+      16.2
+    ],
+    "dx": 114.8871,
+    "dy": 101.1557,
+    "dz": 16.2
+  },
+  "baseline_bounds_m": {
+    "file": "baseline.blend",
+    "mesh_count": 109,
+    "x": [
+      -57.7239,
+      57.269
+    ],
+    "y": [
+      -50.2731,
+      50.8289
+    ],
+    "z": [
+      0.2,
+      16.2
+    ],
+    "dx": 114.9929,
+    "dy": 101.1019,
+    "dz": 16.0
+  },
+  "bounds_delta_vs_baseline": {
+    "x_min_diff": 0.0503,
+    "x_max_diff": -0.0554,
+    "y_min_diff": 0.0631,
+    "y_max_diff": 0.1168,
+    "z_min_diff": -0.2,
+    "z_max_diff": 0.0
+  },
+  "manifest_entry": {
+    "id": "birck_nanotechnology_center",
+    "kind": "detailed",
+    "scene": "Scene",
+    "collection": "Asset_birck_nanotechnology_center",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -927.154,
+      -525.43
+    ],
+    "local_bounds_m": [
+      [
+        -57.723873138427734,
+        57.269004821777344
+      ],
+      [
+        -50.273075103759766,
+        50.82887268066406
+      ],
+      [
+        0.20000000298023224,
+        16.200000762939453
+      ]
+    ],
+    "bounds_world_m": [
+      [
+        -984.8778731384277,
+        -869.8849951782227
+      ],
+      [
+        -575.7030751037597,
+        -474.6011273193359
+      ],
+      [
+        0.20000000298023224,
+        16.200000762939453
+      ]
+    ]
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "same_mat_cross_obj_coplanar_4mm": 14,
+  "same_mat_cross_obj_samples": [
+    {
+      "obj_a": "Ext_Base_Plinth",
+      "mat_a": "BRK_Concrete",
+      "obj_b": "Int_Slabs_F1",
+      "mat_b": "BRK_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0733,
+      "pos_xyz": [
+        10.613,
+        42.841,
+        0.185
+      ]
+    },
+    {
+      "obj_a": "Ext_Base_Plinth",
+      "mat_a": "BRK_Concrete",
+      "obj_b": "Int_Slabs_F1",
+      "mat_b": "BRK_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.0159,
+      "pos_xyz": [
+        10.584,
+        42.48,
+        0.185
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        36.55,
+        43.177,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0154,
+      "pos_xyz": [
+        33.255,
+        43.578,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0102,
+      "pos_xyz": [
+        28.322,
+        44.102,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0104,
+      "pos_xyz": [
+        -28.59,
+        44.194,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0153,
+      "pos_xyz": [
+        -33.519,
+        43.695,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        -36.812,
+        43.311,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        -43.397,
+        42.544,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        -46.69,
+        42.16,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        46.327,
+        41.989,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        43.032,
+        42.39,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        39.737,
+        42.79,
+        13.515
+      ]
+    },
+    {
+      "obj_a": "Ext_Walls_Envelope",
+      "mat_a": "BRK_Aluminum",
+      "obj_b": "Ext_Roof_Parapet_Skylight",
+      "mat_b": "BRK_Aluminum",
+      "dist_mm": 0.0,
+      "area_m2": 0.0257,
+      "pos_xyz": [
+        -40.214,
+        42.915,
+        13.515
+      ]
+    }
+  ],
+  "exterior_glazing_tris_checked": 694,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "Ext_Base_Plinth",
+      "verts": 130,
+      "faces": 191,
+      "materials": [
+        "BRK_Concrete",
+        "BRK_Limestone"
+      ],
+      "bounds_x": [
+        -57.58,
+        57.12
+      ],
+      "bounds_y": [
+        -44.98,
+        46.246
+      ],
+      "bounds_z": [
+        0.0,
+        0.185
+      ]
+    },
+    {
+      "name": "Ext_Walls_Envelope",
+      "verts": 5304,
+      "faces": 3978,
+      "materials": [
+        "BRK_Limestone",
+        "BRK_PurdueBrick",
+        "BRK_MetalPanel",
+        "BRK_Aluminum",
+        "BRK_DarkBronze"
+      ],
+      "bounds_x": [
+        -57.62,
+        57.16
+      ],
+      "bounds_y": [
+        -45.04,
+        46.306
+      ],
+      "bounds_z": [
+        0.0,
+        13.68
+      ]
+    },
+    {
+      "name": "Ext_Copper_Prow",
+      "verts": 1196,
+      "faces": 916,
+      "materials": [
+        "BRK_DarkBronze",
+        "BRK_Concrete",
+        "BRK_CopperProw"
+      ],
+      "bounds_x": [
+        -4.737,
+        4.402
+      ],
+      "bounds_y": [
+        46.129,
+        50.922
+      ],
+      "bounds_z": [
+        0.0,
+        13.89
+      ]
+    },
+    {
+      "name": "Ext_CurtainWall_Glazing",
+      "verts": 904,
+      "faces": 678,
+      "materials": [
+        "BRK_GlassExt"
+      ],
+      "bounds_x": [
+        -57.428,
+        56.968
+      ],
+      "bounds_y": [
+        -44.826,
+        49.136
+      ],
+      "bounds_z": [
+        0.24,
+        14.005
+      ]
+    },
+    {
+      "name": "Ext_CurtainWall_Mullions",
+      "verts": 7232,
+      "faces": 5424,
+      "materials": [
+        "BRK_Aluminum",
+        "BRK_Limestone"
+      ],
+      "bounds_x": [
+        -57.674,
+        57.214
+      ],
+      "bounds_y": [
+        -45.071,
+        46.246
+      ],
+      "bounds_z": [
+        0.274,
+        13.03
+      ]
+    },
+    {
+      "name": "Ext_Solar_Louvers",
+      "verts": 6656,
+      "faces": 4992,
+      "materials": [
+        "BRK_Louvers",
+        "BRK_Aluminum",
+        "BRK_DarkBronze"
+      ],
+      "bounds_x": [
+        -53.084,
+        52.713
+      ],
+      "bounds_y": [
+        -45.816,
+        45.399
+      ],
+      "bounds_z": [
+        1.35,
+        12.11
+      ]
+    },
+    {
+      "name": "Ext_Entry_Vestibules",
+      "verts": 288,
+      "faces": 224,
+      "materials": [
+        "BRK_Terrazzo",
+        "BRK_Limestone",
+        "BRK_Concrete",
+        "BRK_Aluminum",
+        "BRK_MetalPanel",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -11.665,
+        11.325
+      ],
+      "bounds_y": [
+        45.128,
+        49.661
+      ],
+      "bounds_z": [
+        0.0,
+        3.94
+      ]
+    },
+    {
+      "name": "Ext_Roof_Membrane",
+      "verts": 138,
+      "faces": 207,
+      "materials": [
+        "BRK_EPDM",
+        "BRK_Concrete",
+        "BRK_AcousticTile"
+      ],
+      "bounds_x": [
+        -57.224,
+        56.764
+      ],
+      "bounds_y": [
+        -44.624,
+        45.891
+      ],
+      "bounds_z": [
+        12.62,
+        12.9
+      ]
+    },
+    {
+      "name": "Ext_Roof_Parapet_Skylight",
+      "verts": 672,
+      "faces": 504,
+      "materials": [
+        "BRK_Aluminum",
+        "BRK_MetalPanel"
+      ],
+      "bounds_x": [
+        -57.65,
+        57.19
+      ],
+      "bounds_y": [
+        -45.05,
+        46.316
+      ],
+      "bounds_z": [
+        12.915,
+        13.96
+      ]
+    },
+    {
+      "name": "Ext_Roof_Mechanical_Plant",
+      "verts": 1280,
+      "faces": 792,
+      "materials": [
+        "BRK_Concrete",
+        "BRK_MetalPanel",
+        "BRK_Louvers",
+        "BRK_Aluminum",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -43.25,
+        42.25
+      ],
+      "bounds_y": [
+        -30.25,
+        23.25
+      ],
+      "bounds_z": [
+        12.915,
+        16.2
+      ]
+    },
+    {
+      "name": "Ext_South_Dock_Walls",
+      "verts": 96,
+      "faces": 64,
+      "materials": [
+        "BRK_Aluminum",
+        "BRK_SafetyYellow",
+        "BRK_Concrete",
+        "BRK_Limestone"
+      ],
+      "bounds_x": [
+        -36.44,
+        -13.21
+      ],
+      "bounds_y": [
+        -50.21,
+        -41.77
+      ],
+      "bounds_z": [
+        0.0,
+        4.22
+      ]
+    },
+    {
+      "name": "Ext_Signage_Mesh",
+      "verts": 11096,
+      "faces": 9605,
+      "materials": [
+        "BRK_SignWhite"
+      ],
+      "bounds_x": [
+        -0.074,
+        3.565
+      ],
+      "bounds_y": [
+        50.772,
+        50.946
+      ],
+      "bounds_z": [
+        2.66,
+        3.161
+      ]
+    },
+    {
+      "name": "Int_Slabs_F1",
+      "verts": 194,
+      "faces": 239,
+      "materials": [
+        "BRK_Terrazzo",
+        "BRK_Concrete",
+        "BRK_CleanroomFloor",
+        "BRK_LabEpoxy",
+        "BRK_Carpet",
+        "BRK_RestroomTile"
+      ],
+      "bounds_x": [
+        -57.219,
+        56.759
+      ],
+      "bounds_y": [
+        -44.619,
+        45.886
+      ],
+      "bounds_z": [
+        0.185,
+        0.22
+      ]
+    },
+    {
+      "name": "Int_Slabs_F2",
+      "verts": 372,
+      "faces": 546,
+      "materials": [
+        "BRK_Concrete",
+        "BRK_Drywall",
+        "BRK_AcousticTile",
+        "BRK_Terrazzo",
+        "BRK_LabEpoxy",
+        "BRK_Carpet",
+        "BRK_RestroomTile"
+      ],
+      "bounds_x": [
+        -57.219,
+        56.759
+      ],
+      "bounds_y": [
+        -44.619,
+        45.886
+      ],
+      "bounds_z": [
+        4.215,
+        4.518
+      ]
+    },
+    {
+      "name": "Int_Slabs_F3",
+      "verts": 364,
+      "faces": 540,
+      "materials": [
+        "BRK_Concrete",
+        "BRK_Drywall",
+        "BRK_AcousticTile",
+        "BRK_Terrazzo",
+        "BRK_Carpet",
+        "BRK_RestroomTile"
+      ],
+      "bounds_x": [
+        -57.219,
+        56.759
+      ],
+      "bounds_y": [
+        -44.619,
+        45.886
+      ],
+      "bounds_z": [
+        8.415,
+        8.72
+      ]
+    },
+    {
+      "name": "Int_Atrium_Stair_Bridges",
+      "verts": 3848,
+      "faces": 2754,
+      "materials": [
+        "BRK_SteelStruct",
+        "BRK_OakWood",
+        "BRK_Aluminum",
+        "BRK_GlassInt",
+        "BRK_Stainless",
+        "BRK_Concrete",
+        "BRK_Limestone",
+        "BRK_Walnut",
+        "BRK_Carpet",
+        "BRK_LoungeFabric",
+        "BRK_ChairDark",
+        "BRK_AccentWall"
+      ],
+      "bounds_x": [
+        -16.2,
+        16.2
+      ],
+      "bounds_y": [
+        14.5,
+        43.19
+      ],
+      "bounds_z": [
+        0.2,
+        12.6
+      ]
+    },
+    {
+      "name": "Int_Stairwells_Core",
+      "verts": 768,
+      "faces": 576,
+      "materials": [
+        "BRK_Concrete",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -53.5,
+        53.5
+      ],
+      "bounds_y": [
+        15.1,
+        21.9
+      ],
+      "bounds_z": [
+        0.2,
+        9.6
+      ]
+    },
+    {
+      "name": "Int_Walls_F1",
+      "verts": 1672,
+      "faces": 1254,
+      "materials": [
+        "BRK_CleanroomWall",
+        "BRK_Aluminum",
+        "BRK_AccentWall",
+        "BRK_Drywall",
+        "BRK_Concrete",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -48.0,
+        49.5
+      ],
+      "bounds_y": [
+        -40.07,
+        40.2
+      ],
+      "bounds_z": [
+        0.22,
+        4.2
+      ]
+    },
+    {
+      "name": "Int_Walls_F2",
+      "verts": 960,
+      "faces": 720,
+      "materials": [
+        "BRK_Drywall",
+        "BRK_Concrete",
+        "BRK_Stainless",
+        "BRK_Aluminum"
+      ],
+      "bounds_x": [
+        -48.0,
+        48.0
+      ],
+      "bounds_y": [
+        -42.0,
+        40.2
+      ],
+      "bounds_z": [
+        4.52,
+        8.4
+      ]
+    },
+    {
+      "name": "Int_Walls_F3",
+      "verts": 696,
+      "faces": 522,
+      "materials": [
+        "BRK_Drywall",
+        "BRK_Concrete",
+        "BRK_Stainless",
+        "BRK_Aluminum"
+      ],
+      "bounds_x": [
+        -48.0,
+        48.0
+      ],
+      "bounds_y": [
+        -40.0,
+        40.2
+      ],
+      "bounds_z": [
+        8.72,
+        12.6
+      ]
+    },
+    {
+      "name": "Int_Glazing_F1",
+      "verts": 120,
+      "faces": 90,
+      "materials": [
+        "BRK_GlassInt",
+        "BRK_GlassAmber"
+      ],
+      "bounds_x": [
+        -46.432,
+        46.432
+      ],
+      "bounds_y": [
+        -35.732,
+        31.51
+      ],
+      "bounds_z": [
+        0.318,
+        3.782
+      ]
+    },
+    {
+      "name": "Int_Glazing_F2",
+      "verts": 64,
+      "faces": 48,
+      "materials": [
+        "BRK_GlassInt"
+      ],
+      "bounds_x": [
+        -46.432,
+        46.432
+      ],
+      "bounds_y": [
+        -37.932,
+        31.51
+      ],
+      "bounds_z": [
+        4.618,
+        7.932
+      ]
+    },
+    {
+      "name": "Int_Glazing_F3",
+      "verts": 40,
+      "faces": 30,
+      "materials": [
+        "BRK_GlassInt"
+      ],
+      "bounds_x": [
+        -46.432,
+        46.432
+      ],
+      "bounds_y": [
+        5.99,
+        31.51
+      ],
+      "bounds_z": [
+        8.818,
+        12.082
+      ]
+    },
+    {
+      "name": "Int_Cleanroom_Scifres_F1",
+      "verts": 2728,
+      "faces": 1758,
+      "materials": [
+        "BRK_Aluminum",
+        "BRK_Stainless",
+        "BRK_EpoxyBlack",
+        "BRK_EquipWhite",
+        "BRK_GlassInt",
+        "BRK_EquipBlue",
+        "BRK_ScreenDark",
+        "BRK_ChairDark"
+      ],
+      "bounds_x": [
+        -31.5,
+        -2.5
+      ],
+      "bounds_y": [
+        -39.0,
+        5.2
+      ],
+      "bounds_z": [
+        0.222,
+        4.18
+      ]
+    },
+    {
+      "name": "Int_Cleanroom_PhotoLitho_F1",
+      "verts": 1864,
+      "faces": 1134,
+      "materials": [
+        "BRK_Aluminum",
+        "BRK_EquipWhite",
+        "BRK_EquipAmber",
+        "BRK_DarkBronze",
+        "BRK_Stainless",
+        "BRK_DuctGalv"
+      ],
+      "bounds_x": [
+        -1.5,
+        21.5
+      ],
+      "bounds_y": [
+        -39.0,
+        5.2
+      ],
+      "bounds_z": [
+        0.222,
+        4.18
+      ]
+    },
+    {
+      "name": "Int_Auditorium_F1",
+      "verts": 5032,
+      "faces": 3774,
+      "materials": [
+        "BRK_OakWood",
+        "BRK_Walnut",
+        "BRK_ProjScreen",
+        "BRK_Carpet",
+        "BRK_AudFabric",
+        "BRK_ChairDark"
+      ],
+      "bounds_x": [
+        24.36,
+        45.08
+      ],
+      "bounds_y": [
+        -38.4,
+        -17.72
+      ],
+      "bounds_z": [
+        0.2,
+        3.85
+      ]
+    },
+    {
+      "name": "Int_Labs_F1",
+      "verts": 1744,
+      "faces": 1080,
+      "materials": [
+        "BRK_EquipWhite",
+        "BRK_EpoxyBlack",
+        "BRK_GlassInt",
+        "BRK_DuctGalv",
+        "BRK_Stainless",
+        "BRK_ChairDark",
+        "BRK_EquipBlue",
+        "BRK_DarkBronze",
+        "BRK_Aluminum",
+        "BRK_ScreenDark"
+      ],
+      "bounds_x": [
+        -45.63,
+        45.0
+      ],
+      "bounds_y": [
+        -26.705,
+        10.82
+      ],
+      "bounds_z": [
+        0.22,
+        4.07
+      ]
+    },
+    {
+      "name": "Int_Labs_F2",
+      "verts": 2668,
+      "faces": 1650,
+      "materials": [
+        "BRK_ChairDark",
+        "BRK_Stainless",
+        "BRK_EquipBlue",
+        "BRK_DarkBronze",
+        "BRK_EquipWhite",
+        "BRK_EpoxyBlack",
+        "BRK_GlassInt",
+        "BRK_DuctGalv",
+        "BRK_Aluminum",
+        "BRK_ScreenDark"
+      ],
+      "bounds_x": [
+        -26.0,
+        38.33
+      ],
+      "bounds_y": [
+        -36.705,
+        1.82
+      ],
+      "bounds_z": [
+        4.52,
+        8.37
+      ]
+    },
+    {
+      "name": "Int_Labs_F3",
+      "verts": 680,
+      "faces": 430,
+      "materials": [
+        "BRK_EquipWhite",
+        "BRK_EpoxyBlack",
+        "BRK_Aluminum",
+        "BRK_EquipBlue",
+        "BRK_ScreenDark",
+        "BRK_Stainless",
+        "BRK_ChairDark"
+      ],
+      "bounds_x": [
+        -45.53,
+        38.23
+      ],
+      "bounds_y": [
+        -34.705,
+        -12.68
+      ],
+      "bounds_z": [
+        8.72,
+        10.34
+      ]
+    },
+    {
+      "name": "Int_Cleanroom_AHU_Plant_F3",
+      "verts": 392,
+      "faces": 294,
+      "materials": [
+        "BRK_DuctGalv",
+        "BRK_EquipBlue",
+        "BRK_Aluminum",
+        "BRK_PipeBlue",
+        "BRK_PipeGreen"
+      ],
+      "bounds_x": [
+        -29.5,
+        20.5
+      ],
+      "bounds_y": [
+        -30.2,
+        0.28
+      ],
+      "bounds_z": [
+        8.725,
+        12.55
+      ]
+    },
+    {
+      "name": "Int_Furniture_F1",
+      "verts": 968,
+      "faces": 686,
+      "materials": [
+        "BRK_Walnut",
+        "BRK_ChairDark",
+        "BRK_ScreenDark",
+        "BRK_OakWood",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -46.8,
+        45.6
+      ],
+      "bounds_y": [
+        9.6,
+        37.71
+      ],
+      "bounds_z": [
+        0.22,
+        2.67
+      ]
+    },
+    {
+      "name": "Int_Furniture_F2",
+      "verts": 1008,
+      "faces": 716,
+      "materials": [
+        "BRK_Walnut",
+        "BRK_ChairDark",
+        "BRK_ScreenDark",
+        "BRK_OakWood",
+        "BRK_Stainless",
+        "BRK_LoungeFabric"
+      ],
+      "bounds_x": [
+        -46.8,
+        45.6
+      ],
+      "bounds_y": [
+        -5.45,
+        37.71
+      ],
+      "bounds_z": [
+        4.52,
+        6.97
+      ]
+    },
+    {
+      "name": "Int_Furniture_F3",
+      "verts": 968,
+      "faces": 686,
+      "materials": [
+        "BRK_Walnut",
+        "BRK_ChairDark",
+        "BRK_ScreenDark",
+        "BRK_OakWood",
+        "BRK_Stainless"
+      ],
+      "bounds_x": [
+        -46.8,
+        45.6
+      ],
+      "bounds_y": [
+        9.6,
+        37.71
+      ],
+      "bounds_z": [
+        8.72,
+        11.17
+      ]
+    },
+    {
+      "name": "Int_Restrooms_All",
+      "verts": 2160,
+      "faces": 1404,
+      "materials": [
+        "BRK_PartitionSlate",
+        "BRK_Porcelain",
+        "BRK_Limestone",
+        "BRK_Stainless",
+        "BRK_Mirror"
+      ],
+      "bounds_x": [
+        -23.63,
+        23.63
+      ],
+      "bounds_y": [
+        24.47,
+        31.2
+      ],
+      "bounds_z": [
+        0.24,
+        10.87
+      ]
+    }
+  ]
+}
