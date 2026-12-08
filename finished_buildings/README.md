@@ -70,3 +70,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Sigma Kappa Sorority (Phi Chapter, 427 N. Russell St.) | `massing_house_301840869_1b80ace` | `revision_r03` | 8 |
 | Latino Cultural Center at Purdue (LCC, 426 Waldron St.) | `massing_latino_cultural_center_lcc_9cc71b3` | `revision_r02` | 8 |
 | FUSE (720 Northwestern Ave.) | `massing_fuse_39cf4b5` | `revision_r02` | 8 |
+| Phi Gamma Delta (FIJI, 640 N. Russell St.) | `massing_house_301837281_58ead22` | `revision_r02` | 8 |
