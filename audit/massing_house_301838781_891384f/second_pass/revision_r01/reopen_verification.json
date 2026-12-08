@@ -1,0 +1,45 @@
+{
+  "asset_path": "modular\\buildings\\massing_house_301838781_891384f.blend",
+  "sha256": "175361fc4a86f87a68ec4b940eba7f51b29325cfe6623b18e491015f984e6004",
+  "scene_name": "Building_massing_house_301838781_891384f",
+  "collection_name": "Asset_massing_house_301838781_891384f",
+  "root_name": "AssetRoot_massing_house_301838781_891384f",
+  "object_count": 59,
+  "mesh_count": 7,
+  "light_count": 51,
+  "camera_count": 0,
+  "total_verts": 83070,
+  "total_faces": 69788,
+  "leaked_objects": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "PBP_CampusArt_Tex",
+    "PBP_Composite_Tex",
+    "PBP_Crest_Tex",
+    "PBP_MonumentSign_Tex"
+  ],
+  "external_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds": {
+    "x": [
+      -12.7136,
+      16.0427
+    ],
+    "y": [
+      -24.845,
+      16.776
+    ],
+    "z": [
+      -2.77,
+      13.18
+    ]
+  },
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": [],
+  "exterior_glazing_tris_checked": 946,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
