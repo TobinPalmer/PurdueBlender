@@ -115,3 +115,38 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
   edge at 2048 px (brief line 215) and pairs CDG with its own matched view.
 - Next: a fresh primary reviewer on r02 in `review_r02/`, then RESEARCH REQUEST 12+ for any evidence
   gaps it finds, then r03 via the staging copies.
+- 2026-12-08 01:17Z: primary reviewer for r02 started, conversation 29ff83e5-18bb-49b8-bd57-56dc6d623bc1
+  (prompt = scratch reviewer_prompt_r02.md plus a note on the 10 unrendered reviewer views). If a
+  restart stops it, message it to resume; if it cannot resume, start a fresh primary reviewer on
+  the same SHA (`review_r02/` partial notes stay).
+
+## Paused 2026-12-08T01:24Z (coordinator request to halve running agents)
+
+- No Blender jobs queued or running (jobs_cancelled=0). No subagents running: the r02 reviewer
+  29ff83e5-18bb-49b8-bd57-56dc6d623bc1 was killed at ~01:22Z, before it scored anything. It made only
+  empty folders and its cache copy (`cache\...\review_r02\uch_r02_copy.blend`). There is no result.json;
+  this is not a scored review. See `review_r02/CANCELLED.md`.
+- r02 defect (proven): `UCH_CantedBay_Walls` has 0 vertices (`r02/inspect_copy.json`). The empty
+  object sits at the origin and stretches world_bounds to x 0..277.9, y -284.9..0, so every r02
+  standard view is framed far too wide and eye_north shows nothing.
+- Cause (proven by `tools/canted_probe.py`, express lane, exit 0; results in `r02/canted_probe.txt`): the
+  recessed-frieze cutters in partA (~lines 238-240) span u 0..ln on each canted edge and overlap at the
+  corners. The EXACT boolean (sp_kit Wing.build, use_self=False) then returns an empty mesh. Variants:
+  R02 0 verts; NoFrieze 158 verts / 0 non-manifold; Short (cutters stop 0.03 m short of each corner)
+  193 verts / 135 faces / 0 non-manifold; Float solver 192 verts but 24 non-manifold edges (rejected).
+- Resume steps, in order:
+  1. `git_sync.py --building massing_union_club_hotel_0d22460 --sync-only`; `git status --porcelain` on my
+     paths; set status phase back to "fixing".
+  2. r03 builder: partA frieze cutter profile `[(0.03, 9.65), (ln-0.03, 9.65), (ln-0.03, 10.25), (0.03, 10.25)]`.
+     In the main builder before `A.save()`: raise on any 0-vertex mesh in the asset collection; raise if
+     the bounds fall outside x 235..280, y -286..-160, z -0.5..25; print any `*_Walls` mesh with
+     non-manifold edges. Make stdout line-buffered in build_and_render.py (test
+     `sys.stdout.reconfigure(line_buffering=True)` first with an express `--python-expr` job) and tee the
+     wrapper stdout to `cache\...\logs\job_r03.stdout.txt`. Then py_compile, static_check, undef_check, and git_sync.
+  3. Re-queue first: ONE main-lane r03 job (`run_blender.py ... build_and_render.py -- --rev r03 --base
+     <cache>\assets\r00_baseline_716e12ab4a93.blend`, log `cache\...\logs\job_r03.log`).
+  4. Verify r03: asset = build_info = cache copy SHA, needle scan, world_bounds back to about x 235.6..277.9,
+     y -284.9..-165.3, no empty meshes, EDGE_FAR lines in the log, and a before/after canted-bay render
+     pair against r02.
+  5. Assemble r03 like r02 (`make_sheets.py r03 --prev r01`, because the r02 standard views are mis-framed),
+     snapshot_builder r03, change_log, status, HANDOFF, git_sync. Then a fresh primary reviewer on r03.
