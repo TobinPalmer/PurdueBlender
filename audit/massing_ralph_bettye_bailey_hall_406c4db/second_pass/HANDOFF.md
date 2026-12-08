@@ -6,18 +6,18 @@ Modeler (Opus) conversation `3fc4a902-eab8-401f-8a2b-b1ca07c0aa0c`; research lea
 
 Exact resume point:
 - All work is committed. Official asset is still r01 (`852e1b35d5f0...`); r04 is frozen and not built yet.
-- Two main-lane jobs were queued at 01:07Z, before the pause, and were left queued (neither was rendering):
-  task-1446 = job A (r04 build + official set + matched + cutaways + swatches), task-1447 = job B (baseline set).
-  No new Blender jobs are queued while paused.
-- On resume: check whether each job ran (log tails `JOBA_DRIVER_EXIT=` / `JOBB_DRIVER_EXIT=` in the task logs,
-  or the outputs `r04/fresh_open_r04.json`, `r04/inspect_r04.json`, the r04 views and `baseline_next30/` renders).
-  - Job A done with exit 0: next step 1 below (post_job_check r04 --copy etc.).
-  - Job A cancelled or never started: compare the official asset SHA with r01 (guard), then re-queue it with the
+- NO Blender jobs are queued. At the coordinator's request (2026-12-08T01:23:44Z) both queued jobs were KILLED before they started
+  (task-1446 = job A: r04 build + official set + matched + cutaways + swatches; task-1447 = job B: baseline set).
+  No run_blender process for this building remains, so no Blender work was done and the official asset is r01.
+- ON RESUME, RE-QUEUE BOTH: job A (r04) AND job B (official baseline set + baseline cutaways). Job B is needed for
+  compare_sheets and the baseline cutaways before the r04 primary review.
+  - First confirm the official asset SHA is still r01 (`852e1b35d5f0...`; job A's guard step checks it too).
+  - Job A is still specced for r04 (`jobs/jobA_r01_official.json`, rewritten 00:43Z); re-queue it with the
     same command from the repo root: `python audit/second_pass_rossen_next30/tools/run_blender.py --building <id>
     --timeout 14400 --wait 36000 --no-quick -- "<cache>/assets/r01_852e1b35d5f0.blend" --python
     "audit/<id>/second_pass/tools/driver.py" -- "audit/<id>/second_pass/jobs/jobA_r01_official.json"`
     (job B: `baseline_99e0f25c9028.blend` and `jobs/jobB_baseline_official.json`).
-  - Job A failed part-way: read the DRIVER_STEP lines; if the build step failed the official asset may still be r01
+  - If the re-queued job A fails part-way: read the DRIVER_STEP lines; if the build step failed the official asset may still be r01
     (check the SHA before anything else).
 
 ## State (2026-12-08 01:25Z)
