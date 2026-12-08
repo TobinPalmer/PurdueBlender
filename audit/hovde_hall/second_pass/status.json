@@ -15,8 +15,8 @@
     "checked_revision": "r01"
   },
   "phase": "building",
-  "current_revision": "r01",
-  "current_asset_sha256": "bd1d8ae7864f3c2e22ae9de406fd8e94232be912cb3aef00a75acbb949a5b1fb",
+  "current_revision": "r02",
+  "current_asset_sha256": "c5a52a8c579ee4dfc521af3eb1cf7c138efaf049ce3c3965a8dc4e1017f420e8",
   "reviews": [
     {
       "review": "review_r01",
@@ -44,11 +44,11 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "Resumed 2026-12-08 ~05:10Z (session 2026-12-08, 3-review cap). Official r02 chain re-queued unchanged (cache/hovde_hall/tests/chain_r02.json, builder build_hovde_hall_second_pass_r02.py from r00). Repo asset is still r01 until build_r02 saves.",
+  "work_in_progress": "r02 built and fresh-open checked 2026-12-08 05:09Z (SHA c5a52a8c579e, 466 objects, cache copy cache/hovde_hall/assets/r02_c5a52a8c579e.blend). The chain stopped during views_key (2 of 7 views); resume chain (views_all --skip-existing + sp_render, cache/hovde_hall/tests/chain_r02_resume.json) queued 05:17Z by builder 0e52890e-adbe-4584-9c00-6262e605dbaa.",
   "blockers": [],
-  "updated_at": "2026-12-08T05:09:26Z",
+  "updated_at": "2026-12-08T05:17:29Z",
   "session_2026_12_08": {
-    "builder_conversation_id": "37515240-3a86-4aea-931a-14771b5ff5c6",
+    "builder_conversation_id": "0e52890e-adbe-4584-9c00-6262e605dbaa",
     "review_cap": 3,
     "reviews_this_session": 0
   }
