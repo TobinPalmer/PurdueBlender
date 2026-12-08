@@ -1,0 +1,744 @@
+{
+  "building_id": "massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "asset_path": "modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+  "asset_sha256": "f6684bbc449821616b191b4a678bdb493b6645a317dce8a276a2df102f660014",
+  "scene": "Building_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "expected_scene": "Building_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "collection": "Asset_massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 70,
+  "mesh_objects": 28,
+  "light_objects": 41,
+  "total_vertices": 99758,
+  "total_polygons": 40339,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "CREC_Sign_AtriumWelcome_Tex",
+    "CREC_Sign_BistroMenu_Tex",
+    "CREC_Sign_CanopyEast_Tex",
+    "CREC_Sign_CanopyWest_Tex",
+    "CREC_Sign_CourtLogo_Tex",
+    "CREC_Sign_Directory_Tex",
+    "CREC_Sign_GiantLeaps_Tex",
+    "CREC_Sign_Pinnacle_Tex",
+    "CREC_Sign_TVRecWell_Tex",
+    "CREC_Sign_WellnessArt_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -793.3944,
+    16.3444,
+    0.0
+  ],
+  "bounds_max": [
+    -691.484,
+    209.6304,
+    17.76
+  ],
+  "size_m": [
+    101.9104,
+    193.286,
+    17.76
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.004,
+  "sat_faces_audited": 34279,
+  "diff_mat_overlap_count": 101,
+  "diff_mat_overlap_pairs": {
+    "CREC_Ext_Limestone <-> CREC_Int_PlasterWhite": 2,
+    "CREC_Int_BlackSteel <-> CREC_Int_PurdueGold": 96,
+    "CREC_Ext_MaroonLouver <-> CREC_Int_BlackSteel": 2,
+    "CREC_Ext_AnodizedSilver <-> CREC_Int_BlackSteel": 1
+  },
+  "diff_mat_samples": [
+    {
+      "pair": [
+        "CREC_Ext_Limestone",
+        "CREC_Int_PlasterWhite"
+      ],
+      "objs": [
+        "CREC_Ext_Walls",
+        "CREC_Ext_Limestone"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0748,
+      "plane_delta_mm": 0.01,
+      "sample_pt": [
+        -777.919,
+        157.076,
+        5.881
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -705.847,
+        112.67,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -712.844,
+        112.856,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -714.144,
+        112.891,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -707.146,
+        112.704,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -706.529,
+        111.447,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.05,
+      "sample_pt": [
+        -706.529,
+        111.447,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -713.527,
+        111.634,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.04,
+      "sample_pt": [
+        -713.527,
+        111.634,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -713.654,
+        106.876,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.04,
+      "sample_pt": [
+        -713.654,
+        106.876,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -706.656,
+        106.689,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -706.656,
+        106.689,
+        2.5
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -706.04,
+        105.432,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Int_BlackSteel",
+        "CREC_Int_PurdueGold"
+      ],
+      "objs": [
+        "CREC_Int_Equipment",
+        "CREC_Int_Equipment"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0056,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -707.339,
+        105.467,
+        1.38
+      ],
+      "normal": [
+        -0.03,
+        -1.0,
+        0.0
+      ]
+    }
+  ],
+  "same_mat_overlap_count": 13,
+  "same_mat_overlap_pairs": {
+    "CREC_Ext_Juniper (CREC_Ext_Landscaping <-> CREC_Ext_Landscaping)": 13
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0437,
+      "plane_delta_mm": 2.53,
+      "sample_pt": [
+        -698.627,
+        102.494,
+        0.648
+      ],
+      "normal": [
+        -1.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0437,
+      "plane_delta_mm": 2.53,
+      "sample_pt": [
+        -699.08,
+        85.5,
+        0.648
+      ],
+      "normal": [
+        -1.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0142,
+      "plane_delta_mm": 5.95,
+      "sample_pt": [
+        -790.577,
+        133.929,
+        0.573
+      ],
+      "normal": [
+        -1.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0142,
+      "plane_delta_mm": 5.95,
+      "sample_pt": [
+        -790.331,
+        143.14,
+        0.573
+      ],
+      "normal": [
+        -1.0,
+        0.03,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0111,
+      "plane_delta_mm": 3.22,
+      "sample_pt": [
+        -694.309,
+        127.714,
+        0.559
+      ],
+      "normal": [
+        0.22,
+        0.98,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0072,
+      "plane_delta_mm": 2.98,
+      "sample_pt": [
+        -698.986,
+        91.172,
+        0.462
+      ],
+      "normal": [
+        -0.53,
+        0.85,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0073,
+      "plane_delta_mm": 2.98,
+      "sample_pt": [
+        -698.533,
+        108.166,
+        0.462
+      ],
+      "normal": [
+        -0.53,
+        0.85,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0088,
+      "plane_delta_mm": 2.18,
+      "sample_pt": [
+        -694.551,
+        140.066,
+        0.527
+      ],
+      "normal": [
+        -0.54,
+        0.84,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0071,
+      "plane_delta_mm": 0.03,
+      "sample_pt": [
+        -694.598,
+        143.022,
+        0.581
+      ],
+      "normal": [
+        -0.54,
+        0.84,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0088,
+      "plane_delta_mm": 2.24,
+      "sample_pt": [
+        -694.338,
+        148.063,
+        0.527
+      ],
+      "normal": [
+        -0.54,
+        0.84,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0071,
+      "plane_delta_mm": 0.06,
+      "sample_pt": [
+        -694.385,
+        151.019,
+        0.581
+      ],
+      "normal": [
+        -0.54,
+        0.84,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0084,
+      "plane_delta_mm": 3.06,
+      "sample_pt": [
+        -694.1,
+        151.932,
+        0.592
+      ],
+      "normal": [
+        -0.58,
+        -0.81,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CREC_Ext_Juniper",
+        "CREC_Ext_Juniper"
+      ],
+      "objs": [
+        "CREC_Ext_Landscaping",
+        "CREC_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.009,
+      "plane_delta_mm": 3.09,
+      "sample_pt": [
+        -694.313,
+        143.935,
+        0.592
+      ],
+      "normal": [
+        -0.58,
+        -0.81,
+        0.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 27,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "CREC_Glass_Curtain": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "CREC_Glass_Interior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
