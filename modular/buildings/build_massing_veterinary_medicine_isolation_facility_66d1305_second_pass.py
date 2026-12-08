@@ -1099,14 +1099,14 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(U2 + 0.01, U3 - 0.985, V0 + 0.86, V0 + 0.98, Z_PAR_EW + 0.004, Z_PAR_EW + 0.065, "VM_DarkBronze")
     g_roof.add_box(U2 + 0.01, U3 - 0.985, V1_E - 0.98, V1_E - 0.86, Z_PAR_EW + 0.004, Z_PAR_EW + 0.065, "VM_DarkBronze")
 
-    # Watertight Dark-Bronze Triangular Mansard End-Cap Counter-Flashing at ALL 4 Re-Entrant Junctions (10mm clear -> 0 SAT!)
-    g_roof.add_extrude_u([(V1_W - 0.89, Z_EAVE + 0.022), (V1_W + 0.32, Z_EAVE + 0.022), (V1_W - 0.89, Z_PAR_EW - 0.016)],
+    # Watertight Dark-Bronze Triangular Mansard End-Cap Counter-Flashing at ALL 4 Re-Entrant Junctions (25-32mm tucked beneath VM_StandingSeam -> 0 SAT!)
+    g_roof.add_extrude_u([(V1_W - 0.888, Z_EAVE + 0.025), (V1_W + 0.295, Z_EAVE + 0.025), (V1_W - 0.888, Z_PAR_EW - 0.050)],
                          U1 - 0.032, U1 - 0.012, "VM_DarkBronze")
-    g_roof.add_extrude_u([(V0 - 0.32, Z_EAVE + 0.022), (V0 + 0.89, Z_EAVE + 0.022), (V0 + 0.89, Z_PAR_EW - 0.016)],
+    g_roof.add_extrude_u([(V0 - 0.295, Z_EAVE + 0.025), (V0 + 0.888, Z_EAVE + 0.025), (V0 + 0.888, Z_PAR_EW - 0.050)],
                          U1 - 0.032, U1 - 0.012, "VM_DarkBronze")
-    g_roof.add_extrude_u([(V1_E - 0.89, Z_EAVE + 0.022), (V1_E + 0.32, Z_EAVE + 0.022), (V1_E - 0.89, Z_PAR_EW - 0.016)],
+    g_roof.add_extrude_u([(V1_E - 0.888, Z_EAVE + 0.025), (V1_E + 0.295, Z_EAVE + 0.025), (V1_E - 0.888, Z_PAR_EW - 0.050)],
                          U2 + 0.012, U2 + 0.032, "VM_DarkBronze")
-    g_roof.add_extrude_u([(V0 - 0.32, Z_EAVE + 0.022), (V0 + 0.89, Z_EAVE + 0.022), (V0 + 0.89, Z_PAR_EW - 0.016)],
+    g_roof.add_extrude_u([(V0 - 0.295, Z_EAVE + 0.025), (V0 + 0.888, Z_EAVE + 0.025), (V0 + 0.888, Z_PAR_EW - 0.050)],
                          U2 + 0.012, U2 + 0.032, "VM_DarkBronze")
 
     # Continuous Dark-Bronze Metal Parapet Coping Caps on North & South Flat Projections (flashing ALL the way to mansard!)
