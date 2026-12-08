@@ -1,10 +1,11 @@
 STATUS: DONE
 
 Changed:
-- research/second_pass/buildings/lambertus_hall/research_report.md: all 8 initial gaps and `RESEARCH REQUEST 1..9` closed; `interior_layout.md` synchronized to `r02` (`74f6708a050b`)
-- research/second_pass/buildings/lambertus_hall/interior_layout.md: updated all `"Modelled as"` tables, circulation bullets, signature spaces, finishes, and explicit `r02` East-Alcove gap notes (`REQ 6` / `REQ 9`, GAP-08) to match committed `r02` (`153` rooms)
-- research/second_pass/buildings/lambertus_hall/discrepancy_checklist.md: updated all 11 rows to `built r02`
-- research/second_pass/buildings/lambertus_hall/README.md: added Split-research verification section (`REQ 2`, `REQ 1`, `REQ 4`) and reconciled East Notch `FID 433` back-wall coordinates (`x = 18.754..18.775 m` N, `x = 18.844..18.866 m` S; curtainwall on `FID 433` line)
+- research/second_pass/buildings/lambertus_hall/research_report.md: updated with `RESEARCH REQUEST 10` closure (`ennead_int0028` / `bsa_n290` North Lobby viewpoint & measured glass-wall base/transom heights)
+- research/second_pass/buildings/lambertus_hall/viewpoint_log.json: corrected `ennead_int0028` and `bsa_n290` from `(15, 5, 1.6)` heading `270` to North Lobby `(6.3, 32.1, 1.5)` heading `180` (`~22–24 mm` rectilinear lens)
+- research/second_pass/buildings/lambertus_hall/interior_layout.md: recorded `ennead_int0028` / `bsa_n290` North Lobby attribution and measured `y = 26.45 m` high-bay glass-wall dimensions (`0.64 m` white knee-wall base, `4.33–4.44 m` white transom bar, `1.50 m` lites, `3.26 m` wood soffit)
+- research/second_pass/buildings/lambertus_hall/coverage_matrix.md: upgraded North double-height lobby photo status to `P` (`ennead_int0028`, `bsa_n290`)
+- audit/lambertus_hall/second_pass/sources/ennead_int0028_lobby_scale.jpg: `158.7 px/m` photogrammetric ruler crop of `ennead_int0028` (`reference_index.json` `67` entries total)
 - audit/lambertus_hall/second_pass/sources/plan_BC_east_alcoves_grid.jpg: calibrated `0.5 m` local-grid crop of BSA Plans B & C across both East Notch alcoves (`reference_index.json` `66` entries total)
 - research/second_pass/buildings/lambertus_hall/coverage_matrix.md: updated exterior & interior coverage marks with 2023 Indiana 6-in ortho, `purdue_leed_2023_ext`, `purdue_ie_l1_cad_plan`, `bsa_n292` and `ennead_dsc6339`
 - research/second_pass/buildings/lambertus_hall/viewpoint_log.json: added 5 verified exterior/ortho/interior viewpoints (`15` total)
@@ -25,7 +26,7 @@ Verified:
 - **Interior photo attribution (`REQ 3`, GAP-03):** Proved `bsa_n277`, `ennead_4994` (Dudley SW atrium L1/L2), `bsa_n284`, `ennead_4872` (Dudley East Grant St lobby L1), `bsa_n283`, `ennead_int0007` (Dudley SW lounge L1), `bsa_n298` (Dudley L2 East 2×2 glass pod) and `bsa_n299` (Dudley upper lounge behind terracotta louvers) all depict **Dudley Hall (`FID 432`)**, whereas **`bsa_n292`** (L1–L2 double-height East Notch alcove) and **`ennead_dsc6339`** (L4/L5 West lab looking WSW at Bell Tower) depict **Lambertus Hall (`LMBS`)** alongside the 11 high-bay photos.
 - **L1 cores & south labs (`REQ 5`, GAP-04):** Measured on Plan B + `purdue_ie_l1_cad_plan.jpg`: L1 North Core = **`ELECTRICAL`** (`x 10.94..13.95, y 5.45..8.95`, **east door `y 7.50..8.55`**), L1 South Core = **`IDF`** (`x 10.85..13.95, y -9.65..-6.45`, **east door `y -7.85..-6.65`**), L1 South rooms (`y -33.6..-27.6`) = **`NANO-BIO LAB`** (`x -3.4..7.06`) and **`LASER ADDITIVE LAB`** (`x 7.06..13.8`).
 - **Roof equipment (`REQ 4`, GAP-05):** Measured lean `(+2.50 m E, +0.40 m N)` and shadow heights (`dy/h = 0.616`): South RTU `x 1.35..10.45, y -33.25..-27.65, h 3.0–3.5 m` (correcting shadow-inflated `y -32..-24`), SE box `x 17.3..21.5, y -34.2..-32.0, h ~1.8 m`, N–S trunk `x -0.4..+0.5, y -30.9..21.4, h 1.6–1.9 m`, and 4 E–W north branch plenums (`y 20.9..25.2, h 1.9–2.5 m`).
-- **Room numbers & L3–L5 search (`REQ 7`, GAP-06):** Confirmed `LMBS B257, 1263, 2235, 2246, 3229, 3239, 3261, 3285, 4247, 5281`.
+- **North Lobby viewpoint (`REQ 10`):** Confirmed `ennead_int0028` (and identical exposure `bsa_n290`) stands in the Lambertus North Double-Height Lobby (`local ≈ (6.3, 32.1, 1.50)`, heading `180.0°` due south, `~22–24 mm` rectilinear lens, cross-checked against `purdue_ie_lightsout.jpg` looking north inside `Build@Scale` and `Plan B/C` 3-bench/ramp/mullion geometry). Measured at `158.7 px/m` (`238 px = 1.50 m` lite module on `y = 26.45 m` wall): white knee-wall base **`0.64 ± 0.04 m`** (`0.09 m` white sill cap above `0.11 m` grey cove base), white horizontal structural transom **`z = 4.33..4.44 m`** (aligned with `4.40 m` L2 slab), wood-slat passage soffit **`z ≈ 3.26 m`**.
 
 Unverified:
 - Ground-level exterior photos of the North and East facades: unobtainable from public web/archives/Wikimedia/Flickr (documented; openings measured from BSA Plans B–F + IE CAD L1, East Notch brick/glazing verified via `bsa_n292`, roofs/canopy verified via 2023 6-in Indiana ortho).

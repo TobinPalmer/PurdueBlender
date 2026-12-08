@@ -33,7 +33,7 @@ Source ids are in `audit/lambertus_hall/second_pass/reference_index.json`.
 | Space | Plans (BSA A–F + IE CAD L1) | Photos | Status |
 | --- | --- | --- | --- |
 | Build@Scale high bay (`LMBS 1263`: crane, runway, catwalk, glass corridor wall) | M (`B, C`, `purdue_ie_l1_cad_plan`) | P (`bsa_n248`, `bsa_n266`, `bsa_n290`, `ennead_6866`, `ennead_6919`, `ennead_int0001`, `ennead_int0028`, `ennead_dsc5014`, `purdue_dedication_highbay_0067`, `purdue_ie_lightsout`, `purdue_ie_airobotics`) | **well covered** |
-| North double-height lobby and lounge | M (`B, C`, `purdue_ie_l1_cad_plan`) | — (`bsa_n277`, `bsa_n284`, `ennead_4872`, `ennead_4994` verified as **Dudley Hall** lobbies; used only for complex finish palette) | **layout M; finishes complex-palette E** |
+| North double-height lobby and lounge | M (`B, C`, `purdue_ie_l1_cad_plan`) | P (`ennead_int0028`, `bsa_n290`: L1 north lobby looking south through `y=26.45` glass wall, 3 slatted benches, white rail, wood-slat volume) | **layout & finishes P/M** |
 | L1 cores (`ELECTRICAL`, `IDF`), south labs (`NANO-BIO`, `LASER ADDITIVE`), east rooms & double-height east notches | M (`B`, `purdue_ie_l1_cad_plan`, `plan_B_cores_canopy_grid`) | P (`bsa_n292`: L1–L2 double-height East Notch alcove) | **layout/uses/doors M; notch finishes P** |
 | L2 offices (`LMBS 2235, 2246`), meeting rooms, south collab | M (`C`) | — (`bsa_n298`, `bsa_n299` verified as **Dudley Hall**; finish palette context) | **layout & room numbers M** |
 | L3 active-learning classrooms (`LMBS 3229, 3239, 3261, 3285`) & lounge | M (`D`) | — | **layout & room numbers M; furniture from plan symbols** |
