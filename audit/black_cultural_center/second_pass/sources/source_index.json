@@ -1,0 +1,128 @@
+{
+  "building_id": "black_cultural_center",
+  "name": "Black Cultural Center (BCC)",
+  "address": "1100 Third Street, West Lafayette, IN 47907 (NW corner of Third St & Russell St)",
+  "architect": "Blackburn Architects (Walter S. Blackburn, FAIA), opened 1999",
+  "gis_fid": 645,
+  "bldg_abbr": "BCC",
+  "coordinate_frame": "local_centered",
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-493.868, 14.068],
+  "export_scene": "Scene",
+  "export_collection": "Asset_black_cultural_center",
+  "gis_local_bounds_m": {
+    "x": [-17.7429, 17.7429],
+    "y": [-14.7660, 14.7660]
+  },
+  "gis_attributes": {
+    "NUM_LEVELS": 3,
+    "F02_ft": 14.6,
+    "R_ft": 34.0,
+    "footprint_vertices": 61,
+    "local_area_m2": 883.0
+  },
+  "building_axis_rotation_deg": -1.0,
+  "sources": [
+    {
+      "id": "E1",
+      "file": "ext_visit_indiana.jpg",
+      "type": "highres_exterior_hero",
+      "provider": "Visit Indiana / Purdue Marketing",
+      "url": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/indiana/black.cultural.center0-048ee19f067e51a_3cfcf786-c0a5-d912-e5f0078043de89fa.jpg",
+      "notes": "High-resolution SW/SE corner hero showing the 7-pier warm cream Indiana limestone rotunda drum w/ projecting trapezoidal banner corbels & stepped pier finials, red-brick keyhole arch entry portal w/ 4 carved square cast-stone medallions & twin round concrete planters, recessed 2F dark-bronze entry curtain wall, and SW wing (1F scored limestone + 2F red brick w/ 4 square windows/bay & African diamond brick frieze)."
+    },
+    {
+      "id": "E2",
+      "file": "ext_se_purdue_2021.jpg",
+      "type": "official_exterior_photo",
+      "provider": "Purdue University News (2021)",
+      "url": "https://www.purdue.edu/uns/images/2021/thomas-bccLO.jpg",
+      "notes": "Official Purdue 2021 photo from Third St & Russell St intersection confirming full SW wing length (2 equal bays split by recessed vertical brick slot), 50th-anniversary vertical banners on rotunda piers, and NE patterned-brick wing on right."
+    },
+    {
+      "id": "E3",
+      "file": "ext_purdue_events_2022.jpg",
+      "type": "official_exterior_photo",
+      "provider": "Purdue University Events (2022)",
+      "url": "https://localist-images.azureedge.net/photos/39884129237937/card%402x/254d1306bbc45c443bf56206b1a5d8bfbddc4223.jpg",
+      "notes": "2022 wider South-East view showing full South Third St frontage, crosswalk, and East Russell St corner landscaping."
+    },
+    {
+      "id": "E4",
+      "file": "sv_2026-04_se_rotunda_corner.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "Leaf-off SE corner oblique from Third & Russell intersection showing full height relationship between SW wing, taller SE limestone rotunda drum, and windowless patterned-brick NE multipurpose hall."
+    },
+    {
+      "id": "E5",
+      "file": "sv_2019-08_south_portal_entry.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "notes": "Close-up of South keyhole brick portal, 4 carved medallions, recessed glazed entry vestibule doors, 2F dark-bronze 3x3 curtain wall, and SE limestone rotunda windows & banner corbels."
+    },
+    {
+      "id": "E6",
+      "file": "sv_2019-08_south_west_wing.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "notes": "Close-up of South SW wing showing 1F scored ashlar limestone grid channels (2 vertical windows per bay), vertical red-brick recess slot, 2F red brick w/ 4 small square windows per bay & limestone sills, and upper African diamond/lozenge dark-and-red brick frieze."
+    },
+    {
+      "id": "E7",
+      "file": "sv_2019-08_sw_west_oblique.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (August 2019)",
+      "notes": "SW oblique revealing full West facade: SW bay (2 vertical 1F limestone windows, 3 taller 2F red-brick windows + diamond frieze), tall projecting full-height solid red-brick West stair tower w/ service door, and NW bay."
+    },
+    {
+      "id": "E8",
+      "file": "sv_2026-04_east_russell_mid.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "East Russell St close-up proving the entire 2-story NE Multipurpose Hall wing is windowless solid red brick completely clad ground-to-parapet in the Zaire/Congo interlocking diamond/octagon dark-and-red brick pattern."
+    },
+    {
+      "id": "E9",
+      "file": "sv_2026-04_ne_russell_north.jpg",
+      "type": "street_view_rectilinear",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "NE corner & North rear facade proving: NE patterned-brick corner, recessed North secondary limestone arched entry portal w/ 3 medallions & 2F curtain wall above, tall projecting North central solid red-brick core w/ 'BLACK CULTURAL CENTER' lettering, and NW limestone/brick wing."
+    },
+    {
+      "id": "A1",
+      "file": "aerial_esri_z20.png",
+      "type": "aerial_orthophoto",
+      "provider": "Esri World Imagery (zoom 20, leaf-off)",
+      "notes": "Overhead aerial revealing bright white/light-grey TPO flat membrane roof, prominent central octagonal white-roofed skylight cupola/lantern over the 2-story octagonal lobby courtyard, terracotta/limestone parapet caps, and exact rooftop vents."
+    },
+    {
+      "id": "A2",
+      "file": "aerial_esri_z20_gis_overlay.png",
+      "type": "aerial_gis_overlay",
+      "provider": "Esri World Imagery + Purdue ArcGIS FID 645",
+      "notes": "All 61 GIS FID 645 vertices overlaid 1:1 on Esri z20 confirming exact ground footprint alignment (7 rotunda piers, recessed South & North portals, West & North stair towers, NE chamfer)."
+    },
+    {
+      "id": "A3",
+      "file": "aerial_indiana_6in_leafoff.png",
+      "type": "aerial_orthophoto_6in",
+      "provider": "IndianaMap 2023 6-Inch Leaf-Off Orthophoto (di-ingov.img.arcgis.com)",
+      "notes": "Ultra-sharp 6-inch orthophoto detailing exact octagonal skylight cupola geometry/shadow, parapet coping transitions, and rooftop mechanical curbs."
+    },
+    {
+      "id": "I1",
+      "file": "int_matterport_lobby_thumb.jpg",
+      "type": "official_360_tour_capture",
+      "provider": "Purdue BCC Official Matterport 360 Virtual Tour (shW7fJnS3Jh)",
+      "notes": "Razor-sharp front-portal capture looking straight through the circular brick keyhole arch w/ beveled limestone springer blocks into the cream-limestone entry court, dark-bronze arched glazed double doors, and clear sightline through the central lobby to the North rear arched doorway."
+    },
+    {
+      "id": "I2",
+      "file": "int_rotunda_exhibition_gallery.jpg",
+      "type": "official_interior_photo",
+      "provider": "Purdue BCC Facility Page (IMG_3017.jpg)",
+      "notes": "Official interior photo of the 1F SE Rotunda Exhibition Gallery ('A JOURNEY THROUGH BLACK EXCELLENCE — The Black Cultural Center: A 50 year Retrospective') showing the dark charcoal-slate arched entry header, warm cream piers w/ slatted African-motif wall sconces, suspended octagonal backlit ceiling coffer w/ brushed-bowl pendant, curved dark gallery walls w/ timeline panels & golden-ochre heritage mural between tall vertical windows."
+    }
+  ]
+}
