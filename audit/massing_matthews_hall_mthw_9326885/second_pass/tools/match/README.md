@@ -15,7 +15,9 @@ and a pinhole without lens distortion or shift is assumed.
 | m_s02 | S02 SW oblique | Z fixed 1.5 | 13.0 @1200 | wide angle (16.8 mm), probably barrel distortion; approximate |
 | m_s04 | S04 1923 SE oblique | Z fixed 1.7 | 8.1 @1200 | E face windows line up on the overlay; best match of the set |
 | m_s07 | S07 historical E broadside | Z fixed 1.6 | 4.9 @960 | long lens 54.7 mm from 85 m; view camera shift is modelled as pitch |
-| m_s10 | S10 2009 E / north wing | Z fixed 1.6 | 5.0 @1200 | lens 19.6; a 29 mm fit is almost as good (rms 5.6, camera 14 m further east), so depth is uncertain |
+| m_s10 | S10 2009 E / north wing | Z fixed 1.6 | 6.3 @1200 | refit 21:45 EST with one more pick, the NE corner of the flat roof deck (top edge meets the NE hip; LiDAR deck 17.91, model deck = drip inset 6.55): lens 36.4 from ~25 m further east (was 19.6: rms 5.0 on the wall picks but the deck corner came out 32 px low, so the roof looked too flat). Spec `m_s10_roof.json`, overlay `o_s10_roof.jpg` |
 
 S12 was not matched: the visible corner could not be tied to the plan with confidence. S21 (inside Marriott Hall,
 partial view through glass) and S06 (historic frontal, S01 covers it) were skipped.
+S07 roof check (21:47 EST): adding the deck SE corner pick (155, 249 @960, +-5 px, partly behind a tree) gives a
+vertical residual of -2.3 px with the existing camera, so m_s07 was kept unchanged.
