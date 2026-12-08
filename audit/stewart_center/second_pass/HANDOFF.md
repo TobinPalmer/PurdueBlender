@@ -1,6 +1,6 @@
 # stewart_center second pass: HANDOFF (Rossen modeler 19ed0924)
 
-Updated 2026-12-08 00:35Z.
+Updated 2026-12-08 00:32Z.
 
 ## Mode and partners
 - Mode exterior_and_interior (wave 1); brief 1.5 (below-grade rule), 1.7 split research mode (joined 17:38Z), 1.8.
@@ -11,9 +11,10 @@ Updated 2026-12-08 00:35Z.
 - Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`. Commit only with `git_sync --paths <my files>`.
   Since 22:10Z there are no per-building branches: the coordinator pushes committed work to origin/master.
 - Primary reviewer r01: `17d1c53d-bc51-40a4-a6a5-b2c4ae098a39` (folder `review_r01`). Its render job renders its own copy
-  `cache/stewart_center/review_r01/stewart_center.blend`; at 00:13Z it was at queue position 1. Its evaluator re-checks the
-  SHA of `modular/buildings/stewart_center.blend` (brief 10 rule 11), so **the official r02 run must not start before
-  review_r01 is finished** (run_revision.ps1 overwrites the asset path).
+  `cache/stewart_center/review_r01/stewart_center.blend` (slot taken 00:19Z). Its evaluator re-checks the SHA of
+  `modular/buildings/stewart_center.blend` (brief 10 rule 11), so the r02 run is **staged**: it builds and renders
+  `cache/stewart_center/r02/stewart_center.blend` and the official path is only replaced (byte copy, SHA checked) after
+  review_r01 has finished.
 
 ## State
 - Base asset = first pass r4, sha a10c5e28e0e9 (graded 8.0); exact copy `cache/stewart_center/assets/base_firstpass_a10c5e28e0e9.blend`.
@@ -31,18 +32,24 @@ Updated 2026-12-08 00:35Z.
     letters, clock. Matched pair ea_1355 = `int_foyer_north`.
 - Last full test build: task-1673 (builder f4627633): BUILD_OK 1167 objects, oob 0, theatre 180, fowler 388,
   loeb 1011 (`cache/stewart_center/test_r02a/`). The Loeb lobby / foyer north edits are not built yet.
-- Queued: task-1790 (since 22:52Z; position 20 at 00:15Z): build of the current builder -> `assets/test_build_ext.blend`,
-  8 exterior check views + 8 extra views from `cache/stewart_center/test_r02b/extra_views.txt` (Loeb lobby, 2H10, house,
-  foyer north, glass_loeb_west, plan_f1, plan_f2, welcome) -> `cache/stewart_center/test_r02b/`.
+- Offline dry run of the full builder (stub bpy, `brain/.../scratch/dryrun_builder.py`, 00:27Z): DRYRUN_OK, 1174
+  objects (247 STW2), oob 0, Z max 24.0, theatre 180, loeb 1011, fowler 388, 0 bad faces. Stubs cannot catch real
+  bpy API misuse.
+- task-1790 (test build, queue position 17) was killed at 00:29Z and replaced by the official staged r02 run
+  task-2098 (queued ~00:30Z, `--wait 50400 --timeout 21600`):
+  `run_revision.ps1 -Rev r02 -Prev r01 -Stage -Samples 16 -Scale 0.6 -IntViews <27 views>`, wrapper log
+  `cache/stewart_center/logs/r02_run_revision.log`, chain log `logs/r02_chain.log`.
 - Tools: `chain.py` now runs a snapshot of the builder (`<cache rev dir>/builder_snapshot.py`, sha in the log and in
   build_report.json) and `run_revision.ps1` keeps that snapshot as `_rNN.py`, so builder edits while a job waits in the
   queue no longer corrupt the per-revision copy (commit 934b9ac4).
 
 ## Next steps
-1. task-1790 results: BUILD_OK, oob 0, Z max <= 24.0, seat counts; inspect the 16 PNGs; fix.
-2. review_r01 result: verify result.json (SHA, sums), commit `review_r01`, update status.json, fold findings into r02.
-3. Then official r02: `run_revision.ps1 -Rev r02 -Prev r01 -Samples 16 -Scale 0.6 -IntViews <list in summary>`;
-   change_log r02 entry (SHA, changes, evidence, Unverified list), status.json, commit, new primary reviewer r02.
+1. review_r01 result: verify result.json (SHA, sums), commit `review_r01`, update status.json; still-valid findings go
+   into the builder (r03 if r02 is already built).
+2. task-2098 result: BUILD_OK, oob 0, Z max <= 24.0, seat counts, builder_sha256; inspect sp set, interiors, matched.
+   If review_r01 is done: `run_revision.ps1 -Rev r02 -NoChain -Install`, then fresh_open_check on the official path
+   (express lane) -> `r02/fresh_open_check_installed.json`; change_log r02 entry, status.json, commit, new primary
+   reviewer r02. If the renders show serious bugs: no review; fix and run r03.
 
 ## Open findings / watch list
 - 2H10 semicircular bays sit over the recessed door-bay soffits (top 4.9) and read as 0.3 m pits (consequence of the
