@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **62 / 232 buildings verified 10/10 (170 remaining).** Tobin: **58 / 116** (58 remaining, incl. user-handled R1 WALC). Tobin Mac: **4 / 35** (31 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **63 / 232 buildings verified 10/10 (169 remaining).** Tobin: **58 / 116** (58 remaining, incl. user-handled R1 WALC). Tobin Mac: **5 / 35** (30 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231; master blend owner) | 116 | **58** | **58** | 50.0% |
-| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **4** | **31** | 11.4% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **5** | **30** | 14.3% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **62** | **170** | **26.7%** |
+| **All campus buildings** | **232** | **63** | **169** | **27.2%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -200,7 +200,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | Remaining |
 | 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Tobin Mac | **[10.0/10 (r02)](audit/massing_meredith_hall_4bb4188/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_meredith_hall_4bb4188/) |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | Remaining |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | Remaining |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | **[10.0/10 (r03)](audit/birck_nanotechnology_center/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/birck_nanotechnology_center/) |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | Remaining |
 | 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | Remaining |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | Remaining |

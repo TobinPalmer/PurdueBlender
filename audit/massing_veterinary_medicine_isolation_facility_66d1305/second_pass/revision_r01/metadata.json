@@ -1,0 +1,90 @@
+{
+  "asset_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "rank": 170,
+  "building_name": "Veterinary Medicine Isolation Facility (VMIF)",
+  "address": "402 S University Street, West Lafayette, IN 47907",
+  "revision": "revision_r01",
+  "builder": "Tobin Mac",
+  "blender_version": "5.3.0",
+  "asset_path": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "builder_script": "modular/buildings/build_massing_veterinary_medicine_isolation_facility_66d1305_second_pass.py",
+  "research_dossier": "research/second_pass/buildings/massing_veterinary_medicine_isolation_facility_66d1305/README.md",
+  "sources_archive": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/sources/README.md",
+  "baseline_backup": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/baseline/baseline.blend",
+  "blend_sha256": "e56ac6f48e21c8e50651a2567af90d8f7c7ca3561f24bb242c9817c4bdcc93e1",
+  "coordinate_space": {
+    "placement_model": "campus_world_m_identity",
+    "manifest_placement_transform": "identity; object coordinates retained in campus world space",
+    "coordinate_restoration_note": "Prior first-pass script erroneously shifted the Purdue GIS ring to local origin (0,0) and left preview cameras/studio lights in the scene. Second-pass revision_r01 restores exact Purdue GIS BuildingShapesZip4 VMIF vertices directly in campus world coordinates (OX=-138.357527, OY=-1046.114271, THETA=-1.1735 deg; masonry footprint X=[-138.36,-101.04], Y=[-1054.04,-1033.48], Z=0.0 grade) matching manifest.json identity placement."
+  },
+  "contract": {
+    "scene": "Building_massing_veterinary_medicine_isolation_facility_66d1305",
+    "collection": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+    "sole_collection": true,
+    "root_empty": "AssetRoot_massing_veterinary_medicine_isolation_facility_66d1305",
+    "root_location": [0.0, 0.0, 0.0],
+    "cameras": 0,
+    "stray_objects": 0,
+    "font_objects": 0,
+    "curve_datablocks": 0,
+    "font_datablocks": 0,
+    "external_libraries": 0,
+    "unpacked_images": 0,
+    "bad_visible_lights": 0
+  },
+  "geometry_and_lighting": {
+    "total_objects": 38,
+    "mesh_objects": 8,
+    "native_invisible_area_lights": 29,
+    "root_empties": 1,
+    "total_vertices": 24164,
+    "total_faces": 17977,
+    "bounds_world_m": [
+      [-140.6935, -99.6736],
+      [-1055.5654, -1031.5446],
+      [-0.25, 6.77]
+    ],
+    "gis_masonry_footprint_world_m": [
+      [-138.3575, -101.0387],
+      [-1054.0372, -1033.4758],
+      [0.0, 4.65]
+    ],
+    "gis_ring_area_m2": 491.252,
+    "gis_ring_area_sqft": 5287.8
+  },
+  "strict_self_audit": {
+    "audit_script": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/self_audit.py",
+    "audit_report": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/audit_report.json",
+    "sat_4mm_diff_material": 0,
+    "sat_4mm_cross_same_material": 0,
+    "sat_6mm_diff_material": 0,
+    "sat_6mm_cross_same_material": 0,
+    "ext_glazing_faces_checked": 86,
+    "blocked_exterior_glazing": 0
+  },
+  "renders_exterior": [
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_elev_north.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_elev_south.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_elev_east.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_elev_west.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_hero_nw.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_hero_ne.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_hero_sw.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_hero_se.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_closeup_staff_entry.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_closeup_receiving_bay.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_exterior/ext_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_00_cutaway_plan.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_01_corridor_stalls.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_02_equine_stall.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_03_cattle_stall.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_04_treatment_exam.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_05_sterilization_autoclave.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_06a_staff_airlock.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_06b_ada_restroom.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_07_clinician_office.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r01/renders_interior/int_08_hepa_mechanical.png"
+  ]
+}

@@ -355,34 +355,48 @@ def build_materials():
     # 11. Satin Raised White-Silver Signage Lettering
     _new_mat("BRK_SignWhite", (0.86, 0.87, 0.88), rough=0.22, metal=0.45, spec=0.65)
 
-    # 12. Clear Architectural Curtain Wall & Interior Glazing (transparent shadow rays!)
-    def _make_glass(name, tint=(0.90, 0.96, 0.98), gloss_tint=(0.82, 0.92, 0.98), refl=0.26):
+    # 12. Clear Architectural Curtain Wall & Interior Glazing (thin-glass LayerWeight + pure transparent backfaces & shadow/deep rays!)
+    def _make_glass(name, tint=(0.90, 0.96, 0.98), gloss_tint=(0.82, 0.92, 0.98), refl=0.22):
         m, nt, _ = _new_mat(name, tint, rough=0.03)
         lp = nt.nodes.new("ShaderNodeLightPath")
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
         tr = nt.nodes.new("ShaderNodeBsdfTransparent")
         tr.inputs["Color"].default_value = (*tint, 1.0)
         gl = nt.nodes.new("ShaderNodeBsdfGlossy")
         gl.inputs["Color"].default_value = (*gloss_tint, 1.0)
-        gl.inputs["Roughness"].default_value = 0.03
-        fr = nt.nodes.new("ShaderNodeFresnel")
-        fr.inputs["IOR"].default_value = 1.48
+        gl.inputs["Roughness"].default_value = 0.04
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.25
         mm = nt.nodes.new("ShaderNodeMath")
         mm.operation = "MULTIPLY"
         mm.inputs[1].default_value = refl
+        # Pure transparent on backfacing panes (prevents double-surface reflection/TIR darkening) & shadow/deep rays!
+        gt_d = nt.nodes.new("ShaderNodeMath")
+        gt_d.operation = "GREATER_THAN"
+        gt_d.inputs[1].default_value = 1.5
+        or1 = nt.nodes.new("ShaderNodeMath")
+        or1.operation = "MAXIMUM"
+        or2 = nt.nodes.new("ShaderNodeMath")
+        or2.operation = "MAXIMUM"
         mg = nt.nodes.new("ShaderNodeMixShader")
         ms = nt.nodes.new("ShaderNodeMixShader")
-        nt.links.new(fr.outputs["Fac"], mm.inputs[0])
+        nt.links.new(lw.outputs["Facing"], mm.inputs[0])
         nt.links.new(mm.outputs["Value"], mg.inputs["Fac"])
         nt.links.new(tr.outputs["BSDF"], mg.inputs[1])
         nt.links.new(gl.outputs["BSDF"], mg.inputs[2])
-        nt.links.new(lp.outputs["Is Shadow Ray"], ms.inputs["Fac"])
+        nt.links.new(lp.outputs["Transparent Depth"], gt_d.inputs[0])
+        nt.links.new(lp.outputs["Is Shadow Ray"], or1.inputs[0])
+        nt.links.new(geo.outputs["Backfacing"], or1.inputs[1])
+        nt.links.new(or1.outputs["Value"], or2.inputs[0])
+        nt.links.new(gt_d.outputs["Value"], or2.inputs[1])
+        nt.links.new(or2.outputs["Value"], ms.inputs["Fac"])
         nt.links.new(mg.outputs["Shader"], ms.inputs[1])
         nt.links.new(tr.outputs["BSDF"], ms.inputs[2])
         nt.links.new(ms.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
 
-    _make_glass("BRK_GlassExt", (0.91, 0.96, 0.98), (0.82, 0.92, 0.99), refl=0.28)
-    _make_glass("BRK_GlassInt", (0.94, 0.98, 0.99), (0.88, 0.94, 0.98), refl=0.18)
-    _make_glass("BRK_GlassAmber", (0.98, 0.80, 0.24), (1.00, 0.78, 0.28), refl=0.20)
+    _make_glass("BRK_GlassExt", (0.91, 0.96, 0.98), (0.82, 0.92, 0.99), refl=0.26)
+    _make_glass("BRK_GlassInt", (0.96, 0.98, 0.99), (0.88, 0.94, 0.98), refl=0.14)
+    _make_glass("BRK_GlassAmber", (0.99, 0.82, 0.28), (1.00, 0.78, 0.30), refl=0.14)
 
     # 13. Interior Architectural Finishes
     # Limestone Terrazzo (Atrium & Corridors)
@@ -538,13 +552,15 @@ class MeshBuilder:
 
     def add_oriented_box(self, origin: Vector, t_vec: Vector, n_vec: Vector,
                          s0: float, s1: float, d0: float, d1: float, z0: float, z1: float, mat_name: str,
-                         mat_inner: str | None = None):
+                         mat_inner: str | None = None, mat_cap0: str | None = None, mat_cap1: str | None = None):
         """Box aligned with tangent t_vec (s0..s1), outward normal n_vec (d0..d1), and Z (z0..z1).
-        When mat_inner is given, inward-facing (-n_vec) face uses mat_inner (e.g. BRK_Drywall inside exterior walls!)."""
+        Supports distinct inward (-n_vec) and concave interior end-cap (-t_vec / +t_vec) materials."""
         if s1 <= s0 + 1e-5 or d1 <= d0 + 1e-5 or z1 <= z0 + 1e-5:
             return
         mi = self.mat_i(mat_name)
         mi_in = self.mat_i(mat_inner) if mat_inner else mi
+        mi_c0 = self.mat_i(mat_cap0) if mat_cap0 else mi
+        mi_c1 = self.mat_i(mat_cap1) if mat_cap1 else mi
         cross_z = t_vec.x * n_vec.y - t_vec.y * n_vec.x
         if cross_z < 0:
             corners2 = [(s0, d0), (s0, d1), (s1, d1), (s1, d0)]
@@ -566,9 +582,12 @@ class MeshBuilder:
         for fv in f_defs:
             f = self.bm.faces.new(fv)
             f.normal_update()
-            # Detect inward (-n_vec) face cleanly via normal dot product!
             if mat_inner and f.normal.dot(n_vec) < -0.85:
                 f.material_index = mi_in
+            elif mat_cap0 and f.normal.dot(t_vec) < -0.85:
+                f.material_index = mi_c0
+            elif mat_cap1 and f.normal.dot(t_vec) > 0.85:
+                f.material_index = mi_c1
             else:
                 f.material_index = mi
             self._apply_box_uv(f)
@@ -783,7 +802,9 @@ class MeshBuilder:
                          transom_rel_z: list[float] | None = None,
                          add_louvers: bool = False,
                          sill_mat: str | None = None,
-                         mat_inner: str | None = None):
+                         mat_inner: str | None = None,
+                         mat_cap0: str | None = None,
+                         mat_cap1: str | None = None):
         """
         Build a clean, solid pierced exterior or interior wall from p0 to p1 (CCW -> outward normal = (dy, -dx)).
         openings = [(s0, s1, oz0, oz1), ...] in distance-along-wall s in [0, L] and elevation Z.
@@ -807,7 +828,8 @@ class MeshBuilder:
                 ops.append((a, b, za, zb))
 
         if not ops:
-            self.add_oriented_box(p0, t, n, 0.0, L, -thickness, 0.0, z_bot, z_top, mat_wall, mat_inner=mat_inner)
+            self.add_oriented_box(p0, t, n, 0.0, L, -thickness, 0.0, z_bot, z_top, mat_wall,
+                                  mat_inner=mat_inner, mat_cap0=mat_cap0, mat_cap1=mat_cap1)
             return
 
         # Partition wall into non-overlapping rectangular grid cells in (s, z)
@@ -826,7 +848,11 @@ class MeshBuilder:
                     continue
                 is_open = any(o[0] <= sm <= o[1] and o[2] <= zm <= o[3] for o in ops)
                 if not is_open:
-                    self.add_oriented_box(p0, t, n, sa, sb, -thickness, 0.0, za, zb, mat_wall, mat_inner=mat_inner)
+                    self.add_oriented_box(
+                        p0, t, n, sa, sb, -thickness, 0.0, za, zb, mat_wall, mat_inner=mat_inner,
+                        mat_cap0=(mat_cap0 if sa <= 1e-4 else None),
+                        mat_cap1=(mat_cap1 if sb >= L - 1e-4 else None),
+                    )
 
         # Build recessed glazing, mullions, limestone sills, and solar louvers inside each opening
         for sa, sb, za, zb in ops:
@@ -968,23 +994,36 @@ def build_exterior(col, root):
     plinth_xy = inset_polygon_2d(ENV_XY, 0.02)
     mb_plinth.add_prism(plinth_xy, Z_GRADE, Z_1_FLR - 0.025, "BRK_Concrete", "BRK_Limestone", "BRK_Concrete")
 
+    cur_concave = [False, False]
+
     def add_ext_box(p0, t, n_out, s0, s1, d0, d1, z0, z1, mat_name):
-        """Exterior wall box with automatic finished BRK_Drywall on inward (-n_out) face for occupied levels!"""
+        """Exterior wall box with finished BRK_Drywall on inward (-n_out) AND concave-corner interior end-cap faces!"""
         in_mat = "BRK_Drywall" if z0 < Z_ROOF - 0.05 else None
-        mb_walls.add_oriented_box(p0, t, n_out, s0, s1, d0, d1, z0, z1, mat_name, mat_inner=in_mat)
+        c0 = "BRK_Drywall" if (in_mat and d1 <= 0.005 and s0 <= 0.01 and cur_concave[0]) else None
+        c1 = "BRK_Drywall" if (in_mat and d1 <= 0.005 and cur_concave[1]) else None
+        mb_walls.add_oriented_box(p0, t, n_out, s0, s1, d0, d1, z0, z1, mat_name, mat_inner=in_mat, mat_cap0=c0, mat_cap1=c1)
 
     # 6B. Walk every segment of ENV_PTS to construct exact pierced 3-story exterior walls
     n_pts = len(ENV_PTS)
     for i in range(n_pts):
+        xp, yp, _ = ENV_PTS[(i - 1) % n_pts]
         x0, y0, tag = ENV_PTS[i]
         x1, y1, _ = ENV_PTS[(i + 1) % n_pts]
+        xn, yn, _ = ENV_PTS[(i + 2) % n_pts]
+        p_prev = Vector((xp, yp, 0.0))
         p0 = Vector((x0, y0, 0.0))
         p1 = Vector((x1, y1, 0.0))
+        p_next = Vector((xn, yn, 0.0))
         seg_len = (p1 - p0).length
         if seg_len < 0.05:
             continue
         t = (p1 - p0).normalized()
         n_out = Vector((t.y, -t.x, 0.0))
+        t_prev = (p0 - p_prev).normalized() if (p0 - p_prev).length > 1e-4 else t
+        t_next = (p_next - p1).normalized() if (p_next - p1).length > 1e-4 else t
+        # CCW outer ring: cross_z < -0.15 means concave interior corner (end-cap faces INSIDE building!)
+        cur_concave[0] = (t_prev.x * t.y - t_prev.y * t.x) < -0.15
+        cur_concave[1] = (t.x * t_next.y - t.y * t_next.x) < -0.15
 
         # 1) Central Copper Prow base gap (prow sits outside; leave open portal into atrium lobby on F1-F3!)
         if tag == "prow_bridge":
@@ -1124,7 +1163,9 @@ def build_exterior(col, root):
                 p0, p1, 0.95, 8.65, WALL_T, "BRK_PurdueBrick", ops_f1_f2_std + ops_bindley,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
                 mullion_step=1.65, transom_rel_z=[1.65], add_louvers=False, sill_mat="BRK_Limestone",
-                mat_inner="BRK_Drywall"
+                mat_inner="BRK_Drywall",
+                mat_cap0=("BRK_Drywall" if cur_concave[0] else None),
+                mat_cap1=("BRK_Drywall" if cur_concave[1] else None),
             )
             # Add solar louvers ONLY on standard lab windows (skip Bindley skybridge portal which has its own collar canopy!)
             for sa, sb, za, zb in ops_f1_f2_std:
@@ -1650,7 +1691,8 @@ def build_interiors(col, root):
     mb_slab_f3.add_polygon_slab_with_hole(inner_xy, all_holes, Z_2_CLG + GAP, Z_3_FLR - GAP, "BRK_Concrete", "BRK_Drywall", "BRK_AcousticTile")
     mb_slab_f3.add_polygon_slab_with_hole(inner_xy, all_holes, Z_3_FLR - GAP, Z_3_FLR, "BRK_Terrazzo", "BRK_Terrazzo", "BRK_Concrete")
     mb_slab_f3.add_box(-31.8, 21.8, -39.8, 5.8, Z_3_FLR, Z_3_FLR + 0.020, "BRK_Concrete")
-    mb_slab_f3.add_box( 30.2, 49.6, -38.4, 14.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
+    mb_slab_f3.add_box( 30.2, 49.6, -21.50, 14.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
+    mb_slab_f3.add_box( 30.2, 45.0, -38.40, -21.52, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box(-47.4, -32.2, -32.0, -14.4, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box(-50.0, -24.5, 16.0, 40.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box( 24.5,  50.0, 16.0, 40.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
@@ -2468,15 +2510,26 @@ def build_interiors(col, root):
     for tx in (-24.0, -12.0, 6.0, 16.0):
         for ty in (-32.0, -20.0, -8.0, 0.5):
             add_troffer_2x4(tx, ty, Z_2_CLG)
-    add_ceiling_grid(30.5, 49.5, -38.0, 13.0, Z_2_CLG, 3.2, 3.2)
-    for tx in (34.5, 40.5, 46.5):
-        for ty in (-34.0, -26.0, -18.0, -8.0, -2.0, 4.0):
+    add_ceiling_grid(30.5, 49.5, -21.2, 13.0, Z_2_CLG, 3.2, 3.2)
+    add_ceiling_grid(30.5, 44.6, -38.0, -22.2, Z_2_CLG, 3.2, 3.2)
+    add_ceiling_grid(22.4, 29.8, -38.0,   6.0, Z_2_CLG, 3.2, 3.2)
+    for ty in (-34.0, -26.0):
+        for tx in (34.5, 41.0):
             add_troffer_2x4(tx, ty, Z_2_CLG)
+    for ty in (-18.0, -8.0, -2.0, 4.0):
+        for tx in (34.5, 40.5, 46.5):
+            add_troffer_2x4(tx, ty, Z_2_CLG)
+    for ty in (-32.0, -22.0, -12.0, -2.0):
+        add_troffer_2x4(26.2, ty, Z_2_CLG)
 
-    add_ceiling_grid(30.5, 49.5, -38.0, 13.0, Z_3_CLG, 3.2, 3.2)
+    add_ceiling_grid(30.5, 49.5, -21.2, 13.0, Z_3_CLG, 3.2, 3.2)
+    add_ceiling_grid(30.5, 44.6, -38.0, -22.2, Z_3_CLG, 3.2, 3.2)
+    add_ceiling_grid(22.4, 29.8, -38.0,   6.0, Z_3_CLG, 3.2, 3.2)
     for tx in (35.0, 42.5):
         for ty in (-34.0, -26.0, -18.0, -6.0, 5.0):
             add_troffer_2x4(tx, ty, Z_3_CLG)
+    for ty in (-30.0, -16.0, -2.0):
+        add_troffer_2x4(26.2, ty, Z_3_CLG)
     for mx in (-24.0, -16.0, -8.0, 0.0, 8.0, 16.0):
         for my in (2.8, -8.0, -21.0):
             mb_ceil.add_box(mx - 1.4, mx + 1.4, my - 0.14, my + 0.14, Z_3_CLG - 0.16, Z_3_CLG - 0.08, "BRK_Aluminum")
@@ -2567,6 +2620,8 @@ def build_lights(col, root):
     add_area_light("Lgt_F2_LabW", -43.0, -22.0, 8.25, 1800.0, 8.0, 12.0, LAB_WHT, 120.0)
     for vx in (-18.0, 0.0, 14.0, 26.5):
         add_area_light(f"Lgt_F2_Corr_{vx:.0f}", vx, 10.0, 8.25, 1100.0, 6.0, 3.0, WARM_GAL, 120.0)
+    for cy_e2 in (-32.0, -20.0, -8.0, 2.0):
+        add_area_light(f"Lgt_F2_EastCorr_{cy_e2:.0f}", 26.2, cy_e2, 8.25, 1200.0, 4.0, 6.0, WARM_GAL, 120.0)
 
     # 8. F3 Cleanroom Air-Filtration Mechanical Gallery + East & West Computational Suites
     for mx in (-20.0, -6.0, 10.0):
@@ -2574,6 +2629,8 @@ def build_lights(col, root):
             add_area_light(f"Lgt_F3_AHU_{mx:.0f}_{my:.0f}", mx, my, 12.35, 2800.0, 8.0, 3.0, LAB_WHT, 125.0)
     for ly_e3 in (-31.0, -18.0, -5.0, 5.0):
         add_area_light(f"Lgt_F3_SuiteE_{ly_e3:.0f}", 39.0, ly_e3, 12.40, 1800.0, 10.0, 7.0, LAB_WHT, 120.0)
+    for cy_e3 in (-30.0, -14.0, 2.0):
+        add_area_light(f"Lgt_F3_EastCorr_{cy_e3:.0f}", 26.2, cy_e3, 12.40, 1100.0, 4.0, 6.0, WARM_GAL, 120.0)
     add_area_light("Lgt_F3_LabW", -43.0, -22.0, 12.40, 1600.0, 7.0, 10.0, LAB_WHT, 120.0)
 
     # 9. NW & NE Pier-Aligned Offices, Conference Rooms, Back Grad Pods, Restrooms & Stairwells across F1, F2, F3
@@ -2601,7 +2658,7 @@ def reset_clean_scene():
     col["building_id"] = ASSET_ID
     col["source_feature"] = "Purdue BuildingShapes FeatureServer/0 FID 604 (BRK)"
     col["local_origin_project_m"] = [-927.1537475585938, -525.4301910400391]
-    col["second_pass_revision"] = "revision_r02"
+    col["second_pass_revision"] = "revision_r03"
 
     root = bpy.data.objects.new(ROOT_NAME, None)
     root.empty_display_type = "PLAIN_AXES"

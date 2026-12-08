@@ -1,0 +1,88 @@
+{
+  "attributes": {
+    "FID": 78,
+    "Entity": "Closed Shape",
+    "Level_": 0,
+    "Layer": "BLDG Building Pre-planning",
+    "Color": 15,
+    "Linetype": "Solid",
+    "Elevation": 0,
+    "LineWt": 0,
+    "RefName": " ",
+    "BLDG_ABBR": "39",
+    "BUILDING_N": " ",
+    "OTHER_ABBR": " ",
+    "BUILDING_1": " ",
+    "NUM_LEVELS": 0,
+    "OWNER": " ",
+    "ADDRESS": " ",
+    "ZONES": 0,
+    "COMMENTS": " ",
+    "BUILT": null,
+    "OCCUPIED": null,
+    "CountOfFLO": 0,
+    "Extrution": 0,
+    "Floorplans": " ",
+    "SB": 0,
+    "B": 0,
+    "G": 0,
+    "M": " ",
+    "F01": 0,
+    "F02": 0,
+    "F03": 0,
+    "F04": 0,
+    "F05": 0,
+    "F06": 0,
+    "F07": 0,
+    "F08": 0,
+    "F09": 0,
+    "F10": 0,
+    "F11": 0,
+    "F12": 0,
+    "F13": 0,
+    "F14": 0,
+    "F15": 0,
+    "F16": " ",
+    "R": 0,
+    "RuleID": 4,
+    "PU_Occupie": " ",
+    "DEMO": null,
+    "Zip": 0,
+    "Plus4": 0,
+    "Building_F": " ",
+    "Zone": " ",
+    "GlobalID": "{A6EBB6A2-3005-4879-8822-4C5F3836B349}",
+    "created_us": " ",
+    "created_da": null,
+    "last_edite": " ",
+    "last_edi_1": null,
+    "Shape__Area": 449.35546875,
+    "Shape__Length": 92.07182061251733
+  },
+  "geometry": {
+    "rings": [
+      [
+        [
+          -86.9337714834038,
+          40.4223406715625
+        ],
+        [
+          -86.9337895884522,
+          40.4224357439235
+        ],
+        [
+          -86.9335052496956,
+          40.4224673713593
+        ],
+        [
+          -86.9334871443817,
+          40.4223722989542
+        ],
+        [
+          -86.9337714834038,
+          40.4223406715625
+        ]
+      ]
+    ]
+  }
+}
