@@ -1,0 +1,74 @@
+{
+  "asset_id": "wiley_hall",
+  "asset_sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+  "scene_name": "Building_wiley_hall",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 238,
+  "mesh_objects": 87,
+  "light_objects": 150,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 63,
+  "packed_images": [
+    "wiley_bulletin_board.png",
+    "wiley_directory.png",
+    "wiley_lobby_sign.png",
+    "wiley_pot_n_derby_sign.png",
+    "wiley_purdue_art.png",
+    "wiley_welcome_transom.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 1218660,
+  "total_faces": 409506,
+  "bounds_min": [
+    -194.9797,
+    -59.6964,
+    -1.15
+  ],
+  "bounds_max": [
+    -100.612,
+    59.7727,
+    11.06
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 1,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [
+    {
+      "obj_a": "WILY_ExtWall_Limestone",
+      "mat_a": "WILY_Limestone",
+      "obj_b": "WILY_IntWall_Plaster",
+      "mat_b": "WILY_Plaster",
+      "dist_mm": 6.0,
+      "area_m2": 0.1155,
+      "uvz": [
+        -43.75,
+        47.6,
+        2.13
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  ],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 2219,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_shaders_nodes": {
+    "WILY_Glass": [
+      "BSDF_GLOSSY",
+      "BSDF_TRANSPARENT",
+      "LIGHT_PATH",
+      "MIX_SHADER",
+      "OUTPUT_MATERIAL"
+    ]
+  }
+}
