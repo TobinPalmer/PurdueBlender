@@ -1,11 +1,19 @@
-"""Rebuild purdue_campus_master.blend cleanly in native Blender 5.3 from modular/manifest.json.
+"""Rebuild purdue_campus_master.blend cleanly in native Blender 5.3 from modular/manifest.json
+and all 18 verified Wave 1-3 Campus Environment, Roads, Vegetation & Realism modules.
 
 Preserves:
-  - Campus Time Sky world, Campus Sunset Sun, Campus Twilight Fill, Campus Sunset Clouds
-  - Linked_Engineering_Mall_Patch (linked from modular/site/engineering_mall_groundwork_patch.blend)
-  - MasterOverride_NorthwesternParkingGarage_PGSC (built cleanly BEFORE linking the 1,940 other libraries so EXACT boolean takes <0.5s!)
+  - Campus Time Sky world, Campus Sunset Sun
+  - MasterOverride_NorthwesternParkingGarage_PGSC (built cleanly BEFORE linking other libraries so EXACT boolean takes <0.5s!)
   - All 110 detailed buildings via Placement_<id> collection-instance empties at manifest placement_origin_xy_m
-  - All non-superseded, non-excluded site & massing assets linked directly via portable //modular/... relative paths
+  - All non-superseded, non-excluded massing buildings linked directly via portable //modular/... relative paths
+  - Wave 1-3 Site Realism System (18 verified modules, 100% linked via portable //modular/site/... POSIX paths):
+      * Site_00_Terrain_Wabash: campus_terrain.blend (Terrain_Campus_Wabash)
+      * Site_01_Roads_Corridors: all 5 verified road & parking corridors
+      * Site_02_Campus_Precincts: all 12 verified Wave 2 & Wave 3 precincts
+  - Site_03_Preserved_Fountains_And_Landmarks: ONLY preserved Engineering Fountain, Loeb Fountain /
+    Founders Park, MSEE-to-EE Skybridge, and Cam_* camera objects linked from //modular/site/campus_site.blend
+    (retiring all legacy crude terrain/road/bridge/sidewalk/plaza meshes and legacy Linked_Engineering_Mall_Patch
+    without mutating modular/site/campus_site.blend!)
   - Refreshes modular/manifest.json, modular/verification.json, and audit/master_sync_10_of_10_2026-12-07.json
 """
 import bpy
@@ -105,6 +113,45 @@ SUPERSEDED = {
     "massing_northwestern_parking_garage_979f1a2",
 }
 
+# 18 Verified Wave 1-3 Campus Environment, Roads, Vegetation & Realism Modules
+SITE_TERRAIN_MODULES = [
+    ("terrain_campus_wabash", "site/terrain/campus_terrain.blend", "Terrain_Campus_Wabash"),
+]
+
+SITE_ROAD_MODULES = [
+    ("roads_mitch_daniels_state", "site/roads/roads_mitch_daniels_state.blend", "Roads_Mitch_Daniels_State"),
+    ("roads_central_ns", "site/roads/roads_central_ns.blend", "Roads_Central_NS"),
+    ("roads_stadium_northwestern", "site/roads/roads_stadium_northwestern.blend", "Roads_Stadium_Northwestern"),
+    ("roads_west_south", "site/roads/roads_west_south.blend", "Roads_West_South"),
+    ("roads_parking_service", "site/roads/roads_parking_service.blend", "Roads_Parking_Service"),
+]
+
+SITE_PRECINCT_MODULES = [
+    ("precinct_centennial_walc", "site/precincts/precinct_centennial_walc.blend", "Precinct_Centennial_WALC"),
+    ("precinct_engineering_mall", "site/precincts/precinct_engineering_mall.blend", "Precinct_Engineering_Mall"),
+    ("precinct_memorial_mall_union", "site/precincts/precinct_memorial_mall_union.blend", "Precinct_Memorial_Mall_Union"),
+    ("precinct_third_street_promenade", "site/precincts/precinct_third_street_promenade.blend", "Precinct_Third_Street_Promenade"),
+    ("precinct_north_athletics", "site/precincts/precinct_north_athletics.blend", "Precinct_North_Athletics"),
+    ("precinct_south_campus_ag", "site/precincts/precinct_south_campus_ag.blend", "Precinct_South_Campus_Ag"),
+    ("precinct_west_academic_beering", "site/precincts/precinct_west_academic_beering.blend", "Precinct_West_Academic_Beering"),
+    ("precinct_west_res_corec", "site/precincts/precinct_west_res_corec.blend", "Precinct_West_Res_CoRec"),
+    ("precinct_north_central_quads", "site/precincts/precinct_north_central_quads.blend", "Precinct_North_Central_Quads"),
+    ("precinct_discovery_park", "site/precincts/precinct_discovery_park.blend", "Precinct_Discovery_Park"),
+    ("precinct_chauncey_riverfront", "site/precincts/precinct_chauncey_riverfront.blend", "Precinct_Chauncey_Riverfront"),
+    ("precinct_slayter_north_res", "site/precincts/precinct_slayter_north_res.blend", "Precinct_Slayter_North_Res"),
+]
+
+PRESERVED_LEGACY_SITE_PREFIXES = (
+    "Engineering_Fountain",
+    "EngFountain_",
+    "Fountain_",
+    "Loeb",
+    "FoundersPark_",
+    "MSEE_to_EE_Skybridge",
+    "Skybridge_",
+    "Cam_",
+)
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -187,7 +234,8 @@ if pgsc_rec and pgsc_rec.get("kind") == "detailed" and garage_rec:
 
 # 2. Add clean Campus Time Sky world + Sunset/Daylight lighting (matching master lighting)
 world = bpy.data.worlds.new("Campus Time Sky")
-world.use_nodes = True
+if getattr(world, "node_tree", None) is None:
+    world.use_nodes = True
 nt = world.node_tree
 nt.nodes.clear()
 bg = nt.nodes.new("ShaderNodeBackground")
@@ -208,38 +256,23 @@ sun_obj = bpy.data.objects.new("Campus Sunset Sun", sun_data)
 sun_obj.rotation_euler = (0.95, 0.15, 0.78)
 root_collection.objects.link(sun_obj)
 
-# 3. Link Engineering Mall Groundwork Patch cleanly if present
-eng_patch_path = MODULAR / "site" / "engineering_mall_groundwork_patch.blend"
-if eng_patch_path.is_file():
-    with bpy.data.libraries.load(str(eng_patch_path), link=True) as (src, dst):
-        if src.collections:
-            dst.collections = [src.collections[0]]
-    if dst.collections and dst.collections[0] is not None:
-        patch_col = bpy.data.collections.new("Linked_Engineering_Mall_Patch")
-        root_collection.children.link(patch_col)
-        inst = bpy.data.objects.new("Engineering_Mall_Groundwork_Patch_Instance", None)
-        inst.instance_type = "COLLECTION"
-        inst.instance_collection = dst.collections[0]
-        patch_col.objects.link(inst)
-        log(f"Linked Engineering Mall Groundwork Patch: {dst.collections[0].name}")
-
-# 4. Save temporary root master NOW so relative=True links resolve directly relative to ROOT!
+# 3. Save temporary root master NOW so relative=True links resolve directly relative to ROOT!
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "purdue_campus_master_building_53.blend"))
 
-# 5. Link all active manifest assets (site, detailed via Placement_<id>, non-superseded massing)
+# 4. Link all active manifest building assets FIRST (before attaching 26k+ site instances to scene depsgraph!)
+errors = []
 active_assets = []
 for a in manifest["assets"]:
     aid = a["id"]
     kind = a.get("kind")
-    if aid in excluded_ids:
+    if aid in excluded_ids or kind == "site":
         continue
     if kind == "massing" and (aid in SUPERSEDED or (a.get("master_visibility") or "").startswith("superseded")):
         continue
     active_assets.append(a)
 
-log(f"Linking {len(active_assets)} active manifest assets (detailed={len(detailed)})...")
+log(f"Linking {len(active_assets)} active manifest building assets (detailed={len(detailed)})...")
 linked_cols = {}
-errors = []
 for idx, rec in enumerate(active_assets):
     aid = rec["id"]
     fpath = (MODULAR / rec["file"]).resolve()
@@ -280,12 +313,76 @@ for idx, rec in enumerate(active_assets):
     if (idx + 1) % 250 == 0 or (idx + 1) == len(active_assets):
         log(f"  Linked {idx+1}/{len(active_assets)} (errors={len(errors)})")
 
+# 5. Now link ALL 18 verified Wave 1-3 Site Realism Modules (retiring legacy Linked_Engineering_Mall_Patch!)
+site_modules_linked = []
+
+def link_site_group(group_col_name: str, specs: list[tuple[str, str, str]]) -> None:
+    g_col = bpy.data.collections.new(group_col_name)
+    for mod_id, rel_file, col_name in specs:
+        fpath = (MODULAR / rel_file).resolve()
+        if not fpath.is_file():
+            errors.append(f"Missing verified site module {mod_id}: {rel_file}")
+            continue
+        with bpy.data.libraries.load(str(fpath), link=True, relative=True) as (src, dst):
+            if col_name not in src.collections:
+                errors.append(f"Missing collection {col_name} in {rel_file}")
+                continue
+            dst.collections = [col_name]
+        col = dst.collections[0]
+        if col is None:
+            errors.append(f"Null collection for site module {mod_id}")
+            continue
+        inst = bpy.data.objects.new(f"SiteModule_{mod_id}", None)
+        inst.instance_type = "COLLECTION"
+        inst.instance_collection = col
+        inst["site_module_id"] = mod_id
+        inst["linked_library"] = rel_file
+        g_col.objects.link(inst)
+        site_modules_linked.append({
+            "module_id": mod_id,
+            "file": rel_file,
+            "collection": col_name,
+            "group_collection": group_col_name,
+            "sha256": sha256_file(fpath),
+        })
+    root_collection.children.link(g_col)
+    log(f"Linked {group_col_name}: {len(specs)} modules")
+
+link_site_group("Site_00_Terrain_Wabash", SITE_TERRAIN_MODULES)
+link_site_group("Site_01_Roads_Corridors", SITE_ROAD_MODULES)
+link_site_group("Site_02_Campus_Precincts", SITE_PRECINCT_MODULES)
+
+# 5B. Link ONLY preserved landmark & camera objects from legacy modular/site/campus_site.blend
+#     WITHOUT mutating campus_site.blend and WITHOUT bringing in any legacy crude ground/road/bridge/plaza meshes!
+preserved_col = bpy.data.collections.new("Site_03_Preserved_Fountains_And_Landmarks")
+legacy_site_path = (MODULAR / "site" / "campus_site.blend").resolve()
+preserved_legacy_names = []
+excluded_legacy_names = []
+if legacy_site_path.is_file():
+    with bpy.data.libraries.load(str(legacy_site_path), link=True, relative=True) as (src, dst):
+        keep = [n for n in src.objects if n.startswith(PRESERVED_LEGACY_SITE_PREFIXES)]
+        excluded_legacy_names = [n for n in src.objects if not n.startswith(PRESERVED_LEGACY_SITE_PREFIXES)]
+        dst.objects = keep
+    for ob in dst.objects:
+        if ob is not None:
+            preserved_col.objects.link(ob)
+            preserved_legacy_names.append(ob.name)
+    root_collection.children.link(preserved_col)
+    log(
+        f"Linked Site_03_Preserved_Fountains_And_Landmarks: {len(preserved_legacy_names)} preserved objects "
+        f"(excluded {len(excluded_legacy_names)} legacy crude ground/road/bridge/plaza/light objects)"
+    )
+else:
+    errors.append("Missing legacy campus_site.blend for preserved fountains/cameras.")
+
 # 6. Refresh counts/bounds for all 35 verified 10/10 buildings & all detailed assets
 fin_dir = ROOT / "finished_buildings"
 fin_ids = sorted(d.name for d in fin_dir.iterdir() if d.is_dir())
 log(f"Auditing all {len(fin_ids)} verified 10/10 buildings...")
 synced_records = []
 for bid in fin_ids:
+    if bid in excluded_ids:
+        continue
     rec = asset_by_id.get(bid)
     col = linked_cols.get(bid)
     if rec is None or col is None:
@@ -358,7 +455,7 @@ if errors:
     raise RuntimeError("Master rebuild failed: " + "; ".join(errors[:10]))
 
 log("Saving purdue_campus_master.blend...")
-bpy.ops.wm.save_as_mainfile(filepath=str(MASTER_PATH))
+bpy.ops.wm.save_as_mainfile(filepath=str(MASTER_PATH), relative_remap=False)
 tmp_file = ROOT / "purdue_campus_master_building_53.blend"
 if tmp_file.exists():
     tmp_file.unlink()
@@ -375,6 +472,7 @@ verification = {
     "status": "PASS",
     "date": date.today().isoformat(),
     "blender_version": bpy.app.version_string,
+    "master_blend_sha256": sha256_file(MASTER_PATH),
     "asset_count": len(manifest["assets"]),
     "building_count": sum(a.get("kind") != "site" for a in manifest["assets"]),
     "detailed_asset_count": len(detailed),
@@ -382,6 +480,17 @@ verification = {
     "library_count": len(bpy.data.libraries),
     "missing_library_count": len(missing_libs),
     "verified_10_of_10_integrated_count": len(synced_records),
+    "site_realism_modules_linked": len(site_modules_linked),
+    "site_realism_collections": [
+        "Site_00_Terrain_Wabash",
+        "Site_01_Roads_Corridors",
+        "Site_02_Campus_Precincts",
+        "Site_03_Preserved_Fountains_And_Landmarks",
+    ],
+    "site_realism_modules": site_modules_linked,
+    "preserved_legacy_site_objects_count": len(preserved_legacy_names),
+    "excluded_legacy_site_objects_count": len(excluded_legacy_names),
+    "legacy_engineering_mall_patch_retired": True,
     "pgsc_garage_master_override": {
         "collection": "MasterOverride_NorthwesternParkingGarage_PGSC" if pgsc_ok else None,
         "status": "PASS" if pgsc_ok else "MISSING",
@@ -394,5 +503,8 @@ audit_report = dict(verification)
 audit_report["buildings_10_of_10"] = synced_records
 (ROOT / "audit" / "master_sync_10_of_10_2026-12-07.json").write_text(json.dumps(audit_report, indent=2), encoding="utf-8")
 
-log(f"COMPLETE! Saved {MASTER_PATH.name} ({MASTER_PATH.stat().st_size:,} B), libs={len(bpy.data.libraries)}, 10/10s={len(synced_records)}")
+log(
+    f"COMPLETE! Saved {MASTER_PATH.name} ({MASTER_PATH.stat().st_size:,} B, SHA-256 {verification['master_blend_sha256'][:16]}...), "
+    f"libs={len(bpy.data.libraries)}, site_modules={len(site_modules_linked)}/18, 10/10s={len(synced_records)}"
+)
 print(json.dumps(verification, indent=2), flush=True)

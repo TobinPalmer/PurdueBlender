@@ -2,13 +2,152 @@
   "status": "PASS",
   "date": "2026-12-08",
   "blender_version": "5.3.0",
+  "master_blend_sha256": "49db8342bfc47cd4a9f52a572f8e4e49de665667730986198c379b27817ac6ff",
   "asset_count": 1994,
   "building_count": 1993,
   "detailed_asset_count": 110,
   "master_placement_markers": 110,
-  "library_count": 837,
+  "library_count": 858,
   "missing_library_count": 0,
-  "verified_10_of_10_integrated_count": 76,
+  "verified_10_of_10_integrated_count": 79,
+  "site_realism_modules_linked": 18,
+  "site_realism_collections": [
+    "Site_00_Terrain_Wabash",
+    "Site_01_Roads_Corridors",
+    "Site_02_Campus_Precincts",
+    "Site_03_Preserved_Fountains_And_Landmarks"
+  ],
+  "site_realism_modules": [
+    {
+      "module_id": "terrain_campus_wabash",
+      "file": "site/terrain/campus_terrain.blend",
+      "collection": "Terrain_Campus_Wabash",
+      "group_collection": "Site_00_Terrain_Wabash",
+      "sha256": "3acda3cd0f32cebb11207fa5e787ec1897e35b5c86a6a4a76e04b06333f0e967"
+    },
+    {
+      "module_id": "roads_mitch_daniels_state",
+      "file": "site/roads/roads_mitch_daniels_state.blend",
+      "collection": "Roads_Mitch_Daniels_State",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "83acf9620db1e22bb56cafd6ff34a76a82f395094932774f32b101249536b96d"
+    },
+    {
+      "module_id": "roads_central_ns",
+      "file": "site/roads/roads_central_ns.blend",
+      "collection": "Roads_Central_NS",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25"
+    },
+    {
+      "module_id": "roads_stadium_northwestern",
+      "file": "site/roads/roads_stadium_northwestern.blend",
+      "collection": "Roads_Stadium_Northwestern",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "a1b8b7152e60dd6cfa46c92e9b5b9f75f60c701f885729799625068cc59c01f0"
+    },
+    {
+      "module_id": "roads_west_south",
+      "file": "site/roads/roads_west_south.blend",
+      "collection": "Roads_West_South",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "08a40351b9fb559dc5a09e0906bd63add70d8cc6e8f139d0f01158b356b4b1ff"
+    },
+    {
+      "module_id": "roads_parking_service",
+      "file": "site/roads/roads_parking_service.blend",
+      "collection": "Roads_Parking_Service",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "3ac3de5469ecf0ed3b040b3490a4ecb086eb05837f32e5e5af11fc3eac8aa31a"
+    },
+    {
+      "module_id": "precinct_centennial_walc",
+      "file": "site/precincts/precinct_centennial_walc.blend",
+      "collection": "Precinct_Centennial_WALC",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a"
+    },
+    {
+      "module_id": "precinct_engineering_mall",
+      "file": "site/precincts/precinct_engineering_mall.blend",
+      "collection": "Precinct_Engineering_Mall",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749"
+    },
+    {
+      "module_id": "precinct_memorial_mall_union",
+      "file": "site/precincts/precinct_memorial_mall_union.blend",
+      "collection": "Precinct_Memorial_Mall_Union",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2"
+    },
+    {
+      "module_id": "precinct_third_street_promenade",
+      "file": "site/precincts/precinct_third_street_promenade.blend",
+      "collection": "Precinct_Third_Street_Promenade",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74"
+    },
+    {
+      "module_id": "precinct_north_athletics",
+      "file": "site/precincts/precinct_north_athletics.blend",
+      "collection": "Precinct_North_Athletics",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "c298111c02fa8f1faf3905ebc30c7a4bf6b6a264a8e6845c9a847851bc2b2a78"
+    },
+    {
+      "module_id": "precinct_south_campus_ag",
+      "file": "site/precincts/precinct_south_campus_ag.blend",
+      "collection": "Precinct_South_Campus_Ag",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "5d908a20567cfebc9fdf93daf78ca21c11aacae911ff5b88b233130b8fdb93b5"
+    },
+    {
+      "module_id": "precinct_west_academic_beering",
+      "file": "site/precincts/precinct_west_academic_beering.blend",
+      "collection": "Precinct_West_Academic_Beering",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570"
+    },
+    {
+      "module_id": "precinct_west_res_corec",
+      "file": "site/precincts/precinct_west_res_corec.blend",
+      "collection": "Precinct_West_Res_CoRec",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3"
+    },
+    {
+      "module_id": "precinct_north_central_quads",
+      "file": "site/precincts/precinct_north_central_quads.blend",
+      "collection": "Precinct_North_Central_Quads",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "885136044c07b9e109a0a0076625a1c2ce10304decdb5ce5c074c734ebc32cec"
+    },
+    {
+      "module_id": "precinct_discovery_park",
+      "file": "site/precincts/precinct_discovery_park.blend",
+      "collection": "Precinct_Discovery_Park",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701"
+    },
+    {
+      "module_id": "precinct_chauncey_riverfront",
+      "file": "site/precincts/precinct_chauncey_riverfront.blend",
+      "collection": "Precinct_Chauncey_Riverfront",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7"
+    },
+    {
+      "module_id": "precinct_slayter_north_res",
+      "file": "site/precincts/precinct_slayter_north_res.blend",
+      "collection": "Precinct_Slayter_North_Res",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e"
+    }
+  ],
+  "preserved_legacy_site_objects_count": 264,
+  "excluded_legacy_site_objects_count": 23,
+  "legacy_engineering_mall_patch_retired": true,
   "pgsc_garage_master_override": {
     "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
     "status": "PASS"

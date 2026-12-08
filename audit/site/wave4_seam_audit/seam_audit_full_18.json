@@ -1,0 +1,644 @@
+{
+  "tool": "audit_campus_site_seams.py",
+  "checked_at_utc": "2026-12-08T19:43:19Z",
+  "modules": {
+    "terrain": {
+      "file": "modular/site/terrain/campus_terrain.blend",
+      "exists": true,
+      "expected_collection": "Terrain_Campus_Wabash",
+      "linked_collection": "Terrain_Campus_Wabash",
+      "sha256": "3acda3cd0f32cebb11207fa5e787ec1897e35b5c86a6a4a76e04b06333f0e967",
+      "file_size_bytes": 2488807,
+      "static_meshes": 7,
+      "static_faces": 97288,
+      "linked_instances": 0,
+      "mesh_bounds_xy_m": [
+        -1600.0,
+        2400.0,
+        -1620.0,
+        1812.0
+      ],
+      "boundary_overshoot_m": null,
+      "overshoot_meshes": []
+    },
+    "roads": {
+      "roads_mitch_daniels_state": {
+        "file": "modular/site/roads/roads_mitch_daniels_state.blend",
+        "exists": true,
+        "expected_collection": "Roads_Mitch_Daniels_State",
+        "linked_collection": "Roads_Mitch_Daniels_State",
+        "sha256": "83acf9620db1e22bb56cafd6ff34a76a82f395094932774f32b101249536b96d",
+        "file_size_bytes": 2043211,
+        "static_meshes": 13,
+        "static_faces": 67732,
+        "linked_instances": 808,
+        "mesh_bounds_xy_m": [
+          -1500.089,
+          1909.862,
+          -1254.485,
+          1203.441
+        ],
+        "boundary_overshoot_m": null,
+        "overshoot_meshes": []
+      },
+      "roads_central_ns": {
+        "file": "modular/site/roads/roads_central_ns.blend",
+        "exists": true,
+        "expected_collection": "Roads_Central_NS",
+        "linked_collection": "Roads_Central_NS",
+        "sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25",
+        "file_size_bytes": 2260017,
+        "static_meshes": 9,
+        "static_faces": 83540,
+        "linked_instances": 576,
+        "mesh_bounds_xy_m": [
+          -671.892,
+          908.696,
+          -1253.458,
+          1202.703
+        ],
+        "boundary_overshoot_m": null,
+        "overshoot_meshes": []
+      },
+      "roads_stadium_northwestern": {
+        "file": "modular/site/roads/roads_stadium_northwestern.blend",
+        "exists": true,
+        "expected_collection": "Roads_Stadium_Northwestern",
+        "linked_collection": "Roads_Stadium_Northwestern",
+        "sha256": "a1b8b7152e60dd6cfa46c92e9b5b9f75f60c701f885729799625068cc59c01f0",
+        "file_size_bytes": 2356018,
+        "static_meshes": 18,
+        "static_faces": 53652,
+        "linked_instances": 504,
+        "mesh_bounds_xy_m": [
+          -1539.227,
+          1751.5,
+          -437.656,
+          1703.251
+        ],
+        "boundary_overshoot_m": null,
+        "overshoot_meshes": []
+      },
+      "roads_west_south": {
+        "file": "modular/site/roads/roads_west_south.blend",
+        "exists": true,
+        "expected_collection": "Roads_West_South",
+        "linked_collection": "Roads_West_South",
+        "sha256": "08a40351b9fb559dc5a09e0906bd63add70d8cc6e8f139d0f01158b356b4b1ff",
+        "file_size_bytes": 2218605,
+        "static_meshes": 3,
+        "static_faces": 69065,
+        "linked_instances": 701,
+        "mesh_bounds_xy_m": [
+          -1503.955,
+          1902.097,
+          -1253.122,
+          1200.478
+        ],
+        "boundary_overshoot_m": null,
+        "overshoot_meshes": []
+      },
+      "roads_parking_service": {
+        "file": "modular/site/roads/roads_parking_service.blend",
+        "exists": true,
+        "expected_collection": "Roads_Parking_Service",
+        "linked_collection": "Roads_Parking_Service",
+        "sha256": "3ac3de5469ecf0ed3b040b3490a4ecb086eb05837f32e5e5af11fc3eac8aa31a",
+        "file_size_bytes": 5552626,
+        "static_meshes": 15,
+        "static_faces": 115544,
+        "linked_instances": 1772,
+        "mesh_bounds_xy_m": [
+          -1504.201,
+          1903.332,
+          -1266.336,
+          1242.9
+        ],
+        "boundary_overshoot_m": null,
+        "overshoot_meshes": []
+      }
+    },
+    "precincts": {
+      "precinct_centennial_walc": {
+        "file": "modular/site/precincts/precinct_centennial_walc.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Centennial_WALC",
+        "linked_collection": "Precinct_Centennial_WALC",
+        "sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a",
+        "file_size_bytes": 495867,
+        "static_meshes": 4,
+        "static_faces": 13475,
+        "linked_instances": 1149,
+        "mesh_bounds_xy_m": [
+          -161.262,
+          278.549,
+          -131.337,
+          91.376
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 1.2623,
+          "east_m": 0.0,
+          "south_m": 1.3371,
+          "north_m": 1.3762,
+          "max_m": 1.3762
+        },
+        "overshoot_meshes": [
+          {
+            "object": "OSM_Walkways_And_Cycleways",
+            "max_overshoot_m": 1.3762,
+            "west_m": 1.2623,
+            "east_m": 0.0,
+            "south_m": 1.3371,
+            "north_m": 1.3762
+          }
+        ],
+        "declared_bounds_xy_m": [
+          -160.0,
+          280.0,
+          -130.0,
+          90.0
+        ]
+      },
+      "precinct_engineering_mall": {
+        "file": "modular/site/precincts/precinct_engineering_mall.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Engineering_Mall",
+        "linked_collection": "Precinct_Engineering_Mall",
+        "sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749",
+        "file_size_bytes": 919965,
+        "static_meshes": 12,
+        "static_faces": 32801,
+        "linked_instances": 1215,
+        "mesh_bounds_xy_m": [
+          -160.0,
+          275.317,
+          90.0,
+          380.0
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -160.0,
+          280.0,
+          90.0,
+          380.0
+        ]
+      },
+      "precinct_memorial_mall_union": {
+        "file": "modular/site/precincts/precinct_memorial_mall_union.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Memorial_Mall_Union",
+        "linked_collection": "Precinct_Memorial_Mall_Union",
+        "sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2",
+        "file_size_bytes": 1235040,
+        "static_meshes": 6,
+        "static_faces": 43148,
+        "linked_instances": 1768,
+        "mesh_bounds_xy_m": [
+          -160.0,
+          279.476,
+          -370.0,
+          -130.002
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -160.0,
+          280.0,
+          -370.0,
+          -130.0
+        ]
+      },
+      "precinct_third_street_promenade": {
+        "file": "modular/site/precincts/precinct_third_street_promenade.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Third_Street_Promenade",
+        "linked_collection": "Precinct_Third_Street_Promenade",
+        "sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74",
+        "file_size_bytes": 411644,
+        "static_meshes": 6,
+        "static_faces": 9697,
+        "linked_instances": 1278,
+        "mesh_bounds_xy_m": [
+          -700.0,
+          -160.005,
+          -130.0,
+          89.995
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -700.0,
+          -160.0,
+          -130.0,
+          90.0
+        ]
+      },
+      "precinct_north_athletics": {
+        "file": "modular/site/precincts/precinct_north_athletics.blend",
+        "exists": true,
+        "expected_collection": "Precinct_North_Athletics",
+        "linked_collection": "Precinct_North_Athletics",
+        "sha256": "c298111c02fa8f1faf3905ebc30c7a4bf6b6a264a8e6845c9a847851bc2b2a78",
+        "file_size_bytes": 718135,
+        "static_meshes": 16,
+        "static_faces": 15418,
+        "linked_instances": 2433,
+        "mesh_bounds_xy_m": [
+          -701.324,
+          281.439,
+          379.022,
+          1200.903
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 1.324,
+          "east_m": 1.4385,
+          "south_m": 0.9783,
+          "north_m": 0.9031,
+          "max_m": 1.4385
+        },
+        "overshoot_meshes": [
+          {
+            "object": "NA_Concrete_Promenades_Walks",
+            "max_overshoot_m": 1.4385,
+            "west_m": 1.324,
+            "east_m": 1.4385,
+            "south_m": 0.9783,
+            "north_m": 0.9031
+          },
+          {
+            "object": "NA_Concrete_Plazas_ExposedAgg",
+            "max_overshoot_m": 0.6517,
+            "west_m": 0.6482,
+            "east_m": 0.0,
+            "south_m": 0.0,
+            "north_m": 0.6517
+          },
+          {
+            "object": "NA_Asphalt_Cycleways",
+            "max_overshoot_m": 0.9494,
+            "west_m": 0.0377,
+            "east_m": 0.0,
+            "south_m": 0.9494,
+            "north_m": 0.0
+          }
+        ],
+        "declared_bounds_xy_m": [
+          -700.0,
+          280.0,
+          380.0,
+          1200.0
+        ]
+      },
+      "precinct_south_campus_ag": {
+        "file": "modular/site/precincts/precinct_south_campus_ag.blend",
+        "exists": true,
+        "expected_collection": "Precinct_South_Campus_Ag",
+        "linked_collection": "Precinct_South_Campus_Ag",
+        "sha256": "5d908a20567cfebc9fdf93daf78ca21c11aacae911ff5b88b233130b8fdb93b5",
+        "file_size_bytes": 964120,
+        "static_meshes": 5,
+        "static_faces": 22961,
+        "linked_instances": 3634,
+        "mesh_bounds_xy_m": [
+          -701.291,
+          280.988,
+          -1250.71,
+          -368.785
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 1.2911,
+          "east_m": 0.9884,
+          "south_m": 0.7097,
+          "north_m": 1.2148,
+          "max_m": 1.2911
+        },
+        "overshoot_meshes": [
+          {
+            "object": "SouthAg_OSM_Walkways",
+            "max_overshoot_m": 1.2911,
+            "west_m": 1.2911,
+            "east_m": 0.9884,
+            "south_m": 0.7097,
+            "north_m": 1.2148
+          }
+        ],
+        "declared_bounds_xy_m": [
+          -700.0,
+          280.0,
+          -1250.0,
+          -370.0
+        ]
+      },
+      "precinct_west_academic_beering": {
+        "file": "modular/site/precincts/precinct_west_academic_beering.blend",
+        "exists": true,
+        "expected_collection": "Precinct_West_Academic_Beering",
+        "linked_collection": "Precinct_West_Academic_Beering",
+        "sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570",
+        "file_size_bytes": 455486,
+        "static_meshes": 4,
+        "static_faces": 11897,
+        "linked_instances": 1270,
+        "mesh_bounds_xy_m": [
+          -699.98,
+          -160.05,
+          -369.98,
+          -130.05
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -700.0,
+          -160.0,
+          -370.0,
+          -130.0
+        ]
+      },
+      "precinct_west_res_corec": {
+        "file": "modular/site/precincts/precinct_west_res_corec.blend",
+        "exists": true,
+        "expected_collection": "Precinct_West_Res_CoRec",
+        "linked_collection": "Precinct_West_Res_CoRec",
+        "sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3",
+        "file_size_bytes": 1056595,
+        "static_meshes": 17,
+        "static_faces": 24790,
+        "linked_instances": 2997,
+        "mesh_bounds_xy_m": [
+          -1500.0,
+          -700.005,
+          -370.0,
+          379.995
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -1500.0,
+          -700.0,
+          -370.0,
+          380.0
+        ]
+      },
+      "precinct_north_central_quads": {
+        "file": "modular/site/precincts/precinct_north_central_quads.blend",
+        "exists": true,
+        "expected_collection": "Precinct_North_Central_Quads",
+        "linked_collection": "Precinct_North_Central_Quads",
+        "sha256": "885136044c07b9e109a0a0076625a1c2ce10304decdb5ce5c074c734ebc32cec",
+        "file_size_bytes": 888130,
+        "static_meshes": 11,
+        "static_faces": 32648,
+        "linked_instances": 778,
+        "mesh_bounds_xy_m": [
+          -700.0,
+          -160.0,
+          90.0,
+          380.0
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -700.0,
+          -160.0,
+          90.0,
+          380.0
+        ]
+      },
+      "precinct_discovery_park": {
+        "file": "modular/site/precincts/precinct_discovery_park.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Discovery_Park",
+        "linked_collection": "Precinct_Discovery_Park",
+        "sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701",
+        "file_size_bytes": 810791,
+        "static_meshes": 6,
+        "static_faces": 19017,
+        "linked_instances": 2511,
+        "mesh_bounds_xy_m": [
+          -1500.0,
+          -700.002,
+          -1249.8,
+          -370.002
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -1500.0,
+          -700.0,
+          -1250.0,
+          -370.0
+        ]
+      },
+      "precinct_chauncey_riverfront": {
+        "file": "modular/site/precincts/precinct_chauncey_riverfront.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Chauncey_Riverfront",
+        "linked_collection": "Precinct_Chauncey_Riverfront",
+        "sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7",
+        "file_size_bytes": 1051407,
+        "static_meshes": 4,
+        "static_faces": 21852,
+        "linked_instances": 1464,
+        "mesh_bounds_xy_m": [
+          280.0,
+          1900.0,
+          -1250.0,
+          1200.0
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          280.0,
+          1900.0,
+          -1250.0,
+          1200.0
+        ]
+      },
+      "precinct_slayter_north_res": {
+        "file": "modular/site/precincts/precinct_slayter_north_res.blend",
+        "exists": true,
+        "expected_collection": "Precinct_Slayter_North_Res",
+        "linked_collection": "Precinct_Slayter_North_Res",
+        "sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e",
+        "file_size_bytes": 912563,
+        "static_meshes": 6,
+        "static_faces": 23461,
+        "linked_instances": 1338,
+        "mesh_bounds_xy_m": [
+          -1500.0,
+          -700.002,
+          380.0,
+          1199.998
+        ],
+        "boundary_overshoot_m": {
+          "west_m": 0.0,
+          "east_m": 0.0,
+          "south_m": 0.0,
+          "north_m": 0.0,
+          "max_m": 0.0
+        },
+        "overshoot_meshes": [],
+        "declared_bounds_xy_m": [
+          -1500.0,
+          -700.0,
+          380.0,
+          1200.0
+        ]
+      }
+    }
+  },
+  "summary": {
+    "modules_expected": 18,
+    "modules_present": 18,
+    "modules_missing": [],
+    "total_static_meshes": 162,
+    "total_static_faces": 757986,
+    "total_linked_instances": 26196,
+    "unique_libraries_loaded": 21,
+    "broken_or_missing_libraries": [],
+    "precincts_with_boundary_overshoot": 3,
+    "pairwise_precinct_overlaps": [
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_engineering_mall",
+        "overlap_x_m": 435.317,
+        "overlap_y_m": 1.376
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_memorial_mall_union",
+        "overlap_x_m": 438.549,
+        "overlap_y_m": 1.335
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_third_street_promenade",
+        "overlap_x_m": 1.257,
+        "overlap_y_m": 219.995
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_west_academic_beering",
+        "overlap_x_m": 1.212,
+        "overlap_y_m": 1.287
+      },
+      {
+        "precinct_a": "precinct_centennial_walc",
+        "precinct_b": "precinct_north_central_quads",
+        "overlap_x_m": 1.262,
+        "overlap_y_m": 1.376
+      },
+      {
+        "precinct_a": "precinct_engineering_mall",
+        "precinct_b": "precinct_north_athletics",
+        "overlap_x_m": 435.317,
+        "overlap_y_m": 0.978
+      },
+      {
+        "precinct_a": "precinct_memorial_mall_union",
+        "precinct_b": "precinct_south_campus_ag",
+        "overlap_x_m": 439.476,
+        "overlap_y_m": 1.215
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_west_res_corec",
+        "overlap_x_m": 1.319,
+        "overlap_y_m": 0.973
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_north_central_quads",
+        "overlap_x_m": 540.0,
+        "overlap_y_m": 0.978
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_chauncey_riverfront",
+        "overlap_x_m": 1.439,
+        "overlap_y_m": 820.978
+      },
+      {
+        "precinct_a": "precinct_north_athletics",
+        "precinct_b": "precinct_slayter_north_res",
+        "overlap_x_m": 1.322,
+        "overlap_y_m": 819.998
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_west_academic_beering",
+        "overlap_x_m": 539.93,
+        "overlap_y_m": 1.195
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_west_res_corec",
+        "overlap_x_m": 1.286,
+        "overlap_y_m": 1.215
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_discovery_park",
+        "overlap_x_m": 1.289,
+        "overlap_y_m": 879.798
+      },
+      {
+        "precinct_a": "precinct_south_campus_ag",
+        "precinct_b": "precinct_chauncey_riverfront",
+        "overlap_x_m": 0.988,
+        "overlap_y_m": 881.215
+      }
+    ],
+    "elapsed_s": 5.49
+  },
+  "rendered_tour_views": []
+}
