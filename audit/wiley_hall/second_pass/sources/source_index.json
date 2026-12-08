@@ -1,0 +1,52 @@
+{
+  "asset_id": "wiley_hall",
+  "rank": 123,
+  "official_name": "Harvey W. Wiley Residence Hall (WILY)",
+  "address": "500 N. Martin Jischke Drive, West Lafayette, IN 47906",
+  "built": "1958 (Purdue Mid-Century Traditional Men's / Co-Ed Residence Hall, twin of Tarkington & Owen Halls; named for Dr. Harvey W. Wiley)",
+  "manifest_contract": {
+    "asset_file": "modular/buildings/wiley_hall.blend",
+    "scene": "Building_wiley_hall",
+    "collection": "Asset_wiley_hall",
+    "root_empty": "AssetRoot_wiley_hall",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [-447.58526611328125, 234.07037353515625],
+    "note": "Master marker sits at placement_origin_xy_m; building local X is centered at -147.426 m (-192.59..-102.26 m) and local Y is centered at +0.030 m (-59.58..+59.64 m) so world = placement_origin + local matches Purdue GIS OBJECTID 290 within <3 cm!"
+  },
+  "gis_feature": {
+    "service": "Purdue Campus GIS Layer 0",
+    "objectid": 290,
+    "bldg_abbr": "WILY",
+    "buildingidlong": 148,
+    "vertices": 72,
+    "local_bounds_xy_m": [[-192.589, -102.263], [-59.577, 59.638]],
+    "span_xy_m": [90.326, 119.215],
+    "principal_angle_deg": -0.105
+  },
+  "lidar_2018_ndhm_heights_m": {
+    "source_tile": "Indiana 2018 5-ft 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif, EPSG:2966)",
+    "west_wing_3f_roof": 10.12,
+    "east_wing_3f_roof": 10.12,
+    "stairwell_tower_parapet": 10.48,
+    "rooftop_mechanical_max": 11.02,
+    "central_commons_roof": 5.68,
+    "nw_tarkington_link_roof": 5.53,
+    "north_service_bumpout_roof": 4.14,
+    "corridor_links_roof": 5.15
+  },
+  "sources": [
+    {"file": "official_wiley_hero_purdue_housing.jpg", "type": "official_photo", "view": "Official Purdue University Residences photo of South-East Entrance Link: smooth buff limestone piers & coping, 3-bay aluminum curtain wall w/ glazed double doors, concrete steps & handrails, WELCOME TO WILEY HALL / Excalibur crest glass graphic, plus coral-red enamel spandrels on both Central Commons (left) & East Residential Wing (right)"},
+    {"file": "sv_01_west_north_link.jpg", "type": "street_view", "date": "2026-04", "pano_id": "MTCxsDOMlW-Ztg5ThCjWqg", "view": "NW all-limestone 1-story+basement Tarkington Connecting Pavilion (Y=+47.6..+59.6, 5.53 m) w/ central 3-bay glazed vestibule + steps and 2+2 flanking stacked awning windows, plus North end of West Residential Wing (2 bays north of North Stairwell)"},
+    {"file": "sv_02_west_center_facade.jpg", "type": "street_view", "date": "2026-04", "pano_id": "czfYxKkFFvKX3nG8MysF5w", "view": "West Facade along N. Martin Jischke Dr (April 2026 leaf-off) showing smooth buff limestone ground/half-basement tier w/ multi-louver windows, 3 brick upper residential floors w/ vibrant coral-salmon enamel spandrels, continuous narrow limestone floor stringcourses, and Center projecting limestone-framed glazed stairwell tower"},
+    {"file": "sv_03_west_south_facade.jpg", "type": "street_view", "date": "2026-04", "pano_id": "-HNA6w-JMc2itDv9AndStA", "view": "West Facade South half (April 2026 leaf-off) showing South projecting glazed stairwell tower, 2 bays south of tower, 10 bays between South & Center towers, limestone parapet coping"},
+    {"file": "sv_04_sw_corner_and_south.jpg", "type": "street_view", "date": "2026-04", "pano_id": "6IIrvSE9UTPGCvQXpjUgTg", "view": "SW Corner oblique (April 2026 leaf-off) confirming 2 symmetric vertical window columns on South end facade of West Wing + South courtyard Central Commons coral-red spandrel ribbon"},
+    {"file": "sv_05_se_corner_and_south.jpg", "type": "street_view", "date": "2009-06", "pano_id": "3ggCuhbhT0g2Vze9A3BRqA", "view": "SE Corner oblique confirming 2 vertical window columns on South end of East Wing + East South stairwell tower"},
+    {"file": "sv_06_east_south_facade.jpg", "type": "street_view", "date": "2009-06", "pano_id": "Ms3YoHn7BNR0SwBFb4FjtQ", "view": "East Facade South stairwell steps, limestone base & russet brick + coral spandrels"},
+    {"file": "sv_07_east_center_facade.jpg", "type": "street_view", "date": "2009-06", "pano_id": "t9N-r2ymH3Mk5F_F_mKNkQ", "view": "East Facade Center clear straight-on view confirming projecting buff-limestone 3-bay full-height glazed stairwell tower rising proud of roof parapet, 4 stacked window tiers (limestone base + 3 coral-spandrel brick floors), concrete steps & rails"},
+    {"file": "sv_08_east_north_and_court.jpg", "type": "street_view", "date": "2009-06", "pano_id": "kW5eIM5pAD7L7m5DD79g_Q", "view": "NE Corner & North entry drive confirming East Wing terminates cleanly at Y=+48.06 m (no NE link)"},
+    {"file": "esri_z19_wiley.jpg", "type": "orthophoto", "view": "Esri World Imagery leaf-off aerial confirming exact H-plan massing, light-gray flat membrane roofs, NW connecting pavilion to Tarkington, 4 enclosed links creating 2 inner courtyards, North parking court, South X-walkway lawn toward Wiley Dining Court, and rooftop penthouses/vents"},
+    {"file": "esri_z19_gis_overlay_wiley.jpg", "type": "gis_overlay", "view": "Exact 72-vertex Purdue GIS OBJECTID 290 footprint registered 1:1 onto Esri aerial"},
+    {"file": "purdue_gis_fid290_wily.json", "type": "gis_footprint", "view": "Exact 72-vertex Purdue GIS OBJECTID 290 geometry & local/world coordinates"},
+    {"file": "ndhm_heights_wiley.json", "type": "lidar_ndhm", "view": "Exact Indiana 2018 5-ft 3DEP LiDAR NDHM roof height matrix across all 15 structural zones of Wiley Hall"}
+  ]
+}

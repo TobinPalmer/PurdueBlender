@@ -1,0 +1,72 @@
+{
+  "sv_west_north": {
+    "pid": "MTCxsDOMlW-Ztg5ThCjWqg",
+    "lat": 40.43006895094846,
+    "lon": -86.92161574476941,
+    "yaw": 1.3338748,
+    "date": "2026-04"
+  },
+  "sv_west_center": {
+    "pid": "czfYxKkFFvKX3nG8MysF5w",
+    "lat": 40.42951789164494,
+    "lon": -86.92163852734953,
+    "yaw": 1.3458697,
+    "date": "2026-04"
+  },
+  "sv_west_south": {
+    "pid": "-HNA6w-JMc2itDv9AndStA",
+    "lat": 40.428959725991604,
+    "lon": -86.92165419992358,
+    "yaw": 1.2806674,
+    "date": "2026-04"
+  },
+  "sv_sw_oblique": {
+    "pid": "6IIrvSE9UTPGCvQXpjUgTg",
+    "lat": 40.42857530719006,
+    "lon": -86.92166727313999,
+    "yaw": 1.1483718,
+    "date": "2026-04"
+  },
+  "sv_east_south": {
+    "pid": "Ms3YoHn7BNR0SwBFb4FjtQ",
+    "lat": 40.42897089191737,
+    "lon": -86.91988698955304,
+    "yaw": 354.7419,
+    "date": "2009-06"
+  },
+  "sv_east_center": {
+    "pid": "t9N-r2ymH3Mk5F_F_mKNkQ",
+    "lat": 40.42951633971413,
+    "lon": -86.91989547598725,
+    "yaw": 355.97333,
+    "date": "2009-06"
+  },
+  "sv_east_north": {
+    "pid": "kW5eIM5pAD7L7m5DD79g_Q",
+    "lat": 40.43007921869339,
+    "lon": -86.91990250978745,
+    "yaw": 356.33475,
+    "date": "2009-06"
+  },
+  "sv_se_oblique": {
+    "pid": "3ggCuhbhT0g2Vze9A3BRqA",
+    "lat": 40.42859742136161,
+    "lon": -86.9198853075569,
+    "yaw": 358.79727,
+    "date": "2009-06"
+  },
+  "sv_south_walk": {
+    "pid": "TA2aERzLepVqnIoTlCdTSA",
+    "lat": 40.428780942595395,
+    "lon": -86.91988209647317,
+    "yaw": 356.38126,
+    "date": "2009-06"
+  },
+  "sv_north_court": {
+    "pid": "B3x3qLBEvdyxuop4j03j3w",
+    "lat": 40.429986921068924,
+    "lon": -86.91990136297227,
+    "yaw": 356.31927,
+    "date": "2009-06"
+  }
+}
