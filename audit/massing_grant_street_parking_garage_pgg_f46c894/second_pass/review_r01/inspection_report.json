@@ -1,0 +1,512 @@
+{
+  "building_id": "massing_grant_street_parking_garage_pgg_f46c894",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend",
+  "asset_sha256": "34b281f5303b171526cb398804d1aa57fa0e2e1190744d2d228d1653682125cc",
+  "scene_name": "Building_massing_grant_street_parking_garage_pgg_f46c894",
+  "scene_match": true,
+  "collection_name": "Asset_massing_grant_street_parking_garage_pgg_f46c894",
+  "root_name": "AssetRoot_massing_grant_street_parking_garage_pgg_f46c894",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 143,
+  "mesh_count": 43,
+  "light_count": 99,
+  "empty_count": 1,
+  "camera_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "total_verts": 102102,
+  "total_faces": 30356,
+  "material_count": 35,
+  "packed_images": [
+    {
+      "name": "PGG_Clearance_Tex",
+      "size": [
+        1024,
+        128
+      ]
+    },
+    {
+      "name": "PGG_ElevatorDir_Tex",
+      "size": [
+        512,
+        320
+      ]
+    },
+    {
+      "name": "PGG_Level_1_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_2_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_3_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_4_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_5_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Monument_Tex",
+      "size": [
+        512,
+        640
+      ]
+    },
+    {
+      "name": "PGG_Sign_Enter_Tex",
+      "size": [
+        512,
+        128
+      ]
+    },
+    {
+      "name": "PGG_Sign_Exit_Tex",
+      "size": [
+        512,
+        128
+      ]
+    },
+    {
+      "name": "PGG_Wayfinding_Tex",
+      "size": [
+        512,
+        128
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      295.1941,
+      372.4524
+    ],
+    "y": [
+      -293.7538,
+      -189.5392
+    ],
+    "z": [
+      -0.28,
+      20.31
+    ],
+    "dx": 77.2583,
+    "dy": 104.2146,
+    "dz": 20.59
+  },
+  "baseline_bounds": {
+    "file": "pgg_baseline.blend",
+    "x": [
+      296.361,
+      371.7464
+    ],
+    "y": [
+      -292.7625,
+      -190.7336
+    ],
+    "z": [
+      -0.16,
+      16.825
+    ]
+  },
+  "sat_diff_material_overlaps": 8,
+  "sat_same_material_overlaps": 22,
+  "diff_samples": [
+    {
+      "obj_a": "PGG_Ext_led_warm",
+      "mat_a": "PGG_Emit_WarmLamp",
+      "obj_b": "PGG_Ext_steel_dark",
+      "mat_b": "PGG_Steel_Dark",
+      "dist_mm": 5.0,
+      "area_m2": 0.0106,
+      "pos_xyz": [
+        299.375,
+        -292.301,
+        4.03
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_led_warm",
+      "mat_a": "PGG_Emit_WarmLamp",
+      "obj_b": "PGG_Ext_steel_dark",
+      "mat_b": "PGG_Steel_Dark",
+      "dist_mm": 5.02,
+      "area_m2": 0.0104,
+      "pos_xyz": [
+        299.351,
+        -292.277,
+        4.1
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_led_warm",
+      "mat_a": "PGG_Emit_WarmLamp",
+      "obj_b": "PGG_Ext_steel_dark",
+      "mat_b": "PGG_Steel_Dark",
+      "dist_mm": 5.02,
+      "area_m2": 0.0104,
+      "pos_xyz": [
+        299.392,
+        -292.317,
+        4.08
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_led_warm",
+      "mat_a": "PGG_Emit_WarmLamp",
+      "obj_b": "PGG_Ext_steel_dark",
+      "mat_b": "PGG_Steel_Dark",
+      "dist_mm": 5.03,
+      "area_m2": 0.0106,
+      "pos_xyz": [
+        299.368,
+        -292.293,
+        4.15
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_steel_dark",
+      "mat_a": "PGG_Steel_Dark",
+      "obj_b": "PGG_Ext_led_warm",
+      "mat_b": "PGG_Emit_WarmLamp",
+      "dist_mm": 5.0,
+      "area_m2": 0.0104,
+      "pos_xyz": [
+        298.986,
+        -190.998,
+        4.1
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_steel_dark",
+      "mat_a": "PGG_Steel_Dark",
+      "obj_b": "PGG_Ext_led_warm",
+      "mat_b": "PGG_Emit_WarmLamp",
+      "dist_mm": 5.01,
+      "area_m2": 0.0106,
+      "pos_xyz": [
+        298.969,
+        -191.014,
+        4.15
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_steel_dark",
+      "mat_a": "PGG_Steel_Dark",
+      "obj_b": "PGG_Ext_led_warm",
+      "mat_b": "PGG_Emit_WarmLamp",
+      "dist_mm": 4.98,
+      "area_m2": 0.0106,
+      "pos_xyz": [
+        298.962,
+        -191.021,
+        4.03
+      ]
+    },
+    {
+      "obj_a": "PGG_Ext_steel_dark",
+      "mat_a": "PGG_Steel_Dark",
+      "obj_b": "PGG_Ext_led_warm",
+      "mat_b": "PGG_Emit_WarmLamp",
+      "dist_mm": 4.99,
+      "area_m2": 0.0104,
+      "pos_xyz": [
+        298.946,
+        -191.037,
+        4.08
+      ]
+    }
+  ],
+  "same_samples": [
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.0211,
+      "pos_xyz": [
+        301.023,
+        -196.142,
+        13.066
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.0239,
+      "pos_xyz": [
+        302.023,
+        -195.008,
+        13.066
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.8557,
+      "pos_xyz": [
+        300.888,
+        -289.167,
+        12.78
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.0211,
+      "pos_xyz": [
+        301.023,
+        -196.142,
+        9.916
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.0239,
+      "pos_xyz": [
+        302.023,
+        -195.008,
+        9.916
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.8557,
+      "pos_xyz": [
+        300.888,
+        -289.167,
+        6.48
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 1.0372,
+      "pos_xyz": [
+        301.202,
+        -287.783,
+        3.616
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.8557,
+      "pos_xyz": [
+        300.888,
+        -289.167,
+        3.616
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.8429,
+      "pos_xyz": [
+        299.997,
+        -194.658,
+        3.616
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.8557,
+      "pos_xyz": [
+        300.888,
+        -289.167,
+        3.33
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.6611,
+      "pos_xyz": [
+        300.655,
+        -194.0,
+        3.33
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.3697,
+      "pos_xyz": [
+        301.023,
+        -196.408,
+        3.616
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.7042,
+      "pos_xyz": [
+        302.023,
+        -195.275,
+        3.616
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.6611,
+      "pos_xyz": [
+        300.655,
+        -194.0,
+        6.48
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 1.2183,
+      "pos_xyz": [
+        301.578,
+        -288.108,
+        6.766
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.7231,
+      "pos_xyz": [
+        300.23,
+        -288.508,
+        6.766
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.6611,
+      "pos_xyz": [
+        300.655,
+        -194.0,
+        9.63
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 1.2183,
+      "pos_xyz": [
+        301.578,
+        -288.108,
+        9.916
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_terrazzo",
+      "mat_a": "PGG_Lobby_Terrazzo",
+      "obj_b": "PGG_Int_terrazzo",
+      "mat_b": "PGG_Lobby_Terrazzo",
+      "dist_mm": 0.0,
+      "area_m2": 0.7231,
+      "pos_xyz": [
+        300.23,
+        -288.508,
+        9.916
+      ]
+    },
+    {
+      "obj_a": "PGG_Int_plaster",
+      "mat_a": "PGG_Lobby_Plaster",
+      "obj_b": "PGG_Int_plaster",
+      "mat_b": "PGG_Lobby_Plaster",
+      "dist_mm": 0.0,
+      "area_m2": 0.6611,
+      "pos_xyz": [
+        300.655,
+        -194.0,
+        12.78
+      ]
+    }
+  ],
+  "exterior_glazing_tris_checked": 18,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
