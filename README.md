@@ -6,12 +6,12 @@
 
 ### Continue 10/10 Building Upgrades (Exterior + Interior)
 ```text
-Pull origin/master, check README.md and AGENT.md, and spawn parallel Gemini subagents (builders and independent visual verifiers, never SOL agents) to upgrade the next remaining buildings assigned to Tobin [or Rossen] to an independently verified 10.0/10.0 on both exterior and interior. For each building that reaches 10/10, save its curated exterior and interior renders into finished_buildings/<building_id>/ and run python3 scripts/update_readme_10_of_10.py to update the README.md tables. Commit and push every substantive checkpoint and 10/10 completion immediately to origin/master, rotating subagents onto the next remaining buildings until all are done.
+Pull origin/master, check README.md and AGENT.md, and spawn parallel Gemini subagents (builders and independent visual verifiers, never SOL agents) to upgrade the next remaining buildings assigned to Tobin [or Tobin Mac / Rossen] to an independently verified 10.0/10.0 on both exterior and interior. For each building that reaches 10/10, save its curated exterior and interior renders into finished_buildings/<building_id>/ and run python3 scripts/update_readme_10_of_10.py to update README.md, leaving purdue_campus_master.blend completely untouched if you are not Tobin (including Tobin Mac and Rossen). Commit and push every substantive checkpoint and 10/10 completion immediately to origin/master, rotating subagents onto the next remaining buildings until all are done.
 ```
 
-### Continue Master Blend Position & Alignment Verification
+### Continue Master Blend Position & Alignment Verification (Tobin Only)
 ```text
-Pull origin/master, check the Master Blend Position & Alignment Verification table in README.md and modular/manifest.json, and spawn parallel Gemini subagents (alignment inspectors/fixers and independent verifiers, never SOL agents) to verify and fix the position, rotation, and ground elevation (Z=0) of every remaining building assigned to Tobin [or Rossen] in purdue_campus_master.blend. Compare each building's live linked placement in purdue_campus_master.blend against Purdue GIS footprints, aerial imagery, and neighboring roads and buildings, fixing any misaligned asset coordinates or placement markers with zero overlap and re-verifying a clean fresh-open of the master file. Update each building's position status in README.md, run python3 scripts/update_readme_10_of_10.py, and commit and push every verified fix immediately to origin/master while rotating subagents through the remaining buildings.
+Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen), inspect the Master Blend Position & Alignment Verification table in README.md and modular/manifest.json, and spawn parallel Gemini subagents (alignment inspectors/fixers and independent verifiers, never SOL agents) to verify and fix the position, rotation, and ground elevation (Z=0) of every remaining building in purdue_campus_master.blend. Compare each building's live linked placement in purdue_campus_master.blend against Purdue GIS footprints, aerial imagery, and neighboring roads and buildings, fixing any misaligned asset coordinates or placement markers with zero overlap and re-verifying a clean fresh-open of the master file. Update each building's position status in README.md, run python3 scripts/update_readme_10_of_10.py, and commit and push every verified fix immediately to origin/master while rotating subagents through the remaining buildings.
 ```
 
 ---
@@ -19,15 +19,16 @@ Pull origin/master, check the Master Blend Position & Alignment Verification tab
 <a id="second-pass-exterior-ranking"></a>
 ## 1. Building Upgrades — 10/10 Progress (Exterior + Interior)
 
-All **232** campus buildings are split 50/50 between **Tobin** (116, odd ranks 1–231) and **Rossen** (116, even ranks 2–230 plus Rank 232 Felix Haas Hall). Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json); ownership stays attached to each building asset.
+All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **40 / 232 buildings verified 10/10 (192 remaining).** Tobin: **40 / 116** (76 remaining, including user-handled Rank 1 WALC). Rossen: **0 / 116** (116 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **40 / 232 buildings verified 10/10 (192 remaining).** Tobin: **40 / 116** (76 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231) | 116 | **40** | **76** | 34.5% |
-| **Rossen** (even ranks 2–230 + Rank 232 Felix Haas) | 116 | **0** | **116** | 0.0% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **40** | **76** | 34.5% |
+| **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
 | **All campus buildings** | **232** | **40** | **192** | **17.2%** |
 <!-- 10-of-10-progress:end -->
 
@@ -191,332 +192,333 @@ All **232** campus buildings are split 50/50 between **Tobin** (116, odd ranks 1
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | Remaining |
 | 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Rossen | Remaining |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | Remaining |
-| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Rossen | Remaining |
+| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin Mac | Remaining |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | Remaining |
-| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Rossen | Remaining |
+| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin Mac | Remaining |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | Remaining |
-| 162 | [Smalley Center](modular/buildings/massing_smalley_center_1902608.blend) | Rossen | Remaining |
+| 162 | [Smalley Center](modular/buildings/massing_smalley_center_1902608.blend) | Tobin Mac | Remaining |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | Remaining |
-| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Rossen | Remaining |
+| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Tobin Mac | Remaining |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | Remaining |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Rossen | Remaining |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin Mac | Remaining |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | Remaining |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Rossen | Remaining |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin Mac | Remaining |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | Remaining |
-| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Rossen | Remaining |
+| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Tobin Mac | Remaining |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | Remaining |
-| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Rossen | Remaining |
+| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin Mac | Remaining |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | Remaining |
-| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Rossen | Remaining |
+| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Tobin Mac | Remaining |
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | Remaining |
-| 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Rossen | Remaining |
+| 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Tobin Mac | Remaining |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | Remaining |
-| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Rossen | Remaining |
+| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin Mac | Remaining |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | Remaining |
 | 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Rossen | Remaining |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | Remaining |
-| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Rossen | Remaining |
+| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Tobin Mac | Remaining |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | Remaining |
-| 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Rossen | Remaining |
+| 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Tobin Mac | Remaining |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | Remaining |
-| 186 | [Sigma Alpha Epsilon](modular/buildings/massing_sigma_alpha_epsilon_fid849.blend) | Rossen | Remaining |
+| 186 | [Sigma Alpha Epsilon](modular/buildings/massing_sigma_alpha_epsilon_fid849.blend) | Tobin Mac | Remaining |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | Remaining |
-| 188 | [First Street Towers, West (FSTW)](modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | Rossen | Remaining |
+| 188 | [First Street Towers, West (FSTW)](modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | Tobin Mac | Remaining |
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | Remaining |
-| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Rossen | Remaining |
+| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin Mac | Remaining |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | Remaining |
-| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Rossen | Remaining |
+| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Tobin Mac | Remaining |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | Remaining |
-| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Rossen | Remaining |
+| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | Remaining |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | Remaining |
-| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Rossen | Remaining |
+| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | Remaining |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | Remaining |
-| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Rossen | Remaining |
+| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | Remaining |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | Remaining |
-| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Rossen | Remaining |
+| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | Remaining |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | Remaining |
-| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Rossen | Remaining |
+| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | Remaining |
 | 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | Remaining |
-| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Rossen | Remaining |
+| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin Mac | Remaining |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | Remaining |
-| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Rossen | Remaining |
+| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin Mac | Remaining |
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | Remaining |
-| 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Rossen | Remaining |
+| 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin Mac | Remaining |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | Remaining |
 | 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Rossen | Remaining |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | Remaining |
-| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Rossen | Remaining |
+| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin Mac | Remaining |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | Remaining |
-| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Rossen | Remaining |
+| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin Mac | Remaining |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | Remaining |
-| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Rossen | Remaining |
+| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin Mac | Remaining |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | Remaining |
-| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Rossen | Remaining |
+| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin Mac | Remaining |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | Remaining |
-| 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Rossen | Remaining |
+| 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin Mac | Remaining |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | Remaining |
-| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Rossen | Remaining |
+| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin Mac | Remaining |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | Remaining |
-| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Rossen | Remaining |
+| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin Mac | Remaining |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | Remaining |
-| 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Rossen | Remaining |
+| 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Tobin Mac | Remaining |
 | 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | Remaining |
-| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Rossen | Remaining |
+| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin Mac | Remaining |
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | Remaining |
-| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Rossen | Remaining |
+| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin Mac | Remaining |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | Remaining |
 | 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | In progress |
 <!-- building-upgrades-table:end -->
 
 ---
 
-## 2. Master Blend Position & Alignment Verification
+## 2. Master Blend Position & Alignment Verification (Tobin Only)
 
-Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) must be independently verified for exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Ownership mirrors the 50/50 split above (**Tobin:** 116 odd ranks; **Rossen:** 116 even ranks + Felix Haas Hall), and placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
+> [!CAUTION]
+> **Tobin Only:** If you are **not `Tobin`** (including **`Rossen`** and **`Tobin Mac`**), **do not edit `purdue_campus_master.blend` and do not perform any building position/alignment verification.**
+
+Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-07 — **0 / 232 building positions verified in `purdue_campus_master.blend` (232 remaining).**
+**Last updated:** 2026-12-07 — **0 / 232 building positions verified in `purdue_campus_master.blend` (232 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231) | 116 | **0** | **116** | 0.0% |
-| **Rossen** (even ranks 2–230 + Rank 232 Felix Haas) | 116 | **0** | **116** | 0.0% |
-| **All campus buildings** | **232** | **0** | **232** | **0.0%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **0** | **232** | **0.0%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
 | Rank | Building / asset | Owner | Master placement | Position status | Notes |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | local (`28.9, -1.2`) | Pending | — |
-| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | local (`66.3, 86.5`) | Pending | — |
+| 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Tobin | local (`66.3, 86.5`) | Pending | — |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | local (`-31.1, -13.0`) | Pending | — |
-| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | local (`51.0, -103.1`) | Pending | — |
+| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Tobin | local (`51.0, -103.1`) | Pending | — |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | local (`-119.1, -236.5`) | Pending | — |
-| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | local (`-49.8, 78.2`) | Pending | — |
+| 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Tobin | local (`-49.8, 78.2`) | Pending | — |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | local (`143.8, 135.0`) | Pending | — |
-| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Rossen | local (`77.4, -10.0`) | Pending | — |
+| 8 | [Potter Engineering](modular/buildings/potter_engineering.blend) | Tobin | local (`77.4, -10.0`) | Pending | — |
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | local (`-57.6, -99.1`) | Pending | — |
-| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | local (`164.5, 23.3`) | Pending | — |
+| 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Tobin | local (`164.5, 23.3`) | Pending | — |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | local (`-201.3, -206.1`) | Pending | — |
-| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | local (`87.4, 216.0`) | Pending | — |
+| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Tobin | local (`87.4, 216.0`) | Pending | — |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | local (`205.8, -271.7`) | Pending | — |
-| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | world | Pending | — |
+| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Tobin | world | Pending | — |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | world | Pending | — |
-| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | local (`91.0, -253.4`) | Pending | — |
+| 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Tobin | local (`91.0, -253.4`) | Pending | — |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | local (`-208.8, 68.3`) | Pending | — |
-| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Rossen | local (`-109.0, 400.2`) | Pending | — |
+| 18 | [Neil Armstrong Hall](modular/buildings/neil_armstrong_hall.blend) | Tobin | local (`-109.0, 400.2`) | Pending | — |
 | 19 | [Stone Hall (STON)](modular/buildings/massing_stone_hall_ston_d3f479a.blend) | Tobin | world | Pending | — |
-| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Rossen | local (`218.4, 44.1`) | Pending | — |
+| 20 | [Knoy Hall](modular/buildings/knoy_hall.blend) | Tobin | local (`218.4, 44.1`) | Pending | — |
 | 21 | [Hall of Data Science and AI](modular/buildings/massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend) | Tobin | world | Pending | — |
-| 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Rossen | local (`83.0, 60.0`) | Pending | — |
+| 22 | [American Railway Building](modular/buildings/american_railway_building.blend) | Tobin | local (`83.0, 60.0`) | Pending | — |
 | 23 | [Brown Laboratory of Chemistry](modular/buildings/brown_laboratory_of_chemistry.blend) | Tobin | local (`145.6, -90.7`) | Pending | — |
-| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Rossen | local (`-106.7, -48.3`) | Pending | — |
+| 24 | [Psychological Sciences Building](modular/buildings/psychological_sciences.blend) | Tobin | local (`-106.7, -48.3`) | Pending | — |
 | 25 | [Class Of 1950](modular/buildings/class_of_1950.blend) | Tobin | local (`-107.7, -117.0`) | Pending | — |
-| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Rossen | local (`-282.5, 44.0`) | Pending | — |
+| 26 | [Lawson Hall](modular/buildings/lawson_hall.blend) | Tobin | local (`-282.5, 44.0`) | Pending | — |
 | 27 | [Grissom Hall](modular/buildings/massing_grissom_hall_01fd0e0.blend) | Tobin | world | Pending | — |
-| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Rossen | local (`88.2, -317.2`) | Pending | — |
+| 28 | [Hicks Library](modular/buildings/hicks_library.blend) | Tobin | local (`88.2, -317.2`) | Pending | — |
 | 29 | [Helen B. Schleman Hall](modular/buildings/massing_schleman_hall_schm_ad4b05b.blend) | Tobin | world | Pending | — |
-| 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Rossen | local (`-181.1, -126.9`) | Pending | — |
+| 30 | [Math Sciences](modular/buildings/math_sciences.blend) | Tobin | local (`-181.1, -126.9`) | Pending | — |
 | 31 | [Physics Building](modular/buildings/physics_building_phys_3bf42f3.blend) | Tobin | local (`20.7, 300.3`) | Pending | — |
-| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Rossen | world | Pending | location proxy |
+| 32 | [Union Club Hotel](modular/buildings/massing_union_club_hotel_0d22460.blend) | Tobin | world | Pending | location proxy |
 | 33 | [Hampton Hall of Civil Engineering (HAMP)](modular/buildings/massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend) | Tobin | world | Pending | — |
-| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Rossen | local (`-115.2, -85.3`) | Pending | — |
+| 34 | [Peirce Hall](modular/buildings/peirce_hall.blend) | Tobin | local (`-115.2, -85.3`) | Pending | — |
 | 35 | [Wang Hall](modular/buildings/massing_wang_hall_wang_0dac5ab.blend) | Tobin | local (`98.3, 339.9`) | Pending | location proxy |
-| 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Rossen | world | Pending | — |
+| 36 | [Matthews Hall (MTHW)](modular/buildings/massing_matthews_hall_mthw_9326885.blend) | Tobin | world | Pending | — |
 | 37 | [Heine Pharmacy](modular/buildings/heine_pharmacy.blend) | Tobin | local (`-193.8, 259.6`) | Pending | — |
-| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Rossen | local (`-57.7, -443.7`) | Pending | — |
+| 38 | [Agricultural Administration Building](modular/buildings/agricultural_administration_building.blend) | Tobin | local (`-57.7, -443.7`) | Pending | — |
 | 39 | [University Lutheran Church](modular/buildings/massing_university_lutheran_church_20903f1.blend) | Tobin | local (`223.4, 170.3`) | Pending | location proxy |
-| 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Rossen | world | Pending | location proxy |
+| 40 | [Yue-Kong Pao Hall](modular/buildings/massing_yue_kong_pao_hall_a3cb766.blend) | Tobin | world | Pending | location proxy |
 | 41 | [Marriott Hall](modular/buildings/massing_marriot_hall_7cd3eb5.blend) | Tobin | world | Pending | — |
-| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Rossen | local (`153.0, 261.4`) | Pending | — |
+| 42 | [Purdue Graduate Student Center](modular/buildings/massing_purdue_graduate_student_center_af9c5c7.blend) | Tobin | local (`153.0, 261.4`) | Pending | — |
 | 43 | [Student Health Center (PUSH)](modular/buildings/massing_student_health_center_push_1200c3b.blend) | Tobin | world | Pending | — |
-| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Rossen | local (`308.0, -22.7`) | Pending | — |
+| 44 | [Ralph & Bettye Bailey Hall (BALY)](modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend) | Tobin | local (`308.0, -22.7`) | Pending | — |
 | 45 | [Krannert Building](modular/buildings/krannert_building.blend) | Tobin | local (`234.5, -412.7`) | Pending | — |
-| 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Rossen | world | Pending | — |
+| 46 | [Triangle](modular/buildings/massing_triangle_fraternity_8477ad9.blend) | Tobin | world | Pending | — |
 | 47 | [St. Thomas Aquinas Center](modular/buildings/massing_st_thomas_aquinas_5535390.blend) | Tobin | local (`21.3, -412.2`) | Pending | — |
-| 48 | Native American Educational and Cultural Center — **asset unavailable** (`modular/buildings/native_american_educational_and_cultural_center_nacc.blend`) | Rossen | unavailable | Pending | asset unavailable in Git |
+| 48 | Native American Educational and Cultural Center — **asset unavailable** (`modular/buildings/native_american_educational_and_cultural_center_nacc.blend`) | Tobin | unavailable | Pending | asset unavailable in Git |
 | 49 | [Pi Kappa Phi (Omega)](modular/buildings/massing_pi_kappa_phi_50e4645.blend) | Tobin | world | Pending | — |
-| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Rossen | world | Pending | — |
+| 50 | [Johnson Hall of Nursing (JNSN)](modular/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7.blend) | Tobin | world | Pending | — |
 | 51 | [Delta Tau Delta](modular/buildings/massing_delta_tau_delta_e06b0b5.blend) | Tobin | world | Pending | location proxy |
-| 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Rossen | local (`323.9, -140.8`) | Pending | — |
+| 52 | [University Church](modular/buildings/massing_university_church_84b2a1b.blend) | Tobin | local (`323.9, -140.8`) | Pending | — |
 | 53 | [Shoemaker Cooperative](modular/buildings/massing_shoemaker_cooperative_2159ea4.blend) | Tobin | world | Pending | location proxy |
-| 54 | Zeta Tau Alpha — **asset unavailable** (`modular/buildings/zeta_tau_alpha.blend`) | Rossen | unavailable | Pending | asset unavailable in Git |
+| 54 | Zeta Tau Alpha — **asset unavailable** (`modular/buildings/zeta_tau_alpha.blend`) | Tobin | unavailable | Pending | asset unavailable in Git |
 | 55 | [Phi Delta Theta](modular/buildings/massing_phi_delta_theta_258cddd.blend) | Tobin | world | Pending | — |
-| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Rossen | local (`345.8, 45.9`) | Pending | location proxy |
+| 56 | [Purdue Lutheran Ministry](modular/buildings/massing_purdue_lutheran_ministry_5425b3c.blend) | Tobin | local (`345.8, 45.9`) | Pending | location proxy |
 | 57 | [Delta Sigma Phi](modular/buildings/massing_house_860826641_2c90f97.blend) | Tobin | local (`357.7, -73.8`) | Pending | — |
-| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Rossen | world | Pending | location proxy |
+| 58 | [The Church of Jesus Christ of Latter-day Saints Institute of Religion](modular/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451.blend) | Tobin | world | Pending | location proxy |
 | 59 | [Lilly Hall of Life Sciences](modular/buildings/massing_lilly_hall_e7fc13e.blend) | Tobin | world | Pending | — |
-| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Rossen | world | Pending | location proxy |
+| 60 | [Twin Pines Cooperative](modular/buildings/massing_twin_pines_cooperative_8f606f9.blend) | Tobin | world | Pending | location proxy |
 | 61 | [Hillel](modular/buildings/massing_hillel_36d2ba1.blend) | Tobin | world | Pending | location proxy |
-| 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Rossen | local (`379.1, -12.4`) | Pending | location proxy |
+| 62 | [Kappa Delta](modular/buildings/kappa_delta.blend) | Tobin | local (`379.1, -12.4`) | Pending | location proxy |
 | 63 | [Telecommunications Building (TEL)](modular/buildings/massing_telecommunications_building_tel_8dfaccf.blend) | Tobin | world | Pending | — |
-| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Rossen | world | Pending | location proxy |
+| 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Tobin | world | Pending | location proxy |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | local (`-288.0, -570.0`) | Pending | — |
-| 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Rossen | world | Pending | location proxy |
+| 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Tobin | world | Pending | location proxy |
 | 67 | [Hawkins Hall](modular/buildings/massing_hawkins_hall_282335f.blend) | Tobin | world | Pending | location proxy |
-| 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Rossen | local (`306.4, -351.9`) | Pending | location proxy |
+| 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Tobin | local (`306.4, -351.9`) | Pending | location proxy |
 | 69 | [Alpha Xi Delta](modular/buildings/massing_house_301841248_fe939c7.blend) | Tobin | world | Pending | — |
-| 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Rossen | world | Pending | — |
+| 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Tobin | world | Pending | — |
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | local (`-335.3, 192.4`) | Pending | — |
-| 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Rossen | world | Pending | — |
+| 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Tobin | world | Pending | — |
 | 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | Tobin | world | Pending | — |
-| 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Rossen | world | Pending | — |
+| 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Tobin | world | Pending | — |
 | 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | Tobin | world | Pending | — |
-| 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Rossen | world | Pending | — |
+| 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Tobin | world | Pending | — |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | local (`-209.6, 671.8`) | Pending | — |
-| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Rossen | local (`-156.3, -497.0`) | Pending | — |
+| 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | local (`-156.3, -497.0`) | Pending | — |
 | 79 | [University Street Parking Garage](modular/buildings/massing_university_street_parking_garage_pgu_be81bec.blend) | Tobin | local (`-303.9, -72.8`) | Pending | — |
-| 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Rossen | local (`-246.7, -632.9`) | Pending | — |
+| 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | Tobin | local (`-246.7, -632.9`) | Pending | — |
 | 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | Tobin | world | Pending | — |
-| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Rossen | local (`-233.0, -509.5`) | Pending | — |
+| 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Tobin | local (`-233.0, -509.5`) | Pending | — |
 | 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | world | Pending | — |
-| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Rossen | local (`-431.5, 14.8`) | Pending | — |
+| 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Tobin | local (`-431.5, 14.8`) | Pending | — |
 | 85 | [Phi Mu](modular/buildings/massing_house_301836574_fff1661.blend) | Tobin | world | Pending | location conflict (priority check) |
-| 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Rossen | world | Pending | — |
+| 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Tobin | world | Pending | — |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | world | Pending | location proxy |
-| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Rossen | local (`323.7, -409.6`) | Pending | — |
+| 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Tobin | local (`323.7, -409.6`) | Pending | — |
 | 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | world | Pending | — |
-| 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Rossen | world | Pending | — |
+| 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Tobin | world | Pending | — |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | local (`-493.9, 14.1`) | Pending | — |
-| 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Rossen | world | Pending | — |
+| 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Tobin | world | Pending | — |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | local (`-190.0, 531.7`) | Pending | — |
-| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Rossen | world | Pending | location proxy |
+| 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Tobin | world | Pending | location proxy |
 | 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | world | Pending | — |
-| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Rossen | world | Pending | location proxy |
+| 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | world | Pending | location proxy |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | world | Pending | — |
-| 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Rossen | local (`-325.7, 363.0`) | Pending | — |
+| 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | local (`-325.7, 363.0`) | Pending | — |
 | 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | local (`-429.6, -311.9`) | Pending | — |
-| 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Rossen | world | Pending | location proxy |
+| 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | world | Pending | location proxy |
 | 101 | [McDonald's](modular/buildings/massing_mcdonald_s_ab77b70.blend) | Tobin | world | Pending | location proxy |
-| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Rossen | local (`-617.8, -96.6`) | Pending | location proxy |
+| 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | local (`-617.8, -96.6`) | Pending | location proxy |
 | 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | local (`-499.7, 97.5`) | Pending | — |
-| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Rossen | world | Pending | — |
+| 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | world | Pending | — |
 | 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | local (`-61.8, -630.9`) | Pending | — |
-| 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Rossen | local (`-426.8, -466.4`) | Pending | — |
+| 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | local (`-426.8, -466.4`) | Pending | — |
 | 107 | [Alpha Chi Rho](modular/buildings/massing_alpha_chi_rho_0cb591a.blend) | Tobin | world | Pending | — |
-| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Rossen | world | Pending | — |
+| 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | world | Pending | — |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | world | Pending | location proxy |
-| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Rossen | local (`-544.2, 42.4`) | Pending | — |
+| 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | local (`-544.2, 42.4`) | Pending | — |
 | 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | local (`-257.7, -717.5`) | Pending | — |
-| 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Rossen | world | Pending | — |
+| 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Tobin | world | Pending | — |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | world | Pending | — |
-| 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | local (`241.2, -618.2`) | Pending | — |
+| 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Tobin | local (`241.2, -618.2`) | Pending | — |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | world | Pending | — |
-| 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | world | Pending | location proxy |
+| 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | world | Pending | location proxy |
 | 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | world | Pending | — |
-| 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Rossen | local (`-496.7, 238.5`) | Pending | location proxy |
+| 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | local (`-496.7, 238.5`) | Pending | location proxy |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | local (`-597.6, 124.8`) | Pending | — |
-| 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | local (`-440.1, -545.2`) | Pending | — |
+| 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | local (`-440.1, -545.2`) | Pending | — |
 | 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | excluded (world) | Pending | location proxy; excluded from master (residential scope) |
-| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Rossen | world | Pending | — |
+| 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | world | Pending | — |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | local (`-447.6, 234.1`) | Pending | location conflict (priority check) |
-| 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Rossen | world | Pending | location proxy |
+| 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | world | Pending | location proxy |
 | 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | world | Pending | location proxy |
-| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Rossen | local (`-496.9, 343.6`) | Pending | — |
+| 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | local (`-496.9, 343.6`) | Pending | — |
 | 127 | [Phi Gamma Delta](modular/buildings/massing_house_301837281_58ead22.blend) | Tobin | world | Pending | — |
-| 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Rossen | local (`-639.9, 22.4`) | Pending | — |
+| 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | local (`-639.9, 22.4`) | Pending | — |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend) | Tobin | world | Pending | — |
-| 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Rossen | local (`-591.6, 348.0`) | Pending | — |
+| 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | local (`-591.6, 348.0`) | Pending | — |
 | 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend) | Tobin | world | Pending | location conflict (priority check) |
-| 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Rossen | local (`-325.6, -622.8`) | Pending | location proxy |
+| 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Tobin | local (`-325.6, -622.8`) | Pending | location proxy |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | world | Pending | location proxy |
-| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Rossen | world | Pending | — |
+| 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Tobin | world | Pending | — |
 | 135 | [France A. Córdova Recreational Sports Center](modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | world | Pending | — |
-| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Rossen | world | Pending | location proxy |
+| 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Tobin | world | Pending | location proxy |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | local (`588.7, -56.9`) | Pending | location proxy |
-| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | local (`-532.0, -569.1`) | Pending | — |
+| 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Tobin | local (`-532.0, -569.1`) | Pending | — |
 | 139 | [Stewart Cooperative House](modular/buildings/massing_house_1089875810_8c9b95d.blend) | Tobin | world | Pending | location proxy |
-| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Rossen | local (`-403.2, 805.2`) | Pending | — |
+| 140 | [Ross Ade](modular/buildings/ross_ade.blend) | Tobin | local (`-403.2, 805.2`) | Pending | — |
 | 141 | [Jimmy John's](modular/buildings/massing_jimmy_john_s_12edba1.blend) | Tobin | world | Pending | location proxy |
-| 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Rossen | world | Pending | — |
+| 142 | [Veterinary Pathology Building](modular/buildings/massing_veterinary_pathology_building_48b5a5b.blend) | Tobin | world | Pending | — |
 | 143 | [Creighton Hall of Animal Sciences](modular/buildings/massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend) | Tobin | world | Pending | location proxy |
-| 144 | [Wood Street Parking Garage](modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend) | Rossen | local (`313.5, -503.9`) | Pending | — |
+| 144 | [Wood Street Parking Garage](modular/buildings/massing_wood_street_garage_pgw_2fa056e.blend) | Tobin | local (`313.5, -503.9`) | Pending | — |
 | 145 | [Campus Edge](modular/buildings/massing_campus_edge_343e3d8.blend) | Tobin | excluded (world) | Pending | location proxy; excluded from master (residential scope) |
-| 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Rossen | world | Pending | — |
+| 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Tobin | world | Pending | — |
 | 147 | [Harrison Street Parking Garage](modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend) | Tobin | world | Pending | — |
-| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Rossen | local (`-548.3, -674.4`) | Pending | — |
+| 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Tobin | local (`-548.3, -674.4`) | Pending | — |
 | 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | local (`-591.1, 537.6`) | Pending | — |
-| 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Rossen | local (`476.0, -651.3`) | Pending | location proxy |
+| 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Tobin | local (`476.0, -651.3`) | Pending | location proxy |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/massing_slayter_center_for_performing_arts_f45259b.blend) | Tobin | world | Pending | — |
-| 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Rossen | world | Pending | location proxy |
+| 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Tobin | world | Pending | location proxy |
 | 153 | [Hockmeyer Hall of Structural Biology (HOCK)](modular/buildings/massing_hockmeyer_hall_of_structural_biology_hock_4d524ab.blend) | Tobin | world | Pending | — |
-| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Rossen | local (`-243.4, 746.0`) | Pending | location proxy |
+| 154 | [Drew and Brittany Brees Student Athletic Academic Center](modular/buildings/brees_student_athletic_academic_center.blend) | Tobin | local (`-243.4, 746.0`) | Pending | location proxy |
 | 155 | [Veterinary Animal Isolation Building 2 (VA2)](modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend) | Tobin | world | Pending | — |
-| 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Rossen | world | Pending | location proxy |
+| 156 | [Mann Hall](modular/buildings/massing_mann_hall_2b4ebda.blend) | Tobin | world | Pending | location proxy |
 | 157 | [Burton D. Morgan Center for Entrepreneurship](modular/buildings/burton_morgan_center.blend) | Tobin | local (`-775.8, -404.6`) | Pending | — |
-| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Rossen | world | Pending | location proxy |
+| 158 | [Unitarian Universalist Church of Tippecanoe County](modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend) | Tobin | world | Pending | location proxy |
 | 159 | [Purdue Police Department (TERY)](modular/buildings/massing_purdue_police_department_19f467e.blend) | Tobin | world | Pending | — |
-| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Rossen | local (`-808.7, 80.3`) | Pending | — |
+| 160 | [Morgan J. Burke Boilermaker Aquatic Center](modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend) | Tobin | local (`-808.7, 80.3`) | Pending | — |
 | 161 | [Animal Holding Facility](modular/buildings/massing_animal_holding_facility_4733f46.blend) | Tobin | world | Pending | — |
-| 162 | [Smalley Center](modular/buildings/massing_smalley_center_1902608.blend) | Rossen | world | Pending | location proxy |
+| 162 | [Smalley Center](modular/buildings/massing_smalley_center_1902608.blend) | Tobin | world | Pending | location proxy |
 | 163 | [First Street Towers, East (FSTE)](modular/buildings/massing_first_street_towers_east_fste_c9b22d3.blend) | Tobin | world | Pending | — |
-| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Rossen | world | Pending | — |
+| 164 | [Virginia C. Meredith Residence Hall](modular/buildings/massing_meredith_hall_4bb4188.blend) | Tobin | world | Pending | — |
 | 165 | [Earhart Hall](modular/buildings/massing_earhart_hall_0f14209.blend) | Tobin | world | Pending | location proxy |
-| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Rossen | local (`-927.2, -525.4`) | Pending | — |
+| 166 | [Birck Nanotechnology Center](modular/buildings/birck_nanotechnology_center.blend) | Tobin | local (`-927.2, -525.4`) | Pending | — |
 | 167 | [Turf Recreation Exercise Center (TREC)](modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend) | Tobin | world | Pending | — |
-| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Rossen | local (`-196.4, -1028.4`) | Pending | — |
+| 168 | [Animal Disease Diagnostic Laboratory](modular/buildings/animal_disease_diagnostic_laboratory.blend) | Tobin | local (`-196.4, -1028.4`) | Pending | — |
 | 169 | [Shreve Hall](modular/buildings/massing_shreve_hall_06d270a.blend) | Tobin | world | Pending | location proxy |
-| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Rossen | world | Pending | — |
+| 170 | [Veterinary Medicine Isolation Facility](modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend) | Tobin | world | Pending | — |
 | 171 | [Gemini Cooperative](modular/buildings/massing_gemini_cooperative_fid825.blend) | Tobin | local (`832.9, -335.7`) | Pending | location proxy |
-| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Rossen | local (`-826.0, -512.0`) | Pending | — |
+| 172 | [Bindley Bioscience Center](modular/buildings/bindley_bioscience_center.blend) | Tobin | local (`-826.0, -512.0`) | Pending | — |
 | 173 | [Purdue Fire Department](modular/buildings/massing_purdue_fire_department_520430b.blend) | Tobin | local (`-873.3, 36.0`) | Pending | location proxy |
-| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Rossen | world | Pending | — |
+| 174 | [First Street Towers, Central (FSTC)](modular/buildings/massing_first_street_towers_central_fstc_929924d.blend) | Tobin | world | Pending | — |
 | 175 | [David and Bonnie Brunner Farm Animal Hospital](modular/buildings/david_and_bonnie_brunner_farm_animal_hospital.blend) | Tobin | local (`221.0, -1035.0`) | Pending | — |
-| 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Rossen | world | Pending | — |
+| 176 | [Sigma Chi](modular/buildings/massing_sigma_chi_fid828.blend) | Tobin | world | Pending | — |
 | 177 | [Marwood Cooperative](modular/buildings/massing_marwood_cooperative_fid827.blend) | Tobin | world | Pending | location proxy |
-| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Rossen | world | Pending | — |
+| 178 | [Beta Theta Pi](modular/buildings/massing_beta_theta_pi_fid826.blend) | Tobin | world | Pending | — |
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | local (`-5.6, 0.0`) | Pending | location conflict (priority check) |
-| 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Rossen | unavailable | Pending | asset unavailable in Git |
+| 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Tobin | unavailable | Pending | asset unavailable in Git |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | local (`-893.4, 74.9`) | Pending | location proxy |
-| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Rossen | world | Pending | — |
+| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Tobin | world | Pending | — |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | world | Pending | location proxy |
-| 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Rossen | world | Pending | — |
+| 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Tobin | world | Pending | — |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | world | Pending | location proxy |
-| 186 | [Sigma Alpha Epsilon](modular/buildings/massing_sigma_alpha_epsilon_fid849.blend) | Rossen | world | Pending | — |
+| 186 | [Sigma Alpha Epsilon](modular/buildings/massing_sigma_alpha_epsilon_fid849.blend) | Tobin | world | Pending | — |
 | 187 | [Kappa Delta Rho](modular/buildings/massing_house_1089876362_14ecd2c.blend) | Tobin | world | Pending | — |
-| 188 | [First Street Towers, West (FSTW)](modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | Rossen | world | Pending | — |
+| 188 | [First Street Towers, West (FSTW)](modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend) | Tobin | world | Pending | — |
 | 189 | [Purdue Village Administration Building](modular/buildings/massing_purdue_village_administration_building_3faae6c.blend) | Tobin | world | Pending | — |
-| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Rossen | local (`-1215.0, -260.0`) | Pending | — |
+| 190 | [Mccutcheon Hall](modular/buildings/mccutcheon_hall.blend) | Tobin | local (`-1215.0, -260.0`) | Pending | — |
 | 191 | [South Hall](modular/buildings/south_hall.blend) | Tobin | local (`-1091.7, -131.2`) | Pending | — |
-| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Rossen | world | Pending | location proxy |
+| 192 | [SAMARA (John and Catherine Christian House)](modular/buildings/massing_samara_f6b8e61.blend) | Tobin | world | Pending | location proxy |
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | local (`-1110.0, -260.0`) | Pending | location proxy |
-| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Rossen | local (`-855.2, 694.7`) | Pending | — |
+| 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin | local (`-855.2, 694.7`) | Pending | — |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | world | Pending | — |
-| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Rossen | world | Pending | location proxy |
+| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin | world | Pending | location proxy |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | local (`-1325.0, -1229.5`) | Pending | — |
-| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Rossen | world | Pending | location proxy |
+| 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin | world | Pending | location proxy |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | world | Pending | — |
-| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Rossen | world | Pending | — |
+| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin | world | Pending | — |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | world | Pending | location proxy |
-| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Rossen | local (`-1081.1, 817.2`) | Pending | — |
+| 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin | local (`-1081.1, 817.2`) | Pending | — |
 | 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | world | Pending | — |
-| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Rossen | local (`-923.8, 794.7`) | Pending | location proxy |
+| 204 | [Chi Psi](modular/buildings/chi_psi.blend) | Tobin | local (`-923.8, 794.7`) | Pending | location proxy |
 | 205 | [Crosswalk Commons](modular/buildings/massing_crosswalk_commons_7c01ecd.blend) | Tobin | world | Pending | location proxy |
-| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Rossen | world | Pending | location proxy |
+| 206 | [Fairway Cooperative](modular/buildings/massing_fairway_cooperative_2101b77.blend) | Tobin | world | Pending | location proxy |
 | 207 | [Northwest Chiller Plant](modular/buildings/northwest_chiller_plant.blend) | Tobin | local (`-995.0, 200.2`) | Pending | — |
-| 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Rossen | local (`-1131.7, -405.5`) | Pending | location proxy |
+| 208 | [Convergence Center for Innovation and Collaboration](modular/buildings/convergence_center.blend) | Tobin | local (`-1131.7, -405.5`) | Pending | location proxy |
 | 209 | [Alpha Sigma Phi](modular/buildings/massing_house_301841603_654031c.blend) | Tobin | local (`-1021.4, 852.6`) | Pending | — |
-| 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Rossen | unavailable | Pending | location conflict (priority check); asset unavailable in Git |
+| 210 | Alpha Epsilon Pi — **asset unavailable** (`modular/buildings/alpha_epsilon_pi.blend`) | Tobin | unavailable | Pending | location conflict (priority check); asset unavailable in Git |
 | 211 | [Circle Pines](modular/buildings/massing_house_301841609_c6c9ac4.blend) | Tobin | world | Pending | — |
-| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Rossen | local (`-1030.3, 706.9`) | Pending | — |
+| 212 | [Gamma Phi Beta](modular/buildings/gamma_phi_beta.blend) | Tobin | local (`-1030.3, 706.9`) | Pending | — |
 | 213 | [Phi Kappa Tau](modular/buildings/massing_phi_kappa_tau_139b9d7.blend) | Tobin | world | Pending | location conflict (priority check) |
-| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Rossen | local (`308.7, -720.0`) | Pending | location conflict (priority check) |
+| 214 | [Alpha Omicron Pi](modular/buildings/massing_house_970455277_a3fb72a.blend) | Tobin | local (`308.7, -720.0`) | Pending | location conflict (priority check) |
 | 215 | [Delta Upsilon](modular/buildings/massing_house_301841256_1cc7641.blend) | Tobin | local (`-1057.4, 496.6`) | Pending | — |
-| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Rossen | local (`-812.0, 865.1`) | Pending | location proxy |
+| 216 | [Evans Scholars House](modular/buildings/massing_house_301841610_b6ad6ed.blend) | Tobin | local (`-812.0, 865.1`) | Pending | location proxy |
 | 217 | [Pete Dye Clubhouse](modular/buildings/massing_the_pete_dye_clubhouse_a3a9641.blend) | Tobin | world | Pending | location conflict (priority check) |
-| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Rossen | local (`-1116.8, 605.2`) | Pending | location proxy |
+| 218 | [Phi Kappa Psi / Indiana Delta](modular/buildings/phi_kappa_psi_fid856.blend) | Tobin | local (`-1116.8, 605.2`) | Pending | location proxy |
 | 219 | [Purdue Center for Regional Development (Schowe House)](modular/buildings/massing_purdue_center_for_regional_development_scho_a2375c9.blend) | Tobin | local (`-393.1, 1320.3`) | Pending | location proxy |
-| 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Rossen | world | Pending | — |
+| 220 | [Theta Chi](modular/buildings/massing_house_301841328_39f169f.blend) | Tobin | world | Pending | — |
 | 221 | [Zeta Beta Tau](modular/buildings/massing_house_301841332_9b3bd1f.blend) | Tobin | world | Pending | location proxy |
-| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Rossen | world | Pending | location proxy |
+| 222 | [Purdue University Daniel Turf Center](modular/buildings/massing_purdue_university_daniel_turf_center_e69b7da.blend) | Tobin | world | Pending | location proxy |
 | 223 | [Joyful Journeys](modular/buildings/massing_joyful_journeys_abaf5c3.blend) | Tobin | world | Pending | location proxy |
-| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Rossen | local (`-702.4, 2039.8`) | Pending | location proxy |
+| 224 | [Zundo Family Dentistry](modular/buildings/zundo_family_dentistry.blend) | Tobin | local (`-702.4, 2039.8`) | Pending | location proxy |
 | 225 | [Riverside Covenant Church](modular/buildings/massing_riverside_covenannt_church_3a60684.blend) | Tobin | world | Pending | location proxy |
-| 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Rossen | world | Pending | location proxy |
+| 226 | [The Caretaker’s Cottage](modular/buildings/massing_the_caretaker_s_cottage_6b24af9.blend) | Tobin | world | Pending | location proxy |
 | 227 | [Provenance Apartments 005](modular/buildings/massing_provenance_apartments_005_960f6b0.blend) | Tobin | excluded (world) | Pending | location proxy; excluded from master (residential scope) |
-| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Rossen | world | Pending | location proxy |
+| 228 | [Family Express](modular/buildings/massing_family_express_a07e1fb.blend) | Tobin | world | Pending | location proxy |
 | 229 | [West Lafayette Intermediate School](modular/buildings/massing_west_lafayette_intermediate_school_d72f0fa.blend) | Tobin | world | Pending | location proxy |
-| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Rossen | world | Pending | location proxy |
+| 230 | [Village Bottle Shoppe](modular/buildings/massing_village_bottle_shoppe_6a17e23.blend) | Tobin | world | Pending | location proxy |
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | world | Pending | location proxy |
-| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Rossen | local (`-214.8, -64.0`) | Pending | — |
+| 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Tobin | local (`-214.8, -64.0`) | Pending | — |
 <!-- alignment-table:end -->
