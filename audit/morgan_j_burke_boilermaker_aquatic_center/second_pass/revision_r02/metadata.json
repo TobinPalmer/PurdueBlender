@@ -1,0 +1,94 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "rank": 160,
+  "name": "Morgan J. Burke Boilermaker Aquatic Center",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "asset_sha256": "270062d02a1d982fc222d7e808085b219f5486d11481d44a0631dcf326af5cb7",
+  "scene_name": "Scene",
+  "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+  "root_name": "AssetRoot_morgan_j_burke_boilermaker_aquatic_center",
+  "local_coordinates": true,
+  "placement_origin_xy_m": [
+    -808.683,
+    80.337
+  ],
+  "local_bounds_m": {
+    "x": [
+      -30.1958,
+      30.1787
+    ],
+    "y": [
+      -51.3173,
+      53.6718
+    ],
+    "z": [
+      -5.53,
+      15.71
+    ],
+    "dx": 60.3745,
+    "dy": 104.9892,
+    "dz": 21.24
+  },
+  "counts": {
+    "objects": 72,
+    "meshes": 8,
+    "lights": 63,
+    "empties": 1,
+    "verts": 106592,
+    "faces": 82368,
+    "materials": 62,
+    "packed_images": 9
+  },
+  "self_checks": {
+    "scene_match": true,
+    "single_collection_only": true,
+    "stray_objects": 0,
+    "cameras": 0,
+    "font_objects": 0,
+    "external_fonts": 0,
+    "unpacked_images": 0,
+    "external_libs": 0,
+    "bad_visible_lights": 0,
+    "sat_diff_coplanar_4mm": 0,
+    "sat_diff_coplanar_6mm": 0,
+    "sat_xobj_same_coplanar_4mm": 0,
+    "sat_xobj_same_coplanar_6mm": 0,
+    "sat_sobj_same_coplanar_4mm": 556,
+    "sat_sobj_same_coplanar_6mm": 570,
+    "exterior_glazing_tris_checked": 1841,
+    "blocked_glazing": 0
+  },
+  "renders_exterior": [
+    "renders_exterior/ext_01_north_elevation.png",
+    "renders_exterior/ext_02_south_elevation.png",
+    "renders_exterior/ext_03_west_elevation.png",
+    "renders_exterior/ext_04_east_elevation.png",
+    "renders_exterior/ext_05_nw_hero_oblique.png",
+    "renders_exterior/ext_06_ne_hero_oblique.png",
+    "renders_exterior/ext_07_sw_hero_oblique.png",
+    "renders_exterior/ext_08_se_hero_oblique.png",
+    "renders_exterior/ext_09_north_entrance_close.png",
+    "renders_exterior/ext_10_top_down_roof_ortho.png",
+    "renders_exterior/ext_11_ne_eyebrow_stair_close.png",
+    "renders_exterior/ext_12_nw_corner_piers_close.png"
+  ],
+  "renders_interior": [
+    "renders_interior/int_01_natatorium_50m_hero.png",
+    "renders_interior/int_02_scoreboard_bulkheads_equip.png",
+    "renders_interior/int_03_grandstand_bleachers.png",
+    "renders_interior/int_04_starting_blocks_flags_close.png",
+    "renders_interior/int_05_diving_tower_stairs_close.png",
+    "renders_interior/int_06_diving_well_high_angle.png",
+    "renders_interior/int_07_trusses_and_ceiling.png",
+    "renders_interior/int_08_north_lobby_reception.png",
+    "renders_interior/int_09_lobby_stair_mezzanine_open.png",
+    "renders_interior/int_10_mens_locker_room.png",
+    "renders_interior/int_11_hydrotherapy_spa.png",
+    "renders_interior/int_12_mezzanine_offices_doors.png",
+    "renders_interior/int_13_se_mezzanine_video_suite.png",
+    "renders_interior/int_14_se_filtration_plant.png",
+    "renders_interior/int_15_cutaway_iso_nw.png",
+    "renders_interior/int_16_cutaway_iso_se.png"
+  ]
+}

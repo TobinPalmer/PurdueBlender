@@ -201,28 +201,28 @@ def _add_coord(nt, use_uv=True):
 def build_materials():
     MATS.clear()
 
-    # 1. Purdue Campus Variegated Red-Brown Athletic Brick (calibrated for neutral daylight bg=0.16, AgX)
-    m, nt, bsdf = _new_mat("AQUA_Brick", (0.105, 0.028, 0.018), rough=0.86, spec=0.25)
+    # 1. Purdue Campus Variegated Dark Red-Brown Collegiate Brick (calibrated for neutral daylight bg=0.16, AgX — zero salmon wash!)
+    m, nt, bsdf = _new_mat("AQUA_Brick", (0.062, 0.015, 0.010), rough=0.88, spec=0.22)
     _, mp = _add_coord(nt, use_uv=True)
     brick = nt.nodes.new("ShaderNodeTexBrick")
     brick.offset = 0.5
     brick.offset_frequency = 2
-    brick.inputs["Scale"].default_value = 3.0
+    brick.inputs["Scale"].default_value = 3.1
     brick.inputs["Mortar Size"].default_value = 0.018
     brick.inputs["Mortar Smooth"].default_value = 0.15
-    brick.inputs["Bias"].default_value = -0.06
+    brick.inputs["Bias"].default_value = -0.12
     brick.inputs["Brick Width"].default_value = 0.68
     brick.inputs["Row Height"].default_value = 0.22
-    brick.inputs["Color1"].default_value = (0.062, 0.016, 0.011, 1.0)
-    brick.inputs["Color2"].default_value = (0.145, 0.038, 0.022, 1.0)
-    brick.inputs["Mortar"].default_value = (0.21, 0.195, 0.175, 1.0)
+    brick.inputs["Color1"].default_value = (0.036, 0.009, 0.006, 1.0)
+    brick.inputs["Color2"].default_value = (0.088, 0.022, 0.012, 1.0)
+    brick.inputs["Mortar"].default_value = (0.145, 0.135, 0.122, 1.0)
     noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 1.6
+    noise.inputs["Scale"].default_value = 1.8
     noise.inputs["Detail"].default_value = 5.0
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.22
+    mix.inputs["Factor"].default_value = 0.25
     nt.links.new(mp.outputs["Vector"], brick.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], noise.inputs["Vector"])
     nt.links.new(brick.outputs["Color"], mix.inputs[6])
@@ -519,9 +519,17 @@ def build_materials():
     _new_mat("AQUA_FilterTankBlue", (0.12, 0.34, 0.56), rough=0.32, spec=0.50)
     _new_mat("AQUA_PipePVC",        (0.78, 0.80, 0.82), rough=0.35)
     _new_mat("AQUA_LoungeFabric",   (0.14, 0.15, 0.17), rough=0.84)
+    _new_mat("AQUA_CushionFabric",  (0.20, 0.21, 0.24), rough=0.86)
+    _new_mat("AQUA_PillowGold",     (0.68, 0.52, 0.18), rough=0.80)
     _new_mat("AQUA_CarpetOffice",   (0.24, 0.25, 0.27), rough=0.92)
-    _new_mat("AQUA_LeafGreen",      (0.11, 0.25, 0.09), rough=0.58)
+    _new_mat("AQUA_LeafGreen",      (0.10, 0.24, 0.08), rough=0.58)
+    _new_mat("AQUA_LeafDark",       (0.055, 0.14, 0.048), rough=0.62)
     _new_mat("AQUA_PlanterPot",     (0.16, 0.16, 0.17), rough=0.50)
+    _new_mat("AQUA_TowelWhite",     (0.88, 0.87, 0.84), rough=0.88)
+    _new_mat("AQUA_ChemTank",       (0.76, 0.78, 0.68), rough=0.35)
+    _new_mat("AQUA_PumpCast",       (0.10, 0.22, 0.14), rough=0.45, metal=0.65)
+    _new_mat("AQUA_BookRed",        (0.36, 0.07, 0.06), rough=0.75)
+    _new_mat("AQUA_BookBlue",       (0.08, 0.15, 0.28), rough=0.75)
 
     # 9. Emissive Luminaires (paired with invisible native Cycles AREA lights!)
     m, nt, bsdf = _new_mat("AQUA_LampNatatorium", (0.98, 0.99, 1.0), rough=0.18)
@@ -620,6 +628,47 @@ def build_materials():
     _draw_text(cr_img, "BOILERMAKER AQUATIC CENTER", 0, CH - 154, 2, (0.86, 0.72, 0.32), center_x=CW // 2)
     _draw_text(cr_img, "RECREATION & WELLNESS", 0, CH - 196, 2, (0.75, 0.78, 0.80), center_x=CW // 2)
     _pack_image_mat("AQUA_LobbyCrest", "AQUA_Lobby_Crest", cr_img, rough=0.30, emit_strength=0.35)
+
+    # 10d. Digital Swimming Pace Clock (256 x 256)
+    pc = np.zeros((256, 256, 4), dtype=np.float32)
+    pc[:, :, 3] = 1.0
+    pc[:, :, :3] = (0.03, 0.032, 0.038)
+    _fill_rect(pc, 10, 10, 246, 246, (0.78, 0.62, 0.24))
+    _fill_rect(pc, 18, 18, 238, 238, (0.03, 0.032, 0.038))
+    _draw_text(pc, "PURDUE PACE", 0, 224, 2, (0.94, 0.78, 0.32), center_x=128)
+    _draw_text(pc, "00:42", 0, 162, 6, (0.98, 0.18, 0.14), center_x=128)
+    _draw_text(pc, "50M  LCM", 0, 66, 2, (0.85, 0.90, 0.95), center_x=128)
+    _pack_image_mat("AQUA_PaceClock", "AQUA_Pace_Clock", pc, rough=0.20, emit_strength=1.8)
+
+    # 10e. Hydrotherapy Spa Safety Rules Plaque (256 x 320)
+    sp = np.zeros((320, 256, 4), dtype=np.float32)
+    sp[:, :, 3] = 1.0
+    sp[:, :, :3] = (0.92, 0.91, 0.88)
+    _fill_rect(sp, 8, 8, 248, 312, (0.05, 0.05, 0.06))
+    _fill_rect(sp, 14, 14, 242, 306, (0.92, 0.91, 0.88))
+    _fill_rect(sp, 14, 242, 242, 306, (0.05, 0.05, 0.06))
+    _draw_text(sp, "SPA RULES", 0, 286, 3, (0.94, 0.78, 0.34), center_x=128)
+    _draw_text(sp, "TEMP: 102 F", 0, 214, 2, (0.12, 0.12, 0.14), center_x=128)
+    _draw_text(sp, "MAX 12 GUESTS", 0, 174, 2, (0.12, 0.12, 0.14), center_x=128)
+    _draw_text(sp, "SHOWER BEFORE", 0, 134, 2, (0.12, 0.12, 0.14), center_x=128)
+    _draw_text(sp, "ENTERING SPA", 0, 102, 2, (0.12, 0.12, 0.14), center_x=128)
+    _draw_text(sp, "NO DIVING", 0, 62, 2, (0.68, 0.08, 0.08), center_x=128)
+    _pack_image_mat("AQUA_SpaSign", "AQUA_Spa_Sign", sp, rough=0.35, emit_strength=0.0)
+
+    # 10f. SE Mezzanine Video Analysis Screen (512 x 256)
+    vw = np.zeros((256, 512, 4), dtype=np.float32)
+    vw[:, :, 3] = 1.0
+    vw[:, :, :3] = (0.03, 0.05, 0.08)
+    _fill_rect(vw, 8, 212, 504, 248, (0.78, 0.62, 0.24))
+    _draw_text(vw, "PURDUE AQUATICS - STROKE VIDEO ANALYSIS", 0, 238, 2, (0.04, 0.04, 0.05), center_x=256)
+    _fill_rect(vw, 18, 24, 300, 198, (0.08, 0.34, 0.52))
+    _fill_rect(vw, 18, 92, 300, 104, (0.04, 0.12, 0.24))
+    _draw_text(vw, "CAM 2: UNDERWATER", 28, 188, 2, (0.94, 0.96, 0.98))
+    _draw_text(vw, "SPLIT: 24.18", 322, 184, 2, (0.96, 0.82, 0.34))
+    _draw_text(vw, "RATE: 48 SPM", 322, 146, 2, (0.90, 0.94, 0.98))
+    _draw_text(vw, "TURN: 0.72S", 322, 108, 2, (0.90, 0.94, 0.98))
+    _draw_text(vw, "VEL: 1.96 M/S", 322, 70, 2, (0.55, 0.94, 0.70))
+    _pack_image_mat("AQUA_VideoWall", "AQUA_Video_Wall", vw, rough=0.18, emit_strength=1.5)
 
 
 # ==============================================================================
@@ -849,6 +898,70 @@ class MeshGroup:
             fs.material_index = mid
             fs.smooth = True
             new_f.append(fs)
+        self._box_uv(new_f)
+
+    def add_sphere(self, u: float, v: float, z: float, rx: float, ry: float, rz: float,
+                   mat: str, segs=12, rings=8):
+        mid = self._mid(mat)
+        c = uv_to_local(u, v, z)
+        res = bmesh.ops.create_uvsphere(self.bm, u_segments=segs, v_segments=rings, radius=1.0)
+        verts = res["verts"]
+        for vt in verts:
+            lx, ly, lz = vt.co.x * rx, vt.co.y * ry, vt.co.z * rz
+            vt.co = Vector((c.x + lx * COS_T - ly * SIN_T, c.y + lx * SIN_T + ly * COS_T, c.z + lz))
+        vset = set(verts)
+        new_f = [f for f in self.bm.faces if all(v in vset for v in f.verts)]
+        for f in new_f:
+            f.material_index = mid
+            f.smooth = True
+        self._box_uv(new_f)
+
+    def add_extrude_u(self, poly_vz: list[tuple[float, float]], u0: float, u1: float, mat: str,
+                      w_mat: str | None = None, e_mat: str | None = None):
+        """Extrude a CCW polygon in the (v, z) plane from u0 to u1."""
+        if u1 <= u0 + 1e-6 or len(poly_vz) < 3:
+            return
+        n = len(poly_vz)
+        a2 = sum(poly_vz[i][0] * poly_vz[(i + 1) % n][1] - poly_vz[(i + 1) % n][0] * poly_vz[i][1] for i in range(n))
+        if a2 < 0:
+            poly_vz = list(reversed(poly_vz))
+        vw = [self.bm.verts.new(uv_to_local(u0, v, z)) for v, z in poly_vz]
+        ve = [self.bm.verts.new(uv_to_local(u1, v, z)) for v, z in poly_vz]
+        new_f = []
+        fe = self.bm.faces.new(ve)
+        fe.material_index = self._mid(e_mat or mat)
+        fw = self.bm.faces.new(list(reversed(vw)))
+        fw.material_index = self._mid(w_mat or mat)
+        new_f.extend([fe, fw])
+        for i in range(n):
+            j = (i + 1) % n
+            fs = self.bm.faces.new([vw[i], vw[j], ve[j], ve[i]])
+            fs.material_index = self._mid(mat)
+            new_f.append(fs)
+        self._box_uv(new_f)
+
+    def add_extrude_v(self, poly_uz: list[tuple[float, float]], v0: float, v1: float, mat: str,
+                      s_mat: str | None = None, n_mat: str | None = None):
+        """Extrude a CCW polygon in the (u, z) plane from v0 to v1."""
+        if v1 <= v0 + 1e-6 or len(poly_uz) < 3:
+            return
+        n = len(poly_uz)
+        a2 = sum(poly_uz[i][0] * poly_uz[(i + 1) % n][1] - poly_uz[(i + 1) % n][0] * poly_uz[i][1] for i in range(n))
+        if a2 < 0:
+            poly_uz = list(reversed(poly_uz))
+        vs = [self.bm.verts.new(uv_to_local(u, v0, z)) for u, z in poly_uz]
+        vn = [self.bm.verts.new(uv_to_local(u, v1, z)) for u, z in poly_uz]
+        new_f = []
+        fs = self.bm.faces.new(vs)
+        fs.material_index = self._mid(s_mat or mat)
+        fn = self.bm.faces.new(list(reversed(vn)))
+        fn.material_index = self._mid(n_mat or mat)
+        new_f.extend([fs, fn])
+        for i in range(n):
+            j = (i + 1) % n
+            fside = self.bm.faces.new([vn[i], vn[j], vs[j], vs[i]])
+            fside.material_index = self._mid(mat)
+            new_f.append(fside)
         self._box_uv(new_f)
 
     def add_wall_openings(self, axis: str, fixed: float, t: float, s0: float, s1: float,
@@ -1130,8 +1243,9 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
                               west_clerestory_ops, "AQUA_Brick", inner_face="E", inner_mat="AQUA_IntBlock",
                               reveal_mat="AQUA_Limestone", inner_max_z=Z_MAIN_ROOF)
     g_trim.add_box(-29.40, -28.88, -22.33, 34.44, Z_MAIN_PAR - 0.20, Z_MAIN_PAR, "AQUA_Limestone")
-    # Horizontal Indiana limestone sill belt along West wall beneath clerestories (proud 0.04m)
-    g_trim.add_box(-29.39, -29.33, -22.33, 34.44, 5.88, 6.10, "AQUA_Limestone")
+    # Horizontal Indiana limestone sill belt strictly within the 6 West clerestory bays between piers (NO stray sliver!)
+    for (va, vb, _, _) in west_clerestory_ops:
+        g_trim.add_box(-29.39, -29.33, va - 0.35, vb + 0.35, 5.88, 6.10, "AQUA_Limestone")
 
     # 7 Projecting Structural West Brick Pilasters (matching GIS vertices 41..67, proud 0.22m to u=-29.56!)
     for (pva, pvb) in west_piers_v:
@@ -1150,13 +1264,19 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
                               [(35.40, 38.50, 1.80, 9.60)], "AQUA_Brick", inner_face="E",
                               inner_mat="AQUA_PlasterWall", reveal_mat="AQUA_Limestone", inner_max_z=Z_MAIN_ROOF)
     add_curtain_wall(g_trim, g_glass, "V", -30.05, 35.40, 38.50, 1.80, 9.60, 3, 5, add_sill_dir=-1)
-    # South & North cheek walls of NW stair tower
+    # South & North cheek walls of NW stair tower + sealed East enclosure wall above NW pylon (ZERO corner gap!)
     g_shell.add_box(-29.84, -28.92, 34.44, 34.86, Z_PLINTH, Z_MAIN_PAR - 0.20, "AQUA_Brick",
                     face_mats={"N": "AQUA_PlasterWall"})
     g_shell.add_box(-29.84, -28.92, 39.05, 39.47, Z_PLINTH, Z_MAIN_PAR - 0.20, "AQUA_Brick",
                     face_mats={"S": "AQUA_PlasterWall"})
+    # Close East face of NW stair tower cleanly from Z_NW_PYLON_PAR to Z_MAIN_PAR (seals upper NW corner gap 100%!)
+    g_shell.add_box(-29.34, -28.92, 37.63, 39.05, Z_NW_PYLON_PAR, Z_MAIN_PAR - 0.20, "AQUA_Brick",
+                    face_mats={"W": "AQUA_PlasterWall"})
     g_trim.add_box(-30.32, -28.88, 34.38, 39.53, Z_MAIN_PAR - 0.20, Z_MAIN_PAR + 0.05, "AQUA_Limestone")
-    g_roof.add_box(-29.84, -28.92, 34.86, 39.05, Z_MAIN_ROOF - 0.24, Z_MAIN_ROOF,
+    # NW Stair Tower roof slab cleanly recessed inside East closure (ZERO coplanar overlap with brick!)
+    g_roof.add_box(-29.84, -29.35, 34.86, 39.04, Z_MAIN_ROOF - 0.24, Z_MAIN_ROOF,
+                   "AQUA_RoofEPDM", face_mats={"D": "AQUA_PlasterCeiling"})
+    g_roof.add_box(-29.35, -28.93, 34.86, 37.62, Z_MAIN_ROOF - 0.24, Z_MAIN_ROOF,
                    "AQUA_RoofEPDM", face_mats={"D": "AQUA_PlasterCeiling"})
 
     # Main Natatorium East Upper Step Wall (u=+14.53..+14.95, v=-22.33..+38.05, Z=Z_LOW_ROOF..Z_MAIN_PAR)
@@ -1169,9 +1289,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
         add_curtain_wall(g_trim, g_glass, "V", 14.74, va, vb, za, zb, max(4, int((vb - va) / 2.2)), 1, add_sill_dir=+1)
 
     # Main Natatorium North Upper Step Wall (v=+37.63..+38.05, u=-28.92..+14.53, Z=Z_LOBBY_ROOF..Z_MAIN_PAR)
-    north_clere_ops = [(-18.50, -5.50, 7.80, 10.65), (-3.50, 12.50, 7.80, 10.65)]
+    # Clerestory stops at u=+10.60; upper part of NE Mezzanine Stair Portal (u=11.85..14.35, Z=6.20..7.11) punched cleanly!
+    north_clere_ops = [(-18.50, -5.50, 7.80, 10.65), (-3.50, 10.60, 7.80, 10.65)]
+    north_wall_ops = north_clere_ops + [(11.85, 14.35, Z_LOBBY_ROOF, 7.11)]
     g_shell.add_wall_openings("U", 37.63, WALL_T, -28.92, 14.53, Z_LOBBY_ROOF, Z_MAIN_PAR - 0.20,
-                              north_clere_ops, "AQUA_Brick", inner_face="S", inner_mat="AQUA_IntBlock",
+                              north_wall_ops, "AQUA_Brick", inner_face="S", inner_mat="AQUA_IntBlock",
                               reveal_mat="AQUA_Limestone", inner_max_z=Z_MAIN_ROOF)
     g_trim.add_box(-28.92, 15.00, 37.58, 38.10, Z_MAIN_PAR - 0.20, Z_MAIN_PAR, "AQUA_Limestone")
     for (ua, ub, za, zb) in north_clere_ops:
@@ -1190,10 +1312,14 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # Main 50m Competition Pool Natatorium Flat Ballasted Roof Slab (strictly inside parapets!)
     g_roof.add_box(-28.92, 14.53, -22.33, 37.63, Z_MAIN_ROOF - 0.24, Z_MAIN_ROOF,
                    "AQUA_RoofEPDM", face_mats={"D": "AQUA_AcousticDeck"})
-    # Roof drains / scupper hatches on main roof (matches aerial ortho dots!)
+    # Roof drains, perimeter parapet scupper boxes & roof details on main roof (matches aerial ortho!)
     for du in (-20.0, -7.0, 6.0):
         for dv in (-10.0, 8.0, 26.0):
             g_roof.add_cyl(du, dv, Z_MAIN_ROOF + 0.008, Z_MAIN_ROOF + 0.06, 0.28, "AQUA_RTUDark", 12)
+            g_roof.add_cyl(du, dv, Z_MAIN_ROOF + 0.06, Z_MAIN_ROOF + 0.14, 0.16, "AQUA_Aluminum", 10)
+    # Metal overflow scupper boxes along East parapet of main roof draining toward East roof
+    for sv in (-14.0, 6.0, 26.0):
+        g_roof.add_box(14.95, 15.18, sv - 0.28, sv + 0.28, Z_MAIN_ROOF - 0.08, Z_MAIN_ROOF + 0.28, "AQUA_Aluminum")
 
     # --------------------------------------------------------------------------
     # VOLUME 3: EAST SUPPORT, LOCKER & MECHANICAL SPINE (Z_roof=Z_LOW_ROOF=8.40, Z_par=8.95)
@@ -1214,8 +1340,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
                               east_spine_ops, "AQUA_Brick", inner_face="W", inner_mat="AQUA_PlasterWall",
                               reveal_mat="AQUA_Limestone", inner_max_z=Z_LOW_CLG)
     g_trim.add_box(23.12, 23.64, -29.60, 35.24, Z_LOW_PAR - 0.18, Z_LOW_PAR, "AQUA_Limestone")
-    # Limestone belt course at Mezzanine datum along East facade
-    g_trim.add_box(23.585, 23.635, -29.60, 35.20, Z_MEZZ - 0.14, Z_MEZZ + 0.14, "AQUA_Limestone")
+    # Continuous Indiana limestone mezzanine belt course wrapping East, NE Step-Back & South East Wing cleanly!
+    g_trim.add_box(23.585, 23.635, -29.60, 35.24, Z_MEZZ - 0.14, Z_MEZZ + 0.14, "AQUA_Limestone")
+    g_trim.add_box(21.47,  23.635, 35.20,  35.25, Z_MEZZ - 0.14, Z_MEZZ + 0.14, "AQUA_Limestone")
+    g_trim.add_box(21.47,  21.52,  35.24,  38.12, Z_MEZZ - 0.14, Z_MEZZ + 0.14, "AQUA_Limestone")
+    g_trim.add_box(14.95,  21.52,  38.07,  38.12, Z_MEZZ - 0.14, Z_MEZZ + 0.14, "AQUA_Limestone")
     for (va, vb, za, zb) in east_spine_ops:
         add_curtain_wall(g_trim, g_glass, "V", 23.375, va, vb, za, zb, max(3, int((vb - va) / 2.0)), 2, add_sill_dir=+1)
 
@@ -1274,6 +1403,18 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
         g_roof.add_box(ru - 1.15, ru + 1.15, rv - 4.40, rv - 2.80, Z_LOW_ROOF + 0.01, Z_LOW_ROOF + 0.92, "AQUA_RTUDark")
         g_roof.add_cyl(ru - 2.40, rv - 3.60, Z_LOW_ROOF + 0.01, Z_LOW_ROOF + 0.62, 0.42, "AQUA_Aluminum", 14)
         g_roof.add_cyl(ru - 2.40, rv - 3.60, Z_LOW_ROOF + 0.62, Z_LOW_ROOF + 0.84, 0.62, "AQUA_Aluminum", 14, r_top=0.18)
+    # Galvanized Steel Rooftop Access Hatch & Safety Grab Rail on East Mechanical Roof (u=18.2..19.6, v=29.2..30.5)
+    g_roof.add_box(18.20, 19.60, 29.20, 30.40, Z_LOW_ROOF + 0.01, Z_LOW_ROOF + 0.36, "AQUA_Aluminum")
+    g_roof.add_box(18.14, 19.66, 29.14, 30.46, Z_LOW_ROOF + 0.36, Z_LOW_ROOF + 0.46, "AQUA_DuctGalv")
+    for (gu, gv) in [(18.16, 29.16), (19.64, 29.16), (18.16, 30.44), (19.64, 30.44)]:
+        g_roof.add_tube((gu, gv, Z_LOW_ROOF + 0.46), (gu, gv, Z_LOW_ROOF + 1.38), 0.024, "AQUA_PurdueGold", 8)
+    g_roof.add_tube((18.16, 29.16, Z_LOW_ROOF + 1.36), (19.64, 29.16, Z_LOW_ROOF + 1.36), 0.024, "AQUA_PurdueGold", 8)
+    g_roof.add_tube((18.16, 30.44, Z_LOW_ROOF + 1.36), (19.64, 30.44, Z_LOW_ROOF + 1.36), 0.024, "AQUA_PurdueGold", 8)
+    g_roof.add_tube((18.16, 29.16, Z_LOW_ROOF + 1.36), (18.16, 30.44, Z_LOW_ROOF + 1.36), 0.024, "AQUA_PurdueGold", 8)
+    # East Roof Perimeter Scuppers & Recessed Drains
+    for dv in (-32.0, -16.0, 0.0, 16.0, 32.0):
+        g_roof.add_cyl(21.8, dv, Z_LOW_ROOF + 0.008, Z_LOW_ROOF + 0.06, 0.24, "AQUA_RTUDark", 12)
+        g_roof.add_box(23.585, 23.74, dv - 0.22, dv + 0.22, Z_LOW_ROOF - 0.05, Z_LOW_ROOF + 0.22, "AQUA_Aluminum")
 
     # SE Mechanical Courtyard / Utility Annex (GIS vertices 15..18: u=[+23.585, +30.90], v=[-47.78, -29.60])
     g_trim.add_box(23.585, 30.94, -47.82, -29.56, Z_FOUND, Z_PLINTH, "AQUA_Limestone")
@@ -1400,7 +1541,8 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_trim.add_box(-4.20, 3.25, 50.06, 52.80, Z_FOUND, 0.08, "AQUA_Concrete")
     g_trim.add_box(-3.58, 2.63, 50.08, 51.80, 0.08, Z_DECK - 0.015, "AQUA_Limestone")
 
-    # PROJECTING CANTILEVERED DARK-BRONZE & GLASS ENTRANCE CANOPY (v=51.06..53.35, Z=3.86..4.18)
+    # PROJECTING CANTILEVERED DARK-BRONZE & GOLD ENTRANCE CANOPY (v=51.06..53.35, Z=3.86..4.18)
+    # Cleanly supported on 4 symmetrical dark-bronze structural steel columns aligned w/ brick piers (ZERO rods crossing glass!)
     g_trim.add_box(-7.80, 4.60, 51.06, 53.35, 3.86, 4.18, "AQUA_DarkBronzeMetal")
     # Dark Purdue-Black sign fascia band with crisp thin Old Gold pinstripes top & bottom so GOLD lettering pops!
     g_trim.add_box(-7.90, 4.70, 53.35, 53.45, 3.82, 4.24, "AQUA_PurdueBlack")
@@ -1410,11 +1552,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_trim.add_box(-7.50, 4.30, 51.08, 53.20, 3.80, 3.86, "AQUA_Aluminum")
     for cu in (-5.5, -2.5, 0.5, 3.0):
         g_trim.add_cyl(cu, 52.10, 3.77, 3.80, 0.12, "AQUA_LampWarm", 12)
-        # Diagonal stainless steel tension hanger rods anchored into entry piers!
-        g_trim.add_tube((cu, 52.95, 4.18), (cu, 51.07, 5.85), 0.028, "AQUA_Stainless", 10)
-    # Twin slender dark-bronze steel canopy support columns at outer corners (stop cleanly at Z=3.80 soffit!)
-    for cu in (-7.20, 4.00):
-        g_trim.add_cyl(cu, 52.90, 0.08, 3.80, 0.13, "AQUA_MullionFrame", 14)
+    # 4 Symmetrical Architectural Dark-Bronze Canopy Columns (aligned cleanly with entry piers, base plates + capitals!)
+    for cu in (-7.20, -3.55, 2.55, 4.00):
+        g_trim.add_box(cu - 0.19, cu + 0.19, 52.71, 53.09, 0.08, 0.16, "AQUA_PurdueBlack")
+        g_trim.add_cyl(cu, 52.90, 0.16, 3.68, 0.125, "AQUA_MullionFrame", 14)
+        g_trim.add_box(cu - 0.17, cu + 0.17, 52.73, 53.07, 3.68, 3.80, "AQUA_PurdueBlack")
 
     # 4d. NE LOBBY WING (GIS vertices 22..25: u=[+5.17, +14.95], v=[+38.05, +50.74])
     # North facade along v=50.32..50.74
@@ -1432,10 +1574,13 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_trim.add_box(14.48, 15.00, 38.05, 50.78, Z_LOBBY_PAR - 0.16, Z_LOBBY_PAR, "AQUA_Limestone")
     add_curtain_wall(g_trim, g_glass, "V", 14.74, 39.80, 49.00, 1.20, 5.45, 5, 2, add_sill_dir=+1)
 
-    # 4e. NORTH LOBBY FLAT ROOF SLAB (strictly inside brick piers & exterior walls -> ZERO coplanar faces!)
+    # 4e. NORTH LOBBY FLAT ROOF SLAB WITH REAL OPEN STAIRWELL CUTOUT (u=[+11.10, +14.52], v=[+38.06, +45.60])!
+    # Main lobby roof slab cleanly notched around the NE Monumental Stairwell Penthouse so stairs rise into Z=8.15m!
     lobby_roof_poly = [
         (-19.70, 38.06),
-        (14.52,  38.06),
+        (11.10,  38.06),
+        (11.10,  45.60),
+        (14.52,  45.60),
         (14.52,  50.31),
         (5.18,   50.31),
         (5.18,   49.62),
@@ -1451,26 +1596,50 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(2.70,  4.74,  49.62, 50.62, Z_LOBBY_CLG, Z_LOBBY_ROOF,
                    "AQUA_DarkBronzeMetal", face_mats={"D": "AQUA_PlasterCeiling"})
 
-    # 4f. SWEEPING CURVED DARK-BRONZE LOBBY CLERESTORY ROOF EYEBROW (matches dark curved fascia in aerial ortho!)
-    # Gently arched plan curve spanning u=[-18.8, +13.8] above the North Lobby roof (Z=6.20..7.45)
+    # 4e-2. NE MONUMENTAL STAIRWELL & MEZZANINE CONNECTOR PENTHOUSE (u=[+11.10, +14.95], v=[+38.05, +45.60], Z=6.20..8.95)
+    # Raises the stairwell ceiling cleanly to Z_LOW_CLG=8.15m so the Grand Lobby Stair connects to East Mezzanine at Z=4.66m!
+    # West penthouse wall (u=11.10..11.52, v=38.05..45.60, Z=Z_LOBBY_ROOF..Z_LOW_PAR-0.18)
+    g_shell.add_box(11.10, 11.52, 38.05, 45.60, Z_LOBBY_ROOF, Z_LOW_PAR - 0.18, "AQUA_Brick",
+                    face_mats={"E": "AQUA_PlasterWall"})
+    # North penthouse clerestory wall (v=45.18..45.60, u=11.52..14.95, Z=Z_LOBBY_ROOF..Z_LOW_PAR-0.18)
+    g_shell.add_wall_openings("U", 45.18, WALL_T, 11.52, 14.95, Z_LOBBY_ROOF, Z_LOW_PAR - 0.18,
+                              [(12.00, 14.30, 6.55, 7.95)], "AQUA_Brick", inner_face="S",
+                              inner_mat="AQUA_PlasterWall", reveal_mat="AQUA_Limestone", inner_max_z=Z_LOW_CLG)
+    add_curtain_wall(g_trim, g_glass, "U", 45.39, 12.00, 14.30, 6.55, 7.95, 2, 1, add_sill_dir=+1)
+    # East penthouse clerestory wall (u=14.53..14.95, v=38.05..45.18, Z=Z_LOBBY_PAR..Z_LOW_PAR-0.18)
+    g_shell.add_wall_openings("V", 14.53, WALL_T, 38.05, 45.18, Z_LOBBY_PAR, Z_LOW_PAR - 0.18,
+                              [(39.20, 44.30, 6.75, 7.95)], "AQUA_Brick", inner_face="W",
+                              inner_mat="AQUA_PlasterWall", reveal_mat="AQUA_Limestone", inner_max_z=Z_LOW_CLG)
+    add_curtain_wall(g_trim, g_glass, "V", 14.74, 39.20, 44.30, 6.75, 7.95, 3, 1, add_sill_dir=+1)
+    # Crisp 4-sided limestone parapet coping & roof slab over NE Stairwell Penthouse (matches East Spine Z_LOW_PAR=8.95!)
+    g_trim.add_box(11.06, 11.56, 38.05, 45.64, Z_LOW_PAR - 0.18, Z_LOW_PAR, "AQUA_Limestone")
+    g_trim.add_box(14.48, 15.00, 38.05, 45.64, Z_LOW_PAR - 0.18, Z_LOW_PAR, "AQUA_Limestone")
+    g_trim.add_box(11.56, 14.48, 45.14, 45.64, Z_LOW_PAR - 0.18, Z_LOW_PAR, "AQUA_Limestone")
+    g_roof.add_box(11.52, 14.53, 38.05, 45.18, Z_LOW_CLG, Z_LOW_ROOF,
+                   "AQUA_RoofEPDM", face_mats={"D": "AQUA_PlasterCeiling"})
+
+    # 4f. SWEEPING CURVED DARK-BRONZE LOBBY CLERESTORY ROOF EYEBROW (smoothly terminates flush into NE Stairwell Wall u=11.10!)
     n_seg = 12
     eyebrow_pts_n = []
     eyebrow_pts_s = []
     for i in range(n_seg + 1):
         t = i / n_seg
-        eu = -18.8 + t * 32.6
-        # Gentle architectural convex northward sweep matching the ortho curve!
+        eu = -19.65 + t * (11.09 - (-19.65))
+        # Gentle architectural convex northward sweep terminating cleanly at West NW Pylon (-19.65) & East Stairwell (+11.09)!
         ev_n = 44.6 + 2.35 * math.sin(math.pi * t)
-        ev_s = 39.2 + 0.50 * math.sin(math.pi * t)
+        ev_s = 38.8 + 0.45 * math.sin(math.pi * t)
         eyebrow_pts_n.append((eu, ev_n))
         eyebrow_pts_s.append((eu, ev_s))
-    # Sloped/curved standing-seam dark-bronze roof canopy cap (Z=7.25..7.48)
     eyebrow_poly = eyebrow_pts_s + list(reversed(eyebrow_pts_n))
     g_roof.add_prism(eyebrow_poly, Z_LOBBY_EYEBROW - 0.22, Z_LOBBY_EYEBROW, "AQUA_DarkBronzeMetal")
-    # Dark-bronze vertical support piers & translucent clerestory band beneath the curved eyebrow (Z=6.21..7.23)
+    # Crisp standing-seam ribs & anodized drip-edge fascia along curved eyebrow
     for i in range(n_seg):
         g_trim.add_angled_box(eyebrow_pts_n[i], eyebrow_pts_n[i + 1], 0.16, Z_LOBBY_ROOF + 0.01, Z_LOBBY_EYEBROW - 0.23,
                               "AQUA_MullionFrame")
+    for i in range(1, n_seg):
+        p_s, p_n = eyebrow_pts_s[i], eyebrow_pts_n[i]
+        g_trim.add_tube((p_s[0], p_s[1] + 0.1, Z_LOBBY_EYEBROW + 0.025),
+                        (p_n[0], p_n[1] - 0.1, Z_LOBBY_EYEBROW + 0.025), 0.022, "AQUA_DarkBronzeMetal", 6)
     g_trim.add_angled_box(eyebrow_pts_s[0], eyebrow_pts_n[0], 0.18, Z_LOBBY_ROOF + 0.01, Z_LOBBY_EYEBROW - 0.23,
                           "AQUA_DarkBronzeMetal")
     g_trim.add_angled_box(eyebrow_pts_n[-1], eyebrow_pts_s[-1], 0.18, Z_LOBBY_ROOF + 0.01, Z_LOBBY_EYEBROW - 0.23,
@@ -1508,16 +1677,16 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
         g_int.add_box(u0, u1, v0, v1, Z_DECK - 0.06, Z_DECK, "AQUA_DeckTile")
 
     # 2. East Support Spine & North Lobby Floor Slabs (Level 1 Z=0.00..Z_DECK, Level 2 Mezzanine strictly inside u>=14.96!)
-    # East Locker Rooms / Spa / Filtration Floor (u=14.96..23.16, v=-47.50..37.64)
-    g_int.add_box(14.96, 23.16, -22.32, 34.77, Z_GRADE, Z_DECK, "AQUA_DeckTile")
-    g_int.add_box(14.96, 21.04,  34.77, 37.64, Z_GRADE, Z_DECK, "AQUA_DeckTile")
-    g_int.add_box(5.04,  23.16, -47.50, -22.75, Z_GRADE, Z_DECK, "AQUA_Concrete")
-    # Level 2 Mezzanine Slab (Coaches' Offices, Timing Booth, Gallery: Z=4.42..4.66, strictly inside u=14.96!)
-    g_int.add_box(14.96, 23.16, -22.32, 34.77, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_CarpetOffice",
+    # East Locker Rooms / Spa / Filtration Floor (u=14.95..23.165, v=-47.52..37.65 — sealed tight to all walls!)
+    g_int.add_box(14.95, 23.165, -22.75, 34.78, Z_GRADE, Z_DECK, "AQUA_DeckTile")
+    g_int.add_box(14.95, 21.05,   34.78, 37.65, Z_GRADE, Z_DECK, "AQUA_DeckTile")
+    g_int.add_box(5.03,  23.165, -47.52, -22.75, Z_GRADE, Z_DECK, "AQUA_Concrete")
+    # Level 2 Mezzanine Slab (Coaches' Offices, Timing Booth, Gallery: Z=4.42..4.66, sealed tight to all walls!)
+    g_int.add_box(14.95, 23.165, -22.75, 34.78, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_CarpetOffice",
                   face_mats={"D": "AQUA_PlasterCeiling"})
-    g_int.add_box(14.96, 21.04,  34.77, 37.64, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Terrazzo",
+    g_int.add_box(14.95, 21.05,   34.78, 37.65, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Terrazzo",
                   face_mats={"D": "AQUA_PlasterCeiling"})
-    g_int.add_box(5.04,  23.16, -47.50, -22.75, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Concrete",
+    g_int.add_box(5.03,  23.165, -47.52, -22.75, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Concrete",
                   face_mats={"D": "AQUA_PlasterCeiling"})
     # North Lobby Terrazzo Floor (strictly inside north lobby walls & piers -> ZERO coplanar faces!)
     lobby_flr_poly = [
@@ -1574,29 +1743,33 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
     # Crystal-Clear Refractive Water Surface (Competition Pool)
     g_water.add_box(-12.99, 9.99, -17.49, 32.49, Z_WATER - 0.02, Z_WATER, "AQUA_PoolWater")
 
-    # 2 Stark Movable Bulkheads (spanning full 23 m pool width!)
-    # Bulkhead 1 parked at mid-pool (v=+7.0..+8.4) splitting 25m courses; Bulkhead 2 at south staging (v=-17.45..-16.15)
-    for (bv0, bv1) in ((7.00, 8.40), (-17.45, -16.15)):
+    # 2 Clearly Visible Stark Movable Bulkheads spanning the full 23 m competition pool!
+    # Bulkhead #1 at mid-pool (v=+7.00..+8.40) and Bulkhead #2 at south competition split (v=-13.60..-12.20)
+    # (visible turquoise water on BOTH sides of BOTH bulkheads, stainless end rails, Purdue gold edge trim!)
+    for (bv0, bv1) in ((7.00, 8.40), (-13.60, -12.20)):
         g_furn.add_box(-13.30, 10.30, bv0, bv1, Z_WATER - 0.28, Z_DECK + 0.08, "AQUA_Fiberglass")
         g_furn.add_box(-13.30, 10.30, bv0 - 0.03, bv0 + 0.05, Z_DECK + 0.02, Z_DECK + 0.10, "AQUA_PurdueGold")
         g_furn.add_box(-13.30, 10.30, bv1 - 0.05, bv1 + 0.03, Z_DECK + 0.02, Z_DECK + 0.10, "AQUA_PurdueGold")
-        # Non-slip grip strips across top of bulkhead
         for su in (-11.0, -7.0, -3.0, 1.0, 5.0, 8.5):
             g_furn.add_box(su - 0.85, su + 0.85, bv0 + 0.15, bv1 - 0.15, Z_DECK + 0.09, Z_DECK + 0.11, "AQUA_PurdueBlack")
+        # Stainless bulkhead safety handrails at East & West anchor ends
+        for eu in (-13.15, 10.15):
+            g_furn.add_tube((eu, bv0 + 0.10, Z_DECK + 0.08), (eu, bv0 + 0.10, Z_DECK + 0.98), 0.020, "AQUA_Stainless", 8)
+            g_furn.add_tube((eu, bv1 - 0.10, Z_DECK + 0.08), (eu, bv1 - 0.10, Z_DECK + 0.98), 0.020, "AQUA_Stainless", 8)
+            g_furn.add_tube((eu, bv0 + 0.10, Z_DECK + 0.96), (eu, bv1 - 0.10, Z_DECK + 0.96), 0.020, "AQUA_Stainless", 8)
 
-    # 9 Floating Anti-Wave Competition Lane Ropes (alternating red 5m ends + Purdue Old Gold & Black!)
+    # 9 Floating Anti-Wave Competition Lane Ropes cleanly split across all 3 pool zones around BOTH bulkheads!
     rope_us = [-11.50 + i * 2.50 for i in range(9)]
     for ru in rope_us:
-        # Stainless tension cable spanning north half (v=8.45..32.45) and south half (v=-16.10..6.95)
-        for (va, vb) in ((8.45, 32.45), (-16.10, 6.95)):
+        for (va, vb) in ((8.45, 32.45), (-12.15, 6.95), (-17.45, -13.65)):
             g_furn.add_tube((ru, va, Z_WATER + 0.02), (ru, vb, Z_WATER + 0.02), 0.015, "AQUA_Stainless", 8)
-            # Segmented anti-wave floats every 0.85 m
-            n_floats = int((vb - va) / 0.85)
+            n_floats = max(2, int((vb - va) / 0.85))
+            step_f = (vb - va - 0.08) / n_floats
             for k in range(n_floats):
-                fv0 = va + k * 0.85 + 0.04
-                fv1 = min(vb - 0.04, fv0 + 0.74)
+                fv0 = va + 0.04 + k * step_f
+                fv1 = fv0 + step_f - 0.06
                 dist_end = min(fv0 - va, vb - fv1)
-                if dist_end < 4.8:
+                if dist_end < 4.5:
                     fmat = "AQUA_SafetyRed"
                 elif k % 2 == 0:
                     fmat = "AQUA_PurdueGold"
@@ -1604,36 +1777,61 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
                     fmat = "AQUA_PurdueBlack"
                 g_furn.add_tube((ru, fv0, Z_WATER + 0.025), (ru, fv1, Z_WATER + 0.025), 0.068, fmat, 10)
 
-    # 16 Angled Competition Track-Start Starting Blocks (8 North at v=33.24, 8 South at v=-18.24 — clear of deck grate!)
-    for lc in lane_centers:
+    # 16 Realistic Competition Track-Start Starting Blocks (sloped 10-deg non-slip deck, 45-deg rear wedge, grips & lane badges!)
+    for idx_l, lc in enumerate(lane_centers):
         for (bv, fdir) in ((33.24, -1), (-18.24, +1)):
-            # White fiberglass pedestal
-            g_furn.add_box(lc - 0.24, lc + 0.24, bv - 0.26, bv + 0.26, Z_DECK + 0.01, Z_DECK + 0.56, "AQUA_Fiberglass")
-            # Angled top starting platform & Purdue gold side badge
-            g_furn.add_box(lc - 0.30, lc + 0.30, bv - 0.34, bv + 0.34, Z_DECK + 0.56, Z_DECK + 0.66, "AQUA_PurdueBlack")
-            # Rear track-start kick wedge
-            wu0 = bv - 0.30 if fdir > 0 else bv + 0.14
-            wu1 = bv - 0.14 if fdir > 0 else bv + 0.30
-            g_furn.add_box(lc - 0.26, lc + 0.26, wu0, wu1, Z_DECK + 0.66, Z_DECK + 0.78, "AQUA_PurdueGold")
-            # Stainless backstroke start handgrips facing water
-            gv = bv + fdir * 0.36
-            g_furn.add_tube((lc - 0.24, gv, Z_DECK + 0.28), (lc + 0.24, gv, Z_DECK + 0.28), 0.018, "AQUA_Stainless", 8)
-            g_furn.add_tube((lc - 0.24, bv, Z_DECK + 0.28), (lc - 0.24, gv, Z_DECK + 0.28), 0.018, "AQUA_Stainless", 8)
-            g_furn.add_tube((lc + 0.24, bv, Z_DECK + 0.28), (lc + 0.24, gv, Z_DECK + 0.28), 0.018, "AQUA_Stainless", 8)
+            # Tapered fiberglass racing pedestal (clean angled side profile)
+            g_furn.add_extrude_u([
+                (bv - 0.24, Z_DECK + 0.01), (bv + 0.24, Z_DECK + 0.01),
+                (bv + 0.18 + fdir * 0.08, Z_DECK + 0.56), (bv - 0.18 + fdir * 0.08, Z_DECK + 0.56)
+            ], lc - 0.20, lc + 0.20, "AQUA_Fiberglass")
+            # Purdue Old Gold side lane badge plate on pedestal
+            g_furn.add_box(lc - 0.22, lc - 0.202, bv - 0.14, bv + 0.14, Z_DECK + 0.22, Z_DECK + 0.44, "AQUA_PurdueGold")
+            g_furn.add_box(lc + 0.202, lc + 0.22, bv - 0.14, bv + 0.14, Z_DECK + 0.22, Z_DECK + 0.44, "AQUA_PurdueGold")
+            # Sloped 10-deg black non-slip competition starting platform top (tilted toward water!)
+            v_front = bv + fdir * 0.36
+            v_back  = bv - fdir * 0.30
+            g_furn.add_extrude_u([
+                (v_back, Z_DECK + 0.56), (v_front, Z_DECK + 0.50),
+                (v_front, Z_DECK + 0.58), (v_back, Z_DECK + 0.68),
+            ], lc - 0.28, lc + 0.28, "AQUA_PurdueBlack")
+            # True 45-deg Angled Track-Start Rear Kick Wedge (Purdue Gold & Black adjustable wedge!)
+            w_back  = bv - fdir * 0.28
+            w_front = bv - fdir * 0.06
+            g_furn.add_extrude_u([
+                (w_back, Z_DECK + 0.675), (w_front, Z_DECK + 0.645),
+                (w_back, Z_DECK + 0.805),
+            ], lc - 0.24, lc + 0.24, "AQUA_PurdueGold")
+            # Brushed stainless dual horizontal + vertical backstroke start handgrips facing pool water
+            gv = bv + fdir * 0.35
+            g_furn.add_tube((lc - 0.23, gv, Z_DECK + 0.24), (lc + 0.23, gv, Z_DECK + 0.24), 0.018, "AQUA_Stainless", 8)
+            g_furn.add_tube((lc - 0.23, gv, Z_DECK + 0.40), (lc + 0.23, gv, Z_DECK + 0.40), 0.018, "AQUA_Stainless", 8)
+            g_furn.add_tube((lc - 0.23, bv, Z_DECK + 0.24), (lc - 0.23, gv, Z_DECK + 0.24), 0.016, "AQUA_Stainless", 8)
+            g_furn.add_tube((lc + 0.23, bv, Z_DECK + 0.24), (lc + 0.23, gv, Z_DECK + 0.24), 0.016, "AQUA_Stainless", 8)
+            g_furn.add_tube((lc - 0.23, gv, Z_DECK + 0.24), (lc - 0.23, gv, Z_DECK + 0.42), 0.016, "AQUA_Stainless", 8)
+            g_furn.add_tube((lc + 0.23, gv, Z_DECK + 0.24), (lc + 0.23, gv, Z_DECK + 0.42), 0.016, "AQUA_Stainless", 8)
 
-    # Alternating Purdue Old Gold & Black crisp triangular pennant flags!
-    for fv in (27.50, -12.50):
-        # Stainless stanchion posts on East & West decks
+    # 4 Recessed Brushed Stainless Pool Deck Egress Ladders (East & West competition pool sides!)
+    for (lu_e, ldir) in ((10.08, -1), (-13.08, +1)):
+        for lv in (-8.5, 22.0):
+            for dv_r in (-0.24, 0.24):
+                # Curved top deck grab rail + vertical ladder rail descending into water
+                g_furn.add_tube((lu_e - ldir * 0.32, lv + dv_r, Z_DECK + 0.01), (lu_e - ldir * 0.32, lv + dv_r, Z_DECK + 0.78), 0.022, "AQUA_Stainless", 8)
+                g_furn.add_tube((lu_e - ldir * 0.32, lv + dv_r, Z_DECK + 0.78), (lu_e + ldir * 0.14, lv + dv_r, Z_DECK + 0.78), 0.022, "AQUA_Stainless", 8)
+                g_furn.add_tube((lu_e + ldir * 0.14, lv + dv_r, Z_DECK + 0.78), (lu_e + ldir * 0.14, lv + dv_r, -1.20), 0.022, "AQUA_Stainless", 8)
+            for tz in (-0.95, -0.58, -0.22):
+                g_furn.add_box(lu_e + ldir * 0.14 - 0.04, lu_e + ldir * 0.14 + 0.04, lv - 0.23, lv + 0.23, tz, tz + 0.03, "AQUA_Aluminum")
+
+    # TRUE SMOOTH TRIANGULAR BACKSTROKE PENNANT FLAGS (5.0 m from North & South pool ends, Z=2.48 m!)
+    for fv in (27.50, -7.20):
         for pu in (-13.60, 10.60):
-            g_furn.add_cyl(pu, fv, Z_DECK + 0.01, 2.55, 0.045, "AQUA_Stainless", 10)
-        g_furn.add_tube((-13.60, fv, 2.48), (10.60, fv, 2.48), 0.012, "AQUA_Stainless", 8)
-        for k in range(40):
-            fu = -12.80 + k * 0.59
+            g_furn.add_cyl(pu, fv, Z_DECK + 0.01, 2.58, 0.042, "AQUA_Stainless", 10)
+        g_furn.add_tube((-13.60, fv, 2.50), (10.60, fv, 2.50), 0.012, "AQUA_Stainless", 8)
+        for k in range(44):
+            fu = -12.90 + k * 0.53
             fmat = "AQUA_PurdueGold" if k % 2 == 0 else "AQUA_PurdueBlack"
-            # Tapered 2-tier pennant triangle silhouette
-            g_furn.add_box(fu, fu + 0.34, fv - 0.008, fv + 0.008, 2.34, 2.47, fmat)
-            g_furn.add_box(fu + 0.06, fu + 0.28, fv - 0.008, fv + 0.008, 2.22, 2.34, fmat)
-            g_furn.add_box(fu + 0.12, fu + 0.22, fv - 0.008, fv + 0.008, 2.10, 2.22, fmat)
+            # Crisp smooth extruded triangular pennant (zero stepped/pixelated rectangles!)
+            g_furn.add_extrude_v([(fu, 2.49), (fu + 0.32, 2.49), (fu + 0.16, 2.11)], fv - 0.006, fv + 0.006, fmat)
 
     # ==========================================================================
     # C. 17-FT-DEEP DIVING WELL & MULTI-LEVEL PLATFORM TOWER (South Pavilion)
@@ -1695,30 +1893,55 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
                     gv = pv0 + 0.12 + k * (gv_end - pv0 - 0.12) / 4.0
                     g_furn.add_tube((gu, gv, pz + 0.02), (gu, gv, pz + 1.04), 0.022, "AQUA_Stainless", 8)
 
-    # Rear Switchback Access Stairs Climbing the Diving Tower (v=-48.0..-46.2, Z=0.24..10.16!)
-    # Landings at 3m, 5m, 7.5m, 10m
-    for (lu0, lu1, lz) in [(-19.5, -10.5, 3.16), (-19.5, -10.5, 5.16), (-16.2, -6.8, 7.66), (-16.2, -10.5, 10.16)]:
-        g_int.add_box(lu0, lu1, -47.80, -46.20, lz - 0.20, lz, "AQUA_TowerConc")
-        # Rear landing guardrail
-        g_furn.add_tube((lu0, -47.72, lz + 1.02), (lu1, -47.72, lz + 1.02), 0.024, "AQUA_Stainless", 8)
-        for su in np.linspace(lu0 + 0.1, lu1 - 0.1, 6):
-            g_furn.add_tube((float(su), -47.72, lz), (float(su), -47.72, lz + 1.04), 0.022, "AQUA_Stainless", 8)
-    # Flights of stairs between landings
+    # Rear Switchback Access Stairs WITH STRUCTURAL STEEL STRINGERS, FULL HANDRAILS & PLATFORM CONNECTING BRIDGES!
+    # Landings at 1m (west step), 3m, 5m, 7.5m, 10m connecting EVERY single platform continuously!
+    # 1m Platform rear access steps from deck (u=-19.2..-17.6, v=-47.2..-46.0)
+    for k in range(4):
+        sv = -47.20 + k * 0.30
+        sz = Z_DECK + (k + 1) * (1.16 - Z_DECK) / 4.0
+        g_int.add_box(-19.20, -17.80, sv, sv + 0.30, Z_DECK, sz, "AQUA_TowerConc")
+    for (lu0, lu1, lz) in [(-19.6, -10.5, 3.16), (-19.6, -10.5, 5.16), (-16.2, -6.8, 7.66), (-16.2, -10.5, 10.16)]:
+        g_int.add_box(lu0, lu1, -47.82, -46.20, lz - 0.20, lz, "AQUA_TowerConc")
+        # Full code-height rear & end stainless guardrails (top + mid rail + vertical posts!)
+        for gz in (lz + 0.52, lz + 1.02):
+            g_furn.add_tube((lu0 + 0.06, -47.74, gz), (lu1 - 0.06, -47.74, gz), 0.022, "AQUA_Stainless", 8)
+            g_furn.add_tube((lu0 + 0.06, -47.74, gz), (lu0 + 0.06, -46.24, gz), 0.022, "AQUA_Stainless", 8)
+            g_furn.add_tube((lu1 - 0.06, -47.74, gz), (lu1 - 0.06, -46.24, gz), 0.022, "AQUA_Stainless", 8)
+        for su in np.linspace(lu0 + 0.08, lu1 - 0.08, 7):
+            g_furn.add_tube((float(su), -47.74, lz), (float(su), -47.74, lz + 1.04), 0.020, "AQUA_Stainless", 8)
+        # Front guardrail on bridges spanning between main tower and side platforms (3m/5m west, 7.5m east!)
+        if lz in (3.16, 5.16):
+            for gz in (lz + 0.52, lz + 1.02):
+                g_furn.add_tube((-17.40, -46.24, gz), (-16.20, -46.24, gz), 0.020, "AQUA_Stainless", 8)
+        elif lz == 7.66:
+            for gz in (lz + 0.52, lz + 1.02):
+                g_furn.add_tube((-10.55, -46.24, gz), (-9.60, -46.24, gz), 0.020, "AQUA_Stainless", 8)
+    # Flights of stairs WITH HEAVY SLOPED STEEL STRINGER BEAMS + CONTINUOUS STAINLESS HANDRAILS ON BOTH SIDES!
     stair_flights = [
-        (-16.0, -11.5, Z_DECK, 3.16, 12),
-        (-11.5, -16.0, 3.16,   5.16, 8),
-        (-16.0, -11.5, 5.16,   7.66, 10),
-        (-11.5, -15.5, 7.66,  10.16, 10),
+        (-15.9, -11.4, Z_DECK, 3.16, 12),
+        (-11.4, -15.9, 3.16,   5.16, 9),
+        (-15.9, -11.4, 5.16,   7.66, 10),
+        (-11.4, -15.4, 7.66,  10.16, 10),
     ]
     for (ua, ub, za, zb, steps) in stair_flights:
+        # Twin heavy dark-steel structural stair stringer beams supporting every tread!
+        for sv_str in (-47.62, -46.38):
+            g_furn.add_tube((ua, sv_str, za + 0.08), (ub, sv_str, zb - 0.10), 0.075, "AQUA_MullionFrame", 8)
+            # Continuous sloped stainless handrail & mid-rail on BOTH sides of every stair flight!
+            g_furn.add_tube((ua, sv_str, za + 0.96), (ub, sv_str, zb + 0.96), 0.022, "AQUA_Stainless", 8)
+            g_furn.add_tube((ua, sv_str, za + 0.52), (ub, sv_str, zb + 0.52), 0.018, "AQUA_Stainless", 8)
+            for k in range(5):
+                tk = k / 4.0
+                g_furn.add_tube((ua + (ub - ua) * tk, sv_str, za + (zb - za) * tk),
+                                (ua + (ub - ua) * tk, sv_str, za + (zb - za) * tk + 0.98), 0.018, "AQUA_Stainless", 6)
         for s in range(steps - 1):
             t0, t1 = s / steps, (s + 1) / steps
             su0 = ua + (ub - ua) * t0
             su1 = ua + (ub - ua) * t1
             sz = za + (zb - za) * t1
-            g_furn.add_box(min(su0, su1), max(su0, su1), -47.65, -46.35, sz - 0.08, sz, "AQUA_Aluminum")
+            g_furn.add_box(min(su0, su1), max(su0, su1), -47.60, -46.40, sz - 0.07, sz, "AQUA_Aluminum")
 
-    # 4 Duraflex Springboards (Two 1-meter + Two 3-meter flanking east side of diving tower!)
+    # 4 Duraflex Springboards WITH FULCRUM ADJUSTMENT WHEELS, GUARDRAILS & REAR ACCESS STAIRS!
     springboards = [
         (-5.20, 1.00),   # 1m Springboard #1
         (-3.20, 1.00),   # 1m Springboard #2
@@ -1729,87 +1952,141 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
         sz = Z_WATER + sh
         # Concrete fulcrum pedestal
         g_int.add_box(su - 0.36, su + 0.36, -45.60, -42.65, Z_DECK, sz - 0.12, "AQUA_TowerConc")
-        # Adjustable fulcrum roller & stainless side handrails
-        g_furn.add_cyl(su, -43.20, sz - 0.12, sz - 0.02, 0.12, "AQUA_PurdueBlack", 10)
+        # Adjustable Duraflex Fulcrum Roller Box + Chrome Axle + Side Fulcrum Adjustment Handwheel!
+        g_furn.add_box(su - 0.32, su + 0.32, -43.55, -42.95, sz - 0.12, sz - 0.02, "AQUA_PurdueBlack")
+        g_furn.add_tube((su - 0.44, -43.25, sz - 0.07), (su + 0.44, -43.25, sz - 0.07), 0.025, "AQUA_Stainless", 8)
+        g_furn.add_tube((su - 0.46, -43.25, sz - 0.07), (su - 0.41, -43.25, sz - 0.07), 0.15, "AQUA_PurdueGold", 14)
+        g_furn.add_tube((su + 0.41, -43.25, sz - 0.07), (su + 0.46, -43.25, sz - 0.07), 0.15, "AQUA_PurdueGold", 14)
         # White tapered Duraflex springboard cantilevering 1.85 m over the diving well!
         g_furn.add_box(su - 0.25, su + 0.25, -45.50, -40.65, sz - 0.02, sz + 0.04, "AQUA_Fiberglass")
         g_furn.add_box(su - 0.22, su + 0.22, -45.40, -40.70, sz + 0.048, sz + 0.062, "AQUA_DiveMatBlue")
+        # Side stainless guardrails for ALL springboards (1m & 3m!)
+        for gu in (su - 0.33, su + 0.33):
+            g_furn.add_tube((gu, -45.50, sz + 0.96), (gu, -43.00, sz + 0.96), 0.020, "AQUA_Stainless", 8)
+            g_furn.add_tube((gu, -45.50, sz + 0.48), (gu, -43.00, sz + 0.48), 0.016, "AQUA_Stainless", 8)
+            for gv_p in (-45.48, -44.24, -43.02):
+                g_furn.add_tube((gu, gv_p, sz - 0.06), (gu, gv_p, sz + 0.98), 0.020, "AQUA_Stainless", 8)
         if sh >= 2.5:
-            # Access ladder & guardrails for 3m springboards
-            for gu in (su - 0.32, su + 0.32):
-                g_furn.add_tube((gu, -45.50, sz + 0.96), (gu, -43.00, sz + 0.96), 0.020, "AQUA_Stainless", 8)
-                g_furn.add_tube((gu, -45.50, sz), (gu, -45.50, sz + 0.98), 0.020, "AQUA_Stainless", 8)
-                g_furn.add_tube((gu, -43.00, sz), (gu, -43.00, sz + 0.98), 0.020, "AQUA_Stainless", 8)
-            for k in range(8):
-                rz = Z_DECK + 0.35 + k * (sh - 0.25) / 8.0
-                g_furn.add_tube((su - 0.24, -45.68, rz), (su + 0.24, -45.68, rz), 0.018, "AQUA_Stainless", 8)
+            # Sloped rear access stair WITH twin stringers, treads & side handrails climbing to 3m springboards!
+            for gu in (su - 0.30, su + 0.30):
+                g_furn.add_tube((gu, -47.45, Z_DECK + 0.04), (gu, -45.58, sz - 0.06), 0.036, "AQUA_Stainless", 8)
+                g_furn.add_tube((gu, -47.45, Z_DECK + 0.96), (gu, -45.58, sz + 0.96), 0.020, "AQUA_Stainless", 8)
+                g_furn.add_tube((gu, -47.45, Z_DECK + 0.04), (gu, -47.45, Z_DECK + 0.98), 0.020, "AQUA_Stainless", 8)
+                g_furn.add_tube((gu, -46.52, 0.5 * (Z_DECK + sz)), (gu, -46.52, 0.5 * (Z_DECK + sz) + 0.96), 0.018, "AQUA_Stainless", 8)
+            for k in range(9):
+                tk = (k + 1) / 10.0
+                tv = -47.45 + tk * 1.87
+                tz = Z_DECK + tk * (sz - Z_DECK)
+                g_furn.add_box(su - 0.28, su + 0.28, tv - 0.10, tv + 0.10, tz - 0.04, tz, "AQUA_Aluminum")
+        else:
+            # Rear 3-step stainless access ladder for 1m springboards!
+            for gu in (su - 0.26, su + 0.26):
+                g_furn.add_tube((gu, -46.25, Z_DECK + 0.02), (gu, -45.58, sz - 0.04), 0.024, "AQUA_Stainless", 8)
+            for k in range(3):
+                tk = (k + 1) / 4.0
+                g_furn.add_box(su - 0.25, su + 0.25, -46.25 + tk * 0.67 - 0.07, -46.25 + tk * 0.67 + 0.07,
+                               Z_DECK + tk * (sz - Z_DECK) - 0.03, Z_DECK + tk * (sz - Z_DECK), "AQUA_Aluminum")
 
-    # Diving Judges' Platform & Elevated Chairs along East Diving Deck (u=1.6..3.8, v=-38..-30)
-    g_furn.add_box(1.80, 3.80, -38.50, -29.50, Z_DECK + 0.01, Z_DECK + 0.45, "AQUA_Concrete")
+    # Diving Judges' Platform & Framed High-Back Elevated Judges' Chairs along East Diving Deck (u=1.6..3.8, v=-38..-30)
+    g_int.add_box(1.80, 3.80, -38.50, -29.50, Z_DECK + 0.01, Z_DECK + 0.36, "AQUA_Concrete")
     for jv in (-37.2, -35.6, -34.0, -32.4, -30.8):
-        g_furn.add_box(2.10, 2.75, jv - 0.32, jv + 0.32, Z_DECK + 0.45, Z_DECK + 0.92, "AQUA_PurdueBlack")
-        g_furn.add_box(2.65, 2.78, jv - 0.32, jv + 0.32, Z_DECK + 0.92, Z_DECK + 1.48, "AQUA_PurdueGold")
+        zb = Z_DECK + 0.36
+        # Tubular black-steel 4-leg elevated judge chair frame + footrest bar
+        for lu in (2.25, 2.85):
+            for lv_l in (jv - 0.26, jv + 0.26):
+                g_furn.add_tube((lu, lv_l, zb), (lu, lv_l, zb + 0.72), 0.022, "AQUA_PurdueBlack", 8)
+        g_furn.add_tube((2.25, jv - 0.26, zb + 0.28), (2.25, jv + 0.26, zb + 0.28), 0.018, "AQUA_Stainless", 8)
+        # Padded black seat cushion, contoured Purdue Gold high backrest, armrests & front scoring shelf!
+        g_furn.add_box(2.22, 2.88, jv - 0.28, jv + 0.28, zb + 0.72, zb + 0.80, "AQUA_LoungeFabric")
+        g_furn.add_box(2.78, 2.88, jv - 0.28, jv + 0.28, zb + 0.80, zb + 1.44, "AQUA_PurdueGold")
+        for lv_a in (jv - 0.27, jv + 0.27):
+            g_furn.add_tube((2.25, lv_a, zb + 0.98), (2.82, lv_a, zb + 0.98), 0.018, "AQUA_PurdueBlack", 8)
+            g_furn.add_tube((2.25, lv_a, zb + 0.78), (2.25, lv_a, zb + 0.98), 0.016, "AQUA_PurdueBlack", 8)
+        # Front scoring tablet lectern facing diving well
+        g_furn.add_box(1.94, 2.24, jv - 0.26, jv + 0.26, zb + 0.96, zb + 1.00, "AQUA_OakWood")
+        g_furn.add_tube((2.08, jv, zb), (2.08, jv, zb + 0.96), 0.024, "AQUA_PurdueBlack", 8)
 
     # ==========================================================================
-    # D. WEST SPECTATOR GRANDSTAND BLEACHERS (u=[-28.88, -15.60], v=[-19.5, +32.5])
+    # D. WEST SPECTATOR GRANDSTAND BLEACHERS (ZERO COPLANAR OVERLAPS! 100% CLEAN!)
     # ==========================================================================
     # Front Concrete Spectator Safety Wall separating pool deck from seating (u=-15.98..-15.60, Z=0.24..1.45)
     g_int.add_box(-15.98, -15.60, -19.50, 32.50, Z_DECK, 1.45, "AQUA_Concrete")
-    # Continuous Tempered Glass & Stainless Safety Guardrail flush on front edge of wall (u=-15.63, >0.35m from Row 1!)
+    # Continuous Tempered Glass & Stainless Safety Guardrail flush on front edge of wall (u=-15.63)
     g_glass.add_box(-15.65, -15.61, -19.40, 32.40, 1.48, 2.02, "AQUA_Glass")
     g_furn.add_tube((-15.63, -19.45, 2.06), (-15.63, 32.45, 2.06), 0.030, "AQUA_Stainless", 10)
     for pv in np.linspace(-19.40, 32.40, 24):
         g_furn.add_tube((-15.63, float(pv), 1.45), (-15.63, float(pv), 2.06), 0.024, "AQUA_Stainless", 8)
 
-    # 12 Rising Concrete Bleacher Tiers + Contoured Purdue Gold/Black Bench Seats + 3 Stepped Aisles!
+    # 12 Rising Concrete Bleacher Tiers STRICTLY SPLIT across seating_banks_v & aisles_v -> ZERO coplanar concrete faces!
     n_rows = 12
     row_du = 0.88
     row_dz = 0.33
     aisles_v = [(-11.2, -9.4), (5.6, 7.4), (22.4, 24.2)]
-    seating_banks_v = [(-19.4, -11.2), (-9.4, 5.6), (7.4, 22.4), (24.2, 32.4)]
+    seating_banks_v = [(-19.50, -11.2), (-9.4, 5.6), (7.4, 22.4), (24.2, 32.50)]
     for r in range(n_rows):
         ru1 = -15.98 - r * row_du
         ru0 = ru1 - row_du
         rz_top = 1.45 + (r + 1) * row_dz
-        # Solid concrete grandstand riser/tread structure (no gaps!)
-        g_int.add_box(ru0, ru1, -19.50, 32.50, Z_DECK if r == 0 else (rz_top - row_dz - 0.25), rz_top, "AQUA_Concrete")
-        # Anodized Aluminum / Purdue Old Gold & Black Bench Seats in the 4 seating banks
+        rz_bot = Z_DECK if r == 0 else (rz_top - row_dz - 0.25)
+        # 1. Seating Bank Concrete Tiers (strictly in seating_banks_v -> ZERO overlap with aisles!)
         seat_mat = "AQUA_PurdueGold" if r % 3 == 0 else "AQUA_Aluminum"
         for (va, vb) in seating_banks_v:
-            # Seat plank & backrest plank supported on black steel brackets
-            g_furn.add_box(ru0 + 0.14, ru1 - 0.18, va + 0.10, vb - 0.10, rz_top + 0.34, rz_top + 0.42, seat_mat)
-            g_furn.add_box(ru0 + 0.06, ru0 + 0.13, va + 0.10, vb - 0.10, rz_top + 0.44, rz_top + 0.72, "AQUA_PurdueBlack")
-            for sv in np.linspace(va + 0.50, vb - 0.50, max(3, int((vb - va) / 2.2))):
+            g_int.add_box(ru0, ru1, va, vb, rz_bot, rz_top, "AQUA_Concrete")
+            # Contoured Seat Plank & Backrest Plank supported on black steel brackets
+            g_furn.add_box(ru0 + 0.14, ru1 - 0.18, va + 0.12, vb - 0.12, rz_top + 0.34, rz_top + 0.42, seat_mat)
+            g_furn.add_box(ru0 + 0.06, ru0 + 0.13, va + 0.12, vb - 0.12, rz_top + 0.44, rz_top + 0.72, "AQUA_PurdueBlack")
+            for sv in np.linspace(va + 0.55, vb - 0.55, max(3, int((vb - va) / 2.2))):
                 g_furn.add_box(ru0 + 0.16, ru1 - 0.22, float(sv) - 0.04, float(sv) + 0.04, rz_top + 0.008, rz_top + 0.34, "AQUA_PurdueBlack")
-        # Stepped Aisle Center Railings & Intermediate Half-Steps
+        # 2. Stepped Aisle Concrete Treads (2 non-overlapping half-steps strictly in g_int -> 0 cross-obj / 0 same-mat overlap!)
+        ru_mid = ru0 + row_du * 0.5
         for (aa, ab) in aisles_v:
             am = 0.5 * (aa + ab)
-            g_furn.add_box(ru0 + row_du * 0.5, ru1, aa, ab, rz_top - row_dz * 0.5, rz_top, "AQUA_Concrete")
-            g_furn.add_tube((ru0 + 0.44, am, rz_top), (ru0 + 0.44, am, rz_top + 0.94), 0.022, "AQUA_PurdueBlack", 8)
-    # Continuous sloping handrails along each of the 3 grandstand aisles
+            g_int.add_box(ru_mid, ru1, aa, ab, rz_bot, rz_top - row_dz * 0.5, "AQUA_Concrete")
+            g_int.add_box(ru0, ru_mid, aa, ab, rz_bot, rz_top, "AQUA_Concrete")
+            # Consistent Brushed-Stainless Center Aisle Rail Posts on ALL 3 aisles!
+            g_furn.add_tube((ru_mid - 0.18, am, rz_top), (ru_mid - 0.18, am, rz_top + 0.96), 0.022, "AQUA_Stainless", 8)
+    # Matching Continuous Brushed-Stainless + Gold Top Center Handrails on ALL 3 Grandstand Aisles!
     for (aa, ab) in aisles_v:
         am = 0.5 * (aa + ab)
-        g_furn.add_tube((-15.98 - 0.44, am, 1.45 + row_dz + 0.94),
-                        (-15.98 - (n_rows - 0.5) * row_du, am, 1.45 + n_rows * row_dz + 0.94),
-                        0.028, "AQUA_PurdueGold", 10)
+        g_furn.add_tube((-15.98 - 0.62, am, 1.45 + row_dz + 0.96),
+                        (-15.98 - (n_rows - 0.38) * row_du, am, 1.45 + n_rows * row_dz + 0.96),
+                        0.028, "AQUA_Stainless", 10)
+        g_furn.add_tube((-15.98 - 0.62, am, 1.45 + row_dz + 0.52),
+                        (-15.98 - (n_rows - 0.38) * row_du, am, 1.45 + n_rows * row_dz + 0.52),
+                        0.020, "AQUA_Stainless", 8)
     # Upper West Spectator Concourse Walkway directly beneath tall West Clerestory Windows!
     z_top_conc = 1.45 + n_rows * row_dz  # = 5.41 m (cleanly below West Clerestory sill Z=6.15!)
-    g_int.add_box(-28.92, -15.98 - n_rows * row_du, -19.50, 32.50, z_top_conc - 0.35, z_top_conc, "AQUA_Concrete")
-    # End concrete cheek walls closing north & south ends of bleachers cleanly
-    g_int.add_box(-28.92, -15.60, -19.68, -19.50, Z_DECK, z_top_conc + 1.05, "AQUA_Concrete")
-    g_int.add_box(-28.92, -15.60,  32.50,  32.68, Z_DECK, z_top_conc + 1.05, "AQUA_Concrete")
+    u_top_conc = -15.98 - n_rows * row_du  # = -26.54 m
+    g_int.add_box(-28.92, u_top_conc, -19.50, 32.50, z_top_conc - 0.35, z_top_conc, "AQUA_Concrete")
+    # Cleanly Sloped Architectural Concrete End Cheek Walls w/ Aluminum Cap & Stainless Guardrail (NO abrupt tall white box!)
+    cheek_poly = [
+        (-28.92, Z_DECK), (-15.60, Z_DECK), (-15.60, 1.85),
+        (u_top_conc, z_top_conc + 0.42), (-28.92, z_top_conc + 0.42),
+    ]
+    for (cv0, cv1) in ((-19.68, -19.50), (32.50, 32.68)):
+        g_int.add_extrude_v(cheek_poly, cv0, cv1, "AQUA_Concrete")
+        cm = 0.5 * (cv0 + cv1)
+        # Sloped brushed stainless guardrail atop both south & north cheek walls!
+        g_furn.add_tube((-15.60, cm, 1.85 + 0.68), (u_top_conc, cm, z_top_conc + 0.42 + 0.68), 0.026, "AQUA_Stainless", 8)
+        g_furn.add_tube((u_top_conc, cm, z_top_conc + 0.42 + 0.68), (-28.90, cm, z_top_conc + 0.42 + 0.68), 0.026, "AQUA_Stainless", 8)
+        for k in range(6):
+            tk = k / 5.0
+            pu_c = -15.60 + tk * (u_top_conc - (-15.60))
+            pz_c = 1.85 + tk * (z_top_conc + 0.42 - 1.85)
+            g_furn.add_tube((pu_c, cm, pz_c), (pu_c, cm, pz_c + 0.68), 0.020, "AQUA_Stainless", 8)
 
     # ==========================================================================
     # E. EAST NATATORIUM WALL, GIANT PURDUE DAKTRONICS SCOREBOARD & BANNERS
     # ==========================================================================
-    # Structural interior wall separating Main Natatorium from East Support Spine (u=14.53..14.95, v=-22.33..37.63, Z=0.24..8.40)
-    # Punched with locker room entry portals, spa viewing glass, and Level 2 Mezzanine/Coaches' Office overlook glazing!
+    # East Support Spine Wall (u=14.53..14.95, v=-22.33..37.63, Z=0.24..8.40)
+    # Punched with locker portals, spa glass, Level 2 overlook glazing & NE Mezzanine Stairwell Connector Doorway!
     east_nat_ops = [
         (24.0,  28.5, Z_DECK, 3.05),   # Men's Locker Room wide tiled portal
         (4.0,    8.5, Z_DECK, 3.05),   # Women's Locker Room wide tiled portal
         (-19.5, -11.5, 1.10,  3.50),   # Hydrotherapy Whirlpool Spa interior viewing window!
         (20.0,  32.0,  5.35,  7.45),   # Level 2 Coaches' Offices & Press Booth pool overlook windows!
         (-20.0, -6.0,  5.35,  7.45),   # Level 2 South Mezzanine pool overlook windows!
+        (35.30, 37.30, Z_MEZZ, 7.11),  # Framed Portal connecting Lobby Stair Skywalk -> East Mezzanine Hallway!
     ]
     g_int.add_wall_openings("V", 14.53, WALL_T, -22.33, 37.63, Z_DECK, Z_LOW_ROOF,
                             east_nat_ops, "AQUA_IntBlock", inner_face="E", inner_mat="AQUA_PlasterWall")
@@ -1832,7 +2109,7 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
         ("U", 37.55, -1, -27.2, -23.8, 5.95, 9.65, "AQUA_Banner1"),
         ("U", 37.55, -1, -22.6, -19.2, 5.95, 9.65, "AQUA_Banner2"),
         ("U", 37.55, -1,  -5.3,  -3.7, 6.20, 9.50, "AQUA_Banner3"),
-        ("U", 37.55, -1,  12.7,  14.2, 6.20, 9.50, "AQUA_Banner4"),
+        ("U", 37.55, -1,  12.0,  14.2, 7.35, 10.60, "AQUA_Banner4"),
         ("V", 14.48, -1,  17.9,  19.7, 5.30, 8.60, "AQUA_Banner1"),
         ("V", 14.48, -1,  -5.7,  -3.9, 5.30, 8.60, "AQUA_Banner3"),
     ]
@@ -1840,22 +2117,52 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
         g_furn.add_uv_panel_box(ax, fc, od, s0, s1, z0, z1, 0.035, bmat, "AQUA_PurdueGold")
 
     # Pool Deck Life-Safety & Competition Equipment along East Deck (u=11.0..14.0)
-    # 3 Elevated White/Red Lifeguard Chairs
+    # 3 Tubular Stainless-Steel Framed Elevated Lifeguard Chairs w/ Climbing Ladders, Footrests & Red Rescue Tubes!
     for lv in (-10.0, 8.0, 25.0):
-        g_furn.add_box(11.40, 12.25, lv - 0.45, lv + 0.45, Z_DECK + 0.01, Z_DECK + 1.55, "AQUA_Stainless")
-        g_furn.add_box(11.48, 12.18, lv - 0.38, lv + 0.38, Z_DECK + 1.55, Z_DECK + 1.66, "AQUA_Fiberglass")
-        g_furn.add_box(12.08, 12.20, lv - 0.36, lv + 0.36, Z_DECK + 1.66, Z_DECK + 2.22, "AQUA_Fiberglass")
-        # Red Rescue Tube draped on chair
-        g_furn.add_box(11.25, 11.42, lv - 0.52, lv + 0.52, Z_DECK + 1.25, Z_DECK + 1.42, "AQUA_SafetyRed")
+        # 4 Splayed tubular stainless legs + cross-braces + footrest
+        legs = [
+            ((11.35, lv - 0.44, Z_DECK + 0.01), (11.50, lv - 0.34, Z_DECK + 1.56)),
+            ((11.35, lv + 0.44, Z_DECK + 0.01), (11.50, lv + 0.34, Z_DECK + 1.56)),
+            ((12.35, lv - 0.44, Z_DECK + 0.01), (12.18, lv - 0.34, Z_DECK + 1.56)),
+            ((12.35, lv + 0.44, Z_DECK + 0.01), (12.18, lv + 0.34, Z_DECK + 1.56)),
+        ]
+        for p0, p1 in legs:
+            g_furn.add_tube(p0, p1, 0.024, "AQUA_Stainless", 8)
+        # Climbing ladder rungs on north & south sides + front footrest bar
+        for k in range(4):
+            tk = 0.22 + k * 0.22
+            rz = Z_DECK + 0.01 + tk * 1.55
+            ru_f = 11.35 + tk * 0.15
+            ru_b = 12.35 - tk * 0.17
+            g_furn.add_tube((ru_f, lv - 0.40, rz), (ru_b, lv - 0.40, rz), 0.018, "AQUA_Stainless", 8)
+            g_furn.add_tube((ru_f, lv + 0.40, rz), (ru_b, lv + 0.40, rz), 0.018, "AQUA_Stainless", 8)
+        g_furn.add_box(11.12, 11.46, lv - 0.34, lv + 0.34, Z_DECK + 1.06, Z_DECK + 1.11, "AQUA_Fiberglass")
+        # Sculpted White Fiberglass Lifeguard Seat, Curved Backrest, Armrests & Draped Red Rescue Tube!
+        g_furn.add_box(11.48, 12.18, lv - 0.34, lv + 0.34, Z_DECK + 1.56, Z_DECK + 1.64, "AQUA_Fiberglass")
+        g_furn.add_box(12.10, 12.20, lv - 0.34, lv + 0.34, Z_DECK + 1.64, Z_DECK + 2.24, "AQUA_Fiberglass")
+        for dy in (-0.34, 0.34):
+            g_furn.add_tube((11.50, lv + dy, Z_DECK + 1.84), (12.14, lv + dy, Z_DECK + 1.84), 0.020, "AQUA_Stainless", 8)
+            g_furn.add_tube((11.50, lv + dy, Z_DECK + 1.60), (11.50, lv + dy, Z_DECK + 1.84), 0.018, "AQUA_Stainless", 8)
+        g_furn.add_tube((11.44, lv - 0.46, Z_DECK + 1.24), (11.44, lv + 0.46, Z_DECK + 1.24), 0.062, "AQUA_SafetyRed", 10)
+    # Wall-Mounted Glowing Purdue Digital Swimming Pace Clocks (East Wall & North Wall!)
+    g_furn.add_uv_panel_box("V", 14.48, -1, 14.20, 15.60, 2.35, 3.75, 0.09, "AQUA_PaceClock", "AQUA_PurdueBlack")
+    g_furn.add_uv_panel_box("V", 14.48, -1, -7.80, -6.40, 2.35, 3.75, 0.09, "AQUA_PaceClock", "AQUA_PurdueBlack")
     # Aluminum Team Benches along East Wall
     for bv in (-15.0, -4.0, 13.5, 20.0):
         g_furn.add_box(13.45, 14.15, bv - 1.90, bv + 1.90, Z_DECK + 0.42, Z_DECK + 0.48, "AQUA_Aluminum")
         for lv in (bv - 1.55, bv, bv + 1.55):
             g_furn.add_box(13.52, 14.08, lv - 0.05, lv + 0.05, Z_DECK + 0.01, Z_DECK + 0.42, "AQUA_PurdueBlack")
-    # Stainless Lane-Line Storage Reels on North Pool Deck
-    for ru in (-16.5, -19.5):
-        g_furn.add_box(ru - 0.90, ru + 0.90, 34.40, 35.60, Z_DECK + 0.01, Z_DECK + 0.16, "AQUA_Stainless")
-        g_furn.add_tube((ru - 0.80, 35.00, Z_DECK + 0.85), (ru + 0.80, 35.00, Z_DECK + 0.85), 0.42, "AQUA_PurdueGold", 14)
+    # Detailed Wheeled Stainless Lane-Line Storage Reels (North & South Pool Decks!)
+    for (ru, rv) in ((-16.8, 35.2), (-20.0, 35.2), (11.8, -19.8)):
+        # Wheeled stainless frame + side end discs + rolled gold/black lane floats
+        g_furn.add_box(ru - 0.92, ru + 0.92, rv - 0.56, rv + 0.56, Z_DECK + 0.14, Z_DECK + 0.22, "AQUA_Stainless")
+        for dx in (-0.82, 0.82):
+            for dy in (-0.48, 0.48):
+                g_furn.add_cyl(ru + dx, rv + dy, Z_DECK + 0.01, Z_DECK + 0.14, 0.07, "AQUA_PurdueBlack", 10)
+            g_furn.add_tube((ru + dx, rv, Z_DECK + 0.22), (ru + dx, rv, Z_DECK + 0.92), 0.032, "AQUA_Stainless", 8)
+            g_furn.add_tube((ru + dx - 0.03, rv, Z_DECK + 0.88), (ru + dx + 0.03, rv, Z_DECK + 0.88), 0.48, "AQUA_Aluminum", 16)
+        g_furn.add_tube((ru - 0.78, rv, Z_DECK + 0.88), (ru + 0.78, rv, Z_DECK + 0.88), 0.38, "AQUA_PurdueGold", 14)
+        g_furn.add_tube((ru - 0.25, rv, Z_DECK + 0.88), (ru + 0.25, rv, Z_DECK + 0.88), 0.40, "AQUA_SafetyRed", 14)
 
     # ==========================================================================
     # F. EXPOSED CLEAR-SPAN STEEL ROOF TRUSSES, HVAC DUCTS & HIGH-BAY LIGHTING
@@ -1904,12 +2211,16 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
     for du in (-19.5, -2.5):
         g_furn.add_tube((du, -49.2, 13.15), (du, -23.0, 13.15), 0.40, "AQUA_DuctGalv", 14)
 
-    # Interior Masonry Partition separating South Mechanical/Filtration Room from Main Natatorium (u=+5.04..+14.52, v=-22.74..-22.34)
-    g_int.add_box(5.04, 14.52, -22.74, -22.34, Z_DECK, Z_LOW_CLG, "AQUA_IntBlock")
+    # Interior Masonry Partition separating South Mechanical/Filtration Room from Main Natatorium (u=+5.03..+14.95, v=-22.75..-22.33, sealed Z=0..8.15!)
+    g_int.add_box(5.03, 14.95, -22.75, -22.33, Z_GRADE, Z_LOW_CLG, "AQUA_IntBlock")
     # Dark-bronze mechanical service double-door on North face of filtration wall
     g_furn.add_box(8.80, 10.90, -22.33, -22.28, Z_DECK + 0.01, Z_DECK + 2.32, "AQUA_MullionFrame")
-    # Interior Masonry Wall separating Diving Well from South Filtration Plant along u=+4.61..+5.03 (v=-47.50..-22.75, Z=Z_DECK..Z_LOW_ROOF)
-    g_int.add_box(4.61, 5.03, -47.50, -22.75, Z_DECK, Z_LOW_ROOF, "AQUA_IntBlock")
+    # Interior Masonry Wall separating Diving Well from South Filtration Plant along u=+4.61..+5.03 (v=-47.94..-22.75, sealed Z=0..8.40!)
+    # Extends cleanly south to v=-47.94 flush with East South Brick Pier -> SEALS vertical black pier seam 100%!
+    g_int.add_box(4.61, 5.03, -47.94, -22.75, Z_GRADE, Z_LOW_ROOF, "AQUA_IntBlock")
+    # Short sealed west closure of Hydrotherapy Spa bay (u=14.53..14.95, v=-25.91..-22.75, Z=Z_DECK..Z_MEZZ_SOFFIT)
+    g_int.add_box(14.53, 14.95, -25.91, -22.75, Z_DECK, Z_MEZZ_SOFFIT, "AQUA_IntBlock",
+                  face_mats={"E": "AQUA_SubwayTile"})
     g_furn.add_box(4.56, 4.61, -26.20, -24.20, Z_DECK + 0.01, Z_DECK + 2.32, "AQUA_MullionFrame")
     g_furn.add_uv_panel_box("V", 4.57, -1, -37.2, -33.6, 3.60, 7.20, 0.04, "AQUA_Banner2", "AQUA_PurdueGold")
     # Interior Masonry Partition closing SW side-wing deck from Main Natatorium (u=-28.18..-24.68, v=-22.74..-22.34)
@@ -1934,34 +2245,50 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
                               power=4200.0, size=(2.2, 0.70), kind="natatorium", color=(0.98, 0.99, 1.0))
 
     # ==========================================================================
-    # G. GRAND NORTH ENTRANCE LOBBY, RECEPTION, TROPHY CASES & POOL VIEWING WALL
+    # G. GRAND NORTH ENTRANCE LOBBY, RECEPTION, TROPHY CASES & MONUMENTAL STAIR
     # ==========================================================================
     # Interior Viewing Wall separating North Lobby (v>38.05) from Main 50m Pool Natatorium (v<37.63)!
-    # Punched with massive panoramic pool viewing windows + double-door natatorium access portals!
     lobby_s_ops = [
         (-18.50, -6.50, 1.05, 5.55),   # West panoramic lobby-to-pool viewing window!
         (-4.50,   3.50, 1.05, 5.55),   # Center panoramic pool overlook window behind reception!
-        (5.50,   12.50, Z_DECK, 3.40), # East concourse glazed natatorium entry portal
-        (5.50,   12.50, 3.80, 5.55),   # Upper transom
+        (5.50,   10.60, Z_DECK, 3.40), # East concourse glazed natatorium entry portal
+        (5.50,   10.60, 3.80, 5.55),   # Upper transom
+        (11.85,  14.35, Z_MEZZ, Z_LOBBY_ROOF),  # Lower half of NE Mezzanine Stairwell Portal -> Skywalk!
     ]
     g_int.add_wall_openings("U", 37.63, WALL_T, -20.13, 14.53, Z_DECK, Z_LOBBY_ROOF,
                             lobby_s_ops, "AQUA_IntBlock", inner_face="N", inner_mat="AQUA_PlasterWall")
     add_curtain_wall(g_furn, g_glass, "U", 37.84, -18.50, -6.50, 1.05, 5.55, 6, 2)
     add_curtain_wall(g_furn, g_glass, "U", 37.84,  -4.50,  3.50, 1.05, 5.55, 4, 2)
-    add_curtain_wall(g_furn, g_glass, "U", 37.84,   5.50, 12.50, 3.80, 5.55, 3, 1)
+    add_curtain_wall(g_furn, g_glass, "U", 37.84,   5.50, 10.60, 3.80, 5.55, 3, 1)
+    # Dark-bronze architectural door frame surrounding the ground natatorium entry portal (u=5.5..10.6)
+    g_furn.add_box(5.50, 5.62, 37.64, 38.04, Z_DECK, 3.40, "AQUA_MullionFrame")
+    g_furn.add_box(10.48, 10.60, 37.64, 38.04, Z_DECK, 3.40, "AQUA_MullionFrame")
+    g_furn.add_box(5.62, 10.48, 37.64, 38.04, 3.28, 3.40, "AQUA_MullionFrame")
 
-    # Partition separating NW Admin/Ticket Suite from Grand Lobby (u=-20.13..-19.71, v=38.05..48.19)
+    # Partition separating NW Admin/Ticket Suite from Grand Lobby (u=-20.13..-19.71, v=38.05..48.19) with oak door frame!
     g_int.add_wall_openings("V", -20.13, WALL_T, 38.05, 48.19, Z_DECK, Z_LOBBY_CLG,
-                            [(41.5, 45.5, Z_DECK, 3.20)], "AQUA_PlasterWall")
+                            [(41.8, 44.8, Z_DECK, 3.05)], "AQUA_PlasterWall")
+    g_furn.add_box(-20.12, -19.72, 41.80, 41.90, Z_DECK, 3.05, "AQUA_MullionFrame")
+    g_furn.add_box(-20.12, -19.72, 44.70, 44.80, Z_DECK, 3.05, "AQUA_MullionFrame")
+    g_furn.add_box(-20.12, -19.72, 41.90, 44.70, 2.95, 3.05, "AQUA_MullionFrame")
 
-    # PURDUE AQUATIC CENTER RECEPTION & ACCESS CONTROL DESK (u=[-4.2, +2.6], v=[42.8, 44.6])
-    g_furn.add_box(-4.20, 2.60, 42.80, 44.50, Z_DECK + 0.01, Z_DECK + 1.06, "AQUA_OakWood")
-    g_furn.add_box(-4.30, 2.70, 42.72, 44.62, Z_DECK + 1.06, Z_DECK + 1.14, "AQUA_GraniteDark")
-    g_furn.add_box(-3.60, 2.00, 44.48, 44.56, Z_DECK + 0.14, Z_DECK + 0.96, "AQUA_PurdueGold")  # Front inlaid brass accent
-    # Dual reception monitors & chairs
+    # PURDUE AQUATIC CENTER RECEPTION & ACCESS CONTROL DESK (slatted oak front, granite overhang, bronze kickplate & staff chairs!)
+    g_furn.add_box(-4.20, 2.60, 42.88, 44.44, Z_DECK + 0.01, Z_DECK + 0.12, "AQUA_PurdueBlack")  # Recessed toe-kick
+    g_furn.add_box(-4.24, 2.64, 42.82, 44.50, Z_DECK + 0.12, Z_DECK + 1.06, "AQUA_OakWood")
+    g_furn.add_box(-4.34, 2.74, 42.72, 44.66, Z_DECK + 1.06, Z_DECK + 1.15, "AQUA_GraniteDark")
+    # Vertical oak/gold fluted feature slats across reception front
+    g_furn.add_box(-3.65, 2.05, 44.50, 44.54, Z_DECK + 0.16, Z_DECK + 0.98, "AQUA_PurdueBlack")
+    for su in np.linspace(-3.55, 1.95, 26):
+        g_furn.add_box(float(su) - 0.04, float(su) + 0.04, 44.54, 44.58, Z_DECK + 0.18, Z_DECK + 0.96, "AQUA_PurdueGold")
+    # Dual reception monitors, keyboards & grounded staff swivel chairs behind desk
     for mu in (-2.2, 0.8):
-        g_furn.add_box(mu - 0.32, mu + 0.32, 43.45, 43.52, Z_DECK + 1.24, Z_DECK + 1.62, "AQUA_PurdueBlack")
-        g_furn.add_cyl(mu, 43.48, Z_DECK + 1.14, Z_DECK + 1.28, 0.04, "AQUA_Aluminum", 8)
+        g_furn.add_box(mu - 0.34, mu + 0.34, 43.45, 43.52, Z_DECK + 1.24, Z_DECK + 1.62, "AQUA_PurdueBlack")
+        g_furn.add_cyl(mu, 43.48, Z_DECK + 1.15, Z_DECK + 1.28, 0.04, "AQUA_Aluminum", 8)
+        g_furn.add_box(mu - 0.22, mu + 0.22, 43.02, 43.24, Z_DECK + 1.155, Z_DECK + 1.18, "AQUA_PurdueBlack")
+        g_furn.add_cyl(mu, 42.32, Z_DECK + 0.01, Z_DECK + 0.07, 0.28, "AQUA_PurdueBlack", 10)
+        g_furn.add_cyl(mu, 42.32, Z_DECK + 0.07, Z_DECK + 0.46, 0.035, "AQUA_Stainless", 8)
+        g_furn.add_box(mu - 0.26, mu + 0.26, 42.08, 42.56, Z_DECK + 0.46, Z_DECK + 0.53, "AQUA_LoungeFabric")
+        g_furn.add_box(mu - 0.26, mu + 0.26, 42.04, 42.12, Z_DECK + 0.53, Z_DECK + 1.02, "AQUA_LoungeFabric")
     # Backlit Purdue Aquatic Center Crest Wall Panel behind reception (mounted on pier u=-6.2..-4.6)
     g_furn.add_uv_panel_box("U", 38.08, +1, -6.30, -4.60, 2.15, 3.55, 0.05, "AQUA_LobbyCrest", "AQUA_PurdueGold")
 
@@ -1969,44 +2296,125 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
     for tv in (39.5, 46.2):
         g_furn.add_box(-19.62, -18.92, tv - 1.35, tv + 1.35, Z_DECK + 0.01, Z_DECK + 0.62, "AQUA_OakWood")
         g_furn.add_box(-19.62, -18.92, tv - 1.35, tv + 1.35, Z_DECK + 2.45, Z_DECK + 2.62, "AQUA_OakWood")
+        g_furn.add_box(-19.62, -19.56, tv - 1.32, tv + 1.32, Z_DECK + 0.62, Z_DECK + 2.45, "AQUA_PurdueBlack")
         g_glass.add_box(-18.98, -18.94, tv - 1.30, tv + 1.30, Z_DECK + 0.62, Z_DECK + 2.45, "AQUA_Glass")
-        # Glass shelves & golden championship trophies inside!
         for sz in (Z_DECK + 1.25, Z_DECK + 1.85):
-            g_glass.add_box(-19.56, -19.00, tv - 1.28, tv + 1.28, sz, sz + 0.02, "AQUA_Glass")
+            g_glass.add_box(-19.54, -19.00, tv - 1.28, tv + 1.28, sz, sz + 0.02, "AQUA_Glass")
             for dv in (-0.75, 0.0, 0.75):
                 g_furn.add_cyl(-19.28, tv + dv, sz + 0.02, sz + 0.14, 0.10, "AQUA_PurdueBlack", 12)
                 g_furn.add_cyl(-19.28, tv + dv, sz + 0.14, sz + 0.36, 0.04, "AQUA_PurdueGold", 12, r_top=0.14)
 
-    # Modern Lobby Lounge Seating Groups & Architectural Planters (West & East Lobby)
-    for (su, sv) in [(-13.5, 44.0), (-10.0, 44.5), (9.5, 46.5)]:
-        g_furn.add_box(su - 1.15, su + 1.15, sv - 0.48, sv + 0.48, Z_DECK + 0.08, Z_DECK + 0.46, "AQUA_LoungeFabric")
-        g_furn.add_box(su - 1.15, su + 1.15, sv - 0.48, sv - 0.28, Z_DECK + 0.46, Z_DECK + 0.88, "AQUA_LoungeFabric")
-        g_furn.add_box(su - 0.85, su + 0.85, sv + 0.90, sv + 1.55, Z_DECK + 0.36, Z_DECK + 0.42, "AQUA_OakWood")
-        for lu in (su - 0.75, su + 0.75):
-            g_furn.add_box(lu - 0.04, lu + 0.04, sv + 0.96, sv + 1.48, Z_DECK + 0.01, Z_DECK + 0.36, "AQUA_PurdueBlack")
-    # Organic Multi-Cluster Potted Lobby Ficus Planters flanking main entry
-    for (pu, pv) in [(-5.0, 48.2), (3.8, 48.2), (-15.5, 40.2), (12.5, 40.2)]:
-        g_furn.add_cyl(pu, pv, Z_DECK + 0.01, Z_DECK + 0.72, 0.36, "AQUA_PlanterPot", 14)
-        g_furn.add_cyl(pu, pv, Z_DECK + 0.72, Z_DECK + 1.48, 0.055, "AQUA_OakWood", 8)
-        for (du, dv, dz, r_c, h_c) in [
-            (0.0, 0.0, 1.42, 0.42, 0.56), (-0.22, 0.16, 1.32, 0.30, 0.44),
-            (0.24, -0.14, 1.36, 0.32, 0.46), (0.14, 0.22, 1.62, 0.28, 0.40),
-            (-0.18, -0.20, 1.56, 0.26, 0.38), (0.0, 0.0, 1.78, 0.28, 0.36),
-        ]:
-            g_furn.add_cyl(pu + du, pv + dv, Z_DECK + dz, Z_DECK + dz + h_c, r_c, "AQUA_LeafGreen", 10, r_top=r_c * 0.65)
+    # Upgraded Architectural Lobby Lounge Sofas (sculpted cushions, armrests, steel legs & Purdue Gold pillows!)
+    for (su, sv) in [(-13.8, 44.0), (-10.0, 44.5), (7.6, 47.4)]:
+        # 4 Brushed steel legs + dark upholstered plinth frame
+        for lx in (su - 1.12, su + 1.12):
+            for ly in (sv - 0.42, sv + 0.42):
+                g_furn.add_cyl(lx, ly, Z_DECK + 0.01, Z_DECK + 0.14, 0.025, "AQUA_Stainless", 8)
+        g_furn.add_box(su - 1.22, su + 1.22, sv - 0.48, sv + 0.48, Z_DECK + 0.14, Z_DECK + 0.32, "AQUA_LoungeFabric")
+        # Sculpted armrests
+        g_furn.add_box(su - 1.22, su - 1.04, sv - 0.48, sv + 0.48, Z_DECK + 0.32, Z_DECK + 0.68, "AQUA_LoungeFabric")
+        g_furn.add_box(su + 1.04, su + 1.22, sv - 0.48, sv + 0.48, Z_DECK + 0.32, Z_DECK + 0.68, "AQUA_LoungeFabric")
+        # 3 Distinct Seat Cushions + 3 Plush Back Cushions + 2 Purdue Old Gold Accent Pillows!
+        for k in range(3):
+            cu0 = su - 1.02 + k * 0.685
+            cu1 = cu0 + 0.66
+            g_furn.add_box(cu0, cu1, sv - 0.36, sv + 0.47, Z_DECK + 0.32, Z_DECK + 0.48, "AQUA_CushionFabric")
+            g_furn.add_box(cu0, cu1, sv - 0.46, sv - 0.24, Z_DECK + 0.48, Z_DECK + 0.90, "AQUA_CushionFabric")
+        g_furn.add_box(su - 0.98, su - 0.64, sv - 0.22, sv - 0.04, Z_DECK + 0.49, Z_DECK + 0.78, "AQUA_PillowGold")
+        g_furn.add_box(su + 0.64, su + 0.98, sv - 0.22, sv - 0.04, Z_DECK + 0.49, Z_DECK + 0.78, "AQUA_PillowGold")
+        # Matching Oak & Dark-Steel Coffee Table
+        g_furn.add_box(su - 0.85, su + 0.85, sv + 0.92, sv + 1.56, Z_DECK + 0.38, Z_DECK + 0.44, "AQUA_OakWood")
+        for lu in (su - 0.76, su + 0.76):
+            for ly in (sv + 0.98, sv + 1.50):
+                g_furn.add_cyl(lu, ly, Z_DECK + 0.01, Z_DECK + 0.38, 0.024, "AQUA_PurdueBlack", 8)
 
-    # Monumental Steel-and-Oak Lobby Staircase up to Level 2 Mezzanine (u=6.0..13.5, v=41.5..43.8)
-    n_lst = 18
+    # Sculpted Organic Potted Lobby Ficus Trees (ceramic planter + branched trunk + multi-sphere leafy canopy — ZERO cones!)
+    for (pu, pv) in [(-5.0, 48.2), (3.8, 48.2), (-15.5, 40.2), (8.8, 42.2)]:
+        g_furn.add_cyl(pu, pv, Z_DECK + 0.01, Z_DECK + 0.66, 0.34, "AQUA_PlanterPot", 16, r_top=0.38)
+        g_furn.add_cyl(pu, pv, Z_DECK + 0.62, Z_DECK + 0.68, 0.36, "AQUA_PurdueBlack", 16)
+        # Main trunk + 3 natural angled branches
+        g_furn.add_tube((pu, pv, Z_DECK + 0.64), (pu, pv, Z_DECK + 1.55), 0.048, "AQUA_OakWood", 8)
+        g_furn.add_tube((pu, pv, Z_DECK + 1.20), (pu + 0.28, pv + 0.20, Z_DECK + 1.65), 0.028, "AQUA_OakWood", 6)
+        g_furn.add_tube((pu, pv, Z_DECK + 1.25), (pu - 0.26, pv + 0.16, Z_DECK + 1.68), 0.028, "AQUA_OakWood", 6)
+        g_furn.add_tube((pu, pv, Z_DECK + 1.18), (pu + 0.04, pv - 0.26, Z_DECK + 1.62), 0.028, "AQUA_OakWood", 6)
+        # Dense layered multi-sphere organic foliage crown in two natural greens
+        for idx_s, (du, dv, dz, rx, ry, rz) in enumerate([
+            (0.00,  0.00, 1.98, 0.42, 0.42, 0.36), (-0.30,  0.22, 1.72, 0.34, 0.32, 0.30),
+            (0.32,  0.18, 1.74, 0.35, 0.32, 0.28), (0.06,  -0.30, 1.68, 0.34, 0.34, 0.28),
+            (-0.26, -0.22, 1.82, 0.30, 0.30, 0.26), (0.28,  -0.18, 1.86, 0.30, 0.28, 0.26),
+            (-0.14,  0.28, 2.02, 0.28, 0.28, 0.24), (0.18,   0.12, 2.12, 0.26, 0.26, 0.24),
+            (0.00,  -0.06, 2.24, 0.26, 0.26, 0.22),
+        ]):
+            g_furn.add_sphere(pu + du, pv + dv, Z_DECK + dz, rx, ry, rz,
+                              "AQUA_LeafGreen" if idx_s % 2 == 0 else "AQUA_LeafDark", segs=12, rings=8)
+
+    # MONUMENTAL STEEL-AND-OAK LOBBY STAIRCASE RISING INTO REAL OPEN NE STAIRWELL PENTHOUSE & EAST MEZZANINE!
+    # Runs North-to-South along East Lobby Window (u=11.90..14.15, v=47.40 -> 40.40, Z=0.24 -> Z_MEZZ=4.66!)
+    # Climbing into our open stairwell cutout (u=11.10..14.52, v=38.06..45.60, ceiling Z=8.15m -> 3.5m clear headroom!)
+    # 1. Twin Heavy Sloped Dark-Steel Structural Stringer Beams supporting every tread cleanly!
+    for su_s in (12.05, 14.00):
+        g_furn.add_extrude_u([
+            (47.55, Z_DECK + 0.02), (47.20, Z_DECK + 0.02),
+            (40.35, Z_MEZZ - 0.06), (40.35, Z_MEZZ - 0.42),
+        ], su_s - 0.08, su_s + 0.08, "AQUA_MullionFrame")
+    # 2. 20 Solid Oak Treads + Closed Dark-Steel Risers (ZERO floating disconnected slabs!)
+    n_lst = 20
     for s in range(n_lst):
-        t = s / n_lst
-        su = 6.2 + t * 7.8
-        sz = Z_DECK + (s + 1) * (Z_MEZZ - Z_DECK) / n_lst
-        g_furn.add_box(su, su + 0.42, 41.20, 43.20, sz - 0.08, sz, "AQUA_OakWood")
-    g_furn.add_tube((6.2, 41.26, Z_DECK + 0.98), (14.0, 41.26, Z_MEZZ + 0.98), 0.032, "AQUA_Stainless", 10)
-    g_furn.add_tube((6.2, 43.14, Z_DECK + 0.98), (14.0, 43.14, Z_MEZZ + 0.98), 0.032, "AQUA_Stainless", 10)
+        t0 = s / n_lst
+        t1 = (s + 1) / n_lst
+        sv_f = 47.40 - t0 * 7.00
+        sv_b = 47.40 - t1 * 7.00
+        sz_b = Z_DECK + t0 * (Z_MEZZ - Z_DECK)
+        sz_t = Z_DECK + t1 * (Z_MEZZ - Z_DECK)
+        # Solid riser + solid oak tread
+        g_furn.add_box(11.98, 14.08, sv_b, sv_b + 0.04, sz_b, sz_t - 0.06, "AQUA_PurdueBlack")
+        g_furn.add_box(11.92, 14.14, sv_b, sv_f + 0.04, sz_t - 0.06, sz_t, "AQUA_OakWood")
+    # 3. Tempered Glass + Brushed Stainless Guardrails & Handrails on BOTH sides of Stair Flight!
+    for su_r in (11.95, 14.10):
+        g_furn.add_tube((su_r, 47.40, Z_DECK + 0.96), (su_r, 40.40, Z_MEZZ + 0.96), 0.030, "AQUA_Stainless", 10)
+        g_furn.add_tube((su_r, 47.40, Z_DECK + 0.14), (su_r, 40.40, Z_MEZZ + 0.14), 0.022, "AQUA_Stainless", 8)
+        for k in range(7):
+            tk = k / 6.0
+            pv_r = 47.40 - tk * 7.00
+            pz_r = Z_DECK + tk * (Z_MEZZ - Z_DECK)
+            g_furn.add_tube((su_r, pv_r, pz_r), (su_r, pv_r, pz_r + 0.96), 0.022, "AQUA_Stainless", 8)
+        g_glass.add_extrude_u([
+            (47.30, Z_DECK + 0.16), (40.50, Z_MEZZ + 0.16),
+            (40.50, Z_MEZZ + 0.92), (47.30, Z_DECK + 0.92),
+        ], su_r - 0.012, su_r + 0.012, "AQUA_Glass")
+    # 4. Finished Terrazzo Mezzanine Upper Stair Landing (u=11.54..14.52, v=38.06..40.40, Z=Z_MEZZ=4.66m!)
+    g_int.add_box(11.54, 14.52, 38.06, 40.40, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Terrazzo",
+                  face_mats={"D": "AQUA_PlasterCeiling"})
+    # Landing steel fascia & west/north glass safety balustrade overlooking Lobby!
+    g_furn.add_tube((11.58, 40.36, Z_MEZZ + 0.98), (11.95, 40.36, Z_MEZZ + 0.98), 0.028, "AQUA_Stainless", 8)
+    g_furn.add_tube((11.58, 38.08, Z_MEZZ + 0.98), (11.58, 40.36, Z_MEZZ + 0.98), 0.028, "AQUA_Stainless", 8)
+    g_furn.add_tube((11.58, 40.36, Z_MEZZ), (11.58, 40.36, Z_MEZZ + 0.98), 0.024, "AQUA_Stainless", 8)
+    g_furn.add_tube((11.58, 38.12, Z_MEZZ), (11.58, 38.12, Z_MEZZ + 0.98), 0.024, "AQUA_Stainless", 8)
+    g_glass.add_box(11.57, 11.59, 38.12, 40.34, Z_MEZZ + 0.08, Z_MEZZ + 0.94, "AQUA_Glass")
+    # 5. Framed Mezzanine Portal Doorway at v=37.63..38.05 + Glass-Railed Natatorium Skywalk Bridge into East Mezzanine!
+    g_furn.add_box(11.85, 11.95, 37.64, 38.04, Z_MEZZ, 7.11, "AQUA_MullionFrame")
+    g_furn.add_box(14.25, 14.35, 37.64, 38.04, Z_MEZZ, 7.11, "AQUA_MullionFrame")
+    g_furn.add_box(11.95, 14.25, 37.64, 38.04, 7.01, 7.11, "AQUA_MullionFrame")
+    # Cantilevered Mezzanine Skywalk Overlook Bridge inside NE corner of Natatorium (u=11.80..14.52, v=35.10..37.62, Z=4.66m!)
+    g_int.add_box(11.80, 14.52, 35.10, 37.62, Z_MEZZ_SOFFIT, Z_MEZZ, "AQUA_Terrazzo",
+                  face_mats={"D": "AQUA_PlasterCeiling"})
+    # Tempered glass & stainless overlook railing along West & South edges of Skywalk overlooking 50m pool!
+    g_glass.add_box(11.84, 11.87, 35.14, 37.58, Z_MEZZ + 0.08, Z_MEZZ + 0.98, "AQUA_Glass")
+    g_glass.add_box(11.86, 14.48, 35.14, 35.17, Z_MEZZ + 0.08, Z_MEZZ + 0.98, "AQUA_Glass")
+    g_furn.add_tube((11.85, 35.15, Z_MEZZ + 1.02), (11.85, 37.60, Z_MEZZ + 1.02), 0.028, "AQUA_Stainless", 8)
+    g_furn.add_tube((11.85, 35.15, Z_MEZZ + 1.02), (14.50, 35.15, Z_MEZZ + 1.02), 0.028, "AQUA_Stainless", 8)
+    for (pu_s, pv_s) in [(11.85, 35.15), (11.85, 36.40), (11.85, 37.58), (13.15, 35.15), (14.48, 35.15)]:
+        g_furn.add_tube((pu_s, pv_s, Z_MEZZ), (pu_s, pv_s, Z_MEZZ + 1.02), 0.022, "AQUA_Stainless", 8)
+    # Framed Double Doorway into East Mezzanine Hallway at u=14.53..14.95, v=35.30..37.30
+    g_furn.add_box(14.54, 14.94, 35.30, 35.40, Z_MEZZ, 7.11, "AQUA_MullionFrame")
+    g_furn.add_box(14.54, 14.94, 37.20, 37.30, Z_MEZZ, 7.11, "AQUA_MullionFrame")
+    g_furn.add_box(14.54, 14.94, 35.40, 37.20, 7.01, 7.11, "AQUA_MullionFrame")
+    # Bright Stairwell Penthouse Ceiling Light
+    add_ceiling_light(g_furn, "LT_NE_Stairwell", 13.0, 41.8, Z_LOW_CLG,
+                      power=460.0, size=(1.4, 0.8), kind="troffer", color=(1.0, 0.96, 0.90))
 
     # Warm Lobby Architectural Pendant Lights + Native Invisible Cycles Lights
-    for (lu, lv) in [(-14.0, 43.0), (-6.5, 44.5), (-0.5, 46.5), (5.0, 45.0), (10.5, 45.5), (-11.0, 40.2), (1.0, 40.2)]:
+    for (lu, lv) in [(-14.0, 43.0), (-6.5, 44.5), (-0.5, 46.5), (5.0, 45.0), (8.5, 47.0), (-11.0, 40.2), (1.0, 40.2)]:
         add_ceiling_light(g_furn, f"LT_Lobby_{lu:.0f}_{lv:.0f}", lu, lv, Z_LOBBY_CLG,
                           power=480.0, size=(0.85, 0.85), kind="pendant", color=(1.0, 0.94, 0.85))
     # NW Admin / Ticket Office & NW Stairwell lights + stairwell concrete treads/landings!
@@ -2022,112 +2430,244 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup, g_wa
     add_ceiling_light(g_furn, "LT_NW_Stair", -29.35, 36.95, Z_MAIN_ROOF - 0.28, power=350.0, size=(0.7, 1.4), kind="troffer", color=(0.98, 0.97, 0.94))
 
     # ==========================================================================
-    # H. EAST TWO-STORY SUPPORT SPINE (LOCKER ROOMS, SPA, MECHANICAL, OFFICES)
+    # H. EAST TWO-STORY SUPPORT SPINE (LOCKER ROOMS, SPA, MECHANICAL, OFFICES, SE SUITE)
     # ==========================================================================
-    # --- LEVEL 1 (Z=0.24..4.42): Men's Locker Room (v=+10..+34), Women's Locker Room (v=-10..+10),
-    #     Hydrotherapy Whirlpool Spa (v=-26..-10), South Pool Filtration Plant (v=-47..-26) ---
-    # Cross-partitions dividing East Spine zones cleanly
-    for pv in (-26.0, -10.0, 10.0, 34.6):
+    # Cross-partitions dividing East Spine Level 1 zones cleanly (with framed doorway into NE CoRec Vestibule at v=34.6!)
+    g_int.add_box(14.53, 23.165, -26.09, -25.91, Z_DECK, Z_MEZZ_SOFFIT, "AQUA_SubwayTile")
+    for pv in (-10.0, 10.0):
         g_int.add_box(14.95, 23.165, pv - 0.09, pv + 0.09, Z_DECK, Z_MEZZ_SOFFIT, "AQUA_SubwayTile")
+    # NE CoRec Vestibule Partition (v=34.6) with framed oak doorway & bright furnished foyer behind NE lower window!
+    g_int.add_wall_openings("U", 34.51, INT_T, 14.95, 23.165, Z_DECK, Z_MEZZ_SOFFIT,
+                            [(17.6, 19.6, Z_DECK, Z_DECK + 2.35)], "AQUA_PlasterWall")
+    g_furn.add_box(17.60, 17.68, 34.50, 34.70, Z_DECK, Z_DECK + 2.35, "AQUA_OakWood")
+    g_furn.add_box(19.52, 19.60, 34.50, 34.70, Z_DECK, Z_DECK + 2.35, "AQUA_OakWood")
+    g_furn.add_box(17.68, 19.52, 34.50, 34.70, Z_DECK + 2.27, Z_DECK + 2.35, "AQUA_OakWood")
+    # Furnish & brightly illuminate NE CoRec Connector Vestibule (visible right through lower NE exterior window!)
+    g_furn.add_uv_panel_box("U", 34.72, +1, 15.60, 17.20, 1.50, 2.50, 0.04, "AQUA_LobbyCrest", "AQUA_PurdueGold")
+    g_furn.add_box(19.90, 20.85, 35.10, 36.70, Z_DECK + 0.42, Z_DECK + 0.48, "AQUA_OakWood")
+    for lv_b in (35.25, 36.55):
+        g_furn.add_box(20.00, 20.75, lv_b - 0.04, lv_b + 0.04, Z_DECK + 0.01, Z_DECK + 0.42, "AQUA_PurdueBlack")
+    add_ceiling_light(g_furn, "LT_NE_Vestibule1F", 18.0, 36.1, Z_MEZZ_SOFFIT,
+                      power=480.0, size=(1.5, 0.8), kind="troffer", color=(1.0, 0.96, 0.90))
 
-    # Populate Men's Locker Room (v=10.5..34.0) & Women's Locker Room (v=-9.5..+9.5)
+    # Populate Men's Locker Room (v=10.5..34.0) & Women's Locker Room (v=-9.5..+9.5) with COMPLETE architectural detail!
     for (lk_name, v_min, v_max) in [("Mens", 10.5, 34.0), ("Womens", -9.5, 9.5)]:
         vm = 0.5 * (v_min + v_max)
-        # 2 Double-Sided Banks of Purdue Black & Old Gold Athletic Lockers + Solid Oak Changing Benches!
+        # 1. Detailed Double-Sided Purdue Black & Old Gold Athletic Lockers (louvers, stainless recessed pulls & number tags!)
         for lu in (16.8, 19.6):
-            g_furn.add_box(lu - 0.42, lu + 0.42, v_min + 2.0, v_max - 5.5, Z_DECK + 0.01, Z_DECK + 1.95, "AQUA_PurdueBlack")
-            # Vertical Old Gold locker door panels (offset 12mm proud -> zero coplanar!)
-            n_lck = int((v_max - 5.5 - (v_min + 2.0)) / 0.55)
+            g_furn.add_box(lu - 0.42, lu + 0.42, v_min + 2.0, v_max - 6.2, Z_DECK + 0.01, Z_DECK + 1.98, "AQUA_PurdueBlack")
+            n_lck = int((v_max - 6.2 - (v_min + 2.0)) / 0.55)
             for k in range(n_lck):
                 lv0 = v_min + 2.05 + k * 0.55
-                g_furn.add_box(lu - 0.445, lu - 0.425, lv0, lv0 + 0.48, Z_DECK + 0.12, Z_DECK + 1.86, "AQUA_PurdueGold")
-                g_furn.add_box(lu + 0.425, lu + 0.445, lv0, lv0 + 0.48, Z_DECK + 0.12, Z_DECK + 1.86, "AQUA_PurdueGold")
-        # Solid Oak Changing Benches between locker banks
+                lvc = lv0 + 0.24
+                for side_s in (-1, +1):
+                    xa = lu + side_s * 0.425 if side_s > 0 else lu - 0.445
+                    xb = lu + side_s * 0.445 if side_s > 0 else lu - 0.425
+                    g_furn.add_box(xa, xb, lv0, lv0 + 0.48, Z_DECK + 0.12, Z_DECK + 1.88, "AQUA_PurdueGold")
+                    # Top & bottom dark ventilation louvers + brushed stainless recessed handle & number plate!
+                    px0 = lu + side_s * 0.448 if side_s > 0 else lu - 0.458
+                    px1 = lu + side_s * 0.458 if side_s > 0 else lu - 0.448
+                    for lz_v in (Z_DECK + 1.66, Z_DECK + 1.72, Z_DECK + 0.24, Z_DECK + 0.30):
+                        g_furn.add_box(px0, px1, lv0 + 0.08, lv0 + 0.40, lz_v, lz_v + 0.024, "AQUA_PurdueBlack")
+                    g_furn.add_box(px0, px1, lv0 + 0.38, lv0 + 0.43, Z_DECK + 0.96, Z_DECK + 1.12, "AQUA_Stainless")
+                    g_furn.add_box(px0, px1, lvc - 0.05, lvc + 0.05, Z_DECK + 1.78, Z_DECK + 1.84, "AQUA_Aluminum")
+        # 2. Slatted Solid-Oak Changing Benches on Tubular Steel Pedestal Legs!
         for bu in (18.2, 21.0):
-            g_furn.add_box(bu - 0.22, bu + 0.22, v_min + 2.4, v_max - 5.8, Z_DECK + 0.42, Z_DECK + 0.48, "AQUA_OakWood")
-            for lv in np.linspace(v_min + 3.0, v_max - 6.4, 5):
-                g_furn.add_box(bu - 0.16, bu + 0.16, float(lv) - 0.04, float(lv) + 0.04, Z_DECK + 0.01, Z_DECK + 0.42, "AQUA_PurdueBlack")
-        # North-end Vanity Sinks & Mirrors (against East wall u=22.4..23.15)
-        g_furn.add_box(22.35, 23.14, v_max - 4.8, v_max - 0.8, Z_DECK + 0.78, Z_DECK + 0.88, "AQUA_GraniteDark")
-        g_furn.add_box(23.10, 23.14, v_max - 4.7, v_max - 0.9, Z_DECK + 1.05, Z_DECK + 2.15, "AQUA_Mirror")
-        for sv in np.linspace(v_max - 4.3, v_max - 1.3, 4):
-            g_furn.add_cyl(22.72, float(sv), Z_DECK + 0.88, Z_DECK + 0.94, 0.22, "AQUA_Porcelain", 12)
-            g_furn.add_cyl(22.98, float(sv), Z_DECK + 0.88, Z_DECK + 1.08, 0.025, "AQUA_Stainless", 8)
-        # ADA Restroom Stalls & Tiled Shower Partitions along West/North zone
-        for idx, sv in enumerate(np.linspace(v_max - 4.6, v_max - 1.2, 3)):
-            g_furn.add_box(15.20, 17.10, float(sv) - 0.03, float(sv) + 0.03, Z_DECK + 0.28, Z_DECK + 2.05, "AQUA_StallPanel")
-            g_furn.add_box(15.40, 16.00, float(sv) + 0.35, float(sv) + 0.78, Z_DECK + 0.01, Z_DECK + 0.44, "AQUA_Porcelain")
-        # Bright Locker Room Recessed Troffer Lights
-        for lv in (v_min + 4.5, vm, v_max - 3.0):
-            add_ceiling_light(g_furn, f"LT_Lkr_{lk_name}_{lv:.0f}", 19.0, lv, Z_MEZZ_SOFFIT,
-                              power=340.0, size=(1.4, 0.6), kind="troffer", color=(0.98, 0.99, 1.0))
+            for slat_du in (-0.14, 0.0, 0.14):
+                g_furn.add_box(bu + slat_du - 0.055, bu + slat_du + 0.055, v_min + 2.4, v_max - 6.4,
+                               Z_DECK + 0.42, Z_DECK + 0.47, "AQUA_OakWood")
+            for lv in np.linspace(v_min + 2.8, v_max - 6.8, 5):
+                g_furn.add_tube((bu - 0.14, float(lv), Z_DECK + 0.01), (bu - 0.14, float(lv), Z_DECK + 0.42), 0.024, "AQUA_PurdueBlack", 8)
+                g_furn.add_tube((bu + 0.14, float(lv), Z_DECK + 0.01), (bu + 0.14, float(lv), Z_DECK + 0.42), 0.024, "AQUA_PurdueBlack", 8)
+                g_furn.add_box(bu - 0.18, bu + 0.18, float(lv) - 0.03, float(lv) + 0.03, Z_DECK + 0.38, Z_DECK + 0.42, "AQUA_PurdueBlack")
+        # 3. North-End Multi-Sink Granite Vanity, Recessed Porcelain Basins, Curved Chrome Faucets & Illuminated Framed Mirror!
+        g_furn.add_box(22.25, 23.14, v_max - 5.4, v_max - 0.8, Z_DECK + 0.78, Z_DECK + 0.88, "AQUA_GraniteDark")
+        g_furn.add_box(22.28, 23.14, v_max - 5.4, v_max - 0.8, Z_DECK + 0.62, Z_DECK + 0.78, "AQUA_OakWood")  # Apron
+        g_furn.add_box(23.06, 23.14, v_max - 5.3, v_max - 0.9, Z_DECK + 1.04, Z_DECK + 2.18, "AQUA_Aluminum")  # Mirror frame
+        g_furn.add_box(23.03, 23.06, v_max - 5.24, v_max - 0.96, Z_DECK + 1.08, Z_DECK + 2.14, "AQUA_Mirror")
+        for sv in np.linspace(v_max - 4.8, v_max - 1.4, 4):
+            g_furn.add_cyl(22.64, float(sv), Z_DECK + 0.88, Z_DECK + 0.93, 0.24, "AQUA_Porcelain", 14)
+            g_furn.add_tube((22.96, float(sv), Z_DECK + 0.88), (22.96, float(sv), Z_DECK + 1.08), 0.016, "AQUA_Stainless", 8)
+            g_furn.add_tube((22.96, float(sv), Z_DECK + 1.08), (22.76, float(sv), Z_DECK + 1.06), 0.014, "AQUA_Stainless", 8)
+        # 4. Full ADA Restroom Stalls (partition dividers + front pilasters + hinged stall doors + toilets + stainless ADA grab bars!)
+        stall_vs = np.linspace(v_max - 5.2, v_max - 1.2, 4)
+        for idx_s in range(len(stall_vs) - 1):
+            sv0, sv1 = float(stall_vs[idx_s]), float(stall_vs[idx_s + 1])
+            svm = 0.5 * (sv0 + sv1)
+            g_furn.add_box(15.10, 17.05, sv0 - 0.025, sv0 + 0.025, Z_DECK + 0.28, Z_DECK + 2.04, "AQUA_StallPanel")
+            # Front pilaster & hinged stall door with chrome latch
+            g_furn.add_box(17.02, 17.08, sv0 - 0.03, sv0 + 0.14, Z_DECK + 0.01, Z_DECK + 2.08, "AQUA_StallPanel")
+            g_furn.add_box(17.02, 17.07, sv0 + 0.18, sv1 - 0.06, Z_DECK + 0.28, Z_DECK + 2.00, "AQUA_StallPanel")
+            g_furn.add_box(17.07, 17.10, sv1 - 0.18, sv1 - 0.09, Z_DECK + 1.04, Z_DECK + 1.12, "AQUA_Stainless")
+            # Porcelain toilet bowl, tank/flushometer & stainless ADA wall grab bar!
+            g_furn.add_cyl(15.55, svm, Z_DECK + 0.01, Z_DECK + 0.43, 0.22, "AQUA_Porcelain", 12)
+            g_furn.add_box(15.16, 15.42, svm - 0.20, svm + 0.20, Z_DECK + 0.43, Z_DECK + 0.86, "AQUA_Porcelain")
+            g_furn.add_tube((15.18, sv0 + 0.08, Z_DECK + 0.88), (16.15, sv0 + 0.08, Z_DECK + 0.88), 0.020, "AQUA_Stainless", 8)
+        g_furn.add_box(15.10, 17.05, float(stall_vs[-1]) - 0.025, float(stall_vs[-1]) + 0.025, Z_DECK + 0.28, Z_DECK + 2.04, "AQUA_StallPanel")
+        # 5. Dedicated Tiled Shower Bays along South End of Locker Room (v=v_min+0.3..v_min+1.8, u=18.2..23.0!)
+        for su_sh in (18.6, 20.1, 21.6):
+            g_furn.add_box(su_sh - 0.03, su_sh + 0.03, v_min + 0.15, v_min + 1.55, Z_DECK + 0.20, Z_DECK + 2.10, "AQUA_StallPanel")
+            g_furn.add_tube((su_sh + 0.72, v_min + 0.16, Z_DECK + 1.05), (su_sh + 0.72, v_min + 0.16, Z_DECK + 2.08), 0.018, "AQUA_Stainless", 8)
+            g_furn.add_cyl(su_sh + 0.72, v_min + 0.26, Z_DECK + 2.02, Z_DECK + 2.08, 0.075, "AQUA_Stainless", 10)
+            g_furn.add_cyl(su_sh + 0.72, v_min + 0.20, Z_DECK + 1.15, Z_DECK + 1.24, 0.06, "AQUA_Stainless", 10)
+        # Bright Locker Room Recessed Troffer Lights (covering locker aisles, vanities, ADA stalls & showers!)
+        for lv in (v_min + 2.0, v_min + 6.5, vm + 2.0, v_max - 3.0):
+            add_ceiling_light(g_furn, f"LT_Lkr_{lk_name}_{lv:.0f}", 19.2, lv, Z_MEZZ_SOFFIT,
+                              power=360.0, size=(1.4, 0.6), kind="troffer", color=(0.98, 0.99, 1.0))
 
     # --- HYDROTHERAPY WHIRLPOOL SPA (u=15.4..22.8, v=-25.5..-10.5, Z=0.24..4.42) ---
-    # Hollow Recessed Tiled 12-Person Whirlpool Spa Basin + Submerged Tiled Bench + Glowing Turquoise Water!
-    # 4 perimeter tiled curb walls (45 cm wide, Z_DECK..Z_DECK + 0.72) surrounding hollow spa basin
+    # Hollow Recessed Tiled 12-Person Whirlpool Spa Basin + Submerged Tiled Bench + Glowing Turquoise Water + Accessories!
     g_int.add_box(16.55, 17.00, -21.05, -15.15, Z_DECK + 0.01, Z_DECK + 0.72, "AQUA_DeckTile")  # West curb
     g_int.add_box(21.00, 21.45, -21.05, -15.15, Z_DECK + 0.01, Z_DECK + 0.72, "AQUA_DeckTile")  # East curb
     g_int.add_box(17.00, 21.00, -21.05, -20.60, Z_DECK + 0.01, Z_DECK + 0.72, "AQUA_DeckTile")  # South curb
     g_int.add_box(17.00, 21.00, -15.60, -15.15, Z_DECK + 0.01, Z_DECK + 0.72, "AQUA_DeckTile")  # North curb
-    # Hollow azure-white ceramic tiled spa floor & U-shaped submerged hydrotherapy seating bench!
     g_int.add_box(17.00, 21.00, -20.60, -15.60, Z_DECK + 0.01, Z_DECK + 0.14, "AQUA_PoolTileWhite")
-    g_int.add_box(17.02, 17.55, -20.58, -15.62, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")  # West bench
-    g_int.add_box(20.45, 20.98, -20.58, -15.62, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")  # East bench
-    g_int.add_box(17.55, 20.45, -20.58, -20.02, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")  # South bench
-    # Underwater spa LED accent lights + crystal-clear turquoise bubbling water surface!
+    g_int.add_box(17.02, 17.55, -20.58, -15.62, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")
+    g_int.add_box(20.45, 20.98, -20.58, -15.62, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")
+    g_int.add_box(17.55, 20.45, -20.58, -20.02, Z_DECK + 0.14, Z_DECK + 0.42, "AQUA_PoolTileWhite")
     for sv in (-19.2, -17.0):
         g_furn.add_box(17.55, 17.59, sv - 0.14, sv + 0.14, Z_DECK + 0.20, Z_DECK + 0.36, "AQUA_PoolUnderLight")
         g_furn.add_box(20.41, 20.45, sv - 0.14, sv + 0.14, Z_DECK + 0.20, Z_DECK + 0.36, "AQUA_PoolUnderLight")
     g_water.add_box(17.01, 20.99, -20.59, -15.61, Z_DECK + 0.59, Z_DECK + 0.63, "AQUA_PoolWater")
-    # Stainless hydrotherapy entry grab rail anchored cleanly on North curb & descending into water
+    # Stainless hydrotherapy entry grab rail + deck trench drain grate
     g_furn.add_tube((17.80, -15.38, Z_DECK + 0.72), (17.80, -15.38, Z_DECK + 1.52), 0.025, "AQUA_Stainless", 8)
     g_furn.add_tube((17.80, -15.38, Z_DECK + 1.52), (17.80, -16.20, Z_DECK + 1.52), 0.025, "AQUA_Stainless", 8)
     g_furn.add_tube((17.80, -16.20, Z_DECK + 1.52), (17.80, -16.20, Z_DECK + 0.14), 0.025, "AQUA_Stainless", 8)
-    add_ceiling_light(g_furn, "LT_Spa_1", 19.0, -18.0, Z_MEZZ_SOFFIT, power=420.0, size=(1.5, 1.0), kind="troffer", color=(1.0, 0.95, 0.88))
+    g_furn.add_box(16.25, 21.75, -14.70, -14.48, Z_DECK + 0.008, Z_DECK + 0.020, "AQUA_Aluminum")  # Deck drain
+    # Spa Room Furnishings: Teak Poolside Bench, Stainless Towel Rack w/ Folded Towels, Framed Spa Rules Sign & Wall Sconces!
+    for slat_dv in (-0.14, 0.0, 0.14):
+        g_furn.add_box(17.20, 20.80, -10.75 + slat_dv - 0.055, -10.75 + slat_dv + 0.055, Z_DECK + 0.42, Z_DECK + 0.47, "AQUA_OakWood")
+    for lu_b in (17.45, 19.00, 20.55):
+        g_furn.add_tube((lu_b, -10.90, Z_DECK + 0.01), (lu_b, -10.90, Z_DECK + 0.42), 0.022, "AQUA_Stainless", 8)
+        g_furn.add_tube((lu_b, -10.60, Z_DECK + 0.01), (lu_b, -10.60, Z_DECK + 0.42), 0.022, "AQUA_Stainless", 8)
+    # Wall-mounted stainless towel cubby/rack + folded Purdue white/gold towels on North wall (v=-10.12)
+    g_furn.add_box(15.60, 16.95, -10.42, -10.12, Z_DECK + 1.10, Z_DECK + 1.15, "AQUA_Stainless")
+    g_furn.add_box(15.60, 16.95, -10.42, -10.12, Z_DECK + 1.55, Z_DECK + 1.60, "AQUA_Stainless")
+    for tu in (15.85, 16.25, 16.65):
+        g_furn.add_box(tu - 0.14, tu + 0.14, -10.38, -10.16, Z_DECK + 1.16, Z_DECK + 1.38, "AQUA_TowelWhite")
+        g_furn.add_box(tu - 0.14, tu + 0.14, -10.38, -10.16, Z_DECK + 1.61, Z_DECK + 1.80, "AQUA_PurdueGold")
+    # Framed "SPA RULES / 102 F" Safety Sign on North Wall + 2 Warm Wall Sconces!
+    g_furn.add_uv_panel_box("U", -10.12, -1, 18.20, 19.20, 1.45, 2.55, 0.035, "AQUA_SpaSign", "AQUA_PurdueBlack")
+    for su_sc in (17.40, 20.10):
+        g_furn.add_box(su_sc - 0.10, su_sc + 0.10, -10.24, -10.12, 2.25, 2.65, "AQUA_PurdueGold")
+        g_furn.add_box(su_sc - 0.08, su_sc + 0.08, -10.28, -10.24, 2.30, 2.60, "AQUA_LampWarm")
+    add_ceiling_light(g_furn, "LT_Spa_1", 19.0, -18.0, Z_MEZZ_SOFFIT, power=480.0, size=(1.6, 1.0), kind="troffer", color=(1.0, 0.95, 0.88))
 
-    # --- SOUTH POOL FILTRATION & MECHANICAL ROOM (u=6.0..23.0, v=-47.2..-26.2) ---
-    # 4 Commercial Fiberglass Horizontal Sand-Filter Vessels + Piping Manifold!
-    for fu in (8.5, 12.2, 15.9, 19.6):
-        g_furn.add_tube((fu, -43.5, 1.65), (fu, -34.5, 1.65), 1.15, "AQUA_FilterTankBlue", 18)
-        for sv in (-42.0, -36.0):
+    # --- SOUTH POOL FILTRATION & MECHANICAL ROOM (u=5.04..23.16, v=-47.50..-22.75, Z=0.24..4.42) ---
+    # Brightly lit, 100% sealed mechanical room with domed sand-filter vessels, circulation pumps, UV sanitizer, valves & chem tanks!
+    for fu in (8.2, 11.8, 15.4, 19.0):
+        # Horizontal commercial blue sand-filter tank w/ hemispherical domed end-caps & pressure gauge
+        g_furn.add_tube((fu, -43.2, 1.65), (fu, -34.8, 1.65), 1.12, "AQUA_FilterTankBlue", 18)
+        g_furn.add_sphere(fu, -43.2, 1.65, 1.12, 0.55, 1.12, "AQUA_FilterTankBlue", 14, 8)
+        g_furn.add_sphere(fu, -34.8, 1.65, 1.12, 0.55, 1.12, "AQUA_FilterTankBlue", 14, 8)
+        g_furn.add_cyl(fu, -34.8, 2.75, 2.98, 0.12, "AQUA_Stainless", 10)  # Top pressure gauge
+        for sv in (-41.8, -36.2):
             g_furn.add_box(fu - 0.95, fu + 0.95, sv - 0.25, sv + 0.25, Z_DECK + 0.01, 1.05, "AQUA_Concrete")
-        g_furn.add_tube((fu, -34.5, 1.65), (fu, -31.0, 1.65), 0.20, "AQUA_PipePVC", 10)
-    g_furn.add_tube((8.0, -31.0, 1.65), (21.5, -31.0, 1.65), 0.24, "AQUA_PipePVC", 12)
-    add_ceiling_light(g_furn, "LT_Mech_1", 14.0, -38.0, Z_MEZZ_SOFFIT, power=450.0, size=(2.0, 0.6), kind="troffer", color=(0.95, 0.98, 1.0))
+        # PVC feed pipe + vertical riser + red butterfly isolation valve wheel!
+        g_furn.add_tube((fu, -34.4, 1.65), (fu, -31.0, 1.65), 0.18, "AQUA_PipePVC", 10)
+        g_furn.add_tube((fu, -32.2, 1.65), (fu, -32.2, 3.65), 0.14, "AQUA_PipePVC", 10)
+        g_furn.add_cyl(fu, -32.45, 1.65, 1.98, 0.18, "AQUA_SafetyRed", 12)  # Isolation valve handwheel
+    # Main horizontal PVC manifold + twin cast-iron centrifugal circulation pumps + vertical UV vessel + chemical feed tanks!
+    g_furn.add_tube((7.2, -31.0, 1.65), (21.6, -31.0, 1.65), 0.24, "AQUA_PipePVC", 12)
+    g_furn.add_tube((7.2, -32.2, 3.65), (21.6, -32.2, 3.65), 0.18, "AQUA_PipePVC", 12)
+    for pu_p in (9.5, 14.5):
+        g_furn.add_box(pu_p - 0.70, pu_p + 0.70, -29.8, -28.2, Z_DECK + 0.01, Z_DECK + 0.28, "AQUA_Concrete")
+        g_furn.add_tube((pu_p - 0.55, -29.0, Z_DECK + 0.62), (pu_p + 0.55, -29.0, Z_DECK + 0.62), 0.30, "AQUA_PumpCast", 12)
+        g_furn.add_tube((pu_p, -29.0, Z_DECK + 0.62), (pu_p, -31.0, 1.65), 0.15, "AQUA_PipePVC", 10)
+    # Stainless UV Sanitizer Cylinder & Dual Chemical Feed Tanks on East Containment Pad
+    g_furn.add_cyl(21.2, -35.5, Z_DECK + 0.15, 2.95, 0.42, "AQUA_Stainless", 14)
+    for cv_t in (-40.5, -43.5):
+        g_furn.add_cyl(21.4, cv_t, Z_DECK + 0.10, 2.25, 0.72, "AQUA_ChemTank", 14)
+        g_furn.add_tube((21.4, cv_t, 2.25), (21.4, cv_t, 3.65), 0.06, "AQUA_PipePVC", 8)
+    # 4 Bright Industrial LED Ceiling Fixtures + Native AREA Lights across the entire Filtration Plant!
+    for (mlu, mlv) in [(9.5, -39.5), (17.5, -39.5), (10.5, -29.0), (18.5, -29.0)]:
+        add_ceiling_light(g_furn, f"LT_Mech_{mlu:.0f}_{mlv:.0f}", mlu, mlv, Z_MEZZ_SOFFIT,
+                          power=780.0, size=(2.2, 0.6), kind="troffer", color=(0.97, 0.99, 1.0))
 
-    # --- LEVEL 2 MEZZANINE: COACHES' OFFICES, MEET MANAGEMENT & TIMING GALLERY (Z=4.66..8.15) ---
-    # Interior office partitions along East Mezzanine (u=14.95..23.16, v=-22..+35)
-    for pv in (-8.0, 4.0, 16.0, 26.0):
-        g_int.add_wall_openings("U", pv, INT_T, 14.95, 23.16, Z_MEZZ, Z_LOW_CLG,
-                                [(16.2, 17.8, Z_MEZZ, Z_MEZZ + 2.35)], "AQUA_PlasterWall")
-    # Furnished Coaches' & Meet Management Desks, Conference Table & Timing Consoles
+    # --- LEVEL 2 MEZZANINE: COACHES' OFFICES, MEET MANAGEMENT & SE VIDEO ANALYSIS SUITE (Z=4.66..8.15) ---
+    # Interior office partitions along East Mezzanine WITH CRISP OAK DOOR FRAMES, SIDELIGHTS & PARTIALLY OPEN DOORS!
+    for pv in (-22.75, -8.0, 4.0, 16.0, 26.0):
+        u_start = 14.95
+        g_int.add_wall_openings("U", pv, INT_T, u_start, 23.16, Z_MEZZ, Z_LOW_CLG,
+                                [(16.1, 17.7, Z_MEZZ, Z_MEZZ + 2.35)], "AQUA_PlasterWall")
+        # Full Architectural Oak Door Frame (jambs, header, threshold) + Half-Open Oak Door Leaf w/ Stainless Lever!
+        g_furn.add_box(16.10, 16.18, pv - 0.02, pv + INT_T + 0.02, Z_MEZZ, Z_MEZZ + 2.35, "AQUA_OakWood")
+        g_furn.add_box(17.62, 17.70, pv - 0.02, pv + INT_T + 0.02, Z_MEZZ, Z_MEZZ + 2.35, "AQUA_OakWood")
+        g_furn.add_box(16.18, 17.62, pv - 0.02, pv + INT_T + 0.02, Z_MEZZ + 2.27, Z_MEZZ + 2.35, "AQUA_OakWood")
+        # Open glazed sidelight panel + hinged oak door swung neatly open 75 deg into office!
+        g_furn.add_box(17.16, 17.22, pv + 0.02, pv + INT_T - 0.02, Z_MEZZ, Z_MEZZ + 2.27, "AQUA_OakWood")
+        g_glass.add_box(17.22, 17.62, pv + 0.07, pv + 0.10, Z_MEZZ + 0.12, Z_MEZZ + 2.24, "AQUA_Glass")
+        g_furn.add_box(16.18, 16.24, pv + INT_T, pv + INT_T + 0.92, Z_MEZZ + 0.01, Z_MEZZ + 2.24, "AQUA_OakWood")
+        g_furn.add_cyl(16.26, pv + INT_T + 0.80, Z_MEZZ + 1.02, Z_MEZZ + 1.06, 0.04, "AQUA_Stainless", 8)
+
+    # Furnished Coaches' & Meet Management Offices along East Mezzanine (v=-22..+35)
     for ov in (-14.0, -2.0, 10.0, 21.0, 30.5):
-        # Executive oak desk + monitor + chairs
         g_furn.add_box(18.80, 21.40, ov - 0.60, ov + 0.60, Z_MEZZ + 0.72, Z_MEZZ + 0.78, "AQUA_OakWood")
         for dx in (18.92, 21.28):
             g_furn.add_box(dx - 0.05, dx + 0.05, ov - 0.52, ov + 0.52, Z_MEZZ + 0.01, Z_MEZZ + 0.72, "AQUA_PurdueBlack")
         g_furn.add_box(19.70, 20.50, ov - 0.04, ov + 0.04, Z_MEZZ + 0.88, Z_MEZZ + 1.32, "AQUA_PurdueBlack")
-        # Grounded Executive Swivel Office Chair (pedestal + 5-star base + armrests + seat + back -> ZERO floating!)
+        g_furn.add_cyl(20.10, ov, Z_MEZZ + 0.78, Z_MEZZ + 0.90, 0.04, "AQUA_Aluminum", 8)
+        # Grounded Executive Swivel Office Chair (5-star base + stainless pedestal + armrests + seat + back!)
         g_furn.add_cyl(20.10, ov + 1.18, Z_MEZZ + 0.01, Z_MEZZ + 0.07, 0.30, "AQUA_PurdueBlack", 10)
         g_furn.add_cyl(20.10, ov + 1.18, Z_MEZZ + 0.07, Z_MEZZ + 0.44, 0.04, "AQUA_Stainless", 10)
         g_furn.add_box(19.80, 20.40, ov + 0.92, ov + 1.44, Z_MEZZ + 0.44, Z_MEZZ + 0.51, "AQUA_LoungeFabric")
         g_furn.add_box(19.80, 20.40, ov + 1.38, ov + 1.46, Z_MEZZ + 0.51, Z_MEZZ + 1.06, "AQUA_LoungeFabric")
+        for au in (19.80, 20.40):
+            g_furn.add_box(au - 0.03, au + 0.03, ov + 0.96, ov + 1.40, Z_MEZZ + 0.68, Z_MEZZ + 0.72, "AQUA_PurdueBlack")
+            g_furn.add_box(au - 0.02, au + 0.02, ov + 1.00, ov + 1.04, Z_MEZZ + 0.50, Z_MEZZ + 0.68, "AQUA_PurdueBlack")
         # Visitor chairs across front of desk (grounded on black steel legs)
         for vu in (19.35, 20.85):
-            g_furn.add_box(vu - 0.24, vu + 0.24, ov - 1.30, ov - 0.82, Z_MEZZ + 0.44, Z_MEZZ + 0.50, "AQUA_LoungeFabric")
-            g_furn.add_box(vu - 0.24, vu + 0.24, ov - 1.30, ov - 1.22, Z_MEZZ + 0.50, Z_MEZZ + 0.92, "AQUA_LoungeFabric")
+            g_furn.add_box(vu - 0.24, vu + 0.24, ov - 1.30, ov - 0.82, Z_MEZZ + 0.44, Z_MEZZ + 0.50, "AQUA_CushionFabric")
+            g_furn.add_box(vu - 0.24, vu + 0.24, ov - 1.30, ov - 1.22, Z_MEZZ + 0.50, Z_MEZZ + 0.92, "AQUA_CushionFabric")
             for lx in (vu - 0.20, vu + 0.20):
                 for ly in (ov - 1.26, ov - 0.86):
                     g_furn.add_box(lx - 0.02, lx + 0.02, ly - 0.02, ly + 0.02, Z_MEZZ + 0.01, Z_MEZZ + 0.44, "AQUA_PurdueBlack")
-        # Oak Credenza / Bookcase & Purdue Framed Wall Plaque along South office partition wall
-        if ov in (10.0, 21.0):
-            pv_s = 16.22 if ov == 21.0 else 4.22
+        # Oak Credenza / Bookcase w/ colorful binders & Purdue Framed Wall Plaque along South office partition wall
+        if ov in (-2.0, 10.0, 21.0):
+            pv_s = 16.22 if ov == 21.0 else (4.22 if ov == 10.0 else -7.78)
             g_furn.add_box(18.60, 21.80, pv_s, pv_s + 0.46, Z_MEZZ + 0.01, Z_MEZZ + 0.92, "AQUA_OakWood")
+            for k_b, bm in enumerate(["AQUA_BookRed", "AQUA_BookBlue", "AQUA_PurdueGold", "AQUA_PurdueBlack"]):
+                g_furn.add_box(18.85 + k_b * 0.22, 19.02 + k_b * 0.22, pv_s + 0.06, pv_s + 0.34, Z_MEZZ + 0.93, Z_MEZZ + 1.20, bm)
             g_furn.add_uv_panel_box("U", pv_s + 0.02, +1, 19.20, 21.20, Z_MEZZ + 1.35, Z_MEZZ + 2.35, 0.04,
                                     "AQUA_LobbyCrest", "AQUA_PurdueGold")
-        # Mezzanine ceiling troffers
         add_ceiling_light(g_furn, f"LT_Mezz_{ov:.0f}", 19.0, ov, Z_LOW_CLG,
                           power=380.0, size=(1.4, 0.6), kind="troffer", color=(0.99, 0.96, 0.90))
+
+    # --- SE MEZZANINE (u=5.04..23.16, v=-47.50..-22.75, Z=4.66..8.15): PURDUE AQUATICS VIDEO ANALYSIS & TEAM SUITE! ---
+    # Carpeted floor upgrade (replace raw concrete on SE Mezzanine with office carpet!)
+    g_furn.add_box(5.40, 22.80, -47.00, -23.20, Z_MEZZ + 0.008, Z_MEZZ + 0.022, "AQUA_CarpetOffice")
+    # Partition splitting SE Mezzanine into Video Analysis Conference Room (u=5.04..16.0) & Team Study Lounge (u=16.0..23.16)!
+    g_int.add_wall_openings("V", 15.80, INT_T, -47.50, -22.75, Z_MEZZ, Z_LOW_CLG,
+                            [(-36.5, -34.7, Z_MEZZ, Z_MEZZ + 2.35)], "AQUA_PlasterWall")
+    g_furn.add_box(15.78, 16.00, -36.50, -36.42, Z_MEZZ, Z_MEZZ + 2.35, "AQUA_OakWood")
+    g_furn.add_box(15.78, 16.00, -34.78, -34.70, Z_MEZZ, Z_MEZZ + 2.35, "AQUA_OakWood")
+    g_furn.add_box(15.78, 16.00, -36.42, -34.78, Z_MEZZ + 2.27, Z_MEZZ + 2.35, "AQUA_OakWood")
+    # Large Oak Team Conference & Film Review Table (u=8.2..13.4, v=-38.0..-36.0) + 8 Grounded Purdue Chairs!
+    g_furn.add_box(8.20, 13.40, -38.00, -36.00, Z_MEZZ + 0.74, Z_MEZZ + 0.80, "AQUA_OakWood")
+    for tu_l in (9.10, 12.50):
+        g_furn.add_box(tu_l - 0.14, tu_l + 0.14, -37.75, -36.25, Z_MEZZ + 0.022, Z_MEZZ + 0.74, "AQUA_PurdueBlack")
+    for cu_c in (8.8, 10.1, 11.4, 12.7):
+        for (cv_c, b_off) in ((-38.55, -0.22), (-35.45, +0.22)):
+            g_furn.add_cyl(cu_c, cv_c, Z_MEZZ + 0.022, Z_MEZZ + 0.08, 0.24, "AQUA_PurdueBlack", 8)
+            g_furn.add_cyl(cu_c, cv_c, Z_MEZZ + 0.08, Z_MEZZ + 0.45, 0.035, "AQUA_Stainless", 8)
+            g_furn.add_box(cu_c - 0.24, cu_c + 0.24, cv_c - 0.24, cv_c + 0.24, Z_MEZZ + 0.45, Z_MEZZ + 0.51, "AQUA_LoungeFabric")
+            g_furn.add_box(cu_c - 0.24, cu_c + 0.24, cv_c + b_off - 0.04, cv_c + b_off + 0.04, Z_MEZZ + 0.51, Z_MEZZ + 0.96, "AQUA_PurdueGold")
+    # Giant Glowing Purdue Stroke Video Analysis Display on West Wall (u=5.08) + Credenza!
+    g_furn.add_uv_panel_box("V", 5.08, +1, -39.5, -34.5, Z_MEZZ + 1.15, Z_MEZZ + 3.05, 0.08, "AQUA_VideoWall", "AQUA_PurdueBlack")
+    g_furn.add_box(5.10, 5.75, -39.6, -34.4, Z_MEZZ + 0.022, Z_MEZZ + 0.82, "AQUA_OakWood")
+    # Team Lounge Seating & Study Tables in East SE Mezzanine Bay (u=16.5..22.5, v=-45..-25)
+    for sv_l in (-41.0, -30.0):
+        g_furn.add_box(17.80, 21.20, sv_l - 0.65, sv_l + 0.65, Z_MEZZ + 0.72, Z_MEZZ + 0.78, "AQUA_OakWood")
+        for dx_l in (17.95, 21.05):
+            g_furn.add_box(dx_l - 0.05, dx_l + 0.05, sv_l - 0.55, sv_l + 0.55, Z_MEZZ + 0.022, Z_MEZZ + 0.72, "AQUA_PurdueBlack")
+        for cu_l in (18.6, 20.4):
+            g_furn.add_cyl(cu_l, sv_l - 1.05, Z_MEZZ + 0.022, Z_MEZZ + 0.45, 0.035, "AQUA_Stainless", 8)
+            g_furn.add_box(cu_l - 0.24, cu_l + 0.24, sv_l - 1.28, sv_l - 0.82, Z_MEZZ + 0.45, Z_MEZZ + 0.51, "AQUA_CushionFabric")
+            g_furn.add_box(cu_l - 0.24, cu_l + 0.24, sv_l - 1.28, sv_l - 1.20, Z_MEZZ + 0.51, Z_MEZZ + 0.94, "AQUA_CushionFabric")
+    # 4 Bright Recessed Ceiling Troffers + Native Invisible AREA Lights across SE Mezzanine!
+    for (smu, smv) in [(10.5, -39.5), (10.5, -31.0), (19.5, -40.5), (19.5, -30.0)]:
+        add_ceiling_light(g_furn, f"LT_SEMezz_{smu:.0f}_{smv:.0f}", smu, smv, Z_LOW_CLG,
+                          power=520.0, size=(1.6, 0.7), kind="troffer", color=(0.99, 0.97, 0.92))
 
 
 # ==============================================================================
