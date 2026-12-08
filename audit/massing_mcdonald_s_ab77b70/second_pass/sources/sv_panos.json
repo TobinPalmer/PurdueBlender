@@ -1,0 +1,98 @@
+{
+  "01_n_stadium_west": {
+    "pid": "4Gx8BGLF3ai40tkXlJyiCQ",
+    "lat": 40.431346954678084,
+    "lon": -86.91344237333784,
+    "date": "2023-07",
+    "brg": 142.7,
+    "dist_m": 44.3
+  },
+  "02_n_stadium_mid": {
+    "pid": "t3j12A8aG-5uVLKrqq1W9Q",
+    "lat": 40.43134397568016,
+    "lon": -86.91320793236535,
+    "date": "2023-07",
+    "brg": 168.6,
+    "dist_m": 35.6
+  },
+  "03_n_stadium_east": {
+    "pid": "7tND7mud82ZGqQLCzH_bjA",
+    "lat": 40.43133875221372,
+    "lon": -86.91287462049019,
+    "date": "2023-07",
+    "brg": 211.7,
+    "dist_m": 40.3
+  },
+  "04_ne_stadium_grant": {
+    "pid": "sasPgIXBQ-Cw3x9TGi1-kw",
+    "lat": 40.431377447899386,
+    "lon": -86.91258947987424,
+    "date": "2023-07",
+    "brg": 229.5,
+    "dist_m": 59.6
+  },
+  "05_e_grant_north": {
+    "pid": "Ei9WNlhaikaBxFIJ_FlhGg",
+    "lat": 40.4311956552409,
+    "lon": -86.91280603090618,
+    "date": "2023-07",
+    "brg": 235.7,
+    "dist_m": 32.7
+  },
+  "06_e_grant_mid": {
+    "pid": "3OPZ6zNryO1WDY_8-L0MGg",
+    "lat": 40.43101137808156,
+    "lon": -86.91273094164,
+    "date": "2023-07",
+    "brg": 273.5,
+    "dist_m": 33.5
+  },
+  "07_se_grant_south": {
+    "pid": "3OPZ6zNryO1WDY_8-L0MGg",
+    "lat": 40.43101137808156,
+    "lon": -86.91273094164,
+    "date": "2023-07",
+    "brg": 273.5,
+    "dist_m": 33.5
+  },
+  "08_sw_nw_ave_south": {
+    "pid": "8wKWdVm38XlGY3_1SagEIg",
+    "lat": 40.43061686344641,
+    "lon": -86.91318682803407,
+    "date": "2023-09",
+    "brg": 6.5,
+    "dist_m": 46.2
+  },
+  "09_sw_nw_ave_mid": {
+    "pid": "47fNxCl4DhcGWnZr_JrhjQ",
+    "lat": 40.430822395710074,
+    "lon": -86.91340681729491,
+    "date": "2023-09",
+    "brg": 46.0,
+    "dist_m": 33.2
+  },
+  "10_w_nw_ave_north": {
+    "pid": "U8Z9MZ0h6cjFI_mEbp3nNQ",
+    "lat": 40.431104274660406,
+    "lon": -86.91370281099566,
+    "date": "2023-09",
+    "brg": 99.6,
+    "dist_m": 49.7
+  },
+  "11_nw_intersection": {
+    "pid": "YZro4I79YJj1UhJT87W63Q",
+    "lat": 40.43135105465874,
+    "lon": -86.91380940192772,
+    "date": "2023-07",
+    "brg": 121.7,
+    "dist_m": 68.1
+  },
+  "12_far_se_nw_ave": {
+    "pid": "g4CQYXuXzAoHvmYj9p857w",
+    "lat": 40.43047802856007,
+    "lon": -86.913039173922,
+    "date": "2023-09",
+    "brg": 353.3,
+    "dist_m": 61.7
+  }
+}

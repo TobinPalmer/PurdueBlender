@@ -1,0 +1,135 @@
+{
+  "building_id": "massing_mcdonald_s_ab77b70",
+  "building_name": "McDonald's (605 W. Stadium Ave)",
+  "address": "605 W. Stadium Avenue, West Lafayette, IN 47906",
+  "osm_way_id": 256640455,
+  "source_count": 18,
+  "sources": [
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/esri_z20_stitched.jpg",
+      "provider": "Esri World Imagery z20 (3x3 stitched 768x768)",
+      "description": "Leaf-off aerial corroborating white TPO roof, rooftop HVAC layout, yellow NW drive-thru canopies & Northwestern Ave / Stadium Ave orientation",
+      "bytes": 112792,
+      "sha256": "cc1b969b5c9189ebb459be3925a83d429cab861092d6ec3d8752d110fd2a96a3"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/indiana_ortho_close.jpg",
+      "provider": "Indiana GIO Current Imagery (2022-2025 leaf-off 6-in)",
+      "description": "Top-down orthophoto showing exact 16-vertex building outline, white TPO roof w/ Y-shaped walkway pads & 5 RTUs, twin NW yellow drive-thru canopies, SW drive-thru lane & parking",
+      "bytes": 134116,
+      "sha256": "b6a6521552f4a60d43012471a2202716f155b0fae45e6cfcb326efd7cc952475"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/indiana_ortho_osm_overlay.jpg",
+      "provider": "Indiana GIO Current Imagery + OSM way 256640455 overlay",
+      "description": "Exact 16-vertex OSM footprint (v00..v15, 511.54 m2) registered cleanly over leaf-off orthophoto",
+      "bytes": 212294,
+      "sha256": "c120f7c8392a02c72397172336f5fb16170c6f23d9087b84325798d2b6c55ef9"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 3DEP LiDAR NDHM (in2018_30001885_12_ndhm.tif, 5ft)",
+      "description": "Measured roof heights: main white TPO deck 3.7-3.8 m, perimeter silver parapet 5.5-5.7 m, NE limestone M entry tower 5.8-6.0 m, SE floating yellow eyebrow arch 6.0-6.7 m, NW corral 3.2-3.8 m",
+      "bytes": 10352,
+      "sha256": "0446e343ac5efe565c11674bcef5fdd102c2e55a3275f5c164e9c13806b7b294"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/real_ext_01_night_entry_eyebrow.jpg",
+      "provider": "USA Restaurants / Google User Photo (605 W Stadium Ave)",
+      "description": "Close-up of SE main entry corner: dark charcoal split-face brick bay, silver tie-rod 'Welcome' canopy, light-buff CMU storefront bay, curved floating yellow eyebrow arch, yellow awning & Golden Arches M",
+      "bytes": 63027,
+      "sha256": "7d2bcdddec454da131236c50751972c0638e8739f102dcd1893158b860e7b3ad"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/real_int_01_counter_entry.jpg",
+      "provider": "USA Restaurants / Google User Photo (605 W Stadium Ave)",
+      "description": "Interior photo of SE entry & white EOTF front service counter: 18x18 diagonal beige floor tile, frosted sneeze guard, hanging 'pick up here' monitor, glowing digital menu boards, pastry case, McCaf\u00e9 bar & 2x2 ACT ceiling",
+      "bytes": 76494,
+      "sha256": "b191a9cb79950afeea89686567be93dbbd200707af38425c41e812641aced8d8"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/real_int_02_dining_banquette_drinks.jpg",
+      "provider": "USA Restaurants / Google User Photo (605 W Stadium Ave)",
+      "description": "Interior photo of dining room: curved espresso banquette + white wrap-around high-top bar w/ sculpted gray stools, triple stainless soda fountains against glossy yellow wall tile, white ceiling drop & TV",
+      "bytes": 67733,
+      "sha256": "08f0456a5195d4cafdfa93e79e5412ed99d0440ff46cdf0aab6e3a273da34c70"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_01_n_stadium_west.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "Straight-on NW drive-thru order facade from W Stadium Ave showing twin curved yellow order canopies on white posts, illuminated digital menu boards, pre-browse screen, clearance bar & stepped dark brick corral",
+      "bytes": 184789,
+      "sha256": "0d0df411696d8919d0037f1098265202721e440d2aab455ba4fd324ebcdde2cd"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_02_n_stadium_mid.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "North oblique from W Stadium Ave showing NW drive-thru canopies, digital menu boards, bollards & NE dining facade return",
+      "bytes": 200383,
+      "sha256": "a0ad9d19e59469f5230515048b6074422578562f6525acc77b12676a9f489b01"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_03_n_stadium_east.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "NE wide view from W Stadium Ave showing full NE dark-espresso brick facade, central limestone Golden Arches entry tower w/ yellow canopy, flanking silver tie-rod awnings, right service door & drive-thru canopies",
+      "bytes": 128013,
+      "sha256": "fecc3e9bde3fc90373de1893e707ebd0c604a93562a7ee7507ee80d41f0ba9fc"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_04_ne_stadium_grant.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "NE far view from Stadium & Grant intersection showing dumpster enclosure, NE facade & roofline",
+      "bytes": 157148,
+      "sha256": "1834f37c04826e74576a8a959fbfece6bbcb3c07f2dc0ad3473d272516234367"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_05_e_grant_north.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "Close straight-on view of NE facade: dark espresso brick, light gray corrugated parapet fascia, central buff limestone entry tower w/ 3D Golden Arches M & yellow canopy, 3 broad storefront windows w/ silver tie-rod awnings",
+      "bytes": 117784,
+      "sha256": "b8a88139bc6f37fb4895f92f04c709efbc1ee742bdb11b7348bd4f665a621ccc"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_06_e_grant_mid.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "SE/East corner oblique from Grant St showing curved yellow eyebrow arch on SE storefront bay wrapping into dark-espresso SE/NE corner",
+      "bytes": 206635,
+      "sha256": "7b41e02f73ca343d3604d7049b5887b59cb0ca13a1e5c60ec0d1089bb7892a0f"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_08_sw_nw_ave_south.jpg",
+      "provider": "Google Street View (2023-09)",
+      "description": "South/SW oblique from Northwestern Ave showing SW drive-thru horizontal striped wall meeting SE 'Welcome' corner entry & buff eyebrow storefront bay",
+      "bytes": 155563,
+      "sha256": "bff8438b74bf567bbdf1febbfa70d78356f5fa9196a2b9ac3597e0b40d462708"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_09_sw_nw_ave_mid.jpg",
+      "provider": "Google Street View (2023-09)",
+      "description": "Straight-on SW drive-thru facade from Northwestern Ave: buff split-face masonry w/ 3 dark horizontal espresso stripes, 2 drive-thru windows w/ dark hoods & SE corner glazing",
+      "bytes": 201862,
+      "sha256": "2ed93c3a1adb629d3be055ba66eaef630c420e01462a231c93f5989d60b0ec10"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_10_w_nw_ave_north.jpg",
+      "provider": "Google Street View (2023-09)",
+      "description": "West oblique along Northwestern Ave showing SW corner buff tower w/ vertical Golden Arches M & NW yellow drive-thru canopies",
+      "bytes": 198610,
+      "sha256": "92e56a96cc30132927a9b26ec23d03955a533d253947c5e45620185a8c69c1b3"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_11_nw_intersection.jpg",
+      "provider": "Google Street View (leaf-off)",
+      "description": "NW intersection wide view from Northwestern & Stadium Ave",
+      "bytes": 105693,
+      "sha256": "b8fba3f79e12d7b9111e103ffeeb3b1199e7ccc2e10b251ff2ea73d43cb2806d"
+    },
+    {
+      "file": "audit/massing_mcdonald_s_ab77b70/second_pass/sources/sv_12_far_se_nw_ave.jpg",
+      "provider": "Google Street View (2023-09)",
+      "description": "Far SE context view along Northwestern Ave",
+      "bytes": 145592,
+      "sha256": "5f49bc50263982b92ed8cfcfe38004a6413e9a9312f6866183a45c2121e396db"
+    }
+  ]
+}
