@@ -1,0 +1,45 @@
+{
+  "asset": "modular/buildings/frieda_parker_hall.blend",
+  "sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+  "scene": "Building_frieda_parker_hall",
+  "collection": "Asset_frieda_parker_hall",
+  "root": "AssetRoot_frieda_parker_hall",
+  "root_loc": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 666,
+  "mesh_count": 542,
+  "light_count": 123,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "cameras": [],
+  "materials": 58,
+  "packed_images": 9,
+  "unpacked_images": [],
+  "external_libs": [],
+  "verts": 376670,
+  "faces": 296668,
+  "local_bounds_m": [
+    [
+      -35.46,
+      27.4
+    ],
+    [
+      -49.692,
+      49.702
+    ],
+    [
+      -0.24,
+      25.28
+    ]
+  ],
+  "sat_diff_mat_count": 0,
+  "sat_same_mat_count": 0,
+  "sat_diff_mat_sample": [],
+  "sat_same_mat_sample": [],
+  "glazing_total_panes": 1958,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": []
+}

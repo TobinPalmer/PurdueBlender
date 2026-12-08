@@ -134,13 +134,13 @@ def _make_brick_mat(name):
     br.inputs["Scale"].default_value = 2.15
     br.inputs["Mortar Size"].default_value = 0.013
     br.inputs["Mortar Smooth"].default_value = 0.12
-    br.inputs["Bias"].default_value = -0.14
+    br.inputs["Bias"].default_value = -0.18
     br.inputs["Brick Width"].default_value = 0.46
     br.inputs["Row Height"].default_value = 0.145
-    # Deep rich Purdue red-brown running-bond brick (matches sv_01..05 under neutral sky)
-    br.inputs["Color1"].default_value = (0.148, 0.025, 0.012, 1.0)
-    br.inputs["Color2"].default_value = (0.040, 0.008, 0.004, 1.0)
-    br.inputs["Mortar"].default_value = (0.145, 0.128, 0.110, 1.0)
+    # Deep variegated Purdue red-brown/mahogany brick calibrated for neutral daylight (EXT-1)
+    br.inputs["Color1"].default_value = (0.088, 0.015, 0.0085, 1.0)
+    br.inputs["Color2"].default_value = (0.024, 0.005, 0.0035, 1.0)
+    br.inputs["Mortar"].default_value = (0.115, 0.105, 0.095, 1.0)
     nt.links.new(comb.outputs["Vector"], br.inputs["Vector"])
 
     # Subtle macro variegation in warm dark umber (never washes out saturation)
@@ -169,25 +169,44 @@ def _make_brick_mat(name):
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     return m
 
-def _make_glass_mat(name, tint=(0.56, 0.72, 0.78), alpha=0.22, rough=0.04):
+def _make_glass_mat(name, tint=(0.62, 0.76, 0.82), alpha=0.12, rough=0.04):
+    """Thin-sheet architectural glass using LayerWeight.Facing (NEVER Fresnel TIR!) + IsShadowRay -> Transparent.
+    Guarantees crisp grazing transparency with ZERO pitch-black mirrors and ZERO curved refraction swirls (GLASS-1)!
+    """
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     m.diffuse_color = (*tint, alpha)
     nt = m.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
-    mix = nt.nodes.new("ShaderNodeMixShader")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
-    tr.inputs["Color"].default_value = (0.88 + 0.12 * tint[0], 0.90 + 0.10 * tint[1], 0.92 + 0.08 * tint[2], 1.0)
+    # 1. Surface mix: Transparent BSDF + low-roughness Glossy BSDF driven by clamped Facing (0.04..0.16)
+    mix_surf = nt.nodes.new("ShaderNodeMixShader")
+    tr_surf = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr_surf.inputs["Color"].default_value = (0.90 + 0.10 * tint[0], 0.92 + 0.08 * tint[1], 0.94 + 0.06 * tint[2], 1.0)
     gl = nt.nodes.new("ShaderNodeBsdfGlossy")
     gl.inputs["Color"].default_value = (*tint, 1.0)
     gl.inputs["Roughness"].default_value = rough
-    fr = nt.nodes.new("ShaderNodeLayerWeight")
-    fr.inputs["Blend"].default_value = alpha
-    nt.links.new(fr.outputs["Fresnel"], mix.inputs["Fac"])
-    nt.links.new(tr.outputs["BSDF"], mix.inputs[1])
-    nt.links.new(gl.outputs["BSDF"], mix.inputs[2])
-    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = alpha
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.clamp = True
+    mr.inputs["From Min"].default_value = 0.0
+    mr.inputs["From Max"].default_value = 1.0
+    mr.inputs["To Min"].default_value = 0.03
+    mr.inputs["To Max"].default_value = min(0.20, alpha * 1.45)
+    nt.links.new(lw.outputs["Facing"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], mix_surf.inputs["Fac"])
+    nt.links.new(tr_surf.outputs["BSDF"], mix_surf.inputs[1])
+    nt.links.new(gl.outputs["BSDF"], mix_surf.inputs[2])
+    # 2. Shadow ray bypass: IsShadowRay -> pure Transparent BSDF so daylight floods cleanly indoors
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    tr_shad = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr_shad.inputs["Color"].default_value = (0.96, 0.97, 0.98, 1.0)
+    mix_shad = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Shadow Ray"], mix_shad.inputs["Fac"])
+    nt.links.new(mix_surf.outputs["Shader"], mix_shad.inputs[1])
+    nt.links.new(tr_shad.outputs["BSDF"], mix_shad.inputs[2])
+    nt.links.new(mix_shad.outputs["Shader"], out.inputs["Surface"])
     return m
 
 def _make_mirror_mat(name):
@@ -251,8 +270,8 @@ def build_materials():
     MATS["spandrel"] = _bsdf("FPH_Spandrel_Metal", (0.44, 0.42, 0.38), 0.38, 0.55, 0.45)
     MATS["dark_metal"] = _bsdf("FPH_Dark_Metal", (0.06, 0.062, 0.068), 0.34, 0.80, 0.50)
     MATS["chrome"] = _bsdf("FPH_Chrome", (0.85, 0.87, 0.89), 0.10, 0.96, 0.60)
-    MATS["glass"] = _make_glass_mat("FPH_Glass_Arch", (0.52, 0.68, 0.74), alpha=0.22, rough=0.04)
-    MATS["glass_clear"] = _make_glass_mat("FPH_Glass_Clear", (0.82, 0.88, 0.90), alpha=0.14, rough=0.03)
+    MATS["glass"] = _make_glass_mat("FPH_Glass_Arch", (0.64, 0.78, 0.84), alpha=0.12, rough=0.04)
+    MATS["glass_clear"] = _make_glass_mat("FPH_Glass_Clear", (0.88, 0.92, 0.94), alpha=0.07, rough=0.03)
     MATS["mirror"] = _make_mirror_mat("FPH_Mirror")
     MATS["roof_tpo"] = _bsdf("FPH_Roof_TPO", (0.64, 0.64, 0.63), 0.78, 0.0, 0.16)
     _add_noise_bump(MATS["roof_tpo"], scale=3.0, strength=0.05, color2=(0.56, 0.56, 0.55))
@@ -304,12 +323,17 @@ def build_materials():
     MATS["mulch"] = _bsdf("FPH_Mulch_Bed", (0.10, 0.06, 0.035), 0.92, 0.0, 0.08)
     MATS["grass"] = _bsdf("FPH_Lawn_Grass", (0.11, 0.22, 0.06), 0.90, 0.0, 0.08)
 
-    # Packed RGBA signage, menu, tile & TV textures
+    # Packed RGBA signage, menu, tile & TV textures (exterior fascia signs matte/non-emissive so bright sun never washes them out!)
     MATS["tex_monument"] = _make_tex_mat("FPH_Tex_Monument_Sign", "tex_monument_sign.png", 0.30, 0.0)
-    MATS["tex_cfa_sign"] = _make_tex_mat("FPH_Tex_CFA_Sign", "tex_cfa_sign.png", 0.28, 0.35)
+    MATS["tex_cfa_sign"] = _make_tex_mat("FPH_Tex_CFA_Sign", "tex_cfa_sign.png", 0.52, 0.0)
     MATS["tex_cfa_menu"] = _make_tex_mat("FPH_Tex_CFA_Menu", "tex_cfa_menu.png", 0.20, 2.2)
-    MATS["tex_jm_sign"] = _make_tex_mat("FPH_Tex_JM_Sign", "tex_jm_sign.png", 0.28, 0.35)
+    MATS["tex_jm_sign"] = _make_tex_mat("FPH_Tex_JM_Sign", "tex_jm_sign.png", 0.52, 0.0)
     MATS["tex_jm_menu"] = _make_tex_mat("FPH_Tex_JM_Menu", "tex_jm_menu.png", 0.20, 2.2)
+    # Add rich subway/ceramic tile material with subtle grid lines for Semi-Suite & 1F Restroom showers!
+    MATS["shower_tile"] = _bsdf("FPH_Shower_Tile", (0.82, 0.81, 0.78), 0.24, 0.0, 0.45)
+    _add_noise_bump(MATS["shower_tile"], scale=26.0, strength=0.06, color2=(0.74, 0.73, 0.70))
+    MATS["stainless"] = _bsdf("FPH_Stainless_Steel", (0.72, 0.74, 0.76), 0.22, 0.90, 0.55)
+    MATS["screen_glow"] = _bsdf("FPH_Screen_Glow", (0.14, 0.32, 0.52), 0.15, 0.0, 0.4, (0.28, 0.54, 0.82), 1.6)
     MATS["tex_lobby_tile"] = _make_tile_tex_mat("FPH_Tex_Lobby_Tile", "tex_lobby_tile.png", repeat=(3.0, 1.8))
     MATS["tex_desk_sign"] = _make_tex_mat("FPH_Tex_Desk_Sign", "tex_lobby_desk_sign.png", 0.30, 0.35)
     MATS["tex_tv_arch"] = _make_tex_mat("FPH_Tex_TV_Purdue_Arch", "tex_tv_purdue_arch.png", 0.18, 2.6)
@@ -429,6 +453,44 @@ class MeshGroup:
         for lp, uv in zip(f.loops, uvs):
             lp[uv_lay].uv = uv
 
+    def box_bevel(self, grp, mat_key, x0, x1, y0, y1, z0, z1, bevel=0.028, segs=1):
+        """Crisply beveled contoured box for cushions, pillows, sofas, armchairs & furniture (INT-4, zero dark smooth gradients)."""
+        dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+        if dx <= 1e-4 or dy <= 1e-4 or dz <= 1e-4:
+            return
+        bv = min(bevel, dx * 0.28, dy * 0.28, dz * 0.28)
+        tmp = bmesh.new()
+        bmesh.ops.create_cube(tmp, size=1.0)
+        bmesh.ops.scale(tmp, vec=(dx, dy, dz), verts=tmp.verts)
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=segs, profile=0.5, affect='EDGES', clamp_overlap=True)
+        cx, cy, cz = 0.5 * (x0 + x1), 0.5 * (y0 + y1), 0.5 * (z0 + z1)
+        bmesh.ops.translate(tmp, vec=(cx, cy, cz), verts=tmp.verts)
+        bm = self._get(grp, mat_key)
+        vmap = {v: bm.verts.new(v.co) for v in tmp.verts}
+        for f in tmp.faces:
+            bm.faces.new([vmap[v] for v in f.verts])
+        tmp.free()
+
+    def rbox_bevel(self, grp, mat_key, origin, u_vec, v_vec, u0, u1, v0, v1, z0, z1, bevel=0.028, segs=1):
+        """Axis-rotated crisply beveled box for contoured lounge furniture (INT-4)."""
+        du, dv, dz = u1 - u0, v1 - v0, z1 - z0
+        if du <= 1e-4 or dv <= 1e-4 or dz <= 1e-4:
+            return
+        bv = min(bevel, du * 0.28, dv * 0.28, dz * 0.28)
+        tmp = bmesh.new()
+        bmesh.ops.create_cube(tmp, size=1.0)
+        bmesh.ops.scale(tmp, vec=(du, dv, dz), verts=tmp.verts)
+        bmesh.ops.bevel(tmp, geom=list(tmp.edges), offset=bv, segments=segs, profile=0.5, affect='EDGES', clamp_overlap=True)
+        cu, cv, cz = 0.5 * (u0 + u1), 0.5 * (v0 + v1), 0.5 * (z0 + z1)
+        bm = self._get(grp, mat_key)
+        vmap = {}
+        for v in tmp.verts:
+            p = origin + u_vec * (cu + v.co.x) + v_vec * (cv + v.co.y) + Vector((0.0, 0.0, cz + v.co.z))
+            vmap[v] = bm.verts.new(p)
+        for f in tmp.faces:
+            bm.faces.new([vmap[v] for v in f.verts])
+        tmp.free()
+
     def quad_3d(self, grp, mat_key, pts8):
         """Arbitrary hexahedron from 8 corners: 4 bottom CCW + 4 top CCW."""
         bm = self._get(grp, mat_key)
@@ -491,7 +553,7 @@ def build_punched_wall_y(mg, grp, y_out, y_in, x_min, x_max, z_bot, z_top, openi
         col_ops = sorted([(z0, z1, kind) for xc, w, z0, z1, kind in ops if (xc - w / 2.0) <= xm <= (xc + w / 2.0)])
         zc = z_bot
         for z0, z1, kind in col_ops:
-            sill_drop = 0.095 if kind == "win" else 0.0
+            sill_drop = 0.095 if kind in ("win", "tall1f") else 0.0
             z0c = max(z_bot, z0 - sill_drop)
             z1c = min(z_top, z1)
             if z0c > zc + 0.01:
@@ -517,33 +579,45 @@ def build_punched_wall_y(mg, grp, y_out, y_in, x_min, x_max, z_bot, z_top, openi
 
 
 def _add_window_unit_y(mg, grp, xa, xb, z0, z1, y_out, y_in, sgn, kind, add_liner):
-    # Cast-stone projecting sill sits cleanly in its dedicated pocket [z0-0.095..z0-0.008]
-    sill_h = 0.095 if kind == "win" else 0.0
+    # Cast-stone projecting sill sits cleanly in its dedicated pocket [z0-0.095..z0-0.008] for BOTH win & tall1f (EXT-3!)
+    sill_h = 0.095 if kind in ("win", "tall1f") else 0.0
     if sill_h > 0.0:
         ys0 = y_out + sgn * 0.055
         ys1 = y_out - sgn * 0.22
-        mg.box(grp + "_Trim", "limestone", xa - 0.04, xb + 0.04, min(ys0, ys1), max(ys0, ys1), z0 - sill_h + 0.008, z0 - 0.008)
-    # Recessed champagne-silver window frame
-    yf_o = y_out - sgn * 0.11
-    yf_i = y_out - sgn * 0.20
+        mg.box(grp + "_Trim", "limestone", xa + 0.008, xb - 0.008, min(ys0, ys1), max(ys0, ys1), z0 - sill_h + 0.008, z0 - 0.008)
+    # Recessed champagne-silver (upper) or flush dark-bronze (1F tall1f, EXT-3!) window frame
+    if kind == "tall1f":
+        yf_o = y_out - sgn * 0.035
+        yf_i = y_out - sgn * 0.18
+        fmat = "dark_metal"
+        ft = 0.072
+    else:
+        yf_o = y_out - sgn * 0.11
+        yf_i = y_out - sgn * 0.20
+        fmat = "champagne"
+        ft = 0.055
     y0f, y1f = min(yf_o, yf_i), max(yf_o, yf_i)
-    ft = 0.055
-    # Perimeter frame members (non-overlapping corners)
-    mg.box(grp + "_Frame", "champagne", xa + 0.008, xb - 0.008, y0f, y1f, z0 + 0.008, z0 + ft)
-    mg.box(grp + "_Frame", "champagne", xa + 0.008, xb - 0.008, y0f, y1f, z1 - ft, z1 - 0.008)
-    mg.box(grp + "_Frame", "champagne", xa + 0.008, xa + ft, y0f, y1f, z0 + ft + 0.004, z1 - ft - 0.004)
-    mg.box(grp + "_Frame", "champagne", xb - ft, xb - 0.008, y0f, y1f, z0 + ft + 0.004, z1 - ft - 0.004)
-    # Asymmetric vertical mullion (62% main sash + 38% operable vent matching sv_01..03)
+    mg.box(grp + "_Frame", fmat, xa + 0.008, xb - 0.008, y0f, y1f, z0 + 0.008, z0 + ft)
+    mg.box(grp + "_Frame", fmat, xa + 0.008, xb - 0.008, y0f, y1f, z1 - ft, z1 - 0.008)
+    mg.box(grp + "_Frame", fmat, xa + 0.008, xa + ft, y0f, y1f, z0 + ft + 0.004, z1 - ft - 0.004)
+    mg.box(grp + "_Frame", fmat, xb - ft, xb - 0.008, y0f, y1f, z0 + ft + 0.004, z1 - ft - 0.004)
+    yg = 0.5 * (y0f + y1f)
     if kind == "win" and (xb - xa) > 1.05:
         xm = xa + (xb - xa) * 0.62
         mw = 0.022
-        mg.box(grp + "_Frame", "champagne", xm - mw, xm + mw, y0f + 0.005, y1f - 0.005, z0 + ft + 0.004, z1 - ft - 0.004)
-        # Two clean glass panes (no overlap with mullion)
-        yg = 0.5 * (y0f + y1f)
+        mg.box(grp + "_Frame", fmat, xm - mw, xm + mw, y0f + 0.005, y1f - 0.005, z0 + ft + 0.004, z1 - ft - 0.004)
         mg.box(grp + "_Glass", "glass", xa + ft + 0.004, xm - mw - 0.004, yg - 0.009, yg + 0.009, z0 + ft + 0.004, z1 - ft - 0.004)
         mg.box(grp + "_Glass", "glass", xm + mw + 0.004, xb - ft - 0.004, yg - 0.009, yg + 0.009, z0 + ft + 0.004, z1 - ft - 0.004)
+    elif kind == "tall1f":
+        # Transom bar + vertical center mullion so 1F windows look like crisp architectural glazed bays (EXT-3!)
+        zt = z0 + (z1 - z0) * 0.68
+        xm = 0.5 * (xa + xb)
+        mg.box(grp + "_Frame", fmat, xa + ft + 0.004, xb - ft - 0.004, y0f + 0.005, y1f - 0.005, zt - 0.026, zt + 0.026)
+        mg.box(grp + "_Frame", fmat, xm - 0.024, xm + 0.024, y0f + 0.005, y1f - 0.005, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xa + ft + 0.004, xm - 0.028, yg - 0.009, yg + 0.009, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xm + 0.028, xb - ft - 0.004, yg - 0.009, yg + 0.009, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xa + ft + 0.004, xb - ft - 0.004, yg - 0.009, yg + 0.009, zt + 0.030, z1 - ft - 0.004)
     else:
-        yg = 0.5 * (y0f + y1f)
         mg.box(grp + "_Glass", "glass", xa + ft + 0.004, xb - ft - 0.004, yg - 0.009, yg + 0.009, z0 + ft + 0.004, z1 - ft - 0.004)
     # Finished smooth interior drywall jamb cheeks & deep sill (zero raw brick visible indoors!)
     if add_liner:
@@ -585,7 +659,7 @@ def build_punched_wall_x(mg, grp, x_out, x_in, y_min, y_max, z_bot, z_top, openi
         col_ops = sorted([(z0, z1, kind) for yc, w, z0, z1, kind in ops if (yc - w / 2.0) <= ym <= (yc + w / 2.0)])
         zc = z_bot
         for z0, z1, kind in col_ops:
-            sill_drop = 0.095 if kind == "win" else 0.0
+            sill_drop = 0.095 if kind in ("win", "tall1f") else 0.0
             z0c = max(z_bot, z0 - sill_drop)
             z1c = min(z_top, z1)
             if z0c > zc + 0.01:
@@ -607,28 +681,42 @@ def build_punched_wall_x(mg, grp, x_out, x_in, y_min, y_max, z_bot, z_top, openi
 
 
 def _add_window_unit_x(mg, grp, ya, yb, z0, z1, x_out, x_in, sgn, kind, add_liner):
-    sill_h = 0.095 if kind == "win" else 0.0
+    sill_h = 0.095 if kind in ("win", "tall1f") else 0.0
     if sill_h > 0.0:
         xs0 = x_out + sgn * 0.055
         xs1 = x_out - sgn * 0.22
-        mg.box(grp + "_Trim", "limestone", min(xs0, xs1), max(xs0, xs1), ya - 0.04, yb + 0.04, z0 - sill_h + 0.008, z0 - 0.008)
-    xf_o = x_out - sgn * 0.11
-    xf_i = x_out - sgn * 0.20
+        mg.box(grp + "_Trim", "limestone", min(xs0, xs1), max(xs0, xs1), ya + 0.008, yb - 0.008, z0 - sill_h + 0.008, z0 - 0.008)
+    if kind == "tall1f":
+        xf_o = x_out - sgn * 0.035
+        xf_i = x_out - sgn * 0.18
+        fmat = "dark_metal"
+        ft = 0.072
+    else:
+        xf_o = x_out - sgn * 0.11
+        xf_i = x_out - sgn * 0.20
+        fmat = "champagne"
+        ft = 0.055
     x0f, x1f = min(xf_o, xf_i), max(xf_o, xf_i)
-    ft = 0.055
-    mg.box(grp + "_Frame", "champagne", x0f, x1f, ya + 0.008, yb - 0.008, z0 + 0.008, z0 + ft)
-    mg.box(grp + "_Frame", "champagne", x0f, x1f, ya + 0.008, yb - 0.008, z1 - ft, z1 - 0.008)
-    mg.box(grp + "_Frame", "champagne", x0f, x1f, ya + 0.008, ya + ft, z0 + ft + 0.004, z1 - ft - 0.004)
-    mg.box(grp + "_Frame", "champagne", x0f, x1f, yb - ft, yb - 0.008, z0 + ft + 0.004, z1 - ft - 0.004)
+    mg.box(grp + "_Frame", fmat, x0f, x1f, ya + 0.008, yb - 0.008, z0 + 0.008, z0 + ft)
+    mg.box(grp + "_Frame", fmat, x0f, x1f, ya + 0.008, yb - 0.008, z1 - ft, z1 - 0.008)
+    mg.box(grp + "_Frame", fmat, x0f, x1f, ya + 0.008, ya + ft, z0 + ft + 0.004, z1 - ft - 0.004)
+    mg.box(grp + "_Frame", fmat, x0f, x1f, yb - ft, yb - 0.008, z0 + ft + 0.004, z1 - ft - 0.004)
+    xg = 0.5 * (x0f + x1f)
     if kind == "win" and (yb - ya) > 1.05:
         ym = ya + (yb - ya) * 0.62
         mw = 0.022
-        mg.box(grp + "_Frame", "champagne", x0f + 0.005, x1f - 0.005, ym - mw, ym + mw, z0 + ft + 0.004, z1 - ft - 0.004)
-        xg = 0.5 * (x0f + x1f)
+        mg.box(grp + "_Frame", fmat, x0f + 0.005, x1f - 0.005, ym - mw, ym + mw, z0 + ft + 0.004, z1 - ft - 0.004)
         mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ya + ft + 0.004, ym - mw - 0.004, z0 + ft + 0.004, z1 - ft - 0.004)
         mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ym + mw + 0.004, yb - ft - 0.004, z0 + ft + 0.004, z1 - ft - 0.004)
+    elif kind == "tall1f":
+        zt = z0 + (z1 - z0) * 0.68
+        ym = 0.5 * (ya + yb)
+        mg.box(grp + "_Frame", fmat, x0f + 0.005, x1f - 0.005, ya + ft + 0.004, yb - ft - 0.004, zt - 0.026, zt + 0.026)
+        mg.box(grp + "_Frame", fmat, x0f + 0.005, x1f - 0.005, ym - 0.024, ym + 0.024, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ya + ft + 0.004, ym - 0.028, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ym + 0.028, yb - ft - 0.004, z0 + ft + 0.004, zt - 0.030)
+        mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ya + ft + 0.004, yb - ft - 0.004, zt + 0.030, z1 - ft - 0.004)
     else:
-        xg = 0.5 * (x0f + x1f)
         mg.box(grp + "_Glass", "glass", xg - 0.009, xg + 0.009, ya + ft + 0.004, yb - ft - 0.004, z0 + ft + 0.004, z1 - ft - 0.004)
     if add_liner:
         xc_o = x_out - sgn * 0.21
@@ -756,8 +844,8 @@ def build_slabs_and_roofs(mg):
     # White TPO Roof Membrane Decks (strictly inset inside parapet walls at Z = 22.20..22.36)
     mg.prism_z("Roof_NW", "roof_tpo", poly_nw, Z_ROOF - 0.24, Z_ROOF)
     mg.prism_z("Roof_S", "roof_tpo", poly_s, Z_ROOF - 0.24, Z_ROOF)
-    # Skybridge roof (2F..6F)
-    mg.box("Roof_Bridge", "roof_tpo", 10.38, 15.77, -4.45, 5.40, Z_ROOF - 0.20, Z_ROOF)
+    # Skybridge roof (2F..6F — extends cleanly north to Y=5.76 to meet NW roof & Tower wall watertight, EXT-2!)
+    mg.box("Roof_Bridge", "roof_tpo", 10.38, 15.77, -4.45, 5.76, Z_ROOF - 0.20, Z_ROOF)
 
 
 def _add_vert_glass_bay_x(mg, grp, x_out, x_in, y0, y1, z_bot, z_top, sgn, has_spandrel_side=True):
@@ -1039,14 +1127,23 @@ def build_exterior_walls(mg):
         mg.box(f"Core_ElevWall_F{fi+1}", "precast", 8.85, 9.84, -10.45, -10.10, zf, zt)
         mg.box(f"Core_ElevWall_F{fi+1}", "precast", 5.66, 6.84, -10.45, -10.10, zf + 2.25, zt)
         mg.box(f"Core_ElevWall_F{fi+1}", "precast", 7.66, 8.84, -10.45, -10.10, zf + 2.25, zt)
-        # Brushed steel elevator doors & frames
+        # Brushed steel elevator doors, dark-bronze frames, stainless call panel & digital hall lanterns (INT-2)
         for ex0, ex1 in [(5.68, 6.82), (7.68, 8.82)]:
             mg.box(f"Core_ElevDoor_F{fi+1}", "hvac_metal", ex0, 0.5*(ex0+ex1)-0.008, -10.22, -10.14, zf + 0.01, zf + 2.22)
             mg.box(f"Core_ElevDoor_F{fi+1}", "hvac_metal", 0.5*(ex0+ex1)+0.008, ex1, -10.22, -10.14, zf + 0.01, zf + 2.22)
             mg.box(f"Core_ElevFrame_F{fi+1}", "dark_metal", ex0 - 0.04, ex0, -10.46, -10.08, zf, zf + 2.24)
             mg.box(f"Core_ElevFrame_F{fi+1}", "dark_metal", ex1, ex1 + 0.04, -10.46, -10.08, zf, zf + 2.24)
-    # Precast core roof & exposed stair tower roof cap (Z = 24.20..24.60)
+            # Digital floor indicator hall lantern above each elevator door
+            em = 0.5 * (ex0 + ex1)
+            mg.box(f"Core_ElevLant_F{fi+1}", "dark_metal", em - 0.22, em + 0.22, -10.095, -10.068, zf + 2.30, zf + 2.46)
+            mg.box(f"Core_ElevLantG_F{fi+1}", "screen_glow", em - 0.18, em + 0.18, -10.066, -10.056, zf + 2.33, zf + 2.43)
+        # Brushed stainless elevator call-button station on center pier (X=7.14..7.36)
+        mg.box(f"Core_ElevCall_F{fi+1}", "stainless", 7.14, 7.36, -10.095, -10.072, zf + 1.04, zf + 1.38)
+        mg.cyl(f"Core_ElevBtn_F{fi+1}", "led_emit", 7.25, -10.064, zf + 1.24, zf + 1.28, 0.018, segs=10)
+        mg.cyl(f"Core_ElevBtn_F{fi+1}", "led_emit", 7.25, -10.064, zf + 1.14, zf + 1.18, 0.018, segs=10)
+    # Precast core roof & exposed stair tower roof cap (Z = 24.20..24.60) + upper east closure above 6F ceiling (eliminates penthouse sky leak!)
     mg.box("Core_Roof_Cap", "precast", 4.55, 10.25, -15.30, -4.55, 24.20, 24.60)
+    mg.box("Core_Upper_E", "precast", 10.12, 10.24, -10.08, -4.65, 21.84, 24.19)
     # Exposed Glazed Switchback Stairwell Curtainwall (cleanly separated from Precast Core at Y=-10.10!)
     add_curtainwall_x(mg, "Core_Stair_GlassW", 4.63, -10.02, -4.64, 0.04, 24.18, 3, floor_zs=Z_FLOORS[1:], spandrel_h=0.28)
     add_curtainwall_y(mg, "Core_Stair_GlassN", -4.63, 4.74, 10.22, 0.04, 24.18, 3, floor_zs=Z_FLOORS[1:], spandrel_h=0.28)
@@ -1143,9 +1240,11 @@ def build_skybridge_and_angled_tower(mg):
             mg.box(f"Bridge_Slab_F{fi+1}", "precast", 10.38, 15.77, -4.55, 5.50, zf - 0.22, zf - 0.022)
     add_curtainwall_x(mg, "Bridge_Up_E", 15.82, -4.52, 5.47, 7.89, 22.18, 5, floor_zs=Z_FLOORS[3:], spandrel_h=0.40)
     add_curtainwall_x(mg, "Bridge_Up_W", 10.33, -4.52, 5.47, 7.89, 22.18, 5, floor_zs=Z_FLOORS[3:], spandrel_h=0.40)
-    # Skybridge roof parapet fascia (Z = 22.19..22.68)
-    mg.box("Bridge_Parapet_E", "champagne", 15.76, 15.92, -4.55, 5.50, 22.19, 22.68)
-    mg.box("Bridge_Parapet_W", "champagne", 10.23, 10.39, -4.55, 5.50, 22.19, 22.68)
+    # Skybridge roof parapet fascia (strictly disjoint from Bridge_Tower_Seal at Y=5.45 -> 0 SAT, EXT-2!)
+    mg.box("Bridge_Parapet_E", "champagne", 15.76, 15.92, -4.55, 5.44, 22.19, 22.68)
+    mg.box("Bridge_Parapet_W", "champagne", 10.23, 10.39, -4.55, 5.78, 22.19, 22.68)
+    # Solid watertight fascia bridge return closing the triangular gap between 6F Skybridge E parapet & angled Tower S wall (EXT-2!)
+    mg.box("Bridge_Tower_Seal", "champagne", 15.65, 16.05, 5.45, 6.16, 22.19, 22.68)
 
     # -------------------------------------------------------------------------
     # B. ANGLED 6-STORY PROJECTING GLASS SKY-LOUNGE TOWER (GIS v27..v30, sv_02, sv_12, G9)
@@ -1200,6 +1299,10 @@ def build_skybridge_and_angled_tower(mg):
     # Tower roof deck (white TPO) + cantilevered champagne roof cornice overhang (Z = 24.16..24.82, 18220_00_N59!)
     mg.rbox("Tower_Roof_TPO", "roof_tpo", TOWER_O, TOWER_U, TOWER_V, 0.15, TOWER_D - 0.15, 0.15, TOWER_W - 0.15, z_tw_top - 0.22, z_tw_top)
     mg.rbox("Tower_Cornice", "champagne", TOWER_O, TOWER_U, TOWER_V, -0.10, TOWER_D + 0.42, -0.22, TOWER_W + 0.22, z_tw_top + 0.01, z_tw_top + 0.65)
+    # Seal 6F Sky-Lounge interior back wall above 6F corridor ceiling (Z=21.78..23.92, strictly inside corner pilasters -> 0 SAT, EXT-2!)
+    mg.rbox("Tower_6F_BackSeal", "drywall", TOWER_O, TOWER_U, TOWER_V, 0.34, 0.48, 0.34, TOWER_W - 0.34, 21.78, z_tw_top - 0.24)
+    # Watertight champagne spandrel backing at exterior west face of 6F clerestory (cleanly between corner columns -> 0 SAT!)
+    mg.rbox("Tower_6F_WestCler", "champagne", TOWER_O, TOWER_U, TOWER_V, 0.04, 0.20, 0.34, TOWER_W - 0.34, 22.22, z_tw_top - 0.24)
     # 4 corner structural pilasters inside tower glass (strictly between F2 slab top 4.30 & Roof bottom 23.93 -> 0 SAT!)
     for cu, cv in [(0.18, 0.18), (TOWER_D - 0.18, 0.18), (TOWER_D - 0.18, TOWER_W - 0.18), (0.18, TOWER_W - 0.18)]:
         mg.rbox("Tower_CornerCols", "champagne", TOWER_O, TOWER_U, TOWER_V, cu - 0.14, cu + 0.14, cv - 0.14, cv + 0.14, 4.31, z_tw_top - 0.23)
@@ -1378,59 +1481,80 @@ def build_site_apron_and_signage(mg):
             bx = cx + 0.20 * math.cos(ang)
             mg.box("Site_Cafe", "dark_metal", bx - 0.02, bx + 0.02, cy - 0.20, cy + 0.20, 0.47, 0.84)
 
-    # Exterior Retail Storefront Signs Mounted Proudly on Courtyard Canopy Fascia (12 mm clear -> 0 SAT!)
-    mg.box("Ext_SignBox_CFA", "dark_metal", -22.2, -16.8, 4.78, 4.84, 3.74, 4.18)
+    # Iconic Dark-Bronze Overhead Louvered Pergola Canopy over West Wing South Courtyard Retail Patio (esri_z19_aerial_clean.png, EXT-4!)
+    pg_x0, pg_x1 = -25.00, 4.40
+    pg_y0, pg_y1 = 1.65, 4.74
+    # 6 Grounded square dark-bronze structural columns along south edge of patio (strictly atop baseplate -> 0 SAT!)
+    for px_c in [-24.85, -19.00, -13.15, -7.30, -1.45, 4.25]:
+        mg.box("Site_Perg_Col", "dark_metal", px_c - 0.09, px_c + 0.09, pg_y0 - 0.09, pg_y0 + 0.09, 0.065, 3.60)
+        mg.box("Site_Perg_Base", "dark_metal", px_c - 0.14, px_c + 0.14, pg_y0 - 0.14, pg_y0 + 0.14, 0.01, 0.06)
+    # Continuous longitudinal perimeter beams (front & back)
+    mg.box("Site_Perg_BeamF", "dark_metal", pg_x0, pg_x1, pg_y0 - 0.10, pg_y0 + 0.10, 3.605, 3.90)
+    mg.box("Site_Perg_BeamB", "dark_metal", pg_x0, pg_x1, pg_y1 - 0.10, pg_y1 + 0.06, 3.605, 3.90)
+    # End fascia rafters & dense parallel overhead architectural louvers every ~0.50 m
+    n_louv = 58
+    for li in range(n_louv + 1):
+        lx = pg_x0 + li * (pg_x1 - pg_x0) / n_louv
+        mg.box("Site_Perg_Louv", "dark_metal", lx - 0.032, lx + 0.032, pg_y0 + 0.11, pg_y1 - 0.11, 3.68, 3.87)
+
+    # Exterior Retail Storefront Signs Mounted Proudly Atop Courtyard Pergola Front Fascia Beam (100% unobstructed in ext_03, 0 SAT!)
+    mg.box("Ext_SignBox_CFA", "dark_metal", -22.2, -16.6, 1.58, 1.72, 3.908, 4.44)
     mg.quad_uv("Ext_Sign_CFA", "tex_cfa_sign",
-               (-22.15, 4.768, 3.76), (-16.85, 4.768, 3.76),
-               (-16.85, 4.768, 4.16), (-22.15, 4.768, 4.16))
-    mg.box("Ext_SignBox_JM", "dark_metal", -8.8, -3.4, 4.78, 4.84, 3.74, 4.18)
+               (-22.14, 1.568, 3.93), (-16.66, 1.568, 3.93),
+               (-16.66, 1.568, 4.42), (-22.14, 1.568, 4.42))
+    mg.box("Ext_SignBox_JM", "dark_metal", -8.8, -3.2, 1.58, 1.72, 3.908, 4.44)
     mg.quad_uv("Ext_Sign_JM", "tex_jm_sign",
-               (-8.75, 4.768, 3.76), (-3.45, 4.768, 3.76),
-               (-3.45, 4.768, 4.16), (-8.75, 4.768, 4.16))
+               (-8.74, 1.568, 3.93), (-3.26, 1.568, 3.93),
+               (-3.26, 1.568, 4.42), (-8.74, 1.568, 4.42))
 
 
 # ---------------------------------------------------------------------------
 # Reusable Interior Furniture, Fixtures & Hollow-Basin Vanity Primitives
 # ---------------------------------------------------------------------------
 def add_lounge_chair(mg, grp, cx, cy, z0, yaw_deg, mat_key="navy_fabric"):
-    """Sculpted grounded modern lounge armchair (matching G7 / G9!)."""
+    """Sculpted beveled modern lounge armchair with contoured angled back & rounded cushions (INT-4)."""
     a = math.radians(yaw_deg)
     u = Vector((math.cos(a), math.sin(a), 0.0))   # chair forward
     v = Vector((-math.sin(a), math.cos(a), 0.0))  # chair left
     o = Vector((cx, cy, z0))
-    # 4 short dark legs grounded at z0
-    for lu, lv in [(-0.30, -0.32), (0.30, -0.32), (0.30, 0.32), (-0.30, 0.32)]:
+    # 4 tapered grounded dark legs
+    for lu, lv in [(-0.29, -0.31), (0.29, -0.31), (0.29, 0.31), (-0.29, 0.31)]:
         p = o + u * lu + v * lv
-        mg.cyl(grp + "_Legs", "dark_metal", p.x, p.y, z0 + 0.002, z0 + 0.14, 0.025, segs=8)
-    # Seat cushion
-    mg.rbox(grp + "_Chair", mat_key, o, u, v, -0.36, 0.36, -0.38, 0.38, 0.14, 0.42)
-    # Backrest (thick tapered feel via 2 clean stacked tiers)
-    mg.rbox(grp + "_Chair", mat_key, o, u, v, -0.38, -0.20, -0.38, 0.38, 0.425, 0.84)
-    # Side armrests
-    mg.rbox(grp + "_Chair", mat_key, o, u, v, -0.19, 0.34, -0.40, -0.28, 0.425, 0.62)
-    mg.rbox(grp + "_Chair", mat_key, o, u, v, -0.19, 0.34, 0.28, 0.40, 0.425, 0.62)
+        mg.cyl(grp + "_Legs", "dark_metal", p.x, p.y, z0 + 0.002, z0 + 0.145, 0.020, segs=10, r_top=0.028)
+    # Beveled upholstered base deck + plush rounded seat cushion + seamless full-height contoured backrest (INT-4)
+    mg.rbox_bevel(grp + "_Chair", mat_key, o, u, v, -0.36, 0.36, -0.38, 0.38, 0.145, 0.28, bevel=0.025, segs=2)
+    mg.rbox_bevel(grp + "_Chair", mat_key, o, u, v, -0.20, 0.37, -0.285, 0.285, 0.285, 0.435, bevel=0.038, segs=2)
+    mg.rbox_bevel(grp + "_Chair", mat_key, o, u, v, -0.38, -0.21, -0.36, 0.36, 0.285, 0.85, bevel=0.044, segs=2)
+    # Rounded sculpted armrests meeting backrest cleanly without gaps
+    mg.rbox_bevel(grp + "_Chair", mat_key, o, u, v, -0.20, 0.34, -0.41, -0.295, 0.285, 0.63, bevel=0.032, segs=2)
+    mg.rbox_bevel(grp + "_Chair", mat_key, o, u, v, -0.20, 0.34, 0.295, 0.41, 0.285, 0.63, bevel=0.032, segs=2)
 
 
 def add_dining_set(mg, grp, cx, cy, z0, table_w=1.40, table_d=0.80, chair_mat="navy_fabric", top_mat="wood_oak", high_top=False):
-    """Grounded dining/study table with 4 curved-feel chairs or barstools."""
+    """Grounded dining/study table with beveled tabletop & contoured ergonomic café chairs/barstools (INT-3/INT-4)."""
     th = 1.04 if high_top else 0.74
     sh = 0.74 if high_top else 0.44
-    # Table base & top
-    mg.box(grp + "_TblBase", "dark_metal", cx - table_w * 0.36, cx - table_w * 0.28, cy - 0.22, cy + 0.22, z0 + 0.005, z0 + 0.03)
-    mg.box(grp + "_TblBase", "dark_metal", cx + table_w * 0.28, cx + table_w * 0.36, cy - 0.22, cy + 0.22, z0 + 0.005, z0 + 0.03)
-    mg.cyl(grp + "_TblLeg", "dark_metal", cx - table_w * 0.32, cy, z0 + 0.03, z0 + th - 0.04, 0.035, segs=10)
-    mg.cyl(grp + "_TblLeg", "dark_metal", cx + table_w * 0.32, cy, z0 + 0.03, z0 + th - 0.04, 0.035, segs=10)
-    mg.box(grp + "_TblTop", top_mat, cx - table_w * 0.5, cx + table_w * 0.5, cy - table_d * 0.5, cy + table_d * 0.5, z0 + th - 0.038, z0 + th)
-    # 4 chairs (2 per long side)
+    mg.box(grp + "_TblBase", "dark_metal", cx - table_w * 0.36, cx - table_w * 0.28, cy - 0.24, cy + 0.24, z0 + 0.005, z0 + 0.032)
+    mg.box(grp + "_TblBase", "dark_metal", cx + table_w * 0.28, cx + table_w * 0.36, cy - 0.24, cy + 0.24, z0 + 0.005, z0 + 0.032)
+    mg.cyl(grp + "_TblLeg", "dark_metal", cx - table_w * 0.32, cy, z0 + 0.032, z0 + th - 0.04, 0.034, segs=12)
+    mg.cyl(grp + "_TblLeg", "dark_metal", cx + table_w * 0.32, cy, z0 + 0.032, z0 + th - 0.04, 0.034, segs=12)
+    mg.box_bevel(grp + "_TblTop", top_mat, cx - table_w * 0.5, cx + table_w * 0.5, cy - table_d * 0.5, cy + table_d * 0.5, z0 + th - 0.040, z0 + th, bevel=0.012, segs=2)
     for sx in (-table_w * 0.28, table_w * 0.28):
         for sy_sgn in (-1.0, 1.0):
             chx = cx + sx
-            chy = cy + sy_sgn * (table_d * 0.5 + 0.32)
+            chy = cy + sy_sgn * (table_d * 0.5 + 0.33)
             for dx, dy in [(-0.17, -0.17), (0.17, -0.17), (0.17, 0.17), (-0.17, 0.17)]:
-                mg.cyl(grp + "_ChLeg", "dark_metal", chx + dx, chy + dy, z0 + 0.005, z0 + sh, 0.015, segs=6)
-            mg.box(grp + "_ChSeat", chair_mat, chx - 0.21, chx + 0.21, chy - 0.20, chy + 0.20, z0 + sh, z0 + sh + 0.045)
-            by = chy + sy_sgn * 0.19
-            mg.box(grp + "_ChBack", chair_mat, chx - 0.20, chx + 0.20, min(by - 0.02, by + 0.02), max(by - 0.02, by + 0.02), z0 + sh + 0.05, z0 + sh + 0.38)
+                mg.cyl(grp + "_ChLeg", "dark_metal", chx + dx, chy + dy, z0 + 0.005, z0 + sh, 0.015, segs=8)
+            # Horizontal footrest stretcher bar on high-top stools
+            if high_top:
+                mg.box(grp + "_ChLeg", "dark_metal", chx - 0.17, chx + 0.17, chy - 0.17, chy - 0.15, z0 + 0.24, z0 + 0.26)
+                mg.box(grp + "_ChLeg", "dark_metal", chx - 0.17, chx + 0.17, chy + 0.15, chy + 0.17, z0 + 0.24, z0 + 0.26)
+            # Contoured beveled seat & curved backrest shell + twin tubular backrest uprights
+            mg.box_bevel(grp + "_ChSeat", chair_mat, chx - 0.21, chx + 0.21, chy - 0.20, chy + 0.20, z0 + sh, z0 + sh + 0.055, bevel=0.018, segs=2)
+            by = chy + sy_sgn * 0.185
+            for bx_u in (-0.12, 0.12):
+                mg.cyl(grp + "_ChLeg", "dark_metal", chx + bx_u, by, z0 + sh + 0.055, z0 + sh + 0.22, 0.012, segs=8)
+            mg.box_bevel(grp + "_ChBack", chair_mat, chx - 0.21, chx + 0.21, by - 0.032, by + 0.032, z0 + sh + 0.14, z0 + sh + 0.38, bevel=0.016, segs=2)
 
 
 def add_recessed_vanity(mg, grp, cx, cy, z0, width, depth, wall_dir="+Y", n_sinks=1):
@@ -1594,10 +1718,14 @@ def build_floor1_interiors(mg):
 
     # Lobby Lounge Seating Group 1 (G7 foreground: Charcoal Rug + Navy & Burnt-Orange Armchairs + Blond Drum Table!)
     mg.box("F1_Lobby_Rug1", "carpet_dark", 13.8, 20.6, 12.2, 20.8, 0.005, 0.018)
-    # Blond-wood cylindrical coffee table + white cube tables (cleanly clear of chairs!)
-    mg.cyl("F1_Lobby_DrumTbl", "wood_oak", 17.2, 16.5, 0.02, 0.44, 0.56, segs=24)
-    mg.box("F1_Lobby_Cube1", "ceiling", 14.9, 15.6, 19.3, 20.0, 0.02, 0.44)
-    mg.box("F1_Lobby_Cube2", "ceiling", 18.8, 19.5, 13.0, 13.7, 0.02, 0.44)
+    # Blond-wood cylindrical coffee table + sleek oak-topped metal-frame side tables (no blank white cubes, INT-4!)
+    mg.cyl("F1_Lobby_DrumTbl", "wood_oak", 17.2, 16.5, 0.02, 0.44, 0.56, segs=28)
+    for sx0, sx1, sy0, sy1 in [(14.9, 15.6, 19.3, 20.0), (18.8, 19.5, 13.0, 13.7)]:
+        for lx in (sx0 + 0.04, sx1 - 0.04):
+            for ly in (sy0 + 0.04, sy1 - 0.04):
+                mg.box("F1_Lobby_SideL", "dark_metal", lx - 0.018, lx + 0.018, ly - 0.018, ly + 0.018, 0.02, 0.41)
+        mg.box_bevel("F1_Lobby_SideT", "wood_oak", sx0, sx1, sy0, sy1, 0.415, 0.455, bevel=0.010)
+        mg.box("F1_Lobby_SideS", "stone_counter", sx0 + 0.05, sx1 - 0.05, sy0 + 0.05, sy1 - 0.05, 0.14, 0.165)
     add_lounge_chair(mg, "F1_LobCh1", 15.6, 15.4, 0.019, 30, "navy_fabric")
     add_lounge_chair(mg, "F1_LobCh2", 18.8, 15.4, 0.019, 150, "navy_fabric")
     add_lounge_chair(mg, "F1_LobCh3", 17.2, 14.3, 0.019, 90, "navy_fabric")
@@ -1618,30 +1746,86 @@ def build_floor1_interiors(mg):
     mg.box("F1_Pool_Rail", "wood_walnut", px + 0.645, px + 0.76, py - 1.32, py + 1.32, 0.842, 0.895)
     mg.box("F1_Pool_Rail", "wood_walnut", px - 0.64, px + 0.64, py - 1.32, py - 1.205, 0.842, 0.895)
     mg.box("F1_Pool_Rail", "wood_walnut", px - 0.64, px + 0.64, py + 1.205, py + 1.32, 0.842, 0.895)
-    # Pool pockets & billiard balls + cue sticks resting on rail
+    # Pool pockets, full 15-ball rack + cue ball, 2 maple cue sticks & wall-mounted cue rack (INT-3!)
     for pkx in (px - 0.62, px + 0.62):
         for pky in (py - 1.18, py, py + 1.18):
-            mg.cyl("F1_Pool_Pkt", "dark_metal", pkx, pky, 0.866, 0.876, 0.055, segs=10)
-    for bx, by, bm in [(px, py - 0.45, "pillow"), (px - 0.06, py + 0.35, "cfa_red"), (px + 0.06, py + 0.35, "jm_navy"), (px, py + 0.45, "bed_gold")]:
-        mg.cyl("F1_Pool_Balls", bm, bx, by, 0.866, 0.916, 0.028, segs=10)
-    mg.box("F1_Pool_Cue", "wood_oak", px + 0.66, px + 0.70, py - 0.75, py + 0.65, 0.896, 0.914)
+            mg.cyl("F1_Pool_Pkt", "dark_metal", pkx, pky, 0.866, 0.882, 0.068, segs=12)
+    # Cue ball + crisp 10-ball triangle rack
+    mg.cyl("F1_Pool_Balls", "pillow", px, py - 0.55, 0.866, 0.916, 0.028, segs=10)
+    b_mats = ["cfa_red", "jm_navy", "bed_gold", "orange_fabric", "dark_metal", "teal", "cfa_red", "jm_navy", "bed_gold", "orange_fabric"]
+    bi = 0
+    for row in range(4):
+        for col_i in range(row + 1):
+            bx = px + (col_i - row * 0.5) * 0.062
+            by = py + 0.30 + row * 0.058
+            mg.cyl("F1_Pool_Balls", b_mats[bi % len(b_mats)], bx, by, 0.866, 0.916, 0.028, segs=10)
+            bi += 1
+    mg.cyl("F1_Pool_Cue", "wood_oak", px + 0.69, py - 0.55, 0.90, 0.92, 0.012, segs=8)
+    mg.box("F1_Pool_Cue", "wood_oak", px + 0.66, px + 0.70, py - 0.85, py + 0.75, 0.898, 0.916)
+    mg.box("F1_Pool_Cue", "wood_oak", px - 0.70, px - 0.66, py - 0.70, py + 0.85, 0.898, 0.916)
+    # Wall-mounted walnut cue rack w/ 4 vertical cues on Teal wall (X = 11.10, Y = 29.5..30.6)
+    mg.box("F1_Pool_Rack", "wood_walnut", 11.09, 11.16, 29.40, 30.60, 0.85, 2.25)
+    for cy_r in [29.62, 29.88, 30.14, 30.40]:
+        mg.cyl("F1_Pool_RCue", "wood_oak", 11.18, cy_r, 0.90, 2.22, 0.013, segs=8)
     add_lounge_chair(mg, "F1_GameCh1", 15.1, 27.6, 0.019, 45, "orange_fabric")
     add_lounge_chair(mg, "F1_GameCh2", 19.3, 27.6, 0.019, 135, "navy_fabric")
 
-    # Signature Blue-and-White Patterned Ceramic Tile Kitchen Wall (Y = 38.65, X = 13.6..20.8, G7 back wall!)
+    # Signature Blue-and-White Patterned Ceramic Tile Kitchen Wall with Dark-Bronze Trim Frame (G7, INT-3!)
     mg.box("F1_Kit_BackWall", "drywall", 11.10, 22.15, 38.70, 38.92, 0.005, 3.74)
     mg.quad_uv("F1_Kit_BlueTile", "tex_lobby_tile",
-               (13.60, 38.685, 0.96), (20.80, 38.685, 0.96),
-               (20.80, 38.685, 3.55), (13.60, 38.685, 3.55))
-    # Back counter + Kitchen Bar Island + 3 Warm Dome Pendant Lamps (G7!)
-    mg.box("F1_Kit_BackCab", "wood_walnut", 13.60, 20.80, 37.95, 38.68, 0.005, 0.90)
-    mg.box("F1_Kit_BackTop", "stone_counter", 13.55, 20.85, 37.90, 38.68, 0.905, 0.955)
+               (13.60, 38.682, 0.96), (20.80, 38.682, 0.96),
+               (20.80, 38.682, 3.55), (13.60, 38.682, 3.55))
+    # Crisp dark-metal edge trim framing all 4 edges of tile wall (int_p06!)
+    mg.box("F1_Kit_TileTr", "dark_metal", 13.55, 13.60, 38.66, 38.698, 0.96, 3.58)
+    mg.box("F1_Kit_TileTr", "dark_metal", 20.80, 20.85, 38.66, 38.698, 0.96, 3.58)
+    mg.box("F1_Kit_TileTr", "dark_metal", 13.55, 20.85, 38.66, 38.698, 3.55, 3.60)
+    # Full-height Stainless Double-Door Refrigerator left of tile wall (X = 12.10..13.25, Y = 37.82..38.66, INT-3!)
+    mg.box("F1_Kit_Fridge", "stainless", 12.10, 13.25, 37.85, 38.66, 0.005, 2.08)
+    mg.box("F1_Kit_FrDrL", "stainless", 12.12, 12.66, 37.80, 37.845, 0.08, 2.04)
+    mg.box("F1_Kit_FrDrR", "stainless", 12.69, 13.23, 37.80, 37.845, 0.08, 2.04)
+    mg.box("F1_Kit_FrHdl", "chrome", 12.60, 12.63, 37.75, 37.795, 0.95, 1.55)
+    mg.box("F1_Kit_FrHdl", "chrome", 12.72, 12.75, 37.75, 37.795, 0.95, 1.55)
+    mg.box("F1_Kit_FrIce", "dark_metal", 12.26, 12.50, 37.79, 37.802, 1.12, 1.48)
+    # Articulated Back Counter (Y = 37.95..38.68) with Built-In Range, Over-Range Microwave, TRUE Recessed Stainless Sink & Oak Doors!
+    # Left & Right cabinets leaving center stove bay X = 18.0..18.90 and sink bay X = 15.2..16.2
+    mg.box("F1_Kit_BackCab", "wood_walnut", 13.60, 18.00, 37.95, 38.68, 0.005, 0.72)
+    mg.box("F1_Kit_BackCab", "wood_walnut", 13.60, 15.20, 37.95, 38.68, 0.725, 0.90)
+    mg.box("F1_Kit_BackCab", "wood_walnut", 16.20, 18.00, 37.95, 38.68, 0.725, 0.90)
+    mg.box("F1_Kit_BackCab", "wood_walnut", 18.90, 20.80, 37.95, 38.68, 0.005, 0.90)
+    # Punched stone countertop around recessed stainless sink [15.28..16.12, 38.06..38.54]
+    mg.box("F1_Kit_BackTop", "stone_counter", 13.55, 15.27, 37.90, 38.68, 0.905, 0.955)
+    mg.box("F1_Kit_BackTop", "stone_counter", 16.13, 18.00, 37.90, 38.68, 0.905, 0.955)
+    mg.box("F1_Kit_BackTop", "stone_counter", 15.28, 16.12, 37.90, 38.06, 0.905, 0.955)
+    mg.box("F1_Kit_BackTop", "stone_counter", 15.28, 16.12, 38.54, 38.68, 0.905, 0.955)
+    mg.box("F1_Kit_BackTop", "stone_counter", 18.90, 20.85, 37.90, 38.68, 0.905, 0.955)
+    # TRUE 3D Recessed Stainless Kitchen Sink + Curved Chrome Gooseneck Faucet
+    mg.box("F1_Kit_Sink", "stainless", 15.28, 16.12, 38.06, 38.54, 0.73, 0.755)
+    mg.box("F1_Kit_Sink", "stainless", 15.28, 15.31, 38.06, 38.54, 0.756, 0.95)
+    mg.box("F1_Kit_Sink", "stainless", 16.09, 16.12, 38.06, 38.54, 0.756, 0.95)
+    mg.box("F1_Kit_Sink", "stainless", 15.312, 16.088, 38.06, 38.09, 0.756, 0.95)
+    mg.box("F1_Kit_Sink", "stainless", 15.312, 16.088, 38.51, 38.54, 0.756, 0.95)
+    mg.cyl("F1_Kit_Faucet", "chrome", 15.70, 38.60, 0.956, 1.24, 0.016, segs=10)
+    mg.box("F1_Kit_Faucet", "chrome", 15.685, 15.715, 38.36, 38.60, 1.23, 1.255)
+    mg.cyl("F1_Kit_Faucet", "chrome", 15.70, 38.37, 1.15, 1.23, 0.013, segs=10)
+    # Built-in Stainless Range/Cooktop (X = 18.02..18.88) + Over-Range Microwave (Z = 1.65..2.08)!
+    mg.box("F1_Kit_Range", "stainless", 18.02, 18.88, 37.92, 38.66, 0.005, 0.93)
+    mg.box("F1_Kit_Cooktop", "dark_metal", 18.05, 18.85, 37.96, 38.60, 0.935, 0.96)
+    mg.box("F1_Kit_OvenW", "dark_metal", 18.14, 18.76, 37.90, 37.92, 0.26, 0.74)
+    mg.box("F1_Kit_OvenH", "chrome", 18.14, 18.76, 37.86, 37.89, 0.77, 0.80)
+    mg.box("F1_Kit_Micro", "stainless", 18.02, 18.88, 38.18, 38.66, 1.65, 2.08)
+    mg.box("F1_Kit_MicroW", "dark_metal", 18.08, 18.66, 38.165, 38.18, 1.71, 2.02)
+    # Articulated Oak Cabinet Doors + Chrome Pulls on Bar Island (X = 14.50..19.90, Y = 35.60..36.50)!
     mg.box("F1_Kit_IslCab", "wood_walnut", 14.50, 19.90, 35.60, 36.50, 0.005, 0.92)
-    mg.box("F1_Kit_IslTop", "stone_counter", 14.40, 20.00, 35.48, 36.62, 0.925, 0.975)
+    for di in range(8):
+        da = 14.56 + di * 0.66
+        db = da + 0.62
+        mg.box("F1_Kit_IslDr", "wood_oak", da, db, 35.565, 35.595, 0.10, 0.88)
+        mg.box("F1_Kit_IslHdl", "chrome", 0.5 * (da + db) - 0.01, 0.5 * (da + db) + 0.01, 35.535, 35.56, 0.70, 0.82)
+    mg.box_bevel("F1_Kit_IslTop", "stone_counter", 14.40, 20.00, 35.48, 36.62, 0.925, 0.975, bevel=0.010)
     for px_p in [15.6, 17.2, 18.8]:
         mg.cyl("F1_Kit_PendCord", "dark_metal", px_p, 36.05, 2.55, 3.74, 0.012, segs=8)
-        mg.cyl("F1_Kit_PendShade", "ceiling", px_p, 36.05, 2.30, 2.55, 0.22, segs=16, r_top=0.07)
-        mg.cyl("F1_Kit_PendBulb", "led_emit", px_p, 36.05, 2.28, 2.34, 0.09, segs=12)
+        mg.cyl("F1_Kit_PendShade", "ceiling", px_p, 36.05, 2.30, 2.55, 0.22, segs=20, r_top=0.07)
+        mg.cyl("F1_Kit_PendBulb", "led_emit", px_p, 36.05, 2.28, 2.34, 0.09, segs=14)
 
     # 1F Mailroom & Laundry Room (Y = 39.20..48.80, west of North Stairwell B)
     mg.box("F1_Mail_WallE", "drywall", 10.15, 10.35, 39.20, 48.80, 0.005, 3.74)
@@ -1671,10 +1855,25 @@ def build_floor1_interiors(mg):
     mg.box("F1_CFA_Counter", "wood_oak", -28.20, -13.40, 14.05, 14.95, 0.005, 0.96)
     mg.box("F1_CFA_CTop", "stone_counter", -28.28, -13.32, 13.95, 15.05, 0.965, 1.02)
     mg.box("F1_CFA_RedBand", "cfa_red", -28.20, -13.40, 13.99, 14.04, 0.72, 0.94)
-    # 3 POS cash registers & warm kitchen prep islands behind counter
+    # 3 Articulated Touchscreen POS Terminals + Card Readers + Stainless Kitchen Prep & Fryer Hood + Drink Fountain (INT-3!)
     for rx in [-25.5, -21.0, -16.5]:
-        mg.box("F1_CFA_POS", "dark_metal", rx - 0.22, rx + 0.22, 14.25, 14.65, 1.025, 1.38)
-    mg.box("F1_CFA_Prep", "hvac_metal", -27.5, -14.0, 16.40, 17.40, 0.005, 0.94)
+        mg.box("F1_CFA_POSBase", "dark_metal", rx - 0.14, rx + 0.14, 14.32, 14.56, 1.025, 1.06)
+        mg.cyl("F1_CFA_POSNeck", "dark_metal", rx, 14.48, 1.06, 1.24, 0.028, segs=8)
+        mg.box("F1_CFA_POSScr", "dark_metal", rx - 0.22, rx + 0.22, 14.42, 14.48, 1.22, 1.50)
+        mg.box("F1_CFA_POSGlow", "screen_glow", rx - 0.19, rx + 0.19, 14.405, 14.418, 1.25, 1.47)
+        mg.box("F1_CFA_POSCard", "dark_metal", rx + 0.26, rx + 0.36, 14.12, 14.24, 1.025, 1.14)
+    # Stainless kitchen prep line + rear fry hood behind menu wall (keeps all 3 digital menu boards 100% unobstructed!) + pass-through shelf
+    mg.box("F1_CFA_Prep", "stainless", -27.5, -14.0, 16.40, 17.40, 0.005, 0.94)
+    mg.box("F1_CFA_Hood", "stainless", -26.8, -14.8, 18.10, 19.45, 2.35, 3.25)
+    mg.box("F1_CFA_Shelf", "stainless", -25.0, -16.0, 14.70, 15.02, 1.38, 1.42)
+    # Chick-fil-A Beverage Fountain & Condiment/Trash Island along right wall (X = -13.2..-12.1)
+    mg.box("F1_CFA_Base", "baseboard", -12.09, -12.065, 6.00, 17.78, 0.005, 0.12)
+    mg.box("F1_CFA_DrinkCab", "wood_walnut", -13.10, -12.12, 11.80, 13.60, 0.005, 0.94)
+    mg.box("F1_CFA_DrinkTop", "stone_counter", -13.16, -12.10, 11.76, 13.64, 0.945, 0.99)
+    mg.box("F1_CFA_Fount", "stainless", -12.95, -12.20, 12.10, 13.30, 0.995, 1.78)
+    mg.box("F1_CFA_FountHdr", "cfa_red", -12.97, -12.952, 12.14, 13.26, 1.48, 1.74)
+    for dy_v in [12.30, 12.50, 12.70, 12.90, 13.10]:
+        mg.cyl("F1_CFA_Valve", "dark_metal", -12.96, dy_v, 1.24, 1.38, 0.025, segs=8)
     # Crisp packed RGBA Chick-fil-A Logo Sign & Illuminated Digital Menu Boards!
     mg.quad_uv("F1_CFA_LogoQuad", "tex_cfa_sign",
                (-24.2, 13.78, 3.04), (-17.6, 13.78, 3.04),
@@ -1688,19 +1887,48 @@ def build_floor1_interiors(mg):
     for tx in [-27.5, -23.5, -19.5, -15.5]:
         for ty in [8.2, 11.4]:
             add_dining_set(mg, "F1_CFA_Tbl", tx, ty, 0.001, 1.45, 0.80, "cfa_red", "wood_oak", high_top=False)
-    # Condiment & waste station
-    mg.box("F1_CFA_Waste", "wood_walnut", -13.2, -12.2, 9.2, 11.6, 0.005, 1.08)
+    # Articulated Condiment & Dual Trash/Tray Station (not a blank brown block!)
+    mg.box("F1_CFA_Waste", "wood_walnut", -13.10, -12.12, 8.80, 11.20, 0.005, 1.04)
+    mg.box("F1_CFA_WTop", "stone_counter", -13.16, -12.10, 8.76, 11.24, 1.045, 1.09)
+    mg.box("F1_CFA_WFlap1", "dark_metal", -13.12, -13.102, 9.05, 9.75, 0.62, 0.96)
+    mg.box("F1_CFA_WFlap2", "dark_metal", -13.12, -13.102, 10.20, 10.90, 0.62, 0.96)
 
     # --- B. JERSEY MIKE'S SUBS (X = -11.86..5.28, Y = 5.82..22.48) ---
     mg.box("F1_JM_BackWall", "drywall", -11.82, 5.25, 17.80, 18.02, 0.005, 3.74)
+    mg.box("F1_JM_Base", "baseboard", -11.855, -11.825, 6.00, 17.78, 0.005, 0.12)
     mg.box("F1_JM_Soffit", "jm_navy", -10.50, 3.80, 13.80, 15.20, 2.95, 3.74)
-    # Sub-making line counter + glass sneeze guard + slicer station
+    # Sub-making line counter + crystal-clear glass sneeze guard + stainless cold-well & articulated vintage meat slicer (INT-3!)
     mg.box("F1_JM_Counter", "wood_oak", -10.20, 3.40, 14.05, 15.05, 0.005, 0.96)
     mg.box("F1_JM_CTop", "stone_counter", -10.28, 3.48, 13.95, 15.12, 0.965, 1.02)
-    mg.box("F1_JM_SneezeG", "glass_clear", -9.60, 0.80, 14.04, 14.07, 1.03, 1.52)
-    mg.box("F1_JM_SneezeTop", "glass_clear", -9.60, 0.80, 14.04, 14.48, 1.525, 1.55)
-    mg.box("F1_JM_Slicer", "cfa_red", -7.50, -6.70, 14.30, 14.85, 1.025, 1.42)
-    mg.box("F1_JM_Prep", "hvac_metal", -9.80, 3.00, 16.40, 17.40, 0.005, 0.94)
+    # Recessed stainless cold-well w/ colorful sub topping pans (lettuce, tomato, cheese, deli meats)
+    mg.box("F1_JM_Well", "stainless", -5.80, 0.40, 14.16, 14.92, 1.022, 1.09)
+    pan_mats = ["foliage", "cfa_red", "bed_gold", "pillow", "coral", "foliage", "bed_gold", "cfa_red"]
+    for pi_m, pm in enumerate(pan_mats):
+        px0 = -5.68 + pi_m * 0.74
+        mg.box("F1_JM_Pan", pm, px0, px0 + 0.62, 14.24, 14.84, 1.092, 1.125)
+    # Oil & vinegar bottles + POS register at checkout end (X = 1.6..3.2)
+    mg.cyl("F1_JM_Bottle1", "bed_gold", 0.75, 14.45, 1.025, 1.28, 0.036, segs=10)
+    mg.cyl("F1_JM_Bottle2", "wood_walnut", 0.92, 14.45, 1.025, 1.28, 0.036, segs=10)
+    mg.box("F1_JM_POSBase", "dark_metal", 2.00, 2.40, 14.32, 14.58, 1.025, 1.07)
+    mg.box("F1_JM_POSScr", "dark_metal", 1.98, 2.42, 14.42, 14.48, 1.18, 1.48)
+    mg.box("F1_JM_POSGlow", "screen_glow", 2.01, 2.39, 14.405, 14.418, 1.21, 1.45)
+    # Crystal-clear thin-sheet glass sneeze guard with chrome stanchions
+    mg.box("F1_JM_SneezeG", "glass_clear", -9.60, 0.80, 14.04, 14.055, 1.03, 1.50)
+    mg.box("F1_JM_SneezeTop", "glass_clear", -9.60, 0.80, 14.04, 14.46, 1.508, 1.522)
+    for sx_s in [-9.55, -6.10, -2.65, 0.75]:
+        mg.cyl("F1_JM_Stanch", "chrome", sx_s, 14.06, 1.025, 1.52, 0.015, segs=8)
+    # Articulated Stainless & Red Vintage Commercial Deli Meat Slicer (replaces solid red brick, INT-3!)
+    mg.box("F1_JM_SlicBase", "cfa_red", -7.52, -6.78, 14.32, 14.84, 1.025, 1.14)
+    mg.cyl("F1_JM_SlicBlade", "stainless", -7.15, 14.62, 1.15, 1.46, 0.16, segs=20)
+    mg.box("F1_JM_SlicGuard", "chrome", -7.36, -6.94, 14.46, 14.54, 1.16, 1.44)
+    mg.box("F1_JM_SlicCarr", "stainless", -7.42, -7.10, 14.36, 14.56, 1.18, 1.38)
+    # Back-line stainless bread oven, proofing rack & prep counter + Coca-Cola Freestyle drink station
+    mg.box("F1_JM_Prep", "stainless", -9.80, 3.00, 16.40, 17.40, 0.005, 0.94)
+    mg.box("F1_JM_Oven", "stainless", -8.80, -6.20, 16.50, 17.60, 0.95, 2.02)
+    mg.box("F1_JM_OvenW", "dark_metal", -8.65, -6.35, 16.48, 16.50, 1.15, 1.82)
+    mg.box("F1_JM_DrinkCab", "wood_oak", 4.10, 5.18, 11.40, 13.40, 0.005, 0.94)
+    mg.box("F1_JM_DrinkM", "cfa_red", 4.24, 5.08, 11.80, 12.90, 0.945, 1.76)
+    mg.box("F1_JM_DrinkSc", "screen_glow", 4.22, 4.238, 12.05, 12.65, 1.30, 1.66)
     # Crisp packed RGBA Jersey Mike's Logo Sign & Menu Boards!
     mg.quad_uv("F1_JM_LogoQuad", "tex_jm_sign",
                (-6.8, 13.78, 3.04), (0.2, 13.78, 3.04),
@@ -1742,29 +1970,46 @@ def build_floor1_interiors(mg):
     # Leave wide central corridor opening at X = 12.2..14.6!
     mg.box("F1_ES_CorrW", "drywall", 11.40, 11.58, -46.25, -27.28, 0.005, 3.74)
     mg.box("F1_ES_CorrE", "drywall", 14.60, 14.78, -46.25, -27.28, 0.005, 3.74)
-    # 2 Quiet Study Rooms on East side (aligned on solid brick piers between tall 1F windows!)
+    # 2 Brightly Lit & Furnished Quiet Study Rooms on East side (Y = -27.3..-48.5, fixes pitch-black int_p05, INT-2!)
     mg.box("F1_ES_StudyDiv", "drywall", 14.80, 22.06, -34.85, -34.70, 0.005, 3.74)
     add_dining_set(mg, "F1_StudyTbl1", 18.4, -31.2, 0.001, 2.20, 1.00, "charcoal_leather", "wood_oak", high_top=False)
-    add_dining_set(mg, "F1_StudyTbl2", 18.4, -38.8, 0.001, 2.20, 1.00, "charcoal_leather", "wood_oak", high_top=False)
-    # 1F Multi-Fixture Public Restroom on West side (X = 5.42..11.38, Y = -38.5..-27.3)
+    add_dining_set(mg, "F1_StudyTbl2", 18.4, -38.8, 0.001, 2.20, 1.00, "navy_fabric", "wood_oak", high_top=False)
+    add_dining_set(mg, "F1_StudyTbl3", 18.4, -44.2, 0.001, 2.20, 1.00, "orange_fabric", "wood_oak", high_top=False)
+    # Study Room recessed ceiling LED troffers, glass whiteboard, bookcase & continuous baseboards (int_p05!)
+    for sy_l in [-31.2, -38.8, -44.2]:
+        mg.box("F1_Study_Troff", "led_emit", 17.6, 19.2, sy_l - 0.30, sy_l + 0.30, 3.742, 3.758)
+    mg.box("F1_Study_WBFr", "champagne", 14.80, 14.84, -40.8, -37.2, 1.15, 2.35)
+    mg.box("F1_Study_WB", "ceiling", 14.842, 14.86, -40.74, -37.26, 1.19, 2.31)
+    mg.box("F1_Study_Base", "baseboard", 14.79, 14.815, -48.45, -34.88, 0.005, 0.11)
+    # 1F Multi-Fixture Public Restroom on West side (X = 5.42..11.38, Y = -38.5..-27.3, INT-3!)
     mg.box("F1_Bath_WallS", "drywall", 5.42, 11.38, -38.55, -38.40, 0.005, 3.74)
-    # Ceramic tile wainscot along East & South restroom walls + vanity sconce + ceiling LED troffers
+    # Ceramic tile wainscot & cove baseboard wrapping ALL walls cleanly (seals right-stall floor seam in int_12!)
     mg.box("F1_Bath_WainE", "bath_wall", 11.34, 11.39, -38.38, -27.32, 0.005, 1.35)
     mg.box("F1_Bath_WainS", "bath_wall", 5.44, 11.33, -38.39, -38.34, 0.005, 1.35)
+    mg.box("F1_Bath_WainW", "bath_wall", 5.392, 5.432, -38.38, -32.80, 0.005, 1.35)
     mg.box("F1_Bath_Sconce", "led_emit", 11.24, 11.34, -33.90, -31.70, 2.12, 2.20)
     for by_l in [-30.0, -33.5, -36.5]:
         mg.box("F1_Bath_Troff", "led_emit", 8.40, 9.60, by_l - 0.25, by_l + 0.25, 3.742, 3.758)
-    # Dual-sink recessed hollow porcelain vanity along East restroom wall (X = 11.02, facing -X)
+    # Dual-sink recessed hollow porcelain vanity + chrome soap dispensers + towel dispenser + stainless waste bin (INT-3!)
     add_recessed_vanity(mg, "F1_Bath_Van", 11.02, -32.8, 0.001, 2.60, 0.62, wall_dir="+X", n_sinks=2)
-    # 3 Toilet stalls with grounded steel pilasters (Z = 0.005..2.12!) & chrome hardware
+    for sy_s in [-32.0, -33.6]:
+        mg.cyl("F1_Bath_Soap", "chrome", 11.16, sy_s, 0.855, 1.00, 0.032, segs=10)
+    mg.box("F1_Bath_Towel", "stainless", 11.18, 11.33, -30.90, -30.50, 1.18, 1.62)
+    mg.box("F1_Bath_Trash", "stainless", 10.95, 11.33, -30.92, -30.48, 0.005, 0.68)
+    # 3 Toilet stalls with grounded steel pilasters (front stall door swung ajar 45 deg showing porcelain WC inside, INT-3!)
     for si, sy in enumerate([-34.0, -35.6, -37.2]):
         add_toilet_fixture(mg, f"F1_Bath_WC{si}", 5.95, sy, 0.001, face_dir="+X")
-        mg.box(f"F1_Bath_Stall{si}", "champagne", 5.48, 7.26, sy - 0.78, sy - 0.74, 0.30, 2.05)
-        # Grounded floor-to-head steel pilaster between stall doors
+        mg.box(f"F1_Bath_Stall{si}", "champagne", 5.44, 7.26, sy - 0.78, sy - 0.74, 0.30, 2.05)
         mg.box(f"F1_Bath_Pil{si}", "champagne", 7.27, 7.37, sy - 0.84, sy - 0.68, 0.005, 2.10)
-        mg.box(f"F1_Bath_StallDr{si}", "champagne", 7.30, 7.34, sy - 0.66, sy + 0.64, 0.30, 2.05)
-        mg.box(f"F1_Bath_Latch{si}", "chrome", 7.345, 7.37, sy + 0.45, sy + 0.56, 1.02, 1.08)
-    mg.box("F1_Bath_StallN", "champagne", 5.48, 7.26, -33.26, -33.22, 0.30, 2.05)
+        if si == 0:
+            # Front stall door ajar ~40 deg inward so porcelain toilet is visible in int_12!
+            u_d = Vector((-math.cos(math.radians(40)), math.sin(math.radians(40)), 0.0))
+            v_d = Vector((-math.sin(math.radians(40)), -math.cos(math.radians(40)), 0.0))
+            mg.rbox("F1_Bath_StallDr0", "champagne", Vector((7.32, sy - 0.66, 0.0)), u_d, v_d, 0.0, 1.24, -0.02, 0.02, 0.30, 2.05)
+        else:
+            mg.box(f"F1_Bath_StallDr{si}", "champagne", 7.30, 7.34, sy - 0.66, sy + 0.64, 0.30, 2.05)
+            mg.box(f"F1_Bath_Latch{si}", "chrome", 7.345, 7.37, sy + 0.45, sy + 0.56, 1.02, 1.08)
+    mg.box("F1_Bath_StallN", "champagne", 5.44, 7.26, -33.26, -33.22, 0.30, 2.05)
     mg.box("F1_Bath_PilN", "champagne", 7.27, 7.37, -33.32, -33.16, 0.005, 2.10)
 
 
@@ -1919,8 +2164,18 @@ def build_sky_lounges_and_bridges(mg):
         # Sage-Green TV Accent Wall sealing ALL the way to Tower_Glass_N (u=0.50..5.10 -> ZERO raw exterior brick indoors!)
         mg.rbox(f"SkyL_F{fl}_SageW", "sage", TOWER_O, TOWER_U, TOWER_V, 0.50, 5.10, 7.36, 7.56, zf + 0.005, z_ceil - 0.01)
         mg.rbox(f"SkyL_F{fl}_Base", "baseboard", TOWER_O, TOWER_U, TOWER_V, 0.50, 5.10, 7.33, 7.355, zf + 0.005, zf + 0.11)
-        # White media bench & Mounted Flat-Screen TV showing Purdue Gateway Arch (G9!)
-        mg.rbox(f"SkyL_F{fl}_TVBench", "ceiling", TOWER_O, TOWER_U, TOWER_V, 1.85, 2.95, 6.80, 7.32, zf + 0.005, zf + 0.48)
+        # Articulated Walnut & Oak Media Credenza (replaces blank white block, INT-4!) & Mounted Flat-Screen TV (G9!)
+        for lu_c in (1.76, 3.04):
+            for lv_c in (6.84, 7.26):
+                p_cl = tw_pt(lu_c, lv_c, 0.0)
+                mg.cyl(f"SkyL_F{fl}_TVLegs", "dark_metal", p_cl.x, p_cl.y, zf + 0.005, zf + 0.115, 0.020, segs=8)
+        mg.rbox(f"SkyL_F{fl}_TVBench", "wood_walnut", TOWER_O, TOWER_U, TOWER_V, 1.70, 3.10, 6.80, 7.32, zf + 0.12, zf + 0.50)
+        for ci_d in range(3):
+            ua_d = 1.74 + ci_d * 0.45
+            ub_d = ua_d + 0.41
+            mg.rbox(f"SkyL_F{fl}_TVDoor", "wood_oak", TOWER_O, TOWER_U, TOWER_V, ua_d, ub_d, 6.77, 6.795, zf + 0.16, zf + 0.46)
+            mg.rbox(f"SkyL_F{fl}_TVPull", "chrome", TOWER_O, TOWER_U, TOWER_V, 0.5*(ua_d+ub_d)-0.04, 0.5*(ua_d+ub_d)+0.04, 6.75, 6.768, zf + 0.40, zf + 0.42)
+        mg.rbox_bevel(f"SkyL_F{fl}_TVTop", "stone_counter", TOWER_O, TOWER_U, TOWER_V, 1.68, 3.12, 6.78, 7.33, zf + 0.505, zf + 0.54, bevel=0.008)
         mg.rbox(f"SkyL_F{fl}_TVFrame", "dark_metal", TOWER_O, TOWER_U, TOWER_V, 1.50, 3.30, 7.26, 7.34, zf + 1.32, zf + 2.34)
         p0 = tw_pt(1.56, 7.25, zf + 1.38)
         p1 = tw_pt(3.24, 7.25, zf + 1.38)
@@ -1930,22 +2185,28 @@ def build_sky_lounges_and_bridges(mg):
 
         # 2 High-Top Pub Study Tables & Curved Black Barstools lined along East Glass Curtainwall (u = 5.45, G9!)
         for dv in (2.25, 5.45):
-            # Table top & twin pedestal legs (cleanly 1.2 m clear of east glass u=7.00 -> 0 blocked glazing!)
-            mg.rbox(f"SkyL_F{fl}_PubTop", "wood_oak", TOWER_O, TOWER_U, TOWER_V, 5.15, 5.85, dv - 1.05, dv + 1.05, zf + 1.02, zf + 1.06)
+            # Beveled oak tabletop & twin pedestal legs (cleanly 1.2 m clear of east glass u=7.00 -> 0 blocked glazing!)
+            mg.rbox_bevel(f"SkyL_F{fl}_PubTop", "wood_oak", TOWER_O, TOWER_U, TOWER_V, 5.15, 5.85, dv - 1.05, dv + 1.05, zf + 1.02, zf + 1.06, bevel=0.010)
             for sv in (-0.70, 0.70):
                 p = tw_pt(5.50, dv + sv, 0.0)
-                mg.cyl(f"SkyL_F{fl}_PubLeg", "dark_metal", p.x, p.y, zf + 0.005, zf + 1.02, 0.032, segs=8)
-                mg.cyl(f"SkyL_F{fl}_PubFt", "dark_metal", p.x, p.y, zf + 0.005, zf + 0.03, 0.22, segs=10)
-            # 3 barstools facing east panoramic view
+                mg.cyl(f"SkyL_F{fl}_PubLeg", "dark_metal", p.x, p.y, zf + 0.032, zf + 1.02, 0.032, segs=10)
+                mg.cyl(f"SkyL_F{fl}_PubFt", "dark_metal", p.x, p.y, zf + 0.005, zf + 0.03, 0.22, segs=14)
+            # 3 contoured barstools facing east panoramic view
             for sv in (-0.72, 0.0, 0.72):
                 p = tw_pt(4.82, dv + sv, 0.0)
-                mg.cyl(f"SkyL_F{fl}_Stool", "dark_metal", p.x, p.y, zf + 0.005, zf + 0.72, 0.025, segs=8)
-                mg.cyl(f"SkyL_F{fl}_Stool", "charcoal_leather", p.x, p.y, zf + 0.72, zf + 0.77, 0.19, segs=12)
-                mg.rbox(f"SkyL_F{fl}_StoolB", "charcoal_leather", TOWER_O, TOWER_U, TOWER_V, 4.63, 4.68, dv + sv - 0.17, dv + sv + 0.17, zf + 0.78, zf + 1.02)
+                mg.cyl(f"SkyL_F{fl}_StoolBase", "dark_metal", p.x, p.y, zf + 0.005, zf + 0.03, 0.19, segs=14)
+                mg.cyl(f"SkyL_F{fl}_Stool", "dark_metal", p.x, p.y, zf + 0.032, zf + 0.72, 0.024, segs=10)
+                mg.cyl(f"SkyL_F{fl}_StoolFt", "chrome", p.x, p.y, zf + 0.24, zf + 0.265, 0.15, segs=14)
+                mg.cyl(f"SkyL_F{fl}_Stool", "charcoal_leather", p.x, p.y, zf + 0.72, zf + 0.775, 0.195, segs=16)
+                mg.rbox_bevel(f"SkyL_F{fl}_StoolB", "charcoal_leather", TOWER_O, TOWER_U, TOWER_V, 4.62, 4.68, dv + sv - 0.18, dv + sv + 0.18, zf + 0.78, zf + 1.03, bevel=0.015)
 
-        # 6 Charcoal Leather/Fabric Club Chairs & Round Coffee Table in Sky-Lounge center (G9!)
+        # 6 Sculpted Charcoal Leather Club Chairs & 4-Legged Round Coffee Table in Sky-Lounge center (G9, INT-4!)
         pc = tw_pt(2.55, 3.95, 0.0)
-        mg.cyl(f"SkyL_F{fl}_CofTbl", "wood_oak", pc.x, pc.y, zf + 0.005, zf + 0.44, 0.48, segs=20)
+        for ang_l in (0, 90, 180, 270):
+            rad = math.radians(ang_l)
+            mg.cyl(f"SkyL_F{fl}_CofLeg", "dark_metal", pc.x + 0.34 * math.cos(rad), pc.y + 0.34 * math.sin(rad), zf + 0.005, zf + 0.40, 0.022, segs=10)
+        mg.cyl(f"SkyL_F{fl}_CofSh", "wood_walnut", pc.x, pc.y, zf + 0.14, zf + 0.165, 0.34, segs=22)
+        mg.cyl(f"SkyL_F{fl}_CofTbl", "wood_oak", pc.x, pc.y, zf + 0.402, zf + 0.445, 0.52, segs=24)
         for cu, cv, cyaw in [
             (1.60, 2.35, 35), (2.75, 2.15, 78), (3.80, 2.50, 125),
             (1.65, 5.15, -35), (2.85, 5.35, -80), (3.85, 4.85, -135),
@@ -1953,28 +2214,42 @@ def build_sky_lounges_and_bridges(mg):
             p = tw_pt(cu, cv, 0.0)
             add_lounge_chair(mg, f"SkyL_F{fl}_Ch", p.x, p.y, zf + 0.002, cyaw - 12.1, "charcoal_leather")
 
-        # --- B. 5-STORY GLAZED SKY-BRIDGE INTERIOR (X = 10.7..15.4, Y = -4.5..5.5) ---
+        # --- B. 5-STORY GLAZED SKY-BRIDGE INTERIOR + NORTH FOYER JUNCTION SEAL (X = 10.7..15.4, Y = -4.88..12.78, INT-2!) ---
         bx0, bx1 = (10.75, 15.40) if fi == 1 else (10.50, 15.65)
-        mg.box(f"Bridge_F{fl}_Floor", "carpet_corr", bx0, bx1, -4.50, 5.45, zf - 0.015, zf)
+        mg.box(f"Bridge_F{fl}_Floor", "carpet_corr", bx0, bx1, -4.88, 5.82, zf - 0.015, zf)
+        # Seal Sky-Bridge -> Corridor EN / Sky-Lounge foyer floor (eliminates raw white concrete strip in int_07 & int_p02!)
+        mg.box(f"Bridge_F{fl}_FoyerFlr", "carpet_corr", 12.58, 15.85, 5.84, 12.78, zf - 0.015, zf)
+        # Continuous dark baseboards along both Sky-Bridge curtainwall curbs
+        mg.box(f"Bridge_F{fl}_BaseW", "baseboard", bx0 + 0.01, bx0 + 0.04, -4.50, 5.45, zf + 0.005, zf + 0.11)
+        mg.box(f"Bridge_F{fl}_BaseE", "baseboard", bx1 - 0.04, bx1 - 0.01, -4.50, 5.45, zf + 0.005, zf + 0.11)
         mg.box(f"Bridge_F{fl}_Ceil", "drywall", bx0 + 0.08, bx1 - 0.08, -4.45, 5.40, zf + 3.12, zf + 3.24)
         for ly in (-2.6, 0.5, 3.6):
             mg.box(f"Bridge_F{fl}_LED", "led_emit", 12.30, 13.85, ly - 0.10, ly + 0.10, zf + 3.10, zf + 3.118)
-        # Sleek study bar counter along west glass (inset 0.42 m clear of curtainwall glass -> 0 blocked glazing!)
-        mg.box(f"Bridge_F{fl}_Bar", "wood_oak", bx0 + 0.42, bx0 + 0.92, -2.80, 3.60, zf + 0.98, zf + 1.03)
+        # Sleek beveled oak study bar counter along west glass (inset 0.42 m clear of curtainwall glass -> 0 blocked glazing!)
+        mg.box_bevel(f"Bridge_F{fl}_Bar", "wood_oak", bx0 + 0.42, bx0 + 0.92, -2.80, 3.60, zf + 0.98, zf + 1.03, bevel=0.010)
         for sy in (-2.2, 0.4, 3.0):
-            mg.cyl(f"Bridge_F{fl}_BarLeg", "dark_metal", bx0 + 0.67, sy, zf + 0.005, zf + 0.98, 0.03, segs=8)
+            mg.cyl(f"Bridge_F{fl}_BarLeg", "dark_metal", bx0 + 0.67, sy, zf + 0.005, zf + 0.98, 0.03, segs=10)
         for sy in (-1.6, -0.4, 1.2, 2.4):
             mg.cyl(f"Bridge_F{fl}_StoolBase", "dark_metal", bx0 + 1.25, sy, zf + 0.005, zf + 0.032, 0.19, segs=14)
             mg.cyl(f"Bridge_F{fl}_Stool", "dark_metal", bx0 + 1.25, sy, zf + 0.033, zf + 0.72, 0.025, segs=10)
             mg.cyl(f"Bridge_F{fl}_StoolFoot", "chrome", bx0 + 1.25, sy, zf + 0.24, zf + 0.265, 0.15, segs=14)
             mg.cyl(f"Bridge_F{fl}_Stool", "orange_fabric", bx0 + 1.25, sy, zf + 0.72, zf + 0.77, 0.19, segs=16)
 
-        # --- C. ELEVATOR LOBBY CORRIDOR BESIDE EXPOSED STAIRWELL A (X = 8.48..10.32, Y = -10.05..-4.75, G4!) ---
+        # --- C. ELEVATOR LOBBY CORRIDOR + CODE-COMPLIANT GLASS SAFETY GUARDRAIL OVERLOOKING EXPOSED STAIRWELL A (INT-2, G4!) ---
         mg.box(f"ElevL_F{fl}_Flr", "carpet_corr", 8.48, 10.32, -10.04, -4.78, zf - 0.015, zf)
         mg.box(f"ElevL_F{fl}_Ceil", "wood_oak", 8.48, 10.32, -10.04, -4.78, zf + 3.05, zf + 3.18)
         mg.box(f"ElevL_F{fl}_LED", "led_emit", 9.20, 9.60, -9.50, -5.30, zf + 3.03, zf + 3.048)
         # Warm-coral accent wall visible through courtyard glazing in G4!
         mg.box(f"ElevL_F{fl}_CoralW", "coral", 10.22, 10.32, -10.00, -4.82, zf + 0.005, zf + 3.04)
+        mg.box(f"ElevL_F{fl}_Base", "baseboard", 10.195, 10.218, -10.00, -4.82, zf + 0.005, zf + 0.11)
+        # Continuous architectural dark-metal & crystal-clear glass safety guardrail along ENTIRE open stairwell drop-off X=8.48..8.56, Y=-8.82..-4.78!
+        mg.box(f"ElevL_F{fl}_GuardShoe", "dark_metal", 8.49, 8.55, -8.82, -4.78, zf + 0.005, zf + 0.072)
+        mg.box(f"ElevL_F{fl}_GuardTop", "dark_metal", 8.485, 8.555, -8.82, -4.78, zf + 1.025, zf + 1.07)
+        g_posts = [-8.79, -7.80, -6.80, -5.80, -4.81]
+        for gy_p in g_posts:
+            mg.box(f"ElevL_F{fl}_GuardPost", "dark_metal", 8.495, 8.545, gy_p - 0.025, gy_p + 0.025, zf + 0.074, zf + 1.023)
+        for gi in range(len(g_posts) - 1):
+            mg.box(f"ElevL_F{fl}_GuardGls", "glass_clear", 8.512, 8.528, g_posts[gi] + 0.032, g_posts[gi + 1] - 0.032, zf + 0.078, zf + 0.995)
 
 
 def add_dorm_bedroom(mg, grp, x0, x1, y0, y1, zf, win_side="+X", bed_mat="bed_navy"):
@@ -2001,47 +2276,86 @@ def add_dorm_bedroom(mg, grp, x0, x1, y0, y1, zf, win_side="+X", bed_mat="bed_na
     elif win_side == "-X":
         mg.box(grp + "_Base", "baseboard", x0 + 0.01, x0 + 0.03, y0 + 0.035, y1 - 0.035, zf + 0.002, zf + 0.11)
 
-    # Orient furniture safely away from window wall
+    # Orient furniture safely away from window wall AND 100% clear of the centered bathroom doorway (INT-2 & INT-4!)
     if win_side in ("+X", "-X"):
-        # Bed placed along south wall (y0+0.12..y0+1.16), centered away from window by >= 0.70 m!
-        bx0 = (x0 + 0.55) if win_side == "+X" else (x1 - 2.60)
+        # Bed placed along south wall (y0+0.14..y0+1.16), centered away from window by >= 0.70 m!
+        bx0 = (x0 + 0.72) if win_side == "+X" else (x1 - 2.77)
         bx1 = bx0 + 2.05
         by0, by1 = y0 + 0.14, y0 + 1.16
-        # Grounded 4-legged oak bed frame (legs stop cleanly below frame at zf+0.354 -> 0 coplanar SAT!)
+        # Grounded 4-legged oak bed frame + 2 under-bed rolling oak storage drawers w/ chrome pulls (Purdue Housing!)
         for lx in (bx0 + 0.06, bx1 - 0.06):
             for ly in (by0 + 0.06, by1 - 0.06):
                 mg.box(grp + "_BedLeg", "wood_oak", lx - 0.032, lx + 0.032, ly - 0.032, ly + 0.032, zf + 0.002, zf + 0.354)
+        for udx0, udx1 in [(bx0 + 0.14, bx0 + 0.98), (bx0 + 1.06, bx1 - 0.14)]:
+            mg.box(grp + "_BedDrw", "wood_oak", udx0, udx1, by0 + 0.12, by1 - 0.04, zf + 0.035, zf + 0.345)
+            mg.box(grp + "_BedDrwH", "chrome", 0.5*(udx0+udx1)-0.08, 0.5*(udx0+udx1)+0.08, by1 - 0.036, by1 - 0.015, zf + 0.25, zf + 0.275)
         mg.box(grp + "_BedFrame", "wood_oak", bx0, bx1, by0, by1, zf + 0.36, zf + 0.48)
-        mg.box(grp + "_BedHead", "wood_oak", bx0 + 0.01, bx0 + 0.06, by0 + 0.01, by1 - 0.01, zf + 0.486, zf + 1.02)
-        mg.box(grp + "_Mattress", "pillow", bx0 + 0.06, bx1 - 0.04, by0 + 0.04, by1 - 0.04, zf + 0.485, zf + 0.68)
-        mg.box(grp + "_Duvet", bed_mat, bx0 + 0.56, bx1 - 0.02, by0 + 0.02, by1 - 0.02, zf + 0.682, zf + 0.75)
-        mg.box(grp + "_Pillow", "pillow", bx0 + 0.10, bx0 + 0.50, by0 + 0.16, by1 - 0.16, zf + 0.685, zf + 0.80)
+        # Slatted headboard (2 posts + top rail + horizontal slats)
+        hx = bx0 if win_side == "+X" else (bx1 - 0.06)
+        mg.box(grp + "_BedHead", "wood_oak", hx, hx + 0.06, by0 + 0.01, by0 + 0.08, zf + 0.485, zf + 1.06)
+        mg.box(grp + "_BedHead", "wood_oak", hx, hx + 0.06, by1 - 0.08, by1 - 0.01, zf + 0.485, zf + 1.06)
+        for hz in (0.62, 0.78, 0.94):
+            mg.box(grp + "_BedHead", "wood_oak", hx + 0.01, hx + 0.05, by0 + 0.085, by1 - 0.085, zf + hz, zf + hz + 0.10)
+        # Contoured beveled mattress, plush draped duvet + contrasting folded throw & plump beveled pillow (INT-4!)
+        mg.box_bevel(grp + "_Mattress", "pillow", bx0 + 0.07, bx1 - 0.04, by0 + 0.04, by1 - 0.04, zf + 0.485, zf + 0.68, bevel=0.035, segs=2)
+        if win_side == "+X":
+            mg.box_bevel(grp + "_Duvet", bed_mat, bx0 + 0.54, bx1 - 0.02, by0 + 0.02, by1 - 0.02, zf + 0.682, zf + 0.765, bevel=0.032, segs=2)
+            mg.box_bevel(grp + "_Throw", "orange_fabric" if bed_mat == "bed_navy" else "navy_fabric",
+                         bx1 - 0.56, bx1 - 0.04, by0 + 0.015, by1 - 0.015, zf + 0.768, zf + 0.805, bevel=0.015, segs=2)
+            mg.box_bevel(grp + "_Pillow", "pillow", bx0 + 0.10, bx0 + 0.50, by0 + 0.14, by1 - 0.14, zf + 0.685, zf + 0.83, bevel=0.055, segs=2)
+        else:
+            mg.box_bevel(grp + "_Duvet", bed_mat, bx0 + 0.02, bx1 - 0.54, by0 + 0.02, by1 - 0.02, zf + 0.682, zf + 0.765, bevel=0.032, segs=2)
+            mg.box_bevel(grp + "_Throw", "orange_fabric" if bed_mat == "bed_navy" else "navy_fabric",
+                         bx0 + 0.04, bx0 + 0.56, by0 + 0.015, by1 - 0.015, zf + 0.768, zf + 0.805, bevel=0.015, segs=2)
+            mg.box_bevel(grp + "_Pillow", "pillow", bx1 - 0.50, bx1 - 0.10, by0 + 0.14, by1 - 0.14, zf + 0.685, zf + 0.83, bevel=0.055, segs=2)
 
-        # Study Desk + 3-Drawer Pedestal + Ergonomic Chair along north wall (y1-0.78..y1-0.12)
-        dx0 = (x0 + 0.75) if win_side == "+X" else (x1 - 2.15)
+        # Study Desk + Articulated 3-Drawer Pedestal + Glowing Laptop + 5-Star Ergonomic Swivel Chair along north wall (shifted cleanly clear of NW wardrobe!)
+        dx0 = (x0 + 0.88) if win_side == "+X" else (x1 - 2.28)
         dx1 = dx0 + 1.40
         dy0, dy1 = y1 - 0.78, y1 - 0.12
         mg.box(grp + "_DeskPed", "wood_oak", dx0, dx0 + 0.44, dy0 + 0.04, dy1 - 0.02, zf + 0.002, zf + 0.72)
+        for di_d in range(3):
+            dz0 = zf + 0.06 + di_d * 0.215
+            mg.box(grp + "_DeskDrw", "wood_walnut", dx0 + 0.02, dx0 + 0.42, dy0 + 0.015, dy0 + 0.038, dz0, dz0 + 0.19)
+            mg.box(grp + "_DeskPull", "chrome", dx0 + 0.16, dx0 + 0.28, dy0 - 0.005, dy0 + 0.013, dz0 + 0.13, dz0 + 0.15)
         mg.box(grp + "_DeskLeg", "dark_metal", dx1 - 0.05, dx1, dy0 + 0.04, dy1 - 0.04, zf + 0.002, zf + 0.72)
-        mg.box(grp + "_DeskTop", "wood_oak", dx0, dx1, dy0, dy1, zf + 0.722, zf + 0.76)
-        # Laptop & desk lamp on study desk
-        mg.box(grp + "_Laptop", "dark_metal", dx0 + 0.62, dx0 + 0.98, dy0 + 0.18, dy0 + 0.44, zf + 0.762, zf + 0.782)
-        mg.box(grp + "_LapScr", "dark_metal", dx0 + 0.62, dx0 + 0.98, dy0 + 0.44, dy0 + 0.46, zf + 0.783, zf + 1.02)
+        mg.box_bevel(grp + "_DeskTop", "wood_oak", dx0, dx1, dy0, dy1, zf + 0.722, zf + 0.76, bevel=0.010, segs=2)
+        # Articulated laptop (aluminum base + dark keyboard + glowing display) & desk lamp
+        mg.box(grp + "_Laptop", "stainless", dx0 + 0.62, dx0 + 0.98, dy0 + 0.18, dy0 + 0.44, zf + 0.762, zf + 0.778)
+        mg.box(grp + "_LapKey", "dark_metal", dx0 + 0.65, dx0 + 0.95, dy0 + 0.26, dy0 + 0.41, zf + 0.779, zf + 0.785)
+        mg.box(grp + "_LapScr", "dark_metal", dx0 + 0.62, dx0 + 0.98, dy0 + 0.435, dy0 + 0.455, zf + 0.782, zf + 1.02)
+        mg.box(grp + "_LapGlow", "screen_glow", dx0 + 0.64, dx0 + 0.96, dy0 + 0.422, dy0 + 0.434, zf + 0.80, zf + 1.00)
         mg.cyl(grp + "_DLamp", "chrome", dx0 + 1.20, dy0 + 0.46, zf + 0.762, zf + 1.12, 0.014, segs=8)
         mg.cyl(grp + "_DLampS", "ceiling", dx0 + 1.20, dy0 + 0.46, zf + 1.04, zf + 1.18, 0.09, segs=12, r_top=0.05)
-        # Ergonomic study chair tucked cleanly in front of desk
-        chx, chy = dx0 + 0.92, dy0 - 0.28
-        mg.cyl(grp + "_ChBase", "dark_metal", chx, chy, zf + 0.005, zf + 0.44, 0.025, segs=8)
-        mg.cyl(grp + "_ChBase", "dark_metal", chx, chy, zf + 0.005, zf + 0.04, 0.24, segs=10)
-        mg.box(grp + "_ChSeat", "charcoal_leather", chx - 0.22, chx + 0.22, chy - 0.21, chy + 0.21, zf + 0.44, zf + 0.49)
-        mg.box(grp + "_ChBack", "charcoal_leather", chx - 0.20, chx + 0.20, chy - 0.23, chy - 0.18, zf + 0.50, zf + 0.88)
+        # 5-Star Swivel Ergonomic Desk Chair (5 splayed caster legs + pneumatic column + beveled seat & contoured backrest, INT-4!)
+        chx, chy = dx0 + 0.92, dy0 - 0.30
+        for ai in range(5):
+            ang = math.radians(ai * 72.0 + 18.0)
+            u_s = Vector((math.cos(ang), math.sin(ang), 0.0))
+            v_s = Vector((-math.sin(ang), math.cos(ang), 0.0))
+            mg.rbox(grp + "_ChStar", "dark_metal", Vector((chx, chy, zf)), u_s, v_s, 0.03, 0.27, -0.018, 0.018, 0.045, 0.075)
+            mg.cyl(grp + "_ChCast", "dark_metal", chx + 0.25 * math.cos(ang), chy + 0.25 * math.sin(ang), zf + 0.005, zf + 0.044, 0.022, segs=8)
+        mg.cyl(grp + "_ChBase", "dark_metal", chx, chy, zf + 0.05, zf + 0.44, 0.026, segs=10)
+        mg.box_bevel(grp + "_ChSeat", "charcoal_leather", chx - 0.23, chx + 0.23, chy - 0.22, chy + 0.22, zf + 0.44, zf + 0.50, bevel=0.022, segs=2)
+        mg.box(grp + "_ChSpine", "dark_metal", chx - 0.035, chx + 0.035, chy - 0.24, chy - 0.21, zf + 0.48, zf + 0.72)
+        mg.box_bevel(grp + "_ChBack", "charcoal_leather", chx - 0.21, chx + 0.21, chy - 0.25, chy - 0.19, zf + 0.54, zf + 0.92, bevel=0.022, segs=2)
 
-        # Built-in Wardrobe Closet along corridor-side wall (opposite exterior window)
-        cx0 = (x0 + 0.06) if win_side == "+X" else (x1 - 0.68)
+        # Articulated Built-in Double-Door Wardrobe cleanly tucked into NW corner (Y = y1-1.04..y1-0.08) -> 100% CLEAR of centered bath doorway (INT-2, int_p04!)
+        cx0 = (x0 + 0.05) if win_side == "+X" else (x1 - 0.67)
         cx1 = cx0 + 0.62
-        mg.box(grp + "_Closet", "wood_walnut", cx0, cx1, yc - 0.45, yc + 0.45, zf + 0.002, zf + 2.25)
+        wy0, wy1 = y1 - 1.04, y1 - 0.08
+        mg.box(grp + "_Closet", "wood_walnut", cx0, cx1, wy0, wy1, zf + 0.002, zf + 2.22)
+        mg.box(grp + "_ClosCap", "wood_walnut", cx0 - 0.01, cx1 + 0.01, wy0 - 0.01, wy1 + 0.01, zf + 2.222, zf + 2.28)
+        # Double oak wardrobe doors + vertical chrome pulls facing into room
+        face_x0, face_x1 = (cx1 + 0.002, cx1 + 0.026) if win_side == "+X" else (cx0 - 0.026, cx0 - 0.002)
+        hdl_x0, hdl_x1 = (cx1 + 0.028, cx1 + 0.048) if win_side == "+X" else (cx0 - 0.048, cx0 - 0.028)
+        wym = 0.5 * (wy0 + wy1)
+        mg.box(grp + "_ClosDr1", "wood_oak", face_x0, face_x1, wy0 + 0.02, wym - 0.012, zf + 0.10, zf + 2.18)
+        mg.box(grp + "_ClosDr2", "wood_oak", face_x0, face_x1, wym + 0.012, wy1 - 0.02, zf + 0.10, zf + 2.18)
+        mg.box(grp + "_ClosHdl1", "chrome", hdl_x0, hdl_x1, wym - 0.06, wym - 0.04, zf + 1.02, zf + 1.24)
+        mg.box(grp + "_ClosHdl2", "chrome", hdl_x0, hdl_x1, wym + 0.04, wym + 0.06, zf + 1.02, zf + 1.24)
     else:
-        # North/South-facing bedroom (WestWing)
+        # North/South-facing bedroom (WestWing) — matching beveled furniture & articulated drawers/swivel chair
         by0 = (y0 + 0.55) if win_side == "+Y" else (y1 - 2.60)
         by1 = by0 + 2.05
         bx0, bx1 = x0 + 0.14, x0 + 1.16
@@ -2049,59 +2363,81 @@ def add_dorm_bedroom(mg, grp, x0, x1, y0, y1, zf, win_side="+X", bed_mat="bed_na
             for ly in (by0 + 0.06, by1 - 0.06):
                 mg.box(grp + "_BedLeg", "wood_oak", lx - 0.032, lx + 0.032, ly - 0.032, ly + 0.032, zf + 0.002, zf + 0.354)
         mg.box(grp + "_BedFrame", "wood_oak", bx0, bx1, by0, by1, zf + 0.36, zf + 0.48)
-        mg.box(grp + "_BedHead", "wood_oak", bx0 + 0.01, bx1 - 0.01, by0 + 0.01, by0 + 0.06, zf + 0.486, zf + 1.02)
-        mg.box(grp + "_Mattress", "pillow", bx0 + 0.04, bx1 - 0.04, by0 + 0.06, by1 - 0.04, zf + 0.485, zf + 0.68)
-        mg.box(grp + "_Duvet", bed_mat, bx0 + 0.02, bx1 - 0.02, by0 + 0.56, by1 - 0.02, zf + 0.682, zf + 0.75)
-        mg.box(grp + "_Pillow", "pillow", bx0 + 0.16, bx1 - 0.16, by0 + 0.10, by0 + 0.50, zf + 0.685, zf + 0.80)
+        mg.box(grp + "_BedHead", "wood_oak", bx0 + 0.01, bx1 - 0.01, by0 + 0.01, by0 + 0.06, zf + 0.486, zf + 1.04)
+        mg.box_bevel(grp + "_Mattress", "pillow", bx0 + 0.04, bx1 - 0.04, by0 + 0.06, by1 - 0.04, zf + 0.485, zf + 0.68, bevel=0.035, segs=2)
+        mg.box_bevel(grp + "_Duvet", bed_mat, bx0 + 0.02, bx1 - 0.02, by0 + 0.56, by1 - 0.02, zf + 0.682, zf + 0.765, bevel=0.032, segs=2)
+        mg.box_bevel(grp + "_Pillow", "pillow", bx0 + 0.14, bx1 - 0.14, by0 + 0.10, by0 + 0.50, zf + 0.685, zf + 0.83, bevel=0.055, segs=2)
         # Desk along east wall
         dy0 = (y0 + 0.75) if win_side == "+Y" else (y1 - 2.15)
         dy1 = dy0 + 1.40
         dx0, dx1 = x1 - 0.78, x1 - 0.12
         mg.box(grp + "_DeskPed", "wood_oak", dx0 + 0.04, dx1 - 0.02, dy0, dy0 + 0.44, zf + 0.002, zf + 0.72)
         mg.box(grp + "_DeskLeg", "dark_metal", dx0 + 0.04, dx1 - 0.04, dy1 - 0.05, dy1, zf + 0.002, zf + 0.72)
-        mg.box(grp + "_DeskTop", "wood_oak", dx0, dx1, dy0, dy1, zf + 0.722, zf + 0.76)
-        # Laptop & desk lamp on study desk
-        mg.box(grp + "_Laptop", "dark_metal", dx0 + 0.62, dx0 + 0.98, dy0 + 0.18, dy0 + 0.44, zf + 0.762, zf + 0.782)
-        mg.box(grp + "_LapScr", "dark_metal", dx0 + 0.62, dx0 + 0.98, dy0 + 0.44, dy0 + 0.46, zf + 0.783, zf + 1.02)
-        mg.cyl(grp + "_DLamp", "chrome", dx0 + 1.20, dy0 + 0.46, zf + 0.762, zf + 1.12, 0.014, segs=8)
-        mg.cyl(grp + "_DLampS", "ceiling", dx0 + 1.20, dy0 + 0.46, zf + 1.04, zf + 1.18, 0.09, segs=12, r_top=0.05)
-        chx, chy = dx0 - 0.28, dy0 + 0.92
-        mg.cyl(grp + "_ChBase", "dark_metal", chx, chy, zf + 0.005, zf + 0.44, 0.025, segs=8)
-        mg.box(grp + "_ChSeat", "charcoal_leather", chx - 0.21, chx + 0.21, chy - 0.22, chy + 0.22, zf + 0.44, zf + 0.49)
+        mg.box_bevel(grp + "_DeskTop", "wood_oak", dx0, dx1, dy0, dy1, zf + 0.722, zf + 0.76, bevel=0.010, segs=2)
+        mg.box(grp + "_Laptop", "stainless", dx0 + 0.18, dx0 + 0.44, dy0 + 0.62, dy0 + 0.98, zf + 0.762, zf + 0.778)
+        mg.box(grp + "_LapScr", "dark_metal", dx0 + 0.44, dx0 + 0.46, dy0 + 0.62, dy0 + 0.98, zf + 0.782, zf + 1.02)
+        mg.cyl(grp + "_DLamp", "chrome", dx0 + 0.46, dy0 + 1.20, zf + 0.762, zf + 1.12, 0.014, segs=8)
+        mg.cyl(grp + "_DLampS", "ceiling", dx0 + 0.46, dy0 + 1.20, zf + 1.04, zf + 1.18, 0.09, segs=12, r_top=0.05)
+        chx, chy = dx0 - 0.30, dy0 + 0.92
+        mg.cyl(grp + "_ChBase", "dark_metal", chx, chy, zf + 0.005, zf + 0.44, 0.026, segs=10)
+        mg.box_bevel(grp + "_ChSeat", "charcoal_leather", chx - 0.22, chx + 0.22, chy - 0.22, chy + 0.22, zf + 0.44, zf + 0.50, bevel=0.022, segs=2)
+        mg.box_bevel(grp + "_ChBack", "charcoal_leather", chx - 0.24, chx - 0.18, chy - 0.20, chy + 0.20, zf + 0.54, zf + 0.92, bevel=0.022, segs=2)
 
 
 def add_suite_bath_core(mg, grp, x0, x1, y0, y1, zf, orient="EW"):
-    """Shared Semi-Suite Tiled Bathroom & Vanity Foyer (exact tssn-semi-suite.jpg!):
+    """Shared Semi-Suite Tiled Bathroom & Vanity Foyer (exact tssn-semi-suite.jpg, INT-3 & INT-4!):
     - Recessed hollow porcelain sink vanity + chrome faucet + pure glossy mirror
     - Enclosed toilet room with sculptural porcelain WC
-    - Enclosed tiled shower stall with clear transparent glass door & chrome showerhead!
+    - Ceramic subway-tiled shower stall with crystal-clear glass door, chrome pull, shower arm, rainfall head, mixing valve & drain!
     """
     mg.box(grp + "_BathFlr", "bath_tile", x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, zf - 0.015, zf)
     xm, ym = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
     if orient == "EW":
-        # Strictly non-overlapping sub-zones: WC [x0..x0+0.96], Vanity centered [xm-0.55..xm+0.55], Shower [x1-0.96..x1]
         vw = min(1.10, max(0.75, (x1 - x0) - 2.30))
         add_recessed_vanity(mg, grp + "_Van", xm, y1 - 0.30, zf + 0.001, vw, 0.54, wall_dir="+Y", n_sinks=1)
         mg.box(grp + "_WCWall", "drywall", x0 + 0.96, x0 + 1.06, y0 + 0.04, y0 + 1.15, zf + 0.002, zf + 3.15)
         add_toilet_fixture(mg, grp + "_WC", x0 + 0.48, y0 + 0.42, zf + 0.002, face_dir="+Y")
         mg.box(grp + "_ShPan", "porcelain", x1 - 0.96, x1 - 0.04, y0 + 0.04, y0 + 0.98, zf + 0.002, zf + 0.12)
-        mg.box(grp + "_ShWall", "bath_wall", x1 - 0.08, x1 - 0.02, y0 + 0.04, y0 + 1.00, zf + 0.125, zf + 2.40)
-        mg.box(grp + "_ShGlass", "glass_clear", x1 - 0.96, x1 - 0.93, y0 + 0.06, y0 + 0.96, zf + 0.125, zf + 2.15)
-        mg.box(grp + "_ShDoor", "glass_clear", x1 - 0.92, x1 - 0.08, y0 + 0.95, y0 + 0.98, zf + 0.125, zf + 2.15)
-        mg.cyl(grp + "_ShHead", "chrome", x1 - 0.14, y0 + 0.52, zf + 2.05, zf + 2.12, 0.055, segs=12)
+        mg.cyl(grp + "_ShDrain", "chrome", x1 - 0.50, y0 + 0.51, zf + 0.121, zf + 0.128, 0.045, segs=12)
+        # Ceramic subway tile surround on both interior shower walls
+        mg.box(grp + "_ShWallE", "shower_tile", x1 - 0.06, x1 - 0.02, y0 + 0.04, y0 + 0.98, zf + 0.125, zf + 2.38)
+        mg.box(grp + "_ShWallS", "shower_tile", x1 - 0.96, x1 - 0.065, y0 + 0.02, y0 + 0.055, zf + 0.125, zf + 2.38)
+        # Crystal-clear thin-sheet glass shower enclosure + chrome pull handle + dark-metal framing track
+        mg.box(grp + "_ShGlass", "glass_clear", x1 - 0.96, x1 - 0.945, y0 + 0.06, y0 + 0.94, zf + 0.125, zf + 2.12)
+        mg.box(grp + "_ShDoor", "glass_clear", x1 - 0.92, x1 - 0.08, y0 + 0.955, y0 + 0.97, zf + 0.125, zf + 2.12)
+        mg.box(grp + "_ShHdr", "dark_metal", x1 - 0.96, x1 - 0.06, y0 + 0.94, y0 + 0.985, zf + 2.125, zf + 2.17)
+        mg.box(grp + "_ShPull", "chrome", x1 - 0.80, x1 - 0.77, y0 + 0.975, y0 + 1.01, zf + 1.02, zf + 1.34)
+        # Complete chrome shower arm + angled rainfall head + thermostatic mixing valve & lever
+        mg.box(grp + "_ShArm", "chrome", x1 - 0.28, x1 - 0.065, y0 + 0.50, y0 + 0.54, zf + 2.12, zf + 2.15)
+        mg.cyl(grp + "_ShHead", "chrome", x1 - 0.28, y0 + 0.52, zf + 2.04, zf + 2.12, 0.065, segs=14, r_top=0.025)
+        mg.cyl(grp + "_ShValve", "chrome", x1 - 0.08, y0 + 0.52, zf + 1.12, zf + 1.24, 0.055, segs=12)
     else:
         # Strictly non-overlapping sub-zones: Vanity on SOLID West corridor wall (X=x0+0.30, wall_dir='-X', 0 doorway overlap!),
-        # WC at south end [y0..y0+0.96], Clear-Glass Tiled Shower at north end [y1-0.96..y1]!
+        # WC at south end [y0..y0+0.96], Ceramic Subway-Tiled Clear-Glass Shower at north end [y1-0.96..y1] (int_p03!)
         vw = min(1.18, max(0.80, (y1 - y0) - 2.24))
         add_recessed_vanity(mg, grp + "_Van", x0 + 0.30, ym, zf + 0.001, vw, 0.54, wall_dir="-X", n_sinks=1)
         mg.box(grp + "_VanLight", "led_emit", x0 + 0.06, x0 + 0.14, ym - 0.45, ym + 0.45, zf + 2.08, zf + 2.15)
         mg.box(grp + "_WCWall", "drywall", x0 + 0.04, x0 + 1.15, y0 + 0.96, y0 + 1.06, zf + 0.002, zf + 3.15)
         add_toilet_fixture(mg, grp + "_WC", x0 + 0.42, y0 + 0.48, zf + 0.002, face_dir="+X")
+        # Bathroom baseboard along north/south walls & chrome towel bar with folded navy towel on WC divider!
+        mg.box(grp + "_BaseS", "baseboard", x0 + 1.16, x1 - 0.02, y0 + 0.015, y0 + 0.035, zf + 0.002, zf + 0.11)
+        mg.box(grp + "_BaseN", "baseboard", x0 + 1.02, x1 - 0.02, y1 - 0.035, y1 - 0.015, zf + 0.002, zf + 0.11)
+        mg.box(grp + "_TowelBar", "chrome", x0 + 0.48, x0 + 1.04, y0 + 1.068, y0 + 1.102, zf + 1.24, zf + 1.265)
+        mg.box_bevel(grp + "_Towel", "navy_fabric", x0 + 0.56, x0 + 0.96, y0 + 1.112, y0 + 1.162, zf + 0.80, zf + 1.255, bevel=0.014, segs=2)
+        # Ceramic subway-tiled shower stall + recessed chrome drain + clear glass door + chrome pull + shower arm & valve!
         mg.box(grp + "_ShPan", "porcelain", x0 + 0.04, x0 + 0.98, y1 - 0.96, y1 - 0.04, zf + 0.002, zf + 0.12)
-        mg.box(grp + "_ShWall", "bath_wall", x0 + 0.04, x0 + 1.00, y1 - 0.08, y1 - 0.02, zf + 0.125, zf + 2.40)
-        mg.box(grp + "_ShGlass", "glass_clear", x0 + 0.06, x0 + 0.96, y1 - 0.96, y1 - 0.93, zf + 0.125, zf + 2.15)
-        mg.box(grp + "_ShDoor", "glass_clear", x0 + 0.95, x0 + 0.98, y1 - 0.92, y1 - 0.08, zf + 0.125, zf + 2.15)
-        mg.cyl(grp + "_ShHead", "chrome", x0 + 0.52, y1 - 0.14, zf + 2.05, zf + 2.12, 0.055, segs=12)
+        mg.cyl(grp + "_ShDrain", "chrome", x0 + 0.51, y1 - 0.50, zf + 0.121, zf + 0.128, 0.045, segs=12)
+        mg.box(grp + "_ShWallN", "shower_tile", x0 + 0.04, x0 + 0.98, y1 - 0.06, y1 - 0.02, zf + 0.125, zf + 2.38)
+        mg.box(grp + "_ShWallW", "shower_tile", x0 + 0.02, x0 + 0.055, y1 - 0.96, y1 - 0.065, zf + 0.125, zf + 2.38)
+        mg.box(grp + "_ShGlass", "glass_clear", x0 + 0.06, x0 + 0.94, y1 - 0.96, y1 - 0.945, zf + 0.125, zf + 2.12)
+        mg.box(grp + "_ShDoor", "glass_clear", x0 + 0.955, x0 + 0.97, y1 - 0.92, y1 - 0.08, zf + 0.125, zf + 2.12)
+        mg.box(grp + "_ShHdr", "dark_metal", x0 + 0.94, x0 + 0.985, y1 - 0.96, y1 - 0.06, zf + 2.125, zf + 2.17)
+        mg.box(grp + "_ShPull", "chrome", x0 + 0.975, x0 + 1.01, y1 - 0.80, y1 - 0.77, zf + 1.02, zf + 1.34)
+        # Complete chrome shower arm extending from north tile wall + rainfall showerhead + mixing valve
+        mg.box(grp + "_ShArm", "chrome", x0 + 0.50, x0 + 0.54, y1 - 0.28, y1 - 0.065, zf + 2.12, zf + 2.15)
+        mg.cyl(grp + "_ShHead", "chrome", x0 + 0.52, y1 - 0.28, zf + 2.04, zf + 2.12, 0.065, segs=14, r_top=0.025)
+        mg.box(grp + "_ShValve", "chrome", x0 + 0.46, x0 + 0.58, y1 - 0.10, y1 - 0.062, zf + 1.12, zf + 1.24)
+        mg.box(grp + "_ShLever", "chrome", x0 + 0.51, x0 + 0.53, y1 - 0.15, y1 - 0.102, zf + 1.16, zf + 1.185)
 
 
 def build_residential_floors_2_to_6(mg):
@@ -2141,42 +2477,54 @@ def build_residential_floors_2_to_6(mg):
             ym_d = 0.5 * (ya + yb)
             mg.box(f"Res_F{fl}_Doors", "wood_walnut", 14.74, 14.80, ym_d - 0.45, ym_d + 0.45, zf + 0.002, zf + 2.15)
             mg.box(f"Res_F{fl}_DoorHdl", "chrome", 14.70, 14.74, ym_d + 0.28, ym_d + 0.38, zf + 0.96, zf + 1.01)
-            # Inner divider between bath/foyer (X=14.96..16.88) and bedroom (X=17.00..22.14)
+            # Inner divider between bath/foyer (X=14.96..16.88) and bedroom (X=17.00..22.14) + complete 3-sided walnut jamb & dual-side casings (INT-2!)
             mg.box(f"Res_F{fl}_EN_BathDiv", "drywall", 16.88, 17.00, ya, ym_d - 0.46, zf + 0.002, zh)
             mg.box(f"Res_F{fl}_EN_BathDiv", "drywall", 16.88, 17.00, ym_d + 0.46, yb, zf + 0.002, zh)
             mg.box(f"Res_F{fl}_EN_BathDiv", "drywall", 16.88, 17.00, ym_d - 0.46, ym_d + 0.46, zf + 2.15, zh)
+            # Crisp walnut door jamb & overlap casings cleanly framing the unobstructed doorway (0 light cracks!)
+            mg.box(f"Res_F{fl}_EN_Jamb", "wood_walnut", 16.865, 17.015, ym_d - 0.46, ym_d - 0.425, zf + 0.002, zf + 2.148)
+            mg.box(f"Res_F{fl}_EN_Jamb", "wood_walnut", 16.865, 17.015, ym_d + 0.425, ym_d + 0.46, zf + 0.002, zf + 2.148)
+            mg.box(f"Res_F{fl}_EN_Jamb", "wood_walnut", 16.865, 17.015, ym_d - 0.422, ym_d + 0.422, zf + 2.115, zf + 2.148)
+            for cx_j0, cx_j1 in [(16.862, 16.878), (17.002, 17.018)]:
+                mg.box(f"Res_F{fl}_EN_Case", "wood_walnut", cx_j0, cx_j1, ym_d - 0.53, ym_d - 0.462, zf + 0.002, zf + 2.21)
+                mg.box(f"Res_F{fl}_EN_Case", "wood_walnut", cx_j0, cx_j1, ym_d + 0.462, ym_d + 0.53, zf + 0.002, zf + 2.21)
+                mg.box(f"Res_F{fl}_EN_Case", "wood_walnut", cx_j0, cx_j1, ym_d - 0.46, ym_d + 0.46, zf + 2.152, zf + 2.21)
             add_dorm_bedroom(mg, f"Res_F{fl}_EN_E{bi}", 17.02, 22.12, ya, yb, zf, win_side="+X",
                              bed_mat="bed_navy" if bi % 2 == 0 else "bed_gold")
             # Shared tiled bath/vanity on even bays (pairs share bath/foyer like tssn-semi-suite.jpg!)
             if bi % 2 == 0:
-                add_suite_bath_core(mg, f"Res_F{fl}_EN_Bath{bi}", 14.96, 16.86, ya, yb, zf, orient="NS")
+                add_suite_bath_core(mg, f"Res_F{fl}_EN_Bath{bi}", 14.96, 16.85, ya, yb, zf, orient="NS")
 
-        # NE Corner Suite Living Room behind the 5-Story NE Vertical Glazed Bay (grounded 4-leg sofa, arms, pillows, 4-leg table, rug, art, light!)
+        # NE Corner Suite Living Room behind the 5-Story NE Vertical Glazed Bay (sculpted beveled 3-cushion sofa, beveled oak table, art, light, INT-4!)
         mg.box(f"Res_F{fl}_NE_Flr", "carpet_room", 14.96, 22.12, 43.08, 48.80, zf - 0.015, zf)
         mg.box(f"Res_F{fl}_NE_Rug", "carpet_dark", 15.6, 19.6, 43.6, 47.4, zf + 0.004, zf + 0.014)
-        mg.box(f"Res_F{fl}_NE_AccW", acc, 14.96, 15.10, 43.10, 48.78, zf + 0.002, zh)
-        mg.box(f"Res_F{fl}_NE_Base", "baseboard", 15.11, 15.14, 43.12, 48.76, zf + 0.002, zf + 0.11)
+        mg.box(f"Res_F{fl}_NE_AccW", acc, 14.96, 15.10, 43.065, 48.78, zf + 0.002, zh)
+        mg.box(f"Res_F{fl}_NE_Base", "baseboard", 15.11, 15.14, 43.07, 48.76, zf + 0.002, zf + 0.11)
         mg.cyl(f"Res_F{fl}_NE_Lamp", "led_emit", 18.0, 45.8, zh - 0.04, zh, 0.28, segs=18)
         # Framed Purdue Arch artwork on accent wall above sofa
         mg.box(f"Res_F{fl}_NE_ArtF", "dark_metal", 15.11, 15.15, 44.85, 46.55, zf + 1.48, zf + 2.38)
         mg.quad_uv(f"Res_F{fl}_NE_Art", "tex_tv_arch",
                    (15.162, 44.89, zf + 1.52), (15.162, 46.51, zf + 1.52),
                    (15.162, 46.51, zf + 2.34), (15.162, 44.89, zf + 2.34))
-        # Grounded 4-legged sofa with armrests & throw pillows
+        # Grounded 4-legged beveled 3-cushion sofa with rounded armrests & plush beveled throw pillows
         for lx in (16.05, 16.82):
             for ly in (44.58, 46.82):
-                mg.cyl(f"Res_F{fl}_NE_SofaL", "dark_metal", lx, ly, zf + 0.015, zf + 0.138, 0.025, segs=8)
-        mg.box(f"Res_F{fl}_NE_Sofa", "navy_fabric", 15.98, 16.90, 44.50, 46.90, zf + 0.14, zf + 0.44)
-        mg.box(f"Res_F{fl}_NE_SofaB", "navy_fabric", 15.90, 16.18, 44.50, 46.90, zf + 0.446, zf + 0.88)
-        mg.box(f"Res_F{fl}_NE_SofaA1", "navy_fabric", 16.19, 16.88, 44.48, 44.66, zf + 0.446, zf + 0.64)
-        mg.box(f"Res_F{fl}_NE_SofaA2", "navy_fabric", 16.19, 16.88, 46.74, 46.92, zf + 0.446, zf + 0.64)
-        mg.box(f"Res_F{fl}_NE_Pil1", "bed_gold", 16.22, 16.44, 44.72, 45.12, zf + 0.446, zf + 0.72)
-        mg.box(f"Res_F{fl}_NE_Pil2", "orange_fabric", 16.22, 16.44, 46.28, 46.68, zf + 0.446, zf + 0.72)
-        # Grounded 4-legged oak coffee table with lower shelf
+                mg.cyl(f"Res_F{fl}_NE_SofaL", "dark_metal", lx, ly, zf + 0.015, zf + 0.138, 0.024, segs=10)
+        mg.box_bevel(f"Res_F{fl}_NE_SofaBase", "navy_fabric", 15.96, 16.90, 44.48, 46.92, zf + 0.14, zf + 0.28, bevel=0.022, segs=2)
+        for ci_s in range(3):
+            sy_a = 44.68 + ci_s * 0.68
+            sy_b = sy_a + 0.65
+            mg.box_bevel(f"Res_F{fl}_NE_SofaS", "navy_fabric", 16.16, 16.92, sy_a, sy_b, zf + 0.285, zf + 0.445, bevel=0.040, segs=2)
+            mg.box_bevel(f"Res_F{fl}_NE_SofaB", "navy_fabric", 15.90, 16.18, sy_a, sy_b, zf + 0.448, zf + 0.89, bevel=0.044, segs=2)
+        mg.box_bevel(f"Res_F{fl}_NE_SofaA1", "navy_fabric", 15.94, 16.90, 44.46, 44.66, zf + 0.285, zf + 0.66, bevel=0.036, segs=2)
+        mg.box_bevel(f"Res_F{fl}_NE_SofaA2", "navy_fabric", 15.94, 16.90, 46.74, 46.94, zf + 0.285, zf + 0.66, bevel=0.036, segs=2)
+        mg.box_bevel(f"Res_F{fl}_NE_Pil1", "bed_gold", 16.22, 16.44, 44.72, 45.14, zf + 0.45, zf + 0.76, bevel=0.048, segs=2)
+        mg.box_bevel(f"Res_F{fl}_NE_Pil2", "orange_fabric", 16.22, 16.44, 46.26, 46.68, zf + 0.45, zf + 0.76, bevel=0.048, segs=2)
+        # Grounded 4-legged beveled oak coffee table with lower shelf
         for lx in (17.46, 18.18):
             for ly in (45.06, 46.34):
-                mg.box(f"Res_F{fl}_NE_TblL", "dark_metal", lx - 0.022, lx + 0.022, ly - 0.022, ly + 0.022, zf + 0.015, zf + 0.41)
-        mg.box(f"Res_F{fl}_NE_Tbl", "wood_oak", 17.40, 18.24, 45.00, 46.40, zf + 0.415, zf + 0.455)
+                mg.cyl(f"Res_F{fl}_NE_TblL", "dark_metal", lx, ly, zf + 0.015, zf + 0.41, 0.020, segs=10)
+        mg.box_bevel(f"Res_F{fl}_NE_Tbl", "wood_oak", 17.38, 18.26, 44.98, 46.42, zf + 0.414, zf + 0.458, bevel=0.012, segs=2)
         mg.box(f"Res_F{fl}_NE_TblS", "wood_oak", 17.48, 18.16, 45.08, 46.32, zf + 0.14, zf + 0.165)
         add_lounge_chair(mg, f"Res_F{fl}_NE_Ch", 18.8, 44.2, zf + 0.015, 135, "orange_fabric")
 
@@ -2213,16 +2561,37 @@ def build_residential_floors_2_to_6(mg):
             yb, ya = es_epiers[bi] - 0.06, es_epiers[bi + 1] + 0.06
             ym_d = 0.5 * (ya + yb)
             mg.box(f"Res_F{fl}_ES_Doors", "wood_walnut", 14.74, 14.80, ym_d - 0.45, ym_d + 0.45, zf + 0.002, zf + 2.15)
+            mg.box(f"Res_F{fl}_ES_BathDiv", "drywall", 16.88, 17.00, ya, ym_d - 0.46, zf + 0.002, zh)
+            mg.box(f"Res_F{fl}_ES_BathDiv", "drywall", 16.88, 17.00, ym_d + 0.46, yb, zf + 0.002, zh)
+            mg.box(f"Res_F{fl}_ES_BathDiv", "drywall", 16.88, 17.00, ym_d - 0.46, ym_d + 0.46, zf + 2.15, zh)
+            mg.box(f"Res_F{fl}_ES_Jamb", "wood_walnut", 16.865, 17.015, ym_d - 0.46, ym_d - 0.425, zf + 0.002, zf + 2.148)
+            mg.box(f"Res_F{fl}_ES_Jamb", "wood_walnut", 16.865, 17.015, ym_d + 0.425, ym_d + 0.46, zf + 0.002, zf + 2.148)
+            mg.box(f"Res_F{fl}_ES_Jamb", "wood_walnut", 16.865, 17.015, ym_d - 0.422, ym_d + 0.422, zf + 2.115, zf + 2.148)
             add_dorm_bedroom(mg, f"Res_F{fl}_ES_E{bi}", 17.02, 22.02, ya, yb, zf, win_side="+X",
                              bed_mat="bed_navy" if bi % 2 == 0 else "bed_gold")
             if bi % 2 == 0:
-                add_suite_bath_core(mg, f"Res_F{fl}_ES_Bath{bi}", 14.96, 16.86, ya, yb, zf, orient="NS")
+                add_suite_bath_core(mg, f"Res_F{fl}_ES_Bath{bi}", 14.96, 16.85, ya, yb, zf, orient="NS")
 
-        # SE Corner Suite behind SE Vertical Glazed Bay (X = 11.45..22.02, Y = -48.50..-42.26)
+        # SE Corner Suite behind SE Vertical Glazed Bay (matching full sculpted NE Corner Suite treatment, INT-4!)
         mg.box(f"Res_F{fl}_SE_Flr", "carpet_room", 11.45, 22.02, -48.50, -42.28, zf - 0.015, zf)
-        mg.box(f"Res_F{fl}_SE_Sofa", "navy_fabric", 15.8, 16.7, -46.8, -44.4, zf + 0.14, zf + 0.44)
-        mg.box(f"Res_F{fl}_SE_SofaB", "navy_fabric", 15.7, 16.0, -46.8, -44.4, zf + 0.445, zf + 0.86)
-        mg.box(f"Res_F{fl}_SE_Tbl", "wood_oak", 17.2, 18.0, -46.2, -45.0, zf + 0.005, zf + 0.44)
+        mg.box(f"Res_F{fl}_SE_Rug", "carpet_dark", 15.4, 19.4, -47.4, -43.6, zf + 0.004, zf + 0.014)
+        mg.cyl(f"Res_F{fl}_SE_Lamp", "led_emit", 17.5, -45.5, zh - 0.04, zh, 0.28, segs=18)
+        for lx in (15.88, 16.66):
+            for ly in (-46.72, -44.48):
+                mg.cyl(f"Res_F{fl}_SE_SofaL", "dark_metal", lx, ly, zf + 0.015, zf + 0.138, 0.024, segs=10)
+        mg.box_bevel(f"Res_F{fl}_SE_SofaBase", "navy_fabric", 15.80, 16.74, -46.82, -44.38, zf + 0.14, zf + 0.28, bevel=0.022, segs=2)
+        for ci_s in range(3):
+            sy_a = -46.62 + ci_s * 0.68
+            sy_b = sy_a + 0.65
+            mg.box_bevel(f"Res_F{fl}_SE_SofaS", "navy_fabric", 16.00, 16.76, sy_a, sy_b, zf + 0.285, zf + 0.445, bevel=0.040, segs=2)
+            mg.box_bevel(f"Res_F{fl}_SE_SofaB", "navy_fabric", 15.74, 16.02, sy_a, sy_b, zf + 0.448, zf + 0.89, bevel=0.044, segs=2)
+        mg.box_bevel(f"Res_F{fl}_SE_SofaA1", "navy_fabric", 15.78, 16.74, -46.84, -46.64, zf + 0.285, zf + 0.66, bevel=0.036, segs=2)
+        mg.box_bevel(f"Res_F{fl}_SE_SofaA2", "navy_fabric", 15.78, 16.74, -44.56, -44.36, zf + 0.285, zf + 0.66, bevel=0.036, segs=2)
+        for lx in (17.26, 17.98):
+            for ly in (-46.24, -44.96):
+                mg.cyl(f"Res_F{fl}_SE_TblL", "dark_metal", lx, ly, zf + 0.015, zf + 0.41, 0.020, segs=10)
+        mg.box_bevel(f"Res_F{fl}_SE_Tbl", "wood_oak", 17.18, 18.06, -46.32, -44.88, zf + 0.414, zf + 0.458, bevel=0.012, segs=2)
+        add_lounge_chair(mg, f"Res_F{fl}_SE_Ch", 18.7, -44.1, zf + 0.015, -135, "orange_fabric")
 
         # West-side Semi-Suites along EastWing_South (windows at Y = -18.8, -22.4, ..., -40.4)
         es_wpiers = [-17.0, -20.6, -24.2, -27.8, -31.4, -35.0, -38.6, -42.2]
@@ -2298,11 +2667,14 @@ def build_native_lighting(col, root):
     add_area("L_F1_JM_DiningE",   (0.5,   10.2, 3.55), 5.0, 4.0, 620)
     add_area("L_F1_JM_Counter",   (-3.5,  15.2, 3.55), 7.5, 2.4, 580)
 
-    # 1F EastWing_South Commons, Study Rooms & Restrooms
+    # 1F EastWing_South Commons, Quiet Study Rooms (1, 2 & 3 -> fixes pitch-black int_p05!) & Restrooms
     add_area("L_F1_ES_Lounge",    (17.0, -11.5, 3.55), 4.2, 4.2, 580)
     add_area("L_F1_ES_DiningS",   (16.5, -21.0, 3.55), 4.5, 5.5, 620)
     add_area("L_F1_ES_WestCom",   (9.5,  -20.5, 3.55), 3.2, 4.8, 460)
-    add_area("L_F1_ES_Study1",    (18.4, -31.2, 3.55), 3.2, 3.2, 380)
+    add_area("L_F1_ES_Study1",    (18.4, -31.2, 3.55), 3.2, 3.2, 440)
+    add_area("L_F1_ES_Study2",    (18.4, -38.8, 3.55), 3.4, 3.8, 480)
+    add_area("L_F1_ES_Study3",    (18.4, -44.2, 3.55), 3.4, 3.8, 480)
+    add_area("L_F1_ES_CorrS",     (13.1, -36.5, 3.55), 2.0, 8.0, 380)
     add_area("L_F1_ES_Bath",      (8.8,  -33.5, 3.55), 2.8, 4.0, 440)
 
     # 2F..6F Angled Glass Sky-Lounges (G9!), Glazed Sky-Bridges, Exposed Stairwell A & Elevator Lobbies (G4!)
@@ -2316,15 +2688,21 @@ def build_native_lighting(col, root):
             add_area(f"L_SkyL_F{fl}_Drum{idx}", (p.x, p.y, p.z), 1.6, 1.6, 420)
         pc = tw_pt(2.55, 3.95, zf + 3.05)
         add_area(f"L_SkyL_F{fl}_Core", (pc.x, pc.y, pc.z), 2.4, 3.2, 420)
-        # Sky-bridge linear lighting
+        # Sky-bridge linear lighting + north foyer transition light (eliminates dark corridor ends in int_07!)
         add_area(f"L_Bridge_F{fl}", (13.1, 0.5, zf + 3.00), 2.4, 6.5, 420)
+        add_area(f"L_FoyerN_F{fl}", (13.5, 9.5, zf + 3.05), 3.2, 4.8, 420)
         # Exposed Stairwell A & Coral Elevator Lobby (makes courtyard dusk/day glass glow warmly!)
         add_area(f"L_StairA_F{fl}", (6.7, -7.3, zf + 3.15), 2.4, 3.2, 420)
         add_area(f"L_ElevL_F{fl}",  (9.4, -7.4, zf + 2.95), 1.4, 3.6, 360)
-        # Corridors
-        add_area(f"L_CorrEN_F{fl}", (13.7, 28.0, zf + 3.05), 1.6, 12.0, 440)
-        add_area(f"L_CorrES_F{fl}", (13.7, -24.0, zf + 3.05), 1.6, 12.0, 440)
-        add_area(f"L_CorrWW_F{fl}", (-12.0, 14.1, zf + 3.05), 12.0, 1.6, 440)
+        # Full-length evenly lit corridors (center + BOTH ends so zero dark corridor ends exist!)
+        add_area(f"L_CorrEN_F{fl}",  (13.7, 28.0, zf + 3.05), 1.6, 12.0, 440)
+        add_area(f"L_CorrEN_N_F{fl}",(13.7, 41.5, zf + 3.05), 1.6, 6.0,  360)
+        add_area(f"L_CorrES_F{fl}",  (13.7, -24.0, zf + 3.05), 1.6, 12.0, 440)
+        add_area(f"L_CorrES_N_F{fl}",(13.7, -8.5, zf + 3.05), 1.6, 6.0,  360)
+        add_area(f"L_CorrES_S_F{fl}",(13.7, -38.5, zf + 3.05), 1.6, 6.0,  360)
+        add_area(f"L_CorrWW_F{fl}",  (-12.0, 14.1, zf + 3.05), 12.0, 1.6, 440)
+        add_area(f"L_CorrWW_W_F{fl}",(-26.5, 14.1, zf + 3.05), 6.0, 1.6,  360)
+        add_area(f"L_CorrWW_E_F{fl}",(6.0, 14.1, zf + 3.05),   6.0, 1.6,  360)
 
     # 1F Stairwell A base light + Showcase Semi-Suite Bedrooms, Shared Bathrooms & Corner Suites (2F, 4F, 6F!)
     add_area("L_StairA_F1", (6.7, -7.3, 3.45), 2.4, 3.2, 420)
