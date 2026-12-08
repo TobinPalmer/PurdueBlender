@@ -1,0 +1,43 @@
+{
+  "building_id": "massing_university_street_parking_garage_pgu_be81bec",
+  "revision": "revision_r01",
+  "asset_path": "modular\\buildings\\massing_university_street_parking_garage_pgu_be81bec.blend",
+  "asset_sha256": "f5c8a22cce7673bd07723ae546226ad4ee72c755a2df0ac6c5be44c442dd2f38",
+  "collection_exists": true,
+  "object_count": 100,
+  "mesh_count": 6,
+  "lights_in_asset": 94,
+  "bad_lights": [],
+  "stray_objects": [],
+  "cameras_in_asset": 0,
+  "packed_images": [
+    "PGU_Packed_Clearance_Bar",
+    "PGU_Packed_Elevator_Dir",
+    "PGU_Packed_Garage_Name",
+    "PGU_Packed_Sign_Enter",
+    "PGU_Packed_Sign_Exit",
+    "PGU_Packed_Wayfinding"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "materials_count": 32,
+  "total_verts": 69264,
+  "total_faces": 50135,
+  "bounds_min": [
+    -42.5273,
+    -49.9147,
+    0.0
+  ],
+  "bounds_max": [
+    41.422,
+    48.0008,
+    20.87
+  ],
+  "size_m": [
+    83.9493,
+    97.9155,
+    20.87
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0
+}
