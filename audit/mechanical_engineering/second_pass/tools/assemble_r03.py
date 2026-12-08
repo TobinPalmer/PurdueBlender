@@ -33,6 +33,8 @@ PDIR = HERE / f"{REV}_parts" if (HERE / f"{REV}_parts").is_dir() else HERE / "r0
 if (PDIR / "PARTS.txt").exists():
     PARTS = (PDIR / "PARTS.txt").read_text(encoding="utf-8").replace(",", " ").split()
 OUT = WC / "modular" / "buildings" / f"build_mechanical_engineering_second_pass_{REV}.py"
+if "--out" in sys.argv:  # r04: assemble to a scratch path first, check it, then copy over the queued builder
+    OUT = Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
 CUR = WC / "modular" / "buildings" / "build_mechanical_engineering_second_pass.py"
 DROP_ALWAYS = {"build_rail", "main"}
 
@@ -117,7 +119,7 @@ def main():
         kept = kept.replace("\n\n\n\n", "\n\n\n")
     src = DOC.replace("REVTAG", REV).replace("PTAG", PDIR.name[:-6]) + kept.strip("\n") + "\n\n\n" + "\n\n".join(parts[p].strip("\n") + "\n" for p in PARTS)
     OUT.write_bytes(src.encode("utf-8"))
-    if "--no-current" not in sys.argv:
+    if "--no-current" not in sys.argv and "--out" not in sys.argv:
         shutil.copyfile(OUT, CUR)
     vol_dst = SP / "volumes.json"
     vol_src = SP / "rossen_local_2026-10-30" / "volumes.json"
@@ -145,7 +147,8 @@ def main():
           src.count("\n") + 1)
     print("assemble_r03: r5 names replaced by parts:", len(dropped_names))
     print("assemble_r03: parts from", PDIR.name, PARTS)
-    print("assemble_r03: wrote", OUT.relative_to(WC), "" if "--no-current" in sys.argv else "and " + str(CUR.relative_to(WC)))
+    cur_note = "" if ("--no-current" in sys.argv or "--out" in sys.argv) else "and " + str(CUR.relative_to(WC))
+    print("assemble_r03: wrote", OUT, cur_note)
     if missing:
         print("assemble_r03: UNDEFINED GLOBALS:", {k: sorted(v)[:4] for k, v in sorted(missing.items())})
         sys.exit(6)

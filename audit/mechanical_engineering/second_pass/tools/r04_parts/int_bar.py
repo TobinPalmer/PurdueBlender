@@ -16,6 +16,7 @@ HALL = (52.2, 55.9)   # portal stair hall (p12-p15) between wall lines: H1 52.27
 OUT_F1 = [(0.35, 0.35), (52.275, 0.35), (52.275, 8.52), (54.05, 8.52), (54.05, 4.6), (55.825, 4.6), (55.825, 0.35),
           (69.38, 0.35), (69.38, 19.2), (0.35, 19.2)]   # F1: notch over the G->F1 flight, F1 landing on the east half
 ELEV = (46.3, 49.6, 3.6)   # elevator shaft a0, a1 and back wall b (p12-p15 'Elev.' beside the portal stair)
+FLANK_U = (54.07 - 3.63, 54.07 + 3.63)   # r04: portal flanking window centres (build_1932: s_pc -/+ 3.63)
 
 
 def EK(k):
@@ -49,17 +50,18 @@ M_ROOMS = {
                                      (58.92, END_A, "office")],
 }
 # court side unchanged except F1: one restroom EK(13)-EK(15) behind the I40 navy alcove and donor wall
+# r04 (research REQ 12g): no second court stair - its bay EK(12)-EK(13) is a closed shaft / custodial room
 C_ROOMS = {
     0: [(0.35, EK(3), "lab"), (EK(3), EK(4), "stair"), (EK(4), EK(7), "lab"), (EK(7), EK(12), "lab"),
-        (EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_C, "lab")],
+        (EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), END_C, "lab")],
     1: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(7), "class"), (EK(7), EK(10), "class"),
-                               (EK(10), EK(12), "class"), (EK(12), EK(13), "stair"), (EK(13), EK(15), "rest"),
+                               (EK(10), EK(12), "class"), (EK(12), EK(13), "shaft"), (EK(13), EK(15), "rest"),
                                (EK(15), EK(17), "class")] + offices(EK(17), END_C),
     2: [(0.35, EK(3), "class"), (EK(3), EK(4), "stair")] + offices(EK(4), EK(7)) + [(EK(7), EK(10), "class")] +
-       offices(EK(10), EK(12)) + [(EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest")] +
+       offices(EK(10), EK(12)) + [(EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest")] +
        offices(EK(15), END_C),
     3: offices(0.35, EK(3)) + [(EK(3), EK(4), "stair"), (EK(4), EK(7), "class")] + offices(EK(7), EK(12)) +
-       [(EK(12), EK(13), "stair"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), EK(17), "class")] +
+       [(EK(12), EK(13), "shaft"), (EK(13), EK(14), "rest"), (EK(14), EK(15), "rest"), (EK(15), EK(17), "class")] +
        offices(EK(17), END_C),
 }
 END_ROOM = {0: "lab", 1: "class", 2: "class", 3: "complab"}
@@ -279,11 +281,16 @@ def build_bar_interior(mb):
             plate(mb, F, rect(0.35, 0.35, 69.38, 19.2), [], zt, 0.05, "concrete", None, None)
             continue
         holes = [rect(ST1[0], ST1[1] + 1.3, ST1[2], ST1[3])]
-        if i <= 3:   # court stair 2 and the elevator shaft run G-F3
-            holes += [rect(ST2[0], ST2[1] + 1.3, ST2[2], ST2[3]), rect(ELEV[0] + 0.075, ELEV[2] + 0.075, ELEV[1] - 0.075, 8.825)]
+        if i <= 3:   # the elevator shaft runs G-F3 (r04 REQ 12g: no second court stair ST2)
+            holes += [rect(ELEV[0] + 0.075, ELEV[2] + 0.075, ELEV[1] - 0.075, 8.825)]
         if i in (2, 3):   # portal stair hall (F1 has the OUT_F1 notch)
             holes.append(rect(HALL[0] + 0.075, 0.45, HALL[1] - 0.075, 7.2))
-        plate(mb, F, OUT_F1 if i == 1 else rect(0.35, 0.35, 69.38, 19.2), holes, zt, zt - zb,
+        out_i = OUT_F1 if i == 1 else rect(0.35, 0.35, 69.38, 19.2)
+        if i == 2:   # r04 (REQ 12a): slots in the F2 slab edge behind the flanking windows (sill 7.37 < floor 7.9)
+            out_i = [(0.35, 0.35)] + [p for c in FLANK_U for p in ((c - 0.45, 0.35), (c - 0.45, 0.95),
+                                                                     (c + 0.45, 0.95), (c + 0.45, 0.35))] + \
+                [(69.38, 0.35), (69.38, 19.2), (0.35, 19.2)]
+        plate(mb, F, out_i, holes, zt, zt - zb,
               "concrete" if i == 4 else "vinyl", "ceil_bar")
     # ---- floors G..F3: corridor, rooms, partitions, lights
     for i in range(4):
@@ -320,8 +327,11 @@ def build_bar_interior(mb):
         lights(mb, F, END_A + 0.4, 0.75, 69.0, 11.0, z1)
         lights(mb, F, END_C + 0.4, 11.9, 69.0, 18.8, z1)
     bar_features(mb)
-    # ---- stairs (switch-back, court side) and the portal stair hall
-    for (a0, b0, a1, b1), lv in ((ST1, ST1_LV), (ST2, ST2_LV)):
+    for c in FLANK_U:   # glass guard and steel cap on the F2 window slots
+        F.box(mb, "rail_glass", c - 0.45, 0.945, c + 0.45, 0.955, 7.9, 8.9)
+        F.box(mb, "steel", c - 0.45, 0.93, c + 0.45, 0.97, 8.9, 8.94)
+    # ---- stairs (switch-back, court side; r04 REQ 12g: ST1 only, no second court stair) and the portal stair hall
+    for (a0, b0, a1, b1), lv in ((ST1, ST1_LV),):
         ustair(mb, F, a0, b0, a1, b1, lv)
         seg_rail(mb, F.p(a0, b0 + 1.3), F.p((a0 + a1) / 2, b0 + 1.3), lv[-1])
     portal_hall(mb)

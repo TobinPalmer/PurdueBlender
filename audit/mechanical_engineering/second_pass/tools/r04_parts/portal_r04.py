@@ -116,9 +116,11 @@ def old_portal(mb, C, t, out):
     piers) with the lettered lintel across it at the spring line, continuous carved rosette band, smooth outer
     order with carved blocks at 45/135 degrees and a carved keystone, carved acanthus impost panels; recessed
     dark-bronze door frame (2.10 m) with paired glazed doors, a single-pane transom, a dark head band and a gridded
-    fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates scaled on the frontal M21 close-up."""
+    fanlight (10 columns x 5 tiers) with a dark central ornament. Estimates scaled on the frontal M21 close-up.
+    r04 (research REQ 12d/f): outer radius 2.15, smooth circular extrados - the 45/135 blocks end flush on the
+    arc and only the apex keystone projects (0.07 m)."""
     C = Vector((C.x, C.y))
-    R0, R1, R2, R3 = 0.92, 1.33, 1.56, 2.12  # fanlight / inner order / carved band / outer order radii
+    R0, R1, R2, R3 = 0.92, 1.33, 1.56, 2.15  # fanlight / inner order / carved band / outer order radii
     zs, zi, dp = 5.15, 4.64, -0.45           # spring line, impost (lintel bottom), door plane behind the wall face
     fi, fb, fo = 0.30, 0.47, 0.55              # fronts of the inner order, carved band and outer order
     S = "stone_portal"
@@ -142,11 +144,11 @@ def old_portal(mb, C, t, out):
     TEXTS.append(("Entrance_Name_1", "ENGINEERING", 0.18, (P.x, P.y, 4.78), hdg, "letter"))
     ring(mb, S, C, t, out, zs, R0, R1, 0, 180, dp, fi, n=16, caps=False)               # soffit + inner order
     ring(mb, "stone_carved", C, t, out, zs, R1, R2, 0, 180, dp, fb, n=16, caps=False)  # carved band
-    ring(mb, S, C, t, out, zs, R2, R3, 0, 180, -0.05, fo, n=16, caps=False)            # outer order
+    ring(mb, S, C, t, out, zs, R2, R3, 0, 180, -0.05, fo, n=24, caps=False)            # outer order
     rm = (R2 + R3) / 2
-    ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.13, 83, 97, -0.05, fo + 0.05, n=2)  # carved keystone (M20)
-    for ang in (45, 135):  # carved square blocks with a boss, standing proud of the extrados (M20)
-        ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.08, ang - 10, ang + 10, -0.05, fo + 0.04, n=2)
+    ring(mb, "stone_carved", C, t, out, zs, R2, R3 + 0.07, 83, 97, -0.05, fo + 0.05, n=2)  # carved keystone (M20)
+    for ang in (45, 135):  # carved square blocks with a boss, flush with the smooth extrados (M20, REQ 12f)
+        ring(mb, "stone_carved", C, t, out, zs, R2, R3, ang - 10, ang + 10, -0.05, fo + 0.04, n=2)
         cb = C + t * (rm * math.cos(math.radians(ang)))
         disc_seg(mb, "stone_carved", cb, t, out, zs + rm * math.sin(math.radians(ang)), 0.12, 0, 360,
                  fo + 0.04, fo + 0.09, n=12)

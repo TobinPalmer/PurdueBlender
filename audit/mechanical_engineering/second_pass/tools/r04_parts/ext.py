@@ -512,11 +512,14 @@ def build_1932(mb):
     pier_at = [ne[0] - 1.76] + [(a + b) / 2 for a, b in zip(ne, ne[1:])] + [s_pc - pv, s_pc + pv] + \
         [(a + b) / 2 for a, b in zip(sw, sw[1:])] + [sw[-1] + 1.76]
     extra = []
-    for side in (-1, 1):  # stair-hall windows flanking the portal, half a storey offset (M20, M21, M23 estimates)
+    # r04 (research REQ 12a/b; door-scale heights tied to this portal): 0.78 m flanking windows - G 1x2 0.40-2.15
+    # under the water table, F1 1x3 4.05-6.35, F2 1x3 from the keystone top to the crest top; no F3 flanking
+    # windows (solid brick out to the downpipes, only the triple window over the crest)
+    kz = 5.15 + 2.15 + 0.07   # old_portal spring line + R3 + keystone projection
+    for side in (-1, 1):
         c = s_pc + side * 3.63
-        extra.append((c - 0.25, c + 0.25, 1.35, 1.8, 0, None, "glass_dark"))
-        for (za, zb, tr) in ((4.05, 6.15, [1 / 3, 2 / 3]), (7.6, 9.45, [1 / 3, 2 / 3]), (13.15, 15.05, [0.5])):
-            extra.append((c - 0.36, c + 0.36, za, zb, 0, tr))
+        for (za, zb, tr) in ((0.40, 2.15, [0.5]), (4.05, 6.35, [1 / 3, 2 / 3]), (kz, 9.82, [1 / 3, 2 / 3])):
+            extra.append((c - 0.39, c + 0.39, za, zb, 0, tr))
     for k in (-0.62, 0.0, 0.62):  # triple short windows above the crest (M01, M21)
         extra.append((s_pc + k - 0.22, s_pc + k + 0.22, 13.15, 15.05, 0, None))
     extra.append((s_pc - 1.02, s_pc + 1.02, 0.0, 6.04, 0, None, "void"))  # portal opening (built separately)
