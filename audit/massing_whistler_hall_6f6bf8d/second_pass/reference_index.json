@@ -1,0 +1,267 @@
+{
+  "building_id": "massing_whistler_hall_6f6bf8d",
+  "building_name": "Roy L. Whistler Hall of Agricultural Research (WSLR)",
+  "address": "170 S. University Street, West Lafayette, IN 47907-2072",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7/6)",
+  "local_frame": "Detailed building-local coordinates (metres, +X east, +Y north, +Z up above reference perimeter ground Z0 = 188.848 m NAVD88 / 619.58 ftUS), centered on FID 84/249 bounding-box midpoint placement_origin_xy_m = [-156.3101549800784, -497.011397804896]. Bounded on West by S. University Street (opposite Biochemistry Building, 175 S. University St), on North by David C. Pfendler Hall of Agriculture (715 Mitch Daniels Blvd, physically linked via 2004 2-story connector hyphen), on East by N-S service drive opposite Forest Products Building (175 Marsteller St), and on South by attached Whistler Hall Conservatory Greenhouse, parking lot, and Agriculture Mall Drive (opposite Philip E. Nelson Hall of Food Science, 745 Agriculture Mall Dr).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Esri World Imagery Z20 Leaf-Off Orthophoto (Indiana GIO 2023-02-11 3-inch source) & 5 m Local-XY Edge Overlay",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO) via Esri World Imagery",
+      "author_license": "State of Indiana / Esri World Imagery; public orthophoto reference",
+      "retrieved": "2026-12-08",
+      "capture_date": "2023-02-11 (verified via MapServer/4 citation OBJECTID 1294739/1294854, SRC_RES = 0.0762 m, SRC_ACC = 0.15 m)",
+      "faces": [
+        "Main 2-story white TPO flat roof & terracotta-red perimeter parapet",
+        "2022 $12.5M central laboratory exhaust manifold & 3 E-W lateral branch ducts",
+        "NW, NE, SW & South Headhouse 1-story flat roofs",
+        "SW terracotta standing-seam sloped stair/entry roof hood",
+        "North 2004 Pfendler Hall connector hyphen",
+        "South 18-bay asymmetric glass conservatory greenhouse",
+        "West S. University St landscaped berm, walks & SW rain-garden plaza"
+      ],
+      "features": "Authoritative 3-inch (7.6 cm/px) leaf-off plan of current post-2022 roof and site geometry: resolves the 56.5 m N-S central exhaust manifold trunk along X = +11.6 m (installed in the $12.5M 2022 Mechanical Systems Renovation), ~20 East fan risers, 3 E-W lateral duct branches at Y = +33.0 m, +10.8 m, and -21.5 m, 4 mid-east AHU housings, L-shaped terracotta-red sloped metal hood at SW corner (Edges E19-E20), 18 N-S glazing rafters on the South Conservatory Greenhouse (Edges E01-E16), and exact North hyphen link into Pfendler Hall.",
+      "viewpoint": "Near-nadir orthophoto, side-by-side clean and 5 m local-XY / FID 84 edge-labeled panel (1450x1440).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/aerial_esri_2023_ortho_and_local_grid.jpg",
+      "sha256": "eb6fc73eabe028007db1b5887ced13015144d0e4a9c79313f894f0accb38e665"
+    },
+    {
+      "id": "S02",
+      "title": "USGS / Indiana Statewide 3DEP QL2 LiDAR Point Cloud Tile in2018_29951880_12 (Plan Heightmap & 3 Cross-Sections)",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP",
+      "author_license": "Public domain (State of Indiana / USGS 3DEP)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-04-20",
+      "faces": [
+        "All roof decks, parapets, penthouses & sloped hoods",
+        "South Conservatory Greenhouse asymmetric gable slopes",
+        "West central sunken basement lightwell/courtyard (-2.64 m)",
+        "Perimeter ground datum all 4 sides"
+      ],
+      "features": "123,233 cropped points in NAD83(HARN) / Indiana West (ftUS) + NAVD88 height - Geoid12B (ftUS). Establishes reference Class-2 perimeter ground Z0 = 188.848 m NAVD88 (619.58 ftUS, n=9,379); Main 2F white TPO roof deck Z = +9.074 m (std 0.051 m, n=3,652) and perimeter parapet coping Z = +10.05 m (disproving first-pass 16.20 m / 19.35 m 4-story height!); uniform 1-story wing roof decks Z = +4.80 m and copings Z = +5.32 m across NW, NE, SW (E22), and South Headhouse wings; North chamfered penthouse Z = +8.05..+10.05 m and Pfendler connector bridge Z = +8.12 m; South Conservatory Greenhouse asymmetric E-W gable rising from Z = +3.45 m South eave (Y = -43.39 m) at 24.8 deg to Z = +6.70 m ridge (Y = -36.35 m) and dropping at 28.3 deg to Z = +5.26 m headhouse valley (Y = -33.68 m); and West sunken basement court Z = -2.64 m outside Edge E24.",
+      "viewpoint": "Airborne LiDAR point cloud plan heightmap + 3 orthographic N-S and E-W cross-sections (1520x1080).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/lidar_3dep_2018_heightmap_and_sections.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_whistler_hall_6f6bf8d/refs/wslr_lidar_2018.npz",
+      "sha256": "9ad18f64d00c6dd69cb8f91b31932c796950e87ae1b9d4614616f80055bee9f4"
+    },
+    {
+      "id": "S03",
+      "title": "Purdue University Official Building Photograph \u2014 NW Main Entrance (WSLR5) & West S. University St Facade",
+      "url": "https://events.purdue.edu/roy_l_whistler_hall_of_agricultural_rsh",
+      "image_url": "https://localist-images.azureedge.net/photos/40247437440395/original/b8a5c4cb974bb188f9be551ac9c45f83ba0ccc94.jpg",
+      "provider": "Purdue University Marketing and Media / Localist Events Directory",
+      "author_license": "Purdue University official campus directory reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "Contemporary spring overcast neutral daylight",
+      "faces": [
+        "NW 2-story projecting wing West facade (Edge E26)",
+        "NW 2-story North return wall (Edge E27)",
+        "NW 1-story stepped wing West wall & corner slot window (Edge E28)",
+        "North stepped/chamfered brick penthouse coping tiers",
+        "Recessed NW Accessible Main Entrance portal (WSLR5)"
+      ],
+      "features": "Primary high-resolution (1200x800) neutral-daylight photograph of real Whistler Hall: proves 2-story brutalist/late-modern running-bond russet-tan architectural brick (#9C8379 neutral overcast / #A86451 warm russet), thin terracotta-red painted sheet-metal parapet coping cap (Z = 9.88..10.05 m on 2F; Z = 5.16..5.32 m on 1F), zero horizontal precast concrete belt courses, solid windowless Edge E27 (5.05 m), narrow corner slot window on Edge E28 (1.22 m W x 2.84 m H), deeply recessed NW accessible entrance portal WSLR5 (6.10 m W x 2.20 m D x 2.84 m H) under soldier-brick lintel, continuous Floor-2 horizontal dark-bronze clerestory ribbon window (Z = 5.74..6.74 m) with repeating 1.83 m (4 ft fixed + 2 ft narrow operable casement) mullion pairs above rowlock brick sill, and Floor-1 South dark-bronze storefront ribbon window (Z = 0.45..2.84 m, transom bar at 2.23 m).",
+      "viewpoint": "Architectural shift-lens eye-level view from NW sidewalk along S. University St, local XYZ = (-25.2, +43.9, +0.13) m (1.60 m above -1.47 m street curb), bearing ~138.6 deg SE, f = 19.0 mm.",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/photo_purdue_events_nw_entrance_hero.jpg",
+      "sha256": "45b0595b1c7945f5df6173b4cd3e4b11170871a7128d729e0284462602211aab"
+    },
+    {
+      "id": "S04",
+      "title": "3x Calibrated Photogrammetric Detail Sheet of NW Entrance Portal (WSLR5), Clerestory Mullions & Brick Coursing",
+      "url": "https://events.purdue.edu/roy_l_whistler_hall_of_agricultural_rsh",
+      "provider": "Derived calibrated measurement crop from S03 (Purdue University Localist original)",
+      "author_license": "Purdue University reference crop with 25 px coordinate grid",
+      "retrieved": "2026-12-08",
+      "capture_date": "Contemporary spring overcast neutral daylight",
+      "faces": [
+        "Edge E26 NW corner pier, control joints CJ1 & CJ2, Floor-2 clerestory ribbon, WSLR5 recessed portal, and Floor-1 storefront ribbon"
+      ],
+      "features": "Resolves individual 8-inch modular brick stretchers (8 bricks = 1.63 m NW pier V27->CJ1; ~9.5-10.5 bricks = 2.20 m portal cheek depth), vertical masonry control joints CJ1 (x=618 px) and CJ2 (x=791 px), vertical soldier-course brick lintels (0.20 m H), sloped rowlock brick sills (0.16 m H), flush light-tan portal ceiling soffit, 5-bay dark-bronze entrance storefront with 2.23 m transom, and exact alternating wide-fixed (1.22 m) + narrow-vent (0.61 m) clerestory panes.",
+      "viewpoint": "3x Lanczos zoom crop (x=540..940, y=95..590 of S03) with pixel ruler.",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/detail_nw_hero_3x_calibrated_ruler.jpg",
+      "sha256": "e5b8d5c7d457dcf8c6cff2d6ebb43b4e543fa743bfde290f3445fccf6c9b6e75"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue University Official Forest Products Building Photograph Showing Whistler Hall NE Wing, Roof Ladder, Chamfered Penthouse & Pfendler Connector",
+      "url": "https://events.purdue.edu/forest_products_building",
+      "image_url": "https://localist-images.azureedge.net/photos/40105627013800/original/eec84e22bae467a7ab6b752b7e77aa8d0f04bc18.jpg",
+      "provider": "Purdue University Marketing and Media / Localist Events Directory",
+      "author_license": "Purdue University official campus directory reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "Contemporary clear sunlit late morning",
+      "faces": [
+        "NE 1-story wing North & East faces (Edge E30, northern Edge E00)",
+        "Main 2-story North parapet step & steel roof ladder (Y = +34.0 m)",
+        "North stepped & 45-deg chamfered brick penthouse with terracotta-red metal coping",
+        "2004 Pfendler Hall South connector hyphen & sunken service stair"
+      ],
+      "features": "Direct sunlit ground-level view through the gap between Forest Products Building (FPRD, left) and Pfendler Hall's 2004 South Addition (right): proves Whistler Hall's NE 1-story wing (Edge E30, Z = 5.32 m) is solid windowless running-bond brick capped by terracotta-red sheet-metal coping, shows the galvanized steel roof-access ladder on the East side of the 2F step (Y = +34.0 m, Z = 5.32->10.05 m), confirms the 45-deg sloped terracotta-capped penthouse hood matching Walter Scholer's 1979 drawings, and provides direct sunlight material color reference.",
+      "viewpoint": "Pedestrian eye level (~1.5 m) on Marsteller/Pfendler walk northeast of FPRD, local XYZ \u2248 (+58, +52, +1.5) m, looking WSW (bearing ~242 deg); panel includes 2x right-side crop (1560x620).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/photo_purdue_events_ne_corner_and_penthouse.jpg",
+      "sha256": "0545bca15128a0c0ef3d3ad9691cf022462e07d26be6a3d18d53a3dbe4793d38"
+    },
+    {
+      "id": "S06",
+      "title": "Walter Scholer and Associates, Inc. Architectural Elevations & Building Cross-Section (Project 7721, Sheet 4, Aug. 31, 1979)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1894",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/2/pbuildings:1894/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (Purdue Buildings and Campus Scenes, PPBUC01745)",
+      "author_license": "Walter Scholer and Associates, Inc. / Courtesy Purdue University Libraries; archival reference",
+      "retrieved": "2026-12-08",
+      "capture_date": "1979-08-31",
+      "faces": [
+        "West Elevation (full length, S. University St)",
+        "East Elevation (full length, service alley)",
+        "South Elevation (Conservatory Greenhouse & SW Stair/Entry Tower)",
+        "North Elevation (1-story wings & stepped/chamfered penthouse)",
+        "East-West Building Cross-Section (Sub-Basement, Basement + West Sunken Court, 1st Floor, 2nd Floor, Roof)"
+      ],
+      "features": "Authoritative architect-of-record elevation and section sheet for the Agricultural Research Center (renamed Whistler Hall in 1997): establishes all 4 elevations and the 4-level section (SB = -28 ft, B = -14 ft opening onto West sunken court, 1F = 0 ft, 2F = +14 ft, Roof = +30 ft), continuous 2F West clerestory ribbon, 1F NW recessed entrance (WSLR5), 3-level ribbon glazing in the recessed central West court (Edge E24), 1-story SW brick wing (Edge E22), chamfered SW stair/entry hood (WSLR7), asymmetric South Conservatory Greenhouse, and 7-bay recessed blind-panel masonry articulation along the windowless upper East Elevation (Edge E00).",
+      "viewpoint": "Orthographic architectural drawings (West, East, South, North elevations + E-W cross-section).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/archival_scholer_1979_sheet4_elevations_section.jpg",
+      "sha256": "dcd57e501a74fe95916d9de805230539f5459ed38477ca632fd4545cbf6c406f"
+    },
+    {
+      "id": "S07",
+      "title": "Walter Scholer and Associates, Inc. First & Second Floor Plans and Site Plan (Project 7721, Sheet 3, Aug. 31, 1979)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1895",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/2/pbuildings:1895/full/max/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (Purdue Buildings and Campus Scenes, PPBUC01746)",
+      "author_license": "Walter Scholer and Associates, Inc. / Courtesy Purdue University Libraries; archival reference",
+      "retrieved": "2026-12-08",
+      "capture_date": "1979-08-31",
+      "faces": [
+        "First Floor Plan & Site Plan (NW lobby WSLR5, West office suites, SW 1-story wing, SW stair/entry WSLR7, Headhouse, Greenhouse, East service corridor/dock)",
+        "Second Floor Plan (labels 1-story roofs 'ROOF' at NW, NE, SW Edge E22, and Headhouse)"
+      ],
+      "features": "Confirms the exact 7-bay structural lab grid (~8.8 m / 29 ft bays) between Y = -27.7 m and Y = +34.0 m, the East perimeter service/mechanical chase explaining the windowless upper East brick wall (Edge E00), the 9 modular faculty offices along the West central recess (Edge E24), the 1-story roof labels ('ROOF') on NW, NE, SW (Edge E22), and South Headhouse wings, and the interior corridor/lab organization (noted for exterior_only interior presence record).",
+      "viewpoint": "Orthographic First Floor, Second Floor, and Site plans (North arrow points Left).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/archival_scholer_1979_sheet3_floor_site_plans.jpg",
+      "sha256": "0b8b3eec894d24e33c6fb3bc47ba24e36826afef1dd76623b3649c0b759f5da0"
+    },
+    {
+      "id": "S08",
+      "title": "IndianaMap Multi-Year Orthophoto Comparison (2005, 2013 Off-Nadir East Elevation, 2018, 2023)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IndianaMap 2005, 2013, 2018 & IGIO 2023)",
+      "author_license": "Public domain (State of Indiana)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2005, 2013, 2018, 2023-02-11",
+      "faces": [
+        "East service-alley elevation (Edge E00, exposed in 2013 off-nadir view)",
+        "Roof membrane & exhaust system evolution (2005-2023)",
+        "South Conservatory Greenhouse glazing grid (18 N-S rafters)"
+      ],
+      "features": "Crucial 4-epoch comparison (1520x665): (1) 2005 gray ballasted roof; (2) 2013 smooth light-gray/white TPO re-roofing PLUS off-nadir camera east of WSLR exposing the sunlit 76.76 m East brick wall (Edge E00), confirming zero 2nd-floor windows, 7 recessed brick panel bays, terracotta-red parapet coping, SE ground-level loading recess, and 18 N-S glazing bays on the South Greenhouse; (3) 2018 pre-renovation state with ~100 legacy exhaust fans and newly built SW rain-garden plaza; (4) 2023 post-$12.5M Mechanical Systems Renovation central exhaust manifold.",
+      "viewpoint": "Four-panel multi-epoch overhead/off-nadir orthophoto sheet (1520x665).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/aerial_indiana_multiyear_2005_2013_2018_2023.jpg",
+      "sha256": "d51c9eac49718ef302ec91f8403804d59c4611b11d9c210dd66a85bf56f27486"
+    },
+    {
+      "id": "S09",
+      "title": "Pfendler Hall 2004 Renovation & South Addition Connector to Whistler Hall (e-Archives pbuildings/2552 & Localist)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2552",
+      "secondary_url": "https://events.purdue.edu/david_c_pfendler_hall_of_agriculture",
+      "provider": "Purdue University Libraries e-Archives (PPBUC02355) & Purdue Events Directory",
+      "author_license": "Courtesy Purdue University News Service / Purdue Libraries; reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "2004-03-08 (left) & contemporary daylight (right)",
+      "faces": [
+        "North boundary context: Pfendler Hall 2004 South Addition (Schmidt Associates) & enclosed 2-story hyphen connecting into Whistler Hall Edges E29-E30"
+      ],
+      "features": "Documents Schmidt Associates' $14.5M-$16M Pfendler Hall renovation/addition (completed April 2004) immediately north of Whistler Hall (Y > +43.1 m), showing the East court between FPRD (far left of 2004 photo), Whistler Hall's NE brick wing & hyphen (left background), and Pfendler Hall's new auditorium/lab wing.",
+      "viewpoint": "Two-panel context sheet: Eastward courtyard view looking West at Pfendler addition & WSLR hyphen (left) and NW view of Pfendler Hall along Mitch Daniels Blvd / S. University St (right).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/context_pfendler_2004_south_addition_connector.jpg",
+      "sha256": "8c0bc84a2c90d19ca1d3c772b6bbb1e66c9b8af0559fafcdfaa8a51fd1c34b78"
+    },
+    {
+      "id": "S10",
+      "title": "Elevated East-to-West Campus Sightline from Hawkins Hall 13th Floor Across AGAD & Pfendler Roofs",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_University_from_Hawkins_Hall.jpg",
+      "provider": "Wikimedia Commons",
+      "author_license": "CC BY-SA 4.0 (Wikimedia Commons contributor)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2019",
+      "faces": [
+        "Upper campus skyline & height-envelope verification looking due West along latitude 40.4229 N"
+      ],
+      "features": "Independent elevated sightline from 343 m due East (40.42289 N, -86.91149 W, ~45 m AGL) looking West across Pao Hall (left foreground), EEL/Forestry (lower flat gray roof), Agricultural Administration (AGAD), and Pfendler Hall (left-top clay hipped roof): confirms no 16.2-19.35 m 4-story gabled Whistler mass protrudes above the 2-story tree/FPRD/PFEN eave line, independently corroborating the 10.05 m 2-story LiDAR parapet height.",
+      "viewpoint": "Elevated oblique (~45 m AGL) at campus XY (+231, -501), looking due West (bearing ~270 deg).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/aerial_hawkins_2019_east_elevated_context.jpg",
+      "sha256": "ed2b1c5019ba8da71f75f9f1b1f71a3485d379df6c27eefa2c54f312046e7914"
+    },
+    {
+      "id": "S11",
+      "title": "Forensic Misidentification Proof: 2015 'Whistler Hall Greenhouse' Icicles Photo (Looking South) vs. Philip E. Nelson Hall of Food Science (NLSN)",
+      "url": "https://www.purdue.edu/newsroom/archive/releases/2015/Q1/indiana-expected-to-warm-up-soon-in-january,-then-get-colder-again.html",
+      "secondary_url": "https://events.purdue.edu/philip_e_nelson_hall_of_food_science",
+      "provider": "Purdue Agricultural Communication (Tom Campbell, 2015-01-08) & Purdue Events Directory",
+      "author_license": "Purdue University News Service; forensic comparison panel",
+      "retrieved": "2026-10-26 / verified 2026-12-08",
+      "capture_date": "2015-01-08 (left) & contemporary daylight (right)",
+      "faces": [
+        "South Conservatory Greenhouse south eave icicles (foreground of left photo, looking South at NLSN)"
+      ],
+      "features": "Proves beyond doubt why the first-pass model (`ce3c33048ac7...`) has the wrong building's architecture: Tom Campbell stood inside/under the South eave of Whistler Hall's Conservatory Greenhouse (Y = -43.39 m) looking DUE SOUTH across the parking lot and Agriculture Mall Drive at the 4-story gabled North portico of Philip E. Nelson Hall of Food Science (NLSN, FID 574, 745 Agriculture Mall Dr, right). First-pass modeled NLSN's 4-story 19.35 m gabled facade onto WSLR's East service-alley wall.",
+      "viewpoint": "Looking due South (bearing ~180 deg) from WSLR South Greenhouse eave (0..+12, -43.4, +2.0) toward NLSN.",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/forensic_2015_greenhouse_icicles_vs_nelson_hall.jpg",
+      "sha256": "32428fdc45a18f7e51019374079b2a2d32424314a10a6d80e9a42700859ae996"
+    },
+    {
+      "id": "S12",
+      "title": "Whistler Center for Carbohydrate Research 2025 Laboratory Interior Reference (Exterior-Only Presence Note)",
+      "url": "https://whistlercenter.purdue.edu/",
+      "image_url": "https://whistlercenter.purdue.edu/_media/20250401_whistler-center-for-carbohydrate-research_jc0207.jpg",
+      "provider": "Whistler Center for Carbohydrate Research, Purdue University",
+      "author_license": "Purdue University; reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "2025-04-01",
+      "faces": [
+        "Interior laboratory space (noted only per exterior_only mode, brief 1.6)"
+      ],
+      "features": "Shows painted buff concrete-block (CMU) laboratory walls, metal reagent shelving, and warm fluorescent/LED lighting typical of 1980s Walter Scholer research labs (corroborating Scholer Sheet 3 floor plans S07).",
+      "viewpoint": "Interior laboratory close-up.",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_whistler_lab_cmu_reference_2025.jpg",
+      "sha256": "9d698fb2d31d0b0ce667cbf770d9b340bffcf74437a540054d4b040ed8f9db72"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue Campus GIS BuildingShapesZip4 (FID 84 / FID 249), Campus_Map_image_update_4_1_16 (FID 79) & BldgAccessibleEntry_view (FID 88 WSLR5 & FID 89 WSLR7)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D%27WSLR%27&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "secondary_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0/query?where=Join_%20LIKE%20%27WSLR%25%27&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "provider": "Purdue University Enterprise GIS",
+      "author_license": "Purdue University public GIS service",
+      "retrieved": "2026-10-26 / verified 2026-12-08",
+      "capture_date": "Current campus GIS layer",
+      "faces": [
+        "31-vertex perimeter footprint (Edges E00-E30)",
+        "Accessible entrances WSLR5 (NW) and WSLR7 (SW)"
+      ],
+      "features": "Establishes official building #1008, abbreviation WSLR, address 170 S. University St, BUILT = 1980-05-01, GSF = 93,093 sq ft, ASF = 54,567 sq ft, footprint 25,185 sq ft (2,338.37 m\u00b2 local), 4 total levels with floor-elevation attributes SB = -28, B = -14, G = 0, F01 = 0, F02 = +14, R = +28 (feet above First Floor, proving 2 above-grade stories + Basement + Sub-Basement!), and georeferenced accessible entrances WSLR5 at local (-13.09, +31.11) m and WSLR7 at local (-5.14, -32.20) m.",
+      "viewpoint": "Vector GIS polygon & point features (EPSG:4326).",
+      "local_path": "audit/whistler_hall/sources/purdue_fid84_whistler.json"
+    },
+    {
+      "id": "S14",
+      "title": "Purdue Board of Trustees Minutes (1979-03-16, 1980-05-16, 1983-11-11, 1988-11-18, 1997-09-19, 2001-12-15, 2004-06-29) & 2022 Capital Mechanical Renovation Record",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/4140",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/bot/id/7170",
+      "provider": "Purdue University Libraries e-Archives (Board of Trustees Minutes) & Purdue Capital Asset Management",
+      "author_license": "Purdue University archival public records",
+      "retrieved": "2026-12-08",
+      "capture_date": "1979\u20132022",
+      "faces": [
+        "Whole-building chronology, architect of record, 2004 North connector & 2022 roof exhaust manifold"
+      ],
+      "features": "Documents: (1) May 16, 1980 construction contract award ($9,425,000 total budget; James S. Jackson Co. general contractor) from plans by Walter Scholer and Associates, Inc. dated March 14, 1980 (bot/4138-4141); (2) 1983 & 1988 laboratory completion contracts (bot/9916-9917, bot/5609); (3) Sept. 19, 1997 unanimous resolution renaming the Agricultural and Research Building as the Roy L. Whistler Hall of Agricultural Research (bot/7170); (4) Dec. 15, 2001\u2013April 2004 Pfendler Hall Renovation/Addition by Schmidt Associates & Hagerman Construction connecting into WSLR's North end (bot/9561, 30797); (5) ca. 2022 $12.5M Mechanical Systems Renovation replacing ~100 legacy exhaust fans with the central rooftop manifold exhaust system and 3 new AHUs.",
+      "viewpoint": "Archival text transcripts (cached in refs/).",
+      "local_path": "audit/whistler_hall/source_register.md"
+    }
+  ]
+}
