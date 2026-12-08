@@ -1,0 +1,202 @@
+{
+  "building_id": "massing_shealy_frances_m_residence_hall_a210e50",
+  "asset_path": "modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend",
+  "asset_sha256": "2beb0b64a1d0f7b3062120aa4c81e1b422c21b602fc2ba4d408c417072b7edb0",
+  "scene": "Building_massing_shealy_frances_m_residence_hall_a210e50",
+  "expected_scene": "Building_massing_shealy_frances_m_residence_hall_a210e50",
+  "collection": "Asset_massing_shealy_frances_m_residence_hall_a210e50",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 71,
+  "mesh_objects": 9,
+  "mesh_names": [
+    "Shealy_Doors_Hardware",
+    "Shealy_Exterior_Masonry",
+    "Shealy_Interior_Fixtures",
+    "Shealy_Interior_Furniture",
+    "Shealy_Interior_Structure",
+    "Shealy_Limestone_Trim",
+    "Shealy_Roof_Slate_Copper",
+    "Shealy_Site_Landscape",
+    "Shealy_Windows_Glazing"
+  ],
+  "light_objects": 61,
+  "total_vertices": 214164,
+  "total_polygons": 54537,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "SHLY_Art_Tex",
+    "SHLY_LionShield_Tex",
+    "SHLY_Mosaic_Tex",
+    "SHLY_Plaque_Tex",
+    "SHLY_Rug_Tex",
+    "SHLY_TunnelSign_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -629.0945,
+    -171.2023,
+    -2.57
+  ],
+  "bounds_max": [
+    -561.4673,
+    -128.1758,
+    19.55
+  ],
+  "size_m": [
+    67.6272,
+    43.0265,
+    22.12
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 5,
+  "same_mat_overlap_pairs": {
+    "SHLY_Plaster (Shealy_Interior_Structure <-> Shealy_Interior_Structure)": 1,
+    "SHLY_Foliage (Shealy_Site_Landscape <-> Shealy_Site_Landscape)": 4
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "SHLY_Plaster",
+        "SHLY_Plaster"
+      ],
+      "objs": [
+        "Shealy_Interior_Structure",
+        "Shealy_Interior_Structure"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0106,
+      "plane_delta_mm": 0.02,
+      "sample_pt": [
+        -624.584,
+        -165.123,
+        11.485
+      ],
+      "normal": [
+        0.7,
+        0.71,
+        -0.0
+      ]
+    },
+    {
+      "pair": [
+        "SHLY_Foliage",
+        "SHLY_Foliage"
+      ],
+      "objs": [
+        "Shealy_Site_Landscape",
+        "Shealy_Site_Landscape"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0076,
+      "plane_delta_mm": 0.63,
+      "sample_pt": [
+        -601.695,
+        -133.085,
+        0.523
+      ],
+      "normal": [
+        0.98,
+        -0.13,
+        -0.15
+      ]
+    },
+    {
+      "pair": [
+        "SHLY_Foliage",
+        "SHLY_Foliage"
+      ],
+      "objs": [
+        "Shealy_Site_Landscape",
+        "Shealy_Site_Landscape"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.93,
+      "sample_pt": [
+        -601.561,
+        -133.237,
+        0.563
+      ],
+      "normal": [
+        -0.37,
+        -0.72,
+        0.59
+      ]
+    },
+    {
+      "pair": [
+        "SHLY_Foliage",
+        "SHLY_Foliage"
+      ],
+      "objs": [
+        "Shealy_Site_Landscape",
+        "Shealy_Site_Landscape"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0054,
+      "plane_delta_mm": 0.45,
+      "sample_pt": [
+        -600.308,
+        -132.994,
+        0.527
+      ],
+      "normal": [
+        -0.72,
+        0.62,
+        0.31
+      ]
+    },
+    {
+      "pair": [
+        "SHLY_Foliage",
+        "SHLY_Foliage"
+      ],
+      "objs": [
+        "Shealy_Site_Landscape",
+        "Shealy_Site_Landscape"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0083,
+      "plane_delta_mm": 0.2,
+      "sample_pt": [
+        -601.729,
+        -153.165,
+        0.698
+      ],
+      "normal": [
+        -0.49,
+        0.11,
+        -0.87
+      ]
+    }
+  ],
+  "glazing_panes_checked": 440,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "SHLY_Glass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
