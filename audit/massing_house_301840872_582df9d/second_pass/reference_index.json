@@ -1,0 +1,355 @@
+{
+  "building_id": "massing_house_301840872_582df9d",
+  "building_name": "Delta Gamma Sorority — Beta Iota Chapter (SODG)",
+  "address": "303 Waldron Street, West Lafayette, IN 47906",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7)",
+  "local_frame": "Campus world coordinates directly (kind = massing, placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above adopted reference base grade Z0 = 188.714 m NAVD88 / 619.14 ftUS at the East Waldron Street sidewalk). NW corner of W. 3rd Street (South) and N. Waldron Street (East); West rear alley faces Bechtel Innovation Design Center (BIDC, 1090 3rd St); North 10-stall parking lot borders Kappa Kappa Gamma (325 Waldron St).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2013 & 2023-02-11 3-Inch Leaf-Off Orthophotos with Purdue GIS FID 783 Perimeter & 1 m Campus-XY Rulers",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS orthophotography)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2013 spring leaf-off (left) & 2023-02-11 leaf-off (right; Esri/IGIO citation OBJECTID 1294854, SRC_RES=0.0762 m, SRC_ACC=0.15 m)",
+      "faces": ["roof (perimeter brown shingle hip slopes, flat black EPDM central deck, 4 white dome skylights, NE & SE brick chimneys, East curved barrel dormer, SW & NW cross-gables)", "East raised front patio & central 6-riser steps", "West rear canopy & L-shaped concrete ADA ramp", "South AC condensers & SE lawn anchor/sign"],
+      "viewpoint": {
+        "type": "orthophoto_pair_with_campus_xy_rulers",
+        "approx_campus_xyz_m": [-391.0, 14.5, 600.0],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s01_igio_2013_2023_ortho_1m_rulers.jpg",
+      "size_px": [1600, 800],
+      "bytes": 228274,
+      "sha256": "7ec07c754d2e942ee487c5dc5f1867d21b51cd44accb2b526caf58731dbb1636"
+    },
+    {
+      "id": "S02",
+      "title": "Indiana GIO Multi-Year Orthophoto Evolution (2005, 2013, 2018, 2023) & 160 m Third/Waldron Street Context",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS orthophotography)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2005, 2013, 2018, and 2023-02-11",
+      "faces": ["roof & site evolution 2005-2023", "surrounding context (3rd & Waldron Motion P, bollards, BIDC to West, HAGL to SW, PGU to SE, 325 Waldron to North)"],
+      "viewpoint": {
+        "type": "orthophoto_multiyear_context",
+        "approx_campus_xyz_m": [-391.0, 14.5, 600.0],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s02_igio_multiyear_2005_2023_context.jpg",
+      "size_px": [1520, 760],
+      "bytes": 266564,
+      "sha256": "740e6c756ca085f3a93e10ab7b3cd0b4efe0907f735905d68abbc40485428348"
+    },
+    {
+      "id": "S03",
+      "title": "USGS / Indiana Statewide 2018 3DEP QL2 LiDAR Point Cloud (in2018_29951885_12.copc.laz) Plan, Cross-Sections & Fitted Planes",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-04-20 (LAS header 2018-10-19; EPSG:2966 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "faces": ["all roof slopes & flat EPDM central deck", "SW & NW cross-gables", "East barrel dormer", "NE & SE chimneys & skylights", "East raised front patio", "West rear canopy & ADA ramp", "directional street/alley/parking grades"],
+      "viewpoint": {
+        "type": "airborne_lidar",
+        "approx_campus_xyz_m": [-391.0, 14.5, 1200.0],
+        "heading_deg": null,
+        "height_m": 1200.0
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s03_lidar_3dep_2018_planes_and_sections.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301840872_582df9d/refs/dg_lidar_2018_crop.npz",
+      "size_px": [1500, 950],
+      "bytes": 442440,
+      "sha256": "0678c1654a38bd4481c4858e33e3400be90e3430b50653da67241839cfc077c1"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue University News Service 2020 Elevated SE Oblique Hero Photograph from University St Parking Garage (cline-thirdstreetP.jpg)",
+      "url": "https://www.purdue.edu/newsroom/archive/releases/2020/Q3/major-makeover-transforms-third-street-into-pedestrian-friendly-corridor.html",
+      "image_url": "https://www.purdue.edu/uns/images/2020/cline-thirdstreetP.jpg",
+      "provider": "Purdue University News Service",
+      "author": "Purdue University Photo / Rebecca Cline & Mark Simons",
+      "license": "(c) Purdue University; official public press release photograph; downscaled research snapshot (2580x1720 raw cached)",
+      "retrieved": "2026-12-08",
+      "capture_date": "Summer 2020 (Third Street Student Success Corridor completion)",
+      "faces": ["South elevation (E00: 1990 West addition bays, eave step, white-louvered SW cross-gable, 4 AC condensers, SE blue spruce)", "East elevation (E13: 3 shuttered Georgian bays; E06-E12: 3-bay taupe stucco pavilion, curved barrel dormer, arched fanlight, doors; E04: NE brick wing)", "East raised patio, brick retaining walls, 6-riser steps & handrails", "Roof (brown shingles, flat black EPDM deck, 4 white dome skylights, roof vents, SE & NE red-brick chimneys)", "Site context (SE 'DELTA GAMMA' brick sign, lawn anchor, Motion P intersection)"],
+      "viewpoint": {
+        "type": "elevated_oblique_photo",
+        "approx_campus_xyz_m": [-314.0, -28.0, 17.5],
+        "heading_deg": 298.0,
+        "height_m": 17.5
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s04_purdue_news_2020_elevated_se_hero.jpg",
+      "size_px": [1600, 1067],
+      "bytes": 635223,
+      "sha256": "6575ca0c8ee607d93702b1b178a961c1f9d893c2358028ef6ee3e27d62153f09"
+    },
+    {
+      "id": "S05",
+      "title": "Native-Resolution 1:1 Pixel Crop & Coordinate Grid of 2020 Purdue News Photo on South & East Elevations",
+      "url": "https://www.purdue.edu/uns/images/2020/cline-thirdstreetP.jpg",
+      "provider": "Purdue University News Service (derived 1:1 pixel calibration plate)",
+      "author": "Purdue University Photo / Rebecca Cline",
+      "license": "(c) Purdue University; derived research calibration crop",
+      "retrieved": "2026-12-08",
+      "capture_date": "Summer 2020",
+      "faces": ["South elevation (E00) eave step & cross-gable louver detail", "SE brick wing East face (E13) all 3 shuttered bays", "Central stucco pavilion & curved black standing-seam barrel dormer", "NE brick wing East face (E04) southern bay", "SE & NE chimneys & 4 skylight domes"],
+      "viewpoint": {
+        "type": "elevated_oblique_1to1_crop",
+        "approx_campus_xyz_m": [-314.0, -28.0, 17.5],
+        "heading_deg": 298.0,
+        "height_m": 17.5
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s05_purdue_news_2020_south_east_detail.jpg",
+      "size_px": [1000, 540],
+      "bytes": 264338,
+      "sha256": "47be889bb24e2be2de88ddb33e2cd1bcde230b3e6b7d916e4b877a7e5b14a794"
+    },
+    {
+      "id": "S06",
+      "title": "2018 Purdue Delta Gamma Member Blog Neutral-Daylight Close-Up of Central Pavilion, Barrel Dormer & '303' Plaque (img_0412.jpg)",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "image_url": "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/02/img_0412.jpg",
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research comparison snapshot (2744x3662 raw cached)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-02 (winter overcast neutral daylight)",
+      "faces": ["Central 3-bay Neo-Georgian stucco pavilion (Edges E06-E12)", "Curved barrel dormer & semi-elliptical leaded fanlight window", "3-part L2 center window & 3x4-muntin L2 flanking windows", "Gold/brass 'Δ Γ' relief letters & black wall floodlight", "Keystone molded white entablatures, leaded bevelled transoms & twin black coach lanterns", "East brick patio wall, precast concrete coping & carved '303' Indiana limestone plaque"],
+      "viewpoint": {
+        "type": "ground_photo_closeup_frontal_east",
+        "approx_campus_xyz_m": [-368.5, 13.8, 1.55],
+        "heading_deg": 271.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s06_chapter_2018_east_pavilion_303_closeup.jpg",
+      "size_px": [1199, 1600],
+      "bytes": 362844,
+      "sha256": "a4f2cd0215b97aa7925271137b8cd499cf73492a996ee2e24ab5695201636de1"
+    },
+    {
+      "id": "S07",
+      "title": "2018 Purdue Delta Gamma Full-Width East Frontal Chapter Photograph on Waldron Street Patio (dg-group-pic.png)",
+      "url": "https://purduesororityblogger.wordpress.com/2018/01/23/the-journey-begins/",
+      "image_url": "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/01/dg-group-pic.png",
+      "provider": "Purdue Sorority Blogger (Beta Iota Chapter Resident Blog)",
+      "author": "Beta Iota Chapter / resident blog",
+      "license": "Copyright reserved; research comparison snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2017-2018 recruitment/Bid Day",
+      "faces": ["Full central 3-bay stucco pavilion (E06-E12)", "NE red-brick wing East face (E04: L2 12-light/6-over-6 windows, white 2-panel shutters, L1 windows, white-framed basement window at grade)", "SE red-brick wing inner bay (E13)", "Bronze/black downspouts at V13 & V06 brick-to-stucco junctions", "East brick patio wall & coping"],
+      "viewpoint": {
+        "type": "ground_photo_frontal_east",
+        "approx_campus_xyz_m": [-364.5, 14.2, 1.65],
+        "heading_deg": 271.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s07_chapter_2018_east_full_frontal.jpg",
+      "size_px": [896, 602],
+      "bytes": 218904,
+      "sha256": "f9bf01365d985a2c02e8cdf9ae4d2a279590533a8f8f6e6803b3c0b697785aa6"
+    },
+    {
+      "id": "S08",
+      "title": "2026 Purdue Panhellenic Association Delta Gamma Chapter Profile Composite (cost/delta-gamma)",
+      "url": "https://www.purduepanhellenic.com/cost/delta-gamma",
+      "image_url": "https://static.wixstatic.com/media/504fc1_383f2daa50fc421ab4597608d8f9011e~mv2.png",
+      "provider": "Purdue University Panhellenic Association",
+      "author": "Purdue Panhellenic / Delta Gamma Beta Iota",
+      "license": "(c) Purdue Panhellenic Association; downscaled research snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2024-2026",
+      "faces": ["Bottom-left panel: close-up of current warm-greige central entry double doors (E09), leaded 3-arch transom, keystone entablature, twin black coach lanterns, wall floodlight, and flanking recessed doors (E11 & E07)", "Top-left panel: East porch red-brick retaining wall, limestone coping & SE brick wing"],
+      "viewpoint": {
+        "type": "ground_photo_porch_closeup",
+        "approx_campus_xyz_m": [-374.5, 14.2, 1.60],
+        "heading_deg": 271.0,
+        "height_m": 1.60
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s08_panhellenic_2026_entrance_and_porch.jpg",
+      "size_px": [1112, 599],
+      "bytes": 202435,
+      "sha256": "1659212235ae5f67434ce135fe8b078473ccc203564123098bd1a1725b21eedd"
+    },
+    {
+      "id": "S09",
+      "title": "2014 Bid Day Close-Up of Polychrome Red-and-Clinker Brick Bond, Georgian Sash, Wood Spandrel Apron & Shutters (blogg.png)",
+      "url": "https://purduesororityblogger.wordpress.com/2018/03/01/being-a-legacy/",
+      "image_url": "https://purduesororityblogger.wordpress.com/wp-content/uploads/2018/03/blogg.png",
+      "provider": "Purdue Sorority Blogger",
+      "author": "Molly Skarbeck / Beta Iota resident blog",
+      "license": "Copyright reserved; research comparison snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "2014-08 (Bid Day 2014)",
+      "faces": ["1959 brick wing L1 windows close-up: polychrome red face brick with dark purple-black clinker headers & crisp white mortar, rowlock brick sill, recessed white paneled wood spandrel apron under 8-over-8 / 6-over-6 Georgian sash, and white 2-panel Georgian shutters"],
+      "viewpoint": {
+        "type": "ground_photo_wall_closeup",
+        "approx_campus_xyz_m": [-375.5, 5.0, 1.50],
+        "heading_deg": 271.0,
+        "height_m": 1.50
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s09_chapter_2014_brick_window_shutter_detail.jpg",
+      "size_px": [750, 1334],
+      "bytes": 194078,
+      "sha256": "865081fc63839e138396c8cb2f8fb90d3dcfbf98433682b1559de5da1a701ec2"
+    },
+    {
+      "id": "S10",
+      "title": "Off-Nadir 3-Inch Orthophoto Strips of West Rear Facade (IGIO 2013) & South Facade (IGIO 2023) + Shive-Hattery BIDC Dusk View",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage",
+      "secondary_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "provider": "Indiana GIO (top/middle) & Shive-Hattery Architecture Portfolio (bottom)",
+      "author": "State of Indiana GIO / Shive-Hattery",
+      "license": "Public domain IGIO orthophotos + downscaled architectural portfolio comparison crop",
+      "retrieved": "2026-12-08",
+      "capture_date": "2013 spring (West strip), 2023-02-11 (South strip), c. 2018 (BIDC dusk photo)",
+      "faces": ["West rear facade (E01-E02, 29.49 m: 9-10 upper window bays, rear entry canopy at Y=10.0-11.5 m, L-shaped concrete ADA ramp at Y=11.5-19.8 m)", "South facade (E00, 22.44 m: all window bays & 4 AC condensers)", "SW corner & West hip/gable silhouette from 3rd & Russell St"],
+      "viewpoint": {
+        "type": "offnadir_aerial_strips_and_west_ground_context",
+        "approx_campus_xyz_m": [-455.0, -18.0, 1.70],
+        "heading_deg": 78.0,
+        "height_m": 1.70
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s10_west_and_south_offnadir_and_bidc_view.jpg",
+      "size_px": [1500, 1270],
+      "bytes": 232336,
+      "sha256": "23d4b84138fa63ce111fda009b062f8509874cc3c01ec826fb1ce868a827ec0e"
+    },
+    {
+      "id": "S11",
+      "title": "1960 Purdue Debris (p. 460) & 1977 Purdue Debris (p. 296) Exterior Photographs of Original Feb 1959 U-Shaped Georgian House",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/37012",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/49962",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Purdue Debris (1960 & 1977)",
+      "license": "Public university digital archive; educational/research use",
+      "retrieved": "2026-12-08",
+      "capture_date": "1959-1960 (left) and 1976-1977 (right)",
+      "faces": ["Original 1959 South Brick Wing (E00 east half & E13 3 shuttered bays)", "Original 1959 North Brick Wing (E04 & courtyard bays)", "Pre-infill open East courtyard & 2-story white stucco recessed center bar"],
+      "viewpoint": {
+        "type": "archival_ground_photos",
+        "approx_campus_xyz_m": [-358.0, -12.0, 1.60],
+        "heading_deg": 308.0,
+        "height_m": 1.60
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s11_debris_1960_1977_original_ushaped_house.jpg",
+      "size_px": [1580, 560],
+      "bytes": 183909,
+      "sha256": "88e6f34d8ed926daf7caba895318e2117da8228f20de68d446577395e1ce781c"
+    },
+    {
+      "id": "S12",
+      "title": "1972, 1990, 1993 & 2000 Purdue Debris Phasing & Detail Proof Sheet (Quoins, 1989-90 West Addition, 1993 Steps, c. 1994-99 Courtyard Infill)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/53384",
+      "secondary_urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/58518",
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/63018",
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/62118"
+      ],
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Purdue Debris (1972 p. 374, 1990 p. 187, 1993 p. 193, 2000 p. 177)",
+      "license": "Public university digital archive; educational/research use",
+      "retrieved": "2026-12-08",
+      "capture_date": "1972, 1990, 1993, and Fall 1999",
+      "faces": ["1959 brick wing staggered corner quoins, 8-over-8 sash & 2-panel wood spandrel aprons (1972)", "East front steps, handrails, '303' carved limestone plaque & 'Δ Γ' brick emblem (1993 & 2000)", "Completed Neo-Georgian stucco courtyard infill transoms (Fall 1999)"],
+      "viewpoint": {
+        "type": "archival_multi_view_sheet",
+        "approx_campus_xyz_m": [-366.0, 14.2, 1.60],
+        "heading_deg": 271.0,
+        "height_m": 1.60
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s12_debris_1972_1990_1993_2000_evolution.jpg",
+      "size_px": [1550, 1100],
+      "bytes": 451644,
+      "sha256": "c64ad699a264a1a5e8843b6d1e7bffdf83be7e617c7ae59a8a9b59a73f6f1c8b"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue Board of Trustees Dec 12, 2025 Real Estate Resolution & Exhibit A Map (Delta Gamma real estate 111325.pdf)",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2025/09.%20december/PFC/Delta%20Gamma%20real%20estate%20111325.pdf",
+      "provider": "Purdue University Board of Trustees (Physical Facilities Committee)",
+      "author": "Nathan Manges, Senior Director, Real Estate, Purdue University",
+      "license": "Public institutional governance document",
+      "retrieved": "2026-12-08",
+      "capture_date": "2025-11-13 / Approved 2025-12-12",
+      "faces": ["Campus block & parcel confirmation: 303 Waldron St (0.36 ac) + 401 Waldron St lot (0.14 ac) acquired for $8.3M and leased back to Beta Iota of Delta Gamma while new house is planned at 500 N. Russell / 503 Waldron"],
+      "viewpoint": {
+        "type": "official_campus_map_and_resolution",
+        "approx_campus_xyz_m": null,
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s13_purdue_bot_2025_exhibit_a_map.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301840872_582df9d/refs/purdue_bot_delta_gamma_real_estate_111325.pdf",
+      "size_px": [1000, 880],
+      "bytes": 119562,
+      "sha256": "ab5e528446aaf97b9f6ae27cdba29ca4a14176b6d292287252a22c233504b4d7"
+    },
+    {
+      "id": "S14",
+      "title": "2018 Chapter Blog Interior Evidence Overview (Lounge, Study/Dining, 2F Bedroom Blinds, Cold-Air Bunk Room)",
+      "url": "https://purduesororityblogger.wordpress.com/2018/02/15/so-many-girls-so-little-places/",
+      "provider": "Purdue Sorority Blogger",
+      "author": "Beta Iota resident author",
+      "license": "Copyright reserved; downscaled research overview (noted per brief 1.6 exterior_only rule)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-02",
+      "faces": ["Interior spaces noted for brief 1.6 & exterior glazing backing: proves white 1-inch horizontal mini-blinds behind bedroom sash windows and warm interior lighting in main-floor lounge"],
+      "viewpoint": {
+        "type": "interior_reference_collage",
+        "approx_campus_xyz_m": [-390.0, 14.5, 2.5],
+        "heading_deg": null,
+        "height_m": 2.5
+      },
+      "local_path": "audit/massing_house_301840872_582df9d/second_pass/sources/s14_interior_evidence_2018_overview.jpg",
+      "size_px": [1060, 820],
+      "bytes": 254338,
+      "sha256": "9e6c751be9fa843fbe59e4da8361c283d2b8bcbfafe0c7e3daac420bb3ca26cb"
+    },
+    {
+      "id": "S15",
+      "title": "Purdue GIS BuildingShapesZip4 FeatureServer Layer 0 — Official 14-Vertex Footprint (FID 783, SODG)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D783&outFields=*&returnGeometry=true&outSR=3857&f=pjson",
+      "provider": "Purdue University GIS",
+      "author": "Purdue University Facilities / GIS",
+      "license": "Public ArcGIS FeatureServer record",
+      "retrieved": "2026-10-28 (verified 2026-12-08)",
+      "capture_date": "Current campus GIS dataset",
+      "faces": ["14-vertex building wall perimeter (22.44 m E-W x 29.50 m N-S, 657.41 m2 campus XY area) including the exact 0.55-0.64 m stepped central East entrance pavilion (Edges E06-E12)"],
+      "viewpoint": {
+        "type": "vector_footprint",
+        "approx_campus_xyz_m": [-384.78, 15.12, 0.0],
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/delta_gamma_fid783/sources/purdue_gis_fid783_2026-10-28_3857.json"
+    },
+    {
+      "id": "S16",
+      "title": "Indiana State Budget Committee April 2026 Agenda & Minutes (Item 4: Beta Iota of Delta Gamma House, B-1-26-3-11)",
+      "url": "https://www.in.gov/sba/files/April-2026-Minutes.pdf",
+      "provider": "Indiana State Budget Agency",
+      "author": "Indiana State Budget Committee",
+      "license": "Public domain state government record",
+      "retrieved": "2026-10-28 (decoded 2026-12-08)",
+      "capture_date": "2026-04",
+      "faces": ["Confirms 303 Waldron St scale and floor count: nearly 18,000 GSF residential property with two stories and a basement (superseding Purdue GIS placeholder NUM_LEVELS=1)"],
+      "viewpoint": {
+        "type": "state_budget_record",
+        "approx_campus_xyz_m": null,
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/delta_gamma_fid783/sources/indiana_state_budget_committee_april_2026_minutes.pdf"
+    }
+  ]
+}

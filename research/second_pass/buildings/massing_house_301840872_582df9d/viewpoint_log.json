@@ -1,0 +1,158 @@
+{
+  "building_id": "massing_house_301840872_582df9d",
+  "building_name": "Delta Gamma Sorority — Beta Iota Chapter (303 Waldron Street)",
+  "coordinate_frame": "campus world coordinates directly (kind = massing, placement_origin_xy_m = null; metres, +X east, +Y north, +Z up above East/Waldron St sidewalk datum Z0 = 188.714 m NAVD88 / 619.14 ftUS)",
+  "footprint_centroid_campus_xy_m": [-391.01, 14.42],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_2023_SOUTH_LEAN",
+      "source_id": "S01",
+      "type": "orthophoto_offnadir",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [-391.0, -45.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_all_slopes_and_epdm_deck", "south_facade_E00_full_bay_rhythm", "sw_and_nw_cross_gables", "east_barrel_dormer", "east_front_patio_and_steps", "west_ada_ramp"],
+      "limitations": "3-inch (0.076 m/px) leaf-off orthophoto with slight south-to-north camera lean; resolves roof deck, 4 skylights, 2 chimneys, South wall window rhythm, and AC condensers, not fine muntin thickness."
+    },
+    {
+      "view_id": "V02_ORTHO_IGIO_2013_WEST_LEAN",
+      "source_id": "S01",
+      "type": "orthophoto_offnadir",
+      "capture_date": "2013-04",
+      "approx_campus_xyz_m": [-465.0, 14.5, 600.0],
+      "compass_bearing_deg": 90.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["west_rear_facade_E01_E02_full_bay_rhythm", "west_rear_service_canopy_and_ada_ramp", "roof_all_slopes_and_4_skylights", "east_front_patio_and_6_steps", "se_lawn_anchor_and_sign"],
+      "limitations": "3-inch leaf-off orthophoto with west-to-east camera lean; exposes the entire 29.49 m West rear facade upper window sequence, rear canopy, and L-shaped ADA ramp, while lower L1 bays behind the ramp are foreshortened."
+    },
+    {
+      "view_id": "V03_LIDAR_3DEP_2018",
+      "source_id": "S03",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [-391.0, 14.5, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": ["roof_central_epdm_deck", "roof_4_hip_slopes", "sw_and_nw_cross_gables", "east_barrel_dormer", "ne_and_se_chimneys", "east_raised_patio", "west_rear_canopy", "perimeter_ground_grades"],
+      "limitations": "QL2 airborne point cloud (~0.5 m spacing, 1,935 building-buffer returns); measures roof planes to 0.020-0.104 m RMSE, eave height step (8.06 m W vs 8.80 m E), chimneys, barrel dormer, and patio deck, not wall openings."
+    },
+    {
+      "view_id": "V04_ELEVATED_SE_HERO_PGU_2020",
+      "source_id": "S04",
+      "type": "elevated_photo",
+      "capture_date": "2020-08",
+      "approx_campus_xyz_m": [-314.0, -28.0, 17.5],
+      "compass_bearing_deg": 298.0,
+      "blender_camera_estimate": {
+        "image_size": [2580, 1720],
+        "location_xyz_m": [-314.0, -28.0, 17.5],
+        "rotation_euler_xyz_deg": [81.5, 0.0, 28.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 55.0
+      },
+      "faces_covered": ["south_facade_E00_west_addition_and_gable", "east_facade_SE_wing_E13_all_3_bays", "east_central_stucco_pavilion_E06_E12_and_barrel_dormer", "east_facade_NE_wing_E04_south_bay", "east_raised_patio_walls_and_steps", "roof_shingles_epdm_deck_4_skylights_2_chimneys"],
+      "limitations": "Mature blue spruce at SE corner V00 screens eastern half of South facade E00 (resolved by V01 and V10/V11 archival views); ornamental tree on patio partially overlaps E13 Bay 3 L1 and E09 left jamb (resolved by V05 and V06)."
+    },
+    {
+      "view_id": "V05_EAST_CENTRAL_PAVILION_CLOSEUP_2018",
+      "source_id": "S06",
+      "type": "ground_photo",
+      "capture_date": "2018-02",
+      "approx_campus_xyz_m": [-368.5, 13.8, 1.55],
+      "compass_bearing_deg": 271.0,
+      "blender_camera_estimate": {
+        "image_size": [1199, 1600],
+        "location_xyz_m": [-368.5, 13.8, 1.55],
+        "rotation_euler_xyz_deg": [102.0, 0.0, 90.8],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 28.0
+      },
+      "faces_covered": ["east_central_stucco_pavilion_E06_E12", "curved_barrel_dormer_and_arched_fanlight", "gold_delta_gamma_letters", "keystone_entablatures_and_leaded_transoms", "east_patio_brick_wall_and_303_limestone_plaque"],
+      "limitations": "Upward close perspective from front lawn; patio brick wall hides lower halves of the 3 entrance doors (resolved by V07 Panhellenic porch close-up)."
+    },
+    {
+      "view_id": "V06_EAST_FULL_FRONTAL_GROUP_2018",
+      "source_id": "S07",
+      "type": "ground_photo",
+      "capture_date": "2017-09",
+      "approx_campus_xyz_m": [-364.5, 14.2, 1.65],
+      "compass_bearing_deg": 271.0,
+      "blender_camera_estimate": {
+        "image_size": [896, 602],
+        "location_xyz_m": [-364.5, 14.2, 1.65],
+        "rotation_euler_xyz_deg": [93.0, 0.0, 90.8],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 32.0
+      },
+      "faces_covered": ["east_SE_wing_E13_inner_corner", "east_central_stucco_pavilion_E06_E12", "east_NE_wing_E04_bays_1_and_2_plus_basement_window"],
+      "limitations": "Warm color grade; chapter members standing on patio screen L1 sills/doors, while L2 windows, shutters, stucco reveals, downspouts, and NE basement window are clear."
+    },
+    {
+      "view_id": "V07_EAST_PORCH_DOORS_CLOSEUP_2026",
+      "source_id": "S08",
+      "type": "ground_photo",
+      "capture_date": "2025",
+      "approx_campus_xyz_m": [-374.5, 14.2, 1.60],
+      "compass_bearing_deg": 271.0,
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": ["east_central_double_doors_E09", "east_flanking_recessed_doors_E11_and_E07", "coach_lanterns_and_keystone_headers"],
+      "limitations": "Cropped composite panel on Purdue Panhellenic chapter page; subjects stand in front of center door panels while door stiles, sidelights/jambs, transoms, lanterns, and current neutral warm-greige stucco color are unobstructed."
+    },
+    {
+      "view_id": "V08_BRICK_AND_WINDOW_APRON_CLOSEUP_2014",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "2014-08",
+      "approx_campus_xyz_m": [-375.5, 5.0, 1.50],
+      "compass_bearing_deg": 271.0,
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": ["1959_wing_brickwork_and_L1_shuttered_windows"],
+      "limitations": "Temporary Bid Day banner hangs over upper sash of left window; exposes polychrome red/clinker brick coursing, white mortar, rowlock sill, white paneled wood spandrel apron, 8-over-8 muntins, and 2-panel shutters at high detail."
+    },
+    {
+      "view_id": "V09_WEST_SW_CONTEXT_FROM_BIDC_2018",
+      "source_id": "S10",
+      "type": "ground_photo",
+      "capture_date": "2018-05",
+      "approx_campus_xyz_m": [-455.0, -18.0, 1.70],
+      "compass_bearing_deg": 78.0,
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": ["sw_corner_and_west_gable_silhouette_behind_BIDC"],
+      "limitations": "Dusk architectural photo of Bechtel Innovation Design Center looking ENE down 3rd Street; captures Delta Gamma only in dark right-background shadow."
+    },
+    {
+      "view_id": "V10_ARCHIVAL_SE_OBLIQUE_1960",
+      "source_id": "S11",
+      "type": "archival_ground_photo",
+      "capture_date": "1959-11",
+      "approx_campus_xyz_m": [-358.0, -12.0, 1.60],
+      "compass_bearing_deg": 308.0,
+      "focal_mm_35mm_equiv": 40.0,
+      "faces_covered": ["1959_south_wing_S_face_and_E13_3_bays", "1959_north_wing_E04_and_courtyard", "pre_infill_center_bar"],
+      "limitations": "Historical pre-1990/pre-infill state; confirms original 1959 red-brick wing bay rhythms on E13 (3 bays), E04 (3 bays), and eastern half of E00 prior to mature tree growth."
+    },
+    {
+      "view_id": "V11_ARCHIVAL_SOUTH_WALL_QUOINS_1972",
+      "source_id": "S12",
+      "type": "archival_ground_photo",
+      "capture_date": "1971-10",
+      "approx_campus_xyz_m": [-387.0, -10.0, 1.50],
+      "compass_bearing_deg": 1.0,
+      "focal_mm_35mm_equiv": 45.0,
+      "faces_covered": ["1959_brick_wing_corner_quoins_and_3_shuttered_L1_bays"],
+      "limitations": "Monochrome archival photo; proves staggered red-brick corner quoins on the 1959 wings, 8-over-8 double-hung sash, 2-panel white wood spandrel aprons, and shutter geometry."
+    },
+    {
+      "view_id": "V12_ARCHIVAL_EAST_PATIO_STEPS_1993",
+      "source_id": "S12",
+      "type": "archival_ground_photo",
+      "capture_date": "1992-10",
+      "approx_campus_xyz_m": [-363.5, 14.2, 1.65],
+      "compass_bearing_deg": 271.0,
+      "focal_mm_35mm_equiv": 50.0,
+      "faces_covered": ["east_patio_central_steps_handrails_303_plaque_and_DG_brick_relief"],
+      "limitations": "Taken after 1989-90 West addition and before c. 1994-99 courtyard infill; clearly shows the central concrete stair, metal pipe handrails, '303' limestone plaque on south cheek wall, and 'Δ Γ' relief on north cheek wall."
+    }
+  ]
+}
