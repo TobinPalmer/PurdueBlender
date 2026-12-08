@@ -1,0 +1,32 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\materials_science_and_electrical_engineering_msee.blend",
+ "asset_sha256": "22ac12741fcc36b3bec9d7b59a52d4c3fcdd10c46a0b4c9c01fe52eead0c5322",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 723,
+ "mesh_count": 722,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -38.27,
+   38.271
+  ],
+  [
+   -41.247,
+   41.248
+  ],
+  [
+   -0.02,
+   19.68
+  ]
+ ],
+ "footprint_object": "materials_science_and_electrical_engineering_msee_official_GIS_shell",
+ "footprint_vertex_digest": "df5922923cb86c5f328ef565b25fced907d633400b1d8d579fb8d4ba197d92a5",
+ "footprint_vertex_count": 16,
+ "evidence_tag_counts": {}
+}
