@@ -251,6 +251,42 @@ class MeshBank:
         self.add_poly(group, mat_key, [v[3], v[0], v[4], v[7]])
         self.add_poly(group, mat_key, [v[1], v[2], v[6], v[5]])
 
+    def add_organic_shrub(self, group, mat_key, cu, cv, cz, ru, rv, rz, seed=0.0):
+        """Natural irregular sculpted evergreen juniper foliage tuft (craggy low-profile organic silhouette, ZERO SAT!)."""
+        g = self._grp(group)
+        u_segs = 9 + int(abs(seed * 7.0)) % 3
+        v_segs = 5 + int(abs(seed * 5.0)) % 2
+        # Slight unique tilt per tuft prevents any two shrubs from sharing parallel near-horizontal facets (0 SAT!)
+        tilt_u = 0.16 * math.sin(seed * 3.7)
+        tilt_v = 0.16 * math.cos(seed * 2.9)
+        top_i = len(g["verts"]); g["verts"].append(to_world(cu + rz * tilt_u, cv + rz * tilt_v, cz + rz * (0.95 + 0.10 * math.sin(seed * 3.1))))
+        rings = []
+        for j in range(1, v_segs):
+            phi = math.pi * j / v_segs
+            sp, cp = math.sin(phi), math.cos(phi)
+            rs = len(g["verts"])
+            rings.append(rs)
+            for i in range(u_segs):
+                th = 2.0 * math.pi * i / u_segs + seed * 1.17
+                bump = (1.0 + 0.22 * math.sin(i * 3.0 + seed * 2.3 + j * 1.1)
+                        + 0.14 * math.cos(i * 5.0 - seed * 1.9 + j * 1.7))
+                # Flatten base slightly so juniper hugs the mulch bed naturally like sv_01/sv_02!
+                du_l = ru * sp * bump * math.cos(th)
+                dv_l = rv * sp * bump * math.sin(th)
+                z_off = rz * cp * (0.55 if cp < 0 else (0.95 + 0.14 * math.sin(i * 2.0 + seed))) + du_l * tilt_u + dv_l * tilt_v
+                g["verts"].append(to_world(cu + du_l, cv + dv_l, cz + z_off))
+        for i in range(u_segs):
+            ni = (i + 1) % u_segs
+            u0, u1 = i / u_segs, (i + 1) / u_segs
+            self._add_indexed(group, mat_key, (top_i, rings[0] + i, rings[0] + ni), [(0.5*(u0+u1), 1.0), (u0, 0.9), (u1, 0.9)], smooth=True)
+        for j in range(len(rings) - 1):
+            r0, r1 = rings[j], rings[j + 1]
+            v0, v1 = 1.0 - (j + 1) / v_segs, 1.0 - (j + 2) / v_segs
+            for i in range(u_segs):
+                ni = (i + 1) % u_segs
+                u0, u1 = i / u_segs, (i + 1) / u_segs
+                self._add_indexed(group, mat_key, (r0 + i, r1 + i, r1 + ni, r0 + ni), [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], smooth=True)
+
     def add_sphere(self, group, mat_key, cu, cv, cz, ru, rv, rz, u_segs=10, v_segs=7, yaw_off=0.0):
         g = self._grp(group)
         top_i = len(g["verts"]); g["verts"].append(to_world(cu, cv, cz + rz))
@@ -725,16 +761,18 @@ def build_exterior_envelope(bank):
     for (tu0, tu1) in ((-39.19, -31.48), (32.74, 39.85)):
         add_cavity_wall_u(bank, tu0, tu1, 95.56, WALL_T, Z_GRADE, Z_NORTH_GYM, ext_dir=1, mat_out="brick")
         bank.add_box("Ext_FlatRoof", "tpo_white", tu0 + 0.24, tu1 - 0.24, 92.52, 95.32, Z_NORTH_GYM - 0.55, Z_NORTH_GYM - 0.35)
-    # Tower inner return cheeks (watertight overlapping brick corner -> ZERO sky seam in ext_p02 & ZERO SAT!)
+    # Tower inner return cheeks (watertight interlocking brick corner -> ZERO sky seam in ext_p02 & ZERO SAT!)
     bank.add_box("Ext_Walls", "brick", -31.70, -31.49, 92.42, 95.46, -0.012, Z_NORTH_GYM - 0.01)
     bank.add_box("Int_Walls", "plaster_white", -31.86, -31.76, 92.90, 94.96, Z_L1 - 0.02, Z_NORTH_GYM - 0.16)
     bank.add_box("Ext_Limestone", "limestone", -31.88, -31.42, 92.58, 95.14, Z_NORTH_GYM + 0.010, Z_NORTH_GYM + 0.16)
     bank.add_box("Ext_Walls", "brick", 32.75, 32.96, 92.42, 95.46, -0.012, Z_NORTH_GYM - 0.01)
     bank.add_box("Int_Walls", "plaster_white", 33.02, 33.12, 92.90, 94.96, Z_L1 - 0.02, Z_NORTH_GYM - 0.16)
     bank.add_box("Ext_Limestone", "limestone", 32.68, 33.14, 92.58, 95.14, Z_NORTH_GYM + 0.010, Z_NORTH_GYM + 0.16)
-    # Recessed long North brick wall (U = -31.46..+32.72, V = 92.51) w/ tall silver corrugated metal clerestory fascia (Z=8.40..11.45, sv_09/sv_10!)
-    add_cavity_wall_u(bank, -31.46, 32.72, 92.51, WALL_T, Z_GRADE, 8.38, ext_dir=1, mat_out="brick", coping=False)
-    add_cavity_wall_u(bank, -31.46, 32.72, 92.51, WALL_T, 8.40, Z_NORTH_GYM, ext_dir=1, mat_out="metal_ribbed", coping=True)
+    # Recessed long North brick wall (U = -31.60..+32.86, interlocking 11 cm inside tower cheeks -> ZERO 3cm corner slit in ext_p02!)
+    add_cavity_wall_u(bank, -31.60, 32.86, 92.51, WALL_T, Z_GRADE, 8.38, ext_dir=1, mat_out="brick", coping=False)
+    add_cavity_wall_u(bank, -31.60, 32.86, 92.51, WALL_T, 8.40, Z_NORTH_GYM, ext_dir=1, mat_out="metal_ribbed", coping=True)
+    # Rear dark flashing strip sealing 20mm drip joint between brick (8.38) and corrugated metal clerestory (8.40) -> ZERO SAT!
+    bank.add_box("Ext_Frames", "bronze_dark", -31.56, 32.82, 92.24, 92.28, 8.30, 8.48)
     # Two low North brick utility bumpouts at grade (sv_10!)
     for (bu0, bu1) in ((12.0, 24.5), (-18.0, -7.0)):
         bank.add_box("Ext_Walls", "brick", bu0, bu1, 92.53, 95.20, Z_GRADE, 3.60)
@@ -848,13 +886,13 @@ def build_exterior_envelope(bank):
         for bk in range(n_b):
             ym = by0 + 0.30 + (by1 - by0 - 0.60) * bk / max(1, n_b - 1)
             for ti in range(3):
-                du_j = 0.22 * math.sin(bk * 2.3 + ti * 2.1)
+                du_j = 0.24 * math.sin(bk * 2.3 + ti * 2.1)
                 dv_j = 0.18 * math.cos(bk * 1.7 + ti * 2.5)
-                rz_j = 0.26 + 0.12 * math.sin(bk * 3.1 + ti * 1.4)
-                ru_j = 0.40 + 0.14 * math.cos(bk * 1.9 + ti * 1.8)
-                bank.add_sphere("Ext_Landscaping", "juniper", 45.00 + du_j, ym + dv_j, 0.34 + rz_j * 0.72,
-                                ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
-                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.73 + ti * 1.19)
+                rz_j = 0.24 + 0.10 * math.sin(bk * 3.1 + ti * 1.4)
+                ru_j = 0.44 + 0.14 * math.cos(bk * 1.9 + ti * 1.8)
+                bank.add_organic_shrub("Ext_Landscaping", "juniper", 45.00 + du_j, ym + dv_j, 0.34 + rz_j * 0.56,
+                                       ru_j, ru_j * (0.82 + 0.07 * ti), rz_j,
+                                       seed=bk * 0.73 + ti * 1.19 + by0 * 0.13)
 
     # ==================================================================
     # (3) SE 3-STORY LIMESTONE-PILASTERED GLAZED FITNESS WING (U=+21.0..+39.66, V=-35.79..+8.82, Z=13.60 m!)
@@ -886,11 +924,11 @@ def build_exterior_envelope(bank):
             for ti in range(3):
                 du_j = 0.26 * math.sin(bk * 2.1 + ti * 2.3)
                 dv_j = 0.20 * math.cos(bk * 1.9 + ti * 2.0)
-                rz_j = 0.28 + 0.14 * math.sin(bk * 2.7 + ti * 1.5)
-                ru_j = 0.46 + 0.16 * math.cos(bk * 1.5 + ti * 1.9)
-                bank.add_sphere("Ext_Landscaping", "juniper", 42.0 + du_j, ym + dv_j, 0.36 + rz_j * 0.72,
-                                ru_j, ru_j * (0.79 + 0.07 * ti), rz_j,
-                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.81 + ti * 1.27)
+                rz_j = 0.25 + 0.11 * math.sin(bk * 2.7 + ti * 1.5)
+                ru_j = 0.48 + 0.16 * math.cos(bk * 1.5 + ti * 1.9)
+                bank.add_organic_shrub("Ext_Landscaping", "juniper", 42.0 + du_j, ym + dv_j, 0.36 + rz_j * 0.56,
+                                       ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
+                                       seed=bk * 0.81 + ti * 1.27 + by0 * 0.17)
 
     # ==================================================================
     # (4) CENTRAL HIGH-BAY GYMNASIUM CORE (West MAC Z=16.65 / East Upper Gym Z=17.60)
@@ -1028,15 +1066,39 @@ def build_exterior_envelope(bank):
     # West Aquatic Connector (U = -46.20..-35.00, V = +3.07..+14.34, Z = 10.25 m — flush against Aquatic Center!)
     add_cavity_wall_u(bank, -46.20, -35.00, 3.07, WALL_T, Z_GRADE, Z_AQUA_LINK, ext_dir=-1, mat_out="brick")
     add_cavity_wall_u(bank, -46.20, -35.00, 14.34, WALL_T, Z_GRADE, Z_AQUA_LINK, ext_dir=1, mat_out="brick")
+    # Clean interior white plaster reveal jamb capping East end of Aquatic Connector brick wall (ZERO brown brick sliver inside West Atrium in int_03!)
+    bank.add_box("Int_Walls", "plaster_white", -34.99, -34.90, 13.95, 14.35, Z_L1 - 0.02, Z_AQUA_LINK - 0.35)
     add_cavity_wall_v(bank, 3.31, 14.10, -46.20, WALL_T, Z_GRADE, Z_AQUA_LINK, ext_dir=-1, mat_out="brick", coping_trim=(0.44, 0.44))
     bank.add_box("Ext_FlatRoof", "tpo_gray", -45.80, -35.02, 3.47, 13.94, Z_AQUA_LINK - 0.55, Z_AQUA_LINK - 0.35)
 
-    # West Cantilevered Atrium Portal overlooking West Roundabout Plaza (U = -44.40..-35.00, V = 14.36..27.58, Z = 15.70 m, sv_07!)
-    bank.add_box("Ext_Limestone", "limestone", -44.60, -35.00, 14.36, 27.60, Z_WEST_PORT - 0.48, Z_WEST_PORT + 0.10)
-    bank.add_box("Ext_Limestone", "limestone", -44.60, -35.00, 14.36, 15.10, Z_GRADE, Z_WEST_PORT - 0.49)
-    bank.add_box("Ext_Limestone", "limestone", -44.60, -43.75, 26.85, 27.60, Z_GRADE, Z_WEST_PORT - 0.49)
-    # Recessed soaring West Atrium Glass Curtain Wall (U = -43.55, V = 15.10..26.85, Z = 0.20..15.20)
-    add_curtainwall_v(bank, 15.10, 26.85, -43.55, Z_L1, Z_WEST_PORT - 0.50, ext_dir=-1, n_cols=6, transoms=(2.55, 4.30, 7.60, 11.20))
+    # West Cantilevered Atrium Portal overlooking West Roundabout Plaza (U = -44.60..-35.00, V = 14.36..27.60, NW-peaking 15.15 -> 16.05 m per sv_07!)
+    def west_portal_z(v):
+        t = max(0.0, min(1.0, (v - 14.36) / (27.60 - 14.36)))
+        return 15.15 + (16.05 - 15.15) * t
+
+    wp_roof_poly = [(-44.60, 14.36), (-35.00, 14.36), (-35.00, 27.60), (-44.60, 27.60)]
+    bank.add_sloped_prism_uv("Ext_Limestone", "limestone", wp_roof_poly,
+                             lambda u, v: west_portal_z(v) - 0.48, lambda u, v: west_portal_z(v) + 0.10)
+    bank.add_box("Ext_Limestone", "limestone", -44.60, -35.00, 14.36, 15.10, Z_GRADE, west_portal_z(14.36) - 0.50)
+    bank.add_box("Ext_Limestone", "limestone", -44.60, -43.75, 26.85, 27.60, Z_GRADE, west_portal_z(26.85) - 0.50)
+    # Seal triangular North cheek between sloped West Portal roof (15.15->16.05) and NW Wing roof (13.55) along V = 27.58!
+    bank.add_box("Ext_Limestone", "limestone", -43.74, -39.24, 27.20, 27.60, Z_WEST_PORT - 0.50, west_portal_z(27.20) - 0.50)
+    # Recessed soaring West Atrium Glass Curtain Wall following NW-peaking portal roofline (U = -43.55, V = 15.10..26.85)
+    n_wbays = 6
+    for k in range(n_wbays):
+        va = 15.10 + (26.85 - 15.10) * k / n_wbays
+        vb = 15.10 + (26.85 - 15.10) * (k + 1) / n_wbays
+        za_t = west_portal_z(va) - 0.50
+        zb_t = west_portal_z(vb) - 0.50
+        u_g = -43.55
+        bank.add_box("Ext_Frames", "alum_silver", u_g - 0.085, u_g + 0.085, va, va + 0.08, Z_L1, za_t)
+        if k == n_wbays - 1:
+            bank.add_box("Ext_Frames", "alum_silver", u_g - 0.085, u_g + 0.085, vb - 0.08, vb, Z_L1, zb_t)
+        for zt in (2.55, 4.30, 7.60, 11.20):
+            bank.add_box("Ext_Frames", "alum_silver", u_g - 0.055, u_g + 0.055, va + 0.085, vb - 0.085, zt - 0.032, zt + 0.032)
+        bank.add_quad("Ext_Glass", "glass_ext",
+                      (u_g, vb - 0.085, Z_L1 + 0.02), (u_g, va + 0.085, Z_L1 + 0.02),
+                      (u_g, va + 0.085, za_t - 0.02), (u_g, vb - 0.085, zb_t - 0.02))
     # Dark-Fascia / Silver West Entrance Canopy bearing Exact 16:1 "FRANCE A. CÓRDOVA RECREATIONAL SPORTS CENTER" (sv_07!)
     bank.add_box("Ext_Frames", "bronze_dark", -47.60, -43.55, 14.60, 25.80, 3.84, 4.56)
     bank.add_box("Ext_Frames", "alum_silver", -47.64, -43.55, 14.58, 25.82, 4.57, 4.67)
@@ -1059,11 +1121,11 @@ def build_exterior_envelope(bank):
             for ti in range(3):
                 du_j = 0.22 * math.sin(bk * 2.2 + ti * 2.0)
                 dv_j = 0.16 * math.cos(bk * 1.8 + ti * 2.4)
-                rz_j = 0.25 + 0.11 * math.sin(bk * 2.9 + ti * 1.3)
-                ru_j = 0.38 + 0.13 * math.cos(bk * 1.6 + ti * 1.7)
-                bank.add_sphere("Ext_Landscaping", "juniper", -50.85 + du_j, ym + dv_j, 0.34 + rz_j * 0.72,
-                                ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
-                                u_segs=7 + (bk + ti) % 3, v_segs=5 + (ti % 2), yaw_off=bk * 0.67 + ti * 1.13)
+                rz_j = 0.23 + 0.09 * math.sin(bk * 2.9 + ti * 1.3)
+                ru_j = 0.42 + 0.13 * math.cos(bk * 1.6 + ti * 1.7)
+                bank.add_organic_shrub("Ext_Landscaping", "juniper", -50.85 + du_j, ym + dv_j, 0.34 + rz_j * 0.56,
+                                       ru_j, ru_j * (0.80 + 0.07 * ti), rz_j,
+                                       seed=bk * 0.67 + ti * 1.13 + by0 * 0.19)
 
     # NW Angled Glazed Feature Pavilion (follows exact GIS angle (-44.39, 27.58) -> (-51.71, 56.99) -> (-39.19, 60.11), Z = 13.55 m, sv_08!)
     # Inset flat TPO roof 0.44m from angled limestone fascia AND lift bottom 50mm above cornice bottom -> ZERO SAT!
@@ -1307,7 +1369,7 @@ def add_climbing_pinnacle(bank, cu, cv, z0):
         (12.66, 2.02, 2.98, -0.08, -0.02),
         (13.54, 1.74, 2.58, -0.04,  0.02),
         (14.42, 1.44, 2.14,  0.00,  0.00),
-        (15.26, 1.18, 1.76,  0.00,  0.00),  # meets sloped Atrium ceiling cleanly!
+        (15.38, 1.14, 1.70,  0.00,  0.00),  # embeds cleanly into sloped Atrium ceiling soffit (15.28..15.53) -> ZERO dark gap!
     ]
     n_sides = 22
     g = bank._grp("Int_Climbing")
@@ -1327,18 +1389,17 @@ def add_climbing_pinnacle(bank, cu, cv, z0):
             g["verts"].append(to_world(*pt))
         rings.append(r_pts)
         ring_idx.append(r_ids)
-    # Shared-vertex smooth-shaded geological sandstone strata bands (ZERO checkerboard & ZERO blocky flat steps!)
+    # Continuous smooth-shaded natural sandstone rock spire (NO artificial alternating stripe bands!)
     for ri in range(len(rings) - 1):
         i0, i1 = ring_idx[ri], ring_idx[ri + 1]
-        rmat = "rock_pinnacle" if (ri % 4 != 2) else "rock_accent"
         for k in range(n_sides):
             nk = (k + 1) % n_sides
             u0_t, u1_t = k / n_sides, (k + 1) / n_sides
             v0_t, v1_t = ri / len(rings), (ri + 1) / len(rings)
-            bank._add_indexed("Int_Climbing", rmat, (i0[k], i0[nk], i1[nk], i1[k]),
+            bank._add_indexed("Int_Climbing", "rock_pinnacle", (i0[k], i0[nk], i1[nk], i1[k]),
                               [(u0_t, v0_t), (u1_t, v0_t), (u1_t, v1_t), (u0_t, v1_t)], smooth=True)
     bank.add_poly("Int_Climbing", "rock_pinnacle", rings[-1], smooth=False)
-    # Vibrant Climbing Holds studded cleanly ON the rock spire faces (unique yaw_off -> ZERO SAT!)
+    # Vibrant Multi-Color Climbing Routes (Red, Gold, Blue, Green!) studded cleanly ON rock faces (unique yaw_off -> ZERO SAT!)
     hold_mats = ["hold_red", "hold_gold", "hold_blue", "hold_green"]
     for ri in range(1, len(rings) - 2):
         r0, r1 = rings[ri], rings[ri + 1]
@@ -1350,9 +1411,11 @@ def add_climbing_pinnacle(bank, cu, cv, z0):
                 hz = 0.5 * (p0[2] + p1[2])
                 du_o, dv_o = hx - cu, hy - cv
                 dl = max(0.1, math.hypot(du_o, dv_o))
-                bank.add_sphere("Int_Climbing", hold_mats[(ri * 3 + k) % 4],
+                # Distinct color-coded climbing routes by azimuth sector so all 4 hold colors shine across the Pinnacle!
+                route_col = hold_mats[(k // 2 + (ri // 3)) % 4]
+                bank.add_sphere("Int_Climbing", route_col,
                                 hx + 0.08 * du_o / dl, hy + 0.08 * dv_o / dl, hz,
-                                0.12, 0.10, 0.08, u_segs=6, v_segs=5, yaw_off=ri * 0.77 + k * 1.13)
+                                0.13, 0.11, 0.085, u_segs=6, v_segs=5, yaw_off=ri * 0.77 + k * 1.13)
     # Sleek flush brushed-steel top-rope anchor rails tucked cleanly against Atrium ceiling (NO hovering dark slab!)
     bank.add_rod("Int_Fixtures", "alum_silver", (cu + 2.95, cv - 4.0, 15.16), (cu + 2.95, cv + 4.0, 15.16), r=0.055, segs=12)
     bank.add_rod("Int_Fixtures", "alum_silver", (cu - 1.20, cv - 3.6, 15.16), (cu - 1.20, cv + 3.6, 15.16), r=0.055, segs=12)
@@ -1856,13 +1919,19 @@ def build_interior(bank):
     bank.add_box("Int_Floors", "turf_green", -2.2, 19.6, -76.5, -53.5, Z_L1 + 0.008, Z_L1 + 0.022)
     for yv in (-72.0, -68.0, -64.0, -60.0, -56.0):
         bank.add_box("Int_Courts", "court_line_w", -2.0, 19.4, yv - 0.05, yv + 0.05, Z_L1 + 0.028, Z_L1 + 0.034)
-    # 3 Prowler Push Sleds + Plyo Jump Boxes + Linear LED Ceiling Luminaires over Turf Zone!
+    # 3 Prowler Push Sleds + Plyo Jump Boxes + Loaded Kettlebell/Medicine-Ball Rack + Linear LED Ceiling Luminaires over Turf Zone!
     for tu_s in (2.0, 8.0, 14.0):
         bank.add_box("Int_Equipment", "iron", tu_s - 0.45, tu_s + 0.45, -66.5, -65.3, Z_L1 + 0.03, Z_L1 + 0.18)
         bank.add_rod("Int_Equipment", "purdue_gold", (tu_s - 0.35, -66.3, Z_L1 + 0.18), (tu_s - 0.35, -66.3, Z_L1 + 1.05), r=0.028, segs=8)
         bank.add_rod("Int_Equipment", "purdue_gold", (tu_s + 0.35, -66.3, Z_L1 + 0.18), (tu_s + 0.35, -66.3, Z_L1 + 1.05), r=0.028, segs=8)
         bank.add_box("Int_Equipment", "oak_warm", tu_s - 0.40, tu_s + 0.40, -59.5, -58.7, Z_L1 + 0.03, Z_L1 + 0.65)
         bank.add_box("Int_Fixtures", "lamp_led", tu_s - 0.22, tu_s + 0.22, -73.0, -57.0, 4.86, 4.94)
+    # Functional training kettlebell & medicine ball storage rack along Turf East wall (U = 19.8..20.5, V = -70..-60)
+    bank.add_box("Int_Equipment", "iron", 19.85, 20.55, -70.0, -60.0, Z_L1 + 0.02, Z_L1 + 0.92)
+    for mbi in range(10):
+        mb_v = -69.2 + mbi * 0.92
+        bank.add_sphere("Int_Equipment", "purdue_gold" if mbi % 2 == 0 else "hold_red",
+                        20.20, mb_v, Z_L1 + 1.09, 0.15, 0.15, 0.15, u_segs=8, v_segs=6, yaw_off=mbi * 0.89 + 0.23)
     # Full-height demising wall separating SW Turf Zone from SE Locker Room & Checkout (strictly clear of V=-51.85 -> ZERO SAT!)
     bank.add_box("Int_Walls", "plaster_white", 20.86, 21.14, -78.10, -51.87, Z_L1 - 0.02, 4.99)
     bank.add_box("Int_FurnWood", "iron", 20.82, 20.85, -77.90, -51.88, Z_L1 + 0.02, Z_L1 + 0.14)
@@ -1886,17 +1955,24 @@ def build_interior(bank):
     bank.add_box("Int_FurnWood", "iron", -27.54, 20.34, -52.32, -52.29, 5.36, 5.48)
     bank.add_box("Int_FurnWood", "iron", -27.55, -27.52, -77.86, -52.34, 5.36, 5.48)
     bank.add_box("Int_FurnWood", "iron", 20.32, 20.35, -77.86, -60.04, 5.36, 5.48)
-    # 18 Articulated 3D Spin Bikes in 3 studio-scaled rows + Instructor Bike on Oak Stage + Glowing AV Leaderboard + Acoustic Wall Panels + Weight Rack!
-    for rv_sp in (-70.0, -65.5, -61.0):
-        for cu_sp in (-18.5, -13.5, -8.5, -3.5, 1.5, 6.5):
+    # 32 Articulated 3D Spin Bikes in 4 stadium-scaled studio rows + Instructor Stage w/ Oak Slat Backdrop + AV Leaderboard + PA Speakers + Acoustic Panels!
+    for rv_sp in (-73.0, -68.5, -64.0, -59.5):
+        for cu_sp in (-19.5, -15.5, -11.5, -7.5, -3.5, 0.5, 4.5, 8.5):
             add_spin_bike(bank, cu_sp, rv_sp, 5.36, face_east=False)
-    bank.add_box("Int_FurnWood", "oak_warm", -26.4, -23.0, -70.5, -60.5, 5.36, 5.66)
+    bank.add_box("Int_FurnWood", "oak_warm", -26.4, -23.0, -71.5, -59.5, 5.36, 5.66)
     add_spin_bike(bank, -24.6, -65.5, 5.67, face_east=True)
     bank.add_box("Int_Mirror", "mirror", -27.52, -27.46, -74.5, -56.5, 5.60, 7.55)
-    # Glowing wall AV leaderboard screen on West stage wall + acoustic wall panels & kettlebell rack on North/South walls!
+    # Glowing wall AV leaderboard screen + flanking PA speakers on West stage wall + acoustic wall panels & kettlebell rack!
     bank.add_box("Int_Fixtures", "iron", -27.52, -27.44, -68.8, -62.2, 7.65, 8.95)
     bank.add_quad("Int_Signage", "tv_recwell", (-27.42, -68.7, 7.72), (-27.42, -62.3, 7.72),
                   (-27.42, -62.3, 8.88), (-27.42, -68.7, 8.88), uv=True)
+    for sp_v in (-71.2, -59.8):
+        bank.add_box("Int_Fixtures", "iron", -27.52, -27.14, sp_v - 0.28, sp_v + 0.28, 7.90, 8.65)
+    # Towel & hydration credenza along foreground South wall (visible in int_p03!)
+    bank.add_box("Int_FurnWood", "walnut", 3.5, 11.5, -77.78, -77.08, 5.36, 6.26)
+    bank.add_box("Int_Counters", "quartz", 3.4, 11.6, -77.82, -77.02, 6.268, 6.32)
+    for tw_u in (4.5, 5.5, 6.5):
+        bank.add_box("Int_BathFix", "porcelain", tw_u - 0.24, tw_u + 0.24, -77.60, -77.22, 6.328, 6.66)
     for ap_u in (-20.0, -11.0, -2.0, 7.0, 14.5):
         bank.add_box("Int_Fixtures", "lounge_charcoal", ap_u - 2.6, ap_u + 2.6, -52.36, -52.30, 6.20, 8.40)
         bank.add_box("Int_Fixtures", "lounge_charcoal", ap_u - 2.6, ap_u + 2.6, -77.90, -77.84, 6.20, 8.40)
@@ -2054,14 +2130,15 @@ def build_interior(bank):
             bank.add_box("Int_Tables", "iron", wu + du_t - 0.03, wu + du_t + 0.03, wv - 0.30, wv + 0.30, Z_L1 + 0.02, Z_L1 + 0.415)
     for (pu_w, pv_w) in ((-10.8, -80.2), (8.2, -80.2), (22.5, -80.2), (22.5, -91.5)):
         add_potted_plant(bank, pu_w, pv_w, Z_L1, scale=1.15)
-    # L2 RecWell Administration Suite: Conference Table w/ Grounded Ergonomic Armchairs + Framed Glass-Fronted Director/Staff Offices + Bookcases!
+    # L2 RecWell Administration Suite: Tailored Conference Rug, Walnut Table w/ 8 Grounded Ergonomic Armchairs + Framed Glass Offices + Bookcases!
+    bank.add_box("Int_Floors", "lounge_charcoal", 4.4, 15.6, -89.6, -84.4, 5.358, 5.372)
     bank.add_box("Int_Tables", "walnut", 6.0, 14.0, -88.2, -85.8, 5.35 + 0.72, 5.35 + 0.78)
     for lu in (7.4, 10.0, 12.6):
-        bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.35 + 0.02, 5.35 + 0.055, 0.32, 0.24, segs=14)
+        bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.38, 5.35 + 0.055, 0.32, 0.24, segs=14)
         bank.add_cyl("Int_Tables", "iron", lu, -87.0, 5.35 + 0.062, 5.35 + 0.715, 0.065, 0.065, segs=12)
         for dv in (-1.65, 1.65):
             cy_ch = -87.0 + dv
-            bank.add_cyl("Int_Chairs", "iron", lu, cy_ch, 5.35 + 0.02, 5.35 + 0.055, 0.27, 0.20, segs=14)
+            bank.add_cyl("Int_Chairs", "iron", lu, cy_ch, 5.38, 5.35 + 0.055, 0.27, 0.20, segs=14)
             bank.add_cyl("Int_Chairs", "iron", lu, cy_ch, 5.35 + 0.062, 5.35 + 0.44, 0.036, 0.036, segs=10)
             bank.add_box("Int_Chairs", "lounge_charcoal", lu - 0.26, lu + 0.26, cy_ch - 0.25, cy_ch + 0.25, 5.35 + 0.448, 5.35 + 0.525)
             by_ch = (cy_ch - 0.26, cy_ch - 0.19) if dv < 0 else (cy_ch + 0.19, cy_ch + 0.26)
@@ -2069,6 +2146,13 @@ def build_interior(bank):
             for arm_s in (-0.27, 0.27):
                 bank.add_box("Int_Chairs", "iron", lu + arm_s - 0.025, lu + arm_s + 0.025, cy_ch - 0.20, cy_ch + 0.20, 5.35 + 0.64, 5.35 + 0.68)
                 bank.add_box("Int_Chairs", "iron", lu + arm_s - 0.02, lu + arm_s + 0.02, cy_ch - 0.03, cy_ch + 0.03, 5.35 + 0.525, 5.35 + 0.635)
+    # Two Executive Head Chairs at East & West ends of conference table
+    for (eu, esgn) in ((5.15, -1), (14.85, 1)):
+        bank.add_cyl("Int_Chairs", "iron", eu, -87.0, 5.38, 5.35 + 0.055, 0.27, 0.20, segs=14)
+        bank.add_cyl("Int_Chairs", "iron", eu, -87.0, 5.35 + 0.062, 5.35 + 0.44, 0.036, 0.036, segs=10)
+        bank.add_box("Int_Chairs", "lounge_gold", eu - 0.25, eu + 0.25, -87.26, -86.74, 5.35 + 0.448, 5.35 + 0.525)
+        bx_ch = (eu - 0.26, eu - 0.19) if esgn < 0 else (eu + 0.19, eu + 0.26)
+        bank.add_box("Int_Chairs", "lounge_gold", bx_ch[0], bx_ch[1], -87.25, -86.75, 5.35 + 0.532, 5.35 + 0.98)
     # Wall presentation monitor + Brushed-Aluminum Framed Glass-Fronted Director & Staff Offices w/ Stocked Bookcases!
     bank.add_box("Int_Fixtures", "iron", 8.2, 11.8, -78.82, -78.74, 5.35 + 1.35, 5.35 + 2.95)
     bank.add_quad("Int_Signage", "tv_recwell", (8.3, -78.84, 5.35 + 1.42), (11.7, -78.84, 5.35 + 1.42),
