@@ -128,7 +128,7 @@ persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposur
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
 persp('int_crescent_foyer', 'interior', (51.4, 31.2, 1.6), (56.0, 50.0, 2.0), 18, exposure=0.5,
       note='r03 G foyer in the vestibule and crescent drum looking N along the arc (layout estimate; P03/W02 show the exterior only)')
-persp('int_unitops_i06', 'interior', (22.0, 50.0, 1.55), (21.2, 60.5, 3.4), 16, aspect=1.0, exposure=1.2,
+persp('int_unitops_i06', 'interior', (21.8, 50.2, 1.5), (21.4, 60.5, 2.6), 19, aspect=1.0, exposure=1.2,
       note='r03 I06 analogue from near the stair foot: grey stair along the W window wall to the crossover, black strut cages right (layout estimate)')
 persp('int_auditorium_i08', 'interior', (35.6, 41.5, 1.6), (49.0, 46.0, 3.2), 16, exposure=1.0,
       note='r03 I08 analogue from the front: curved tiers, white desks, converging strips (layout estimate)')
