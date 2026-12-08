@@ -184,7 +184,15 @@ Source: ECE_HISTORY_309 photo ECE309_TL (cache only; types and arrangement read 
 
 ### Before/after proof
 
-TBD after the build: r02 -> r03 pairs of the same msee_views cameras (i_brown, i_cafe, i_lobby_axis, p_1F, p_2F, c_cross_atrium, i_atrium_arch, m_ECE2019_BROWN, x_ne_entrance).
+Pairs in `r03/comparisons/` (made 2026-12-08 02:50Z with cache `r04/work/ba_pair.py`). In each pair, r02 (SHA 22ac1274) is on the left and r03 (SHA 647e434b) on the right, and both renders use the same camera:
+- `before_after_i_brown.jpg` and `before_after_i_cafe.jpg`: the msee_views cameras for these views have not changed since commit 49da2e46 (checked with git log of `tools/msee_views.py`). The pairs show:
+  - the r02 feature wall and cafe alcove replaced by the core stair's NW face with the lettering;
+  - the elevator recess with its double door and soffit downlights;
+  - a defect that is new in r03: dark vertical stripes on the blue-grey face where the core cross walls meet it (coplanar end faces). r04 patch C targets this; r03 -> r04 pairs will check it.
+- `before_after_eye_north_endwall.jpg`: a crop of the stock official eye_north view (same camera, bounds unchanged). It shows the new lanterns at the end-wall alcove and bridge-door openings. The 2.80 m alcove size cannot be read at this scale.
+- No before/after pair exists for the following, so they are unverified: the 2F side galleries, core stair interior, NE passage and Starbucks, 2F/3F jog, upper lobby, rack room, chandelier rings, Rice soffit band and bridge-door details.
+  - Why: the r03 view job was killed by the 02:15Z restart, and the m_ECE2019_BROWN camera was refit between r02 and r03.
+  - r03 single views of the passage, recess and Starbucks are in `r03/views/`, with no r02 counterparts.
 
 ### Remaining uncertainties
 

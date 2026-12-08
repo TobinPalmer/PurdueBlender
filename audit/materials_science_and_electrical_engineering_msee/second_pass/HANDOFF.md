@@ -5,6 +5,23 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-08 ~02:55Z, r03 under review; r04 official job queued, built to the cache)
+
+- r04 cache test1 (builder e816dca6 = r03 + patches A/B, RA9) finished at 02:33Z with rc 0: 36,741 faces, z_min -0.02, warnings []; 10 views are in `cache/<id>/r04/test1/views`. It showed two problems:
+  - dark stripes on the Brown wall, caused by the core cross-wall end faces being coplanar with its blue-grey face. Patch C starts those walls at X'' 7.37.
+  - the 1S04 guard sat at |X''| 1.33..1.55. Patch D moves it to 1.11..1.33 per RA9, and also makes the passage SE-end face cream.
+  - The builder after C/D is `cache/<id>/r04/work/builder_r04.py`, SHA ea0fa09f. Mock run OK.
+- r04 OFFICIAL job queued at 02:43Z: `python cache/<id>/r04/chain2.py` (wrapper pid 39200; log `cache/<id>/r04/chain2.log`). It is ONE main-lane job:
+  1. `r04/work/official_job.py` reads `r04/official_cfg.json` AT JOB START. Builder patches made while the ticket waits are therefore included. Patch a copy, test it, then replace builder_r04.py in one step.
+  2. It snapshots the builder to `r04/official/builder_used.py` (SHA in `r04/official/provenance.json`) and builds from the r00 base to `cache/<id>/assets/r04_official.blend`.
+  3. The stock sp_render renders that file into SP/r04, then msee_views renders the cfg views into SP/r04/views.
+  4. After the job: SHA checks, a cache copy `r04_<sha12>.blend`, and a fresh-open check on that copy (express lane).
+  - **The installed builder and asset are not touched.** Install them by hand only after the r03 review result is in: copy `builder_used.py` to the installed builder (shutil.copyfile) and the cache asset to `modular/buildings/<id>.blend`, check the SHA, then re-run fresh_open on the installed path.
+  - inspection.json from this job will show the cache path, with the same SHA.
+- r02 -> r03 before/after pairs are in `r03/comparisons/` (i_brown, i_cafe, eye_north end-wall crop). The change_log r03 "Before/after proof" section is filled in.
+- RESEARCH REQUEST 10 (sent 02:30Z) is pending: the RA9 camera vs the SW spine column (3.71, -5.92) and the guard end. RR-PENDING was sent to the coordinator. 45-min check at ~03:15Z.
+- If interrupted: re-run `python cache/<id>/r04/chain2.py`; re-send the resume note to the r03 reviewer (9dbd51e5) if result.json is missing.
+
 ## State (2026-12-08 ~02:30Z, r03 under review; r04 cache test running)
 
 - The ~02:15Z server restart killed the r03 chain1 job after the full official set (13/13) and 7 msee_views (i_brown, m_ECE2019_BROWN with the old camera, i_brown_r03, i_starbucks, i_recess, i_passage, i_cafe); committed in b2323d46. The other r03 views are not rendered (low priority; the r04 test views replace them). Cache copy `cache/<id>/assets/r03_647e434bb1de.blend` made by hand (SHA checked).
