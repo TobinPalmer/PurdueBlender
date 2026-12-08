@@ -5,16 +5,18 @@
  "mode": "exterior_and_interior",
  "interior_status": {
   "level": "complete",
-  "summary": "Five levels (SB, B, 1F, 2F, 3F) with slabs between sill and head lines, double-loaded corridors, Max W. Brown atrium with feature stair, Rice Design Studio, cafe, lobby, tiered basement lecture hall, cores and end stairs. Layout is an estimate except the atrium, Rice studio and 1F corridor (photos).",
+  "summary": "r03: three above-grade levels (1F, 2F, 3F) with slabs between sill and head lines; B and SB are documented, not modelled (brief 1.5). Double-loaded corridors, NE entrance lobby with corner vestibules, two-storey Max W. Brown atrium with 2F side galleries, Brown-wall core stair, elevator core and recess, 1F NE passage and Starbucks, 2F/3F corridor jog and upper elevator lobby, Rice Design Studio, end stairs. Layout follows the BEP 1F plan photo and research answers RA1-RA8; positions and sizes are estimates unless measured.",
   "evidence": [
-   "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/contact_cutaways.jpg",
-   "audit/materials_science_and_electrical_engineering_msee/second_pass/r01/views/contact_interiors.jpg"
+   "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/"
   ],
-  "checked_revision": "r01"
+  "checked_revision": "r03"
  },
- "phase": "fixing",
- "current_revision": "r01",
- "current_asset_sha256": "3dbb22bfffbe5df20a0d5fa910c4665de3c7eacad38e7b19ec80e8cfb33c4aa6",
+ "phase": "reviewing",
+ "current_revision": "r03",
+ "current_asset_sha256": "647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05",
+ "unreviewed_revisions": [
+  {"revision": "r02", "asset_sha256": "22ac12741fcc36b3bec9d7b59a52d4c3fcdd10c46a0b4c9c01fe52eead0c5322", "note": "built and fresh-open checked, not reviewed (replaced by r03)"}
+ ],
  "reviews": [
   {
    "review": "review_r01",
@@ -40,5 +42,5 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-07T12:16:00Z"
+ "updated_at": "2026-12-08T01:45:00Z"
 }

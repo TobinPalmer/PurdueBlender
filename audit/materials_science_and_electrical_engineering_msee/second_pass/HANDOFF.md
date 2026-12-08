@@ -5,6 +5,15 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-08 ~01:50Z, r03 built; primary review next)
+
+- r03 built at 01:31Z in slot 4 (job task-2938, wrapper ticket 7568): SHA-256 `647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05`, 1,794,296 bytes. The builder log `out_sha256` matches the file; z_min -0.02, warnings [], 36,422 faces, 690 objects, 88 core-stair risers.
+- Fresh-open check passed on that SHA (express lane, 01:38Z): `r03/fresh_open_check.json`.
+- The same job renders the stock sp_render official set (`r03/*.png`), then msee_views in the priority ORDER into `r03/views/` (1000 px, 12/16 samples). After it ends, chain1 makes the cache copy `cache/<id>/assets/r03_647e434bb1de.blend` and contact sheets; its fresh-open step is skipped because the check is newer than the builder log.
+- Primary review of r03: folder `review_r03`; the filled prompt is made by `cache/<id>/r03/work/mkprompt.py` from `review_prompt_template.md`.
+- RESEARCH REQUEST 9 (Brown wall heights) is still open. The r03 build started before an answer, so any change goes into r04.
+- If interrupted: re-run `cache/<id>/r03/chain1.py` (reuses the r03 build, skips finished views).
+
 ## State (2026-12-08 ~01:15Z, r03 queued)
 
 - The 00:53Z server restart killed chain4 after 21 of the r02 views. The r02 build is complete: 22ac1274, committed in dc06a978, with the official set and the fresh-open check. The extra views (`r02/views/`) are committed as they stand.
