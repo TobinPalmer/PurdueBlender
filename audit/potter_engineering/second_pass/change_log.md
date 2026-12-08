@@ -164,7 +164,8 @@ The r02 renders were not finalized or committed.
   ~23:15Z after the brick material change below, at ~23:27Z after the penthouse fin pitch change, at ~23:41Z after the
   west-face fin rhythm and room 141 pool/arena changes, at ~23:44Z after the roof hatch/vent change, at ~23:53Z after
   the west precast zone change and at ~00:48Z on 2026-12-08 after the "r03b" changes below (NW core re-trace, room 141
-  arena and pool moved per RA10 c, two room 141 cameras, arm roof door per RA10 b), all while
+  arena and pool moved per RA10 c, two room 141 cameras, arm roof door per RA10 b) and at ~02:59Z after the "r03c"
+  corridor and partition re-trace below (job still at queue position 2), all while
   the job was still waiting for a slot; the module sha256 values are in its docstring and matched the live files after
   each rewrite), built from the first-pass base in one Blender session with
   `tools/plans/build_final.json` (build, fresh-open check, coplanar export, 13 official views, details; plans and
@@ -196,9 +197,10 @@ The r02 renders were not finalized or committed.
 | Lobby 1H01 / room 102 (COE Flex Space, Malott Commons) | slanted wall with a door between lobby and 102; one table with 2 chairs | no wall: 102 is open to the lobby; terrazzo west of the diagonal (51.5, 17.2)-(53.5, 6.0), carpet tile east of it; laptop counter along the east storefronts (x 57.1-57.65, y 6.5-15.5) with 8 stools; five 0.9 m teaming tables with 2 chairs each; lounge, donor wall and planters kept | M: registered F1 plan (0-based p.53); E: study pp. 61, 128, 143 (terrazzo and carpet tile, interior_layout.md line 128); E: p.271 item 16 "laptop space; little tables"; Est: furniture layout (RA8 e: no photo of 102/1H01 found) |
 | Room 141 (SMART lab) | 12 workstations at benches, library shelves, a tool bench | tan carpet tile; two long desks under the west window triplets (3 monitors and chairs each); 6 grey fabric cubicles (1.4 m panels); whiteboard on the south wall; 3D-printer table with 4 printers; 3 steel workbenches with pegboard uprights and bin rails on the east wall and an island workbench with stools; meeting table kept. **r03b (RA10 c):** a black-netted arena 2.5 m high with a netted roof in the NW corner (x 9.25-13.2, y 30.9-35.15), open on its west side to the blank wall, with the west-wall pilaster (y 31.7-32.2) and a white projection screen inside it; an Intex frame pool 2.0 x 3.0 x 0.84 m (x 13.35-15.33, y 30.25-33.25; grey-white frame and legs, light-blue liner, water at 0.68 m) between the arena's east net and the stair wall, with a file cabinet and a whiteboard on the y 34.2 wall behind it; two more workbenches on the corridor wall of the NE part (x 21.2-24.2 and 25.0-28.0). Earlier r03 drafts had the pool and arena at the east wall (x 24.9-30.8) | E: smartlab_potr141 sheet (pool frame and liner colours, black netting beside the pool, screen); RA8 e (a659c95d): sizes from the SMART Lab facilities page; RA10 c (b724f5c8, interior_layout.md line 70): arena in the NW corner against the west and north walls (x ~8.7-13.7, y ~30.7-35.4) enclosing the y 31.8 pilaster with a projection screen, pool immediately east of it (x ~13.8-15.8, y ~31.5-34.5); M: pilaster on plan p.53; Est: fitted sizes (arena ~3.95 x 4.25 m, the same ~17 m2 as 5.0 x 3.5 m; pool 0.45 m west of the RA10 c position to clear the stair wall at x 15.5 and 1.25 m south to leave room for the cabinet), other furniture positions |
 | NW core (r03b): stair 1S03/2S03/3S03/4S04, elevator 1E01-3E01, 146, vestibule 1H04, F2/F3 rooms west of the elevator | stair enclosure y 33.6-40.1 and elevator y 36.5-40.1, ~1.65 m north of the plans | stair enclosure x 15.5-18.3, y 31.95-38.45 and elevator x 13.4-15.5, y 35.3-38.45 on every level; flights start 1.65 m further south; 146 door into 1H04 at y 40.75; chase y 35.3-36.4; room 141's NW part ends at y 35.3 / 34.2; F2/F3: toilet 247/347A (y 31.95-35.3) and a 1.9 m corridor at x 11.5-13.4 to the elevator lobby (`NW_UPPER`); 1H04 terrazzo and terrazzo base on the stair north wall and the 146 east wall; roof hole and 4S04 rails moved to x 15.5-18.3, y 31.95-36.25 | M: registered 2016 plans pp. 53-56 (`plan2016_{first,second,third,penthouse}_registered_local.jpg`), traced on a 1 m grid overlay; stair x kept at 15.5-18.3 (the plans give ~15.5-18.9) |
+| Corridors and partitions, F1-F3 (r03c) | main corridor walls y 40.1 / 42.6 on every level; east corridor walls x 47.8 / 50.3 on F1 and x 49.5 / 52.3 on F2/F3; F2 offices x 26.6 / 31.0 / 34.5 / 37.9 / 41.3 with their south wall at y 33.6; the other partitions east of x 18.3 from the r01/r02 trace (+/-0.5 m) | corridor walls y 39.0 / 41.65 and x 48.35 / 50.95 on every level; F2 offices x 28.45 / 31.85 / 34.95 / 38.3 / 41.6, south wall y 32.95. Re-traced: F1 north rooms (136/136A-C, 138, 127/127A/B, 122/118/114/114A-C), room 141 east wall (x 31.0 -> 31.4), the band x 40.8-48.35 south of the corridor, the 135A/169/167 cluster and the east rooms; F2 north rooms, core block, south band (with the small room 205A in the SW corner of 205) and east offices; F3 north rooms, core block, the 3H01 corridor, the south and east offices and room 370 (x 18.3-24.45). The corridor terrazzo, the terrazzo wall base (`BASE_RUNS`), the carpet areas, the SKIP box, the K. S. Fu screen and the room 141 / 205 / corridor workbenches follow the new lines; cameras `int_corridor_F1_east` (x 49.05 -> 49.6) and `int_corridor_F1_north` (y 41.35 -> 40.3) moved to the new corridor centre lines | M: registered 2016 first/second/third-floor sheets (`plan2016_{first,second,third}_registered_local.jpg`); each wall taken at the centre of the dark run of the plan's wall line (agent scratch tool `scan_walls.py`) and checked with model-over-plan overlays, +/-0.15-0.3 m; door positions Est |
 | D-tower stairwells | painted walls | exposed-aggregate walls (tower inner walls and the stair spine wall) | E: study2016 pp. 159, 188 (interior_layout.md) |
 | Doors | grey frames, dark leaves | flush medium-oak leaves in dark hollow-metal frames (F1-F3 doors, tower-mouth frames) | E: interior_layout.md |
-| F1 wall base | none | terrazzo base on the corridor faces (y 40.1, 42.6, x 47.8, 50.3), dark cove base in room 141 (south and west walls); strips stop at door frames | E: study2016 photos, smartlab sheet; Est: height 0.1 m |
+| F1 wall base | none | terrazzo base on the corridor faces (y 40.1, 42.6, x 47.8, 50.3; r03c: y 39.0, 41.65, x 48.35, 50.95), dark cove base in room 141 (south and west walls); strips stop at door frames | E: study2016 photos, smartlab sheet; Est: height 0.1 m |
 | Room 205 casework | grey | red-orange (bench helper in the room-205 spine) | E: study2016 room 205/337 photos (interior_layout.md) |
 
 New materials: Carpet_TanTile, CoveBase_Dark, Pegboard, Whiteboard, Metal_Blue, Cubicle_Fabric, Water, Net,
@@ -238,6 +240,26 @@ are estimates chosen to frame the saved crops).
     the F1 north corridor and west room 141 glazing views showed the same geometry before and after the change, except
     the deeper 1H04 vestibule at the corridor's end.
 
+- r03c pre-build checks (~02:30-03:10Z on 2026-12-08; none of them is the Blender build), on the live modules
+  (int_b 55ae151cfc56, int_c 2b1eeed789c4, the other modules unchanged) unless noted:
+  - Plan overlays, model walls (red) over the registered sheets, the same windows before (r03b modules from git HEAD
+    be9060a1) and after: `qa/r03c_overlay_F{1,2,3}_{north,south,sestrip}_before_after.jpg`
+    (`plan_overlay.py <wc> <F> <plan.jpg> <out.png> 3 17 59 22 52`, `... 3 17 52 0 26`, `... 4 46 59 0 24`).
+    After the change the corridor walls and the re-traced partitions lie on the plan's wall lines; residuals are listed
+    under Remaining uncertainties.
+  - `python audit/potter_engineering/second_pass/tools/dryrun_build.py . --buckets <out>` -> exit 0, problems 0,
+    133 objects, 186462 verts, 47391 faces, z min 0.0, 54 materials used; bucket list identical to the run on the
+    scratch copy (0 diff lines). Compared with the r03b run (182042 verts, 46286 faces) only the F1-F3 Partitions,
+    Doors, LightPanels and Perimeter_Furniture buckets, F1_Wall_Base and F1_Floor_Slab change; none added or removed.
+  - `python audit/potter_engineering/second_pass/tools/door_check.py . audit/potter_engineering/second_pass/tools`
+    (applies int_b's `clip` and door rule to the specs through the dry-run stubs) -> F1 65 walls / 42 doors kept,
+    F2 75 / 69, F3 79 / 78; dropped 0, door holes within 0.05 m of a crossing wall 0, collinear overlaps 0, walls
+    too short 0. On the r03b modules: 1 door hole against a crossing wall (F1 x 54.80, door at y 22.75, wall y 22.5).
+  - `sha_check.py` -> ALL MATCH (snapshot re-written ~02:59Z).
+  - `tools/ray_preview.py <wc> <out> all_int` (9 interior cameras): `qa/r03c_ray_preview_interior_cameras.jpg`. No
+    camera sits in or against a wall; the room 205 view now has the corner of the new 205A enclosure near its
+    centre (two other targets tried in scratch also showed it; camera kept).
+
 __R03_QA__
 
 ### Not changed on purpose
@@ -256,8 +278,14 @@ __R03_QA__
   and the z 13.2-14.2 cornice band both sit flush on the outer fin line, as modelled.
 - Penthouse east and north faces (no photo); roof equipment heights; room 141 furniture other than the pool, arena and
   screen (Est).
-- NW core residuals after r03b, read on the plan overlays (M, +/-0.3 m): the F1/F2 corridor walls sit at y 40.1/42.6 vs
-  plan ~39.0/41.9 (not re-traced); F2 office partitions at x 26.6/31.0/34.5/37.9/41.3 vs plan 28.7/31.7/35.0/38.3,
-  their south wall y 33.6 vs plan 33.2; F1 157/158 west wall x 22.3 vs plan 20.0; stair east wall (corridor west wall)
-  x 18.3 vs plan ~18.7-18.9; the F2/F3 `NW_UPPER` wall y 35.3 vs ~35.0; chase west edge x 13.4 vs 12.9.
+- NW core residuals after r03b, read on the plan overlays (M, +/-0.3 m): stair east wall (corridor west wall)
+  x 18.3 vs plan ~18.7-18.9; the F2/F3 `NW_UPPER` wall y 35.3 vs ~35.0; chase west edge x 13.4 vs 12.9. The corridor
+  walls and the F2 offices listed here at r03b were re-traced in r03c.
+- Residuals after r03c, read on the r03c overlays (M, +/-0.3 m), not changed: F1 160/1H01 boundary is one wall at
+  x 46.4, where the plan has glazing at x ~48.1 (y 2.2-7.5) and the small rooms 161/103 (x 46.8-48.3, y 7.5-12.5);
+  a plan wall at y ~12.25, x 38.6-48.1 is not modelled; the 165/135 outline is simplified; the room 102/1H01 finish
+  diagonal (r03, study pp. 128/143) sits ~0.6-1.3 m east of the pink zone of the registered sheet (kept); toilet block
+  171-173 and stair 1S04 are coarse (r01/r02); F1 158 (SW wing, not re-traced): model west wall x 20.0, plan ~22.0
+  (the r03 note had the two values the other way round); F2 238/238A-C cluster is coarse, and the plan's 236 west
+  wall jogs to x ~24.9 for y 41.65-48 where the model has one wall at x 23.2.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.

@@ -3,6 +3,17 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
+## r03c went live (2026-12-08 ~02:59Z, while r03 still waited for a slot)
+- The corridor/partition re-trace (plan in "Paused" below) was verified in the scratch wc and copied to the live
+  files at 02:59:11Z with the pipe log still "waiting" (queue position 2): `int_b.py` 55ae151cfc56, `int_c.py`
+  2b1eeed789c4, `tools/render_details.py` 16973d125cfe (two corridor cameras). Snapshot r03 re-written; sha_check ALL
+  MATCH; live dry run exit 0, problems 0, 133 objects (bucket list = scratch run); `tools/door_check.py` 0/0/0/0.
+  Details and QA (pre-build checks only): change_log r03 (r03c row, QA, Remaining uncertainties), checklist item 28.
+- task-2830 (r03 pipeline) is still queued (queue position 1 at ~03:08Z) and will build these modules. Do not edit
+  the live modules, render_details.py, viewpoint_log.json or build_final.json until its build step has finished.
+- Next: when task-2830 exits 0, verify the r03 outputs (build_report, fresh_open, renders), finalize renders, fill the
+  r03 placeholders in change_log and `review_prompts/r03_primary.md`, commit, then start the r03 primary reviewer.
+
 ## Resumed (2026-12-08 02:20Z, coordinator UNPAUSE)
 - r03 pipeline relaunched unchanged at 02:21Z (task-2830; queued, position 6 of 6, no Blender output yet). The
   corridor/partition re-trace continues in the scratch wc while it waits (plan in "Paused" below).

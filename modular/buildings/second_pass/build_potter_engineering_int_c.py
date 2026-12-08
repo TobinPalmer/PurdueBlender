@@ -92,7 +92,7 @@ F1_PIERS = {"E": ((58.3, 2.67, 0, 1), [0.25 + i * (_LE - 0.5) / 15 for i in rang
             "W": ((8.7, 19.15, 0, -1), [0.42, 3.61, 6.88, 10.15, 13.41, 16.76, 19.94, 23.52], {5})}
 UPPER = {("F2", "E"): "office", ("F2", "N"): "office", ("F2", "W"): "lab",
          ("F3", "S"): "office", ("F3", "E"): "office", ("F3", "N"): "lab", ("F3", "W"): "office"}
-SKIP = {"F2": [(31.4, 42.5, 48.1, 51.8)], "F3": [], "F1": []}  # K.S. Fu Room furnished separately
+SKIP = {"F2": [(31.7, 41.55, 48.45, 51.8)], "F3": [], "F1": []}  # K.S. Fu Room furnished separately (r03c outline)
 
 
 def ok(lv, r, extra=()):
@@ -149,8 +149,8 @@ def ks_fu_room():
     """K.S. Fu Room 234 (F2): 50 chairs at tables facing a projection screen on the west wall [E seats 50; Est layout]."""
     a = bucket("POTR_SP_Interior_F2_KSFu_Room234", "Est")
     z = Z2
-    box(a, 31.58, 44.4, z + 0.95, 31.62, 49.6, z + 2.55, SCR)
-    box(a, 31.58, 44.3, z + 2.55, 31.68, 49.7, z + 2.62, DARK)
+    box(a, 31.88, 44.4, z + 0.95, 31.92, 49.6, z + 2.55, SCR)  # r03c: west wall x 31.8 (face 31.875)
+    box(a, 31.88, 44.3, z + 2.55, 31.98, 49.7, z + 2.62, DARK)
     box(a, 32.4, 43.1, z, 33.0, 43.6, z + 1.1, WOOD)  # lectern
     for xr in (34.2, 35.9, 37.6, 39.3, 41.0):
         box(a, xr - 0.78, 43.05, z + 0.71, xr - 0.33, 50.75, z + 0.74, WOOD)
@@ -293,9 +293,10 @@ def room_141_lab():
     a = bucket("POTR_SP_Interior_F1_Room141_POTR_Lab", "Est")
     z = Z1
     carpet = bucket("POTR_SP_Interior_F1_Room141_Carpet", "E")
-    # r03: room outline after the NW core re-trace (stair y 31.95-38.45, north walls y 35.3 / 34.2)
-    for (x0, y0, x1, y1) in ((9.21, 22.59, 30.92, 31.87), (9.21, 31.87, 15.42, 34.12), (9.21, 34.12, 13.32, 35.22),
-                             (18.38, 31.87, 30.92, 40.02)):
+    # r03: room outline after the NW core re-trace (stair y 31.95-38.45, north walls y 35.3 / 34.2); r03c: east wall
+    # x 31.4, corridor wall y 39.0
+    for (x0, y0, x1, y1) in ((9.21, 22.59, 31.32, 31.87), (9.21, 31.87, 15.42, 34.12), (9.21, 34.12, 13.32, 35.22),
+                             (18.38, 31.87, 31.32, 38.92)):
         quad_up(carpet, x0, y0, x1, y1, z + 0.004, TAN)
     for (y0d, y1d) in ((23.2, 25.9), (28.1, 30.8)):  # long desks under the two window triplets
         desk(a, 9.35, y0d, 10.05, y1d, z)
@@ -327,7 +328,7 @@ def room_141_lab():
         box(a, px, 22.72, z + 1.3, px + 0.5, 23.22, z + 1.34, DARK)
         box(a, px + 0.1, 22.82, z + 0.8, px + 0.4, 23.12, z + 0.81, MGREY)
     for (y0w, y1w) in ((23.3, 25.7), (26.0, 28.4), (28.7, 31.1)):  # workbenches along the east wall
-        workbench(a, 30.2, y0w, 30.9, y1w, z, "E")
+        workbench(a, 30.6, y0w, 31.3, y1w, z, "E")  # r03c: east wall x 31.4
     workbench(a, 22.6, 30.6, 25.6, 31.5, z, "N")
     # r03 (RA10 c, commit b724f5c8: smartlab_potr141 sheet photos): the arena fills the NW corner (x 9.25-13.2,
     # y 30.9-35.15), open to the blank west wall with the pilaster screen inside it and the window desk outside its
@@ -344,7 +345,7 @@ def room_141_lab():
     box(a, 14.23, 34.1, z + 2.1, 15.32, 34.125, z + 2.13, MGREY)
     box(a, 14.25, 34.05, z + 0.86, 15.3, 34.125, z + 0.9, MGREY)
     for (x0w, x1w) in ((21.2, 24.2), (25.0, 28.0)):  # r03: NE part, workbenches on the corridor wall [Est]
-        workbench(a, x0w, 39.3, x1w, 39.98, z, "N")
+        workbench(a, x0w, 38.2, x1w, 38.88, z, "N")  # r03c: corridor wall y 39.0
     box(a, 17.2, 27.0, z + 0.71, 20.4, 29.0, z + 0.75, WOOD)
     for (lx, ly) in ((17.4, 27.2), (20.2, 27.2), (17.4, 28.8), (20.2, 28.8)):
         box(a, lx - 0.03, ly - 0.03, z, lx + 0.03, ly + 0.03, z + 0.71, MGREY)
@@ -359,7 +360,7 @@ def room_205_spine():
     """Back panel and reagent shelf behind the kept first-pass room 205 vignette (it had no wall behind it)."""
     a = bucket("POTR_SP_Interior_F2_Room205_Lab", "Est")
     box(a, 42.2, 10.2, Z2, 44.5, 10.34, Z2 + 2.3, WALL)
-    for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.8, 6.75), (45.0, 9.3, 48.8, 10.05)):
+    for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.2, 6.75), (45.0, 9.3, 48.2, 10.05)):  # r03c: x <= 48.2
         bench(a, x0, y0, x1, y1, Z2, shelf=True, cab=REDCAB)  # r03: red-orange casework (study2016 room 205 photos)
     for x in (40.0, 41.6, 43.2):
         stool(a, x, 10.85, Z2)
