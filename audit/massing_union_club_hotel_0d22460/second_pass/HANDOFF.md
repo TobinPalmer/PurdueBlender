@@ -97,3 +97,21 @@ Mode: exterior-only (brief 1.6). Rank 32. Agent conversation f249dab7-dc22-4cc3-
   the renders, make the sheets, snapshot `_r02.py`, write change_log r02 (the draft is in my scratch
   and still needs the 9e109186 items), update status.json and commit. Then start a fresh primary
   reviewer in `review_r02/`.
+
+
+## State 2026-12-08T01:12:38Z (r02 built and committed; primary review next)
+
+- task-1770 built r02 at 00:11Z (19:11 EST) with research 9e109186 and a2b4574c folded in (builder
+  commit 37a5f064). The REQUEST 11 answers are in r02, not r03 as the 23:52Z entry said.
+  Asset sha `eb2f1130...e5052ce2` (1,520,614 bytes); the asset, build_info and cache copy hashes agree.
+- The 00:53Z server restart killed the job after the 13 standard views and 9 reviewer views. Not
+  rendered: c_court_e, c_north_ne, c_north_nw, c_west_s, c_west_n, g_vest, g_mid, x_ns, x_we,
+  x_we_north and extra/cameras.json. Re-render them only if a reviewer needs them
+  (`review_r01/tools/review_render.py --only ...` on the cache copy, main lane).
+- EDGE_FAR output was lost with the wrapper stdout. Tee the wrapper stdout to a file for r03.
+- Committed: r02/ (13 standard views; match/ with 6 matched views and 3 close-ups; comparisons/ sheets
+  with long edge <= 2048 px; build_info, fresh_open_check, inspection, inspect_copy, render_settings),
+  the `_r02` snapshots, change_log r02 and status.json (in_review). make_sheets.py now caps the long
+  edge at 2048 px (brief line 215) and pairs CDG with its own matched view.
+- Next: a fresh primary reviewer on r02 in `review_r02/`, then RESEARCH REQUEST 12+ for any evidence
+  gaps it finds, then r03 via the staging copies.

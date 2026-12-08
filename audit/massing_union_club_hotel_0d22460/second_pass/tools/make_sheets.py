@@ -21,7 +21,7 @@ AS = os.path.join(SP, 'sources')
 
 PAIRS = [   # (sheet name, reference file, reference label, matched render, render label)
     ('marr02', os.path.join(RS, 'marriott_exterior_dusk.jpg'), 'MARR-EXT-02 (Marriott, dusk, from the east)', 'match_marr02.png', 'matched camera'),
-    ('cdg', os.path.join(RS, 'circle_design_group_exterior.jpeg'), 'CDG-EXT-01 (Circle Design Group, from the east)', 'match_marr02.png', 'matched camera'),
+    ('cdg', os.path.join(RS, 'circle_design_group_exterior.jpeg'), 'CDG-EXT-01 (Circle Design Group, from the east)', 'match_cdg.png', 'matched camera'),
     ('marr01', os.path.join(RS, 'marriott_exterior.jpg'), 'MARR-EXT-01 (Marriott, drive, looking NNW)', 'match_marr01.png', 'matched camera'),
     ('marr01_se', os.path.join(RS, 'marriott_exterior.jpg'), 'MARR-EXT-01 (Marriott, drive, looking NNW)', 'match_se_eye.png', 'south-east eye-level camera'),
     ('shiel', os.path.join(AS, 'shiel_ext_2024.jpg'), 'SHIEL-EXT (Shiel Sexton, porte-cochere from the south)', 'match_shiel.png', 'matched camera'),
@@ -73,7 +73,10 @@ def stack(rows, title):
     return sheet
 
 
-def save_small(im, path, limit=2_000_000):
+def save_small(im, path, limit=2_000_000, long_edge=2048):
+    if max(im.size) > long_edge:   # brief line 215: contact sheets long edge <= 1600-2048 px
+        k = long_edge / max(im.size)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     for q in (88, 82, 76, 70, 62, 55):
         buf = io.BytesIO()
         im.save(buf, 'JPEG', quality=q, optimize=True)

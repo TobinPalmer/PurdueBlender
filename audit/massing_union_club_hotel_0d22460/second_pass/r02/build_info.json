@@ -1,0 +1,22 @@
+{
+ "rev": "r02",
+ "asset": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+ "sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
+ "bytes": 1520614,
+ "cache_copy": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_union_club_hotel_0d22460\\assets\\r02_eb2f11307edb.blend",
+ "base": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_union_club_hotel_0d22460\\assets\\r00_baseline_716e12ab4a93.blend",
+ "base_sha256": "716e12ab4a93c0fb20659ef54577bd3fd5d25e1d380a6a35a6e27a78b975f313",
+ "builder_sources_sha256": {
+  "modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py": "f7397fdc3fda5da5449b2b8ae2cd76fbd8a424e25f656e73f3f2a482e633e466",
+  "modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_lib.py": "0a7ec85caa5098b5677421ec29e175c8367c5886091eca940b55c95de9b5a245",
+  "modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_partA.py": "166c872d6d53d401cd986a1009ff7d4e5654b85c86c3cd600d157817341f8aa7",
+  "modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_partB.py": "a6e7a24a50470a7709f836542edd6693072c59da68abff687d024a099fb9bbb9",
+  "modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_partC.py": "445e853d709f2d370276661fbf360e9f1ad61dee89ec3667c9be5dac5637ad03",
+  "modular/buildings/second_pass/build_massing_union_club_hotel_0d22460_partD.py": "691561ccddba2f2f271a0b8c532f8b54901c81e8479693266af0b7fa6992e0ff"
+ },
+ "backups_removed": [
+  "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\massing_union_club_hotel_0d22460.blend1"
+ ],
+ "built_at": "2026-12-07T19:11:07-0500",
+ "build_seconds": 16
+}

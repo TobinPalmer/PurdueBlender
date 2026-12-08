@@ -5,17 +5,18 @@
   "mode": "exterior_only",
   "interior_status": {
     "level": "none",
-    "summary": "r01: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07).",
+    "summary": "r02: no interior. The second-pass rebuild is exterior shells only: per-wing closed brick/limestone shells on a ground slab, opaque dark reflective glass (no transmission), no floor slabs, partitions, rooms or furniture. Interior out of scope (exterior-only rule of 2026-12-07).",
     "evidence": [
       "audit/massing_union_club_hotel_0d22460/second_pass/baseline_next30/fresh_open_check.json",
       "audit/massing_union_club_hotel_0d22460/second_pass/r01/fresh_open_check.json",
-      "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json (interior presence: none)"
+      "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json (interior presence: none)",
+      "audit/massing_union_club_hotel_0d22460/second_pass/r02/fresh_open_check.json"
     ],
-    "checked_revision": "r01"
+    "checked_revision": "r02"
   },
-  "phase": "fixing",
-  "current_revision": "r01",
-  "current_asset_sha256": "38af9560ffef6ab9321268c17716687a01b5d3dffa2fa9e8ed5892b188e1e885",
+  "phase": "in_review",
+  "current_revision": "r02",
+  "current_asset_sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
   "reviews": [
     {
       "review": "review_r01",
@@ -26,7 +27,10 @@
       "accepted": false,
       "interior_accepted": null,
       "gates_passed": false,
-      "failed_gates": ["reference_coverage", "no_unresolved_material_discrepancy"],
+      "failed_gates": [
+        "reference_coverage",
+        "no_unresolved_material_discrepancy"
+      ],
       "type": "primary",
       "reviewer_conversation_id": "4a30fdfa-f1ef-4e6c-a229-9a2d5d573124",
       "result": "audit/massing_union_club_hotel_0d22460/second_pass/review_r01/result.json"
@@ -43,7 +47,8 @@
   "notes": [
     "2026-12-07 01:31 EST: the first baseline sp_render hit a harness permission-prompt timeout; it was later re-run successfully (baseline_next30/).",
     "r01 built from the r00 baseline (716e12ab...) with modular/buildings/build_massing_union_club_hotel_0d22460_second_pass.py; frozen copy build_massing_union_club_hotel_0d22460_r01.py (+ second_pass/*_r01_{lib,partA,partB,partC}.py).",
-    "review_r01 (primary, 15:48Z): 6.55/10, not accepted; failed gates reference_coverage (west, north and courtyard faces have no photographs, about 70 % of facade area) and no_unresolved_material_discrepancy (S_body and middle-block east window counts, F bay position, dormer positions/form, tower parapet). r02 addresses the findings; more research for west/north/courtyard photographs is in progress."
+    "review_r01 (primary, 15:48Z): 6.55/10, not accepted; failed gates reference_coverage (west, north and courtyard faces have no photographs, about 70 % of facade area) and no_unresolved_material_discrepancy (S_body and middle-block east window counts, F bay position, dormer positions/form, tower parapet). r02 addresses the findings; more research for west/north/courtyard photographs is in progress.",
+    "r02 built 2026-12-08 00:11Z from the r00 baseline with builder commit 37a5f064 (research 9d4b8125, 9e109186 and a2b4574c folded in); sha eb2f1130...; frozen copies *_r02*.py. The 00:53Z server restart killed the render job after the 13 standard views and 9 of 19 reviewer views. Next: fresh primary review in review_r02/."
   ],
-  "updated_at": "2026-12-07T15:58:00Z"
+  "updated_at": "2026-12-08T01:12:38Z"
 }
