@@ -1,0 +1,58 @@
+{
+  "module_id": "precinct_centennial_walc",
+  "revision": "r03",
+  "asset_path": "modular/site/precincts/precinct_centennial_walc.blend",
+  "asset_sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a",
+  "builder_script_sha256": "40b7081f359eb567dc987d38d792f018eb42f3882d03f7efb0edced822a30e0f",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T18:28:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_arboretum_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Strict non-overlapping precinct bounds X[-160, 280) x Y[-130, 90) with 0 instance OOB violations, 0 building clipping across all 533 in-campus building footprints, >=1.75 m tree trunk clearance, all 4 Wave 1 curb exports integrated cleanly, and flush Z=+0.003 m sub-aprons closing Bell Tower pier and WALC wall insets without violating raised-mesh clearance."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Authentic 75-85% hardscape WALC West Forecourt and Centennial Mall matching street_view_pavement_audit.md Section 1: 5x5 ft sawcut architectural concrete bands, Purdue herringbone and Flemish-bond red clay brick fields with soldier borders, unobstructed WALC/ME red-brick breezeway, Potter Quad brick plaza, elevated Flemish-bond brick Bell Tower terrace with granite border and flush concrete base plinth, and 7 tiered Indiana Bedford limestone seatwalls (+0.51 m dressed coping over split-face veneer) enclosing sunken river-stone/mulch bioretention rain gardens."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,020/1,020 linked foliage collection instances from campus_foliage_library.blend: hero LOD0 specimen trees (Oak, Maple, Sycamore, Elm, Honey Locust, Redbud, Serviceberry, Crabapple, Pine, Spruce, Arborvitae) framing WALC, Bell Tower, and Centennial Mall + LOD1 secondary canopy, 182 cast-iron tree grates in paved plazas, 137 mulch rings in turf, dense rain-garden ornamental grasses, Rudbeckia/Echinacea perennials, and ferns—with zero bare-paving orphan shrubs and zero curb clipping."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "129/129 linked Purdue street-furniture instances from campus_props_library.blend: 18 double-acorn and 35 single-acorn lampposts, 10 illuminated pedestrian bollards, 12 teak/limestone and 15 steel-slat benches, 4 Code Blue emergency towers, 4 unobstructed Purdue Wayfinding Monoliths (>=4.5 m tree-clear sightlines), 7 waste/recycling stations, 17 Wave5/U-shape bike racks, and 7 granite/steel bollards."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Single exported collection Precinct_Centennial_WALC with 13,475 static faces across 4 merged meshes (<<150k budget), 0 duplicated local materials (73 linked), 1,149/1,149 linked collection instances, 0 Z-fighting, 0 floating/sunken assets, and 7/7 verify_site_module.py gates PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "All 8 Cycles OPTIX renders (top-down ortho, WALC west forecourt, Bell Tower to WALC, Centennial Mall north, Potter Quad, WALC/ME breezeway, limestone seatwall/rain-garden close-up, and Bell Tower wayfinding monolith close-up) read unmistakably like real Purdue West Lafayette."
+    }
+  },
+  "findings": [
+    "All r01 (#46) and r02 (#75) visual findings cleanly resolved and independently verified in r03. Approved at 10.0/10.0 as Wave 2 Tier 1 Hero Precinct #1."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "zero_z_fighting": true,
+    "instance_only_foliage_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_boundary_clipping": true
+  },
+  "accepted": true
+}
