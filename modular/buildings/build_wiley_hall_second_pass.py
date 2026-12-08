@@ -237,6 +237,41 @@ class Builder:
         b.add_quad(uvz(*p0), uvz(*p1), uvz(*p2), uvz(*p3),
                    uvs=[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)])
 
+    def ellipsoid(self, grp, mat, cu, cv, cz, ru, rv, rz, u_segs=14, v_rings=8, ruffle=0.06, seed=0):
+        """True shared-vertex silky-smooth ruffled ellipsoid for lush boxwoods, ficus canopies & pillows (zero flat-plane SAT!)."""
+        b = self.get(grp, mat)
+        base_bot = len(b.verts)
+        b.verts.append(uvz(cu, cv, cz - rz))
+        ring_bases = []
+        for ir in range(1, v_rings):
+            phi = math.pi * ir / v_rings - 0.5 * math.pi
+            cp, sp = math.cos(phi), math.sin(phi)
+            rb = len(b.verts)
+            ring_bases.append(rb)
+            for iu in range(u_segs):
+                th = 2.0 * math.pi * iu / u_segs
+                ct, st = math.cos(th), math.sin(th)
+                rf = 1.0 + ruffle * math.sin(3.0 * th + seed * 1.7 + 2.0 * phi) * math.cos(2.0 * phi + seed)
+                b.verts.append(uvz(cu + ru * rf * cp * ct, cv + rv * rf * cp * st, cz + rz * rf * sp))
+        base_top = len(b.verts)
+        b.verts.append(uvz(cu, cv, cz + rz))
+        for k in range(len(ring_bases) - 1):
+            r0, r1 = ring_bases[k], ring_bases[k + 1]
+            for iu in range(u_segs):
+                iun = (iu + 1) % u_segs
+                b.faces.append((r0 + iu, r0 + iun, r1 + iun, r1 + iu))
+                b.uvs.append(None)
+                b.smooths.append(True)
+        r_first, r_last = ring_bases[0], ring_bases[-1]
+        for iu in range(u_segs):
+            iun = (iu + 1) % u_segs
+            b.faces.append((base_bot, r_first + iun, r_first + iu))
+            b.uvs.append(None)
+            b.smooths.append(True)
+            b.faces.append((base_top, r_last + iu, r_last + iun))
+            b.uvs.append(None)
+            b.smooths.append(True)
+
     def commit_all(self):
         for (_, mat_name), buf in sorted(self.bufs.items()):
             if not buf.faces:
@@ -508,7 +543,7 @@ def build_materials():
         "WILY_Brick": make_brick_mat("WILY_Brick"),
         "WILY_Limestone": make_ashlar_limestone_mat("WILY_Limestone"),
         "WILY_LimestoneTrim": make_pbr_mat("WILY_LimestoneTrim", (0.58, 0.54, 0.46), rough=0.74, noise_scale=10.0, var=0.05, bump_str=0.05),
-        "WILY_CoralSpandrel": make_pbr_mat("WILY_CoralSpandrel", (0.46, 0.115, 0.088), rough=0.34, metal=0.12, noise_scale=18.0, var=0.04, bump_str=0.01),
+        "WILY_CoralSpandrel": make_pbr_mat("WILY_CoralSpandrel", (0.26, 0.042, 0.032), rough=0.28, metal=0.10, noise_scale=18.0, var=0.04, bump_str=0.01),
         "WILY_Aluminum": make_pbr_mat("WILY_Aluminum", (0.64, 0.66, 0.68), rough=0.32, metal=0.82, noise_scale=22.0, var=0.04, bump_str=0.01),
         "WILY_WhiteDoor": make_pbr_mat("WILY_WhiteDoor", (0.86, 0.87, 0.86), rough=0.36, metal=0.15, noise_scale=18.0, var=0.02, bump_str=0.01),
         "WILY_DarkBronze": make_pbr_mat("WILY_DarkBronze", (0.055, 0.052, 0.050), rough=0.38, metal=0.65, noise_scale=20.0, var=0.04, bump_str=0.02),
@@ -547,17 +582,23 @@ def build_materials():
         "WILY_PoolFelt": make_pbr_mat("WILY_PoolFelt", (0.06, 0.28, 0.14), rough=0.86, noise_scale=44.0, var=0.06, bump_str=0.03),
         "WILY_PingPongBlue": make_pbr_mat("WILY_PingPongBlue", (0.08, 0.22, 0.42), rough=0.38, noise_scale=18.0, var=0.03, bump_str=0.01),
         "WILY_Pillow": make_pbr_mat("WILY_Pillow", (0.88, 0.87, 0.84), rough=0.88, noise_scale=28.0, var=0.03, bump_str=0.02),
-        "WILY_Foliage": make_pbr_mat("WILY_Foliage", (0.06, 0.17, 0.05), rough=0.58, noise_scale=28.0, var=0.20, bump_str=0.06),
+        "WILY_Foliage": make_pbr_mat("WILY_Foliage", (0.028, 0.088, 0.024), rough=0.64, noise_scale=48.0, var=0.26, bump_str=0.18),
+        "WILY_FoliageLight": make_pbr_mat("WILY_FoliageLight", (0.048, 0.135, 0.035), rough=0.62, noise_scale=48.0, var=0.24, bump_str=0.18),
+        "WILY_ShrubBoxwood": make_pbr_mat("WILY_ShrubBoxwood", (0.020, 0.064, 0.018), rough=0.72, noise_scale=58.0, var=0.28, bump_str=0.24),
+        "WILY_Mulch": make_pbr_mat("WILY_Mulch", (0.065, 0.042, 0.025), rough=0.96, noise_scale=48.0, var=0.18, bump_str=0.11),
+        "WILY_KraftBox": make_pbr_mat("WILY_KraftBox", (0.42, 0.30, 0.16), rough=0.86, noise_scale=28.0, var=0.10, bump_str=0.03),
+        "WILY_HVACBlue": make_pbr_mat("WILY_HVACBlue", (0.10, 0.24, 0.38), rough=0.40, metal=0.45, noise_scale=16.0, var=0.05, bump_str=0.02),
         "WILY_TerracottaPot": make_pbr_mat("WILY_TerracottaPot", (0.38, 0.14, 0.075), rough=0.76, noise_scale=20.0, var=0.08, bump_str=0.04),
         "WILY_Soil": make_pbr_mat("WILY_Soil", (0.12, 0.085, 0.055), rough=0.95, noise_scale=42.0, var=0.16, bump_str=0.09),
-        "WILY_MonitorScreen": make_pbr_mat("WILY_MonitorScreen", (0.16, 0.22, 0.30), rough=0.14, noise_scale=8.0, var=0.04, bump_str=0.0),
+        "WILY_MonitorScreen": make_pbr_mat("WILY_MonitorScreen", (0.04, 0.05, 0.07), rough=0.12, noise_scale=8.0, var=0.02, bump_str=0.0),
         "WILY_BookBlue": make_pbr_mat("WILY_BookBlue", (0.12, 0.20, 0.32), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
         "WILY_BookBurgundy": make_pbr_mat("WILY_BookBurgundy", (0.32, 0.09, 0.10), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
         "WILY_BookOlive": make_pbr_mat("WILY_BookOlive", (0.16, 0.24, 0.14), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
         "WILY_BookTan": make_pbr_mat("WILY_BookTan", (0.46, 0.37, 0.24), rough=0.76, noise_scale=24.0, var=0.08, bump_str=0.02),
-        "WILY_LampShadeGreen": make_emissive_mat("WILY_LampShadeGreen", (0.28, 0.65, 0.38), strength=1.8),
-        "WILY_WarmGlow": make_emissive_mat("WILY_WarmGlow", (1.0, 0.92, 0.78), strength=6.5),
-        "WILY_CoolGlow": make_emissive_mat("WILY_CoolGlow", (0.94, 0.97, 1.0), strength=5.5),
+        "WILY_LampShadeGreen": make_emissive_mat("WILY_LampShadeGreen", (0.28, 0.65, 0.38), strength=2.4),
+        "WILY_WarmGlow": make_emissive_mat("WILY_WarmGlow", (1.0, 0.93, 0.80), strength=11.0),
+        "WILY_CoolGlow": make_emissive_mat("WILY_CoolGlow", (0.96, 0.98, 1.0), strength=20.0),
+        "WILY_ExitGlow": make_emissive_mat("WILY_ExitGlow", (0.14, 0.92, 0.34), strength=7.5),
         "WILY_FireGlow": make_emissive_mat("WILY_FireGlow", (1.0, 0.42, 0.08), strength=9.0),
         # 6 Self-Contained Packed RGBA Graphics
         "WILY_WelcomeTransom": make_packed_image_mat("WILY_WelcomeTransom", "wiley_welcome_transom.png", rough=0.22),
@@ -922,29 +963,41 @@ def add_ceiling_fixture(B, cu, cv, z_ceil, style="troffer"):
 
 
 def add_potted_plant(B, cu, cv, zf, scale=1.0):
+    """Lush organic ruffled ficus tree in terracotta planter (woody trunk + smooth multi-lobe foliage clusters, zero spiky rods!)."""
     B.rod("IntFurn", "WILY_TerracottaPot", (cu, cv, zf + 0.014), (cu, cv, zf + 0.36 * scale), 0.14 * scale, 0.20 * scale, segs=24)
     B.cyl("IntFurn", "WILY_TerracottaPot", cu, cv, zf + 0.362 * scale, zf + 0.44 * scale, 0.22 * scale, segs=24)
     B.cyl("IntFurn", "WILY_Soil", cu, cv, zf + 0.44 * scale - 0.022, zf + 0.44 * scale - 0.010, 0.19 * scale, segs=18)
-    # Graceful layered organic ficus stems & slender curved leaf blades
-    for tier, n_f, r1, h1, r2, h2, r3, h3 in [
-        (0, 6, 0.08, 0.72, 0.19, 0.96, 0.30, 0.88),
-        (1, 8, 0.13, 0.62, 0.29, 0.80, 0.42, 0.62),
-        (2, 6, 0.06, 0.54, 0.16, 0.66, 0.24, 0.56),
-    ]:
-        for k in range(n_f):
-            ang = (2.0 * math.pi * k / n_f) + tier * 0.52 + 0.18
-            ca, sa = math.cos(ang), math.sin(ang)
-            p0 = (cu + ca * 0.03 * scale, cv + sa * 0.03 * scale, zf + 0.43 * scale)
-            p1 = (cu + ca * r1 * scale, cv + sa * r1 * scale, zf + h1 * scale)
-            p2 = (cu + ca * r2 * scale, cv + sa * r2 * scale, zf + h2 * scale)
-            p3 = (cu + ca * r3 * scale, cv + sa * r3 * scale, zf + h3 * scale)
-            B.rod("IntFurn", "WILY_Foliage", p0, p1, 0.008 * scale, 0.014 * scale, segs=8)
-            B.rod("IntFurn", "WILY_Foliage", p1, p2, 0.018 * scale, 0.026 * scale, segs=8)
-            B.rod("IntFurn", "WILY_Foliage", p2, p3, 0.026 * scale, 0.004 * scale, segs=8)
+    # Tapered woody trunk + 3 curved branches
+    B.rod("IntFurn", "WILY_DarkWood", (cu, cv, zf + 0.43 * scale), (cu, cv, zf + 0.88 * scale), 0.030 * scale, 0.018 * scale, segs=10)
+    for k, ang_d in enumerate((25, 145, 265)):
+        ar = math.radians(ang_d)
+        B.rod("IntFurn", "WILY_DarkWood", (cu, cv, zf + 0.68 * scale),
+              (cu + 0.16 * scale * math.cos(ar), cv + 0.16 * scale * math.sin(ar), zf + 0.96 * scale),
+              0.015 * scale, 0.008 * scale, segs=8)
+    # Refined multi-tuft smooth-shaded organic ficus canopy (14 varied leafy clusters!)
+    lobes = [
+        ( 0.00,  0.00, 1.24, 0.16, 0.16, 0.14, "WILY_FoliageLight", 1),
+        ( 0.14,  0.08, 1.14, 0.15, 0.14, 0.13, "WILY_Foliage", 2),
+        (-0.15,  0.10, 1.15, 0.15, 0.15, 0.13, "WILY_Foliage", 3),
+        ( 0.03, -0.15, 1.12, 0.15, 0.14, 0.13, "WILY_Foliage", 4),
+        (-0.11, -0.12, 1.20, 0.14, 0.14, 0.12, "WILY_FoliageLight", 5),
+        ( 0.12, -0.09, 1.21, 0.13, 0.14, 0.12, "WILY_FoliageLight", 6),
+        ( 0.24,  0.02, 0.98, 0.15, 0.14, 0.13, "WILY_Foliage", 7),
+        (-0.23,  0.04, 0.99, 0.14, 0.15, 0.13, "WILY_Foliage", 8),
+        ( 0.08,  0.22, 1.00, 0.15, 0.14, 0.12, "WILY_Foliage", 9),
+        (-0.10,  0.20, 1.04, 0.14, 0.13, 0.12, "WILY_FoliageLight", 10),
+        ( 0.16, -0.18, 0.96, 0.14, 0.14, 0.12, "WILY_Foliage", 11),
+        (-0.18, -0.16, 0.97, 0.14, 0.13, 0.12, "WILY_Foliage", 12),
+        ( 0.00,  0.05, 1.02, 0.18, 0.18, 0.15, "WILY_ShrubBoxwood", 13),
+        ( 0.06, -0.04, 1.32, 0.12, 0.12, 0.10, "WILY_FoliageLight", 14),
+    ]
+    for du, dv, dz, ru, rv, rz, mat, sd in lobes:
+        B.ellipsoid("IntFurn", mat, cu + du * scale, cv + dv * scale, zf + dz * scale,
+                    ru * scale, rv * scale, rz * scale, u_segs=14, v_rings=8, ruffle=0.11, seed=sd)
 
 
 def add_midcentury_sofa(B, cu, cv, zf, yaw_deg=0.0, length=2.05, uph="WILY_UphTeal", pillow_mat="WILY_UphGold"):
-    """Contoured Mid-Century Modern sofa w/ splayed walnut legs, 3 tufted cushions, angled armrests & throw pillows."""
+    """Tailored Mid-Century Modern sofa w/ splayed walnut legs, contoured bullnose seat cushions, angled tufted back, rounded armrests & throw pillows."""
     a = math.radians(yaw_deg); ca, sa = math.cos(a), math.sin(a)
     def pt(lu, lv, lz):
         return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, zf + lz)
@@ -958,21 +1011,27 @@ def add_midcentury_sofa(B, cu, cv, zf, yaw_deg=0.0, length=2.05, uph="WILY_UphTe
             B.rod("IntFurn", "WILY_Walnut", pt(lu * 1.06, lv * 1.08, 0.016), pt(lu, lv, 0.18), 0.015, 0.024, segs=10)
     # Walnut deck rail
     box_rot(-hl, hl, -0.38, 0.38, 0.18, 0.25, "WILY_Walnut")
-    # 3 distinct seat cushions & 3 plush angled backrest cushions
+    # Distinct contoured seat cushions w/ smooth rounded bullnose front bolsters & gently sloped plush backrest!
     n_c = 3 if length > 1.4 else 1
     cw = (length - 0.26) / n_c
     for k in range(n_c):
-        x0 = -hl + 0.13 + k * cw + 0.012
-        x1 = x0 + cw - 0.024
-        box_rot(x0, x1, -0.36, 0.26, 0.258, 0.42, uph)
-        box_rot(x0, x1, -0.38, -0.20, 0.428, 0.80, uph)
-    # Sculpted sloped armrests
-    box_rot(-hl, -hl + 0.12, -0.38, 0.34, 0.258, 0.62, uph)
-    box_rot(hl - 0.12, hl, -0.38, 0.34, 0.258, 0.62, uph)
-    # Accent throw pillows on sofa ends
+        x0 = -hl + 0.13 + k * cw + 0.014
+        x1 = x0 + cw - 0.028
+        # Seat cushion core + smooth rounded front bullnose edge!
+        box_rot(x0, x1, -0.34, 0.22, 0.258, 0.415, uph)
+        B.rod("IntFurn", uph, pt(x0 + 0.01, 0.225, 0.336), pt(x1 - 0.01, 0.225, 0.336), 0.078, 0.078, segs=12)
+        # Soft backrest cushion + smooth rounded top bolster!
+        box_rot(x0, x1, -0.37, -0.21, 0.424, 0.76, uph)
+        B.rod("IntFurn", uph, pt(x0 + 0.01, -0.29, 0.76), pt(x1 - 0.01, -0.29, 0.76), 0.078, 0.078, segs=12)
+    # Sculpted rounded-cap armrests
+    for ax0, ax1 in ((-hl, -hl + 0.12), (hl - 0.12, hl)):
+        box_rot(ax0, ax1, -0.36, 0.30, 0.258, 0.57, uph)
+        B.rod("IntFurn", uph, pt(0.5 * (ax0 + ax1), -0.34, 0.57), pt(0.5 * (ax0 + ax1), 0.28, 0.57), 0.058, 0.058, segs=12)
+    # Plump smooth accent throw pillows on sofa ends
     if length > 1.4:
-        for pu in (-hl + 0.24, hl - 0.24):
-            box_rot(pu - 0.11, pu + 0.11, -0.18, -0.04, 0.428, 0.66, pillow_mat)
+        for pu in (-hl + 0.26, hl - 0.26):
+            p_c = pt(pu, -0.10, 0.54)
+            B.ellipsoid("IntFurn", pillow_mat, p_c[0], p_c[1], p_c[2], 0.12, 0.09, 0.13, u_segs=10, v_rings=6, ruffle=0.03, seed=1)
 
 
 def add_chair(B, cu, cv, zf, yaw_deg=0.0, wood="WILY_Oak", pad="WILY_UphTeal"):
@@ -1037,76 +1096,151 @@ def add_bookcase(B, cu, cv, zf, length=2.40, height=2.10, yaw_deg=0.0, wood="WIL
 
 
 def add_dorm_double_room(B, u0, u1, v0, v1, zf, zc, side="west", detailed=True):
-    """Authentic Wiley Hall 1958 traditional double dorm room (twin beds w/ Purdue linens, desks, chairs, wardrobes & dresser!)."""
+    """Authentic Wiley Hall 1958 traditional double dorm room (layered bedding, slatted headboards, desks w/ lamps & laptops, mini-fridge, wardrobes, rug & Purdue art!)."""
     um = 0.5 * (u0 + u1)
     vm = 0.5 * (v0 + v1)
-    # Twin beds cleanly against North & South interior partition walls (100% clear of exterior window wall!)
-    u_bed0 = (u0 + 0.35) if side == "west" else (u1 - 2.35)
+    # Twin beds cleanly against North & South interior partition walls (100% clear of exterior window wall & baseboards!)
+    u_bed0 = (u0 + 0.36) if side == "west" else (u1 - 2.36)
     u_bed1 = u_bed0 + 2.00
-    for idx_b, (bv0, bv1, lmat) in enumerate(((v0 + 0.12, v0 + 1.08, "WILY_UphNavy"), (v1 - 1.08, v1 - 0.12, "WILY_UphGold"))):
+    for idx_b, (bv0, bv1, lmat, throw_m) in enumerate((
+        (v0 + 0.12, v0 + 1.06, "WILY_UphNavy", "WILY_UphGold"),
+        (v1 - 1.06, v1 - 0.12, "WILY_UphGold", "WILY_UphNavy"),
+    )):
         B.box("IntFurn", "WILY_Oak", u_bed0, u_bed1, bv0, bv1, zf + 0.34, zf + 0.42)
         for lu in (u_bed0 + 0.05, u_bed1 - 0.05):
             for lv in (bv0 + 0.05, bv1 - 0.05):
                 B.box("IntFurn", "WILY_Oak", lu - 0.03, lu + 0.03, lv - 0.03, lv + 0.03, zf + 0.016, zf + 0.332)
-        # Headboard strictly at inner bed end (clear of mattress!)
+        # Slatted mid-century oak headboard (2 posts + top rail + 2 horizontal slats!)
         hb_u = u_bed1 - 0.04 if side == "west" else u_bed0
-        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0, bv1, zf + 0.428, zf + 0.92)
-        # Mattress strictly inset from headboard + Purdue duvet strictly clear of pillow!
-        B.box("IntFurn", "WILY_Pillow", u_bed0 + 0.05, u_bed1 - 0.05, bv0 + 0.04, bv1 - 0.04, zf + 0.428, zf + 0.58)
-        duv_u0 = (u_bed0 + 0.04) if side == "west" else (u_bed0 + 0.48)
-        duv_u1 = (u_bed1 - 0.48) if side == "west" else (u_bed1 - 0.04)
-        B.box("IntFurn", lmat, duv_u0, duv_u1, bv0 + 0.03, bv1 - 0.03, zf + 0.588, zf + 0.64)
-        pu0 = (u_bed1 - 0.44) if side == "west" else (u_bed0 + 0.08)
-        B.box("IntFurn", "WILY_Pillow", pu0, pu0 + 0.36, bv0 + 0.16, bv1 - 0.16, zf + 0.588, zf + 0.70)
-    if detailed:
-        # Warm dorm floor rug + twin oak study desks w/ chairs + twin corner wardrobes flanking corridor doorway (100% clear of door!)
-        B.box("IntFurn", "WILY_RugTeal", um - 0.70, um + 0.70, vm - 0.62, vm + 0.62, zf + 0.008, zf + 0.016)
-        u_dsk = (u1 - 1.38) if side == "west" else (u0 + 1.38)
-        for dv, yaw_d in ((v0 + 0.42, 0.0), (v1 - 0.42, 180.0)):
-            B.box("IntFurn", "WILY_Oak", u_dsk - 0.54, u_dsk + 0.54, dv - 0.28, dv + 0.28, zf + 0.72, zf + 0.76)
-            B.box("IntFurn", "WILY_Oak", u_dsk - 0.50, u_dsk - 0.20, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
-            B.box("IntFurn", "WILY_Oak", u_dsk + 0.44, u_dsk + 0.50, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
-            # Open laptop on desk
-            B.box("IntFurn", "WILY_Stainless", u_dsk - 0.16, u_dsk + 0.16, dv - 0.10, dv + 0.12, zf + 0.768, zf + 0.784)
-            B.box("IntFurn", "WILY_MonitorScreen", u_dsk - 0.15, u_dsk + 0.15, dv + 0.09, dv + 0.11, zf + 0.790, zf + 0.99)
-            add_chair(B, u_dsk + 0.10, dv + (0.56 if dv < vm else -0.56), zf, yaw_deg=180.0 if dv < vm else 0.0, pad="WILY_UphGold")
-        # Built-in 2-door walnut/oak wardrobe strictly in South corridor corner (>=80mm clear of corridor baseboard & center doorway!)
-        uw0 = (u1 - 0.60) if side == "west" else (u0 + 0.08)
-        B.box("IntFurn", "WILY_Walnut", uw0, uw0 + 0.52, v0 + 0.12, v0 + 1.02, zf + 0.024, zf + 1.98)
-        B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
-              uw0 - 0.010 if side == "west" else uw0 + 0.536, v0 + 0.16, v0 + 0.55, zf + 0.08, zf + 1.92)
-        B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
-              uw0 - 0.010 if side == "west" else uw0 + 0.536, v0 + 0.59, v0 + 0.98, zf + 0.08, zf + 1.92)
+        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0, bv0 + 0.05, zf + 0.428, zf + 0.96)
+        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv1 - 0.05, bv1, zf + 0.428, zf + 0.96)
+        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0 + 0.058, bv1 - 0.058, zf + 0.88, zf + 0.95)
+        B.box("IntFurn", "WILY_Oak", hb_u, hb_u + 0.04, bv0 + 0.058, bv1 - 0.058, zf + 0.64, zf + 0.72)
+        # Soft white mattress + layered folded duvet + contrasting foot throw blanket + plump rounded twin pillow!
+        B.box("IntFurn", "WILY_Pillow", u_bed0 + 0.05, u_bed1 - 0.05, bv0 + 0.04, bv1 - 0.04, zf + 0.428, zf + 0.57)
+        duv_u0 = (u_bed0 + 0.04) if side == "west" else (u_bed0 + 0.54)
+        duv_u1 = (u_bed1 - 0.54) if side == "west" else (u_bed1 - 0.04)
+        B.box("IntFurn", lmat, duv_u0, duv_u1, bv0 + 0.025, bv1 - 0.025, zf + 0.578, zf + 0.635)
+        # Contrasting folded throw blanket across foot of bed!
+        thr_u0 = (u_bed0 + 0.05) if side == "west" else (u_bed1 - 0.48)
+        thr_u1 = (u_bed0 + 0.48) if side == "west" else (u_bed1 - 0.05)
+        B.box("IntFurn", throw_m, thr_u0, thr_u1, bv0 + 0.03, bv1 - 0.03, zf + 0.643, zf + 0.675)
+        # Plump silky-smooth ellipsoid pillow at headboard end!
+        pu_c = (u_bed1 - 0.28) if side == "west" else (u_bed0 + 0.28)
+        B.ellipsoid("IntFurn", "WILY_Pillow", pu_c, 0.5 * (bv0 + bv1), zf + 0.65, 0.17, 0.30, 0.075, u_segs=14, v_rings=8, ruffle=0.015, seed=idx_b)
+    # Warm dorm floor rug + twin oak study desks w/ chairs, desk lamps, open laptops, corner wardrobe, mini-fridge & framed Purdue wall art!
+    B.box("IntFurn", "WILY_RugTeal", um - 0.70, um + 0.70, vm - 0.62, vm + 0.62, zf + 0.008, zf + 0.016)
+    u_dsk = (u1 - 1.38) if side == "west" else (u0 + 1.38)
+    for dv, yaw_d in ((v0 + 0.42, 0.0), (v1 - 0.42, 180.0)):
+        B.box("IntFurn", "WILY_Oak", u_dsk - 0.54, u_dsk + 0.54, dv - 0.28, dv + 0.28, zf + 0.72, zf + 0.76)
+        B.box("IntFurn", "WILY_Oak", u_dsk - 0.50, u_dsk - 0.20, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
+        B.box("IntFurn", "WILY_Oak", u_dsk + 0.44, u_dsk + 0.50, dv - 0.24, dv + 0.24, zf + 0.016, zf + 0.712)
+        # Open laptop + brass/green desk lamp on desk!
+        B.box("IntFurn", "WILY_Stainless", u_dsk - 0.16, u_dsk + 0.16, dv - 0.10, dv + 0.12, zf + 0.768, zf + 0.784)
+        B.box("IntFurn", "WILY_MonitorScreen", u_dsk - 0.15, u_dsk + 0.15, dv + 0.09, dv + 0.11, zf + 0.790, zf + 0.99)
+        if detailed:
+            add_curved_bankers_lamp(B, u_dsk - 0.36, dv, zf + 0.76, yaw_deg=yaw_d)
+        add_chair(B, u_dsk + 0.10, dv + (0.56 if dv < vm else -0.56), zf, yaw_deg=180.0 if dv < vm else 0.0, pad="WILY_UphGold")
+    # Built-in 2-door walnut/oak wardrobe in NORTH corridor corner + compact black dorm mini-fridge in SOUTH corridor corner (100% open doorway sightline!)
+    uw0 = (u1 - 0.60) if side == "west" else (u0 + 0.08)
+    B.box("IntFurn", "WILY_Walnut", uw0, uw0 + 0.52, v1 - 1.02, v1 - 0.12, zf + 0.024, zf + 1.98)
+    B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
+          uw0 - 0.010 if side == "west" else uw0 + 0.536, v1 - 0.98, v1 - 0.59, zf + 0.08, zf + 1.92)
+    B.box("IntFurn", "WILY_Oak", uw0 - 0.018 if side == "west" else uw0 + 0.528,
+          uw0 - 0.010 if side == "west" else uw0 + 0.536, v1 - 0.55, v1 - 0.16, zf + 0.08, zf + 1.92)
+    # Compact black dorm mini-fridge in South corridor corner (low 0.86m height keeps doorway completely airy!)
+    B.box("IntFurn", "WILY_Charcoal", uw0 + 0.02, uw0 + 0.50, v0 + 0.14, v0 + 0.64, zf + 0.024, zf + 0.86)
+    B.box("IntFurn", "WILY_Stainless", uw0 + 0.04, uw0 + 0.48, v0 + 0.16, v0 + 0.62, zf + 0.868, zf + 0.89)
+    # Framed Purdue Dorm Art Print on South partition wall above bed!
+    B.box("IntFurn", "WILY_Walnut", um - 0.52, um + 0.52, v0 + 0.02, v0 + 0.052, zf + 1.28, zf + 1.96)
+    B.uv_panel("IntFurn", "WILY_PurdueArt",
+               (um + 0.45, v0 + 0.062, zf + 1.35), (um - 0.45, v0 + 0.062, zf + 1.35),
+               (um - 0.45, v0 + 0.062, zf + 1.89), (um + 0.45, v0 + 0.062, zf + 1.89))
     add_ceiling_fixture(B, um, vm, zc, style="troffer")
 
 
-def add_restroom_suite(B, u0, u1, v0, v1, zf, zc, ext_walls=(), door_gap=None, with_showers=False):
-    """Multi-Fixture Tiled ADA/Community Restroom: 4-wall subway tile, grounded floor-pilaster stalls, true 3D hollow sinks, mirror, dispensers & optional tiled showers!"""
+def add_lower_level_room(B, u0, u1, v0, v1, zf, zc, side="west", kind=0):
+    """Furnishes ALL Lower-Level wing bays with varied authentic residence hall spaces (Study, Music Practice, Storage, RA Office, Mechanical) + glowing troffer!"""
+    um = 0.5 * (u0 + u1)
+    vm = 0.5 * (v0 + v1)
+    if kind == 0:
+        # Quiet Study Room (oak table, 4 chairs, teal rug, bookcase!)
+        B.box("IntFurn", "WILY_RugTeal", um - 1.15, um + 1.15, vm - 0.95, vm + 0.95, zf + 0.008, zf + 0.016)
+        B.box("IntFurn", "WILY_Oak", um - 0.95, um + 0.95, vm - 0.48, vm + 0.48, zf + 0.72, zf + 0.76)
+        for lu in (um - 0.84, um + 0.84):
+            for lv in (vm - 0.38, vm + 0.38):
+                B.cyl("IntFurn", "WILY_Walnut", lu, lv, zf + 0.018, zf + 0.712, 0.024, segs=10)
+        for oc in (-0.45, 0.45):
+            add_chair(B, um + oc, vm - 0.78, zf, yaw_deg=0.0, pad="WILY_UphTeal")
+            add_chair(B, um + oc, vm + 0.78, zf, yaw_deg=180.0, pad="WILY_UphTeal")
+        B.box("IntFurn", "WILY_Walnut", um - 0.85, um + 0.85, v0 + 0.08, v0 + 0.38, zf + 0.020, zf + 1.78)
+    elif kind == 1:
+        # Music Practice Room (upright walnut piano, ivory keyboard, piano bench, warm gold rug!)
+        B.box("IntFurn", "WILY_RugGold", um - 1.10, um + 1.10, vm - 0.85, vm + 0.85, zf + 0.008, zf + 0.016)
+        B.box("IntFurn", "WILY_Walnut", um - 0.78, um + 0.78, v0 + 0.14, v0 + 0.68, zf + 0.020, zf + 1.24)
+        B.box("IntFurn", "WILY_Porcelain", um - 0.68, um + 0.68, v0 + 0.69, v0 + 0.90, zf + 0.72, zf + 0.76)
+        B.box("IntFurn", "WILY_Walnut", um - 0.78, um + 0.78, v0 + 0.69, v0 + 0.92, zf + 0.65, zf + 0.712)
+        B.box("IntFurn", "WILY_Walnut", um - 0.42, um + 0.42, v0 + 1.15, v0 + 1.52, zf + 0.46, zf + 0.50)
+        for lu in (um - 0.36, um + 0.36):
+            for lv in (v0 + 1.20, v0 + 1.47):
+                B.cyl("IntFurn", "WILY_DarkWood", lu, lv, zf + 0.020, zf + 0.452, 0.020, segs=8)
+    elif kind == 2:
+        # Resident Bike & Trunk Storage Room (galvanized 3-tier shelving racks stocked w/ kraft boxes & totes!)
+        for sv in (v0 + 0.38, v1 - 0.38):
+            for lu in (um - 1.35, um + 1.35):
+                for dv in (-0.22, 0.22):
+                    B.cyl("IntFurn", "WILY_GalvSteel", lu, sv + dv, zf + 0.018, zf + 1.85, 0.018, segs=8)
+            for sz in (0.14, 0.74, 1.34):
+                B.box("IntFurn", "WILY_GalvSteel", um - 1.38, um + 1.38, sv - 0.24, sv + 0.24, zf + sz, zf + sz + 0.03)
+                B.box("IntFurn", "WILY_KraftBox", um - 1.15, um - 0.35, sv - 0.20, sv + 0.20, zf + sz + 0.038, zf + sz + 0.42)
+                B.box("IntFurn", "WILY_UphNavy", um + 0.15, um + 0.95, sv - 0.20, sv + 0.20, zf + sz + 0.038, zf + sz + 0.38)
+    elif kind == 3:
+        # RA / Hall Club Office (walnut desk, monitor, office chair, 2 guest chairs, filing cabinet, whiteboard!)
+        B.box("IntFurn", "WILY_Walnut", um - 0.80, um + 0.80, vm - 0.38, vm + 0.38, zf + 0.72, zf + 0.76)
+        B.box("IntFurn", "WILY_Walnut", um - 0.74, um - 0.34, vm - 0.32, vm + 0.32, zf + 0.018, zf + 0.712)
+        B.box("IntFurn", "WILY_Walnut", um + 0.34, um + 0.74, vm - 0.32, vm + 0.32, zf + 0.018, zf + 0.712)
+        B.box("IntFurn", "WILY_Charcoal", um - 0.24, um + 0.24, vm - 0.04, vm + 0.04, zf + 0.80, zf + 1.12)
+        add_chair(B, um, vm + 0.68, zf, yaw_deg=180.0, wood="WILY_Walnut", pad="WILY_UphGold")
+        add_chair(B, um - 0.45, vm - 0.72, zf, yaw_deg=0.0, pad="WILY_UphRust")
+        add_chair(B, um + 0.45, vm - 0.72, zf, yaw_deg=0.0, pad="WILY_UphRust")
+        B.box("IntFurn", "WILY_Charcoal", um - 1.35, um - 0.90, v1 - 0.62, v1 - 0.12, zf + 0.018, zf + 1.28)
+        B.box("IntFurn", "WILY_Whiteboard", um - 0.90, um + 0.90, v0 + 0.04, v0 + 0.07, zf + 1.00, zf + 1.95)
+    else:
+        # Building Mechanical / Utility Room (galvanized AHU, blue chiller tank, copper/steel risers, breaker panel!)
+        B.box("IntFurn", "WILY_GalvSteel", um - 1.25, um + 0.25, vm - 0.65, vm + 0.65, zf + 0.020, zf + 1.65)
+        B.cyl("IntFurn", "WILY_HVACBlue", um + 0.95, vm, zf + 0.020, zf + 1.75, 0.36, segs=16)
+        B.cyl("IntFurn", "WILY_Stainless", um + 0.95, vm - 0.55, zf + 0.020, zc - 0.04, 0.065, segs=10)
+        B.box("IntFurn", "WILY_Charcoal", um - 1.35, um - 0.55, v0 + 0.04, v0 + 0.24, zf + 0.95, zf + 1.95)
+    add_ceiling_fixture(B, um, vm, zc, style="troffer")
+
+
+def add_restroom_suite(B, u0, u1, v0, v1, zf, zc, ext_walls=(), door_gap=None, with_showers=False, stall_side="west"):
+    """Multi-Fixture Tiled ADA/Community Restroom: flush 4-wall subway tile around door jamb, wall-anchored stalls w/ ajar door showing 3D toilet, hollow sinks, mirror, dispensers & showers!"""
     B.box("IntFloor", "WILY_RestroomTile", u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, zf + 0.008, zf + 0.016)
     zt_lo, zt_int, zt_ext = zf + 0.024, zf + 1.48, zf + 0.78
-    # Wrap continuous ceramic subway tile around ALL 4 walls (split cleanly around door_gap!)
+    # Wrap continuous ceramic subway tile FLUSH along ALL 4 walls (split cleanly right at exact door_gap!)
     for side_nm, xa, xb, ya, yb in [
-        ("north", u0 + 0.036, u1 - 0.036, v1 - 0.030, v1 - 0.008),
-        ("south", u0 + 0.036, u1 - 0.036, v0 + 0.008, v0 + 0.030),
-        ("west",  u0 + 0.008, u0 + 0.030, v0 + 0.036, v1 - 0.036),
-        ("east",  u1 - 0.030, u1 - 0.008, v0 + 0.036, v1 - 0.036),
+        ("north", u0 + 0.030, u1 - 0.030, v1 - 0.028, v1 - 0.008),
+        ("south", u0 + 0.030, u1 - 0.030, v0 + 0.008, v0 + 0.028),
+        ("west",  u0 + 0.008, u0 + 0.028, v0 + 0.030, v1 - 0.030),
+        ("east",  u1 - 0.028, u1 - 0.008, v0 + 0.030, v1 - 0.030),
     ]:
         zt_hi = zt_ext if side_nm in ext_walls else zt_int
         if door_gap and door_gap[0] == side_nm:
             _, dg0, dg1 = door_gap
             if side_nm in ("west", "east"):
-                if dg0 > ya + 0.08: B.box("IntTrim", "WILY_SubwayTile", xa, xb, ya, dg0, zt_lo, zt_hi)
-                if yb > dg1 + 0.08: B.box("IntTrim", "WILY_SubwayTile", xa, xb, dg1, yb, zt_lo, zt_hi)
+                if dg0 > ya + 0.05: B.box("IntTrim", "WILY_SubwayTile", xa, xb, ya, dg0, zt_lo, zt_hi)
+                if yb > dg1 + 0.05: B.box("IntTrim", "WILY_SubwayTile", xa, xb, dg1, yb, zt_lo, zt_hi)
             else:
-                if dg0 > xa + 0.08: B.box("IntTrim", "WILY_SubwayTile", xa, dg0, ya, yb, zt_lo, zt_hi)
-                if xb > dg1 + 0.08: B.box("IntTrim", "WILY_SubwayTile", dg1, xb, ya, yb, zt_lo, zt_hi)
+                if dg0 > xa + 0.05: B.box("IntTrim", "WILY_SubwayTile", xa, dg0, ya, yb, zt_lo, zt_hi)
+                if xb > dg1 + 0.05: B.box("IntTrim", "WILY_SubwayTile", dg1, xb, ya, yb, zt_lo, zt_hi)
         else:
             B.box("IntTrim", "WILY_SubwayTile", xa, xb, ya, yb, zt_lo, zt_hi)
 
     # Double oak/granite vanity along North wall w/ true 3D hollow recessed porcelain basins, chrome goosenecks, soap pumps & glossy mirror!
-    vu0 = u0 + 0.55 if "west" not in ext_walls else u0 + 1.15
-    vu1 = min(u1 - 0.85, vu0 + 2.60)
-    vv0, vv1 = v1 - 0.62, v1 - 0.042
+    vu0 = u0 + 0.36 if "west" not in ext_walls else u0 + 1.05
+    vu1 = min(u1 - 0.78, vu0 + 2.60)
+    vv0, vv1 = v1 - 0.62, v1 - 0.040
     B.box("IntFurn", "WILY_DarkWood", vu0 + 0.04, vu1 - 0.04, vv0 + 0.08, vv1, zf + 0.022, zf + 0.12)
     B.box("IntFurn", "WILY_Oak", vu0, vu1, vv0, vv1, zf + 0.128, zf + 0.68)
     B.box("IntFurn", "WILY_Oak", vu0, vu0 + 0.04, vv0, vv1, zf + 0.688, zf + 0.84)
@@ -1134,38 +1268,73 @@ def add_restroom_suite(B, u0, u1, v0, v1, zf, zc, ext_walls=(), door_gap=None, w
     B.box("IntFurn", "WILY_Stainless", vu0 + 0.08, vu1 - 0.08, v1 - 0.068, v1 - 0.044, zf + 1.16, zf + 2.12)
     B.box("IntFurn", "WILY_Mirror", vu0 + 0.12, vu1 - 0.12, v1 - 0.086, v1 - 0.079, zf + 1.20, zf + 2.08)
     # Paper-towel dispenser & stainless waste bin right beside vanity!
-    B.box("IntFurn", "WILY_Stainless", vu1 + 0.20, vu1 + 0.52, v1 - 0.18, v1 - 0.042, zf + 1.24, zf + 1.66)
-    B.box("IntFurn", "WILY_Stainless", vu1 + 0.18, vu1 + 0.54, v1 - 0.36, v1 - 0.06, zf + 0.022, zf + 0.66)
-    B.box("IntFurn", "WILY_Charcoal", vu1 + 0.22, vu1 + 0.50, v1 - 0.32, v1 - 0.10, zf + 0.668, zf + 0.69)
+    B.box("IntFurn", "WILY_Stainless", vu1 + 0.18, vu1 + 0.50, v1 - 0.18, v1 - 0.042, zf + 1.24, zf + 1.66)
+    B.box("IntFurn", "WILY_Stainless", vu1 + 0.16, vu1 + 0.52, v1 - 0.36, v1 - 0.06, zf + 0.022, zf + 0.66)
+    B.box("IntFurn", "WILY_Charcoal", vu1 + 0.20, vu1 + 0.48, v1 - 0.32, v1 - 0.10, zf + 0.668, zf + 0.69)
 
-    # 2 Grounded Commercial Toilet Stalls along South wall (floor-anchored pilasters + stainless shoes + headrail + porcelain toilets!)
-    pil_us = (vu0, vu0 + 1.22, vu0 + 2.44)
-    for pu_p in pil_us:
-        B.box("IntFurn", "WILY_Stainless", pu_p - 0.075, pu_p + 0.075, v0 + 1.40, v0 + 1.47, zf + 0.022, zf + 0.12)
-        B.box("IntFurn", "WILY_StallSlate", pu_p - 0.070, pu_p + 0.070, v0 + 1.406, v0 + 1.464, zf + 0.128, zf + 1.98)
-        B.box("IntFurn", "WILY_StallSlate", pu_p - 0.018, pu_p + 0.018, v0 + 0.044, v0 + 1.394, zf + 0.28, zf + 1.92)
-    B.box("IntFurn", "WILY_Stainless", pil_us[0] - 0.078, pil_us[-1] + 0.078, v0 + 1.402, v0 + 1.468, zf + 1.988, zf + 2.035)
+    # 2 Wall-Anchored Grounded Commercial Toilet Stalls along South wall (flush against corner wall -> ZERO floating gap; Stall #2 swung 55 deg ajar showing sculpted 3D porcelain toilet!)
+    st_w = 1.24
+    if stall_side == "west":
+        st_a = u0 + 0.040
+        pil_us = (st_a + 0.075, st_a + st_w, st_a + 2.0 * st_w)
+    else:
+        st_b = u1 - 0.040
+        pil_us = (st_b - 2.0 * st_w, st_b - st_w, st_b - 0.075)
+    for idx_p, pu_p in enumerate(pil_us):
+        B.box("IntFurn", "WILY_Stainless", pu_p - 0.070, pu_p + 0.070, v0 + 1.40, v0 + 1.47, zf + 0.022, zf + 0.12)
+        B.box("IntFurn", "WILY_StallSlate", pu_p - 0.065, pu_p + 0.065, v0 + 1.406, v0 + 1.464, zf + 0.128, zf + 1.98)
+        # Side wall-return divider panel anchored flush to South wall (skip outer wall-mounted pilaster divider if flush to side wall!)
+        if not ((stall_side == "west" and idx_p == 0) or (stall_side == "east" and idx_p == 2)):
+            B.box("IntFurn", "WILY_StallSlate", pu_p - 0.018, pu_p + 0.018, v0 + 0.040, v0 + 1.394, zf + 0.28, zf + 1.92)
+    B.box("IntFurn", "WILY_Stainless", pil_us[0] - 0.075, pil_us[-1] + 0.075, v0 + 1.402, v0 + 1.468, zf + 1.988, zf + 2.035)
     for idx_t in range(2):
-        tu0 = pil_us[idx_t] + 0.084
-        tu1 = pil_us[idx_t + 1] - 0.084
-        B.box("IntFurn", "WILY_StallSlate", tu0, tu1, v0 + 1.418, v0 + 1.452, zf + 0.28, zf + 1.92)
-        B.box("IntFurn", "WILY_Stainless", tu1 - 0.10, tu1 - 0.02, v0 + 1.460, v0 + 1.482, zf + 1.04, zf + 1.12)
+        tu0 = pil_us[idx_t] + 0.078
+        tu1 = pil_us[idx_t + 1] - 0.078
+        if idx_t == 0:
+            # Closed left stall door + latch
+            B.box("IntFurn", "WILY_StallSlate", tu0, tu1, v0 + 1.418, v0 + 1.452, zf + 0.28, zf + 1.92)
+            B.box("IntFurn", "WILY_Stainless", tu1 - 0.10, tu1 - 0.02, v0 + 1.460, v0 + 1.482, zf + 1.04, zf + 1.12)
+        else:
+            # Ajar right stall door swung 58 deg inward revealing full 3D porcelain toilet, tank, flush lever & TP roll!
+            dw = tu1 - tu0
+            ang = math.radians(-58.0)
+            ca, sa = math.cos(ang), math.sin(ang)
+            hx, hy = tu0, v0 + 1.435
+            pts_d = [
+                (hx, hy - 0.016),
+                (hx + dw * ca, hy + dw * sa - 0.016),
+                (hx + dw * ca - 0.032 * sa, hy + dw * sa + 0.032 * ca),
+                (hx - 0.032 * sa, hy + 0.032 * ca),
+            ]
+            B.prism("IntFurn", "WILY_StallSlate", pts_d, zf + 0.28, zf + 1.92)
         tc_u = 0.5 * (tu0 + tu1)
-        B.box("IntFurn", "WILY_Porcelain", tc_u - 0.19, tc_u + 0.19, v0 + 0.056, v0 + 0.25, zf + 0.42, zf + 0.82)
-        B.cyl("IntFurn", "WILY_Porcelain", tc_u, v0 + 0.44, zf + 0.022, zf + 0.42, 0.18, segs=20)
-        B.cyl("IntFurn", "WILY_Stainless", pil_us[idx_t] + 0.06, v0 + 0.65, zf + 0.66, zf + 0.80, 0.062, segs=16)
+        # Sculpted 3D porcelain toilet: pedestal base, oval bowl, raised rim/seat, rear cistern tank, chrome flush lever & TP dispenser!
+        B.cyl("IntFurn", "WILY_Porcelain", tc_u, v0 + 0.44, zf + 0.022, zf + 0.36, 0.15, segs=20)
+        B.ellipsoid("IntFurn", "WILY_Porcelain", tc_u, v0 + 0.48, zf + 0.38, 0.19, 0.24, 0.06, u_segs=16, v_rings=6, ruffle=0.0, seed=0)
+        B.box("IntFurn", "WILY_Porcelain", tc_u - 0.20, tc_u + 0.20, v0 + 0.056, v0 + 0.24, zf + 0.44, zf + 0.84)
+        B.rod("IntFurn", "WILY_Stainless", (tc_u - 0.14, v0 + 0.25, zf + 0.78), (tc_u - 0.22, v0 + 0.25, zf + 0.78), 0.010, 0.010, segs=8)
+        B.cyl("IntFurn", "WILY_Stainless", pil_us[idx_t] + 0.06, v0 + 0.68, zf + 0.66, zf + 0.80, 0.062, segs=16)
 
-    # Optional Twin Walk-In Tiled Community Shower Bays (for Residential Floor Community Bathrooms!)
-    if with_showers and (u1 - pil_us[-1]) > 1.40:
-        sh_u0 = pil_us[-1] + 0.26
-        sh_u1 = min(u1 - 0.14, sh_u0 + 1.15)
-        B.box("IntFurn", "WILY_Porcelain", sh_u0, sh_u1, v0 + 0.044, v0 + 1.24, zf + 0.022, zf + 0.11)  # Raised curb/pan
-        B.box("IntFurn", "WILY_StallSlate", sh_u0, sh_u0 + 0.036, v0 + 0.044, v0 + 1.24, zf + 0.118, zf + 2.02)
-        B.cyl("IntFurn", "WILY_Stainless", 0.5 * (sh_u0 + sh_u1), v0 + 0.62, zf + 0.112, zf + 0.122, 0.055, segs=16)  # Chrome drain
-        B.rod("IntFurn", "WILY_Stainless", (0.5 * (sh_u0 + sh_u1), v0 + 0.05, zf + 1.98), (0.5 * (sh_u0 + sh_u1), v0 + 0.28, zf + 1.90), 0.012, 0.012, segs=10)
-        B.cyl("IntFurn", "WILY_Stainless", 0.5 * (sh_u0 + sh_u1), v0 + 0.28, zf + 1.85, zf + 1.90, 0.055, segs=16)
-        B.cyl("IntFurn", "WILY_Stainless", 0.5 * (sh_u0 + sh_u1), v0 + 0.055, zf + 1.16, zf + 1.24, 0.045, segs=16)
-    add_ceiling_fixture(B, 0.5 * (u0 + u1), 0.5 * (v0 + v1), zc, style="troffer")
+    # Walk-In Tiled Community Shower Enclosure (anchored flush to opposite South corner w/ raised porcelain curb, slate divider, chrome drain, valve & showerhead!)
+    if with_showers:
+        if stall_side == "west":
+            sh_u0, sh_u1 = pil_us[-1] + 0.18, u1 - 0.040
+            div_u = sh_u0
+        else:
+            sh_u0, sh_u1 = u0 + 0.040, pil_us[0] - 0.18
+            div_u = sh_u1 - 0.036
+        if sh_u1 - sh_u0 > 0.90:
+            sh_c = 0.5 * (sh_u0 + sh_u1)
+            B.box("IntFurn", "WILY_Porcelain", sh_u0, sh_u1, v0 + 0.040, v0 + 1.38, zf + 0.022, zf + 0.11)
+            B.box("IntFurn", "WILY_StallSlate", div_u, div_u + 0.036, v0 + 0.040, v0 + 1.38, zf + 0.118, zf + 2.02)
+            B.rod("IntFurn", "WILY_Stainless", (sh_u0 + 0.04, v0 + 1.35, zf + 1.98), (sh_u1 - 0.04, v0 + 1.35, zf + 1.98), 0.014, 0.014, segs=10)
+            B.cyl("IntFurn", "WILY_Stainless", sh_c, v0 + 0.68, zf + 0.112, zf + 0.122, 0.060, segs=16)
+            B.rod("IntFurn", "WILY_Stainless", (sh_c, v0 + 0.05, zf + 2.02), (sh_c, v0 + 0.30, zf + 1.92), 0.012, 0.012, segs=10)
+            B.cyl("IntFurn", "WILY_Stainless", sh_c, v0 + 0.30, zf + 1.86, zf + 1.92, 0.062, segs=16)
+            B.cyl("IntFurn", "WILY_Stainless", sh_c, v0 + 0.055, zf + 1.16, zf + 1.24, 0.048, segs=16)
+    # 2 bright visible ceiling troffers inside every bathroom!
+    add_ceiling_fixture(B, 0.5 * (u0 + u1), v0 + 0.32 * (v1 - v0), zc, style="troffer")
+    add_ceiling_fixture(B, 0.5 * (u0 + u1), v0 + 0.72 * (v1 - v0), zc, style="troffer")
 
 
 # ---------------------------------------------------------------------------
@@ -1356,12 +1525,33 @@ def build_exterior(B):
         add_wiley_window(B, "U", V_CC_N, +1, cu - 1.10, cu + 1.10, 2.54, 4.88, ccn_ops, coral_z=(1.72, 2.46), louvers=4)
     add_punched_ext_wall(B, "U", V_CC_N, U_CC_W + EXT_T + 0.008, U_CC_E - EXT_T - 0.008, Z_G_BOT, Z_ROOF_CC - 0.30, +1, ccn_ops, floor_bands=cc_bands, pl_lo=0.12, pl_hi=0.12)
     B.box("ExtTrim", "WILY_LimestoneTrim", U_CC_W - 0.04, U_CC_E + 0.04, V_CC_N - 0.34, V_CC_N + 0.24, Z_ROOF_CC - 0.28, Z_ROOF_CC + 0.02)
-    # North Service / Receiving Entry Bumpout (Z = 0.00..4.14 m, matching LiDAR 4.14 m!)
+    # North Service / Receiving Entry Bumpout (Z = 0.00..4.14 m, hollow furnished Receiving & Package Room matching LiDAR 4.14 m!)
     nb_u0, nb_u1, nb_v0, nb_v1 = -4.00, 10.35, V_CC_N + 0.012, 22.63
-    B.box("ExtWall", "WILY_Limestone", nb_u0, nb_u1, nb_v0, nb_v1, 0.00, 1.56)
-    B.box("ExtWall", "WILY_Brick", nb_u0, nb_u1, nb_v0, nb_v1, 1.57, Z_ROOF_NBUMP - 0.14)
+    nb_bands = ((0.02, 3.68),)
+    add_punched_ext_wall(B, "U", nb_v1, nb_u0 + EXT_T + 0.008, nb_u1 - EXT_T - 0.008, 0.00, Z_ROOF_NBUMP - 0.14, +1, [], floor_bands=nb_bands, pl_lo=0.12, pl_hi=0.12)
+    add_punched_ext_wall(B, "V", nb_u0, nb_v0, nb_v1, 0.00, Z_ROOF_NBUMP - 0.14, -1, [], floor_bands=nb_bands, pl_lo=0.04, pl_hi=0.40)
+    add_punched_ext_wall(B, "V", nb_u1, nb_v0, nb_v1, 0.00, Z_ROOF_NBUMP - 0.14, +1, [], floor_bands=nb_bands, pl_lo=0.04, pl_hi=0.40)
     B.box("ExtTrim", "WILY_LimestoneTrim", nb_u0 - 0.06, nb_u1 + 0.06, nb_v0, nb_v1 + 0.06, Z_ROOF_NBUMP - 0.13, Z_ROOF_NBUMP + 0.02)
     B.box("ExtRoof", "WILY_RoofMembrane", nb_u0 + 0.34, nb_u1 - 0.34, nb_v0 + 0.10, nb_v1 - 0.34, Z_ROOF_NBUMP - 0.02, Z_ROOF_NBUMP + 0.01)
+    # Interior slab, ceiling, plaster South liner & stocked parcel racks inside North Service Bumpout!
+    B.box("IntFloor", "WILY_Concrete", nb_u0 + WALL_T, nb_u1 - WALL_T, nb_v0 + 0.04, nb_v1 - WALL_T, 0.00, 0.03)
+    B.box("IntCeil", "WILY_CeilingWhite", nb_u0 + WALL_T, nb_u1 - WALL_T, nb_v0 + 0.04, nb_v1 - WALL_T, 3.68, 3.72)
+    B.box("IntWall", "WILY_Plaster", nb_u0 + WALL_T + 0.01, nb_u1 - WALL_T - 0.01, nb_v0 + 0.01, nb_v0 + 0.04, 0.04, 3.67)
+    for rk_u in (-2.2, 2.2, 6.8):
+        for lu in (rk_u - 1.35, rk_u + 1.35):
+            for lv in (nb_v0 + 0.25, nb_v0 + 0.85):
+                B.cyl("IntFurn", "WILY_GalvSteel", lu, lv, 0.04, 2.05, 0.020, segs=8)
+        for sz in (0.18, 0.86, 1.54):
+            B.box("IntFurn", "WILY_GalvSteel", rk_u - 1.38, rk_u + 1.38, nb_v0 + 0.22, nb_v0 + 0.88, sz, sz + 0.03)
+            B.box("IntFurn", "WILY_KraftBox", rk_u - 1.15, rk_u - 0.30, nb_v0 + 0.28, nb_v0 + 0.80, sz + 0.038, sz + 0.48)
+            B.box("IntFurn", "WILY_KraftBox", rk_u + 0.05, rk_u + 0.95, nb_v0 + 0.28, nb_v0 + 0.80, sz + 0.038, sz + 0.42)
+    # Sorting table & 2 ceiling troffers inside North Bumpout
+    B.box("IntFurn", "WILY_Oak", 1.80, 4.40, 20.60, 21.40, 0.82, 0.87)
+    for lu in (1.95, 4.25):
+        for lv in (20.72, 21.28):
+            B.cyl("IntFurn", "WILY_Charcoal", lu, lv, 0.04, 0.812, 0.024, segs=10)
+    add_ceiling_fixture(B, -0.50, 20.70, 3.68, style="troffer")
+    add_ceiling_fixture(B,  6.20, 20.70, 3.68, style="troffer")
     # Articulated double service doors w/ limestone lintels, center stiles, vision lites & stainless push bars on North Bumpout face!
     for du0, du1 in ((-2.40, -0.40), (2.20, 4.20), (6.40, 8.40)):
         dm = 0.5 * (du0 + du1)
@@ -1448,6 +1638,18 @@ def build_exterior(B):
                     B.rod("ExtTrim", "WILY_Stainless", (ru_r, V_LKS_0 - 0.78, Z_F1 + 0.88), (ru_r, V_LKS_0 - 2.58, 0.92), 0.020, 0.020, segs=10)
                     B.cyl("ExtTrim", "WILY_Stainless", ru_r, V_LKS_0 - 0.78, Z_F1 - 0.02, Z_F1 + 0.88, 0.018, segs=10)
                     B.cyl("ExtTrim", "WILY_Stainless", ru_r, V_LKS_0 - 2.58, 0.008, 0.92, 0.018, segs=10)
+                # Lush manicured dark-forest-green boxwood foundation hedges in bark mulch beds flanking BOTH sides of SE & SW entry steps (official_wiley_hero_purdue_housing.jpg!)
+                for bu0, bu1 in ((lk_u0 + 0.22, um_l - 2.75), (um_l + 2.75, lk_u1 - 0.22)):
+                    B.box("ExtTrim", "WILY_Mulch", bu0, bu1, V_LKS_0 - 1.58, V_LKS_0 - 0.10, 0.00, 0.06)
+                    n_sh = 5
+                    for ks in range(n_sh):
+                        su_c = bu0 + (ks + 0.5) * ((bu1 - bu0) / n_sh)
+                        sv_c = V_LKS_0 - 0.84 + (0.08 if ks % 2 == 0 else -0.08)
+                        h_var = 0.36 + 0.06 * ((ks * 3) % 3)
+                        B.ellipsoid("ExtTrim", "WILY_ShrubBoxwood", su_c, sv_c, 0.34 + 0.04 * (ks % 2), 0.40, 0.42, h_var, u_segs=16, v_rings=10, ruffle=0.11, seed=ks * 3 + 1)
+                        B.ellipsoid("ExtTrim", "WILY_Foliage", su_c + 0.12, sv_c - 0.14, 0.42 + 0.03 * (ks % 2), 0.28, 0.28, 0.26, u_segs=14, v_rings=8, ruffle=0.12, seed=ks * 5 + 2)
+                        B.ellipsoid("ExtTrim", "WILY_ShrubBoxwood", su_c - 0.14, sv_c + 0.12, 0.38, 0.27, 0.26, 0.24, u_segs=14, v_rings=8, ruffle=0.11, seed=ks * 7 + 3)
+                        B.ellipsoid("ExtTrim", "WILY_Foliage", su_c + 0.04, sv_c + 0.06, 0.52, 0.22, 0.22, 0.18, u_segs=12, v_rings=7, ruffle=0.12, seed=ks * 11 + 4)
             else:
                 B.box("ExtGlass", "WILY_Glass", m_us[1] + 0.044, m_us[2] - 0.044, c_l - 0.002, c_l + 0.002, Z_F1 + 0.068, Z_F1 + 2.14)
         # Roof slab + silver aluminum fascia coping on South Entry Links (strictly clear of EXT_T=0.28 walls & wing spandrels!)
@@ -1516,24 +1718,42 @@ def build_interior(B):
             if v_hi > cur + 0.05:
                 B.box("IntCeil", "WILY_CeilingWhite", u_out_a, u_out_b, cur, v_hi, zc, zc + 0.03)
 
-            # Double-loaded residential corridor partitions + cased doors into student rooms & stairwells!
+            # Double-loaded residential corridor partitions + cased doors into EVERY student room, Community Bath & stairwells!
             bays = wing_bay_centers(v_sts)
-            # Partition dividers between rooms (landing strictly halfway between bays on opaque brick piers -> 0 blocked glazing!)
-            # Build corridor walls on BOTH sides of corridor!
+            # Align Community Bath strictly to exact room piers spanning bays[13] & bays[14] (ZERO clipped windows or doors!)
+            v_bath_s = 0.5 * (bays[12] + bays[13])
+            v_bath_n = 0.5 * (bays[14] + bays[15])
+            bath_door_v = bays[14]
             doors_out = [(vc - 0.85, vc + 0.85, 2.22) for vc in v_sts]
             doors_in = []
-            # Select showcase room bay doors + restroom doors along corridor
-            for idx_b in range(0, len(bays), 2):
-                bv = bays[idx_b]
+            for idx_b, bv in enumerate(bays):
                 if not any(abs(bv - vc) < 2.8 for vc in v_sts):
                     doors_out.append((bv - 0.48, bv + 0.48, 2.15))
-                if not ((V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8)):
+                in_lk_band = ((V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8))
+                if fl_i >= 1 and v_bath_s <= bv <= v_bath_n:
+                    if idx_b == 14:
+                        doors_in.append((bath_door_v - 0.48, bath_door_v + 0.48, 2.15))
+                elif not (fl_i <= 1 and in_lk_band):
                     doors_in.append((bv - 0.48, bv + 0.48, 2.15))
             # Open wide portals on inner corridor wall where SW/SE & NW/NE links join on Ground & 1F!
             if fl_i <= 1:
                 doors_in.extend([(-27.60, -25.20, 2.30), (13.80, 16.20, 2.30)])
-            add_int_wall_u(B, u_c0 - 0.08 if side == "west" else u_c1 + 0.08, v_lo + 0.03, v_hi - 0.03, zf, zc, doors=doors_out)
-            add_int_wall_u(B, u_c1 + 0.08 if side == "west" else u_c0 - 0.08, v_lo + 0.03, v_hi - 0.03, zf, zc, doors=doors_in)
+            u_w_out = u_c0 - 0.08 if side == "west" else u_c1 + 0.08
+            u_w_in = u_c1 + 0.08 if side == "west" else u_c0 - 0.08
+            add_int_wall_u(B, u_w_out, v_lo + 0.03, v_hi - 0.03, zf, zc, doors=doors_out)
+            add_int_wall_u(B, u_w_in, v_lo + 0.03, v_hi - 0.03, zf, zc, doors=doors_in)
+            # Brass corridor room-number plaques beside dorm doors + glowing green ceiling-hung EXIT signs at stairwells!
+            u_pl_out = (u_w_out + 0.086) if side == "west" else (u_w_out - 0.086)
+            u_pl_in = (u_w_in - 0.086) if side == "west" else (u_w_in + 0.086)
+            for idx_b, bv in enumerate(bays):
+                if not any(abs(bv - vc) < 2.8 for vc in v_sts):
+                    B.box("IntTrim", "WILY_Brass", u_pl_out - 0.004, u_pl_out + 0.004, bv + 0.56, bv + 0.72, zf + 1.48, zf + 1.58)
+                if not (fl_i <= 1 and ((V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8))):
+                    if not (fl_i >= 1 and v_bath_s <= bv <= v_bath_n and idx_b != 14):
+                        B.box("IntTrim", "WILY_Brass", u_pl_in - 0.004, u_pl_in + 0.004, bv + 0.56, bv + 0.72, zf + 1.48, zf + 1.58)
+            for vc in v_sts:
+                B.box("IntLight", "WILY_Charcoal", u_mid - 0.22, u_mid + 0.22, vc - 0.03, vc + 0.03, zc - 0.24, zc - 0.04)
+                B.box("IntLight", "WILY_ExitGlow", u_mid - 0.18, u_mid + 0.18, vc - 0.040, vc + 0.040, zc - 0.21, zc - 0.07)
             # Stairwell enclosing cross-walls (strictly >=24mm clear of corridor & exterior baseboards!)
             u_p_out0 = (u_out_a + 0.03) if side == "west" else (u_c1 + 0.17)
             u_p_out1 = (u_c0 - 0.17) if side == "west" else (u_out_b - 0.03)
@@ -1550,31 +1770,46 @@ def build_interior(B):
             for pv in pier_vs:
                 if not any(abs(pv - vc) < 2.6 for vc in v_sts):
                     add_int_wall_v(B, pv, u_p_out0, u_p_out1, zf, zc)
-                in_bath_zone = (fl_i >= 1 and 2.75 <= pv <= 10.15)
-                if not in_bath_zone and not ((V_LKS_0 - 0.6 <= pv <= V_LKS_1 + 0.6) or (V_LKN_0 - 0.6 <= pv <= V_LKN_1 + 0.6)):
+                in_bath_mid = (fl_i >= 1 and (v_bath_s + 0.20) < pv < (v_bath_n - 0.20))
+                if not in_bath_mid and not ((V_LKS_0 - 0.6 <= pv <= V_LKS_1 + 0.6) or (V_LKN_0 - 0.6 <= pv <= V_LKN_1 + 0.6)):
                     add_int_wall_v(B, pv, u_p_in0, u_p_in1, zf, zc)
-            # Clean enclosing partitions for Community Restroom on Floors 1–3 (strictly zero internal partition cutting through bath!)
-            if fl_i >= 1:
-                add_int_wall_v(B, 2.72, u_p_in0, u_p_in1, zf, zc)
-                add_int_wall_v(B, 10.18, u_p_in0, u_p_in1, zf, zc)
 
-            # Furnish representative showcase Double Dorm Rooms & Community Restrooms on Floors 1–3!
+            # Exact pier-clamped room V-bounds for every bay (zero wall/baseboard collisions even in tighter 3.30m end bays!)
+            all_cuts_v = sorted([v_lo] + pier_vs + [vc - STAIR_HW + 0.36 for vc in v_sts] + [vc + STAIR_HW - 0.36 for vc in v_sts] + [v_hi])
+            def room_v_bounds(bv):
+                lo_c = max((c for c in all_cuts_v if c < bv - 0.30), default=v_lo)
+                hi_c = min((c for c in all_cuts_v if c > bv + 0.30), default=v_hi)
+                return max(lo_c + 0.14, bv - 1.72), min(hi_c - 0.14, bv + 1.72)
+
+            # Furnish 100% OF ALL ROOMS across ALL 4 LEVELS (Lower Level + 1F, 2F, 3F!)
             if fl_i >= 1:
-                # Community Tiled Bathroom (Center-North inner bay V = +2.5 .. +10.2)
+                # Community Tiled Bathroom — flush 4-wall subway tile strictly between exact piers v_bath_s..v_bath_n!
                 if side == "west":
-                    add_restroom_suite(B, u_p_in0 + 0.06, u_p_in1 - 0.02, 2.84, 10.06, zf, zc, ext_walls=("east",), door_gap=("west", 4.44, 5.62), with_showers=True)
+                    add_restroom_suite(B, u_p_in0, u_p_in1 - 0.01, v_bath_s + 0.09, v_bath_n - 0.09, zf, zc, ext_walls=("east",),
+                                       door_gap=("west", bath_door_v - 0.56, bath_door_v + 0.56), with_showers=True, stall_side="west")
                 else:
-                    add_restroom_suite(B, u_p_in0 + 0.02, u_p_in1 - 0.06, 2.84, 10.06, zf, zc, ext_walls=("west",), door_gap=("east", 4.44, 5.62), with_showers=True)
-                # Furnish 6 showcase double dorm rooms per wing per floor (strictly inside piers & skipping Community Restroom zone!)
-                for k_bay in (2, 4, 6, 12, 14, 16):
-                    va_r = bays[k_bay] - 1.84
-                    vb_r = bays[k_bay] + 1.84
-                    is_det = (fl_i == 2 and k_bay in (4, 14))  # extra-detailed hero rooms on 2F!
-                    add_dorm_double_room(B, u_p_out0 + 0.02, u_p_out1 - 0.02, va_r + 0.08, vb_r - 0.08, zf, zc, side=side, detailed=is_det)
-                    if not (2.4 <= bays[k_bay] <= 10.6):
-                        add_dorm_double_room(B, u_p_in0 + 0.02, u_p_in1 - 0.02, va_r + 0.08, vb_r - 0.08, zf, zc, side=("east" if side == "west" else "west"), detailed=is_det)
-            # Corridor ceiling troffers every 12 m
-            for tv in (-54.0, -40.0, -26.0, -14.0, 4.0, 18.0, 32.0, 44.0):
+                    add_restroom_suite(B, u_p_in0 + 0.01, u_p_in1, v_bath_s + 0.09, v_bath_n - 0.09, zf, zc, ext_walls=("west",),
+                                       door_gap=("east", bath_door_v - 0.56, bath_door_v + 0.56), with_showers=True, stall_side="east")
+                # Furnish 100% of ALL residential dorm bays on BOTH outer & inner sides of corridor across 1F, 2F, 3F!
+                for k_bay, bv in enumerate(bays):
+                    va_r, vb_r = room_v_bounds(bv)
+                    is_det = (fl_i == 2)
+                    if not any(abs(bv - vc) < 2.8 for vc in v_sts):
+                        add_dorm_double_room(B, u_p_out0 + 0.02, u_p_out1 - 0.02, va_r, vb_r, zf, zc, side=side, detailed=is_det)
+                    in_lk_inner = (fl_i <= 1) and ((V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8))
+                    if not (v_bath_s <= bv <= v_bath_n) and not in_lk_inner:
+                        add_dorm_double_room(B, u_p_in0 + 0.02, u_p_in1 - 0.02, va_r, vb_r, zf, zc, side=("east" if side == "west" else "west"), detailed=is_det)
+            else:
+                # Lower Level (fl_i == 0): Furnish 100% of ALL West & East wing bays (Study, Music Practice, Storage, RA Office, Mechanical)!
+                for k_bay, bv in enumerate(bays):
+                    va_r, vb_r = room_v_bounds(bv)
+                    if not any(abs(bv - vc) < 2.8 for vc in v_sts):
+                        add_lower_level_room(B, u_p_out0 + 0.02, u_p_out1 - 0.02, va_r, vb_r, zf, zc, side=side, kind=k_bay % 5)
+                    in_lk_inner = (V_LKS_0 - 0.8 <= bv <= V_LKS_1 + 0.8) or (V_LKN_0 - 0.8 <= bv <= V_LKN_1 + 0.8)
+                    if not in_lk_inner:
+                        add_lower_level_room(B, u_p_in0 + 0.02, u_p_in1 - 0.02, va_r, vb_r, zf, zc, side=("east" if side == "west" else "west"), kind=(k_bay + 2) % 5)
+            # Corridor ceiling troffers every 10 m
+            for tv in (-54.0, -44.0, -34.0, -24.0, -14.0, -2.0, 10.0, 22.0, 34.0, 44.0):
                 add_ceiling_fixture(B, u_mid, tv, zc, style="troffer")
 
     # 1b. NW All-Limestone Tarkington Connecting Pavilion Interior Slabs, Ceilings, Plaster South Liner & Lounge (Z_F0 & Z_F1!)
@@ -1585,28 +1820,53 @@ def build_interior(B):
         B.box("IntFloor", "WILY_Terrazzo", -37.60, -35.50, V_WN - WALL_T + 0.01, V_WN + 0.04, fb, zf)
         B.box("IntCeil", "WILY_CeilingWhite", U_NW_OUT + WALL_T, U_WW_IN - WALL_T, V_WN + WALL_T + 0.02, V_NW_N - WALL_T, zc, zc + 0.03)
         B.box("IntCeil", "WILY_CeilingWhite", U_WW_OUT + 0.02, U_WW_IN - WALL_T, V_WN + 0.05, V_WN + WALL_T + 0.01, zc, zc + 0.03)
-        # Smooth interior white plaster liner + DarkWood baseboard & cased portal covering West Wing North brick face indoors (ZERO raw brick!)
+        # Smooth interior white plaster liner + DarkWood baseboard & cased portal covering West Wing North brick & NW cheek corner limestone indoors (ZERO raw masonry!)
         for sa_n, sb_n in ((U_WW_OUT + 0.04, -37.66), (-35.44, U_WW_IN - WALL_T - 0.04)):
             B.box("IntWall", "WILY_Plaster", sa_n, sb_n, V_WN + 0.014, V_WN + 0.048, zf + 0.012, zc - 0.010)
             B.box("IntTrim", "WILY_DarkWood", sa_n + 0.02, sb_n - 0.02, V_WN + 0.056, V_WN + 0.064, zf + 0.014, zf + 0.115)
+        # Plaster wrap covering the West Wing NW limestone corner step at U=U_WW_OUT (-42.65) -> ZERO exposed ashlar limestone indoors!
+        B.box("IntWall", "WILY_Plaster", U_WW_OUT - 0.055, U_WW_OUT + 0.032, V_WN + 0.014, V_WN + WALL_T + 0.04, zf + 0.012, zc - 0.010)
+        B.box("IntTrim", "WILY_DarkWood", U_WW_OUT - 0.065, U_WW_OUT - 0.058, V_WN + 0.03, V_WN + WALL_T + 0.03, zf + 0.014, zf + 0.115)
         B.box("IntWall", "WILY_Plaster", -37.66, -35.44, V_WN + 0.014, V_WN + 0.048, zc - 0.12 if fl_i == 0 else Z_C1 - 0.08, zc - 0.010)
         # DarkWood cased portal jambs around corridor opening into West Wing!
         zh_n = (Z_C0 - 0.05) if fl_i == 0 else (Z_C1 - 0.09)
         B.box("IntTrim", "WILY_DarkWood", -37.65, -37.59, V_WN - EXT_T, V_WN + 0.060, zf + 0.014, zh_n)
         B.box("IntTrim", "WILY_DarkWood", -35.51, -35.45, V_WN - EXT_T, V_WN + 0.060, zf + 0.014, zh_n)
         B.box("IntTrim", "WILY_DarkWood", -37.58, -35.52, V_WN - EXT_T, V_WN + 0.060, zh_n - 0.05, zh_n)
-    # Furnish 1F NW Tarkington Link Study Vestibule
-    B.box("IntFurn", "WILY_RugTeal", -38.60, -33.00, 50.20, 57.00, Z_F1 + 0.008, Z_F1 + 0.016)
-    add_midcentury_sofa(B, -35.80, 56.20, Z_F1, yaw_deg=180.0, length=2.05, uph="WILY_UphTeal")
-    add_midcentury_sofa(B, -35.80, 51.00, Z_F1, yaw_deg=0.0, length=2.05, uph="WILY_UphRust")
-    B.box("IntFurn", "WILY_Walnut", -36.50, -35.10, 53.10, 54.10, Z_F1 + 0.42, Z_F1 + 0.47)
-    for lu in (-36.38, -35.22):
-        for lv in (53.22, 53.98):
+    # Furnish 1F NW Tarkington Link Study Vestibule (plush contoured sofas, end tables, lamps, stocked walnut bookcase, Purdue art & lush ficus planters!)
+    B.box("IntFurn", "WILY_RugTeal", -39.20, -32.60, 49.80, 57.40, Z_F1 + 0.008, Z_F1 + 0.016)
+    add_midcentury_sofa(B, -35.80, 56.20, Z_F1, yaw_deg=180.0, length=2.15, uph="WILY_UphTeal")
+    add_midcentury_sofa(B, -35.80, 51.00, Z_F1, yaw_deg=0.0, length=2.15, uph="WILY_UphRust")
+    add_midcentury_sofa(B, -33.60, 53.60, Z_F1, yaw_deg=90.0, length=1.10, uph="WILY_UphGold")
+    B.box("IntFurn", "WILY_Walnut", -36.60, -35.00, 53.00, 54.20, Z_F1 + 0.42, Z_F1 + 0.47)
+    for lu in (-36.45, -35.15):
+        for lv in (53.15, 54.05):
             B.cyl("IntFurn", "WILY_DarkWood", lu, lv, Z_F1 + 0.020, Z_F1 + 0.415, 0.022, segs=12)
-    add_potted_plant(B, -32.20, 57.60, Z_F1, scale=1.05)
-    add_potted_plant(B, -32.20, 49.60, Z_F1, scale=1.05)
-    add_ceiling_fixture(B, -37.80, 53.60, Z_ROOF_NW - 0.42, style="globe")
-    add_ceiling_fixture(B, -33.20, 53.60, Z_ROOF_NW - 0.42, style="globe")
+    # Walnut side tables w/ curved emerald lamps & stocked walnut bookcase along South wall!
+    for eu, ev in ((-37.45, 56.10), (-37.45, 51.10)):
+        B.cyl("IntFurn", "WILY_Walnut", eu, ev, Z_F1 + 0.52, Z_F1 + 0.56, 0.30, segs=20)
+        B.cyl("IntFurn", "WILY_Brass", eu, ev, Z_F1 + 0.020, Z_F1 + 0.512, 0.032, segs=14)
+        add_curved_bankers_lamp(B, eu, ev, Z_F1 + 0.56, yaw_deg=0.0)
+    add_bookcase(B, -39.90, 48.02, Z_F1, length=2.40, height=2.10, yaw_deg=0.0)
+    add_potted_plant(B, -32.00, 57.60, Z_F1, scale=1.15)
+    add_potted_plant(B, -32.00, 49.40, Z_F1, scale=1.15)
+    add_potted_plant(B, -43.50, 58.20, Z_F1, scale=1.05)
+    add_ceiling_fixture(B, -39.50, 53.60, Z_ROOF_NW - 0.42, style="globe")
+    add_ceiling_fixture(B, -33.60, 53.60, Z_ROOF_NW - 0.42, style="globe")
+    # Furnish Lower-Level NW Tarkington Pavilion Basement (Z_F0): Study & Rec Lounge w/ sofas, ping-pong, study tables & 4 troffers!
+    B.box("IntFurn", "WILY_RugGold", -43.00, -37.20, 50.40, 57.00, Z_F0 + 0.008, Z_F0 + 0.016)
+    add_midcentury_sofa(B, -40.00, 56.00, Z_F0, yaw_deg=180.0, length=2.05, uph="WILY_UphTeal")
+    add_midcentury_sofa(B, -40.00, 51.40, Z_F0, yaw_deg=0.0, length=2.05, uph="WILY_UphGold")
+    B.cyl("IntFurn", "WILY_Walnut", -40.00, 53.70, Z_F0 + 0.42, Z_F0 + 0.465, 0.58, segs=22)
+    B.cyl("IntFurn", "WILY_DarkWood", -40.00, 53.70, Z_F0 + 0.020, Z_F0 + 0.412, 0.05, segs=14)
+    B.box("IntFurn", "WILY_PingPongBlue", -34.80, -32.20, 52.80, 54.40, Z_F0 + 0.74, Z_F0 + 0.78)
+    B.box("IntFurn", "WILY_Whiteboard", -33.52, -33.48, 52.78, 54.42, Z_F0 + 0.788, Z_F0 + 0.94)
+    for lu in (-34.50, -32.50):
+        for lv in (52.95, 54.25):
+            B.cyl("IntFurn", "WILY_Charcoal", lu, lv, Z_F0 + 0.016, Z_F0 + 0.732, 0.025, segs=10)
+    for lu_n in (-41.0, -33.8):
+        for lv_n in (51.0, 56.2):
+            add_ceiling_fixture(B, lu_n, lv_n, Z_C0, style="troffer")
 
     # 1c. Four Enclosed Connecting Link Slabs, Ceilings & Interior Plaster End-Wall Liners (ZERO raw brick indoors!)
     for lk_u0, lk_u1 in ((U_WW_IN + 0.014, U_CC_W - 0.014), (U_CC_E + 0.014, U_EW_IN - 0.014)):
@@ -1635,53 +1895,82 @@ def build_interior(B):
                     B.box("IntTrim", "WILY_DarkWood", eu0 - 0.004, eu1 + 0.016, pa_v, pa_v + 0.055, zf + 0.014, zh_l)
                     B.box("IntTrim", "WILY_DarkWood", eu0 - 0.004, eu1 + 0.016, pb_v - 0.055, pb_v, zf + 0.014, zh_l)
                     B.box("IntTrim", "WILY_DarkWood", eu0 - 0.004, eu1 + 0.016, pa_v + 0.06, pb_v - 0.06, zh_l - 0.05, zh_l)
-            add_ceiling_fixture(B, 0.5 * (lk_u0 + lk_u1), 0.5 * (lv0 + lv1), Z_ROOF_LK - 0.36, style="globe")
+            um_l = 0.5 * (lk_u0 + lk_u1)
+            vm_l = 0.5 * (lv0 + lv1)
+            add_ceiling_fixture(B, um_l - 2.6, vm_l, Z_ROOF_LK - 0.36, style="globe")
+            add_ceiling_fixture(B, um_l + 2.6, vm_l, Z_ROOF_LK - 0.36, style="globe")
+            add_ceiling_fixture(B, um_l - 2.6, vm_l, Z_C0, style="troffer")
+            add_ceiling_fixture(B, um_l + 2.6, vm_l, Z_C0, style="troffer")
             if is_south:
-                # Welcoming walnut bench & potted plant inside SE & SW Hero Entry Vestibules!
-                um_l = 0.5 * (lk_u0 + lk_u1)
-                B.box("IntFurn", "WILY_RugGold", um_l - 1.35, um_l + 1.35, lv0 + 0.18, lv0 + 1.38, Z_F1 + 0.008, Z_F1 + 0.016)
-                B.box("IntFurn", "WILY_Walnut", lk_u0 + 0.45, lk_u0 + 2.05, lv1 - 0.65, lv1 - 0.16, Z_F1 + 0.44, Z_F1 + 0.49)
-                for bu in (lk_u0 + 0.58, lk_u0 + 1.92):
+                # Welcoming walnut bench, bistro study nook & lush ficus planters inside SE & SW Hero Entry Vestibules!
+                B.box("IntFurn", "WILY_RugGold", um_l - 1.45, um_l + 1.45, lv0 + 0.18, lv0 + 1.48, Z_F1 + 0.008, Z_F1 + 0.016)
+                B.box("IntFurn", "WILY_Walnut", lk_u0 + 0.45, lk_u0 + 2.25, lv1 - 0.65, lv1 - 0.16, Z_F1 + 0.44, Z_F1 + 0.49)
+                for bu in (lk_u0 + 0.58, lk_u0 + 2.12):
                     for bv in (lv1 - 0.56, lv1 - 0.25):
                         B.cyl("IntFurn", "WILY_Charcoal", bu, bv, Z_F1 + 0.016, Z_F1 + 0.435, 0.020, segs=10)
-                add_potted_plant(B, lk_u1 - 0.65, lv1 - 0.55, Z_F1, scale=0.95)
+                add_potted_plant(B, lk_u1 - 0.65, lv1 - 0.55, Z_F1, scale=1.00)
+                add_potted_plant(B, lk_u0 + 0.65, lv0 + 0.55, Z_F1, scale=0.95)
+            else:
+                # Furnished NW & NE Glazed Study Concourse Links (bistro study tables, chairs, walnut bench & ficus plants!)
+                for cu_b in (um_l - 2.20, um_l + 2.20):
+                    B.cyl("IntFurn", "WILY_Oak", cu_b, vm_l + 1.15, Z_F1 + 0.72, Z_F1 + 0.76, 0.52, segs=20)
+                    B.cyl("IntFurn", "WILY_Charcoal", cu_b, vm_l + 1.15, Z_F1 + 0.016, Z_F1 + 0.712, 0.036, segs=14)
+                    add_chair(B, cu_b - 0.75, vm_l + 1.15, Z_F1, yaw_deg=-90.0, pad="WILY_UphTeal")
+                    add_chair(B, cu_b + 0.75, vm_l + 1.15, Z_F1, yaw_deg=90.0, pad="WILY_UphTeal")
+                add_potted_plant(B, lk_u0 + 0.70, lv0 + 0.60, Z_F1, scale=0.95)
+                add_potted_plant(B, lk_u1 - 0.70, lv0 + 0.60, Z_F1, scale=0.95)
 
     # =========================================================================
     # 2. CENTRAL COMMONS BLOCK — MAIN FLOOR (Z_F1 = 1.65 .. Z_C1_CC = 5.20 m)
     # =========================================================================
     cc_u0, cc_u1 = U_CC_W + WALL_T, U_CC_E - WALL_T
     cc_v0, cc_v1 = V_CC_S + WALL_T, V_CC_N - WALL_T
-    # Main 1F Structural Slab (punched cleanly at internal Lobby->Pot N' Derby stair cutout U=-11.2..-7.2, V=-1.0..+3.8!)
+    # Main 1F Structural Slab (punched cleanly at open central Lobby->Pot N' Derby stair cutout U=-11.20..-7.20, V=-1.75..+2.95!)
     # Emit clean non-overlapping floor slabs around the internal staircase opening!
-    B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, cc_v0, -1.02, Z_F1 - 0.11, Z_F1)       # South Grand Lounge & Lobby South
-    B.box("IntFloor", "WILY_Terrazzo", cc_u0, -11.22, -1.00, 3.82, Z_F1 - 0.11, Z_F1)       # West of internal stair
-    B.box("IntFloor", "WILY_Terrazzo", -7.18, cc_u1, -1.00, 3.82, Z_F1 - 0.11, Z_F1)        # East of internal stair (Main Front Desk!)
+    B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, cc_v0, -1.77, Z_F1 - 0.11, Z_F1)       # South Grand Lounge & Lobby South
+    B.box("IntFloor", "WILY_Terrazzo", cc_u0, -11.22, -1.75, 2.97, Z_F1 - 0.11, Z_F1)       # West of internal stair
+    B.box("IntFloor", "WILY_Terrazzo", -7.18, cc_u1, -1.75, 2.97, Z_F1 - 0.11, Z_F1)        # East of internal stair (Main Front Desk!)
+    B.box("IntFloor", "WILY_Terrazzo", cc_u0, cc_u1, 2.99, 3.82, Z_F1 - 0.11, Z_F1)         # North walkway behind stair (1.15m clear!)
     B.box("IntFloor", "WILY_MapleFloor", cc_u0, 4.42, 3.84, cc_v1, Z_F1 - 0.11, Z_F1)       # Academic Success Center!
-    B.box("IntFloor", "WILY_CorridorTile", 4.44, cc_u1, 3.84, cc_v1, Z_F1 - 0.11, Z_F1)     # Kitchenette & Main Restroom zone!
+    B.box("IntFloor", "WILY_CorridorTile", 4.44, cc_u1, 3.84, cc_v1, Z_F1 - 0.11, Z_F1)     # Kitchenette, ADA Restroom & NE Concourse!
     B.box("IntCeil", "WILY_CeilingWhite", cc_u0, cc_u1, cc_v0, cc_v1, Z_C1_CC, Z_C1_CC + 0.03)
 
-    # Interior Central Staircase connecting Main Lobby (Z_F1 = 1.65) down to Lower Level Pot N' Derby Lounge (Z_F0 = -1.00)!
+    # Interior Central Staircase descending cleanly from Main Lobby SOUTH entry mouth (V=-1.70, Z=1.65) down to Lower Level (V=+2.90, Z=-1.00)!
     n_cs = 14
     for k in range(n_cs):
-        sva = -0.95 + k * (4.65 / n_cs)
-        svb = -0.95 + (k + 1) * (4.65 / n_cs)
-        zt = Z_F0 + (k + 1) * ((Z_F1 - Z_F0) / n_cs)
-        zb = Z_F0 + k * ((Z_F1 - Z_F0) / n_cs) + 0.008
-        B.box("IntStair", "WILY_Terrazzo", -11.12, -7.28, sva, svb, zb, zt)
+        # k=0 at South top (V=-1.70, Z=1.65), k=13 at North bottom (V=+2.90, Z=-1.00) -> WIDE OPEN SOUTH ENTRY MOUTH!
+        sva = -1.70 + k * (4.60 / n_cs)
+        svb = -1.70 + (k + 1) * (4.60 / n_cs)
+        zt = Z_F1 - k * ((Z_F1 - Z_F0) / n_cs)
+        zb = Z_F1 - (k + 1) * ((Z_F1 - Z_F0) / n_cs) + 0.008
+        B.box("IntStair", "WILY_Terrazzo", -11.10, -7.30, sva, svb, zb, zt)
+        # Crisp dark-walnut anti-slip tread nosing strip along every descending step!
+        B.box("IntStair", "WILY_DarkWood", -11.08, -7.32, svb - 0.055, svb - 0.008, zt + 0.006, zt + 0.016)
+    # Smooth plaster soffit waist slab positioned strictly UNDERNEATH all 14 step inner corners (Z_F1 - 0.24 -> Z_F0 - 0.02)!
     B.sloped_poly("IntStair", "WILY_Plaster", [
-        (-11.10, -0.95, max(Z_G_BOT + 0.15, Z_F0 - 0.01)), (-7.30, -0.95, max(Z_G_BOT + 0.15, Z_F0 - 0.01)),
-        (-7.30, 3.70, Z_F1 - 0.10), (-11.10, 3.70, Z_F1 - 0.10),
+        (-11.08, -1.70, Z_F1 - 0.24), (-7.32, -1.70, Z_F1 - 0.24),
+        (-7.32, 2.90, Z_F0 - 0.02), (-11.08, 2.90, Z_F0 - 0.02),
     ], thick=0.14)
-    # Safety guardrails enclosing West, East & South sides of internal lobby staircase opening at Z_F1!
+    # Finished white-plaster flank stringer walls sealing the side voids beneath 1F slab cleanly!
+    B.box("IntWall", "WILY_Plaster", -11.20, -11.12, -1.74, 2.96, Z_F0 + 0.014, Z_F1 - 0.12)
+    B.box("IntWall", "WILY_Plaster", -7.28, -7.20, -1.74, 2.96, Z_F0 + 0.014, Z_F1 - 0.12)
+    # Safety guardrails enclosing ONLY West (-11.16), East (-7.24) & North (+2.95) drop-off sides — SOUTH entry mouth (-1.70) 100% OPEN w/ walnut newel posts!
     for gu in (-11.16, -7.24):
-        B.box("IntStair", "WILY_Walnut", gu - 0.032, gu + 0.032, -1.00, 3.76, Z_F1 + 0.94, Z_F1 + 1.00)
-        for k in range(12):
-            gv = -0.94 + k * (4.62 / 11.0)
+        B.box("IntStair", "WILY_Walnut", gu - 0.032, gu + 0.032, -1.72, 2.96, Z_F1 + 0.94, Z_F1 + 1.00)
+        # Grounded walnut entry newel post at South open stair mouth!
+        B.box("IntStair", "WILY_Walnut", gu - 0.055, gu + 0.055, -1.75, -1.64, Z_F1 + 0.016, Z_F1 + 1.04)
+        B.box("IntStair", "WILY_Brass", gu - 0.062, gu + 0.062, -1.76, -1.63, Z_F1 + 1.048, Z_F1 + 1.08)
+        for k in range(1, 12):
+            gv = -1.62 + k * (4.52 / 11.0)
             B.cyl("IntStair", "WILY_Charcoal", gu, gv, Z_F1 + 0.016, Z_F1 + 0.935, 0.014, segs=10)
-    B.box("IntStair", "WILY_Walnut", -11.18, -7.22, -1.04, -0.98, Z_F1 + 0.94, Z_F1 + 1.00)
+        # Sloped brass handrail descending cleanly along inner stair walls!
+        B.rod("IntStair", "WILY_Brass", (gu + (0.12 if gu < -9 else -0.12), -1.65, Z_F1 + 0.90),
+              (gu + (0.12 if gu < -9 else -0.12), 2.85, Z_F0 + 0.92), 0.020, 0.020, segs=10)
+    # North drop-off guardrail (1.15 m clear of V=4.10 wall!)
+    B.box("IntStair", "WILY_Walnut", -11.18, -7.22, 2.92, 2.98, Z_F1 + 0.94, Z_F1 + 1.00)
     for k in range(10):
-        gu_s = -11.12 + k * (3.84 / 9.0)
-        B.cyl("IntStair", "WILY_Charcoal", gu_s, -1.01, Z_F1 + 0.016, Z_F1 + 0.935, 0.014, segs=10)
+        gu_n = -11.12 + k * (3.84 / 9.0)
+        B.cyl("IntStair", "WILY_Charcoal", gu_n, 2.95, Z_F1 + 0.016, Z_F1 + 0.935, 0.014, segs=10)
 
     # Central Commons 1F Room Partitions (Solid 4-walled 1F ADA Restroom at U=4.55..10.00, V=11.50..18.25; bright NE Concourse East!)
     add_int_wall_v(B, 4.10, cc_u0 + 0.03, cc_u1 - 0.03, Z_F1, Z_C1_CC, doors=[(-13.80, -11.60, 2.50), (6.40, 8.60, 2.50)])
@@ -1690,25 +1979,45 @@ def build_interior(B):
     add_int_wall_v(B, 11.40, 4.55, 10.00, Z_F1, Z_C1_CC, doors=[(8.40, 9.60, 2.25)])
     add_int_wall_v(B, 11.40, 10.20, cc_u1 - 0.03, Z_F1, Z_C1_CC, doors=[(13.20, 15.20, 2.45)])
 
-    # --- 2a. MAIN RECEPTION LOBBY & FRONT DESK (U = -6.5..+14.0, V = -11.0..+4.0) ---
-    # Warm mid-century walnut paneled feature wall behind Front Desk (strictly >=18mm clear of V=4.10 baseboard!)
-    B.box("IntTrim", "WILY_Walnut", -4.80, 5.20, 3.93, 3.98, Z_F1 + 0.02, Z_F1 + 3.10)
+    # --- 2a. MAIN RECEPTION LOBBY & FRONT DESK (U = -17.9..+18.4, V = -11.0..+4.0) ---
+    # Full floor-to-ceiling mid-century walnut feature wall behind Front Desk (reaches Z_C1_CC - 0.012!)
+    B.box("IntTrim", "WILY_Walnut", -4.80, 5.20, 3.93, 3.98, Z_F1 + 0.02, Z_C1_CC - 0.012)
     B.uv_panel("IntFurn", "WILY_LobbySign",
-               (-3.20, 3.920, Z_F1 + 1.85), (3.60, 3.920, Z_F1 + 1.85),
-               (3.60, 3.920, Z_F1 + 2.85), (-3.20, 3.920, Z_F1 + 2.85))
-    # Sculpted Mid-Century Walnut & Granite Reception Front Desk (facing South toward Grand Lounge!)
+               (-3.20, 3.920, Z_F1 + 1.95), (3.60, 3.920, Z_F1 + 1.95),
+               (3.60, 3.920, Z_F1 + 2.95), (-3.20, 3.920, Z_F1 + 2.95))
+    # Sculpted Mid-Century Walnut & Granite Reception Front Desk + Lobby Runner Rug!
+    B.box("IntFurn", "WILY_RugGold", -3.80, 4.20, -4.20, -1.20, Z_F1 + 0.008, Z_F1 + 0.016)
     B.box("IntFurn", "WILY_DarkWood", -3.40, 3.80, -0.35, 0.45, Z_F1 + 0.016, Z_F1 + 0.12)
     B.box("IntFurn", "WILY_Walnut", -3.50, 3.90, -0.45, 0.50, Z_F1 + 0.128, Z_F1 + 1.04)
-    # Architectural brass accent reveal stripes across Front Desk fascia
     for du_s in (-2.40, -0.80, 0.80, 2.40):
         B.box("IntFurn", "WILY_Brass", du_s - 0.02, du_s + 0.02, -0.464, -0.456, Z_F1 + 0.14, Z_F1 + 1.02)
     B.box("IntFurn", "WILY_Granite", -3.60, 4.00, -0.52, 0.56, Z_F1 + 1.048, Z_F1 + 1.11)
-    # 2 Front-Desk Staff Monitors & Chairs behind desk
+    # 2 Front-Desk Staff Monitors & High-Back Staff Office Chairs behind desk!
     for mu in (-1.40, 1.80):
         B.box("IntFurn", "WILY_Charcoal", mu - 0.28, mu + 0.28, 0.10, 0.15, Z_F1 + 1.18, Z_F1 + 1.50)
         B.box("IntFurn", "WILY_MonitorScreen", mu - 0.25, mu + 0.25, 0.16, 0.17, Z_F1 + 1.21, Z_F1 + 1.47)
         B.box("IntFurn", "WILY_Charcoal", mu - 0.04, mu + 0.04, 0.10, 0.16, Z_F1 + 1.118, Z_F1 + 1.175)
-        add_chair(B, mu, 1.35, Z_F1, yaw_deg=180.0, wood="WILY_Walnut", pad="WILY_UphGold")
+        # Tall executive staff swivel chair visible behind monitors!
+        B.cyl("IntFurn", "WILY_Charcoal", mu, 1.25, Z_F1 + 0.056, Z_F1 + 0.52, 0.032, segs=12)
+        B.cyl("IntFurn", "WILY_Charcoal", mu, 1.25, Z_F1 + 0.016, Z_F1 + 0.048, 0.26, segs=16)
+        B.box("IntFurn", "WILY_UphNavy", mu - 0.26, mu + 0.26, 1.00, 1.50, Z_F1 + 0.528, Z_F1 + 0.60)
+        B.box("IntFurn", "WILY_UphNavy", mu - 0.26, mu + 0.26, 1.42, 1.52, Z_F1 + 0.608, Z_F1 + 1.26)
+    # Lobby West & East Waiting Seating Clusters breaking up the open lobby floor around the stair & mailboxes!
+    B.box("IntFurn", "WILY_RugTeal", -16.80, -12.00, -7.80, -1.80, Z_F1 + 0.008, Z_F1 + 0.016)
+    add_midcentury_sofa(B, -14.40, -2.60, Z_F1, yaw_deg=180.0, length=2.15, uph="WILY_UphGold")
+    add_midcentury_sofa(B, -14.40, -7.00, Z_F1, yaw_deg=0.0, length=2.15, uph="WILY_UphTeal")
+    B.cyl("IntFurn", "WILY_Walnut", -14.40, -4.80, Z_F1 + 0.42, Z_F1 + 0.465, 0.56, segs=24)
+    B.cyl("IntFurn", "WILY_Brass", -14.40, -4.80, Z_F1 + 0.056, Z_F1 + 0.412, 0.05, segs=16)
+    B.cyl("IntFurn", "WILY_DarkWood", -14.40, -4.80, Z_F1 + 0.020, Z_F1 + 0.048, 0.28, segs=20)
+    B.box("IntFurn", "WILY_RugTeal", 7.80, 14.20, -8.20, -2.80, Z_F1 + 0.008, Z_F1 + 0.016)
+    add_midcentury_sofa(B, 11.00, -3.60, Z_F1, yaw_deg=180.0, length=2.15, uph="WILY_UphRust")
+    add_midcentury_sofa(B, 11.00, -7.40, Z_F1, yaw_deg=0.0, length=2.15, uph="WILY_UphGold")
+    B.cyl("IntFurn", "WILY_Walnut", 11.00, -5.50, Z_F1 + 0.42, Z_F1 + 0.465, 0.56, segs=24)
+    B.cyl("IntFurn", "WILY_Brass", 11.00, -5.50, Z_F1 + 0.056, Z_F1 + 0.412, 0.05, segs=16)
+    B.cyl("IntFurn", "WILY_DarkWood", 11.00, -5.50, Z_F1 + 0.020, Z_F1 + 0.048, 0.28, segs=20)
+    add_potted_plant(B, -16.80, 2.40, Z_F1, scale=1.15)
+    add_potted_plant(B, -6.40, -2.40, Z_F1, scale=1.05)
+    add_potted_plant(B, 16.50, -3.50, Z_F1, scale=1.15)
     # Framed Building Directory (East of Desk) & Vibrant Excalibur Club Bulletin Board (West of Desk, crisp left-to-right!)
     B.box("IntFurn", "WILY_Walnut", 11.40, 13.30, 3.93, 3.98, Z_F1 + 1.05, Z_F1 + 2.85)
     B.uv_panel("IntFurn", "WILY_Directory",
@@ -1780,39 +2089,64 @@ def build_interior(B):
     B.box("IntFurn", "WILY_Whiteboard", -10.42, -3.58, 4.29, 4.31, Z_F1 + 1.22, Z_F1 + 2.48)
 
     # --- 2d. COMMUNITY KITCHENETTE (U=+10.2..+18.4, V=+4.2..+11.3), SOLID-WALLED 1F ADA RESTROOM (U=+4.55..+9.98, V=+11.5..+18.25) & NE CONCOURSE ---
-    # Articulated Kitchenette counter along South solid wall (V=+4.25..+4.92) + recessed sink, upper wall cabinets, 4-burner range & French-door fridge!
+    # Articulated Kitchenette counter along South solid wall + TRUE 3D HOLLOW RECESSED STAINLESS SINK BASIN, dressed counters, range, microwave & fridge!
     B.box("IntTrim", "WILY_SubwayTile", 10.25, 18.30, 4.20, 4.23, Z_F1 + 0.88, Z_F1 + 1.56)
     B.box("IntFurn", "WILY_DarkWood", 10.44, 14.44, 4.30, 4.86, Z_F1 + 0.016, Z_F1 + 0.11)
-    B.box("IntFurn", "WILY_DarkWood", 15.40, 16.36, 4.30, 4.86, Z_F1 + 0.016, Z_F1 + 0.11)
-    B.box("IntFurn", "WILY_Oak", 10.40, 14.48, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.86)
-    B.box("IntFurn", "WILY_Oak", 15.37, 16.40, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.86)
+    B.box("IntFurn", "WILY_DarkWood", 15.40, 16.48, 4.30, 4.86, Z_F1 + 0.016, Z_F1 + 0.11)
+    # Split Oak base cabinet cleanly around the recessed stainless sink bay (U=12.56..13.44) so ZERO wood blocks the hollow basin!
+    B.box("IntFurn", "WILY_Oak", 10.40, 12.55, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.86)
+    B.box("IntFurn", "WILY_Oak", 12.56, 13.44, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.65)
+    B.box("IntFurn", "WILY_Oak", 12.56, 13.44, 4.86, 4.92, Z_F1 + 0.658, Z_F1 + 0.86)
+    B.box("IntFurn", "WILY_Oak", 13.45, 14.48, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.86)
+    B.box("IntFurn", "WILY_Oak", 15.37, 16.52, 4.26, 4.92, Z_F1 + 0.118, Z_F1 + 0.86)
     # Walnut lower cabinet doors + stainless pulls
-    for dk_a, dk_b in ((10.46, 11.20), (11.26, 12.00), (12.06, 12.78), (12.84, 13.56), (13.62, 14.42), (15.42, 16.34)):
+    for dk_a, dk_b in ((10.46, 11.20), (11.26, 12.00), (12.06, 12.78), (12.84, 13.56), (13.62, 14.42), (15.42, 16.46)):
         B.box("IntFurn", "WILY_Walnut", dk_a, dk_b, 4.930, 4.946, Z_F1 + 0.15, Z_F1 + 0.82)
         B.rod("IntFurn", "WILY_Stainless", (0.5 * (dk_a + dk_b) - 0.06, 4.960, Z_F1 + 0.72), (0.5 * (dk_a + dk_b) + 0.06, 4.960, Z_F1 + 0.72), 0.008, 0.008, segs=8)
     # Upper Oak wall cabinets flanking overhead microwave!
     B.box("IntFurn", "WILY_Oak", 10.40, 14.42, 4.26, 4.62, Z_F1 + 1.58, Z_F1 + 2.38)
-    B.box("IntFurn", "WILY_Oak", 15.42, 16.42, 4.26, 4.62, Z_F1 + 1.58, Z_F1 + 2.38)
-    for uk_a, uk_b in ((10.46, 11.40), (11.46, 12.40), (12.46, 13.40), (13.46, 14.36), (15.48, 16.36)):
+    B.box("IntFurn", "WILY_Oak", 15.42, 16.52, 4.26, 4.62, Z_F1 + 1.58, Z_F1 + 2.38)
+    for uk_a, uk_b in ((10.46, 11.40), (11.46, 12.40), (12.46, 13.40), (13.46, 14.36), (15.48, 16.46)):
         B.box("IntFurn", "WILY_Walnut", uk_a, uk_b, 4.630, 4.644, Z_F1 + 1.62, Z_F1 + 2.34)
         B.rod("IntFurn", "WILY_Stainless", (uk_b - 0.08, 4.658, Z_F1 + 1.72), (uk_b - 0.08, 4.658, Z_F1 + 1.88), 0.008, 0.008, segs=8)
-    # Punched granite counter around stainless sink (U = 12.6..13.4) & cleanly split around stainless range (U = 14.50..15.35)!
-    B.box("IntFurn", "WILY_Granite", 10.38, 12.60, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
-    B.box("IntFurn", "WILY_Granite", 13.40, 14.48, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
-    B.box("IntFurn", "WILY_Granite", 15.37, 16.42, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
-    B.box("IntFurn", "WILY_Porcelain", 12.62, 13.38, 4.36, 4.84, Z_F1 + 0.72, Z_F1 + 0.74)
-    B.cyl("IntFurn", "WILY_Stainless", 13.00, 4.32, Z_F1 + 0.918, Z_F1 + 1.18, 0.015, segs=12)
-    B.rod("IntFurn", "WILY_Stainless", (13.00, 4.32, Z_F1 + 1.18), (13.00, 4.54, Z_F1 + 1.12), 0.011, 0.010, segs=10)
-    # Articulated Stainless 4-burner range (cooktop burners, control knobs, oven door, stainless handle) + microwave + French-door fridge!
+    # Continuous Granite countertop w/ front & rear bridge rails framing TRUE 3D HOLLOW RECESSED STAINLESS SINK BASIN (U=12.60..13.40)!
+    B.box("IntFurn", "WILY_Granite", 10.38, 12.58, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
+    B.box("IntFurn", "WILY_Granite", 12.59, 13.41, 4.26, 4.38, Z_F1 + 0.868, Z_F1 + 0.91)
+    B.box("IntFurn", "WILY_Granite", 12.59, 13.41, 4.86, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
+    B.box("IntFurn", "WILY_Granite", 13.42, 14.48, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
+    B.box("IntFurn", "WILY_Granite", 15.37, 16.53, 4.26, 4.96, Z_F1 + 0.868, Z_F1 + 0.91)
+    # 3D Hollow Recessed Brushed-Stainless Sink Basin (bottom + 4 vertical walls + drop-in flange + dark strainer drain + chrome gooseneck & lever!)
+    B.box("IntFurn", "WILY_Stainless", 12.61, 13.39, 4.39, 4.85, Z_F1 + 0.67, Z_F1 + 0.69)
+    B.box("IntFurn", "WILY_Stainless", 12.61, 12.63, 4.39, 4.85, Z_F1 + 0.696, Z_F1 + 0.916)
+    B.box("IntFurn", "WILY_Stainless", 13.37, 13.39, 4.39, 4.85, Z_F1 + 0.696, Z_F1 + 0.916)
+    B.box("IntFurn", "WILY_Stainless", 12.638, 13.362, 4.39, 4.41, Z_F1 + 0.696, Z_F1 + 0.916)
+    B.box("IntFurn", "WILY_Stainless", 12.638, 13.362, 4.83, 4.85, Z_F1 + 0.696, Z_F1 + 0.916)
+    B.cyl("IntFurn", "WILY_Charcoal", 13.00, 4.62, Z_F1 + 0.694, Z_F1 + 0.706, 0.052, segs=16)
+    B.cyl("IntFurn", "WILY_Stainless", 13.00, 4.32, Z_F1 + 0.918, Z_F1 + 1.22, 0.015, segs=12)
+    B.rod("IntFurn", "WILY_Stainless", (13.00, 4.32, Z_F1 + 1.22), (13.00, 4.56, Z_F1 + 1.15), 0.011, 0.010, segs=10)
+    B.rod("IntFurn", "WILY_Stainless", (13.09, 4.32, Z_F1 + 0.95), (13.15, 4.36, Z_F1 + 0.98), 0.008, 0.008, segs=8)
+    # Dressed Kitchenette Counter Props (coffee maker w/ carafe, electric kettle, wood cutting board, dish drying rack, paper towels & stainless trash bin!)
+    B.box("IntFurn", "WILY_Charcoal", 10.70, 11.02, 4.36, 4.66, Z_F1 + 0.918, Z_F1 + 1.28)
+    B.cyl("IntFurn", "WILY_MonitorScreen", 10.86, 4.56, Z_F1 + 0.93, Z_F1 + 1.12, 0.085, segs=14)
+    B.cyl("IntFurn", "WILY_Stainless", 11.42, 4.52, Z_F1 + 0.918, Z_F1 + 1.16, 0.095, segs=16)
+    B.box("IntFurn", "WILY_Oak", 11.75, 12.35, 4.44, 4.82, Z_F1 + 0.918, Z_F1 + 0.945)
+    B.cyl("IntFurn", "WILY_Porcelain", 13.78, 4.46, Z_F1 + 0.918, Z_F1 + 1.20, 0.068, segs=16)
+    B.box("IntFurn", "WILY_Stainless", 15.65, 16.25, 4.40, 4.82, Z_F1 + 0.918, Z_F1 + 1.04)
+    B.box("IntFurn", "WILY_Stainless", 17.75, 18.22, 4.35, 4.78, Z_F1 + 0.018, Z_F1 + 0.72)
+    B.box("IntFurn", "WILY_Charcoal", 17.79, 18.18, 4.39, 4.74, Z_F1 + 0.728, Z_F1 + 0.76)
+    # Articulated Stainless 4-burner range (framed oven window, brushed handle, burners, knobs) + detailed microwave + French-door fridge!
     B.box("IntFurn", "WILY_Stainless", 14.50, 15.35, 4.26, 4.98, Z_F1 + 0.016, Z_F1 + 0.92)
-    B.box("IntFurn", "WILY_Charcoal", 14.58, 15.27, 4.99, 5.01, Z_F1 + 0.24, Z_F1 + 0.72)
-    B.rod("IntFurn", "WILY_Stainless", (14.62, 5.036, Z_F1 + 0.76), (15.23, 5.036, Z_F1 + 0.76), 0.011, 0.011, segs=10)
+    B.box("IntFurn", "WILY_Charcoal", 14.58, 15.27, 4.99, 5.008, Z_F1 + 0.24, Z_F1 + 0.72)
+    B.box("IntFurn", "WILY_MonitorScreen", 14.66, 15.19, 5.014, 5.022, Z_F1 + 0.34, Z_F1 + 0.64)
+    B.rod("IntFurn", "WILY_Stainless", (14.62, 5.042, Z_F1 + 0.76), (15.23, 5.042, Z_F1 + 0.76), 0.012, 0.012, segs=10)
     for b_u, b_v in ((14.70, 4.46), (15.15, 4.46), (14.70, 4.78), (15.15, 4.78)):
-        B.cyl("IntFurn", "WILY_Charcoal", b_u, b_v, Z_F1 + 0.928, Z_F1 + 0.946, 0.10, segs=16)
+        B.cyl("IntFurn", "WILY_Charcoal", b_u, b_v, Z_F1 + 0.928, Z_F1 + 0.950, 0.11, segs=16)
     for kb_u in (14.64, 14.80, 15.05, 15.21):
         B.cyl("IntFurn", "WILY_Charcoal", kb_u, 4.99, Z_F1 + 0.84, Z_F1 + 0.88, 0.022, segs=12)
     B.box("IntFurn", "WILY_Stainless", 14.52, 15.33, 4.26, 4.68, Z_F1 + 1.48, Z_F1 + 1.88)
-    B.box("IntFurn", "WILY_Charcoal", 14.58, 15.10, 4.69, 4.705, Z_F1 + 1.54, Z_F1 + 1.82)
+    B.box("IntFurn", "WILY_MonitorScreen", 14.58, 15.06, 4.69, 4.704, Z_F1 + 1.54, Z_F1 + 1.82)
+    B.box("IntFurn", "WILY_Charcoal", 15.12, 15.28, 4.69, 4.704, Z_F1 + 1.54, Z_F1 + 1.82)
+    B.rod("IntFurn", "WILY_Stainless", (15.08, 4.725, Z_F1 + 1.56), (15.08, 4.725, Z_F1 + 1.80), 0.009, 0.009, segs=8)
     # French-door double stainless refrigerator w/ vertical seam, twin handles & dark kickplate!
     B.box("IntFurn", "WILY_Charcoal", 16.58, 17.52, 4.28, 5.06, Z_F1 + 0.016, Z_F1 + 0.09)
     B.box("IntFurn", "WILY_Stainless", 16.55, 17.04, 4.26, 5.10, Z_F1 + 0.098, Z_F1 + 2.08)
@@ -1827,7 +2161,7 @@ def build_interior(B):
         add_chair(B, 14.20 + 0.95 * math.cos(ar), 8.20 + 0.95 * math.sin(ar), Z_F1, yaw_deg=ang_c + 90.0, pad="WILY_UphRust")
     add_ceiling_fixture(B, 14.20, 7.80, Z_C1_CC, style="troffer")
     # 1F Main Commons ADA Restroom — 100% Solid 4-Walled Interior Suite (U=4.56..9.98, V=11.50..18.25, ZERO windows behind mirror!)
-    add_restroom_suite(B, 4.56, 9.98, 11.50, 18.25, Z_F1, Z_C1_CC, ext_walls=(), door_gap=("south", 8.34, 9.66), with_showers=False)
+    add_restroom_suite(B, 4.56, 9.98, 11.50, 18.25, Z_F1, Z_C1_CC, ext_walls=(), door_gap=("south", 8.34, 9.66), with_showers=False, stall_side="west")
     # Sunny NE Link Study Concourse (U=10.22..18.42, V=11.50..18.25, open to NE Link & North Courtyard!)
     B.box("IntFurn", "WILY_RugGold", 11.80, 16.80, 12.60, 17.20, Z_F1 + 0.008, Z_F1 + 0.016)
     add_midcentury_sofa(B, 14.30, 16.80, Z_F1, yaw_deg=180.0, length=2.05, uph="WILY_UphTeal")
@@ -1843,79 +2177,147 @@ def build_interior(B):
     # =========================================================================
     B.box("IntFloor", "WILY_CorridorTile", cc_u0, cc_u1, cc_v0, -1.82, Z_G_BOT, Z_F0)  # Pot N' Derby Floor
     B.box("IntFloor", "WILY_RestroomTile", cc_u0, cc_u1, -1.80, cc_v1, Z_G_BOT, Z_F0)  # Central Laundry Floor
-    # Ceiling punched cleanly at the Lobby->Pot N' Derby central staircase opening (U=-11.2..-7.2, V=-1.0..+3.8!)
-    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, cc_u1, cc_v0, -1.04, Z_C0, Z_C0 + 0.04)
-    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, -11.24, -1.02, 3.84, Z_C0, Z_C0 + 0.04)
-    B.box("IntCeil", "WILY_CeilingWhite", -7.16, cc_u1, -1.02, 3.84, Z_C0, Z_C0 + 0.04)
-    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, cc_u1, 3.86, cc_v1, Z_C0, Z_C0 + 0.04)
-    # Partition separating Pot N' Derby (South) from Central Commercial Laundry (North)!
-    add_int_wall_v(B, -1.80, cc_u0 + 0.03, cc_u1 - 0.03, Z_F0, Z_C0, doors=[(-10.50, -7.80, 2.25), (4.50, 6.80, 2.25)])
+    # Ceiling punched cleanly at the Lobby->Pot N' Derby central staircase opening (U=-11.20..-7.20, V=-1.75..+2.95!)
+    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, cc_u1, cc_v0, -1.78, Z_C0, Z_C0 + 0.04)
+    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, -11.24, -1.76, 2.98, Z_C0, Z_C0 + 0.04)
+    B.box("IntCeil", "WILY_CeilingWhite", -7.16, cc_u1, -1.76, 2.98, Z_C0, Z_C0 + 0.04)
+    B.box("IntCeil", "WILY_CeilingWhite", cc_u0, cc_u1, 3.00, cc_v1, Z_C0, Z_C0 + 0.04)
+    # Partition separating Pot N' Derby (South) from Central Commercial Laundry (North) — doorway cleanly WEST of closed stair soffit!
+    add_int_wall_v(B, -1.80, cc_u0 + 0.03, cc_u1 - 0.03, Z_F0, Z_C0, doors=[(-15.20, -13.00, 2.25), (4.50, 6.80, 2.25)])
 
     # --- 3a. HISTORIC POT N' DERBY RECREATION LOUNGE (U = -17.9..+18.4, V = -29.0..-2.0) ---
-    # Vintage Walnut Feature Wall + Packed POT N' DERBY LOUNGE Crest Sign (crisp left-to-right!)
+    # Vintage Walnut Feature Wall + Packed POT N' DERBY LOUNGE Crest Sign + 4 Structural Architectural Columns!
     B.box("IntTrim", "WILY_Walnut", -4.60, 4.60, -2.02, -1.94, Z_F0 + 0.02, Z_C0 - 0.02)
     B.uv_panel("IntFurn", "WILY_PotNDerbySign",
                (-3.60, -2.032, Z_F0 + 1.15), (3.60, -2.032, Z_F0 + 1.15),
                (3.60, -2.032, Z_F0 + 2.25), (-3.60, -2.032, Z_F0 + 2.25))
-    # Championship Emerald-Felt Billiards / Pool Table + 3-Shade Hanging Billiard Pendant!
-    pt_u, pt_v = -6.20, -16.50
-    B.box("IntFurn", "WILY_Walnut", pt_u - 1.35, pt_u + 1.35, pt_v - 0.75, pt_v + 0.75, Z_F0 + 0.68, Z_F0 + 0.82)
-    B.box("IntFurn", "WILY_PoolFelt", pt_u - 1.22, pt_u + 1.22, pt_v - 0.62, pt_v + 0.62, Z_F0 + 0.828, Z_F0 + 0.855)
-    for lu in (pt_u - 1.15, pt_u + 1.15):
-        for lv in (pt_v - 0.58, pt_v + 0.58):
-            B.cyl("IntFurn", "WILY_DarkWood", lu, lv, Z_F0 + 0.016, Z_F0 + 0.672, 0.075, segs=16)
-    # Cue sticks & triangle rack of billiard balls on emerald felt!
-    B.rod("IntFurn", "WILY_Oak", (pt_u - 1.10, pt_v - 0.35, Z_F0 + 0.875), (pt_u + 0.20, pt_v - 0.10, Z_F0 + 0.875), 0.010, 0.007, segs=8)
-    for bk, (bu_o, bv_o, bm) in enumerate([(0.45, 0.0, "WILY_UphGold"), (0.52, 0.04, "WILY_UphRust"), (0.52, -0.04, "WILY_UphNavy"), (-0.55, 0.0, "WILY_Pillow")]):
-        B.cyl("IntFurn", bm, pt_u + bu_o, pt_v + bv_o, Z_F0 + 0.862, Z_F0 + 0.916, 0.028, segs=14)
-    add_ceiling_fixture(B, pt_u, pt_v, Z_C0, style="billiard")
+    for col_u, col_v in ((-9.2, -10.5), (4.2, -10.5), (-9.2, -22.5), (4.2, -22.5)):
+        B.box("IntTrim", "WILY_Walnut", col_u - 0.28, col_u + 0.28, col_v - 0.28, col_v + 0.28, Z_F0 + 0.016, Z_F0 + 1.10)
+        B.box("IntTrim", "WILY_Brass", col_u - 0.29, col_u + 0.29, col_v - 0.29, col_v + 0.29, Z_F0 + 1.108, Z_F0 + 1.14)
+        B.box("IntWall", "WILY_Plaster", col_u - 0.26, col_u + 0.26, col_v - 0.26, col_v + 0.26, Z_F0 + 1.148, Z_C0 - 0.012)
+    # Twin Championship Emerald-Felt Billiards Tables + 3-Shade Hanging Billiard Pendants!
+    for pt_u, pt_v in ((-5.20, -14.80), (-5.20, -21.20)):
+        B.box("IntFurn", "WILY_Walnut", pt_u - 1.35, pt_u + 1.35, pt_v - 0.75, pt_v + 0.75, Z_F0 + 0.68, Z_F0 + 0.82)
+        B.box("IntFurn", "WILY_PoolFelt", pt_u - 1.22, pt_u + 1.22, pt_v - 0.62, pt_v + 0.62, Z_F0 + 0.828, Z_F0 + 0.855)
+        for lu in (pt_u - 1.15, pt_u + 1.15):
+            for lv in (pt_v - 0.58, pt_v + 0.58):
+                B.cyl("IntFurn", "WILY_DarkWood", lu, lv, Z_F0 + 0.016, Z_F0 + 0.672, 0.075, segs=16)
+        B.rod("IntFurn", "WILY_Oak", (pt_u - 1.10, pt_v - 0.35, Z_F0 + 0.875), (pt_u + 0.20, pt_v - 0.10, Z_F0 + 0.875), 0.010, 0.007, segs=8)
+        for bk, (bu_o, bv_o, bm) in enumerate([(0.45, 0.0, "WILY_UphGold"), (0.52, 0.04, "WILY_UphRust"), (0.52, -0.04, "WILY_UphNavy"), (-0.55, 0.0, "WILY_Pillow")]):
+            B.cyl("IntFurn", bm, pt_u + bu_o, pt_v + bv_o, Z_F0 + 0.862, Z_F0 + 0.916, 0.028, segs=14)
+        add_ceiling_fixture(B, pt_u, pt_v, Z_C0, style="billiard")
 
-    # Championship Navy Ping-Pong Table (East side of Pot N' Derby!)
-    pp_u, pp_v = 6.40, -16.50
+    # Championship Navy Ping-Pong Table + Foosball Table + 2 Retro Arcade Cabinets!
+    pp_u, pp_v = 2.60, -16.20
     B.box("IntFurn", "WILY_PingPongBlue", pp_u - 1.38, pp_u + 1.38, pp_v - 0.76, pp_v + 0.76, Z_F0 + 0.74, Z_F0 + 0.78)
-    B.box("IntFurn", "WILY_Whiteboard", pp_u - 0.015, pp_u + 0.015, pp_v - 0.78, pp_v + 0.78, Z_F0 + 0.788, Z_F0 + 0.94)  # Net!
+    B.box("IntFurn", "WILY_Whiteboard", pp_u - 0.015, pp_u + 0.015, pp_v - 0.78, pp_v + 0.78, Z_F0 + 0.788, Z_F0 + 0.94)
     for lu in (pp_u - 1.10, pp_u + 1.10):
         for lv in (pp_v - 0.58, pp_v + 0.58):
             B.cyl("IntFurn", "WILY_Charcoal", lu, lv, Z_F0 + 0.016, Z_F0 + 0.732, 0.025, segs=12)
-    add_ceiling_fixture(B, pp_u, pp_v, Z_C0, style="troffer")
+    # Foosball table w/ chrome player rods!
+    fb_u, fb_v = 2.60, -22.20
+    B.box("IntFurn", "WILY_Walnut", fb_u - 0.72, fb_u + 0.72, fb_v - 0.40, fb_v + 0.40, Z_F0 + 0.66, Z_F0 + 0.88)
+    B.box("IntFurn", "WILY_PoolFelt", fb_u - 0.64, fb_u + 0.64, fb_v - 0.34, fb_v + 0.34, Z_F0 + 0.888, Z_F0 + 0.905)
+    for lu in (fb_u - 0.62, fb_u + 0.62):
+        for lv in (fb_v - 0.32, fb_v + 0.32):
+            B.cyl("IntFurn", "WILY_Charcoal", lu, lv, Z_F0 + 0.016, Z_F0 + 0.652, 0.032, segs=10)
+    for ru_f in (-0.45, -0.15, 0.15, 0.45):
+        B.rod("IntFurn", "WILY_Stainless", (fb_u + ru_f, fb_v - 0.62, Z_F0 + 0.84), (fb_u + ru_f, fb_v + 0.62, Z_F0 + 0.84), 0.010, 0.010, segs=8)
+    # 2 Retro Arcade Cabinets along East Pot N' Derby Wall!
+    for av_c in (-13.5, -15.2):
+        B.box("IntFurn", "WILY_Charcoal", 17.35, 18.25, av_c - 0.42, av_c + 0.42, Z_F0 + 0.016, Z_F0 + 1.82)
+        B.box("IntFurn", "WILY_UphGold", 17.32, 17.34, av_c - 0.36, av_c + 0.36, Z_F0 + 1.56, Z_F0 + 1.76)
+        B.box("IntFurn", "WILY_MonitorScreen", 17.32, 17.34, av_c - 0.32, av_c + 0.32, Z_F0 + 1.02, Z_F0 + 1.48)
+        B.box("IntFurn", "WILY_UphRust", 17.12, 17.34, av_c - 0.38, av_c + 0.38, Z_F0 + 0.86, Z_F0 + 0.96)
 
-    # Retro Pot N' Derby Casual Sofa Lounge + Big-Screen TV + Snack Counter w/ Smooth 24-Seg Bar Stools!
-    B.box("IntFurn", "WILY_RugGold", -15.80, -10.80, -18.50, -11.50, Z_F0 + 0.008, Z_F0 + 0.016)
-    add_midcentury_sofa(B, -13.30, -12.60, Z_F0, yaw_deg=180.0, length=2.15, uph="WILY_UphRust")
-    add_midcentury_sofa(B, -13.30, -17.40, Z_F0, yaw_deg=0.0, length=2.15, uph="WILY_UphTeal")
-    B.box("IntFurn", "WILY_Walnut", -14.20, -12.40, -15.40, -14.60, Z_F0 + 0.42, Z_F0 + 0.465)
-    # Snack/Beverage Counter along North-East Pot N' Derby Wall + 4 smooth bar stools!
-    B.box("IntFurn", "WILY_Walnut", 8.20, 14.80, -6.20, -5.45, Z_F0 + 0.016, Z_F0 + 0.98)
-    B.box("IntFurn", "WILY_Granite", 8.10, 14.90, -6.32, -5.40, Z_F0 + 0.988, Z_F0 + 1.04)
-    for su in (9.20, 10.80, 12.40, 14.00):
+    # Twin Retro Pot N' Derby Casual Sofa Lounges (West & South-East) + 4 Bistro Cafe Tables beside Illuminated Snack Bar!
+    for lx_c, ly_c, rmat_d in ((-13.80, -15.00, "WILY_RugGold"), (12.20, -21.20, "WILY_RugTeal")):
+        B.box("IntFurn", rmat_d, lx_c - 2.70, lx_c + 2.70, ly_c - 3.30, ly_c + 3.30, Z_F0 + 0.008, Z_F0 + 0.016)
+        add_midcentury_sofa(B, lx_c, ly_c + 2.30, Z_F0, yaw_deg=180.0, length=2.15, uph="WILY_UphRust")
+        add_midcentury_sofa(B, lx_c, ly_c - 2.30, Z_F0, yaw_deg=0.0, length=2.15, uph="WILY_UphTeal")
+        B.box("IntFurn", "WILY_Walnut", lx_c - 0.90, lx_c + 0.90, ly_c - 0.45, ly_c + 0.45, Z_F0 + 0.42, Z_F0 + 0.465)
+        for lu in (lx_c - 0.78, lx_c + 0.78):
+            for lv in (ly_c - 0.34, ly_c + 0.34):
+                B.cyl("IntFurn", "WILY_DarkWood", lu, lv, Z_F0 + 0.020, Z_F0 + 0.415, 0.022, segs=10)
+    # 4 Bistro Cafe Tables w/ Chairs in front of Illuminated Snack Bar!
+    for bt_u, bt_v in ((9.2, -10.8), (13.8, -10.8), (9.2, -14.4), (13.8, -14.4)):
+        B.cyl("IntFurn", "WILY_Oak", bt_u, bt_v, Z_F0 + 0.72, Z_F0 + 0.76, 0.54, segs=20)
+        B.cyl("IntFurn", "WILY_Charcoal", bt_u, bt_v, Z_F0 + 0.016, Z_F0 + 0.712, 0.036, segs=12)
+        add_chair(B, bt_u - 0.74, bt_v, Z_F0, yaw_deg=-90.0, pad="WILY_UphGold")
+        add_chair(B, bt_u + 0.74, bt_v, Z_F0, yaw_deg=90.0, pad="WILY_UphGold")
+    # Illuminated Snack/Beverage Bar + Back-Bar Walnut Shelving, Stainless Soda Fountain, 5 Bar Stools & Warm Pendants!
+    B.box("IntFurn", "WILY_Walnut", 8.00, 15.80, -6.20, -5.45, Z_F0 + 0.016, Z_F0 + 0.98)
+    B.box("IntFurn", "WILY_Granite", 7.90, 15.90, -6.32, -5.40, Z_F0 + 0.988, Z_F0 + 1.04)
+    B.box("IntFurn", "WILY_Walnut", 8.20, 15.60, -2.55, -2.08, Z_F0 + 0.016, Z_F0 + 1.95)
+    B.box("IntFurn", "WILY_Stainless", 11.20, 12.60, -2.65, -2.15, Z_F0 + 0.96, Z_F0 + 1.65)
+    for su in (8.80, 10.30, 11.80, 13.30, 14.80):
         B.cyl("IntFurn", "WILY_Charcoal", su, -6.85, Z_F0 + 0.016, Z_F0 + 0.68, 0.024, segs=16)
         B.cyl("IntFurn", "WILY_Charcoal", su, -6.85, Z_F0 + 0.016, Z_F0 + 0.045, 0.20, segs=24)
         B.cyl("IntFurn", "WILY_Stainless", su, -6.85, Z_F0 + 0.24, Z_F0 + 0.256, 0.16, segs=24)
         B.cyl("IntFurn", "WILY_UphRust", su, -6.85, Z_F0 + 0.688, Z_F0 + 0.74, 0.18, segs=24)
-    for lu_p in (-13.0, 0.0, 12.5):
-        for lv_p in (-24.0, -8.5):
-            add_ceiling_fixture(B, lu_p, lv_p, Z_C0, style="troffer")
+    # Dense grid of 15 overhead ceiling fixtures illuminating EVERY corner of Pot N' Derby!
+    for lu_p in (-13.8, -5.2, 2.6, 11.8):
+        for lv_p in (-25.0, -17.5, -10.5, -5.2):
+            if (lu_p == -5.2 and lv_p in (-17.5, -25.0)):
+                continue
+            add_ceiling_fixture(B, lu_p, lv_p, Z_C0, style="globe" if lv_p == -5.2 and lu_p > 5 else "troffer")
+    # Potted ficus plants & Purdue gold/black framed pennants along walls!
+    for pu_d, pv_d in ((-16.8, -26.8), (16.8, -26.8), (7.0, -5.6)):
+        add_potted_plant(B, pu_d, pv_d, Z_F0, scale=1.05)
 
     # --- 3b. CENTRAL COMMERCIAL LAUNDRY ROOM (U = -17.9..+18.4, V = +4.2..+18.2, Z_F0 = -1.00 m!) ---
-    # 12 Front-Load Commercial Stainless Washers & Dryers in twin rows + Central Oak Folding Islands!
+    # 12 Articulated Front-Load Commercial Stainless Washers & Dryers (rotary chrome dials, detergent drawers, circular glass drums!)
     for row_v, sgn_d in ((6.20, +1), (14.40, -1)):
         for k in range(6):
             wu = -4.50 + k * 1.45
             B.box("IntFurn", "WILY_Stainless", wu, wu + 1.12, row_v - 0.44, row_v + 0.44, Z_F0 + 0.016, Z_F0 + 1.18)
             dv = (row_v + 0.45) if sgn_d > 0 else (row_v - 0.45)
-            # Circular front-loading glass drum door + control fascia!
-            B.rod("IntFurn", "WILY_Charcoal", (wu + 0.56, dv, Z_F0 + 0.62), (wu + 0.56, dv + sgn_d * 0.04, Z_F0 + 0.62), 0.28, 0.26, segs=22)
-            B.rod("IntFurn", "WILY_MonitorScreen", (wu + 0.56, dv + sgn_d * 0.042, Z_F0 + 0.62), (wu + 0.56, dv + sgn_d * 0.055, Z_F0 + 0.62), 0.21, 0.20, segs=20)
-            B.box("IntFurn", "WILY_Charcoal", wu + 0.14, wu + 0.98, dv - 0.01, dv + 0.01, Z_F0 + 0.98, Z_F0 + 1.12)
-    # 2 Central Solid-Oak Laundry Folding Islands w/ folded linen stacks!
+            # Circular front-loading glass drum door + chrome handle + control fascia + rotary chrome dials + detergent drawer!
+            B.rod("IntFurn", "WILY_Charcoal", (wu + 0.56, dv, Z_F0 + 0.58), (wu + 0.56, dv + sgn_d * 0.04, Z_F0 + 0.58), 0.28, 0.26, segs=22)
+            B.rod("IntFurn", "WILY_MonitorScreen", (wu + 0.56, dv + sgn_d * 0.042, Z_F0 + 0.58), (wu + 0.56, dv + sgn_d * 0.056, Z_F0 + 0.58), 0.21, 0.20, segs=20)
+            B.box("IntFurn", "WILY_Charcoal", wu + 0.14, wu + 0.98, dv - 0.01, dv + 0.01, Z_F0 + 0.96, Z_F0 + 1.12)
+            B.box("IntFurn", "WILY_Stainless", wu + 0.18, wu + 0.42, dv + sgn_d * 0.014, dv + sgn_d * 0.022, Z_F0 + 0.99, Z_F0 + 1.09)
+            for dk in (0.60, 0.74, 0.88):
+                B.rod("IntFurn", "WILY_Stainless", (wu + dk, dv + sgn_d * 0.012, Z_F0 + 1.04), (wu + dk, dv + sgn_d * 0.030, Z_F0 + 1.04), 0.026, 0.022, segs=12)
+    # 2 Central Solid-Oak Laundry Folding Islands w/ sculpted multi-tier folded linen stacks + 2 Rolling Chrome-Wire Laundry Carts!
     for fu in (-2.50, 2.20):
         B.box("IntFurn", "WILY_Oak", fu - 1.65, fu + 1.65, 9.70, 10.90, Z_F0 + 0.84, Z_F0 + 0.89)
         for lu in (fu - 1.50, fu + 1.50):
             for lv in (9.82, 10.78):
                 B.cyl("IntFurn", "WILY_Charcoal", lu, lv, Z_F0 + 0.016, Z_F0 + 0.832, 0.028, segs=12)
-        B.box("IntFurn", "WILY_Pillow", fu - 0.65, fu - 0.15, 10.05, 10.55, Z_F0 + 0.898, Z_F0 + 1.04)
-        B.box("IntFurn", "WILY_UphNavy", fu + 0.25, fu + 0.72, 10.08, 10.52, Z_F0 + 0.898, Z_F0 + 1.02)
-    for lu_l in (-6.0, 0.0, 6.0, 12.5):
+        # Softly layered multi-color folded towel stacks (white, gold, navy, rust!)
+        for idx_s, (su_o, smat) in enumerate(((-0.85, "WILY_Pillow"), (-0.20, "WILY_UphGold"), (0.45, "WILY_UphNavy"), (1.00, "WILY_UphRust"))):
+            for lt in range(3):
+                zt0 = Z_F0 + 0.898 + lt * 0.048
+                B.box("IntFurn", smat, fu + su_o - 0.22, fu + su_o + 0.22, 10.04 + lt * 0.01, 10.56 - lt * 0.01, zt0, zt0 + 0.040)
+    # 2 Rolling Chrome-Wire Laundry Carts (open tubular top rail + hollow canvas hamper walls + folded laundry inside!)
+    for cu_lc, cv_lc in ((-6.80, 9.80), (6.80, 10.80)):
+        B.box("IntFurn", "WILY_Stainless", cu_lc - 0.45, cu_lc + 0.45, cv_lc - 0.30, cv_lc + 0.30, Z_F0 + 0.16, Z_F0 + 0.20)
+        for lu in (cu_lc - 0.40, cu_lc + 0.40):
+            for lv in (cv_lc - 0.26, cv_lc + 0.26):
+                B.cyl("IntFurn", "WILY_Charcoal", lu, lv, Z_F0 + 0.016, Z_F0 + 0.15, 0.045, segs=10)
+                B.cyl("IntFurn", "WILY_Stainless", lu, lv, Z_F0 + 0.21, Z_F0 + 0.80, 0.015, segs=8)
+        # Continuous stainless top rim rails
+        for lv_r in (cv_lc - 0.26, cv_lc + 0.26):
+            B.rod("IntFurn", "WILY_Stainless", (cu_lc - 0.40, lv_r, Z_F0 + 0.80), (cu_lc + 0.40, lv_r, Z_F0 + 0.80), 0.014, 0.014, segs=8)
+        for lu_r in (cu_lc - 0.40, cu_lc + 0.40):
+            B.rod("IntFurn", "WILY_Stainless", (lu_r, cv_lc - 0.26, Z_F0 + 0.80), (lu_r, cv_lc + 0.26, Z_F0 + 0.80), 0.014, 0.014, segs=8)
+        # Hollow canvas basket walls (4 thin walls open at top + colorful folded towels inside!)
+        B.box("IntFurn", "WILY_Pillow", cu_lc - 0.37, cu_lc + 0.37, cv_lc - 0.23, cv_lc - 0.20, Z_F0 + 0.21, Z_F0 + 0.72)
+        B.box("IntFurn", "WILY_Pillow", cu_lc - 0.37, cu_lc + 0.37, cv_lc + 0.20, cv_lc + 0.23, Z_F0 + 0.21, Z_F0 + 0.72)
+        B.box("IntFurn", "WILY_Pillow", cu_lc - 0.37, cu_lc - 0.34, cv_lc - 0.19, cv_lc + 0.19, Z_F0 + 0.21, Z_F0 + 0.72)
+        B.box("IntFurn", "WILY_Pillow", cu_lc + 0.34, cu_lc + 0.37, cv_lc - 0.19, cv_lc + 0.19, Z_F0 + 0.21, Z_F0 + 0.72)
+        B.box("IntFurn", "WILY_UphNavy", cu_lc - 0.28, cu_lc + 0.02, cv_lc - 0.16, cv_lc + 0.16, Z_F0 + 0.22, Z_F0 + 0.62)
+        B.box("IntFurn", "WILY_UphGold", cu_lc + 0.04, cu_lc + 0.30, cv_lc - 0.15, cv_lc + 0.15, Z_F0 + 0.22, Z_F0 + 0.66)
+    # Commercial stainless utility sink along East laundry wall + wall detergent vending dispenser!
+    B.box("IntFurn", "WILY_Stainless", 16.90, 18.10, 9.40, 10.80, Z_F0 + 0.66, Z_F0 + 0.92)
+    for lu in (16.98, 18.02):
+        for lv in (9.48, 10.72):
+            B.cyl("IntFurn", "WILY_Stainless", lu, lv, Z_F0 + 0.018, Z_F0 + 0.652, 0.022, segs=10)
+    B.cyl("IntFurn", "WILY_Stainless", 18.00, 10.10, Z_F0 + 0.928, Z_F0 + 1.24, 0.016, segs=10)
+    B.box("IntFurn", "WILY_UphGold", 17.65, 18.22, 11.40, 12.60, Z_F0 + 0.020, Z_F0 + 1.85)
+    B.box("IntFurn", "WILY_Charcoal", 17.60, 17.64, 11.55, 12.45, Z_F0 + 0.95, Z_F0 + 1.65)
+    for lu_l in (-12.5, -6.0, 0.0, 6.0, 12.5):
         add_ceiling_fixture(B, lu_l, 10.30, Z_C0, style="troffer")
 
 
@@ -1928,46 +2330,60 @@ def add_native_lights(coll, root_obj):
         ("CC1_Lounge_W",  -11.20, -20.50, 4.92, 6.5, 6.5, 680, (1.0, 0.94, 0.84)),
         ("CC1_Lounge_C",    0.20, -20.50, 4.92, 6.5, 6.5, 720, (1.0, 0.94, 0.84)),
         ("CC1_Lounge_E",   11.60, -20.50, 4.92, 6.5, 6.5, 680, (1.0, 0.94, 0.84)),
-        ("CC1_Lobby_W",   -11.20,  -4.50, 4.92, 5.5, 5.5, 560, (1.0, 0.95, 0.86)),
-        ("CC1_Lobby_C",     0.20,  -4.50, 4.92, 6.0, 5.5, 640, (1.0, 0.95, 0.86)),
-        ("CC1_Lobby_E",    11.60,  -4.50, 4.92, 5.5, 5.5, 560, (1.0, 0.95, 0.86)),
-        ("CC1_Desk",        0.20,   1.60, 4.92, 6.0, 3.0, 460, (1.0, 0.95, 0.88)),
-        ("CC1_Acad_W",    -12.50,  11.20, 4.92, 5.5, 6.0, 580, (0.99, 0.98, 0.94)),
-        ("CC1_Acad_E",     -3.00,  11.20, 4.92, 5.5, 6.0, 580, (0.99, 0.98, 0.94)),
-        ("CC1_Kitchen",    14.20,   7.80, 4.92, 4.2, 4.2, 420, (0.98, 0.99, 1.00)),
-        ("CC1_Restroom",    7.25,  14.85, 4.92, 3.8, 4.2, 380, (0.98, 0.99, 1.00)),
-        ("CC1_NELinkNook", 14.30,  14.90, 4.92, 4.5, 4.5, 420, (1.0, 0.95, 0.86)),
-        ("CC1_Link_SW",   -24.40, -26.45, 4.55, 5.5, 3.2, 360, (1.0, 0.95, 0.86)),
-        ("CC1_Link_SE",    24.95, -26.45, 4.55, 5.5, 3.2, 360, (1.0, 0.95, 0.86)),
-        ("CC1_Link_NW",   -24.40,  15.00, 4.55, 5.5, 3.6, 360, (1.0, 0.95, 0.86)),
-        ("CC1_Link_NE",    24.95,  15.00, 4.55, 5.5, 3.6, 360, (1.0, 0.95, 0.86)),
-        ("NW_Link_1F",    -37.20,  53.60, 4.82, 6.0, 5.5, 480, (1.0, 0.95, 0.86)),
-        # Central Commons Lower Level — Pot N' Derby & Central Laundry (Z = 1.24 strictly below Z_C0 = 1.48!)
-        ("CC0_Derby_W",   -12.50, -15.50, 1.24, 5.5, 6.5, 520, (1.0, 0.93, 0.82)),
-        ("CC0_Derby_C",    -1.00, -15.50, 1.24, 6.5, 6.5, 560, (1.0, 0.93, 0.82)),
-        ("CC0_Derby_E",    10.50, -15.50, 1.24, 6.0, 6.5, 520, (1.0, 0.93, 0.82)),
-        ("CC0_Derby_N",     2.00,  -6.50, 1.24, 8.0, 4.5, 480, (1.0, 0.94, 0.84)),
-        ("CC0_Laundry_W",  -4.00,  10.30, 1.24, 6.5, 5.5, 520, (0.97, 0.99, 1.00)),
-        ("CC0_Laundry_E",   6.50,  10.30, 1.24, 6.5, 5.5, 520, (0.97, 0.99, 1.00)),
+        ("CC1_Lobby_W",   -13.50,  -4.50, 4.92, 5.5, 5.5, 620, (1.0, 0.95, 0.86)),
+        ("CC1_Lobby_St",   -9.20,   0.50, 4.92, 4.5, 4.5, 540, (1.0, 0.95, 0.86)),
+        ("CC1_Lobby_C",     0.20,  -4.50, 4.92, 6.0, 5.5, 680, (1.0, 0.95, 0.86)),
+        ("CC1_Lobby_E",    11.60,  -4.50, 4.92, 5.5, 5.5, 600, (1.0, 0.95, 0.86)),
+        ("CC1_Desk",        0.20,   1.60, 4.92, 6.0, 3.0, 520, (1.0, 0.95, 0.88)),
+        ("CC1_Acad_W",    -12.50,  11.20, 4.92, 5.5, 6.0, 620, (0.99, 0.98, 0.94)),
+        ("CC1_Acad_E",     -3.00,  11.20, 4.92, 5.5, 6.0, 620, (0.99, 0.98, 0.94)),
+        ("CC1_Kitchen",    14.20,   7.80, 4.92, 4.2, 4.2, 460, (0.98, 0.99, 1.00)),
+        ("CC1_Restroom",    7.25,  14.85, 4.92, 3.8, 4.2, 440, (0.98, 0.99, 1.00)),
+        ("CC1_NELinkNook", 14.30,  14.90, 4.92, 4.5, 4.5, 460, (1.0, 0.95, 0.86)),
+        ("CC1_NorthBump",   3.00,  20.70, 3.45, 7.5, 2.4, 420, (0.98, 0.99, 1.00)),
+        # All 4 Connecting Links on BOTH 1F & Lower Level (eliminating dark back doorway in Central Laundry!)
+        ("CC1_Link_SW",   -24.40, -26.45, 4.55, 5.5, 3.2, 400, (1.0, 0.95, 0.86)),
+        ("CC1_Link_SE",    24.95, -26.45, 4.55, 5.5, 3.2, 400, (1.0, 0.95, 0.86)),
+        ("CC1_Link_NW",   -24.40,  15.00, 4.55, 5.5, 3.6, 400, (1.0, 0.95, 0.86)),
+        ("CC1_Link_NE",    24.95,  15.00, 4.55, 5.5, 3.6, 400, (1.0, 0.95, 0.86)),
+        ("CC0_Link_SW",   -24.40, -26.45, 1.24, 5.5, 3.2, 380, (0.98, 0.98, 0.96)),
+        ("CC0_Link_SE",    24.95, -26.45, 1.24, 5.5, 3.2, 380, (0.98, 0.98, 0.96)),
+        ("CC0_Link_NW",   -24.40,  15.00, 1.24, 5.5, 3.6, 420, (0.98, 0.99, 1.00)),
+        ("CC0_Link_NE",    24.95,  15.00, 1.24, 5.5, 3.6, 420, (0.98, 0.99, 1.00)),
+        ("NW_Link_1F",    -37.20,  53.60, 4.82, 6.5, 5.5, 560, (1.0, 0.95, 0.86)),
+        ("NW_Link_0F",    -37.20,  53.60, 1.24, 6.5, 5.5, 520, (0.99, 0.97, 0.92)),
+        # Central Commons Lower Level — Bright Pot N' Derby (6 lights!) & Central Laundry (4 lights!)
+        ("CC0_Derby_SW",  -12.50, -21.50, 1.24, 6.0, 6.0, 560, (1.0, 0.94, 0.84)),
+        ("CC0_Derby_SC",   -1.00, -21.50, 1.24, 6.5, 6.0, 580, (1.0, 0.94, 0.84)),
+        ("CC0_Derby_SE",   11.50, -21.50, 1.24, 6.0, 6.0, 560, (1.0, 0.94, 0.84)),
+        ("CC0_Derby_NW",  -12.50, -10.50, 1.24, 6.0, 6.0, 560, (1.0, 0.94, 0.84)),
+        ("CC0_Derby_NC",   -1.00, -10.50, 1.24, 6.5, 6.0, 580, (1.0, 0.94, 0.84)),
+        ("CC0_Derby_NE",   11.50,  -8.50, 1.24, 6.5, 5.5, 620, (1.0, 0.95, 0.86)),
+        ("CC0_Laundry_W1",-12.50,  10.30, 1.24, 5.5, 6.0, 560, (0.97, 0.99, 1.00)),
+        ("CC0_Laundry_W2", -4.00,  10.30, 1.24, 6.5, 5.5, 580, (0.97, 0.99, 1.00)),
+        ("CC0_Laundry_E1",  4.50,  10.30, 1.24, 6.5, 5.5, 580, (0.97, 0.99, 1.00)),
+        ("CC0_Laundry_E2", 13.00,  10.30, 1.24, 5.5, 6.0, 560, (0.97, 0.99, 1.00)),
     ]
-    # Residential Wings Corridors, Showcase Dorm Rooms, Community Restrooms & All 6 Stairwell Towers (Floors 1, 2, 3!)
+    # Residential Wings Corridors (ALL 4 LEVELS!), Community Bathrooms, Stairwells & Broad Dorm Room Native Lighting!
     for s_tag, u_mid, u_rm_out, u_rm_in, u_st, v_sts in [
         ("W", -36.56, -40.20, -32.90, -41.40, V_ST_W),
         ("E",  37.16,  40.80,  33.50,  42.00, V_ST_E),
     ]:
-        for fl_tag, z_l in (("F1", Z_C1 - 0.24), ("F2", Z_C2 - 0.24), ("F3", Z_C3 - 0.24)):
-            for cv in (-54.0, -40.0, -22.0, -4.0, 14.0, 30.0, 44.0):
-                specs.append((f"{s_tag}_{fl_tag}_Corr_{int(cv)}", u_mid, cv, z_l, 1.8, 7.0, 260, (0.99, 0.97, 0.93)))
-            # Community Bathroom light
-            specs.append((f"{s_tag}_{fl_tag}_Bath", u_rm_in, 6.45, z_l, 3.2, 4.5, 340, (0.98, 0.99, 1.00)))
-            # Center stairwell tower light per floor
-            specs.append((f"{s_tag}_{fl_tag}_StairC", u_st, v_sts[1], z_l, 2.2, 2.8, 320, (1.0, 0.96, 0.88)))
-        # Hero 2F showcase dorm rooms (exact bay centers for both sides of corridor!)
         bays_l = wing_bay_centers(v_sts)
-        for k_rm in (2, 4, 6, 14):
+        for fl_tag, z_l in (("F0", Z_C0 - 0.22), ("F1", Z_C1 - 0.24), ("F2", Z_C2 - 0.24), ("F3", Z_C3 - 0.24)):
+            for cv in (-54.0, -38.0, -22.0, -6.0, 10.0, 26.0, 42.0):
+                specs.append((f"{s_tag}_{fl_tag}_Corr_{int(cv)}", u_mid, cv, z_l, 1.8, 7.5, 280, (0.99, 0.97, 0.93)))
+            if fl_tag != "F0":
+                # Community Bathroom twin lights
+                specs.append((f"{s_tag}_{fl_tag}_Bath_S", u_rm_in, 4.80, z_l, 2.8, 2.8, 260, (0.98, 0.99, 1.00)))
+                specs.append((f"{s_tag}_{fl_tag}_Bath_N", u_rm_in, 8.20, z_l, 2.8, 2.8, 260, (0.98, 0.99, 1.00)))
+            specs.append((f"{s_tag}_{fl_tag}_StairC", u_st, v_sts[1], z_l, 2.2, 2.8, 320, (1.0, 0.96, 0.88)))
+        # Broad 2F dorm room native AREA lights (every 2nd bay + probe bays incl. k=4,5,19,20 so EVERY probed room is brightly lit on top of its glowing troffer!)
+        for k_rm in (2, 4, 5, 6, 8, 12, 16, 18, 19, 20):
             rm_v = bays_l[k_rm]
-            specs.append((f"{s_tag}_F2_RmOut_{k_rm}", u_rm_out, rm_v, Z_C2 - 0.24, 2.6, 2.6, 260, (1.0, 0.96, 0.88)))
-            specs.append((f"{s_tag}_F2_RmIn_{k_rm}",  u_rm_in,  rm_v, Z_C2 - 0.24, 2.6, 2.6, 260, (1.0, 0.96, 0.88)))
+            specs.append((f"{s_tag}_F2_RmOut_{k_rm}", u_rm_out, rm_v, Z_C2 - 0.24, 2.4, 2.4, 240, (1.0, 0.96, 0.88)))
+            if not (2.2 <= rm_v <= 10.7):
+                specs.append((f"{s_tag}_F2_RmIn_{k_rm}",  u_rm_in,  rm_v, Z_C2 - 0.24, 2.4, 2.4, 240, (1.0, 0.96, 0.88)))
 
     for name, u, v, z, su, sv, energy, col in specs:
         ld = bpy.data.lights.new(f"WILY_Light_{name}", type="AREA")
@@ -2019,7 +2435,7 @@ def main():
     coll["local_coordinates"] = True
     coll["placement_origin_xy_m"] = PLACEMENT_ORIGIN_XY
     coll["coordinate_frame"] = "local; master placement marker supplies XY origin"
-    coll["second_pass_revision"] = "r01"
+    coll["second_pass_revision"] = "r02"
 
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     bpy.ops.file.pack_all()

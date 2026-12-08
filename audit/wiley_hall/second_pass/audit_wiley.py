@@ -9,7 +9,7 @@ from mathutils.bvhtree import BVHTree
 
 ASSET_ID = "wiley_hall"
 BLEND_PATH = f"modular/buildings/{ASSET_ID}.blend"
-AUDIT_OUT = f"audit/{ASSET_ID}/second_pass/audit_r01.json"
+AUDIT_OUT = f"audit/{ASSET_ID}/second_pass/audit_r02.json"
 PLANE_TOL = 0.0060  # strict 6.0 mm matching @verifier-1 exact threshold!
 CX_L = -147.426
 CY_L = 0.030

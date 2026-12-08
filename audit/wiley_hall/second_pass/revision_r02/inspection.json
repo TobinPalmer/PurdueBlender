@@ -1,0 +1,86 @@
+{
+  "asset_id": "wiley_hall",
+  "revision": "r02",
+  "blend_path": "modular/buildings/wiley_hall.blend",
+  "sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+  "audit_sha256_match": true,
+  "exterior_renders": [
+    "ext_01_se_entry_hero.png",
+    "ext_01b_se_entry_hero_close.png",
+    "ext_02_west_north_link.png",
+    "ext_03_west_center.png",
+    "ext_04_west_south.png",
+    "ext_05_sw_oblique.png",
+    "ext_06_se_oblique.png",
+    "ext_07_east_center.png",
+    "ext_08_south_courtyard_commons.png",
+    "ext_09_north_parking_court.png",
+    "ext_10_west_full.png",
+    "ext_11_east_full.png",
+    "ext_12_roof_aerial.png"
+  ],
+  "interior_renders": [
+    "int_01_main_lobby_desk.png",
+    "int_02_south_grand_lounge.png",
+    "int_03_academic_success_center.png",
+    "int_04_kitchenette.png",
+    "int_05_1f_restroom.png",
+    "int_06_se_entry_vestibule.png",
+    "int_07_pot_n_derby_lounge.png",
+    "int_08_central_laundry.png",
+    "int_09_2f_dorm_room.png",
+    "int_10_2f_community_bath.png",
+    "int_11_2f_corridor_and_stair.png",
+    "int_12_nw_tarkington_link.png",
+    "probe_int_01_central_lobby_stair.png",
+    "probe_int_02_kitchenette_sink.png",
+    "probe_int_03_2f_bath_reverse.png",
+    "probe_int_04_2f_dorm_reverse.png",
+    "probe_int_05_2f_east_typical.png"
+  ],
+  "floor_plan_cutaways": [
+    "plan_00_lower_cutaway.png",
+    "plan_01_f1_cutaway.png",
+    "plan_02_f2_cutaway.png",
+    "plan_03_f3_cutaway.png"
+  ],
+  "audit_summary": {
+    "object_count": 238,
+    "mesh_count": 87,
+    "light_count": 150,
+    "verts": 1218660,
+    "faces": 409506,
+    "bounds_local_m": {
+      "x": [
+        -194.9797,
+        -100.612
+      ],
+      "y": [
+        -59.6964,
+        59.7727
+      ],
+      "z": [
+        -1.15,
+        11.06
+      ]
+    },
+    "sat_diff_same_dir": 0,
+    "sat_same_same_dir": 0,
+    "glass_faces": 3172,
+    "blocked_glazing_count": 0,
+    "leaked_objects": [],
+    "cameras": [],
+    "bad_visible_lights": [],
+    "packed_images": [
+      "wiley_bulletin_board.png",
+      "wiley_directory.png",
+      "wiley_lobby_sign.png",
+      "wiley_pot_n_derby_sign.png",
+      "wiley_purdue_art.png",
+      "wiley_welcome_transom.png"
+    ],
+    "unpacked_images": [],
+    "external_libs": [],
+    "external_fonts": []
+  }
+}
