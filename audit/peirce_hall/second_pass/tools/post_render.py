@@ -59,8 +59,32 @@ SHEETS = {
     "west_vs_ortho2005.jpg": [("ORTHO-2005 west lean", SRC / "indiana_gio_2005_ortho_6in_west_lean.jpg"),
                               (rev + " sp west", S / "west.jpg"), (rev + " west_eye_wide", V / "west_eye_wide.jpg")],
 }
+GIT_SRC = WC.parent / "cache" / "peirce_hall" / "scratch" / "git_sources"
+
+
+def materialise(p):
+    """Sparse checkout: other buildings' source files can be missing on disk; read them from git HEAD."""
+    if p.exists():
+        return p
+    try:
+        rel = p.relative_to(WC).as_posix()
+    except ValueError:
+        return p
+    out = GIT_SRC / p.name
+    if out.exists():
+        return out
+    r = subprocess.run(["git", "-C", str(WC), "--no-optional-locks", "show", "HEAD:" + rel], capture_output=True)
+    if r.returncode == 0 and r.stdout:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(r.stdout)
+        print("from git HEAD:", rel, len(r.stdout))
+        return out
+    return p
+
+
 made, skipped = [], []
 for name, items in SHEETS.items():
+    items = [(lab, materialise(p)) for lab, p in items]
     ok = [(lab, p) for lab, p in items if p.exists()]
     miss = [str(p) for lab, p in items if not p.exists()]
     if len(ok) >= 2:

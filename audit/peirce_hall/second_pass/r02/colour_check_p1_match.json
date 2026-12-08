@@ -1,0 +1,118 @@
+{
+ "render": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\peirce_hall\\renders\\r02d_pr\\p1_match.png",
+ "method": "mean of linearised pixels in fixed boxes (fractions of the frame)",
+ "target_wall_mean_srgb": {
+  "R": [
+   161,
+   173
+  ],
+  "G": [
+   97,
+   103
+  ],
+  "B": [
+   82,
+   88
+  ]
+ },
+ "target_source": "P1-ORIG sunlit wall mean, research answer 5 (estimate ranges)",
+ "patches": {
+  "wall_left_pier": {
+   "srgb_of_linear_mean": [
+    167.8,
+    102.2,
+    87.9
+   ],
+   "mean_of_srgb": [
+    167.7,
+    101.7,
+    87.4
+   ],
+   "median_srgb": [
+    168.0,
+    102.0,
+    87.0
+   ]
+  },
+  "wall_between_rows": {
+   "srgb_of_linear_mean": [
+    168.2,
+    102.8,
+    88.5
+   ],
+   "mean_of_srgb": [
+    168.1,
+    102.3,
+    88.1
+   ],
+   "median_srgb": [
+    168.0,
+    102.0,
+    88.0
+   ]
+  },
+  "wall_top_band": {
+   "srgb_of_linear_mean": [
+    168.2,
+    102.8,
+    88.7
+   ],
+   "mean_of_srgb": [
+    168.1,
+    102.4,
+    88.3
+   ],
+   "median_srgb": [
+    168.0,
+    103.0,
+    88.0
+   ]
+  },
+  "wall_right_pier": {
+   "srgb_of_linear_mean": [
+    168.3,
+    103.1,
+    88.9
+   ],
+   "mean_of_srgb": [
+    168.3,
+    102.6,
+    88.4
+   ],
+   "median_srgb": [
+    168.0,
+    103.0,
+    88.0
+   ]
+  },
+  "base_band": {
+   "srgb_of_linear_mean": [
+    186.8,
+    182.0,
+    174.5
+   ],
+   "mean_of_srgb": [
+    167.5,
+    163.4,
+    156.6
+   ],
+   "median_srgb": [
+    207.0,
+    204.0,
+    192.0
+   ]
+  }
+ },
+ "wall_srgb_of_linear_mean": [
+  168.1,
+  102.7,
+  88.5
+ ],
+ "wall_mean_of_srgb": [
+  168.1,
+  102.3,
+  88.0
+ ],
+ "within_target_linear_mean": false,
+ "within_target_srgb_mean": true
+}
