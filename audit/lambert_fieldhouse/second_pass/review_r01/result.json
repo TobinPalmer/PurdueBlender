@@ -1,0 +1,233 @@
+{
+  "building_id": "lambert_fieldhouse",
+  "revision": "r01",
+  "asset_path": "modular/buildings/lambert_fieldhouse.blend",
+  "asset_sha256": "adf67130bfecb53c43bc25f56597db938555d09c77e4a5b7d32828eb868f7c2a",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-08T04:04:00Z",
+  "score": 6.6,
+  "exterior_score": 8.4,
+  "interior_score": 6.6,
+  "max_score": 10,
+  "criteria": {
+    "exterior_massing_and_silhouette": 9.4,
+    "exterior_facade_articulation_and_fenestration": 8.2,
+    "exterior_materials_and_signage": 7.6,
+    "interior_spatial_layout_and_navigation": 7.8,
+    "interior_enclosure_and_finishes": 5.8,
+    "interior_furnishing_and_craft": 6.0,
+    "interior_lighting_and_portability": 9.5,
+    "technical_hygiene_and_zfighting": 10.0
+  },
+  "evidence": {
+    "audit_script": "audit/lambert_fieldhouse/second_pass/review_r01/audit_and_render.py",
+    "geometry_audit": "audit/lambert_fieldhouse/second_pass/review_r01/geometry_audit.json",
+    "scene_name": "Building_lambert_fieldhouse",
+    "collection_name": "Asset_lambert_fieldhouse",
+    "collection_objects": 96,
+    "scene_objects": 96,
+    "stray_objects": 0,
+    "mesh_objects": 6,
+    "light_objects": 90,
+    "camera_objects": 0,
+    "bad_lights": 0,
+    "materials_count": 45,
+    "total_verts": 43836,
+    "total_faces": 29186,
+    "packed_images": [
+      "LAMB_Packed_Heritage_Photo",
+      "LAMB_Packed_Motion_P",
+      "LAMB_Packed_Plaque_Lobby",
+      "LAMB_Packed_Scoreboard",
+      "LAMB_Packed_Spectator_Sign",
+      "LAMB_Packed_Wrestling_Banner"
+    ],
+    "external_images": 0,
+    "external_libraries": 0,
+    "bbox_min": [-51.448, -48.6558, 0.0],
+    "bbox_max": [49.9406, 47.1876, 21.6083],
+    "bbox_size": [101.3886, 95.8434, 21.6083],
+    "visible_true_2d_sat_diff_overlaps": 0,
+    "visible_true_2d_sat_same_overlaps": 0
+  },
+  "reviewed_views": [
+    "audit/lambert_fieldhouse/second_pass/sources/sv_01_south_front_ctr.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_02_south_front_w.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_03_south_front_e.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_05_west_south_wing.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_09_north_center.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_13_east_south_gym.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_15_west_gable_full.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/sv_16_east_gable_full.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/indiana_current_ortho_lamb.jpg",
+    "audit/lambert_fieldhouse/second_pass/sources/wiki_01_interior_1938.jpg",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_01_south_front_stadium.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_02_sw_oblique_matched.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_03_west_gable_spectator.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_04_nw_oblique_north.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_05_ne_north_facade.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_06_east_gable_spectator.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_07_se_oblique_matched.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/ext_08_roof_ortho_matched.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_01_fieldhouse_track_hero.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_02_fieldhouse_infield_east.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_03_south_art_deco_lobby.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_04_blake_wrestling_center.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_05_upper_gymnasium_courts.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_06_biomechanics_lab_l1.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_07_tiled_locker_restroom.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_08_academic_classroom_2f.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_09_headhouse_switchback_stair.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/plan_01_level1_cutaway.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/plan_02_level2_cutaway.png",
+    "audit/lambert_fieldhouse/second_pass/revision_r01/renders/plan_03_level3_cutaway.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_01_south_pavilion_close.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_02_west_spectator_close.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_03_north_nw_close.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_04_se_aerial_roof.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_01_sw_hk_lounge_l1.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_02_2f_pavilion_conf.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_03_3f_west_classroom.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_04_locker_restroom_angle2.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_05_fieldhouse_se_bleacher.png",
+    "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_06_upper_gym_skylights.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "domain": "exterior",
+      "location": "All brick facades (NW/NE/SE corner walls, gables, Headhouse wings)",
+      "summary": "Procedural brick exhibits severe concentric moire/starburst aliasing at oblique angles and washes out to pale pinkish-tan compared to real Purdue dark variegated red-brown brick.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_03_north_nw_close.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_04_se_aerial_roof.png",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_15_west_gable_full.jpg",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_16_east_gable_full.jpg"
+      ],
+      "action": "Darken brick face tones to authentic rich variegated Purdue red-brown with macro Perlin weathering, reduce bright-mortar contrast and edge sharpness to eliminate starburst moire."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "domain": "exterior",
+      "location": "West & East Spectator Entrance Pavilions",
+      "summary": "SPECTATOR'S ENTRANCE plaque is nearly illegible pale cream-on-white; 6 paired entry doors are pure white cottage-grid doors instead of dark charcoal/anodized-grey storefront double doors; lanterns are flat white boxes instead of dark wrought-iron Art Deco cage lanterns; entry stoop lacks multi-step limestone stairs.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_02_west_spectator_close.png",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_15_west_gable_full.jpg",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_16_east_gable_full.jpg"
+      ],
+      "action": "Boost contrast of LAMB_Packed_Spectator_Sign with crisp dark incised lettering; rebuild Spectator doors as dark charcoal aluminum storefronts with narrow glass lites and dark transoms; model dark wrought-iron Art Deco cage lanterns on bronze brackets and stepped limestone entry stairs."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "major",
+      "domain": "exterior",
+      "location": "South Art Deco Entrance Pavilion & South Headhouse Limestone Plinth",
+      "summary": "South limestone foundation plinth omits the recessed grilled basement window wells visible across sv_02 and sv_03; South main entry doors and mullions are bright white on a thin slab rather than dark bronze/charcoal storefronts with dark spandrel panels and stepped limestone landing; interior ceiling troffer strips read visibly floating across the 2F/3F center window glass.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_01_south_pavilion_close.png",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_01_south_front_ctr.jpg",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_02_south_front_w.jpg",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_03_south_front_e.jpg"
+      ],
+      "action": "Add recessed dark grilled basement windows along the South limestone plinth; convert South Pavilion doors, transoms, mullions, and floor spandrel bands to authentic dark bronze/charcoal matching sv_01 with a stepped limestone landing; clear ceiling troffers away from direct 2F/3F window glass sightlines."
+    },
+    {
+      "id": "EXT-4",
+      "severity": "moderate",
+      "domain": "exterior",
+      "location": "North Fieldhouse facade & Headhouse roof skylight monitors",
+      "summary": "All 10 North Fieldhouse dark steel lintel bars float ~0.5 m above the glass-block window heads in mid-brick; North plinth service/garage doors are flush white rectangles; Headhouse roof skylight monitors show open see-through end-wall gaps under their overhanging caps.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_03_north_nw_close.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/ext_04_se_aerial_roof.png",
+        "audit/lambert_fieldhouse/second_pass/sources/sv_09_north_center.jpg"
+      ],
+      "action": "Drop all 10 North steel lintels flush onto the glass-block window heads; detail the North ground service openings with recessed sectional overhead garage door(s) and recessed dark/grey utility double doors; seal all skylight monitor end walls watertight."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "2F/3F South Pavilion rooms, 3F West/East Classrooms, 2F Upper Gym East clerestory wall",
+      "summary": "Raw exterior brick and exterior limestone ashlar are directly exposed indoors across the South wall of the 2F Pavilion Conference Room, around 3F classroom window jambs/heads, and along a horizontal strip beneath the Upper Gym East clerestory; furthermore the 3F West Classroom ribbon window drops straight down to floor level with zero knee wall or sill.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_02_2f_pavilion_conf.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_03_3f_west_classroom.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_06_upper_gym_skylights.png"
+      ],
+      "action": "Line all interior faces of the 2F/3F South Pavilion walls, 3F classroom window reveals, and Upper Gym East clerestory wall with continuous interior drywall/plaster, wood/painted casings, and proper window sills so zero raw exterior brick/limestone appears inside any Headhouse room; raise the 3F classroom window sill to a ~0.95 m interior knee wall."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "Main Fieldhouse Arena South wall scoreboard",
+      "summary": "Steel portal truss frame #4 passes directly through the front face of the South Fieldhouse scoreboard, slicing across the Purdue Track & Field scoreboard lettering.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_01_fieldhouse_track_hero.png",
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_02_fieldhouse_infield_east.png"
+      ],
+      "action": "Reposition or size the South Fieldhouse scoreboard cleanly inside a clear bay between two steel portal frames so zero truss steel intersects the scoreboard; enrich Fieldhouse upper masonry wall texture so it avoids flat dark-brown shading."
+    },
+    {
+      "id": "INT-3",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "2F Upper Gymnasium (courts, basketball goals, ceiling skylights)",
+      "summary": "Linear LED troffer fixtures float in mid-air across the open glass roof skylight shafts; all 4 ceiling-hung basketball backboards are dark opaque black boxes on bare single pipes (no diagonal sway bracing, no clear glass, no shooter's square, no white nets); court lacks 3-point arcs, free-throw circles, center jump circle, and lane hashes; doorway cutouts are un-doored.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_05_upper_gymnasium_courts.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_06_upper_gym_skylights.png"
+      ],
+      "action": "Relocate Upper Gym linear light fixtures onto the solid ceiling soffits or cross-beam sides (zero fixtures floating in open skylight glass); rebuild all 4 hanging basketball goals with structural ceiling mounts, diagonal braces, clear glass backboards w/ white borders & shooter's squares, bright orange rims, and white nets; complete NCAA court markings, gym benches/scorer's table, wall pad seams, and framed double gym doors."
+    },
+    {
+      "id": "INT-4",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "1F Team Locker Room & Tiled Restroom",
+      "summary": "Locker/restroom view is 80% blinding overexposed empty white floor and blank white subway-tile partition wall with a single vanity and no visible lockers, team benches, toilet stalls, toilets, urinals, faucets, or accessories.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_07_tiled_locker_restroom.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_04_locker_restroom_angle2.png"
+      ],
+      "action": "Rework the locker/restroom suite with darker grouted ceramic mosaic floor tile and drains, rows of charcoal/gold vented athletic lockers and wood/steel team benches, partitioned toilet stalls with toilets, wall-hung urinals w/ dividers, detailed vanity faucets/soap/towel dispensers/framed mirrors, and balanced non-blown-out lighting."
+    },
+    {
+      "id": "INT-5",
+      "severity": "major",
+      "domain": "interior",
+      "location": "South Art Deco Lobby, Blake Wrestling Center, Biomechanics Lab, 2F/3F Classrooms & Pavilion Conference Room, Stairwells",
+      "summary": "Headhouse rooms suffer from sparse blocky furnishing and missing architectural trim: plain tan cube reception desk & empty trophy cases in South Lobby; bare un-doored walls & zero wrestling equipment in Blake Wrestling Center; minimal pink floor strip & sparse gray-slab monitors in Biomechanics Lab; long under-supported desks, solid-cube lecterns, blank whiteboards, and missing baseboards/door leaves in 2F/3F classrooms & 2F Pavilion conference room; missing wall-side stair handrail.",
+      "evidence": [
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_03_south_art_deco_lobby.png",
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_04_blake_wrestling_center.png",
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_06_biomechanics_lab_l1.png",
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_08_academic_classroom_2f.png",
+        "audit/lambert_fieldhouse/second_pass/revision_r01/renders/int_09_headhouse_switchback_stair.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_02_2f_pavilion_conf.png",
+        "audit/lambert_fieldhouse/second_pass/review_r01/renders/probe_03_3f_west_classroom.png"
+      ],
+      "action": "Profile the South Lobby reception desk with Art Deco wood/limestone/brass trim & seal, stock all 4 trophy cases with shelves/trophies/framed heritage photos, and add Art Deco terrazzo inlays & benches; equip Blake Wrestling Center with framed doors, vertical wall-pad seams, scoreclock, climbing ropes, pull-up rig & benches; equip Biomechanics Lab with instrumented force plates, motion-capture camera rail/cameras, dual-screen workstations, treadmill & cabinets; upgrade classroom & conference tables/chairs, angled AV lecterns, marker trays/lecture graphics/projectors on whiteboards, wall-side stair handrails, and baseboards/door leaves throughout."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "saved_asset_reopened": true,
+    "asset_sha256_verified": true,
+    "collection_and_bounds_clean": true,
+    "portable_procedural_pbr": true,
+    "zero_external_textures": true,
+    "zero_visible_coplanar_zfighting": true,
+    "native_interior_illumination": true,
+    "zero_raw_exterior_masonry_in_finished_rooms": false,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
