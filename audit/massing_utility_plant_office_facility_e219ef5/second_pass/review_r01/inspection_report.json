@@ -1,0 +1,1712 @@
+{
+  "asset_id": "massing_utility_plant_office_facility_e219ef5",
+  "blend_sha256": "c7933edf2a9ed47778ba94864c6d34dcc117d4ee99ffde711a0f41590a1423eb",
+  "sha256_match": true,
+  "blender_version": "5.3.0",
+  "scene_ok": true,
+  "scenes": [
+    "Building_massing_utility_plant_office_facility_e219ef5"
+  ],
+  "collection_ok": true,
+  "collections": [
+    "Asset_massing_utility_plant_office_facility_e219ef5"
+  ],
+  "stray_root_objects": [],
+  "root_empty_ok": true,
+  "unparented_objects": [],
+  "cameras": [],
+  "font_objects": [],
+  "font_datablocks": [],
+  "curve_datablocks": [],
+  "external_libraries": [],
+  "unpacked_images": [],
+  "packed_images": [
+    {
+      "name": "UPOF_Directory_Map.png",
+      "size": [
+        256,
+        144
+      ]
+    },
+    {
+      "name": "UPOF_SCADA_Map.png",
+      "size": [
+        256,
+        144
+      ]
+    },
+    {
+      "name": "UPOF_SCADA_Trend.png",
+      "size": [
+        256,
+        144
+      ]
+    }
+  ],
+  "light_count": 39,
+  "bad_visible_lights": [],
+  "out_of_bounds_lights": [
+    {
+      "name": "Light_Ext_Entry_10.0",
+      "type": "AREA",
+      "energy": 20.0,
+      "pos": [
+        117.029,
+        -1054.113,
+        3.06
+      ],
+      "uv": [
+        21.41,
+        10.01
+      ],
+      "is_exterior": true
+    },
+    {
+      "name": "Light_Ext_Entry_11.6",
+      "type": "AREA",
+      "energy": 20.0,
+      "pos": [
+        117.021,
+        -1052.523,
+        3.06
+      ],
+      "uv": [
+        21.41,
+        11.6
+      ],
+      "is_exterior": true
+    },
+    {
+      "name": "Light_Ext_Entry_8.4",
+      "type": "AREA",
+      "energy": 20.0,
+      "pos": [
+        117.038,
+        -1055.723,
+        3.06
+      ],
+      "uv": [
+        21.41,
+        8.4
+      ],
+      "is_exterior": true
+    }
+  ],
+  "bounds_world_m": [
+    [
+      95.5425,
+      116.7678
+    ],
+    [
+      -1064.2806,
+      -1040.0612
+    ],
+    [
+      0.0,
+      10.6641
+    ]
+  ],
+  "manifest_bounds_world_m": [
+    [
+      95.5476303100586,
+      116.76724243164062
+    ],
+    [
+      -1064.24072265625,
+      -1040.1005859375
+    ],
+    [
+      0.0,
+      16.0
+    ]
+  ],
+  "bounds_delta_m": {
+    "x_min_diff": -0.0051,
+    "x_max_diff": 0.0006,
+    "y_min_diff": -0.0399,
+    "y_max_diff": 0.0394,
+    "z_min": 0.0,
+    "z_max": 10.6641
+  },
+  "footprint_uv_verified": {
+    "main_u": [
+      0.01,
+      18.0
+    ],
+    "main_v": [
+      0.01,
+      23.9
+    ],
+    "pav_u_max": 21.12,
+    "pav_v": [
+      6.8,
+      13.22
+    ],
+    "roof_top_west_z": 8.042,
+    "roof_top_east_z": 9.618,
+    "pav_top_z": 3.82
+  },
+  "sat_overlaps": {
+    "diff_mat_4mm": 82,
+    "diff_mat_6mm": 82,
+    "cross_obj_same_mat_4mm": 0,
+    "cross_obj_same_mat_6mm": 0,
+    "same_obj_same_mat_4mm": 3,
+    "same_obj_same_mat_6mm": 3
+  },
+  "sat_samples": {
+    "diff_mat": [
+      {
+        "obj1": "UPOF_Exterior_Walls",
+        "mat1": "Ext_Metal_Cladding",
+        "obj2": "UPOF_Interior_Perimeter_Drywall",
+        "mat2": "Int_Drywall",
+        "sep_mm": 0.0,
+        "overlap_cm2": 3.1,
+        "pos": [
+          107.591,
+          -1040.395,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Exterior_Walls",
+        "mat1": "Ext_Metal_Cladding",
+        "obj2": "UPOF_Interior_Perimeter_Drywall",
+        "mat2": "Int_Drywall",
+        "sep_mm": 0.0,
+        "overlap_cm2": 3.1,
+        "pos": [
+          101.767,
+          -1063.947,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 1.05,
+        "pos": [
+          107.498,
+          -1040.522,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.74,
+        "pos": [
+          107.498,
+          -1040.522,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.17,
+        "pos": [
+          107.498,
+          -1040.522,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.19,
+        "pos": [
+          107.498,
+          -1040.522,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 1.54,
+        "pos": [
+          101.859,
+          -1063.82,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 1.28,
+        "pos": [
+          101.859,
+          -1063.82,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.97,
+        "pos": [
+          101.859,
+          -1063.82,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.77,
+        "pos": [
+          101.859,
+          -1063.82,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Perimeter_Drywall",
+        "mat1": "Int_Drywall",
+        "obj2": "UPOF_Interior_Window_Casings",
+        "mat2": "Int_Trim_White",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.18,
+        "pos": [
+          101.859,
+          -1063.82,
+          6.5
+        ]
+      },
+      {
+        "obj1": "UPOF_Interior_Doors_And_Trim",
+        "mat1": "Int_Wood_Maple",
+        "obj2": "UPOF_Interior_Partitions",
+        "mat2": "Int_Drywall",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.56,
+        "pos": [
+          104.743,
+          -1056.846,
+          6.19
+        ]
+      },
+      {
+        "obj1": "UPOF_Exterior_Walls",
+        "mat1": "Ext_Metal_Cladding",
+        "obj2": "UPOF_Interior_Perimeter_Drywall",
+        "mat2": "Int_Drywall",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.41,
+        "pos": [
+          113.077,
+          -1040.365,
+          4.95
+        ]
+      },
+      {
+        "obj1": "UPOF_Exterior_Walls",
+        "mat1": "Ext_Metal_Cladding",
+        "obj2": "UPOF_Interior_Perimeter_Drywall",
+        "mat2": "Int_Drywall",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.4,
+        "pos": [
+          96.233,
+          -1063.978,
+          4.95
+        ]
+      },
+      {
+        "obj1": "UPOF_Structural_Slabs_And_Floors",
+        "mat1": "Int_Floor_Carpet",
+        "obj2": "UPOF_Structural_Slabs_And_Floors",
+        "mat2": "Int_Floor_LobbyTile",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.22,
+        "pos": [
+          100.823,
+          -1048.712,
+          4.032
+        ]
+      }
+    ],
+    "cross_obj_same_mat": [],
+    "same_obj_same_mat": [
+      {
+        "obj1": "UPOF_Structural_Slabs_And_Floors",
+        "mat1": "Int_Floor_LobbyTile",
+        "obj2": "UPOF_Structural_Slabs_And_Floors",
+        "mat2": "Int_Floor_LobbyTile",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.15,
+        "pos": [
+          104.889,
+          -1059.51,
+          0.182
+        ]
+      },
+      {
+        "obj1": "UPOF_Exterior_Walls",
+        "mat1": "Ext_Concrete_Walk",
+        "obj2": "UPOF_Exterior_Walls",
+        "mat2": "Ext_Concrete_Walk",
+        "sep_mm": 0.0,
+        "overlap_cm2": 1.22,
+        "pos": [
+          114.624,
+          -1048.91,
+          0.0
+        ]
+      },
+      {
+        "obj1": "UPOF_Structural_Slabs_And_Floors",
+        "mat1": "Int_Floor_LobbyTile",
+        "obj2": "UPOF_Structural_Slabs_And_Floors",
+        "mat2": "Int_Floor_LobbyTile",
+        "sep_mm": 0.0,
+        "overlap_cm2": 0.15,
+        "pos": [
+          104.889,
+          -1059.51,
+          0.2
+        ]
+      }
+    ]
+  },
+  "interior_protrusions_count": 0,
+  "interior_protrusions_samples": [],
+  "interior_below_f1_slab_count": 0,
+  "interior_below_f1_slab_samples": [],
+  "ext_glazing_panes_checked": 342,
+  "blocked_exterior_glazing_count": 2,
+  "blocked_exterior_glazing_samples": [
+    {
+      "pane_center": [
+        95.885,
+        -1061.007,
+        1.628
+      ],
+      "pane_uv": [
+        0.228,
+        3.232
+      ],
+      "pane_area_m2": 0.963,
+      "hit_count": 4,
+      "sample_hit": {
+        "dir": "-n",
+        "dist_m": 0.197,
+        "hit_obj": "UPOF_Furniture_F1",
+        "hit_mat": "Int_Stainless",
+        "hit_pos": [
+          96.106,
+          -1060.827,
+          1.463
+        ]
+      }
+    },
+    {
+      "pane_center": [
+        95.909,
+        -1061.007,
+        1.628
+      ],
+      "pane_uv": [
+        0.252,
+        3.232
+      ],
+      "pane_area_m2": 0.963,
+      "hit_count": 4,
+      "sample_hit": {
+        "dir": "+n",
+        "dist_m": 0.173,
+        "hit_obj": "UPOF_Furniture_F1",
+        "hit_mat": "Int_Stainless",
+        "hit_pos": [
+          96.107,
+          -1061.006,
+          1.463
+        ]
+      }
+    }
+  ],
+  "exposed_exterior_materials_indoors_count": 1,
+  "exposed_exterior_materials_indoors_samples": [
+    {
+      "light": "L_F2_MechServer",
+      "hit_obj": "UPOF_Furniture_F2",
+      "hit_mat": "Ext_RTU_Galv",
+      "dist_m": 2.5,
+      "hit_pos": [
+        101.657,
+        -1062.558,
+        6.432
+      ]
+    }
+  ],
+  "pbr_summary": {
+    "total": 51,
+    "full_pbr_bump_rough": 41,
+    "partial_pbr": 3,
+    "emissive_or_glass_or_image": 7,
+    "flat_untextured": 0
+  },
+  "pbr_materials": [
+    {
+      "name": "Ext_Concrete_Walk",
+      "used_by": [
+        "UPOF_Exterior_Walls",
+        "UPOF_Roofs_And_HVAC",
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Dark_Bronze",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Exterior_Walls",
+        "UPOF_Furniture_F1",
+        "UPOF_Roofs_And_HVAC",
+        "UPOF_Stairwell"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Limestone_Plinth",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Exterior_Walls",
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Metal_Cladding",
+      "used_by": [
+        "UPOF_Exterior_Walls"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Metal_Rib",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Purdue_Brick",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Exterior_Walls"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_BRICK",
+        "TEX_COORD"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Roof_StandingSeam",
+      "used_by": [
+        "UPOF_Roofs_And_HVAC"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_RTU_Galv",
+      "used_by": [
+        "UPOF_Furniture_F2",
+        "UPOF_Roofs_And_HVAC"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Sign_Gold",
+      "used_by": [
+        "UPOF_Sign_East_Main",
+        "UPOF_Sign_North"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Ext_Soffit_Alum",
+      "used_by": [
+        "UPOF_Roofs_And_HVAC",
+        "UPOF_Sign_East_Sub"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Glazing_Clear",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Glazing",
+        "UPOF_Interior_Glazing"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [],
+      "color_linked": false,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Glazing_Frosted",
+      "used_by": [
+        "UPOF_Glazing"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [],
+      "color_linked": false,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Baseboard",
+      "used_by": [
+        "UPOF_Interior_Doors_And_Trim"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Book_Burgundy",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Book_Gold",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Book_Navy",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Ceiling_ACT",
+      "used_by": [
+        "UPOF_Ceiling_F1",
+        "UPOF_Ceiling_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Chrome",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "partial_pbr",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Counter_Granite",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Door_Oak",
+      "used_by": [
+        "UPOF_Interior_Doors_And_Trim"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Drywall",
+      "used_by": [
+        "UPOF_Interior_Partitions",
+        "UPOF_Interior_Perimeter_Drywall"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Exit_Sign",
+      "used_by": [
+        "UPOF_Interior_Doors_And_Trim"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [],
+      "color_linked": false,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Fabric_Blue",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Fabric_Panel",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Floor_Carpet",
+      "used_by": [
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Floor_Epoxy",
+      "used_by": [
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Floor_LobbyTile",
+      "used_by": [
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Floor_WalkMat",
+      "used_by": [
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Leather_Black",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Luminaire_Lens",
+      "used_by": [
+        "UPOF_Ceiling_F1",
+        "UPOF_Ceiling_F2"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [],
+      "color_linked": false,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Mirror",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "partial_pbr",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Paper_White",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Plant_Leaf",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Plant_Soil",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Plastic_Dark",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Porcelain",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Safety_Red",
+      "used_by": [
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Safety_Yellow",
+      "used_by": [
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Stainless",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2",
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Roofs_And_HVAC",
+        "UPOF_Stairwell"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Stair_Concrete",
+      "used_by": [
+        "UPOF_Stairwell",
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Stall_Partition",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Steel_Painted",
+      "used_by": [
+        "UPOF_Exterior_Trim_Frames",
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2",
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Roofs_And_HVAC",
+        "UPOF_Stairwell"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Tile_RestroomFloor",
+      "used_by": [
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Structural_Slabs_And_Floors"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_BRICK",
+        "TEX_COORD"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Tile_Subway",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Interior_Doors_And_Trim"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_BRICK",
+        "TEX_COORD"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Trim_White",
+      "used_by": [
+        "UPOF_Ceiling_F1",
+        "UPOF_Ceiling_F2",
+        "UPOF_Furniture_F1",
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Interior_Window_Casings"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Whiteboard",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "partial_pbr",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": false
+    },
+    {
+      "name": "Int_Wood_Maple",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2",
+        "UPOF_Interior_Doors_And_Trim",
+        "UPOF_Interior_Window_Casings"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Int_Wood_Walnut",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "full_pbr_bump_rough",
+      "tex_types": [
+        "TEX_COORD",
+        "TEX_NOISE"
+      ],
+      "color_linked": true,
+      "rough_linked": true,
+      "norm_linked": true
+    },
+    {
+      "name": "Tex_Directory_Map",
+      "used_by": [
+        "UPOF_Furniture_F1"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [
+        "TEX_IMAGE"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Tex_SCADA_Map",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [
+        "TEX_IMAGE"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": false
+    },
+    {
+      "name": "Tex_SCADA_Trend",
+      "used_by": [
+        "UPOF_Furniture_F1",
+        "UPOF_Furniture_F2"
+      ],
+      "class": "emissive_or_glass_or_image",
+      "tex_types": [
+        "TEX_IMAGE"
+      ],
+      "color_linked": true,
+      "rough_linked": false,
+      "norm_linked": false
+    }
+  ],
+  "mesh_inventory": [
+    {
+      "name": "UPOF_Ceiling_F1",
+      "verts": 336,
+      "faces": 252,
+      "bounds": [
+        [
+          95.9651,
+          116.3456
+        ],
+        [
+          -1063.8184,
+          -1040.5237
+        ],
+        [
+          3.274,
+          3.34
+        ]
+      ],
+      "materials": [
+        "Int_Ceiling_ACT",
+        "Int_Trim_White",
+        "Int_Luminaire_Lens"
+      ]
+    },
+    {
+      "name": "UPOF_Ceiling_F2",
+      "verts": 248,
+      "faces": 186,
+      "bounds": [
+        [
+          95.9651,
+          113.3922
+        ],
+        [
+          -1063.8184,
+          -1040.5237
+        ],
+        [
+          7.174,
+          7.24
+        ]
+      ],
+      "materials": [
+        "Int_Ceiling_ACT",
+        "Int_Trim_White",
+        "Int_Luminaire_Lens"
+      ]
+    },
+    {
+      "name": "UPOF_Exterior_Trim_Frames",
+      "verts": 8112,
+      "faces": 6040,
+      "bounds": [
+        [
+          95.615,
+          116.6838
+        ],
+        [
+          -1064.186,
+          -1040.1897
+        ],
+        [
+          0.0247,
+          9.4977
+        ]
+      ],
+      "materials": [
+        "Ext_Metal_Rib",
+        "Ext_Dark_Bronze",
+        "Ext_Limestone_Plinth",
+        "Int_Stainless",
+        "Int_Steel_Painted",
+        "Ext_Purdue_Brick"
+      ]
+    },
+    {
+      "name": "UPOF_Exterior_Walls",
+      "verts": 1176,
+      "faces": 882,
+      "bounds": [
+        [
+          95.6146,
+          116.7461
+        ],
+        [
+          -1064.1865,
+          -1040.2422
+        ],
+        [
+          0.0,
+          9.6177
+        ]
+      ],
+      "materials": [
+        "Ext_Limestone_Plinth",
+        "Ext_Purdue_Brick",
+        "Ext_Metal_Cladding",
+        "Ext_Dark_Bronze",
+        "Ext_Concrete_Walk"
+      ]
+    },
+    {
+      "name": "UPOF_Furniture_F1",
+      "verts": 20016,
+      "faces": 13412,
+      "bounds": [
+        [
+          96.1053,
+          116.1533
+        ],
+        [
+          -1063.7275,
+          -1041.8176
+        ],
+        [
+          0.2,
+          2.56
+        ]
+      ],
+      "materials": [
+        "Ext_Dark_Bronze",
+        "Tex_Directory_Map",
+        "Int_Wood_Maple",
+        "Int_Counter_Granite",
+        "Ext_Limestone_Plinth",
+        "Int_Plant_Soil",
+        "Int_Plant_Leaf",
+        "Int_Wood_Walnut",
+        "Int_Plastic_Dark",
+        "Int_Chrome",
+        "Int_Fabric_Blue",
+        "Tex_SCADA_Trend",
+        "Tex_SCADA_Map",
+        "Int_Steel_Painted",
+        "Int_Leather_Black",
+        "Int_Whiteboard",
+        "Int_Stainless",
+        "Int_Porcelain",
+        "Int_Mirror",
+        "Int_Trim_White",
+        "Int_Stall_Partition",
+        "Int_Tile_Subway",
+        "Glazing_Clear",
+        "Int_Fabric_Panel",
+        "Int_Book_Navy",
+        "Int_Book_Gold",
+        "Int_Book_Burgundy",
+        "Int_Paper_White"
+      ]
+    },
+    {
+      "name": "UPOF_Furniture_F2",
+      "verts": 13884,
+      "faces": 9557,
+      "bounds": [
+        [
+          96.6201,
+          113.0517
+        ],
+        [
+          -1063.3596,
+          -1041.3287
+        ],
+        [
+          4.05,
+          7.2
+        ]
+      ],
+      "materials": [
+        "Int_Plastic_Dark",
+        "Tex_SCADA_Map",
+        "Tex_SCADA_Trend",
+        "Int_Steel_Painted",
+        "Int_Stainless",
+        "Int_Chrome",
+        "Int_Leather_Black",
+        "Int_Book_Navy",
+        "Int_Book_Gold",
+        "Int_Book_Burgundy",
+        "Int_Paper_White",
+        "Int_Wood_Maple",
+        "Int_Fabric_Blue",
+        "Int_Safety_Yellow",
+        "Ext_RTU_Galv",
+        "Int_Safety_Red",
+        "Int_Wood_Walnut",
+        "Ext_Limestone_Plinth",
+        "Int_Plant_Soil",
+        "Int_Plant_Leaf",
+        "Int_Whiteboard"
+      ]
+    },
+    {
+      "name": "UPOF_Glazing",
+      "verts": 1368,
+      "faces": 1026,
+      "bounds": [
+        [
+          95.7779,
+          116.5353
+        ],
+        [
+          -1064.0052,
+          -1040.3383
+        ],
+        [
+          0.532,
+          6.443
+        ]
+      ],
+      "materials": [
+        "Glazing_Clear",
+        "Glazing_Frosted"
+      ]
+    },
+    {
+      "name": "UPOF_Interior_Doors_And_Trim",
+      "verts": 3008,
+      "faces": 2256,
+      "bounds": [
+        [
+          95.9087,
+          116.3455
+        ],
+        [
+          -1063.8182,
+          -1040.5238
+        ],
+        [
+          0.2,
+          6.73
+        ]
+      ],
+      "materials": [
+        "Int_Tile_RestroomFloor",
+        "Int_Tile_Subway",
+        "Int_Trim_White",
+        "Int_Baseboard",
+        "Int_Wood_Maple",
+        "Int_Door_Oak",
+        "Int_Stainless",
+        "Int_Steel_Painted",
+        "Int_Exit_Sign"
+      ]
+    },
+    {
+      "name": "UPOF_Interior_Glazing",
+      "verts": 88,
+      "faces": 66,
+      "bounds": [
+        [
+          103.324,
+          108.4738
+        ],
+        [
+          -1059.7784,
+          -1044.2894
+        ],
+        [
+          1.264,
+          5.966
+        ]
+      ],
+      "materials": [
+        "Glazing_Clear"
+      ]
+    },
+    {
+      "name": "UPOF_Interior_Partitions",
+      "verts": 416,
+      "faces": 312,
+      "bounds": [
+        [
+          96.0215,
+          113.3581
+        ],
+        [
+          -1063.799,
+          -1040.5499
+        ],
+        [
+          0.2,
+          7.2
+        ]
+      ],
+      "materials": [
+        "Int_Drywall"
+      ]
+    },
+    {
+      "name": "UPOF_Interior_Perimeter_Drywall",
+      "verts": 928,
+      "faces": 696,
+      "bounds": [
+        [
+          95.8645,
+          116.4462
+        ],
+        [
+          -1063.9189,
+          -1040.4232
+        ],
+        [
+          0.2,
+          7.2
+        ]
+      ],
+      "materials": [
+        "Int_Drywall"
+      ]
+    },
+    {
+      "name": "UPOF_Interior_Window_Casings",
+      "verts": 2808,
+      "faces": 2106,
+      "bounds": [
+        [
+          95.8496,
+          116.4636
+        ],
+        [
+          -1063.9336,
+          -1040.4099
+        ],
+        [
+          0.2,
+          6.575
+        ]
+      ],
+      "materials": [
+        "Int_Trim_White",
+        "Int_Wood_Maple"
+      ]
+    },
+    {
+      "name": "UPOF_Roofs_And_HVAC",
+      "verts": 2720,
+      "faces": 2292,
+      "bounds": [
+        [
+          95.5425,
+          116.7678
+        ],
+        [
+          -1064.2806,
+          -1040.0612
+        ],
+        [
+          0.0,
+          10.6641
+        ]
+      ],
+      "materials": [
+        "Ext_Roof_StandingSeam",
+        "Ext_Dark_Bronze",
+        "Ext_Concrete_Walk",
+        "Ext_Soffit_Alum",
+        "Ext_RTU_Galv",
+        "Int_Steel_Painted",
+        "Int_Stainless"
+      ]
+    },
+    {
+      "name": "UPOF_Sign_East_Main",
+      "verts": 1264,
+      "faces": 860,
+      "bounds": [
+        [
+          116.6558,
+          116.7071
+        ],
+        [
+          -1055.8594,
+          -1052.3562
+        ],
+        [
+          3.4258,
+          3.5938
+        ]
+      ],
+      "materials": [
+        "Ext_Sign_Gold"
+      ]
+    },
+    {
+      "name": "UPOF_Sign_East_Sub",
+      "verts": 1572,
+      "faces": 1131,
+      "bounds": [
+        [
+          116.661,
+          116.7021
+        ],
+        [
+          -1054.9443,
+          -1053.2886
+        ],
+        [
+          3.1937,
+          3.2987
+        ]
+      ],
+      "materials": [
+        "Ext_Soffit_Alum"
+      ]
+    },
+    {
+      "name": "UPOF_Sign_North",
+      "verts": 868,
+      "faces": 611,
+      "bounds": [
+        [
+          114.2238,
+          115.9677
+        ],
+        [
+          -1050.8727,
+          -1050.8311
+        ],
+        [
+          3.3813,
+          3.5143
+        ]
+      ],
+      "materials": [
+        "Ext_Sign_Gold"
+      ]
+    },
+    {
+      "name": "UPOF_Stairwell",
+      "verts": 1076,
+      "faces": 720,
+      "bounds": [
+        [
+          108.5379,
+          113.2809
+        ],
+        [
+          -1050.787,
+          -1046.5306
+        ],
+        [
+          0.2,
+          5.1409
+        ]
+      ],
+      "materials": [
+        "Int_Stair_Concrete",
+        "Ext_Dark_Bronze",
+        "Int_Steel_Painted",
+        "Int_Stainless"
+      ]
+    },
+    {
+      "name": "UPOF_Structural_Slabs_And_Floors",
+      "verts": 216,
+      "faces": 162,
+      "bounds": [
+        [
+          95.9651,
+          116.3456
+        ],
+        [
+          -1063.8184,
+          -1040.5237
+        ],
+        [
+          0.0,
+          4.05
+        ]
+      ],
+      "materials": [
+        "Ext_Concrete_Walk",
+        "Int_Tile_RestroomFloor",
+        "Int_Floor_LobbyTile",
+        "Int_Floor_WalkMat",
+        "Int_Floor_Carpet",
+        "Int_Stair_Concrete",
+        "Int_Floor_Epoxy"
+      ]
+    }
+  ],
+  "audit_seconds": 6.29
+}
