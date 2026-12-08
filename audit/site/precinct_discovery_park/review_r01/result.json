@@ -1,0 +1,59 @@
+{
+  "module_id": "precinct_discovery_park",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_discovery_park.blend",
+  "asset_sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701",
+  "builder_script_sha256": "0eeda80b68d4a97c56db3b501807eb1c9bc19930c624a2fcd442365700efe9f1",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T19:19:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact GIS/OSM coverage across X[-1500.0, -700.0) x Y[-1250.0, -370.0) covering Birck, Bindley, Burton D. Morgan, Convergence, Flex Lab, DLR, Niswonger Aviation, Mann, and the Discovery Park stormwater meadow (1318300766). Independent Blender 5.3 per-vertex audit confirmed 0.0000 m boundary overshoot across all 6 static meshes, 0 OOB instances (2,511/2,511 inside bounds), 0 building-clipping violations across 533 footprints, and clean exclusions against all Wave 1 roads and 20 surface parking lots."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Architectural-grade modern research campus hardscape: 5x5 ft sawcut concrete and exposed-aggregate plazas with rectangular Purdue herringbone brick entry carpets (02, 03, 04, 08), 6 tiered split-face/dressed Bedford limestone seatwall rain gardens (+0.510 m) on flush concrete collars plus building-edge sub-aprons eliminating all green slivers (04, 07), exterior-only walkway brick borders tucked cleanly at Z_WALK - 0.002 m, and a standout Stormwater Retention Pond with reflective water, riprap/cobble shoreline, dark-mulch prairie bank, and exposed-aggregate Overlook Deck (05)."
+    },
+    "vegetation_realism_species_habit_and_canopy": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "2,409/2,409 linked multi-LOD Purdue Arboretum vegetation instances from //../libraries/campus_foliage_library.blend (367 LOD0 hero, 217 LOD1 active core, 242 LOD2 far-SW perimeter, 156 cast-iron tree grates on fully paved plazas, 645 turf mulch rings, 431 rain-garden and 229 pond-prairie ornamental grasses/perennials/ferns, 122 bed-contained shrubs with zero bare-paving orphan shrubs), paired with calibrated lush Midwest turf and 127 mulch beds."
+    },
+    "street_furniture_signage_and_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "102/102 linked Purdue street-furniture instances from //../libraries/campus_props_library.blend: 29 single/double fluted acorn lampposts, 19 modern LED pedestrian bollards lining the pond overlook and plazas (05, 07, 08), 14 teak/limestone and steel-slat benches, 20 Wave5 and U-shape bike racks (03, 08), 4 unobstructed Wayfinding Monoliths (>=4.6 m clearance in 03, 04, 08), 3 Code Blue emergency towers (04), 5 waste/recycling stations, and 8 granite/steel bollards."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Ultra-lean 19,017 static faces (<<150k cap) across 6 merged meshes, 0 duplicated local materials, clean headless Blender 5.3 reopen with forward-slash //../libraries/... read logs for all 3 Wave 0 libraries, 0.0000 m static mesh boundary overshoot, and independent verify_site_module.py 7/7 PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Every single one of the 8 contextual Cycles OPTIX views (01-08) reads like real architectural photography of Purdue Discovery Park District, highlighted by the reflective stormwater pond & prairie overlook (05), Convergence rain garden & glass reflections (04, 07), and Birck/Bindley/Burton Morgan plazas (02, 03, 08)."
+    }
+  },
+  "findings": [
+    "No defects found. First-attempt 10.0/10.0 verification on Wave 3 Precinct #6: exact SHA-256 verified, verify_site_module.py 7/7 PASS (0 errors, 0 warnings), 0.0000 m boundary overshoot across all 6 static meshes, 0 OOB instances, 0 local duplicate materials, and flawless visual photorealism across all 8 contextual Cycles OPTIX views."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "strict_zero_boundary_overshoot": true,
+    "zero_local_duplicate_materials": true,
+    "visual_photorealism_pass": true
+  },
+  "accepted": true
+}
