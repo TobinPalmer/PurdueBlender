@@ -1,6 +1,10 @@
 # Glenwood Cooperative — exterior second pass (#64)
 
-**Research status:** exterior brief prepared with major coverage and dimensional gaps retained; provisional. **Phase:** research only. No Blender asset, builder, placement, or master scene was changed.
+**Research status (updated 2026-12-08):** **Construction-ready exterior dossier** (`mode: exterior_only`), preserving the 2026-10-30 baseline dossier below and extending it in **Part II** with: (1) full 4-side visual coverage (adding SW/NW West-alley views `AXD-SV-SW26`/`NW26`, official cooperative close-ups `GLEN-WEEBLY-S1`/`S2`, 2023 3-inch leaf-off orthophotography `GLEN-ORT-23`, and Esri z20 aerial `GLEN-ESRI-Z20`); (2) LiDAR single/last-return plane & dormer segmentation (`GLEN-LIDAR-18`); (3) calibrated per-face/per-floor opening schedules and architectural profiles; and (4) a concrete discrepancy checklist (`discrepancy_checklist.md`), coverage matrix (`coverage_matrix.md`), viewpoint log (`viewpoint_log.json`), and indexed snapshot set (`audit/massing_house_301841249_f827941/second_pass/reference_index.json`). No Blender asset, builder, placement, or master scene was changed.
+
+---
+
+## Part I — Preserved 2026-10-30 Baseline Research Record
 
 ## Identity, reference condition, and boundary
 
@@ -106,3 +110,148 @@ Preserve the mapped long E–W outline as a plan constraint while keeping porche
 ## Source package
 
 `sources/source_manifest.json` inventories retained bytes with SHA-256, provider, URL or retrieval lead, source/retrieval date, role, limitations, and camera grouping. The four Street View pano IDs each represent one position; saved yaw files are rotations from that point. Exact capture day, camera height and full original Google metadata were not supplied. The City permit file is page 28 of the 255-page August 2024 log; it preserves the cited record, not permit drawings. Research only; no model, builder, placement or master asset was altered.
+
+
+---
+
+## Part II — Construction-Ready Exterior Specification (2026-12-08 Extension)
+
+### II.1 Coordinate Contract, Footprint Decomposition, and `sp_render` Grade Constraint
+
+- **Asset contract (`audit/glenwood_fid794/fresh_open_validation.json`, `audit/tobin_glenwood_master_integration_2026-10-28.json`):**
+  - Asset path: `modular/buildings/massing_house_301841249_f827941.blend`
+  - Scene: `Building_massing_house_301841249_f827941` · Exported collection: `Asset_massing_house_301841249_f827941`
+  - Coordinate frame: **Campus world coordinates** (`+X` east, `+Y` north, `+Z` up; direct-linked massing convention where `AssetRoot`—if added by `sp_kit`—stays at `(0, 0, 0)` identity while mesh vertices reside at `X ∈ [-300.3, -270.4] m`, `Y ∈ [219.0, 232.0] m`, `Z ≥ 0.0 m`). Check whether `AssetRoot` exists in the baseline `.blend` before saving (`fresh_open_validation.json` lists single mesh `House_301841249`; `AGENT_BRIEF.md` §5/§10 rule 9 requires `Asset_massing_house_301841249_f827941` with `AssetRoot` at identity as parent of everything).
+- **Building-aligned local metric frame `(u, v, z)` for layout:**
+  - Origin `(u = 0, v = 0)` at **SW main corner `v1 = (-299.7981, 221.7884) m`**;
+  - **`+u` axis** = Eastward along the South main wall (`v1 → v0`, unit vector `u_hat = (+0.99958, -0.02884)`, azimuth **`91.65°`**, i.e. rotated **`1.65°` clockwise** from cardinal East);
+  - **`+v` axis** = Northward along the West main wall (`v1 → v2`, unit vector `v_hat = (+0.02884, +0.99958)`, azimuth **`1.65°`**);
+  - **`+z` axis** = Elevation above immediate house foundation grade (`z = 0.00 m` corresponds to `z0 = 190.64 m` NAVD88 from 2018 3DEP class-2 ground around the immediate perimeter).
+- **`sp_render.py` Ground-Plane Constraint (`AGENT_BRIEF.md` §1.5 / §1.6):**
+  - In reality, a landscaped grass berm drops **~1.10 m** from the South foundation (`190.64 m` NAVD88) down to the W. 5th St sidewalk (`189.52 m` NAVD88), bridged by a 2-flight concrete stair (`3 + 7 risers`).
+  - **CRITICAL:** `scripts/second_pass/sp_render.py` places `SP_Ground` at the **minimum `Z` of all geometry in `Asset_<id>`**. Do **not** place steps, berm, or foundation geometry below `Z = 0.0 m`, or `SP_Ground` will drop and expose an artificial plinth around the entire house. Keep `Z_min = 0.00 m` at the base of the foundation course (`top of concrete porch deck at Z ≈ +0.59 m`, `3` exterior porch steps descending cleanly to `Z = 0.00 m` at `v ≈ -3.2 m`).
+
+| GIS Vertex | WGS84 `(lon, lat)` | Campus `(X, Y)` m | Building `(u, v)` m | Massing Assignment (`GLEN-ORT-23-OVR`, `GLEN-SV-S26`, `GLEN-SV-NE26`) |
+|---|---|---|---|---|
+| `v1` (SW) | `(-86.9172349, 40.4293974)` | `(-299.798, 221.788)` | `(0.000, 0.000)` | **Main 2.5-story hip-roofed block** SW corner |
+| `v0` (SE main) | `(-86.9169295, 40.4293906)` | `(-273.899, 221.041)` | `(25.910, 0.000)` | **Main 2.5-story block** SE corner (`South wall = 25.910 m`) |
+| `v7` (S step) | `(-86.9169292, 40.4293993)` | `(-273.872, 222.001)` | `(25.910, 0.960)` | Junction of Main East wall & **1-story East sunroom** South wall (`0.960 m` N setback) |
+| `v6` (SE wing) | `(-86.9168960, 40.4293986)` | `(-271.052, 221.920)` | `(28.732, 0.960)` | **1-story East sunroom** SE corner (`projects 2.822 m` East) |
+| `v5` (NE wing) | `(-86.9168933, 40.4294676)` | `(-270.830, 229.591)` | `(28.732, 8.635)` | **1-story East sunroom** NE corner (`East face = 7.675 m`) |
+| `v4` (N step) | `(-86.9169265, 40.4294684)` | `(-273.645, 229.673)` | `(25.915, 8.636)` | Junction of **1-story East sunroom** North wall & Main East wall (`1.052 m` S setback) |
+| `v3` (NE main) | `(-86.9169262, 40.4294778)` | `(-273.615, 230.724)` | `(25.913, 9.688)` | **Main 2.5-story block** NE corner (`East main depth = 9.688 m`) |
+| `v2` (NW) | `(-86.9172316, 40.4294846)` | `(-299.518, 231.474)` | `(0.000, 9.690)` | **Main 2.5-story block** NW corner (`West depth = 9.690 m`, `North wall = 25.913 m`) |
+
+---
+
+### II.2 Measured LiDAR Roof, Wing, Dormer, and Chimney Constraints (`GLEN-LIDAR-18`, `GLEN-ORT-23`)
+
+Filtering the 8,598-point 2018 3DEP COPC crop (`indiana_2018_copc_glenwood_12m_buffer.las`) to **single/last returns (`return_number == number_of_returns`, `n = 1,317` over footprint)** removes multi-return canopy noise and yields direct plane measurements relative to `z0 = 190.641 m` NAVD88 (`audit/massing_house_301841249_f827941/second_pass/sources/lidar_2018_roof_and_sections.jpg`):
+
+| Roof / Mass Element | Plan Extent in `(u, v)` m | Measured Vertical Constraints (`z` above `z0`, `±0.10 m`) | Pitch / Geometry Notes |
+|---|---|---|---|
+| **Main 2.5-Story Hip Roof** | Walls `u ∈ [0.00, 25.91]`, `v ∈ [0.00, 9.69]`; boxed eaves overhang `~0.45–0.55 m` on all 4 sides | Boxed soffit/frieze at wall: **`z = 6.50 m`**; outer fascia/gutter top: **`z = 6.75 m`** (`eave surface z = 6.49 m`); horizontal main ridge: **`z = 10.02 m`** along `v = 4.845 m`, **`u ∈ [4.95, 20.95] m`** (`16.00 m` ridge length) | **4-sided hipped roof** (NO gable ends!). S/N slope `dz/dv = 0.654` (**`33.2°`**, `7.9:12`); E/W hip slope `dz/du = 0.590–0.640` (**`30.5–32.6°`**, `~7.3:12`). |
+| **South West Eyebrow Dormer** | Center **`u = 7.25 m`**, width `~1.45 m` (`u ∈ [6.52, 7.98]`), front wall `v ≈ 0.55 m` | Sill `z ≈ 7.10 m`; arched barrel roof crest **`z = 8.70 m`** (slopes slightly back into South hip) | Curved barrel/segmental-arch roof with white curved crown molding; single arched-head window (`no shutters`). |
+| **South Central Box/Shed Dormer** | **`u ∈ [10.80, 16.40] m`** (`width = 5.60 m`, centered at `u = 13.60 m`, `+0.65 m` E of wall midpoint); front wall **`v ≈ 0.25 m`** | Dormer front eave **`z = 9.03 m`** (overhang to `v = -0.15 m`); shallow shed roof rises to **`z = 9.93 m`** at `v = 4.20 m` (`~12.5°`) | Clad in white horizontal lap siding on front & triangular cheek walls; **2 double-hung 1/1 windows**, each flanked by black shutters. |
+| **South East Eyebrow Dormer** | Center **`u = 19.75 m`**, width `~1.45 m` (`u ∈ [19.02, 20.48]`), front wall `v ≈ 0.55 m` | Sill `z ≈ 7.10 m`; arched barrel roof crest **`z = 8.75 m`** | Identical profile to West eyebrow dormer (`no shutters`). |
+| **North Continuous 3F Shed Dormer** | **`u ∈ [5.20, 21.00] m`** (`width = 15.80 m`, spanning between W & E hip apexes); front wall **`v ≈ 9.45 m`** (`0.24 m` S of North main wall, right behind `v = 10.11 m` 2F gutter) | Dormer front eave **`z = 8.89 m`** (overhang to `v = 9.83 m`); shed roof `h(v) = 11.28 - 0.243·v` (**`13.6°`**, `2.9:12`) meeting main ridge at `z = 10.02 m` | White lap siding on North wall & E/W triangular cheek walls; **6 unshuttered 1/1 windows** grouped in `3` pairs (`2 + 2 + 2`). |
+| **West Hipped Attic Dormer** | **`v ∈ [2.60, 6.70] m`** (`width ~4.10 m`, center `v = 4.65 m`); front wall flush at **`u ≈ 0.00 m`** | Dormer eave **`z = 8.70 m`**; hipped cap rises eastward along `v = 4.65 m` to intersect West hip at `u ≈ 3.95 m, z = 9.85 m` | White lap siding; opens onto **black steel 3F fire-escape balcony** (`AXD-SV-SW26`, `AXD-SV-NW26`). |
+| **1-Story East Sunroom Wing** | Walls `u ∈ [25.91, 28.73] m`, `v ∈ [0.96, 8.64] m`; `~0.42 m` eave overhang | Outer eave **`z = 3.40 m`** on S, E, and N; 3-sided hip roof slopes up to **`z = 4.40 m`** along East 2F wall (`~19.5°`) | Dark charcoal-brown shingles matching main roof; white fascia & corner downspouts. |
+| **Chimney A (Central-East Ridge)** | **`u ∈ [17.75, 18.45] m`**, **`v ∈ [5.05, 5.85] m`** (`~0.75 × 0.80 m` brick stack just N of ridge, `1.35 m` E of box dormer) | Top **`z = 11.03 m`** (`~1.01 m` above main ridge) | Red-brown running-bond brick with thin pale mortar/cap (`GLEN-SV-S26`, `GLEN-ORT-23`). |
+| **Chimney B (East Main Wall)** | 2F breast `u ≈ 25.91 m` (projects `~0.25 m` E), **`v ∈ [3.85, 5.65] m`** (`~1.80 m` wide at 2F); narrows above `z = 6.6 m` to `~0.95 × 0.70 m` stack centered at `v = 4.65 m` | Top **`z = 10.85 m`** (`~4.35 m` above 2F eave!) | Red-brown brick; 2F East face carries the **white-bordered purple inverted-triangle Glenwood crest (`▼`)** (`GLEN-SV-NE26`). |
+
+---
+
+### II.3 Complete Per-Face, Per-Floor Opening Schedules
+
+#### A. South Principal Elevation (`v = 0.00 m`, `u = 0.00 → 25.91 m` West-to-East)
+Calibrated directly on the `v = 0` plane in `GLEN-SV-S26` (`3.49 cm/px` horizontal, `3.46 cm/px` vertical; cross-checked against `GLEN-FSCL-UND` and `GLEN-WEEBLY-S1/S2`):
+- **Vertical datums (`±0.08 m`):** Foundation brick band `z = 0.00..0.48 m` · **1F sills `z = 1.31 m`, heads `z = 3.11 m`** (`height = 1.80 m`) · **2F sills `z = 4.43 m`, heads `z = 5.98 m`** (`height = 1.55 m`) · Boxed white frieze/soffit `z = 6.32..6.50 m` · White K-style gutter `z = 6.50..6.75 m`.
+- **Six aligned vertical bay axes (`Columns 1–6`):**
+
+| Bay Axis | 1st Floor (`z = 1.31..3.11 m`) | 2nd Floor (`z = 4.43..5.98 m`) | 3rd Floor / Roof Slope (`z = 7.10..9.03 m`) | Supporting Views |
+|---|---|---|---|---|
+| **Col 1 (`u ≈ 2.64 m`)** | **`S1-1`**: Paired/2-part window (`glazed u = 1.92..3.31 m`, width `1.39 m`), white trim + flanking **black louvered shutters** (`0.36 m` each). | **`S2-1`**: **Paired double-hung `[1/1][1/1]` window** (`glazed u = 1.99..3.31 m`, width `1.32 m`, center mullion) + **black shutters** (`GLEN-FSCL-UND`). | *(Unbroken hip roof slope)* | `GLEN-FSCL-UND`, `GLEN-SV-S26`, `AXD-SV-SW26` |
+| **Col 2 (`u ≈ 7.73 m`)** | **`S1-2`**: **Tripartite `[1/1|1/1|1/1]` Chicago window** (`frame u = 6.84..8.68 m`, width `1.84 m`: `0.38m + 0.88m + 0.38m` lights + `0.10m` mullions) + **black shutters** (`u = 6.46..6.82` & `8.70..9.06 m`). | **`S2-2`**: Single `1/1` double-hung window (`frame u = 7.21..8.20 m`, width `0.99 m`) + **black shutters** (`0.36 m` each). Small white alarm/sensor box at top-left of left shutter. | **West Eyebrow Dormer (`u = 7.25 m`)**: Round-arched upper sash (`fan/3-pane`) over single lower sash (`width ~0.72 m`, `z ≈ 7.15..8.35 m`), no shutters. | `GLEN-SV-S26`, `GLEN-FSCL-UND` |
+| **Col 3 (`u ≈ 10.89 m`)** | **`S1-3`**: **Tripartite `[1/1|1/1|1/1]` window** (`frame u = 9.98..11.85 m`, width `1.87 m`) + **black shutters** (`left shutter u = 9.60..9.96 m` sits within `~0.5 m` of `S1-2` right shutter, creating a tight double-shutter rhythm). | **`S2-3`**: Single `1/1` double-hung window (`frame u = 10.39..11.34 m`, width `0.95 m`) + **black shutters**. | **Central Box Dormer (`u = 10.80..16.40 m`)**: **2 single `1/1` windows** (`z ≈ 7.45..8.75 m`) centered at **`u ≈ 12.15 m`** and **`u ≈ 15.05 m`**, each flanked by **black shutters**. | `GLEN-SV-S26`, `GLEN-FSCL-UND` |
+| **Col 4 (`u ≈ 15.48 m`)** | **`S1-4`**: **Tripartite `[1/1|1/1|1/1]` window** (`frame u = 14.51..16.45 m`, width `1.94 m`) + **black shutters**. | **`S2-4`**: Single `1/1` double-hung window (`frame u = 14.99..15.98 m`, width `0.99 m`) + **black shutters** (window A/C unit in lower sash in `GLEN-SV-S26`). | *(Covered under E half of Central Box Dormer above)* | `GLEN-SV-S26`, `GLEN-FSCL-UND` |
+| **Col 5 (`u ≈ 19.55 / 19.98 m`)** | **Main Entrance Assembly (`u = 19.01..20.96 m`, center `19.98 m`)**: White **9-lite over 2-panel door** (`~0.96 × 2.10 m`, `z = 0.62..2.72 m`), flanked by **half-glazed paneled sidelights** (`0.32 m` wide each) and topped by a **3-part dark-glazed transom** (`z = 2.82..3.15 m`), framed by **2024 Gable Portico** (`columns u = 18.69, 21.45 m`). | **`S2-5`**: Single `1/1` double-hung window (`frame u = 19.07..20.02 m`, center `19.55 m` — `0.43 m` W of door centerline!) + **black shutters**. | **East Eyebrow Dormer (`u = 19.75 m`)**: Round-arched upper sash over single lower sash (`width ~0.72 m`, `z ≈ 7.15..8.35 m`), no shutters. | `GLEN-SV-S26`, `GLEN-WEEBLY-S1/S2` |
+| **Col 6 (`u ≈ 23.49 m`)** | **`S1-5`**: **Tripartite `[1/1|1/1|1/1]` window** (`frame u = 22.64..24.47 m`, width `1.83 m`) + **black shutters**. Below in brick base (`u ≈ 23.3..24.1 m, z = 0.08..0.40 m`): **1 horizontal 2-pane white basement hopper window**; gray gas meter piping at `u ≈ 22.1 m`. | **`S2-6`**: Single `1/1` double-hung window (`frame u = 22.91..23.93 m`, width `1.02 m`) + **black shutters**. White downspout at `u = 25.85 m` corner. | *(East hip slope + Chimney B rising behind at `u = 25.3 m`)* | `GLEN-SV-S26`, `GLEN-WEEBLY-S1` |
+
+#### B. East Elevation (`1-Story Sunroom Wing u = 28.73 m` + `2nd-Story Main Wall u = 25.91 m`)
+- **1-Story East Sunroom (`v ∈ [0.96, 8.64] m`, foundation `z = 0.00..0.62 m` painted tan-brown block, lap siding `z = 0.62..3.40 m`):**
+  - **South Return Wall (`v = 0.96 m`, `u = 25.91..28.73 m`):** **1 wide 2-light horizontal sliding/casement window** (`u ≈ 26.55..28.15 m`, `z = 1.35..2.75 m`) flanked by **black louvered shutters** (`GLEN-WEEBLY-S1`, `GLEN-AG-25`); low 2-step concrete terrace pad at `u = 25.9..26.9 m`; white downspout at `u = 28.7 m`.
+  - **East Front Wall (`u = 28.73 m`, `v = 0.96..8.64 m` facing N. University St, `GLEN-SV-NE26`):** **Zero shutters**; **2 wide multi-light horizontal sunroom window bands** (`z ≈ 1.35..2.75 m`): South band `v ≈ 1.6..4.1 m` (`3` equal vertical panes) and North band `v ≈ 4.9..7.8 m` (`3` equal vertical panes, white interior curtains). Enclosed `~3.2 m` east by a **`~1.1 m` white vinyl picket patio fence** (`GLEN-SV-NE26`, `GLEN-ORT-23`).
+  - **North Return Wall (`v = 8.64 m`, `u = 25.91..28.73 m`, `GLEN-SV-NE26`):** **1 paired 2-light window** (`u ≈ 26.6..28.0 m`, `z ≈ 1.35..2.75 m`), white trim, **no shutters**.
+- **2nd-Story Main East Wall (`u = 25.91 m`, visible above sunroom roof `z = 4.40..6.50 m`, `GLEN-SV-NE26`, `GLEN-AG-25`):**
+  - **Center (`v = 3.85..5.65 m`):** Projecting **red-brown brick chimney breast** (`~0.25 m` projection) carrying the **inverted triangular Glenwood crest (`▼`, `~1.05 m` wide × `1.05 m` tall, white border, purple interior, white `G` & twin pine trees)** at `z ≈ 4.55..5.60 m`, narrowing above the `z = 6.50 m` eave into the `10.85 m` chimney stack.
+  - **Flanking Bays:** **South-East 2F window (`v ≈ 2.0..3.1 m`)** and **North-East 2F window (`v ≈ 6.3..7.5 m`)**, each a wide `1/1` double-hung sash (`z = 4.43..5.98 m`) flanked by **black louvered shutters**.
+
+#### C. North Rear Elevation (`v = 9.69 m`, `u = 25.91 → 0.00 m` East-to-West, `GLEN-SV-NE26`, `GLEN-ORT-23`)
+- **Zero shutters** anywhere on North 1F, 2F, or 3F. Red-brown brick foundation band (`z = 0.00..0.52 m`) protected by `~6` yellow steel pipe bollards along the parking lot edge.
+- **1st Floor (`z = 1.31..3.11 m`, East-to-West):**
+  1. `N1-1` (`u ≈ 23.0 m`): **Wide tripartite `[1/1|1/1|1/1]` window** (unshuttered, white frame).
+  2. `N1-2` (`u ≈ 19.2 m`): **Wide tripartite `[1/1|1/1|1/1]` window** (unshuttered).
+  3. `N1-3` (`u ≈ 15.8 m`): Single `1/1` double-hung window; vertical utility conduits/meter cluster just west at `u ≈ 14.3 m`.
+  4. `N1-4` (`u ≈ 12.4 m`): Single `1/1` window.
+  5. **North Rear Entry (`u ≈ 9.8 m`)**: Single white pedestrian door (`~0.95 × 2.10 m`) sheltered by a **small projecting white gabled/bracketed hood canopy** at `z ≈ 2.85 m`.
+  6. `N1-5` (`u ≈ 7.0 m`): Single `1/1` window; westmost `u = 0..5.5 m` appears blank white lap siding (`AXD-SV-NW26`).
+- **2nd Floor (`z = 4.43..5.98 m`, East-to-West):** **6 single `1/1` double-hung windows** aligned at `u ≈ 23.0, 19.2, 15.8, 12.4, 9.8, 6.8 m` (westmost `u = 0..5 m` foreshortened/blank). Continuous white boxed 2F eave & gutter (`z = 6.50 m`, overhanging to `v = 10.11 m`).
+- **3rd Floor — Continuous North Shed Dormer (`v = 9.45 m`, `u = 21.00 → 5.20 m`, `z = 6.65..8.89 m`):** **6 unshuttered `1/1` windows arranged in 3 distinct pairs (`2 + 2 + 2`)**: East pair (`u ≈ 19.6, 18.2 m`), Center pair (`u ≈ 13.6, 12.1 m`), and West pair (`u ≈ 8.2, 6.7 m`).
+
+#### D. West Alley Elevation (`u = 0.00 m`, `v = 0.00 → 9.69 m` South-to-North, `AXD-SV-SW26`, `AXD-SV-NW26`)
+- **Foundation (`z = 0.00..0.60 m`):** Painted tan/gray-brown masonry band above grass strip and concrete alley curb; gray utility/HVAC enclosure near `v ≈ 5.5..7.5 m`.
+- **1st & 2nd Floors (`z = 0.60..6.50 m`):** White horizontal lap siding, **no shutters**. North bay (`v ≈ 6.5..8.5 m`) is **blank at 1F** and has **1 single `1/1` window at 2F (`v ≈ 7.3 m, z = 4.43..5.98 m`)** (`AXD-SV-NW26`). Center/south bays (`v ≈ 1.5..6.0 m`) are partly screened by an ornamental tree and steel fire-escape structure (`1` egress door/window at 2F landing `v ≈ 4.8 m` estimated from stair geometry).
+- **3rd Floor West Hipped Dormer & Steel Fire Escape (`v = 2.60..6.70 m`):** Flush white-sided dormer (`eave z = 8.70 m`) with central egress door/window opening onto a **black painted structural steel external fire escape** (`projecting ~1.1 m` west to `u = -1.1 m`, supported on vertical steel posts, X-braced iron railings at 3F balcony `z ≈ 6.7 m`, steel stair flights descending southward/downward to 2F landing `z ≈ 3.6 m` and north-westward to grade).
+
+---
+
+### II.4 Defining Architectural Profiles and Geometric Depths
+
+1. **Current 2024 South Entrance Portico (`GLEN-SV-S26`, `GLEN-PERMIT-24`, `GLEN-WEEBLY-S1/S2`):**
+   - **Plan & Projection:** Centered at `u = 20.07 m`; concrete deck spans `u ≈ 18.25..21.85 m` (`3.60 m` wide) and projects `~2.05 m` south (`v = 0.00 → -2.05 m`), top at `z = 0.59 m`.
+   - **Columns & Pilasters:** **2 round white Tuscan columns** (`shaft diameter ~0.28 m`, square plinth base `0.40 × 0.40 × 0.14 m`, molded capital/abacus `0.38 × 0.38 m`) centered at `u = 18.69 m` and `u = 21.45 m`, `v = -1.78 m` (`2.76 m` center-to-center). Matched against `v = 0` wall by **2 flat fluted/molded white pilasters** (`0.24 m` wide × `0.06 m` deep); vertical black numerals **`5 0 3`** mounted on the west pilaster, black carriage lantern at `u = 18.42 m, z = 2.45 m`, white post mailbox at `u = 18.65 m, v = -2.25 m`.
+   - **Gable Roof over Barrel-Vaulted Soffit (Signature Profile):** Outer roof is a crisp **triangular gable** (`overall eave span ~3.65 m`, `eave z = 3.60 m`, `ridge peak z = 4.74 m`, pitch `~32°`, dark charcoal-brown asphalt shingles, white molded rake cornice with classical **eave returns** `~0.35 m` inward on both sides, white gutter on west eave + white downspout down west pilaster edge). Beneath the triangular rake, the **portico ceiling/tympanum is cut out as a smooth white segmental barrel arch** (`springing at z = 3.60 m`, crown at `z ≈ 4.18 m`), with `1` warm-white recessed circular downlight at the vault center. **Do not include the superseded 2023 purple `Glenwood` plaque on the portico.**
+   - **Steps & Black Wrought-Iron Railings:** Under the `Z ≥ 0.00 m` `sp_render` constraint, model the **3 concrete risers** descending south from the `z = 0.59 m` porch deck to `z = 0.00 m` (`v = -2.05 → -3.15 m`, width `~1.95 m`), with **black painted square-tube wrought-iron picket handrails** (`height ~0.90 m`, `0.10 m` picket spacing, `0.05 m` newel posts) flanking/stepping down the west side (`GLEN-SV-S26`).
+2. **Arched Eyebrow Dormers vs. Central Shed/Box Dormer (`GLEN-SV-S26`, `GLEN-FSCL-UND`):**
+   - **Eyebrow Dormers (`u = 7.25 m` & `19.75 m`):** Cheek walls clad in narrow white horizontal lap siding; semicircular barrel roof (`radius ~0.72 m`) wrapped in dark shingles with a bold projecting **white curved crown-molded architrave (`~0.12 m` face × `0.10 m` projection)** and short horizontal eave ears (`~0.12 m` each side). Window inside is round-headed (`fan/3-pane arched upper sash` over `1-pane lower sash`, white casing, recessed `~0.08 m`, **no shutters**).
+   - **Central Box Dormer (`u = 10.80..16.40 m`):** Rectangular front wall (`5.60 m` wide, white lap siding, white corner boards `0.11 m` wide), boxed white eave (`z = 9.03 m`, `0.35 m` overhang), `2` single `1/1` windows (`0.98 × 1.30 m`) with **black louvered shutters**.
+3. **Lap Siding, Trim, Windows & Shutters (`GLEN-FSCL-UND`, `GLEN-WEEBLY-S2`):**
+   - **Clapboard / Lap Siding:** Very regular **`~0.19 m` (`7.5 in`) weather exposure** (`~29–30` courses between `z = 0.48 m` foundation top and `z = 6.32 m` frieze board), crisp `~0.015 m` bottom shadow lip. White corner boards (`0.11 m`) and continuous white frieze board (`0.18 m`) under `0.45–0.55 m` horizontal boxed soffits.
+   - **Windows & Shutters:** Exterior white casings (`0.09 m` wide × `0.03 m` proud of siding), projecting sloped white sills (`0.05 m` thick × `0.06 m` projection), glass recessed `~0.07 m` behind outer casing plane, central horizontal meeting rail (`0.045 m`). Shutters (`0.36 m` wide × `0.035 m` thick, mounted on South 1F/2F/box-dormer, East 2F, and East 1F South return **only**) have outer stiles/rails framing subtle horizontal louvers.
+
+---
+
+### II.5 Multi-View Material and Color Comparison
+
+Unkown/uncalibrated photographic sRGB values vary with sky illumination; compare across overcast (`GLEN-SV-S26`, `GLEN-SV-NE26`), direct summer sun (`GLEN-SV-S23`, `GLEN-FSCL-UND`), and close daylight (`GLEN-WEEBLY-S1/S2`) to separate intrinsic material albedo from lighting:
+
+| Material Zone | Overcast Apr 2026 (`SV-S26`, `SV-NE26`) | Direct Sun (`SV-S23`, `FSCL-UND`, `WEEBLY`) | Recommended Linear / Procedural Target (Estimate) |
+|---|---|---|---|
+| **Horizontal Lap Siding** | Cool off-white / pale warm gray (`sRGB ~215, 217, 214`) | Crisp warm off-white (`sRGB ~238, 238, 233`), distinct from pure-white trim only by shadow lines | Matte/satin painted off-white (`linear RGB ~0.76, 0.76, 0.73`, roughness `0.62`), `0.19 m` horizontal bevel/lap geometry or normal profile |
+| **Exterior Trim, Columns, Doors & Gutters** | Bright neutral white (`sRGB ~228, 230, 228`) | Clean semi-gloss white (`sRGB ~246, 246, 244`) | Semi-gloss white (`linear RGB ~0.84, 0.84, 0.82`, roughness `0.42`) |
+| **Louvered Shutters & Iron Railings** | Charcoal-black (`sRGB ~36, 39, 41`), iron rails slightly glossier | Deep matte charcoal-black (`sRGB ~32, 36, 38`, subtle dark-slate/forest undertone in `WEEBLY-S1`) | Shutters: satin near-black (`linear RGB ~0.022, 0.025, 0.027`, roughness `0.55`); Iron rails/fire escape: painted black metal (`roughness 0.38, metallic 0.25`) |
+| **Asphalt Shingle Roofs (Main, Dormers, Sunroom, Portico)** | Medium-dark neutral weathered gray (`sRGB ~105, 107, 106`) | Warm weathered charcoal-brown gray (`sRGB ~118, 115, 110`); **never blue!** | Granular weathered charcoal-taupe (`linear RGB ~0.14, 0.135, 0.128`, roughness `0.86`, fine shingle tab/granule variation; replace baseline's blue-gray roof) |
+| **Brick Chimneys & S/N Foundation Course** | Variegated dark russet / red-brown (`sRGB ~112, 74, 62`) | Classic Purdue red-brown running-bond brick (`sRGB ~128, 72, 56`) with gray-buff mortar (`WEEBLY-S1`) | Running-bond red-brown brick (`linear RGB ~0.20, 0.075, 0.052`, mortar `~0.38, 0.36, 0.32`, roughness `0.84`) |
+| **East Sunroom & West Wall Foundation** | Painted tan / warm gray-taupe CMU/parge (`sRGB ~132, 122, 108`) | Warm tan-gray masonry (`AG-25`, `AXD-SV-SW26`) | Painted warm gray-tan masonry (`linear RGB ~0.24, 0.20, 0.16`, roughness `0.82`) |
+| **East Chimney Glenwood Crest (`▼`)** | Royal/plum purple field (`sRGB ~88, 66, 118`) + crisp white border & `G`/trees | Matches cooperative purple on historic sign (`WEEBLY-S2`) | Purple painted panel (`linear RGB ~0.10, 0.05, 0.18`, roughness `0.50`) + white trim border & relief |
+| **Window Glazing & Interior Backing** | Dark reflective sky-gray upper sash; pale white blinds/curtains visible behind several lower/1F sashes | Dark tinted reflection (`sRGB ~35, 48, 56`) with faint white sheer curtains in 1F tripartite & sunroom windows | Reflective architectural glass (`IOR 1.50, roughness 0.06, low transmission/dark interior backing` + subtle pale curtain/blind planes behind 1F/2F windows so no black voids or slab intersections show) |
+
+---
+
+### II.6 Interior Evidence Status (`mode: exterior_only`)
+
+- **Public interior evidence:** Exhaustive checks of Purdue GIS (`Floorplans: G:\GIS\web_pages\html_pages\SOGL.html` is an internal-only campus path, not publicly hosted), Purdue FSCL, Purdue e-Archives, City of West Lafayette permit logs, and Glenwood's official Weebly site found **zero public floor plans or interior room photographs** (`GLEN-WEEBLY` contains member/yard photos only).
+- **Current asset interior (`audit/glenwood_fid794/build_glenwood.py` L175–210):** Contains **schematic placeholder** geometry (`Schematic_Ground_Floor` at `z = 0.22 m`, `Schematic_Second_Floor` at `z = 3.28 m`, generic partitions, 11-step stair, and simple block tables/beds/chairs joined into `House_301841249`), corresponding to `interior_status.level = "placeholder"` (or `"partial"` schematic, unverified).
+- **Rule for modeler (`AGENT_BRIEF.md` §1.6):** Do not research or build new interior rooms. Preserve/carry over the existing schematic interior objects (moving/trimming any partition or slab that would clip the new `2.82 m` 1-story East sunroom roof or cut across the calibrated `z = 1.31..3.11 m` 1F and `z = 4.43..5.98 m` 2F windows; `z = 3.28 m` 2F slab clears both `3.11 m` 1F heads and `4.43 m` 2F sills cleanly!), and add a `z ≈ 6.35 m` attic floor slab / backing behind the 3F South/North/West dormer windows so no hollow roof voids show through glazing.
+
+---
+
+### II.7 Residual Gaps and Explicit Uncertainties (Post-2026-12-08 Pass)
+
+All high-impact massing, compass-orientation, roof-type, dormer-count, chimney, and East/North/South facade gaps from the 2026-10-30 dossier have been resolved. Remaining bounded uncertainties to document honestly:
+
+1. **Lower/Middle Center of West Alley Wall (`u = 0.00 m, v ≈ 1.5..6.0 m`, `z = 0.6..6.0 m`):** Partially screened in `AXD-SV-SW26` by a flowering ornamental tree and in `AXD-SV-NW26` by distance (`~39 m`) and a parked pickup truck. At least `1` egress opening at the 2F steel fire-escape landing (`v ≈ 4.8 m`) is inferred from the fire-escape stair geometry; whether an additional 1F or south-half 2F window exists behind the tree crown is unverified.
+2. **Exact Westmost 5 m of North Main Wall (`v = 9.69 m, u = 0.0..5.5 m`):** Steep oblique foreshortening in `GLEN-SV-NE26` (`~12°` grazing angle at far west end) confirms white horizontal siding and no projecting wings, and `AXD-SV-NW26` shows the NW corner; exact spacing of the westernmost `N1-5` / `N2-6` bays has `±0.5 m` horizontal uncertainty.
+3. **2024 Portico As-Built Depth (`v` projection):** `GLEN-PERMIT-24` has no published architectural drawings, and `GLEN-ORT-23` / `GLEN-LIDAR-18` predate August 2024. Width (`u = 18.25..21.85 m`) and heights (`deck z = 0.59 m, eave z = 3.60 m, peak z = 4.74 m`) are calibrated on the `v = 0` plane (`±0.10 m`), while southward projection (`~1.95–2.10 m`) is estimated from oblique column/deck perspective and preserved concrete pad footprint (`±0.25 m`).
+4. **Site Berm Truncation Below `Z = 0.00 m`:** The real `-1.10 m` grass berm drop and lower 7-riser sidewalk stair along W. 5th St lie below the house foundation datum and are intentionally omitted below `Z = 0.00 m` due to the shared `sp_render.py` ground-plane constraint (`AGENT_BRIEF.md` §1.5).
