@@ -1,6 +1,22 @@
 # AGAD second pass: handoff (Opus modeler 85b3a03a)
 
-Updated 2026-12-07 20:27 EST. Read this file and `status.json` to resume after a restart.
+Updated 2026-12-07 21:30 EST. Read this file and `status.json` to resume after a restart.
+
+## RESUMED (21:21 EST, coordinator UNPAUSE 02:21Z)
+- **Queued (main lane), re-queue both if a restart kills them:**
+  1. r01 chain B (task-1568, queued 21:22, position 11): same command as in PAUSED below.
+  2. r02 chain AB (task-1647, queued 21:28, position 25): build + part A + part B in ONE job (new part `AB` in
+     `agad_chain.py`, 21:30):
+     `python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python "<abs>/audit/agricultural_administration_building/second_pass/tools/agad_chain.py" -- r02 AB --pin "<abs cache>/agricultural_administration_building/tmp/r02_builder.pin"`
+  - If r02 AB dies after its build step, do NOT rerun AB (it re-saves the asset): run `-- r02 B` instead.
+- **r02 is FROZEN** (21:26): `_r02.py` sha256 `11c24ecd...` (full hash in status.json and the pin). Express dry
+  runs passed: probe_build_dryrun (20 objects, r01 bounds, footprint 1.5e-6 m), chain A/B/AB `--dry`, errors [].
+  Never edit `_r02.py`; new work goes into the main builder as r03.
+- **r01 review views checked** (21:25): no new defects; see change_log r02.
+- **Research:** request 3 re-sent as one consolidated message at 21:23; coordinator told `RR-PENDING ... 3`
+  (research leads are asleep and only the coordinator wakes them). Answers go into r03.
+- **Next:** when r01 B finishes: sheets, change_log r01, status in_review, commit, primary review of r01 (while
+  r02 AB waits). Then fold the review findings and research answers into r03 in the main builder.
 
 ## PAUSED (20:26 EST, coordinator request: user asked to halve running agents)
 - **r01 chain A FINISHED during the pause** (20:30:41 EST, errors []; steps build, matched_cameras and review_views_A all ok). The 7 review views (N/S/E/W/NE/NW/SE), `inspection.json` and `render_settings_partA.json` are in `r01/` and were committed as bookkeeping only. Nobody has looked at them yet.

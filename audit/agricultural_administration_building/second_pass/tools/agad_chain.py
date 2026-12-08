@@ -2,7 +2,8 @@
 
 Brief section 4: dependent steps run in ONE job.  Usage (absolute paths):
   python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building \
-      --no-quick --timeout 14400 --wait 36000 -- --python <abs agad_chain.py> -- <rev> <A|B> [--builder-sha S | --pin F] [--dry]
+      --no-quick --timeout 14400 --wait 36000 -- --python <abs agad_chain.py> -- <rev> <A|B|AB> [--builder-sha S | --pin F] [--dry]
+Part AB (added 21:30 EST): part A, then part B in the same job if the build step succeeded.
 
 Part A: check the frozen builder modular/buildings/build_agricultural_administration_building_second_pass_<rev>.py
         against --builder-sha, run its main(save=True) (the ONLY asset save), copy the asset to
@@ -374,10 +375,11 @@ class Chain:
     def run_a(self):
         ok, _ = self.step('build', self.build)
         if not ok:
-            return
+            return False
         blend = ASSET if self.dry else self.blend
         self.step('matched_cameras', self.matched, blend)
         self.step('review_views_A', self.review, blend, PART_A_VIEWS, self.out, None, 'partA')
+        return True
 
     def run_b(self):
         need = [v for v in ('eye_east', 'eye_west') if not os.path.exists(os.path.join(BASELINE_OUT, v + '.png'))]
@@ -410,8 +412,13 @@ def main():
         ch.run_a()
     elif part == 'B':
         ch.run_b()
+    elif part == 'AB':
+        # 21:30 EST: one job for a whole revision (brief 4: dependent steps in one job). Part B only runs if
+        # the build step succeeded; it then finds <rev>/build_record.json and the cache copy written by part A.
+        if ch.run_a():
+            ch.run_b()
     else:
-        raise SystemExit('part must be A or B')
+        raise SystemExit('part must be A, B or AB')
     ch.prog['finished'] = time.strftime('%Y-%m-%dT%H:%M:%S')
     ch.save_prog()
     print('AGAD_CHAIN done part=%s dry=%s errors=%s' % (part, dry, ch.prog['errors']), flush=True)

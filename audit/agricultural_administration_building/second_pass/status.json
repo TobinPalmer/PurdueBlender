@@ -39,19 +39,25 @@
   ],
   "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba"
  },
- "phase": "paused",
+ "phase": "r01_B_and_r02_AB_queued",
  "current_revision": "r01",
  "current_asset_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
  "r01_builder_sha256": "7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b",
  "pending_jobs": [
-  "r01 chain A FINISHED 20:30:41 EST during the pause (allowed by the coordinator): errors [], steps build/matched_cameras/review_views_A ok; 7 review views + inspection.json + render_settings_partA.json committed (bookkeeping only, not yet viewed)",
-  "r01 chain B: KILLED by the modeler at ~20:22 EST for the pause (coordinator: cancel queued jobs). The wrapper log showed only queue lines, but the Blender log (.git/next30/logs/blender_agricultural_administration_building_20261207_195912_21940.log) shows it got a slot at 20:17:58 and saved baseline eye_east at ~20:21 (baseline_next30/_eye_ew/, not moved up); so it was already rendering when killed. RE-QUEUE ON RESUME: run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python <abs agad_chain.py> -- r01 B"
+  "r01 chain B: re-queued 21:22 EST (task-1568, main lane, position 11 of 11 at submit)",
+  "r02 chain AB (build + part A + part B in one job, --pin r02_builder.pin): queued 21:28 EST (task-1647, main lane, position 25 of 25 at submit). A first r02 chain A submit (21:26, position 26) was cancelled before it started, in favour of the single AB job"
  ],
  "builder_dry_runs": [
   "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
   "express-lane in-memory builds 18:28-18:35 EST (r01 frozen 5a077197, superseded): 20 objects, footprint ring exact, bounds unchanged; inscription orientation checked from exported vertices",
   "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north",
-  "express-lane chain A --pin --dry 19:59 EST (r01 re-frozen with the WIP of edef91d1, sha 7237d468): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839, z 0..21.8"
+  "express-lane chain A --pin --dry 19:59 EST (r01 re-frozen with the WIP of edef91d1, sha 7237d468): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839, z 0..21.8",
+  {
+   "rev": "r02",
+   "at": "2026-12-07T21:25-21:28 EST",
+   "probe_build_dryrun": "ok, 20 objects, bounds [-34.4799,-25.8857,0]..[29.5767,16.8839,21.8], footprint 1.5e-6 m, 24 ring verts",
+   "chain_dry": "A (pin) ok, B ok, AB (pin) ok, errors []"
+  }
  ],
  "research_requests": [
   "REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum, (c) modillions 0.30 @ 0.60, (d) pediment width",
@@ -71,7 +77,7 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-08T01:31:24Z",
+ "updated_at": "2026-12-08T02:28:09Z",
  "chain_fixes": [
   "19:11 EST agad_chain.py matched(): Blender camera shift = -fit shift (proof: tools/probe_shift_sign.py express job, cache tmp/probe_shift_sign.json); chain A dry rerun (pin bd7c13b3) errors [] with blender_shift_xy recorded"
  ],
@@ -82,7 +88,15 @@
  "paused": {
   "at": "2026-12-07T20:26 EST",
   "by": "coordinator caedf53d (user request to halve running agents), messages 01:21Z and 01:23Z",
-  "resume_point": "see HANDOFF.md section PAUSED: (1) view the committed r01 review views; (2) re-queue r01 chain B; (3) sheets + change_log + primary review r01; (4) r02 from the committed main-builder WIP plus review and research answers"
+  "resume_point": "see HANDOFF.md section PAUSED: (1) view the committed r01 review views; (2) re-queue r01 chain B; (3) sheets + change_log + primary review r01; (4) r02 from the committed main-builder WIP plus review and research answers",
+  "resumed_at": "2026-12-07T21:22 EST",
+  "resumed_by": "coordinator caedf53d UNPAUSE message 02:21Z (user: run as many as the laptop safely handles)"
  },
- "r02_wip": "main builder, committed for the pause, not frozen, no dry run yet: REV r02; scene engine Cycles/CPU; pair centre strip 0.16->0.36 and main-window frames 0.065->0.11 (S07 profiles); glass Fresnel IOR 2.1->3.0, tint 0.5->0.8; cream blinds more frequent (non-overlapping); roof base colour (0.40,0.125,0.085)->(0.48,0.15,0.10) (dossier #B86B58). Details: change_log r02"
+ "r02_wip": {
+  "frozen": "2026-12-07T21:26 EST",
+  "builder": "modular/buildings/build_agricultural_administration_building_second_pass_r02.py",
+  "pin": "cache/agricultural_administration_building/tmp/r02_builder.pin",
+  "changes": "pair centre strip 0.36, main frames 0.11, lighter reflective glass, more cream blinds, roof #B86B58, darker 0.09 seam band, scene Cycles/CPU (change_log r02)"
+ },
+ "r02_builder_sha256": "11c24ecdd471087de694334742defb302f46a8065a80e9f726698b51563c63de"
 }

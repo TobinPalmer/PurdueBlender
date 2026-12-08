@@ -254,3 +254,12 @@ Only in the main builder so far (REV 'r02'). Findings from the r01 review are ad
     (x 560–640, y 118–148 at 1000 px). Part of the gap is lighting: `sp_render`'s sun stands south-east at 40°
     elevation, so the north slope gets cos ≈ 0.12, while the May-noon sun in S03 gives about 0.45.
   - The base colour moves only to the dossier value. It is not pushed to the photo brightness.
+- **Roof seams:** the seam band widens from 0.075 to 0.09 of the 0.42 m pitch (0.038 m) and is now darker than the
+  pan (base x0.72; it was a x1.18 highlight). The bump is unchanged.
+  - Method: in S09 the standing seams read as dark vertical lines about 19 px apart. At the dossier's S09 scale of
+    42.4 px/m (modillions, same depth as the lower roof) that is 0.45 m, which matches the 0.42 m pitch. So in the
+    photos the shadowed side of the rib is what reads, not a highlight. In the r01 review views the light seams
+    barely show (4x crop of `r01/south.png`, roof band).
+- **r01 review views checked (21:25 EST, all 7 at full frame plus 4x/5x crops of the roof):** no new geometry
+  defects. Rooftop items (white hatch and curb, dark stack and caps) match the evidence in the `vents()` docstring.
+  The open gaps are the ones listed above (dark glass, narrow centre strip, few blinds, roof tone).

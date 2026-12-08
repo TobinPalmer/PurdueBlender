@@ -267,10 +267,12 @@ def mat_seam(name, rgb, pitch=0.42):
     sp = nt.nodes.new('ShaderNodeSeparateXYZ')
     dv = nt.nodes.new('ShaderNodeMath'); dv.operation = 'DIVIDE'; dv.inputs[1].default_value = pitch
     fr = nt.nodes.new('ShaderNodeMath'); fr.operation = 'FRACT'
-    lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.075
+    # r02: seam band 0.075 -> 0.09 of the pitch and DARKER than the pan (x0.72, was x1.18): S09 shows the seams as
+    # dark lines ~19 px apart (= 0.45 m at the dossier's 42.4 px/m), i.e. the shadowed rib side reads, not a highlight
+    lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.09
     mixc = nt.nodes.new('ShaderNodeMix'); mixc.data_type = 'RGBA'
     mixc.inputs[6].default_value = (*rgb, 1)
-    mixc.inputs[7].default_value = (*(c * 1.18 for c in rgb), 1)
+    mixc.inputs[7].default_value = (*(c * 0.72 for c in rgb), 1)
     bump = nt.nodes.new('ShaderNodeBump')
     bump.inputs['Strength'].default_value = 0.6
     bump.inputs['Distance'].default_value = 0.03
