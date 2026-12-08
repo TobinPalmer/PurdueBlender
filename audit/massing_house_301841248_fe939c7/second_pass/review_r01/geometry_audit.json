@@ -1,0 +1,78 @@
+{
+  "asset_path": "modular/buildings/massing_house_301841248_fe939c7.blend",
+  "asset_sha256": "b46c5d585e10b0ada0c6fa11f0ebb19e75ef3ff3bcf9bf7e22200079d509882d",
+  "scene_name": "Building_massing_house_301841248_fe939c7",
+  "collection_found": true,
+  "collection_name": "Asset_massing_house_301841248_fe939c7",
+  "collection_objects": 76,
+  "scene_objects": 76,
+  "stray_objects": [],
+  "mesh_objects": 36,
+  "light_objects": 39,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 54,
+  "total_verts": 68181,
+  "total_faces": 50358,
+  "packed_images": [
+    "AXD_Composite_Tex",
+    "AXD_Crest_Tex",
+    "AXD_MonumentSign_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -297.8716,
+    241.4816,
+    0.0
+  ],
+  "bbox_max": [
+    -271.2388,
+    270.7721,
+    13.51
+  ],
+  "bbox_size": [
+    26.6328,
+    29.2905,
+    13.51
+  ],
+  "visible_true_2d_sat_diff_overlaps": 436,
+  "visible_true_2d_sat_same_overlaps": 3,
+  "diff_overlap_samples": [
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.2608m2 @ (-275.34,257.64,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.0840m2 @ (-276.72,257.96,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.2320m2 @ (-276.72,258.75,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.1440m2 @ (-276.71,259.69,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.2360m2 @ (-276.71,260.64,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.1440m2 @ (-276.70,261.59,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.2320m2 @ (-276.69,262.53,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.0630m2 @ (-276.69,263.32,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Int_Floors[AXD_Int_Hardwood] area=0.2872m2 @ (-275.80,263.62,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.1292m2 @ (-275.23,257.47,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.0107m2 @ (-276.90,258.14,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.1554m2 @ (-276.89,258.76,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.0965m2 @ (-276.89,259.70,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.1581m2 @ (-276.88,260.65,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.0965m2 @ (-276.87,261.60,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.1554m2 @ (-276.86,262.54,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.0102m2 @ (-276.86,263.15,3.95) n=(0.0,0.0,1.0)",
+    "Int_Walls[AXD_Int_Plaster] vs Int_Floors[AXD_Int_Hardwood] area=0.1629m2 @ (-275.75,263.80,3.95) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.92,242.60,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.1400m2 @ (-276.91,243.98,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.91,244.70,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.90,245.38,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.90,246.05,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.1400m2 @ (-276.89,246.78,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.89,247.50,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.88,248.18,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.1400m2 @ (-276.87,249.58,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Stucco_Cream] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-276.86,250.90,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0050m2 @ (-274.88,265.79,4.71) n=(0.0,0.0,1.0)",
+    "Ext_Walls[AXD_Brick_Tapestry] vs Ext_Trim[AXD_Window_DarkBronze] area=0.1600m2 @ (-274.88,266.77,4.71) n=(0.0,0.0,1.0)"
+  ],
+  "same_overlap_samples": [
+    "Ext_Windows[AXD_Window_DarkBronze] vs Ext_Trim[AXD_Window_DarkBronze] area=0.0408m2 @ (-295.81,242.24,2.13) n=(1.0,-0.0,0.0)",
+    "Ext_RoofTrim[AXD_Timber_Espresso] vs Ext_HalfTimber[AXD_Timber_Espresso] area=0.0061m2 @ (-282.43,269.67,9.31) n=(-0.0,-1.0,0.0)",
+    "Ext_HalfTimber[AXD_Timber_Espresso] vs Ext_Trim[AXD_Timber_Espresso] area=0.0325m2 @ (-275.05,263.51,3.54) n=(0.0,1.0,0.0)"
+  ]
+}

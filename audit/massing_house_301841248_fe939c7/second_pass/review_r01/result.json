@@ -1,0 +1,198 @@
+{
+  "building_id": "massing_house_301841248_fe939c7",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841248_fe939c7.blend",
+  "asset_sha256": "b46c5d585e10b0ada0c6fa11f0ebb19e75ef3ff3bcf9bf7e22200079d509882d",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T15:21:00-08:00",
+  "score": 6.45,
+  "exterior_score": 6.8,
+  "interior_score": 6.45,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 2.15,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_east_front.jpg",
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_east_entry_close.jpg",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_01_east_front.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_02_entry_closeup.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_05_west_rear.png"
+        ],
+        "notes": "Accurate 4-bay Tudor window rhythm and 3-bay recessed East loggia; deducted (-0.85) because (1) all 5 East dormers, the North dormer, and the NW brick wing 2F West window are completely blocked by solid opaque white walls directly behind the glass instead of open transparent alcoves/rooms, (2) the central cat-slide gable 2F East window is crossed diagonally by the interior staircase and partially blocked by a composite frame, and (3) the main arched entry door uses a pale tan inner panel + beaded-ring wreath and smooth arch instead of the dark espresso arched Tudor oak door, lush wreath, and stepped rectangular limestone quoins in sv_2026-04_east_entry_close.jpg."
+      },
+      "signature_architecture": {
+        "score": 1.7,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_north_clear.jpg",
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_oblique.jpg",
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/esri_z20_aerial_clean.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_02_entry_closeup.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_03_se_patio_sign.png"
+        ],
+        "notes": "Strong SE patio + carved limestone monument sign, basketweave loggia apron, vertical 3D gold A Xi Delta letters, and curved Golden Quill; deducted (-0.80) for (1) fabricated tall NE corner brick chimney absent in sv_2026-04_ne_north_clear.jpg, sv_2026-04_ne_oblique.jpg & esri_z20_aerial_clean.png, (2) protruding white vertical stucco slab + open cavity gap under the North bargeboard of the central cat-slide gable (ext_02) and orphaned dark-brown mini-box sticking out its South cheek (ext_03, ext_04), and (3) smooth clay-ball spheres used for front shrubs."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 1.15,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/sources/esri_z20_aerial_clean.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_03_se_patio_sign.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_05_west_rear.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_06_roof_ortho.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders/north.png"
+        ],
+        "notes": "Exact 24-vertex C-shaped GIS FID 788 footprint (26.6328 x 29.2905 x 13.51 m); deducted (-0.85) for 5 major roof/wall poke-throughs: white triangular slab poking through the SE cat-slide roof valley (ext_03, ext_06), white triangular wedge poking through the SW inner-courtyard roof valley (ext_06), white corner triangle poking through the SE clipped-gable roof slope (ext_03, ext_04), white gable strip poking through the NW wing North roof slope (north.png), and tall white vertical slab jutting out the South corner of the 1-story NW rear brick vestibule (ext_05)."
+      },
+      "material_color_trim_depth": {
+        "score": 1.25,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_02_entry_closeup.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_04_south_oblique.png"
+        ],
+        "notes": "Well-calibrated neutral-daylight tapestry brick, cream stucco, espresso half-timbering, and dark weathered shingles; deducted (-0.25) for horizontally stretched/smeared brick UVs on the SW rear addition 1F South wall left of the door (ext_04_south_oblique.png) and light-tan inner door panel on the main arched entrance (ext_02)."
+      },
+      "whole_building_consistency": {
+        "score": 0.55,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/geometry_audit.json"
+        ],
+        "notes": "Exact world bounds, 0 stray objects, 0 bad lights, 3 packed RGBA textures, 0 external links; deducted (-0.45) for 436 non-ground diff-material + 3 same-material true-2D SAT coplanar overlaps (dominated by ~250+ window sill/head Ext_Walls vs Ext_Trim bronze contacts, plus Int_Floors vs Ext_Walls/Int_Walls at Z=3.95, Int_Walls vs Int_WoodTrim, and ceiling fixture overlaps)."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 2.05,
+        "max": 3.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/cutaway_f2_second.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/cutaway_f3_third.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_study_lounge.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_08_f3_dorm.png"
+        ],
+        "notes": "Strong 3-floor sorority program; deducted (-0.95) for (1) dark-brown exterior cat-slide roof wedge protruding inside the 2F SE corridor (cutaway_f2_second.png) and main roof wedges cutting inside 3F rooms/dormitory (cutaway_f3_third.png), (2) open unguarded black stairwell floor cutout right in the 2F Study Lounge floor (int_f2_study_lounge.png), (3) central stair crossing the 2F East gable window & 3F attic beds resting directly on the corridor runner, and (4) missing shower enclosures in 2F/3F bathrooms."
+      },
+      "architectural_structure": {
+        "score": 1.4,
+        "max": 2.5,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_01_foyer.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_02_parlor.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_05_kitchen.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_08_f3_dorm.png"
+        ],
+        "notes": "Deducted (-1.10) for (1) gaping unsealed black diagonal roof/ceiling gap along the left sloped ceiling of 3F Attic Dormitory (probe_08_f3_dorm.png), (2) misaligned oversized dark-oak ceiling fascia ring around a smaller stairwell opening + open stepped stair underside (not closed smooth sloped plaster soffit) + exposed raw exterior brick vertical strip in Foyer rear corner (probe_01) & Parlor rear doorway (probe_02), (3) open dark vertical wall slit on the left wall of 1F Kitchen (probe_05) and awkward coffered ceiling beam terminating into the fireplace side (probe_02), and (4) flat featureless solid brown wainscot bands lacking chair rails, baseboards, or recessed panels."
+      },
+      "signature_spaces_and_furnishings": {
+        "score": 1.25,
+        "max": 2.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_05_kitchen.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_07_f2_bath.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_08_f3_dorm.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_corner_suite.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_study_lounge.png"
+        ],
+        "notes": "Great packed crest/composite graphics, baby grand piano, stocked oak library bookcases & chandeliers; deducted (-0.75) for (1) 2F/3F Bathroom flat solid white sink discs on an un-punched solid countertop, non-reflective flat matte gray mirror, chapter composite portrait hanging in the bathroom instead of full-perimeter tile wainscot, and missing glass showers (probe_07), (2) sparse empty 1F Kitchen hall w/ only 3 range burners and no counters/shelves/cookware flanking the range (probe_05) & bare 2F Study Lounge w/ awkward blue runner strips (int_f2_study_lounge.png), and (3) rigid 90-deg flat-slab pink swivel desk chairs (int_f2_corner_suite.png) & sparse 3F Attic Dormitory lacking nightstands/dressers/lamps on the left side."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.1,
+        "max": 1.5,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/geometry_audit.json",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_04_dining.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_07_f2_bath.png"
+        ],
+        "notes": "100% native Cycles illumination (39 invisible area lights, 0 bad lights) and 3 packed textures; deducted (-0.40) for grid-like rectangular tile/brick hardwood floor shader (probe_04, probe_08, int_f2_corner_suite) instead of staggered elongated hardwood planks, non-reflective matte bathroom mirror (probe_07), and flat solid-brown wainscot bands."
+      },
+      "whole_interior_completeness_walkthrough": {
+        "score": 0.65,
+        "max": 1.0,
+        "citations": [
+          "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_study_lounge.png",
+          "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_08_f3_dorm.png"
+        ],
+        "notes": "Deducted (-0.35) for unguarded 2F Study Lounge stairwell floor cutout, unsealed 3F ceiling gap, sparse Kitchen & 2F Study Lounge, and 436 SAT coplanar overlaps."
+      }
+    }
+  },
+  "exterior_criteria": {
+    "windows_and_openings": { "score": 2.15, "max": 3.0 },
+    "signature_architecture": { "score": 1.7, "max": 2.5 },
+    "proportions_wings_roof_silhouette": { "score": 1.15, "max": 2.0 },
+    "material_color_trim_depth": { "score": 1.25, "max": 1.5 },
+    "whole_building_consistency": { "score": 0.55, "max": 1.0 }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": { "score": 2.05, "max": 3.0 },
+    "architectural_structure": { "score": 1.4, "max": 2.5 },
+    "signature_spaces_and_furnishings": { "score": 1.25, "max": 2.0 },
+    "interior_materials_lighting_realism": { "score": 1.1, "max": 1.5 },
+    "whole_interior_completeness_walkthrough": { "score": 0.65, "max": 1.0 }
+  },
+  "evidence": [
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_east_front.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_east_entry_close.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_se_oblique.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_oblique.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_ne_north_clear.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_nw_west_rear.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/sv_2026-04_sw_west_rear.jpg",
+    "audit/massing_house_301841248_fe939c7/second_pass/sources/esri_z20_aerial_clean.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_01_east_front.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_02_entry_closeup.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_03_se_patio_sign.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_04_south_oblique.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_05_west_rear.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/ext_06_roof_ortho.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_01_foyer.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_02_parlor.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_03_library.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_04_dining.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_05_kitchen.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_06_chapter_room.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_07_f2_bath.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/review_r01/renders/probe_08_f3_dorm.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders/matched_v5_ne_oblique.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders/north.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders/roof.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/cutaway_f1_first.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/cutaway_f2_second.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/cutaway_f3_third.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_corner_suite.png",
+    "audit/massing_house_301841248_fe939c7/second_pass/revision_r01/renders_interior/int_f2_study_lounge.png"
+  ],
+  "findings": [
+    "EXT-1 (Roof Poke-Throughs, Cat-Slide Gable Junctions & Fabricated NE Chimney): (a) Trim all interior walls/ceilings cleanly beneath every roof slope to eliminate all 5 roof/wall poke-throughs: the white triangle in the SE cat-slide roof valley (ext_03, ext_06), the white triangle in the SW inner-courtyard valley south of the SW stair block (ext_06), the white corner triangle on the SE clipped-gable roof (ext_03, ext_04), the white gable strip on the NW wing North roof slope (north.png), and the tall white vertical slab jutting out the South corner of the 1-story NW brick rear vestibule (ext_05); (b) Clean up the central cat-slide entry gable junctions: remove the orphaned dark-brown mini-box sticking out the South cat-slide roof cheek (ext_03, ext_04) and seal the protruding white vertical stucco slab + open dark cavity gap under the North bargeboard (ext_02, matched_v5_ne_oblique.png); (c) Remove the fabricated tall NE corner brick chimney (absent in sv_2026-04_east_front.jpg, sv_2026-04_ne_north_clear.jpg, sv_2026-04_ne_oblique.jpg & esri_z20_aerial_clean.png — keep only the central gray-capped ridge chimney).",
+    "EXT-2 (Opaque White Blocked Dormer/2F Windows, Entry Door, Brick UV & Shrubs): (a) Punch open the interior walls behind ALL 5 East dormers, the North dormer, and the NW brick wing 2F West window (ext_01, ext_02, ext_05, north.png) so every dormer/window shows real transparent glass & interior depth instead of solid opaque white drywall slabs; (b) Keep the central cat-slide 2F window clear of staircase stringers and composite frames (ext_02); (c) Upgrade the main arched entrance door to rich dark espresso Tudor oak with a lush multi-cluster wreath and stepped rectangular limestone quoins on the portal exterior edges matching sv_2026-04_east_entry_close.jpg; (d) Fix horizontally stretched brick UVs on the SW rear addition 1F South wall left of the door (ext_04) and replace smooth clay-ball front shrubs with ruffled multi-cluster organic foliage.",
+    "INT-1 (Roof Intrusions, Unguarded 2F Stair Hole, 3F Ceiling Gap & Stairwell Framing): (a) Eliminate exterior roof wedges protruding into 2F SE corridor (cutaway_f2_second.png) and 3F rooms/dormitory (cutaway_f3_third.png), and seal the gaping black diagonal slit along the left sloped ceiling of 3F Attic Dormitory (probe_08_f3_dorm.png); (b) Enclose the open unguarded black stairwell floor cutout in the 2F Study Lounge (int_f2_study_lounge.png) with a complete 3-sided oak-and-iron safety balustrade matching the stair opening; (c) Align the 1F Foyer stairwell dark-oak ceiling fascia flush to the exact ceiling opening, seal the Foyer stair underside with a continuous smooth sloped plaster soffit, wrap all exposed raw exterior brick strips in Foyer rear corner (probe_01) & Parlor rear doorway (probe_02) in plaster/oak casing, close the vertical dark wall slit on the left side of 1F Kitchen (probe_05), and terminate the Parlor coffered ceiling beam cleanly into a perimeter girder clear of the fireplace cheek (probe_02).",
+    "INT-2 (2F/3F Bathrooms, 1F Kitchen, 2F Study Lounge & Furniture/Floor Polish): (a) Upgrade 2F & 3F Sorority Bathrooms (probe_07_f2_bath.png): punch real openings in the white quartz countertop for hollow recessed oval porcelain sink basins w/ chrome drains & curved gooseneck faucets, switch the vanity mirror to a true reflective metallic mirror shader (Metallic=1.0, Roughness=0.02), wrap full-perimeter glazed subway-tile wainscot around all bathroom walls (removing the chapter composite portrait from the bathroom), and add the glass-and-tile shower enclosures cleanly on the floor plan; (b) Furnish the 1F Commercial Kitchen (probe_05) with full 6-burner cast-iron spider grates, flanking stainless prep counters/shelving/cookware & cove base so it doesn't read as a huge empty tile hall, and furnish the 2F Study Lounge (int_f2_study_lounge.png) with cohesive seating, rugs, lamps & wall art without floating blue runner strips; (c) Replace rigid 90-deg flat-slab bedroom swivel chairs (int_f2_corner_suite.png) with contoured curved-back chairs, add nightstands/lamps/pillows to both sides of 3F Attic Dormitory clear of the corridor runner (probe_08), add chair-rail moldings/baseboards/panels to the flat brown wainscot bands, and fix the interior hardwood shader from square grid tiles to staggered elongated oak planks.",
+    "TECH-1 (Zero True-2D SAT Coplanar Overlaps): Resolve all 436 non-ground diff-material + 3 same-material exact 2D-clipped SAT coplanar overlaps (review_r01/geometry_audit.json): ~250+ Ext_Walls[Brick/Stucco] vs Ext_Trim[Window_DarkBronze] window sill/head ledges (z~1.3, 2.9, 4.7, 6.2, 7.9, 9.3, n=(0,0,+-1) — inset/offset bronze window sills & headers 6-8 mm clear of punched wall ledges), 18 Ext_Walls/Int_Walls vs Int_Floors[Hardwood] at Z=3.95, 15 Int_Walls vs Int_WoodTrim at Z=2.1/5.4, and 7 Int_Hardware vs Int_Lighting at Z=3.6 so independent exact 2D-clipped SAT reports 0."
+  ],
+  "uncertainties": [
+    "Private sorority interior rooms lack publicly archived blueprints and are evaluated for alignment with verified exterior windows, roof planes, chimneys, wings, code-compliant walkability, and Tudor Revival chapter house realism."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "FAIL",
+    "no_material_interior_discrepancies": "FAIL",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "FAIL"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
