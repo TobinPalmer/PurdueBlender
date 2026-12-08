@@ -47,3 +47,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Grant Street Parking Garage (PGG, 120 N. Grant St.) | `massing_grant_street_parking_garage_pgg_f46c894` | `revision_r02` | 8 |
 | Islamic Society of Greater Lafayette (ISGL, 1022 First Street) | `massing_islamic_societyof_greater_lafayette_0130012` | `revision_r02` | 8 |
 | Alpha Gamma Rho Fraternity (607 N. University St.) | `massing_house_301841253_f0b3be3` | `revision_r02` | 8 |
+| Black Cultural Center (BCC, 1100 Third St.) | `black_cultural_center` | `revision_r02` | 8 |

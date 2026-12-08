@@ -1,0 +1,83 @@
+{
+  "asset_path": "modular/buildings/black_cultural_center.blend",
+  "asset_sha256": "4551848346f067ab7eb3ead29593b1bc470125020690f38eea9d2009539e93f6",
+  "scene_name": "Scene",
+  "expected_collection": "Asset_black_cultural_center",
+  "collection_found": true,
+  "object_count": 31,
+  "mesh_count": 3,
+  "light_count": 27,
+  "empty_count": 1,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 74732,
+  "total_faces": 53687,
+  "bounds_local_m": {
+    "x": [
+      -17.8421,
+      17.7834
+    ],
+    "y": [
+      -15.669,
+      14.8062
+    ],
+    "z": [
+      0.0,
+      12.15
+    ]
+  },
+  "size_m": [
+    35.6256,
+    30.4752,
+    12.15
+  ],
+  "packed_images": [
+    "BCC_ADA_Restroom_Tex",
+    "BCC_Artwork_Diaspora_Tex",
+    "BCC_Artwork_Kente_Tex",
+    "BCC_Banner_Art_Tex",
+    "BCC_Banner_Gold_Tex",
+    "BCC_Brick_Pattern_Tex",
+    "BCC_Gallery_Header_Tex",
+    "BCC_Gallery_Mural_Tex",
+    "BCC_IT_Screen_Tex",
+    "BCC_Medallion_Carved_Tex",
+    "BCC_Sign_North_Tex"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_material_total": 0,
+  "sat_same_samples": [],
+  "glazing_checked": 55,
+  "blocked_glazing_count": 2,
+  "blocked_glazing_samples": [
+    {
+      "obj": "BCC_Exterior",
+      "mat": "BCC_Glass",
+      "center": [
+        3.64,
+        -9.9,
+        6.6
+      ],
+      "hits": 4,
+      "blocker": "BCC_Exterior:BCC_Bronze_Dark",
+      "dist_m": 0.05
+    },
+    {
+      "obj": "BCC_Exterior",
+      "mat": "BCC_Glass",
+      "center": [
+        4.02,
+        12.06,
+        6.6
+      ],
+      "hits": 4,
+      "blocker": "BCC_Exterior:BCC_Bronze_Dark",
+      "dist_m": 0.05
+    }
+  ]
+}
