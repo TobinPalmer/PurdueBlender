@@ -73,10 +73,12 @@ r02 (review_r01 findings + EVENTS-PSYC-2022 = Purdue Events place photo of the m
   * Roof edges at the NE strip (answer 10a + the lead's EARCH-2622 zoom, read by the modeler): the main parapet ring
     skips the edges the NE strip and its neck stand on (roof_parapet below; sp_kit.flat_roof has no edge skip); the NE
     strip proper and the neck get their own parapet rings with metal caps; a 0.9 x 2.1 m door in the neck south wall
-    at x ~29.8 (answer 10a; size ESTIMATE); a metal step-over ladder at the strip's west end (x ~32.4; sizes
-    ESTIMATE); penthouse cap metal (coverage matrix). Not modelled: the lead's 14.50 "NW neck shelf" (the raw LiDAR
-    points interleave main-deck 12.6 and coping 16.3-16.45 returns, so a cell median of ~14.5 is a likely artifact;
-    RESEARCH REQUEST 11) and the two goosenecks (position uncertain).
+    at x ~29.8 (answer 10a; size ESTIMATE); a metal step-over ladder at the strip's west end (sizes ESTIMATE);
+    penthouse cap metal (coverage matrix). RESEARCH ANSWER 11 (lead commit b1b475e2, per-swath LiDAR + EARCH-2622
+    projection + IND-ORT-2023): the 14.50 "NW neck shelf" was a LiDAR binning artifact (retracted, not modelled); neck
+    north edge y 19.12 (was 19.6); the strip's upper west face at x ~31.5 over the main deck (was 32.384, the GIS
+    F1-F3 wall line), with the ladder moved along; two white goosenecks on the neck deck at (29.0, 18.0) and
+    (29.6, 17.8), tops ~16.9 / ~17.0 (pipe size and bend direction ESTIMATE).
 
 Usage (absolute paths):
   run_blender.py --building psychological_sciences -- --python <this> -- <base.blend> <out.blend> [report.json]
@@ -146,22 +148,23 @@ E_LAYOUT = {'narrow': [(1.88, 2.53), (4.99, 5.71), (8.27, 9.00), (11.64, 12.34),
 
 # ----------------------------------------------------------------------------- footprint (GIS ring)
 BASE_POLY = [(-12.958, -3.25), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53),
-             (28.1, 19.6), (32.384, 19.6), (32.384, 20.761), (32.391, 24.342), (31.629, 24.344),
+             (28.1, 19.12), (31.5, 19.12), (31.5, 20.755), (32.384, 20.761), (32.391, 24.342), (31.629, 24.344),
              (31.629, 24.039), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404), (-12.22, 20.883),
              (-12.96, 20.885)]
-BASE_ROOF = [(-12.958, -3.25), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53), (28.1, 19.6),
-             (32.384, 19.6), (32.39, 24.04), (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404),
+BASE_ROOF = [(-12.958, -3.25), (35.357, -3.324), (35.395, 16.537), (28.1, 16.53), (28.1, 19.12),
+             (31.5, 19.12), (31.5, 20.755), (32.386, 20.761), (32.39, 24.04), (-11.376, 24.121),
+             (-11.382, 21.402), (-12.219, 21.404),
              (-12.22, 20.883), (-12.96, 20.885)]
 STEM_POLY = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -21.906), (X_STEM_E, -3.2506),
              (-12.958, -3.25), (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
 # r02: one parapet ring over the main block and the stem (merged roofs)
 MAIN_ROOF = [(-13.144, -24.327), (X_STEM_E, -24.3465), (X_STEM_E, -3.2506), (35.357, -3.324), (35.395, 16.537),
-             (28.1, 16.53), (28.1, 19.6), (32.384, 19.6), (32.386, 20.761), (32.39, 24.04),
+             (28.1, 16.53), (28.1, 19.12), (31.5, 19.12), (31.5, 20.755), (32.386, 20.761), (32.39, 24.04),
              (-11.376, 24.121), (-11.382, 21.402), (-12.219, 21.404), (-12.22, 20.883), (-12.96, 20.885),
              (-12.958, -6.573), (-12.976, -16.098), (-13.139, -21.889)]
 # r02: MAIN_ROOF edges against the NE strip and its neck get no parapet (roof_parapet below)
-SKIP_MAIN = (((35.395, 16.537), (28.1, 16.53)), ((28.1, 16.53), (28.1, 19.6)), ((28.1, 19.6), (32.384, 19.6)),
-             ((32.384, 19.6), (32.386, 20.761)))
+SKIP_MAIN = (((35.395, 16.537), (28.1, 16.53)), ((28.1, 16.53), (28.1, 19.12)), ((28.1, 19.12), (31.5, 19.12)),
+             ((31.5, 19.12), (31.5, 20.755)), ((31.5, 20.755), (32.386, 20.761)))
 WW_POLY = [(-35.346, -3.203), (-31.802, -3.208), (-31.809, -6.665), (-31.047, -6.666), (-31.047, -6.361),
            (-14.024, -6.394), (-14.024, -6.571), (-12.958, -6.573), (-12.96, 20.885), (-35.309, 20.927),
            (-35.346, 0.962)]
@@ -170,8 +173,11 @@ WW_ROOF = [(-35.346, -3.203), (-31.802, -3.208), (-31.8, -6.38), (-12.958, -6.4)
 SW_POLY = [(-38.858, -3.195), (-35.346, -3.203), (-35.346, 0.962), (-38.85, 0.969)]
 VW_POLY = [(-15.829, -21.883), (-13.139, -21.889), (-12.976, -16.098), (-15.818, -16.092)]
 VE_POLY = [(X_STEM_E, -16.115), (-0.2, -16.12), (-0.21, -21.912), (X_STEM_E, -21.906)]   # r02: moved with the stem wall
+# research answer 11 (lead commit b1b475e2): neck north edge y 19.12 (EARCH-2622 solve + swath-0 coping returns; was
+# 19.6) and the NE strip's upper west face at x ~31.5 over the main deck (per-point LiDAR, IND-ORT-2023, EARCH-2622;
+# 32.384 is the GIS F1-F3 wall line north of the strip); the 14.50 'shelf' was a LiDAR binning artifact (retracted)
 NE_POLY = [(28.1, 16.53), (35.395, 16.537), (38.85, 16.53), (38.858, 20.749), (32.384, 20.761),
-           (32.384, 19.6), (28.1, 19.6)]
+           (31.5, 20.755), (31.5, 19.12), (28.1, 19.12)]
 # 4th floor (r02: LiDAR extents; west/north-west faces just outside the main coping so it is buried, w001)
 F4_POLY = [(-13.02, -7.6), (-3.0, -7.6), (-3.0, 0.4), (28.6, 0.4), (28.6, 19.95), (5.5, 19.95), (5.5, 19.3),
            (-3.0, 19.3), (-3.0, 20.94), (-13.02, 20.94)]
@@ -706,10 +712,11 @@ N1.opening(iNK, u_at(N1, iNK, 29.8, 16.53), DECK + 0.05, 0.9, 2.1, depth=0.1, do
            sill=False, glass_mat='frame')
 note('ne_neck_door', 1)
 N1.build()
-# research answer 10a / EARCH-2622: the NE strip proper (x 32.38..38.86) has its own parapet ring, including its west
-# end at x 32.38 next to the neck; the neck gets its own ring; metal caps (research coverage matrix)
-NE_PROPER = [(32.384, 16.535), (38.85, 16.53), (38.858, 20.749), (32.384, 20.761)]
-NE_NECK = [(28.1, 16.53), (32.384, 16.535), (32.384, 19.6), (28.1, 19.6)]
+# research answer 10a / EARCH-2622: the NE strip proper has its own parapet ring, including its west end next to the
+# neck; the neck gets its own ring; metal caps (research coverage matrix). Research answer 11: the strip's upper west
+# face is at x ~31.5 (was 32.38); its west-end parapet is taken on the same line beside the neck (ESTIMATE)
+NE_PROPER = [(31.5, 16.533), (38.85, 16.53), (38.858, 20.749), (31.5, 20.755)]
+NE_NECK = [(28.1, 16.53), (31.5, 16.533), (31.5, 19.12), (28.1, 19.12)]
 K.flat_roof(A, 'NE', NE_PROPER, NE_TOP, parapet=0.35, coping=0.08, wall_mat='brick', coping_mat='capmetal', thick=0.3)
 K.flat_roof(A, 'NENeck', NE_NECK, NE_TOP, parapet=0.33, coping=0.08, wall_mat='brick', coping_mat='capmetal',
             thick=0.3)
@@ -808,18 +815,34 @@ K.bm_prism(hood, [(34.6, 18.4), (35.8, 18.4), (35.8, 19.6), (34.6, 19.6)], NE_TO
 wedge(hood, Vector((34.6, 18.4)), Vector((1.0, 0.0)), Vector((0.0, -1.0)), 0.0, 1.2, NE_TOP + 0.30, 0.23, -1.2)
 A.add_mesh('PSYC_Roof_NE_Hood', hood, [A.mat('capmetal')])
 note('ne_roof_hood', 1)
-# research answer 10a (EARCH-2622, EVENTS-PSYC-2022): galvanized step-over ladder crossing the parapets at x 32.38,
-# y ~17.2..17.8, hand-rail top ~17.2 (member sizes ESTIMATE)
+# research answer 10a (EARCH-2622, EVENTS-PSYC-2022): galvanized step-over ladder crossing the parapets at the strip's
+# west end (x ~31.5 after research answer 11; was 32.38), y ~17.2..17.8, hand-rail top ~17.2 (member sizes ESTIMATE)
+LAD_DX = 31.5 - 32.384
 lad = bmesh.new()
 for y in (17.22, 17.78):
-    for x in (31.85, 32.95):
+    for x in (31.85 + LAD_DX, 32.95 + LAD_DX):
         K.bm_prism(lad, [(x - 0.025, y - 0.025), (x + 0.025, y - 0.025), (x + 0.025, y + 0.025), (x - 0.025, y + 0.025)],
                    NE_TOP, 17.2)
-    K.bm_prism(lad, [(31.825, y - 0.025), (32.975, y - 0.025), (32.975, y + 0.025), (31.825, y + 0.025)], 17.15, 17.2)
+    K.bm_prism(lad, [(31.825 + LAD_DX, y - 0.025), (32.975 + LAD_DX, y - 0.025), (32.975 + LAD_DX, y + 0.025),
+                     (31.825 + LAD_DX, y + 0.025)], 17.15, 17.2)
 for x0, x1, zt in ((31.82, 32.08, 16.22), (32.08, 32.69, NE_TOP + 0.47), (32.69, 32.98, 16.22)):
-    K.bm_prism(lad, [(x0, 17.22), (x1, 17.22), (x1, 17.78), (x0, 17.78)], zt - 0.04, zt)
+    K.bm_prism(lad, [(x0 + LAD_DX, 17.22), (x1 + LAD_DX, 17.22), (x1 + LAD_DX, 17.78), (x0 + LAD_DX, 17.78)],
+               zt - 0.04, zt)
 A.add_mesh('PSYC_Roof_NE_StepOver', lad, [A.mat('capmetal')])
 note('ne_stepover_ladder', 1)
+# research answer 11 (EARCH-2622 projection, lead commit b1b475e2): two white gooseneck vents standing on the neck deck
+# at (29.0, 18.0) top ~16.9 and (29.6, 17.8) top ~17.0 (positions +-0.25 m); 0.13 m pipe and bend direction ESTIMATE
+A.mats['ventwhite'] = K.mat_plain('PSYC_SP_VentPipeWhite', (0.80, 0.80, 0.78), 0.5, 0.1)
+OCT = [(0.065, -0.027), (0.065, 0.027), (0.027, 0.065), (-0.027, 0.065), (-0.065, 0.027), (-0.065, -0.027),
+       (-0.027, -0.065), (0.027, -0.065)]
+gn = bmesh.new()
+for x, y, zt in ((29.0, 18.0, 16.9), (29.6, 17.8, 17.0)):
+    K.bm_prism(gn, [(x + dx, y + dy) for dx, dy in OCT], NE_TOP, zt - 0.13)
+    K.bm_prism(gn, [(x - 0.32, y - 0.065), (x + 0.065, y - 0.065), (x + 0.065, y + 0.065), (x - 0.32, y + 0.065)],
+               zt - 0.13, zt)
+    K.bm_prism(gn, [(x - 0.255 + dx, y + dy) for dx, dy in OCT], zt - 0.36, zt - 0.13)
+A.add_mesh('PSYC_Roof_Neck_Goosenecks', gn, [A.mat('ventwhite')])
+note('neck_goosenecks', 2)
 # research answer 10c: west-wing roof curbs (IND-ORT-2023 / LiDAR positions; sizes and 0.25 m height ESTIMATES);
 # the drains and the 0.08 m crickets are not modelled
 curbs = bmesh.new()

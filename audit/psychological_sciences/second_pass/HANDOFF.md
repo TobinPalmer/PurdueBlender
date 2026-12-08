@@ -7,6 +7,7 @@ Mode: **exterior-only** (brief 1.6). Brief: `audit/second_pass_rossen_next30/AGE
 
 - The r02 chained job from the Paused entry below was re-queued unchanged at ~02:22Z (queue position 4 of 4). The builder is as committed in 02502a3b.
 - RESEARCH REQUEST 11 (text in the Paused entry) sent to the research lead at ~02:23Z; coordinator told `RR-PENDING psychological_sciences 11` (leads do not wake from modeler messages).
+- RESEARCH ANSWER 11 arrived 02:47Z (lead commit b1b475e2) and went into the builder before the queued job started (~03:00Z; py_compile, signature check and a plain-Python polygon check pass; not yet run in Blender): the 14.50 shelf is a LiDAR artifact (retracted); neck north edge y 19.12 (was 19.6); the NE strip's upper west face at x ~31.5 over the main deck (was 32.384), with the step-over ladder moved along; two white goosenecks on the neck deck at (29.0, 18.0) and (29.6, 17.8); stem east wall stays at -3.06 (the lead retracted its -2.0).
 - If interrupted again: re-queue the same job (Paused entry, "Re-run first").
 
 ## Paused 2026-12-08 ~01:25Z (coordinator request: halve running agents)
