@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **64 / 232 buildings verified 10/10 (168 remaining).** Tobin: **59 / 116** (57 remaining, incl. user-handled R1 WALC). Tobin Mac: **5 / 35** (30 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **66 / 232 buildings verified 10/10 (166 remaining).** Tobin: **61 / 116** (55 remaining, incl. user-handled R1 WALC). Tobin Mac: **5 / 35** (30 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **59** | **57** | 50.9% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **61** | **55** | 52.6% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **5** | **30** | 14.3% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **64** | **168** | **27.6%** |
+| **All campus buildings** | **232** | **66** | **166** | **28.4%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -155,7 +155,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Rossen | Remaining |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | **[10.0/10 (r02)](audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_wiley_dining_court_wdct_8a6c669/) |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | Remaining |
-| 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | In progress |
+| 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | **[10.0/10 (r02)](audit/massing_fuse_39cf4b5/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_fuse_39cf4b5/) |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Rossen | Remaining |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | In progress |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Rossen | Remaining |
@@ -165,7 +165,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Rossen | Remaining |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend) | Tobin | In progress |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Rossen | Remaining |
-| 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend) | Tobin | In progress |
+| 131 | [Latino Cultural Center (current, FID 925)](modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend) | Tobin | **[10.0/10 (r02)](audit/massing_latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_latino_cultural_center_lcc_9cc71b3/) |
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Rossen | Remaining |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | In progress |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Rossen | Remaining |

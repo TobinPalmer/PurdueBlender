@@ -68,3 +68,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Birck Nanotechnology Center (BRK, 1205 Mitch Daniels Blvd.) | `birck_nanotechnology_center` | `revision_r03` | 8 |
 | Ernest C. Young Hall (YONG, 155 S. Grant St.) | `massing_young_hall_yong_cae1b95` | `revision_r02` | 8 |
 | Sigma Kappa Sorority (Phi Chapter, 427 N. Russell St.) | `massing_house_301840869_1b80ace` | `revision_r03` | 8 |
+| Latino Cultural Center at Purdue (LCC, 426 Waldron St.) | `massing_latino_cultural_center_lcc_9cc71b3` | `revision_r02` | 8 |
