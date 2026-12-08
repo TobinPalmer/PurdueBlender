@@ -1,0 +1,62 @@
+{
+  "asset_id": "massing_young_hall_yong_cae1b95",
+  "asset_sha256": "e27e1a73a4bba3fd2589d98a988b2c9e64024f6d6a00bdd1c9cfbd315b6e805f",
+  "scene_name": "Building_massing_young_hall_yong_cae1b95",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 82,
+  "mesh_objects": 17,
+  "light_objects": 64,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 46,
+  "packed_images": [
+    "YONG_CampusArt_Tex.png",
+    "YONG_Directory_Tex.png",
+    "YONG_ExtSign_Tex.png",
+    "YONG_LobbySign_Tex.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 254902,
+  "total_faces": 192673,
+  "bounds_min": [
+    -19.28,
+    -61.08,
+    0.0
+  ],
+  "bounds_max": [
+    13.44,
+    61.08,
+    34.7
+  ],
+  "dimensions": [
+    32.72,
+    122.16,
+    34.7
+  ],
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 646,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_shaders": {
+    "YONG_Glass_Vision": [
+      "BSDF_GLOSSY",
+      "BSDF_PRINCIPLED",
+      "BSDF_TRANSPARENT",
+      "FRESNEL",
+      "LIGHT_PATH",
+      "MIX_SHADER",
+      "OUTPUT_MATERIAL"
+    ],
+    "YONG_Mirror": [
+      "BSDF_PRINCIPLED",
+      "OUTPUT_MATERIAL"
+    ]
+  }
+}
