@@ -16,6 +16,11 @@ ap.add_argument('--sun_phys', default='150,60')  # PHYS23 lighting estimate (sha
 ap.add_argument('--phys_exposure', type=float, default=-0.1)  # brighter, to approach the photo's exposure (documented)
 ap.add_argument('--sun_plan', default='175,33')  # orthophoto 2023-02-11 ~midday: sun from the south, low
 ap.add_argument('--world', type=float, default=0.6)
+# r04: optional PHYS23-only lighting (defaults keep the r01-r03 behaviour: sun 2.6, world = --world). A clear-day
+# estimate is sun 4.0 / world 0.3 (horizontal sun:sky about 5:1; same total on the sunlit E wall as 2.6 / 0.6)
+ap.add_argument('--sun_energy', type=float, default=2.6)
+ap.add_argument('--phys_sun_energy', type=float, default=None)
+ap.add_argument('--phys_world', type=float, default=None)
 a = ap.parse_args(argv)
 os.makedirs(a.out_dir, exist_ok=True)
 
@@ -98,8 +103,13 @@ for name in [v for v in a.views.split(',') if v]:
         o.hide_render = False
     gobj.hide_render = False
     sc.view_settings.exposure = -0.4
+    sd.energy = a.sun_energy; bg.inputs['Strength'].default_value = a.world
     if name == 'phys23':
         sc.view_settings.exposure = a.phys_exposure
+        if a.phys_sun_energy is not None:
+            sd.energy = a.phys_sun_energy
+        if a.phys_world is not None:
+            bg.inputs['Strength'].default_value = a.phys_world
         c8 = bpy.data.objects.get('Cam_HIKS_08_PHYS23_NE_Match')
         sc.camera = c8
         sc.render.resolution_x = int(round(616 * a.scale)); sc.render.resolution_y = int(round(409 * a.scale))
@@ -130,7 +140,8 @@ for name in [v for v in a.views.split(',') if v]:
     bpy.ops.render.render(write_still=True)
     meta[name] = {'camera': sc.camera.name, 'res': [sc.render.resolution_x, sc.render.resolution_y],
                   'sun': a.sun_phys if name == 'phys23' else (a.sun_plan if name == 'plan' else a.sun), 'samples': a.samples,
-                  'exposure': sc.view_settings.exposure}
+                  'exposure': sc.view_settings.exposure, 'sun_energy': sd.energy,
+                  'world_strength': bg.inputs['Strength'].default_value}
 with open(os.path.join(a.out_dir, 'match_render_meta.json'), 'a') as f:
     f.write(json.dumps({'file': bpy.data.filepath, 'views': meta}) + '\n')
 print('MATCH_RENDER_DONE', list(meta))
