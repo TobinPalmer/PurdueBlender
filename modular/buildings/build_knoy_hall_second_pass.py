@@ -1973,12 +1973,17 @@ def drop_symbols(a, b):
     return None
 
 
-def add_walls(mb, k, walls, z0, z1, mat, stats, min_len=0.6):
-    """r02: walls measured on the p24 level-2 plan, clipped to the storey footprint (inset INSET_PART)."""
+def add_walls(mb, k, walls, z0, z1, mat, stats, min_len=0.6, cuts=()):
+    """r02: walls measured on the p24 level-2 plan (or the L1 room estimates), clipped to the storey
+    footprint (inset INSET_PART) and to the cut rectangles (grown by the half thickness)."""
     polys = inset_polys(k, INSET_PART)
     for a, b, t in walls:
         hw = 0.5 * t
-        for (p, q) in clip_segment(a, b, polys):
+        segs = clip_segment(a, b, polys)
+        for r in cuts:
+            rr = grow_rect(r, hw)
+            segs = [s for (p, q) in segs for s in seg_minus_rect(p, q, rr)]
+        for (p, q) in segs:
             if G.length(G.sub(q, p)) < min_len:
                 stats["added_short"] = stats.get("added_short", 0) + 1
                 continue
@@ -1988,6 +1993,41 @@ def add_walls(mb, k, walls, z0, z1, mat, stats, min_len=0.6):
             PART_RECTS.setdefault(k, []).append([G.sub(p, o), G.sub(q, o), G.add(q, o), G.add(p, o)])
             PART_SEGS.setdefault(k, []).append((p, q, hw))
             stats["added"] = stats.get("added", 0) + 1
+
+
+def build_l1_rooms(coll, root, cuts, mat, stats):
+    """r02 (r01 review: L1 sparse, no L1 doors): L1 room walls, door leaves and door headers from
+    G.l1_rooms().  Estimates: Liu 2016 Fig. 3.19(d) and RESEARCH ANSWER 12 (G.L1_SOURCE)."""
+    z0 = G.FFL[1]
+    z1 = z0 + 3.02
+    walls, doors = G.l1_rooms()
+    wmb = MB("KNOY2_L1_Rooms_Walls")
+    n0 = stats.get("added", 0)
+    add_walls(wmb, 1, walls, z0, z1, mat, stats, min_len=0.25, cuts=cuts)
+    n_walls = stats.get("added", 0) - n0
+    dmat = bpy.data.materials.get("KNOY_Interior_Door_Neutral_Estimate")
+    if dmat is None:
+        dmat = MATS["door_tan"]
+        INFO["warnings"].append("KNOY_Interior_Door_Neutral_Estimate missing: L1 doors use door_tan")
+    dmb = MB("KNOY2_L1_Doors")
+    polys = inset_polys(1, INSET_PART)
+    placed = skipped = 0
+    for c, d, w, t in doors:
+        if not in_polys(c, polys) or any(in_rect(c, r, 0.5 * w) for r in cuts):
+            skipped += 1
+            continue
+        a, b = G.sub(c, G.mul(d, 0.5 * w)), G.add(c, G.mul(d, 0.5 * w))
+        dmb.oriented_box(a, b, 0.025, z0, z0 + 2.10, dmat)
+        wmb.oriented_box(a, b, 0.5 * t, z0 + 2.12, z1, mat)
+        placed += 1
+    for mb in (wmb, dmb):
+        if mb.faces:
+            ob = mb.build(coll, root)
+            HANDLED.add(ob.name)
+            INFO["created"].append(ob.name)
+    INFO["l1_rooms"] = {"walls_in": len(walls), "wall_pieces": n_walls, "doors_in": len(doors),
+                        "doors_placed": placed, "doors_skipped": skipped, "source": G.L1_SOURCE}
+    log("L1 rooms: %d wall pieces, %d doors placed, %d skipped" % (n_walls, placed, skipped))
 
 
 def process_partitions(coll, root):
@@ -2006,6 +2046,11 @@ def process_partitions(coll, root):
                    key=lambda o: o.name)
     mat1 = next((m for o in trace for m in o.data.materials if m is not None), MATS["paint"])
     for ob in trace:
+        why = G.l1_trace_drop(ob.name)
+        if why:
+            INFO.setdefault("l1_trace_dropped", []).append([ob.name, why])
+            delete_object(ob, "L1 trace piece replaced by the r02 L1 rooms: " + why)
+            continue
         mb = rebuild_partitions_of(ob, 1, G.FFL[1], G.FFL[1] + 3.02, polys, raw, cuts, st)
         if replace_mesh(ob, mb):
             HANDLED.add(ob.name)
@@ -2018,6 +2063,7 @@ def process_partitions(coll, root):
         hob = hall.build(coll, root)
         HANDLED.add(hob.name)
         INFO["created"].append(hob.name)
+    build_l1_rooms(coll, root, cuts, mat1, st)
     st["objects"] = len(trace)
     out["L1"] = st
     for k in (2, 3, 4):

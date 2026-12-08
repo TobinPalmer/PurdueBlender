@@ -726,32 +726,39 @@ def l1_rooms_sw():
                     close_end=True))
     # SW corner room: stub and door in the south-corridor line
     out.append(([((-12.25, -42.1), (-11.91, -42.1), L1_T)], [((-11.46, -42.1), (1.0, 0.0), L1_DOOR_W, L1_T)]))
-    # south rooms (corridor wall y -42.1)
+    # south rooms (corridor wall y -42.1) up to the stair C hall (x 12.85)
     a = (-11.01, -42.1)
-    xs = (-11.01, -8.90, -5.75, -2.60, 0.65, 3.85, 7.0, 10.2)
-    out.append(_row(a, (13.04, -42.1), [x - a[0] for x in xs], -1, 5.0))
-    # lab block (ANSWER 12: 106 west, 114 east)
-    out.append(_run((-9.58, -39.8), (10.5, -39.8), [x + 9.58 for x in (-8.5, -4.4, -2.0, 3.1, 5.0)]))
-    out.append(_run((-3.1, -39.8), (-3.1, -15.8)))
-    out.append(_run((-9.58, -23.4), (-3.1, -23.4), [3.58]))
-    out.append(_run((-9.58, -17.7), (-3.1, -17.7)))
-    out.append(_run((-3.1, -32.4), (7.4, -32.4), [3.6, 8.9]))
-    out.append(_run((4.2, -39.8), (4.2, -32.4)))
-    out.append(_run((7.4, -39.8), (7.4, -23.05)))
-    out.append(_run((-3.1, -15.8), (7.4, -15.8), [5.1]))
-    # mid column (x 7.4..10.5) and east rooms (x 12.85..SB_E)
-    a = (10.5, -39.8)
+    xs = (-11.01, -8.90, -5.75, -2.60, 0.65, 3.85, 7.0, 10.2, 12.85)
+    out.append(_row(a, (12.85, -42.1), [x - a[0] for x in xs], -1, 5.0, close_end=True))
+    # stair C hall west wall (hall x 12.85..16.6, y -46..-39.45; door from the south corridor)
+    out.append(_run((12.85, -42.1), (12.85, -39.45), [1.35]))
+    # lab block (ANSWER 12: 106 x -9.8..-3.1, y -40.0..-23.4; 114 main bay x -3.1..7.6,
+    # y -32.4..-15.8 + classroom bay x -3.1..4.2, y -40.0..-32.4; doors on the south corridor)
+    out.append(_run((-9.9, -40.0), (10.5, -40.0), [x + 9.9 for x in (-8.5, -4.4, -2.0, 3.1, 5.0)]))
+    out.append(_run((-3.1, -40.0), (-3.1, -15.8)))
+    out.append(_run((-9.9, -23.4), (-3.1, -23.4), [3.9]))
+    out.append(_run((-9.9, -17.7), (-3.1, -17.7)))
+    out.append(_run((-3.1, -32.4), (7.6, -32.4), [3.6, 8.9]))
+    out.append(_run((4.2, -40.0), (4.2, -32.4)))
+    out.append(_run((7.6, -40.0), (7.6, -15.8)))
+    out.append(_run((-3.1, -15.8), (7.6, -15.8), [5.1]))
+    # mid column (x 7.6..10.5) and east rooms (x 12.85..SB_E)
+    a = (10.5, -40.0)
     out.append(_row(a, (10.5, -23.05), [y - a[1] for y in (-36.05, -32.95, -29.60, -26.65, -23.05)],
-                    +1, 3.1, snap=False, close_end=True))
+                    +1, 2.9, snap=False, close_end=True))
     a = (12.85, -39.45)
     out.append(_row(a, (12.85, -22.45), [y - a[1] for y in (-39.45, -36.1, -32.85, -29.5, -25.55, -22.45)],
                     -1, 4.5, close_end=True))
-    # west corridor east wall (x -9.58) up to the core
-    out.append(_run((-9.58, -39.8), (-9.58, -1.85), [y + 39.8 for y in (-30.0, -25.0, -21.5, -13.0, -10.6, -4.0)]))
+    # west corridor east wall (ANSWER 12: x -9.9, y -40.0..+5.2) with the lift alcove
+    # (x -9.9..-9.14, y -0.42..+1.99) in front of lift 1E01
+    out.append(_run((-9.9, -40.0), (-9.9, -0.42), [y + 40.0 for y in (-30.0, -21.5, -13.0, -10.6, -4.0)]))
+    out.append(_run((-9.9, 1.99), (-9.9, 5.2)))
+    out.append(_run((-9.9, -0.42), (-9.14, -0.42)))
+    out.append(_run((-9.9, 1.99), (-9.14, 1.99)))
     # core (ANSWER 12) and the diagonal along the concourse (x + y = -4.7)
-    out.append(_run((-9.58, -1.85), (-2.85, -1.85)))
-    out.append(_run((-9.58, -6.8), (-2.0, -6.8)))
-    out.append(_run((-9.58, -12.0), (-1.8, -12.0)))
+    out.append(_run((-9.9, -1.85), (-2.85, -1.85)))
+    out.append(_run((-9.9, -6.8), (-2.0, -6.8)))
+    out.append(_run((-9.9, -12.0), (-1.8, -12.0)))
     out.append(_run((-2.0, -12.0), (-2.0, -2.7)))
     out.append(_run((-9.9, 5.2), (-2.0, -2.7)))
     out.append(_run((-1.8, -5.8), (7.2, -14.8), [3.5, 8.0]))
@@ -775,20 +782,20 @@ def l1_rooms_ne():
     out.append(_uvrun(10.90, -1.8, 10.90, 22.85))
     out.append(_uvrun(14.0, 16.3, 14.0, 22.85))
     out.append(_uvrun(7.55, 19.25, 18.05, 19.25))
-    # W3: SE wall and the NW-strip rooms
+    # W3: SE wall and the NW-strip rooms out to the stair A zone (Liu cross walls at v 25.6..27.8:
+    # u 8.8 / 11.8 / 14.05 / 17.2 / 20.3 / 23.6 / 28.9 / 30.55; stair A x 4.28..6.82, y 39.68..44.16).
+    # SE of W3 beyond E2 (u > 20.25) stays open: Liu's trajectory band drifts SE there (v 23.7 -> 22.6).
     out.append(_uvrun(7.55, 22.85, 18.05, 22.85, [1.1, 4.45, 7.55]))
-    out.append(_row(uv(7.55, 24.8), uv(20.30, 24.8), [1.25, 4.25, 6.5, 9.65, 12.75], +1, 4.2,
-                    close_end=True))
-    # W2 walls; west-cluster rooms off W2 (v 18.9 / 22.4 / 25.9)
+    out.append(_row(uv(7.55, 24.8), uv(30.55, 24.8), [1.25, 4.25, 6.5, 9.65, 12.75, 16.05, 21.35, 23.0],
+                    +1, 4.2, no_door=(0, 7), close_end=True))
+    # W2 walls; west-cluster rooms off W2 (Liu room centres v 18.8 / 21.8 / 24.7 -> v 17.3 / 20.3 / 23.2)
     out.append(_uvrun(7.55, 15.4, 7.55, 22.85, [1.1, 4.95]))
-    out.append(_uvrun(5.35, 15.4, 5.35, 24.8, [1.1, 4.6, 8.1]))
-    for v in (18.9, 22.4, 25.9):
+    out.append(_uvrun(5.35, 15.2, 5.35, 24.8, [1.1, 3.2, 6.2, 8.8]))
+    for v in (17.3, 20.3, 23.2):
         out.append(_uvrun(5.35, v, -4.5, v))
-    # W1 walls; west-cluster rooms off W1 (u 1.9 / -1.6)
+    # W1 walls
     out.append(_uvrun(0.0, 13.35, 5.35, 13.35))
-    out.append(_uvrun(-2.0, 15.2, 3.23, 15.2, [0.75, 4.4]))
-    for u in (1.9, -1.6):
-        out.append(_uvrun(u, 15.2, u, 18.9))
+    out.append(_uvrun(-2.0, 15.2, 3.23, 15.2))
     return _cat(out)
 
 
@@ -864,6 +871,25 @@ def selftest():
         dx, dy = sub(P[n_], P[b_])
         check(abs(dx - dy) < 0.01, "riser %s->%s at 45 degrees" % (b_, n_))
     check(point_in_poly(FLAG_XY, pts(REGIONS[5][1])), "flagpole inside tower")
+    # r02 L1 rooms
+    x, y = uv(3.0, -2.0)
+    check(abs((x + y) / math.sqrt(2.0) - 3.0) < 1e-9 and abs((y - x) / math.sqrt(2.0) + 2.0) < 1e-9,
+          "uv() round trip")
+    walls, doors = l1_rooms()
+    check(all(length(sub(b, a)) >= 0.25 for a, b, _ in walls), "L1 room walls >= 0.25 m (%d walls)" % len(walls))
+
+    def _pd(p, a, b):
+        ab = sub(b, a)
+        l2 = dot(ab, ab)
+        t = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, dot(sub(p, a), ab) / l2))
+        return length(sub(p, add(a, mul(ab, t))))
+    near = [c for c, _, _, _ in doors if min(_pd(c, a, b) for a, b, _ in walls) < 0.4]
+    check(not near, "L1 door centres >= 0.4 m from every wall (%d doors; near %s)"
+          % (len(doors), ["%.2f,%.2f" % c for c in near]))
+    check(l1_trace_drop(_TR + "05_AccessSide") is not None and l1_trace_drop(_TR + "03") is None
+          and l1_trace_drop("KNOY_L2_TypicalPlan_InteriorPartitions") is None, "l1_trace_drop keys")
+    bad = [f for f in L1_FACES if f.startswith(("RS", "PH_")) or f in ("TW_13_ne", "D")]
+    check(not bad, "L1_FACES holds storey-1 faces only (%d faces; bad %s)" % (len(L1_FACES), bad))
     return ok
 
 
