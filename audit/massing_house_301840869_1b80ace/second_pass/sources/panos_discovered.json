@@ -1,0 +1,102 @@
+[
+  {
+    "pano_id": "f7rX5KT9rt49_v-zvFSSow",
+    "lat": 40.42918500027308,
+    "lon": -86.91919920114681,
+    "heading": 179.4053,
+    "date": "2026-04",
+    "tag": "E_north",
+    "bearing_to_bldg": 239.1,
+    "dist_m": 31.8
+  },
+  {
+    "pano_id": "P50fC1wFnxnuDbIBHdCrCQ",
+    "lat": 40.42900505966337,
+    "lon": -86.91919973633503,
+    "heading": 179.93977,
+    "date": "2026-04",
+    "tag": "E_center",
+    "bearing_to_bldg": 277.7,
+    "dist_m": 27.5
+  },
+  {
+    "pano_id": "a7GYyTth7T6DecFQP_uBEg",
+    "lat": 40.428823428098866,
+    "lon": -86.91920095962233,
+    "heading": 179.54254,
+    "date": "2026-04",
+    "tag": "E_south",
+    "bearing_to_bldg": 311.3,
+    "dist_m": 36.1
+  },
+  {
+    "pano_id": "mYVV0WeIOegmKQaNO6CIXw",
+    "lat": 40.429365806854435,
+    "lon": -86.91919912469136,
+    "heading": 179.65775,
+    "date": "2026-04",
+    "tag": "NE_far",
+    "bearing_to_bldg": 216.8,
+    "dist_m": 45.5
+  },
+  {
+    "pano_id": "29dGDm6639831-ar3mcNHA",
+    "lat": 40.42873285956638,
+    "lon": -86.91920065380052,
+    "heading": 179.02489,
+    "date": "2026-04",
+    "tag": "SE_far",
+    "bearing_to_bldg": 321.3,
+    "dist_m": 43.5
+  },
+  {
+    "pano_id": "qO183FPAn-6M8Ru5aYdmvQ",
+    "lat": 40.42924678710096,
+    "lon": -86.91989364108268,
+    "heading": 356.6667,
+    "date": "2009-06",
+    "tag": "W_north",
+    "bearing_to_bldg": 126.4,
+    "dist_m": 39.1
+  },
+  {
+    "pano_id": "X9ig5D7_J757YSd-QkmFvg",
+    "lat": 40.42906098752815,
+    "lon": -86.91988997127335,
+    "heading": 355.31088,
+    "date": "2009-06",
+    "tag": "W_mid",
+    "bearing_to_bldg": 94.7,
+    "dist_m": 31.3
+  },
+  {
+    "pano_id": "TA2aERzLepVqnIoTlCdTSA",
+    "lat": 40.428780942595395,
+    "lon": -86.91988209647317,
+    "heading": 356.38126,
+    "date": "2009-06",
+    "tag": "W_south",
+    "bearing_to_bldg": 46.9,
+    "dist_m": 41.8
+  },
+  {
+    "pano_id": "3ggCuhbhT0g2Vze9A3BRqA",
+    "lat": 40.42859742136161,
+    "lon": -86.9198853075569,
+    "heading": 358.79727,
+    "date": "2009-06",
+    "tag": "SW_corner",
+    "bearing_to_bldg": 32.1,
+    "dist_m": 57.8
+  },
+  {
+    "pano_id": "tayqog7QQXHKHQJ_ZwZATQ",
+    "lat": 40.42864224823585,
+    "lon": -86.91919874241405,
+    "heading": 178.53163,
+    "date": "2026-04",
+    "tag": "S_mid",
+    "bearing_to_bldg": 328.1,
+    "dist_m": 51.8
+  }
+]
