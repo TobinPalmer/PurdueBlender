@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_house_301837281_58ead22",
+  "rank": 127,
+  "verifier": "verifier-1",
+  "asset_sha256": "396beeb6b8e1058e902f65de187c4d242997a72d4f3d37133d2c57f36d468c4e",
+  "passed": true,
+  "xy_error_m": 0.056,
+  "rotation_err_deg": 0.388,
+  "z_min_m": -3.27,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 787/695 (Phi Gamma Delta / SOFGD, 640 N Russell St) & Esri aerial + 2026 South Lyles Addition plans: historic 1926 masonry house (Y>=397.5m) matches GIS within 0.056m (rot +0.39 deg), south wing (Y=384.6..398.0m) is documented 2026 Lyles Addition; exterior walls/porches flush Z=0.000m (intentional basement Z=-3.27..0.00m); public streets (Stadium >15m, Russell >10m, E alley >1.8m) & neighbors >9.8m clear (site road overlap is outdated pre-2026 private parking stub under 2026 addition). Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_house_301837281_58ead22",
+    "mesh_object_count": 762,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -447.9893,
+        -415.7329
+      ],
+      [
+        380.786,
+        425.7222
+      ],
+      [
+        -3.27,
+        12.42
+      ]
+    ],
+    "subgrade_note": "Intentional modeled walkable lower-level basement (FIJI_B0_* to Z=-3.27m); exterior masonry walls and porches sit flush at Z=0.000m.",
+    "road_note": "Public streets clear (Stadium Ave >15m, Russell St >10m, East alley >1.8m); road overlap in master_snapshot is solely the pre-2026 private parking-lot driveway stub in campus_site.blend beneath the documented 2026 South Lyles Addition.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 1926 house locks onto GIS/aerial and 2026 south addition sits cleanly on site at Z=0.0."
+  }
+}

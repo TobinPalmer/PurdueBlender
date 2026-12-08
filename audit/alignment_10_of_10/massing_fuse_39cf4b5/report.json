@@ -1,0 +1,168 @@
+{
+  "building_id": "massing_fuse_39cf4b5",
+  "rank": 121,
+  "official_code": "FUSE",
+  "official_name": "FUSE Apartments",
+  "address": "720 Northwestern Ave, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "excluded_from_master": true,
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_fuse_39cf4b5.blend",
+  "collection": "Asset_massing_fuse_39cf4b5",
+  "asset_sha256": "f6e1baba231c5523486450fccb26776b88bc94a159892a1a2aeb32b0654a389e",
+  "gis_source": {
+    "primary_provider": "OpenStreetMap Way 256639574 (720 Northwestern Ave, private residential complex absent from Purdue-owned GIS) + Esri World Imagery z=19",
+    "live_feature_ids": [],
+    "legacy_feature_ids": [
+      "OSM Way 256639574"
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_fuse_39cf4b5/README.md"
+  },
+  "location_proxy_resolution": "Resolved: verified genuine FUSE site at 720 Northwestern Ave (OSM Way 256639574 + Esri z=19 aerial; standalone .blend Z=4.5m walls match within 0.097m center error, rot_err -0.013 deg, dual parallel N-S courtyards match aerial). Confirmed intentionally excluded from purdue_campus_master.blend per scope.",
+  "master_placement_world_m": null,
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -109.2951,
+        -22.1376
+      ],
+      [
+        558.9332,
+        644.2787
+      ],
+      [
+        -6.52,
+        24.65
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -107.014,
+        -24.482
+      ],
+      [
+        561.457,
+        643.983
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -65.748,
+      602.72
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -107.0479,
+        -24.5781
+      ],
+      [
+        561.496,
+        643.7988
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -65.813,
+      602.6474
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -65.6571,
+      602.7998
+    ],
+    "gis_primary_area_m2": 6586.4,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0339,
+      "dx_max": 0.0961,
+      "dy_min": -0.039,
+      "dy_max": 0.1842
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0974,
+    "all_mesh_vs_gis_center_err_m": 1.0459,
+    "primary_ground_truth_xy_err_m": 0.0974
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -109.2951,
+        -22.1376
+      ],
+      [
+        558.9332,
+        644.2787
+      ],
+      [
+        -6.52,
+        24.65
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -107.014,
+        -24.482
+      ],
+      [
+        561.457,
+        643.983
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -65.748,
+      602.72
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -107.0479,
+        -24.5781
+      ],
+      [
+        561.496,
+        643.7988
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -65.813,
+      602.6474
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -65.6571,
+      602.7998
+    ],
+    "gis_primary_area_m2": 6586.4,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0339,
+      "dx_max": 0.0961,
+      "dy_min": -0.039,
+      "dy_max": 0.1842
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0974,
+    "all_mesh_vs_gis_center_err_m": 1.0459,
+    "primary_ground_truth_xy_err_m": 0.0974
+  },
+  "rotation_err_deg": -0.013,
+  "z_min_m": -6.52,
+  "z_max_m": 24.65,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "1F commercial retail storefronts and perimeter walls sit flush at Z=0.000 m. Subzero geometry (Z_min=-6.520 m) is an intentional modeled 2-level underground parking garage (B1/B2: FUSE_Interior_Slabs_Walls Z=-6.52..18.93m, FUSE_Glazing_Storefronts Z=-5.36..18.33m, FUSE_Interior_Furnishings Z=-5.32..17.91m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 3.647,
+      "min_road_dist_upper_m": 3.4,
+      "notes": "Zero road overlaps. Clears Northwestern Ave (west/south), N Grant St (east), and north street by >=3.40m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Cleanly EXCLUDED from purdue_campus_master.blend per manifest.json excluded_assets (private student apartment housing outside Greek/coop/Evans Scholars scope); confirmed linked_ok=False in master_snapshot.json with zero unintended master link or overlap."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "extra_note": "Standalone .blend verified aligned; remains properly excluded from purdue_campus_master.blend.",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_fuse_39cf4b5/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_fuse_39cf4b5/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed_excluded_from_master"
+}

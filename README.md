@@ -279,11 +279,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-08 — **50 / 232 building positions verified in `purdue_campus_master.blend` (182 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **54 / 232 building positions verified in `purdue_campus_master.blend` (178 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **50** | **182** | **21.6%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **54** | **178** | **23.3%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
@@ -407,15 +407,15 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Tobin | world | Pending | location proxy |
 | 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | world | Pending | — |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Tobin | local (`-496.7, 238.5`) | Pending | location proxy |
-| 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | local (`-597.6, 124.8`) | Pending | — |
+| 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | local (`-597.6, 124.8`) | Verified | Aligned to Purdue GIS FID 649/413 (WDCT, 498 N Martin Jischke Dr) & Esri aerial; Z=2m wall center err 0.017m (99.1% <=0.30m), rot +0.03 deg, clean Z_min=0.000m flush (note stale manifest.json z_min=0.10), zero road overlap (east service stub clear; master_snapshot 13.46 m2 was SE recess convex-hull artifact), neighbors >12.7m. Placement (-597.574, 124.804) verified; no fix needed. |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Tobin | local (`-440.1, -545.2`) | Pending | — |
-| 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | excluded (world) | Pending | location proxy; excluded from master (residential scope) |
+| 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | excluded (world) | Verified | Location proxy resolved & master exclusion confirmed (FUSE, 720 Northwestern Ave — private residential excluded from master per scope): standalone .blend matches live OSM Way 256639574 & Esri aerial (Z=5m err 0.097m, 96.5% <=0.30m, rot -0.01 deg), 1F storefronts flush Z=0.000m (intentional 2-level underground parking garage to Z=-6.52m), roads >=3.40m clear; confirmed cleanly absent/excluded in purdue_campus_master.blend. |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Tobin | world | Pending | — |
 | 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | local (`-447.6, 234.1`) | Verified | Location conflict resolved: true site confirmed 500 N Martin Jischke Dr (WILY, purdue.edu + live Purdue GIS + Esri z19 aerial between Tarkington & WDCT); conflict flag came from local X offset (-147.8m) + stale r1 manifest bounds. Live Placement_wiley_hall (-447.585, 234.070) lands directly on GIS (wall err 0.39m, rot 0.00 deg); authentic 1958 split-level grounding (stairs/grade Z=0.00m, basement -1.15m); roads >=3.36m, NW pavilion abuts Tarkington per aerial. No geometry fix needed (refresh stale manifest bounds). |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Tobin | world | Pending | location proxy |
-| 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | world | Pending | location proxy |
+| 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | world | Verified | Location proxy resolved (Hi ViNE, 302 Vine St — private mixed-use absent from Purdue GIS): live OSM Way 860826644 & Esri aerial confirm exact site (Z=5m err 0.063m, Z=2m 0.239m, 96.7% <=0.30m, rot -0.15 deg), clean Z_min=0.000m flush, roads >=3.69m & neighbors clear. Linked in master; no fix needed. |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Tobin | local (`-496.9, 343.6`) | Pending | — |
-| 127 | [Phi Gamma Delta](modular/buildings/massing_house_301837281_58ead22.blend) | Tobin | world | Pending | — |
+| 127 | [Phi Gamma Delta](modular/buildings/massing_house_301837281_58ead22.blend) | Tobin | world | Verified | Aligned to Purdue GIS FID 787/695 (Phi Gamma Delta / SOFGD, 640 N Russell St) & Esri aerial + 2026 South Lyles Addition plans: historic 1926 masonry house (Y>=397.5m) matches GIS within 0.056m (rot +0.39 deg), south wing (Y=384.6..398.0m) is documented 2026 Lyles Addition; exterior walls/porches flush Z=0.000m (intentional basement Z=-3.27..0.00m); public streets (Stadium >15m, Russell >10m, E alley >1.8m) & neighbors >9.8m clear (site road overlap is outdated pre-2026 private parking stub under 2026 addition). Linked in master; no fix needed. |
 | 128 | [Krach Leadership Center](modular/buildings/krach_leadership_center.blend) | Tobin | local (`-639.9, 22.4`) | Pending | — |
 | 129 | [Frances M. Shealy Residence Hall](modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend) | Tobin | world | Pending | — |
 | 130 | [Tarkington Hall](modular/buildings/tarkington_hall.blend) | Tobin | local (`-591.6, 348.0`) | Pending | — |
