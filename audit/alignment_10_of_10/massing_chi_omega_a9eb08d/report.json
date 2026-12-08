@@ -1,0 +1,135 @@
+{
+  "building_id": "massing_chi_omega_a9eb08d",
+  "rank": "R75",
+  "building_name": "Chi Omega Sorority \u2014 Chi Beta Chapter (SOCO)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "collection_name": "Asset_massing_chi_omega_a9eb08d",
+  "asset_sha256": "96b8a67bdd4a06f4d2c9ebdea8dc37e593bab3953b25b576b062026f612e3ec7",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 781,
+    "bldg_abbr": "SOCO",
+    "address": "402 Waldron Street, West Lafayette, IN 47906 (NE corner of Waldron St & 4th St)",
+    "cached_footprint": "audit/massing_chi_omega_a9eb08d/second_pass/sources/purdue_gis_fid781_chi_omega.json",
+    "aerial_reference": "audit/massing_chi_omega_a9eb08d/second_pass/sources/indiana_ortho_gis_overlay.jpg",
+    "gis_bbox_world_xy_m": [
+      [
+        -336.8065,
+        -310.9678
+      ],
+      [
+        113.836,
+        144.3034
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -323.8872,
+      129.0697
+    ],
+    "gis_heading_mod90_deg": 89.8657
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_chi_omega_a9eb08d.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -337.137,
+        -310.734
+      ],
+      [
+        113.555,
+        144.486
+      ],
+      [
+        -0.25,
+        15.02
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -323.8864,
+    129.0701
+  ],
+  "after_world_xy_centroid": [
+    -323.8864,
+    129.0701
+  ],
+  "before_world_bounds_m": [
+    [
+      -337.1366,
+      -310.7339
+    ],
+    [
+      113.5554,
+      144.4857
+    ],
+    [
+      -0.25,
+      15.02
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -337.1366,
+      -310.7339
+    ],
+    [
+      113.5554,
+      144.4857
+    ],
+    [
+      -0.25,
+      15.02
+    ]
+  ],
+  "structural_wall_objects": [
+    "CO_ExteriorShell"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -336.8065,
+      -310.9664
+    ],
+    [
+      113.836,
+      144.3042
+    ],
+    [
+      -0.25,
+      14.72
+    ]
+  ],
+  "xy_error_m": 0.0009,
+  "xy_delta_m": [
+    0.0008,
+    0.0004
+  ],
+  "rotation_err_deg": -0.0014,
+  "z_min_m": -0.25,
+  "z_max_m": 15.02,
+  "ground_elevation_notes": "Limestone water-table plinth, West colossal portico platform, and front entry steps sit flush on exterior grade Z = 0.000 m; intentional -0.25 m subgrade foundation skirt extends below grade to prevent terrain gaps (interior structure starts at Z = +0.454 m).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 2.8,
+    "raised_curbs_min_m": 2.62,
+    "bike_lanes_min_m": 10.12,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "lawson_hall": 27.04,
+      "massing_latino_cultural_center_lcc_9cc71b3": 28.5,
+      "massing_twin_pines_cooperative_8f606f9": 34.5
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Recommend @integrator refresh stale r1 bounds_world_m in manifest.json to current r02 bounds [[-337.1366, -310.7339], [113.5554, 144.4857], [-0.25, 15.02]].",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_chi_omega_a9eb08d/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_chi_omega_a9eb08d/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_chi_omega_a9eb08d/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

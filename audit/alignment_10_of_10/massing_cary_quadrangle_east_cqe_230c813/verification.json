@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_cary_quadrangle_east_cqe_230c813",
+  "rank": 73,
+  "verifier": "verifier-2",
+  "asset_sha256": "0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604",
+  "passed": true,
+  "xy_error_m": 0.0,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -1.83,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (CQE, 1000-1016 W Stadium Ave) & orthophoto; CQE_Exterior_Masonry err 0.000m (all GIS verts <=0.25m), rot 0.00 deg, authentic 1928 English-basement grounding (entry steps/trim flush Z=0.00m, daylit basement windows above grade, modeled English basement to Z=-1.83m), roads >=6.28m curb / 6.46m asphalt, neighbors clear (CQNE 9.76m, CQS 15.7m). Linked in master; no geometry fix needed (refresh stale manifest bounds).",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_cary_quadrangle_east_cqe_230c813",
+      "standalone_world_bounds_x": [-288.2127, -267.5401],
+      "standalone_world_bounds_y": [508.6587, 596.5585],
+      "standalone_bounds_z": [-1.83, 18.45],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "CQE",
+      "address": "1000 W Stadium Avenue",
+      "gis_bbox_x": [-284.8783, -270.8745],
+      "gis_bbox_y": [510.8767, 592.9309],
+      "structural_wall_obj": "CQE_Exterior_Masonry",
+      "structural_wall_err_m": 0.0,
+      "gis_verts_max_dist_to_wall_m": 0.25,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "Authentic 1928 Collegiate Gothic English-basement grounding: CQE_Exterior_Trim_Stone entry steps and base trim meet Z=0.000m flush, daylit basement windows sit above grade (confirmed in ground_elevation_check.png), and the modeled walkable English basement extends intentionally to Z=-1.83m.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=6.46m, curb >=6.28m; neighbors CQNE (9.76m), CQS (15.7m), LAMB (29.1m), and Mackey (35.5m) cleanly clear."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "building_id": "asian_american_resource_and_cultural_center",
+  "rank": 71,
+  "verifier": "verifier-2",
+  "asset_sha256": "f961fb8948b7cfbc21bad02a01004fa6193a1b0e59a98da459dacd2c55b5a50d",
+  "passed": true,
+  "xy_error_m": 0.038,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (AACC, 915 5th St) & Esri z20 aerial; AAARCC_Exterior err 0.038m (p90 0.055m, all GIS verts <=0.111m), rot 0.00 deg, flush Z=0.00m, roads >=4.91m curb / 6.69m asphalt, south wall clears LCC by 2.76m (rear ramp 0.53m). Placement_asian_american_resource_and_cultural_center (-335.251, 192.380) verified; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_asian_american_resource_and_cultural_center",
+      "standalone_shifted_bounds_x": [-341.5748, -328.918],
+      "standalone_shifted_bounds_y": [186.2871, 198.5445],
+      "standalone_bounds_z": [0.0, 10.06],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_flags": [],
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "AACC",
+      "address": "915 5th Street",
+      "gis_bbox_x": [-341.2432, -329.2586],
+      "gis_bbox_y": [187.5257, 197.2352],
+      "structural_wall_obj": "AAARCC_Exterior",
+      "structural_wall_err_m": 0.0379,
+      "wall_slice_p90_dist_to_gis_m": 0.055,
+      "gis_verts_max_dist_to_wall_m": 0.111,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms foundation base, North entry stairs, South rear ADA ramp, and pole sign sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: walls >=7.34m asphalt / 5.56m curb (full footprint >=6.69m / 4.91m); LCC cleanly separated south (2.76m walls, 0.53m ramp)."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_alpha_chi_rho_0cb591a",
+  "rank": 107,
+  "verifier": "verifier-1",
+  "asset_sha256": "3801c3dfdfbcf40419c399175a11c1c6635e60f26587e953ad364ef0a43da101",
+  "passed": true,
+  "xy_error_m": 0.33,
+  "rotation_err_deg": -0.056,
+  "z_min_m": -2.75,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 775/670 (SOACR, 27 N Russell St) & Esri aerial; Z=5m wall center err 0.33m (E/W/S walls <=0.08m, N brick chimney +0.67m), rot -0.06 deg, exterior walls & east portico flush Z=0.000m (intentional walkable basement Z=-2.75..0.00m), roads 12.30m & neighbors >18m clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_alpha_chi_rho_0cb591a",
+    "mesh_object_count": 9,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -504.7248,
+        -473.8804
+      ],
+      [
+        -277.2256,
+        -246.0131
+      ],
+      [
+        -2.75,
+        12.46
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 94.0,
+    "road_clearance_min_m": 12.3,
+    "subgrade_note": "Intentional walkable basement level (Z=-2.75..0.00m); exterior clapboard/brick walls and east portico sit flush at Z=0.000m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; fraternity house and portico match GIS/aerial cleanly and ground flush at Z=0.0."
+  }
+}

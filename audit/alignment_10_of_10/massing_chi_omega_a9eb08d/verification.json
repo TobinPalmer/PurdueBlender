@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_chi_omega_a9eb08d",
+  "rank": 75,
+  "verifier": "verifier-2",
+  "asset_sha256": "96b8a67bdd4a06f4d2c9ebdea8dc37e593bab3953b25b576b062026f612e3ec7",
+  "passed": true,
+  "xy_error_m": 0.0008,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.25,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (Chi Omega / SOCO, 402 Waldron St) & Indiana ortho; CO_ExteriorShell err 0.0008m (p95 0.000m), rot 0.00 deg, base/portico/steps flush Z=0.00m (intentional -0.25m subgrade plinth skirt), Waldron & 4th St >=2.59m curb / 2.77m asphalt, neighbors >=27m clear. Linked in master; no geometry fix needed (note campus_site Third_Street_Promenade procedural slab erroneously extends to X=-650 at Y=115..135; refresh stale manifest bounds).",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_chi_omega_a9eb08d",
+      "standalone_world_bounds_x": [-337.1366, -310.7339],
+      "standalone_world_bounds_y": [113.5554, 144.4857],
+      "standalone_bounds_z": [-0.25, 15.02],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "SOCO",
+      "address": "402 Waldron St",
+      "gis_bbox_x": [-336.8065, -310.9678],
+      "gis_bbox_y": [113.836, 144.3034],
+      "structural_wall_obj": "CO_ExteriorShell",
+      "structural_wall_err_m": 0.0008,
+      "wall_slice_p95_dist_to_gis_m": 0.0,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "Water-table plinth, West portico platform, and front entry steps sit flush on Z=0.000m (ground_elevation_check.png); intentional -0.25m subgrade foundation skirt prevents terrain gaps.",
+    "road_and_neighbor_check": "Zero overlap with real streets or neighbors. Independent campus_site.blend check: Waldron St & 4th St asphalt >=2.77m, curb >=2.59m, bike lane >=10.01m; neighbors >=27m clear. Site-mesh note: procedural Third_Street_Promenade_Brick_Corridor in campus_site.blend erroneously extends all the way west to X=-650 at Y=[115,135] (20m north of actual 3rd St asphalt at Y=95..104) — this is a campus_site.blend artifact, not a Chi Omega misalignment."
+  }
+}

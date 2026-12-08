@@ -1,0 +1,134 @@
+{
+  "building_id": "massing_house_301841248_fe939c7",
+  "rank": "R69",
+  "building_name": "Alpha Xi Delta \u2014 Alpha Eta Chapter (SOAXD)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_house_301841248_fe939c7.blend",
+  "collection_name": "Asset_massing_house_301841248_fe939c7",
+  "asset_sha256": "4bb87c0e93797a58c247121662d30cf12d362cee9f969a14b1ff7334c3f7836c",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 788,
+    "bldg_abbr": "SOAXD",
+    "address": "519 N. University Street, West Lafayette, IN 47906",
+    "cached_footprint": "audit/massing_house_301841248_fe939c7/second_pass/sources/source_fid788.json",
+    "aerial_reference": "audit/massing_house_301841248_fe939c7/second_pass/sources/esri_z20_aerial_gis_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -297.469,
+        -273.8234
+      ],
+      [
+        241.9775,
+        269.7542
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -285.6462,
+      255.8659
+    ],
+    "gis_heading_mod90_deg": 89.5896
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_house_301841248_fe939c7.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -297.872,
+        -271.119
+      ],
+      [
+        241.555,
+        270.919
+      ],
+      [
+        0.0,
+        13.518
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -285.646,
+    255.8667
+  ],
+  "after_world_xy_centroid": [
+    -285.646,
+    255.8667
+  ],
+  "before_world_bounds_m": [
+    [
+      -297.8716,
+      -271.2388
+    ],
+    [
+      241.6081,
+      270.7721
+    ],
+    [
+      0.0,
+      13.518
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -297.8716,
+      -271.2388
+    ],
+    [
+      241.6081,
+      270.7721
+    ],
+    [
+      0.0,
+      13.518
+    ]
+  ],
+  "structural_wall_objects": [
+    "Ext_Walls"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -297.469,
+      -273.823
+    ],
+    [
+      241.9775,
+      269.756
+    ],
+    [
+      0.0,
+      13.05
+    ]
+  ],
+  "xy_error_m": 0.0009,
+  "xy_delta_m": [
+    0.0002,
+    0.0008
+  ],
+  "rotation_err_deg": -0.002,
+  "z_min_m": 0.0,
+  "z_max_m": 13.518,
+  "ground_elevation_notes": "Tudor Revival masonry walls, arched front entrance steps, terrace parapet wall, monument sign, and shrubs sit flush at Z = 0.000 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 4.84,
+    "raised_curbs_min_m": 4.66,
+    "bike_lanes_min_m": 28.63,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_house_301841249_f827941": 3.84,
+      "massing_house_301934128_95df24c": 16.13
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_house_301841248_fe939c7/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301841248_fe939c7/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301841248_fe939c7/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

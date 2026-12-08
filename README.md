@@ -279,11 +279,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-08 — **35 / 232 building positions verified in `purdue_campus_master.blend` (197 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **45 / 232 building positions verified in `purdue_campus_master.blend` (187 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **35** | **197** | **15.1%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **45** | **187** | **19.4%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
@@ -355,15 +355,15 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 64 | [Glenwood Cooperative](modular/buildings/massing_house_301841249_f827941.blend) | Tobin | world | Pending | location proxy |
 | 65 | [Hansen Life Sciences](modular/buildings/hansen_life_sciences.blend) | Tobin | local (`-288.0, -570.0`) | Verified | Aligned to live Purdue GIS FID 547 (HANS, 201 S University St) & Esri z19 aerial; masonry shell center err 0.007m (p90 0.029m), rot 0.00 deg, ground colonnade/towers/dock flush Z=0.00m (intentional modeled below-grade basement vivarium to Z=-4.262m), roads >=1.28m asphalt / 1.85m curb, neighbors >=6.13m clear. Placement_hansen_life_sciences (-288.0, -570.0) verified in master; no fix needed. |
 | 66 | [The Moosehead Lounge](modular/buildings/massing_the_moosehead_lounge_f81529e.blend) | Tobin | world | Pending | location proxy |
-| 67 | [Hawkins Hall](modular/buildings/massing_hawkins_hall_282335f.blend) | Tobin | world | Pending | location proxy |
+| 67 | [Hawkins Hall](modular/buildings/massing_hawkins_hall_282335f.blend) | Tobin | world | Verified | Location proxy resolved: confirmed true site 430 W Wood St (HAWK, purdue.edu + live Purdue GIS + orthoimagery). Wall+canopy err 0.157m (p90 0.010m), rot 0.00 deg, flush Z=0.00m, brick tower clears drop-off loop (0.12m) while curved porte-cochere canopy intentionally spans drop-off loop per GIS/aerial (public streets >18m, neighbors >=36.7m). Linked in master; no geometry fix needed (refresh stale manifest bounds). |
 | 68 | [University Book Store](modular/buildings/massing_university_book_store_717bf2c.blend) | Tobin | local (`306.4, -351.9`) | Pending | location proxy |
-| 69 | [Alpha Xi Delta](modular/buildings/massing_house_301841248_fe939c7.blend) | Tobin | world | Pending | — |
+| 69 | [Alpha Xi Delta](modular/buildings/massing_house_301841248_fe939c7.blend) | Tobin | world | Verified | Aligned to live Purdue GIS (Alpha Xi Delta / SOAXD, 519 N University St) & Esri z20 aerial; Ext_Walls center err 0.0009m (p90 0.062m), rot 0.00 deg, flush Z=0.00m, roads >=4.44m curb / 4.62m asphalt, south neighbor 3.84m clear. Linked in master; no fix needed. |
 | 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | Tobin | world | Pending | — |
-| 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | local (`-335.3, 192.4`) | Pending | — |
+| 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | Tobin | local (`-335.3, 192.4`) | Verified | Aligned to live Purdue GIS (AACC, 915 5th St) & Esri z20 aerial; AAARCC_Exterior err 0.038m (p90 0.055m, all GIS verts <=0.111m), rot 0.00 deg, flush Z=0.00m, roads >=4.91m curb / 6.69m asphalt, south wall clears LCC by 2.76m (rear ramp 0.53m). Placement_asian_american_resource_and_cultural_center (-335.251, 192.380) verified; no fix needed. |
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | Tobin | world | Pending | — |
-| 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | Tobin | world | Pending | — |
+| 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | Tobin | world | Verified | Aligned to live Purdue GIS (CQE, 1000-1016 W Stadium Ave) & orthophoto; CQE_Exterior_Masonry err 0.000m (all GIS verts <=0.25m), rot 0.00 deg, authentic 1928 English-basement grounding (entry steps/trim flush Z=0.00m, daylit basement windows above grade, modeled English basement to Z=-1.83m), roads >=6.28m curb / 6.46m asphalt, neighbors clear (CQNE 9.76m, CQS 15.7m). Linked in master; no geometry fix needed (refresh stale manifest bounds). |
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | Tobin | world | Pending | — |
-| 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | Tobin | world | Pending | — |
+| 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | Tobin | world | Verified | Aligned to live Purdue GIS (Chi Omega / SOCO, 402 Waldron St) & Indiana ortho; CO_ExteriorShell err 0.0008m (p95 0.000m), rot 0.00 deg, base/portico/steps flush Z=0.00m (intentional -0.25m subgrade plinth skirt), Waldron & 4th St >=2.59m curb / 2.77m asphalt, neighbors >=27m clear. Linked in master; no geometry fix needed (note campus_site Third_Street_Promenade procedural slab erroneously extends to X=-650 at Y=115..135; refresh stale manifest bounds). |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | Tobin | world | Pending | — |
 | 77 | [Mackey Arena](modular/buildings/mackey_arena.blend) | Tobin | local (`-209.6, 671.8`) | Pending | — |
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | Tobin | local (`-156.3, -497.0`) | Pending | — |
@@ -387,15 +387,15 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Tobin | world | Pending | location proxy |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | world | Pending | — |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Tobin | local (`-325.7, 363.0`) | Pending | — |
-| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | local (`-429.6, -311.9`) | Pending | — |
+| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | local (`-429.6, -311.9`) | Verified | Aligned to Purdue GIS FID 774/668 (Pi Beta Phi / SOPBF, 1012 W State St) & Esri aerial; Z=2m wall center err 0.157m (100% <=0.30m), rot +0.01 deg, exterior walls/porches flush Z=0.000m (intentional walkable basement Z=-2.77..0.00m), roads >=1.48m & neighbors >=6.0m clear. Placement_massing_house_301838781_891384f (-429.578, -311.880) verified; no fix needed. |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Tobin | world | Pending | location proxy |
-| 101 | [McDonald's](modular/buildings/massing_mcdonald_s_ab77b70.blend) | Tobin | world | Pending | location proxy |
+| 101 | [McDonald's](modular/buildings/massing_mcdonald_s_ab77b70.blend) | Tobin | world | Verified | Location proxy resolved (McDonald's, 605 Stadium Ave — private retail absent from Purdue GIS): live OSM Way 256640455 & Esri z=19 aerial confirm exact site (100% Z=2m walls <=0.30m, E/S walls <=0.07m, full-mesh center err 0.545m incl. NW corral, rot +0.08 deg at 37.90 deg). Clean Z_min=0.000m flush, drive-thru loop wraps cleanly (>=0.37m clear), neighbors clear. Linked in master; no fix needed. |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) | Tobin | local (`-617.8, -96.6`) | Pending | location proxy |
-| 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | local (`-499.7, 97.5`) | Pending | — |
+| 103 | [Frieda Parker Hall](modular/buildings/frieda_parker_hall.blend) | Tobin | local (`-499.7, 97.5`) | Verified | Aligned to Purdue GIS FID 409/12 (PKRF, 401 N Russell St) & Esri aerial; Z=5m wall center err 0.031m, main-wall rot -0.02 deg, exterior walls flush Z=0.000m (intentional precast footings/slabs/pavers -0.24..0.00m), vehicular roads >=2.72m clear, neighbors clear (Winifred Parker >15m across courtyard). Placement_frieda_parker_hall (-499.725, 97.475) verified; no fix needed. |
 | 104 | [Alpha Tau Omega](modular/buildings/massing_house_301840870_c45a5f4.blend) | Tobin | world | Pending | — |
-| 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | local (`-61.8, -630.9`) | Pending | — |
+| 105 | [Horticulture Building](modular/buildings/horticulture_building.blend) | Tobin | local (`-61.8, -630.9`) | Verified | Aligned to Purdue GIS FID 232/539 (HORT, 625 Agriculture Mall Dr) & Esri aerial; wall center err 0.023m (100% <=0.30m), rot -0.06 deg, clean Z_min=0.000m flush, turnaround loop clear (2.09m walls / 0.62m SW steps), neighbors >=11.2m clear. Placement_horticulture_building (-61.825, -630.923) verified; no fix needed. |
 | 106 | [Life Science Plant and Soils Laboratory](modular/buildings/life_science_plant_and_soils_laboratory.blend) | Tobin | local (`-426.8, -466.4`) | Pending | — |
-| 107 | [Alpha Chi Rho](modular/buildings/massing_alpha_chi_rho_0cb591a.blend) | Tobin | world | Pending | — |
+| 107 | [Alpha Chi Rho](modular/buildings/massing_alpha_chi_rho_0cb591a.blend) | Tobin | world | Verified | Aligned to Purdue GIS FID 775/670 (SOACR, 27 N Russell St) & Esri aerial; Z=5m wall center err 0.33m (E/W/S walls <=0.08m, N brick chimney +0.67m), rot -0.06 deg, exterior walls & east portico flush Z=0.000m (intentional walkable basement Z=-2.75..0.00m), roads 12.30m & neighbors >18m clear. Linked in master; no fix needed. |
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Tobin | world | Pending | — |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | world | Pending | location proxy |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Tobin | local (`-544.2, 42.4`) | Pending | — |

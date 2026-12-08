@@ -1,0 +1,151 @@
+{
+  "building_id": "asian_american_resource_and_cultural_center",
+  "rank": "R71",
+  "building_name": "Asian American and Asian Resource and Cultural Center (AAARCC / AACC)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/asian_american_resource_and_cultural_center.blend",
+  "collection_name": "Asset_asian_american_resource_and_cultural_center",
+  "asset_sha256": "f961fb8948b7cfbc21bad02a01004fa6193a1b0e59a98da459dacd2c55b5a50d",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 926,
+    "bldg_abbr": "AACC",
+    "address": "915 5th Street, West Lafayette, IN 47907 (SE corner of 5th St & Waldron St)",
+    "cached_footprint": "audit/asian_american_resource_and_cultural_center/sources/aaarcc_gis_feature_926.json",
+    "aerial_reference": "audit/asian_american_resource_and_cultural_center/second_pass/sources/aerial_esri_z20_gis_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -341.2432,
+        -329.2586
+      ],
+      [
+        187.5257,
+        197.2352
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -335.2509,
+      192.3805
+    ],
+    "gis_heading_mod90_deg": 89.8787
+  },
+  "master_placement_check": {
+    "mode": "instance_empty",
+    "placement_empty": "Placement_asian_american_resource_and_cultural_center",
+    "linked_ok": true,
+    "hide_viewport": false,
+    "hide_render": false,
+    "master_location_xyz_m": [
+      -335.2509,
+      192.3804,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -335.25090182338033,
+      192.38045006796483
+    ],
+    "library_filepath": "//modular\\buildings\\asian_american_resource_and_cultural_center.blend",
+    "live_master_bounds_world_m": [
+      [
+        -341.575,
+        -328.918
+      ],
+      [
+        186.287,
+        198.544
+      ],
+      [
+        0.0,
+        10.06
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -335.237,
+    192.4158
+  ],
+  "after_world_xy_centroid": [
+    -335.237,
+    192.4158
+  ],
+  "before_world_bounds_m": [
+    [
+      -341.5748,
+      -328.918
+    ],
+    [
+      186.2871,
+      198.5445
+    ],
+    [
+      0.0,
+      10.06
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -341.5748,
+      -328.918
+    ],
+    [
+      186.2871,
+      198.5445
+    ],
+    [
+      0.0,
+      10.06
+    ]
+  ],
+  "structural_wall_objects": [
+    "AAARCC_Exterior"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -341.5561,
+      -328.918
+    ],
+    [
+      186.2871,
+      198.5444
+    ],
+    [
+      0.0,
+      10.06
+    ]
+  ],
+  "xy_error_m": 0.038,
+  "xy_delta_m": [
+    0.0139,
+    0.0353
+  ],
+  "rotation_err_deg": 0.013,
+  "z_min_m": 0.0,
+  "z_max_m": 10.06,
+  "ground_elevation_notes": "Foundation base, North 5th St entry stairs, South rear ADA ramp, and NW corner pole sign sit flush at Z = 0.000 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 6.69,
+    "raised_curbs_min_m": 4.91,
+    "bike_lanes_min_m": 5.09,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_latino_cultural_center_lcc_9cc71b3": 0.53,
+      "massing_house_888437579_110cebc": 26.06
+    },
+    "neighbor_notes": "South structural wall clears LCC north structural wall by 2.76 m; south rear ramp clears LCC's projecting NW ADA ramp deck by 0.53 m with zero overlap."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/asian_american_resource_and_cultural_center/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/asian_american_resource_and_cultural_center/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/asian_american_resource_and_cultural_center/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

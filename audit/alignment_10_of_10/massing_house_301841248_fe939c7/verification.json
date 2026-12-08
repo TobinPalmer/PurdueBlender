@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_house_301841248_fe939c7",
+  "rank": 69,
+  "verifier": "verifier-2",
+  "asset_sha256": "4bb87c0e93797a58c247121662d30cf12d362cee9f969a14b1ff7334c3f7836c",
+  "passed": true,
+  "xy_error_m": 0.0009,
+  "rotation_err_deg": -0.002,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (Alpha Xi Delta / SOAXD, 519 N University St) & Esri z20 aerial; Ext_Walls center err 0.0009m (p90 0.062m), rot 0.00 deg, flush Z=0.00m, roads >=4.44m curb / 4.62m asphalt, south neighbor 3.84m clear. Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_house_301841248_fe939c7",
+      "standalone_world_bounds_x": [-297.8716, -271.2388],
+      "standalone_world_bounds_y": [241.608, 270.7721],
+      "standalone_bounds_z": [0.0, 13.518],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_flags": [],
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "SOAXD",
+      "address": "519 University St",
+      "gis_bbox_x": [-297.469, -273.8234],
+      "gis_bbox_y": [241.9775, 269.7542],
+      "structural_wall_obj": "Ext_Walls",
+      "structural_wall_err_m": 0.0009,
+      "wall_slice_p90_dist_to_gis_m": 0.062
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms masonry walls, arched front steps, terrace parapet, sign, and shrubs sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=4.62m, curb >=4.44m; south neighbor house_301841249 clear by 3.84m."
+  }
+}

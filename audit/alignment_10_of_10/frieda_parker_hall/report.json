@@ -1,0 +1,175 @@
+{
+  "building_id": "frieda_parker_hall",
+  "rank": 103,
+  "official_code": "PKRF",
+  "official_name": "Frieda Parker Residence Hall",
+  "address": "401 N Russell Street, West Lafayette, IN 47906",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/frieda_parker_hall.blend",
+  "collection": "Asset_frieda_parker_hall",
+  "asset_sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 12, legacy FID 409) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      12
+    ],
+    "legacy_feature_ids": [
+      409
+    ],
+    "research_dossier": "research/second_pass/buildings/frieda_parker_hall/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    -499.72501,
+    97.475,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    -499.7250061035156,
+    97.4749984741211
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -535.185,
+        -472.325
+      ],
+      [
+        47.783,
+        147.177
+      ],
+      [
+        -0.24,
+        25.28
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -535.135,
+        -475.308
+      ],
+      [
+        48.625,
+        147.045
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -505.2215,
+      97.835
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -535.1383,
+        -475.2615
+      ],
+      [
+        48.608,
+        147.0504
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -505.1999,
+      97.8292
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -494.9865,
+      102.5599
+    ],
+    "gis_primary_area_m2": 2315.24,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0033,
+      "dx_max": -0.0465,
+      "dy_min": 0.017,
+      "dy_max": -0.0054
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0224,
+    "all_mesh_vs_gis_center_err_m": 1.4865,
+    "primary_ground_truth_xy_err_m": 0.0224
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -535.185,
+        -472.325
+      ],
+      [
+        47.783,
+        147.177
+      ],
+      [
+        -0.24,
+        25.28
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -535.135,
+        -475.308
+      ],
+      [
+        48.625,
+        147.045
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -505.2215,
+      97.835
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -535.1383,
+        -475.2615
+      ],
+      [
+        48.608,
+        147.0504
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -505.1999,
+      97.8292
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -494.9865,
+      102.5599
+    ],
+    "gis_primary_area_m2": 2315.24,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0033,
+      "dx_max": -0.0465,
+      "dy_min": 0.017,
+      "dy_max": -0.0054
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0224,
+    "all_mesh_vs_gis_center_err_m": 1.4865,
+    "primary_ground_truth_xy_err_m": 0.0224
+  },
+  "rotation_err_deg": 0.528,
+  "z_min_m": -0.24,
+  "z_max_m": 25.28,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All exterior structural walls sit cleanly at Z=0.000 m. Subgrade objects (Z_min=-0.240 m) are intentional precast stair footings (Z=-0.24..18.6m), precast floor slabs (Z=-0.14..18.58m), entry/breezeway pavers (Z=-0.06..+0.005m), and 1F finish floor slabs (Z=-0.015..0.000m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 2.722,
+      "min_road_dist_upper_m": 2.722,
+      "notes": "Zero road overlaps. Clears N Russell St (east) and service drives by >=2.72m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero polygon overlaps with neighbors (Winifred Parker Hall sits >15m across the SW landscaped courtyard; Sigma Kappa >15m north; Black Cultural Center >18m south; Wiley Dining Court >21m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/frieda_parker_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/frieda_parker_hall/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

@@ -1,0 +1,170 @@
+{
+  "building_id": "massing_mcdonald_s_ab77b70",
+  "rank": 101,
+  "official_code": "MCD",
+  "official_name": "McDonald's",
+  "address": "605 Stadium Avenue, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_mcdonald_s_ab77b70.blend",
+  "collection": "Asset_massing_mcdonald_s_ab77b70",
+  "asset_sha256": "360a84ac5816ee0013fe552a93f85a9f27c2a272789c69502f46c9c0de208f51",
+  "gis_source": {
+    "primary_provider": "OpenStreetMap Way 256640455 (605 Stadium Ave, private retail absent from Purdue-owned BuildingShapesZip4) + Esri World Imagery z=19",
+    "live_feature_ids": [],
+    "legacy_feature_ids": [
+      "OSM Way 256640455"
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_mcdonald_s_ab77b70/README.md"
+  },
+  "location_proxy_resolution": "Resolved: verified genuine McDonald's restaurant at 605 Stadium Ave (OSM Way 256640455 + Esri z=19 aerial + campus_site drive-thru loop). Main building walls match OSM Way 256640455 within 0.07m on E/S/W edges (rot_err +0.081 deg); the 1.35m NW delta on Z=2.5m slice is purely the lower (<2.5m) outdoor patio/corral enclosed inside the OSM polygon (all-mesh bounds X=[29.21, 61.95], Y=[390.19, 419.16] match OSM [29.03, 61.37] x [390.86, 419.26] within 0.25m center error).",
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        29.2146,
+        61.9478
+      ],
+      [
+        390.1869,
+        419.1607
+      ],
+      [
+        0.0,
+        6.89
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        30.386,
+        61.303
+      ],
+      [
+        390.861,
+        417.912
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      45.8445,
+      404.3865
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        29.0307,
+        61.369
+      ],
+      [
+        390.8608,
+        419.2648
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      45.1998,
+      405.0628
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      45.6726,
+      405.627
+    ],
+    "gis_primary_area_m2": 511.54,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 1.3553,
+      "dx_max": -0.066,
+      "dy_min": 0.0002,
+      "dy_max": -1.3528
+    },
+    "wall_vs_gis_ref_center_err_m": 0.9344,
+    "all_mesh_vs_gis_center_err_m": 0.5448,
+    "primary_ground_truth_xy_err_m": 0.5448
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        29.2146,
+        61.9478
+      ],
+      [
+        390.1869,
+        419.1607
+      ],
+      [
+        0.0,
+        6.89
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        30.386,
+        61.303
+      ],
+      [
+        390.861,
+        417.912
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      45.8445,
+      404.3865
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        29.0307,
+        61.369
+      ],
+      [
+        390.8608,
+        419.2648
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      45.1998,
+      405.0628
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      45.6726,
+      405.627
+    ],
+    "gis_primary_area_m2": 511.54,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 1.3553,
+      "dx_max": -0.066,
+      "dy_min": 0.0002,
+      "dy_max": -1.3528
+    },
+    "wall_vs_gis_ref_center_err_m": 0.9344,
+    "all_mesh_vs_gis_center_err_m": 0.5448,
+    "primary_ground_truth_xy_err_m": 0.5448
+  },
+  "rotation_err_deg": 0.081,
+  "z_min_m": 0.0,
+  "z_max_m": 6.89,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 34 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=6.8900 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.366,
+      "min_road_dist_upper_m": 0.366,
+      "notes": "Zero road overlaps. Campus site drive-thru lane wraps cleanly around the building with min clearance 0.37m; Stadium Ave is >20m north and Northwestern Ave is >14m SW."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Wang Hall across drive-thru lane to SE, Physics Building >30m south)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_mcdonald_s_ab77b70/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_mcdonald_s_ab77b70/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

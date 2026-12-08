@@ -1,0 +1,136 @@
+{
+  "building_id": "massing_hawkins_hall_282335f",
+  "rank": "R67",
+  "building_name": "George A. Hawkins Hall (HAWK)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_hawkins_hall_282335f.blend",
+  "collection_name": "Asset_massing_hawkins_hall_282335f",
+  "asset_sha256": "5d9c887bbe1be412bfa7bf40f386a3e84ecb04f368ed9c18015a4f278fb25fd6",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 83,
+    "bldg_abbr": "HAWK",
+    "address": "430 W. Wood Street, West Lafayette, IN 47906",
+    "cached_footprint": "audit/massing_hawkins_hall_282335f/sources/purdue_building_shapes_fid83_2026-10-26.json",
+    "aerial_reference": "audit/massing_hawkins_hall_282335f/site_alignment_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        150.5046,
+        200.9562
+      ],
+      [
+        -557.1815,
+        -461.2866
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      175.7304,
+      -509.234
+    ],
+    "gis_heading_mod90_deg": 0.357,
+    "location_proxy_resolution": "Resolved README 'location proxy' flag: confirmed true address is 430 W. Wood St. (purdue.edu + Purdue GIS FID 83 HAWK + Indiana ortho overlay between Sheetz St, Wood St, and Grant St). Root cause of stale manifest bounds_world_m (X=[-1.29, 200.98], Y=[-557.42, 0.23]) was an older origin-anchored object; current saved 10/10 .blend and live purdue_campus_master.blend sit cleanly at X=[150.1855, 200.9822], Y=[-557.4219, -461.2015], Z=[0.0, 42.72]."
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_hawkins_hall_282335f.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        150.185,
+        200.982
+      ],
+      [
+        -557.422,
+        -461.202
+      ],
+      [
+        0.0,
+        42.72
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    175.5735,
+    -509.2347
+  ],
+  "after_world_xy_centroid": [
+    175.5735,
+    -509.2347
+  ],
+  "before_world_bounds_m": [
+    [
+      150.1855,
+      200.9822
+    ],
+    [
+      -557.4219,
+      -461.2015
+    ],
+    [
+      0.0,
+      42.72
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      150.1855,
+      200.9822
+    ],
+    [
+      -557.4219,
+      -461.2015
+    ],
+    [
+      0.0,
+      42.72
+    ]
+  ],
+  "structural_wall_objects": [
+    "HAWK_Ext_brick",
+    "HAWK_Ext_concrete_arch"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      150.1855,
+      200.9614
+    ],
+    [
+      -557.2664,
+      -461.2031
+    ],
+    [
+      0.0,
+      42.5
+    ]
+  ],
+  "xy_error_m": 0.1569,
+  "xy_delta_m": [
+    -0.1569,
+    -0.0007
+  ],
+  "rotation_err_deg": 0.14,
+  "z_min_m": 0.0,
+  "z_max_m": 42.72,
+  "ground_elevation_notes": "Brick tower bases, glass lobby, and curved concrete porte-cochere tulip columns sit flush at Z = 0.000 m with zero floating or subgrade protrusion.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 0.12,
+    "road_notes": "HAWK_Ext_brick has zero asphalt overlap (0.12 m clear of circular drop-off driveway loop); the overhead curved concrete porte-cochere canopy (HAWK_Ext_concrete_arch, Z ~ 3.84 m, included inside GIS FID 83) intentionally spans over the circular drop-off loop exactly as shown in orthoimagery. Public streets (Wood St, Sheetz St, Grant St) are > 18 m clear.",
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "krannert_building": 36.71,
+      "massing_yue_kong_pao_hall_a3cb766": 42.37,
+      "dauch_alumni_center": 45.73
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Recommend @integrator refresh stale bounds_world_m (currently X=[-1.29,200.98], Y=[-557.42,0.23], Z=[-0.043,42.72]) to evaluated r02 bounds [[150.1855, 200.9822], [-557.4219, -461.2015], [0.0, 42.72]].",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_hawkins_hall_282335f/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_hawkins_hall_282335f/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_hawkins_hall_282335f/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

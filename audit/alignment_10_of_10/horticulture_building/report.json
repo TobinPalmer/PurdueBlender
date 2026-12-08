@@ -1,0 +1,175 @@
+{
+  "building_id": "horticulture_building",
+  "rank": 105,
+  "official_code": "HORT",
+  "official_name": "Horticulture Building",
+  "address": "625 Agriculture Mall Drive, West Lafayette, IN 47907",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/horticulture_building.blend",
+  "collection": "Asset_horticulture_building",
+  "asset_sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 539, legacy FID 232) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      539
+    ],
+    "legacy_feature_ids": [
+      232
+    ],
+    "research_dossier": "research/second_pass/buildings/horticulture_building/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    -61.82494,
+    -630.92334,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    -61.82494487966297,
+    -630.9233289999372
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -95.0557,
+        -28.548
+      ],
+      [
+        -653.3361,
+        -609.1776
+      ],
+      [
+        0.0,
+        17.5
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -94.159,
+        -29.446
+      ],
+      [
+        -651.881,
+        -609.971
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -61.8025,
+      -630.926
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -94.075,
+        -29.5748
+      ],
+      [
+        -651.692,
+        -610.1546
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -61.8249,
+      -630.9233
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -64.6089,
+      -626.6567
+    ],
+    "gis_primary_area_m2": 1701.16,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.084,
+      "dx_max": 0.1288,
+      "dy_min": -0.189,
+      "dy_max": 0.1836
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0226,
+    "all_mesh_vs_gis_center_err_m": 0.3343,
+    "primary_ground_truth_xy_err_m": 0.0226
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -95.0557,
+        -28.548
+      ],
+      [
+        -653.3361,
+        -609.1776
+      ],
+      [
+        0.0,
+        17.5
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -94.159,
+        -29.446
+      ],
+      [
+        -651.881,
+        -609.971
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -61.8025,
+      -630.926
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -94.075,
+        -29.5748
+      ],
+      [
+        -651.692,
+        -610.1546
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -61.8249,
+      -630.9233
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -64.6089,
+      -626.6567
+    ],
+    "gis_primary_area_m2": 1701.16,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.084,
+      "dx_max": 0.1288,
+      "dy_min": -0.189,
+      "dy_max": 0.1836
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0226,
+    "all_mesh_vs_gis_center_err_m": 0.3343,
+    "primary_ground_truth_xy_err_m": 0.0226
+  },
+  "rotation_err_deg": -0.061,
+  "z_min_m": 0.0,
+  "z_max_m": 17.5,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 133 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=17.5000 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.623,
+      "min_road_dist_upper_m": 2.092,
+      "notes": "Zero road overlaps. Structural walls clear the south courtyard turnaround loop by 2.09m (ground entry steps clear by 0.62m); Agriculture Mall Dr (north) is >12m clear."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Horticultural Greenhouse >11m south, Nelson Hall >27m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/horticulture_building/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/horticulture_building/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

@@ -15567,16 +15567,16 @@
       "object_count": 541,
       "bounds_world_m": [
         [
-          -535.4850044250488,
-          -464.0
+          -535.185,
+          -472.325
         ],
         [
-          47.724998474121094,
-          147.20000076293945
+          47.783,
+          147.177
         ],
         [
-          0.0,
-          25.80000114440918
+          -0.24,
+          25.28
         ]
       ],
       "exterior_bounds_world_m": [
@@ -16588,16 +16588,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -504.6158752441406,
-          -476.0179138183594
+          -504.7248,
+          -473.8804
         ],
         [
-          -276.9749450683594,
-          -249.81497192382812
+          -277.2256,
+          -246.0131
         ],
         [
-          -0.02499997615814209,
-          7.619999885559082
+          -2.75,
+          12.46
         ]
       ],
       "exterior_bounds_world_m": [
@@ -17653,16 +17653,16 @@
       "object_count": 23,
       "bounds_world_m": [
         [
-          -286.0694274902344,
-          -270.4039306640625
+          -288.2127,
+          -267.5401
         ],
         [
-          510.4223327636719,
-          593.3851928710938
+          508.6587,
+          596.5585
         ],
         [
-          0.0,
-          15.079999923706055
+          -1.83,
+          18.45
         ]
       ],
       "exterior_bounds_world_m": [
@@ -19716,16 +19716,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -338.98651123046875,
-          -310.8763427734375
+          -337.1366,
+          -310.7339
         ],
         [
-          113.7442398071289,
-          144.3953399658203
+          113.5554,
+          144.4857
         ],
         [
-          0.0,
-          10.300000190734863
+          -0.25,
+          15.02
         ]
       ],
       "exterior_bounds_world_m": [
@@ -24959,16 +24959,16 @@
       "object_count": 82,
       "bounds_world_m": [
         [
-          -1.2885701656341553,
-          200.982177734375
+          150.1855,
+          200.9822
         ],
         [
-          -557.4219360351562,
-          0.2297818660736084
+          -557.4219,
+          -461.2015
         ],
         [
-          -0.0429999977350235,
-          42.720001220703125
+          0.0,
+          42.72
         ]
       ],
       "exterior_bounds_world_m": [
@@ -87115,16 +87115,16 @@
       "object_count": 698,
       "bounds_world_m": [
         [
-          -441.70364609902543,
-          -413.60900632092546
+          -442.2914,
+          -413.5351
         ],
         [
-          -337.18000085372057,
-          -295.18849618452055
+          -336.7254,
+          -295.1043
         ],
         [
-          -0.0249999762,
-          8.6599998474
+          -2.77,
+          13.18
         ]
       ],
       "exterior_bounds_world_m": [
@@ -88388,16 +88388,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -298.369,
-          -272.9234
+          -297.8716,
+          -271.2388
         ],
         [
-          238.0606,
-          270.6542
+          241.608,
+          270.7721
         ],
         [
           0.0,
-          9.7
+          13.518
         ]
       ],
       "exterior_bounds_world_m": [
@@ -133263,16 +133263,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          28.470417022705078,
-          61.396575927734375
+          29.2146,
+          61.9478
         ],
         [
-          390.4246826171875,
-          419.8265075683594
+          390.1869,
+          419.1607
         ],
         [
           0.0,
-          4.699999809265137
+          6.89
         ]
       ],
       "exterior_bounds_world_m": [
@@ -165561,16 +165561,16 @@
       "object_count": 19,
       "bounds_world_m": [
         [
-          -341.5748149207619,
-          -328.91796124491964
+          -341.5748,
+          -328.918
         ],
         [
-          186.28706627890233,
-          198.54443436667088
+          186.2871,
+          198.5444
         ],
         [
           0.0,
-          10.0600004196167
+          10.06
         ]
       ],
       "accuracy_status": "Independently graded 8.5/10 and passed. Official GIS feature 926 footprint and manifest placement match within 2.32e-7 m. Current Purdue photos support the main facade/roof orientation; total height and the exact structural wall line remain uncertain, and GIS level fields conflict with the two-storey photos. See audit/asian_american_resource_and_cultural_center_independent_grade/result.json and audit/asian_american_resource_and_cultural_center/build_evidence.json.",
@@ -173331,16 +173331,16 @@
       "object_count": 39,
       "bounds_world_m": [
         [
-          -94.33543911184071,
-          -29.404870416772347
+          -95.0557,
+          -28.548
         ],
         [
-          -651.8619905752546,
-          -609.9846674246198
+          -653.3361,
+          -609.1776
         ],
         [
           0.0,
-          10.77847957611084
+          17.5
         ]
       ],
       "accuracy_status": "Independent modular grade 8.3/10; full GIS footprint and origin verified; 10.70m height is conditional estimate, facade registration inferred; awaiting Tobin master validation",
