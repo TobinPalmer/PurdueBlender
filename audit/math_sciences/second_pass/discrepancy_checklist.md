@@ -2,7 +2,7 @@
 
 Status key: **resolved** (model follows the evidence), **resolved-estimate** (best reading, labelled estimate),
 **open / human review** (evidence insufficient; current choice stated). Source ids: `reference_index.json`.
-Updated for r02 (response to review_r01 and RESEARCH ANSWER 7, "RA7", research README). Rows 19–24 are new in r02.
+Updated for r02 (response to review_r01 and RESEARCH ANSWER 7, "RA7", research README). Rows 19–26 are new in r02.
 
 | # | Discrepancy | Evidence | Resolution in the second pass | Status |
 | --- | --- | --- | --- | --- |
@@ -31,3 +31,4 @@ Updated for r02 (response to review_r01 and RESEARCH ANSWER 7, "RA7", research R
 | 23 | Faces with no reference photo: E side-zone N end, north wing N and W faces, SW block S and W faces, W north-lobby doors, penthouse walls | viewpoint coverage (review_r01) | Modelled by symmetry/consistency with the photographed faces. RA8: EARCH_2621_NE shows the E side-zone N end single stack; FLICKR_4062109632 shows the W lobby S door set; PURDUE_EVENTS_EAST shows the plain E wall north of the lobby and its bench | open / human review (W lobby N door set, north wing N/W faces, SW block S/W faces, penthouse E wall) |
 | 24 | Manifest-bound overruns found in r02 work | `tools/dry_run_builder.py` | North wing north edge inset 0.12 m; SW gravel stop flush; stair stringers start above grade | resolved |
 | 25 | Central block crown and top storey (r02 first guess: band 36.78–37.40, F10 on the 3.556 m grid) | RA8: FLICKR_4062109632 central N 1:1 (F10 head 35.82, fascia 36.58–37.24, cap 37.24–37.40, drops to the cap), HIST823, EARCH_2617_SW, EA_2770_SE, GIO_ORTHO_2023 (central S: pale louvre panels above F09), LIDAR2018 | F10 level 33.31 (GIS top storey scaled: 33.27); fascia + projecting cap ledge; drops over both central pairs to 37.235 with a mid-pier block; pale ribbed louvre spandrels above F09 on the S face only | resolved (RA8) |
+| 26 | Breezeway column layout: the research README lists columns under the window pairs (y −19.90/−13.83/−7.74, x −5.25/−2.35/14.20/17.05); the photo shows columns between the pairs | PURDUE_EVENTS_EAST back-projection with the review_r01 camera (old layout 75–80 px off, RMS 4.4 px), BOT2022_EXB F3 plan grid, PURDUE_ALUMNUS_2019 (size), research tick image req7 (front column on the −16.9 tick) | r02 late edit: columns at x −2.30/5.90/14.10 by y −16.85/−10.74/−4.63, 0.86 m square; lobby-zone columns kept at x −5.25/17.05, y −1.66/4.45. Numbers and method: `evidence/breezeway_columns_backprojection.md` | resolved-estimate; open with the research lead (RESEARCH REQUEST 9, which also covers the lobby S/E wall and lobby column positions) |

@@ -124,8 +124,8 @@ moves every height below onto that datum.
 
 ### Ground storey [W −0.70, Sig −0.40, Mat −0.05]
 
-- Open breezeway at y −21.46..−4.59 under the tower: 0.58 m precast columns with joint rings at 0.90/1.80/2.70, a
-  soffit at 3.60 with downlights, and paving. The canopy fascia runs 3.60–4.35 (RA7 LiDAR fascia; calibrated soffit
+- Open breezeway at y −21.46..−4.59 under the tower: precast columns with joint rings at 0.90/1.80/2.70 (layout in the
+  late edit below), a soffit at 3.60 with downlights, and paving. The canopy fascia runs 3.60–4.35 (RA7 LiDAR fascia; calibrated soffit
   3.55–3.60). The enclosed storefront is gone from that stretch (PURDUE_EVENTS_EAST, PURDUE_ALUMNUS_2019, OEP_MATH,
   BOT2022_EXB).
 - Precast south core (y −27.05..−21.46) with the north-wall door at x 15.6 (RA7: doors x 14.5–16.5).
@@ -133,6 +133,13 @@ moves every height below onto that datum.
   doors at y −3.8..−2.0 and 1.9..4.1. E solid wall on the face from y 6.87 to 13.35; W face solid from y 11.93 to
   13.35, NW vestibule storefront y 9.01..11.93 under a header from 2.90.
 - NW vestibule: white north wall with a slot window and a sconce, storefronts on W and S (RCAC2024_NEWS).
+- Late edit, made before the r02 Blender run (ESTIMATE, pending RESEARCH REQUEST 9): breezeway columns moved onto the
+  BOT2022_EXB F3 structural grid. Lines x −2.30 / 5.90 / 14.10, rows between the window pairs at y −16.85 / −10.74 /
+  −4.63 (the canopy V-notch centres), 0.86 m square. The first r02 draft had 0.58 m columns under the pairs at x
+  −5.25/−2.30/14.15/17.05. The four lobby-zone columns (x −5.25/17.05, y −1.66/4.45) keep their positions, now also
+  0.86 m. Downlights skip any spot within 0.73 m of a column. Evidence and method (PURDUE_EVENTS_EAST back-projection
+  with the review_r01 camera, F3 plan, PURDUE_ALUMNUS_2019 size): `evidence/breezeway_columns_backprojection.md`. This
+  disagrees with the research README column list (checklist row 26).
 - Lecture hall 175 set hidden, lights included; it stood in the breezeway. The object count is logged in
   `build_report.json` "hidden".
 
@@ -186,10 +193,14 @@ moves every height below onto that datum.
   it found and fixed the north-wing and SW gravel-stop bound overruns, stair stringers 0.022 m below grade, and
   storefront corner overlaps. After the RA7 and RA8 edits (the tool now reads FL/FL_GIS from the main builder):
   0 errors, 55 objects, 9076 faces, 0 degenerate faces, 0 same-normal coincident pairs, nothing outside the bounds.
+  After the late column edit: 0 errors, 55 objects, 9026 faces, 0 degenerate, 0 same-normal coincident pairs, nothing
+  outside the bounds. New option `DRY_ALT_DIR` runs an alternative part builder from another folder (what-if checks).
+  These dry runs check geometry only; they are not review evidence.
 
 ### Run note
 
-- `make_revision.py r02` was queued at 22:44Z, before the RA7 builder edits, and Blender had not started when they
-  were committed. The build therefore runs the committed RA7 + RA8 builders. The run's `CHANGED_DURING_RUN` warning
-  compares
-  against builder hashes taken at queue time, so it is expected here.
+- `make_revision.py r02` was first queued at 22:44Z. The server restarts and the 01:21Z pause stopped those queued
+  runs before Blender started, and it was re-queued at 02:22Z (12-08). The late column edit was committed after that
+  but before Blender started, so the build uses it. `CHANGED_DURING_RUN` compares against builder hashes taken at
+  queue time, so that warning is expected for `build_math_sciences_sp_ground.py`. `builder_src/` is copied at the end
+  of the run, and the builders were not edited after Blender started.

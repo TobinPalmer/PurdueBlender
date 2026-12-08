@@ -6,6 +6,12 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **02:50Z (12-08): late r02 column edit committed before Blender started.** Breezeway columns moved onto the F3 grid
+  (x −2.30/5.90/14.10 by y −16.85/−10.74/−4.63, 0.86 m; ESTIMATE, RESEARCH REQUEST 9 pending), dry run clean (0
+  errors, 9026 faces, outside []). Evidence: `evidence/breezeway_columns_backprojection.md`; change_log r02 + checklist
+  row 26. `tools/dry_run_builder.py` gained `DRY_ALT_DIR`. r02 job (02:22Z) still queued in the main lane (position 14
+  of 24 at 02:38Z). Do NOT edit builders once `<cache>\multi_r02_blender.log` exists.
+
 - **02:23Z (12-08): resumed after the 02:20Z UNPAUSE (and server restart).** Asset still r01 604fd8fde85f (hash
   checked), working tree clean. Re-queued `make_revision.py r02 --prev r01 --build --coplanar <cache>\coplanar_r02.json
   > <cache>\make_rev_r02.log` at 02:22Z (main lane; builds a5d1966b). Sent `math_sciences RESEARCH REQUEST 9`

@@ -87,6 +87,10 @@ try:
     res["FL_GIS"] = G.get("FL_GIS")
     for part in ("tower", "roof", "ground", "wings"):
         p = os.path.join(BD, "build_math_sciences_sp_%s.py" % part)
+        alt = os.path.join(os.environ.get("DRY_ALT_DIR", ""), "build_math_sciences_sp_%s.py" % part)
+        if os.environ.get("DRY_ALT_DIR") and os.path.exists(alt):  # scratch variant (what-if checks only)
+            p = alt
+            res.setdefault("alt_parts", []).append(alt)
         exec(compile(open(p, encoding="utf-8").read(), p, "exec"), G)
     objs = G["build_tower"]() + G["build_roof"]() + G["build_ground"]() + G["build_wings"]() + G["build_support"]()
     res["n_build_objects"] = len(objs)

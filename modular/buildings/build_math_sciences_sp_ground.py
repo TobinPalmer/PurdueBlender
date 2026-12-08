@@ -86,15 +86,22 @@ def build_ground():
     g.prism(W, _ccw(e + [(SZ_E, SZ_N), (SZ_E, SZ_S)]), ZS, BELT0)
     # --- open breezeway: soffit with downlights, columns with joint rings, paving ---
     bz.hrect(M["soffit"], SZ_W, SZ_E, BY0, BY1, ZS, up=False)
+    # columns (r02 late edit, ESTIMATE pending RESEARCH REQUEST 9): the BOT2022 F3 structural grid, i.e. column lines
+    # x -2.30 / 5.90 / 14.10 with rows BETWEEN the window pairs (under the canopy V-notches, y -16.85 / -10.74 / -4.63);
+    # EVENTS back-projection with the reviewer camera puts the visible E columns on these rows, and no column stands
+    # under the pairs at the facade line. Side about 0.86 m (EVENTS widths, PURDUE_ALUMNUS_2019 vs a person).
+    cols = [(x, y) for y in (-16.85, -10.74, -4.63) for x in (-2.30, 5.90, 14.10)]
+    cols += [(x, y) for y in (-1.66, 4.45) for x in (-5.25, 17.05)]  # lobby-zone columns per research README (unchanged)
+    CH = 0.43
     for x in (-3.78, 0.0, 3.0, 6.0, 9.0, 12.0, 15.60):
         for y in (-20.0, -17.0, -14.0, -11.0, -8.0, -5.5):
-            disc(bz, M["downlight"], x, y, ZS - 0.005, 0.12)
-    cols = [(x, y) for y in (-19.90, -13.83, -7.74) for x in (-5.25, -2.30, 14.15, 17.05)]
-    cols += [(x, y) for y in (-1.66, 4.45) for x in (-5.25, 17.05)]
+            if all(abs(x - cx) > CH + 0.3 or abs(y - cy) > CH + 0.3 for cx, cy in cols):
+                disc(bz, M["downlight"], x, y, ZS - 0.005, 0.12)
     for x, y in cols:
-        bz.box(W, x - 0.29, x + 0.29, y - 0.29, y + 0.29, 0.0, ZS, skip=("-z", "+z"))
+        bz.box(W, x - CH, x + CH, y - CH, y + CH, 0.0, ZS, skip=("-z", "+z"))
         for zr in (0.90, 1.80, 2.70):  # 3 panel joints (RA7)
-            bz.box(M["joint"], x - 0.293, x + 0.293, y - 0.293, y + 0.293, zr - 0.006, zr + 0.006, skip=("-z", "+z"))
+            bz.box(M["joint"], x - CH - 0.003, x + CH + 0.003, y - CH - 0.003, y + CH + 0.003, zr - 0.006, zr + 0.006,
+                   skip=("-z", "+z"))
     bz.hrect(M["paving"], SZ_W, SZ_E, BY0, BY1, 0.004)
     # --- south core (y -27.05..-21.46): white walls, punched door, curb; shallow interior behind the door ---
     Fn = Facade((SZ_E, BY0), (SZ_W, BY0))
