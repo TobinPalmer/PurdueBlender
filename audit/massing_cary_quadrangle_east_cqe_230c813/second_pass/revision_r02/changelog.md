@@ -1,0 +1,36 @@
+# Rank 73: Cary Quadrangle East (`CQE`) — Second-Pass Revision `r02` Changelog
+
+- **Building:** Franklin Levering Cary Quadrangle (East) (`CQE`, Purdue GIS `FID 639`)
+- **Asset Path:** `modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend`
+- **Asset SHA-256:** `0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604`
+- **Export Scene / Collection / Root:** `Building_massing_cary_quadrangle_east_cqe_230c813` / `Asset_massing_cary_quadrangle_east_cqe_230c813` / `AssetRoot_massing_cary_quadrangle_east_cqe_230c813` (campus world coordinates, identity object transform, exact GIS `FID 639` center `(-277.8764, 551.9038)`, `THETA = +0.284508°`)
+- **Reopened Technical & Strict `<= 5.2 mm` Exact SAT Audit (`verify_r02.json`):**
+  - `108` objects in collection (`9` procedural PBR meshes [`266,496` verts / `207,442` faces] + `98` native invisible Cycles `AREA` lights + `1` root empty)
+  - `0` leaked/outside objects, `0` cameras, **`0 / 98` bad visible lights** (`visible_camera = visible_glossy = visible_transmission = False` verified on all `98`)
+  - **`5` self-contained packed high-res RGBA textures** (`CQE_Frieze_Tex` [2048×144], `CQE_Plaque_Tex` [1024×512], `CQE_Rug_Tex` [512×384], `CQE_Painting_Tex` [512×340], `CQE_Vending_Tex` [512×768]), `0` unpacked external images/libraries
+  - **`0` true-2D different-material SAT coplanar overlaps** (`sat_diff: 0`) AND **`0` same-material SAT overlaps** (`sat_same: 0`) even under strict `<= 5.2 mm` sweep-line Sutherland-Hodgman 2D clipping!
+  - Exact world bounds: `X=[-288.2127, -267.5401]`, `Y=[508.6587, 596.5585]`, `Z=[-1.8300, 18.4500]` m.
+
+## All 5 `review_r01` Findings Resolved (`#191`)
+1. **`EXT-1` (Carved Roman Serif Frieze, Tall Stepped Tudor-Arch Portals, Open-Cage Lanterns & Round-Arched Gable Attic Windows):**
+   - Replaced blocky 5×7 bitmap text on `CQE_Frieze_Tex` (`2048×144`) with crisp anti-aliased `Times New Roman Bold` carved Roman serif typography (`FRANKLIN LEVERING CARY MEMORIAL HALL`) with chiseled bevel highlight, recessed shadow & stone grain relief.
+   - Rebuilt the central East & West Indiana limestone entrance portals to rise seamlessly up to the 2F center window sill (`Z = 5.05 m`) with alternating stepped limestone quoins, layered 3-tier concentric curved Tudor-arch hood/architrave moldings over the doorway, and ornate open-cage hanging wrought-iron lanterns (wall scroll bracket, pyramidal iron hood, 4 slender cage bars, rings & glowing inner bulb).
+   - Added authentic semicircular round-arched limestone voussoir heads, arched dark-bronze frames & lunettes to the taller center light of the central triple attic windows AND all slender single attic windows on the North, South & 4 flanking cross-gables.
+2. **`EXT-2` (Zero Roof-Rake Brick Poke-Through, Authentic South Gable Side-Entry Platform Stair & Sunlit Material Calibration):**
+   - Recessed all gable brick triangle slopes (`0.14–0.16 m`) cleanly behind the outer slate roof rake beside the North & South chimneys so zero brick triangles ever poke through the slate roof.
+   - Rebuilt the South gable entrance stair to match `sv_se_corner_oblique.jpg` 1:1: solid monumental South-facing Indiana limestone parapet/platform wall with beveled coping cap & corner pier, plus an 8-step side-ascending limestone staircase rising from the East with sloped stone cheek wall & black wrought-iron handrails.
+   - Deepened `CQE_Brick_Red` (`Specular IOR Level = 0.14`, `Roughness = 0.88`, richer variegated Purdue red-brown) and introduced toned-down `CQE_Limestone_Step` for sunlit exterior stair treads so individual steps cast crisp shadows without flat-white washout.
+3. **`INT-1` (Unobstructed North/South End Vestibules, Airtight Full-Height Stairwell Shaft Plaster & Grounded Structural Mid-Landings/Handrails):**
+   - Relocated the North & South end switchback stairwells cleanly into the solid East pier bay (`u_center = +2.45`, `u ∈ [+1.35, +3.55]`), leaving the central North & South exterior entry doors, F1 terrazzo vestibules, and 2F/3F coupled gable windows 100% unobstructed full height.
+   - Added continuous inter-floor slab-band plaster linings across all open stairwell shafts (North, South & East Central Stairwell) eliminating the horizontal raw red-brick band indoors completely.
+   - Anchored ALL Central, North & South stair mid-landings onto floor-to-underside structural oak support columns at all corners (zero cantilevered floating landings), and terminated all landing & flight guardrails cleanly into solid oak corner newel posts with continuous joined outer & inner sloped flight handrails (zero floating stub ends).
+4. **`INT-2` (Airtight Basement Perimeter, Relocated Cue Rack, Bright Fully Furnished Basement Laundry & North Game Hall, Stocked Vending Machines & Right-Reading F1 Plaque):**
+   - Extended the Basement concrete slab and floor finishes (`CQE_Carpet_Lounge`, `CQE_Oak_Floor`, `CQE_Tile_Bath`) into all 10 projecting-bay alcoves, sealing every basement floor-to-wall perimeter blue-sky daylight slit 100% airtight.
+   - Relocated the Game Room walnut cue rack + 4 wooden pool cues onto the 100% solid interior South partition wall (`v = 12.12`) completely clear of all basement windows.
+   - Divided and fully illuminated & furnished the entire South Basement hall (`v = -37..-12`): Commercial Student Laundry Room (`v = -24.5..-12`, 6 LED troffers + 3 native `AREA` lights, 8 detailed commercial washers + 8 stacked dryers with glass drums/stainless bezels/control panels, 2 central oak folding tables w/ linen stacks, 2 rolling chrome carts, waiting bench) and South Group Study Annex (`v = -37..-24.5`, 4 troffers + 2 `AREA` lights, walnut study tables & chairs).
+   - Fully illuminated & furnished the North Basement Game Hall (`v = +12..+37`, 10 ceiling troffers + 5 native `AREA` lights, regulation 15-ball pool table, ping-pong table, tournament foosball table, air-hockey table, spectator round café tables & lounge seating).
+   - Replaced the solid white Rec Lounge vending slab with high-res packed `CQE_Vending_Tex` showing stocked colorful beverage/snack shelves, keypad, card reader & pickup chute; flipped horizontal UVs on high-res Roman serif `CQE_Plaque_Tex` in F1 Heritage Commons so `CARY QUADRANGLE EAST — EST. 1928` reads cleanly left-to-right.
+5. **`INT-3` (Flush Floor-to-Ceiling Shower Tile, Crystal-Clear Shower Glass, Metallic Chrome Faucets, Painterly Campus Art, Woven Rug & Soft Draped Bedding):**
+   - Replaced the protruding upper shower subway-tile plaque with a single continuous flush floor-to-ceiling subway-tile shower wall matching the wainscot tile depth & scale seamlessly (zero floating plaque or shadow seam).
+   - Created dedicated crystal-clear transparent `CQE_Glass_Shower` for walk-in shower partitions and darkened/polished `CQE_Chrome` (`Base Color = (0.46, 0.49, 0.53)`, `Metallic = 0.98`, `Roughness = 0.08`) so faucets, drains, showerheads & pulls gleam crisply as polished chrome.
+   - Upgraded `CQE_Painting_Tex` to a painterly golden-hour Collegiate Gothic Purdue campus oil landscape, `CQE_Rug_Tex` to a woven warp/weft medallion rug with stepped Greek-key border, and double-suite beds to soft draped overhanging comforters w/ rolled folds, cream sheet cuffs & plump rounded pillows.
