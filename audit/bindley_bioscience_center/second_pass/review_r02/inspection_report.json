@@ -1,0 +1,254 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/bindley_bioscience_center.blend",
+  "asset_sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+  "expected_sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+  "sha256_match": true,
+  "scene_name": "Scene",
+  "scene_match": true,
+  "collections": [
+    "Asset_bindley_bioscience_center"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_bindley_bioscience_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_non_root": [],
+  "object_count": 104,
+  "mesh_count": 6,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "total_verts": 179222,
+  "total_faces": 120695,
+  "material_count": 58,
+  "lights": {
+    "count": 97,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 200.0,
+    "max_energy": 520.0
+  },
+  "packed_images": [
+    {
+      "name": "BIND_Tex_Genomics",
+      "size": [
+        512,
+        320
+      ]
+    },
+    {
+      "name": "BIND_Tex_Microscopy",
+      "size": [
+        512,
+        320
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -16.82,
+      20.08
+    ],
+    "y": [
+      -51.42,
+      47.55
+    ],
+    "z": [
+      0.0,
+      14.42
+    ],
+    "dx": 36.9,
+    "dy": 98.97,
+    "dz": 14.42
+  },
+  "baseline_bounds_m": {
+    "file": "audit/bindley_bioscience_center/second_pass/baseline/baseline.blend",
+    "included_mesh_count": 527,
+    "x": [
+      -16.9233,
+      20.7533
+    ],
+    "y": [
+      -51.4582,
+      47.9088
+    ],
+    "z": [
+      0.0,
+      14.5
+    ],
+    "dx": 37.6766,
+    "dy": 99.367,
+    "dz": 14.5
+  },
+  "manifest_entry": {
+    "kind": "detailed",
+    "file": "buildings/bindley_bioscience_center.blend",
+    "scene": "Scene",
+    "collection": "Asset_bindley_bioscience_center",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -825.9724870358015,
+      -512.0082823935928
+    ],
+    "local_bounds_m": [
+      [
+        -16.923341751098633,
+        20.75327491760254
+      ],
+      [
+        -51.458152770996094,
+        47.90882110595703
+      ],
+      [
+        0.0,
+        14.5
+      ]
+    ]
+  },
+  "sat_diff_mat_4mm": 0,
+  "sat_diff_mat_6mm": 0,
+  "sat_same_mat_xobj_4mm": 0,
+  "sat_same_mat_xobj_6mm": 0,
+  "sat_same_obj_same_mat_4mm": 0,
+  "sat_same_obj_same_mat_6mm": 0,
+  "coplanar_diff_samples": [],
+  "coplanar_same_xobj_samples": [],
+  "coplanar_same_sobj_samples": [],
+  "interior_verts_checked": 152010,
+  "interior_protrusions_count": 0,
+  "interior_protrusion_samples": [],
+  "exterior_glazing_tris_checked": 2157,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "BIND_ExteriorShell",
+      "verts": 3246,
+      "faces": 2427,
+      "materials": 8,
+      "bounds_x": [
+        -16.13,
+        20.05
+      ],
+      "bounds_y": [
+        -50.68,
+        46.26
+      ],
+      "bounds_z": [
+        0.0,
+        11.95
+      ]
+    },
+    {
+      "name": "BIND_RoofAndPenthouse",
+      "verts": 1694,
+      "faces": 1129,
+      "materials": 11,
+      "bounds_x": [
+        -16.16,
+        20.08
+      ],
+      "bounds_y": [
+        -50.71,
+        46.29
+      ],
+      "bounds_z": [
+        9.05,
+        14.42
+      ]
+    },
+    {
+      "name": "BIND_FacadeDetails",
+      "verts": 17256,
+      "faces": 13922,
+      "materials": 12,
+      "bounds_x": [
+        -16.82,
+        19.93
+      ],
+      "bounds_y": [
+        -51.42,
+        47.55
+      ],
+      "bounds_z": [
+        0.0,
+        12.4
+      ]
+    },
+    {
+      "name": "BIND_Glazing",
+      "verts": 5016,
+      "faces": 3762,
+      "materials": 2,
+      "bounds_x": [
+        -16.002,
+        19.89
+      ],
+      "bounds_y": [
+        -50.552,
+        46.122
+      ],
+      "bounds_z": [
+        0.49,
+        9.113
+      ]
+    },
+    {
+      "name": "BIND_InteriorStructure",
+      "verts": 4214,
+      "faces": 3119,
+      "materials": 12,
+      "bounds_x": [
+        -15.7,
+        19.53
+      ],
+      "bounds_y": [
+        -50.28,
+        45.8
+      ],
+      "bounds_z": [
+        0.451,
+        12.37
+      ]
+    },
+    {
+      "name": "BIND_InteriorFurnishings",
+      "verts": 147796,
+      "faces": 96336,
+      "materials": 43,
+      "bounds_x": [
+        -14.852,
+        17.0
+      ],
+      "bounds_y": [
+        -49.85,
+        44.15
+      ],
+      "bounds_z": [
+        0.45,
+        12.842
+      ]
+    }
+  ]
+}
