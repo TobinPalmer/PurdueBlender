@@ -1,0 +1,101 @@
+{
+  "building_id": "massing_campus_edge_343e3d8",
+  "count": 19,
+  "sources": [
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/footprint_local_uv.json",
+      "bytes": 1795,
+      "sha256": "cafc9f2911538a9e6e79698aa3fe4c5255b210a080951b914ff8d4454e10b1f7"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/gsv_metadata.json",
+      "bytes": 2046,
+      "sha256": "d41fa8842e913ab6d63fa0998a5d5495a9569da5cc4842ddbde521868e87e57f"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/orthophoto_uv_grid.png",
+      "bytes": 1245183,
+      "sha256": "8f81e41d8d6a28ed9dfb42a1e1b5fdf14365a0796dc0571513421b51331938f9"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood.jpg",
+      "bytes": 175110,
+      "sha256": "67fed458ff7a3d7eb579a068142ebcbc053b2e39708cfa0abd9e1a2ae095b198"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_01_sw_corner_pierce_wood_2019.jpg",
+      "bytes": 158128,
+      "sha256": "3592e3b5956e08e137736c9efe8dccb2f97175b67b001b0356c13ec5200a4331"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_02_west_south_pierce.jpg",
+      "bytes": 209594,
+      "sha256": "d8b6411a420bb0e6c516e20ab774b2a2f9ad30e88c7dbe75f7af3117a68218a5"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_03_west_mid_pierce.jpg",
+      "bytes": 196077,
+      "sha256": "1650dad7234d249b589a6a485c8a1cf05c779ee9f488ca46c9ac210c99f270a4"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_04_west_north_pierce.jpg",
+      "bytes": 212272,
+      "sha256": "12456ad7cc6a85bcc4932462c68af65f34e3860c44313a9df85de3f63bda1f92"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_05_nw_corner_pierce.jpg",
+      "bytes": 147770,
+      "sha256": "50e70a19d7283c6cbc592e8025abb46c3d9bab03e0747f067777820c66ac7647"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st.jpg",
+      "bytes": 234044,
+      "sha256": "934eb4fe31d773716aa7c6a0f7625be45b073886d038f1195cbe06a7388c6a0b"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_06_south_wood_st_2019.jpg",
+      "bytes": 199463,
+      "sha256": "8d524f9b85cd6dc0e09bc6a7ad8533c8766a6d444bb23dca181474eb71794324"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st.jpg",
+      "bytes": 170683,
+      "sha256": "02682ea23591afe8d0017f0ef5091bd49eea218870642f8cdd6848a24d6d8f1e"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_07_se_corner_wood_st_2019.jpg",
+      "bytes": 189004,
+      "sha256": "86a6e078eb3640c0a2aeee63bb8f888a56e95776d0bbe63abae11afd50fa38a2"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_08_east_chauncey.jpg",
+      "bytes": 169914,
+      "sha256": "a413569dd5a5c814d53185f3687a7b3a1a22a9c87e310c7a1dcefd58025e2caa"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_08_east_chauncey_n.jpg",
+      "bytes": 112586,
+      "sha256": "fa0f78e971d8980e671f2396a8c21766fd8a04fdc4452d67cc45b9ba49c940ac"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_09_north_state_st_w.jpg",
+      "bytes": 142597,
+      "sha256": "9c27e306829d67452f9385a47fdd58bfc72af50f8077f1fd38a029e037e1847c"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_10_ne_state_chauncey.jpg",
+      "bytes": 167528,
+      "sha256": "5074e6a70fa9fe5f34c44d2749c78b28b0927f15cd393647fab04ad4c66814fc"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_10_north_state_st_e.jpg",
+      "bytes": 165929,
+      "sha256": "5348ec330513b9a3d23bff90c5d059f9de8962f0831000200325c682dfc8b73a"
+    },
+    {
+      "file": "audit/massing_campus_edge_343e3d8/second_pass/sources/sv_11_west_pierce_far_sw.jpg",
+      "bytes": 192582,
+      "sha256": "cbac22aee1613b6ca7c7c397179a186373b5e32065d467358e9d5cb9531cb737"
+    }
+  ]
+}
