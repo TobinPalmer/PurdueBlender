@@ -14,6 +14,11 @@ Pull origin/master, check README.md and AGENT.md, and spawn parallel Gemini suba
 Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen), inspect the Master Blend Position & Alignment Verification table in README.md and modular/manifest.json, and spawn parallel Gemini subagents (alignment inspectors/fixers and independent verifiers, never SOL agents) to verify and fix the position, rotation, and ground elevation (Z=0) of every remaining building in purdue_campus_master.blend. Compare each building's live linked placement in purdue_campus_master.blend against Purdue GIS footprints, aerial imagery, and neighboring roads and buildings, fixing any misaligned asset coordinates or placement markers with zero overlap and re-verifying a clean fresh-open of the master file. Update each building's position status in README.md, run python3 scripts/update_readme_10_of_10.py, and commit and push every verified fix immediately to origin/master while rotating subagents through the remaining buildings.
 ```
 
+### Campus Environment, Roads & Landscaping Swarm (Site Realism)
+```text
+Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a parallel Antigravity swarm of Gemini workers (builders, independent visual reviewers, and one serialized committer — never SOL agents) to execute the Campus Environment, Roads & Landscaping Realism Plan. Complete and independently verify Wave 0 first (geospatial/Arboretum data pack, multi-LOD foliage library, PBR material library, and Purdue street-furniture kit), then fan out in parallel across Wave 1 (terrain/Wabash River and the 5 arterial road corridors), Wave 2 (Tier 1 hero precincts to 10.0/10), and Wave 3 (remaining precincts to ≥9.5/10). Enforce zero building clipping, strict Z-layering, LOD budgets, portable relative links, and multi-angle renders checked against real Purdue aerial/Street View references. Save curated renders in finished_site/<module_id>/, update Section 3 of README.md, leave purdue_campus_master.blend untouched unless running as Tobin, and commit and push every verified milestone immediately to origin/master.
+```
+
 ---
 
 <a id="second-pass-exterior-ranking"></a>
@@ -522,3 +527,138 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 231 | [Horizon Bank](modular/buildings/massing_horizon_bank_debc8f2.blend) | Tobin | world | Pending | location proxy |
 | 232 | [Felix Haas Hall](modular/buildings/felix_haas_hall.blend) | Tobin | local (`-214.8, -64.0`) | Pending | — |
 <!-- alignment-table:end -->
+---
+
+<a id="campus-environment-realism-plan"></a>
+## 3. Campus Environment, Roads, Vegetation & Realism Plan
+
+Building upgrades alone leave Purdue sitting on a sparse baseline ground plane. Today, [`modular/site/campus_site.blend`](modular/site/campus_site.blend) contains a coarse 40×35 terrain grid, simplified ribbon roads, basic sidewalks, and the Loeb/Engineering fountains, while only one mall has an upgraded site prototype ([`modular/site/engineering_mall_groundwork_patch.blend`](modular/site/engineering_mall_groundwork_patch.blend), audited at **8.4/10** in [`audit/engineering_precinct/foliage_evaluation.md`](audit/engineering_precinct/foliage_evaluation.md)). That prototype proved the OSM + Purdue Arboretum + linked-library approach works, but also surfaced four blockers we must solve before scaling campus-wide:
+
+1. **Performance bottleneck:** Its single broadleaf proxy ([`modular/site/foliage_library/engineering_foliage_library.blend`](modular/site/foliage_library/engineering_foliage_library.blend)) has 148,509 faces per tree—unusable across ~4,000+ campus trees without distance LODs and species-family variety.
+2. **Incomplete road & pedestrian geometry:** Arterial corridors (Mitch Daniels Blvd / State St, W Stadium Ave, Northwestern Ave, Grant St, University St, Martin Jischke Dr, Harrison St) lack real lane counts, turn bays, roundabouts, medians, ADA curb ramps, crosswalk striping, green/protected cycle tracks, traffic signals, and striped parking lots.
+3. **Missing campus-wide hardscape, vegetation & street furniture:** Outside Engineering Mall, campus lacks Purdue's signature red brick/architectural concrete plaza ratios (documented in [`street_view_pavement_audit.md`](street_view_pavement_audit.md)), Indiana Bedford limestone seatwalls, sunken bioswales/rain gardens, calibrated Midwest turf, athletic fields, historic fluted acorn lampposts, benches, bike racks, blue-light emergency phones, CityBus shelters, and campus monuments/statues.
+4. **Monolithic site file contention:** Parallel swarm workers cannot safely edit `campus_site.blend` or `purdue_campus_master.blend` directly without overwriting each other.
+
+### 3.1 Target Architecture — Four Non-Colliding Modular Layers
+
+To let a large Antigravity swarm work in parallel with zero merge conflicts, zero seam cracks, and strict visual consistency, campus environment work is partitioned into **four orthogonal layers** backed by **shared read-only Wave 0 foundations**:
+
+1. **Wave 0 — Shared Foundations (Built, independently approved, then frozen for downstream builders):**
+   - **Geospatial & Reference Pack (`research/campus_environment/`):** Single authoritative snapshot in project XY meters (`origin 40.4274, -86.9137`; `M_PER_LAT = 111040.0`, `M_PER_LON = 111412.84 * cos(radians(40.4274))`):
+     - Full campus OpenStreetMap Overpass extract (roads, lanes, surfaces, cycleways, footways, plazas, parking, grass/woods/water, crossings).
+     - Complete **Purdue Campus Arboretum Open Data** tree & shrub inventory (~4,000+ georeferenced records with species, habit, DBH, spread, height).
+     - **Building footprint clearance mask** (`building_footprints_mask.json`) compiled from [`modular/manifest.json`](modular/manifest.json) + [`audit/official_footprints_reference.blend`](audit/official_footprints_reference.blend) so every road, walk, curb, prop, and tree automatically stays clear of all 232 buildings.
+     - IndianaMap / Tippecanoe County 1 m LiDAR DEM reference metadata + curated street-level/aerial reference index per precinct (building on [`street_view_pavement_audit.md`](street_view_pavement_audit.md)).
+   - **Multi-Species, Multi-LOD Foliage Library (`modular/site/libraries/campus_foliage_library.blend`):** CC0/original packed Blender Asset Browser library organized by Purdue botanical family and strict 3-tier LODs:
+     - `LOD0` (25k–45k faces): Hero specimen trees framing core plazas (WALC, Bell Tower, Engineering Fountain, Memorial Mall, PMU).
+     - `LOD1` (6k–15k faces, textured leaf-card clusters with translucent shading): Default campus core canopy.
+     - `LOD2` (1k–3k faces): Perimeter streets, residential quarters, and Wabash River woods.
+     - Species families: Mature Indiana Broadleaf (Red/White/Shumard Oak, Sycamore/London Plane, Sugar/Red Maple, Elm), Feather-Canopy Mall Trees (Honey Locust, Ginkgo, Bald Cypress), Ornamentals (Crabapple, Eastern Redbud, Serviceberry/Dogwood), Conifers (White Pine, Norway Spruce, Arborvitae/Juniper), Shrubs & Hedges, Native Rain-Garden Perennials / Bioswale Grasses, and Mulch Rings / Cast-Iron Tree Grates.
+   - **Calibrated Campus Materials Library (`modular/site/libraries/campus_materials_library.blend`):** Packed, meter-scaled PBR materials using consistent campus object-space coordinates so adjacent precincts join with zero color or scale seams:
+     - Fresh & weathered roadway asphalt, crack/wear variation, thermoplastic lane/crosswalk paint, green bike-lane acrylic, Third Street Purdue branding decals (Motion "P", Boilermaker Special, Bell Tower, typography).
+     - Broom-finished architectural concrete (5×5 ft sawcut grid), weathered curb concrete, exposed-aggregate plaza concrete.
+     - Purdue signature red clay pavers (herringbone & Flemish bond + soldier-course borders) and Indiana Bedford limestone (dressed coping & split-face seatwall veneer).
+     - Vibrant calibrated Midwest turf (fixing the desaturated brown grass noted in the v1 audit), striped athletic field turf, dark hardwood mulch/rain-garden soil, gravel, Wabash River water, and riprap stone.
+   - **Purdue Street Furniture & Infrastructure Kit (`modular/site/libraries/campus_props_library.blend`):** Local-origin collection instances for Purdue-authentic fixtures: historic black fluted acorn lampposts, modern LED street/pedestrian poles, black steel-slat & teak-slat benches, modular 18–24" limestone-capped seatwalls, granite/steel bollards, blue-light emergency phones, branded trash/recycling stations, U/wave bike racks, CityBus shelters, mast-arm traffic signals, pedestrian signal heads, street-name blades, campus wayfinding monoliths, storm grates, and fire hydrants.
+   - **Automated Site QA Tool (`scripts/site_tools/verify_site_module.py`):** Headless Blender 5.3 checker validating clean reopen, portable `//...` relative links, zero building-footprint clipping, Z-stack compliance, instance-only foliage/props, and face/LOD budgets.
+
+2. **Layer A — Base Terrain & Wabash River (`modular/site/terrain/campus_terrain.blend`):**
+   - Continuous subgrade (`Z = -0.020 m` under flat campus pads) eliminating sky-bleed gaps between mapped polygons.
+   - **Strict `Z = 0.000 m` Building-Pad Lock:** Every building footprint and core quad pad remains flush at `Z = 0.000 m` so zero buildings float or sink.
+   - Smooth, realistic topographic transitions outside flat pads: Slayter Hill amphitheater slope, State Street Hill descent east of Chauncey into the Wabash River valley, Wabash River channel with realistic water & riparian banks, and upgraded bridge decks/piers/railings for the John T. Myers Pedestrian Bridge, Columbia/State St Bridge, and Harrison St Bridge.
+
+3. **Layer B — Arterial Road Corridors & Surface Parking (`modular/site/roads/`):**
+   - Built as **5 seamless corridor modules** from shared intersection anchor coordinates (preventing broken lanes or misaligned curbs at precinct edges):
+     - `roads_mitch_daniels_state` (Mitch Daniels Blvd / W State St / Chauncey gateway, medians, protected cycle track, turn bays, bus pullouts)
+     - `roads_stadium_northwestern` (W Stadium Ave, Northwestern Ave, Stadium Mall Dr, roundabouts & intersections)
+     - `roads_central_ns` (University St, Grant St, Sheetz St, Russell St, Oval Dr)
+     - `roads_west_south` (Martin Jischke Dr, MacArthur Dr, McCormick Rd, Harrison St, Wood St)
+     - `roads_parking_service` (Surface parking lots with painted stalls, islands, ADA spaces, service drives, loading aprons)
+   - Each road builder exports its finalized outer curb rings to `research/campus_environment/road_curbs.json` so Wave 2/3 precinct builders terminate sidewalks, lawns, and curb ramps cleanly against road edges.
+
+4. **Layer C — 12 Non-Overlapping Campus Precincts (`modular/site/precincts/`):**
+   - Strictly non-overlapping, gap-free rectangular partition of `X: [-1500, 1900]`, `Y: [-1250, 1200]` (**8.33 km²**) aligned to real campus arterial seams (`X = -700, -160, +280`; `Y = -370, -130, +90, +380`).
+   - Each precinct owns `modular/site/precincts/<id>.blend`, `modular/site/precincts/build_<id>.py`, `audit/site/<id>/`, and curated renders in `finished_site/<id>/`.
+   - Builds precinct hardscape (walkways, plazas, brick bands, steps, ramps, seatwalls, sunken bioswales), places georeferenced Purdue Arboretum trees/shrubs and evidence-backed rain gardens/lawns using Wave 0 collection instances, and places street furniture and local landmarks (e.g., Purdue Arch, Unfinished Block P, Neil Armstrong Statue, Boilermaker Statue, Amelia Earhart Statue, John Purdue Grave).
+
+5. **Layer D — Master Integration (Tobin Only):**
+   - [`scripts/rebuild_master_clean_53.py`](scripts/rebuild_master_clean_53.py) links every approved terrain, road, and precinct module via portable `//modular/site/...` paths into `purdue_campus_master.blend` and incrementally retires superseded legacy objects from `campus_site.blend` while preserving existing fountains (`Engineering`, `Loeb`) and cameras. Non-Tobin contributors (including `Tobin Mac` and `Rossen`) never touch `purdue_campus_master.blend`.
+
+### 3.2 Spatial, Z-Stack & Performance Contracts
+
+Every builder script in Waves 1–3 MUST enforce these invariants (checked automatically by `verify_site_module.py`):
+
+| Elevation (relative to local `Z_ground`) | Layer / Feature | Rule |
+| ---: | --- | --- |
+| `-0.35 to -0.20 m` | Sunken bioswales & rain gardens | Recessed soil/mulch pockets framed by retaining curbs/seatwalls |
+| `-0.020 m` | Continuous terrain / turf subgrade | Prevents blue-sky cracks between mapped polygons |
+| `0.000 m` | Building ground plane & road gutter | Road asphalt crowns gently to `+0.025 m` at centerline |
+| `+0.008 m` | Road paint & markings | Thermoplastic stripes, crosswalk bars, green bike paint, Third St graphics (zero Z-fighting) |
+| `+0.015 m` | Mapped lawn parcels & athletic fields | Calibrated Midwest turf & striped sports fields |
+| `+0.030 m` | Flush pedestrian walkways & plazas | Brick/concrete malls, entrance aprons, plaza inlays |
+| `+0.150 m` | Raised 6-inch road curbs & curb walks | Vertical concrete curbs & medians; ramp smoothly to `0.00–0.03 m` at ADA crosswalks & building entries |
+| `+0.46 to +0.61 m` | Tiered seatwalls & raised planters | 18–24" Indiana Bedford limestone coping over brick/stone veneer |
+
+- **Building Clearance:** Load `research/campus_environment/building_footprints_mask.json`; subtract all building footprints from paved/turf geometry and keep curbs/props `≥ 0.5 m` and tree trunks `≥ 1.5–2.5 m` clear of walls so zero objects clip inside any building.
+- **Boundary Clipping:** Every precinct clips all generated polygons, ribbons, and plant placements strictly inside `[min_x, max_x) × [min_y, max_y)` (shared seam lines owned by the west/south precinct) so adjacent precincts never double-place geometry or Z-fight.
+- **Instancing & Budget:** All trees, shrubs, lampposts, benches, racks, bollards, and signals MUST be linked collection instances from `modular/site/libraries/` (zero duplicated mesh datablocks); static hardscape stays under `150k` faces per precinct; textures stay packed inside shared libraries with relative `//...` links.
+
+### 3.3 Swarm Execution Waves & Role Topology
+
+Per [`AGENT.md`](AGENT.md), spawn **Gemini** workers only (**never SOL agents**):
+- **Coordinator:** Assigns modules wave-by-wave, enforces strict per-module file ownership, and rotates idle workers onto the next ready module.
+- **Builders (4–6 parallel):** Each owns exactly one module (`.blend`, `build_<id>.py`, `audit/site/<id>/`). Never edits shared libraries after Wave 0, never touches building `.blend`s, and never edits `purdue_campus_master.blend`.
+- **Independent Visual Reviewers (2–3 parallel):** Separate from the builder; opens the exact saved `.blend` (verifying SHA-256 + clean Blender 5.3 reopen), runs `verify_site_module.py`, compares multi-angle renders against real Purdue aerial & Street View references, and writes `audit/site/<id>/review_rNN/result.json`. Builders cannot self-approve; any score below threshold loops back for targeted fixes and a fresh independent regrade.
+- **Serialized Committer (1 worker):** Runs `git pull --rebase --autostash origin master`, commits strictly scoped module files + curated renders (`finished_site/<id>/`) + updated Section 3 table row, and pushes immediately to `origin/master` so parallel workers never collide on git locks.
+
+**Wave Order & Exit Gates:**
+- **Wave 0 (Foundation Gate):** 4 parallel builders (`env_data_pack`, `lib_foliage`, `lib_materials`, `lib_props`) + 1 independent reviewer. *Exit gate:* All 4 assets independently verified **10.0/10** with swatch/turntable sheets, LOD face-count checks, and `verify_site_module.py` passing.
+- **Wave 1 (Terrain & Arterial Road Spine):** 6 parallel builders (`terrain_campus_wabash` + 5 road corridors) + 2 independent reviewers. *Exit gate:* All 6 pass **≥9.5/10** with verified intersection stitching and exported `road_curbs.json`.
+- **Wave 2 (Tier 1 Hero Core Precincts — 10.0/10 Target):** 4 parallel builders (`precinct_centennial_walc`, `precinct_engineering_mall`, `precinct_memorial_mall_union`, `precinct_third_street_promenade`) + 2 independent reviewers. *Exit gate:* All 4 reach independently verified **10.0/10**.
+- **Wave 3 (Tier 2 & 3 Campus-Wide Precincts — ≥9.5/10 Target):** Remaining 8 precincts built and reviewed in parallel batches of 4–6 builders + 2–3 reviewers until all 8 pass **≥9.5/10**.
+- **Wave 4 (Master Integration & Campus Tour QA — Tobin Only):** Update [`scripts/rebuild_master_clean_53.py`](scripts/rebuild_master_clean_53.py) to link all verified site modules, retire superseded legacy `campus_site.blend` meshes, verify cross-precinct seams & clearance across all 232 buildings, and render a full-campus aerial + street-level verification showcase.
+
+### 3.4 Independent Visual Review Rubric (10-Point Scale)
+
+Every site module is graded from its exact saved `.blend` using **at least 1 top-down orthophoto comparison, ≥4 eye-level pedestrian/street-view cameras, and ≥2 close-up material/junction renders** compared against real Purdue imagery:
+
+| Criterion | Max Points | What the Reviewer Verifies |
+| --- | ---: | --- |
+| Geographic, GIS/OSM & Arboretum Alignment + Building Clearance | 2.0 | Exact road/walk/tree XY vs. aerial orthophotos & Arboretum data; zero building clipping |
+| Roadway, Plaza & Cross-Section Realism | 2.5 | True lane/walk widths, 6" curbs, ADA ramps, crosswalks, bike lanes, brick/concrete ratios, seatwalls, bioswales |
+| Vegetation Realism, Species Habit & Canopy Density | 2.0 | Realistic species/habit variety, natural scale/rotation variance, lush Midwest turf, rain-garden beds, proper LODs |
+| Street Furniture, Signage & Campus Landmarks | 1.5 | Accurate Purdue acorn lampposts, benches, bike racks, blue lights, bollards, traffic signals, bus shelters, monuments |
+| Material Calibration, Seamless Boundaries & Performance | 1.0 | Meter-scaled packed PBRs, zero Z-fighting, clean seam contact with roads/neighbors, LOD & instancing budgets |
+| Whole-Module Photorealism & Multi-Angle Consistency | 1.0 | Reads unmistakably like actual Purdue West Lafayette across aerial, street-level, and close-up views |
+| **Total** | **10.0** | **Acceptance bar: `10.0/10` for Wave 0 & Tier 1 Hero Precincts; `≥9.5/10` for Terrain, Roads & Tier 2/3 Precincts** |
+
+**Hard Pass/Fail Gates (mandatory regardless of score):** zero building intersections/clipping, zero floating or sunken assets, zero Z-fighting, 100% portable `//...` relative links, clean headless Blender 5.3 reopen, LOD compliance, and curated proof renders saved in `finished_site/<module_id>/`.
+
+### 3.5 Site Realism Modules & Progress Tracker
+
+<!-- site-realism-table:start -->
+| Wave | Module ID | Target Asset Path | Scope / Bounds (`X`, `Y` in campus m) | Target | Status |
+| --- | --- | --- | --- | ---: | --- |
+| Wave 0 | `env_data_pack` | `research/campus_environment/` | Full campus OSM, Purdue Arboretum (~4k+ plants), building clearance mask, LiDAR & Street View refs | 10.0/10 | Pending |
+| Wave 0 | `lib_foliage` | `modular/site/libraries/campus_foliage_library.blend` | Multi-species LOD0/LOD1/LOD2 Purdue trees, shrubs, bioswale grasses, mulch rings & grates | 10.0/10 | Pending |
+| Wave 0 | `lib_materials` | `modular/site/libraries/campus_materials_library.blend` | Calibrated meter-scaled asphalt, markings, concrete, red brick pavers, Bedford limestone, turf, water | 10.0/10 | Pending |
+| Wave 0 | `lib_props` | `modular/site/libraries/campus_props_library.blend` | Purdue acorn lampposts, LEDs, benches, seatwalls, bollards, racks, blue lights, signals, bus shelters | 10.0/10 | Pending |
+| Wave 1 | `terrain_campus_wabash` | `modular/site/terrain/campus_terrain.blend` | Full terrain subgrade (`Z=0` building pads), Slayter/State St slopes, Wabash River & 3 bridges | ≥9.5/10 | Pending |
+| Wave 1 | `roads_mitch_daniels_state` | `modular/site/roads/roads_mitch_daniels_state.blend` | Mitch Daniels Blvd / W State St / Chauncey arterial corridor, medians, cycle track, crosswalks | ≥9.5/10 | Pending |
+| Wave 1 | `roads_stadium_northwestern` | `modular/site/roads/roads_stadium_northwestern.blend` | W Stadium Ave, Northwestern Ave, Stadium Mall Dr, roundabouts & signalized intersections | ≥9.5/10 | Pending |
+| Wave 1 | `roads_central_ns` | `modular/site/roads/roads_central_ns.blend` | University St, Grant St, Sheetz St, Russell St, Oval Dr corridors & intersections | ≥9.5/10 | Pending |
+| Wave 1 | `roads_west_south` | `modular/site/roads/roads_west_south.blend` | Martin Jischke Dr, MacArthur Dr, McCormick Rd, Harrison St, Wood St corridors | ≥9.5/10 | Pending |
+| Wave 1 | `roads_parking_service` | `modular/site/roads/roads_parking_service.blend` | Campus surface parking lots, painted stalls, islands, ADA spaces, service drives & loading bays | ≥9.5/10 | Pending |
+| Wave 2 | `precinct_centennial_walc` | `modular/site/precincts/precinct_centennial_walc.blend` | `X[-160, 280] × Y[-130, 90]` — Centennial Mall, WALC forecourt, Bell Tower Plaza, Potter Quad, Wetherill | 10.0/10 | Pending |
+| Wave 2 | `precinct_engineering_mall` | `modular/site/precincts/precinct_engineering_mall.blend` | `X[-160, 280] × Y[90, 380]` — Engineering Mall, Fountain Plaza, MSEE/Hovde/EE/Armstrong apron | 10.0/10 | In progress (v1: 8.4/10) |
+| Wave 2 | `precinct_memorial_mall_union` | `modular/site/precincts/precinct_memorial_mall_union.blend` | `X[-160, 280] × Y[-370, -130]` — Memorial Mall, Oval Dr, Loeb/Founders Park, PMU, Stewart, Hicks, Purdue Arch | 10.0/10 | Pending |
+| Wave 2 | `precinct_third_street_promenade` | `modular/site/precincts/precinct_third_street_promenade.blend` | `X[-700, -160] × Y[-130, 90]` — Third St branded cycle track & bioswales, Krach, Lawson, Bechtel, Armory | 10.0/10 | Pending |
+| Wave 3 | `precinct_west_academic_beering` | `modular/site/precincts/precinct_west_academic_beering.blend` | `X[-700, -160] × Y[-370, -130]` — Beering, Math, Felix Haas, Honors South, Stone/Matthews/Schleman | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_north_central_quads` | `modular/site/precincts/precinct_north_central_quads.blend` | `X[-700, -160] × Y[90, 380]` — Heine Pharmacy, Wiley Hall, Wiley Dining, Tarkington south, central lawns | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_north_athletics` | `modular/site/precincts/precinct_north_athletics.blend` | `X[-700, 280] × Y[380, 1200]` — Ross-Ade, Mackey Arena, Lambert, Cary Quad, athletic plazas & tailgating | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_south_campus_ag` | `modular/site/precincts/precinct_south_campus_ag.blend` | `X[-700, 280] × Y[-1250, -370]` — Krannert, Ag Admin, Lilly, Hansen, Horticulture Gardens, Vet Med, ABE | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_west_res_corec` | `modular/site/precincts/precinct_west_res_corec.blend` | `X[-1500, -700] × Y[-370, 380]` — Co-Rec, Aquatic Center, Earhart/Shreve/Hillenbrand/McCutcheon, intramurals | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_discovery_park` | `modular/site/precincts/precinct_discovery_park.blend` | `X[-1500, -700] × Y[-1250, -370]` — Birck, Bindley, Burton Morgan, Convergence, stormwater ponds & prairie beds | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_slayter_north_res` | `modular/site/precincts/precinct_slayter_north_res.blend` | `X[-1500, -700] × Y[380, 1200]` — Slayter Hill & Center, north intramural fields, NW residential/Greek edge | ≥9.5/10 | Pending |
+| Wave 3 | `precinct_chauncey_riverfront` | `modular/site/precincts/precinct_chauncey_riverfront.blend` | `X[280, 1900] × Y[-1250, 1200]` — Chauncey Village, Rawls, State St Hill, Tapawingo Park, Wabash Heritage Trail | ≥9.5/10 | Pending |
+<!-- site-realism-table:end -->
