@@ -1,0 +1,137 @@
+{
+  "building_id": "maclure_cooperative",
+  "asset_path": "modular/buildings/maclure_cooperative.blend",
+  "asset_sha256": "840d51a61ff762f423e8dc3b54890ea446e532bc6d1a0f1329afcbf4af51eb16",
+  "scene": "Building_maclure_cooperative",
+  "expected_scene": "Building_maclure_cooperative",
+  "collection": "Asset_maclure_cooperative",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 38,
+  "mesh_objects": 11,
+  "mesh_names": [
+    "MC_Burgundy_Shutters",
+    "MC_Exterior_Glazing",
+    "MC_Exterior_Siding",
+    "MC_Exterior_Trim_Windows",
+    "MC_Foundation_Shell",
+    "MC_Front_Deck_And_Porch",
+    "MC_Interior_Architecture",
+    "MC_Interior_Furnishings",
+    "MC_Interior_Perimeter_Walls",
+    "MC_Roof_And_Chimney",
+    "MC_Site_Boulder_And_Garden"
+  ],
+  "light_objects": 26,
+  "total_vertices": 33780,
+  "total_polygons": 24790,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "maclure_art_home.png",
+    "maclure_boulder_sign.png",
+    "maclure_chalkboard.png",
+    "maclure_composite.png",
+    "maclure_duties_board.png",
+    "maclure_exit_sign.png",
+    "maclure_tagboard.png",
+    "maclure_welcome_board.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -7.5,
+    -14.2,
+    -2.15
+  ],
+  "bounds_max": [
+    7.2,
+    10.5,
+    12.29
+  ],
+  "size_m": [
+    14.7,
+    24.7,
+    14.44
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 2,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_diff_pairs": {},
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_count": 2,
+  "sat_6mm_same_pairs": {
+    "MC_Boulder_Stone (MC_Site_Boulder_And_Garden <-> MC_Site_Boulder_And_Garden)": 2
+  },
+  "sat_6mm_same_samples": [
+    {
+      "pair": [
+        "MC_Boulder_Stone",
+        "MC_Boulder_Stone"
+      ],
+      "objs": [
+        "MC_Site_Boulder_And_Garden",
+        "MC_Site_Boulder_And_Garden"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0072,
+      "plane_delta_mm": 0.36,
+      "pos": [
+        2.988,
+        -12.324,
+        0.519
+      ],
+      "normal": [
+        -0.07,
+        1.0,
+        0.05
+      ]
+    },
+    {
+      "pair": [
+        "MC_Boulder_Stone",
+        "MC_Boulder_Stone"
+      ],
+      "objs": [
+        "MC_Site_Boulder_And_Garden",
+        "MC_Site_Boulder_And_Garden"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0074,
+      "plane_delta_mm": 0.38,
+      "pos": [
+        3.589,
+        -12.868,
+        0.525
+      ],
+      "normal": [
+        0.27,
+        -0.96,
+        0.09
+      ]
+    }
+  ],
+  "glazing_panes_checked": 64,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "MC_Glass_Exterior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
