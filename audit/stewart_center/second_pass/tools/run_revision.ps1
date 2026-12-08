@@ -20,7 +20,8 @@ param(
   [string]$Prev = 'baseline_next30',
   [string]$IntViews = '',
   [int]$Wait = 50400,
-  [int]$Timeout = 21600
+  [int]$Timeout = 21600,
+  [string]$Tag = ''
 )
 $WC = 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30'
 $C = 'C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\stewart_center'
@@ -51,10 +52,10 @@ if ($Install) {
 }
 
 if (-not $NoChain) {
-  $log = "$C\logs\${Rev}_chain.log"
+  $log = "$C\logs\${Rev}${Tag}_chain.log"
   $open = $ASSET; if ($Steps.Split(',') -contains 'build') { $open = "$C\assets\base_firstpass_a10c5e28e0e9.blend" }
   $ia = @(); if ($IntViews) { $ia = @('--int-views', $IntViews) }
-  python $RB --building stewart_center --wait $Wait --timeout $Timeout --tail 5 --log $log -- $open --python "$T/chain.py" -- --steps $Steps --asset $ASSET --rev-dir $OUT --cache-dir $CR --samples $Samples --scale $Scale --mscale $MScale @ia *> "$C\logs\${Rev}_chain_wrapper.log"
+  python $RB --building stewart_center --wait $Wait --timeout $Timeout --tail 5 --log $log -- $open --python "$T/chain.py" -- --steps $Steps --asset $ASSET --rev-dir $OUT --cache-dir $CR --samples $Samples --scale $Scale --mscale $MScale @ia *> "$C\logs\${Rev}${Tag}_chain_wrapper.log"
   Write-Output "CHAIN exit=$LASTEXITCODE"
   Select-String -Path $log -Pattern 'BUILD_OK|CHAIN_STEP|CHAIN_DONE|Traceback|Error:' | Select-Object -Last 20 | ForEach-Object { $_.Line }
   if ($Steps.Split(',') -contains 'build') {

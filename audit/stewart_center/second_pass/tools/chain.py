@@ -41,11 +41,23 @@ REV = arg('--rev-dir')
 CACHE = arg('--cache-dir')
 for _p in (ASSET, REV, CACHE):
     assert _p and os.path.isabs(_p), 'absolute --asset, --rev-dir and --cache-dir required'
+# Overrides read when the job gets its slot (so a queued job can be retargeted without losing its queue place):
+#   <cache-dir>/steps_override.txt      replaces --steps (comma separated)
+#   <cache-dir>/int_views_override.txt  replaces --int-views
+#   <cache-dir>/builder_source.txt      absolute path of the builder file to snapshot instead of the live builder
+_ov = os.path.join(CACHE, 'steps_override.txt')
+if os.path.exists(_ov):
+    STEPS = [s.strip() for s in open(_ov, encoding='utf-8').read().replace('\n', ',').split(',') if s.strip()]
+    print('CHAIN_STEPS_OVERRIDE', ','.join(STEPS), flush=True)
 SAMPLES = arg('--samples', '24')
 SCALE = arg('--scale', '0.75')
 MSCALE = arg('--mscale', '0.6')
 SP_SAMPLES = arg('--sp-samples', '24')
 INT_VIEWS = arg('--int-views', '')
+_iv = os.path.join(CACHE, 'int_views_override.txt')
+if os.path.exists(_iv):
+    INT_VIEWS = ','.join(v.strip() for v in open(_iv, encoding='utf-8').read().replace('\n', ',').split(',') if v.strip())
+    print('CHAIN_INT_VIEWS_OVERRIDE', INT_VIEWS, flush=True)
 EXTRA = os.path.join(CACHE, 'extra_views.txt')
 if INT_VIEWS and os.path.exists(EXTRA):
     _x = [v.strip() for v in open(EXTRA, encoding='utf-8').read().replace('\n', ',').split(',') if v.strip()]
@@ -77,6 +89,10 @@ def run(name, script, args, reopen=True):
 if 'build' in STEPS:
     os.makedirs(CACHE, exist_ok=True)
     _live = os.path.join(WC, 'modular', 'buildings', 'build_stewart_center_second_pass.py')
+    _bs = os.path.join(CACHE, 'builder_source.txt')
+    if os.path.exists(_bs):
+        _live = open(_bs, encoding='utf-8').read().strip()
+        print('CHAIN_BUILDER_SOURCE', _live, flush=True)
     _src = open(_live, 'rb').read()
     _snap = os.path.join(CACHE, 'builder_snapshot.py')
     open(_snap, 'wb').write(_src)
