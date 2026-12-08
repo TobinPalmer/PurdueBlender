@@ -6,6 +6,13 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **02:23Z (12-08): resumed after the 02:20Z UNPAUSE (and server restart).** Asset still r01 604fd8fde85f (hash
+  checked), working tree clean. Re-queued `make_revision.py r02 --prev r01 --build --coplanar <cache>\coplanar_r02.json
+  > <cache>\make_rev_r02.log` at 02:22Z (main lane; builds a5d1966b). Sent `math_sciences RESEARCH REQUEST 9`
+  (breezeway column positions, item 1 below) to the research lead and `RR-PENDING math_sciences 9` to the
+  coordinator. If the answer arrives before Blender starts (`<cache>\multi_r02_blender.log` absent), fold it into
+  the ground builder + dry run; otherwise it goes into r03. Next request number: 10.
+
 - **Paused 01:25Z (12-08), coordinator PAUSE request (01:21Z, halve running agents).** Where I stopped: r02 builders
   are committed (a5d1966b) but r02 is NOT built. The queued job (task-1672, queue position 13 of 26) was killed
   before Blender started (`<cache>\multi_r02_blender.log` absent). Asset on disk is still r01 604fd8fde85f. No
