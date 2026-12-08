@@ -1,4 +1,4 @@
-"""Generate 8 high-resolution 2x-supersampled TrueType RGBA textures for Harrison Street Parking Garage (PGH)."""
+"""Generate 10 high-resolution 2x-supersampled TrueType RGBA textures for Harrison Street Parking Garage (PGH)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -151,6 +151,49 @@ def make_clinical_sign():
     save_2x(im, "pgh_clinical_sign.png")
 
 
+def make_exit_sign():
+    # Crisp glowing emerald-green commercial EXIT sign on clean white housing
+    im = Image.new("RGBA", (1024, 512), (240, 244, 242, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([18, 18, 1006, 494], outline=(42, 46, 50, 255), width=20)
+    dr.rectangle([48, 48, 976, 464], fill=(16, 48, 28, 255))
+    dr.text((512, 256), "EXIT", fill=(60, 255, 118, 255), font=get_font(238, bold=True), anchor="mm")
+    # Crisp directional chevrons flanking EXIT with clean breathing room
+    dr.polygon([(92, 256), (160, 194), (160, 226), (128, 256), (160, 286), (160, 318)], fill=(60, 255, 118, 255))
+    dr.polygon([(932, 256), (864, 194), (864, 226), (896, 256), (864, 286), (864, 318)], fill=(60, 255, 118, 255))
+    save_2x(im, "pgh_exit_sign.png")
+
+
+def make_emergency_box():
+    # Official Purdue University blue emergency call tower faceplate (EMERGENCY + stainless intercom + red push button)
+    im = Image.new("RGBA", (512, 2048), (16, 62, 148, 255))
+    dr = ImageDraw.Draw(im)
+    white = (248, 250, 252, 255)
+    # Subtle side steel edges
+    dr.rectangle([8, 8, 504, 2040], outline=(10, 42, 106, 255), width=14)
+    # Stacked bold white "EMERGENCY" lettering down upper shaft
+    letters = "EMERGENCY"
+    f_em = get_font(86, bold=True)
+    y0 = 105
+    for idx, ch in enumerate(letters):
+        dr.text((256, y0 + idx * 82), ch, fill=white, font=f_em, anchor="mm")
+    # Brushed stainless steel recessed intercom faceplate (lower-mid section)
+    dr.rounded_rectangle([72, 870, 440, 1490], radius=22, fill=(198, 204, 210, 255), outline=(92, 98, 106, 255), width=10)
+    # Speaker louver grille slots
+    for gy in range(925, 1075, 22):
+        dr.rounded_rectangle([120, gy, 392, gy + 10], radius=4, fill=(44, 48, 54, 255))
+    # Bright red illuminated PUSH FOR HELP emergency button
+    dr.ellipse([166, 1125, 346, 1305], fill=(215, 28, 24, 255), outline=(110, 16, 14, 255), width=12)
+    dr.ellipse([186, 1145, 326, 1285], fill=(242, 48, 42, 255))
+    dr.text((256, 1215), "PUSH", fill=white, font=get_font(46, bold=True), anchor="mm")
+    dr.text((256, 1365), "PUSH FOR HELP", fill=(28, 32, 36, 255), font=get_font(34, bold=True), anchor="mm")
+    dr.text((256, 1425), "PURDUE POLICE", fill=(18, 56, 132, 255), font=get_font(30, bold=True), anchor="mm")
+    # Lower reflective white stripe + code
+    dr.rectangle([40, 1610, 472, 1650], fill=white)
+    dr.text((256, 1740), "911", fill=white, font=get_font(92, bold=True), anchor="mm")
+    save_2x(im, "pgh_emergency_box.png")
+
+
 if __name__ == "__main__":
     make_monument_sign()
     make_clearance_bar()
@@ -160,4 +203,6 @@ if __name__ == "__main__":
     make_level_directory()
     make_ev_sign()
     make_clinical_sign()
-    print(f"Generated 8 crisp RGBA textures in {OUT_DIR}!")
+    make_exit_sign()
+    make_emergency_box()
+    print(f"Generated 10 crisp RGBA textures in {OUT_DIR}!")
