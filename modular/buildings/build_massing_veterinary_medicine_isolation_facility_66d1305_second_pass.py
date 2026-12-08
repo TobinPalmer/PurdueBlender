@@ -554,6 +554,44 @@ class MeshGroup:
         poly = [(u0 + px, v0 + py), (u1 + px, v1 + py), (u1 - px, v1 - py), (u0 - px, v0 - py)]
         self.add_prism(poly, z0, z1, mat)
 
+    def add_extrude_u(self, poly_vz: list[tuple[float, float]], u0: float, u1: float, mat: str):
+        """Extrude a polygon in the (v, z) plane from u0 to u1."""
+        if u1 <= u0 + 1e-6 or len(poly_vz) < 3:
+            return
+        n = len(poly_vz)
+        a2 = sum(poly_vz[i][0]*poly_vz[(i+1)%n][1] - poly_vz[(i+1)%n][0]*poly_vz[i][1] for i in range(n))
+        if a2 < 0:
+            poly_vz = list(reversed(poly_vz))
+        vw = [self.bm.verts.new(uv_to_world(u0, v, z)) for v, z in poly_vz]
+        ve = [self.bm.verts.new(uv_to_world(u1, v, z)) for v, z in poly_vz]
+        mid = self._mid(mat)
+        new_f = []
+        fe = self.bm.faces.new(ve); fe.material_index = mid; new_f.append(fe)
+        fw = self.bm.faces.new(list(reversed(vw))); fw.material_index = mid; new_f.append(fw)
+        for i in range(n):
+            j = (i + 1) % n
+            fs = self.bm.faces.new([vw[i], vw[j], ve[j], ve[i]]); fs.material_index = mid; new_f.append(fs)
+        self._box_uv(new_f)
+
+    def add_extrude_v(self, poly_uz: list[tuple[float, float]], v0: float, v1: float, mat: str):
+        """Extrude a polygon in the (u, z) plane from v0 to v1."""
+        if v1 <= v0 + 1e-6 or len(poly_uz) < 3:
+            return
+        n = len(poly_uz)
+        a2 = sum(poly_uz[i][0]*poly_uz[(i+1)%n][1] - poly_uz[(i+1)%n][0]*poly_uz[i][1] for i in range(n))
+        if a2 < 0:
+            poly_uz = list(reversed(poly_uz))
+        vs = [self.bm.verts.new(uv_to_world(u, v0, z)) for u, z in poly_uz]
+        vn = [self.bm.verts.new(uv_to_world(u, v1, z)) for u, z in poly_uz]
+        mid = self._mid(mat)
+        new_f = []
+        fs = self.bm.faces.new(vs); fs.material_index = mid; new_f.append(fs)
+        fn = self.bm.faces.new(list(reversed(vn))); fn.material_index = mid; new_f.append(fn)
+        for i in range(n):
+            j = (i + 1) % n
+            fside = self.bm.faces.new([vn[i], vn[j], vs[j], vs[i]]); fside.material_index = mid; new_f.append(fside)
+        self._box_uv(new_f)
+
     def add_wall_openings(self, axis: str, fixed: float, t: float, s0: float, s1: float,
                           z0: float, z1: float, openings: list[tuple[float, float, float, float]],
                           ext_mat: str, inner_face: str | None = None, inner_mat: str = "VM_IntCMU",
@@ -657,7 +695,7 @@ def add_inst_window(g_trim: MeshGroup, g_glass: MeshGroup, axis: str, wall_ext: 
             bx(0.095, 0.225, mc - 0.018, mc + 0.018, in_z0, in_z1, "VM_DarkBronze")
 
 def add_wall_louver(g_trim: MeshGroup, axis: str, wall_ext: float, s_c: float, w: float, z0: float, z1: float, out_dir: int):
-    """Architectural aluminum HVAC intake/exhaust louver recessed into mechanical wing wall."""
+    """Architectural aluminum HVAC intake/exhaust louver with exterior & interior damper blades."""
     hs = w * 0.5; s0, s1 = s_c - hs, s_c + hs
     def bx(d0, d1, sa, sb, za, zb, mat):
         c0, c1 = (wall_ext + d0, wall_ext + d1) if out_dir < 0 else (wall_ext - d1, wall_ext - d0)
@@ -665,18 +703,20 @@ def add_wall_louver(g_trim: MeshGroup, axis: str, wall_ext: float, s_c: float, w
         else:           g_trim.add_box(sa, sb, c0, c1, za, zb, mat)
     gap = 0.008; fr = 0.055
     bx(-0.035, 0.02, s0 - 0.08, s1 + 0.08, z1 + 0.008, z1 + 0.17, "VM_Limestone")
-    bx(0.06, 0.24, s0 + gap, s0 + gap + fr, z0 + gap, z1 - gap, "VM_DarkBronze")
-    bx(0.06, 0.24, s1 - gap - fr, s1 - gap, z0 + gap, z1 - gap, "VM_DarkBronze")
-    bx(0.06, 0.24, s0 + gap + fr + 0.002, s1 - gap - fr - 0.002, z0 + gap, z0 + gap + fr, "VM_DarkBronze")
-    bx(0.06, 0.24, s0 + gap + fr + 0.002, s1 - gap - fr - 0.002, z1 - gap - fr, z1 - gap, "VM_DarkBronze")
-    # Dark plenum backing inside opening
-    bx(0.245, 0.285, s0 + gap + fr, s1 - gap - fr, z0 + gap + fr, z1 - gap - fr, "VM_HVACDark")
-    # Horizontal aluminum louver blades
+    # Continuous perimeter frame spanning wall thickness (both exterior & interior mechanical face!)
+    bx(0.05, 0.32, s0 + gap, s0 + gap + fr, z0 + gap, z1 - gap, "VM_DarkBronze")
+    bx(0.05, 0.32, s1 - gap - fr, s1 - gap, z0 + gap, z1 - gap, "VM_DarkBronze")
+    bx(0.05, 0.32, s0 + gap + fr + 0.002, s1 - gap - fr - 0.002, z0 + gap, z0 + gap + fr, "VM_DarkBronze")
+    bx(0.05, 0.32, s0 + gap + fr + 0.002, s1 - gap - fr - 0.002, z1 - gap - fr, z1 - gap, "VM_DarkBronze")
+    # Central dark acoustic baffle strictly inside plenum
+    bx(0.185, 0.215, s0 + gap + fr + 0.006, s1 - gap - fr - 0.006, z0 + gap + fr + 0.006, z1 - gap - fr - 0.006, "VM_HVACDark")
+    # Horizontal aluminum louver blades on BOTH exterior face AND interior mechanical damper face!
     n_blades = max(5, int((z1 - z0 - 0.16) / 0.11))
     dz = (z1 - z0 - 0.16) / n_blades
     for i in range(n_blades):
         zb = z0 + 0.085 + i * dz
-        bx(0.08, 0.20, s0 + gap + fr + 0.006, s1 - gap - fr - 0.006, zb, zb + 0.036, "VM_Aluminum")
+        bx(0.075, 0.170, s0 + gap + fr + 0.006, s1 - gap - fr - 0.006, zb, zb + 0.036, "VM_Aluminum")
+        bx(0.230, 0.305, s0 + gap + fr + 0.006, s1 - gap - fr - 0.006, zb, zb + 0.036, "VM_Aluminum")
 
 def add_ceiling_troffer(g_furn: MeshGroup, name: str, u: float, v: float, z_clg: float,
                         power: float = 180.0, size=(0.56, 1.16), color=(0.97, 0.99, 1.0), warm=False):
@@ -753,13 +793,18 @@ def add_3d_sign_mesh(coll, root, text: str, u_c: float, v_plane: float, z_c: flo
 def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup):
     # 1. Foundation Plinth (Z_BASE..Z_GRADE) + Continuous Concrete Slab Base (Z_GRADE..Z_FLR)
     g_shell.add_prism(GIS_UV, Z_BASE, Z_GRADE, "VM_Concrete")
-    # Interior structural floor slab strictly inside exterior walls (no z-fight on exterior faces!)
-    # Decomposed into 3 clean non-overlapping rectangles spanning the interior footprint:
-    g_shell.add_box(U0 + WALL_T, U3 - WALL_T, V0 + WALL_T, V1_W - WALL_T, Z_GRADE, Z_FLR, "VM_EpoxyFloor",
+    # Interior structural floor slab strictly inside exterior walls (uniform VM_MechFloor across ENTIRE mechanical room!)
+    g_shell.add_box(U0 + WALL_T, U1 + 0.146, V0 + WALL_T, V1_W - WALL_T, Z_GRADE, Z_FLR, "VM_EpoxyFloor",
                     {"D": "VM_Concrete"})
     g_shell.add_box(U1 + WALL_T, U2 - WALL_T, VS + WALL_T, V0 + WALL_T, Z_GRADE, Z_FLR, "VM_MechFloor",
                     {"D": "VM_Concrete"})
+    g_shell.add_box(U1 + 0.146, U2 - 0.14, V0 + WALL_T, V_COR_S - INT_T, Z_GRADE, Z_FLR, "VM_MechFloor",
+                    {"D": "VM_Concrete"})
+    g_shell.add_box(U1 + 0.146, U2 - 0.14, V_COR_S - INT_T, V1_W - WALL_T, Z_GRADE, Z_FLR, "VM_EpoxyFloor",
+                    {"D": "VM_Concrete"})
     g_shell.add_box(U1 + WALL_T, U2 - WALL_T, V1_W - WALL_T, VN - WALL_T, Z_GRADE, Z_FLR, "VM_EpoxyFloor",
+                    {"D": "VM_Concrete"})
+    g_shell.add_box(U2 - 0.14, U3 - WALL_T, V0 + WALL_T, V1_E - WALL_T, Z_GRADE, Z_FLR, "VM_EpoxyFloor",
                     {"D": "VM_Concrete"})
 
     # 2. Exterior Perimeter Masonry Walls (Brick Wainscot Z=0..0.95 + Split-Face Buff CMU Z=0.95..Z_EAVE)
@@ -922,7 +967,9 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # Limestone header lintel above receiving door
     g_trim.add_box(-0.055, 0.02, 3.60, 6.84, 3.058, 3.28, "VM_Limestone")
     # 5 Insulated Galvanized Sectional Overhead Door Panels (recessed at u = 0.13..0.21)
-    # Row 4 (z = 1.92..2.42) features 4 recessed vision glazing lites!
+    # Continuous dark rubberized weatherstrip backing behind solid panel joints -> ZERO light leaks!
+    g_trim.add_box(0.218, 0.236, 3.842, 6.598, Z_FLR + 0.012, 2.020, "VM_RubberBlack")
+    g_trim.add_box(0.218, 0.236, 3.842, 6.598, 2.330, 2.942, "VM_RubberBlack")
     panel_zs = [(Z_FLR + 0.012, 0.72), (0.732, 1.31), (1.322, 1.90), (2.442, 2.942)]
     for za, zb in panel_zs:
         g_trim.add_box(0.13, 0.21, 3.842, 6.598, za, zb, "VM_GalvSteel")
@@ -941,10 +988,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # Rubber Dock Bumpers flanking receiving bay
     for bv in (3.54, 6.90):
         g_trim.add_box(-0.14, -0.010, bv - 0.11, bv + 0.11, 0.45, 1.35, "VM_RubberBlack")
-    # Concrete Loading Apron & Gentle Ramp outside West Receiving Bay (u = -2.40..-0.01, v = 3.10..7.34)
-    g_trim.add_box(-2.40, -0.010, 3.10, 7.34, Z_GRADE, Z_FLR - 0.008, "VM_Concrete")
-    # 4 Safety-Yellow Steel Protective Bollards (with rounded domes!)
-    for bu, bv in ((-0.45, 3.30), (-0.45, 7.14), (-2.15, 3.30), (-2.15, 7.14)):
+    # Level Concrete Loading Pad + Smooth Sloped Large-Animal Unloading Ramp grading cleanly to Z = 0.00 (inside manifest X!)
+    g_trim.add_box(-1.60, -0.010, 3.10, 7.34, Z_GRADE, Z_FLR - 0.008, "VM_Concrete")
+    g_trim.add_extrude_v([(-2.45, Z_GRADE), (-1.608, Z_GRADE), (-1.608, Z_FLR - 0.008)], 3.10, 7.34, "VM_Concrete")
+    # 4 Safety-Yellow Steel Protective Bollards (with rounded domes, cleanly mounted on level apron!)
+    for bu, bv in ((-0.42, 3.30), (-0.42, 7.14), (-1.40, 3.30), (-1.40, 7.14)):
         g_trim.add_cyl(bu, bv, Z_FLR, Z_FLR + 1.05, 0.082, "VM_SafetyYellow", segs=14)
         g_trim.add_cyl(bu, bv, Z_FLR + 1.055, Z_FLR + 1.09, 0.082, "VM_SafetyYellow", segs=14, r_top=0.04)
     # Protective Metal Receiving Canopy over West Door (u = -1.45..-0.01, v = 3.35..7.09, z = 3.24..3.40)
@@ -976,10 +1024,13 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_glass.add_box(14.414, 15.116, VN - 0.165, VN - 0.145, 0.248, 2.252, "VM_Glass")
     g_glass.add_box(13.382, 14.332, VN - 0.165, VN - 0.145, 2.328, 2.722, "VM_Glass")
     g_glass.add_box(14.408, 15.122, VN - 0.165, VN - 0.145, 2.328, 2.722, "VM_Glass")
-    # Cantilevered Metal Entry Canopy + Concrete Stoop + Keycard Pedestal + Wall Sconces
+    # Cantilevered Metal Entry Canopy + Symmetrically Centered Concrete Stoop w/ Chamfered ADA Ramp Nose (center u=14.25!)
     g_trim.add_box(12.90, 15.60, VN + 0.010, VN + 1.50, 2.94, 3.10, "VM_DarkBronze")
     g_trim.add_box(12.96, 15.54, VN + 0.010, VN + 1.44, 3.105, 3.14, "VM_GalvSteel")
-    g_trim.add_box(12.75, 15.75, VN + 0.010, VN + 1.95, Z_GRADE, Z_FLR - 0.008, "VM_Concrete")
+    g_trim.add_box(12.88, 15.62, VN + 0.010, VN + 1.45, Z_GRADE, Z_FLR - 0.008, "VM_Concrete")
+    g_trim.add_extrude_u([(VN + 1.458, Z_GRADE), (VN + 1.98, Z_GRADE), (VN + 1.458, Z_FLR - 0.008)], 12.88, 15.62, "VM_Concrete")
+    # Dark-bronze door threshold strip cleanly inset inside jambs & above sill!
+    g_trim.add_box(13.375, 15.125, VN - 0.11, VN - 0.008, Z_FLR + 0.008, Z_FLR + 0.020, "VM_DarkBronze")
     # Keycard biosecurity access pedestal next to door (cleanly above limestone belt Z=1.075!)
     g_trim.add_box(15.32, 15.44, VN + 0.010, VN + 0.09, 1.12, 1.32, "VM_DarkBronze")
     g_trim.add_box(15.35, 15.41, VN + 0.094, VN + 0.104, 1.22, 1.27, "VM_LampLED")
@@ -1048,14 +1099,24 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(U2 + 0.01, U3 - 0.985, V0 + 0.86, V0 + 0.98, Z_PAR_EW + 0.004, Z_PAR_EW + 0.065, "VM_DarkBronze")
     g_roof.add_box(U2 + 0.01, U3 - 0.985, V1_E - 0.98, V1_E - 0.86, Z_PAR_EW + 0.004, Z_PAR_EW + 0.065, "VM_DarkBronze")
 
-    # Dark-Bronze Metal Parapet Coping Caps on North & South Flat Projections (Z = 4.558..4.62)
+    # Watertight Dark-Bronze Triangular Mansard End-Cap Counter-Flashing at ALL 4 Re-Entrant Junctions (10mm clear -> 0 SAT!)
+    g_roof.add_extrude_u([(V1_W - 0.89, Z_EAVE + 0.022), (V1_W + 0.32, Z_EAVE + 0.022), (V1_W - 0.89, Z_PAR_EW - 0.016)],
+                         U1 - 0.032, U1 - 0.012, "VM_DarkBronze")
+    g_roof.add_extrude_u([(V0 - 0.32, Z_EAVE + 0.022), (V0 + 0.89, Z_EAVE + 0.022), (V0 + 0.89, Z_PAR_EW - 0.016)],
+                         U1 - 0.032, U1 - 0.012, "VM_DarkBronze")
+    g_roof.add_extrude_u([(V1_E - 0.89, Z_EAVE + 0.022), (V1_E + 0.32, Z_EAVE + 0.022), (V1_E - 0.89, Z_PAR_EW - 0.016)],
+                         U2 + 0.012, U2 + 0.032, "VM_DarkBronze")
+    g_roof.add_extrude_u([(V0 - 0.32, Z_EAVE + 0.022), (V0 + 0.89, Z_EAVE + 0.022), (V0 + 0.89, Z_PAR_EW - 0.016)],
+                         U2 + 0.012, U2 + 0.032, "VM_DarkBronze")
+
+    # Continuous Dark-Bronze Metal Parapet Coping Caps on North & South Flat Projections (flashing ALL the way to mansard!)
     g_roof.add_box(U1 - 0.04, U2 + 0.04, VN - 0.38, VN + 0.04, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
-    g_roof.add_box(U1 - 0.04, U1 + 0.38, V1_W + 0.365, VN - 0.385, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
-    g_roof.add_box(U2 - 0.38, U2 + 0.04, V1_E + 0.365, VN - 0.385, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
+    g_roof.add_box(U1 - 0.004, U1 + 0.38, V1_W - WALL_T - 0.02, VN - 0.385, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
+    g_roof.add_box(U2 - 0.38, U2 + 0.004, V1_E - WALL_T - 0.02, VN - 0.385, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
 
     g_roof.add_box(U1 - 0.04, U2 + 0.04, VS - 0.04, VS + 0.38, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
-    g_roof.add_box(U1 - 0.04, U1 + 0.38, VS + 0.385, V0 - 0.365, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
-    g_roof.add_box(U2 - 0.38, U2 + 0.04, VS + 0.385, V0 - 0.365, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
+    g_roof.add_box(U1 - 0.004, U1 + 0.38, VS + 0.385, V0 + WALL_T + 0.02, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
+    g_roof.add_box(U2 - 0.38, U2 + 0.004, VS + 0.385, V0 + WALL_T + 0.02, Z_PAR_NS + 0.006, Z_PAR_NS + 0.068, "VM_DarkBronze")
 
     # Galvanized Downspouts at re-entrant corners (clear of limestone water-table belt!)
     for du, dv in ((U1 - 0.13, V1_W + 0.13), (U2 + 0.13, V1_E + 0.13), (U1 - 0.13, V0 - 0.13), (U2 + 0.13, V0 - 0.13)):
@@ -1067,8 +1128,8 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(15.20, 18.40, 2.80, 5.20, Z_ROOF + 0.008, Z_ROOF + 0.24, "VM_Concrete")
     g_roof.add_box(15.32, 18.28, 2.92, 5.08, Z_ROOF + 0.248, Z_ROOF + 1.48, "VM_HVACBody")
     g_roof.add_box(15.26, 18.34, 2.86, 5.14, Z_ROOF + 1.485, Z_ROOF + 1.56, "VM_GalvSteel")
-    # Intake louver grille on AHU-1
-    g_roof.add_box(15.26, 15.31, 3.30, 4.70, Z_ROOF + 0.42, Z_ROOF + 1.24, "VM_HVACDark")
+    # Intake louver grille on AHU-1 North face (clear of West duct transition flange!)
+    g_roof.add_box(15.80, 17.80, 5.09, 5.14, Z_ROOF + 0.42, Z_ROOF + 1.24, "VM_HVACDark")
     # Twin High-Plume Laboratory Bio-Containment Exhaust Stacks on AHU-1 (rising to Z = 5.95 m!)
     for su in (16.15, 17.45):
         g_roof.add_cyl(su, 4.00, Z_ROOF + 1.565, Z_ROOF + 2.38, 0.34, "VM_GalvSteel", segs=18)
@@ -1079,27 +1140,31 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(15.56, 18.44, -4.04, -1.56, Z_ROOF + 1.285, Z_ROOF + 1.35, "VM_GalvSteel")
     for fu in (16.40, 17.60):
         g_roof.add_cyl(fu, -2.80, Z_ROOF + 1.355, Z_ROOF + 1.62, 0.44, "VM_HVACDark", segs=16)
-    # Insulated Duct Trunk Bridge linking South HEPA Unit to Central AHU-1
-    g_roof.add_box(16.45, 17.55, -1.55, 2.86, Z_ROOF + 0.48, Z_ROOF + 1.12, "VM_GalvSteel")
+    # Insulated Duct Trunk Bridge linking South HEPA Unit to Central AHU-1 w/ bolted sheet-metal transition collars!
+    g_roof.add_box(16.45, 17.55, -1.52, 2.82, Z_ROOF + 0.48, Z_ROOF + 1.12, "VM_GalvSteel")
+    g_roof.add_box(16.38, 17.62, -1.612, -1.528, Z_ROOF + 0.42, Z_ROOF + 1.18, "VM_DarkBronze")
+    g_roof.add_box(16.38, 17.62,  2.828,  2.912, Z_ROOF + 0.42, Z_ROOF + 1.18, "VM_DarkBronze")
     for pv in (-0.60, 0.80, 2.00):
         g_roof.add_box(16.40, 17.60, pv - 0.12, pv + 0.12, Z_ROOF + 0.008, Z_ROOF + 0.472, "VM_Concrete")
 
-    # (b) Secondary East Stall-Ward Exhaust & Energy-Recovery Unit (u = 29.8..32.6, v = 4.2..6.2)
-    g_roof.add_box(29.80, 32.60, 4.20, 6.20, Z_ROOF + 0.008, Z_ROOF + 0.22, "VM_Concrete")
-    g_roof.add_box(29.92, 32.48, 4.32, 6.08, Z_ROOF + 0.228, Z_ROOF + 1.24, "VM_HVACBody")
-    g_roof.add_box(29.86, 32.54, 4.26, 6.14, Z_ROOF + 1.245, Z_ROOF + 1.31, "VM_GalvSteel")
-    g_roof.add_cyl(31.20, 5.20, Z_ROOF + 1.315, Z_ROOF + 1.98, 0.30, "VM_GalvSteel", segs=16)
-    g_roof.add_cyl(31.20, 5.20, Z_ROOF + 1.985, Z_ROOF + 2.10, 0.34, "VM_DarkBronze", segs=16, r_top=0.25)
+    # (b) Secondary East Stall-Ward Exhaust & Energy-Recovery Unit (aligned on v = 3.00..5.00 centerline!)
+    g_roof.add_box(29.80, 32.60, 3.00, 5.00, Z_ROOF + 0.008, Z_ROOF + 0.22, "VM_Concrete")
+    g_roof.add_box(29.92, 32.48, 3.12, 4.88, Z_ROOF + 0.228, Z_ROOF + 1.24, "VM_HVACBody")
+    g_roof.add_box(29.86, 32.54, 3.06, 4.94, Z_ROOF + 1.245, Z_ROOF + 1.31, "VM_GalvSteel")
+    g_roof.add_cyl(31.20, 4.00, Z_ROOF + 1.315, Z_ROOF + 1.98, 0.30, "VM_GalvSteel", segs=16)
+    g_roof.add_cyl(31.20, 4.00, Z_ROOF + 1.985, Z_ROOF + 2.10, 0.34, "VM_DarkBronze", segs=16, r_top=0.25)
 
-    # (c) Longitudinal Galvanized Rooftop Supply/Exhaust Duct Chase (visible in Esri aerial!)
-    # West branch: u = 3.60..15.20, East branch: u = 18.40..29.80 along v = 4.85..5.60
-    g_roof.add_box(3.60, 15.18, 4.88, 5.56, Z_ROOF + 0.36, Z_ROOF + 0.86, "VM_GalvSteel")
-    g_roof.add_box(18.42, 29.78, 4.88, 5.56, Z_ROOF + 0.36, Z_ROOF + 0.86, "VM_GalvSteel")
+    # (c) Longitudinal Galvanized Rooftop Supply/Exhaust Duct Chase (aligned on v = 3.65..4.35 -> connects DIRECTLY into AHU-1 & East ERV!)
+    g_roof.add_box(3.60, 15.22, 3.65, 4.35, Z_ROOF + 0.36, Z_ROOF + 0.90, "VM_GalvSteel")
+    g_roof.add_box(15.228, 15.312, 3.57, 4.43, Z_ROOF + 0.30, Z_ROOF + 0.96, "VM_DarkBronze")   # Bolted transition flange into AHU-1 West!
+    g_roof.add_box(18.38, 29.82, 3.65, 4.35, Z_ROOF + 0.36, Z_ROOF + 0.90, "VM_GalvSteel")
+    g_roof.add_box(18.288, 18.372, 3.57, 4.43, Z_ROOF + 0.30, Z_ROOF + 0.96, "VM_DarkBronze")   # Bolted transition flange into AHU-1 East!
+    g_roof.add_box(29.828, 29.912, 3.57, 4.43, Z_ROOF + 0.30, Z_ROOF + 0.96, "VM_DarkBronze")   # Bolted transition flange into East ERV!
     for du in (4.80, 8.20, 11.60, 21.40, 24.80, 27.80):
-        g_roof.add_box(du - 0.14, du + 0.14, 4.82, 5.62, Z_ROOF + 0.008, Z_ROOF + 0.352, "VM_Concrete")
+        g_roof.add_box(du - 0.14, du + 0.14, 3.59, 4.41, Z_ROOF + 0.008, Z_ROOF + 0.352, "VM_Concrete")
     # Individual Stall Exhaust Branch Curbs (8 stalls -> 4 pairs along East wing roof!)
     for uc in en_centers:
-        for bv in (3.00, 7.45):
+        for bv in (2.25, 7.65):
             g_roof.add_box(uc - 0.28, uc + 0.28, bv - 0.28, bv + 0.28, Z_ROOF + 0.008, Z_ROOF + 0.36, "VM_GalvSteel")
             g_roof.add_cyl(uc, bv, Z_ROOF + 0.368, Z_ROOF + 0.62, 0.22, "VM_HVACDark", segs=12)
 
@@ -1263,13 +1328,41 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     g_int.add_box(16.16, 16.30, V_COR_N + INT_T + 0.006, VN - WALL_T - 0.006, Z_FLR, Z_CLG - 0.006, "VM_IntCMU")
     g_int.add_box(18.90, 19.04, V_COR_N + INT_T + 0.006, VN - WALL_T - 0.006, Z_FLR, Z_CLG - 0.006, "VM_IntCMU")
 
-    # Interior Doors for Support Rooms
+    # Interior Doors for Support Rooms + Hollow-Metal Cased Frames on ALL West-Wing Openings!
     add_door_frame_and_leaf(g_int, g_glass, "U", V_COR_N, INT_T, 13.60, 14.80, Z_FLR, 2.30, "VM_Aluminum", has_vision=True)
     add_door_frame_and_leaf(g_int, g_glass, "U", V_COR_N, INT_T, 16.95, 18.00, Z_FLR, 2.30, "VM_WoodOak", has_vision=False, open_angle=True)
     add_door_frame_and_leaf(g_int, g_glass, "U", V_COR_N, INT_T, 19.95, 20.95, Z_FLR, 2.30, "VM_WoodOak", has_vision=True)
     add_door_frame_and_leaf(g_int, g_glass, "U", V_COR_S - INT_T, INT_T, 16.50, 17.70, Z_FLR, 2.35, "VM_GalvSteel", has_vision=True)
     add_door_frame_and_leaf(g_int, g_glass, "U", 6.80, INT_T, 8.90, 10.10, Z_FLR, 2.35, "VM_Aluminum", has_vision=True)
     add_door_frame_and_leaf(g_int, g_glass, "U", 3.51, INT_T, 8.60, 9.70, Z_FLR, 2.35, "VM_Aluminum", has_vision=True)
+
+    def add_cased_frame(axis: str, fixed: float, t: float, s0: float, s1: float, z0: float, z1: float):
+        gap = 0.008; fr = 0.055
+        if axis == "U":
+            g_int.add_box(s0 + gap, s0 + gap + fr, fixed - 0.010, fixed + t + 0.010, z0 + gap, z1 - gap, "VM_DarkBronze")
+            g_int.add_box(s1 - gap - fr, s1 - gap, fixed - 0.010, fixed + t + 0.010, z0 + gap, z1 - gap, "VM_DarkBronze")
+            g_int.add_box(s0 + gap + fr + 0.004, s1 - gap - fr - 0.004, fixed - 0.010, fixed + t + 0.010, z1 - gap - fr, z1 - gap, "VM_DarkBronze")
+        else:
+            g_int.add_box(fixed - 0.010, fixed + t + 0.010, s0 + gap, s0 + gap + fr, z0 + gap, z1 - gap, "VM_DarkBronze")
+            g_int.add_box(fixed - 0.010, fixed + t + 0.010, s1 - gap - fr, s1 - gap, z0 + gap, z1 - gap, "VM_DarkBronze")
+            g_int.add_box(fixed - 0.010, fixed + t + 0.010, s0 + gap + fr + 0.004, s1 - gap - fr - 0.004, z1 - gap - fr, z1 - gap, "VM_DarkBronze")
+
+    # Frame ALL 3 previously uncased West-wing doorways (Treatment corridor, Treatment->Sterilization, Feed Storage corridor!)
+    add_cased_frame("U", 6.80, INT_T, 2.60, 4.45, Z_FLR, 2.55)
+    add_cased_frame("V", 7.36, INT_T, 7.60, 8.60, Z_FLR, 2.30)
+    add_cased_frame("U", 3.51, INT_T, 4.80, 6.40, Z_FLR, 2.45)
+
+    def add_hollow_basin(u0, u1, v0, v1, z0, z1, wt, outer_mat, fill_mat=None, fill_z=None):
+        """True hollowed stainless waterer bowl or grain feed trough with recessed cavity!"""
+        bot_h = max(0.05, (z1 - z0) * 0.35)
+        g_furn.add_box(u0, u1, v0, v1, z0, z0 + bot_h, outer_mat)
+        g_furn.add_box(u0, u0 + wt, v0, v1, z0 + bot_h + 0.004, z1, outer_mat)
+        g_furn.add_box(u1 - wt, u1, v0, v1, z0 + bot_h + 0.004, z1, outer_mat)
+        g_furn.add_box(u0 + wt + 0.003, u1 - wt - 0.003, v0, v0 + wt, z0 + bot_h + 0.004, z1, outer_mat)
+        g_furn.add_box(u0 + wt + 0.003, u1 - wt - 0.003, v1 - wt, v1, z0 + bot_h + 0.004, z1, outer_mat)
+        if fill_mat and fill_z is not None:
+            g_furn.add_box(u0 + wt + 0.008, u1 - wt - 0.008, v0 + wt + 0.008, v1 - wt - 0.008,
+                           z0 + bot_h + 0.008, fill_z, fill_mat)
 
     # ==================================================================
     # 2. EIGHT 12x12 FT NEGATIVE-PRESSURE ISOLATION STALLS (EAST WING)
@@ -1294,10 +1387,12 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
         g_furn.add_box(in_ua + 0.02, in_ub - 0.02, vb - 0.032, vb - 0.008, Z_FLR + 0.04, 1.28, "VM_StallMat")
         g_furn.add_box(in_ua + 0.008, in_ua + 0.032, va + 0.04, vb - 0.04, Z_FLR + 0.04, 1.28, "VM_StallMat")
         g_furn.add_box(in_ub - 0.032, in_ub - 0.008, va + 0.04, vb - 0.04, Z_FLR + 0.04, 1.28, "VM_StallMat")
-        # Stainless automatic corner waterer + vertical supply pipe
-        g_furn.add_box(in_ua + 0.06, in_ua + 0.44, vb - 0.44, vb - 0.06, 0.92, 1.18, "VM_Stainless")
+        # Hollowed stainless automatic corner waterer (with recessed basin, water fill & valve nozzle) + supply pipe
+        add_hollow_basin(in_ua + 0.06, in_ua + 0.44, vb - 0.44, vb - 0.06, 0.92, 1.18, 0.036, "VM_Stainless",
+                         fill_mat="VM_MedicalBlue", fill_z=1.10)
         g_furn.add_cyl(in_ua + 0.25, vb - 0.12, 1.19, 2.20, 0.018, "VM_Chrome", segs=10)
-        # Wall-mounted 2-sided slatted corner hay feeder rack stocked with fibrous golden hay + stainless feed tub
+        g_furn.add_cyl(in_ua + 0.25, vb - 0.18, 1.12, 1.19, 0.012, "VM_Chrome", segs=8)
+        # Wall-mounted 2-sided slatted corner hay feeder rack stocked with fibrous golden hay + HOLLOW stainless feed trough!
         g_furn.add_box(in_ub - 0.62, in_ub - 0.08, vb - 0.54, vb - 0.06, 1.30, 1.84, "VM_HayGold")
         for hu in np.linspace(in_ub - 0.62, in_ub - 0.10, 6):
             g_furn.add_cyl(float(hu), vb - 0.57, 1.27, 1.88, 0.012, "VM_CreamSteel", segs=8)
@@ -1307,12 +1402,19 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
         g_furn.add_cyl_v(in_ub - 0.65, vb - 0.57, vb - 0.06, 1.88, 0.016, "VM_CreamSteel", segs=8)
         g_furn.add_cyl_u(in_ub - 0.65, in_ub - 0.06, vb - 0.57, 1.27, 0.016, "VM_CreamSteel", segs=8)
         g_furn.add_cyl_v(in_ub - 0.65, vb - 0.57, vb - 0.06, 1.27, 0.016, "VM_CreamSteel", segs=8)
-        g_furn.add_box(in_ub - 0.66, in_ub - 0.08, vb - 0.54, vb - 0.06, 0.88, 1.18, "VM_Stainless")
-        # Equine stainless cross-tie ring plate on north wall
+        add_hollow_basin(in_ub - 0.66, in_ub - 0.08, vb - 0.54, vb - 0.06, 0.88, 1.18, 0.036, "VM_Stainless",
+                         fill_mat="VM_HayGold", fill_z=1.08)
+        # Equine stainless cross-tie ring plate + ring on north wall
         g_furn.add_box(uc - 0.06, uc + 0.06, vb - 0.036, vb - 0.012, 1.48, 1.60, "VM_Stainless")
-        # High negative-pressure HEPA exhaust duct hood on interior side wall
+        g_furn.add_cyl(uc, vb - 0.052, 1.50, 1.56, 0.022, "VM_Chrome", segs=10)
+        # High negative-pressure HEPA exhaust duct hood on side wall + ceiling/upper-wall slatted HEPA exhaust grille!
         g_furn.add_box(in_ua + 0.02, in_ua + 0.28, vc - 0.35, vc + 0.35, 2.85, 3.35, "VM_GalvSteel")
         g_furn.add_box(in_ua + 0.285, in_ua + 0.305, vc - 0.28, vc + 0.28, 2.92, 3.28, "VM_HVACDark")
+        # Visible upper-wall stainless HEPA exhaust grille (clear of clerestory u=uc±0.75!) + ceiling HEPA grille
+        g_furn.add_box(in_ub - 0.66, in_ub - 0.14, vb - 0.045, vb - 0.012, 2.65, 3.05, "VM_Aluminum")
+        for gz in (2.71, 2.79, 2.87, 2.95):
+            g_furn.add_box(in_ub - 0.60, in_ub - 0.20, vb - 0.056, vb - 0.048, gz, gz + 0.024, "VM_HVACDark")
+        g_furn.add_box(uc + 0.85, uc + 1.35, vc - 0.25, vc + 0.25, Z_CLG - 0.035, Z_CLG - 0.008, "VM_Aluminum")
         add_ceiling_troffer(g_furn, f"LT_Stall_N{i+1}", uc, vc, Z_CLG, power=200.0, size=(0.56, 1.16))
 
         # --- SOUTH BANK: EQUINE STALLS 5..7 + CATTLE RESTRAINT STALL 8 (v = 0.34..3.84) ---
@@ -1323,13 +1425,18 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
         g_furn.add_box(in_ua + 0.02, in_ub - 0.02, sva + 0.008, sva + 0.032, Z_FLR + 0.04, 1.28, "VM_StallMat")
         g_furn.add_box(in_ua + 0.008, in_ua + 0.032, sva + 0.04, svb - 0.04, Z_FLR + 0.04, 1.28, "VM_StallMat")
         g_furn.add_box(in_ub - 0.032, in_ub - 0.008, sva + 0.04, svb - 0.04, Z_FLR + 0.04, 1.28, "VM_StallMat")
-        # Exhaust duct hood
+        # Exhaust duct hood + high-wall slatted HEPA exhaust grille + ceiling grille
         g_furn.add_box(in_ua + 0.02, in_ua + 0.28, svc - 0.35, svc + 0.35, 2.85, 3.35, "VM_GalvSteel")
         g_furn.add_box(in_ua + 0.285, in_ua + 0.305, svc - 0.28, svc + 0.28, 2.92, 3.28, "VM_HVACDark")
+        g_furn.add_box(in_ub - 0.66, in_ub - 0.14, sva + 0.012, sva + 0.045, 2.65, 3.05, "VM_Aluminum")
+        for gz in (2.71, 2.79, 2.87, 2.95):
+            g_furn.add_box(in_ub - 0.60, in_ub - 0.20, sva + 0.048, sva + 0.056, gz, gz + 0.024, "VM_HVACDark")
+        g_furn.add_box(uc + 0.85, uc + 1.35, svc - 0.25, svc + 0.25, Z_CLG - 0.035, Z_CLG - 0.008, "VM_Aluminum")
 
         if i < 3:
-            # Equine Stalls 5, 6, 7: waterer + 2-sided corner hay rack + feed trough
-            g_furn.add_box(in_ua + 0.06, in_ua + 0.44, sva + 0.06, sva + 0.44, 0.92, 1.18, "VM_Stainless")
+            # Equine Stalls 5, 6, 7: hollowed waterer + 2-sided corner hay rack + hollowed feed trough
+            add_hollow_basin(in_ua + 0.06, in_ua + 0.44, sva + 0.06, sva + 0.44, 0.92, 1.18, 0.036, "VM_Stainless",
+                             fill_mat="VM_MedicalBlue", fill_z=1.10)
             g_furn.add_cyl(in_ua + 0.25, sva + 0.12, 1.19, 2.20, 0.018, "VM_Chrome", segs=10)
             g_furn.add_box(in_ub - 0.62, in_ub - 0.08, sva + 0.06, sva + 0.54, 1.30, 1.84, "VM_HayGold")
             for hu in np.linspace(in_ub - 0.62, in_ub - 0.10, 6):
@@ -1338,7 +1445,8 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
                 g_furn.add_cyl(in_ub - 0.65, float(hv), 1.27, 1.88, 0.012, "VM_CreamSteel", segs=8)
             g_furn.add_cyl_u(in_ub - 0.65, in_ub - 0.06, sva + 0.57, 1.88, 0.016, "VM_CreamSteel", segs=8)
             g_furn.add_cyl_v(in_ub - 0.65, sva + 0.06, sva + 0.57, 1.88, 0.016, "VM_CreamSteel", segs=8)
-            g_furn.add_box(in_ub - 0.66, in_ub - 0.08, sva + 0.06, sva + 0.54, 0.88, 1.18, "VM_Stainless")
+            add_hollow_basin(in_ub - 0.66, in_ub - 0.08, sva + 0.06, sva + 0.54, 0.88, 1.18, 0.036, "VM_Stainless",
+                             fill_mat="VM_HayGold", fill_z=1.08)
         else:
             # STALL 8 (SE Corner): DOCUMENTED CATTLE ISOLATION STALL WITH STEEL RESTRAINT CHUTE / SQUEEZE STOCK!
             cu0, cu1 = in_ua + 0.55, in_ub - 0.55  # 2.30 m long cattle squeeze chute
@@ -1387,12 +1495,15 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     # 4. LARGE-ANIMAL TREATMENT & EXAM SUITE (NW WEST WING: u=0.34..7.36, v=6.94..10.10)
     #    Modeled directly after the official 2005 Purdue News interior photograph!
     # ==================================================================
-    # (a) Cream Tubular-Steel Equine Examination Stocks with Charcoal Kickboards (u=1.55..3.95, v=7.60..8.68)
+    # (a) Cream Tubular-Steel Equine Examination Stocks with Charcoal Kickboards, Dome Post Caps & Overhead Tie-Arches!
     ex_u0, ex_u1, ex_v0, ex_v1 = 1.55, 3.95, 7.62, 8.68
     g_furn.add_box(ex_u0 - 0.15, ex_u1 + 0.15, ex_v0 - 0.10, ex_v1 + 0.10, Z_FLR + 0.008, Z_FLR + 0.032, "VM_StallMat")
     for pu in (ex_u0, ex_u1):
         for pv in (ex_v0, ex_v1):
-            g_furn.add_cyl(pu, pv, Z_FLR + 0.034, Z_FLR + 2.08, 0.038, "VM_CreamSteel", segs=14)
+            g_furn.add_cyl(pu, pv, Z_FLR + 0.034, Z_FLR + 2.06, 0.038, "VM_CreamSteel", segs=14)
+            g_furn.add_cyl(pu, pv, Z_FLR + 2.066, Z_FLR + 2.10, 0.042, "VM_Stainless", segs=14, r_top=0.022)
+        # Overhead tubular tie-arch connecting both front & rear post pairs cleanly!
+        g_furn.add_cyl_v(pu, ex_v0 + 0.03, ex_v1 - 0.03, Z_FLR + 2.04, 0.030, "VM_CreamSteel", segs=12)
     # Cream tubular horizontal rails + black rubber kick panels (identical to 2005 photo!)
     for pv in (ex_v0, ex_v1):
         g_furn.add_cyl_u(ex_u0, ex_u1, pv, Z_FLR + 1.18, 0.032, "VM_CreamSteel", segs=12)
@@ -1440,13 +1551,29 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     # ==================================================================
     # 5. CENTRAL STERILIZATION, AUTOCLAVE & WASHROOM (u=7.50..11.87, v=6.94..10.10)
     # ==================================================================
-    # Commercial Horizontal Stainless Steam Autoclave Sterilizer (u=7.62..8.56, v=8.45..9.88, clear of N window u=8.7..10.5!)
-    g_furn.add_box(7.62, 8.56, 8.55, 9.88, Z_FLR + 0.01, Z_FLR + 0.86, "VM_CabGrey")
+    # Commercial Horizontal Stainless Steam Autoclave Sterilizer on Heavy Tubular Stainless Leg Stand!
+    # 4 heavy steel legs + lower supply shelf + rubber leveling feet (u=7.60..8.58, v=8.52..9.90)
+    for au in (7.66, 8.52):
+        for av in (8.58, 9.84):
+            g_furn.add_cyl(au, av, Z_FLR + 0.01, Z_FLR + 0.05, 0.038, "VM_RubberBlack", segs=10)
+            g_furn.add_cyl(au, av, Z_FLR + 0.055, Z_FLR + 0.855, 0.030, "VM_Stainless", segs=10)
+    g_furn.add_box(7.66, 8.52, 8.58, 9.84, Z_FLR + 0.24, Z_FLR + 0.28, "VM_Stainless")
     g_furn.add_box(7.60, 8.58, 8.52, 9.90, Z_FLR + 0.865, Z_FLR + 1.98, "VM_Stainless")
-    # Heavy Circular Pressure Chamber Door + Radial Wheel Lock facing South
-    g_furn.add_cyl_v(8.09, 8.42, 8.51, Z_FLR + 1.44, 0.34, "VM_Aluminum", segs=20)
-    g_furn.add_cyl_v(8.09, 8.35, 8.41, Z_FLR + 1.44, 0.14, "VM_Chrome", segs=14)
-    g_furn.add_quad_uv("U", 8.508, -1, 7.72, 8.46, Z_FLR + 1.82, Z_FLR + 1.94, "VM_BMSDisplay")
+    # Recessed dark-bronze chamber bezel + circular pressure door + 4-spoke radial chrome handwheel + analog gauges + exhaust vent!
+    g_furn.add_cyl_v(8.09, 8.47, 8.512, Z_FLR + 1.40, 0.38, "VM_DarkBronze", segs=22)
+    g_furn.add_cyl_v(8.09, 8.39, 8.464, Z_FLR + 1.40, 0.33, "VM_Aluminum", segs=22)
+    g_furn.add_cyl_v(8.09, 8.30, 8.384, Z_FLR + 1.40, 0.085, "VM_Chrome", segs=14)
+    # 4 radial locking handwheel spokes (horizontal & vertical chrome bars crossing hub!)
+    g_furn.add_box(7.80, 8.38, 8.325, 8.355, Z_FLR + 1.382, Z_FLR + 1.418, "VM_Chrome")
+    g_furn.add_box(8.072, 8.108, 8.325, 8.355, Z_FLR + 1.11, Z_FLR + 1.69, "VM_Chrome")
+    # Digital cycle status display + twin analog dial pressure/temperature gauges
+    g_furn.add_box(7.70, 8.20, 8.504, 8.516, Z_FLR + 1.80, Z_FLR + 1.94, "VM_DarkBronze")
+    g_furn.add_quad_uv("U", 8.496, -1, 7.72, 8.18, Z_FLR + 1.82, Z_FLR + 1.92, "VM_BMSDisplay")
+    for gu in (8.32, 8.48):
+        g_furn.add_cyl_v(gu, 8.49, 8.515, Z_FLR + 1.87, 0.055, "VM_DarkBronze", segs=14)
+        g_furn.add_cyl_v(gu, 8.482, 8.488, Z_FLR + 1.87, 0.044, "VM_Porcelain", segs=14)
+    # Overhead stainless steam exhaust duct rising cleanly to ceiling
+    g_furn.add_cyl(8.09, 9.20, Z_FLR + 1.988, Z_CLG - 0.012, 0.085, "VM_GalvSteel", segs=14)
     # Stainless Double Washdown Sink & Prep Counter along East wall (u=10.95..11.84, v=7.25..9.95)
     g_furn.add_box(10.98, 11.84, 7.28, 9.94, Z_FLR + 0.01, Z_FLR + 0.86, "VM_CabGrey")
     g_furn.add_box(10.95, 11.84, 7.26, 9.96, Z_FLR + 0.865, Z_FLR + 0.91, "VM_Stainless")
@@ -1455,13 +1582,16 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     # Wall-mounted stainless instrument shelving above counter
     for sz in (1.52, 1.92):
         g_furn.add_box(11.42, 11.84, 7.45, 9.75, sz, sz + 0.036, "VM_Stainless")
-    # Yellow flammable/chemical disinfectant cabinet w/ double doors, handles & hazard placard (below N window sill 1.45!)
-    g_furn.add_box(9.20, 10.35, 9.48, 10.06, Z_FLR + 0.01, 1.26, "VM_SafetyYellow")
-    g_furn.add_box(9.26, 9.75, 9.462, 9.474, Z_FLR + 0.08, 1.18, "VM_SafetyYellow")
-    g_furn.add_box(9.80, 10.29, 9.462, 9.474, Z_FLR + 0.08, 1.18, "VM_SafetyYellow")
-    g_furn.add_box(9.69, 9.73, 9.442, 9.458, 0.62, 0.84, "VM_DarkBronze")
-    g_furn.add_box(9.82, 9.86, 9.442, 9.458, 0.62, 0.84, "VM_DarkBronze")
-    g_furn.add_box(9.38, 10.16, 9.448, 9.458, 0.96, 1.12, "VM_BioRed")
+    # Yellow flammable/chemical disinfectant cabinet w/ double doors, handles & INDIVIDUAL per-door hazard labels (clear of center seam!)
+    g_furn.add_box(9.22, 10.33, 9.54, 10.04, Z_FLR + 0.01, Z_FLR + 0.09, "VM_DarkBronze")
+    g_furn.add_box(9.20, 10.35, 9.48, 10.06, Z_FLR + 0.095, 1.26, "VM_SafetyYellow")
+    g_furn.add_box(9.26, 9.75, 9.462, 9.474, Z_FLR + 0.13, 1.19, "VM_SafetyYellow")
+    g_furn.add_box(9.80, 10.29, 9.462, 9.474, Z_FLR + 0.13, 1.19, "VM_SafetyYellow")
+    g_furn.add_box(9.69, 9.73, 9.436, 9.454, 0.62, 0.84, "VM_DarkBronze")
+    g_furn.add_box(9.82, 9.86, 9.436, 9.454, 0.62, 0.84, "VM_DarkBronze")
+    # Separate flush warning placards per door leaf (never bridging center seam!)
+    g_furn.add_box(9.35, 9.65, 9.448, 9.454, 0.96, 1.10, "VM_BioRed")
+    g_furn.add_box(9.90, 10.20, 9.448, 9.454, 0.96, 1.10, "VM_BioRed")
     add_ceiling_troffer(g_furn, "LT_Sterilization", 9.68, 8.52, Z_CLG, power=240.0, size=(0.60, 1.24))
 
     # ==================================================================
@@ -1473,33 +1603,97 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
             g_furn.add_cyl(ru, rv, Z_FLR + 0.01, 1.92, 0.024, "VM_GalvSteel", segs=8)
     for sz in (0.28, 0.98, 1.64):
         g_furn.add_box(0.95, 4.60, 0.42, 1.16, sz, sz + 0.04, "VM_GalvSteel")
-    # Bagged wood-shavings bedding on lower/mid shelves + golden hay bales!
-    for bu in (1.28, 1.88, 2.48, 3.12, 3.72, 4.28):
-        g_furn.add_box(bu - 0.24, bu + 0.24, 0.48, 1.08, 0.33, 0.84, "VM_ShavingsBag")
-        g_furn.add_box(bu - 0.25, bu + 0.25, 0.48, 1.10, 1.03, 1.50, "VM_HayGold")
-    # Twin Lidded Stainless Grain / Feed Bins along West Wall (u=0.42..1.15, v=1.65..3.25)
+    # Staggered wood-shavings bedding bags w/ blue printed label bands + twine-strapped golden hay bales!
+    for idx_b, bu in enumerate((1.28, 1.88, 2.48, 3.12, 3.72, 4.28)):
+        dh = 0.03 * (idx_b % 2)
+        # Shavings bag on lower shelf + blue printed product band
+        g_furn.add_box(bu - 0.23, bu + 0.23, 0.49, 1.06, 0.33, 0.80 + dh, "VM_ShavingsBag")
+        g_furn.add_box(bu - 0.16, bu + 0.16, 1.068, 1.078, 0.48, 0.68, "VM_MedicalBlue")
+        # Golden hay bale on middle shelf + twin dark sisal twine straps
+        g_furn.add_box(bu - 0.24, bu + 0.24, 0.48, 1.08, 1.03, 1.48 - dh, "VM_HayGold")
+        for tw in (-0.12, 0.12):
+            g_furn.add_box(bu + tw - 0.012, bu + tw + 0.012, 1.088, 1.098, 1.035, 1.475 - dh, "VM_DarkBronze")
+            g_furn.add_box(bu + tw - 0.012, bu + tw + 0.012, 0.485, 1.085, 1.488 - dh, 1.498 - dh, "VM_DarkBronze")
+    # Twin Lidded Stainless Grain / Feed Bins along West Wall w/ Hinged Bevel Lids & Front Latches
     for fv in (2.00, 2.85):
-        g_furn.add_box(0.42, 1.14, fv - 0.34, fv + 0.34, Z_FLR + 0.01, Z_FLR + 0.92, "VM_Stainless")
-        g_furn.add_box(0.40, 1.16, fv - 0.36, fv + 0.36, Z_FLR + 0.925, Z_FLR + 0.97, "VM_Aluminum")
-    # Equine Muck Cart / Wheelbarrow (u=2.60..3.65, v=2.15..2.95) + PPE Supply Shelf along East partition
-    g_furn.add_box(2.70, 3.55, 2.25, 2.85, Z_FLR + 0.34, Z_FLR + 0.84, "VM_MedicalBlue")
-    g_furn.add_cyl_v(3.48, 2.18, 2.92, Z_FLR + 0.22, 0.19, "VM_RubberBlack", segs=14)
-    g_furn.add_box(6.15, 6.76, 0.55, 2.85, Z_FLR + 0.01, 1.85, "VM_CabGrey")
+        g_furn.add_box(0.42, 1.14, fv - 0.34, fv + 0.34, Z_FLR + 0.01, Z_FLR + 0.90, "VM_Stainless")
+        g_furn.add_box(0.40, 1.16, fv - 0.36, fv + 0.36, Z_FLR + 0.908, Z_FLR + 0.96, "VM_Aluminum")
+        g_furn.add_box(1.148, 1.175, fv - 0.06, fv + 0.06, Z_FLR + 0.78, Z_FLR + 0.90, "VM_DarkBronze")
+    # Recognizable Wheeled Equine Muck Cart / Wheelbarrow (hollow sloped blue poly tub, twin spoked wheels, axle, handles & legs!)
+    mc_u0, mc_u1, mc_v0, mc_v1 = 2.68, 3.68, 2.12, 2.82
+    # Hollowed sloped poly tub (recessed floor + 4 thick walls + top lip + golden straw inside!)
+    add_hollow_basin(mc_u0, mc_u1, mc_v0, mc_v1, Z_FLR + 0.38, Z_FLR + 0.84, 0.042, "VM_MedicalBlue",
+                     fill_mat="VM_HayGold", fill_z=Z_FLR + 0.68)
+    # Flared top rim collar around tub
+    g_furn.add_box(mc_u0 - 0.03, mc_u1 + 0.03, mc_v0 - 0.03, mc_v0 + 0.04, Z_FLR + 0.845, Z_FLR + 0.88, "VM_MedicalBlue")
+    g_furn.add_box(mc_u0 - 0.03, mc_u1 + 0.03, mc_v1 - 0.04, mc_v1 + 0.03, Z_FLR + 0.845, Z_FLR + 0.88, "VM_MedicalBlue")
+    g_furn.add_box(mc_u0 - 0.03, mc_u0 + 0.04, mc_v0 + 0.045, mc_v1 - 0.045, Z_FLR + 0.845, Z_FLR + 0.88, "VM_MedicalBlue")
+    g_furn.add_box(mc_u1 - 0.04, mc_u1 + 0.03, mc_v0 + 0.045, mc_v1 - 0.045, Z_FLR + 0.845, Z_FLR + 0.88, "VM_MedicalBlue")
+    # Twin pneumatic rubber wheels + aluminum rims + steel axle at front (u = 3.44)
+    g_furn.add_cyl_v(3.44, mc_v0 - 0.14, mc_v1 + 0.14, Z_FLR + 0.21, 0.018, "VM_GalvSteel", segs=10)
+    for wv0, wv1 in ((mc_v0 - 0.12, mc_v0 - 0.03), (mc_v1 + 0.03, mc_v1 + 0.12)):
+        g_furn.add_cyl_v(3.44, wv0, wv1, Z_FLR + 0.21, 0.20, "VM_RubberBlack", segs=18)
+        g_furn.add_cyl_v(3.44, wv0 - 0.008, wv1 + 0.008, Z_FLR + 0.21, 0.11, "VM_Aluminum", segs=16)
+    # Tubular steel undercarriage frame rails, rear support stand legs & twin push handles w/ rubber grips!
+    for hv in (mc_v0 + 0.12, mc_v1 - 0.12):
+        g_furn.add_cyl_u(mc_u0 - 0.45, mc_u1 - 0.08, hv, Z_FLR + 0.34, 0.018, "VM_GalvSteel", segs=10)
+        g_furn.add_cyl(mc_u0 + 0.10, hv, Z_FLR + 0.01, Z_FLR + 0.33, 0.018, "VM_GalvSteel", segs=10)
+        g_furn.add_cyl(mc_u0 - 0.44, hv, Z_FLR + 0.34, Z_FLR + 0.86, 0.018, "VM_GalvSteel", segs=10)
+        g_furn.add_cyl_u(mc_u0 - 0.62, mc_u0 - 0.44, hv, Z_FLR + 0.86, 0.022, "VM_RubberBlack", segs=10)
+    g_furn.add_cyl_v(mc_u0 + 0.10, mc_v0 + 0.12, mc_v1 - 0.12, Z_FLR + 0.04, 0.016, "VM_GalvSteel", segs=8)
+    # PPE & Equine Supply Shelving along East partition
+    g_furn.add_box(6.18, 6.76, 0.55, 2.85, Z_FLR + 0.01, 1.85, "VM_CabGrey")
     add_ceiling_troffer(g_furn, "LT_Storage", 3.55, 1.92, Z_CLG, power=200.0, size=(1.16, 0.56))
 
     # ==================================================================
     # 7. BIO-SECURITY LAUNDRY & DECON UTILITY (u=6.94..11.87, v=0.34..3.51)
     # ==================================================================
-    # Commercial Stainless Washer-Extractor & Pass-Through Dryer along West partition (u=7.02..7.94, v=0.85..2.85)
+    # Commercial Stainless Washer-Extractor & Pass-Through Dryer along West partition (facing squarely East into room!)
     for lv in (1.35, 2.35):
         g_furn.add_box(7.02, 7.94, lv - 0.42, lv + 0.42, Z_FLR + 0.01, Z_FLR + 1.24, "VM_Stainless")
-        g_furn.add_cyl_u(7.945, 8.01, lv, Z_FLR + 0.68, 0.26, "VM_DarkBronze", segs=16)
-        g_furn.add_cyl_u(8.012, 8.03, lv, Z_FLR + 0.68, 0.20, "VM_Chrome", segs=16)
-    # Stainless Folding Counter along East wall (u=10.95..11.84, v=0.65..3.10) + Biohazard Linen Hampers
-    g_furn.add_box(10.98, 11.84, 0.68, 3.08, Z_FLR + 0.01, Z_FLR + 0.86, "VM_CabGrey")
+        # Upper sloped dark-bronze control console + glowing cycle readout + selector knobs
+        g_furn.add_box(7.86, 7.96, lv - 0.40, lv + 0.40, Z_FLR + 1.04, Z_FLR + 1.22, "VM_DarkBronze")
+        g_furn.add_quad_uv("V", 7.968, +1, lv - 0.18, lv + 0.18, Z_FLR + 1.08, Z_FLR + 1.18, "VM_BMSDisplay")
+        for kv in (lv - 0.28, lv + 0.28):
+            g_furn.add_cyl_u(7.964, 7.995, kv, Z_FLR + 1.13, 0.028, "VM_Chrome", segs=12)
+        # Recessed Circular Front-Loading Porthole Door w/ Glass Window & Inner Drum
+        g_furn.add_cyl_u(7.946, 8.00, lv, Z_FLR + 0.62, 0.27, "VM_DarkBronze", segs=18)
+        g_furn.add_cyl_u(8.004, 8.018, lv, Z_FLR + 0.62, 0.21, "VM_Glass", segs=18)
+        g_furn.add_box(8.008, 8.036, lv + 0.22, lv + 0.28, Z_FLR + 0.56, Z_FLR + 0.68, "VM_Chrome")
+    # Stainless Folding Counter along East wall w/ Recessed Toe-Kick, 4 Framed Cabinet Doors, Pulls & Folded Linens!
+    g_furn.add_box(11.06, 11.84, 0.70, 3.06, Z_FLR + 0.01, Z_FLR + 0.09, "VM_DarkBronze")
+    g_furn.add_box(10.98, 11.84, 0.68, 3.08, Z_FLR + 0.095, Z_FLR + 0.86, "VM_CabGrey")
+    for dk in range(4):
+        dv0 = 0.74 + dk * 0.57
+        g_furn.add_box(10.958, 10.972, dv0, dv0 + 0.52, Z_FLR + 0.14, Z_FLR + 0.82, "VM_CabGrey")
+        g_furn.add_box(10.935, 10.952, dv0 + 0.42, dv0 + 0.46, Z_FLR + 0.58, Z_FLR + 0.74, "VM_Chrome")
     g_furn.add_box(10.94, 11.84, 0.65, 3.10, Z_FLR + 0.865, Z_FLR + 0.91, "VM_Stainless")
-    for hu in (9.20, 10.10):
-        g_furn.add_box(hu - 0.28, hu + 0.28, 0.52, 1.04, Z_FLR + 0.01, Z_FLR + 0.84, "VM_BioRed")
+    # Folded green isolation gowns + clean white/blue towel stacks + detergent jugs on folding counter!
+    for fz, fm in ((0.918, "VM_ScrubGreen"), (0.985, "VM_ScrubGreen"), (1.052, "VM_ScrubGreen")):
+        g_furn.add_box(11.12, 11.62, 1.00, 1.48, Z_FLR + fz, Z_FLR + fz + 0.058, fm)
+    for fz, fm in ((0.918, "VM_Porcelain"), (0.985, "VM_MedicalBlue"), (1.052, "VM_Porcelain")):
+        g_furn.add_box(11.12, 11.62, 1.66, 2.14, Z_FLR + fz, Z_FLR + fz + 0.058, fm)
+    g_furn.add_cyl(11.38, 2.65, Z_FLR + 0.918, Z_FLR + 1.22, 0.095, "VM_SafetyYellow", segs=12)
+    g_furn.add_cyl(11.38, 2.90, Z_FLR + 0.918, Z_FLR + 1.18, 0.085, "VM_MedicalBlue", segs=12)
+    # Wall-mounted stainless upper supply shelf over folding counter
+    g_furn.add_box(11.42, 11.84, 0.85, 2.90, 1.65, 1.69, "VM_Stainless")
+    # Two Wheeled Tubular-Stainless Biohazard Linen Hampers (recessed red liner bags, hinged lids, swivel casters & foot pedals!)
+    for hu in (9.05, 9.95):
+        # 4 rubber casters + 4 corner chrome frame posts + upper/lower perimeter rings
+        for du_p in (-0.25, 0.25):
+            for dv_p in (-0.23, 0.23):
+                g_furn.add_cyl(hu + du_p, 0.78 + dv_p, Z_FLR + 0.01, Z_FLR + 0.065, 0.025, "VM_RubberBlack", segs=8)
+                g_furn.add_cyl(hu + du_p, 0.78 + dv_p, Z_FLR + 0.070, Z_FLR + 0.86, 0.014, "VM_Chrome", segs=8)
+        for rz in (0.14, 0.82):
+            g_furn.add_cyl_u(hu - 0.25, hu + 0.25, 0.55, Z_FLR + rz, 0.013, "VM_Chrome", segs=8)
+            g_furn.add_cyl_u(hu - 0.25, hu + 0.25, 1.01, Z_FLR + rz, 0.013, "VM_Chrome", segs=8)
+            g_furn.add_cyl_v(hu - 0.25, 0.55, 1.01, Z_FLR + rz, 0.013, "VM_Chrome", segs=8)
+            g_furn.add_cyl_v(hu + 0.25, 0.55, 1.01, Z_FLR + rz, 0.013, "VM_Chrome", segs=8)
+        # Hollowed recessed red biohazard liner bag hanging inside chrome frame!
+        add_hollow_basin(hu - 0.22, hu + 0.22, 0.58, 0.98, Z_FLR + 0.16, Z_FLR + 0.81, 0.032, "VM_BioRed")
+        # Hinged stainless top lid + front foot pedal bar
+        g_furn.add_box(hu - 0.26, hu + 0.26, 0.54, 1.02, Z_FLR + 0.868, Z_FLR + 0.90, "VM_Stainless")
+        g_furn.add_box(hu - 0.12, hu + 0.12, 1.02, 1.12, Z_FLR + 0.06, Z_FLR + 0.085, "VM_DarkBronze")
     add_ceiling_troffer(g_furn, "LT_Laundry", 9.42, 1.92, Z_CLG, power=200.0, size=(0.60, 1.16))
 
     # ==================================================================
@@ -1577,12 +1771,21 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     g_furn.add_box(16.374, 16.386, 8.49, 9.91, Z_FLR + 1.18, Z_FLR + 1.94, "VM_Mirror")
     g_furn.add_box(16.334, 16.46, 10.26, 10.58, Z_FLR + 1.18, Z_FLR + 1.56, "VM_Stainless")
 
-    # (c) Sculpted Porcelain ADA Toilet + Stainless Grab Bars (East wall: u=18.18..18.85, v=8.70..9.50)
-    g_furn.add_cyl(18.42, 9.10, Z_FLR + 0.026, Z_FLR + 0.36, 0.14, "VM_Porcelain", segs=16, r_top=0.20)
-    g_furn.add_cyl(18.42, 9.10, Z_FLR + 0.365, Z_FLR + 0.44, 0.21, "VM_Porcelain", segs=16)
-    g_furn.add_box(18.62, 18.85, 8.86, 9.34, Z_FLR + 0.44, Z_FLR + 0.84, "VM_Porcelain")  # Tank
-    g_furn.add_box(18.60, 18.86, 8.84, 9.36, Z_FLR + 0.845, Z_FLR + 0.88, "VM_Porcelain") # Tank lid
-    g_furn.add_box(18.56, 18.62, 8.88, 8.94, Z_FLR + 0.78, Z_FLR + 0.81, "VM_Chrome")     # Flush lever
+    # (c) Properly Joined 2-Piece Sculpted Porcelain ADA Toilet (ZERO floating tank!) + Stainless Grab Bars
+    # Sculpted pedestal foot + solid rear trapway shroud connecting floor to rear bowl deck
+    g_furn.add_cyl(18.42, 9.10, Z_FLR + 0.026, Z_FLR + 0.09, 0.165, "VM_Porcelain", segs=18)
+    g_furn.add_box(18.42, 18.82, 8.99, 9.21, Z_FLR + 0.026, Z_FLR + 0.34, "VM_Porcelain")
+    # Tapered sculpted bowl + integral rear porcelain bowl deck extending directly underneath the tank (ZERO air gap!)
+    g_furn.add_cyl(18.39, 9.10, Z_FLR + 0.09, Z_FLR + 0.40, 0.145, "VM_Porcelain", segs=18, r_top=0.215)
+    g_furn.add_box(18.39, 18.85, 8.90, 9.30, Z_FLR + 0.31, Z_FLR + 0.41, "VM_Porcelain")
+    # Sculpted seat ring + contoured closed porcelain lid + chrome hinge bar
+    g_furn.add_cyl(18.38, 9.10, Z_FLR + 0.405, Z_FLR + 0.435, 0.218, "VM_Porcelain", segs=18)
+    g_furn.add_cyl(18.38, 9.10, Z_FLR + 0.438, Z_FLR + 0.460, 0.206, "VM_Porcelain", segs=18)
+    g_furn.add_cyl_v(18.56, 9.00, 9.20, Z_FLR + 0.43, 0.012, "VM_Chrome", segs=8)
+    # Tank seated DIRECTLY on integral rear bowl deck (Z = Z_FLR + 0.415..0.82 -> ZERO gap!) + beveled lid + chrome flush handle
+    g_furn.add_box(18.61, 18.85, 8.86, 9.34, Z_FLR + 0.415, Z_FLR + 0.82, "VM_Porcelain")
+    g_furn.add_box(18.59, 18.86, 8.84, 9.36, Z_FLR + 0.824, Z_FLR + 0.86, "VM_Porcelain")
+    g_furn.add_box(18.54, 18.604, 8.88, 8.94, Z_FLR + 0.74, Z_FLR + 0.77, "VM_Chrome")
     # Stainless ADA Grab Bars along East wall (cleanly above & beside toilet tank -> 0 overlap!)
     g_furn.add_cyl_v(18.78, 9.48, 10.35, Z_FLR + 0.90, 0.018, "VM_Stainless", segs=10)
     g_furn.add_cyl(18.78, 8.38, Z_FLR + 0.86, Z_FLR + 1.48, 0.018, "VM_Stainless", segs=10)
@@ -1617,22 +1820,33 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
         g_furn.add_cyl(wx, wy, Z_FLR + 0.01, Z_FLR + 0.062, 0.026, "VM_RubberBlack", segs=8)
         # Solid continuous radial chrome spider arm connecting center hub directly to caster wheel!
         g_furn.add_bar_uv(20.42 + 0.04 * ca, 9.48 + 0.04 * sa, wx, wy, Z_FLR + 0.072, Z_FLR + 0.104, 0.017, "VM_Chrome")
-    g_furn.add_box(20.18, 20.66, 9.24, 9.72, Z_FLR + 0.445, Z_FLR + 0.52, "VM_ChairFabric")
-    g_furn.add_box(20.14, 20.22, 9.26, 9.70, Z_FLR + 0.525, Z_FLR + 1.04, "VM_ChairFabric")
+    # Contoured Ergonomic Office Chair Seat Pan, Cushioned Waterfall Seat, Lumbar Spine & Curved Backrest!
+    g_furn.add_box(20.20, 20.64, 9.26, 9.70, Z_FLR + 0.445, Z_FLR + 0.475, "VM_DarkBronze")
+    g_furn.add_box(20.18, 20.64, 9.24, 9.72, Z_FLR + 0.480, Z_FLR + 0.535, "VM_ChairFabric")
+    g_furn.add_cyl_v(20.64, 9.25, 9.71, Z_FLR + 0.505, 0.030, "VM_ChairFabric", segs=10)  # Rounded front waterfall edge!
+    # Chrome lumbar spine support + sculpted 2-tier contoured lumbar & upper backrest cushions
+    g_furn.add_box(20.13, 20.17, 9.44, 9.52, Z_FLR + 0.475, Z_FLR + 0.96, "VM_DarkBronze")
+    g_furn.add_box(20.16, 20.23, 9.27, 9.69, Z_FLR + 0.58, Z_FLR + 0.80, "VM_ChairFabric")  # Lumbar bolster
+    g_furn.add_box(20.14, 20.21, 9.25, 9.71, Z_FLR + 0.805, Z_FLR + 1.04, "VM_ChairFabric") # Upper contoured backrest
+    g_furn.add_cyl_v(20.175, 9.26, 9.70, Z_FLR + 1.04, 0.032, "VM_ChairFabric", segs=10)    # Rounded top headrest edge!
     # Chair armrests
     for av in (9.22, 9.74):
-        g_furn.add_cyl(20.42, av, Z_FLR + 0.50, Z_FLR + 0.68, 0.015, "VM_DarkBronze", segs=8)
+        g_furn.add_cyl(20.42, av, Z_FLR + 0.48, Z_FLR + 0.68, 0.015, "VM_DarkBronze", segs=8)
         g_furn.add_box(20.22, 20.60, av - 0.025, av + 0.025, Z_FLR + 0.685, Z_FLR + 0.715, "VM_DarkBronze")
 
     # Wall-Mounted Biosecurity Stall Chart Whiteboard (West partition u=19.06..19.12, v=8.40..10.50)
     g_furn.add_box(19.055, 19.105, 8.40, 10.50, Z_FLR + 1.15, Z_FLR + 2.25, "VM_Aluminum")
     g_furn.add_box(19.108, 19.122, 8.46, 10.44, Z_FLR + 1.21, Z_FLR + 2.19, "VM_Whiteboard")
-    # Bookcase stocked with Veterinary Medicine Reference Binders (u=19.08..19.48, v=11.00..12.25)
-    g_furn.add_box(19.08, 19.48, 11.00, 12.25, Z_FLR + 0.01, Z_FLR + 1.88, "VM_WoodOak")
-    for bz in (0.38, 0.86, 1.34):
+    # Open-Shelf Oak Bookcase on UNOBSTRUCTED SW West wall section (u=19.08..19.44, v=6.88..8.12, south of whiteboard!)
+    g_furn.add_box(19.08, 19.12, 6.88, 8.12, Z_FLR + 0.01, Z_FLR + 1.88, "VM_WoodOak")
+    g_furn.add_box(19.125, 19.44, 6.88, 6.92, Z_FLR + 0.01, Z_FLR + 1.88, "VM_WoodOak")
+    g_furn.add_box(19.125, 19.44, 8.08, 8.12, Z_FLR + 0.01, Z_FLR + 1.88, "VM_WoodOak")
+    for sz in (0.04, 0.48, 0.94, 1.40, 1.84):
+        g_furn.add_box(19.125, 19.44, 6.924, 8.076, Z_FLR + sz, Z_FLR + sz + 0.036, "VM_WoodOak")
+    for bz in (0.525, 0.985, 1.445):
         for bi, bm in enumerate(("VM_BookNavy", "VM_BookGreen", "VM_BookGold", "VM_BioRed", "VM_BookNavy")):
-            bv0 = 11.08 + bi * 0.22
-            g_furn.add_box(19.485, 19.52, bv0, bv0 + 0.16, Z_FLR + bz, Z_FLR + bz + 0.34, bm)
+            bv0 = 6.98 + bi * 0.21
+            g_furn.add_box(19.16, 19.41, bv0, bv0 + 0.16, Z_FLR + bz, Z_FLR + bz + 0.34, bm)
     # Lateral 4-Drawer Steel Filing Cabinet (u=21.30..21.90, v=6.92..7.90)
     g_furn.add_box(21.30, 21.90, 6.92, 7.90, Z_FLR + 0.01, Z_FLR + 1.38, "VM_CabGrey")
     add_ceiling_troffer(g_furn, "LT_Office", 20.48, 9.60, Z_CLG, power=230.0, size=(0.56, 1.16), warm=True)
@@ -1677,6 +1891,8 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup, g_glass: MeshGroup):
     # Electrical Switchgear & Illuminated BMS Negative-Pressure Differential Control Cabinet (NE Mech corner)
     g_furn.add_box(21.32, 21.92, 2.38, 3.68, Z_FLR + 0.01, Z_FLR + 2.15, "VM_CabGrey")
     g_furn.add_quad_uv("V", 21.308, -1, 2.65, 3.40, Z_FLR + 1.25, Z_FLR + 1.85, "VM_BMSDisplay")
+    # Recessed central stainless floor trench drain grate down mechanical aisle (uniform VM_MechFloor!)
+    g_furn.add_box(16.90, 17.26, -5.60, 2.80, Z_FLR + 0.008, Z_FLR + 0.016, "VM_Stainless")
     # Bright Industrial Mechanical Room LED Troffers
     add_ceiling_troffer(g_furn, "LT_Mech_1", 17.08, -5.60, Z_CLG, power=260.0, size=(1.16, 0.56))
     add_ceiling_troffer(g_furn, "LT_Mech_2", 17.08, -1.40, Z_CLG, power=260.0, size=(1.16, 0.56))

@@ -1,0 +1,100 @@
+{
+  "building_id": "massing_first_street_towers_central_fstc_929924d",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_first_street_towers_central_fstc_929924d.blend",
+  "asset_sha256": "5ceef37dc6f056887f77a81713c8a60390cb5d93fe584df7f00ab4264b10d90c",
+  "scene_name": "Building_massing_first_street_towers_central_fstc_929924d",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_first_street_towers_central_fstc_929924d"
+  ],
+  "sole_collection_match": true,
+  "root_name": "AssetRoot_massing_first_street_towers_central_fstc_929924d",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "unparented_count": 0,
+  "counts": {
+    "total_objects": 286,
+    "meshes": 12,
+    "lights": 273,
+    "cameras": 0,
+    "font_objects": 0,
+    "stray_objects": 0,
+    "bad_visible_lights": 0,
+    "verts": 215232,
+    "faces": 156322,
+    "materials": 56,
+    "packed_images": 2,
+    "unpacked_images": 0,
+    "external_fonts": 0,
+    "external_libs": 0
+  },
+  "bounds": {
+    "x": [
+      -958.5475,
+      -884.1044
+    ],
+    "y": [
+      -289.8644,
+      -252.1722
+    ],
+    "z": [
+      0.0,
+      24.68
+    ],
+    "size": [
+      74.4431,
+      37.6922,
+      24.68
+    ],
+    "baseline_x": [
+      -958.6918,
+      -883.9602
+    ],
+    "baseline_y": [
+      -289.7712,
+      -252.0277
+    ],
+    "baseline_z": [
+      0.0,
+      24.68
+    ]
+  },
+  "audit": {
+    "diff_mat_sat_4mm": 0,
+    "diff_mat_sat_6mm": 0,
+    "cross_obj_same_mat_sat_4mm": 0,
+    "cross_obj_same_mat_sat_6mm": 0,
+    "ext_glazing_checked": 1462,
+    "blocked_exterior_glazing": 0,
+    "elapsed_s": 11.37
+  },
+  "renders_exterior": [
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_01_south_elev.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_02_north_elev.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_03_east_elev.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_04_west_elev.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_05_hero_sw.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_06_hero_se.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_07_hero_ne.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_08_hero_nw.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_09_entrance_closeup.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_10_rooftop_mech.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_exterior/ext_11_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_01_f1_lobby_desk_mailroom.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_02_f1_fireside_lounge.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_03_f1_multipurpose_room.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_04_f1_community_kitchen.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_05_f1_ada_restroom.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_06_f2_student_suite_bath.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_07_f2_corridor_fire_door.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_08_f2_glazed_floor_lounge.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_10_f2_cutaway_plan.png",
+    "audit/massing_first_street_towers_central_fstc_929924d/second_pass/revision_r01/renders_interior/int_09_f1_cutaway_plan.png"
+  ]
+}
