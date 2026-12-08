@@ -66,12 +66,18 @@ VIEWS = [
     dict(name="m_herzog01", group="matched", loc=W(30.03, 60.67, 1.6), heading=222.0, pitch=0.0,
          fov=("lens", 34.0), res=(1200, 800), ref=SRC + "herzog_2016_01.jpg", shift=(0.0, 0.14),
          note="Herzog 2016 01, 34 mm FF; level camera with a vertical lens shift (verticals parallel in the photo)"),
-    dict(name="m_rear2019", group="matched", loc=XY(-14.27, -44.84, 2.5), heading=29.33, pitch=-1.18,
-         fov=("v", 75.0), ref=SV + "streetview_southeast_rear_oblique_2019.png", note="Street View 2019, 75y 88.82t"),
-    dict(name="m_se2017", group="matched", loc=XY(43.73, -11.29, 2.5), heading=300.0, pitch=12.0,
-         fov=("v", 90.0), ref=SV + "streetview_front_southeast_oblique_2017.png", note="Street View 2017, 90y 102t"),
-    dict(name="m_nw2009", group="matched", loc=XY(-76.46, 34.68, 2.5), heading=102.4, pitch=10.0,
-         fov=("v", 75.0), ref=SV + "streetview_northwest_rear_oblique_2009.png", note="Street View 2009, 75y 100t"),
+    # r02: the three Street View cameras are least-squares fits (fitcam.py, pitch fixed to the capture tilt) to 13-17
+    # hand-picked photo points on known model faces (pilaster / bay centres, corners, window heads and sills); render
+    # at the screenshot size 1280x720 so the comparison sheets can overlay photo and render 1:1
+    dict(name="m_rear2019", group="matched", loc=XY(-13.46, -43.59, 2.43), heading=28.67, pitch=-1.18,
+         fov=("v", 75.24), res=(1280, 720), ref=SV + "streetview_southeast_rear_oblique_2019.png",
+         note="Street View 2019, 75y 88.82t; camera fitted to 17 points, rms 5.2 px"),
+    dict(name="m_se2017", group="matched", loc=XY(45.10, -12.22, 2.5), heading=301.14, pitch=12.0,
+         fov=("v", 90.0), res=(1280, 720), ref=SV + "streetview_front_southeast_oblique_2017.png",
+         note="Street View 2017, 90y 102t; camera fitted to 13 points (height and fov fixed), rms 2.9 px"),
+    dict(name="m_nw2009", group="matched", loc=XY(-76.31, 34.92, 2.5), heading=102.05, pitch=10.0,
+         fov=("v", 75.55), res=(1280, 720), ref=SV + "streetview_northwest_rear_oblique_2009.png",
+         note="Street View 2009, 75y 100t; camera fitted to 16 points (height fixed), rms 4.2 px"),
     dict(name="m_tyler2013", group="matched", loc=XY(11.05, 36.34, 1.6), heading=225.7, pitch=15.0,
          fov=("v", 90.0), ref=SV + "maps_front_stairs_tyler_2013.png",
          note="user photosphere 2013, 90y 105t; the photosphere heading (155.98) is not georeferenced, so the camera "
@@ -115,6 +121,20 @@ VIEWS = [
          note="typical F01 front office (SE wing)"),
     look("i_sec_stair", "interior", W(-2.6, -2.4, F[0] + 1.6), W(-1.6, -9.6, F[0] + 2.9), ("h", 80.0), mode="int",
          note="SE secondary stair from G: first flight to the half landing and the raised rear-wing door"),
+    # r02 interior views of the rooms added after the r01 review (all estimates except the HOVD 200 reception)
+    look("i_recep_photo", "interior", W(11.62, 0.35, F[2] + 1.5), W(11.40, 6.0, F[2] + 0.0), ("h", 53.0),
+         res=(900, 1200), mode="int", note="HOVD 200 reception through the glazed entry, camera set to match the 2026 "
+                                          "photo oep_aed_hovd_200_2026.jpg (portrait, about 26 mm equivalent)"),
+    look("i_end_bay", "interior", W(-6.0, -0.45, F[0] + 1.6), W(-15.0, -0.4, F[0] + 1.3), ("h", 70.0), mode="int",
+         note="SE wing G corridor toward the end bay and the twin end-face doors; oak wainscot (estimates)"),
+    look("i_foyer_elev", "interior", W(-11.6, -0.5, F[0] + 1.6), W(-8.6, -4.2, F[0] + 1.2), ("h", 80.0), mode="int",
+         note="SE wing G: HOVD7 foyer off the corridor with the elevator doors on its side wall (estimate)"),
+    look("i_restroom", "interior", W(1.5, -2.5, F[0] + 1.6), W(2.0, -9.0, F[0] + 0.9), ("h", 84.0), mode="int",
+         note="SE wing G men's restroom from the door: stalls, vanity, urinals, rear window (estimate)"),
+    look("i_bridge_door", "interior", W(16.4, -8.4, F[1] + 1.6), W(19.48, -9.87, F[1] + 1.3), ("h", 80.0),
+         mode="int", note="F01 stair hall under the landing: Elliott Hall bridge doorway in the rear wall (estimate)"),
+    look("i_g_side_stair", "interior", W(14.2, -0.4, F[0] + 1.6), W(14.18, -8.0, F[0] + 2.6), ("h", 70.0),
+         mode="int", note="G cross corridor: SE G-F01 side stair rising toward the rear (estimate)"),
     # ---- glazing close-ups
     look("g_wing_windows", "glazing", W(3.0, 15.5, 1.7), W(5.5, 9.18, 6.5), ("h", 52.0),
          note="SE wing front windows, G-F02"),

@@ -136,9 +136,9 @@ def wing(s, w, d, st, b, lt, nw, f=None):
                 continue
             vlo, vhi = (1.2, vin) if vin > 0 else (vin, -2.0)
             nu = max(1, int(round((a1 - a0) / 3.4)))
-            for f in (0.28, 0.72):  # two rows of recessed panels per office
+            for fr in (0.28, 0.72):  # two rows of recessed panels per office (fr, not f: f is the fittings mesh)
                 for k in range(nu):
-                    light(lt, a0 + (k + 0.5) * (a1 - a0) / nu, vlo + f * (vhi - vlo), z1)
+                    light(lt, a0 + (k + 0.5) * (a1 - a0) / nu, vlo + fr * (vhi - vlo), z1)
         for k in range(9):
             light(lt, -13.5 + k * 3.2, -0.4, z1, 0.3, 1.2)
     sec_stair(s, st, b)

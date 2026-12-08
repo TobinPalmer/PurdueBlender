@@ -44,7 +44,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code committed so far: colours c899b17c; portico doors, hoods, acroteria, rooftop units 5b06bb39; Trustees reeded panelling, plain lobby ceiling, fireplace and seal removed 5cfb31e0; G-F01 side stairs and estimated F01 Elliott bridge doorway 33f4db9a; this commit: G corridor end bays, HOVD7 foyer + elevator (SE), restrooms in rear-wing bay 4 (both wings, all floors), HOVD 200 reception from the 2026 photo, corridor wainscot (new modules build_hovde_hall_sp_int2.py / _int3.py, all labelled estimates). Test chain chain_r02t2 (task-2503) still queued for a Blender slot; then a test chain for the new interiors, then the official r02.",
+  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code committed: colours c899b17c; portico doors, hoods, acroteria, rooftop units 5b06bb39; Trustees reeded panelling, plain lobby ceiling, fireplace and seal removed 5cfb31e0; G-F01 side stairs and estimated F01 Elliott bridge doorway 33f4db9a; G corridor end bays, HOVD7 foyer + elevator, restrooms, HOVD 200 reception, corridor wainscot a6ed53b4. Test chain r02t2 failed in the build step (loop variable shadowed a mesh builder in wing(); fixed in this commit; an offline stubbed-bpy smoke run of the full exterior + interior build now completes with no Python errors). This commit also refits the three Street View cameras from photo point correspondences and adds six interior views plus photo overlay sheets. Next: test chain r02t3, then the official r02 build/render/review.",
   "blockers": [],
-  "updated_at": "2026-12-08T01:41:44Z"
+  "updated_at": "2026-12-08T02:00:00Z"
 }
