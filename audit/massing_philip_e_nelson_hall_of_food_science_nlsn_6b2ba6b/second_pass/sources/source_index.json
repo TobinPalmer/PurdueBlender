@@ -1,0 +1,119 @@
+{
+  "building_id": "massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "bldg_abbr": "NLSN",
+  "building_name": "Philip E. Nelson Hall of Food Science",
+  "address": "745 Agriculture Mall Drive, West Lafayette, IN 47907",
+  "gis_fid": 250,
+  "primary_sources": [
+    {
+      "file": "esri_z20_aerial_clean.png",
+      "bytes": 661734,
+      "sha256": "33034f74a18d38b2901ed52f35779b5c4dba741adcd1f0bd1df2f6842291893f"
+    },
+    {
+      "file": "esri_z20_fid250_overlay.png",
+      "bytes": 659760,
+      "sha256": "f061d77b2e53071395546af3de4b306944028c8ece3de047d26ae4f6511e9dd6"
+    },
+    {
+      "file": "footprint_gis_fid250.json",
+      "bytes": 4229,
+      "sha256": "7299ccdb503440155c7e797d68c80f7c876244e9cee4b993782405ce39e08984"
+    },
+    {
+      "file": "gsv_east_mid.jpg",
+      "bytes": 488227,
+      "sha256": "5733db602f0ac28aae3bb6b21a3dda53d5cf3785ec0b894e7eacf4b0d4d3eaa5"
+    },
+    {
+      "file": "gsv_east_north.jpg",
+      "bytes": 401808,
+      "sha256": "cfd4ca8e65184ec9eece53fd4b27e0c35a605d21f37f2b4837001def37501ff7"
+    },
+    {
+      "file": "gsv_east_south.jpg",
+      "bytes": 260384,
+      "sha256": "ac012be5627da11a094aace4b0ffed2d2cec2035eea993e5f03b850e046e57ce"
+    },
+    {
+      "file": "gsv_north_center.jpg",
+      "bytes": 339736,
+      "sha256": "a24587754eec94d9ef37f88f53ae0b66489a04ba1c11a3fba4e119721df277c8"
+    },
+    {
+      "file": "gsv_north_east_oblique.jpg",
+      "bytes": 296022,
+      "sha256": "dfba964acb87e9d846c4b9c4f53f6ed44db10ea3961a3e4166cc053c7f373c11"
+    },
+    {
+      "file": "gsv_north_west_oblique.jpg",
+      "bytes": 278330,
+      "sha256": "b8cc552375dd8228584d6619f7a37f7d09a978480f75239f56c2dd5c1ffe41d4"
+    },
+    {
+      "file": "gsv_shots_meta.json",
+      "bytes": 2218,
+      "sha256": "3cf0b03778a49ddd9353d5f171f864ecc08be1df50faf06f9b68ef956f5ce0a2"
+    },
+    {
+      "file": "gsv_south_east_oblique.jpg",
+      "bytes": 234729,
+      "sha256": "aee6b2f94012d710518a1cf87a1486db1fd8f4f82a8dac774184d6015585f90f"
+    },
+    {
+      "file": "gsv_south_west_oblique.jpg",
+      "bytes": 225877,
+      "sha256": "58d5db25fe0848a86263810d452b7442f07d86990e2ca140c27dc825a1978d7e"
+    },
+    {
+      "file": "gsv_west_mid.jpg",
+      "bytes": 283923,
+      "sha256": "a1716082fa14ea32a3f1d17aaeeb0d36346cdd7851b53827b89b64e8a08fb927"
+    },
+    {
+      "file": "gsv_west_north.jpg",
+      "bytes": 247570,
+      "sha256": "1b72c885607adffc0afab37d3c30c7548fba52aadd27081c4820aecd65fa8b8b"
+    },
+    {
+      "file": "gsv_west_south.jpg",
+      "bytes": 242494,
+      "sha256": "d8826e434b4c5d1cb40f84c90fd6534083c7ac499b26ba118694cf3af4699587"
+    },
+    {
+      "file": "purdue_events_nlsn_north_entrance.jpg",
+      "bytes": 84738,
+      "sha256": "c8be9d4911890e47e8344e7ee15a372e576b4644e61c9545d2f40328e33553a0"
+    }
+  ],
+  "verified_dimensions": {
+    "footprint_vertices": 24,
+    "local_origin_campus_xy_m": [
+      -151.99734,
+      -647.596842
+    ],
+    "principal_axis_deg": -1.3405,
+    "gis_floor_elevations_ft": {
+      "B": -16.0,
+      "F01": 0.0,
+      "F02": 16.0,
+      "F03": 31.3,
+      "R": 46.6
+    },
+    "gis_floor_elevations_m": {
+      "B": -4.877,
+      "F01": 0.0,
+      "F02": 4.877,
+      "F03": 9.54,
+      "R": 14.204
+    },
+    "above_grade_stories": 3,
+    "main_parapet_z_m": 15.2,
+    "north_pediment_peak_z_m": 17.5,
+    "east_west_pediment_peak_z_m": 17.3,
+    "south_pilot_plant_parapet_z_m": 10.6,
+    "sw_se_skirt_canopy_parapet_z_m": 5.25,
+    "hipped_penthouse_ridge_z_m": 18.6,
+    "lab_exhaust_stack_top_z_m": 20.8
+  }
+}

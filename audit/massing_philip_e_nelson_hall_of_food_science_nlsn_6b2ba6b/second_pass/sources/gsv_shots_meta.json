@@ -1,0 +1,101 @@
+[
+  {
+    "file": "gsv_north_center.jpg",
+    "pano_id": "rT17-C1vvtypQ_pvSyNxmA",
+    "date": "2026-03",
+    "lat": 40.4220898,
+    "lon": -86.9154518,
+    "bearing_deg": 184.3,
+    "dist_m": 32.3
+  },
+  {
+    "file": "gsv_north_west_oblique.jpg",
+    "pano_id": "AGamg96408-HotMdniGBXg",
+    "date": "2026-03",
+    "lat": 40.4220942,
+    "lon": -86.9158903,
+    "bearing_deg": 147.6,
+    "dist_m": 49.2
+  },
+  {
+    "file": "gsv_north_east_oblique.jpg",
+    "pano_id": "EBu9g0oVlI4snhyOp8FxoQ",
+    "date": "2026-03",
+    "lat": 40.4220713,
+    "lon": -86.9150687,
+    "bearing_deg": 215.8,
+    "dist_m": 48.1
+  },
+  {
+    "file": "gsv_east_north.jpg",
+    "pano_id": "TSnC4x-KJUFxuX1VNFHitg",
+    "date": "2026-03",
+    "lat": 40.4217811,
+    "lon": -86.9150092,
+    "bearing_deg": 241.2,
+    "dist_m": 23.3
+  },
+  {
+    "file": "gsv_east_mid.jpg",
+    "pano_id": "OPRQOZHhnup6rdtmCBLxNQ",
+    "date": "2026-03",
+    "lat": 40.4215081,
+    "lon": -86.9150129,
+    "bearing_deg": 273.8,
+    "dist_m": 20.2
+  },
+  {
+    "file": "gsv_east_south.jpg",
+    "pano_id": "-yzL9VO0TggbXIyqmYneBA",
+    "date": "2026-03",
+    "lat": 40.4212298,
+    "lon": -86.9150458,
+    "bearing_deg": 312.2,
+    "dist_m": 31.4
+  },
+  {
+    "file": "gsv_south_east_oblique.jpg",
+    "pano_id": "PxJELHWPLBDGOnLhsnZHXQ",
+    "date": "2026-03",
+    "lat": 40.4210536,
+    "lon": -86.9150935,
+    "bearing_deg": 321.1,
+    "dist_m": 52.2
+  },
+  {
+    "file": "gsv_south_west_oblique.jpg",
+    "pano_id": "kl6QhLLH_g_r0mpwDZHbmg",
+    "date": "2026-03",
+    "lat": 40.4210361,
+    "lon": -86.9160482,
+    "bearing_deg": 40.4,
+    "dist_m": 56.0
+  },
+  {
+    "file": "gsv_west_south.jpg",
+    "pano_id": "1Ltl9OYWhZq4Gx_4tr0o8Q",
+    "date": "2026-03",
+    "lat": 40.4213064,
+    "lon": -86.9160451,
+    "bearing_deg": 67.4,
+    "dist_m": 27.1
+  },
+  {
+    "file": "gsv_west_mid.jpg",
+    "pano_id": "3qKu4xN8nqItm5_1XQPf7A",
+    "date": "2026-03",
+    "lat": 40.4215803,
+    "lon": -86.9160309,
+    "bearing_deg": 84.8,
+    "dist_m": 23.9
+  },
+  {
+    "file": "gsv_west_north.jpg",
+    "pano_id": "4DnuSFR9e-3hS2MkdR2Kaw",
+    "date": "2026-03",
+    "lat": 40.4218585,
+    "lon": -86.9160227,
+    "bearing_deg": 120.9,
+    "dist_m": 29.9
+  }
+]
