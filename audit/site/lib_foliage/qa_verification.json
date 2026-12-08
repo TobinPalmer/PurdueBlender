@@ -1,0 +1,544 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\libraries\\campus_foliage_library.blend",
+  "size_mb": 71.68,
+  "sha256": "75eecd5a09fdf4473b75c3407a64d3d368af651940e99540471f1597cef1bfce",
+  "asset_collections": 59,
+  "packed_images": 74,
+  "total_images": 74,
+  "missing_packed_images": [],
+  "z_origin_violations": [],
+  "lod_budget_violations": [],
+  "table": [
+    {
+      "name": "Bioswale_OrnamentalGrass_A",
+      "family": "bioswale_grass",
+      "lod": "LOD1",
+      "faces": 204,
+      "min_z": 0.0,
+      "height_m": 1.16,
+      "bounds_xyz_m": "[1.2282, 1.321, 1.1562]"
+    },
+    {
+      "name": "Bioswale_OrnamentalGrass_B",
+      "family": "bioswale_grass",
+      "lod": "LOD1",
+      "faces": 228,
+      "min_z": 0.0,
+      "height_m": 0.8,
+      "bounds_xyz_m": "[2.0539, 1.6333, 0.801]"
+    },
+    {
+      "name": "Bioswale_OrnamentalGrass_C",
+      "family": "bioswale_grass",
+      "lod": "LOD1",
+      "faces": 168,
+      "min_z": 0.0,
+      "height_m": 0.46,
+      "bounds_xyz_m": "[0.9501, 0.9374, 0.4625]"
+    },
+    {
+      "name": "Bioswale_Perennial_A",
+      "family": "bioswale_perennial",
+      "lod": "LOD1",
+      "faces": 192,
+      "min_z": 0.0,
+      "height_m": 0.85,
+      "bounds_xyz_m": "[1.3608, 1.5118, 0.8506]"
+    },
+    {
+      "name": "Bioswale_Perennial_B",
+      "family": "bioswale_perennial",
+      "lod": "LOD1",
+      "faces": 192,
+      "min_z": 0.0,
+      "height_m": 0.86,
+      "bounds_xyz_m": "[1.5274, 1.2637, 0.8591]"
+    },
+    {
+      "name": "Fern_Cluster",
+      "family": "bioswale_fern",
+      "lod": "LOD1",
+      "faces": 416,
+      "min_z": 0.0,
+      "height_m": 0.48,
+      "bounds_xyz_m": "[1.4552, 1.4675, 0.4772]"
+    },
+    {
+      "name": "Shrub_Boxwood_Hedge",
+      "family": "shrub_hedge",
+      "lod": "LOD1",
+      "faces": 3000,
+      "min_z": 0.0,
+      "height_m": 1.26,
+      "bounds_xyz_m": "[1.7882, 1.3411, 1.2588]"
+    },
+    {
+      "name": "Shrub_Deciduous_A",
+      "family": "shrub_deciduous",
+      "lod": "LOD1",
+      "faces": 2016,
+      "min_z": 0.0,
+      "height_m": 1.57,
+      "bounds_xyz_m": "[2.2425, 2.1446, 1.5682]"
+    },
+    {
+      "name": "Shrub_Deciduous_B",
+      "family": "shrub_deciduous",
+      "lod": "LOD1",
+      "faces": 2336,
+      "min_z": 0.0,
+      "height_m": 2.09,
+      "bounds_xyz_m": "[2.8512, 2.8462, 2.0874]"
+    },
+    {
+      "name": "Shrub_Deciduous_C",
+      "family": "shrub_deciduous",
+      "lod": "LOD1",
+      "faces": 1936,
+      "min_z": 0.0,
+      "height_m": 1.3,
+      "bounds_xyz_m": "[2.0308, 2.181, 1.3044]"
+    },
+    {
+      "name": "Shrub_Evergreen_A",
+      "family": "shrub_evergreen",
+      "lod": "LOD1",
+      "faces": 2016,
+      "min_z": 0.0,
+      "height_m": 1.3,
+      "bounds_xyz_m": "[2.2415, 2.2755, 1.297]"
+    },
+    {
+      "name": "Shrub_Evergreen_B",
+      "family": "shrub_evergreen",
+      "lod": "LOD1",
+      "faces": 1936,
+      "min_z": 0.0,
+      "height_m": 1.23,
+      "bounds_xyz_m": "[1.6288, 1.5797, 1.2299]"
+    },
+    {
+      "name": "Tree_Arborvitae_LOD0",
+      "family": "conifer_arborvitae",
+      "lod": "LOD0",
+      "faces": 27999,
+      "min_z": 0.0,
+      "height_m": 6.98,
+      "bounds_xyz_m": "[2.4125, 2.4106, 6.9832]"
+    },
+    {
+      "name": "Tree_Arborvitae_LOD1",
+      "family": "conifer_arborvitae",
+      "lod": "LOD1",
+      "faces": 8197,
+      "min_z": 0.0,
+      "height_m": 7.26,
+      "bounds_xyz_m": "[2.6719, 2.5891, 7.2648]"
+    },
+    {
+      "name": "Tree_Arborvitae_LOD2",
+      "family": "conifer_arborvitae",
+      "lod": "LOD2",
+      "faces": 1700,
+      "min_z": 0.0,
+      "height_m": 7.63,
+      "bounds_xyz_m": "[2.777, 2.9163, 7.6338]"
+    },
+    {
+      "name": "Tree_Crabapple_LOD0",
+      "family": "ornamental_crabapple",
+      "lod": "LOD0",
+      "faces": 29499,
+      "min_z": 0.0,
+      "height_m": 6.9,
+      "bounds_xyz_m": "[7.3788, 7.4736, 6.8955]"
+    },
+    {
+      "name": "Tree_Crabapple_LOD1",
+      "family": "ornamental_crabapple",
+      "lod": "LOD1",
+      "faces": 8797,
+      "min_z": 0.0,
+      "height_m": 6.89,
+      "bounds_xyz_m": "[7.7225, 7.8556, 6.8941]"
+    },
+    {
+      "name": "Tree_Crabapple_LOD2",
+      "family": "ornamental_crabapple",
+      "lod": "LOD2",
+      "faces": 1800,
+      "min_z": 0.0,
+      "height_m": 7.13,
+      "bounds_xyz_m": "[8.4791, 8.4213, 7.1322]"
+    },
+    {
+      "name": "Tree_Elm_LOD0",
+      "family": "broadleaf_elm",
+      "lod": "LOD0",
+      "faces": 34999,
+      "min_z": 0.0,
+      "height_m": 17.63,
+      "bounds_xyz_m": "[16.1931, 16.0028, 17.6267]"
+    },
+    {
+      "name": "Tree_Elm_LOD1",
+      "family": "broadleaf_elm",
+      "lod": "LOD1",
+      "faces": 10599,
+      "min_z": 0.0,
+      "height_m": 17.67,
+      "bounds_xyz_m": "[17.5384, 16.27, 17.6701]"
+    },
+    {
+      "name": "Tree_Elm_LOD2",
+      "family": "broadleaf_elm",
+      "lod": "LOD2",
+      "faces": 2149,
+      "min_z": 0.0,
+      "height_m": 17.89,
+      "bounds_xyz_m": "[18.0631, 16.3189, 17.8916]"
+    },
+    {
+      "name": "Tree_Ginkgo_LOD0",
+      "family": "mall_ginkgo",
+      "lod": "LOD0",
+      "faces": 31499,
+      "min_z": 0.0,
+      "height_m": 13.31,
+      "bounds_xyz_m": "[9.2767, 9.3756, 13.3056]"
+    },
+    {
+      "name": "Tree_Ginkgo_LOD1",
+      "family": "mall_ginkgo",
+      "lod": "LOD1",
+      "faces": 9797,
+      "min_z": 0.0,
+      "height_m": 13.37,
+      "bounds_xyz_m": "[8.9302, 10.0337, 13.371]"
+    },
+    {
+      "name": "Tree_Ginkgo_LOD2",
+      "family": "mall_ginkgo",
+      "lod": "LOD2",
+      "faces": 1950,
+      "min_z": 0.0,
+      "height_m": 13.81,
+      "bounds_xyz_m": "[10.0535, 10.7783, 13.8139]"
+    },
+    {
+      "name": "Tree_Grate_CastIron",
+      "family": "urban_tree_base",
+      "lod": "LOD0",
+      "faces": 1944,
+      "min_z": 0.0,
+      "height_m": 0.04,
+      "bounds_xyz_m": "[1.5, 1.5, 0.0405]"
+    },
+    {
+      "name": "Tree_HoneyLocust_A_LOD0",
+      "family": "mall_honeylocust",
+      "lod": "LOD0",
+      "faces": 32499,
+      "min_z": 0.0,
+      "height_m": 13.07,
+      "bounds_xyz_m": "[13.9986, 15.3257, 13.0652]"
+    },
+    {
+      "name": "Tree_HoneyLocust_A_LOD1",
+      "family": "mall_honeylocust",
+      "lod": "LOD1",
+      "faces": 9999,
+      "min_z": 0.0,
+      "height_m": 13.3,
+      "bounds_xyz_m": "[15.0498, 15.3428, 13.2984]"
+    },
+    {
+      "name": "Tree_HoneyLocust_A_LOD2",
+      "family": "mall_honeylocust",
+      "lod": "LOD2",
+      "faces": 1999,
+      "min_z": 0.0,
+      "height_m": 13.82,
+      "bounds_xyz_m": "[14.6181, 16.5047, 13.8176]"
+    },
+    {
+      "name": "Tree_HoneyLocust_B_LOD0",
+      "family": "mall_honeylocust",
+      "lod": "LOD0",
+      "faces": 30999,
+      "min_z": 0.0,
+      "height_m": 13.49,
+      "bounds_xyz_m": "[12.3013, 15.436, 13.4882]"
+    },
+    {
+      "name": "Tree_HoneyLocust_B_LOD1",
+      "family": "mall_honeylocust",
+      "lod": "LOD1",
+      "faces": 9599,
+      "min_z": 0.0,
+      "height_m": 13.87,
+      "bounds_xyz_m": "[12.6703, 16.4212, 13.8678]"
+    },
+    {
+      "name": "Tree_HoneyLocust_B_LOD2",
+      "family": "mall_honeylocust",
+      "lod": "LOD2",
+      "faces": 1949,
+      "min_z": 0.0,
+      "height_m": 13.57,
+      "bounds_xyz_m": "[13.2908, 15.3273, 13.5668]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_A_LOD0",
+      "family": "broadleaf_maple",
+      "lod": "LOD0",
+      "faces": 33999,
+      "min_z": 0.0,
+      "height_m": 16.24,
+      "bounds_xyz_m": "[16.0146, 16.4866, 16.238]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_A_LOD1",
+      "family": "broadleaf_maple",
+      "lod": "LOD1",
+      "faces": 10497,
+      "min_z": 0.0,
+      "height_m": 15.9,
+      "bounds_xyz_m": "[15.8908, 17.6799, 15.9028]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_A_LOD2",
+      "family": "broadleaf_maple",
+      "lod": "LOD2",
+      "faces": 2100,
+      "min_z": 0.0,
+      "height_m": 16.53,
+      "bounds_xyz_m": "[15.7711, 16.8882, 16.5274]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_B_LOD0",
+      "family": "broadleaf_maple",
+      "lod": "LOD0",
+      "faces": 31999,
+      "min_z": 0.0,
+      "height_m": 14.92,
+      "bounds_xyz_m": "[13.632, 13.9922, 14.9231]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_B_LOD1",
+      "family": "broadleaf_maple",
+      "lod": "LOD1",
+      "faces": 9797,
+      "min_z": 0.0,
+      "height_m": 15.12,
+      "bounds_xyz_m": "[14.5572, 14.7354, 15.1194]"
+    },
+    {
+      "name": "Tree_Maple_Sugar_B_LOD2",
+      "family": "broadleaf_maple",
+      "lod": "LOD2",
+      "faces": 1980,
+      "min_z": 0.0,
+      "height_m": 14.8,
+      "bounds_xyz_m": "[14.5193, 14.8974, 14.7951]"
+    },
+    {
+      "name": "Tree_MulchRing",
+      "family": "urban_tree_base",
+      "lod": "LOD0",
+      "faces": 432,
+      "min_z": 0.0,
+      "height_m": 0.15,
+      "bounds_xyz_m": "[1.8, 1.8, 0.151]"
+    },
+    {
+      "name": "Tree_Oak_Red_A_LOD0",
+      "family": "broadleaf_oak",
+      "lod": "LOD0",
+      "faces": 34999,
+      "min_z": 0.0,
+      "height_m": 16.93,
+      "bounds_xyz_m": "[19.6681, 16.4145, 16.93]"
+    },
+    {
+      "name": "Tree_Oak_Red_A_LOD1",
+      "family": "broadleaf_oak",
+      "lod": "LOD1",
+      "faces": 10797,
+      "min_z": 0.0,
+      "height_m": 17.0,
+      "bounds_xyz_m": "[20.7877, 17.1346, 17.0015]"
+    },
+    {
+      "name": "Tree_Oak_Red_A_LOD2",
+      "family": "broadleaf_oak",
+      "lod": "LOD2",
+      "faces": 2150,
+      "min_z": 0.0,
+      "height_m": 17.68,
+      "bounds_xyz_m": "[21.4957, 17.1055, 17.6773]"
+    },
+    {
+      "name": "Tree_Oak_Red_B_LOD0",
+      "family": "broadleaf_oak",
+      "lod": "LOD0",
+      "faces": 32999,
+      "min_z": 0.0,
+      "height_m": 15.48,
+      "bounds_xyz_m": "[15.5442, 15.6431, 15.4772]"
+    },
+    {
+      "name": "Tree_Oak_Red_B_LOD1",
+      "family": "broadleaf_oak",
+      "lod": "LOD1",
+      "faces": 10197,
+      "min_z": 0.0,
+      "height_m": 16.31,
+      "bounds_xyz_m": "[15.8863, 16.5963, 16.3054]"
+    },
+    {
+      "name": "Tree_Oak_Red_B_LOD2",
+      "family": "broadleaf_oak",
+      "lod": "LOD2",
+      "faces": 2050,
+      "min_z": 0.0,
+      "height_m": 16.68,
+      "bounds_xyz_m": "[16.4091, 18.0198, 16.6806]"
+    },
+    {
+      "name": "Tree_Pine_White_LOD0",
+      "family": "conifer_pine",
+      "lod": "LOD0",
+      "faces": 33497,
+      "min_z": 0.0,
+      "height_m": 14.91,
+      "bounds_xyz_m": "[11.9723, 10.7165, 14.909]"
+    },
+    {
+      "name": "Tree_Pine_White_LOD1",
+      "family": "conifer_pine",
+      "lod": "LOD1",
+      "faces": 10197,
+      "min_z": 0.0,
+      "height_m": 14.9,
+      "bounds_xyz_m": "[12.717, 11.4346, 14.8967]"
+    },
+    {
+      "name": "Tree_Pine_White_LOD2",
+      "family": "conifer_pine",
+      "lod": "LOD2",
+      "faces": 2050,
+      "min_z": 0.0,
+      "height_m": 15.11,
+      "bounds_xyz_m": "[12.2561, 11.3916, 15.1136]"
+    },
+    {
+      "name": "Tree_Redbud_LOD0",
+      "family": "ornamental_redbud",
+      "lod": "LOD0",
+      "faces": 28999,
+      "min_z": 0.0,
+      "height_m": 6.19,
+      "bounds_xyz_m": "[7.9153, 8.6587, 6.1883]"
+    },
+    {
+      "name": "Tree_Redbud_LOD1",
+      "family": "ornamental_redbud",
+      "lod": "LOD1",
+      "faces": 8597,
+      "min_z": 0.0,
+      "height_m": 6.48,
+      "bounds_xyz_m": "[8.7317, 9.2397, 6.4836]"
+    },
+    {
+      "name": "Tree_Redbud_LOD2",
+      "family": "ornamental_redbud",
+      "lod": "LOD2",
+      "faces": 1780,
+      "min_z": 0.0,
+      "height_m": 6.74,
+      "bounds_xyz_m": "[9.2074, 10.1781, 6.7383]"
+    },
+    {
+      "name": "Tree_Serviceberry_LOD0",
+      "family": "ornamental_serviceberry",
+      "lod": "LOD0",
+      "faces": 28500,
+      "min_z": 0.0,
+      "height_m": 6.89,
+      "bounds_xyz_m": "[7.6639, 9.1994, 6.8934]"
+    },
+    {
+      "name": "Tree_Serviceberry_LOD1",
+      "family": "ornamental_serviceberry",
+      "lod": "LOD1",
+      "faces": 8400,
+      "min_z": 0.0,
+      "height_m": 7.21,
+      "bounds_xyz_m": "[7.9832, 9.3389, 7.2092]"
+    },
+    {
+      "name": "Tree_Serviceberry_LOD2",
+      "family": "ornamental_serviceberry",
+      "lod": "LOD2",
+      "faces": 1750,
+      "min_z": 0.0,
+      "height_m": 7.52,
+      "bounds_xyz_m": "[8.018, 9.6276, 7.5177]"
+    },
+    {
+      "name": "Tree_Spruce_Norway_LOD0",
+      "family": "conifer_spruce",
+      "lod": "LOD0",
+      "faces": 35498,
+      "min_z": 0.0,
+      "height_m": 15.05,
+      "bounds_xyz_m": "[10.7792, 9.8577, 15.0469]"
+    },
+    {
+      "name": "Tree_Spruce_Norway_LOD1",
+      "family": "conifer_spruce",
+      "lod": "LOD1",
+      "faces": 10800,
+      "min_z": 0.0,
+      "height_m": 15.5,
+      "bounds_xyz_m": "[10.2757, 10.6601, 15.503]"
+    },
+    {
+      "name": "Tree_Spruce_Norway_LOD2",
+      "family": "conifer_spruce",
+      "lod": "LOD2",
+      "faces": 2285,
+      "min_z": 0.0,
+      "height_m": 15.18,
+      "bounds_xyz_m": "[10.7511, 9.3747, 15.1787]"
+    },
+    {
+      "name": "Tree_Sycamore_LOD0",
+      "family": "broadleaf_sycamore",
+      "lod": "LOD0",
+      "faces": 36499,
+      "min_z": 0.0,
+      "height_m": 19.0,
+      "bounds_xyz_m": "[20.2004, 19.6881, 18.9979]"
+    },
+    {
+      "name": "Tree_Sycamore_LOD1",
+      "family": "broadleaf_sycamore",
+      "lod": "LOD1",
+      "faces": 11197,
+      "min_z": 0.0,
+      "height_m": 19.11,
+      "bounds_xyz_m": "[21.4735, 20.6925, 19.1092]"
+    },
+    {
+      "name": "Tree_Sycamore_LOD2",
+      "family": "broadleaf_sycamore",
+      "lod": "LOD2",
+      "faces": 2250,
+      "min_z": 0.0,
+      "height_m": 18.6,
+      "bounds_xyz_m": "[21.5657, 21.4538, 18.602]"
+    }
+  ]
+}

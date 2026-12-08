@@ -1,0 +1,58 @@
+{
+  "module_id": "lib_foliage",
+  "revision": "r01",
+  "asset_path": "modular/site/libraries/campus_foliage_library.blend",
+  "asset_sha256": "75eecd5a09fdf4473b75c3407a64d3d368af651940e99540471f1597cef1bfce",
+  "builder_script_sha256": "355c813a699f3415fb9f4a4d8156a8b2ce53b7dfe0b3f837b6e481e18cc1f9aa",
+  "cats_file_sha256": "59823924e84dc2b4918a8e421ac288f1dfd4c8473c04d564a208310a5d2218dc",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T16:33:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "species_coverage_and_purdue_botanical_authenticity": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Complete 59-asset Purdue botanical library across all 7 required families: 15 tree species x 3 LODs (Red Oak A/B, Sugar Maple A/B, Sycamore with authentic mottled pale exfoliating bark, Elm, Honey Locust A/B, Ginkgo, Crabapple, Redbud, multi-stem Serviceberry, White Pine, Norway Spruce, Arborvitae), 6 shrubs/hedges, 6 bioswale grasses/perennials/ferns, and 2 urban tree base details (1.8 m mulch ring and 1.5x1.5 m cast-iron tree grate)."
+    },
+    "canopy_architecture_silhouette_and_habit_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Zero airy stick blobs and zero geometric lollipops. Every species displays distinct, authentic Midwest botanical habit—broad spreading oaks, stately sycamores, delicate airy pinnate honey locusts, horizontal-whorl white pines, conical cascading spruces, columnar arborvitae, and natural multi-stem understory trees—verified against a 1.8 m human scale reference."
+    },
+    "lod_discipline_and_visual_consistency": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Decisively solves the 148,509-face legacy bottleneck with strict 3-tier LODs across all 15 tree species: LOD0 27,999-36,499 faces (target 20-45k), LOD1 8,197-11,197 faces (target 5-15k), LOD2 1,700-2,285 faces (target 1-3k). Side-by-side LOD0/LOD1/LOD2 renders confirm clean visual continuity across distance tiers."
+    },
+    "urban_details_shrubs_and_bioswale_plantings": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Realistic trimmed Boxwood hedge, varied green/burgundy/blue-green shrubs, reed/fescue bioswale grasses, Rudbeckia/Echinacea perennials, CC0 ferns, raised mulch ring, and crisp 3D slotted 1.5x1.5 m Purdue cast-iron tree grate fitting cleanly around trunks."
+    },
+    "packaging_asset_browser_origins_and_metadata": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "59/59 collections marked as Blender 5.3 Asset Browser assets with 7 catalogs in blender_assets.cats.txt; 74/74 images packed (0 unpacked/missing); 59/59 sit flush at exact MinZ = 0.0000 m; 59/59 carry complete custom metadata; 22 translucent BSDF foliage shaders; verify_site_module.py passes 7/7 gates with 0 errors and 0 warnings."
+    },
+    "whole_library_photorealism_and_campus_integration": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Macro leaf-translucency, bark/grate close-up, and linked-instance Purdue campus grove vignette renders read unmistakably as sunlit Indiana campus foliage."
+    }
+  },
+  "findings": [
+    "No defects found. All 59 collections, LOD face counts, Z=0 origins, packed images, and 8 multi-angle/macro Cycles renders independently verified in Blender 5.3."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "all_assets_marked_browser": true,
+    "all_images_packed_zero_missing": true,
+    "strict_lod_budgets_met": true,
+    "all_origins_flush_z0": true,
+    "zero_lollipop_or_airy_trees": true
+  },
+  "accepted": true
+}

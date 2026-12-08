@@ -1,0 +1,8 @@
+VERSION 1
+6a4b1f20-8e31-4c9a-91d2-100000000001:Foliage/Trees/Broadleaf:Broadleaf
+6a4b1f20-8e31-4c9a-91d2-100000000002:Foliage/Trees/Mall_Street:Mall_Street
+6a4b1f20-8e31-4c9a-91d2-100000000003:Foliage/Trees/Ornamental:Ornamental
+6a4b1f20-8e31-4c9a-91d2-100000000004:Foliage/Trees/Conifer:Conifer
+6a4b1f20-8e31-4c9a-91d2-100000000005:Foliage/Shrubs:Shrubs
+6a4b1f20-8e31-4c9a-91d2-100000000006:Foliage/Bioswale:Bioswale
+6a4b1f20-8e31-4c9a-91d2-100000000007:Foliage/Urban_Details:Urban_Details
