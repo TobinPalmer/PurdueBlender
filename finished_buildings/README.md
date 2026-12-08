@@ -53,3 +53,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Pi Beta Phi — Indiana Delta Chapter House (1012 W. State St.) | `massing_house_301838781_891384f` | `revision_r02` | 8 |
 | McDonald's (605 W. Stadium Ave) | `massing_mcdonald_s_ab77b70` | `revision_r02` | 8 |
 | Baptist Student Foundation ("The Found at Purdue", 200 N. Russell St.) | `massing_baptist_student_foundation_c3d8114` | `revision_r03` | 8 |
+| Lyles-Porter Hall (LYLE, 715 Clinic Dr.) | `lyles_porter_hall` | `revision_r02` | 8 |

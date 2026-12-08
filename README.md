@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **49 / 232 buildings verified 10/10 (183 remaining).** Tobin: **49 / 116** (67 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **50 / 232 buildings verified 10/10 (182 remaining).** Tobin: **50 / 116** (66 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **49** | **67** | 42.2% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **50** | **66** | 43.1% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **49** | **183** | **21.1%** |
+| **All campus buildings** | **232** | **50** | **182** | **21.6%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -145,7 +145,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Rossen | Remaining |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | In progress |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Rossen | Remaining |
-| 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | In progress |
+| 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | **[10.0/10 (r02)](audit/lyles_porter_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lyles_porter_hall/) |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Rossen | Remaining |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | In progress |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |
@@ -153,7 +153,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | Remaining |
 | 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | In progress |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Rossen | Remaining |
-| 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | Remaining |
+| 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | In progress |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | Remaining |
 | 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | Remaining |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Rossen | Remaining |

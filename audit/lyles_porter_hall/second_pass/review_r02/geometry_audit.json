@@ -1,0 +1,59 @@
+{
+  "asset_path": "modular/buildings/lyles_porter_hall.blend",
+  "asset_sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+  "scene_name": "Scene",
+  "collection_found": true,
+  "collection_name": "Asset_lyles_porter_hall",
+  "collection_objects": 57,
+  "scene_objects": 57,
+  "stray_objects": [],
+  "mesh_objects": 6,
+  "light_objects": 51,
+  "camera_objects": 0,
+  "font_objects": [],
+  "bad_lights": [],
+  "materials_count": 48,
+  "total_verts": 67276,
+  "total_faces": 48273,
+  "packed_images": [
+    "LYLE_Packed_Atrium_Sign",
+    "LYLE_Packed_Audiogram_Art",
+    "LYLE_Packed_Campus_Art",
+    "LYLE_Packed_Clinic_Sign",
+    "LYLE_Packed_ECG_Monitor",
+    "LYLE_Packed_IUSM_Sign",
+    "LYLE_Packed_Monument_Sign",
+    "LYLE_Packed_PlayMat"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -45.701,
+    -35.3555,
+    0.0
+  ],
+  "bbox_max": [
+    46.2656,
+    34.8273,
+    16.45
+  ],
+  "bbox_size": [
+    91.9666,
+    70.1828,
+    16.45
+  ],
+  "visible_true_2d_sat_diff_overlaps": 6,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (16.96,-23.51,5.45) n=(0.00,0.00,1.00)",
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (18.67,-23.09,5.45) n=(0.00,0.00,1.00)",
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (17.05,-18.01,5.45) n=(0.00,0.00,1.00)",
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (18.76,-17.60,5.45) n=(0.00,0.00,1.00)",
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (17.14,-12.51,5.45) n=(0.00,0.00,1.00)",
+    "LYLE_Furniture_Clinics_Signs[LYLE_Steel_Stainless] vs LYLE_Furniture_Clinics_Signs[LYLE_Metal_DarkBronze] area=0.0419m2 dist=5.00mm @ (18.85,-12.10,5.45) n=(0.00,0.00,1.00)"
+  ],
+  "same_overlap_samples": [],
+  "ext_glass_faces_checked": 316,
+  "blocked_ext_glass_count": 0,
+  "blocked_ext_glass_samples": []
+}
