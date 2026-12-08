@@ -131,7 +131,8 @@ S_DOOR_W = 1.62                                 # MEASURED(S01/S06) 1.58 / 1.73 
 S_DOOR_Z = (2.58, 2.68, 3.46)                   # MEASURED(A3) leaf top, transom bar top, transom top (r01 2.65/2.78/3.54)
 S_HEADER = (3.46, 3.68)                         # MEASURED(A3) continuous pierced scroll header over the doors
 POR_D = 1.95                                    # MEASURED(A3) portico front face from the brick (r01 2.15); cap drip 2.22
-S_POR = (S_C - 4.31, S_C + 4.31)                # MEASURED(S06) frieze / outer pier faces 8.61 (s01 8.2-9.0; D3.1 10.66)
+S_POR = (S_C - 4.24, S_C + 4.24)                # MEASURED(A3 dossier 8.48 +-0.12) frieze / outer pier faces (s06 8.47-8.61,
+                                                # s15 cap 9.00, s01 perspective 8.15-8.36; r01 8.61; D3.1 10.66)
 S_COL_U = 1.075                                 # columns midway between the doors (s06 +-1.0 at the column plane)
 S_DSP = [S_C - 5.985, S_C + 5.985]              # MEASURED(S02/S06) leaders midway between bays 1-2 and 4-5
 # East face, u from the SE brick corner northward. MEASURED(D3.2, answer 1; agrees with FIT to 0.03 m):
@@ -886,9 +887,10 @@ ENT_S = ((3.98, 4.12, 0.0), (4.12, 4.27, 0.015), (4.27, 4.32, 0.04),      # arch
 # x ~700-1290 = ~8.6 m -> ~68.6 px/m): pitch 0.072, tooth ~0.6 of the pitch (crop r_s01_cornice5x). A3 gives
 # 0.041 / 0.024 and r01 had 0.13 / 0.07; both disagree with the row FFT (discrepancy logged in change_log).
 DENT = (0.072, 0.043)
+DENT_H = 0.134                                  # MEASURED(A4(a)) tooth height under the ovolo / bead cymatium
 # Frieze relief panels MEASURED(S01 5x crop r_s01_cornice5x, 2048 px copy: 72 x 22 px at ~66-69 px/m): 1.04 x 0.34,
 # centre 0.68 m in from each frieze end, centred on the A3 panel mid-height 4.61. A3 reads 0.82 x 0.40 at 0.62.
-FRIEZE_RELIEF = (0.68, 1.04, 4.44, 4.78)
+FRIEZE_RELIEF = (0.68, 1.04, 4.44, 4.77)        # A4(b): 1.04-1.05 x 0.33 at z 4.44-4.77, centre 0.67-0.68
 
 
 def s_portico(W, i):
@@ -998,7 +1000,7 @@ def s_portico(W, i):
     for (za, zb, o) in ENT_S:
         box(st, u0 - o, u1 + o, za, zb, -0.02, D + o)
     pitch, tw = DENT
-    zd0, zd1 = ENT_S[4][0] + 0.005, ENT_S[4][1] - 0.005
+    zd0, zd1 = ENT_S[4][1] - 0.005 - DENT_H, ENT_S[4][1] - 0.005    # teeth hang from the ovolo, fillet below
     nd = int(round((u1 - u0) / pitch))
     pitch = (u1 - u0) / nd
     for k in range(nd):
@@ -1164,15 +1166,16 @@ def main_block(A):
 # ----------------------------------------------------------------------------------------------------
 # Eave: fascia/gutter, coffered soffit, single console brackets, ochre frieze panels (MEASURED D2.2 / S01)
 # ----------------------------------------------------------------------------------------------------
-# MEASURED(S01 2x/3x crops r_s01_eave2x, r_s01_eaveSW3x; S12 crop r_s12_eave, low precision): SINGLE dark consoles
-# at ~0.96 m (S01 57.5 px at ~60 px/m = 0.956-0.967 m, 4.17 per 3.99 m bay), first console ~0.25 m from the SW
-# corner, ONE large diagonal console per corner, a near-square coffer (dark square frame + inscribed diamond on
-# ochre) between consoles and an ochre frieze panel (~0.57 wide, z ~13.73-13.95, thin dark border) between the
-# console feet. Replaces the D4 reading '16 pairs at 1.72' (change_log deviation 8). Console width 0.22 (12-14 px
-# on the 3x crop), bar widths, panel relief and the E / W / N layout (same corner offset, even pitch) EST.
+# MEASURED(answer 4(e), research commit 4097d78e; own S01 run count): 26 SINGLE dark consoles on the S face at
+# 0.93-0.96 pitch, the first ~0.24 m from each brick corner (S01 2048 copy, rows 377-382: 25 ochre frieze panels
+# between console feet, 326-356 ... 1664-1691 px, pitch 55.6-55.8 px = ~0.94 m), ONE large diagonal console per
+# hip corner, a near-square coffer (dark square frame + inscribed diamond on ochre) between consoles and an ochre
+# frieze panel (~0.57 wide, z ~13.73-13.95, thin dark border) between the console feet. Replaces the D4 reading
+# '16 pairs at 1.72' (change_log deviation 8) and the r01 pitch 0.96 / C0 0.25 (25 consoles). Console width 0.22
+# (12-14 px on the 3x crop), bar widths, panel relief and the E / W / N layout (same corner offset, even pitch) EST.
 BRACKET_W = 0.22
-BRACKET_PITCH = 0.96
-BRACKET_C0 = 0.25
+BRACKET_PITCH = 0.93
+BRACKET_C0 = 0.24
 FRIEZE_PANEL = (13.73, 13.95)
 DSP_SHIFTS = []
 
