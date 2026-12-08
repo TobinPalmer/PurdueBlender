@@ -1,0 +1,805 @@
+{
+  "building_id": "winifred_parker_hall",
+  "official_name": "Winifred Parker Hall (PKRW; formerly Griffin Residence Hall South / Third Street Suites)",
+  "generated": "2026-12-08",
+  "mode": "exterior_only",
+  "frame": "asset-local metres, +X east, +Y north, +Z up; origin = manifest placement_origin_xy_m (-544.25, 42.42499923706055) in campus frame",
+  "source_count": 20,
+  "sources": [
+    {
+      "id": "s01_sasaki_se_3rd_street_day",
+      "kind": "photograph",
+      "provider": "Sasaki Associates Portfolio (Purdue University Third Street Suites)",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/01-3rdStreetBand_2014_8833.jpg",
+      "author": "Scott Pease Photography (for Sasaki / Scholer)",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-09 (autumn semester opening)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south facade (V00-V46, all 8 window columns & 4 retail bays)",
+        "southeast 5-story angled precast lounge wedge (V46-V45-V44)",
+        "southeast south-facing return (V42-V41, 1 window column)",
+        "east facade southern half (V41-V30, bays E01-E13)",
+        "east entrance canopy and SE brick dumpster enclosure"
+      ],
+      "interior": [
+        "SE lounge glazing transparency",
+        "1F retail/lobby storefronts"
+      ],
+      "shows": [
+        "Full 5-story (1F + 2F-5F) South Third Street elevation with 8 single punched window columns grouped in 4 recessed 2-bay pairs between three 7.6 cm projecting brick pilasters, 4 cantilevered silver louvered canopies, 5-story SE angled buff-precast lounge wedge rising ~0.45 m above main brick parapet, SE double entrance canopy, southern East facade bays E01-E13, freestanding brick dumpster enclosure, and Krach Leadership Center to the west"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          24.0,
+          -45.0
+        ],
+        "heading_deg": 308,
+        "height_m": 1.7,
+        "distance_m": 32,
+        "perspective": "medium-wide SE street oblique",
+        "confidence": "projective estimate on 3rd Street"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s01_sasaki_se_3rd_street_day.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        2000,
+        1333
+      ],
+      "size_bytes": 610815,
+      "sha256": "afa17c2ca55b56d5d5524009d9c75a11fa7c21f20482c23550166c8b3114aa8c"
+    },
+    {
+      "id": "s02_sasaki_se_3rd_street_dusk",
+      "kind": "photograph",
+      "provider": "Sasaki Associates Portfolio (Purdue University Third Street Suites)",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/07-IMG_1951.jpg",
+      "author": "Scott Pease Photography (for Sasaki / Scholer)",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-09",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south facade (V00-V46)",
+        "southeast 5-story angled precast lounge wedge (V46-V45-V44)",
+        "southeast return (V42-V41)",
+        "east facade southern bays (E01-E08)"
+      ],
+      "interior": [
+        "floors 1F-5F floor-slab alignments behind SE glass wedge",
+        "linear suspended LED ceiling fixtures in SE lounges",
+        "1F Starbucks, 3rd St. Market, and Lobby interior lighting"
+      ],
+      "shows": [
+        "Dusk exposure from SE Third Street proving exact interior floor-slab alignments (FFL2 +4.66 m, FFL3 +7.93 m, FFL4 +11.19 m, FFL5 +14.45 m) with zero slabs cutting across vision glass, warm interior glow, and Third Street Suites brick monument sign"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          18.0,
+          -44.0
+        ],
+        "heading_deg": 305,
+        "height_m": 1.7,
+        "distance_m": 26,
+        "perspective": "medium SE corner oblique (dusk)",
+        "confidence": "projective estimate (paired station with s01)"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s02_sasaki_se_3rd_street_dusk.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        2000,
+        1333
+      ],
+      "size_bytes": 454765,
+      "sha256": "0e3d9d84e047f506dff50d25c2bf835ba337566ce936d58cf33bbc63ab84eed7"
+    },
+    {
+      "id": "s03_sasaki_south_storefront_closeup",
+      "kind": "photograph",
+      "provider": "Sasaki Associates Portfolio (Purdue University Third Street Suites)",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/08-IMG_1960.jpg",
+      "author": "Scott Pease Photography (for Sasaki / Scholer)",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-09",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south facade ground-floor storefront & 2F windows (central bays)"
+      ],
+      "interior": [
+        "1F 3rd Street Market & student study lounge through clear storefront glass"
+      ],
+      "shows": [
+        "Frontal close-up of South retail bays proving exact canopy/storefront profile: 4-lite clear aluminum storefront below cantilevered silver-anodized metal canopy with 4 louvered soffit bays (+3.26 m), 4-lite clerestory transom above canopy, flush Indiana limestone 1F/2F lintel belt, 7.6 cm (3 in.) projecting brick pilaster, dark charcoal base plinth, and 2F punched windows with lower hopper sash and horizontal blinds"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -20.0,
+          -40.5
+        ],
+        "heading_deg": 0,
+        "height_m": 1.65,
+        "distance_m": 10.5,
+        "perspective": "near frontal detail (dusk)",
+        "confidence": "measured against 5.48 m bay width"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s03_sasaki_south_storefront_closeup.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        2000,
+        1333
+      ],
+      "size_bytes": 449579,
+      "sha256": "a1ae9e258a911a21033e83fd4b307dcea637682f73bf979417e9963795759446"
+    },
+    {
+      "id": "s04_purdue_east_facade_ne_oblique",
+      "kind": "photograph",
+      "provider": "Purdue University Residences (Winifred Parker Hall Hero Image)",
+      "url": "https://housing.purdue.edu/images/_hero/griffin-south-exterior.jpg",
+      "author": "Purdue University Marketing and Media",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2016-2019 (spring leaf-out, pre-Frieda Parker construction; republished Fall 2021)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "east main facade (V41-V30, all 16 upper-floor bay groups E01-E16 and all 1F bays)"
+      ],
+      "interior": [
+        "1F east study/lounge rooms faint reflection"
+      ],
+      "shows": [
+        "Full 64.62 m East facade looking SW from NE lawn toward Windsor Halls: proves all 16 upper-floor bay groups S->N [S,S,P, S,S,P, P,S,S, P, P,S,S, S,S,P] across 4 residential floors (2F-5F), continuous 1F/2F limestone belt, continuous thin 4F/5F limestone stringcourse, dark charcoal base plinth, 1F NE recessed exit porch (right), 1F tall paired/3-lite windows with projecting angled brick header vents, cantilevered East Entrance Canopy (left), SE brick dumpster enclosure, and continuous bike racks"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          18.5,
+          39.5
+        ],
+        "heading_deg": 212,
+        "height_m": 1.7,
+        "distance_m": 16,
+        "perspective": "near-to-medium NE->SW raking oblique",
+        "confidence": "projective estimate along east walk"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s04_purdue_east_facade_ne_oblique.jpg",
+      "dimensions_px": [
+        1920,
+        1080
+      ],
+      "original_dimensions_px": [
+        1920,
+        1080
+      ],
+      "size_bytes": 556444,
+      "sha256": "d1c6976919bc11cdcdebadae3f226a974e6c03968e8233e76e66c38cdc6eebf0"
+    },
+    {
+      "id": "s05_sasaki_west_elevation_day",
+      "kind": "photograph",
+      "provider": "Sasaki Associates / Architect Magazine Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/04-IMG_2024.jpg",
+      "author": "Scott Pease Photography",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north wing west end (V20-V22)",
+        "north courtyard 5-story precast/curtain-wall spine (V16-V17)",
+        "center wing west end (V10-V13)",
+        "south courtyard 5-story precast/curtain-wall spine (V07-V08)",
+        "south wing north courtyard facade (V04-V07)",
+        "south wing west nose (V03-V04) and SW 5-story precast recess (V00-V02)"
+      ],
+      "interior": [
+        "courtyard lounge transparency"
+      ],
+      "shows": [
+        "Daylight frontal view from Vawter Field looking east: proves 5-story massing, 3+3 single punched windows with central vertical brick reveal/parapet notch on both North Wing West End and Center Wing West End, 2 tall 1F slot windows on North Wing West End, 2 wide 4-lite 1F storefronts on Center Wing West End, and both 3-bay stepped buff-precast 5-story courtyard curtain-wall spines"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -78.0,
+          10.0
+        ],
+        "heading_deg": 92,
+        "height_m": 1.7,
+        "distance_m": 58,
+        "perspective": "distant frontal elevation across Vawter Field",
+        "confidence": "projective alignment with wing faces"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s05_sasaki_west_elevation_day.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        2000,
+        1333
+      ],
+      "size_bytes": 430259,
+      "sha256": "4fedda66224ef3fd40d356a9ac42273b306678522344be6fa562839e29b436cf"
+    },
+    {
+      "id": "s06_sasaki_west_elevation_dusk",
+      "kind": "photograph",
+      "provider": "Sasaki Associates Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/03-IMG_1918.jpg",
+      "author": "Scott Pease Photography",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north wing west end (V20-V22)",
+        "north courtyard 5-story spine (V16-V17)",
+        "center wing west end (V10-V13)",
+        "south courtyard 5-story spine (V07-V08)",
+        "south wing north courtyard facade (V04-V07)",
+        "south wing west nose (V03-V04) and SW 5-story recess (V00-V02)"
+      ],
+      "interior": [
+        "all 5 stories of North & South courtyard lounge/corridor spines lit at dusk",
+        "1F Starbucks north glazing and 1F living-learning classroom glazing"
+      ],
+      "shows": [
+        "Dusk wide view from Vawter Field looking ESE with Krach Leadership Center at right: illuminates every window bay on the West wing ends, both 5-story courtyard glass spines (showing floor slabs and study seating on 2F-5F), and all 9 bay groups on the South Wing North Courtyard wall"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -84.0,
+          2.0
+        ],
+        "heading_deg": 84,
+        "height_m": 1.7,
+        "distance_m": 64,
+        "perspective": "distant wide dusk oblique across Vawter Field",
+        "confidence": "distinct camera station SW of s05"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s06_sasaki_west_elevation_dusk.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        2000,
+        1333
+      ],
+      "size_bytes": 363228,
+      "sha256": "6d765961c194136543b47511a52b8d43b311041cf060b80160fbfe0deb96d04e"
+    },
+    {
+      "id": "s07_scholer_sw_corner_and_north_wall",
+      "kind": "photograph",
+      "provider": "Scholer Corporation Portfolio (Third Street Suites)",
+      "url": "http://www.scholer.com/images/portfolio/education/colleges_universities/pu_wl/third_st_suites/36.jpg",
+      "author": "Scott Pease Photography (for Scholer Corp.)",
+      "license": "Architect of Record portfolio image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "southwest 5-story precast/curtain-wall recess (V00-V02)",
+        "southwest brick return (V02-V03)",
+        "south wing west nose (V03-V04)",
+        "south wing north courtyard facade (V04-V07)",
+        "south courtyard 5-story spine (V07-V08)",
+        "center wing west end (V10-V13)"
+      ],
+      "interior": [
+        "1F Starbucks corner seating & 1F South Courtyard vestibule"
+      ],
+      "shows": [
+        "Medium-close hero view from the Krach/Parker pedestrian paseo looking ENE: proves SW 5-story buff-precast curtain-wall recess + 2.13 m brick SW pier + cantilevered silver canopy over Starbucks west double doors, 1 column of single punched windows on West Nose (V03-V04), and full South Wing North Wall schedule (W->E: 1P + 2S over 5-lite 1F storefront | blank brick stair core over double grey metal doors | 6S over 3 narrow 1F slot windows)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -58.0,
+          -18.0
+        ],
+        "heading_deg": 62,
+        "height_m": 1.7,
+        "distance_m": 18,
+        "perspective": "medium-near paseo oblique",
+        "confidence": "aligned to V03-V04 corner & V10-V13"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s07_scholer_sw_corner_and_north_wall.jpg",
+      "dimensions_px": [
+        1800,
+        1200
+      ],
+      "original_dimensions_px": [
+        1800,
+        1200
+      ],
+      "size_bytes": 569090,
+      "sha256": "336e1e92cc2399094d1cc35187caa4e9f474f6eb89660cbeaa4e4f4c53e4b623"
+    },
+    {
+      "id": "s08_sasaki_north_courtyard_spine",
+      "kind": "photograph",
+      "provider": "Sasaki Associates Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/05-IMG_1852.jpg",
+      "author": "Scott Pease Photography",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-09",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north courtyard 5-story stepped precast/curtain-wall spine (V16-V17)",
+        "north wing south courtyard wall eastern bays (V17-V18)",
+        "center wing north courtyard wall eastern bays (V15-V16)"
+      ],
+      "interior": [
+        "1F main corridor look-through to East lawn"
+      ],
+      "shows": [
+        "Close-up vertical architectural photograph inside North Courtyard looking east: proves sawtooth/stepped 3-bay precast concrete curtain-wall frames (2F-5F) separated by narrow full-height recessed vertical clear-glass slots, 6-bay 1F clear glass storefront, and paired suite living-room windows on the eastern ends of BOTH North Wing South Wall (left) and Center Wing North Wall (right)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -21.5,
+          22.0
+        ],
+        "heading_deg": 86,
+        "height_m": 1.6,
+        "distance_m": 18,
+        "perspective": "courtyard close-up upward vertical",
+        "confidence": "inside West courtyard walk"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s08_sasaki_north_courtyard_spine.jpg",
+      "dimensions_px": [
+        1200,
+        1800
+      ],
+      "original_dimensions_px": [
+        2000,
+        3000
+      ],
+      "size_bytes": 787017,
+      "sha256": "14be5f3c997eac27b0b980fb64d43f0764e3bc19274189ac8243a5e58f0ecfb6"
+    },
+    {
+      "id": "s09_scholer_starbucks_west_glass",
+      "kind": "photograph (interior-to-exterior)",
+      "provider": "Scholer Corporation Portfolio (Third Street Suites Starbucks)",
+      "url": "http://www.scholer.com/images/portfolio/education/colleges_universities/pu_wl/third_st_starbucks/03.jpg",
+      "author": "Scott Pease Photography (for Scholer Corp.)",
+      "license": "Architect of Record portfolio image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "southwest 1F Starbucks west & south storefronts (from inside)"
+      ],
+      "interior": [
+        "1F Starbucks counter, wood ceiling cloud, seating, and circular window Siren decals"
+      ],
+      "shows": [
+        "Interior view of 1F Starbucks looking SW through west and south storefront glazing: proves Starbucks branding on the exterior consists of circular green/white Siren medallions suspended inside the clear glass lites (NOT a solid green exterior fascia awning as in the first-pass model), plus double aluminum exit doors into the SW vestibule"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -34.0,
+          -24.0
+        ],
+        "heading_deg": 235,
+        "height_m": 1.6,
+        "distance_m": 8,
+        "perspective": "interior looking SW through storefront",
+        "confidence": "1F SW corner"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s09_scholer_starbucks_west_glass.jpg",
+      "dimensions_px": [
+        1600,
+        1133
+      ],
+      "original_dimensions_px": [
+        1695,
+        1200
+      ],
+      "size_bytes": 424585,
+      "sha256": "23f8b838b0e6c0a4aa6ae1d0697f9af760d7bad6d71e4c772b48db37f25e67a6"
+    },
+    {
+      "id": "s10_sasaki_1f_corridor_and_market",
+      "kind": "photograph (interior-to-exterior)",
+      "provider": "Sasaki Associates Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/06-HR_Starbucks_7963_1.jpg",
+      "author": "Scott Pease Photography",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south 1F storefront interior side & louvered canopy soffit"
+      ],
+      "interior": [
+        "1F 3rd St. Market glass storefront, main E-W retail concourse, orange lounge chairs, exposed white ductwork"
+      ],
+      "shows": [
+        "1F E-W concourse looking west past 3rd St. Market toward Starbucks and Krach Leadership Center, showing interior backing behind South storefront glass and exterior louvered canopy soffit visible at upper right"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -14.0,
+          -27.5
+        ],
+        "heading_deg": 270,
+        "height_m": 1.6,
+        "distance_m": 15,
+        "perspective": "1F interior concourse",
+        "confidence": "1F South Wing"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s10_sasaki_1f_corridor_and_market.jpg",
+      "dimensions_px": [
+        1600,
+        923
+      ],
+      "original_dimensions_px": [
+        2000,
+        1154
+      ],
+      "size_bytes": 377137,
+      "sha256": "c65e02b80f8aa15129260153c9ce0de274771de298e94ffc0a162191d7051ae6"
+    },
+    {
+      "id": "s11_sasaki_5f_se_lounge_interior",
+      "kind": "photograph (interior-to-exterior)",
+      "provider": "Sasaki Associates / Scholer Corporation Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/10-HR_5thFlLounge_7758-1800x1200.jpg",
+      "author": "Scott Pease Photography",
+      "license": "Architect portfolio reference image",
+      "capture_date": "2014-10",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "southeast 5-story angled lounge curtain wall (from 5F interior)"
+      ],
+      "interior": [
+        "5F SE corner lounge, suspended linear white LED light bars, precast interior column wrap, roller shades"
+      ],
+      "shows": [
+        "Interior of 5F SE Angled Lounge Wedge looking SE/E toward Hawkins Hall: proves mullion spacing, knee-height horizontal transom bar, acute glazed SE corner without heavy corner post, and linear white pendant fixtures visible through the glass at dusk"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -2.5,
+          -28.5
+        ],
+        "heading_deg": 135,
+        "height_m": 16.0,
+        "distance_m": 5,
+        "perspective": "5F corner lounge interior",
+        "confidence": "5F SE wedge"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s11_sasaki_5f_se_lounge_interior.jpg",
+      "dimensions_px": [
+        1600,
+        1067
+      ],
+      "original_dimensions_px": [
+        1800,
+        1200
+      ],
+      "size_bytes": 368714,
+      "sha256": "451a4b9d94cef5d609faffcba1a072fc098dde217a2196731017a6b853ae9cd7"
+    },
+    {
+      "id": "s12_frieda_se_context_east_lawn",
+      "kind": "photograph (site context)",
+      "provider": "Repository Verified Audit (audit/frieda_parker_hall/second_pass/sources/sv_04_se_corner.jpg)",
+      "url": "https://www.purdue.edu/campus-map/",
+      "author": "Street-level Russell Street reference in repo HEAD",
+      "license": "Existing repository audit snapshot",
+      "capture_date": "post-2020 (after Frieda Parker Hall completion)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "east facade northern/central context (far left behind trees)"
+      ],
+      "interior": [],
+      "shows": [
+        "Post-2020 context from N. Russell Street looking NW past Frieda Parker Hall's south end, confirming the shared lawn, service drive, and bike racks separating Winifred Parker Hall's East facade (far left) from Frieda Parker Hall (center)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          78.0,
+          2.0
+        ],
+        "heading_deg": 305,
+        "height_m": 2.4,
+        "distance_m": 72,
+        "perspective": "distant street context from Russell St",
+        "confidence": "approximate"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s12_frieda_se_context_east_lawn.jpg",
+      "dimensions_px": [
+        1024,
+        640
+      ],
+      "original_dimensions_px": [
+        1024,
+        640
+      ],
+      "size_bytes": 197494,
+      "sha256": "bdc6868f0cf61cd90bfd8509a0dda0aa14ed46d4a596238e32a049157cd6c843"
+    },
+    {
+      "id": "s13_sasaki_master_site_roof_plan",
+      "kind": "architectural site and roof plan",
+      "provider": "Sasaki Associates Portfolio",
+      "url": "https://www.sasaki.com/wp-content/uploads/2019/10/02-Purdue_site_30sc_2012_06_20_FULL.jpg",
+      "author": "Sasaki Associates, Inc.",
+      "license": "Architect portfolio drawing",
+      "capture_date": "2012-06-20 (design master site plan)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "roof plan",
+        "all 4 sides site hardscape, courtyards, canopies, and SE service yard"
+      ],
+      "interior": [],
+      "shows": [
+        "Architectural site & roof plan of Third Street Suites (Winifred Parker Hall), Krach Leadership Center, and Vawter Field: shows E-comb 3-wing footprint, 2 rooftop mechanical enclosures (North Wing and Center Wing, zero on South Wing), 4 South retail canopies, East entrance canopy, SE brick dumpster screen wall, birch-grove North Courtyard, and North ground-level patio"
+      ],
+      "viewpoint": {
+        "type": "orthographic plan drawing",
+        "confidence": "design plan cross-checked against 2023 ortho"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s13_sasaki_master_site_roof_plan.jpg",
+      "dimensions_px": [
+        1800,
+        1421
+      ],
+      "original_dimensions_px": [
+        2000,
+        1579
+      ],
+      "size_bytes": 413767,
+      "sha256": "672750caedc1b6221f20dc805c0bfe544c528f3fc1a4783ad65c410d21c85a95"
+    },
+    {
+      "id": "s14_purdue_suite_and_semisuite_layouts",
+      "kind": "unit floor-plan diagram",
+      "provider": "Purdue University Residences (Winifred Parker Hall Room Types)",
+      "url": "https://housing.purdue.edu/my-housing/options/residence-halls/parker-south.html",
+      "author": "Purdue University Residences",
+      "license": "Purdue official web diagram",
+      "capture_date": "2014-2026",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "typical residential window modules (Suite vs Semi-Suite)"
+      ],
+      "interior": [
+        "Suite (10'-11\" x 18'-5\" living room + two 12'-0\" x 12'-3\" bedrooms + shared bath)",
+        "Semi-Suite (two 12'-8\" x 12'-3\" bedrooms + shared bath)"
+      ],
+      "shows": [
+        "Official unit axonometrics explaining the building's entire 2F-5F fenestration grammar: every Suite Living Room (10'-11\" = 3.33 m wide) expresses on the exterior as a Paired Window (P), while every Bedroom (12'-0\" to 12'-8\" = 3.66-3.86 m wide) expresses as a Single Window (S)"
+      ],
+      "viewpoint": {
+        "type": "axonometric unit diagram",
+        "confidence": "approximate nominal room dimensions"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s14_purdue_suite_and_semisuite_layouts.jpg",
+      "dimensions_px": [
+        1388,
+        604
+      ],
+      "original_dimensions_px": [
+        1388,
+        604
+      ],
+      "size_bytes": 118016,
+      "sha256": "c75005aeba4035232d32f252a529063f2a81626ca75d9d538607c3ce883327ac"
+    },
+    {
+      "id": "s15_indiana_2023_ortho_6in_clean",
+      "kind": "aerial orthophoto (6-inch leaf-off)",
+      "provider": "Indiana Geographic Information Office (Indiana_2023_Imagery ImageServer, Tile in2023_29971885_06)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "author": "State of Indiana GIO",
+      "license": "CC0 Public Domain",
+      "capture_date": "2023-03/04 (spring leaf-off)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "roof (all wings, tapered TPO crickets, 2 AHUs, exhaust fans, parapet coping)",
+        "north wing south courtyard wall (V20-V17, sunlit off-nadir: 5 bay columns x 4 floors)",
+        "center wing south courtyard wall (V10-V08, sunlit off-nadir: 4 bay columns x 4 floors)",
+        "south wing south wall (V00-V46: 8 columns + 4 canopies) and SE angled wedge",
+        "northeast step-back east wall (V26-V29, oblique)"
+      ],
+      "interior": [],
+      "shows": [
+        "6-inch resolution leaf-off orthophoto resolving white TPO roof membrane, diamond drainage crickets, North Wing AHU, Center Wing AHU, 2 small South Wing exhaust fans, 3 courtyard spine skylights/hatch pads, 4 South louvered canopies, East canopy, and sunlit off-nadir window columns on the South walls of all three wings (5 columns on North Wing South Wall, 4 columns on Center Wing South Wall, 8 columns + SE wedge on South Wing)"
+      ],
+      "viewpoint": {
+        "type": "high-resolution aerial orthophoto (slight SSE off-nadir)",
+        "confidence": "EPSG:3857 0.15 m GSD"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s15_indiana_2023_ortho_6in_clean.jpg",
+      "dimensions_px": [
+        1457,
+        1800
+      ],
+      "original_dimensions_px": [
+        1700,
+        2100
+      ],
+      "size_bytes": 269651,
+      "sha256": "2ba9c73f93204bf6690296d2482a4cd4b6bb5b20eb810c8184dd3661c7626f82"
+    },
+    {
+      "id": "s16_esri_z20_gis_vertices_overlay",
+      "kind": "aerial footprint & vertex overlay",
+      "provider": "Esri World Imagery (Zoom 20) + Purdue ArcGIS BuildingShapesZip4 (FID 879 / 878, PKRW)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "author": "Derived geospatial registration diagram",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "66-vertex CAD ground footprint V00-V65",
+        "roof",
+        "east alcove V31-V40",
+        "SE wedge V44-V46"
+      ],
+      "interior": [],
+      "shows": [
+        "Exact 66-vertex Purdue GIS ground footprint (cyan) and manifest origin (-544.25, +42.425) overlaid on Zoom-20 Esri World Imagery: proves 1F recessed East Entrance Alcove (V31-V40) sits underneath the continuous 2F-5F East roof edge, and slight NW relief displacement of the +18 m roof relative to ground footprint"
+      ],
+      "viewpoint": {
+        "type": "Web Mercator z20 tile projection",
+        "confidence": "measured"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s16_esri_z20_gis_vertices_overlay.jpg",
+      "dimensions_px": [
+        1360,
+        1490
+      ],
+      "original_dimensions_px": [
+        1360,
+        1490
+      ],
+      "size_bytes": 261690,
+      "sha256": "4707b566172ebb2e29d1112f90ee63fefb9783e6744a96da2da5adecca50b7d5"
+    },
+    {
+      "id": "s17_lidar_2018_height_map",
+      "kind": "LiDAR elevation map",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR 2018 (Tile in2018_29951885_12.copc.laz)",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/",
+      "author": "USGS 3DEP / Indiana GIO",
+      "license": "Public Domain (US/Indiana government QL2 LiDAR)",
+      "capture_date": "2018-04",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "roof (all wings & spine)",
+        "rooftop AHUs",
+        "south & east canopies",
+        "SE dumpster wall",
+        "perimeter & courtyard ground"
+      ],
+      "interior": [],
+      "shows": [
+        "Classified 2018 3DEP QL2 point cloud (n=22,060 pts, EPSG:2966 NAD83(HARN) Indiana West ftUS, z0=189.775 m NAVD88): proves uniform +17.94 m flat TPO roof deck across all wings (including East bridge over V31-V40), +18.41 m brick parapet coping, +18.85 m SE wedge cap, North AHU (+20.50 m), Center AHU (+20.40 m, stack +21.39 m), zero South Wing penthouse, +4.79 m East canopy, +3.26 m South canopies, and +2.47 m SE dumpster screen wall"
+      ],
+      "viewpoint": {
+        "type": "orthographic nadir point cloud",
+        "confidence": "measured (+/- 0.08 m vertical)"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s17_lidar_2018_height_map.jpg",
+      "dimensions_px": [
+        1400,
+        1560
+      ],
+      "original_dimensions_px": [
+        1400,
+        1560
+      ],
+      "size_bytes": 702965,
+      "sha256": "885dc61c23abcef15373766e9ba9c9fd39393ca2f34eaca98f7737d2b42f6a6a"
+    },
+    {
+      "id": "s18_lidar_2018_cross_sections",
+      "kind": "LiDAR structural cross-sections",
+      "provider": "Derived from Indiana 2018 3DEP QL2 LiDAR (in2018_29951885_12.copc.laz)",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/",
+      "author": "Derived metrology analysis",
+      "license": "Public Domain",
+      "capture_date": "2018-04",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "vertical profile of North, Center, South wings, East Spine, AHUs, and canopies"
+      ],
+      "interior": [
+        "floor-level sill/slab return clusters at +4.7, +8.7, +11.9, +15.2 m"
+      ],
+      "shows": [
+        "Two N-S and two E-W point-cloud slices proving the real building is 5 stories (+17.94 m roof deck, +18.41 m parapet) rather than the baseline asset's +20.20 m 6-story shell, and reconciling the 16.0 ft basement datum offset in Purdue GIS attributes F02..R"
+      ],
+      "viewpoint": {
+        "type": "orthographic cross-sections",
+        "confidence": "measured"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s18_lidar_2018_cross_sections.jpg",
+      "dimensions_px": [
+        1600,
+        1080
+      ],
+      "original_dimensions_px": [
+        1600,
+        1080
+      ],
+      "size_bytes": 160278,
+      "sha256": "650be3eecf40a8b3f1eb5d63e539ff1cad168141414d6eefd3cb8f6689e4f191"
+    },
+    {
+      "id": "s19_annotated_facade_bay_schedules",
+      "kind": "annotated schedule diagram",
+      "provider": "Derived from Sasaki, Scholer, and Purdue Residences photographs",
+      "url": "https://www.sasaki.com/projects/purdue-university-third-street-suites/",
+      "author": "Second-pass research synthesis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south",
+        "east",
+        "west",
+        "south wing north",
+        "courtyard spines"
+      ],
+      "interior": [],
+      "shows": [
+        "4-panel opening schedule summary verifying 4 upper residential floors (2F-5F) above 1F across South, East, West, and South-Wing-North elevations plus continuous horizontal trim lines"
+      ],
+      "viewpoint": {
+        "type": "composite schedule sheet",
+        "confidence": "verified"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s19_annotated_facade_bay_schedules.jpg",
+      "dimensions_px": [
+        1800,
+        1320
+      ],
+      "original_dimensions_px": [
+        1800,
+        1320
+      ],
+      "size_bytes": 685336,
+      "sha256": "9cd8d97350c7ad740c20be62ee3ad11e7d1369808db0e225c84a4ef05e17c7d2"
+    },
+    {
+      "id": "s20_material_color_swatches",
+      "kind": "material calibration sheet",
+      "provider": "Derived from multi-view reference photographs and 2023 orthophoto",
+      "url": "https://www.sasaki.com/projects/purdue-university-third-street-suites/",
+      "author": "Second-pass research synthesis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "all facades and roof"
+      ],
+      "interior": [],
+      "shows": [
+        "9 pure-material pixel sample boxes (marked in yellow) comparing Purdue red-brown clinker brick, smooth buff precast concrete, Indiana limestone trim, dark charcoal base plinth, silver-champagne anodized aluminum canopy fascia, and white TPO roof membrane across sunlit, diffuse, and ortho exposures"
+      ],
+      "viewpoint": {
+        "type": "material comparison chart",
+        "confidence": "uncalibrated camera sRGB estimates"
+      },
+      "local_path": "audit/winifred_parker_hall/second_pass/sources/s20_material_color_swatches.jpg",
+      "dimensions_px": [
+        1500,
+        920
+      ],
+      "original_dimensions_px": [
+        1500,
+        920
+      ],
+      "size_bytes": 143834,
+      "sha256": "c024cd465a0df0e90a256532ede615a21fda800e4275a478c8c68df82a8c8c83"
+    }
+  ]
+}
