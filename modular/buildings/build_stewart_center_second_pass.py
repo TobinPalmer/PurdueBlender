@@ -321,6 +321,26 @@ def mat_diamond(key, rgb, dark, tile=0.9, k=0.82):
     return m
 
 
+def mat_speckle(key, base, dark, light, scale=55.0, lo=0.40, hi=0.60, rough=0.22):
+    """Terrazzo: base colour with small dark and light chips (constant colour ramp on fine noise; r04)."""
+    m, nt, p = _nt('Stewart2_' + key)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    n = nt.nodes.new('ShaderNodeTexNoise'); _set(n, 'Scale', scale); _set(n, 'Detail', 1.0)
+    nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    cr = ramp.color_ramp
+    cr.interpolation = 'CONSTANT'
+    cr.elements[0].position = 0.0; cr.elements[0].color = (*light, 1)
+    cr.elements[1].position = lo; cr.elements[1].color = (*base, 1)
+    cr.elements.new(hi).color = (*dark, 1)
+    nt.links.new(n.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
+    _set(p, 'Roughness', rough)
+    m.diffuse_color = (*base, 1)
+    MATS[key] = m
+    return m
+
+
 # exterior
 mat_brick('Brick', (0.40, 0.17, 0.11), (0.50, 0.47, 0.42))
 mat_noise('Limestone', (0.74, 0.70, 0.62), (0.66, 0.62, 0.54), scale=1.6, rough=0.78, bump=0.05)
@@ -373,6 +393,21 @@ mat_plain('Screen', (0.05, 0.08, 0.12), rough=0.3, emit=(0.30, 0.45, 0.70), emit
 mat_plain('Downlight', (0.95, 0.95, 0.92), rough=0.5, emit=(1.0, 0.93, 0.80), emit_str=15.0)   # recessed cans
 mat_diamond('TerrazzoDiamond', (0.86, 0.84, 0.79), (0.13, 0.13, 0.13))   # r03 West Foyer floor (ea_1350)
 mat_plain('PosterLit', (0.86, 0.80, 0.68), rough=0.5, emit=(1.0, 0.92, 0.80), emit_str=0.35)  # r03 poster case
+# r04: Admissions (PHOTO wa_admissions_desk, wa_admissions_lounge, pmu_admissions_01) and shared stone / desk finishes
+mat_speckle('TerrazzoSpeckle', (0.80, 0.76, 0.68), (0.34, 0.31, 0.27), (0.94, 0.93, 0.90))  # speckled cream terrazzo
+mat_noise('PhotoMuralBW', (0.86, 0.86, 0.85), (0.10, 0.10, 0.10), scale=4.0, rough=0.55)    # b/w campus photo panels
+mat_noise('MarbleBeige', (0.72, 0.62, 0.48), (0.56, 0.45, 0.33), scale=3.0, rough=0.25)
+mat_noise('MarbleRed', (0.24, 0.10, 0.07), (0.14, 0.06, 0.04), scale=4.0, rough=0.25)
+mat_noise('TerrazzoCream', (0.80, 0.76, 0.66), (0.70, 0.66, 0.57), scale=40.0, rough=0.3)
+mat_plain('InlayGrid', (0.20, 0.24, 0.22), rough=0.35)
+mat_plain('InlayTerra', (0.52, 0.20, 0.11), rough=0.35)
+mat_plain('Maple', (0.62, 0.45, 0.27), rough=0.45)
+mat_plain('DeskWhite', (0.86, 0.86, 0.84), rough=0.35)
+mat_plain('FrostFilm', (0.88, 0.89, 0.90), rough=0.35)                 # frosted band on glazed room fronts
+mat_plain('ChairOrange', (0.62, 0.20, 0.06), rough=0.8)                # swivel lounge chairs
+mat_plain('CushionTerra', (0.50, 0.23, 0.15), rough=0.85)              # wood-framed armchair cushions
+mat_noise('RugGrey', (0.17, 0.17, 0.18), (0.33, 0.33, 0.34), scale=3.0, rough=0.95)  # patterned carpet rugs
+mat_plain('NavyAccent', (0.07, 0.09, 0.14), rough=0.8)
 
 # ----------------------------------------------------------------------------
 # 3. Geometry accumulator: one mesh object per (group, material)
@@ -1551,7 +1586,9 @@ wall('S', -33.15, -70.15, -43.4, 0.0, 8.8, [(-68.5, -67.0, 1.1, 3.4), (-47.4, -4
                                              (-53.0, -51.8, 6.2, 7.0), (-49.6, -48.4, 6.2, 7.0)],
      group='IntWalls', mat='PlasterWhite')
 # corridor south wall (south rooms side), first floor only
-OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-20.0, -14.0, 1.1, 3.6), (0.0, 4.0, 1.1, 3.6), (14.8, 24.8, 1.1, 4.0),
+# r04: Admissions opening centred between the engaged columns at X -15.2 / -8.55 (PHOTO wa_admissions_desk is taken
+# from the corridor through it); the old (0.0, 4.0) opening is closed (east office suite on that wall, PLAN)
+OPS_S = [(-37.5, -33.5, 1.1, 3.6), (-14.83, -8.92, 1.1, 3.8), (14.8, 24.8, 1.1, 4.0),
          (30.0, 35.6, 1.1, 3.6), (41.0, 45.0, 1.1, 3.6)]                      # (14.8..24.8: Team Store front)
 wall('S', -33.15, -42.95, 59.95, 1.1, 4.9, OPS_S, group='IntWalls', mat='PlasterWhite')
 # south range | NE block (under the strip wall at y -19.1): theatre rear doors, office doors
@@ -1562,8 +1599,9 @@ wall('S', -19.55, 11.9, 51.3, 0.0, 11.0, [(27.0, 28.6, 1.1, 3.4), (40.0, 41.6, 1
 box('Walls', 'Brick', 12.3, 12.5, 9.5, 14.2, 0.0, Z_EAVE)  # main block north part | NE block (north wall at Y 14.2)
 box('Walls', 'Brick', -70.6, -70.15, -12.42, -11.97, 0.0, Z_LOW)
 # first-floor partitions
-ptn('Y', -28.725, -46.6, -33.15, 1.1, 4.9, [(-44.0, -36.0, 1.1, 4.2)], t=0.45, mat='PlasterWhite')  # SW lobby | Admissions
-ptn('Y', 11.1, -46.15, -33.15, 1.1, 4.9, [(-36.5, -34.5, 1.1, 3.4)])                                 # Admissions | Team Store
+ptn('Y', -28.725, -46.6, -33.15, 1.1, 4.9, [(-44.6, -40.4, 1.1, 4.2)], t=0.45, mat='PlasterWhite')  # SW lobby | Admissions
+# (r04: opening kept south of huddle room 120E, PLAN; width E)
+ptn('Y', 11.1, -46.15, -33.15, 1.1, 4.9)                     # Admissions | Team Store (r04: no door, kitchenette 119.1)
 ptn('Y', 25.325, -46.6, -33.15, 1.1, 4.9, [(-38.0, -36.0, 1.1, 3.4)], t=0.45, mat='PlasterWhite')    # Team Store | S lobby
 ptn('Y', 40.225, -46.3, -33.15, 1.1, 4.9)                                                            # S lobby | Welcome
 ptn('Y', 4.0, -27.55, 6.79, 1.1, 4.9, [(-12.0, -10.4, 1.1, 3.4)])                                    # HSSE | offices
@@ -1590,7 +1628,7 @@ floor1([(4.0, 11.9, -27.55, 6.79)], 'Vinyl', group='Offices')
 floor1([(-13.65, 11.9, 6.79, 9.5), (-13.65, 12.3, 9.5, 13.75)], 'Vinyl',
        group='NorthPart')
 floor1([(-42.95, -28.95, -49.51, -33.15)], 'Terrazzo', group='SouthRooms')                       # SW lobby
-floor1([(-28.95, 11.1, -46.15, -33.15), (-28.95, -28.5, -46.6, -46.15)], 'Terrazzo', group='Admissions')
+floor1([(-28.95, 11.1, -46.15, -33.15), (-28.95, -28.5, -46.6, -46.15)], 'TerrazzoSpeckle', group='Admissions')
 floor1([(11.1, 25.1, -46.15, -33.15)], 'Vinyl', group='SouthRooms')                              # Team Store
 floor1([(25.55, 39.7, -49.15, -46.6), (25.1, 39.7, -46.6, -46.3), (25.1, 40.15, -46.3, -33.15)], 'Terrazzo',
        group='SouthRooms')                                                                       # south lobby
@@ -2326,31 +2364,290 @@ def sofa(cx, cy, face, l=2.0, d=0.9, z=Z1, group='Furniture', mat='Sofa'):
         box(group, mat, x0, x1, y1 - 0.18, y1, z + 0.45, z + 0.65)
 
 
-def column(cx, cy, z0, z1, w=0.62, group='Columns'):
-    """Stone-clad square column with a dark base."""
-    box(group, 'BlackMatte', cx - w / 2 - 0.03, cx + w / 2 + 0.03, cy - w / 2 - 0.03, cy + w / 2 + 0.03, z0, z0 + 0.12)
-    box(group, 'Marble', cx - w / 2, cx + w / 2, cy - w / 2, cy + w / 2, z0 + 0.12, z1)
+def column(cx, cy, z0, z1, w=0.62, group='Columns', base='BlackMatte', graphic=False):
+    """Square column. Default: stone-clad shaft on a low dark base. graphic=True is the r04 Admissions type
+    (PHOTO wa_admissions_desk, wa_admissions_lounge): tall red-brown marble base, white shaft wrapped on all four
+    faces in black-and-white campus photo panels, black name band near the top (band height E)."""
+    h = w / 2
+    if not graphic:
+        box(group, base, cx - h - 0.03, cx + h + 0.03, cy - h - 0.03, cy + h + 0.03, z0, z0 + 0.12)
+        box(group, 'Marble', cx - h, cx + h, cy - h, cy + h, z0 + 0.12, z1)
+        return
+    box(group, base, cx - h - 0.02, cx + h + 0.02, cy - h - 0.02, cy + h + 0.02, z0, z0 + 0.30)
+    box(group, 'PlasterWhite', cx - h, cx + h, cy - h, cy + h, z0 + 0.30, z1)
+    za, zb, i = z0 + 0.40, z1 - 0.12, h - 0.06
+    for s in (-1, 1):
+        y0, y1 = sorted((cy + s * h, cy + s * (h + 0.012)))
+        box(group, 'PhotoMuralBW', cx - i, cx + i, y0, y1, za, zb)
+        x0, x1 = sorted((cx + s * h, cx + s * (h + 0.012)))
+        box(group, 'PhotoMuralBW', x0, x1, cy - i, cy + i, za, zb)
+    box(group, 'BlackMatte', cx - h - 0.025, cx + h + 0.025, cy - h - 0.025, cy + h + 0.025, z0 + 2.55, z0 + 2.75)
+
+
+def _gaps(a, b, cuts):
+    """Pieces of [a, b] left after removing the (c0, c1) intervals in cuts."""
+    out, cur = [], a
+    for c0, c1 in sorted(cuts):
+        if c1 <= cur or c0 >= b:
+            continue
+        if c0 > cur:
+            out.append((cur, c0))
+        cur = max(cur, c1)
+    if cur < b:
+        out.append((cur, b))
+    return out
+
+
+def glass_front(ax, f, u0, u1, doors=(), extra=(), group='Admissions', head=None, band=None):
+    """Huddle-room glass front (PHOTO wa_admissions_lounge, wa_admissions_desk): clear glass with a frosted band,
+    slim silver posts (<= 1.25 m apart and at the door jambs), sill, head rail and a wood-slat transom up to the
+    ceiling; doors are glass leaves with a black pull bar. ax 'X': front along X at y = f; 'Y': along Y at x = f."""
+    head = Z1 + 2.75 if head is None else head
+    band = (Z1 + 1.05, Z1 + 1.55) if band is None else band
+
+    def bx(mat, a0, a1, d0, d1, z0, z1):
+        if ax == 'X':
+            box(group, mat, a0, a1, f + d0, f + d1, z0, z1)
+        else:
+            box(group, mat, f + d0, f + d1, a0, a1, z0, z1)
+    bx('Glass', u0, u1, -0.008, 0.008, Z1 + 0.04, head)
+    panes = _gaps(u0, u1, doors)
+    posts = {round(u0, 3), round(u1, 3)} | {round(v, 3) for d in doors for v in d}
+    for a0, a1 in panes:
+        bx('FrostFilm', a0, a1, -0.011, 0.011, band[0], band[1])
+        bx('FrameSilver', a0, a1, -0.04, 0.04, Z1, Z1 + 0.04)
+        n = max(0, math.ceil((a1 - a0) / 1.25 - 1e-6) - 1)
+        posts |= {round(a0 + (a1 - a0) * k / (n + 1), 3) for k in range(1, n + 1)}
+    for p in sorted(posts):
+        bx('FrameSilver', p - 0.025, p + 0.025, -0.04, 0.04, Z1, head)
+    for p in extra:
+        bx('FrameSilver', p - 0.065, p + 0.065, -0.04, 0.04, Z1, head)
+    bx('FrameSilver', u0, u1, -0.045, 0.045, head, head + 0.05)
+    bx('WoodSlat', u0, u1, -0.05, 0.05, head + 0.05, Z_C1)
+    for d0, d1 in doors:
+        bx('SteelBlack', d1 - 0.12, d1 - 0.09, -0.06, 0.06, Z1 + 0.85, Z1 + 1.95)
+
+
+def office_wall(ax, f, u0, u1, doors=(), t=0.12, group='Admissions'):
+    """Office partition, white plaster to the ceiling, with closed maple door leaves and black lever handles."""
+    ptn(ax, f, u0, u1, Z1, Z_C1, [(d0, d1, Z1, Z1 + 2.15) for d0, d1 in doors], t=t, mat='PlasterWhite', group=group)
+    for d0, d1 in doors:
+        if ax == 'X':
+            box(group, 'Maple', d0 + 0.02, d1 - 0.02, f - 0.02, f + 0.02, Z1, Z1 + 2.13)
+            box(group, 'SteelBlack', d1 - 0.16, d1 - 0.10, f - 0.05, f + 0.05, Z1 + 0.98, Z1 + 1.02)
+        else:
+            box(group, 'Maple', f - 0.02, f + 0.02, d0 + 0.02, d1 - 0.02, Z1, Z1 + 2.13)
+            box(group, 'SteelBlack', f - 0.05, f + 0.05, d1 - 0.16, d1 - 0.10, Z1 + 0.98, Z1 + 1.02)
+
+
+_LS = {'N': (1, 1), 'S': (-1, -1), 'E': (1, -1), 'W': (-1, 1)}
+
+
+def _lbox(group, mat, cx, cy, face, u0, u1, v0, v1, z0, z1):
+    """Box in furniture-local coordinates: u across, v toward the front (the compass direction `face`)."""
+    sx, sy = _LS[face]
+    if face in 'NS':
+        xa, xb, ya, yb = cx + sx * u0, cx + sx * u1, cy + sy * v0, cy + sy * v1
+    else:
+        xa, xb, ya, yb = cx + sx * v0, cx + sx * v1, cy + sy * u0, cy + sy * u1
+    box(group, mat, min(xa, xb), max(xa, xb), min(ya, yb), max(ya, yb), z0, z1)
+
+
+def swivel(cx, cy, face, group='Admissions'):
+    """Orange swivel tub chair (PHOTO wa_admissions_lounge): disc base, stem, round seat, wrap-around shell back."""
+    a = {'E': 0.0, 'N': 90.0, 'W': 180.0, 'S': 270.0}[face]
+    g0, g1 = a - 75.0, a + 75.0
+    gaps = [(g0 + 360.0, 360.0), (0.0, g1)] if g0 < 0 else [(g0, g1)]
+    cyl(group, 'SteelBlack', cx, cy, 0.30, 0.30, Z1, Z1 + 0.03, seg=20)
+    cyl(group, 'SteelBlack', cx, cy, 0.035, 0.035, Z1 + 0.03, Z1 + 0.36, seg=8)
+    cyl(group, 'ChairOrange', cx, cy, 0.40, 0.40, Z1 + 0.36, Z1 + 0.50, seg=24)
+    ring(group, 'ChairOrange', cx, cy, 0.42, 0.42, 0.09, Z1 + 0.50, Z1 + 0.98, seg=24, gaps=gaps)
+
+
+def armchair(cx, cy, face, w=0.74, d=0.76, group='Admissions'):
+    """Wood-framed lounge armchair with terracotta seat and back cushions (PHOTO wa_admissions_lounge)."""
+    hw, hd = w / 2, d / 2
+    for su in (-1, 1):
+        ua, ub = sorted((su * (hw - 0.05), su * hw))
+        for v0, v1 in ((-hd, -hd + 0.05), (hd - 0.05, hd)):
+            _lbox(group, 'WoodPanel', cx, cy, face, ua, ub, v0, v1, Z1, Z1 + 0.58)
+        _lbox(group, 'WoodPanel', cx, cy, face, ua, ub, -hd, hd, Z1 + 0.58, Z1 + 0.62)       # arm rail
+        _lbox(group, 'WoodPanel', cx, cy, face, ua, ub, -hd, -hd + 0.05, Z1 + 0.62, Z1 + 0.88)  # back post
+    _lbox(group, 'WoodPanel', cx, cy, face, -hw, hw, -hd, hd, Z1 + 0.28, Z1 + 0.34)          # seat frame
+    _lbox(group, 'WoodPanel', cx, cy, face, -hw, hw, -hd, -hd + 0.04, Z1 + 0.82, Z1 + 0.88)  # back top rail
+    _lbox(group, 'CushionTerra', cx, cy, face, -hw + 0.06, hw - 0.06, -hd + 0.10, hd - 0.02, Z1 + 0.34, Z1 + 0.46)
+    _lbox(group, 'CushionTerra', cx, cy, face, -hw + 0.06, hw - 0.06, -hd + 0.03, -hd + 0.16, Z1 + 0.46, Z1 + 0.82)
+
+
+def round_table(cx, cy, r=0.42, h=0.52, group='Admissions'):
+    cyl(group, 'SteelBlack', cx, cy, 0.22, 0.22, Z1, Z1 + 0.02, seg=16)
+    cyl(group, 'SteelBlack', cx, cy, 0.04, 0.04, Z1 + 0.02, Z1 + h - 0.03, seg=8)
+    cyl(group, 'Maple', cx, cy, r, r, Z1 + h - 0.03, Z1 + h, seg=24)
+
+
+def task_chair(cx, cy, face, group='Admissions'):
+    cyl(group, 'SteelBlack', cx, cy, 0.28, 0.28, Z1 + 0.02, Z1 + 0.05, seg=10)
+    cyl(group, 'SteelBlack', cx, cy, 0.03, 0.03, Z1 + 0.05, Z1 + 0.45, seg=8)
+    _lbox(group, 'BlackMatte', cx, cy, face, -0.24, 0.24, -0.23, 0.23, Z1 + 0.45, Z1 + 0.52)
+    _lbox(group, 'BlackMatte', cx, cy, face, -0.22, 0.22, -0.27, -0.22, Z1 + 0.58, Z1 + 1.00)
+
+
+def bar_stool(cx, cy, group='Admissions'):
+    cyl(group, 'SteelBlack', cx, cy, 0.20, 0.20, Z1, Z1 + 0.02, seg=16)
+    cyl(group, 'SteelBlack', cx, cy, 0.025, 0.025, Z1 + 0.02, Z1 + 0.72, seg=8)
+    ring(group, 'SteelBlack', cx, cy, 0.17, 0.17, 0.015, Z1 + 0.28, Z1 + 0.30, seg=16)
+    cyl(group, 'Maple', cx, cy, 0.19, 0.19, Z1 + 0.72, Z1 + 0.76, seg=16)
 
 
 Z_C1 = 4.49                                     # first-floor ceiling underside (slab +5.2, drop 0.38)
-for yy, m in ((-44.9, 'InlayRed'), (-44.6, 'InlayGreen'), (-34.4, 'InlayGreen'), (-34.1, 'InlayRed')):
-    box('Admissions', m, -28.5, 10.7, yy - 0.04, yy + 0.04, Z1, Z1 + 0.004)        # inlay lines
-for xx in (-21.85, -15.2, -8.55, -1.9, 4.75):                                      # on the facade bay lines
-    box('Admissions', 'InlayRed', xx - 0.04, xx + 0.04, -44.56, -34.44, Z1, Z1 + 0.004)
-    column(xx, -39.6, Z1, Z_C1)
-box('Admissions', 'WoodPanel', -7.0, -1.0, -36.6, -35.8, Z1, Z1 + 1.05)            # visitor desk
-box('Admissions', 'TableTop', -7.1, -0.9, -36.7, -35.7, Z1 + 1.05, Z1 + 1.09)
-box('Admissions', 'WoodPanel', -7.0, -6.2, -35.8, -34.6, Z1, Z1 + 1.05)
-for xx in (-5.6, -3.0):
-    box('Admissions', 'Screen', xx - 0.3, xx + 0.3, -36.25, -36.2, Z1 + 1.09, Z1 + 1.45)
-box('Admissions', 'GoldWall', -13.0, -1.0, -33.18, -33.15, Z1 + 0.9, 4.3)          # graphic wall
-box('Admissions', 'BlackMatte', -11.5, -2.5, -33.20, -33.18, 2.6, 3.4)
-for xx in (-24.5, -18.0, -11.5, -5.2, 1.2, 7.6):                                  # lounge along the south windows
-    sofa(xx, -45.25, 'N')
-    box('Admissions', 'TableTop', xx - 0.6, xx + 0.6, -44.1, -43.3, Z1, Z1 + 0.42)
-    sofa(xx - 1.3, -43.7, 'E', l=0.9, d=0.85)
-    sofa(xx + 1.3, -43.7, 'W', l=0.9, d=0.85)
-troffers(-28.8, 11.0, -45.9, -33.4, Z_C1, sx=3.3, sy=2.6)
+# r04 Admissions visitor centre / 120 Collaboration Area (PLAN oep Admissions crop calibrated on the column grid:
+# X = -28.5 + 0.0289 (px - 15), Y = -33.15 - 0.0289 (py - 45), positions +-0.3 m; PHOTO wa_admissions_desk,
+# wa_admissions_lounge, pmu_admissions_01). Furniture counts, heights and the mural position are estimates (E).
+# Floor: speckled cream terrazzo (floor1 above) with dark-green and red-brown line inlays (PHOTO; layout E)
+for yy, m, xa in ((-34.1, 'InlayRed', -24.45), (-34.4, 'InlayGreen', -24.45), (-41.55, 'InlayGreen', -28.4),
+                  (-41.85, 'InlayRed', -28.4)):
+    box('Admissions', m, xa, -3.85, yy - 0.04, yy + 0.04, Z1, Z1 + 0.004)
+for xx in (-21.85, -15.2, -8.55):
+    box('Admissions', 'InlayRed', xx - 0.04, xx + 0.04, -41.51, -34.44, Z1, Z1 + 0.004)
+# columns: free row at Y -39.6 and engaged row on the corridor wall (PLAN); photo-wrapped in the open area,
+# plain plaster where they stand inside the office suite
+for xx in (-21.85, -15.2, -8.55):
+    for yy in (-39.6, -33.525):
+        column(xx, yy, Z1, Z_C1, w=0.75, group='Admissions', base='MarbleRed', graphic=True)
+for xx, yy in ((-1.9, -39.6), (4.75, -39.6), (-1.9, -33.525)):
+    box('Admissions', 'PlasterWhite', xx - 0.375, xx + 0.375, yy - 0.375, yy + 0.375, Z1, Z_C1)
+# 120C.1 Student Success Welcome Desk (PLAN zone X -14.34..-9.34, Y -39.07..-34.88; PHOTO wa_admissions_desk):
+# maple counter with a white top facing the corridor opening, black front panel with gold diagonal stripes,
+# P plate, monitors on the staff side, dropped wood-slat canopy with linear lights and pendants (sizes E)
+box('Admissions', 'Maple', -13.9, -9.8, -36.9, -36.2, Z1, Z1 + 1.05)
+box('Admissions', 'DeskWhite', -14.0, -9.7, -37.0, -36.1, Z1 + 1.05, Z1 + 1.09)
+box('Admissions', 'Maple', -13.9, -13.2, -38.4, -36.9, Z1, Z1 + 0.76)                 # west return (staff)
+box('Admissions', 'DeskWhite', -14.0, -13.1, -38.5, -36.9, Z1 + 0.76, Z1 + 0.79)
+box('Admissions', 'BlackMatte', -11.9, -9.9, -36.2, -36.185, Z1 + 0.10, Z1 + 0.98)    # front panel (north face)
+for k in range(4):
+    x0 = -11.75 + 0.42 * k
+    ysolid('Admissions', 'GoldWall', -36.185, -36.177,
+           [(x0, Z1 + 0.15), (x0 + 0.11, Z1 + 0.15), (x0 + 0.41, Z1 + 0.93), (x0 + 0.30, Z1 + 0.93)])
+box('Admissions', 'BlackMatte', -13.35, -12.55, -36.2, -36.185, Z1 + 0.30, Z1 + 0.90)  # P plate
+for a0, a1, b0, b1 in ((-13.15, -13.05, 0.40, 0.80), (-13.15, -12.80, 0.72, 0.80), (-12.88, -12.80, 0.58, 0.80),
+                       (-13.15, -12.80, 0.58, 0.65)):
+    box('Admissions', 'GoldWall', a0, a1, -36.185, -36.177, Z1 + b0, Z1 + b1)
+for xx in (-13.2, -11.85, -10.5):
+    box('Admissions', 'Screen', xx - 0.28, xx + 0.28, -36.78, -36.75, Z1 + 1.12, Z1 + 1.45)
+    box('Admissions', 'SteelBlack', xx - 0.025, xx + 0.025, -36.75, -36.72, Z1 + 1.09, Z1 + 1.20)
+    box('Admissions', 'SteelBlack', xx - 0.12, xx + 0.12, -36.80, -36.66, Z1 + 1.09, Z1 + 1.10)
+CX0, CX1, CY0, CY1 = -14.34, -9.34, -39.07, -34.88
+for a0, a1, b0, b1 in ((CX0, CX1, CY1 - 0.12, CY1), (CX0, CX1, CY0, CY0 + 0.12), (CX0, CX0 + 0.12, CY0, CY1),
+                       (CX1 - 0.12, CX1, CY0, CY1)):
+    box('Admissions', 'PlasterWhite', a0, a1, b0, b1, Z1 + 2.75, Z_C1)                # canopy fascias
+for k in range(26):
+    yy = CY1 - 0.20 - 0.15 * k
+    box('Admissions', 'WoodSlat', CX0 + 0.12, CX1 - 0.12, yy - 0.025, yy + 0.025, Z1 + 2.80, Z1 + 2.92)
+for k in (4, 12, 20):
+    yy = CY1 - 0.275 - 0.15 * k
+    box('Lights', 'LightPanel', CX0 + 0.30, CX1 - 0.30, yy - 0.02, yy + 0.02, Z1 + 2.90, Z1 + 2.92)
+box('Admissions', 'BlackMatte', CX0 + 0.12, CX1 - 0.12, CY0 + 0.12, CY1 - 0.12, Z1 + 3.00, Z1 + 3.02)
+for k in range(5):
+    xx = -13.5 + 0.85 * k
+    cyl('Admissions', 'SteelBlack', xx, -36.55, 0.006, 0.006, Z1 + 2.25, Z1 + 2.80, seg=6)
+    cyl('Lights', 'Lamp', xx, -36.55, 0.07, 0.07, Z1 + 2.10, Z1 + 2.25, seg=12)
+# black-and-white "PURDUE UNIVERSITY" photo mural with a maple bar ledge and stools on the corridor wall between
+# the engaged columns west of the desk opening (PHOTO pmu_admissions_01; position and size E)
+box('Admissions', 'PhotoMuralBW', -21.35, -15.7, -33.17, -33.15, Z1 + 1.0, Z1 + 3.25)
+box('Admissions', 'BlackMatte', -20.2, -16.85, -33.18, -33.17, Z1 + 2.2, Z1 + 2.75)
+box('Admissions', 'Maple', -21.2, -15.85, -33.62, -33.17, Z1 + 0.95, Z1 + 1.05)
+for xx in (-20.5, -16.55):
+    box('Admissions', 'SteelBlack', xx - 0.03, xx + 0.03, -33.58, -33.52, Z1, Z1 + 0.95)
+for k in range(6):
+    bar_stool(-20.6 + 0.85 * k, -33.95)
+# navy accent wall with a TV on the west face of the office suite (PHOTO wa_admissions_lounge; size E)
+box('Admissions', 'NavyAccent', -3.83, -3.81, -36.35, -33.4, Z1, Z_C1)
+box('Admissions', 'Screen', -3.86, -3.83, -35.55, -34.2, Z1 + 1.25, Z1 + 2.0)
+# huddle rooms (PLAN): 120F / 120E against the west wall, three along the south windows (side walls snapped to
+# window mullions or jambs, 5 mm clear of the glass); glass fronts per PHOTO wa_admissions_lounge; fit-out E
+for yy in (-36.8, -40.1):
+    ptn('X', yy, -28.5, -24.6, Z1, Z_C1, t=0.12, mat='PlasterWhite', group='Admissions')
+glass_front('Y', -24.6, -40.16, -33.15, doors=[(-36.2, -35.25), (-39.6, -38.65)], extra=(-36.8,))
+ROOMS_ADM = [(-28.5, -24.6, -36.8, -33.15), (-28.5, -24.6, -40.1, -36.8)]
+for x0, x1 in ((-23.7, -20.35), (-17.05, -13.7), (-10.4, -7.05)):
+    for xx in (x0, x1):
+        ptn('Y', xx, -46.355, -42.2, Z1, Z_C1, t=0.12, mat='PlasterWhite', group='Admissions')
+    glass_front('X', -42.2, x0 + 0.06, x1 - 0.06, doors=[(x0 + 0.25, x0 + 1.2)])
+    ROOMS_ADM.append((x0, x1, -46.15, -42.2))
+    table_set((x0 + x1) / 2, -44.4, Z1, along='x', n=2, l=1.6, w=0.9, group='Admissions')
+    box('Admissions', 'Screen', x1 - 0.09, x1 - 0.06, -45.0, -43.8, Z1 + 1.0, Z1 + 1.7)
+for yy in (-34.97, -38.45):
+    table_set(-26.55, yy, Z1, along='x', n=2, l=1.6, w=0.9, group='Admissions')
+    box('Admissions', 'Screen', -28.5, -28.47, yy - 0.6, yy + 0.6, Z1 + 1.0, Z1 + 1.7)
+# east office suite 119 / 116 (PLAN): conference room, offices, internal corridors, open workstation area
+office_wall('Y', -3.75, -46.355, -33.15, doors=[(-41.95, -41.0)])
+office_wall('X', -36.6, -3.75, 11.1, doors=[(-0.2, 0.75), (1.5, 2.45), (5.5, 6.45), (8.55, 9.5)])
+for xx in (1.12, 5.17, 8.2):
+    office_wall('Y', xx, -36.6, -33.15)
+office_wall('X', -40.6, -3.75, -0.32)
+office_wall('Y', -0.32, -40.6, -36.6, doors=[(-39.9, -38.95)])
+office_wall('X', -37.8, 2.71, 11.1, doors=[(3.2, 4.15), (6.6, 7.55), (10.0, 10.85)])
+for xx in (2.71, 6.18, 9.79):
+    office_wall('Y', xx, -40.6, -37.8)
+office_wall('X', -40.6, 2.71, 11.1)
+office_wall('X', -42.31, -3.75, -0.46, doors=[(-1.6, -0.65)])
+office_wall('Y', -0.46, -46.15, -42.31)
+table_set(-1.3, -35.2, Z1, along='x', n=3, l=3.0, w=1.2, group='Admissions')         # 119C conference (E)
+for x0, x1, y0, y1, cx, cy, face in ((1.12, 5.17, -36.6, -33.15, 3.15, -34.9, 'S'),
+                                     (5.17, 8.2, -36.6, -33.15, 6.69, -34.9, 'S'),
+                                     (-3.75, -0.32, -40.6, -36.6, -2.03, -37.6, 'N'),
+                                     (2.71, 6.18, -40.6, -37.8, 3.6, -38.55, 'N'),
+                                     (6.18, 9.79, -40.6, -37.8, 7.99, -39.2, 'N'),
+                                     (-3.75, -0.46, -46.15, -42.31, -2.1, -44.2, 'N')):
+    m = -1 if face == 'S' else 1                                                      # office desk + chair (E)
+    box('Admissions', 'Maple', cx - 0.8, cx + 0.8, cy - 0.4, cy + 0.4, Z1 + 0.72, Z1 + 0.75)
+    box('Admissions', 'Maple', cx - 0.8, cx + 0.8, *sorted((cy + m * 0.35, cy + m * 0.38)), Z1, Z1 + 0.72)
+    task_chair(cx, cy - m * 0.85, face)
+    ROOMS_ADM.append((x0, x1, y0, y1))
+ROOMS_ADM += [(8.2, 11.1, -36.6, -33.15), (9.79, 11.1, -40.6, -37.8), (-3.75, -0.32, -42.31, -40.6),
+              (-3.75, 1.12, -36.6, -33.15)]
+box('Admissions', 'DeskWhite', 9.9, 11.04, -36.5, -35.9, Z1, Z1 + 0.92)              # 119.1 kitchenette (E)
+for cx in (4.67, 9.2):                                                                # WKST 2x2 pods (PLAN)
+    cy = -43.45
+    box('Admissions', 'Partition', cx - 1.75, cx + 1.75, cy - 0.025, cy + 0.025, Z1, Z1 + 1.25)
+    box('Admissions', 'Partition', cx - 0.025, cx + 0.025, cy - 1.6, cy + 1.6, Z1, Z1 + 1.25)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            xa, xb = sorted((cx + sx * 0.05, cx + sx * 1.7))
+            ya, yb = sorted((cy + sy * 0.05, cy + sy * 0.80))
+            box('Admissions', 'DeskWhite', xa, xb, ya, yb, Z1 + 0.72, Z1 + 0.75)
+            ea, eb = (xb - 0.03, xb) if sx > 0 else (xa, xa + 0.03)
+            box('Admissions', 'DeskWhite', ea, eb, ya, yb, Z1, Z1 + 0.72)
+            sxc = cx + sx * 0.9
+            box('Admissions', 'Screen', sxc - 0.25, sxc + 0.25, cy + sy * 0.12 - 0.015, cy + sy * 0.12 + 0.015,
+                Z1 + 0.80, Z1 + 1.12)
+            task_chair(sxc, cy + sy * 1.15, 'S' if sy > 0 else 'N')
+# lounge groups in the window gaps between the huddle rooms, plus one by the mural (PHOTO; positions E)
+LOUNGE_ADM = [(g, -44.3, g - 1.45, g + 1.45, -45.85, -42.75) for g in (-26.05, -18.7, -12.05, -5.4)]
+LOUNGE_ADM.append((-18.5, -36.95, -20.6, -16.4, -38.7, -35.2))
+for gx, gy, rx0, rx1, ry0, ry1 in LOUNGE_ADM:
+    box('Admissions', 'RugGrey', rx0, rx1, ry0, ry1, Z1, Z1 + 0.006)
+    round_table(gx, gy)
+    swivel(gx - 0.95, gy, 'E')
+    swivel(gx + 0.95, gy, 'W')
+    armchair(gx, gy - 1.0, 'N')
+    armchair(gx, gy + 1.0, 'S')
+# lights: long N-S linear LED lines in the 2x2 acoustic ceiling (PHOTO), clipped around rooms, canopy, columns;
+# troffers in the rooms and offices; lines over the workstations and along the internal corridors (E)
+CLIP_ADM = ROOMS_ADM + [(CX0, CX1, CY0, CY1), (-3.81, 11.1, -46.15, -33.15)]
+CLIP_ADM += [(xx - 0.405, xx + 0.405, yy - 0.405, yy + 0.405) for xx in (-21.85, -15.2, -8.55) for yy in (-39.6, -33.525)]
+for i in range(10):
+    xl = -27.0 + 2.5 * i
+    cuts = [(r[2] - 0.15, r[3] + 0.15) for r in CLIP_ADM if r[0] - 0.15 < xl + 0.04 and r[1] + 0.15 > xl - 0.04]
+    for a, b in _gaps(-45.85, -33.5, cuts):
+        if b - a - 0.5 >= 0.8:
+            box('Lights', 'LightPanel', xl - 0.04, xl + 0.04, a + 0.25, b - 0.25, Z_C1 - 0.015, Z_C1)
+for x0, x1, y0, y1 in ROOMS_ADM:
+    troffers(x0 + 0.2, x1 - 0.2, y0 + 0.2, y1 - 0.2, Z_C1, sx=2.6, sy=2.4)
+for xl in (0.9, 3.4, 5.9, 8.4, 10.6):
+    box('Lights', 'LightPanel', xl - 0.04, xl + 0.04, -45.85, -40.9, Z_C1 - 0.015, Z_C1)
+box('Lights', 'LightPanel', 1.16, 1.24, -42.0, -36.9, Z_C1 - 0.015, Z_C1)            # corridor 119 (N-S)
+box('Lights', 'LightPanel', 3.0, 10.8, -37.24, -37.16, Z_C1 - 0.015, Z_C1)           # corridor (E-W)
 # Team Store (X 11.1..25.1): gondolas, wall shelving, sales counter by the corridor door (E)
 for xx in (14.2, 17.6, 21.0):
     for y0, y1 in ((-44.2, -40.4), (-39.2, -36.2)):
@@ -2405,11 +2702,7 @@ box('Lights', 'LightPanel', 12.05, 12.65, -35.6, -34.4, Z_C1 - 0.02, Z_C1)      
 # pmu_workshop_20): four free-standing square columns in warm beige veined marble on dark red-brown marble
 # bases, cream terrazzo with dark green-grey grid strips and terracotta accent bands, red-brown marble portal at
 # the corridor opening, white acoustic ceiling with flush linear LEDs; benches and planters (E)
-mat_noise('MarbleBeige', (0.72, 0.62, 0.48), (0.56, 0.45, 0.33), scale=3.0, rough=0.25)
-mat_noise('MarbleRed', (0.24, 0.10, 0.07), (0.14, 0.06, 0.04), scale=4.0, rough=0.25)
-mat_noise('TerrazzoCream', (0.80, 0.76, 0.66), (0.70, 0.66, 0.57), scale=40.0, rough=0.3)
-mat_plain('InlayGrid', (0.20, 0.24, 0.22), rough=0.35)
-mat_plain('InlayTerra', (0.52, 0.20, 0.11), rough=0.35)
+# (MarbleBeige, MarbleRed, TerrazzoCream, InlayGrid, InlayTerra are defined with the r04 materials in section 3)
 for x0, x1, y0, y1 in ((25.55, 39.7, -49.15, -46.3), (25.55, 40.15, -46.3, -33.15)):
     box('SouthLobby', 'TerrazzoCream', x0, x1, y0, y1, Z1, Z1 + 0.003)
 for k in range(10):                                                                # grid strips N-S
@@ -2465,9 +2758,7 @@ for _mn, _s in (('Stewart_Screen_Emissive', 0.8), ('Stewart_Warm_Lamp_Glow', 1.5
                 _n.inputs['Strength'].default_value = min(_n.inputs['Strength'].default_value, _s)
             elif _n.type == 'BSDF_PRINCIPLED' and 'Emission Strength' in _n.inputs:
                 _n.inputs['Emission Strength'].default_value = min(_n.inputs['Emission Strength'].default_value, _s)
-# Boilermaker Station desk: light maple body with a white top (PHOTO pt_welcome_5114)
-mat_plain('Maple', (0.62, 0.45, 0.27), rough=0.45)
-mat_plain('DeskWhite', (0.86, 0.86, 0.84), rough=0.35)
+# Boilermaker Station desk: light maple body with a white top (PHOTO pt_welcome_5114; Maple / DeskWhite in section 3)
 for ob in fam('STEW_Welcome_'):
     if ob.type != 'MESH' or 'Screen' in ob.name:
         continue
