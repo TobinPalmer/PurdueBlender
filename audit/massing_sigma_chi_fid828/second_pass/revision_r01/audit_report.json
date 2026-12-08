@@ -1,0 +1,62 @@
+{
+  "asset_id": "massing_sigma_chi_fid828",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_sigma_chi_fid828.blend",
+  "asset_sha256": "68b47fa1af80c161a0c08cc2e65f55b0aa66f6b2098ce9a4c52b9d616426ac56",
+  "scenes": [
+    "Building_massing_sigma_chi_fid828"
+  ],
+  "collections": [
+    "Asset_massing_sigma_chi_fid828"
+  ],
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bounds_min": [
+    860.8812,
+    -284.5264,
+    0.0
+  ],
+  "bounds_max": [
+    900.4269,
+    -250.9488,
+    16.96
+  ],
+  "size_m": [
+    39.546,
+    33.578,
+    16.96
+  ],
+  "counts": {
+    "objects": 51,
+    "meshes": 6,
+    "lights": 44,
+    "cameras": 0,
+    "font_objects": 0,
+    "fonts": 0,
+    "stray_objects": 0,
+    "bad_lights": 0,
+    "verts": 73032,
+    "faces": 57663,
+    "materials": 56,
+    "packed_images": 3,
+    "unpacked_images": 0,
+    "external_libs": 0
+  },
+  "audit": {
+    "diff_mat_sat_overlaps_4mm": 0,
+    "diff_mat_sat_overlaps_6mm": 0,
+    "cross_obj_same_mat_sat_overlaps_4mm": 0,
+    "cross_obj_same_mat_sat_overlaps_6mm": 0,
+    "int_protrusions": 0,
+    "glazing_checked": 60,
+    "blocked_glazing": 0
+  },
+  "samples": {
+    "diff_6": [],
+    "cross_same_6": [],
+    "int_protrusions": [],
+    "blocked_glazing": []
+  }
+}

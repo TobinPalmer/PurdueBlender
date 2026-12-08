@@ -1,0 +1,93 @@
+{
+  "building_id": "massing_sigma_chi_fid828",
+  "rank": 176,
+  "building_name": "Sigma Chi Fraternity (Delta Delta Chapter)",
+  "address": "202 Littleton St, West Lafayette, IN 47906",
+  "revision": "revision_r01",
+  "builder": "Tobin Mac",
+  "blender_version": "5.3.0",
+  "asset_path": "modular/buildings/massing_sigma_chi_fid828.blend",
+  "builder_script": "modular/buildings/build_massing_sigma_chi_fid828_second_pass.py",
+  "baseline_backup": "audit/massing_sigma_chi_fid828/second_pass/baseline/baseline.blend",
+  "research_dossier": "research/second_pass/buildings/massing_sigma_chi_fid828/README.md",
+  "sources_dossier": "audit/massing_sigma_chi_fid828/second_pass/sources/README.md",
+  "audit_script": "audit/massing_sigma_chi_fid828/second_pass/revision_r01/audit_and_render.py",
+  "audit_report": "audit/massing_sigma_chi_fid828/second_pass/revision_r01/audit_report.json",
+  "asset_sha256": "68b47fa1af80c161a0c08cc2e65f55b0aa66f6b2098ce9a4c52b9d616426ac56",
+  "asset_size_bytes": 2204534,
+  "contract": {
+    "coordinate_space": "campus_world_coordinates",
+    "kind": "massing",
+    "scene": "Building_massing_sigma_chi_fid828",
+    "collection": "Asset_massing_sigma_chi_fid828",
+    "root_empty": "AssetRoot_massing_sigma_chi_fid828",
+    "root_location": [0.0, 0.0, 0.0]
+  },
+  "bounds": {
+    "min": [860.8812, -284.5264, 0.0],
+    "max": [900.4269, -250.9488, 16.96],
+    "size_m": [39.546, 33.578, 16.96],
+    "baseline_min": [860.896, -284.899, 0.0],
+    "baseline_max": [900.281, -249.516, 16.96]
+  },
+  "counts": {
+    "objects": 51,
+    "meshes": 6,
+    "lights": 44,
+    "cameras": 0,
+    "font_objects": 0,
+    "fonts": 0,
+    "stray_objects": 0,
+    "bad_lights": 0,
+    "verts": 73032,
+    "faces": 57663,
+    "materials": 56,
+    "packed_images": 3,
+    "unpacked_images": 0,
+    "external_libs": 0
+  },
+  "audit": {
+    "diff_mat_sat_overlaps_4mm": 0,
+    "diff_mat_sat_overlaps_6mm": 0,
+    "cross_obj_same_mat_sat_overlaps_4mm": 0,
+    "cross_obj_same_mat_sat_overlaps_6mm": 0,
+    "int_protrusions": 0,
+    "glazing_checked": 60,
+    "blocked_glazing": 0,
+    "all_gates_passed": true
+  },
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "METAL_GPU",
+    "denoiser": "OPENIMAGEDENOISE",
+    "samples": 48,
+    "resolution": [1280, 800],
+    "view_transform": "AgX"
+  },
+  "renders_exterior": [
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_01_front_west_elev.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_02_south_elev.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_03_east_rear_elev.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_04_north_elev.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_05_hero_sw_front.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_06_hero_nw_front.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_07_hero_se_courtyard.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_08_hero_ne_rear.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_09_portal_closeup.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_10_roof_dormer_close.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_exterior/ext_11_roof_top_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_plan_01_floor1.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_plan_02_floor2.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_plan_03_floor3.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_01_grand_foyer_stair.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_02_great_room_hearth.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_03_formal_dining.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_04_commercial_kitchen.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_05_chapter_library.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_06_brother_bedroom.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_07_upper_corridor.png",
+    "audit/massing_sigma_chi_fid828/second_pass/revision_r01/renders_interior/int_08_communal_bathroom.png"
+  ]
+}
