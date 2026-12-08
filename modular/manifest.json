@@ -23345,12 +23345,12 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -958.691772,
-          -883.960205
+          -958.6918,
+          -883.9602
         ],
         [
-          -289.77121,
-          -252.027695
+          -289.7712,
+          -252.0277
         ],
         [
           0.0,
@@ -133376,16 +133376,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -866.9352416992188,
-          -766.0626220703125
+          -866.9352,
+          -766.0626
         ],
         [
-          -171.6017608642578,
-          -70.37311553955078
+          -171.6018,
+          -70.3731
         ],
         [
-          -0.12999999523162842,
-          15.65999984741211
+          -0.13,
+          15.66
         ]
       ],
       "exterior_bounds_world_m": [
@@ -138302,16 +138302,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -830.5078125,
-          -785.8465576171875
+          -831.7303,
+          -785.9567
         ],
         [
-          -56.952415466308594,
-          -24.151199340820312
+          -56.6238,
+          -23.6828
         ],
         [
           0.0,
-          3.799999952316284
+          7.6
         ]
       ],
       "exterior_bounds_world_m": [
@@ -141620,16 +141620,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -140.94674682617188,
-          -98.65169525146484
+          -18.3322,
+          18.9867
         ],
         [
-          -1054.1470947265625,
-          -1033.5491943359375
+          -11.6856,
+          8.8758
         ],
         [
           0.0,
-          16.0
+          4.52
         ]
       ],
       "exterior_bounds_world_m": [
@@ -165467,16 +165467,16 @@
       "object_count": 110,
       "bounds_world_m": [
         [
-          -984.8778731384277,
-          -869.8849951782227
+          -984.8779,
+          -869.885
         ],
         [
-          -575.7030751037597,
-          -474.6011273193359
+          -575.7031,
+          -474.6011
         ],
         [
-          0.20000000298023224,
-          16.200000762939453
+          0.2,
+          16.2
         ]
       ],
       "accuracy_status": "Independently graded 8.0/10 and passed. Official GIS feature 604 shell is within 0.019 m of the footprint and master placement matches. Purdue photos support the broad bronze center, glazed wings, curved frontage, and entrance; exact facade dimensions, roof equipment, floor datums, and total height remain unverified. Source retrieval dates need completion. See audit/birck_nanotechnology_center_independent_grade/result.json.",
@@ -167616,16 +167616,16 @@
       "object_count": 8,
       "bounds_world_m": [
         [
-          -216.3061954440741,
-          -176.8075916232733
+          -216.3062,
+          -176.8076
         ],
         [
-          -1065.9059214974177,
-          -987.4019160652888
+          -1065.906,
+          -987.402
         ],
         [
-          0.05000000074505806,
-          17.723600387573242
+          0.05,
+          17.7236
         ]
       ],
       "accuracy_status": "Purdue GIS footprint/source identity and imagery evidence documented; remaining facade, height, interior and position limits are listed in audit/build_batch_a/animal_disease_diagnostic_laboratory_evidence.json",
@@ -168562,12 +168562,12 @@
       "object_count": 528,
       "bounds_world_m": [
         [
-          -842.8958287869001,
-          -805.2192121181989
+          -842.8958,
+          -805.2192
         ],
         [
-          -563.4664351645889,
-          -464.0994612876358
+          -563.4665,
+          -464.0995
         ],
         [
           0.0,
@@ -181979,16 +181979,16 @@
       "object_count": 597,
       "bounds_world_m": [
         [
-          860.89599609375,
-          900.2807006835938
+          860.8793,
+          900.4269
         ],
         [
-          -284.8992614746094,
-          -249.5157470703125
+          -284.5447,
+          -250.9303
         ],
         [
           0.0,
-          16.96000099182129
+          16.96
         ]
       ],
       "exterior_bounds_world_m": [

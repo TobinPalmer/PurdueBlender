@@ -1,0 +1,166 @@
+{
+  "building_id": "massing_smalley_center_1902608",
+  "rank": 162,
+  "official_code": "SMLY",
+  "official_name": "John C. Smalley Center for Housing & Food Service Administration",
+  "address": "1225 3rd Street, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_smalley_center_1902608.blend",
+  "collection": "Asset_massing_smalley_center_1902608",
+  "asset_sha256": "f8f489f9927f2bead74291b97d7e1301f5f35d52efdf4ad81b3435a9a53b63d5",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 524) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      524
+    ],
+    "legacy_feature_ids": []
+  },
+  "location_proxy_resolution": "Resolved: verified genuine John C. Smalley Center site at 1225 3rd St matching live Purdue GIS FID 524 (SMLY) and Esri z=19 aerial within 0.496m center err (E/N/S walls <=0.105m; W projecting canopy/dock -1.10m; rot_err +1.02 deg).",
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -831.7303,
+        -785.9567
+      ],
+      [
+        -56.6238,
+        -23.6828
+      ],
+      [
+        0.0,
+        7.6
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -831.551,
+        -786.043
+      ],
+      [
+        -56.509,
+        -23.777
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -808.797,
+      -40.143
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -830.4545,
+        -786.1482
+      ],
+      [
+        -56.4322,
+        -23.8744
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -808.3013,
+      -40.1533
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -807.8777,
+      -38.9179
+    ],
+    "gis_primary_area_m2": 1223.21,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -1.0965,
+      "dx_max": 0.1052,
+      "dy_min": -0.0768,
+      "dy_max": 0.0974
+    },
+    "wall_vs_gis_ref_center_err_m": 0.4958
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -831.7303,
+        -785.9567
+      ],
+      [
+        -56.6238,
+        -23.6828
+      ],
+      [
+        0.0,
+        7.6
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -831.551,
+        -786.043
+      ],
+      [
+        -56.509,
+        -23.777
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -808.797,
+      -40.143
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -830.4545,
+        -786.1482
+      ],
+      [
+        -56.4322,
+        -23.8744
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -808.3013,
+      -40.1533
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -807.8777,
+      -38.9179
+    ],
+    "gis_primary_area_m2": 1223.21,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -1.0965,
+      "dx_max": 0.1052,
+      "dy_min": -0.0768,
+      "dy_max": 0.0974
+    },
+    "wall_vs_gis_ref_center_err_m": 0.4958
+  },
+  "rotation_err_deg": 1.023,
+  "z_min_m": 0.0,
+  "z_max_m": 7.6,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All mesh geometry sits cleanly at Z_min=0.000 m (Z_max=7.600 m; note manifest.json had stale cached Z_max=3.8m from pass 1). Zero floating, zero sinking.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 4.067,
+      "min_road_dist_upper_m": 3.7,
+      "notes": "Zero road overlaps (confirmed standalone >=3.70m and master_snapshot.json 0.0 m2 overlap, min_road_distance_m=1.655m)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (0 building_overlaps in master_snapshot.json; Meredith Hall >14m south, Shreve Hall >80m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "master_sync_note": null,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_smalley_center_1902608/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_smalley_center_1902608/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

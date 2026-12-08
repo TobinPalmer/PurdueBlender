@@ -1,0 +1,131 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "rank": 172,
+  "name": "Bindley Bioscience Center (BIND)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/bindley_bioscience_center.blend",
+  "collection_name": "Asset_bindley_bioscience_center",
+  "asset_sha256": "661ae48a93f24dd40be36b6f7853dce006627483840b59637fec99b2374b7968",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 324,
+    "bldg_abbr": "BIND",
+    "building_name": "Bindley Bioscience Center",
+    "address": "1203 Mitch Daniels Blvd",
+    "gis_bbox_world_xy_m": [
+      [
+        -842.4218,
+        -805.7568
+      ],
+      [
+        -562.6972,
+        -464.0995
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -824.0893,
+      -513.3983
+    ],
+    "gis_heading_deg": 89.9
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_bindley_bioscience_center",
+    "library_filepath": "//modular\\buildings\\bindley_bioscience_center.blend",
+    "location_m": [
+      -825.9725,
+      -512.0083,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -824.0575,
+    -513.783
+  ],
+  "after_world_xy_centroid_m": [
+    -824.0575,
+    -513.783
+  ],
+  "before_world_bounds_m": [
+    [
+      -842.8958,
+      -805.2192
+    ],
+    [
+      -563.4665,
+      -464.0995
+    ],
+    [
+      0.0,
+      14.5
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -842.8958,
+      -805.2192
+    ],
+    [
+      -563.4664,
+      -464.0995
+    ],
+    [
+      0.0,
+      14.5
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -842.8958,
+      -805.2192
+    ],
+    [
+      -563.4664,
+      -464.0995
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.386,
+  "model_heading_deg": 89.9,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "z_max_m": 14.5,
+  "ground_elevation_notes": "All 528 meshes (BIND_ground_level_plinth, BIND_GIS_primary_shell, entry wall, curtain wall mullions) rest flush on Z = 0.0000 m; eye-level renders confirm clean Z=0.0 grounding with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 8.596,
+    "min_curb_dist_m": 8.419,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "aspire_building_c_adpc": 20.65,
+      "birck_nanotechnology_center": 27.44,
+      "mann_hall": 30.41,
+      "elevated_skybridge_connector_massing_house_941664819_9c60e13": 0.0
+    },
+    "neighbor_overlap": false,
+    "notes": "8.60m clear of road asphalt (8.42m curb) and completely clear of Aspire C (20.65m), Birck (27.44m W), and Mann Hall (30.41m E). The 23.5m2 overlap in master_snapshot with massing_house_941664819_9c60e13 is the real-life elevated pedestrian skybridge connecting Bindley and Birck visible on Esri aerial."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -825.9725,
+    -512.0083
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/bindley_bioscience_center/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/bindley_bioscience_center/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/bindley_bioscience_center/ground_elevation_check.png"
+  },
+  "notes": "BIND_GIS_primary_shell & plinth match live Purdue GIS FID 324 (BIND, 1203 Mitch Daniels Blvd) and Esri z18 aerial within 0.03m X / 0.39m total center (due to south entry canopy projection), rot_err=0.00 deg, Z_min=0.000 m flush via live Placement_bindley_bioscience_center=(-825.9725, -512.0083, 0.0). No geometry or manifest changes required."
+}

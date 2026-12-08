@@ -1,0 +1,168 @@
+{
+  "building_id": "massing_meredith_hall_4bb4188",
+  "rank": 164,
+  "official_code": "MRDH",
+  "official_name": "Virginia C. Meredith Residence Hall",
+  "address": "201 N Martin Jischke Drive, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_meredith_hall_4bb4188.blend",
+  "collection": "Asset_massing_meredith_hall_4bb4188",
+  "asset_sha256": "12d7a618b0665db8b1e946789a20c79db59bcb84a284872025b6eec6cdb51bc6",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 581, legacy FID 253) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      581
+    ],
+    "legacy_feature_ids": [
+      253
+    ]
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -866.9352,
+        -766.0626
+      ],
+      [
+        -171.6018,
+        -70.3731
+      ],
+      [
+        -0.13,
+        15.66
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -866.722,
+        -766.276
+      ],
+      [
+        -171.389,
+        -70.586
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -816.499,
+      -120.9875
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -866.7221,
+        -766.2762
+      ],
+      [
+        -171.3895,
+        -70.5856
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -816.4991,
+      -120.9875
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -816.1451,
+      -120.9418
+    ],
+    "gis_primary_area_m2": 3810.57,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0001,
+      "dx_max": 0.0002,
+      "dy_min": 0.0005,
+      "dy_max": -0.0004
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0001
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -866.9352,
+        -766.0626
+      ],
+      [
+        -171.6018,
+        -70.3731
+      ],
+      [
+        -0.13,
+        15.66
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -866.722,
+        -766.276
+      ],
+      [
+        -171.389,
+        -70.586
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -816.499,
+      -120.9875
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -866.7221,
+        -766.2762
+      ],
+      [
+        -171.3895,
+        -70.5856
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -816.4991,
+      -120.9875
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -816.1451,
+      -120.9418
+    ],
+    "gis_primary_area_m2": 3810.57,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0001,
+      "dx_max": 0.0002,
+      "dy_min": 0.0005,
+      "dy_max": -0.0004
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0001
+  },
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.13,
+  "z_max_m": 15.66,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "Exterior structural walls sit flush at Z=0.000 m with intentional foundation skirt extending to Z_min=-0.130 m (Z_max=15.660 m). Zero floating, zero unintended sinking.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 5.829,
+      "min_road_dist_upper_m": 5.91,
+      "notes": "Zero real road overlaps. Actual X-shaped walls clear all roads by >=5.83m (master_snapshot.json 218.6 m2 flag was a convex-hull artifact bridging across Meredith Hall's four open X-wing courtyards)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (0 building_overlaps in master_snapshot.json; Smalley Center >14m north, Meredith South >15m south)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "master_sync_note": null,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_meredith_hall_4bb4188/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_meredith_hall_4bb4188/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

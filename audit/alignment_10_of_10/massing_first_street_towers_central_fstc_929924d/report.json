@@ -1,0 +1,168 @@
+{
+  "building_id": "massing_first_street_towers_central_fstc_929924d",
+  "rank": 174,
+  "official_code": "FSTC",
+  "official_name": "First Street Towers, Central",
+  "address": "1250 1st Street, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_first_street_towers_central_fstc_929924d.blend",
+  "collection": "Asset_massing_first_street_towers_central_fstc_929924d",
+  "asset_sha256": "8c8930544d517f572d4ea1e405cb0a35abc028cd40835ed9706ee7f8f1dd5b76",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 452, legacy FID 664) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      452
+    ],
+    "legacy_feature_ids": [
+      664
+    ]
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -958.6918,
+        -883.9602
+      ],
+      [
+        -289.7712,
+        -252.0277
+      ],
+      [
+        0.0,
+        24.68
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -958.519,
+        -884.133
+      ],
+      [
+        -289.599,
+        -252.2
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -921.326,
+      -270.8995
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -958.4742,
+        -884.1778
+      ],
+      [
+        -289.5536,
+        -252.2451
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -921.326,
+      -270.8994
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -921.3554,
+      -273.1134
+    ],
+    "gis_primary_area_m2": 1481.18,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0448,
+      "dx_max": 0.0448,
+      "dy_min": -0.0454,
+      "dy_max": 0.0451
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0001
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -958.6918,
+        -883.9602
+      ],
+      [
+        -289.7712,
+        -252.0277
+      ],
+      [
+        0.0,
+        24.68
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -958.519,
+        -884.133
+      ],
+      [
+        -289.599,
+        -252.2
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -921.326,
+      -270.8995
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -958.4742,
+        -884.1778
+      ],
+      [
+        -289.5536,
+        -252.2451
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -921.326,
+      -270.8994
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -921.3554,
+      -273.1134
+    ],
+    "gis_primary_area_m2": 1481.18,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0448,
+      "dx_max": 0.0448,
+      "dy_min": -0.0454,
+      "dy_max": 0.0451
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0001
+  },
+  "rotation_err_deg": 0.027,
+  "z_min_m": 0.0,
+  "z_max_m": 24.68,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All mesh geometry sits cleanly at Z_min=0.000 m (Z_max=24.680 m). Zero floating, zero sinking. Note: two non-collection helper objects ('FSTC evidence camera', 'FSTC soft daylight') sit outside Asset_massing_first_street_towers_central_fstc_929924d and are not linked into master.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 23.324,
+      "min_road_dist_upper_m": 23.324,
+      "notes": "Zero road overlaps (>=23.32m clear; master_snapshot.json 0.0 m2 overlap)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (0 building_overlaps in master_snapshot.json; FSTE >8m east, FSTW >9m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "master_sync_note": null,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_first_street_towers_central_fstc_929924d/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_first_street_towers_central_fstc_929924d/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

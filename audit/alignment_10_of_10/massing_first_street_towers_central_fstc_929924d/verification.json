@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_first_street_towers_central_fstc_929924d",
+  "rank": 174,
+  "verifier": "verifier-2",
+  "asset_sha256": "8c8930544d517f572d4ea1e405cb0a35abc028cd40835ed9706ee7f8f1dd5b76",
+  "passed": true,
+  "xy_error_m": 0.0001,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 452 (FSTC, 1250 1st St) & Esri z19 aerial; wall center err 0.0001m (GIS vert med 0.082m), rot 0.00 deg, flush Z=0.00m, roads >=23.3m clear, zero neighbor overlaps (FSTE >8m E, FSTW >9m W). Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_first_street_towers_central_fstc_929924d",
+      "standalone_world_bounds_x": [-958.6918, -883.9602],
+      "standalone_world_bounds_y": [-289.7712, -252.0277],
+      "standalone_bounds_z": [0.0, 24.68],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_flags": [],
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "fid": 452,
+      "bldg_abbr": "FSTC",
+      "address": "1250 1st Street",
+      "gis_bbox_x": [-958.4742, -884.1778],
+      "gis_bbox_y": [-289.5536, -252.2451],
+      "wall_slice_p50_dist_to_gis_m": 0.115,
+      "wall_slice_p90_dist_to_gis_m": 0.3,
+      "gis_verts_median_dist_to_wall_m": 0.082,
+      "heading_obb_delta_deg": 0.0
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms North and South facades meet Z=0.0 flush.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: zero road polygons within 20m (>=23.3m clear); zero building overlaps."
+  }
+}

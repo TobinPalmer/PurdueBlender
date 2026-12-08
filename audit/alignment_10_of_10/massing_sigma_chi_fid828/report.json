@@ -1,0 +1,169 @@
+{
+  "building_id": "massing_sigma_chi_fid828",
+  "rank": 176,
+  "official_code": "SOSC",
+  "official_name": "Sigma Chi Fraternity (Delta Delta Chapter)",
+  "address": "202 Littleton Street, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_sigma_chi_fid828.blend",
+  "collection": "Asset_massing_sigma_chi_fid828",
+  "asset_sha256": "c6a577a02625a044a8b30f58a50ad51302491be69c2467f231e851bb499e8967",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 778, legacy FID 828) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      778
+    ],
+    "legacy_feature_ids": [
+      828
+    ]
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        860.8793,
+        900.4269
+      ],
+      [
+        -284.5447,
+        -250.9303
+      ],
+      [
+        0.0,
+        16.96
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        861.36,
+        899.882
+      ],
+      [
+        -284.009,
+        -251.459
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      880.621,
+      -267.734
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        861.3872,
+        899.8546
+      ],
+      [
+        -283.9963,
+        -251.4737
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      880.6209,
+      -267.735
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      878.0843,
+      -266.7042
+    ],
+    "gis_primary_area_m2": 535.21,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0272,
+      "dx_max": 0.0274,
+      "dy_min": -0.0127,
+      "dy_max": 0.0147
+    },
+    "wall_vs_gis_ref_center_err_m": 0.001
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        860.8793,
+        900.4269
+      ],
+      [
+        -284.5447,
+        -250.9303
+      ],
+      [
+        0.0,
+        16.96
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        861.36,
+        899.882
+      ],
+      [
+        -284.009,
+        -251.459
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      880.621,
+      -267.734
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        861.3872,
+        899.8546
+      ],
+      [
+        -283.9963,
+        -251.4737
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      880.6209,
+      -267.735
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      878.0843,
+      -266.7042
+    ],
+    "gis_primary_area_m2": 535.21,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0272,
+      "dx_max": 0.0274,
+      "dy_min": -0.0127,
+      "dy_max": 0.0147
+    },
+    "wall_vs_gis_ref_center_err_m": 0.001
+  },
+  "rotation_err_deg": -0.135,
+  "z_min_m": 0.0,
+  "z_max_m": 16.96,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "Updated 5.29 MB 10/10 asset (SHA c6a577a02625...) sits cleanly at Z_min=0.000 m (Z_max=16.960 m) per campus Z=0.00m authoring contract. Zero floating, zero sinking (note campus_site terrain slopes down the Wabash bluff to Z=-3.3..-3.9m at X=880).",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 15.0,
+      "min_road_dist_upper_m": 15.0,
+      "notes": "Zero road overlaps. Clears Littleton St (west) and surrounding drives cleanly on Esri z=19 aerial (campus_site road mesh clears completely)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighboring buildings (Gemini >31m SW, Phi Kappa Sigma >32m N)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "master_sync_note": "Verified via read-only zstd inspection of purdue_campus_master.blend: massing_sigma_chi_fid828 linked=True. Already linked in purdue_campus_master.blend as direct world-space library; since the 5.29 MB 10/10 .blend (SHA c6a577a02625a044a8b30f58a50ad51302491be69c2467f231e851bb499e8967) replaced the old 338 KB massing in-place on disk, @integrator should fresh-open verify master & refresh manifest.json sha256/bounds.",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_sigma_chi_fid828/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_sigma_chi_fid828/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed",
+  "master_linked": true
+}

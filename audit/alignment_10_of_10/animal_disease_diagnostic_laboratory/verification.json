@@ -1,0 +1,43 @@
+{
+  "building_id": "animal_disease_diagnostic_laboratory",
+  "rank": 168,
+  "verifier": "verifier-1",
+  "asset_sha256": "38deaf1bf061ed5477a1a33df7d1a4f7d371311c573ae034fbae3d761f025262",
+  "passed": true,
+  "xy_error_m": 0.003,
+  "rotation_err_deg": 0.004,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED +0.05m plinth gap: lowered all 8 objects by dZ=-0.05m inside animal_disease_diagnostic_laboratory.blend -> fresh-open verified Z=[0.0000, 17.6736]m flush. Matches Purdue GIS FID 241/555 (ADDL, 406 S University St) & Esri aerial (Z=2m/5m err 0.003m, 100% <=0.30m, rot 0.00 deg), roads >=3.26m & neighbors >=18.8m clear. Placement (-196.356, -1028.367) verified; refresh manifest.json z_min/z_max.",
+  "findings": {
+    "collection_verified": "Asset_animal_disease_diagnostic_laboratory",
+    "mesh_object_count": 7,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -196.355972,
+      -1028.366577,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 4.6e-05,
+    "fix_verified_fresh_open": true,
+    "evaluated_world_bounds_m": [
+      [
+        -216.3062,
+        -176.8076
+      ],
+      [
+        -1065.906,
+        -987.402
+      ],
+      [
+        0.0,
+        17.6736
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 3.26,
+    "integrator_action_required": "Refresh manifest.json cached z_min/z_max (0.05..17.72 -> 0.0..17.67) and fresh-open verify master.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; walls lock onto GIS/aerial and plinth sits dead-flush at Z=0.0."
+  }
+}

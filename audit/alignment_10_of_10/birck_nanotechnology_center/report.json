@@ -1,0 +1,134 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "rank": 166,
+  "name": "Birck Nanotechnology Center (BRK)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/birck_nanotechnology_center.blend",
+  "collection_name": "Asset_birck_nanotechnology_center",
+  "asset_sha256": "18531352028693407d189bb2c6f3875acc41db58603a456d46d410e5199949e7",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 322,
+    "bldg_abbr": "BRK",
+    "building_name": "Birck Nanotechnology Center",
+    "address": "1205 Mitch Daniels Blvd",
+    "gis_bbox_world_xy_m": [
+      [
+        -984.7506,
+        -870.0118
+      ],
+      [
+        -575.596,
+        -474.6013
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -927.3812,
+      -525.0987
+    ],
+    "gis_heading_deg": 89.9
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_birck_nanotechnology_center",
+    "library_filepath": "//modular\\buildings\\birck_nanotechnology_center.blend",
+    "location_m": [
+      -927.154,
+      -525.43,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -927.3814,
+    -525.1521
+  ],
+  "after_world_xy_centroid_m": [
+    -927.3814,
+    -525.1521
+  ],
+  "before_world_bounds_m": [
+    [
+      -984.8779,
+      -869.885
+    ],
+    [
+      -575.7031,
+      -474.6011
+    ],
+    [
+      0.2,
+      16.2
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -984.8779,
+      -869.885
+    ],
+    [
+      -575.703,
+      -474.6011
+    ],
+    [
+      0.0,
+      16.0
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -984.87,
+      -869.9
+    ],
+    [
+      -575.19,
+      -475.2
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.096,
+  "model_heading_deg": 90.07,
+  "rotation_err_deg": 0.172,
+  "z_min_m": 0.0,
+  "z_max_m": 16.0,
+  "ground_elevation_notes": "FIXED: Was floating +0.200 m above grade (z_min=+0.20m in build script). Shifted all 110 objects in Asset_birck_nanotechnology_center cleanly by dZ = -0.200000 m, saved, and fresh-reopen verified Z_min = 0.0000 m, Z_max = 16.0000 m. Eye-level renders confirm flush Z=0.0 contact across all facades.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 0.017,
+    "min_curb_dist_m": 0.23,
+    "min_bike_lane_dist_m": 30.92,
+    "road_overlap": false,
+    "site_road_context_note": "Zero actual wall overlap with road asphalt (ov_pts=0, min_dist=0.017m at south loading/service drive stubs; master_snapshot 26.38m2 flag was a convex-hull artifact across the stepped south recess).",
+    "neighbor_clearances_m": {
+      "aspire_building_b_adpb": 18.39,
+      "bindley_bioscience_center": 27.68,
+      "elevated_skybridge_connector_massing_house_941664819_9c60e13": 0.0
+    },
+    "neighbor_overlap": false,
+    "notes": "Cleanly clears Aspire B (18.39m N) and Bindley (27.68m E). The 14.1m2 overlap in master_snapshot with massing_house_941664819_9c60e13 (X=[-876.1,-837.0], Y=[-525.7,-521.6]) is the real-life elevated pedestrian skybridge connecting Birck and Bindley visible on Esri aerial."
+  },
+  "fixes_applied": [
+    "Lowered all 110 objects in Asset_birck_nanotechnology_center by dZ = -0.200000 m inside modular/buildings/birck_nanotechnology_center.blend to fix +0.20 m floating elevation error; saved and fresh-reopen verified Z = [0.0000, 16.0000] m with exact collection name and local XY preserved."
+  ],
+  "proposed_manifest_xy": [
+    -927.154,
+    -525.43
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "fixed_and_reopen_verified",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/birck_nanotechnology_center/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/birck_nanotechnology_center/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/birck_nanotechnology_center/ground_elevation_check.png"
+  },
+  "notes": "FIXED +0.20m floating error inside modular/buildings/birck_nanotechnology_center.blend -> now Z_min=0.0000m flush. Structural walls match live Purdue GIS FID 322 (BRK, 1205 Mitch Daniels Blvd) within 0.096m and +0.172 deg via live Placement_birck_nanotechnology_center=(-927.154, -525.430, 0.0). No manifest XY change required (refresh cached z_min/z_max in manifest.json)."
+}

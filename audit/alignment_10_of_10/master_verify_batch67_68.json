@@ -1,0 +1,185 @@
+{
+  "verification": {
+    "status": "PASS",
+    "date": "2026-12-08",
+    "blender_version": "5.3.0",
+    "asset_count": 1994,
+    "building_count": 1993,
+    "detailed_asset_count": 110,
+    "master_placement_markers": 110,
+    "library_count": 837,
+    "missing_library_count": 0,
+    "verified_10_of_10_integrated_count": 76,
+    "pgsc_garage_master_override": {
+      "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
+      "status": "PASS"
+    },
+    "errors": []
+  },
+  "checked": {
+    "massing_smalley_center_1902608": {
+      "collection": "Asset_massing_smalley_center_1902608",
+      "library_filepath": "//modular\\buildings\\massing_smalley_center_1902608.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -831.7303,
+          -785.9567
+        ],
+        [
+          -56.6238,
+          -23.6828
+        ],
+        [
+          0.0,
+          7.6
+        ]
+      ]
+    },
+    "massing_meredith_hall_4bb4188": {
+      "collection": "Asset_massing_meredith_hall_4bb4188",
+      "library_filepath": "//modular\\buildings\\massing_meredith_hall_4bb4188.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -866.9352,
+          -766.0626
+        ],
+        [
+          -171.6018,
+          -70.3731
+        ],
+        [
+          -0.13,
+          15.66
+        ]
+      ]
+    },
+    "birck_nanotechnology_center": {
+      "collection": "Asset_birck_nanotechnology_center",
+      "library_filepath": "//modular\\buildings\\birck_nanotechnology_center.blend",
+      "marker_loc": [
+        -927.154,
+        -525.43,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -984.8779,
+          -869.885
+        ],
+        [
+          -575.7031,
+          -474.6011
+        ],
+        [
+          0.0,
+          16.0
+        ]
+      ]
+    },
+    "animal_disease_diagnostic_laboratory": {
+      "collection": "Asset_animal_disease_diagnostic_laboratory",
+      "library_filepath": "//modular\\buildings\\animal_disease_diagnostic_laboratory.blend",
+      "marker_loc": [
+        -196.356,
+        -1028.3666,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -216.3062,
+          -176.8076
+        ],
+        [
+          -1065.906,
+          -987.402
+        ],
+        [
+          0.0,
+          17.6736
+        ]
+      ]
+    },
+    "massing_veterinary_medicine_isolation_facility_66d1305": {
+      "collection": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+      "library_filepath": "//modular\\buildings\\massing_veterinary_medicine_isolation_facility_66d1305.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -138.3575,
+          -101.0387
+        ],
+        [
+          -1054.0372,
+          -1033.4757
+        ],
+        [
+          0.0,
+          4.52
+        ]
+      ]
+    },
+    "bindley_bioscience_center": {
+      "collection": "Asset_bindley_bioscience_center",
+      "library_filepath": "//modular\\buildings\\bindley_bioscience_center.blend",
+      "marker_loc": [
+        -825.9725,
+        -512.0083,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -842.8958,
+          -805.2192
+        ],
+        [
+          -563.4665,
+          -464.0995
+        ],
+        [
+          0.0,
+          14.5
+        ]
+      ]
+    },
+    "massing_first_street_towers_central_fstc_929924d": {
+      "collection": "Asset_massing_first_street_towers_central_fstc_929924d",
+      "library_filepath": "//modular\\buildings\\massing_first_street_towers_central_fstc_929924d.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -958.6918,
+          -883.9602
+        ],
+        [
+          -289.7712,
+          -252.0277
+        ],
+        [
+          0.0,
+          24.68
+        ]
+      ]
+    },
+    "massing_sigma_chi_fid828": {
+      "collection": "Asset_massing_sigma_chi_fid828",
+      "library_filepath": "//modular\\buildings\\massing_sigma_chi_fid828.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          860.8793,
+          900.4269
+        ],
+        [
+          -284.5447,
+          -250.9303
+        ],
+        [
+          0.0,
+          16.96
+        ]
+      ]
+    }
+  }
+}
