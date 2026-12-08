@@ -224,3 +224,33 @@ Only in the main builder so far (REV 'r02'). Findings from the r01 review are ad
 - **Scene engine:** set to Cycles with the CPU device. The scene was still EEVEE, inherited from the baseline;
   headless EEVEE crashes on this machine (brief section 4). Renders are not affected, because `sp_render.py` sets
   its own engine.
+- **Paired-window centre strip and frames (all `pair` windows, F1 and F2):**
+  - Centre strip goes from 0.16 to 0.36 m, outer sash frame from 0.065 to 0.11 m (`KIND`, `MAIN_BW`). Single and
+    narrow-pair windows get the same 0.11 m frame.
+  - Method: S07 grey-level profiles across the E1 window (north of the portal), averaged over rows 296–306 (F1) and
+    60–70 (F2). Dark/bright transitions at F1: frame 468.5–473.5, glass 473.5–521.5, strip 521.5–538.5,
+    glass 539–586.5, frame plus north reveal 587–595.5 px. The strip is 17 px of 127 px (0.134 of the width) at F1
+    and 17 of 124.5 px (0.137) at F2, so 0.37 m at the 2.75 m width; the left frame is 5 px (0.11 m).
+  - Rails were checked on the same window (column 545–580, rows 170–340): upper rail at 0.62 and lower rail at
+    0.33 of the frame height, 2–3 px thick. They match r01 (0.62 / 0.31), so they are unchanged.
+  - Side note for research request 3(a): the right-hand 8.5 px includes about 3.5 px of visible reveal, so the
+    frame-to-frame opening may be closer to 2.67 m than 2.75 m. The width is unchanged until research answers.
+- **Glass:** more reflective and lighter (Fresnel IOR 2.1 to 3.0, metallic base colour (0.80, 0.88, 0.95),
+  transparent tint (0.50, 0.55, 0.58) to (0.80, 0.84, 0.86)).
+  - Method: r01 matched renders V03/V07/V08 show every pane near-black (sRGB about 52–62). In S03, S07 and S08 the
+    unobstructed panes read light (S07 grey level 150–200 against brick at about 50, from the profiles above).
+  - `sp_render` lights with a uniform sky at strength 0.6, so a physical 4–8 % reflection reads as black. This is a
+    look match under the review lighting, not a measured reflectance.
+- **Blinds:** cream blinds are more frequent and the logic changes. Per sash column:
+  - 12 % full height;
+  - otherwise 40 % get an upper-sash shade, either at the meeting rail or part-way down from the head;
+  - independently, 30 % get a lower blind of varied height.
+  - The sheets do not overlap. r01 had 30 % lower and 8 % full, seen through a 0.5 tint, so they barely showed.
+  - Evidence: dossier materials table ("off-white / cream interior roller blinds pulled to varied heights", S04,
+    S07, S08). S07 E1 F1 has shaded upper panes, and S08/S03 show white blinds in many sashes.
+- **Roof colour:** standing-seam base colour (0.40, 0.125, 0.085) becomes (0.48, 0.15, 0.10), which is the
+  dossier's sunlit sRGB #B86B58 converted to linear.
+  - Method: r01 V03 roof median sRGB (111, 79, 77) against S03 (224, 180, 175) over the same box
+    (x 560–640, y 118–148 at 1000 px). Part of the gap is lighting: `sp_render`'s sun stands south-east at 40°
+    elevation, so the north slope gets cos ≈ 0.12, while the May-noon sun in S03 gives about 0.45.
+  - The base colour moves only to the dossier value. It is not pushed to the photo brightness.

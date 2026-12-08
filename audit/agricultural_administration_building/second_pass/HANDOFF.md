@@ -1,6 +1,31 @@
 # AGAD second pass: handoff (Opus modeler 85b3a03a)
 
-Updated 2026-12-07 20:02 EST. Read this file and `status.json` to resume after a restart.
+Updated 2026-12-07 20:27 EST. Read this file and `status.json` to resume after a restart.
+
+## PAUSED (20:26 EST, coordinator request: user asked to halve running agents)
+- **r01 chain A is still running and allowed to finish** (task-1338, run_blender pid 37248, Blender pid 29112).
+  - Build, cache copy and matched V03/V07/V08/V09 are done.
+  - Review views N/S/E/W/NE/NW/SE have been rendering into `r01/` since 20:18:01.
+  - If it dies before the `review_views_A` step is recorded, do NOT rerun part A as it is: it rebuilds and re-saves the asset. Render the missing views from the cache copy `assets/r01_f5375efb4b13.blend` instead. That needs a small part-A-views-only option in `agad_chain.py`; it does not exist yet.
+- **r01 chain B was KILLED by me at about 20:22** (coordinator: cancel queued jobs). Re-queue it on resume:
+  `python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python "<abs>/audit/agricultural_administration_building/second_pass/tools/agad_chain.py" -- r01 B`
+  - The wrapper output showed only queue lines. The Blender log `.git/next30/logs/blender_agricultural_administration_building_20261207_195912_21940.log` shows it had a slot from 20:17:58 and saved baseline `eye_east` at about 20:21. That file is in `baseline_next30/_eye_ew/` and was not moved up, so the re-run renders eye_east and eye_west again.
+  - The stale `r01/chain_B_progress.json` (steps []) was deleted.
+- **r02 WIP** is in the main builder and committed for the pause. It is not frozen and has not had a dry run; AST OK.
+  - Pair centre strip 0.36 m and main-window frames 0.11 m.
+  - Lighter, more reflective glass.
+  - More cream blinds.
+  - Roof base colour set to the dossier value.
+  - Scene engine Cycles.
+  - Method and evidence: `change_log.md`, section r02.
+- **Research:** request 3 (a)(b)(c) has been open since 19:45. Addenda (a+) (S07 opening about 2.64–2.67 m frame to frame, centre strip 0.36) and (d) (cornice colour) were sent at 20:17. No reply yet.
+  - My S09 check after sending (d): the sunlit cornice reads pale (S09 median sRGB 167, 176, 185 against r01 V09 97, 101, 102). So the dark S03 cornice is probably shade, and #C2BEB4 stays unless research says otherwise.
+- **Resume order:**
+  1. Chain A: errors [] and 7 PNGs in `r01/`. Commit them with `chain_A_progress.json`.
+  2. Re-queue chain B.
+  3. When it finishes: view the outputs, run `make_sheets.py r01 --prev baseline`, update change_log r01, set status `in_review`, commit.
+  4. Start the primary review of r01 with `make_review_prompt.py`.
+  5. Build r02: fold in the review findings and research answers, express dry run of the main builder, freeze `_r02.py` with a pin, run the dry runs, then queue chains A and B.
 
 ## Where things are
 - **Builder:** `modular/buildings/build_agricultural_administration_building_second_pass.py`.
@@ -22,11 +47,10 @@ Updated 2026-12-07 20:02 EST. Read this file and `status.json` to resume after a
 - **Change log:** `second_pass/change_log.md` (baseline + r01; r01 asset SHA filled after chain A).
 
 ## Queue (main lane)
-- r01 chain A (task 1338) started 19:59:02 EST; build done, renders running. r01 chain B (task 1339) queued 19:59, position 1 of 1 at 20:00.
-- If a restart kills them: re-queue only the parts whose outputs are missing. Chain B needs `r01/build_record.json` plus the matching cache copy (both exist now). Chain A would rebuild and re-save; the builder opens the existing asset, so re-check the asset sha afterwards.
+- See PAUSED above. Chain B needs `r01/build_record.json` plus the matching cache copy (both exist).
 
 ## Research requests open
-- Request 3 (~19:45 EST): (a) pair/npair/single/basement-wide widths, (b) V07 refit. Addendum (c) (19:52): S03 E07 bay spacing vs the V03 fit.
+- Request 3 (~19:45 EST): (a) pair/npair/single/basement-wide widths, (b) V07 refit. Addendum (c) (19:52): S03 E07 bay spacing vs the V03 fit. Addenda (a+) and (d) at 20:17.
 
 ## Decisions in r01 (research answer 2, commits 1bedff0d / 52e50fce)
 - **Global datum:**
@@ -55,5 +79,6 @@ Updated 2026-12-07 20:02 EST. Read this file and `status.json` to resume after a
 - **Terrace and porch walls** now start at Z_BASE, so there is no coplanar overlap with the shell top.
 
 ## Open
-- **After chain A:** run `fresh_open_check` and `inspect_detail` (express), look at the renders, commit, then write the comparison sheets.
-- **Then:** change_log r01, comparison and contact sheets, the primary reviewer (`review_r01/`).
+- `fresh_open_check` and `inspect_detail` for r01 are done (1d8535c2).
+- Matched renders V03/V07/V08/V09 have been looked at. Gaps against the photos: roof darker and browner, glass near-black, pair centre strip too narrow. All three are addressed in the r02 WIP.
+- Next: the resume order above.

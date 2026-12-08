@@ -3,6 +3,12 @@
  "dry": false,
  "errors": [],
  "part": "A",
+ "renders": [
+  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V03.png",
+  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V07.png",
+  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V08.png",
+  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V09.png"
+ ],
  "rev": "r01",
  "started": "2026-12-07T19:59:32",
  "steps": [
@@ -16,7 +22,19 @@
    "seconds": 16.6,
    "start": "19:59:32",
    "step": "build"
+  },
+  {
+   "ok": true,
+   "result": {
+    "S03": "render_V03.png",
+    "S07": "render_V07.png",
+    "S08": "render_V08.png",
+    "S09": "render_V09.png"
+   },
+   "seconds": 1092.8,
+   "start": "19:59:49",
+   "step": "matched_cameras"
   }
  ],
- "updated": "2026-12-07T19:59:49"
+ "updated": "2026-12-07T20:18:01"
 }

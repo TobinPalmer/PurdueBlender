@@ -39,13 +39,13 @@
   ],
   "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba"
  },
- "phase": "rendering",
+ "phase": "paused",
  "current_revision": "r01",
  "current_asset_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
  "r01_builder_sha256": "7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b",
  "pending_jobs": [
-  "r01 chain A (main lane, task started 19:59:02 EST after the 19:53 server restart): build done 19:59:49 (asset sha256 f5375efb4b13..., builder 7237d468..., 20 objects, cache copy assets/r01_f5375efb4b13.blend, r01/build_record.json); then 4 fitted reference cameras and review views north/south/east/west/NE/NW/SE",
-  "r01 chain B (main lane, queued 19:59 EST, queue position 1 of 1 at 20:00): baseline eye_east/eye_west, then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy"
+  "r01 chain A (main lane, task-1338, run_blender pid 37248, Blender pid 29112): build 19:59:49, matched V03/V07/V08/V09 done 20:18:01, review views N/S/E/W/NE/NW/SE rendering since 20:18:01; allowed to finish during the pause. If it dies before review_views_A completes, do NOT rerun part A as is (it rebuilds and re-saves the asset); render the missing views from the cache copy instead",
+  "r01 chain B: KILLED by the modeler at ~20:22 EST for the pause (coordinator: cancel queued jobs). The wrapper log showed only queue lines, but the Blender log (.git/next30/logs/blender_agricultural_administration_building_20261207_195912_21940.log) shows it got a slot at 20:17:58 and saved baseline eye_east at ~20:21 (baseline_next30/_eye_ew/, not moved up); so it was already rendering when killed. RE-QUEUE ON RESUME: run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python <abs agad_chain.py> -- r01 B"
  ],
  "builder_dry_runs": [
   "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
@@ -59,7 +59,8 @@
   "UPDATE 8441666b received 19:05 EST: wing blocks 15.85 confirmed (S09 15.85-15.90, S03 15.95); V09 camera refit with no horizontal offset (overlay checked by the modeler 19:07 EST)",
   "NOTE sent 19:12 EST: research camera fits use u = k*x/d + shift; Blender lens shift has the opposite sign (tools/probe_shift_sign.py); agad_chain.py negates unless fit.shift_convention == blender",
   "REQUEST 3 sent ~19:45 EST: (a) WIN_PAIR width (modeler S07 pixel scale 2.76 +/- 0.05 m; README 2.59 was never rescaled to the 3.32 m F1) and whether NPAIR/SINGLE/BSMT_ARCH_WIDE need the same, (b) V07 refit with control points across E10 (the current fit puts the camera ~6 m south of the portal axis)",
-  "ADDENDUM 3(c) sent 19:52 EST: S03 east hyphen E07 - photo bay spacing 104 px vs model 88.75 px through V03; asks for V03 local-scale check, E07/E03 bay X re-measure, refit if needed"
+  "ADDENDUM 3(c) sent 19:52 EST: S03 east hyphen E07 - photo bay spacing 104 px vs model 88.75 px through V03; asks for V03 local-scale check, E07/E03 bay X re-measure, refit if needed",
+  "ADDENDA sent 20:17 EST: (a+) S07 E1 profile - frame-to-frame opening ~2.64-2.67 m (the 2.75 includes ~3.5 px of north reveal), centre strip ~0.36-0.37 m; (d) cornice colour (S03 shaded crown reads ~sRGB 68 vs dossier #C2BEB4; S09 sunlit reads pale) - no change until answered. No research reply since 19:45 EST"
  ],
  "reviews": [],
  "best_score": null,
@@ -70,12 +71,18 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-08T01:00:41Z",
+ "updated_at": "2026-12-08T01:25:09Z",
  "chain_fixes": [
   "19:11 EST agad_chain.py matched(): Blender camera shift = -fit shift (proof: tools/probe_shift_sign.py express job, cache tmp/probe_shift_sign.json); chain A dry rerun (pin bd7c13b3) errors [] with blender_shift_xy recorded"
  ],
  "restarts": [
   "17:10 EST server restart: coordinator committed WIP 4ffc2be0; jobs re-queued 17:35",
   "19:53 EST server restart cancelled both r01 jobs before chain A started; r01 re-frozen 19:59 EST with the r02 WIP of edef91d1 (pair windows 2.75 m, uneven F2 sills); old frozen sha bd7c13b3 never built"
- ]
+ ],
+ "paused": {
+  "at": "2026-12-07T20:26 EST",
+  "by": "coordinator caedf53d (user request to halve running agents), messages 01:21Z and 01:23Z",
+  "resume_point": "see HANDOFF.md section PAUSED: (1) confirm r01 chain A finished (7 review views) and commit; (2) re-queue r01 chain B; (3) sheets + change_log + primary review r01; (4) r02 from the committed main-builder WIP plus review and research answers"
+ },
+ "r02_wip": "main builder, committed for the pause, not frozen, no dry run yet: REV r02; scene engine Cycles/CPU; pair centre strip 0.16->0.36 and main-window frames 0.065->0.11 (S07 profiles); glass Fresnel IOR 2.1->3.0, tint 0.5->0.8; cream blinds more frequent (non-overlapping); roof base colour (0.40,0.125,0.085)->(0.48,0.15,0.10) (dossier #B86B58). Details: change_log r02"
 }

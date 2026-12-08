@@ -237,14 +237,16 @@ def mat_glass(name):
     for nd in list(nt.nodes):
         nt.nodes.remove(nd)
     out = nt.nodes.new('ShaderNodeOutputMaterial')
+    # r02: lighter transmission (blinds behind the glass read, S07/S08) and a stronger blue-grey reflection
+    # (unobstructed panes read light in S03/S07/S08; sp_render's sky is dim, so IOR 2.1 read near-black)
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
-    tr.inputs['Color'].default_value = (0.50, 0.55, 0.58, 1)
+    tr.inputs['Color'].default_value = (0.80, 0.84, 0.86, 1)
     gl = nt.nodes.new('ShaderNodeBsdfPrincipled')
-    gl.inputs['Base Color'].default_value = (0.92, 0.95, 0.98, 1)
+    gl.inputs['Base Color'].default_value = (0.80, 0.88, 0.95, 1)
     gl.inputs['Metallic'].default_value = 1.0
     gl.inputs['Roughness'].default_value = 0.04
     fr = nt.nodes.new('ShaderNodeFresnel')
-    fr.inputs['IOR'].default_value = 2.1
+    fr.inputs['IOR'].default_value = 3.0
     mx = nt.nodes.new('ShaderNodeMixShader')
     nt.links.new(fr.outputs['Fac'], mx.inputs[0])
     nt.links.new(tr.outputs[0], mx.inputs[1])
@@ -301,7 +303,7 @@ def build_materials():
         'shade': K.mat_plain('AGAD_SP_Shade_Dark', (0.035, 0.035, 0.04), 0.9),
         'backing': K.mat_plain('AGAD_SP_Interior_Dark', (0.012, 0.012, 0.013), 0.95),
         'door': K.mat_plain('AGAD_SP_Bronze_Door', (0.028, 0.021, 0.015), 0.35, 0.6),
-        'roof': mat_seam('AGAD_SP_Roof_StandingSeam', (0.40, 0.125, 0.085)),
+        'roof': mat_seam('AGAD_SP_Roof_StandingSeam', (0.48, 0.15, 0.10)),   # r02: dossier sRGB #B86B58
         'membrane': K.mat_plain('AGAD_SP_Roof_Membrane', (0.065, 0.068, 0.072), 0.9),
         'rail': K.mat_plain('AGAD_SP_Aluminium_Rail', (0.70, 0.70, 0.72), 0.3, 0.85),
         'vent_white': K.mat_plain('AGAD_SP_Vent_White', (0.70, 0.70, 0.68), 0.5),
@@ -393,16 +395,24 @@ def glazing(F, uc, w, z0, zt, crown=None, cols=1, mull=0.16, rails=(), blinds=Tr
         box('frame', F, u0, u1, zr - hr / 2, zr + hr / 2, f0, f1 - 0.005)
     if not blinds:
         return
+    # r02: cream shades are common in S03/S07/S08 (upper sash shade at the meeting rail or part-way down,
+    # lower-sash blinds at varied heights, some full height); non-overlapping sheets per sash column
     rtop = max([zr for zr, _ in rails] + [z0])
+    up = rtop > z0 + 0.5
     for k in range(cols):
         su0 = u0 + k * (sw + mull)
+        a0, a1 = su0 + 0.02, su0 + sw - 0.02
         r = rnd()
-        if r < 0.30:
-            ztop = rtop - 0.05 if rtop > z0 + 0.5 else zt - 0.05
+        if r < 0.12:
+            sheet('blind', F, rp(a0, a1, z0 + 0.08, zt - 0.06), dblind)
+            continue
+        if up and r < 0.52:
+            zb = rtop + 0.04 if rnd() < 0.6 else zt - (0.35 + 0.45 * rnd()) * (zt - rtop)
+            sheet('blind', F, rp(a0, a1, zb, zt - 0.05), dblind)
+        if rnd() < 0.30:
+            ztop = rtop - 0.05 if up else zt - 0.05
             zb = ztop - (0.25 + 0.55 * rnd()) * (ztop - z0)
-            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, max(z0 + 0.08, zb), ztop), dblind)
-        elif r < 0.38:
-            sheet('blind', F, rp(su0 + 0.02, su0 + sw - 0.02, z0 + 0.08, zt - 0.06), dblind)
+            sheet('blind', F, rp(a0, a1, max(z0 + 0.08, zb), ztop), dblind)
 
 
 def head_flat(F, uc, w, H, earl=0.72, earr=0.72, d0=-0.10, d1=-0.04):
@@ -436,7 +446,8 @@ def lug_sill(F, uc, w, z, ext=0.15, h=0.24, ext2=None):
     box('stone', F, uc - w / 2 - ext, uc + w / 2 + e2, z - h, z, -0.10, 0.06)
 
 
-KIND = {'pair': (2, 0.16), 'npair': (2, 0.12), 'single': (1, 0.0)}
+KIND = {'pair': (2, 0.36), 'npair': (2, 0.12), 'single': (1, 0.0)}   # r02: pair centre strip 0.16 -> 0.36 (S07)
+MAIN_BW = 0.11                                                       # r02: outer sash frame 0.065 -> 0.11 (S07)
 
 
 def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick', scap=0.25):
@@ -449,12 +460,14 @@ def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick', scap=0.25):
         zs = zt - rise
         cut(wall, F, opening_prof(uc, w, z0, zs, zt), -0.50)
         hs = zs - z0
-        glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)))
+        glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)),
+                bw=MAIN_BW)
         head_arch(F, uc, w, zs, zt, min(0.36, earl), min(0.36, earr))
         lug_sill(F, uc, w, z0, ext=max(0.04, min(scap, earl - 0.02)), ext2=max(0.04, min(scap, earr - 0.02)))
     else:
         cut(wall, F, rp(uc - w / 2, uc + w / 2, z0, zt), -0.50)
-        glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)))
+        glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)),
+                bw=MAIN_BW)
         head_flat(F, uc, w, zt, earl, earr)
 
 
