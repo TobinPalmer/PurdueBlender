@@ -1,5 +1,5 @@
 {
- "elapsed_s": 1.0,
+ "elapsed_s": 0.9,
  "objects": [
   {
    "name": "AssetRoot",
@@ -20,8 +20,8 @@
    "name": "MTHW_Eave_Trim",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 15984,
-   "faces": 11648,
+   "verts": 16080,
+   "faces": 11704,
    "mats": [
     "MTHW_SP_Trim"
    ]
@@ -50,8 +50,8 @@
    "name": "MTHW_Main_Door",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 2344,
-   "faces": 1758,
+   "verts": 2232,
+   "faces": 1674,
    "mats": [
     "MTHW_SP_Door"
    ]
@@ -100,8 +100,8 @@
    "name": "MTHW_Main_Metal",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1656,
-   "faces": 1170,
+   "verts": 3048,
+   "faces": 2136,
    "mats": [
     "MTHW_SP_Metal"
    ]
@@ -138,11 +138,21 @@
    ]
   },
   {
+   "name": "MTHW_Main_RoofFlare",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 16,
+   "faces": 16,
+   "mats": [
+    "MTHW_SP_RoofTile"
+   ]
+  },
+  {
    "name": "MTHW_Main_Soldier",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 768,
-   "faces": 576,
+   "verts": 784,
+   "faces": 588,
    "mats": [
     "MTHW_SP_SoldierBrick"
    ]
@@ -151,8 +161,8 @@
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 5882,
-   "faces": 4327,
+   "verts": 6650,
+   "faces": 4863,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -161,8 +171,8 @@
    "name": "MTHW_Main_Trim",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 600,
-   "faces": 440,
+   "verts": 620,
+   "faces": 450,
    "mats": [
     "MTHW_SP_Trim"
    ]
@@ -191,8 +201,8 @@
    "name": "MTHW_NEProjection_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 40,
-   "faces": 34,
+   "verts": 46,
+   "faces": 37,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -222,8 +232,8 @@
    "name": "MTHW_NorthWing_Door",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 256,
-   "faces": 192,
+   "verts": 320,
+   "faces": 240,
    "mats": [
     "MTHW_SP_Door"
    ]
@@ -242,8 +252,8 @@
    "name": "MTHW_NorthWing_Infill",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 64,
-   "faces": 48,
+   "verts": 80,
+   "faces": 60,
    "mats": [
     "MTHW_SP_Infill"
    ]
@@ -262,8 +272,8 @@
    "name": "MTHW_NorthWing_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 152,
-   "faces": 120,
+   "verts": 160,
+   "faces": 124,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -272,8 +282,8 @@
    "name": "MTHW_NorthWing_Walls",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 172,
-   "faces": 115,
+   "verts": 190,
+   "faces": 127,
    "mats": [
     "MTHW_SP_Brick",
     "MTHW_SP_Stone"
@@ -384,8 +394,8 @@
    "name": "Matthews Hall (MTHW)",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1248,
-   "faces": 795,
+   "verts": 1269,
+   "faces": 802,
    "mats": [
     "MTHW_SP_Brick",
     "MTHW_SP_Stone"
