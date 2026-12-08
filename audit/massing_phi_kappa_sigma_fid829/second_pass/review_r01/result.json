@@ -1,0 +1,195 @@
+{
+  "asset_id": "massing_phi_kappa_sigma_fid829",
+  "building_name": "Phi Kappa Sigma Fraternity — Alpha Xi Chapter (\"Skulls\")",
+  "rank": 182,
+  "address": "234 Littleton St, West Lafayette, IN",
+  "review_round": "review_r01",
+  "reviewed_revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_phi_kappa_sigma_fid829.blend",
+  "sha256_verified": "cb7fc72d8304add5c0645f5bcc32e3ff4cd0f322f4344c33dcea3208a0045260",
+  "sha256_matches_expected": true,
+  "accepted": false,
+  "overall_score": 5.95,
+  "exterior_score": 7.1,
+  "interior_score": 4.8,
+  "criterion_scores": {
+    "exterior_massing_and_gis_footprint": 9.2,
+    "exterior_architectural_fidelity": 6.8,
+    "exterior_mural_signage_and_roof_details": 5.8,
+    "exterior_materials_and_shading": 6.6,
+    "interior_spatial_layout_and_containment": 5.5,
+    "interior_architectural_millwork_and_doors": 3.5,
+    "interior_stairs_and_life_safety": 5.0,
+    "interior_furniture_appliances_and_plumbing": 4.2,
+    "interior_materials_art_and_lighting": 5.8
+  },
+  "technical_gates": {
+    "sha256_match": {
+      "passed": true,
+      "detail": "Exact match: cb7fc72d8304add5c0645f5bcc32e3ff4cd0f322f4344c33dcea3208a0045260"
+    },
+    "manifest_and_scene_contract": {
+      "passed": true,
+      "detail": "Scene Building_massing_phi_kappa_sigma_fid829, sole Collection Asset_massing_phi_kappa_sigma_fid829, identity Root Empty AssetRoot_massing_phi_kappa_sigma_fid829 at (0,0,0), 0 stray/unparented objects, 0 cameras, 0 font objects/datablocks, 0 unpacked images, 0 external libraries, 62/62 native invisible Cycles AREA lights."
+    },
+    "gis_footprint_and_world_bounds": {
+      "passed": true,
+      "detail": "13-vertex GIS FID 829 baseline footprint (643.10 m2) preserved; world bounds X=[875.564, 912.5907], Y=[-218.6447, -178.5191], Z=[0.0, 10.72] match baseline envelope."
+    },
+    "sat_coplanar_overlaps_4mm_and_6mm": {
+      "passed": false,
+      "detail": "FAILED: 545 same-normal coplanar overlapping triangle pairs at BOTH 4mm and 6mm (0.000-0.053 mm separation) in same_obj_same_mat (PKS_ArchitecturalTrim:PKS_WhiteTrim — overlapping window muntin bars and Chippendale X-braced terrace railing members). Builder omitted same_obj_same_mat from metadata.json. diff_mat same-normal = 0, cross_obj_same_mat same-normal = 0 (plus 537 diff_mat, 129 cross_obj_same_mat, 178 same_obj_same_mat opposite-normal zero-clearance butt-joint face pairs)."
+    },
+    "interior_containment_and_roof_envelope": {
+      "passed": false,
+      "detail": "FAILED: 0 interior vertices outside 13-vertex GIS footprint and 0 below Floor 1 slab (min Z = 0.30 m >= 0.28 m), BUT 6 interior vertices at uvz=(15.0, 8.34, 0.32-3.38) have no exterior roof overhead (local_ext_top_z = 0.30 m), and visual inspection confirms an open roof/ceiling gap leaking direct sky light into the 3F South Lounge at the Main House / South Wing seam."
+    },
+    "exterior_glazing_unblocked_3x3_raycast": {
+      "passed": true,
+      "detail": "PASSED for all 92 exterior window/door panes (0/92 blocked). Note: 2 interior Great Room trophy display case glass panes at uvz=(17.05, 17.1, 1.71) and (17.06, 31.2, 1.71) were placed into PKS_Glazing instead of PKS_InteriorFurnishings."
+    },
+    "material_realism_and_texturing": {
+      "passed": false,
+      "detail": "FAILED: 48 of 65 materials (73.8%) are flat 2-node untextured Principled BSDF solids, and only 5 of 65 materials have bump/normal maps."
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "critical",
+      "category": "technical_geometry",
+      "location": "PKS_ArchitecturalTrim (PKS_WhiteTrim) — Chippendale X-braced terrace railings (u~25.94-25.98, z~7.4) & window muntins (u~23.60-23.62, z~8.08-8.77)",
+      "summary": "545 same-normal coplanar overlapping triangle pairs at 4mm & 6mm (same_obj_same_mat omitted by builder)",
+      "detail": "Independent triangulated tangent-plane SAT audit found 545 same-normal coplanar overlapping triangle pairs (0.000-0.053 mm separation) inside PKS_ArchitecturalTrim:PKS_WhiteTrim where intersecting X-braces and horizontal/vertical window muntin bars occupy identical front/back planes. Offset perpendicular intersecting bars cleanly by >=6mm (or bevel/boolean-clean intersections) so all 3 SAT categories (diff_mat, cross_obj_same_mat, same_obj_same_mat) hit strictly 0 at both 4mm and 6mm.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/inspection_report.json",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_02_ese_colonnade_sunlit.png"
+      ]
+    },
+    {
+      "id": "F02",
+      "severity": "critical",
+      "category": "interior_envelope",
+      "location": "Main House / South Wing / Sun Porch / Connector seams (1F, 2F, 3F; uvz near (15.0, 8.34-11.0))",
+      "summary": "Open sky hole in 3F roof/ceiling + exposed exterior white brick indoors + open dark ceiling gaps",
+      "detail": "Multiple finished interior rooms expose exterior white brick (PKS_WhiteBrick) and unsealed roof/ceiling voids: (1) 3F South Lounge has a vertical column of exposed exterior brick with an open sky hole above pouring direct daylight into the room; (2) 2F South Lounge-to-Connector opening shows exposed exterior white brick on the right jamb, an open dark ceiling gap spanning the entire top header, and a raw floor step; (3) 1F Sun Porch archway shows exposed white brick across the interior header and pilaster; (4) 1F Connector alcove visible from the Dining Hall shows exposed white brick and a ceiling gap revealing floor planking.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_14_3f_south_lounge_bed.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_10_2f_south_lounge_conn.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_03_sunporch_conservatory.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_05_dining_hall_detail.png"
+      ]
+    },
+    {
+      "id": "F03",
+      "severity": "critical",
+      "category": "interior_architecture",
+      "location": "All 3 floors — Grand Foyer, Great Room, Dining Hall, Library, Corridors, Bedrooms, Stairwells",
+      "summary": "Zero baseboards, zero wainscoting, zero window/opening casings, flat un-paneled doors, brick handles, blank interior front door",
+      "detail": "Every room lacks baseboards, crown molding, interior window casings, and cased-opening trim/architraves (the Grand Foyer also omits the white wainscoting promised in the architectural dossier). Residential corridor doors are flat flush wood slabs with literal gold rectangular blocks as handles (no recessed panels/rails/stiles, no escutcheon/rose, no lever arm, no hinges). The WNW front entrance door interior face is a blank black rectangle with zero handle, deadbolt, panels, or threshold trim. Floor seams show visible white stripe gaps across alcoves in Bedroom 204 and the 2F Gallery, and checkerboard marble triangles are stretched/misaligned at the 1F entry vestibule.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_01_foyer_stair_upper.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_11_2f_laundry_corridor.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_09_2f_stair_gallery.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_06_bedroom_204.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_07_upper_corridor.png"
+      ]
+    },
+    {
+      "id": "F04",
+      "severity": "critical",
+      "category": "interior_stairs",
+      "location": "1F->2F Main Staircase, 2F->3F Staircase, Rear Enclosed Service Stairwell",
+      "summary": "Missing balustrade on open Library side of 1F->2F stair, raw exposed slab edges & jagged stair underside",
+      "detail": "The 1F->2F grand staircase has NO handrail or balustrade on its north/Library side where a wide open cased opening into the Library exposes mid-flight treads to a fall hazard. Both the Main Stairwell and Rear Service Stairwell leave raw oak floor slab edges and dark ceiling cutout gaps exposed instead of painted white stairwell fascia and trim; handrails terminate awkwardly into drywall; and the 2F->3F staircase underside is stepped jagged bare blocks instead of a smooth enclosed drywall soffit.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_01_foyer_stair_upper.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_07_rear_service_stair.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_09_2f_stair_gallery.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_01_foyer_stair.png"
+      ]
+    },
+    {
+      "id": "F05",
+      "severity": "critical",
+      "category": "interior_appliances_plumbing",
+      "location": "2F Laundry Room, 1F Commercial Kitchen, 2F & 3F Communal Bathrooms",
+      "summary": "Crude placeholder appliances and plumbing fixtures (vertical half-cylinder washers, slab-on-box kitchen sink, flat-disc bath sinks, board shower curtains)",
+      "detail": "(1) 2F Laundry Room washers/dryers are bare white cubes with sideways vertical chrome half-cylinders sticking out the front (no round front-load glass doors, control panels, dials, utility sink, or folding counter). (2) 1F Commercial Kitchen 3-compartment sink is 3 flat black bricks sitting ON TOP of a solid box with an L-stick faucet (not recessed stainless basins/drainboards/arched gooseneck spray faucet); the 6-burner range has solid dark-gray slabs instead of cast-iron grates, cube knobs, and a handleless metal cylinder; exhaust hood is a featureless box lacking baffle filters. (3) 2F/3F Communal Bathrooms have flat white slab vanities, flat circular discs on top of the counter instead of recessed basins, 2-box L-stick faucets, flat rigid rectangular boards instead of pleated fabric shower curtains, subway tile stopping halfway up wet shower walls, and no drains, soap/towel dispensers, or stall hinges.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_15_2f_laundry_inside.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_06_kitchen_sink_coolers.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_16_2f_bath_toilet_shower.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_04_kitchen.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_08_communal_bath.png"
+      ]
+    },
+    {
+      "id": "F06",
+      "severity": "critical",
+      "category": "interior_furniture_and_art",
+      "location": "2F Chapter/Billiards Room, 1F Great Room, Dining Hall, Library, Sun Porch, Trophy Den, Bedrooms",
+      "summary": "Boxy placeholder furniture, flat-slab billiard table, empty fireplace, lollipop-sphere plants, and medic-cross 'crest' art",
+      "detail": "(1) 2F Chapter Billiards table is a flat mint-green rectangle on a wood table with zero pockets, cushioned rails, balls, cues, or pendant light. (2) Great Room & lounge sofas are sharp 90-degree Lego blocks with rigid square yellow brick pillows; fireplace is an empty hollow box with glowing orange interior (no brick firebox lining, grate, logs, mantel moldings, or decor). (3) Dining chairs are 2 flat planks on 4 sticks; library/bedroom office chairs are 2 flat gray slabs on a disc base (clipping desk legs in Bedroom 204). (4) Beds have razor-sharp block mattresses, paper-thin flat blankets, rigid brick pillows, and bare desks with zero keyboards/mice/lamps/books/nightstands. (5) Potted plants are smooth green spheres on sticks. (6) Framed 'Phi Kappa Sigma heritage crest' plaques depict a yellow '+' inside a circle (looks like a first-aid/medic cross), alongside simplistic 3-circle abstract paintings and empty Trophy Den walls.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_08_2f_chapter_billiards.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_02_great_room_fireplace.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_03_sunporch_conservatory.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_04_trophy_den_pantry.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_05_library.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/revision_r01/renders_interior/int_06_bedroom_204.png"
+      ]
+    },
+    {
+      "id": "F07",
+      "severity": "major",
+      "category": "exterior_mural",
+      "location": "South Wing WNW/North parking-lot facing brick wall (v08-v10)",
+      "summary": "Painted brick mural looks like a dark-gray pasted billboard with generic font & cartoon Swiss-cross shield",
+      "detail": "Compared against reference photo A7407221.jpg, PKS_ExteriorMural (512x640, no brick bump) sits as a visibly darker gray rectangle with mismatched horizontal ruled lines instead of painted-on white brick masonry. 'Phi Kappa Sigma' uses plain sans-serif instead of Gothic/Blackletter script; 'SKULLS' is low-contrast yellow outline text; and the Coat of Arms is reduced to a cartoon skull over a flat 4-block shield with a Swiss '+' instead of the authentic Alpha Xi heraldic shield (scroll MDCCCL, hand/star, lamp, Maltese cross, tower, and curved 'STELLIS AEQUUS DURANDO' ribbon).",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_04_mural_connector_chimney.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/sources/A7407221.jpg"
+      ]
+    },
+    {
+      "id": "F08",
+      "severity": "major",
+      "category": "materials_and_shading",
+      "location": "Global material library (48 of 65 materials)",
+      "summary": "74% of materials are flat 2-node untextured Principled BSDF solids; only 5 materials have bump/normal maps",
+      "detail": "Critical hero materials including PKS_RugPersian (flat solid coral), PKS_CarpetWarm (flat cream), PKS_LeatherCognac, PKS_SofaCharcoal/Navy/Cream, PKS_Bed*, PKS_PlasterWall/Ceiling, PKS_Concrete, PKS_TerraceDeck, PKS_Stainless, PKS_Brass, PKS_DoorBlack, PKS_ShutterDark, and PKS_RTU_Body are completely untextured 2-node flat Principled BSDF shaders with zero procedural weave/grain/roughness variation or bump maps.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/inspection_report.json",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_02_great_room_fireplace.png"
+      ]
+    },
+    {
+      "id": "F09",
+      "severity": "major",
+      "category": "exterior_detailing",
+      "location": "WNW Entry Pavilion, ESE Colonnade, North 2F Terrace Door, South Wing, Main Roof",
+      "summary": "Simplified exterior trim, misplaced front chimney, bare 2F north terrace & 1F south patio doors, coarse 5-groove shutters",
+      "detail": "(1) WNW black shutters have only 5 wide flat horizontal grooves rather than framed stiles/rails with fine angled louvers (A7407221.jpg). (2) WNW entry carriage lanterns are glowing white boxes, front door handle is a flat brass block, and transom/entablature lacks dentil & shallow-arch moldings. (3) Tall front-parapet brick chimney visible on the WNW roofline in A7400306.jpg/A7400310.jpg is replaced by a tiny stubby center-roof box; RTUs/hatch are bare untextured boxes with no fan grilles or membrane seams. (4) ESE pediment over French doors lacks stepped cornice moldings & recessed tympanum (A7405023.jpg), and square piers lack paneled masonry detail (A7407756.jpg). (5) 2F North Sun Porch terrace door has zero exterior casing/lintel/handle (probe_ext_03). (6) South Wing lacks roof cornice trim, 1F south patio double doors lack casing/pediment/handles/sconces (probe_ext_06), and west-end windows have white sashes instead of dark sashes (A7407221.jpg).",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_01_wnw_pavilion_closeup.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_02_ese_colonnade_sunlit.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_03_north_sunporch_terrace.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_05_roof_rtus_parapet.png",
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_06_south_wing_elev_sunlit.png"
+      ]
+    },
+    {
+      "id": "F10",
+      "severity": "minor",
+      "category": "object_organization",
+      "location": "PKS_Glazing (uvz=(17.05, 17.1, 1.71) & (17.06, 31.2, 1.71))",
+      "summary": "2 interior Great Room trophy case glass doors placed inside exterior PKS_Glazing object",
+      "detail": "Move the 2 interior trophy display case glass doors from PKS_Glazing into PKS_InteriorFurnishings so PKS_Glazing strictly contains only the 92 exterior window and exterior door glass panes.",
+      "evidence": [
+        "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/inspection_report.json"
+      ]
+    }
+  ],
+  "recommended_gallery_renders": []
+}
