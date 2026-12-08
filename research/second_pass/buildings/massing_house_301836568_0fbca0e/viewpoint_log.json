@@ -1,0 +1,176 @@
+{
+  "building_id": "massing_house_301836568_0fbca0e",
+  "frame": "Purdue campus world metres (massing asset, placement_transform: identity; AssetRoot at [0,0,0]): +X east, +Y north, +Z up, origin at (-86.9137, 40.4274); GIS FID 776 bounds X [-439.161, -419.635] m, Y [-179.706, -146.539] m; z = 0.00 m at surrounding sidewalk/lawn grade (622.83 ftUS = 189.84 m NAVD88)",
+  "note": "Camera positions are reconstructed in Purdue campus world metres from GIS FID 776 facade vanishing points, N. Russell St & 2nd St intersection geometry, diagonal NW brick monument sign alignment, West fieldstone terrace width/elevations, and multi-year 3-inch IndianaMap leaf-off orthophoto off-nadir lean directions.",
+  "viewpoints": [
+    {
+      "reference": "BNW-2006",
+      "faces": [
+        "F-N1 1912 North Wing full elevation (3-bay open brick corner loggia, 3 F2 2-light casements + XX spandrels, 2-bay F3 shed dormer SD-N)",
+        "F-W Full West Russell St frontage from G-NW through D-W1, D-W2, G-WC, D-W3, D-W4 to G-SW",
+        "F-W Zone W5 (G-SW 1989 SW full-brick catslide gable: exposes all 2 F3, 3 F2, and 2 F1 casements + brick arch in leaf-off condition)",
+        "NW corner diagonal brick/limestone monument sign"
+      ],
+      "estimated_camera": {
+        "loc": [-462.0, -135.0, 1.65],
+        "target": [-437.5, -160.0, 6.5],
+        "heading_deg": 145,
+        "pitch_deg": 4,
+        "lens_mm_36": 42.0,
+        "basis": "Taken from NW corner of N. Russell St & 2nd St intersection looking SE across the diagonal NW monument sign; 606 x 468 px"
+      },
+      "matched_view": "m_bnw_2006_nw_leafoff",
+      "official_views": ["northwest", "west", "north", "eye_west", "eye_north"]
+    },
+    {
+      "reference": "ETA-2004-P6",
+      "faces": [
+        "F-N1 North Wing open corner brick loggia & F3 shed dormer SD-N",
+        "F-W G-NW (loggia, 1-story brick box bay + 3-light casement + 1-light north return, 2 F2 casements + XX panels, 2 F3 casements + curved-brace king-post truss)",
+        "F-W Zone W2 (4 stepped stairwell windows, D-W1 & D-W2 dormers, limestone Coat-of-Arms plaque, crimson entry door + gabled timber hood)",
+        "F-W G-WC, Zone W4 (D-W3 & D-W4 dormers), and G-SW brick catslide gable",
+        "West fieldstone retaining wall, octagonal NW patio pad, and stair cheeks"
+      ],
+      "estimated_camera": {
+        "loc": [-451.5, -142.5, 1.60],
+        "target": [-437.5, -161.0, 7.2],
+        "heading_deg": 152,
+        "pitch_deg": 9,
+        "lens_mm_36": 28.0,
+        "basis": "Close wide-angle oblique from NW front lawn just SE of the monument sign; 987 x 663 px"
+      },
+      "matched_view": "m_eta_2004_p6_nw_lawn",
+      "official_views": ["northwest", "west", "eye_west"]
+    },
+    {
+      "reference": "B93-2006",
+      "faces": [
+        "F-W G-NW, Zone W2 (all 4 diagonally stepped stairwell windows, D-W1 & D-W2 dormers, F1 stair transom, Coat-of-Arms plaque, gabled entry hood), and G-WC"
+      ],
+      "estimated_camera": {
+        "loc": [-451.0, -154.5, 1.60],
+        "target": [-438.5, -156.5, 8.2],
+        "heading_deg": 98,
+        "pitch_deg": 14,
+        "lens_mm_36": 35.0,
+        "basis": "Near-frontal upward perspective from northern Russell St walkway; 606 x 468 px"
+      },
+      "matched_view": "m_b93_west_stair_upward",
+      "official_views": ["west", "eye_west"]
+    },
+    {
+      "reference": "HC-2004-14",
+      "faces": [
+        "West terrace red running-bond brick paver deck (z = 0.92 m) & fieldstone parapet with grey cast-stone coping (z = 1.48 m)",
+        "F-W Zone W2 close-up: carved limestone Coat-of-Arms plaque, crimson wood paneled door, steep gabled wood entry hood on knee brackets",
+        "F-W G-WC F1 4-light casement bank & fieldstone water-table",
+        "F-W Zone W4/W5: G-SW catslide eave & square NW brick corner pier"
+      ],
+      "estimated_camera": {
+        "loc": [-440.4, -153.5, 2.50],
+        "target": [-439.5, -171.0, 2.2],
+        "heading_deg": 176,
+        "pitch_deg": -2,
+        "lens_mm_36": 35.0,
+        "basis": "Eye-level camera standing on northern West terrace deck (z = 0.92 m + 1.58 m eye) looking due South; 2048 x 1536 px native"
+      },
+      "matched_view": "c_west_terrace_entry_hood",
+      "official_views": ["west", "eye_west", "northwest"]
+    },
+    {
+      "reference": "HC-2004-FP",
+      "also": ["ETA-2004-P1"],
+      "faces": [
+        "F-W Zone W4: F1 glazed double French terrace doors, F2 paired casement + XX spandrel, and 4 diagonally stepped stairwell windows parallel to catslide rake",
+        "F-W Zone W5 (G-SW): fieldstone stair cheeks, wide segmental brick arch entry recess, illuminated red/gold Sigma Pi Greek Cross, F2 2-light casements, F1 2-light casements, and dark metal railing"
+      ],
+      "estimated_camera": {
+        "loc": [-453.0, -172.8, 1.65],
+        "target": [-438.8, -172.8, 4.2],
+        "heading_deg": 90,
+        "pitch_deg": 5,
+        "lens_mm_36": 38.0,
+        "basis": "Dead-frontal view looking due East along the southern Russell St approach walk; 2048 x 1536 px native"
+      },
+      "matched_view": "m_hc_2004_sw_catslide_arch",
+      "official_views": ["west", "southwest", "eye_west"]
+    },
+    {
+      "reference": "BANNER-DETAILS",
+      "faces": [
+        "NW diagonal brick/limestone monument sign & West facade half-timbering",
+        "Carved limestone Sigma Pi Coat-of-Arms wall plaque close-up",
+        "G-SW brick arch & illuminated cross at night"
+      ],
+      "estimated_camera": {
+        "loc": [-454.5, -143.5, 1.55],
+        "target": [-438.8, -157.0, 5.5],
+        "heading_deg": 130,
+        "pitch_deg": 6,
+        "lens_mm_36": 50.0,
+        "basis": "NW sidewalk/lawn context behind diagonal monument sign; 800 x 533 px per panel"
+      },
+      "matched_view": "c_monument_and_plaque",
+      "official_views": ["northwest", "eye_west"]
+    },
+    {
+      "reference": "DEBRIS-1960",
+      "faces": [
+        "Dead-frontal West elevation of the complete 1912 Phase (G-NW, Zone W2 with D-W1/D-W2 + 4 stepped windows + gabled entry hood, and G-WC) prior to 1989 South/East expansion"
+      ],
+      "estimated_camera": {
+        "loc": [-478.0, -155.8, 1.70],
+        "target": [-438.8, -155.8, 6.2],
+        "heading_deg": 90,
+        "pitch_deg": 2,
+        "lens_mm_36": 55.0,
+        "basis": "Long-focal-length nearly orthographic due-East view from west side of N. Russell St; 3540 x 4796 px native scan"
+      },
+      "matched_view": "m_debris_1960_west_frontal",
+      "official_views": ["west"]
+    },
+    {
+      "reference": "IND-ORT-2023",
+      "faces": [
+        "Complete nadir roof plan & FID 776 V00..V35 registration",
+        "F-S1 1989 SW Wing South brick wall & 2 South gabled dormers (D-S1, D-S2)",
+        "F-S2 South Recessed Entry Courtyard walk, steps, and upper white half-timbered wall",
+        "F-S3 G-SE 1989 Southeast Tudor Gable End (white stucco + vertical dark half-timbering in upper gable)"
+      ],
+      "estimated_camera": {
+        "type": "overhead 3-inch leaf-off orthophoto (0.0762 m/px) with slight South off-nadir lean exposing South walls",
+        "extent": "campus X [-465, -395] m, Y [-198, -128] m"
+      },
+      "matched_view": "m_ortho_2023_roof_south",
+      "official_views": ["roof", "south", "southwest", "southeast", "eye_south"]
+    },
+    {
+      "reference": "IND-ORT-2012",
+      "also": ["IND-ORT-2005-2018"],
+      "faces": [
+        "T-shaped dark EPDM flat upper roof deck (z = 12.12..12.27 m) with rooftop hatch, exhaust fans & vents",
+        "CH-1 interior red-brick chimney (12.65 m) & CH-2 NE eave masonry flue stack (12.61 m)",
+        "F-E1 (G-NE cross-gable, D-E1 dormer, outside-FID-776 NE 1-story flat-roofed annex) & F-E2 (G-E1 East cross-gable, 5 East slope vents)",
+        "F-N1 SD-N shed dormer & North roof slope (2018 slight North lean)"
+      ],
+      "estimated_camera": {
+        "type": "overhead leaf-off orthophotos (2005, 2012 slight W-of-nadir, 2018 slight N-of-nadir)",
+        "extent": "campus X [-465, -395] m, Y [-198, -128] m"
+      },
+      "matched_view": "m_ortho_2012_roof_east",
+      "official_views": ["roof", "east", "northeast", "north"]
+    }
+  ],
+  "close_up_views": {
+    "c_west_terrace_entry_hood": "F-W Zone W2 crimson wood door, steep knee-bracketed gabled hood, Coat-of-Arms limestone plaque & 4-light G-WC window (HC-2004-14)",
+    "c_sw_catslide_arch": "F-W Zone W5 segmental brick arch, illuminated Sigma Pi cross, 4 upper stepped windows along catslide & fieldstone stair cheeks (HC-2004-FP)",
+    "c_gnw_loggia_and_gable": "F-N1 & G-NW 3-bay open brick corner loggia, 1-story brick box bay, XX spandrels & curved-brace king-post collar truss (BNW-2006 & ETA-2004-P6)",
+    "c_south_court_and_gse": "F-S1 D-S1/D-S2 dormers, F-S2 recessed South courtyard entry & F-S3 G-SE half-timbered gable (IND-ORT-2023)"
+  },
+  "official_set": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west",
+  "uncovered_faces": [
+    "F-E1 & F-E2 lower ground/second-floor window counts along the private East rear alley/parking lot (G-NE & G-E1 cross-gables, D-E1 dormer, 5 roof vents, CH-1/CH-2 chimneys, and 42.5-43.1 deg LiDAR roof planes verified)",
+    "F-N2 1989 East Wing North lower wall V03-V04 adjoining the outside-FID-776 1-story flat-roofed service annex (roof slope & 4.25 m annex height verified)",
+    "F-S1, F-S2 & F-S3 ground-floor sash subdivisions below the orthophoto-verified brick/half-timber walls, D-S1/D-S2 dormers, and South Courtyard walkway"
+  ]
+}

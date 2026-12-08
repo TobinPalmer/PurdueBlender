@@ -1,0 +1,276 @@
+{
+  "building_id": "massing_house_301836568_0fbca0e",
+  "building_name": "Sigma Pi Fraternity, Eta Chapter (SOSP), 130 N. Russell Street, West Lafayette, IN 47906",
+  "mode": "exterior_only",
+  "updated": "2026-12-08",
+  "frame": "Purdue campus world metres (massing asset, placement_transform: identity; AssetRoot at [0,0,0]): +X east, +Y north, +Z up, geographic origin (-86.9137, 40.4274); X = (lon + 86.9137) * 111412.84 * cos(radians(40.4274)), Y = (lat - 40.4274) * 111040.0; z = 0.00 m at surrounding sidewalk/lawn grade (622.83 ftUS = 189.84 m NAVD88). GIS FID 776 campus bounds: X [-439.161, -419.635] m, Y [-179.706, -146.539] m.",
+  "sources": [
+    {
+      "id": "BNW-2006",
+      "title": "Sigma Pi Eta Chapter House — Leaf-Off NW Intersection Oblique (2nd St & N. Russell St)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/banner/img/EDB96657-4FC8-45D7-96D6.png",
+      "provider": "Sigma Pi Fraternity Eta Chapter (Purdue ICS chapter web server)",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "license": "Published chapter public website; downscaled research snapshot",
+      "captured": "c. 2004-2006 (early spring leaf-off daylight)",
+      "retrieved": "2026-12-08",
+      "native_px": [606, 468],
+      "stored_px": [606, 468],
+      "sha256": "7715b5557dcfb8071d0e2bc3a8c222ce22aabbca56d1330ab87c98ba5abfd0f2",
+      "faces": [
+        "F-N1 1912 North Wing full elevation (3-bay open brick corner loggia, 3 F2 2-light casements + XX spandrels, 2-bay F3 shed dormer SD-N)",
+        "F-W Principal West Russell St elevation from G-NW through D-W1, D-W2, G-WC, D-W3, D-W4 to G-SW",
+        "F-W Zone W5 (G-SW 1989 SW full-brick catslide gable: exposes all 2 F3, 3 F2, and 2 F1 casements + brick arch without leaf occlusion)"
+      ],
+      "viewpoint": {"pos_campus_m": [-462.0, -135.0, 1.65], "heading_deg": 145, "pitch_deg": 4, "lens_mm_36_est": 42, "note": "Taken from NW corner of N. Russell St & 2nd St looking SE across lawn monument sign"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/BNW-2006_nw_leafoff_corner_oblique.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/banner_img_EDB96657-4FC8-45D7-96D6.png"
+    },
+    {
+      "id": "ETA-2004-P6",
+      "title": "The Eta Data, November 2004 (Issue MMIV No. 1), p. 6 — House Improvement Exterior Oblique",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/etadata/etadata2004.pdf",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "author": "Eta Chapter of Sigma Pi",
+      "license": "Published chapter alumni newsletter; research snapshot",
+      "captured": "Summer 2004 (prior to 2004-09-08 web index upload; published Nov 2004)",
+      "retrieved": "2026-10-26 (verified live 2026-12-08)",
+      "native_px": [987, 663],
+      "stored_px": [987, 663],
+      "sha256": "ae6899fa713f49b05b2fc0a17e99dddfef25b82f8e3640e2af9c1f2acda9ab99",
+      "faces": [
+        "F-N1 North Wing loggia & shed dormer SD-N (sharp oblique)",
+        "F-W Full West Russell St facade: G-NW (loggia + 1-story brick box bay + F2/F3 casements + king-post truss), Zone W2 (4 stepped stairwell windows, D-W1/D-W2, plaque, red door + gabled hood), G-WC, Zone W4 (D-W3/D-W4), and G-SW brick catslide gable",
+        "West fieldstone terrace retaining wall, octagonal NW patio pad, and stair cheeks"
+      ],
+      "viewpoint": {"pos_campus_m": [-451.5, -142.5, 1.60], "heading_deg": 152, "pitch_deg": 9, "lens_mm_36_est": 28, "note": "Close wide-angle oblique from NW front lawn"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/ETA-2004-P6_nw_daylight_facade.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_etadata_etadata2004.pdf"
+    },
+    {
+      "id": "B93-2006",
+      "title": "Sigma Pi Eta Chapter — Near-Frontal Upward View of 1912 West Gables & Stepped Stairwell",
+      "url": "https://web.ics.purdue.edu/~sigpieta/banner/img/93F0CD0D-DCF9-48BA-AE47.png",
+      "provider": "Sigma Pi Fraternity Eta Chapter",
+      "author": "Eta Chapter of Sigma Pi photographer",
+      "captured": "c. 2004-2006 (summer rush banner)",
+      "retrieved": "2026-12-08",
+      "native_px": [606, 468],
+      "stored_px": [606, 468],
+      "sha256": "db6e3b8fa441ff137e6529768bb2ccec2a64ff55d57f4bf414151d7897c5b690",
+      "faces": [
+        "F-W G-NW, Zone W2 (all 4 diagonally stepped stairwell windows, D-W1, D-W2, F1 transom, plaque, gabled entry hood), and G-WC"
+      ],
+      "viewpoint": {"pos_campus_m": [-451.0, -154.5, 1.60], "heading_deg": 98, "pitch_deg": 14, "lens_mm_36_est": 35, "note": "Near-frontal upward view from West front walk"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/B93-2006_west_frontal_gables_stair.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/banner_img_93F0CD0D-DCF9-48BA-AE47.png"
+    },
+    {
+      "id": "HC-2004-14",
+      "title": "Homecoming October 16, 2004 — West Brick-Paver Terrace, Red Entry Door & Gabled Hood (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/14.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "captured": "2004-10-16 (Homecoming weekend)",
+      "retrieved": "2026-12-08",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "d878107d6edabc2e26a1045447ec93c92c37247069b04d206d3e66104876f3d9",
+      "faces": [
+        "F-W Zone W2 & W3 close-up: red running-bond terrace pavers, fieldstone parapet + concrete cap, limestone Coat-of-Arms plaque, crimson paneled West door, timber-bracketed gabled hood, G-WC F1 4-light casement bank, G-SW catslide brick corner pier, and N. Russell St context at right"
+      ],
+      "viewpoint": {"pos_campus_m": [-440.4, -153.5, 2.50], "heading_deg": 176, "pitch_deg": -2, "lens_mm_36_est": 35, "note": "Standing on northern West terrace deck (z=0.92 m) looking due South"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/HC-2004-14_west_terrace_entry_hood_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_14.jpg"
+    },
+    {
+      "id": "HC-2004-FP",
+      "aliases": ["ETA-2004-P1"],
+      "title": "Homecoming October 16, 2004 — Dead-Frontal View of 1989 SW Catslide Gable & Brick Arch (3.1 MP)",
+      "url": "https://web.ics.purdue.edu/~sigpieta/web/homecoming/frontpage.jpg",
+      "provider": "Eta Chapter of Sigma Pi, Purdue University",
+      "captured": "2004-10-16 (uncropped original of The Eta Data Nov 2004 p. 1 cover photo)",
+      "retrieved": "2026-12-08",
+      "native_px": [2048, 1536],
+      "stored_px": [1600, 1200],
+      "sha256": "cc45cbbcc3611e3c4ee7065de3164a35da1eb058bb5a7b09e21283f8a32e3d12",
+      "faces": [
+        "F-W Zone W4: F1 glazed French terrace doors, F2 paired casement + XX spandrel, and 4 diagonally stepped stairwell windows parallel to catslide rake",
+        "F-W Zone W5 (G-SW): fieldstone stair cheeks, wide segmental brick arch entry recess, illuminated red/gold Sigma Pi Greek Cross, F2 2-light casements, F1 2-light casements, and dark metal terrace railing"
+      ],
+      "viewpoint": {"pos_campus_m": [-453.0, -172.8, 1.65], "heading_deg": 90, "pitch_deg": 5, "lens_mm_36_est": 38, "note": "Dead-frontal view looking due East up the southern Russell St approach walk"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/HC-2004-FP_sw_catslide_arch_1600.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/sigpieta_live/web_homecoming_frontpage.jpg"
+    },
+    {
+      "id": "BANNER-DETAILS",
+      "title": "Sigma Pi Eta Chapter — NW Monument Sign, Russell St Context, Limestone Plaque & Night Arch Sheet",
+      "url": "https://web.ics.purdue.edu/~sigpieta/banner/large/",
+      "provider": "Sigma Pi Fraternity Eta Chapter",
+      "captured": "2004-2006",
+      "retrieved": "2026-12-08",
+      "stored_px": [1440, 1080],
+      "sha256": "4317e2cec3181524743574f976d638075891624c7d3b9673ce294c61dc40af6d",
+      "faces": [
+        "NW corner diagonal brick/limestone monument sign (Founded 1912)",
+        "Carved limestone Sigma Pi Coat-of-Arms wall plaque detail",
+        "F-W Tudor half-timbering, casement profiles, and G-SW illuminated cross at night"
+      ],
+      "viewpoint": {"pos_campus_m": [-455.0, -143.0, 1.60], "heading_deg": 135, "note": "Composite of 4 chapter detail/context views"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/BANNER-2006_monument_plaque_details_1440.jpg"
+    },
+    {
+      "id": "DEBRIS-1960",
+      "title": "1960 Purdue Debris Yearbook, p. 434 — Dead-Frontal West Elevation of Original 1912 House",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/36986",
+      "image_url": "https://earchives.lib.purdue.edu/iiif/2/debris:36986/full/full/0/default.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections (The Debris)",
+      "captured": "1959-1960",
+      "retrieved": "2026-12-08",
+      "native_px": [3540, 4796],
+      "stored_px": [1560, 1000],
+      "sha256": "8cdba14ff6aaea6e88cbdf768b72e94ffd452b8c978084396fd5007134f59d1e",
+      "faces": [
+        "Orthographic frontal proportional calibration for 1912 Phase (G-NW, Zone W2 with D-W1/D-W2 + 4 stepped windows + gabled entry hood, and G-WC); documents pre-1989 leaded multi-light F3 ribbons later replaced by paired 2-light casements"
+      ],
+      "viewpoint": {"pos_campus_m": [-478.0, -155.8, 1.70], "heading_deg": 90, "pitch_deg": 2, "lens_mm_36_est": 55, "note": "Nearly orthographic due-East frontal view from across N. Russell St prior to 1989 expansion"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/DEBRIS-1960_p434_original_1912_house_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/debris_pages/debris_1960_36986_max.jpg"
+    },
+    {
+      "id": "DEBRIS-1932",
+      "title": "1932 Purdue Debris Yearbook, p. 323 — Historical Sigma Pi Chapter Page & House Illustration",
+      "url": "https://earchives.lib.purdue.edu/iiif/2/debris:18615/full/full/0/default.jpg",
+      "provider": "Purdue University Libraries Archives and Special Collections",
+      "captured": "1932",
+      "retrieved": "2026-10-26",
+      "stored_px": [988, 1400],
+      "sha256": "c059eac33956a39e03e2f0d7dc73e2949269e463a5dbad1f626813693ff1dc4d",
+      "faces": ["Historical pre-1989 Tudor chapter-house illustration confirming 1912 founding & multi-gabled lineage"],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 125, "note": "Historical vignette; not used for current dimensions"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/DEBRIS-1932_p323_historic_illustration_1400.jpg"
+    },
+    {
+      "id": "IND-ORT-2023",
+      "title": "IndianaMap 2023 3-inch (0.0762 m/px) Leaf-Off Orthophoto & South/North Elevation Zooms",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "license": "Public domain (IndianaMap Open Data)",
+      "captured": "2023 leaf-off flight",
+      "retrieved": "2026-12-08",
+      "native_px": [1200, 1200],
+      "stored_px": [1560, 960],
+      "sha256": "6b624c49cd6f603445fd5ba22bad0c1ab315ed2155087c7bd7285790f6b6aba1",
+      "faces": [
+        "Complete nadir roof plan matching FID 776 V00..V35 within < 0.15 m",
+        "F-S1 1989 SW Wing South brick wall & 2 South gabled dormers (D-S1, D-S2)",
+        "F-S2 South Recessed Entry Courtyard walk, steps, and upper white half-timbered wall",
+        "F-S3 G-SE 1989 Southeast Tudor Gable End (exposes white stucco + vertical dark half-timbering in upper gable)"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0, "note": "Near-nadir 3-inch orthophoto with slight S off-nadir lean exposing South walls"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/IND-ORT-2023_3in_leafoff_and_zooms_1560.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/orthos/IND_2023.jpg"
+    },
+    {
+      "id": "IND-ORT-2012",
+      "title": "IndianaMap 2011-2013 High-Contrast Leaf-Off Aerial (SE Sun & Slight Westward Camera Position)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2011_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "license": "Public domain (IndianaMap Open Data)",
+      "captured": "2011-2013 leaf-off flight",
+      "retrieved": "2026-12-08",
+      "native_px": [1200, 1200],
+      "stored_px": [1200, 1200],
+      "sha256": "3b3e9f1a4b4154c3fbd8e73dd7227f4a7e72158a019229f1ca3f34f923030332",
+      "faces": [
+        "T-shaped dark EPDM flat upper roof deck (z = 12.12..12.27 m) with rooftop hatch, fans, and round vents",
+        "CH-1 interior red-brick chimney (12.65 m) and CH-2 NE eave masonry flue stack (12.61 m)",
+        "F-E1 (G-NE cross-gable, D-E1 dormer, outside-FID-776 NE 1-story flat-roofed annex) and F-E2 (G-E1 East cross-gable, 5 East slope roof vents)"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 90, "note": "Slight West-of-nadir camera looking Eastward + crisp West roof/dormer shadows"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/IND-ORT-2012_leafoff_se_sun_1200.jpg",
+      "cache_original": "cache/massing_house_301836568_0fbca0e/refs/orthos/IND_2011_2013.jpg"
+    },
+    {
+      "id": "IND-ORT-2005-2018",
+      "title": "IndianaMap 2005 & 2018 Leaf-Off Orthophoto Comparison (South 'Sigma Pi' Court & North Shed Dormer)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "license": "Public domain (IndianaMap Open Data)",
+      "captured": "2005 and 2018 leaf-off flights",
+      "retrieved": "2026-12-08",
+      "stored_px": [1540, 900],
+      "sha256": "e3613cf3787acde00430bbaae825fb663493674db329b663e46151f760d006cf",
+      "faces": [
+        "Proves 2005-2023 exterior envelope continuity, South courtyard Greek letters, CH-1 orange brick stack, and 2018 North lean over SD-N shed dormer"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/IND-ORT-2005_and_2018_comparison_1540.jpg"
+    },
+    {
+      "id": "SITE-FID776-OVERLAY",
+      "aliases": ["GIS-FID776", "OSM-301836568"],
+      "title": "2023 Campus Block Context & Registered Purdue GIS FID 776 (V00..V35) Campus-Metre Overlay",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Purdue University GIS & IGIO IndianaMap",
+      "retrieved": "2026-12-08 (GIS FID 776 snapshot 2026-10-26)",
+      "stored_px": [1540, 930],
+      "sha256": "6cb53fe923eeaf74b3c730d65fad7d4c047083d1f1b7c79c1a038b8662440916",
+      "faces": [
+        "Proves N. Russell St lies to the West (-X), 2nd St & Baptist Student Foundation to the North (+Y), Islamic Society to the South (-Y), and rear alley to the East (+X); registers all 36 FID 776 vertices to gables and dormers"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/SITE-CTX_and_FID776_ortho_overlay_1540.jpg"
+    },
+    {
+      "id": "GIS-PLAN-DIAGRAM",
+      "title": "Measured Purdue Campus World-Metre Plan, Wing Chronology & Roof Feature Diagram (FID 776)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "provider": "Derived from Purdue GIS FID 776, IND-ORT-2023, and LIDAR-2018",
+      "retrieved": "2026-12-08",
+      "stored_px": [1400, 1500],
+      "sha256": "69bb87e12070b6d7e2c54b5ac52532bfcbc7817007f4089d446a5e911f8fb78b",
+      "faces": ["36-vertex FID 776 campus-metre plan, 1912 vs 1989 wings, T-shaped upper deck, gables, dormers, chimneys & footprint boundaries"],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/GIS-FID776_campus_plan_and_wings.jpg"
+    },
+    {
+      "id": "LIDAR-2018",
+      "title": "2018 Indiana Statewide QL2 3DEP LiDAR Heightmap & E-W / N-S Cross-Sections (tile in2018_29951885_12)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951885_12.copc.laz",
+      "provider": "USGS 3DEP / Indiana Geographic Information Office / Purdue GIS Data Service Lab",
+      "license": "Public domain",
+      "captured": "2018 (CRS EPSG:2968 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "retrieved": "2026-10-26 (segmented & plane-fitted 2026-12-08)",
+      "stored_px": [1520, 1120],
+      "sha256": "d75d047c6ce02d8ff88792af6a7ed00cfa2e76c0449b4d664028548fb74952a5",
+      "faces": [
+        "1,244 returns inside FID 776 above z0 = 622.83 ftUS (189.84 m NAVD88): measures West terrace (0.92 m deck, 1.48 m coping), NE annex edge (4.25 m), eaves (8.45-9.55 m), 42.5-45.3 deg pitched slopes, T-shaped flat upper deck (12.12-12.27 m, RMS 0.016 m), G-SW ridge (12.85 m), and chimneys CH-1 (12.65 m) & CH-2 (12.61 m)"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/LIDAR-2018_heightmap_and_sections.jpg"
+    },
+    {
+      "id": "ASSESSOR-PARCEL",
+      "title": "Tippecanoe County Assessor Parcel 79-07-19-176-045.000-026 (130 N RUSSELL ST)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
+      "provider": "Tippecanoe County Assessor GIS",
+      "retrieved": "2026-10-26",
+      "faces": ["Confirms 130 N RUSSELL ST, Year_Built=1916, FinishLivingArea=18,680 sq ft (~3.67 floor equivalents of 473.16 m2 footprint), ClassCode=699"],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/sigma_pi/sources/tippecanoe_parcel_130_russell.json"
+    },
+    {
+      "id": "R5-BASELINE",
+      "title": "First-Pass R5 Asset Preview (sigma_pi_preview_r5.png, SHA 9ce88b7bb8da)",
+      "url": "audit/sigma_pi/renders/sigma_pi_preview_r5.png",
+      "provider": "PurdueBlender first-pass audit (commit HEAD)",
+      "captured": "2026-10-26",
+      "retrieved": "2026-12-08",
+      "stored_px": [1200, 900],
+      "sha256": "b2a9c80072b60455d47ae102c0749ca20dc700fcc9dbf19de8cd50c4491df3c5",
+      "faces": ["Baseline model comparison only (NOT real-building truth): documents 180-deg East-vs-West orientation inversion, extruded flat box, and melted IDW LiDAR roof skin"],
+      "viewpoint": {"pos_campus_m": [-381.4, -199.1, 17.5], "heading_deg": 307, "note": "Orthographic SE-looking-NW preview from build_massing_house_301836568_0fbca0e.py"},
+      "local_path": "audit/massing_house_301836568_0fbca0e/second_pass/sources/R5-BASELINE_preview_1200.jpg"
+    }
+  ]
+}
