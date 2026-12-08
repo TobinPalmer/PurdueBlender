@@ -6,6 +6,15 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **03:10Z (12-08): RESEARCH ANSWER 9 installed before Blender started.** RL answer 03:00Z (research commit 197de67e).
+  Ground builder now: 12 columns x −2.45/5.88/14.21 by y −16.85/−10.74/−4.63/+1.46 (0.86 m); breezeway open to y 6.87
+  (x < 9.80) / −2.45 (x > 9.80); solid north core y 6.87..13.35; E lobby wing x 9.80..13.30, y −2.45..6.87 with door
+  sets y −1.95..−0.35 and 3.95..6.15 on the x 13.30 wall; no W lobby; NW vestibule S wall solid. Tested first in a
+  cache copy (`<cache>\alt_ra9\`), copied in at 03:09Z with `multi_r02_blender.log` absent. Dry run of the installed
+  builder: 0 errors, 54 objects, 8881 faces, same_normal 0, outside []. change_log r02 Ground storey, checklist rows
+  19/23/26 and the evidence file updated. r02 job (task-1825, 02:22Z) still queued, position 11 of 30 at 03:09Z.
+  RR9 is answered; next request number 10.
+
 - **02:50Z (12-08): late r02 column edit committed before Blender started.** Breezeway columns moved onto the F3 grid
   (x −2.30/5.90/14.10 by y −16.85/−10.74/−4.63, 0.86 m; ESTIMATE, RESEARCH REQUEST 9 pending), dry run clean (0
   errors, 9026 faces, outside []). Evidence: `evidence/breezeway_columns_backprojection.md`; change_log r02 + checklist

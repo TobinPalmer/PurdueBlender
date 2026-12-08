@@ -119,27 +119,32 @@ moves every height below onto that datum.
 - NW vestibule opening header on the tower W face: 3.05–3.60 (was 2.90).
 - Low precast bench in front of the E wall north of the lobby: y 9.6..13.8, x 17.9..18.5, seat 0.38–0.52 on two
   pedestals (PURDUE_EVENTS_EAST, calibrated).
-- W lobby: the S door set (y −3.8..−2.0) is now confirmed in FLICKR_4062109632. The N set is still mirrored from the
-  E face (a pine hides it).
+- W lobby: RA8 reported the S door set (y −3.8..−2.0) in FLICKR_4062109632. Superseded by RESEARCH ANSWER 9: there is
+  no W lobby south of y 6.87 (see Ground storey).
 
 ### Ground storey [W −0.70, Sig −0.40, Mat −0.05]
 
-- Open breezeway at y −21.46..−4.59 under the tower: precast columns with joint rings at 0.90/1.80/2.70 (layout in the
-  late edit below), a soffit at 3.60 with downlights, and paving. The canopy fascia runs 3.60–4.35 (RA7 LiDAR fascia; calibrated soffit
-  3.55–3.60). The enclosed storefront is gone from that stretch (PURDUE_EVENTS_EAST, PURDUE_ALUMNUS_2019, OEP_MATH,
-  BOT2022_EXB).
+- Open breezeway under the tower from y −21.46 north to y 6.87 for x < 9.80 and to y −2.45 for x > 9.80 (RESEARCH
+  ANSWER 9, research commit 197de67e). Twelve freestanding precast columns, 0.86 m square, on the BOT2022_EXB F3 grid:
+  x −2.45 / 5.88 / 14.21 × y −16.85 / −10.74 / −4.63 / +1.46, joint rings at 0.90/1.80/2.70. Flat soffit at 3.60 with
+  downlights (none over the lobby wing or within 0.73 m of a column) and paving. The canopy fascia runs 3.60–4.35 (RA7
+  LiDAR fascia; calibrated soffit 3.55–3.60). The enclosed storefront is gone from that stretch (PURDUE_EVENTS_EAST,
+  PURDUE_ALUMNUS_2019, OEP_MATH, BOT2022_EXB).
 - Precast south core (y −27.05..−21.46) with the north-wall door at x 15.6 (RA7: doors x 14.5–16.5).
-- Lobbies (RA7): recessed white walls at x 15.80 (E, y −4.59..6.87) and x −4.30 (W, y −4.59..9.01), each with silver
-  doors at y −3.8..−2.0 and 1.9..4.1. E solid wall on the face from y 6.87 to 13.35; W face solid from y 11.93 to
-  13.35, NW vestibule storefront y 9.01..11.93 under a header from 2.90.
-- NW vestibule: white north wall with a slot window and a sconce, storefronts on W and S (RCAC2024_NEWS).
-- Late edit, made before the r02 Blender run (ESTIMATE, pending RESEARCH REQUEST 9): breezeway columns moved onto the
-  BOT2022_EXB F3 structural grid. Lines x −2.30 / 5.90 / 14.10, rows between the window pairs at y −16.85 / −10.74 /
-  −4.63 (the canopy V-notch centres), 0.86 m square. The first r02 draft had 0.58 m columns under the pairs at x
-  −5.25/−2.30/14.15/17.05. The four lobby-zone columns (x −5.25/17.05, y −1.66/4.45) keep their positions, now also
-  0.86 m. Downlights skip any spot within 0.73 m of a column. Evidence and method (PURDUE_EVENTS_EAST back-projection
-  with the review_r01 camera, F3 plan, PURDUE_ALUMNUS_2019 size): `evidence/breezeway_columns_backprojection.md`. This
-  disagrees with the research README column list (checklist row 26).
+- North core (RA9): solid precast walls 0–3.60 from y 6.87 to the north face (13.35) on the tower faces, with the
+  interior ceiling and floor behind them. RA9 gives the core as x −5.45..17.25; the builder keeps the tower faces at
+  −5.55 / 17.35.
+- Recessed E lobby wing (RA9): x 9.80..13.30, y −2.45..6.87. E wall at x 13.30 with two silver door sets, y −1.95..−0.35
+  (1.60 m) and y 3.95..6.15 (2.20 m with sidelites), openings 0–2.55 (PURDUE_EVENTS_EAST, RL ruler overlay; the
+  transom line at 2.13 is an estimate). S wall at y −2.45 (SE corner seen in PURDUE_EVENTS_EAST). The W wall at x 9.80
+  has no photo: solid, ESTIMATE.
+- NW vestibule (x −10.74..−5.45, y 9.01..11.93): precast N wall with a slot window and a sconce (RCAC2024_NEWS), solid
+  precast S wall (RA9), W glass doors under a band to 3.10. The tower W face carries the opening header at 3.05–3.60.
+- Removed per RA9: the W lobby (RA7/RA8 walls at x −4.30, doors y −3.8..−2.0 and 1.9..4.1), the old E lobby wall at
+  x 15.80, the lobby-zone columns at x −5.25 / 17.05, and the vestibule S storefront.
+- Before RA9 (ESTIMATE, commit 4007b030) the columns stood on x −2.30 / 5.90 / 14.10 in three rows, from my own
+  PURDUE_EVENTS_EAST back-projection (`evidence/breezeway_columns_backprojection.md`). RA9 moves them by at most
+  0.15 m in x and adds the y +1.46 row.
 - Lecture hall 175 set hidden, lights included; it stood in the breezeway. The object count is logged in
   `build_report.json` "hidden".
 
@@ -195,12 +200,16 @@ moves every height below onto that datum.
   0 errors, 55 objects, 9076 faces, 0 degenerate faces, 0 same-normal coincident pairs, nothing outside the bounds.
   After the late column edit: 0 errors, 55 objects, 9026 faces, 0 degenerate, 0 same-normal coincident pairs, nothing
   outside the bounds. New option `DRY_ALT_DIR` runs an alternative part builder from another folder (what-if checks).
+  After the RA9 ground storey (installed builder, no `DRY_ALT_DIR`): 0 errors, 54 objects, 8881 faces, 0 degenerate,
+  0 same-normal coincident pairs, nothing outside the bounds. `MATH_SP_Ground_soffit` is gone; its soffit faces are now
+  in `MATH_SP_Breezeway_soffit` (no builder or tool refers to the old name).
   These dry runs check geometry only; they are not review evidence.
 
 ### Run note
 
 - `make_revision.py r02` was first queued at 22:44Z. The server restarts and the 01:21Z pause stopped those queued
   runs before Blender started, and it was re-queued at 02:22Z (12-08). The late column edit was committed after that
-  but before Blender started, so the build uses it. `CHANGED_DURING_RUN` compares against builder hashes taken at
+  but before Blender started, so the build uses it. The RA9 ground storey was installed at 03:09Z, also before Blender
+  started (no `multi_r02_blender.log` at copy time). `CHANGED_DURING_RUN` compares against builder hashes taken at
   queue time, so that warning is expected for `build_math_sciences_sp_ground.py`. `builder_src/` is copied at the end
   of the run, and the builders were not edited after Blender started.

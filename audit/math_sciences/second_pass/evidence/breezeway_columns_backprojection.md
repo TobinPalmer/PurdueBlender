@@ -62,3 +62,16 @@ lines (x about 5.9 and -2.3) on the same rows; I did not solve them one by one.
   white truck at u 640-680 there. Lobby wall and lobby column positions are therefore open (RESEARCH REQUEST 9).
 - Geometry check only: the dry-run mesh drawn over the photo with the same camera (`tools/dry_match.py`, cache
   `preview_r02/mB_events_overlay.jpg`) lines up with P1, P6 and roughly P5. That overlay is not review evidence.
+
+## RESEARCH ANSWER 9 (research commit 197de67e)
+
+- RA9 (research lead; its overlays are in the cache `refs/req9_*`: PURDUE_EVENTS_EAST, PURDUE_ALUMNUS_2019,
+  FLICKR_4062109632 NW, the BOT2022_EXB F03 and G plan grids) gives twelve freestanding 0.86 m columns at
+  x -2.45 / 5.88 / 14.21 by y -16.85 / -10.74 / -4.63 / +1.46, and no columns at x -5.25 / 17.05.
+- My three rows agree with RA9 within 0.15 m in x. RA9 has a column at (14.21, +1.46), where my fit above put P9
+  (14.1, +1.46).
+- RA9 puts the E lobby wall at x 13.30 (west of 13.6, as P9 needed) and the lobby wing S wall at y -2.45 for
+  x 9.80..13.30 only. The breezeway stays open north to y 6.87 for x < 9.80. That is consistent with the foliage and
+  the truck I saw at u 612-680, where the old lobby S wall would have stood.
+- The ground builder follows RA9 from 03:09Z (12-08), before the r02 Blender run. The column and lobby positions are
+  now research values, not my estimate. The lobby wing W wall at x 9.80 is still an estimate (no photo).
