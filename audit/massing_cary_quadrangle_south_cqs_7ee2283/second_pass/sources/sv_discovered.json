@@ -1,0 +1,158 @@
+[
+  {
+    "name": "sv_south_center_towers",
+    "pano": "e35280DR1cwV6yN5obXARQ",
+    "lat": 40.43139603598988,
+    "lon": -86.91800877496512,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 2.4,
+    "fov": 88,
+    "pitch": 10
+  },
+  {
+    "name": "sv_south_center_close",
+    "pano": "e35280DR1cwV6yN5obXARQ",
+    "lat": 40.43139603598988,
+    "lon": -86.91800877496512,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 2.4,
+    "fov": 56,
+    "pitch": 12
+  },
+  {
+    "name": "sv_south_west_wing",
+    "pano": "DsaAiUl_xm_2My3NcQkXJA",
+    "lat": 40.43140907982773,
+    "lon": -86.9186164541193,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 4.0,
+    "fov": 84,
+    "pitch": 6
+  },
+  {
+    "name": "sv_south_east_wing",
+    "pano": "tEWmGu5X5knvLoSqGWktnA",
+    "lat": 40.431433754441635,
+    "lon": -86.91727447303296,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 347.6,
+    "fov": 84,
+    "pitch": 6
+  },
+  {
+    "name": "sv_se_corner_oblique",
+    "pano": "WmY5teJz4bn6XuTcIshwyQ",
+    "lat": 40.43162083023522,
+    "lon": -86.91668382743693,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 295.6,
+    "fov": 84,
+    "pitch": 5
+  },
+  {
+    "name": "sv_sw_corner_oblique",
+    "pano": "6zBgpiW4LeUuWT9KieW-zw",
+    "lat": 40.43165984816106,
+    "lon": -86.91923284153702,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 67.6,
+    "fov": 84,
+    "pitch": 5
+  },
+  {
+    "name": "sv_east_university_end",
+    "pano": "qok_ipp79PEb4HHfr2VYcw",
+    "lat": 40.431799697217066,
+    "lon": -86.9166870387335,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 276.2,
+    "fov": 82,
+    "pitch": 5
+  },
+  {
+    "name": "sv_west_russell_end",
+    "pano": "LoONyvu7bZ4UU_MjSha-ww",
+    "lat": 40.43183673598185,
+    "lon": -86.91922878940035,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 91.1,
+    "fov": 82,
+    "pitch": 5
+  },
+  {
+    "name": "sv_north_courtyard_center",
+    "pano": "Eg_tSSO19ztI16XiVl44tQ",
+    "lat": 40.43292152534669,
+    "lon": -86.9179486029968,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 181.3,
+    "fov": 88,
+    "pitch": 8
+  },
+  {
+    "name": "sv_ne_courtyard_oblique",
+    "pano": "2z2PQ45QsQtUilIObIXbpg",
+    "lat": 40.43229343113484,
+    "lon": -86.91669690200021,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 253.2,
+    "fov": 86,
+    "pitch": 6
+  },
+  {
+    "name": "sv_nw_courtyard_oblique",
+    "pano": "_nhr35tbE0tXDrU3jbIMfA",
+    "lat": 40.43227997875766,
+    "lon": -86.91921487451336,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 106.7,
+    "fov": 86,
+    "pitch": 6
+  },
+  {
+    "name": "sv_courtyard_east_connector",
+    "pano": "TXYklD5T-K3FdaAZknfgDQ",
+    "lat": 40.43219704986424,
+    "lon": -86.91669392008258,
+    "date": [
+      2026,
+      4
+    ],
+    "heading": 250.9,
+    "fov": 84,
+    "pitch": 5
+  }
+]

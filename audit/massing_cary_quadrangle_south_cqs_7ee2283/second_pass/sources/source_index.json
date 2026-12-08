@@ -1,0 +1,142 @@
+{
+  "building_id": "massing_cary_quadrangle_south_cqs_7ee2283",
+  "rank": 97,
+  "official_name": "Franklin Levering Cary Quadrangle South (CQS)",
+  "purdue_code": "CQS",
+  "address": "1016 W. Stadium Ave, West Lafayette, IN 47906",
+  "architect": "Walter Scholer (1939-1940)",
+  "style": "Collegiate Gothic / Tudor Revival",
+  "gis_fid": 653,
+  "manifest_placement_transform": "identity (campus world meters)",
+  "scene_name": "Building_massing_cary_quadrangle_south_cqs_7ee2283",
+  "export_collection": "Asset_massing_cary_quadrangle_south_cqs_7ee2283",
+  "root_empty": "AssetRoot_massing_cary_quadrangle_south_cqs_7ee2283",
+  "world_bounds_m": {
+    "x": [-447.6234, -277.5606],
+    "y": [477.3015, 525.4643],
+    "z": [0.0, 22.125]
+  },
+  "symmetric_local_frame": {
+    "cx_sym": -362.1071,
+    "cy_sym": 501.3711,
+    "theta_deg": -1.399474,
+    "u_bounds_m": [-85.161, 84.787],
+    "v_bounds_m": [-23.133, 23.942]
+  },
+  "sources": [
+    {
+      "file": "purdue_gis_fid653_cqs.geojson",
+      "type": "gis_footprint",
+      "provider": "Purdue University Enterprise GIS (Building Shapes, FID 653)",
+      "notes": "Exact 341-vertex Omega-shaped polygon footprint in WGS84"
+    },
+    {
+      "file": "baseline_loops.json",
+      "type": "baseline_extraction",
+      "provider": "Baseline modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend",
+      "notes": "Extracted ground-level footprint loop & 72 Z levels from first-pass baseline (max Z = 22.125 m)"
+    },
+    {
+      "file": "ndhm_heights_2018.json",
+      "type": "lidar_ndhm",
+      "provider": "Indiana 2018 3DEP Statewide LiDAR NDHM (5-ft tile in2018_29951885_12_ndhm.tif, EPSG:2968)",
+      "notes": "Sampled exact heights: 4 octagonal towers 22.06-22.16 m, shoulders 15.40-15.68 m, ridges 16.33-16.81 m, eaves 11.92 m, end chimneys 19.15-19.69 m, end porches/annex 3.80 m"
+    },
+    {
+      "file": "indiana_2023_orthophoto_cqs.jpg",
+      "type": "aerial_orthophoto",
+      "provider": "IndianaMap 2023 Statewide 6-inch Leaf-Off Orthophoto",
+      "notes": "High-res vertical aerial showing roof geometry, 4 octagonal towers, dormers, chimneys & East north service annex"
+    },
+    {
+      "file": "cqs_orthophoto_footprint_overlay.png",
+      "type": "aerial_overlay",
+      "provider": "IndianaMap 2023 Orthophoto + Purdue GIS FID 653",
+      "notes": "Verification overlay aligning GIS polygon directly onto 2023 aerial imagery"
+    },
+    {
+      "file": "cary_south_wikimedia_2006.jpg",
+      "type": "ground_photo",
+      "provider": "Wikimedia Commons (2006)",
+      "notes": "Unobstructed straight-on South facade photo of twin octagonal crenellated towers, central 2-story 5-faceted limestone oriel, 1F Gothic tracery window, crest shield, twin pointed-arch portals & balustraded terrace"
+    },
+    {
+      "file": "sv_south_center_towers.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "Wide South Stadium Ave forecourt view showing twin towers, framing connector cross-gables & CARY QUADRANGLE entrance wall"
+    },
+    {
+      "file": "sv_south_center_close.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "Closer South forecourt view of central gatehouse, twin portals, shoulder wings & projecting connector gables"
+    },
+    {
+      "file": "sv_south_west_wing.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "South Stadium Ave elevation of West Wing: connector bay window, stair tower, limestone vertical bay, cross-gable & dormers"
+    },
+    {
+      "file": "sv_south_east_wing.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "South Stadium Ave elevation of East Wing: connector bay window, crenellated stair tower, limestone 2-window bay, cross-gable & dormers"
+    },
+    {
+      "file": "sv_se_corner_oblique.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "Southeast corner oblique from Stadium Ave & University St"
+    },
+    {
+      "file": "sv_sw_corner_oblique.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "Southwest corner oblique from Stadium Ave & Russell St"
+    },
+    {
+      "file": "sv_east_university_end.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "East University St gable end: 1-story limestone Tudor entrance vestibule, 3 brick stories, arched attic window & 4-pot chimney"
+    },
+    {
+      "file": "sv_west_russell_end.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "West Russell St gable end matching East end with 1-story limestone Tudor entrance vestibule & 4-pot chimney"
+    },
+    {
+      "file": "sv_north_courtyard_center.jpg",
+      "type": "street_view",
+      "provider": "Google Street View (April 2026, leaf-off)",
+      "notes": "North courtyard face looking South across Cary Quad: twin North octagonal crenellated towers, 4-story limestone-mullioned central window stack & flanking portals"
+    },
+    {
+      "file": "int_cqs_knight_spot_a.jpg",
+      "type": "interior_photo",
+      "provider": "SchoolDesigns.com (Cary South Renovation)",
+      "notes": "Cary Knight Spot Grill: curved dropped wood/metallic ceiling soffit, mosaic cylindrical columns, stained terracotta & charcoal curved floor bands, high-top bar counter & round cafe tables"
+    },
+    {
+      "file": "int_cqs_knight_spot_b.jpg",
+      "type": "interior_photo",
+      "provider": "SchoolDesigns.com (Cary South Renovation)",
+      "notes": "Cary Knight Spot Grill: tufted crimson banquette booths, crimson accent wall, serving counter & circular floor geometry"
+    },
+    {
+      "file": "int_cqs_heritage_lounge.jpg",
+      "type": "interior_photo",
+      "provider": "SchoolDesigns.com (Cary South Renovation)",
+      "notes": "Formal Collegiate Gothic Heritage Lounge: carved Indiana limestone fireplace w/ round oak mirror, mahogany wainscoting, navy club armchairs, warm oak coffee tables & art"
+    },
+    {
+      "file": "int_cqs_dining_lobby.jpg",
+      "type": "interior_photo",
+      "provider": "SchoolDesigns.com (Cary South Renovation)",
+      "notes": "Cary South Commons & Main Office Lobby: warm stone tile floor, dark wood trim, multi-globe brass chandeliers & reception desk w/ green banker's lamp"
+    }
+  ]
+}

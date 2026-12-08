@@ -1,0 +1,162 @@
+{
+  "south_west_tower": {
+    "uv": [
+      -4.4,
+      9.5
+    ],
+    "median_m": 22.08,
+    "max_m": 22.16
+  },
+  "south_east_tower": {
+    "uv": [
+      5.4,
+      9.5
+    ],
+    "median_m": 22.11,
+    "max_m": 22.14
+  },
+  "north_west_tower": {
+    "uv": [
+      -4.4,
+      22.8
+    ],
+    "median_m": 22.06,
+    "max_m": 22.12
+  },
+  "north_east_tower": {
+    "uv": [
+      5.4,
+      22.8
+    ],
+    "median_m": 22.06,
+    "max_m": 22.09
+  },
+  "center_gable_between": {
+    "uv": [
+      0.5,
+      16.0
+    ],
+    "median_m": 19.27,
+    "max_m": 22.06
+  },
+  "west_shoulder_tower": {
+    "uv": [
+      -9.5,
+      16.0
+    ],
+    "median_m": 15.1,
+    "max_m": 15.68
+  },
+  "east_shoulder_tower": {
+    "uv": [
+      10.5,
+      16.0
+    ],
+    "median_m": 15.4,
+    "max_m": 15.51
+  },
+  "north_bar_west_ridge": {
+    "uv": [
+      -22.0,
+      16.0
+    ],
+    "median_m": 16.06,
+    "max_m": 16.77
+  },
+  "north_bar_east_ridge": {
+    "uv": [
+      23.0,
+      16.0
+    ],
+    "median_m": 15.64,
+    "max_m": 16.81
+  },
+  "west_conn_ridge": {
+    "uv": [
+      -35.8,
+      -5.0
+    ],
+    "median_m": 13.88,
+    "max_m": 15.02
+  },
+  "east_conn_ridge": {
+    "uv": [
+      36.8,
+      -5.0
+    ],
+    "median_m": 15.16,
+    "max_m": 16.33
+  },
+  "west_wing_ridge": {
+    "uv": [
+      -62.0,
+      -14.0
+    ],
+    "median_m": 15.18,
+    "max_m": 16.66
+  },
+  "east_wing_ridge": {
+    "uv": [
+      63.0,
+      -14.0
+    ],
+    "median_m": 14.92,
+    "max_m": 16.5
+  },
+  "west_wing_eave": {
+    "uv": [
+      -62.0,
+      -20.5
+    ],
+    "median_m": 15.98,
+    "max_m": 17.19
+  },
+  "east_wing_eave": {
+    "uv": [
+      63.0,
+      -20.5
+    ],
+    "median_m": 11.92,
+    "max_m": 13.88
+  },
+  "west_end_chimney": {
+    "uv": [
+      -80.5,
+      -14.0
+    ],
+    "median_m": 13.52,
+    "max_m": 19.69
+  },
+  "east_end_chimney": {
+    "uv": [
+      81.5,
+      -14.0
+    ],
+    "median_m": 13.93,
+    "max_m": 19.15
+  },
+  "west_end_porch": {
+    "uv": [
+      -83.5,
+      -14.0
+    ],
+    "median_m": 3.06,
+    "max_m": 4.4
+  },
+  "east_north_annex": {
+    "uv": [
+      63.5,
+      -4.5
+    ],
+    "median_m": 2.26,
+    "max_m": 10.8
+  },
+  "forecourt_ground": {
+    "uv": [
+      0.5,
+      -10.0
+    ],
+    "median_m": 0.02,
+    "max_m": 0.04
+  }
+}
