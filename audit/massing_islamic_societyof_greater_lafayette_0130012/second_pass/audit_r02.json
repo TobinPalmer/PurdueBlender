@@ -1,0 +1,531 @@
+{
+  "blend_path": "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend",
+  "sha256": "deedef827921e73c4d02bfa65a3c7c5b86d5d096ce21a78b732dea240ddef8bc",
+  "scene_name": "Building_massing_islamic_societyof_greater_lafayette_0130012",
+  "scene_name_ok": true,
+  "collection_exists": true,
+  "object_count": 82,
+  "mesh_count": 60,
+  "light_count": 22,
+  "total_verts": 119433,
+  "total_faces": 34140,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    {
+      "name": "isgl_islamic_medallion.png",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "isgl_sign_plaque.png",
+      "size": [
+        1280,
+        384
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "world_bounds_m": {
+    "x": [
+      -444.9937,
+      -418.6686
+    ],
+    "y": [
+      -227.3216,
+      -202.6094
+    ],
+    "z": [
+      0.0,
+      9.65
+    ]
+  },
+  "z_min_zero_ok": true,
+  "diff_mat_sat_overlap_count": 0,
+  "same_mat_sat_overlap_count": 743,
+  "diff_mat_sat_overlaps_sample": [],
+  "same_mat_sat_overlaps_sample": [
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0415,
+      "uvz": [
+        19.12,
+        12.94,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0374,
+      "uvz": [
+        12.457,
+        19.602,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0153,
+      "uvz": [
+        21.505,
+        11.735,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0346,
+      "uvz": [
+        21.097,
+        20.092,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0374,
+      "uvz": [
+        13.03,
+        20.36,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0355,
+      "uvz": [
+        21.097,
+        20.092,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0309,
+      "uvz": [
+        21.505,
+        11.735,
+        0.0
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtTrim_Concrete",
+      "mat1": "ISGL_Concrete",
+      "obj2": "ISGL_ExtTrim_Concrete",
+      "mat2": "ISGL_Concrete",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 1.4573,
+      "uvz": [
+        1.95,
+        3.396,
+        0.008
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtTrim_Concrete",
+      "mat1": "ISGL_Concrete",
+      "obj2": "ISGL_ExtTrim_Concrete",
+      "mat2": "ISGL_Concrete",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 1.4573,
+      "uvz": [
+        1.95,
+        3.396,
+        0.132
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 3.1536,
+      "uvz": [
+        0.146,
+        9.25,
+        0.14
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 1.5768,
+      "uvz": [
+        0.146,
+        18.42,
+        0.14
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 0.16,
+      "uvz": [
+        22.099,
+        0.646,
+        0.14
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 2.3544,
+      "uvz": [
+        22.099,
+        6.012,
+        0.14
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 2.1252,
+      "uvz": [
+        4.011,
+        20.974,
+        0.14
+      ],
+      "n": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_ExtWall_Brick",
+      "mat1": "ISGL_Brick",
+      "obj2": "ISGL_ExtWall_Brick",
+      "mat2": "ISGL_Brick",
+      "same_dir": false,
+      "pdist": 0.0,
+      "area": 0.7066,
+      "uvz": [
+        9.91,
+        20.974,
+        0.14
+      ],
+      "n": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.003,
+      "uvz": [
+        12.78,
+        19.56,
+        0.148
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0021,
+      "uvz": [
+        21.22,
+        11.965,
+        0.148
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0016,
+      "uvz": [
+        12.78,
+        19.56,
+        0.148
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0014,
+      "uvz": [
+        4.845,
+        10.42,
+        0.154
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0014,
+      "uvz": [
+        3.56,
+        14.62,
+        0.154
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0042,
+      "uvz": [
+        20.835,
+        19.825,
+        0.156
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntWall_Plaster",
+      "mat1": "ISGL_Plaster",
+      "obj2": "ISGL_IntWall_Plaster",
+      "mat2": "ISGL_Plaster",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.0039,
+      "uvz": [
+        20.835,
+        19.825,
+        0.156
+      ],
+      "n": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntFurn_Walnut",
+      "mat1": "ISGL_Walnut",
+      "obj2": "ISGL_IntFurn_Walnut",
+      "mat2": "ISGL_Walnut",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.001,
+      "uvz": [
+        7.12,
+        3.78,
+        0.156
+      ],
+      "n": [
+        0.0,
+        -0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntFurn_Walnut",
+      "mat1": "ISGL_Walnut",
+      "obj2": "ISGL_IntFurn_Walnut",
+      "mat2": "ISGL_Walnut",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.001,
+      "uvz": [
+        7.12,
+        1.42,
+        0.156
+      ],
+      "n": [
+        0.0,
+        -0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj1": "ISGL_IntFurn_Walnut",
+      "mat1": "ISGL_Walnut",
+      "obj2": "ISGL_IntFurn_Walnut",
+      "mat2": "ISGL_Walnut",
+      "same_dir": true,
+      "pdist": 0.0,
+      "area": 0.001,
+      "uvz": [
+        7.12,
+        10.38,
+        0.156
+      ],
+      "n": [
+        0.0,
+        -0.0,
+        -1.0
+      ]
+    }
+  ],
+  "glass_face_count": 144,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

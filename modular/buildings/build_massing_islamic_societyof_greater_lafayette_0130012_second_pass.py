@@ -935,25 +935,27 @@ def build_exterior(B):
         B.box('ExtTrim', 'ISGL_DarkBronze', su - 0.14, su + 0.14, V_S - 0.12, V_S - 0.012, 3.65, 3.86)
     # Row of 5 authentic organic tapered pyramidal dark-pine arborvitae evergreen shrubs along First St (sv_south_front_first_st.jpg!)
     for idx_e, eu in enumerate((12.0, 14.0, 14.9, 16.5, 21.7)):
-        h_sc = 1.0 + 0.09 * ((idx_e * 3) % 3 - 1)
-        B.cyl('ExtTrim', 'ISGL_Walnut', eu, V_S - 0.56, 0.008, 0.28, 0.055, segs=8)
-        # 7 dense organic ruffled tiers of small multi-faceted pine tufts tapering naturally into a crisp pyramidal point!
-        for tier in range(7):
-            zt = (0.24 + tier * 0.21) * h_sc
-            t_frac = tier / 6.0
-            ring_r = (0.24 * (1.0 - 0.82 * t_frac)) * h_sc
-            tuft_r = (0.135 * (1.0 - 0.45 * t_frac)) * h_sc
-            n_t = max(3, 7 - tier)
-            # Central dense core tuft
-            B.sphere('ExtTrim', 'ISGL_Evergreen', eu, V_S - 0.56, zt, tuft_r * 1.15, rings=4, segs=5)
-            for k in range(n_t):
-                ang = (2.0 * math.pi * k / n_t) + tier * 0.85 + idx_e * 1.3
-                jitter = 0.88 + 0.24 * (((k * 7 + tier * 11 + idx_e * 5) % 5) / 4.0)
-                du = math.cos(ang) * ring_r * jitter
-                dv = math.sin(ang) * ring_r * jitter
-                dz_j = (((k * 3 + tier * 5) % 3) - 1) * 0.03
-                B.sphere('ExtTrim', 'ISGL_Evergreen', eu + du, V_S - 0.56 + dv, max(0.18, zt + dz_j), tuft_r * jitter, rings=4, segs=5)
-        B.sphere('ExtTrim', 'ISGL_Evergreen', eu, V_S - 0.56, 1.62 * h_sc, 0.075 * h_sc, rings=4, segs=5)
+        h_sc = 1.0 + 0.08 * ((idx_e * 3) % 3 - 1)
+        B.cyl('ExtTrim', 'ISGL_Walnut', eu, V_S - 0.56, 0.008, 0.24, 0.052, segs=8)
+        # Sleek dense pyramidal arborvitae foliage spire: layered tapered foliage cones + subtle organic side sprigs
+        for tier in range(6):
+            zt0 = (0.20 + tier * 0.22) * h_sc
+            zt1 = (0.56 + tier * 0.22) * h_sc
+            t_frac = tier / 5.0
+            r_bot = (0.33 * (1.0 - 0.72 * t_frac)) * h_sc
+            r_top = (0.16 * (1.0 - 0.85 * t_frac)) * h_sc
+            B.rod('ExtTrim', 'ISGL_Evergreen', (eu, V_S - 0.56, zt0), (eu, V_S - 0.56, zt1), r_bot, r_top, segs=9)
+            n_sp = max(4, 7 - tier)
+            for k in range(n_sp):
+                ang = (2.0 * math.pi * k / n_sp) + tier * 0.72 + idx_e * 1.1
+                rad_o = r_bot * 0.52
+                du = math.cos(ang) * rad_o
+                dv = math.sin(ang) * rad_o
+                B.rod('ExtTrim', 'ISGL_Evergreen',
+                      (eu + du * 0.65, V_S - 0.56 + dv * 0.65, zt0 + 0.02),
+                      (eu + du * 1.05, V_S - 0.56 + dv * 1.05, zt0 + 0.24 * h_sc),
+                      r_bot * 0.42, r_bot * 0.14, segs=6)
+        B.rod('ExtTrim', 'ISGL_Evergreen', (eu, V_S - 0.56, 1.48 * h_sc), (eu, V_S - 0.56, 1.78 * h_sc), 0.11 * h_sc, 0.015, segs=7)
 
     # =========================================================================
     # 2. WEST FACADE — N. RUSSELL ST (U = 0.00, V = 0.00 .. 21.12, sv_west_russell_st.jpg!)
@@ -993,16 +995,22 @@ def build_exterior(B):
     B.box('ExtTrim', 'ISGL_Concrete', 0.572, 3.838, 0.012, 3.838, 0.008, Z_L1 - 0.008)
     B.box('ExtTrim', 'ISGL_Concrete', 0.012, 0.558, 0.572, 3.838, 0.008, Z_L1 - 0.008)
     B.box('ExtTrim', 'ISGL_CeilingWhite', 0.57, 3.84, 0.57, 3.84, 3.16, 3.21)
-    # Recessed North-facing back wall of SW loggia (V = 3.85, U = 0.38..4.18) w/ MAIN GLAZED DOUBLE ENTRANCE DOORS!
+    # Recessed North-facing back wall of SW loggia (V = 3.85, U = 0.38..4.122 — strictly behind East Foyer plaster!) w/ MAIN GLAZED DOUBLE ENTRANCE DOORS!
     log_n_ops = []
     add_ext_door(B, 'U', 3.85, -1, 1.15, 2.75, Z_L1, 2.52, log_n_ops, door_mat='ISGL_DarkBronze', has_glass=True)
-    add_punched_wall(B, 'U', 3.85, 0.38, 4.18, Z_L1 + 0.008, 3.21, 0.34, -1, log_n_ops, mat='ISGL_BuffBlock', pl_lo=0.02, pl_hi=0.02)
+    add_punched_wall(B, 'U', 3.85, 0.38, 4.122, Z_L1 + 0.008, 3.21, 0.34, -1, log_n_ops, mat='ISGL_BuffBlock', pl_lo=0.02, pl_hi=0.0)
     # Recessed West-facing side wall of SW loggia (U = 3.85, V = 0.38..3.83)
     add_punched_wall(B, 'V', 3.85, 0.38, 3.83, Z_L1 + 0.008, 3.21, 0.34, -1, [], mat='ISGL_BuffBlock', pl_lo=0.02, pl_hi=0.02)
-    # Smooth white interior plaster corner wrap sealing raw sandstone block inside SW Foyer corner + baseboards!
-    B.box('IntWall', 'ISGL_Plaster', 4.132, 4.210, 4.132, 4.210, Z_L1 + 0.012, Z_CEIL_L1 - 0.024)
-    B.box('IntTrim', 'ISGL_DarkWood', 2.82, 4.235, 4.205, 4.230, Z_L1 + 0.014, Z_L1 + 0.12)
-    B.box('IntTrim', 'ISGL_DarkWood', 4.205, 4.230, 0.42, 4.200, Z_L1 + 0.014, Z_L1 + 0.12)
+    # Seamless continuous white interior plaster sheet wrapping East face of SW loggia (U=4.138..4.190, V=3.814..4.190) -> ZERO raw sandstone indoors!
+    B.box('IntWall', 'ISGL_Plaster', 4.138, 4.190, 3.814, 4.190, Z_L1 + 0.016, 3.194)
+    # Finished dark-wood interior doorway casing & threshold sill wrapping inside jambs of SW glazed entrance doors!
+    B.box('IntTrim', 'ISGL_DarkWood', 1.160, 1.204, 4.060, 4.198, Z_L1 + 0.028, 2.512)
+    B.box('IntTrim', 'ISGL_DarkWood', 2.696, 2.740, 4.060, 4.198, Z_L1 + 0.028, 2.512)
+    B.box('IntTrim', 'ISGL_DarkWood', 1.210, 2.690, 4.060, 4.198, 2.464, 2.512)
+    B.box('ExtTrim', 'ISGL_DarkBronze', 1.160, 2.740, 4.058, 4.196, Z_L1 + 0.008, Z_L1 + 0.022)
+    # Continuous dark-walnut baseboards wrapping SW Foyer corner cleanly (10mm proud of U=4.190 / V=4.190 plaster!)
+    B.box('IntTrim', 'ISGL_DarkWood', 2.76, 4.225, 4.200, 4.225, Z_L1 + 0.014, Z_L1 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 4.200, 4.225, 0.42, 4.192, Z_L1 + 0.014, Z_L1 + 0.12)
     # Crisp UV-mapped GREATER LAFAYETTE ISLAMIC CENTER sign plaque mounted inside SW entry loggia above main glass doors!
     B.box('ExtTrim', 'ISGL_DarkBronze', 0.85, 3.35, 3.79, 3.83, 2.58, 3.10)
     B.uv_panel('ExtTrim', 'ISGL_SignPlaque', (0.89, 3.782, 2.62), (3.31, 3.782, 2.62), (3.31, 3.782, 3.06), (0.89, 3.782, 3.06))
@@ -1215,11 +1223,11 @@ def add_int_wall_u(B, u_c, v0, v1, z0, z1, doors=(), windows=(), thick=0.14):
             B.box('IntWall', 'ISGL_Plaster', u0, u1, da, db, za, oa)
         if zb - ob > 0.04:
             B.box('IntWall', 'ISGL_Plaster', u0, u1, da, db, ob, zb)
-        B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.012, u1 + 0.012, da + 0.008, da + 0.052, oa + 0.004, ob - 0.008)
-        B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.012, u1 + 0.012, db - 0.052, db - 0.008, oa + 0.004, ob - 0.008)
+        B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.012, u1 + 0.012, da + 0.008, da + 0.052, oa + 0.008, ob - 0.008)
+        B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.012, u1 + 0.012, db - 0.052, db - 0.008, oa + 0.008, ob - 0.008)
         B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.012, u1 + 0.012, da + 0.058, db - 0.058, ob - 0.052, ob - 0.008)
         if kind == 'win':
-            B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.024, u1 + 0.024, da + 0.008, db - 0.008, oa + 0.006, oa + 0.048)
+            B.box('IntTrim', 'ISGL_DarkWood', u0 - 0.024, u1 + 0.024, da + 0.008, db - 0.008, oa + 0.008, oa + 0.050)
         elif db - da < 1.25:
             B.box('IntTrim', 'ISGL_Oak', u1 + 0.018, u1 + 0.056, da + 0.066, da + 0.62, za + 0.008, ob - 0.064)
             # Dual-side brushed-brass lever handles & escutcheons on every interior wooden door!
@@ -1336,8 +1344,8 @@ def add_bankers_lamp(B, cu, cv, z_top, yaw_deg=0.0):
     B.cyl('IntLight', 'ISGL_BrassGold', cu, cv, z_top + 0.008, z_top + 0.036, 0.078, segs=16)
     B.rod('IntLight', 'ISGL_BrassGold', pt(0.0, 0.0, 0.036), pt(0.0, -0.02, 0.24), 0.013, 0.011, segs=10)
     B.rod('IntLight', 'ISGL_BrassGold', pt(0.0, -0.02, 0.24), pt(0.0, 0.02, 0.31), 0.011, 0.010, segs=10)
-    B.rod('IntLight', 'ISGL_EmeraldGlass', pt(-0.10, 0.02, 0.295), pt(0.10, 0.02, 0.295), 0.052, 0.052, segs=14)
-    B.rod('IntLight', 'ISGL_WarmGlow', pt(-0.07, 0.02, 0.268), pt(0.07, 0.02, 0.268), 0.020, 0.020, segs=10)
+    B.rod('IntLight', 'ISGL_EmeraldGlass', pt(-0.10, 0.02, 0.298), pt(0.10, 0.02, 0.298), 0.050, 0.050, segs=14)
+    B.rod('IntLight', 'ISGL_WarmGlow', pt(-0.07, 0.02, 0.256), pt(0.07, 0.02, 0.256), 0.018, 0.018, segs=10)
 
 
 def add_study_desk(B, cu, cv, zf, yaw_deg=0.0, has_monitor=True):
@@ -1376,8 +1384,8 @@ def add_mihrab_and_minbar(B, cu, cv, zf, z_ceil, full_minbar=True):
     a = math.radians(yaw); ca, sa = math.cos(a), math.sin(a)
     def loc(lu, lv, lz):
         return (cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, zf + lz)
-    # 1. Sculpted Carved Limestone Mihrab Frame (recessed niche depth = 0.26m, width = 1.90m, adaptive height!)
-    mh_h = min(2.72, (z_ceil - zf) - 0.32)
+    # 1. Sculpted Carved Limestone Mihrab Frame (recessed niche depth = 0.26m, width = 1.90m, adaptive height clear of ceiling beams!)
+    mh_h = min(2.72, (z_ceil - zf) - 0.42)
     for sgn in (-1, 1):
         px, py, pz = loc(sgn * 0.84, 0.14, mh_h * 0.5 + 0.02)
         B.rbox('IntFurn', 'ISGL_LimestoneInterior', px, py, pz, 0.24, 0.26, mh_h, yaw)
@@ -1425,8 +1433,8 @@ def add_mihrab_and_minbar(B, cu, cv, zf, z_ceil, full_minbar=True):
         B.rbox('IntFurn', 'ISGL_Walnut', *loc(1.35, 0.92, 0.44), 0.42, 0.28, 0.026, yaw)
         B.cyl('IntFurn', 'ISGL_Walnut', *loc(1.16, 1.05, 0.0)[:2], zf + 0.016, zf + 0.46, 0.024, segs=10)
         B.cyl('IntFurn', 'ISGL_Walnut', *loc(1.54, 1.05, 0.0)[:2], zf + 0.016, zf + 0.46, 0.024, segs=10)
-        B.rbox('IntFurn', 'ISGL_BrassGold', *loc(1.35, 1.05, 0.48), 0.36, 0.26, 0.020, yaw)
-        B.rbox('IntFurn', 'ISGL_WhitePorcelain', *loc(1.35, 1.05, 0.502), 0.33, 0.23, 0.014, yaw)
+        B.rbox('IntFurn', 'ISGL_BrassGold', *loc(1.35, 1.05, 0.480), 0.36, 0.26, 0.018, yaw)
+        B.rbox('IntFurn', 'ISGL_WhitePorcelain', *loc(1.35, 1.05, 0.506), 0.33, 0.23, 0.012, yaw)
 
 
 def add_wudu_and_restroom(B, u0, u1, v0, v1, zf, z_ceil, is_wudu=True, east_door=None):
@@ -1547,12 +1555,12 @@ def add_stair_flight_v(B, u0, u1, v0, v1, z0, z1, n_steps=16):
         zb = max(z0 + 0.014, zt - dz - 0.02)
         B.box('IntStair', 'ISGL_Oak', u0 + 0.04, u1 - 0.04, sa + 0.010, sb - 0.004, zb, zt)
         B.box('IntStair', 'ISGL_DarkWood', u0 + 0.03, u1 - 0.03, sa - 0.014, sa + 0.002, zt - 0.030, zt + 0.008)
-    # Smooth continuous sloped plaster waist soffit closing jagged stepped underside!
+    # Smooth continuous sloped plaster waist soffit closing jagged stepped underside (12mm inset clear of oak treads!)
     B.sloped_poly('IntStair', 'ISGL_Plaster', [
-        (u0 + 0.045, v0 + 0.14, z0 + 0.016),
-        (u1 - 0.045, v0 + 0.14, z0 + 0.016),
-        (u1 - 0.045, v1 + 0.02, z1 - 0.18),
-        (u0 + 0.045, v1 + 0.02, z1 - 0.18),
+        (u0 + 0.054, v0 + 0.14, z0 + 0.016),
+        (u1 - 0.054, v0 + 0.14, z0 + 0.016),
+        (u1 - 0.054, v1 + 0.02, z1 - 0.18),
+        (u0 + 0.054, v1 + 0.02, z1 - 0.18),
     ], thick=0.14)
     # Continuous sloped dark-walnut stringer skirt along open -U (West) side + handrail & balusters!
     B.sloped_poly('IntStair', 'ISGL_Walnut', [
@@ -1628,21 +1636,21 @@ def build_interior(B):
     add_int_wall_v(B, 10.42, 0.38, 6.74, Z_L1, Z_CEIL_L1, doors=[(1.85, 2.95, 2.25)])  # Foyer -> Wudu Room
     add_int_wall_v(B, 14.62, 0.38, 6.74, Z_L1, Z_CEIL_L1, doors=[])                    # Solid shared Wudu/Restroom wet wall!
 
-    # --- 1a. SW ENTRY VESTIBULE, WALNUT SHOE CUBBIES & GRAND OAK STAIRCASE ---
+    # --- 1a. SW ENTRY VESTIBULE, WALNUT SHOE CUBBIES (STRICTLY CLEAR OF WEST WINDOW!) & GRAND OAK STAIRCASE ---
     add_ceiling_fixture(B, 2.55, 7.10, Z_CEIL_L1, style='islamic_chandelier')
-    add_stair_flight(B, 3.98, 6.56, 7.62, 9.62, Z_L1, Z_L2, n_steps=16)
-    # Built-in dark walnut 4-tier Masjid Shoe Cubby Rack along West vestibule wall (U=0.45..0.95, V=4.50..7.80)!
-    B.box('IntFurn', 'ISGL_Walnut', 0.45, 0.92, 4.50, 7.80, Z_L1 + 0.016, Z_L1 + 1.24)
+    add_stair_flight_v(B, 4.92, 6.62, 7.25, 10.25, Z_L1, Z_L2, n_steps=16)
+    # Built-in dark walnut 4-tier Masjid Shoe Cubby Rack strictly on solid West wall South of West gable window (V=4.50..7.65 < 8.35!)
+    B.box('IntFurn', 'ISGL_Walnut', 0.45, 0.92, 4.50, 7.65, Z_L1 + 0.016, Z_L1 + 1.24)
     for sz in (0.34, 0.62, 0.90):
-        B.box('IntFurn', 'ISGL_Oak', 0.48, 0.94, 4.54, 7.76, Z_L1 + sz, Z_L1 + sz + 0.025)
+        B.box('IntFurn', 'ISGL_Oak', 0.48, 0.94, 4.54, 7.61, Z_L1 + sz, Z_L1 + sz + 0.025)
     # Cushioned leather shoe-changing bench in foyer
     B.box('IntFurn', 'ISGL_Walnut', 1.65, 3.35, 6.30, 6.80, Z_L1 + 0.018, Z_L1 + 0.40)
     B.box('IntFurn', 'ISGL_LeatherBrown', 1.68, 3.32, 6.33, 6.77, Z_L1 + 0.408, Z_L1 + 0.48)
-    # Framed Islamic geometric medallion welcome plaque on Foyer wall (U=6.71, V=7.10)
+    # Framed Islamic geometric medallion welcome plaque on Foyer wall (U=6.71, V=4.10..4.70)
     B.box('IntFurn', 'ISGL_Walnut', 6.66, 6.71, 4.10, 4.70, Z_L1 + 1.35, Z_L1 + 2.25)
     # Continuous dark-walnut baseboards in Foyer + SW Hardwood Welcome & Islamic Literature Nook!
-    B.box('IntTrim', 'ISGL_DarkWood', 0.42, 1.78, 10.32, 10.345, Z_L1 + 0.014, Z_L1 + 0.12)
-    B.box('IntTrim', 'ISGL_DarkWood', 3.04, 6.70, 10.32, 10.345, Z_L1 + 0.014, Z_L1 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 0.42, 1.78, 10.312, 10.338, Z_L1 + 0.014, Z_L1 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 3.04, 6.66, 10.312, 10.338, Z_L1 + 0.014, Z_L1 + 0.12)
     B.box('IntTrim', 'ISGL_DarkWood', 6.69, 6.715, 6.86, 10.30, Z_L1 + 0.014, Z_L1 + 0.12)
     # SW Hardwood Welcome Console Table + 2 Leather Guest Chairs + Brass Lamp (zero bare empty corner!)
     B.box('IntFurn', 'ISGL_Walnut', 4.45, 6.45, 0.56, 1.06, Z_L1 + 0.72, Z_L1 + 0.77)
@@ -1654,11 +1662,12 @@ def build_interior(B):
     add_wooden_chair(B, 5.95, 2.50, Z_L1, yaw_deg=20.0, mat='ISGL_Walnut', pad_mat='ISGL_LeatherBrown')
 
     # --- 1b. GRAND MAIN PRAYER HALL (MUSALLA) — QIBLA MIHRAB, MINBAR, CHANDELIERS & QUR'AN SHELVES ---
-    # Exposed dark-walnut ceiling beams running N-S across Main Prayer Hall (Z=3.14..3.326, area lights at Z=3.04 below!)
+    # Wall-to-wall exposed dark-walnut ceiling beams running South wall (V=0.37) -> 45-deg mitered cleanly onto Qibla wall (U+V=31.744)!
     for bu in (10.20, 13.60, 17.40):
-        v_max_b = min(20.68, QIBLA_SUM - 0.55 - bu)
-        if v_max_b > 2.0:
-            B.box('IntTrim', 'ISGL_Walnut', bu - 0.10, bu + 0.10, 0.42, v_max_b, Z_CEIL_L1 - 0.21, Z_CEIL_L1 - 0.024)
+        u_a, u_b = bu - 0.10, bu + 0.10
+        v_qa = min(20.74, 31.744 - u_a)
+        v_qb = min(20.74, 31.744 - u_b)
+        B.prism('IntTrim', 'ISGL_Walnut', [(u_a, 0.370), (u_b, 0.370), (u_b, v_qb), (u_a, v_qa)], Z_CEIL_L1 - 0.21, Z_CEIL_L1 - 0.024)
     add_ceiling_fixture(B, 11.80, 6.80, Z_CEIL_L1, style='islamic_chandelier')
     add_ceiling_fixture(B, 16.20, 9.20, Z_CEIL_L1, style='islamic_chandelier')
     add_ceiling_fixture(B, 11.20, 14.50, Z_CEIL_L1, style='islamic_chandelier')
@@ -1693,16 +1702,34 @@ def build_interior(B):
             for sgn_p in (-1, 1):
                 pu_p = tu_b + sgn_p * 0.29
                 B.cyl('IntFurn', 'ISGL_WhitePorcelain', pu_p, cv_c, Z_L1 + 0.788, Z_L1 + 0.802, 0.110, segs=16)
-    # Community Serving Kitchen along North Annex wall (U=13.95..19.20, V=19.70..20.52 — fridge, punched sink, warmer & upper cabinets!)
-    B.box('IntFurn', 'ISGL_Stainless', 13.95, 14.95, 19.72, 20.52, Z_L1 + 0.016, Z_L1 + 2.08)
-    B.box('IntFurn', 'ISGL_Charcoal', 14.00, 14.90, 19.70, 19.712, Z_L1 + 0.10, Z_L1 + 0.34)
-    B.rod('IntFurn', 'ISGL_Stainless', (14.84, 19.68, Z_L1 + 1.15), (14.84, 19.68, Z_L1 + 1.75), 0.014, 0.014, segs=8)
-    # Stainless Serving Counter w/ REAL Punched Recessed Sink Bowl (U=16.05..16.75), Gooseneck Faucet & Food Warmers!
-    B.box('IntFurn', 'ISGL_Stainless', 15.05, 19.20, 19.74, 20.52, Z_L1 + 0.016, Z_L1 + 0.76)
-    B.box('IntFurn', 'ISGL_Stainless', 15.05, 19.20, 19.74, 19.82, Z_L1 + 0.768, Z_L1 + 0.88)
-    B.box('IntFurn', 'ISGL_Granite', 15.05, 16.06, 19.72, 20.54, Z_L1 + 0.888, Z_L1 + 0.93)
-    B.box('IntFurn', 'ISGL_Granite', 16.74, 19.20, 19.72, 20.54, Z_L1 + 0.888, Z_L1 + 0.93)
-    B.box('IntFurn', 'ISGL_Granite', 16.07, 16.73, 19.72, 19.86, Z_L1 + 0.888, Z_L1 + 0.93)
+    # Community Serving Kitchen along North Annex wall (U=13.95..19.20, V=19.70..20.52 — double-door fridge, raised-panel oak base & upper cabinets, subway backsplash, punched sink & warmers!)
+    B.box('IntFurn', 'ISGL_Stainless', 13.95, 14.95, 19.74, 20.52, Z_L1 + 0.016, Z_L1 + 2.08)
+    # Articulated twin brushed-stainless refrigerator doors + bottom compressor grille + vertical chrome handles
+    B.box('IntFurn', 'ISGL_Stainless', 13.97, 14.44, 19.706, 19.730, Z_L1 + 0.36, Z_L1 + 2.04)
+    B.box('IntFurn', 'ISGL_Stainless', 14.46, 14.93, 19.706, 19.730, Z_L1 + 0.36, Z_L1 + 2.04)
+    B.box('IntFurn', 'ISGL_Charcoal', 14.00, 14.90, 19.704, 19.726, Z_L1 + 0.08, Z_L1 + 0.33)
+    B.rod('IntFurn', 'ISGL_Stainless', (14.40, 19.680, Z_L1 + 1.05), (14.40, 19.680, Z_L1 + 1.65), 0.012, 0.012, segs=8)
+    B.rod('IntFurn', 'ISGL_Stainless', (14.50, 19.680, Z_L1 + 1.05), (14.50, 19.680, Z_L1 + 1.65), 0.012, 0.012, segs=8)
+    # Glazed white subway-tile kitchen backsplash cleanly clear of North kitchen window (U=15.80..16.90, Z=1.15..2.25)!
+    B.box('IntTrim', 'ISGL_SubwayTile', 15.05, 15.76, 20.556, 20.576, Z_L1 + 0.94, Z_L1 + 1.60)
+    B.box('IntTrim', 'ISGL_SubwayTile', 16.94, 19.20, 20.556, 20.576, Z_L1 + 0.94, Z_L1 + 1.60)
+    # Raised-panel Oak Base Cabinets w/ Dark-Wood Toe-Kick, Recessed Paneled Doors & Stainless Pulls + Punched Granite Counter!
+    B.box('IntFurn', 'ISGL_DarkWood', 15.08, 19.18, 19.82, 20.52, Z_L1 + 0.014, Z_L1 + 0.11)
+    B.box('IntFurn', 'ISGL_Oak', 15.05, 19.20, 19.74, 20.52, Z_L1 + 0.118, Z_L1 + 0.76)
+    B.box('IntFurn', 'ISGL_Oak', 15.05, 19.20, 19.74, 19.82, Z_L1 + 0.768, Z_L1 + 0.88)
+    B.box('IntFurn', 'ISGL_Oak', 15.05, 15.09, 19.828, 20.52, Z_L1 + 0.768, Z_L1 + 0.88)
+    B.box('IntFurn', 'ISGL_Oak', 19.16, 19.20, 19.828, 20.52, Z_L1 + 0.768, Z_L1 + 0.88)
+    for kb in range(8):
+        ba = 15.09 + kb * 0.506 + 0.012; bb = 15.09 + (kb + 1) * 0.506 - 0.012
+        B.box('IntFurn', 'ISGL_Oak', ba, bb, 19.712, 19.730, Z_L1 + 0.14, Z_L1 + 0.72)
+        B.box('IntFurn', 'ISGL_DarkWood', ba + 0.04, bb - 0.04, 19.696, 19.704, Z_L1 + 0.18, Z_L1 + 0.68)
+        B.box('IntFurn', 'ISGL_Oak', ba, bb, 19.712, 19.730, Z_L1 + 0.74, Z_L1 + 0.86)
+        pu_b = bb - 0.045 if kb % 2 == 0 else ba + 0.045
+        B.rod('IntFurn', 'ISGL_Stainless', (pu_b, 19.680, Z_L1 + 0.54), (pu_b, 19.680, Z_L1 + 0.66), 0.008, 0.008, segs=8)
+        B.rod('IntFurn', 'ISGL_Stainless', (0.5 * (ba + bb) - 0.05, 19.680, Z_L1 + 0.80), (0.5 * (ba + bb) + 0.05, 19.680, Z_L1 + 0.80), 0.008, 0.008, segs=8)
+    B.box('IntFurn', 'ISGL_Granite', 15.05, 16.06, 19.70, 20.54, Z_L1 + 0.888, Z_L1 + 0.93)
+    B.box('IntFurn', 'ISGL_Granite', 16.74, 19.20, 19.70, 20.54, Z_L1 + 0.888, Z_L1 + 0.93)
+    B.box('IntFurn', 'ISGL_Granite', 16.07, 16.73, 19.70, 19.86, Z_L1 + 0.888, Z_L1 + 0.93)
     B.box('IntFurn', 'ISGL_Granite', 16.07, 16.73, 20.38, 20.54, Z_L1 + 0.888, Z_L1 + 0.93)
     # Recessed stainless commercial sink basin & drain
     B.box('IntFurn', 'ISGL_Stainless', 16.08, 16.72, 19.87, 20.37, Z_L1 + 0.770, Z_L1 + 0.790)
@@ -1716,61 +1743,84 @@ def build_interior(B):
     for wu in (17.55, 18.45):
         B.box('IntFurn', 'ISGL_Stainless', wu - 0.28, wu + 0.28, 19.86, 20.36, Z_L1 + 0.938, Z_L1 + 1.12)
         B.cyl('IntFurn', 'ISGL_BrassGold', wu, 20.11, Z_L1 + 1.128, Z_L1 + 1.16, 0.032, segs=12)
-    # Raised-panel oak upper kitchen cabinets to the right of the North kitchen window (U=17.15..19.20)!
+    # Raised-panel oak upper kitchen cabinets w/ recessed dark-wood frame relief & crown trim (U=17.15..19.20)!
     B.box('IntFurn', 'ISGL_Oak', 17.15, 19.20, 20.16, 20.54, Z_L1 + 1.62, Z_L1 + 2.42)
+    B.box('IntFurn', 'ISGL_Walnut', 17.13, 19.22, 20.12, 20.54, Z_L1 + 2.428, Z_L1 + 2.48)
     for kc in range(4):
         ca = 17.18 + kc * 0.50 + 0.012; cb = 17.18 + (kc + 1) * 0.50 - 0.012
         B.box('IntFurn', 'ISGL_Oak', ca, cb, 20.132, 20.152, Z_L1 + 1.65, Z_L1 + 2.39)
+        B.box('IntFurn', 'ISGL_DarkWood', ca + 0.04, cb - 0.04, 20.114, 20.122, Z_L1 + 1.71, Z_L1 + 2.33)
         pu_k = cb - 0.045 if kc % 2 == 0 else ca + 0.045
-        B.rod('IntFurn', 'ISGL_Stainless', (pu_k, 20.116, Z_L1 + 1.72), (pu_k, 20.116, Z_L1 + 1.84), 0.008, 0.008, segs=8)
+        B.rod('IntFurn', 'ISGL_Stainless', (pu_k, 20.098, Z_L1 + 1.72), (pu_k, 20.098, Z_L1 + 1.84), 0.008, 0.008, segs=8)
 
     # =========================================================================
-    # 2. LEVEL 2 — WOMEN'S PRAYER GALLERY, 2 SUNDAY SCHOOL CLASSROOMS, LIBRARY & IMAM OFFICE
+    # 2. LEVEL 2 — WOMEN'S PRAYER GALLERY, 2 SUNDAY SCHOOL CLASSROOMS, LIBRARY & ENCLOSED IMAM OFFICE
     # =========================================================================
-    # L2 Pier-Aligned Partitions (U=6.80, U=10.22, V=7.12, V=17.40 — 100% clear of all 2F windows!)
+    # L2 Pier-Aligned Partitions w/ PUNCHED OPEN MASHRABIYA GALLERY WINDOW NICHE (V=5.10..7.30, Z=0.90..2.35)!
     add_int_wall_u(B, 10.22, 0.38, 20.74, Z_L2, Z_CEIL_L2, doors=[
         (7.80, 9.60, 2.45),   # Grand portal into 2F Women's Prayer Gallery!
-        (15.20, 16.20, 2.22), # Hall -> Imam's Office
+        (15.20, 16.20, 2.22), # Imam's Office -> 2F Women's Gallery access
+    ], windows=[
+        (5.10, 7.30, 0.90, 2.35),  # Open carved walnut Islamic Mashrabiya lattice window niche!
     ])
     add_int_wall_u(B, 6.80, 10.42, 20.74, Z_L2, Z_CEIL_L2, doors=[
         (12.20, 13.20, 2.22), # Hall -> Classroom 2
         (18.30, 19.30, 2.22), # Hall -> 2F Library
     ])
-    add_int_wall_v(B, 7.12, 0.38, 10.14, Z_L2, Z_CEIL_L2, doors=[(7.60, 8.60, 2.22)])  # Hall -> Classroom 1
+    add_int_wall_v(B, 7.12, 0.38, 10.12, Z_L2, Z_CEIL_L2, doors=[(7.60, 8.60, 2.22)])  # Hall -> Classroom 1
     add_int_wall_v(B, 10.42, 0.38, 6.72, Z_L2, Z_CEIL_L2)
     add_int_wall_v(B, 17.40, 0.38, 6.72, Z_L2, Z_CEIL_L2)
+    # Partition enclosing the Imam's Study & Counseling Office (V = 14.35, U = 6.88..10.14, open doorway U = 7.95..9.05)!
+    add_int_wall_v(B, 14.35, 6.88, 10.14, Z_L2, Z_CEIL_L2, doors=[(7.95, 9.05, 2.22)])
 
-    # Full 3-Sided Wrap-Around Walnut Safety Balustrade around L2 Grand Stairwell Opening (U=3.92..6.62, V=7.55..9.68)!
-    B.box('IntStair', 'ISGL_Walnut', 3.92, 6.62, 7.52, 7.60, Z_L2 + 0.94, Z_L2 + 1.00)
-    B.box('IntStair', 'ISGL_Walnut', 3.92, 6.62, 9.64, 9.72, Z_L2 + 0.94, Z_L2 + 1.00)
-    B.box('IntStair', 'ISGL_Walnut', 3.92, 4.00, 7.60, 9.64, Z_L2 + 0.94, Z_L2 + 1.00)
-    for nu, nv in [(3.96, 7.56), (6.58, 7.56), (3.96, 9.68), (6.58, 9.68)]:
+    # Full 3-Sided Wrap-Around Walnut Safety Balustrade around L2 Grand Stairwell Opening (U=4.84..6.68, V=7.22..10.30)!
+    B.box('IntStair', 'ISGL_Walnut', 4.84, 4.92, 7.22, 10.30, Z_L2 + 0.94, Z_L2 + 1.00)
+    B.box('IntStair', 'ISGL_Walnut', 4.92, 6.68, 7.22, 7.30, Z_L2 + 0.94, Z_L2 + 1.00)
+    B.box('IntStair', 'ISGL_Walnut', 6.60, 6.68, 7.30, 10.30, Z_L2 + 0.94, Z_L2 + 1.00)
+    for nu, nv in [(4.88, 7.26), (6.64, 7.26), (4.88, 10.26), (6.64, 10.26)]:
         B.box('IntStair', 'ISGL_Walnut', nu - 0.055, nu + 0.055, nv - 0.055, nv + 0.055, Z_L2 + 0.014, Z_L2 + 1.06)
-    for bu in np.linspace(4.18, 6.38, 10):
-        B.cyl('IntStair', 'ISGL_DarkWood', bu, 7.56, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
-        B.cyl('IntStair', 'ISGL_DarkWood', bu, 9.68, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
-    for bv in np.linspace(7.80, 9.44, 7):
-        B.cyl('IntStair', 'ISGL_DarkWood', 3.96, bv, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
+    for bv in np.linspace(7.50, 10.02, 11):
+        B.cyl('IntStair', 'ISGL_DarkWood', 4.88, bv, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
+        B.cyl('IntStair', 'ISGL_DarkWood', 6.64, bv, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
+    for bu in np.linspace(5.12, 6.40, 6):
+        B.cyl('IntStair', 'ISGL_DarkWood', bu, 7.26, Z_L2 + 0.014, Z_L2 + 0.932, 0.016, segs=8)
     # Dark-wood stairwell ceiling fascia skirt trimming open L2 cutout (10mm clear inside stairwell!)
-    B.box('IntTrim', 'ISGL_DarkWood', 3.93, 6.64, 7.530, 7.556, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
-    B.box('IntTrim', 'ISGL_DarkWood', 3.93, 6.64, 9.664, 9.690, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
-    B.box('IntTrim', 'ISGL_DarkWood', 3.910, 3.936, 7.560, 9.660, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
+    B.box('IntTrim', 'ISGL_DarkWood', 4.830, 4.856, 7.22, 10.30, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.664, 6.690, 7.22, 10.30, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
+    B.box('IntTrim', 'ISGL_DarkWood', 4.860, 6.660, 7.210, 7.236, Z_CEIL_L1 + 0.014, Z_L2 - 0.018)
 
     # --- 2a. WOMEN'S PRAYER GALLERY (UPPER MUSALLA, U=10.30..21.86) ---
+    # Wall-to-wall 45-deg mitered walnut ceiling beams (South wall V=0.37 -> Qibla plaster U+V=31.744, ZERO floating ends!)
     for bu in (13.60, 17.40):
-        v_max_b = min(20.64, QIBLA_SUM - 0.58 - bu)
-        if v_max_b > 2.0:
-            B.box('IntTrim', 'ISGL_Walnut', bu - 0.10, bu + 0.10, 0.42, v_max_b, Z_CEIL_L2 - 0.19, Z_CEIL_L2 - 0.030)
+        u_a, u_b = bu - 0.10, bu + 0.10
+        v_qa = min(20.68, 31.744 - u_a)
+        v_qb = min(20.68, 31.744 - u_b)
+        B.prism('IntTrim', 'ISGL_Walnut', [(u_a, 0.370), (u_b, 0.370), (u_b, v_qb), (u_a, v_qa)], Z_CEIL_L2 - 0.19, Z_CEIL_L2 - 0.030)
     add_ceiling_fixture(B, 14.50, 5.50, Z_CEIL_L2, style='islamic_chandelier')
-    add_ceiling_fixture(B, 14.20, 12.20, Z_CEIL_L2, style='islamic_chandelier')
+    add_ceiling_fixture(B, 15.20, 11.40, Z_CEIL_L2, style='islamic_chandelier')
+    add_ceiling_fixture(B, 11.80, 15.60, Z_CEIL_L2, style='islamic_chandelier')
     add_mihrab_and_minbar(B, 17.60, 14.14, Z_L2, Z_CEIL_L2, full_minbar=False)
     add_bookcase(B, 21.56, 5.20, Z_L2, length=3.00, height=2.15, yaw_deg=90.0)
     B.box('IntTrim', 'ISGL_DarkWood', 10.32, 21.78, 0.41, 0.435, Z_L2 + 0.014, Z_L2 + 0.12)
     B.box('IntTrim', 'ISGL_DarkWood', 21.78, 21.805, 0.44, 9.85, Z_L2 + 0.014, Z_L2 + 0.12)
-    # Carved walnut Mashrabiya-style privacy screen flanking Gallery entrance
-    for mv in np.linspace(5.20, 7.40, 9):
-        B.box('IntTrim', 'ISGL_Walnut', 10.42, 10.47, mv - 0.025, mv + 0.025, Z_L2 + 0.014, Z_L2 + 2.25)
-    B.box('IntTrim', 'ISGL_Walnut', 10.40, 10.49, 5.15, 7.45, Z_L2 + 2.26, Z_L2 + 2.36)
+    B.box('IntTrim', 'ISGL_DarkWood', 10.30, 10.325, 0.44, 7.76, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 10.30, 10.325, 9.64, 15.16, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 10.30, 10.325, 16.24, 20.65, Z_L2 + 0.014, Z_L2 + 0.12)
+    # True 3D Carved Walnut Islamic Geometric Mashrabiya Diamond-Lattice Screen inside the punched open gallery window (V=5.16..7.24, Z=0.95..2.30)!
+    B.box('IntFurn', 'ISGL_Walnut', 10.30, 10.52, 5.10, 7.30, Z_L2 + 0.86, Z_L2 + 0.90)  # Deep Qur'an display sill!
+    for mv in np.linspace(5.40, 7.00, 5):
+        B.box('IntTrim', 'ISGL_Walnut', 10.19, 10.25, mv - 0.018, mv + 0.018, Z_L2 + 0.956, Z_L2 + 2.292)
+    for mz in (1.30, 1.64, 1.98):
+        B.box('IntTrim', 'ISGL_Walnut', 10.19, 10.25, 5.16, 7.24, Z_L2 + mz - 0.018, Z_L2 + mz + 0.018)
+    # Diagonal Islamic diamond latticework rods inside each bay of the open Mashrabiya screen!
+    vs_m = [5.16, 5.40, 5.80, 6.20, 6.60, 7.00, 7.24]
+    zs_m = [0.96, 1.30, 1.64, 1.98, 2.29]
+    for iv in range(len(vs_m) - 1):
+        for iz in range(len(zs_m) - 1):
+            va_m, vb_m = vs_m[iv], vs_m[iv + 1]
+            za_m, zb_m = Z_L2 + zs_m[iz], Z_L2 + zs_m[iz + 1]
+            B.rod('IntTrim', 'ISGL_BrassGold', (10.22, va_m + 0.02, za_m + 0.02), (10.22, vb_m - 0.02, zb_m - 0.02), 0.010, 0.010, segs=6)
+            B.rod('IntTrim', 'ISGL_BrassGold', (10.22, va_m + 0.02, zb_m - 0.02), (10.22, vb_m - 0.02, za_m + 0.02), 0.010, 0.010, segs=6)
 
     # --- 2b. ISLAMIC SUNDAY SCHOOL CLASSROOM 1 (SW, U=0.40..10.14, V=0.40..7.02) ---
     add_ceiling_fixture(B, 3.50, 3.70, Z_CEIL_L2, radius=0.22)
@@ -1815,17 +1865,39 @@ def build_interior(B):
         add_wooden_chair(B, cu_c, 20.00, Z_L2, yaw_deg=180.0, pad_mat='ISGL_BurgundyAccent')
     add_bankers_lamp(B, 3.40, 19.15, Z_L2 + 0.78, yaw_deg=0.0)
 
-    # --- 2e. IMAM'S OFFICE, WEST STAIR LANDING & 2F CORRIDOR LIGHTS ---
-    add_ceiling_fixture(B, 8.50, 15.80, Z_CEIL_L2, radius=0.18)
-    add_ceiling_fixture(B, 8.50, 10.60, Z_CEIL_L2, radius=0.16)
-    add_ceiling_fixture(B, 2.15, 8.65, Z_CEIL_L2, radius=0.18)
-    # West Stairwell Landing reading bench + dark-walnut baseboards in Classroom 1 & Library!
+    # --- 2e. ENCLOSED IMAM'S STUDY & COUNSELING OFFICE, WEST STAIR LANDING & CONTINUOUS L2 BASEBOARDS ---
+    add_ceiling_fixture(B, 8.50, 17.50, Z_CEIL_L2, style='islamic_chandelier')
+    add_ceiling_fixture(B, 8.50, 11.40, Z_CEIL_L2, radius=0.18)
+    add_ceiling_fixture(B, 2.35, 8.65, Z_CEIL_L2, radius=0.18)
+    # West Stairwell Landing reading bench
     B.box('IntFurn', 'ISGL_Walnut', 0.65, 2.25, 9.65, 10.15, Z_L2 + 0.016, Z_L2 + 0.40)
     B.box('IntFurn', 'ISGL_LeatherBrown', 0.68, 2.22, 9.68, 10.12, Z_L2 + 0.408, Z_L2 + 0.48)
+    # Imam's Enclosed Office (U=6.88..10.14, V=14.43..20.70): Persian burgundy/gold rug (clear of desk!), Imam desk, 2 guest chairs, bookcase & framed Islamic medallion art!
+    B.box('IntFloor', 'ISGL_BurgundyAccent', 7.35, 9.65, 15.10, 17.55, Z_L2 + 0.008, Z_L2 + 0.016)
+    B.box('IntFloor', 'ISGL_BrassGold', 7.45, 9.55, 15.20, 17.45, Z_L2 + 0.024, Z_L2 + 0.028)
+    B.box('IntFloor', 'ISGL_BurgundyAccent', 7.53, 9.47, 15.28, 17.37, Z_L2 + 0.036, Z_L2 + 0.040)
+    add_study_desk(B, 8.55, 18.45, Z_L2, yaw_deg=180.0, has_monitor=True)
+    add_wooden_chair(B, 7.95, 16.55, Z_L2 + 0.040, yaw_deg=15.0, mat='ISGL_Walnut', pad_mat='ISGL_LeatherBrown')
+    add_wooden_chair(B, 9.15, 16.55, Z_L2 + 0.040, yaw_deg=-15.0, mat='ISGL_Walnut', pad_mat='ISGL_LeatherBrown')
+    add_bookcase(B, 7.12, 16.40, Z_L2, length=2.20, height=2.15, yaw_deg=-90.0)
+    # Framed Islamic geometric calligraphy art on North wall behind Imam's desk (V=20.72)!
+    B.box('IntFurn', 'ISGL_Walnut', 7.95, 9.15, 20.68, 20.72, Z_L2 + 1.25, Z_L2 + 2.45)
+    B.uv_panel('IntFurn', 'ISGL_IslamicMedallion', (9.10, 20.670, Z_L2 + 1.30), (8.00, 20.670, Z_L2 + 1.30),
+               (8.00, 20.670, Z_L2 + 2.40), (9.10, 20.670, Z_L2 + 2.40))
+    # Continuous dark-walnut baseboards across ALL L2 rooms (Corridor, Imam's Office, Classrooms 1 & 2, Library)!
     B.box('IntTrim', 'ISGL_DarkWood', 0.42, 7.52, 7.01, 7.035, Z_L2 + 0.014, Z_L2 + 0.12)
     B.box('IntTrim', 'ISGL_DarkWood', 8.68, 10.10, 7.01, 7.035, Z_L2 + 0.014, Z_L2 + 0.12)
-    add_study_desk(B, 8.50, 17.20, Z_L2, yaw_deg=180.0, has_monitor=True)
-    add_bookcase(B, 7.12, 16.00, Z_L2, length=2.00, height=2.15, yaw_deg=-90.0)
+    B.box('IntTrim', 'ISGL_DarkWood', 0.42, 6.68, 10.50, 10.525, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 0.42, 6.68, 17.28, 17.305, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 0.40, 0.425, 10.54, 17.26, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 0.40, 0.425, 17.50, 20.66, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.88, 6.905, 10.50, 12.14, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.88, 6.905, 13.26, 14.26, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 10.10, 10.125, 9.66, 14.26, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.88, 6.905, 14.44, 18.24, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.88, 6.905, 19.36, 20.66, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 10.10, 10.125, 16.26, 20.66, Z_L2 + 0.014, Z_L2 + 0.12)
+    B.box('IntTrim', 'ISGL_DarkWood', 6.92, 10.08, 20.70, 20.725, Z_L2 + 0.014, Z_L2 + 0.12)
 
 
 # ---------------------------------------------------------------------------
@@ -1845,16 +1917,18 @@ def add_native_lights(coll):
         ('L1_Restroom',     3.60, 17.70, 3.14, 2.8, 2.6, 250, (0.98, 0.99, 1.00)),
         ('L1_Annex_Hall',  18.80, 16.20, 3.92, 3.0, 3.2, 320, (1.0, 0.94, 0.84)),
         ('L1_Annex_Kit',   16.60, 19.20, 3.92, 3.0, 1.6, 280, (0.98, 0.98, 0.96)),
-        # Level 2
-        ('L2_Gallery_S',   15.80,  5.20, 6.18, 4.0, 3.6, 380, (1.0, 0.94, 0.84)),
-        ('L2_Gallery_N',   14.60, 12.00, 6.18, 3.6, 3.6, 420, (1.0, 0.94, 0.84)),
+        # Level 2 (Women's Gallery lights at Z=6.08 strictly below walnut ceiling beams 6.16..6.32!)
+        ('L2_Gallery_S',   15.80,  5.20, 6.08, 4.0, 3.6, 380, (1.0, 0.94, 0.84)),
+        ('L2_Gallery_N',   15.20, 11.60, 6.08, 3.6, 3.6, 400, (1.0, 0.94, 0.84)),
+        ('L2_Gallery_NW',  11.80, 16.00, 6.08, 2.6, 3.2, 300, (1.0, 0.94, 0.84)),
         ('L2_Mihrab_Glow', 16.90, 13.60, 5.95, 1.2, 1.2,  95, (1.0, 0.88, 0.66)),
         ('L2_Class1_W',     3.50,  3.70, 6.22, 2.8, 3.2, 260, (0.99, 0.97, 0.92)),
         ('L2_Class1_E',     7.40,  3.70, 6.22, 2.4, 3.2, 240, (0.99, 0.97, 0.92)),
         ('L2_Class2',       3.55, 13.90, 6.22, 3.0, 3.4, 280, (0.99, 0.97, 0.92)),
         ('L2_Library',      3.55, 19.10, 6.22, 2.8, 2.0, 240, (1.0, 0.94, 0.84)),
-        ('L2_Stair_West',   2.15,  8.65, 6.22, 2.2, 2.2, 200, (1.0, 0.95, 0.86)),
-        ('L2_Hall_Imam',    8.50, 14.50, 6.22, 2.0, 5.2, 220, (1.0, 0.95, 0.86)),
+        ('L2_Stair_West',   2.35,  8.65, 6.22, 2.2, 2.2, 200, (1.0, 0.95, 0.86)),
+        ('L2_Corridor',     8.50, 11.40, 6.22, 2.0, 3.4, 220, (1.0, 0.95, 0.86)),
+        ('L2_Imam_Office',  8.50, 17.50, 6.22, 2.2, 3.8, 260, (1.0, 0.94, 0.84)),
     ]
     for name, u, v, z, su, sv, energy, col in specs:
         ld = bpy.data.lights.new(f'ISGL_Light_{name}', type='AREA')
@@ -1883,7 +1957,7 @@ def main():
     coll['building_name'] = 'Islamic Society of Greater Lafayette (ISGL)'
     coll['address'] = '1022 First Street, West Lafayette, IN'
     coll['gis_fid'] = 771
-    coll['second_pass_revision'] = 'r01'
+    coll['second_pass_revision'] = 'r02'
     coll['placement_transform'] = 'identity; object coordinates retained in campus world space'
 
     sc = bpy.context.scene

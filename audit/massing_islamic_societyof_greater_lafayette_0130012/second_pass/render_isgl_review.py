@@ -7,7 +7,7 @@ from mathutils import Vector
 
 ASSET_ID = "massing_islamic_societyof_greater_lafayette_0130012"
 BLEND_PATH = f"modular/buildings/{ASSET_ID}.blend"
-REV_DIR = f"audit/{ASSET_ID}/second_pass/revision_r01"
+REV_DIR = f"audit/{ASSET_ID}/second_pass/revision_r02"
 EXT_DIR = os.path.join(REV_DIR, "renders")
 INT_DIR = os.path.join(REV_DIR, "renders_interior")
 INSP_JSON = os.path.join(REV_DIR, "inspection.json")
@@ -178,14 +178,18 @@ def main():
     setup_world_and_cycles(scene, exposure=0.25, samples=26, res=(840, 560))
 
     int_shots = [
-        ("int_L1_foyer_shoe_stair.png",     uvz(1.35, 5.20, 1.55), uvz(5.20, 8.60, 1.55), 22.0),
+        ("int_L1_foyer_shoe_stair.png",     uvz(1.25, 5.20, 1.55), uvz(5.60, 8.80, 1.55), 22.0),
+        ("int_L1_foyer_sw_corner.png",      uvz(5.80, 6.20, 1.50), uvz(3.20, 3.60, 1.35), 22.0),
         ("int_L1_main_prayer_hall.png",     uvz(9.20, 5.60, 1.60), uvz(17.60, 14.14, 1.65), 22.0),
-        ("int_L1_wudu_room.png",            uvz(1.10, 11.15, 1.50), uvz(4.50, 14.20, 0.88), 20.0),
+        ("int_L1_prayer_sw_beams.png",      uvz(16.80, 12.20, 1.70), uvz(8.50, 3.20, 1.95), 22.0),
+        ("int_L1_wudu_room.png",            uvz(1.00, 11.10, 1.55), uvz(4.20, 14.30, 0.72), 20.0),
         ("int_L1_restroom.png",             uvz(1.15, 17.85, 1.55), uvz(5.20, 16.50, 1.15), 20.0),
         ("int_L1_annex_iftar_kitchen.png",  uvz(20.60, 13.40, 1.65), uvz(16.80, 19.20, 1.30), 22.0),
         ("int_L2_womens_gallery.png",       uvz(10.65, 5.30, 5.15), uvz(17.60, 14.14, 5.10), 20.0),
+        ("int_L2_mashrabiya_niche.png",     uvz(13.80, 7.20, 5.10), uvz(10.22, 6.80, 5.00), 22.0),
         ("int_L2_classroom.png",            uvz(8.80, 1.40, 5.15), uvz(3.60, 5.60, 4.95), 22.0),
         ("int_L2_library_imam.png",         uvz(1.10, 19.60, 5.15), uvz(4.80, 18.60, 4.95), 22.0),
+        ("int_L2_imam_office.png",          uvz(8.55, 14.85, 5.15), uvz(8.55, 19.80, 4.95), 22.0),
     ]
     for fname, loc, tgt, lens in int_shots:
         out = os.path.join(INT_DIR, fname)
@@ -203,7 +207,7 @@ def main():
         "asset_id": ASSET_ID,
         "blend_path": BLEND_PATH,
         "sha256": sha256_file(BLEND_PATH),
-        "revision": "r01",
+        "revision": "r02",
         "exterior_renders": [os.path.join(EXT_DIR, s[0]) for s in ext_shots],
         "interior_renders": [os.path.join(INT_DIR, s[0]) for s in int_shots] + [
             os.path.join(INT_DIR, "plan_L1_cutaway.png"),

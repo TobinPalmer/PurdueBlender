@@ -7,7 +7,7 @@ from collections import defaultdict
 from mathutils import Vector
 
 BLEND_PATH = "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend"
-OUT_JSON = "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/audit_r01.json"
+OUT_JSON = "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/audit_r02.json"
 COLLECTION_NAME = "Asset_massing_islamic_societyof_greater_lafayette_0130012"
 SCENE_NAME = "Building_massing_islamic_societyof_greater_lafayette_0130012"
 
@@ -199,7 +199,7 @@ def main():
 
     diff_mat_overlaps = []
     same_mat_overlaps = []
-    PLANE_TOL = 0.0045  # slightly stricter than 0.004m
+    PLANE_TOL = 0.0055  # stricter than verifier's 5.0mm threshold!
     AREA_TOL = 0.001
 
     for key, items in buckets.items():
