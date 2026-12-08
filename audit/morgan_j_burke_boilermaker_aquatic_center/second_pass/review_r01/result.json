@@ -1,0 +1,198 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "asset_sha256": "a192df21caa9aad58b7da26a1bb73b4d639ad12280ad122540163dd037ed5be1",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T09:16:00Z",
+  "score": 7.8,
+  "exterior_score": 8.9,
+  "interior_score": 7.0,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 9.5,
+    "exterior_facade_fenestration_and_details": 8.4,
+    "exterior_materials_and_neutral_daylight": 9.0,
+    "interior_spatial_completeness_and_enclosure": 6.8,
+    "interior_architectural_detail_and_furnishings": 6.2,
+    "interior_native_lighting_and_ceilings": 8.5,
+    "technical_gates_and_portability": 8.5
+  },
+  "evidence": {
+    "inspection_report": "audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/morgan_j_burke_boilermaker_aquatic_center/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 61,
+      "meshes": 8,
+      "lights": 52,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "verts": 81108,
+      "faces": 63016,
+      "materials": 51,
+      "packed_images": 6,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "cross_obj_same_mat_coplanar_4mm": 202,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 1707
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_north_elevation.png",
+    "revision_r01/renders_exterior/ext_02_south_elevation.png",
+    "revision_r01/renders_exterior/ext_03_west_elevation.png",
+    "revision_r01/renders_exterior/ext_04_east_elevation.png",
+    "revision_r01/renders_exterior/ext_05_nw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_06_ne_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_07_sw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_08_se_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_09_north_entrance_close.png",
+    "revision_r01/renders_exterior/ext_10_top_down_roof_ortho.png",
+    "revision_r01/renders_interior/int_01_natatorium_50m_hero.png",
+    "revision_r01/renders_interior/int_02_scoreboard_and_pool.png",
+    "revision_r01/renders_interior/int_03_grandstand_bleachers.png",
+    "revision_r01/renders_interior/int_04_starting_blocks_and_lanes.png",
+    "revision_r01/renders_interior/int_05_diving_tower_hero.png",
+    "revision_r01/renders_interior/int_06_diving_well_high_angle.png",
+    "revision_r01/renders_interior/int_07_trusses_and_ceiling.png",
+    "revision_r01/renders_interior/int_08_north_lobby_reception.png",
+    "revision_r01/renders_interior/int_09_lobby_to_pool_overlook.png",
+    "revision_r01/renders_interior/int_10_mens_locker_room.png",
+    "revision_r01/renders_interior/int_11_hydrotherapy_spa.png",
+    "revision_r01/renders_interior/int_12_mezzanine_coaches_office.png",
+    "revision_r01/renders_interior/int_13_cutaway_iso_nw.png",
+    "revision_r01/renders_interior/int_14_cutaway_iso_se.png",
+    "review_r01/renders/ext_01_north_eyebrow_canopy_close.png",
+    "review_r01/renders/ext_02_west_piers_clerestories.png",
+    "review_r01/renders/ext_03_east_rtus_mech_yard.png",
+    "review_r01/renders/ext_04_south_diving_pavilion_close.png",
+    "review_r01/renders/ext_05_ne_lobby_corner_detail.png",
+    "review_r01/renders/int_01_diving_tower_springboards_close.png",
+    "review_r01/renders/int_02_pool_bulkhead_blocks_flags.png",
+    "review_r01/renders/int_03_bleachers_scoreboard_banners.png",
+    "review_r01/renders/int_04_lobby_stair_ceiling_overlook.png",
+    "review_r01/renders/int_05_locker_room_reverse.png",
+    "review_r01/renders/int_06_hydrotherapy_spa_detail.png",
+    "review_r01/renders/int_07_mezzanine_office_overlook.png",
+    "review_r01/renders/int_08_se_wing_ground_mech.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "West Grandstand Bleachers (Geometry / Coplanar Z-Fighting)",
+      "views": [
+        "review_r01/renders/int_03_bleachers_scoreboard_banners.png",
+        "revision_r01/renders_interior/int_03_grandstand_bleachers.png"
+      ],
+      "description": "Severe pitch-black triangular Cycles z-fighting covers the concrete bleacher steps in review_r01/renders/int_03_bleachers_scoreboard_banners.png. Independent SAT check found 202 exact 0.0 mm same-facing coplanar overlaps between AQUA_InteriorStructure (AQUA_Concrete) and AQUA_InteriorFurnishings (AQUA_Concrete) along the west bleachers (z=1.78, 2.11, ...). Additionally, the south end of the bleachers has an abrupt/unfinished white wall panel and inconsistent handrail treatment across the two aisles.",
+      "action": "Deduplicate or cleanly offset all bleacher concrete treads/risers between AQUA_InteriorStructure and AQUA_InteriorFurnishings so cross-object coplanar overlap count drops to 0 (both different-material and same-material). Add matching center handrails on both stepped aisles and cleanly finish the south bleacher end guard wall."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "area": "North Lobby Monumental Staircase & Lobby Furnishings",
+      "views": [
+        "review_r01/renders/int_04_lobby_stair_ceiling_overlook.png",
+        "review_r01/renders/ext_05_ne_lobby_corner_detail.png",
+        "revision_r01/renders_interior/int_08_north_lobby_reception.png"
+      ],
+      "description": "The east North Lobby staircase consists of floating wooden treads with no stringers that climb straight into the solid flat lobby ceiling slab with zero stairwell opening, zero top landing, and no architectural connection to the East mezzanine. Lobby sofas are flat untextured L-slabs and potted trees are crude stacked low-poly green cones/cylinders.",
+      "action": "Cut an explicit stairwell opening or route the staircase cleanly with steel stringers, glass/metal balustrades, and an upper landing/doorway connecting into the East mezzanine corridor at Z=4.66 m. Upgrade lobby lounge seating (cushions, armrests, legs), reception desk detail, and organic planters/trophy cases."
+    },
+    {
+      "id": "INT-3",
+      "severity": "high",
+      "area": "Diving Tower Structure, Access & Diving Pavilion Enclosure",
+      "views": [
+        "review_r01/renders/int_01_diving_tower_springboards_close.png",
+        "revision_r01/renders_interior/int_05_diving_tower_hero.png",
+        "revision_r01/renders_interior/int_06_diving_well_high_angle.png"
+      ],
+      "description": "The rear stair flights inside the 10m diving tower are disconnected floating white rectangles with no supporting stringers or handrails. The 7.5m platform pillar, stacked west 1m/3m/5m platforms, and east 3m springboard pedestal lack access stairs/ladders and fulcrum wheel assemblies. There is a visible vertical black seam/gap along the east interior brick pier in the diving pavilion, and judges' chairs are bare primitive cubes.",
+      "action": "Add structural stair stringers, closed safety rails, and connecting access stairs/ladders to every platform (1m/3m/5m/7.5m/10m) and springboard stand, plus fulcrum wheels and refined judges' chairs. Seal the vertical gap where the east brick corner pier meets the diving pavilion interior wall."
+    },
+    {
+      "id": "INT-4",
+      "severity": "high",
+      "area": "Natatorium Competition Equipment & Second Bulkhead",
+      "views": [
+        "review_r01/renders/int_02_pool_bulkhead_blocks_flags.png",
+        "revision_r01/renders_interior/int_01_natatorium_50m_hero.png",
+        "revision_r01/renders_interior/int_04_starting_blocks_and_lanes.png"
+      ],
+      "description": "Backstroke flags are modeled as chunky 3-stepped pixelated/Tetris rectangles rather than triangular pennants. Competition starting blocks are crude boxes with a rectangular tan brick on top (missing angled track-start wedge, backstroke grips, and lane numbers). East-deck lifeguard stands are solid grey monoliths with a red stripe instead of framed elevated chairs with ladders. Only one Stark movable bulkhead spans the 50m pool instead of the facility's two bulkheads.",
+      "action": "Replace stepped backstroke flags with true triangular pennants, upgrade starting blocks to realistic competition track-start blocks with grips and lane numbers, model framed tubular lifeguard stands with ladders/seats, and add the second Stark movable bulkhead plus deck ladders, lane-line storage reels, and pace clocks."
+    },
+    {
+      "id": "INT-5",
+      "severity": "high",
+      "area": "East Support Wing (Locker Rooms, Hydrotherapy Spa, Mezzanine Offices & SE Filtration Room)",
+      "views": [
+        "review_r01/renders/int_05_locker_room_reverse.png",
+        "review_r01/renders/int_06_hydrotherapy_spa_detail.png",
+        "review_r01/renders/int_07_mezzanine_office_overlook.png",
+        "review_r01/renders/int_08_se_wing_ground_mech.png",
+        "revision_r01/renders_interior/int_10_mens_locker_room.png",
+        "revision_r01/renders_interior/int_12_mezzanine_coaches_office.png",
+        "revision_r01/renders_interior/int_14_cutaway_iso_se.png"
+      ],
+      "description": "The locker room is a stark narrow corridor of featureless gold rectangles and one solid bench slab, lacking handles/louvers, bench legs, tiled shower bays, vanities/mirrors, and ADA restroom stalls. Mezzanine offices have raw unframed drywall doorway cutouts (no frames or doors), thin slab chairs, and an entire unfinished/empty SE mezzanine floor slab visible in int_14 and through the exterior south SE window. The SE filtration mechanical room is dim with a corner light-leak slit and lacks pumps/valves/vertical piping, and the hydrotherapy spa room lacks perimeter benches/towel hooks/signage.",
+      "action": "Build complete locker room zones (detailed lockers with louvers/handles, slatted benches on legs, shower bays, sink vanities/mirrors, restroom stalls), frame all interior doorways with jambs and doors, partition and furnish the SE mezzanine (e.g. timing/press/team/mechanical loft so it is not an empty void visible from outside), add spa room accessories, and brighten/detail/seal the SE filtration room."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "medium",
+      "area": "North Entrance Canopy Tie Rods, Curved Eyebrow Roof & NE Wing Window",
+      "views": [
+        "review_r01/renders/ext_01_north_eyebrow_canopy_close.png",
+        "review_r01/renders/ext_05_ne_lobby_corner_detail.png",
+        "revision_r01/renders_exterior/ext_09_north_entrance_close.png"
+      ],
+      "description": "The North entrance canopy combines two front steel columns with four redundant diagonal steel tie rods that cross awkwardly in front of the upper lobby glazing and terminate unevenly right under the BOILERMAKER AQUATIC CENTER letters without structural brackets. Behind the north parapet, the dark-bronze curved eyebrow fascia has an abrupt stepped notch on its east end (ext_05). The lower north window on the NE East support wing looks into a blank, unlit grey wall.",
+      "action": "Remove the redundant diagonal tie rods (or remove the front columns and attach symmetrical tie rods cleanly to brick piers with clevis brackets clear of glass and lettering). Smoothly terminate the curved dark-bronze standing-seam roof fascia with proper flashing/ribs, and finish/light the interior room behind the lower NE wing window."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "medium",
+      "area": "NW Stair Tower Corner Gap, Stray Horizontal Wall Slivers & Sunlit Brick Tone",
+      "views": [
+        "review_r01/renders/ext_02_west_piers_clerestories.png",
+        "review_r01/renders/ext_03_east_rtus_mech_yard.png",
+        "review_r01/renders/ext_05_ne_lobby_corner_detail.png",
+        "revision_r01/renders_exterior/ext_01_north_elevation.png",
+        "revision_r01/renders_exterior/ext_03_west_elevation.png",
+        "revision_r01/renders_exterior/ext_04_east_elevation.png"
+      ],
+      "description": "A vertical white gap/opening is visible at the upper NW stair-tower corner junction behind the NW pylon (ext_01, ext_05). Isolated stray short white horizontal trim/slab slivers appear on the west brick wall between the NW stair window and Pier 1 and on the east step-down wall (ext_03, ext_04). Under direct sunlight, the brick albedo washes slightly pale pinkish-salmon compared to Purdue's deeper variegated red-brown campus brick.",
+      "action": "Close the NW stair-tower corner brick enclosure cleanly, remove or complete the stray short white horizontal slivers on the west/east masonry walls, deepen/enrich the variegated Purdue red-brown brick shader under direct sunlight, and add subtle roof scuppers/drains/access hatch details."
+    }
+  ],
+  "uncertainties": [
+    "No ground-level street-view photographs of the South/East service facades were bundled in sources/; massing, 5 east RTUs, SE annex, 7 west brick piers, and north angled lobby were verified against the Esri World Imagery aerial orthophoto overlay and Purdue ArcGIS FID 895 footprint."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": false,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
