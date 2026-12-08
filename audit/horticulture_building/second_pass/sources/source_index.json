@@ -1,0 +1,52 @@
+{
+  "asset_id": "horticulture_building",
+  "rank": 105,
+  "official_name": "Horticulture Building (HORT)",
+  "address": "625 Agriculture Mall Drive, West Lafayette, IN 47907",
+  "built": "1926 (dedicated Nov 11, 1926; architect Walter Scholer / Scholer Corp.; South-West extension 1938)",
+  "gis_feature": {
+    "service": "Purdue Campus GIS BuildingShapesZip4 layer 0",
+    "fid": 232,
+    "bldg_abbr": "HORT",
+    "vertices": 14,
+    "placement_origin_xy_m": [-61.82494487966297, -630.9233289999372],
+    "local_coordinates": true,
+    "local_bounds_xy_m": [[-32.2501, 32.2501], [-20.7687, 20.7687]],
+    "gis_vertical_fields_ft": {
+      "B": -10,
+      "F01": 0,
+      "F02": 11.7,
+      "F03": 23.4,
+      "R_eave_est": 35.1,
+      "Extrution_ridge_est": 48.0
+    },
+    "calibrated_heights_m": {
+      "plinth_top": 0.95,
+      "floor1_z": 0.20,
+      "belt_course_z": 3.95,
+      "floor2_z": 4.05,
+      "floor3_z": 7.85,
+      "eave_soffit_z": 11.70,
+      "eave_fascia_top_z": 12.05,
+      "hipped_roof_ridge_z": 14.63,
+      "east_courtyard_chimney_top_z": 17.50
+    }
+  },
+  "sources": [
+    {"file": "official_north_portal_purdue_events.jpg", "type": "official_photo", "view": "North main facade (625 Agriculture Mall Dr) — carved HORTICULTURE limestone portal, iron balcony, 1-2-1 flanking bays, verdigris copper cornice"},
+    {"file": "sv_north_main_center.jpg", "type": "street_view", "date": "2023-07", "pano_id": "-dpckVQJ53DsHgZeEsD9lQ", "view": "North principal elevation full central bay + flanking projections"},
+    {"file": "sv_nw_ag_mall.jpg", "type": "street_view", "date": "2023-07", "pano_id": "GWbs2oEtUqFHYQ5keQCYbQ", "view": "NW oblique along Agriculture Mall Dr showing West projecting North pavilion"},
+    {"file": "sv_ne_ag_mall.jpg", "type": "street_view", "date": "2023-07", "pano_id": "ib1h1xP4rhG_bhRy5Zji4Q", "view": "NE oblique along Agriculture Mall Dr showing East projecting North pavilion + overhanging eaves"},
+    {"file": "sv_west_north.jpg", "type": "street_view", "date": "2026-03", "pano_id": "TSnC4x-KJUFxuX1VNFHitg", "view": "West facade (Hort Dr, leaf-off) — West limestone portal, soaring arched staircase fanlight window, flanking 3-window bays"},
+    {"file": "sv_west_south.jpg", "type": "street_view", "date": "2026-03", "pano_id": "OPRQOZHhnup6rdtmCBLxNQ", "view": "West facade full elevation (Hort Dr, leaf-off) showing 1926 + 1938 South extension + overhanging clay-tile roof"},
+    {"file": "sv_sw_oblique.jpg", "type": "street_view", "date": "2026-03", "pano_id": "6yyT8TUpoZghwUJJmLAulg", "view": "SW corner oblique (leaf-off) showing South end of West Wing (2+2 windows, service door, loading stair railing) + courtyard view"},
+    {"file": "sv_east_north.jpg", "type": "street_view", "date": "2026-03", "pano_id": "0lPG7CZkFVEVHYMwKOhsvg", "view": "NE/East oblique (Marsteller St, leaf-off) — full East facade with limestone portal, arched staircase window, 1-2-1 flanking bays, terracotta hipped roof"},
+    {"file": "sv_east_mid.jpg", "type": "street_view", "date": "2026-03", "pano_id": "hCfKJOSffgqsYifmsCuoKg", "view": "East elevation straight-on (Marsteller St, leaf-off) — symmetric limestone portal & arched staircase window"},
+    {"file": "sv_se_garden_oblique.jpg", "type": "street_view", "date": "2026-03", "pano_id": "7W2cdzmyPKmmll6XNCdIjQ", "view": "SE oblique across Jules Janick Horticulture Garden (leaf-off) — South end of East Wing, tall brick chimney, South courtyard & 1-story West Wing courtyard annex"},
+    {"file": "esri_z20_aerial_hort.jpg", "type": "orthophoto", "view": "Esri World Imagery z20 leaf-off aerial confirming terracotta clay-tile hipped roofs on all 3 wings, West ridge HVAC well, NE flat deck, 3 courtyard dormers, 4 central roof vents, brick chimney & South circular plaza"},
+    {"file": "esri_z20_gis_overlay_hort.jpg", "type": "gis_overlay", "view": "Exact 14-vertex Purdue GIS FID 232 footprint registered onto Esri z20 orthophoto"},
+    {"file": "purdue_campus_map_hort_crop.png", "type": "campus_map", "view": "Official Purdue campus map confirming HORT orientation south of Agricultural Mall, east of Hort Dr/NLSN, west of Marsteller St, north of HGRH"},
+    {"file": "purdue_gis_fid232.json", "type": "gis_footprint", "view": "Purdue ArcGIS BuildingShapesZip4 FID 232 geometry & attributes"},
+    {"file": "dsm_hort.tif", "type": "elevation_3dep", "view": "USGS 3DEP terrain elevation grid around HORT (grade ~187.5 m NAVD88)"}
+  ]
+}
