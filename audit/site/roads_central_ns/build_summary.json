@@ -1,0 +1,64 @@
+{
+  "corridor_id": "roads_central_ns",
+  "blend_path": "modular/site/roads/roads_central_ns.blend",
+  "curbs_path": "research/campus_environment/curbs/roads_central_ns_curbs.json",
+  "ways_processed": 92,
+  "segments_built": 329,
+  "owned_intersections_built": 250,
+  "total_static_faces": 83540,
+  "building_clipped_faces_removed": 10,
+  "meshes": {
+    "CNS_Asphalt_Fresh": {
+      "faces": 9624,
+      "building_clipped_faces_removed": 4
+    },
+    "CNS_Asphalt_Weathered": {
+      "faces": 14580,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_Curbs_Concrete": {
+      "faces": 39050,
+      "building_clipped_faces_removed": 6
+    },
+    "CNS_ADA_Ramps_Concrete": {
+      "faces": 7640,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_OvalDr_Islands_Turf": {
+      "faces": 84,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_Paint_Yellow_Centerlines": {
+      "faces": 3775,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_Paint_White_Lanes_StopBars": {
+      "faces": 4292,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_Paint_Crosswalks": {
+      "faces": 3771,
+      "building_clipped_faces_removed": 0
+    },
+    "CNS_Paint_BikeLanes_Green": {
+      "faces": 724,
+      "building_clipped_faces_removed": 0
+    }
+  },
+  "prop_instances_total": 576,
+  "prop_counts": {
+    "Prop_StormGrate_Curb": 187,
+    "Prop_StopSign_Post": 33,
+    "Prop_StreetSign_Post": 27,
+    "Prop_TrafficSignal_MastArm": 8,
+    "Prop_Lamp_StreetLED_Single": 248,
+    "Prop_FireHydrant_WL": 30,
+    "Prop_Lamp_PurdueAcorn_Single": 26,
+    "Prop_Pedestrian_CrossingBeacon": 10,
+    "Prop_CityBus_Shelter": 7
+  },
+  "linked_libraries": [
+    "//../libraries/campus_materials_library.blend",
+    "//../libraries/campus_props_library.blend"
+  ]
+}

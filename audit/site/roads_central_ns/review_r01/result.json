@@ -1,0 +1,59 @@
+{
+  "module_id": "roads_central_ns",
+  "revision": "r01",
+  "asset_path": "modular/site/roads/roads_central_ns.blend",
+  "asset_sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25",
+  "builder_script_sha256": "6e65b9eb2b9c1168391be7a4bbd34a29c3eea113a52aeb4473ecf513cf717e6a",
+  "curbs_json_sha256": "6f3da22845a663a7704d53d43d551a6c5b41e3224775a04c1f1cfd445e454f2d",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T17:06:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "All 92/92 OSM road ways assigned to roads_central_ns (University St, Grant St, Sheetz St, Russell St, Oval Dr, Chauncey Ave, Salisbury St, Marsteller St) accurately built with 250 owned intersections and clean stop_bar_offset_m terminations at foreign seams. Zero building clipping across all 533 in-campus building footprints; exported roads_central_ns_curbs.json (658 curb segments, 787 intersection fillets, 3 island rings) validated."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Parabolic crowned asphalt (0.000m gutter to +0.025m centerline), crisp +0.008m thermoplastic double-yellow/white/crosswalk/green-bike markings with zero Z-fighting, 6-inch (+0.150m) vertical concrete curbs + gutter pans, solid 3D depressed ADA curb ramps with tactile pads, CityBus boarding pads, and Oval Drive curbed islands. Minor -0.1 for slight closely-spaced crosswalk overlap near short OSM split nodes on University St."
+    },
+    "vegetation_and_island_turf_calibration": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Oval Drive / Memorial Mall Dr center islands cleanly framed by 6-inch concrete curbs and linked Mat_Turf_Midwest_Lush."
+    },
+    "street_furniture_signage_and_infrastructure": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "576/576 props strictly linked as collection instances from campus_props_library.blend (248 LED street poles, 187 curb storm grates flush at Z=0.000m, 33 STOP signs, 30 WL hydrants, 27 street signs, 26 historic Purdue Acorn lamps along Oval Dr, 10 RRFB crossing beacons, 8 mast-arm traffic signals, 7 CityBus shelters on concrete boarding pads)."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "83,540 static faces across 9 clean merged meshes, 0 local duplicated materials, 0 raw mesh props, 7/7 verify_site_module.py gates PASS with 0 errors and 0 warnings. Minor -0.1 advisory note for Windows-serialized backslash relative library links ('//..\\libraries\\...')."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "All 8 Cycles OPTIX renders (top-down overview, 4 street-level views, 3 macro close-ups) look sharp, authentic, and thoroughly grounded; minor -0.1 for a faint asphalt seam line visible in the Oval Dr close-up foreground."
+    }
+  },
+  "findings": [
+    "Passed Wave 1 threshold (>=9.5/10) at 9.7/10 with all 7 automated QA gates PASS and curbs JSON ready for Wave 2 precincts.",
+    "Minor non-blocking polish notes: closely spaced crosswalk bars at short OSM split nodes on University St; Windows backslash relative link separators ('//..\\libraries\\...')."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "z_stack_compliance": true,
+    "instance_only_props": true,
+    "zero_duplicated_local_materials": true,
+    "curbs_json_exported_and_valid": true
+  },
+  "accepted": true
+}
