@@ -1,0 +1,44 @@
+# R133 Ophelia Duhme Residence Hall (`massing_duhme_ophelia_residence_hall_1bb4e9c`) — Second-Pass Revision `r03` Changelog
+
+- **Target `.blend`:** `modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend`
+- **SHA-256:** `639c216b42924df4c3cdf3035b2af318b36802d461d4347ec7f9e64713e3b0f3`
+- **Fresh-Open Strict Audit (`r03/fresh_open_check.json` & `r03/self_audit.json`):**
+  - `Scene`: `Building_massing_duhme_ophelia_residence_hall_1bb4e9c`
+  - `Collection`: `Asset_massing_duhme_ophelia_residence_hall_1bb4e9c` (`170` objects: `1` root Empty, `4` meshes, `165` invisible native AREA lights; `0` leaked objects, `0` cameras, `0` external libraries)
+  - **Geometry:** `382,448` verts · `143,288` faces · world bounds `[-629.1613, -223.1895, -1.49]` to `[-561.082, -183.7697, 18.72]` (`68.08 m × 39.42 m × 20.21 m`, preserving exact GIS FID 229 V-plan footprint and LiDAR height)
+  - **Strict 2D-Clipped Polygon SAT (`<= 6.2 mm`, `>= 0.005 m²`, incl. all intra-object pairs):** **`0` diff-mat / `0` same-mat**
+  - **Blocked Exterior Glazing:** **`0 / 524`**
+  - **Bad Visible Lights:** **`0 / 165`**
+  - **Packed RGBA Textures:** **`16 / 16`** (100% self-contained)
+
+## Complete Resolution of All `review_r02` Findings (`EXT-R2-1..3`, `INT-R2-1..3`)
+
+### Exterior Craft & Reference Fidelity (`EXT-R2-1`, `EXT-R2-2`, `EXT-R2-3`)
+1. **`EXT-R2-1` — Roof Eave Dormer/Gable Interruptions & SW/SE Bay Window Fidelity:**
+   - **Interrupted Main Roof Eaves:** Split BOTH outer and inner wing roof eaves cleanly around every Tudor wall-dormer, SE 3F bay, and cross-gable (and stopped the North Central Courtyard roof slope flush behind the North gable masonry), so red brickwork rises continuously and flush into every single dormer and cross-gable with zero horizontal slate eave bar cutting across (`ext_03`, `ext_04`, `ext_05`, `ext_06`, `ext_07`, `ext_08`, `ext_09`).
+   - **SW 1F Polygonal Bay (`ext_03`, `ext_04`):** Replaced the blank cream slab base with authentic running-bond red brick + staggered Indiana limestone corner quoins matching `sv_02` and archival photo `ppbuc01766`, paired with bold cream stone mullions, dark-bronze casement frames, transoms, and standing-seam dark copper hip roof.
+   - **SE 3F Cantilevered Bay (`ext_05`, `ext_06`):** Removed the unexplained ground-level brick projection beneath the bay and restored the continuous limestone water-table band + B1/1F/2F windows underneath; upgraded the 3F bay with bold dark-bronze-framed mullioned glazed angled flanks (eliminating opaque white sides), deep shadow recess, and a steep limestone-coped Tudor gable roof intersecting the main slate slope (`sv_08`, `esri_z20`).
+2. **`EXT-R2-2` — Direction-Aware Sky-Reflective Glazing & Mullion Craft:**
+   - Added `add_glass_quad_outward(...)` ensuring every exterior glass pane has strictly outward world normals across right-handed (`CORE`, `NW`) and left-handed (`NE`) frames.
+   - Upgraded `DUHME_Glass` / `DUHME_Glass_Leaded` with Cycles `NewGeometry.Backfacing` + `LayerWeight.Facing` Fresnel exterior daylight sky reflection (`0.34..0.86` cool sky reflectivity on exterior, crystal-clear `92%` transparent outward view from interiors, `95%` shadow-ray transmission) — completely eliminating flat white daylight blowout across all 10 exterior views (`ext_01..10`).
+   - Added bold cream Indiana limestone center vertical mullions, paired dark-bronze casement stiles, and cream limestone outer masonry jamb returns (also eliminating raw red brick peek inside window reveals in `int_03`, `int_04`, `int_09`).
+3. **`EXT-R2-3` — South Entry Framing, Downspouts & Organic Landscaping:**
+   - Replaced oversized solid white stair cheek walls and stark white planter boxes with low stepped weathered `DUHME_Stone_Curb` cheek curbs and curbing (`ext_01`, `ext_03`, `ext_05`).
+   - Added prominent dark-bronze vertical rainwater downspouts with Tudor collector leader heads and base shoes in both South re-entrant corners (`ext_01`, `ext_03`, `ext_05`, matching `sv_01`/`sv_09`).
+   - Upgraded front foundation plantings to multi-layered smooth-shaded organic evergreen juniper and sage clusters (`add_leafy_bush`).
+
+### Interior Completeness, Architectural Trim & Craft (`INT-R2-1`, `INT-R2-2`, `INT-R2-3`)
+4. **`INT-R2-1` — Zero Unfurnished Wing-End Pavilions, F4 Attic Dormer Character & Complete Views:**
+   - Partitioned and fully furnished ALL 6 stepped wing-end pavilions (`NW` & `NE` on **F1, F2, AND F3**, `s = 29.06..32.96`) into an egress stair vestibule + a sunlit **Wing-End Corner Study Lounge** (Persian rug, walnut study table, 4 contoured slat-back chairs, open books, brass lamp, stocked bookcase, framed Purdue art, baseboards, ceiling troffer + AREA light, and sealed cream corner pilasters — verified in `int_20_f2_wing_end_lounge.png`, `cutaway_f1.png`, and `cutaway_f2.png`).
+   - Upgraded all 16 **F4 Attic Dormer Studios** with sloped drywall attic ceiling eave soffits, exposed dark-oak Tudor collar beams, enclosed Bay-0 west partitions (`int_10`, `cutaway_f4`), paneled double-door oak+walnut wardrobes, and white-cased 2-light leaded sunlit dormer window alcoves (`int_17_f4_nw_dormer_studio.png`).
+   - Added `int_19_b1_central_lobby_tunnel.png` framing the B1 Central Lobby, elevator, stairwell door, baseboards, and **`WINDSOR TUNNEL ↑`** portal, plus `int_20_f2_wing_end_lounge.png`, and recentered `int_06_f2_student_suite.png` to show the entire furnished suite cleanly (`34` total renders in `r03/`).
+5. **`INT-R2-2` — Hero Room Craft (Living Room, Earhart Reading Room, Oriel Lounges & Artwork):**
+   - **F1 Main Living Room (`int_02`):** Modeled a **true 0.50 m deep recessed soot-lined brick firebox** with brick piers, curved brick arch voussoirs, wrought-iron fire grate, glowing embers, and stacked charred logs; replaced the flat ceiling box with a **true black recessed ceiling plenum trough** flanked by dropped white acoustic tile ceiling clouds with walnut edge fascias and 3 hanging brushed-chrome chandeliers matching `rgcollaborative_image1.jpg`; upgraded bistro chairs to contoured slat-back models and replaced the over-mantle cartoon barn with a refined crimson/gold/charcoal *Windsor Arches* gallery canvas (`DUHME_Purdue_Art.png`).
+   - **F1 Amelia Earhart Reading Room (`int_03`):** Replaced sunglasses clipart with a museum archival *Amelia Earhart 1935–1937* tribute wall (`DUHME_Earhart_Tribute.png`, brass compass rose + Lockheed Electra 10E blueprint + serif typography); added a full-height stocked walnut bookcase beside the doorway, sculpted brass emerald-hood banker's lamps, contoured slat-back walnut library chairs, and cognac-leather reading armchairs.
+   - **F2/F3 Oriel Bay Lounges (`int_04`, `int_09`):** Sealed the `int_09` left ceiling-corner seam cleanly, upgraded the coffee table with a sculpted turned brass vase + botanical greenery sprigs, layered hardcover books, and a shaded brass accent lamp, and upgraded all sofas & ottomans across the building to smooth 5-ring rounded upholstery (`add_soft_cushion`).
+6. **`INT-R2-3` — Grounded Baseboards, Corridor Hardware & Room-Specific Polish:**
+   - **B1 Baseboards (`int_12`, `int_13`, `int_14`, `int_16`, `int_19`):** Dropped all B1 baseboards to `Z_B1 + 0.002`, extended Rec Room carpet cleanly to walls over darker slate-tiled terrazzo, and added grounded walnut baseboards along every B1 interior cross-partition and the B1 Central Lobby.
+   - **Corridors (`int_05`, `int_15`):** Sealed door-leaf header gaps tightly (`1 mm`), upgraded doorknobs to shaped brass L-handle levers, added crisp engraved bronze numbered room plaques (`DUHME 102–408`, `DUHME_Room_Plaques.png`), and varied realistic closed/ajar door angles.
+   - **Kitchenettes (`int_08`):** Added Shaker walnut upper cabinet doors + chrome bar pulls, silky 48-segment round walnut tabletop, contoured twin-slat chrome+walnut dining chairs, and framed the ceiling troffer & brass door lever clearly in view.
+   - **Central Stairwell (`int_11`):** Replaced the double-grooved top landing with a single seamless slate-tiled terrazzo slab, added continuous descending Flight 2 guardrail + balusters, thicker walnut wall handrails with 3 iron brackets & top return rail, and lowered stairwell light energy (`150 W -> 65 W`) for balanced architectural tone.
+   - **B1 Laundry (`int_12`), Music Room (`int_13`), Fitness (`int_16`), Suites (`int_06`, `int_17`):** Added 3D hollow woven wicker baskets w/ folded linens, stainless utility sink w/ gooseneck, and `WINDSOR LAUNDRY ROOM` sign (`DUHME_Laundry_Sign.png`); 53° tilted orchestral music stands w/ printed sheet music (`DUHME_Sheet_Music.png`), contoured chairs, and 3D slatted walnut acoustic panels; open 2-tier steel A-frame dumbbell rack w/ 5 pairs of 3D hex dumbbells and treadmill safety handrails/consoles; paneled Shaker double-door wardrobes and folded duvet turn-downs on beds.

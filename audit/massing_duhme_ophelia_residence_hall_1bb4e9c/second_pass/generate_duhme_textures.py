@@ -117,28 +117,43 @@ def make_stained_glass():
 
 
 def make_earhart_tribute():
-    # Custom Amelia Earhart tribute wall display in Duhme Hall Reading Room (1935-1937 resident)
+    # Refined museum-grade archival sepia/bronze tribute plaque for Amelia Earhart (1935-1937 Duhme Hall resident)
     w, h = 1024, 680
-    img = Image.new("RGBA", (w, h), (238, 230, 212, 255))
+    img = Image.new("RGBA", (w, h), (236, 228, 210, 255))
     dr = ImageDraw.Draw(img)
-    dr.rectangle([18, 18, w - 19, h - 19], outline=(98, 72, 42, 255), width=8)
-    dr.rectangle([34, 34, w - 35, h - 35], outline=(176, 144, 82, 255), width=3)
-    # Top sepia banner
-    dr.rectangle([48, 48, w - 49, 148], fill=(64, 44, 30, 255))
-    draw_centered(dr, "AMELIA EARHART", w * 0.5, 84, get_font(48, True, True), (236, 206, 134, 255))
-    draw_centered(dr, "OPHELIA DUHME HALL RESIDENT  •  1935 – 1937", w * 0.5, 126, get_font(22, False, True), (222, 212, 190, 255))
-    # Left sepia archival portrait frame
-    dr.rectangle([72, 178, 376, 560], fill=(74, 58, 44, 255), outline=(146, 118, 70, 255), width=6)
-    # Stylized vintage aviator silhouette portrait (tasteful sepia illustration)
-    dr.ellipse([156, 230, 292, 378], fill=(214, 192, 158, 255))  # face
-    dr.arc([148, 218, 300, 340], 180, 360, fill=(96, 72, 48, 255), width=28)  # aviator cap
-    dr.ellipse([178, 266, 216, 294], fill=(120, 96, 68, 255), outline=(54, 40, 28, 255), width=4)  # goggles L
-    dr.ellipse([232, 266, 270, 294], fill=(120, 96, 68, 255), outline=(54, 40, 28, 255), width=4)  # goggles R
-    dr.polygon([(118, 554), (156, 396), (292, 396), (330, 554)], fill=(88, 60, 38, 255))  # flight jacket
-    dr.polygon([(192, 396), (256, 396), (236, 480), (208, 476)], fill=(238, 230, 212, 255))  # scarf
-    # Right historic text & Lockheed Electra twin-engine silhouette
-    draw_centered(dr, "PURDUE AERONAUTICAL ADVISOR", 686, 218, get_font(26, True, True), (94, 40, 32, 255))
-    draw_centered(dr, "“Adventure is worthwhile in itself.”", 686, 292, get_font(32, True, True), (48, 36, 26, 255))
+    dr.rectangle([16, 16, w - 17, h - 17], outline=(78, 56, 36, 255), width=10)
+    dr.rectangle([34, 34, w - 35, h - 35], outline=(172, 138, 76, 255), width=4)
+    dr.rectangle([48, 48, w - 49, 152], fill=(56, 38, 26, 255))
+    draw_centered(dr, "AMELIA EARHART", w * 0.5, 86, get_font(52, True, True), (234, 202, 128, 255))
+    draw_centered(dr, "OPHELIA DUHME HALL RESIDENT  •  1935 – 1937", w * 0.5, 130, get_font(22, False, True), (222, 212, 192, 255))
+    # Left archival engraving panel: Compass Rose & Transatlantic Chart (zero clipart!)
+    dr.rectangle([68, 178, 412, 570], fill=(46, 36, 28, 255), outline=(172, 138, 76, 255), width=5)
+    dr.rectangle([82, 192, 398, 556], outline=(112, 92, 62, 255), width=2)
+    for gx in range(114, 390, 44):
+        dr.line([(gx, 196), (gx, 552)], fill=(66, 54, 42, 255), width=1)
+    for gy in range(224, 550, 44):
+        dr.line([(86, gy), (394, gy)], fill=(66, 54, 42, 255), width=1)
+    rcx, rcy = 240, 348
+    gold = (216, 182, 102, 255)
+    soft_g = (154, 126, 72, 255)
+    dr.ellipse([rcx - 104, rcy - 104, rcx + 104, rcy + 104], outline=soft_g, width=3)
+    dr.ellipse([rcx - 86, rcy - 86, rcx + 86, rcy + 86], outline=gold, width=2)
+    for deg in range(0, 360, 45):
+        a = math.radians(deg)
+        r_out = 102 if (deg % 90 == 0) else 72
+        a1 = math.radians(deg - 12)
+        a2 = math.radians(deg + 12)
+        pts_s = [(rcx, rcy), (rcx + 22 * math.cos(a1), rcy + 22 * math.sin(a1)),
+                 (rcx + r_out * math.cos(a), rcy + r_out * math.sin(a)),
+                 (rcx + 22 * math.cos(a2), rcy + 22 * math.sin(a2))]
+        dr.polygon(pts_s, fill=gold if (deg % 90 == 0) else soft_g, outline=(46, 36, 28, 255))
+    dr.ellipse([rcx - 18, rcy - 18, rcx + 18, rcy + 18], fill=(56, 38, 26, 255), outline=gold, width=3)
+    draw_centered(dr, "N", rcx, rcy - 122, get_font(20, True, True), gold)
+    draw_centered(dr, "LOCKHEED ELECTRA 10E", rcx, 496, get_font(18, True, True), gold)
+    draw_centered(dr, "PURDUE RESEARCH FOUNDATION", rcx, 524, get_font(14, False, True), (204, 192, 168, 255))
+    draw_centered(dr, "PURDUE AERONAUTICAL ADVISOR", 704, 214, get_font(26, True, True), (104, 36, 28, 255))
+    dr.line([(500, 240), (908, 240)], fill=(172, 138, 76, 255), width=2)
+    draw_centered(dr, "“Adventure is worthwhile in itself.”", 704, 282, get_font(31, True, True), (48, 36, 26, 255))
     lines = [
         "While serving as Purdue's counselor on careers",
         "for women and advisor in aeronautics, Amelia",
@@ -146,15 +161,14 @@ def make_earhart_tribute():
         "Purdue's first women's residence hall (1934).",
     ]
     for i, ln in enumerate(lines):
-        draw_centered(dr, ln, 686, 364 + i * 36, get_font(22, False, True), (64, 52, 40, 255))
-    # Minimalist gold Lockheed Electra 10E silhouette
-    ax, ay = 686, 542
-    dr.rectangle([ax - 150, ay - 6, ax + 150, ay + 6], fill=(148, 114, 54, 255))  # wings
-    dr.polygon([(ax - 18, ay - 44), (ax + 18, ay - 44), (ax + 10, ay + 54), (ax - 10, ay + 54)], fill=(148, 114, 54, 255))  # fuselage
-    dr.rectangle([ax - 46, ay + 42, ax + 46, ay + 50], fill=(148, 114, 54, 255))  # tailplane
-    dr.rectangle([ax - 62, ay - 22, ax - 48, ay + 10], fill=(120, 88, 38, 255))  # eng L
-    dr.rectangle([ax + 48, ay - 22, ax + 62, ay + 10], fill=(120, 88, 38, 255))  # eng R
-    draw_centered(dr, "PURDUE UNIVERSITY ARCHIVES & WINDSOR HALLS", w * 0.5, 622, get_font(18, True, False), (112, 94, 68, 255))
+        draw_centered(dr, ln, 704, 346 + i * 36, get_font(22, False, True), (62, 50, 38, 255))
+    ax, ay = 704, 528
+    dr.polygon([(ax - 165, ay - 6), (ax + 165, ay - 6), (ax + 152, ay + 12), (ax - 152, ay + 12)], fill=(142, 108, 48, 255))
+    dr.polygon([(ax - 16, ay - 46), (ax + 16, ay - 46), (ax + 10, ay + 54), (ax - 10, ay + 54)], fill=(142, 108, 48, 255))
+    dr.rectangle([ax - 48, ay + 42, ax + 48, ay + 52], fill=(142, 108, 48, 255))
+    dr.rectangle([ax - 64, ay - 22, ax - 48, ay + 12], fill=(108, 78, 32, 255))
+    dr.rectangle([ax + 48, ay - 22, ax + 64, ay + 12], fill=(108, 78, 32, 255))
+    draw_centered(dr, "PURDUE UNIVERSITY ARCHIVES  •  WINDSOR RESIDENCE HALLS", w * 0.5, 622, get_font(18, True, False), (104, 86, 62, 255))
     img.save(os.path.join(OUT_DIR, "DUHME_Earhart_Tribute.png"))
 
 
@@ -235,40 +249,28 @@ def make_carpet_amber():
 
 
 def make_purdue_art():
-    # Refined museum-matted architectural etching: "WINDSOR COURTYARD • 1934"
+    # Refined museum-matted crimson, gold & charcoal Tudor architectural gallery composition (matches 2008 R&G Living Room palette!)
     w, h = 768, 512
     img = Image.new("RGBA", (w, h), (238, 232, 220, 255))
     dr = ImageDraw.Draw(img)
-    # Double linen mat border
-    dr.rectangle([18, 18, w - 19, h - 19], outline=(168, 156, 136, 255), width=3)
-    dr.rectangle([54, 42, w - 55, h - 84], fill=(226, 218, 202, 255), outline=(92, 76, 58, 255), width=4)
-    # Subtle sepia architectural wash sky & lawn
-    dr.rectangle([58, 46, w - 59, 286], fill=(214, 212, 204, 255))
-    dr.rectangle([58, 286, w - 59, h - 88], fill=(184, 182, 166, 255))
-    # Crisp fine-line Tudor elevation etching (Walter Scholer 1934 style!)
-    ink = (64, 52, 42, 255)
-    soft = (112, 96, 80, 255)
+    dr.rectangle([18, 18, w - 19, h - 19], outline=(168, 146, 108, 255), width=3)
+    dr.rectangle([50, 38, w - 51, h - 82], fill=(42, 34, 30, 255), outline=(176, 144, 82, 255), width=4)
     cx = w * 0.5
-    # Central pointed gable & flanking wings in sepia ink linework
-    dr.polygon([(cx - 115, 290), (cx - 115, 168), (cx, 78), (cx + 115, 168), (cx + 115, 290)], fill=(176, 138, 118, 255), outline=ink)
-    dr.polygon([(cx - 260, 290), (cx - 260, 178), (cx - 115, 168), (cx - 115, 290)], fill=(166, 132, 114, 255), outline=ink)
-    dr.polygon([(cx + 115, 290), (cx + 115, 168), (cx + 260, 178), (cx + 260, 290)], fill=(166, 132, 114, 255), outline=ink)
-    # Steep slate roof hatching
-    dr.polygon([(cx - 275, 178), (cx - 115, 168), (cx - 95, 122), (cx - 235, 122)], fill=(96, 98, 102, 255), outline=ink)
-    dr.polygon([(cx + 115, 168), (cx + 275, 178), (cx + 235, 122), (cx + 95, 122)], fill=(96, 98, 102, 255), outline=ink)
-    # Limestone oriel bay & pointed Tudor archway
-    dr.rectangle([cx - 32, 138, cx + 32, 242], fill=(224, 218, 204, 255), outline=ink, width=3)
-    dr.rectangle([cx - 22, 148, cx + 22, 182], fill=(82, 86, 92, 255), outline=ink, width=2)
-    dr.rectangle([cx - 22, 198, cx + 22, 232], fill=(82, 86, 92, 255), outline=ink, width=2)
-    dr.pieslice([cx - 24, 252, cx + 24, 312], 180, 360, fill=(72, 56, 44, 255), outline=ink, width=3)
-    # Fine architectural hatching & caption
-    for wx in (-220, -172, -82, 54, 144, 192):
-        for wy in (192, 242):
-            dr.rectangle([cx + wx, wy, cx + wx + 28, wy + 34], fill=(96, 100, 104, 255), outline=(228, 222, 210, 255), width=2)
-    # Diamond courtyard path lines
-    dr.line([(cx, 294), (cx - 120, h - 88)], fill=soft, width=2)
-    dr.line([(cx, 294), (cx + 120, h - 88)], fill=soft, width=2)
-    draw_centered(dr, "OPHELIA DUHME HALL  •  WINDSOR COURTYARD  •  EST. 1934", cx, h - 46, get_font(20, True, True), ink)
+    dr.rectangle([56, 44, w - 57, 178], fill=(54, 42, 36, 255))
+    dr.rectangle([56, 178, w - 57, 274], fill=(128, 42, 32, 255))
+    dr.rectangle([56, 274, w - 57, 346], fill=(186, 126, 48, 255))
+    dr.rectangle([56, 346, w - 57, h - 88], fill=(64, 48, 36, 255))
+    gold = (224, 194, 118, 255)
+    soft_g = (176, 144, 82, 255)
+    for ox in (-190, 0, 190):
+        dr.arc([cx + ox - 76, 98, cx + ox + 76, 354], 180, 360, fill=gold, width=4)
+        dr.line([(cx + ox - 76, 226), (cx + ox - 76, 390)], fill=soft_g, width=3)
+        dr.line([(cx + ox + 76, 226), (cx + ox + 76, 390)], fill=soft_g, width=3)
+    dr.ellipse([cx - 46, 148, cx + 46, 240], outline=gold, width=4)
+    dr.ellipse([cx - 28, 166, cx + 28, 222], outline=soft_g, width=2)
+    for gx in range(88, w - 80, 96):
+        dr.line([(gx, 48), (gx, h - 92)], fill=(96, 76, 56, 255), width=1)
+    draw_centered(dr, "WINDSOR ARCHES  •  OPHELIA DUHME HALL  •  1934", cx, h - 46, get_font(20, True, True), (58, 46, 36, 255))
     img.save(os.path.join(OUT_DIR, "DUHME_Purdue_Art.png"))
 
 
@@ -376,6 +378,68 @@ def make_exit_sign():
     img.save(os.path.join(OUT_DIR, "DUHME_Exit_Sign.png"))
 
 
+def make_room_plaques():
+    # Crisp 4x4 atlas of engraved bronze/cream Windsor corridor room number plaques (102..408)
+    w, h = 512, 512
+    img = Image.new("RGBA", (w, h), (48, 36, 24, 255))
+    dr = ImageDraw.Draw(img)
+    nums = [
+        "102", "104", "106", "108",
+        "202", "204", "206", "208",
+        "210", "212", "302", "304",
+        "402", "404", "406", "408",
+    ]
+    cw, ch = w // 4, h // 4
+    f_num = get_font(44, True, True)
+    f_sub = get_font(13, True, False)
+    for idx, num in enumerate(nums):
+        r, c = divmod(idx, 4)
+        x0, y0 = c * cw, r * ch
+        dr.rectangle([x0 + 6, y0 + 6, x0 + cw - 7, y0 + ch - 7], fill=(54, 40, 26, 255), outline=(206, 174, 102, 255), width=4)
+        draw_centered(dr, "DUHME", x0 + cw * 0.5, y0 + 30, f_sub, (198, 170, 106, 255))
+        draw_centered(dr, num, x0 + cw * 0.5, y0 + 74, f_num, (240, 224, 176, 255))
+        for di in range(4):
+            dr.ellipse([x0 + 44 + di * 12, y0 + 104, x0 + 49 + di * 12, y0 + 109], fill=(198, 170, 106, 255))
+    img.save(os.path.join(OUT_DIR, "DUHME_Room_Plaques.png"))
+
+
+def make_laundry_sign():
+    w, h = 768, 320
+    img = Image.new("RGBA", (w, h), (44, 34, 26, 255))
+    dr = ImageDraw.Draw(img)
+    dr.rectangle([14, 14, w - 15, h - 15], outline=(204, 172, 102, 255), width=6)
+    dr.rectangle([28, 28, w - 29, h - 29], outline=(146, 122, 74, 255), width=2)
+    draw_centered(dr, "WINDSOR LAUNDRY ROOM", w * 0.5, 118, get_font(46, True, True), (236, 210, 142, 255))
+    draw_centered(dr, "OPHELIA DUHME HALL  •  GROUND LEVEL", w * 0.5, 206, get_font(24, False, False), (224, 218, 206, 255))
+    img.save(os.path.join(OUT_DIR, "DUHME_Laundry_Sign.png"))
+
+
+def make_sheet_music():
+    w, h = 512, 384
+    img = Image.new("RGBA", (w, h), (244, 238, 224, 255))
+    dr = ImageDraw.Draw(img)
+    ink = (36, 32, 28, 255)
+    dr.rectangle([8, 8, w - 9, h - 9], outline=(196, 188, 170, 255), width=3)
+    dr.line([(w // 2, 14), (w // 2, h - 14)], fill=(176, 168, 152, 255), width=4)
+    draw_centered(dr, "SONATA IN G", w * 0.25, 34, get_font(18, True, True), ink)
+    draw_centered(dr, "ALLEGRO", w * 0.75, 34, get_font(18, True, True), ink)
+    for page_x0 in (24, w // 2 + 18):
+        page_x1 = page_x0 + w // 2 - 42
+        for staff_i in range(4):
+            sy0 = 66 + staff_i * 76
+            for ln in range(5):
+                dr.line([(page_x0, sy0 + ln * 9), (page_x1, sy0 + ln * 9)], fill=(86, 80, 72, 255), width=1)
+            for m in range(4):
+                mx = page_x0 + 22 + m * 52
+                dr.line([(mx + 38, sy0), (mx + 38, sy0 + 36)], fill=ink, width=2)
+                for ni in range(3):
+                    nx = mx + ni * 12
+                    ny = sy0 + ((staff_i * 7 + m * 3 + ni * 5) % 5) * 8
+                    dr.ellipse([nx - 4, ny - 3, nx + 4, ny + 3], fill=ink)
+                    dr.line([(nx + 4, ny), (nx + 4, ny - 18)], fill=ink, width=2)
+    img.save(os.path.join(OUT_DIR, "DUHME_Sheet_Music.png"))
+
+
 if __name__ == "__main__":
     make_plaque_bronze()
     make_tudor_crest()
@@ -390,4 +454,7 @@ if __name__ == "__main__":
     make_art_botanical()
     make_art_aviation()
     make_exit_sign()
-    print(f"Generated 13 Duhme Hall RGBA textures in {OUT_DIR}")
+    make_room_plaques()
+    make_laundry_sign()
+    make_sheet_music()
+    print(f"Generated 16 Duhme Hall RGBA textures in {OUT_DIR}")

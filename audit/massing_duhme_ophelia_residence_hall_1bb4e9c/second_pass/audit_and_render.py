@@ -380,9 +380,9 @@ def render_interiors(rev_dir: str, samples: int, only=None, part: str = "all"):
         ("int_03_f1_earhart_reading_room.png", f2w("NW", 4.2, 12.6, 3.00),     f2w("NW", 14.8, 9.6, 2.85),     21.0),
         ("int_04_f2_oriel_bay_lounge.png",     f2w("CORE", 0.0, -7.2, 6.25),   f2w("CORE", 0.0, -14.2, 6.00),  21.0),
         ("int_05_f2_nw_corridor.png",          f2w("NW", 3.4, 8.55, 6.20),     f2w("NW", 26.0, 8.55, 6.10),    22.0),
-        ("int_06_f2_student_suite.png",        f2w("NW", 6.90, 11.60, 6.18),     f2w("NW", 8.95, 11.95, 5.45),     18.0),
+        ("int_06_f2_student_suite.png",        f2w("NW", 6.92, 9.95, 6.22),      f2w("NW", 8.20, 13.60, 5.60),     17.5),
         ("int_07_f2_community_bath.png",       f2w("NW", 19.2, 7.0, 6.22),     f2w("NW", 19.2, 2.8, 5.75),     19.0),
-        ("int_08_f2_kitchenette.png",          f2w("NW", 5.25, 3.10, 6.22),     f2w("NW", 2.65, 5.25, 5.75),      19.0),
+        ("int_08_f2_kitchenette.png",          f2w("NW", 5.32, 3.02, 6.26),     f2w("NW", 2.60, 5.20, 5.92),      18.0),
         ("int_09_f3_oriel_bay_lounge.png",     f2w("CORE", -2.2, -7.6, 9.38),   f2w("CORE", 0.4, -14.2, 9.15),    21.0),
         ("int_10_f4_attic_lounge.png",         f2w("CORE", -2.6, -11.4, 12.35), f2w("CORE", 1.8, -4.6, 12.00),    20.0),
         ("int_11_central_stairwell.png",       f2w("CORE", -4.1, -5.5, 12.55),  f2w("CORE", -2.7, -3.5, 10.40),   19.0),
@@ -391,11 +391,13 @@ def render_interiors(rev_dir: str, samples: int, only=None, part: str = "all"):
         ("int_14_b1_rec_billiards_tunnel.png", f2w("NE", 5.0, 11.2, 0.22),      f2w("NE", 14.5, 5.2, -0.30),      20.0),
         ("int_15_f4_nw_attic_corridor.png",    f2w("NW", 3.6, 8.54, 12.22),     f2w("NW", 28.0, 8.54, 12.10),     21.0),
         ("int_16_b1_ne_fitness_lounge.png",    f2w("NE", 19.6, 4.2, 0.22),      f2w("NE", 24.4, 11.4, -0.25),     20.0),
-        ("int_17_f4_nw_dormer_studio.png",     f2w("NW", 13.8, 7.20, 12.25),    f2w("NW", 9.6, 5.65, 11.65),      18.0),
+        ("int_17_f4_nw_dormer_studio.png",     f2w("NW", 14.55, 7.28, 12.18),   f2w("NW", 10.20, 5.60, 11.75),    18.0),
         ("int_18_b1_nw_study_lounge.png",      f2w("NW", 22.4, 9.2, 0.22),      f2w("NW", 27.2, 12.2, -0.30),     20.0),
+        ("int_19_b1_central_lobby_tunnel.png", f2w("CORE", -0.5, -9.8, 0.28),   f2w("CORE", 0.3, -0.5, 0.10),     21.0),
+        ("int_20_f2_wing_end_lounge.png",      f2w("NW", 29.92, 10.02, 6.22),   f2w("NW", 31.65, 12.20, 5.65),    18.0),
     ]
     if part in ("all", "int_a", "int_b"):
-        sub_views = views if part == "all" else (views[:8] if part == "int_a" else views[8:])
+        sub_views = views if part == "all" else (views[:10] if part == "int_a" else views[10:])
         for fn, loc, tgt, lens in sub_views:
             if only and fn not in only:
                 continue
