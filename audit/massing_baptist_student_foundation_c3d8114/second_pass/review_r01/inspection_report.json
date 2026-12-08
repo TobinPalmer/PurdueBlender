@@ -1,0 +1,319 @@
+{
+  "asset_id": "massing_baptist_student_foundation_c3d8114",
+  "asset_sha256": "5275f69e3f3a7fc540248545dacc83e05ae14938e6e8c941e6136b8b983d35e4",
+  "scene_name": "Building_massing_baptist_student_foundation_c3d8114",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 48,
+  "mesh_objects": 28,
+  "light_objects": 19,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 61,
+  "packed_images": [
+    "BSF_ACE_Sign_Tex",
+    "BSF_Bulletin_Tex",
+    "BSF_CoffeeGallery_Tex",
+    "BSF_FoundBanner_Tex",
+    "BSF_SignSlat1_Tex",
+    "BSF_SignSlat2_Tex",
+    "BSF_SignSlat3_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 34894,
+  "total_faces": 26538,
+  "bounds_min": [
+    -446.4287,
+    -113.4934,
+    -1.85
+  ],
+  "bounds_max": [
+    -420.247,
+    -88.3466,
+    6.82
+  ],
+  "dimensions": [
+    26.182,
+    25.147,
+    8.67
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 41,
+  "blocked_glazing_045m": [
+    {
+      "pane_obj": "Ext_Glass",
+      "uvz": [
+        20.05,
+        10.47,
+        0.51
+      ],
+      "area": 0.45,
+      "hits": [
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ]
+      ]
+    }
+  ],
+  "blocked_glazing_085m": [
+    {
+      "pane_obj": "Ext_Glass",
+      "uvz": [
+        20.05,
+        10.47,
+        0.51
+      ],
+      "area": 0.45,
+      "hits": [
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ],
+        [
+          0.195,
+          "Int_WoodTrim",
+          "BSF_Iron_Black"
+        ]
+      ]
+    }
+  ],
+  "mesh_names": [
+    "Ext_Chimneys",
+    "Ext_Doors",
+    "Ext_Fins",
+    "Ext_Glass",
+    "Ext_HVAC",
+    "Ext_Landscaping",
+    "Ext_RoofTrim",
+    "Ext_Roofs",
+    "Ext_SignText",
+    "Ext_Signage",
+    "Ext_Trim",
+    "Ext_Walls",
+    "Ext_Windows",
+    "Int_BathFix",
+    "Int_BathTile",
+    "Int_Ceilings",
+    "Int_Doors",
+    "Int_Fabrics",
+    "Int_Floors",
+    "Int_FurnWood",
+    "Int_Hardware",
+    "Int_Lighting",
+    "Int_Mirror",
+    "Int_Props",
+    "Int_Signage",
+    "Int_Stairs",
+    "Int_Walls",
+    "Int_WoodTrim"
+  ],
+  "lights_summary": [
+    {
+      "name": "L_Entry_Vestibule",
+      "energy": 260.0,
+      "uvz": [
+        2.25,
+        10.9,
+        3.35
+      ]
+    },
+    {
+      "name": "L_Entry_Stairs",
+      "energy": 220.0,
+      "uvz": [
+        2.25,
+        14.2,
+        3.35
+      ]
+    },
+    {
+      "name": "L_Main_SanctuaryS",
+      "energy": 620.0,
+      "uvz": [
+        10.6,
+        3.2,
+        3.55
+      ]
+    },
+    {
+      "name": "L_Main_SanctuaryN",
+      "energy": 620.0,
+      "uvz": [
+        10.6,
+        8.2,
+        3.55
+      ]
+    },
+    {
+      "name": "L_Main_WestLounge",
+      "energy": 320.0,
+      "uvz": [
+        2.25,
+        19.2,
+        3.38
+      ]
+    },
+    {
+      "name": "L_Main_Corridor",
+      "energy": 260.0,
+      "uvz": [
+        8.1,
+        14.0,
+        3.65
+      ]
+    },
+    {
+      "name": "L_Main_Restroom",
+      "energy": 320.0,
+      "uvz": [
+        14.2,
+        14.0,
+        3.5
+      ]
+    },
+    {
+      "name": "L_Main_PastorStudy",
+      "energy": 360.0,
+      "uvz": [
+        7.5,
+        19.6,
+        3.85
+      ]
+    },
+    {
+      "name": "L_Main_SeminarRm",
+      "energy": 360.0,
+      "uvz": [
+        13.6,
+        19.55,
+        3.65
+      ]
+    },
+    {
+      "name": "L_Main_FellowshipS",
+      "energy": 480.0,
+      "uvz": [
+        20.4,
+        14.6,
+        3.45
+      ]
+    },
+    {
+      "name": "L_Main_Kitchenette",
+      "energy": 420.0,
+      "uvz": [
+        20.4,
+        20.6,
+        3.45
+      ]
+    },
+    {
+      "name": "L_Bsm_CoffeeW",
+      "energy": 420.0,
+      "uvz": [
+        7.6,
+        5.6,
+        0.76
+      ]
+    },
+    {
+      "name": "L_Bsm_CoffeeE",
+      "energy": 420.0,
+      "uvz": [
+        13.4,
+        5.6,
+        0.76
+      ]
+    },
+    {
+      "name": "L_Bsm_PantryS",
+      "energy": 440.0,
+      "uvz": [
+        20.4,
+        13.8,
+        0.78
+      ]
+    },
+    {
+      "name": "L_Bsm_PantryN",
+      "energy": 440.0,
+      "uvz": [
+        20.4,
+        19.4,
+        0.78
+      ]
+    },
+    {
+      "name": "L_Bsm_GamePingPong",
+      "energy": 340.0,
+      "uvz": [
+        8.4,
+        14.5,
+        0.78
+      ]
+    },
+    {
+      "name": "L_Bsm_GameTV",
+      "energy": 320.0,
+      "uvz": [
+        13.6,
+        19.4,
+        0.78
+      ]
+    },
+    {
+      "name": "L_Bsm_StudyNW",
+      "energy": 320.0,
+      "uvz": [
+        7.6,
+        19.4,
+        0.78
+      ]
+    },
+    {
+      "name": "L_Bsm_Restroom",
+      "energy": 300.0,
+      "uvz": [
+        2.2,
+        19.5,
+        0.78
+      ]
+    }
+  ]
+}
