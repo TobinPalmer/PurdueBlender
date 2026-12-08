@@ -1,0 +1,119 @@
+[
+  {
+    "file": "sv_01_west_front_center.jpg",
+    "pano_id": "0vt7Jo4y2PiWAsOCtflZxQ",
+    "date": "2026-04",
+    "dx_m": -78.5,
+    "dy_m": -5.3,
+    "target_local_xy": [
+      -35.0,
+      0.0
+    ],
+    "bearing_deg": 83.1,
+    "fov_deg": 52.0
+  },
+  {
+    "file": "sv_02_nw_oblique.jpg",
+    "pano_id": "6v9jgoUDyvsOh5Y9v70T0Q",
+    "date": "2026-04",
+    "dx_m": -77.3,
+    "dy_m": 37.9,
+    "target_local_xy": [
+      -18.0,
+      8.0
+    ],
+    "bearing_deg": 116.8,
+    "fov_deg": 52.0
+  },
+  {
+    "file": "sv_03_nw_north_gable.jpg",
+    "pano_id": "-HNA6w-JMc2itDv9AndStA",
+    "date": "2026-04",
+    "dx_m": -77.0,
+    "dy_m": 48.4,
+    "target_local_xy": [
+      -12.0,
+      16.0
+    ],
+    "bearing_deg": 116.5,
+    "fov_deg": 48.0
+  },
+  {
+    "file": "sv_04_sw_oblique.jpg",
+    "pano_id": "rEX4ooQra6Pqx-c4jWZGZQ",
+    "date": "2026-04",
+    "dx_m": -78.9,
+    "dy_m": -28.5,
+    "target_local_xy": [
+      -22.0,
+      -8.0
+    ],
+    "bearing_deg": 70.2,
+    "fov_deg": 54.0
+  },
+  {
+    "file": "sv_05_sw_south_gable.jpg",
+    "pano_id": "Uv8SpZ0zwQEMQVtxK1W3Xg",
+    "date": "2026-04",
+    "dx_m": -79.2,
+    "dy_m": -38.2,
+    "target_local_xy": [
+      -12.0,
+      -16.0
+    ],
+    "bearing_deg": 71.7,
+    "fov_deg": 50.0
+  },
+  {
+    "file": "sv_06_sw_far_south.jpg",
+    "pano_id": "qB3mrGzFd3e798rNc3HFBA",
+    "date": "2026-04",
+    "dx_m": -81.1,
+    "dy_m": -57.9,
+    "target_local_xy": [
+      -4.0,
+      -18.0
+    ],
+    "bearing_deg": 62.6,
+    "fov_deg": 44.0
+  },
+  {
+    "file": "sv_07_east_dock.jpg",
+    "pano_id": "3ggCuhbhT0g2Vze9A3BRqA",
+    "date": "2009-06",
+    "dx_m": 73.0,
+    "dy_m": 8.2,
+    "target_local_xy": [
+      26.0,
+      -2.0
+    ],
+    "bearing_deg": 257.8,
+    "fov_deg": 58.0
+  },
+  {
+    "file": "sv_08_ne_east_wing.jpg",
+    "pano_id": "TA2aERzLepVqnIoTlCdTSA",
+    "date": "2009-06",
+    "dx_m": 73.3,
+    "dy_m": 28.5,
+    "target_local_xy": [
+      16.0,
+      8.0
+    ],
+    "bearing_deg": 250.3,
+    "fov_deg": 55.0
+  },
+  {
+    "file": "sv_09_ne_north_oblique.jpg",
+    "pano_id": "bWuO0S8OnfbqBAjNWgPOAQ",
+    "date": "2009-06",
+    "dx_m": 73.1,
+    "dy_m": 38.9,
+    "target_local_xy": [
+      4.0,
+      14.0
+    ],
+    "bearing_deg": 250.2,
+    "fov_deg": 52.0
+  }
+]

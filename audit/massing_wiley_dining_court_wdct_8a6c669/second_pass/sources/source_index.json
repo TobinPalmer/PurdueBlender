@@ -1,0 +1,150 @@
+{
+  "building_id": "massing_wiley_dining_court_wdct_8a6c669",
+  "building_name": "Wiley Dining Court (WDCT)",
+  "gis_fid": 649,
+  "bldg_abbr": "WDCT",
+  "address": "498 N. Martin Jischke Dr., West Lafayette, IN 47906",
+  "source_count": 20,
+  "sources": [
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/esri_z20_stitched.jpg",
+      "provider": "Esri World Imagery z20 (5x5 stitched 1280x1280)",
+      "description": "Leaf-off aerial revealing the exact 4-sided pitched charcoal-shingle pavilion roof ring w/ West/North/South gables, central recessed white-membrane mechanical well (2x5 exhaust hoods), East flat kitchen roof & loading dock",
+      "bytes": 270989,
+      "sha256": "bfa6dfda96919321747f515ea5312aee03124e08dcd1208f26afaf290a82ec31"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/esri_z20_fid649_overlay.jpg",
+      "provider": "Esri World Imagery z20 + Purdue GIS FID 649 overlay",
+      "description": "Exact 186-vertex Purdue GIS FID 649 footprint (81.63 x 46.62 m, 3,052.8 m2) registered 1:1 over leaf-off aerial with local 10m X/Y grid",
+      "bytes": 297537,
+      "sha256": "63986ea1cd6d96f8b6485f309169757773c28390c16bf8803dd272b9efc99d99"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+      "description": "Measured heights across entire WDCT footprint at 2m resolution: eaves/parapets 5.1-5.8 m, West/North/South ridges 9.8-10.2 m, central well deck 6.1 m, exhaust hoods 7.1-7.4 m, East flat roof 5.1 m, SE dumpster screen wall 2.8 m",
+      "bytes": 15663,
+      "sha256": "a15b6496a4c008a4c89afce4b2935891cd5acfa0320a02fe21fb50f1f17211f9"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/purdue_gis_fid649.json",
+      "provider": "Purdue BuildingShapes GIS (FID 649, WDCT)",
+      "description": "Official Purdue GIS footprint geometry & attributes for Wiley Dining Court (498 N Martin Jischke Dr)",
+      "bytes": 24497,
+      "sha256": "119d730b40a94bf598d16583f3efdb52ee866534e7c22f5ef162d22c54883ac0"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/gis_outline_local.json",
+      "provider": "Simplified 59-vertex local GIS outline (IoU 0.9959)",
+      "description": "Exact local-meter footprint centered on manifest placement_origin_xy_m = [-597.574, 124.804]",
+      "bytes": 4132,
+      "sha256": "05c6a62b799101f84a2507493780f9829d2bad160007a17edc9fd7109b73aa96"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/purdue_wiley_exterior_2008.jpg",
+      "provider": "Purdue University Official Dedication Photo (2008-10-02)",
+      "description": "High-res straight-on West entrance facade showing curved 5-bay bowed window wall, smooth Indiana limestone entablature, carved 3-panel gable crest medallion, twin recessed double-door vestibules & brick plaza",
+      "bytes": 3134223,
+      "sha256": "113e6245e25d20a1756c6e9e9d782141ffe6d3ee69f5a76b560667c91531ce35"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_01.jpg",
+      "provider": "Fink Roberts & Petrie / Scholer Corp. Architectural Photo 01",
+      "description": "Dusk elevation of vaulted dining hall gable showing 4-bay sweeping arched window wall, brick piers w/ limestone bands, curved limestone architrave + keystone, 3-slot vertical gable medallion & peaked limestone finial",
+      "bytes": 174804,
+      "sha256": "d5256a7015324910adfed6762671ed0030152fc487ceae862ec101282324b2b8"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_02.jpg",
+      "provider": "Fink Roberts & Petrie / Scholer Corp. Architectural Photo 02",
+      "description": "Interior vaulted dining hall looking North through 4-bay arched windows toward Wiley Hall: tongue-and-groove oak ceiling, twin-rail frosted-cylinder chandeliers, rust-brown carpet, communal pedestal tables & ladder-back chairs",
+      "bytes": 257918,
+      "sha256": "6ecf43cf133a69ef1e3b3f61eb25e3f7c6c4d8a3d38f56b5d4ab2c9ddfcbfce1"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_03.jpg",
+      "provider": "Fink Roberts & Petrie / Scholer Corp. Architectural Photo 03",
+      "description": "Interior Marketplace promenade: dark-charcoal & cream polished terrazzo floor, sweeping curved walnut/burgundy soffit serving counters, Caffe Origins beverage bar & 3-tier woven fruit baskets",
+      "bytes": 209690,
+      "sha256": "1cdd4ced6455a7a4527b8191aac424f886e8cddde2416a54e881607e96434340"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/frp_wiley_reference_04.jpg",
+      "provider": "Fink Roberts & Petrie / Scholer Corp. Architectural Photo 04",
+      "description": "Wide vaulted dining hall & Marketplace view showing upper clerestory windows above curved serving soffit, Delectables station signage, colorful abstract wall art & slate/oak dining tables",
+      "bytes": 211655,
+      "sha256": "52b0fa0683d382a3206c444715aea189e06955bd3543724bb3729d218b5a40bf"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_01_west_front_center.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "Straight-on West facade from N. Martin Jischke Dr.: curved 5-bay bowed entrance, limestone frieze, brick gable w/ 3-panel limestone crest, twin recessed vestibules & curved boxwood hedge",
+      "bytes": 162863,
+      "sha256": "a144521816a62ecb3d83633533e1e702b45d066ac1febad9159ec2d4f5885d1d"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_02_nw_oblique.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "NW oblique showing charcoal-shingle West gable intersecting NW hip roof, stepped brick NW corner wing w/ continuous limestone bands & recessed North entrance vestibule",
+      "bytes": 276425,
+      "sha256": "897fa921c7ac737136cbe17a36c3d746a51f97d1198f63b8757e8a14f0d35157"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_03_nw_north_gable.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "NW angle showing NW stepped brick massing, charcoal-shingle hip ridge & transition toward North vaulted dining hall",
+      "bytes": 337865,
+      "sha256": "bd58016b02a70d3666b045d0753941d93f91cd8b4152fa26ecb73dc01425e35e"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_04_sw_oblique.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "SW oblique showing West entrance gable, SW recessed vestibule, SW hipped charcoal-shingle roof & stepped brick bays along South bike path",
+      "bytes": 198497,
+      "sha256": "2865f1745b525af994d1070d3161db8d860db6216df0421b6da670be1c53a52a"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_05_sw_south_gable.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "SW oblique along South walkway showing South dining hall side windows & stepped brick/limestone rhythm",
+      "bytes": 240041,
+      "sha256": "b92c3fc96b29cb05a27fc9b55bd16932543a47e96671a44f0454d87ab8278409"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_06_sw_far_south.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "Long South facade view confirming symmetric 4-bay arched South dining gable, flanking tall windows & East flat-roofed brick kitchen wing w/ limestone bands",
+      "bytes": 168771,
+      "sha256": "81965ee28763267d91fb50ac42eedeb624bb72967f2cae69b8928d64f810ba05"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_07_east_dock.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "East service facade showing recessed covered loading dock canopy, raised concrete dock platform, dual overhead delivery doors, service door & concrete ramp w/ steel rail",
+      "bytes": 139654,
+      "sha256": "06fa0feed7340fd5f54467402643e0278f00f58b08807b78c136b80e38c7b705"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_08_ne_east_wing.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "NE service drive view showing East kitchen brick wing w/ continuous limestone plinth/belts/parapet coping & projecting NE corner bay",
+      "bytes": 97526,
+      "sha256": "206c0449905ac59b820c4e6b2ccb58a6df067fa9787151a082abe5b5fe33ef11"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/sv_09_ne_north_oblique.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "NE oblique showing North-East kitchen facade & walkway transition toward Wiley Hall",
+      "bytes": 107640,
+      "sha256": "39296f6ce4ee30bbce808f7df27e766dc136b96a29b0704d496c9e6ad4997094"
+    },
+    {
+      "file": "audit/massing_wiley_dining_court_wdct_8a6c669/second_pass/sources/gsv_shots_meta.json",
+      "provider": "GSV Rectilinear Projection Metadata",
+      "description": "Exact panoid, date, local offset, bearing & FOV for sv_01..sv_09",
+      "bytes": 2247,
+      "sha256": "d04153743b628da3222d642cea6a2c5ec7502c4d1570f659051648c2a32c5720"
+    }
+  ]
+}
