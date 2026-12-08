@@ -9,7 +9,7 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   2b1eeed789c4, `tools/render_details.py` 16973d125cfe (two corridor cameras). Snapshot r03 re-written; sha_check ALL
   MATCH; live dry run exit 0, problems 0, 133 objects (bucket list = scratch run); `tools/door_check.py` 0/0/0/0.
   Details and QA (pre-build checks only): change_log r03 (r03c row, QA, Remaining uncertainties), checklist item 28.
-- task-2830 (r03 pipeline) is still queued (queue position 1 at ~03:08Z) and will build these modules. Do not edit
+- task-2830 (r03 pipeline) is still queued (queue position 1 at ~03:04Z) and will build these modules. Do not edit
   the live modules, render_details.py, viewpoint_log.json or build_final.json until its build step has finished.
 - Next: when task-2830 exits 0, verify the r03 outputs (build_report, fresh_open, renders), finalize renders, fill the
   r03 placeholders in change_log and `review_prompts/r03_primary.md`, commit, then start the r03 primary reviewer.

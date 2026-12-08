@@ -240,7 +240,7 @@ are estimates chosen to frame the saved crops).
     the F1 north corridor and west room 141 glazing views showed the same geometry before and after the change, except
     the deeper 1H04 vestibule at the corridor's end.
 
-- r03c pre-build checks (~02:30-03:10Z on 2026-12-08; none of them is the Blender build), on the live modules
+- r03c pre-build checks (~02:30-03:05Z on 2026-12-08; none of them is the Blender build), on the live modules
   (int_b 55ae151cfc56, int_c 2b1eeed789c4, the other modules unchanged) unless noted:
   - Plan overlays, model walls (red) over the registered sheets, the same windows before (r03b modules from git HEAD
     be9060a1) and after: `qa/r03c_overlay_F{1,2,3}_{north,south,sestrip}_before_after.jpg`
