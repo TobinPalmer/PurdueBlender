@@ -359,10 +359,10 @@ def render_all(rev_dir, only_set):
         ("int_01_l1_leasing_lobby.png",       (-13.0,  37.2, 1.75),  (-13.0,  27.2,  1.80), 22.0, False, None, None),
         ("int_02_l1_clubhouse_billiards.png", (-12.5,  25.5, 1.75),  (-18.8,  20.0,  1.25), 22.0, False, None, None),
         ("int_03_l1_se_fitness_center.png",   ( 27.2, -23.0, 1.75),  ( 36.2, -35.5,  1.15), 22.0, False, None, None),
-        ("int_04_l1_subway_jj_retail.png",    (  1.2, -37.2, 1.75),  ( 16.0, -31.0,  1.35), 22.0, False, None, None),
+        ("int_04_l1_subway_jj_retail.png",    (  1.2, -37.5, 1.75),  (  7.2, -26.5,  1.75), 22.0, False, None, None),
         ("int_05_l1_cvs_pharmacy.png",        (-37.5,  23.0, 1.75),  (-26.0,  28.5,  1.45), 22.0, False, None, None),
         ("int_06_l2_courtyard_lounge.png",    ( 19.5,  29.8, 7.45),  ( 12.2,  26.8,  6.85), 22.0, False, None, None),
-        ("int_07_l5_sw_penthouse_living.png", (-38.8, -33.2, 17.35), (-34.2, -37.2, 16.75), 20.0, False, None, None),
+        ("int_07_l5_sw_penthouse_living.png", (-35.2, -39.2, 17.35), (-38.8, -34.5, 16.85), 20.0, False, None, None),
         ("int_08_l2_suite_bed_bath.png",      ( -8.5, -39.2, 7.45),  ( -5.2, -34.0,  6.95), 20.0, False, None, None),
         ("int_09_l3_corridor_elevators.png",  ( -8.0,  32.5, 10.75), (  7.0,  32.2, 10.45), 22.0, False, None, None),
         ("int_10_b1_heated_garage.png",       (-24.0, -24.0, -1.45), (  6.0,  12.0, -1.85), 22.0, False, None, None),
@@ -372,12 +372,22 @@ def render_all(rev_dir, only_set):
         ("plan_02_l1_podium_cutaway.png",     (  0.0,   0.0, 110.0), (  0.0,   0.0,  0.5), 35.0, True,  94.0,  3.6),
         ("plan_03_l2_courtyards_cutaway.png", (  0.0,   0.0, 110.0), (  0.0,   0.0,  6.0), 35.0, True,  94.0,  8.1),
         ("plan_04_l5_silver_attic_cutaway.png",( 0.0,   0.0, 110.0), (  0.0,   0.0, 16.0), 35.0, True,  94.0, 18.0),
+
+        # 8 Exact @verifier-2 review_r01 Probe Re-Checks (4 Exterior + 4 Unposed Interior!)
+        ("probe_ext_01_sw_fuse_tower_crown_close.png", (-56.0, -58.0, 12.0), (-35.0, -35.0, 15.0), 32.0, True,  None, None),
+        ("probe_ext_02_nw_cvs_west_brick_close.png",   (-58.0,  56.0,  7.5), (-35.0,  32.0,  8.0), 30.0, True,  None, None),
+        ("probe_ext_03_east_allen_cmu_portals.png",    ( 66.0,  10.0,  5.0), ( 40.0,  10.0,  4.5), 30.0, True,  None, None),
+        ("probe_ext_04_north_dodge_parking_ramp.png",  (  4.0,  66.0,  5.5), (  4.0,  40.0,  5.0), 30.0, True,  None, None),
+        ("probe_int_01_l1_west_bookstore_unposed.png", (-34.5,  10.0,  1.8), (-34.5, -16.0,  1.6), 22.0, False, None, None),
+        ("probe_int_02_l2_sw_suite_unposed.png",       (-36.5, -35.0,  7.4), (-22.0, -36.5,  7.0), 22.0, False, None, None),
+        ("probe_int_03_l2_se_stairwell_unposed.png",   ( 25.0, -23.0,  7.4), ( 26.8, -16.0,  7.5), 22.0, False, None, None),
+        ("probe_int_04_l5_sw_tower_suite_clear.png",   (-34.5, -39.5, 17.3), (-39.5, -34.0, 17.0), 20.0, False, None, None),
     ]
 
     for fname, loc, tgt, lens, is_ext, oscale, cut_z in views:
         if only_set and fname not in only_set:
             continue
-        setup_cycles(scene, samples=(28 if oscale else 36), res=(896, 896) if oscale else (960, 640))
+        setup_cycles(scene, samples=(20 if oscale else 22), res=(840, 840) if oscale else (880, 580))
         setup_world(scene, exterior=is_ext)
         ground.hide_render = (cut_z is not None) or (not is_ext)
         apply_cutaway(cut_z)
@@ -391,10 +401,14 @@ def render_all(rev_dir, only_set):
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["revision_r01"]
     rev = argv[0]
+    skip_audit = "--skip-audit" in argv
     only = set()
     if "--only" in argv:
         i = argv.index("--only")
-        only = set(argv[i + 1:])
+        only = set(a for a in argv[i + 1:] if not a.startswith("--"))
     rev_dir = Path.cwd() / "audit/massing_fuse_39cf4b5/second_pass" / rev
-    inspect_asset(rev_dir)
+    if skip_audit:
+        bpy.ops.wm.open_mainfile(filepath=str(Path.cwd() / ASSET_REL))
+    else:
+        inspect_asset(rev_dir)
     render_all(rev_dir, only)
