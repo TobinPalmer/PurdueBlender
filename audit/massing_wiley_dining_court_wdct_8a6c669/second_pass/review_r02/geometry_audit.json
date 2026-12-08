@@ -1,0 +1,170 @@
+{
+  "building_id": "massing_wiley_dining_court_wdct_8a6c669",
+  "asset_path": "modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend",
+  "asset_sha256": "3ab4b2be366b84f0f52e73bb1903ea7629492813414e595314c350eecee5c44f",
+  "scene": "Building_massing_wiley_dining_court_wdct_8a6c669",
+  "expected_scene": "Building_massing_wiley_dining_court_wdct_8a6c669",
+  "collection": "Asset_massing_wiley_dining_court_wdct_8a6c669",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 61,
+  "mesh_objects": 28,
+  "mesh_names": [
+    "WDCT_Ext_Dock",
+    "WDCT_Ext_FlatRoof",
+    "WDCT_Ext_Frames",
+    "WDCT_Ext_Glass",
+    "WDCT_Ext_HVAC",
+    "WDCT_Ext_Landscaping",
+    "WDCT_Ext_Limestone",
+    "WDCT_Ext_ShingleRoof",
+    "WDCT_Ext_Site",
+    "WDCT_Ext_Walls",
+    "WDCT_Int_BathFix",
+    "WDCT_Int_BathTile",
+    "WDCT_Int_Ceilings",
+    "WDCT_Int_Chairs",
+    "WDCT_Int_Columns",
+    "WDCT_Int_Counters",
+    "WDCT_Int_Fabrics",
+    "WDCT_Int_Fixtures",
+    "WDCT_Int_Floors",
+    "WDCT_Int_FurnWood",
+    "WDCT_Int_Kitchen",
+    "WDCT_Int_Mirror",
+    "WDCT_Int_Props",
+    "WDCT_Int_Signage",
+    "WDCT_Int_SneezeGlass",
+    "WDCT_Int_Tables",
+    "WDCT_Int_VaultedCeiling",
+    "WDCT_Int_Walls"
+  ],
+  "light_objects": 32,
+  "total_vertices": 130722,
+  "total_polygons": 37343,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "WDCT_Sign_CaffeOrigins_Tex",
+    "WDCT_Sign_Churrascaria_Tex",
+    "WDCT_Sign_Classics_Tex",
+    "WDCT_Sign_Delectables_Tex",
+    "WDCT_Sign_KitchenSched_Tex",
+    "WDCT_Sign_LaFonda_Tex",
+    "WDCT_Sign_Lobby_Tex",
+    "WDCT_Sign_MenuBoard_Tex",
+    "WDCT_Sign_Mozzarella_Tex",
+    "WDCT_Sign_TVPurdue_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -40.67,
+    -22.25,
+    0.0
+  ],
+  "bounds_max": [
+    41.14,
+    24.45,
+    10.81
+  ],
+  "size_m": [
+    81.81,
+    46.7,
+    10.81
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 2,
+  "same_mat_overlap_pairs": {
+    "WDCT_Ext_Boxwood (WDCT_Ext_Landscaping <-> WDCT_Ext_Landscaping)": 2
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "WDCT_Ext_Boxwood",
+        "WDCT_Ext_Boxwood"
+      ],
+      "objs": [
+        "WDCT_Ext_Landscaping",
+        "WDCT_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.143,
+      "plane_delta_mm": 2.23,
+      "sample_pt": [
+        -40.638,
+        -2.479,
+        0.383
+      ],
+      "normal": [
+        1.0,
+        0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "WDCT_Ext_Boxwood",
+        "WDCT_Ext_Boxwood"
+      ],
+      "objs": [
+        "WDCT_Ext_Landscaping",
+        "WDCT_Ext_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.1308,
+      "plane_delta_mm": 2.23,
+      "sample_pt": [
+        -40.638,
+        2.479,
+        0.374
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 42,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "WDCT_Ext_ClearGlass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "WDCT_Int_SneezeGlass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0",
+  "blocked_glazing_note": "Excluding window mullion object WDCT_Ext_Frames (mullions cross glass pane centers); 0 / 42 exterior glazing panes blocked by opaque walls/slabs."
+}
