@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Update the 10/10 progress summary table and per-building status column in README.md.
+"""Update the 10/10 building upgrade and master position-verification tables in README.md.
 
 Scans `finished_buildings/<building_id>/` and `audit/<building_id>/second_pass/review_r*/result.json`
-to compute exact verified 10/10 counts and remaining counts for Tobin (116), Rossen (116),
-and Total (232), and updates `README.md` in place.
+to update:
+  1. `<!-- 10-of-10-progress:start -->` summary table and the 232-row Building Upgrades table
+     (`<!-- building-upgrades-table:start -->`).
+  2. `<!-- alignment-progress:start -->` summary table computed live from the `Position status`
+     column of the 232-row Master Blend Position & Alignment Verification table
+     (`<!-- alignment-table:start -->`).
 """
 from __future__ import annotations
 
 import glob
 import json
-import os
 import re
 from datetime import date
 from pathlib import Path
@@ -41,9 +44,11 @@ def find_verified_10_of_10() -> dict[str, dict]:
                         data = json.loads(res.read_text(encoding="utf-8"))
                         score = float(data.get("score", 0.0))
                         if data.get("accepted") or score >= 9.99:
+                            rev_label = str(data.get("revision") or Path(rev).name.replace("review_", ""))
+                            rev_label = rev_label.replace("revision_", "")
                             chosen = {
                                 "review_path": res.relative_to(ROOT).as_posix(),
-                                "revision": str(data.get("revision") or Path(rev).name.replace("review_", "")),
+                                "revision": rev_label,
                                 "score": score,
                                 "gallery_dir": f"finished_buildings/{bid}/",
                             }
@@ -65,9 +70,11 @@ def find_verified_10_of_10() -> dict[str, dict]:
             ext = float(data.get("exterior_score", score))
             inte = float(data.get("interior_score", score))
             if data.get("accepted") and score >= 9.99 and ext >= 9.99 and inte >= 9.99:
+                rev_label = str(data.get("revision") or res.parent.name.replace("review_", ""))
+                rev_label = rev_label.replace("revision_", "")
                 verified[bid] = {
                     "review_path": res.relative_to(ROOT).as_posix(),
-                    "revision": str(data.get("revision") or res.parent.name.replace("review_", "")),
+                    "revision": rev_label,
                     "score": score,
                     "gallery_dir": f"finished_buildings/{bid}/" if (FINISHED_DIR / bid).is_dir() else None,
                 }
@@ -83,52 +90,56 @@ def detect_in_progress(bid: str) -> bool:
         return True
     if sp.is_dir():
         for sub in sp.iterdir():
-            if sub.is_dir() and (sub.name.startswith("revision_r") or sub.name.startswith("review_r") or sub.name == "sources"):
+            if sub.is_dir() and (
+                sub.name.startswith("revision_r")
+                or sub.name.startswith("review_r")
+                or sub.name == "sources"
+            ):
                 if any(sub.iterdir()):
                     return True
     return False
 
 
-def main() -> None:
-    text = README_PATH.read_text(encoding="utf-8")
-    verified = find_verified_10_of_10()
+def replace_marker_block(text: str, marker_name: str, new_block: str) -> str:
+    pattern = re.compile(
+        rf"<!-- {re.escape(marker_name)}:start -->.*?<!-- {re.escape(marker_name)}:end -->",
+        re.S,
+    )
+    if not pattern.search(text):
+        raise RuntimeError(f"Could not find marker block <!-- {marker_name}:start/end --> in README.md")
+    return pattern.sub(new_block, text, count=1)
 
-    lines = text.splitlines()
-    # Locate the ranking table header
-    hdr_idx = None
-    for i, line in enumerate(lines):
-        if line.startswith("| Rank | Building / asset | Current first-pass grade |"):
-            hdr_idx = i
-            break
-    if hdr_idx is None:
-        raise RuntimeError("Could not find Second-pass exterior ranking table header in README.md")
 
-    # Find end of the 231-row ranking table
-    row_start = hdr_idx + 2
-    row_end = row_start
-    while row_end < len(lines) and lines[row_end].startswith("|"):
-        row_end += 1
+def update_upgrades_section(text: str, verified: dict[str, dict]) -> tuple[str, dict]:
+    m = re.search(
+        r"<!-- building-upgrades-table:start -->\s*(.*?)\s*<!-- building-upgrades-table:end -->",
+        text,
+        re.S,
+    )
+    if not m:
+        raise RuntimeError("Could not find <!-- building-upgrades-table:start/end --> in README.md")
 
-    tobin_total = 0
-    tobin_done = 0
-    rossen_total = 1  # +1 for Felix Haas Hall outside the 231-row table
-    rossen_done = 1 if "felix_haas_hall" in verified else 0
+    table_lines = m.group(1).splitlines()
+    header = table_lines[0]
+    sep = table_lines[1]
+    data_lines = table_lines[2:]
 
-    new_table_rows = []
-    for line in lines[row_start:row_end]:
+    tobin_total = tobin_done = 0
+    rossen_total = rossen_done = 0
+    updated_rows = []
+
+    for line in data_lines:
+        if not line.startswith("|"):
+            updated_rows.append(line)
+            continue
         parts = [p.strip() for p in line.strip("|").split("|")]
-        if len(parts) < 8 or not parts[0].isdigit():
-            new_table_rows.append(line)
+        if len(parts) < 4 or not parts[0].isdigit():
+            updated_rows.append(line)
             continue
 
-        # Normalize to first 8 canonical columns, then append our 9th column (10/10 status)
-        cols = parts[:8]
-        rank = int(cols[0])
-        asset_cell = cols[1]
-        owner = cols[6]
-
-        m = re.search(r"modular/buildings/([^)`]+)\.blend", asset_cell)
-        stem = m.group(1) if m else None
+        rank_str, asset_cell, owner = parts[0], parts[1], parts[2]
+        bm = re.search(r"modular/buildings/([^)`]+)\.blend", asset_cell)
+        stem = bm.group(1) if bm else None
         bid = FILE_STEM_TO_ID.get(stem, stem) if stem else None
 
         is_tobin = "Tobin" in owner
@@ -153,8 +164,7 @@ def main() -> None:
         else:
             status_cell = "Remaining"
 
-        cols.append(status_cell)
-        new_table_rows.append("| " + " | ".join(cols) + " |")
+        updated_rows.append(f"| {rank_str} | {asset_cell} | {owner} | {status_cell} |")
 
     total_buildings = tobin_total + rossen_total
     total_done = tobin_done + rossen_done
@@ -164,38 +174,30 @@ def main() -> None:
 
     summary_block = "\n".join([
         "<!-- 10-of-10-progress:start -->",
-        "### 10/10 Second-Pass Progress (Exterior + Interior)",
-        "",
-        f"**Last updated:** {date.today().isoformat()} — **{total_done} / {total_buildings} buildings are verified 10/10 ({total_rem} remaining).** "
-        f"Tobin-assigned: **{tobin_done} / {tobin_total} verified 10/10 ({tobin_rem} remaining**, including user-handled Rank 1 WALC; {max(0, tobin_rem - 1)} agent-assigned remaining). "
-        f"See curated exterior + interior renders in [`finished_buildings/`](finished_buildings/README.md).",
+        f"**Last updated:** {date.today().isoformat()} — **{total_done} / {total_buildings} buildings verified 10/10 ({total_rem} remaining).** "
+        f"Tobin: **{tobin_done} / {tobin_total}** ({tobin_rem} remaining, including user-handled Rank 1 WALC). "
+        f"Rossen: **{rossen_done} / {rossen_total}** ({rossen_rem} remaining). "
+        f"Curated galleries: [`finished_buildings/`](finished_buildings/README.md).",
         "",
         "| Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |",
         "| --- | ---: | ---: | ---: | ---: |",
         f"| **Tobin** (odd ranks 1–231) | {tobin_total} | **{tobin_done}** | **{tobin_rem}** | {100.0 * tobin_done / tobin_total:.1f}% |",
-        f"| **Rossen** (even ranks 2–230 + Felix Haas) | {rossen_total} | **{rossen_done}** | **{rossen_rem}** | {100.0 * rossen_done / rossen_total:.1f}% |",
+        f"| **Rossen** (even ranks 2–230 + Rank 232 Felix Haas) | {rossen_total} | **{rossen_done}** | **{rossen_rem}** | {100.0 * rossen_done / rossen_total:.1f}% |",
         f"| **All campus buildings** | **{total_buildings}** | **{total_done}** | **{total_rem}** | **{100.0 * total_done / total_buildings:.1f}%** |",
         "<!-- 10-of-10-progress:end -->",
     ])
 
-    new_header = "| Rank | Building / asset | Current first-pass grade | Centrality /100 | Importance /5 | Priority /100 | Second-pass owner | Research | 10/10 status |"
-    new_sep = "| ---: | --- | ---: | ---: | ---: | ---: | --- | --- | --- |"
+    new_table_block = "\n".join([
+        "<!-- building-upgrades-table:start -->",
+        header,
+        sep,
+        *updated_rows,
+        "<!-- building-upgrades-table:end -->",
+    ])
 
-    updated_lines = lines[:hdr_idx] + [new_header, new_sep] + new_table_rows + lines[row_end:]
-    updated_text = "\n".join(updated_lines) + ("\n" if text.endswith("\n") else "")
-
-    # Insert or replace the 10-of-10 summary block right above `### Research progress`
-    marker_re = re.compile(r"<!-- 10-of-10-progress:start -->.*?<!-- 10-of-10-progress:end -->", re.S)
-    if marker_re.search(updated_text):
-        updated_text = marker_re.sub(summary_block, updated_text, count=1)
-    else:
-        target = "### Research progress"
-        if target not in updated_text:
-            raise RuntimeError("Could not find '### Research progress' anchor in README.md")
-        updated_text = updated_text.replace(target, summary_block + "\n\n" + target, 1)
-
-    README_PATH.write_text(updated_text, encoding="utf-8")
-    print(json.dumps({
+    text = replace_marker_block(text, "10-of-10-progress", summary_block)
+    text = replace_marker_block(text, "building-upgrades-table", new_table_block)
+    stats = {
         "total_buildings": total_buildings,
         "total_verified_10_of_10": total_done,
         "total_remaining": total_rem,
@@ -205,7 +207,73 @@ def main() -> None:
         "rossen_total": rossen_total,
         "rossen_verified_10_of_10": rossen_done,
         "rossen_remaining": rossen_rem,
-    }, indent=2))
+    }
+    return text, stats
+
+
+def update_alignment_summary(text: str) -> tuple[str, dict]:
+    m = re.search(
+        r"<!-- alignment-table:start -->\s*(.*?)\s*<!-- alignment-table:end -->",
+        text,
+        re.S,
+    )
+    if not m:
+        return text, {}
+
+    tobin_total = tobin_verified = 0
+    rossen_total = rossen_verified = 0
+    for line in m.group(1).splitlines()[2:]:
+        if not line.startswith("|"):
+            continue
+        parts = [p.strip() for p in line.strip("|").split("|")]
+        if len(parts) < 5 or not parts[0].isdigit():
+            continue
+        owner = parts[2]
+        pos_status = parts[4].lower()
+        is_verified = pos_status.startswith("verified") or "**verified" in pos_status
+        if "Tobin" in owner:
+            tobin_total += 1
+            if is_verified:
+                tobin_verified += 1
+        else:
+            rossen_total += 1
+            if is_verified:
+                rossen_verified += 1
+
+    total = tobin_total + rossen_total
+    verified_total = tobin_verified + rossen_verified
+    tobin_rem = tobin_total - tobin_verified
+    rossen_rem = rossen_total - rossen_verified
+    total_rem = total - verified_total
+
+    align_block = "\n".join([
+        "<!-- alignment-progress:start -->",
+        f"**Last updated:** {date.today().isoformat()} — **{verified_total} / {total} building positions verified in `purdue_campus_master.blend` ({total_rem} remaining).**",
+        "",
+        "| Scope | Total buildings | Position verified | Remaining to verify | Complete |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        f"| **Tobin** (odd ranks 1–231) | {tobin_total} | **{tobin_verified}** | **{tobin_rem}** | {100.0 * tobin_verified / tobin_total:.1f}% |",
+        f"| **Rossen** (even ranks 2–230 + Rank 232 Felix Haas) | {rossen_total} | **{rossen_verified}** | **{rossen_rem}** | {100.0 * rossen_verified / rossen_total:.1f}% |",
+        f"| **All campus buildings** | **{total}** | **{verified_total}** | **{total_rem}** | **{100.0 * verified_total / total:.1f}%** |",
+        "<!-- alignment-progress:end -->",
+    ])
+    text = replace_marker_block(text, "alignment-progress", align_block)
+    return text, {
+        "alignment_total": total,
+        "alignment_verified": verified_total,
+        "alignment_remaining": total_rem,
+        "tobin_alignment_verified": tobin_verified,
+        "rossen_alignment_verified": rossen_verified,
+    }
+
+
+def main() -> None:
+    text = README_PATH.read_text(encoding="utf-8")
+    verified = find_verified_10_of_10()
+    text, upgrade_stats = update_upgrades_section(text, verified)
+    text, align_stats = update_alignment_summary(text)
+    README_PATH.write_text(text, encoding="utf-8")
+    print(json.dumps({**upgrade_stats, **align_stats}, indent=2))
 
 
 if __name__ == "__main__":
