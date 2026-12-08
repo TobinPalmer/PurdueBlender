@@ -1,0 +1,43 @@
+{
+  "sha256": "a2d4a7a9274f7a28e9be9b75812bcde47c2d89fb14ea1d7201febffcf947fdad",
+  "scene": "Building_massing_campus_edge_343e3d8",
+  "collection": "Asset_massing_campus_edge_343e3d8",
+  "root": "AssetRoot_massing_campus_edge_343e3d8",
+  "root_loc": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mesh_count": 60,
+  "verts": 307766,
+  "faces": 233170,
+  "light_count": 177,
+  "bad_lights": [],
+  "stray": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 9,
+  "unpacked_images": [],
+  "external_libs": [],
+  "bounds_m": {
+    "x": [
+      387.9269,
+      434.7112
+    ],
+    "y": [
+      -582.5895,
+      -485.5365
+    ],
+    "z": [
+      -0.22,
+      38.8
+    ]
+  },
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "glass_checked": 5088,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": []
+}
