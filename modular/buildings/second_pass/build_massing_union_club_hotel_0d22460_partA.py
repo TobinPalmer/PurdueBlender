@@ -290,6 +290,9 @@ def build_south(A, L, K):
     L.gable_wall(A, 'DBayE', (21.70, 9.45), (21.70, 13.25), 9.7, 10.9, 12.54, thick=0.4,
                  bands=((11.6, 0.12),), kneeler=False)
     K.box(A, 'DBaySpringBand', rectp(21.70 - 0.42, 9.33, 21.70 + 0.07, 13.37), 10.68, 10.92, 'stone')
+    # r03: rainwater leader just north of the bay (README:153; MARR-EXT-02 u ~795: dark bronze pipe
+    # from the main cornice down to the E_part roof strip; 0.10 m section est.)
+    K.box(A, 'RWL_DBayN', rectp(21.40, 14.05, 21.50, 14.15), 3.86, 10.05, 'bronze')
 
     # ---- F bay (shallow gabled projection at the north end of the courtyard face) -------------
     # Research 9e109186 (A8, REQUEST 8 resolved): the masonry bay runs y 36.29-40.85 into the
@@ -303,6 +306,9 @@ def build_south(A, L, K):
     W.build()
     L.gable_roof(A, 'FBay', (21.5, 38.95), (18.6, 38.95), 1.65, EAVE, 12.28, ov_side=0.1)
     L.gable_wall(A, 'FBayE', (21.65, 37.30), (21.65, 40.60), 9.9, EAVE, 12.42, thick=0.35)
+    # r03: rainwater leader in the recessed corner south of the bay (README:147; CDG u ~763-780:
+    # dark pipe from the cornice to the ground; 0.10 m section est.)
+    K.box(A, 'RWL_FBayS', rectp(21.40, 36.14, 21.50, 36.24), 0.0, 10.05, 'bronze')
     # ---- W bay (ANSWER 12): x 4.83-5.22, y 36.09-41.55 (to the NW corner), pair 38.73, coped gable
     # ~12.65; the 3.55 string course of the west face runs across it
     W = K.Wing(A, 'WBay', rectp(4.83, 36.09, 5.22, 41.55), 0, EAVE)
