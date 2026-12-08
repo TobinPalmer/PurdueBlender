@@ -56,8 +56,8 @@ def gen_monument_sign():
     f2 = _font(104, bold=True, serif=True)
     f3 = _font(72, bold=True, serif=True)
     f4 = _font(64, bold=True, serif=True)
-    # Subtle carved shadow + crisp black engraved serif lettering
-    for off, col in (((3, 3), (232, 222, 206, 255)), ((0, 0), (28, 30, 32, 255))):
+    # Deep carved shadow + crisp jet-charcoal engraved serif lettering (high contrast under bright AgX daylight!)
+    for off, col in (((3, 3), (228, 218, 200, 255)), ((0, 0), (14, 15, 16, 255))):
         _center_text(d, w // 2 + off[0], 240 + off[1], "FarmHouse", f1, col)
         _center_text(d, w // 2 + off[0], 395 + off[1], "Fraternity", f2, col)
         _center_text(d, w // 2 + off[0], 545 + off[1], "Purdue Chapter", f3, col)
@@ -66,18 +66,18 @@ def gen_monument_sign():
 
 
 def gen_belt_farmhouse():
-    """Carved 'FARMHOUSE' on 1F Indiana limestone belt course."""
-    w, h = 1024, 192
-    im = Image.new("RGBA", (w, h), (212, 202, 184, 255))
+    """Carved 'FARMHOUSE' on 1F Indiana limestone belt course (large bold high-contrast engraving!)."""
+    w, h = 1024, 224
+    im = Image.new("RGBA", (w, h), (206, 196, 178, 255))
     d = ImageDraw.Draw(im)
     for y in range(0, h, 3):
         v = int(4 * math.sin(y * 0.09))
-        d.line([(0, y), (w, y)], fill=(212 + v, 202 + v, 184 + v, 255), width=3)
-    d.line([(0, 8), (w, 8)], fill=(178, 168, 150, 255), width=4)
-    d.line([(0, h - 8), (w, h - 8)], fill=(170, 160, 142, 255), width=4)
-    f = _font(102, bold=True, serif=True)
-    _center_text(d, w // 2 + 2, h // 2 + 2, "F A R M H O U S E", f, (235, 227, 212, 255))
-    _center_text(d, w // 2, h // 2, "F A R M H O U S E", f, (38, 36, 34, 255))
+        d.line([(0, y), (w, y)], fill=(206 + v, 196 + v, 178 + v, 255), width=3)
+    d.line([(0, 8), (w, 8)], fill=(154, 144, 128, 255), width=5)
+    d.line([(0, h - 8), (w, h - 8)], fill=(146, 136, 120, 255), width=5)
+    f = _font(104, bold=True, serif=True)
+    _center_text(d, w // 2 + 2, h // 2 + 2, "F A R M H O U S E", f, (232, 224, 208, 255))
+    _center_text(d, w // 2, h // 2, "F A R M H O U S E", f, (18, 17, 16, 255))
     im.save(os.path.join(OUT, "FH_Belt_FarmHouse.png"))
 
 
@@ -88,63 +88,60 @@ def gen_portico_pediment():
     d = ImageDraw.Draw(im)
     # Crisp vertical beadboard grooves
     for x in range(16, w, 24):
-        d.line([(x, 0), (x, h)], fill=(214, 213, 208, 255), width=2)
-    f_fh = _font(148, bold=True, serif=True)
-    f_num = _font(74, bold=True, serif=True)
-    _center_text(d, w // 2, 248, "FH", f_fh, (40, 44, 48, 255))
-    _center_text(d, w // 2, 438, "1028", f_num, (42, 45, 48, 255))
+        d.line([(x, 0), (x, h)], fill=(208, 207, 200, 255), width=2)
+    f_fh = _font(156, bold=True, serif=True)
+    f_num = _font(84, bold=True, serif=True)
+    _center_text(d, w // 2, 248, "FH", f_fh, (18, 20, 22, 255))
+    _center_text(d, w // 2, 434, "1028", f_num, (20, 22, 24, 255))
     im.save(os.path.join(OUT, "FH_Portico_Pediment.png"))
 
 
 def gen_crest_shield():
-    """Brushed-silver/limestone FarmHouse Coat-of-Arms Crest ('1905 / FARMHOUSE') on brick-toned backing."""
+    """Brushed-silver FarmHouse Coat-of-Arms Crest ('1905 / FARMHOUSE') with 100% transparent alpha background!"""
     w, h = 768, 896
-    im = Image.new("RGBA", (w, h), (112, 52, 42, 255))
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    # Subtle matching brick courses behind crest so edges blend cleanly into SE gable
-    bh, bw = 26, 72
-    for row, y in enumerate(range(0, h, bh)):
-        off = (bw // 2) if row % 2 else 0
-        d.line([(0, y), (w, y)], fill=(158, 152, 142, 255), width=2)
-        for x in range(-off, w, bw):
-            v = ((row * 17 + x * 13) % 21) - 10
-            d.rectangle([x + 2, y + 2, x + bw - 2, y + bh - 2], fill=(116 + v, 54 + v // 2, 44 + v // 2, 255))
     cx = w // 2
-    # Knight helmet crest at top
-    d.ellipse([cx - 56, 48, cx + 56, 174], fill=(214, 212, 206, 255), outline=(64, 62, 60, 255), width=6)
-    d.polygon([(cx - 46, 148), (cx + 46, 148), (cx + 68, 210), (cx - 68, 210)],
-              fill=(206, 204, 198, 255), outline=(64, 62, 60, 255))
+    # Knight helmet crest & laurel mantling at top
+    d.ellipse([cx - 62, 54, cx + 62, 180], fill=(214, 214, 210, 255), outline=(44, 46, 48, 255), width=8)
+    d.polygon([(cx - 50, 152), (cx + 50, 152), (cx + 76, 214), (cx - 76, 214)],
+              fill=(202, 202, 198, 255), outline=(44, 46, 48, 255))
+    # Decorative brushed-silver scroll mantling flanking helmet
+    for sgn in (-1, 1):
+        d.arc([cx + sgn * 48 - 72, 108, cx + sgn * 48 + 72, 234],
+              start=190 if sgn < 0 else -10, end=350 if sgn < 0 else 170,
+              fill=(204, 204, 198, 255), width=18)
     # Main Heraldic Shield
     shield = [
-        (cx - 210, 210), (cx + 210, 210), (cx + 210, 485),
-        (cx + 150, 610), (cx, 705), (cx - 150, 610), (cx - 210, 485),
+        (cx - 216, 212), (cx + 216, 212), (cx + 216, 488),
+        (cx + 154, 616), (cx, 712), (cx - 154, 616), (cx - 216, 488),
     ]
-    d.polygon(shield, fill=(218, 216, 210, 255), outline=(56, 54, 52, 255))
+    d.polygon(shield, fill=(216, 216, 212, 255), outline=(40, 42, 44, 255))
     # Inner shield border
     shield_in = [
-        (cx - 186, 232), (cx + 186, 232), (cx + 186, 476),
-        (cx + 132, 590), (cx, 678), (cx - 132, 590), (cx - 186, 476),
+        (cx - 190, 234), (cx + 190, 234), (cx + 190, 478),
+        (cx + 134, 594), (cx, 682), (cx - 134, 594), (cx - 190, 478),
     ]
-    d.polygon(shield_in, fill=(192, 190, 184, 255), outline=(62, 60, 58, 255))
+    d.polygon(shield_in, fill=(186, 188, 184, 255), outline=(48, 50, 52, 255))
     # Diagonal heraldic bend with 3 FarmHouse stars
-    d.polygon([(cx - 184, 236), (cx - 102, 236), (cx + 184, 522), (cx + 184, 604), (cx - 184, 318)],
-              fill=(228, 226, 220, 255), outline=(56, 54, 52, 255))
-    for sx, sy in ((cx - 105, 310), (cx, 415), (cx + 100, 515)):
+    d.polygon([(cx - 188, 238), (cx - 102, 238), (cx + 188, 526), (cx + 188, 608), (cx - 188, 320)],
+              fill=(228, 228, 224, 255), outline=(44, 46, 48, 255))
+    for sx, sy in ((cx - 105, 312), (cx, 416), (cx + 102, 518)):
         pts = []
         for k in range(10):
             a = math.radians(-90 + k * 36)
-            r = 28 if k % 2 == 0 else 12
+            r = 30 if k % 2 == 0 else 13
             pts.append((sx + r * math.cos(a), sy + r * math.sin(a)))
-        d.polygon(pts, fill=(44, 46, 48, 255))
+        d.polygon(pts, fill=(32, 34, 38, 255))
     # Emblem symbols: Lamp of learning (upper right) & sickle/wheat sheaf (lower left)
-    d.ellipse([cx + 42, 275, cx + 152, 332], fill=(64, 66, 68, 255))
-    d.polygon([(cx + 84, 332), (cx + 114, 332), (cx + 124, 360), (cx + 74, 360)], fill=(64, 66, 68, 255))
-    d.arc([cx - 148, 430, cx - 44, 555], start=180, end=35, fill=(52, 54, 56, 255), width=14)
-    d.ellipse([cx - 32, 552, cx + 32, 628], fill=(78, 76, 70, 255), outline=(44, 42, 40, 255), width=4)
+    d.ellipse([cx + 42, 276, cx + 154, 334], fill=(48, 50, 54, 255))
+    d.polygon([(cx + 84, 334), (cx + 114, 334), (cx + 124, 362), (cx + 74, 362)], fill=(48, 50, 54, 255))
+    d.arc([cx - 150, 432, cx - 44, 558], start=180, end=35, fill=(40, 42, 46, 255), width=16)
+    d.ellipse([cx - 34, 554, cx + 34, 632], fill=(64, 66, 62, 255), outline=(34, 36, 38, 255), width=5)
     # Scroll ribbon at bottom reading '19  FARMHOUSE  05'
-    d.rounded_rectangle([cx - 255, 675, cx + 255, 795], radius=36,
-                        fill=(224, 222, 216, 255), outline=(52, 50, 48, 255), width=7)
-    _center_text(d, cx, 735, "19  FARMHOUSE  05", _font(48, bold=True, serif=True), (38, 40, 42, 255))
+    d.rounded_rectangle([cx - 266, 678, cx + 266, 802], radius=38,
+                        fill=(222, 222, 218, 255), outline=(38, 40, 42, 255), width=8)
+    _center_text(d, cx, 740, "19  FARMHOUSE  05", _font(50, bold=True, serif=True), (24, 26, 28, 255))
     im.save(os.path.join(OUT, "FH_Crest_Shield.png"))
 
 

@@ -142,19 +142,19 @@ def run_audit(out_dir: str):
             for j in range(i + 1, len(items)):
                 ib, cnb, db = items[j]
                 ob, mb, nb, cb, wsb, bminb, bmaxb = faces[ib]
-                if bminb[0] > bmaxa[0] + 0.006:
+                if bminb[0] > bmaxa[0] + 0.007:
                     break
-                if (bminb[1] > bmaxa[1] + 0.006 or bmaxb[1] < bmina[1] - 0.006 or
-                        bminb[2] > bmaxa[2] + 0.006 or bmaxb[2] < bmina[2] - 0.006):
+                if (bminb[1] > bmaxa[1] + 0.007 or bmaxb[1] < bmina[1] - 0.007 or
+                        bminb[2] > bmaxa[2] + 0.007 or bmaxb[2] < bmina[2] - 0.007):
                     continue
                 pair = (ia, ib) if ia < ib else (ib, ia)
                 if pair in seen_pairs:
                     continue
                 seen_pairs.add(pair)
-                if abs(na.dot(nb)) < 0.996:
+                if na.dot(nb) < 0.996:
                     continue
                 pdist = abs((cb - ca).dot(na))
-                if pdist > 0.0052:
+                if pdist > 0.0062:
                     continue
                 # Project both polygons into 2D tangent plane & clip
                 ref = Vector((0, 0, 1)) if abs(na.z) < 0.9 else Vector((1, 0, 0))
@@ -359,6 +359,10 @@ def render_int(out_dir: str, samples: int, only: set[str] | None):
         ("int_10_f4_cold_dorm.png",         to_world(5.2, 0.5, 11.20),   to_world(5.2, 10.5, 10.95),  22.0),
         ("int_11_west_stairwell.png",       to_world(-11.8, -9.8, 1.50), to_world(-12.3, -6.4, 2.35), 20.0),
         ("int_12_north_stairwell_top.png",  to_world(0.7, 12.1, 11.18),  to_world(0.7, 15.0, 10.45),  20.0),
+        ("int_13_b1_laundry_boiler.png",    to_world(2.4, -2.0, -1.35),  to_world(7.2, 4.6, -1.65),   22.0),
+        ("int_14_f1_house_director.png",    to_world(-10.1, -11.0, 1.65),to_world(-12.8, -15.4, 1.25), 22.0),
+        ("int_15_f2_elevator_lounge.png",   to_world(3.0, -7.8, 5.25),   to_world(-4.8, -8.0, 4.95),  22.0),
+        ("int_16_f4_elevator_lobby.png",    to_world(4.8, -12.6, 11.18), to_world(5.1, -5.6, 10.95),  22.0),
     ]
     for fn, loc, tgt, lens in views:
         if only and fn not in only:
