@@ -3,6 +3,27 @@
 Agent conversation: `7bf5eb53-f13f-46ee-80d3-fdb5f27cfe6d` (Rossen batch, rank 4). Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any restart). Mode: exterior_and_interior.
 
+## PAUSED 2026-12-08 ~03:20Z (coordinator: the user paused all agents)
+
+- Official asset is still **r01** (sha 7d83dc50..., 12,674,201 B); do not overwrite it until
+  `review_r01/result.json` exists. r01 primary reviewer `e5663b36-7288-4c4d-9931-c93399e5cb48` has no
+  result yet; told to PAUSE (kill its queued render job C, write `cache/.../review_r01/RESUME_NOTE.md`).
+  Its drafts are in `cache/wetherill_laboratory_of_chemistry/review_r01/` (draft scores ext 7.25 / int 7.35).
+- r02 builder committed in e0e4f785 (passes `safe_build.py r02`, NOT built or rendered): colours from the r01
+  review, C6 Brown-link breezeway (door 1H02 at y 7.49 + 5 Row D windows, CAD F1), S5 stair removed, F1 vestibule
+  and 116B/D/F offices; earlier r02 work in 6bdb006e / 83d570ef (roof equipment, library, 281, WTHR 200 ...).
+- Killed while still queued (never started): preview3 (`preview_session.py`, builder `_r02.py`, out-blend
+  `cache/.../assets/r02_preview.blend`, out `cache/.../renders/r02_preview3`, `--views top_roof --cams
+  scratch/cams_r02_p3.json --scale 0.6 --samples 8`, timeout 5400). No Blender process of mine is running.
+- **Resume point:** per-floor CAD layouts for r02 (the r01 floors use a generic corridor ring). CAD readings so
+  far: F3 and F4 have NO north corridor (y 17.7..19.6) and no east corridor north of the middle corridor; F2
+  has the north corridor only west of x ~17.9 (NE block 216/217); F2-F4 middle corridors run east through the
+  east range to the Brown link door; F5 is an open attic (column grid ~6.3 m) with rooms 535/537, 560-562, 565,
+  501-505 + corridor 599A, 506/596A, 513, 516, elevator 599Q (x 13.8..18.1, y 8.7..14.6), stair 599J (S3).
+  Order: F5, F4, F3, F2, F1 (114 one room; 199T/182A under the rake). Then safe_build, commit, ONE preview
+  (top_roof + plan cuts + library/roof cams), docs, and the r02 official chain once result.json exists.
+- Re-queue first after resume: the preview above (after the layout batch passes safe_build).
+
 ## State 2026-12-07 ~23:50Z (after the 22:10Z server restart)
 
 - The restart killed the queued r01 session; the coordinator committed my WIP (c26aa3e0). Relaunched the one-slot

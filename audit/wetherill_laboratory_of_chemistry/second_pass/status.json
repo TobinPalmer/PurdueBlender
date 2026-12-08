@@ -13,7 +13,7 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "review",
+  "phase": "paused",
   "current_revision": "r01",
   "current_asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
   "reviews": [
@@ -35,6 +35,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
-  "updated_at": "2026-12-07T23:45:00Z"
+  "notes": "PAUSED 2026-12-08 03:20Z (user pause via coordinator): r01 review pending (reviewer e5663b36 told to pause; no result.json yet); r02 builder committed e0e4f785, not built; queued preview3 killed before it started; resume point in HANDOFF.md 'PAUSED' section. Earlier: r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
+  "updated_at": "2026-12-08T03:20:00Z"
 }
