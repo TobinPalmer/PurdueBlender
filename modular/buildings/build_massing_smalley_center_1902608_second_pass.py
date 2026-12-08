@@ -1975,30 +1975,63 @@ def add_stairwell(g_int: MeshGroup, g_glass: MeshGroup, u0: float, u1: float, v0
             g_int.add_box(su0, su1, vn0 + 0.01, vn1 - 0.01, zt - dz, zt - 0.03, "SM_Concrete")
             g_int.add_box(su0, su1, vn0, vn1, zt - 0.03, zt, "SM_Terrazzo")
 
-        # Generous 2F East Landing Bridge (u_b .. u1+0.15 -> connects seamlessly flush into 2F N-S Corridor!)
-        g_int.add_box(u_b, u1 + 0.14, vs0 - 0.30, vn1 + 0.10, z_top - 0.24, z_top - 0.02, "SM_Concrete")
-        g_int.add_box(u_b, u1 + 0.14, vs0 - 0.30, vn1 + 0.10, z_top - 0.02, z_top, "SM_Terrazzo")
+        # Generous 2F East Landing Bridge (u_b .. u1+0.14) + seamless north alignment strip (22.69..23.67, 22.99..vn1+0.08)
+        # meeting the solid North Notch West Return drywall wall at u = 23.69!
+        v_land_n = vn1 + 0.08
+        g_int.add_box(u_b, u1 + 0.14, vs0 - 0.30, v_land_n, z_top - 0.24, z_top - 0.02, "SM_Concrete")
+        g_int.add_box(u_b, u1 + 0.14, vs0 - 0.30, v_land_n, z_top - 0.02, z_top, "SM_Terrazzo")
+        # Seamless north strip bridging u=22.69..23.67 north of the 2F N-S corridor (v=22.99..v_land_n)
+        g_int.add_box(u1 + 0.14, U_MW - WALL_T - 0.02, V_NN - WALL_T - 0.012, v_land_n, z_top - 0.24, z_top - 0.02, "SM_Concrete")
+        g_int.add_box(u1 + 0.14, U_MW - WALL_T - 0.02, V_NN - WALL_T - 0.012, v_land_n, z_top - 0.02, z_top, "SM_Terrazzo")
 
         # Continuous Sloped Glass Balustrades + Continuous Diagonal Stainless Steel Handrails on Standoff Posts!
         rmat = "SM_IntGlass" if glass_rail else "SM_BronzeFrame"
         rg = g_glass if glass_rail else g_int
+        # Inner stairwell well railings (Flight 1 north edge & Flight 2 south edge)
         rg.add_sloped_beam_u(u_a, u_b, vs1 + 0.015, vs1 + 0.038, z_mid + 0.04, z_mid + 0.98, z_bot + 0.12, z_bot + 1.02, rmat)
         g_int.add_tilted_rod((u_b, vs1 + 0.026, z_bot + 1.04), (u_a, vs1 + 0.026, z_mid + 1.00), 0.024, "SM_Stainless", segs=12)
         rg.add_sloped_beam_u(u_a, u_b, vn0 - 0.038, vn0 - 0.015, z_mid + 0.04, z_mid + 0.98, z_top + 0.02, z_top + 0.98, rmat)
         g_int.add_tilted_rod((u_a, vn0 - 0.026, z_mid + 1.00), (u_b, vn0 - 0.026, z_top + 1.00), 0.024, "SM_Stainless", segs=12)
+
+        # OUTER NORTH (ATRIUM-FACING) GUARDRAILS — COMPLETE FALL PROTECTION OVERLOOKING 2-STORY NORTH WINDOW ATRIUM!
+        # 1. F2 Landing North Atrium Edge (u_b .. East wall at 23.67, v = v_land_n - 0.05)
+        u_east_wall = U_MW - WALL_T - 0.02
+        vn_rail = v_land_n - 0.05  # 23.30 (aligned directly above vn1 + 0.03!)
+        rg.add_box(u_b + 0.02, u_east_wall, vn_rail - 0.012, vn_rail + 0.012, z_top, z_top + 1.02, rmat)
+        g_int.add_box(u_b - 0.02, u_east_wall, vn_rail - 0.024, vn_rail + 0.024, z_top + 1.02, z_top + 1.065, "SM_Stainless")
+        # 2. Upper Flight (Flight 2) Outer North Diagonal Balustrade & Sloped Stainless Handrail (u_a .. u_b)
+        rg.add_sloped_beam_u(u_a, u_b, vn_rail - 0.012, vn_rail + 0.012, z_mid + 0.04, z_mid + 1.02, z_top + 0.02, z_top + 1.02, rmat)
+        g_int.add_tilted_rod((u_a, vn_rail, z_mid + 1.042), (u_b, vn_rail, z_top + 1.042), 0.024, "SM_Stainless", segs=12)
+        # 3. West Intermediate Landing North Atrium Return Guardrail (west wall u0+0.06 .. u_a)
+        rg.add_box(u0 + 0.06, u_a - 0.02, vn_rail - 0.012, vn_rail + 0.012, z_mid, z_mid + 1.02, rmat)
+        g_int.add_box(u0 + 0.04, u_a + 0.02, vn_rail - 0.024, vn_rail + 0.024, z_mid + 1.02, z_mid + 1.065, "SM_Stainless")
+
+        # Brushed Stainless Vertical Newel Posts (inner flights + complete outer north atrium run!)
         for pu, pv, pz0, pz1 in [
             (u_b, vs1 + 0.026, z_bot, z_bot + 1.04), (u_a, vs1 + 0.026, z_mid - 0.02, z_mid + 1.00),
             (u_a, vn0 - 0.026, z_mid - 0.02, z_mid + 1.00), (u_b, vn0 - 0.026, z_top - 0.02, z_top + 1.00),
+            # North atrium run posts (west wall -> mid-landing -> Flight 2 midpoint -> F2 corner -> F2 mid -> east wall!)
+            (u0 + 0.08, vn_rail, z_mid, z_mid + 1.045),
+            (u_a, vn_rail, z_mid - 0.02, z_mid + 1.045),
+            (0.5 * (u_a + u_b), vn_rail, 0.5 * (z_mid + z_top) - 0.02, 0.5 * (z_mid + z_top) + 1.045),
+            (u_b, vn_rail, z_top - 0.02, z_top + 1.045),
+            (0.5 * (u_b + u_east_wall), vn_rail, z_top, z_top + 1.045),
+            (u_east_wall - 0.03, vn_rail, z_top, z_top + 1.045),
         ]:
             g_int.add_cyl_z(pu, pv, 0.022, pz0, pz1, "SM_Stainless", segs=10)
-        # 2F East Landing Opening Guardrail (along South side of stairwell opening at v = vs0-0.24 & West edge of landing at u = u_b!)
+
+        # 2F East Landing Opening Guardrail (South side of stairwell opening & West edge of landing at u = u_b)
         rg.add_box(u0 + 0.06, u_b + 0.02, vs0 - 0.28, vs0 - 0.255, z_top, z_top + 1.02, rmat)
         g_int.add_box(u0 + 0.06, u_b + 0.04, vs0 - 0.29, vs0 - 0.245, z_top + 1.02, z_top + 1.065, "SM_Stainless")
         rg.add_box(u_b - 0.025, u_b, vs0 - 0.25, vn0 - 0.02, z_top, z_top + 1.02, rmat)
         g_int.add_box(u_b - 0.035, u_b + 0.01, vs0 - 0.28, vn0 - 0.02, z_top + 1.02, z_top + 1.065, "SM_Stainless")
-        # SEALED F2 SLAB-TO-CEILING PLENUM FASCIA (stepped 12mm clear of slab/ceiling planes & Flight 2 -> ZERO SAT!)
+
+        # SEALED F2 SLAB-TO-CEILING PLENUM & NORTH ATRIUM WALNUT FASCIAS (stepped 12mm clear of slab/terrazzo -> ZERO SAT!)
         g_int.add_box(u0 + 0.02, u1 + 0.14, vs0 - 0.34, vs0 - 0.29, Z_1_CLG + 0.012, Z_2_FLR - 0.012, "SM_Walnut")
-        g_int.add_box(u_b - 0.04, u_b - 0.008, vs0 - 0.28, vn0 - 0.06, z_top - 0.24, z_top - 0.012, "SM_Walnut")
+        g_int.add_box(u_b - 0.04, u_b - 0.008, vs0 - 0.28, vn0 - 0.06, z_top - 0.23, z_top - 0.012, "SM_Walnut")
+        # Matching warm walnut fascia along ENTIRE North edge of F2 terrazzo landing + West mid-landing!
+        g_int.add_box(u_b, u_east_wall, v_land_n, v_land_n + 0.038, z_top - 0.23, z_top - 0.012, "SM_Walnut")
+        g_int.add_box(u0 + 0.06, u_a, vn1 + 0.04, vn1 + 0.078, z_mid - 0.21, z_mid - 0.012, "SM_Walnut")
         g_int.add_box(u0 - 0.04, u0 + 0.02, vs0 - 0.34, v1 + 0.06, Z_1_CLG + 0.012, Z_2_FLR - 0.012, "SM_Drywall")
     else:
         # Compact SE Egress Stairwell (enters West at u0, mid-landing East at u1, exits West onto 2F!)
