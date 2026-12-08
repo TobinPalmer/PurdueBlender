@@ -1,0 +1,43 @@
+{
+  "asset": "modular/buildings/massing_baptist_student_foundation_c3d8114.blend",
+  "sha256": "5275f69e3f3a7fc540248545dacc83e05ae14938e6e8c941e6136b8b983d35e4",
+  "scene": "Building_massing_baptist_student_foundation_c3d8114",
+  "collection": "Asset_massing_baptist_student_foundation_c3d8114",
+  "total_objects": 48,
+  "mesh_objects": 28,
+  "light_objects": 19,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "BSF_ACE_Sign_Tex",
+    "BSF_Bulletin_Tex",
+    "BSF_CoffeeGallery_Tex",
+    "BSF_FoundBanner_Tex",
+    "BSF_SignSlat1_Tex",
+    "BSF_SignSlat2_Tex",
+    "BSF_SignSlat3_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 34894,
+  "total_faces": 26538,
+  "bounds_min": [
+    -446.4287,
+    -113.4934,
+    -1.85
+  ],
+  "bounds_max": [
+    -420.247,
+    -88.3466,
+    6.82
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "exterior_glass_panes_checked": 22,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "diff_group_counts": {},
+  "diff_group_samples": {},
+  "same_overlap_samples": []
+}
