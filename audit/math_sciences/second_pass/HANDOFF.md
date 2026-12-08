@@ -6,6 +6,10 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **01:06Z (12-08): the 00:53Z restart cancelled the queued r02 job before Blender started** (asset still r01
+  604fd8fde85f, no r02 outputs). Re-queued the same `make_revision.py r02 --prev r01 --build --coplanar
+  <cache>\coplanar_r02.json` at 01:05Z. It builds the committed builders a5d1966b (RA7 + RA8).
+
 - **00:20Z (12-08): r02 builder moved onto the RA7 vertical datum** (RESEARCH ANSWER 7, research commit b62687f2;
   builder commit 2d33e1a9): 3.556 m storey grid from F02 = 4.600, RA7 window profile 0.60–2.51, base belt 4.35–4.73,
   side band 32.74–33.41 + curb to 33.62, central band 36.78–37.40, soffit/canopy underside 3.60, lobby recesses and

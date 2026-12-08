@@ -14,7 +14,7 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "fixing",
+  "phase": "building",
   "current_revision": "r01",
   "current_asset_sha256": "604fd8fde85ff247fceafd373f29cf74bb493bf40f1da2fca6e84abe5e292a77",
   "threshold": {
@@ -45,5 +45,5 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T22:50:00Z"
+  "updated_at": "2026-12-08T01:06:00Z"
 }
