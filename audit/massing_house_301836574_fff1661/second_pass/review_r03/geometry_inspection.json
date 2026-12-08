@@ -1,0 +1,314 @@
+{
+  "asset_path": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "asset_sha256": "f047d8ec91df1b68992395d8ac93e2cc45509d2ef466ef1170d50501300013c2",
+  "scene_name": "Building_massing_house_301836574_fff1661",
+  "expected_collection": "Asset_massing_house_301836574_fff1661",
+  "collection_found": true,
+  "object_count": 67,
+  "mesh_count": 13,
+  "light_count": 53,
+  "empty_count": 1,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 100218,
+  "total_faces": 83421,
+  "bounds_world_m": {
+    "x": [
+      -403.1345,
+      -374.407
+    ],
+    "y": [
+      -116.7722,
+      -74.6409
+    ],
+    "z": [
+      0.0,
+      12.06
+    ]
+  },
+  "packed_images": [
+    "phimu_composite_wall.png",
+    "phimu_monument_plaque.png",
+    "phimu_quatrefoil_badge.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_material_total": 9,
+  "sat_same_samples": [
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 4.762,
+      "area_m2": 0.0089,
+      "center": [
+        -393.877,
+        -116.066,
+        0.239
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 1.995,
+      "area_m2": 0.0085,
+      "center": [
+        -393.877,
+        -116.066,
+        0.368
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 4.502,
+      "area_m2": 0.0062,
+      "center": [
+        -392.484,
+        -116.188,
+        0.226
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 2.491,
+      "area_m2": 0.0082,
+      "center": [
+        -384.553,
+        -111.038,
+        0.275
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 2.58,
+      "area_m2": 0.0099,
+      "center": [
+        -384.185,
+        -92.004,
+        0.253
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 0.05,
+      "area_m2": 0.0095,
+      "center": [
+        -384.185,
+        -92.004,
+        0.391
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 4.077,
+      "area_m2": 0.0075,
+      "center": [
+        -375.814,
+        -81.154,
+        0.284
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 4.067,
+      "area_m2": 0.0072,
+      "center": [
+        -375.251,
+        -81.535,
+        0.284
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist_mm": 4.438,
+      "area_m2": 0.0052,
+      "center": [
+        -376.272,
+        -114.24,
+        0.301
+      ]
+    }
+  ],
+  "glazing_checked": 159,
+  "blocked_glazing_count": 14,
+  "blocked_glazing_samples": [
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -11.15,
+        1.42
+      ],
+      "hits": 2,
+      "blocker": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "dist_m": 0.162
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -11.15,
+        2.28
+      ],
+      "hits": 2,
+      "blocker": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "dist_m": 0.162
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -5.32,
+        1.42
+      ],
+      "hits": 2,
+      "blocker": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "dist_m": 0.162
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -5.32,
+        2.28
+      ],
+      "hits": 2,
+      "blocker": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "dist_m": 0.162
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        -12.25,
+        10.77,
+        4.6
+      ],
+      "hits": 2,
+      "blocker": "PM_F2_Furnishing_Suites_And_Baths:PM_Int_Wainscot",
+      "dist_m": 0.222
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.35,
+        -18.1,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.35,
+        -14.8,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        -11.5,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        -8.23,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_White_Trim",
+      "dist_m": 0.047
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        -4.95,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        -1.65,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        1.65,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        -6.1,
+        -18.1,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        -6.1,
+        1.65,
+        7.81
+      ],
+      "hits": 2,
+      "blocker": "PM_Exterior_Roofs_Dormers_Chimneys:PM_Roof_Shingle",
+      "dist_m": 0.07
+    }
+  ]
+}
