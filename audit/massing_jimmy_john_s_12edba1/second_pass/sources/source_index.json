@@ -1,0 +1,39 @@
+{
+  "building_id": "massing_jimmy_john_s_12edba1",
+  "building_name": "Jimmy John's (311 W. State St., Store #9006)",
+  "rank": 141,
+  "local_frame": {
+    "cx": 449.5501,
+    "cy": -401.1609,
+    "theta_deg": -10.3147,
+    "roof_bounds_uv_m": { "u": [-6.85, 6.85], "v": [-9.44, 9.44] },
+    "wall_bounds_uv_m": { "u": [-6.15, 6.15], "v": [-9.10, 8.45] }
+  },
+  "verified_elevations_m": {
+    "grade": 0.0,
+    "floor_1f": 0.06,
+    "eave_soffit": 2.86,
+    "eave_fascia_top": 3.28,
+    "ridge_soffit": 4.44,
+    "ridge_peak": 4.98,
+    "exhaust_fan_top": 5.42,
+    "pylon_sign_top": 5.15
+  },
+  "sources": [
+    "esri_z20_aerial_clean.png",
+    "esri_z20_footprint_overlay.png",
+    "gsv_01_north_front_state_st.jpg",
+    "gsv_02_nw_oblique_state_st.jpg",
+    "gsv_03_ne_oblique_state_st.jpg",
+    "gsv_04_far_nw_state_st.jpg",
+    "gsv_05_far_ne_state_st.jpg",
+    "gsv_06_west_parking_drive.jpg",
+    "gsv_07_south_rear_wood_st.jpg",
+    "gsv_09_se_oblique_rear.jpg",
+    "gsv_10_east_chauncey_side.jpg",
+    "gsv_11_nw_close_pylon_west.jpg",
+    "gsv_12_west_driveway_mid.jpg",
+    "gsv_13_south_rear_zoom.jpg",
+    "gsv_shots_meta.json"
+  ]
+}

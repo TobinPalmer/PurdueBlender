@@ -1,0 +1,119 @@
+[
+  {
+    "pano_id": "EI9nl3KilFG0wJ0Blw1pGg",
+    "lat": 40.42393534012711,
+    "lon": -86.90837824089353,
+    "date": [
+      2026,
+      5
+    ],
+    "name": "gsv_01_north_front_state_st",
+    "heading": 186.1,
+    "dist_m": 16.6,
+    "fov": 72
+  },
+  {
+    "pano_id": "S6Mp4CyIxnJWHd6VzN2fCw",
+    "lat": 40.42394357726236,
+    "lon": -86.9086522414478,
+    "date": [
+      2026,
+      5
+    ],
+    "name": "gsv_02_nw_oblique_state_st",
+    "heading": 129.0,
+    "dist_m": 27.6,
+    "fov": 68
+  },
+  {
+    "pano_id": "5CGq2f0gpKMIiU7RQy3iMw",
+    "lat": 40.42396098407757,
+    "lon": -86.90807571433375,
+    "date": [
+      2026,
+      3
+    ],
+    "name": "gsv_03_ne_oblique_state_st",
+    "heading": 234.8,
+    "dist_m": 33.5,
+    "fov": 68
+  },
+  {
+    "pano_id": "K6AwrMrjhO1nK0otF2Z4AQ",
+    "lat": 40.423950379154824,
+    "lon": -86.90889282228802,
+    "date": [
+      2026,
+      5
+    ],
+    "name": "gsv_04_far_nw_state_st",
+    "heading": 113.4,
+    "dist_m": 45.6,
+    "fov": 55
+  },
+  {
+    "pano_id": "Sp0NAzEoW3JojdmyjYhdIQ",
+    "lat": 40.423933119454006,
+    "lon": -86.90788713134836,
+    "date": [
+      2015,
+      7
+    ],
+    "name": "gsv_05_far_ne_state_st",
+    "heading": 249.5,
+    "dist_m": 46.3,
+    "fov": 55
+  },
+  {
+    "pano_id": "X2mmo9vPRdwSyf0_KYszuQ",
+    "lat": 40.42379387156161,
+    "lon": -86.90850549113499,
+    "date": [
+      2015,
+      7
+    ],
+    "name": "gsv_06_west_parking_drive",
+    "heading": 94.8,
+    "dist_m": 9.1,
+    "fov": 75
+  },
+  {
+    "pano_id": "jFs_sm7MjCFxe6PjzmEdgw",
+    "lat": 40.423436033756886,
+    "lon": -86.9085086265033,
+    "date": [
+      2015,
+      7
+    ],
+    "name": "gsv_07_south_rear_wood_st",
+    "heading": 13.4,
+    "dist_m": 40.1,
+    "fov": 72
+  },
+  {
+    "pano_id": "IyVFmThyBUGXA8u1Higu2A",
+    "lat": 40.423707920893825,
+    "lon": -86.90779306900008,
+    "date": [
+      2026,
+      5
+    ],
+    "name": "gsv_09_se_oblique_rear",
+    "heading": 279.7,
+    "dist_m": 52.1,
+    "fov": 70
+  },
+  {
+    "pano_id": "PnvDoDgBZ4DR9OAavVnB_w",
+    "lat": 40.423829102606184,
+    "lon": -86.90804397799481,
+    "date": [
+      2026,
+      5
+    ],
+    "name": "gsv_10_east_chauncey_side",
+    "heading": 261.2,
+    "dist_m": 30.5,
+    "fov": 72
+  }
+]
