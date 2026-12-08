@@ -1,0 +1,202 @@
+{
+  "building_id": "massing_university_church_84b2a1b",
+  "frame": "manifest-local metres, +X east, +Y north, +Z up, origin at manifest placement_origin_xy_m [323.89398193359375, -140.80984497070312]; z = 0.00 m at South/West sidewalk grade (LiDAR z0 = 187.75 m NAVD88)",
+  "note": "Camera positions are reconstructed in manifest-local metres from Panoramio EXIF/geotag coordinates (COMMONS-PAN-2013), Union Club Hotel & Grant St Garage perspective alignments (PINOLA-2023, PURDUE-DB464), GIS FID 797 facade vanishing points & 2018 QL2 LiDAR roof heights on Purdue Debris archival plates (DEBRIS-1957..1965), and 3-inch leaf-off orthophoto nadir/off-nadir lean directions (IND-ORT-2023, IND-ORT-2018).",
+  "viewpoints": [
+    {
+      "reference": "COMMONS-PAN-2013",
+      "faces": [
+        "F-S1 Sanctuary south portico & front wall (3 doors, swan's-neck pediment, 3 gallery windows, oculus)",
+        "F-E1 Sanctuary east courtyard wall (3 tall arched windows + south pilaster)",
+        "T-1 Bell Tower south & east belfry grids + 4 urns + swag lantern + octagonal copper spire",
+        "F-S2 North Connector south limestone loggia (bays 1-4)"
+      ],
+      "estimated_camera": {
+        "loc": [2.2, -45.5, 1.65],
+        "target": [-12.5, -4.0, 11.5],
+        "heading_deg": 334,
+        "pitch_deg": 10,
+        "lens_mm_36": 28.0,
+        "basis": "Panoramio geotag (40.425695, -86.909767) on W. North St sidewalk + perspective convergence of 12.10 m portico (V16-V15) and 19.91 m east nave wall (V13-V12); 4000 x 3000 px native (1600 x 1200 stored + 1:1 crops)"
+      },
+      "matched_view": "m_commons_2013_sse",
+      "official_views": ["south", "southeast", "eye_south"]
+    },
+    {
+      "reference": "PINOLA-2023",
+      "also": ["V1"],
+      "faces": [
+        "F-S1 Sanctuary south portico & front wall (post-2021 UNIVERSITY CHURCH / 320 NORTH STREET sign in center transom)",
+        "F-E1 Sanctuary east courtyard wall (3 tall arched windows)",
+        "T-1 Bell Tower south & east faces + octagonal copper spire",
+        "F-S2 North Connector south limestone loggia (bays 1-4)",
+        "Union Club Hotel north wing across N. Grant St at far left"
+      ],
+      "estimated_camera": {
+        "loc": [-3.5, -42.0, 1.65],
+        "target": [-14.0, -5.0, 10.5],
+        "heading_deg": 338,
+        "pitch_deg": 9,
+        "lens_mm_36": 28.0,
+        "basis": "2023-12-10 dusk perspective alignment across W. North St matching portico column spacing and Union Club Hotel background at left; 1600 x 1067 px"
+      },
+      "matched_view": "m_pinola_2023_sse",
+      "official_views": ["south", "southwest", "eye_south"]
+    },
+    {
+      "reference": "PURDUE-DB464",
+      "faces": [
+        "F-S1 Sanctuary south portico",
+        "F-E1 Sanctuary east courtyard wall (3 tall arched windows)",
+        "T-1 Bell Tower south & east faces + spire",
+        "F-S2 FULL 6-bay North Connector south limestone loggia (2 doors + 4 windows) & switchback ADA ramp",
+        "F-W3 1939 East Wing west courtyard wall (southern 4 window stacks + white boxed cornice return)"
+      ],
+      "estimated_camera": {
+        "loc": [1.0, -47.0, 1.65],
+        "target": [-4.5, -4.0, 9.0],
+        "heading_deg": 342,
+        "pitch_deg": 7,
+        "lens_mm_36": 24.0,
+        "basis": "Wide-angle view from W. North St sidewalk spanning Sanctuary portico at left through all 6 Connector bays to 1939 East Wing SW corner at right; 1400 x 761 px"
+      },
+      "matched_view": "m_purdue_db464_courtyard",
+      "official_views": ["south", "southeast", "eye_south"]
+    },
+    {
+      "reference": "DEBRIS-1960",
+      "faces": [
+        "F-S1 Sanctuary south portico frontal elevation",
+        "T-1 Bell Tower south face, lantern & spire (32.27 m photogrammetric match to 32.28 m LiDAR)",
+        "F-S2 North Connector 6-bay south loggia & slate roof",
+        "F-W3 1939 East Wing FULL 6-bay west courtyard wall (F2, F1 & basement windows)",
+        "F-S3 1939 East Wing south Palladian gable"
+      ],
+      "estimated_camera": {
+        "loc": [-2.0, -68.0, 1.65],
+        "target": [-2.0, -5.0, 10.0],
+        "heading_deg": 0,
+        "pitch_deg": 3,
+        "lens_mm_36": 50.0,
+        "basis": "Pre-1994 Garage long-focal-length frontal view from south of W. North St across full 50.9 m E-W complex width; 1925 x 1534 px native"
+      },
+      "matched_view": "m_debris_1960_south_full",
+      "official_views": ["south"]
+    },
+    {
+      "reference": "DEBRIS-1965",
+      "faces": [
+        "F-S1 Sanctuary south portico dead-frontal elevation (7 steps, 4 Doric columns + 2 antae, 3 doors, swan's-neck pediment, 3 gallery windows, pediment oculus)",
+        "T-1 Bell Tower lantern & copper spire"
+      ],
+      "estimated_camera": {
+        "loc": [-18.8, -55.0, 1.65],
+        "target": [-18.8, -19.0, 11.0],
+        "heading_deg": 0,
+        "pitch_deg": 6,
+        "lens_mm_36": 50.0,
+        "basis": "Centered on portico axis x = -18.80 m from south side of W. North St; primary vertical proportional ruler for F-S1; 1783 x 2631 px native"
+      },
+      "matched_view": "m_debris_1965_portico_frontal",
+      "official_views": ["south", "eye_south"]
+    },
+    {
+      "reference": "DEBRIS-1963",
+      "faces": [
+        "F-S3 1939 East Wing south Palladian gable dead-frontal close-up (8 steps, brick cheeks, double-door portal + 4-pane transom, plaque, Chippendale balustrade, 3-part Palladian window inside 2-storey white arch, 2 flanking oval keystoned oculi & 2 carved white limestone urn-pediment blind tablets)",
+        "T-1 Bell Tower south & east faces + spire in left background"
+      ],
+      "estimated_camera": {
+        "loc": [14.5, -42.0, 1.6],
+        "target": [16.2, -15.6, 7.2],
+        "heading_deg": 356,
+        "pitch_deg": 6,
+        "lens_mm_36": 45.0,
+        "basis": "Near-frontal close-up of 14.11 m East Wing south gable (V10-V09) from south sidewalk of W. North St prior to mature street-tree occlusion; 1889 x 2146 px native"
+      },
+      "matched_view": "m_debris_1963_eastwing_south",
+      "official_views": ["south", "southeast", "eye_south"]
+    },
+    {
+      "reference": "DEBRIS-1959",
+      "faces": [
+        "F-W1 Sanctuary west Grant St facade (directly exposes all 5 tall round-arched window openings along V18-V19)",
+        "F-S1 Sanctuary south portico columns",
+        "F-W3 & F-S3 1939 East Wing in right background"
+      ],
+      "estimated_camera": {
+        "loc": [-56.0, -52.0, 1.7],
+        "target": [-19.0, 0.0, 8.0],
+        "heading_deg": 45,
+        "pitch_deg": 5,
+        "lens_mm_36": 50.0,
+        "basis": "Taken from SW corner of N. Grant St & W. North St looking NE across the intersection during 1958-1959 winter construction; 1900 x 1867 px native"
+      },
+      "matched_view": "m_debris_1959_sw_grant_st",
+      "official_views": ["southwest", "west", "eye_west"]
+    },
+    {
+      "reference": "DEBRIS-1957",
+      "faces": [
+        "F-S3 1939 East Wing south entrance steps & SW corner pilaster",
+        "F-W3 1939 East Wing southernmost F1 6-over-6 window"
+      ],
+      "estimated_camera": {
+        "loc": [6.0, -28.0, 1.6],
+        "target": [13.5, -16.0, 4.5],
+        "heading_deg": 25,
+        "pitch_deg": 8,
+        "lens_mm_36": 45.0,
+        "basis": "Close oblique from courtyard walk SW of East Wing entrance steps; 1600 x 1530 px stored"
+      },
+      "matched_view": "c_eastwing_steps",
+      "official_views": ["southwest", "south"]
+    },
+    {
+      "reference": "IND-ORT-2023",
+      "faces": [
+        "Complete roof plan (Nave, Portico, Chancel, Bell Tower + 4 urns + octagonal spire, Connector + N chimney, East Wing + N chimney)",
+        "F-W1 Grant St 5 basement window-well curbs + 5 upper window sills + SW HVAC enclosure + NW stair well",
+        "F-S1 Portico columns & steps",
+        "F-S2 Connector 6 arcade keystones & ADA ramp",
+        "F-S3 East Wing south steps & west blind limestone tablet"
+      ],
+      "estimated_camera": {
+        "type": "overhead 3-inch leaf-off orthophoto (0.0762 m/px) with slight SW off-nadir lean",
+        "extent": "x [-48, +48] m, y [-40, +40] m"
+      },
+      "matched_view": "m_ortho_2023_roof",
+      "official_views": ["roof", "southwest", "west", "south"]
+    },
+    {
+      "reference": "IND-ORT-2018",
+      "also": ["ESRI-Z20"],
+      "faces": [
+        "F-N1 North Chancel stepped-down slate roof (13.55 m) below Nave north gable (15.44 m) & NW exit walk",
+        "T-1 Bell Tower north face & spire",
+        "F-N2 North Connector north slate slope, chimney & exit walk",
+        "F-N3 East Wing north gable chimney"
+      ],
+      "estimated_camera": {
+        "type": "overhead 3-inch leaf-off orthophoto (0.0762 m/px) with slight north off-nadir lean",
+        "extent": "x [-35, +35] m, y [-30, +30] m"
+      },
+      "matched_view": "m_ortho_2018_north_roof",
+      "official_views": ["roof", "north", "northwest", "northeast"]
+    }
+  ],
+  "close_up_views": {
+    "c_portico_doors": "F-S1 3 white 8-panel double doors, center broken swan's-neck pediment + urn, post-2021 transom sign & Doric bases (COMMONS-PAN-2013 & PINOLA-2023)",
+    "c_portico_pediment": "F-S1 ashlar pediment, 5x5 lattice oculus + S-scroll brackets, coffered soffit & 3 upper 4x3 gallery windows (COMMONS-PAN-2013)",
+    "c_nave_arches": "F-E1 3 tall round-arched 3x6+fanlight windows, radial brick arches, limestone keystones & water-table (COMMONS-PAN-2013)",
+    "c_tower_steeple": "T-1 3x6 flush limestone belfry grids, 17.42 m cornice + 4 corner urns, swag-paneled lantern & 8-sided/12-tier verdigris copper spire (COMMONS-PAN-2013)",
+    "c_connector_loggia": "F-S2 6-bay Indiana limestone segmental-arch courtyard loggia, recessed doors/windows & switchback ADA ramp (PURDUE-DB464)",
+    "c_eastwing_south_gable": "F-S3 1939 East Wing south Palladian arch, Chippendale balustrade, 8 steps, flanking oval keystoned oculi & carved urn-pediment blind tablets (DEBRIS-1963)"
+  },
+  "official_set": "scripts/second_pass/sp_render.py: north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_south, eye_north, eye_east, eye_west",
+  "uncovered_faces": [
+    "F-N2 North Connector north parking-lot wall ground-level windows (massing, 4.00 m eave, 7.72 m ridge, 7.93 m chimney, and x ~ -7.0 m exit door verified)",
+    "F-N3 1939 East Wing north gable flanking windows below ridge (13.80 m gable and 15.55 m centered brick chimney verified)",
+    "F-E3 1939 East Wing east service-alley classroom window rhythm facing Kappa Sigma (9.76 m white boxed cornice, 13.80 m roof, and 2 stairwell exit doors in ROADSCHOOL-P1 verified)"
+  ]
+}
