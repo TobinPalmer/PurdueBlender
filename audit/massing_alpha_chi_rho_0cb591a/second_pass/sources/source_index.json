@@ -1,0 +1,61 @@
+{
+  "building_id": "massing_alpha_chi_rho_0cb591a",
+  "name": "Alpha Chi Rho Fraternity — Alpha Phi Chapter (\"The White House\")",
+  "address": "27 N. Russell St., West Lafayette, IN 47906",
+  "rank": 107,
+  "gis_fid": 775,
+  "bldg_abbr": "SOACR",
+  "lidar_footprint_id": 410090,
+  "compiled_date": "2026-12-07",
+  "coordinate_contract": {
+    "scene": "Building_massing_alpha_chi_rho_0cb591a",
+    "collection": "Asset_massing_alpha_chi_rho_0cb591a",
+    "root": "AssetRoot_massing_alpha_chi_rho_0cb591a",
+    "local_coordinates": false,
+    "coordinate_frame": "campus_world_meters_identity",
+    "world_bounds_baseline_m": {
+      "x": [-504.6159, -476.0179],
+      "y": [-276.9749, -249.8150],
+      "z": [-0.0250, 7.6200]
+    },
+    "building_axis_tilt_deg": -0.400
+  },
+  "footprint_fid775_world_xy_m": [
+    [-501.9891, -258.9657], [-504.4718, -258.9611], [-504.4613, -253.2674], [-501.6831, -253.2725],
+    [-501.6769, -249.9472], [-476.1495, -250.1256], [-476.2428, -262.6132], [-479.5906, -262.5887],
+    [-479.6932, -276.8472], [-487.2478, -276.7935], [-487.1730, -266.0280], [-500.3266, -265.9366],
+    [-500.3261, -265.6653], [-502.0015, -265.6622]
+  ],
+  "lidar_2018_ndhm_heights_m": {
+    "source": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+    "east_portico_roof_deck": 7.45,
+    "east_portico_balcony_rail_top": 8.50,
+    "main_east_eave": 9.85,
+    "main_east_ridge": 11.65,
+    "south_wing_pent_eave_f2_f3": 6.95,
+    "south_wing_main_eave": 9.75,
+    "south_wing_ridge": 10.75,
+    "west_3story_addition_eave": 10.35,
+    "west_3story_addition_ridge": 12.40,
+    "west_brick_stair_tower_eave": 10.35,
+    "west_brick_stair_tower_ridge": 11.65,
+    "sw_1story_courtyard_wing": 4.55,
+    "north_exterior_chimney_top": 12.15
+  },
+  "sources": [
+    {"id": "S1", "file": "sv_01_east_front_russell.jpg", "date": "2019-08", "coverage": "Full East front along N. Russell St.: 3-story South wing (4 garnet-shuttered bays/floor + F2/F3 pent-eave overhang) + 2-story 4-square-column white portico, full-width 3F white balcony rail, centered louvered gable pediment, garnet AXP letters, 27 door w/ sidelights, concrete steps & iron rails."},
+    {"id": "S2", "file": "sv_02_east_portico_close.jpg", "date": "2019-08", "coverage": "Close-up of East portico: 4 square paneled white columns, 3 paired multi-pane F2 windows, garnet AXP letters, gray paneled entry door w/ sidelights, F1 picket porch rails, flanked garnet-shuttered F1 windows, 3F balcony rail & apex louvered gable."},
+    {"id": "S3", "file": "sv_03_ne_corner_1st_russell.jpg", "date": "2026-04", "coverage": "Leaf-off April 2026 NE corner oblique at First St. & N. Russell St.: NE red-brick/limestone ALPHA CHI RHO monument sign, First St. retaining wall, 1F polygonal bay window, gabled North side entrance porch w/ maroon door, 2F landing bay, tall red-brick chimney, raised 3F West dormer wall & dark ALPHA CHI RHO balcony banner."},
+    {"id": "S4", "file": "sv_04_north_first_st.jpg", "date": "2023-07", "coverage": "North First St. close-up: polygonal 3-sided 1F bay window + basement glass-block window, 2-column gabled porch w/ maroon door & concrete steps, stainless commercial kitchen exhaust/make-up air unit, full-height stepped red-brick exterior chimney."},
+    {"id": "S5", "file": "sv_05_nw_corner_first_st.jpg", "date": "2023-07", "coverage": "NW oblique from First St. showing iconic 3-story red-brick West stair tower (V00-V03) w/ 3 white limestone stringcourses, white pediment gable & raised white Chi-Rho (☧) emblem, plus open recessed 2F & 3F corner balconies on both NW and SW West corners."},
+    {"id": "S6", "file": "sv_06_se_oblique_russell.jpg", "date": "2019-08", "coverage": "SE oblique along N. Russell St. showing South wing East 4-bay shuttered facade, blank 1F South end wall w/ brick plinth, 2-bay F2 & F3 South end windows, and wrapping F2/F3 pent-eave overhang."},
+    {"id": "S7", "file": "sv_07_south_east_russell.jpg", "date": "2019-08", "coverage": "Close SE oblique confirming 3F East setback, small square 3F window beside portico, garnet shutter rhythm, foundation brick plinth & lawn shrubs."},
+    {"id": "S8", "file": "sv_08_sw_west_balconies.jpg", "date": "2017-09", "coverage": "Full SW courtyard & West rear view: red-brick stair tower, SW 3-story gabled wing w/ recessed 2F/3F corner balconies, 1-story flat-roofed SW courtyard wing (2 windows), recessed 2F/3F courtyard walls (4 windows/floor), black steel exterior fire-escape staircase & South wing West facade."},
+    {"id": "S9", "file": "sv_09_south_west_probe.jpg", "date": "2017-09", "coverage": "Close SW courtyard & South end view confirming black steel fire escape, courtyard terrace steps, 1F flat-roofed wing & blank South 1F end wall."},
+    {"id": "A1", "file": "esri_z20_axp_aerial.jpg", "date": "leaf-off", "coverage": "High-resolution Esri z20 overhead leaf-off aerial showing exact L-shaped roof intersection, East portico deck, West stair tower, SW 1-story flat addition, North bay & parking lot."},
+    {"id": "A2", "file": "esri_z20_footprint_overlay.jpg", "date": "leaf-off", "coverage": "Exact 14-vertex Purdue GIS FID 775 polygon overlaid on Esri z20 aerial confirming sub-decimeter alignment of all wings, portico & West brick tower."},
+    {"id": "G1", "file": "purdue_gis_FID775_alpha_chi_rho_2026-10-26.json", "date": "2026-10-26", "coverage": "Official Purdue BuildingShapes ArcGIS FID 775 (SOACR, 27 Russell St) 14-vertex WGS84 polygon (494.29 m²)."},
+    {"id": "G2", "file": "indiana_lidar_building_footprint_410090_2026-10-26.json", "date": "2018", "coverage": "Independent Indiana 2018 LiDAR building footprint OBJECTID 410090 (484.54 m²)."},
+    {"id": "L1", "file": "ndhm_heights_2018.json", "date": "2018", "coverage": "Exact 2018 Indiana QL2 3DEP 5-ft LiDAR NDHM height matrix across the entire Alpha Chi Rho footprint."}
+  ]
+}
