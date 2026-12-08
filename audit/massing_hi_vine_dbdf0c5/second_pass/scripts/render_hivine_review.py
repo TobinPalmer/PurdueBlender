@@ -139,7 +139,7 @@ def render_floor_plans():
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    if MODE in ("all", "ext", "int"):
+    if MODE in ("all", "ext", "int", "probes"):
         bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
         scene = bpy.context.scene
         add_review_ground(scene)
@@ -151,14 +151,14 @@ def main():
             if obj.type == "LIGHT":
                 obj.hide_render = True
         ext_views = [
-            ("ext_01_sw_corner_hero.png",     (462.0, -192.0, 4.5),  (492.0, -158.0, 10.2), 28.0, (34, 215, 0.085)),
-            ("ext_02_south_north_st.png",     (506.0, -200.0, 3.8),  (506.0, -170.5, 8.8),  28.0, (34, 170, 0.085)),
-            ("ext_03_se_garage_portal.png",   (546.0, -192.0, 4.2),  (518.0, -162.0, 8.2),  28.0, (32, 130, 0.085)),
-            ("ext_04_west_vine_st.png",       (442.0, -132.0, 4.5),  (483.0, -130.0, 9.0),  24.0, (34, 245, 0.085)),
-            ("ext_05_nw_corner_wiggins.png",  (462.0, -68.0, 4.2),   (489.0, -98.0, 9.8),   28.0, (32, 315, 0.085)),
-            ("ext_06_north_garage_entry.png", (503.0, -66.0, 3.6),   (501.0, -92.0, 7.2),   28.0, (32, 345, 0.085)),
-            ("ext_07_east_courtyard.png",     (552.0, -124.0, 6.5),  (503.0, -128.0, 8.5),  26.0, (34, 95, 0.085)),
-            ("ext_08_aerial_se_oblique.png",  (562.0, -206.0, 48.0), (502.0, -130.0, 8.0),  28.0, (36, 140, 0.085)),
+            ("ext_01_sw_corner_hero.png",     (462.0, -192.0, 4.5),  (492.0, -158.0, 10.2), 28.0, (34, 215, 0.16)),
+            ("ext_02_south_north_st.png",     (506.0, -200.0, 3.8),  (506.0, -170.5, 8.8),  28.0, (34, 170, 0.16)),
+            ("ext_03_se_garage_portal.png",   (546.0, -192.0, 4.2),  (518.0, -162.0, 8.2),  28.0, (32, 130, 0.16)),
+            ("ext_04_west_vine_st.png",       (442.0, -132.0, 4.5),  (483.0, -130.0, 9.0),  24.0, (34, 245, 0.16)),
+            ("ext_05_nw_corner_wiggins.png",  (462.0, -68.0, 4.2),   (489.0, -98.0, 9.8),   28.0, (32, 315, 0.16)),
+            ("ext_06_north_garage_entry.png", (503.0, -66.0, 3.6),   (501.0, -92.0, 7.2),   28.0, (32, 345, 0.16)),
+            ("ext_07_east_courtyard.png",     (552.0, -124.0, 6.5),  (503.0, -128.0, 8.5),  26.0, (34, 95, 0.16)),
+            ("ext_08_aerial_se_oblique.png",  (562.0, -206.0, 48.0), (502.0, -130.0, 8.0),  28.0, (36, 140, 0.16)),
         ]
         for fn, loc, tgt, lens, sky in ext_views:
             render_view(scene, fn, loc, tgt, lens=lens, sky=sky)
@@ -168,7 +168,7 @@ def main():
             cam = bpy.data.objects.new("_RoofCam", cd)
             cam.location = (503.5, -130.5, 95.0); cam.rotation_euler = (0.0, 0.0, 0.0)
             scene.collection.objects.link(cam); scene.camera = cam
-            set_sky(scene, 48.0, 150.0, 0.085)
+            set_sky(scene, 48.0, 150.0, 0.16)
             scene.render.resolution_x = 640; scene.render.resolution_y = 940
             scene.render.filepath = os.path.join(OUT_DIR, "ext_09_roof_ortho.png")
             bpy.ops.render.render(write_still=True)
@@ -180,8 +180,8 @@ def main():
         for obj in scene.objects:
             if obj.type == "LIGHT":
                 obj.hide_render = False
-        setup_cycles(scene, samples=24, res_x=800, res_y=534, exterior=False)
-        set_sky(scene, 32.0, 155.0, 0.085)
+        setup_cycles(scene, samples=22, res_x=800, res_y=534, exterior=False)
+        set_sky(scene, 32.0, 155.0, 0.16)
         int_views = [
             ("int_01_f1_java_house_cafe.png",     (489.0, -168.4, 1.70), (491.8, -161.2, 1.55), 22.0),
             ("int_02_f1_weida_leasing_lobby.png", (503.5, -169.4, 1.75), (503.8, -160.8, 1.55), 22.0),
@@ -195,6 +195,36 @@ def main():
             ("int_10_f6_penthouse_sky_lounge.png",(493.2, -168.6, 18.05),(490.2, -161.0, 17.75), 22.0),
         ]
         for fn, loc, tgt, lens in int_views:
+            render_view(scene, fn, loc, tgt, lens=lens)
+
+    if MODE in ("all", "probes"):
+        # Exact 10 independent review_r01 probe angles re-verified in revision_r02!
+        for obj in scene.objects:
+            if obj.type == "LIGHT":
+                obj.hide_render = True
+        setup_cycles(scene, samples=18, res_x=800, res_y=534, exterior=True)
+        ext_probes = [
+            ("ext_p01_sw_java_signage_close.png", (476.0, -180.0, 3.2), (489.5, -166.5, 6.0), 28.0, (34, 210, 0.16)),
+            ("ext_p02_west_vine_retail_signs.png", (468.0, -112.0, 2.8), (483.5, -110.0, 3.6), 24.0, (34, 250, 0.16)),
+            ("ext_p03_se_portal_and_2f_deck.png", (536.0, -158.0, 9.5), (512.0, -142.0, 4.5), 26.0, (34, 115, 0.16)),
+        ]
+        for fn, loc, tgt, lens, sky in ext_probes:
+            render_view(scene, fn, loc, tgt, lens=lens, sky=sky)
+        for obj in scene.objects:
+            if obj.type == "LIGHT":
+                obj.hide_render = False
+        setup_cycles(scene, samples=20, res_x=800, res_y=534, exterior=False)
+        set_sky(scene, 32.0, 155.0, 0.16)
+        int_probes = [
+            ("int_p01_f1_bottle_shoppe.png",       (484.8, -109.5, 1.70), (492.5, -102.0, 1.40), 22.0),
+            ("int_p02_f1_everbowl.png",            (484.8, -125.6, 1.70), (492.0, -118.5, 1.35), 22.0),
+            ("int_p03_f1_hotbox_pizza.png",        (484.8, -159.0, 1.70), (495.0, -154.5, 1.35), 22.0),
+            ("int_p04_f2_showcase_apt_bath.png",   (489.1, -126.6, 5.65), (490.2, -123.0, 5.20), 20.0),
+            ("int_p05_f2_showcase_apt_bedroom.png",(488.3, -126.6, 5.65), (485.8, -123.4, 5.15), 22.0),
+            ("int_p06_f2_study_lounge.png",        (503.0, -159.0, 5.65), (506.8, -155.2, 5.25), 22.0),
+            ("int_p07_f4_nonshowcase_apt.png",     (485.0, -132.2, 11.85),(487.8, -126.2, 11.35), 22.0),
+        ]
+        for fn, loc, tgt, lens in int_probes:
             render_view(scene, fn, loc, tgt, lens=lens)
 
     if MODE in ("all", "plan"):

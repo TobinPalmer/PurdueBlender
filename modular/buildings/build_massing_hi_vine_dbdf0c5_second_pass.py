@@ -160,32 +160,34 @@ def make_brick_mat(name, col1, col2, mortar, bw=0.225, rh=0.072, mortar_sz=0.007
     return m
 
 
-def make_wood_mat(name, col1, col2, scale=1.8, roughness=0.40, bump=0.04):
+def make_wood_mat(name, col1, col2, scale=1.8, roughness=0.38, bump=0.03):
+    """Silky-natural stretched-grain procedural wood (ZERO sinusoidal zebra-striping!)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
-    _set_bsdf(bsdf, Roughness=roughness, **{"Specular IOR Level": 0.36})
+    _set_bsdf(bsdf, Roughness=roughness, **{"Specular IOR Level": 0.34})
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (scale * 0.45, scale * 0.12, scale * 0.45)
-    wv = nt.nodes.new("ShaderNodeTexWave")
-    wv.wave_type = "BANDS"
-    wv.inputs["Scale"].default_value = 1.15
-    wv.inputs["Distortion"].default_value = 3.2
-    wv.inputs["Detail"].default_value = 4.0
+    mp.inputs["Scale"].default_value = (scale * 1.4, scale * 0.16, scale * 1.4)
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 3.2
+    nz.inputs["Detail"].default_value = 6.0
+    nz.inputs["Roughness"].default_value = 0.58
+    # Gentle tonal blend (soft organic grain, never stark zebra bars!)
+    c_mid = (0.65 * col1[0] + 0.35 * col2[0], 0.65 * col1[1] + 0.35 * col2[1], 0.65 * col1[2] + 0.35 * col2[2])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     mix.inputs[6].default_value = (*col1, 1.0)
-    mix.inputs[7].default_value = (*col2, 1.0)
-    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
-    nt.links.new(mp.outputs["Vector"], wv.inputs["Vector"])
-    nt.links.new(wv.outputs["Fac"], mix.inputs["Factor"])
+    mix.inputs[7].default_value = (*c_mid, 1.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], mix.inputs["Factor"])
     nt.links.new(mix.outputs[2], bsdf.inputs["Base Color"])
     bmp = nt.nodes.new("ShaderNodeBump")
     bmp.inputs["Strength"].default_value = bump
-    bmp.inputs["Distance"].default_value = 0.003
-    nt.links.new(wv.outputs["Fac"], bmp.inputs["Height"])
+    bmp.inputs["Distance"].default_value = 0.002
+    nt.links.new(nz.outputs["Fac"], bmp.inputs["Height"])
     nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     MATS[name] = m
     return m
@@ -476,7 +478,7 @@ def _generate_packed_textures_pure_python():
     def _rgb(r, g, b):
         return r | (g << 8) | (b << 16)
 
-    def render_gdi(name, w, h, draw_fn, rot90=False, alpha_mask_col=None):
+    def render_gdi(name, w, h, draw_fn, rot90=False, alpha_mask_col=None, chroma_magenta=False):
         hdc = user32.GetDC(0)
         memdc = gdi32.CreateCompatibleDC(hdc)
         bmi = BITMAPINFOHEADER()
@@ -496,36 +498,35 @@ def _generate_packed_textures_pure_python():
         gdi32.DeleteObject(hbmp)
         gdi32.DeleteDC(memdc)
         user32.ReleaseDC(0, hdc)
-        # BGRA -> RGBA float list (supports crisp zero-fringe alpha-mask channel letters!)
+        # BGRA -> RGBA float list (supports alpha-mask channel letters & full-color chroma-key cutout!)
         px = [0.0] * (w * h * 4)
         if not rot90:
             for i in range(0, w * h * 4, 4):
+                r, g_c, b_c = buf[i + 2], buf[i + 1], buf[i]
                 if alpha_mask_col is not None:
-                    a = max(buf[i + 2], buf[i + 1], buf[i]) / 255.0
+                    a = max(r, g_c, b_c) / 255.0
                     px[i], px[i + 1], px[i + 2], px[i + 3] = alpha_mask_col[0], alpha_mask_col[1], alpha_mask_col[2], a
+                elif chroma_magenta:
+                    if r > 220 and g_c < 45 and b_c > 220:
+                        px[i], px[i + 1], px[i + 2], px[i + 3] = 0.0, 0.0, 0.0, 0.0
+                    else:
+                        px[i], px[i + 1], px[i + 2], px[i + 3] = r / 255.0, g_c / 255.0, b_c / 255.0, 1.0
                 else:
-                    px[i] = buf[i + 2] / 255.0
-                    px[i + 1] = buf[i + 1] / 255.0
-                    px[i + 2] = buf[i] / 255.0
-                    px[i + 3] = 1.0
+                    px[i], px[i + 1], px[i + 2], px[i + 3] = r / 255.0, g_c / 255.0, b_c / 255.0, 1.0
             bw, bh = w, h
         else:
-            # Rotate 90 deg CCW (reading bottom-to-top on vertical pier!)
             bw, bh = h, w
             for y in range(h):
                 for x in range(w):
                     si = (y * w + x) * 4
-                    nx = h - 1 - y
-                    ny = x
+                    nx, ny = h - 1 - y, x
                     di = (ny * bw + nx) * 4
+                    r, g_c, b_c = buf[si + 2], buf[si + 1], buf[si]
                     if alpha_mask_col is not None:
-                        a = max(buf[si + 2], buf[si + 1], buf[si]) / 255.0
+                        a = max(r, g_c, b_c) / 255.0
                         px[di], px[di + 1], px[di + 2], px[di + 3] = alpha_mask_col[0], alpha_mask_col[1], alpha_mask_col[2], a
                     else:
-                        px[di] = buf[si + 2] / 255.0
-                        px[di + 1] = buf[si + 1] / 255.0
-                        px[di + 2] = buf[si] / 255.0
-                        px[di + 3] = 1.0
+                        px[di], px[di + 1], px[di + 2], px[di + 3] = r / 255.0, g_c / 255.0, b_c / 255.0, 1.0
         bimg = bpy.data.images.new(name, width=bw, height=bh, alpha=True)
         bimg.pixels.foreach_set(px)
         bimg.pack()
@@ -565,18 +566,21 @@ def _generate_packed_textures_pure_python():
         MATS[mname] = m
         return m
 
-    # 1. JAVA HOUSE Free-Standing Illuminated White Channel Letters & Coffee Crest (weida_hivine_promo.png!)
+    # 1. JAVA HOUSE Free-Standing White Channel Letters + Crisp Dark-Ringed Coffee Emblem (balanced non-blown-out glow!)
     def d_java(g, dc, w, h, rgb):
-        _fill(g, dc, 0, 0, w, h, rgb(0, 0, 0))
-        _text(g, dc, 222, 62, "JAVA", 132, rgb(255, 255, 255), align=6)
-        br = g.CreateSolidBrush(rgb(255, 255, 255))
-        old = g.SelectObject(dc, br)
-        g.Ellipse(dc, 430, 38, 594, 202)
-        g.SelectObject(dc, old); g.DeleteObject(br)
-        _text(g, dc, 512, 100, "COFFEE", 28, rgb(0, 0, 0), align=6)
-        _text(g, dc, 800, 62, "HOUSE", 132, rgb(255, 255, 255), align=6)
-    _mat_from_bimg("HV_Sign_JavaHouse_Mat", render_gdi("HV_Sign_JavaHouse_Tex", 1024, 256, d_java, alpha_mask_col=(0.94, 0.95, 0.96)),
-                   rough=0.22, emis=0.16, use_alpha=True)
+        _fill(g, dc, 0, 0, w, h, rgb(255, 0, 255))
+        _text(g, dc, 224, 62, "JAVA", 132, rgb(238, 240, 244), align=6)
+        br = g.CreateSolidBrush(rgb(236, 238, 242))
+        old = g.SelectObject(dc, br); g.Ellipse(dc, 430, 34, 594, 198); g.SelectObject(dc, old); g.DeleteObject(br)
+        br2 = g.CreateSolidBrush(rgb(36, 42, 50))
+        old = g.SelectObject(dc, br2); g.Ellipse(dc, 444, 48, 580, 184); g.SelectObject(dc, old); g.DeleteObject(br2)
+        br3 = g.CreateSolidBrush(rgb(236, 238, 242))
+        old = g.SelectObject(dc, br3); g.Ellipse(dc, 452, 56, 572, 176); g.SelectObject(dc, old); g.DeleteObject(br3)
+        _text(g, dc, 512, 82, "JAVA", 34, rgb(28, 32, 38), align=6)
+        _text(g, dc, 512, 118, "COFFEE", 24, rgb(42, 48, 56), align=6)
+        _text(g, dc, 798, 62, "HOUSE", 132, rgb(238, 240, 244), align=6)
+    _mat_from_bimg("HV_Sign_JavaHouse_Mat", render_gdi("HV_Sign_JavaHouse_Tex", 1024, 256, d_java, chroma_magenta=True),
+                   rough=0.28, emis=0.03, use_alpha=True)
 
     # 1b. Bold `302` Address Numbers on SW Silver Canopy Fascia (weida_hivine_promo.png!)
     def d_302(g, dc, w, h, rgb):
@@ -587,7 +591,7 @@ def _generate_packed_textures_pure_python():
 
     # 2. WEIDA APARTMENTS w/ Owl Crest
     def d_weida(g, dc, w, h, rgb):
-        _fill(g, dc, 0, 0, w, h, rgb(32, 24, 20))
+        _fill(g, dc, 0, 0, w, h, rgb(28, 20, 16))
         br = g.CreateSolidBrush(rgb(238, 232, 218))
         old = g.SelectObject(dc, br)
         g.RoundRect(dc, 448, 18, 576, 134, 32, 32)
@@ -599,28 +603,32 @@ def _generate_packed_textures_pure_python():
         _text(g, dc, 512, 138, "WEIDA", 148, rgb(246, 248, 250), face="Georgia", align=6)
         _fill(g, dc, 286, 298, 738, 362, rgb(24, 28, 34))
         _text(g, dc, 512, 308, "APARTMENTS", 46, rgb(240, 234, 222), align=6)
-    _mat_from_bimg("HV_Sign_Weida_Mat", render_gdi("HV_Sign_Weida_Tex", 1024, 384, d_weida), rough=0.32, emis=0.14)
+    _mat_from_bimg("HV_Sign_Weida_Mat", render_gdi("HV_Sign_Weida_Tex", 1024, 384, d_weida), rough=0.32, emis=0.10)
 
-    # 3. Village Bottle Shoppe
+    # 3. Village Bottle Shoppe — True 8:1 normal-aspect bold crimson alpha-cutout channel letters directly on dark brick (sv_06!)
     def d_bot(g, dc, w, h, rgb):
-        _fill(g, dc, 0, 0, w, h, rgb(32, 24, 20))
-        _text(g, dc, 512, 56, "Village Bottle Shoppe", 92, rgb(222, 42, 46), face="Georgia", align=6)
-    _mat_from_bimg("HV_Sign_Bottle_Mat", render_gdi("HV_Sign_Bottle_Tex", 1024, 224, d_bot), rough=0.30, emis=0.16)
+        _fill(g, dc, 0, 0, w, h, rgb(0, 0, 0))
+        _text(g, dc, 800, 32, "Village Bottle Shoppe", 136, rgb(255, 255, 255), face="Georgia", align=6)
+    _mat_from_bimg("HV_Sign_Bottle_Mat", render_gdi("HV_Sign_Bottle_Tex", 1600, 200, d_bot, alpha_mask_col=(0.68, 0.055, 0.060)),
+                   rough=0.28, emis=0.08, use_alpha=True)
 
-    # 4. everbowl
+    # 4. everbowl — True 5:1 normal-aspect white alpha-cutout circular 'e' mark + crisp wordmark directly on dark brick (sv_05!)
     def d_ev(g, dc, w, h, rgb):
-        _fill(g, dc, 0, 0, w, h, rgb(32, 24, 20))
-        _text(g, dc, 384, 18, "e", 130, rgb(245, 246, 248), align=6)
-        _text(g, dc, 384, 160, "everbowl", 116, rgb(246, 248, 250), align=6)
-    _mat_from_bimg("HV_Sign_Everbowl_Mat", render_gdi("HV_Sign_Everbowl_Tex", 768, 320, d_ev), rough=0.30, emis=0.18)
+        _fill(g, dc, 0, 0, w, h, rgb(0, 0, 0))
+        br = g.CreateSolidBrush(rgb(255, 255, 255))
+        old = g.SelectObject(dc, br); g.Ellipse(dc, 120, 42, 290, 212); g.SelectObject(dc, old); g.DeleteObject(br)
+        _text(g, dc, 205, 58, "e", 134, rgb(0, 0, 0), align=6)
+        _text(g, dc, 740, 54, "everbowl", 148, rgb(255, 255, 255), align=6)
+    _mat_from_bimg("HV_Sign_Everbowl_Mat", render_gdi("HV_Sign_Everbowl_Tex", 1280, 256, d_ev, alpha_mask_col=(0.94, 0.95, 0.96)),
+                   rough=0.26, emis=0.08, use_alpha=True)
 
-    # 5. AJ's Burgers Beer Beef
+    # 5. AJ's Burgers Beer Beef — True 9:1 undistorted fascia sign board (sv_04!)
     def d_ajs(g, dc, w, h, rgb):
-        _fill(g, dc, 0, 0, w, h, rgb(20, 24, 30))
-        _fill(g, dc, 14, 14, w - 14, 22, rgb(216, 174, 72))
-        _fill(g, dc, 14, h - 22, w - 14, h - 14, rgb(216, 174, 72))
-        _text(g, dc, 512, 68, "AJ's  BURGERS  •  BEER  •  BEEF", 58, rgb(244, 240, 232), align=6)
-    _mat_from_bimg("HV_Sign_AJs_Mat", render_gdi("HV_Sign_AJs_Tex", 1024, 224, d_ajs), rough=0.30, emis=0.18)
+        _fill(g, dc, 0, 0, w, h, rgb(18, 22, 28))
+        _fill(g, dc, 14, 12, w - 14, 20, rgb(216, 174, 72))
+        _fill(g, dc, 14, h - 20, w - 14, h - 12, rgb(216, 174, 72))
+        _text(g, dc, 900, 42, "AJ's  BURGERS  •  BEER  •  BEEF", 112, rgb(244, 240, 232), align=6)
+    _mat_from_bimg("HV_Sign_AJs_Mat", render_gdi("HV_Sign_AJs_Tex", 1800, 200, d_ajs), rough=0.30, emis=0.10)
 
     # 6. HotBox Pizza
     def d_hb(g, dc, w, h, rgb):
@@ -629,7 +637,7 @@ def _generate_packed_textures_pure_python():
         _fill(g, dc, 16, h - 28, w - 16, h - 16, rgb(248, 246, 240))
         _text(g, dc, 256, 72, "HOTBOX", 96, rgb(248, 246, 242), align=6)
         _text(g, dc, 256, 200, "PIZZA", 96, rgb(248, 218, 72), align=6)
-    _mat_from_bimg("HV_Sign_HotBox_Mat", render_gdi("HV_Sign_HotBox_Tex", 512, 384, d_hb), rough=0.30, emis=0.18)
+    _mat_from_bimg("HV_Sign_HotBox_Mat", render_gdi("HV_Sign_HotBox_Tex", 512, 384, d_hb), rough=0.30, emis=0.12)
 
     # 7. Vertical Channel-Mounted `Hi ViNE` Letters (alpha-cutout directly over real brick & ACM -> zero pink box!)
     def d_hv_mask(g, dc, w, h, rgb):
@@ -639,6 +647,35 @@ def _generate_packed_textures_pure_python():
                    rough=0.24, metal=0.80, use_alpha=True)
     _mat_from_bimg("HV_Sign_HiVine_ACM_Mat", render_gdi("HV_Sign_HiVine_ACM_Tex", 1024, 256, d_hv_mask, rot90=True, alpha_mask_col=(0.07, 0.08, 0.10)),
                    rough=0.34, metal=0.60, use_alpha=True)
+
+    # 7b. Interior Retail Menu Boards (everbowl & HotBox Pizza!)
+    def d_menu_ev(g, dc, w, h, rgb):
+        _fill(g, dc, 0, 0, w, h, rgb(244, 242, 236))
+        _fill(g, dc, 0, 0, w, 108, rgb(44, 34, 72))
+        _text(g, dc, 512, 24, "everbowl  •  CRAFT SUPERFOOD", 48, rgb(248, 246, 242), align=6)
+        rows = [("FULL MOON ACAI  $9.95", "DRAGON FRUIT BOWL  $10.45"),
+                ("BLUE MAGIC BOWL $10.95", "CHIA PUDDING CUP   $6.50"),
+                ("TROPICAL SMOOTHIE $7.95", "COLD BREW MATCHA  $5.50"),
+                ("WHATEVER BOWL   $11.25", "FRESH FRUIT TOPPINGS +$1")]
+        for idx, (l1, l2) in enumerate(rows):
+            yy = 148 + idx * 82
+            _text(g, dc, 48, yy, l1, 32, rgb(36, 34, 42))
+            _text(g, dc, 520, yy, l2, 32, rgb(36, 34, 42))
+    _mat_from_bimg("HV_Menu_Everbowl_Mat", render_gdi("HV_Menu_Everbowl_Tex", 1024, 512, d_menu_ev), rough=0.32, emis=0.28)
+
+    def d_menu_hb(g, dc, w, h, rgb):
+        _fill(g, dc, 0, 0, w, h, rgb(26, 22, 22))
+        _fill(g, dc, 0, 0, w, 108, rgb(186, 24, 26))
+        _text(g, dc, 512, 24, "HOTBOX PIZZA  •  FRESH PIES & STIX", 46, rgb(252, 232, 92), align=6)
+        rows = [("CHEESE / PEPPERONI  $14.99", "THE BIG SMOKE BBQ   $19.99"),
+                ("BREADSTIX + RANCH   $6.49", "BUFFALO CHICKEN PIE $18.99"),
+                ("PIE OF THE WEEK     $17.49", "HOT SLICE COMBO     $7.99"),
+                ("GARLIC KNOTS        $5.99", "FOUNTAIN DRINKS     $2.75")]
+        for idx, (l1, l2) in enumerate(rows):
+            yy = 148 + idx * 82
+            _text(g, dc, 48, yy, l1, 32, rgb(244, 240, 232))
+            _text(g, dc, 530, yy, l2, 32, rgb(244, 240, 232))
+    _mat_from_bimg("HV_Menu_HotBox_Mat", render_gdi("HV_Menu_HotBox_Tex", 1024, 512, d_menu_hb), rough=0.30, emis=0.28)
 
     # 8. Java House Interior Menu Board
     def d_menu(g, dc, w, h, rgb):
@@ -682,31 +719,41 @@ def _generate_packed_textures_pure_python():
 
 
 def init_materials():
-    # Exterior brick & masonry palette (linear RGB calibrated directly to Weida promo & March-2026 neutral daylight!)
-    make_brick_mat("HV_Brick_Red", (0.19, 0.052, 0.032), (0.11, 0.034, 0.022), (0.19, 0.18, 0.16), roughness=0.84, bump=0.30)
-    make_brick_mat("HV_Brick_Dark", (0.048, 0.032, 0.025), (0.075, 0.048, 0.036), (0.14, 0.13, 0.12), roughness=0.84, bump=0.28)
-    make_brick_mat("HV_Brick_Gray", (0.24, 0.22, 0.20), (0.18, 0.165, 0.15), (0.28, 0.27, 0.25), roughness=0.84, bump=0.26)
-    make_brick_mat("HV_Limestone_Split", (0.38, 0.34, 0.27), (0.30, 0.27, 0.21), (0.24, 0.22, 0.19), bw=0.45, rh=0.20, mortar_sz=0.008, roughness=0.82, bump=0.36)
-    make_mat("HV_Limestone_Trim", (0.44, 0.41, 0.35), roughness=0.72, noise_scale=8.0, bump_strength=0.10)
-    make_mat("HV_Stucco_Warm", (0.38, 0.35, 0.30), roughness=0.85, noise_scale=16.0, bump_strength=0.12)
-    make_mat("HV_Concrete_Podium", (0.30, 0.29, 0.27), roughness=0.82, noise_scale=6.0, bump_strength=0.12)
-    make_mat("HV_Concrete_Deck", (0.26, 0.25, 0.24), roughness=0.86, noise_scale=9.0, bump_strength=0.10)
-    make_mat("HV_Roof_TPO_White", (0.64, 0.65, 0.66), roughness=0.74, noise_scale=4.0, bump_strength=0.04)
+    # Exterior brick & masonry palette (deep rich ironspot Purdue red-brown & dark espresso calibrated to bg=0.16 daylight!)
+    make_brick_mat("HV_Brick_Red", (0.115, 0.025, 0.015), (0.062, 0.015, 0.010), (0.155, 0.145, 0.132), roughness=0.88, bump=0.34, spec=0.12)
+    make_brick_mat("HV_Brick_Dark", (0.026, 0.017, 0.013), (0.045, 0.029, 0.021), (0.115, 0.108, 0.098), roughness=0.88, bump=0.30, spec=0.12)
+    make_brick_mat("HV_Brick_Gray", (0.20, 0.185, 0.17), (0.145, 0.135, 0.125), (0.24, 0.23, 0.215), roughness=0.86, bump=0.28)
+    make_brick_mat("HV_Limestone_Split", (0.34, 0.30, 0.24), (0.27, 0.24, 0.19), (0.21, 0.19, 0.16), bw=0.45, rh=0.20, mortar_sz=0.008, roughness=0.84, bump=0.38)
+    make_mat("HV_Limestone_Trim", (0.40, 0.37, 0.31), roughness=0.74, noise_scale=8.0, bump_strength=0.10)
+    make_mat("HV_Stucco_Warm", (0.34, 0.31, 0.27), roughness=0.86, noise_scale=16.0, bump_strength=0.12)
+    make_mat("HV_Concrete_Podium", (0.27, 0.26, 0.24), roughness=0.84, noise_scale=6.0, bump_strength=0.12)
+    make_mat("HV_Concrete_Deck", (0.23, 0.22, 0.21), roughness=0.88, noise_scale=9.0, bump_strength=0.10)
+    make_mat("HV_Roof_TPO_White", (0.60, 0.61, 0.62), roughness=0.74, noise_scale=4.0, bump_strength=0.04)
 
     # Architectural Metals, ACM & Awnings
-    make_acm_panel_mat("HV_ACM_Silver", (0.46, 0.50, 0.54), (0.12, 0.14, 0.17), pw=1.28, ph=1.20)
-    make_mat("HV_Alum_Bright", (0.54, 0.57, 0.61), roughness=0.26, metallic=0.82, spec=0.55)
-    make_mat("HV_Metal_Charcoal", (0.045, 0.050, 0.058), roughness=0.38, metallic=0.72, spec=0.45)
-    make_mat("HV_Awning_Black", (0.025, 0.028, 0.032), roughness=0.86, spec=0.12)
-    make_mat("HV_HVAC_Unit", (0.34, 0.36, 0.38), roughness=0.48, metallic=0.55)
+    make_acm_panel_mat("HV_ACM_Silver", (0.42, 0.46, 0.50), (0.11, 0.13, 0.16), pw=1.28, ph=1.20)
+    make_mat("HV_Alum_Bright", (0.50, 0.53, 0.57), roughness=0.26, metallic=0.82, spec=0.55)
+    make_mat("HV_Metal_Charcoal", (0.040, 0.044, 0.052), roughness=0.38, metallic=0.72, spec=0.45)
+    make_mat("HV_Awning_Black", (0.022, 0.025, 0.028), roughness=0.86, spec=0.12)
+    make_mat("HV_HVAC_Unit", (0.32, 0.34, 0.36), roughness=0.48, metallic=0.55)
     make_mat("HV_Chrome", (0.82, 0.84, 0.86), roughness=0.10, metallic=0.96, spec=0.65)
     make_mat("HV_Stainless", (0.58, 0.60, 0.63), roughness=0.24, metallic=0.88, spec=0.55)
     make_mat("HV_Brass", (0.66, 0.48, 0.18), roughness=0.24, metallic=0.92, spec=0.60)
     make_mat("HV_White_Window", (0.76, 0.77, 0.78), roughness=0.35, spec=0.42)
     make_mat("HV_Paint_Line", (0.82, 0.82, 0.78), roughness=0.70)
-    make_mat("HV_Mulch", (0.075, 0.048, 0.032), roughness=0.95, noise_scale=28.0, bump_strength=0.30)
-    make_mat("HV_Shrub_Dark", (0.038, 0.095, 0.032), roughness=0.86, noise_scale=18.0, bump_strength=0.28)
-    make_mat("HV_Shrub_Mid", (0.058, 0.135, 0.045), roughness=0.84, noise_scale=16.0, bump_strength=0.24)
+    make_mat("HV_Yellow_Safety", (0.84, 0.62, 0.06), roughness=0.45, spec=0.35)
+    make_mat("HV_Mulch", (0.055, 0.036, 0.024), roughness=0.95, noise_scale=28.0, bump_strength=0.32)
+    make_mat("HV_Shrub_Dark", (0.020, 0.056, 0.018), roughness=0.88, noise_scale=22.0, bump_strength=0.32)
+    make_mat("HV_Shrub_Mid", (0.032, 0.082, 0.025), roughness=0.86, noise_scale=20.0, bump_strength=0.28)
+    make_mat("HV_Grass_Lavender", (0.14, 0.06, 0.24), roughness=0.88, noise_scale=28.0, bump_strength=0.28)
+    make_mat("HV_Bottle_Green", (0.04, 0.18, 0.06), roughness=0.14, spec=0.70, coat=0.4)
+    make_mat("HV_Bottle_Amber", (0.34, 0.14, 0.03), roughness=0.14, spec=0.70, coat=0.4)
+    make_mat("HV_Bottle_Burgundy", (0.24, 0.03, 0.04), roughness=0.14, spec=0.70, coat=0.4)
+    make_mat("HV_Acai_Purple", (0.14, 0.04, 0.18), roughness=0.45)
+    make_mat("HV_Berry_Red", (0.48, 0.05, 0.06), roughness=0.45)
+    make_mat("HV_Oven_Glow", (0.85, 0.36, 0.06), roughness=0.35, emission=(1.0, 0.45, 0.10), emission_strength=2.5)
+    make_mat("HV_Screen_Dark", (0.025, 0.028, 0.034), roughness=0.12, spec=0.65, coat=0.4)
+    make_mat("HV_Kiosk_Blue", (0.12, 0.34, 0.62), roughness=0.15, emission=(0.18, 0.48, 0.85), emission_strength=1.4)
 
     # Non-TIR Architectural Glazing & Mirror (crisp cool blue-teal daylight sky reflection!)
     make_thin_glass_mat("HV_Glass_Clear", (0.76, 0.86, 0.92), refl_min=0.08, refl_max=0.36, rough=0.025)
@@ -868,6 +915,48 @@ class MeshBuilder:
             self.face_mats.append(mi)
             self.face_uvs.append(tuple((math.cos(2*math.pi*i/segs)*r1, math.sin(2*math.pi*i/segs)*r1) for i in range(segs)))
             self.face_smooth.append(False)
+
+    def cyl_x(self, x0, x1, yc, zc, r, segs, mat_name):
+        """Horizontal cylinder along X-axis (e.g. true round circular spin-bike flywheels!)."""
+        if x1 < x0: x0, x1 = x1, x0
+        mi = self._mi(mat_name)
+        b = len(self.verts)
+        for x in (x0, x1):
+            for i in range(segs):
+                a = 2.0 * math.pi * i / segs
+                self.verts.append((x, yc + r * math.cos(a), zc + r * math.sin(a)))
+        for i in range(segs):
+            j = (i + 1) % segs
+            self.faces.append((b+i, b+segs+i, b+segs+j, b+j))
+            self.face_mats.append(mi); self.face_uvs.append(((0,0),(0.1,0),(0.1,0.1),(0,0.1))); self.face_smooth.append(True)
+        self.faces.append(tuple(b+i for i in reversed(range(segs))))
+        self.face_mats.append(mi); self.face_uvs.append(tuple((math.cos(2*math.pi*i/segs)*r, math.sin(2*math.pi*i/segs)*r) for i in reversed(range(segs)))); self.face_smooth.append(False)
+        self.faces.append(tuple(b+segs+i for i in range(segs)))
+        self.face_mats.append(mi); self.face_uvs.append(tuple((math.cos(2*math.pi*i/segs)*r, math.sin(2*math.pi*i/segs)*r) for i in range(segs))); self.face_smooth.append(False)
+
+    def sloped_slab_y(self, x0, x1, y0, z0_bot, z0_top, y1, z1_bot, z1_top, mat_name):
+        """Solid 3D watertight sloped structural concrete slab/stair waist beam along Y (0 sawtooth!)."""
+        mi = self._mi(mat_name)
+        b = len(self.verts)
+        # 0..3 at y0 (bl, br, tr, tl), 4..7 at y1 (bl, br, tr, tl)
+        self.verts.extend([
+            (x0, y0, z0_bot), (x1, y0, z0_bot), (x1, y0, z0_top), (x0, y0, z0_top),
+            (x0, y1, z1_bot), (x1, y1, z1_bot), (x1, y1, z1_top), (x0, y1, z1_top),
+        ])
+        dy = abs(y1 - y0)
+        dx = abs(x1 - x0)
+        faces_spec = [
+            ((b+0, b+4, b+5, b+1), ((0,0),(dy,0),(dy,dx),(0,dx))),  # bottom sloped soffit
+            ((b+3, b+2, b+6, b+7), ((0,0),(dx,0),(dx,dy),(0,dy))),  # top sloped plane
+            ((b+0, b+3, b+7, b+4), ((0,0),(0.3,0),(0.3,dy),(0,dy))),# west side cheek
+            ((b+1, b+5, b+6, b+2), ((0,0),(dy,0),(dy,0.3),(0,0.3))),# east side cheek
+            ((b+0, b+1, b+2, b+3), ((0,0),(dx,0),(dx,0.3),(0,0.3))),# y0 end
+            ((b+5, b+4, b+7, b+6), ((0,0),(dx,0),(dx,0.3),(0,0.3))),# y1 end
+        ]
+        if y1 < y0:
+            faces_spec = [(tuple(reversed(f)), uv) for f, uv in faces_spec]
+        for f, uv in faces_spec:
+            self.faces.append(f); self.face_mats.append(mi); self.face_uvs.append(uv); self.face_smooth.append(False)
 
     def ellipsoid(self, xc, yc, zc, rx, ry, rz, mat_name, segs=16, rings=6, ang_deg=0.0):
         mi = self._mi(mat_name)
@@ -1153,14 +1242,27 @@ def add_juliet_balcony(mb_trim, axis, wall_c, s0, s1, z_fl, normal_sign):
             mb_trim.box(min(c_in, c_out), max(c_in, c_out), end_s - 0.018, end_s + 0.018, z_fl + 0.08, z_fl + 0.115, "HV_Metal_Charcoal")
 
 
-def add_organic_shrub(mb_site, xc, yc, z_base, rad=0.45, h=0.58):
-    """Multi-lobed organic evergreen shrub cluster (zero repeating pebble spheres, 0 SAT!)."""
-    offsets = [(0.0, 0.0, h * 0.50, rad * 0.84, rad * 0.78, h * 0.48, "HV_Shrub_Dark", 0.0),
-               (rad * 0.40, rad * 0.24, h * 0.38, rad * 0.56, rad * 0.52, h * 0.34, "HV_Shrub_Mid", 22.0),
-               (-rad * 0.36, -rad * 0.28, h * 0.42, rad * 0.54, rad * 0.58, h * 0.37, "HV_Shrub_Dark", 48.0),
-               (-rad * 0.24, rad * 0.38, h * 0.46, rad * 0.50, rad * 0.46, h * 0.40, "HV_Shrub_Mid", 71.0)]
-    for dx, dy, dz, rx, ry, rz, mat, ang in offsets:
-        mb_site.ellipsoid(xc + dx, yc + dy, z_base + dz, rx, ry, rz, mat, segs=12, rings=5, ang_deg=ang)
+def add_organic_shrub(mb_site, xc, yc, z_base, rad=0.45, h=0.58, seed=0):
+    """Varied multi-lobed organic evergreen shrub cluster w/ natural asymmetry (zero identical smooth balls, 0 SAT!)."""
+    ang0 = (seed * 47.0) % 360.0
+    ca, sa = math.cos(math.radians(ang0)), math.sin(math.radians(ang0))
+    # 9 irregular smaller foliage lobes creating a natural leafy evergreen crown
+    raw_lobes = [
+        (0.00, 0.00, 0.44, 0.62, 0.56, 0.40, "HV_Shrub_Dark", 10.0),
+        (0.36, 0.20, 0.34, 0.44, 0.38, 0.30, "HV_Shrub_Mid", 28.0),
+        (-0.34, -0.22, 0.36, 0.42, 0.46, 0.32, "HV_Shrub_Dark", 54.0),
+        (-0.26, 0.34, 0.42, 0.38, 0.36, 0.34, "HV_Shrub_Mid", 78.0),
+        (0.28, -0.32, 0.30, 0.40, 0.36, 0.26, "HV_Shrub_Dark", 105.0),
+        (0.08, 0.14, 0.66, 0.36, 0.34, 0.26, "HV_Shrub_Mid", 132.0),
+        (-0.18, -0.08, 0.60, 0.34, 0.38, 0.28, "HV_Shrub_Dark", 160.0),
+        (0.46, -0.06, 0.24, 0.32, 0.30, 0.22, "HV_Shrub_Mid", 190.0),
+        (-0.44, 0.12, 0.26, 0.30, 0.34, 0.22, "HV_Shrub_Dark", 220.0),
+    ]
+    for dx0, dy0, dzf, rxf, ryf, rzf, mat, ang in raw_lobes:
+        dx = (dx0 * ca - dy0 * sa) * rad
+        dy = (dx0 * sa + dy0 * ca) * rad
+        mb_site.ellipsoid(xc + dx, yc + dy, z_base + h * dzf, rad * rxf, rad * ryf, h * rzf,
+                          mat, segs=9, rings=4, ang_deg=ang + ang0)
 
 
 def add_sign_board(mb_art, axis, wall_c, s0, s1, z0, z1, normal_sign, mat_name, proud=0.055, backing=True):
@@ -1314,30 +1416,61 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     mb_glass.box(X_SW_W + 0.12, X_SW_W + 0.132, -163.18, -161.02, Z_F6 + 0.37, 18.98, "HV_Glass_Clear")
     mb_roof.box(X_SW_W + 0.37, X_SW_E - 0.37, Y_SW_S + 0.37, -160.58, 19.32, 19.46, "HV_Roof_TPO_White")
 
-    # SW Corner Java House Projecting Brushed-Silver Canopy, `302` Address, `JAVA HOUSE` Sign & Curved Stone Patio!
-    # Canopy extends cleanly over SW corner cutout (X in [484.20, 494.45], Y in [-170.95, -163.80], Z = 3.55..4.08)
+    # 6F SW Penthouse Elevator & Stair Access Vestibule (X in [491.40, 494.32], Y in [-160.18, -155.80], Z = 16.50..19.70 m!)
+    # Gives 6F Sky Lounge direct physical vertical elevator & stair access from 5F (visible in plan_f6 & through glazed door in int_10!)
+    mb_acm.wall_with_openings("Y", X_SW_E, -160.16, -155.80 - WALL_T - 0.015, Z_F6, Z_SW_TOWER_TOP, WALL_T,
+                              [(-158.8, -156.8, Z_F6 + 0.70, 18.85)], "HV_ACM_Silver", "HV_Drywall_Warm", normal_sign=+1)
+    mb_glass.box(X_SW_E - 0.132, X_SW_E - 0.12, -158.78, -156.82, Z_F6 + 0.72, 18.83, "HV_Glass_Clear")
+    mb_acm.wall_with_openings("Y", 491.40, -160.16, -155.80 - WALL_T - 0.015, Z_F6, Z_SW_TOWER_TOP, WALL_T,
+                              [], "HV_ACM_Silver", "HV_Drywall_Warm", normal_sign=-1)
+    mb_acm.wall_with_openings("X", -155.80, 491.40, X_SW_E, Z_F6, Z_SW_TOWER_TOP, WALL_T,
+                              [], "HV_ACM_Silver", "HV_Drywall_Warm", normal_sign=+1)
+    mb_roof.box(491.40 + WALL_T + 0.02, X_SW_E - WALL_T - 0.02, -160.14, -155.80 - WALL_T - 0.02, 19.32, 19.46, "HV_Roof_TPO_White")
+
+    # SW Corner Java House Projecting Brushed-Silver Canopy, `302` Address, `JAVA HOUSE` Sign & Furnished Stone Patio!
     mb_acm.box(484.20, 494.45, -170.95, Y_SW_S - 0.02, 3.55, 4.08, "HV_Alum_Bright")
     mb_acm.box(484.20, X_SW_W - 0.02, Y_SW_S - 0.01, Y_SW_CUT_N - 0.02, 3.55, 4.08, "HV_Alum_Bright")
-    # Two slender silver canopy support columns grounded on corner patio slab
     mb_acm.cyl(484.55, -170.55, 0.12, 3.54, 0.14, 0.14, 14, "HV_Alum_Bright")
     mb_acm.cyl(493.85, -170.55, 0.12, 3.54, 0.14, 0.14, 14, "HV_Alum_Bright")
-    # Free-standing illuminated white `JAVA [logo] HOUSE` letters + slender mounting rail + bold `302` fascia (weida_hivine_promo.png!)
     mb_art.box(485.6, 492.4, -170.95, -170.85, 4.09, 4.16, "HV_Metal_Charcoal")
     add_sign_board(mb_art, "X", -170.95, 485.6, 492.4, 4.14, 5.02, -1, "HV_Sign_JavaHouse_Mat", proud=0.04, backing=False)
     add_sign_board(mb_art, "X", -170.95, 487.8, 490.2, 3.58, 4.04, -1, "HV_Sign_302_Mat", proud=0.025, backing=False)
     mb_art.box(484.20, 484.30, -169.4, -164.6, 4.09, 4.16, "HV_Metal_Charcoal")
     add_sign_board(mb_art, "Y", 484.20, -169.4, -164.6, 4.14, 5.02, -1, "HV_Sign_JavaHouse_Mat", proud=0.04, backing=False)
     add_sign_board(mb_art, "Y", 484.20, -168.0, -165.8, 3.58, 4.04, -1, "HV_Sign_302_Mat", proud=0.025, backing=False)
-    # SW Corner Java House Raised Stone Patio & Split-Face Limestone Retaining Wall (matching weida_hivine_promo.png!)
+    # SW Corner Java House Raised Stone Patio, Lush L-Shaped Shrub/Lavender Planters & Outdoor Bistro Seating (weida_hivine_promo.png!)
     mb_site.box(482.55, 487.98, -169.85, -163.97, Z_GND, 0.12, "HV_Concrete_Podium")
     mb_site.box(482.55, 487.98, -169.85, -169.45, 0.128, 1.15, "HV_Limestone_Split")
     mb_site.box(482.55, 482.95, -169.44, -165.40, 0.128, 1.15, "HV_Limestone_Split")
     mb_site.box(482.52, 488.02, -169.88, -169.42, 1.158, 1.24, "HV_Limestone_Trim")
     mb_site.box(482.52, 482.98, -169.41, -165.38, 1.158, 1.24, "HV_Limestone_Trim")
-    # Lush corner planter bed behind stone retaining wall
-    mb_site.box(483.00, 487.80, -169.40, -168.75, 0.128, 0.65, "HV_Mulch")
-    for sx in (483.6, 484.8, 486.0, 487.2):
-        add_organic_shrub(mb_site, sx, -169.08, 0.65, rad=0.38, h=0.45)
+    # Lush L-shaped planter beds behind South & West limestone retaining walls (rich shrubs + lavender accents!)
+    mb_site.box(483.00, 487.80, -169.40, -168.55, 0.128, 0.72, "HV_Mulch")
+    mb_site.box(483.00, 483.80, -168.54, -165.50, 0.128, 0.72, "HV_Mulch")
+    for idx_s, sx in enumerate((483.5, 484.4, 485.3, 486.2, 487.2)):
+        add_organic_shrub(mb_site, sx, -168.98, 0.72, rad=0.48 + 0.04 * (idx_s % 2), h=0.60 + 0.08 * ((idx_s + 1) % 3), seed=idx_s + 1)
+    for idx_s, sy in enumerate((-168.0, -167.0, -166.0)):
+        add_organic_shrub(mb_site, 483.40, sy, 0.72, rad=0.44 + 0.04 * (idx_s % 2), h=0.56 + 0.07 * (idx_s % 3), seed=idx_s + 11)
+    # Multi-stemmed spiky botanical lavender accents tucked naturally into the evergreen bed (zero pastel ovals!)
+    for idx_l, lx in enumerate((485.75, 486.55, 487.30)):
+        for sp_i in range(7):
+            a_sp = sp_i * 51.4 + idx_l * 25.0
+            r_sp = 0.06 + 0.09 * (sp_i % 3) * 0.5
+            ox = lx + r_sp * math.cos(math.radians(a_sp))
+            oy = -168.88 + r_sp * math.sin(math.radians(a_sp))
+            zh = 1.32 + 0.04 * (sp_i % 3) + 0.02 * (idx_l % 2)
+            mb_site.cyl(ox, oy, 1.02, zh - 0.10, 0.012, 0.008, 6, "HV_Shrub_Mid")
+            mb_site.cyl(ox, oy, zh - 0.09, zh, 0.024, 0.006, 6, "HV_Grass_Lavender")
+    # 2 Outdoor Café Bistro Tables + 4 Charcoal Patio Chairs inside the SW Java House Patio!
+    for tx, ty in [(485.2, -167.2), (486.8, -165.7)]:
+        mb_site.cyl(tx, ty, 0.128, 0.158, 0.24, 0.24, 14, "HV_Metal_Charcoal")
+        mb_site.cyl(tx, ty, 0.164, 0.84, 0.032, 0.032, 10, "HV_Metal_Charcoal")
+        mb_site.cyl(tx, ty, 0.846, 0.88, 0.42, 0.42, 16, "HV_Wood_Oak")
+        for dx, dy in [(-0.56, 0.0), (0.56, 0.0)]:
+            mb_site.cyl(tx + dx, ty + dy, 0.128, 0.56, 0.015, 0.015, 8, "HV_Metal_Charcoal")
+            mb_site.cyl(tx + dx, ty + dy, 0.566, 0.60, 0.19, 0.19, 14, "HV_Metal_Charcoal")
+            mb_site.box(tx + dx + (0.14 if dx > 0 else -0.18), tx + dx + (0.18 if dx > 0 else -0.14),
+                        ty + dy - 0.16, ty + dy + 0.16, 0.606, 0.94, "HV_Metal_Charcoal")
 
     # =========================================================================
     # 2. NW 6-STORY BRUSHED-SILVER ACM STAIRWELL TOWER (X in [482.38, 488.40], Y in [-96.20, -90.00], Z = 0..19.20 m!)
@@ -1390,15 +1523,22 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     for idx_s, (ya, yb, za, zb) in enumerate(secA_1f_ops):
         add_storefront_bay(mb_trim, mb_glass, "Y", X_W_OUT, ya, yb, za, zb, -1,
                            has_door=(idx_s in (1, 4)), awning=True, n_panes=3)
-    # Verified retail signs on Section A (cleanly above black awnings -> 0 SAT!)
-    add_sign_board(mb_art, "Y", X_W_OUT, -108.5, -99.5, 3.52, 3.96, -1, "HV_Sign_Bottle_Mat", proud=0.06)
-    add_sign_board(mb_art, "Y", X_W_OUT, -122.4, -116.4, 3.52, 3.96, -1, "HV_Sign_Everbowl_Mat", proud=0.06)
-    # Low dark-brick sidewalk planter boxes along Vine St (mulch cleanly inset below coping -> 0 SAT!)
-    for py0, py1 in [(-101.4, -97.4), (-111.2, -106.8), (-116.7, -112.3), (-126.6, -122.2)]:
+    # Verified undistorted 1:1-aspect alpha-cutout channel signs directly on dark brick (sv_06 & sv_05!)
+    add_sign_board(mb_art, "Y", X_W_OUT, -106.4, -101.6, 3.36, 3.96, -1, "HV_Sign_Bottle_Mat", proud=0.04, backing=False)
+    add_sign_board(mb_art, "Y", X_W_OUT, -121.0, -118.0, 3.36, 3.96, -1, "HV_Sign_Everbowl_Mat", proud=0.04, backing=False)
+    # Low dark-brick sidewalk planter boxes along Vine St w/ lush varied evergreen hedge rows!
+    for ip_b, (py0, py1) in enumerate([(-101.4, -97.4), (-111.2, -106.8), (-116.7, -112.3), (-126.6, -122.2)]):
         mb_site.box(X_W_OUT - 0.85, X_W_OUT - 0.02, py0, py1, Z_GND, 0.34, "HV_Brick_Dark")
         mb_site.box(X_W_OUT - 0.88, X_W_OUT - 0.02, py0 - 0.03, py1 + 0.03, 0.348, 0.42, "HV_Limestone_Trim")
         mb_site.box(X_W_OUT - 0.78, X_W_OUT - 0.08, py0 + 0.08, py1 - 0.08, 0.426, 0.46, "HV_Mulch")
-        add_organic_shrub(mb_site, X_W_OUT - 0.44, 0.5 * (py0 + py1), 0.46, rad=0.32, h=0.38)
+        n_sh = 5
+        for ish in range(n_sh):
+            sy = py0 + 0.46 + (py1 - py0 - 0.92) * ish / (n_sh - 1)
+            jx = -0.04 if (ish + ip_b) % 2 == 0 else 0.04
+            add_organic_shrub(mb_site, X_W_OUT - 0.44 + jx, sy, 0.46,
+                              rad=0.42 + 0.05 * ((ish + ip_b) % 3),
+                              h=0.46 + 0.09 * ((ish * 2 + ip_b) % 3),
+                              seed=ip_b * 13 + ish * 7 + 3)
 
     # 2F-5F Section A: Alternating Striped Red/Dark Brick Window Piers + 3 Deep Recessed Balcony Stacks!
     secA_piers = [(-101.8, -96.20), (-113.6, -106.4), (-125.4, -118.2), (-133.71, -130.0)]
@@ -1435,7 +1575,7 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     mb_trim.box(X_W_REC - 0.05, X_W_REC + 0.02, Y_REC_S + 0.31, Y_REC_N - 0.31, 3.968, 4.14, "HV_Limestone_Trim")
     for idx_b, (ya, yb, za, zb) in enumerate(secB_1f_ops):
         add_storefront_bay(mb_trim, mb_glass, "Y", X_W_REC, ya, yb, za, zb, -1, has_door=(idx_b == 1), awning=True)
-    add_sign_board(mb_art, "Y", X_W_REC, -144.8, -136.6, 3.48, 3.96, -1, "HV_Sign_AJs_Mat", proud=0.06)
+    add_sign_board(mb_art, "Y", X_W_REC, -143.1, -138.3, 3.42, 3.95, -1, "HV_Sign_AJs_Mat", proud=0.06)
     # AJ's Outdoor Wrought-Iron Fenced Sidewalk Patio inside the 1.56 m recessed bay (matching sv_04_west_south_vine.jpg!)
     mb_site.box(X_W_OUT + 0.04, X_W_REC - 0.02, Y_REC_S + 0.32, Y_REC_N - 0.32, Z_GND, 0.08, "HV_Concrete_Podium")
     add_railing_run(mb_trim, "Y", X_W_OUT + 0.08, Y_REC_S + 0.35, -141.6, 0.08, h=0.96)
@@ -1469,9 +1609,10 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
         for _, zf, _ in FLOOR_FLOORS:
             add_modern_window(mb_trim, mb_glass, "Y", X_W_OUT, wm - 0.85, wm + 0.85, zf + 0.86, zf + 2.38, -1)
     emit_recessed_balcony_bay("Y", X_W_OUT, -159.2, -151.6, -1, depth=1.65)
-    # South-facing return wall of SW Red Brick Pier (X in [482.38, 488.00], Y = Y_SW_CUT_N = -163.95) carrying vertical `Hi ViNE`!
+    # South-facing return wall of SW Red Brick Pier (continuous limestone belt course sealing Z=3.96..4.15 -> 0 gap in ext_p01!)
     mb_brick.wall_with_openings("X", Y_SW_CUT_N, X_W_OUT + WALL_T + 0.01, X_SW_W, Z_GND, 3.96, WALL_T,
                                 [(484.2, 486.8, Z_F1, 3.15)], "HV_Limestone_Split", "HV_Drywall_Warm", normal_sign=-1)
+    mb_trim.box(X_W_OUT + WALL_T + 0.01, X_SW_W, Y_SW_CUT_N - 0.05, Y_SW_CUT_N + WALL_T, 3.968, 4.142, "HV_Limestone_Trim")
     add_storefront_bay(mb_trim, mb_glass, "X", Y_SW_CUT_N, 484.2, 486.8, Z_F1, 3.15, -1, has_door=True, awning=False)
     mb_brick.wall_with_openings("X", Y_SW_CUT_N, X_W_OUT + WALL_T + 0.01, X_SW_W, 4.15, Z_PARAPET - 0.12, WALL_T,
                                 [], "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=-1)
@@ -1543,13 +1684,21 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     for _, zf, _ in FLOOR_FLOORS:
         add_modern_window(mb_trim, mb_glass, "X", -169.22, 515.4, 517.1, zf + 0.86, zf + 2.38, -1)
 
-    # Bay S5 (X in [518.80, 525.10] @ Y = -170.95): SE 2-STORY TALL GARAGE DRIVE-THROUGH PORTAL + 3F-5F BRICK APARTMENTS!
+    # Bay S5 (X in [518.80, 525.10] @ Y = -170.95): SE 2-STORY TALL GARAGE DRIVE-THROUGH PORTAL + 3D SLOPED RAMP TO 2F DECK!
     mb_conc.box(518.80, 519.65, -170.95, -170.20, Z_GND, 6.44, "HV_Limestone_Split")
     mb_conc.box(524.25, 525.10, -170.95, -170.20, Z_GND, 6.44, "HV_Limestone_Split")
     mb_conc.box(518.80, 525.10, -170.95, -170.20, 6.45, 7.15, "HV_Limestone_Split")
-    mb_conc.box(518.80, 519.65, -170.18, Y_S_IN - WALL_T - 0.015, Z_GND, 7.15, "HV_Concrete_Podium")
-    mb_conc.box(524.68, 525.10, -170.18, Y_S_IN - WALL_T - 0.015, Z_GND, 7.15, "HV_Concrete_Podium")
-    mb_conc.quad((519.66, -170.50, 0.04), (524.66, -170.50, 0.04), (524.66, Y_S_IN, Z_DECK_F2), (519.66, Y_S_IN, Z_DECK_F2), "HV_Concrete_Deck")
+    # Extend SE East & West tunnel walls cleanly all the way to Y_S_IN -> ZERO triangular gap with 2F parapet in ext_p03!
+    mb_conc.box(518.80, 519.65, -170.18, Y_S_IN - 0.008, Z_GND, 7.15, "HV_Concrete_Podium")
+    mb_conc.box(524.68, 525.10, -170.18, Y_S_IN - 0.008, Z_GND, 7.15, "HV_Concrete_Podium")
+    # Solid 3D sloped concrete vehicle ramp rising smoothly from North St (Z=0.04) directly onto 2F Open-Air Parking Deck (Z=3.85)!
+    mb_conc.sloped_slab_y(519.67, 524.66, -170.50, 0.006, 0.16, Y_S_IN + 0.01, Z_DECK_F2 - 0.30, Z_DECK_F2, "HV_Concrete_Deck")
+    # Safety bollards & painted yellow directional lane arrows marking the open 2F ramp entry throat on the 2F Deck!
+    for bx_p in (519.45, 524.50):
+        mb_site.cyl(bx_p, Y_S_IN + 0.45, Z_DECK_F2 + 0.008, Z_DECK_F2 + 0.96, 0.085, 0.085, 12, "HV_Yellow_Safety")
+        mb_site.cyl(bx_p, Y_S_IN + 2.10, Z_DECK_F2 + 0.008, Z_DECK_F2 + 0.96, 0.085, 0.085, 12, "HV_Yellow_Safety")
+    mb_site.box(522.05, 522.25, Y_S_IN + 0.40, Y_S_IN + 3.45, Z_DECK_F2 + 0.008, Z_DECK_F2 + 0.018, "HV_Yellow_Safety")
+    mb_site.box(521.65, 522.65, Y_S_IN + 3.48, Y_S_IN + 3.80, Z_DECK_F2 + 0.008, Z_DECK_F2 + 0.018, "HV_Yellow_Safety")
     se_ops = ([(519.8, 521.5, zf + 0.25, zf + 2.38) for _, zf, _ in FLOOR_FLOORS[1:]] +
               [(522.6, 524.1, zf + 0.86, zf + 2.38) for _, zf, _ in FLOOR_FLOORS[1:]])
     mb_brick.wall_with_openings("X", -170.95, 518.80, 525.10, 7.16, Z_PARAPET - 0.12, WALL_T,
@@ -1559,31 +1708,35 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
         add_modern_window(mb_trim, mb_glass, "X", -170.95, 519.8, 521.5, zf + 0.25, zf + 2.38, -1, panes_x=2, panes_z=1)
         add_juliet_balcony(mb_trim, "X", -170.95, 519.72, 521.58, zf + 0.20, -1)
         add_modern_window(mb_trim, mb_glass, "X", -170.95, 522.6, 524.1, zf + 0.86, zf + 2.38, -1, panes_x=1, panes_z=2)
-    # SE East Return Wall (strictly clear of South face wall & North coping -> 0 SAT!)
+    # SE East Return Wall cleanly meeting Y_S_IN corner -> ZERO gap!
     mb_brick.wall_with_openings("Y", X_E_OUT, -170.57, -165.40, 7.16, Z_PARAPET - 0.12, WALL_T,
                                 [(-168.8, -167.2, zf + 0.86, zf + 2.38) for _, zf, _ in FLOOR_FLOORS[1:]],
                                 "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=+1)
     for _, zf, _ in FLOOR_FLOORS[1:]:
         add_modern_window(mb_trim, mb_glass, "Y", X_E_OUT, -168.8, -167.2, zf + 0.86, zf + 2.38, +1)
-    mb_brick.wall_with_openings("Y", X_E_OUT, -165.38, Y_S_IN - WALL_T - 0.012, 7.16, Z_PARAPET - 0.12, WALL_T,
+    mb_brick.wall_with_openings("Y", X_E_OUT, -165.38, Y_S_IN - 0.010, 7.16, Z_PARAPET - 0.12, WALL_T,
                                 [], "HV_Stucco_Warm", "HV_Drywall_Warm", normal_sign=+1)
-    mb_trim.box(X_E_OUT - WALL_T - 0.02, X_E_OUT + 0.04, -170.55, Y_S_IN - WALL_T - 0.03, Z_PARAPET - 0.11, Z_PARAPET, "HV_Alum_Bright")
+    mb_trim.box(X_E_OUT - WALL_T - 0.02, X_E_OUT + 0.04, -170.52, Y_S_IN - WALL_T - 0.035, Z_PARAPET - 0.11, Z_PARAPET, "HV_Alum_Bright")
     mb_brick.box(518.80, 519.16, -170.57, -169.24, 7.16, Z_PARAPET - 0.12, "HV_Brick_Red")
 
     # =========================================================================
     # 5. NORTH WIGGINS STREET FACADE (Y = -90.00 / -92.35, matching sv_08_north_wiggins.jpg!)
     # =========================================================================
-    mb_brick.wall_with_openings("X", Y_N_OUT, X_NW_E + 0.012, X_N_STEP, Z_GND, 3.96, WALL_T,
+    x_n_stop = X_N_STEP - WALL_T - 0.012
+    mb_brick.wall_with_openings("X", Y_N_OUT, X_NW_E + 0.012, x_n_stop, Z_GND, 3.96, WALL_T,
                                 [(491.8, 493.8, Z_F1, 3.15)], "HV_Brick_Dark", "HV_Drywall_Warm", normal_sign=+1)
     add_storefront_bay(mb_trim, mb_glass, "X", Y_N_OUT, 491.8, 493.8, Z_F1, 3.15, +1, has_door=False, awning=False, n_panes=2)
     mb_trim.box(X_NW_E + 0.012, X_N_STEP, Y_N_OUT - 0.02, Y_N_OUT + 0.05, 3.968, 4.14, "HV_Limestone_Trim")
-    mb_brick.wall_with_openings("X", Y_N_OUT, X_NW_E + 0.012, X_N_STEP, 4.15, Z_PARAPET - 0.12, WALL_T,
+    mb_brick.wall_with_openings("X", Y_N_OUT, X_NW_E + 0.012, x_n_stop, 4.15, Z_PARAPET - 0.12, WALL_T,
                                 [], "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=+1)
     for sx0, sx1 in [(489.6, 490.8), (492.0, 493.2)]:
         mb_brick.box(sx0, sx1, Y_N_OUT + 0.010, Y_N_OUT + 0.024, 4.16, Z_PARAPET - 0.14, "HV_Brick_Dark")
     mb_trim.box(X_NW_E + 0.012, X_N_STEP, Y_N_OUT - WALL_T - 0.02, Y_N_OUT + 0.04, Z_PARAPET - 0.11, Z_PARAPET, "HV_Alum_Bright")
-    # Stepped North Return cleanly sealing NE brick corner up to X_W_IN + limestone belt course (0 drywall peek & 0 SAT!)
-    mb_brick.box(X_N_STEP - WALL_T, X_N_STEP, Y_N_GAR + 0.012, Y_N_OUT - WALL_T - 0.012, Z_GND, Z_PARAPET - 0.12, "HV_Brick_Red")
+    # Solid watertight Stepped North Return corner overlapping Y_N_GAR wall depth w/ warm drywall inside (0 corner slit in int_p01 & 0 SAT!)
+    mb_brick.wall_with_openings("Y", X_N_STEP, Y_N_GAR - WALL_T + 0.010, Y_N_OUT, Z_GND, 3.96, WALL_T,
+                                [], "HV_Brick_Dark", "HV_Drywall_Warm", normal_sign=+1)
+    mb_brick.wall_with_openings("Y", X_N_STEP, Y_N_GAR - WALL_T + 0.010, Y_N_OUT, 4.15, Z_PARAPET - 0.12, WALL_T,
+                                [], "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=+1)
     mb_brick.wall_with_openings("X", Y_N_GAR, X_N_STEP + 0.015, X_W_IN, Z_GND, 3.96, WALL_T, [], "HV_Brick_Dark", "HV_Drywall_Warm", normal_sign=+1)
     mb_trim.box(X_N_STEP + 0.015, X_W_IN, Y_N_GAR - 0.02, Y_N_GAR + 0.05, 3.968, 4.14, "HV_Limestone_Trim")
     mb_brick.wall_with_openings("X", Y_N_GAR, X_N_STEP + 0.015, X_W_IN, 4.15, Z_PARAPET - 0.12, WALL_T,
@@ -1636,7 +1789,7 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     mb_brick.wall_with_openings("X", Y_S_IN, 513.8, X_SE_PORT_W - 0.015, 4.11, Z_PARAPET - 0.12, WALL_T,
                                 [(515.4, 517.2, za, zb) for za, zb in RES_WIN_Z],
                                 "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=+1)
-    mb_brick.wall_with_openings("X", Y_S_IN, X_SE_PORT_W, X_E_OUT, 7.16, Z_PARAPET - 0.12, WALL_T,
+    mb_brick.wall_with_openings("X", Y_S_IN, X_SE_PORT_W, X_E_OUT - WALL_T - 0.012, 7.16, Z_PARAPET - 0.12, WALL_T,
                                 [(520.2, 522.2, za, zb) for za, zb in RES_WIN_Z[1:]],
                                 "HV_Brick_Red", "HV_Drywall_Warm", normal_sign=+1)
     mb_trim.box(X_W_IN + 0.05, 509.18, Y_S_IN - WALL_T - 0.02, Y_S_IN + 0.04, Z_PARAPET - 0.11, Z_PARAPET, "HV_Alum_Bright")
@@ -1697,7 +1850,8 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     mb_roof.box(X_NW_E + 0.02, X_N_STEP - WALL_T - 0.02, Y_N_GAR - WALL_T, Y_N_OUT - WALL_T - 0.02, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
     mb_roof.box(X_W_REC + WALL_T + 0.02, X_W_IN - WALL_T - 0.02, Y_REC_S + 0.02, Y_REC_N, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
     mb_roof.box(X_W_OUT + WALL_T + 0.02, X_W_IN - WALL_T - 0.02, Y_S_IN - WALL_T, Y_REC_S, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
-    mb_roof.box(X_W_OUT + WALL_T + 0.02, X_SW_E, -160.16, Y_S_IN - WALL_T - 0.02, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
+    mb_roof.box(X_W_OUT + WALL_T + 0.02, 491.38, -160.16, Y_S_IN - WALL_T - 0.02, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
+    mb_roof.box(491.40, X_SW_E, -155.78, Y_S_IN - WALL_T - 0.02, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
     mb_roof.box(X_W_OUT + WALL_T + 0.02, X_SW_W - 0.02, Y_SW_CUT_N + WALL_T + 0.02, -160.18, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
     mb_roof.box(X_SW_E + 0.02, X_E_OUT - WALL_T - 0.02, -169.18, Y_S_IN - WALL_T - 0.02, Z_ROOF - 0.10, Z_ROOF, "HV_Roof_TPO_White")
     # South projecting bay roof infill strips so overhead roof plan is 100% watertight across all staggered bays!
@@ -1708,7 +1862,7 @@ def build_exterior_architecture(mb_brick, mb_acm, mb_conc, mb_trim, mb_glass, mb
     # 7 grouped clusters of residential rooftop HVAC condenser units matching esri_z19_aerial_hivine.jpg!
     hvac_clusters = [
         (492.5, -101.0, 2, 3), (492.5, -115.0, 2, 3), (492.5, -129.0, 2, 3),
-        (492.5, -143.0, 2, 3), (492.5, -155.5, 2, 3), (503.5, -160.5, 3, 2), (515.5, -160.5, 3, 2),
+        (492.5, -143.0, 2, 3), (487.8, -154.2, 2, 3), (503.5, -160.5, 3, 2), (515.5, -160.5, 3, 2),
     ]
     for cx, cy, nx, ny in hvac_clusters:
         for ix in range(nx):
@@ -1799,20 +1953,22 @@ def add_modern_sofa(mb, xc, yc, z_fl, ang_deg, length=2.05, fabric="HV_Fabric_Sl
     cw = (length - 0.32) / 3.0
     for ci in (-1, 0, 1):
         cx, cy = rp(ci * cw, 0.06)
-        mb.box_rot(cx, cy, z_fl + 0.33, z_fl + 0.41, cw - 0.02, 0.54, ang_deg, fabric)
-        mb.ellipsoid(cx, cy, z_fl + 0.41, cw * 0.45, 0.25, 0.04, fabric, segs=18, rings=6, ang_deg=ang_deg)
+        # Crisp tailored 2-tier beveled rectangular sofa seat cushions (ZERO round pancake discs!)
+        mb.box_rot(cx, cy, z_fl + 0.326, z_fl + 0.415, cw - 0.025, 0.56, ang_deg, fabric)
+        mb.box_rot(cx, cy, z_fl + 0.418, z_fl + 0.448, cw - 0.065, 0.51, ang_deg, fabric)
     bx, by = rp(0.0, -0.33)
     mb.box_rot(bx, by, z_fl + 0.33, z_fl + 0.84, length - 0.08, 0.16, ang_deg, fabric)
     for ci in (-1, 0, 1):
         bcx, bcy = rp(ci * cw, -0.20)
-        mb.box_rot(bcx, bcy, z_fl + 0.42, z_fl + 0.80, cw - 0.03, 0.07, ang_deg, fabric)
+        mb.box_rot(bcx, bcy, z_fl + 0.452, z_fl + 0.81, cw - 0.03, 0.08, ang_deg, fabric)
+        mb.box_rot(bcx, bcy, z_fl + 0.465, z_fl + 0.79, cw - 0.07, 0.11, ang_deg, fabric)
     for sx in (-hl + 0.08, hl - 0.08):
         ax, ay = rp(sx, 0.08)
         mb.box_rot(ax, ay, z_fl + 0.33, z_fl + 0.60, 0.14, 0.58, ang_deg, fabric)
-        mb.ellipsoid(ax, ay, z_fl + 0.60, 0.07, 0.28, 0.038, fabric, segs=16, rings=6, ang_deg=ang_deg)
-    for sx in (-hl + 0.26, hl - 0.26):
-        px, py = rp(sx, -0.10)
-        mb.ellipsoid(px, py, z_fl + 0.54, 0.13, 0.07, 0.14, "HV_Fabric_Gold", segs=14, rings=5, ang_deg=ang_deg)
+        mb.box_rot(ax, ay, z_fl + 0.604, z_fl + 0.635, 0.11, 0.55, ang_deg, fabric)
+    for sx in (-hl + 0.28, hl - 0.28):
+        px, py = rp(sx, -0.08)
+        mb.box_rot(px, py, z_fl + 0.455, z_fl + 0.71, 0.26, 0.08, ang_deg + (18.0 if sx < 0 else -18.0), "HV_Fabric_Gold")
 
 
 def add_modern_armchair(mb, xc, yc, z_fl, ang_deg, fabric="HV_Leather_Cognac"):
@@ -1824,14 +1980,14 @@ def add_modern_armchair(mb, xc, yc, z_fl, ang_deg, fabric="HV_Leather_Cognac"):
             mb.cyl(px, py, z_fl + 0.008, z_fl + 0.15, 0.020, 0.028, 10, "HV_Wood_Espresso")
     mb.box_rot(xc, yc, z_fl + 0.155, z_fl + 0.32, 0.76, 0.74, ang_deg, fabric)
     sx0, sy0 = rp(0.0, 0.07)
-    mb.box_rot(sx0, sy0, z_fl + 0.33, z_fl + 0.41, 0.50, 0.50, ang_deg, fabric)
-    mb.ellipsoid(sx0, sy0, z_fl + 0.41, 0.245, 0.245, 0.04, fabric, segs=18, rings=6, ang_deg=ang_deg)
+    mb.box_rot(sx0, sy0, z_fl + 0.326, z_fl + 0.415, 0.50, 0.52, ang_deg, fabric)
+    mb.box_rot(sx0, sy0, z_fl + 0.418, z_fl + 0.448, 0.45, 0.47, ang_deg, fabric)
     bx, by = rp(0.0, -0.29)
     mb.box_rot(bx, by, z_fl + 0.33, z_fl + 0.83, 0.74, 0.15, ang_deg, fabric)
     for sx in (-0.32, 0.32):
         ax, ay = rp(sx, 0.08)
         mb.box_rot(ax, ay, z_fl + 0.33, z_fl + 0.58, 0.11, 0.52, ang_deg, fabric)
-        mb.ellipsoid(ax, ay, z_fl + 0.58, 0.056, 0.25, 0.036, fabric, segs=14, rings=5, ang_deg=ang_deg)
+        mb.box_rot(ax, ay, z_fl + 0.584, z_fl + 0.612, 0.085, 0.49, ang_deg, fabric)
 
 
 def add_contoured_chair(mb, xc, yc, z_fl, ang_deg, seat_mat="HV_Fabric_Cream", frame_mat="HV_Metal_Charcoal"):
@@ -1906,56 +2062,103 @@ def add_stocked_bookcase(mb, xc, yc, z_fl, facing, width=1.40, height=2.05):
 
 
 def add_queen_bed(mb, xc, yc, z_fl, head_dir="N", duvet="HV_Fabric_Navy"):
-    """Furnished luxury student apartment queen bed w/ upholstered headboard, draped duvet & twin plump pillows."""
+    """Furnished luxury student apartment queen bed w/ paneled headboard, folded sheet cuff, layered duvet & bolster pillows."""
     if head_dir in ("N", "S"):
         sgn = 1 if head_dir == "N" else -1
-        mb.box(xc - 0.78, xc + 0.78, yc + sgn * 0.96, yc + sgn * 1.04, z_fl + 0.008, z_fl + 1.12, "HV_Wood_Espresso")
+        mb.box(xc - 0.80, xc + 0.80, yc + sgn * 0.96, yc + sgn * 1.04, z_fl + 0.008, z_fl + 1.14, "HV_Wood_Espresso")
+        # Upholstered inset headboard panel
+        y_hp0, y_hp1 = sorted([yc + sgn * 0.942, yc + sgn * 0.956])
+        mb.box(xc - 0.72, xc + 0.72, y_hp0, y_hp1, z_fl + 0.56, z_fl + 1.06, "HV_Fabric_Slate")
         mb.box(xc - 0.78, xc + 0.78, yc - 0.96, yc + 0.96, z_fl + 0.18, z_fl + 0.36, "HV_Wood_Espresso")
         for lx in (-0.72, 0.72):
             for ly in (-0.90, 0.90):
                 mb.cyl(xc + lx, yc + ly, z_fl + 0.008, z_fl + 0.18, 0.025, 0.03, 8, "HV_Wood_Espresso")
         mb.box(xc - 0.75, xc + 0.75, yc - 0.94, yc + 0.94, z_fl + 0.368, z_fl + 0.56, "HV_Fabric_Cream")
-        yd0, yd1 = sorted([yc - sgn * 0.96, yc + sgn * 0.42])
-        mb.box(xc - 0.79, xc + 0.79, yd0, yd1, z_fl + 0.39, z_fl + 0.59, duvet)
+        # Soft folded white sheet cuff + layered draped duvet + foot throw blanket!
+        yc0, yc1 = sorted([yc + sgn * 0.36, yc + sgn * 0.56])
+        mb.box(xc - 0.78, xc + 0.78, yc0, yc1, z_fl + 0.566, z_fl + 0.60, "HV_Fabric_Cream")
+        yd0, yd1 = sorted([yc - sgn * 0.96, yc + sgn * 0.35])
+        mb.box(xc - 0.80, xc + 0.80, yd0, yd1, z_fl + 0.38, z_fl + 0.61, duvet)
+        yt0, yt1 = sorted([yc - sgn * 0.97, yc - sgn * 0.42])
+        mb.box(xc - 0.815, xc + 0.815, yt0, yt1, z_fl + 0.398, z_fl + 0.625, "HV_Fabric_Gold")
         for px in (-0.34, 0.34):
-            mb.ellipsoid(xc + px, yc + sgn * 0.70, z_fl + 0.63, 0.28, 0.18, 0.075, "HV_Fabric_Cream", segs=14, rings=5)
+            mb.ellipsoid(xc + px, yc + sgn * 0.74, z_fl + 0.64, 0.30, 0.19, 0.085, "HV_Fabric_Cream", segs=16, rings=6)
     else:
         sgn = 1 if head_dir == "E" else -1
-        mb.box(xc + sgn * 0.96, xc + sgn * 1.04, yc - 0.78, yc + 0.78, z_fl + 0.008, z_fl + 1.12, "HV_Wood_Espresso")
+        mb.box(xc + sgn * 0.96, xc + sgn * 1.04, yc - 0.80, yc + 0.80, z_fl + 0.008, z_fl + 1.14, "HV_Wood_Espresso")
+        x_hp0, x_hp1 = sorted([xc + sgn * 0.942, xc + sgn * 0.956])
+        mb.box(x_hp0, x_hp1, yc - 0.72, yc + 0.72, z_fl + 0.56, z_fl + 1.06, "HV_Fabric_Slate")
         mb.box(xc - 0.96, xc + 0.96, yc - 0.78, yc + 0.78, z_fl + 0.18, z_fl + 0.36, "HV_Wood_Espresso")
         for lx in (-0.90, 0.90):
             for ly in (-0.72, 0.72):
                 mb.cyl(xc + lx, yc + ly, z_fl + 0.008, z_fl + 0.18, 0.025, 0.03, 8, "HV_Wood_Espresso")
         mb.box(xc - 0.94, xc + 0.94, yc - 0.75, yc + 0.75, z_fl + 0.368, z_fl + 0.56, "HV_Fabric_Cream")
-        xd0, xd1 = sorted([xc - sgn * 0.96, xc + sgn * 0.42])
-        mb.box(xd0, xd1, yc - 0.79, yc + 0.79, z_fl + 0.39, z_fl + 0.59, duvet)
+        xc0, xc1 = sorted([xc + sgn * 0.36, xc + sgn * 0.56])
+        mb.box(xc0, xc1, yc - 0.78, yc + 0.78, z_fl + 0.566, z_fl + 0.60, "HV_Fabric_Cream")
+        xd0, xd1 = sorted([xc - sgn * 0.96, xc + sgn * 0.35])
+        mb.box(xd0, xd1, yc - 0.80, yc + 0.80, z_fl + 0.38, z_fl + 0.61, duvet)
+        xt0, xt1 = sorted([xc - sgn * 0.97, xc - sgn * 0.42])
+        mb.box(xt0, xt1, yc - 0.815, yc + 0.815, z_fl + 0.398, z_fl + 0.625, "HV_Fabric_Gold")
         for py in (-0.34, 0.34):
-            mb.ellipsoid(xc + sgn * 0.70, yc + py, z_fl + 0.63, 0.18, 0.28, 0.075, "HV_Fabric_Cream", segs=14, rings=5)
+            mb.ellipsoid(xc + sgn * 0.74, yc + py, z_fl + 0.64, 0.19, 0.30, 0.085, "HV_Fabric_Cream", segs=16, rings=6)
 
 
 def add_kitchen_run_with_3d_sink(mb_apt, mb_trim, x0, x1, y_wall, z_fl, normal_sign=+1):
-    """Luxury Hi Vine apartment kitchen counter along X w/ Shaker espresso cabinets, granite top,
-    TRUE 3D hollow recessed stainless sink basin, curved chrome gooseneck faucet, stainless range & fridge!"""
+    """Luxury Hi Vine apartment kitchen counter along X w/ articulated Shaker doors/pulls, range burners/knobs/oven glass,
+    microwave glass/keypad, split fridge doors, granite top, TRUE 3D hollow recessed stainless sink & gooseneck faucet!"""
     d = normal_sign
     y_fr = y_wall + d * 0.64
     ya, yb = min(y_wall, y_fr), max(y_wall, y_fr)
-    # 1. Stainless fridge on left end [x0 .. x0+0.88]
-    mb_apt.box(x0 + 0.04, x0 + 0.86, ya + 0.02, yb + d * 0.06 if d > 0 else yb, z_fl + 0.008, z_fl + 1.84, "HV_Stainless")
-    yf_h = y_fr + d * 0.08
-    mb_trim.tube((x0 + 0.76, yf_h, z_fl + 0.95), (x0 + 0.76, yf_h, z_fl + 1.48), 0.012, "HV_Chrome", segs=8)
-    # 2. Stainless stove/range w/ dark cooktop & oven handle [x0+0.92 .. x0+1.68]
-    mb_apt.box(x0 + 0.92, x0 + 1.68, ya + 0.02, yb, z_fl + 0.008, z_fl + 0.89, "HV_Stainless")
-    mb_apt.box(x0 + 0.95, x0 + 1.65, ya + 0.06, yb - 0.06, z_fl + 0.896, z_fl + 0.916, "HV_Metal_Charcoal")
-    mb_trim.tube((x0 + 1.05, y_fr + d * 0.04, z_fl + 0.72), (x0 + 1.55, y_fr + d * 0.04, z_fl + 0.72), 0.011, "HV_Chrome", segs=8)
-    # Over-the-range stainless microwave
-    mb_apt.box(x0 + 0.92, x0 + 1.68, min(y_wall, y_wall + d * 0.38), max(y_wall, y_wall + d * 0.38), z_fl + 1.44, z_fl + 1.84, "HV_Stainless")
-    # 2. Espresso Shaker base cabinets & Punched Granite Countertop w/ TRUE 3D hollow recessed stainless sink [x0+1.72 .. x1]!
+    # 1. Articulated Split-Door Stainless Refrigerator [x0 .. x0+0.88]
+    y_fg0, y_fg1 = (ya + 0.02, yb + 0.06) if d > 0 else (ya - 0.06, yb - 0.02)
+    y_fg_face = y_fg1 if d > 0 else y_fg0
+    mb_apt.box(x0 + 0.04, x0 + 0.86, y_fg0, y_fg1, z_fl + 0.008, z_fl + 1.28, "HV_Stainless")
+    mb_apt.box(x0 + 0.04, x0 + 0.86, y_fg0, y_fg1, z_fl + 1.30, z_fl + 1.84, "HV_Stainless")
+    mb_trim.tube((x0 + 0.76, y_fg_face + d * 0.032, z_fl + 0.78), (x0 + 0.76, y_fg_face + d * 0.032, z_fl + 1.22), 0.011, "HV_Chrome", segs=8)
+    mb_trim.tube((x0 + 0.76, y_fg_face + d * 0.032, z_fl + 1.36), (x0 + 0.76, y_fg_face + d * 0.032, z_fl + 1.72), 0.011, "HV_Chrome", segs=8)
+    # 2. Articulated Stainless Stove/Range w/ 4 Burners, 5 Knobs, Dark Oven Window & Handle [x0+0.92 .. x0+1.68]
+    mb_apt.box(x0 + 0.92, x0 + 1.68, ya + 0.02, yb - 0.02, z_fl + 0.008, z_fl + 0.89, "HV_Stainless")
+    mb_apt.box(x0 + 0.95, x0 + 1.65, ya + 0.06, yb - 0.06, z_fl + 0.896, z_fl + 0.914, "HV_Metal_Charcoal")
+    # 4 Circular Stove Burners
+    for b_x in (x0 + 1.12, x0 + 1.48):
+        for b_y in (ya + 0.18, yb - 0.18):
+            mb_trim.cyl(b_x, b_y, z_fl + 0.916, z_fl + 0.926, 0.085, 0.085, 12, "HV_Chrome")
+    # Dark Glass Oven Window + 5 Control Knobs + Chrome Oven Handle on front face!
+    y_st_face = (yb - 0.02) if d > 0 else (ya + 0.02)
+    y_ov0, y_ov1 = sorted([y_st_face + d * 0.008, y_st_face + d * 0.018])
+    mb_apt.box(x0 + 1.02, x0 + 1.58, y_ov0, y_ov1, z_fl + 0.28, z_fl + 0.64, "HV_Screen_Dark")
+    for ki in range(5):
+        kx = x0 + 1.02 + ki * 0.14
+        mb_trim.box(kx - 0.022, kx + 0.022, y_ov0, y_ov1 + d * 0.012 if d > 0 else y_ov1, z_fl + 0.78, z_fl + 0.84, "HV_Metal_Charcoal")
+    mb_trim.tube((x0 + 1.04, y_st_face + d * 0.036, z_fl + 0.70), (x0 + 1.56, y_st_face + d * 0.036, z_fl + 0.70), 0.011, "HV_Chrome", segs=8)
+    # Articulated Over-the-Range Stainless Microwave w/ Dark Glass Window, Keypad & Handle!
+    y_mw0, y_mw1 = sorted([y_wall + d * 0.014, y_wall + d * 0.38])
+    y_mw_face = y_mw1 if d > 0 else y_mw0
+    mb_apt.box(x0 + 0.92, x0 + 1.68, y_mw0, y_mw1, z_fl + 1.44, z_fl + 1.84, "HV_Stainless")
+    y_mwg0, y_mwg1 = sorted([y_mw_face + d * 0.008, y_mw_face + d * 0.016])
+    mb_apt.box(x0 + 0.98, x0 + 1.44, y_mwg0, y_mwg1, z_fl + 1.50, z_fl + 1.78, "HV_Screen_Dark")
+    mb_apt.box(x0 + 1.50, x0 + 1.63, y_mwg0, y_mwg1, z_fl + 1.50, z_fl + 1.78, "HV_Metal_Charcoal")
+    mb_trim.tube((x0 + 1.46, y_mw_face + d * 0.026, z_fl + 1.54), (x0 + 1.46, y_mw_face + d * 0.026, z_fl + 1.74), 0.008, "HV_Chrome", segs=6)
+    # 3. Articulated Shaker Espresso Base & Upper Cabinets + Punched Granite Countertop + TRUE 3D Hollow Stainless Sink!
     cx0, cx1 = x0 + 1.72, x1
     if cx1 - cx0 > 1.2:
         y_w_off = y_wall + d * 0.014
         ya_c, yb_c = min(y_w_off, y_fr), max(y_w_off, y_fr)
+        y_cab_face = yb_c if d > 0 else ya_c
         mb_apt.box(cx0, cx1, ya_c + 0.03, yb_c - 0.03, z_fl + 0.008, z_fl + 0.10, "HV_Metal_Charcoal")
         mb_apt.box(cx0, cx1, ya_c, yb_c, z_fl + 0.106, z_fl + 0.86, "HV_Wood_Espresso")
+        # Articulated Shaker Cabinet Door Frames & Chrome Pulls across base & upper cabinets!
+        n_doors = max(3, int((cx1 - cx0) / 0.48))
+        dw = (cx1 - cx0) / n_doors
+        y_dr0, y_dr1 = sorted([y_cab_face + d * 0.008, y_cab_face + d * 0.022])
+        for di in range(n_doors):
+            da, db = cx0 + di * dw + 0.018, cx0 + (di + 1) * dw - 0.018
+            mb_apt.box(da, db, y_dr0, y_dr1, z_fl + 0.13, z_fl + 0.66, "HV_Wood_Walnut")
+            mb_apt.box(da, db, y_dr0, y_dr1, z_fl + 0.69, z_fl + 0.83, "HV_Wood_Walnut")
+            hx = da + 0.045 if (di % 2 == 1) else db - 0.045
+            mb_trim.tube((hx, y_cab_face + d * 0.034, z_fl + 0.50), (hx, y_cab_face + d * 0.034, z_fl + 0.62), 0.007, "HV_Chrome", segs=6)
+            mb_trim.tube((0.5 * (da + db) - 0.05, y_cab_face + d * 0.034, z_fl + 0.76),
+                         (0.5 * (da + db) + 0.05, y_cab_face + d * 0.034, z_fl + 0.76), 0.007, "HV_Chrome", segs=6)
         sx_c = 0.5 * (cx0 + cx1)
         shw = 0.30
         mb_apt.box(cx0, cx1, ya_c, ya_c + 0.12, z_fl + 0.866, z_fl + 0.904, "HV_Granite_Dark")
@@ -1973,15 +2176,23 @@ def add_kitchen_run_with_3d_sink(mb_apt, mb_trim, x0, x1, y_wall, z_fl, normal_s
         mb_trim.tube((sx_c, fy, z_fl + 1.14), (sx_c, fy + d * 0.12, z_fl + 1.22), 0.012, "HV_Chrome", segs=8)
         mb_trim.tube((sx_c, fy + d * 0.12, z_fl + 1.22), (sx_c, fy + d * 0.19, z_fl + 1.10), 0.011, "HV_Chrome", segs=8)
         mb_apt.box(cx0, cx1, min(y_wall + d * 0.014, y_wall + d * 0.034), max(y_wall + d * 0.014, y_wall + d * 0.034), z_fl + 0.906, z_fl + 1.42, "HV_Subway_Tile")
-        mb_apt.box(cx0, cx1, min(y_wall + d * 0.014, y_wall + d * 0.34), max(y_wall + d * 0.014, y_wall + d * 0.34), z_fl + 1.44, z_fl + 2.24, "HV_Wood_Espresso")
+        y_up0, y_up1 = sorted([y_wall + d * 0.014, y_wall + d * 0.34])
+        y_up_face = y_up1 if d > 0 else y_up0
+        mb_apt.box(cx0, cx1, y_up0, y_up1, z_fl + 1.44, z_fl + 2.24, "HV_Wood_Espresso")
+        y_ud0, y_ud1 = sorted([y_up_face + d * 0.008, y_up_face + d * 0.022])
+        for di in range(n_doors):
+            da, db = cx0 + di * dw + 0.018, cx0 + (di + 1) * dw - 0.018
+            mb_apt.box(da, db, y_ud0, y_ud1, z_fl + 1.47, z_fl + 2.21, "HV_Wood_Walnut")
+            hx = da + 0.045 if (di % 2 == 1) else db - 0.045
+            mb_trim.tube((hx, y_up_face + d * 0.034, z_fl + 1.52), (hx, y_up_face + d * 0.034, z_fl + 1.66), 0.007, "HV_Chrome", segs=6)
 
 
 def add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x0, x1, y0, y1, z_fl, z_ceil):
-    """Modern tiled Hi Vine apartment bathroom w/ TRUE 3D hollow porcelain vanity sink, mirror, toilet & glass shower."""
-    mb_bath.box(x0 + 0.04, x1 - 0.04, y0 + 0.04, y1 - 0.04, z_fl + 0.008, z_fl + 0.018, "HV_Tile_Bath")
+    """Modern tiled Hi Vine apartment bathroom w/ full-coverage floor tile, TRUE 3D hollow vanity sink, mirror, toilet, towel bar & glass shower."""
+    mb_bath.box(x0 + 0.008, x1 - 0.008, y0 + 0.008, y1 - 0.008, z_fl + 0.013, z_fl + 0.022, "HV_Tile_Bath", skip=("B",))
     vy0, vy1 = y0 + 0.16, min(y0 + 1.38, y1 - 0.85)
     vm = 0.5 * (vy0 + vy1)
-    mb_bath.box(x0 + 0.06, x0 + 0.58, vy0, vy1, z_fl + 0.02, z_fl + 0.82, "HV_Wood_Espresso")
+    mb_bath.box(x0 + 0.06, x0 + 0.58, vy0, vy1, z_fl + 0.024, z_fl + 0.82, "HV_Wood_Espresso")
     mb_bath.box(x0 + 0.04, x0 + 0.18, vy0 - 0.02, vy1 + 0.02, z_fl + 0.826, z_fl + 0.864, "HV_Quartz_Light")
     mb_bath.box(x0 + 0.48, x0 + 0.62, vy0 - 0.02, vy1 + 0.02, z_fl + 0.826, z_fl + 0.864, "HV_Quartz_Light")
     mb_bath.box(x0 + 0.18, x0 + 0.48, vy0 - 0.02, vm - 0.22, z_fl + 0.826, z_fl + 0.864, "HV_Quartz_Light")
@@ -1998,14 +2209,22 @@ def add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x0, x1, y0, y1, z_fl, z_c
     mb_bath.quad((x0 + 0.082, vm - 0.38, z_fl + 1.10), (x0 + 0.082, vm + 0.38, z_fl + 1.10),
                  (x0 + 0.082, vm + 0.38, z_fl + 1.92), (x0 + 0.082, vm - 0.38, z_fl + 1.92), "HV_Mirror")
     mb_trim.box(x0 + 0.045, x0 + 0.14, vm - 0.26, vm + 0.26, z_fl + 2.02, z_fl + 2.12, "HV_Light_Glow")
-    mb_bath.box(x0 + 0.04, x1 - 0.04, y1 - 0.07, y1 - 0.04, z_fl + 0.02, z_ceil - 0.02, "HV_Subway_Tile")
-    mb_bath.box(x1 - 0.07, x1 - 0.04, y1 - 0.96, y1 - 0.08, z_fl + 0.02, z_ceil - 0.02, "HV_Subway_Tile")
-    mb_bath.box(x0 + 0.05, x1 - 0.05, y1 - 0.98, y1 - 0.90, z_fl + 0.02, z_fl + 0.10, "HV_Quartz_Light")
-    mb_glass.box(x0 + 0.08, x1 - 0.72, y1 - 0.95, y1 - 0.935, z_fl + 0.106, z_fl + 2.10, "HV_Glass_Shower")
-    mb_trim.tube((x1 - 0.08, y1 - 0.48, z_fl + 2.04), (x1 - 0.26, y1 - 0.48, z_fl + 2.10), 0.013, "HV_Chrome")
+    # Full-height subway tile enclosure cleanly reaching ceiling (0 dark ceiling sliver in int_p04 & 0 SAT!)
+    mb_bath.box(x0 + 0.012, x1 - 0.012, y1 - 0.045, y1 - 0.012, z_fl + 0.024, z_ceil - 0.004, "HV_Subway_Tile")
+    mb_bath.box(x1 - 0.045, x1 - 0.012, y1 - 0.96, y1 - 0.052, z_fl + 0.024, z_ceil - 0.004, "HV_Subway_Tile")
+    mb_bath.box(x0 + 0.015, x1 - 0.052, y1 - 0.98, y1 - 0.90, z_fl + 0.024, z_fl + 0.10, "HV_Quartz_Light")
+    mb_glass.box(x0 + 0.05, x1 - 0.72, y1 - 0.95, y1 - 0.935, z_fl + 0.106, z_fl + 2.10, "HV_Glass_Shower")
+    mb_trim.tube((x1 - 0.05, y1 - 0.48, z_fl + 2.04), (x1 - 0.26, y1 - 0.48, z_fl + 2.10), 0.013, "HV_Chrome")
     mb_trim.cyl(x1 - 0.27, y1 - 0.48, z_fl + 2.02, z_fl + 2.09, 0.065, 0.022, 12, "HV_Chrome")
+    # Chrome towel bar + folded white bath towel on East bathroom wall (visible in int_p04!)
+    tb_y0, tb_y1 = max(y0 + 0.95, y1 - 1.65), min(y1 - 1.05, y0 + 1.55)
+    if tb_y1 - tb_y0 >= 0.40:
+        mb_trim.tube((x1 - 0.02, tb_y0, z_fl + 1.24), (x1 - 0.08, tb_y0, z_fl + 1.24), 0.012, "HV_Chrome", segs=6)
+        mb_trim.tube((x1 - 0.02, tb_y1, z_fl + 1.24), (x1 - 0.08, tb_y1, z_fl + 1.24), 0.012, "HV_Chrome", segs=6)
+        mb_trim.tube((x1 - 0.08, tb_y0 - 0.02, z_fl + 1.24), (x1 - 0.08, tb_y1 + 0.02, z_fl + 1.24), 0.010, "HV_Chrome", segs=6)
+        mb_bath.box(x1 - 0.10, x1 - 0.055, tb_y0 + 0.08, tb_y1 - 0.08, z_fl + 0.76, z_fl + 1.25, "HV_Fabric_Cream")
     ty = y0 + 0.55
-    mb_bath.cyl(x1 - 0.36, ty, z_fl + 0.02, z_fl + 0.38, 0.13, 0.16, 12, "HV_Porcelain")
+    mb_bath.cyl(x1 - 0.36, ty, z_fl + 0.024, z_fl + 0.38, 0.13, 0.16, 12, "HV_Porcelain")
     mb_bath.ellipsoid(x1 - 0.40, ty, z_fl + 0.40, 0.20, 0.17, 0.055, "HV_Porcelain", segs=12, rings=5)
     mb_bath.box(x1 - 0.24, x1 - 0.06, ty - 0.20, ty + 0.20, z_fl + 0.40, z_fl + 0.78, "HV_Porcelain")
 
@@ -2032,35 +2251,39 @@ def add_code_switchback_stairwell(mb_st, mb_trim, x0, x1, y0, y1, z_floors):
         mb_st.box(x0 + 0.18, x1 - 0.18, y_mid, y1 - 0.02, zm - 0.186, zm - 0.170, "HV_Ceiling_White")
         mb_st.box(x0 + 0.02, x0 + 0.175, y_mid + 0.15, y1 - 0.02, zm - 0.16, zm, "HV_Concrete_Podium")
         mb_st.box(x1 - 0.175, x1 - 0.02, y_mid + 0.15, y1 - 0.02, zm - 0.16, zm, "HV_Concrete_Podium")
-        # Flight 1 (West: x0+0.04..xm-0.06, going North from y_bot@za UP to y_mid@zm)
+        # Flight 1 (West: x0+0.04..xm-0.06, going North from y_bot@za UP to y_mid@zm) w/ SOLID 3D sloped concrete waist soffit!
         n_st = 9
         for s in range(n_st):
             t0, t1 = s / n_st, (s + 1) / n_st
             mb_st.box(x0 + 0.04, xm - 0.06, y_bot + t0 * run_len, y_bot + t1 * run_len,
                       za + t0 * (zm - za), za + t1 * (zm - za), "HV_Concrete_Podium")
-        mb_st.quad((x0 + 0.04, y_bot, max(0.006, za - 0.24)), (xm - 0.06, y_bot, max(0.006, za - 0.24)),
-                   (xm - 0.06, y_mid, zm - 0.24), (x0 + 0.04, y_mid, zm - 0.24), "HV_Ceiling_White")
-        # Flight 2 (East: xm+0.06..x1-0.04, going South from y_mid@zm UP to y_bot@zb)
+        mb_st.sloped_slab_y(x0 + 0.048, xm - 0.068, y_bot + 0.012, max(0.006, za - 0.24), max(0.025, za - 0.012),
+                            y_mid - 0.012, zm - 0.24, zm - 0.012, "HV_Ceiling_White")
+        # Flight 2 (East: xm+0.06..x1-0.04, going South from y_mid@zm UP to y_bot@zb) w/ SOLID 3D sloped concrete waist soffit (ZERO sawtooth!)
         for s in range(n_st):
             t0, t1 = s / n_st, (s + 1) / n_st
             mb_st.box(xm + 0.06, x1 - 0.04, y_mid - t1 * run_len, y_mid - t0 * run_len,
                       zm + t0 * (zb - zm), zm + t1 * (zb - zm), "HV_Concrete_Podium")
-        mb_st.quad((xm + 0.06, y_mid, zm - 0.24), (x1 - 0.04, y_mid, zm - 0.24),
-                   (x1 - 0.04, y_bot, zb - 0.24), (xm + 0.06, y_bot, zb - 0.24), "HV_Ceiling_White")
-        # Solid newels, continuous handrails & anchored iron balusters
-        for nx, ny, nz0 in [(xm - 0.055, y_bot, za), (xm - 0.055, y_mid, zm),
-                            (xm + 0.055, y_mid, zm), (xm + 0.055, y_bot, zb)]:
-            mb_trim.box(nx - 0.04, nx + 0.04, ny - 0.04, ny + 0.04, nz0 + 0.008, nz0 + 1.02, "HV_Metal_Charcoal")
-        mb_trim.tube((xm - 0.055, y_bot + 0.045, za + 0.96), (xm - 0.055, y_mid - 0.045, zm + 0.96), 0.024, "HV_Wood_Oak")
-        mb_trim.tube((xm + 0.055, y_mid - 0.045, zm + 0.96), (xm + 0.055, y_bot + 0.045, zb + 0.96), 0.024, "HV_Wood_Oak")
+        mb_st.sloped_slab_y(xm + 0.068, x1 - 0.048, y_mid - 0.012, zm - 0.24, zm - 0.012,
+                            y_bot + 0.012, zb - 0.24, zb - 0.012, "HV_Ceiling_White")
+        # Solid newels, continuous handrails & iron balusters ANCHORED CLEANLY ONTO stair treads/stringers (ZERO hanging balusters!)
+        x_r1, x_r2 = xm - 0.11, xm + 0.11
+        for nx, ny, nz0 in [(x_r1, y_bot, za), (x_r1, y_mid, zm),
+                            (x_r2, y_mid, zm), (x_r2, y_bot, zb)]:
+            mb_trim.box(nx - 0.035, nx + 0.035, ny - 0.035, ny + 0.035, nz0 + 0.008, nz0 + 1.02, "HV_Metal_Charcoal")
+        mb_trim.tube((x_r1, y_bot + 0.04, za + 0.96), (x_r1, y_mid - 0.04, zm + 0.96), 0.024, "HV_Wood_Oak")
+        mb_trim.tube((x_r2, y_mid - 0.04, zm + 0.96), (x_r2, y_bot + 0.04, zb + 0.96), 0.024, "HV_Wood_Oak")
         for ib in range(1, 13):
             fr = ib / 13.0
-            mb_trim.cyl(xm - 0.055, y_bot + fr * run_len, za + fr * (zm - za), za + fr * (zm - za) + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
-            mb_trim.cyl(xm + 0.055, y_mid - fr * run_len, zm + fr * (zb - zm), zm + fr * (zb - zm) + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
+            s_idx = min(n_st - 1, int(fr * n_st))
+            z_step1 = za + ((s_idx + 1) / n_st) * (zm - za)
+            z_step2 = zm + ((s_idx + 1) / n_st) * (zb - zm)
+            mb_trim.cyl(x_r1, y_bot + fr * run_len, z_step1 - 0.01, za + fr * (zm - za) + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
+            mb_trim.cyl(x_r2, y_mid - fr * run_len, z_step2 - 0.01, zm + fr * (zb - zm) + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
         # Upper landing safety guardrail guarding Flight 1 drop-off at y_bot!
-        mb_trim.box(x0 + 0.05, xm - 0.11, y_bot - 0.03, y_bot + 0.03, zb + 0.94, zb + 1.00, "HV_Wood_Oak")
+        mb_trim.box(x0 + 0.05, x_r1 - 0.045, y_bot - 0.03, y_bot + 0.03, zb + 0.94, zb + 1.00, "HV_Wood_Oak")
         for ib in range(1, 9):
-            bx = x0 + 0.06 + (xm - x0 - 0.12) * ib / 9.0
+            bx = x0 + 0.06 + (x_r1 - x0 - 0.12) * ib / 9.0
             mb_trim.cyl(bx, y_bot, zb + 0.008, zb + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
 
 
@@ -2126,17 +2349,19 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
     # =========================================================================
     # NW Stairwell Shaft: X in [482.78, 488.35], Y in [-96.15, -90.40] (arrival landing Y in [-96.15, -95.00]!)
     # SE Stairwell Shaft: X in [514.20, 518.40], Y in [-159.20, -152.60] (arrival landing Y in [-159.20, -158.05]!)
-    # F1 Slabs & Ceilings (strictly disjoint plan rectangles -> 0 SAT!)
+    # F1 Slabs & Ceilings (strictly disjoint plan rectangles -> 0 SAT, incl. North Wiggins stepped alcove!)
     emit_slab_ceil(xw_a, xe_w, Y_REC_N, yn_n, Z_F1, Z_F1_CEIL, "HV_Wood_Floor", skip_sides=("S",))
+    emit_slab_ceil(X_NW_E + 0.02, X_N_STEP - WALL_T - 0.01, yn_n, Y_N_OUT - WALL_T - 0.01, Z_F1, Z_F1_CEIL, "HV_Wood_Floor", skip_sides=("S",))
     emit_slab_ceil(xw_r, xe_w, Y_REC_S, Y_REC_N, Z_F1, Z_F1_CEIL, "HV_Wood_Floor", skip_sides=("N", "S"))
     emit_slab_ceil(xw_a, xe_w, -160.20, Y_REC_S, Z_F1, Z_F1_CEIL, "HV_Kitchen_Floor", skip_sides=("N", "S"))
-    # Corner column notches for SW 6F Glass Tower so 1F-5F slabs & ceilings are 100% airtight edge-to-edge with 0 SAT!
+    # Corner column notches for SW 6F Glass Tower + seamless threshold bridge (0 ceiling/floor holes in int_01 & int_05!)
     SW_COL_NOTCHES = [
         (X_SW_W - 0.02, X_SW_W + 0.37, Y_SW_S - 0.02, Y_SW_S + 0.37),
         (X_SW_E - 0.37, X_SW_E + 0.02, Y_SW_S - 0.02, Y_SW_S + 0.37),
         (X_SW_W - 0.02, X_SW_W + 0.37, Y_SW_CUT_N - 0.37, Y_SW_CUT_N + 0.02),
     ]
     emit_slab_ceil(xw_a, X_SW_W - 0.01, Y_SW_CUT_N + WALL_T, -160.20, Z_F1, Z_F1_CEIL, "HV_Kitchen_Floor", skip_sides=("N", "E"))
+    emit_slab_ceil(X_SW_W - 0.005, X_SW_W + 0.245, Y_SW_CUT_N + 0.03, -160.20, Z_F1, Z_F1_CEIL, "HV_Wood_Floor", skip_sides=("W", "E", "N", "S"))
     emit_slab_ceil(X_SW_W + 0.25, X_SW_E, Y_SW_S + 0.25, -160.20, Z_F1, Z_F1_CEIL, "HV_Wood_Floor", skip_sides=("W", "E", "N"), notches=SW_COL_NOTCHES)
     emit_slab_ceil(X_SW_E, 513.66, ys_s, -160.20, Z_F1, Z_F1_CEIL, "HV_Tile_Lobby", skip_sides=("W", "E", "N"))
     emit_slab_ceil(513.66, xe_s, -168.84, -160.20, Z_F1, Z_F1_CEIL, "HV_Tile_Lobby", skip_sides=("W", "N"))
@@ -2146,6 +2371,7 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
     # F2..F5 Slabs & Ceilings (strictly disjoint & notched cleanly around balconies & stair shafts -> 0 SAT!)
     for fi, zf, zc in FLOOR_FLOORS:
         emit_slab_ceil(X_NW_E + 0.02, xe_w, Y_NW_S, yn_n, zf, zc, "HV_Wood_Floor", skip_sides=("S",))
+        emit_slab_ceil(X_NW_E + 0.02, X_N_STEP - WALL_T - 0.01, yn_n, Y_N_OUT - WALL_T - 0.01, zf, zc, "HV_Wood_Floor", skip_sides=("S",))
         emit_slab_ceil(xw_a + 0.02, X_NW_E - 0.19, Y_NW_S + 0.11, -94.95, zf, zc, "HV_Carpet_Corr", skip_sides=("E", "S"))
         emit_slab_ceil(xw_a, 491.10, Y_REC_N, Y_NW_S, zf, zc, "HV_Wood_Floor", skip_sides=("E", "S", "N"), notches=BAL_NOTCHES)
         emit_slab_ceil(491.10, 493.30, Y_REC_N, Y_NW_S, zf, zc, "HV_Carpet_Corr", skip_sides=("W", "E", "S", "N"))
@@ -2160,6 +2386,7 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
         emit_slab_ceil(493.30, xe_w, -160.20, Y_REC_S, zf, zc, "HV_Wood_Floor", skip_sides=("W", "S", "N"))
 
         emit_slab_ceil(xw_a, X_SW_W - 0.01, Y_SW_CUT_N + WALL_T, -160.20, zf, zc, "HV_Wood_Floor", skip_sides=("N", "E"))
+        emit_slab_ceil(X_SW_W - 0.005, X_SW_W + 0.245, Y_SW_CUT_N + 0.03, -160.20, zf, zc, "HV_Wood_Floor", skip_sides=("W", "E", "N", "S"))
         emit_slab_ceil(X_SW_W + 0.25, X_SW_E, Y_SW_S + 0.25, -160.20, zf, zc, "HV_Wood_Floor", skip_sides=("W", "E", "N"), notches=SW_COL_NOTCHES)
 
         emit_slab_ceil(X_SW_E, 513.66, ys_s, -162.40, zf, zc, "HV_Wood_Floor", skip_sides=("W", "E", "N"), notches=BAL_NOTCHES)
@@ -2172,41 +2399,67 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
         if fi >= 3:
             emit_slab_ceil(518.58, xe_top, -159.30, yn_s, zf, zc, "HV_Wood_Floor", skip_sides=("S",))
 
-    # F6 SW Corner Glass Penthouse Sky Lounge Slab & Airtight Ceiling!
+    # F6 SW Corner Glass Penthouse Sky Lounge Slab, Airtight Ceiling & Connected 6F Elevator/Stair Vestibule!
     emit_slab_ceil(X_SW_W + 0.37, X_SW_E - 0.37, Y_SW_S + 0.37, -160.57, Z_F6, Z_F6_CEIL, "HV_Wood_Floor")
+    emit_slab_ceil(491.40 + WALL_T + 0.02, X_SW_E - WALL_T - 0.02, -160.14, -155.80 - WALL_T - 0.02, Z_F6, Z_F6_CEIL, "HV_Tile_Lobby",
+                   notches=[(491.78, 492.32, -159.42, -156.78)])
+    # 6F Elevator Overrun Portal + 5F->6F Enclosed Access Stair Flight inside the 6F Vestibule (visible in plan_f6 & int_10!)
+    mb_trim.box(492.30, 492.38, -156.34, -156.18, Z_F6 + 0.008, Z_F6 + 2.24, "HV_Metal_Charcoal")
+    mb_trim.box(493.50, 493.58, -156.34, -156.18, Z_F6 + 0.008, Z_F6 + 2.24, "HV_Metal_Charcoal")
+    mb_trim.box(492.38, 493.50, -156.34, -156.18, Z_F6 + 2.17, Z_F6 + 2.24, "HV_Metal_Charcoal")
+    mb_trim.box(492.39, 492.93, -156.29, -156.22, Z_F6 + 0.012, Z_F6 + 2.16, "HV_Stainless")
+    mb_trim.box(492.95, 493.49, -156.29, -156.22, Z_F6 + 0.012, Z_F6 + 2.16, "HV_Stainless")
+    mb_trim.box(493.64, 493.74, -156.36, -156.33, Z_F6 + 1.05, Z_F6 + 1.25, "HV_Brass")
+    # Stair access steps + guardrail inside West side of 6F Vestibule connecting down to 5F corridor
+    for s6 in range(10):
+        t0, t1 = s6 / 10.0, (s6 + 1) / 10.0
+        mb_stair.box(491.80, 492.30, -159.40 + t0 * 2.6, -159.40 + t1 * 2.6, Z_F5 + t0 * (Z_F6 - 0.012 - Z_F5), Z_F5 + t1 * (Z_F6 - 0.012 - Z_F5), "HV_Concrete_Podium")
+    mb_trim.box(492.30, 492.36, -159.45, -156.75, Z_F6 + 0.94, Z_F6 + 1.00, "HV_Wood_Oak")
+    for ib6 in range(8):
+        mb_trim.cyl(492.33, -159.35 + ib6 * 0.36, Z_F6 + 0.008, Z_F6 + 0.94, 0.010, 0.010, 6, "HV_Metal_Charcoal")
+    add_ceiling_drum(mb_lum, 492.90, -158.0, Z_F6_CEIL, 0.16)
+    add_light(col, root, "L_SkyVestibule_F6", 492.90, -158.0, Z_F6_CEIL - 0.18, 120.0, 1.4, 1.4)
 
     # =========================================================================
     # 2. TWIN CODE-COMPLIANT ENCLOSED SWITCHBACK STAIRWELLS (NW 6-Story Tower & SE 5-Story Core!)
     # =========================================================================
-    # NW Stairwell inside Silver ACM Tower (X in [482.80, 488.20], Y in [-96.10, -90.42], F1->F5!)
     add_code_switchback_stairwell(mb_stair, mb_trim, 482.85, 488.15, -96.10, -90.45, [Z_F1, Z_F2, Z_F3, Z_F4, Z_F5])
-    # Seal NW stairwell East & South partition walls cleanly disjoint at corners & below roof -> 0 SAT!
     nw_e_doors = [(-95.85, -94.90, zf, zf + 2.20) for _, zf, _ in [(1, Z_F1, Z_F1_CEIL)] + FLOOR_FLOORS]
     mb_part.wall_with_openings("Y", X_NW_E, Y_NW_S + 0.10, Y_N_OUT - WALL_T - 0.02, Z_F1, Z_ROOF - 0.16, 0.18, nw_e_doors, "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=+1)
     mb_part.box(xw_a + 0.02, X_NW_E - 0.19, Y_NW_S - 0.09, Y_NW_S + 0.09, Z_F1, Z_ROOF - 0.16, "HV_Drywall_Warm")
     mb_part.box(xw_a + 0.02, X_NW_E - 0.19, Y_NW_S + 0.10, Y_N_OUT - WALL_T - 0.02, 18.80, 18.85, "HV_Ceiling_White")
+    # Place stairwell luminaires cleanly on South arrival landing ceiling & West wall (ZERO baluster collision in int_09!)
     for fi_s, zf_s, zc_s in [(1, Z_F1, Z_F1_CEIL)] + FLOOR_FLOORS:
-        add_ceiling_drum(mb_lum, 485.5, -93.2, zc_s, 0.16, cool=True)
-        add_light(col, root, f"L_NWStair_F{fi_s}", 485.5, -93.2, zc_s - 0.16, 120.0, 0.9, 0.9, color=(1.0, 0.97, 0.92))
+        add_ceiling_drum(mb_lum, 484.2, -95.45, zc_s, 0.15, cool=True)
+        add_light(col, root, f"L_NWStair_F{fi_s}", 484.4, -95.2, zc_s - 0.18, 125.0, 0.9, 0.9, color=(1.0, 0.97, 0.92))
+        add_light(col, root, f"L_NWStairMid_F{fi_s}", 485.5, -91.2, zf_s + 2.45, 75.0, 0.9, 0.8, color=(1.0, 0.97, 0.92))
 
-    # SE Stairwell (cleanly disjoint partition corners & below roof -> 0 SAT!)
     add_code_switchback_stairwell(mb_stair, mb_trim, 514.28, 518.35, -159.15, -152.65, [Z_F1, Z_F2, Z_F3, Z_F4, Z_F5])
     se_w_doors = [(-159.0, -158.05, zf, zf + 2.20) for _, zf, _ in [(1, Z_F1, Z_F1_CEIL)] + FLOOR_FLOORS]
     mb_part.wall_with_openings("Y", 514.05, -159.10, yn_s - 0.02, Z_F1, Z_ROOF - 0.16, 0.18, se_w_doors, "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=-1)
     mb_part.box(514.05, 518.36, -159.29, -159.11, Z_F1, Z_ROOF - 0.16, "HV_Drywall_Warm")
     mb_part.box(518.38, 518.56, -159.10, yn_s - 0.02, Z_F1, Z_ROOF - 0.16, "HV_Drywall_Warm")
     for fi_s, zf_s, zc_s in [(1, Z_F1, Z_F1_CEIL)] + FLOOR_FLOORS:
-        add_ceiling_drum(mb_lum, 516.3, -155.8, zc_s, 0.16, cool=True)
-        add_light(col, root, f"L_SEStair_F{fi_s}", 516.3, -155.8, zc_s - 0.16, 70.0, 0.9, 0.9, color=(1.0, 0.97, 0.92))
+        add_ceiling_drum(mb_lum, 515.4, -158.5, zc_s, 0.15, cool=True)
+        add_light(col, root, f"L_SEStair_F{fi_s}", 515.6, -158.3, zc_s - 0.18, 110.0, 0.9, 0.9, color=(1.0, 0.97, 0.92))
 
     # =========================================================================
     # 3. LEVEL 1 CHAUNCEY VILLAGE RETAIL SUITES, JAVA HOUSE, WEIDA LEASING LOBBY & GARAGE!
     # =========================================================================
-    # Partition walls separating the 5 ground-floor retail suites & Weida Leasing Office (0 corner SAT!)
+    # Full-height drywall demising partition walls cleanly separating ALL 4 retail suites & Weida Leasing Lobby (0 gaps!)
     for py in (-111.6, -127.4, -148.0, -160.2):
         mb_part.box((xw_r + 0.02) if py == -148.0 else (xw_a + 0.02), xe_w - 0.02, py - 0.09, py + 0.09, Z_F1, Z_F1_CEIL, "HV_Drywall_Warm")
+    # Critical N-S demising wall separating HotBox Pizza (West) from Weida Leasing Lobby & Elevators (East) -> fixes int_p03!
+    mb_part.box(496.45, 496.65, -160.10, -148.10, Z_F1, Z_F1_CEIL, "HV_Drywall_Warm")
     mb_part.wall_with_openings("Y", 494.45, ys_s + 0.02, -160.30, Z_F1, Z_F1_CEIL, 0.18,
                                [(-162.8, -161.4, Z_F1, Z_F1 + 2.30)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=+1)
+    # 3-sided white architectural casing strictly inside Java House -> Weida Lobby doorway reveal (0 SAT & fixes int_01!)
+    mb_trim.box(494.25, 494.47, -162.792, -162.740, Z_F1 + 0.008, Z_F1 + 2.245, "HV_Trim_White")
+    mb_trim.box(494.25, 494.47, -161.460, -161.408, Z_F1 + 0.008, Z_F1 + 2.245, "HV_Trim_White")
+    mb_trim.box(494.25, 494.47, -162.792, -161.408, Z_F1 + 2.250, Z_F1 + 2.292, "HV_Trim_White")
+    # Continuous white baseboards inside Java House along East partition wall (split cleanly around doorway!)
+    mb_trim.box(494.24, 494.265, ys_s + 0.06, -162.88, Z_F1 + 0.008, Z_F1 + 0.12, "HV_Trim_White")
+    mb_trim.box(494.24, 494.265, -161.32, -160.48, Z_F1 + 0.008, Z_F1 + 0.12, "HV_Trim_White")
 
     # --- A. JAVA HOUSE CORNER CAFÉ (SW Corner: X in [488.2..494.3], Y in [-169.4..-160.3]) ---
     # Warm espresso wood-slat accent back wall + backlit Java House Menu Board!
@@ -2252,11 +2505,17 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
     for mx in (502.7, 505.1):
         mb_retail.cyl(mx, -163.55, Z_F1 + 1.108, Z_F1 + 1.24, 0.025, 0.025, 8, "HV_Metal_Charcoal")
         mb_retail.box(mx - 0.28, mx + 0.28, -163.59, -163.53, Z_F1 + 1.245, Z_F1 + 1.56, "HV_Metal_Charcoal")
-    # Potted decorative lobby planters flanking the navy accent wall + framed campus art on West wall!
+    # Multi-frond potted parlor palms flanking the navy accent wall (NO lollipop spheres!) + framed campus art!
     for px in (499.6, 508.2):
         mb_retail.cyl(px, -160.85, Z_F1 + 0.01, Z_F1 + 0.56, 0.24, 0.30, 14, "HV_Porcelain")
-        mb_retail.cyl(px, -160.85, Z_F1 + 0.565, Z_F1 + 1.08, 0.032, 0.024, 8, "HV_Wood_Espresso")
-        mb_retail.ellipsoid(px, -160.85, Z_F1 + 1.22, 0.34, 0.32, 0.36, "HV_Shrub_Mid", segs=14, rings=6)
+        mb_retail.cyl(px, -160.85, Z_F1 + 0.52, Z_F1 + 0.57, 0.27, 0.27, 12, "HV_Mulch")
+        for fa in range(7):
+            ang = fa * (2.0 * math.pi / 7.0)
+            ca, sa = math.cos(ang), math.sin(ang)
+            h_f = 1.05 + 0.28 * (fa % 3)
+            mb_retail.tube((px, -160.85, Z_F1 + 0.56), (px + ca * 0.26, -160.85 + sa * 0.26, Z_F1 + h_f), 0.014, "HV_Wood_Espresso", segs=6)
+            mb_retail.ellipsoid(px + ca * 0.30, -160.85 + sa * 0.30, Z_F1 + h_f + 0.06, 0.20, 0.11, 0.065,
+                                "HV_Shrub_Dark" if fa % 2 == 0 else "HV_Shrub_Mid", segs=10, rings=4, ang_deg=math.degrees(ang))
     add_framed_art(mb_art, "X", -160.58, 497.4, Z_F1 + 1.85, 1.35, 0.92, -1, "HV_Art_Campus_Mat")
     # Navy feature accent wall behind leasing desk carrying framed `WEIDA APARTMENTS` sign!
     mb_part.box(500.4, 507.4, -160.6, -160.38, Z_F1, Z_F1_CEIL, "HV_Accent_Navy")
@@ -2272,10 +2531,19 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
     for lx in (497.8, 498.8):
         for ly in (-166.7, -166.0):
             mb_retail.cyl(lx, ly, Z_F1 + 0.01, Z_F1 + 0.42, 0.02, 0.02, 8, "HV_Metal_Charcoal")
-    # Mailroom & Electronic Parcel Lockers + Twin Brushed-Steel Elevators in North-East Lobby Alcove (Y in [-160.2..-152.7])!
+    # Articulated Electronic Parcel Locker Bank (compartment grid doors + illuminated blue touchscreen kiosk!)
     mb_retail.box(508.4, 513.2, -159.8, -159.1, Z_F1 + 0.01, Z_F1 + 2.05, "HV_Alum_Bright")
-    for bx in (509.2, 510.4, 511.6, 512.8):
-        mb_trim.box(bx - 0.015, bx + 0.015, -159.83, -159.805, Z_F1 + 0.06, Z_F1 + 2.00, "HV_Metal_Charcoal")
+    for ci_l in range(4):
+        lx0 = 508.50 + ci_l * 1.18
+        lx1 = lx0 + 1.08
+        for ri_l in range(5):
+            lz0 = Z_F1 + 0.12 + ri_l * 0.37
+            lz1 = lz0 + 0.32
+            if ci_l == 1 and ri_l == 3:
+                mb_trim.box(lx0 + 0.12, lx1 - 0.12, -159.835, -159.808, lz0 + 0.02, lz1 - 0.02, "HV_Kiosk_Blue")
+            else:
+                mb_trim.box(lx0, lx1, -159.825, -159.808, lz0, lz1, "HV_Stainless")
+                mb_trim.box(lx1 - 0.09, lx1 - 0.05, -159.838, -159.827, 0.5 * (lz0 + lz1) - 0.04, 0.5 * (lz0 + lz1) + 0.04, "HV_Metal_Charcoal")
     # Twin Brushed-Steel Elevators along North-West Lobby Core (clean 10mm clearances -> 0 SAT!)
     for fi_e, zf_e, zc_e in [(1, Z_F1, Z_F1_CEIL)] + FLOOR_FLOORS:
         for ex in (497.4, 499.8):
@@ -2289,31 +2557,71 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
         add_linear_pendant(mb_lum, lx, ly, Z_F1_CEIL, 2.2, 0.42, "X")
         add_light(col, root, f"L_Lobby_{lx:.0f}_{abs(ly):.0f}", lx, ly, Z_F1_CEIL - 0.50, 155.0, 2.2, 1.8)
 
-    # --- C. WEST VINE ST. RETAIL SUITES (HotBox Pizza, AJ's Burgers, everbowl, Village Bottle Shoppe!) ---
-    # 1) HotBox Pizza (Y in [-160.0..-148.2]): Pizza counter, stainless brick oven, booths & tables!
-    mb_retail.box(491.5, 496.5, -156.5, -155.6, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Accent_BrickRed")
-    mb_retail.box(491.4, 496.6, -156.6, -155.5, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Stainless")
-    mb_retail.box(496.8, 500.4, -157.5, -154.5, Z_F1 + 0.01, Z_F1 + 1.85, "HV_Stainless")  # Deck pizza ovens
-    for ty in (-151.0, -154.5, -158.0):
-        mb_retail.box(485.0, 487.4, ty - 0.55, ty + 0.55, Z_F1 + 0.72, Z_F1 + 0.76, "HV_Wood_Oak")
-        mb_retail.cyl(486.2, ty, Z_F1 + 0.01, Z_F1 + 0.04, 0.26, 0.26, 12, "HV_Metal_Charcoal")
-        mb_retail.cyl(486.2, ty, Z_F1 + 0.048, Z_F1 + 0.72, 0.05, 0.05, 10, "HV_Metal_Charcoal")
-        add_contoured_chair(mb_retail, 485.6, ty - 0.80, Z_F1, 0.0, "HV_Leather_Charcoal")
-        add_contoured_chair(mb_retail, 485.6, ty + 0.80, Z_F1, 180.0, "HV_Leather_Charcoal")
-    add_light(col, root, "L_HotBox", 491.0, -154.0, Z_F1_CEIL - 0.25, 220.0, 3.0, 3.0)
-    # 2) AJ's Burgers Beer Beef (Y in [-147.8..-127.6]): Long Walnut Pub Bar, Draft Taps, Stocked Back-Bar, Sports TVs & Bright Pendants!
+    # --- C. WEST VINE ST. RETAIL SUITES (ALL Partitioned, Brightly Fixture-Lit & Richly Merchandised!) ---
+    # 1) HotBox Pizza (X in [482.8..496.4], Y in [-160.0..-148.1]): Articulated Double-Deck Ovens, Canopy Hood, Menu Board, Order Counter & Booths!
+    mb_retail.box(491.5, 492.4, -158.2, -150.8, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Accent_BrickRed")
+    mb_retail.box(491.4, 492.5, -158.3, -150.7, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Stainless")
+    # Glass pizza-slice warmer + POS terminal + stacked pizza boxes on counter!
+    mb_glass.box(491.45, 491.47, -156.5, -155.1, Z_F1 + 1.03, Z_F1 + 1.50, "HV_Glass_Shower")
+    mb_retail.box(491.46, 492.20, -156.5, -155.1, Z_F1 + 1.505, Z_F1 + 1.53, "HV_Stainless")
+    mb_retail.box(491.7, 492.2, -153.6, -152.9, Z_F1 + 1.026, Z_F1 + 1.38, "HV_Metal_Charcoal")
+    mb_retail.box(491.68, 491.70, -153.55, -152.95, Z_F1 + 1.08, Z_F1 + 1.34, "HV_Kiosk_Blue")
+    for pbi in range(5):
+        mb_retail.box(491.6, 492.2, -152.2, -151.6, Z_F1 + 1.026 + pbi * 0.055, Z_F1 + 1.072 + pbi * 0.055, "HV_Trim_White")
+    # Articulated Commercial Double-Deck Stainless Pizza Ovens + Glowing Chambers + Exhaust Canopy Hood (100% clear of menu board!)
+    mb_retail.box(494.6, 496.3, -158.6, -152.8, Z_F1 + 0.01, Z_F1 + 1.72, "HV_Stainless")
+    for oy in (-157.2, -154.2):
+        for oz in (Z_F1 + 0.72, Z_F1 + 1.24):
+            mb_retail.box(494.55, 494.59, oy - 0.72, oy + 0.72, oz, oz + 0.34, "HV_Metal_Charcoal")
+            mb_retail.box(494.52, 494.54, oy - 0.56, oy + 0.56, oz + 0.06, oz + 0.24, "HV_Oven_Glow")
+            mb_trim.tube((494.46, oy - 0.52, oz + 0.30), (494.46, oy + 0.52, oz + 0.30), 0.012, "HV_Chrome", segs=8)
+    mb_retail.box(494.4, 496.35, -158.8, -152.6, Z_F1 + 2.15, Z_F1 + 2.75, "HV_Stainless")  # Exhaust canopy hood
+    mb_retail.box(495.2, 496.1, -156.2, -155.0, Z_F1 + 2.76, Z_F1_CEIL - 0.02, "HV_Stainless")  # Hood riser duct
+    # Backlit HotBox Pizza Menu Board cleanly 1.8m North of exhaust hood w/ true left-to-right -X orientation!
+    mb_art.quad((496.38, -148.3, Z_F1 + 1.80), (496.38, -150.8, Z_F1 + 1.80),
+                (496.38, -150.8, Z_F1 + 3.05), (496.38, -148.3, Z_F1 + 3.05),
+                "HV_Menu_HotBox_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    for ty in (-150.8, -154.2, -157.6):
+        mb_retail.box(485.2, 487.6, ty - 0.55, ty + 0.55, Z_F1 + 0.72, Z_F1 + 0.76, "HV_Wood_Oak")
+        mb_retail.cyl(486.4, ty, Z_F1 + 0.01, Z_F1 + 0.04, 0.26, 0.26, 12, "HV_Metal_Charcoal")
+        mb_retail.cyl(486.4, ty, Z_F1 + 0.048, Z_F1 + 0.72, 0.05, 0.05, 10, "HV_Metal_Charcoal")
+        add_contoured_chair(mb_retail, 485.8, ty - 0.80, Z_F1, 0.0, "HV_Leather_Charcoal")
+        add_contoured_chair(mb_retail, 485.8, ty + 0.80, Z_F1, 180.0, "HV_Leather_Charcoal")
+    # 4 Physical Suspended Linear Pendants + 3 Bright Native AREA Lights in HotBox Pizza!
+    for ly_hb in (-157.0, -151.4):
+        add_linear_pendant(mb_lum, 487.5, ly_hb, Z_F1_CEIL, 2.4, 0.55, "Y")
+        add_linear_pendant(mb_lum, 492.6, ly_hb, Z_F1_CEIL, 2.4, 0.55, "Y")
+    add_light(col, root, "L_HotBox_S", 489.8, -157.0, Z_F1_CEIL - 0.62, 240.0, 3.2, 2.8)
+    add_light(col, root, "L_HotBox_N", 489.8, -151.4, Z_F1_CEIL - 0.62, 240.0, 3.2, 2.8)
+    add_light(col, root, "L_HotBox_Kit", 494.0, -154.2, Z_F1_CEIL - 0.45, 180.0, 2.0, 3.0)
+    mb_trim.box(496.42, 496.445, -160.05, -148.15, Z_F1 + 0.008, Z_F1 + 0.12, "HV_Trim_White")
+
+    # 2) AJ's Burgers Beer Beef (Y in [-147.8..-127.6]): T-Shaped 5-Tap Draft Towers, Stocked Back-Bar Bottles, OLED TVs & Bright Pendants!
     mb_retail.box(492.5, 493.5, -144.5, -131.5, Z_F1 + 0.01, Z_F1 + 1.04, "HV_Wood_Walnut")
     mb_retail.box(492.3, 493.7, -144.6, -131.4, Z_F1 + 1.046, Z_F1 + 1.10, "HV_Granite_Dark")
     for ty_tap in (-140.5, -135.5):
-        mb_trim.box(492.85, 493.15, ty_tap - 0.32, ty_tap + 0.32, Z_F1 + 1.108, Z_F1 + 1.48, "HV_Chrome")
-    # Stocked back-bar bottle shelving & twin widescreen sports TVs along East pub wall!
+        # True T-shaped chrome draft-beer tower w/ twin pillars, crossbar & 5 curved tap faucets + wood handles!
+        mb_trim.cyl(493.0, ty_tap - 0.22, Z_F1 + 1.108, Z_F1 + 1.46, 0.032, 0.032, 10, "HV_Chrome")
+        mb_trim.cyl(493.0, ty_tap + 0.22, Z_F1 + 1.108, Z_F1 + 1.46, 0.032, 0.032, 10, "HV_Chrome")
+        mb_trim.box(492.95, 493.05, ty_tap - 0.34, ty_tap + 0.34, Z_F1 + 1.465, Z_F1 + 1.54, "HV_Chrome")
+        for ti in range(5):
+            fy_t = ty_tap - 0.26 + ti * 0.13
+            mb_trim.tube((492.95, fy_t, Z_F1 + 1.50), (492.84, fy_t, Z_F1 + 1.46), 0.008, "HV_Chrome", segs=6)
+            mb_trim.cyl(492.86, fy_t, Z_F1 + 1.51, Z_F1 + 1.66, 0.010, 0.014, 8, "HV_Wood_Espresso" if ti % 2 == 0 else "HV_Brass")
+    # Stocked back-bar bottle shelving + rows of varied liquor bottles & glassware + dark OLED sports TVs + framed art!
     mb_retail.box(495.8, 496.5, -144.2, -131.8, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Wood_Espresso")
     mb_retail.box(495.7, 496.55, -144.3, -131.7, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Granite_Dark")
-    for z_sh in (Z_F1 + 1.38, Z_F1 + 1.82):
+    bm_list = ["HV_Bottle_Green", "HV_Bottle_Amber", "HV_Bottle_Burgundy", "HV_Chrome"]
+    for s_idx, z_sh in enumerate((Z_F1 + 1.38, Z_F1 + 1.82)):
         mb_retail.box(496.05, 496.5, -143.8, -132.2, z_sh, z_sh + 0.04, "HV_Wood_Oak")
+        for bi in range(28):
+            by_b = -143.5 + bi * 0.40
+            mb_retail.cyl(496.26, by_b, z_sh + 0.046, z_sh + 0.24, 0.038, 0.036, 8, bm_list[(bi + s_idx) % 4])
+            mb_retail.cyl(496.26, by_b, z_sh + 0.244, z_sh + 0.33, 0.014, 0.012, 6, bm_list[(bi + s_idx) % 4])
     for tv_y in (-141.0, -135.0):
-        mb_retail.box(496.32, 496.46, tv_y - 0.95, tv_y + 0.95, Z_F1 + 2.05, Z_F1 + 3.05, "HV_Metal_Charcoal")
-        mb_retail.box(496.26, 496.31, tv_y - 0.88, tv_y + 0.88, Z_F1 + 2.12, Z_F1 + 2.98, "HV_Screen_Glow")
+        mb_retail.box(496.32, 496.46, tv_y - 0.95, tv_y + 0.95, Z_F1 + 2.22, Z_F1 + 3.22, "HV_Metal_Charcoal")
+        mb_retail.box(496.26, 496.31, tv_y - 0.88, tv_y + 0.88, Z_F1 + 2.29, Z_F1 + 3.15, "HV_Screen_Dark")
+    add_framed_art(mb_art, "X", -127.52, 489.5, Z_F1 + 2.05, 1.80, 1.15, -1, "HV_Art_Campus_Mat")
     for sy in (-143.0, -141.0, -139.0, -137.0, -135.0, -133.0):
         add_barstool(mb_retail, 491.7, sy, Z_F1, "HV_Leather_Cognac")
     for ty in (-144.0, -140.0, -136.0, -132.0):
@@ -2328,20 +2636,77 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
     add_light(col, root, "L_AJs_S", 490.5, -142.5, Z_F1_CEIL - 0.72, 260.0, 3.0, 2.8)
     add_light(col, root, "L_AJs_M", 490.5, -137.5, Z_F1_CEIL - 0.72, 260.0, 3.0, 2.8)
     add_light(col, root, "L_AJs_N", 490.5, -132.5, Z_F1_CEIL - 0.72, 260.0, 3.0, 2.8)
-    # 3) everbowl (Y in [-127.2..-111.8]): Bright White/Oak Craft Superfood Counter + Stools!
-    mb_retail.box(491.8, 492.8, -124.0, -115.0, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Wood_Oak")
-    mb_retail.box(491.7, 492.9, -124.1, -114.9, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Quartz_Light")
-    mb_glass.box(491.75, 491.77, -123.5, -115.5, Z_F1 + 1.03, Z_F1 + 1.48, "HV_Glass_Shower")
+
+    # 3) everbowl (Y in [-127.2..-111.8]): Cold-Well Topping Bar, Backlit Menu Board, POS, Blenders, 4 Pendants & Bright Lighting!
+    mb_retail.box(491.8, 492.8, -124.2, -114.8, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Wood_Oak")
+    mb_retail.box(491.7, 492.9, -124.3, -114.7, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Quartz_Light")
+    # Colorful superfood acai/berry/granola stainless cold-well pans behind glass sneeze guard + POS register!
+    top_mats = ["HV_Acai_Purple", "HV_Berry_Red", "HV_Fabric_Gold", "HV_Shrub_Mid", "HV_Fabric_Cream"]
+    for ti_e in range(10):
+        ty_e = -123.2 + ti_e * 0.62
+        mb_retail.box(491.88, 492.62, ty_e - 0.24, ty_e + 0.24, Z_F1 + 1.026, Z_F1 + 1.09, "HV_Stainless")
+        mb_retail.box(491.94, 492.56, ty_e - 0.18, ty_e + 0.18, Z_F1 + 1.095, Z_F1 + 1.12, top_mats[ti_e % 5])
+    mb_glass.box(491.75, 491.77, -123.6, -116.8, Z_F1 + 1.03, Z_F1 + 1.48, "HV_Glass_Shower")
+    mb_retail.box(492.0, 492.5, -116.2, -115.5, Z_F1 + 1.026, Z_F1 + 1.38, "HV_Metal_Charcoal")
+    mb_retail.box(491.97, 491.99, -116.15, -115.55, Z_F1 + 1.08, Z_F1 + 1.34, "HV_Kiosk_Blue")
+    # Back counter w/ stainless smoothie blenders, under-counter reach-in cooler & Backlit `everbowl` Menu Board!
+    mb_retail.box(495.4, 496.3, -124.0, -115.0, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Stainless")
+    mb_retail.box(495.35, 496.35, -124.05, -114.95, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Quartz_Light")
+    for by_bl in (-121.0, -119.5, -118.0):
+        mb_retail.cyl(495.8, by_bl, Z_F1 + 1.026, Z_F1 + 1.24, 0.085, 0.085, 10, "HV_Metal_Charcoal")
+        mb_glass.cyl(495.8, by_bl, Z_F1 + 1.246, Z_F1 + 1.54, 0.075, 0.095, 10, "HV_Glass_Shower")
+    mb_retail.box(496.35, 496.55, -124.5, -114.5, Z_F1 + 0.01, Z_F1_CEIL - 0.02, "HV_Wood_Oak")
+    mb_art.quad((496.33, -116.6, Z_F1 + 1.75), (496.33, -122.4, Z_F1 + 1.75),
+                (496.33, -122.4, Z_F1 + 3.05), (496.33, -116.6, Z_F1 + 3.05),
+                "HV_Menu_Everbowl_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
     for ty in (-123.0, -119.5, -116.0):
-        mb_retail.cyl(486.5, ty, Z_F1 + 0.01, Z_F1 + 0.72, 0.04, 0.04, 10, "HV_Metal_Charcoal")
+        mb_retail.cyl(486.5, ty, Z_F1 + 0.01, Z_F1 + 0.04, 0.25, 0.25, 12, "HV_Metal_Charcoal")
+        mb_retail.cyl(486.5, ty, Z_F1 + 0.048, Z_F1 + 0.72, 0.04, 0.04, 10, "HV_Metal_Charcoal")
         mb_retail.cyl(486.5, ty, Z_F1 + 0.726, Z_F1 + 0.77, 0.48, 0.48, 16, "HV_Wood_Oak")
         add_contoured_chair(mb_retail, 485.8, ty, Z_F1, -90.0, "HV_Fabric_Cream")
         add_contoured_chair(mb_retail, 487.2, ty, Z_F1, 90.0, "HV_Fabric_Cream")
-    add_light(col, root, "L_Everbowl", 490.5, -119.5, Z_F1_CEIL - 0.25, 185.0, 3.0, 3.0, color=(1.0, 0.97, 0.93))
-    # 4) Village Bottle Shoppe (Y in [-111.4..-96.4]): Stocked Gondola Aisles, Coolers & Checkout!
-    for gx in (487.5, 491.5, 495.5):
-        mb_retail.box(gx - 0.42, gx + 0.42, -109.0, -99.0, Z_F1 + 0.01, Z_F1 + 1.65, "HV_Wood_Walnut")
-    add_light(col, root, "L_BottleShoppe", 491.5, -104.0, Z_F1_CEIL - 0.25, 185.0, 3.2, 3.2, color=(1.0, 0.98, 0.94))
+    for ly_ev in (-122.5, -116.5):
+        add_linear_pendant(mb_lum, 487.5, ly_ev, Z_F1_CEIL, 2.4, 0.55, "Y")
+        add_linear_pendant(mb_lum, 492.4, ly_ev, Z_F1_CEIL, 2.4, 0.55, "Y")
+    add_light(col, root, "L_Everbowl_S", 490.0, -122.5, Z_F1_CEIL - 0.62, 240.0, 3.2, 2.8, color=(1.0, 0.97, 0.93))
+    add_light(col, root, "L_Everbowl_N", 490.0, -116.5, Z_F1_CEIL - 0.62, 240.0, 3.2, 2.8, color=(1.0, 0.97, 0.93))
+    add_light(col, root, "L_Everbowl_Bk", 494.5, -119.5, Z_F1_CEIL - 0.45, 190.0, 2.0, 3.2, color=(1.0, 0.97, 0.93))
+
+    # 4) Village Bottle Shoppe (Y in [-111.4..-96.4]): Open-Shelf Stocked Wine/Beer Gondolas, Backlit Glass-Door Coolers, Checkout & 6 LED Bars!
+    for g_idx, gx in enumerate((487.5, 491.5, 495.5)):
+        # Base plinth + slender center spine + 4 tiered open retail shelves stocked w/ colorful bottle clusters!
+        mb_retail.box(gx - 0.42, gx + 0.42, -108.8, -99.2, Z_F1 + 0.01, Z_F1 + 0.14, "HV_Metal_Charcoal")
+        mb_retail.box(gx - 0.04, gx + 0.04, -108.7, -99.3, Z_F1 + 0.146, Z_F1 + 1.62, "HV_Wood_Walnut")
+        for sh_i, z_sh in enumerate((Z_F1 + 0.48, Z_F1 + 0.86, Z_F1 + 1.24, Z_F1 + 1.62)):
+            mb_retail.box(gx - 0.40, gx - 0.05, -108.7, -99.3, z_sh, z_sh + 0.032, "HV_Wood_Oak")
+            mb_retail.box(gx + 0.05, gx + 0.40, -108.7, -99.3, z_sh, z_sh + 0.032, "HV_Wood_Oak")
+            for bi in range(18):
+                by_b = -108.3 + bi * 0.50
+                bm = bm_list[(bi + sh_i + g_idx) % 4]
+                for side_x in (gx - 0.22, gx + 0.22):
+                    mb_retail.cyl(side_x, by_b, z_sh + 0.038, z_sh + 0.24, 0.042, 0.040, 8, bm)
+                    mb_retail.cyl(side_x, by_b, z_sh + 0.245, z_sh + 0.31, 0.014, 0.012, 6, bm)
+    # East-wall walk-in glass-door beer/wine cooler bank (6 framed doors w/ handles & glowing backlit interior!)
+    mb_retail.box(500.6, 501.7, -109.5, -98.5, Z_F1 + 0.01, Z_F1 + 2.45, "HV_Metal_Charcoal")
+    mb_retail.box(500.8, 501.6, -109.2, -98.8, Z_F1 + 0.20, Z_F1 + 2.25, "HV_Light_Cool")
+    for ci_c in range(6):
+        cy0 = -109.1 + ci_c * 1.72
+        cy1 = cy0 + 1.60
+        mb_trim.box(500.52, 500.59, cy0, cy0 + 0.06, Z_F1 + 0.12, Z_F1 + 2.32, "HV_Alum_Bright")
+        mb_trim.box(500.52, 500.59, cy1 - 0.06, cy1, Z_F1 + 0.12, Z_F1 + 2.32, "HV_Alum_Bright")
+        mb_trim.box(500.52, 500.59, cy0 + 0.06, cy1 - 0.06, Z_F1 + 2.26, Z_F1 + 2.32, "HV_Alum_Bright")
+        mb_trim.tube((500.46, cy0 + 0.14, Z_F1 + 0.95), (500.46, cy0 + 0.14, Z_F1 + 1.45), 0.012, "HV_Chrome", segs=8)
+    # Front checkout counter + POS terminal near NW entry!
+    mb_retail.box(484.8, 487.2, -98.4, -97.6, Z_F1 + 0.01, Z_F1 + 0.96, "HV_Wood_Walnut")
+    mb_retail.box(484.7, 487.3, -98.5, -97.5, Z_F1 + 0.966, Z_F1 + 1.02, "HV_Quartz_Light")
+    mb_retail.box(485.6, 486.2, -98.1, -97.7, Z_F1 + 1.026, Z_F1 + 1.36, "HV_Metal_Charcoal")
+    # 6 Physical Suspended Linear LED Light Bars + 4 Bright Native AREA Lights in Village Bottle Shoppe!
+    for gx_l in (485.8, 489.5, 493.5, 498.2):
+        add_linear_pendant(mb_lum, gx_l, -104.0, Z_F1_CEIL, 4.8, 0.42, "Y")
+    add_light(col, root, "L_Bottle_SW", 488.0, -107.2, Z_F1_CEIL - 0.50, 230.0, 3.0, 3.0, color=(1.0, 0.98, 0.94))
+    add_light(col, root, "L_Bottle_NW", 488.0, -100.5, Z_F1_CEIL - 0.50, 230.0, 3.0, 3.0, color=(1.0, 0.98, 0.94))
+    add_light(col, root, "L_Bottle_SE", 495.5, -107.2, Z_F1_CEIL - 0.50, 230.0, 3.0, 3.0, color=(1.0, 0.98, 0.94))
+    add_light(col, root, "L_Bottle_NE", 495.5, -100.5, Z_F1_CEIL - 0.50, 230.0, 3.0, 3.0, color=(1.0, 0.98, 0.94))
     # 5) Covered 1F Parking Garage Bright Code Lighting
     for gy in (-98.0, -108.0, -118.0, -128.0, -138.0, -146.0):
         mb_lum.box(506.0, 509.2, gy - 0.14, gy + 0.14, 3.46, 3.53, "HV_Light_Cool")
@@ -2364,23 +2729,39 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
             mb_trim.box(wall_c - 0.025, wall_c + 0.025, sc - 0.41, sc + 0.41, zf + 0.01, zf + 2.125, "HV_Wood_Espresso")
             mb_trim.box(wall_c - 0.065, wall_c + 0.065, sc + 0.25, sc + 0.36, zf + 0.98, zf + 1.02, "HV_Brass")
 
+    def add_cased_opening(axis, wall_c, sc, hw, zf, h=2.15, wall_t=0.14):
+        """3-sided crisp white interior doorway casing strictly inside opening reveal (0 SAT!)."""
+        ht = wall_t * 0.5 + 0.018
+        if axis == "X":
+            mb_trim.box(sc - hw + 0.008, sc - hw + 0.052, wall_c - ht, wall_c + ht, zf + 0.008, zf + h - 0.055, "HV_Trim_White")
+            mb_trim.box(sc + hw - 0.052, sc + hw - 0.008, wall_c - ht, wall_c + ht, zf + 0.008, zf + h - 0.055, "HV_Trim_White")
+            mb_trim.box(sc - hw + 0.008, sc + hw - 0.008, wall_c - ht, wall_c + ht, zf + h - 0.050, zf + h - 0.008, "HV_Trim_White")
+        else:
+            mb_trim.box(wall_c - ht, wall_c + ht, sc - hw + 0.008, sc - hw + 0.052, zf + 0.008, zf + h - 0.055, "HV_Trim_White")
+            mb_trim.box(wall_c - ht, wall_c + ht, sc + hw - 0.052, sc + hw - 0.008, zf + 0.008, zf + h - 0.055, "HV_Trim_White")
+            mb_trim.box(wall_c - ht, wall_c + ht, sc - hw + 0.008, sc + hw - 0.008, zf + h - 0.050, zf + h - 0.008, "HV_Trim_White")
+
+    apt_l_idx = [0]
+
     def furnish_luxury_apartment(x0, x1, y0, y1, zf, zc, door_side, seed):
-        """Furnish a complete Hi Vine luxury apartment unit (open living/kitchen w/ 3D hollow sink, island/stools,
-        tailored sofa, TV console, separate bedroom w/ queen bed/desk/3-drawer dresser, & tiled bathroom w/ 3D sink!)."""
+        """Furnish EVERY Hi Vine luxury apartment across F2-F5 with full kitchen, living room, richly furnished bedroom
+        (nightstand+lamp, study desk+laptop+chair, 3-drawer dresser+art), brightly lit en-suite tiled bathroom,
+        3-sided doorway casings, continuous baseboards & physical ceiling drums + native AREA lights in EVERY room!"""
+        apt_l_idx[0] += 1
+        uid = apt_l_idx[0]
         xm, ym = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
         duv = ["HV_Fabric_Navy", "HV_Fabric_Slate", "HV_Fabric_Gold"][seed % 3]
         if door_side in ("E", "W"):
-            # West Wing apartments: split South=Living/Kitchen, North=Bed+Bath; offset bedroom door to corridor side for FULL 3.8m kitchen w/ 3D sink!
             y_split = y0 + 0.56 * (y1 - y0)
             xs_a = (x0 + 1.75) if door_side == "E" else (x0 + 0.10)
             xs_b = (x1 - 0.10) if door_side == "E" else (x1 - 1.75)
             d_c = (xs_b - 0.95) if door_side == "E" else (xs_a + 0.95)
             mb_part.wall_with_openings("X", y_split, xs_a, xs_b, zf, zc, 0.14,
                                        [(d_c - 0.44, d_c + 0.44, zf, zf + 2.15)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=+1)
-            # Full unbroken Open-Concept Kitchen w/ Fridge + Range + Granite Counter + TRUE 3D Hollow Stainless Sink + Subway Tile + Upper Cabinets!
+            add_cased_opening("X", y_split - 0.07, d_c, 0.44, zf, h=2.15, wall_t=0.14)
             kx0 = (xs_a + 0.12) if door_side == "E" else (d_c + 0.56)
             kx1 = (d_c - 0.56) if door_side == "E" else (xs_b - 0.12)
-            add_kitchen_run_with_3d_sink(mb_apt, mb_trim, kx0, kx1, y_split - 0.08, zf, normal_sign=-1)
+            add_kitchen_run_with_3d_sink(mb_apt, mb_trim, kx0, kx1, y_split - 0.15, zf, normal_sign=-1)
             # Tailored Sofa + Woven Rug + Grounded Coffee Table w/ 4 Steel Legs in Living Room
             mb_art.quad((xm - 1.35, y0 + 1.15, zf + 0.008), (xm + 1.35, y0 + 1.15, zf + 0.008),
                         (xm + 1.35, y0 + 3.65, zf + 0.008), (xm - 1.35, y0 + 3.65, zf + 0.008),
@@ -2390,29 +2771,82 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
             for lx in (xm - 0.48, xm + 0.48):
                 for ly in (y0 + 2.72, y0 + 3.23):
                     mb_apt.cyl(lx, ly, zf + 0.01, zf + 0.40, 0.020, 0.020, 8, "HV_Metal_Charcoal")
-            # Bedroom (North half) cleanly inset past 1.65m recessed balcony alcove -> 0 SAT!
+            # Richly Furnished Bedroom (Queen Bed + Nightstand & Warm Lamp + Study Desk/Laptop/Chair + 3-Drawer Dresser + Art!)
             bx = x0 + 2.85 if door_side == "E" else x1 - 2.85
-            add_queen_bed(mb_apt, bx, 0.5 * (y_split + y1), zf, head_dir="N", duvet=duv)
-            # Tiled Bathroom on corridor side of North half (clean 16mm inset from partition walls -> 0 SAT!)
+            by_bed = 0.5 * (y_split + y1) + 0.25
+            add_queen_bed(mb_apt, bx, by_bed, zf, head_dir="N", duvet=duv)
+            # 2-Drawer Espresso Nightstand + Warm Bedside Table Lamp!
+            nx_s = (bx + 1.18) if door_side == "E" else (bx - 1.18)
+            mb_apt.box(nx_s - 0.26, nx_s + 0.26, by_bed + 0.42, by_bed + 0.94, zf + 0.008, zf + 0.56, "HV_Wood_Espresso")
+            mb_trim.box(nx_s - 0.10, nx_s + 0.10, by_bed + 0.39, by_bed + 0.415, zf + 0.40, zf + 0.43, "HV_Brass")
+            mb_trim.cyl(nx_s, by_bed + 0.68, zf + 0.566, zf + 0.78, 0.045, 0.035, 10, "HV_Brass")
+            mb_lum.cyl(nx_s, by_bed + 0.68, zf + 0.785, zf + 1.02, 0.14, 0.10, 14, "HV_Light_Glow")
+            # Student Study Desk + Open Laptop + Contoured Chair (clamped clear of bathroom wall -> 0 SAT!)
+            if door_side == "E":
+                dx_s = min(bx + 2.05, x1 - 3.10)
+            else:
+                dx_s = max(bx - 2.05, x0 + 3.10)
+            if abs(dx_s - bx) >= 1.65:
+                mb_apt.box(dx_s - 0.55, dx_s + 0.55, y1 - 0.72, y1 - 0.14, zf + 0.72, zf + 0.76, "HV_Wood_Oak")
+                for dlx in (dx_s - 0.49, dx_s + 0.49):
+                    for dly in (y1 - 0.68, y1 - 0.18):
+                        mb_apt.cyl(dlx, dly, zf + 0.008, zf + 0.72, 0.018, 0.018, 8, "HV_Metal_Charcoal")
+                mb_apt.box(dx_s - 0.18, dx_s + 0.18, y1 - 0.54, y1 - 0.30, zf + 0.766, zf + 0.784, "HV_Alum_Bright")
+                mb_apt.box(dx_s - 0.18, dx_s + 0.18, y1 - 0.31, y1 - 0.29, zf + 0.785, zf + 1.02, "HV_Screen_Dark")
+                add_contoured_chair(mb_apt, dx_s, y1 - 1.04, zf, 180.0, "HV_Fabric_Navy")
+            # Articulated 3-Drawer Walnut Dresser w/ Brass Pulls (offset North of elevator core y=-152.95 -> 0 SAT!)
+            dr_x = bx
+            dr_y0 = max(y_split + 0.14, -152.80) if (door_side == "W" and y_split < -152.90 and y1 > -152.80) else (y_split + 0.14)
+            mb_apt.box(dr_x - 0.68, dr_x + 0.68, dr_y0, dr_y0 + 0.48, zf + 0.008, zf + 0.84, "HV_Wood_Walnut")
+            for dr_i in range(3):
+                dz = zf + 0.14 + dr_i * 0.23
+                mb_trim.box(dr_x - 0.12, dr_x + 0.12, dr_y0 + 0.488, dr_y0 + 0.51, dz + 0.08, dz + 0.11, "HV_Brass")
+            add_framed_art(mb_art, "X", y1 - 0.08, bx, zf + 1.72, 1.15, 0.76, -1, "HV_Art_Campus_Mat")
+            # En-Suite Tiled Bathroom w/ 3-Sided Casing, Ceiling LED Drum & Bright Native AREA Light (fixes int_p04!)
             if door_side == "E":
                 mb_part.wall_with_openings("Y", x1 - 2.35, y_split + 0.09, y1 - 0.09, zf, zc, 0.14,
                                            [(y_split + 0.35, y_split + 1.15, zf, zf + 2.15)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=-1)
-                add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x1 - 2.19, x1 - 0.09, y_split + 0.12, y1 - 0.10, zf, zc)
+                add_cased_opening("Y", x1 - 2.28, y_split + 0.75, 0.40, zf, h=2.15, wall_t=0.14)
+                add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x1 - 2.20, x1 - 0.02, y_split + 0.015, y1 - 0.02, zf, zc)
+                b_cx, b_cy = x1 - 1.14, 0.5 * (y_split + y1)
             else:
                 mb_part.wall_with_openings("Y", x0 + 2.35, y_split + 0.09, y1 - 0.09, zf, zc, 0.14,
                                            [(y_split + 0.35, y_split + 1.15, zf, zf + 2.15)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=+1)
-                add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x0 + 0.09, x0 + 2.19, y_split + 0.12, y1 - 0.10, zf, zc)
-            # Continuous white interior baseboards + framed campus art on solid partition!
-            mb_trim.box(x0 + 0.08, x1 - 0.08, y0 + 0.08, y0 + 0.105, zf + 0.006, zf + 0.12, "HV_Trim_White")
+                add_cased_opening("Y", x0 + 2.28, y_split + 0.75, 0.40, zf, h=2.15, wall_t=0.14)
+                add_apartment_bathroom(mb_bath, mb_trim, mb_glass, x0 + 0.02, x0 + 2.20, y_split + 0.015, y1 - 0.02, zf, zc)
+                b_cx, b_cy = x0 + 1.14, 0.5 * (y_split + y1)
+            add_ceiling_drum(mb_lum, b_cx, b_cy, zc, 0.14, cool=True)
+            add_light(col, root, f"L_AptBath_{uid}", b_cx, b_cy, zc - 0.16, 95.0, 1.0, 1.0, color=(1.0, 0.97, 0.93))
+            # Physical Ceiling LED Drums + Native AREA Lights in BOTH Living/Kitchen AND Bedroom on ALL Floors F2-F5 (fixes int_p07!)
+            yl_c = y0 + 0.28 * (y1 - y0)
+            yb_c = y0 + 0.78 * (y1 - y0)
+            add_ceiling_drum(mb_lum, xm, yl_c, zc, 0.18)
+            add_light(col, root, f"L_AptLiv_{uid}", xm, yl_c, zc - 0.18, 155.0, 1.8, 1.8)
+            add_ceiling_drum(mb_lum, bx, yb_c, zc, 0.16)
+            add_light(col, root, f"L_AptBed_{uid}", bx, yb_c, zc - 0.18, 120.0, 1.5, 1.5)
+            # Continuous white interior baseboards along ALL apartment & bedroom walls (strictly clear of recessed balcony notches -> 0 SAT!)
+            mb_trim.box(x0 + 0.08, x1 - 0.08, y0 + 0.08, y0 + 0.105, zf + 0.006, zf + 0.13, "HV_Trim_White")
+            mb_trim.box(x0 + 0.08, x1 - 0.08, y1 - 0.105, y1 - 0.08, zf + 0.006, zf + 0.13, "HV_Trim_White")
+            yb_ext0 = y_split + 0.08
+            for bx0, bx1, by0, by1 in BAL_NOTCHES:
+                if (door_side == "E" and bx0 <= x0 <= bx1) or (door_side == "W" and bx0 <= x1 <= bx1):
+                    if by0 < y1 and by1 > yb_ext0:
+                        yb_ext0 = max(yb_ext0, by1 + 0.04)
+            if y1 - 0.08 - yb_ext0 > 0.30:
+                if door_side == "E":
+                    mb_trim.box(x0 - 0.055, x0 - 0.02, yb_ext0, y1 - 0.08, zf + 0.006, zf + 0.14, "HV_Trim_White")
+                else:
+                    mb_trim.box(x1 + 0.02, x1 + 0.055, yb_ext0, y1 - 0.08, zf + 0.006, zf + 0.14, "HV_Trim_White")
             add_framed_art(mb_art, "X", y0 + 0.09, xm, zf + 1.72, 1.05, 0.72, +1, "HV_Art_Campus_Mat")
         else:
-            # South Wing apartments (X span 6..8 m, Y depth 6..7.5 m): Kitchen + Living + Bed!
             add_kitchen_run_with_3d_sink(mb_apt, mb_trim, x0 + 0.35, min(x0 + 3.55, x1 - 0.80), y1 - 0.10 if door_side == "N" else y0 + 0.10, zf,
                                          normal_sign=-1 if door_side == "N" else +1)
             add_modern_sofa(mb_apt, xm - 0.80, ym - 0.60, zf, 180.0, 1.95, "HV_Fabric_Slate")
             add_queen_bed(mb_apt, x1 - 1.45, ym, zf, head_dir="E", duvet=duv)
             add_framed_art(mb_art, "Y", x0 + 0.09, ym, zf + 1.72, 1.05, 0.72, +1, "HV_Art_Campus_Mat")
-        add_ceiling_drum(mb_lum, xm, ym, zc, 0.18)
+            add_ceiling_drum(mb_lum, xm, ym, zc, 0.18)
+            add_light(col, root, f"L_AptS_{uid}", xm, ym, zc - 0.18, 150.0, 1.8, 1.8)
+            mb_trim.box(x0 + 0.08, x0 + 0.105, y0 + 0.08, y1 - 0.08, zf + 0.006, zf + 0.13, "HV_Trim_White")
 
     for fi, zf, zc in FLOOR_FLOORS:
         # --- West Wing Double-Loaded N-S Corridor (X in [491.10, 493.30], Y in [-160.08, Y_NW_S-0.11]) ---
@@ -2444,10 +2878,12 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
             add_light(col, root, f"L_WCorr_F{fi}_{abs(ly):.0f}", 492.20, ly, zc - 0.18, 105.0, 0.9, 1.4)
         mb_lum.box(491.95, 492.45, -96.60, -96.52, zc - 0.24, zc - 0.06, "HV_Exit_Red")
 
-        # --- SW Corner "2-Walls-Of-Windows" Showcase Luxury Living Room (100% sealed North wall from xw_a..X_SW_E!) ---
+        # --- SW Corner "2-Walls-Of-Windows" Showcase Luxury Living Room (100% sealed North & East walls -> ZERO slit in int_05!) ---
         mb_part.wall_with_openings("X", -160.20, xw_a + 0.02, X_SW_E - 0.08, zf, zc, 0.15,
                                    [(491.7, 492.7, zf, zf + 2.18)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=-1)
-        mb_part.box(X_SW_E - 0.07, X_SW_E + 0.07, ys_s + 0.04, -162.58, zf, zc, "HV_Drywall_Warm")
+        mb_part.box(X_SW_E - 0.07, X_SW_E + 0.07, ys_s + 0.04, -160.22, zf, zc, "HV_Drywall_Warm")
+        # Continuous baseboards inside SW Corner Apartment
+        mb_trim.box(X_SW_E - 0.10, X_SW_E - 0.075, ys_s + 0.08, -160.28, zf + 0.006, zf + 0.13, "HV_Trim_White")
         add_cased_unit_door("X", -160.27, 492.20, zf)
         add_kitchen_run_with_3d_sink(mb_apt, mb_trim, 488.6, 491.4, -160.36, zf, normal_sign=-1)
         mb_apt.box(489.0, 491.6, -162.85, -162.15, zf + 0.008, zf + 0.88, "HV_Wood_Espresso")
@@ -2464,6 +2900,8 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
             for ly in (-167.1, -165.9):
                 mb_apt.cyl(lx, ly, zf + 0.01, zf + 0.40, 0.022, 0.022, 8, "HV_Metal_Charcoal")
         add_queen_bed(mb_apt, 485.3, -161.9, zf, head_dir="N", duvet="HV_Fabric_Navy")
+        add_ceiling_drum(mb_lum, 485.3, -161.9, zc, 0.16)
+        add_light(col, root, f"L_SWCornerBed_F{fi}", 485.3, -161.9, zc - 0.18, 115.0, 1.4, 1.4)
         add_linear_pendant(mb_lum, 491.2, -166.2, zc, 2.2, 0.36, "Y")
         add_light(col, root, f"L_SWCornerApt_F{fi}", 491.2, -166.2, zc - 0.42, 130.0, 2.0, 2.0)
         add_light(col, root, f"L_SWCornerKit_F{fi}", 490.8, -162.4, zc - 0.25, 110.0, 1.8, 1.4)
@@ -2485,22 +2923,23 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
             add_light(col, root, f"L_SCorr_F{fi}_{lx:.0f}", lx, -161.30, zc - 0.18, 72.0, 1.4, 0.9)
 
         if fi == 2:
-            # 2F RESIDENT FITNESS CENTER & STUDY LOUNGE (cleanly North of -160.05 wall & South of N balcony -> 0 SAT!)
+            # 2F RESIDENT FITNESS CENTER & STUDY LOUNGE w/ 3-sided cased portal & baseboards!
             mb_part.wall_with_openings("Y", 508.2, -160.02, yn_s - 0.02, zf, zc, 0.15,
                                        [(-157.4, -155.4, zf, zf + 2.35)], "HV_Drywall_Warm", "HV_Drywall_Warm", normal_sign=+1)
-            # Fitness Center (East half: X in [508.4..513.9]): Sculpted 3D Treadmills, Spin Bikes, Loaded Dumbbell Rack & Full Mirror!
+            add_cased_opening("Y", 508.125, -156.40, 1.00, zf, h=2.35, wall_t=0.15)
+            mb_trim.box(502.40, 508.00, -160.04, -160.015, zf + 0.006, zf + 0.13, "HV_Trim_White")
+            mb_trim.box(508.25, 513.95, -160.04, -160.015, zf + 0.006, zf + 0.13, "HV_Trim_White")
+            # Fitness Center (East half: X in [508.4..513.9]): Sculpted 3D Treadmills, Spin Bikes w/ ROUND Cylindrical Flywheels & Pedals, Loaded Dumbbell Rack!
             for idx_t, tx in enumerate((509.4, 511.0, 512.6)):
-                # Low aluminum running deck + matte black belt (disjoint from motor hood -> 0 SAT!)
                 mb_apt.box(tx - 0.38, tx + 0.38, -156.40, -154.60, zf + 0.02, zf + 0.12, "HV_Alum_Bright")
                 mb_apt.box(tx - 0.30, tx + 0.30, -156.35, -154.92, zf + 0.126, zf + 0.145, "HV_Metal_Charcoal")
                 mb_apt.box(tx - 0.36, tx + 0.36, -154.88, -154.58, zf + 0.126, zf + 0.28, "HV_Metal_Charcoal")
-                # Twin angled aluminum uprights + curved ergonomic handrails + sleek console screen
                 for ds in (-0.31, 0.31):
                     mb_trim.tube((tx + ds, -154.68, zf + 0.26), (tx + ds, -154.92, zf + 1.24), 0.028, "HV_Alum_Bright", segs=10)
                     mb_trim.tube((tx + ds, -154.92, zf + 1.02), (tx + ds, -155.46, zf + 0.96), 0.022, "HV_Metal_Charcoal", segs=8)
                 mb_apt.box(tx - 0.34, tx + 0.34, -155.04, -154.82, zf + 1.18, zf + 1.38, "HV_Metal_Charcoal")
                 mb_apt.box(tx - 0.26, tx + 0.26, -155.06, -155.045, zf + 1.22, zf + 1.35, "HV_Screen_Glow")
-            # 2 Sculpted Spin Bikes (stabilizer feet, triangular steel frame, flywheel disc cleanly offset -> 0 SAT!)
+            # 2 Sculpted Spin Bikes w/ TRUE 20-seg ROUND Cylindrical Chrome Flywheels, Crank Arms & Pedals!
             for bx in (509.8, 511.8):
                 mb_apt.box(bx - 0.24, bx + 0.24, -158.98, -158.90, zf + 0.02, zf + 0.06, "HV_Metal_Charcoal")
                 mb_apt.box(bx - 0.24, bx + 0.24, -158.02, -157.94, zf + 0.02, zf + 0.06, "HV_Metal_Charcoal")
@@ -2508,8 +2947,13 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
                 mb_trim.tube((bx, -158.85, zf + 0.06), (bx, -158.65, zf + 0.78), 0.024, "HV_Metal_Charcoal", segs=10)
                 mb_trim.tube((bx, -158.24, zf + 0.42), (bx, -158.18, zf + 0.92), 0.024, "HV_Metal_Charcoal", segs=10)
                 mb_trim.tube((bx - 0.22, -158.18, zf + 0.92), (bx + 0.22, -158.18, zf + 0.92), 0.018, "HV_Metal_Charcoal", segs=8)
-                # Chrome flywheel disc cleanly forward of front post -> 0 SAT!
-                mb_trim.box(bx - 0.016, bx + 0.016, -158.14, -157.86, zf + 0.20, zf + 0.56, "HV_Chrome")
+                # True circular 20-seg cylindrical chrome flywheel + cranks + pedals!
+                mb_trim.cyl_x(bx - 0.022, bx + 0.022, -157.98, zf + 0.36, 0.21, 20, "HV_Chrome")
+                mb_trim.cyl_x(bx - 0.08, bx + 0.08, -158.54, zf + 0.28, 0.020, 10, "HV_Metal_Charcoal")
+                mb_trim.tube((bx + 0.08, -158.54, zf + 0.28), (bx + 0.08, -158.42, zf + 0.16), 0.012, "HV_Chrome", segs=6)
+                mb_trim.tube((bx - 0.08, -158.54, zf + 0.28), (bx - 0.08, -158.66, zf + 0.40), 0.012, "HV_Chrome", segs=6)
+                mb_apt.box(bx + 0.08, bx + 0.18, -158.47, -158.37, zf + 0.145, zf + 0.17, "HV_Metal_Charcoal")
+                mb_apt.box(bx - 0.18, bx - 0.08, -158.71, -158.61, zf + 0.385, zf + 0.41, "HV_Metal_Charcoal")
                 mb_trim.cyl(bx, -158.65, zf + 0.78, zf + 0.90, 0.018, 0.018, 8, "HV_Chrome")
                 mb_apt.ellipsoid(bx, -158.65, zf + 0.93, 0.09, 0.15, 0.035, "HV_Leather_Charcoal", segs=14, rings=6)
             # 2-Tier Charcoal Dumbbell Rack loaded with 6 pairs of Chrome/Black Dumbbells in front of Mirror!
@@ -2539,11 +2983,7 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_retail, m
         else:
             furnish_luxury_apartment(502.4, 514.0, -160.0, yn_s - 0.06, zf, zc, "S", fi + 9)
 
-        # Representative native showcase apartment lights cleanly centered inside rooms (0 wall clipping!)
-        if fi in (2, 3):
-            add_light(col, root, f"L_AptShowcaseW_Liv_F{fi}", 487.5, -130.0, zc - 0.20, 155.0, 1.6, 1.6)
-            add_light(col, root, f"L_AptShowcaseW_Bed_F{fi}", 486.6, -124.4, zc - 0.20, 110.0, 1.4, 1.4)
-            add_light(col, root, f"L_AptShowcaseS_F{fi}", 504.0, -165.8, zc - 0.20, 140.0, 1.6, 1.6)
+        # (Every F2-F5 apartment living room, bedroom & en-suite bathroom is now natively illuminated inside furnish_luxury_apartment!)
 
     # =========================================================================
     # 5. LEVEL 6 SW CORNER GLASS PENTHOUSE SKY LOUNGE (X in [488.4..493.9], Y in [-169.5..-160.6], Z = 16.50..19.22 m!)
