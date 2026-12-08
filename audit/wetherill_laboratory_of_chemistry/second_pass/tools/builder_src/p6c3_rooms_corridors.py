@@ -3,7 +3,11 @@
 # ---------------------------------------------------------------------------------------------- room lists
 
 W_RANGE = [(-16.985, -7.835), (-7.685, 3.405), (3.555, 5.73), (8.63, 11.665), (11.815, 20.025)]
-E_RANGE = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 9.9), (12.8, 17.625)]
+E_RANGE = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 9.925), (10.075, 17.625)]
+# 1st floor (r02 C6, wthr_floorplan_1.jpg): 114 north end, the 1H02 breezeway vestibule (p6a corridor_lines), then
+# the 116B / 116D / 116F offices of the 116-117 Resource Room suite behind the breezeway windows
+E_RANGE_F1 = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 5.675)]
+E_OFFICES_F1 = [(9.225, 12.125), (12.275, 15.225), (15.375, 17.625)]
 N_RANGE = [(-24.705, -17.989), (-17.839, -10.725), (-10.575, -4.725), (-4.575, 1.275), (1.425, 7.25),
            (10.45, 13.275), (13.425, 17.922), (18.072, 24.825)]
 I_BAND = [(-26.875, -20.275), (-20.125, -13.625), (-13.475, -5.1), (-2.3, 2.125), (2.275, 6.725),
@@ -55,8 +59,11 @@ def rooms_of(n):
             R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W',
                           hood=(11.915, 19.5) if k == len(W_RANGE) - 1 else None))
         R.append(Room(n, 'NW%d' % n, (-38.007, 19.675, -24.855, 30.415), 'N', hood=(-29.475, -24.955), tv1=8.5))
-        for k, (a, b) in enumerate(E_RANGE):
+        for k, (a, b) in enumerate(E_RANGE_F1 if n == 1 else E_RANGE):
             R.append(Room(n, 'E%d_%d' % (n, k), (29.675, a, 38.023, b), 'E'))
+        if n == 1:
+            for k, (a, b) in enumerate(E_OFFICES_F1):
+                R.append(Room(1, 'E116_%d' % k, (29.675, a, 38.023, b), 'E', kind='office'))
         R.append(Room(n, 'NE%d' % n, (24.975, 19.675, 38.023, 30.415), 'N', hood=(25.075, 29.575)))
         for k, (a, b) in enumerate(N_RANGE):
             y1 = 30.415 if k in (0, len(N_RANGE) - 1) else 28.02
@@ -140,12 +147,12 @@ def build_ceilings_and_lights(B):
         lt = B('WTHR_CorridorLight_F%d' % n)
         if n < 5:
             cs = B('WTHR_CeilingSlab_%d' % n)
-            for (x0, y0, x1, y1) in CORR_CEIL:
+            for (x0, y0, x1, y1) in CORR_CEIL + ([(29.675, 5.825, 38.0, 9.075)] if n == 1 else []):
                 cs.box(x0, y0, CZ[n], x1, y1, CZ[n] + 0.04, 'ceiling')
             z = CZ[n] - 0.005
         else:
             z = Z_FLAT_U - 0.01
-        for (ax, c, a, b) in CORR_LIGHTS:
+        for (ax, c, a, b) in CORR_LIGHTS + ([('y', 7.45, 30.4, 37.3)] if n == 1 else []):
             k = max(1, int((b - a) / 2.4))
             for i in range(k + 1):
                 m = a + (b - a) * i / k

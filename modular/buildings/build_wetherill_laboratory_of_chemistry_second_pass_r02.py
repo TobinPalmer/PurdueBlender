@@ -725,11 +725,14 @@ MATDEF = {
     # mortar ~141/113/96); limestone ~194-231/189-223/183-203 (near neutral); verdigris copper mottled
     # 60-99/78-128/74-127 over dark bronze-brown recesses 48-66/55-70/52-65; clay tile ~178-215/115-145/95-122.
     # Brick Color1/Color2 are mixed per brick (bias 0), so the mean brick is ~0.5*0.91*c1 + 0.5*c2 = sRGB 125/71/58.
-    'brick': lambda n: mat_brick(n, (0.27, 0.085, 0.056), (0.165, 0.050, 0.034), (0.46, 0.39, 0.28)),
+    # r02: the r01 review measured rendered brick ~156/128/116 (10-25 % light vs photos 118-144/95-113/89-98) and
+    # limestone ~186/187/182 (cool vs warm cream 194-231/189-223/183-203), so brick and mortar are ~22 % darker
+    # (linear) and the limestone family is warmer and slightly lighter.
+    'brick': lambda n: mat_brick(n, (0.21, 0.066, 0.043), (0.128, 0.039, 0.026), (0.36, 0.30, 0.20)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.52, 0.49, 0.43), (0.66, 0.62, 0.54)),
-    'lime_carved': lambda n: mat_stone(n, (0.48, 0.45, 0.39), (0.58, 0.545, 0.475), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.52, 0.49, 0.43), (0.62, 0.58, 0.51), (0.42, 0.39, 0.34), 1.6, 0.78),
+    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55)),
+    'lime_carved': lambda n: mat_stone(n, (0.53, 0.48, 0.395), (0.65, 0.59, 0.49), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.46, 0.42, 0.35), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
     'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
     'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
@@ -1551,6 +1554,14 @@ E_1S02 = -18.85
 E_DOOR_HW = 0.78                      # double outswing leaves (two ~0.78 m arcs on the plan)
 E_BRICK = [round(-9.04 + 2.773 * k, 3) for k in range(5)]
 E_NORTH = [21.845, 25.012, 28.179]
+# r02 C6 Brown-link breezeway (README.md:202; wthr_floorplan_1.jpg east wall, 14.35 px/m from the NE corner py 137.5:
+# window marks at py 511 / 429 / 383 / 338 / 298 and the double door swing arcs at py 463-483). Row D windows under
+# the bridge; the 19.68 window is held at 19.40 to stay south of the E_L | E_U jog at 20.054. The README's door
+# figure y ~4.8 is the 4.84 window; the 1H02 door is at the east end of corridor 1H02 (y 5.75..8.7).
+E_1H02 = 7.49
+E_1H02_HW = 0.85
+E_BREEZE_WIN = [4.84, 10.52, 13.72, 16.86, 19.40]
+STUB_Z0 = 2.30                         # underside of the bridge edge beam (2nd-floor slab FFL 2.6)
 
 
 def east_door(B, fs, c):
@@ -1585,6 +1596,23 @@ def east_door(B, fs, c):
         lp.sphere(q[0], q[1], zb + 0.11, 0.03, 'lamp_green', 6, 3)
 
 
+def breezeway_door(B, fs, c):
+    """1H02 accessible double entrance at the east end of corridor 1H02, under the Brown link: modern glazed
+    aluminium leaves at grade (no steps), limestone lintel, a push-plate post and a soffit downlight."""
+    hw = E_1H02_HW
+    z0, z1 = FFL[1], ROW_D_NE[1]
+    fs.op(c - hw, c + hw, z0, z1, 'door', 'brick', leaves=2, transom=0.0, mat='frame', glass_frac=0.78)
+    fs.box(c - hw - 0.12, c + hw + 0.12, 0.0, 0.05, z1, z1 + 0.20, 'lime')            # lintel
+    fs.box(c - hw - 0.05, c + hw + 0.05, 0.0, 0.02, ZB, z0 + 0.01, 'lime')            # flush stone sill
+    f = fs.face
+    q = f.p(c + hw + 0.5, 0.6, 0.0)
+    acc = B('WTHR2_Lamp_Posts')
+    acc.box(q[0] - 0.06, q[1] - 0.06, ZB, q[0] + 0.06, q[1] + 0.06, 0.45, 'galv')     # push-plate post
+    p0, p1 = f.p(c - 0.25, 0.4, 0.0), f.p(c + 0.25, 0.7, 0.0)
+    acc.box(min(p0[0], p1[0]), min(p0[1], p1[1]), STUB_Z0 - 0.02, max(p0[0], p1[0]), max(p0[1], p1[1]),
+            STUB_Z0, 'lamp_glass')
+
+
 def face_east(B):
     f = Face('x', 38.473, 1, 'E_L')
     fs = FaceSpec(f, -28.26, 20.054)
@@ -1598,6 +1626,9 @@ def face_east(B):
     for k, c in enumerate(E_BRICK):
         wing_column(fs, c, 1.4, None, (('B',) if k == 1 else ()), 'multi', ROW_D_NE)
     east_door(B, fs, E_1S02)
+    for c in E_BREEZE_WIN:
+        fs.op(c - 0.6, c + 0.6, ROW_D_NE[0], ROW_D_NE[1], 'multi', 'brick', nc=3, nr=2)
+    breezeway_door(B, fs, E_1H02)
     build_face(B, fs)
     f = Face('x', 38.65, 1, 'E_U')
     fs = FaceSpec(f, 20.054, 30.865)
@@ -1621,18 +1652,21 @@ def face_east(B):
             multipane(B, face, u0, u1, z0, z1, 3, 2)
         elif kind == 'panel':
             panel_infill(B, face, u0, u1, z0, z1)
-    # connector stub to Brown (modern limestone + dark glazing; only an abutment is modelled)
+    # connector to Brown (modern limestone + dark glazing): only the bridge abutment over the open 1st-floor
+    # breezeway is modelled (r02 C6, streetview_northeast_connection_2017: the bridge rests on piers several
+    # metres east, outside the asset); edge beam at the soffit, glazed bays on floors 2-4
     c = B('WTHR2_Connector_Stub')
-    c.box(38.473, 4.10, -0.6, 39.30, 20.31, 13.9, 'lime')
+    c.box(38.473, 4.10, STUB_Z0 + 0.15, 39.30, 20.31, 13.9, 'lime')
+    c.box(38.473, 4.0, STUB_Z0, 39.40, 20.41, STUB_Z0 + 0.15, 'lime')
     for k in range(6):
         y = 5.0 + k * 2.6
-        for (za, zb) in ((0.4, 2.3), (3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
+        for (za, zb) in ((3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
             c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
-        for zm in (1.35, 4.5, 8.5, 12.1):
+        for zm in (4.5, 8.5, 12.1):
             c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
-        c.box(39.31, y + 0.62, 0.4, 39.33, y + 0.68, 13.2, 'frame')
+        c.box(39.31, y + 0.62, 3.0, 39.33, y + 0.68, 13.2, 'frame')
     c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
-    c.box(38.65, 4.09, 0.2, 39.2, 4.10, 13.4, 'panel_dark')
+    c.box(38.65, 4.09, 3.0, 39.2, 4.10, 13.4, 'panel_dark')
 
 
 def plinth_and_belts(B):
@@ -1649,10 +1683,11 @@ def plinth_and_belts(B):
     plinth([(xw, dn - e), (xw, ds + e)], 0.35, 0.0, 0.0)
     plinth([(xw, ds - e), P[0], P[1]], 0.35, 0.0, 0.02)
     plinth([P[4], P[5]], 0.35, 0.02, 0.07)
-    # east face: broken at the 1S02 grade exit (east_door)
-    xe, e2 = P[5][0], E_DOOR_HW + 0.30
+    # east face: broken at the 1S02 grade exit (east_door) and the 1H02 breezeway door (r02 C6)
+    xe, e2, e3 = P[5][0], E_DOOR_HW + 0.30, E_1H02_HW + 0.10
     plinth([P[5], (xe, E_1S02 - e2)], -0.30, 0.0, 0.0)
-    plinth([(xe, E_1S02 + e2), P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
+    plinth([(xe, E_1S02 + e2), (xe, E_1H02 - e3)], -0.30, 0.0, 0.0)
+    plinth([(xe, E_1H02 + e3), P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
 
     def belts(path, e0, e1):
         pp = ext_path(path, e0, e1)
@@ -2293,7 +2328,8 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           # 1S05 stair (wthr_floorplan_1.jpg: grade door in the west wall at y 7.64, the k=6 window column of
           # p3b W_BRICK); west mid-landings kept 0.6 m back from the window glass like S8 (r02)
           ('S3', (-37.4, 5.83, -33.0, 8.53), 'x', 1, 1.3),
-          ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
+          # (r02) the r01 east-range stair S5 (x 33..38, y 10..12.7) is removed: wthr_floorplan_1..4.jpg show no
+          # stair there (F1 116 suite, F2 216 suite, F3 316/314, F4 415-419), and interior_layout.md:83-86 lists none
           ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
           ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0),    # SE stair: 2006 plan hatch east of the corridor end
           # SW stair 1S06-3S06 (interior_layout.md:85: x -38.3..-33.0, y -20.0..-17.5, floor landings at the east end,
@@ -2303,10 +2339,13 @@ S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall;
 HOLE_OVR = {'S8': S8_HOLE, 'S3': (-38.05, 5.83, -33.0, 8.53)}    # slab holes that run to the west-wall glass
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
 W_CUTS = [-17.06, -7.76, 3.48, 5.83, 8.53, 11.74, 20.1]     # all on brick piers of the r02 west rhythm
-E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 12.7, 17.7]     # on piers of the r02 east rhythm (p3b E_*)
+E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 17.7]     # on piers of the r02 east rhythm (p3b E_*)
+# 1st floor (r02 C6): the Brown-link breezeway wall has Row D windows at y 4.84/10.52/13.72/16.86/19.40 and the
+# 1H02 double door at 7.49 (p3b E_BREEZE_WIN / E_1H02); 116B/D/F offices between them (wthr_floorplan_1.jpg)
+E_CUTS_F1 = [-17.75, -11.41, -5.08, 0.665, 12.2, 15.3, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
-TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 and S5 stop at the 4th floor)
+TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 stops at the 4th floor)
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
@@ -2421,7 +2460,13 @@ def corridor_lines(n):
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
-    L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
+    if n == 1:      # r02 C6: the 1H02 corridor runs on east to the breezeway double door (vestibule 5.825..9.075)
+        L.append(('x', 29.6, -20.075, 19.675, sorted([D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.3, 10.7,
+                                                                       13.75, 16.5)] + [(5.825, 9.075, 0.0, 2.5, 'open')])))
+        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))          # 114 (north end) | vestibule
+        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))          # vestibule | 116B
+    else:
+        L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
     L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
     L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
     inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
@@ -2453,9 +2498,7 @@ def suite_lines(n):
         if y in (5.83, 8.53):
             continue
         L.append(('y', y, -38.007, -29.575))
-    for y in E_CUTS:
-        if y in (10.0, 12.7):
-            continue
+    for y in (E_CUTS_F1 if n == 1 else E_CUTS):
         L.append(('y', y, 29.675, 38.023))
     for x in N_CUTS:
         if x in (7.35, 10.35):
@@ -2499,7 +2542,6 @@ def core_lines(n=1):
          ('x', 10.025, -17.45, -15.05), ('x', 12.5, -17.45, -15.05), ('y', -15.05, 10.025, 12.5)]  # lift
     if n < 5:
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
-              ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                           # S5
               ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
               ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825),                         # S7
               ('y', -20.175, -38.007, -29.575)]                                                    # S8
@@ -3816,7 +3858,11 @@ def store_racks(fit, zf):
 # ---------------------------------------------------------------------------------------------- room lists
 
 W_RANGE = [(-16.985, -7.835), (-7.685, 3.405), (3.555, 5.73), (8.63, 11.665), (11.815, 20.025)]
-E_RANGE = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 9.9), (12.8, 17.625)]
+E_RANGE = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 9.925), (10.075, 17.625)]
+# 1st floor (r02 C6, wthr_floorplan_1.jpg): 114 north end, the 1H02 breezeway vestibule (p6a corridor_lines), then
+# the 116B / 116D / 116F offices of the 116-117 Resource Room suite behind the breezeway windows
+E_RANGE_F1 = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 0.59), (0.74, 5.675)]
+E_OFFICES_F1 = [(9.225, 12.125), (12.275, 15.225), (15.375, 17.625)]
 N_RANGE = [(-24.705, -17.989), (-17.839, -10.725), (-10.575, -4.725), (-4.575, 1.275), (1.425, 7.25),
            (10.45, 13.275), (13.425, 17.922), (18.072, 24.825)]
 I_BAND = [(-26.875, -20.275), (-20.125, -13.625), (-13.475, -5.1), (-2.3, 2.125), (2.275, 6.725),
@@ -3868,8 +3914,11 @@ def rooms_of(n):
             R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W',
                           hood=(11.915, 19.5) if k == len(W_RANGE) - 1 else None))
         R.append(Room(n, 'NW%d' % n, (-38.007, 19.675, -24.855, 30.415), 'N', hood=(-29.475, -24.955), tv1=8.5))
-        for k, (a, b) in enumerate(E_RANGE):
+        for k, (a, b) in enumerate(E_RANGE_F1 if n == 1 else E_RANGE):
             R.append(Room(n, 'E%d_%d' % (n, k), (29.675, a, 38.023, b), 'E'))
+        if n == 1:
+            for k, (a, b) in enumerate(E_OFFICES_F1):
+                R.append(Room(1, 'E116_%d' % k, (29.675, a, 38.023, b), 'E', kind='office'))
         R.append(Room(n, 'NE%d' % n, (24.975, 19.675, 38.023, 30.415), 'N', hood=(25.075, 29.575)))
         for k, (a, b) in enumerate(N_RANGE):
             y1 = 30.415 if k in (0, len(N_RANGE) - 1) else 28.02
@@ -3953,12 +4002,12 @@ def build_ceilings_and_lights(B):
         lt = B('WTHR_CorridorLight_F%d' % n)
         if n < 5:
             cs = B('WTHR_CeilingSlab_%d' % n)
-            for (x0, y0, x1, y1) in CORR_CEIL:
+            for (x0, y0, x1, y1) in CORR_CEIL + ([(29.675, 5.825, 38.0, 9.075)] if n == 1 else []):
                 cs.box(x0, y0, CZ[n], x1, y1, CZ[n] + 0.04, 'ceiling')
             z = CZ[n] - 0.005
         else:
             z = Z_FLAT_U - 0.01
-        for (ax, c, a, b) in CORR_LIGHTS:
+        for (ax, c, a, b) in CORR_LIGHTS + ([('y', 7.45, 30.4, 37.3)] if n == 1 else []):
             k = max(1, int((b - a) / 2.4))
             for i in range(k + 1):
                 m = a + (b - a) * i / k

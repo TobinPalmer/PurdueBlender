@@ -21,7 +21,8 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           # 1S05 stair (wthr_floorplan_1.jpg: grade door in the west wall at y 7.64, the k=6 window column of
           # p3b W_BRICK); west mid-landings kept 0.6 m back from the window glass like S8 (r02)
           ('S3', (-37.4, 5.83, -33.0, 8.53), 'x', 1, 1.3),
-          ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
+          # (r02) the r01 east-range stair S5 (x 33..38, y 10..12.7) is removed: wthr_floorplan_1..4.jpg show no
+          # stair there (F1 116 suite, F2 216 suite, F3 316/314, F4 415-419), and interior_layout.md:83-86 lists none
           ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
           ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0),    # SE stair: 2006 plan hatch east of the corridor end
           # SW stair 1S06-3S06 (interior_layout.md:85: x -38.3..-33.0, y -20.0..-17.5, floor landings at the east end,
@@ -31,10 +32,13 @@ S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall;
 HOLE_OVR = {'S8': S8_HOLE, 'S3': (-38.05, 5.83, -33.0, 8.53)}    # slab holes that run to the west-wall glass
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
 W_CUTS = [-17.06, -7.76, 3.48, 5.83, 8.53, 11.74, 20.1]     # all on brick piers of the r02 west rhythm
-E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 12.7, 17.7]     # on piers of the r02 east rhythm (p3b E_*)
+E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 17.7]     # on piers of the r02 east rhythm (p3b E_*)
+# 1st floor (r02 C6): the Brown-link breezeway wall has Row D windows at y 4.84/10.52/13.72/16.86/19.40 and the
+# 1H02 double door at 7.49 (p3b E_BREEZE_WIN / E_1H02); 116B/D/F offices between them (wthr_floorplan_1.jpg)
+E_CUTS_F1 = [-17.75, -11.41, -5.08, 0.665, 12.2, 15.3, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
-TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 and S5 stop at the 4th floor)
+TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 stops at the 4th floor)
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
@@ -149,7 +153,13 @@ def corridor_lines(n):
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
-    L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
+    if n == 1:      # r02 C6: the 1H02 corridor runs on east to the breezeway double door (vestibule 5.825..9.075)
+        L.append(('x', 29.6, -20.075, 19.675, sorted([D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.3, 10.7,
+                                                                       13.75, 16.5)] + [(5.825, 9.075, 0.0, 2.5, 'open')])))
+        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))          # 114 (north end) | vestibule
+        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))          # vestibule | 116B
+    else:
+        L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
     L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
     L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
     inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
@@ -181,9 +191,7 @@ def suite_lines(n):
         if y in (5.83, 8.53):
             continue
         L.append(('y', y, -38.007, -29.575))
-    for y in E_CUTS:
-        if y in (10.0, 12.7):
-            continue
+    for y in (E_CUTS_F1 if n == 1 else E_CUTS):
         L.append(('y', y, 29.675, 38.023))
     for x in N_CUTS:
         if x in (7.35, 10.35):
@@ -227,7 +235,6 @@ def core_lines(n=1):
          ('x', 10.025, -17.45, -15.05), ('x', 12.5, -17.45, -15.05), ('y', -15.05, 10.025, 12.5)]  # lift
     if n < 5:
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
-              ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                           # S5
               ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
               ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825),                         # S7
               ('y', -20.175, -38.007, -29.575)]                                                    # S8

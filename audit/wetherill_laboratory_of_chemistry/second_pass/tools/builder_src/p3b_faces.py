@@ -335,6 +335,14 @@ E_1S02 = -18.85
 E_DOOR_HW = 0.78                      # double outswing leaves (two ~0.78 m arcs on the plan)
 E_BRICK = [round(-9.04 + 2.773 * k, 3) for k in range(5)]
 E_NORTH = [21.845, 25.012, 28.179]
+# r02 C6 Brown-link breezeway (README.md:202; wthr_floorplan_1.jpg east wall, 14.35 px/m from the NE corner py 137.5:
+# window marks at py 511 / 429 / 383 / 338 / 298 and the double door swing arcs at py 463-483). Row D windows under
+# the bridge; the 19.68 window is held at 19.40 to stay south of the E_L | E_U jog at 20.054. The README's door
+# figure y ~4.8 is the 4.84 window; the 1H02 door is at the east end of corridor 1H02 (y 5.75..8.7).
+E_1H02 = 7.49
+E_1H02_HW = 0.85
+E_BREEZE_WIN = [4.84, 10.52, 13.72, 16.86, 19.40]
+STUB_Z0 = 2.30                         # underside of the bridge edge beam (2nd-floor slab FFL 2.6)
 
 
 def east_door(B, fs, c):
@@ -369,6 +377,23 @@ def east_door(B, fs, c):
         lp.sphere(q[0], q[1], zb + 0.11, 0.03, 'lamp_green', 6, 3)
 
 
+def breezeway_door(B, fs, c):
+    """1H02 accessible double entrance at the east end of corridor 1H02, under the Brown link: modern glazed
+    aluminium leaves at grade (no steps), limestone lintel, a push-plate post and a soffit downlight."""
+    hw = E_1H02_HW
+    z0, z1 = FFL[1], ROW_D_NE[1]
+    fs.op(c - hw, c + hw, z0, z1, 'door', 'brick', leaves=2, transom=0.0, mat='frame', glass_frac=0.78)
+    fs.box(c - hw - 0.12, c + hw + 0.12, 0.0, 0.05, z1, z1 + 0.20, 'lime')            # lintel
+    fs.box(c - hw - 0.05, c + hw + 0.05, 0.0, 0.02, ZB, z0 + 0.01, 'lime')            # flush stone sill
+    f = fs.face
+    q = f.p(c + hw + 0.5, 0.6, 0.0)
+    acc = B('WTHR2_Lamp_Posts')
+    acc.box(q[0] - 0.06, q[1] - 0.06, ZB, q[0] + 0.06, q[1] + 0.06, 0.45, 'galv')     # push-plate post
+    p0, p1 = f.p(c - 0.25, 0.4, 0.0), f.p(c + 0.25, 0.7, 0.0)
+    acc.box(min(p0[0], p1[0]), min(p0[1], p1[1]), STUB_Z0 - 0.02, max(p0[0], p1[0]), max(p0[1], p1[1]),
+            STUB_Z0, 'lamp_glass')
+
+
 def face_east(B):
     f = Face('x', 38.473, 1, 'E_L')
     fs = FaceSpec(f, -28.26, 20.054)
@@ -382,6 +407,9 @@ def face_east(B):
     for k, c in enumerate(E_BRICK):
         wing_column(fs, c, 1.4, None, (('B',) if k == 1 else ()), 'multi', ROW_D_NE)
     east_door(B, fs, E_1S02)
+    for c in E_BREEZE_WIN:
+        fs.op(c - 0.6, c + 0.6, ROW_D_NE[0], ROW_D_NE[1], 'multi', 'brick', nc=3, nr=2)
+    breezeway_door(B, fs, E_1H02)
     build_face(B, fs)
     f = Face('x', 38.65, 1, 'E_U')
     fs = FaceSpec(f, 20.054, 30.865)
@@ -405,18 +433,21 @@ def face_east(B):
             multipane(B, face, u0, u1, z0, z1, 3, 2)
         elif kind == 'panel':
             panel_infill(B, face, u0, u1, z0, z1)
-    # connector stub to Brown (modern limestone + dark glazing; only an abutment is modelled)
+    # connector to Brown (modern limestone + dark glazing): only the bridge abutment over the open 1st-floor
+    # breezeway is modelled (r02 C6, streetview_northeast_connection_2017: the bridge rests on piers several
+    # metres east, outside the asset); edge beam at the soffit, glazed bays on floors 2-4
     c = B('WTHR2_Connector_Stub')
-    c.box(38.473, 4.10, -0.6, 39.30, 20.31, 13.9, 'lime')
+    c.box(38.473, 4.10, STUB_Z0 + 0.15, 39.30, 20.31, 13.9, 'lime')
+    c.box(38.473, 4.0, STUB_Z0, 39.40, 20.41, STUB_Z0 + 0.15, 'lime')
     for k in range(6):
         y = 5.0 + k * 2.6
-        for (za, zb) in ((0.4, 2.3), (3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
+        for (za, zb) in ((3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
             c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
-        for zm in (1.35, 4.5, 8.5, 12.1):
+        for zm in (4.5, 8.5, 12.1):
             c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
-        c.box(39.31, y + 0.62, 0.4, 39.33, y + 0.68, 13.2, 'frame')
+        c.box(39.31, y + 0.62, 3.0, 39.33, y + 0.68, 13.2, 'frame')
     c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
-    c.box(38.65, 4.09, 0.2, 39.2, 4.10, 13.4, 'panel_dark')
+    c.box(38.65, 4.09, 3.0, 39.2, 4.10, 13.4, 'panel_dark')
 
 
 def plinth_and_belts(B):
@@ -433,10 +464,11 @@ def plinth_and_belts(B):
     plinth([(xw, dn - e), (xw, ds + e)], 0.35, 0.0, 0.0)
     plinth([(xw, ds - e), P[0], P[1]], 0.35, 0.0, 0.02)
     plinth([P[4], P[5]], 0.35, 0.02, 0.07)
-    # east face: broken at the 1S02 grade exit (east_door)
-    xe, e2 = P[5][0], E_DOOR_HW + 0.30
+    # east face: broken at the 1S02 grade exit (east_door) and the 1H02 breezeway door (r02 C6)
+    xe, e2, e3 = P[5][0], E_DOOR_HW + 0.30, E_1H02_HW + 0.10
     plinth([P[5], (xe, E_1S02 - e2)], -0.30, 0.0, 0.0)
-    plinth([(xe, E_1S02 + e2), P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
+    plinth([(xe, E_1S02 + e2), (xe, E_1H02 - e3)], -0.30, 0.0, 0.0)
+    plinth([(xe, E_1H02 + e3), P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
 
     def belts(path, e0, e1):
         pp = ext_path(path, e0, e1)

@@ -234,11 +234,14 @@ MATDEF = {
     # mortar ~141/113/96); limestone ~194-231/189-223/183-203 (near neutral); verdigris copper mottled
     # 60-99/78-128/74-127 over dark bronze-brown recesses 48-66/55-70/52-65; clay tile ~178-215/115-145/95-122.
     # Brick Color1/Color2 are mixed per brick (bias 0), so the mean brick is ~0.5*0.91*c1 + 0.5*c2 = sRGB 125/71/58.
-    'brick': lambda n: mat_brick(n, (0.27, 0.085, 0.056), (0.165, 0.050, 0.034), (0.46, 0.39, 0.28)),
+    # r02: the r01 review measured rendered brick ~156/128/116 (10-25 % light vs photos 118-144/95-113/89-98) and
+    # limestone ~186/187/182 (cool vs warm cream 194-231/189-223/183-203), so brick and mortar are ~22 % darker
+    # (linear) and the limestone family is warmer and slightly lighter.
+    'brick': lambda n: mat_brick(n, (0.21, 0.066, 0.043), (0.128, 0.039, 0.026), (0.36, 0.30, 0.20)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.52, 0.49, 0.43), (0.66, 0.62, 0.54)),
-    'lime_carved': lambda n: mat_stone(n, (0.48, 0.45, 0.39), (0.58, 0.545, 0.475), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.52, 0.49, 0.43), (0.62, 0.58, 0.51), (0.42, 0.39, 0.34), 1.6, 0.78),
+    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55)),
+    'lime_carved': lambda n: mat_stone(n, (0.53, 0.48, 0.395), (0.65, 0.59, 0.49), 0.75, 3.0, 0.15),
+    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.46, 0.42, 0.35), 1.6, 0.78),
     'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
     'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
     'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
