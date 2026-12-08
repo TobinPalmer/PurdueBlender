@@ -27,7 +27,7 @@ ROOT = None
 SLABS = []      # (outer, holes, ztop, thickness, label) for the window check
 INST = []       # instanced furniture objects
 LOG = []
-RELEASE = "r10 c src 0b976b45c978 2026-12-07T19:06:03-0500"  # the frozen per-revision copy gets its tag here (cache scratch mk_release.py)
+RELEASE = "r10 d src c694b4bf1af3 2026-12-07T20:31:22-0500"  # the frozen per-revision copy gets its tag here (cache scratch mk_release.py)
 
 
 # ---------------------------------------------------------------- first-pass capture
@@ -669,6 +669,9 @@ def floors(mb):
             slab(mb, p, hs, z, top="polished", th=TH, edge="column", label="bar_%s_%d" % (("L2", "L3")[z > 6], k))
     sp = se_piece()
     slab(mb, sp, [[V2(q) for q in G["SE_STAIR_HOLE"]]], L2, top="polished", th=TH, edge="column", label="se_L2")
+    if G.get("EE_TOWER"):   # r10: east tower L3 floor (the wing west of it has its roof and glass top floor here)
+        slab(mb, piece([V2(p) for p in G["EE_TOWER"]], [YL(-12.5)]), [], L3, top="polished", th=TH, edge="column",
+             label="tw_L3")
     for k, p in enumerate(wing_w2_pieces()):
         slab(mb, p, [], W2, top="carpet", th=TH, edge="column", label="wing_W2_%d" % k)
 
@@ -1295,7 +1298,7 @@ def bar_level(mb, z):
         iwall(mb, (40.5, -12.5), (ESX[0], -12.5), z, zt)
         iwall(mb, (ESX[1], -12.5), (ELOB_X, -12.5), z, zt)
         iwall(mb, (ELOB_X, -12.5), (72.0, -12.5), z, zt, doors=((4.85, 3.5, 3.0),), leaf=None)   # SE corridor
-        iwall(mb, (72.0, -12.5), (G["BAR"][1][0] + 0.3, -12.5), z, zt, doors=((3.0, 1.0),))      # SE corner room
+        # r10: no SE corner room; the east tower is open to the east lobby (RESEARCH ANSWER 8)
     else:
         iwall(mb, (1.66, -2.6), (40.5, -2.6), z, zt)
         iwall(mb, (40.5, -12.25), (40.5, COR_E[0]), z, zt)
@@ -1521,11 +1524,31 @@ def place_atrium_fp(mb):
         ztop = max(p.z for p in ws)
         rt = max(math.hypot(p.x - a.x, p.y - a.y) for p in ws if p.z > ztop - 0.03)
         zt = CAP_Z + (ztop - a.z)
-        for ob in fp("ARMS_Suspension_Cable_"):
-            p0 = r8m(ob).translation
-            d = Vector((p0.x - a.x, p0.y - a.y)).normalized()
-            q = C + d * 1.3
-            fit(ob, Vector((C.x + d.x * 0.8 * rt, C.y + d.y * 0.8 * rt, zt - 0.01)), Vector((q.x, q.y, zred(q.y) - 0.02)))
+        # r10: 1 vertical apex cable + 3 diagonal stays from rim lugs up to the white trusses (interior_layout row 176;
+        # r09 hung four near-vertical cables from the hatch ring). The apex cable ends on a short spreader between the
+        # x -36 / -32 trusses; stay anchors are bottom-chord points on the trusses (positions are estimates).
+        def rig13():
+            cables = sorted(fp("ARMS_Suspension_Cable_"), key=lambda o: o.name)
+            radial = lambda p: math.hypot(p.x - a.x, p.y - a.y)
+            rb = max(radial(p) for p in ws)
+            zr = CAP_Z + (min(p.z for p in ws if radial(p) > rb - 0.03) - a.z)
+            chord = lambda y: zred(y) - 0.12 - 0.9 - 0.06       # underside of a truss bottom chord
+            rig = []
+            if cables:
+                zs = zred(C.y) - 0.12 - 0.9
+                beam(mb, "whitesteel", (-36.0, C.y, zs), (-32.0, C.y, zs), w=0.12)
+                fit(cables[0], Vector((C.x, C.y, zt - 0.01)), Vector((C.x, C.y, zs - 0.06)))
+                rig.append("apex z %.2f-%.2f" % (zt - 0.01, zs - 0.06))
+            for ob, q in zip(cables[1:], ((-32.0, -1.63), (-40.0, -5.01), (-36.0, -10.8))):
+                q = Vector(q)
+                d = (q - C).normalized()
+                P = Vector((C.x + d.x * (rb + 0.02), C.y + d.y * (rb + 0.02), zr + 0.06))
+                Q = Vector((q.x, q.y, chord(q.y)))
+                fit(ob, P, Q)
+                rig.append("stay (%.2f, %.2f, %.2f)->(%.1f, %.2f, %.2f) %.0f deg" % (
+                    P.x, P.y, P.z, Q.x, Q.y, Q.z, math.degrees(math.atan2(Q.z - P.z, (Q - P).to_2d().length))))
+            LOG.append("capsule rig 1+3: rim r %.2f z %.2f; %s" % (rb, zr, "; ".join(rig)))
+        soft("capsule_rig", rig13)
         cans = sorted(fp("ARMS_Apollo_RCS_Block_"), key=lambda o: o.name)
         spots = sorted(fp("ARMS_Light_Spacecraft_Spot_"), key=lambda o: o.name)
         aim = Vector((C.x, C.y, CAP_Z + 1.4))
@@ -1555,6 +1578,112 @@ def nw_lobby(mb):
         rail(mb, [(bar_line_x(LOB_Y[0]) + 0.3, LOB_Y[0]), (LOB_X, LOB_Y[0]), (LOB_X, LOB_Y[1])], z)
         if z == L3:
             rail(mb, [(GAL_X[1], LOB_Y[1]), (LOB_X, LOB_Y[1])], z)
+
+
+# ---------------------------------------------------------------- r10 NW entry: vestibule and X-37B (estimates)
+NW_VEST = (22.4, 28.8, 38.3, 41.45, 0.9)   # wing frame a0, a1, b0, b1, chamfer: ACM box round the two NW door pairs
+X37 = (26.8, 38.4, 8.4, 1.0)               # X-37B display: centre a, b; axis z; scale (8.9 m x 4.5 m vehicle)
+
+
+def soft(name, f):
+    """Optional r10 feature: an exception is printed (ARMS_INT_SOFT_ERROR) and logged but does not fail the stage."""
+    import traceback
+    try:
+        f()
+    except Exception:
+        print("ARMS_INT_SOFT_ERROR", name)
+        traceback.print_exc()
+        LOG.append("SOFT ERROR in %s" % name)
+
+
+def plate(mb, mat, pts, n, th):
+    """Thin prism from a planar 3D polygon pts, th thick along the unit normal n."""
+    top = [p + n * (th / 2) for p in pts]
+    bot = [p - n * (th / 2) for p in pts]
+    mb.quad(mat, top)
+    mb.quad(mat, bot[::-1])
+    for k in range(len(pts)):
+        mb.quad(mat, [bot[k - 1], bot[k], top[k], top[k - 1]])
+
+
+def nw_vestibule(mb):
+    """Grey ACM (Sea Wolf) vestibule round the two NW door pairs: solid side walls to the curtain wall, chamfered glass
+    front with two glass door pairs, flat roof (frp_nw_lobby_bridges_02, 2016_01 crop; size and position estimates)."""
+    a0, a1, b0, b1, c = NW_VEST
+    P = [V2(wpt(a, b)) for a, b in ((a0, b1), (a0, b0 + c), (a0 + c, b0), (a1 - c, b0), (a1, b0 + c), (a1, b1))]
+    zg, zf = L1 + 2.65, L1 + 3.25
+    for k, (A, B) in enumerate(zip(P, P[1:])):
+        if k in (0, 4):
+            iwall(mb, A, B, L1, zf, t=0.12, mat="seawolf")
+            continue
+        glasswall(mb, A, B, L1, zg, pitch=2.3 if k == 2 else 0.9)
+        tt = (B - A).normalized()
+        nr = Vector((-tt.y, tt.x))
+        mb.box("seawolf", A - nr * 0.08, tt, nr, (B - A).length, 0.16, zg, zf)
+    A, B = P[2], P[3]
+    tt = (B - A).normalized()
+    nr = Vector((-tt.y, tt.x))
+    for u in (0.2, 1.1, 2.0, 2.6, 3.5, 4.4):              # door stiles: two pairs of 0.9 m leaves
+        mb.box("frame", A + tt * (u - 0.03) - nr * 0.04, tt, nr, 0.06, 0.08, L1, L1 + 2.45)
+    mb.box("frame", A - nr * 0.04, tt, nr, (B - A).length, 0.08, L1 + 2.4, L1 + 2.5)
+    for u in (0.65, 1.55, 3.05, 3.95):                    # push bars on both faces
+        for s in (-1.0, 1.0):
+            mb.box("stainless", A + tt * (u - 0.3) + nr * (s * 0.07 - 0.015), tt, nr, 0.6, 0.03, L1 + 1.0, L1 + 1.04)
+    G["poly_holes"](mb, "seawolf", G["ccw"]([tuple(p) for p in P]), [], zf + 0.12, under="seawolf", thick=0.12,
+                    edge="seawolf")
+    LOG.append("NW vestibule (estimate): a %.1f-%.1f, b %.2f-%.2f, roof %.2f; inner face %.2f m with 2 door pairs" % (
+        a0, a1, b0, b1, zf + 0.12, (B - A).length))
+
+
+def x37b(mb):
+    """Full-scale X-37B model hung in the NW lobby (2016_01 crop: 'U.S. AIR' lettering ~8 m up behind the doors-bay
+    glass), nose toward the bar, port side to the glass; simplified hull, delta wings, V-tails and body flap after the
+    published 8.9 m x 4.5 m vehicle. Position, height and scale are estimates."""
+    M["x37"] = _mat("ARMS_SP_Int_X37B_Black", (0.035, 0.035, 0.04), 0.55)[0]
+    ca, cb, cz, s = X37
+    e1 = Vector((G["U_W"][0], G["U_W"][1], 0.0)).normalized()
+    e2 = Vector((G["V_W"][0], G["V_W"][1], 0.0)).normalized()
+    e3 = Vector((0.0, 0.0, 1.0))
+    o = V2(wpt(ca, cb))
+    O = Vector((o.x, o.y, cz))
+    P = lambda x, y, z: O + (e1 * x + e2 * y + e3 * z) * s
+    half = [(0.6, -0.6), (0.85, -0.35), (0.85, 0.25), (0.55, 0.6)]
+    sec = half + [(-y, z) for (y, z) in half[::-1]]
+    R = [[P(x, y * k, z * k + dz) for (y, z) in sec] for (x, k, dz) in
+         ((-4.45, 1.0, 0.0), (1.9, 1.0, 0.0), (3.6, 0.55, -0.1), (4.45, 0.12, -0.25))]
+    for r0, r1 in zip(R, R[1:]):
+        for i in range(len(sec)):
+            mb.quad("x37", [r0[i - 1], r0[i], r1[i], r1[i - 1]])
+    mb.quad("x37", R[0][::-1])
+    mb.quad("x37", R[-1])
+    for sg in (1.0, -1.0):
+        plate(mb, "x37", [P(x, sg * y, -0.45) for (x, y) in ((0.4, 0.7), (-3.2, 2.27), (-4.0, 2.27), (-4.1, 0.7))],
+              e3, 0.12 * s)
+        r = P(0.0, sg * 0.55, 0.6)
+        fd = e2 * (0.643 * sg) + e3 * 0.766
+        fin = [r - e1 * (2.7 * s), r - e1 * (4.45 * s), r - e1 * (4.45 * s) + fd * (1.3 * s),
+               r - e1 * (3.7 * s) + fd * (1.3 * s)]
+        plate(mb, "x37", fin, fd.cross(e1).normalized(), 0.08 * s)
+    plate(mb, "x37", [P(-4.4, -0.7, -0.56), P(-4.4, 0.7, -0.56), P(-4.75, 0.7, -0.56), P(-4.75, -0.7, -0.56)], e3,
+          0.06 * s)
+    for x in (-2.6, 1.6):
+        for y in (-0.3, 0.3):
+            p = P(x, y, 0.6)
+            mb.box("stainless", (p.x - 0.006, p.y - 0.006), (1, 0), (0, 1), 0.012, 0.012, p.z, 11.84)
+    for sg in (1.0, -1.0):
+        cu = bpy.data.curves.new("ARMS_SP_Int_X37B_Text", "FONT")
+        cu.body, cu.size, cu.extrude = "U.S. AIR FORCE", 0.36 * s, 0.003
+        cu.align_x, cu.align_y = "CENTER", "CENTER"
+        cu.materials.append(M["whitepanel"])
+        ob = bpy.data.objects.new("ARMS_SP_Int_X37B_Text", cu)
+        bpy.data.collections[G["COLL"]].objects.link(ob)
+        ob.parent = ROOT
+        nrm = e2 * sg
+        m = Matrix((-e1 * sg, e3, nrm)).transposed().to_4x4()
+        m.translation = P(-0.6, 0.85 * sg, -0.05) + nrm * 0.012
+        ob.matrix_world = m
+    LOG.append("X-37B (estimate): centre a %.1f b %.1f z %.2f; nose a %.2f, tail a %.2f; span %.2f m; hangers to 11.84" % (
+        ca, cb, cz, ca + 4.45 * s, ca - 4.75 * s, 4.54 * s))
 
 
 def place_lobby_fp():
@@ -1774,11 +1903,12 @@ def se_wing(mb):
     U1, U2, PSW, PSE = se_frames()
     sp = se_piece()
     X, yS, big = Vector((1.0, 0.0)), Vector((0.0, -12.5)), 200.0
-    seo = cclip(sp, [PSW(-big, 7.45), PSW(big, 7.45), PSW(big, big), PSW(-big, big)])
-    K1 = _lx(PSW(0, 7.45), U1, yS, X)
+    # r10: SW-side corridor between v 5.5 and 7.25 (its walls meet the SE face 0.17 / 0.18 m clear of the r10 windows)
+    seo = cclip(sp, [PSW(-big, 7.25), PSW(big, 7.25), PSW(big, big), PSW(-big, big)])
+    K1 = _lx(PSW(0, 7.25), U1, yS, X)
     K2 = _lx(PSE(0, 8.95), U2, yS, X)
-    K3 = _lx(PSW(0, 7.45), U1, PSE(0, 8.95), U2)
-    K4 = _lx(PSW(0, 7.45), U1, PSE(0, 6.75), U2)
+    K3 = _lx(PSW(0, 7.25), U1, PSE(0, 8.95), U2)
+    K4 = _lx(PSW(0, 7.25), U1, PSE(0, 6.75), U2)
     st = [V2(q) for q in G["SE_STAIR_HOLE"]]
     sx0, sy0, sx1, sy1 = st[0].x, st[0].y, st[2].x, st[2].y
     ew, pw = sx1 + 0.2, sy0 - 0.2
@@ -1786,14 +1916,19 @@ def se_wing(mb):
     inner = [K1, K3, K2]
     room_a = cclip(rect(ew, -40.0, 100.0, -12.5), inner)
     room_b = cclip(rect(0.0, -40.0, 100.0, pw), inner)
+    # r10 (RESEARCH ANSWER 8): SE-face rooms end at the east tower (u > pc[-1]), which is open to the east lobby
+    pc = [7.3] + list(G.get("SE_CUTS_SE") or [12.86, 19.29, 22.5, 26.4])
+    tw = cclip(sp, [PSE(pc[-1], -big), PSE(big, -big), PSE(big, big), PSE(pc[-1], big)])
+    spc = cclip(sp, [PSE(-big, -big), PSE(pc[-1], -big), PSE(pc[-1], big), PSE(-big, big)])
     n = 0
     for z, zt, cz, top in ((L1, L2 - TH, CEIL[L1], L2 - TH), (L2, 11.85, CEIL[L2], 11.9)):
-        n += rooms(mb, PSW, [3.3, 7.37, 11.06, 14.75, 18.44, 22.12, 26.5], 0.25, 5.25, z, zt, kind="office",
-                   door_v=5.25, out=sp)
-        n += rooms(mb, PSE, [7.48, 14.95, 22.43, 26.17, 36.0], 0.25, 6.75, z, zt, kind=("lab", "class", "office", "class"),
+        n += rooms(mb, PSW, [3.3, 7.37, 11.06, 14.75, 18.44, 22.12, 26.5], 0.25, 5.5, z, zt, kind="office",
+                   door_v=5.5, out=sp)
+        n += rooms(mb, PSE, pc, 0.25, 6.75, z, zt, kind=("lab", "class", "office", None),
                    door_v=6.75, out=seo, door_at=2.0)
+        iwall(mb, PSE(pc[-1], 0.25), PSE(pc[-1], 6.75), z, zt)   # r10: tower side of the last room
         iwall(mb, K1, K3, z, zt, doors=((_ul(K1, K3, (sy0 + sy1) / 2), 1.0),))
-        iwall(mb, K4, PSW(27.0, 7.45), z, zt, poly=sp)
+        iwall(mb, K4, PSW(27.0, 7.25), z, zt, poly=sp)
         iwall(mb, K3, K2, z, zt, doors=((_ul(K3, K2, -19.6), 1.0), (_ul(K3, K2, -15.2), 1.0)))
         iwall(mb, (xl(pw), pw), (ew, pw), z, zt, t=0.2, mat="cmu")
         iwall(mb, (ew, pw), (ew, -12.5), z, zt, t=0.2, mat="cmu")
@@ -1804,7 +1939,9 @@ def se_wing(mb):
         if room_b:
             for x in (55.5, 57.6):
                 inst(T["shelf"], "store", (x, pw - 0.45), 0.0, z)
-        ceiling(mb, sp, [st], cz, ax=U1, top=top, label="se_%d" % int(z))
+        ceiling(mb, spc, [st], cz, ax=U1, top=top, label="se_%d" % int(z))
+        if tw:   # r10: east tower, lamps on the slab soffit
+            ceiling(mb, tw, [], (L2 if z == L1 else L3) - TH, ax=U2, mat=None, label="tw_%d" % int(z))
     if len(G["TOP_FLOORS"]) > 1:
         o, hs = G["TOP_FLOORS"][1]
         ceiling(mb, o, [], 14.55, ax=U2, label="se_W3")
@@ -1821,6 +1958,8 @@ def finish(mb):
     is kept dark for projection; deterministic partial blinds on ~40 % of the bar's top-row windows); soft area fill
     in the atrium, NW lobby and high bay."""
     ceiling(mb, piece(G["BAR"]), [], ROOF_IN, mat="plaster", lamps=False, label="deck")
+    if G.get("EE_TOWER"):   # r10: east tower top storey ceiling
+        ceiling(mb, piece([V2(p) for p in G["EE_TOWER"]], [YL(-12.5)]), [], ROOF_IN, mat="plaster", label="deck_tw")
     U, V, O = G["U_W"], G["V_W"], V2(G["W_SB"])
     wo = wing_out()
     nc = npart = 0
@@ -1993,6 +2132,8 @@ def run(G_in, MM, root, mb):
     stage("ARMS_SP_Int_Bar", *[(lambda z=z: (bar_level(mb, z), bar_ceilings(mb, z))) for z in (L1, L2, L3)])
     stage("ARMS_SP_Int_Atrium", lambda: atrium(mb), lambda: place_atrium_fp(mb))
     stage("ARMS_SP_Int_Lobby", lambda: nw_lobby(mb), place_lobby_fp)
+    stage("ARMS_SP_Int_NWEntry", lambda: soft("nw_vestibule", lambda: nw_vestibule(mb)),
+          lambda: soft("x37b", lambda: x37b(mb)))
     stage("ARMS_SP_Int_Wing", lambda: west_wing(mb))
     stage("ARMS_SP_Int_HighBay", lambda: high_bay(mb))
     stage("ARMS_SP_Int_SE", lambda: se_wing(mb))

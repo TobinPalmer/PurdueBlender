@@ -669,6 +669,9 @@ def floors(mb):
             slab(mb, p, hs, z, top="polished", th=TH, edge="column", label="bar_%s_%d" % (("L2", "L3")[z > 6], k))
     sp = se_piece()
     slab(mb, sp, [[V2(q) for q in G["SE_STAIR_HOLE"]]], L2, top="polished", th=TH, edge="column", label="se_L2")
+    if G.get("EE_TOWER"):   # r10: east tower L3 floor (the wing west of it has its roof and glass top floor here)
+        slab(mb, piece([V2(p) for p in G["EE_TOWER"]], [YL(-12.5)]), [], L3, top="polished", th=TH, edge="column",
+             label="tw_L3")
     for k, p in enumerate(wing_w2_pieces()):
         slab(mb, p, [], W2, top="carpet", th=TH, edge="column", label="wing_W2_%d" % k)
 
@@ -1295,7 +1298,7 @@ def bar_level(mb, z):
         iwall(mb, (40.5, -12.5), (ESX[0], -12.5), z, zt)
         iwall(mb, (ESX[1], -12.5), (ELOB_X, -12.5), z, zt)
         iwall(mb, (ELOB_X, -12.5), (72.0, -12.5), z, zt, doors=((4.85, 3.5, 3.0),), leaf=None)   # SE corridor
-        iwall(mb, (72.0, -12.5), (G["BAR"][1][0] + 0.3, -12.5), z, zt, doors=((3.0, 1.0),))      # SE corner room
+        # r10: no SE corner room; the east tower is open to the east lobby (RESEARCH ANSWER 8)
     else:
         iwall(mb, (1.66, -2.6), (40.5, -2.6), z, zt)
         iwall(mb, (40.5, -12.25), (40.5, COR_E[0]), z, zt)
@@ -1900,11 +1903,12 @@ def se_wing(mb):
     U1, U2, PSW, PSE = se_frames()
     sp = se_piece()
     X, yS, big = Vector((1.0, 0.0)), Vector((0.0, -12.5)), 200.0
-    seo = cclip(sp, [PSW(-big, 7.45), PSW(big, 7.45), PSW(big, big), PSW(-big, big)])
-    K1 = _lx(PSW(0, 7.45), U1, yS, X)
+    # r10: SW-side corridor between v 5.5 and 7.25 (its walls meet the SE face 0.17 / 0.18 m clear of the r10 windows)
+    seo = cclip(sp, [PSW(-big, 7.25), PSW(big, 7.25), PSW(big, big), PSW(-big, big)])
+    K1 = _lx(PSW(0, 7.25), U1, yS, X)
     K2 = _lx(PSE(0, 8.95), U2, yS, X)
-    K3 = _lx(PSW(0, 7.45), U1, PSE(0, 8.95), U2)
-    K4 = _lx(PSW(0, 7.45), U1, PSE(0, 6.75), U2)
+    K3 = _lx(PSW(0, 7.25), U1, PSE(0, 8.95), U2)
+    K4 = _lx(PSW(0, 7.25), U1, PSE(0, 6.75), U2)
     st = [V2(q) for q in G["SE_STAIR_HOLE"]]
     sx0, sy0, sx1, sy1 = st[0].x, st[0].y, st[2].x, st[2].y
     ew, pw = sx1 + 0.2, sy0 - 0.2
@@ -1912,14 +1916,19 @@ def se_wing(mb):
     inner = [K1, K3, K2]
     room_a = cclip(rect(ew, -40.0, 100.0, -12.5), inner)
     room_b = cclip(rect(0.0, -40.0, 100.0, pw), inner)
+    # r10 (RESEARCH ANSWER 8): SE-face rooms end at the east tower (u > pc[-1]), which is open to the east lobby
+    pc = [7.3] + list(G.get("SE_CUTS_SE") or [12.86, 19.29, 22.5, 26.4])
+    tw = cclip(sp, [PSE(pc[-1], -big), PSE(big, -big), PSE(big, big), PSE(pc[-1], big)])
+    spc = cclip(sp, [PSE(-big, -big), PSE(pc[-1], -big), PSE(pc[-1], big), PSE(-big, big)])
     n = 0
     for z, zt, cz, top in ((L1, L2 - TH, CEIL[L1], L2 - TH), (L2, 11.85, CEIL[L2], 11.9)):
-        n += rooms(mb, PSW, [3.3, 7.37, 11.06, 14.75, 18.44, 22.12, 26.5], 0.25, 5.25, z, zt, kind="office",
-                   door_v=5.25, out=sp)
-        n += rooms(mb, PSE, [7.48, 14.95, 22.43, 26.17, 36.0], 0.25, 6.75, z, zt, kind=("lab", "class", "office", "class"),
+        n += rooms(mb, PSW, [3.3, 7.37, 11.06, 14.75, 18.44, 22.12, 26.5], 0.25, 5.5, z, zt, kind="office",
+                   door_v=5.5, out=sp)
+        n += rooms(mb, PSE, pc, 0.25, 6.75, z, zt, kind=("lab", "class", "office", None),
                    door_v=6.75, out=seo, door_at=2.0)
+        iwall(mb, PSE(pc[-1], 0.25), PSE(pc[-1], 6.75), z, zt)   # r10: tower side of the last room
         iwall(mb, K1, K3, z, zt, doors=((_ul(K1, K3, (sy0 + sy1) / 2), 1.0),))
-        iwall(mb, K4, PSW(27.0, 7.45), z, zt, poly=sp)
+        iwall(mb, K4, PSW(27.0, 7.25), z, zt, poly=sp)
         iwall(mb, K3, K2, z, zt, doors=((_ul(K3, K2, -19.6), 1.0), (_ul(K3, K2, -15.2), 1.0)))
         iwall(mb, (xl(pw), pw), (ew, pw), z, zt, t=0.2, mat="cmu")
         iwall(mb, (ew, pw), (ew, -12.5), z, zt, t=0.2, mat="cmu")
@@ -1930,7 +1939,9 @@ def se_wing(mb):
         if room_b:
             for x in (55.5, 57.6):
                 inst(T["shelf"], "store", (x, pw - 0.45), 0.0, z)
-        ceiling(mb, sp, [st], cz, ax=U1, top=top, label="se_%d" % int(z))
+        ceiling(mb, spc, [st], cz, ax=U1, top=top, label="se_%d" % int(z))
+        if tw:   # r10: east tower, lamps on the slab soffit
+            ceiling(mb, tw, [], (L2 if z == L1 else L3) - TH, ax=U2, mat=None, label="tw_%d" % int(z))
     if len(G["TOP_FLOORS"]) > 1:
         o, hs = G["TOP_FLOORS"][1]
         ceiling(mb, o, [], 14.55, ax=U2, label="se_W3")
@@ -1947,6 +1958,8 @@ def finish(mb):
     is kept dark for projection; deterministic partial blinds on ~40 % of the bar's top-row windows); soft area fill
     in the atrium, NW lobby and high bay."""
     ceiling(mb, piece(G["BAR"]), [], ROOF_IN, mat="plaster", lamps=False, label="deck")
+    if G.get("EE_TOWER"):   # r10: east tower top storey ceiling
+        ceiling(mb, piece([V2(p) for p in G["EE_TOWER"]], [YL(-12.5)]), [], ROOF_IN, mat="plaster", label="deck_tw")
     U, V, O = G["U_W"], G["V_W"], V2(G["W_SB"])
     wo = wing_out()
     nc = npart = 0

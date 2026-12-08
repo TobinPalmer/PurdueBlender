@@ -134,3 +134,27 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
   - int_src 0b976b45c978 -> `build_neil_armstrong_hall_interior_r10.py` sha256 513ac07d1908... (RELEASE "r10 c ...")
 - Static checks: py_compile OK, undef_check 0 problems on both builders; facade harness 0 conflicts on all 9 faces (same opening counts as r09).
 - task-1975 (r09) is in the plans stage; task-2196 (r10) is queued at position 27 of 28.
+
+## 2026-12-08 01:35Z - r09 superseded; r10 release "d" (RESEARCH ANSWER 8)
+- r09 is closed as an incomplete, unreviewed revision: asset 98cdcb52...c543 (committed 7515f36b) with fresh_open, the
+  interior set (13), plans (4) and a partial matched set (11 views); the views set never ran because the 00:53Z server
+  restart killed task-1975. Not re-run: r10 supersedes it.
+- r10 job = task-2566 (queued 01:02Z; position 2 of 13 at 01:31Z). It builds on `cache/.../assets/r10_cand.blend` with the
+  `_r10.py` copies, then `final_pass.py` sets check,fresh,interior,plans,matched,views into `audit/.../second_pass/r10`.
+- Release `mk_release.py r10 d` at 01:31Z: ext_src bf05c9e20c35 -> `_second_pass_r10.py` sha256 29bda9b3...,
+  int_src c694b4bf1af3 -> `_interior_r10.py` sha256 e89631b1... (RELEASE "r10 d ...").
+- r10 d adds RESEARCH ANSWER 8 (east end + roof; estimates): SE face = 7 window bays (pitch 3.214) + blank brick +
+  limestone strip to a 2.2 m door bay (2 glass doors, canopy, CW above, pier) at u 26.55; full-height curtain wall from
+  there to the east point, wrapping 6.2 m onto the NE face (no caps on the panes at the point); NE east doors removed;
+  east tower (SE face u > 26.55, south of the bar line) open to the east lobby inside, tower floors L2 (se_L2), L3
+  (tw_L3), ceiling deck_tw; main-bar top: long low penthouse (x -56.2..43.35, top 21.53) with 5 louvre banks in its
+  north wall, 2 units; open roof court east of x 43.35 down to the 16.7 roof, with a plant skid, 2 fans, a cabinet
+  and 7 white trusses; r09 placeholder roof unit removed. Interior: SW-side corridor v 5.5-7.25, SE-face rooms cut at
+  7.3/12.86/19.29/22.5/26.4, SE corner room wall removed.
+- Patch scripts: `cache/.../scratch/patch_a8a.py`, `patch_a8b.py` (pre-patch copy `build_ext_pre_a8.py`).
+- Static checks (01:30Z): py_compile OK and undef_check 0 problems on both builders; facade harness 0 conflicts on all 9
+  faces (se_se 17 openings = 14 windows + door + 2 CW; ne 9 = CW + 8 windows); stub run of build_inner_roof z
+  16.70..21.58 (< 21.6), build_wing x max 83.114; penthouse NW corner sits where the band top is 20.65 (< lid 21.38).
+- After task-2566: check EXIT/SHA/size, `ARMS_INT release r10 d`, no ARMS_INT_ERROR / ARMS_EXT_SOFT_ERROR, window
+  check, min z (expect -0.10), object count, bounds; look at the east end, roof court and tower interior renders; copy the
+  asset to `modular/buildings/neil_armstrong_hall.blend`; commit; start the primary review (review_r03).

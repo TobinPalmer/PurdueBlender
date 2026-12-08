@@ -274,3 +274,51 @@ so nothing is saved. `interior_layout.md` (research dossier) marks each space as
 - **Repeated furniture** uses linked duplicates (shared meshes).
 - **Below grade:** the lower level and the partial sub-basement are documented in `interior_layout.md` ("Below grade (not
   modelled: sp_render ground constraint)") and not modelled.
+
+
+## r09 status (closed 2026-12-08, not reviewed)
+
+r09 (asset SHA-256 98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543, committed 7515f36b) is closed
+without a review. Its evidence is incomplete: fresh_open, the interior set (13 views), plans (4) and 11 matched views
+exist; the views set never ran because a server restart killed the job at 00:53Z. It also has a known defect: hidden
+first-pass strays (service module, engine nozzle) read at the origin after a fresh open, so the harness ground sits at
+-1.42 m and the building floats about 1.3 m in its official views. r10 supersedes it.
+
+## r10 (built by task-2566; release "r10 d")
+
+### Exterior (RESEARCH ANSWER 8; README rows 187/188/203/204; sources/annotated_roof_and_east_end_req8.jpg)
+
+All widths, pitches and heights below are estimates from photos and aerials, not measurements.
+
+- **SE face of the SE wing.** 7 window bays from the tip (pitch 3.214 m, two rows), then blank brick and a limestone
+  edge strip up to a door bay at 26.55 m from the tip. The wedge stays flush with no notch (user decision); the real
+  wall bends north at the door bay.
+- **East tower.** A 2.2 m door bay (two glass doors under a Sea Wolf canopy, curtain wall above, Sea Wolf pier), then a
+  full-height curtain wall to the east point, wrapping 6.2 m onto the NE face. Curtain-wall caps sit at the north
+  curtain wall's heights, with no caps on the panes at the point. Sea Wolf fascia, flat roof; a Sea Wolf wall above the
+  wing roof on the tower's west side. The wing roof and its glass top floor stop at the tower.
+- **NE face.** Curtain-wall wrap, pier, then brick with the same courses and 8 punched windows. The r09 east entrance
+  doors and canopy on this face are removed: the doors are in the SE door bay now.
+- **Bar south wall over the tower.** Only the strip above the tower ceiling (16.65-17.0 m) remains.
+- **Main-bar top.** A long, low penthouse on the flat top (x -56.2..43.35 m, top 21.53 m) with 5 louvre banks in its north
+  wall and 2 small units beside it. East of x 43.35 the flat top is open down to the 16.7 m wall-top roof as a court
+  framed by the band's inner faces (Sea Wolf below the deck, red above), with a plant skid, 2 fans, a cabinet and 7
+  white trusses. The r09 placeholder roof unit is removed.
+
+### Interior
+
+- The east tower is open to the east lobby (the r09 SE corner room wall is removed). Lamps sit on the tower's slab
+  soffits at L1 and L2; it has an L3 floor and a top ceiling at 16.65 m.
+- **SE wing.** The SW-side corridor is now v 5.5-7.25. Its walls meet the SE face 0.17 / 0.18 m clear of the r10
+  windows. The SE-face rooms are cut at 7.3 / 12.86 / 19.29 / 22.5 / 26.4 m (lab, class, office, windowless store), with a
+  wall on the tower side.
+- **Strays.** The r8 strays' pose is baked into their meshes (`bake_pose`). Expected minimum z is -0.10 m (to verify
+  in r10).
+- Also new in r10 (releases a-c): the ARMS 1010 150-seat tiered hall, rig 13, the NW vestibule and X-37B, and the NW
+  doors bay with 2 door pairs and a Sea Wolf pier.
+
+### Static checks (before the build)
+
+- py_compile and undef_check: 0 problems on both builders.
+- Facade harness: 0 conflicts on all 9 faces.
+- Stub run of build_inner_roof: z 16.70..21.58 m.
