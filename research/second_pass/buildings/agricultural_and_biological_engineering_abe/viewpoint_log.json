@@ -1,0 +1,222 @@
+{
+  "building_id": "agricultural_and_biological_engineering_abe",
+  "local_origin_campus_xy_m": [-246.71846085020562, -632.8773862787382],
+  "local_axes": "+X east, +Y north, +Z up (m above local perimeter ground median 188.912 m NAVD88 = 619.79 ftUS)",
+  "principal_axis_rotation_note": "Building grid is rotated 1.80 deg clockwise from cardinal: North wall (E02) outward normal = (+0.0315, +0.9995) [az 1.80 deg]; East wall (E11-E23) outward normal = (+0.9995, -0.0315) [az 91.80 deg]; South wall (E36-E60) outward normal = (-0.0315, -0.9995) [az 181.80 deg]; West wall (E73, E01) outward normal = (-0.9995, +0.0315) [az 271.80 deg].",
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_2023",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_local_xyz_m": [0.0, -35.0, 650.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "roof_1928_north_wing_all_slopes_monitor_dormer",
+        "roof_glazed_connector_flat_membrane",
+        "roof_2021_addition_tile_collar_mech_well_corner_terraces",
+        "perimeter_all_76_vertices_E00_to_E75",
+        "south_canopy_shadows_and_walks"
+      ],
+      "limitations": "Near-nadir 7.62 cm resolution; confirms all 76 footprint vertices, roof hips/valleys, and central mechanical equipment layout, but does not show vertical facade mullions."
+    },
+    {
+      "view_id": "V02_LIDAR_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_local_xyz_m": [0.0, 0.0, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "ground_datum_all_4_sides",
+        "roof_1928_north_wing_all_planes_and_monitor"
+      ],
+      "limitations": "Acquired April 2018 prior to late-2018 demolition of the old 1-story south wing (Z = 5.47-7.99 m). Directly measures site ground (188.912 m NAVD88 +/- 0.15 m) and retained 1928 North Wing roof (eave 12.20-12.43 m, ridge 16.47 m, monitor max 17.06 m, N pitch 29.71 deg); does not cover the 2020-2021 South Addition."
+    },
+    {
+      "view_id": "V03_EAST_NE_SUNNY_SHIFT",
+      "source_id": "S03",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 summer daylight",
+      "approx_local_xyz_m": [56.0, 18.5, 1.7],
+      "compass_bearing_deg": 242.0,
+      "blender_rotation_deg": [90.0, 0.0, 118.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "addition_east_facade_E10_to_E23",
+        "addition_ne_return_E09",
+        "east_glazed_main_lobby_E04_to_E08",
+        "historic_1928_east_facade_E03",
+        "historic_1928_north_facade_E02_east_oblique",
+        "addition_f4_clerestory_east_and_north_east"
+      ],
+      "limitations": "Zero-tilt architectural shift lens (vertical walls strictly vertical in image space; NE corner Z-fit RMSE = 1.00 px). North facade of 1928 wing is viewed at a steep oblique angle (~40 deg) and street trees partially screen its western half."
+    },
+    {
+      "view_id": "V04_EAST_NE_DUSK_SHIFT",
+      "source_id": "S04",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 dusk",
+      "approx_local_xyz_m": [57.0, 19.5, 1.7],
+      "compass_bearing_deg": 240.0,
+      "blender_rotation_deg": [90.0, 0.0, 120.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "addition_east_facade_E10_to_E23",
+        "addition_ne_return_E09",
+        "east_glazed_main_lobby_E04_to_E08",
+        "historic_1928_east_facade_E03",
+        "historic_1928_north_facade_E02_east_oblique"
+      ],
+      "limitations": "Nearly identical station to V03 under dusk lighting; ideal for verifying glass transparency, interior stair/ceiling lighting, and artificial vs. daylight brick/limestone color shift."
+    },
+    {
+      "view_id": "V05_EAST_PORTAL_RAMP_CLOSE",
+      "source_id": "S05",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 sunny daylight",
+      "approx_local_xyz_m": [40.5, 13.5, 1.65],
+      "compass_bearing_deg": 218.0,
+      "blender_rotation_deg": [90.0, 0.0, 142.0],
+      "focal_mm_35mm_equiv": 32.0,
+      "faces_covered": [
+        "east_glazed_main_lobby_E04_to_E08",
+        "addition_ne_return_E09",
+        "addition_east_facade_E10_to_E23"
+      ],
+      "limitations": "Close sidewalk framing crops upper F4 roof above Bay E1 and omits 1928 East facade to the right; provides highest-resolution close-up of main entry canopy lettering, storefront mullions, brick coursing, and 0.61 m pier depth."
+    },
+    {
+      "view_id": "V06_SOUTHEAST_CORNER_SUNNY",
+      "source_id": "S06",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 sunny morning",
+      "approx_local_xyz_m": [46.0, -42.0, 1.7],
+      "compass_bearing_deg": 315.0,
+      "blender_rotation_deg": [90.0, 0.0, 45.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "addition_south_facade_E35_to_E61",
+        "addition_se_stepped_corner_E24_to_E34",
+        "addition_sw_stepped_corner_E62_to_E66_distant",
+        "addition_east_facade_E11_to_E23",
+        "historic_1928_east_facade_E03_partial"
+      ],
+      "limitations": "Street trees screen lower F1 bay of E13-E17 on East facade; full South facade (all 6 bays) and SE double-stepped entrance corner are unobstructed in direct sunlight."
+    },
+    {
+      "view_id": "V07_SOUTHEAST_CORNER_DUSK",
+      "source_id": "S07",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 dusk",
+      "approx_local_xyz_m": [39.0, -36.5, 1.65],
+      "compass_bearing_deg": 312.0,
+      "blender_rotation_deg": [90.0, 0.0, 48.0],
+      "focal_mm_35mm_equiv": 24.0,
+      "faces_covered": [
+        "addition_south_facade_E35_to_E61",
+        "addition_se_stepped_corner_E24_to_E34",
+        "addition_east_facade_E11_to_E23",
+        "historic_1928_east_facade_E03_partial"
+      ],
+      "limitations": "Closer wide-angle SE crosswalk position than V06; shows underside metal soffit projections of the 6 South F2-F3 oriel bay windows and cantilevered roof V-struts with high contrast."
+    },
+    {
+      "view_id": "V08_SOUTH_ELEVATED_COMPLETED",
+      "source_id": "S08",
+      "type": "elevated_photo",
+      "capture_date": "c. 2020-2021 sunny daylight",
+      "approx_local_xyz_m": [-10.0, -62.0, 19.5],
+      "compass_bearing_deg": 12.0,
+      "blender_rotation_deg": [78.0, 0.0, -12.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "addition_south_facade_E35_to_E61_frontal",
+        "addition_sw_stepped_corner_E62_to_E66_frontal",
+        "addition_se_stepped_corner_E30_to_E34_frontal",
+        "addition_f4_south_clerestory_and_tile_roof_slope",
+        "rooftop_exhaust_stacks_tops"
+      ],
+      "limitations": "Lyles-Porter roof eave at far upper-left clips the western edge of F4 clerestory over Bay S6; otherwise provides an unobstructed near-orthographic elevation of the entire South front including both SW and SE corner entrances."
+    },
+    {
+      "view_id": "V09_WEST_HIGHBAY_FRONTAL_SHIFT",
+      "source_id": "S09",
+      "type": "ground_photo_shift_lens",
+      "capture_date": "c. 2021 sunny afternoon",
+      "approx_local_xyz_m": [-58.0, -6.0, 1.7],
+      "compass_bearing_deg": 91.8,
+      "blender_rotation_deg": [90.0, 0.0, -91.8],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "addition_west_highbay_facade_E73_full",
+        "west_connector_wall_E75_partial",
+        "historic_1928_west_facade_E01_sw_corner_partial",
+        "addition_sw_stepped_corner_west_face_E67_to_E71_partial"
+      ],
+      "limitations": "Top crop cuts just below the F3 metal header (at Z ~ 16.3 m) on Edge E73, and blue tractor at bottom-left partially masks the lower half of North overhead door Bay W1; provides sub-2cm horizontal/vertical calibration (49.121 px/m)."
+    },
+    {
+      "view_id": "V10_NORTH_NNE_DRONE_OBLIQUE",
+      "source_id": "S10",
+      "type": "drone_oblique_photo",
+      "capture_date": "c. 2020 sunny daylight",
+      "approx_local_xyz_m": [12.0, 56.0, 28.0],
+      "compass_bearing_deg": 202.0,
+      "blender_rotation_deg": [63.0, 0.0, 158.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "historic_1928_north_facade_E02_groups_N2_to_N8",
+        "historic_1928_roof_north_and_east_slopes",
+        "addition_north_courtyard_facade_F2_to_F4_full",
+        "addition_north_and_west_red_tile_roof_collar"
+      ],
+      "limitations": "Taken near final completion (one scaffold bay remains on North courtyard wall Bay CN1 and North lawn landscaping is in progress); 'ABE Building Tour' text overlay partially crosses the East connector zone at left."
+    },
+    {
+      "view_id": "V11_NORTH_LAWN_WINTER",
+      "source_id": "S11",
+      "type": "ground_photo",
+      "capture_date": "pre-2014 winter",
+      "approx_local_xyz_m": [26.0, 46.0, 1.6],
+      "compass_bearing_deg": 235.0,
+      "blender_rotation_deg": [90.0, 0.0, 125.0],
+      "focal_mm_35mm_equiv": 35.0,
+      "faces_covered": [
+        "historic_1928_north_facade_E02_full_N1_to_N8"
+      ],
+      "limitations": "Bare winter tree trunks cross parts of upper mullions, and pre-2020 dark sash were replaced with white-framed energy-efficient 1-over-1 sash during the 2020 renovation (compare V03/V10); confirms exact 8-group layout from NE corner to NW corner."
+    },
+    {
+      "view_id": "V12_HISTORIC_SOUTH_WALL_2018",
+      "source_id": "S12",
+      "type": "elevated_photo",
+      "capture_date": "2018-11-07",
+      "approx_local_xyz_m": [-10.0, -62.0, 19.5],
+      "compass_bearing_deg": 12.0,
+      "blender_rotation_deg": [78.0, 0.0, -12.0],
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "historic_1928_south_facade_full_width",
+        "historic_1928_south_roof_slope_and_all_5_dormers"
+      ],
+      "limitations": "Shows 1928+1940 South wall immediately after 1-story south wing demolition (white plaster/CMU demolition scars on F1-F2 were subsequently reclad in brick / enclosed inside the 2020-2021 Parker Grand Lobby & courtyard connector); uniquely documents all 5 south roof dormers and F3 south windows."
+    },
+    {
+      "view_id": "V13_ARCHIVAL_1928_1956",
+      "source_id": "S13",
+      "type": "archival_ground_photos",
+      "capture_date": "c.1928 and 1956-09-14",
+      "approx_local_xyz_m": [52.0, 38.0, 1.6],
+      "compass_bearing_deg": 225.0,
+      "focal_mm_35mm_equiv": 40.0,
+      "faces_covered": [
+        "historic_1928_east_facade_E03",
+        "historic_1928_north_facade_original_N1_N3_and_1940_frieze_N4_N5"
+      ],
+      "limitations": "Historical monochrome imagery (original multi-pane 6-over-6 sash and demolished 1-story south wing); establishes exact 1928 vs. 1940 masonry phases and carved frieze typography."
+    }
+  ]
+}

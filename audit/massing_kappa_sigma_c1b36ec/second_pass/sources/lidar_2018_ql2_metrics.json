@@ -1,0 +1,289 @@
+{
+  "building_id": "massing_kappa_sigma_c1b36ec",
+  "source_tile": "in2018_30001885_12",
+  "source_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_30001885_12.copc.laz",
+  "provider": "Indiana Geographic Information Office (IGIO) / USGS 3DEP Statewide QL2 LiDAR (2018)",
+  "acquisition_date": "2018-04-20",
+  "retrieved_at": "2026-12-08",
+  "horizontal_crs": "EPSG:2968 NAD83(HARN) / Indiana West (ftUS)",
+  "vertical_crs": "EPSG:6360 NAVD88 height - Geoid12B (ftUS), converted by exact US survey foot 1200/3937 m/ft",
+  "cache_clip_file": "in2018_30001885_12.kappa_sigma_clip.las",
+  "cache_clip_bytes": 351018,
+  "cache_clip_sha256": "ef4e04e4e7e6c3ac39bfb62dc018f418c6303f89a803ebde7e053aab70d2a2c2",
+  "point_count": 11652,
+  "class_counts": {
+    "1_unclassified_surface": 5969,
+    "2_bare_earth_ground": 5669,
+    "7_low_noise": 14
+  },
+  "reference_grade_navd88_m": 187.9,
+  "ground_zones_navd88_m": {
+    "north_street_roadway_median": 186.93,
+    "south_sidewalk_p10": 187.21,
+    "south_upper_lawn_median": 187.89,
+    "east_parking_lot_median": 187.54,
+    "north_parking_lot_median": 188.13,
+    "west_side_yard_median": 188.11
+  },
+  "building_frame_uv": {
+    "origin_campus_xy_m": [
+      353.5739,
+      -150.701
+    ],
+    "origin_vertex": "FID 804 v31 (SW corner of West Wing)",
+    "u_axis_east_deg": -1.688,
+    "u_unit_vector": [
+      0.999566,
+      -0.029457
+    ],
+    "v_unit_vector": [
+      0.029457,
+      0.999566
+    ]
+  },
+  "measured_heights_above_z_ref_187_90m": {
+    "front_south_brick_terrace_deck": 0.82,
+    "front_south_brick_terrace_parapet_coping": 1.8,
+    "north_courtyard_deck_lower_tier": 4.45,
+    "north_courtyard_deck_upper_tier_roof_rail": 7.15,
+    "west_wing_eaves": 8.65,
+    "west_wing_3_west_dormer_tops": 9.85,
+    "west_wing_ns_ridge": 13.38,
+    "west_central_connector_south_eave": 8.8,
+    "west_central_connector_south_3light_dormer_top": 10.02,
+    "west_central_connector_ew_ridge": 13.44,
+    "center_west_south_gable_eave": 8.95,
+    "center_west_south_gable_ridge": 12.05,
+    "center_west_north_wing_eaves": 9.3,
+    "center_west_north_wing_ns_ridge": 11.85,
+    "central_high_tudor_hall_eaves_south_and_north": 9.35,
+    "central_high_tudor_hall_3_south_and_3_north_dormer_tops": 10.23,
+    "central_high_tudor_hall_jerkinhead_ew_ridge": 15.73,
+    "west_ornate_chimney_pots_top": 13.89,
+    "east_ornate_chimney_pots_top": 13.77,
+    "east_halftimber_wing_eaves": 9.15,
+    "east_halftimber_wing_ns_ridge": 12.64
+  },
+  "zone_raw_stats": {
+    "West Wing Roof (overall)": {
+      "n": 343,
+      "h_p10": 9.05,
+      "h_p50": 11.34,
+      "h_p75": 12.46,
+      "h_p90": 13.1,
+      "h_max": 13.45,
+      "z_navd88_p50": 199.24,
+      "z_navd88_max": 201.35
+    },
+    "West Wing Ridge Strip": {
+      "n": 64,
+      "h_p10": 11.67,
+      "h_p50": 12.38,
+      "h_p75": 12.92,
+      "h_p90": 13.33,
+      "h_max": 13.4,
+      "z_navd88_p50": 200.28,
+      "z_navd88_max": 201.3
+    },
+    "West Wing West Eave Strip": {
+      "n": 38,
+      "h_p10": 8.61,
+      "h_p50": 9.31,
+      "h_p75": 9.51,
+      "h_p90": 9.73,
+      "h_max": 9.85,
+      "z_navd88_p50": 197.21,
+      "z_navd88_max": 197.75
+    },
+    "West Wing East Eave Strip": {
+      "n": 44,
+      "h_p10": 9.95,
+      "h_p50": 11.06,
+      "h_p75": 11.44,
+      "h_p90": 12.4,
+      "h_max": 13.36,
+      "z_navd88_p50": 198.96,
+      "z_navd88_max": 201.26
+    },
+    "West Wing 3 West Dormers": {
+      "n": 44,
+      "h_p10": 8.57,
+      "h_p50": 9.44,
+      "h_p75": 9.8,
+      "h_p90": 10.0,
+      "h_max": 10.1,
+      "z_navd88_p50": 197.34,
+      "z_navd88_max": 198.0
+    },
+    "West-Central Connector Roof": {
+      "n": 124,
+      "h_p10": 9.42,
+      "h_p50": 11.07,
+      "h_p75": 12.35,
+      "h_p90": 13.21,
+      "h_max": 13.45,
+      "z_navd88_p50": 198.97,
+      "z_navd88_max": 201.35
+    },
+    "West-Central Connector Ridge": {
+      "n": 28,
+      "h_p10": 11.9,
+      "h_p50": 12.8,
+      "h_p75": 13.27,
+      "h_p90": 13.41,
+      "h_max": 13.45,
+      "z_navd88_p50": 200.7,
+      "z_navd88_max": 201.35
+    },
+    "West-Central South Eave": {
+      "n": 3,
+      "h_p10": 8.61,
+      "h_p50": 9.39,
+      "h_p75": 9.44,
+      "h_p90": 9.47,
+      "h_max": 9.49,
+      "z_navd88_p50": 197.29,
+      "z_navd88_max": 197.39
+    },
+    "North Courtyard Timber Deck": {
+      "n": 123,
+      "h_p10": 4.47,
+      "h_p50": 7.44,
+      "h_p75": 9.4,
+      "h_p90": 9.98,
+      "h_max": 13.59,
+      "z_navd88_p50": 195.34,
+      "z_navd88_max": 201.49
+    },
+    "Center-West South Gable Wing": {
+      "n": 92,
+      "h_p10": 9.46,
+      "h_p50": 11.38,
+      "h_p75": 12.1,
+      "h_p90": 12.86,
+      "h_max": 13.76,
+      "z_navd88_p50": 199.28,
+      "z_navd88_max": 201.66
+    },
+    "Center-West Gable Ridge": {
+      "n": 16,
+      "h_p10": 10.43,
+      "h_p50": 11.25,
+      "h_p75": 11.38,
+      "h_p90": 11.52,
+      "h_max": 12.18,
+      "z_navd88_p50": 199.15,
+      "z_navd88_max": 200.08
+    },
+    "Center-West North Wing (east of deck)": {
+      "n": 126,
+      "h_p10": 9.51,
+      "h_p50": 10.88,
+      "h_p75": 11.63,
+      "h_p90": 12.31,
+      "h_max": 13.64,
+      "z_navd88_p50": 198.78,
+      "z_navd88_max": 201.54
+    },
+    "Central High Tudor Hall Roof": {
+      "n": 382,
+      "h_p10": 9.7,
+      "h_p50": 12.28,
+      "h_p75": 14.1,
+      "h_p90": 15.03,
+      "h_max": 15.75,
+      "z_navd88_p50": 200.18,
+      "z_navd88_max": 203.65
+    },
+    "Central High Tudor Ridge Strip": {
+      "n": 55,
+      "h_p10": 14.31,
+      "h_p50": 14.97,
+      "h_p75": 15.47,
+      "h_p90": 15.69,
+      "h_max": 15.75,
+      "z_navd88_p50": 202.87,
+      "z_navd88_max": 203.65
+    },
+    "Central Tudor South Eave/Dormers": {
+      "n": 55,
+      "h_p10": 8.55,
+      "h_p50": 9.86,
+      "h_p75": 10.42,
+      "h_p90": 13.74,
+      "h_max": 13.8,
+      "z_navd88_p50": 197.76,
+      "z_navd88_max": 201.7
+    },
+    "Central Tudor North Eave/Dormers": {
+      "n": 39,
+      "h_p10": 9.44,
+      "h_p50": 9.78,
+      "h_p75": 10.47,
+      "h_p90": 10.82,
+      "h_max": 10.96,
+      "z_navd88_p50": 197.68,
+      "z_navd88_max": 198.86
+    },
+    "West Ornate Chimney": {
+      "n": 11,
+      "h_p10": 10.39,
+      "h_p50": 13.76,
+      "h_p75": 13.79,
+      "h_p90": 13.8,
+      "h_max": 13.89,
+      "z_navd88_p50": 201.66,
+      "z_navd88_max": 201.79
+    },
+    "East Ornate Chimney": {
+      "n": 14,
+      "h_p10": 10.11,
+      "h_p50": 10.34,
+      "h_p75": 12.89,
+      "h_p90": 13.73,
+      "h_max": 13.74,
+      "z_navd88_p50": 198.24,
+      "z_navd88_max": 201.64
+    },
+    "Front South Brick Terrace": {
+      "n": 85,
+      "h_p10": 0.74,
+      "h_p50": 1.8,
+      "h_p75": 2.21,
+      "h_p90": 2.64,
+      "h_max": 8.62,
+      "z_navd88_p50": 189.7,
+      "z_navd88_max": 196.52
+    },
+    "East Half-Timber Cross-Gable Wing": {
+      "n": 205,
+      "h_p10": 9.22,
+      "h_p50": 10.8,
+      "h_p75": 11.79,
+      "h_p90": 13.1,
+      "h_max": 15.59,
+      "z_navd88_p50": 198.7,
+      "z_navd88_max": 203.49
+    },
+    "East Half-Timber Ridge Strip": {
+      "n": 54,
+      "h_p10": 10.69,
+      "h_p50": 11.35,
+      "h_p75": 11.68,
+      "h_p90": 12.23,
+      "h_max": 12.64,
+      "z_navd88_p50": 199.25,
+      "z_navd88_max": 200.54
+    },
+    "North-East Low Service Projection": {
+      "n": 3,
+      "h_p10": 8.49,
+      "h_p50": 8.54,
+      "h_p75": 8.98,
+      "h_p90": 9.25,
+      "h_max": 9.42,
+      "z_navd88_p50": 196.44,
+      "z_navd88_max": 197.32
+    }
+  }
+}

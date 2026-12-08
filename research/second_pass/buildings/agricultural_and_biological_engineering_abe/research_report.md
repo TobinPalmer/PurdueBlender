@@ -1,0 +1,27 @@
+STATUS: DONE_WITH_CONCERNS
+
+Changed:
+- research/second_pass/buildings/agricultural_and_biological_engineering_abe/README.md: authored construction-ready second-pass exterior research dossier covering three-phase chronology (1928 original, 1940 westward/high-bay expansion, 2018-2021 Flad/MSKTD/Pepper 4-story+basement addition & 3-story renovation), 76-vertex CAD/GIS `FID 406` module breakdown (`4.572 m = 15'-0"` bays, `1.829 m = 6'-0"` piers, `2.235 m = 7'-4"` end piers, `0.609 m` East pier steps, `0.406 m` South pier steps), reconciled vertical datums (`RMSE = 1.00 px`), roof/mechanical topology, per-face/per-floor opening schedules (`E00-E75`), multi-view PBR material/color table, explicit gaps, and summary of available interior evidence
+- research/second_pass/buildings/agricultural_and_biological_engineering_abe/coverage_matrix.md: cross-tabulated all exterior faces, connector walls, roofs, mechanical well, and materials against sources `S01`–`S13`
+- research/second_pass/buildings/agricultural_and_biological_engineering_abe/viewpoint_log.json: logged 13 distinct camera/sensor viewpoints (`V01`–`V13`) in local ABE coordinates (`+X` East, `+Y` North, `+Z` Up, `1.80 deg` CW building axis rotation)
+- research/second_pass/buildings/agricultural_and_biological_engineering_abe/discrepancy_checklist.md: ranked 12 discrepancies between baseline `modular/buildings/agricultural_and_biological_engineering_abe.blend` (`sha256: 9f5cbda5...`) and verified real-building evidence
+- research/second_pass/buildings/agricultural_and_biological_engineering_abe/research_report.md: finalized research report (`Changed / Verified / Unverified / Skipped / Concerns`)
+- audit/agricultural_and_biological_engineering_abe/second_pass/sources/*.jpg: staged 16 downscaled JPEG reference snapshots (`S01`–`S13`, 149-528 KB each, long edge <= 1720 px)
+- audit/agricultural_and_biological_engineering_abe/second_pass/reference_index.json: indexed sources `S01`–`S13` with provenance, license/usage notes, capture dates, SHA-256 checksums, viewpoints, and extracted features
+
+Verified:
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\agricultural_and_biological_engineering_abe\step2_fetch_geo.py"` -> verified 76-vertex CW perimeter (`FID 406`, `3,277.10 m^2`, local XY `[-36.0029, 33.0346] x [-27.5969, 27.2042] m`, `1.80 deg` CW rotation) and 2023-02-11 `0.0762 m` IGIO Z20 orthophoto (`OBJECTID 1294854`)
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\agricultural_and_biological_engineering_abe\step3b_lidar_es_flad_gis.py"` -> verified 2018-04-20 Indiana 3DEP QL2 LiDAR (`59,639` returns): perimeter ground median `188.912 m` NAVD88 (`+/-0.15 m`), 1928 North Wing eave `12.20-12.43 m`, main ridge `Z = 16.47 m` (`29.71 deg` N slope `RMSE = 0.042 m`, `27.61 deg` S slope `RMSE = 0.086 m`), and south attic monitor peak `17.06 m`
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\agricultural_and_biological_engineering_abe\step4c_exact_pixel_math.py"` -> calibrated shift-lens West (`49.121 px/m` on `E73 = 21.844 m`) and East (`26.190 px/m`, `RMSE = 1.00 px` = `+/-0.038 m`) elevations: 2021 plinth `1.22 m`, `F1`/high-bay head `5.31-5.34 m`, connector roof `5.95-6.25 m`, `F2-F3` curtain walls `6.82..17.00 m`, 3-story brick parapet `17.83 m` (`GIS Extrution = 58 ft`), setback `F4` clerestory fascia `20.00 m`, and red-tile hipped collar ridge `~23.15 m`
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\agricultural_and_biological_engineering_abe\verify_mirror.py"` -> 4x frieze crop verification (`check_yt_frieze_raw.jpg`) proving `S10` drone view is un-mirrored and confirming two symmetrical North limestone portals (`Groups N2 & N7`) flanking the central `AGRICULTURAL ENGINEERING` frieze (`Groups N4 & N5`)
+
+Unverified:
+- Direct close-up contemporary ground-level photo of the northern half of the 1928+1940 West end wall (`Edge E01`, `13.604 m`): SW corner `F2` white 1-over-1 sash, `Z = 6.25 m` connector abutment, and `28.98 deg` LiDAR hipped roof are directly verified (`S01, S02, S09, S12`), while full `2-1-2` symmetry with `Edge E03` (`13.534 m`) is constrained/estimated
+- Direct ground-level view of the West High-Bay South return wall (`Edge E72`, `7.818 m`) behind trees/corner: outer SW brick corner (`S09`) and `F4` clerestory/tile hip above (`S01, S06`) are directly verified; `F1-F3` solid brick shear return is constrained/estimated
+- Post-2020 airborne LiDAR over the 2020-2021 South Addition (USGS TNM confirms 2018 3DEP is the latest public LPC; 2021 Addition heights are calibrated to `+/-0.05-0.15 m` via shift-lens photogrammetry anchored to CAD-derived GIS widths and LiDAR-measured 1928 wing datums)
+
+Skipped (out of scope):
+- Full interior room/corridor floor-plan reconstruction (`interior_layout.md`), per `SESSION_2026-12-08.md` section C (`mode: exterior_only`)
+
+Concerns:
+- Baseline asset `modular/buildings/agricultural_and_biological_engineering_abe.blend` has major geometry/gate defects that the second-pass modeler must fix: uniform `18.0 m` flat prism over simplified 44-vertex footprint (`0.609 m` Hausdorff error), missing `AssetRoot` empty, stray references to `essentials_brushes-gp_draw.blend` and `abe_exterior_overview.png`, vertical brick texture stretching, and opaque stuck-on glass boxes (`interior_status: none`). Keep `min_z >= 0.00 m` for `sp_render.py` `SP_Ground` placement.

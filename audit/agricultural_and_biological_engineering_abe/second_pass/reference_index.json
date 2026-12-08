@@ -1,0 +1,274 @@
+{
+  "building_id": "agricultural_and_biological_engineering_abe",
+  "building_name": "Agricultural and Biological Engineering Building (ABE)",
+  "former_names": [
+    "Agricultural Engineering Building (1928-1993)",
+    "Farm Mechanics Building (informal early archival label, c.1928)"
+  ],
+  "address": "225 S. University Street, West Lafayette, IN 47907-2093",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, SESSION_2026-12-08 section C / AGENT_BRIEF section 6)",
+  "local_frame": "metres, +X east, +Y north, +Z up above local perimeter ground median (188.912 m NAVD88 = 619.79 ftUS); placement_origin_xy_m = (-246.71846085020562, -632.8773862787382), WGS84 origin (40.421700, -86.916609). Principal building axes are rotated 1.80 deg clockwise from cardinal (North wall outward normal azimuth = 1.80 deg NNE; East wall along S. University St outward normal azimuth = 91.80 deg ESE).",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2023-02-11 3-inch leaf-off Z20 orthophoto (via Esri World Imagery) with Purdue GIS FID 406 76-vertex perimeter and local XY coordinate grid",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "gis_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D406&outFields=*&f=json",
+      "provider": "Indiana Geographic Information Office (IGIO) via Esri World Imagery + Purdue University Campus GIS",
+      "author_license": "Public statewide orthophoto reference (IGIO / Esri World Imagery) and Purdue Campus GIS vector footprint",
+      "retrieved": "2026-12-08",
+      "capture_date": "2023-02-11 (verified from World_Imagery/MapServer/4 citation OBJECTID 1294854: SRC_DATE=20230211, SRC_RES=0.0762 m, SRC_ACC=0.15 m, NICE_NAME=Indiana2023)",
+      "faces": [
+        "all roofs (1928 North Wing hipped tile roof + south monitor + SE dormer; glazed connector flat membrane roof; 2021 South Addition perimeter red-tile hipped collar + sunken white-TPO mechanical roof well + SE/SW corner flat terraces)",
+        "all 76 perimeter vertices and edges (E00-E75)",
+        "surrounding walks, ramps, West service apron, and S. University Street frontage"
+      ],
+      "features": "Post-completion 7.62 cm leaf-off nadir orthophoto confirming exact 1:1 alignment of all 76 GIS FID 406 vertices with built masonry corners and structural piers (4.572 m = 15'-0\" curtain-wall bays, 1.829 m = 6'-0\" intermediate piers, 2.235 m = 7'-4\" corner piers, 0.609 m = 2'-0\" East pier depth, 0.406 m = 1'-4\" South pier depth, 7.818 x 21.844 m West High-Bay projection); resolves central rooftop mechanical well (2 parallel louvered AHU enclosures + 4 exhaust fan stacks at X=-11..+9, Y=-17..-2 m), SE/SW flat white-TPO corner terraces, and 2 symmetrical North entry walks.",
+      "viewpoint": "Near-nadir orthophoto (1624x1344 px at 14.0 px/m and 1720x1380 px detailed edge map at 20.0 px/m).",
+      "local_path": [
+        "audit/agricultural_and_biological_engineering_abe/second_pass/sources/aerial_esri_2023_clean.jpg",
+        "audit/agricultural_and_biological_engineering_abe/second_pass/sources/aerial_esri_2023_gis_overlay.jpg",
+        "audit/agricultural_and_biological_engineering_abe/second_pass/sources/aerial_esri_2023_local_grid.jpg",
+        "audit/agricultural_and_biological_engineering_abe/second_pass/sources/gis_fid406_detailed_edge_map.jpg"
+      ],
+      "sha256": {
+        "aerial_esri_2023_clean.jpg": "36bbcb1a544b73baacb2f0994b502f96c56a20a629e715cb2df498566d473ce6",
+        "aerial_esri_2023_gis_overlay.jpg": "a8115257a3d01bd6e8b6528b1b0343498ed1a40598f0fae2fbd0edfc28612a9a",
+        "aerial_esri_2023_local_grid.jpg": "27a2fbc400a766180708e14fdaa26419d06396f707f7483645671ff867bcbe23",
+        "gis_fid406_detailed_edge_map.jpg": "0d0af949bbb750f5a7be26b6e005e9a9d8664ba80cae768f15e1c0adc4a21333"
+      }
+    },
+    {
+      "id": "S02",
+      "title": "Indiana Statewide 3DEP QL2 LiDAR point cloud analysis (tile in2018_29951880_12.copc.laz) \u2014 site ground datums and retained 1928 North Wing roof plane fits",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951880_12.copc.laz",
+      "tnm_url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/IN_Indiana_Statewide_LiDAR_2017_B17/IN_Statewide_Opt2_B2_2017/LAZ/USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_29951880_12.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP QL2 LiDAR",
+      "author_license": "Public domain (State of Indiana / USGS 3DEP)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-04-20 leaf-off acquisition (LAS header creation 2018-10-19; TNM publication 2021-01-18; verified latest public LPC over site)",
+      "faces": [
+        "surrounding terrain on all 4 sides",
+        "1928+1940 North Wing hipped roof (N, S, E, W slopes, main E-W ridge, south raised attic monitor)"
+      ],
+      "features": "59,639 cropped returns in EPSG:2968 + NAVD88 ftUS. Establishes nearly flat perimeter ground median Z=0 = 188.912 m NAVD88 (619.79 ftUS; N +0.05 m, E -0.15 m, S -0.05 m, W +0.05 m). Measures retained 1928 North Wing roof directly (3,789 single-return points): North slope 29.71 deg (RMSE 0.042 m), South slope 27.61 deg (RMSE 0.086 m), West hip 28.98 deg, East hip 23.51 deg; N/S ridge intersection at Y = +19.51 m, Z = 16.47 m (54.03 ft); North eave/gutter Z = 12.20-12.43 m; South raised monitor max Z = 17.06 m (p90 = 16.74 m). Also confirms pre-demolition 2018 south 1-story wing was Z = 5.47-7.99 m (demolished late 2018 for the 2020-2021 addition).",
+      "viewpoint": "Airborne LiDAR plan elevation map + 3 orthographic N-S and E-W cross-sections (1500x1060 px).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/lidar_3dep_2018_elevation_sections.jpg",
+      "sha256": "b81f826f532950b79bccfdc3effb635392863ff681cc886a31f6431a933220ed"
+    },
+    {
+      "id": "S03",
+      "title": "MSKTD & Associates portfolio shift-lens East-Northeast sunny daylight architectural photograph (10856-12)",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2022/06/10856-12_LoRes.jpg",
+      "provider": "MSKTD & Associates (Architect of Record) / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / MSKTD & Associates; downscaled reference snapshot for research verification",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2021 summer daylight (post-completion)",
+      "faces": [
+        "2021 Addition East Facade (Edges E10-E23: 3 curtain-wall bays + 4 projecting brick piers + F4 clerestory)",
+        "2021 Addition NE return wall (Edge E09)",
+        "East Glazed Main Entrance Lobby & Canopy (Edges E04-E08)",
+        "1928 North Wing East Facade (Edge E03 full 2-1-2 bay elevation)",
+        "1928 North Wing North Facade (Edge E02 oblique, showing East 3-bay group + East 1928 limestone portal)"
+      ],
+      "features": "Zero-tilt shift-lens view across S. University Street calibrating exact vertical heights between LiDAR-measured 1928 North Wing (eave 12.43 m, ridge 16.47 m) and 2021 South Addition (3-story brick parapet 17.83 m = 58.5 ft, F4 clerestory fascia 20.00 m = 65.5 ft, RMSE = 1.00 px). Resolves 1928 East facade 2-1-2 window grouping, semicircular limestone blind arches on F1, stone belt courses, vertical cream diamond inlays on F3 brick piers, terracotta barrel-tile hipped roof, and East main lobby canopy ('AGRICULTURAL AND BIOLOGICAL ENGINEERING').",
+      "viewpoint": "Street-level shift-lens camera across S. University Street (~X = +56.0, Y = +18.5, Z = +1.7 m), looking WSW (bearing ~242 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_east_northeast_sunny.jpg",
+      "sha256": "35d3042ab54a6c1a6395a07d5346ffb9a3f0e061f2d282d07040eee9b490a572"
+    },
+    {
+      "id": "S04",
+      "title": "Flad Architects / Education Snapshots East-Northeast dusk architectural photograph (10856-10 / es_47)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "alt_url": "https://www.flad.com/work/?page=purdue-university-agricultural-biological-engineering",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building.jpg",
+      "provider": "Flad Architects (Design Architect) / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x1066 reference snapshot",
+      "retrieved": "2026-12-08 (raw 2000x1333)",
+      "capture_date": "c. 2021 dusk (post-completion)",
+      "faces": [
+        "2021 Addition East Facade (Edges E10-E23) & NE return (Edge E09)",
+        "East Glazed Main Entrance Lobby (Edges E04-E08)",
+        "1928 North Wing East Facade (Edge E03) & North Facade (Edge E02 oblique)"
+      ],
+      "features": "Matched dusk exposure from nearly the same NE S. University Street station as S03, providing multi-lighting material comparison and revealing interior ceiling grids, stairwells behind East F1 glazing, Parker Grand Lobby wood wall through East connector, and full transparency of F4 setback clerestory.",
+      "viewpoint": "Street-level shift-lens camera across S. University Street (~X = +57.0, Y = +19.5, Z = +1.7 m), looking WSW (bearing ~240 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_east_northeast_dusk.jpg",
+      "sha256": "ea579e1b56ecc7fd3ad6dd3e306b3075b1ed39ef3225cae855a54793e19940f5"
+    },
+    {
+      "id": "S05",
+      "title": "Flad Architects / Education Snapshots close-up daylight photograph of East Main Entrance Lobby, Canopy & ADA Ramp (es_27)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building-5.jpg",
+      "provider": "Flad Architects / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x1066 reference snapshot",
+      "retrieved": "2026-12-08 (raw 2000x1333)",
+      "capture_date": "c. 2021 sunny daylight",
+      "faces": [
+        "East Glazed Entrance Hyphen (Edges E04-E08)",
+        "2021 Addition NE return wall (Edge E09) and East Facade (Edges E10-E23)"
+      ],
+      "features": "Close-up detail of the S. University Street main entrance: stainless-steel pipe handrails along concrete ADA switchback/sloped ramp, dark-gray/champagne aluminum storefront mullion grid (5 wide glass bays south of double doors), cantilevered silver-aluminum entrance canopy with dimensional white stand-off letters 'AGRICULTURAL AND BIOLOGICAL ENGINEERING' mounted along top front edge, running-bond red-brown brick coursing, 1.22 m Indiana limestone plinth, and 0.61 m pier recess depth.",
+      "viewpoint": "Sidewalk pedestrian view on West side of S. University Street (~X = +40.5, Y = +13.5, Z = +1.65 m), looking SW (bearing ~218 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_east_main_entry_ramp.jpg",
+      "sha256": "fb31a2ed4d1db9fa31caf404c5b7150363e7d0acf1bec4812e8cab6b76e34217"
+    },
+    {
+      "id": "S06",
+      "title": "Flad Architects / Education Snapshots Southeast corner sunny daylight architectural photograph (es_23)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building-4.jpg",
+      "provider": "Flad Architects / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x900 reference snapshot",
+      "retrieved": "2026-12-08 (raw 2000x1125)",
+      "capture_date": "c. 2021 sunny morning daylight",
+      "faces": [
+        "2021 Addition South Facade (Edges E35-E61: 6 bays + 7 piers)",
+        "2021 Addition SE Stepped Corner Entrance (Edges E24-E34: 2 perpendicular entrance doors + canopies + 2-story curtain walls)",
+        "2021 Addition SW Stepped Corner (Edges E62-E66 oblique)",
+        "2021 Addition East Facade (Edges E11-E23) + 1928 Wing SE background"
+      ],
+      "features": "Crisp sunny view of SE intersection showing how the SE corner steps inward twice (creating a South-facing 4.57 m curtain-wall/door bay on E32 and an East-facing 4.57 m curtain-wall/door bay on E27, each with its own cantilevered silver metal canopy over double glass doors, plus wall-mounted 'AGRICULTURAL AND BIOLOGICAL ENGINEERING' lettering on brick pier E24), the 6 projecting 2-story metal/glass oriel bay windows on Floors 2-3 along the South facade, diagonal steel V-struts supporting the overhanging F4 hipped tile roof, and the red-tile roof peak behind the SE corner.",
+      "viewpoint": "Street-level shift-lens view at SE intersection of S. University Street and Lyles-Porter drive (~X = +46.0, Y = -42.0, Z = +1.7 m), looking NW (bearing ~315 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_southeast_sunny.jpg",
+      "sha256": "2b015ad17737c1617d0de326e3cf8f45bb19e055071bca955ec717011fc0e38e"
+    },
+    {
+      "id": "S07",
+      "title": "MSKTD & Associates Southeast corner dusk architectural photograph (10856-09)",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2021/06/10856-09_LoRes.jpg",
+      "provider": "MSKTD & Associates / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / MSKTD & Associates; downscaled 1500x1009 reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2021 dusk",
+      "faces": [
+        "2021 Addition South Facade (Edges E35-E61)",
+        "2021 Addition SE Stepped Corner Entrance (Edges E24-E34)",
+        "2021 Addition East Facade (Edges E11-E23) + 1928 East Wing background"
+      ],
+      "features": "Closer wide-angle dusk exposure from the SE corner crosswalk clearly resolving the projecting metal soffit boxes beneath all 6 South F2-F3 oriel bay windows, narrow side return lites on each projecting oriel, recessed F1 2-column x 2-row storefront glazing behind the 0.41 m brick piers, dual cantilevered canopies with 2 tie-rods / downlights at SE corner E32 and E27, and F4 clerestory mullion spacing.",
+      "viewpoint": "Crosswalk eye-level view at SE corner (~X = +39.0, Y = -36.5, Z = +1.65 m), looking NW (bearing ~312 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_southeast_dusk.jpg",
+      "sha256": "65e65d088629128dbad6938bf58ebb392d90dd1010fa4e0b48314fcaec83c9f0"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue ABE / MSKTD elevated full South Facade completion photograph from Lyles-Porter Hall roof (fDVg3IpkxxU maxres3)",
+      "url": "https://www.youtube.com/watch?v=fDVg3IpkxxU",
+      "image_url": "https://i.ytimg.com/vi/fDVg3IpkxxU/maxres3.jpg",
+      "provider": "Purdue University ABE / MSKTD time-lapse camera (Andrew Sydelko)",
+      "author_license": "Copyright Purdue University; public static video frame snapshot (1280x720)",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2020-2021 sunny winter/early-spring daylight (completed exterior)",
+      "faces": [
+        "2021 Addition South Facade full width (Edges E35-E61)",
+        "2021 Addition SW Stepped Corner Entrance (Edges E62-E66: door + canopy + F2-F3 curtain wall)",
+        "2021 Addition SE Stepped Corner Entrance (Edges E30-E34: door + canopy + F2-F3 curtain wall)",
+        "2021 Addition South Red-Tile Hipped Roof Collar, F4 Clerestory, and 4 White Exhaust Stacks"
+      ],
+      "features": "Near-orthographic elevated view across the entire South elevation proving bilateral corner-entry symmetry between SW (Edge E64: double glass door + cantilevered silver canopy + 2-story 3-column flush curtain wall above, flat terrace roof at Z=17.83 m with NO F4 clerestory over E64) and SE (Edge E32: identical double door + canopy + 2-story 3-column flush curtain wall, with F4 clerestory stepped behind). Confirms F4 South clerestory has 6 main bays (5 panes each on central 4 bays, 4 panes on outer bays) beneath the continuous red-tile hipped roof collar (rising to Z ~ 23.1 m) and 4 white cylindrical lab exhaust stacks.",
+      "viewpoint": "Elevated fixed camera on NE upper roof/terrace of Lyles-Porter Hall (~X = -10.0, Y = -62.0, Z = +19.5 m), looking NNE (bearing ~12 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_purdue_south_elevated_completed.jpg",
+      "sha256": "55462e41016ac32eaf66108415200a723db501e6b571760716725ca8f980ab64"
+    },
+    {
+      "id": "S09",
+      "title": "Pepper Construction frontal shift-lens photograph of West High-Bay Machine Systems Facade (10856-22)",
+      "url": "https://www.pepperconstruction.com/project/purdue-university-agriculture-and-biological-engineering-renovation-addition",
+      "image_url": "https://www.pepperconstruction.com/sites/default/files/styles/max_1300x1300/public/images/10856-22_lores_resize.jpg",
+      "provider": "Pepper Construction / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Pepper Construction; 1280x800 reference snapshot",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2021 sunny afternoon daylight",
+      "faces": [
+        "2021 Addition West High-Bay Facade (Edge E73 full 21.844 m width)",
+        "West Connector 1-Story Brick Wall (Edge E75 partial at left)",
+        "1928 North Wing SW Corner (Edge E01 partial upper F2 sash + tile eave at far left)",
+        "2021 Addition SW Stepped Corner West-Facing Wall (Edges E67-E71 at far right)"
+      ],
+      "features": "Zero-tilt frontal architectural shift-lens view of Edge E73 (21.844 m = 71'-8\" wide -> 49.121 px/m calibration): 4 brick piers (2.235 m outer, 1.829 m inner) over 1.22 m Indiana limestone plinth; 3 full-height 4.572 x 5.31 m aluminum-and-glass sectional overhead tractor doors (4 columns x 8 glazed rows in clear/champagne anodized frame, flanked by 6 yellow steel pipe bollards, topped by steel lintel + brick soldier course to 5.84 m); 3 flush 2-story 3-column curtain-wall bays on F2-F3 (6.82..17.00 m); 1-story brick West Connector wall on Edge E75 (parapet Z = 6.25 m with dark louver/door at base); and SW recessed West-facing doorway + canopy on Edge E69 at right.",
+      "viewpoint": "West service court frontal shift-lens view (~X = -58.0, Y = -6.0, Z = +1.7 m), looking due East (bearing ~91.8 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_pepper_west_highbay_frontal.jpg",
+      "sha256": "d00a38250c5e3580ec918ee9385b4783c1d64608f1c1baefdbde8ae2a52f95eb"
+    },
+    {
+      "id": "S10",
+      "title": "Purdue ABE Building Tour NNE drone oblique over 1928 North Wing, Courtyard Connector, and 2021 Addition North Facade (YT-HD-Thumb-ABE-BuildingTour)",
+      "url": "https://engineering.purdue.edu/ABE/academics/undergraduate/ChooseAMajor/ways-to-visit",
+      "image_url": "https://engineering.purdue.edu/ABE/academics/undergraduate/ChooseAMajor/YT-HD-Thumb-ABE-BuildingTour.jpg",
+      "provider": "Purdue University School of Agricultural and Biological Engineering",
+      "author_license": "Copyright Purdue University; downscaled 1600x900 reference snapshot",
+      "retrieved": "2026-12-08 (raw 1920x1080)",
+      "capture_date": "c. 2020 late-construction / completion sunny daylight",
+      "faces": [
+        "1928+1940 North Wing North Facade (Edge E02: Groups N3, N4-N5 'AGRICULTURAL ENGINEERING' frieze, N6, N7 West 1940 limestone portal, N8)",
+        "1928+1940 North Wing Red Clay Barrel-Tile Hipped Roof + South Monitor top",
+        "2021 Addition North Courtyard Facade (hidden from street behind 1928 wing!)",
+        "2021 Addition North Red-Tile Hipped Roof Collar & Central Mechanical Well"
+      ],
+      "features": "Critical elevated drone view from NNE looking SSW (verified un-mirrored by readable 'AGRICULTURAL ENGINEERING' carved frieze text). Proves the 1928+1940 North Facade (Edge E02) has a second matching limestone entrance portal on the West half (Group N7 at X ~ -16.9 m) symmetrical to the 1928 East portal (Group N2 at X ~ +21.1 m), and directly reveals the otherwise street-occluded North Courtyard Facade of the 2021 Addition: continuous F4 clerestory ribbon under red-tile hipped roof, 4 central 3-pane F2-F3 curtain-wall bays flanked by 1-pane/2-pane side bays, and full-height F2-F3 curtain walls on the NE and NW projecting wings.",
+      "viewpoint": "Elevated drone position NNE of ABE (~X = +12.0, Y = +56.0, Z = +28.0 m), looking SSW (bearing ~202 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_purdue_north_drone_oblique.jpg",
+      "sha256": "cd96d136f9b4f85c9af67a3163413585cf71261ef2ecff97a8aef0f10d87a6e5"
+    },
+    {
+      "id": "S11",
+      "title": "Purdue University 2014 ABE Programming & Planning Study real winter site photograph of North Facade ('Existing ABE Building Looking South', p.21)",
+      "url": "audit/abe/evidence/ABE_Final_Planning_Doc.pdf",
+      "provider": "Purdue University / The S/L/A/M Collaborative (2014 Programming Study, p.7 / p.21 / p.26)",
+      "author_license": "Purdue University planning document in repository evidence",
+      "retrieved": "2026-12-08",
+      "capture_date": "Pre-2014 leaf-off winter daylight",
+      "faces": [
+        "1928+1940 North Wing North Facade (Edge E02 full width from NE corner Group N1 to West end Group N8)"
+      ],
+      "features": "Leaf-off winter street-level view looking SW across the North lawn proving the complete 8-group bilateral symmetry along the 61.06 m North Facade (Edge E02, East to West): Group N1 (3 bays) - Group N2 (East 1928 limestone portal) - Group N3 (3 bays) - Groups N4+N5 (central 2-story white limestone-framed 3+3 pavilion with carved 'AGRICULTURAL ENGINEERING' frieze) - Group N6 (3 bays) - Group N7 (West 1940 limestone portal) - Group N8 (3 bays).",
+      "viewpoint": "North driveway/lawn pedestrian view (~X = +26.0, Y = +46.0, Z = +1.6 m), looking WSW (bearing ~235 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_purdue_north_facade_winter.jpg",
+      "sha256": "193b744d458ba6cb54d18bfed4ec50b3c1ea8f96735205ffeecc9609368b6e12"
+    },
+    {
+      "id": "S12",
+      "title": "Purdue ABE / MSKTD 2018-11-07 elevated photograph of exposed 1928+1940 North Wing South Facade & 5 Roof Dormers (fDVg3IpkxxU maxres1)",
+      "url": "https://www.youtube.com/watch?v=fDVg3IpkxxU",
+      "image_url": "https://i.ytimg.com/vi/fDVg3IpkxxU/maxres1.jpg",
+      "provider": "Purdue University ABE / MSKTD time-lapse camera (Andrew Sydelko)",
+      "author_license": "Copyright Purdue University; public static video frame snapshot (1280x720)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-11-07 09:00:07 (after 1940 1-story south wing demolition, before 2021 addition steel erection)",
+      "faces": [
+        "1928+1940 North Wing South Facade (Y ~ +13.5 m, full 61.1 m width)",
+        "1928+1940 North Wing South Roof Slope, Raised Central Monitor, and all 5 South-Facing Hipped Dormers"
+      ],
+      "features": "Unobstructed elevated view of the historic wing's South Facade (now enclosed/facing into the narrow courtyard gap at Y = +6.5..+13.5 m): resolves all 5 south-facing hipped roof dormers (1 on West 1940 slope, 3 across the central raised hipped attic monitor, 1 on East 1928 slope), upper F2-F3 window rhythm (paired and single white sash + diamond stone plaques on F3 brick piers), and surrounding campus context (Drug Discovery at left, Hansen behind).",
+      "viewpoint": "Elevated fixed camera on NE roof of Lyles-Porter Hall (~X = -10.0, Y = -62.0, Z = +19.5 m), looking NNE (bearing ~12 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_purdue_1928_south_elev_2018.jpg",
+      "sha256": "3a082b2ec44c2ed2fc179e5372608865c2ed937438c624be11819ca2daa4a1d7"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue University Libraries e-Archives historic photographs of 1928 Agricultural Engineering Building (pbuildings/117 c.1928 NE view & pbuildings/116 1956-09-14 North frieze)",
+      "url": [
+        "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/117",
+        "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/116"
+      ],
+      "provider": "Purdue University Libraries, Archives and Special Collections (Karnes Archives & Special Collections)",
+      "author_license": "Courtesy Purdue University Libraries, Archives and Special Collections; archival research reference",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 1928-1929 (pb/117, pre-1940 westward addition) and 1956-09-14 (pb/116, post-1940 westward addition)",
+      "faces": [
+        "1928 East Facade (Edge E03)",
+        "1928 North Facade original 3-group span (Groups N1-N3) and 1940 central 'AGRICULTURAL ENGINEERING' limestone frieze (Groups N4-N5)"
+      ],
+      "features": "Proves construction chronology of the historic North Wing: pb/117 shows the original 1928 building was only ~30 m wide (3 groups on North: 3-bay E + limestone portal + 3-bay W, and 2-1-2 bays on East E03, with 1-story high-bay extending south); pb/116 (1956) confirms the 1940 westward extension doubled the North Wing to 61.06 m and added the central carved 'AGRICULTURAL ENGINEERING' limestone frieze over triple-window bays.",
+      "viewpoint": "Archival ground-level 3/4 views from NE (pb/117) and NNW close-up (pb/116).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_earchives_1928_1956_north_east.jpg",
+      "sha256": "1b596776bff4534ef03b4584a5b4eef4bdd35181ab96b1402a862d72434bc97c"
+    }
+  ]
+}

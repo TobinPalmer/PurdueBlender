@@ -1,0 +1,394 @@
+{
+  "building_id": "massing_alpha_kappa_lambda_88dda6c",
+  "building_name": "Alpha Kappa Lambda (Kappa Chapter House)",
+  "address": "417 Waldron Street, West Lafayette, IN 47906",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "coordinate_frame_note": "Simple massing retained in campus world coordinates (X east, Y north, Z up in metres from geographic origin 40.4274 N, -86.9137 W; KX=84812.6335 m/deg, KY=111040.0 m/deg). Vertical datum Z = 0.00 m = 189.45 m NAVD88 (East front sidewalk / porch walk apron grade; strict min Z >= 0.00 m per sp_render.py SP_Ground rule).",
+  "references": [
+    {
+      "id": "P1",
+      "kind": "official_chapter_photo",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P1_insideakl_2022_east_mansard_chimney_and_sign.jpg",
+        "bytes": 112837,
+        "width_px": 535,
+        "height_px": 702,
+        "sha256": "38f686510905d4483e46b8210ca3ef5fea8e0fa757132de6fd56a184211045a1"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, InsideAKL March-April 2022 (page 8 / PDF page 10, native embedded JPEG obj83 rotated upright)",
+      "author_license": "Published Alpha Kappa Lambda fraternity magazine photograph; retained downscaled for academic reference",
+      "retrieval_date": "2026-10-25 (native stream extracted 2026-12-08)",
+      "capture_date": "ca. February-March 2022 (leaf-off)",
+      "faces_shown": [
+        "east (Volume 2 East Neo-Mansard facade, stepped brick chimney, AKL letters, blind pediment, 1st-floor mansard pent, and NE corner of Volume 1)",
+        "south (southern return wall of Volume 2 above Volume 1 roof/porch cornice)"
+      ],
+      "features_shown": [
+        "Arched pale Indiana limestone monument sign ('AKL / ALPHA KAPPA LAMBDA / KAPPA CHAPTER EST. 1934' + polychrome crest) flanked by multi-tone brick piers with beveled limestone caps",
+        "Dark bronze tapered cylindrical flagpole centered behind monument sign",
+        "Volume 2 East 3-story Neo-Mansard wing: dark charcoal architectural-shingle 3rd-floor mansard skirt with centered blind white-tympanum pediment over raised white 'AKL' serif wall letters",
+        "1st-floor shingle mansard pent canopy across right half of Volume 2 East wall",
+        "Tall stepped-shoulder multi-tone red-brown brick chimney rising along Volume 2 East wall (to Z=+12.86 m) with sloped limestone weather-table shoulder above 1st floor",
+        "Silver/anodized 2-light horizontal sliding aluminum windows at 2F and 3F south of chimney and on Volume 2 South return wall",
+        "White moulded cornice and square fluted pilaster/column of Volume 1 NE terrace corner + dark brown downspouts",
+        "Neighboring 425 Waldron St (2 gabled dormers) visible across north parking lot and open 421 Waldron grass lot"
+      ],
+      "interior_spaces_shown": [
+        "White curtains/blinds faintly visible behind Volume 2 2F and 3F sliding windows"
+      ],
+      "viewpoint": {
+        "world_xy_m": [-373.5, 138.5],
+        "position_basis": "calibrated from monument sign (-377.4, 140.8), chimney (-385.2, 147.0), and background 425 Waldron sightlines",
+        "heading_deg": 318.0,
+        "camera_height_m": 1.65,
+        "perspective": "close eye-level SE-to-NW oblique from Waldron St front walk"
+      }
+    },
+    {
+      "id": "P2",
+      "kind": "official_chapter_photo",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P2_insideakl_2022_east_portico_and_steps.jpg",
+        "bytes": 149464,
+        "width_px": 699,
+        "height_px": 560,
+        "sha256": "4a9cd829e858627ac776ac4e7cf9c1e1212ada7ecb012c575be781ee555199df"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, InsideAKL March-April 2022 (printed page 7 / PDF page 9, native embedded JPEG obj70 rotated upright)",
+      "author_license": "Published Alpha Kappa Lambda fraternity magazine photograph; retained downscaled for academic reference",
+      "retrieval_date": "2026-10-25 (native stream extracted 2026-12-08)",
+      "capture_date": "ca. February-March 2022",
+      "faces_shown": [
+        "east (Volume 1 classical fluted-column portico, raised split-face CMU terrace, concrete steps, and recessed entry/windows)"
+      ],
+      "features_shown": [
+        "Four square fluted white classical portico columns + matching rear brick-wall pilasters",
+        "Raised front porch terrace (Z=+1.78 m) faced in 6.5 courses of grey split-face CMU block with overhanging cast-stone bullnose coping slab",
+        "White painted vertical-picket metal guardrails between portico columns and continuing along north terrace deck",
+        "Central 7-riser concrete stair with white tubular steel pipe handrails and flush inset carved stone 'AKL 1934' tablet in bottom walk apron",
+        "Wide white-framed 2-pane transom glazing over recessed main entrance and tall dark-sash flanking window in north portico bay"
+      ],
+      "interior_spaces_shown": [
+        "Foyer lighting/reflections through portico glazing"
+      ],
+      "viewpoint": {
+        "world_xy_m": [-373.0, 137.9],
+        "position_basis": "estimated on East concrete front walk centered on portico axis Y=137.9 m",
+        "heading_deg": 271.5,
+        "camera_height_m": 1.70,
+        "perspective": "close frontal eye-level view looking due West up East portico steps"
+      }
+    },
+    {
+      "id": "P3",
+      "kind": "official_chapter_photo_composite",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/P3_insideakl_2022_flagpole_context_and_foyer_glazing.jpg",
+        "bytes": 178744,
+        "width_px": 1287,
+        "height_px": 600,
+        "sha256": "54b071cb7cc77aeeabaa7934ba99def1e730dcdac293491d746ad043ee933d5c"
+      },
+      "url": "https://akl.org/wp-content/uploads/sites/2017/2025/05/0046.-InsideAKL-March-April-2022.pdf",
+      "provider": "Alpha Kappa Lambda National Organization, InsideAKL March-April 2022 (PDF pages 9-10, native streams obj71 + obj81)",
+      "author_license": "Published Alpha Kappa Lambda fraternity magazine photographs",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "ca. February-March 2022",
+      "faces_shown": [
+        "east (portico fluted column close-up, north terrace metal picket guardrail, flagpole, and West/rear face of monument sign looking ENE toward Chi Omega at 402 Waldron St)"
+      ],
+      "features_shown": [
+        "Close detail of 5-flute square white portico column shaft and white metal picket porch railing",
+        "Smooth un-engraved West/rear limestone face of monument sign and small square stone plaques on rear of brick piers",
+        "Interior foyer confirmation of recessed wood entrance door + full-height sidelights + symmetrical flanking 1/1 windows with horizontal blinds"
+      ],
+      "interior_spaces_shown": [
+        "P3b shows Volume 1 East entry foyer (marble/terrazzo floor, 3 steps up into recessed front door alcove, dark wood trim, flanking 1/1 windows with horizontal venetian blinds; unscored per exterior-only mode)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [-380.8, 139.2],
+        "position_basis": "estimated on Volume 1 raised East porch terrace looking ENE past flagpole toward 402 Waldron St",
+        "heading_deg": 72.0,
+        "camera_height_m": 3.35,
+        "perspective": "elevated terrace outward view looking ENE across Waldron St (P3a) + interior foyer looking East (P3b)"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "archival_yearbook_photo",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H1_purdue_debris_2001_remodeled_east_portico.jpg",
+        "bytes": 335006,
+        "width_px": 1039,
+        "height_px": 1400,
+        "sha256": "4787efd41b690cef0fd91121d30acd1a1bcdb70036ced61963138f1035e879c0"
+      },
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/55461/pct:5,4,65,42/1400,/0/default.jpg",
+      "provider": "Purdue University Libraries Digital Collections (e-Archives), 2001 Purdue Debris Yearbook, p. 163 (pointer 55461)",
+      "author_license": "Purdue University Archives open digital collection",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2000-2001",
+      "faces_shown": [
+        "east (full width of Volume 1 remodeled brick East portico, columns, pilasters, railings, recessed entrance alcove, and flanking windows)"
+      ],
+      "features_shown": [
+        "Proves ca. 1999-2000 completion of Volume 1 red-brown brick veneer, 4 square fluted white portico columns, rear pilasters, split-face CMU terrace, and recessed center entry bay with flanking 1/1 windows"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "world_xy_m": [-371.5, 137.9],
+        "position_basis": "estimated on East front walk looking due West at Volume 1 portico",
+        "heading_deg": 271.5,
+        "camera_height_m": 1.65,
+        "perspective": "frontal eye-level view of complete East portico width"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "archival_yearbook_photo_composite",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H2_purdue_debris_1977_1979_northeast_courtyard_facades.jpg",
+        "bytes": 265380,
+        "width_px": 1544,
+        "height_px": 616,
+        "sha256": "980bca2faa20cdadb1a49d684acf6f89d961927236f3dbe97544f6f52a60954b"
+      },
+      "url": "https://archive.org/details/debris1977purd/page/286 & https://archive.org/details/debris1979purd/page/285",
+      "provider": "Purdue University Archives / Internet Archive, 1977 Debris (leaf 292, p. 286) & 1979 Debris (leaf 311, p. 285)",
+      "author_license": "Open-access digitized Purdue University yearbook archive",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1976-1979",
+      "faces_shown": [
+        "east (Volume 2 East wall & stepped chimney shoulder; Volume 3 East Neo-Mansard dormitory facade facing parking lot)",
+        "north (Volume 2 North facade facing parking court & 3-story re-entrant corner stairwell/entrance)"
+      ],
+      "features_shown": [
+        "H2a (1977): Volume 2 North 3-story 3-column glazed curtain-wall bay with white insulated spandrels; Volume 3 continuous steep shingle East mansard cornice and northern 3-story vertical window/spandrel/PTAC-louver stack",
+        "H2b (1979): Stepped limestone weather-table shoulder on Volume 2 East chimney; re-entrant corner 1st-floor dark-bronze entrance (6-panel door + left sidelight + 2-pane transom) beneath shingle mansard wall and vertical stairwell window strip"
+      ],
+      "interior_spaces_shown": [
+        "H2b bottom-right inset corner shows interior wood-paneled trophy shelf"
+      ],
+      "viewpoint": {
+        "world_xy_m": [-376.5, 162.5],
+        "position_basis": "estimated in NE parking lot looking SW into Volume 2 / Volume 3 re-entrant courtyard (H2a) and WSW at Volume 2 East/re-entrant entry (H2b)",
+        "heading_deg": 232.0,
+        "camera_height_m": 1.65,
+        "perspective": "medium NE-to-SW courtyard oblique (H2a) and close E-to-W oblique (H2b)"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "archival_yearbook_photo_composite",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/H3_purdue_debris_1964_1968_construction_chronology.jpg",
+        "bytes": 244187,
+        "width_px": 1463,
+        "height_px": 664,
+        "sha256": "4f32fb999fcab2394b296413ac996e4fc290b4251e59b4f3efc948330eb3859f"
+      },
+      "url": "https://archive.org/details/debris1964purd/page/343 & https://archive.org/details/debris1968purd/page/350",
+      "provider": "Purdue University Archives / Internet Archive, 1964 Debris (leaf 347, p. 343) & 1968 Debris (leaf 354, p. 350)",
+      "author_license": "Open-access digitized Purdue University yearbook archive",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "1964 & 1967-1968",
+      "faces_shown": [
+        "south (historical 1964 South & East elevations of Volume 1 prior to ca. 2000 brick-veneer remodel)",
+        "east (1967-1968 construction scaffolding of 3-story brick addition adjoining Volume 1)"
+      ],
+      "features_shown": [
+        "Historical architectural proof Only (do NOT mix pre-2000 clapboard siding with current brick condition): proves Volume 1's pre-1968 origin and 1967-1968 construction of Volumes 2 & 3 at 417 Waldron St"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "world_xy_m": [-374.0, 126.0],
+        "position_basis": "historical SE oblique of pre-remodel Volume 1 (H3a)",
+        "heading_deg": 310.0,
+        "camera_height_m": 1.65,
+        "perspective": "historical SE oblique (not current facade target)"
+      }
+    },
+    {
+      "id": "A1",
+      "kind": "orthophoto_3in_calibrated",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/A1_igio_2013_3in_ortho_west_windows_and_grid.jpg",
+        "bytes": 432536,
+        "width_px": 1600,
+        "height_px": 1065,
+        "sha256": "de308050c25d8f1b4158cf5ca7d10302c2f2bc7b51e2ad3dd4bc3cb4813c5101"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage?bbox=-9675741.849,4928419.634,-9675657.849,4928509.634&bboxSR=3857&imageSR=3857&size=1400,1500&format=png&interpolation=RSP_BilinearInterpolation&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) — Indiana_2013_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
+      "author_license": "Public domain State of Indiana orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "faces_shown": [
+        "roof (all 3 building volumes, portico gable, chimney, rooftop exhaust curbs, South HVAC condensers, monument sign & flagpole)",
+        "west (slight eastward off-nadir slant directly resolves all 5 three-story window/spandrel stacks on Volume 2 West wall and Volume 3 West wall)"
+      ],
+      "features_shown": [
+        "Five 3-story vertical paired-window & white-spandrel stacks on Volume 2 West elevation (Y = 145.2, 147.8, 150.4, 153.8, 157.0 m)",
+        "Volume 3 West elevation step-in (~2.1 m East) with 2 vertical window stacks (Y ≈ 162.2 & 169.2 m) and North wall mechanical/hatch projection at X=-396.8, Y=170.4 m",
+        "Exact plan geometry of Volume 1 cross-gable portico, East walk, diagonal monument sign (-377.4, 140.8), flagpole (-378.4, 140.2), South walled patio, and 2 SW ground HVAC condensers"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "world_xy_m": [-392.0, 150.0],
+        "position_basis": "georeferenced EPSG:3857 3-inch state orthophoto with slight eastward off-nadir relief",
+        "heading_deg": 0.0,
+        "camera_height_m": null,
+        "perspective": "high-resolution 3-inch overhead aerial with West-elevation off-nadir visibility"
+      }
+    },
+    {
+      "id": "A2",
+      "kind": "orthophoto_3in_calibrated",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/A2_igio_2023_3in_ortho_south_elevation_and_grid.jpg",
+        "bytes": 253398,
+        "width_px": 1600,
+        "height_px": 1065,
+        "sha256": "c6c1c85c562a4c1eb318c43fad78fd03a1e98b23cbcaac18517c64f641be85de"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675741.849,4928419.634,-9675657.849,4928509.634&bboxSR=3857&imageSR=3857&size=1400,1500&format=png&interpolation=RSP_BilinearInterpolation&f=image",
+      "provider": "Indiana Geographic Information Office (IGIO) — Indiana_2023_Imagery (3-inch / 0.076 m leaf-off orthoimagery)",
+      "author_license": "Public domain State of Indiana orthoimagery",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "faces_shown": [
+        "roof (current white TPO flat roofs on BOTH Volumes 2 & 3, dark charcoal Neo-Mansard perimeter skirts, and Volume 1 dark charcoal hip + E/S cross-gable roofs)",
+        "south (slight northward off-nadir slant directly resolves Volume 1 South brick wall, SE South-facing cross-gable, 3x2 window bays + attic vent, South patio wall, SW condensers, and Volume 2 South step)"
+      ],
+      "features_shown": [
+        "Volume 1 South elevation: 3 bays x 2 floors of white-framed windows (X ≈ -393.8, -389.2, -385.8 m) + attic gable louver under SE South cross-gable",
+        "Volume 2 South return wall (Y=142.7 m, X∈[-403.6,-396.1] m): 3rd-floor Neo-Mansard shingle slope + centered vertical window/spandrel stack at X ≈ -399.8 m",
+        "Current white TPO/PVC membrane roofs across both Volume 2 and Volume 3 (replacing Volume 2's pre-2018 dark EPDM)"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": {
+        "world_xy_m": [-392.0, 150.0],
+        "position_basis": "georeferenced EPSG:3857 3-inch state orthophoto with slight northward off-nadir relief",
+        "heading_deg": 0.0,
+        "camera_height_m": null,
+        "perspective": "high-resolution 3-inch overhead aerial with South-elevation off-nadir visibility"
+      }
+    },
+    {
+      "id": "A3",
+      "kind": "orthophoto_and_cadastral_overlay",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/A3_multi_vintage_orthos_and_cadastral_registration.jpg",
+        "bytes": 238820,
+        "width_px": 1502,
+        "height_px": 680,
+        "sha256": "a310fe437f5afa794b8d4c365ab85c575491f24425eab8b08c9978217c7eb49b"
+      },
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer & Indiana_2018_Imagery/ImageServer & TippecanoeCountyIN_WFS/MapServer/58",
+      "provider": "IGIO (2005, 2018, 2023) + Purdue GIS FID 784 + OpenStreetMap way/301841244 + Indiana 2018 LiDAR 409920 + Tippecanoe County Parcels",
+      "author_license": "Public domain state/county GIS & ODbL OpenStreetMap",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2005, 2018, 2023",
+      "faces_shown": [
+        "roof",
+        "site_boundaries"
+      ],
+      "features_shown": [
+        "Proves zero structural footprint change of 417 Waldron St from 2005 through 2023",
+        "Proves legal cadastral exclusion of the detached NW green-roofed garage (inside 421 Waldron St Parcel 79-07-19-127-028.000-026, whose main house was demolished between 2018 and 2023)"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    },
+    {
+      "id": "D1",
+      "kind": "lidar_elevation_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/D1_lidar_2018_3d_roof_planes_and_cross_sections.jpg",
+        "bytes": 437283,
+        "width_px": 1560,
+        "height_px": 1000,
+        "sha256": "ed6bedd90678bb111179c3d92e019e3b7f89bfb20321712f80f20672b12a2a98"
+      },
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/tippecanoe/las/in2018_29951885_12.las",
+      "provider": "Purdue iDiF / USGS 3DEP Indiana Statewide QL2 LiDAR (tile in2018_29951885_12, EPSG:2968 / NAVD88 Geoid12B ftUS)",
+      "author_license": "Public domain USGS 3DEP / State of Indiana elevation dataset",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2018-04",
+      "faces_shown": [
+        "roof (measured 3D planes for Vol 1 hip/cross-gables, Vol 2 flat deck + mansard rim + chimney, Vol 3 flat deck + East mansard rim, and raised East porch terrace)",
+        "site_grade (East walk 189.45 m NAVD88 datum, NE parking lot +0.08 m, S/W aprons +0.65 m)"
+      ],
+      "features_shown": [
+        "1,734 single-return building points: Vol 1 main ridge +9.00 m (4.0:12 / 18.3 deg slopes, RMSE 0.012-0.020 m), East portico ridge +8.22 m, raised porch terrace +1.78 m; Vol 2 flat deck +10.65 m (RMSE 0.025 m), mansard rim +10.80 m, East brick chimney +12.86 m; Vol 3 flat deck +9.94 m (RMSE 0.017 m), East mansard rim +10.55 m"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    },
+    {
+      "id": "D2",
+      "kind": "discrepancy_comparison",
+      "file_meta": {
+        "local_path": "audit/massing_alpha_kappa_lambda_88dda6c/second_pass/sources/D2_baseline_vs_evidence_discrepancy_sheet.jpg",
+        "bytes": 268675,
+        "width_px": 1560,
+        "height_px": 1020,
+        "sha256": "2df7d24f73dc8707d1a150172965fac8796ced62d5733829c7f745bdfb5c6b28"
+      },
+      "url": "local_derived_comparison",
+      "provider": "Derived comparison of baseline asset SHA 9b8c833e108b (audit/alpha_kappa_lambda/alpha_kappa_lambda_preview.png) vs P1, P2 & H2",
+      "author_license": "Repository audit comparison artifact",
+      "retrieval_date": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "faces_shown": [
+        "east",
+        "south",
+        "west",
+        "north",
+        "roof"
+      ],
+      "features_shown": [
+        "Visual proof of baseline orientation, footprint, roof-form, fenestration, signature-architecture, and portability discrepancies"
+      ],
+      "interior_spaces_shown": [],
+      "viewpoint": null
+    }
+  ],
+  "additional_gis_and_archival_sources": [
+    {
+      "id": "G1",
+      "provider": "Purdue University ArcGIS BuildingShapesZip4 FeatureServer/0, FID 784 (live re-indexed FID 688, SOAKL)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D'SOAKL'&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "local_path": "audit/alpha_kappa_lambda/sources/purdue_gis_fid784_2026-10-25.json",
+      "retrieval_date": "2026-12-08",
+      "notes": "20-vertex building wall + stepped East porch/terrace footprint (476.20 m2 native EPSG:2968 area; excludes 421 Waldron NW garage)."
+    },
+    {
+      "id": "G2",
+      "provider": "OpenStreetMap Contributors (ODbL), way/301841244",
+      "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-86.9196,40.4278,-86.9171,40.4296",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_alpha_kappa_lambda_88dda6c/refs/osm_bbox_417_waldron.json",
+      "retrieval_date": "2026-12-08",
+      "notes": "18-vertex roof/building polygon tagged name='Alpha Kappa Lambda', addr:housenumber='417', addr:street='Waldron Street', building:levels='3' (527.21 m2; matches manifest.json source_bounds_world_m to 0.001 m; excludes 421 Waldron NW garage)."
+    },
+    {
+      "id": "G3",
+      "provider": "Tippecanoe County Assessor GIS MapServer Layers 37 (2018 Sketch Check), 58 (Parcels), 63/68/69 (Improvements/Year Built), 80 (Street Address)",
+      "url": "https://wfs.schneidercorp.com/arcgis/rest/services/TippecanoeCountyIN_WFS/MapServer",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_alpha_kappa_lambda_88dda6c/refs/tippecanoe_layer_37_geom.json",
+      "retrieval_date": "2026-12-08",
+      "notes": "417 WALDRON ST (Parcels 79-07-19-127-027 & 066, University Park 2nd Add): Year_Built=1968, Grade=C+2, FinishLivingArea=16406 sq ft; Layer 37 Record 1110036736 decomposes house into 5 exact sketch polygons (Vol 1 136.78 m2, Portico 17.18 m2, Terrace N 3.90 m2, 1968 L-Addition 312.46 m2, NE Re-entrant Entry 6.50 m2). Proves NW garage lies inside 421 Waldron St Parcel 79-07-19-127-028."
+    },
+    {
+      "id": "R1",
+      "provider": "Existing repository street-view context across Waldron Street (Chi Omega audit)",
+      "url": "git:origin/master:audit/chi_omega/sources/google_street_view_417_waldron_facing_402_2026-04.jpg",
+      "local_path": "audit/chi_omega/sources/google_street_view_417_waldron_facing_402_2026-04.jpg",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms April 2026 Waldron St diagonal street parking and Chi Omega NW 1-story sun-room balustrade/red fence seen in background of P3a."
+    }
+  ]
+}
