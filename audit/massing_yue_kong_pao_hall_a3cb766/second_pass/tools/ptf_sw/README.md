@@ -29,3 +29,8 @@ read relative paths, so run them from `cache/<id>/scratch`:
 - ptf_aspect_record.py: writes the adopted fit to camera_fit.json (`m_ptf01_aspect`, with the Blender values for an
   un-squeezed render) and makes camera_fit/PTF_p01_unsqueezed.jpg (section 11.4). Runs from any folder.
 - ptf_unsq_check.py: checks those Blender values with a plain pinhole against the photo picks (section 11.4).
+- ptf_a_scan.py: refits with a held fixed at 0.70 ... 0.85 (uses ptf_aspect_fit3 from this folder); table in section 11.3.
+- pdf_p1_rect.py: finds the photo rectangle on the PDF page render `refs/helper_arch/PurdueTheatreFacilities_p1.png`
+  (cache folder), i.e. the aspect the PDF displays the photo at (section 11.3).
+- `../flat_view.py` (one folder up) now also accepts the `m_ptf01_aspect` record and draws a mesh dump over
+  camera_fit/PTF_p01_unsqueezed.jpg. That is the modeler's own check, not review evidence.

@@ -133,6 +133,24 @@ Either those volumes are misplaced, or the camera is wrong.
 - **Unresolved:** box A's SW corner still comes out 24-59 px right of the photo in every fit with a free.
   That is about 1-2.5 m at its depth, while the LiDAR puts the west face within +-0.25 m of the model. So I
   read it as a camera-model residual (possibly lens distortion; untested), not as a box A error.
+- **Fixed-a scan** (`ptf_sw/ptf_a_scan.py`, same points, a held fixed, everything else refitted):
+
+| a | 0.700 | 0.737 | 0.760 | 0.780 | 0.800 | 0.822 | 0.850 |
+|---|---|---|---|---|---|---|---|
+| cost (px^2) | 488 | 159 | 316 | 746 | 1466 | 2592 | 4507 |
+| wall rms px | 1.95 | 1.51 | 2.39 | 3.59 | 4.98 | 6.58 | 8.68 |
+| worst west-face px | 13 | 5 | 6 | 13 | 19 | 25 | 32 |
+| box A check x px | +11 | +36 | +52 | +64 | +76 | +88 | +102 |
+
+  The minimum is at a = 0.737. Box A on its own favours a lower a (0.70 or less), so the true value is
+  probably somewhere in 0.70-0.76.
+- **The PDF itself shows the photo wider than its pixels** (`ptf_sw/pdf_p1_rect.py`). The embedded image is
+  1633 x 851 px (`refs/helper_arch/native/p01_img0_1633x851.jpeg`; the cover jpg is that image resized to
+  1600 x 833). On the 1500 x 1125 page render (`PurdueTheatreFacilities_p1.png`) it fills x 137-1362,
+  y 325-849, i.e. 1226 x 525 px. That is aspect 2.335 against 1.919 for the pixels, which means a = 0.822.
+  The scan rules out 0.822 (wall rms 6.6 px, west face up to 25 px), so the page layout is not the true
+  aspect either. It only confirms, independently of the fit, that the embedded pixels are not shown at their
+  own aspect.
 
 ### 11.4 Matched view m_ptf01 (done 2026-12-07 21:25 EST, before the r02 matched step)
 - Adopted the joint fit (wall + west face + vanishing points). Exact parameters (`ptf_aspect_fit3.py` PARAMS):

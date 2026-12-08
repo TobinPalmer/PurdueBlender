@@ -28,6 +28,12 @@ SUN /= np.linalg.norm(SUN)
 
 
 def camera(view, pts, fit):
+    if view in fit and 'blender_unsqueezed' in fit[view]:   # aspect-fitted record (m_ptf01_aspect): draw un-squeezed
+        b = fit[view]['blender_unsqueezed']
+        p = [fit[view]['params'].get(n, 0.0) for n in NAMES]
+        p[NAMES.index('lens')], p[NAMES.index('sx')], p[NAMES.index('sy')] = b['lens'], b['shift_x'], b['shift_y']
+        img = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), b['image'])
+        return np.array(p, float), b['size'][0], b['size'][1], img
     V = pts['views'][view]
     W, H = V['size']
     if view in fit:

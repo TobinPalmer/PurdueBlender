@@ -42,6 +42,12 @@ Mode: **exterior-only** (brief 1.6); threshold 9.5 (buildings.json). Think-like-
 3. PTF p01 matched camera: done (11.4). When the r02 matched render exists, pair m_ptf01 with `camera_fit/PTF_p01_unsqueezed.jpg` to check the Blender camera against the photo.
 
 ## Open evidence items
-- Brick colour (photos disagree: salmon/red vs buff/tan; white-balance check planned).
-- North facades and the two ~5 m north structures (no photos yet; asked Q9).
-- Box C, NE block and east-face details; glass box mullion grids (asked Q10-Q14).
+- The lead answered Q1-Q14 on 2026-12-07 at 18:20Z (research commit 1ac8bccb: dossier README, coverage_matrix,
+  discrepancy_checklist, reference_index). The two lines this section used to carry ("asked Q9", "asked Q10-Q14")
+  were stale.
+- North facade and NE Sheetz St face: the lead found no ground-level photos (coverage_matrix gap 1). The model uses
+  the CAD plans p05/p08/p10/p12 and LiDAR heights there; a reviewer may still mark these faces as thin evidence.
+- Brick colour: dossier material map (README section 5): russet-brown brick on the south, SW and SE wings,
+  light-buff/tan brick on the main spine and north wings. Box C is pale grey/tan panel.
+- Not yet sent to the lead: my side-bay schedule (measurements section 8), P4 heights (section 9), the SW-wall
+  schedule correction (section 10) and the PTF p01 squeeze (section 11). Planned with the r02 FYI.
