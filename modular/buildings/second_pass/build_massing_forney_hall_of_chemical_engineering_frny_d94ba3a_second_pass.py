@@ -2360,7 +2360,7 @@ for key, i, j in (('W', 1, 0), ('W', 0, 2), ('W', 1, 5), ('W', 1, 6), ('E', 0, 0
     xa, xb, ya, yb = cell(key, i, j)
     mbUO.box(xa, xb, ya, yb, 0.93, 0.96, 'display_white')                  # white laminate bench deck
     variacs(mbUO, [((xa + xb) / 2, ya + 0.25 + k * 0.32) for k in range(4)], 0.96)
-for xb0, xb1, yb0, yb1 in ((22.955, 22.975, 47.2, 48.4), (22.955, 22.975, 51.6, 52.8), (30.925, 30.945, 48.6, 49.8),
+for xb0, xb1, yb0, yb1 in ((22.955, 22.975, 47.2, 48.4), (25.225, 25.245, 51.6, 52.8), (30.925, 30.945, 48.6, 49.8),
                            (30.925, 30.945, 53.3, 54.5)):
     mbUO.box(xb0, xb1, yb0, yb1, 1.1, 2.9, 'board_blue')                   # powder-blue experiment boards
 # black computer tables with monitors (operators face S) and a white bench with variacs on the S wall
@@ -2417,6 +2417,16 @@ for x0_, x1_, y0_, y1_, z0_, z1_ in (
         (20.25, 21.0, 43.877, 43.895, 4.6, 6.4), (31.8, 32.7, 43.877, 43.895, 4.6, 6.4), (20.25, 32.7, 43.877, 43.895, 6.4, 7.45),
         (20.3, 21.0, 61.925, 61.94, 0.15, 7.45), (31.0, 32.7, 61.925, 61.94, 0.15, 7.45), (21.0, 31.0, 61.925, 61.94, 0.15, 0.6)):
     mbUO.box(x0_, x1_, y0_, y1_, z0_, z1_, 'cmu')
+# r03 QC: the W notch wall (A_notchE, inner face x' ~20.28-20.30) is CMU around its F1 windows too (p51), so it gets the
+# same lining (face 20.325, clear of the 20.36 stair wall rail), clear of its 3 G (1.65 m, z 1.0-2.8) and 3 F1 (1.95 m,
+# z 4.55-6.35) openings; bay centres as add_face (3 bays, 1.0 m end margins, wall y' 50.739-62.347)
+NOTCH_C = sorted(62.347 - (1.0 + (62.347 - 50.739 - 2.0) / 3 * (k + 0.5)) for k in range(3))
+for z0_, z1_ in ((0.15, 1.0), (2.8, 4.55), (6.35, 7.45)):
+    mbUO.box(20.29, 20.325, 50.74, 61.92, z0_, z1_, 'cmu')
+for hw_, z0_, z1_ in ((0.825, 1.0, 2.8), (0.975, 4.55, 6.35)):
+    edges_ = [50.74] + [e for c in NOTCH_C for e in (c - hw_, c + hw_)] + [61.92]
+    for ya_, yb_ in zip(edges_[0::2], edges_[1::2]):
+        mbUO.box(20.29, 20.325, ya_, yb_, z0_, z1_, 'cmu')
 # exposed roof structure: cream deck soffit, wide-flange joists, suspended linear strip lights (ANSWER 8 c1)
 mbUO.box(20.25, 32.7, 43.9, 61.95, 7.43, 7.449, 'steel_cream', top=False)
 for k in range(9):
@@ -2425,6 +2435,8 @@ for xl in (21.8, 24.2, 26.5, 28.8, 31.2):
     mbUO.box(xl - 0.09, xl + 0.09, 44.4, 61.4, 6.92, 6.98, 'cabinet')
     light_mesh.poly([(xl - 0.07, 44.45, 6.915), (xl - 0.07, 61.35, 6.915), (xl + 0.07, 61.35, 6.915), (xl + 0.07, 44.45, 6.915)],
                     'ceiling_light')
+    light_mesh.poly([(xl - 0.07, 44.45, 6.985), (xl + 0.07, 44.45, 6.985), (xl + 0.07, 61.35, 6.985), (xl - 0.07, 61.35, 6.985)],
+                    'ceiling_light')               # r03 QC: open strips also light the cream deck (p51 bright ceiling)
     for k in range(9):
         yh = 44.6 + k * 2.15
         mbUO.box(xl - 0.006, xl + 0.006, yh - 0.006, yh + 0.006, 6.98, 7.08, 'rig_grey')   # hanger rods

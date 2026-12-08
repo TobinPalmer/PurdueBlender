@@ -112,9 +112,9 @@ persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, ex
       note='atrium balconies, bridges and skylight (T03 multi-level balconies)')
 persp('int_i01_wall', 'interior', (15.5, 48.0, 1.6), (14.3, 50.7, 2.1), 22, exposure=0.5,
       note='I01 analogue: cream panel wall, hexagon cluster, two-tone orange pier at the atrium NW end (placement estimate)')
-persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=0.5,
+persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=1.0,   # r03 QC: +0.5 stop (I08 is bright)
       note='G140 Dow multimedia auditorium, flat front row + 9 curved tiers (~200 seats), from the rear cross-aisle (layout estimate)')
-persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.5,
+persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=1.2,   # r03 QC: I06 / I07 are bright
       note='G014 Fox unit operations laboratory, double height (layout estimate)')
 persp('int_lobby_display', 'interior', (29.1, 33.5, 1.6), (29.1, 43.7, 1.7), 24, exposure=0.5,
       note='G lobby research display on the G014 south wall (I03)')
@@ -124,13 +124,13 @@ persp('int_corridor_se', 'interior', (14.0, 8.9, 1.75), (40.0, 8.9, 1.6), 20, ex
       note='SE wing G corridor (layout estimate)')
 persp('int_lab_add', 'interior', (31.0, 27.0, 9.35), (24.8, 18.6, 8.6), 18, exposure=0.5,
       note='addition floor-2 S teaching lab: benches and fume hoods (layout estimate)')
-persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.5,
+persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=1.0,   # r03 QC: +0.5 stop (r01: dim)
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
 persp('int_crescent_foyer', 'interior', (51.4, 31.2, 1.6), (56.0, 50.0, 2.0), 18, exposure=0.5,
       note='r03 G foyer in the vestibule and crescent drum looking N along the arc (layout estimate; P03/W02 show the exterior only)')
-persp('int_unitops_i06', 'interior', (22.0, 46.0, 1.6), (21.6, 60.0, 3.4), 18, exposure=0.5,
-      note='r03 I06 analogue: grey stair along the W window wall to the crossover, black strut cages right (layout estimate)')
-persp('int_auditorium_i08', 'interior', (35.6, 41.5, 1.6), (49.0, 46.0, 3.2), 16, exposure=0.5,
+persp('int_unitops_i06', 'interior', (22.0, 50.0, 1.55), (21.2, 60.5, 3.4), 16, aspect=1.0, exposure=1.2,
+      note='r03 I06 analogue from near the stair foot: grey stair along the W window wall to the crossover, black strut cages right (layout estimate)')
+persp('int_auditorium_i08', 'interior', (35.6, 41.5, 1.6), (49.0, 46.0, 3.2), 16, exposure=1.0,
       note='r03 I08 analogue from the front: curved tiers, white desks, converging strips (layout estimate)')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
 # r02: level cameras + vertical lens shift (the photos have vertical verticals), solved by hand from the image
