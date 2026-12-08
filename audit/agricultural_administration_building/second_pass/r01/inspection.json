@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\agricultural_administration_building\\assets\\r01_f5375efb4b13.blend",
+  "asset_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
+  "collection": "Asset_agricultural_administration_building",
+  "object_count": 20,
+  "mesh_objects": 19,
+  "bounds_min": [
+    -34.479888916015625,
+    -25.88571548461914,
+    0.0
+  ],
+  "bounds_max": [
+    29.57671356201172,
+    16.883907318115234,
+    21.799999237060547
+  ],
+  "size_m": [
+    64.05660247802734,
+    42.769622802734375,
+    21.799999237060547
+  ],
+  "blender": "5.2.3 LTS"
+}

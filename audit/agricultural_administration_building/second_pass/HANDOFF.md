@@ -3,10 +3,7 @@
 Updated 2026-12-07 20:27 EST. Read this file and `status.json` to resume after a restart.
 
 ## PAUSED (20:26 EST, coordinator request: user asked to halve running agents)
-- **r01 chain A is still running and allowed to finish** (task-1338, run_blender pid 37248, Blender pid 29112).
-  - Build, cache copy and matched V03/V07/V08/V09 are done.
-  - Review views N/S/E/W/NE/NW/SE have been rendering into `r01/` since 20:18:01.
-  - If it dies before the `review_views_A` step is recorded, do NOT rerun part A as it is: it rebuilds and re-saves the asset. Render the missing views from the cache copy `assets/r01_f5375efb4b13.blend` instead. That needs a small part-A-views-only option in `agad_chain.py`; it does not exist yet.
+- **r01 chain A FINISHED during the pause** (20:30:41 EST, errors []; steps build, matched_cameras and review_views_A all ok). The 7 review views (N/S/E/W/NE/NW/SE), `inspection.json` and `render_settings_partA.json` are in `r01/` and were committed as bookkeeping only. Nobody has looked at them yet.
 - **r01 chain B was KILLED by me at about 20:22** (coordinator: cancel queued jobs). Re-queue it on resume:
   `python audit/second_pass_rossen_next30/tools/run_blender.py --building agricultural_administration_building --no-quick --timeout 14400 --wait 43200 -- --python "<abs>/audit/agricultural_administration_building/second_pass/tools/agad_chain.py" -- r01 B`
   - The wrapper output showed only queue lines. The Blender log `.git/next30/logs/blender_agricultural_administration_building_20261207_195912_21940.log` shows it had a slot from 20:17:58 and saved baseline `eye_east` at about 20:21. That file is in `baseline_next30/_eye_ew/` and was not moved up, so the re-run renders eye_east and eye_west again.
@@ -21,7 +18,7 @@ Updated 2026-12-07 20:27 EST. Read this file and `status.json` to resume after a
 - **Research:** request 3 (a)(b)(c) has been open since 19:45. Addenda (a+) (S07 opening about 2.64–2.67 m frame to frame, centre strip 0.36) and (d) (cornice colour) were sent at 20:17. No reply yet.
   - My S09 check after sending (d): the sunlit cornice reads pale (S09 median sRGB 167, 176, 185 against r01 V09 97, 101, 102). So the dark S03 cornice is probably shade, and #C2BEB4 stays unless research says otherwise.
 - **Resume order:**
-  1. Chain A: errors [] and 7 PNGs in `r01/`. Commit them with `chain_A_progress.json`.
+  1. Look at the 7 r01 review views (already committed).
   2. Re-queue chain B.
   3. When it finishes: view the outputs, run `make_sheets.py r01 --prev baseline`, update change_log r01, set status `in_review`, commit.
   4. Start the primary review of r01 with `make_review_prompt.py`.

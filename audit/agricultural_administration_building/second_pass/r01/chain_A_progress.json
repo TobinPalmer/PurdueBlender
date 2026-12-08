@@ -2,12 +2,20 @@
  "blender": "5.2.3 LTS",
  "dry": false,
  "errors": [],
+ "finished": "2026-12-07T20:30:41",
  "part": "A",
  "renders": [
   "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V03.png",
   "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V07.png",
   "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V08.png",
-  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V09.png"
+  "audit/agricultural_administration_building/second_pass/r01/comparisons/render_V09.png",
+  "audit/agricultural_administration_building/second_pass/r01/north.png",
+  "audit/agricultural_administration_building/second_pass/r01/south.png",
+  "audit/agricultural_administration_building/second_pass/r01/east.png",
+  "audit/agricultural_administration_building/second_pass/r01/west.png",
+  "audit/agricultural_administration_building/second_pass/r01/northeast.png",
+  "audit/agricultural_administration_building/second_pass/r01/northwest.png",
+  "audit/agricultural_administration_building/second_pass/r01/southeast.png"
  ],
  "rev": "r01",
  "started": "2026-12-07T19:59:32",
@@ -34,7 +42,33 @@
    "seconds": 1092.8,
    "start": "19:59:49",
    "step": "matched_cameras"
+  },
+  {
+   "ok": true,
+   "result": {
+    "views": [
+     "north",
+     "south",
+     "east",
+     "west",
+     "northeast",
+     "northwest",
+     "southeast"
+    ],
+    "written": [
+     "north",
+     "south",
+     "east",
+     "west",
+     "northeast",
+     "northwest",
+     "southeast"
+    ]
+   },
+   "seconds": 759.1,
+   "start": "20:18:01",
+   "step": "review_views_A"
   }
  ],
- "updated": "2026-12-07T20:18:01"
+ "updated": "2026-12-07T20:30:41"
 }
