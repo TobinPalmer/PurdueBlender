@@ -183,6 +183,9 @@ def main():
             ("ext_07_north_courtyard_center.png", (0.0, 62.0, 3.2), (0.0, 22.5, 10.5), 34.0, None, (32, 320, 0.16)),
             ("ext_08_aerial_se_oblique.png", (105.0, -95.0, 58.0), (5.0, -2.0, 8.0), 30.0, None, (35, 135, 0.16)),
             ("ext_09_aerial_nw_oblique.png", (-105.0, 95.0, 58.0), (-5.0, 2.0, 8.0), 30.0, None, (35, 315, 0.16)),
+            ("ext_p01_gatehouse_crest_close.png", (3.5, -6.5, 10.5), (0.0, 8.9, 14.8), 44.0, None, (32, 145, 0.16)),
+            ("ext_p02_south_connector_eave.png", (42.5, -42.0, 6.0), (43.5, -20.8, 10.5), 32.0, None, (32, 140, 0.16)),
+            ("ext_p03_east_vestibule_close.png", (91.5, -16.0, 2.2), (83.8, -14.1, 2.1), 36.0, None, (30, 110, 0.16)),
         ]
         for fn, loc, tgt, lens, osc, sky in ext_views:
             render_view(scene, fn, loc, tgt, lens=lens, ortho_scale=osc, sky=sky)
@@ -220,6 +223,13 @@ def main():
             ("int_09_f2_renovated_double_suite.png", (56.2, -15.9, 5.75), (56.2, -20.2, 5.10), 22.0),
             ("int_10_f2_community_restroom.png", (57.2, -8.2, 5.80), (61.5, -11.8, 5.35), 22.0),
             ("int_11_stairwell_reentrant.png", (44.3, -15.1, 6.20), (44.3, -20.0, 4.90), 20.0),
+            ("int_p01_f1_billiards_room.png", (13.2, 13.5, 2.25), (23.5, 15.8, 1.55), 24.0),
+            ("int_p03_f4_tower_archive.png", (-8.5, 14.5, 13.10), (9.5, 16.2, 12.90), 22.0),
+            ("int_p04_stair_3f4f.png", (3.6, 16.2, 9.45), (9.5, 19.6, 10.35), 22.0),
+            ("int_p05_connector_bay_alcove.png", (36.11, -16.2, 5.85), (36.11, -22.8, 5.55), 22.0),
+            ("int_p06_suite_reverse_dresser.png", (56.2, -20.0, 5.80), (56.2, -15.6, 5.20), 22.0),
+            ("int_p07_stairwell_landing_north.png", (44.3, -15.6, 5.85), (44.3, -8.0, 5.50), 22.0),
+            ("int_p08_f1_kitchen_sink_portal.png", (71.5, -5.8, 2.20), (64.8, -6.6, 1.45), 22.0),
         ]
         for fn, loc, tgt, lens in int_views:
             render_view(scene, fn, loc, tgt, lens=lens)

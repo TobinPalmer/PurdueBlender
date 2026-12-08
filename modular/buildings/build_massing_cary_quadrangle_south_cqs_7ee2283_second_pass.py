@@ -41,7 +41,7 @@ Z_F2_CEIL = 7.55
 Z_F3 = 7.85
 Z_F3_CEIL = 11.15
 Z_F4 = 11.45
-Z_F4_CEIL = 14.85
+Z_F4_CEIL = 14.42
 Z_EAVE = 11.80
 Z_STAIR_TOWER = 13.85
 Z_SHOULDER = 15.50
@@ -545,12 +545,14 @@ def init_materials():
     make_mat("CQS_Firebox_Brick", (0.045, 0.038, 0.035), roughness=0.92, noise_scale=12.0, bump_strength=0.15)
     make_mat("CQS_Light_Glow", (1.0, 0.93, 0.78), roughness=0.20, emission=(1.0, 0.90, 0.70), emission_strength=5.5)
     make_mat("CQS_Lamp_Shade", (0.92, 0.86, 0.72), roughness=0.65, emission=(1.0, 0.88, 0.64), emission_strength=1.6)
-    make_mat("CQS_Monitor_Glow", (0.28, 0.42, 0.62), roughness=0.12, emission=(0.35, 0.52, 0.78), emission_strength=1.1)
-    make_mat("CQS_Billiard_Felt", (0.04, 0.28, 0.12), roughness=0.92, noise_scale=40.0)
-    make_mat("CQS_Book_Red", (0.36, 0.06, 0.05), roughness=0.72)
-    make_mat("CQS_Book_Navy", (0.06, 0.10, 0.24), roughness=0.72)
-    make_mat("CQS_Book_Gold", (0.56, 0.42, 0.12), roughness=0.72)
-    make_mat("CQS_Book_Green", (0.08, 0.22, 0.11), roughness=0.72)
+    make_mat("CQS_Monitor_Glow", (0.14, 0.24, 0.42), roughness=0.14, emission=(0.18, 0.30, 0.52), emission_strength=0.85)
+    make_mat("CQS_Billiard_Felt", (0.014, 0.082, 0.032), roughness=0.94, spec=0.08, noise_scale=42.0)
+    make_mat("CQS_Book_Red", (0.24, 0.045, 0.040), roughness=0.72)
+    make_mat("CQS_Book_Navy", (0.045, 0.075, 0.17), roughness=0.72)
+    make_mat("CQS_Book_Gold", (0.42, 0.31, 0.12), roughness=0.72)
+    make_mat("CQS_Book_Green", (0.055, 0.14, 0.075), roughness=0.72)
+    make_mat("CQS_Book_Tan", (0.48, 0.40, 0.29), roughness=0.74)
+    make_mat("CQS_Book_Brown", (0.16, 0.085, 0.045), roughness=0.68)
 
     # 1. Self-contained packed brass lobby plaque (Windows GDI Times New Roman Bold!)
     def draw_lobby_plaque(buf, w, h, rect, blend_mask):
@@ -586,32 +588,31 @@ def init_materials():
     make_packed_image_mat("CQS_KS_Menu_Mat", "CQS_KS_Menu_Tex", 1024, 384,
                           draw_ks_menu, roughness=0.25, emission_strength=0.95)
 
-    # 3. Carved Indiana Limestone Crest Shield Plaque (South Central Gatehouse Attic!)
+    # 3. Carved Indiana Limestone Crest Shield Plaque (High-contrast deeply engraved 'C Q 1939' relief!)
     def draw_crest_stone(buf, w, h, rect, blend_mask):
-        rect(0.0, 0.0, 1.0, 1.0, 0.44, 0.40, 0.33)
-        rect(0.06, 0.06, 0.94, 0.94, 0.33, 0.30, 0.24)
-        rect(0.11, 0.11, 0.89, 0.89, 0.46, 0.42, 0.35)
-        # Carved heraldic shield silhouette
+        rect(0.0, 0.0, 1.0, 1.0, 0.38, 0.34, 0.28)
+        rect(0.05, 0.05, 0.95, 0.95, 0.19, 0.17, 0.13)
+        rect(0.095, 0.095, 0.905, 0.905, 0.44, 0.40, 0.33)
         for y in range(h):
             ny = y / h
             for x in range(w):
                 nx = (x / w) - 0.5
-                if 0.18 <= ny <= 0.82:
-                    half_w = 0.28 if ny > 0.45 else 0.28 * ((ny - 0.18) / 0.27) ** 0.7
+                if 0.15 <= ny <= 0.85:
+                    half_w = 0.31 if ny > 0.46 else 0.31 * ((ny - 0.15) / 0.31) ** 0.7
                     if abs(nx) <= half_w:
                         idx = (y * w + x) * 4
-                        border = abs(nx) > half_w - 0.035 or ny > 0.785
-                        c = (0.31, 0.28, 0.23) if border else (0.50, 0.46, 0.39)
+                        border = abs(nx) > half_w - 0.045 or ny > 0.805
+                        c = (0.15, 0.13, 0.10) if border else (0.48, 0.44, 0.36)
                         buf[idx], buf[idx + 1], buf[idx + 2], buf[idx + 3] = c[0], c[1], c[2], 1.0
         mask = render_gdi_serif_mask(w, h, [
-            ("C Q", 0.26, 0.56, 118, True),
-            ("1939", 0.54, 0.74, 58, True),
+            ("C Q", 0.24, 0.56, 126, True),
+            ("1939", 0.54, 0.76, 66, True),
         ])
-        blend_mask(mask, 0.22, 0.20, 0.16, dx=2, dy=-2, strength=0.85)
-        blend_mask(mask, 0.56, 0.52, 0.44, dx=0, dy=0, strength=0.9)
+        blend_mask(mask, 0.58, 0.54, 0.46, dx=-3, dy=3, strength=0.75)
+        blend_mask(mask, 0.10, 0.085, 0.065, dx=0, dy=0, strength=0.98)
 
     make_packed_image_mat("CQS_Crest_Stone_Mat", "CQS_Crest_Stone_Tex", 512, 512,
-                          draw_crest_stone, roughness=0.80, bump=0.25)
+                          draw_crest_stone, roughness=0.78, bump=0.42)
 
     # 4. Painterly Campus Artwork 1: Cary South Twin Towers in Autumn Sunset
     def draw_art_towers(buf, w, h, rect, blend_mask):
@@ -870,16 +871,18 @@ class MeshBuilder:
             self.face_mats.append(mi)
             self.face_uvs.append(tuple((math.cos(2 * math.pi * i / segs) * r1, math.sin(2 * math.pi * i / segs) * r1) for i in range(segs)))
 
-    def ellipsoid(self, uc, vc, zc, rx, ry, rz, mat_name, segs=12, rings=6):
-        """Smooth rounded pillow / upholstery cushion / globe luminaire."""
+    def ellipsoid(self, uc, vc, zc, rx, ry, rz, mat_name, segs=12, rings=6, ang_deg=0.0):
+        """Smooth rounded pillow / upholstery cushion / globe luminaire with optional Z-rotation ang_deg."""
         mi = self._mat_idx(mat_name)
         b = len(self.verts)
+        ca, sa = math.cos(math.radians(ang_deg)), math.sin(math.radians(ang_deg))
         for r in range(rings + 1):
             phi = -0.5 * math.pi + math.pi * r / rings
             cp, sp = math.cos(phi), math.sin(phi)
             for s in range(segs):
                 th = 2.0 * math.pi * s / segs
-                self.verts.append(uvz(uc + rx * cp * math.cos(th), vc + ry * cp * math.sin(th), zc + rz * sp))
+                lx, ly = rx * cp * math.cos(th), ry * cp * math.sin(th)
+                self.verts.append(uvz(uc + lx * ca - ly * sa, vc + lx * sa + ly * ca, zc + rz * sp))
         for r in range(rings):
             for s in range(segs):
                 sn = (s + 1) % segs
@@ -1536,7 +1539,7 @@ def build_central_gatehouse_and_towers(mb_brick, mb_stone, mb_trim, mb_glass, mb
     mb_stone.box(-2.12, -1.86, v_w0, v_w1, 1.15, 3.84, "CQS_Limestone")
     mb_stone.box(1.86, 2.12, v_w0, v_w1, 1.15, 3.84, "CQS_Limestone")
     mb_stone.box(-2.12, 2.12, v_w0, v_w1, 3.86, 4.18, "CQS_Limestone")
-    # True Pointed Gothic Ogive spandrel triangles & lancet tracery (peaks cleanly at z = 3.80 m!)
+    # True Pointed Gothic Ogive spandrel triangles & lancet tracery (warm cream plaster interior back face!)
     for sgn in (-1, 1):
         for i in range(7):
             t0, t1 = i / 7.0, (i + 1) / 7.0
@@ -1544,7 +1547,11 @@ def build_central_gatehouse_and_towers(mb_brick, mb_stone, mb_trim, mb_glass, mb
             x1, z1 = sgn * 1.84 * ((1.0 - t1) ** 1.25), 2.15 + 1.65 * math.sin(t1 * 0.5 * math.pi)
             poly = [(x1, z1), (x0, z0), (x0, 3.835), (x1, 3.835)] if sgn > 0 else [(x0, z0), (x1, z1), (x1, 3.835), (x0, 3.835)]
             mb_stone.add_poly_uvz([(u, V_GATE_S - 0.075, z) for u, z in poly], "CQS_Limestone")
-            mb_stone.add_poly_uvz([(u, V_GATE_S + 0.16, z) for u, z in reversed(poly)], "CQS_Limestone")
+            mb_stone.add_poly_uvz([(u, V_GATE_S + 0.26, z) for u, z in reversed(poly)], "CQS_Plaster_Cream")
+    # Clean interior cream-plaster jamb liners & oak stool wrapping the 1F Gothic window reveal (0 raw brick indoors!)
+    mb_trim.box(-1.84, -1.81, V_GATE_S + 0.25, V_GATE_S + WALL_T - 0.01, 1.19, 3.83, "CQS_Plaster_Cream")
+    mb_trim.box(1.81, 1.84, V_GATE_S + 0.25, V_GATE_S + WALL_T - 0.01, 1.19, 3.83, "CQS_Plaster_Cream")
+    mb_trim.box(-1.90, 1.90, V_GATE_S + 0.25, V_GATE_S + WALL_T + 0.04, 1.155, 1.188, "CQS_Wood_Oak")
     # 2 main stone lancet mullions + upper Gothic diamond tracery bars!
     for mu in (-0.62, 0.62):
         mb_stone.box(mu - 0.065, mu + 0.065, V_GATE_S + 0.02, V_GATE_S + 0.20, 1.16, 2.51, "CQS_Limestone")
@@ -1680,22 +1687,29 @@ def build_central_gatehouse_and_towers(mb_brick, mb_stone, mb_trim, mb_glass, mb
                                         sh_ops, "CQS_Brick_Red", "CQS_Plaster_Cream", normal_sign=n_sgn)
             # Deep carved pointed-arch Gothic portal at ground level
             add_pointed_gothic_portal(mb_stone, mb_trim, mb_glass, uc_sh, v_wall, Z_F1, n_sgn)
-            # Paired windows on 2F, 3F, 4F with carved Indiana limestone center mullion!
+            # Paired windows on 2F, 3F, 4F with slim exterior Indiana limestone center mullion (no thick fin indoors!)
             for za, zb in [(4.95, 6.75), (8.55, 10.35), (12.15, 13.85)]:
                 add_collegiate_window(mb_trim, mb_glass, "U", v_wall, uc_sh - 1.05, uc_sh + 1.05, za, zb,
                                       n_sgn, panes_x=2, panes_z=2, quoined=True)
-                v_m0, v_m1 = sorted([v_wall + n_sgn * 0.045, v_wall - n_sgn * 0.08])
-                mb_stone.box(uc_sh - 0.08, uc_sh + 0.08, v_m0, v_m1, za + 0.07, zb - 0.07, "CQS_Limestone")
+                v_m0, v_m1 = sorted([v_wall + n_sgn * 0.045, v_wall - n_sgn * 0.025])
+                mb_stone.box(uc_sh - 0.055, uc_sh + 0.055, v_m0, v_m1, za + 0.07, zb - 0.07, "CQS_Limestone")
             # Crenellated limestone & brick parapet crowning shoulder wing (14.62 .. 15.50 m, clear of wall top!)
             v_par = v_wall + (0.19 if n_sgn < 0 else -0.19)
             add_crenellation_run(mb_brick, mb_stone, "U", v_par, ua + 0.04, ub - 0.04,
                                  Z_SHOULDER - 0.88, Z_SHOULDER, 0.42, n_merlons=3)
-        # Shoulder wing flat roof membrane deck & outer side parapet wall (cleanly inset -> 0 overlap!)
-        mb_stone.box(ua + 0.38, ub - 0.38, V_GATE_S + 0.46, V_GATE_N - 0.46, Z_SHOULDER - 1.15, Z_SHOULDER - 0.85, "CQS_Roof_Membrane")
+        # Shoulder wing flat roof membrane deck (cleanly above Z_F4_CEIL+0.045=14.465!) & outer side wall
+        mb_stone.box(ua + 0.38, ub - 0.38, V_GATE_S + 0.46, V_GATE_N - 0.46, Z_SHOULDER - 1.00, Z_SHOULDER - 0.86, "CQS_Roof_Membrane")
         u_out = sgn * U_SHLD
-        u_w0 = u_out - 0.36 if sgn > 0 else u_out
-        mb_brick.box(u_w0, u_w0 + 0.36, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_EAVE - 0.20, Z_SHOULDER - 0.20, "CQS_Brick_Red")
-        mb_stone.box(u_w0 - 0.04, u_w0 + 0.40, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_SHOULDER - 0.19, Z_SHOULDER, "CQS_Limestone")
+        if sgn > 0:
+            mb_brick.box(u_out - 0.20, u_out, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_EAVE - 0.20, Z_SHOULDER - 0.20, "CQS_Brick_Red")
+            mb_brick.box(u_out - 0.36, u_out - 0.208, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_F4, Z_F4_CEIL + 0.004, "CQS_Plaster_Cream")
+            mb_trim.box(u_out - 0.385, u_out - 0.365, V_GATE_S + 0.45, V_GATE_N - 0.45, Z_F4 + 0.008, Z_F4 + 0.14, "CQS_Wood_Oak")
+            mb_stone.box(u_out - 0.40, u_out + 0.04, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_SHOULDER - 0.19, Z_SHOULDER, "CQS_Limestone")
+        else:
+            mb_brick.box(u_out, u_out + 0.20, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_EAVE - 0.20, Z_SHOULDER - 0.20, "CQS_Brick_Red")
+            mb_brick.box(u_out + 0.208, u_out + 0.36, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_F4, Z_F4_CEIL + 0.004, "CQS_Plaster_Cream")
+            mb_trim.box(u_out + 0.365, u_out + 0.385, V_GATE_S + 0.45, V_GATE_N - 0.45, Z_F4 + 0.008, Z_F4 + 0.14, "CQS_Wood_Oak")
+            mb_stone.box(u_out - 0.04, u_out + 0.40, V_GATE_S + 0.42, V_GATE_N - 0.42, Z_SHOULDER - 0.19, Z_SHOULDER, "CQS_Limestone")
 
     # 4. South Forecourt Balustraded Limestone Terrace, Broad Stone Steps & Post Lanterns (cary_south_wikimedia_2006.jpg!)
     # Terrace slab spans u in [-11.53, +11.53], v in [5.40, V_GATE_S - 0.032], z in [0.012, Z_F1 - 0.01]
@@ -1862,10 +1876,18 @@ def build_wings_roofs_and_facades(mb_brick, mb_stone, mb_roof, mb_trim, mb_glass
             bu = ua + 0.25 + (ub - ua - 0.50) * ib / 12.0
             mb_terrace.box(bu - 0.10, bu + 0.10, V_NB_S - 0.83, V_NB_S - 0.60, 0.73, 1.23, "CQS_Limestone")
 
-        # Pitched E-W slate roof spanning cleanly from shoulder wing into connector ridge!
-        u_r0 = ua if sgn > 0 else ua - 6.90
-        u_r1 = ub + 6.90 if sgn > 0 else ub
-        emit_pitched_roof_ew(u_r0, u_r1, V_NB_S, V_NB_N, Z_EAVE, Z_RIDGE)
+        # Pitched E-W slate roof stopping cleanly at Connector inner face (|u|=U_CONN_IN=29.20) + watertight 45-deg valley miter!
+        emit_pitched_roof_ew(ua, ub, V_NB_S, V_NB_N, Z_EAVE, Z_RIDGE)
+        u_junc = sgn * U_CONN_IN
+        u_ridg = sgn * U_CONN_MID
+        vm_nb = 0.5 * (V_NB_S + V_NB_N)
+        if sgn > 0:
+            mb_roof.add_poly_uvz([(u_junc, V_NB_S - 0.34, Z_EAVE), (u_ridg, vm_nb, Z_RIDGE), (u_junc, vm_nb, Z_RIDGE)], "CQS_Roof_Slate")
+            mb_roof.add_poly_uvz([(u_junc, vm_nb, Z_RIDGE), (u_ridg, vm_nb, Z_RIDGE), (u_junc, V_NB_N + 0.34, Z_EAVE)], "CQS_Roof_Slate")
+        else:
+            mb_roof.add_poly_uvz([(u_junc, V_NB_S - 0.34, Z_EAVE), (u_junc, vm_nb, Z_RIDGE), (u_ridg, vm_nb, Z_RIDGE)], "CQS_Roof_Slate")
+            mb_roof.add_poly_uvz([(u_junc, V_NB_N + 0.34, Z_EAVE), (u_ridg, vm_nb, Z_RIDGE), (u_junc, vm_nb, Z_RIDGE)], "CQS_Roof_Slate")
+        mb_roof.box(min(u_junc, u_ridg), max(u_junc, u_ridg), vm_nb - 0.12, vm_nb + 0.12, Z_RIDGE - 0.01, Z_RIDGE + 0.09, "CQS_Bronze_Trim")
         # 2 hipped slate dormers on South & 2 on North of each North Bar span
         for du in (16.1, 24.5):
             add_hipped_dormer(mb_roof, mb_trim, mb_glass, sgn * du, V_NB_S + 0.55, Z_EAVE, "S")
@@ -1915,16 +1937,28 @@ def build_wings_roofs_and_facades(mb_brick, mb_stone, mb_roof, mb_trim, mb_glass
         u_side_in = u_mid - sgn * 4.55
         u_side_out = u_mid + sgn * 4.55
         cs_ops = [
-            (u_mid - 2.35, u_mid + 2.35, Z_F1 + 0.05, 3.60),  # 1F Open Bay Window Archway
-            (u_mid - 2.35, u_mid + 2.35, Z_F2 + 0.05, 7.20),  # 2F Open Bay Window Archway
+            (u_mid - 2.35, u_mid + 2.35, Z_F1 - 0.02, 3.60),  # 1F Open Bay Window Archway (flush to floor!)
+            (u_mid - 2.35, u_mid + 2.35, Z_F2 - 0.02, 7.20),  # 2F Open Bay Window Archway (flush to floor!)
             (u_mid - 1.90, u_mid + 1.90, 8.68, 10.48),        # 3F Triple Mullioned Window
         ]
         for uw in (u_side_in, u_side_out):
             for za, zb in WIN_Z:
                 cs_ops.append((uw - 0.62, uw + 0.62, za, zb))
-        mb_stone.box(u_lo, u_hi, V_CONN_S, V_CONN_S + WALL_T, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+        # Split South Connector ground plinth around the 1F bay archway [u_mid-2.35, u_mid+2.35] so 0 step blocks bay!
+        mb_stone.box(u_lo, u_mid - 2.35, V_CONN_S, V_CONN_S + 0.20, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+        mb_brick.box(u_lo, u_mid - 2.35, V_CONN_S + 0.208, V_CONN_S + WALL_T, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
+        mb_stone.box(u_mid + 2.35, u_hi, V_CONN_S, V_CONN_S + 0.20, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+        mb_brick.box(u_mid + 2.35, u_hi, V_CONN_S + 0.208, V_CONN_S + WALL_T, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
+        mb_stone.box(u_mid - 2.35, u_mid + 2.35, V_CONN_S, V_CONN_S + WALL_T, Z_GND, Z_F1 - 0.025, "CQS_Limestone_Ashlar")
         mb_brick.wall_with_openings("U", V_CONN_S, u_lo, u_hi, Z_PLINTH + 0.008, Z_EAVE, WALL_T,
                                     cs_ops, "CQS_Brick_Red", "CQS_Plaster_Cream", normal_sign=-1)
+        # Clean oak & cream-plaster interior casing wrapping the 1F & 2F bay archway jambs + headers + flush oak threshold!
+        for z_f_bay, z_h_lo, z_h_hi in [(Z_F1, 3.41, 3.590), (Z_F2, 7.03, 7.190)]:
+            mb_trim.box(u_mid - 2.340, u_mid - 2.260, V_CONN_S - 0.005, V_CONN_S + WALL_T + 0.02, z_f_bay + 0.010, z_h_hi, "CQS_Wood_Oak")
+            mb_trim.box(u_mid + 2.260, u_mid + 2.340, V_CONN_S - 0.005, V_CONN_S + WALL_T + 0.02, z_f_bay + 0.010, z_h_hi, "CQS_Wood_Oak")
+            mb_trim.box(u_mid - 2.250, u_mid + 2.250, V_CONN_S - 0.005, V_CONN_S + WALL_T + 0.02, z_h_lo, z_h_hi, "CQS_Plaster_Cream")
+            mb_trim.box(u_mid - 2.340, u_mid + 2.340, V_CONN_S + WALL_T + 0.012, V_CONN_S + WALL_T + 0.045, z_h_lo - 0.04, z_h_lo + 0.04, "CQS_Wood_Oak")
+            mb_trim.box(u_mid - 2.250, u_mid + 2.250, V_CONN_S - 0.020, V_CONN_S + WALL_T - 0.010, z_f_bay - 0.018, z_f_bay + 0.008, "CQS_Wood_Oak")
         for uw in (u_side_in, u_side_out):
             for za, zb in WIN_Z:
                 add_collegiate_window(mb_trim, mb_glass, "U", V_CONN_S, uw - 0.62, uw + 0.62, za, zb,
@@ -1934,18 +1968,36 @@ def build_wings_roofs_and_facades(mb_brick, mb_stone, mb_roof, mb_trim, mb_glass
         for off in (-0.63, 0.63):
             mb_stone.box(u_mid + off - 0.08, u_mid + off + 0.08, V_CONN_S - 0.045, V_CONN_S + 0.08, 8.75, 10.41, "CQS_Limestone")
 
-        # 2-Story Projecting 3-Faceted Carved Indiana Limestone Bay Window (v = -20.93 -> -23.13, exact GIS FID 653!)
+        # 2-Story Projecting 3-Faceted Carved Indiana Limestone Bay Window (v = -20.93 -> -23.13, walkable hollow alcove!)
         bay_outer = [(u_mid - 3.05, V_CONN_S - 0.015), (u_mid - 1.95, -23.10), (u_mid + 1.95, -23.10), (u_mid + 3.05, V_CONN_S - 0.015)]
         bay_inner = [(u_mid - 2.65, V_CONN_S - 0.035), (u_mid - 1.72, -22.78), (u_mid + 1.72, -22.78), (u_mid + 2.65, V_CONN_S - 0.035)]
-        # Solid limestone plinth (0..1.42), spandrel (3.40..5.02), and crenellated crown (7.02..7.65)
-        mb_stone.prism(bay_outer, Z_GND, 1.42, "CQS_Limestone_Ashlar")
-        mb_stone.prism(bay_outer, 3.40, 5.02, "CQS_Limestone_Ashlar")
-        mb_stone.prism(bay_outer, 7.02, 7.65, "CQS_Limestone_Ashlar")
-        # Bay interior floor slabs & ceilings (strictly inside bay opening -> 0 spandrel overlap!)
+        # Solid structural base below F1 floor, inter-floor spandrel below F2 floor, and roof crown above F2 ceiling!
+        mb_stone.prism(bay_outer, Z_GND, Z_F1 - 0.028, "CQS_Limestone_Ashlar")
+        mb_stone.prism(bay_outer, 3.45, Z_F2 - 0.028, "CQS_Limestone_Ashlar")
+        mb_stone.prism(bay_outer, 7.065, 7.65, "CQS_Limestone_Ashlar")
+        # Walkable bay interior floors & plastered ceilings (100% flush & strictly clear of spandrels!)
         mb_stone.prism(bay_inner, Z_F1 - 0.02, Z_F1 + 0.005, "CQS_Carpet_Suite")
-        mb_stone.prism(bay_inner, Z_F1_CEIL, Z_F1_CEIL + 0.06, "CQS_Plaster_Ceiling")
+        mb_stone.prism(bay_inner, 3.395, 3.44, "CQS_Plaster_Ceiling")
         mb_stone.prism(bay_inner, Z_F2 - 0.02, Z_F2 + 0.005, "CQS_Carpet_Suite")
-        mb_stone.prism(bay_inner, Z_F2_CEIL, Z_F2_CEIL + 0.06, "CQS_Plaster_Ceiling")
+        mb_stone.prism(bay_inner, 7.015, 7.055, "CQS_Plaster_Ceiling")
+        # Hollow 3-faceted lower bay walls (outer limestone + inner oak wainscot + built-in cushioned oak window seat!)
+        for z_fl_b, z_sill_b in [(Z_F1, 1.42), (Z_F2, 5.02)]:
+            for idx_b, (u, v) in enumerate(bay_outer):
+                if idx_b in (1, 2):
+                    mb_stone.cyl(u, v + 0.06, z_fl_b + 0.012, z_sill_b, 0.14, 0.14, 8, "CQS_Limestone")
+            for i in range(3):
+                p0, p1 = bay_outer[i], bay_outer[i + 1]
+                ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
+                L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+                nx, ny = (p1[1] - p0[1]) / L, -(p1[0] - p0[0]) / L
+                mc_u, mc_v = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+                # Outer limestone apron panel + inner warm oak wainscot backing (cleanly trimmed at corners -> 0 SAT!)
+                mb_stone.box_rot(mc_u - nx * 0.11, mc_v - ny * 0.11, z_fl_b + 0.012, z_sill_b, max(0.30, L - 0.34), 0.16, ang, "CQS_Limestone_Ashlar")
+                mb_trim.box_rot(mc_u - nx * 0.24, mc_v - ny * 0.24, z_fl_b + 0.012, z_sill_b - 0.038, max(0.30, L - 0.52), 0.055, ang, "CQS_Wood_Oak")
+                mb_trim.box_rot(mc_u - nx * 0.22, mc_v - ny * 0.22, z_sill_b - 0.028, z_sill_b + 0.008, max(0.30, L - 0.50), 0.12, ang, "CQS_Wood_Oak")
+            # Built-in oak & navy-cushioned bay window seat bench nestled cleanly inside the 3-faceted bay!
+            mb_trim.box(u_mid - 1.54, u_mid + 1.54, -22.64, -22.02, z_fl_b + 0.012, z_fl_b + 0.44, "CQS_Wood_Oak")
+            mb_trim.box(u_mid - 1.50, u_mid + 1.50, -22.60, -22.05, z_fl_b + 0.448, z_fl_b + 0.53, "CQS_Fabric_Navy")
         # Bay corner limestone piers & 3-facet clear glazing on BOTH 1F & 2F (inset 2 cm off prism faces -> 0 overlaps!)
         for za, zb in [(1.43, 3.39), (5.03, 7.01)]:
             for idx_b, (u, v) in enumerate(bay_outer):
@@ -2109,8 +2161,20 @@ def build_wings_roofs_and_facades(mb_brick, mb_stone, mb_roof, mb_trim, mb_glass
         if sgn > 0:
             # Double-width cased kitchen doorway connecting East Wing Knight Spot Dining <-> North Service Annex!
             wn_ops.append((62.80, 65.20, Z_F1, Z_F1 + 2.45))
-        mb_stone.box(u_lo, u_hi, V_WING_N - 0.20, V_WING_N, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
-        mb_brick.box(u_lo, u_hi, V_WING_N - WALL_T, V_WING_N - 0.208, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
+            # Split ground plinth cleanly around kitchen portal [62.80, 65.20] so ZERO limestone trip step exists!
+            mb_stone.box(u_lo, 62.80, V_WING_N - 0.20, V_WING_N, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+            mb_brick.box(u_lo, 62.80, V_WING_N - WALL_T, V_WING_N - 0.208, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
+            mb_stone.box(65.20, u_hi, V_WING_N - 0.20, V_WING_N, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+            mb_brick.box(65.20, u_hi, V_WING_N - WALL_T, V_WING_N - 0.208, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
+            mb_stone.box(62.80, 65.20, V_WING_N - WALL_T, V_WING_N, Z_GND, Z_F1 - 0.020, "CQS_Limestone_Ashlar")
+            # Full brushed stainless commercial portal casing wrapping BOTH sides of brick wall + flush threshold!
+            mb_trim.box(62.805, 62.885, V_WING_N - WALL_T - 0.02, V_WING_N + 0.04, Z_F1 + 0.008, Z_F1 + 2.445, "CQS_Stainless")
+            mb_trim.box(65.115, 65.195, V_WING_N - WALL_T - 0.02, V_WING_N + 0.04, Z_F1 + 0.008, Z_F1 + 2.445, "CQS_Stainless")
+            mb_trim.box(62.888, 65.112, V_WING_N - WALL_T - 0.02, V_WING_N + 0.04, Z_F1 + 2.38, Z_F1 + 2.445, "CQS_Stainless")
+            mb_trim.box(62.888, 65.112, V_WING_N - WALL_T - 0.01, V_WING_N + 0.02, Z_F1 + 0.008, Z_F1 + 0.016, "CQS_Stainless")
+        else:
+            mb_stone.box(u_lo, u_hi, V_WING_N - 0.20, V_WING_N, Z_GND, Z_PLINTH, "CQS_Limestone_Ashlar")
+            mb_brick.box(u_lo, u_hi, V_WING_N - WALL_T, V_WING_N - 0.208, Z_GND, Z_PLINTH, "CQS_Plaster_Cream")
         mb_brick.wall_with_openings("U", V_WING_N, u_lo, u_hi, Z_PLINTH + 0.008, Z_EAVE, WALL_T,
                                     wn_ops, "CQS_Brick_Red", "CQS_Plaster_Cream", normal_sign=+1)
         for wu in w_n_cols:
@@ -2169,25 +2233,70 @@ def build_wings_roofs_and_facades(mb_brick, mb_stone, mb_roof, mb_trim, mb_glass
         porch_ops = [(V_WING_MID - 1.02, V_WING_MID + 1.02, Z_F1, Z_F1 + 2.48)]
         mb_stone.wall_with_openings("V", u_p_out, vp0 + 0.37, vp1 - 0.37, Z_GND, Z_ANNEX_TOP - 0.39, 0.36,
                                     porch_ops, "CQS_Limestone_Ashlar", "CQS_Plaster_Cream", normal_sign=sgn)
-        # Double bronze & clear-glass Tudor entrance doors (non-overlapping stiles & rails!)
+        # Framed dark Tudor double entrance doors w/ continuous center meeting stile, recessed lower panels,
+        # bronze kickplates, brass push/pull bars, carved Tudor hood molding & flanking wrought-iron wall lanterns!
         u_dr = u_p_out - sgn * 0.16
-        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 1.00, V_WING_MID + 1.00, Z_F1, Z_F1 + 0.86, "CQS_Door_Oak")
-        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 0.04, V_WING_MID + 0.04, Z_F1 + 0.87, Z_F1 + 2.31, "CQS_Door_Oak")
-        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 1.00, V_WING_MID - 0.86, Z_F1 + 0.87, Z_F1 + 2.31, "CQS_Door_Oak")
-        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID + 0.86, V_WING_MID + 1.00, Z_F1 + 0.87, Z_F1 + 2.31, "CQS_Door_Oak")
-        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 1.00, V_WING_MID + 1.00, Z_F1 + 2.32, Z_F1 + 2.46, "CQS_Door_Oak")
-        mb_glass.box(u_dr - 0.005, u_dr + 0.005, V_WING_MID - 0.85, V_WING_MID - 0.05, Z_F1 + 0.87, Z_F1 + 2.31, "CQS_Glass_Clear")
-        mb_glass.box(u_dr - 0.005, u_dr + 0.005, V_WING_MID + 0.05, V_WING_MID + 0.85, Z_F1 + 0.87, Z_F1 + 2.31, "CQS_Glass_Clear")
+        # Carved Tudor stone hood dripstone above doorway & flanking open-cage wall lanterns
+        u_h0, u_h1 = sorted([u_p_out + sgn * 0.012, u_p_out + sgn * 0.12])
+        mb_stone.box(u_h0, u_h1, V_WING_MID - 1.24, V_WING_MID + 1.24, Z_F1 + 2.52, Z_F1 + 2.66, "CQS_Limestone")
+        for lsgn in (-1, 1):
+            lv = V_WING_MID + lsgn * 1.38
+            mb_trim.box(u_h0, u_h0 + sgn * 0.14 if sgn > 0 else u_h1 - 0.14, lv - 0.05, lv + 0.05, Z_F1 + 2.02, Z_F1 + 2.18, "CQS_Wrought_Iron")
+            mb_trim.cyl(u_p_out + sgn * 0.18, lv, Z_F1 + 1.82, Z_F1 + 2.12, 0.085, 0.095, 8, "CQS_Light_Glow")
+            mb_trim.cyl(u_p_out + sgn * 0.18, lv, Z_F1 + 2.13, Z_F1 + 2.24, 0.11, 0.02, 8, "CQS_Wrought_Iron")
+        # Continuous full-height center meeting stile + outer jambs + transom rail (clean >=8mm clearances -> 0 SAT!)
+        mb_trim.box(u_dr - 0.044, u_dr + 0.044, V_WING_MID - 0.038, V_WING_MID + 0.038, Z_F1 + 0.01, Z_F1 + 2.31, "CQS_Bronze_Trim")
+        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 1.00, V_WING_MID - 0.87, Z_F1 + 0.01, Z_F1 + 2.46, "CQS_Door_Oak")
+        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID + 0.87, V_WING_MID + 1.00, Z_F1 + 0.01, Z_F1 + 2.46, "CQS_Door_Oak")
+        mb_trim.box(u_dr - 0.04, u_dr + 0.04, V_WING_MID - 0.86, V_WING_MID + 0.86, Z_F1 + 2.32, Z_F1 + 2.46, "CQS_Door_Oak")
+        # Two articulated Tudor double door leaves (recessed lower panels, bronze kickplates, muntins & brass pull handles!)
+        for dsgn in (-1, 1):
+            va = V_WING_MID + (0.048 if dsgn > 0 else -0.86)
+            vb = V_WING_MID + (0.86 if dsgn > 0 else -0.048)
+            vm_l = 0.5 * (va + vb)
+            # Lower recessed door panel + framing rails (strictly disjoint Z ranges!)
+            mb_trim.box(u_dr - 0.024, u_dr + 0.024, va, vb, Z_F1 + 0.22, Z_F1 + 0.87, "CQS_Door_Oak")
+            mb_trim.box(u_dr - 0.040, u_dr + 0.040, va, vb, Z_F1 + 0.88, Z_F1 + 0.98, "CQS_Door_Oak")
+            mb_trim.box(u_dr - 0.036, u_dr + 0.036, va, vb, Z_F1 + 0.01, Z_F1 + 0.21, "CQS_Bronze_Trim")  # Kickplate!
+            # Recessed molding bars framing twin lower Tudor panels
+            mb_trim.box(u_dr - 0.036, u_dr + 0.036, vm_l - 0.03, vm_l + 0.03, Z_F1 + 0.225, Z_F1 + 0.865, "CQS_Door_Oak")
+            # Upper clear glazing w/ cross muntins
+            mb_glass.box(u_dr - 0.005, u_dr + 0.005, va + 0.01, vb - 0.01, Z_F1 + 0.99, Z_F1 + 2.31, "CQS_Glass_Clear")
+            mb_trim.box(u_dr - 0.022, u_dr + 0.022, vm_l - 0.015, vm_l + 0.015, Z_F1 + 0.99, Z_F1 + 2.31, "CQS_Bronze_Trim")
+            mb_trim.box(u_dr - 0.022, u_dr + 0.022, va + 0.01, vb - 0.01, Z_F1 + 1.62, Z_F1 + 1.65, "CQS_Bronze_Trim")
+            # Vertical brass pull handle on exterior & interior faces!
+            vh = V_WING_MID + dsgn * 0.14
+            mb_trim.tube((u_dr + sgn * 0.075, vh, Z_F1 + 0.96), (u_dr + sgn * 0.075, vh, Z_F1 + 1.32), 0.014, "CQS_Brass")
+            mb_trim.tube((u_dr - sgn * 0.075, vh, Z_F1 + 0.96), (u_dr - sgn * 0.075, vh, Z_F1 + 1.32), 0.014, "CQS_Brass")
         # Exterior porch entry steps (staying strictly inside GIS footprint max |u| = 84.78 E / 85.15 W!)
         u_st_out = sgn * (84.76 if sgn > 0 else 85.12)
         mb_terrace.box(min(u_p_out + sgn * 0.02, u_st_out), max(u_p_out + sgn * 0.02, u_st_out),
                        V_WING_MID - 1.35, V_WING_MID + 1.35, Z_GND, 0.34, "CQS_Limestone_Step")
 
-        # --- 4. Wing Slate Roof, Hipped Dormers & Massive 4-Pot Gable Chimney (19.45 m!) ---
-        u_rf0 = u_lo - (6.90 if sgn > 0 else 0.0)
-        u_rf1 = u_hi + (0.0 if sgn > 0 else 6.90)
-        emit_pitched_roof_ew(u_rf0, u_rf1, V_WING_S, V_WING_N, Z_EAVE, Z_RIDGE,
+        # --- 4. Wing Slate Roof stopping cleanly at Re-entrant Stair Tower (|u|=45.60) + 45-deg Watertight Valley! ---
+        # Zero horizontal eave bar ever crosses the re-entrant stair tower or South Connector brick gable!
+        u_w_a, u_w_b = sorted([sgn * 45.60, u_end])
+        emit_pitched_roof_ew(u_w_a, u_w_b, V_WING_S, V_WING_N, Z_EAVE, Z_RIDGE,
                              ov_u0=(0.34 if sgn < 0 else 0.0), ov_u1=(0.34 if sgn > 0 else 0.0))
+        # Close the 45-deg miter valley between stair tower (|u|=45.60) and Connector ridge (|u|=36.11) cleanly behind stair tower!
+        u_st_in = sgn * 45.60
+        u_co_ed = sgn * U_CONN_OUT
+        u_co_rg = sgn * U_CONN_MID
+        if sgn > 0:
+            # South valley slope (runs strictly behind stair tower from (45.60, V_WING_S) up to ridge (36.11, V_WING_MID)!)
+            mb_roof.add_poly_uvz([(u_co_rg, V_WING_MID, Z_RIDGE), (u_st_in, V_WING_S, Z_EAVE), (u_st_in, V_WING_MID, Z_RIDGE)], "CQS_Roof_Slate")
+            # North valley slope (from 45.60..43.02 along V_WING_N + triangle to Connector ridge!)
+            mb_roof.add_quad_uvz((u_st_in, V_WING_N + 0.34, Z_EAVE), (u_co_ed, V_WING_N + 0.34, Z_EAVE),
+                                 (u_co_ed, V_WING_MID, Z_RIDGE), (u_st_in, V_WING_MID, Z_RIDGE), "CQS_Roof_Slate")
+            mb_roof.add_poly_uvz([(u_co_ed, V_WING_N + 0.34, Z_EAVE), (u_co_rg, V_WING_MID, Z_RIDGE), (u_co_ed, V_WING_MID, Z_RIDGE)], "CQS_Roof_Slate")
+            mb_trim.box(u_co_ed, u_st_in, V_WING_N + 0.24, V_WING_N + 0.34, Z_EAVE - 0.14, Z_EAVE + 0.025, "CQS_Bronze_Trim")
+        else:
+            mb_roof.add_poly_uvz([(u_st_in, V_WING_S, Z_EAVE), (u_co_rg, V_WING_MID, Z_RIDGE), (u_st_in, V_WING_MID, Z_RIDGE)], "CQS_Roof_Slate")
+            mb_roof.add_quad_uvz((u_co_ed, V_WING_N + 0.34, Z_EAVE), (u_st_in, V_WING_N + 0.34, Z_EAVE),
+                                 (u_st_in, V_WING_MID, Z_RIDGE), (u_co_ed, V_WING_MID, Z_RIDGE), "CQS_Roof_Slate")
+            mb_roof.add_poly_uvz([(u_co_rg, V_WING_MID, Z_RIDGE), (u_co_ed, V_WING_N + 0.34, Z_EAVE), (u_co_ed, V_WING_MID, Z_RIDGE)], "CQS_Roof_Slate")
+            mb_trim.box(u_st_in, u_co_ed, V_WING_N + 0.24, V_WING_N + 0.34, Z_EAVE - 0.14, Z_EAVE + 0.025, "CQS_Bronze_Trim")
+        mb_roof.box(min(u_co_rg, u_st_in), max(u_co_rg, u_st_in), V_WING_MID - 0.12, V_WING_MID + 0.12, Z_RIDGE - 0.01, Z_RIDGE + 0.09, "CQS_Bronze_Trim")
         for du in (49.8, 63.0):
             add_hipped_dormer(mb_roof, mb_trim, mb_glass, sgn * du, V_WING_S + 0.55, Z_EAVE, "S")
             add_hipped_dormer(mb_roof, mb_trim, mb_glass, sgn * du, V_WING_N - 0.55, Z_EAVE, "N")
@@ -2308,10 +2417,10 @@ def add_framed_art(mb_art, axis, wall_coord, center_s, z_center, w, h, normal_si
 
 
 def add_stocked_bookcase(mb, uc, vc, z_fl, facing, width=1.50, height=2.15):
-    """Architectural mahogany/oak stocked bookcase with non-overlapping stiles, back, plinth, crown & books."""
+    """Architectural mahogany/oak stocked bookcase with slender varied collegiate library books & zero overlaps."""
     depth = 0.36
     hw = width * 0.5
-    book_mats = ["CQS_Book_Red", "CQS_Book_Navy", "CQS_Book_Gold", "CQS_Book_Green"]
+    book_mats = ["CQS_Book_Red", "CQS_Book_Navy", "CQS_Book_Gold", "CQS_Book_Green", "CQS_Book_Tan", "CQS_Book_Brown"]
     if facing in ("S", "N"):
         sgn = -1 if facing == "S" else 1
         v_bk = vc - sgn * depth * 0.5
@@ -2327,15 +2436,22 @@ def add_stocked_bookcase(mb, uc, vc, z_fl, facing, width=1.50, height=2.15):
         for s_i in range(5):
             zs = z_fl + 0.14 + s_i * 0.39
             mb.box(uc - hw + 0.048, uc + hw - 0.048, vi0, vi1, zs, zs + 0.028, "CQS_Wood_Walnut")
-            n_b = 10
-            bw = (width - 0.16) / n_b
-            for bi in range(n_b):
-                if (bi + s_i) % 5 == 0:
+            cur = uc - hw + 0.068
+            end = uc + hw - 0.072
+            bi = 0
+            while cur + 0.044 < end:
+                h_seed = (bi * 17 + s_i * 31) % 13
+                if (bi + s_i * 3) % 11 == 5:
+                    cur += 0.085
+                    bi += 1
                     continue
-                bu0 = uc - hw + 0.07 + bi * bw + 0.004
-                bu1 = bu0 + bw - 0.010
-                bh = 0.22 + 0.06 * ((bi * 3 + s_i) % 3) / 2.0
-                mb.box(bu0, bu1, vi0 + 0.02, vi1 - 0.04, zs + 0.036, zs + 0.036 + bh, book_mats[(bi + s_i) % 4])
+                bt = 0.026 + 0.004 * (h_seed % 6)
+                bh = 0.185 + 0.018 * ((bi * 5 + s_i * 7) % 7)
+                bd_in = 0.025 + 0.014 * ((bi + s_i) % 4)
+                mb.box(cur, cur + bt, vi0 + 0.018, vi1 - bd_in, zs + 0.034, zs + 0.034 + bh,
+                       book_mats[(bi * 3 + s_i * 2) % len(book_mats)])
+                cur += bt + 0.008
+                bi += 1
     else:
         sgn = -1 if facing == "W" else 1
         u_bk = uc - sgn * depth * 0.5
@@ -2351,44 +2467,55 @@ def add_stocked_bookcase(mb, uc, vc, z_fl, facing, width=1.50, height=2.15):
         for s_i in range(5):
             zs = z_fl + 0.14 + s_i * 0.39
             mb.box(ui0, ui1, vc - hw + 0.048, vc + hw - 0.048, zs, zs + 0.028, "CQS_Wood_Walnut")
-            n_b = 10
-            bw = (width - 0.16) / n_b
-            for bi in range(n_b):
-                if (bi + s_i) % 5 == 0:
+            cur = vc - hw + 0.068
+            end = vc + hw - 0.072
+            bi = 0
+            while cur + 0.044 < end:
+                h_seed = (bi * 17 + s_i * 31) % 13
+                if (bi + s_i * 3) % 11 == 5:
+                    cur += 0.085
+                    bi += 1
                     continue
-                bv0 = vc - hw + 0.07 + bi * bw + 0.004
-                bv1 = bv0 + bw - 0.010
-                bh = 0.22 + 0.06 * ((bi * 3 + s_i) % 3) / 2.0
-                mb.box(ui0 + 0.02, ui1 - 0.04, bv0, bv1, zs + 0.036, zs + 0.036 + bh, book_mats[(bi + s_i) % 4])
+                bt = 0.026 + 0.004 * (h_seed % 6)
+                bh = 0.185 + 0.018 * ((bi * 5 + s_i * 7) % 7)
+                bd_in = 0.025 + 0.014 * ((bi + s_i) % 4)
+                mb.box(ui0 + 0.018, ui1 - bd_in, cur, cur + bt, zs + 0.034, zs + 0.034 + bh,
+                       book_mats[(bi * 3 + s_i * 2) % len(book_mats)])
+                cur += bt + 0.008
+                bi += 1
 
 
 def add_club_armchair(mb, uc, vc, z_fl, ang_deg, fabric="CQS_Fabric_Navy"):
-    """Plush rounded Collegiate Gothic club armchair with tapered walnut legs & smooth back/seat cushions."""
+    """Tailored Collegiate Gothic club armchair with tapered walnut legs & smooth integrated cushions (zero floating blobs!)."""
     ca, sa = math.cos(math.radians(ang_deg)), math.sin(math.radians(ang_deg))
 
     def rot_pt(lx, ly):
         return (uc + lx * ca - ly * sa, vc + lx * sa + ly * ca)
 
-    # 4 walnut legs
+    # 4 tapered walnut legs
     for lx in (-0.34, 0.34):
         for ly in (-0.34, 0.34):
             px, py = rot_pt(lx, ly)
-            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.15, 0.024, 0.032, 8, "CQS_Wood_Walnut")
-    # Upholstered base & plump rounded seat cushion
-    mb.box_rot(uc, vc, z_fl + 0.15, z_fl + 0.34, 0.78, 0.76, ang_deg, fabric)
-    mb.ellipsoid(uc, vc, z_fl + 0.38, 0.34, 0.34, 0.085, fabric, segs=12, rings=5)
-    # Backrest & rolled armrests (smooth plush silhouette, non-overlapping clearances!)
+            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.15, 0.022, 0.032, 12, "CQS_Wood_Walnut")
+    # Tailored upholstered base & smooth 20-seg seat cushion (cleanly disjoint in plan from back & arms -> 0 SAT!)
+    mb.box_rot(uc, vc, z_fl + 0.15, z_fl + 0.33, 0.78, 0.76, ang_deg, fabric)
+    sx0, sy0 = rot_pt(0.0, 0.07)
+    mb.box_rot(sx0, sy0, z_fl + 0.338, z_fl + 0.42, 0.51, 0.52, ang_deg, fabric)
+    mb.ellipsoid(sx0, sy0, z_fl + 0.42, 0.255, 0.255, 0.045, fabric, segs=20, rings=7, ang_deg=ang_deg)
+    # Cleanly tailored integrated backrest + plush lower lumbar back cushion (no top floating ovoid!)
     bx, by = rot_pt(0.0, -0.30)
-    mb.box_rot(bx, by, z_fl + 0.35, z_fl + 0.84, 0.72, 0.17, ang_deg, fabric)
-    mb.ellipsoid(bx, by, z_fl + 0.82, 0.35, 0.10, 0.08, fabric, segs=12, rings=5)
-    for sx in (-0.35, 0.35):
-        ax, ay = rot_pt(sx, 0.06)
-        mb.box_rot(ax, ay, z_fl + 0.36, z_fl + 0.60, 0.13, 0.54, ang_deg, fabric)
-        mb.ellipsoid(ax, ay, z_fl + 0.60, 0.072, 0.27, 0.055, fabric, segs=10, rings=4)
+    mb.box_rot(bx, by, z_fl + 0.338, z_fl + 0.85, 0.76, 0.16, ang_deg, fabric)
+    bcx, bcy = rot_pt(0.0, -0.175)
+    mb.box_rot(bcx, bcy, z_fl + 0.43, z_fl + 0.81, 0.51, 0.072, ang_deg, fabric)
+    # Smooth tailored rolled armrests (cleanly clear of backrest y=-0.22 & seat x=±0.255!)
+    for sx in (-0.33, 0.33):
+        ax, ay = rot_pt(sx, 0.08)
+        mb.box_rot(ax, ay, z_fl + 0.338, z_fl + 0.58, 0.12, 0.54, ang_deg, fabric)
+        mb.ellipsoid(ax, ay, z_fl + 0.58, 0.062, 0.265, 0.042, fabric, segs=16, rings=6, ang_deg=ang_deg)
 
 
 def add_sofa(mb, uc, vc, z_fl, ang_deg, length=2.10, fabric="CQS_Leather_Brown"):
-    """Plush 3-seat lounge sofa with smooth rounded seat cushions, backrest & throw pillows."""
+    """Tailored 3-seat lounge sofa with smooth 18-seg seat cushions, integrated backrest & accent throw pillows."""
     ca, sa = math.cos(math.radians(ang_deg)), math.sin(math.radians(ang_deg))
 
     def rot_pt(lx, ly):
@@ -2398,26 +2525,31 @@ def add_sofa(mb, uc, vc, z_fl, ang_deg, length=2.10, fabric="CQS_Leather_Brown")
     for lx in (-hl + 0.10, hl - 0.10):
         for ly in (-0.36, 0.36):
             px, py = rot_pt(lx, ly)
-            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.14, 0.026, 0.034, 8, "CQS_Wood_Walnut")
-    mb.box_rot(uc, vc, z_fl + 0.14, z_fl + 0.34, length, 0.84, ang_deg, fabric)
-    # 3 plump rounded seat cushions
-    cw = (length - 0.30) / 3.0
+            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.14, 0.024, 0.034, 12, "CQS_Wood_Walnut")
+    mb.box_rot(uc, vc, z_fl + 0.14, z_fl + 0.33, length, 0.84, ang_deg, fabric)
+    # 3 tailored smooth seat cushions
+    cw = (length - 0.34) / 3.0
     for ci in (-1, 0, 1):
-        cx, cy = rot_pt(ci * cw, 0.04)
-        mb.ellipsoid(cx, cy, z_fl + 0.38, cw * 0.48, 0.34, 0.085, fabric, segs=10, rings=5)
+        cx, cy = rot_pt(ci * cw, 0.05)
+        mb.box_rot(cx, cy, z_fl + 0.338, z_fl + 0.42, cw - 0.02, 0.58, ang_deg, fabric)
+        mb.ellipsoid(cx, cy, z_fl + 0.42, cw * 0.46, 0.27, 0.042, fabric, segs=18, rings=6, ang_deg=ang_deg)
     bx, by = rot_pt(0.0, -0.34)
-    mb.box_rot(bx, by, z_fl + 0.35, z_fl + 0.86, length - 0.10, 0.16, ang_deg, fabric)
+    mb.box_rot(bx, by, z_fl + 0.338, z_fl + 0.86, length - 0.08, 0.16, ang_deg, fabric)
+    for ci in (-1, 0, 1):
+        bcx, bcy = rot_pt(ci * cw, -0.22)
+        mb.box_rot(bcx, bcy, z_fl + 0.43, z_fl + 0.82, cw - 0.03, 0.075, ang_deg, fabric)
     for sx in (-hl + 0.09, hl - 0.09):
         ax, ay = rot_pt(sx, 0.08)
-        mb.box_rot(ax, ay, z_fl + 0.36, z_fl + 0.64, 0.16, 0.62, ang_deg, fabric)
+        mb.box_rot(ax, ay, z_fl + 0.338, z_fl + 0.62, 0.15, 0.62, ang_deg, fabric)
+        mb.ellipsoid(ax, ay, z_fl + 0.62, 0.075, 0.30, 0.042, fabric, segs=16, rings=6, ang_deg=ang_deg)
     # Accent throw pillows
     for sx in (-hl + 0.28, hl - 0.28):
-        px, py = rot_pt(sx, -0.14)
-        mb.ellipsoid(px, py, z_fl + 0.54, 0.15, 0.09, 0.16, "CQS_Fabric_Gold", segs=10, rings=5)
+        px, py = rot_pt(sx, -0.11)
+        mb.ellipsoid(px, py, z_fl + 0.55, 0.14, 0.075, 0.15, "CQS_Fabric_Gold", segs=16, rings=6, ang_deg=ang_deg)
 
 
 def add_contoured_chair(mb, uc, vc, z_fl, ang_deg, seat_mat="CQS_Fabric_Cream", frame_mat="CQS_Steel_Black"):
-    """Curved-back café / study chair with slender legs, upholstered seat & curved backrest."""
+    """Curved-back café / study chair with slender legs, smooth 20-seg upholstered seat & contoured backrest."""
     ca, sa = math.cos(math.radians(ang_deg)), math.sin(math.radians(ang_deg))
 
     def rot_pt(lx, ly):
@@ -2426,15 +2558,17 @@ def add_contoured_chair(mb, uc, vc, z_fl, ang_deg, seat_mat="CQS_Fabric_Cream", 
     for lx in (-0.19, 0.19):
         for ly in (-0.19, 0.19):
             px, py = rot_pt(lx, ly)
-            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.44, 0.014, 0.014, 6, frame_mat)
-    mb.ellipsoid(uc, vc, z_fl + 0.46, 0.22, 0.21, 0.036, seat_mat, segs=10, rings=4)
-    # Curved backrest posts & contoured upper back rail
+            mb.cyl(px, py, z_fl + 0.006, z_fl + 0.44, 0.013, 0.014, 10, frame_mat)
+    mb.ellipsoid(uc, vc, z_fl + 0.46, 0.22, 0.21, 0.036, seat_mat, segs=20, rings=7, ang_deg=ang_deg)
+    # Curved backrest posts & contoured upholstered upper back rail
     for sx in (-0.18, 0.18):
         p0 = rot_pt(sx, -0.18)
         p1 = rot_pt(sx, -0.22)
-        mb.tube((p0[0], p0[1], z_fl + 0.44), (p1[0], p1[1], z_fl + 0.80), 0.013, frame_mat, segs=6)
+        mb.tube((p0[0], p0[1], z_fl + 0.44), (p1[0], p1[1], z_fl + 0.80), 0.013, frame_mat, segs=8)
     bx, by = rot_pt(0.0, -0.21)
     mb.box_rot(bx, by, z_fl + 0.66, z_fl + 0.82, 0.39, 0.036, ang_deg, frame_mat)
+    bpx, bpy = rot_pt(0.0, -0.186)
+    mb.box_rot(bpx, bpy, z_fl + 0.675, z_fl + 0.805, 0.35, 0.014, ang_deg, seat_mat)
 
 
 def add_dorm_bed(mb, uc, vc, z_fl, head_dir="N", duvet_mat="CQS_Fabric_Navy"):
@@ -2542,13 +2676,32 @@ def add_community_restroom(mb_bath, mb_trim, mb_glass, u0, u1, v0, v1, z_fl, z_c
         mb_glass.box(sh_u - 0.50, sh_u + 0.22, v0 + 1.395, v0 + 1.410, z_fl + 0.108, z_fl + 2.15, "CQS_Glass_Shower")
         mb_trim.box(sh_u - 0.50, sh_u + 0.50, v0 + 1.385, v0 + 1.420, z_fl + 2.155, z_fl + 2.19, "CQS_Chrome")
 
-    # 2. Double-Sink Quartz Vanity with TRUE Punched Recessed Hollow Porcelain Basins (along East interior wall!)
+    # 2. Double-Sink Quartz Vanity with Articulated Shaker Cabinet Doors, Chrome Pulls & TRUE Hollow Porcelain Basins
     van_u0 = u1 - 0.72
     van_u1 = u1 - 0.11
     van_v0 = v0 + 1.45
     van_v1 = v1 - 0.85
-    # Oak vanity cabinet base
-    mb_bath.box(van_u0 + 0.04, van_u1, van_v0, van_v1, z_fl + 0.02, z_fl + 0.82, "CQS_Wood_Oak")
+    # Recessed walnut toe-kick + oak cabinet carcass + 4 Shaker cabinet doors w/ brushed chrome bar pulls!
+    mb_bath.box(van_u0 + 0.10, van_u1, van_v0 + 0.02, van_v1 - 0.02, z_fl + 0.02, z_fl + 0.11, "CQS_Wood_Walnut")
+    mb_bath.box(van_u0 + 0.04, van_u1, van_v0, van_v1, z_fl + 0.115, z_fl + 0.82, "CQS_Wood_Oak")
+    n_vd = 4
+    vd_span = (van_v1 - van_v0 - 0.06) / n_vd
+    for di in range(n_vd):
+        dv0 = van_v0 + 0.03 + di * vd_span + 0.012
+        dv1 = van_v0 + 0.03 + (di + 1) * vd_span - 0.012
+        # Proud Shaker door perimeter stiles & rails (0 overlap with carcass!)
+        mb_bath.box(van_u0 + 0.018, van_u0 + 0.036, dv0, dv1, z_fl + 0.14, z_fl + 0.21, "CQS_Wood_Oak")
+        mb_bath.box(van_u0 + 0.018, van_u0 + 0.036, dv0, dv1, z_fl + 0.72, z_fl + 0.79, "CQS_Wood_Oak")
+        mb_bath.box(van_u0 + 0.018, van_u0 + 0.036, dv0, dv0 + 0.06, z_fl + 0.215, z_fl + 0.715, "CQS_Wood_Oak")
+        mb_bath.box(van_u0 + 0.018, van_u0 + 0.036, dv1 - 0.06, dv1, z_fl + 0.215, z_fl + 0.715, "CQS_Wood_Oak")
+        # Vertical chrome cabinet pull handle near pair meeting edge
+        pv = (dv1 - 0.045) if (di % 2 == 0) else (dv0 + 0.045)
+        mb_trim.tube((van_u0 - 0.008, pv, z_fl + 0.56), (van_u0 - 0.008, pv, z_fl + 0.72), 0.009, "CQS_Chrome", segs=8)
+    # Brushed stainless wall-mounted paper-towel dispenser & open-top waste bin on South corridor wet wall!
+    disp_u = u0 + 3.05
+    mb_trim.box(disp_u - 0.16, disp_u + 0.16, v0 + 0.11, v0 + 0.24, z_fl + 1.18, z_fl + 1.62, "CQS_Stainless")
+    mb_trim.box(disp_u - 0.18, disp_u + 0.18, v0 + 0.11, v0 + 0.34, z_fl + 0.02, z_fl + 0.62, "CQS_Stainless")
+    mb_trim.box(disp_u - 0.14, disp_u + 0.14, v0 + 0.15, v0 + 0.30, z_fl + 0.625, z_fl + 0.64, "CQS_Steel_Black")
     # Punched Quartz Countertop around 2 TRUE recessed oval/rectangular porcelain basins!
     sink_vs = [van_v0 + 0.70, van_v1 - 0.70]
     bs_hw = 0.24
@@ -2591,18 +2744,18 @@ def add_community_restroom(mb_bath, mb_trim, mb_glass, u0, u1, v0, v1, z_fl, z_c
     mb_bath.box(u0 + 0.16, u0 + 0.34, wc_v - 0.21, wc_v + 0.21, z_fl + 0.40, z_fl + 0.80, "CQS_Porcelain")
 
 
-def add_grounded_switchback_stair(mb_st, mb_trim, u0, u1, v0, v1, z_floors):
-    """Build a 100% code-compliant grounded switchback stairwell spanning z_floors = [Z_F1, Z_F2, Z_F3]:
+def add_grounded_switchback_stair(mb_st, mb_trim, u0, u1, v0, v1, z_floors, open_sides=False):
+    """Build a 100% code-compliant grounded switchback stairwell spanning z_floors:
     - Grounded mid-landing supported on solid structural corner columns down to floor
     - Smooth sloped plaster soffits underneath EVERY stair flight (zero sawtooth undersides!)
-    - Continuous dark-oak handrails terminating into solid corner newel posts + dense wrought-iron balusters
-    - Sealed inter-floor slab band liner + 3-sided upper-floor safety guardrails!
+    - Continuous dark-mahogany handrails terminating into solid corner newel posts + dense wrought-iron balusters
+    - Optional open_sides=True wraps Flight 1 outer edge & elevated mid-landing perimeter in full safety balustrades!
     """
     um = 0.5 * (u0 + u1)
     v_bot = v1 - 0.95    # Corridor entry landing on North side (v1)
     v_mid = v0 + 1.05    # Mid-landing on South side (v0, clear of exterior stair window!)
     run_len = v_bot - v_mid
-    w_fl = (u1 - u0 - 0.18) * 0.5
+    col_mat = "CQS_Wood_Mahogany" if open_sides else "CQS_Plaster_Cream"
 
     for fi in range(len(z_floors) - 1):
         za = z_floors[fi]
@@ -2613,7 +2766,9 @@ def add_grounded_switchback_stair(mb_st, mb_trim, u0, u1, v0, v1, z_floors):
         mb_st.box(u0 + 0.02, u1 - 0.02, v0 + 0.02, v_mid, zm - 0.16, zm, "CQS_Wood_Floor")
         mb_st.box(u0 + 0.02, u1 - 0.02, v0 + 0.02, v_mid, zm - 0.184, zm - 0.168, "CQS_Plaster_Ceiling")
         for cu in (u0 + 0.10, u1 - 0.10):
-            mb_st.box(cu - 0.07, cu + 0.07, v_mid - 0.14, v_mid, za + 0.008, zm - 0.194, "CQS_Plaster_Cream")
+            mb_st.box(cu - 0.07, cu + 0.07, v_mid - 0.14, v_mid, za + 0.008, zm - 0.194, col_mat)
+            if open_sides:
+                mb_st.box(cu - 0.07, cu + 0.07, v0 + 0.04, v0 + 0.18, za + 0.008, zm - 0.194, col_mat)
 
         # Flight 1 (West side: u0+0.04 .. um-0.06, going South from v_bot@za UP to v_mid@zm)
         n_st = 9
@@ -2642,7 +2797,7 @@ def add_grounded_switchback_stair(mb_st, mb_trim, u0, u1, v0, v1, z_floors):
         mb_st.add_quad_uvz((um + 0.06, v_mid, zm - 0.24), (u1 - 0.04, v_mid, zm - 0.24),
                            (u1 - 0.04, v_bot, zb - 0.24), (um + 0.06, v_bot, zb - 0.24), "CQS_Plaster_Ceiling")
 
-        # Solid Oak Newel Posts at bottom, mid-landing & top (distinct positions so 0 overlap!)
+        # Solid Mahogany Newel Posts at bottom, mid-landing & top (distinct positions so 0 overlap!)
         for nu, nv, nz0 in [(um - 0.055, v_bot, za), (um - 0.055, v_mid, zm),
                             (um + 0.055, v_mid, zm), (um + 0.055, v_bot, zb)]:
             mb_trim.box(nu - 0.042, nu + 0.042, nv - 0.042, nv + 0.042, nz0 + 0.008, nz0 + 1.02, "CQS_Wood_Mahogany")
@@ -2660,6 +2815,31 @@ def add_grounded_switchback_stair(mb_st, mb_trim, u0, u1, v0, v1, z_floors):
             bv = v_mid + fr * run_len
             bz = zm + fr * (zb - zm)
             mb_trim.cyl(um + 0.055, bv, bz, bz + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
+
+        # Full outer safety balustrades for freestanding/open-side stairs (e.g. 3F->4F Archive Stair!)
+        if open_sides:
+            u_ow = u0 + 0.065
+            v_os = v0 + 0.065
+            # Outer corner newel posts: Flight 1 bottom-West, mid-landing NW, mid-landing SW, mid-landing SE!
+            for nu, nv, nz0 in [(u_ow, v_bot, za), (u_ow, v_mid, zm), (u_ow, v_os, zm), (u1 - 0.065, v_os, zm)]:
+                mb_trim.box(nu - 0.042, nu + 0.042, nv - 0.042, nv + 0.042, nz0 + 0.008, nz0 + 1.02, "CQS_Wood_Mahogany")
+            # Sloped outer West handrail & balusters along Flight 1
+            mb_trim.tube((u_ow, v_bot - 0.045, za + 0.96), (u_ow, v_mid + 0.045, zm + 0.96), 0.026, "CQS_Wood_Mahogany")
+            for ib in range(1, 14):
+                fr = ib / 14.0
+                bv = v_bot - fr * run_len
+                bz = za + fr * (zm - za)
+                mb_trim.cyl(u_ow, bv, bz, bz + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
+            # Horizontal West guardrail & balusters along elevated mid-landing
+            mb_trim.box(u_ow - 0.032, u_ow + 0.032, v_os + 0.045, v_mid - 0.045, zm + 0.94, zm + 1.00, "CQS_Wood_Mahogany")
+            for ib in range(1, 7):
+                bv = v_os + (v_mid - v_os) * ib / 7.0
+                mb_trim.cyl(u_ow, bv, zm + 0.008, zm + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
+            # Horizontal South guardrail & balusters along elevated mid-landing
+            mb_trim.box(u_ow + 0.045, u1 - 0.110, v_os - 0.032, v_os + 0.032, zm + 0.94, zm + 1.00, "CQS_Wood_Mahogany")
+            for ib in range(1, 20):
+                bu = u_ow + (u1 - 0.065 - u_ow) * ib / 20.0
+                mb_trim.cyl(bu, v_os, zm + 0.008, zm + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
 
         # Upper-floor drop-off safety guardrail on landing side (zb, guarding Flight 1 stairwell hole!)
         mb_trim.box(u0 + 0.05, um - 0.11, v_bot - 0.035, v_bot + 0.035, zb + 0.94, zb + 1.00, "CQS_Wood_Mahogany")
@@ -2696,9 +2876,29 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
     emit_slab_and_ceil(-U_SHLD, U_SHLD, c_v0, c_v1, Z_F2, Z_F2_CEIL, "CQS_Wood_Floor", skip_sides=("W", "E"))
     # F3 Central: leave stair cutout at u in [7.30..11.15], v in [17.80..21.90] ONLY in ceiling (F4 floor cutout)!
     emit_slab_and_ceil(-U_SHLD, U_SHLD, c_v0, c_v1, Z_F3, Z_F3_CEIL, "CQS_Wood_Floor", skip_sides=("W", "E"))
-    # F4 Central (inset 0.38 m inside shoulder parapet walls & split cleanly around 3F->4F stair shaft!)
-    emit_slab_and_ceil(-U_SHLD + 0.38, 7.28, c_v0, c_v1, Z_F4, Z_F4_CEIL, "CQS_Wood_Floor", skip_sides=("E",))
-    emit_slab_and_ceil(7.28, U_SHLD - 0.38, c_v0, 17.78, Z_F4, Z_F4_CEIL, "CQS_Wood_Floor", skip_sides=("W",))
+    # F4 Central: split FLOOR slabs cleanly around 3F->4F stair shaft (including Flight 2 North arrival landing!)
+    # + ONE single continuous airtight F4 plaster ceiling spanning wall-to-wall with ZERO sky/parapet gap!
+    def emit_floor_only(u0, u1, v0, v1, z_fl, floor_mat, skip_sides=()):
+        mb_floor.box(u0, u1, v0, v1, z_fl - 0.24, z_fl - 0.010, "CQS_Concrete", skip=skip_sides)
+        mb_floor.box(u0, u1, v0, v1, z_fl - 0.010, z_fl, floor_mat, skip=skip_sides + ("B",))
+
+    emit_floor_only(-U_SHLD + 0.37, 7.28, c_v0, c_v1, Z_F4, "CQS_Wood_Floor", skip_sides=("E",))
+    emit_floor_only(7.28, U_SHLD - 0.37, c_v0, 17.78, Z_F4, "CQS_Wood_Floor", skip_sides=("W",))
+    emit_floor_only(7.28, U_SHLD - 0.37, 20.90, c_v1, Z_F4, "CQS_Wood_Floor", skip_sides=("W",))  # Top stair arrival landing!
+    mb_part.box(-U_SHLD + 0.35, U_SHLD - 0.35, c_v0, c_v1, Z_F4_CEIL + 0.008, Z_F4_CEIL + 0.045, "CQS_Plaster_Ceiling")
+    # Mahogany fascia trim sealing F4 stair-cutout slab edges + 3-sided F4 safety guardrail around stairwell hole!
+    mb_trim.box(7.26, 7.31, 17.78, 20.90, Z_F4 - 0.228, Z_F4 - 0.022, "CQS_Wood_Mahogany")
+    mb_trim.box(7.32, U_SHLD - 0.39, 17.76, 17.81, Z_F4 - 0.228, Z_F4 - 0.022, "CQS_Wood_Mahogany")
+    for nu, nv in [(7.26, 20.88), (7.26, 17.78), (U_SHLD - 0.44, 17.78)]:
+        mb_trim.box(nu - 0.042, nu + 0.042, nv - 0.042, nv + 0.042, Z_F4 + 0.008, Z_F4 + 1.02, "CQS_Wood_Mahogany")
+    mb_trim.box(7.228, 7.292, 17.83, 20.83, Z_F4 + 0.94, Z_F4 + 1.00, "CQS_Wood_Mahogany")
+    for ib in range(1, 18):
+        bv = 17.83 + (20.83 - 17.83) * ib / 18.0
+        mb_trim.cyl(7.26, bv, Z_F4 + 0.008, Z_F4 + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
+    mb_trim.box(7.31, U_SHLD - 0.49, 17.748, 17.812, Z_F4 + 0.94, Z_F4 + 1.00, "CQS_Wood_Mahogany")
+    for ib in range(1, 22):
+        bu = 7.31 + (U_SHLD - 0.49 - 7.31) * ib / 22.0
+        mb_trim.cyl(bu, 17.78, Z_F4 + 0.008, Z_F4 + 0.94, 0.011, 0.011, 6, "CQS_Wrought_Iron")
 
     # Inner North Bar (West & East, F1, F2, F3)
     nb_v0, nb_v1 = V_NB_S + WALL_T, V_NB_N - WALL_T
@@ -2755,16 +2955,45 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             emit_slab_and_ceil(ua_mn, ub_mn, -15.20, -12.95, Z_F1, Z_F1_CEIL, "CQS_Carpet_Corridor", skip_sides=("W", "E", "S", "N"))
             emit_slab_and_ceil(ua_mn, ub_mn, -12.95, wg_v1, Z_F1, Z_F1_CEIL, "CQS_Carpet_Suite", skip_sides=("W", "E", "S"))
 
+        # Seal the 38 cm Wing-Connector junction slab/ceiling strip |u| in [42.64, 43.02] on ALL 3 floors (0 chasm!)
+        uj0, uj1 = sorted([sgn * (U_CONN_OUT - WALL_T), sgn * U_CONN_OUT])
+        emit_slab_and_ceil(uj0, uj1, -15.20, wg_v1, Z_F1, Z_F1_CEIL,
+                           "CQS_Stone_Tile" if sgn > 0 else "CQS_Carpet_Corridor", skip_sides=("W", "E"))
+        for zf_j, zc_j in [(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
+            emit_slab_and_ceil(uj0, uj1, -15.20, wg_v1, zf_j, zc_j, "CQS_Carpet_Corridor", skip_sides=("W", "E"))
+
         # F2 & F3 Wing Slabs (Stairwell shaft cutout at [ua_st..ub_st], v in [wg_v0..-15.20]!)
-        for zf, zc in [(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
-            # Stairwell zone North of stair shaft (corridor landing + North room)
+        for fi_st, (zf, zc) in enumerate([(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)], start=2):
+            # Stairwell zone North of stair shaft (corridor landing + North study alcove)
             emit_slab_and_ceil(ua_st, ub_st, -15.20, wg_v1, zf, zc, "CQS_Carpet_Corridor", skip_sides=("W", "E"))
             # Seal inter-floor slab band along North rim of stairwell shaft (10mm clear of concrete top & bottom!)
             mb_part.box(ua_st + 0.02, ub_st - 0.02, -15.24, -15.18, zf - 0.228, zf - 0.022, "CQS_Plaster_Cream")
+            # Close West wall of stairwell landing study alcove (|u|=43.02, v in [-12.88..wg_v1]) & furnish warmly!
+            u_alc_w = sgn * U_CONN_OUT
+            mb_part.box(u_alc_w - 0.07, u_alc_w + 0.07, -12.88, wg_v1 - 0.02, zf, zc, "CQS_Plaster_Cream")
+            u_alc_mid = sgn * 44.31
+            add_stocked_bookcase(mb_suites, u_alc_mid, wg_v1 - 0.22, zf, "S", width=1.65, height=2.15)
+            add_club_armchair(mb_suites, u_alc_mid, -9.8, zf, 180.0, "CQS_Fabric_Navy")
+            add_framed_art(mb_art, "V", u_alc_w + sgn * 0.08, -10.5, zf + 1.75, 1.05, 0.72, sgn, "CQS_Art_Towers_Mat")
+            add_framed_art(mb_art, "V", sgn * 45.60 - sgn * 0.08, -10.5, zf + 1.75, 1.05, 0.72, -sgn, "CQS_Art_Campus_Mat")
+            # Oak baseboards lining the stairwell landing study alcove walls
+            u_bb_w = u_alc_w + sgn * 0.085
+            u_bb_e = sgn * 45.60 - sgn * 0.085
+            mb_trim.box(min(u_bb_w, u_bb_w + sgn * 0.022), max(u_bb_w, u_bb_w + sgn * 0.022), -12.82, wg_v1 - 0.04, zf + 0.006, zf + 0.13, "CQS_Wood_Oak")
+            mb_trim.box(min(u_bb_e, u_bb_e - sgn * 0.022), max(u_bb_e, u_bb_e - sgn * 0.022), -12.82, wg_v1 - 0.04, zf + 0.006, zf + 0.13, "CQS_Wood_Oak")
+            add_ceiling_fixture(mb_lum, u_alc_mid, -10.5, zc, 0.16)
+            add_light(col, root, f"L_StairAlcove_{'E' if sgn>0 else 'W'}_F{fi_st}", u_alc_mid, -10.5, zc - 0.18, 75.0, 1.2, 1.2)
+            add_ceiling_fixture(mb_lum, u_alc_mid, -14.07, zc, 0.16)
+            add_light(col, root, f"L_StairLand_{'E' if sgn>0 else 'W'}_F{fi_st}", u_alc_mid, -14.07, zc - 0.18, 68.0, 1.2, 0.9)
             # Main wing F2/F3 suites & corridor
             emit_slab_and_ceil(ua_mn, ub_mn, wg_v0, -15.20, zf, zc, "CQS_Carpet_Suite", skip_sides=("W", "E", "N"))
             emit_slab_and_ceil(ua_mn, ub_mn, -15.20, -12.95, zf, zc, "CQS_Carpet_Corridor", skip_sides=("W", "E", "S", "N"))
             emit_slab_and_ceil(ua_mn, ub_mn, -12.95, wg_v1, zf, zc, "CQS_Carpet_Suite", skip_sides=("W", "E", "S"))
+        # Warm F1 Wing-Connector archway lights (eliminates dark corridor transition behind Knight Spot banquettes!)
+        add_ceiling_fixture(mb_lum, sgn * 44.31, -14.07, Z_F1_CEIL, 0.16)
+        add_light(col, root, f"L_WingJunc_{'E' if sgn>0 else 'W'}_F1", sgn * 44.31, -14.07, Z_F1_CEIL - 0.18, 95.0, 1.4, 1.0)
+        add_ceiling_fixture(mb_lum, sgn * 40.2, -14.07, Z_F1_CEIL, 0.16)
+        add_light(col, root, f"L_ConnJunc_{'E' if sgn>0 else 'W'}_F1", sgn * 40.2, -14.07, Z_F1_CEIL - 0.18, 90.0, 1.4, 1.0)
 
         # Build the grounded switchback stairwell inside each re-entrant stair tower (Z_F1 -> Z_F2 -> Z_F3)!
         add_grounded_switchback_stair(mb_stair, mb_trim, ua_st + 0.04, ub_st - 0.04, wg_v0 + 0.04, -15.22, [Z_F1, Z_F2, Z_F3])
@@ -2808,8 +3037,14 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             mb_pub.box(seg_u0, seg_u1, bv - 0.14, bv + 0.14, Z_F1_CEIL - 0.22, Z_F1_CEIL - 0.012, "CQS_Wood_Mahogany")
 
     # Cary Main Office Reception Desk (centered at u = 0, v = 18.2 facing South toward Gothic window & portals!)
-    # Matched to int_cqs_dining_lobby.jpg: oak reception desk + dark granite top + emerald green banker's lamp!
+    # Matched to int_cqs_dining_lobby.jpg: paneled oak reception desk w/ mahogany molding frames, brass kickplate & granite top!
     mb_pub.box(-2.35, 2.35, 17.65, 18.55, Z_F1 + 0.008, Z_F1 + 1.05, "CQS_Wood_Oak")
+    mb_pub.box(-2.35, 2.35, 17.615, 17.646, Z_F1 + 0.008, Z_F1 + 0.14, "CQS_Brass")  # Gleaming brass kickplate!
+    for pu_a, pu_b in [(-2.18, -1.16), (-1.04, -0.06), (0.06, 1.04), (1.16, 2.18)]:
+        mb_pub.box(pu_a, pu_b, 17.618, 17.646, Z_F1 + 0.20, Z_F1 + 0.26, "CQS_Wood_Mahogany")
+        mb_pub.box(pu_a, pu_b, 17.618, 17.646, Z_F1 + 0.90, Z_F1 + 0.96, "CQS_Wood_Mahogany")
+        mb_pub.box(pu_a, pu_a + 0.06, 17.618, 17.646, Z_F1 + 0.265, Z_F1 + 0.895, "CQS_Wood_Mahogany")
+        mb_pub.box(pu_b - 0.06, pu_b, 17.618, 17.646, Z_F1 + 0.265, Z_F1 + 0.895, "CQS_Wood_Mahogany")
     mb_pub.box(-2.42, 2.42, 17.58, 18.62, Z_F1 + 1.055, Z_F1 + 1.11, "CQS_Granite_Dark")
     mb_pub.box(-2.35, -1.75, 18.55, 19.45, Z_F1 + 0.008, Z_F1 + 0.78, "CQS_Wood_Oak")
     mb_pub.box(1.75, 2.35, 18.55, 19.45, Z_F1 + 0.008, Z_F1 + 0.78, "CQS_Wood_Oak")
@@ -2916,17 +3151,68 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
     # --- C. EAST NORTH BAR STUDENT COMMONS & BILLIARDS LOUNGE (u in [+11.6, +29.0]) ---
     mb_part.wall_with_openings("V", 28.90, nb_v0, nb_v1, Z_F1, Z_F1_CEIL, 0.24,
                                [(14.4, 17.0, Z_F1, Z_F1 + 2.55)], "CQS_Plaster_Cream", "CQS_Plaster_Cream", normal_sign=-1)
-    # 2 Collegiate Billiards Tables + Study Groupings + Bookcases
+    # Dark mahogany portal casing around East Billiards Lounge doorway + wainscot piers between windows!
+    mb_pub.box(28.64, 28.92, 14.41, 14.51, Z_F1 + 0.008, Z_F1 + 2.44, "CQS_Wood_Mahogany")
+    mb_pub.box(28.64, 28.92, 16.89, 16.99, Z_F1 + 0.008, Z_F1 + 2.44, "CQS_Wood_Mahogany")
+    mb_pub.box(28.63, 28.93, 14.41, 16.99, Z_F1 + 2.45, Z_F1 + 2.54, "CQS_Wood_Mahogany")
+    for wu in (16.1, 20.3, 24.5):
+        mb_pub.box(wu - 0.95, wu + 0.95, nb_v0 + 0.015, nb_v0 + 0.055, Z_F1 + 0.008, Z_F1 + 1.15, "CQS_Wood_Mahogany")
+        mb_pub.box(wu - 0.95, wu + 0.95, nb_v1 - 0.055, nb_v1 - 0.015, Z_F1 + 0.008, Z_F1 + 1.15, "CQS_Wood_Mahogany")
+    # Woven medallion rug + framed campus artworks on East wall!
+    mb_art.add_quad_uvz((14.2, 13.0, Z_F1 + 0.008), (25.8, 13.0, Z_F1 + 0.008),
+                        (25.8, 18.4, Z_F1 + 0.008), (14.2, 18.4, Z_F1 + 0.008),
+                        "CQS_Rug_Medallion_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    add_framed_art(mb_art, "V", 28.65, 11.9, Z_F1 + 1.85, 1.25, 0.88, -1, "CQS_Art_Towers_Mat")
+    add_framed_art(mb_art, "V", 28.65, 19.5, Z_F1 + 1.85, 1.25, 0.88, -1, "CQS_Art_Campus_Mat")
+    # 2 Articulated Collegiate Billiards Tables (raised beveled cushion rails, 6 leather pockets, 15 racked balls & cues!)
+    ball_mats = ["CQS_Fabric_Gold", "CQS_Book_Navy", "CQS_Book_Red", "CQS_Fabric_Crimson",
+                 "CQS_Terracotta", "CQS_Book_Green", "CQS_Book_Brown", "CQS_Steel_Black"]
     for bu in (16.5, 23.5):
-        mb_pub.box(bu - 1.30, bu + 1.30, 14.95, 16.45, Z_F1 + 0.72, Z_F1 + 0.84, "CQS_Wood_Mahogany")
-        mb_pub.box(bu - 1.18, bu + 1.18, 15.07, 16.33, Z_F1 + 0.845, Z_F1 + 0.865, "CQS_Billiard_Felt")
+        # Mahogany apron cabinet & 4 fluted square-tapered legs
+        mb_pub.box(bu - 1.30, bu + 1.30, 14.95, 16.45, Z_F1 + 0.70, Z_F1 + 0.83, "CQS_Wood_Mahogany")
+        mb_pub.box(bu - 1.18, bu + 1.18, 15.07, 16.33, Z_F1 + 0.835, Z_F1 + 0.855, "CQS_Billiard_Felt")
+        # Raised beveled mahogany perimeter cushion rails split cleanly around 6 dark leather pockets!
+        mb_pub.box(bu - 1.15, bu - 0.09, 14.94, 15.07, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        mb_pub.box(bu + 0.09, bu + 1.15, 14.94, 15.07, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        mb_pub.box(bu - 1.15, bu - 0.09, 16.33, 16.46, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        mb_pub.box(bu + 0.09, bu + 1.15, 16.33, 16.46, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        mb_pub.box(bu - 1.31, bu - 1.18, 15.10, 16.30, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        mb_pub.box(bu + 1.18, bu + 1.31, 15.10, 16.30, Z_F1 + 0.836, Z_F1 + 0.898, "CQS_Wood_Mahogany")
+        for p_u, p_v in [(bu - 1.22, 15.02), (bu, 15.00), (bu + 1.22, 15.02),
+                         (bu - 1.22, 16.38), (bu, 16.40), (bu + 1.22, 16.38)]:
+            mb_pub.cyl(p_u, p_v, Z_F1 + 0.836, Z_F1 + 0.902, 0.068, 0.068, 12, "CQS_Steel_Black")
+        # Racked triangle of 15 billiard balls + white cue ball + 2 maple cues resting on rails!
+        bi = 0
+        for row in range(5):
+            for col_b in range(row + 1):
+                bx = bu + 0.36 + row * 0.056
+                by = 15.70 + (col_b - 0.5 * row) * 0.062
+                mb_pub.ellipsoid(bx, by, Z_F1 + 0.885, 0.028, 0.028, 0.028, ball_mats[bi % len(ball_mats)], segs=10, rings=5)
+                bi += 1
+        mb_pub.ellipsoid(bu - 0.65, 15.70, Z_F1 + 0.885, 0.028, 0.028, 0.028, "CQS_Porcelain", segs=10, rings=5)
+        mb_pub.tube((bu - 1.12, 15.14, Z_F1 + 0.906), (bu + 0.25, 15.00, Z_F1 + 0.906), 0.011, "CQS_Wood_Oak", segs=8)
         for lx in (-1.08, 1.08):
             for ly in (-0.58, 0.58):
-                mb_pub.box(bu + lx - 0.07, bu + lx + 0.07, 15.7 + ly - 0.07, 15.7 + ly + 0.07, Z_F1 + 0.008, Z_F1 + 0.72, "CQS_Wood_Mahogany")
-        add_brass_chandelier(mb_lum, bu, 15.7, Z_F1_CEIL, 0.65, n_arms=4, radius=0.35)
-        add_light(col, root, f"L_EastRec_{bu:.0f}", bu, 15.7, Z_F1_CEIL - 0.70, 145.0, 2.0, 2.0)
+                mb_pub.box(bu + lx - 0.075, bu + lx + 0.075, 15.7 + ly - 0.075, 15.7 + ly + 0.075, Z_F1 + 0.008, Z_F1 + 0.70, "CQS_Wood_Mahogany")
+        add_brass_chandelier(mb_lum, bu, 15.7, Z_F1_CEIL, 0.62, n_arms=5, radius=0.38)
+        add_light(col, root, f"L_EastRec_{bu:.0f}", bu, 15.7, Z_F1_CEIL - 0.68, 170.0, 2.0, 2.0)
+    # Center chandelier + bright warm light + wall-mounted mahogany cue rack w/ 6 maple cues!
+    add_brass_chandelier(mb_lum, 20.0, 15.7, Z_F1_CEIL, 0.62, n_arms=5, radius=0.38)
+    add_light(col, root, "L_EastRec_20", 20.0, 15.7, Z_F1_CEIL - 0.68, 165.0, 2.0, 2.0)
+    mb_pub.box(23.85, 25.15, nb_v1 - 0.12, nb_v1 - 0.06, Z_F1 + 0.55, Z_F1 + 2.05, "CQS_Wood_Mahogany")
+    for ci in range(6):
+        cu_r = 24.00 + ci * 0.20
+        mb_pub.cyl(cu_r, nb_v1 - 0.14, Z_F1 + 0.60, Z_F1 + 1.98, 0.014, 0.007, 8, "CQS_Wood_Oak")
     add_stocked_bookcase(mb_pub, 20.3, nb_v1 - 0.22, Z_F1, "S", width=1.70, height=2.20)
-    add_sofa(mb_pub, 20.3, 12.2, Z_F1, 0.0, 2.10, "CQS_Fabric_Navy")
+    add_stocked_bookcase(mb_pub, 16.1, nb_v1 - 0.22, Z_F1, "S", width=1.60, height=2.20)
+    # Conversational leather seating group & coffee table along South lounge bay!
+    add_sofa(mb_pub, 20.0, 11.4, Z_F1, 0.0, 2.15, "CQS_Fabric_Navy")
+    add_club_armchair(mb_pub, 17.6, 12.2, Z_F1, -40.0, "CQS_Leather_Brown")
+    add_club_armchair(mb_pub, 22.4, 12.2, Z_F1, 40.0, "CQS_Leather_Brown")
+    mb_pub.box(19.35, 20.65, 12.15, 12.95, Z_F1 + 0.42, Z_F1 + 0.47, "CQS_Wood_Oak")
+    for lx in (19.45, 20.55):
+        for ly in (12.25, 12.85):
+            mb_pub.cyl(lx, ly, Z_F1 + 0.008, Z_F1 + 0.42, 0.026, 0.026, 8, "CQS_Wood_Oak")
 
     # --- D. CARY KNIGHT SPOT GRILL & STUDENT DINING CAFÉ (East Wing F1: u in [+45.8, +80.8], v in [-20.55, -7.53]) ---
     # Directly faithful to int_cqs_knight_spot_a.jpg & int_cqs_knight_spot_b.jpg!
@@ -2963,8 +3249,9 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             mb_ks.ellipsoid(su, sv, Z_F1 + 0.75, 0.19, 0.19, 0.04, "CQS_KS_Banquette", segs=10, rings=4)
             mb_ks.box(su - 0.17, su + 0.17, sv + (0.16 if sang == 180.0 else -0.18), sv + (0.20 if sang == 180.0 else -0.14),
                       Z_F1 + 0.78, Z_F1 + 1.02, "CQS_KS_Banquette")
-    # 5. Signature Round Honey-Oak Café Tables with 4 Curved-Back Steel Chairs (int_cqs_knight_spot_a.jpg!)
-    for tu, tv in [(55.5, -15.6), (59.0, -15.6), (62.5, -15.6), (66.0, -15.6),
+    # 5. Signature Round Honey-Oak Café Tables with 4 Curved-Back Steel Chairs (incl. foreground banquette zone!)
+    for tu, tv in [(50.6, -16.8), (52.6, -13.6), (50.8, -10.6),
+                   (55.5, -15.6), (59.0, -15.6), (62.5, -15.6), (66.0, -15.6),
                    (57.2, -18.5), (61.2, -18.5), (65.2, -18.5), (69.5, -15.6), (73.5, -15.6), (73.5, -12.2)]:
         mb_ks.cyl(tu, tv, Z_F1 + 0.01, Z_F1 + 0.04, 0.28, 0.28, 12, "CQS_Steel_Black")
         mb_ks.cyl(tu, tv, Z_F1 + 0.04, Z_F1 + 0.72, 0.045, 0.045, 8, "CQS_Steel_Black")
@@ -2991,19 +3278,70 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
     mb_ks.box(58.88, 62.78, -7.13, -7.09, Z_F1 + 0.01, 3.34, "CQS_Subway_Tile")       # South wall West of portal
     mb_ks.box(65.22, 75.39, -7.13, -7.09, Z_F1 + 0.01, 3.34, "CQS_Subway_Tile")       # South wall East of portal
     mb_ks.box(62.78, 65.22, -7.13, -7.09, Z_F1 + 2.46, 3.34, "CQS_Subway_Tile")       # South wall header over portal
-    # Stainless commercial equipment: prep island w/ cutting board, flat-top griddle w/ burners, hood, double sink & coolers!
-    mb_ks.box(59.8, 63.8, -5.55, -4.65, Z_F1 + 0.01, Z_F1 + 0.90, "CQS_Stainless")
-    mb_ks.box(60.4, 62.0, -5.35, -4.85, Z_F1 + 0.908, Z_F1 + 0.94, "CQS_Quartz_Top")  # Prep cutting board
-    mb_ks.box(59.3, 64.2, -3.55, -2.75, Z_F1 + 0.01, Z_F1 + 0.92, "CQS_Stainless")    # Commercial flat-top grill range
+    mb_ks.box(66.72, 70.95, -5.09, -5.06, Z_F1 + 0.01, 3.34, "CQS_Subway_Tile")       # North East-stepped wall West of rear door
+    mb_ks.box(72.65, 75.39, -5.09, -5.06, Z_F1 + 0.01, 3.34, "CQS_Subway_Tile")       # North East-stepped wall East of rear door
+    mb_ks.box(70.95, 72.65, -5.09, -5.06, Z_F1 + 2.22, 3.34, "CQS_Subway_Tile")       # North East-stepped wall header over rear door
+    # Stainless commercial equipment: legged prep worktable, articulated flat-top grill range, hood, coolers & 3D double sink!
+    # 1) Legged stainless commercial prep worktable (4 tubular legs, undershelf, tabletop, cutting board & prep bowls!)
+    for lx in (59.92, 63.68):
+        for ly in (-5.44, -4.76):
+            mb_ks.cyl(lx, ly, Z_F1 + 0.01, Z_F1 + 0.86, 0.026, 0.026, 10, "CQS_Stainless")
+    mb_ks.box(59.88, 63.72, -5.48, -4.72, Z_F1 + 0.20, Z_F1 + 0.24, "CQS_Stainless")    # Lower stainless undershelf
+    mb_ks.box(59.80, 63.80, -5.55, -4.65, Z_F1 + 0.865, Z_F1 + 0.91, "CQS_Stainless")   # Bullnose stainless tabletop
+    mb_ks.box(60.35, 61.95, -5.38, -4.82, Z_F1 + 0.916, Z_F1 + 0.948, "CQS_Quartz_Top") # Prep cutting board
+    mb_ks.cyl(62.55, -5.10, Z_F1 + 0.916, Z_F1 + 1.04, 0.14, 0.17, 16, "CQS_Stainless") # Stainless mixing bowl
+    mb_ks.cyl(63.15, -5.10, Z_F1 + 0.916, Z_F1 + 1.01, 0.13, 0.13, 16, "CQS_Porcelain") # Stacked prep plates
+    # 2) Articulated commercial flat-top grill range (toe-kick, 3 oven doors w/ chrome pulls, knob rail & cast-iron grates!)
+    mb_ks.box(59.35, 64.15, -3.50, -2.75, Z_F1 + 0.01, Z_F1 + 0.11, "CQS_Steel_Black")
+    mb_ks.box(59.30, 64.20, -3.55, -2.75, Z_F1 + 0.115, Z_F1 + 0.92, "CQS_Stainless")
+    mb_ks.box(59.32, 64.18, -3.58, -3.555, Z_F1 + 0.74, Z_F1 + 0.88, "CQS_Steel_Black") # Recessed control fascia
+    for ki in range(8):
+        ku_k = 59.65 + ki * 0.60
+        mb_trim.cyl(ku_k, -3.60, Z_F1 + 0.79, Z_F1 + 0.83, 0.028, 0.028, 10, "CQS_Chrome")
+    for ov_u in (60.15, 61.75, 63.35):
+        mb_ks.box(ov_u - 0.68, ov_u + 0.68, -3.575, -3.554, Z_F1 + 0.16, Z_F1 + 0.68, "CQS_Stainless")
+        mb_trim.tube((ov_u - 0.48, -3.62, Z_F1 + 0.62), (ov_u + 0.48, -3.62, Z_F1 + 0.62), 0.013, "CQS_Chrome", segs=8)
     for bu in (60.0, 61.1, 62.2, 63.3):
-        mb_ks.box(bu - 0.36, bu + 0.36, -3.45, -2.90, Z_F1 + 0.928, Z_F1 + 0.955, "CQS_Steel_Black")
-    mb_ks.box(59.2, 64.3, -3.70, -2.70, Z_F1 + 2.02, Z_F1 + 2.62, "CQS_Stainless")    # Exhaust hood canopy
-    mb_ks.box(65.2, 66.5, -4.40, -2.85, Z_F1 + 0.01, Z_F1 + 2.15, "CQS_Stainless")    # Double reach-in cooler
-    # Commercial stainless dishwashing bench w/ recessed double sink & arched pre-rinse sprayer!
-    mb_ks.box(67.2, 70.6, -6.25, -5.25, Z_F1 + 0.01, Z_F1 + 0.88, "CQS_Stainless")
-    mb_ks.box(67.5, 68.7, -6.05, -5.45, Z_F1 + 0.885, Z_F1 + 0.91, "CQS_Granite_Dark")
-    mb_trim.tube((68.1, -5.32, Z_F1 + 0.89), (68.1, -5.32, Z_F1 + 1.48), 0.016, "CQS_Chrome")
-    mb_trim.tube((68.1, -5.32, Z_F1 + 1.48), (68.1, -5.65, Z_F1 + 1.38), 0.014, "CQS_Chrome")
+        mb_ks.box(bu - 0.38, bu + 0.38, -3.45, -2.90, Z_F1 + 0.928, Z_F1 + 0.958, "CQS_Steel_Black")
+    mb_ks.box(59.2, 64.3, -3.70, -2.70, Z_F1 + 2.02, Z_F1 + 2.62, "CQS_Stainless")      # Exhaust hood canopy
+    # 3) Articulated double reach-in stainless commercial cooler w/ twin vertical chrome handles
+    mb_ks.box(65.20, 66.50, -4.40, -2.85, Z_F1 + 0.01, Z_F1 + 2.15, "CQS_Stainless")
+    mb_ks.box(65.83, 65.87, -4.425, -4.405, Z_F1 + 0.12, Z_F1 + 2.08, "CQS_Steel_Black")
+    mb_trim.tube((65.72, -4.45, Z_F1 + 0.95), (65.72, -4.45, Z_F1 + 1.55), 0.014, "CQS_Chrome", segs=8)
+    mb_trim.tube((65.98, -4.45, Z_F1 + 0.95), (65.98, -4.45, Z_F1 + 1.55), 0.014, "CQS_Chrome", segs=8)
+    # 4) TRUE 3D Punched Hollow Double-Basin Commercial Stainless Dishwashing Sink + Graceful Curved Pre-Rinse Sprayer!
+    for lx in (67.30, 70.50):
+        for ly in (-6.16, -5.34):
+            mb_ks.cyl(lx, ly, Z_F1 + 0.01, Z_F1 + 0.84, 0.026, 0.026, 10, "CQS_Stainless")
+    mb_ks.box(67.26, 70.54, -6.20, -5.30, Z_F1 + 0.18, Z_F1 + 0.22, "CQS_Stainless")    # Lower rack undershelf
+    mb_ks.box(67.20, 70.60, -5.26, -5.21, Z_F1 + 0.885, Z_F1 + 1.18, "CQS_Stainless")   # Stainless splashback
+    # Punched stainless countertop strips around TWO true hollow recessed sink basins ([67.45..68.35] & [68.55..69.45])!
+    mb_ks.box(67.20, 70.60, -6.25, -6.05, Z_F1 + 0.845, Z_F1 + 0.89, "CQS_Stainless")   # Front rim
+    mb_ks.box(67.20, 70.60, -5.45, -5.25, Z_F1 + 0.845, Z_F1 + 0.89, "CQS_Stainless")   # Back rim
+    mb_ks.box(67.20, 67.45, -6.05, -5.45, Z_F1 + 0.845, Z_F1 + 0.89, "CQS_Stainless")   # Left wing
+    mb_ks.box(68.35, 68.55, -6.05, -5.45, Z_F1 + 0.845, Z_F1 + 0.89, "CQS_Stainless")   # Center divider
+    mb_ks.box(69.45, 70.60, -6.05, -5.45, Z_F1 + 0.845, Z_F1 + 0.89, "CQS_Stainless")   # Right drainboard!
+    for b_u0, b_u1 in [(67.455, 68.345), (68.555, 69.445)]:
+        mb_ks.box(b_u0, b_u1, -6.045, -5.455, Z_F1 + 0.58, Z_F1 + 0.605, "CQS_Stainless")  # Hollow basin bottom
+        mb_ks.box(b_u0, b_u0 + 0.025, -6.045, -5.455, Z_F1 + 0.605, Z_F1 + 0.885, "CQS_Stainless")
+        mb_ks.box(b_u1 - 0.025, b_u1, -6.045, -5.455, Z_F1 + 0.605, Z_F1 + 0.885, "CQS_Stainless")
+        mb_ks.box(b_u0 + 0.025, b_u1 - 0.025, -6.045, -6.020, Z_F1 + 0.605, Z_F1 + 0.885, "CQS_Stainless")
+        mb_ks.box(b_u0 + 0.025, b_u1 - 0.025, -5.480, -5.455, Z_F1 + 0.605, Z_F1 + 0.885, "CQS_Stainless")
+        mb_trim.cyl(0.5 * (b_u0 + b_u1), -5.75, Z_F1 + 0.608, Z_F1 + 0.618, 0.042, 0.042, 12, "CQS_Chrome")
+    # Graceful multi-segment curved commercial spring pre-rinse gooseneck sprayer!
+    sp_pts = [
+        (68.45, -5.32, Z_F1 + 0.895),
+        (68.45, -5.32, Z_F1 + 1.30),
+        (68.45, -5.36, Z_F1 + 1.48),
+        (68.45, -5.48, Z_F1 + 1.58),
+        (68.45, -5.62, Z_F1 + 1.56),
+        (68.45, -5.72, Z_F1 + 1.44),
+        (68.45, -5.75, Z_F1 + 1.30),
+    ]
+    mb_trim.cyl(68.45, -5.32, Z_F1 + 0.895, Z_F1 + 1.18, 0.026, 0.022, 10, "CQS_Chrome")  # Spring collar
+    for si in range(len(sp_pts) - 1):
+        mb_trim.tube(sp_pts[si], sp_pts[si + 1], 0.013, "CQS_Chrome", segs=10)
+    mb_trim.cyl(68.45, -5.75, Z_F1 + 1.21, Z_F1 + 1.30, 0.036, 0.018, 12, "CQS_Steel_Black")  # Spray head nozzle!
     # 4 Bright Recessed Kitchen LED Troffer Fixtures + bright clean commercial illumination!
     for ku, kv in [(60.8, -4.4), (64.5, -4.4), (68.8, -5.9), (72.6, -5.9)]:
         mb_lum.box(ku - 0.55, ku + 0.55, kv - 0.24, kv + 0.24, 3.30, 3.34, "CQS_Light_Glow")
@@ -3064,9 +3402,9 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
                 add_brass_chandelier(mb_lum, cu, cv, zc, 0.65, n_arms=6, radius=0.38)
                 add_light(col, root, f"L_OrielF{fi}_{cu:+.0f}_{cv:.0f}", cu, cv, zc - 0.70, 140.0, 1.8, 1.8)
 
-    # Grounded 3F -> 4F Private Heritage Archive Stair inside East Shoulder Corner (u in [7.35, 11.10], v in [17.85, 21.85])
-    add_grounded_switchback_stair(mb_stair, mb_trim, 7.35, 11.10, 17.85, 21.85, [Z_F3, Z_F4])
-    # 4F Central Tower Heritage Archive & Club Seminar Room (Z_F4 = 11.45 .. Z_F4_CEIL = 14.85)
+    # Grounded 3F -> 4F Private Heritage Archive Stair inside East Shoulder Corner (FULL outer balustrades + warm mahogany columns!)
+    add_grounded_switchback_stair(mb_stair, mb_trim, 7.35, 11.10, 17.85, 21.85, [Z_F3, Z_F4], open_sides=True)
+    # 4F Central Tower Heritage Archive & Club Seminar Room (Z_F4 = 11.45 .. Z_F4_CEIL = 14.42 — airtight below shoulder parapet!)
     mb_art.add_quad_uvz((-3.6, 11.2, Z_F4 + 0.008), (3.6, 11.2, Z_F4 + 0.008),
                         (3.6, 19.4, Z_F4 + 0.008), (-3.6, 19.4, Z_F4 + 0.008),
                         "CQS_Rug_Medallion_Mat", uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
@@ -3079,9 +3417,13 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
     for sgn in (-1, 1):
         add_stocked_bookcase(mb_pub, sgn * 4.9, c_v0 + 0.22, Z_F4, "N", width=2.20, height=2.25)
         add_stocked_bookcase(mb_pub, sgn * 4.9, c_v1 - 0.22, Z_F4, "S", width=2.20, height=2.25)
+    add_framed_art(mb_art, "V", U_SHLD - 0.37, 13.5, Z_F4 + 1.80, 1.35, 0.92, -1, "CQS_Art_Towers_Mat")
+    add_framed_art(mb_art, "V", U_SHLD - 0.37, 16.5, Z_F4 + 1.80, 1.35, 0.92, -1, "CQS_Art_Campus_Mat")
     for cu in (-5.5, 0.0, 5.5):
-        add_brass_chandelier(mb_lum, cu, 15.6, Z_F4_CEIL, 0.65, n_arms=6, radius=0.38)
-        add_light(col, root, f"L_F4Archive_{cu:+.0f}", cu, 15.6, Z_F4_CEIL - 0.70, 145.0, 1.8, 1.8)
+        add_brass_chandelier(mb_lum, cu, 15.6, Z_F4_CEIL, 0.56, n_arms=6, radius=0.38)
+        add_light(col, root, f"L_F4Archive_{cu:+.0f}", cu, 15.6, Z_F4_CEIL - 0.62, 150.0, 1.8, 1.8)
+    add_ceiling_fixture(mb_lum, 9.2, 19.8, Z_F4_CEIL, 0.16)
+    add_light(col, root, "L_F4StairTop", 9.2, 19.8, Z_F4_CEIL - 0.18, 90.0, 1.4, 1.4)
 
     # =========================================================================
     # 4. DOUBLE-LOADED RESIDENTIAL CORRIDORS, FURNISHED SUITES & TILED RESTROOMS
@@ -3106,11 +3448,28 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             d_v = (v0 + 1.10) if win_dir == "S" else (v1 - 1.10)
             add_study_desk(mb_suites, u0 + 0.52, d_v, zf, facing="E")
             add_study_desk(mb_suites, u1 - 0.52, d_v, zf, facing="W")
-            # 3-drawer oak dresser centered against corridor wall (clear of doorway!)
+            # Articulated 3-drawer oak dresser (recessed toe-kick, beveled top, 3 proud drawer fronts & twin brass pulls!)
             dr_v = (v1 - 0.34) if door_side == "N" else (v0 + 0.34)
-            mb_suites.box(um + 0.55, um + 1.45, dr_v - 0.24, dr_v + 0.24, zf + 0.008, zf + 0.86, "CQS_Wood_Oak")
-            # Framed campus art above bed/wall
-            add_framed_art(mb_art, "V", u0 + 0.09, b_v, zf + 1.75, 0.95, 0.68, +1, "CQS_Art_Towers_Mat" if seed_idx % 2 == 0 else "CQS_Art_Campus_Mat")
+            dr_face_sgn = -1 if door_side == "N" else 1
+            mb_suites.box(um + 0.58, um + 1.42, dr_v - 0.20, dr_v + 0.20, zf + 0.008, zf + 0.09, "CQS_Wood_Walnut")
+            mb_suites.box(um + 0.55, um + 1.45, dr_v - 0.24, dr_v + 0.24, zf + 0.095, zf + 0.83, "CQS_Wood_Oak")
+            mb_suites.box(um + 0.52, um + 1.48, dr_v - 0.26, dr_v + 0.26, zf + 0.835, zf + 0.87, "CQS_Wood_Oak")
+            df_a, df_b = sorted([dr_v + dr_face_sgn * 0.244, dr_v + dr_face_sgn * 0.262])
+            dp_a, dp_b = sorted([dr_v + dr_face_sgn * 0.266, dr_v + dr_face_sgn * 0.285])
+            for di, (dz0, dz1) in enumerate([(0.12, 0.33), (0.36, 0.57), (0.60, 0.81)]):
+                mb_suites.box(um + 0.59, um + 1.41, df_a, df_b, zf + dz0, zf + dz1, "CQS_Wood_Oak")
+                for pu_d in (um + 0.80, um + 1.20):
+                    mb_trim.box(pu_d - 0.055, pu_d + 0.055, dp_a, dp_b, zf + 0.5 * (dz0 + dz1) - 0.012, zf + 0.5 * (dz0 + dz1) + 0.012, "CQS_Brass")
+            # Interior oak baseboards along East & West interior partition walls (zero overlap w/ exterior window wall!)
+            mb_trim.box(u0 + 0.01, u0 + 0.032, v0 + 0.05, v1 - 0.05, zf + 0.006, zf + 0.12, "CQS_Wood_Oak")
+            mb_trim.box(u1 - 0.032, u1 - 0.01, v0 + 0.05, v1 - 0.05, zf + 0.006, zf + 0.12, "CQS_Wood_Oak")
+            # Framed campus art strictly on an interior solid partition wall (NEVER over an exterior gable window!)
+            if abs(u0) > 80.0 or (42.0 < abs(u0) < 43.2) or (28.5 < abs(u0) < 29.8):
+                add_framed_art(mb_art, "V", u1 - 0.015, b_v, zf + 1.75, 0.95, 0.68, -1,
+                               "CQS_Art_Towers_Mat" if seed_idx % 2 == 0 else "CQS_Art_Campus_Mat")
+            else:
+                add_framed_art(mb_art, "V", u0 + 0.015, b_v, zf + 1.75, 0.95, 0.68, +1,
+                               "CQS_Art_Towers_Mat" if seed_idx % 2 == 0 else "CQS_Art_Campus_Mat")
         else:
             # Suite in N-S Connector: door_side is "E" or "W"; window is opposite!
             win_dir = "W" if door_side == "E" else "E"
@@ -3120,7 +3479,7 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             d_u = (u0 + 1.10) if win_dir == "W" else (u1 - 1.10)
             add_study_desk(mb_suites, d_u, v0 + 0.52, zf, facing="N")
             add_study_desk(mb_suites, d_u, v1 - 0.52, zf, facing="S")
-            add_framed_art(mb_art, "U", v0 + 0.09, b_u, zf + 1.75, 0.95, 0.68, +1, "CQS_Art_Campus_Mat")
+            add_framed_art(mb_art, "U", v0 + 0.015, b_u, zf + 1.75, 0.95, 0.68, +1, "CQS_Art_Campus_Mat")
         # Warm flush ceiling fixture
         add_ceiling_fixture(mb_lum, um, vm, zc, 0.17)
 
@@ -3154,6 +3513,10 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
                 for d0, d1 in [(ua + 0.15, s_doors[0][0]), (s_doors[0][1], s_doors[1][0]),
                                (s_doors[1][1], s_doors[2][0]), (s_doors[2][1], s_doors[3][0]), (s_doors[3][1], ub - 0.15)]:
                     mb_trim.box(d0, d1, vc_b, vc_b + bsgn * 0.025, zf + 0.004, zf + 0.14, "CQS_Wood_Oak")
+            # Seal Inner North Bar outer boundary wall at |u| = U_CONN_IN = 29.20 so end suites close cleanly!
+            u_nb_end = sgn * U_CONN_IN
+            mb_part.box(u_nb_end - 0.07, u_nb_end + 0.07, nb_v0 + 0.02, 14.42, zf, zc, "CQS_Plaster_Cream")
+            mb_part.box(u_nb_end - 0.07, u_nb_end + 0.07, 16.98, nb_v1 - 0.02, zf, zc, "CQS_Plaster_Cream")
             # Cross-suite walls + furnishings
             for i in range(4):
                 su0, su1 = cuts[i], cuts[i + 1]
@@ -3212,8 +3575,11 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
             add_dorm_bed(mb_suites, u_mid - 4.4, -16.6, zf, head_dir="N", duvet_mat="CQS_Fabric_Gold")
             add_dorm_bed(mb_suites, u_mid + 4.4, -16.6, zf, head_dir="N", duvet_mat="CQS_Fabric_Gold")
             add_ceiling_fixture(mb_lum, u_mid, -18.2, zc, 0.18)
+            if fi in (1, 2):
+                add_light(col, root, f"L_BaySuite_{'E' if sgn>0 else 'W'}_F{fi}", u_mid, -18.4, zc - 0.18, 95.0, 1.6, 1.6)
 
-            # Inner & outer connector suites (strictly aligned between windows, doors centered on wall!)
+            # Inner & outer connector suites (strictly aligned between windows, doors centered on wall, ALL boundary walls sealed!)
+            mb_part.box(min(u_in, u_cw_in) + 0.08, max(u_in, u_cw_in) - 0.18, 9.13, 9.27, zf, zc, "CQS_Plaster_Cream")
             for i in range(len(in_cuts) - 1):
                 sv0, sv1 = in_cuts[i], in_cuts[i + 1]
                 if i > 0:
@@ -3221,6 +3587,8 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
                 add_cased_door_frame("V", u_cw_in - n_cw_in * 0.075, 0.5 * (sv0 + sv1), zf)
                 furnish_double_suite(min(u_in, u_cw_in) + 0.12, max(u_in, u_cw_in) - 0.18, sv0 + 0.08, sv1 - 0.08, zf, zc,
                                      "W" if sgn < 0 else "E", i + fi)
+            # Seal South boundary wall of Outer Suite 0 at v = -6.0 (separating Pocket 2 cleanly & backing Suite 0 art!)
+            mb_part.box(min(u_cw_out, u_out) + 0.18, max(u_cw_out, u_out) - 0.08, -6.07, -5.93, zf, zc, "CQS_Plaster_Cream")
             for i in range(len(out_cuts) - 1):
                 sv0, sv1 = out_cuts[i], out_cuts[i + 1]
                 if i > 0:
@@ -3258,7 +3626,8 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
                 add_contoured_chair(mb_suites, p2_u - 1.05, cv, zf, -90.0, "CQS_Fabric_Navy")
                 add_contoured_chair(mb_suites, p2_u + 1.05, cv, zf, 90.0, "CQS_Fabric_Navy")
             add_ceiling_fixture(mb_lum, p2_u, -9.6, zc, 0.16)
-            # Warm native light inside South-Outer pocket on F1 so glimpses from Heritage Lounge glow warmly!
+            # Warm native lights inside Connector study alcoves on ALL floors (eliminates dim corner pockets in int_p07!)
+            add_light(col, root, f"L_ConnPocket2_{'E' if sgn>0 else 'W'}_F{fi}", p2_u, -9.6, zc - 0.18, 80.0, 1.4, 1.4)
             if fi == 1:
                 add_light(col, root, f"L_ConnAlcove_{'E' if sgn>0 else 'W'}_F1", p1_u, 12.0, zc - 0.18, 95.0, 1.4, 1.4)
 
@@ -3296,6 +3665,9 @@ def build_complete_interior(col, root, mb_floor, mb_part, mb_stair, mb_pub, mb_k
                 add_cased_door_frame("U", -15.27, 0.5 * (su0 + su1), zf)
                 furnish_double_suite(su0 + 0.08, su1 - 0.08, wg_v0 + 0.04, -15.38, zf, zc, "N", i + fi)
 
+            # Seal North-suite boundary wall at |u| = 45.60 (separating stairwell landing alcove cleanly & backing Suite 0 art!)
+            u_n_st = sgn * 45.60
+            mb_part.box(u_n_st - 0.07, u_n_st + 0.07, -12.78, wg_v1 - 0.02, zf, zc, "CQS_Plaster_Cream")
             # North side suites + Dedicated Tiled Community Restroom in bay |u| in [55.7, 63.1]!
             for i in range(len(n_cuts) - 1):
                 nu0, nu1 = n_cuts[i], n_cuts[i + 1]

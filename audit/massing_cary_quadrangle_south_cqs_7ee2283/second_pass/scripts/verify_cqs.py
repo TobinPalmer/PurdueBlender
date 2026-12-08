@@ -17,7 +17,14 @@ SCENE_NAME = f"Building_{ASSET_ID}"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
-OUT_JSON = os.path.abspath(f"audit/{ASSET_ID}/second_pass/revision_r01/verify_r01.json")
+REV = "revision_r02"
+if "--" in sys.argv:
+    args = sys.argv[sys.argv.index("--") + 1:]
+    for i, a in enumerate(args):
+        if a == "--rev" and i + 1 < len(args):
+            REV = args[i + 1]
+REV_TAG = REV.replace("revision_", "")
+OUT_JSON = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{REV}/verify_{REV_TAG}.json")
 
 # Manifest / GIS FID 653 expected bounds (campus world meters)
 EXP_MIN = (-447.6234, 477.3015, 0.0)
