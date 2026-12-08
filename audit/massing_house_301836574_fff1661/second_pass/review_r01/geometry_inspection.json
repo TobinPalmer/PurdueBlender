@@ -1,0 +1,344 @@
+{
+  "asset_path": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "asset_sha256": "9f04a938c85768448bcf24e0f1ad8df79db8807bcc8cae97a49f8b9646b5c3a5",
+  "scene_name": "Building_massing_house_301836574_fff1661",
+  "expected_collection": "Asset_massing_house_301836574_fff1661",
+  "collection_found": true,
+  "object_count": 64,
+  "mesh_count": 13,
+  "light_count": 50,
+  "empty_count": 1,
+  "camera_count": 0,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 63644,
+  "total_faces": 48706,
+  "bounds_world_m": {
+    "x": [
+      -403.1345,
+      -374.5249
+    ],
+    "y": [
+      -116.5383,
+      -74.6409
+    ],
+    "z": [
+      0.0,
+      12.06
+    ]
+  },
+  "packed_images": [
+    "phimu_composite_wall.png",
+    "phimu_monument_plaque.png",
+    "phimu_quatrefoil_badge.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "sat_diff_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_material_total": 169,
+  "sat_same_samples": [
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.008,
+      "area_m2": 0.162,
+      "center": [
+        -391.052,
+        -115.288,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.01,
+      "area_m2": 0.162,
+      "center": [
+        -391.056,
+        -114.868,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.1134,
+      "center": [
+        -391.354,
+        -115.081,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.008,
+      "area_m2": 0.162,
+      "center": [
+        -389.452,
+        -115.273,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.005,
+      "area_m2": 0.162,
+      "center": [
+        -389.456,
+        -114.853,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_White_Trim",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.1134,
+      "center": [
+        -389.154,
+        -115.06,
+        1.1
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_Piano_Gloss",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_Piano_Gloss",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.6456,
+      "center": [
+        -386.306,
+        -112.315,
+        1.04
+      ]
+    },
+    {
+      "a": "PM_F1_Furnishing_Public_And_Kitchen:PM_Piano_Gloss",
+      "b": "PM_F1_Furnishing_Public_And_Kitchen:PM_Piano_Gloss",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.6456,
+      "center": [
+        -386.306,
+        -112.315,
+        1.32
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.025,
+      "center": [
+        -384.417,
+        -106.13,
+        0.765
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.06,
+      "center": [
+        -384.673,
+        -105.532,
+        0.765
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.025,
+      "area_m2": 0.0384,
+      "center": [
+        -384.637,
+        -106.132,
+        0.78
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.033,
+      "area_m2": 0.0384,
+      "center": [
+        -384.673,
+        -105.532,
+        0.78
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.0,
+      "area_m2": 0.025,
+      "center": [
+        -384.429,
+        -104.93,
+        0.765
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.011,
+      "area_m2": 0.0384,
+      "center": [
+        -384.649,
+        -104.932,
+        0.78
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist_mm": 0.002,
+      "area_m2": 0.0384,
+      "center": [
+        -384.673,
+        -105.532,
+        0.78
+      ]
+    }
+  ],
+  "glazing_checked": 159,
+  "blocked_glazing_count": 11,
+  "blocked_glazing_samples": [
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -11.15,
+        4.6
+      ],
+      "hits": 3,
+      "blocker": "PM_F2_Furnishing_Suites_And_Baths:PM_White_Trim",
+      "dist_m": 0.262
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        4.93,
+        -1.8,
+        4.6
+      ],
+      "hits": 3,
+      "blocker": "PM_F2_Furnishing_Suites_And_Baths:PM_White_Trim",
+      "dist_m": 0.262
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        -18.1,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        -14.8,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        -11.5,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.36,
+        -8.23,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        -4.95,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        -1.65,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        3.37,
+        1.65,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        -6.11,
+        -18.1,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    },
+    {
+      "obj": "PM_Exterior_Glazing",
+      "mat": "PM_Glass_Clear",
+      "uvz": [
+        -6.11,
+        1.65,
+        7.73
+      ],
+      "hits": 4,
+      "blocker": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "dist_m": 0.1
+    }
+  ]
+}
