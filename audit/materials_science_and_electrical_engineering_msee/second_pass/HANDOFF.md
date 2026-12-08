@@ -5,6 +5,15 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## State (2026-12-08 ~02:30Z, r03 under review; r04 cache test running)
+
+- The ~02:15Z server restart killed the r03 chain1 job after the full official set (13/13) and 7 msee_views (i_brown, m_ECE2019_BROWN with the old camera, i_brown_r03, i_starbucks, i_recess, i_passage, i_cafe); committed in b2323d46. The other r03 views are not rendered (low priority; the r04 test views replace them). Cache copy `cache/<id>/assets/r03_647e434bb1de.blend` made by hand (SHA checked).
+- r03 primary review: reviewer conversation `9dbd51e5-fc32-4d6c-aec7-308915689325`, folder `review_r03` (prompt `cache/<id>/r03/review_prompts/review_r03_primary.md`). It was stopped by the restart and resumed by message at 02:18Z. Do not change the installed asset or builder until its result.json is written.
+- RESEARCH ANSWER 9 arrived (research commit 4ecddcc9): Brown wall wainscot 0-1.00, band 4.85-5.30, 5.30 spine ceiling across the crossing / atrium spine, 3.79 soffit SW of Y' -10.2, NE passage lay-in at 4.85, lettering cap 0.354 / baseline 3.78 / run 4.29, calibrated ECE2019_BROWN camera, round tube rail on the 1S04 guard. msee_views.py m_ECE2019_BROWN now uses that camera.
+- r04 work copy `cache/<id>/r04/work/builder_r04.py` = r03 + `patch_r04a.py` + `patch_r04b.py` (RA9; see R04_LOG in the builder). Mock dry run: 36,741 faces, z_min -0.02, no undefined materials, warnings [].
+- r04 cache test (does not touch the installed files): `cache/<id>/r04/chain_r04t.py test1 <views>` = one main-lane job (cache_build.py opens the r00 base and builds to `cache/<id>/assets/r04_test1.blend`, then msee_views 700 px into `cache/<id>/r04/test1/views`). Log `cache/<id>/r04/test1/chain.log`. Matched-view tool: `cache/<id>/r04/work/pair.py`.
+- If interrupted: re-run the test with the same command; re-send the resume note to the r03 reviewer if result.json is missing.
+
 ## State (2026-12-08 ~01:50Z, r03 built; primary review next)
 
 - r03 built at 01:31Z in slot 4 (job task-2938, wrapper ticket 7568): SHA-256 `647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05`, 1,794,296 bytes. The builder log `out_sha256` matches the file; z_min -0.02, warnings [], 36,422 faces, 690 objects, 88 core-stair risers.
