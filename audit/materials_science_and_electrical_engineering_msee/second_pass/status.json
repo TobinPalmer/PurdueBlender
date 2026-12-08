@@ -11,7 +11,7 @@
   ],
   "checked_revision": "r03"
  },
- "phase": "reviewing",
+ "phase": "paused",
  "current_revision": "r03",
  "current_asset_sha256": "647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05",
  "unreviewed_revisions": [
@@ -42,5 +42,5 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-08T01:45:00Z"
+ "updated_at": "2026-12-08T03:20:00Z"
 }
