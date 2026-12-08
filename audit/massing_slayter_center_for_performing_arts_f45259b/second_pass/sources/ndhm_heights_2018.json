@@ -1,0 +1,22 @@
+{
+  "source_tile": "in2018_29951885_12_ndhm.tif (Indiana 2018 3DEP 5-ft NDHM, EPSG:2968)",
+  "slayter_center_epsg2968_usft": [
+    2997493.98,
+    1888070.18
+  ],
+  "max_height_m": 25.4,
+  "p95_canopy_m": 17.16,
+  "canopy_median_m": 10.0,
+  "top_10_peaks_m": [
+    25.4,
+    25.31,
+    23.33,
+    23.21,
+    22.49,
+    22.39,
+    22.38,
+    22.32,
+    22.28,
+    22.03
+  ]
+}

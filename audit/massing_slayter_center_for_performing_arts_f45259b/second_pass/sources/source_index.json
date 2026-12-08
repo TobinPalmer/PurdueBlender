@@ -1,0 +1,33 @@
+{
+  "asset_id": "massing_slayter_center_for_performing_arts_f45259b",
+  "rank": 151,
+  "official_name": "Slayter Center of Performing Arts (SCPA)",
+  "address": "1209 W. Stadium Avenue, West Lafayette, IN 47907",
+  "architect": "Joseph Baker & Associates (1964, dedicated May 1, 1965)",
+  "gis_fid": 228,
+  "symmetric_frame": {
+    "cx": -750.4582,
+    "cy": 495.4768,
+    "theta_deg": 33.0383,
+    "u_axis": "ENE (+33.04 deg CCW from +X)",
+    "v_axis": "NNW (+123.04 deg CCW from +X, facing up Slayter Hill)"
+  },
+  "sources": [
+    "footprint_gis_fid228.json",
+    "ndhm_heights_2018.json",
+    "esri_z20_aerial_clean.png",
+    "esri_z20_fid228_overlay.png",
+    "esri_uv_calibrated_grid.png",
+    "official_01_downhill_arboretum.jpg",
+    "official_02_wikimedia_2016.jpg",
+    "official_03_wikimedia_side.jpg",
+    "sv_01_south_stadium_center.jpg",
+    "sv_02_se_stadium_entry.jpg",
+    "sv_03_sw_stadium.jpg",
+    "sv_04_se_stadium_far.jpg",
+    "sv_05_sw_stadium_far.jpg",
+    "sv_06_east_jischke.jpg",
+    "sv_07_ne_jischke.jpg",
+    "gsv_shots_meta.json"
+  ]
+}
