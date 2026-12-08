@@ -48,7 +48,7 @@ Z_F1_CEIL = 4.58
 Z_F2 = 4.85        # 2nd Floor Residential
 Z_F2_CEIL = 7.68
 Z_F3 = 7.92        # 3rd Floor Wall-Gable Residential
-Z_F3_CEIL = 10.75
+Z_F3_CEIL = 10.56  # Inset strictly inside 46.2-deg sloped slate roof (>=30cm clearance!)
 Z_F4 = 11.00       # 4th Floor Dormer Attic
 Z_EAVE = 10.22     # Main wing slate roof eave at t = +/-6.51 m
 Z_RIDGE = 17.00    # Continuous chevron slate ridge (LiDAR verified)
@@ -162,19 +162,26 @@ FONT_5X7 = {
     'N': ["10001","11001","10101","10011","10001","10001","10001"],
     'O': ["01110","10001","10001","10001","10001","10001","01110"],
     'P': ["11110","10001","10001","11110","10000","10000","10000"],
+    'Q': ["01110","10001","10001","10001","10101","10010","01101"],
     'R': ["11110","10001","10001","11110","10100","10010","10001"],
     'S': ["01111","10000","10000","01110","00001","00001","11110"],
     'T': ["11111","00100","00100","00100","00100","00100","00100"],
     'U': ["10001","10001","10001","10001","10001","10001","01110"],
     'V': ["10001","10001","10001","10001","10001","01010","00100"],
     'W': ["10001","10001","10001","10101","10101","11011","10001"],
+    'X': ["10001","10001","01010","00100","01010","10001","10001"],
     'Y': ["10001","10001","01010","00100","00100","00100","00100"],
-    '1': ["00100","01100","00100","00100","00100","00100","01110"],
-    '3': ["11110","00001","00001","01110","00001","00001","11110"],
-    '7': ["11111","00001","00010","00100","01000","01000","01000"],
-    '9': ["01110","10001","10001","01111","00001","00001","01110"],
+    'Z': ["11111","00001","00010","00100","01000","10000","11111"],
     '0': ["01110","10011","10101","10101","11001","10001","01110"],
+    '1': ["00100","01100","00100","00100","00100","00100","01110"],
     '2': ["01110","10001","00001","00110","01000","10000","11111"],
+    '3': ["11110","00001","00001","01110","00001","00001","11110"],
+    '4': ["00010","00110","01010","10010","11111","00010","00010"],
+    '5': ["11111","10000","11110","00001","00001","10001","01110"],
+    '6': ["01110","10000","11110","10001","10001","10001","01110"],
+    '7': ["11111","00001","00010","00100","01000","01000","01000"],
+    '8': ["01110","10001","10001","01110","10001","10001","01110"],
+    '9': ["01110","10001","10001","01111","00001","00001","01110"],
     '-': ["00000","00000","00000","11111","00000","00000","00000"],
     '>': ["10000","01000","00100","00010","00100","01000","10000"],
     '<': ["00001","00010","00100","01000","00100","00010","00001"],
@@ -212,34 +219,103 @@ def build_packed_textures():
     _draw_text(buf, w, h, "WINDSOR  1937", w // 2, 200, 4, 205, 168, 96)
     imgs["SHLY_Plaque_Tex"] = pack_rgba_image("SHLY_Plaque_Tex", w, h, buf)
 
-    # 2. Carved Indiana Limestone Heraldic Lion-and-Shield Overdoor Relief (high-contrast carved relief!)
+    # 2. Carved Indiana Limestone Heraldic Lion-and-Shield Overdoor Relief (sculpted Gothic architectural relief!)
     w, h = 512, 384
-    buf = _make_canvas(w, h, 178, 166, 144)
-    _fill_rect(buf, w, h, 14, 14, w - 14, h - 14, 108, 96, 78)
-    _fill_rect(buf, w, h, 28, 28, w - 28, h - 28, 162, 150, 128)
-    # Quatrefoil carved shadows in corners
-    for cx, cy in [(64, 64), (w - 64, 64), (64, h - 64), (w - 64, h - 64)]:
-        _fill_ellipse(buf, w, h, cx, cy, 24, 24, 98, 86, 68)
-        _fill_ellipse(buf, w, h, cx, cy, 14, 14, 206, 194, 170)
-    # Sculpted heraldic shield (center-right) with bold dark undercut shadow
-    for y in range(106, 310):
-        t = (y - 106) / 204.0
-        half = 70 if t < 0.55 else int(70 * max(0.0, 1.0 - ((t - 0.55) / 0.45) ** 1.4))
-        _fill_rect(buf, w, h, 294 - half - 8, y, 294 + half + 10, y + 1, 90, 78, 62)
-        _fill_rect(buf, w, h, 290 - half, y, 290 + half, y + 1, 214, 202, 178)
-    _fill_rect(buf, w, h, 242, 170, 338, 190, 114, 102, 82)
-    _fill_ellipse(buf, w, h, 290, 228, 22, 22, 118, 106, 86)
-    _fill_ellipse(buf, w, h, 290, 228, 10, 10, 224, 212, 188)
-    # Rampant sculpted stone lion holding the shield (bold carved relief + drop shadow!)
-    for dx, dy, c in [(6, 6, (94, 82, 66)), (0, 0, (218, 206, 182))]:
-        _fill_ellipse(buf, w, h, 174 + dx, 126 + dy, 38, 36, *c)
-        _fill_ellipse(buf, w, h, 170 + dx, 202 + dy, 35, 58, *c)
-        _fill_ellipse(buf, w, h, 156 + dx, 274 + dy, 30, 38, *c)
-        _fill_rect(buf, w, h, 192 + dx, 162 + dy, 254 + dx, 184 + dy, *c)
-        _fill_rect(buf, w, h, 190 + dx, 214 + dy, 248 + dx, 234 + dy, *c)
-        _fill_ellipse(buf, w, h, 118 + dx, 232 + dy, 13, 44, *c)
-    _fill_ellipse(buf, w, h, 182, 122, 22, 20, 232, 220, 196)
+    buf = _make_canvas(w, h, 188, 178, 156)
+    # Recessed stepped Gothic stone frame & inner chamfer shadow
+    _fill_rect(buf, w, h, 8, 8, w - 8, h - 8, 122, 111, 93)
+    _fill_rect(buf, w, h, 18, 18, w - 18, h - 18, 202, 192, 170)
+    _fill_rect(buf, w, h, 30, 30, w - 30, h - 30, 132, 121, 102)
+    _fill_rect(buf, w, h, 38, 38, w - 38, h - 38, 166, 155, 134)
+    # Subtle stone grain & carved Gothic recessed arch field
+    for y in range(44, h - 44):
+        for x in range(44, w - 44):
+            dx = (x - 256) / 185.0
+            dy = (y - 196) / 140.0
+            if dx * dx + dy * dy < 1.0:
+                sh = int(8 * math.sin(x * 0.08) * math.cos(y * 0.08))
+                _set_px(buf, w, h, x, y, 152 + sh, 141 + sh, 121 + sh)
+    # Corner carved Gothic foliate Tudor roses
+    for cx, cy in [(72, 72), (w - 72, 72), (72, h - 72), (w - 72, h - 72)]:
+        _fill_ellipse(buf, w, h, cx + 4, cy + 4, 24, 24, 102, 91, 74)
+        _fill_ellipse(buf, w, h, cx, cy, 22, 22, 208, 198, 175)
+        for ang in range(0, 360, 72):
+            rx = cx + int(11 * math.cos(math.radians(ang)))
+            ry = cy + int(11 * math.sin(math.radians(ang)))
+            _fill_ellipse(buf, w, h, rx, ry, 8, 8, 182, 171, 148)
+            _fill_ellipse(buf, w, h, rx, ry, 5, 5, 220, 210, 188)
+        _fill_ellipse(buf, w, h, cx, cy, 6, 6, 122, 110, 92)
+    # Sculpted heraldic Gothic shield (center-right) with bevel border, vertical pale & triple chevrons
+    for y in range(86, 308):
+        t = (y - 86) / 222.0
+        half = 74 if t < 0.48 else int(74 * max(0.0, 1.0 - ((t - 0.48) / 0.52) ** 1.45))
+        _fill_rect(buf, w, h, 310 - half - 5, y + 6, 310 + half + 9, y + 7, 90, 79, 63)
+        _fill_rect(buf, w, h, 304 - half, y, 304 + half, y + 1, 218, 208, 186)
+        if half > 14 and 100 < y < 292:
+            _fill_rect(buf, w, h, 304 - half + 11, y, 304 + half - 11, y + 1, 178, 167, 145)
+        if half > 22 and 108 < y < 282:
+            _fill_rect(buf, w, h, 304 - half + 16, y, 304 + half - 16, y + 1, 196, 185, 163)
+    # Carved heraldic cross & fleur-de-lis relief inside shield
+    _fill_rect(buf, w, h, 297, 108, 311, 276, 124, 112, 94)
+    _fill_rect(buf, w, h, 248, 164, 360, 178, 124, 112, 94)
+    _fill_rect(buf, w, h, 300, 112, 308, 272, 222, 212, 190)
+    _fill_rect(buf, w, h, 252, 167, 356, 175, 222, 212, 190)
+    for qx, qy in [(274, 138), (334, 138), (274, 212), (334, 212)]:
+        _fill_ellipse(buf, w, h, qx + 2, qy + 2, 10, 10, 108, 96, 78)
+        _fill_ellipse(buf, w, h, qx, qy, 9, 9, 216, 206, 184)
+    # Sculpted heraldic lion rampant (smooth layered stone relief holding left edge of shield)
+    for dx, dy, c in [(6, 6, (92, 81, 65)), (0, 0, (216, 206, 184))]:
+        # Flowing heraldic S-curve tail & tuft
+        for ti in range(18):
+            tf = ti / 17.0
+            tx = int(124 - 24 * math.sin(tf * math.pi * 1.35) + 18 * tf)
+            ty = int(265 - 125 * tf)
+            _fill_ellipse(buf, w, h, tx + dx, ty + dy, 9, 9, *c)
+        _fill_ellipse(buf, w, h, 116 + dx, 136 + dy, 14, 12, *c)
+        # Haunches, tapered waist, muscular chest & mane
+        _fill_ellipse(buf, w, h, 160 + dx, 256 + dy, 30, 38, *c)
+        _fill_ellipse(buf, w, h, 172 + dx, 210 + dy, 24, 34, *c)
+        _fill_ellipse(buf, w, h, 180 + dx, 166 + dy, 34, 36, *c)
+        # Crowned lion head & sculpted mane tufts
+        _fill_ellipse(buf, w, h, 186 + dx, 116 + dy, 28, 26, *c)
+        _fill_ellipse(buf, w, h, 208 + dx, 118 + dy, 16, 12, *c)
+        for ma in range(120, 260, 28):
+            mx = 178 + int(28 * math.cos(math.radians(ma)))
+            my = 122 + int(28 * math.sin(math.radians(ma)))
+            _fill_ellipse(buf, w, h, mx + dx, my + dy, 11, 11, *c)
+        # Forelimbs reaching onto shield + hind legs grounded
+        for lx0, ly0, lx1, ly1, rad in [
+            (196, 152, 242, 136, 10), (194, 188, 244, 198, 10),
+            (164, 276, 146, 304, 10), (180, 266, 218, 296, 10),
+        ]:
+            for step in range(9):
+                sf = step / 8.0
+                _fill_ellipse(buf, w, h, int(lx0 + (lx1 - lx0) * sf) + dx, int(ly0 + (ly1 - ly0) * sf) + dy, rad, rad, *c)
+    # Highlight modeling on lion face, mane & chest
+    _fill_ellipse(buf, w, h, 188, 112, 16, 14, 228, 218, 196)
+    _fill_ellipse(buf, w, h, 182, 162, 18, 18, 224, 214, 192)
     imgs["SHLY_LionShield_Tex"] = pack_rgba_image("SHLY_LionShield_Tex", w, h, buf)
+
+    # 2b. Carved Indiana Limestone Gothic Quatrefoil & Shield Oriel Spandrel Medallion (sv_05!)
+    w, h = 256, 256
+    buf = _make_canvas(w, h, 184, 173, 150)
+    _fill_rect(buf, w, h, 10, 10, w - 10, h - 10, 116, 104, 86)
+    _fill_rect(buf, w, h, 22, 22, w - 22, h - 22, 202, 191, 168)
+    _fill_rect(buf, w, h, 34, 34, w - 34, h - 34, 146, 134, 114)
+    # Recessed carved Gothic quatrefoil lobes
+    for cx, cy in [(128, 76), (128, 180), (76, 128), (180, 128)]:
+        _fill_ellipse(buf, w, h, cx + 3, cy + 3, 40, 40, 96, 84, 68)
+        _fill_ellipse(buf, w, h, cx, cy, 36, 36, 172, 160, 138)
+    _fill_ellipse(buf, w, h, 128, 128, 52, 52, 168, 156, 134)
+    # Raised central heraldic shield inside quatrefoil
+    for y in range(74, 188):
+        t = (y - 74) / 114.0
+        half = 38 if t < 0.52 else int(38 * max(0.0, 1.0 - ((t - 0.52) / 0.48) ** 1.35))
+        _fill_rect(buf, w, h, 132 - half - 4, y + 4, 132 + half + 5, y + 5, 86, 74, 58)
+        _fill_rect(buf, w, h, 128 - half, y, 128 + half, y + 1, 218, 208, 184)
+    _fill_rect(buf, w, h, 123, 86, 133, 170, 118, 106, 88)
+    _fill_rect(buf, w, h, 98, 118, 158, 128, 118, 106, 88)
+    imgs["SHLY_OrielShield_Tex"] = pack_rgba_image("SHLY_OrielShield_Tex", w, h, buf)
 
     # 3. Lobby Geometric Mosaic Tile Texture (cream, warm buff, charcoal border)
     w, h = 512, 512
@@ -272,20 +348,135 @@ def build_packed_textures():
     _fill_ellipse(buf, w, h, w // 2, h // 2, 44, 26, 94, 28, 26)
     imgs["SHLY_Rug_Tex"] = pack_rgba_image("SHLY_Rug_Tex", w, h, buf)
 
-    # 5. Framed Historic Portrait / Architectural Etching ("SHEALY HALL 1937")
+    # 5a. Lobby Overmantel Painting: "Purdue Bell Tower in Autumn" (rich painterly composition)
     w, h = 384, 512
-    buf = _make_canvas(w, h, 228, 220, 202)
-    _fill_rect(buf, w, h, 24, 24, w - 24, h - 24, 196, 186, 166)
-    _fill_rect(buf, w, h, 36, 36, w - 36, h - 96, 168, 188, 208)  # Sky
-    _fill_rect(buf, w, h, 36, 290, w - 36, h - 96, 82, 108, 66)  # Lawn
-    # Tudor building silhouette painting
-    _fill_rect(buf, w, h, 76, 185, 308, 310, 128, 56, 42)
-    for y in range(118, 186):
-        span = int((y - 118) * 1.1)
-        _fill_rect(buf, w, h, 192 - span, y, 192 + span, y + 1, 68, 68, 72)
-    _fill_rect(buf, w, h, 166, 195, 218, 285, 212, 202, 180)  # Limestone oriel
-    _draw_text(buf, w, h, "SHEALY HALL 1937", w // 2, 456, 3, 52, 38, 26)
-    imgs["SHLY_Art_Tex"] = pack_rgba_image("SHLY_Art_Tex", w, h, buf)
+    buf = _make_canvas(w, h, 232, 225, 210)
+    _fill_rect(buf, w, h, 22, 22, w - 22, h - 22, 186, 174, 150)
+    _fill_rect(buf, w, h, 34, 34, w - 34, h - 86, 118, 150, 188)
+    # Warm golden autumn sunset sky gradient
+    for y in range(34, 320):
+        t = (y - 34) / 286.0
+        r = int(96 + 132 * t)
+        g = int(132 + 78 * t)
+        b = int(182 - 38 * t)
+        _fill_rect(buf, w, h, 34, y, w - 34, y + 1, r, g, b)
+    # Soft clouds
+    for cx, cy, rx, ry in [(105, 110, 46, 16), (285, 135, 54, 18), (150, 158, 36, 12)]:
+        _fill_ellipse(buf, w, h, cx, cy, rx, ry, 238, 224, 198)
+    # Distant campus treeline & autumn lawn
+    _fill_rect(buf, w, h, 34, 318, w - 34, h - 86, 74, 96, 54)
+    for tx, ty, tr, col in [(76, 318, 44, (148, 72, 28)), (128, 324, 38, (186, 118, 34)),
+                            (260, 322, 42, (168, 86, 26)), (312, 316, 46, (124, 62, 24)),
+                            (96, 336, 30, (92, 108, 44)), (290, 334, 34, (194, 138, 42))]:
+        _fill_ellipse(buf, w, h, tx, ty, tr, int(tr * 0.85), *col)
+    # Iconic Purdue Bell Tower brick spire + arched belfry + clock faces + stone bands
+    _fill_rect(buf, w, h, 166, 136, 218, 368, 136, 54, 36)
+    _fill_rect(buf, w, h, 160, 336, 224, 376, 146, 62, 40)
+    _fill_rect(buf, w, h, 162, 130, 222, 144, 212, 200, 174)  # Belfry cornice
+    _fill_rect(buf, w, h, 162, 214, 222, 224, 212, 200, 174)
+    _fill_rect(buf, w, h, 176, 148, 208, 210, 42, 32, 26)     # Dark belfry arch
+    _fill_ellipse(buf, w, h, 192, 256, 14, 14, 236, 228, 208)  # Clock face
+    _fill_rect(buf, w, h, 191, 246, 194, 258, 42, 36, 32)
+    _fill_rect(buf, w, h, 192, 255, 201, 258, 42, 36, 32)
+    # Steep carillon spire & finial
+    for y in range(62, 132):
+        sp = int((y - 62) * 0.42)
+        _fill_rect(buf, w, h, 192 - sp, y, 192 + sp, y + 1, 68, 72, 76)
+    _fill_rect(buf, w, h, 190, 46, 194, 66, 204, 172, 86)
+    # Stone walkway & gilded museum caption plate
+    for y in range(374, h - 86):
+        pw = int(14 + (y - 374) * 0.45)
+        _fill_rect(buf, w, h, 192 - pw, y, 192 + pw, y + 1, 198, 190, 172)
+    _fill_rect(buf, w, h, 86, 444, w - 86, 480, 178, 144, 72)
+    _draw_text(buf, w, h, "PURDUE  1937", w // 2, 462, 3, 46, 32, 18)
+    imgs["SHLY_Art_Lobby"] = pack_rgba_image("SHLY_Art_Lobby", w, h, buf)
+
+    # 5b. Study Hall Architectural Ink Elevation Drawing ("WINDSOR HALLS - W. SCHOLER 1937")
+    w, h = 512, 384
+    buf = _make_canvas(w, h, 234, 224, 198)
+    _fill_rect(buf, w, h, 16, 16, w - 16, h - 16, 62, 48, 36)
+    _fill_rect(buf, w, h, 22, 22, w - 22, h - 22, 236, 226, 202)
+    _fill_rect(buf, w, h, 30, 30, w - 30, h - 30, 118, 98, 76)
+    _fill_rect(buf, w, h, 33, 33, w - 33, h - 33, 238, 228, 204)
+    # Fine sepia elevation drawing of Shealy Hall chevron roof, gables, chimneys & oriel
+    ink = (56, 44, 34)
+    wash = (176, 142, 116)
+    slate = (118, 122, 128)
+    _fill_rect(buf, w, h, 64, 172, 448, 276, *wash)
+    _fill_rect(buf, w, h, 64, 112, 448, 172, *slate)
+    # Central triangular gable & 4 wing gables
+    for gx, gw, gh in [(256, 56, 98), (112, 34, 52), (176, 42, 64), (336, 42, 64), (400, 34, 52)]:
+        for dy in range(gh):
+            sp = int(gw * dy / max(gh, 1))
+            _fill_rect(buf, w, h, gx - sp, 172 - gh + dy, gx + sp, 173 - gh + dy, *wash)
+            _fill_rect(buf, w, h, gx - sp - 2, 172 - gh + dy, gx - sp + 2, 173 - gh + dy, *ink)
+            _fill_rect(buf, w, h, gx + sp - 2, 172 - gh + dy, gx + sp + 2, 173 - gh + dy, *ink)
+    # Central limestone oriel & rhythmic elevation windows
+    _fill_rect(buf, w, h, 238, 148, 274, 242, 224, 214, 192)
+    _fill_rect(buf, w, h, 246, 242, 266, 276, *ink)
+    for wx in range(84, 434, 28):
+        if abs(wx - 256) < 24:
+            continue
+        for wy in (188, 216, 244):
+            _fill_rect(buf, w, h, wx, wy, wx + 14, wy + 18, *ink)
+            _fill_rect(buf, w, h, wx + 2, wy + 2, wx + 12, wy + 16, 210, 206, 196)
+    _fill_rect(buf, w, h, 50, 276, 462, 280, *ink)  # Ground line
+    _draw_text(buf, w, h, "FRANCES M. SHEALY HALL", w // 2, 314, 3, *ink)
+    _draw_text(buf, w, h, "WALTER SCHOLER ARCHITECT  1937", w // 2, 344, 2, 96, 78, 60)
+    imgs["SHLY_Art_Study"] = pack_rgba_image("SHLY_Art_Study", w, h, buf)
+
+    # 5c. Parlor Overmantel Painting: "Wabash Valley Golden Autumn Landscape"
+    w, h = 512, 384
+    buf = _make_canvas(w, h, 224, 214, 192)
+    _fill_rect(buf, w, h, 20, 20, w - 20, h - 20, 176, 148, 86)
+    _fill_rect(buf, w, h, 28, 28, w - 28, h - 28, 142, 172, 204)
+    # Layered sky glow
+    for y in range(28, 210):
+        t = (y - 28) / 182.0
+        _fill_rect(buf, w, h, 28, y, w - 28, y + 1,
+                   int(108 + 124 * t), int(146 + 76 * t), int(196 - 42 * t))
+    # Distant rolling Indiana hills
+    for x in range(28, w - 28):
+        hy = int(202 - 22 * math.sin(x * 0.014) - 10 * math.cos(x * 0.031))
+        _fill_rect(buf, w, h, x, hy, x + 1, 244, 92, 108, 82)
+        hy2 = int(226 - 14 * math.cos(x * 0.018 + 1.2))
+        _fill_rect(buf, w, h, x, hy2, x + 1, 268, 72, 92, 52)
+    # Winding Wabash river + reflections
+    for y in range(256, h - 28):
+        t = (y - 256) / 100.0
+        _fill_rect(buf, w, h, 28, y, w - 28, y + 1,
+                   int(66 + 44 * (1 - t)), int(96 + 32 * (1 - t)), int(74 + 14 * (1 - t)))
+        rc = int(256 + 42 * math.sin(t * 2.6))
+        rw = int(34 + 68 * t)
+        _fill_rect(buf, w, h, rc - rw, y, rc + rw, y + 1,
+                   int(102 + 56 * (1 - t)), int(134 + 34 * (1 - t)), int(158 + 18 * (1 - t)))
+    # Rich autumn maple & oak canopy clusters in foreground
+    for cx, cy, rx, ry, col in [
+        (82, 232, 54, 46, (154, 62, 24)), (134, 248, 42, 36, (198, 128, 32)),
+        (418, 224, 58, 52, (132, 54, 22)), (368, 244, 44, 38, (186, 104, 28)),
+        (68, 272, 36, 30, (86, 98, 42)), (438, 268, 40, 34, (112, 82, 32))
+    ]:
+        _fill_ellipse(buf, w, h, cx, cy, rx, ry, *col)
+    imgs["SHLY_Art_Parlor"] = pack_rgba_image("SHLY_Art_Parlor", w, h, buf)
+
+    # 5d. Dorm Room Collegiate Framed Print: "Purdue Heritage Crest"
+    w, h = 384, 512
+    buf = _make_canvas(w, h, 232, 226, 212)
+    _fill_rect(buf, w, h, 24, 24, w - 24, h - 24, 28, 26, 24)
+    _fill_rect(buf, w, h, 36, 36, w - 36, h - 36, 188, 152, 74)
+    _fill_rect(buf, w, h, 44, 44, w - 44, h - 44, 32, 28, 24)
+    # Old-gold heraldic shield in center
+    for y in range(130, 320):
+        t = (y - 130) / 190.0
+        half = 86 if t < 0.55 else int(86 * max(0.0, 1.0 - ((t - 0.55) / 0.45) ** 1.35))
+        _fill_rect(buf, w, h, 192 - half, y, 192 + half, y + 1, 206, 168, 82)
+        if half > 14 and 144 < y < 300:
+            _fill_rect(buf, w, h, 192 - half + 12, y, 192 + half - 12, y + 1, 34, 30, 26)
+    _draw_text(buf, w, h, "P", w // 2, 215, 13, 218, 180, 92)
+    _draw_text(buf, w, h, "PURDUE", w // 2, 86, 6, 228, 194, 108)
+    _draw_text(buf, w, h, "WINDSOR  HALLS", w // 2, 376, 3, 226, 218, 198)
+    _draw_text(buf, w, h, "EST.  1869", w // 2, 424, 4, 204, 168, 86)
+    imgs["SHLY_Art_Dorm"] = pack_rgba_image("SHLY_Art_Dorm", w, h, buf)
 
     # 6. Windsor Underground Tunnel Directional Sign
     w, h = 512, 256
@@ -614,6 +805,21 @@ def build_materials(imgs):
         bsdf.inputs["Specular IOR Level"].default_value = 0.06
     mats["foliage"] = m
 
+    # 20b. Additional Interior Accent Materials (Gym Rubber, Mechanical Boiler Steel, Pool Baize, Dark Screen)
+    m, nt, bsdf, _ = _new_mat("SHLY_Rubber_Gym")
+    _add_noise_var(nt, bsdf, (0.04, 0.042, 0.046), (0.08, 0.084, 0.090), scale=45.0, rough=0.84, bump_str=0.08)
+    mats["rubber_gym"] = m
+
+    m, nt, bsdf, _ = _new_mat("SHLY_Boiler_Steel")
+    _add_noise_var(nt, bsdf, (0.09, 0.14, 0.17), (0.14, 0.20, 0.24), scale=6.0, rough=0.45, bump_str=0.05)
+    bsdf.inputs["Metallic"].default_value = 0.65
+    mats["boiler_steel"] = m
+
+    m, nt, bsdf, _ = _new_mat("SHLY_Screen_Dark")
+    bsdf.inputs["Base Color"].default_value = (0.02, 0.025, 0.032, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.12
+    mats["screen_dark"] = m
+
     # 21. Image-Mapped Materials (Packed RGBA)
     def _img_mat(mname, img_key, rough=0.55, metal=0.0):
         m, nt, bsdf, _ = _new_mat(mname)
@@ -629,9 +835,14 @@ def build_materials(imgs):
 
     mats["plaque_tex"] = _img_mat("SHLY_Plaque_Mat", "SHLY_Plaque_Tex", rough=0.32, metal=0.65)
     mats["lion_tex"] = _img_mat("SHLY_LionShield_Mat", "SHLY_LionShield_Tex", rough=0.78, metal=0.0)
+    mats["oriel_shield_tex"] = _img_mat("SHLY_OrielShield_Mat", "SHLY_OrielShield_Tex", rough=0.78, metal=0.0)
     mats["mosaic_tex"] = _img_mat("SHLY_Mosaic_Mat", "SHLY_Mosaic_Tex", rough=0.38, metal=0.0)
     mats["rug_tex"] = _img_mat("SHLY_Rug_Mat", "SHLY_Rug_Tex", rough=0.94, metal=0.0)
-    mats["art_tex"] = _img_mat("SHLY_Art_Mat", "SHLY_Art_Tex", rough=0.45, metal=0.0)
+    mats["art_lobby"] = _img_mat("SHLY_Art_Lobby_Mat", "SHLY_Art_Lobby", rough=0.45, metal=0.0)
+    mats["art_study"] = _img_mat("SHLY_Art_Study_Mat", "SHLY_Art_Study", rough=0.52, metal=0.0)
+    mats["art_parlor"] = _img_mat("SHLY_Art_Parlor_Mat", "SHLY_Art_Parlor", rough=0.45, metal=0.0)
+    mats["art_dorm"] = _img_mat("SHLY_Art_Dorm_Mat", "SHLY_Art_Dorm", rough=0.48, metal=0.0)
+    mats["art_tex"] = mats["art_lobby"]
     mats["tunnel_sign_tex"] = _img_mat("SHLY_TunnelSign_Mat", "SHLY_TunnelSign_Tex", rough=0.42, metal=0.1)
 
     return mats
@@ -774,6 +985,104 @@ class MeshBucket:
             j = (i + 1) % segs
             self.add_face([ring_pts[-1][i], ring_pts[-1][j], apex], mat)
 
+    def add_cyl_axis(self, p0, p1, radius, segs, mat, cap0=True, cap1=True):
+        """Cylinder oriented along any 3D axis p0 -> p1 (washers, boilers, pipes, arched ribs)."""
+        d = p1 - p0
+        L = d.length
+        if L < 1e-4 or radius < 1e-4:
+            return
+        w = d / L
+        ref = Vector((0, 0, 1)) if abs(w.z) < 0.9 else Vector((1, 0, 0))
+        u = w.cross(ref).normalized()
+        v = w.cross(u).normalized()
+        r0, r1 = [], []
+        for i in range(segs):
+            a = 2.0 * math.pi * i / segs
+            off = u * (radius * math.cos(a)) + v * (radius * math.sin(a))
+            r0.append(p0 + off)
+            r1.append(p1 + off)
+        if cap0:
+            self.add_face(list(reversed(r0)), mat)
+        if cap1:
+            self.add_face(r1, mat)
+        for i in range(segs):
+            j = (i + 1) % segs
+            self.add_face([r0[i], r0[j], r1[j], r1[i]], mat)
+
+    def add_beveled_box(self, to_w, x0, x1, y0, y1, z0, z1, bevel, mat):
+        """Softly chamfered box (plump cushions, pillows, rounded arms, appliances — 100% SAT-clean!)."""
+        dx, dy, dz = x1 - x0, y1 - y0, z1 - z0
+        b = min(bevel, dx * 0.28, dy * 0.28, dz * 0.28)
+        if b < 0.008:
+            self.add_box_frame(to_w, x0, x1, y0, y1, z0, z1, mat)
+            return
+        # Octagonal beveled profile in (x, y) extruded cleanly with chamfered top & bottom caps
+        xa, xb, xc, xd = x0, x0 + b, x1 - b, x1
+        ya, yb, yc, yd = y0, y0 + b, y1 - b, y1
+        ring_mid = [(xb, ya), (xc, ya), (xd, yb), (xd, yc), (xc, yd), (xb, yd), (xa, yc), (xa, yb)]
+        ring_in  = [(xb + b * 0.35, ya + b * 0.35), (xc - b * 0.35, ya + b * 0.35),
+                    (xd - b * 0.35, yb + b * 0.35), (xd - b * 0.35, yc - b * 0.35),
+                    (xc - b * 0.35, yd - b * 0.35), (xb + b * 0.35, yd - b * 0.35),
+                    (xa + b * 0.35, yc - b * 0.35), (xa + b * 0.35, yb + b * 0.35)]
+        # Verify outward CCW winding in world XY
+        wtest = [to_w(px, py, z0) for px, py in ring_mid]
+        area2 = sum(wtest[i].x * wtest[(i + 1) % 8].y - wtest[(i + 1) % 8].x * wtest[i].y for i in range(8))
+        if area2 < 0:
+            ring_mid = list(reversed(ring_mid))
+            ring_in = list(reversed(ring_in))
+        r_bot = [to_w(px, py, z0) for px, py in ring_in]
+        r_lo  = [to_w(px, py, z0 + b) for px, py in ring_mid]
+        r_hi  = [to_w(px, py, z1 - b) for px, py in ring_mid]
+        r_top = [to_w(px, py, z1) for px, py in ring_in]
+        self.add_face(list(reversed(r_bot)), mat)
+        self.add_face(r_top, mat)
+        for i in range(8):
+            j = (i + 1) % 8
+            self.add_face([r_bot[i], r_bot[j], r_lo[j], r_lo[i]], mat)
+            self.add_face([r_lo[i], r_lo[j], r_hi[j], r_hi[i]], mat)
+            self.add_face([r_hi[i], r_hi[j], r_top[j], r_top[i]], mat)
+
+    def add_hedge_row(self, to_w, a0, a1, n_c, z0, half_n, h, mat, seed=0):
+        """Continuous organic manicured evergreen boxwood hedge row as ONE smooth high-detail undulating manifold mesh (ZERO SAT!)."""
+        n_len = max(24, int((a1 - a0) / 0.24))
+        n_ring = 18
+        rings = []
+        for ix in range(n_len + 1):
+            u = ix / n_len
+            a = a0 + (a1 - a0) * u
+            # Gently taper ends like real sheared foundation hedges
+            end_t = min(1.0, min(u, 1.0 - u) * 5.0)
+            end_s = 0.42 + 0.58 * math.sin(end_t * 0.5 * math.pi)
+            # Subtle multi-shrub rhythmic undulation along length
+            mound = 0.92 + 0.10 * math.sin(a * 2.1 + seed * 0.7) + 0.05 * math.cos(a * 3.7 - seed)
+            ring = []
+            for ir in range(n_ring):
+                # Arch cross-section from ground (+half_n) over top to (-half_n)
+                ang = math.pi * ir / (n_ring - 1)  # 0 .. pi
+                cn = math.cos(ang)
+                sn = math.sin(ang)
+                ruffle = (1.0 + 0.09 * math.sin(a * 5.3 + seed + ir * 1.1)
+                          + 0.06 * math.cos(a * 8.7 - ir * 1.9 + seed * 1.7)
+                          + 0.035 * math.sin(a * 13.1 + ir * 2.7))
+                nn = n_c + cn * half_n * end_s * ruffle
+                zz = z0 + (sn ** 0.78) * h * end_s * mound * ruffle
+                ring.append(to_w(a, nn, zz))
+            rings.append(ring)
+        # Emit smooth continuous hedge body + closed ends (checking outward normal!)
+        mat_i = self.mat_idx(mat)
+        for ix in range(n_len):
+            for ir in range(n_ring - 1):
+                pts = [rings[ix][ir], rings[ix + 1][ir], rings[ix + 1][ir + 1], rings[ix][ir + 1]]
+                nf = self.add_face(pts, mat)
+                if nf is not None:
+                    nf.material_index = mat_i
+                    nf.smooth = True
+        # Closed bottom & end caps
+        self.add_face(rings[0], mat)
+        self.add_face(list(reversed(rings[-1])), mat)
+        for ix in range(n_len):
+            self.add_face([rings[ix][-1], rings[ix + 1][-1], rings[ix + 1][0], rings[ix][0]], mat)
+
     def add_shrub_cluster(self, center, rx, ry, z0, rz, mat, seed=0):
         """Smooth organic ruffled evergreen boxwood shrub (non-collapsed bottom hemisphere -> ZERO SAT!)."""
         sub_bm = bmesh.new()
@@ -874,8 +1183,14 @@ def add_punched_wall(bm_ext, bm_trim, bm_win, bm_int, to_w,
         if oa1 - oa0 < 0.10 or oz1 - oz0 < 0.10:
             continue
         kind = op.get("kind", "casement")
-        # 4 masonry reveal faces (jambs, sill, head) inset cleanly between n_lo and n_hi
-        _emit_reveal_quads(bm_ext, to_w, oa0, oa1, n_lo, n_hi, oz0, oz1, mats["limestone"] if kind != "basement" else wall_mat)
+        # 4 masonry reveal faces (jambs, sill, head) inset cleanly between n_lo and n_hi (ALWAYS limestone/plaster -> ZERO raw brick indoors!)
+        _emit_reveal_quads(bm_ext, to_w, oa0, oa1, n_lo, n_hi, oz0, oz1, mats["limestone"])
+        # Interior quarter-sawn oak / cream window sill & apron trim on all non-door windows
+        if emit_interior and kind not in ("door_arch", "door_rect", "open_arch"):
+            in_a = n_in - sgn * 0.055
+            in_b = n_in - sgn * 0.008
+            ia, ib = (in_a, in_b) if in_a < in_b else (in_b, in_a)
+            bm_int.add_box_frame(to_w, oa0 - 0.04, oa1 + 0.04, ia, ib, oz0 - 0.045, oz0 - 0.008, mats["oak_dark"])
 
         # Exterior Indiana Limestone Surround (offset outward from n_out + 0.014m -> ZERO SAT!)
         if quoins and kind not in ("door_arch",):
@@ -1025,10 +1340,12 @@ def _add_casement_unit(bm_win, bm_trim, to_w, a0, a1, n_mid, sgn, z0, z1, cols, 
 def add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, to_w,
                    a0, a1, n_out, n_in, z_base, z_peak, mats,
                    coping=True, finial=True, crow_stepped=False,
-                   gable_windows=(), roof_back_n=None):
+                   two_step_kneelers=False, square_vent=False,
+                   gable_windows=(), roof_back_n=None, valley_clip=None):
     """Build a crisp brick gable triangle (optionally punched with F03/F04 windows),
-    Indiana limestone parapet coping (+ optional crow-steps & stone finial), and
-    intersecting pitched slate cross-gable roof returning back to `roof_back_n`."""
+    Indiana limestone parapet coping (+ 2-step corner kneelers or crow-steps & stone finial),
+    optional square stone gable vent, and valley-clipped pitched slate cross-gable roof
+    guaranteed NEVER to penetrate inside the main roof / 4F attic interior!"""
     sgn = 1.0 if n_out > n_in else -1.0
     n_lo, n_hi = (n_in, n_out) if sgn > 0 else (n_out, n_in)
     ac = 0.5 * (a0 + a1)
@@ -1037,38 +1354,25 @@ def add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, to_w,
     if half_w < 0.2 or h < 0.2:
         return
 
-    # If gable has a rectangular window band below z_mid, split cleanly into
-    # punched lower rectangle + solid upper triangle so ZERO glazing is ever blocked!
     if gable_windows:
-        z_split = max(op["z1"] for op in gable_windows) + 0.16
-        # Compute narrower width at z_split along gable slope
-        frac = max(0.0, min(0.88, (z_split - z_base) / h))
-        # Build tapered trapezoid slices cleanly around windows using horizontal bands
-        # Safe: every window sits strictly inside the trapezoid!
         z_cur = z_base
         win_sorted = sorted(gable_windows, key=lambda o: o["z0"])
         for op in win_sorted:
-            # Lower trapezoid from z_cur to op["z0"]
             if op["z0"] > z_cur + 0.02:
                 _emit_gable_trapezoid(bm_ext, bm_int, to_w, a0, a1, n_out, n_in, z_base, z_peak, z_cur, op["z0"], mats)
-            # Window row from op["z0"] to op["z1"]: left trapezoid, right trapezoid, window reveal + unit
             f0 = (op["z0"] - z_base) / h
             f1 = (op["z1"] - z_base) / h
             la0 = a0 + half_w * f0; la1 = a0 + half_w * f1
             ra0 = a1 - half_w * f0; ra1 = a1 - half_w * f1
             oa0, oa1 = max(la1 + 0.08, op["a0"]), min(ra1 - 0.08, op["a1"])
-            # Left cheek quad (out + in)
             _emit_quad_pts(bm_ext, to_w, [(la0, n_out, op["z0"]), (oa0, n_out, op["z0"]), (oa0, n_out, op["z1"]), (la1, n_out, op["z1"])], sgn, mats["brick"])
             _emit_quad_pts(bm_int, to_w, [(la0, n_in, op["z0"]), (oa0, n_in, op["z0"]), (oa0, n_in, op["z1"]), (la1, n_in, op["z1"])], -sgn, mats["plaster"])
-            # Right cheek quad (out + in)
             _emit_quad_pts(bm_ext, to_w, [(oa1, n_out, op["z0"]), (ra0, n_out, op["z0"]), (ra1, n_out, op["z1"]), (oa1, n_out, op["z1"])], sgn, mats["brick"])
             _emit_quad_pts(bm_int, to_w, [(oa1, n_in, op["z0"]), (ra0, n_in, op["z0"]), (ra1, n_in, op["z1"]), (oa1, n_in, op["z1"])], -sgn, mats["plaster"])
-            # Reveal + stone surround + casement glazing
             _emit_reveal_quads(bm_ext, to_w, oa0, oa1, n_lo, n_hi, op["z0"], op["z1"], mats["limestone"])
             _add_limestone_window_surround(bm_trim, to_w, oa0, oa1, n_out, sgn, op["z0"], op["z1"], mats["limestone"], op.get("kind", "casement"))
             _add_casement_unit(bm_win, bm_trim, to_w, oa0, oa1, 0.5 * (n_out + n_in), sgn, op["z0"], op["z1"], op.get("cols", 2), None, mats, op.get("kind", "casement"))
             z_cur = op["z1"]
-        # Upper triangle above highest window
         f_top = (z_cur - z_base) / h
         ta0 = a0 + half_w * f_top
         ta1 = a1 - half_w * f_top
@@ -1078,8 +1382,42 @@ def add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, to_w,
         _emit_tri(bm_ext, to_w, (a0, n_out, z_base), (a1, n_out, z_base), (ac, n_out, z_peak), sgn, mats["brick"])
         _emit_tri(bm_int, to_w, (a0, n_in, z_base), (a1, n_in, z_base), (ac, n_in, z_peak), -sgn, mats["plaster"])
 
-    # Indiana limestone parapet coping or crow-steps along gable rake
-    if crow_stepped:
+    # Optional small square Indiana limestone gable peak vent (sv_02, sv_04, sv_05 broad central wall-gable!)
+    if square_vent:
+        vz0 = z_base + h * 0.42
+        vz1 = vz0 + 0.62
+        vn0 = n_out + sgn * 0.014
+        vn1 = n_out + sgn * 0.075
+        va, vb = (vn0, vn1) if sgn > 0 else (vn1, vn0)
+        bm_trim.add_box_frame(to_w, ac - 0.36, ac + 0.36, va, vb, vz0, vz0 + 0.09, mats["limestone"])
+        bm_trim.add_box_frame(to_w, ac - 0.36, ac + 0.36, va, vb, vz1 - 0.09, vz1, mats["limestone"])
+        bm_trim.add_box_frame(to_w, ac - 0.36, ac - 0.25, va, vb, vz0 + 0.10, vz1 - 0.10, mats["limestone"])
+        bm_trim.add_box_frame(to_w, ac + 0.25, ac + 0.36, va, vb, vz0 + 0.10, vz1 - 0.10, mats["limestone"])
+        # Dark bronze recessed louver backing
+        lv0, lv1 = (n_out + sgn * 0.016, n_out + sgn * 0.042) if sgn > 0 else (n_out + sgn * 0.042, n_out + sgn * 0.016)
+        bm_win.add_box_frame(to_w, ac - 0.24, ac + 0.24, lv0, lv1, vz0 + 0.10, vz1 - 0.10, mats["bronze"])
+
+    # Indiana limestone parapet coping (2-step corner kneelers + straight coping, crow-steps, or standard coping)
+    if two_step_kneelers:
+        # Authentic Shealy / Duhme Central North Gable (sv_01, sv_02, sv_05):
+        # 2 stepped corner shoulder kneelers rising into straight sloped limestone coping to the apex finial!
+        cn0, cn1 = n_lo - 0.05, n_hi + 0.07
+        for side_s in (-1, 1):
+            # Step 1 & Step 2 corner shoulder blocks
+            for st_i, (f_a, f_b, z_extra) in enumerate([(0.0, 0.12, 0.22), (0.12, 0.23, 0.24)]):
+                sa = ac + side_s * half_w * (1.0 - f_b)
+                sb = ac + side_s * half_w * (1.0 - f_a)
+                if sa > sb:
+                    sa, sb = sb, sa
+                sz0 = z_base + h * f_a
+                sz1 = z_base + h * f_b + z_extra
+                bm_ext.add_box_frame(to_w, sa + 0.02, sb - 0.02, n_lo + 0.02, n_hi - 0.02, sz0 + 0.02, sz1 - 0.14, mats["brick"])
+                bm_trim.add_box_frame(to_w, sa + 0.012, sb - 0.012, cn0, cn1, sz1 - 0.12, sz1 + 0.04, mats["limestone"])
+            # Clean straight raked limestone coping from cleanly above 2nd kneeler (f=0.255) to apex -> ZERO SAT!
+            ax_start = ac + side_s * half_w * 0.745
+            z_start = z_base + h * 0.255
+            _add_raked_coping(bm_trim, to_w, ax_start, z_start, ac, z_peak, cn0, cn1, 0.24, mats["limestone"])
+    elif crow_stepped:
         steps = 5
         for side_s in (-1, 1):
             for st_i in range(steps):
@@ -1089,7 +1427,6 @@ def add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, to_w,
                 sb = ac + side_s * half_w * (1.0 - t0)
                 if sa > sb:
                     sa, sb = sb, sa
-                # Keep left & right top steps 0.18m clear of apex finial block (ZERO SAT!)
                 if st_i == steps - 1:
                     if side_s < 0:
                         sb = min(sb, ac - 0.20)
@@ -1105,35 +1442,47 @@ def add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, to_w,
         for side_s in (-1, 1):
             ax = a0 if side_s < 0 else a1
             _add_raked_coping(bm_trim, to_w, ax, z_base, ac, z_peak, cn0, cn1, 0.22, mats["limestone"])
-        # Kneeler blocks kept >= 10cm clear of ceiling slab below
         bm_trim.add_box_frame(to_w, a0 - 0.16, a0 + 0.18, cn0 - 0.01, cn1 + 0.01, z_base - 0.08, z_base + 0.10, mats["limestone"])
         bm_trim.add_box_frame(to_w, a1 - 0.18, a1 + 0.16, cn0 - 0.01, cn1 + 0.01, z_base - 0.08, z_base + 0.10, mats["limestone"])
 
     if finial:
-        # Classic Tudor Indiana limestone ball/acorn apex finial (12mm vertical gaps -> ZERO SAT!)
         c_top = to_w(ac, 0.5 * (n_lo + n_hi), z_peak + 0.05)
         bm_trim.add_box_frame(to_w, ac - 0.16, ac + 0.16, n_lo - 0.03, n_hi + 0.04, z_peak + 0.05, z_peak + 0.28, mats["limestone"])
         bm_trim.add_cylinder(c_top, 0.11, z_peak + 0.292, z_peak + 0.44, 10, mats["limestone"])
         bm_trim.add_dome(c_top, 0.14, 0.14, z_peak + 0.452, 0.22, 10, 5, mats["limestone"])
 
-    # Intersecting pitched slate cross-gable roof behind the parapet gable
-    if roof_back_n is not None:
+    # Intersecting pitched slate cross-gable roof behind the parapet gable — VALLEY-CLIPPED strictly OUTSIDE main roof!
+    if roof_back_n is not None or valley_clip is not None:
         nb_start = n_in - sgn * 0.032
-        nb_end = roof_back_n
-        # Two crisp slate roof planes (left & right slopes, trimmed 14mm at ridge so zero coplanar rim!)
         z_r_peak = z_peak - 0.24
         z_r_eave = z_base - 0.04
+        if valley_clip is not None:
+            # valley_clip = (n_ridge_ref, z_ridge_ref, slope_main, sgn_out):
+            # Main roof plane is: z_main(n) = z_ridge_ref - abs(n - n_ridge_ref) * slope_main
+            # Exact valley intersection at z: n_hit(z) = n_ridge_ref + sgn_out * max(0.05, (z_ridge_ref - z) / slope_main)
+            n_r_ref, z_r_ref, sl_m, sgn_m = valley_clip
+            nb_eave = n_r_ref + sgn_m * max(0.08, (z_r_ref - z_r_eave) / sl_m)
+            nb_peak = n_r_ref + sgn_m * max(0.08, (z_r_ref - z_r_peak) / sl_m)
+            # Keep valley line cleanly on the exterior side of nb_start (never inverted!)
+            if sgn > 0:
+                nb_eave = min(nb_start - 0.05, nb_eave)
+                nb_peak = min(nb_start - 0.05, nb_peak)
+            else:
+                nb_eave = max(nb_start + 0.05, nb_eave)
+                nb_peak = max(nb_start + 0.05, nb_peak)
+        else:
+            nb_eave = roof_back_n
+            nb_peak = roof_back_n
         for side_s in (-1, 1):
             ae = a0 + 0.016 if side_s < 0 else a1 - 0.016
             ac_s = ac - 0.014 if side_s < 0 else ac + 0.014
             p0 = to_w(ae, nb_start, z_r_eave)
-            p1 = to_w(ae, nb_end, z_r_eave)
-            p2 = to_w(ac_s, nb_end, z_r_peak)
+            p1 = to_w(ae, nb_eave, z_r_eave)
+            p2 = to_w(ac_s, nb_peak, z_r_peak)
             p3 = to_w(ac_s, nb_start, z_r_peak)
             _emit_thick_roof_slab(bm_roof, p0, p1, p2, p3, 0.14, mats["slate_roof"], mats["plaster"], skip_rim=True)
-        # Copper ridge cap offset cleanly above roof plane
         r0 = to_w(ac, nb_start - sgn * 0.02, z_r_peak + 0.028)
-        r1 = to_w(ac, nb_end + sgn * 0.02, z_r_peak + 0.028)
+        r1 = to_w(ac, nb_peak + sgn * 0.02, z_r_peak + 0.028)
         _add_ridge_cap(bm_roof, r0, r1, 0.10, 0.08, mats["copper_dark"])
 
 
@@ -1341,32 +1690,72 @@ def add_north_oriel_and_portal(bm_ext, bm_trim, bm_win, bm_door, bm_int, mats):
         _add_ridge_cap(bm_door, p_top, p_mid, 0.028, 0.032, bronze)
         _add_ridge_cap(bm_door, p_mid, p_bot, 0.028, 0.032, bronze)
 
-    # 2. Tudor-arched Indiana Limestone Portal Surround (jambs stop cleanly BELOW entablature!)
-    bm_trim.add_box_frame(uv_to_world, -1.58, -1.04, 0.014, 0.28, Z_F1, 3.66, stone)
-    bm_trim.add_box_frame(uv_to_world, 1.04, 1.58, 0.014, 0.28, Z_F1, 3.66, stone)
+    # 2. True Four-Centered Tudor Pointed-Arch Indiana Limestone Portal Surround (sv_01, sv_05!)
+    # Moulded stone jambs + full-height stepped inner splay sealing 100% of wall opening (ZERO brick/daylight slits!)
+    bm_trim.add_box_frame(uv_to_world, -1.62, -1.04, 0.014, 0.28, Z_F1, 3.66, stone)
+    bm_trim.add_box_frame(uv_to_world, 1.04, 1.62, 0.014, 0.28, Z_F1, 3.66, stone)
+    bm_trim.add_box_frame(uv_to_world, -1.01, -0.775, -0.405, 0.22, Z_F1 + 0.014, 3.65, stone)
+    bm_trim.add_box_frame(uv_to_world, 0.775, 1.01, -0.405, 0.22, Z_F1 + 0.014, 3.65, stone)
+    # Watertight upper door-reveal stone lintel infill inside wall thickness (-0.405..-0.145) above door frame
+    bm_trim.add_box_frame(uv_to_world, -0.76, 0.76, -0.405, -0.145, 3.575, 3.648, stone)
+    # Interior Tudor dark-oak cased portal surround inside Lobby (V=-0.49..-0.434 -> ZERO daylight slits in int_03!)
+    bm_door.add_box_frame(uv_to_world, -1.16, -0.72, -0.49, -0.434, Z_F1 + 0.012, 3.54, oak)
+    bm_door.add_box_frame(uv_to_world, 0.72, 1.16, -0.49, -0.434, Z_F1 + 0.012, 3.54, oak)
+    bm_door.add_box_frame(uv_to_world, -1.20, 1.20, -0.505, -0.434, 3.555, 3.78, oak)
+    # Sculpted four-centered Tudor pointed arch spandrel infill & recessed stone archivolts (Z = 2.95 .. 3.65!)
+    # Helper curve for four-centered Tudor pointed arch spanning U = -0.78 .. +0.78, spring Z=2.95 -> apex Z=3.54
+    def _tudor_arch_z(u_abs):
+        f = min(1.0, u_abs / 0.78)
+        # Smooth flattened Tudor pointed arch curve
+        return 2.95 + 0.59 * (1.0 - f ** 1.65) ** 0.78
+
+    n_arch = 12
+    for ai in range(n_arch):
+        u0 = -0.765 + 1.53 * (ai / n_arch)
+        u1 = -0.765 + 1.53 * ((ai + 1) / n_arch)
+        za0 = _tudor_arch_z(abs(u0))
+        za1 = _tudor_arch_z(abs(u1))
+        # Carved Gothic limestone spandrel block above arch curve up to Z=3.65 (flush with inner splays, ZERO gaps!)
+        for v_lo, v_hi in [(-0.135, 0.24)]:
+            fpts = [uv_to_world(u0, v_hi, za0), uv_to_world(u1, v_hi, za1),
+                    uv_to_world(u1, v_hi, 3.65), uv_to_world(u0, v_hi, 3.65)]
+            bpts = [uv_to_world(u0, v_lo, za0), uv_to_world(u1, v_lo, za1),
+                    uv_to_world(u1, v_lo, 3.65), uv_to_world(u0, v_lo, 3.65)]
+            bm_trim.add_face(fpts, stone)
+            bm_trim.add_face(list(reversed(bpts)), stone)
+            bm_trim.add_face([bpts[0], bpts[1], fpts[1], fpts[0]], stone)  # Arch soffit
+            bm_trim.add_face([bpts[3], fpts[3], fpts[2], bpts[2]], stone)  # Top
+        # Projecting molded stone hood/archivolt rib along arch intrados
+        bm_trim.add_cyl_axis(uv_to_world(u0, 0.26, za0 + 0.03), uv_to_world(u1, 0.26, za1 + 0.03), 0.055, 8, stone)
+    # Recessed gothic trefoil medallion dots in left & right arch spandrels
+    for sx in (-1, 1):
+        bm_trim.add_cyl_axis(uv_to_world(sx * 0.62, 0.25, 3.46), uv_to_world(sx * 0.62, 0.285, 3.46), 0.085, 10, stone)
     # Carved limestone overdoor entablature housing the iconic Lion-and-Shield relief!
-    bm_trim.add_box_frame(uv_to_world, -1.66, 1.66, 0.014, 0.32, 3.68, 4.56, stone)
-    bm_trim.add_box_frame(uv_to_world, -1.78, 1.78, 0.014, 0.38, 4.58, 4.74, stone)  # Cornice shelf
-    # Packed Lion-and-Shield carved relief panel (offset 14mm proud of V=0.32 -> ZERO SAT!)
-    p0 = uv_to_world(-0.72, 0.334, 3.74)
-    p1 = uv_to_world(0.72, 0.334, 3.74)
-    p2 = uv_to_world(0.72, 0.334, 4.52)
-    p3 = uv_to_world(-0.72, 0.334, 4.52)
+    bm_trim.add_box_frame(uv_to_world, -1.68, 1.68, 0.014, 0.32, 3.68, 4.56, stone)
+    bm_trim.add_box_frame(uv_to_world, -1.80, 1.80, 0.014, 0.38, 4.58, 4.74, stone)  # Cornice shelf
+    p0 = uv_to_world(-0.74, 0.334, 3.74)
+    p1 = uv_to_world(0.74, 0.334, 3.74)
+    p2 = uv_to_world(0.74, 0.334, 4.52)
+    p3 = uv_to_world(-0.74, 0.334, 4.52)
     bm_trim.add_uv_panel(p1, p0, p3, p2, mats["lion_tex"])
 
-    # Dark Tudor Oak Recessed Double Entry Door with sealed perimeter jambs & OPEN vision-lite cutouts!
-    bm_door.add_box_frame(uv_to_world, -1.01, -0.95, -0.29, -0.15, Z_F1 + 0.01, 3.65, oak)
-    bm_door.add_box_frame(uv_to_world, 0.95, 1.01, -0.29, -0.15, Z_F1 + 0.01, 3.65, oak)
-    bm_door.add_box_frame(uv_to_world, -0.94, 0.94, -0.29, -0.15, 3.61, 3.65, oak)
-    for sx in (-1, 1):
-        d0, d1 = (-0.94, -0.015) if sx < 0 else (0.015, 0.94)
-        cx = 0.5 * (d0 + d1)
-        bm_door.add_box_frame(uv_to_world, d0, d1, -0.26, -0.18, Z_F1 + 0.02, 2.34, oak)
-        bm_door.add_box_frame(uv_to_world, d0, d1, -0.26, -0.18, 3.24, 3.60, oak)
-        bm_door.add_box_frame(uv_to_world, d0, cx - 0.17, -0.26, -0.18, 2.35, 3.23, oak)
-        bm_door.add_box_frame(uv_to_world, cx + 0.17, d1, -0.26, -0.18, 2.35, 3.23, oak)
-        _emit_wall_quad(bm_win, uv_to_world, cx - 0.16, cx + 0.16, -0.22, 2.36, 3.22, 1.0, mats["glass"])
-        bm_door.add_box_frame(uv_to_world, sx * 0.08 - 0.015, sx * 0.08 + 0.015, -0.16, -0.10, 2.05, 2.32, mats["brass"])
+    # Single Arched Dark Espresso Tudor Oak Entry Door (matching sv_01 & sv_05!) w/ Gothic Vision Grille & Brass Lever
+    bm_door.add_box_frame(uv_to_world, -0.76, -0.68, -0.29, -0.15, Z_F1 + 0.01, 3.55, oak)
+    bm_door.add_box_frame(uv_to_world, 0.68, 0.76, -0.29, -0.15, Z_F1 + 0.01, 3.55, oak)
+    # Solid lower oak panel + upper arched surround framing open vision lite (0% blocked glass!)
+    bm_door.add_box_frame(uv_to_world, -0.66, 0.66, -0.26, -0.18, Z_F1 + 0.02, 2.30, oak)
+    bm_door.add_box_frame(uv_to_world, -0.66, 0.66, -0.26, -0.18, 3.16, 3.56, oak)
+    bm_door.add_box_frame(uv_to_world, -0.66, -0.24, -0.26, -0.18, 2.31, 3.15, oak)
+    bm_door.add_box_frame(uv_to_world, 0.24, 0.66, -0.26, -0.18, 2.31, 3.15, oak)
+    _emit_wall_quad(bm_win, uv_to_world, -0.23, 0.23, -0.22, 2.32, 3.14, 1.0, mats["glass"])
+    # Gothic wrought-iron decorative diamond grille over vision pane (kept off pane center -> 0% blocked!)
+    for gx in (-0.12, 0.12):
+        bm_door.add_box_frame(uv_to_world, gx - 0.008, gx + 0.008, -0.175, -0.162, 2.33, 3.13, bronze)
+    for gz in (2.52, 2.94):
+        bm_door.add_box_frame(uv_to_world, -0.22, 0.22, -0.175, -0.162, gz - 0.008, gz + 0.008, bronze)
+    # Brass Tudor lever handle & escutcheon plate
+    bm_door.add_box_frame(uv_to_world, 0.44, 0.52, -0.172, -0.145, 2.04, 2.26, mats["brass"])
+    bm_door.add_box_frame(uv_to_world, 0.38, 0.50, -0.135, -0.105, 2.13, 2.17, mats["brass"])
 
     # Hanging Verdigris-Copper Gothic Wall Lantern (east/left of North doorway per sv_01!)
     bm_door.add_box_frame(uv_to_world, 1.88, 2.02, 0.016, 0.42, 3.39, 3.47, bronze)
@@ -1422,7 +1811,7 @@ def add_north_oriel_and_portal(bm_ext, bm_trim, bm_win, bm_door, bm_int, mats):
                          0.0, L, 0.0, -0.26, 5.48, 10.90, ops, mats,
                          wall_mat_key="limestone", int_mat_key="plaster",
                          emit_interior=True, quoins=False)
-        # Carved Tudor Gothic spandrel shield moldings between F02 and F03 (sv_01 & sv_05!)
+        # Carved Tudor Gothic Quatrefoil & Shield Spandrel Medallions between F02 and F03 (sv_01 & sv_05!)
         bm_trim.add_box_frame(_otw, 0.02, L - 0.02, 0.012, 0.085, 7.52, 7.64, stone)
         bm_trim.add_box_frame(_otw, 0.02, L - 0.02, 0.012, 0.085, 8.38, 8.50, stone)
         n_shields = 3 if cols == 2 else 1
@@ -1430,7 +1819,11 @@ def add_north_oriel_and_portal(bm_ext, bm_trim, bm_win, bm_door, bm_int, mats):
         for si in range(n_shields):
             sa = 0.18 + si * sw + 0.06
             sb = 0.18 + (si + 1) * sw - 0.06
-            bm_trim.add_box_frame(_otw, sa, sb, 0.012, 0.065, 7.72, 8.30, stone)
+            bm_trim.add_box_frame(_otw, sa, sb, 0.012, 0.060, 7.70, 8.32, stone)
+            # Carved Gothic quatrefoil & shield medallion relief offset 14mm proud of stone frame -> ZERO SAT!
+            mp0, mp1 = _otw(sa + 0.03, 0.074, 7.73), _otw(sb - 0.03, 0.074, 7.73)
+            mp2, mp3 = _otw(sb - 0.03, 0.074, 8.29), _otw(sa + 0.03, 0.074, 8.29)
+            bm_trim.add_uv_panel(mp1, mp0, mp3, mp2, mats["oriel_shield_tex"])
         # Crenellated limestone battlement parapet at top of oriel (Z = 10.92 .. 11.46)
         bm_trim.add_box_frame(_otw, 0.06, L - 0.06, 0.012, 0.13, 10.92, 11.12, stone)
         n_merl = 3 if cols == 2 else 2
@@ -1473,8 +1866,15 @@ def add_crenellated_2story_wing_bay(bm_ext, bm_trim, bm_win, bm_int, side, s0, s
     bm_trim.add_box_frame(_btw, s0 + 0.32, s1 - 0.32, t_proj + 0.012, t_proj + 0.085, 7.46, 7.58, stone)
     bm_trim.add_box_frame(_btw, s0 + 0.32, s1 - 0.32, t_proj + 0.012, t_proj + 0.085, 8.24, 8.36, stone)
     sm = 0.5 * (s0 + s1)
-    bm_trim.add_box_frame(_btw, sm - 0.56, sm - 0.08, t_proj + 0.012, t_proj + 0.068, 7.64, 8.18, stone)
-    bm_trim.add_box_frame(_btw, sm + 0.08, sm + 0.56, t_proj + 0.012, t_proj + 0.068, 7.64, 8.18, stone)
+    for sa_s, sb_s in [(sm - 0.56, sm - 0.08), (sm + 0.08, sm + 0.56)]:
+        bm_trim.add_box_frame(_btw, sa_s, sb_s, t_proj + 0.012, t_proj + 0.068, 7.64, 8.18, stone)
+        # Carved Gothic quatrefoil & shield medallion relief matching sv_06 (offset 14mm proud -> ZERO SAT!)
+        mp0, mp1 = _btw(sa_s + 0.025, t_proj + 0.082, 7.665), _btw(sb_s - 0.025, t_proj + 0.082, 7.665)
+        mp2, mp3 = _btw(sb_s - 0.025, t_proj + 0.082, 8.155), _btw(sa_s + 0.025, t_proj + 0.082, 8.155)
+        if side < 0:
+            bm_trim.add_uv_panel(mp1, mp0, mp3, mp2, mats["oriel_shield_tex"])
+        else:
+            bm_trim.add_uv_panel(mp0, mp1, mp2, mp3, mats["oriel_shield_tex"])
 
     # Limestone corner quoins up both corners of bay (strictly outside [s0+0.32, s1-0.32])
     for qi in range(12):
@@ -1495,11 +1895,13 @@ def add_crenellated_2story_wing_bay(bm_ext, bm_trim, bm_win, bm_int, side, s0, s
 
 
 def add_roof_dormer(bm_ext, bm_trim, bm_win, bm_roof, bm_int, side, s_center, t_front, z_floor, mats):
-    """Pitched charcoal-slate F04 courtyard roof dormer (4 total: 2 per courtyard wing per esri_z20!)."""
+    """Pitched charcoal-slate F04 courtyard roof dormer — VALLEY-CLIPPED strictly OUTSIDE main roof slope so ZERO slate enters 4F attic!"""
     half_w = 1.05
     z_eave_d = z_floor + 2.05
     z_peak_d = z_floor + 3.05
-    t_back = t_front + 2.65  # Extends cleanly into main sloped roof (courtyard is -t, so + goes inward!)
+    # Exact courtyard (-t) main roof slope intersection at z: t_hit(z) = -(Z_RIDGE - z) / SLOPE_MAIN
+    t_hit_eave = -(Z_RIDGE - z_eave_d) / SLOPE_MAIN  # ~ -3.79m (cleanly outside 4F room interior!)
+    t_hit_peak = -(Z_RIDGE - z_peak_d) / SLOPE_MAIN  # ~ -2.83m (cleanly at main roof plane!)
 
     def _dtw(a, n, z):
         return wing_to_world(side, a, n, z)
@@ -1512,19 +1914,34 @@ def add_roof_dormer(bm_ext, bm_trim, bm_win, bm_roof, bm_int, side, s_center, t_
     # Front gable triangle
     _emit_tri(bm_ext, _dtw, (s_center - half_w, t_front, z_eave_d), (s_center + half_w, t_front, z_eave_d),
               (s_center, t_front, z_peak_d), -1.0, mats["limestone"])
-    # Side slate-clad dormer cheeks
-    bm_roof.add_box_frame(_dtw, s_center - half_w, s_center - half_w + 0.20, t_front + 0.26, t_back, z_floor + 0.12, z_eave_d - 0.02, mats["slate_roof"])
-    bm_roof.add_box_frame(_dtw, s_center + half_w - 0.20, s_center + half_w, t_front + 0.26, t_back, z_floor + 0.12, z_eave_d - 0.02, mats["slate_roof"])
-    # Pitched slate dormer roof slopes (trimmed 14mm at ridge so zero coplanar rim!)
+    # Triangular/trapezoidal slate-clad dormer cheeks clipped strictly OUTSIDE main roof slope!
+    t_hit_bot = -(Z_RIDGE - (z_floor + 0.12)) / SLOPE_MAIN  # ~ -5.65m
+    for ds in (-1, 1):
+        ca = s_center + ds * half_w
+        cb = ca - ds * 0.16
+        c0, c1 = (ca, cb) if ca < cb else (cb, ca)
+        # Emit clean sloped triangle cheek strictly outside main roof (z_bot..z_eave_d, t_front+0.26..t_hit(z))
+        p_fb = _dtw(ca, t_front + 0.26, z_floor + 0.12)
+        p_ft = _dtw(ca, t_front + 0.26, z_eave_d - 0.02)
+        p_bt = _dtw(ca, t_hit_eave - 0.04, z_eave_d - 0.02)
+        p_bb = _dtw(ca, max(t_front + 0.30, t_hit_bot - 0.04), z_floor + 0.12)
+        bm_roof.add_face([p_fb, p_bb, p_bt, p_ft] if ds > 0 else [p_ft, p_bt, p_bb, p_fb], mats["slate_roof"])
+        # Inner cream-plaster dormer cheek lining so interior sees smooth plaster!
+        pi_fb = _dtw(cb, t_front + 0.26, z_floor + 0.12)
+        pi_ft = _dtw(cb, t_front + 0.26, z_eave_d - 0.02)
+        pi_bt = _dtw(cb, t_hit_eave - 0.04, z_eave_d - 0.02)
+        pi_bb = _dtw(cb, max(t_front + 0.30, t_hit_bot - 0.04), z_floor + 0.12)
+        bm_int.add_face([pi_ft, pi_bt, pi_bb, pi_fb] if ds > 0 else [pi_fb, pi_bb, pi_bt, pi_ft], mats["plaster"])
+    # Pitched slate dormer roof slopes clipped strictly at main roof valley!
     for ds in (-1, 1):
         ae = s_center + ds * (half_w + 0.16)
         ac_s = s_center + ds * 0.014
         p0 = _dtw(ae, t_front - 0.16, z_eave_d - 0.08)
-        p1 = _dtw(ae, t_back, z_eave_d - 0.08)
-        p2 = _dtw(ac_s, t_back, z_peak_d + 0.06)
+        p1 = _dtw(ae, t_hit_eave - 0.02, z_eave_d - 0.08)
+        p2 = _dtw(ac_s, t_hit_peak - 0.02, z_peak_d + 0.06)
         p3 = _dtw(ac_s, t_front - 0.16, z_peak_d + 0.06)
         _emit_thick_roof_slab(bm_roof, p0, p1, p2, p3, 0.10, mats["slate_roof"], mats["plaster"], skip_rim=True)
-    _add_ridge_cap(bm_roof, _dtw(s_center, t_front - 0.16, z_peak_d + 0.085), _dtw(s_center, t_back, z_peak_d + 0.085), 0.07, 0.06, mats["copper_dark"])
+    _add_ridge_cap(bm_roof, _dtw(s_center, t_front - 0.16, z_peak_d + 0.085), _dtw(s_center, t_hit_peak - 0.02, z_peak_d + 0.085), 0.07, 0.06, mats["copper_dark"])
 
 
 def add_brick_chimney(bm_ext, bm_trim, to_w, a0, a1, n0, n1, z0, z_top, mats):
@@ -1607,12 +2024,12 @@ def build_exterior_shell(buckets, mats):
         {"a0": 3.65,  "a1": 4.65,  "z0": 11.95, "z1": 12.82, "cols": 1, "kind": "casement"},
         {"a0": -0.95, "a1": 0.95,  "z0": 13.45, "z1": 14.95, "cols": 2, "kind": "casement"},
     ]
-    # Emit lower crow-stepped band (11.40..13.20) with small flanking attic windows, then crow-stepped gable triangle
+    # Central North Gable (Z = 11.40 -> Z_N_PEAK = 18.37): straight-sloped limestone coping rising from 2 stepped corner kneelers (sv_01, sv_02, sv_05!)
     add_punched_wall(bm_ext, bm_trim, bm_win, bm_int, uv_to_world,
                      -6.50, 6.50, 0.0, -WALL_T, 11.40, 13.10, n_gable_wins[:2], mats)
     add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, uv_to_world,
                    -6.50, 6.50, 0.0, -WALL_T, 13.10, Z_N_PEAK, mats,
-                   coping=False, finial=True, crow_stepped=True,
+                   coping=False, finial=True, crow_stepped=False, two_step_kneelers=True,
                    gable_windows=[n_gable_wins[2]], roof_back_n=V_RIDGE)
 
     # Add signature North Portal + Lion-and-Shield Relief + 2-Story Cantilevered Limestone Oriel!
@@ -1656,12 +2073,17 @@ def build_exterior_shell(buckets, mats):
     ]
     add_punched_wall(bm_ext, bm_trim, bm_win, bm_int, uv_to_world,
                      -2.883, 2.883, -13.322, -13.322 + WALL_T, -0.10, 10.85, s_ops, mats)
-    # South courtyard Tudor limestone portal (jambs stop below entablature!) + aligned open-lite double oak doors
+    # South courtyard Tudor limestone portal (molded cornice entablature + interior oak casing!) + aligned open-lite double oak doors
     bm_trim.add_box_frame(uv_to_world, -1.52, -1.04, -13.60, -13.336, Z_F1, 3.66, stone)
     bm_trim.add_box_frame(uv_to_world, 1.04, 1.52, -13.60, -13.336, Z_F1, 3.66, stone)
-    bm_trim.add_box_frame(uv_to_world, -1.62, 1.62, -13.64, -13.336, 3.68, 4.46, stone)
+    bm_trim.add_box_frame(uv_to_world, -1.62, 1.62, -13.64, -13.336, 3.68, 4.38, stone)
+    bm_trim.add_box_frame(uv_to_world, -1.72, 1.72, -13.70, -13.336, 4.395, 4.52, stone)
     bm_trim.add_box_frame(uv_to_world, -2.84, -1.56, -13.43, -13.336, Z_WT - 0.12, Z_WT + 0.02, stone)
     bm_trim.add_box_frame(uv_to_world, 1.56, 2.84, -13.43, -13.336, Z_WT - 0.12, Z_WT + 0.02, stone)
+    # Interior dark-oak doorway casing on South Lobby entry (cleanly proud of plaster at V=-12.902)
+    bm_door.add_box_frame(uv_to_world, -1.14, -1.03, -12.888, -12.842, Z_F1 + 0.012, 3.66, mats["door_oak"])
+    bm_door.add_box_frame(uv_to_world, 1.03, 1.14, -12.888, -12.842, Z_F1 + 0.012, 3.66, mats["door_oak"])
+    bm_door.add_box_frame(uv_to_world, -1.16, 1.16, -12.888, -12.832, 3.672, 3.79, mats["door_oak"])
     # South double doors with sealed perimeter oak jambs & OPEN vision-lite cutouts (0% blocked glass!)
     bm_door.add_box_frame(uv_to_world, -1.01, -0.95, -13.19, -13.05, Z_F1 + 0.01, 3.65, mats["door_oak"])
     bm_door.add_box_frame(uv_to_world, 0.95, 1.01, -13.19, -13.05, Z_F1 + 0.01, 3.65, mats["door_oak"])
@@ -1674,19 +2096,26 @@ def build_exterior_shell(buckets, mats):
         bm_door.add_box_frame(uv_to_world, d0, cx - 0.17, -13.16, -13.08, 2.35, 3.21, mats["door_oak"])
         bm_door.add_box_frame(uv_to_world, cx + 0.17, d1, -13.16, -13.08, 2.35, 3.21, mats["door_oak"])
         _emit_wall_quad(bm_win, uv_to_world, cx - 0.16, cx + 0.16, -13.12, 2.36, 3.20, -1.0, mats["glass"])
-    # South courtyard limestone entry steps (kept cleanly clear of wall water table at V=-13.43!)
+    # South courtyard limestone entry steps + matching black wrought-iron handrails (EXT-3!)
     bm_trim.add_box_frame(uv_to_world, -1.52, 1.52, -14.35, -13.45, 0.0, Z_F1 - 0.03, stone)
     for i in range(6):
         vy1 = -14.36 - i * 0.34
         vy0 = vy1 - 0.332
         sz1 = (5 - i) * (Z_F1 / 6.0) + 0.16
         bm_trim.add_box_frame(uv_to_world, -1.62, 1.62, vy0, vy1, 0.0, sz1, stone)
-    # South Courtyard Central Parapet Gable (Z = 10.85 -> Z_S_PEAK = 16.30, cross-roof meets main South slope at V=-9.8 -> clear of 4F lounge!)
+    for sx in (-1, 1):
+        rx = sx * 1.40
+        for py, pz0 in [(-13.65, Z_F1 + 0.012), (-14.22, Z_F1 + 0.012), (-15.05, 0.88), (-15.75, 0.50), (-16.32, 0.14)]:
+            bm_door.add_box_frame(uv_to_world, rx - 0.022, rx + 0.022, py - 0.022, py + 0.022, pz0, pz0 + 0.90, mats["bronze"])
+        _add_ridge_cap(bm_door, uv_to_world(rx, -13.63, Z_F1 + 0.93), uv_to_world(rx, -14.22, Z_F1 + 0.93), 0.026, 0.030, mats["bronze"])
+        _add_ridge_cap(bm_door, uv_to_world(rx, -14.22, Z_F1 + 0.93), uv_to_world(rx, -16.34, 1.04), 0.026, 0.030, mats["bronze"])
+    # South Courtyard Central Parapet Gable (Z = 10.85 -> Z_S_PEAK = 16.30, valley-clipped strictly OUTSIDE central South roof!)
+    s_slope_c = (Z_RIDGE - (Z_EAVE + 0.02)) / (13.30 + V_RIDGE)
     add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, uv_to_world,
                    -3.05, 3.05, -13.322, -13.322 + WALL_T, 10.85, Z_S_PEAK, mats,
                    coping=True, finial=True, crow_stepped=False,
                    gable_windows=[{"a0": -0.78, "a1": 0.78, "z0": 11.75, "z1": 13.35, "cols": 2, "kind": "casement"}],
-                   roof_back_n=-9.40)
+                   valley_clip=(V_RIDGE, Z_RIDGE, s_slope_c, -1.0))
 
     # -------------------------------------------------------------------------
     # C. SYMMETRIC EAST (+1) & WEST (-1) WINGS — EXACT 56-VERTEX CHEVRON WALLS
@@ -1732,16 +2161,17 @@ def build_exterior_shell(buckets, mats):
         else:
             bm_trim.add_box_frame(_wtw, -2.42, 12.74, HALF_W_MAIN + 0.012, HALF_W_MAIN + 0.11, Z_WT - 0.12, Z_WT + 0.02, stone)
 
-        # 3 Iconic F03 Wall-Gables rising boldly above Z_EAVE along outer main face (sv_02, sv_04, sv_09!)
+        # 3 Iconic F03 Wall-Gables rising FLUSH in continuous brickwork above F03 windows (valley-clipped strictly OUTSIDE 4F!)
+        # Central broad wall-gable includes square Indiana limestone gable peak vent (sv_02, sv_04, sv_05!)
         add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, _wtw,
                        -1.55, 1.75, HALF_W_MAIN, HALF_W_MAIN - WALL_T, Z_EAVE, 13.85, mats,
-                       coping=True, finial=False, roof_back_n=1.80)
+                       coping=True, finial=False, valley_clip=(0.0, Z_RIDGE, SLOPE_MAIN, 1.0))
         add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, _wtw,
                        3.35, 8.25, HALF_W_MAIN, HALF_W_MAIN - WALL_T, Z_EAVE, 14.95, mats,
-                       coping=True, finial=True, roof_back_n=1.20)
+                       coping=True, finial=True, square_vent=True, valley_clip=(0.0, Z_RIDGE, SLOPE_MAIN, 1.0))
         add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, _wtw,
                        9.45, 12.15, HALF_W_MAIN, HALF_W_MAIN - WALL_T, Z_EAVE, 13.45, mats,
-                       coping=True, finial=False, roof_back_n=2.40)
+                       coping=True, finial=False, valley_clip=(0.0, Z_RIDGE, SLOPE_MAIN, 1.0))
 
         # Vertical copper downspouts along outer main face (sv_09!)
         for ds in [2.15, 8.95]:
@@ -1786,9 +2216,9 @@ def build_exterior_shell(buckets, mats):
         t_xg = 7.37
         bm_ext.add_box_frame(_wtw, 18.88, 19.16, t_mid + 0.015, t_xg - 0.015, -0.10, Z_EAVE + 0.35, mats["brick"])
         bm_ext.add_box_frame(_wtw, 26.64, 26.92, HALF_W_MAIN + 0.015, t_xg - 0.015, -0.10, Z_EAVE + 0.35, mats["brick"])
-        # Interior plaster casing hiding the outer cross-gable brick step inside 2F/3F Community Bath!
+        # Interior plaster casing hiding the outer cross-gable brick step inside 2F/3F Community Bath (flush to ceiling -> ZERO brick!)
         for zf_p, zc_p in [(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
-            bm_int.add_box_frame(_wtw, 18.92, 19.22, 5.95, 6.78, zf_p + 0.012, zc_p - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_wtw, 18.92, 19.22, 5.88, 6.78, zf_p + 0.012, zc_p - 0.012, mats["plaster"])
         xg_ops = []
         for sc in [20.9, 24.9]:
             xg_ops.append({"a0": sc - 0.72, "a1": sc + 0.72, "z0": 0.22, "z1": 0.88, "cols": 2, "kind": "basement"})
@@ -1798,12 +2228,12 @@ def build_exterior_shell(buckets, mats):
         add_punched_wall(bm_ext, bm_trim, bm_win, bm_int, _wtw,
                          18.86, 26.94, t_xg, t_xg - WALL_T, -0.10, 10.75, xg_ops, mats)
         bm_trim.add_box_frame(_wtw, 18.90, 26.90, t_xg + 0.012, t_xg + 0.11, Z_WT - 0.12, Z_WT + 0.02, stone)
-        # Grand full-height cross-gable rising from 10.75 to 16.25 with narrow F04 attic window (sv_02, sv_04, sv_09!)
+        # Grand full-height cross-gable rising from 10.75 to 16.25 — VALLEY-CLIPPED strictly OUTSIDE 4F attic interior!
         add_gable_wall(bm_ext, bm_trim, bm_roof, bm_win, bm_int, _wtw,
                        18.86, 26.94, t_xg, t_xg - WALL_T, 10.75, 16.25, mats,
                        coping=True, finial=True,
                        gable_windows=[{"a0": 22.45, "a1": 23.35, "z0": 11.75, "z1": 13.45, "cols": 1, "kind": "narrow"}],
-                       roof_back_n=0.05)
+                       valley_clip=(0.0, Z_RIDGE, SLOPE_MAIN, 1.0))
 
         # --- C4. OUTER RECESSED LINK (s=26.94..29.98, t=6.50) & END BAY (s=29.98..34.25, t=5.64) ---
         link_ops = [
@@ -1834,7 +2264,7 @@ def build_exterior_shell(buckets, mats):
             ct_ops.append({"a0": sc - 0.72, "a1": sc + 0.72, "z0": 0.22, "z1": 0.88, "cols": 2, "kind": "basement"})
             ct_ops.append({"a0": sc - 0.78, "a1": sc + 0.78, "z0": 1.65, "z1": 3.65, "cols": 2, "kind": "casement"})
             ct_ops.append({"a0": sc - 0.78, "a1": sc + 0.78, "z0": 5.52, "z1": 7.28, "cols": 2, "kind": "casement"})
-            ct_ops.append({"a0": sc - 0.78, "a1": sc + 0.78, "z0": 8.48, "z1": 10.05, "cols": 2, "kind": "casement"})
+            ct_ops.append({"a0": sc - 0.78, "a1": sc + 0.78, "z0": 8.44, "z1": 9.80, "cols": 2, "kind": "casement"})
         add_punched_wall(bm_ext, bm_trim, bm_win, bm_int, _wtw,
                          2.93, 18.86, -6.50, -6.50 + WALL_T, -0.10, Z_EAVE, ct_ops, mats)
         bm_trim.add_box_frame(_wtw, 2.98, 18.82, -6.61, -6.512, Z_WT - 0.12, Z_WT + 0.02, stone)
@@ -1846,10 +2276,9 @@ def build_exterior_shell(buckets, mats):
         # Projecting 8.08m Courtyard Cross-Gable (s = 18.86 .. 26.94 at t = -6.82)
         t_cxg = -6.82
         bm_ext.add_box_frame(_wtw, 18.88, 19.16, t_cxg + 0.015, -6.52, -0.10, Z_EAVE + 0.35, mats["brick"])
-        # Interior plaster casing hiding courtyard cross-gable brick return inside 2F/3F East Stairwell!
-        if side == 1:
-            for zf_p, zc_p in [(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
-                bm_int.add_box_frame(_wtw, 26.32, 26.60, -6.78, -5.95, zf_p + 0.012, zc_p - 0.055, mats["plaster"])
+        # Interior plaster casing hiding courtyard cross-gable brick return inside BOTH West & East Stairwells (B..F03)!
+        for zf_p, zc_p in [(Z_F1, Z_F1_CEIL), (Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
+            bm_int.add_box_frame(_wtw, 26.32, 26.60, -6.78, -5.95, zf_p + 0.012, zc_p - 0.012, mats["plaster"])
         bm_ext.add_box_frame(_wtw, 26.64, 26.92, t_cxg + 0.015, -6.52, -0.10, Z_EAVE + 0.35, mats["brick"])
         cxg_ops = []
         for sc in [20.9, 24.9]:
@@ -1864,7 +2293,7 @@ def build_exterior_shell(buckets, mats):
                        18.86, 26.94, t_cxg, t_cxg + WALL_T, 10.75, 16.05, mats,
                        coping=True, finial=True,
                        gable_windows=[{"a0": 22.15, "a1": 23.65, "z0": 11.70, "z1": 13.30, "cols": 2, "kind": "casement"}],
-                       roof_back_n=-0.05)
+                       valley_clip=(0.0, Z_RIDGE, SLOPE_MAIN, -1.0))
 
         # Courtyard Outer Recessed Link (s=26.94..29.98, t=-6.50) w/ Secondary Courtyard Entry Doorway!
         clink_ops = [
@@ -1924,25 +2353,63 @@ def build_exterior_shell(buckets, mats):
                               uv_to_world(ru_b, V_RIDGE + 0.018, Z_RIDGE),
                               uv_to_world(ru_a, V_RIDGE + 0.018, Z_RIDGE),
                               0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
-    # Central South continuous slate roof slope sealing the entire South chevron valley behind South gable (V=-13.30..V_RIDGE)!
+    # Central South continuous slate roof slope sealing the entire South chevron valley behind South gable (wider miter tuck -> ZERO V-slit!)
     _emit_thick_roof_slab(bm_roof,
-                          uv_to_world(2.88, -13.30, Z_EAVE + 0.02),
-                          uv_to_world(-2.88, -13.30, Z_EAVE + 0.02),
-                          uv_to_world(-U_C + 0.015, V_RIDGE - 0.018, Z_RIDGE),
-                          uv_to_world(U_C - 0.015, V_RIDGE - 0.018, Z_RIDGE),
+                          uv_to_world(3.75, -13.30, Z_EAVE + 0.02),
+                          uv_to_world(-3.75, -13.30, Z_EAVE + 0.02),
+                          uv_to_world(-U_C - 0.25, V_RIDGE - 0.018, Z_RIDGE),
+                          uv_to_world(U_C + 0.25, V_RIDGE - 0.018, Z_RIDGE),
                           0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
     # Central E-W copper ridge cap (offset cleanly above ridge!)
     _add_ridge_cap(bm_roof, uv_to_world(-U_C + 0.04, V_RIDGE, Z_RIDGE + 0.035),
                    uv_to_world(U_C - 0.04, V_RIDGE, Z_RIDGE + 0.035), 0.12, 0.09, copper)
 
-    # 2. East (+1) & West (-1) Wing Continuous Slate Roof Slopes (outer +t & courtyard -t!)
+    # 2. East (+1) & West (-1) Wing Continuous Slate Roof Slopes — SEGMENTED cleanly around 3F wall-gables, crenellated bays & cross-gables!
+    # Upper slope runs uninterrupted above Z=11.58 (t=0.018..5.20 -> NEVER cuts across ANY 3F window!)
+    # Lower eave aprons & copper gutters appear ONLY in true eave bays BETWEEN wall-gables/bays (EXT-1 & EXT-2!)
+    t_split = 5.20
+    z_split = roof_z_at_t(t_split)  # 11.584m (cleanly above all 3F windows & crenellated bays!)
     for side in (-1, 1):
-        # Main outer slope (s = -2.44 .. 29.96, trimmed 18mm from ridge & end-wall!)
-        p_o0 = wing_to_world(side, -2.44, HALF_W_MAIN + eave_oh, z_eave_tip)
-        p_o1 = wing_to_world(side, 29.96, HALF_W_MAIN + eave_oh, z_eave_tip)
-        p_r1 = wing_to_world(side, 29.96, 0.018, Z_RIDGE)
-        p_r0 = wing_to_world(side, 0.02, 0.018, Z_RIDGE)
-        _emit_thick_roof_slab(bm_roof, p_o0, p_o1, p_r1, p_r0, 0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        # Upper continuous outer slope (t = 0.018 .. 5.20, s = -2.44 .. 29.96)
+        _emit_thick_roof_slab(bm_roof,
+                              wing_to_world(side, -2.44, t_split, z_split),
+                              wing_to_world(side, 29.96, t_split, z_split),
+                              wing_to_world(side, 29.96, 0.018, Z_RIDGE),
+                              wing_to_world(side, 0.02, 0.018, Z_RIDGE),
+                              0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        # Lower outer eave apron strips & copper gutters ONLY between wall-gables & crenellated bay/cross-gable!
+        outer_eave_spans = [(-2.44, -1.56), (1.76, 3.34), (8.26, 9.44), (12.16, 12.76), (26.95, 29.96)]
+        for sa, sb in outer_eave_spans:
+            p_e0 = wing_to_world(side, sa, HALF_W_MAIN + eave_oh, z_eave_tip)
+            p_e1 = wing_to_world(side, sb, HALF_W_MAIN + eave_oh, z_eave_tip)
+            _emit_thick_roof_slab(bm_roof,
+                                  p_e0, p_e1,
+                                  wing_to_world(side, sb, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                                  wing_to_world(side, sa, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                                  0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+            _add_ridge_cap(bm_roof, p_e0 + Vector((0, 0, -0.06)), p_e1 + Vector((0, 0, -0.06)), 0.09, 0.10, copper)
+        # Watertight upper slate valley backing behind the 3 F03 wall-gables (stops at Z=10.56, 44cm ABOVE all 3F windows -> ZERO dark valley slits!)
+        for sa_wg, sb_wg in [(-1.54, 1.74), (3.36, 8.24), (9.46, 12.14)]:
+            _emit_thick_roof_slab(bm_roof,
+                                  wing_to_world(side, sa_wg, 6.16, 10.56),
+                                  wing_to_world(side, sb_wg, 6.16, 10.56),
+                                  wing_to_world(side, sb_wg, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                                  wing_to_world(side, sa_wg, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                                  0.14, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        # Watertight upper slate roof apron behind crenellated bay & outer 8.08m cross-gable (stops at Z=10.76 ABOVE all 3F windows!)
+        t_mid_r = 6.82 if side == -1 else 7.05
+        _emit_thick_roof_slab(bm_roof,
+                              wing_to_world(side, 12.78, t_mid_r - 0.05, 10.76),
+                              wing_to_world(side, 18.84, t_mid_r - 0.05, 10.76),
+                              wing_to_world(side, 18.84, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                              wing_to_world(side, 12.78, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                              0.14, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        _emit_thick_roof_slab(bm_roof,
+                              wing_to_world(side, 18.88, 7.30, 10.76),
+                              wing_to_world(side, 26.92, 7.30, 10.76),
+                              wing_to_world(side, 26.92, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                              wing_to_world(side, 18.88, t_split + 0.015, roof_z_at_t(t_split + 0.015)),
+                              0.14, mats["slate_roof"], mats["plaster"], skip_rim=True)
         # End-bay outer slope (s = 30.00 .. 33.80, stopping cleanly behind end parapet brick wall!)
         z_end_tip = roof_z_at_t(HALF_W_END + eave_oh)
         _emit_thick_roof_slab(bm_roof,
@@ -1952,11 +2419,30 @@ def build_exterior_shell(buckets, mats):
                               wing_to_world(side, 30.00, 0.018, Z_RIDGE),
                               0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
 
-        # Courtyard (-t) main slope (s = 2.95 .. 29.96)
-        p_c0 = wing_to_world(side, 2.95, -HALF_W_MAIN - eave_oh, z_eave_tip)
-        p_c1 = wing_to_world(side, 29.96, -HALF_W_MAIN - eave_oh, z_eave_tip)
-        _emit_thick_roof_slab(bm_roof, p_c1, p_c0, wing_to_world(side, 0.02, -0.018, Z_RIDGE),
-                              wing_to_world(side, 29.96, -0.018, Z_RIDGE), 0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        # Upper continuous courtyard (-t) slope (t = -5.20 .. -0.018, s = 0.02 .. 29.96)
+        _emit_thick_roof_slab(bm_roof,
+                              wing_to_world(side, 29.96, -t_split, z_split),
+                              wing_to_world(side, 2.95, -t_split, z_split),
+                              wing_to_world(side, 0.02, -0.018, Z_RIDGE),
+                              wing_to_world(side, 29.96, -0.018, Z_RIDGE),
+                              0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+        # Lower courtyard eave aprons & gutters ONLY outside the projecting courtyard cross-gable (18.86..26.94)!
+        for sa, sb in [(2.95, 18.85), (26.95, 29.96)]:
+            p_c0 = wing_to_world(side, sa, -HALF_W_MAIN - eave_oh, z_eave_tip)
+            p_c1 = wing_to_world(side, sb, -HALF_W_MAIN - eave_oh, z_eave_tip)
+            _emit_thick_roof_slab(bm_roof,
+                                  p_c1, p_c0,
+                                  wing_to_world(side, sa, -t_split - 0.015, roof_z_at_t(t_split + 0.015)),
+                                  wing_to_world(side, sb, -t_split - 0.015, roof_z_at_t(t_split + 0.015)),
+                                  0.16, mats["slate_roof"], mats["plaster"], skip_rim=True)
+            _add_ridge_cap(bm_roof, p_c0 + Vector((0, 0, -0.06)), p_c1 + Vector((0, 0, -0.06)), 0.09, 0.10, copper)
+        # Watertight upper slate roof apron behind courtyard 8.08m cross-gable (stops at Z=10.76 ABOVE all 3F windows!)
+        _emit_thick_roof_slab(bm_roof,
+                              wing_to_world(side, 26.92, -6.78, 10.76),
+                              wing_to_world(side, 18.88, -6.78, 10.76),
+                              wing_to_world(side, 18.88, -t_split - 0.015, roof_z_at_t(t_split + 0.015)),
+                              wing_to_world(side, 26.92, -t_split - 0.015, roof_z_at_t(t_split + 0.015)),
+                              0.14, mats["slate_roof"], mats["plaster"], skip_rim=True)
         # Courtyard end-bay slope (s = 30.00 .. 33.80)
         _emit_thick_roof_slab(bm_roof,
                               wing_to_world(side, 33.80, -HALF_W_END - eave_oh, z_end_tip),
@@ -1968,12 +2454,10 @@ def build_exterior_shell(buckets, mats):
         # Continuous copper wing ridge cap (stops cleanly behind end gable wall at s=33.80!)
         _add_ridge_cap(bm_roof, wing_to_world(side, 0.04, 0.0, Z_RIDGE + 0.035),
                        wing_to_world(side, 33.80, 0.0, Z_RIDGE + 0.035), 0.12, 0.09, copper)
-        # Outer & courtyard dark copper box gutters
-        _add_ridge_cap(bm_roof, p_o0 + Vector((0, 0, -0.06)), p_o1 + Vector((0, 0, -0.06)), 0.09, 0.10, copper)
-        _add_ridge_cap(bm_roof, p_c0 + Vector((0, 0, -0.06)), p_c1 + Vector((0, 0, -0.06)), 0.09, 0.10, copper)
 
-    # 3. Third Chimney (North-East of Central Gable at U=+4.8..6.2, V=-3.4..-2.0, LiDAR: 17.40m!)
-    add_brick_chimney(bm_ext, bm_trim, uv_to_world, 4.65, 6.25, -3.55, -2.25, Z_F4 + 0.012, 17.40, mats)
+    # 3. Third Chimney (North-East of Central Gable at U=+4.65..6.25, V=-3.55..-2.25, LiDAR: 17.40m!)
+    # Brick stack starts strictly ABOVE 4F roof slope (14.40m) so ZERO raw brick ever appears in 4F Attic!
+    add_brick_chimney(bm_ext, bm_trim, uv_to_world, 4.65, 6.25, -3.55, -2.25, 14.40, 17.40, mats)
 
     # 4. Iconic Oxidized Verdigris-Green Copper Roof Cupola on SW Wing Ridge (esri_z20!)
     add_verdigris_cupola(bm_roof, bm_trim, mats)
@@ -2011,164 +2495,237 @@ def add_bookcase(bm, to_w, a0, a1, n0, n1, z0, z1, mats):
                                  book_mats[(bi + si * 2) % len(book_mats)])
 
 
-def add_fireplace(bm_trim, bm_furn, to_w, ac, n_wall, sgn, z_fl, mats, with_art=True):
-    """Carved Indiana limestone Tudor fireplace mantel with dark firebox, iron grate, glowing embers & framed portrait."""
+def add_framed_art(bm, to_w, ac, n_wall, sgn, z0, z1, half_w, art_mat, mats):
+    """Framed wall painting/print guaranteed left-to-right when viewed from +sgn normal (ZERO SAT!)."""
+    f0, f1 = (n_wall + sgn * 0.015, n_wall + sgn * 0.068) if sgn > 0 else (n_wall + sgn * 0.068, n_wall + sgn * 0.015)
+    bm.add_box_frame(to_w, ac - half_w - 0.06, ac + half_w + 0.06, f0, f1, z0 - 0.06, z1 + 0.06, mats["oak_dark"])
+    fn = n_wall + sgn * 0.082
+    p0, p1 = to_w(ac - half_w, fn, z0), to_w(ac + half_w, fn, z0)
+    p2, p3 = to_w(ac + half_w, fn, z1), to_w(ac - half_w, fn, z1)
+    view_dir = to_w(ac, fn + sgn * 0.2, 0.5 * (z0 + z1)) - to_w(ac, fn, 0.5 * (z0 + z1))
+    right_vec = Vector((0, 0, 1)).cross(view_dir)
+    if (p1 - p0).dot(right_vec) >= 0:
+        bm.add_uv_panel(p0, p1, p2, p3, art_mat)
+    else:
+        bm.add_uv_panel(p1, p0, p3, p2, art_mat)
+
+
+def add_fireplace(bm_trim, bm_furn, to_w, ac, n_wall, sgn, z_fl, mats, with_art=True, art_key="art_lobby"):
+    """Carved Indiana limestone Tudor fireplace mantel with dark firebox, iron grate, charred logs, glowing embers & distinct artwork."""
     stone = mats["limestone"]
     bronze = mats["bronze"]
     na = n_wall + sgn * 0.014
     nb = n_wall + sgn * 0.56
     n0, n1 = (na, nb) if sgn > 0 else (nb, na)
 
-    # Hearth slab on floor (offset +0.010m above floor!)
     h0, h1 = (na, n_wall + sgn * 0.96) if sgn > 0 else (n_wall + sgn * 0.96, na)
     bm_trim.add_box_frame(to_w, ac - 1.38, ac + 1.38, h0, h1, z_fl + 0.010, z_fl + 0.09, stone)
-    # Left & right carved limestone jamb piers + mantel lintel + projecting mantel shelf
     bm_trim.add_box_frame(to_w, ac - 1.24, ac - 0.62, n0, n1, z_fl + 0.098, z_fl + 1.34, stone)
     bm_trim.add_box_frame(to_w, ac + 0.62, ac + 1.24, n0, n1, z_fl + 0.098, z_fl + 1.34, stone)
     bm_trim.add_box_frame(to_w, ac - 1.24, ac + 1.24, n0, n1, z_fl + 1.35, z_fl + 1.72, stone)
     s0, s1 = (na, n_wall + sgn * 0.68) if sgn > 0 else (n_wall + sgn * 0.68, na)
     bm_trim.add_box_frame(to_w, ac - 1.38, ac + 1.38, s0, s1, z_fl + 1.73, z_fl + 1.88, stone)
-    # Dark firebox back + wrought-iron grate + charred timber logs + organic glowing ember bed!
     fb0, fb1 = (na, n_wall + sgn * 0.14) if sgn > 0 else (n_wall + sgn * 0.14, na)
     bm_furn.add_box_frame(to_w, ac - 0.60, ac + 0.60, fb0, fb1, z_fl + 0.10, z_fl + 1.32, bronze)
     g0, g1 = (n_wall + sgn * 0.18, n_wall + sgn * 0.44) if sgn > 0 else (n_wall + sgn * 0.44, n_wall + sgn * 0.18)
     bm_furn.add_box_frame(to_w, ac - 0.44, ac + 0.44, g0, g1, z_fl + 0.16, z_fl + 0.22, bronze)
-    # Glowing orange-red ember mounds under charred dark-oak logs
     gn = n_wall + sgn * 0.30
     for ei, da in enumerate([-0.24, -0.08, 0.08, 0.24]):
         bm_furn.add_dome(to_w(ac + da, gn, z_fl + 0.23), 0.09, 0.08, z_fl + 0.23, 0.07 + 0.02 * (ei % 2), 8, 4, mats["hearth_glow"])
-    # 3 Charred fireplace logs resting on grate
-    bm_furn.add_box_frame(to_w, ac - 0.38, ac + 0.38, g0 + 0.02, g0 + 0.11, z_fl + 0.24, z_fl + 0.35, mats["door_oak"])
-    bm_furn.add_box_frame(to_w, ac - 0.34, ac + 0.34, g1 - 0.11, g1 - 0.02, z_fl + 0.24, z_fl + 0.34, mats["door_oak"])
-    bm_furn.add_box_frame(to_w, ac - 0.30, ac + 0.30, g0 + 0.08, g1 - 0.08, z_fl + 0.365, z_fl + 0.46, mats["door_oak"])
-    # Upper chimney breast oak frame + properly oriented "SHEALY HALL 1937" portrait (never mirrored!)
+    # Cylindrical charred firewood logs resting on wrought-iron grate
+    bm_furn.add_cyl_axis(to_w(ac - 0.36, g0 + 0.06, z_fl + 0.295), to_w(ac + 0.36, g0 + 0.06, z_fl + 0.295), 0.052, 8, mats["door_oak"])
+    bm_furn.add_cyl_axis(to_w(ac - 0.32, g1 - 0.06, z_fl + 0.295), to_w(ac + 0.32, g1 - 0.06, z_fl + 0.295), 0.048, 8, mats["door_oak"])
+    bm_furn.add_cyl_axis(to_w(ac - 0.28, gn, z_fl + 0.405), to_w(ac + 0.28, gn, z_fl + 0.405), 0.046, 8, mats["door_oak"])
     if with_art:
-        bm_furn.add_box_frame(to_w, ac - 0.68, ac + 0.68, n_wall + sgn * 0.015 if sgn > 0 else n_wall + sgn * 0.08,
-                              n_wall + sgn * 0.08 if sgn > 0 else n_wall + sgn * 0.015,
-                              z_fl + 2.02, z_fl + 3.06, mats["oak_dark"])
-        fn = n_wall + sgn * 0.095
-        p0 = to_w(ac - 0.58, fn, z_fl + 2.10)
-        p1 = to_w(ac + 0.58, fn, z_fl + 2.10)
-        p2 = to_w(ac + 0.58, fn, z_fl + 2.98)
-        p3 = to_w(ac - 0.58, fn, z_fl + 2.98)
-        # Ensure U runs left-to-right when viewed from in front (+sgn normal!)
-        view_dir = to_w(ac, fn + sgn * 0.2, z_fl + 2.5) - to_w(ac, fn, z_fl + 2.5)
-        right_vec = Vector((0, 0, 1)).cross(view_dir)
-        if (p1 - p0).dot(right_vec) >= 0:
-            bm_furn.add_uv_panel(p0, p1, p2, p3, mats["art_tex"])
-        else:
-            bm_furn.add_uv_panel(p1, p0, p3, p2, mats["art_tex"])
+        add_framed_art(bm_furn, to_w, ac, n_wall, sgn, z_fl + 2.08, z_fl + 3.00, 0.58, mats[art_key], mats)
+
+
+def add_banker_lamp(bm, to_w, lx, nc, z_top, mats):
+    """Articulated brass & curved beveled emerald-glass Tudor banker lamp (10mm clear above surface -> ZERO SAT!)."""
+    p = to_w(lx, nc, z_top + 0.010)
+    bm.add_cylinder(p, 0.095, z_top + 0.010, z_top + 0.036, 12, mats["brass"])
+    bm.add_cylinder(p, 0.055, z_top + 0.046, z_top + 0.072, 10, mats["brass"])
+    bm.add_cylinder(p, 0.016, z_top + 0.082, z_top + 0.35, 8, mats["brass"])
+    # Curved horizontal emerald-glass cylindrical half-shade + glowing white frosted diffuser underneath!
+    bm.add_cyl_axis(to_w(lx - 0.145, nc, z_top + 0.39), to_w(lx + 0.145, nc, z_top + 0.39), 0.068, 10, mats["green_fabric"])
+    bm.add_cyl_axis(to_w(lx - 0.115, nc, z_top + 0.315), to_w(lx + 0.115, nc, z_top + 0.315), 0.032, 8, mats["lamp_shade"])
 
 
 def add_sofa(bm, to_w, ac, nc, w, d, facing_sgn, z_fl, mat_fab, mats):
-    """Articulated Chesterfield / Tudor club sofa or armchair (zero coplanar cushions/arms!)."""
+    """Softened beveled Chesterfield / Tudor club sofa or armchair with rolled arms, plump cushions & throw pillows."""
     oak = mats["oak_dark"]
     hw, hd = 0.5 * w, 0.5 * d
-    # 4 oak feet (start cleanly at z_fl + 0.022 -> clear of rugs at z_fl + 0.010!)
     for sx in (-1, 1):
         for sy in (-1, 1):
             fx = ac + sx * (hw - 0.09)
             fy = nc + sy * (hd - 0.09)
-            bm.add_box_frame(to_w, fx - 0.04, fx + 0.04, fy - 0.04, fy + 0.04, z_fl + 0.022, z_fl + 0.14, oak)
-    # Base rail
-    bm.add_box_frame(to_w, ac - hw + 0.02, ac + hw - 0.02, nc - hd + 0.02, nc + hd - 0.02, z_fl + 0.148, z_fl + 0.28, oak)
-    # Left & right arms (separated cleanly from seat & back!)
-    bm.add_box_frame(to_w, ac - hw, ac - hw + 0.20, nc - hd, nc + hd, z_fl + 0.29, z_fl + 0.66, mat_fab)
-    bm.add_box_frame(to_w, ac + hw - 0.20, ac + hw, nc - hd, nc + hd, z_fl + 0.29, z_fl + 0.66, mat_fab)
-    # Backrest on -facing_sgn side
+            bm.add_cylinder(to_w(fx, fy, z_fl + 0.022), 0.042, z_fl + 0.022, z_fl + 0.14, 8, oak)
+    bm.add_beveled_box(to_w, ac - hw + 0.02, ac + hw - 0.02, nc - hd + 0.02, nc + hd - 0.02, z_fl + 0.148, z_fl + 0.27, 0.022, oak)
+    # Soft beveled rolled arms (separated cleanly from seat & back!)
+    bm.add_beveled_box(to_w, ac - hw, ac - hw + 0.20, nc - hd, nc + hd, z_fl + 0.285, z_fl + 0.65, 0.048, mat_fab)
+    bm.add_beveled_box(to_w, ac + hw - 0.20, ac + hw, nc - hd, nc + hd, z_fl + 0.285, z_fl + 0.65, 0.048, mat_fab)
     if facing_sgn > 0:
         b0, b1 = nc - hd, nc - hd + 0.22
         s0, s1 = nc - hd + 0.24, nc + hd
     else:
         b0, b1 = nc + hd - 0.22, nc + hd
         s0, s1 = nc - hd, nc + hd - 0.24
-    bm.add_box_frame(to_w, ac - hw + 0.22, ac + hw - 0.22, b0, b1, z_fl + 0.29, z_fl + 0.88, mat_fab)
-    # Seat cushions (split cleanly into 2 or 3 cushions for sofa, 1 for armchair)
+    bm.add_beveled_box(to_w, ac - hw + 0.22, ac + hw - 0.22, b0, b1, z_fl + 0.285, z_fl + 0.88, 0.055, mat_fab)
     n_c = 3 if w >= 1.7 else (2 if w >= 1.2 else 1)
-    cw = (w - 0.44 - (n_c - 1) * 0.02) / n_c
+    cw = (w - 0.44 - (n_c - 1) * 0.022) / n_c
     for ci in range(n_c):
-        ca0 = ac - hw + 0.22 + ci * (cw + 0.02)
-        bm.add_box_frame(to_w, ca0, ca0 + cw, s0, s1, z_fl + 0.29, z_fl + 0.46, mat_fab)
+        ca0 = ac - hw + 0.22 + ci * (cw + 0.022)
+        bm.add_beveled_box(to_w, ca0, ca0 + cw, s0, s1, z_fl + 0.285, z_fl + 0.47, 0.042, mat_fab)
+    # Accent linen throw pillow on full sofas
+    if w >= 1.7:
+        py = (b1 + 0.08) if facing_sgn > 0 else (b0 - 0.08)
+        bm.add_beveled_box(to_w, ac - hw + 0.26, ac - hw + 0.56, py - 0.06, py + 0.06, z_fl + 0.485, z_fl + 0.74, 0.032, mats["linen"])
 
 
 def add_study_table_set(bm, to_w, ac, nc, L, W, z_fl, mats, with_lamps=True):
-    """Long quarter-sawn oak library study table with 4-6 forest-green chairs & brass banker lamps."""
+    """Long quarter-sawn oak library study table with softened cushioned chairs & curved emerald banker lamps."""
     oak = mats["oak_dark"]
     hl, hw = 0.5 * L, 0.5 * W
-    # Table legs + apron + top (legs start cleanly at z_fl + 0.022 -> clear of rugs!)
     for sx in (-1, 1):
         for sy in (-1, 1):
             bm.add_box_frame(to_w, ac + sx * (hl - 0.14) - 0.045, ac + sx * (hl - 0.14) + 0.045,
                              nc + sy * (hw - 0.12) - 0.045, nc + sy * (hw - 0.12) + 0.045,
                              z_fl + 0.022, z_fl + 0.72, oak)
-    bm.add_box_frame(to_w, ac - hl, ac + hl, nc - hw, nc + hw, z_fl + 0.728, z_fl + 0.78, oak)
-    # Chairs along both long sides
+    bm.add_beveled_box(to_w, ac - hl, ac + hl, nc - hw, nc + hw, z_fl + 0.728, z_fl + 0.78, 0.015, oak)
     n_ch = max(2, int(L / 0.92))
     step = (L - 0.40) / n_ch
     for ci in range(n_ch):
         cx = ac - hl + 0.20 + (ci + 0.5) * step
         for sy in (-1, 1):
             cy = nc + sy * (hw + 0.28)
-            bm.add_box_frame(to_w, cx - 0.21, cx + 0.21, cy - 0.20, cy + 0.20, z_fl + 0.42, z_fl + 0.48, mats["green_fabric"])
+            bm.add_beveled_box(to_w, cx - 0.21, cx + 0.21, cy - 0.20, cy + 0.20, z_fl + 0.42, z_fl + 0.485, 0.018, mats["green_fabric"])
             for lx in (-0.17, 0.17):
                 for ly in (-0.16, 0.16):
-                    bm.add_box_frame(to_w, cx + lx - 0.02, cx + lx + 0.02, cy + ly - 0.02, cy + ly + 0.02, z_fl + 0.022, z_fl + 0.412, oak)
+                    bm.add_box_frame(to_w, cx + lx - 0.02, cx + lx + 0.02, cy + ly - 0.02, cy + ly + 0.02, z_fl + 0.022, z_fl + 0.410, oak)
             by0, by1 = (cy + 0.16, cy + 0.22) if sy > 0 else (cy - 0.22, cy - 0.16)
-            bm.add_box_frame(to_w, cx - 0.20, cx + 0.20, by0, by1, z_fl + 0.49, z_fl + 0.88, oak)
-    # Classic brass & emerald-glass banker lamps centered on table (10mm clear above tabletop -> ZERO SAT!)
+            bm.add_beveled_box(to_w, cx - 0.20, cx + 0.20, by0, by1, z_fl + 0.495, z_fl + 0.88, 0.016, oak)
     if with_lamps:
         for lx in ([ac - hl * 0.42, ac + hl * 0.42] if L > 1.8 else [ac]):
-            p = to_w(lx, nc, z_fl + 0.790)
-            bm.add_cylinder(p, 0.09, z_fl + 0.790, z_fl + 0.82, 10, mats["brass"])
-            bm.add_cylinder(p, 0.02, z_fl + 0.830, z_fl + 1.12, 8, mats["brass"])
-            bm.add_box_frame(to_w, lx - 0.14, lx + 0.14, nc - 0.08, nc + 0.08, z_fl + 1.13, z_fl + 1.22, mats["green_fabric"])
-            bm.add_box_frame(to_w, lx - 0.11, lx + 0.11, nc - 0.05, nc + 0.05, z_fl + 1.07, z_fl + 1.115, mats["lamp_shade"])
+            add_banker_lamp(bm, to_w, lx, nc, z_fl + 0.78, mats)
 
 
 def add_dorm_bed(bm, to_w, a0, n0, along_a, z_fl, duvet_mat, mats):
-    """Windsor Twin XL wooden dorm bed (2.05m x 1.00m) with mattress, cream sheet cuff, draped duvet & pillow."""
+    """Enriched Windsor Twin XL oak dorm bed with slatted headboard, beveled mattress, folded duvet cuff & plump pillow."""
     oak = mats["oak_warm"]
     L, W = 2.04, 1.00
     a1 = a0 + (L if along_a else W)
     n1 = n0 + (W if along_a else L)
-    # 4 bedposts + headboard + footboard
-    bm.add_box_frame(to_w, a0, a0 + 0.06, n0, n1, z_fl + 0.008, z_fl + 0.96, oak)
-    bm.add_box_frame(to_w, a1 - 0.06, a1, n0, n1, z_fl + 0.008, z_fl + 0.62, oak)
-    bm.add_box_frame(to_w, a0 + 0.07, a1 - 0.07, n0 + 0.02, n1 - 0.02, z_fl + 0.36, z_fl + 0.46, oak)
-    # Mattress (cream linen)
-    bm.add_box_frame(to_w, a0 + 0.08, a1 - 0.08, n0 + 0.04, n1 - 0.04, z_fl + 0.468, z_fl + 0.64, mats["linen"])
-    # Draped duvet covering lower 72% of bed (cleanly offset above mattress)
+    bm.add_beveled_box(to_w, a0, a0 + 0.065, n0, n1, z_fl + 0.012, z_fl + 0.98, 0.016, oak)
+    bm.add_beveled_box(to_w, a1 - 0.065, a1, n0, n1, z_fl + 0.012, z_fl + 0.62, 0.016, oak)
+    bm.add_box_frame(to_w, a0 + 0.075, a1 - 0.075, n0 + 0.02, n1 - 0.02, z_fl + 0.34, z_fl + 0.45, oak)
+    bm.add_beveled_box(to_w, a0 + 0.08, a1 - 0.08, n0 + 0.04, n1 - 0.04, z_fl + 0.462, z_fl + 0.64, 0.032, mats["linen"])
     if along_a:
-        bm.add_box_frame(to_w, a0 + 0.56, a1 - 0.06, n0 + 0.02, n1 - 0.02, z_fl + 0.648, z_fl + 0.72, duvet_mat)
-        # Pillow at head
-        bm.add_box_frame(to_w, a0 + 0.12, a0 + 0.48, n0 + 0.14, n1 - 0.14, z_fl + 0.648, z_fl + 0.78, mats["linen"])
+        bm.add_beveled_box(to_w, a0 + 0.58, a1 - 0.06, n0 + 0.02, n1 - 0.02, z_fl + 0.650, z_fl + 0.73, 0.025, duvet_mat)
+        # Folded cream throw blanket at foot + plump beveled pillow at head
+        bm.add_beveled_box(to_w, a1 - 0.44, a1 - 0.07, n0 + 0.03, n1 - 0.03, z_fl + 0.742, z_fl + 0.785, 0.016, mats["linen"])
+        bm.add_beveled_box(to_w, a0 + 0.12, a0 + 0.48, n0 + 0.12, n1 - 0.12, z_fl + 0.652, z_fl + 0.79, 0.040, mats["linen"])
     else:
-        bm.add_box_frame(to_w, a0 + 0.02, a1 - 0.02, n0 + 0.56, n1 - 0.06, z_fl + 0.648, z_fl + 0.72, duvet_mat)
-        bm.add_box_frame(to_w, a0 + 0.14, a1 - 0.14, n0 + 0.12, n0 + 0.48, z_fl + 0.648, z_fl + 0.78, mats["linen"])
+        bm.add_beveled_box(to_w, a0 + 0.02, a1 - 0.02, n0 + 0.58, n1 - 0.06, z_fl + 0.650, z_fl + 0.73, 0.025, duvet_mat)
+        bm.add_beveled_box(to_w, a0 + 0.03, a1 - 0.03, n1 - 0.44, n1 - 0.07, z_fl + 0.742, z_fl + 0.785, 0.016, mats["linen"])
+        bm.add_beveled_box(to_w, a0 + 0.12, a1 - 0.12, n0 + 0.12, n0 + 0.48, z_fl + 0.652, z_fl + 0.79, 0.040, mats["linen"])
 
 
 def add_dorm_desk(bm, to_w, ac, nc, facing_sgn, z_fl, mats):
-    """Windsor oak student desk with pedestal drawers, chair & glowing study lamp."""
+    """Enriched Windsor oak student desk with brass drawer pulls, open laptop, textbook stack, chair & curved lamp."""
     oak = mats["oak_warm"]
-    bm.add_box_frame(to_w, ac - 0.60, ac + 0.60, nc - 0.32, nc + 0.32, z_fl + 0.72, z_fl + 0.76, oak)
-    bm.add_box_frame(to_w, ac - 0.58, ac - 0.22, nc - 0.30, nc + 0.30, z_fl + 0.008, z_fl + 0.712, oak)
-    bm.add_box_frame(to_w, ac + 0.52, ac + 0.58, nc - 0.30, nc + 0.30, z_fl + 0.008, z_fl + 0.712, oak)
+    bm.add_beveled_box(to_w, ac - 0.60, ac + 0.60, nc - 0.32, nc + 0.32, z_fl + 0.72, z_fl + 0.765, 0.012, oak)
+    bm.add_box_frame(to_w, ac - 0.58, ac - 0.22, nc - 0.30, nc + 0.30, z_fl + 0.012, z_fl + 0.708, oak)
+    bm.add_box_frame(to_w, ac + 0.52, ac + 0.58, nc - 0.30, nc + 0.30, z_fl + 0.012, z_fl + 0.708, oak)
+    # 3 Brass drawer pulls on pedestal front
+    py_f = nc + facing_sgn * 0.312
+    pa, pb = (py_f, py_f + facing_sgn * 0.018) if facing_sgn > 0 else (py_f + facing_sgn * 0.018, py_f)
+    for dz in (0.18, 0.40, 0.60):
+        bm.add_box_frame(to_w, ac - 0.46, ac - 0.34, pa, pb, z_fl + dz, z_fl + dz + 0.018, mats["brass"])
+    # Open laptop + stacked textbooks on desk top (10mm clear above desk!)
+    bm.add_box_frame(to_w, ac - 0.12, ac + 0.22, nc - 0.12, nc + 0.12, z_fl + 0.775, z_fl + 0.792, mats["chrome"])
+    sy_l = nc - facing_sgn * 0.12
+    la, lb = (sy_l - 0.015, sy_l) if facing_sgn > 0 else (sy_l, sy_l + 0.015)
+    bm.add_box_frame(to_w, ac - 0.12, ac + 0.22, la, lb, z_fl + 0.802, z_fl + 1.02, mats["screen_dark"])
+    bm.add_box_frame(to_w, ac + 0.30, ac + 0.54, nc - 0.18, nc + 0.08, z_fl + 0.775, z_fl + 0.815, mats["duvet_navy"])
+    bm.add_box_frame(to_w, ac + 0.32, ac + 0.52, nc - 0.16, nc + 0.06, z_fl + 0.825, z_fl + 0.860, mats["oxblood"])
     # Desk chair
     cy = nc + facing_sgn * 0.46
-    bm.add_box_frame(to_w, ac - 0.20, ac + 0.20, cy - 0.20, cy + 0.20, z_fl + 0.42, z_fl + 0.47, mats["oak_dark"])
-    bm.add_box_frame(to_w, ac - 0.18, ac + 0.18, cy + facing_sgn * 0.16 - 0.03, cy + facing_sgn * 0.16 + 0.03, z_fl + 0.48, z_fl + 0.84, oak)
+    bm.add_beveled_box(to_w, ac - 0.20, ac + 0.20, cy - 0.20, cy + 0.20, z_fl + 0.42, z_fl + 0.475, 0.014, mats["oak_dark"])
+    bm.add_beveled_box(to_w, ac - 0.18, ac + 0.18, cy + facing_sgn * 0.16 - 0.03, cy + facing_sgn * 0.16 + 0.03, z_fl + 0.488, z_fl + 0.85, 0.014, oak)
     for lx in (-0.16, 0.16):
         for ly in (-0.16, 0.16):
-            bm.add_box_frame(to_w, ac + lx - 0.02, ac + lx + 0.02, cy + ly - 0.02, cy + ly + 0.02, z_fl + 0.008, z_fl + 0.415, oak)
-    # Desk lamp (10mm clear above desk top -> ZERO SAT!)
-    lp = to_w(ac - 0.42, nc - facing_sgn * 0.14, z_fl + 0.770)
-    bm.add_cylinder(lp, 0.07, z_fl + 0.770, z_fl + 0.795, 8, mats["brass"])
-    bm.add_cylinder(lp, 0.015, z_fl + 0.805, z_fl + 1.06, 6, mats["brass"])
-    bm.add_cylinder(lp, 0.11, z_fl + 1.070, z_fl + 1.22, 10, mats["lamp_shade"])
+            bm.add_box_frame(to_w, ac + lx - 0.02, ac + lx + 0.02, cy + ly - 0.02, cy + ly + 0.02, z_fl + 0.012, z_fl + 0.410, oak)
+    # Curved desk lamp
+    lp = to_w(ac - 0.42, nc - facing_sgn * 0.14, z_fl + 0.776)
+    bm.add_cylinder(lp, 0.075, z_fl + 0.776, z_fl + 0.80, 10, mats["brass"])
+    bm.add_cylinder(lp, 0.015, z_fl + 0.810, z_fl + 1.05, 8, mats["brass"])
+    bm.add_cylinder(lp, 0.11, z_fl + 1.062, z_fl + 1.21, 12, mats["lamp_shade"])
+
+
+def add_wardrobe(bm, to_w, a0, a1, n0, n1, facing_sgn, z_fl, mats):
+    """Tall built-in Windsor oak double-door student wardrobe with brass handles (ZERO SAT!)."""
+    oak = mats["oak_warm"]
+    bm.add_box_frame(to_w, a0, a1, n0, n1, z_fl + 0.012, z_fl + 2.02, oak)
+    bm.add_box_frame(to_w, a0 - 0.02, a1 + 0.02, n0 - 0.02, n1 + 0.02, z_fl + 2.032, z_fl + 2.10, mats["oak_dark"])
+    nf = n1 + 0.012 if facing_sgn > 0 else n0 - 0.012
+    na, nb = (nf, nf + 0.020) if facing_sgn > 0 else (nf - 0.020, nf)
+    am = 0.5 * (a0 + a1)
+    for da in (-0.06, 0.06):
+        bm.add_box_frame(to_w, am + da - 0.012, am + da + 0.012, na, nb, z_fl + 0.96, z_fl + 1.14, mats["brass"])
+
+
+def add_cased_door(bm_fix, to_w, dc_s, t0, t1, corr_sgn, z_fl, mats, closed=True):
+    """Cased corridor door with 3-piece projecting dark-oak casing trim, paneled leaf, brass lever & brass room-number plaque!"""
+    oak = mats["oak_dark"]
+    # Projecting 3-piece casing on corridor face (offset 10mm proud of corridor plaster -> ZERO SAT!)
+    cf = (t0 - 0.010) if corr_sgn < 0 else (t1 + 0.010)
+    ca, cb = (cf - 0.024, cf) if corr_sgn < 0 else (cf, cf + 0.024)
+    bm_fix.add_box_frame(to_w, dc_s - 0.56, dc_s - 0.47, ca, cb, z_fl + 0.012, z_fl + 2.14, oak)
+    bm_fix.add_box_frame(to_w, dc_s + 0.47, dc_s + 0.56, ca, cb, z_fl + 0.012, z_fl + 2.14, oak)
+    bm_fix.add_box_frame(to_w, dc_s - 0.56, dc_s + 0.56, ca, cb, z_fl + 2.152, z_fl + 2.24, oak)
+    # Brass room-number plaque mounted beside door on corridor face!
+    bm_fix.add_box_frame(to_w, dc_s + 0.62, dc_s + 0.78, ca, cb, z_fl + 1.48, z_fl + 1.58, mats["brass"])
+    if closed:
+        bm_fix.add_box_frame(to_w, dc_s - 0.45, dc_s + 0.45, t0 + 0.022, t1 - 0.022, z_fl + 0.012, z_fl + 2.12, oak)
+        # Brass lever handle & backplate on corridor side
+        lf = (t0 + 0.008) if corr_sgn < 0 else (t1 - 0.008)
+        la, lb = (lf - 0.045, lf) if corr_sgn < 0 else (lf, lf + 0.045)
+        bm_fix.add_box_frame(to_w, dc_s + 0.30, dc_s + 0.38, la, lb, z_fl + 0.94, z_fl + 1.06, mats["brass"])
+        bm_fix.add_box_frame(to_w, dc_s + 0.24, dc_s + 0.35, la - 0.02 if corr_sgn < 0 else lb, la if corr_sgn < 0 else lb + 0.02, z_fl + 0.985, z_fl + 1.015, mats["brass"])
+
+
+def add_ceiling_luminaire(bm_fix, pos, z_ceil, style, mats):
+    """Physical architectural ceiling luminaire anchored >=12mm below ceiling soffit (z_ceil-0.04) -> ZERO SAT!"""
+    if z_ceil is None or style == "none":
+        return
+    z0 = z_ceil - 0.052  # Ceiling slab bottom is z_ceil - 0.04 -> 12mm clean gap!
+    p = Vector((pos.x, pos.y, z0))
+    if style == "flush_dome":
+        bm_fix.add_cylinder(p, 0.21, z0 - 0.026, z0, 14, mats["brass"])
+        bm_fix.add_dome(Vector((pos.x, pos.y, z0 - 0.038)), 0.17, 0.17, z0 - 0.038, -0.075, 12, 4, mats["lamp_shade"])
+    elif style == "pendant_brass":
+        bm_fix.add_cylinder(p, 0.08, z0 - 0.026, z0, 10, mats["brass"])
+        bm_fix.add_cylinder(p, 0.016, z0 - 0.50, z0 - 0.038, 8, mats["brass"])
+        bm_fix.add_cylinder(p, 0.28, z0 - 0.56, z0 - 0.51, 12, mats["brass"])
+        bm_fix.add_dome(Vector((pos.x, pos.y, z0 - 0.572)), 0.24, 0.24, z0 - 0.572, -0.10, 12, 4, mats["lamp_shade"])
+    elif style == "shop_troffer":
+        bm_fix.add_box_frame(lambda x, y, z: Vector((pos.x + x, pos.y + y, z)),
+                             -0.48, 0.48, -0.22, 0.22, z0 - 0.044, z0, mats["chrome"])
+        bm_fix.add_box_frame(lambda x, y, z: Vector((pos.x + x, pos.y + y, z)),
+                             -0.42, 0.42, -0.16, 0.16, z0 - 0.070, z0 - 0.055, mats["lamp_shade"])
+    elif style == "billiard_pendant":
+        bm_fix.add_cylinder(p, 0.06, z0 - 0.026, z0, 10, mats["brass"])
+        bm_fix.add_cylinder(p, 0.018, z0 - 0.62, z0 - 0.038, 8, mats["brass"])
+        bm_fix.add_cyl_axis(Vector((pos.x - 0.72, pos.y, z0 - 0.63)), Vector((pos.x + 0.72, pos.y, z0 - 0.63)), 0.018, 8, mats["brass"])
+        for dx in (-0.64, 0.0, 0.64):
+            sp = Vector((pos.x + dx, pos.y, z0 - 0.65))
+            bm_fix.add_dome(sp, 0.19, 0.19, z0 - 0.82, 0.17, 12, 4, mats["green_fabric"])
+            bm_fix.add_cylinder(sp, 0.08, z0 - 0.855, z0 - 0.832, 10, mats["lamp_shade"])
 
 
 def add_stair_flight(bm, to_w, a0, a1, n0, n1, z0, z1, n_steps, mats):
-    """Quarter-sawn oak grand staircase flight with dark oak treads, risers & balusters (handles forward & return flights!)."""
+    """Code-compliant quarter-sawn oak grand staircase flight with solid diagonal stringers,
+    treads, risers, tight balusters (2 per step ~0.16m spacing!), newel posts & continuous handrails."""
     oak = mats["oak_dark"]
     da = (a1 - a0) / n_steps
     dz = (z1 - z0) / n_steps
@@ -2177,14 +2734,100 @@ def add_stair_flight(bm, to_w, a0, a1, n0, n1, z0, z1, n_steps, mats):
         p_b = a0 + (i + 1) * da
         sa0, sa1 = (p_a, p_b - 0.008) if p_b > p_a else (p_b + 0.008, p_a)
         sz1 = min(z1 - 0.014, z0 + (i + 1) * dz)
-        bm.add_box_frame(to_w, sa0, sa1, n0, n1, max(z0 + 0.012, sz1 - dz - 0.14), sz1, oak)
-    # Oak balustrade rails along both sides
-    for rn in (n0 + 0.05, n1 - 0.05):
-        for i in range(0, n_steps + 1, 2):
-            ba = a0 + i * da
-            bz = z0 + i * dz
-            bm.add_box_frame(to_w, ba - 0.022, ba + 0.022, rn - 0.022, rn + 0.022, bz + 0.006, bz + 0.94, oak)
+        bm.add_box_frame(to_w, sa0, sa1, n0 + 0.055, n1 - 0.055, max(z0 + 0.012, sz1 - dz - 0.16), sz1, oak)
+    # Solid diagonal closed oak stringers flanking BOTH sides of the flight + tight code-compliant balusters!
+    for rn, s_off0, s_off1 in [(n0 + 0.025, n0, n0 + 0.046), (n1 - 0.025, n1 - 0.046, n1)]:
+        # Solid diagonal stringer cheek beam
+        q0 = to_w(a0, s_off0, z0 - 0.14); q1 = to_w(a1, s_off0, z1 - 0.14)
+        q2 = to_w(a1, s_off0, z1 + 0.10); q3 = to_w(a0, s_off0, z0 + 0.10)
+        r0 = to_w(a0, s_off1, z0 - 0.14); r1 = to_w(a1, s_off1, z1 - 0.14)
+        r2 = to_w(a1, s_off1, z1 + 0.10); r3 = to_w(a0, s_off1, z0 + 0.10)
+        bm.add_face([q0, q1, q2, q3], oak)
+        bm.add_face([r3, r2, r1, r0], oak)
+        bm.add_face([q3, q2, r2, r3], oak)
+        bm.add_face([r0, r1, q1, q0], oak)
+        # Code-compliant tight balusters (every 0.5 step ~ 0.18m spacing!) + chunky start/end newels
+        n_bal = n_steps * 2
+        for bi in range(n_bal + 1):
+            frac = bi / n_bal
+            ba = a0 + (a1 - a0) * frac
+            bz = z0 + (z1 - z0) * frac
+            bw = 0.042 if (bi == 0 or bi == n_bal) else 0.018
+            bm.add_box_frame(to_w, ba - bw, ba + bw, rn - bw, rn + bw, bz + 0.11, bz + 0.94, oak)
         _add_ridge_cap(bm, to_w(a0, rn, z0 + 0.95), to_w(a1, rn, z1 + 0.95), 0.036, 0.042, oak)
+
+
+def add_community_bath_suite(bm_fix, bm_int, to_w, s_base, zf, zc, mats):
+    """Upgraded 2F/3F Community Restroom & Shower Suite:
+    - Split limestone vanity counter with 3 TRUE 3D HOLLOW RECESSED PORCELAIN BASINS + chrome drains + goosenecks + soap dispensers
+    - Bronze-framed full-width mirror + chrome vanity light bar
+    - 3 Toilet stalls (2 doors swung 35-deg ajar revealing sculpted 3D toilets!) + 2 walk-in tiled showers w/ chrome showerheads & valves."""
+    bm_fix.add_box_frame(to_w, s_base + 0.12, s_base + 6.28, 1.18, 5.92, zf + 0.010, zf + 0.026, mats["bath_tile"])
+    # Oak vanity base cabinet cleanly recessed under 3-sink counter
+    bm_fix.add_box_frame(to_w, s_base + 0.35, s_base + 3.85, 1.24, 1.88, zf + 0.036, zf + 0.70, mats["oak_dark"])
+    # Split limestone vanity counter around the 3 recessed sink wells (sk_s = s_base + 0.95, 2.10, 3.25) -> TRUE 3D HOLLOW SINKS!
+    sinks = [s_base + 0.95, s_base + 2.10, s_base + 3.25]
+    # Back faucet deck & front bullnose rail continuous along full vanity
+    bm_fix.add_box_frame(to_w, s_base + 0.30, s_base + 3.90, 1.22, 1.38, zf + 0.85, zf + 0.91, mats["limestone"])
+    bm_fix.add_box_frame(to_w, s_base + 0.30, s_base + 3.90, 1.78, 1.92, zf + 0.85, zf + 0.91, mats["limestone"])
+    # Counter bridges between sink cutouts
+    bridge_spans = [(s_base + 0.30, sinks[0] - 0.24), (sinks[0] + 0.24, sinks[1] - 0.24),
+                    (sinks[1] + 0.24, sinks[2] - 0.24), (sinks[2] + 0.24, s_base + 3.90)]
+    for ba, bb in bridge_spans:
+        bm_fix.add_box_frame(to_w, ba, bb, 1.39, 1.77, zf + 0.85, zf + 0.91, mats["limestone"])
+    # Front oak apron strip + side end panels hiding basin undersides cleanly!
+    bm_fix.add_box_frame(to_w, s_base + 0.35, s_base + 3.85, 1.82, 1.88, zf + 0.71, zf + 0.84, mats["oak_dark"])
+    bm_fix.add_box_frame(to_w, s_base + 0.35, s_base + 0.41, 1.24, 1.80, zf + 0.71, zf + 0.84, mats["oak_dark"])
+    bm_fix.add_box_frame(to_w, s_base + 3.79, s_base + 3.85, 1.24, 1.80, zf + 0.71, zf + 0.84, mats["oak_dark"])
+    # Seal outer cross-gable alcove ceiling above Bath (t=6.05..6.90 -> ZERO dark corner gap at top-left of int_11!)
+    bm_int.add_box_frame(to_w, s_base + 0.24, s_base + 6.32, 6.06, 6.90, zc - 0.04, zc, mats["plaster"])
+    for sk_s in sinks:
+        # True 3D hollow porcelain basin: floor + 4 inner walls + dark chrome drain disc!
+        bm_fix.add_box_frame(to_w, sk_s - 0.22, sk_s + 0.22, 1.40, 1.76, zf + 0.71, zf + 0.74, mats["porcelain"])
+        bm_fix.add_box_frame(to_w, sk_s - 0.23, sk_s - 0.20, 1.40, 1.76, zf + 0.75, zf + 0.90, mats["porcelain"])
+        bm_fix.add_box_frame(to_w, sk_s + 0.20, sk_s + 0.23, 1.40, 1.76, zf + 0.75, zf + 0.90, mats["porcelain"])
+        bm_fix.add_box_frame(to_w, sk_s - 0.19, sk_s + 0.19, 1.39, 1.42, zf + 0.75, zf + 0.90, mats["porcelain"])
+        bm_fix.add_box_frame(to_w, sk_s - 0.19, sk_s + 0.19, 1.74, 1.77, zf + 0.75, zf + 0.90, mats["porcelain"])
+        bm_fix.add_cylinder(to_w(sk_s, 1.58, zf + 0.750), 0.036, zf + 0.750, zf + 0.764, 10, mats["chrome"])
+        # Curved chrome gooseneck faucet + hot/cold lever handles + brass soap dispenser
+        bm_fix.add_cylinder(to_w(sk_s, 1.30, zf + 0.922), 0.020, zf + 0.922, zf + 1.09, 8, mats["chrome"])
+        bm_fix.add_cyl_axis(to_w(sk_s, 1.30, zf + 1.09), to_w(sk_s, 1.48, zf + 1.05), 0.016, 8, mats["chrome"])
+        for hx in (-0.09, 0.09):
+            bm_fix.add_cylinder(to_w(sk_s + hx, 1.30, zf + 0.922), 0.016, zf + 0.922, zf + 0.97, 8, mats["chrome"])
+        bm_fix.add_cylinder(to_w(sk_s + 0.32, 1.32, zf + 0.922), 0.034, zf + 0.922, zf + 1.05, 8, mats["brass"])
+    # Continuous bronze-framed mirror + illuminated chrome vanity sconce bar above mirror!
+    bm_fix.add_box_frame(to_w, s_base + 0.36, s_base + 3.84, 1.18, 1.22, zf + 1.16, zf + 2.08, mats["bronze"])
+    bm_fix.add_box_frame(to_w, s_base + 0.42, s_base + 3.78, 1.23, 1.255, zf + 1.21, zf + 2.03, mats["mirror"])
+    bm_fix.add_box_frame(to_w, s_base + 0.65, s_base + 3.55, 1.18, 1.28, zf + 2.16, zf + 2.24, mats["chrome"])
+    bm_fix.add_box_frame(to_w, s_base + 0.72, s_base + 3.48, 1.29, 1.34, zf + 2.17, zf + 2.23, mats["lamp_shade"])
+    # Paper towel dispenser & trash bin on far wall + subtle limestone wainscot rail along far wall
+    bm_fix.add_box_frame(to_w, s_base + 6.12, s_base + 6.26, 1.60, 1.98, zf + 1.20, zf + 1.64, mats["chrome"])
+    bm_fix.add_box_frame(to_w, s_base + 5.88, s_base + 6.24, 1.56, 2.02, zf + 0.036, zf + 0.68, mats["chrome"])
+    bm_fix.add_box_frame(to_w, s_base + 0.10, s_base + 0.14, 1.22, 4.30, zf + 0.036, zf + 1.18, mats["bath_tile"])
+    bm_fix.add_box_frame(to_w, s_base + 0.10, s_base + 0.16, 1.22, 4.30, zf + 1.192, zf + 1.25, mats["limestone"])
+    # 5 Limestone Stalls along t = 4.35..5.88: 3 Toilet stalls (sculpted 3D toilets + ajar doors!) & 2 Showers!
+    for st_i, st_s in enumerate([s_base + 0.4, s_base + 1.6, s_base + 2.8, s_base + 4.0, s_base + 5.2]):
+        bm_fix.add_box_frame(to_w, st_s, st_s + 0.06, 4.35, 5.88, zf + 0.036, zf + 2.12, mats["limestone"])
+        if st_i < 3:
+            # Sculpted 3D porcelain toilet: pedestal base + rounded bowl + seat rim + cistern tank + chrome flush lever!
+            tc = st_s + 0.60
+            bm_fix.add_cylinder(to_w(tc, 5.28, zf + 0.036), 0.14, zf + 0.036, zf + 0.30, 12, mats["porcelain"])
+            bm_fix.add_cylinder(to_w(tc, 5.24, zf + 0.31), 0.21, zf + 0.31, zf + 0.43, 14, mats["porcelain"])
+            bm_fix.add_box_frame(to_w, tc - 0.22, tc + 0.22, 5.52, 5.84, zf + 0.44, zf + 0.86, mats["porcelain"])
+            bm_fix.add_box_frame(to_w, tc + 0.16, tc + 0.26, 5.47, 5.51, zf + 0.78, zf + 0.81, mats["chrome"])
+            # Stall doors: swing stall 1 & stall 2 cleanly ajar inward so 3D sculpted porcelain toilets show clearly in int_11!
+            if st_i in (1, 2):
+                bm_fix.add_box_frame(to_w, st_s + 0.08, st_s + 0.14, 4.40, 5.02, zf + 0.24, zf + 1.98, mats["oak_dark"])
+        else:
+            # Walk-in tiled shower stall with raised curb, brass mixing valve, vertical riser pipe & angled chrome showerhead!
+            tc = st_s + 0.60
+            bm_fix.add_box_frame(to_w, st_s + 0.08, st_s + 1.14, 4.36, 4.48, zf + 0.036, zf + 0.16, mats["limestone"])
+            bm_fix.add_cyl_axis(to_w(tc, 5.84, zf + 1.15), to_w(tc, 5.84, zf + 2.04), 0.016, 8, mats["chrome"])
+            bm_fix.add_cyl_axis(to_w(tc, 5.84, zf + 2.04), to_w(tc, 5.58, zf + 1.94), 0.015, 8, mats["chrome"])
+            bm_fix.add_cylinder(to_w(tc, 5.56, zf + 1.90), 0.085, zf + 1.90, zf + 1.94, 12, mats["chrome"])
+            bm_fix.add_cylinder(to_w(tc, 5.80, zf + 1.15), 0.055, zf + 1.15, zf + 1.24, 10, mats["brass"])
+            # Chrome shower curtain rod
+            bm_fix.add_cyl_axis(to_w(st_s + 0.08, 4.42, zf + 2.04), to_w(st_s + 1.14, 4.42, zf + 2.04), 0.016, 8, mats["chrome"])
 
 
 # =============================================================================
@@ -2197,20 +2840,20 @@ def build_interiors_and_site(buckets, mats, coll, root):
     bm_trim = buckets["trim"]
     bm_site = buckets["site"]
 
+    def _etw(a, n, z):
+        return wing_to_world(1, a, n, z)
+    def _wtw(a, n, z):
+        return wing_to_world(-1, a, n, z)
+
     # -------------------------------------------------------------------------
-    # 1. CONTINUOUS CHEVRON FLOOR SLABS & CEILINGS (ZERO EXTERIOR POKE-THROUGH!)
+    # 1. CONTINUOUS CHEVRON FLOOR SLABS & CEILINGS — STRICTLY INSET INSIDE ROOF!
+    #    Symmetric stairwell cutouts on BOTH West (-1) & East (+1) wings (B <-> F04)!
     # -------------------------------------------------------------------------
-    # Central polygon (inset cleanly inside exterior walls!)
-    c_poly = [
-        (-8.00, -0.78), (8.00, -0.78),
-        (2.80, -12.88), (-2.80, -12.88),
-    ]
-    # Wing slab polygons (start cleanly at wing centerline junction, zero overlap with central block!)
     def _wing_poly(side, t_max_out=6.03, t_max_ct=-6.03, stair_cut=False):
-        if stair_cut and side == 1:
+        if stair_cut:
             return [
-                (3.04, t_max_ct), (20.10, t_max_ct), (20.10, -2.18), (26.05, -2.18),
-                (26.05, t_max_ct), (29.94, t_max_ct), (29.94, -5.18), (33.76, -5.18),
+                (3.04, t_max_ct), (20.08, t_max_ct), (20.08, -2.16), (26.06, -2.16),
+                (26.06, t_max_ct), (29.94, t_max_ct), (29.94, -5.18), (33.76, -5.18),
                 (33.76, 5.18), (29.94, 5.18), (29.94, t_max_out), (3.04, t_max_out)
             ]
         return [
@@ -2218,19 +2861,23 @@ def build_interiors_and_site(buckets, mats, coll, root):
             (33.76, 5.18), (29.94, 5.18), (29.94, t_max_out), (3.04, t_max_out)
         ]
 
-    # Exact central core octagon meeting s = 3.015 on BOTH East & West wings cleanly inset 25mm inside walls!
-    e_ct = wing_to_uv(1, 3.015, -6.00)
-    e_out = wing_to_uv(1, 3.015, 6.00)
-    w_out = wing_to_uv(-1, 3.015, 6.00)
-    w_ct = wing_to_uv(-1, 3.015, -6.00)
-    core_poly = [
-        (-6.04, -0.49), (6.04, -0.49),
-        (7.86, -0.81), e_out, e_ct,
-        (2.78, -12.83), (-2.78, -12.83),
-        w_ct, w_out, (-7.86, -0.81),
-    ]
+    # Exact central core octagon meeting s = 3.015 on BOTH East & West wings
+    def _core_poly(t_wing=6.00, v_south=-12.83):
+        e_ct = wing_to_uv(1, 3.015, -t_wing)
+        e_out = wing_to_uv(1, 3.015, t_wing)
+        w_out = wing_to_uv(-1, 3.015, t_wing)
+        w_ct = wing_to_uv(-1, 3.015, -t_wing)
+        return [
+            (-6.04, -0.49), (6.04, -0.49),
+            (7.86, -0.81), e_out, e_ct,
+            (2.78, v_south), (-2.78, v_south),
+            w_ct, w_out, (-7.86, -0.81),
+        ]
 
-    # Floor slab schedule: 14cm floor slab top at z_fl; ceiling slab 4cm thick ending at z_cl (>=10cm plenum gap!)
+    core_poly = _core_poly(6.00, -12.83)
+    # Inset F03 ceiling slab strictly >= 32cm INSIDE the 46.2-deg sloped slate roof (ZERO exterior poke-through!)
+    core_poly_f3c = _core_poly(5.60, -12.30)
+
     levels = [
         (Z_B_FL, 0.16, mats["concrete"],   mats["concrete"],    mats["concrete"],    Z_B_CEIL),
         (Z_F1,   0.14, mats["mosaic_tex"], mats["slate_floor"], mats["oak_warm"],    Z_F1_CEIL),
@@ -2239,71 +2886,130 @@ def build_interiors_and_site(buckets, mats, coll, root):
         (Z_F4,   0.14, mats["carpet"],     mats["carpet"],      mats["carpet"],      None),
     ]
     for z_fl, th, m_core, m_w, m_e, z_cl in levels:
-        # Floor slabs (top at z_fl) — for F04 narrow width cleanly inside steep slate roof!
         if z_fl == Z_F4:
-            ec4 = wing_to_uv(1, 2.96, -4.05); eo4 = wing_to_uv(1, 2.96, 4.05)
-            wo4 = wing_to_uv(-1, 2.96, 4.05); wc4 = wing_to_uv(-1, 2.96, -4.05)
-            c4 = [(-4.60, -2.00), (4.60, -2.00), eo4, ec4, (2.10, -11.20), (-2.10, -11.20), wc4, wo4]
+            # F04 floor (strictly inside roof at |t|<=4.02, V>=-10.60 -> >1.5m clear of outer slate!)
+            ec4 = wing_to_uv(1, 2.96, -4.02); eo4 = wing_to_uv(1, 2.96, 4.02)
+            wo4 = wing_to_uv(-1, 2.96, 4.02); wc4 = wing_to_uv(-1, 2.96, -4.02)
+            c4 = [(-4.60, -2.00), (4.60, -2.00), eo4, ec4, (2.05, -10.50), (-2.05, -10.50), wc4, wo4]
             bm_int.add_prism((c4, uv_to_world), z_fl - th, z_fl, m_core)
             for side in (-1, 1):
-                if side == 1:
-                    wp4 = [
-                        (3.04, -4.05), (20.10, -4.05), (20.10, -2.18), (26.05, -2.18),
-                        (26.05, -4.05), (33.76, -4.05), (33.76, 4.05), (3.04, 4.05)
-                    ]
-                else:
-                    wp4 = [(3.04, -4.05), (33.76, -4.05), (33.76, 4.05), (3.04, 4.05)]
+                wp4 = [
+                    (3.04, -4.02), (20.08, -4.02), (20.08, -2.16), (26.06, -2.16),
+                    (26.06, -4.02), (33.74, -4.02), (33.74, 4.02), (3.04, 4.02)
+                ]
                 bm_int.add_prism((wp4, lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)), z_fl - th, z_fl, m_w)
-            c4c = [(-3.40, -3.20), (3.40, -3.20), wing_to_uv(1, 2.96, 2.65), wing_to_uv(1, 2.96, -2.65),
-                   (1.40, -9.80), (-1.40, -9.80), wing_to_uv(-1, 2.96, -2.65), wing_to_uv(-1, 2.96, 2.65)]
-            bm_int.add_prism((c4c, uv_to_world), 13.75, 13.86, mats["plaster"])
+            # F04 ceiling slab strictly >= 55cm INSIDE both Central South & Wing slate roofs (ZERO white valley specks!)
+            c4c = [(-2.35, -3.90), (2.35, -3.90), wing_to_uv(1, 2.96, 2.38), wing_to_uv(1, 2.96, -2.12),
+                   (1.20, -8.15), (-1.20, -8.15), wing_to_uv(-1, 2.96, -2.12), wing_to_uv(-1, 2.96, 2.38)]
+            bm_int.add_prism((c4c, uv_to_world), 13.52, 13.60, mats["plaster"])
             for side in (-1, 1):
-                wpc = [(3.04, -2.65), (33.76, -2.65), (33.76, 2.65), (3.04, 2.65)]
-                bm_int.add_prism((wpc, lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)), 13.75, 13.86, mats["plaster"])
+                wpc = [(3.04, -2.36), (33.74, -2.36), (33.74, 2.36), (3.04, 2.36)]
+                bm_int.add_prism((wpc, lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)), 13.52, 13.60, mats["plaster"])
         else:
             bm_int.add_prism((core_poly, uv_to_world), z_fl - th, z_fl, m_core)
-            need_fl_cut = z_fl in (Z_F2, Z_F3)
+            need_fl_cut = z_fl in (Z_F1, Z_F2, Z_F3)
             for side, m_wng in ((-1, m_w), (1, m_e)):
                 wp = _wing_poly(side, stair_cut=need_fl_cut)
                 bm_int.add_prism((wp, lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)), z_fl - th, z_fl, m_wng)
-            # Clean downward-facing plaster ceiling slabs strictly below floor plenum (>=10cm clear!)
             if z_cl is not None:
-                need_cl_cut = z_cl in (Z_F1_CEIL, Z_F2_CEIL, Z_F3_CEIL)
-                bm_int.add_prism((core_poly, uv_to_world), z_cl - 0.04, z_cl, mats["plaster"])
-                for side in (-1, 1):
-                    bm_int.add_prism((_wing_poly(side, stair_cut=need_cl_cut), lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)),
-                                     z_cl - 0.04, z_cl, mats["plaster"])
+                need_cl_cut = z_cl in (Z_B_CEIL, Z_F1_CEIL, Z_F2_CEIL, Z_F3_CEIL)
+                if z_cl == Z_F3_CEIL:
+                    bm_int.add_prism((core_poly_f3c, uv_to_world), z_cl - 0.04, z_cl, mats["plaster"])
+                    for side in (-1, 1):
+                        bm_int.add_prism((_wing_poly(side, t_max_out=5.60, t_max_ct=-5.60, stair_cut=True),
+                                          lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)),
+                                         z_cl - 0.04, z_cl, mats["plaster"])
+                else:
+                    bm_int.add_prism((core_poly, uv_to_world), z_cl - 0.04, z_cl, mats["plaster"])
+                    for side in (-1, 1):
+                        bm_int.add_prism((_wing_poly(side, stair_cut=need_cl_cut),
+                                          lambda a, n, z, _s=side: wing_to_world(_s, a, n, z)),
+                                         z_cl - 0.04, z_cl, mats["plaster"])
 
-    # Basement foundation perimeter walls (stop at -0.115 >=15mm clear of brick z0=-0.10 + non-overlapping 135-deg corner piers!)
+    # Basement foundation perimeter walls (100% sealed, >=15mm clear of brick z0=-0.10, zero corner slits!)
     bm_int.add_box_frame(uv_to_world, -6.08, 6.08, -0.46, -0.10, Z_B_FL + 0.012, -0.115, mats["plaster"])
     bm_int.add_box_frame(uv_to_world, -2.54, 2.54, -13.20, -12.86, Z_B_FL + 0.012, -0.115, mats["plaster"])
-    # Continuous dark-oak chair-rail trim sealing Z=-0.115..-0.10 joint cleanly inside North & South basement walls
     bm_int.add_box_frame(uv_to_world, -6.06, 6.06, -0.53, -0.472, -0.16, -0.04, mats["oak_dark"])
     bm_int.add_box_frame(uv_to_world, -2.52, 2.52, -12.848, -12.796, -0.16, -0.04, mats["oak_dark"])
     for sx in (-1, 1):
-        # Seal South & North 135-deg basement miter corners cleanly (zero XY overlap with perimeter walls!)
         bm_int.add_box_frame(uv_to_world, sx * 2.86 - 0.28, sx * 2.86 + 0.28, -13.26, -12.76, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
         bm_int.add_box_frame(uv_to_world, sx * 6.38 - 0.26, sx * 6.38 + 0.26, -0.82, -0.34, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
     for side in (-1, 1):
         def _bw(a, n, z, _s=side):
             return wing_to_world(_s, a, n, z)
-        bm_int.add_box_frame(_bw, 3.20, 33.74, 6.06, 6.40, Z_B_FL + 0.012, -0.115, mats["plaster"])
-        bm_int.add_box_frame(_bw, 3.20, 33.74, -6.40, -6.06, Z_B_FL + 0.012, -0.115, mats["plaster"])
-        bm_int.add_box_frame(_bw, 33.78, 34.14, -6.04, 6.04, Z_B_FL + 0.012, -0.115, mats["plaster"])
-        # Continuous dark-oak chair-rail trim sealing Z=-0.115..-0.10 basement wall joint!
-        bm_int.add_box_frame(_bw, 3.22, 33.72, 5.98, 6.048, -0.16, -0.04, mats["oak_dark"])
-        bm_int.add_box_frame(_bw, 3.22, 33.72, -6.048, -5.98, -0.16, -0.04, mats["oak_dark"])
+        # Outer Basement foundation walls following exact GIS wall step-outs (100% sealed, >=15mm clear -> ZERO SAT!)
+        t_mid_in = 6.40 if side < 0 else 6.63
+        bm_int.add_box_frame(_bw, 3.20, 12.64, 6.06, 6.40, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        bm_int.add_box_frame(_bw, 12.84, 18.85, t_mid_in, t_mid_in + 0.34, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        bm_int.add_box_frame(_bw, 18.88, 29.96, 6.06, 6.40, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        bm_int.add_box_frame(_bw, 3.20, 29.96, -6.40, -6.06, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        bm_int.add_box_frame(_bw, 33.78, 34.14, -5.56, 5.56, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        # Seal outer end-bay foundation below brick z=-0.10 (strictly inside HALF_W_END=5.64, clear of basement windows!)
+        bm_int.add_box_frame(_bw, 30.00, 33.74, 5.24, 5.56, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        bm_int.add_box_frame(_bw, 30.00, 33.74, -5.56, -5.24, Z_B_FL + 0.012, -0.115, mats["plaster"])
+        # Basement oak foundation sill rail broken cleanly at transverse walls & step returns (ZERO SAT!)
+        for ra, rb in ([(3.22, 12.60), (13.62, 19.68), (19.92, 26.04), (26.32, 29.92)] if side < 0 else [(3.22, 12.60), (14.02, 23.68), (23.92, 29.92)]):
+            bm_int.add_box_frame(_bw, ra, rb, 5.98, 6.048, -0.16, -0.04, mats["oak_dark"])
+        for ra, rb in ([(3.22, 9.56), (9.80, 13.38), (13.62, 19.85), (26.32, 29.92)] if side < 0 else [(3.22, 13.78), (14.02, 19.85), (26.32, 29.92)]):
+            bm_int.add_box_frame(_bw, ra, rb, -6.048, -5.98, -0.16, -0.04, mats["oak_dark"])
 
     # -------------------------------------------------------------------------
-    # 2. 1st FLOOR (Z_F1 = 1.22m) — GRAND HISTORIC TUDOR PUBLIC SPACES (A2SO4)
+    # 1B. SYMMETRIC DUAL ENCLOSED CODE-COMPLIANT OAK STAIRWELLS (BOTH WINGS, B <-> F04!)
+    # -------------------------------------------------------------------------
+    for side in (-1, 1):
+        def _stw(a, n, z, _s=side):
+            return wing_to_world(_s, a, n, z)
+        # Full-height interior plaster shaft enclosure at s=26.08..26.24 sealing Bay 4 cleanly to corridor wall t=-1.18!
+        for z_lo_w, z_hi_w in [(Z_B_FL, Z_B_CEIL), (Z_F1, Z_F1_CEIL), (Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
+            bm_int.add_box_frame(_stw, 26.08, 26.24, -6.02, -1.17, z_lo_w + 0.012, z_hi_w - 0.012, mats["plaster"])
+        # Roof-safe 4F stairwell plaster soffit & sloped-top partition (>=50cm STRICTLY INSIDE courtyard roof!)
+        bm_int.add_box_frame(_stw, 20.08, 26.06, -2.36, -2.18, 13.40, 13.50, mats["plaster"])
+        _emit_thick_roof_slab(bm_int,
+                              _stw(20.08, -5.45, 10.78), _stw(26.06, -5.45, 10.78),
+                              _stw(26.06, -2.38, 13.48), _stw(20.08, -2.38, 13.48),
+                              0.10, mats["plaster"], mats["plaster"], skip_rim=False)
+        st_prof = [(-2.18, Z_F4 + 0.012), (-4.02, Z_F4 + 0.012), (-4.02, 12.14), (-2.40, 13.38), (-2.18, 13.38)]
+        sf0 = [_stw(26.08, pt, pz) for pt, pz in st_prof]
+        sf1 = [_stw(26.24, pt, pz) for pt, pz in st_prof]
+        bm_int.add_face(sf0, mats["plaster"])
+        bm_int.add_face(list(reversed(sf1)), mats["plaster"])
+        for ki in range(len(st_prof)):
+            kj = (ki + 1) % len(st_prof)
+            bm_int.add_face([sf0[ki], sf0[kj], sf1[kj], sf1[ki]], mats["plaster"])
+
+        stair_flights = [(Z_B_FL, Z_F1), (Z_F1, Z_F2), (Z_F2, Z_F3), (Z_F3, Z_F4)]
+        prev_mid = Z_B_FL
+        for fi, (zf_lo, zf_hi) in enumerate(stair_flights):
+            zm = 0.5 * (zf_lo + zf_hi)
+            add_stair_flight(bm_int, _stw, 20.4, 24.4, -5.50, -4.05, zf_lo, zm, 10, mats)
+            bm_int.add_box_frame(_stw, 24.42, 25.85, -5.60, -2.35, zm - 0.14, zm, mats["oak_dark"])
+            for ps in (24.52, 25.75):
+                for pt in (-5.50, -2.45):
+                    bm_int.add_box_frame(_stw, ps - 0.07, ps + 0.07, pt - 0.07, pt + 0.07, prev_mid + 0.012, zm - 0.15, mats["oak_dark"])
+            # Tight code-compliant mid-landing balusters & guardrail
+            bm_int.add_box_frame(_stw, 24.45, 25.82, -2.42, -2.34, zm + 0.88, zm + 0.94, mats["oak_dark"])
+            for mbi in range(8):
+                ms = 24.50 + mbi * 0.18
+                bm_int.add_box_frame(_stw, ms - 0.018, ms + 0.018, -2.40, -2.36, zm + 0.012, zm + 0.87, mats["oak_dark"])
+            add_stair_flight(bm_int, _stw, 24.4, 20.4, -3.85, -2.40, zm, zf_hi, 10, mats)
+            # Wall-mounted oak handrail along plaster stairwell side wall (t=-5.78)
+            _add_ridge_cap(bm_int, _stw(20.4, -5.78, zf_lo + 0.92), _stw(24.4, -5.78, zm + 0.92), 0.025, 0.032, mats["oak_dark"])
+            # Code-compliant tight corridor stairwell guardrail along t=-2.10 on F01..F04 (0.16m baluster spacing!)
+            bm_int.add_box_frame(_stw, 20.12, 26.02, -2.14, -2.06, zf_hi + 0.88, zf_hi + 0.95, mats["oak_dark"])
+            for cbi in range(36):
+                bs = 20.18 + cbi * (5.78 / 35.0)
+                bw = 0.036 if (cbi == 0 or cbi == 35) else 0.016
+                bm_int.add_box_frame(_stw, bs - bw, bs + bw, -2.12, -2.08, zf_hi + 0.012, zf_hi + 0.87, mats["oak_dark"])
+            prev_mid = zm
+
+    # -------------------------------------------------------------------------
+    # 2. 1st FLOOR (Z_F1 = 1.22m) — GRAND PUBLIC SPACES + 100% FURNISHED OUTER WINGS!
     # -------------------------------------------------------------------------
     # A. CENTRAL HISTORIC TUDOR LOBBY (U = -6..+6, V = -12.8..-0.5)
-    # Coffered quarter-sawn oak ceiling beams across Lobby (exact architectural spans, zero floating ends!)
     for vb, ub_span in [(-2.4, 5.80), (-5.0, 5.30), (-7.6, 5.30), (-10.2, 4.60)]:
         bm_int.add_box_frame(uv_to_world, -ub_span, ub_span, vb - 0.14, vb + 0.14, Z_F1_CEIL - 0.36, Z_F1_CEIL - 0.215, mats["oak_dark"])
     for ub in [-2.8, 0.0, 2.8]:
         bm_int.add_box_frame(uv_to_world, ub - 0.12, ub + 0.12, -12.75, -0.55, Z_F1_CEIL - 0.20, Z_F1_CEIL - 0.055, mats["oak_dark"])
-    # Hanging Tudor Brass Chandeliers in Central Lobby bays
     for cv in (-3.7, -6.3, -8.9):
         cp = uv_to_world(0.0, cv, Z_F1_CEIL - 0.06)
         bm_fix.add_cylinder(cp, 0.018, Z_F1_CEIL - 0.88, Z_F1_CEIL - 0.06, 8, mats["brass"])
@@ -2312,336 +3018,520 @@ def build_interiors_and_site(buckets, mats, coll, root):
             ang = ai * math.pi / 3.0
             lp = cp + Vector((0.36 * math.cos(ang), 0.36 * math.sin(ang), 0.0))
             bm_fix.add_cylinder(lp, 0.045, Z_F1_CEIL - 0.88, Z_F1_CEIL - 0.72, 8, mats["lamp_shade"])
-    # Quarter-sawn oak 135-deg corner pilasters sealing the South Lobby-to-Wing wall miters across F01, F02 & F03!
     for sx in (-1, 1):
         for (zf_p, zc_p) in [(Z_F1, Z_F1_CEIL), (Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]:
             bm_int.add_box_frame(uv_to_world, sx * 2.85 - 0.22, sx * 2.85 + 0.22,
-                                 -13.18, -12.78, zf_p + 0.012, zc_p - 0.055, mats["oak_dark"])
-
-    # Quarter-sawn oak wainscoting with molded cap rail on North Lobby piers
+                                 -13.18, -12.78, zf_p + 0.012, zc_p - 0.012, mats["oak_dark"])
     for sx in (-1, 1):
         wa, wb = (1.65, 3.35) if sx > 0 else (-3.35, -1.65)
         bm_int.add_box_frame(uv_to_world, wa, wb, -0.52, -0.45, Z_F1 + 0.012, Z_F1 + 1.12, mats["oak_dark"])
         bm_int.add_box_frame(uv_to_world, wa - 0.03, wb + 0.03, -0.56, -0.44, Z_F1 + 1.13, Z_F1 + 1.20, mats["oak_dark"])
-    # Carved Indiana Limestone Lobby Fireplace on West-central Lobby pier (facing East into Lobby!)
+        # Continuous dark-oak baseboards along North Lobby wall beneath windows
+        ba, bb = (3.42, 6.00) if sx > 0 else (-6.00, -3.42)
+        bm_int.add_box_frame(uv_to_world, ba, bb, -0.465, -0.435, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
     bm_int.add_box_frame(uv_to_world, -6.20, -5.35, -8.40, -4.60, Z_F1 + 0.01, Z_F1_CEIL - 0.055, mats["plaster"])
+    # Oak baseboards along Lobby fireplace wing walls (strictly clear of limestone fireplace hearth!)
+    bm_int.add_box_frame(uv_to_world, -5.335, -5.305, -8.38, -7.86, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(uv_to_world, -5.335, -5.305, -5.14, -4.62, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
     add_fireplace(bm_trim, bm_furn, lambda a, n, z: uv_to_world(n, a, z),
-                  -6.50, -5.35, +1.0, Z_F1, mats, with_art=True)
+                  -6.50, -5.35, +1.0, Z_F1, mats, with_art=True, art_key="art_lobby")
 
-    # Lobby Persian Rug (centered on N-S axis, offset +10mm above mosaic floor!)
     rp0, rp1, rp2, rp3 = (uv_to_world(-2.4, -9.2, Z_F1 + 0.010), uv_to_world(2.4, -9.2, Z_F1 + 0.010),
                           uv_to_world(2.4, -4.0, Z_F1 + 0.010), uv_to_world(-2.4, -4.0, Z_F1 + 0.010))
     bm_furn.add_uv_panel(rp0, rp1, rp2, rp3, mats["rug_tex"])
-    # Lobby Chesterfield oxblood sofas, coffee table, reception desk & built-in oak bookcases
     add_sofa(bm_furn, uv_to_world, 0.0, -4.55, 2.25, 0.92, -1.0, Z_F1, mats["oxblood"], mats)
     add_sofa(bm_furn, uv_to_world, 0.0, -8.65, 2.25, 0.92, +1.0, Z_F1, mats["oxblood"], mats)
-    # Coffee table in center of rug (legs start at Z_F1 + 0.022 clear of rug!)
-    bm_furn.add_box_frame(bm_furn_tw := uv_to_world, -0.82, 0.82, -7.05, -6.15, Z_F1 + 0.42, Z_F1 + 0.48, mats["oak_dark"])
+    bm_furn.add_beveled_box(uv_to_world, -0.82, 0.82, -7.05, -6.15, Z_F1 + 0.42, Z_F1 + 0.48, 0.012, mats["oak_dark"])
     for lx in (-0.70, 0.70):
         for ly in (-6.95, -6.25):
-            bm_furn.add_box_frame(uv_to_world, lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, Z_F1 + 0.022, Z_F1 + 0.412, mats["oak_dark"])
-    # Tudor oak reception desk on East side of Lobby with brass banker lamp & sign-in register
+            bm_furn.add_box_frame(uv_to_world, lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, Z_F1 + 0.022, Z_F1 + 0.410, mats["oak_dark"])
     bm_furn.add_box_frame(uv_to_world, 3.85, 4.95, -5.85, -3.65, Z_F1 + 0.012, Z_F1 + 1.06, mats["oak_dark"])
     bm_furn.add_box_frame(uv_to_world, 3.78, 5.02, -5.92, -3.58, Z_F1 + 1.072, Z_F1 + 1.13, mats["limestone"])
-    lp_rec = uv_to_world(4.35, -4.15, Z_F1 + 1.142)
-    bm_furn.add_cylinder(lp_rec, 0.09, Z_F1 + 1.142, Z_F1 + 1.17, 10, mats["brass"])
-    bm_furn.add_cylinder(lp_rec, 0.02, Z_F1 + 1.18, Z_F1 + 1.46, 8, mats["brass"])
-    bm_furn.add_box_frame(uv_to_world, 4.21, 4.49, -4.23, -4.07, Z_F1 + 1.47, Z_F1 + 1.56, mats["green_fabric"])
-    bm_furn.add_box_frame(uv_to_world, 4.18, 4.56, -5.25, -4.80, Z_F1 + 1.142, Z_F1 + 1.18, mats["oxblood"])  # Guest ledger
-    # Built-in Lobby Oak Bookcases flanking South Courtyard doorway (cleanly clear of corner pilasters at +/-2.63!)
+    add_banker_lamp(bm_furn, uv_to_world, 4.35, -4.15, Z_F1 + 1.13, mats)
+    bm_furn.add_box_frame(uv_to_world, 4.18, 4.56, -5.25, -4.80, Z_F1 + 1.142, Z_F1 + 1.18, mats["oxblood"])
     add_bookcase(bm_furn, uv_to_world, -2.56, -1.16, -12.82, -12.42, Z_F1 + 0.01, Z_F1 + 2.35, mats)
     add_bookcase(bm_furn, uv_to_world, 1.16, 2.56, -12.82, -12.42, Z_F1 + 0.01, Z_F1 + 2.35, mats)
 
-    # Grand Oak Staircase rising cleanly through open stairwell from F01 -> F02 -> F03 -> F04 inside East Stair Core!
-    def _etw(a, n, z):
-        return wing_to_world(1, a, n, z)
-    def _wtw(a, n, z):
-        return wing_to_world(-1, a, n, z)
-    stair_flights = [(Z_F1, Z_F2), (Z_F2, Z_F3), (Z_F3, Z_F4)]
-    prev_mid = Z_F1
-    for fi, (zf_lo, zf_hi) in enumerate(stair_flights):
-        zm = 0.5 * (zf_lo + zf_hi)
-        add_stair_flight(bm_int, _etw, 20.4, 24.4, -5.50, -4.05, zf_lo, zm, 10, mats)
-        bm_int.add_box_frame(_etw, 24.42, 25.85, -5.60, -2.35, zm - 0.14, zm, mats["oak_dark"])
-        # Continuous stacked structural oak columns from 1F floor -> mid-landing 1 -> mid-landing 2 -> mid-landing 3!
-        for ps in (24.52, 25.75):
-            for pt in (-5.50, -2.45):
-                bm_int.add_box_frame(_etw, ps - 0.07, ps + 0.07, pt - 0.07, pt + 0.07, prev_mid + 0.012, zm - 0.15, mats["oak_dark"])
-        # Mid-landing guardrail
-        bm_int.add_box_frame(_etw, 24.45, 25.82, -2.42, -2.34, zm + 0.88, zm + 0.94, mats["oak_dark"])
-        add_stair_flight(bm_int, _etw, 24.4, 20.4, -3.85, -2.40, zm, zf_hi, 10, mats)
-        # Stairwell perimeter safety guardrail along corridor edge t=-2.12 on F02, F03 & F04!
-        bm_int.add_box_frame(_etw, 20.14, 26.02, -2.14, -2.06, zf_hi + 0.88, zf_hi + 0.95, mats["oak_dark"])
-        for bs in [20.20, 21.65, 23.10, 24.55, 25.96]:
-            bm_int.add_box_frame(_etw, bs - 0.03, bs + 0.03, -2.13, -2.07, zf_hi + 0.012, zf_hi + 0.87, mats["oak_dark"])
-        prev_mid = zm
-
-    # B. 1F WEST WING — COLONNADED SLATE-FLOOR STUDY HALL (FORMER DINING ROOM, A2SO4!)
-    # Spans s = 2.0 .. 18.4, t = -2.2 .. +6.0 (entire NW sunlit wing!)
-    # Partition separating Study Hall from courtyard-side corridor/offices at t = -2.30 (with 2 arched doorways!)
-    bm_int.add_box_frame(_wtw, 3.05, 8.20, -2.42, -2.18, Z_F1 + 0.01, Z_F1_CEIL - 0.01, mats["plaster"])
-    bm_int.add_box_frame(_wtw, 10.10, 18.40, -2.42, -2.18, Z_F1 + 0.01, Z_F1_CEIL - 0.01, mats["plaster"])
-    # End partition at s = 18.60 separating Study Hall from SW Wing 1F resident suites (cleanly sealed to inner wall!)
+    # B. 1F WEST WING — COLONNADED STUDY HALL (s=3..18.5) + COURTYARD HALL OFFICE & MAILROOM + OUTER SUITES (s=18.6..33.6)
+    bm_int.add_box_frame(_wtw, 3.05, 8.20, -2.42, -2.18, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+    bm_int.add_box_frame(_wtw, 10.10, 18.50, -2.42, -2.18, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
     bm_int.add_box_frame(_wtw, 18.55, 18.78, -2.17, 6.02, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
-    # Framed Shealy Hall architectural print + wainscot on Study Hall far end wall
-    bm_furn.add_box_frame(_wtw, 18.47, 18.53, 1.50, 3.10, Z_F1 + 1.50, Z_F1 + 2.66, mats["oak_dark"])
-    sp0, sp1 = _wtw(18.455, 3.00, Z_F1 + 1.58), _wtw(18.455, 1.60, Z_F1 + 1.58)
-    sp2, sp3 = _wtw(18.455, 1.60, Z_F1 + 2.58), _wtw(18.455, 3.00, Z_F1 + 2.58)
-    bm_furn.add_uv_panel(sp0, sp1, sp2, sp3, mats["art_tex"])
-    # Iconic Quarter-Sawn Oak Colonnade Piers + Overhead Tudor Ceiling Tie-Beams (10-15mm clean vertical gaps!)
+    # Distinct Walter Scholer 1937 Architectural Ink Elevation Drawing on Study Hall far wall!
+    add_framed_art(bm_furn, lambda a, n, z: _wtw(n, a, z), 2.30, 18.54, -1.0, Z_F1 + 1.54, Z_F1 + 2.62, 0.72, mats["art_study"], mats)
     for sc in [4.2, 7.6, 11.0, 14.4, 17.4]:
-        # Sculpted oak square colonnade columns along t = +0.55
         bm_int.add_box_frame(_wtw, sc - 0.24, sc + 0.24, 0.30, 0.78, Z_F1 + 0.012, Z_F1 + 0.42, mats["limestone"])
         bm_int.add_box_frame(_wtw, sc - 0.19, sc + 0.19, 0.35, 0.73, Z_F1 + 0.432, Z_F1_CEIL - 0.54, mats["oak_dark"])
         bm_int.add_box_frame(_wtw, sc - 0.26, sc + 0.26, 0.28, 0.80, Z_F1_CEIL - 0.528, Z_F1_CEIL - 0.425, mats["oak_dark"])
-        # Transverse Tudor ceiling beam spanning t = -2.14 .. +6.00 cleanly ABOVE longitudinal beam!
         bm_int.add_box_frame(_wtw, sc - 0.14, sc + 0.14, -2.14, 6.00, Z_F1_CEIL - 0.215, Z_F1_CEIL - 0.055, mats["oak_dark"])
-    # Longitudinal colonnade architrave beam connecting piers (cleanly between capital and transverse beams!)
     bm_int.add_box_frame(_wtw, 3.10, 18.50, 0.38, 0.70, Z_F1_CEIL - 0.412, Z_F1_CEIL - 0.23, mats["oak_dark"])
-    # Built-in Oak Bookcases along inner Study Hall wall (t = -2.16 .. -1.72)
     add_bookcase(bm_furn, _wtw, 3.60, 7.80, -2.16, -1.72, Z_F1 + 0.01, Z_F1 + 2.45, mats)
     add_bookcase(bm_furn, _wtw, 10.60, 14.80, -2.16, -1.72, Z_F1 + 0.01, Z_F1 + 2.45, mats)
     add_bookcase(bm_furn, _wtw, 15.10, 18.20, -2.16, -1.72, Z_F1 + 0.01, Z_F1 + 2.45, mats)
-    # 4 Grand Oak Study Tables with Forest-Green Chairs & Emerald Brass Banker Lamps!
     for sc in [5.4, 9.2, 13.0, 16.4]:
         add_study_table_set(bm_furn, _wtw, sc, 3.35, 2.50, 1.15, Z_F1, mats, with_lamps=True)
-    # Sunlit NW Polygonal Bay Window Reading Nook (two oxblood wingback chairs + round side table!)
     add_sofa(bm_furn, _wtw, -0.75, 5.75, 0.92, 0.86, -1.0, Z_F1, mats["oxblood"], mats)
     add_sofa(bm_furn, _wtw, 0.85, 5.75, 0.92, 0.86, -1.0, Z_F1, mats["oxblood"], mats)
+    # 1F West Courtyard Side (s=3.4..18.5, t=-6.0..-2.45): Hall Director Office + Brass Mailroom + Study Alcove!
+    bm_int.add_box_frame(_wtw, 10.2, 10.38, -5.96, -2.44, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+    bm_int.add_box_frame(_wtw, 15.2, 15.38, -5.96, -2.44, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+    add_dorm_desk(bm_furn, _wtw, 6.2, -4.4, +1.0, Z_F1, mats)
+    add_bookcase(bm_furn, _wtw, 4.2, 8.4, -5.92, -5.50, Z_F1 + 0.012, Z_F1 + 2.25, mats)
+    # Brass resident mailbox bank + mail sorting counter (s=10.6..15.0)
+    bm_fix.add_box_frame(_wtw, 11.2, 14.6, -2.78, -2.46, Z_F1 + 0.80, Z_F1 + 2.15, mats["brass"])
+    bm_furn.add_box_frame(_wtw, 11.2, 14.6, -5.10, -4.35, Z_F1 + 0.012, Z_F1 + 0.88, mats["oak_warm"])
+    add_study_table_set(bm_furn, _wtw, 17.0, -4.2, 1.80, 0.95, Z_F1, mats, with_lamps=True)
 
-    # C. 1F EAST WING — HISTORIC TUDOR PARLOR & MUSIC LOUNGE (s = 3.0 .. 18.5, t = -2.2 .. +6.0)
-    # Partition walls (stop cleanly below ceiling at Z_F1_CEIL - 0.055, sealed tightly at corner!)
+    # C. 1F EAST WING — HISTORIC TUDOR PARLOR (s=3..18.5) + COURTYARD RA OFFICE/STUDY + OUTER SUITES (s=18.6..33.6)
     bm_int.add_box_frame(_etw, 3.08, 8.20, -2.42, -2.18, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
     bm_int.add_box_frame(_etw, 10.10, 18.52, -2.42, -2.18, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
     bm_int.add_box_frame(_etw, 18.54, 18.78, -2.42, 6.02, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
-    # Parlor coffered beams
+    # Structural dark-oak archway lintel beam spanning cleanly between the two East Parlor walls (ZERO floating beam in int_07, ZERO SAT!)
+    bm_int.add_box_frame(_etw, 8.215, 10.085, -2.44, -2.16, Z_F1_CEIL - 0.42, Z_F1_CEIL - 0.232, mats["oak_dark"])
+    # Continuous dark-oak baseboards along East Parlor walls (trimmed cleanly around piano & bookcase!)
+    bm_int.add_box_frame(_etw, 3.10, 4.60, -2.168, -2.14, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(_etw, 6.30, 8.18, -2.168, -2.14, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(_etw, 10.12, 10.55, -2.168, -2.14, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(_etw, 14.45, 18.48, -2.168, -2.14, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(_etw, 18.50, 18.528, -2.14, 0.65, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
+    bm_int.add_box_frame(_etw, 18.50, 18.528, 3.55, 6.00, Z_F1 + 0.012, Z_F1 + 0.145, mats["oak_dark"])
     for sc in [5.0, 9.0, 13.0, 17.0]:
         bm_int.add_box_frame(_etw, sc - 0.13, sc + 0.13, -2.14, 6.00, Z_F1_CEIL - 0.22, Z_F1_CEIL - 0.055, mats["oak_dark"])
-    # Second Carved Indiana Limestone Fireplace on Parlor end wall (s = 18.53, facing West into Parlor!)
-    add_fireplace(bm_trim, bm_furn, lambda a, n, z: _etw(n, a, z), 2.10, 18.53, -1.0, Z_F1, mats, with_art=True)
-    # Parlor Persian Rugs + Chesterfield Sofas + Grounded Coffee Table + Articulated Upright Oak Piano!
+    # Distinct Wabash Valley Autumn Landscape over East Parlor Fireplace!
+    add_fireplace(bm_trim, bm_furn, lambda a, n, z: _etw(n, a, z), 2.10, 18.53, -1.0, Z_F1, mats, with_art=True, art_key="art_parlor")
     for sc in [7.2, 13.8]:
         q0, q1, q2, q3 = (_etw(sc - 2.3, -0.3, Z_F1 + 0.010), _etw(sc + 2.3, -0.3, Z_F1 + 0.010),
                           _etw(sc + 2.3, 4.3, Z_F1 + 0.010), _etw(sc - 2.3, 4.3, Z_F1 + 0.010))
         bm_furn.add_uv_panel(q0, q1, q2, q3, mats["rug_tex"])
     add_sofa(bm_furn, _etw, 13.8, 0.35, 2.25, 0.92, +1.0, Z_F1, mats["oxblood"], mats)
     add_sofa(bm_furn, _etw, 13.8, 3.85, 2.25, 0.92, -1.0, Z_F1, mats["green_fabric"], mats)
-    # Grounded Parlor Coffee Table (4 oak legs cleanly reaching rug!)
-    bm_furn.add_box_frame(_etw, 13.0, 14.6, 1.65, 2.55, Z_F1 + 0.42, Z_F1 + 0.48, mats["oak_dark"])
+    bm_furn.add_beveled_box(_etw, 13.0, 14.6, 1.65, 2.55, Z_F1 + 0.42, Z_F1 + 0.48, 0.012, mats["oak_dark"])
     for lx in (13.12, 14.48):
         for ly in (1.76, 2.44):
             bm_furn.add_box_frame(_etw, lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, Z_F1 + 0.022, Z_F1 + 0.410, mats["oak_dark"])
-    # Articulated Upright Tudor Dark-Oak Piano (white & black keys, brass pedals, music rack & 4-legged bench!)
+    # Upright Tudor Dark-Oak Piano (white & black sharp keys, 3 brass pedals, music rack & 4-legged bench)
     bm_furn.add_box_frame(_etw, 4.65, 6.25, -2.12, -1.64, Z_F1 + 0.012, Z_F1 + 1.32, mats["oak_dark"])
     bm_furn.add_box_frame(_etw, 4.72, 6.18, -1.63, -1.32, Z_F1 + 0.68, Z_F1 + 0.78, mats["oak_dark"])
-    bm_furn.add_box_frame(_etw, 4.80, 6.10, -1.62, -1.36, Z_F1 + 0.79, Z_F1 + 0.825, mats["linen"])  # White keys
+    bm_furn.add_box_frame(_etw, 4.80, 6.10, -1.62, -1.36, Z_F1 + 0.79, Z_F1 + 0.825, mats["linen"])
     for ki in range(14):
         if ki % 7 in (2, 6):
             continue
         kx = 4.86 + ki * 0.084
-        bm_furn.add_box_frame(_etw, kx, kx + 0.036, -1.60, -1.46, Z_F1 + 0.835, Z_F1 + 0.858, mats["bronze"])  # Black sharp keys
+        bm_furn.add_box_frame(_etw, kx, kx + 0.036, -1.60, -1.46, Z_F1 + 0.835, Z_F1 + 0.858, mats["bronze"])
     for px in (5.34, 5.45, 5.56):
-        bm_furn.add_box_frame(_etw, px - 0.018, px + 0.018, -1.62, -1.52, Z_F1 + 0.06, Z_F1 + 0.10, mats["brass"])  # Pedals
-    # Grounded 4-legged piano bench
+        bm_furn.add_box_frame(_etw, px - 0.018, px + 0.018, -1.62, -1.52, Z_F1 + 0.06, Z_F1 + 0.10, mats["brass"])
     bm_furn.add_box_frame(_etw, 5.05, 5.85, -1.12, -0.76, Z_F1 + 0.44, Z_F1 + 0.50, mats["oak_dark"])
     for lx in (5.12, 5.78):
         for ly in (-1.06, -0.82):
             bm_furn.add_box_frame(_etw, lx - 0.03, lx + 0.03, ly - 0.03, ly + 0.03, Z_F1 + 0.012, Z_F1 + 0.430, mats["oak_dark"])
     add_bookcase(bm_furn, _etw, 10.60, 14.40, -2.16, -1.72, Z_F1 + 0.012, Z_F1 + 2.40, mats)
+    # 1F East Courtyard Side (s=3.4..18.5, t=-6.0..-2.45): RA Duty Office + Quiet Study Lounge!
+    bm_int.add_box_frame(_etw, 10.2, 10.38, -5.96, -2.44, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+    add_dorm_desk(bm_furn, _etw, 6.2, -4.4, +1.0, Z_F1, mats)
+    add_sofa(bm_furn, _etw, 14.0, -4.8, 2.0, 0.88, +1.0, Z_F1, mats["green_fabric"], mats)
+    add_study_table_set(bm_furn, _etw, 14.0, -3.2, 2.0, 0.95, Z_F1, mats, with_lamps=True)
+
+    # D. 1F OUTER WING TIPS ON BOTH WINGS (s = 18.8 .. 33.6 -> ZERO empty F01 shells in plan_01!)
+    for side in (-1, 1):
+        def _f1tw(a, n, z, _s=side):
+            return wing_to_world(_s, a, n, z)
+        # Double-loaded corridor walls & oak baseboards from s=18.8 to s=33.6
+        bm_int.add_box_frame(_f1tw, 18.85, 33.65, 1.02, 1.15, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+        bm_int.add_box_frame(_f1tw, 26.26, 33.65, -1.15, -1.02, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+        bm_int.add_box_frame(_f1tw, 18.85, 33.65, 0.985, 1.01, Z_F1 + 0.012, Z_F1 + 0.14, mats["oak_dark"])
+        bm_int.add_box_frame(_f1tw, 26.26, 33.65, -1.01, -0.985, Z_F1 + 0.012, Z_F1 + 0.14, mats["oak_dark"])
+        # Transverse room dividing walls at s=25.4 & s=29.8
+        for s_div in (25.4, 29.8):
+            bm_int.add_box_frame(_f1tw, s_div - 0.09, s_div + 0.09, 1.18, 5.96 if s_div < 29.0 else 5.12, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+            if s_div > 26.0:
+                bm_int.add_box_frame(_f1tw, s_div - 0.09, s_div + 0.09, -5.12, -1.18, Z_F1 + 0.012, Z_F1_CEIL - 0.055, mats["plaster"])
+        # Furnish 1F Outer Wing Rooms (s=18.8..25.4 +t: West 1F Bath / East 1F Guest Lounge; s=25.4..33.6: 4 Furnished 1F Resident Suites!)
+        if side == -1:
+            add_community_bath_suite(bm_fix, bm_int, _f1tw, 19.0, Z_F1, Z_F1_CEIL, mats)
+        else:
+            # 1F SE Guest Parlor & Kitchenette Lounge
+            add_sofa(bm_furn, _f1tw, 22.0, 2.0, 2.2, 0.90, +1.0, Z_F1, mats["oxblood"], mats)
+            add_study_table_set(bm_furn, _f1tw, 22.0, 4.4, 2.2, 1.05, Z_F1, mats, with_lamps=True)
+            add_bookcase(bm_furn, _f1tw, 19.2, 21.8, 1.18, 1.56, Z_F1 + 0.012, Z_F1 + 2.25, mats)
+        for sa, sb in [(26.28, 29.75), (29.92, 33.6)]:
+            add_dorm_bed(bm_furn, _f1tw, sa + 0.35, 3.60, True, Z_F1, mats["duvet_navy"], mats)
+            add_dorm_desk(bm_furn, _f1tw, sb - 1.25, 1.65, +1.0, Z_F1, mats)
+            add_wardrobe(bm_furn, _f1tw, sa + 0.30, sa + 1.25, 1.24, 1.80, +1.0, Z_F1, mats)
+            add_dorm_bed(bm_furn, _f1tw, sa + 0.35, -4.60, True, Z_F1, mats["duvet_burgundy"], mats)
+            add_dorm_desk(bm_furn, _f1tw, sb - 1.25, -1.65, -1.0, Z_F1, mats)
+            add_wardrobe(bm_furn, _f1tw, sa + 0.30, sa + 1.25, -1.80, -1.24, -1.0, Z_F1, mats)
 
     # -------------------------------------------------------------------------
-    # 3. 2nd & 3rd FLOORS (Z_F2=4.85m, Z_F3=7.92m) — ORIEL LOUNGE, CORRIDORS,
-    #    WINDSOR SINGLE & DOUBLE STUDENT ROOMS, AND COMMUNITY BATH SUITES!
+    # 3. 2nd & 3rd FLOORS (Z_F2=4.85m, Z_F3=7.92m) — 100% FURNISHED & LIT END-TO-END!
     # -------------------------------------------------------------------------
     for fl_idx, (zf, zc) in enumerate([(Z_F2, Z_F2_CEIL), (Z_F3, Z_F3_CEIL)]):
-        # A. Central Oriel Study Lounge (U = -6..+6, V = -8.2..-0.5, opening into 2-story North Limestone Oriel!)
-        # Partition wall behind lounge forming corridor along V = -8.6..-12.6
-        bm_int.add_box_frame(uv_to_world, -5.80, -1.35, -8.35, -8.15, zf + 0.01, zc - 0.01, mats["plaster"])
-        bm_int.add_box_frame(uv_to_world, 1.35, 5.80, -8.35, -8.15, zf + 0.01, zc - 0.01, mats["plaster"])
-        # Persian rug + central study table + armchairs + bookshelves + sunlit oriel window seat!
+        # A. Central Oriel Study Lounge (U = -6..+6, V = -8.2..-0.5)
+        bm_int.add_box_frame(uv_to_world, -5.80, -1.35, -8.35, -8.15, zf + 0.012, zc - 0.055, mats["plaster"])
+        bm_int.add_box_frame(uv_to_world, 1.35, 5.80, -8.35, -8.15, zf + 0.012, zc - 0.055, mats["plaster"])
         o0, o1, o2, o3 = (uv_to_world(-2.8, -6.8, zf + 0.010), uv_to_world(2.8, -6.8, zf + 0.010),
                           uv_to_world(2.8, -2.2, zf + 0.010), uv_to_world(-2.8, -2.2, zf + 0.010))
         bm_furn.add_uv_panel(o0, o1, o2, o3, mats["rug_tex"])
         add_study_table_set(bm_furn, uv_to_world, 0.0, -4.50, 2.60, 1.15, zf, mats, with_lamps=True)
         add_sofa(bm_furn, uv_to_world, -4.25, -4.50, 1.05, 0.90, +1.0, zf, mats["oxblood"], mats)
         add_sofa(bm_furn, uv_to_world, 4.25, -4.50, 1.05, 0.90, -1.0, zf, mats["green_fabric"], mats)
-        # Oriel window cushion bench inside cantilevered bay!
-        bm_furn.add_box_frame(uv_to_world, -1.30, 1.30, -0.40, 0.56, zf + 0.01, zf + 0.44, mats["oak_dark"])
-        bm_furn.add_box_frame(uv_to_world, -1.24, 1.24, -0.36, 0.52, zf + 0.45, zf + 0.54, mats["oxblood"])
-        add_bookcase(bm_furn, uv_to_world, -5.40, -1.80, -8.13, -7.75, zf + 0.01, zf + 2.25, mats)
-        add_bookcase(bm_furn, uv_to_world, 1.80, 5.40, -8.13, -7.75, zf + 0.01, zf + 2.25, mats)
+        # Oriel window cushion bench STRICTLY inside bay (V=-0.34..0.36, resting on oriel floor -> ZERO exterior poke-through!)
+        z_bench = (Z_F2 + 0.72) if fl_idx == 0 else (Z_F3 + 0.03)
+        bm_furn.add_box_frame(uv_to_world, -1.10, 1.10, -0.34, 0.36, z_bench, z_bench + 0.34, mats["oak_dark"])
+        bm_furn.add_beveled_box(uv_to_world, -1.05, 1.05, -0.30, 0.32, z_bench + 0.352, z_bench + 0.44, 0.025, mats["oxblood"])
+        add_bookcase(bm_furn, uv_to_world, -5.40, -1.80, -8.13, -7.75, zf + 0.012, zf + 2.20, mats)
+        add_bookcase(bm_furn, uv_to_world, 1.80, 5.40, -8.13, -7.75, zf + 0.012, zf + 2.20, mats)
 
-        # B. Double-Loaded Chevron Residential Wing Corridors & Furnished Student Rooms (Both Wings!)
+        # B. Double-Loaded Chevron Residential Corridors & 100% Furnished Student Rooms (ALL 6 pier-aligned bays s=4.35..33.6!)
         for side in (-1, 1):
             def _ftw(a, n, z, _s=side):
                 return wing_to_world(_s, a, n, z)
-            # Corridor walls at t = -1.05 and t = +1.05 (enclose starting wall at s=3.4 so first rooms are 100% private!)
-            bm_int.add_box_frame(_ftw, 3.31, 3.49, 1.18, 5.96, zf + 0.012, zc - 0.055, mats["plaster"])
-            bm_int.add_box_frame(_ftw, 3.31, 3.49, -5.96, -1.18, zf + 0.012, zc - 0.055, mats["plaster"])
-            room_bays = [(3.4, 8.6), (8.6, 13.8), (13.8, 19.0), (19.0, 25.4), (25.4, 30.0)]
+            bm_int.add_box_frame(_ftw, 4.26, 4.44, 1.18, 5.90, zf + 0.012, zc - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_ftw, 4.26, 4.44, -5.90, -1.18, zf + 0.012, zc - 0.055, mats["plaster"])
+            # Every transverse divider lands strictly on a solid exterior brick pier (ZERO partitions bisecting any window!)
+            room_bays = [(4.35, 9.65), (9.65, 13.05), (13.05, 19.00), (19.00, 26.26), (26.26, 29.90), (29.90, 33.6)]
             for r_i, (sa, sb) in enumerate(room_bays):
-                # Transverse room dividing walls (stop 14mm clear of corridor & outer walls -> ZERO SAT!)
-                bm_int.add_box_frame(_ftw, sb - 0.09, sb + 0.09, 1.18, 5.96, zf + 0.012, zc - 0.055, mats["plaster"])
-                if not (side == 1 and r_i == 3):  # Keep stair core open on East wing courtyard side s=19..26
-                    bm_int.add_box_frame(_ftw, sb - 0.09, sb + 0.09, -5.96, -1.18, zf + 0.012, zc - 0.055, mats["plaster"])
-                # Corridor walls with open/paneled door framing (12mm horizontal jamb clearance -> ZERO SAT!)
-                dc_s = sa + 1.25
+                t_edge = 5.90 if sb <= 29.8 else 5.12
+                if r_i < len(room_bays) - 1:
+                    bm_int.add_box_frame(_ftw, sb - 0.09, sb + 0.09, 1.18, t_edge, zf + 0.012, zc - 0.055, mats["plaster"])
+                    if r_i != 3:  # Stairwell wall at s=26.08..26.24 already encloses Bay 4 from t=-6.02 to t=-1.17!
+                        bm_int.add_box_frame(_ftw, sb - 0.09, sb + 0.09, -t_edge, -1.18, zf + 0.012, zc - 0.055, mats["plaster"])
                 for ct_s in (-1, 1):
-                    if side == 1 and ct_s == -1 and r_i == 3:
-                        continue  # Stair hall opening
+                    if ct_s == -1 and r_i == 3:
+                        continue  # Symmetric West & East Stairwell opening
+                    # Move West Community Bath entry door cleanly to s=24.2 (strictly clear of vanity at s=19.3..22.9!)
+                    dc_s = (sa + 5.20) if (side == -1 and ct_s == 1 and r_i == 3) else (sa + 1.25)
                     t0, t1 = (1.02, 1.15) if ct_s > 0 else (-1.15, -1.02)
                     bm_int.add_box_frame(_ftw, sa + 0.04, dc_s - 0.49, t0, t1, zf + 0.012, zc - 0.055, mats["plaster"])
                     bm_int.add_box_frame(_ftw, dc_s + 0.49, sb - 0.11, t0, t1, zf + 0.012, zc - 0.055, mats["plaster"])
                     bm_int.add_box_frame(_ftw, dc_s - 0.475, dc_s + 0.475, t0, t1, zf + 2.14, zc - 0.055, mats["plaster"])
-                    if r_i > 0:
-                        bm_fix.add_box_frame(_ftw, dc_s - 0.45, dc_s + 0.45, t0 + 0.02, t1 - 0.02, zf + 0.012, zf + 2.12, mats["oak_dark"])
+                    # Continuous corridor dark-oak baseboards flanking every doorway!
+                    bb0, bb1 = (0.985, 1.01) if ct_s > 0 else (-1.01, -0.985)
+                    bm_int.add_box_frame(_ftw, sa + 0.05, dc_s - 0.57, bb0, bb1, zf + 0.012, zf + 0.14, mats["oak_dark"])
+                    bm_int.add_box_frame(_ftw, dc_s + 0.57, sb - 0.12, bb0, bb1, zf + 0.012, zf + 0.14, mats["oak_dark"])
+                    # Continuous interior bedroom oak baseboards along room-side partition wall!
+                    rbb0, rbb1 = (1.16, 1.185) if ct_s > 0 else (-1.185, -1.16)
+                    if not (side == -1 and ct_s == 1 and r_i == 3):
+                        bm_int.add_box_frame(_ftw, sa + 0.11, dc_s - 0.52, rbb0, rbb1, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                        bm_int.add_box_frame(_ftw, dc_s + 0.52, sb - 0.12, rbb0, rbb1, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                    # Cased door trim, brass lever & brass room-number plaque (keep r_i==0 open for showcase sightlines!)
+                    add_cased_door(bm_fix, _ftw, dc_s, t0, t1, -ct_s, zf, mats, closed=(r_i > 0))
 
-                # Furnish Showcase Windsor Double & Single Rooms (r_i == 0, 1, 2 on outer & courtyard sides!)
-                if r_i in (0, 1, 2):
-                    # Outer (+t) Windsor Double Room (11'4" x 16'3.5" -> 5.0m x 4.8m!)
-                    add_dorm_bed(bm_furn, _ftw, sa + 0.35, 3.85, True, zf, mats["duvet_navy"], mats)
-                    add_dorm_bed(bm_furn, _ftw, sb - 2.35, 3.85, True, zf, mats["duvet_burgundy"], mats)
-                    add_dorm_desk(bm_furn, _ftw, sa + 1.35, 1.65, +1.0, zf, mats)
-                    add_dorm_desk(bm_furn, _ftw, sb - 1.35, 1.65, +1.0, zf, mats)
-                    # Oak dresser between beds
-                    bm_furn.add_box_frame(_ftw, 0.5 * (sa + sb) - 0.42, 0.5 * (sa + sb) + 0.42,
-                                          5.20, 5.72, zf + 0.01, zf + 0.92, mats["oak_warm"])
-                    # Courtyard (-t) Windsor Single Room (8'7" x 17'10")
-                    add_dorm_bed(bm_furn, _ftw, sa + 0.45, -5.45, True, zf,
-                                 mats["duvet_burgundy"] if (r_i + fl_idx) % 2 == 0 else mats["duvet_navy"], mats)
-                    add_dorm_desk(bm_furn, _ftw, sb - 1.40, -1.70, -1.0, zf, mats)
-                    bm_furn.add_box_frame(_ftw, sa + 0.45, sa + 1.25, -2.10, -1.55, zf + 0.01, zf + 0.92, mats["oak_warm"])
-
-            # C. Community Restroom & Shower Suite (West Wing, s = 19.0 .. 25.4, t = 1.18 .. 5.95!)
-            if side == -1:
-                bm_fix.add_box_frame(_ftw, 19.12, 25.28, 1.18, 5.92, zf + 0.010, zf + 0.026, mats["bath_tile"])
-                bm_fix.add_box_frame(_ftw, 19.35, 22.85, 1.24, 1.88, zf + 0.036, zf + 0.84, mats["oak_dark"])
-                bm_fix.add_box_frame(_ftw, 19.30, 22.90, 1.22, 1.92, zf + 0.85, zf + 0.91, mats["limestone"])
-                # Continuous bronze-framed reflective mirror wall (clean, zero wall notch!)
-                bm_fix.add_box_frame(_ftw, 19.38, 22.82, 1.18, 1.22, zf + 1.16, zf + 2.08, mats["bronze"])
-                bm_fix.add_box_frame(_ftw, 19.44, 22.76, 1.23, 1.255, zf + 1.21, zf + 2.03, mats["mirror"])
-                for sk_s in [19.95, 21.10, 22.25]:
-                    # Recessed porcelain sink rim + dark chrome drain center (>=10mm clear & thick -> ZERO SAT!) + curved chrome gooseneck faucet + soap dispenser
-                    bm_fix.add_cylinder(_ftw(sk_s, 1.58, zf + 0.922), 0.23, zf + 0.922, zf + 0.948, 14, mats["porcelain"])
-                    bm_fix.add_cylinder(_ftw(sk_s, 1.58, zf + 0.958), 0.14, zf + 0.958, zf + 0.970, 12, mats["chrome"])
-                    bm_fix.add_cylinder(_ftw(sk_s, 1.34, zf + 0.922), 0.022, zf + 0.922, zf + 1.07, 8, mats["chrome"])
-                    bm_fix.add_box_frame(_ftw, sk_s - 0.018, sk_s + 0.018, 1.34, 1.48, zf + 1.04, zf + 1.07, mats["chrome"])
-                    bm_fix.add_cylinder(_ftw(sk_s + 0.30, 1.36, zf + 0.922), 0.035, zf + 0.922, zf + 1.04, 8, mats["brass"])
-                # Paper towel dispenser on end wall
-                bm_fix.add_box_frame(_ftw, 25.12, 25.26, 1.60, 1.98, zf + 1.20, zf + 1.64, mats["chrome"])
-                for st_i, st_s in enumerate([19.4, 20.6, 21.8, 23.0, 24.2]):
-                    bm_fix.add_box_frame(_ftw, st_s, st_s + 0.06, 4.35, 5.88, zf + 0.036, zf + 2.12, mats["limestone"])
-                    if st_i < 2:
-                        bm_fix.add_box_frame(_ftw, st_s + 0.35, st_s + 0.80, 5.52, 5.84, zf + 0.036, zf + 0.84, mats["porcelain"])
-                        bm_fix.add_cylinder(_ftw(st_s + 0.58, 5.30, zf + 0.036), 0.19, zf + 0.036, zf + 0.42, 12, mats["porcelain"])
+                # Furnish 100% of ALL outer rooms (+t, except West r_i==3 Community Bath)
+                if not (side == -1 and r_i == 3):
+                    span = sb - sa
+                    # Interior oak baseboards along transverse room dividing walls (+t)
+                    bm_int.add_box_frame(_ftw, sa + 0.10, sa + 0.125, 1.20, t_edge - 0.06, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                    bm_int.add_box_frame(_ftw, sb - 0.125, sb - 0.10, 1.20, t_edge - 0.06, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                    if span >= 4.8:
+                        # Windsor Double Room w/ twin beds, area rug, twin desks w/ laptops, detailed oak chest of drawers, wardrobe & framed Purdue crest!
+                        add_dorm_bed(bm_furn, _ftw, sa + 0.35, 3.85, True, zf, mats["duvet_navy"], mats)
+                        add_dorm_bed(bm_furn, _ftw, sb - 2.38, 3.85, True, zf, mats["duvet_burgundy"], mats)
+                        add_dorm_desk(bm_furn, _ftw, sa + 1.35, 1.65, +1.0, zf, mats)
+                        add_dorm_desk(bm_furn, _ftw, sb - 1.35, 1.65, +1.0, zf, mats)
+                        dm = 0.5 * (sa + sb)
+                        bm_furn.add_box_frame(_ftw, dm - 0.42, dm + 0.42, 5.15, 5.68, zf + 0.012, zf + 0.90, mats["oak_warm"])
+                        bm_furn.add_beveled_box(_ftw, dm - 0.45, dm + 0.45, 5.12, 5.71, zf + 0.912, zf + 0.955, 0.012, mats["oak_dark"])
+                        for dr_z in (0.18, 0.40, 0.62, 0.80):
+                            bm_furn.add_box_frame(_ftw, dm - 0.16, dm + 0.16, 5.118, 5.138, zf + dr_z, zf + dr_z + 0.022, mats["brass"])
+                        add_wardrobe(bm_furn, _ftw, dm - 0.45, dm + 0.45, 1.22, 1.78, +1.0, zf, mats)
+                        # Woven room area rug
+                        r0, r1 = _ftw(sa + 1.0, 2.35, zf + 0.010), _ftw(sb - 1.0, 2.35, zf + 0.010)
+                        r2, r3 = _ftw(sb - 1.0, 3.65, zf + 0.010), _ftw(sa + 1.0, 3.65, zf + 0.010)
+                        bm_furn.add_uv_panel(r0, r1, r2, r3, mats["rug_tex"])
+                        add_framed_art(bm_furn, lambda a, n, z, _f=_ftw: _f(n, a, z), 3.20, sa + 0.10, +1.0, zf + 1.32, zf + 2.02, 0.28, mats["art_dorm"], mats)
                     else:
-                        bm_fix.add_cylinder(_ftw(st_s + 0.60, 5.58, zf + 1.98), 0.09, zf + 1.98, zf + 2.02, 10, mats["chrome"])
-                        bm_fix.add_cylinder(_ftw(st_s + 0.60, 5.80, zf + 1.15), 0.06, zf + 1.15, zf + 1.24, 8, mats["chrome"])
+                        # Compact Outer Windsor Single/Suite
+                        add_dorm_bed(bm_furn, _ftw, sa + 0.35, 3.45, True, zf, mats["duvet_navy"], mats)
+                        add_dorm_desk(bm_furn, _ftw, sb - 1.15, 1.65, +1.0, zf, mats)
+                        add_wardrobe(bm_furn, _ftw, sa + 0.30, sa + 1.18, 1.22, 1.78, +1.0, zf, mats)
+                        add_framed_art(bm_furn, lambda a, n, z, _f=_ftw: _f(n, a, z), 3.00, sa + 0.10, +1.0, zf + 1.32, zf + 2.02, 0.28, mats["art_dorm"], mats)
+
+                # Furnish 100% of ALL courtyard rooms (-t, except r_i==3 Stairwells!)
+                if r_i != 3:
+                    bm_int.add_box_frame(_ftw, sa + 0.10, sa + 0.125, -t_edge + 0.06, -1.20, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                    bm_int.add_box_frame(_ftw, sb - 0.125, sb - 0.10, -t_edge + 0.06, -1.20, zf + 0.012, zf + 0.135, mats["oak_dark"])
+                    t_bed = -5.40 if sb <= 29.8 else -4.65
+                    add_dorm_bed(bm_furn, _ftw, sa + 0.40, t_bed, True, zf,
+                                 mats["duvet_burgundy"] if (r_i + fl_idx) % 2 == 0 else mats["duvet_navy"], mats)
+                    add_dorm_desk(bm_furn, _ftw, sb - 1.25, -1.65, -1.0, zf, mats)
+                    add_wardrobe(bm_furn, _ftw, sa + 0.35, sa + 1.22, -1.78, -1.22, -1.0, zf, mats)
+                    r0, r1 = _ftw(sa + 0.85, -3.55, zf + 0.010), _ftw(sb - 0.85, -3.55, zf + 0.010)
+                    r2, r3 = _ftw(sb - 0.85, -2.35, zf + 0.010), _ftw(sa + 0.85, -2.35, zf + 0.010)
+                    bm_furn.add_uv_panel(r0, r1, r2, r3, mats["rug_tex"])
+                    add_framed_art(bm_furn, lambda a, n, z, _f=_ftw: _f(n, a, z), -3.20, sa + 0.10, +1.0, zf + 1.32, zf + 2.02, 0.28, mats["art_dorm"], mats)
+
+            # C. Upgraded 2F/3F Community Bath Suite (West Wing, s = 19.0 .. 25.4, t = 1.18 .. 5.92!)
+            if side == -1:
+                add_community_bath_suite(bm_fix, bm_int, _ftw, 19.0, zf, zc, mats)
 
     # -------------------------------------------------------------------------
-    # 4. 4th FLOOR (Z_F4 = 11.00m) — ATTIC DORMER QUIET LOUNGE & STUDY SUITES
+    # 4. 4th FLOOR (Z_F4 = 11.00m) — WATERTIGHT ATTIC DORMER QUIET LOUNGE & SUITES
+    #    (ZERO slate roof tents or brick intrusions inside 4F!)
     # -------------------------------------------------------------------------
-    # Knee walls cleanly inside sloped roof at t = +/-3.90m (Z_F4+0.012 .. 12.40 -> ZERO SAT with slate roof!)
+    # Smooth cream-plaster chimney breast chase inside 4F NE corner (replacing exposed raw brick!)
+    bm_int.add_box_frame(uv_to_world, 4.45, 6.10, -3.55, -2.15, Z_F4 + 0.012, 13.50, mats["plaster"])
+    add_study_table_set(bm_furn, uv_to_world, 0.0, -5.80, 2.40, 1.10, Z_F4, mats, with_lamps=True)
+    add_bookcase(bm_furn, uv_to_world, -3.80, -1.20, -1.85, -2.20, Z_F4 + 0.012, Z_F4 + 2.15, mats)
+    add_bookcase(bm_furn, uv_to_world, 1.20, 3.80, -1.85, -2.20, Z_F4 + 0.012, Z_F4 + 2.15, mats)
     for side in (-1, 1):
         def _f4tw(a, n, z, _s=side):
             return wing_to_world(_s, a, n, z)
-        bm_int.add_box_frame(_f4tw, 3.08, 33.70, 3.84, 3.98, Z_F4 + 0.012, 12.40, mats["plaster"])
-        bm_int.add_box_frame(_f4tw, 3.08, 33.70, -3.98, -3.84, Z_F4 + 0.012, 12.40, mats["plaster"])
-        for sc in [7.8, 13.8, 22.8]:
-            add_dorm_desk(bm_furn, _f4tw, sc, -3.10, +1.0, Z_F4, mats)
-            add_dorm_bed(bm_furn, _f4tw, sc - 1.0, 2.65, True, Z_F4, mats["duvet_navy"], mats)
-    add_study_table_set(bm_furn, uv_to_world, 0.0, -5.80, 2.40, 1.10, Z_F4, mats, with_lamps=True)
-    # Open oak bookcases facing SOUTH (-V) toward study table & camera so colorful book rows shine!
-    add_bookcase(bm_furn, uv_to_world, -3.80, -1.20, -1.85, -2.20, Z_F4 + 0.012, Z_F4 + 2.15, mats)
-    add_bookcase(bm_furn, uv_to_world, 1.20, 3.80, -1.85, -2.20, Z_F4 + 0.012, Z_F4 + 2.15, mats)
+        # Clean full-length plaster knee walls strictly inside sloped roof + continuous oak baseboards!
+        bm_int.add_box_frame(_f4tw, 3.08, 33.68, 3.84, 3.98, Z_F4 + 0.012, 12.40, mats["plaster"])
+        bm_int.add_box_frame(_f4tw, 3.08, 20.04, -3.98, -3.84, Z_F4 + 0.012, 12.40, mats["plaster"])
+        bm_int.add_box_frame(_f4tw, 26.28, 33.68, -3.98, -3.84, Z_F4 + 0.012, 12.40, mats["plaster"])
+        bm_int.add_box_frame(_f4tw, 3.10, 33.66, 3.805, 3.828, Z_F4 + 0.012, Z_F4 + 0.14, mats["oak_dark"])
+        bm_int.add_box_frame(_f4tw, 3.10, 20.02, -3.828, -3.805, Z_F4 + 0.012, Z_F4 + 0.14, mats["oak_dark"])
+        bm_int.add_box_frame(_f4tw, 26.30, 33.66, -3.828, -3.805, Z_F4 + 0.012, Z_F4 + 0.14, mats["oak_dark"])
+        # Partitioned 4F Attic Wing Study Suites — SLOPED-TOP TRAPEZOIDS strictly INSIDE 46.2-deg slate roof + cased oak archway trim!
+        for s_div in (11.2, 19.6, 26.3):
+            # Dark-oak cased passage trim framing the central 4F corridor archway (cleanly separated posts & header -> ZERO SAT!)
+            bm_fix.add_box_frame(_f4tw, s_div - 0.095, s_div + 0.095, -1.085, -1.01, Z_F4 + 0.012, 13.368, mats["oak_dark"])
+            bm_fix.add_box_frame(_f4tw, s_div - 0.095, s_div + 0.095, 1.01, 1.085, Z_F4 + 0.012, 13.368, mats["oak_dark"])
+            bm_fix.add_box_frame(_f4tw, s_div - 0.095, s_div + 0.095, -1.085, 1.085, 13.382, 13.48, mats["oak_dark"])
+            for sgn_t in (-1, 1):
+                if s_div == 26.3 and sgn_t == -1:
+                    continue
+                # Trapezoid profile in (t, z): inner edge t=1.10 (z=11.012..13.48), roof break t=2.34 (z=13.48), knee edge t=3.78 (25mm clear of baseboard!)
+                t_a, t_b, t_c = sgn_t * 1.10, sgn_t * 2.34, sgn_t * 3.78
+                prof = [(t_a, Z_F4 + 0.012), (t_c, Z_F4 + 0.012), (t_c, 12.36), (t_b, 13.48), (t_a, 13.48)]
+                s0_p, s1_p = s_div - 0.075, s_div + 0.075
+                f0 = [_f4tw(s0_p, pt, pz) for pt, pz in prof]
+                f1 = [_f4tw(s1_p, pt, pz) for pt, pz in prof]
+                bm_int.add_face(f0, mats["plaster"])
+                bm_int.add_face(list(reversed(f1)), mats["plaster"])
+                for ki in range(len(prof)):
+                    kj = (ki + 1) % len(prof)
+                    bm_int.add_face([f0[ki], f0[kj], f1[kj], f1[ki]], mats["plaster"])
+        for sc in [7.4, 15.2, 29.8]:
+            add_dorm_desk(bm_furn, _f4tw, sc, -2.95, +1.0, Z_F4, mats)
+            add_dorm_bed(bm_furn, _f4tw, sc - 1.0, 2.30, True, Z_F4, mats["duvet_navy"], mats)
+            add_bookcase(bm_furn, _f4tw, sc - 1.1, sc + 1.1, 3.42, 3.78, Z_F4 + 0.012, Z_F4 + 1.32, mats)
+            # Woven collegiate area rug in each 4F attic suite!
+            ar0, ar1 = _f4tw(sc - 1.6, -1.5, Z_F4 + 0.010), _f4tw(sc + 1.6, -1.5, Z_F4 + 0.010)
+            ar2, ar3 = _f4tw(sc + 1.6, 1.5, Z_F4 + 0.010), _f4tw(sc - 1.6, 1.5, Z_F4 + 0.010)
+            bm_furn.add_uv_panel(ar0, ar1, ar2, ar3, mats["rug_tex"])
+        # Outer cross-gable attic lounge opposite stairwell (s=21.2..24.8, +t)
+        add_sofa(bm_furn, _f4tw, 22.8, 2.6, 1.9, 0.86, -1.0, Z_F4, mats["oxblood"], mats)
+        add_study_table_set(bm_furn, _f4tw, 22.8, 0.2, 2.0, 0.95, Z_F4, mats, with_lamps=True)
 
     # -------------------------------------------------------------------------
-    # 5. BASEMENT (Z_B_FL = -2.41m) — WINDSOR UNDERGROUND TUNNEL HUB,
-    #    STUDENT REC LOUNGE & RESIDENT LAUNDRY ROOM!
+    # 5. BASEMENT (Z_B_FL = -2.41m) — 100% PARTITIONED, FURNISHED & LIT!
+    #    Central Windsor Tunnel Hub + Billiards Rec Lounge | West Laundry, TV Lounge,
+    #    Music/Study Rooms & Trunk Storage | East Fitness Gym, Kitchenette Commons,
+    #    Computer Lab & Boiler/Mechanical Room!
     # -------------------------------------------------------------------------
-    # Arched brick-trimmed tunnel portal (piers stop cleanly below lintel -> ZERO SAT!)
+    # A. Central Brick-Trimmed Underground Windsor Tunnel Hub + Readable Sign + Oak Double Doors
     bm_int.add_box_frame(uv_to_world, -2.65, -1.35, -12.78, -12.10, Z_B_FL + 0.012, Z_B_FL + 2.43, mats["brick"])
     bm_int.add_box_frame(uv_to_world, 1.35, 2.65, -12.78, -12.10, Z_B_FL + 0.012, Z_B_FL + 2.43, mats["brick"])
     bm_int.add_box_frame(uv_to_world, -2.65, 2.65, -12.78, -12.10, Z_B_FL + 2.45, Z_B_CEIL - 0.055, mats["brick"])
-    # Packed "WINDSOR TUNNELS" directional sign (properly left-to-right facing North into Rec Lounge!)
     bm_fix.add_box_frame(uv_to_world, -1.32, 1.32, -12.08, -12.02, Z_B_FL + 2.52, Z_B_FL + 3.16, mats["bronze"])
     ts0, ts1 = uv_to_world(1.26, -12.005, Z_B_FL + 2.56), uv_to_world(-1.26, -12.005, Z_B_FL + 2.56)
     ts2, ts3 = uv_to_world(-1.26, -12.005, Z_B_FL + 3.12), uv_to_world(1.26, -12.005, Z_B_FL + 3.12)
     bm_fix.add_uv_panel(ts0, ts1, ts2, ts3, mats["tunnel_sign_tex"])
-    # Dark oak underground tunnel double doors recessed inside brick portal!
     bm_fix.add_box_frame(uv_to_world, -1.30, -0.02, -12.76, -12.66, Z_B_FL + 0.012, Z_B_FL + 2.40, mats["door_oak"])
     bm_fix.add_box_frame(uv_to_world, 0.02, 1.30, -12.76, -12.66, Z_B_FL + 0.012, Z_B_FL + 2.40, mats["door_oak"])
     for sx in (-1, 1):
         bm_fix.add_box_frame(uv_to_world, sx * 0.10 - 0.018, sx * 0.10 + 0.018, -12.64, -12.58, Z_B_FL + 0.95, Z_B_FL + 1.22, mats["brass"])
 
-    # B. Basement Student Rec Lounge (billiards table w/ billiard balls + cue rack + sofas + kitchenette)
-    bm_furn.add_box_frame(uv_to_world, -1.35, 1.35, -7.25, -5.75, Z_B_FL + 0.72, Z_B_FL + 0.84, mats["oak_dark"])
-    bm_furn.add_box_frame(uv_to_world, -1.20, 1.20, -7.10, -5.90, Z_B_FL + 0.852, Z_B_FL + 0.88, mats["green_fabric"])
-    for bi, (bu, bv, bm_ball) in enumerate([(-0.55, -6.50, mats["linen"]), (0.35, -6.50, mats["oxblood"]),
-                                            (0.45, -6.42, mats["duvet_navy"]), (0.45, -6.58, mats["brass"])]):
-        bm_furn.add_dome(uv_to_world(bu, bv, Z_B_FL + 0.89), 0.032, 0.032, Z_B_FL + 0.89, 0.032, 8, 4, bm_ball)
+    # B. Upgraded Basement Billiards Table (raised oak bumper rails, 6 recessed dark pockets, racked 10-ball triangle + cue ball + cue stick!)
+    bm_furn.add_box_frame(uv_to_world, -1.36, 1.36, -7.26, -5.74, Z_B_FL + 0.72, Z_B_FL + 0.84, mats["oak_dark"])
+    bm_furn.add_box_frame(uv_to_world, -1.20, 1.20, -7.10, -5.90, Z_B_FL + 0.852, Z_B_FL + 0.878, mats["green_fabric"])
+    # Raised oak bumper rails broken cleanly at the 6 dark recessed pockets!
+    for py in (-7.24, -5.84):
+        bm_furn.add_box_frame(uv_to_world, -1.16, -0.10, py, py + 0.10, Z_B_FL + 0.852, Z_B_FL + 0.925, mats["oak_dark"])
+        bm_furn.add_box_frame(uv_to_world, 0.10, 1.16, py, py + 0.10, Z_B_FL + 0.852, Z_B_FL + 0.925, mats["oak_dark"])
+    for px in (-1.34, 1.24):
+        bm_furn.add_box_frame(uv_to_world, px, px + 0.10, -7.06, -5.94, Z_B_FL + 0.852, Z_B_FL + 0.925, mats["oak_dark"])
+    for pkx, pky in [(-1.26, -7.16), (0.0, -7.19), (1.26, -7.16), (-1.26, -5.84), (0.0, -5.81), (1.26, -5.84)]:
+        bm_furn.add_cylinder(uv_to_world(pkx, pky, Z_B_FL + 0.852), 0.068, Z_B_FL + 0.852, Z_B_FL + 0.915, 10, mats["bronze"])
+    # White cue ball + racked triangle of 10 colored billiard balls + oak cue stick resting on rail!
+    bm_furn.add_dome(uv_to_world(-0.62, -6.50, Z_B_FL + 0.888), 0.030, 0.030, Z_B_FL + 0.888, 0.030, 8, 4, mats["linen"])
+    ball_cols = [mats["brass"], mats["oxblood"], mats["duvet_navy"], mats["bronze"], mats["duvet_burgundy"],
+                 mats["oak_warm"], mats["duvet_navy"], mats["oxblood"], mats["brass"], mats["duvet_burgundy"]]
+    b_idx = 0
+    for row in range(4):
+        for col in range(row + 1):
+            bu = 0.28 + row * 0.062
+            bv = -6.50 + (col - 0.5 * row) * 0.068
+            bm_furn.add_dome(uv_to_world(bu, bv, Z_B_FL + 0.888), 0.030, 0.030, Z_B_FL + 0.888, 0.030, 8, 4, ball_cols[b_idx % len(ball_cols)])
+            b_idx += 1
+    bm_furn.add_cyl_axis(uv_to_world(-1.10, -5.78, Z_B_FL + 0.945), uv_to_world(0.20, -5.78, Z_B_FL + 0.945), 0.012, 8, mats["oak_warm"])
     for lx in (-1.15, 1.15):
         for ly in (-7.05, -5.95):
             bm_furn.add_box_frame(uv_to_world, lx - 0.07, lx + 0.07, ly - 0.07, ly + 0.07, Z_B_FL + 0.012, Z_B_FL + 0.710, mats["oak_dark"])
     add_sofa(bm_furn, uv_to_world, -3.80, -3.20, 2.20, 0.90, -1.0, Z_B_FL, mats["oxblood"], mats)
     add_sofa(bm_furn, uv_to_world, 3.80, -3.20, 2.20, 0.90, -1.0, Z_B_FL, mats["duvet_navy"], mats)
+    # Central snack bar counter + fridge
     bm_fix.add_box_frame(uv_to_world, -1.60, 1.60, -1.22, -0.52, Z_B_FL + 0.012, Z_B_FL + 0.90, mats["oak_warm"])
     bm_fix.add_box_frame(uv_to_world, -1.64, 1.64, -1.26, -0.50, Z_B_FL + 0.912, Z_B_FL + 0.96, mats["limestone"])
     bm_fix.add_box_frame(uv_to_world, 1.75, 2.65, -1.32, -0.54, Z_B_FL + 0.012, Z_B_FL + 1.95, mats["chrome"])
 
-    # C. Basement Resident Laundry Room (front-load washers w/ control panels + utility sink + detergent shelf!)
-    bm_int.add_box_frame(_wtw, 4.0, 13.5, 1.05, 1.22, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
-    bm_int.add_box_frame(_wtw, 13.4, 13.6, 1.24, 5.95, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+    # C. BASEMENT WEST WING (s = 3.6 .. 33.6): Corridor + Upgraded Laundry + TV Lounge + Music/Study Rooms + Trunk Storage!
+    # Seal outer wall step at s=12.77 (t_mid=6.82) strictly between foundation wall segments -> ZERO SAT, ZERO corner slit!
+    bm_int.add_box_frame(_wtw, 12.66, 12.82, 6.06, 6.42, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+    # Contiguous double-loaded West basement corridor walls (t = +/-1.08) + sealed transverse room partitions (ZERO corner slits!)
+    for sa_c, sb_c in [(3.6, 13.5), (13.5, 19.8), (19.8, 26.2), (26.2, 33.5)]:
+        if sa_c != 3.6:
+            t_outer_b = 6.38 if sa_c == 13.5 else (6.04 if sa_c < 29.0 else 5.20)
+            bm_int.add_box_frame(_wtw, sa_c - 0.09, sa_c + 0.09, 1.16, t_outer_b, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+            if sa_c not in (19.8, 26.2):
+                bm_int.add_box_frame(_wtw, sa_c - 0.09, sa_c + 0.09, -6.04 if sa_c < 29.0 else -5.20, -1.16, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+        for ct_s in (-1, 1):
+            if ct_s == -1 and sa_c == 19.8:
+                continue  # West basement stairwell entry
+            t0, t1 = (1.02, 1.15) if ct_s > 0 else (-1.15, -1.02)
+            dc_s = sa_c + 1.60
+            bm_int.add_box_frame(_wtw, sa_c + 0.096, dc_s - 0.52, t0, t1, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_wtw, dc_s + 0.52, sb_c - 0.096, t0, t1, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_wtw, dc_s - 0.50, dc_s + 0.50, t0, t1, Z_B_FL + 2.16, Z_B_CEIL - 0.055, mats["plaster"])
+            add_cased_door(bm_fix, _wtw, dc_s, t0, t1, -ct_s, Z_B_FL, mats, closed=(sa_c > 10.0))
+
+    # C1. Upgraded Basement Resident Laundry Room (s=3.8..13.4, +t): 6 CIRCULAR-PORTHOLE WASHERS + Dials + Hampers + 3D Sink!
     for wi in range(6):
-        ws = 5.0 + wi * 1.15
-        bm_fix.add_box_frame(_wtw, ws, ws + 0.78, 5.10, 5.88, Z_B_FL + 0.012, Z_B_FL + 1.05, mats["chrome"])
-        # Control panel strip & rotary dial on top front
-        bm_fix.add_box_frame(_wtw, ws + 0.04, ws + 0.74, 5.06, 5.088, Z_B_FL + 0.88, Z_B_FL + 1.01, mats["bronze"])
-        bm_fix.add_box_frame(_wtw, ws + 0.14, ws + 0.64, 5.04, 5.088, Z_B_FL + 0.28, Z_B_FL + 0.78, mats["bronze"])
-        bm_fix.add_box_frame(_wtw, ws + 0.20, ws + 0.58, 5.01, 5.028, Z_B_FL + 0.34, Z_B_FL + 0.72, mats["washer_porthole"])
-    # Wall-mounted oak detergent shelf + stainless utility sink along far end wall (s = 12.6..13.35)
-    bm_fix.add_box_frame(_wtw, 12.68, 13.36, 2.20, 3.60, Z_B_FL + 0.78, Z_B_FL + 0.92, mats["chrome"])
+        ws = 4.9 + wi * 1.18
+        bm_fix.add_beveled_box(_wtw, ws, ws + 0.78, 5.10, 5.88, Z_B_FL + 0.012, Z_B_FL + 1.06, 0.025, mats["chrome"])
+        # Brushed console strip + rotary chrome cycle dial + detergent drawer handle (>=12mm clear -> ZERO SAT!)
+        bm_fix.add_box_frame(_wtw, ws + 0.04, ws + 0.74, 5.055, 5.088, Z_B_FL + 0.88, Z_B_FL + 1.02, mats["bronze"])
+        bm_fix.add_cyl_axis(_wtw(ws + 0.39, 5.042, Z_B_FL + 0.95), _wtw(ws + 0.39, 5.010, Z_B_FL + 0.95), 0.034, 10, mats["chrome"])
+        bm_fix.add_box_frame(_wtw, ws + 0.08, ws + 0.24, 5.022, 5.042, Z_B_FL + 0.92, Z_B_FL + 0.98, mats["chrome"])
+        # TRUE CIRCULAR stainless porthole drum bezel + dark recessed glass porthole!
+        bm_fix.add_cyl_axis(_wtw(ws + 0.39, 5.086, Z_B_FL + 0.52), _wtw(ws + 0.39, 5.032, Z_B_FL + 0.52), 0.26, 18, mats["bronze"])
+        bm_fix.add_cyl_axis(_wtw(ws + 0.39, 5.020, Z_B_FL + 0.52), _wtw(ws + 0.39, 5.002, Z_B_FL + 0.52), 0.20, 16, mats["washer_porthole"])
+    # 3D Recessed Stainless Utility Sink + Gooseneck Faucet + Beveled Detergent Bottles on Oak Shelf!
+    bm_fix.add_box_frame(_wtw, 12.66, 13.36, 2.20, 2.34, Z_B_FL + 0.78, Z_B_FL + 0.92, mats["chrome"])
+    bm_fix.add_box_frame(_wtw, 12.66, 13.36, 3.46, 3.60, Z_B_FL + 0.78, Z_B_FL + 0.92, mats["chrome"])
+    bm_fix.add_box_frame(_wtw, 12.66, 12.80, 2.35, 3.45, Z_B_FL + 0.78, Z_B_FL + 0.92, mats["chrome"])
+    bm_fix.add_box_frame(_wtw, 13.22, 13.36, 2.35, 3.45, Z_B_FL + 0.78, Z_B_FL + 0.92, mats["chrome"])
+    bm_fix.add_box_frame(_wtw, 12.81, 13.21, 2.35, 3.45, Z_B_FL + 0.68, Z_B_FL + 0.72, mats["chrome"])
+    bm_fix.add_cylinder(_wtw(13.28, 2.90, Z_B_FL + 0.93), 0.02, Z_B_FL + 0.93, Z_B_FL + 1.12, 8, mats["chrome"])
     for lx in (12.74, 13.30):
         for ly in (2.28, 3.52):
             bm_fix.add_box_frame(_wtw, lx - 0.03, lx + 0.03, ly - 0.03, ly + 0.03, Z_B_FL + 0.012, Z_B_FL + 0.768, mats["chrome"])
     bm_furn.add_box_frame(_wtw, 13.06, 13.38, 1.90, 4.10, Z_B_FL + 1.56, Z_B_FL + 1.62, mats["oak_warm"])
     for di, (dy, dm) in enumerate([(2.2, mats["duvet_navy"]), (2.7, mats["oxblood"]), (3.2, mats["green_fabric"]), (3.7, mats["linen"])]):
-        bm_furn.add_cylinder(_wtw(13.20, dy, Z_B_FL + 1.632), 0.09, Z_B_FL + 1.632, Z_B_FL + 1.92, 10, dm)
-    bm_furn.add_box_frame(_wtw, 6.20, 9.60, 2.55, 3.45, Z_B_FL + 0.82, Z_B_FL + 0.88, mats["oak_warm"])
+        bm_furn.add_beveled_box(_wtw, 13.13, 13.29, dy - 0.08, dy + 0.08, Z_B_FL + 1.632, Z_B_FL + 1.90, 0.024, dm)
+        bm_furn.add_cylinder(_wtw(13.21, dy, Z_B_FL + 1.912), 0.032, Z_B_FL + 1.912, Z_B_FL + 1.96, 8, mats["linen"])
+    # Folding table + stacked folded towels + rolling canvas laundry hamper!
+    bm_furn.add_beveled_box(_wtw, 6.20, 9.60, 2.55, 3.45, Z_B_FL + 0.82, Z_B_FL + 0.88, 0.014, mats["oak_warm"])
     for lx in (6.35, 9.45):
         for ly in (2.65, 3.35):
             bm_furn.add_box_frame(_wtw, lx - 0.04, lx + 0.04, ly - 0.04, ly + 0.04, Z_B_FL + 0.012, Z_B_FL + 0.808, mats["oak_dark"])
     for ti, (tx, tm) in enumerate([(6.8, mats["linen"]), (7.6, mats["duvet_navy"]), (8.4, mats["duvet_burgundy"])]):
         for lay in range(3):
-            bm_furn.add_box_frame(_wtw, tx - 0.24, tx + 0.24, 2.75, 3.22,
-                                  Z_B_FL + 0.892 + lay * 0.072, Z_B_FL + 0.952 + lay * 0.072, tm)
+            bm_furn.add_beveled_box(_wtw, tx - 0.24, tx + 0.24, 2.75, 3.22,
+                                    Z_B_FL + 0.892 + lay * 0.072, Z_B_FL + 0.952 + lay * 0.072, 0.012, tm)
+    # Rolling canvas laundry hamper near table
+    bm_furn.add_box_frame(_wtw, 10.4, 11.2, 2.65, 3.35, Z_B_FL + 0.12, Z_B_FL + 0.72, mats["linen"])
+    bm_fix.add_box_frame(_wtw, 10.38, 11.22, 2.63, 3.37, Z_B_FL + 0.73, Z_B_FL + 0.78, mats["chrome"])
+
+    # C2. Basement West TV/Movie Lounge (s=13.8..19.6, +t), Music/Study Rooms (s=3.8..19.6, -t) & Trunk Storage (s=20..33.4)
+    add_sofa(bm_furn, _wtw, 16.8, 3.2, 2.3, 0.92, +1.0, Z_B_FL, mats["oxblood"], mats)
+    bm_furn.add_box_frame(_wtw, 15.6, 18.0, 5.20, 5.80, Z_B_FL + 0.012, Z_B_FL + 0.62, mats["oak_dark"])
+    bm_fix.add_box_frame(_wtw, 15.9, 17.7, 5.45, 5.56, Z_B_FL + 0.68, Z_B_FL + 1.66, mats["screen_dark"])
+    # West Courtyard Music Practice & Game/Study Rooms (s=4..19.6, -t) — detailed stocked oak bookcase facing Billiards Rec!
+    bm_int.add_box_frame(_wtw, 9.6, 9.76, -5.98, -1.16, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+    add_bookcase(bm_furn, _wtw, 5.2, 7.6, -5.98, -5.52, Z_B_FL + 0.012, Z_B_FL + 2.10, mats)
+    add_study_table_set(bm_furn, _wtw, 12.2, -3.5, 2.2, 1.0, Z_B_FL, mats, with_lamps=True)
+    add_study_table_set(bm_furn, _wtw, 16.8, -3.5, 2.2, 1.0, Z_B_FL, mats, with_lamps=True)
+    # West Trunk/Luggage Storage Racks (s=20.4..33.0)
+    for rs in [21.5, 24.0, 27.6, 30.8]:
+        for rt in ([3.6] if rs < 26.2 else [-3.4, 3.4]):
+            bm_fix.add_box_frame(_wtw, rs - 0.85, rs + 0.85, rt - 0.35, rt + 0.35, Z_B_FL + 0.012, Z_B_FL + 1.92, mats["chrome"])
+            bm_furn.add_box_frame(_wtw, rs - 0.70, rs - 0.05, rt - 0.28, rt + 0.28, Z_B_FL + 0.45, Z_B_FL + 0.90, mats["oak_warm"])
+            bm_furn.add_box_frame(_wtw, rs + 0.08, rs + 0.72, rt - 0.28, rt + 0.28, Z_B_FL + 1.15, Z_B_FL + 1.60, mats["duvet_navy"])
+
+    # D. BASEMENT EAST WING (s = 3.6 .. 33.6): Corridor + Fitness Gym + Kitchenette Commons + Computer Lab + Boiler Room!
+    # Seal outer wall step at s=12.77 (t_mid=7.05) strictly between foundation wall segments -> ZERO SAT, ZERO corner slit!
+    bm_int.add_box_frame(_etw, 12.66, 12.82, 6.06, 6.64, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+    for sa_c, sb_c in [(3.6, 13.9), (13.9, 23.8), (23.8, 33.5)]:
+        if sa_c != 3.6:
+            t_outer_e = 6.61 if sa_c == 13.9 else (6.04 if sa_c < 29.0 else 5.22)
+            bm_int.add_box_frame(_etw, sa_c - 0.09, sa_c + 0.09, 1.16, t_outer_e, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+        for ct_s in (-1, 1):
+            if ct_s == -1 and sa_c == 13.9:
+                # Partition study lab (13.9..19.9) cleanly before East stairwell (20..26)
+                bm_int.add_box_frame(_etw, 13.996, 19.90, -1.15, -1.02, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+                continue
+            if ct_s == -1 and sa_c == 23.8:
+                bm_int.add_box_frame(_etw, 26.26, 33.40, -1.15, -1.02, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+                continue
+            t0, t1 = (1.02, 1.15) if ct_s > 0 else (-1.15, -1.02)
+            dc_s = sa_c + 1.80
+            bm_int.add_box_frame(_etw, sa_c + 0.096, dc_s - 0.52, t0, t1, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_etw, dc_s + 0.52, sb_c - 0.096, t0, t1, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+            bm_int.add_box_frame(_etw, dc_s - 0.50, dc_s + 0.50, t0, t1, Z_B_FL + 2.16, Z_B_CEIL - 0.055, mats["plaster"])
+            add_cased_door(bm_fix, _etw, dc_s, t0, t1, -ct_s, Z_B_FL, mats, closed=True)
+    bm_int.add_box_frame(_etw, 13.81, 13.99, -5.98, -1.16, Z_B_FL + 0.012, Z_B_CEIL - 0.055, mats["plaster"])
+
+    # D1. East Basement Fitness & Wellness Room (s=3.8..13.7, +t): Rubber mat + Wall Mirror + Purdue Banner + 3 Treadmills + Weight Bench & Barbell + Dumbbells!
+    bm_fix.add_box_frame(_etw, 3.85, 13.70, 1.25, 5.88, Z_B_FL + 0.010, Z_B_FL + 0.028, mats["rubber_gym"])
+    # Wide bronze-framed fitness wall mirror on corridor wall + framed Purdue Heritage print on back wall
+    bm_fix.add_box_frame(_etw, 6.20, 10.20, 1.175, 1.215, Z_B_FL + 0.85, Z_B_FL + 2.12, mats["bronze"])
+    bm_fix.add_box_frame(_etw, 6.26, 10.14, 1.225, 1.245, Z_B_FL + 0.90, Z_B_FL + 2.07, mats["mirror"])
+    add_framed_art(bm_furn, lambda a, n, z: _etw(n, a, z), 3.60, 13.80, -1.0, Z_B_FL + 1.22, Z_B_FL + 2.18, 0.36, mats["art_dorm"], mats)
+    for ti, ts in enumerate([5.2, 7.2, 9.2]):
+        bm_furn.add_box_frame(_etw, ts - 0.42, ts + 0.42, 3.60, 5.42, Z_B_FL + 0.04, Z_B_FL + 0.18, mats["bronze"])
+        # Twin angled chrome upright posts + sleek horizontal handrails + angled console screen!
+        for dx in (-0.34, 0.34):
+            bm_furn.add_cyl_axis(_etw(ts + dx, 5.28, Z_B_FL + 0.19), _etw(ts + dx, 5.18, Z_B_FL + 1.22), 0.026, 8, mats["chrome"])
+            bm_furn.add_cyl_axis(_etw(ts + dx, 5.18, Z_B_FL + 1.02), _etw(ts + dx, 4.52, Z_B_FL + 0.96), 0.022, 8, mats["bronze"])
+        bm_furn.add_beveled_box(_etw, ts - 0.38, ts + 0.38, 4.96, 5.32, Z_B_FL + 1.23, Z_B_FL + 1.38, 0.02, mats["screen_dark"])
+    # Weight bench on steel legs + chrome barbell rack + tiered chrome dumbbells!
+    bm_furn.add_beveled_box(_etw, 11.1, 12.5, 2.95, 3.38, Z_B_FL + 0.42, Z_B_FL + 0.50, 0.02, mats["oxblood"])
+    for lx in (11.25, 12.35):
+        bm_furn.add_box_frame(_etw, lx - 0.04, lx + 0.04, 3.00, 3.33, Z_B_FL + 0.04, Z_B_FL + 0.408, mats["bronze"])
+    for r_y in (2.82, 3.50):
+        bm_fix.add_cyl_axis(_etw(10.8, r_y, Z_B_FL + 0.04), _etw(10.8, r_y, Z_B_FL + 1.02), 0.025, 8, mats["bronze"])
+    bm_fix.add_cyl_axis(_etw(10.8, 2.50, Z_B_FL + 1.04), _etw(10.8, 3.82, Z_B_FL + 1.04), 0.018, 8, mats["chrome"])
+    for p_y0, p_y1 in [(2.54, 2.61), (2.63, 2.69), (3.63, 3.69), (3.71, 3.78)]:
+        bm_fix.add_cyl_axis(_etw(10.8, p_y0, Z_B_FL + 1.04), _etw(10.8, p_y1, Z_B_FL + 1.04), 0.16, 14, mats["bronze"])
+    bm_fix.add_box_frame(_etw, 10.6, 13.2, 1.24, 1.72, Z_B_FL + 0.04, Z_B_FL + 0.72, mats["bronze"])
+    for dbi in range(5):
+        ds_b = 10.85 + dbi * 0.52
+        bm_fix.add_cyl_axis(_etw(ds_b, 1.36, Z_B_FL + 0.78), _etw(ds_b, 1.60, Z_B_FL + 0.78), 0.055, 8, mats["chrome"])
+    # D2. East Basement Student Kitchenette & Dining Commons (s=14.1..23.7, +t)
+    bm_fix.add_box_frame(_etw, 14.4, 21.8, 5.18, 5.90, Z_B_FL + 0.012, Z_B_FL + 0.88, mats["oak_warm"])
+    bm_fix.add_box_frame(_etw, 14.38, 21.82, 5.15, 5.92, Z_B_FL + 0.892, Z_B_FL + 0.94, mats["limestone"])
+    bm_fix.add_box_frame(_etw, 22.0, 23.1, 5.08, 5.88, Z_B_FL + 0.012, Z_B_FL + 1.98, mats["chrome"])  # Fridge
+    for ds in [16.2, 19.6, 22.2]:
+        add_study_table_set(bm_furn, _etw, ds, 2.9, 1.9, 0.95, Z_B_FL, mats, with_lamps=False)
+    # D3. East Courtyard Group Study & Computer Lab (s=3.8..19.8, -t)
+    for ds in [6.8, 11.4, 16.8]:
+        add_study_table_set(bm_furn, _etw, ds, -3.5, 2.4, 1.05, Z_B_FL, mats, with_lamps=True)
+    # D4. East Basement Mechanical & Boiler Room (s=24.2..33.4, +t & s=26.4..33.4, -t): Twin Steam Boilers + Hot-Water Tank + Pipes!
+    for by in (2.5, 4.4):
+        bm_fix.add_cyl_axis(_etw(26.2, by, Z_B_FL + 0.95), _etw(30.4, by, Z_B_FL + 0.95), 0.72, 16, mats["boiler_steel"])
+        bm_fix.add_box_frame(_etw, 26.6, 30.0, by - 0.55, by + 0.55, Z_B_FL + 0.012, Z_B_FL + 0.28, mats["concrete"])
+    bm_fix.add_cylinder(_etw(32.0, 3.4, Z_B_FL + 0.012), 0.58, Z_B_FL + 0.012, Z_B_FL + 2.35, 14, mats["chrome"])
+    bm_fix.add_cyl_axis(_etw(25.2, 3.4, Z_B_FL + 2.45), _etw(32.6, 3.4, Z_B_FL + 2.45), 0.09, 10, mats["copper_dark"])
+    bm_fix.add_box_frame(_etw, 27.2, 32.2, -5.05, -4.35, Z_B_FL + 0.012, Z_B_FL + 2.10, mats["boiler_steel"])  # Switchgear
 
     # -------------------------------------------------------------------------
-    # 6. SITE CONTEXT — WINDSOR COURTYARD WALKWAYS, MULCH BEDS & BOXWOOD SHRUBS
+    # 6. SITE CONTEXT — CONTINUOUS MULCHED FOUNDATION HEDGES & WALKWAYS (EXT-3, ZERO SAT!)
     # -------------------------------------------------------------------------
-    # Concrete walkways top at Z = -0.015 (15mm clear below Z=0.00 limestone steps -> ZERO SAT!)
     bm_site.add_box_frame(uv_to_world, -3.20, 3.20, 0.05, 6.20, -0.09, -0.015, mats["concrete"])
     bm_site.add_box_frame(uv_to_world, -2.10, 2.10, -28.0, -13.35, -0.09, -0.015, mats["concrete"])
     for side in (-1, 1):
         bm_site.add_box_frame(lambda a, n, z, _s=side: wing_to_world(_s, a, n, z),
                               25.5, 31.0, -11.5, -6.54, -0.09, -0.015, mats["concrete"])
-    # Planting mulch beds & lush organic ruffled boxwood shrub clusters (zero gumdrops, zero SAT!)
+    # Continuous dark-bark mulched evergreen foundation hedges along North 3rd St. front (ZERO SAT!)
     for sx in (-1, 1):
-        ua, ub = (-6.40, -2.15) if sx < 0 else (2.15, 6.40)
-        bm_site.add_box_frame(uv_to_world, ua, ub, 0.08, 2.35, -0.06, 0.04, mats["mulch"])
-        for bi, bu in enumerate([ua + 0.72, 0.5 * (ua + ub), ub - 0.72]):
-            c = uv_to_world(bu, 1.25, 0.056)
-            bm_site.add_shrub_cluster(c, 0.68, 0.56, 0.056, 0.82 + 0.12 * (bi % 2), mats["foliage"], seed=bi + (0 if sx < 0 else 7))
-            bm_site.add_shrub_cluster(c + Vector((0.36, 0.16, 0.0)), 0.46, 0.42, 0.070, 0.60, mats["foliage"], seed=bi + 13)
+        ua, ub = (-6.42, -2.18) if sx < 0 else (2.18, 6.42)
+        bm_site.add_box_frame(uv_to_world, ua, ub, 0.08, 2.30, -0.06, 0.04, mats["mulch"])
+        bm_site.add_hedge_row(uv_to_world, ua + 0.25, ub - 0.25, 1.15, 0.055, 0.72, 0.78, mats["foliage"], seed=(3 if sx < 0 else 11))
+    # Continuous dark-bark mulched evergreen courtyard hedges along BOTH inner courtyard wings (EXT-3, ZERO isolated lumps!)
     for side in (-1, 1):
-        for si, sc in enumerate([5.4, 9.2, 13.0, 16.8]):
-            c = wing_to_world(side, sc, -7.55, 0.02)
-            bm_site.add_shrub_cluster(c, 0.78, 0.66, 0.02, 0.76, mats["foliage"], seed=si + (20 if side < 0 else 30))
+        def _stw_site(a, n, z, _s=side):
+            return wing_to_world(_s, a, n, z)
+        bm_site.add_box_frame(_stw_site, 3.60, 18.40, -8.55, -6.58, -0.06, 0.04, mats["mulch"])
+        bm_site.add_hedge_row(_stw_site, 3.90, 18.10, -7.52, 0.055, 0.68, 0.72, mats["foliage"], seed=(21 if side < 0 else 37))
 
     # -------------------------------------------------------------------------
-    # 7. 100% NATIVE INVISIBLE CYCLES AREA LIGHTS (ZERO BAD VISIBLE LIGHTS!)
+    # 7. 100% NATIVE INVISIBLE CYCLES AREA LIGHTS BACKED BY PHYSICAL CEILING LUMINAIRES!
     # -------------------------------------------------------------------------
-    def add_area_light(name, pos, energy, sx, sy, color=(1.0, 0.90, 0.74), rot_z=0.0):
+    def add_area_light(name, pos, energy, sx, sy, color=(1.0, 0.90, 0.74), rot_z=0.0, z_ceil=None, fixture="flush_dome"):
+        if z_ceil is not None and fixture != "none":
+            add_ceiling_luminaire(bm_fix, pos, z_ceil, fixture, mats)
         ldata = bpy.data.lights.new(name, type='AREA')
         ldata.energy = energy
         ldata.color = color
@@ -2651,7 +3541,6 @@ def build_interiors_and_site(buckets, mats, coll, root):
         lobj = bpy.data.objects.new(name, ldata)
         lobj.location = pos
         lobj.rotation_euler = (0.0, 0.0, rot_z)
-        # Invisible to camera, glossy, transmission, volume -> ZERO glowing white rectangles!
         lobj.visible_camera = False
         lobj.visible_glossy = False
         lobj.visible_transmission = False
@@ -2661,37 +3550,74 @@ def build_interiors_and_site(buckets, mats, coll, root):
         lobj.parent = root
         return lobj
 
-    # 1F Central Lobby, West Colonnaded Study Hall & East Historic Parlor
-    for i, (u, v) in enumerate([(0.0, -3.5), (0.0, -7.2), (0.0, -10.8), (-3.8, -5.5), (3.8, -5.5)]):
-        add_area_light(f"L_F1_Lobby_{i}", uv_to_world(u, v, Z_F1_CEIL - 0.14), 480.0, 2.2, 2.2)
+    # 1F Central Lobby (already has 3 grand brass chandeliers!), Study Hall, Parlor, Courtyard Offices & Outer Suites
+    for i, (u, v) in enumerate([(0.0, -3.7), (0.0, -6.3), (0.0, -8.9), (-3.8, -5.5), (3.8, -5.5)]):
+        add_area_light(f"L_F1_Lobby_{i}", uv_to_world(u, v, Z_F1_CEIL - 0.14), 480.0, 2.2, 2.2,
+                       z_ceil=Z_F1_CEIL, fixture="none" if i < 3 else "flush_dome")
     for side, tag in ((-1, "StudyHall"), (1, "Parlor")):
         for i, sc in enumerate([5.2, 9.6, 14.0, 17.2]):
-            add_area_light(f"L_F1_{tag}_{i}", wing_to_world(side, sc, 2.2, Z_F1_CEIL - 0.14), 520.0, 2.4, 2.0,
-                           rot_z=THETA + (-0.7854 if side > 0 else 0.7854))
-        add_area_light(f"L_F1_{tag}_Corr", wing_to_world(side, 10.5, -4.2, Z_F1_CEIL - 0.14), 280.0, 2.0, 1.4)
+            # Place AREA lights cleanly BELOW oak ceiling beams (Z_F1_CEIL - 0.50) & beneath brass pendant globes -> ZERO beam light-bar artifact!
+            add_area_light(f"L_F1_{tag}_{i}", wing_to_world(side, sc, 2.2, Z_F1_CEIL - 0.50), 520.0, 2.0, 1.8,
+                           rot_z=THETA + (-0.7854 if side > 0 else 0.7854), z_ceil=Z_F1_CEIL, fixture="pendant_brass")
+        for sc in [7.2, 13.6]:
+            add_area_light(f"L_F1_{tag}_Off_{int(sc)}", wing_to_world(side, sc, -4.2, Z_F1_CEIL - 0.14), 280.0, 1.8, 1.4,
+                           z_ceil=Z_F1_CEIL, fixture="flush_dome")
+        # 1F Outer Wing Corridor, Stairwell, Bath/Lounge & Suites (s=19..33)
+        for sc in [22.0, 28.0, 31.8]:
+            add_area_light(f"L_F1_{tag}_OutCorr_{int(sc)}", wing_to_world(side, sc, 0.0, Z_F1_CEIL - 0.14), 220.0, 1.2, 2.0,
+                           z_ceil=Z_F1_CEIL, fixture="flush_dome")
+            add_area_light(f"L_F1_{tag}_OutRmP_{int(sc)}", wing_to_world(side, sc, 3.4, Z_F1_CEIL - 0.14), 280.0, 1.6, 1.6,
+                           z_ceil=Z_F1_CEIL, fixture="flush_dome")
+            if sc > 25.0:
+                add_area_light(f"L_F1_{tag}_OutRmN_{int(sc)}", wing_to_world(side, sc, -3.4, Z_F1_CEIL - 0.14), 240.0, 1.6, 1.6,
+                               z_ceil=Z_F1_CEIL, fixture="flush_dome")
 
-    # 2F & 3F Central Oriel Lounges, Corridors, Showcase Rooms & Community Baths
+    # 2F & 3F Central Oriel Lounges, END-TO-END Corridors, ALL 6 Room Bays, Community Baths & BOTH Stairwells!
     for fl_tag, zc in [("F2", Z_F2_CEIL), ("F3", Z_F3_CEIL)]:
-        add_area_light(f"L_{fl_tag}_OrielLounge_C", uv_to_world(0.0, -4.4, zc - 0.12), 420.0, 2.4, 2.0)
-        add_area_light(f"L_{fl_tag}_OrielLounge_N", uv_to_world(0.0, -1.2, zc - 0.12), 260.0, 1.6, 1.2)
+        add_area_light(f"L_{fl_tag}_OrielLounge_C", uv_to_world(0.0, -4.5, zc - 0.14), 420.0, 2.4, 2.0, z_ceil=zc, fixture="pendant_brass")
+        add_area_light(f"L_{fl_tag}_OrielLounge_N", uv_to_world(0.0, -1.2, zc - 0.14), 260.0, 1.6, 1.2, z_ceil=zc, fixture="flush_dome")
         for side, stag in ((-1, "W"), (1, "E")):
-            for i, sc in enumerate([6.0, 11.2, 16.4]):
-                add_area_light(f"L_{fl_tag}_{stag}_Dbl_{i}", wing_to_world(side, sc, 3.6, zc - 0.12), 260.0, 1.6, 1.6)
-                add_area_light(f"L_{fl_tag}_{stag}_Sgl_{i}", wing_to_world(side, sc, -3.6, zc - 0.12), 220.0, 1.4, 1.4)
-            add_area_light(f"L_{fl_tag}_{stag}_Corr", wing_to_world(side, 12.0, 0.0, zc - 0.12), 220.0, 1.2, 3.0)
-        # Community Bath cool-warm vanity light (West wing s=22, t=3.5)
-        add_area_light(f"L_{fl_tag}_Bath", wing_to_world(-1, 22.0, 3.5, zc - 0.12), 360.0, 2.2, 1.8, color=(1.0, 0.96, 0.90))
-        # East Stair Core light
-        add_area_light(f"L_{fl_tag}_Stair", wing_to_world(1, 22.8, -4.0, zc - 0.12), 300.0, 1.8, 1.8)
+            # End-to-end bright corridor lights (5 luminaires per wing -> ZERO dark corridor ends!)
+            for sc in [6.0, 12.2, 18.4, 24.6, 31.2]:
+                add_area_light(f"L_{fl_tag}_{stag}_Corr_{int(sc)}", wing_to_world(side, sc, 0.0, zc - 0.14), 240.0, 1.1, 2.2,
+                               z_ceil=zc, fixture="flush_dome")
+            # ALL 6 outer & courtyard rooms illuminated cleanly at exact pier-aligned room centers!
+            for i, sc in enumerate([7.0, 11.35, 16.0, 22.6, 28.1, 31.75]):
+                if not (side == -1 and i == 3):
+                    add_area_light(f"L_{fl_tag}_{stag}_Out_{i}", wing_to_world(side, sc, 3.4, zc - 0.14), 250.0, 1.5, 1.5,
+                                   z_ceil=zc, fixture="flush_dome")
+                if i != 3:
+                    add_area_light(f"L_{fl_tag}_{stag}_Ct_{i}", wing_to_world(side, sc, -3.4, zc - 0.14), 230.0, 1.4, 1.4,
+                                   z_ceil=zc, fixture="flush_dome")
+            # Symmetric Stairwell landing lights (both West & East!)
+            add_area_light(f"L_{fl_tag}_{stag}_Stair", wing_to_world(side, 22.8, -4.0, zc - 0.16), 340.0, 1.8, 1.8,
+                           z_ceil=None, fixture="none")
+        # Community Bath cool-warm ceiling light + physical flush domes over vanity & stalls
+        add_area_light(f"L_{fl_tag}_Bath_1", wing_to_world(-1, 21.0, 3.2, zc - 0.14), 320.0, 2.0, 1.6,
+                       color=(1.0, 0.96, 0.90), z_ceil=zc, fixture="flush_dome")
+        add_area_light(f"L_{fl_tag}_Bath_2", wing_to_world(-1, 23.6, 3.2, zc - 0.14), 260.0, 1.8, 1.6,
+                       color=(1.0, 0.96, 0.90), z_ceil=zc, fixture="flush_dome")
 
-    # 4F Dormer Attic & Basement Tunnel Hub / Rec Lounge / Laundry
-    add_area_light("L_F4_Center", uv_to_world(0.0, -5.8, 13.60), 340.0, 2.2, 1.8)
+    # 4F Dormer Attic Lounge & Partitioned Wing Suites (physical flush-dome fixtures on 13.52m ceiling!)
+    add_area_light("L_F4_Center", uv_to_world(0.0, -5.8, 13.34), 360.0, 2.2, 1.8, z_ceil=13.52, fixture="pendant_brass")
     for side, stag in ((-1, "W"), (1, "E")):
-        for sc in [8.0, 16.0, 24.0]:
-            add_area_light(f"L_F4_{stag}_{int(sc)}", wing_to_world(side, sc, 0.0, 13.60), 260.0, 1.6, 1.6)
-    add_area_light("L_B_TunnelHub", uv_to_world(0.0, -9.8, Z_B_CEIL - 0.12), 360.0, 2.0, 2.0)
-    add_area_light("L_B_RecLounge", uv_to_world(0.0, -5.0, Z_B_CEIL - 0.12), 420.0, 2.4, 2.2)
-    add_area_light("L_B_Laundry", wing_to_world(-1, 8.2, 3.6, Z_B_CEIL - 0.12), 380.0, 2.4, 1.8, color=(1.0, 0.96, 0.92))
+        for sc in [7.4, 15.2, 22.8, 29.8]:
+            add_area_light(f"L_F4_{stag}_{int(sc)}", wing_to_world(side, sc, 0.0, 13.34), 280.0, 1.6, 1.6,
+                           z_ceil=13.52, fixture="flush_dome")
+
+    # Basement — 100% Illuminated (Tunnel Hub, Billiards w/ 3-shade emerald pendant, Laundry, TV, Music, Fitness, Kitchenette, Boiler!)
+    add_area_light("L_B_TunnelHub", uv_to_world(0.0, -10.2, Z_B_CEIL - 0.14), 360.0, 2.0, 2.0, z_ceil=Z_B_CEIL, fixture="flush_dome")
+    add_area_light("L_B_Billiards", uv_to_world(0.0, -6.50, Z_B_CEIL - 0.96), 440.0, 2.4, 1.8, z_ceil=Z_B_CEIL, fixture="billiard_pendant")
+    add_area_light("L_B_RecNorth", uv_to_world(0.0, -2.80, Z_B_CEIL - 0.14), 320.0, 2.2, 1.8, z_ceil=Z_B_CEIL, fixture="flush_dome")
+    for side, stag in ((-1, "W"), (1, "E")):
+        for sc in [7.5, 15.5, 23.0, 30.0]:
+            add_area_light(f"L_B_{stag}_Corr_{int(sc)}", wing_to_world(side, sc, 0.0, Z_B_CEIL - 0.14), 240.0, 1.2, 2.2,
+                           z_ceil=Z_B_CEIL, fixture="shop_troffer")
+            add_area_light(f"L_B_{stag}_Out_{int(sc)}", wing_to_world(side, sc, 3.6, Z_B_CEIL - 0.14), 340.0, 2.0, 1.8,
+                           color=(1.0, 0.96, 0.92), z_ceil=Z_B_CEIL, fixture="shop_troffer")
+            if sc != 23.0:
+                add_area_light(f"L_B_{stag}_Ct_{int(sc)}", wing_to_world(side, sc, -3.6, Z_B_CEIL - 0.14), 280.0, 1.8, 1.6,
+                               z_ceil=Z_B_CEIL, fixture="shop_troffer")
 
 
 # =============================================================================

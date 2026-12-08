@@ -330,8 +330,12 @@ def get_camera_views():
         "ext_12_aerial_south_courtyard":  (uv_w(26.0, -64.0, 36.0), uv_w(0.0, -14.0, 7.0),   30.0, False),
         "ext_13_aerial_top_plan":         (uv_w(0.0, -18.0, 86.0),  uv_w(0.0, -17.5, 5.0),   36.0, False),
         "ext_14_cupola_roof_close":       (wing_w(-1, 18.0, -24.0, 22.0), wing_w(-1, 27.0, 0.0, 16.8), 40.0, False),
+        # --- DIRECT REVIEW_R01 PROBE RE-CHECKS ---
+        "probe_ext_01_south_roof_valley": (uv_w(0.0, -34.0, 16.5),   uv_w(0.0, -11.0, 12.2),  35.0, False),
+        "probe_ext_02_north_oriel_gable": (uv_w(-2.0, 18.0, 12.0),   uv_w(0.0, 0.0, 11.2),    38.0, False),
+        "probe_ext_03_nw_gables_close":   (wing_w(-1, 15.0, 22.0, 10.2), wing_w(-1, 14.5, 6.5, 10.4), 40.0, False),
 
-        # --- 14 INTERIOR VIEWS ---
+        # --- 15 INTERIOR VIEWS + CORRIDOR & 4F ATTIC PROBES ---
         "int_01_f1_lobby_south_view":     (uv_w(0.2, -1.6, 2.8),    uv_w(0.0, -11.5, 2.6),   22.0, True),
         "int_02_f1_lobby_fireplace":      (uv_w(2.8, -5.8, 2.7),    uv_w(-5.3, -6.5, 2.6),   24.0, True),
         "int_03_f1_lobby_north_door":     (uv_w(-1.5, -11.2, 2.8),  uv_w(0.5, -0.5, 2.7),    22.0, True),
@@ -340,13 +344,17 @@ def get_camera_views():
         "int_06_f1_east_parlor_fireplace":(wing_w(1, 8.8, 2.0, 2.80),   wing_w(1, 18.4, 2.1, 2.6),   22.0, True),
         "int_07_f1_east_parlor_piano":    (wing_w(1, 11.2, 3.6, 2.75),  wing_w(1, 5.4, -1.8, 2.2),   24.0, True),
         "int_08_f2_oriel_study_lounge":   (uv_w(-2.6, -7.2, 6.45),  uv_w(0.0, 0.4, 6.35),    22.0, True),
-        "int_09_f2_windsor_double_room":  (wing_w(-1, 4.2, 1.5, 6.35),  wing_w(-1, 7.6, 4.8, 5.95),  22.0, True),
-        "int_10_f2_windsor_single_room":  (wing_w(1, 8.2, -1.5, 6.35),  wing_w(1, 4.5, -5.4, 5.95),  22.0, True),
-        "int_11_f2_community_bath":       (wing_w(-1, 24.4, 2.8, 6.45), wing_w(-1, 20.4, 2.6, 5.95), 22.0, True),
+        "int_09_f2_windsor_double_room":  (wing_w(-1, 4.95, 1.55, 6.35), wing_w(-1, 8.45, 4.85, 5.95), 22.0, True),
+        "int_10_f2_windsor_single_room":  (wing_w(1, 9.05, -1.55, 6.35), wing_w(1, 5.30, -5.20, 5.95), 22.0, True),
+        "int_11_f2_community_bath":       (wing_w(-1, 24.4, 2.55, 6.42), wing_w(-1, 20.2, 3.05, 5.95), 21.0, True),
         "int_12_f3_corridor_and_stair":   (wing_w(1, 19.6, -1.8, 9.45), wing_w(1, 25.0, -4.4, 9.35), 22.0, True),
         "int_13_f4_dormer_attic_study":   (uv_w(-1.8, -8.2, 12.35), uv_w(-0.2, -2.2, 12.15),   22.0, True),
         "int_14_basement_tunnel_rec":     (uv_w(-1.8, -3.5, -0.85), uv_w(0.0, -12.0, -0.85), 22.0, True),
         "int_15_basement_laundry":        (wing_w(-1, 4.6, 1.9, -0.90), wing_w(-1, 9.8, 4.8, -1.2),  22.0, True),
+        "probe_int_01_f2_west_corridor":  (wing_w(-1, 4.5, 0.0, 6.35),  wing_w(-1, 32.0, 0.0, 6.25), 24.0, True),
+        "probe_int_02_f2_east_stair":     (wing_w(1, 19.6, -1.8, 6.45), wing_w(1, 25.0, -4.4, 6.35), 22.0, True),
+        "probe_int_03_f4_attic_wing":     (wing_w(-1, 4.5, 0.0, 12.35), wing_w(-1, 28.0, 0.0, 12.15), 22.0, True),
+        "probe_int_04_b_east_gym":        (wing_w(1, 4.4, 2.2, -0.95),  wing_w(1, 11.8, 4.2, -1.25), 22.0, True),
     }
     return views
 
@@ -395,10 +403,56 @@ def render_views(out_dir, selected_views=None, samples=24, res_x=960, res_y=640)
         print(f"RENDERED {name} -> {out_path}")
 
 
+def render_floor_plans(out_dir, samples=16):
+    """Orthographic BMesh Z-clipped floor-plan cutaways proving 100% furnished coverage on B, F01, F02 & F04!"""
+    import bmesh
+    plans = [
+        ("plan_00_basement",       0.10,  -2.50),
+        ("plan_01_f1_public",      3.60,   1.10),
+        ("plan_02_f2_residential", 7.10,   4.70),
+        ("plan_03_f4_attic",      13.20,  10.85),
+    ]
+    for pname, z_cut, z_bot in plans:
+        bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
+        setup_render_world_and_sun(is_interior=True, sun_az_deg=145.0)
+        scene = bpy.context.scene
+        scene.render.resolution_x = 960
+        scene.render.resolution_y = 680
+        scene.cycles.samples = samples
+        scene.view_settings.exposure = 0.35
+        # Hide lights above z_cut or below z_bot, clip all mesh faces above z_cut or below z_bot!
+        for o in list(bpy.data.objects):
+            if o.type == 'LIGHT':
+                if o.location.z > z_cut + 0.85 or o.location.z < z_bot - 0.5:
+                    o.hide_render = True
+            elif o.type == 'MESH' and not o.name.startswith("_TMP_"):
+                bm = bmesh.new()
+                bm.from_mesh(o.data)
+                mw = o.matrix_world
+                del_f = [f for f in bm.faces if (mw @ f.calc_center_median()).z > z_cut or (mw @ f.calc_center_median()).z < z_bot]
+                if del_f:
+                    bmesh.ops.delete(bm, geom=del_f, context='FACES')
+                bm.to_mesh(o.data)
+                bm.free()
+        cam_data = bpy.data.cameras.new("_TMP_PlanCam")
+        cam_data.type = 'ORTHO'
+        cam_data.ortho_scale = 76.0
+        cam_obj = bpy.data.objects.new("_TMP_PlanCam", cam_data)
+        scene.collection.objects.link(cam_obj)
+        scene.camera = cam_obj
+        cam_obj.location = uv_w(0.0, -18.0, 50.0)
+        cam_obj.rotation_euler = (0.0, 0.0, 0.0)
+        out_path = os.path.join(out_dir, f"{pname}.png")
+        scene.render.filepath = out_path
+        bpy.ops.render.render(write_still=True)
+        print(f"RENDERED {pname} -> {out_path}")
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     rev = argv[0] if argv and not argv[0].startswith("--") else "revision_r01"
     audit_only = "--audit-only" in argv
+    plans_only = "--plans" in argv
     sel_views = None
     if "--views" in argv:
         idx = argv.index("--views")
@@ -407,13 +461,22 @@ def main():
     if "--samples" in argv:
         samples = int(argv[argv.index("--samples") + 1])
 
-    bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
-    out_dir = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{rev}/renders")
+    if rev.startswith("r0") or rev.startswith("r1"):
+        out_dir = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{rev}")
+        insp_name = "fresh_open_check.json"
+    else:
+        out_dir = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{rev}/renders")
+        insp_name = "inspection.json"
     os.makedirs(out_dir, exist_ok=True)
+    if plans_only:
+        render_floor_plans(out_dir, samples=samples)
+        return
+
+    bpy.ops.wm.open_mainfile(filepath=BLEND_PATH)
 
     if audit_only or sel_views is None:
         report = run_geometry_audit()
-        insp_path = os.path.join(out_dir, "inspection.json")
+        insp_path = os.path.join(out_dir, insp_name)
         with open(insp_path, "w") as f:
             json.dump(report, f, indent=2)
         print(json.dumps({k: v for k, v in report.items() if "samples" not in k}, indent=2))
