@@ -1,0 +1,119 @@
+{
+  "sv_01_south_hero_center.jpg": {
+    "pano": "EiDxgAfD4YgskNDJngHvJg",
+    "lat": 40.42527,
+    "lon": -86.920651,
+    "yaw": 270.357,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 348.86,
+    "pitch": 14.0,
+    "fov": 68.0
+  },
+  "sv_02_sw_wing_oblique.jpg": {
+    "pano": "Kd6MYvSO3apncnnks2xcrw",
+    "lat": 40.425278,
+    "lon": -86.921131,
+    "yaw": 272.09,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 34.21,
+    "pitch": 12.0,
+    "fov": 64.0
+  },
+  "sv_03_se_wing_oblique.jpg": {
+    "pano": "jiS7rI1R6Iex0RzUZWKv9w",
+    "lat": 40.425262,
+    "lon": -86.920295,
+    "yaw": 272.048,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 330.03,
+    "pitch": 12.0,
+    "fov": 64.0
+  },
+  "sv_04_west_end_gable.jpg": {
+    "pano": "QUd8LBvWPDHzk8QMJYIm3Q",
+    "lat": 40.425283,
+    "lon": -86.92137,
+    "yaw": 272.055,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 41.26,
+    "pitch": 10.0,
+    "fov": 56.0
+  },
+  "sv_05_far_west_2026_leafoff.jpg": {
+    "pano": "-abomshNKDNhFjeqOgv_0g",
+    "lat": 40.425522,
+    "lon": -86.922147,
+    "yaw": 337.25,
+    "date": [
+      2026,
+      3
+    ],
+    "bearing": 82.46,
+    "pitch": 6.0,
+    "fov": 36.0
+  },
+  "sv_06_east_end_se.jpg": {
+    "pano": "KTwzFMcsjT1mg2wZrDK26w",
+    "lat": 40.425251,
+    "lon": -86.919938,
+    "yaw": 270.392,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 313.34,
+    "pitch": 10.0,
+    "fov": 56.0
+  },
+  "sv_07_east_russell_2026_leafoff.jpg": {
+    "pano": "nneqNAiXrAO52sKpdZO9pg",
+    "lat": 40.425715,
+    "lon": -86.919169,
+    "yaw": 176.22,
+    "date": [
+      2026,
+      4
+    ],
+    "bearing": 265.62,
+    "pitch": 5.0,
+    "fov": 38.0
+  },
+  "sv_08_ne_russell_2026_leafoff.jpg": {
+    "pano": "6g1JRAl3yfigGl3pbLmDuQ",
+    "lat": 40.425805,
+    "lon": -86.919173,
+    "yaw": 178.998,
+    "date": [
+      2026,
+      4
+    ],
+    "bearing": 261.74,
+    "pitch": 5.0,
+    "fov": 42.0
+  },
+  "sv_09_south_bay_closeup.jpg": {
+    "pano": "EiDxgAfD4YgskNDJngHvJg",
+    "lat": 40.42527,
+    "lon": -86.920651,
+    "yaw": 270.357,
+    "date": [
+      2023,
+      7
+    ],
+    "bearing": 347.58,
+    "pitch": 17.0,
+    "fov": 40.0
+  }
+}
