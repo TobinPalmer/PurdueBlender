@@ -54,6 +54,6 @@
   "int_corridor_L1": {"group": "int", "loc": [-9.0, -24.0, 2.1], "target": [-9.0, -6.0, 1.9], "lens": 20, "exposure": 0.3},
   "int_corridor_L2": {"group": "int", "loc": [-10.6, -30.0, 6.6], "target": [-10.6, -8.0, 6.4], "lens": 20, "exposure": 0.3},
   "int_corridor_L3": {"group": "int", "loc": [-10.6, -30.0, 11.07], "target": [-10.6, -8.0, 10.87], "lens": 20, "exposure": 0.3},
-  "int_stair_B": {"group": "int", "loc": [-12.3, -5.5, 6.7], "target": [-13.8, -1.6, 7.6], "lens": 14, "exposure": 0.3}
+  "int_stair_B": {"group": "int", "loc": [-13.3, 4.3, 6.55], "target": [-14.6, -1.6, 6.9], "lens": 14, "exposure": 0.6}
  }
 }

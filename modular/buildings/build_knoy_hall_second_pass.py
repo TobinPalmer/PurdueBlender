@@ -1278,7 +1278,35 @@ def _ent_rect(u0, u1, dep0, dep1, m):
 
 _PO = G.porch_u()       # r02: rects follow the porch (r01 had fixed values for the 4.6 m porch)
 LOBBY_RECT = _ent_rect(_PO[0] - 0.3, _PO[1] + 0.3, 0.0, 9.0, 0.05)  # porch, vestibule, lobby
-ELEV_RECT = (-9.5, -5.8, -7.7, -3.6)       # elevator shaft (estimate)
+# r02: passenger lift 2E01 measured on the Gateway 2018 p24 level-2 plan (p24_core_extract.py, 4-anchor
+# fit, residuals 0.18-0.22 m): x -9.14..-6.98, y -0.80..2.15, door on the west (corridor) face. The north
+# edge is pulled in to y 1.80 (estimate) so the NE corner stays behind the 0.40 m L4 wall of the D face.
+ELEV_RECT = (-9.14, -0.80, -6.98, 1.80)
+ELEV_DOOR_YC, ELEV_DOOR_HW = 0.78, 0.53                  # west door centre and half width (p24)
+ELEV_FRONT = (-10.0, 0.03, -9.14, 1.53)                  # lift lobby in front of the door: no partitions
+ELEV_HOLE = (ELEV_RECT[0] + 0.17, ELEV_RECT[1] + 0.17, ELEV_RECT[2] - 0.17, ELEV_RECT[3] - 0.17)
+# r02: stair 2S02 (core B) measured on p24: hall x -16.58..-12.33, y -2.31..3.15, entry door at the NE end
+# of the east wall, floor landings north, mid landing south. The first-pass core-B flights are mapped onto
+# it in world space, x' = a*x + b, y' = c*y + d (both axes mirrored, flights widened to 1.83 m).
+B_HOLE = (-16.58, -2.31, -12.33, 3.15)
+B_XF = (-1.63386, -35.834, -1.0, -2.313)
+# r02: walls measured on p24 (same fit). The stair-B hall walls replace the first-pass trace inside
+# HALL_CUT (L1-L4); the lift-core walls replace the first-pass core lines inside CORE_CUT (L2-L4).
+HALL_CUT = (-16.8, -2.30, -12.20, 5.20)
+CORE_CUT = (-9.7, -4.5, -2.3, 4.2)
+SYMBOL_BOXES = ((-16.0, -16.0, -12.0, -7.0), (-10.0, -10.0, -8.7, -7.5))   # WC fixture X marks traced as walls
+HALL_WALLS = [((-12.27, -2.42), (-12.27, 3.79), 0.20),     # east wall; entry door y 3.79..4.92 stays open
+              ((-16.7, 5.035), (-12.17, 5.035), 0.23),     # north wall
+              ((-16.7, -2.36), (-12.17, -2.36), 0.19)]     # south wall
+CORE_WALLS = [((-9.90, -1.76), (-2.66, -1.655), 0.16),     # W1
+              ((-9.86, -4.03), (-2.62, -3.925), 0.14),     # W2
+              ((-9.10, 5.24), (-2.90, 5.335), 0.18),       # W3
+              ((-2.90, -0.78), (-2.99, 5.245), 0.20),      # W4
+              ((-9.90, -0.49), (-9.14, -0.49), 0.15),      # lift alcove, south side
+              ((-10.0, ELEV_RECT[3] - 0.075), (-9.14, ELEV_RECT[3] - 0.075), 0.15),  # lift alcove, north side
+              ((-9.90, -1.84), (-9.90, -0.42), 0.15),      # corridor wall south of the alcove
+              ((-12.13, -6.45), (-12.17, -2.45), 0.12)]    # east wall of WC 299 (estimate)
+W5 = ((-9.02, 5.0), (-2.87, -0.96), 0.22)                 # diagonal core wall under the L4 D face: L2-L3 only
 PORCH_RECT = _ent_rect(_PO[0], _PO[1], 0.0, 2.8, 0.05)              # open porch (no troffers)
 INSET_PART = 0.38
 STAIR_HOLES = True
@@ -1758,7 +1786,7 @@ def _new_stats():
             "degenerate": 0, "short": 0, "hug": 0, "pieces": 0}
 
 
-def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats):
+def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats, drop=None):
     """Rebuild one first-pass partition object as clean wall boxes at the new
     level, clipped to the storey footprint and the cut rectangles."""
     me = ob.data
@@ -1783,6 +1811,11 @@ def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats):
             stats["degenerate"] += 1
             continue
         a, b, t = fit
+        if drop is not None:
+            why = drop(a, b)
+            if why:
+                stats["drop_" + why] = stats.get("drop_" + why, 0) + 1
+                continue
         if len(comp) > 8:
             stats["complex"] += 1
             hull = hull2d(xy)
@@ -1827,11 +1860,43 @@ def rebuild_partitions_of(ob, k, z0, z1, polys, raw_polys, cuts, stats):
     return mb
 
 
+def drop_symbols(a, b):
+    """r02: first-pass trace components that are plan symbols, not walls: WC fixture X marks and the
+    old lift-core diagonals (orthogonal core walls are cut by CORE_CUT instead)."""
+    d = G.sub(b, a)
+    ang = math.degrees(math.atan2(abs(d[1]), abs(d[0])))
+    if min(ang, 90.0 - ang) <= 10.0:
+        return None
+    m = G.mul(G.add(a, b), 0.5)
+    if any(in_rect(m, r) for r in SYMBOL_BOXES):
+        return "symbol"
+    if in_rect(m, CORE_CUT):
+        return "core_diag"
+    return None
+
+
+def add_walls(mb, k, walls, z0, z1, mat, stats, min_len=0.6):
+    """r02: walls measured on the p24 level-2 plan, clipped to the storey footprint (inset INSET_PART)."""
+    polys = inset_polys(k, INSET_PART)
+    for a, b, t in walls:
+        hw = 0.5 * t
+        for (p, q) in clip_segment(a, b, polys):
+            if G.length(G.sub(q, p)) < min_len:
+                stats["added_short"] = stats.get("added_short", 0) + 1
+                continue
+            mb.oriented_box(p, q, hw, z0, z1, mat)
+            d = G.unit(G.sub(q, p))
+            o = G.mul(G.n_in(d), hw)
+            PART_RECTS.setdefault(k, []).append([G.sub(p, o), G.sub(q, o), G.add(q, o), G.add(p, o)])
+            PART_SEGS.setdefault(k, []).append((p, q, hw))
+            stats["added"] = stats.get("added", 0) + 1
+
+
 def process_partitions(coll, root):
     out = {}
     polys = inset_polys(1, INSET_PART)
     raw = G.region_polys(1)
-    cuts = [LOBBY_RECT, ELEV_RECT]
+    cuts = [LOBBY_RECT, ELEV_RECT, ELEV_FRONT, HALL_CUT]
     for s in STAIR_RECTS:
         if s["k0"] == 1:
             r = shrink_rect(s["rect"], 0.3)
@@ -1841,6 +1906,7 @@ def process_partitions(coll, root):
     trace = sorted([o for o in coll.all_objects
                     if o.name.startswith("KNOY_Ground_TracePartition") and o.type == "MESH"],
                    key=lambda o: o.name)
+    mat1 = next((m for o in trace for m in o.data.materials if m is not None), MATS["paint"])
     for ob in trace:
         mb = rebuild_partitions_of(ob, 1, G.FFL[1], G.FFL[1] + 3.02, polys, raw, cuts, st)
         if replace_mesh(ob, mb):
@@ -1848,6 +1914,12 @@ def process_partitions(coll, root):
             INFO["replaced"].append(ob.name)
         else:
             delete_object(ob, "L1 trace piece lies wholly in the porch/lobby/elevator/stair or outside the footprint")
+    hall = MB("KNOY2_L1_StairB_Hall_Walls")
+    add_walls(hall, 1, HALL_WALLS, G.FFL[1], G.FFL[2], mat1, st)
+    if hall.faces:
+        hob = hall.build(coll, root)
+        HANDLED.add(hob.name)
+        INFO["created"].append(hob.name)
     st["objects"] = len(trace)
     out["L1"] = st
     for k in (2, 3, 4):
@@ -1857,8 +1929,12 @@ def process_partitions(coll, root):
             INFO["missing"].append(nm)
             continue
         st = _new_stats()
+        mat = next((m for m in ob.data.materials if m is not None), MATS["paint"])
         mb = rebuild_partitions_of(ob, k, G.FFL[k], G.FFL[k] + 3.02, inset_polys(k, INSET_PART),
-                                   G.region_polys(k), [ELEV_RECT], st)
+                                   G.region_polys(k), [ELEV_RECT, ELEV_FRONT, HALL_CUT, CORE_CUT], st,
+                                   drop=drop_symbols)
+        add_walls(mb, k, HALL_WALLS, G.FFL[k], G.FFL[k + 1], mat, st)
+        add_walls(mb, k, CORE_WALLS + ([W5] if k < 4 else []), G.FFL[k], G.FFL[k] + 3.02, mat, st)
         if replace_mesh(ob, mb):
             HANDLED.add(ob.name)
             INFO["replaced"].append(ob.name)
@@ -1948,10 +2024,74 @@ def fix_stair_landings(obs):
     log("stair landings:", fixed)
 
 
+def map_stair_b(ob):
+    """r02: move the core-B flights into stair hall 2S02 (B_XF in world space, baked into the mesh so a
+    rotated object is not sheared). a*c > 0, so face winding and normals stay valid."""
+    a, b, c, d = B_XF
+    Mw = obj_matrix(ob)
+    Mi = Mw.inverted()
+    me = ob.data
+    for v in me.vertices:
+        p = Mw @ v.co
+        v.co = Mi @ Vector((a * p.x + b, c * p.y + d, p.z))
+    me.update()
+    W = world_co(ob)
+    INFO.setdefault("stair_b_map", []).append(
+        {"mesh": me.name, "lo": [round(float(x), 3) for x in W.min(axis=0)],
+         "hi": [round(float(x), 3) for x in W.max(axis=0)]})
+
+
+def fix_stair_b(obs):
+    """r02: after map_stair_b and fix_stair_landings, delete the first-pass end pads (the slabs at the
+    north end of hall 2S02 are the floor landings) and stretch the mid landing to the south wall."""
+    done, out = set(), []
+    for ob in obs:
+        me = ob.data
+        if "Core_B" not in ob.name or me is None or me.name in done:
+            continue
+        done.add(me.name)
+        W = world_co(ob)
+        ext = W.max(axis=0) - W.min(axis=0)
+        z0w = float(W[:, 2].min())
+        info = [{"idx": g, "lo": W[g].min(axis=0), "hi": W[g].max(axis=0)} for g in mesh_components(me)]
+        land = [b for b in info if b["hi"][0] - b["lo"][0] > 0.8 * ext[0]]
+
+        def in_mid(b):
+            return z0w + 0.25 * ext[2] < 0.5 * float(b["lo"][2] + b["hi"][2]) < z0w + 0.75 * ext[2]
+        mids = [b for b in land if in_mid(b)]
+        pads = [b for b in land if not in_mid(b)]
+        if len(mids) != 1 or len(pads) != 2:
+            INFO["warnings"].append("stair %s: core-B fix skipped (%d mid landings, %d end pads)"
+                                    % (ob.name, len(mids), len(pads)))
+            continue
+        mid = mids[0]
+        lo_y = float(mid["lo"][1])
+        y_s = B_HOLE[1] + 0.05
+        dl = obj_matrix(ob).inverted().to_3x3() @ Vector((0.0, y_s - lo_y, 0.0))
+        n_ext = 0
+        for i in mid["idx"]:
+            if float(W[i, 1]) < lo_y + 0.01:
+                me.vertices[i].co += dl
+                n_ext += 1
+        dv = [i for p in pads for i in p["idx"]]
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i in dv], context="VERTS")
+        bm.to_mesh(me)
+        bm.free()
+        me.update()
+        out.append({"mesh": me.name, "mid_landing_y": [round(y_s, 3), round(float(mid["hi"][1]), 3)],
+                    "mid_verts_moved": n_ext, "pads_deleted_z": [round(float(p["hi"][2]), 3) for p in pads]})
+    INFO["stair_b_fix"] = out
+    log("stair B:", out)
+
+
 def relevel_stairs(coll, root, old):
     rx = re.compile(r"^KNOY_Stair_L(\d)_L(\d)_(.+)$")
     names = {o.name for o in coll.all_objects}
     kept = []
+    b_done = set()
     for ob in sorted([o for o in coll.all_objects if rx.match(o.name)], key=lambda o: o.name):
         m = rx.match(ob.name)
         k0, k1, tail = int(m.group(1)), int(m.group(2)), m.group(3)
@@ -1967,6 +2107,9 @@ def relevel_stairs(coll, root, old):
         ob.parent = root
         ob.matrix_parent_inverse = I4
         ob.matrix_basis = A @ W
+        if "Core_B" in tail and ob.data is not None and ob.data.name not in b_done:
+            b_done.add(ob.data.name)
+            map_stair_b(ob)
         bb = world_bbox(ob)
         if not in_polys(bbox_centre2(bb), inset_polys(k1, 0.4)):
             delete_object(ob, "stair flight to L%d outside the L%d footprint" % (k1, k1))
@@ -1976,6 +2119,7 @@ def relevel_stairs(coll, root, old):
                             "rect": (bb[0][0], bb[0][1], bb[1][0], bb[1][1]), "z": (bb[0][2], bb[1][2])})
         kept.append(ob)
     fix_stair_landings(kept)
+    fix_stair_b(kept)
     for ob in kept:
         m = rx.match(ob.name)
         if (int(m.group(1)), int(m.group(2))) != (2, 3):
@@ -1998,6 +2142,9 @@ def relevel_stairs(coll, root, old):
         STAIR_RECTS.append({"name": dup.name, "k0": 1, "k1": 2,
                             "rect": (bb[0][0], bb[0][1], bb[1][0], bb[1][1]),
                             "z": (bb[0][2] - G.F2F, bb[1][2] - G.F2F)})
+    for s in STAIR_RECTS:
+        if "Core_B" in s["name"]:
+            s["rect"] = B_HOLE             # r02: the slab/ceiling hole is the whole stair hall 2S02
     log("stairs: %d kept, %d stair rectangles" % (len(kept), len(STAIR_RECTS)))
 
 
@@ -2151,6 +2298,8 @@ def build_slabs(coll, root):
     for k in (1, 2, 3, 4, 5):
         mb = MB(names[k])
         rects = [s["rect"] for s in STAIR_RECTS if s["k1"] == k] if STAIR_HOLES else []
+        if 2 <= k <= 4:
+            rects = rects + [ELEV_HOLE]              # r02: open lift hoistway
         for poly in inset_polys(k, 0.2):
             holes = holes_in(poly, rects)
             INFO["holes"].append({"slab": names[k], "holes": [[round(v, 2) for v in h] for h in holes]})
@@ -2170,8 +2319,10 @@ def build_ceilings(coll, root):
         rects = [s["rect"] for s in STAIR_RECTS if s["k0"] == k] if STAIR_HOLES else []
         for poly in inset_polys(k, 0.40):
             holes = holes_in(poly, rects)
-            INFO["holes"].append({"ceiling": "L%d" % k, "holes": [[round(v, 2) for v in h] for h in holes]})
-            if cap(mb, poly, holes, z, M["ceiling"], False):
+            eh = holes_in(poly, [ELEV_HOLE])         # r02: open lift hoistway (not lined)
+            INFO["holes"].append({"ceiling": "L%d" % k,
+                                  "holes": [[round(v, 2) for v in h] for h in holes + eh]})
+            if cap(mb, poly, holes + eh, z, M["ceiling"], False):
                 # r02: line each stair hole from the ceiling up to the slab soffit above, so the
                 # unlit plenum no longer shows as a black band over the stairs (r01 int_stair_B)
                 zt = G.FFL[k + 1] - 0.30
@@ -2264,28 +2415,30 @@ def build_elevator(coll, root):
     M = MATS
     mb = MB("KNOY2_Elevator_Shaft_CMU")
     dr = MB("KNOY2_Elevator_Doors")
+    # r02: lift 2E01 (p24): open CMU hoistway from the L1 floor to the L5 slab soffit (the slabs and
+    # ceilings have holes inside it), door on the west face at every level
     x0, y0, x1, y1 = ELEV_RECT
     t = 0.2
-    zb, zt = G.FFL[1], 17.4
-    zw = zt - 0.2
-    yc, hw, dh = -4.7, 0.55, 2.13
-    mb.box((x0, y0, zb), (x0 + t, y1, zw), M["cmu"])
+    zb, zw = G.FFL[1], G.FFL[5] - 0.30
+    yc, hw, dh = ELEV_DOOR_YC, ELEV_DOOR_HW, 2.13
+    mb.box((x1 - t, y0, zb), (x1, y1, zw), M["cmu"])
     mb.box((x0 + t, y0, zb), (x1 - t, y0 + t, zw), M["cmu"])
     mb.box((x0 + t, y1 - t, zb), (x1 - t, y1, zw), M["cmu"])
-    mb.box((x1 - t, y0, zb), (x1, yc - hw, zw), M["cmu"])
-    mb.box((x1 - t, yc + hw, zb), (x1, y1, zw), M["cmu"])
+    mb.box((x0, y0, zb), (x0 + t, yc - hw, zw), M["cmu"])
+    mb.box((x0, yc + hw, zb), (x0 + t, y1, zw), M["cmu"])
     levels = [1, 2, 3, 4]
     for i, k in enumerate(levels):
         f = G.FFL[k]
         top = f + dh
         nxt = G.FFL[levels[i + 1]] if i + 1 < len(levels) else zw
-        mb.box((x1 - t, yc - hw, top), (x1, yc + hw, nxt), M["cmu"])
-        dr.box((x1 - 0.08, yc - hw, f), (x1 - 0.05, yc - 0.005, top), M["alu"])
-        dr.box((x1 - 0.08, yc + 0.005, f), (x1 - 0.05, yc + hw, top), M["alu"])
-        dr.box((x1 - 0.005, yc - hw - 0.08, f), (x1 + 0.02, yc - hw, top + 0.08), M["alu"])
-        dr.box((x1 - 0.005, yc + hw, f), (x1 + 0.02, yc + hw + 0.08, top + 0.08), M["alu"])
-        dr.box((x1 - 0.005, yc - hw, top), (x1 + 0.02, yc + hw, top + 0.08), M["alu"])
-    mb.box((x0, y0, zw), (x1, y1, zt), M["concrete"])
+        mb.box((x0, yc - hw, top), (x0 + t, yc + hw, nxt), M["cmu"])
+        dr.box((x0 + 0.05, yc - hw, f), (x0 + 0.08, yc - 0.005, top), M["alu"])
+        dr.box((x0 + 0.05, yc + 0.005, f), (x0 + 0.08, yc + hw, top), M["alu"])
+        dr.box((x0 - 0.02, yc - hw - 0.08, f), (x0 + 0.005, yc - hw, top + 0.08), M["alu"])
+        dr.box((x0 - 0.02, yc + hw, f), (x0 + 0.005, yc + hw + 0.08, top + 0.08), M["alu"])
+        dr.box((x0 - 0.02, yc - hw, top), (x0 + 0.005, yc + hw, top + 0.08), M["alu"])
+    INFO["elevator"] = {"rect": list(ELEV_RECT), "door_y": [yc - hw, yc + hw], "z": [zb, zw],
+                        "hole": list(ELEV_HOLE)}
     return [mb.build(coll, root), dr.build(coll, root)]
 
 
