@@ -113,7 +113,7 @@ persp('int_atrium_up', 'interior', (14.2, 30.0, 1.5), (14.9, 37.0, 14.0), 14, ex
 persp('int_i01_wall', 'interior', (15.5, 48.0, 1.6), (14.3, 50.7, 2.1), 22, exposure=0.5,
       note='I01 analogue: cream panel wall, hexagon cluster, two-tone orange pier at the atrium NW end (placement estimate)')
 persp('int_auditorium', 'interior', (49.6, 43.5, 5.55), (33.0, 43.5, 1.9), 18, exposure=0.5,
-      note='G140 Dow multimedia auditorium, 10 rows / 200 seats, from the rear cross-aisle (layout estimate)')
+      note='G140 Dow multimedia auditorium, flat front row + 9 curved tiers (~200 seats), from the rear cross-aisle (layout estimate)')
 persp('int_unitops', 'interior', (31.6, 61.2, 2.0), (21.0, 45.5, 3.6), 16, exposure=0.5,
       note='G014 Fox unit operations laboratory, double height (layout estimate)')
 persp('int_lobby_display', 'interior', (29.1, 33.5, 1.6), (29.1, 43.7, 1.7), 24, exposure=0.5,
@@ -128,6 +128,10 @@ persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposur
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
 persp('int_crescent_foyer', 'interior', (51.4, 31.2, 1.6), (56.0, 50.0, 2.0), 18, exposure=0.5,
       note='r03 G foyer in the vestibule and crescent drum looking N along the arc (layout estimate; P03/W02 show the exterior only)')
+persp('int_unitops_i06', 'interior', (22.0, 46.0, 1.6), (21.6, 60.0, 3.4), 18, exposure=0.5,
+      note='r03 I06 analogue: grey stair along the W window wall to the crossover, black strut cages right (layout estimate)')
+persp('int_auditorium_i08', 'interior', (35.6, 41.5, 1.6), (49.0, 46.0, 3.2), 16, exposure=0.5,
+      note='r03 I08 analogue from the front: curved tiers, white desks, converging strips (layout estimate)')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
 # r02: level cameras + vertical lens shift (the photos have vertical verticals), solved by hand from the image
 # positions of the S corner / W corner / portal / far ends and their eave-to-ground heights (approximate).

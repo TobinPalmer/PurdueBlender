@@ -416,7 +416,23 @@ base_mat('sign_ink', (0.03, 0.03, 0.03), 0.4)
 base_mat('blind', (0.70, 0.69, 0.64), 0.7)
 mat_grid('panel_cream', (0.80, 0.76, 0.66), 2.4, 0.47, (0.30, 0.28, 0.24), 0.006, 0.5, 0.02)   # I01: 0.47 m horizontal strips
 base_mat('gold_hex', (0.55, 0.45, 0.12), 0.4, 0.3)
-base_mat('safety', (0.78, 0.56, 0.05), 0.5, 0.2)          # G014 rig: safety-yellow steelwork (estimate)
+base_mat('safety', (0.78, 0.56, 0.05), 0.5, 0.2)          # G014 yellow safety-lane floor stripes (RESEARCH ANSWER 8 c2)
+# r03 G014 (ANSWER 8 c, I06 / I07) and G140 (ANSWER 8 b, I08) finishes; colours are estimates from the photos
+base_mat('rig_grey', (0.20, 0.21, 0.22), 0.5, 0.3)        # medium-grey stair, decks, guard frames
+base_mat('unistrut', (0.03, 0.03, 0.035), 0.55, 0.3)      # matte-black strut cages
+base_mat('steel_cream', (0.70, 0.65, 0.48), 0.5, 0.2)     # cream-painted wide-flange frames, joists, deck
+mat_grid('cmu', (0.75, 0.71, 0.56), 0.406, 0.203, (0.62, 0.58, 0.46), 0.008, 0.8, 0.03, 0.5)   # painted CMU
+mat_noise('epoxy', (0.24, 0.25, 0.25), 0.35, 3.0, 0.04)   # medium-grey epoxy floor
+_gm, _gnt, _gp = base_mat('guard_mesh', (0.25, 0.26, 0.27), 0.5, 0.5)   # woven wire-mesh guard infill
+_gp.inputs['Alpha'].default_value = 0.45
+try:
+    _gm.blend_method = 'BLEND'
+except Exception:
+    pass
+base_mat('board_blue', (0.30, 0.47, 0.68), 0.5)           # powder-blue experiment boards
+base_mat('chair_dk', (0.07, 0.075, 0.085), 0.8)           # G140 charcoal upholstered swivel chairs
+mat_noise('carpet_taupe', (0.26, 0.245, 0.22), 0.95, 40.0, 0.15)   # G140 grey-taupe carpet
+mat_noise('wood_light', (0.62, 0.46, 0.29), 0.5, 3.0, 0.12)        # G140 light wood acoustic panels
 
 # ------------------------------------------------------------------ helpers: polylines
 def unit(a, b):
@@ -1349,16 +1365,20 @@ def ne_bays(F, bays, z0):
 
 
 def build_A_NE():
-    """r03 NE elevation (P03 bay count by the modeler; README 5 grammar): ONE straight brick wall x' 50.5 -> 50.28 from
-    the SE wing to the NW corner: corner pier, a four-column curtain wall (6 rows) over the stair / elevator hall, the
-    wide bay (3-lite F1/F2, louvre F3), eight 1.95 m window bays with basket-weave spandrels and 0.95 m pilasters.
+    """r03 NE elevation (README 5 grammar; jambs per RESEARCH ANSWER 7, 8d898833, from the modeler's P03 camera fit):
+    ONE straight brick wall x' 50.5 -> 50.28 from the SE wing to the NW corner: corner pier, a four-column curtain wall
+    (6 rows) y' 17.85-25.35 over the stair / elevator hall, a 0.20 m brick strip, the wide bay y' 25.55-28.70 (3-lite
+    F1/F2, louvre F3), off-centre pilaster 1|2 at y' 29.23-30.07, then eight 1.94 m bays on the 3.966 m pitch (centres
+    31.99 + 3.966 k) with basket-weave spandrels and 0.95 m pilasters, and a 1.63 m N corner pier.
     At G the single-storey vestibule and crescent stand in front of it, so its G openings lead into them (estimate)."""
     F = Facade('A_NE', (50.5, 16.74), (50.28, 62.347), T=0.40, z0=0.0, z1=ZA)
     O, t, n, P = F.a, F.t, F.n, F.P
     sy = lambda y: (y - 16.74) / t[1]
-    CW0, CW1, CZ0, CZ1 = sy(17.80), sy(25.95), 3.75, 16.0
+    # r03: README 119-121 after RESEARCH ANSWER 7 (8d898833): curtain wall 17.85-25.35 (4 x 1.85 m lites), brick strip
+    # 25.35-25.55, wide-bay opening 25.55-28.70 (mullions 26.60 / 27.65), bays 2-9 at 31.99 + 3.966 k
+    CW0, CW1, CZ0, CZ1 = sy(17.85), sy(25.35), 3.75, 16.0
     F.cells.append((CW0, CW1, CZ0, CZ1, 'void'))
-    bays = [(sy(28.01), 3.35)] + [(sy(32.05 + 4.04 * k), 1.95) for k in range(8)]
+    bays = [(sy(27.125), 3.15)] + [(sy(31.99 + 3.966 * k), 1.94) for k in range(8)]      # wide bay 25.55-28.70
     edges = []
     for sc, w in bays:
         edges.append((sc - w / 2, sc + w / 2))
@@ -1391,11 +1411,16 @@ def build_A_NE():
     for k in range(7):
         z = CZ0 + (CZ1 - CZ0) * k / 6
         mbAG.obox(O, t, n, CW0, CW1, -0.25, -0.10, max(CZ0, z - 0.04), min(CZ1, z + 0.04), 'frame_alu')
-    for (a0, a1), (b0, b1) in zip(edges[:-1], edges[1:]):
-        m = (a1 + b0) / 2
-        hw = min(0.475, (b0 - a1) / 2 - 0.1)
-        if hw > 0.05:
-            mbAW.obox(O, t, n, m - hw, m + hw, -0.02, 0.10, 4.1, 11.75, 'brick_new')
+    for i, ((a0, a1), (b0, b1)) in enumerate(zip(edges[:-1], edges[1:])):
+        if i == 0:                    # pilaster 1|2 sits off-centre at y' 29.23-30.07 (RESEARCH ANSWER 7)
+            p0, p1 = sy(29.23), sy(30.07)
+        else:
+            m = (a1 + b0) / 2
+            hw = min(0.475, (b0 - a1) / 2 - 0.1)
+            if hw <= 0.05:
+                continue
+            p0, p1 = m - hw, m + hw
+        mbAW.obox(O, t, n, p0, p1, -0.02, 0.10, 4.1, 11.75, 'brick_new')
     add_bands(F, 11.0, ZA, spans=[(0.0, CW0), (CW1, F.L)])
     add_bands(F, 0.0, 0.5, spans=[(sy(57.525), F.L)])      # base course where the G wall is exposed (W02)
     add_coping(F, 0.40, ZA, s0=sy(24.9))                    # the overrun carries on above s 0-8.16
@@ -1403,10 +1428,11 @@ def build_A_NE():
 
 
 def build_vestibule():
-    """r03: single-storey entrance vestibule in front of the NE wall (P03 left crop): storefront under a limestone
-    lintel, low brick parapet (LiDAR QC: deck ~3.68, coping ~4.0-4.1); open to the crescent foyer at y' 29.69."""
-    F = Facade('A_vest', (55.51, 16.74), (55.51, 29.69), T=0.30, z0=0.0, z1=3.98)
-    SF0, SF1, SZ1 = 2.2, 10.7, 2.9
+    """r03: single-storey entrance vestibule in front of the NE wall (P03 left crop): storefront y' 19.15-27.75 under a
+    limestone lintel z 2.58-3.08, low brick parapet with a smooth limestone coping 3.90-4.10 (RESEARCH ANSWER 7,
+    8d898833: LiDAR max 4.10 + P03 calibration; deck ~3.68); open to the crescent foyer at y' 29.69."""
+    F = Facade('A_vest', (55.51, 16.74), (55.51, 29.69), T=0.30, z0=0.0, z1=3.90)
+    SF0, SF1, SZ1 = 2.41, 11.01, 2.58
     F.cells.append((SF0, SF1, 0.0, SZ1, 'void'))
     F.build(mbAW, 'brick_new', 'plaster')
     O, t, n, P = F.a, F.t, F.n, F.P
@@ -1414,11 +1440,11 @@ def build_vestibule():
     for k in range(9):
         s = SF0 + (SF1 - SF0) * k / 8
         mbAG.obox(O, t, n, max(SF0, s - 0.04), min(SF1, s + 0.04), -0.24, -0.14, 0.0, SZ1, 'frame_alu')
-    for z in (0.0, 2.27, SZ1 - 0.06):
+    for z in (0.0, 2.13, SZ1 - 0.06):          # door-head transom bar at 2.13 (estimate; transoms run to 2.58)
         mbAG.obox(O, t, n, SF0, SF1, -0.24, -0.14, z, z + 0.06, 'frame_alu')
-    mbAT.obox(O, t, n, SF0 - 0.3, SF1 + 0.3, -0.02, 0.06, SZ1, 3.40, 'stone')      # limestone lintel
+    mbAT.obox(O, t, n, SF0 - 0.3, SF1 + 0.3, -0.02, 0.06, SZ1, 3.08, 'stone')      # limestone lintel 2.58-3.08
     add_bands(F, 0.0, 0.5, spans=[(0.0, SF0), (SF1, F.L)])
-    add_coping(F, 0.30, 3.98, h=0.12)
+    add_coping(F, 0.30, 3.90, h=0.20)          # smooth limestone coping 3.90-4.10 (ANSWER 7)
 
 
 def build_A_NWup():
@@ -1449,9 +1475,10 @@ add_face('A_notchE', (19.904, 62.347), (19.882, 50.739), 0.0, ZA, ROWS_NEW, 3, e
 # r03: the strip x' 16.8-19.9 north of y' 28.0 (ANSWER 6 b) is G-L2 only (atrium deck 12.95-13.07): low N parapet
 add_face('A_notchS', (19.882, 50.739), (16.752, 50.739), 0.0, 13.45, ROWS_NEW, None, centres=[], trim=True, cop_h=0.12)
 # crescent (single-storey G140 lecture hall along the GIS arc): windowless limestone ashlar drum with plinth, string
-# courses and frieze (P03 right crop, W01/W02); coping ~4.3-4.4 (LiDAR E edge p98 4.16; deck 3.69 below)
-# r03: deck 3.70, coping ~4.27 (LiDAR QC); the drum spans from the NE wall (x' 50.5) out to the GIS arc
-ZC = 4.15
+# courses and frieze (P03 right crop, W01/W02)
+# r03: deck 3.70; coping 4.10-4.22, ~0.12 above the 4.10 vestibule coping (RESEARCH ANSWER 7, 8d898833: P03
+# calibration, LiDAR S-third p98 4.15 / max 4.17); the drum spans from the NE wall (x' 50.5) out to the GIS arc
+ZC = 4.10
 ARC = [(55.51, 29.69), (55.97, 30.04), (56.76, 32.29), (57.70, 35.81), (58.28, 39.35), (58.53, 43.84), (58.34, 47.31),
        (57.79, 51.01), (56.80, 54.84), (55.837, 57.525)]
 
@@ -1518,7 +1545,7 @@ def atrium_bays(F, bays, rows, passage=None):
 IROWS = ((0.15, 3.2), (3.65, 7.0), (7.75, 11.0))
 FAS = Facade('A_atrS', (16.8, 28.0), (16.8, 16.9), T=0.3, z0=0.0, z1=ZA)
 atrium_bays(FAS, [(17.6, 22.6, False), (23.4, 27.6, True)], IROWS)
-for yc in (19.93, 23.97):          # exterior F3 windows above the deck on the 4.04 m NE-wall rhythm (estimate)
+for yc in (20.09, 24.06):          # exterior F3 windows above the deck on the 3.966 m NE-wall rhythm (estimate)
     window(FAS, FAS.s_of((16.8, yc)), 1.95, 14.00, 15.75, mbAG, mbAG, mbAT, transom=15.20, mull=True, sill=False,
            frame='frame_alu', fw=0.06, gd=0.16)
 FAS.build(mbAWi, 'brick_new', 'plaster')
@@ -1527,7 +1554,7 @@ add_coping(FAS, 0.3, ZA)
 FAN = Facade('A_atrN', (16.8, 50.74), (16.8, 28.0), T=0.3, z0=0.0, z1=ZD0)
 atrium_bays(FAN, [(31.0, 36.3, True), (36.9, 39.8, False), (40.4, 45.7, True), (46.4, 50.1, False)], IROWS, passage=33.65)
 FAN.build(mbAWi, 'brick_new', 'plaster')
-add_face('A_atr3N', (19.9, 50.74), (19.9, 28.0), 11.1, ZA, ROWS_NEW, centres=[50.74 - y for y in (32.05, 36.09, 40.13, 44.17, 48.21)])
+add_face('A_atr3N', (19.9, 50.74), (19.9, 28.0), 11.1, ZA, ROWS_NEW, centres=[50.74 - (31.99 + 3.966 * k) for k in range(5)])
 add_face('A_atrR', (19.9, 28.0), (16.8, 28.0), 11.1, ZA, ROWS_NEW, None, centres=[])
 # flat roofs + parapets
 mbAR = MB('FRNY_SP_Addition_Roofs')
@@ -1607,7 +1634,7 @@ STRIP = (17.1, 20.2, 28.0, 50.589)          # from y' 28.0 (ANSWER 6 b)
 ADD_RECTS = [(17.1, 50.1, 16.9, 28.0), STRIP, (20.2, 50.1, 28.0, 50.589), (20.2, 50.1, 50.589, 62.05)]
 ADD_RECTS_HI = [r for r in ADD_RECTS if r != STRIP]          # L3 and the roof underside
 ATR_RECT = (12.4, 17.1, 16.5, 51.1)
-AUD = (32.875, 50.2, 34.5, 52.5)        # G140: 10 raked rows x 20 seats = 200 (CAMPUSDB capacity)
+AUD = (32.875, 50.2, 34.5, 52.5)        # G140: flat front table row + 9 curved tiers (I08), ~200 seats (CAMPUSDB capacity)
 UOL = (20.2, 32.8, 43.8, 62.05)         # G014 double-height unit operations lab
 
 
@@ -1667,7 +1694,9 @@ for li, zc in enumerate(CEIL_NEW):
     for r in (ADD_RECTS_HI if li == 3 else ADD_RECTS):
         for r2 in rect_minus(r, holes):
             mbCe.box(r2[0], r2[1], r2[2], r2[3], zc, zc + 0.03, 'ceiling', top=False)
-mbCe.box(*AUD, 7.05, 7.08, 'ceiling', top=False); mbCe.box(*UOL, 7.05, 7.08, 'ceiling', top=False)
+mbCe.box(*AUD, 7.05, 7.08, 'ceiling', top=False)     # r03: G014 has no suspended ceiling (RESEARCH ANSWER 8 c1)
+for yb0, yb1 in ((AUD[2] + 0.1, AUD[2] + 1.2), (AUD[3] - 1.2, AUD[3] - 0.1)):   # r03 G140: stepped side bulkheads (I08)
+    mbCe.box(AUD[0] + 0.012, AUD[1], yb0, yb1, 6.75, 7.05, 'plaster_white', top=False)
 for i in range(len(arc_poly) - 1):
     a, b = arc_poly[i], arc_poly[i + 1]
     mbCe.poly([(b[0], b[1], 3.2), (a[0], a[1], 3.2), (50.5, 43.6, 3.2)], 'ceiling')       # r03: crescent foyer
@@ -1907,7 +1936,20 @@ for li, zc in enumerate(CEIL_NEW):
             panel(cx, 55.7, zc, 'x', HV)
     for cx in NOFF_D:
         panel(cx, 59.4, zc, 'x', HV)
-lights(*AUD, 7.05, 3.2); lights(*UOL, 7.05, 3.2)
+# r03 G140: radial linear strips converging toward the stage and small round cans between them (I08, RESEARCH
+# ANSWER 8 b; layout estimate); the G014 strips are in the G014 block
+def strip_y(k, x):
+    yb = 34.5 + 1.4 + k * (18.0 - 2.8) / 8; ya = 43.6 + (yb - 43.6) * 0.55
+    return ya + (yb - ya) * (x - 34.2) / 15.4
+
+
+for k in range(9):
+    ya, yb = strip_y(k, 34.2), strip_y(k, 49.6)
+    light_mesh.poly([(34.2, ya - 0.06, 7.04), (34.2, ya + 0.06, 7.04), (49.6, yb + 0.06, 7.04), (49.6, yb - 0.06, 7.04)],
+                    'ceiling_light')
+for k in range(8):
+    for xc in (36.5, 40.5, 44.5, 48.5):
+        mbCe.cyl(xc, (strip_y(k, xc) + strip_y(k + 1, xc)) / 2, 0.09, 7.035, 7.05, 'lamp', 12)
 
 
 def addition_upper(z0, z1, H):
@@ -2076,95 +2118,316 @@ for yl in (-0.85, 0.85):
 seg_box(benchA, (0.0, -0.85, 0.05), (0.0, 0.85, 0.32), 0.015, 'steel')
 seg_box(benchA, (0.0, 0.85, 0.05), (0.0, -0.85, 0.32), 0.015, 'steel')
 
-# ---- G140 auditorium (Dow multimedia auditorium; 200 seats; stage SW, rake rising NE: estimate)
+# ---- G140 Dow multimedia auditorium. r03 per I08 (dossier I4; RESEARCH ANSWER 8, d3d98d88 b): a flat front table row
+# and 9 curved stepped tiers concentric with the crescent (arc centre x' 23.1, y' 43.6), continuous white fixed desks
+# with modesty panels, dark upholstered swivel chairs, 2 radial stepped aisles / 3 banks, grey-taupe carpet, warm cream
+# side walls, light wood acoustic panels on the upper rear wall, white ceiling with converging linear strips (lights).
+# Datum: the front stays at G and the rake rises NE to the F1 cross-aisle (3.65), per brief 1.5 (the real hall probably
+# rakes down below grade; README 114, interior_layout rows 66-67). Radii, rise, chair pitch and counts are estimates.
 mbAu = MB('FRNY_Schematic_200_Seat_Auditorium')
 ax0, ax1, ay0, ay1 = AUD
 ty0, ty1 = ay0 + 0.1, ay1 - 0.1                                           # inside the side walls
-mbAu.box(ax0, ax0 + 3.4, ty0, ty1, 0.15, 0.95, 'wood')                 # stage
-NR = 10                                                                    # 10 raked rows x (6 + 8 + 6) seats = 200
-for r in range(NR):
-    x0r = ax0 + 4.6 + r * 1.05
-    mbAu.box(x0r, x0r + 1.05, ty0, ty1, 0.15, 0.15 + (r + 1) * 0.32, 'carpet')
-mbAu.box(ax0 + 4.6 + NR * 1.05, ax1 - 0.075, ty0, ty1, 0.15, 3.65, 'carpet')   # rear cross-aisle at F1 level
+ACX, ACY = 23.1, 43.6                                                     # tier arc centre (concentric with the GIS arc)
+R_FRONT, T_FRONT, T_DEPTH, T_RISE, NT = 14.6, 1.2, 1.05, 0.35, 9
+AISLE_S, AISLE_HW = math.sin(math.radians(10.0)), 0.55                   # radial aisles at +-10 deg, 1.1 m wide
+XIN = lambda y: 50.10 - 0.004824 * (y - 16.74)                            # inner face of the NE wall (T 0.40)
+
+
+def t_front(r):
+    """Front radius of tier r (0 = the flat front table row on the floor)."""
+    return R_FRONT if r == 0 else R_FRONT + T_FRONT + (r - 1) * T_DEPTH
+
+
+def t_z(r):
+    return 0.15 + r * T_RISE
+
+
+def arc_x(R):
+    return lambda y: ACX + math.sqrt(max(R * R - (y - ACY) ** 2, 0.0))
+
+
+def band_y(mb, fin, fout, y0, y1, z0, z1, mat, n=None, ends=True):
+    """Prism between the curves x = fin(y) (front, toward the stage) and x = fout(y) for y0..y1, z0..z1 (frame)."""
+    n = n or max(2, int(math.ceil((y1 - y0) / 0.6)))
+    ys = [y0 + (y1 - y0) * k / n for k in range(n + 1)]
+    A = [(fin(y), y) for y in ys]; Bq = [(fout(y), y) for y in ys]
+    for k in range(n):
+        (xa, ya), (xb, yb) = A[k], A[k + 1]
+        (xc, yc), (xd, yd) = Bq[k], Bq[k + 1]
+        mb.poly([(xa, ya, z1), (xc, yc, z1), (xd, yd, z1), (xb, yb, z1)], mat)            # top
+        mb.poly([(xa, ya, z0), (xa, ya, z1), (xb, yb, z1), (xb, yb, z0)], mat)            # front (riser)
+        mb.poly([(xd, yd, z0), (xd, yd, z1), (xc, yc, z1), (xc, yc, z0)], mat)            # back
+    if ends:
+        for (xa, ya), (xc, yc), s in ((A[0], Bq[0], 1), (A[-1], Bq[-1], -1)):
+            q = [(xa, ya, z0), (xc, yc, z0), (xc, yc, z1), (xa, ya, z1)]
+            mb.poly(q if s > 0 else q[::-1], mat)
+
+
+def bank_spans(R, margin=0.1):
+    """y-intervals of the three seating banks at radius R (the two aisles are radial)."""
+    ya = AISLE_S * R
+    return [(ty0 + margin, ACY - ya - AISLE_HW), (ACY - ya + AISLE_HW, ACY + ya - AISLE_HW), (ACY + ya + AISLE_HW, ty1 - margin)]
+
+
+R_END = t_front(NT) + T_DEPTH                                             # rear edge of the last tier (25.25)
+mbAu.poly([(ax0, ty0, 0.154), (ax1 - 0.3, ty0, 0.154), (ax1 - 0.3, ty1, 0.154), (ax0, ty1, 0.154)], 'carpet_taupe')
+for r in range(1, NT + 1):                                                # carpeted tiers (risers face the stage)
+    band_y(mbAu, arc_x(t_front(r)), arc_x(t_front(r) + T_DEPTH), ty0, ty1, 0.15, t_z(r), 'carpet_taupe', ends=False)
+band_y(mbAu, arc_x(R_END), lambda y: XIN(y) + 0.02, ty0, ty1, 0.15, t_z(NT + 1), 'carpet_taupe', ends=False)   # cross-aisle
+for r in range(1, NT + 2):                                                # aisle half-steps (2 x 175 mm per riser)
+    Rr = t_front(r) if r <= NT else R_END
+    for sgn in (-1, 1):
+        yc = ACY + sgn * AISLE_S * (Rr - 0.26)
+        band_y(mbAu, arc_x(Rr - 0.525), arc_x(Rr), yc - AISLE_HW, yc + AISLE_HW, t_z(r - 1), t_z(r - 1) + T_RISE / 2,
+               'carpet_taupe', n=2)
+# desks (white fixed tops + modesty panels; front row: loose tables on steel legs) and chair positions
+chair = MB('FRNY_Auditorium_Chair_Unit', local=True)      # dark upholstered swivel chair on a pedestal, faces local -x
+chair.cyl(0.0, 0.0, 0.21, 0.0, 0.025, 'dark_panel', 10)
+chair.cyl(0.0, 0.0, 0.028, 0.025, 0.40, 'steel', 8)
+chair.box(-0.25, 0.20, -0.24, 0.24, 0.40, 0.49, 'chair_dk')
+chair.box(0.17, 0.25, -0.23, 0.23, 0.52, 0.96, 'chair_dk')
+chair.box(0.06, 0.18, -0.03, 0.03, 0.42, 0.62, 'steel')
+CHAIRS = []
+for r in range(NT + 1):
+    R0, z0 = t_front(r), t_z(r)
+    Rc = R0 + 0.78
+    for ya_, yb_ in bank_spans(R0 + 0.27):
+        if yb_ - ya_ < 0.8:
+            continue
+        band_y(mbAu, arc_x(R0 + 0.03), arc_x(R0 + 0.50), ya_, yb_, z0 + 0.72, z0 + 0.75, 'display_white')     # desk top
+        if r:
+            band_y(mbAu, arc_x(R0 + 0.03), arc_x(R0 + 0.06), ya_, yb_, z0, z0 + 0.72, 'display_white')    # modesty panel
+        else:
+            nlg = max(1, int(round((yb_ - ya_) / 1.8)))
+            for k in range(nlg + 1):
+                yl = ya_ + 0.05 + (yb_ - ya_ - 0.1) * k / nlg
+                for Rl in (R0 + 0.08, R0 + 0.45):
+                    xl = arc_x(Rl)(yl)
+                    mbAu.box(xl - 0.02, xl + 0.02, yl - 0.02, yl + 0.02, z0, z0 + 0.72, 'steel')
+        t0 = math.asin(max(-1.0, min(1.0, (ya_ + 0.35 - ACY) / Rc)))
+        t1 = math.asin(max(-1.0, min(1.0, (yb_ - 0.35 - ACY) / Rc)))
+        nc = int((t1 - t0) * Rc / 0.75) + 1                                # 0.75 m chair pitch (estimate)
+        for k in range(nc):
+            th = (t0 + t1) / 2 if nc == 1 else t0 + (t1 - t0) * k / (nc - 1)
+            CHAIRS.append(((ACX + Rc * math.cos(th), ACY + Rc * math.sin(th), z0), math.degrees(th)))
+print('FRNY r03 G140 chairs:', len(CHAIRS))
+# teaching wall: low platform, screen, whiteboards, lectern, ceiling projector (estimate)
+mbAu.box(ax0, ax0 + 2.3, 38.6, 48.6, 0.15, 0.45, 'carpet_taupe')
 mbAu.box(ax0 + 0.05, ax0 + 0.12, 40.2, 46.8, 1.9, 5.6, 'screen')
-for y, dF1 in ((ay0 + 0.05, []), (ay1 - 0.05, [48.6])):     # side walls: G doors to the side corridors, r03: F1 door
-    wall_y(mbAu, y, ax0, ax1, 0.15, 3.65, doors=[36.9], th=0.1, mat='wood', dw=1.2, dh=2.3, wains=False)   # N to the
-    wall_y(mbAu, y, ax0, ax1, 3.65, 7.05, doors=dF1, th=0.1, mat='wood', dw=1.2, dh=2.3, wains=False)     # rear aisle
-mbAu.box(32.725, 32.875, 34.5, 43.8, 0.15, 7.05, 'plaster')                # front wall (N part is the G014 east wall)
-mbAu.box(32.875, 32.887, ty0, ty1, 0.15, 7.05, 'plaster')                  # front lining over the F1 slab edges
-# r03: the back wall is the NE wall itself (inner face x' ~50.0); the r02 E-strip entrance is gone
-row6 = MB('FRNY_Auditorium_Seat_Row6_Unit', local=True)
-row8 = MB('FRNY_Auditorium_Seat_Row8_Unit', local=True)
-for mbr, n in ((row6, 6), (row8, 8)):      # r02: upholstered seats with backs, end standards and wood arm caps
-    for i in range(n):
-        yy = -n * 0.3 + i * 0.6 + 0.3
-        mbr.box(-0.24, 0.18, yy - 0.25, yy + 0.25, 0.40, 0.48, 'seat')
-        mbr.box(0.16, 0.26, yy - 0.25, yy + 0.25, 0.48, 0.98, 'seat')
-        mbr.box(0.26, 0.29, yy - 0.24, yy + 0.24, 0.30, 0.96, 'frame_alu')
-    for k2 in range(n + 1):
-        ys = -n * 0.3 + k2 * 0.6
-        mbr.box(-0.16, 0.26, ys - 0.025, ys + 0.025, 0.0, 0.62, 'frame_alu')
-        mbr.box(-0.20, 0.24, ys - 0.035, ys + 0.035, 0.62, 0.66, 'wood')
-# r02: teaching wall: whiteboards flanking the screen, lectern on the stage, ceiling projector (estimate)
 for y0_, y1_ in ((35.6, 39.6), (47.4, 51.4)):
     mbAu.box(ax0 + 0.012, ax0 + 0.045, y0_ - 0.04, y1_ + 0.04, 1.81, 3.09, 'frame_alu')
     mbAu.box(ax0 + 0.045, ax0 + 0.05, y0_, y1_, 1.85, 3.05, 'display_white')
-mbAu.box(ax0 + 2.3, ax0 + 2.85, 40.4, 41.1, 0.95, 2.02, 'wood')
-mbAu.box(ax0 + 2.25, ax0 + 2.9, 40.35, 41.15, 2.02, 2.06, 'dark_panel')
+mbAu.box(ax0 + 1.0, ax0 + 1.55, 40.4, 41.1, 0.45, 1.52, 'wood')
+mbAu.box(ax0 + 0.95, ax0 + 1.6, 40.35, 41.15, 1.52, 1.56, 'dark_panel')
 mbAu.box(41.3, 41.8, 43.2, 43.8, 6.75, 7.05, 'dark_panel')
+for y, dF1 in ((ay0 + 0.05, []), (ay1 - 0.05, [48.6])):     # warm cream side walls: G doors, F1 door to the cross-aisle
+    wall_y(mbAu, y, ax0, ax1, 0.15, 3.65, doors=[36.9], th=0.1, mat='plaster', dw=1.2, dh=2.3, wains=False)
+    wall_y(mbAu, y, ax0, ax1, 3.65, 7.05, doors=dF1, th=0.1, mat='plaster', dw=1.2, dh=2.3, wains=False)
+mbAu.box(32.725, 32.875, 34.5, 43.8, 0.15, 7.05, 'plaster')                # front wall (N part is the G014 east wall)
+mbAu.box(32.875, 32.887, ty0, ty1, 0.15, 7.05, 'plaster')                  # front lining over the F1 slab edges
 
-# ---- G014 unit operations laboratory (double height): platform on steel columns with guardrails and a stair,
-# distillation / absorption columns with skirts, heads, flanges, ladders and piping, a shell-and-tube exchanger and
-# a pipe rack on the E wall (CAMPUSDB G014 'unit operations'; equipment layout estimated)
+
+def wood_wall(y0, y1, z0, z1):
+    """Light wood acoustic panels (1.2 m modules) on the inner face of the NE wall."""
+    n = max(1, int(round((y1 - y0) / 1.2)))
+    for k in range(n):
+        a = y0 + (y1 - y0) * k / n + 0.008; b = y0 + (y1 - y0) * (k + 1) / n - 0.008
+        if b - a > 0.05 and z1 - z0 > 0.05:
+            mbAu.poly([(XIN(a) - 0.015, a, z0), (XIN(a) - 0.015, a, z1), (XIN(b) - 0.015, b, z1), (XIN(b) - 0.015, b, z0)],
+                      'wood_light')
+
+
+WC_AU = [c for c in (31.99 + 3.966 * k for k in range(8)) if ty0 - 0.97 < c < ty1 + 0.97]   # F1 windows (4.55-6.35)
+ed = [ty0] + [v for c in WC_AU for v in (max(ty0, c - 1.02), min(ty1, c + 1.02))] + [ty1]
+for k in range(0, len(ed), 2):
+    wood_wall(ed[k], ed[k + 1], 3.75, 7.0)                                  # piers between the window openings
+for c in WC_AU:
+    wood_wall(max(ty0, c - 1.02), min(ty1, c + 1.02), 3.75, 4.50)
+    wood_wall(max(ty0, c - 1.02), min(ty1, c + 1.02), 6.40, 7.0)
+
+# ---- G014 unit operations laboratory (double height). r03 per RESEARCH ANSWER 8 c (d3d98d88) and photos I06 / I07
+# (+ CHE year-in-pictures 2012-13 p51, 2013-14 p15 / p16): cream-painted CMU to the roof, no suspended ceiling (exposed
+# cream steel joists and deck, linear strip lights), medium-grey epoxy floor with yellow safety-lane stripes, a straight
+# grey steel stair along the W window wall to a level-1 crossover feeding a freestanding two-sided catwalk spine on cream
+# wide-flange portal frames, grey square-tube guards with wire-mesh infill and pipe handrails, matte-black strut cages
+# holding glass / stainless distillation columns with small base reboilers, white bench decks with variac rows, black
+# computer tables, powder-blue experiment boards. All positions, sizes and counts are estimates.
 mbUO = MB('FRNY_SP_Unit_Ops_Rig')
-PX0, PX1, PY0, PY1, PZ = 21.2, 31.8, 49.8, 52.8, 3.48
-mbUO.box(PX0, PX1, PY0, PY1, PZ - 0.06, PZ, 'steel')                              # grating deck
-for ya, yb_ in ((PY0, PY0 + 0.15), (PY1 - 0.15, PY1)):
-    mbUO.box(PX0, PX1, ya, yb_, PZ - 0.30, PZ - 0.06, 'safety')
-for xa in (PX0, PX1 - 0.15):
-    mbUO.box(xa, xa + 0.15, PY0 + 0.15, PY1 - 0.15, PZ - 0.30, PZ - 0.06, 'safety')
-for cx in (21.3, 24.85, 28.3, 31.7):
-    for cy in (49.9, 52.7):
-        mbUO.box(cx - 0.075, cx + 0.075, cy - 0.075, cy + 0.075, 0.15, PZ - 0.30, 'safety')
-rail_run(mbUO, (PX0 + 0.05, PY0 + 0.05), (PX1 - 0.05, PY0 + 0.05), PZ, 'safety')
-rail_run(mbUO, (PX0 + 0.05, PY0 + 0.05), (PX0 + 0.05, PY1 - 0.05), PZ, 'safety')
-rail_run(mbUO, (PX1 - 0.05, PY0 + 0.05), (PX1 - 0.05, PY1 - 0.05), PZ, 'safety')
-rail_run(mbUO, (PX0 + 0.05, PY1 - 0.05), (30.8, PY1 - 0.05), PZ, 'safety')       # gap 30.8-31.8: stair head
-for i in range(18):                                                                # 18 x 185 mm risers
-    zt = 0.15 + (i + 1) * 0.185; yt = 53.1 + (17 - i) * 0.278
-    mbUO.box(30.85, 31.75, yt - 0.30, yt, zt - 0.04, zt, 'steel')
-for xs in (30.82, 31.78):
-    seg_box(mbUO, (xs, 57.85, 0.10), (xs, 52.85, PZ - 0.15), 0.02, 'safety', 0.12)
-    seg_box(mbUO, (xs, 57.85, 1.10), (xs, 52.85, PZ + 1.0), 0.02, 'safety')
-    mbUO.box(xs - 0.025, xs + 0.025, 57.82, 57.87, 0.15, 1.10, 'safety')
-for k, (cx, cy, r, zt) in enumerate(((23.0, 51.0, 0.35, 6.6), (24.4, 51.0, 0.28, 6.0), (26.2, 51.2, 0.45, 5.4), (29.5, 55.5, 0.6, 2.6))):
-    mbUO.cyl(cx, cy, r + 0.05, 0.15, 1.0, 'cabinet', 20)                          # skirt
-    mbUO.cyl(cx, cy, r, 1.0, zt, 'steel', 20, top=False)
-    dome(mbUO, cx, cy, r, zt, r * 0.5, 'steel', 20, 3)
-    z = 1.6
-    while z < zt - 0.3:                                                            # body flanges
-        mbUO.cyl(cx, cy, r + 0.035, z, z + 0.05, 'steel', 20); z += 1.2
-    if k in (0, 2):                                                                # caged-ladder rails + rungs
-        ly = cy + r + 0.22
-        for lx in (cx - 0.2, cx + 0.2):
-            mbUO.box(lx - 0.02, lx + 0.02, ly - 0.02, ly + 0.02, PZ, zt + 0.35, 'safety')
-        z = PZ + 0.3
-        while z < zt + 0.3:
-            mbUO.box(cx - 0.2, cx + 0.2, ly - 0.012, ly + 0.012, z - 0.012, z + 0.012, 'safety'); z += 0.3
-pipe(mbUO, (23.35, 51.0, 5.6), (24.12, 51.0, 5.6), 0.06, 'steel')
-pipe(mbUO, (24.66, 51.1, 4.6), (25.76, 51.1, 4.6), 0.06, 'steel')
-pipe(mbUO, (26.64, 51.2, 2.0), (29.5, 51.2, 2.0), 0.07, 'steel')
-pipe(mbUO, (29.5, 51.13, 2.0), (29.5, 54.92, 2.0), 0.07, 'steel')
-for a_, b_ in (((23.0, 51.0, 6.7), (23.0, 51.0, 6.9)), ((23.0, 50.93, 6.9), (23.0, 57.07, 6.9)), ((23.0, 57.0, 6.97), (23.0, 57.0, 1.0))):
-    pipe(mbUO, a_, b_, 0.07, 'steel')                                              # vapour line to the exchanger
-hcyl(mbUO, 21.6, 25.0, 57.0, 0.75, 0.30, 'steel', 16)                             # shell-and-tube exchanger
-hcyl(mbUO, 21.45, 21.6, 57.0, 0.75, 0.34, 'steel', 16); hcyl(mbUO, 25.0, 25.15, 57.0, 0.75, 0.34, 'steel', 16)
-for xs in (22.2, 24.4):
-    mbUO.box(xs - 0.1, xs + 0.1, 56.75, 57.25, 0.15, 0.55, 'safety')
-for zp in (5.0, 5.3, 5.6):                                                         # pipe rack on the E wall
+PZ = 3.48                                                                  # catwalk deck (18 x 185 mm risers)
+SX0, SX1, SY0, SY1 = 25.6, 27.4, 45.6, 59.0                                # central spine
+STX0, STX1, STY0, STY1 = 20.45, 21.35, 52.3, 57.3                          # stair along the W window wall
+UNI, TF, TW = 0.021, 0.014, 0.009                                          # strut half-width; flange / web thickness
+
+
+def h_beam_x(mb, x0, x1, y, zc, d, b, mat):
+    mb.box(x0, x1, y - b / 2, y + b / 2, zc + d / 2 - TF, zc + d / 2, mat)
+    mb.box(x0, x1, y - b / 2, y + b / 2, zc - d / 2, zc - d / 2 + TF, mat)
+    mb.box(x0, x1, y - TW / 2, y + TW / 2, zc - d / 2 + TF, zc + d / 2 - TF, mat)
+
+
+def h_beam_y(mb, y0, y1, x, zc, d, b, mat):
+    mb.box(x - b / 2, x + b / 2, y0, y1, zc + d / 2 - TF, zc + d / 2, mat)
+    mb.box(x - b / 2, x + b / 2, y0, y1, zc - d / 2, zc - d / 2 + TF, mat)
+    mb.box(x - TW / 2, x + TW / 2, y0, y1, zc - d / 2 + TF, zc + d / 2 - TF, mat)
+
+
+def h_col(mb, x, y, z0, z1, d, b, mat):
+    """Wide-flange column, web in the x-z (portal) plane."""
+    mb.box(x - d / 2, x - d / 2 + TF, y - b / 2, y + b / 2, z0, z1, mat)
+    mb.box(x + d / 2 - TF, x + d / 2, y - b / 2, y + b / 2, z0, z1, mat)
+    mb.box(x - d / 2 + TF, x + d / 2 - TF, y - TW / 2, y + TW / 2, z0, z1, mat)
+
+
+def mesh_guard(mb, pa, pb, za, zb, h=1.07):
+    """Grey square-tube guard with woven wire-mesh infill and a pipe handrail (I06 / I07), base za at pa to zb at pb."""
+    L = math.hypot(pb[0] - pa[0], pb[1] - pa[1]); n = max(1, int(math.ceil(L / 1.5)))
+    for k in range(n + 1):
+        t = k / n
+        px, py, pz = pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t, za + (zb - za) * t
+        mb.box(px - 0.022, px + 0.022, py - 0.022, py + 0.022, pz, pz + h - 0.03, 'rig_grey')
+    for zr in (0.10, h - 0.10):
+        seg_box(mb, (pa[0], pa[1], za + zr), (pb[0], pb[1], zb + zr), 0.02, 'rig_grey')
+    pipe(mb, (pa[0], pa[1], za + h), (pb[0], pb[1], zb + h), 0.021, 'rig_grey', 10)
+    mb.poly([(pa[0], pa[1], za + 0.12), (pb[0], pb[1], zb + 0.12), (pb[0], pb[1], zb + h - 0.12),
+             (pa[0], pa[1], za + h - 0.12)], 'guard_mesh')
+
+
+def strut_cage(mb, x0, x1, y0, y1, nx, ny, levels):
+    """Matte-black 3D strut cage (I06 / I07): posts on a grid, ties at each level, diagonals on the end frames."""
+    xs = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)]
+    ys = [y0 + (y1 - y0) * j / ny for j in range(ny + 1)]
+    for x in xs:
+        for y in ys:
+            mb.box(x - UNI, x + UNI, y - UNI, y + UNI, 0.15, levels[-1], 'unistrut')
+    for z in levels[1:]:
+        for x in xs:
+            mb.box(x - UNI, x + UNI, y0, y1, z - UNI, z + UNI, 'unistrut')
+        for y in ys:
+            mb.box(x0, x1, y - UNI, y + UNI, z - UNI, z + UNI, 'unistrut')
+    for y in (y0, y1):
+        for za, zb in zip(levels[1:-1], levels[2:]):
+            seg_box(mb, (x0, y, za), (x1, y, zb), UNI * 0.8, 'unistrut')
+    return xs, ys
+
+
+def dist_column(mb, cx, cy, zb, zt, stainless=False):
+    """Glass (or stainless) column: small cylindrical base reboiler, flanged sections, coil condenser, reflux head."""
+    mb.cyl(cx, cy, 0.19, zb, zb + 0.40, 'steel', 18)
+    mb.cyl(cx, cy, 0.21, zb + 0.40, zb + 0.43, 'steel', 18)
+    z, k = zb + 0.43, 0
+    while z < zt - 1.05:                                                   # float-safe: z grows >= 0.02 per pass
+        z1 = min(z + 0.90, zt - 1.05)
+        mb.cyl(cx, cy, 0.055, z, z1, 'steel' if (stainless or k % 3 == 2) else 'glass_int', 12, top=False)
+        mb.cyl(cx, cy, 0.095, z1 - 0.02, z1 + 0.02, 'steel', 12)          # flange pair
+        z, k = z1 + 0.02, k + 1
+    mb.cyl(cx, cy, 0.09, z, zt - 0.12, 'glass_int', 12, top=False)        # condenser jacket
+    zc = z + 0.06
+    while zc < zt - 0.15:
+        mb.cyl(cx, cy, 0.075, zc, zc + 0.012, 'steel', 12); zc += 0.075    # coil seen through the jacket
+    mb.cyl(cx, cy, 0.11, zt - 0.12, zt, 'steel', 12)                        # reflux head
+    pipe(mb, (cx, cy, zt - 0.06), (cx + 0.35, cy, zt - 0.06), 0.015, 'steel')
+
+
+def variacs(mb, pts, z):
+    """Small grey variac boxes with black knobs (I06 / I07)."""
+    for vx, vy in pts:
+        mb.box(vx - 0.09, vx + 0.09, vy - 0.07, vy + 0.07, z, z + 0.15, 'cabinet')
+        mb.cyl(vx, vy, 0.035, z + 0.15, z + 0.18, 'dark_panel', 10)
+
+
+# floor: medium-grey epoxy with ~0.10 m yellow safety-lane stripes around the rigs (ANSWER 8 c2)
+mbUO.poly([(20.25, 43.9, 0.156), (32.7, 43.9, 0.156), (32.7, 61.9, 0.156), (20.25, 61.9, 0.156)], 'epoxy')
+for x0_, x1_, y0_, y1_ in ((22.85, 22.95, 45.9, 56.8), (25.25, 25.35, 45.9, 58.8), (27.75, 27.85, 45.9, 58.8),
+                           (30.95, 31.05, 45.9, 58.8), (21.45, 31.05, 45.85, 45.95)):
+    mbUO.poly([(x0_, y0_, 0.158), (x1_, y0_, 0.158), (x1_, y1_, 0.158), (x0_, y1_, 0.158)], 'safety')
+# strut cages flanking the spine, columns, bench decks with variacs, experiment boards (ANSWER 8 c5)
+LEV = (0.15, 0.40, 0.95, 2.2, 3.48, 4.8, 6.2)
+GRID = {'W': strut_cage(mbUO, 23.0, 25.2, 46.2, 56.6, 2, 7, LEV), 'E': strut_cage(mbUO, 27.9, 30.9, 46.2, 58.6, 2, 8, LEV)}
+
+
+def cell(key, i, j):
+    xs, ys = GRID[key]
+    return xs[i], xs[i + 1], ys[j], ys[j + 1]
+
+
+for key, i, j, zt, ss in (('W', 0, 1, 6.0, False), ('W', 1, 3, 5.6, False), ('W', 0, 5, 6.0, True), ('E', 1, 1, 6.0, False),
+                          ('E', 0, 2, 5.4, False), ('E', 1, 4, 6.0, True), ('E', 0, 6, 5.8, False)):
+    xa, xb, ya, yb = cell(key, i, j)
+    cx, cy = (xa + xb) / 2, (ya + yb) / 2
+    mbUO.box(cx - 0.30, cx + 0.30, cy - 0.30, cy + 0.30, 0.36, 0.40, 'unistrut')      # base plate on the 0.40 ties
+    dist_column(mbUO, cx, cy, 0.40, zt, ss)
+for key, i, j in (('W', 1, 0), ('W', 0, 2), ('W', 1, 5), ('W', 1, 6), ('E', 0, 0), ('E', 0, 3), ('E', 1, 5), ('E', 0, 7)):
+    xa, xb, ya, yb = cell(key, i, j)
+    mbUO.box(xa, xb, ya, yb, 0.93, 0.96, 'display_white')                  # white laminate bench deck
+    variacs(mbUO, [((xa + xb) / 2, ya + 0.25 + k * 0.32) for k in range(4)], 0.96)
+for xb0, xb1, yb0, yb1 in ((22.955, 22.975, 47.2, 48.4), (22.955, 22.975, 51.6, 52.8), (30.925, 30.945, 48.6, 49.8),
+                           (30.925, 30.945, 53.3, 54.5)):
+    mbUO.box(xb0, xb1, yb0, yb1, 1.1, 2.9, 'board_blue')                   # powder-blue experiment boards
+# black computer tables with monitors (operators face S) and a white bench with variacs on the S wall
+for x0_ in (25.6, 28.4):
+    mbUO.box(x0_, x0_ + 2.4, 44.1, 44.9, 0.74, 0.77, 'bench_top')
+    for lx in (x0_ + 0.05, x0_ + 2.31):
+        for ly in (44.15, 44.81):
+            mbUO.box(lx, lx + 0.04, ly, ly + 0.04, 0.15, 0.74, 'unistrut')
+    for mx in (x0_ + 0.6, x0_ + 1.8):
+        mbUO.box(mx - 0.30, mx + 0.30, 44.36, 44.39, 0.86, 1.20, 'dark_panel')
+        mbUO.box(mx - 0.03, mx + 0.03, 44.31, 44.36, 0.77, 0.88, 'unistrut')
+mbUO.box(20.4, 22.9, 44.05, 44.8, 0.90, 0.93, 'display_white')
+for lx in (20.45, 22.81):
+    for ly in (44.08, 44.73):
+        mbUO.box(lx, lx + 0.04, ly, ly + 0.04, 0.15, 0.90, 'unistrut')
+variacs(mbUO, [(20.75 + k * 0.6, 44.4) for k in range(4)], 0.93)
+# catwalk: crossover + spine decks on cream wide-flange portal frames (ANSWER 8 c3)
+mbUO.box(STX0, SX0, STY1, SY1, PZ - 0.04, PZ, 'rig_grey')
+mbUO.box(SX0, SX1, SY0, SY1, PZ - 0.04, PZ, 'rig_grey')
+for xb in (SX0 + 0.1, SX1 - 0.1):
+    h_beam_y(mbUO, SY0, SY1, xb, PZ - 0.19, 0.30, 0.15, 'steel_cream')
+for yb in (STY1 + 0.1, SY1 - 0.1):
+    h_beam_x(mbUO, STX0, SX0 + 0.1, yb, PZ - 0.19, 0.30, 0.15, 'steel_cream')
+for yc in (46.0, 50.3, 54.6, 58.9):
+    for xc in (SX0 + 0.1, SX1 - 0.1):
+        h_col(mbUO, xc, yc, 0.15, PZ - 0.34, 0.25, 0.25, 'steel_cream')
+    h_beam_x(mbUO, SX0 + 0.1, SX1 - 0.1, yc, PZ - 0.19, 0.30, 0.15, 'steel_cream')
+for xc in (21.45, 23.5):
+    h_col(mbUO, xc, SY1 - 0.1, 0.15, PZ - 0.34, 0.25, 0.25, 'steel_cream')
+# guards (ANSWER 8 c4): spine E / W / S, N edge, crossover S edge and W end
+mesh_guard(mbUO, (SX1 - 0.03, SY0 + 0.03), (SX1 - 0.03, SY1 - 0.03), PZ, PZ)
+mesh_guard(mbUO, (SX0 + 0.03, SY0 + 0.03), (SX0 + 0.03, STY1), PZ, PZ)
+mesh_guard(mbUO, (SX0 + 0.03, SY0 + 0.03), (SX1 - 0.03, SY0 + 0.03), PZ, PZ)
+mesh_guard(mbUO, (STX0 + 0.03, SY1 - 0.03), (SX1 - 0.03, SY1 - 0.03), PZ, PZ)
+mesh_guard(mbUO, (STX1 + 0.05, STY1 + 0.03), (SX0, STY1 + 0.03), PZ, PZ)
+mesh_guard(mbUO, (STX0 + 0.03, STY1 + 0.03), (STX0 + 0.03, SY1 - 0.03), PZ, PZ)
+# straight grey steel stair along the W window wall (I06): 18 x 185 mm risers, 278 mm going, top riser to the deck
+for i in range(17):
+    zt = 0.15 + (i + 1) * 0.185; yt = STY0 + (i + 1) * 0.278
+    mbUO.box(STX0, STX1, yt - 0.30, yt, zt - 0.04, zt, 'rig_grey')
+for xs in (STX0 - 0.03, STX1 + 0.03):
+    seg_box(mbUO, (xs, STY0 - 0.05, 0.17), (xs, STY1, PZ - 0.15), 0.02, 'rig_grey', 0.12)    # stays above z 0
+mesh_guard(mbUO, (STX1 + 0.06, STY0 + 0.28), (STX1 + 0.06, STY1), 0.335, PZ, 0.95)
+pipe(mbUO, (STX0 - 0.09, STY0 + 0.28, 1.235), (STX0 - 0.09, STY1, PZ + 0.90), 0.021, 'rig_grey', 10)   # wall rail
+for zp in (5.0, 5.3, 5.6):                                                 # pipe rack on the E wall (kept from r01)
     pipe(mbUO, (32.5, 44.5, zp), (32.5, 61.5, zp), 0.06, 'steel')
 for yb_ in (45.0, 48.0, 51.0, 54.0, 57.0, 60.0):
-    mbUO.box(32.38, 32.725, yb_ - 0.03, yb_ + 0.03, 4.88, 4.93, 'safety')
+    mbUO.box(32.38, 32.705, yb_ - 0.03, yb_ + 0.03, 4.88, 4.93, 'rig_grey')
+# cream-painted CMU linings to the deck (ANSWER 8 c1), clear of the door / viewing-window openings
+for x0_, x1_, y0_, y1_, z0_, z1_ in (
+        (20.227, 20.245, 43.9, 46.1, 0.15, 7.45), (20.227, 20.245, 47.9, 50.74, 0.15, 7.45), (20.227, 20.245, 46.1, 47.9, 2.55, 7.45),
+        (32.705, 32.723, 43.9, 54.1, 0.15, 7.45), (32.705, 32.723, 55.9, 61.9, 0.15, 7.45), (32.705, 32.723, 54.1, 55.9, 2.55, 7.45),
+        (20.25, 23.1, 43.877, 43.895, 0.15, 4.6), (24.9, 32.7, 43.877, 43.895, 0.15, 4.6), (23.1, 24.9, 43.877, 43.895, 2.55, 4.6),
+        (20.25, 21.0, 43.877, 43.895, 4.6, 6.4), (31.8, 32.7, 43.877, 43.895, 4.6, 6.4), (20.25, 32.7, 43.877, 43.895, 6.4, 7.45),
+        (20.3, 21.0, 61.925, 61.94, 0.15, 7.45), (31.0, 32.7, 61.925, 61.94, 0.15, 7.45), (21.0, 31.0, 61.925, 61.94, 0.15, 0.6)):
+    mbUO.box(x0_, x1_, y0_, y1_, z0_, z1_, 'cmu')
+# exposed roof structure: cream deck soffit, wide-flange joists, suspended linear strip lights (ANSWER 8 c1)
+mbUO.box(20.25, 32.7, 43.9, 61.95, 7.43, 7.449, 'steel_cream', top=False)
+for k in range(9):
+    h_beam_x(mbUO, 20.25, 32.7, 44.6 + k * 2.15, 7.255, 0.35, 0.17, 'steel_cream')
+for xl in (21.8, 24.2, 26.5, 28.8, 31.2):
+    mbUO.box(xl - 0.09, xl + 0.09, 44.4, 61.4, 6.92, 6.98, 'cabinet')
+    light_mesh.poly([(xl - 0.07, 44.45, 6.915), (xl - 0.07, 61.35, 6.915), (xl + 0.07, 61.35, 6.915), (xl + 0.07, 44.45, 6.915)],
+                    'ceiling_light')
+    for k in range(9):
+        yh = 44.6 + k * 2.15
+        mbUO.box(xl - 0.006, xl + 0.006, yh - 0.006, yh + 0.006, 6.98, 7.08, 'rig_grey')   # hanger rods
 
 # ---- stairs (dog-leg): flights + landings, in the slab holes
 mbSt2 = MB('FRNY_SP_Interior_Stairs')
@@ -2240,18 +2503,6 @@ for bx in (35.9, 38.7, 41.5):                  # r02: G111 / G118 Mader teaching
         icol.objects.link(o); o.parent = root
         o.location = W3((bx, by, 0.15)); o.rotation_euler = (0, 0, BASE_RZ)
         benches.append(o)
-proto_r6 = row6.build(root, icol); proto_r6.name = 'FRNY_Auditorium_Seat_Row_000'
-proto_r8 = row8.build(root, icol); proto_r8.name = 'FRNY_Auditorium_Seat_Row_001'
-k = 2
-for r in range(NR):
-    x0r = ax0 + 4.6 + r * 1.05 + 0.35; zr = 0.15 + (r + 1) * 0.32
-    for yc, proto in ((38.0, proto_r6), (43.5, proto_r8), (49.0, proto_r6)):
-        if r == 0 and yc < 45.0:
-            o = proto
-        else:
-            o = bpy.data.objects.new('FRNY_Auditorium_Seat_Row_%03d' % k, proto.data); k += 1
-            icol.objects.link(o); o.parent = root
-        o.location = W3((x0r, yc, zr)); o.rotation_euler = (0, 0, BASE_RZ)
 proto_ab = benchA.build(root, icol); proto_ab.name = 'FRNY_Atrium_Bench_000'
 BENCH_AT = [((14.0, yb, 0.15), 0.0) for yb in (26.5, 29.5, 38.0, 41.0)] + [((xb, 43.15, 0.15), 90.0) for xb in (26.65, 28.85, 31.05)] + \
     [((55.6, yb, 0.15), 0.0) for yb in (40.6, 46.6)]          # r03: two benches in the crescent foyer (estimate)
@@ -2302,6 +2553,7 @@ for fi, (z0, _z1) in enumerate(FLOORS_N[1:], 1):      # 2004 addition offices (F
         if fi > 1 or c > 32.85:
             DESKS.append(((c, 61.0, z0), -90.0))
 dup_set(desk, 'FRNY_Desk_%03d', DESKS)
+dup_set(chair, 'FRNY_Auditorium_Chair_%03d', CHAIRS)      # r03 G140 chairs (I08)
 
 # r03: office dressing (estimate, era-typical): a bookcase with books plus a 4-drawer filing cabinet against each
 # cross wall of the 1939 outer offices (r01 review: the generic rooms read as empty shells)
