@@ -3,6 +3,20 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
+## Session 2026-12-08 (addendum SESSION_2026-12-08.md; builder conversation 658a8275-184e-48db-aa56-ec597fff717a)
+- Branch is now `master`. Review cap: at most 3 reviews this session; the coordinator workflow spawns reviewers
+  (builders no longer spawn them). Reviews this session: 0.
+- **r03 is built, rendered and ready for review 1:** asset SHA-256
+  0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a (cache copy `assets/r03_0d24efae659c.blend`),
+  fresh-open check `r03/fresh_open.json` passes. Render set: `tools/plans/renders_after_build.json` on the saved asset
+  (exit 0, `cache/diag/blender_r03_renders2.log`), finalized with `finalize_renders.py r03 --baseline baseline_next30`
+  into `audit/potter_engineering/second_pass/r03/`. change_log r03 placeholders filled; `review_prompts/r03_primary.md`
+  has the SHA. Review folder for the next reviewer: `audit/potter_engineering/second_pass/review_r03/`.
+- Raw-byte `sha_check.py` now says MISMATCH only because the master checkout wrote CRLF; LF-normalised hashes match
+  the snapshot headers (change_log r03 QA).
+- Next: when review 1 returns, check result.json (SHA, sums), commit the review folder, record the score in status.json,
+  fix every evidence-backed finding as r04 (build with `plans/build_final.json rev=r04`), render, commit.
+
 ## r03c went live (2026-12-08 ~02:59Z, while r03 still waited for a slot)
 - The corridor/partition re-trace (plan in "Paused" below) was verified in the scratch wc and copied to the live
   files at 02:59:11Z with the pipe log still "waiting" (queue position 2): `int_b.py` 55ae151cfc56, `int_c.py`

@@ -1,0 +1,947 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\potter_engineering.blend",
+ "engine": "CYCLES CPU",
+ "samples": 12,
+ "denoiser": "OpenImageDenoise",
+ "world": "uniform sky 0.6 + sun 2.6 (as sp_render), Standard view",
+ "ground": "plane at z=-0.02 (real grade)",
+ "never_saved": true,
+ "views": {
+  "int_ksfu_room234_F2": {
+   "group": "interior",
+   "target": [
+    31.6,
+    47.0,
+    5.98
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    42.0,
+    47.0,
+    6.48
+   ],
+   "cam_rot_deg": [
+    87.25,
+    0.0,
+    90.0
+   ],
+   "lens_mm": 16.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_malott_commons_F1": {
+   "group": "interior",
+   "target": [
+    55.2,
+    12.6,
+    1.6099999999999999
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    48.9,
+    3.4,
+    2.21
+   ],
+   "cam_rot_deg": [
+    86.92,
+    -0.0,
+    -34.4
+   ],
+   "lens_mm": 16.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_room141_potr_lab_F1": {
+   "group": "interior",
+   "target": [
+    12.5,
+    33.0,
+    1.45
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    25.5,
+    24.2,
+    2.36
+   ],
+   "cam_rot_deg": [
+    86.68,
+    -0.0,
+    55.91
+   ],
+   "lens_mm": 18.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_room141_pool_arena_F1": {
+   "group": "interior",
+   "target": [
+    10.8,
+    33.4,
+    1.56
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    16.6,
+    29.9,
+    2.31
+   ],
+   "cam_rot_deg": [
+    83.68,
+    -0.0,
+    58.89
+   ],
+   "lens_mm": 16.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_corridor_F1_east": {
+   "group": "interior",
+   "target": [
+    49.6,
+    40.0,
+    1.9100000000000001
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    49.6,
+    17.8,
+    2.26
+   ],
+   "cam_rot_deg": [
+    89.1,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 20.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_corridor_F1_north": {
+   "group": "interior",
+   "target": [
+    19.0,
+    40.3,
+    1.9100000000000001
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    47.2,
+    40.3,
+    2.26
+   ],
+   "cam_rot_deg": [
+    89.29,
+    -0.0,
+    90.0
+   ],
+   "lens_mm": 20.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_tower_SE_stair": {
+   "group": "interior",
+   "target": [
+    51.2,
+    -2.5,
+    3.81
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 3.0,
+   "cam_loc": [
+    51.2,
+    1.9,
+    2.21
+   ],
+   "cam_rot_deg": [
+    -70.02,
+    180.0,
+    0.0
+   ],
+   "lens_mm": 14.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_area160_workshop_F1": {
+   "group": "interior",
+   "target": [
+    27.0,
+    9.5,
+    1.6099999999999999
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    45.5,
+    3.6,
+    2.26
+   ],
+   "cam_rot_deg": [
+    88.08,
+    -0.0,
+    72.31
+   ],
+   "lens_mm": 16.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "int_room205_vignette_F2": {
+   "group": "interior",
+   "target": [
+    41.0,
+    7.5,
+    5.4799999999999995
+   ],
+   "ground_plane_hidden": false,
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": 2.0,
+   "cam_loc": [
+    47.5,
+    11.4,
+    6.58
+   ],
+   "cam_rot_deg": [
+    81.74,
+    0.0,
+    120.96
+   ],
+   "lens_mm": 16.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "glz_south_storefront": {
+   "group": "glazing/entrance",
+   "target": [
+    36.5,
+    2.15,
+    2.4
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    33.5,
+    -5.0,
+    1.7
+   ],
+   "cam_rot_deg": [
+    95.16,
+    -0.0,
+    -22.76
+   ],
+   "lens_mm": 24.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "glz_east_upper_rows": {
+   "group": "glazing/entrance",
+   "target": [
+    58.3,
+    27.0,
+    7.5
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    66.5,
+    21.0,
+    1.7
+   ],
+   "cam_rot_deg": [
+    119.72,
+    0.0,
+    53.81
+   ],
+   "lens_mm": 28.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "glz_north_upper_rows": {
+   "group": "glazing/entrance",
+   "target": [
+    37.0,
+    51.75,
+    7.5
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    35.5,
+    61.5,
+    1.7
+   ],
+   "cam_rot_deg": [
+    -59.55,
+    180.0,
+    8.75
+   ],
+   "lens_mm": 24.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "glz_west_room141": {
+   "group": "glazing/entrance",
+   "target": [
+    8.7,
+    28.0,
+    1.75
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    5.6,
+    26.0,
+    2.25
+   ],
+   "cam_rot_deg": [
+    82.28,
+    -0.0,
+    -57.17
+   ],
+   "lens_mm": 20.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_NE_entrance": {
+   "group": "glazing/entrance",
+   "target": [
+    55.5,
+    51.2,
+    2.6
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    61.0,
+    60.5,
+    1.7
+   ],
+   "cam_rot_deg": [
+    94.76,
+    -0.0,
+    149.4
+   ],
+   "lens_mm": 24.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "ent_SE_entrance": {
+   "group": "glazing/entrance",
+   "target": [
+    55.2,
+    2.67,
+    2.6
+   ],
+   "res": [
+    1100,
+    682
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    61.5,
+    -4.5,
+    1.7
+   ],
+   "cam_rot_deg": [
+    95.39,
+    0.0,
+    41.3
+   ],
+   "lens_mm": 24.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_archives_166": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     62,
+     73
+    ],
+    "heading_deg": 205,
+    "eye_height_m": 1.6,
+    "registration": "estimated from tower/bay alignment"
+   },
+   "fov_note": "horizontal 62 deg (estimate)",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    62.0,
+    73.0,
+    1.6
+   ],
+   "cam_rot_deg": [
+    93.0,
+    0.0,
+    155.0
+   ],
+   "lens_mm": 29.96,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_sv_north_entry_2017": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     59.7,
+     71.6
+    ],
+    "heading_deg": 210,
+    "eye_height_m": 2.5
+   },
+   "fov_note": "vertical 75.0 deg",
+   "res": [
+    1280,
+    720
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    59.7,
+    71.6,
+    2.5
+   ],
+   "cam_rot_deg": [
+    93.0,
+    0.0,
+    150.0
+   ],
+   "lens_mm": 15.64,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_sv_north_panels_2017": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     33.3,
+     68.8
+    ],
+    "heading_deg": 180,
+    "pitch_deg": 12,
+    "vertical_fov_deg": 90,
+    "eye_height_m": 2.5
+   },
+   "fov_note": "vertical 90 deg",
+   "res": [
+    1280,
+    720
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    33.3,
+    68.8,
+    2.5
+   ],
+   "cam_rot_deg": [
+    -78.0,
+    180.0,
+    0.0
+   ],
+   "lens_mm": 12.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_sv_northwest_loading_2017": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     22.4,
+     63.9
+    ],
+    "heading_deg": 198.5,
+    "pitch_deg": 5,
+    "vertical_fov_deg": 75,
+    "eye_height_m": 2.5
+   },
+   "fov_note": "vertical 75 deg",
+   "res": [
+    1280,
+    720
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    22.4,
+    63.9,
+    2.5
+   ],
+   "cam_rot_deg": [
+    95.0,
+    0.0,
+    161.5
+   ],
+   "lens_mm": 15.64,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_sv_southeast_entry_2017": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     65.9,
+     -10.8
+    ],
+    "heading_deg": 310,
+    "eye_height_m": 2.5
+   },
+   "fov_note": "vertical 75.0 deg",
+   "res": [
+    1280,
+    720
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    65.9,
+    -10.8,
+    2.5
+   ],
+   "cam_rot_deg": [
+    93.0,
+    -0.0,
+    50.0
+   ],
+   "lens_mm": 15.64,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_sv_south_distant_2017": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     37.8,
+     -53.8
+    ],
+    "heading_deg": 0,
+    "vertical_fov_deg": 90,
+    "eye_height_m": 2.5
+   },
+   "fov_note": "vertical 90 deg",
+   "res": [
+    1280,
+    720
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    37.8,
+    -53.8,
+    2.5
+   ],
+   "cam_rot_deg": [
+    93.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 12.0,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_purdue_exterior": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     72,
+     -18
+    ],
+    "heading_deg": 305,
+    "eye_height_m": 1.6,
+    "registration": "approximate"
+   },
+   "fov_note": "horizontal 62 deg (estimate)",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    72.0,
+    -18.0,
+    1.6
+   ],
+   "cam_rot_deg": [
+    93.0,
+    -0.0,
+    55.0
+   ],
+   "lens_mm": 29.96,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_study_terrace_panels": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     23,
+     -11
+    ],
+    "heading_deg": 50,
+    "eye_height_m": 2.8,
+    "registration": "approximate (terrace level)"
+   },
+   "fov_note": "horizontal 62 deg (estimate)",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    23.0,
+    -11.0,
+    2.8
+   ],
+   "cam_rot_deg": [
+    93.0,
+    0.0,
+    -50.0
+   ],
+   "lens_mm": 29.96,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_study_ramp": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     22,
+     -13
+    ],
+    "heading_deg": 65,
+    "eye_height_m": 1.6,
+    "registration": "from reference_index.json (research lead): potter_study.pdf pp. 60, 64 ('106 feet from the entrance') and p. 67 civil/landscape plan; FOV not known (horizontal 62 deg default)"
+   },
+   "fov_note": "horizontal 62 deg (estimate)",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    22.0,
+    -13.0,
+    1.6
+   ],
+   "cam_rot_deg": [
+    93.0,
+    0.0,
+    -65.0
+   ],
+   "lens_mm": 29.96,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_study_loading_dock": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     13,
+     54
+    ],
+    "heading_deg": 185,
+    "eye_height_m": 1.6,
+    "registration": "approximate"
+   },
+   "fov_note": "horizontal 62 deg (estimate)",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    13.0,
+    54.0,
+    1.6
+   ],
+   "cam_rot_deg": [
+    93.0,
+    -0.0,
+    175.0
+   ],
+   "lens_mm": 29.96,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_ecn_cam18_west_2015": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     -210,
+     -75
+    ],
+    "heading_deg": 68,
+    "pitch_deg": -4.6,
+    "vertical_fov_deg": 10.7,
+    "eye_height_m": 28.0,
+    "registration": "position, heading and height from reference_index.json (elevated webcam on Beering Hall); pitch aims at z ~7 m on the building (estimate); FOV chosen to frame the west face like the saved crop (estimate, horizontal ~16 deg)"
+   },
+   "fov_note": "vertical 10.7 deg",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    -210.0,
+    -75.0,
+    28.0
+   ],
+   "cam_rot_deg": [
+    85.4,
+    0.0,
+    -68.0
+   ],
+   "lens_mm": 128.14,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "match_ecn_cam68_ne_2020": {
+   "group": "matched",
+   "viewpoint": {
+    "local_xy_m": [
+     95,
+     135
+    ],
+    "heading_deg": 205,
+    "pitch_deg": -10.7,
+    "vertical_fov_deg": 16.8,
+    "eye_height_m": 24.0,
+    "registration": "position, heading and height from reference_index.json (elevated webcam on the MSEE roof); pitch aims at z ~7 m on the NE tower (estimate); FOV chosen to frame the NE tower and entrance like the saved 4K crop (estimate, horizontal ~25 deg)"
+   },
+   "fov_note": "vertical 16.8 deg",
+   "res": [
+    1200,
+    800
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    95.0,
+    135.0,
+    24.0
+   ],
+   "cam_rot_deg": [
+    79.3,
+    0.0,
+    155.0
+   ],
+   "lens_mm": 81.26,
+   "type": "PERSP",
+   "ortho_scale": null
+  },
+  "plan_F3_cut_10p6": {
+   "group": "plan",
+   "cut_z": 10.59,
+   "note": "everything above z=10.59 removed (in memory)",
+   "res": [
+    1100,
+    1100
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    29.6,
+    25.65,
+    80.0
+   ],
+   "cam_rot_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 72.0
+  },
+  "plan_F2_cut_6p3": {
+   "group": "plan",
+   "cut_z": 6.279999999999999,
+   "note": "everything above z=6.28 removed (in memory)",
+   "res": [
+    1100,
+    1100
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    29.6,
+    25.65,
+    80.0
+   ],
+   "cam_rot_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 72.0
+  },
+  "plan_F1_cut_2p0": {
+   "group": "plan",
+   "cut_z": 2.01,
+   "note": "everything above z=2.01 removed (in memory)",
+   "res": [
+    1100,
+    1100
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    29.6,
+    25.65,
+    80.0
+   ],
+   "cam_rot_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 72.0
+  },
+  "section_y46p5_look_north": {
+   "group": "section",
+   "cut": "y=46.50",
+   "note": "geometry on the camera side removed (in memory)",
+   "res": [
+    1397,
+    698
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    29.6,
+    -45.0,
+    6.0
+   ],
+   "cam_rot_deg": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 70.0
+  },
+  "section_y27_look_north": {
+   "group": "section",
+   "cut": "y=27.00",
+   "note": "geometry on the camera side removed (in memory)",
+   "res": [
+    1397,
+    698
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    29.6,
+    -45.0,
+    6.0
+   ],
+   "cam_rot_deg": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 70.0
+  },
+  "section_x13_look_east": {
+   "group": "section",
+   "cut": "x=13.00",
+   "note": "geometry on the camera side removed (in memory)",
+   "res": [
+    1397,
+    698
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    -40.0,
+    25.6,
+    6.0
+   ],
+   "cam_rot_deg": [
+    90.0,
+    -0.0,
+    -90.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 72.0
+  },
+  "section_x49_look_east": {
+   "group": "section",
+   "cut": "x=49.00",
+   "note": "geometry on the camera side removed (in memory)",
+   "res": [
+    1397,
+    698
+   ],
+   "exposure": -0.4,
+   "cam_loc": [
+    -40.0,
+    25.6,
+    6.0
+   ],
+   "cam_rot_deg": [
+    90.0,
+    -0.0,
+    -90.0
+   ],
+   "lens_mm": 50.0,
+   "type": "ORTHO",
+   "ortho_scale": 72.0
+  }
+ }
+}

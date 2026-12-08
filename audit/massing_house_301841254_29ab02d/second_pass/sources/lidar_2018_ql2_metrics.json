@@ -1,0 +1,67 @@
+{
+  "building_id": "massing_house_301841254_29ab02d",
+  "tile": "in2018_29951885_12",
+  "copc_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+  "horizontal_crs": "EPSG:2968 (NAD83 / Indiana West, US survey feet)",
+  "vertical_crs": "EPSG:6360 (NAVD88 height ftUS, Geoid12B; converted at 1200/3937 m/ftUS)",
+  "acquisition_year": "2018 (Indiana Statewide QL2 3DEP LiDAR)",
+  "clipped_point_count": 21955,
+  "cache_clip_sha256": "ba0aa65246243d6cda5ef10f00793e28c627638c1d2bb41038ebbd426a96c645",
+  "z_ref_navd88_m": 190.8,
+  "site_grades_m": {
+    "east_upper_front_lawn": {
+      "navd88_median_m": 190.8,
+      "z_rel_m": 0.0
+    },
+    "east_north_patio": {
+      "navd88_median_m": 190.89,
+      "z_rel_m": 0.09
+    },
+    "west_alley_parking": {
+      "navd88_median_m": 190.78,
+      "z_rel_m": -0.02
+    },
+    "south_side_yard": {
+      "navd88_median_m": 190.91,
+      "z_rel_m": 0.11
+    },
+    "north_parking_pad": {
+      "navd88_median_m": 190.47,
+      "z_rel_m": -0.33
+    },
+    "east_sidewalk_curb": {
+      "navd88_median_m": 190.63,
+      "z_rel_m": -0.17
+    },
+    "n_university_st_roadway": {
+      "navd88_median_m": 189.86,
+      "z_rel_m": -0.94
+    },
+    "w_6th_st_roadway": {
+      "navd88_median_m": 190.03,
+      "z_rel_m": -0.77
+    }
+  },
+  "measured_heights_above_z_ref_m": {
+    "mass_a_west_ns_wing_eave": 6.8,
+    "mass_a_west_ns_wing_ridge": 10.14,
+    "mass_a_rooftop_vent_stack_max": 10.58,
+    "mass_b_south_ew_wing_eave": 6.8,
+    "mass_b_south_ew_wing_ridge": 10.14,
+    "mass_b1_south_cross_gable_ridge": 10.14,
+    "mass_c_se_front_gable_eave": 6.6,
+    "mass_c_se_front_gable_ridge": 9.27,
+    "se_brick_chimney_masonry_cap": 11.04,
+    "se_brick_chimney_flue_pots_max": 11.26,
+    "mass_d_ne_flat_tpo_roof_west_edge": 7.36,
+    "mass_d_ne_flat_tpo_roof_east_edge": 6.95,
+    "mass_d_north_mansard_screen_crest": 7.45,
+    "east_portico_deck": 0.48,
+    "east_portico_entablature_top": 6.65,
+    "east_portico_mansard_dormer_crest": 7.55
+  },
+  "uncertainty_m": {
+    "vertical": 0.1,
+    "horizontal": 0.15
+  }
+}

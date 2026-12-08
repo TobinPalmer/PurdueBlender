@@ -1,17 +1,23 @@
 {
   "building_id": "potter_engineering",
   "rank": 8,
-  "agent_conversation_id": "1463f8f8-c3e0-48b5-8ca0-fa6236444b1b",
+  "agent_conversation_id": "658a8275-184e-48db-aa56-ec597fff717a",
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "Interior rebuilt from the registered 2016 plans (r01-r03). r03 (queued 22:54Z, re-queued 01:01Z on 2026-12-08, not built yet): F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors (oak leaves in dark frames), stairs in both D towers (F1 to roof, exposed-aggregate walls), shafts 1S03/4S04 and the 1S05 enclosure, elevators (stops F1+); furnished signature spaces: K.S. Fu Room 234, room 102 / Malott Commons open to lobby 1H01 (terrazzo/carpet diagonal, laptop counter, teaming tables), room 141 SMART lab (cubicles, workbenches, 3D printers, netted arena in the NW corner, robot pool), room-205 vignette (red-orange casework). The fully below-grade basement and mezzanine M060 are documented in interior_layout.md and not modelled (brief 1.5). Corridors and the F1-F3 partitions east of x 18.3 re-traced in r03c (+/-0.15-0.3 m); other partitions +/-0.5 m; furnishing and door positions are estimates.",
-    "evidence": ["plans_2016", "study_text", "smart_lab_facilities", "study_potr_interior_labs", "lidar_2018"],
-    "checked_revision": null
+    "summary": "Interior rebuilt from the registered 2016 plans (r01-r03). r03 (built, asset 0d24efae659c): F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors (oak leaves in dark frames), stairs in both D towers (F1 to roof, exposed-aggregate walls), shafts 1S03/4S04 and the 1S05 enclosure, elevators (stops F1+); furnished signature spaces: K.S. Fu Room 234, room 102 / Malott Commons open to lobby 1H01 (terrazzo/carpet diagonal, laptop counter, teaming tables), room 141 SMART lab (cubicles, workbenches, 3D printers, netted arena in the NW corner, robot pool), room-205 vignette (red-orange casework). The fully below-grade basement and mezzanine M060 are documented in interior_layout.md and not modelled (brief 1.5). Corridors and the F1-F3 partitions east of x 18.3 re-traced in r03c (+/-0.15-0.3 m); other partitions +/-0.5 m; furnishing and door positions are estimates.",
+    "evidence": [
+      "plans_2016",
+      "study_text",
+      "smart_lab_facilities",
+      "study_potr_interior_labs",
+      "lidar_2018"
+    ],
+    "checked_revision": "r03"
   },
-  "phase": "building",
+  "phase": "in_review",
   "current_revision": "r03",
-  "current_asset_sha256": null,
+  "current_asset_sha256": "0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a",
   "reviews": [],
   "best_score": 0.0,
   "best_interior_score": 0.0,
@@ -21,6 +27,12 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r03c (corridor walls y 39.0/41.65 and x 48.35/50.95, F1-F3 partitions east of x 18.3 re-traced on the registered 2016 sheets) copied to the live modules at 02:59Z while task-2830 was still waiting (queue position 2); snapshot re-written, sha_check ALL MATCH, dry run problems 0, door_check 0 issues (pre-build checks; see change_log r03). UNPAUSED 2026-12-08 02:20Z; r03 pipeline relaunched unchanged at 02:21Z as task-2830 (queued; position 1 at ~03:04Z). Earlier: PAUSED 01:23Z (coordinator request), the queued r03 job (task-2721, no Blender output) was killed. r03 build + full review render set as ONE Blender session (tools/plans/build_final.json rev=r03, from the first-pass base; logs cache/diag/pipe_r03.log and blender_r03.log): first queued 22:54Z (task-1941, cancelled by the ~01:00Z server restart before it got a slot), relaunched 01:01Z (task-2721), killed 01:22Z for the pause. current_asset_sha256 is filled after the build. r03b changes made while queued (~00:48Z): NW core re-trace, room 141 arena/pool per RA10 c, arm roof door per RA10 b, two room 141 cameras; sha_check ALL MATCH, dry run problems 0. r02 (15f3a42e3e02, commit 27d4dd29) built with a passing fresh-open check, but its render session stalled at 8/13 official views: superseded by r03, never reviewed. r01 never reviewed, superseded. Split research mode (brief 1.7): research lead 1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35; RESEARCH REQUESTS 7-10 answered (RA10 commit b724f5c8); next request RR11. Next: verify r03 outputs, finalize renders, commit, primary review r03. See HANDOFF.md.",
-  "updated_at": "2026-12-08T03:06:00Z"
+  "notes": "r03 (0d24efae659c, built in the 2026-12-07 22:17 local session, committed 9fdb16aa) passed the fresh-open check; its full review render set ran as a separate session on the saved asset (plans/renders_after_build.json, exit 0, 2026-12-08 00:21-02:33 local) and was finalized into audit/potter_engineering/second_pass/r03/ (13 official, 34 details, 15 comparisons, 13 before/after, 4 contact sheets). Ready for review 1 of 3 (addendum B) in audit/potter_engineering/second_pass/review_r03/. r01/r02 never reviewed (superseded). See HANDOFF.md and change_log r03.",
+  "updated_at": "2026-12-08T07:34:55Z",
+  "session_2026_12_08": {
+    "review_cap": 3,
+    "reviews_this_session": 0,
+    "latest_review_score": null,
+    "latest_interior_score": null
+  }
 }
