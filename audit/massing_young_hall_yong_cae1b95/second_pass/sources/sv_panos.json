@@ -1,0 +1,178 @@
+[
+  {
+    "id": "UlhSA5JBjWwniJxzo4ylVw",
+    "lat": 40.42288272517309,
+    "lon": -86.91031135309255,
+    "heading": 358.6208,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "E_grant_mid"
+  },
+  {
+    "id": "VuPJ38Y9xfr4zALQnRXhKQ",
+    "lat": 40.42238543416781,
+    "lon": -86.91030500612031,
+    "heading": 358.0591,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "E_grant_south"
+  },
+  {
+    "id": "38ltFuYVg3In6bmsujtX9A",
+    "lat": 40.42342690765885,
+    "lon": -86.91033154104687,
+    "heading": 357.40158,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "E_grant_north"
+  },
+  {
+    "id": "CRWPZN2BYS2ce24MwR_zlw",
+    "lat": 40.42379854571119,
+    "lon": -86.91034782904933,
+    "heading": 358.15717,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "E_grant_far_n"
+  },
+  {
+    "id": "0x4IkQewBJVV4yA9sdhh0A",
+    "lat": 40.42215755701132,
+    "lon": -86.91024467160767,
+    "heading": 288.29144,
+    "date": [
+      2023,
+      7
+    ],
+    "probe": "SE_corner"
+  },
+  {
+    "id": "7x0gLoNEYFUl3ueLs_V-oA",
+    "lat": 40.42215895104268,
+    "lon": -86.9106205949217,
+    "heading": 272.05695,
+    "date": [
+      2019,
+      8
+    ],
+    "probe": "S_wood_mid"
+  },
+  {
+    "id": "dk0PcOWJNfqaWvoa0WWi5g",
+    "lat": 40.42216919917512,
+    "lon": -86.91112482920501,
+    "heading": 271.33636,
+    "date": [
+      2019,
+      8
+    ],
+    "probe": "SW_corner"
+  },
+  {
+    "id": "zrXrtoSIEgF2bB-hyFQtdg",
+    "lat": 40.42218696694545,
+    "lon": -86.91159067154523,
+    "heading": 270.0005,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "SW_wood_far"
+  },
+  {
+    "id": "X1_x9ZZP1fLGEQUfoR0hIg",
+    "lat": 40.42249142895814,
+    "lon": -86.91165673943175,
+    "heading": 358.10596,
+    "date": [
+      2017,
+      8
+    ],
+    "probe": "W_lot_south"
+  },
+  {
+    "id": "HheYB-5BC6SzDF7xnL7O9g",
+    "lat": 40.422720327729735,
+    "lon": -86.91174383573193,
+    "heading": 305.62836,
+    "date": [
+      2017,
+      8
+    ],
+    "probe": "W_lot_mid"
+  },
+  {
+    "id": "BdrdLxWRpnMHCFfflRxrEA",
+    "lat": 40.4233625743143,
+    "lon": -86.91222626533366,
+    "heading": 357.4529,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "W_lot_north"
+  },
+  {
+    "id": "aEsusGHW9IbmxMdLshH8zQ",
+    "lat": 40.42245972384845,
+    "lon": -86.91187497692346,
+    "heading": 171.6549,
+    "date": [
+      2017,
+      8
+    ],
+    "probe": "W_sheetz_south"
+  },
+  {
+    "id": "wYel3DwYly10qLwkJp-f7A",
+    "lat": 40.42272054309307,
+    "lon": -86.91185983644256,
+    "heading": 248.07431,
+    "date": [
+      2017,
+      8
+    ],
+    "probe": "W_sheetz_mid"
+  },
+  {
+    "id": "BdrdLxWRpnMHCFfflRxrEA",
+    "lat": 40.4233625743143,
+    "lon": -86.91222626533366,
+    "heading": 357.4529,
+    "date": [
+      2026,
+      3
+    ],
+    "probe": "W_sheetz_north"
+  },
+  {
+    "id": "UjPK6iIQZnS2kRsdurazqg",
+    "lat": 40.42397315035165,
+    "lon": -86.91125727203485,
+    "heading": 90.977196,
+    "date": [
+      2026,
+      5
+    ],
+    "probe": "NW_williams"
+  },
+  {
+    "id": "vfyFIQa35Lr1_9sZBsFa8w",
+    "lat": 40.42395321285572,
+    "lon": -86.91062548894064,
+    "heading": 92.40957,
+    "date": [
+      2026,
+      5
+    ],
+    "probe": "N_plaza"
+  }
+]
