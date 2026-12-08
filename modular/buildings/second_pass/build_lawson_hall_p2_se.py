@@ -12,7 +12,9 @@ ZC0, ZC1, ZG = 10.1, 10.75, 11.15                        # pavilion cornice bott
 def add_mats(M):
     # r02 colours (facade_schedule.md section 3): red-brown plaza pavers (the grey band grid is geometry in part 3),
     # 0.62 grey door leaves; storefront frames use the shared clear-anodized "frame"; cast-stone canopy fascia.
-    M["pavers"] = L.mat_plain("LWSN_SP_PlazaPavers", (0.16, 0.09, 0.065), 0.8, 0.0, 0.12, 6.0)
+    # r03: pavers lifted from (0.16, 0.09, 0.065) to (0.20, 0.11, 0.08) so the fan reads against the grey bands
+    # (the 3-inch ortho shows a lighter pink-brown; E).
+    M["pavers"] = L.mat_plain("LWSN_SP_PlazaPavers", (0.20, 0.11, 0.08), 0.8, 0.0, 0.12, 6.0)
     M["sframe"] = L.mat_plain("LWSN_SP_DoorLeaf", (0.62, 0.62, 0.62), 0.32, 0.4)
     M["fascia"] = L.mat_plain("LWSN_SP_CanopyFascia", (0.57, 0.52, 0.42), 0.55, 0.0, 0.04, 3.0)
 
@@ -181,9 +183,19 @@ def tower(REP):
     T2, T3 = P1.T2, P1.T3
     B3 = (1.612, -33.512); B2 = (5.862, -29.282)
     F = L.Frame
-    Ft = F(T2, T3); ops = [(1.2, 4.8, 10.0, 12.75)]
-    L.window(Ft, 1.2, 4.8, 10.0, 12.75, cols=6, transoms=(12.0,), sill=False, depth=0.2)
-    L.fbox(L.A("frame"), Ft, 2.88, 3.12, 10.0, 12.0, 0.15, 0.24, top=False, bottom=False)
+    # r03: Tolopka Terrace door (facade_schedule.md SE tower; cs_2006_dedication_terrace_door, w23_crop_c): glazed
+    # [sidelight 0.6 | door pair 2.4 | sidelight 0.6] standing on the deck (10.0), door head 12.0, 6-light transom to
+    # 12.75, clear-anodized frames, bottom rails and push bars on the terrace side (d < 0.2 = outside).
+    Ft = F(T2, T3); ua, ub, Z0, ZD, ZT = 1.2, 4.8, 10.0, 12.0, 12.75; ops = [(ua, ub, Z0, ZT)]
+    kw = dict(sill=False, depth=0.2, glass="glass", frame="frame", fr=0.07, mull=0.05)
+    L.window(Ft, ua, ua + 0.6, Z0, ZD, 1, (), **kw)
+    L.window(Ft, ub - 0.6, ub, Z0, ZD, 1, (), **kw)
+    L.window(Ft, ua, ub, ZD, ZT, 6, (), **kw)
+    fr = L.A("frame"); mt = L.A("metal"); um = (ua + ub) / 2
+    for l0, l1 in ((ua + 0.6, um), (um, ub - 0.6)):
+        L.window(Ft, l0, l1, Z0, ZD, 1, (), sill=False, depth=0.2, glass="glass", frame="frame", fr=0.11, mull=0.05)
+        L.fbox(fr, Ft, l0 + 0.09, l1 - 0.09, Z0 + 0.04, Z0 + 0.24, 0.12, 0.20)          # bottom rail
+        L.fbox(mt, Ft, l0 + 0.12, l1 - 0.12, Z0 + 0.98, Z0 + 1.03, 0.06, 0.11)          # push bar
     L.wall_run(Ft, 10.0, 16.4, ops, P1.T, lambda u, z: "ashlar2", zbreaks=())
     for (p0, p1) in ((T3, B3), (B3, B2), (B2, T2)):
         L.wall_run(F(p0, p1), 10.0, 16.4, [], P1.T, lambda u, z: "ashlar2", zbreaks=())
