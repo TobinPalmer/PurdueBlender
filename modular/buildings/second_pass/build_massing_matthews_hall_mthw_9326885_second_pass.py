@@ -169,6 +169,7 @@ COL = dict(
     gold=(196, 160, 80),                                     # EST N7 sign 'P' (A2: gold tilted P)
     relief=(78, 92, 110),                                    # EST(S01) blue-grey carved panels of the S portico
     bronze=(100, 86, 70),                                    # EST(S01 crop: header scrolls light-15% (96,83,71))
+    shade=(128, 146, 146),     # MEASURED: mean of the pane medians S01 (137,164,172) / S10 (119,126,128) / S12 (127,149,138)
 )
 
 
@@ -385,6 +386,7 @@ def materials(A):
     A.mats.clear()
     A.mats['brick'] = mat_brick_american(P + 'Brick', LC('brick'), LC('mortar'))
     A.mats['glass'] = K.mat_glass(P + 'Glass', LC('glass'), 0.04)
+    A.mats['shade'] = K.mat_glass(P + 'GlassShade', LC('shade'), 0.04)     # glass over drawn pale blinds
     A.mats['tile'] = mat_barrel_tile(P + 'RoofTile', LC('tile'))
     A.mats['ridge'] = K.mat_plain(P + 'HipRoll', LC('ridge'), 0.6)
     A.mats['seam'] = mat_seam(P + 'PenthouseMetal', LC('seam'))
@@ -541,18 +543,50 @@ BRACKET_PROF = [(-0.02, 13.66), (0.20, 13.66), (0.20, 13.80), (0.45, 13.80), (0.
 TIERS = {2: (0.0, 0.50, 1.0), 3: (0.0, 0.37, 0.72, 1.0)}    # MEASURED(S01 bay 1 crops, S12 E face) rail fractions
 
 
-def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3, muntins=True):
+# Blinds (A3: 'pale horizontal venetian blinds ... partial venetian-blind planes behind glass'). South face MEASURED(S01
+# crop s01_winrows, photo date): F2 bay 1 clear and dark; F3 bays 1 / 5 pale over the upper two tiers only; F2 bays 4-5
+# are clear panes that read pale (sky reflection + lit ceilings, median (154,162,158)) and are drawn pale for tone; the
+# rest pale. Other faces EST: S10 / S12 E panes read mostly pale, so a fixed FNV-1a hash of (face, bay, floor) draws ~70%
+# fully, ~15% part-way (0.35-0.65 of the glass height from the head) and leaves ~15% clear (dark glass).
+S_SHADE = {'f1': (1.0, 0.0, 0.0, 0.0, 1.0), 'f2': (0.0, 1.0, 1.0, 1.0, 1.0), 'f3': (0.63, 1.0, 1.0, 1.0, 0.63)}
+
+
+def fnv1a(s):
+    h = 0x811C9DC5
+    for c in s.encode('ascii'):
+        h = ((h ^ c) * 0x01000193) & 0xFFFFFFFF
+    return h
+
+
+def shade_of(face, bay, floor):
+    if face == 'S':
+        return S_SHADE[floor][bay]
+    h = fnv1a('MTHW|%s|%s|%s' % (face, bay, floor))
+    r = h % 100
+    if r < 70:
+        return 1.0
+    if r < 85:
+        return 0.35 + 0.30 * ((h >> 8) % 101) / 100.0
+    return 0.0
+
+
+def window(W, i, u, zb, zt, w, sill=None, depth=0.14, cols=2, rows=3, muntins=True, shade=0.0):
     """Recessed window, `cols` lights x `rows` tiers. MEASURED(D3.1) perimeter 0.06, centre mullion 0.095, rails
     0.065, brick reveal 0.14. MEASURED(S01 bay 1 F1/F2/F3 crops r_s01_f2win / r_s01_f3win, S12 E F2): rail centres at
     0.37 / 0.72 of the height from the sill (re-read 19:35: F2 0.371 / 0.717, F3 0.361 / 0.707; A3's equal thirds
     6.61 / 7.50 not adopted: the bottom tier is visibly the tallest in both crops), F1 0.50 (A3 2.61 agrees); a cross
-    muntin in every light x tier = 4 panes across, 2 pane rows per tier; muntin width 0.032 and depth EST."""
+    muntin in every light x tier = 4 panes across, 2 pane rows per tier; muntin width 0.032 and depth EST.
+    `shade` = fraction of the glass height, from the head down, behind drawn pale blinds: that part of the same glass
+    plane takes the pale 'shade' colour (still specular), the rest stays dark glass."""
     a, t, n, L = W.edge(i)
     hw = w / 2
     W.cutters.append((a, t, n, [(u - hw, zb), (u + hw, zb), (u + hw, zt), (u - hw, zt)], depth))
     gd = -depth + 0.05
-    K.bm_box_oriented(W.part('glass'), a, t, n, u - hw + 0.004, u + hw - 0.004, zb + 0.004, zt - 0.004,
-                      gd - 0.012, gd - 0.002)
+    g0, g1 = zb + 0.004, zt - 0.004
+    zc = g1 - (g1 - g0) * min(max(shade, 0.0), 1.0)
+    for z0, z1, key in ((g0, zc, 'glass'), (zc, g1, 'shade')):
+        if z1 - z0 > 0.002:
+            K.bm_box_oriented(W.part(key), a, t, n, u - hw + 0.004, u + hw - 0.004, z0, z1, gd - 0.012, gd - 0.002)
     fr = W.part('frame')
     f0, f1 = gd - 0.03, gd + 0.035
 
@@ -1078,13 +1112,13 @@ def main_block(A):
     # F2 sits on the belt with no slip sill (MEASURED STACK); portico, doors, columns MEASURED(S01/S06).
     for k, u in enumerate(S_BAYS):
         if k in (0, 4):
-            window(W, eS, u, *Z['f1'], S_WIN_W, rows=2)
+            window(W, eS, u, *Z['f1'], S_WIN_W, rows=2, shade=shade_of('S', k, 'f1'))
             jack_arch(W, eS, u, Z['f1'][1], S_WIN_W)
             louver(W, eS, u)
             tablet(W, eS, u, 1.38)
-        window(W, eS, u, *Z['f2'], S_WIN_W)
+        window(W, eS, u, *Z['f2'], S_WIN_W, shade=shade_of('S', k, 'f2'))
         jack_arch(W, eS, u, Z['f2'][1], S_WIN_W)
-        window(W, eS, u, *Z['f3'], S_WIN_W)
+        window(W, eS, u, *Z['f3'], S_WIN_W, shade=shade_of('S', k, 'f3'))
     # S doors MEASURED(A3): leaves from the loggia floor (0.18) to 2.58 with diamond-lattice glazing (S01), sign bar
     # 2.58-2.68, diamond-lattice transom to 3.46 without a centre bar (S01); '[gold tilted P] Matthews Hall' in
     # ~0.09 white letters on the centre-door bar (A3 / S01; letter face / font EST). Leaf glass 0.36-2.40 EST.
@@ -1107,12 +1141,12 @@ def main_block(A):
             lettering(W, eE, u + 0.04, 2.63, dsign, 'Matthews Hall', 0.085)
             lettering(W, eE, u - 0.27, 2.63, dsign, 'P', 0.11, mat='gold', shear=0.35)
         else:
-            window(W, eE, u, *Z['f1'], E_WIN_W, rows=2)
+            window(W, eE, u, *Z['f1'], E_WIN_W, rows=2, shade=shade_of('E', k, 'f1'))
             jack_arch(W, eE, u, Z['f1'][1], E_WIN_W)
             tablet(W, eE, u, 1.20)
-        window(W, eE, u, *Z['f2'], E_WIN_W)
+        window(W, eE, u, *Z['f2'], E_WIN_W, shade=shade_of('E', k, 'f2'))
         jack_arch(W, eE, u, Z['f2'][1], E_WIN_W)
-        window(W, eE, u, *Z['f3'], E_WIN_W)
+        window(W, eE, u, *Z['f3'], E_WIN_W, shade=shade_of('E', k, 'f3'))
     arch_window(W, eE, E_P)
     pdoors, side = portal_door_centres()
     for u in pdoors:                               # MEASURED(A2) 1.56 doors, transom bar 2.85, transom top 3.79
@@ -1139,25 +1173,25 @@ def main_block(A):
         K.bm_box_oriented(st, a, t, n, u + phw - 0.008, u + phw, 0.0, 3.79, -0.24, 0.02)
         K.bm_box_oriented(st, a, t, n, u - phw, u + phw, 3.79 - 0.008, 3.79, -0.24, 0.02)
     # --- West: EST mirror of the east bay grid (D3.5); centre door with flush limestone surround (D3.5)
-    for u in E_S + E_N:
-        window(W, eW, wu(u), *Z['f1'], E_WIN_W, rows=2)
+    for k, u in enumerate(E_S + E_N):
+        window(W, eW, wu(u), *Z['f1'], E_WIN_W, rows=2, shade=shade_of('W', k, 'f1'))
         jack_arch(W, eW, wu(u), Z['f1'][1], E_WIN_W)
         tablet(W, eW, wu(u), 1.20)                 # s21 shows the W F1 tablets (D3.5); width A3
-        window(W, eW, wu(u), *Z['f2'], E_WIN_W)
+        window(W, eW, wu(u), *Z['f2'], E_WIN_W, shade=shade_of('W', k, 'f2'))
         jack_arch(W, eW, wu(u), Z['f2'][1], E_WIN_W)
-        window(W, eW, wu(u), *Z['f3'], E_WIN_W)
+        window(W, eW, wu(u), *Z['f3'], E_WIN_W, shade=shade_of('W', k, 'f3'))
     door(W, eW, wu(E_P), 1.80, 2.81, 3.79, surround=True)
-    window(W, eW, wu(E_P), *Z['f2'], E_WIN_W)
+    window(W, eW, wu(E_P), *Z['f2'], E_WIN_W, shade=shade_of('W', 'c', 'f2'))
     jack_arch(W, eW, wu(E_P), Z['f2'][1], E_WIN_W)
-    window(W, eW, wu(E_P), *Z['f3'], E_WIN_W)
+    window(W, eW, wu(E_P), *Z['f3'], E_WIN_W, shade=shade_of('W', 'c', 'f3'))
     # --- North returns: one 1.68 window column per floor + F1 tablet (MEASURED A3 / S10 NE; NW EST mirror)
-    for u in (N_RET_E / 2, LN - N_RET_W / 2):
-        window(W, eN, u, *Z['f1'], N_RET_WIN, rows=2)
+    for k, u in enumerate((N_RET_E / 2, LN - N_RET_W / 2)):
+        window(W, eN, u, *Z['f1'], N_RET_WIN, rows=2, shade=shade_of('N', k, 'f1'))
         jack_arch(W, eN, u, Z['f1'][1], N_RET_WIN)
         tablet(W, eN, u, 1.20)                     # A3 '+ soldier tablet'; width EST = E / W
-        window(W, eN, u, *Z['f2'], N_RET_WIN)
+        window(W, eN, u, *Z['f2'], N_RET_WIN, shade=shade_of('N', k, 'f2'))
         jack_arch(W, eN, u, Z['f2'][1], N_RET_WIN)
-        window(W, eN, u, *Z['f3'], N_RET_WIN)
+        window(W, eN, u, *Z['f3'], N_RET_WIN, shade=shade_of('N', k, 'f3'))
     # --- Bands (water table cut at doors, S louvers and inside the S portico; 3F band cut by the arch window)
     gS = ([(u - S_DOOR_W / 2 - 0.02, u + S_DOOR_W / 2 + 0.02) for u in S_DOORS]
           + [(u - 0.48, u + 0.48) for u in (S_BAYS[0], S_BAYS[4])] + [(S_POR[0] + 0.02, S_POR[1] - 0.02)])

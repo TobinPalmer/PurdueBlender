@@ -1,5 +1,5 @@
 {
- "elapsed_s": 0.9,
+ "elapsed_s": 0.7,
  "objects": [
   {
    "name": "AssetRoot",
@@ -90,8 +90,8 @@
    "name": "MTHW_Main_Glass",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 1062,
-   "faces": 787,
+   "verts": 494,
+   "faces": 361,
    "mats": [
     "MTHW_SP_Glass"
    ]
@@ -165,6 +165,16 @@
    "faces": 16,
    "mats": [
     "MTHW_SP_RoofTile"
+   ]
+  },
+  {
+   "name": "MTHW_Main_Shade",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 696,
+   "faces": 522,
+   "mats": [
+    "MTHW_SP_GlassShade"
    ]
   },
   {
