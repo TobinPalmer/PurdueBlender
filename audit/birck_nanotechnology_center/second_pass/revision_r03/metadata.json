@@ -1,0 +1,84 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "revision": "revision_r03",
+  "asset_path": "modular/buildings/birck_nanotechnology_center.blend",
+  "asset_sha256": "04f738de4dd7cffde170dc62beebfe1ce5ccb880928000b642f107d937d867cb",
+  "scene_name": "Scene",
+  "collections": [
+    "Asset_birck_nanotechnology_center"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_birck_nanotechnology_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 154,
+  "mesh_count": 35,
+  "light_count": 118,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "total_verts": 147446,
+  "total_faces": 104226,
+  "material_count": 46,
+  "local_bounds_m": {
+    "x": [
+      -57.6736,
+      57.2136
+    ],
+    "y": [
+      -50.21,
+      50.9457
+    ],
+    "z": [
+      0.0,
+      16.2
+    ],
+    "dx": 114.8871,
+    "dy": 101.1557,
+    "dz": 16.2
+  },
+  "baseline_bounds_m": {
+    "x": [
+      -57.7239,
+      57.269
+    ],
+    "y": [
+      -50.2731,
+      50.8289
+    ],
+    "z": [
+      0.2,
+      16.2
+    ]
+  },
+  "plinth_polygon_edges": 65,
+  "int_verts_outside_footprint": 0,
+  "int_outside_samples": [],
+  "sat_coplanar_4mm": 0,
+  "sat_coplanar_6mm": 0,
+  "same_mat_cross_obj_coplanar_4mm": 0,
+  "same_mat_cross_obj_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "same_mat_cross_samples": [],
+  "exterior_glazing_tris_checked": 756,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "renders_exterior": [
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_exterior/ext_02_nw_hero_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_exterior/ext_08_se_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_exterior/ext_10_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_interior/int_06_cleanroom_viewing_gallery.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_interior/int_13_f2_bindley_lounge.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r03/renders_interior/int_14_f2_east_corridor_bindley.png"
+  ]
+}
