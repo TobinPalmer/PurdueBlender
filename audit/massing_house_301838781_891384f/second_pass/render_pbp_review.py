@@ -137,6 +137,17 @@ def run_reopen_audit(col, asset_abs):
         bm = bmesh.new()
         bm.from_mesh(me)
         bmesh.ops.transform(bm, matrix=mw, verts=bm.verts)
+        bm.verts.ensure_lookup_table()
+        bm.faces.ensure_lookup_table()
+        # Collect EXACT native polygon/quad faces for strict polygon-level 2D-clipped SAT (matches verifier-2!)
+        for f in bm.faces:
+            mname = me.materials[f.material_index].name if f.material_index < len(me.materials) and me.materials[f.material_index] else ""
+            pts = [v.co.copy() for v in f.verts]
+            nrm = f.normal.normalized()
+            c = sum(pts, Vector((0, 0, 0))) / len(pts)
+            if f.calc_area() >= 1e-4:
+                tris_data.append((round(nrm.dot(c), 4), nrm, mname, ob.name, pts, c))
+        # Triangulate for exact BVH blocked-glazing raycast
         bmesh.ops.triangulate(bm, faces=bm.faces[:])
         bm.verts.ensure_lookup_table()
         bm.faces.ensure_lookup_table()
@@ -146,8 +157,6 @@ def run_reopen_audit(col, asset_abs):
             pts = [v.co.copy() for v in f.verts]
             nrm = f.normal.normalized()
             c = (pts[0] + pts[1] + pts[2]) / 3.0
-            if f.calc_area() >= 1e-4:
-                tris_data.append((round(nrm.dot(c), 4), nrm, mname, ob.name, pts, c))
             if mname == "PBP_Glass_Ext":
                 ext_glass_tris.append((ob.name, c, nrm))
             elif "Glass" not in mname:
@@ -193,13 +202,13 @@ def run_reopen_audit(col, asset_abs):
                 if na.dot(nb) < 0.995:
                     continue
                 td = abs(na.dot(cb - ca))
-                if td > 0.0052:
+                if td > 0.0060:
                     continue
                 p2b, xb0, xb1, yb0, yb1 = proj[ib]
                 if xa1 < xb0 + 1e-4 or xb1 < xa0 + 1e-4 or ya1 < yb0 + 1e-4 or yb1 < ya0 + 1e-4:
                     continue
                 area = poly_area_2d(poly_clip_2d(p2a, p2b))
-                if area >= 0.004:
+                if area >= 0.003:
                     u, v, z = local_to_uvz(ca)
                     rec = {
                         "obj_a": oa, "mat_a": ma, "obj_b": ob, "mat_b": mb,
@@ -409,6 +418,10 @@ def main():
         ("int_10_f3_cold_dorm",            (-4.20, -16.80, 8.85), (-6.00, -3.50, 8.20),  20.0),
         ("int_11_bsm_chapter_hall",        (3.80, -12.20, -1.00), (-3.50, -16.80, -1.40),21.0),
         ("int_12_bsm_laundry_study",       (4.40, 2.20, -0.95),   (12.20, 7.50, -1.45),  21.0),
+        # Independent verifier-2 review_r01 probe verification views:
+        ("int_13_probe_f2_portico_lounge", (-2.28, -11.90, 5.60), (-2.28, -17.60, 5.20), 22.0),
+        ("int_14_probe_f3_ne_suite",       (11.90, 8.10, 8.85),   (14.50, 14.50, 8.40),  21.0),
+        ("int_15_probe_bsm_laundry_door",  (7.20, 4.20, -1.00),   (10.50, 10.50, -1.35), 22.0),
     ]
     for vn, pos, tgt, lens in int_views:
         if only and vn not in only:
