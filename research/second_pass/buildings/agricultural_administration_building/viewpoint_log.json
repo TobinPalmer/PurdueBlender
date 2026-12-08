@@ -120,8 +120,8 @@
         "shift_y": -0.030,
         "reprojection_rmse_px": 18.3
       },
-      "faces_covered": ["east_face_E10_full_8_bays", "north_east_pavilion_E09", "north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01", "roof_ne_hip"],
-      "limitations": "Bare winter tree branches cross middle of North facade; East facade is foreshortened toward south end (Bays E6-E8) but clearly shows matching 1908 vocabulary and continuous cornice/roof."
+      "faces_covered": ["east_face_E10_full_7_bays", "north_east_pavilion_E09", "north_east_hyphen_E07", "north_central_pavilion_E05", "north_west_hyphen_E03", "north_west_pavilion_E01", "roof_ne_hip"],
+      "limitations": "Bare winter tree branches cross middle of North facade; East facade E10 (7 bays total: E1-E4 1908 block + E5-E7 post-1978 extension, no intermediate pilasters south of Y=+1.73 m) is foreshortened toward south end but clearly shows matching 1908 vocabulary and continuous cornice/roof."
     },
     {
       "view_id": "V09_NORTH_PORTAL_TELE_2013",
