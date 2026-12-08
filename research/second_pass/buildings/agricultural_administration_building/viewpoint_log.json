@@ -2,6 +2,8 @@
   "building_id": "agricultural_administration_building",
   "local_origin_campus_xy_m": [-57.69633181530767, -443.67338239975965],
   "local_axes": "+X east, +Y north, +Z up (m above local ground datum ~188.91 m NAVD88)",
+  "shift_convention": "overlay",
+  "shift_convention_note": "shift_x/y in blender_camera_fit use overlay convention (u = W/2 + shift_x*span + f*x/d, v = H/2 - shift_y*span - f*y/d); in Blender Camera data, negate both: cam.shift_x = -shift_x, cam.shift_y = -shift_y.",
   "viewpoints": [
     {
       "view_id": "V01_ORTHO_2023",
