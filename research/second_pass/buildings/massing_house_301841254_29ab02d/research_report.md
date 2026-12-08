@@ -8,7 +8,7 @@ Changed:
 - research/second_pass/buildings/massing_house_301841254_29ab02d/viewpoint_log.json: logged 11 distinct ground, close-up porch, alley oblique, and multi-angle 3-inch/6-inch leaf-off aerial viewpoints with camera/sensor geometry and visibility limits.
 - research/second_pass/buildings/massing_house_301841254_29ab02d/discrepancy_checklist.md: documented `D1`–`D7` against the saved first-pass asset (`cff5859c632a08...`, `beta_sigma_psi_exterior.png` & `build_massing_house_301841254_29ab02d.py`).
 - research/second_pass/buildings/massing_house_301841254_29ab02d/research_report.md: recorded verified proofs, unverified North/South fine sub-items, skipped items, and modeling concerns.
-- audit/massing_house_301841254_29ab02d/second_pass/reference_index.json: indexed all 16 primary/neighbor/newsletter/ortho/Sanborn/LiDAR/GIS reference entries with URLs, providers, dates, SHA-256 hashes, faces, and viewpoints.
+- audit/massing_house_301841254_29ab02d/second_pass/reference_index.json: indexed all 17 primary/neighbor/newsletter/ortho/Sanborn/LiDAR/GIS reference entries with URLs, providers, dates, SHA-256 hashes, faces, and viewpoints.
 - audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_east_front_525_univ.jpg: `900x600` April 2026 frontal East streetscape snapshot (`SV-EAST-FRONT`).
 - audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_univ_st_north_context.jpg: `900x600` April 2026 northward N. University St context view (`SV-UNIV-NORTH`).
 - audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_se_oblique_from_519.jpg: `1200x780` April 2026 SE oblique showing SE front-gable wing and brick chimney (`AXD-SE-OBLIQUE`).
