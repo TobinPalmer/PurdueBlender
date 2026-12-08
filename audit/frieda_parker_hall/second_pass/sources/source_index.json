@@ -1,0 +1,56 @@
+{
+  "building_id": "frieda_parker_hall",
+  "official_name": "Frieda Parker Hall",
+  "former_names": ["Griffin Residence Hall North", "Third Street North Residence Hall"],
+  "official_code": "PKRF",
+  "gis_fid": 409,
+  "address": "401 N. Russell Street, West Lafayette, IN 47906",
+  "opened": "2020-08-31",
+  "architects": ["Mackey Mitchell Architects (programming & interior architecture)", "MSKTD & Associates (architect of record)"],
+  "contractor_developer": ["Gilbane Building Company", "Plenary Group", "Corvias"],
+  "capacity_beds": 570,
+  "gross_area_sqft": 149000,
+  "stories": 6,
+  "retrieval_date": "2026-12-08",
+  "coordinate_contract": {
+    "scene": "Building_frieda_parker_hall",
+    "collection": "Asset_frieda_parker_hall",
+    "asset_root": "AssetRoot_frieda_parker_hall",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [-499.7250061035156, 97.4749984741211],
+    "gis_local_envelope_m": {
+      "x": [-35.413, 24.464],
+      "y": [-48.867, 49.575]
+    }
+  },
+  "coverage_summary": {
+    "east_russell_st": "fully verified (18220_00_N59, purdue_housing_exterior, sv_01..sv_05, sv_12 — angled 6F glass lounge tower, 5F skybridge over open breezeway, 8 bays + NE vertical glass bay on North wing, 10 bays + SE vertical glass bay on South wing, 1F canopies/storefronts)",
+    "north_end": "fully verified (G2, sv_05, sv_11 — 2 bays + projecting central 5F vertical glazed bay over 1F vestibule + 2 bays, bike racks)",
+    "south_end": "fully verified (sv_04, sv_10 — 2 bays east + recessed SW corner 5F vertical glazed bay + bike racks)",
+    "west_courtyard_and_west_end": "fully verified (G4, sv_08_jischke_west, esri_z19_aerial — WestWing South 1F Chick-fil-A & Jersey Mike's storefront + 8 punched bays, 6F exposed glazed switchback stair + precast concrete elevator shaft tower, EastWing_South west courtyard facade, WestWing West end symmetrical 2+glass+2 bays)",
+    "roof_and_footprint": "fully verified (purdue_arcgis_fid_409.geojson 42-vertex ring + esri_z19_aerial_clean.png leaf-off ortho — white TPO roofs, 3 open-top screened HVAC mechanical enclosures with twin AHUs/ductwork, angled tower roof, skybridge roof)",
+    "interiors": "fully verified (G7 main lobby/desk/game lounge, G9 angled glass sky-lounge overlooking Bell Tower, G4 exposed stairwell & corridor lobbies, tssn-semi-suite.jpg & tssn-suite.jpg dimensioned CAD layouts, Purdue Housing furniture photos)"
+  },
+  "sources": [
+    {"id": "GIS_FID409", "path": "audit/frieda_parker_hall/sources/purdue_arcgis_fid_409.geojson", "type": "gis_footprint", "desc": "Purdue ArcGIS BuildingShapesZip4 FID 409 (42 unique vertices)"},
+    {"id": "ESRI_Z19_CLEAN", "path": "audit/frieda_parker_hall/second_pass/sources/esri_z19_aerial_clean.png", "type": "aerial_ortho", "desc": "Esri World Imagery z19 leaf-off stitched orthophoto"},
+    {"id": "ESRI_Z19_GIS", "path": "audit/frieda_parker_hall/second_pass/sources/esri_z19_aerial_gis_overlay.png", "type": "aerial_overlay", "desc": "Esri z19 aerial with GIS FID 409 polygon overlay"},
+    {"id": "MMA_N59", "path": "audit/frieda_parker_hall/sources/18220_00_N59_jpg2000rgb-1920x1080.jpg", "type": "architect_photo", "desc": "Mackey Mitchell East facade dusk hero: angled 6F glass tower, 5F skybridge, breezeway, monument sign"},
+    {"id": "MMA_G2", "path": "audit/frieda_parker_hall/sources/G2-1920x1080.jpg", "type": "architect_photo", "desc": "Mackey Mitchell NE corner hero looking SW along N. Russell St."},
+    {"id": "MMA_G4", "path": "audit/frieda_parker_hall/sources/G4-1920x1080.jpg", "type": "architect_photo", "desc": "Mackey Mitchell SW courtyard dusk hero: WestWing South Chick-fil-A/Jersey Mike's, skybridge, 6F exposed glass switchback stair + precast concrete elevator shaft, EastWing_South west facade"},
+    {"id": "MMA_G7", "path": "audit/frieda_parker_hall/sources/G7-1920x1080.jpg", "type": "architect_interior", "desc": "Mackey Mitchell 1F Main Lobby: terracotta reception alcove, teal surround, navy/orange lounge seating, billiards & blue-tile community kitchen"},
+    {"id": "MMA_G9", "path": "audit/frieda_parker_hall/sources/G9-1920x1080.jpg", "type": "architect_interior", "desc": "Mackey Mitchell upper-floor angled glass sky-lounge: two white drum pendants, sage TV wall, high-top pub study tables along east curtainwall facing Bell Tower"},
+    {"id": "HOUSING_EXT", "path": "audit/frieda_parker_hall/second_pass/sources/purdue_housing_exterior.jpg", "type": "official_photo", "desc": "Purdue University Residences daytime sunlit East facade hero"},
+    {"id": "HOUSING_SEMI_SUITE", "path": "audit/frieda_parker_hall/second_pass/sources/purdue_layout_semi_suite.jpg", "type": "official_plan", "desc": "Purdue Housing dimensioned semi-suite CAD plan (10'-2.5\" x 16'-4.75\" bedrooms, dual vanities, separate WC & shower)"},
+    {"id": "HOUSING_SUITE", "path": "audit/frieda_parker_hall/second_pass/sources/purdue_layout_suite.jpg", "type": "official_plan", "desc": "Purdue Housing dimensioned corner suite CAD plan (14'-6\" x 11'-4\" bedrooms, shared living room, dual vanity, separate WC & shower)"},
+    {"id": "SV_01", "path": "audit/frieda_parker_hall/second_pass/sources/sv_01_east_north.jpg", "type": "street_view", "date": "2023-07", "desc": "N. Russell St. EastWing_North facade & 1F storefront/canopy"},
+    {"id": "SV_02", "path": "audit/frieda_parker_hall/second_pass/sources/sv_02_east_mid.jpg", "type": "street_view", "date": "2023-07", "desc": "N. Russell St. central breezeway, 5F skybridge, angled 6F glass lounge tower"},
+    {"id": "SV_03", "path": "audit/frieda_parker_hall/second_pass/sources/sv_03_east_south.jpg", "type": "street_view", "date": "2023-07", "desc": "N. Russell St. EastWing_South facade, 1F storefront & 3 tall ground windows"},
+    {"id": "SV_04", "path": "audit/frieda_parker_hall/second_pass/sources/sv_04_se_corner.jpg", "type": "street_view", "date": "2023-07", "desc": "SE corner oblique: South end facade, SW recessed vertical glass bay, EastWing_South"},
+    {"id": "SV_05", "path": "audit/frieda_parker_hall/second_pass/sources/sv_05_ne_corner.jpg", "type": "street_view", "date": "2023-07", "desc": "NE corner oblique: North end facade (2+glass+2), NE vertical glass bay, bike racks"},
+    {"id": "SV_08", "path": "audit/frieda_parker_hall/second_pass/sources/sv_08_jischke_west.jpg", "type": "street_view", "date": "2023-07", "desc": "West end facade of WestWing (2+central vertical glass bay+2) seen past Wiley Dining Court"},
+    {"id": "SV_10", "path": "audit/frieda_parker_hall/second_pass/sources/sv_10_third_st_se.jpg", "type": "street_view", "date": "2023-07", "desc": "3rd St & Russell St approach looking north past Black Cultural Center"},
+    {"id": "SV_11", "path": "audit/frieda_parker_hall/second_pass/sources/sv_11_russell_far_n.jpg", "type": "street_view", "date": "2023-07", "desc": "North approach on N. Russell St showing North end elevation"},
+    {"id": "SV_12", "path": "audit/frieda_parker_hall/second_pass/sources/sv_12_russell_sign.jpg", "type": "street_view", "date": "2023-07", "desc": "Closeup of main entry under angled glass tower: 2 round concrete columns, double doors, 2F sky-lounge interior"}
+  ]
+}
