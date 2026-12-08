@@ -1,0 +1,33 @@
+{
+  "asset": "modular/buildings/massing_house_301841248_fe939c7.blend",
+  "sha256": "b46c5d585e10b0ada0c6fa11f0ebb19e75ef3ff3bcf9bf7e22200079d509882d",
+  "scene": "Building_massing_house_301841248_fe939c7",
+  "collection": "Asset_massing_house_301841248_fe939c7",
+  "total_objects": 76,
+  "mesh_objects": 36,
+  "light_objects": 39,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "AXD_Composite_Tex",
+    "AXD_Crest_Tex",
+    "AXD_MonumentSign_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 68181,
+  "total_faces": 50358,
+  "bounds_min": [
+    -297.8716,
+    241.4816,
+    0.0
+  ],
+  "bounds_max": [
+    -271.2388,
+    270.7721,
+    13.51
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "sample_overlaps": []
+}
