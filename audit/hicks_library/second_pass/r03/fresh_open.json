@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hicks_library.blend",
+ "asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 347,
+ "mesh_count": 338,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -20.302,
+   20.293
+  ],
+  [
+   -14.834,
+   14.983
+  ],
+  [
+   -10.05,
+   4.8
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

@@ -15,9 +15,9 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "fixing",
-  "current_revision": "r01",
-  "current_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
+  "phase": "in_review",
+  "current_revision": "r03",
+  "current_asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
   "reviews": [
     {
       "review": "review_r01",
@@ -47,7 +47,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T17:21:38Z",
+  "updated_at": "2026-12-08T02:29:37Z",
   "best_revision": "r01",
   "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8"
 }

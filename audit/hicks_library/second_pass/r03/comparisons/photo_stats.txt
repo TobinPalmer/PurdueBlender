@@ -1,0 +1,10 @@
+# tools/photo_stats.py hi-res PHYS23 original (1920x1278) vs r03 render warped to its lens
+Ewall_upper    n=21835  photo med (85, 73, 70) cv 0.14 | render med (83, 71, 69) cv 0.05 | lin ratio p/r (1.05, 1.057, 1.029)
+Ewall_slotband n= 2750  photo med (72, 59, 51) cv 0.30 | render med (83, 69, 66) cv 0.05 | lin ratio p/r (0.749, 0.735, 0.608)
+Nwall_upper    n=16335  photo med (42, 34, 27) cv 0.12 | render med (61, 51, 50) cv 0.07 | lin ratio p/r (0.496, 0.483, 0.344)
+berm_E_sunlit  n= 2800  photo med (231, 215, 206) cv 0.14 | render med (185, 152, 130) cv 0.07 | lin ratio p/r (1.647, 2.164, 2.765)
+berm_SE_toe    n=11200  photo med (164, 145, 116) cv 0.44 | render med (76, 85, 51) cv 0.45 | lin ratio p/r (5.137, 3.117, 5.324)
+berm_hipmid    n=15750  photo med (218, 179, 155) cv 0.21 | render med (167, 136, 117) cv 0.16 | lin ratio p/r (1.814, 1.831, 1.843)
+roof_coping    n= 1650  photo med (234, 238, 246) cv 0.38 | render med (158, 170, 182) cv 0.25 | lin ratio p/r (2.406, 2.127, 1.97)
+E-face dark vertical dips (y, depth): -7.19(-14.4), -5.98(-4.2), -5.05(-1.5), -3.50(-2.2), -2.72(-3.1), 0.57(-1.6), 0.65(-1.6), 0.92(-1.5), 1.53(-1.7), 2.39(-1.9), 3.41(-1.6), 4.31(-1.9)
+px of y=-7.5/0/4.7 at z=3.7: (393, 574) (580, 488) (822, 367)

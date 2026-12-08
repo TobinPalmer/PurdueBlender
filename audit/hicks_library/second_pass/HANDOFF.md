@@ -12,7 +12,7 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Registry: `audit/second
 
 - Reviewed so far: r01 (commit `d738235`, SHA-256 `c8fefc15785e...`). Primary review `review_r01`: 7.15 / 10 (143/20), failed gate `no_unresolved_material_discrepancy`, findings F1-F13 (`review_r01/result.json`).
 - r02: built 19:04Z by the 18:52 builder (SHA-256 `a4dfdee3d31f...`, 347 objects, fresh-open pass). Its render job was cancelled at 19:51Z after the PHYS23 matched render, and the 22:10Z server restart stopped the rest. It was never reviewed and is superseded by r03. The coordinator committed it in `25403cda` ("hicks WIP"); outputs: `r02/build_log.json`, `r02/fresh_open.json`, `r02/comparisons/phys23.jpg`. The r02 builder is the one at commit `25403cda`.
-- r03 is queued, not built. r03 = the r02 builder plus research answer 9: E control joints, W wide-leaf door pair, N recess turf with a dark drip strip, island position. The builder was installed at 22:38Z (sha256 `0ad7673c13d2...`) and `tools/jobs/job_r03.json` was queued at 22:38Z (queue position 21 of 21). Until its build step runs, `modular/buildings/hicks_library.blend` is still r02.
+- r03 is built and committed. Asset SHA-256 `4baa83081fa4...`, 347 objects, fresh-open pass on that SHA. The r03 renders are a reduced set (see `r03/render_meta.json`). Primary review `review_r03` is next.
 - Current revision, asset SHA-256 and the review list: `status.json`. Changes per revision: `change_log.md`.
 - Interior: **partial**, unchanged since r01 (summary in `status.json` `interior_status`). Not reviewed (exterior-only rule of 2026-12-07).
 
@@ -34,7 +34,7 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Registry: `audit/second
 - `change_log.md`, `status.json`, `TODO_handoff.md`, `review_r01/`.
 - `rNN/`: `build_log.json`, `fresh_open.json`, `render_meta.json`, `comparisons/` (PHYS23 matched view, `cmp_phys23.jpg`, `hp/` hi-res pairs, `before_after*/`), `closeups/`, `renders_grade/`, `interior_cuts/`.
 - Camera fit: `research/cam_fit_phys23_v2.json` (camera `Cam_HIKS_08_PHYS23_NE_Match`). LiDAR: `research/lidar/`.
-- Builder: `modular/buildings/build_hicks_library_second_pass.py` with `build_hicks_library_sp_geo.py` and `build_hicks_library_sp_mats.py`. Frozen copies `*_r01.py` (the frozen main builder imports the frozen modules); the r03 copies are written after the r03 build.
+- Builder: `modular/buildings/build_hicks_library_second_pass.py` with `build_hicks_library_sp_geo.py` and `build_hicks_library_sp_mats.py`. Frozen copies `*_r01.py` (the frozen main builder imports the frozen modules); also `*_r03.py`.
 - Tools in `tools/`: match_render.py, compare.py, hires_pairs.py, photo_stats.py, plan_compare.py, before_after.py, sheet_dir.py, pipeline.py, px2plane.py, ruler_overlay.py, metric_profile.py, door_zoom.py, cam_fit.py, LiDAR scripts; jobs in `tools/jobs/`.
 
 ## Harness notes
@@ -46,7 +46,6 @@ Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Registry: `audit/second
 
 ## Next steps
 
-1. r03 build: check `r03/build_log.json` (E joints at -6.02 from the slot head up, -2.72 and about 4.76; W door -2.405..-0.185; island centre (0.40, -13.56); no N recess paving) and `r03/fresh_open.json` for the new SHA.
-2. Post-processing (comparisons, frozen copies), change-log entry, status, commit. Then a fresh primary review `review_r03` (not told earlier scores).
-3. Fix the findings in r04 and later revisions until 9.5 or higher with all gates (then a confirmation review), or apply the plateau rule (brief section 9).
-4. Finish: interior cutaways of the final revision, `README.md`, `TODO_handoff.md`, status done, `final_report.md`, DONE message.
+1. Primary review `review_r03` of the committed r03 SHA by a fresh reviewer (not told earlier scores).
+2. Fix its findings in the next revision; repeat until 9.5 or higher with all gates passing, then a confirmation review on the same SHA. Otherwise apply the plateau rule (brief section 9).
+3. Finish: interior cutaways of the final revision, `README.md`, `TODO_handoff.md`, status done, `final_report.md`, DONE message.

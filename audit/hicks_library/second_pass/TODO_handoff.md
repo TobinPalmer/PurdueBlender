@@ -21,3 +21,6 @@
 - Job: tools/jobs/job_r03.json through tools/pipeline.py (build, fresh-open check, reduced-cost renders). Queue position 21 of 21 at 22:38Z.
 - Re-run first after any restart: the same run_blender command with job_r03.json, unless `r03/build_log.json` and `r03/fresh_open.json` exist for the current asset SHA (then only the missing render steps).
 - Where it lives: master (pushed by the coordinator; no per-building branch).
+
+## r03 built 2026-12-08T02:29:37Z
+- r03 built: asset sha256 4baa83081fa4..., 347 objects, fresh-open pass on that SHA (r03/fresh_open.json). Reduced-cost renders (job_r03.json). Next: fresh primary review review_r03 (not told earlier scores).
