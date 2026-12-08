@@ -1,0 +1,95 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/birck_nanotechnology_center.blend",
+  "asset_sha256": "559065b5ee27906d1a8d537b9798b96a8d3bb9ec2b50e1a4bee4af8d260bc30d",
+  "scene_name": "Scene",
+  "collections": [
+    "Asset_birck_nanotechnology_center"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_birck_nanotechnology_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 126,
+  "mesh_count": 34,
+  "light_count": 91,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "total_verts": 64302,
+  "total_faces": 48506,
+  "material_count": 42,
+  "local_bounds_m": {
+    "x": [
+      -57.6736,
+      57.2136
+    ],
+    "y": [
+      -50.21,
+      50.9457
+    ],
+    "z": [
+      0.0,
+      16.2
+    ],
+    "dx": 114.8871,
+    "dy": 101.1557,
+    "dz": 16.2
+  },
+  "baseline_bounds_m": {
+    "x": [
+      -57.7239,
+      57.269
+    ],
+    "y": [
+      -50.2731,
+      50.8289
+    ],
+    "z": [
+      0.2,
+      16.2
+    ]
+  },
+  "sat_coplanar_4mm": 0,
+  "sat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 694,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "renders_exterior": [
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_01_north_elevation.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_02_nw_hero_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_03_ne_hero_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_04_north_entrance_closeup.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_05_east_elevation.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_06_west_elevation.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_07_south_elevation.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_08_se_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_09_sw_oblique.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_exterior/ext_10_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_01_cutaway_f1.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_02_cutaway_f2.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_03_cutaway_f3.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_04_atrium_hero.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_05_atrium_bridge_view.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_06_cleanroom_viewing_gallery.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_07_photolithography_yellow_bay.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_08_cleanroom_white_bay.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_09_auditorium_brk1001.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_10_optics_research_lab.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_11_conference_office_suite.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_12_ada_restroom.png",
+    "audit/birck_nanotechnology_center/second_pass/revision_r01/renders_interior/int_13_f3_ahu_mechanical_gallery.png"
+  ]
+}
