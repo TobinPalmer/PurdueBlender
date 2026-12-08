@@ -1,6 +1,19 @@
 # Mechanical Engineering second pass (Rossen batch): handoff
 
-Updated: 2026-12-08 02:50Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
+Updated: 2026-12-08 03:20Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
+
+## PAUSED 2026-12-08 03:20Z (coordinator pause: the user paused all agents)
+
+- Stopped at a clean point: r04 parts batches 1-4 committed (245089ce), `_r04.py` BUILDER_SHA 6D620C8F...,
+  drycheck `dry_r04j` clean of new hits. Nothing of mine is uncommitted (the untracked
+  `build_mechanical_engineering_second_pass_r04_try.py` is a scratch copy, never commit it).
+- Killed: staged r04 job task-3036 (it was still waiting for a slot, queue position 2; nothing was built or
+  rendered, no stale queue entry). **Re-queue it first on resume** with the command under State below.
+- review_r03: reviewer `9989e49d-ac8a-4f12-97f3-1ca865c99fd8` was told to pause; its Blender job (started
+  21:39:14 EST) was already rendering and may finish. On resume, send it a RESUME message: it checks its job
+  outputs (re-runs the job if it was killed), writes result.json in `review_r03/` and reports back. `review_r03/`
+  stays uncommitted until result.json exists.
+- Draft r04 change_log entry: agent scratch `changelog_r04_draft.md` (fill in the checks after promotion).
 
 ## State
 
