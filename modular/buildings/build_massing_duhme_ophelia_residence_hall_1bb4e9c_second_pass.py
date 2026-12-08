@@ -2578,18 +2578,30 @@ def add_cased_door(b: UVBuilder, frame: str, c0: float, c1: float, t0: float, t1
         dx, dy = math.cos(rad), sd * math.sin(rad)
         ex, ey = hx + dw * dx, hy + dw * dy
         nx, ny = -0.022 * dy, 0.022 * dx
-        b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
-                    z0 + 0.008, z1 - jt - 0.017, mat)
-        # Shaped brass L-handle levers (backplate + stand-off + horizontal grip bar) on BOTH faces!
-        lx, ly = hx + (dw - 0.11) * dx, hy + (dw - 0.11) * dy
-        for lsgn in (-1.0, 1.0):
-            rx_b, ry_b = lx + lsgn * 1.65 * nx, ly + lsgn * 1.65 * ny
-            b.add_cyl(frame, rx_b, ry_b, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
-            gx0, gy0 = lx + lsgn * 2.4 * nx, ly + lsgn * 2.4 * ny
-            gx1, gy1 = gx0 - 0.11 * dx, gy0 - 0.11 * dy
-            bnx, bny = 0.010 * dy, -0.010 * dx
-            b.add_prism(frame, [(gx0 - bnx, gy0 - bny), (gx1 - bnx, gy1 - bny), (gx1 + bnx, gy1 + bny), (gx0 + bnx, gy0 + bny)],
-                        z0 + 0.975, z0 + 1.000, "DUHME_Brass")
+        if ajar_deg == 0.0 and dw > 1.35:
+            # Symmetrical paired double oak doors meeting at a dark-walnut center astragal w/ twin brass L-levers (0 header slit!)
+            dm = 0.5 * (c0 + c1)
+            b.add_box(frame, c0 + jt + 0.005, dm - 0.008, tm - 0.022, tm + 0.022, z0 + 0.006, z1 - jt - 0.017, mat)
+            b.add_box(frame, dm + 0.008, c1 - jt - 0.005, tm - 0.022, tm + 0.022, z0 + 0.006, z1 - jt - 0.017, mat)
+            b.add_box(frame, dm - 0.006, dm + 0.006, tm - 0.028, tm + 0.028, z0 + 0.006, z1 - jt - 0.017, "DUHME_Wood_Walnut")
+            for lx_d, s_d in ((dm - 0.11, -1.0), (dm + 0.11, 1.0)):
+                for lsgn in (-1.0, 1.0):
+                    b.add_cyl(frame, lx_d, tm + lsgn * 0.036, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
+                    b.add_box(frame, min(lx_d, lx_d + s_d * 0.11), max(lx_d, lx_d + s_d * 0.11),
+                              tm + lsgn * 0.048 - 0.010, tm + lsgn * 0.048 + 0.010, z0 + 0.975, z0 + 1.000, "DUHME_Brass")
+        else:
+            b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
+                        z0 + 0.006, z1 - jt - 0.017, mat)
+            # Shaped brass L-handle levers (backplate + stand-off + horizontal grip bar) on BOTH faces!
+            lx, ly = hx + (dw - 0.11) * dx, hy + (dw - 0.11) * dy
+            for lsgn in (-1.0, 1.0):
+                rx_b, ry_b = lx + lsgn * 1.65 * nx, ly + lsgn * 1.65 * ny
+                b.add_cyl(frame, rx_b, ry_b, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
+                gx0, gy0 = lx + lsgn * 2.4 * nx, ly + lsgn * 2.4 * ny
+                gx1, gy1 = gx0 - 0.11 * dx, gy0 - 0.11 * dy
+                bnx, bny = 0.010 * dy, -0.010 * dx
+                b.add_prism(frame, [(gx0 - bnx, gy0 - bny), (gx1 - bnx, gy1 - bny), (gx1 + bnx, gy1 + bny), (gx0 + bnx, gy0 + bny)],
+                            z0 + 0.975, z0 + 1.000, "DUHME_Brass")
         if plaque_dir != 0.0:
             py0, py1 = (t1 + 0.014, t1 + 0.028) if plaque_dir > 0 else (t0 - 0.028, t0 - 0.014)
             b.add_box(frame, c1 + 0.06, c1 + 0.24, py0, py1, z0 + 1.44, z0 + 1.62, "DUHME_Wood_Tudor")
@@ -2616,17 +2628,29 @@ def add_cased_door(b: UVBuilder, frame: str, c0: float, c1: float, t0: float, t1
         dx, dy = sd * math.sin(rad), math.cos(rad)
         ex, ey = hx + dw * dx, hy + dw * dy
         nx, ny = 0.022 * dy, -0.022 * dx
-        b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
-                    z0 + 0.008, z1 - jt - 0.017, mat)
-        lx, ly = hx + (dw - 0.11) * dx, hy + (dw - 0.11) * dy
-        for lsgn in (-1.0, 1.0):
-            rx_b, ry_b = lx + lsgn * 1.65 * nx, ly + lsgn * 1.65 * ny
-            b.add_cyl(frame, rx_b, ry_b, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
-            gx0, gy0 = lx + lsgn * 2.4 * nx, ly + lsgn * 2.4 * ny
-            gx1, gy1 = gx0 - 0.11 * dx, gy0 - 0.11 * dy
-            bnx, bny = -0.010 * dy, 0.010 * dx
-            b.add_prism(frame, [(gx0 - bnx, gy0 - bny), (gx1 - bnx, gy1 - bny), (gx1 + bnx, gy1 + bny), (gx0 + bnx, gy0 + bny)],
-                        z0 + 0.975, z0 + 1.000, "DUHME_Brass")
+        if ajar_deg == 0.0 and dw > 1.35:
+            # Symmetrical paired double oak doors meeting at a dark-walnut center astragal w/ twin brass L-levers (0 header slit!)
+            dm = 0.5 * (c0 + c1)
+            b.add_box(frame, tm - 0.022, tm + 0.022, c0 + jt + 0.005, dm - 0.008, z0 + 0.006, z1 - jt - 0.017, mat)
+            b.add_box(frame, tm - 0.022, tm + 0.022, dm + 0.008, c1 - jt - 0.005, z0 + 0.006, z1 - jt - 0.017, mat)
+            b.add_box(frame, tm - 0.028, tm + 0.028, dm - 0.006, dm + 0.006, z0 + 0.006, z1 - jt - 0.017, "DUHME_Wood_Walnut")
+            for ly_d, s_d in ((dm - 0.11, -1.0), (dm + 0.11, 1.0)):
+                for lsgn in (-1.0, 1.0):
+                    b.add_cyl(frame, tm + lsgn * 0.036, ly_d, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
+                    b.add_box(frame, tm + lsgn * 0.048 - 0.010, tm + lsgn * 0.048 + 0.010,
+                              min(ly_d, ly_d + s_d * 0.11), max(ly_d, ly_d + s_d * 0.11), z0 + 0.975, z0 + 1.000, "DUHME_Brass")
+        else:
+            b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
+                        z0 + 0.006, z1 - jt - 0.017, mat)
+            lx, ly = hx + (dw - 0.11) * dx, hy + (dw - 0.11) * dy
+            for lsgn in (-1.0, 1.0):
+                rx_b, ry_b = lx + lsgn * 1.65 * nx, ly + lsgn * 1.65 * ny
+                b.add_cyl(frame, rx_b, ry_b, z0 + 0.94, z0 + 1.03, 0.026, 0.026, 10, "DUHME_Brass")
+                gx0, gy0 = lx + lsgn * 2.4 * nx, ly + lsgn * 2.4 * ny
+                gx1, gy1 = gx0 - 0.11 * dx, gy0 - 0.11 * dy
+                bnx, bny = -0.010 * dy, 0.010 * dx
+                b.add_prism(frame, [(gx0 - bnx, gy0 - bny), (gx1 - bnx, gy1 - bny), (gx1 + bnx, gy1 + bny), (gx0 + bnx, gy0 + bny)],
+                            z0 + 0.975, z0 + 1.000, "DUHME_Brass")
         if plaque_dir != 0.0:
             px0, px1 = (t1 + 0.014, t1 + 0.028) if plaque_dir > 0 else (t0 - 0.028, t0 - 0.014)
             b.add_box(frame, px0, px1, c1 + 0.06, c1 + 0.24, z0 + 1.44, z0 + 1.62, "DUHME_Wood_Tudor")
@@ -3331,7 +3355,7 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_box("CORE", -2.212, -2.172, -3.412, -3.372, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wood_Walnut")
     int_b.add_wall_x_punched("CORE", -4.43, -2.17, -5.80, -5.64, Z_B1 + 0.008, Z_CF4 - 0.008, st_ops, "DUHME_Wall_Cream")
     for zf in (Z_B1, Z_F1, Z_F2, Z_F3, Z_F4):
-        add_cased_door(int_b, "CORE", -3.85, -2.75, -5.80, -5.64, zf + 0.008, zf + 2.24, axis="X", ajar_deg=12.0, swing_dir=1.0)
+        add_cased_door(int_b, "CORE", -3.85, -2.75, -5.80, -5.64, zf + 0.008, zf + 2.24, axis="X", ajar_deg=0.0, swing_dir=1.0)
     # 4 Continuous Switchback Stair Flights (B1->F1, F1->F2, F2->F3, F3->F4)
     for fi, (zb, zt) in enumerate(((Z_B1, Z_F1), (Z_F1, Z_F2), (Z_F2, Z_F3), (Z_F3, Z_F4))):
         add_switchback_stair(int_b, "CORE", -4.44, -2.16, -5.64, -3.36, zb, zt, is_top_floor=(fi == 3))
@@ -3394,7 +3418,7 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     # Partition closing Living Room at s = 15.8 w/ cased double archway into 1F NE Residential Corridor
     int_b.add_wall_y_punched("NE", 15.72, 15.88, T_IN + T_EXT, T_OUT - T_EXT, Z_F1 + 0.008, Z_CF1 - 0.008,
                              [(7.60, 9.50, Z_F1 + 0.008, Z_F1 + 2.36)], "DUHME_Wall_Gold")
-    add_cased_door(int_b, "NE", 7.60, 9.50, 15.72, 15.88, Z_F1 + 0.008, Z_F1 + 2.36, axis="Y", ajar_deg=14.0)
+    add_cased_door(int_b, "NE", 7.60, 9.50, 15.72, 15.88, Z_F1 + 0.008, Z_F1 + 2.36, axis="Y", ajar_deg=0.0)
     # Warm golden-tan & deep Purdue crimson accent interior liners (cleanly between courtyard windows 3.8, 7.4 -> 0 blocked glass!)
     int_b.add_box("NE", 4.72, 6.48, T_IN + T_EXT + 0.014, T_IN + T_EXT + 0.044, Z_F1 + 0.008, Z_CF1 - 0.008, "DUHME_Wall_Crimson")
     int_b.add_box("NE", 15.66, 15.708, 9.60, T_OUT - T_EXT - 0.02, Z_F1 + 0.008, Z_CF1 - 0.008, "DUHME_Wall_Crimson")
@@ -3473,7 +3497,7 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     # --- 3C. AMELIA EARHART READING ROOM & RECEPTION PARLOR (NW Wing F1, s = 2.2 .. 15.8) ---
     int_b.add_wall_y_punched("NW", 15.72, 15.88, T_IN + T_EXT, T_OUT - T_EXT, Z_F1 + 0.008, Z_CF1 - 0.008,
                              [(7.60, 9.50, Z_F1 + 0.008, Z_F1 + 2.36)], "DUHME_Wall_Cream")
-    add_cased_door(int_b, "NW", 7.60, 9.50, 15.72, 15.88, Z_F1 + 0.008, Z_F1 + 2.36, axis="Y", ajar_deg=14.0)
+    add_cased_door(int_b, "NW", 7.60, 9.50, 15.72, 15.88, Z_F1 + 0.008, Z_F1 + 2.36, axis="Y", ajar_deg=0.0)
     int_b.add_box("NW", 2.80, 15.00, 3.40, 13.80, Z_F1 + 0.006, Z_F1 + 0.018, "DUHME_Rug_Rose")
     # Centerpiece Archival AMELIA EARHART Tribute Wall Display (1935-1937 Duhme Resident!) on partition s = 15.72
     add_framed_art(grx_b, int_b, "NW", 15.62, 15.70, 10.20, 13.40, Z_F1 + 1.08, Z_F1 + 2.68, "-X", "DUHME_Tex_Earhart", "DUHME_Wood_Tudor")
@@ -3560,10 +3584,41 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     # 4. LEVEL B1 (HALF-BASEMENT): COMMERCIAL LAUNDRY, MUSIC PRACTICE ROOM,
     #    RECREATION & BILLIARDS LOUNGE, STUDY NOOKS & WINDSOR TUNNEL PORTAL!
     # =========================================================================
-    # Central B1 Lobby + WINDSOR UNDERGROUND TUNNEL CONNECTOR (North wall v = -0.34, DUHME_Tex_Tunnel!)
-    int_b.add_box("CORE", -1.45, 1.45, -0.68, -0.36, Z_B1 + 0.008, Z_B1 + 2.34, "DUHME_Wood_Tudor")
-    int_b.add_box("CORE", -1.15, 1.15, -0.71, -0.69, Z_B1 + 0.020, Z_B1 + 2.18, "DUHME_Iron_Black")
-    add_framed_art(grx_b, int_b, "CORE", -1.35, 1.35, -0.78, -0.72, Z_B1 + 1.85, Z_B1 + 2.32, "-Y", "DUHME_Tex_Tunnel", "DUHME_Wood_Tudor")
+    # Central B1 Lobby + WINDSOR UNDERGROUND TUNNEL CONNECTOR (North wall v = -0.34, recessed dark-oak/bronze double tunnel doors w/ glazed vision lites & chrome panic push bars!)
+    int_b.add_box("CORE", -1.45, -1.12, -0.72, -0.36, Z_B1 + 0.008, Z_B1 + 2.34, "DUHME_Wood_Tudor")
+    int_b.add_box("CORE", 1.12, 1.45, -0.72, -0.36, Z_B1 + 0.008, Z_B1 + 2.34, "DUHME_Wood_Tudor")
+    int_b.add_box("CORE", -1.11, 1.11, -0.72, -0.36, Z_B1 + 1.84, Z_B1 + 2.34, "DUHME_Wood_Tudor")
+    # Recessed brushed-steel threshold + warm recessed tunnel corridor depth behind vision lites
+    int_b.add_box("CORE", -1.11, 1.11, -0.70, -0.46, Z_B1 + 0.008, Z_B1 + 0.022, "DUHME_Steel_Brushed")
+    int_b.add_box("CORE", -1.11, 1.11, -0.44, -0.36, Z_B1 + 0.024, Z_B1 + 1.83, "DUHME_Wall_Gold")
+    int_b.add_box("CORE", -0.80, 0.80, -0.48, -0.45, Z_B1 + 1.56, Z_B1 + 1.72, "DUHME_Lamp_Warm")  # warm distant tunnel corridor light visible through vision glass!
+    # Paired recessed dark-oak & bronze double tunnel doors w/ kickplates, upper glazed vision lites & brushed-chrome horizontal panic push bars!
+    for s_sgn in (-1.0, 1.0):
+        dx0, dx1 = (-1.10, -0.016) if s_sgn < 0 else (0.016, 1.10)
+        gx0, gx1 = (-0.88, -0.22) if s_sgn < 0 else (0.22, 0.88)
+        # Lower solid dark-oak panel + brushed-steel kickplate
+        int_b.add_box("CORE", dx0, dx1, -0.62, -0.54, Z_B1 + 0.026, Z_B1 + 1.04, "DUHME_Door_OakDark")
+        int_b.add_box("CORE", dx0 + 0.03, dx1 - 0.03, -0.640, -0.628, Z_B1 + 0.030, Z_B1 + 0.28, "DUHME_Steel_Brushed")
+        # Upper stiles + top rail framing upper glazed vision lite
+        int_b.add_box("CORE", dx0, gx0, -0.62, -0.54, Z_B1 + 1.046, Z_B1 + 1.83, "DUHME_Door_OakDark")
+        int_b.add_box("CORE", gx1, dx1, -0.62, -0.54, Z_B1 + 1.046, Z_B1 + 1.83, "DUHME_Door_OakDark")
+        int_b.add_box("CORE", gx0 + 0.006, gx1 - 0.006, -0.62, -0.54, Z_B1 + 1.69, Z_B1 + 1.83, "DUHME_Door_OakDark")
+        # Dark-bronze vision lite trim bezel + glazing pane
+        int_b.add_box("CORE", gx0 + 0.006, gx0 + 0.030, -0.630, -0.530, Z_B1 + 1.046, Z_B1 + 1.684, "DUHME_Bronze_Dark")
+        int_b.add_box("CORE", gx1 - 0.030, gx1 - 0.006, -0.630, -0.530, Z_B1 + 1.046, Z_B1 + 1.684, "DUHME_Bronze_Dark")
+        int_b.add_box("CORE", gx0 + 0.034, gx1 - 0.034, -0.630, -0.530, Z_B1 + 1.046, Z_B1 + 1.072, "DUHME_Bronze_Dark")
+        int_b.add_box("CORE", gx0 + 0.034, gx1 - 0.034, -0.630, -0.530, Z_B1 + 1.658, Z_B1 + 1.684, "DUHME_Bronze_Dark")
+        int_b.add_glass_quad_outward("CORE", [
+            (gx0 + 0.036, -0.58, Z_B1 + 1.076), (gx1 - 0.036, -0.58, Z_B1 + 1.076),
+            (gx1 - 0.036, -0.58, Z_B1 + 1.654), (gx0 + 0.036, -0.58, Z_B1 + 1.654),
+        ], (0.0, -1.0, 0.0), "DUHME_Glass")
+        # Brushed-chrome horizontal commercial panic push bar + twin end mounting brackets!
+        int_b.add_box("CORE", dx0 + 0.12, dx1 - 0.12, -0.688, -0.654, Z_B1 + 0.91, Z_B1 + 0.97, "DUHME_Chrome")
+        int_b.add_box("CORE", dx0 + 0.12, dx0 + 0.18, -0.652, -0.628, Z_B1 + 0.90, Z_B1 + 0.98, "DUHME_Bronze_Dark")
+        int_b.add_box("CORE", dx1 - 0.18, dx1 - 0.12, -0.652, -0.628, Z_B1 + 0.90, Z_B1 + 0.98, "DUHME_Bronze_Dark")
+    # Dark-bronze vertical center astragal between the double tunnel doors
+    int_b.add_box("CORE", -0.014, 0.014, -0.642, -0.535, Z_B1 + 0.026, Z_B1 + 1.83, "DUHME_Bronze_Dark")
+    add_framed_art(grx_b, int_b, "CORE", -1.35, 1.35, -0.79, -0.73, Z_B1 + 1.86, Z_B1 + 2.32, "-Y", "DUHME_Tex_Tunnel", "DUHME_Wood_Tudor")
     # B1 Central Lobby welcome rug, oak seating bench & grounded walnut cove baseboards!
     int_b.add_box("CORE", -2.10, 2.10, -11.10, -8.10, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Floor_Corridor")
     int_b.add_box("CORE", -1.98, -1.955, -5.78, -3.22, Z_B1 + 0.002, Z_B1 + 0.13, "DUHME_Wood_Walnut")
@@ -3582,10 +3637,10 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     # B1 NW WING: COMMERCIAL LAUNDRY (s = 3..12.8) + MUSIC PRACTICE ROOM w/ UPRIGHT PIANO (s = 13.0..21.5) + B1 BATH/STUDY!
     int_b.add_wall_y_punched("NW", 12.80, 12.96, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
                              [(7.60, 9.20, Z_B1 + 0.008, Z_B1 + 2.22)], "DUHME_Wall_Cream")
-    add_cased_door(int_b, "NW", 7.60, 9.20, 12.80, 12.96, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=10.0)
+    add_cased_door(int_b, "NW", 7.60, 9.20, 12.80, 12.96, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=0.0)
     int_b.add_wall_y_punched("NW", 21.44, 21.60, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
                              [(7.60, 9.20, Z_B1 + 0.008, Z_B1 + 2.22)], "DUHME_Wall_Cream")
-    add_cased_door(int_b, "NW", 7.60, 9.20, 21.44, 21.60, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=12.0)
+    add_cased_door(int_b, "NW", 7.60, 9.20, 21.44, 21.60, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=0.0)
     # 8 Front-Load Commercial Washers/Dryers w/ TRUE 16-segment circular brushed-chrome porthole drums & control dials!
     for side_y, od_y in ((2.50, 1.0), (13.78, -1.0)):
         for mi in range(4):
@@ -3732,7 +3787,7 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     # Partition closing Rec Room at s = 18.42..18.58 (strictly clear of BOTH 19.4 & 19.6 basement windows -> 0 blocked glass!)
     int_b.add_wall_y_punched("NE", 18.42, 18.58, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
                              [(7.50, 9.40, Z_B1 + 0.008, Z_B1 + 2.24)], "DUHME_Wall_Cream")
-    add_cased_door(int_b, "NE", 7.50, 9.40, 18.42, 18.58, Z_B1 + 0.008, Z_B1 + 2.24, axis="Y", ajar_deg=12.0, swing_dir=1.0)
+    add_cased_door(int_b, "NE", 7.50, 9.40, 18.42, 18.58, Z_B1 + 0.008, Z_B1 + 2.24, axis="Y", ajar_deg=0.0, swing_dir=1.0)
     add_framed_art(grx_b, int_b, "NE", 18.34, 18.40, 4.40, 6.20, Z_B1 + 1.15, Z_B1 + 2.05, "-X", "DUHME_Tex_BellTower", "DUHME_Wood_Walnut")
     add_framed_art(grx_b, int_b, "NE", 18.34, 18.40, 10.60, 12.40, Z_B1 + 1.15, Z_B1 + 2.05, "-X", "DUHME_Tex_Aviation", "DUHME_Wood_Walnut")
     # B1 NE Fitness & Study Lounge (s = 18.58..25.52): Gym rubber mat, 2 Commercial Treadmills w/ Handrails, Open 2-Tier A-Frame Dumbbell Rack, Mirror, Study Table & Snack Counter!
