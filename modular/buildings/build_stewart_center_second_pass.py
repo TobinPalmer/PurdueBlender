@@ -714,25 +714,40 @@ def win(o, f, uc, w, z0, z1, ncol=1, zs=(), sur=0.22, proud=0.06, sill=0.10, ins
 # ----------------------------------------------------------------------------
 Z_LOW = 9.5  # parapet top of the flat 9.1 m roofs (west wing, foyer, Fowler, scene shop)
 
-# Loeb west wall: six small high windows, string course, recessed glazed lobby entrance (Y 17..27)
+# Loeb west wall (dossier 4.3, research answer 14e): ~15 m limestone entrance frame (Y 14.8..29.8, z 0..4.35) in
+# five bays - glazed double doors with transoms in the outer bays (Y 15.0..17.0, 27.6..29.6), three 2-light windows
+# over opaque sill panels between them; string course ~8.0, six square windows 10.6-11.5, cornice 12.6-13.0.
+# DEVIATION (bounds): the real doors sit flush in the frame and their 6-riser stairs project ~1.8 m west of
+# X -74.15, past the manifest X min (-74.335); the door bays are recessed to X -71.85 with the stairs inside the
+# reveals, and the low planter in front of the windows is omitted (change log, TODO_handoff).
 f = -74.15
-ops = [(17.0, 27.0, 0.0, 4.0)]  # lobby entrance ~10 m wide, glazed 1.1-4.0 (dossier 4.3.1)
+LW_DOORS = ((15.0, 17.0), (27.6, 29.6))
+LW_BAYS = ((17.2, 20.47), (20.67, 23.93), (24.13, 27.4))
+LW_DX = -71.85                                   # door plane of the recessed door bays
+ops = [(u0, u1, 0.0, 4.0) for u0, u1 in LW_DOORS] + [(u0, u1, 1.1, 4.0) for u0, u1 in LW_BAYS]
 for yc in (14.5, 17.5, 20.5, 23.5, 26.5, 29.5):
     ops.append(win('W', f, yc, 0.9, 10.6, 11.5, sur=0.18, proud=0.05, sill=0.08, inset=0.15))
 wall('W', f, 6.79, 37.24, 0.0, Z_EAVE, ops)
-band('W', f, 6.79, 37.24, 0.0, 0.7, proud=0.08)
+for u0, u1 in ((6.79, 14.8), (29.8, 37.24)):
+    band('W', f, u0, u1, 0.0, 0.7, proud=0.08)
 band('W', f, 6.79, 37.24, 7.8, 8.2, proud=0.08)
 cornice('W', f, 6.79, 37.24, proj=0.14)
-# entrance recess: the manifest bound (X >= -74.3) keeps the steps inside the recess (change log)
-box('Stone', 'Limestone', -74.15, -71.95, 16.55, 17.0, 0.0, 4.0)
-box('Stone', 'Limestone', -74.15, -71.95, 27.0, 27.45, 0.0, 4.0)
-box('Stone', 'Limestone', -73.7, -71.95, 17.0, 27.0, 4.0, 4.3)
-steps('W', -72.35, 17.0, 27.0, 1.1, 6)
-box('Steps', 'Limestone', -72.35, -71.6, 17.0, 27.0, 0.0, 1.1)
-glazing('W', -71.95, 17.0, 27.0, 1.1, 4.0, 7, zs=(3.3,), inset=0.0, door_below=3.3)
-band('W', f, 16.6, 27.4, 4.0, 4.4, proud=0.12, group='Glazing', mat='Bronze')  # canopy line
-for yy in (18.6, 22.0, 25.4):
-    rail('W', -72.35, yy, 0.0, -1.8, 0.0, 1.1)
+for u0, u1 in ((14.8, 15.0), (17.0, 17.2), (20.47, 20.67), (23.93, 24.13), (27.4, 27.6), (29.6, 29.8)):
+    wbox('W', f, u0, u1, 0.0, 4.0, -0.08, 0.05, 'Stone', 'Limestone')           # frame piers
+wbox('W', f, 14.8, 29.8, 4.0, 4.35, -0.10, 0.05, 'Stone', 'Limestone')          # frame head
+for u0, u1 in LW_BAYS:
+    wbox('W', f, u0, u1, 0.0, 1.1, -0.04, 0.05, 'Stone', 'Limestone')           # base under the windows
+    wbox('W', f, u0, u1, 1.1, 1.85, 0.12, 0.20, 'Glazing', 'Spandrel')          # opaque sill panel
+    glazing('W', f, u0, u1, 1.85, 4.0, 2, inset=0.12)
+for u0, u1 in LW_DOORS:
+    steps('W', -72.35, u0, u1, 1.1, 6)
+    box('Steps', 'Limestone', -72.35, LW_DX, u0, u1, 0.0, 1.1)
+    glazing('W', LW_DX, u0, u1, 1.1, 4.0, 2, zs=(3.1,), inset=0.0, door_below=3.1)
+    for ya, yb in ((u0 - 0.2, u0), (u1, u1 + 0.2)):
+        box('Stone', 'Limestone', -73.7, LW_DX, ya, yb, 0.0, 4.9)                 # reveals
+    box('Stone', 'Limestone', -73.7, LW_DX, u0, u1, 4.0, 4.9)                     # soffit and head
+    for uu in (u0 + 0.12, u1 - 0.12):
+        rail('W', -72.35, uu, 0.0, -1.8, 0.0, 1.1)
 
 # West Foyer projection: brick piers (f -73.1) flank a recessed limestone front (f -72.1) with three bays
 FY = (-6.1, -2.5, 1.1)
@@ -1357,7 +1372,14 @@ def table_set(cx, cy, z, along='x', n=2, l=1.8, w=0.9, group='Furniture'):
 # 13. Interior structural walls, slot fillers and first-floor partitions
 # ----------------------------------------------------------------------------
 # W1 Loeb south wall (Loeb lobby/house | West Foyer/HSSE); brick course 9.1-9.5 above the foyer roof
-wall('S', 6.79, -73.1, -57.5, 0.0, 9.1, [(-68.5, -66.9, 1.1, 3.4)], group='IntWalls', mat='PlasterWhite')
+# two pairs of glazed double doors from the foyer into the Loeb sound-lock vestibule (PHOTO ea_1355, answer 14c)
+wall('S', 6.79, -73.1, -57.5, 0.0, 9.1, [(-65.2, -63.2, 1.1, 3.25), (-61.8, -59.8, 1.1, 3.25)], group='IntWalls',
+     mat='PlasterWhite')
+for u0, u1 in ((-65.2, -63.2), (-61.8, -59.8)):
+    glazing('S', 6.79, u0, u1, 1.1, 3.25, 2, inset=0.2, fmat='FrameSilver')
+    um = 0.5 * (u0 + u1)
+    for a, b in ((u0 + 0.07, um - 0.025), (um + 0.025, u1 - 0.07)):
+        box('Glazing', 'FrameSilver', a, b, 6.93, 6.97, 2.0, 2.05)                          # push bars
 box('IntWalls', 'Brick', -73.1, -57.5, 6.79, 7.24, 9.1, 9.5)
 box('IntWalls', 'PlasterWhite', -57.5, -38.82, 6.79, 7.24, 0.0, 12.6)
 # W2 / W3: main block | stage house and scene shop
@@ -1406,10 +1428,13 @@ ptn('X', 6.865, -13.65, 11.9, 1.1, 4.9, [(-2.0, 0.0, 1.1, 3.4), (8.0, 9.6, 1.1, 
 # ----------------------------------------------------------------------------
 # 14. First floor (+1.1) on fill; second (+5.2), third (+9.0) and attic (+12.6) slabs
 # ----------------------------------------------------------------------------
-floor1([(-68.9, -66.45, 7.24, 10.5), (-73.7, -66.45, 10.5, 16.55), (-71.95, -66.45, 16.55, 17.0),
-        (-71.6, -66.45, 17.0, 27.0), (-71.95, -66.45, 27.0, 27.45), (-73.7, -66.45, 27.45, 33.5),
-        (-68.9, -66.45, 33.5, 36.79)], 'Terrazzo', group='LoebLobby')
-floor1([(-73.7, -68.9, 7.24, 10.5), (-73.7, -68.9, 33.5, 36.79)], 'Concrete', group='Towers')
+# Loeb lobby 1H05 (answer 14a): corridors 1H06 / 1H07 from the west doors around the central well (open to the
+# ground-floor lounge at -3.0, below grade: the model stops the well at 0.0); stair rooms 1S06 / 1S07
+floor1([(-69.0, -66.45, 7.24, 14.2), (-73.7, -66.45, 14.2, 14.8), (LW_DX, -66.45, 14.8, 17.2),
+        (-73.7, -66.45, 17.2, 17.6), (-68.0, -66.45, 17.6, 27.4), (LW_DX, -66.45, 27.4, 29.8),
+        (-73.7, -66.45, 29.8, 30.8), (-69.0, -66.45, 30.8, 36.79)], 'Terrazzo', group='LoebLobby')
+floor1([(-73.7, -69.0, 7.24, 14.2), (-73.7, -69.0, 30.8, 36.79)], 'Concrete', group='Towers')
+box('LoebLobby', 'Terrazzo', -73.7, -68.0, 17.6, 27.4, 0.0, 0.05)              # well floor (estimate)
 floor1([(-24.46, -14.55, 7.5, 36.75), (-14.55, -14.1, 7.5, 14.2)], 'Concrete', group='Shop')
 floor1([(-72.65, -57.5, -11.97, -7.74), (-71.6, -57.5, -7.74, 2.7), (-72.65, -57.5, 2.7, 6.79),
         (-70.15, -57.5, -32.7, -11.97)], 'Terrazzo', group='Foyer')
@@ -1550,14 +1575,39 @@ for r, z in ROWS:                                                           # ra
 band_slices('LoebHouse', 'CarpetRed', LC[0], LC[1], ROWS[-1][0] + 0.46, 40.0, PI, PI / 2, 0.0, Z1, [HOUSE], nseg=40)
 fit('Loeb_Interior_Floor_Base', -44.0, -40.1, 7.44, 36.59, 0.0, 0.10)      # front cross-aisle
 fit('Loeb_Aisle_Carpet', -66.0, -63.5, 9.0, 35.0, Z1, Z1 + 0.02)            # rear cross-aisle runner
-for r, z in BAL:                                                            # balcony treads (stepped soffit)
+VOMS = [(12.2, 13.8), (17.2, 18.8), (25.2, 26.8), (30.2, 31.8)]   # vomitories from the 2H10 lobby (answer 14d)
+HV, _y = [], HOUSE[2]                                             # house rect minus the vomitory slots
+for y0, y1 in VOMS:
+    HV.append((HOUSE[0], HOUSE[1], _y, y0))
+    _y = y1
+HV.append((HOUSE[0], HOUSE[1], _y, HOUSE[3]))
+R_VOM = BAL[6][0] + 0.365                                         # the vomitories exit onto row 6
+for k, (r, z) in enumerate(BAL):                                  # balcony treads (stepped soffit)
+    rr = HV if 7 <= k <= 10 else [HOUSE]                          # open vomitory pits through rows 7-10
     band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, z - 0.45, z - 0.03,
-                [HOUSE], nseg=40)
-    band_slices('LoebBalcony', 'CarpetRed', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, z - 0.03, z, [HOUSE],
-                nseg=40)
+                rr, nseg=40)
+    band_slices('LoebBalcony', 'CarpetRed', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, z - 0.03, z, rr, nseg=40)
+    if k >= 7:                                                    # solid under the rear rows, slots left open
+        band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], r - 0.365, r + 0.365, PI, PI / 2, 5.0, z - 0.45,
+                    HV, nseg=40)
 RB = BAL[-1][0] + 0.365
 band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], RB, 40.0, PI, PI / 2, 9.15, 9.57, [HOUSE], nseg=40)
 band_slices('LoebBalcony', 'CarpetRed', LC[0], LC[1], RB, 40.0, PI, PI / 2, 9.57, 9.6, [HOUSE], nseg=40)
+band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], RB, 40.0, PI, PI / 2, 5.0, 9.15, HV, nseg=40)
+band_slices('LoebBalcony', 'PlasterCream', LC[0], LC[1], R_VOM, 40.0, PI, PI / 2, 4.85, 5.0, [HOUSE], nseg=40)
+for y0, y1 in VOMS:                                               # passage floor, stair up to row 6, pit rails
+    xe = LC[0] - math.sqrt(R_VOM ** 2 - max(abs(y0 - LC[1]), abs(y1 - LC[1])) ** 2)
+    box('LoebBalcony', 'PlasterCream', -66.0, xe, y0, y1, 5.0, Z2 - 0.03)
+    box('LoebBalcony', 'CarpetRed', -66.0, xe, y0, y1, Z2 - 0.03, Z2)
+    stair('LoebBalcony', 'CarpetRed', -65.2, xe, y0, y1, Z2, BAL[6][1], '+x', 13)
+    for k in range(7, 11):
+        r, z = BAL[k]
+        for yy, ys in ((y0, y0 - 0.05), (y1, y1)):
+            dy = abs(yy - LC[1])
+            xa = LC[0] - math.sqrt((r + 0.365) ** 2 - dy ** 2)
+            xb = LC[0] - math.sqrt((r - 0.365) ** 2 - dy ** 2)
+            box('Rails', 'Rail', xa, xb, ys, ys + 0.05, z + 0.85, z + 0.9)
+            box('Rails', 'Rail', xb - 0.05, xb, ys, ys + 0.05, z, z + 0.85)
 band_slices('LoebBalcony', 'WoodPanel', LC[0], LC[1], 19.45, 19.635, PI, PI / 2, 5.0, 6.75, [HOUSE], nseg=64)
 band_slices('LoebBalcony', 'CoveGlow', LC[0], LC[1], 19.40, 19.45, PI, PI / 2, 5.05, 5.12, [HOUSE], nseg=64)
 fit('Loeb_Balcony_Floor', -66.0, -65.3, 9.0, 35.0, 9.2, 9.62)
@@ -1569,6 +1619,8 @@ for k, (r, z) in enumerate(ROWS):                  # fan: rows widen from 11.6 m
     h = min(12.9, 5.8 + 0.32 * k)
     ORCH += seat_row(LC[0], LC[1], r, z, (LC[1] - h, LC[1] + h), -42.3, (15.5, 28.5))
 BROWS = [seat_row(LC[0], LC[1], r, z, (12.4, 31.6), -40.0, (18.0, 26.0)) for r, z in BAL]
+for k in range(6, 11):                             # vomitory pits (rows 7-10) and their exit row 6 stay clear
+    BROWS[k] = [s for s in BROWS[k] if not any(y0 - 0.35 <= s[1] <= y1 + 0.35 for y0, y1 in VOMS)]
 LOEB_CAPACITY = 1011                               # published capacity (interior_layout.md section 2)
 _excess = len(ORCH) + sum(len(row) for row in BROWS) - LOEB_CAPACITY
 while _excess > 0 and any(BROWS):
@@ -1600,14 +1652,31 @@ for k in range(1, 13):                                                      # ba
         dy = abs(ya - LC[1])
         xa = LC[0] - math.sqrt((r + 0.365) ** 2 - dy ** 2)
         xb = LC[0] - math.sqrt((r - 0.365) ** 2 - dy ** 2)
-        fit('Loeb_Terrace_%s_%d' % (side, k), xa, xb, ya - 0.55, ya + 0.55, z - 0.01, z + 0.02)
+        zt = z
+        if 7 <= k <= 10:                                                    # rows 7-10: on the vomitory stair
+            xe = LC[0] - math.sqrt(R_VOM ** 2 - (dy + 0.8) ** 2)
+            i = (k - 7) * 3 + 2
+            xa, xb = -65.2 + (xe + 65.2) * i / 13, -65.2 + (xe + 65.2) * (i + 1) / 13
+            zt = Z2 + (BAL[6][1] - Z2) * (i + 1) / 13
+        fit('Loeb_Terrace_%s_%d' % (side, k), xa, xb, ya - 0.55, ya + 0.55, zt - 0.01, zt + 0.02)
 
-# rear wall (house | lobby) with house doors; linings (first-pass Loeb_Interior walls), coves, ceiling
-wall('W', -66.45, 7.24, 36.79, 0.0, 12.4, [(14.0, 16.4, 1.1, 3.4), (27.6, 30.0, 1.1, 3.4)],
-     group='IntWalls', mat='PlasterCream')
+# rear wall (house | lobby): straight at X -66.45 (the real wall curves from X -68.0 on the centre line to about
+# -64.4 at the ends, answer 14b: documented deviation); 1F house doors, opening to the sound-lock vestibule behind
+# the West Foyer doors (estimate), booth 181/182 window, vomitory doors from 2H10 (+5.2), booth 330 ports (+9.0)
+VOM_OPS = [(y0, y1, Z2, 7.4) for y0, y1 in VOMS]
+PORT_OPS = [(yc - 0.25, yc + 0.25, 10.5, 11.0) for yc in (21.0, 22.0, 23.0)]
+LH_DOORS = [(10.6, 12.2), (15.0, 16.6), (28.0, 29.6), (32.4, 34.0)]
+wall('W', -66.45, 7.24, 36.79, 0.0, 12.4, [(y0, y1, Z1, 3.4) for y0, y1 in LH_DOORS] +
+     [(7.44, 8.85, Z1, 3.4), (19.6, 25.4, 2.0, 3.0)] + VOM_OPS + PORT_OPS, group='IntWalls', mat='PlasterCream')
 fit('Loeb_Interior_Wall_North', -66.0, -40.1, 36.59, 36.79, 0.1, 12.3)
-fit('Loeb_Interior_Wall_South', -66.0, -40.1, 7.24, 7.44, 0.1, 12.3)
-fit('Loeb_Interior_Wall_West', -66.0, -65.8, 7.44, 36.59, 3.6, 12.3)
+fit('Loeb_Interior_Wall_South', -59.5, -40.1, 7.24, 7.44, 0.1, 12.3)
+box('LoebHouse', 'PlasterCream', -66.0, -59.5, 7.24, 7.44, 3.7, 12.3)
+fit('Loeb_Interior_Wall_West', -66.0, -65.8, 7.44, 36.59, 3.6, Z2)
+wall('W', -66.0, 7.44, 36.59, Z2, 12.3, VOM_OPS + PORT_OPS, t=0.2, group='LoebHouse', mat='PlasterCream')
+box('LoebHouse', 'Glass', -66.25, -66.2, 19.6, 25.4, 2.0, 3.0)                   # booth window
+for y0, y1 in LH_DOORS:                                                           # house door leaves
+    for a, b in ((y0 + 0.04, 0.5 * (y0 + y1) - 0.01), (0.5 * (y0 + y1) + 0.01, y1 - 0.04)):
+        box('LoebHouse', 'Door', -66.27, -66.21, a, b, Z1, 3.36)
 fit('Loeb_Interior_Wall_East', -40.3, -40.1, 7.44, 36.59, 11.4, 12.3)
 fit('Loeb_Interior_Ceiling', -66.0, -40.1, 7.24, 36.79, 12.3, 12.4)
 for i, xc in enumerate((-47.5, -55.0, -62.5)):
@@ -1659,31 +1728,109 @@ for xb in (-36.8, -34.0, -31.2, -28.4):
 box('StageHouse', 'PlasterWhite', -26.2, -26.1, 11.0, 33.0, 1.6, 13.0)          # cyclorama
 box('StageHouse', 'SteelBlack', -26.3, -26.0, 11.0, 33.0, 13.0, 13.2)
 box('StageHouse', 'Lamp', -37.6, -37.4, 15.5, 28.5, 8.3, 8.45)                  # first electric
-# lobby: wood-panelled house wall, clock, "LOEB PLAYHOUSE" canopy, benches, corner stairs (PHOTO ea_1355; PLAN)
-for y0, y1 in ((7.24, 14.0), (16.4, 27.6), (30.0, 36.79)):
-    lining('Y', -66.45, -1, y0, y1, Z1, 7.0, 'WoodPanel')
-for y0, y1 in ((14.0, 16.4), (27.6, 30.0)):
-    lining('Y', -66.45, -1, y0, y1, 3.4, 7.0, 'WoodPanel')
-box('LoebLobby', 'Bronze', -67.7, -66.47, 13.4, 31.0, 3.7, 3.85)
-box('LoebLobby', 'GoldWall', -67.73, -67.7, 18.0, 26.0, 3.71, 3.84)
-box('LoebLobby', 'Bronze', -66.56, -66.47, 21.5, 22.5, 5.6, 6.6)
-box('LoebLobby', 'PlasterWhite', -66.58, -66.56, 21.6, 22.4, 5.7, 6.5)
-fit('Loeb_Balcony_Seats_1', -67.25, -66.6, 8.6, 12.6, Z1, Z1 + 0.45)
-fit('Loeb_Balcony_Seats_2', -67.25, -66.6, 18.0, 26.0, Z1, Z1 + 0.45)
-fit('Loeb_Balcony_Seats_3', -67.25, -66.6, 31.4, 35.4, Z1, Z1 + 0.45)
+# lobby 1H05 (answer 14a; PLAN pmu_plan_first / pmu_plan_second, interior_layout 1H05 / 2H10): terrazzo corridors
+# 1H06 / 1H07 from the recessed west doors around the open well (stopped at 0.0), booths 181 / 182 on the rear wall,
+# enclosed dog-leg stairs 1S06 (SW) / 1S07 (NW) from +1.1 to +5.2 (21 risers), the 2H10 upper lobby at +5.2 with
+# its scalloped balcony edge over the corridors, the +9.0 floor (booth 330, mech rooms 328 / 331).  The ea_1355
+# panelled wall, canopy and clock are the West Foyer NORTH wall (section 18).  Finishes beyond the plan: estimates.
+def strip(group, mat, pts, z0, z1, t=0.08):
+    """Thin upstand of thickness t centred on an open polyline (one prism per segment)."""
+    for (xa, ya), (xb, yb) in zip(pts[:-1], pts[1:]):
+        L = math.hypot(xb - xa, yb - ya)
+        if L < 1e-4:
+            continue
+        nx, ny = -(yb - ya) / L * t / 2, (xb - xa) / L * t / 2
+        prism(group, mat, [(xa + nx, ya + ny), (xb + nx, yb + ny), (xb - nx, yb - ny), (xa - nx, ya - ny)], z0, z1)
+
+
+def landing(group, x0, x1, y0, y1, z, fmat='Terrazzo'):
+    box(group, 'Concrete', x0, x1, y0, y1, z - 0.30, z - 0.03)
+    box(group, fmat, x0, x1, y0, y1, z - 0.03, z)
+
+
+def dogleg(xw, xe, yo, yh, n1=10, n2=11, tr=0.27, hl=1.3, group='Towers'):
+    """Enclosed dog-leg Z1 -> Z2: flight 1 (east half) rises from the entry end toward the half landing at the yh
+    end, flight 2 (west half) returns to the upper landing at the yo end; a centre wall separates the flights."""
+    s = 1 if yh > yo else -1
+    zm = Z1 + (Z2 - Z1) * n1 / (n1 + n2)
+    xm = 0.5 * (xw + xe)
+    yl = yh - s * hl
+    y1 = yl - s * n1 * tr
+    y2 = yl - s * n2 * tr
+    landing(group, xw, xe, min(yl, yh), max(yl, yh), zm)
+    stair(group, 'Terrazzo', xm + 0.05, xe, min(y1, yl), max(y1, yl), Z1, zm, '+y' if s > 0 else '-y', n1)
+    stair(group, 'Terrazzo', xw, xm - 0.05, min(y2, yl), max(y2, yl), zm, Z2, '-y' if s > 0 else '+y', n2,
+          solid=False)
+    landing(group, xw, xe, min(y2, yo), max(y2, yo), Z2)
+    box(group, 'PlasterWhite', xm - 0.05, xm + 0.05, min(y2, yl), max(y2, yl), Z1, Z2 + 1.0)
+    guard(xm + 0.05, xe, min(y2, y2 - s * 0.05), max(y2, y2 - s * 0.05), Z2)
+
+
+# stair rooms: (outer end, half-landing end, end wall Y, 1F door Y, 2F door Y, room Y range)
+for yo, yh, (wa, wb), d1, d2, (ya, yb) in ((7.24, 14.05, (14.05, 14.2), (7.6, 9.2), (7.6, 9.2), (7.24, 14.2)),
+                                          (36.79, 30.95, (30.8, 30.95), (35.1, 36.6), (35.4, 36.6), (30.8, 36.79))):
+    dogleg(-73.7, -69.15, yo, yh)
+    box('Towers', 'PlasterWhite', -73.7, -69.15, wa, wb, Z1, Z3 - 0.33)
+    wall('W', -69.15, ya, yb, Z1, Z3 - 0.33, [(d1[0], d1[1], Z1, 3.4), (d2[0], d2[1], Z2, 7.4)], t=0.15,
+         group='Towers', mat='PlasterWhite')
+# booths 181 / 182 on the rear wall (the real wall bulges west to X -68.0 here; window into the house)
+box('LoebLobby', 'WoodPanel', -68.0, -67.9, 19.0, 26.0, Z1, Z2 - 0.33)
+for y0, y1 in ((19.0, 19.1), (25.9, 26.0)):
+    box('LoebLobby', 'WoodPanel', -67.9, -66.45, y0, y1, Z1, Z2 - 0.33)
+box('LoebLobby', 'Door', -67.5, -66.7, 26.0, 26.03, Z1, Z1 + 2.1)
+# sound-lock vestibule behind the two West Foyer door pairs (estimate): opens west to the lobby, east to the house
+box('LoebLobby', 'Terrazzo', -66.0, -59.5, 7.24, 8.85, 0.0, Z1 + 0.01)
+box('LoebLobby', 'WoodPanel', -66.0, -59.5, 8.85, 8.95, Z1, 3.6)
+box('LoebLobby', 'PlasterWhite', -66.0, -59.5, 7.24, 8.95, 3.6, 3.7)
+box('LoebLobby', 'WoodPanel', -59.6, -59.5, 7.44, 8.85, 3.0, 3.6)
+# 2H10 (+5.2): strip along the stair rooms plus the scalloped slab between them; west edge per pmu_plan_second:
+# semicircular edges r 1.2 round the two shafts (centres Y 16.3 / 28.3) linked by a shallow arc to 0.2 m off the wall
+slab([(-69.0, -66.45, 7.24, 36.79)], Z2, fmat='CarpetRed', cmat='PlasterWhite', group='LoebLobby')
+P2H = [(-69.0, 14.2), (-69.0, 30.8), (-73.7, 30.8), (-73.7, 29.5)]
+P2H += [(-73.7 + 1.2 * math.cos(math.pi / 12 * (6 - i)), 28.3 + 1.2 * math.sin(math.pi / 12 * (6 - i)))
+        for i in range(1, 7)]
+P2H += [(-61.48 - math.sqrt(12.02 ** 2 - (5.0 - i) ** 2), 27.3 - i) for i in range(11)]
+P2H += [(-73.7 + 1.2 * math.cos(-math.pi / 12 * i), 16.3 + 1.2 * math.sin(-math.pi / 12 * i)) for i in range(7)]
+P2H.append((-73.7, 14.2))
+for m, z0, z1 in (('Concrete', Z2 - 0.30, Z2 - 0.03), ('CarpetRed', Z2 - 0.03, Z2),
+                  ('PlasterWhite', Z2 - 0.33, Z2 - 0.30)):
+    prism('LoebLobby', m, P2H, z0, z1)
+strip('LoebLobby', 'WoodPanel', P2H[3:-1], Z2 - 0.35, Z2 + 0.9)                  # balcony edge upstand
+strip('LoebLobby', 'Bronze', P2H[3:-1], Z2 + 0.9, Z2 + 0.95, t=0.12)
+for yc in (14.3, 30.1):                                                          # columns (PLAN)
+    cyl('LoebLobby', 'PlasterWhite', -72.5, yc, 0.25, 0.25, Z1, Z2 - 0.33, seg=20)
+# +9.0 floor: booth 330 between mech rooms 328 / 331 (lit by the six square west windows)
+slab([(-73.7, -66.45, 7.24, 36.79)], Z3, fmat='Vinyl', cmat='PlasterWhite', group='LoebLobby')
+for yc in (17.0, 28.0):
+    ptn('X', yc, -73.7, -66.45, Z3, 12.3, [(-68.6, -67.6, Z3, Z3 + 2.2)], mat='PlasterWhite', group='LoebLobby')
 box('LoebLobby', 'PlasterWhite', -73.7, -66.45, 7.24, 36.79, 12.3, 12.4)
 troffers(-73.2, -67.0, 8.0, 36.0, 12.3, sx=2.4, sy=3.4)
-for ya, yb, sgn in ((7.3, 10.45, 1), (33.58, 36.73, -1)):                      # NW / SW stairs to the gallery
-    w1 = (ya, ya + 1.5) if sgn > 0 else (yb - 1.5, yb)
-    w2 = (ya + 1.65, yb) if sgn > 0 else (ya, yb - 1.65)
-    stair('LoebLobby', 'Terrazzo', -72.4, -69.0, w1[0], w1[1], Z1, 3.25, '-x', 12)
-    box('LoebLobby', 'Terrazzo', -73.7, -72.4, ya, yb, 0.0, 3.25)
-    stair('LoebLobby', 'Terrazzo', -72.4, -69.0, w2[0], w2[1], 3.25, 5.35, '+x', 12, solid=False)
-    box('LoebLobby', 'Rail', -72.4, -69.0, (w1[1] if sgn > 0 else w1[0]) - 0.04, (w1[1] if sgn > 0 else w1[0]) + 0.04,
-        3.3, 4.3)
-slab([(-69.0, -66.45, 7.24, 36.79)], 5.35, fmat='CarpetRed', cmat='PlasterWhite')  # lobby gallery to the balcony
-box('LoebLobby', 'Rail', -69.05, -69.0, 10.5, 33.5, 5.35, 6.4)
-box('LoebLobby', 'WoodPanel', -69.07, -69.0, 10.5, 33.5, 5.05, 5.35)
+for a in ((-72.6, -66.9, 14.6, 30.4, 2.6, 3.2), (-68.7, -66.8, 7.6, 14.0, 1.9, 3.2),
+          (-68.7, -66.8, 31.0, 36.4, 1.9, 2.7)):                                 # 2H10 ceiling
+    troffers(*a[:4], Z3 - 0.33, sx=a[4], sy=a[5])
+for a in ((-71.6, -68.3, 14.4, 17.4, 1.65, 3.0), (-71.6, -68.3, 27.8, 30.6, 1.65, 2.8),
+          (-68.7, -66.8, 7.6, 14.0, 1.9, 2.2), (-68.7, -66.8, 30.95, 36.4, 1.9, 2.2),
+          (-71.8, -68.4, 18.2, 26.8, 1.7, 2.9)):                                 # 1H05 ceiling under 2H10
+    troffers(*a[:4], Z2 - 0.33, sx=a[4], sy=a[5])
+# plaster on the inner face of the west wall and on the faces of the door-bay reveals seen from inside
+for y0, y1, z0, z1 in ((7.24, 14.05, Z1, Z3 - 0.33), (30.95, 36.79, Z1, Z3 - 0.33), (14.2, 14.8, Z1, Z3 - 0.33),
+                       (29.8, 30.8, Z1, Z3 - 0.33), (14.8, 29.8, 4.9, Z3 - 0.33), (17.2, 27.4, 0.05, Z1),
+                       (17.2, 27.4, 4.0, 4.9), (20.47, 20.67, Z1, 4.0), (23.93, 24.13, Z1, 4.0)):
+    lining('Y', -73.7, 1, y0, y1, z0, z1, 'PlasterWhite', group='LoebLobby')
+for yf, sd in ((14.8, -1), (17.2, 1), (27.4, -1), (29.8, 1)):
+    lining('X', yf, sd, -73.7, LW_DX, Z1, 4.9, 'PlasterWhite', group='LoebLobby')
+for u0, u1 in LW_DOORS:
+    lining('Y', LW_DX, 1, u0, u1, 4.0, Z2 - 0.33, 'PlasterWhite', group='LoebLobby')
+# well: guards on the rims, plaster sides
+for g in ((-73.7, -68.0, 17.54, 17.6), (-71.85, -68.0, 27.4, 27.46), (-68.0, -67.94, 17.6, 19.0),
+          (-68.0, -67.94, 26.0, 27.4)):
+    guard(*g, z=Z1)
+for x0, x1, y0, y1 in ((-73.7, -68.0, 17.6, 17.62), (-73.7, -68.0, 27.38, 27.4), (-68.02, -68.0, 17.6, 27.4)):
+    box('LoebLobby', 'PlasterWhite', x0, x1, y0, y1, 0.05, Z1)
+# benches (first-pass objects kept and refit)
+fit('Loeb_Balcony_Seats_1', -69.0, -68.4, 10.0, 13.6, Z1, Z1 + 0.45)
+fit('Loeb_Balcony_Seats_2', -71.3, -70.7, 19.5, 25.5, 0.05, 0.5)
+fit('Loeb_Balcony_Seats_3', -69.0, -68.4, 31.2, 34.6, Z1, Z1 + 0.45)
 
 
 # ----------------------------------------------------------------------------
@@ -1756,6 +1903,75 @@ for i in range(4):
 box('Foyer', 'Partition', -71.65, -71.6, -7.74, 2.7, 7.3, 8.45)                    # head above the west bays
 box('Foyer', 'Partition', -72.65, -72.6, -11.97, -7.74, 3.1, 7.9)
 box('Foyer', 'Partition', -72.65, -72.6, 2.7, 6.79, 3.1, 7.9)
+# West Foyer NORTH wall (W1, Y 6.79; PHOTO ea_1355, conv_loeb_front_seats_2015; answer 14c): full-height vertical
+# wood panelling with dark joints, a fluted stainless portal canopy (top ~3.75) round the two glazed door pairs and
+# the lit poster pier, dark "LOEB PLAYHOUSE" letters above it, stick-marker wall clock centred at z 5.7 (~2:10)
+def ysolid(group, mat, y0, y1, loop):
+    """Solid extruded along Y from y0 to y1 (y0 < y1) over an (x, z) loop of either winding."""
+    n = len(loop)
+    a = sum(loop[i][0] * loop[(i + 1) % n][1] - loop[(i + 1) % n][0] * loop[i][1] for i in range(n))
+    pts = list(loop) if a < 0 else list(reversed(loop))
+    poly_solid(group, mat, [(x, y0, z) for x, z in pts], [(x, y1, z) for x, z in pts])
+
+
+for x0, x1, z0 in ((-67.5, -65.45, Z1), (-59.55, -57.53, Z1), (-65.45, -59.55, 3.75)):
+    lining('X', 6.79, -1, x0, x1, z0, 7.9, 'WoodPanel', group='Foyer')
+for z in (4.7, 5.9, 7.1):                                                        # panel joints
+    box('Foyer', 'WoodDark', -67.5, -57.53, 6.765, 6.77, z - 0.01, z + 0.01)
+for z in (2.3, 3.5):
+    for x0, x1 in ((-67.5, -65.45), (-59.55, -57.53)):
+        box('Foyer', 'WoodDark', x0, x1, 6.765, 6.77, z - 0.01, z + 0.01)
+for x in (-66.1, -58.9):
+    box('Foyer', 'WoodDark', x - 0.01, x + 0.01, 6.765, 6.77, Z1, 7.9)
+for x in (-64.9, -63.7, -62.5, -61.3, -60.1):
+    box('Foyer', 'WoodDark', x - 0.01, x + 0.01, 6.765, 6.77, 3.75, 7.9)
+for x0, x1 in ((-65.45, -65.2), (-59.8, -59.55)):                                # canopy posts
+    box('Foyer', 'FrameSilver', x0, x1, 6.29, 6.79, Z1, 3.25)
+box('Foyer', 'FrameSilver', -65.45, -59.55, 6.29, 6.79, 3.25, 3.75)              # canopy fascia
+for i in range(39):                                                              # flutes
+    x = -65.39 + i * 0.15
+    box('Foyer', 'SteelBlack', x, x + 0.03, 6.28, 6.29, 3.27, 3.73)
+box('Foyer', 'FrameSilver', -63.2, -61.8, 6.69, 6.79, Z1, 3.25)                  # poster pier
+box('Foyer', 'LightPanel', -62.95, -62.05, 6.68, 6.69, 1.4, 3.0)
+FONT = {'L': ((0, 0, 0, 4), (0, 0, 2, 0)),
+        'O': ((0, 0, 0, 4), (2, 0, 2, 4), (0, 0, 2, 0), (0, 4, 2, 4)),
+        'E': ((0, 0, 0, 4), (0, 0, 2, 0), (0, 2, 1.5, 2), (0, 4, 2, 4)),
+        'B': ((0, 0, 0, 4), (0, 0, 1.6, 0), (0, 2, 1.6, 2), (0, 4, 1.6, 4), (2, 0.3, 2, 1.7), (2, 2.3, 2, 3.7)),
+        'P': ((0, 0, 0, 4), (0, 4, 2, 4), (0, 2, 2, 2), (2, 2, 2, 4)),
+        'A': ((0, 0, 0, 4), (2, 0, 2, 4), (0, 4, 2, 4), (0, 2, 2, 2)),
+        'Y': ((1, 0, 1, 2), (0, 2, 2, 2), (0, 2, 0, 4), (2, 2, 2, 4)),
+        'H': ((0, 0, 0, 4), (2, 0, 2, 4), (0, 2, 2, 2)),
+        'U': ((0, 0, 0, 4), (2, 0, 2, 4), (0, 0, 2, 0)),
+        'S': ((0, 4, 2, 4), (0, 2, 0, 4), (0, 2, 2, 2), (2, 0, 2, 2), (0, 0, 2, 0))}
+
+
+def sign_text(txt, xc, zb, y0, y1, g=0.06, s=0.04, p=0.24, mat='BlackMatte', group='Foyer'):
+    """Block letters on a south-facing wall, read from the south (left to right = +X)."""
+    xs = xc - ((len(txt) - 1) * p + 2 * g + s) / 2
+    for i, ch in enumerate(txt):
+        for a, b, c, d in FONT.get(ch, ()):
+            box(group, mat, xs + i * p + a * g, xs + i * p + c * g + s, y0, y1, zb + b * g, zb + d * g + s)
+
+
+sign_text('LOEB PLAYHOUSE', -62.5, 3.85, 6.75, 6.77)
+CLK = (-62.5, 5.7)
+
+
+def clk_stick(a_deg, r0, r1, w):
+    a = math.radians(a_deg)
+    dx, dz = math.sin(a), math.cos(a)
+    px, pz = dz * w / 2, -dx * w / 2
+    cx, cz = CLK
+    return [(cx + dx * r0 + px, cz + dz * r0 + pz), (cx + dx * r1 + px, cz + dz * r1 + pz),
+            (cx + dx * r1 - px, cz + dz * r1 - pz), (cx + dx * r0 - px, cz + dz * r0 - pz)]
+
+
+ysolid('Foyer', 'PlasterWhite', 6.74, 6.77, [(CLK[0] + 0.15 * math.cos(math.pi * i / 12),
+                                              CLK[1] + 0.15 * math.sin(math.pi * i / 12)) for i in range(24)])
+for k in range(12):
+    ysolid('Foyer', 'FrameSilver', 6.745, 6.77, clk_stick(30 * k, 0.42, 0.6, 0.08 if k % 3 == 0 else 0.05))
+ysolid('Foyer', 'SteelBlack', 6.725, 6.74, clk_stick(65, -0.06, 0.3, 0.04))      # hour hand
+ysolid('Foyer', 'BlackMatte', 6.715, 6.725, clk_stick(60, -0.08, 0.5, 0.025))    # minute hand
 
 # ----------------------------------------------------------------------------
 # 19. Main E-W corridor (X -57.05..59.95, Y -32.7..-28.0): terrazzo, marble wainscot, acoustic ceiling, troffers

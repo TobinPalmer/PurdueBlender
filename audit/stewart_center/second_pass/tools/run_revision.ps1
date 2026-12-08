@@ -45,7 +45,7 @@ if (Test-Path "$CR\interiors") { python "$T/png_to_jpg.py" "$CR\interiors" "$OUT
 if (Test-Path "$CR\matched") { python "$T/png_to_jpg.py" "$CR\matched" "$OUT\matched" }
 # photo-matched exterior pairs (match_<photo id>) and interior photo pairs
 python "$T/compose_matched.py" --renders "$CR\matched" --out "$OUT\comparisons" --overview matched_exterior_overview.jpg
-python "$T/compose_matched.py" --renders "$CR\interiors" --out "$OUT\comparisons" --overview matched_interior_overview.jpg --pairs "conv_loeb_house=int_loeb_stage,ea_1359=int_loeb_house,pced_loeb_IMG_9719=int_loeb_house,pced_fowler_IMG_0953=int_fowler,ea_1350=int_foyer,ea_1340=int_hsse,ea_1344=int_corridor,ea_1346=int_lounge,wa_theater=int_theatre,wa_theater_preevent=int_preevent,wa_admissions_lounge=int_admissions,pt_welcome_5114=int_welcome,ea_1355=int_loeb_lobby"
+python "$T/compose_matched.py" --renders "$CR\interiors" --out "$OUT\comparisons" --overview matched_interior_overview.jpg --pairs "conv_loeb_house=int_loeb_stage,ea_1359=int_loeb_house,pced_loeb_IMG_9719=int_loeb_house,pced_fowler_IMG_0953=int_fowler,ea_1350=int_foyer,ea_1340=int_hsse,ea_1344=int_corridor,ea_1346=int_lounge,wa_theater=int_theatre,wa_theater_preevent=int_preevent,wa_admissions_lounge=int_admissions,pt_welcome_5114=int_welcome,ea_1355=int_foyer_north"
 # before/after against the previous revision (or the baseline), and the official contact sheet
 $views = 'south','north','east','west','southeast','southwest','northeast','northwest','roof','eye_south','eye_north','eye_east','eye_west'
 $a = @(); $b = @()
