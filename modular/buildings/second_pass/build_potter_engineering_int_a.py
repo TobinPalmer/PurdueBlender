@@ -17,9 +17,13 @@ BELOW_GRADE = False
 if not BELOW_GRADE:
     LEVELS = {"F1": Z1, "F2": Z2, "F3": Z3}
 CEIL_H = 2.75
-S1S03 = (15.5, 33.6, 18.3, 40.1)
+# r03: NW core re-traced on the registered 2016 plans (potter_study.pdf 0-based pp. 53-56, sheets
+# plan2016_{first,second,third,penthouse}_registered_local.jpg): stair enclosure 1S03/2S03/3S03/4S04 at y ~32.0-38.5
+# and elevator 1E01-3E01 at y ~35.3-38.5 on every level [M]; both were ~1.65 m too far north before (y 33.6/36.5 to
+# 40.1). x kept (stair 15.5-18.3; the plans give 15.5-18.9).
+S1S03 = (15.5, 31.95, 18.3, 38.45)
 S1S04 = (20.0, 16.0, 23.5, 21.0)
-E1E01 = (13.4, 36.5, 15.5, 40.1)
+E1E01 = (13.4, 35.3, 15.5, 38.45)
 E1E02 = (18.3, 20.5, 20.0, 22.5)
 B060A = (8.7, -7.5, 18.4, 22.5)
 MS04 = (16.4, 16.5, 17.4, 19.9)
@@ -171,12 +175,14 @@ def build_stairs(towers):
     tower_stairs("NE", ne, 51.75)
     tower_stairs("SE", se, 2.15)
     # 1S03 / 2S03 (F1-F3) continuing as 4S04 to the penthouse
-    core_switchback("1S03_4S04", Frame(16.9, 37.9, 0, -1), 1.4, 12, 0.28, [(Z1, Z2), (Z2, Z3), (Z3, ZR)], 1.22, floor_land=2.2)
+    # r03: flights start 1.65 m further south (enclosure y 31.95-38.45); the 4S04 top now arrives 2.75 m short of
+    # the arm's north wall (was 1.1 m)
+    core_switchback("1S03_4S04", Frame(16.9, 36.25, 0, -1), 1.4, 12, 0.28, [(Z1, Z2), (Z2, Z3), (Z3, ZR)], 1.22, floor_land=2.2)
     rails = bucket("POTR_SP_Interior_Stair_1S03_4S04_Rails", "Est")
-    rail_run(rails, (15.45, 33.55, ZR), (18.25, 33.55, ZR), posts=3)
-    rail_run(rails, (15.45, 33.55, ZR), (15.45, 37.9, ZR), posts=3)
-    rail_run(rails, (18.35, 33.55, ZR), (18.35, 37.9, ZR), posts=3)
-    rail_run(rails, (16.9, 37.95, ZR), (18.35, 37.95, ZR), posts=2)
+    rail_run(rails, (15.45, 31.90, ZR), (18.25, 31.90, ZR), posts=3)
+    rail_run(rails, (15.45, 31.90, ZR), (15.45, 36.25, ZR), posts=3)
+    rail_run(rails, (18.35, 31.90, ZR), (18.35, 36.25, ZR), posts=3)
+    rail_run(rails, (16.9, 36.30, ZR), (18.35, 36.30, ZR), posts=2)
     if not BELOW_GRADE:  # 1S04 (B-F1), MS04 (B-M) and the 1S05 flights run below grade: documented, not modelled
         return
     # 1S04 basement - first floor in the core

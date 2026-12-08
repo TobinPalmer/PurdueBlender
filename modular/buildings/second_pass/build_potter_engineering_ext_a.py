@@ -335,7 +335,8 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
 
 def tower_openings(tag, xo, holes, accg):
     """r03: east-wall openings of a stair tower (outer face x = xo, facing +x). Slots: dark frame + glass 0.1 m behind
-    the brick face. Door: dark painted hollow-metal pair in a dark frame, 0.15 m behind the face [Est: leaf type]."""
+    the brick face. Door: dark painted hollow-metal pair in a dark frame, 0.15 m behind the face [E: RA10 d (commit
+    b724f5c8): opaque flush dark-bronze hollow-metal leaves with vertical pulls, no glass; Est: hardware size]."""
     afr = bucket(f"POTR_SP_Ext_Tower_{tag}_Door_Frames", "E")
     for (ya, za, yb, zb) in holes:
         if yb - ya < 0.5:

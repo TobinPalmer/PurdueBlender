@@ -21,7 +21,7 @@ RECTS = [
     (48.3, 2.15, 52.7, 51.75, (0, 0, 0, 0)),
     (52.7, 2.67, 58.3, 51.19, (0, 1, 1, 1)),
 ]
-ROOF_HOLES = [(15.5, 33.6, 18.3, 37.9)]  # 4S04 stair to the penthouse arm
+ROOF_HOLES = [(15.5, 31.95, 18.3, 36.25)]  # 4S04 stair to the penthouse arm (r03: NW core re-trace, see int_a S1S03)
 PH_STRIP = (27.3, 11.0, 39.9, 43.0)
 PH_ARM = (15.0, 31.0, 27.3, 39.0)
 
@@ -159,12 +159,27 @@ def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, 
                 fbox(acc, F, s - 0.1, s + 0.1, 0.0, 0.12, zf, zc, PRE)
 
 
-def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop):
-    """r03 [E: cam18 2015]: the 4S04 arm is windowless red-brown brick with a thin pale coping."""
+def ph_brick_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, holes=()):
+    """r03 [E: cam18 2015]: the 4S04 arm is windowless red-brown brick with a thin pale coping. holes: door openings
+    (s0, s1, za, zb) in the wall frame."""
     F, L = seg_frame(x0, y0, x1, y1)
-    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, [], BRICK, mat_in=WALL)
+    holes_wall(acc, F, 0.0, L, -0.3, 0.0, z0, zroof, list(holes), BRICK, mat_in=WALL)
     holes_wall(acc, F, 0.0, L, -0.3, 0.0, zroof, ztop, [], BRICK)
     fbox(acc, F, -0.02, L + 0.02, -0.34, 0.06, ztop, ztop + 0.08, COP)
+
+
+def roof_door(acc, F, a, b, za, zb):
+    """r03 (RA10 b, commit b724f5c8: potter_study.pdf p.57): ~1.5 m double roof-access door from the 4S04 arm onto
+    the main roof. Dark hollow-metal pair with vertical pulls in a dark frame, set mid-wall [Est: leaf type, colour,
+    height]."""
+    for (s0, s1, z0, z1) in ((a, b, zb - 0.06, zb), (a, a + 0.06, za, zb), (b - 0.06, b, za, zb)):
+        fbox(acc, F, s0, s1, -0.2, -0.1, z0, z1, FR)
+    w = (b - a - 0.12 - 0.006) / 2
+    for k in range(2):
+        la = a + 0.06 + k * (w + 0.006)
+        fbox(acc, F, la, la + w, -0.1725, -0.1275, za, zb - 0.06, FR)
+        hs = la + w - 0.12 if k == 0 else la + 0.12
+        fbox(acc, F, hs - 0.015, hs + 0.015, -0.1275, -0.09, za + 0.9, za + 1.25, RAIL)
 
 
 def build_penthouse():
@@ -178,7 +193,9 @@ def build_penthouse():
     ph_strip_wall(acc, sx1, sy0, sx1, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx1, sy1, sx0, sy1, ZR, S_ROOF - 0.3, S_TOP, True)
     ph_strip_wall(acc, sx0, sy1, sx0, ay1, ZR, S_ROOF - 0.3, S_TOP, face_len=sy1 - sy0)
-    ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP)
+    door = (sx0 - 25.5, sx0 - 24.0, ZR, ZR + 2.2)  # r03 (RA10 b): roof door at x 24.0-25.5 in the arm's north wall
+    ph_brick_wall(accb, sx0, ay1, ax0, ay1, ZR, A_ROOF - 0.3, A_TOP, [door])
+    roof_door(bucket("POTR_SP_Ext_Penthouse_Roof_Door", "E"), seg_frame(sx0, ay1, ax0, ay1)[0], *door)
     ph_brick_wall(accb, ax0, ay1, ax0, ay0, ZR, A_ROOF - 0.3, A_TOP)
     ph_brick_wall(accb, ax0, ay0, sx0, ay0, ZR, A_ROOF - 0.3, A_TOP)
     ph_strip_wall(acc, sx0, ay0, sx0, sy0, ZR, S_ROOF - 0.3, S_TOP, True, s_start=sy1 - ay0, face_len=sy1 - sy0)
@@ -198,7 +215,7 @@ def build_penthouse():
             quad_up(ins, x0, y0, x1, y1, ZR + 0.004, CONC)
     ah = bucket("POTR_SP_Interior_Penthouse_AHUs", "Est")
     for (x0, y0, x1, y1, h) in ((29.0, 13.5, 37.6, 19.5, 2.7), (29.0, 22.0, 37.6, 28.0, 2.7), (29.4, 32.5, 37.6, 40.6, 2.9),
-                                (19.6, 32.0, 26.2, 34.9, 2.0), (19.6, 35.8, 26.2, 38.3, 2.0)):
+                                (19.6, 32.0, 26.2, 34.9, 2.0), (19.6, 35.9, 26.2, 37.4, 2.0)):  # r03: 1.2 m kept clear to the roof door
         box(ah, x0, y0, ZR + 0.15, x1, y1, ZR + 0.15 + h, AHU)
         box(ah, x0 - 0.1, y0 - 0.1, ZR, x1 + 0.1, y1 + 0.1, ZR + 0.15, CONC)
         for k in range(1, int((x1 - x0) / 1.6)):

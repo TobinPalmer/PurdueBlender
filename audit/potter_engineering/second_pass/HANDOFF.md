@@ -3,7 +3,16 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
-## Current state (2026-12-07 ~23:47Z)
+## Current state (2026-12-08 ~01:05Z)
+- **r03b, then r03 re-queued at 01:01Z.** The ~01:00Z server restart cancelled task-1941 while it was still waiting
+  for a slot (no Blender output). Relaunched unchanged as task-2721 at 01:01Z (queue position 4 of 4). Before that,
+  while the job was queued, the live builder got the r03b changes (change_log.md r03, rows marked r03b): NW core
+  re-trace (stair 1S03-4S04 y 31.95-38.45, elevator y 35.3-38.45, 146, 1H04, F2/F3 rooms west of the elevator, 4S04
+  roof hole), room 141 arena in the NW corner with the pilaster screen and the pool east of it (RA10 c), arm roof door
+  at x 24.0-25.5 (RA10 b), and two room 141 cameras in render_details.py (`int_room141_potr_lab_F1` from (25.5, 24.2),
+  new `int_room141_pool_arena_F1`). Snapshot re-written ~00:48Z; sha_check ALL MATCH (lib 1b3f4a7cf771, ext_a
+  b83e90c77c16, ext_b 0fd16cc5f594, int_a 1ade20cbce1d, int_b f6a54ab043e1, int_c 90b2bfb8569e, main e1f61dafc416);
+  dry run exit 0, problems 0. Pre-check outputs: qa/r03b_*. New tools: tools/plan_overlay.py, tools/ray_preview.py.
 - **r03 is queued** as one Blender session started from the first-pass base: `tools/plans/build_final.json rev=r03` =
   build -> reopen -> fresh_open_check (r03/fresh_open.json) -> coplanar_export (cache/diag/faces_r03.json) -> reopen ->
   13 official sp_render views (1100 px, 24 samples; cache/renders/r03/official) -> reopen -> render_details interiors,
@@ -49,8 +58,10 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
   (a), tower doors paired 1.48 m (b), SE canopy on the tower wall without west posts (c), dock west return no evidence
   (d), no furniture photos for 102/1H01 or 234, room 141 pool + separate netted arena with sizes (e); fin pitch ~1.80 m
   (RA9 a), all 26 roof units confirmed plus vents/hatches (RA9 b), west precast fins/cornice at x 8.29 and F1 piers at
-  8.50 (RA9 c, modelled at ~23:53Z). RESEARCH REQUEST 10 sent ~23:56Z (open): west F1/F2 belt band on the fin or
-  panel line; any photo of the penthouse east/north faces; room 141 pool/arena placement; tower door leaf type. The
+  8.50 (RA9 c, modelled at ~23:53Z). RESEARCH REQUEST 10 sent ~23:56Z, answered ~00:01Z on 2026-12-08 (RA10, commit b724f5c8):
+  belt band flush on the fin line (a); a double roof door in the arm's north wall, x ~24.8, y 39, study p.57 (b); room
+  141 arena in the NW corner with the pool east of it (c); tower doors flush dark hollow-metal pairs (d). All four are
+  modelled or confirmed in r03b. The
   next request number is 11. Discrepancy checklist items 10, 16, 19 and 21-26 record
   the r03 evidence conflicts and how RA8/RA9 settled them.
 - When the r03 job ends with exit 0: read the pipe/blender log tails; check r03/build_report.json (SHA = worktree asset
@@ -68,7 +79,8 @@ Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterio
 - What r02 contains beyond r01: the brief 1.5 below-grade removal (list below) + two north-face F3 window AC units
   (ext_a `north_ac_units()`, materials POTR_SP_AC_Unit_White/_Grille in lib; discrepancy item 20) + room 141: the
   1.4 m equipment block that hid the lab in the interior view became a tool bench with stools (int_c), and the
-  int_room141 camera in render_details.py moved to (22.5, 33.2) looking WSW over the workstations.
+  int_room141 camera in render_details.py moved to (22.5, 33.2) looking WSW over the workstations (r02 only; the r03
+  room 141 cameras are in change_log.md r03).
 - A first r02 build (SHA 4262397e867d..., without the AC units and the room 141 change) finished at 15:01Z and was
   never committed, rendered or reviewed. Its cache outputs (assets/r02_4262397e867d.blend, diag/check_r02*,
   diag/faces_r02.json, diag/sheet_check_r02.jpg) were deleted at ~15:49Z, before brief 1.8, so the rebuild could reuse
