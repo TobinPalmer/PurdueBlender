@@ -1,0 +1,43 @@
+STATUS: DONE_WITH_CONCERNS
+
+Changed:
+- research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/README.md: extended provisional dossier into a construction-ready exterior brief (resolved 90-deg orientation error proving West front on N. Waldron St, reconciled GIS FID 766 vs OSM Way 301934836 via South ADA ramp, fitted 2018 3DEP LiDAR roof planes at 40.5 deg / ridge Z=10.19 m / chimney Z=10.55 m, added per-face/per-floor opening schedules, calibrated 2024-2026 gray-sage & dark-olive palette, documented North stair-landing window slab-cutout rule, and preserved 2026-10-30 pass crosswalk)
+- research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/coverage_matrix.md: added facade-by-source coverage matrix across S01-S16 (exterior_only mode)
+- research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/viewpoint_log.json: logged 10 distinct real camera stations/aerials (V01-V11) with campus XYZ coordinates, camera-match parameters, and missing East wall viewpoint record
+- research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/discrepancy_checklist.md: ranked 8 exterior/technical discrepancies against baseline asset 7c345d852fa0 (South vs West porch error, barn gable vs 40.5-deg intersecting hipped roof + 3 dormers/cross-gables + chimney, missing 3-sided South bay + ADA ramp, 3+2 Ionic porch columns & fretwork rail, window schedules, 2024-2026 palette, AssetRoot & glazing backing)
+- research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/research_report.md: recorded verified evidence, unverified gaps, skipped interior scope, and modeling constraints
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/reference_index.json: indexed S01-S16 with URLs, providers, licenses, capture/retrieval dates, viewpoints, pixel dimensions, byte counts, and SHA-256 hashes
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s01_igio_2023_ortho_3in.jpg: staged 2023-02-11 Indiana GIO 3-inch leaf-off orthophoto exposing sunlit South facade and roof
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s02_igio_2013_ortho_3in.jpg: staged 2013 Indiana GIO 3-inch leaf-off orthophoto resolving roof valleys, N-S transverse ridge, chimney, East attic dormer, steps, and ADA ramp
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s02b_igio_2013_2023_1m_ruler_gis.jpg: staged 1 m campus-XY metric ruler comparison of IGIO 2013, IGIO 2023, and Purdue GIS FID 766
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s03_esri_2023_gis_vs_osm_overlay.jpg: staged Esri Z20 orthophoto overlay comparing GIS FID 766 (red) against OSM Way 301934836 (cyan)
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s04_lidar_3dep_2018_sections.jpg: staged 4-panel 2018 USGS 3DEP QL2 LiDAR elevation map and E-W / N-S roof cross-sections
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s05_wix_west_front_current.jpg: staged current West front elevation & porch steps photo (gray-sage siding, dark-olive 2-panel shutters, Ionic scroll capitals, '322')
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s06_wix_west_porch_columns.jpg: staged current West porch columns, brick piers, beaded ceiling, lantern, and horizontal fretwork railing photo
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s07_wix_west_door_and_rail_2024.jpg: staged Fall 2024 West porch deck close-up showing 2-panel + upper-lite dark-olive front door and North return fretwork railing
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s08_hhs_2011_sw_oblique_west_south.jpg: staged 2011 SW oblique exterior photo showing full West front, South 3-sided canted bay, and South wooden ADA ramp
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s09_hhs_2011_north_facade.jpg: staged newly extracted 2011 North facade photo (`coop+house2.jpg`) from W. 4th St lawn showing NE wing, 2.05 m step-back, and Recessed Main North Wall
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s10_wix_north_wall_bench_current.jpg: staged current North wall close-up behind 'Twin Pines' bench showing L1 window and half-level 2-lite stair-landing slider
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s11_wix_north_wall_siding_current.jpg: staged current North wall neutral overcast close-up calibrating clapboard siding (#C4C6B6) and dark-olive shutters (#5E655E)
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12_sv_2026_4th_waldron_yaw90.jpg: staged April 2026 W. 4th & N. Waldron intersection view showing North facade L1 openings
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12b_north_and_south_detail_zooms.jpg: staged detail zoom comparison sheet of North L1/L2 bays and South canted bay + ramp
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s13_purdue_debris_1955_p448.jpg: staged 1955 Purdue Debris p. 448 archival West porch photo & 1954 remodeling record
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s14_purdue_aes_mimeo_1954_p8.jpg: staged Purdue Extension AESMimeoHE ptr 5868 p. 8 documenting Fall 1954 opening at 322 Waldron St
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s15_wix_interior_foyer_stair_landing.jpg: staged interior foyer staircase photo verifying half-level North stair-landing window height
+- audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s16_purdue_gis_fid766.json: staged Purdue GIS BuildingShapesZip4 14-vertex footprint record (FID 766 / SOTP)
+
+Verified:
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_twin_pines_cooperative_8f606f9\refs\analyze_lidar_planes.py"` -> extracted 12,174 returns from `in2018_29951885_12.copc.laz`; verified perimeter ground median `190.098 m NAVD88` (flat within `-0.052..+0.035 m`), Main South Slope `40.56 deg` (`RMSE 0.064 m`), Main North Slope `41.03 deg` (`RMSE 0.079 m`), East Hip `40.22 deg` (`RMSE 0.069 m`), West Hip `38.95 deg` (`RMSE 0.075 m`), Main Ridge `Z = 10.19 m` at `Y = 72.48 m`, Central Chimney `Z = 10.55 m`, West Cross-Gable `Z = 9.52 m`, South Bay Cross-Gable `Z = 7.99 m`, and West Porch Roof `11.29 deg` (`Z = 3.31..3.80 m`, `RMSE 0.051 m`)
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_twin_pines_cooperative_8f606f9\refs\measure_south_and_east_from_igio.py"` -> registered 1 m campus-XY ruler over native 3-inch IGIO 2013 & 2023 orthophotos (`1246x2072`), confirming Purdue GIS FID 766 structural wall line, West Front Porch (`2.12 x 7.82 m`), South 3-sided canted bay (`X = -335.20..-331.10`), South wooden ADA ramp (`X = -342.2..-329.5`), and `2.05 m` N-S transverse roof ridge (`X = -321.85, Y = 72.50..74.55`)
+- `python "C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_twin_pines_cooperative_8f606f9\refs\stage_sources_and_calibrate.py"` -> sampled multi-view sRGB/linear patches across 4 lighting conditions and staged 18 source files (`14.8 KB` to `538.1 KB` each) with verified SHA-256 digests
+
+Unverified:
+- Ground-level window/door schedule of the East Rear Elevation (`GIS Edge V04->V05`, `X = -317.18 m`, `11.01 m` wide facing the cooperative parking lot) - verified absent across all 7 Twin Pines Wix pages, 230 Purdue Debris hits (1940-1993), 44 e-Archives Twin Pines composites, 94 neighbor Lawson Hall construction/dedication photos, 2015 CC-BY Flickr aerials, and Wikimedia Commons
+- Exact L1 sash muntins/sill heights on the easternmost two bays (`X = -321.1, -319.7 m`) of the South Rear Wing (`estimated from sunlit IGIO 2023 off-nadir strip and L2 vertical alignment`)
+- Non-digitized offline archival items `MSP19.004.006` (1954-11-30 negative) and Indiana State Archives `Reel 894 Item 162` (undated addition plan) - physical archive requests required
+
+Skipped (out of scope):
+- Interior layout modeling, room research, and Blender execution (`mode: exterior_only` and research-only write set per `SESSION_2026-12-08.md` section C)
+
+Concerns:
+- Current baseline asset `7c345d852fa0` has its front porch rotated 90 degrees onto the South long wall (`protruding to Y = 61.83 m`), lacks `AssetRoot`, and carries a machine-specific `scene.render.filepath`; the modeler must rebuild with the West front porch on N. Waldron St, parent everything under `AssetRoot` in campus coordinates, keep `min_z = 0.00 m` for `sp_render.py`, and cut a stairwell opening (`X = -336.5..-334.5, Y = 75.2..76.95 m`) in the `L2 = 3.55 m` glazing-support slab behind the half-level North stair window.

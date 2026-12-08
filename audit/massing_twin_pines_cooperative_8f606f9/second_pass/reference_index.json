@@ -1,0 +1,365 @@
+{
+  "building_id": "massing_twin_pines_cooperative_8f606f9",
+  "building_name": "Twin Pines Cooperative",
+  "official_abbreviation": "SOTP",
+  "address": "322 Waldron Street, West Lafayette, IN 47906",
+  "compiled": "2026-12-08",
+  "compiled_by": "Rossen second-pass research agent (exterior_only mode, brief 1.6 & addendum section C)",
+  "coordinate_frame": "Campus world space (metres, +X east, +Y north, +Z up above local ground datum 190.10 m NAVD88; origin at 40.4274, -86.9137 per modular/AGENTS.md; placement_origin_xy_m = null in buildings.json because simple massing assets stay in campus coordinates). West Front Porch faces N. Waldron Street (-X); North Lawn & Northeast Wing face W. 4th Street (+Y, opposite Chi Omega 402 Waldron); East Rear faces 8-stall cooperative parking lot & Lawson Hall west drive (+X); South Facade & ADA Ramp face 318 Waldron Street (-Y).",
+  "note": "Public-domain Indiana GIO orthophotos/LiDAR and Purdue e-Archives / GIS records are paired with downscaled research-comparison snapshots of Purdue blog and official Twin Pines Cooperative web imagery (<= 551 KB each). Full-resolution raw files remain in C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_twin_pines_cooperative_8f606f9/refs/.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2023 3-inch Leaf-Off Orthophoto (slight south-to-north off-nadir exposing South wall)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS imagery)",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "2023-02-11 (Esri/IGIO citation OBJECTID 1294739, SRC_RES=0.0762 m, SRC_ACC=0.15 m)",
+      "faces": ["roof (all 8 main/wing/gable facets + West porch roof)", "South facade sunlit upper/lower wall & 3-sided canted bay", "South wooden ADA ramp", "East rear parking lot & sidewalk", "West front walk & yard sign posts", "North lawn & evergreen pines"],
+      "viewpoint": {
+        "type": "airborne_orthophoto_slight_south_offnadir",
+        "approx_campus_xyz_m": [-330.0, 20.0, 600.0],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s01_igio_2023_ortho_3in.jpg",
+      "size_px": [1500, 1250],
+      "bytes": 150457,
+      "sha256": "e3ed91ada0f03ef63588b049f351dc254e3ba7d525286fd671191d46b14b6d6d"
+    },
+    {
+      "id": "S02",
+      "title": "Indiana GIO 2013 3-inch Leaf-Off Orthophoto + 1 m Campus-XY Ruler & GIS FID 766 Registration",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer/exportImage",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS imagery)",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "2013 spring leaf-off",
+      "faces": ["roof (razor-sharp ridge vent, 2.05 m N-S transverse ridge, NE valley, East attic vent dormer, East ridge curb, central red-brick chimney, West front cross-gable, South bay cross-gable, West porch roof & concrete front steps)", "South ADA ramp & concrete landing pad at X=-329.5 m", "East rear concrete walk & stoop zone"],
+      "viewpoint": {
+        "type": "airborne_orthophoto",
+        "approx_campus_xyz_m": [-330.0, 73.0, 600.0],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": [
+        "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s02_igio_2013_ortho_3in.jpg",
+        "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s02b_igio_2013_2023_1m_ruler_gis.jpg"
+      ],
+      "size_px": [1500, 1250],
+      "bytes": 284484,
+      "sha256": "5baa9049467657f48edad24c8b7cfeb171572f758779451c6ce56d6aa2e9b680"
+    },
+    {
+      "id": "S03",
+      "title": "Esri World Imagery Z20 Orthophoto with Purdue GIS FID 766 (Red) vs OSM Way 301934836 (Cyan) Footprint Comparison",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/{y}/{x}",
+      "provider": "Esri World Imagery / Indiana GIO 2023",
+      "author": "Indiana GIO / Esri",
+      "license": "Public orthophoto reference; research comparison overlay",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "2023-02-11",
+      "faces": ["plan footprint comparison: GIS FID 766 (14 vertices, 243.6 m2) vs OSM Way 301934836 (6 vertices, 291.0 m2)"],
+      "viewpoint": {
+        "type": "orthophoto_overlay",
+        "approx_campus_xyz_m": [-330.0, 73.0, 600.0],
+        "heading_deg": 0.0,
+        "height_m": 600.0
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s03_esri_2023_gis_vs_osm_overlay.jpg",
+      "size_px": [1320, 978],
+      "bytes": 178381,
+      "sha256": "39195dbeb9dc0a6f760813bd90ed2ba89d0f902d29928a18604179ccb8c21b9c"
+    },
+    {
+      "id": "S04",
+      "title": "Indiana Statewide 2018 USGS 3DEP QL2 LiDAR Point Cloud (in2018_29951885_12.copc.laz) 4-Panel Elevation & Section Plate",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP QL2 LiDAR",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "2018-04-20 (LAS file creation 2018-10-19; EPSG:2968 + NAVD88 ftUS)",
+      "faces": ["all roof facets (pitches 39.0-41.9 deg, main ridge Z=10.19 m, eave Z=5.85-5.95 m)", "central chimney Z=10.55 m", "West cross-gable ridge Z=9.52 m", "South bay cross-gable ridge Z=7.99 m", "East slope ridge curb Z=9.85 m & dormer", "West porch shed/hip roof Z=3.31-3.80 m (11.3 deg)", "South ADA ramp guardrail top Z=1.44->0.85 m", "perimeter ground datum 190.10 m NAVD88"],
+      "viewpoint": {
+        "type": "airborne_lidar",
+        "approx_campus_xyz_m": [-330.0, 73.0, 1200.0],
+        "heading_deg": null,
+        "height_m": 1200.0
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s04_lidar_3dep_2018_sections.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_twin_pines_cooperative_8f606f9/refs/twin_pines_lidar_in2018_29951885_12.copc.npz",
+      "size_px": [1600, 1120],
+      "bytes": 349335,
+      "sha256": "5cf1bcb2aa956b7157a6ae8e1ad7e16a9cdb1e44c52a4fc60f5e786591673715"
+    },
+    {
+      "id": "S05",
+      "title": "Twin Pines Official Website Current West Front Elevation & Porch Steps Photograph",
+      "url": "https://tpcooperative.wixsite.com/twinpines",
+      "image_url": "https://static.wixstatic.com/media/8677d5_37189e3e28ed49f69816bcd3ead8d5fa~mv2.jpeg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "c. 2023-2025 spring/autumn late-afternoon sun (current gray-sage & dark-olive paint scheme)",
+      "faces": ["West front facade (northern entry bay L1 & L2)", "West front porch columns, Ionic scroll capitals, red-brick piers, limestone caps, rusticated block foundation, concrete walk", "Porch frieze '322' & door header '322'", "NW corner downspout", "North lawn white 'Twin Pines' bench in left background"],
+      "viewpoint": {
+        "type": "ground_photo_frontal",
+        "approx_campus_xyz_m": [-347.5, 74.6, 1.65],
+        "heading_deg": 90.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s05_wix_west_front_current.jpg",
+      "size_px": [1200, 1600],
+      "bytes": 550974,
+      "sha256": "1d747d7d6db1aec38f8c948bb6e7c32281856ed3ca9326de51b2289d174d7e98"
+    },
+    {
+      "id": "S06",
+      "title": "Twin Pines Official Accommodations Page West Porch Columns, Soffit & Railing Photograph",
+      "url": "https://tpcooperative.wixsite.com/twinpines/accomodations",
+      "image_url": "https://static.wixstatic.com/media/8677d5_a496692251cd4ed88a5c0911e12f84d1~mv2.jpg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-10-26 (verified live 2026-12-08)",
+      "capture_date": "Contemporary (current gray-sage & dark-olive paint scheme; overcast daylight)",
+      "faces": ["West front porch NW corner column, middle column, engaged rear NW pilaster/column", "Brick piers (11-12 courses) & cast-stone caps", "Beaded porch ceiling & octagonal black lantern", "Horizontal fretwork porch railing with dark-olive center rectangle"],
+      "viewpoint": {
+        "type": "ground_photo_frontal",
+        "approx_campus_xyz_m": [-348.5, 74.5, 1.55],
+        "heading_deg": 88.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s06_wix_west_porch_columns.jpg",
+      "size_px": [1600, 1067],
+      "bytes": 347375,
+      "sha256": "a8c26df44d209fa573d49ee8ee0a39a7e471ed97e3904f7b153539d891131e15"
+    },
+    {
+      "id": "S07",
+      "title": "Twin Pines Official Socials Page Fall 2024 West Porch Deck, Front Door & North Railing Close-Up",
+      "url": "https://tpcooperative.wixsite.com/twinpines/socials",
+      "image_url": "https://static.wixstatic.com/media/8677d5_b8a0fc2a9e5d4f44a23c2016316580db~mv2.jpg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "2024 autumn ('Fall 2024' Dad's Day T-shirt printed on subjects)",
+      "faces": ["West front entry door (dark olive-sage 2-panel lower + upper glass lite w/ white interior mini-blinds)", "West porch northern return railing (white horizontal fretwork w/ dark-olive rectangle)", "Gray painted concrete porch deck", "Clapboard siding profile (~0.189 m exposure)", "North lawn white bench & W. 4th St parking in background"],
+      "viewpoint": {
+        "type": "porch_closeup",
+        "approx_campus_xyz_m": [-341.4, 73.8, 1.65],
+        "heading_deg": 35.0,
+        "height_m": 1.65
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s07_wix_west_door_and_rail_2024.jpg",
+      "size_px": [1200, 1600],
+      "bytes": 439765,
+      "sha256": "f04d52075b68e3471ada7fa40062a054cc9af11576627777f631fc754f9c7d48"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue HHS Ambassadors 2011 Southwest Oblique Exterior Photograph (West Front + South Bay & Ramp)",
+      "url": "https://hhsambassadors.blogspot.com/2011/11/best-decision-i-made-senior-year-of.html",
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcec8c-RdjMWYmujPI9K2Xue0wzEW5eNxxcqHzdzV8d53Z1AUjJBH8XIRPnrpX6Et_y6PTOz69F0wNPLmQAYfNKA_uyR_45E_qq5TmU1SoSqQAHqojxEq3NMgXRck3wXavTKwcngWzihE/s1600/coop+house1.jpg",
+      "provider": "Purdue College of Health and Human Sciences Ambassadors Blog",
+      "author": "Purdue HHS Ambassadors",
+      "license": "(c) Purdue HHS Ambassadors; downscaled research comparison copy",
+      "retrieved_date": "2026-10-26 (verified s1600 master 2026-12-08)",
+      "capture_date": "Published 2011-11-16 (leaf-off sunny daylight; pre-repaint white siding & black shutters)",
+      "faces": ["Full West front elevation (3 front columns + 2 rear wall columns, 2-bay L1 door+window, 2-bay L2 windows, 1-bay L3 attic gable window, hipped main roof)", "South facade W segment (high L1 window + L2 window)", "South 2-story 3-sided canted bay window & cross-gable", "South wooden ADA ramp & picket railing", "South rear wing foreshortened L2 windows & L1 side entry sconce", "Chi Omega in NW background & Lawson Hall in E background"],
+      "viewpoint": {
+        "type": "ground_photo_oblique",
+        "approx_campus_xyz_m": [-351.5, 63.0, 1.55],
+        "heading_deg": 52.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s08_hhs_2011_sw_oblique_west_south.jpg",
+      "size_px": [720, 540],
+      "bytes": 136737,
+      "sha256": "7edfcc17dd8fafa06e0bce1c0463a1e3960d59a9c3c3b5791ef51c4511ac29d1"
+    },
+    {
+      "id": "S09",
+      "title": "Purdue HHS Ambassadors 2011 North Facade Exterior Photograph from W. 4th Street Lawn",
+      "url": "https://hhsambassadors.blogspot.com/2011/11/best-decision-i-made-senior-year-of.html",
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi95tBl0CYft0QwK4zmcYPSL7pfqoM-1Rl_wDizvwYVQShphah8qisH8qUkdaIvnznefU7WfAfYtohC-LMmQ5DyUyKbcvI-XimTnMmzqRR95Fw3EH94CkPnq-u74_wnnyw1H36W9hRrs8w/s1600/coop+house2.jpg",
+      "provider": "Purdue College of Health and Human Sciences Ambassadors Blog",
+      "author": "Purdue HHS Ambassadors",
+      "license": "(c) Purdue HHS Ambassadors; research comparison copy",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "Published 2011-11-16 (pre-repaint white siding & black shutters)",
+      "faces": ["North facade Northeast Wing (V04->V03, left)", "North facade 2.05 m step-back return (V03->V02) & downspout", "North facade Recessed Main Wall (V02->V00, center-right: paired/closely-spaced L2 shuttered windows, high stair-landing window, blank west third)", "West porch north roof projection at far right", "North roof slope & central chimney peek", "Signature twin pine trees & boulder"],
+      "viewpoint": {
+        "type": "ground_photo_frontal_north",
+        "approx_campus_xyz_m": [-333.5, 87.5, 1.55],
+        "heading_deg": 182.0,
+        "height_m": 1.55
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s09_hhs_2011_north_facade.jpg",
+      "size_px": [720, 540],
+      "bytes": 141612,
+      "sha256": "931bde5790c3df879bf7578c46cb277c7cd7efae5eed57ac26b9577ed0ea3cda"
+    },
+    {
+      "id": "S10",
+      "title": "Twin Pines Official Recruitment/Socials Current North Wall, Stair-Landing Window & Bench Close-Up",
+      "url": "https://tpcooperative.wixsite.com/twinpines/recruitment",
+      "image_url": "https://static.wixstatic.com/media/8677d5_20b40768514a4e518698356bf3e5fe54~mv2.jpeg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "c. 2023-2025 autumn overcast daylight",
+      "faces": ["North facade Recessed Main Wall (L1 tall 1-over-1 window w/ 3-panel dark-olive shutters at left; half-level 2-lite horizontal sliding stair window w/ short 2-panel dark-olive shutters above white 'Twin Pines' bench; L2 shutter bottom at top-left)"],
+      "viewpoint": {
+        "type": "ground_photo_closeup_north",
+        "approx_campus_xyz_m": [-335.2, 80.5, 1.45],
+        "heading_deg": 180.0,
+        "height_m": 1.45
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s10_wix_north_wall_bench_current.jpg",
+      "size_px": [1600, 1200],
+      "bytes": 328745,
+      "sha256": "d52f04ae0e03bc0ad9afca48405eb2ab2e72b684bb5400c759030a457b4e4c0f"
+    },
+    {
+      "id": "S11",
+      "title": "Twin Pines Official Socials Current North Wall Clapboard Siding & Diffuse Daylight Color Close-Up",
+      "url": "https://tpcooperative.wixsite.com/twinpines/socials",
+      "image_url": "https://static.wixstatic.com/media/8677d5_3beb329401894e57b2332a4ccf270c84~mv2.jpeg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "c. 2023-2025 autumn overcast neutral daylight",
+      "faces": ["North facade Recessed Main Wall (true neutral-daylight warm gray-sage siding #C4C6B6, dark-olive raised-panel shutters #5E655E, white window casing & vinyl sliding sash)"],
+      "viewpoint": {
+        "type": "ground_photo_closeup_north",
+        "approx_campus_xyz_m": [-335.4, 80.2, 1.45],
+        "heading_deg": 180.0,
+        "height_m": 1.45
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s11_wix_north_wall_siding_current.jpg",
+      "size_px": [1200, 1600],
+      "bytes": 487772,
+      "sha256": "5f4ea0bd2a37527fc043d2127ea3ba038b53cc6a250ee5293c07a6cd330ee366"
+    },
+    {
+      "id": "S12",
+      "title": "Prior Repo Street View Capture at N. Waldron & W. 4th St Intersection Looking East (Apr 2026) + Detail Zoom Sheet",
+      "url": "https://www.google.com/maps/@40.4282732,-86.9179503,191a,75y,90h,90t",
+      "provider": "Repository prior dossier snapshot (Google Street View pano XKAFcpWp8-dXtncTT3msZQ, yaw 90)",
+      "author": "Google",
+      "license": "Prior committed repository dossier snapshot; research comparison only",
+      "retrieved_date": "2026-10-30 (retained from research/second_pass/buildings/massing_twin_pines_cooperative_8f606f9/sources/)",
+      "capture_date": "2026-04",
+      "faces": ["North facade L1 & L2 across both Northeast Wing (left) and Recessed Main Wall (right, with white 'Twin Pines' bench & boulder)", "W. 4th Street & Chi Omega (402 Waldron) context"],
+      "viewpoint": {
+        "type": "street_panorama_crop",
+        "approx_campus_xyz_m": [-360.5, 96.9, 2.50],
+        "heading_deg": 90.0,
+        "height_m": 2.50
+      },
+      "local_path": [
+        "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12_sv_2026_4th_waldron_yaw90.jpg",
+        "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s12b_north_and_south_detail_zooms.jpg"
+      ],
+      "size_px": [900, 600],
+      "bytes": 167531,
+      "sha256": "411c5f8fbce639152865c5bf42bbb2d2d0584a7c5e4e896b216b7aa5be37c0b0"
+    },
+    {
+      "id": "S13",
+      "title": "1955 Purdue Debris Yearbook p. 448 — Inaugural Twin Pines House Page & West Porch Photograph",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/50718",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/debris/50718/full/1400,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Purdue Debris (1955)",
+      "license": "Public archival digital collection; educational/research use",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "1954-1955 academic year",
+      "faces": ["West front porch archival verification (round column with vertical '322', wide door casing, clapboard siding, porch railing)", "Historical confirmation that existing house at 322 Waldron was remodeled in 1954 by Indiana Home Demonstration Association"],
+      "viewpoint": {
+        "type": "archival_ground_photo",
+        "approx_campus_xyz_m": [-347.5, 74.5, 1.50],
+        "heading_deg": 90.0,
+        "height_m": 1.50
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s13_purdue_debris_1955_p448.jpg",
+      "size_px": [1106, 1500],
+      "bytes": 286968,
+      "sha256": "115a693d427593943bd4c64e099c22eaa933d75e64e9e2c34aa0bb71911af0fd"
+    },
+    {
+      "id": "S14",
+      "title": "Purdue Agricultural Extension Service Mimeo HE (ptr 5868, p. 8) — 'Twin Pines Cooperative House' (1954 Opening Record)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/AESMimeoHE/id/5868",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/AESMimeoHE/5868/full/1000,/0/default.jpg",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Purdue University Cooperative Extension Service",
+      "license": "Public domain / public institutional publication",
+      "retrieved_date": "2026-12-08",
+      "capture_date": "c. 1954-1955",
+      "faces": ["Documented provenance: 1948-1953 fundraising by Home Demonstration Clubs of Indiana ($30,000 + PRF loan), opening at 322 Waldron Street in Fall 1954 for 27 women + housemother"],
+      "viewpoint": {
+        "type": "archival_document",
+        "approx_campus_xyz_m": null,
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s14_purdue_aes_mimeo_1954_p8.jpg",
+      "size_px": [862, 1500],
+      "bytes": 319057,
+      "sha256": "b340e137a4354aea1f3faa06296c82c9ed0102a8151d216e7e5c198a9b9cc510"
+    },
+    {
+      "id": "S15",
+      "title": "Twin Pines Official Accommodations Interior Foyer & North Stair-Landing Window Reference",
+      "url": "https://tpcooperative.wixsite.com/twinpines/accomodations",
+      "image_url": "https://static.wixstatic.com/media/8677d5_87e8692124de493faccfb8a6927259e3~mv2.jpg",
+      "provider": "Twin Pines Cooperative official website",
+      "author": "Twin Pines Cooperative",
+      "license": "(c) Twin Pines Cooperative; downscaled research comparison copy",
+      "retrieved_date": "2026-10-26 (verified live 2026-12-08)",
+      "capture_date": "Contemporary",
+      "faces": ["Interior foyer staircase along North wall confirming half-level landing height of the horizontal 2-lite sliding window at X=-335.6 m (prevents interior floor-slab bisection visible through exterior glazing); interior presence evidence noted per brief 1.6"],
+      "viewpoint": {
+        "type": "interior_foyer_looking_north_east",
+        "approx_campus_xyz_m": [-337.5, 73.5, 2.20],
+        "heading_deg": 25.0,
+        "height_m": 2.20
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s15_wix_interior_foyer_stair_landing.jpg",
+      "size_px": [1600, 1198],
+      "bytes": 318396,
+      "sha256": "5f7acfc2330e2c7e2a10064ef46b5a86e3c951b77f5fe0daf002a84350b9060e"
+    },
+    {
+      "id": "S16",
+      "title": "Purdue GIS BuildingShapesZip4 Official 14-Vertex Footprint Record (FID 766 / GlobalID 61638F5B-31F9-4A81-973E-5BF99284CD71, SOTP)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D%27SOTP%27&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "provider": "Purdue University GIS (BuildingShapesZip4 FeatureServer Layer 0)",
+      "author": "Purdue University Facilities / GIS",
+      "license": "Public ArcGIS FeatureServer endpoint",
+      "retrieved_date": "2026-10-30 (corroborated live 2026-12-08 as OBJECTID/FID 652 with identical GlobalID & ring)",
+      "capture_date": "Current campus GIS dataset",
+      "faces": ["14-vertex building perimeter (25.08 x 11.70 m, 243.6 m2) resolving West front porch (V11-V12-V13-V00), South 3-sided bay projection (V06-V07-V08-V09), and Northeast wing step (V02-V03-V04)"],
+      "viewpoint": {
+        "type": "vector_footprint",
+        "approx_campus_xyz_m": [-328.98, 72.93, 0.0],
+        "heading_deg": null,
+        "height_m": null
+      },
+      "local_path": "audit/massing_twin_pines_cooperative_8f606f9/second_pass/sources/s16_purdue_gis_fid766.json",
+      "bytes": 15112,
+      "sha256": "7a0e0aa66db12beb61428d54c82129d6b6381712b7c26dc385795b49fde71afb"
+    }
+  ]
+}
