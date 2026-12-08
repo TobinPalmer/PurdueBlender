@@ -1,0 +1,193 @@
+{
+  "building_id": "massing_whistler_hall_6f6bf8d",
+  "coordinate_frame": "building-local coordinates in metres (+X east, +Y north, +Z up above reference perimeter ground Z0 = 188.848 m NAVD88 / 619.58 ftUS), centered on FID 84 bounding-box midpoint placement_origin_xy_m = [-156.3101549800784, -497.011397804896]; campus world XYZ = (X_local - 156.3102, Y_local - 497.0114, Z_local)",
+  "placement_origin_xy_m": [-156.3101549800784, -497.011397804896],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_ESRI_2023_Z20",
+      "source_id": "S01",
+      "type": "orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_local_xyz_m": [0.0, 0.0, 600.0],
+      "approx_campus_xyz_m": [-156.31, -497.01, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "main_2f_white_tpo_roof_and_terracotta_coping",
+        "2022_central_exhaust_manifold_and_3_ew_lateral_ducts",
+        "nw_ne_sw_and_headhouse_1f_flat_roofs",
+        "sw_sloped_terracotta_standing_seam_hood_E19_E20",
+        "north_2004_pfendler_connector_hyphen_E29_E30",
+        "south_18_bay_conservatory_greenhouse_E01_E16",
+        "west_s_university_st_berm_and_sw_plaza"
+      ],
+      "limitations": "Near-nadir 0.0762 m/px leaf-off winter orthophoto; resolves all roof tiers, copings, greenhouse glazing rafters, and the post-2022 exhaust manifold to < 0.15 m, but does not expose vertical window mullions under eaves."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_local_xyz_m": [0.0, 0.0, 1200.0],
+      "approx_campus_xyz_m": [-156.31, -497.01, 1200.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "main_2f_roof_deck_9.074m_and_parapet_10.05m",
+        "all_four_1f_wing_roofs_4.80m_and_copings_5.32m",
+        "north_penthouse_8.05_to_10.05m_and_pfendler_bridge_8.12m",
+        "sw_sloped_hood_5.30_to_8.30m_and_stair_tower_10.05m",
+        "south_conservatory_greenhouse_asymmetric_gable_3.45_to_6.70_to_5.26m",
+        "west_sunken_basement_court_-2.64m_and_perimeter_ground_Z0"
+      ],
+      "limitations": "QL2 airborne LiDAR (~0.5 m point spacing, 13,396 points on WSLR); establishes exact 3D roof/parapet/greenhouse elevations to +/-0.05 m, captured 4 years prior to the 2022 rooftop exhaust manifold replacement."
+    },
+    {
+      "view_id": "V03_NW_ENTRANCE_HERO_UNIV_ST",
+      "source_id": "S03",
+      "secondary_source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "contemporary_spring_overcast",
+      "approx_local_xyz_m": [-25.22, 43.90, 0.13],
+      "approx_campus_xyz_m": [-181.53, -453.11, 0.13],
+      "compass_bearing_deg": 138.6,
+      "blender_camera_estimate": {
+        "image_size": [1200, 800],
+        "location_local_xyz_m": [-25.22, 43.90, 0.13],
+        "location_campus_xyz_m": [-181.53, -453.11, 0.13],
+        "rotation_euler_xyz_deg": [90.0, 0.0, -138.6],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 23.7,
+        "shift_x": 0.316,
+        "shift_y": 0.421,
+        "note": "Architectural perspective-control (shift) lens keeping vertical masonry arrises strictly parallel to image Y; 4-line South VP at (1223.2, 554.2) px."
+      },
+      "faces_covered": [
+        "nw_2f_west_facade_E26_clerestory_and_storefront",
+        "recessed_nw_main_entrance_portal_WSLR5",
+        "nw_2f_solid_north_return_E27",
+        "nw_1f_west_wall_E28_corner_slot_window",
+        "north_penthouse_west_stepped_copings"
+      ],
+      "limitations": "Conifer/deciduous trees at right frame edge partially screen southern bays of E26 (s > 17 m) and fully screen the recessed central West court E24; overcast sky provides authoritative neutral color balance."
+    },
+    {
+      "view_id": "V04_NE_CORNER_PAST_FPRD_SUNLIT",
+      "source_id": "S05",
+      "type": "ground_photo",
+      "capture_date": "contemporary_late_morning_sun",
+      "approx_local_xyz_m": [58.0, 52.0, 1.5],
+      "approx_campus_xyz_m": [-98.31, -445.01, 1.5],
+      "compass_bearing_deg": 242.0,
+      "blender_camera_estimate": {
+        "image_size": [1200, 800],
+        "location_local_xyz_m": [58.0, 52.0, 1.5],
+        "rotation_euler_xyz_deg": [91.5, 0.0, 118.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 35.0
+      },
+      "faces_covered": [
+        "ne_1f_wing_north_wall_E30_and_east_corner_E00",
+        "main_2f_north_parapet_step_and_east_steel_roof_ladder",
+        "north_penthouse_45deg_chamfered_terracotta_hood",
+        "2004_pfendler_south_connector_hyphen_east_face"
+      ],
+      "limitations": "Viewed from ~45 m ENE through the courtyard gap between Forest Products Building (left) and Pfendler Hall's 2004 addition (right); confirms windowless E30 brick, roof ladder, and 45-deg penthouse hood in direct sunlight."
+    },
+    {
+      "view_id": "V05_EAST_OFF_NADIR_ORTHO_2013",
+      "source_id": "S08",
+      "type": "oblique_aerial_ortho",
+      "capture_date": "2013-04",
+      "approx_local_xyz_m": [220.0, -10.0, 900.0],
+      "approx_campus_xyz_m": [63.69, -507.01, 900.0],
+      "compass_bearing_deg": 272.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "east_service_alley_elevation_E00_full_76.76m",
+        "se_recessed_loading_dock_bay",
+        "south_conservatory_greenhouse_east_gable_and_18_rafters",
+        "main_2f_and_1f_white_tpo_roofs_pre_2022_manifold"
+      ],
+      "limitations": "Off-nadir aerial perspective east of Marsteller St exposes the sunlit 76.76 m East wall (E00), proving zero 2nd-floor windows and resolving the 7 recessed brick panel bays and SE loading recess at ~0.15 m/px."
+    },
+    {
+      "view_id": "V06_PFENDLER_EAST_COURTYARD_2004",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "2004-03-08",
+      "approx_local_xyz_m": [48.0, 62.0, 1.6],
+      "approx_campus_xyz_m": [-108.31, -435.01, 1.6],
+      "compass_bearing_deg": 250.0,
+      "focal_mm_35mm_equiv": 28.0,
+      "faces_covered": [
+        "north_2004_pfendler_addition_south_court",
+        "ne_1f_wing_E30_and_connector_hyphen_context"
+      ],
+      "limitations": "Focused primarily on newly completed Pfendler Hall South Addition; Whistler Hall's NE brick wing and connector hyphen appear at left-center background behind FPRD corner."
+    },
+    {
+      "view_id": "V07_PFENDLER_NW_UNIV_ST_CONTEXT",
+      "source_id": "S09",
+      "type": "ground_photo",
+      "capture_date": "contemporary_daylight",
+      "approx_local_xyz_m": [-36.0, 112.0, 1.6],
+      "approx_campus_xyz_m": [-192.31, -385.01, 1.6],
+      "compass_bearing_deg": 152.0,
+      "focal_mm_35mm_equiv": 32.0,
+      "faces_covered": [
+        "north_neighbor_pfendler_hall_west_facade_along_s_university_st"
+      ],
+      "limitations": "Context view of Pfendler Hall immediately north of Whistler Hall; establishes street-grade continuity and neighboring clay-tile/brick scale along S. University St."
+    },
+    {
+      "view_id": "V08_HAWKINS_13F_EAST_SKYLINE_2019",
+      "source_id": "S10",
+      "type": "elevated_oblique",
+      "capture_date": "2019-08",
+      "approx_local_xyz_m": [387.3, -4.0, 45.0],
+      "approx_campus_xyz_m": [231.0, -501.0, 45.0],
+      "compass_bearing_deg": 270.0,
+      "focal_mm_35mm_equiv": 85.0,
+      "faces_covered": [
+        "upper_skyline_envelope_between_pfendler_and_nelson_halls"
+      ],
+      "limitations": "Taken from 387 m due East (Hawkins Hall 13th floor) across Pao Hall and AGAD; lower 2 stories of WSLR sit below AGAD/PFEN roof ridge and street trees, independently proving no 16.2-19.35 m 4-story gabled mass exists on WSLR."
+    },
+    {
+      "view_id": "V09_GREENHOUSE_SOUTH_EAVE_LOOKING_SOUTH_2015",
+      "source_id": "S11",
+      "type": "ground_photo",
+      "capture_date": "2015-01-08",
+      "approx_local_xyz_m": [6.5, -43.3, 2.0],
+      "approx_campus_xyz_m": [-149.81, -540.31, 2.0],
+      "compass_bearing_deg": 180.0,
+      "focal_mm_35mm_equiv": 50.0,
+      "faces_covered": [
+        "south_conservatory_greenhouse_aluminum_eave_bar_E11",
+        "south_neighbor_nelson_hall_NLSN_north_portico"
+      ],
+      "limitations": "Looks outward (due South) from Whistler Hall's Conservatory Greenhouse eave toward Philip E. Nelson Hall of Food Science (NLSN); confirms silver-white aluminum greenhouse glazing bar and disproves the first-pass model's misattribution of NLSN's 4-story gabled facade to WSLR."
+    },
+    {
+      "view_id": "V10_SCHOLER_1979_ORTHOGRAPHIC_SHEETS",
+      "source_id": "S06",
+      "secondary_source_id": "S07",
+      "type": "architectural_drawings",
+      "capture_date": "1979-08-31",
+      "approx_local_xyz_m": [0.0, 0.0, 0.0],
+      "approx_campus_xyz_m": [-156.31, -497.01, 0.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "west_elevation_full",
+        "east_elevation_full_7_recessed_bays",
+        "south_elevation_greenhouse_and_WSLR7_stair_tower",
+        "north_elevation_pre_2004_connector",
+        "ew_cross_section_4_levels_SB_B_1F_2F",
+        "first_and_second_floor_plans_and_site_plan"
+      ],
+      "limitations": "Pre-dates the 2004 Pfendler North connector hyphen and the 2022 rooftop exhaust manifold (both supplied by S01, S02, S05, S09); archival scan resolution is 639x447 px native, cross-calibrated to +/-0.05 m via S01-S05."
+    }
+  ]
+}

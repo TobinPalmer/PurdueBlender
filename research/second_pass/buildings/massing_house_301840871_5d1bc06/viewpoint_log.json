@@ -1,0 +1,151 @@
+{
+  "building_id": "massing_house_301840871_5d1bc06",
+  "frame": "campus world metres (X east, Y north, Z up above Z_ref = 190.50 m NAVD88; origin lat 40.4274, lon -86.9137); building-aligned orthogonal frame (u, v) has origin at FID 782 v10 SW corner (-403.7707, 43.7159) with +u along +0.111 deg north-of-east (toward Waldron St) and +v along +90.111 deg (north toward 4th St); heading = compass degrees clockwise from +Y",
+  "updated": "2026-12-08",
+  "viewpoints": [
+    {
+      "id": "FLICKR-2017",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/purdue_flickr_2017_courtyard_east.jpg",
+      "native_px": [1024, 683],
+      "saved_px": [1024, 683],
+      "capture_date": "2017-06-12 (summer leaf-on)",
+      "perspective": "frontal eye-level medium",
+      "face": "east courtyard: Central Spine full 5-bay wall & 5 mansard dormers, South Wing North return (left), North Wing SW corner turret & West return (right), South Stone Chimney, foreground limestone chapter sign",
+      "camera_estimate": {"x": -372.5, "y": 65.8, "z": 1.4, "heading_deg": 270.0, "pitch_deg": 5.0, "lens_mm_equiv": 28},
+      "visibility_limits": "Ornamental courtyard trees/shrubs partially screen Bay 1 F1-F2 and lower half of Main Entrance wood door; resolved in KP-2020-WALL, KP-2021-ENTRY, and KP-SE-OBLIQUE",
+      "status": "registered to chapter monument sign & Central Spine bay geometry (+-1.5 m)"
+    },
+    {
+      "id": "KP-SE-OBLIQUE",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_southeast_full_courtyard.jpg",
+      "native_px": [515, 359],
+      "saved_px": [515, 359],
+      "capture_date": "c. 1995-2008 (summer)",
+      "perspective": "oblique eye-level medium-far",
+      "face": "east & south-facing courtyard: entire 1991 North Wing East street facade (F1 bowed bay window, 3 F2 bays, 2 East dormers) + North Wing South courtyard facade (1 bay + South dormer + SW corner turret) + Central Spine 5 bays & 5 dormers",
+      "camera_estimate": {"x": -368.0, "y": 52.0, "z": 1.6, "heading_deg": 308.0, "pitch_deg": 6.0, "lens_mm_equiv": 35},
+      "visibility_limits": "South Wing North return obscured by tree at left edge (resolved in KEY-1959-P07, FLICKR-2017, and KP-2020-ELEV); moderate web archive resolution",
+      "status": "registered to Waldron St curb/walkway & courtyard corner geometry (+-2.0 m)"
+    },
+    {
+      "id": "KP-2020-ELEV",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_elevated_courtyard.jpg",
+      "native_px": [828, 608],
+      "saved_px": [828, 608],
+      "capture_date": "2020-09",
+      "perspective": "elevated frontal-oblique medium",
+      "face": "east courtyard + South Wing East street facade (far left: F1 stone bay window, F2 shuttered window, East dormer) + South Wing North return + Central Spine 5 bays + North Wing SW corner",
+      "camera_estimate": {"x": -370.5, "y": 65.5, "z": 3.6, "heading_deg": 270.0, "pitch_deg": -2.0, "lens_mm_equiv": 26},
+      "visibility_limits": "Group in foreground screens monument sign center; right half of North Wing out of frame (covered by KP-SE-OBLIQUE)",
+      "status": "registered to monument sign & South Wing East bay window sightline (+-1.5 m)"
+    },
+    {
+      "id": "KP-2020-WALL",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2020_sunlit_windows_closeup.jpg",
+      "native_px": [828, 546],
+      "saved_px": [828, 546],
+      "capture_date": "2020-10",
+      "perspective": "frontal eye-level near",
+      "face": "central_spine_east_courtyard (southern 3 F1 paired 8-light shuttered windows & Rostone ashlar courses)",
+      "camera_estimate": {"x": -381.0, "y": 60.5, "z": 1.5, "heading_deg": 270.0, "pitch_deg": 2.0, "lens_mm_equiv": 32},
+      "visibility_limits": "Lower sills behind seated chapter members; upper F2 sill bottoms visible at top edge",
+      "status": "estimated from Central Spine Bays 1-3 spacing (+-1.0 m)"
+    },
+    {
+      "id": "KP-2021-ENTRY",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2021_portal_and_nw_loggia.jpg",
+      "native_px": [1080, 1527],
+      "saved_px": [1080, 1527],
+      "capture_date": "2021-08",
+      "perspective": "oblique eye-level close-up",
+      "face": "central_spine_east_courtyard (Main Entrance Portal, steps, iron railing, K K Gamma letters, lantern, Bays 4-5) + NW recessed F1 courtyard loggia (v04-v05-v06) & F2 window + North Wing West return",
+      "camera_estimate": {"x": -383.5, "y": 63.8, "z": 1.5, "heading_deg": 302.0, "pitch_deg": 4.0, "lens_mm_equiv": 26},
+      "visibility_limits": "Two foreground subjects partially cross Bay 4 F1 right shutter, but Portal, Bay 5, and NW recessed loggia are completely clear",
+      "status": "registered to engraved brick Golden Key Garden walkway & portal stoop (+-0.8 m)"
+    },
+    {
+      "id": "KP-2021-ASHLAR",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/kappapedia_2021_rostone_ashlar_detail.jpg",
+      "native_px": [1080, 1499],
+      "saved_px": [1080, 1499],
+      "capture_date": "2021-08",
+      "perspective": "frontal eye-level close-up",
+      "face": "central_spine_east_courtyard (close-up of Rostone ashlar block coursing, F1/F2 sash frames, sills, and louvered shutters)",
+      "camera_estimate": {"x": -385.5, "y": 61.5, "z": 1.5, "heading_deg": 270.0, "pitch_deg": 4.0, "lens_mm_equiv": 28},
+      "visibility_limits": "Close detail crop covering 2 window bays across F1 and F2",
+      "status": "estimated in courtyard (+-1.0 m)"
+    },
+    {
+      "id": "KEY-2014-P11",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/the_key_2014_summer_p11_azure_oasis.jpg",
+      "native_px": [1147, 1480],
+      "saved_px": [1147, 1480],
+      "capture_date": "c. 2013-2014",
+      "perspective": "oblique eye-level medium",
+      "face": "east courtyard: monument sign, Central Spine 5 bays & 5 dormers, NW recessed F1 loggia, North Wing SW corner turret & South return",
+      "camera_estimate": {"x": -370.0, "y": 62.0, "z": 1.6, "heading_deg": 288.0, "pitch_deg": 5.0, "lens_mm_equiv": 30},
+      "visibility_limits": "South Wing out of frame on left; North Wing eastern half cropped at right edge",
+      "status": "registered to monument sign & portal alignment (+-1.5 m)"
+    },
+    {
+      "id": "KEY-1959-P07",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/the_key_1959_spring_p07_south_addition.jpg",
+      "native_px": [1477, 2145],
+      "saved_px": [1171, 1700],
+      "capture_date": "winter 1958-1959 (leaf-off)",
+      "perspective": "oblique eye-level medium-far (historic leaf-off)",
+      "face": "south_wing_east_street_facade (2 East dormers, 2 F2 shuttered bays, F1 projecting stone bay window on left + 1 F1 shuttered bay on right) + south_wing_north_courtyard_return + central_spine_east_courtyard (pre-1991 North Wing)",
+      "camera_estimate": {"x": -364.0, "y": 44.0, "z": 1.6, "heading_deg": 315.0, "pitch_deg": 5.0, "lens_mm_equiv": 35},
+      "visibility_limits": "Pre-dates the 1991 North Wing (shows original northern bays of 1936 Central Spine before North Wing intersected them); halftone print screen",
+      "status": "estimated on Waldron St opposite SE corner (+-2.5 m)"
+    },
+    {
+      "id": "ORTHO-2013",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/indiana_gio_2013_ortho_3in_west_wall.jpg",
+      "native_px": [1600, 1600],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.0762,
+      "capture_date": "2013 spring leaf-off",
+      "perspective": "off-nadir 3-inch aerial (east camera offset -> westward lean exposing West alley wall)",
+      "face": "west_alley_elevation (7 window columns, 5 West dormers, SW flat-roof 3-story block), all mansard slopes & flat decks, 2 chimneys, North & South long shed dormers, both East bay windows",
+      "visibility_limits": "North vertical wall in north shadow below the clearly resolved North long shed dormer & NE arched dormer",
+      "status": "registered in EPSG:3857 (+-0.10 m)"
+    },
+    {
+      "id": "ORTHO-2023",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/indiana_gio_2023_ortho_3in_south_wall.jpg",
+      "native_px": [1600, 1600],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.0762,
+      "capture_date": "2023-02-11 (winter leaf-off)",
+      "perspective": "off-nadir 3-inch aerial (south camera offset -> northward lean exposing sunlit South wall)",
+      "face": "south_parking_lot_elevation (11.0m long shed dormer with 4 paired windows, 3 shuttered paired wall bays + SW service bay), sunlit North Wing South courtyard wall, roof planes",
+      "visibility_limits": "North vertical wall leaned away from sensor",
+      "status": "registered in EPSG:3857 (+-0.10 m)"
+    },
+    {
+      "id": "ORTHO-2018",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "native_px": [1600, 1600],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.1524,
+      "capture_date": "2018 spring leaf-off",
+      "perspective": "near-true-nadir aerial",
+      "face": "roof_nadir, FID 782 wall perimeter, North Wing curved East bay window projection, courtyard walks & north patio pergola",
+      "visibility_limits": "Near-nadir geometry hides vertical wall faces",
+      "status": "registered in EPSG:3857 (+-0.15 m)"
+    },
+    {
+      "id": "ORTHO-2005",
+      "source": "audit/massing_house_301840871_5d1bc06/second_pass/sources/indiana_gio_2005_ortho_6in_east_lean.jpg",
+      "native_px": [1600, 1600],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.1524,
+      "capture_date": "2005 spring leaf-off",
+      "perspective": "off-nadir 6-inch aerial (west camera offset -> eastward lean exposing sunlit East walls)",
+      "face": "east_elevations (North Wing East bowed bay window, South Wing East bay window, Central Spine East courtyard wall & stoop, all East dormers)",
+      "visibility_limits": "6-inch native sensor resolution; fine muntin/pilaster details supplied by ground close-ups",
+      "status": "registered in EPSG:3857 (+-0.15 m)"
+    }
+  ]
+}

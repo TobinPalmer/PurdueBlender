@@ -1,0 +1,32 @@
+{
+  "dataset": "Indiana Statewide 2018 QL2 LiDAR (USGS 3DEP / IGIO)",
+  "tile_url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+  "horizontal_crs": "EPSG:2968 (NAD83(HARN) / Indiana West ftUS)",
+  "vertical_crs": "EPSG:6360 (NAVD88 height ftUS, Geoid12B)",
+  "header_creation_date": "2018-10-19",
+  "clipped_points_total": 26441,
+  "cache_laz_sha256": "41c44cc5a67dc422325a75f99c8a88bb34915c36ff004fc9bd7de515af8ae82d",
+  "z_ref_navd88_m": 190.5,
+  "ground_grades_navd88_m": {
+    "west_alley_median": 190.46,
+    "south_parking_median": 190.48,
+    "courtyard_lawn_median": 190.43,
+    "north_patio_median": 190.55,
+    "waldron_east_sidewalk_median": 189.8
+  },
+  "measured_heights_above_z_ref_m": {
+    "wall_cornice_gutter_z": 6.65,
+    "mansard_eave_break_z": 6.75,
+    "dormer_arched_cap_top_z": 9.2,
+    "sw_stepped_flat_roof_parapet_z": 9.26,
+    "south_long_shed_dormer_eave_to_head_z": [
+      9.28,
+      9.95
+    ],
+    "north_wing_sw_sub_mansard_z": 9.85,
+    "main_flat_mansard_deck_z": 11.07,
+    "south_chimney_top_z": 11.95,
+    "north_chimney_top_z": 12.07,
+    "uncertainty_m": 0.08
+  }
+}
