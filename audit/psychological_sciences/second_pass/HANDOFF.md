@@ -3,6 +3,12 @@
 Agent: Rossen second-pass agent, conversation `0873d7ff-89d4-4212-823e-213a9930e5b8`. Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Mode: **exterior-only** (brief 1.6). Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any compaction).
 
+## Resumed 2026-12-08 ~02:22Z (coordinator UNPAUSE)
+
+- The r02 chained job from the Paused entry below was re-queued unchanged at ~02:22Z (queue position 4 of 4). The builder is as committed in 02502a3b.
+- RESEARCH REQUEST 11 (text in the Paused entry) sent to the research lead at ~02:23Z; coordinator told `RR-PENDING psychological_sciences 11` (leads do not wake from modeler messages).
+- If interrupted again: re-queue the same job (Paused entry, "Re-run first").
+
 ## Paused 2026-12-08 ~01:25Z (coordinator request: halve running agents)
 
 - Stopped at: r02 builder final (docstring updated, py_compile + signature check pass) and committed with this entry; the queued r02 job (task-1960, still waiting for a slot at queue position 15 of 26) was killed before it started, so no r02 build, render or output exists and nothing is partial. No reviewer subagent is running (the r01 reviewer `05d51d88-5eb7-464d-9aa0-ba38b9725e35` is finished; do not reuse it).
