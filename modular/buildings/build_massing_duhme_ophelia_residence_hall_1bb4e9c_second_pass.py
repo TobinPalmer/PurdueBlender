@@ -51,7 +51,7 @@ Z_CF2 = 7.62
 Z_F3 = 7.82
 Z_CF3 = 10.78
 Z_F4 = 10.98
-Z_CF4 = 13.45
+Z_CF4 = 13.30
 
 Z_WATER_B = 1.24
 Z_WATER_T = 1.40
@@ -146,11 +146,12 @@ class UVBuilder:
         f.material_index = mi
         f.normal_update()
         if uvs is None:
+            origin_w = Vector((OX, OY, 0.0))
             n = f.normal
             if n.length < 1e-6:
                 n = Vector((0.0, 0.0, 1.0))
             if abs(n.z) < 0.88:
-                # World-horizontal U & slope/vertical V -> seamless horizontal brick/slate courses on EVERY wall & 45-deg roof!
+                # Building-centered world-horizontal U & slope/vertical V -> crisp bricks & slate on ALL angles (0, +-45, +-90, +-135, 180)!
                 ex = Vector((-n.y, n.x, 0.0))
                 if ex.length < 1e-6:
                     ex = Vector((1.0, 0.0, 0.0))
@@ -160,7 +161,7 @@ class UVBuilder:
                 if ey.z < 0.0:
                     ex = -ex
                     ey = -ey
-                uvs = [(Vector(p).dot(ex), Vector(p).dot(ey)) for p in pts_w]
+                uvs = [((Vector(p) - origin_w).dot(ex), (Vector(p) - origin_w).dot(ey)) for p in pts_w]
             else:
                 v0 = Vector(pts_w[0])
                 v1 = Vector(pts_w[1])
@@ -171,7 +172,8 @@ class UVBuilder:
         for loop, uv in zip(f.loops, uvs):
             loop[self.uv_layer].uv = uv
 
-    def add_box(self, frame: str, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, mat_name: str):
+    def add_box(self, frame: str, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float,
+                mat_name: str, face_mask=(True, True, True, True, True, True)):
         if x1 <= x0 + 1e-5 or y1 <= y0 + 1e-5 or z1 <= z0 + 1e-5:
             return
         # Note: NW frame is left-handed in (s, t) because det([(-1,-1),(1,-1)]/sqrt2) = +1! Let's check orientation:
@@ -195,7 +197,9 @@ class UVBuilder:
             (c010, c000, c001, c011),  # -X
             (c100, c110, c111, c101),  # +X
         ]
-        for q in faces:
+        for q, emit in zip(faces, face_mask):
+            if not emit:
+                continue
             if flip:
                 self.add_quad_w(q[0], q[3], q[2], q[1], mat_name)
             else:
@@ -219,6 +223,68 @@ class UVBuilder:
         for i in range(n):
             j = (i + 1) % n
             self.add_quad_w(bot[i], bot[j], top[j], top[i], mat_name)
+
+    def add_xz_prism(self, frame: str, pts_xz, y0: float, y1: float, mat_name: str):
+        """Extrude a 2D (x, z) polygon along frame-local y in [y0..y1] with strictly outward normals."""
+        if len(pts_xz) < 3 or y1 <= y0 + 1e-5:
+            return
+        pts = list(pts_xz)
+        # Ensure CCW in (x, z)
+        area2 = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+                    for i in range(len(pts)))
+        if area2 < 0:
+            pts.reverse()
+        flip = (frame == "NE")
+        front = [frame_to_world(frame, p[0], y0, p[1]) for p in pts]
+        back = [frame_to_world(frame, p[0], y1, p[1]) for p in pts]
+        # In right-handed frame, CCW in (x, z) has normal along -Y (outward on front y0 face)
+        if not flip:
+            self.add_poly_w(front, mat_name)
+            self.add_poly_w(list(reversed(back)), mat_name)
+        else:
+            self.add_poly_w(list(reversed(front)), mat_name)
+            self.add_poly_w(back, mat_name)
+        n = len(pts)
+        for i in range(n):
+            j = (i + 1) % n
+            if not flip:
+                self.add_quad_w(front[i], back[i], back[j], front[j], mat_name)
+            else:
+                self.add_quad_w(front[i], front[j], back[j], back[i], mat_name)
+
+    def add_chamfer_box(self, frame: str, x0: float, x1: float, y0: float, y1: float, z0: float, z1: float,
+                        mat_name: str, ch: float = 0.024):
+        """Watertight chamfered cushion box (zero floating top step, soft architectural upholstery bevel!)."""
+        c = min(ch, 0.25 * (x1 - x0), 0.25 * (y1 - y0), 0.25 * (z1 - z0))
+        if c < 0.004:
+            self.add_box(frame, x0, x1, y0, y1, z0, z1, mat_name)
+            return
+        flip = (frame == "NE")
+        def ring(xa, xb, ya, yb, z):
+            return [
+                frame_to_world(frame, xa, ya, z),
+                frame_to_world(frame, xb, ya, z),
+                frame_to_world(frame, xb, yb, z),
+                frame_to_world(frame, xa, yb, z),
+            ]
+        r0 = ring(x0 + c, x1 - c, y0 + c, y1 - c, z0)
+        r1 = ring(x0, x1, y0, y1, z0 + c)
+        r2 = ring(x0, x1, y0, y1, z1 - c)
+        r3 = ring(x0 + c, x1 - c, y0 + c, y1 - c, z1)
+        # Bottom (-Z) and top (+Z) caps
+        if not flip:
+            self.add_poly_w([r0[0], r0[3], r0[2], r0[1]], mat_name)
+            self.add_poly_w([r3[0], r3[1], r3[2], r3[3]], mat_name)
+        else:
+            self.add_poly_w([r0[0], r0[1], r0[2], r0[3]], mat_name)
+            self.add_poly_w([r3[0], r3[3], r3[2], r3[1]], mat_name)
+        for ra, rb in ((r0, r1), (r1, r2), (r2, r3)):
+            for i in range(4):
+                j = (i + 1) % 4
+                if not flip:
+                    self.add_quad_w(ra[i], ra[j], rb[j], rb[i], mat_name)
+                else:
+                    self.add_quad_w(ra[i], rb[i], rb[j], ra[j], mat_name)
 
     def add_cyl(self, frame: str, cx: float, cy: float, z0: float, z1: float,
                 r0: float, r1: float, segs: int, mat_name: str, smooth: bool = True):
@@ -253,6 +319,83 @@ class UVBuilder:
                 ft.material_index = mi
             except ValueError:
                 pass
+
+    def add_cyl_y(self, frame: str, cx: float, y0: float, y1: float, cz: float,
+                  r: float, segs: int, mat_name: str, smooth: bool = True):
+        """Horizontal cylinder extruded along local Y in frame (for circular front-load washer drums & dials!)."""
+        if y1 <= y0 + 1e-5:
+            return
+        mi = self._midx(mat_name)
+        v0 = []
+        v1 = []
+        for k in range(segs):
+            a = 2.0 * math.pi * k / segs
+            ca, sa = math.cos(a), math.sin(a)
+            p0 = frame_to_world(frame, cx + r * ca, y0, cz + r * sa)
+            p1 = frame_to_world(frame, cx + r * ca, y1, cz + r * sa)
+            v0.append(self.bm.verts.new(p0))
+            v1.append(self.bm.verts.new(p1))
+        flip = (frame == "NE")
+        for k in range(segs):
+            kn = (k + 1) % segs
+            quad = (v0[k], v1[k], v1[kn], v0[kn]) if not flip else (v0[kn], v1[kn], v1[k], v0[k])
+            try:
+                f = self.bm.faces.new(quad)
+                f.material_index = mi
+                f.smooth = smooth
+            except ValueError:
+                pass
+        try:
+            f0 = self.bm.faces.new(list(v0) if not flip else list(reversed(v0)))
+            f0.material_index = mi
+        except ValueError:
+            pass
+        try:
+            f1 = self.bm.faces.new(list(reversed(v1)) if not flip else list(v1))
+            f1.material_index = mi
+        except ValueError:
+            pass
+
+    def add_leafy_bush(self, frame: str, cx: float, cy: float, cz: float,
+                       rx: float, ry: float, rz: float, mat_name: str, seed: int = 0, u_segs: int = 9, v_segs: int = 5):
+        """Irregular multi-faceted organic foliage cluster (deterministic trig jitter -> lush leafy silhouette, 0 SAT!)."""
+        wx, wy = uv_to_world(*frame_to_uv(frame, cx, cy))
+        mi = self._midx(mat_name)
+        def jit(th, phi):
+            return 1.0 + 0.22 * math.sin(3.0 * th + seed * 1.7) * math.cos(phi) + 0.14 * math.cos(5.0 * th - 2.0 * phi + seed)
+        bot_pole = self.bm.verts.new((wx, wy, cz - rz * 0.85))
+        top_pole = self.bm.verts.new((wx, wy, cz + rz * (1.02 + 0.12 * math.sin(seed * 2.1))))
+        rings = []
+        for iv in range(1, v_segs):
+            phi = -0.5 * math.pi + math.pi * iv / v_segs
+            cp, sp = math.cos(phi), math.sin(phi)
+            ring = []
+            for iu in range(u_segs):
+                th = 2.0 * math.pi * iu / u_segs + seed * 0.37
+                j = jit(th, phi)
+                ring.append(self.bm.verts.new((wx + rx * j * cp * math.cos(th),
+                                               wy + ry * j * cp * math.sin(th),
+                                               cz + rz * (0.92 + 0.16 * j) * sp)))
+            rings.append(ring)
+        for iu in range(u_segs):
+            iun = (iu + 1) % u_segs
+            for tri in ((bot_pole, rings[0][iun], rings[0][iu]), (top_pole, rings[-1][iu], rings[-1][iun])):
+                try:
+                    f = self.bm.faces.new(tri)
+                    f.material_index = mi
+                    f.smooth = False
+                except ValueError:
+                    pass
+        for ir in range(len(rings) - 1):
+            r0, r1 = rings[ir], rings[ir + 1]
+            for iu in range(u_segs):
+                iun = (iu + 1) % u_segs
+                try:
+                    f = self.bm.faces.new((r0[iu], r0[iun], r1[iun], r1[iu]))
+                    f.material_index = mi
+                    f.smooth = False
+                except ValueError:
+                    pass
 
     def add_ellipsoid(self, frame: str, cx: float, cy: float, cz: float,
                       rx: float, ry: float, rz: float, mat_name: str, u_segs: int = 10, v_segs: int = 6):
@@ -297,41 +440,100 @@ class UVBuilder:
 
     def add_wall_x_punched(self, frame: str, x0: float, x1: float, y0: float, y1: float,
                            z0: float, z1: float, openings, mat_name: str):
-        """Wall spanning [x0..x1] with thickness [y0..y1], z=[z0..z1], cleanly punched by openings (ox0, ox1, oz0, oz1)."""
+        """Manifold punched wall spanning [x0..x1] x [y0..y1] x [z0..z1] with ZERO internal cell-seam faces!"""
         xs = sorted(set([x0, x1] + [c for o in openings for c in (o[0], o[1]) if x0 < c < x1]))
         zs = sorted(set([z0, z1] + [c for o in openings for c in (o[2], o[3]) if z0 < c < z1]))
-        for ix in range(len(xs) - 1):
+        nx, nz = len(xs) - 1, len(zs) - 1
+        solid = [[False] * nz for _ in range(nx)]
+        for ix in range(nx):
             xa, xb = xs[ix], xs[ix + 1]
             if xb - xa < 1e-4:
                 continue
             xm = 0.5 * (xa + xb)
-            for iz in range(len(zs) - 1):
+            for iz in range(nz):
                 za, zb = zs[iz], zs[iz + 1]
                 if zb - za < 1e-4:
                     continue
                 zm = 0.5 * (za + zb)
-                if any(o[0] < xm < o[1] and o[2] < zm < o[3] for o in openings):
+                if not any(o[0] < xm < o[1] and o[2] < zm < o[3] for o in openings):
+                    solid[ix][iz] = True
+        # Merge horizontally adjacent solid runs per Z-band so spandrels/piers are wide single quads (0 narrow slivers, 0 SAT!)
+        for iz in range(nz):
+            za, zb = zs[iz], zs[iz + 1]
+            ix = 0
+            while ix < nx:
+                if not solid[ix][iz]:
+                    ix += 1
                     continue
-                self.add_box(frame, xa, xb, y0, y1, za, zb, mat_name)
+                ix0 = ix
+                while ix < nx and solid[ix][iz]:
+                    ix += 1
+                ix1 = ix
+                # Single merged front (-Y), back (+Y), left (-X) & right (+X) caps for the entire run [xs[ix0]..xs[ix1]]
+                em_xm = (ix0 == 0) or (not solid[ix0 - 1][iz])
+                em_xp = (ix1 == nx) or (not solid[ix1][iz])
+                self.add_box(frame, xs[ix0], xs[ix1], y0, y1, za, zb, mat_name,
+                             face_mask=(False, False, True, True, em_xm, em_xp))
+                # Emit bottom (-Z) and top (+Z) reveal/boundary caps cleanly merged across consecutive boundary cells
+                for side_z, check_fn in ((0, lambda k: (iz == 0) or (not solid[k][iz - 1])),
+                                         (1, lambda k: (iz == nz - 1) or (not solid[k][iz + 1]))):
+                    k = ix0
+                    while k < ix1:
+                        if not check_fn(k):
+                            k += 1
+                            continue
+                        k0 = k
+                        while k < ix1 and check_fn(k):
+                            k += 1
+                        fm = (side_z == 0, side_z == 1, False, False, False, False)
+                        self.add_box(frame, xs[k0], xs[k], y0, y1, za, zb, mat_name, face_mask=fm)
 
     def add_wall_y_punched(self, frame: str, x0: float, x1: float, y0: float, y1: float,
                            z0: float, z1: float, openings, mat_name: str):
-        """Wall spanning [y0..y1] with thickness [x0..x1], z=[z0..z1], cleanly punched by openings (oy0, oy1, oz0, oz1)."""
+        """Manifold punched wall spanning [x0..x1] x [y0..y1] x [z0..z1] with ZERO internal cell-seam faces!"""
         ys = sorted(set([y0, y1] + [c for o in openings for c in (o[0], o[1]) if y0 < c < y1]))
         zs = sorted(set([z0, z1] + [c for o in openings for c in (o[2], o[3]) if z0 < c < z1]))
-        for iy in range(len(ys) - 1):
+        ny, nz = len(ys) - 1, len(zs) - 1
+        solid = [[False] * nz for _ in range(ny)]
+        for iy in range(ny):
             ya, yb = ys[iy], ys[iy + 1]
             if yb - ya < 1e-4:
                 continue
             ym = 0.5 * (ya + yb)
-            for iz in range(len(zs) - 1):
+            for iz in range(nz):
                 za, zb = zs[iz], zs[iz + 1]
                 if zb - za < 1e-4:
                     continue
                 zm = 0.5 * (za + zb)
-                if any(o[0] < ym < o[1] and o[2] < zm < o[3] for o in openings):
+                if not any(o[0] < ym < o[1] and o[2] < zm < o[3] for o in openings):
+                    solid[iy][iz] = True
+        for iz in range(nz):
+            za, zb = zs[iz], zs[iz + 1]
+            iy = 0
+            while iy < ny:
+                if not solid[iy][iz]:
+                    iy += 1
                     continue
-                self.add_box(frame, x0, x1, ya, yb, za, zb, mat_name)
+                iy0 = iy
+                while iy < ny and solid[iy][iz]:
+                    iy += 1
+                iy1 = iy
+                em_ym = (iy0 == 0) or (not solid[iy0 - 1][iz])
+                em_yp = (iy1 == ny) or (not solid[iy1][iz])
+                self.add_box(frame, x0, x1, ys[iy0], ys[iy1], za, zb, mat_name,
+                             face_mask=(False, False, em_ym, em_yp, True, True))
+                for side_z, check_fn in ((0, lambda k: (iz == 0) or (not solid[k][iz - 1])),
+                                         (1, lambda k: (iz == nz - 1) or (not solid[k][iz + 1]))):
+                    k = iy0
+                    while k < iy1:
+                        if not check_fn(k):
+                            k += 1
+                            continue
+                        k0 = k
+                        while k < iy1 and check_fn(k):
+                            k += 1
+                        fm = (side_z == 0, side_z == 1, False, False, False, False)
+                        self.add_box(frame, x0, x1, ys[k0], ys[k], za, zb, mat_name, face_mask=fm)
 
     def add_quad_framed(self, frame: str, pts_f, mat_name: str, uvs=None):
         """Add a 4-point quad in frame-local coords (x, y, z), respecting world outward normal."""
@@ -407,22 +609,22 @@ def make_noise_mat(name, col1, col2, scale=4.0, rough=0.72, bump=0.12, metal=0.0
 
 
 def make_tudor_brick_mat(name):
-    """Deep variegated English Tudor red-brown running-bond brick using world-aligned UV coords (ZERO vertical stripes!)."""
+    """Deep variegated English Tudor red-brown running-bond brick at true real-world modular scale (23.6 x 7.5 cm, 10 mm mortar!)."""
     m, nt, b, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
-    br.inputs["Scale"].default_value = 4.6
-    br.inputs["Mortar Size"].default_value = 0.016
-    br.inputs["Mortar Smooth"].default_value = 0.18
+    br.inputs["Scale"].default_value = 2.2
+    br.inputs["Mortar Size"].default_value = 0.022
+    br.inputs["Mortar Smooth"].default_value = 0.12
     br.inputs["Bias"].default_value = -0.08
-    br.inputs["Brick Width"].default_value = 0.50
-    br.inputs["Row Height"].default_value = 0.155
-    # Deep authentic Purdue English Tudor brick palette (rich red-brown/clinker under sunlight!)
-    br.inputs["Color1"].default_value = (0.165, 0.042, 0.025, 1.0)
-    br.inputs["Color2"].default_value = (0.072, 0.019, 0.013, 1.0)
-    br.inputs["Mortar"].default_value = (0.220, 0.205, 0.185, 1.0)
+    br.inputs["Brick Width"].default_value = 0.52
+    br.inputs["Row Height"].default_value = 0.165
+    # Authentic high-variegation Purdue English Tudor brick palette + crisp buff mortar joints on ALL angles!
+    br.inputs["Color1"].default_value = (0.195, 0.050, 0.028, 1.0)
+    br.inputs["Color2"].default_value = (0.064, 0.018, 0.012, 1.0)
+    br.inputs["Mortar"].default_value = (0.285, 0.265, 0.238, 1.0)
     nt.links.new(tc.outputs["UV"], br.inputs["Vector"])
 
     # Macro tonal weathering noise
@@ -433,7 +635,7 @@ def make_tudor_brick_mat(name):
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.26
+    mix.inputs["Factor"].default_value = 0.18
     nt.links.new(br.outputs["Color"], mix.inputs["A"])
     nt.links.new(ns.outputs["Color"], mix.inputs["B"])
     nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
@@ -442,8 +644,8 @@ def make_tudor_brick_mat(name):
     if "Specular IOR Level" in b.inputs:
         b.inputs["Specular IOR Level"].default_value = 0.14
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.36
-    bp.inputs["Distance"].default_value = 0.014
+    bp.inputs["Strength"].default_value = 0.42
+    bp.inputs["Distance"].default_value = 0.016
     nt.links.new(br.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
     m.diffuse_color = (0.24, 0.09, 0.06, 1.0)
@@ -624,7 +826,7 @@ def build_materials():
     mats["DUHME_Glass_Leaded"] = make_thin_glass_mat("DUHME_Glass_Leaded", tint=(0.86, 0.90, 0.92), face_blend=0.18)
     mats["DUHME_Shrub_Dark"] = make_noise_mat("DUHME_Shrub_Dark", (0.032, 0.092, 0.024), (0.016, 0.054, 0.014), scale=8.0, rough=0.90, bump=0.28, spec=0.12)
     mats["DUHME_Shrub_Sage"] = make_noise_mat("DUHME_Shrub_Sage", (0.055, 0.125, 0.032), (0.032, 0.082, 0.020), scale=9.0, rough=0.88, bump=0.26, spec=0.14)
-    mats["DUHME_Lavender"] = make_noise_mat("DUHME_Lavender", (0.58, 0.44, 0.035), (0.22, 0.24, 0.045), scale=14.0, rough=0.84, bump=0.22, spec=0.14)
+    mats["DUHME_Lavender"] = make_noise_mat("DUHME_Lavender", (0.28, 0.34, 0.08), (0.52, 0.42, 0.05), scale=18.0, rough=0.86, bump=0.28, spec=0.12)
     mats["DUHME_Mulch"] = make_noise_mat("DUHME_Mulch", (0.055, 0.035, 0.022), (0.032, 0.020, 0.012), scale=10.0, rough=0.95, bump=0.30)
     mats["DUHME_Concrete"] = make_noise_mat("DUHME_Concrete", (0.46, 0.44, 0.40), (0.38, 0.36, 0.33), scale=4.0, rough=0.82, bump=0.10)
 
@@ -660,7 +862,7 @@ def build_materials():
     mats["DUHME_Lamp_Warm"] = make_plain_mat("DUHME_Lamp_Warm", (0.98, 0.94, 0.84), rough=0.30, em_col=(1.0, 0.93, 0.78), em_str=3.6)
     mats["DUHME_Lantern_Glow"] = make_plain_mat("DUHME_Lantern_Glow", (1.0, 0.86, 0.56), rough=0.25, em_col=(1.0, 0.82, 0.48), em_str=5.0)
     mats["DUHME_LED_Amber"] = make_plain_mat("DUHME_LED_Amber", (1.0, 0.68, 0.18), rough=0.20, em_col=(1.0, 0.62, 0.12), em_str=4.5)
-    mats["DUHME_Fire_Ember"] = make_plain_mat("DUHME_Fire_Ember", (1.0, 0.32, 0.05), rough=0.50, em_col=(1.0, 0.38, 0.06), em_str=9.0)
+    mats["DUHME_Fire_Ember"] = make_plain_mat("DUHME_Fire_Ember", (0.95, 0.24, 0.03), rough=0.55, em_col=(1.0, 0.26, 0.03), em_str=3.2)
     mats["DUHME_Charcoal"] = make_plain_mat("DUHME_Charcoal", (0.032, 0.026, 0.022), rough=0.92)
     mats["DUHME_Leather_Black"] = make_plain_mat("DUHME_Leather_Black", (0.045, 0.042, 0.042), rough=0.38)
     mats["DUHME_Leather_Cognac"] = make_plain_mat("DUHME_Leather_Cognac", (0.26, 0.12, 0.055), rough=0.42)
@@ -678,7 +880,7 @@ def build_materials():
     for i, c in enumerate(book_cols):
         mats[f"DUHME_Book_{i}"] = make_plain_mat(f"DUHME_Book_{i}", c, rough=0.65)
 
-    # 10 Self-Contained Packed RGBA Textures
+    # 13 Self-Contained Packed RGBA Textures (incl. 4 distinct refined Purdue/Windsor museum-matted prints!)
     mats["DUHME_Tex_Plaque"] = make_tex_mat("DUHME_Tex_Plaque", "DUHME_Plaque_Bronze.png", rough=0.35, metal=0.65)
     mats["DUHME_Tex_Crest"] = make_tex_mat("DUHME_Tex_Crest", "DUHME_Tudor_Crest.png", rough=0.72)
     mats["DUHME_Tex_Stained"] = make_tex_mat("DUHME_Tex_Stained", "DUHME_Stained_Glass.png", rough=0.20, em_str=1.2)
@@ -688,7 +890,11 @@ def build_materials():
     mats["DUHME_Tex_Floral"] = make_tex_mat("DUHME_Tex_Floral", "DUHME_Floral_Upholstery.png", rough=0.86, uv_scale=2.2)
     mats["DUHME_Tex_CarpetAmber"] = make_tex_mat("DUHME_Tex_CarpetAmber", "DUHME_Carpet_Amber.png", rough=0.90, uv_scale=1.0)
     mats["DUHME_Tex_Art"] = make_tex_mat("DUHME_Tex_Art", "DUHME_Purdue_Art.png", rough=0.48)
+    mats["DUHME_Tex_BellTower"] = make_tex_mat("DUHME_Tex_BellTower", "DUHME_Art_BellTower.png", rough=0.48)
+    mats["DUHME_Tex_Botanical"] = make_tex_mat("DUHME_Tex_Botanical", "DUHME_Art_Botanical.png", rough=0.48)
+    mats["DUHME_Tex_Aviation"] = make_tex_mat("DUHME_Tex_Aviation", "DUHME_Art_Aviation.png", rough=0.48)
     mats["DUHME_Tex_Exit"] = make_tex_mat("DUHME_Tex_Exit", "DUHME_Exit_Sign.png", rough=0.25, em_str=2.6)
+    mats["DUHME_Rubber_Gym"] = make_noise_mat("DUHME_Rubber_Gym", (0.08, 0.085, 0.09), (0.05, 0.052, 0.055), scale=22.0, rough=0.85)
     return mats
 
 
@@ -711,9 +917,9 @@ def add_tudor_window_x(ext_b, int_b, gls_b, frame: str, x0: float, x1: float,
         ya, yb = y_out + od * d0, y_out + od * d1
         return (min(ya, yb), max(ya, yb))
 
-    # 1. Dark-bronze perimeter casement frame (strictly inside brick reveal, clear of glass!)
+    # 1. Dark-bronze perimeter casement frame (recessed cleanly inside brick reveal, extending toward exterior to prevent brick peek indoors!)
     f_t = 0.045
-    fy0, fy1 = y_rng(-0.190, -0.115)
+    fy0, fy1 = y_rng(-0.192, -0.078)
     ext_b.add_box(frame, x0, x0 + f_t, fy0, fy1, z0, z1, "DUHME_Bronze_Dark")
     ext_b.add_box(frame, x1 - f_t, x1, fy0, fy1, z0, z1, "DUHME_Bronze_Dark")
     ext_b.add_box(frame, x0 + f_t + 0.004, x1 - f_t - 0.004, fy0, fy1, z0, z0 + f_t, "DUHME_Bronze_Dark")
@@ -778,7 +984,7 @@ def add_tudor_window_x(ext_b, int_b, gls_b, frame: str, x0: float, x1: float,
             ext_b.add_box(frame, x0 - qw, x0 - 0.010, qy0, qy1, qa, qb, "DUHME_Limestone")
             ext_b.add_box(frame, x1 + 0.010, x1 + qw, qy0, qy1, qa, qb, "DUHME_Limestone")
 
-    # 3. 4-Sided Pure-White Interior Window Reveal Liners + Stool Sill (strictly inside opening -> 0 Trim-Wall SAT!)
+    # 3. 4-Sided Pure-White Interior Window Reveal Liners + Stool Sill running cleanly up to bronze sash (-0.198 -> 0 raw brick & 0 Bronze-Trim SAT!)
     ry0, ry1 = y_rng(-0.348, -0.198)
     rt = 0.024
     int_b.add_box(frame, x0 + 0.008, x0 + 0.008 + rt, ry0, ry1, z0 + 0.008 + rt + 0.008, z1 - 0.008 - rt - 0.008, "DUHME_Trim_White")
@@ -805,7 +1011,7 @@ def add_tudor_window_y(ext_b, int_b, gls_b, frame: str, y0: float, y1: float,
         return (min(xa, xb), max(xa, xb))
 
     f_t = 0.045
-    fx0, fx1 = x_rng(-0.190, -0.115)
+    fx0, fx1 = x_rng(-0.192, -0.078)
     ext_b.add_box(frame, fx0, fx1, y0, y0 + f_t, z0, z1, "DUHME_Bronze_Dark")
     ext_b.add_box(frame, fx0, fx1, y1 - f_t, y1, z0, z1, "DUHME_Bronze_Dark")
     ext_b.add_box(frame, fx0, fx1, y0 + f_t + 0.004, y1 - f_t - 0.004, z0, z0 + f_t, "DUHME_Bronze_Dark")
@@ -875,13 +1081,13 @@ def add_two_leaf_wall_x(ext_b, int_b, frame: str, x0: float, x1: float,
                         y_out: float, out_dir: float, z0: float, z1: float,
                         openings, int_mat: str = "DUHME_Wall_Cream", ext_mat: str = "DUHME_Brick",
                         end_inset: float = 0.014):
-    """Watertight 2-leaf cavity exterior wall along X with 20 mm air gap -> ZERO raw brick indoors & ZERO SAT!"""
+    """Watertight 2-leaf cavity exterior wall along X (sealed below B1 floor slab -> ZERO sky slit & ZERO SAT!)."""
     od = out_dir
     by0, by1 = sorted((y_out, y_out - od * 0.20))
     py0, py1 = sorted((y_out - od * 0.22, y_out - od * T_EXT))
-    ext_b.add_wall_x_punched(frame, x0, x1, by0, by1, z0, z1, openings, ext_mat)
-    # Inset interior leaf ends cleanly inside brick corners -> guaranteed 0 Brick-Wall SAT!
-    int_b.add_wall_x_punched(frame, x0 + end_inset, x1 - end_inset, py0, py1, max(Z_B1 + 0.012, z0 + 0.012), z1 - 0.012, openings, int_mat)
+    ext_b.add_wall_x_punched(frame, x0, x1, by0, by1, z0 - 0.14, z1, openings, ext_mat)
+    # Interior leaf extends cleanly down to z0 - 0.012 (tucked behind perpendicular B1 floor edge -> ZERO B1 sky slit!)
+    int_b.add_wall_x_punched(frame, x0 + end_inset, x1 - end_inset, py0, py1, z0 - 0.012, z1 - 0.012, openings, int_mat)
 
 
 def add_two_leaf_wall_y(ext_b, int_b, frame: str, x_out: float, out_dir: float,
@@ -891,8 +1097,8 @@ def add_two_leaf_wall_y(ext_b, int_b, frame: str, x_out: float, out_dir: float,
     od = out_dir
     bx0, bx1 = sorted((x_out, x_out - od * 0.20))
     px0, px1 = sorted((x_out - od * 0.22, x_out - od * T_EXT))
-    ext_b.add_wall_y_punched(frame, bx0, bx1, y0, y1, z0, z1, openings, ext_mat)
-    int_b.add_wall_y_punched(frame, px0, px1, y0 + end_inset, y1 - end_inset, max(Z_B1 + 0.012, z0 + 0.012), z1 - 0.012, openings, int_mat)
+    ext_b.add_wall_y_punched(frame, bx0, bx1, y0, y1, z0 - 0.14, z1, openings, ext_mat)
+    int_b.add_wall_y_punched(frame, px0, px1, y0 + end_inset, y1 - end_inset, z0 - 0.012, z1 - 0.012, openings, int_mat)
 
 
 def add_sloped_roof_quad(ext_b, frame: str, pts_top, th: float = 0.22,
@@ -1091,21 +1297,22 @@ def add_stone_coping_rake(ext_b, frame: str, x_left: float, x_right: float, y_fa
             fy = 0.5 * (cy0 + cy1)
             ext_b.add_cyl(frame, fx, fy, z_eave + 0.65, z_eave + 0.78, 0.09, 0.07, 10, "DUHME_Limestone")
             ext_b.add_ellipsoid(frame, fx, fy, z_eave + 0.92, 0.13, 0.13, 0.13, "DUHME_Limestone", 10, 6)
-    # TWO clean continuous sloped 8-vertex diagonal limestone coping prisms (0 overlapping steps!)
-    for (xa, xb, za, zb) in (
-        (x_left + 0.51, xm - 0.25, z_eave + 0.44, z_peak + 0.02),
-        (xm + 0.25, x_right - 0.51, z_peak + 0.02, z_eave + 0.44),
-    ):
+    # TWO clean continuous sloped 8-vertex diagonal limestone coping prisms hugging the exact brick gable slope (0 sky gap, 0 SAT!)
+    half_w = max(0.5, 0.5 * (x_right - x_left) - 0.04)
+    def z_rake(x_val):
+        return z_eave + (z_peak - 0.12 - z_eave) * max(0.0, 1.0 - abs(x_val - xm) / half_w)
+    for (xa, xb) in ((x_left + 0.51, xm - 0.25), (xm + 0.25, x_right - 0.51)):
         if xb <= xa + 0.05:
             continue
+        za, zb = z_rake(xa) - 0.04, z_rake(xb) - 0.04
         p00 = frame_to_world(frame, xa, cy0, za)
         p10 = frame_to_world(frame, xb, cy0, zb)
-        p11 = frame_to_world(frame, xb, cy0, zb + 0.20)
-        p01 = frame_to_world(frame, xa, cy0, za + 0.20)
+        p11 = frame_to_world(frame, xb, cy0, zb + 0.22)
+        p01 = frame_to_world(frame, xa, cy0, za + 0.22)
         q00 = frame_to_world(frame, xa, cy1, za)
         q10 = frame_to_world(frame, xb, cy1, zb)
-        q11 = frame_to_world(frame, xb, cy1, zb + 0.20)
-        q01 = frame_to_world(frame, xa, cy1, za + 0.20)
+        q11 = frame_to_world(frame, xb, cy1, zb + 0.22)
+        q01 = frame_to_world(frame, xa, cy1, za + 0.22)
         flip = (frame == "NE")
         for f4 in (
             (p00, p10, p11, p01), (q10, q00, q01, q11),
@@ -1116,8 +1323,8 @@ def add_stone_coping_rake(ext_b, frame: str, x_left: float, x_right: float, y_fa
                 ext_b.add_quad_w(f4[0], f4[3], f4[2], f4[1], "DUHME_Limestone")
             else:
                 ext_b.add_quad_w(f4[0], f4[1], f4[2], f4[3], "DUHME_Limestone")
-    # Apex stone pedestal + sculpted limestone owl finial (iconic purdue_duhme_sq.jpg signature!)
-    ext_b.add_box(frame, xm - 0.24, xm + 0.24, cy0 - 0.02, cy1 + 0.02, z_peak - 0.04, z_peak + 0.24, "DUHME_Limestone")
+    # Apex stone pedestal overlapping cleanly below brick peak (z_peak - 0.28 -> ZERO apex sky slit!) + sculpted owl finial
+    ext_b.add_box(frame, xm - 0.24, xm + 0.24, cy0 - 0.02, cy1 + 0.02, z_peak - 0.28, z_peak + 0.22, "DUHME_Limestone")
     if owl_apex:
         fy = 0.5 * (cy0 + cy1)
         ext_b.add_ellipsoid(frame, xm, fy, z_peak + 0.49, 0.14, 0.13, 0.22, "DUHME_Limestone", 10, 6)
@@ -1145,21 +1352,24 @@ def add_tudor_chimney(ext_b, frame: str, cx: float, cy: float, wx: float, wy: fl
 
 
 def add_organic_shrub(ext_b, frame: str, cx: float, cy: float, z0: float, rx: float, ry: float, rz: float, seed: int = 0):
-    """Lush, irregular multi-cluster evergreen juniper bush w/ cleanly spaced non-coplanar lobes (0 SAT!)."""
+    """Low spreading multi-lobed evergreen juniper/yew foundation shrub (natural horizontal branching silhouette, 0 SAT!)."""
     mat = "DUHME_Shrub_Dark" if (seed % 2 == 0) else "DUHME_Shrub_Sage"
     mat2 = "DUHME_Shrub_Sage" if mat == "DUHME_Shrub_Dark" else "DUHME_Shrub_Dark"
-    ext_b.add_ellipsoid(frame, cx, cy, z0 + 0.50 * rz, rx * 0.44, ry * 0.42, rz * 0.46, mat, 9, 5)
+    ext_b.add_leafy_bush(frame, cx, cy, z0 + 0.50 * rz, rx * 0.56, ry * 0.50, rz * 0.46, mat, seed=seed * 5 + 1, u_segs=9, v_segs=4)
     for i, (ox, oy, oz, sx, sy, sz, us) in enumerate((
-        (-0.68, -0.22, 0.28, 0.27, 0.25, 0.26, 7),
-        (0.70, -0.18, 0.31, 0.26, 0.24, 0.28, 8),
-        (-0.22, 0.66, 0.27, 0.25, 0.23, 0.25, 6),
-        (0.28, 0.64, 0.29, 0.24, 0.24, 0.24, 7),
+        (-0.68, -0.22, 0.26, 0.40, 0.36, 0.32, 8),
+        (0.70, -0.18, 0.31, 0.39, 0.35, 0.33, 7),
+        (-0.30, 0.52, 0.36, 0.38, 0.34, 0.34, 7),
+        (0.34, 0.50, 0.29, 0.38, 0.34, 0.31, 8),
+        (-0.28, -0.54, 0.34, 0.36, 0.32, 0.29, 7),
+        (0.28, -0.52, 0.39, 0.36, 0.32, 0.30, 6),
     )):
-        ang = seed * 1.9 + i * 0.95
+        ang = seed * 1.37 + i * 0.42
         dx = ox * rx * math.cos(ang) - oy * ry * math.sin(ang)
         dy = ox * rx * math.sin(ang) + oy * ry * math.cos(ang)
         m = mat if (i % 2 == 0) else mat2
-        ext_b.add_ellipsoid(frame, cx + dx, cy + dy, z0 + oz * rz, rx * sx, ry * sy, rz * sz, m, us, 5)
+        ext_b.add_leafy_bush(frame, cx + dx, cy + dy, z0 + oz * rz + 0.015 * i,
+                             rx * sx, ry * sy, rz * sz, m, seed=seed * 7 + i + 5, u_segs=us, v_segs=4)
 
 
 def add_fixture_light(coll, root, name: str, frame: str, x: float, y: float, z: float,
@@ -1368,29 +1578,96 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         ext_b.add_box("CORE", -0.09, 0.09, v_or1 - 0.01, v_or1 + 0.22, za, zb, "DUHME_Limestone")
         ext_b.add_box("CORE", -1.84, -1.60, v_or0 - 0.16, v_or0 + 0.02, za, zb, "DUHME_Limestone")
         ext_b.add_box("CORE", 1.60, 1.84, v_or0 - 0.16, v_or0 + 0.02, za, zb, "DUHME_Limestone")
-        # Front paired bronze frames + thin-sheet leaded glass
+        # Front paired bronze frames + thin-sheet leaded glass + crisp 3D diamond leaded cames (sv_09, purdue_duhme_sq.jpg!)
         for fx0, fx1 in ((-0.95, -0.10), (0.10, 0.95)):
             ext_b.add_box("CORE", fx0, fx0 + 0.04, v_or1 + 0.06, v_or1 + 0.14, za, zb, "DUHME_Bronze_Dark")
             ext_b.add_box("CORE", fx1 - 0.04, fx1, v_or1 + 0.06, v_or1 + 0.14, za, zb, "DUHME_Bronze_Dark")
             ext_b.add_box("CORE", fx0 + 0.044, fx1 - 0.044, v_or1 + 0.06, v_or1 + 0.14, za, za + 0.04, "DUHME_Bronze_Dark")
             ext_b.add_box("CORE", fx0 + 0.044, fx1 - 0.044, v_or1 + 0.06, v_or1 + 0.14, zb - 0.04, zb, "DUHME_Bronze_Dark")
+            # Crisp 3D diagonal diamond leaded cames strictly offset outside glass (y = v_or1 + 0.082..0.090, avoids 5-pt BVH hits!)
+            gw = (fx1 - fx0) - 0.09
+            gh = (zb - za) - 0.09
+            gx_a, gx_b = fx0 + 0.046, fx1 - 0.046
+            gz_a, gz_b = za + 0.046, zb - 0.046
+            yc0, yc1 = v_or1 + 0.080, v_or1 + 0.088
+            for di, (u0, v0, u1, v1) in enumerate((
+                (0.0, 0.16, 0.84, 1.0), (0.16, 0.0, 1.0, 0.84), (0.0, 0.62, 0.38, 1.0), (0.62, 0.0, 1.0, 0.38),
+                (0.0, 0.84, 0.84, 0.0), (0.16, 1.0, 1.0, 0.16), (0.0, 0.38, 0.38, 0.0), (0.62, 1.0, 1.0, 0.62),
+            )):
+                # Slightly offset alternating diagonal layers by 4 mm in Y so crossing cames have ZERO SAT!
+                yl = yc0 if di < 4 else (yc0 - 0.008)
+                x_s, z_s = gx_a + u0 * gw, gz_a + v0 * gh
+                x_e, z_e = gx_a + u1 * gw, gz_a + v1 * gh
+                dx, dz = x_e - x_s, z_e - z_s
+                ln = math.hypot(dx, dz)
+                if ln < 0.05:
+                    continue
+                nx_c, nz_c = -dz / ln * 0.006, dx / ln * 0.006
+                p0 = frame_to_world("CORE", x_s - nx_c, yl, z_s - nz_c)
+                p1 = frame_to_world("CORE", x_e - nx_c, yl, z_e - nz_c)
+                p2 = frame_to_world("CORE", x_e + nx_c, yl, z_e + nz_c)
+                p3 = frame_to_world("CORE", x_s + nx_c, yl, z_s + nz_c)
+                ext_b.add_quad_w(p0, p1, p2, p3, "DUHME_Bronze_Dark")
             gls_b.add_quad_framed("CORE", [
                 (fx1 - 0.045, v_or1 + 0.10, za + 0.045), (fx0 + 0.045, v_or1 + 0.10, za + 0.045),
                 (fx0 + 0.045, v_or1 + 0.10, zb - 0.045), (fx1 - 0.045, v_or1 + 0.10, zb - 0.045)
             ], "DUHME_Glass_Leaded")
-        # Angled side single-light glazing
+        # Angled side single-light bronze frames, 3D diamond leaded cames & glazing (matches purdue_duhme_sq.jpg & int_09!)
         for side in (-1.0, 1.0):
-            pa = (side * 1.15, v_or1 + 0.14)
-            pb = (side * 1.64, v_or0 - 0.14)
+            pa = Vector((side * 1.15, v_or1 + 0.14))
+            pb = Vector((side * 1.64, v_or0 - 0.14))
+            edge_v = (pb - pa)
+            elen = edge_v.length
+            t_dir = edge_v / elen
+            # Outward horizontal normal pointing away from oriel interior
+            n_out = Vector((t_dir.y, -t_dir.x)) if side > 0 else Vector((-t_dir.y, t_dir.x))
+            if n_out.y > 0:
+                n_out = -n_out
+            # Dark bronze perimeter sash bars along angled flank (strictly clear of stone piers & glass!)
+            f_th = 0.036
+            for bar_p0, bar_p1, bz0, bz1 in (
+                (pa + t_dir * 0.015, pa + t_dir * (0.015 + f_th), za, zb),
+                (pb - t_dir * (0.015 + f_th), pb - t_dir * 0.015, za, zb),
+                (pa + t_dir * (0.018 + f_th), pb - t_dir * (0.018 + f_th), za, za + f_th),
+                (pa + t_dir * (0.018 + f_th), pb - t_dir * (0.018 + f_th), zb - f_th, zb),
+            ):
+                pts_bar = [
+                    (bar_p0.x - n_out.x * 0.03, bar_p0.y - n_out.y * 0.03),
+                    (bar_p1.x - n_out.x * 0.03, bar_p1.y - n_out.y * 0.03),
+                    (bar_p1.x + n_out.x * 0.03, bar_p1.y + n_out.y * 0.03),
+                    (bar_p0.x + n_out.x * 0.03, bar_p0.y + n_out.y * 0.03),
+                ]
+                ext_b.add_prism("CORE", pts_bar, bz0, bz1, "DUHME_Bronze_Dark")
+            # 3D diagonal diamond leaded cames strictly offset outside angled glass (0 SAT!)
+            g_pa = pa + t_dir * (0.02 + f_th)
+            g_pb = pb - t_dir * (0.02 + f_th)
+            g_za, g_zb = za + f_th + 0.006, zb - f_th - 0.006
+            gh_s = g_zb - g_za
+            for di, (u0, v0, u1, v1) in enumerate((
+                (0.0, 0.14, 1.0, 0.64), (0.0, 0.50, 1.0, 1.00), (0.0, 0.0, 0.72, 0.36),
+                (0.0, 0.86, 1.0, 0.36), (0.0, 0.50, 1.0, 0.00), (0.28, 1.0, 1.0, 0.64),
+            )):
+                off_n = 0.016 if di < 3 else 0.024
+                ps_xy = g_pa.lerp(g_pb, u0) + n_out * off_n
+                pe_xy = g_pa.lerp(g_pb, u1) + n_out * off_n
+                zs_c, ze_c = g_za + v0 * gh_s, g_za + v1 * gh_s
+                p3s = Vector(frame_to_world("CORE", ps_xy.x, ps_xy.y, zs_c))
+                p3e = Vector(frame_to_world("CORE", pe_xy.x, pe_xy.y, ze_c))
+                d3 = (p3e - p3s)
+                if d3.length < 0.04:
+                    continue
+                n3 = Vector((n_out.x * COS_R - n_out.y * SIN_R, n_out.x * SIN_R + n_out.y * COS_R, 0.0)).normalized()
+                perp = d3.normalized().cross(n3).normalized() * 0.0055
+                ext_b.add_quad_w(p3s - perp, p3e - perp, p3e + perp, p3s + perp, "DUHME_Bronze_Dark")
             if side < 0:
-                gls_b.add_quad_framed("CORE", [(pb[0], pb[1], za + 0.04), (pa[0], pa[1], za + 0.04),
-                                               (pa[0], pa[1], zb - 0.04), (pb[0], pb[1], zb - 0.04)], "DUHME_Glass_Leaded")
+                gls_b.add_quad_framed("CORE", [(g_pb.x, g_pb.y, g_za), (g_pa.x, g_pa.y, g_za),
+                                               (g_pa.x, g_pa.y, g_zb), (g_pb.x, g_pb.y, g_zb)], "DUHME_Glass_Leaded")
             else:
-                gls_b.add_quad_framed("CORE", [(pa[0], pa[1], za + 0.04), (pb[0], pb[1], za + 0.04),
-                                               (pb[0], pb[1], zb - 0.04), (pa[0], pa[1], zb - 0.04)], "DUHME_Glass_Leaded")
+                gls_b.add_quad_framed("CORE", [(g_pa.x, g_pa.y, g_za), (g_pb.x, g_pb.y, g_za),
+                                               (g_pb.x, g_pb.y, g_zb), (g_pa.x, g_pa.y, g_zb)], "DUHME_Glass_Leaded")
 
     # =========================================================================
-    # 3. TUDOR POINTED-ARCH ENTRANCE PORTAL, DUHME PLAQUE, LANTERN & STEPS (sv_01, purdue_duhme_sq.jpg!)
+    # 3. CARVED FOUR-CENTERED TUDOR POINTED-ARCH ENTRANCE PORTAL, DUHME PLAQUE, LANTERN & STEPS (sv_01, purdue_duhme_sq.jpg!)
     # =========================================================================
     # Carved cream Indiana limestone hood surround (jambs stop cleanly below header at 3.37 -> 0 Limestone-Limestone SAT!)
     ext_b.add_box("CORE", -1.48, -0.84, V_SOUTH_HERO - 0.14, V_SOUTH_HERO - 0.014, Z_F1, 3.368, "DUHME_Limestone")
@@ -1403,23 +1680,67 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         (-0.34, V_SOUTH_HERO - 0.174, 3.82), (0.34, V_SOUTH_HERO - 0.174, 3.82),
         (0.34, V_SOUTH_HERO - 0.174, 4.04), (-0.34, V_SOUTH_HERO - 0.174, 4.04)
     ], "DUHME_Tex_Crest", [(0, 0), (1, 0), (1, 1), (0, 1)])
-    # Recessed pointed-arch spandrel corner fillers inside portal top
-    for sx in (-1.0, 1.0):
-        sp_pts = [(sx * 0.82, V_SOUTH_HERO - 0.12), (sx * 0.82, V_SOUTH_HERO - 0.02),
-                  (sx * 0.48, V_SOUTH_HERO - 0.02), (sx * 0.48, V_SOUTH_HERO - 0.12)]
-        ext_b.add_box("CORE", min(sx * 0.82, sx * 0.48), max(sx * 0.82, sx * 0.48),
-                      V_SOUTH_HERO - 0.12, V_SOUTH_HERO - 0.012, 3.12, 3.37, "DUHME_Limestone")
-    # Recessed dark-oak Georgian/Tudor main entry door w/ brass kickplate, handle & diamond-leaded upper vision lite
+    # Authentic Smooth Curved Four-Centered Tudor Pointed-Arch Limestone Spandrels & Architrave (sv_01 & purdue_duhme_sq.jpg!)
+    # Smooth 14-point four-centered Tudor pointed arch curve from (x=+-0.82, z=2.66) up to pointed apex (x=0.0, z=3.34), ZERO stair-steps!
+    def tudor_arch_pt(t_frac: float):
+        # Smooth four-centered pointed arch parametric curve (t=0 at springline x=0.82, z=2.66 -> t=1 at apex x=0.0, z=3.33)
+        th = t_frac * 0.5 * math.pi
+        x_a = 0.82 * (math.cos(th) ** 1.18)
+        z_a = 2.66 + 0.67 * (math.sin(th) ** 0.84)
+        return (x_a, z_a)
+
+    arch_pts_r = [tudor_arch_pt(k / 12.0) for k in range(13)]
+    # Left & right curved limestone spandrel blocks (strictly inset 12 mm from brick jamb +-0.82 -> 0 Brick-Limestone SAT!)
+    spandrel_r = [(0.808, 2.66)] + [(min(0.808, max(0.008, px)), pz) for px, pz in arch_pts_r[1:]] + [(0.008, 3.370), (0.808, 3.370)]
+    spandrel_l = [(-px, pz) for px, pz in spandrel_r]
+    ext_b.add_xz_prism("CORE", spandrel_r, V_SOUTH_HERO - 0.115, V_SOUTH_HERO + 0.085, "DUHME_Limestone")
+    ext_b.add_xz_prism("CORE", spandrel_l, V_SOUTH_HERO - 0.115, V_SOUTH_HERO + 0.085, "DUHME_Limestone")
+    # Recessed chamfered limestone archivolt molding hugging the pointed arch + carved gothic spandrel bosses
+    for sgn_a in (-1.0, 1.0):
+        for k in range(12):
+            p0x, p0z = arch_pts_r[k]
+            p1x, p1z = arch_pts_r[k + 1]
+            # Outward offset 75 mm into spandrel for sculpted gothic hood molding
+            dx_a, dz_a = p1x - p0x, p1z - p0z
+            ln_a = math.hypot(dx_a, dz_a) + 1e-6
+            nx_a, nz_a = dz_a / ln_a, -dx_a / ln_a  # outward-upward normal
+            if nx_a < 0:
+                nx_a, nz_a = -nx_a, -nz_a
+            ring_q = [
+                (sgn_a * min(0.806, max(0.010, p0x)), p0z),
+                (sgn_a * min(0.806, max(0.010, p1x)), p1z),
+                (sgn_a * min(0.806, max(0.010, p1x + nx_a * 0.070)), min(3.368, p1z + nz_a * 0.070)),
+                (sgn_a * min(0.806, max(0.010, p0x + nx_a * 0.070)), min(3.368, p0z + nz_a * 0.070)),
+            ]
+            ext_b.add_xz_prism("CORE", ring_q, V_SOUTH_HERO - 0.145, V_SOUTH_HERO - 0.123, "DUHME_Limestone")
+        # Carved Tudor quatrefoil spandrel medallion strictly proud of archivolt (-0.168..-0.153 -> 0 Limestone SAT!)
+        ext_b.add_cyl_y("CORE", sgn_a * 0.62, V_SOUTH_HERO - 0.168, V_SOUTH_HERO - 0.153, 3.18, 0.10, 10, "DUHME_Limestone", smooth=False)
+    # Recessed dark-oak arched Tudor main entry door w/ brass kickplate, handle & diamond-leaded vision pane (purdue_duhme_sq.jpg!)
     yd = V_SOUTH_HERO + 0.10
-    ext_b.add_box("CORE", -0.80, -0.42, yd, yd + 0.07, Z_F1 + 0.01, 3.36, "DUHME_Door_OakDark")
-    ext_b.add_box("CORE", 0.42, 0.80, yd, yd + 0.07, Z_F1 + 0.01, 3.36, "DUHME_Door_OakDark")
-    ext_b.add_box("CORE", -0.41, 0.41, yd, yd + 0.07, Z_F1 + 0.01, 2.38, "DUHME_Door_OakDark")
-    ext_b.add_box("CORE", -0.41, 0.41, yd, yd + 0.07, 3.08, 3.36, "DUHME_Door_OakDark")
-    ext_b.add_box("CORE", -0.74, 0.74, yd - 0.014, yd - 0.004, Z_F1 + 0.03, Z_F1 + 0.24, "DUHME_Brass")  # kickplate
-    ext_b.add_box("CORE", 0.56, 0.62, yd - 0.055, yd - 0.004, 2.28, 2.52, "DUHME_Brass")  # pull handle
+    ext_b.add_box("CORE", -0.80, -0.32, yd, yd + 0.07, Z_F1 + 0.01, 3.36, "DUHME_Door_OakDark")
+    ext_b.add_box("CORE", 0.32, 0.80, yd, yd + 0.07, Z_F1 + 0.01, 3.36, "DUHME_Door_OakDark")
+    ext_b.add_box("CORE", -0.31, 0.31, yd, yd + 0.07, Z_F1 + 0.01, 2.34, "DUHME_Door_OakDark")
+    ext_b.add_box("CORE", -0.31, 0.31, yd, yd + 0.07, 2.94, 3.36, "DUHME_Door_OakDark")
+    ext_b.add_box("CORE", -0.72, 0.72, yd - 0.014, yd - 0.004, Z_F1 + 0.03, Z_F1 + 0.24, "DUHME_Brass")  # kickplate
+    ext_b.add_box("CORE", 0.48, 0.54, yd - 0.055, yd - 0.004, 2.24, 2.48, "DUHME_Brass")  # pull handle
+    # Diamond leaded cames on main entry door vision pane
+    for di, (u0, v0, u1, v1) in enumerate(((0.0, 0.2, 0.8, 1.0), (0.2, 0.0, 1.0, 0.8), (0.0, 0.8, 0.8, 0.0), (0.2, 1.0, 1.0, 0.2))):
+        yl_d = yd + (0.018 if di < 2 else 0.010)
+        xs_d, zs_d = -0.30 + u0 * 0.60, 2.35 + v0 * 0.58
+        xe_d, ze_d = -0.30 + u1 * 0.60, 2.35 + v1 * 0.58
+        dx_d, dz_d = xe_d - xs_d, ze_d - zs_d
+        ln_d = math.hypot(dx_d, dz_d) + 1e-6
+        nx_d, nz_d = -dz_d / ln_d * 0.005, dx_d / ln_d * 0.005
+        ext_b.add_quad_w(
+            frame_to_world("CORE", xs_d - nx_d, yl_d, zs_d - nz_d),
+            frame_to_world("CORE", xe_d - nx_d, yl_d, ze_d - nz_d),
+            frame_to_world("CORE", xe_d + nx_d, yl_d, ze_d + nz_d),
+            frame_to_world("CORE", xs_d + nx_d, yl_d, zs_d + nz_d),
+            "DUHME_Bronze_Dark",
+        )
     gls_b.add_quad_framed("CORE", [
-        (0.41, yd + 0.035, 2.38), (-0.41, yd + 0.035, 2.38),
-        (-0.41, yd + 0.035, 3.08), (0.41, yd + 0.035, 3.08)
+        (0.31, yd + 0.035, 2.34), (-0.31, yd + 0.035, 2.34),
+        (-0.31, yd + 0.035, 2.94), (0.31, yd + 0.035, 2.94)
     ], "DUHME_Glass_Leaded")
     # Interior white/oak reveal casing around entry portal
     int_b.add_box("CORE", -0.84, -0.79, V_SOUTH_HERO + 0.18, V_SOUTH_HERO + 0.36, Z_F1 + 0.01, 3.38, "DUHME_Wood_Tudor")
@@ -1474,18 +1795,22 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         # Flat top landing rail returning to wall (starts behind top post!)
         ext_b.add_box("CORE", rx - 0.024, rx + 0.024, V_SOUTH_HERO - 1.24, V_SOUTH_HERO - 0.04, Z_F1 + 0.84, Z_F1 + 0.885, "DUHME_Iron_Black")
 
-    # Low stone-curbed dark bark mulch beds w/ lush irregular juniper hedges & golden-yellow floral borders (purdue_duhme_sq.jpg!)
+    # Low stone-curbed dark bark mulch beds w/ lush low-spreading evergreen juniper hedges & natural perennial borders (sv_01, purdue_duhme_sq.jpg!)
     for (bx0, bx1, seed0) in ((-6.45, -2.42, 1), (2.42, 6.45, 7)):
         ext_b.add_box("CORE", bx0, bx1, V_SOUTH_HERO - 2.35, V_SOUTH_HERO - 0.06, 0.00, 0.14, "DUHME_Mulch")
         ext_b.add_box("CORE", bx0 - 0.08, bx1 + 0.08, V_SOUTH_HERO - 2.46, V_SOUTH_HERO - 2.36, 0.00, 0.24, "DUHME_Limestone")
         for k in range(5):
-            sx = bx0 + 0.42 + k * 0.80 + (0.06 if k % 2 else -0.04)
-            sy = V_SOUTH_HERO - 1.02 + (0.12 if k % 2 else -0.08)
-            rz = 0.62 + 0.14 * ((k + seed0) % 3)
-            add_organic_shrub(ext_b, "CORE", sx, sy, 0.14, 0.46, 0.44, rz, seed=seed0 + k)
-            # Varied golden-yellow perennial flowers cleanly spaced along curb (0 shrub-flower SAT!)
-            fx = bx0 + 0.38 + k * 0.82
-            ext_b.add_ellipsoid("CORE", fx, V_SOUTH_HERO - 1.96, 0.26, 0.32, 0.24, 0.19, "DUHME_Lavender", 8, 5)
+            sx = bx0 + 0.46 + k * 0.78 + (0.05 if k % 2 else -0.05)
+            sy = V_SOUTH_HERO - 1.15 + (0.14 if k % 2 else -0.10)
+            rz = 0.42 + 0.08 * ((k + seed0) % 3)
+            add_organic_shrub(ext_b, "CORE", sx, sy, 0.14, 0.62, 0.52, rz, seed=seed0 + k)
+            # Low spreading sage-green & subtle golden perennial foliage edging along curb (irregular overlapping sprigs, 0 boulder blobs!)
+            for sub_i in (-0.22, 0.20):
+                fx = sx + sub_i
+                fy = V_SOUTH_HERO - 1.88 + (0.12 if (k + (1 if sub_i > 0 else 0)) % 2 else -0.08)
+                ext_b.add_leafy_bush("CORE", fx, fy, 0.20, 0.30, 0.24, 0.15,
+                                     "DUHME_Lavender" if ((k + (1 if sub_i > 0 else 0)) % 2 == 0) else "DUHME_Shrub_Sage",
+                                     seed=seed0 * 3 + k * 2 + (1 if sub_i > 0 else 0), u_segs=7, v_segs=3)
 
     # =========================================================================
     # 4. FLANKING RECESSED SOUTH TRANSITION BAYS (u = -8.27..-6.50 & +6.50..+8.27, v = -13.005)
@@ -1494,14 +1819,15 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         xa, xb = (side * U_CORE_HALF, side * U_FLANK_OUT)
         x0, x1 = min(xa, xb), max(xa, xb)
         xm = 0.5 * (x0 + x1)
+        # Uniform F1/F2 window width (xm +- 0.44 -> ZERO 20 mm float32 sliver strips & ZERO SAT-1 overlaps!)
         flank_ops = [
             (xm - 0.44, xm + 0.44, 1.56, 3.92),  # F1 tall transomed single
-            (xm - 0.42, xm + 0.42, 5.20, 7.05),  # F2 tall single
+            (xm - 0.44, xm + 0.44, 5.20, 7.05),  # F2 tall single
             (xm - 0.34, xm + 0.34, 9.25, 10.02),  # F3 small square attic window
         ]
         add_two_leaf_wall_x(ext_b, int_b, "CORE", x0, x1, V_SOUTH_FLANK, -1.0, Z_B1, Z_EAVE, flank_ops)
         add_tudor_window_x(ext_b, int_b, gls_b, "CORE", xm - 0.44, xm + 0.44, V_SOUTH_FLANK, -1.0, 1.56, 3.92, cols=1, transom_h=0.58)
-        add_tudor_window_x(ext_b, int_b, gls_b, "CORE", xm - 0.42, xm + 0.42, V_SOUTH_FLANK, -1.0, 5.20, 7.05, cols=1)
+        add_tudor_window_x(ext_b, int_b, gls_b, "CORE", xm - 0.44, xm + 0.44, V_SOUTH_FLANK, -1.0, 5.20, 7.05, cols=1)
         add_tudor_window_x(ext_b, int_b, gls_b, "CORE", xm - 0.34, xm + 0.34, V_SOUTH_FLANK, -1.0, 9.25, 10.02, cols=1)
         ext_b.add_box("CORE", x0, x1, V_SOUTH_FLANK - 0.065, V_SOUTH_FLANK - 0.012, Z_WATER_B, Z_WATER_T, "DUHME_Limestone")
         # Return cheek connecting v=-13.322 to v=-13.005 strictly on exterior brick side + interior cream corner liner (0 raw brick indoors!)
@@ -1646,14 +1972,29 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
                 ext_b.add_box("NW", bx - 0.09, bx + 0.09, t1_b - 0.20, t1_b + 0.01, 1.59, 3.98, "DUHME_Limestone")
             ext_b.add_box("NW", -2.45, -2.24, t0_b, t0_b + 0.20, 1.59, 3.98, "DUHME_Limestone")
             ext_b.add_box("NW", 0.74, 0.95, t0_b, t0_b + 0.20, 1.59, 3.98, "DUHME_Limestone")
-            # Front 2 panes + 2 angled side panes (thin-sheet non-TIR glazing)
+            # Front 2 panes + 2 angled side panes w/ dark bronze casement sashes & limestone transom bars (matches sv_01 & sv_02!)
             for fx0, fx1 in ((-1.52, -0.84), (-0.66, 0.02)):
-                gls_b.add_quad_framed("NW", [(fx0, t1_b - 0.08, 1.62), (fx1, t1_b - 0.08, 1.62),
-                                             (fx1, t1_b - 0.08, 3.94), (fx0, t1_b - 0.08, 3.94)], "DUHME_Glass")
-            gls_b.add_quad_framed("NW", [(-2.26, t0_b + 0.12, 1.62), (-1.60, t1_b - 0.08, 1.62),
-                                         (-1.60, t1_b - 0.08, 3.94), (-2.26, t0_b + 0.12, 3.94)], "DUHME_Glass")
-            gls_b.add_quad_framed("NW", [(0.10, t1_b - 0.08, 1.62), (0.76, t0_b + 0.12, 1.62),
-                                         (0.76, t0_b + 0.12, 3.94), (0.10, t1_b - 0.08, 3.94)], "DUHME_Glass")
+                ext_b.add_box("NW", fx0, fx1, t1_b - 0.12, t1_b - 0.04, 1.59, 1.63, "DUHME_Bronze_Dark")
+                ext_b.add_box("NW", fx0, fx1, t1_b - 0.12, t1_b - 0.04, 3.94, 3.98, "DUHME_Bronze_Dark")
+                ext_b.add_box("NW", fx0, fx1, t1_b - 0.14, t1_b - 0.02, 3.30, 3.38, "DUHME_Limestone")  # stone transom bar!
+                gls_b.add_quad_framed("NW", [(fx0, t1_b - 0.08, 1.64), (fx1, t1_b - 0.08, 1.64),
+                                             (fx1, t1_b - 0.08, 3.29), (fx0, t1_b - 0.08, 3.29)], "DUHME_Glass")
+                gls_b.add_quad_framed("NW", [(fx0, t1_b - 0.08, 3.39), (fx1, t1_b - 0.08, 3.39),
+                                             (fx1, t1_b - 0.08, 3.93), (fx0, t1_b - 0.08, 3.93)], "DUHME_Glass")
+            for p_sa, p_sb in (((-2.24, t0_b + 0.12), (-1.62, t1_b - 0.08)), ((0.12, t1_b - 0.08), (0.74, t0_b + 0.12))):
+                # Transom bar along angled flank
+                va, vb = Vector(p_sa), Vector(p_sb)
+                td = (vb - va).normalized()
+                no = Vector((-td.y, td.x))
+                if no.y < 0:
+                    no = -no
+                pts_tr = [(va.x - no.x * 0.04, va.y - no.y * 0.04), (vb.x - no.x * 0.04, vb.y - no.y * 0.04),
+                          (vb.x + no.x * 0.05, vb.y + no.y * 0.05), (va.x + no.x * 0.05, va.y + no.y * 0.05)]
+                ext_b.add_prism("NW", pts_tr, 3.30, 3.38, "DUHME_Limestone")
+                gls_b.add_quad_framed("NW", [(p_sa[0], p_sa[1], 1.63), (p_sb[0], p_sb[1], 1.63),
+                                             (p_sb[0], p_sb[1], 3.29), (p_sa[0], p_sa[1], 3.29)], "DUHME_Glass")
+                gls_b.add_quad_framed("NW", [(p_sa[0], p_sa[1], 3.39), (p_sb[0], p_sb[1], 3.39),
+                                             (p_sb[0], p_sb[1], 3.93), (p_sa[0], p_sa[1], 3.93)], "DUHME_Glass")
             # Limestone frieze & standing-seam dark copper hip roof (Z = 3.99..4.98, sv_02!)
             ext_b.add_prism("NW", pts_bay, 3.99, 4.34, "DUHME_Limestone")
             # Sloped polygonal copper hip roof (6 strictly non-overlapping stepped tiers!)
@@ -1751,6 +2092,12 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         # Unbroken inner 135 deg miter corner pier (S_START..S_START+0.288) -> 100% watertight & 0 SAT!
         ext_b.add_box(wframe, S_START, S_START + 0.288, T_IN, T_IN + 0.20, Z_B1 + 0.028, Z_EAVE - 0.028, "DUHME_Brick")
         int_b.add_box(wframe, S_START + 0.04, S_START + 0.288, T_IN + 0.22, T_IN + T_EXT, Z_B1 + 0.028, Z_EAVE - 0.028, "DUHME_Wall_Cream")
+        # Interior cream plaster miter bridge sealing the 135 deg CORE-to-Wing inner corner (eliminates raw red brick sliver in int_01!)
+        sgn_m = -1.0 if wframe == "NW" else 1.0
+        int_b.add_prism("CORE", [
+            (sgn_m * 2.878, -0.342), (sgn_m * 3.148, -0.220),
+            (sgn_m * 3.055, -0.165), (sgn_m * 2.878, -0.224),
+        ], Z_B1 + 0.014, Z_CF3 - 0.014, "DUHME_Wall_Cream")
         add_two_leaf_wall_x(ext_b, int_b, wframe, S_START + 0.30, S_END_STEP, T_IN, -1.0, Z_B1 + 0.012, Z_EAVE - 0.012, in_ops, end_inset=0.24)
         for (sx0, sx1, za, zb, cols, th, q, bsm) in in_wins:
             add_tudor_window_x(ext_b, int_b, gls_b, wframe, sx0, sx1, T_IN, -1.0, za, zb,
@@ -1765,9 +2112,14 @@ def build_exterior(ext_b: UVBuilder, int_b: UVBuilder, gls_b: UVBuilder, grx_b: 
         ext_b.add_box(wframe, 21.64, 22.56, T_IN - 0.060, T_IN - 0.014, 13.71, 13.82, "DUHME_Limestone")
 
         # --- 6E. STEPPED WING-END PAVILION (s = 29.05 .. 33.36, narrowed width t = 2.89..14.34, sv_07!) ---
-        # Step-in return cheeks at s = 29.05 strictly BETWEEN main & stepped walls (0 Brick-Wall SAT!)
-        ext_b.add_box(wframe, S_END_STEP - 0.14, S_END_STEP - 0.008, T_IN + 0.212, T_END_IN - 0.012, Z_B1 + 0.012, Z_EAVE - 0.012, "DUHME_Brick")
-        ext_b.add_box(wframe, S_END_STEP - 0.14, S_END_STEP - 0.008, T_END_OUT + 0.012, T_OUT - 0.212, Z_B1 + 0.012, Z_EAVE - 0.012, "DUHME_Brick")
+        # Watertight step-in brick return cheeks overlapping perpendicularly behind stepped wall (seals SE/SW corner slit -> 0 seam, 0 SAT!)
+        ext_b.add_box(wframe, S_END_STEP - 0.14, S_END_STEP + 0.010, T_IN + 0.212, T_END_IN + 0.18, Z_B1 - 0.14, Z_EAVE - 0.012, "DUHME_Brick")
+        ext_b.add_box(wframe, S_END_STEP - 0.14, S_END_STEP + 0.010, T_END_OUT - 0.18, T_OUT - 0.212, Z_B1 - 0.14, Z_EAVE - 0.012, "DUHME_Brick")
+        # Interior cream plaster liners wrapping BOTH step-in return cheeks & inner edges cleanly (0 raw red brick in int_14 & int_18!)
+        int_b.add_box(wframe, S_END_STEP - 0.28, S_END_STEP - 0.155, T_IN + T_EXT + 0.014, T_END_IN + T_EXT, Z_B1 - 0.012, Z_CF3 - 0.012, "DUHME_Wall_Cream")
+        int_b.add_box(wframe, S_END_STEP - 0.28, S_END_STEP - 0.155, T_END_OUT - T_EXT, T_OUT - T_EXT - 0.014, Z_B1 - 0.012, Z_CF3 - 0.012, "DUHME_Wall_Cream")
+        int_b.add_box(wframe, S_END_STEP - 0.145, S_END_STEP + 0.008, T_END_IN + 0.194, T_END_IN + T_EXT, Z_B1 - 0.012, Z_CF3 - 0.012, "DUHME_Wall_Cream")
+        int_b.add_box(wframe, S_END_STEP - 0.145, S_END_STEP + 0.008, T_END_OUT - T_EXT, T_END_OUT - 0.194, Z_B1 - 0.012, Z_CF3 - 0.012, "DUHME_Wall_Cream")
         # Outer & inner side walls of stepped end pavilion (sv_07 far-left: F1 paired, F2 paired, F3 low horizontal paired!)
         for t_w, od in ((T_END_OUT, +1.0), (T_END_IN, -1.0)):
             ew_ops = [
@@ -2013,39 +2365,51 @@ def add_exit_sign(grx: UVBuilder, b: UVBuilder, frame: str, cx: float, cy: float
 
 
 def add_cased_door(b: UVBuilder, frame: str, c0: float, c1: float, t0: float, t1: float,
-                   z0: float, z1: float, axis: str = "X", ajar_deg: float = 22.0, mat: str = "DUHME_Wood_Oak"):
-    """Cased wooden interior doorway with walnut trim jambs & slightly ajar paneled door leaf w/ brass lever."""
+                   z0: float, z1: float, axis: str = "X", ajar_deg: float = 22.0,
+                   mat: str = "DUHME_Wood_Oak", swing_dir: float = 1.0, plaque_dir: float = 0.0):
+    """Cased wooden interior doorway w/ walnut jambs, inward-swinging leaf, dual brass levers & optional room plaque."""
     jt = 0.038
+    sd = 1.0 if swing_dir >= 0.0 else -1.0
     if axis == "X":
-        b.add_box(frame, c0, c0 + jt, t0 - 0.012, t1 + 0.012, z0, z1 - jt - 0.008, "DUHME_Wood_Walnut")
-        b.add_box(frame, c1 - jt, c1, t0 - 0.012, t1 + 0.012, z0, z1 - jt - 0.008, "DUHME_Wood_Walnut")
-        b.add_box(frame, c0, c1, t0 - 0.012, t1 + 0.012, z1 - jt, z1 + 0.024, "DUHME_Wood_Walnut")
-        # Ajar leaf hinged at (c0 + jt + 0.01, tm)
-        dw = (c1 - c0) - 2 * jt - 0.02
+        b.add_box(frame, c0, c0 + jt, t0 - 0.012, t1 + 0.012, z0, z1 - jt - 0.004, "DUHME_Wood_Walnut")
+        b.add_box(frame, c1 - jt, c1, t0 - 0.012, t1 + 0.012, z0, z1 - jt - 0.004, "DUHME_Wood_Walnut")
+        b.add_box(frame, c0, c1, t0 - 0.012, t1 + 0.012, z1 - jt, z1 + 0.028, "DUHME_Wood_Walnut")
+        # Ajar leaf swinging strictly along sd * Y (inward into room -> ZERO egress corridor obstruction & ZERO top light slit!)
+        dw = (c1 - c0) - 2 * jt - 0.014
         tm = 0.5 * (t0 + t1)
         rad = math.radians(ajar_deg)
-        hx, hy = c0 + jt + 0.01, tm
-        ex, ey = hx + dw * math.cos(rad), hy + dw * math.sin(rad)
-        nx, ny = -0.022 * math.sin(rad), 0.022 * math.cos(rad)
+        hx, hy = c0 + jt + 0.007, tm
+        dx, dy = math.cos(rad), sd * math.sin(rad)
+        ex, ey = hx + dw * dx, hy + dw * dy
+        nx, ny = -0.022 * dy, 0.022 * dx
         b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
-                    z0 + 0.012, z1 - jt - 0.010, mat)
-        # Brass door lever
-        lx, ly = hx + (dw - 0.12) * math.cos(rad), hy + (dw - 0.12) * math.sin(rad)
-        b.add_cyl(frame, lx, ly, z0 + 0.96, z0 + 1.02, 0.035, 0.035, 8, "DUHME_Brass")
+                    z0 + 0.008, z1 - jt - 0.003, mat)
+        # Dual brass levers cleanly proud of both leaf faces (0 Door-Brass SAT!)
+        lx, ly = hx + (dw - 0.12) * dx, hy + (dw - 0.12) * dy
+        for lsgn in (-1.0, 1.0):
+            b.add_cyl(frame, lx + lsgn * 1.9 * nx, ly + lsgn * 1.9 * ny, z0 + 0.96, z0 + 1.02, 0.016, 0.016, 8, "DUHME_Brass")
+        if plaque_dir != 0.0:
+            py0, py1 = (t1 + 0.014, t1 + 0.028) if plaque_dir > 0 else (t0 - 0.028, t0 - 0.014)
+            b.add_box(frame, c1 + 0.06, c1 + 0.22, py0, py1, z0 + 1.48, z0 + 1.62, "DUHME_Brass")
     else:
-        b.add_box(frame, t0 - 0.012, t1 + 0.012, c0, c0 + jt, z0, z1 - jt - 0.008, "DUHME_Wood_Walnut")
-        b.add_box(frame, t0 - 0.012, t1 + 0.012, c1 - jt, c1, z0, z1 - jt - 0.008, "DUHME_Wood_Walnut")
-        b.add_box(frame, t0 - 0.012, t1 + 0.012, c0, c1, z1 - jt, z1 + 0.024, "DUHME_Wood_Walnut")
-        dw = (c1 - c0) - 2 * jt - 0.02
+        b.add_box(frame, t0 - 0.012, t1 + 0.012, c0, c0 + jt, z0, z1 - jt - 0.004, "DUHME_Wood_Walnut")
+        b.add_box(frame, t0 - 0.012, t1 + 0.012, c1 - jt, c1, z0, z1 - jt - 0.004, "DUHME_Wood_Walnut")
+        b.add_box(frame, t0 - 0.012, t1 + 0.012, c0, c1, z1 - jt, z1 + 0.028, "DUHME_Wood_Walnut")
+        dw = (c1 - c0) - 2 * jt - 0.014
         tm = 0.5 * (t0 + t1)
         rad = math.radians(ajar_deg)
-        hx, hy = tm, c0 + jt + 0.01
-        ex, ey = hx + dw * math.sin(rad), hy + dw * math.cos(rad)
-        nx, ny = 0.022 * math.cos(rad), -0.022 * math.sin(rad)
+        hx, hy = tm, c0 + jt + 0.007
+        dx, dy = sd * math.sin(rad), math.cos(rad)
+        ex, ey = hx + dw * dx, hy + dw * dy
+        nx, ny = 0.022 * dy, -0.022 * dx
         b.add_prism(frame, [(hx - nx, hy - ny), (ex - nx, ey - ny), (ex + nx, ey + ny), (hx + nx, hy + ny)],
-                    z0 + 0.012, z1 - jt - 0.010, mat)
-        lx, ly = hx + (dw - 0.12) * math.sin(rad), hy + (dw - 0.12) * math.cos(rad)
-        b.add_cyl(frame, lx, ly, z0 + 0.96, z0 + 1.02, 0.035, 0.035, 8, "DUHME_Brass")
+                    z0 + 0.008, z1 - jt - 0.003, mat)
+        lx, ly = hx + (dw - 0.12) * dx, hy + (dw - 0.12) * dy
+        for lsgn in (-1.0, 1.0):
+            b.add_cyl(frame, lx + lsgn * 1.9 * nx, ly + lsgn * 1.9 * ny, z0 + 0.96, z0 + 1.02, 0.016, 0.016, 8, "DUHME_Brass")
+        if plaque_dir != 0.0:
+            px0, px1 = (t1 + 0.014, t1 + 0.028) if plaque_dir > 0 else (t0 - 0.028, t0 - 0.014)
+            b.add_box(frame, px0, px1, c1 + 0.06, c1 + 0.22, z0 + 1.48, z0 + 1.62, "DUHME_Brass")
 
 
 def add_elevator_portal(b: UVBuilder, frame: str, xc: float, y_wall: float, out_dir: float, z0: float):
@@ -2078,12 +2442,18 @@ def add_elevator_portal(b: UVBuilder, frame: str, xc: float, y_wall: float, out_
 
 def add_beveled_sofa(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, width: float,
                      facing: str, base_mat: str = "DUHME_Tex_Floral", seat_mat: str = "DUHME_Fabric_Cream",
-                     pillow_mat: str = "DUHME_Fabric_Crimson"):
-    """Tailored modern/Tudor sofa w/ tapered legs, beveled rectangular cushions & throw pillows (0 SAT!)."""
+                     pillow_mat: str = "DUHME_Fabric_Crimson", pillows: bool = True):
+    """Tailored modern/Tudor sofa w/ steel legs, seamless chamfered cushions & tailored square throw pillows (0 SAT!)."""
     depth = 0.88
     def bev_cush(x0, x1, y0, y1, za, zb, cm):
-        b.add_box(frame, x0, x1, y0, y1, za, zb - 0.028, cm)
-        b.add_box(frame, x0 + 0.020, x1 - 0.020, y0 + 0.020, y1 - 0.020, zb - 0.020, zb, cm)
+        b.add_chamfer_box(frame, x0, x1, y0, y1, za, zb, cm, ch=0.026)
+
+    def add_sq_pillow(px, py, pz, w_p, t_p, h_p, axis_p, pm):
+        # Soft chamfered throw pillow tucked snugly against sofa backrest (0 hard slab edges, 0 SAT!)
+        if axis_p == "X":
+            b.add_chamfer_box(frame, px - 0.5 * w_p, px + 0.5 * w_p, py - 0.5 * t_p, py + 0.5 * t_p, pz, pz + h_p, pm, ch=0.028)
+        else:
+            b.add_chamfer_box(frame, px - 0.5 * t_p, px + 0.5 * t_p, py - 0.5 * w_p, py + 0.5 * w_p, pz, pz + h_p, pm, ch=0.028)
 
     if facing in ("+Y", "-Y"):
         x0, x1 = cx - 0.5 * width, cx + 0.5 * width
@@ -2094,14 +2464,14 @@ def add_beveled_sofa(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, 
                 b.add_box(frame, lx, lx + 0.05, ly, ly + 0.05, z0 + 0.008, z0 + 0.14, "DUHME_Steel_Brushed")
         # Platform base
         b.add_box(frame, x0, x1, y0, y1, z0 + 0.146, z0 + 0.28, "DUHME_Wood_Walnut")
-        # Armrests
-        b.add_box(frame, x0, x0 + 0.18, y0, y1, z0 + 0.288, z0 + 0.62, base_mat)
-        b.add_box(frame, x1 - 0.18, x1, y0, y1, z0 + 0.288, z0 + 0.62, base_mat)
+        # Armrests (softly chamfered top!)
+        b.add_chamfer_box(frame, x0, x0 + 0.18, y0, y1, z0 + 0.288, z0 + 0.62, base_mat, ch=0.020)
+        b.add_chamfer_box(frame, x1 - 0.18, x1, y0, y1, z0 + 0.288, z0 + 0.62, base_mat, ch=0.020)
         # Backrest
-        by0, by1 = (y0, y0 + 0.22) if facing == "+Y" else (y1 - 0.22, y1)
-        sy0, sy1 = (y0 + 0.23, y1 - 0.02) if facing == "+Y" else (y0 + 0.02, y1 - 0.23)
-        b.add_box(frame, x0 + 0.19, x1 - 0.19, by0, by1, z0 + 0.288, z0 + 0.84, base_mat)
-        # Segmented seat & back cushions
+        by0, by1 = (y0, y0 + 0.20) if facing == "+Y" else (y1 - 0.20, y1)
+        sy0, sy1 = (y0 + 0.21, y1 - 0.02) if facing == "+Y" else (y0 + 0.02, y1 - 0.21)
+        b.add_chamfer_box(frame, x0 + 0.19, x1 - 0.19, by0, by1, z0 + 0.288, z0 + 0.80, base_mat, ch=0.020)
+        # Segmented chamfered seat & back cushions (strictly disjoint, ZERO floating strips!)
         n_c = max(1, int(round((width - 0.38) / 0.65)))
         cw = (width - 0.38 - (n_c - 1) * 0.016) / n_c
         for k in range(n_c):
@@ -2109,12 +2479,12 @@ def add_beveled_sofa(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, 
             cb = ca + cw
             bev_cush(ca, cb, sy0, sy1, z0 + 0.288, z0 + 0.45, seat_mat)
             bby0, bby1 = (by1 + 0.01, by1 + 0.15) if facing == "+Y" else (by0 - 0.15, by0 - 0.01)
-            bev_cush(ca + 0.01, cb - 0.01, bby0, bby1, z0 + 0.46, z0 + 0.86, base_mat)
-        # Accent throw pillows at ends
-        if width >= 1.5:
-            py0, py1 = (by1 + 0.16, by1 + 0.29) if facing == "+Y" else (by0 - 0.29, by0 - 0.16)
-            bev_cush(x0 + 0.21, x0 + 0.45, py0, py1, z0 + 0.46, z0 + 0.72, pillow_mat)
-            bev_cush(x1 - 0.45, x1 - 0.21, py0, py1, z0 + 0.46, z0 + 0.72, pillow_mat)
+            bev_cush(ca + 0.008, cb - 0.008, bby0, bby1, z0 + 0.46, z0 + 0.84, base_mat)
+        # Soft chamfered throw pillows tucked snugly against backrest corners (when enabled)
+        if pillows and width >= 1.5:
+            pyc = (by1 + 0.215) if facing == "+Y" else (by0 - 0.215)
+            add_sq_pillow(x0 + 0.34, pyc, z0 + 0.460, 0.26, 0.10, 0.23, "X", pillow_mat)
+            add_sq_pillow(x1 - 0.34, pyc, z0 + 0.460, 0.26, 0.10, 0.23, "X", pillow_mat)
     else:
         y0, y1 = cy - 0.5 * width, cy + 0.5 * width
         x0, x1 = cx - 0.5 * depth, cx + 0.5 * depth
@@ -2122,11 +2492,11 @@ def add_beveled_sofa(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, 
             for ly in (y0 + 0.06, y1 - 0.11):
                 b.add_box(frame, lx, lx + 0.05, ly, ly + 0.05, z0 + 0.008, z0 + 0.14, "DUHME_Steel_Brushed")
         b.add_box(frame, x0, x1, y0, y1, z0 + 0.146, z0 + 0.28, "DUHME_Wood_Walnut")
-        b.add_box(frame, x0, x1, y0, y0 + 0.18, z0 + 0.288, z0 + 0.62, base_mat)
-        b.add_box(frame, x0, x1, y1 - 0.18, y1, z0 + 0.288, z0 + 0.62, base_mat)
-        bx0, bx1 = (x0, x0 + 0.22) if facing == "+X" else (x1 - 0.22, x1)
-        sx0, sx1 = (x0 + 0.23, x1 - 0.02) if facing == "+X" else (x0 + 0.02, x1 - 0.23)
-        b.add_box(frame, bx0, bx1, y0 + 0.19, y1 - 0.19, z0 + 0.288, z0 + 0.84, base_mat)
+        b.add_chamfer_box(frame, x0, x1, y0, y0 + 0.18, z0 + 0.288, z0 + 0.62, base_mat, ch=0.020)
+        b.add_chamfer_box(frame, x0, x1, y1 - 0.18, y1, z0 + 0.288, z0 + 0.62, base_mat, ch=0.020)
+        bx0, bx1 = (x0, x0 + 0.20) if facing == "+X" else (x1 - 0.20, x1)
+        sx0, sx1 = (x0 + 0.21, x1 - 0.02) if facing == "+X" else (x0 + 0.02, x1 - 0.21)
+        b.add_chamfer_box(frame, bx0, bx1, y0 + 0.19, y1 - 0.19, z0 + 0.288, z0 + 0.80, base_mat, ch=0.020)
         n_c = max(1, int(round((width - 0.38) / 0.65)))
         cw = (width - 0.38 - (n_c - 1) * 0.016) / n_c
         for k in range(n_c):
@@ -2134,11 +2504,11 @@ def add_beveled_sofa(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, 
             cb = ca + cw
             bev_cush(sx0, sx1, ca, cb, z0 + 0.288, z0 + 0.45, seat_mat)
             bbx0, bbx1 = (bx1 + 0.01, bx1 + 0.15) if facing == "+X" else (bx0 - 0.15, bx0 - 0.01)
-            bev_cush(bbx0, bbx1, ca + 0.01, cb - 0.01, z0 + 0.46, z0 + 0.86, base_mat)
-        if width >= 1.5:
-            px0, px1 = (bx1 + 0.16, bx1 + 0.29) if facing == "+X" else (bx0 - 0.29, bx0 - 0.16)
-            bev_cush(px0, px1, y0 + 0.21, y0 + 0.45, z0 + 0.46, z0 + 0.72, pillow_mat)
-            bev_cush(px0, px1, y1 - 0.45, y1 - 0.21, z0 + 0.46, z0 + 0.72, pillow_mat)
+            bev_cush(bbx0, bbx1, ca + 0.008, cb - 0.008, z0 + 0.46, z0 + 0.84, base_mat)
+        if pillows and width >= 1.5:
+            pxc = (bx1 + 0.215) if facing == "+X" else (bx0 - 0.215)
+            add_sq_pillow(pxc, y0 + 0.34, z0 + 0.460, 0.26, 0.10, 0.23, "Y", pillow_mat)
+            add_sq_pillow(pxc, y1 - 0.34, z0 + 0.460, 0.26, 0.10, 0.23, "Y", pillow_mat)
 
 
 def add_ottoman(b: UVBuilder, frame: str, cx: float, cy: float, z0: float, sx: float = 0.85, sy: float = 0.65):
@@ -2272,8 +2642,19 @@ def add_community_bath(b: UVBuilder, gls: UVBuilder, coll, root, frame: str,
     b.add_box(frame, x0 + 0.04, x1 - 0.04, y1 - 0.032, y1 - 0.01, z0 + 0.024, z0 + wt, "DUHME_Tile_Subway")
     # Vanity along x0 wall (x0+0.04 .. x0+0.62, y0+0.35 .. y1-0.35)
     vy0, vy1 = y0 + 0.35, min(y1 - 0.35, y0 + 2.85)
-    # Lower oak cabinet stops cleanly BELOW recessed porcelain sink bowls (z0 + 0.64) -> true hollow 3D basins!
+    # Lower oak cabinet stops cleanly BELOW recessed porcelain sink bowls (z0 + 0.64) + seamless upper front/end apron fascia (z0 + 0.648..0.792)!
     b.add_box(frame, x0 + 0.045, x0 + 0.58, vy0, vy1, z0 + 0.024, z0 + 0.64, "DUHME_Wood_Oak")
+    b.add_box(frame, x0 + 0.505, x0 + 0.58, vy0, vy1, z0 + 0.648, z0 + 0.792, "DUHME_Wood_Oak")
+    b.add_box(frame, x0 + 0.045, x0 + 0.495, vy0, vy0 + 0.04, z0 + 0.648, z0 + 0.792, "DUHME_Wood_Oak")
+    b.add_box(frame, x0 + 0.045, x0 + 0.495, vy1 - 0.04, vy1, z0 + 0.648, z0 + 0.792, "DUHME_Wood_Oak")
+    n_dr = 4 if (vy1 - vy0) > 1.7 else 2
+    dr_w = (vy1 - vy0 - 0.08 - (n_dr - 1) * 0.03) / n_dr
+    for di in range(n_dr):
+        da = vy0 + 0.04 + di * (dr_w + 0.03)
+        db = da + dr_w
+        b.add_box(frame, x0 + 0.588, x0 + 0.606, da, db, z0 + 0.08, z0 + 0.58, "DUHME_Wood_Walnut")
+        py_pull = db - 0.06 if (di % 2 == 0) else da + 0.06
+        b.add_box(frame, x0 + 0.614, x0 + 0.630, py_pull - 0.012, py_pull + 0.012, z0 + 0.36, z0 + 0.52, "DUHME_Chrome")
     # Granite countertop punched with 2 sink openings!
     sy_mids = [vy0 + 0.55, vy1 - 0.55] if (vy1 - vy0) > 1.7 else [0.5 * (vy0 + vy1)]
     # Top granite frame strips around recessed white porcelain sinks (z0 + 0.80 .. z0 + 0.85)
@@ -2302,47 +2683,68 @@ def add_community_bath(b: UVBuilder, gls: UVBuilder, coll, root, frame: str,
     # Paper-towel dispenser & stainless waste bin
     b.add_box(frame, x0 + 0.04, x0 + 0.16, vy1 + 0.08, vy1 + 0.32, z0 + 1.24, z0 + 1.62, "DUHME_Steel_Brushed")
     b.add_box(frame, x0 + 0.06, x0 + 0.38, vy1 + 0.06, vy1 + 0.36, z0 + 0.024, z0 + 0.56, "DUHME_Steel_Brushed")
-    # 2 Grounded Floor-Pilastered Toilet Stalls along x1 wall (one door ajar showing sculpted porcelain toilet!)
-    for si, sy in enumerate((y0 + 0.65, y0 + 1.75)):
-        if sy + 0.52 > y1 - 0.15:
-            break
-        # Floor-anchored pilasters & divider panel (divider stops flush behind pilaster -> 0 Stall-Stall SAT!)
-        b.add_box(frame, x1 - 1.250, x1 - 0.04, sy - 0.51, sy - 0.47, z0 + 0.24, z0 + 1.98, "DUHME_Stall_Slate")
-        b.add_box(frame, x1 - 1.38, x1 - 1.26, sy - 0.52, sy - 0.46, z0 + 0.024, z0 + 2.06, "DUHME_Stall_Slate")
-        # Door (first ajar 36 deg inward, second closed w/ chrome latch)
-        if si == 0:
-            b.add_prism(frame, [(x1 - 1.32, sy - 0.42), (x1 - 0.84, sy + 0.06), (x1 - 0.87, sy + 0.09), (x1 - 1.35, sy - 0.39)],
-                        z0 + 0.26, z0 + 1.96, "DUHME_Stall_Slate")
-        else:
-            b.add_box(frame, x1 - 1.35, x1 - 1.30, sy - 0.42, sy + 0.40, z0 + 0.26, z0 + 1.96, "DUHME_Stall_Slate")
-        # Sculpted porcelain toilet (base pedestal, bowl, tank, chrome flush handle)
-        b.add_cyl(frame, x1 - 0.48, sy, z0 + 0.024, z0 + 0.38, 0.14, 0.18, 10, "DUHME_Porcelain")
-        b.add_ellipsoid(frame, x1 - 0.50, sy, z0 + 0.40, 0.22, 0.18, 0.06, "DUHME_Porcelain", 10, 6)
-        b.add_box(frame, x1 - 0.24, x1 - 0.06, sy - 0.20, sy + 0.20, z0 + 0.42, z0 + 0.82, "DUHME_Porcelain")
-        b.add_cyl(frame, x1 - 0.25, sy + 0.16, z0 + 0.74, z0 + 0.78, 0.015, 0.015, 6, "DUHME_Chrome")
+    # 2 COMPLETELY ENCLOSED 3-Sided Floor-Pilastered Toilet Stalls along x1 wall (ZERO exposed/open toilets!)
+    stall_divs = [y0 + 0.18, y0 + 1.22, y0 + 2.26]
+    if stall_divs[-1] <= y1 - 0.12:
+        for yd in stall_divs:
+            # Full-depth side divider panel + floor-anchored front pilaster (divider stops 12 mm behind pilaster -> 0 SAT!)
+            b.add_box(frame, x1 - 1.248, x1 - 0.04, yd - 0.020, yd + 0.020, z0 + 0.24, z0 + 1.98, "DUHME_Stall_Slate")
+            b.add_box(frame, x1 - 1.38, x1 - 1.26, yd - 0.030, yd + 0.030, z0 + 0.024, z0 + 2.06, "DUHME_Stall_Slate")
+        # Continuous brushed-chrome overhead headrail tying all 3 pilasters together
+        b.add_box(frame, x1 - 1.36, x1 - 1.28, stall_divs[0] - 0.02, stall_divs[-1] + 0.02, z0 + 2.068, z0 + 2.11, "DUHME_Chrome")
+        # Stall 1 Door (CLOSED w/ chrome slide-latch) & Stall 2 Door (AJAR 34 deg inward showing connected porcelain toilet!)
+        b.add_box(frame, x1 - 1.345, x1 - 1.295, stall_divs[0] + 0.045, stall_divs[1] - 0.045, z0 + 0.26, z0 + 1.96, "DUHME_Stall_Slate")
+        b.add_box(frame, x1 - 1.372, x1 - 1.352, stall_divs[1] - 0.14, stall_divs[1] - 0.06, z0 + 1.04, z0 + 1.10, "DUHME_Chrome")
+        # Stall 2 Door hinged at (x1 - 1.32, stall_divs[1] + 0.045), ajar 34 deg inward into Stall 2
+        d2_w = (stall_divs[2] - stall_divs[1]) - 0.09
+        rad2 = math.radians(34.0)
+        hx2, hy2 = x1 - 1.32, stall_divs[1] + 0.045
+        ex2, ey2 = hx2 + d2_w * math.sin(rad2), hy2 + d2_w * math.cos(rad2)
+        nx2, ny2 = 0.022 * math.cos(rad2), -0.022 * math.sin(rad2)
+        b.add_prism(frame, [(hx2 - nx2, hy2 - ny2), (ex2 - nx2, ey2 - ny2), (ex2 + nx2, ey2 + ny2), (hx2 + nx2, hy2 + ny2)],
+                    z0 + 0.26, z0 + 1.96, "DUHME_Stall_Slate")
+        # 2 Connected 2-Piece Sculpted Porcelain Toilets (solid rear deck bridging bowl & tank -> ZERO floating tank gap!) + TP dispensers!
+        for si in range(2):
+            sy = 0.5 * (stall_divs[si] + stall_divs[si + 1])
+            b.add_cyl(frame, x1 - 0.46, sy, z0 + 0.024, z0 + 0.38, 0.14, 0.18, 12, "DUHME_Porcelain")
+            b.add_box(frame, x1 - 0.44, x1 - 0.06, sy - 0.15, sy + 0.15, z0 + 0.30, z0 + 0.415, "DUHME_Porcelain")  # connected deck!
+            b.add_ellipsoid(frame, x1 - 0.50, sy, z0 + 0.41, 0.22, 0.18, 0.055, "DUHME_Porcelain", 12, 6)
+            b.add_box(frame, x1 - 0.25, x1 - 0.06, sy - 0.20, sy + 0.20, z0 + 0.422, z0 + 0.83, "DUHME_Porcelain")
+            b.add_box(frame, x1 - 0.26, x1 - 0.055, sy - 0.21, sy + 0.21, z0 + 0.836, z0 + 0.868, "DUHME_Porcelain")  # tank lid
+            b.add_cyl(frame, x1 - 0.265, sy + 0.16, z0 + 0.74, z0 + 0.78, 0.015, 0.015, 6, "DUHME_Chrome")
+            # Wall-mounted chrome TP dispenser on stall south divider
+            b.add_box(frame, x1 - 0.62, x1 - 0.44, stall_divs[si] + 0.028, stall_divs[si] + 0.12, z0 + 0.64, z0 + 0.76, "DUHME_Steel_Brushed")
     # Walk-in shower stall at far end (y1 - 1.15 .. y1 - 0.05) w/ chrome showerhead, pipe arm & mixing valve
     if y1 - y0 > 3.2:
         b.add_box(frame, x1 - 1.38, x1 - 0.04, y1 - 1.18, y1 - 1.14, z0 + 0.024, z0 + 2.08, "DUHME_Stall_Slate")
         b.add_cyl(frame, x1 - 0.14, y1 - 0.62, z0 + 1.15, z0 + 1.24, 0.055, 0.055, 10, "DUHME_Chrome")
         b.add_box(frame, x1 - 0.28, x1 - 0.05, y1 - 0.64, y1 - 0.60, z0 + 1.98, z0 + 2.02, "DUHME_Chrome")
         b.add_cyl(frame, x1 - 0.28, y1 - 0.62, z0 + 1.88, z0 + 1.98, 0.06, 0.02, 10, "DUHME_Chrome")
-    # Overhead troffer & native invisible AREA light
+    # Overhead troffer + 2 circular recessed ceiling downlight cans & native invisible AREA light
     xm, ym = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
     add_ceiling_troffer(b, frame, xm, ym, zc, 0.65, 0.65)
+    for dy_c in (-1.15, 1.15):
+        if y0 + 0.45 < ym + dy_c < y1 - 0.45:
+            b.add_cyl(frame, xm, ym + dy_c, zc - 0.028, zc - 0.008, 0.11, 0.11, 14, "DUHME_Trim_White")
+            b.add_cyl(frame, xm, ym + dy_c, zc - 0.038, zc - 0.030, 0.082, 0.082, 14, "DUHME_Lamp_Warm")
     add_fixture_light(coll, root, f"L_Bath_{tag}", frame, xm, ym, zc - 0.14, 1.2, 1.2, 180.0)
 
 
 def add_switchback_stair(b: UVBuilder, frame: str, x0: float, x1: float, y0: float, y1: float,
                          z_bot: float, z_top: float, is_top_floor: bool = False):
-    """Grounded switchback staircase w/ solid waist slabs, oak treads, steel stringers & continuous guardrails (0 SAT!)."""
+    """Grounded switchback staircase w/ solid floor & mid landings, oak treads, steel stringers & grounded guardrails (0 SAT!)."""
     xm = 0.5 * (x0 + x1)
     zm = 0.5 * (z_bot + z_top)
     # Mid landing at y1 end (y1 - 1.15 .. y1 - 0.04)
     ly0 = y1 - 1.15
     b.add_box(frame, x0 + 0.04, x1 - 0.04, ly0, y1 - 0.04, zm - 0.14, zm, "DUHME_Floor_Terrazzo")
-    # Flight 1 (up from y0+0.90 to ly0 on left half x0+0.04..xm-0.06)
+    # Flight 1 (up from y0+0.85 to ly0 on left half x0+0.05..xm-0.06)
     n_s = 8
     fy0 = y0 + 0.85
+    # Solid top-of-flight floor landing slab bridging doorway (y0+0.02) to Flight 2 arrival (fy0) -> ZERO floating balusters!
+    b.add_box(frame, x0 + 0.02, xm - 0.052, y0 + 0.02, fy0 + 0.04, z_top - 0.14, z_top, "DUHME_Floor_Terrazzo")
+    b.add_box(frame, xm + 0.052, x1 - 0.02, y0 + 0.02, fy0 - 0.008, z_top - 0.14, z_top, "DUHME_Floor_Terrazzo")
+    b.add_box(frame, xm - 0.044, xm + 0.044, y0 + 0.02, fy0 - 0.052, z_top - 0.14, z_top, "DUHME_Floor_Terrazzo")
     run = ly0 - fy0
     for i in range(n_s):
         ya = fy0 + run * i / n_s
@@ -2350,7 +2752,7 @@ def add_switchback_stair(b: UVBuilder, frame: str, x0: float, x1: float, y0: flo
         za = z_bot + (zm - z_bot) * i / n_s
         zb = z_bot + (zm - z_bot) * (i + 1) / n_s
         b.add_box(frame, x0 + 0.05, xm - 0.06, ya, yb, max(z_bot + 0.008, za - 0.14), zb, "DUHME_Wood_Oak")
-    # Flight 2 (up from ly0 back to fy0 on right half xm+0.06..x1-0.04)
+    # Flight 2 (up from ly0 back to fy0 on right half xm+0.06..x1-0.05)
     for i in range(n_s):
         ya = ly0 - run * (i + 1) / n_s
         yb = ly0 - run * i / n_s - 0.004
@@ -2360,10 +2762,10 @@ def add_switchback_stair(b: UVBuilder, frame: str, x0: float, x1: float, y0: flo
     # Grounded steel center newel posts (per-floor cleanly non-overlapping vertically!)
     b.add_box(frame, xm - 0.04, xm + 0.04, fy0 - 0.04, fy0 + 0.04, z_bot + 0.012, z_top - 0.012, "DUHME_Iron_Black")
     b.add_box(frame, xm - 0.04, xm + 0.04, ly0 - 0.04, ly0 + 0.04, z_bot + 0.012, z_top - 0.012, "DUHME_Iron_Black")
-    # Continuous sloped diagonal walnut wall handrails along both outer stair walls (sleek 8-vertex prisms -> 0 stepped blocks!)
+    # Continuous sloped diagonal walnut wall handrails strictly inset 0.06 m from landing edges (zero drywall clipping!)
     for (hx0, hx1, ya, yb, za, zb) in (
-        (x0 + 0.045, x0 + 0.095, fy0, ly0, z_bot + 0.88, zm + 0.88),
-        (x1 - 0.095, x1 - 0.045, ly0, fy0, zm + 0.88, z_top + 0.88),
+        (x0 + 0.045, x0 + 0.095, fy0 + 0.06, ly0 - 0.06, z_bot + 0.90, zm + 0.86),
+        (x1 - 0.095, x1 - 0.045, ly0 - 0.06, fy0 + 0.06, zm + 0.90, z_top + 0.86),
     ):
         p00 = frame_to_world(frame, hx0, ya, za)
         p10 = frame_to_world(frame, hx1, ya, za)
@@ -2379,13 +2781,22 @@ def add_switchback_stair(b: UVBuilder, frame: str, x0: float, x1: float, y0: flo
                 b.add_quad_w(f4[0], f4[3], f4[2], f4[1], "DUHME_Wood_Walnut")
             else:
                 b.add_quad_w(f4[0], f4[1], f4[2], f4[3], "DUHME_Wood_Walnut")
-    # Top-floor continuous safety guardrail spanning from x0 wall to center newel (zero unguarded drop-off!)
+    # Wall-mount black iron brackets anchoring the sloped walnut handrails cleanly to the stairwell drywall!
+    for br_f in (0.25, 0.75):
+        by_l = fy0 + 0.06 + br_f * (ly0 - fy0 - 0.12)
+        bz_l = z_bot + 0.90 + br_f * (zm - z_bot - 0.04)
+        b.add_box(frame, x0 + 0.012, x0 + 0.075, by_l - 0.015, by_l + 0.015, bz_l - 0.05, bz_l - 0.008, "DUHME_Iron_Black")
+        by_r = ly0 - 0.06 + br_f * (fy0 - ly0 + 0.12)
+        bz_r = zm + 0.90 + br_f * (z_top - zm - 0.04)
+        b.add_box(frame, x1 - 0.075, x1 - 0.012, by_r - 0.015, by_r + 0.015, bz_r - 0.05, bz_r - 0.008, "DUHME_Iron_Black")
+    # Top-floor continuous safety guardrail grounded into solid terrazzo landing & steel bottom shoe rail!
     if is_top_floor:
         b.add_box(frame, xm - 0.04, xm + 0.04, fy0 - 0.04, fy0 + 0.04, z_top + 0.012, z_top + 0.96, "DUHME_Iron_Black")
+        b.add_box(frame, x0 + 0.04, xm - 0.05, fy0 - 0.036, fy0 + 0.036, z_top + 0.008, z_top + 0.052, "DUHME_Iron_Black")  # bottom shoe rail
         b.add_box(frame, x0 + 0.04, xm - 0.05, fy0 - 0.04, fy0 + 0.04, z_top + 0.92, z_top + 0.98, "DUHME_Wood_Walnut")
         for bi in range(5):
             bx = x0 + 0.18 + bi * (xm - x0 - 0.30) / 4.0
-            b.add_box(frame, bx - 0.015, bx + 0.015, fy0 - 0.015, fy0 + 0.015, z_top + 0.012, z_top + 0.912, "DUHME_Iron_Black")
+            b.add_box(frame, bx - 0.015, bx + 0.015, fy0 - 0.015, fy0 + 0.015, z_top + 0.060, z_top + 0.912, "DUHME_Iron_Black")
 
 
 # ---------------------------------------------------------------------------
@@ -2457,12 +2868,13 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
         for wframe in ("NW", "NE"):
             sgn = -1.0 if wframe == "NW" else 1.0
             if lv_name == "F4":
-                # F4 Attic wings start at s = 2.12 inside 42.5-deg roof clearance: t = 5.20 .. 11.88!
-                int_b.add_box(wframe, 2.12, S_END_STEP - 0.02, 5.20, 11.88, zf - fl_th, zf, "DUHME_Floor_Oak")
-                int_b.add_box(wframe, 2.12, S_END_STEP - 0.02, 5.20, 11.88, zc, zc + cl_th, "DUHME_Ceil_White")
-                int_b.add_box(wframe, 2.12, S_END_STEP - 0.02, 5.04, 5.19, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
-                int_b.add_box(wframe, 2.12, S_END_STEP - 0.02, 11.89, 12.04, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
-                int_b.add_box(wframe, S_END_STEP - 0.18, S_END_STEP - 0.02, 5.20, 11.88, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
+                # F4 Attic wings start at s = 2.12 inside 42.5-deg roof clearance: t = 5.20 .. 11.88, stopping cleanly inside step-down gable (28.78)!
+                int_b.add_box(wframe, 2.12, S_END_STEP - 0.26, 5.20, 11.88, zf - fl_th, zf, "DUHME_Floor_Oak")
+                int_b.add_box(wframe, 2.12, S_END_STEP - 0.26, 5.20, 11.88, zc, zc + cl_th, "DUHME_Ceil_White")
+                int_b.add_box(wframe, 2.12, S_END_STEP - 0.26, 5.04, 5.19, zf - 0.012, zc + 0.012, "DUHME_Wall_Cream")
+                int_b.add_box(wframe, 2.12, S_END_STEP - 0.26, 11.89, 12.04, zf - 0.012, zc + 0.012, "DUHME_Wall_Cream")
+                # Interior plaster end wall strictly IN FRONT of exterior brick gable (28.81) -> ZERO raw red brick or floor slit on F4!
+                int_b.add_box(wframe, S_END_STEP - 0.44, S_END_STEP - 0.28, 5.20, 11.88, zf - 0.012, zc + 0.012, "DUHME_Wall_Cream")
                 # Sealed convex F4 bridge connecting CORE (u=±4.42/±4.62) cleanly to F4 wing (s=2.10, t=5.20..11.88)!
                 u_in = 4.42 if sgn > 0 else -4.62
                 v_north = -3.40 if sgn > 0 else -3.20
@@ -2518,9 +2930,12 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_box("CORE", -4.60, -4.44, -5.80, -3.20, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wall_Cream")
     int_b.add_box("CORE", -2.16, -2.00, -5.80, -3.20, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wall_Cream")
     int_b.add_box("CORE", -4.43, -2.17, -3.36, -3.20, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wall_Cream")
+    # Crisp walnut corner pilasters sealing central stairwell rear corners cleanly (0 crack, 0 SAT!)
+    int_b.add_box("CORE", -4.428, -4.388, -3.412, -3.372, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wood_Walnut")
+    int_b.add_box("CORE", -2.212, -2.172, -3.412, -3.372, Z_B1 + 0.008, Z_CF4 - 0.008, "DUHME_Wood_Walnut")
     int_b.add_wall_x_punched("CORE", -4.43, -2.17, -5.80, -5.64, Z_B1 + 0.008, Z_CF4 - 0.008, st_ops, "DUHME_Wall_Cream")
     for zf in (Z_B1, Z_F1, Z_F2, Z_F3, Z_F4):
-        add_cased_door(int_b, "CORE", -3.85, -2.75, -5.80, -5.64, zf + 0.008, zf + 2.24, axis="X", ajar_deg=20.0)
+        add_cased_door(int_b, "CORE", -3.85, -2.75, -5.80, -5.64, zf + 0.008, zf + 2.24, axis="X", ajar_deg=20.0, swing_dir=1.0)
     # 4 Continuous Switchback Stair Flights (B1->F1, F1->F2, F2->F3, F3->F4)
     for fi, (zb, zt) in enumerate(((Z_B1, Z_F1), (Z_F1, Z_F2), (Z_F2, Z_F3), (Z_F3, Z_F4))):
         add_switchback_stair(int_b, "CORE", -4.44, -2.16, -5.64, -3.36, zb, zt, is_top_floor=(fi == 3))
@@ -2544,9 +2959,17 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     #    AMELIA EARHART READING ROOM & 1F RESIDENTIAL WINGS!
     # =========================================================================
     # --- 3A. GRAND TUDOR ENTRY LOBBY & NORTH COURTYARD VISTA (CORE F1) ---
-    # Restored dark-oak Tudor wainscoting (Z_F1+0.008 .. Z_F1+1.22) & wood colonnade pilasters
-    int_b.add_box("CORE", -1.94, -1.88, -5.78, -0.38, Z_F1 + 0.008, Z_F1 + 1.24, "DUHME_Wood_Tudor")
-    int_b.add_box("CORE", 2.30, 2.36, -5.78, -0.38, Z_F1 + 0.008, Z_F1 + 1.24, "DUHME_Wood_Tudor")
+    # Restored paneled dark-oak Tudor wainscoting (base plinth + recessed stiles/rails + molded chair-rail cap, 0 SAT!)
+    for wx0, wx1, in_sgn in ((-1.94, -1.89, +1.0), (2.31, 2.36, -1.0)):
+        int_b.add_box("CORE", wx0, wx1, -5.78, -0.38, Z_F1 + 0.008, Z_F1 + 1.18, "DUHME_Wood_Tudor")
+        # Chair-rail top cap & baseboard plinth slightly proud toward hallway
+        cx0, cx1 = (wx0, wx1 + 0.036) if in_sgn > 0 else (wx0 - 0.036, wx1)
+        int_b.add_box("CORE", cx0, cx1, -5.78, -0.38, Z_F1 + 1.188, Z_F1 + 1.245, "DUHME_Wood_Walnut")
+        px0, px1 = (wx1 + 0.008, wx1 + 0.026) if in_sgn > 0 else (wx0 - 0.026, wx0 - 0.008)
+        int_b.add_box("CORE", px0, px1, -5.78, -0.38, Z_F1 + 0.008, Z_F1 + 0.14, "DUHME_Wood_Walnut")
+        # 5 carved vertical Tudor wainscot stiles framing recessed panels
+        for sy_p in (-5.70, -4.62, -3.54, -2.46, -1.38, -0.46):
+            int_b.add_box("CORE", px0, px1, sy_p - 0.045, sy_p + 0.045, Z_F1 + 0.148, Z_F1 + 1.178, "DUHME_Wood_Walnut")
     # Tudor oak beam ceiling coffers in Grand Lobby
     for cv in (-11.2, -8.6, -6.0, -3.2):
         int_b.add_box("CORE", -5.80 if cv < -5.9 else -1.94, 5.80 if cv < -5.9 else 2.34,
@@ -2581,32 +3004,47 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_box("NE", 15.66, 15.708, 9.60, T_OUT - T_EXT - 0.02, Z_F1 + 0.008, Z_CF1 - 0.008, "DUHME_Wall_Crimson")
     # Photo-matched swirling amber-gold patterned carpet (DUHME_Tex_CarpetAmber)
     int_b.add_box("NE", 2.60, 15.20, 4.20, 13.80, Z_F1 + 0.006, Z_F1 + 0.018, "DUHME_Tex_CarpetAmber")
-    # Dropped acoustic ceiling cloud + dark-plenum light trough w/ 3 brushed-chrome chandeliers (rgcollaborative_image1.jpg!)
+    # Dropped acoustic ceiling cloud + recessed round downlight cans + dark-plenum light trough w/ 3 brushed-chrome chandeliers (rgcollaborative_image1.jpg!)
     int_b.add_box("NE", 3.00, 15.00, 3.00, 6.20, Z_CF1 - 0.24, Z_CF1 - 0.01, "DUHME_Ceil_Dark")
     int_b.add_box("NE", 3.00, 15.00, 6.25, 14.30, Z_CF1 - 0.16, Z_CF1 - 0.01, "DUHME_Ceil_Grid")
+    for dl_s in (4.8, 7.6, 10.4, 13.2):
+        for dl_t in (7.8, 10.6, 13.0):
+            int_b.add_cyl("NE", dl_s, dl_t, Z_CF1 - 0.182, Z_CF1 - 0.166, 0.095, 0.095, 12, "DUHME_Trim_White")
+            int_b.add_cyl("NE", dl_s, dl_t, Z_CF1 - 0.192, Z_CF1 - 0.184, 0.068, 0.068, 12, "DUHME_Lamp_Warm")
     for ch_s in (5.2, 9.0, 12.8):
         add_modern_chandelier(int_b, "NE", ch_s, 4.80, Z_CF1 - 0.24)
         add_fixture_light(coll, root, f"L_F1_Liv_{int(ch_s)}", "NE", ch_s, 8.80, Z_CF1 - 0.22, 2.2, 2.2, 340.0)
-    # GRAND ARCHED RED-BRICK TUDOR FIREPLACE on NE Living Room Inner Wall (centered on s=11.0 pier, 0 Brick-Charcoal SAT!)
+    # GRAND ARCHED RED-BRICK TUDOR FIREPLACE on NE Living Room Inner Wall (centered on s=11.0 pier, matches rgcollaborative_image1.jpg!)
     int_b.add_box("NE", 9.30, 12.70, 2.44, 3.06, Z_F1 + 0.19, Z_CF1 - 0.26, "DUHME_Brick")
     int_b.add_box("NE", 9.10, 12.90, 2.44, 3.45, Z_F1 + 0.008, Z_F1 + 0.18, "DUHME_Limestone")  # raised stone hearth
-    int_b.add_box("NE", 9.20, 12.80, 3.074, 3.24, Z_F1 + 1.56, Z_F1 + 1.72, "DUHME_Wood_Tudor")  # oak mantle shelf proud of brick!
-    # Recessed arched firebox w/ sculpted brick arch voussoir ring, charred split logs & glowing amber embers (rgcollaborative_image1.jpg!)
-    int_b.add_box("NE", 10.25, 11.75, 3.074, 3.11, Z_F1 + 0.20, Z_F1 + 1.18, "DUHME_Charcoal")
-    # Multi-segment sculptural arched brick voussoir ring strictly proud of firebox (3.118..3.18 -> 0 Charcoal-Brick SAT!)
-    for vi in range(7):
-        ang = math.radians(15.0 + vi * 25.0)
-        vx = 11.00 + 0.76 * math.cos(ang)
-        vz = Z_F1 + 0.96 + 0.42 * math.sin(ang)
-        int_b.add_box("NE", vx - 0.11, vx + 0.11, 3.118, 3.18, vz - 0.07, vz + 0.07, "DUHME_Brick")
-    int_b.add_box("NE", 10.42, 11.58, 3.12, 3.30, Z_F1 + 0.20, Z_F1 + 0.30, "DUHME_Fire_Ember")
-    int_b.add_cyl("NE", 10.75, 3.22, Z_F1 + 0.28, Z_F1 + 0.56, 0.06, 0.05, 8, "DUHME_Charcoal")
-    int_b.add_cyl("NE", 11.25, 3.22, Z_F1 + 0.28, Z_F1 + 0.52, 0.06, 0.05, 8, "DUHME_Charcoal")
-    # Photo-matched Floral-Red & Cream Lounge Sofas, Armchairs & Sleek Black Leather Ottomans (rgcollaborative_image1.jpg!)
-    add_beveled_sofa(int_b, "NE", 7.40, 9.60, Z_F1 + 0.022, 2.60, "+Y", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson")
-    add_beveled_sofa(int_b, "NE", 7.40, 12.60, Z_F1 + 0.022, 2.40, "-Y", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Gold")
-    add_beveled_sofa(int_b, "NE", 4.80, 11.10, Z_F1 + 0.022, 1.35, "+X", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson")
-    add_beveled_sofa(int_b, "NE", 10.60, 11.10, Z_F1 + 0.022, 1.35, "-X", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson")
+    int_b.add_box("NE", 9.20, 12.80, 3.074, 3.24, Z_F1 + 1.56, Z_F1 + 1.70, "DUHME_Wood_Tudor")  # oak mantle shelf proud of brick!
+    # Smooth curved segmental-arch firebox backdrop + proud curved brick arch voussoir surround (0 Charcoal-Brick SAT!)
+    fp_arch_pts = [(10.22, Z_F1 + 0.20), (11.78, Z_F1 + 0.20)]
+    for k in range(13):
+        ang_fp = math.radians(180.0 * k / 12.0)  # 0 (right) -> 180 (left)
+        fp_arch_pts.append((11.00 + 0.78 * math.cos(ang_fp), Z_F1 + 0.96 + 0.34 * math.sin(ang_fp)))
+    int_b.add_xz_prism("NE", fp_arch_pts, 3.074, 3.112, "DUHME_Charcoal")
+    # Smooth proud brick arch hood ring tracing the curved segmental arch (12 clean wedged segments!)
+    for k in range(12):
+        a0 = math.radians(180.0 * k / 12.0)
+        a1 = math.radians(180.0 * (k + 1) / 12.0)
+        v_pts = [
+            (11.00 + 0.78 * math.cos(a0), Z_F1 + 0.96 + 0.34 * math.sin(a0)),
+            (11.00 + 0.96 * math.cos(a0), Z_F1 + 0.96 + 0.48 * math.sin(a0)),
+            (11.00 + 0.96 * math.cos(a1), Z_F1 + 0.96 + 0.48 * math.sin(a1)),
+            (11.00 + 0.78 * math.cos(a1), Z_F1 + 0.96 + 0.34 * math.sin(a1)),
+        ]
+        int_b.add_xz_prism("NE", v_pts, 3.120, 3.175, "DUHME_Brick")
+    # Wrought-iron fire grate, subtle warm amber embers & horizontal stacked charred oak logs (no bright white brick!)
+    int_b.add_box("NE", 10.50, 11.50, 3.16, 3.34, Z_F1 + 0.20, Z_F1 + 0.24, "DUHME_Fire_Ember")
+    int_b.add_box("NE", 10.46, 11.54, 3.35, 3.39, Z_F1 + 0.19, Z_F1 + 0.32, "DUHME_Iron_Black")
+    int_b.add_box("NE", 10.56, 11.44, 3.18, 3.27, Z_F1 + 0.25, Z_F1 + 0.33, "DUHME_Charcoal")
+    int_b.add_box("NE", 10.64, 11.36, 3.22, 3.31, Z_F1 + 0.34, Z_F1 + 0.41, "DUHME_Charcoal")
+    # Photo-matched Floral-Red & Cream Lounge Sofas (sleek modern lines matching rgcollaborative_image1.jpg!), Armchairs & Black Leather Ottomans!
+    add_beveled_sofa(int_b, "NE", 7.40, 9.60, Z_F1 + 0.022, 2.60, "+Y", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson", pillows=False)
+    add_beveled_sofa(int_b, "NE", 7.40, 12.60, Z_F1 + 0.022, 2.40, "-Y", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Gold", pillows=False)
+    add_beveled_sofa(int_b, "NE", 4.80, 11.10, Z_F1 + 0.022, 1.35, "+X", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson", pillows=False)
+    add_beveled_sofa(int_b, "NE", 10.60, 11.10, Z_F1 + 0.022, 1.35, "-X", "DUHME_Tex_Floral", "DUHME_Fabric_Cream", "DUHME_Fabric_Crimson", pillows=False)
     add_ottoman(int_b, "NE", 6.80, 11.10, Z_F1 + 0.022, 0.95, 0.72)
     add_ottoman(int_b, "NE", 8.15, 11.10, Z_F1 + 0.022, 0.95, 0.72)
     # Study/social bistro tables w/ black leather cafe chairs near fireplace (rgcollaborative_image1.jpg!)
@@ -2663,22 +3101,23 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_box("NW", 14.42, 14.98, 11.75, 11.85, Z_F1 + 1.245, Z_F1 + 1.31, "DUHME_Brass")  # fuselage
     int_b.add_box("NW", 14.62, 14.78, 11.42, 12.18, Z_F1 + 1.255, Z_F1 + 1.28, "DUHME_Brass")  # wings
     int_b.add_box("NW", 14.42, 14.50, 11.64, 11.96, Z_F1 + 1.28, Z_F1 + 1.30, "DUHME_Brass")   # tailplane
-    add_framed_art(grx_b, int_b, "NW", 12.20, 13.70, 2.44, 2.52, Z_F1 + 1.18, Z_F1 + 2.24, "+Y", "DUHME_Tex_Art", "DUHME_Wood_Tudor")
+    add_framed_art(grx_b, int_b, "NW", 12.20, 13.70, 2.44, 2.52, Z_F1 + 1.18, Z_F1 + 2.24, "+Y", "DUHME_Tex_Aviation", "DUHME_Wood_Tudor")
     add_beveled_sofa(int_b, "NW", 8.50, 12.60, Z_F1 + 0.022, 2.20, "-Y", "DUHME_Fabric_Navy", "DUHME_Leather_Cognac", "DUHME_Fabric_Gold")
     add_beveled_sofa(int_b, "NW", 8.50, 4.60, Z_F1 + 0.022, 2.20, "+Y", "DUHME_Fabric_Navy", "DUHME_Leather_Cognac", "DUHME_Fabric_Gold")
 
     # --- 3D. 1F OUTER WING RESIDENTIAL SUITES & ADA RESTROOMS (s = 15.88 .. 29.05 on BOTH NW & NE!) ---
     quilts = ("DUHME_Fabric_Crimson", "DUHME_Fabric_Navy", "DUHME_Fabric_Sage", "DUHME_Fabric_Gold")
+    suite_arts = ("DUHME_Tex_BellTower", "DUHME_Tex_Botanical", "DUHME_Tex_Aviation", "DUHME_Tex_Art")
     for wi, wframe in enumerate(("NW", "NE")):
-        # Corridor walls (t = 7.50..7.66 & 9.44..9.60)
+        # Corridor walls (t = 7.50..7.66 & 9.44..9.60) w/ strictly INWARD-swinging doors & bronze room plaques!
         c_in_ops = [(17.6, 18.6, Z_F1 + 0.008, Z_F1 + 2.24), (21.6, 22.6, Z_F1 + 0.008, Z_F1 + 2.24), (25.6, 26.6, Z_F1 + 0.008, Z_F1 + 2.24)]
         c_out_ops = [(17.6, 18.6, Z_F1 + 0.008, Z_F1 + 2.24), (21.6, 22.6, Z_F1 + 0.008, Z_F1 + 2.24), (25.6, 26.6, Z_F1 + 0.008, Z_F1 + 2.24)]
         int_b.add_wall_x_punched(wframe, 15.89, 29.04, 7.50, 7.66, Z_F1 + 0.008, Z_CF1 - 0.008, c_in_ops, "DUHME_Wall_Cream")
         int_b.add_wall_x_punched(wframe, 15.89, 29.04, 9.44, 9.60, Z_F1 + 0.008, Z_CF1 - 0.008, c_out_ops, "DUHME_Wall_Cream")
         for c0, c1, za, zb in c_in_ops:
-            add_cased_door(int_b, wframe, c0, c1, 7.50, 7.66, za, zb, axis="X", ajar_deg=18.0)
+            add_cased_door(int_b, wframe, c0, c1, 7.50, 7.66, za, zb, axis="X", ajar_deg=18.0, swing_dir=-1.0, plaque_dir=1.0)
         for c0, c1, za, zb in c_out_ops:
-            add_cased_door(int_b, wframe, c0, c1, 9.44, 9.60, za, zb, axis="X", ajar_deg=18.0)
+            add_cased_door(int_b, wframe, c0, c1, 9.44, 9.60, za, zb, axis="X", ajar_deg=18.0, swing_dir=1.0, plaque_dir=-1.0)
         int_b.add_box(wframe, 15.95, 29.00, 7.72, 9.38, Z_F1 + 0.006, Z_F1 + 0.018, "DUHME_Floor_Corridor")
         # Subdivide into 1F ADA Bath (s = 15.89..21.5, inner) + 5 furnished student rooms aligned strictly to solid wall piers (21.5, 25.6)!
         for sp in (21.5, 25.6):
@@ -2711,6 +3150,10 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_box("CORE", -1.45, 1.45, -0.68, -0.36, Z_B1 + 0.008, Z_B1 + 2.34, "DUHME_Wood_Tudor")
     int_b.add_box("CORE", -1.15, 1.15, -0.71, -0.69, Z_B1 + 0.020, Z_B1 + 2.18, "DUHME_Iron_Black")
     add_framed_art(grx_b, int_b, "CORE", -1.35, 1.35, -0.78, -0.72, Z_B1 + 1.85, Z_B1 + 2.32, "-Y", "DUHME_Tex_Tunnel", "DUHME_Wood_Tudor")
+    # B1 Central Lobby welcome rug & oak seating bench (keeps central B1 lobby warm & furnished!)
+    int_b.add_box("CORE", -2.10, 2.10, -11.10, -8.10, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Floor_Corridor")
+    int_b.add_box("CORE", -5.20, -3.10, -8.30, -7.65, Z_B1 + 0.008, Z_B1 + 0.44, "DUHME_Wood_Tudor")
+    int_b.add_box("CORE", -5.12, -3.18, -8.24, -7.71, Z_B1 + 0.448, Z_B1 + 0.52, "DUHME_Leather_Cognac")
     add_ceiling_troffer(int_b, "CORE", 0.0, -9.2, Z_CB1, 0.72, 0.72)
     add_fixture_light(coll, root, "L_B1_Lobby_S", "CORE", 0.0, -9.2, Z_CB1 - 0.14, 2.0, 2.0, 240.0)
     add_ceiling_troffer(int_b, "CORE", 0.2, -3.0, Z_CB1, 0.72, 0.72)
@@ -2723,18 +3166,22 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     int_b.add_wall_y_punched("NW", 21.44, 21.60, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
                              [(7.60, 9.20, Z_B1 + 0.008, Z_B1 + 2.22)], "DUHME_Wall_Cream")
     add_cased_door(int_b, "NW", 7.60, 9.20, 21.44, 21.60, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=30.0)
-    # 8 Front-Load Commercial Washers/Dryers w/ circular chrome glass drums (4 on inner wall, 4 on outer wall!)
+    # 8 Front-Load Commercial Washers/Dryers w/ TRUE 16-segment circular brushed-chrome porthole drums & control dials!
     for side_y, od_y in ((2.50, 1.0), (13.78, -1.0)):
         for mi in range(4):
             ms = 4.2 + mi * 2.2
             int_b.add_box("NW", ms, ms + 0.88, side_y, side_y + 0.82, Z_B1 + 0.008, Z_B1 + 1.12, "DUHME_Steel_Brushed")
-            # Control fascia + circular chrome porthole door
-            fy = (side_y + 0.83) if od_y > 0 else (side_y - 0.03)
-            int_b.add_box("NW", ms + 0.06, ms + 0.82, fy, fy + 0.02, Z_B1 + 0.94, Z_B1 + 1.08, "DUHME_Iron_Black")
-            # Circular glass drum port
-            py0, py1 = (side_y + 0.82, side_y + 0.86) if od_y > 0 else (side_y - 0.04, side_y)
-            int_b.add_box("NW", ms + 0.18, ms + 0.70, py0, py1, Z_B1 + 0.30, Z_B1 + 0.82, "DUHME_Chrome")
-            int_b.add_box("NW", ms + 0.24, ms + 0.64, py0 + od_y * 0.015, py1 + od_y * 0.015, Z_B1 + 0.36, Z_B1 + 0.76, "DUHME_Screen_OLED")
+            # Dark control fascia + circular chrome selector dial & amber LEDs
+            fy0, fy1 = (side_y + 0.828, side_y + 0.848) if od_y > 0 else (side_y - 0.028, side_y - 0.008)
+            int_b.add_box("NW", ms + 0.06, ms + 0.82, fy0, fy1, Z_B1 + 0.94, Z_B1 + 1.08, "DUHME_Iron_Black")
+            dy0, dy1 = (fy1 + 0.008, fy1 + 0.028) if od_y > 0 else (fy0 - 0.028, fy0 - 0.008)
+            int_b.add_cyl_y("NW", ms + 0.44, dy0, dy1, Z_B1 + 1.01, 0.036, 12, "DUHME_Chrome")
+            int_b.add_box("NW", ms + 0.64, ms + 0.72, dy0, dy1, Z_B1 + 0.99, Z_B1 + 1.03, "DUHME_LED_Amber")
+            # 16-segment circular brushed-chrome porthole bezel + proud dark circular glass drum (0 Chrome-OLED SAT!)
+            py0, py1 = (side_y + 0.828, side_y + 0.868) if od_y > 0 else (side_y - 0.048, side_y - 0.008)
+            gy0, gy1 = (py1 + 0.008, py1 + 0.024) if od_y > 0 else (py0 - 0.024, py0 - 0.008)
+            int_b.add_cyl_y("NW", ms + 0.44, py0, py1, Z_B1 + 0.56, 0.25, 16, "DUHME_Chrome")
+            int_b.add_cyl_y("NW", ms + 0.44, gy0, gy1, Z_B1 + 0.56, 0.185, 16, "DUHME_Screen_OLED")
     # Twin butcher-block oak folding islands w/ folded linens
     for fs in (6.4, 10.6):
         int_b.add_box("NW", fs - 1.10, fs + 1.10, 7.60, 9.20, Z_B1 + 0.84, Z_B1 + 0.90, "DUHME_Wood_Oak")
@@ -2747,8 +3194,8 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
         add_ceiling_troffer(int_b, "NW", ls, 8.40, Z_CB1, 0.75, 0.75)
         add_fixture_light(coll, root, f"L_B1_Laundry_{int(ls)}", "NW", ls, 8.40, Z_CB1 - 0.14, 2.0, 2.0, 260.0)
 
-    # B1 Music Practice Room (s = 14.6..22.0): Ebony Upright Piano w/ keyboard, bench & acoustic panels!
-    int_b.add_box("NW", 16.4, 20.6, 5.2, 11.6, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Rug_Rose")
+    # B1 Music Practice Room (s = 12.96..21.44): Ebony Upright Piano, 2 Orchestral Music Stands, 3 Chairs, Sheet-Music Bookcase & Acoustic Panels!
+    int_b.add_box("NW", 15.2, 20.6, 4.6, 12.2, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Rug_Rose")
     int_b.add_box("NW", 17.5, 19.2, 2.55, 3.15, Z_B1 + 0.008, Z_B1 + 1.32, "DUHME_Piano_Ebony")
     int_b.add_box("NW", 17.55, 19.15, 3.16, 3.50, Z_B1 + 0.72, Z_B1 + 0.80, "DUHME_Piano_Ebony")
     int_b.add_box("NW", 17.64, 19.06, 3.18, 3.46, Z_B1 + 0.808, Z_B1 + 0.835, "DUHME_Trim_White")  # ivory keys
@@ -2759,17 +3206,66 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     for lx in (17.94, 18.70):
         for ly in (3.76, 4.02):
             int_b.add_box("NW", lx, lx + 0.06, ly, ly + 0.06, Z_B1 + 0.022, Z_B1 + 0.432, "DUHME_Piano_Ebony")
+    # 2 Black Orchestral Music Stands w/ cream sheet-music folios & 3 Padded Rehearsal Chairs!
+    for ms_x, ms_y in ((16.30, 5.45), (19.65, 5.45)):
+        int_b.add_cyl("NW", ms_x, ms_y, Z_B1 + 0.022, Z_B1 + 0.06, 0.22, 0.05, 8, "DUHME_Iron_Black")
+        int_b.add_cyl("NW", ms_x, ms_y, Z_B1 + 0.064, Z_B1 + 1.06, 0.016, 0.014, 8, "DUHME_Iron_Black")
+        int_b.add_box("NW", ms_x - 0.26, ms_x + 0.26, ms_y - 0.03, ms_y + 0.03, Z_B1 + 1.065, Z_B1 + 1.38, "DUHME_Iron_Black")
+        int_b.add_box("NW", ms_x - 0.22, ms_x + 0.22, ms_y + 0.038, ms_y + 0.052, Z_B1 + 1.09, Z_B1 + 1.35, "DUHME_Trim_White")
+    for ch_x, ch_y in ((16.15, 6.45), (17.85, 6.75), (19.55, 6.45)):
+        for clx in (ch_x - 0.18, ch_x + 0.18):
+            for cly in (ch_y - 0.18, ch_y + 0.18):
+                int_b.add_cyl("NW", clx, cly, Z_B1 + 0.022, Z_B1 + 0.45, 0.016, 0.016, 8, "DUHME_Iron_Black")
+        int_b.add_box("NW", ch_x - 0.20, ch_x + 0.20, ch_y - 0.20, ch_y + 0.20, Z_B1 + 0.455, Z_B1 + 0.50, "DUHME_Fabric_Navy")
+        int_b.add_box("NW", ch_x - 0.19, ch_x + 0.19, ch_y + 0.17, ch_y + 0.21, Z_B1 + 0.508, Z_B1 + 0.88, "DUHME_Fabric_Navy")
+    # Stocked Walnut Sheet-Music Bookcase along West partition (s = 12.98..13.46, t = 4.20..6.70)
+    add_stocked_bookcase(int_b, "NW", 12.98, 13.46, 4.20, 6.70, Z_B1, Z_B1 + 2.15, open_dir="+X")
+    # 4 Framed Fabric Acoustic Absorption Wall Panels on Music Room partitions (0 SAT!)
+    for ap_t, ap_m in ((10.2, "DUHME_Fabric_Navy"), (12.4, "DUHME_Fabric_Gold")):
+        int_b.add_box("NW", 12.974, 13.02, ap_t - 0.72, ap_t + 0.72, Z_B1 + 0.92, Z_B1 + 2.18, "DUHME_Wood_Walnut")
+        int_b.add_box("NW", 13.028, 13.05, ap_t - 0.66, ap_t + 0.66, Z_B1 + 0.98, Z_B1 + 2.12, ap_m)
+    for ap_t, ap_m in ((4.2, "DUHME_Fabric_Gold"), (10.6, "DUHME_Fabric_Navy")):
+        int_b.add_box("NW", 21.38, 21.426, ap_t - 0.72, ap_t + 0.72, Z_B1 + 0.92, Z_B1 + 2.18, "DUHME_Wood_Walnut")
+        int_b.add_box("NW", 21.35, 21.372, ap_t - 0.66, ap_t + 0.66, Z_B1 + 0.98, Z_B1 + 2.12, ap_m)
     add_beveled_sofa(int_b, "NW", 18.4, 11.4, Z_B1 + 0.022, 2.2, "-Y", "DUHME_Fabric_Sage", "DUHME_Fabric_Cream", "DUHME_Fabric_Gold")
     add_ceiling_troffer(int_b, "NW", 18.4, 8.4, Z_CB1, 0.75, 0.75)
     add_fixture_light(coll, root, "L_B1_Music", "NW", 18.4, 8.4, Z_CB1 - 0.14, 2.0, 2.0, 240.0)
-    # B1 NW Study Nook & Restroom (s = 22.2..29.0)
+    # B1 NW Study Lounge, Restroom & Wing-End Group Study Room (s = 21.6..32.8 -> ZERO empty cavernous basement end!)
     add_community_bath(int_b, gls_b, coll, root, "NW", 22.3, 25.8, 2.5, 6.8, Z_B1, Z_CB1, "B1_NW")
-    add_study_desk(int_b, "NW", 25.5, 11.4, Z_B1, "X", -1.0)
-    add_ceiling_troffer(int_b, "NW", 26.2, 9.8, Z_CB1, 0.72, 0.72)
-    add_fixture_light(coll, root, "L_B1_NW_Study", "NW", 26.2, 9.8, Z_CB1 - 0.14, 1.8, 1.8, 200.0)
+    # Partition separating B1 NW Study Lounge from end-pavilion stairwell/egress study room at s = 29.06..29.22
+    int_b.add_wall_y_punched("NW", 29.06, 29.22, 6.64, T_END_OUT - T_EXT - 0.02, Z_B1 + 0.008, Z_CB1 - 0.008,
+                             [(8.20, 9.30, Z_B1 + 0.008, Z_B1 + 2.22)], "DUHME_Wall_Cream")
+    add_cased_door(int_b, "NW", 8.20, 9.30, 29.06, 29.22, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=24.0, swing_dir=1.0)
+    # B1 NW Study Lounge furnishings (s = 21.8..28.8): Area rug strictly under sofa/table, 2 study desks clear of rug, bookcase & wall art
+    int_b.add_box("NW", 22.8, 28.2, 8.4, 11.9, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Rug_Rose")
+    add_study_desk(int_b, "NW", 23.6, 13.0, Z_B1, "X", -1.0)
+    add_study_desk(int_b, "NW", 27.2, 13.0, Z_B1, "X", -1.0)
+    add_beveled_sofa(int_b, "NW", 25.6, 9.6, Z_B1 + 0.022, 2.2, "+Y", "DUHME_Fabric_Navy", "DUHME_Fabric_Cream", "DUHME_Fabric_Gold")
+    int_b.add_box("NW", 24.8, 26.4, 10.6, 11.4, Z_B1 + 0.42, Z_B1 + 0.47, "DUHME_Wood_Walnut")
+    for lx in (24.88, 26.26):
+        for ly in (10.66, 11.28):
+            int_b.add_box("NW", lx, lx + 0.06, ly, ly + 0.06, Z_B1 + 0.022, Z_B1 + 0.412, "DUHME_Wood_Walnut")
+    add_stocked_bookcase(int_b, "NW", 21.62, 22.08, 10.2, 13.2, Z_B1, Z_B1 + 2.08, open_dir="+X")
+    add_framed_art(grx_b, int_b, "NW", 28.98, 29.04, 10.4, 12.2, Z_B1 + 1.15, Z_B1 + 2.02, "-X", "DUHME_Tex_Botanical", "DUHME_Wood_Walnut")
+    add_ceiling_troffer(int_b, "NW", 26.2, 10.4, Z_CB1, 0.72, 0.72)
+    add_fixture_light(coll, root, "L_B1_NW_Study", "NW", 26.2, 10.4, Z_CB1 - 0.14, 1.8, 1.8, 220.0)
+    # B1 NW End-Pavilion Group Study Room (s = 29.3..32.8, t = 6.8..13.9): group conference table w/ 4 chairs + troffer!
+    int_b.add_box("NW", 30.2, 32.0, 9.4, 11.8, Z_B1 + 0.72, Z_B1 + 0.77, "DUHME_Wood_Walnut")
+    for lx in (30.30, 31.83):
+        for ly in (9.50, 11.63):
+            int_b.add_box("NW", lx, lx + 0.07, ly, ly + 0.07, Z_B1 + 0.008, Z_B1 + 0.712, "DUHME_Wood_Walnut")
+    for ch_y in (10.05, 11.15):
+        for ch_x, cdir in ((29.82, -1.0), (32.38, 1.0)):
+            int_b.add_box("NW", ch_x - 0.19, ch_x + 0.19, ch_y - 0.19, ch_y + 0.19, Z_B1 + 0.44, Z_B1 + 0.49, "DUHME_Leather_Black")
+            int_b.add_box("NW", ch_x + cdir * 0.17 - 0.02, ch_x + cdir * 0.17 + 0.02, ch_y - 0.18, ch_y + 0.18, Z_B1 + 0.498, Z_B1 + 0.86, "DUHME_Wood_Walnut")
+            for clx in (ch_x - 0.16, ch_x + 0.16):
+                for cly in (ch_y - 0.16, ch_y + 0.16):
+                    int_b.add_cyl("NW", clx, cly, Z_B1 + 0.008, Z_B1 + 0.435, 0.016, 0.016, 8, "DUHME_Iron_Black")
+    add_ceiling_troffer(int_b, "NW", 31.1, 10.6, Z_CB1, 0.68, 0.68)
+    add_fixture_light(coll, root, "L_B1_NW_End", "NW", 31.1, 10.6, Z_CB1 - 0.14, 1.6, 1.6, 180.0)
 
-    # B1 NE WING: STUDENT RECREATION, BILLIARDS & TV LOUNGE + SNACK KITCHENETTE!
-    int_b.add_box("NE", 3.2, 16.5, 3.8, 13.4, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Floor_Corridor")
+    # B1 NE WING: STUDENT RECREATION, BILLIARDS & TV LOUNGE (s=2.2..18.42) + FITNESS & STUDY LOUNGE (18.58..25.52) + MECHANICAL (25.68..28.9)!
+    int_b.add_box("NE", 3.2, 18.36, 3.8, 13.4, Z_B1 + 0.006, Z_B1 + 0.018, "DUHME_Floor_Corridor")
     # Billiards Pool Table w/ walnut cushion rails, 6 pockets, 15 racked balls & triple billiard pendant!
     pxc, pyc = 8.4, 8.4
     int_b.add_box("NE", pxc - 1.32, pxc + 1.32, pyc - 0.72, pyc + 0.72, Z_B1 + 0.68, Z_B1 + 0.80, "DUHME_Wood_Walnut")
@@ -2798,17 +3294,61 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
         int_b.add_cyl("NE", bx, pyc, Z_CB1 - 0.58, Z_CB1 - 0.01, 0.014, 0.014, 6, "DUHME_Brass")
         int_b.add_cyl("NE", bx, pyc, Z_CB1 - 0.72, Z_CB1 - 0.58, 0.22, 0.06, 12, "DUHME_Lamp_Green")
         int_b.add_ellipsoid("NE", bx, pyc, Z_CB1 - 0.72, 0.06, 0.06, 0.05, "DUHME_Lamp_Warm", 8, 5)
-    # TV Lounge corner w/ sleek black OLED TV mounted cleanly on pier BETWEEN s=14.8 & s=19.4 basement windows (0 blocked glass!)
-    int_b.add_box("NE", 16.0, 18.2, 2.48, 2.58, Z_B1 + 0.98, Z_B1 + 2.02, "DUHME_Screen_OLED")
-    add_beveled_sofa(int_b, "NE", 17.1, 6.2, Z_B1 + 0.022, 2.6, "-Y", "DUHME_Leather_Cognac", "DUHME_Leather_Cognac", "DUHME_Fabric_Crimson")
-    add_ottoman(int_b, "NE", 17.1, 4.9, Z_B1 + 0.022, 1.0, 0.65)
-    # B1 NE Study & Vending/Kitchenette (s = 19..28.8)
-    int_b.add_box("NE", 20.5, 24.8, 2.46, 3.12, Z_B1 + 0.008, Z_B1 + 0.90, "DUHME_Wood_Oak")
-    int_b.add_box("NE", 20.5, 24.8, 2.46, 3.14, Z_B1 + 0.908, Z_B1 + 0.95, "DUHME_Granite_Top")
-    int_b.add_box("NE", 25.0, 26.0, 2.46, 3.24, Z_B1 + 0.008, Z_B1 + 1.98, "DUHME_Steel_Brushed")  # fridge/vending
-    for bs in (7.0, 14.5, 22.5, 26.8):
+    # TV Lounge corner: OLED TV centered strictly on solid pier (s=16.35..18.05, >0.85 m clear of BOTH basement windows!) + walnut console!
+    int_b.add_box("NE", 16.20, 18.20, 2.46, 2.98, Z_B1 + 0.008, Z_B1 + 0.54, "DUHME_Wood_Walnut")
+    int_b.add_box("NE", 16.35, 18.05, 2.48, 2.58, Z_B1 + 0.92, Z_B1 + 1.94, "DUHME_Screen_OLED")
+    add_beveled_sofa(int_b, "NE", 17.2, 6.2, Z_B1 + 0.022, 2.5, "-Y", "DUHME_Leather_Cognac", "DUHME_Leather_Cognac", "DUHME_Fabric_Crimson")
+    add_ottoman(int_b, "NE", 17.2, 4.9, Z_B1 + 0.022, 1.0, 0.65)
+    # Partition closing Rec Room at s = 18.42..18.58 (strictly clear of BOTH 19.4 & 19.6 basement windows -> 0 blocked glass!)
+    int_b.add_wall_y_punched("NE", 18.42, 18.58, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
+                             [(7.50, 9.40, Z_B1 + 0.008, Z_B1 + 2.24)], "DUHME_Wall_Cream")
+    add_cased_door(int_b, "NE", 7.50, 9.40, 18.42, 18.58, Z_B1 + 0.008, Z_B1 + 2.24, axis="Y", ajar_deg=32.0, swing_dir=1.0)
+    add_framed_art(grx_b, int_b, "NE", 18.34, 18.40, 4.40, 6.20, Z_B1 + 1.15, Z_B1 + 2.05, "-X", "DUHME_Tex_BellTower", "DUHME_Wood_Walnut")
+    add_framed_art(grx_b, int_b, "NE", 18.34, 18.40, 10.60, 12.40, Z_B1 + 1.15, Z_B1 + 2.05, "-X", "DUHME_Tex_Aviation", "DUHME_Wood_Walnut")
+    # B1 NE Fitness & Study Lounge (s = 18.58..25.52): Gym rubber mat, 2 Treadmills, Dumbbell Rack, Mirror, Study Table & Snack Counter!
+    int_b.add_box("NE", 19.05, 25.10, 9.40, 13.85, Z_B1 + 0.006, Z_B1 + 0.020, "DUHME_Rubber_Gym")
+    for tm_s in (20.65, 22.45):
+        int_b.add_box("NE", tm_s - 0.42, tm_s + 0.42, 11.40, 13.20, Z_B1 + 0.024, Z_B1 + 0.16, "DUHME_Iron_Black")  # deck
+        int_b.add_box("NE", tm_s - 0.34, tm_s + 0.34, 11.48, 13.10, Z_B1 + 0.166, Z_B1 + 0.19, "DUHME_Charcoal")    # belt
+        int_b.add_box("NE", tm_s - 0.40, tm_s - 0.34, 13.02, 13.14, Z_B1 + 0.166, Z_B1 + 1.16, "DUHME_Chrome")
+        int_b.add_box("NE", tm_s + 0.34, tm_s + 0.40, 13.02, 13.14, Z_B1 + 0.166, Z_B1 + 1.16, "DUHME_Chrome")
+        int_b.add_box("NE", tm_s - 0.42, tm_s + 0.42, 12.88, 13.20, Z_B1 + 1.166, Z_B1 + 1.34, "DUHME_Screen_OLED")
+    # 2-Tier Dumbbell Rack + Full-Height Fitness Mirror on s = 25.50 partition
+    int_b.add_box("NE", 24.15, 24.75, 10.40, 12.60, Z_B1 + 0.024, Z_B1 + 0.78, "DUHME_Iron_Black")
+    for db_y in (10.75, 11.20, 11.65, 12.10):
+        int_b.add_cyl("NE", 24.45, db_y, Z_B1 + 0.79, Z_B1 + 0.90, 0.065, 0.065, 10, "DUHME_Chrome")
+    int_b.add_box("NE", 25.42, 25.48, 10.10, 13.40, Z_B1 + 0.42, Z_B1 + 2.16, "DUHME_Mirror")
+    # Snack Counter & Group Study Table w/ 4 Chairs on inner side of B1 Fitness/Study Lounge
+    int_b.add_box("NE", 20.4, 24.4, 2.46, 3.12, Z_B1 + 0.008, Z_B1 + 0.90, "DUHME_Wood_Oak")
+    int_b.add_box("NE", 20.4, 24.4, 2.46, 3.14, Z_B1 + 0.908, Z_B1 + 0.95, "DUHME_Granite_Top")
+    int_b.add_box("NE", 24.5, 25.35, 2.46, 3.24, Z_B1 + 0.008, Z_B1 + 1.98, "DUHME_Steel_Brushed")  # stainless fridge
+    int_b.add_box("NE", 21.1, 23.5, 5.10, 6.50, Z_B1 + 0.72, Z_B1 + 0.77, "DUHME_Wood_Walnut")
+    for lx in (21.22, 23.32):
+        for ly in (5.20, 6.32):
+            int_b.add_box("NE", lx, lx + 0.07, ly, ly + 0.07, Z_B1 + 0.008, Z_B1 + 0.712, "DUHME_Wood_Walnut")
+    for ch_x in (21.75, 22.85):
+        for ch_y, cdir in ((4.72, -1.0), (6.88, 1.0)):
+            int_b.add_box("NE", ch_x - 0.19, ch_x + 0.19, ch_y - 0.19, ch_y + 0.19, Z_B1 + 0.44, Z_B1 + 0.49, "DUHME_Leather_Black")
+            int_b.add_box("NE", ch_x - 0.18, ch_x + 0.18, ch_y + cdir * 0.17 - 0.02, ch_y + cdir * 0.17 + 0.02, Z_B1 + 0.498, Z_B1 + 0.86, "DUHME_Wood_Walnut")
+            for clx in (ch_x - 0.16, ch_x + 0.16):
+                for cly in (ch_y - 0.16, ch_y + 0.16):
+                    int_b.add_cyl("NE", clx, cly, Z_B1 + 0.008, Z_B1 + 0.435, 0.016, 0.016, 8, "DUHME_Iron_Black")
+    # Partition at s = 25.52 enclosing B1 NE Mechanical & Utility Room (s = 25.68..28.90 -> ZERO unfinished corridor!)
+    int_b.add_wall_y_punched("NE", 25.52, 25.68, T_IN + T_EXT + 0.014, T_OUT - T_EXT - 0.014, Z_B1 + 0.008, Z_CB1 - 0.008,
+                             [(7.60, 8.70, Z_B1 + 0.008, Z_B1 + 2.22)], "DUHME_Wall_Cream")
+    add_cased_door(int_b, "NE", 7.60, 8.70, 25.52, 25.68, Z_B1 + 0.008, Z_B1 + 2.22, axis="Y", ajar_deg=14.0, swing_dir=1.0)
+    int_b.add_box("NE", 26.2, 28.4, 10.6, 13.6, Z_B1 + 0.008, Z_B1 + 2.10, "DUHME_Steel_Brushed")  # HVAC air handler
+    int_b.add_cyl("NE", 27.2, 4.4, Z_B1 + 0.008, Z_B1 + 1.95, 0.48, 0.48, 12, "DUHME_Steel_Brushed")  # hot water boiler
+    int_b.add_cyl("NE", 27.2, 5.8, Z_B1 + 0.008, Z_B1 + 1.95, 0.48, 0.48, 12, "DUHME_Steel_Brushed")
+    for bs in (7.0, 14.5, 22.3, 27.2):
         add_ceiling_troffer(int_b, "NE", bs, 8.4, Z_CB1, 0.75, 0.75)
         add_fixture_light(coll, root, f"L_B1_NE_{int(bs)}", "NE", bs, 8.4, Z_CB1 - 0.14, 2.0, 2.0, 250.0)
+    # Continuous Dark-Walnut Cove Baseboards along B1 NW & NE perimeter walls (broken cleanly at every partition -> 0 SAT!)
+    for bw, segs in (("NW", ((2.20, 12.78), (12.98, 21.42), (21.62, 28.60))),
+                     ("NE", ((2.20, 18.40), (18.60, 25.50), (25.70, 28.60)))):
+        for bs0, bs1 in segs:
+            int_b.add_box(bw, bs0, bs1, T_IN + T_EXT + 0.012, T_IN + T_EXT + 0.036, Z_B1 + 0.008, Z_B1 + 0.13, "DUHME_Wood_Walnut")
+            int_b.add_box(bw, bs0, bs1, T_OUT - T_EXT - 0.036, T_OUT - T_EXT - 0.012, Z_B1 + 0.008, Z_B1 + 0.13, "DUHME_Wood_Walnut")
 
     # =========================================================================
     # 5. LEVELS F2 & F3: CANTILEVERED ORIEL BAY STUDY LOUNGES, RESIDENTIAL WINGS,
@@ -2827,14 +3367,17 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
         for lx in (-0.86, 0.80):
             for ly in (-10.22, -9.04):
                 int_b.add_box("CORE", lx, lx + 0.06, ly, ly + 0.06, zf + 0.022, zf + 0.412, "DUHME_Wood_Walnut")
-        # Styled coffee-table hardcover books & brass accent tray + framed Purdue art flanking the Oriel Bay!
+        # Styled coffee-table hardcover books & brass accent tray + DISTINCT framed museum prints flanking the Oriel Bay!
         int_b.add_box("CORE", -0.58, -0.22, -9.85, -9.52, zf + 0.476, zf + 0.512, "DUHME_Book_0")
         int_b.add_box("CORE", -0.54, -0.26, -9.82, -9.56, zf + 0.518, zf + 0.548, "DUHME_Book_3")
         int_b.add_cyl("CORE", 0.42, -9.55, zf + 0.476, zf + 0.68, 0.06, 0.03, 10, "DUHME_Brass")
-        add_framed_art(grx_b, int_b, "CORE", -2.95, -1.75, -12.96, -12.88, zf + 1.25, zf + 2.15, "+Y", "DUHME_Tex_Art", "DUHME_Wood_Walnut")
-        add_framed_art(grx_b, int_b, "CORE", 1.75, 2.95, -12.96, -12.88, zf + 1.25, zf + 2.15, "+Y", "DUHME_Tex_Art", "DUHME_Wood_Walnut")
+        add_framed_art(grx_b, int_b, "CORE", -2.95, -1.75, -12.96, -12.88, zf + 1.25, zf + 2.15, "+Y", "DUHME_Tex_BellTower", "DUHME_Wood_Walnut")
+        add_framed_art(grx_b, int_b, "CORE", 1.75, 2.95, -12.96, -12.88, zf + 1.25, zf + 2.15, "+Y", "DUHME_Tex_Botanical", "DUHME_Wood_Walnut")
         add_stocked_bookcase(int_b, "CORE", -5.95, -5.50, -11.40, -8.20, zf, zf + 2.18, open_dir="+X")
         add_framed_art(grx_b, int_b, "CORE", 2.26, 2.34, -4.90, -3.50, zf + 1.15, zf + 2.18, "-X", "DUHME_Tex_Art", "DUHME_Wood_Walnut")
+        # Walnut baseboards along South Lounge piers
+        int_b.add_box("CORE", -6.10, -1.42, -12.94, -12.91, zf + 0.008, zf + 0.13, "DUHME_Wood_Walnut")
+        int_b.add_box("CORE", 1.42, 6.10, -12.94, -12.91, zf + 0.008, zf + 0.13, "DUHME_Wood_Walnut")
         add_ceiling_troffer(int_b, "CORE", 0.0, -9.80, zc, 0.80, 0.80)
         add_fixture_light(coll, root, f"L_F{fl_idx}_OrielLounge", "CORE", 0.0, -9.80, zc - 0.16, 2.2, 2.2, 300.0)
         add_ceiling_troffer(int_b, "CORE", 0.20, -3.00, zc, 0.72, 0.72)
@@ -2843,16 +3386,16 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
 
         # --- 5B. DOUBLE-LOADED NW & NE RESIDENTIAL WINGS (s = 2.2 .. 29.05) ---
         for wi, wframe in enumerate(("NW", "NE")):
-            # Corridor walls (t = 7.50..7.66 & 9.44..9.60) w/ cased oak room doors + dark-oak baseboards!
+            # Corridor walls (t = 7.50..7.66 & 9.44..9.60) w/ strictly INWARD-swinging cased oak room doors + plaques!
             door_s = [4.0, 8.2, 12.6, 17.6, 21.8, 26.0]
             in_dops = [(ds, ds + 1.00, zf + 0.008, zf + 2.24) for ds in door_s]
             out_dops = [(ds, ds + 1.00, zf + 0.008, zf + 2.24) for ds in door_s]
             int_b.add_wall_x_punched(wframe, 2.20, 29.04, 7.50, 7.66, zf + 0.008, zc - 0.008, in_dops, "DUHME_Wall_Cream")
             int_b.add_wall_x_punched(wframe, 2.20, 29.04, 9.44, 9.60, zf + 0.008, zc - 0.008, out_dops, "DUHME_Wall_Cream")
             for c0, c1, za, zb in in_dops:
-                add_cased_door(int_b, wframe, c0, c1, 7.50, 7.66, za, zb, axis="X", ajar_deg=18.0)
+                add_cased_door(int_b, wframe, c0, c1, 7.50, 7.66, za, zb, axis="X", ajar_deg=18.0, swing_dir=-1.0, plaque_dir=1.0)
             for c0, c1, za, zb in out_dops:
-                add_cased_door(int_b, wframe, c0, c1, 9.44, 9.60, za, zb, axis="X", ajar_deg=18.0)
+                add_cased_door(int_b, wframe, c0, c1, 9.44, 9.60, za, zb, axis="X", ajar_deg=18.0, swing_dir=1.0, plaque_dir=-1.0)
             # Corridor carpet runner & baseboards (broken cleanly at every door!)
             int_b.add_box(wframe, 2.30, 29.00, 7.72, 9.38, zf + 0.006, zf + 0.018, "DUHME_Floor_Corridor")
             prev_s = 2.22
@@ -2867,36 +3410,99 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
             for sp in seps:
                 int_b.add_box(wframe, sp - 0.08, sp + 0.08, T_IN + T_EXT + 0.014, 7.48, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
                 int_b.add_box(wframe, sp - 0.08, sp + 0.08, 9.62, T_OUT - T_EXT - 0.014, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
-            # Inner Bay 0: Enclosed 4-Wall Community Kitchenette (s = 2.2..5.5, t = 2.4..7.45, door cleanly clear of cabinets!)
+            # Inner Bay 0: COMPLETE 4-Wall Community Kitchenette on solid West wall (s=2.36..3.12, facing +X, 100% clear of door & window!)
             int_b.add_box(wframe, 2.20, 2.36, T_IN + T_EXT + 0.014, 7.48, zf + 0.008, zc - 0.008, "DUHME_Wall_Cream")
-            int_b.add_box(wframe, 2.42, 3.92, 6.72, 7.42, zf + 0.008, zf + 0.88, "DUHME_Wood_Oak")
-            int_b.add_box(wframe, 2.42, 3.92, 6.70, 7.42, zf + 0.888, zf + 0.93, "DUHME_Granite_Top")
-            int_b.add_box(wframe, 2.42, 3.92, 7.36, 7.44, zf + 0.938, zf + 1.48, "DUHME_Tile_Subway")
-            int_b.add_box(wframe, 2.42, 3.92, 7.06, 7.44, zf + 1.49, zf + 2.18, "DUHME_Wood_Oak")  # upper cabinets
-            int_b.add_box(wframe, 2.42, 3.12, 5.10, 6.55, zf + 0.008, zf + 1.98, "DUHME_Steel_Brushed")  # fridge on s=2.36 wall!
-            int_b.add_cyl(wframe, 4.30, 4.40, zf + 0.008, zf + 0.74, 0.05, 0.05, 10, "DUHME_Iron_Black")
-            int_b.add_cyl(wframe, 4.30, 4.40, zf + 0.746, zf + 0.79, 0.54, 0.54, 16, "DUHME_Wood_Walnut")
+            int_b.add_box(wframe, 2.38, 5.50, 2.42, 7.46, zf + 0.006, zf + 0.018, "DUHME_Tile_BathFloor")
+            # Properly oriented Stainless French-Door Refrigerator at t = 6.32..7.22 (facing +X into room!)
+            int_b.add_box(wframe, 2.38, 3.00, 6.32, 7.22, zf + 0.022, zf + 2.02, "DUHME_Steel_Brushed")
+            int_b.add_box(wframe, 3.012, 3.09, 6.33, 6.76, zf + 0.66, zf + 2.00, "DUHME_Steel_Brushed")  # left French door
+            int_b.add_box(wframe, 3.012, 3.09, 6.78, 7.21, zf + 0.66, zf + 2.00, "DUHME_Steel_Brushed")  # right French door
+            int_b.add_box(wframe, 3.012, 3.09, 6.33, 7.21, zf + 0.04, zf + 0.63, "DUHME_Steel_Brushed")  # bottom freezer drawer
+            int_b.add_box(wframe, 3.102, 3.128, 6.71, 6.74, zf + 1.02, zf + 1.66, "DUHME_Chrome")         # handles
+            int_b.add_box(wframe, 3.102, 3.128, 6.80, 6.83, zf + 1.02, zf + 1.66, "DUHME_Chrome")
+            int_b.add_box(wframe, 3.102, 3.128, 6.52, 7.02, zf + 0.54, zf + 0.57, "DUHME_Chrome")
+            # Lower Shaker Oak Cabinets + Chrome Bar Pulls (t = 3.10..6.26; stops below sink bowl at t=4.18..4.92!)
+            int_b.add_box(wframe, 2.38, 3.02, 3.10, 4.17, zf + 0.022, zf + 0.87, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, 2.38, 3.02, 4.18, 4.92, zf + 0.022, zf + 0.68, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, 2.38, 3.02, 4.93, 6.26, zf + 0.022, zf + 0.87, "DUHME_Wood_Oak")
+            for c_i, (ct0, ct1) in enumerate(((3.14, 3.62), (3.66, 4.14), (4.22, 4.88), (4.97, 5.58), (5.62, 6.22))):
+                int_b.add_box(wframe, 3.030, 3.048, ct0, ct1, zf + 0.08, zf + 0.64, "DUHME_Wood_Walnut")
+                py_p = ct1 - 0.06 if (c_i % 2 == 0) else ct0 + 0.06
+                int_b.add_box(wframe, 3.056, 3.072, py_p - 0.012, py_p + 0.012, zf + 0.42, zf + 0.58, "DUHME_Chrome")
+            # Granite Countertop punched at t = 4.18..4.92 for TRUE 3D HOLLOW RECESSED STAINLESS SINK & Curved Gooseneck Faucet!
+            int_b.add_box(wframe, 2.38, 3.08, 3.10, 4.17, zf + 0.88, zf + 0.93, "DUHME_Granite_Top")
+            int_b.add_box(wframe, 2.38, 3.08, 4.93, 6.26, zf + 0.88, zf + 0.93, "DUHME_Granite_Top")
+            int_b.add_box(wframe, 2.38, 2.50, 4.18, 4.92, zf + 0.88, zf + 0.93, "DUHME_Granite_Top")
+            int_b.add_box(wframe, 2.96, 3.08, 4.18, 4.92, zf + 0.88, zf + 0.93, "DUHME_Granite_Top")
+            # True 3D hollow stainless sink basin + drain + gooseneck faucet
+            int_b.add_box(wframe, 2.51, 2.95, 4.20, 4.90, zf + 0.70, zf + 0.73, "DUHME_Steel_Brushed")
+            int_b.add_box(wframe, 2.51, 2.54, 4.20, 4.90, zf + 0.734, zf + 0.935, "DUHME_Steel_Brushed")
+            int_b.add_box(wframe, 2.92, 2.95, 4.20, 4.90, zf + 0.734, zf + 0.935, "DUHME_Steel_Brushed")
+            int_b.add_box(wframe, 2.545, 2.915, 4.20, 4.23, zf + 0.734, zf + 0.935, "DUHME_Steel_Brushed")
+            int_b.add_box(wframe, 2.545, 2.915, 4.87, 4.90, zf + 0.734, zf + 0.935, "DUHME_Steel_Brushed")
+            int_b.add_cyl(wframe, 2.73, 4.55, zf + 0.732, zf + 0.742, 0.036, 0.036, 10, "DUHME_Chrome")
+            int_b.add_cyl(wframe, 2.44, 4.55, zf + 0.936, zf + 1.18, 0.016, 0.014, 8, "DUHME_Chrome")
+            int_b.add_box(wframe, 2.44, 2.66, 4.536, 4.564, zf + 1.16, zf + 1.19, "DUHME_Chrome")
+            int_b.add_cyl(wframe, 2.65, 4.55, zf + 1.08, zf + 1.16, 0.012, 0.014, 8, "DUHME_Chrome")
+            # Subway-Tile Backsplash + Upper Shaker Cabinets + Built-in Stainless Microwave Oven!
+            int_b.add_box(wframe, 2.374, 2.40, 3.10, 6.26, zf + 0.938, zf + 1.50, "DUHME_Tile_Subway")
+            int_b.add_box(wframe, 2.38, 2.78, 3.10, 4.90, zf + 1.51, zf + 2.22, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, 2.38, 2.78, 5.66, 6.26, zf + 1.51, zf + 2.22, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, 2.38, 2.82, 4.94, 5.62, zf + 1.51, zf + 1.94, "DUHME_Steel_Brushed")  # stainless microwave
+            int_b.add_box(wframe, 2.830, 2.848, 4.98, 5.44, zf + 1.56, zf + 1.88, "DUHME_Screen_OLED")
+            int_b.add_box(wframe, 2.830, 2.848, 5.48, 5.58, zf + 1.58, zf + 1.86, "DUHME_Iron_Black")
+            int_b.add_box(wframe, 2.856, 2.874, 5.42, 5.45, zf + 1.62, zf + 1.82, "DUHME_Chrome")
+            # Smooth 24-segment Round Walnut Dining Table w/ 3 Sculpted Dining Chairs + Botanical Wall Art!
+            tx_k, ty_k = 4.35, 4.65
+            int_b.add_cyl(wframe, tx_k, ty_k, zf + 0.062, zf + 0.74, 0.055, 0.055, 12, "DUHME_Iron_Black")
+            int_b.add_cyl(wframe, tx_k, ty_k, zf + 0.022, zf + 0.055, 0.28, 0.24, 16, "DUHME_Iron_Black")
+            int_b.add_cyl(wframe, tx_k, ty_k, zf + 0.746, zf + 0.79, 0.54, 0.54, 24, "DUHME_Wood_Walnut")
+            for ch_a in (30.0, 150.0, 270.0):
+                ar = math.radians(ch_a)
+                ca_k, sa_k = math.cos(ar), math.sin(ar)
+                cx_k, cy_k = tx_k + 0.72 * ca_k, ty_k + 0.72 * sa_k
+                int_b.add_cyl(wframe, cx_k, cy_k, zf + 0.022, zf + 0.45, 0.024, 0.024, 8, "DUHME_Chrome")
+                int_b.add_cyl(wframe, cx_k, cy_k, zf + 0.455, zf + 0.495, 0.20, 0.20, 14, "DUHME_Leather_Black")
+                # Sleek 3.6 cm thin tangentially oriented walnut chair backrest (0 chunky cube blocks!)
+                bx_k, by_k = cx_k + 0.175 * ca_k, cy_k + 0.175 * sa_k
+                tx_v, ty_v = -sa_k * 0.18, ca_k * 0.18
+                nx_v, ny_v = ca_k * 0.018, sa_k * 0.018
+                pts_cb = [
+                    (bx_k - tx_v - nx_v, by_k - ty_v - ny_v), (bx_k + tx_v - nx_v, by_k + ty_v - ny_v),
+                    (bx_k + tx_v + nx_v, by_k + ty_v + ny_v), (bx_k - tx_v + nx_v, by_k - ty_v + ny_v),
+                ]
+                int_b.add_prism(wframe, pts_cb, zf + 0.502, zf + 0.86, "DUHME_Wood_Walnut")
+            add_framed_art(grx_b, int_b, wframe, 5.44, 5.50, 4.00, 5.20, zf + 1.25, zf + 2.10, "-X", "DUHME_Tex_Botanical", "DUHME_Wood_Walnut")
+            int_b.add_box(wframe, 5.48, 5.51, 2.44, 7.44, zf + 0.022, zf + 0.14, "DUHME_Wood_Walnut")
             add_ceiling_troffer(int_b, wframe, 3.90, 4.95, zc, 0.65, 0.65)
             add_fixture_light(coll, root, f"L_F{fl_idx}_{wframe}_Kit", wframe, 3.90, 4.95, zc - 0.14, 1.4, 1.4, 180.0)
             # Inner Bay 4: 4-Wall Subway-Tile Community Bathroom (s = 17.1..21.4, window at 19.4 sits cleanly in center clear of stalls!)
             add_community_bath(int_b, gls_b, coll, root, wframe, 17.12, 21.38, 2.44, 7.44, zf, zc, f"F{fl_idx}_{wframe}")
-            # Furnish all 11 Residential Suites on this wing (wardrobes strictly against corridor-side interior wall -> 0 blocked glass!)
+            # Furnish all 11 Residential Suites on this wing w/ beds, desks, wardrobes, rugs, baseboards & framed art!
             bays_in = [(5.7, 9.1), (9.3, 12.7), (12.9, 16.9), (21.6, 25.5), (25.7, 29.0)]
             bays_out = [(2.3, 5.5), (5.7, 9.1), (9.3, 12.7), (12.9, 16.9), (17.1, 21.4), (21.6, 25.5), (25.7, 29.0)]
             for bi, (s0, s1) in enumerate(bays_in):
                 q = quilts[(bi + fl_idx + wi) % 4]
+                art_m = suite_arts[(bi + fl_idx + wi) % 4]
                 add_twin_bed(int_b, wframe, s0 + 0.22, 3.30, zf, "X", q)
                 add_study_desk(int_b, wframe, s1 - 0.85, 5.75, zf, "X", -1.0)
                 int_b.add_box(wframe, s0 + 0.22, s0 + 0.82, 6.20, 7.30, zf + 0.008, zf + 2.02, "DUHME_Wood_Oak")
                 int_b.add_box(wframe, s0 + 0.80, s1 - 0.80, 4.35, 5.45, zf + 0.006, zf + 0.018, "DUHME_Rug_Rose")
+                add_framed_art(grx_b, int_b, wframe, s1 - 0.14, s1 - 0.08, 4.40, 5.40, zf + 1.25, zf + 2.02, "-X", art_m, "DUHME_Wood_Walnut")
+                int_b.add_box(wframe, s0 + 0.02, s1 - 0.02, 2.42, 2.445, zf + 0.008, zf + 0.12, "DUHME_Wood_Walnut")
+                int_b.add_box(wframe, s1 - 0.115, s1 - 0.09, 2.46, 7.42, zf + 0.008, zf + 0.12, "DUHME_Wood_Walnut")
                 add_ceiling_troffer(int_b, wframe, 0.5 * (s0 + s1), 4.95, zc, 0.58, 0.58)
                 add_fixture_light(coll, root, f"L_F{fl_idx}_{wframe}_I{bi}", wframe, 0.5 * (s0 + s1), 4.95, zc - 0.14, 1.4, 1.4, 160.0)
             for bi, (s0, s1) in enumerate(bays_out):
                 q = quilts[(bi + fl_idx + wi + 2) % 4]
+                art_m = suite_arts[(bi + fl_idx + wi + 1) % 4]
                 add_twin_bed(int_b, wframe, s0 + 0.22, 12.60, zf, "X", q)
                 add_study_desk(int_b, wframe, s1 - 0.85, 10.65, zf, "X", 1.0)
                 int_b.add_box(wframe, s0 + 0.22, s0 + 0.82, 9.75, 10.85, zf + 0.008, zf + 2.02, "DUHME_Wood_Oak")
                 int_b.add_box(wframe, s0 + 0.80, s1 - 0.80, 11.40, 12.50, zf + 0.006, zf + 0.018, "DUHME_Rug_Rose")
+                add_framed_art(grx_b, int_b, wframe, s1 - 0.14, s1 - 0.08, 11.50, 12.50, zf + 1.25, zf + 2.02, "-X", art_m, "DUHME_Wood_Walnut")
+                int_b.add_box(wframe, s0 + 0.02, s1 - 0.02, 14.655, 14.68, zf + 0.008, zf + 0.12, "DUHME_Wood_Walnut")
+                int_b.add_box(wframe, s1 - 0.115, s1 - 0.09, 9.66, 14.64, zf + 0.008, zf + 0.12, "DUHME_Wood_Walnut")
                 add_ceiling_troffer(int_b, wframe, 0.5 * (s0 + s1), 12.10, zc, 0.58, 0.58)
                 add_fixture_light(coll, root, f"L_F{fl_idx}_{wframe}_O{bi}", wframe, 0.5 * (s0 + s1), 12.10, zc - 0.14, 1.4, 1.4, 160.0)
             # Corridor troffers + native lights + glowing EXIT signs at both ends
@@ -2908,7 +3514,7 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
 
     # =========================================================================
     # 6. LEVEL F4 (4TH STORY TUDOR ATTIC): SOUTH GABLE QUIET STUDY LOUNGE,
-    #    BRIGHT ELEVATOR LOBBY & NW/NE DORMER STUDY STUDIOS (ZERO DARK VOIDS!)
+    #    FURNISHED ELEVATOR LOBBY & PARTITIONED DOUBLE-LOADED DORMER STUDY WINGS!
     # =========================================================================
     # Exposed dark-oak Tudor collar beams across F4 South Gable Study Lounge (strictly inside knee walls u = ±3.64!)
     for bv in (-11.4, -7.8):
@@ -2920,20 +3526,79 @@ def build_interior(int_b: UVBuilder, gls_b: UVBuilder, grx_b: UVBuilder, coll, r
     for lx in (-0.80, 0.74):
         for ly in (-10.42, -9.24):
             int_b.add_box("CORE", lx, lx + 0.06, ly, ly + 0.06, Z_F4 + 0.022, Z_F4 + 0.412, "DUHME_Wood_Walnut")
-    add_stocked_bookcase(int_b, "CORE", -3.60, -3.16, -12.20, -10.00, Z_F4, Z_F4 + 2.02, open_dir="+X")
-    add_stocked_bookcase(int_b, "CORE", 3.16, 3.60, -12.20, -10.00, Z_F4, Z_F4 + 2.02, open_dir="-X")
-    add_framed_art(grx_b, int_b, "CORE", 2.26, 2.34, -4.90, -3.50, Z_F4 + 1.05, Z_F4 + 2.05, "-X", "DUHME_Tex_Art", "DUHME_Wood_Walnut")
+    add_stocked_bookcase(int_b, "CORE", -3.60, -3.16, -12.20, -10.00, Z_F4, Z_F4 + 1.98, open_dir="+X")
+    add_stocked_bookcase(int_b, "CORE", 3.16, 3.60, -12.20, -10.00, Z_F4, Z_F4 + 1.98, open_dir="-X")
+    # Furnished F4 Attic Elevator Lobby (console table, brass lamp, stacked books, framed Aviation & BellTower prints, walnut baseboards!)
+    int_b.add_box("CORE", -0.85, 0.85, -3.66, -3.22, Z_F4 + 0.74, Z_F4 + 0.79, "DUHME_Wood_Walnut")
+    for lx in (-0.78, 0.72):
+        for ly in (-3.62, -3.30):
+            int_b.add_box("CORE", lx, lx + 0.06, ly, ly + 0.06, Z_F4 + 0.008, Z_F4 + 0.732, "DUHME_Wood_Walnut")
+    int_b.add_cyl("CORE", -0.52, -3.44, Z_F4 + 0.798, Z_F4 + 1.08, 0.07, 0.024, 10, "DUHME_Brass")
+    int_b.add_cyl("CORE", -0.52, -3.44, Z_F4 + 1.08, Z_F4 + 1.26, 0.14, 0.09, 12, "DUHME_Lamp_Warm")
+    int_b.add_box("CORE", 0.15, 0.52, -3.55, -3.32, Z_F4 + 0.798, Z_F4 + 0.835, "DUHME_Book_1")
+    int_b.add_box("CORE", 0.18, 0.48, -3.53, -3.35, Z_F4 + 0.842, Z_F4 + 0.872, "DUHME_Book_0")
+    add_framed_art(grx_b, int_b, "CORE", -0.78, 0.78, -3.28, -3.21, Z_F4 + 1.15, Z_F4 + 2.02, "-Y", "DUHME_Tex_Aviation", "DUHME_Wood_Walnut")
+    add_framed_art(grx_b, int_b, "CORE", 2.26, 2.34, -4.90, -3.50, Z_F4 + 1.05, Z_F4 + 2.00, "-X", "DUHME_Tex_BellTower", "DUHME_Wood_Walnut")
+    int_b.add_box("CORE", -1.96, 2.36, -3.22, -3.20, Z_F4 + 0.008, Z_F4 + 0.13, "DUHME_Wood_Walnut")
     add_ceiling_troffer(int_b, "CORE", 0.0, -9.60, Z_CF4, 0.78, 0.78)
     add_fixture_light(coll, root, "L_F4_AtticLounge", "CORE", 0.0, -9.60, Z_CF4 - 0.16, 2.2, 2.2, 300.0)
     add_ceiling_troffer(int_b, "CORE", 0.20, -4.40, Z_CF4, 0.72, 0.72)
     add_fixture_light(coll, root, "L_F4_Lobby_N", "CORE", 0.20, -4.40, Z_CF4 - 0.16, 1.8, 1.8, 240.0)
-    # Brightly illuminated F4 NW & NE Attic Study Studios (strictly inside knee-walls t = 5.20..11.88!)
-    for wframe in ("NW", "NE"):
-        for s_st in (6.5, 14.5, 22.5):
-            add_study_desk(int_b, wframe, s_st, 6.20, Z_F4, "X", 1.0)
-            add_twin_bed(int_b, wframe, s_st - 1.0, 10.50, Z_F4, "X", "DUHME_Fabric_Navy")
-            add_ceiling_troffer(int_b, wframe, s_st, 8.54, Z_CF4, 0.70, 0.70)
-            add_fixture_light(coll, root, f"L_F4_{wframe}_{int(s_st)}", wframe, s_st, 8.54, Z_CF4 - 0.14, 1.8, 1.8, 220.0)
+    # PARTITIONED Double-Loaded F4 NW & NE Attic Wings: Central Corridor (t=7.72..9.36) + 8 Enclosed Private Dormer Study Studios per Wing!
+    f4_door_s = [4.6, 11.0, 17.6, 24.2]
+    f4_seps = [8.4, 15.0, 21.6]
+    f4_bays = [(2.16, 8.30), (8.50, 14.90), (15.10, 21.50), (21.70, 28.56)]
+    for wi, wframe in enumerate(("NW", "NE")):
+        f4_in_ops = [(ds, ds + 0.96, Z_F4 + 0.008, Z_F4 + 2.04) for ds in f4_door_s]
+        f4_out_ops = [(ds, ds + 0.96, Z_F4 + 0.008, Z_F4 + 2.04) for ds in f4_door_s]
+        int_b.add_wall_x_punched(wframe, 2.14, S_END_STEP - 0.45, 7.56, 7.72, Z_F4 + 0.008, Z_CF4 - 0.008, f4_in_ops, "DUHME_Wall_Cream")
+        int_b.add_wall_x_punched(wframe, 2.14, S_END_STEP - 0.45, 9.36, 9.52, Z_F4 + 0.008, Z_CF4 - 0.008, f4_out_ops, "DUHME_Wall_Cream")
+        for c0, c1, za, zb in f4_in_ops:
+            add_cased_door(int_b, wframe, c0, c1, 7.56, 7.72, za, zb, axis="X", ajar_deg=18.0, swing_dir=-1.0, plaque_dir=1.0)
+        for c0, c1, za, zb in f4_out_ops:
+            add_cased_door(int_b, wframe, c0, c1, 9.36, 9.52, za, zb, axis="X", ajar_deg=18.0, swing_dir=1.0, plaque_dir=-1.0)
+        # Attic corridor carpet runner, walnut baseboards, troffers, EXIT signs & framed end-wall art!
+        int_b.add_box(wframe, 2.24, S_END_STEP - 0.50, 7.78, 9.30, Z_F4 + 0.006, Z_F4 + 0.018, "DUHME_Floor_Corridor")
+        prev_s = 2.16
+        for ds in f4_door_s:
+            int_b.add_box(wframe, prev_s, ds - 0.02, 7.73, 7.755, Z_F4 + 0.008, Z_F4 + 0.13, "DUHME_Wood_Walnut")
+            int_b.add_box(wframe, prev_s, ds - 0.02, 9.325, 9.35, Z_F4 + 0.008, Z_F4 + 0.13, "DUHME_Wood_Walnut")
+            prev_s = ds + 0.98
+        int_b.add_box(wframe, prev_s, S_END_STEP - 0.46, 7.73, 7.755, Z_F4 + 0.008, Z_F4 + 0.13, "DUHME_Wood_Walnut")
+        int_b.add_box(wframe, prev_s, S_END_STEP - 0.46, 9.325, 9.35, Z_F4 + 0.008, Z_F4 + 0.13, "DUHME_Wood_Walnut")
+        add_framed_art(grx_b, int_b, wframe, S_END_STEP - 0.52, S_END_STEP - 0.46, 8.05, 9.05, Z_F4 + 1.05, Z_F4 + 1.92, "-X",
+                       "DUHME_Tex_Art" if wi == 0 else "DUHME_Tex_Botanical", "DUHME_Wood_Walnut")
+        for lc in (5.2, 11.6, 18.2, 24.8):
+            add_ceiling_troffer(int_b, wframe, lc, 8.54, Z_CF4, 0.62, 0.62)
+            add_fixture_light(coll, root, f"L_F4_{wframe}_C{int(lc)}", wframe, lc, 8.54, Z_CF4 - 0.14, 1.4, 1.4, 150.0)
+        add_exit_sign(grx_b, int_b, wframe, 3.2, 8.54, Z_CF4, axis="Y")
+        add_exit_sign(grx_b, int_b, wframe, 27.6, 8.54, Z_CF4, axis="Y")
+        # Cross-walls subdividing 4 inner & 4 outer enclosed dormer study studios per wing
+        for sp in f4_seps:
+            int_b.add_box(wframe, sp - 0.08, sp + 0.08, 5.21, 7.54, Z_F4 + 0.008, Z_CF4 - 0.008, "DUHME_Wall_Cream")
+            int_b.add_box(wframe, sp - 0.08, sp + 0.08, 9.54, 11.87, Z_F4 + 0.008, Z_CF4 - 0.008, "DUHME_Wall_Cream")
+        for bi, (bs0, bs1) in enumerate(f4_bays):
+            bm = 0.5 * (bs0 + bs1)
+            q_in = quilts[(bi + wi) % 4]
+            q_out = quilts[(bi + wi + 2) % 4]
+            # Inner attic studio (t = 5.20..7.55)
+            add_twin_bed(int_b, wframe, bs0 + 0.30, 5.32, Z_F4, "X", q_in)
+            add_study_desk(int_b, wframe, bs1 - 0.95, 5.65, Z_F4, "X", 1.0)
+            int_b.add_box(wframe, bs0 + 0.30, bs0 + 0.86, 6.65, 7.45, Z_F4 + 0.008, Z_F4 + 1.92, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, bm - 0.70, bm + 0.70, 6.45, 7.35, Z_F4 + 0.006, Z_F4 + 0.018, "DUHME_Rug_Rose")
+            add_framed_art(grx_b, int_b, wframe, bm - 0.45, bm + 0.45, 5.21, 5.26, Z_F4 + 1.08, Z_F4 + 1.84, "+Y", suite_arts[(bi + wi) % 4], "DUHME_Wood_Walnut")
+            int_b.add_box(wframe, bs0 + 0.04, bs1 - 0.04, 5.205, 5.23, Z_F4 + 0.008, Z_F4 + 0.12, "DUHME_Wood_Walnut")
+            add_ceiling_troffer(int_b, wframe, bm, 6.38, Z_CF4, 0.55, 0.55)
+            add_fixture_light(coll, root, f"L_F4_{wframe}_I{bi}", wframe, bm, 6.38, Z_CF4 - 0.14, 1.4, 1.2, 145.0)
+            # Outer attic studio (t = 9.53..11.88)
+            add_twin_bed(int_b, wframe, bs0 + 0.30, 10.72, Z_F4, "X", q_out)
+            add_study_desk(int_b, wframe, bs1 - 0.95, 11.42, Z_F4, "X", -1.0)
+            int_b.add_box(wframe, bs0 + 0.30, bs0 + 0.86, 9.62, 10.42, Z_F4 + 0.008, Z_F4 + 1.92, "DUHME_Wood_Oak")
+            int_b.add_box(wframe, bm - 0.70, bm + 0.70, 9.72, 10.62, Z_F4 + 0.006, Z_F4 + 0.018, "DUHME_Rug_Rose")
+            add_framed_art(grx_b, int_b, wframe, bm - 0.45, bm + 0.45, 11.82, 11.87, Z_F4 + 1.08, Z_F4 + 1.84, "-Y", suite_arts[(bi + wi + 2) % 4], "DUHME_Wood_Walnut")
+            int_b.add_box(wframe, bs0 + 0.04, bs1 - 0.04, 11.85, 11.875, Z_F4 + 0.008, Z_F4 + 0.12, "DUHME_Wood_Walnut")
+            add_ceiling_troffer(int_b, wframe, bm, 10.70, Z_CF4, 0.55, 0.55)
+            add_fixture_light(coll, root, f"L_F4_{wframe}_O{bi}", wframe, bm, 10.70, Z_CF4 - 0.14, 1.4, 1.2, 145.0)
 
 
 # ---------------------------------------------------------------------------

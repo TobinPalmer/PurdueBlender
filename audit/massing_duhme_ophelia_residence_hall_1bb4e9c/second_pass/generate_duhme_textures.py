@@ -235,31 +235,136 @@ def make_carpet_amber():
 
 
 def make_purdue_art():
-    # Framed Purdue Windsor Courtyard & Tudor Gable painting
+    # Refined museum-matted architectural etching: "WINDSOR COURTYARD • 1934"
     w, h = 768, 512
-    img = Image.new("RGBA", (w, h), (168, 198, 224, 255))
+    img = Image.new("RGBA", (w, h), (238, 232, 220, 255))
     dr = ImageDraw.Draw(img)
-    # Soft sky gradient bands
-    for i in range(6):
-        dr.rectangle([0, i * 44, w, (i + 1) * 44], fill=(154 + i * 10, 186 + i * 8, 218 + i * 4, 255))
-    # Courtyard lawn & diamond walkway
-    dr.rectangle([0, 290, w, h], fill=(92, 126, 72, 255))
-    dr.polygon([(w * 0.45, 290), (w * 0.55, 290), (w * 0.68, h), (w * 0.32, h)], fill=(208, 198, 178, 255))
-    # Iconic Windsor Tudor brick gable silhouette in background
-    dr.rectangle([210, 170, 558, 300], fill=(132, 64, 48, 255))
-    dr.polygon([(270, 170), (384, 72), (498, 170)], fill=(138, 68, 52, 255), outline=(218, 210, 192, 255))
-    # Slate roof wings
-    dr.polygon([(170, 170), (285, 170), (320, 118), (205, 118)], fill=(66, 68, 72, 255))
-    dr.polygon([(483, 170), (598, 170), (563, 118), (448, 118)], fill=(66, 68, 72, 255))
-    # Stone oriel bay accent
-    dr.rectangle([358, 152, 410, 248], fill=(214, 206, 188, 255))
-    dr.rectangle([366, 166, 402, 200], fill=(64, 72, 82, 255))
-    dr.rectangle([366, 212, 402, 242], fill=(64, 72, 82, 255))
-    # Autumn Purdue oak trees flanking
-    for tx, ty, tr, tc in [(120, 220, 74, (176, 108, 42, 255)), (648, 212, 78, (152, 62, 34, 255)), (200, 258, 48, (94, 124, 58, 255)), (576, 254, 52, (194, 146, 52, 255))]:
-        dr.rectangle([tx - 8, ty + 32, tx + 8, 340], fill=(74, 54, 38, 255))
-        dr.ellipse([tx - tr, ty - tr, tx + tr, ty + tr], fill=tc)
+    # Double linen mat border
+    dr.rectangle([18, 18, w - 19, h - 19], outline=(168, 156, 136, 255), width=3)
+    dr.rectangle([54, 42, w - 55, h - 84], fill=(226, 218, 202, 255), outline=(92, 76, 58, 255), width=4)
+    # Subtle sepia architectural wash sky & lawn
+    dr.rectangle([58, 46, w - 59, 286], fill=(214, 212, 204, 255))
+    dr.rectangle([58, 286, w - 59, h - 88], fill=(184, 182, 166, 255))
+    # Crisp fine-line Tudor elevation etching (Walter Scholer 1934 style!)
+    ink = (64, 52, 42, 255)
+    soft = (112, 96, 80, 255)
+    cx = w * 0.5
+    # Central pointed gable & flanking wings in sepia ink linework
+    dr.polygon([(cx - 115, 290), (cx - 115, 168), (cx, 78), (cx + 115, 168), (cx + 115, 290)], fill=(176, 138, 118, 255), outline=ink)
+    dr.polygon([(cx - 260, 290), (cx - 260, 178), (cx - 115, 168), (cx - 115, 290)], fill=(166, 132, 114, 255), outline=ink)
+    dr.polygon([(cx + 115, 290), (cx + 115, 168), (cx + 260, 178), (cx + 260, 290)], fill=(166, 132, 114, 255), outline=ink)
+    # Steep slate roof hatching
+    dr.polygon([(cx - 275, 178), (cx - 115, 168), (cx - 95, 122), (cx - 235, 122)], fill=(96, 98, 102, 255), outline=ink)
+    dr.polygon([(cx + 115, 168), (cx + 275, 178), (cx + 235, 122), (cx + 95, 122)], fill=(96, 98, 102, 255), outline=ink)
+    # Limestone oriel bay & pointed Tudor archway
+    dr.rectangle([cx - 32, 138, cx + 32, 242], fill=(224, 218, 204, 255), outline=ink, width=3)
+    dr.rectangle([cx - 22, 148, cx + 22, 182], fill=(82, 86, 92, 255), outline=ink, width=2)
+    dr.rectangle([cx - 22, 198, cx + 22, 232], fill=(82, 86, 92, 255), outline=ink, width=2)
+    dr.pieslice([cx - 24, 252, cx + 24, 312], 180, 360, fill=(72, 56, 44, 255), outline=ink, width=3)
+    # Fine architectural hatching & caption
+    for wx in (-220, -172, -82, 54, 144, 192):
+        for wy in (192, 242):
+            dr.rectangle([cx + wx, wy, cx + wx + 28, wy + 34], fill=(96, 100, 104, 255), outline=(228, 222, 210, 255), width=2)
+    # Diamond courtyard path lines
+    dr.line([(cx, 294), (cx - 120, h - 88)], fill=soft, width=2)
+    dr.line([(cx, 294), (cx + 120, h - 88)], fill=soft, width=2)
+    draw_centered(dr, "OPHELIA DUHME HALL  •  WINDSOR COURTYARD  •  EST. 1934", cx, h - 46, get_font(20, True, True), ink)
     img.save(os.path.join(OUT_DIR, "DUHME_Purdue_Art.png"))
+
+
+def make_art_bell_tower():
+    # Refined museum-matted gold & charcoal architectural engraving: "PURDUE BELL TOWER"
+    w, h = 768, 512
+    img = Image.new("RGBA", (w, h), (238, 234, 224, 255))
+    dr = ImageDraw.Draw(img)
+    dr.rectangle([18, 18, w - 19, h - 19], outline=(176, 152, 98, 255), width=3)
+    dr.rectangle([54, 42, w - 55, h - 84], fill=(38, 42, 48, 255), outline=(182, 150, 82, 255), width=4)
+    gold = (214, 182, 104, 255)
+    soft_g = (154, 130, 76, 255)
+    cx = w * 0.5
+    # Architectural sky grid lines
+    for gy in range(86, 390, 48):
+        dr.line([(62, gy), (w - 63, gy)], fill=(52, 56, 62, 255), width=1)
+    # Iconic Purdue Bell Tower silhouette in fine gold linework
+    dr.rectangle([cx - 56, 134, cx + 56, 404], fill=(56, 52, 48, 255), outline=gold, width=3)
+    dr.rectangle([cx - 66, 124, cx + 66, 138], fill=(176, 146, 82, 255), outline=gold, width=2)
+    # Open carillon belfry & pyramid spire
+    dr.rectangle([cx - 44, 86, cx + 44, 124], outline=gold, width=3)
+    dr.polygon([(cx - 46, 86), (cx, 54), (cx + 46, 86)], fill=(176, 146, 82, 255), outline=gold)
+    # Clock dial & vertical brick pilasters
+    dr.ellipse([cx - 28, 152, cx + 28, 208], fill=(232, 226, 210, 255), outline=gold, width=4)
+    dr.line([(cx, 180), (cx, 160)], fill=(38, 42, 48, 255), width=4)
+    dr.line([(cx, 180), (cx + 16, 180)], fill=(38, 42, 48, 255), width=4)
+    for px in (-38, -14, 14, 38):
+        dr.line([(cx + px, 224), (cx + px, 396)], fill=soft_g, width=2)
+    # Arched base portal
+    dr.pieslice([cx - 24, 330, cx + 24, 404], 180, 360, fill=(28, 30, 34, 255), outline=gold, width=3)
+    # Flanking minimalist campus trees
+    for sx in (-170, 170):
+        dr.ellipse([cx + sx - 44, 276, cx + sx + 44, 364], outline=soft_g, width=2)
+        dr.line([(cx + sx, 364), (cx + sx, 404)], fill=soft_g, width=3)
+    draw_centered(dr, "PURDUE BELL TOWER  •  WEST LAFAYETTE, INDIANA", cx, h - 46, get_font(20, True, True), (52, 44, 34, 255))
+    img.save(os.path.join(OUT_DIR, "DUHME_Art_BellTower.png"))
+
+
+def make_art_botanical():
+    # Refined museum-matted botanical plate: "LIRIODENDRON TULIPIFERA • INDIANA STATE TREE"
+    w, h = 768, 512
+    img = Image.new("RGBA", (w, h), (242, 238, 228, 255))
+    dr = ImageDraw.Draw(img)
+    dr.rectangle([18, 18, w - 19, h - 19], outline=(136, 148, 124, 255), width=3)
+    dr.rectangle([54, 42, w - 55, h - 84], fill=(234, 230, 218, 255), outline=(92, 104, 82, 255), width=3)
+    cx = w * 0.5
+    stem = (78, 92, 62, 255)
+    leaf1 = (104, 128, 84, 255)
+    leaf2 = (132, 152, 104, 255)
+    petal = (206, 172, 82, 255)
+    # Graceful curved botanical stem & tulip poplar leaves
+    dr.line([(cx - 140, 388), (cx - 20, 230), (cx + 90, 118)], fill=stem, width=6)
+    dr.line([(cx - 42, 260), (cx + 120, 290)], fill=stem, width=4)
+    dr.line([(cx + 12, 198), (cx - 125, 154)], fill=stem, width=4)
+    # Stylized symmetrical botanical leaves
+    for (lx, ly, r, col) in [
+        (cx - 135, 150, 56, leaf1), (cx + 135, 294, 54, leaf2),
+        (cx - 96, 300, 48, leaf2), (cx + 96, 196, 46, leaf1),
+    ]:
+        dr.polygon([(lx, ly - r), (lx + r * 0.78, ly - r * 0.15), (lx + r * 0.45, ly + r * 0.78),
+                    (lx - r * 0.45, ly + r * 0.78), (lx - r * 0.78, ly - r * 0.15)], fill=col, outline=stem)
+        dr.line([(lx, ly - r * 0.8), (lx, ly + r * 0.75)], fill=stem, width=2)
+    # Golden tulip-poplar blossom at upper branch tip
+    bx, by = cx + 92, 114
+    for dx, dy in [(-24, -10), (0, -24), (24, -10)]:
+        dr.ellipse([bx + dx - 22, by + dy - 30, bx + dx + 22, by + dy + 22], fill=petal, outline=(142, 108, 42, 255), width=3)
+    draw_centered(dr, "LIRIODENDRON TULIPIFERA  •  WINDSOR GARDENS PLATE IV", cx, h - 46, get_font(19, True, True), (64, 72, 54, 255))
+    img.save(os.path.join(OUT_DIR, "DUHME_Art_Botanical.png"))
+
+
+def make_art_aviation():
+    # Refined vintage navy blueprint print: "LOCKHEED ELECTRA 10E • PURDUE AERONAUTICS 1936"
+    w, h = 768, 512
+    img = Image.new("RGBA", (w, h), (236, 232, 222, 255))
+    dr = ImageDraw.Draw(img)
+    dr.rectangle([18, 18, w - 19, h - 19], outline=(58, 78, 108, 255), width=3)
+    dr.rectangle([50, 38, w - 51, h - 82], fill=(28, 48, 78, 255), outline=(218, 212, 194, 255), width=4)
+    line_c = (224, 232, 242, 255)
+    grid_c = (44, 70, 106, 255)
+    # Blueprint technical grid
+    for gx in range(74, w - 54, 36):
+        dr.line([(gx, 42), (gx, h - 86)], fill=grid_c, width=1)
+    for gy in range(62, h - 86, 36):
+        dr.line([(54, gy), (w - 55, gy)], fill=grid_c, width=1)
+    cx, cy = w * 0.5, 226
+    # Crisp top-down blueprint planform of Amelia Earhart's twin-engine Electra 10E!
+    dr.polygon([(cx - 24, cy - 115), (cx + 24, cy - 115), (cx + 14, cy + 125), (cx - 14, cy + 125)], outline=line_c, width=4)
+    dr.polygon([(cx - 245, cy - 16), (cx + 245, cy - 16), (cx + 235, cy + 28), (cx - 235, cy + 28)], outline=line_c, width=4)
+    dr.rectangle([cx - 82, cy + 104, cx + 82, cy + 126], outline=line_c, width=3)  # tailplane
+    dr.rectangle([cx - 84, cy + 94, cx - 74, cy + 134], fill=line_c)  # twin rudder L
+    dr.rectangle([cx + 74, cy + 94, cx + 84, cy + 134], fill=line_c)  # twin rudder R
+    for ex in (-88, 88):
+        dr.rectangle([cx + ex - 16, cy - 48, cx + ex + 16, cy + 22], outline=line_c, width=3)  # engine nacelles
+        dr.line([(cx + ex - 28, cy - 54), (cx + ex + 28, cy - 54)], fill=(224, 188, 92, 255), width=3)  # prop arcs
+    draw_centered(dr, "PURDUE AERONAUTICS  •  LOCKHEED ELECTRA 10E  •  1936", cx, h - 46, get_font(19, True, True), (36, 48, 66, 255))
+    img.save(os.path.join(OUT_DIR, "DUHME_Art_Aviation.png"))
 
 
 def make_exit_sign():
@@ -281,5 +386,8 @@ if __name__ == "__main__":
     make_floral_upholstery()
     make_carpet_amber()
     make_purdue_art()
+    make_art_bell_tower()
+    make_art_botanical()
+    make_art_aviation()
     make_exit_sign()
-    print(f"Generated 10 Duhme Hall RGBA textures in {OUT_DIR}")
+    print(f"Generated 13 Duhme Hall RGBA textures in {OUT_DIR}")

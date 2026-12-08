@@ -229,6 +229,7 @@ def run_strict_audit(rev_dir: str):
         "blocked_samples": blocked_hits[:10],
     }
     os.makedirs(rev_dir, exist_ok=True)
+    json.dump(res, open(os.path.join(rev_dir, "fresh_open_check.json"), "w"), indent=2)
     json.dump(res, open(os.path.join(rev_dir, "self_audit.json"), "w"), indent=2)
     print("SELF_AUDIT:", json.dumps({k: v for k, v in res.items() if "samples" not in k}))
     if diff_hits:
@@ -248,6 +249,8 @@ def setup_cycles(samples: int, res_x: int = 1280, res_y: int = 800, exposure: fl
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = samples
+    sc.cycles.use_adaptive_sampling = True
+    sc.cycles.adaptive_threshold = 0.025
     sc.cycles.use_denoising = True
     sc.cycles.max_bounces = 8
     sc.cycles.diffuse_bounces = 4
@@ -379,16 +382,20 @@ def render_interiors(rev_dir: str, samples: int, only=None, part: str = "all"):
         ("int_05_f2_nw_corridor.png",          f2w("NW", 3.4, 8.55, 6.20),     f2w("NW", 26.0, 8.55, 6.10),    22.0),
         ("int_06_f2_student_suite.png",        f2w("NW", 6.90, 11.60, 6.18),     f2w("NW", 8.95, 11.95, 5.45),     18.0),
         ("int_07_f2_community_bath.png",       f2w("NW", 19.2, 7.0, 6.22),     f2w("NW", 19.2, 2.8, 5.75),     19.0),
-        ("int_08_f2_kitchenette.png",          f2w("NW", 5.0, 3.2, 6.20),      f2w("NW", 3.4, 7.2, 5.95),      20.0),
-        ("int_09_f3_oriel_bay_lounge.png",     f2w("CORE", -2.2, -7.6, 9.38),  f2w("CORE", 0.4, -14.2, 9.15),  21.0),
-        ("int_10_f4_attic_lounge.png",         f2w("CORE", -2.6, -11.4, 12.40),f2w("CORE", 2.2, -6.2, 12.10),  20.0),
-        ("int_11_central_stairwell.png",       f2w("CORE", -4.1, -5.5, 12.60), f2w("CORE", -2.7, -3.5, 10.40), 19.0),
-        ("int_12_b1_laundry_room.png",         f2w("NW", 3.6, 8.4, 0.22),      f2w("NW", 13.6, 8.4, -0.20),    20.0),
-        ("int_13_b1_music_piano_room.png",     f2w("NW", 15.8, 10.2, 0.22),    f2w("NW", 18.4, 3.0, -0.35),    21.0),
-        ("int_14_b1_rec_billiards_tunnel.png", f2w("NE", 5.0, 11.2, 0.22),     f2w("NE", 14.5, 5.2, -0.30),    20.0),
+        ("int_08_f2_kitchenette.png",          f2w("NW", 5.25, 3.10, 6.22),     f2w("NW", 2.65, 5.25, 5.75),      19.0),
+        ("int_09_f3_oriel_bay_lounge.png",     f2w("CORE", -2.2, -7.6, 9.38),   f2w("CORE", 0.4, -14.2, 9.15),    21.0),
+        ("int_10_f4_attic_lounge.png",         f2w("CORE", -2.6, -11.4, 12.35), f2w("CORE", 1.8, -4.6, 12.00),    20.0),
+        ("int_11_central_stairwell.png",       f2w("CORE", -4.1, -5.5, 12.55),  f2w("CORE", -2.7, -3.5, 10.40),   19.0),
+        ("int_12_b1_laundry_room.png",         f2w("NW", 3.6, 8.4, 0.22),       f2w("NW", 13.6, 8.4, -0.20),      20.0),
+        ("int_13_b1_music_piano_room.png",     f2w("NW", 15.2, 10.6, 0.25),     f2w("NW", 18.2, 4.2, -0.35),      20.0),
+        ("int_14_b1_rec_billiards_tunnel.png", f2w("NE", 5.0, 11.2, 0.22),      f2w("NE", 14.5, 5.2, -0.30),      20.0),
+        ("int_15_f4_nw_attic_corridor.png",    f2w("NW", 3.6, 8.54, 12.22),     f2w("NW", 28.0, 8.54, 12.10),     21.0),
+        ("int_16_b1_ne_fitness_lounge.png",    f2w("NE", 19.6, 4.2, 0.22),      f2w("NE", 24.4, 11.4, -0.25),     20.0),
+        ("int_17_f4_nw_dormer_studio.png",     f2w("NW", 13.8, 7.20, 12.25),    f2w("NW", 9.6, 5.65, 11.65),      18.0),
+        ("int_18_b1_nw_study_lounge.png",      f2w("NW", 22.4, 9.2, 0.22),      f2w("NW", 27.2, 12.2, -0.30),     20.0),
     ]
     if part in ("all", "int_a", "int_b"):
-        sub_views = views if part == "all" else (views[:7] if part == "int_a" else views[7:])
+        sub_views = views if part == "all" else (views[:8] if part == "int_a" else views[8:])
         for fn, loc, tgt, lens in sub_views:
             if only and fn not in only:
                 continue
@@ -400,7 +407,7 @@ def render_interiors(rev_dir: str, samples: int, only=None, part: str = "all"):
             ("cutaway_b1.png", 0.90),
             ("cutaway_f1.png", 4.10),
             ("cutaway_f2.png", 7.30),
-            ("cutaway_f4.png", 13.15),
+            ("cutaway_f4.png", 13.00),
         ]
         for fn, z_cut in cutaways:
             if only and fn not in only:
@@ -432,7 +439,7 @@ def main():
     ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--only", default="")
     args = ap.parse_args(argv)
-    rev_dir = os.path.join(BASE_DIR, f"revision_{args.rev}")
+    rev_dir = os.path.join(BASE_DIR, args.rev)
     only = set(x.strip() for x in args.only.split(",") if x.strip()) if args.only else None
 
     if args.mode in ("audit", "all"):
