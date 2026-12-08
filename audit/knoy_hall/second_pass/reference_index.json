@@ -2,7 +2,7 @@
   "building_id": "knoy_hall",
   "building_name": "Maurice G. Knoy Hall of Technology (Purdue bldg 75, KNOY)",
   "frame": "asset-local metres: +X east, +Y north, origin at manifest placement origin (campus 218.3895, 44.1200); headings are degrees clockwise from north",
-  "compiled": "2026-12-07 (round 3c: NW tower ladder/door + r01 doc fixes)",
+  "compiled": "2026-12-08 (round 3d: roof PV/thermal LiDAR+ortho calibration + p24/Liu cores & labs)",
   "compiled_by": "Rossen second-pass agent (knoy_hall)",
   "note": "All images are public Purdue/agency sources viewed through ordinary public pages. Snapshots are downscaled reference copies for review; full-size originals stay in the cache folder. No site visit; no Street View/Maps image endpoints; no AI images.",
   "sources": [
@@ -96,8 +96,8 @@
         "Levels 1-4 floor-to-floor height 14'-8\" (4.47 m) datum"
       ],
       "viewpoint": null,
-      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p24_highres_crop.jpg; audit/knoy_hall/second_pass/sources/gateway2018_p24_knoy_typical_plan_existing_elevations.jpg",
-      "measured_or_estimated": "floor-to-floor MEASURED (drawn dimension); plan registered to the GIS footprint by hand affine, about +/-1 m"
+      "local_path": "audit/knoy_hall/second_pass/sources/gateway2018_p24_highres_crop.jpg; audit/knoy_hall/second_pass/sources/gateway2018_p24_knoy_typical_plan_existing_elevations.jpg; audit/knoy_hall/second_pass/sources/p24_liu_cores_and_labs_calibrated.jpg",
+      "measured_or_estimated": "MEASURED: 4-anchor vector CAD similarity fit (0.20098 m/pt, residuals 0.18-0.22 m) for cores 2S02/2E01/2E02 and L2-L4 lab rectangles"
     },
     {
       "id": "gateway2018_p16",
@@ -231,8 +231,8 @@
         "L1 plan: corridor loop around a big central lab area in the south block, perimeter rooms, diagonal NE wing rooms and zig-zag corridor"
       ],
       "viewpoint": null,
-      "local_path": "audit/knoy_hall/second_pass/sources/liu_dissertation_fig3_19d_knoy_ground_plan.jpg",
-      "measured_or_estimated": "plan topology; registration about +/-1 m (first-pass trace)"
+      "local_path": "audit/knoy_hall/second_pass/sources/liu_dissertation_fig3_19d_knoy_ground_plan.jpg; audit/knoy_hall/second_pass/sources/p24_liu_cores_and_labs_calibrated.jpg",
+      "measured_or_estimated": "MEASURED: upright 4-anchor similarity fit (8.058 px/m, RMS 0.15 m) for L1 West core, ENT inner vestibule screen (x ~ +5.30 m), 2E02 L1 stop, and L1 labs 106/114/155"
     },
     {
       "id": "cerias_2012_fig3_3",
@@ -315,8 +315,8 @@
       "viewpoint": {
         "type": "orthophoto"
       },
-      "local_path": "audit/knoy_hall/second_pass/sources/indianamap_ortho_2023_knoy_roof_detail.jpg",
-      "measured_or_estimated": "plan positions MEASURED to about 0.5 m"
+      "local_path": "audit/knoy_hall/second_pass/sources/indianamap_ortho_2023_knoy_roof_detail.jpg; audit/knoy_hall/second_pass/sources/knoy_roof_pv_lidar_ortho_calibrated.jpg",
+      "measured_or_estimated": "MEASURED on R4_south roof plane (z=18.73 m, 27.23 px/m) + 2018 QL2 LiDAR: PV 14x2 (-5.00..+8.85, y -45.15..-42.85, 45 deg) and solar-thermal (-3.60..+4.40 & +5.80..+7.30, y -39.50..-37.70, ~45 deg)"
     },
     {
       "id": "lidar_2018_ql2",

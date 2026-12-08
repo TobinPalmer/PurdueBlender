@@ -15,15 +15,19 @@ Changed:
 - audit/knoy_hall/second_pass/sources/bsa_dudley_highbay_north_windows_knoy_south_proof.jpg: CraneWerks N/S/E/W compass proof identifying bsa_n248/n266 windows as Knoy S face
 - audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg: 12-panel sheet of Purdue Polytechnic KNOY labs (B038, B028, G001, G007, 106, 114, 155, 206, 228, 238, 346, 374, 376)
 - audit/knoy_hall/second_pass/sources/ecn_cam67_cam68_nw_tower_ladder_door_zoom.jpg: 4x dual-webcam zoom triangulating NW tower L5 door (TW_sw_10) and galvanized caged walk-through ladder (TW_13_ne)
-- audit/knoy_hall/second_pass/reference_index.json: added 9 new source groups + tower zoom, resolved bsa_dudley_highbay_44, fixed r01 reviewer doc notes (campus_bldg75 ground-level pose, 1126 CH_A/D faces, cam68 crop note)
+- audit/knoy_hall/second_pass/sources/p24_liu_cores_and_labs_calibrated.jpg: 720-DPI calibrated p24 vector plan + upright Liu Fig. 3.19d L1 plan (RMS 0.15 m) resolving 2S02, 2E01, 2E02, ENT vestibule, L1 core walls and L1-L4 labs
+- audit/knoy_hall/second_pass/sources/knoy_roof_pv_lidar_ortho_calibrated.jpg: roof-plane-calibrated IndianaMap 2023 ortho + 2018 QL2 LiDAR 3D point overlay + 2017/cam67 PV & solar-thermal verification
+- audit/knoy_hall/second_pass/reference_index.json: added 9 new source groups + tower, core/lab and roof PV calibrated sheets; fixed r01 reviewer doc notes
 - audit/knoy_hall/second_pass/viewpoint_log.json: added 5 calibrated viewpoints and fixed campus_bldg75 / 1126 entries per review_r01
 - audit/knoy_hall/second_pass/coverage_matrix.md: updated all exterior faces and interior spaces to Round 3 evidence
 - audit/knoy_hall/second_pass/discrepancy_checklist.md: updated items #5, #10, #11, #13, #15, #16 with Round 3 measurements for r02
-- research/second_pass/buildings/knoy_hall/README.md: unified Round 3/3b/3c schedule, LiDAR risers & West step, NW tower ladder/door triangulation (Request 10) and snow-calibrated colours
-- research/second_pass/buildings/knoy_hall/interior_layout.md: reconciled 2E02 tower hoistway across sections, updated below-grade B038/B028/G001/G007 proof, ENT lobby/vestibule and L1-L4 labs
-- research/second_pass/buildings/knoy_hall/research_report.md: updated after answering Request 10 and resolving all review_r01 documentation notes
+- research/second_pass/buildings/knoy_hall/README.md: unified Round 3/3b/3c/3d schedule, LiDAR risers & West step, NW tower ladder/door triangulation (Request 10), roof PV & solar-thermal calibration (Request 13) and snow-calibrated colours
+- research/second_pass/buildings/knoy_hall/interior_layout.md: reconciled Stair 2S02, Lift 2E01, NW freight hoistway 2E02, ENT inner vestibule & lobby finishes (Request 11), L1 West-core walls & 11 L1-L4 lab rectangles/fit-outs (Request 12)
+- research/second_pass/buildings/knoy_hall/research_report.md: updated after answering Requests 10, 11, 12, and 13
 
 Verified:
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\req11_12_13\make_req11_12_13_sheets.py` -> roof-plane-calibrated `IndianaMap 2023` (`27.23 px/m`) + `2018 QL2 LiDAR` (`z_roof = 207.55 m` NAVD88 = `18.73 m` local) proving 14x2 PV at `x = -5.00..+8.85, y = -45.15..-42.85 m` (`45 deg` tilt, `z_top = 21.85 m`) and solar-thermal racks at `x = -3.60..+4.40` & `+5.80..+7.30, y = -39.50..-37.70 m` (`~45 deg`, `z_top = 21.15 m`)
+- `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\req11_12_13\measure_p24_exact_and_zoom_liu_cerias.py` & `analyze_l1_liu_and_labs.py` -> exact `p24` vector coordinates (`0.20098 m/pt`) and upright `Liu` L1 similarity fit (`8.058 px/m`, RMS `0.15 m`) for `2S02`, `2E01`, `2E02`, `ENT` vestibule, L1 core walls, and L1-L4 labs `106/114/155/206/228/238/304/346/374/376/425`
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\solve_tower_faces.py` -> two-camera ray intersection (`cam67` + `cam68`) locating NW tower galvanized caged walk-through ladder on `TW_13_ne` (`u~3.8 m` from `v13`, `z=18.73..24.52 m`) and tan L5 door on `TW_sw_10` (`u~0.5..1.45 m` NW of `T_sw`)
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\verify_lidar_risers_and_ent_z.py` -> verified LiDAR D-face risers (`S1 x=+4.55`, `T32 x=-1.95`, `T43 x=-8.35`), Penthouse bounds (`x -16.80..-1.52, y -3.87..+4.56`), and West 4-storey wall step (`y=4.65-5.0 m`)
 - `python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\knoy_hall\refs\measure_p24_openings.py` -> similarity fit `scale = 0.200980 m/pt (4.9756 pt/m)`, corner residuals `0.180-0.224 m`, `0.914 m` (`3'-0"`) mullion pitch across all faces
