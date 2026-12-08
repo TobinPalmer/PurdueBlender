@@ -1,0 +1,47 @@
+{
+  "building_id": "lyles_porter_hall",
+  "revision": "revision_r01",
+  "asset_path": "modular\\buildings\\lyles_porter_hall.blend",
+  "asset_sha256": "5030d17a2fb4fd7349fa1e8b2e73c57aa4ee86ee3aa72f62b06d866d449f561f",
+  "scene_name": "Scene",
+  "collection_exists": true,
+  "object_count": 56,
+  "mesh_count": 6,
+  "lights_in_asset": 50,
+  "bad_lights": [],
+  "stray_objects": [],
+  "cameras_in_asset": 0,
+  "font_objects": [],
+  "packed_images": [
+    "LYLE_Packed_Atrium_Sign",
+    "LYLE_Packed_Audiogram_Art",
+    "LYLE_Packed_Campus_Art",
+    "LYLE_Packed_Clinic_Sign",
+    "LYLE_Packed_IUSM_Sign",
+    "LYLE_Packed_Monument_Sign"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "materials_count": 46,
+  "total_verts": 59736,
+  "total_faces": 40166,
+  "bounds_min": [
+    -45.701,
+    -35.3555,
+    0.0
+  ],
+  "bounds_max": [
+    46.2656,
+    34.7135,
+    16.45
+  ],
+  "size_m": [
+    91.9666,
+    70.069,
+    16.45
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "ext_glass_faces_checked": 316,
+  "blocked_ext_glass_count": 0
+}
