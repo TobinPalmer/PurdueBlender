@@ -123,9 +123,13 @@ int_views = [
     ("int_06_f1_study_library",     uvz(  4.0,  -4.2, 1.65), uvz( -2.2,   1.0, 1.45), 21.0),
     ("int_07_f1_chapter_hall",      uvz(  3.6,   9.0, 1.65), uvz( -2.6,  18.8, 1.65), 21.0),
     ("int_08_f2_bathroom_main",     uvz( -5.0,  -1.1, 5.05), uvz( -4.2,   3.2, 4.70), 19.0),
-    ("int_09_f2_sister_bedroom",    uvz(  4.2, -11.4, 5.05), uvz(  1.2, -14.8, 4.55), 21.0),
+    ("int_09_f2_sister_bedroom",    uvz(  4.2, -13.0, 5.05), uvz(  1.2, -15.2, 4.55), 21.0),
     ("int_10_f2_stair_and_lounge",  uvz(  4.0,  -7.2, 5.05), uvz( -2.2,  -8.8, 4.75), 21.0),
     ("int_11_f3_attic_cold_dorm",   uvz( -1.35,-19.2, 8.05), uvz( -1.35,  -2.0, 7.60), 22.0),
+    ("int_12_f1_director_suite",    uvz(  5.6,  12.4, 1.65), uvz( 11.4,  16.8, 1.35), 21.0),
+    ("int_13_f1_se_powder_room",    uvz(  6.1,   8.3, 1.62), uvz(  8.6,  11.2, 1.32), 20.0),
+    ("int_14_f2_ne_suite",          uvz( 13.2,  15.2, 5.05), uvz( 10.4,  18.2, 4.55), 21.0),
+    ("int_15_f3_cold_dorm_south",   uvz( -1.35,  -4.8, 8.05), uvz( -1.35,-19.8, 7.75), 21.0),
 ]
 for name, pos, tgt, lens in int_views:
     if only_filter and name not in only_filter:
