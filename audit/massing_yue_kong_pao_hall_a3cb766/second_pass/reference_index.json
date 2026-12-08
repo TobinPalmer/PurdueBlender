@@ -23,6 +23,7 @@
       "viewpoint": "Southwest plaza walkway approx campus XY (31.0, -581.5), eye_z ~1.65 m, looking ENE (heading ~62 deg), Nikon D700 wide-angle (~24-28 mm FF).",
       "evidence_type": "measured (bay/mullion counts + calibrated against LiDAR 12.52m parapet)",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_purdue_south_plaza_2015.jpg",
+      "east_bays_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p1_east_bays_canopy_crop.jpg",
       "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/purdue_pao_official_south_plaza.jpg",
       "sha256": "96b0117ed5024b813241b9acc4caa7f09eba3a2d2ad4b3001d4b1ffbd2405ddd"
     },
@@ -96,6 +97,7 @@
       "evidence_type": "measured (SE niche count, fly-tower & east stair-tower cladding and mullion grid)",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_commons_se_east_panorama_2016.jpg",
       "detail_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_flytower_connector_crop.jpg",
+      "east_entry_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_entry_e3_crop.jpg",
       "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/commons_pao_panorama_2016.jpg",
       "sha256": "7ec346af14eb40ecc8adbef58483f0ac06675ad46153b0c4673063aff19e7ad7"
     },
@@ -125,15 +127,16 @@
       "retrieved": "2026-12-07",
       "captured": "ca. 2005-2008",
       "faces_or_spaces": [
-        "SW slanted studio wall (x=17.7..21.2, y=-566.9..-542.5): 3 tall studio windows (3 cols x 5 rows), warm russet-brown brick",
+        "SW slanted studio wall (24.69 m): 3 tall studio windows (3 cols x 6 rows, z 3.03..10.10 m) + Main Band 16.3m step-back at u ~3.8-4.17",
         "West glass curtain-wall stair tower (x=14.05..19.15, y=-541.4..-530.5): 6 cols x 9 rows W face, 3 cols x 9 rows S return, double entry doors, red-terracotta interior core wall",
-        "NW light-buff brick wing (x=14.5..15.2, y=-530.5..-508.6): 3-story step (3 paired windows) + 2-story step (2 paired windows)",
-        "Central-west ribbed metal mechanical penthouse (x=31.1..74.5, z=16.3..21.8 m) with 5-column louver bank on south step wall",
+        "NW light-buff brick wing (x=14.5..15.2, y=-530.5..-508.6): 3-story step (3 paired windows) + 2-story step (2 paired windows, 12.45m parapet)",
+        "Central-west ribbed metal mechanical penthouse (x=31.1..74.5, z=16.3..21.4 m) with 5-column louver bank on south step wall",
         "South curved facade receding right"
       ],
-      "viewpoint": "Southwest corner across Marsteller St approx campus XY (-6.0, -562.0), eye_z ~1.7 m, looking ENE (heading ~56 deg).",
-      "evidence_type": "measured (complete West + NW + Penthouse opening schedule & two-tone brick color calibration)",
+      "viewpoint": "Calibrated camera (-14.88, -574.01, 1.25), heading 57.42 deg, lens 27.16 mm on un-squeezed 2170x833 frame; native embedded JPEG (1633x851) has horizontal pixel-aspect squeeze factor a = 0.73744.",
+      "evidence_type": "measured (1-D projective brick-joint window schedule, pixel-aspect calibration, & two-tone brick color)",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p01_west_twilight.jpg",
+      "junction_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/ptf_p01_sw_junction_unsqueezed_crop.jpg",
       "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\helper_arch\\native\\p01_img0_1633x851.jpeg",
       "sha256": "37f4fa988f47b7d161a54a431a8170da7f77a69b245b5a444c4f6f986fabe32c"
     },
@@ -180,7 +183,7 @@
       "retrieved": "2026-12-07",
       "captured": "2024-02-16",
       "faces_or_spaces": [
-        "Southwest end of South curved facade in winter leaf-off: clearly exposes all 3 West 2-story bays (W1, W2, W3) each with projecting horizontal metal canopy at z~3.0 m"
+        "Southwest end of South curved facade in winter leaf-off: clearly exposes all 3 West 2-story bays (W1, W2, W3) each with projecting horizontal metal canopy at z~2.70..2.95 m, proving W1 & W2 have fixed glass (z=1.25 m rail) and NO doors below their canopies"
       ],
       "viewpoint": "West-central plaza near West Brickhead approx campus XY (46.0, -573.0), eye_z ~1.65 m, looking WNW (heading ~282 deg).",
       "evidence_type": "measured (proves 3 canopied 2-story bays W1-W3 on SW plaza wing)",

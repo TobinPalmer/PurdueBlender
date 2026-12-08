@@ -35,15 +35,16 @@
     {
       "ref": "PTF_p01_west_twilight",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p01_west_twilight.jpg",
+      "unsqueezed_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/camera_fit/PTF_p01_unsqueezed.jpg",
       "camera_xy": [
-        -6.0,
-        -562.0
+        -14.88,
+        -574.01
       ],
-      "eye_z": 1.7,
-      "heading_deg": 56.0,
-      "focal": "~24 mm tilt-shift / perspective-corrected architectural photo (1633x851)",
+      "eye_z": 1.25,
+      "heading_deg": 57.42,
+      "focal": "27.16 mm on 36 mm horizontal sensor after un-squeezing horizontal pixel-aspect factor a = 0.73744 (native 1633x851 squeezed -> 2170x833 un-squeezed; shift_x -0.0407, shift_y 0.1201)",
       "faces": [
-        "SW slanted studio wall (3 windows)",
+        "SW slanted studio wall (3 windows, 3 cols x 6 rows, z 3.03..10.10 m) + Main Band step-back at u ~3.8-4.17",
         "West 6x9 glass stair tower",
         "NW light-buff 3-story/2-story wing",
         "Central-W ribbed penthouse + louver bank",
