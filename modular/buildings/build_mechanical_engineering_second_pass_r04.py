@@ -2541,8 +2541,10 @@ G29_WALLS = [(36.2, 19.55, 36.2, 67.03, (21.0, 31.0, 35.5, 40.0, 44.5, 62.5), ((
     # to the 45.7 pier, the VK(8) wall jogs to the 56.05 pier at the corridor
     (38.6, 45.7, 47.75, 45.7, (), ((39.4, 42.4, 3.2), (43.4, 46.9, 3.2))),
     (38.6, VK(8), 45.6, VK(8), (), ((41.8, 44.8, 3.0),)), (45.6, 56.05, 47.75, 56.05, (), ()),
-    (41.375, 60.355, 41.375, 67.03, (), ((65.8, 66.95, 2.3),)),
-    (41.375, 60.355, 45.6, 60.355, (), ()), (45.6, 56.05, 45.6, 67.03, (58.5,), ())]
+    # r04: the SE stair wall moves from u 41.375 to 41.425 (flush with the stair side) to clear the edge of the SE-end
+    # window at u 38.8-41.4
+    (41.425, 60.355, 41.425, 67.03, (), ((65.8, 66.95, 2.3),)),
+    (41.425, 60.355, 45.6, 60.355, (), ()), (45.6, 56.05, 45.6, 67.03, (58.5,), ())]
 G29_ROOMS = [
     (27.15, 19.55, 36.125, VK(2) - 0.075, "lab", "-a"), (27.15, VK(2) + 0.075, 36.125, VK(3) - 0.075, "lab", "-a"),
     (27.15, VK(3) + 0.075, 36.125, VK(4) - 0.075, "office", "-a"),
@@ -2571,8 +2573,8 @@ UP_COMMON = [(36.275, 19.55, 44.525, 21.675, None, ""), (36.275, 21.825, 45.525,
 def upper_walls(f2):
     w = [(44.6, 19.55, 44.6, 21.75, (), ()), (44.6, 21.75, 47.75, 21.75, (), ((45.65, 46.75, 2.15),)),
          (36.2, 23.9, 45.6, 23.9, (39.0, 43.5), ()), (41.375, 23.9, 41.375, VK(2), (), ()),
-         (27.15, VK(2), 45.6, VK(2), (), ()), (41.375, 60.355, 45.6, 60.355, (), ()),
-         (41.375, 60.355, 41.375, 67.03, (66.4,), ())]
+         (27.15, VK(2), 45.6, VK(2), (), ()), (41.425, 60.355, 45.6, 60.355, (), ()),
+         (41.425, 60.355, 41.425, 67.03, (66.4,), ())]
     if not f2:   # floor 1 (r04, I28 / I31): labs on the u 42.5 line, pod 1034 (royal blue), pod 1044, open alcoves
         S = dict(dmat="oak_door", fmat="frame_grey", lite=(0.3, 0.55, 1.95))
         B = dict(S, mat="royal_blue")
@@ -2593,7 +2595,7 @@ def upper_walls(f2):
     return w + [   # floor 2: rooms 2024-2048 and the cross corridor toward Gatewood east
         (36.2, 19.55, 36.2, VK(2), (21.0, 26.0), ()), (27.15, 23.9, 36.2, 23.9, (), ()),
         (27.15, 41.725, 45.6, 41.725, (), ()), (27.15, 43.675, 45.6, 43.675, (), ()),
-        (27.15, VK(8), 45.6, VK(8), (), ()), (41.375, VK(8), 41.375, 60.355, (), ()),
+        (27.15, VK(8), 45.6, VK(8), (), ()), (41.425, VK(8), 41.425, 60.355, (), ()),
         (45.6, 23.9, 45.6, 65.73, (31.5, 40.0, 45.0, 55.0, 58.6), ((41.8, 43.6, 2.6),))]
 
 
@@ -2654,25 +2656,35 @@ def build_1929_interior(mb):
                     party(mb, A, t, out, s0, s1, 0.0, min(cov, 13.0), "int_wall_gw", "int_wall")
 
 
+# r04: 1942/1948 cross walls stand on the brick piers of the r04 facades (ext_r04 build_1942; its window centres are
+# photo estimates): NE piers between the 2.0 m bays (v 21.8-32.3, 45.3-64.9), the steel door / floor-2 window at 34.8
+# and the narrow stair window at 37.5; SW light-court piers on the 3.77 m rhythm (bays from v 19.55 + 1.27).
+NE42 = [23.55, 27.05, 30.55, 33.55, 36.475, 47.15]
+SW42 = [24.59, 28.36, 32.13, 47.21]
+ST42 = (35.9, 43.44)   # SW stair hall between two SW piers (r03: WK(4)-WK(6), which cut r04 windows)
+
+
 def build_1942_interior(mb):
     F = BAR
     ua, ub = 54.55, 69.07
     cw = (60.8, 62.8)
-    v9 = WK(9)
-    g_out = [(ua, 19.55), (ub, 19.55), (ub, 39.71), (66.2, 39.71), (66.2, 42.89), (ub, 42.89), (ub, 66.98), (ua, 66.98)]
+    v9 = 50.9   # SE research-lab wall on a pier of both faces (NE 50.0-51.6, SW 50.1-51.87); r03: WK(9) = 52.13
+    g_out = [(ua, 19.55), (ub, 19.55), (ub, 39.71), (66.2, 39.71), (66.2, 42.89), (ub, 42.89), (ub, 66.98),
+             (62.95, 66.98), (62.95, 64.5), (60.45, 64.5), (60.45, 66.98), (ua, 66.98)]   # r04: SE vestibule notch
     f1_out = [(ua, 19.55), (ub, 19.55), (ub, 39.71), (65.0, 39.71), (65.0, 42.89), (ub, 42.89), (ub, 66.98),
               (ua, 66.98)]
     plate(mb, F, g_out, [], 1.3, 1.3, "vinyl", None, "int_white")
-    plate(mb, F, f1_out, [rect(57.6, 36.2, 60.5, 41.45)], 4.5, 0.25, "vinyl", "ceil_bar")
+    plate(mb, F, f1_out, [rect(57.6, 37.1, 60.5, 42.35)], 4.5, 0.25, "vinyl", "ceil_bar")
     slab(mb, F.pts(rect(ua, 19.55, ub, 66.98)), [], 7.25, 0.0, None, "ceil_bar")
     for i, (z0, z1) in enumerate(((1.3, 4.25), (4.5, 7.25))):
-        sw = vsplit(19.55, WK(4), E42, "office") + [(WK(4), WK(6), "stair")] + vsplit(WK(6), v9, E42, "office")
+        sw = vsplit(19.55, ST42[0], SW42, "office") + [(ST42[0], ST42[1], "stair")] + \
+            vsplit(ST42[1], v9, SW42, "office")
         # r04: NE entrance hall re-centred on the glass-block entrance at v 41.3 (ext_r04, M16 / M17 estimate)
-        ne = vsplit(19.55, 39.71, [e for e in E42 if e < 37.0], "office") + \
-            [(39.71, 42.89, "hall" if i == 0 else "balcony")] + vsplit(42.89, v9, E42, "office")
+        ne = vsplit(19.55, 39.71, NE42, "office") + [(39.71, 42.89, "hall" if i == 0 else "balcony")] + \
+            vsplit(42.89, v9, NE42, "office")
         F.box(mb, "terrazzo", cw[0] + 0.075, 19.55, cw[1] - 0.075, v9 - 0.075, z0, z0 + 0.008, skip=("bottom",))
         lights(mb, F, cw[0] + 0.3, 19.9, cw[1] - 0.3, v9 - 0.3, z1, sa=1.6, sb=3.4)
-        wing_side(mb, z0, z1, sw, ua, cw[0] - 0.075, cw[0], "-a", doors=[35.4])
+        wing_side(mb, z0, z1, sw, ua, cw[0] - 0.075, cw[0], "-a", doors=[36.5])
         if i == 0:
             wing_side(mb, z0, z1, ne, cw[1] + 0.075, ub, cw[1], "+a", holes=[(40.25, 42.35, z0, z0 + 2.4)])
         else:
@@ -2680,11 +2692,11 @@ def build_1942_interior(mb):
         wall(mb, F, ua, v9, ub, v9, z0, z1, doors=(61.8,))
         labroom(mb, F, ua, v9 + 0.075, ub, 66.98, z0)   # SE research lab across the end
         lights(mb, F, ua + 0.5, v9 + 0.5, ub - 0.5, 66.6, z1)
-        lights(mb, F, 54.9, WK(4) + 0.4, 60.4, WK(6) - 0.4, z1, sa=2.7)   # stair hall
+        lights(mb, F, 54.9, ST42[0] + 0.4, 60.4, ST42[1] - 0.4, z1, sa=2.7)   # stair hall
     # straight stair G -> F1 inside the stair hall (rises toward -v), rails round the F1 opening
-    flight(mb, F, 57.6, 36.2, 60.5, 41.45, 1.3, 4.5, axis="b", rev=True)
-    seg_rail(mb, F.p(57.6, 36.2), F.p(57.6, 41.45), 4.5)
-    seg_rail(mb, F.p(57.6, 41.45), F.p(60.5, 41.45), 4.5)
+    flight(mb, F, 57.6, 37.1, 60.5, 42.35, 1.3, 4.5, axis="b", rev=True)
+    seg_rail(mb, F.p(57.6, 37.1), F.p(57.6, 42.35), 4.5)
+    seg_rail(mb, F.p(57.6, 42.35), F.p(60.5, 42.35), 4.5)
     # NE entrance: vestibule at the door sill (r04: 0.6, four outside steps), short flight up to the raised ground
     # floor, double-height hall
     F.box(mb, "int_white", 67.9, 39.71, ub, 42.89, 0.0, 0.6, fm={"top": "terrazzo"})
@@ -2692,6 +2704,14 @@ def build_1942_interior(mb):
     flight(mb, F, 66.2, 39.71, 67.9, 42.89, 0.6, 1.3, axis="a", rev=True)
     seg_rail(mb, F.p(65.0, 39.71), F.p(65.0, 42.89), 4.5)
     lights(mb, F, 65.3, 40.06, 68.8, 42.54, 7.25, sa=1.7, sb=1.6)
+    # r04: SE vestibule behind the paired glazed doors (sill 0.3, ext_r04): landing and a short flight up to the
+    # raised ground floor in the aisle between the lab benches, guard rails along it (estimate, like the NE entrance;
+    # replaces the plinth face that showed through the door glass)
+    F.box(mb, "int_white", 60.45, 66.3, 62.95, 66.98, 0.0, 0.3, fm={"top": "terrazzo"})
+    F.box(mb, "int_white", 60.45, 64.5, 62.95, 66.3, 0.0, 0.3)
+    flight(mb, F, 60.45, 64.5, 62.95, 66.3, 0.3, 1.3, axis="b", rev=True)
+    seg_rail(mb, F.p(60.45, 64.5), F.p(60.45, 66.98), 1.3)
+    seg_rail(mb, F.p(62.95, 64.5), F.p(62.95, 66.98), 1.3)
 
 
 # ---------------------------------------------------------------- r04 1929 corridor features (I35 G, I28 / I31 F1)
