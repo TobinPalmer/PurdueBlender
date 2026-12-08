@@ -20,19 +20,30 @@ def make_materials(A):
     # render chromaticity ~(0.38, 0.31, 0.31) vs photos (0.47, 0.30, 0.23) / (0.40, 0.32, 0.29); buff slightly
     # bluer): warmer brick and mortar, less blue in the buff. r01 values: red (0.33, 0.105, 0.065), mortar
     # (0.50, 0.49, 0.46), buff (0.60, 0.48, 0.31).
+    # r03: in the official lighting the shaded N / W walls get a blue sky sheen from the default specular
+    # (Specular IOR Level 0.5), which made the r01 red brick read mauve (linear b/g 0.95-0.97 against 0.64-0.88
+    # in photos P4 / P5 / P6 / P8; change_log r03). The red brick and soldier course now use Specular IOR Level
+    # BRICK_SPEC with a lighter, less saturated albedo (estimate from an r01 two-material fit; the r03 job renders
+    # calibration swatches to check it) and more per-brick variation (P8 close-up). r02 red (0.37, 0.095, 0.050),
+    # var 0.14, specular 0.5. r03 AHU: painted grey, not metallic; D4 shows its top at 0.60 of the membrane
+    # brightness (linear G 0.41 vs 0.69) and slightly cooler, so 0.60 x the membrane albedo (r02: 0.40 grey,
+    # metallic 0.5). r04 (RESEARCH ANSWER 6, D5): sunlit AHU cabinet linear (0.420, 0.435, 0.456) = 0.64-0.67 x
+    # the sunlit white TPO luminance, cool grey (B/R 1.086) -> 0.65 x the membrane luminance with that tint
+    # (r03: 0.45, 0.47, 0.46); the SE well deck is the same white TPO as MAIN / LR1 (it reads darker in aerials
+    # only from shadow and sky occlusion), so it takes the membrane colour (r03: 0.30 grey).
     p = PFX + '_SP_'
-    red, mortar = (0.37, 0.095, 0.050), (0.47, 0.44, 0.38)
+    red, mortar = RED_BRICK, (0.47, 0.44, 0.38)
     pl = K.mat_plain
     A.mats.update({
-        'brick': K.mat_brick(p + 'RedBrick', red, mortar, 0.14, 0.2032, 0.0677, 0.85),
+        'brick': K.mat_brick(p + 'RedBrick', red, mortar, RED_VAR, 0.2032, 0.0677, 0.85),
         'buff': K.mat_brick(p + 'BuffBrick', (0.62, 0.50, 0.29), (0.62, 0.58, 0.48), 0.05, 0.2032, 0.0677, 0.82),
-        'soldier': K.mat_brick(p + 'SoldierCourse', red, mortar, 0.14, 0.0677, 50.0, 0.85),
+        'soldier': K.mat_brick(p + 'SoldierCourse', red, mortar, RED_VAR, 0.0677, 50.0, 0.85),
         'stone': pl(p + 'CastStone', (0.70, 0.63, 0.49), 0.78),
         'frame': pl(p + 'AnodizedAluminium', (0.55, 0.56, 0.57), 0.35, 0.8),
         'glass': K.mat_glass(p + 'Glazing', (0.035, 0.05, 0.05), 0.05),
         'membrane': pl(p + 'RoofMembrane', (0.78, 0.78, 0.76), 0.85),
-        'deck': pl(p + 'WellDeck', (0.30, 0.30, 0.30), 0.85),
-        'rtu': pl(p + 'RooftopUnit', (0.40, 0.41, 0.42), 0.5, 0.5),
+        'deck': pl(p + 'WellDeck', (0.78, 0.78, 0.76), 0.85),     # r04: white TPO (ANSWER 6)
+        'rtu': pl(p + 'RooftopUnit', (0.49, 0.51, 0.53), 0.5),   # r04: 0.65 x membrane luminance (ANSWER 6 D5)
         'canopy': pl(p + 'CanopyWhite', (0.80, 0.80, 0.78), 0.35),
         'black': pl(p + 'MatteBlack', (0.025, 0.025, 0.028), 0.4, 0.3),
         'white': pl(p + 'SculptureWhite', (0.75, 0.76, 0.77), 0.35, 0.2),
@@ -42,6 +53,38 @@ def make_materials(A):
         'rail': pl(p + 'Handrail', (0.80, 0.80, 0.80), 0.4, 0.2),
         'mulch': pl(p + 'PlanterMulch', (0.12, 0.08, 0.05), 0.95),
     })
+    for key in ('brick', 'soldier'):
+        A.mats[key].node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = BRICK_SPEC
+
+
+def _cut_flush(A, ob):
+    """r03: boolean the pockets of the flush F2 windows (geom S2_WINDOWS) out of the south notch infill, with the
+    same profile and depth as the Wing cutters on the MAIN walls (sp_kit Wing.opening / Wing.build)."""
+    cb = bmesh.new(); n = 0
+    for o in OPENINGS:
+        if not o.get('flush'):
+            continue
+        a, t, nn, L = K.edge_frame(PL['MAIN'], o['edge'])
+        prof = [(o['u0'], o['zb']), (o['u1'], o['zb']), (o['u1'], o['zt']), (o['u0'], o['zt'])]
+        K.bm_profile_extrude(cb, a, t, nn, prof, -DEPTH[o['kind']], 0.5, 0)
+        n += 1
+    if n != len(S2_WINDOWS):
+        raise RuntimeError('expected %d flush openings, found %d' % (len(S2_WINDOWS), n))
+    bmesh.ops.recalc_face_normals(cb, faces=cb.faces)
+    cut = A.add_mesh(PFX + '_tmp_FlushCutter', cb, [A.mat('brick')])
+    nf0 = len(ob.data.polygons)
+    mod = ob.modifiers.new('cut', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut
+    mod.solver = 'EXACT'
+    dg = bpy.context.evaluated_depsgraph_get()
+    newme = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    old = ob.data
+    ob.modifiers.clear()
+    ob.data = newme
+    bpy.data.meshes.remove(old)
+    bpy.data.objects.remove(cut, do_unlink=True)
+    if len(newme.polygons) <= nf0:
+        raise RuntimeError('flush window cut left the infill unchanged (%d -> %d faces)' % (nf0, len(newme.polygons)))
+    print('BALY flush F2 window pockets cut into %s: %d -> %d faces' % (ob.name, nf0, len(newme.polygons)))
 
 
 def ensure_root(A):
@@ -207,15 +250,24 @@ def build_walls(A):
             p.material_index = bi; nb += 1
     if nb == 0:
         raise RuntimeError('no buff faces assigned')
+    build_infill(A)
+    print('BALY walls built; buff faces', nb)
+    return walls
+
+
+def build_infill(A):
+    """Fill both south recesses from the canopy soffit level (Z_NOTCH) to the MAIN deck, so the F2 wall is flush
+    over them (D4); the bottom faces use the canopy material. r03 cuts the flush F2 window pockets into it."""
     bm = bmesh.new()
     for q in NOTCHES:
         K.bm_prism(bm, q, Z_NOTCH, Z_ROOF['MAIN'], 0)
     for f in bm.faces:
         if all(abs(v.co.z - Z_NOTCH) < 1e-6 for v in f.verts):
             f.material_index = 1
-    K.uv_walls(A.add_mesh(PFX + '_SouthRecessInfill', bm, [A.mat('brick'), A.mat('canopy')]))
-    print('BALY walls built; buff faces', nb)
-    return walls
+    infill = A.add_mesh(PFX + '_SouthRecessInfill', bm, [A.mat('brick'), A.mat('canopy')])
+    _cut_flush(A, infill)
+    K.uv_walls(infill)
+    return infill
 
 
 def _strip_obj(A, name, items, mat):

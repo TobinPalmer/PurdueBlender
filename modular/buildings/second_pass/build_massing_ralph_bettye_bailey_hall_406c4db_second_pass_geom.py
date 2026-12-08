@@ -43,8 +43,10 @@ WELL = [S1, V[5], E1, M1]
 PL = {'MAIN': MAIN, 'LR1': LR1, 'WELL': WELL}
 Z_ROOF = {'MAIN': 10.00, 'LR1': 7.38, 'WELL': 5.45}
 # The two south door recesses (GIS notches v10-v13, v6-v9, traced from the floor plan P3) are modelled as
-# ground-storey recesses under the south canopy only: above the canopy soffit the wall runs flush
-# (estimate; no photo of the south F2 wall exists, dossier 4.3 / gap register).
+# ground-storey recesses under the south canopy only: above the canopy soffit the wall runs flush.
+# r03: the flush F2 wall above the canopy is seen in the lossless 2023 IGIO PNG (RESEARCH ANSWER 5, source D4,
+# dossier 4.3); it carries three single F2 windows (S2_W5..S2_W7 below). The GIS south line v14-v13-v10-v9-v6-v5
+# is one straight line (slope 0.0028), so the flush wall face is continuous over the notches.
 MAIN_HI = R(21, 20, 19, 18, 17, 16, 15, 14, 13, 10, 9, 6) + [S1, M1, SW1, N1] + R(3, 2, 1, 0)
 NOTCHES = [R(13, 10, 11, 12), R(9, 6, 7, 8)]
 Z_NOTCH = 4.74
@@ -145,9 +147,20 @@ for y0, y1, cols in ((16.25, 18.23, (0.40, 1.58)), (14.08, 15.14, ()), (10.97, 1
 for y0, y1 in ((3.85, 5.02), (1.45, 2.62), (-2.30, -1.12), (-4.73, -3.55), (-8.43, -7.25), (-10.85, -9.65)):
     for zb, zt, rows in (F1P, F2P):                          # long wing W e14 (P1 homography)
         _add('MAIN', E_LONG, 'win', uy('MAIN', E_LONG, y0), uy('MAIN', E_LONG, y1), zb, zt, (), rows, sill=True)
-for x0, x1 in ((-9.87, -8.93), (-8.65, -7.71), (-4.96, -4.02), (-3.71, -2.77)):   # SW wing S e13 (P1 + P3)
+# SW wing S e13: r03 positions from the lean-corrected D4 PNG (ANSWER 5; r02 used the P3 ticks -9.87/-8.93,
+# -8.65/-7.71, -4.96/-4.02, -3.71/-2.77). Pair 2 moved ~0.67 m west, so F1 S_W4 clears the canopy edge x = -3.45.
+for x0, x1 in ((-9.68, -8.74), (-8.46, -7.52), (-5.63, -4.69), (-4.38, -3.44)):
     for zb, zt, rows in (F1P, F2P):
         _add('MAIN', E_SWS, 'win', ux('MAIN', E_SWS, x0), ux('MAIN', E_SWS, x1), zb, zt, (), rows, sill=True)
+# r03: S2_W5..S2_W7, single F2 office windows above the S canopy (ANSWER 5 / D4, +-0.15 m; 1.18 x 1.44, 1 column x
+# 2 rows, cast-stone sill, soldier lintel, like the other punched windows). Each sits on the MAIN edge where it
+# starts (e13 = edge 7, pier v10-v9 = edge 11, e5 west = edge 15) and may run past that edge's notch corner along
+# the straight south line ('flush'); part 2 cuts the same pockets into the notch infill above Z_NOTCH.
+# The stair end x 5.16..7.85 has no window (D4).
+S2_WINDOWS = ((-2.72, -1.54, E_SWS), (1.34, 2.52, 11), (3.98, 5.16, 15))
+for x0, x1, _e in S2_WINDOWS:
+    _add('MAIN', _e, 'win', ux('MAIN', _e, x0), ux('MAIN', _e, x1), F2P[0], F2P[1], (), F2P[2], sill=True,
+         flush=True)
 for y0, y1 in ((3.26, 4.56), (1.52, 2.81), (-0.23, 1.07), (-1.97, -0.68)):         # E e4 LR1 (P3 plan; heights est.)
     _add('LR1', 2, 'win', uy('LR1', 2, y0), uy('LR1', 2, y1), F1P[0], F1P[1], (), F1P[2], sill=True)
 _add('LR1', 2, 'door', uy('LR1', 2, -4.69), uy('LR1', 2, -3.72), 0.18, 2.33)        # E_D1 (P3)
@@ -198,6 +211,15 @@ MEMBRANE_POLY = {'MAIN': MAIN_HI, 'LR1': LR1, 'WELL': WELL}
 MEMBRANE = {'MAIN': [0.28] * len(MAIN_HI), 'LR1': [-0.01, 0.28, 0.28, 0.28, -0.01, -0.01],
             'WELL': [0.28, 0.28, -0.01, -0.01]}
 BUFF_BOXES = [((-11.40, -10.85), (5.88, 10.12)), ((-4.75, 1.91), (18.0, 18.55))]   # e16, e21 face centres
+
+# ---------------------------------------------------------------- red brick colour (part 2 materials)
+# r03: linear albedo, per-brick variation and Principled 'Specular IOR Level' of the red brick and soldier course.
+# Estimate from a two-material fit of the r01 matched views (change_log r03): with the default specular 0.5 the
+# shaded N / W walls pick up a blue sky sheen (r01 shaded linear b/g 0.95-0.97, photos 0.64-0.88). The r03 job
+# renders calibration swatches (tools/render_swatches.py) so r04 can correct these from measurements.
+RED_BRICK = (0.384, 0.144, 0.078)
+RED_VAR = 0.20
+BRICK_SPEC = 0.25
 
 # ---------------------------------------------------------------- tapered roofs (RESEARCH ANSWER 3, D3 LiDAR)
 # MAIN membrane: perimeter 10.19 (1 cm under the buff coping top 10.20), drains N / S at 10.03, cricket ridge on
@@ -318,7 +340,15 @@ def check_plan(verbose=True):
     errs = []
     for k, o in enumerate(OPENINGS):
         L = elen(o['wing'], o['edge']); m = 0.009 if o['kind'] == 'cw' else 0.015
-        if o['u0'] < m or o['u1'] > L - m or o['zt'] <= o['zb']:
+        if o.get('flush'):
+            # r03 flush F2 windows: on the straight south line between v14 and S1, above the notch infill base,
+            # and no window edge within 0.05 m of a notch corner (no boolean slivers)
+            xa, xb = pt(o['wing'], o['edge'], o['u0'])[0], pt(o['wing'], o['edge'], o['u1'])[0]
+            corners = [V[i][0] for i in (13, 10, 9, 6)]
+            if o['wing'] != 'MAIN' or o['u0'] < m or not V[14][0] + 0.5 < xa < xb < S1[0] - 0.5 \
+                    or o['zb'] < Z_NOTCH + 1.0 or any(abs(c - xe) < 0.05 for c in corners for xe in (xa, xb)):
+                errs.append('flush opening %d bad: x %.3f-%.3f z %.2f' % (k, xa, xb, o['zb']))
+        elif o['u0'] < m or o['u1'] > L - m or o['zt'] <= o['zb']:
             errs.append('opening %d %s off edge: u %.3f-%.3f L %.3f' % (k, o['kind'], o['u0'], o['u1'], L))
         for c in o['cols']:
             if not 0.05 < c < o['u1'] - o['u0'] - 0.05:

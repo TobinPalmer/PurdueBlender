@@ -12,7 +12,7 @@
     "checked_revision": "baseline"
   },
   "phase": "building",
-  "current_revision": "r02 (frozen 23:14Z; build + official set queued as job A); official asset still r01",
+  "current_revision": "r04 (frozen; build + official set + matched views + cutaways + swatches queued as job A); r02 and r03 frozen but never built; official asset still r01",
   "current_asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
   "reviews": [],
   "best_score": null,
@@ -29,7 +29,10 @@
     "Baseline inspect and fresh-open checks done in the express lane (baseline_next30/inspect_baseline.json, fresh_open_baseline.json): no AssetRoot, 1 object, 4 missing external brick images.",
     "Research lead dossier: READY 818d30ec, ANSWER 1 818d30ec, ANSWER 2 8b55b8d0, ANSWER 3 cb7a1581; REQUEST 4 (north curtain wall bottom transoms) sent 22:55Z.",
     "r02 frozen 23:14Z (CW transom 1.25, colour calibration, west site works + ADA ramp + rails per ANSWER 3, tapered roof membranes + drains, idempotent rebuild). Express-lane probe r02/probe_r02_part4.json: interior keep path, all new site/roof objects closed. r01 superseded before review.",
-    "RESEARCH ANSWER 4 (8fa6e488, 23:30Z) confirms the north curtain wall at 9 x 8 with lines 0.63/1.24/1.69/3.46/3.91/6.03/6.45/7.56/8.01; frozen r02 is within 1 cm, so no change. Lettering stroke ratio measured at 0.18 in both photo P7 and the r01 render (tools/stem_measure.py); no change."
+    "RESEARCH ANSWER 4 (8fa6e488, 23:30Z) confirms the north curtain wall at 9 x 8 with lines 0.63/1.24/1.69/3.46/3.91/6.03/6.45/7.56/8.01; frozen r02 is within 1 cm, so no change. Lettering stroke ratio measured at 0.18 in both photo P7 and the r01 render (tools/stem_measure.py); no change.",
+    "RESEARCH ANSWER 5 (87d9bc46): south F2 windows above the canopy, lean-corrected SW-wing window positions, one 4-fan AHU in the SE well. r03 frozen with these plus the red-brick colour/specular change; never built.",
+    "RESEARCH ANSWER 6 (9305a94b): white TPO well deck, measured AHU cabinet / hood / fans / ducts / plenum and AHU colour, e3 frieze confirmed. r04 = r03 + ANSWER 6, frozen; express probe r04/probe_r04.json all checks true (AHU 384 v / 224 f closed). Next research request number: 7.",
+    "Job A (jobs/jobA_r01_official.json) rewritten atomically 2026-12-08 00:43Z while still queued (position 8): guard (official == r01 SHA, frozen r04 SHAs) -> r04 build -> fresh-open -> inspect -> official 13-view set -> 11 matched views (r04/cams.json, P1 and P7 re-solved) -> cutaways -> swatch panels (last). Job B unchanged."
   ],
-  "updated_at": "2026-12-07T23:33:13Z"
+  "updated_at": "2026-12-08T00:52:00Z"
 }

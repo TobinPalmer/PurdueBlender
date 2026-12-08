@@ -41,7 +41,7 @@ Estimates (no direct evidence; reviewers should treat these as such):
 - S canopy, W steps/landing/handrails, E stoops and the S apron are attached site elements outside the FID 411 ring (they set the new x/y bounds).
 - Grade: the model keeps z = 0 at the W sidewalk; the N/E/S grade (+0.15..0.18) is not modelled except as stoops/apron/recess floors.
 
-## r02 (builder frozen 2026-12-07 23:14Z; build queued as job A)
+## r02 (builder frozen 2026-12-07 23:14Z; never built: superseded by r03, then r04, before job A got a Blender slot)
 
 Builder: `modular/buildings/build_massing_ralph_bettye_bailey_hall_406c4db_second_pass_r02.py` with parts `modular/buildings/second_pass/build_massing_ralph_bettye_bailey_hall_406c4db_second_pass_{geom,part2,part3,part4}_r02.py` (byte copies of the working files; their SHA-256 values are checked by the guard step of `jobs/jobA_r01_official.json` before the build). Base asset: the r01 official file, SHA `852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452` (also guarded). The rebuild is idempotent: `sp_kit.Asset` keeps only AssetRoot and `BALY_Interior_FirstFloorSchematic` (r02 `KEEP_REGEX`), and `carry_interior` keeps the interior carried by r01 unchanged instead of re-extracting it.
 
@@ -77,3 +77,78 @@ Changes from r01 and their evidence:
    - bounds without the walls: x -16.121..14.89, y -21.30..19.2453, z 0..10.64.
    - The stair-handrail bottom returns at x -16.121, over the city sidewalk, set the new west bound. They are source-documented attached site works outside the FID 411 ring.
    - A code review before the probe found that the south bed shared its south face with the curb return (coplanar faces, z-fighting risk). The bed was moved 1 cm inside the return before the probe and the freeze.
+
+## r03 (builder frozen 2026-12-08 before 00:20Z; never built: superseded by r04 before job A got a Blender slot)
+
+Builder: `build_massing_ralph_bettye_bailey_hall_406c4db_second_pass_r03.py` + `second_pass/..._{geom,part2,part3,part4}_r03.py` (byte copies of the working files at the freeze). SHA-256: main `b528437f...` (the same main file for every revision; it takes its part suffix from its own filename), geom `fa7a6522...`, part2 `b9ba26b2...`, part3 `6d668282...`, part4 `6b242f08...` (= r02 part4). RESEARCH ANSWER 6 arrived while job A was still queued, so job A was rewritten to build r04 (= r03 + ANSWER 6). The r03 files stay frozen for the record.
+
+Changes from r02 and their evidence:
+1. South F2 windows (RESEARCH ANSWER 5, commit 87d9bc46, source D4 = lossless 2023 IGIO PNG, dossier 4.3). The flush F2 wall above the south canopy carries three single office windows S2_W5..S2_W7 at x -2.72..-1.54, 1.34..2.52 and 3.98..5.16 (+-0.15 m). Each is 1.18 x 1.44, 1 column x 2 rows, with a cast-stone sill and a soldier lintel. The stair end x 5.16..7.85 has no window.
+   - Geom adds them as `flush` openings on the straight GIS south line (v14-v13-v10-v9-v6-v5, slope 0.0028). The self-check rejects any flush window edge within 0.05 m of a notch corner.
+   - Part 2 (`_cut_flush`) cuts the same pockets into the south notch infill with an EXACT boolean. It raises if the opening count is wrong or the infill is unchanged.
+2. SW wing south face (e13): the window pairs moved to the lean-corrected D4 positions (-9.68, -8.74), (-8.46, -7.52), (-5.63, -4.69), (-4.38, -3.44). r02 used the P3 ticks. Pair 2 moved about 0.67 m west, so F1 window S_W4 now clears the canopy edge at x -3.45.
+3. Red brick and soldier course:
+   - linear albedo (0.37, 0.095, 0.050) -> (0.384, 0.144, 0.078); per-brick variation 0.14 -> 0.20; Principled Specular IOR Level 0.5 -> 0.25.
+   - Reason: in the official lighting the default specular adds a blue sky sheen to the shaded N and W walls. r01 shaded linear b/g was 0.95-0.97; photos P4/P5/P6/P8 give 0.64-0.88.
+   - The albedo is an estimate from a two-material fit of the r01 matched views. The check is the swatch panels: `tools/render_swatches.py` renders them, `tools/swatch_measure.py` measures them.
+4. SE well: the two r01 rooftop-unit boxes became one packaged 4-fan air-handling unit (ANSWER 5, dossier README line 76; L4 top 8.33; D4 PNG). It has a south hood and two duct bridges, one west into MAIN and one north into LR1.
+   - Paint (0.45, 0.47, 0.46), not metallic. D4 shows the AHU top at 0.60 of the membrane brightness and slightly cool. r02 was 0.40 grey, metallic 0.5.
+   - The hood, shroud and duct heights were estimates and went to the research lead as RESEARCH REQUEST 6.
+5. Checks (no build):
+   - py_compile on all 5 files; name check; duplicate-definition check; geom self-check `openings 43 errors []`.
+   - Express-lane probe `tools/probe_r03_parts.py` on the r01 cache copy: `r03/probe_r03.json` on the working files and `r03/probe_r03_frozen.json` on the frozen `_r03` files. Both give identical results:
+     - 26 objects, not counting the boolean walls;
+     - infill 32 v / 20 f, closed, with 2 pocket backs;
+     - AHU 352 v / 200 f, closed;
+     - all checks true.
+   - Express-lane dry run of the swatch scene (`tools/probe_swatches.py`, no render), output in `cache/<id>/tmp/swatch_dry/swatches.json`. It checked the panel layout and the camera directions.
+
+## r04 (builder frozen 2026-12-08 before 00:25Z; build queued as job A)
+
+Builder: `build_massing_ralph_bettye_bailey_hall_406c4db_second_pass_r04.py` + `second_pass/..._{geom,part2,part3,part4}_r04.py`. SHA-256: main `b528437f8b4217eeec79365fec85d2f2b8f73aed8e3d024830662cae85ebbd53`, geom `fa7a65223394e6263b64f78802a24b81e9a5f9b88fd07b65ceaee50c23baa0c3` (= r03), part2 `0348fd537d343d0ee5acd7b1d457f574b239e40c42c2a9b9d8ad2e49ca7d346b`, part3 `24199ed6c90adafc83b21125742d559d0ff6f8f8fb6ee547ffba9e08d4d3b366`, part4 `6b242f08019c97e542d0a82fe4267f971da44fff959d36fc11b0838317cb8c72` (= r02, r03).
+
+Job A (`jobs/jobA_r01_official.json`) was rewritten atomically at 00:43Z while still queued (position 8). Its steps:
+1. guard: official asset == r01 SHA `852e1b35d5f0`, plus the five r04 SHAs above;
+2. frozen r04 build;
+3. fresh-open check;
+4. inspection;
+5. official 13-view set;
+6. 11 matched views (`r04/cams.json`);
+7. cutaways;
+8. last, the swatch panels (`jobs/swatches_r04.json` -> `r04/swatches`).
+
+Changes from r03 (RESEARCH ANSWER 6, commit 9305a94b, dossier README 2.3 / 4.4 / 6.7, source `D5_se_well_lidar_ahu_ducts_and_frieze.jpg`):
+1. Well deck: white TPO like the MAIN and LR1 roofs. Grey 0.30 -> (0.78, 0.78, 0.76), roughness 0.85. It reads darker in photos only because of shadow and sky occlusion.
+2. AHU cabinet: x 9.05-12.65, y -13.85..-8.85, base 5.46 (1 cm into the 5.45 deck). Top 8.28 for the west block (x 9.05-10.40) and 8.33 for the east block (x 10.40-12.65). ANSWER 6 gives a median of 8.31 and an east-half p75 of 8.33.
+3. South hood: x 10.00-12.65, from the cabinet face to y -14.95. Its top slopes 8.16 -> 8.10 to the south. The SW L-notch (x 9.05-10.00) is open deck.
+4. Fans: 4 at x 9.73, y -9.45 / -10.68 / -11.91 / -13.14, diameter 0.90. Lips rise to 8.34 over the 8.28 fan deck; grilles r 0.39 at 8.335-8.345.
+5. Ducts:
+   - west: y -12.05..-11.20, top 7.95 (+-0.25 in the answer);
+   - north-west branch: y -10.00..-8.90, top 6.57;
+   - north: x 10.30-11.45, y -8.87..-5.28 (into LR1), top 8.07.
+   - Plenum: x 8.75-10.00, y -8.86..-6.40, top 7.10, stepping down to 6.57.
+6. AHU paint: (0.45, 0.47, 0.46) -> (0.49, 0.51, 0.53), roughness 0.5, not metallic. ANSWER 6 measured linear (0.420, 0.435, 0.456), which is 0.64-0.67 of the TPO. The model value is 0.65 x the membrane luminance with the measured blue/red ratio of 1.086.
+7. e3 frieze 6.51-6.72 / 6.92-7.13: confirmed by ANSWER 6. These are already the geom `BANDS_1ST` values, so nothing changes.
+
+Estimates, not measured: the duct bottoms 7.10 / 5.97 / 7.07 (ducts drawn 0.85 / 0.60 / 1.00 deep) and the position of the plenum step (y -7.10).
+
+Checks (no build):
+- py_compile, name check, duplicate-definition check, and geom `openings 43 errors []` on the `_r04` set.
+- Express-lane probe `tools/probe_r03_parts.py ... _r04` -> `r04/probe_r04.json`, PROBE_EXIT 0. `r04/probe_r04_working.json` is the same probe on the working files.
+  - 26 objects, not counting the boolean walls; bounds x -16.121..14.89, y -21.30..19.2453, z 0..10.64.
+  - AHU 384 v / 224 f (224 expected) with 0 open, 0 non-manifold and 0 tiny faces; bounds (7.83, -14.95, 5.46)..(12.65, -5.28, 8.345).
+  - Materials: rtu (0.49, 0.51, 0.53), deck (0.78, 0.78, 0.76), red brick specular 0.25.
+  - All checks true.
+
+Matched cameras (`r04/cams.json`; other stations as in r02):
+- P1, re-solved:
+  - Lens 31.8 mm. EXIF: SM-S901U, 5.4 mm, 23 mm equivalent, DigitalZoomRatio 1.33; 36 mm horizontal fit at 4:3.
+  - Solve: 4 coping corners plus the south-face top-edge line, with the lens and the 1.65 m eye height fixed (`cache/<id>/tmp/camsolve2.py`).
+  - Result: loc (-46.31, -19.68, 1.65), heading 63.68, pitch 2.92, rms 8.6 px. r02: (-36, -8), 62 deg, 3 deg, 25 mm.
+- P7: (4.65, 22.5, 1.60), heading 180, pitch -6, lens 29, from the scale of the BAILEY HALL letters (about 85 percent of the frame width at the top edge). r02: (4.9, 22.5), pitch +6, 26 mm.
+- P2, P4 and P5 were checked against the r01 renders (`cache/<id>/tmp/p245_pairs_r01.jpg`). They show the same faces at a similar framing, so they are kept.
+
+New tool `tools/swatch_measure.py` (CPython):
+- It reads the swatch renders, undoes sRGB and the sp_render exposure, takes the irradiance from `grey18_s0` and the sky sheen from `black_s05`, and estimates each panel's albedo.
+- On synthetic panels it recovered the inputs within 8-bit quantisation (1-3 %).
+- `jobs/swatches_r04.json` = the r03 panels with `rtu_r04` in place of `rtu_r03`.
