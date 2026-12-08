@@ -3,6 +3,10 @@
 Agent: Rossen second-pass agent, conversation `0873d7ff-89d4-4212-823e-213a9930e5b8`. Coordinator `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Mode: **exterior-only** (brief 1.6). Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (reread after any compaction).
 
+## Status 2026-12-08 ~01:10Z (r02 re-queued after the 00:53Z restart)
+
+- The 00:53Z server restart / force-cancel killed the queued r02 job before it got a slot; nothing was built and no r02 outputs exist. The same chained job was re-queued at ~01:08Z (queue position 16 of 16). Builder unchanged since d11769c6.
+
 ## Status 2026-12-07 ~23:55Z (r02 queued, split research mode)
 
 - r02 job: one chained main-lane job (build -> fresh open -> 13 official views -> 24 matched views from `tools/r02_all_views.txt`), queued since 22:35Z after the 22:10Z server restart (queue position ~9 of 28 at 23:50Z). Command: the rev_pipeline line below with `r02`, `--timeout 10800 --wait 36000` and `--matched-views "file:<WC>\audit\psychological_sciences\second_pass\tools\r02_all_views.txt"`. The r02 builder has not run in Blender yet; a static call-signature check against `sp_kit.py` (232 calls) found no mismatch.
