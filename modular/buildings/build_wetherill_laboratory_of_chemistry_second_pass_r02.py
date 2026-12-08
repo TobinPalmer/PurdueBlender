@@ -1310,48 +1310,116 @@ def face_south_wings(B):
     build_face(B, fs)
 
 
-W_PIL = [6.5, 11.2, 15.8, 20.5]            # s from the SW corner (pilaster centres)
-W_PIL_WIN = [8.9, 13.4, 18.1]
-W_WING_WIN = [22.9, 28.8, 33.2, 37.6, 42.4, 47.0, 51.4, 55.9]
+# West face (r02). Openings from the wthr_floorplan_1.jpg west-wall profile (my wall_runs.py read, 14.35 px/m;
+# deviations.md A11); treatment from pbuildings:1170 (earchives_pbuildings_1170_west_14cols.jpg),
+# oep_wthr_southwest_view.jpg and sergeev_1999_june_nw_west.jpg. North to south: plain brick NW corner pier
+# (no quoins in the 1999 photo), 14 punched 6/6 window columns in brick at 2.771 m (the 7th from the south,
+# y 7.64, has the 1S05 double door at grade), a plain rusticated limestone pier, 4 bays between Ionic
+# pilasters at 3.1 m (1S06 door under the 3rd), the SW corner bay, the rusticated pier and the brick corner.
+W_BRICK = [round(-8.99 + 2.771 * k, 3) for k in range(14)]
+W_DOOR_K = 6
+W_PIL_BAYS = [-12.65, -15.75, -18.85, -21.95, -25.3]      # the last one is the SW corner bay
+W_PIL_U = [-14.2, -17.3, -20.4, -23.625]                  # Ionic pilaster centres
+W_PIER_N = (-11.5, -10.4)                                 # plain rusticated pier, north end of the pilasters
+W_PIER_SW = (-27.5, -26.3)                                # rusticated pier beside the brick SW corner
+W_1S06 = -18.85
+W_WIN = 1.35
+W_DOOR_HW = 0.76                                          # half opening: two ~0.77 m leaf arcs on the plan
+
+
+def surface_vent(fs, c, zc, d, w=0.76, h=0.28):
+    """Small dark louvered vent laid on a wall or band face (no hole through the wall)."""
+    fs.box(c - w / 2, c + w / 2, d + 0.002, d + 0.012, zc - h / 2, zc + h / 2, 'dock_dark')
+    for k in range(3):
+        zz = zc - h / 2 + h * (k + 1) / 4.0
+        fs.box(c - w / 2 + 0.03, c + w / 2 - 0.03, d + 0.012, d + 0.022, zz - 0.012, zz + 0.012, 'louver')
+
+
+def brick_vents(fs, c):
+    """pbuildings:1170 and sergeev_1999_june_nw_west.jpg (research README.md:206): a dark vent in the C-B
+    spandrel under every row B window and one in the B belt under every row A window."""
+    surface_vent(fs, c, 6.62, 0.0, 0.80, 0.30)
+    surface_vent(fs, c, 10.50, 0.04, 0.72, 0.28)
+
+
+def west_door(B, fs, c):
+    """Stair grade exits 1S05 / 1S06: double-leaf outswing doors on wthr_floorplan_1.jpg; limestone surround and
+    one central overdoor lantern in pbuildings:1170; grey leaves (1S06 reads grey behind the trees in
+    oep_wthr_southwest_view.jpg). Head and cornice stay under the D belt; the plinth is broken here."""
+    hw = W_DOOR_HW
+    z0, z1 = FFL[1], FFL[1] + 2.30
+    fs.op(c - hw, c + hw, z0, z1, 'door', 'lime', leaves=2, transom=0.0, mat='panel_grey')
+    fs.rect(c - hw - 0.26, c + hw + 0.26, ZB, DB[0], 'lime')
+    fs.box(c - hw - 0.26, c - hw, 0.0, 0.10, z0, z1 + 0.24, 'lime')            # jambs
+    fs.box(c + hw, c + hw + 0.26, 0.0, 0.10, z0, z1 + 0.24, 'lime')
+    fs.box(c - hw, c + hw, 0.0, 0.10, z1, z1 + 0.24, 'lime')                    # head
+    fs.box(c - hw - 0.36, c + hw + 0.36, 0.0, 0.20, z1 + 0.24, z1 + 0.38, 'lime')   # cornice
+    fs.box(c - hw - 0.30, c + hw + 0.30, 0.0, 0.60, ZB, z0 + 0.02, 'lime')         # sill / landing
+    f = fs.face
+    lp = B('WTHR2_Lamp_Posts')
+    za = 2.60                                       # bracket arm from the D-belt fascia
+    lp.beam(f.p(c, 0.0, za), f.p(c, 0.42, za), 0.05, 0.05, 'lamp_green')
+    q = f.p(c, 0.40, 0.0)
+    zb = za - 0.10
+    lp.cyl(q[0], q[1], zb, za, 0.015, 'lamp_green', 6, True)
+    lp.cyl(q[0], q[1], zb - 0.10, zb, 0.13, 'lamp_green', 8, True, 0.05)
+    lp.cyl(q[0], q[1], zb - 0.50, zb - 0.10, 0.10, 'lamp_glass', 8, True, 0.12)
+    lp.cyl(q[0], q[1], zb - 0.58, zb - 0.50, 0.05, 'lamp_green', 8, True, 0.10)
+    lp.sphere(q[0], q[1], zb - 0.61, 0.03, 'lamp_green', 6, 3)
+
+
+def west_brick_column(fs, c, door=False):
+    """pbuildings:1170: 6/6 windows punched in brick with limestone sills (rows C, B), row A in a limestone
+    surround above the B belt, vents; row D dark panels (modern condition read from the pilastered bays)."""
+    a, b = c - W_WIN / 2, c + W_WIN / 2
+    brick_column(fs, c, W_WIN, rows=('C', 'B'))
+    fs.rect(a - 0.10, b + 0.10, ROW_A[0] - 0.10, ROW_A[1] + 0.10, 'lime')
+    fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime')
+    fs.box(a - 0.14, b + 0.14, 0.0, 0.07, ROW_A[0] - 0.10, ROW_A[0], 'lime')
+    brick_vents(fs, c)
+    if not door:
+        fs.op(a + 0.05, b - 0.05, ROW_D_SW[0], ROW_D_SW[1], 'panel', 'brick', mat='panel_dark')
+
+
+def west_pil_bay(fs, u, door=False):
+    """Pilastered bay: limestone surround from the D belt to the B belt, recessed spandrel panel, row A unit."""
+    a, b = u - W_WIN / 2, u + W_WIN / 2
+    fs.rect(a - 0.12, b + 0.12, DB[2], BB[0], 'lime')
+    fs.op(a, b, ROW_C[0], ROW_C[1], 'w66', 'lime')
+    fs.op(a, b, ROW_B[0], ROW_B[1], 'w66', 'lime')
+    pz0, pz1 = ROW_C[1] + 0.14, ROW_B[0] - 0.16
+    fs.box(a - 0.12, b + 0.12, 0.0, 0.03, ROW_C[1], pz0, 'lime')
+    fs.box(a - 0.12, b + 0.12, 0.0, 0.03, pz1, ROW_B[0], 'lime')
+    fs.box(a - 0.12, a + 0.02, 0.0, 0.03, pz0, pz1, 'lime')
+    fs.box(b - 0.02, b + 0.12, 0.0, 0.03, pz0, pz1, 'lime')
+    fs.box(a - 0.17, b + 0.17, 0.0, 0.07, DB[2], ROW_C[0], 'lime')
+    fs.rect(a - 0.12, b + 0.12, ROW_A[0] - 0.12, ROW_A[1] + 0.12, 'lime')
+    fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime')
+    fs.box(a - 0.16, b + 0.16, 0.0, 0.07, ROW_A[0] - 0.12, ROW_A[0], 'lime')
+    if not door:
+        fs.op(a + 0.05, b - 0.05, ROW_D_SW[0], ROW_D_SW[1], 'panel', 'brick', mat='panel_dark')
 
 
 def face_west(B):
-    y0 = -28.26
     f = Face('x', -38.457, -1, 'W')
     fs = FaceSpec(f, -28.26, 30.865)
-    # SW corner bay (mirror of the south side): brick corner, rusticated pier, window column at s 4.2
-    rustic(fs, y0 + 1.0, y0 + 1.85, DB[2], BB[0])
-    fs.rect(y0 + 1.0, y0 + 1.85, BB[1], CORN0, 'lime')
-    wing_column(fs, y0 + 4.2, 1.5, None, (), 'panel', ROW_D_SW)
-    # pilastered section (estimate of the volute capitals from the OEP view)
-    pw = 1.2
     tr = B('WTHR2_Limestone_Trim')
-    for s in W_PIL:
-        u = y0 + s
+    for (u0, u1) in (W_PIER_SW, W_PIER_N):
+        rustic(fs, u0, u1, DB[2], BB[0])
+        fs.rect(u0, u1, BB[1], CORN0, 'lime')
+    pw = 0.95
+    for u in W_PIL_U:
         fs.rect(u - pw / 2, u + pw / 2, DB[2], CORN0, 'lime')
         fs.box(u - pw / 2, u + pw / 2, 0.0, 0.10, DB[2] + 0.30, 9.45, 'lime')
         fs.box(u - pw / 2 - 0.06, u + pw / 2 + 0.06, 0.0, 0.16, DB[2], DB[2] + 0.30, 'lime')
         ionic_capital(tr, f, u, pw, 9.45, 0.55, 0.0, 0.10)
         fs.box(u - pw / 2, u + pw / 2, 0.0, 0.04, BB[1], CORN0 - 0.02, 'lime')
-    for s in W_PIL_WIN:
-        u = y0 + s
-        a, b = u - 0.75, u + 0.75
-        fs.rect(a - 0.12, b + 0.12, DB[2], BB[0], 'lime')
-        fs.op(a, b, ROW_C[0], ROW_C[1], 'w66', 'lime')
-        fs.op(a, b, ROW_B[0], ROW_B[1], 'w66', 'lime', ac=(s == 13.4))
-        # recessed spandrel panel between C and B (raised border)
-        pz0, pz1 = ROW_C[1] + 0.14, ROW_B[0] - 0.16
-        fs.box(a - 0.12, b + 0.12, 0.0, 0.03, ROW_C[1], pz0, 'lime')
-        fs.box(a - 0.12, b + 0.12, 0.0, 0.03, pz1, ROW_B[0], 'lime')
-        fs.box(a - 0.12, a + 0.02, 0.0, 0.03, pz0, pz1, 'lime')
-        fs.box(b - 0.02, b + 0.12, 0.0, 0.03, pz0, pz1, 'lime')
-        fs.box(a - 0.17, b + 0.17, 0.0, 0.07, DB[2], ROW_C[0], 'lime')
-        fs.rect(a - 0.12, b + 0.12, ROW_A[0] - 0.12, ROW_A[1] + 0.12, 'lime')
-        fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime')
-        fs.box(a - 0.16, b + 0.16, 0.0, 0.07, ROW_A[0] - 0.12, ROW_A[0], 'lime')
-        fs.op(a + 0.1, b - 0.1, ROW_D_SW[0], ROW_D_SW[1], 'panel', 'brick')
-    for s in W_WING_WIN:
-        wing_column(fs, y0 + s, 1.6, None, (('A',) if s in (33.2, 47.0) else ()), 'panel', ROW_D_SW)
+    for u in W_PIL_BAYS:
+        west_pil_bay(fs, u, door=abs(u - W_1S06) < 0.01)
+    for k, c in enumerate(W_BRICK):
+        west_brick_column(fs, c, door=(k == W_DOOR_K))
+    for c in (W_BRICK[W_DOOR_K], W_1S06):
+        west_door(B, fs, c)
     build_face(B, fs)
 
 
@@ -1386,6 +1454,7 @@ def face_north(B):
     for c in N_NW_COLS:
         brick_column(fs, c, 1.6, ac=(('B',) if abs(c + 26.38) < 0.1 else ()))
         fs.op(c - 0.7, c + 0.7, ROW_D_NE[0], ROW_D_NE[1], 'panel', 'brick')
+        brick_vents(fs, c)
     build_face(B, fs)
     # NE block (assumed mirror)
     f = Face('y', 30.865, 1, 'N_NE')
@@ -1535,7 +1604,12 @@ def plinth_and_belts(B):
     def plinth(path, top, e0, e1):
         sweep(acc, ext_path(path, e0, e1), [(0.0, ZB), (0.07, ZB), (0.07, top - 0.07), (0.0, top)], 'lime',
               False, True)
-    plinth([P[13], P[0], P[1]], 0.35, 0.07, 0.02)
+    # west face: broken at the two stair grade exits (west_door)
+    xw, e = P[0][0], W_DOOR_HW + 0.30
+    dn, ds = W_BRICK[W_DOOR_K], W_1S06
+    plinth([P[13], (xw, dn + e)], 0.35, 0.07, 0.0)
+    plinth([(xw, dn - e), (xw, ds + e)], 0.35, 0.0, 0.0)
+    plinth([(xw, ds - e), P[0], P[1]], 0.35, 0.0, 0.02)
     plinth([P[4], P[5]], 0.35, 0.02, 0.07)
     plinth([P[5], P[6], P[7], P[8], P[9], P[10], P[11], P[12], P[13]], -0.30, 0.0, 0.0)
 
@@ -2094,7 +2168,9 @@ CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45
 # name, hole box, run axis, floor-landing side (-1 = low end), mid-landing depth
 STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
-          ('S3', (-38.0, 5.83, -33.0, 8.53), 'x', 1, 1.3),
+          # 1S05 stair (wthr_floorplan_1.jpg: grade door in the west wall at y 7.64, the k=6 window column of
+          # p3b W_BRICK); west mid-landings kept 0.6 m back from the window glass like S8 (r02)
+          ('S3', (-37.4, 5.83, -33.0, 8.53), 'x', 1, 1.3),
           ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
           ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
           ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0),    # SE stair: 2006 plan hatch east of the corridor end
@@ -2102,8 +2178,9 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           # west mid-landings kept >= 0.6 m back from the west-wall glass); it replaces the SWL lab rooms (r02)
           ('S8', (-37.4, -20.075, -33.0, -17.135), 'x', 1, 1.0)]
 S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall; its mid-landings stop 0.6 m short
+HOLE_OVR = {'S8': S8_HOLE, 'S3': (-38.05, 5.83, -33.0, 8.53)}    # slab holes that run to the west-wall glass
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
-W_CUTS = [-17.06, -7.76, 2.74, 5.83, 8.53, 11.74, 20.94]
+W_CUTS = [-17.06, -7.76, 3.48, 5.83, 8.53, 11.74, 20.1]     # all on brick piers of the r02 west rhythm
 E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
@@ -2292,7 +2369,7 @@ def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [S8_HOLE if s[0] == 'S8' else s[1] for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
+    H += [HOLE_OVR.get(s[0], s[1]) for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
     if n == 2:
         H.append(LOBBY)
     return H
@@ -2409,7 +2486,7 @@ def build_stairs_and_cores(B):
                     well_guard(rail, box, run, land, LD, FFL[4])
                     continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
-                if nm == 'S8':      # glass guard on the free west edge of the mid-landing, 0.6 m off the glass
+                if nm in HOLE_OVR:  # S3/S8: glass guard on the free west edge of the mid-landing, 0.6 m off the glass
                     zm = (FFL[n] + FFL[n + 1]) / 2.0
                     rail.box(box[0] - 0.02, box[1], zm, box[0], box[3], zm + 0.98, 'glass')
                     rail.box(box[0] - 0.03, box[1], zm + 0.98, box[0] + 0.01, box[3], zm + 1.03, 'steel')
@@ -3595,7 +3672,7 @@ def store_racks(fit, zf):
 
 # ---------------------------------------------------------------------------------------------- room lists
 
-W_RANGE = [(-16.985, -7.835), (-7.685, 2.665), (2.815, 5.73), (8.63, 11.665), (11.815, 20.865)]
+W_RANGE = [(-16.985, -7.835), (-7.685, 3.405), (3.555, 5.73), (8.63, 11.665), (11.815, 20.025)]
 E_RANGE = [(-17.675, -11.485), (-11.335, -5.155), (-5.005, 1.185), (1.335, 9.9), (12.8, 17.625)]
 N_RANGE = [(-24.705, -17.989), (-17.839, -10.725), (-10.575, -4.725), (-4.575, 1.275), (1.425, 7.25),
            (10.45, 13.275), (13.425, 17.922), (18.072, 24.825)]

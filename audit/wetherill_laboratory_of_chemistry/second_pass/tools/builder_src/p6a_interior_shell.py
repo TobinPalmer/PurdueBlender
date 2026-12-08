@@ -18,7 +18,9 @@ CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45
 # name, hole box, run axis, floor-landing side (-1 = low end), mid-landing depth
 STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
-          ('S3', (-38.0, 5.83, -33.0, 8.53), 'x', 1, 1.3),
+          # 1S05 stair (wthr_floorplan_1.jpg: grade door in the west wall at y 7.64, the k=6 window column of
+          # p3b W_BRICK); west mid-landings kept 0.6 m back from the window glass like S8 (r02)
+          ('S3', (-37.4, 5.83, -33.0, 8.53), 'x', 1, 1.3),
           ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
           ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
           ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0),    # SE stair: 2006 plan hatch east of the corridor end
@@ -26,8 +28,9 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           # west mid-landings kept >= 0.6 m back from the west-wall glass); it replaces the SWL lab rooms (r02)
           ('S8', (-37.4, -20.075, -33.0, -17.135), 'x', 1, 1.0)]
 S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall; its mid-landings stop 0.6 m short
+HOLE_OVR = {'S8': S8_HOLE, 'S3': (-38.05, 5.83, -33.0, 8.53)}    # slab holes that run to the west-wall glass
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
-W_CUTS = [-17.06, -7.76, 2.74, 5.83, 8.53, 11.74, 20.94]
+W_CUTS = [-17.06, -7.76, 3.48, 5.83, 8.53, 11.74, 20.1]     # all on brick piers of the r02 west rhythm
 E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
@@ -216,7 +219,7 @@ def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [S8_HOLE if s[0] == 'S8' else s[1] for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
+    H += [HOLE_OVR.get(s[0], s[1]) for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
     if n == 2:
         H.append(LOBBY)
     return H
@@ -333,7 +336,7 @@ def build_stairs_and_cores(B):
                     well_guard(rail, box, run, land, LD, FFL[4])
                     continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
-                if nm == 'S8':      # glass guard on the free west edge of the mid-landing, 0.6 m off the glass
+                if nm in HOLE_OVR:  # S3/S8: glass guard on the free west edge of the mid-landing, 0.6 m off the glass
                     zm = (FFL[n] + FFL[n + 1]) / 2.0
                     rail.box(box[0] - 0.02, box[1], zm, box[0], box[3], zm + 0.98, 'glass')
                     rail.box(box[0] - 0.03, box[1], zm + 0.98, box[0] + 0.01, box[3], zm + 1.03, 'steel')
