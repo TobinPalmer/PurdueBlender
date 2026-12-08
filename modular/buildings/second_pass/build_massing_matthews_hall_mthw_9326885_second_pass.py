@@ -322,6 +322,52 @@ def mat_seam(name, rgb, pitch=0.45):
     return m
 
 
+def mat_orn(name, rgb, zones, joint):
+    """Carved limestone on wall UVs (u along the face, v = z): inside each (z0, z1, kind, a, b) zone an incised
+    pattern drawn as darkened grooves (x0.55) plus bump, zero extra faces. Kinds: 'lattice' diamond diaper of
+    cells a x b with block joints every `joint`; 'dentil' blocks of pitch a, duty b; 'egg' egg-and-dart of pitch a.
+    Horizontal faces get world-xy UVs (sp_kit.uv_walls) and fall outside every zone, so they stay plain."""
+    m, nt, p = _nodes(name, 0.78)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['UV'], sep.inputs[0])
+    u, z = sep.outputs[0], sep.outputs[1]
+    low = None
+    for z0, z1, kind, ca, cb in zones:
+        zm = _math(nt, 'MULTIPLY', _math(nt, 'GREATER_THAN', z, z0), _math(nt, 'LESS_THAN', z, z1))
+        if kind == 'lattice':
+            uu = _math(nt, 'DIVIDE', u, ca)
+            zz = _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', z, z0), cb)
+            ln = [_math(nt, 'GREATER_THAN', _math(nt, 'ABSOLUTE', _math(nt, 'SUBTRACT', _math(nt, 'FRACT',
+                  _math(nt, op, uu, zz)), 0.5)), 0.40) for op in ('ADD', 'SUBTRACT')]
+            jt = _math(nt, 'LESS_THAN', _math(nt, 'FRACT', _math(nt, 'DIVIDE', u, joint)), 0.022)
+            h = _math(nt, 'MULTIPLY', _math(nt, 'SUBTRACT', 1.0, _math(nt, 'MAXIMUM', ln[0], ln[1])),
+                      _math(nt, 'SUBTRACT', 1.0, jt))
+        elif kind == 'dentil':
+            h = _math(nt, 'LESS_THAN', _math(nt, 'FRACT', _math(nt, 'DIVIDE', u, ca)), cb)
+        else:                                      # egg: soft ellipse per pitch, dark darts / ground between
+            ex = _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', _math(nt, 'FRACT', _math(nt, 'DIVIDE', u, ca)), 0.5), 0.36)
+            ez = _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', _math(nt, 'DIVIDE', _math(nt, 'SUBTRACT', z, z0), z1 - z0),
+                                           0.5), 0.46)
+            e = _math(nt, 'SUBTRACT', _math(nt, 'SUBTRACT', 1.0, _math(nt, 'MULTIPLY', ex, ex)),
+                      _math(nt, 'MULTIPLY', ez, ez))
+            h = _math(nt, 'MINIMUM', _math(nt, 'MAXIMUM', _math(nt, 'MULTIPLY', e, 3.0), 0.0), 1.0)
+        g = _math(nt, 'MULTIPLY', zm, _math(nt, 'SUBTRACT', 1.0, h))
+        low = g if low is None else _math(nt, 'ADD', low, g)
+    mix = nt.nodes.new('ShaderNodeMixRGB')
+    nt.links.new(low, mix.inputs[0])
+    mix.inputs[1].default_value = (*rgb, 1)
+    mix.inputs[2].default_value = (*[x * 0.55 for x in rgb], 1)
+    nt.links.new(mix.outputs[0], p.inputs['Base Color'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.6
+    bump.inputs['Distance'].default_value = 0.006
+    nt.links.new(_math(nt, 'SUBTRACT', 1.0, low), bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], p.inputs['Normal'])
+    m.diffuse_color = (*rgb, 1)
+    return m
+
+
 def materials(A):
     P = 'MTHW_SP_'
     plain = dict(stone=0.78, frame=0.5, door=0.45, membrane=0.9, epdm=0.85, metal=0.5, coffer=0.8, trim=0.55,
@@ -335,6 +381,7 @@ def materials(A):
     A.mats['ridge'] = K.mat_plain(P + 'HipRoll', LC('ridge'), 0.6)
     A.mats['seam'] = mat_seam(P + 'PenthouseMetal', LC('seam'))
     A.mats['soldier'] = mat_soldier(P + 'SoldierBrick', LC('brick'), LC('mortar'))
+    A.mats['orn'] = mat_orn(P + 'StoneCarved', LC('stone'), ORN_ZONES, ORN_JOINT)
     for k, r in plain.items():
         A.mats[k] = K.mat_plain(P + k.capitalize(), LC(k), r, metal.get(k, 0.0))
     return A.mats
@@ -451,11 +498,30 @@ def band(W, i, prof, lo=None, hi=None, gaps=(), mat='stone'):
         bm_side(W.part(mat), a, t, n, prof, s0, s1)
 
 
-# Band sections (d, z). MEASURED(D2.2) heights / projections; moulding shapes EST.
+# Band sections (d, z). MEASURED(D2.2) heights / projections. Sub-divisions MEASURED(S01 6x crops r_s01_belt6x,
+# r_s01_band3_6x, r_s01_bed6x; S12 E face) as order and proportions; projections EST.
+# Belt, top down: projecting sill (shadow line under it), bead row, recessed carved frieze, fillet, bottom band.
+# 3F band: projecting top fascia over a recessed dentil course and a fillet. Bed mould: egg-and-dart on top,
+# a bead row, plain fascia below.
 WT_PROF = [(-0.02, 0.0), (0.08, 0.0), (0.08, 1.22), (0.0, 1.40), (-0.02, 1.40)]
-BELT_PROF = [(-0.02, 5.13), (0.10, 5.13), (0.10, 5.30), (0.18, 5.40), (0.18, 5.62), (0.12, 5.73), (-0.02, 5.73)]
-BAND3_PROF = [(-0.02, 10.08), (0.08, 10.08), (0.08, 10.31), (-0.02, 10.31)]
-BED_PROF = [(-0.02, 13.42), (0.04, 13.42), (0.10, 13.52), (0.10, 13.66), (-0.02, 13.66)]
+BELT_PROF = [(-0.02, 5.13), (0.10, 5.13), (0.10, 5.235), (0.135, 5.245), (0.135, 5.26), (0.12, 5.265),
+             (0.12, 5.455), (0.135, 5.465), (0.135, 5.545), (0.205, 5.575), (0.205, 5.70), (0.17, 5.73),
+             (-0.02, 5.73)]
+BAND3_PROF = [(-0.02, 10.08), (0.07, 10.08), (0.07, 10.115), (0.055, 10.12), (0.055, 10.225), (0.10, 10.235),
+              (0.10, 10.31), (-0.02, 10.31)]
+BED_PROF = [(-0.02, 13.42), (0.06, 13.42), (0.06, 13.515), (0.08, 13.52), (0.08, 13.555), (0.10, 13.565),
+            (0.12, 13.575), (0.12, 13.66), (-0.02, 13.66)]
+# Carved zones of the 'orn' stone (wall UV v = z): (z0, z1, kind, a, b) on the vertical faces above.
+# lattice: incised diamond diaper, cell a wide x b tall, block joints every ORN_JOINT; dentil: blocks of pitch a,
+# duty b; egg: egg-and-dart of pitch a. Pattern pitches EST from the same crops (S01 ~60 px/m).
+ORN_JOINT = 0.46
+ORN_ZONES = [
+    (5.268, 5.452, 'lattice', 0.10, 0.095),    # belt frieze (S01: 2-3 rows of small lozenges, blocks ~0.46)
+    (5.468, 5.542, 'dentil', 0.045, 0.55),     # belt bead row under the sill
+    (10.125, 10.220, 'dentil', 0.07, 0.62),    # 3F band dentil course (S01 ~4.2 px pitch)
+    (13.522, 13.553, 'dentil', 0.05, 0.55),    # bed-mould bead row
+    (13.578, 13.657, 'egg', 0.15, 0.0),        # bed-mould egg-and-dart (S01 ~9 px pitch)
+]
 BRACKET_PROF = [(-0.02, 13.66), (0.20, 13.66), (0.20, 13.80), (0.45, 13.80), (0.45, 13.96), (0.85, 13.96),
                 (0.85, 14.17), (-0.02, 14.17)]       # EST stepped console, MEASURED(D4) projection ~0.85
 
@@ -655,12 +721,18 @@ def lettering(W, i, u, z, d, text, size, mat='white', shear=0.0):
 
 
 def downspout(W, i, u):
-    """0.11 m square leader (MEASURED D3.1 size) with a sloped gooseneck to the drip-line gutter (EST)."""
+    """0.11 m square leader (MEASURED D3.1 size). It steps out IN FRONT of the belt course (S01 crop r_s01_beltL,
+    S12 kink; offsets 0.20 / z 4.90-5.98 EST) and ends in a sloped gooseneck to the drip-line gutter (EST)."""
     a, t, n, L = W.edge(i)
     tr = W.part('trim')
-    K.bm_box_oriented(tr, a, t, n, u - 0.055, u + 0.055, 0.0, 13.30, 0.02, 0.13)
+    u0, u1 = u - 0.055, u + 0.055
+    K.bm_box_oriented(tr, a, t, n, u0, u1, 0.0, 4.90, 0.02, 0.13)
+    bm_side(tr, a, t, n, [(0.02, 4.90), (0.13, 4.90), (0.33, 5.08), (0.22, 5.08)], u0, u1)
+    K.bm_box_oriented(tr, a, t, n, u0, u1, 5.08, 5.80, 0.22, 0.33)
+    bm_side(tr, a, t, n, [(0.22, 5.80), (0.33, 5.80), (0.13, 5.98), (0.02, 5.98)], u0, u1)
+    K.bm_box_oriented(tr, a, t, n, u0, u1, 5.98, 13.30, 0.02, 0.13)
     bm_side(tr, a, t, n, [(0.02, 13.22), (0.13, 13.22), (INSET - 0.05, 13.80), (INSET - 0.05, 13.93),
-                          (INSET - 0.16, 13.93), (0.02, 13.35)], u - 0.055, u + 0.055)
+                          (INSET - 0.16, 13.93), (0.02, 13.35)], u0, u1)
     K.bm_box_oriented(tr, a, t, n, u - 0.08, u + 0.08, 0.0, 0.25, 0.00, 0.16)
 
 
@@ -1025,22 +1097,23 @@ def main_block(A):
     band(W, eE, WT_PROF, gaps=gE)
     band(W, eW, WT_PROF, gaps=[(wu(E_P) - 1.16, wu(E_P) + 1.16)])
     ret = [(-0.22, N_RET_E + 0.05), (LN - N_RET_W - 0.05, LN + 0.22)]
-    for lo, hi in ret:
+    for lo, hi in ret:                             # belt / 3F band / bed mould in the carved 'orn' stone (S01 crops)
         band(W, eN, WT_PROF, lo, hi)
-        band(W, eN, BELT_PROF, lo, hi)
+        band(W, eN, BELT_PROF, lo, hi, mat='orn')
     for i in (eS, eE, eW):
-        band(W, i, BELT_PROF)
+        band(W, i, BELT_PROF, mat='orn')
     for i in (eS, eN, eW):
-        band(W, i, BAND3_PROF)
-    band(W, eE, BAND3_PROF, gaps=[(E_P - ARCH_W / 2 - 0.05, E_P + ARCH_W / 2 + 0.05)])
+        band(W, i, BAND3_PROF, mat='orn')
+    band(W, eE, BAND3_PROF, gaps=[(E_P - ARCH_W / 2 - 0.05, E_P + ARCH_W / 2 + 0.05)], mat='orn')
     for i in range(4):
-        band(W, i, BED_PROF)
-    # --- Downspouts
+        band(W, i, BED_PROF, mat='orn')
+    # --- Downspouts (centres nudged <= ~0.12 m where a gooseneck would hit an eave console; see eave)
+    LS, LE = W.edge_len(eS), W.edge_len(eE)
     for u in S_DSP:
-        downspout(W, eS, u)
+        downspout(W, eS, clear_of_brackets(u, LS))
     for u in E_DSP:
-        downspout(W, eE, u)
-        downspout(W, eW, wu(u))                    # EST mirror (D3.5; the s21 leader claim was retracted)
+        downspout(W, eE, clear_of_brackets(u, LE))
+        downspout(W, eW, clear_of_brackets(wu(u), LW))     # EST mirror (D3.5; the s21 leader claim was retracted)
     n_cut = len(W.cutters)
     wall = W.build('EXACT')
     nf = len(wall.data.polygons)
@@ -1052,8 +1125,38 @@ def main_block(A):
 
 
 # ----------------------------------------------------------------------------------------------------
-# Eave: fascia/gutter, coffered soffit, paired console brackets (MEASURED D2.2 / D4)
+# Eave: fascia/gutter, coffered soffit, single console brackets, ochre frieze panels (MEASURED D2.2 / S01)
 # ----------------------------------------------------------------------------------------------------
+# MEASURED(S01 2x/3x crops r_s01_eave2x, r_s01_eaveSW3x; S12 crop r_s12_eave, low precision): SINGLE dark consoles
+# at ~0.96 m (S01 57.5 px at ~60 px/m = 0.956-0.967 m, 4.17 per 3.99 m bay), first console ~0.25 m from the SW
+# corner, ONE large diagonal console per corner, a near-square coffer (dark square frame + inscribed diamond on
+# ochre) between consoles and an ochre frieze panel (~0.57 wide, z ~13.73-13.95, thin dark border) between the
+# console feet. Replaces the D4 reading '16 pairs at 1.72' (change_log deviation 8). Console width 0.22 (12-14 px
+# on the 3x crop), bar widths, panel relief and the E / W / N layout (same corner offset, even pitch) EST.
+BRACKET_W = 0.22
+BRACKET_PITCH = 0.96
+BRACKET_C0 = 0.25
+FRIEZE_PANEL = (13.73, 13.95)
+DSP_SHIFTS = []
+
+
+def bracket_us(L):
+    """Console centres on a brick face of length L: first and last BRACKET_C0 from the corners, even pitch."""
+    k = max(1, round((L - 2 * BRACKET_C0) / BRACKET_PITCH))
+    p = (L - 2 * BRACKET_C0) / k
+    return [BRACKET_C0 + j * p for j in range(k + 1)]
+
+
+def clear_of_brackets(u, L, half=0.175):
+    """Leader centre u, nudged (EST) so that its 0.11 m gooseneck misses every console by >= 0.01 m."""
+    for c in bracket_us(L):
+        if abs(u - c) < half:
+            v = c - half if u < c else c + half
+            DSP_SHIFTS.append(round(v - u, 3))
+            return v
+    DSP_SHIFTS.append(0.0)
+    return u
+
 
 def ring_prism(bm, outer, inner, z0, z1):
     k = len(outer)
@@ -1070,41 +1173,40 @@ def ring_prism(bm, outer, inner, z0, z1):
 def eave(A):
     ring_prism(part('Eave', 'coffer'), K.offset_poly(DRIP, -0.12), K.offset_poly(MAINW, -0.05), Z['soffit'], 14.30)
     ring_prism(part('Eave', 'trim'), DRIP, K.offset_poly(DRIP, -0.14), Z['fascia'][0], Z['fascia'][1])
-    tr = part('Eave', 'trim')
+    tr, oc = part('Eave', 'trim'), part('Eave', 'coffer')
     zm0, zm1 = Z['soffit'] - 0.035, Z['soffit']
-    n_pairs = 0
+    dw = INSET - 0.14                              # soffit depth wall face -> fascia
+    hb = BRACKET_W / 2
+    pz0, pz1 = FRIEZE_PANEL
+    n_br = 0
     for i in range(4):
         a, t, n, L = K.edge_frame(MAINW, i)
-        Ld = K.edge_frame(DRIP, i)[3]
-        nc = max(1, round(Ld / 1.72))              # MEASURED(D4) coffer module 1.72 (15 on S, ~34 on E/W)
-        m = Ld / nc
-        dw = INSET - 0.14                          # soffit depth wall face -> fascia
         K.bm_box_oriented(tr, a, t, n, -INSET, L + INSET, zm0, zm1, 0.0, 0.08)
         K.bm_box_oriented(tr, a, t, n, -INSET + 0.1, L + INSET - 0.1, zm0, zm1, dw - 0.08, dw)
-        for j in range(1, nc):
-            u = j * m - INSET
-            for s in (-0.18, 0.18):                # MEASURED(D4) 0.14 brackets, 0.22 gap in a pair
-                bm_side(tr, a, t, n, BRACKET_PROF, u + s - 0.07, u + s + 0.07)
-            K.bm_box_oriented(tr, a, t, n, u - 0.05, u + 0.05, zm0, zm1, 0.0, dw)
-            n_pairs += 1
-        for j in range(1, nc - 1):                 # diamond mouldings inside the full coffers
-            u0, u1 = j * m - INSET + 0.28, (j + 1) * m - INSET - 0.28
-            d0, d1 = 0.14, dw - 0.12
-            uc, dc = (u0 + u1) / 2, (d0 + d1) / 2
-            pts = [(uc, d0), (u1, dc), (uc, d1), (u0, dc)]
-            W2 = [Vector(a) + Vector(t) * pu + Vector(n) * pd for pu, pd in pts]
-            for k in range(4):
-                bm_strip(tr, W2[k], W2[(k + 1) % 4], 0.04, zm0 - 0.005, zm1)
-    for i in range(4):                             # diagonal hip-corner bracket pairs (D4)
+        us = bracket_us(L)
+        for u in us:
+            bm_side(tr, a, t, n, BRACKET_PROF, u - hb, u + hb)
+            K.bm_box_oriented(tr, a, t, n, u - hb + 0.01, u + hb - 0.01, zm0, zm1, 0.0, dw)      # soffit rib
+            n_br += 1
+        for u0, u1 in zip(us[:-1], us[1:]):
+            pa, pb = u0 + hb + 0.085, u1 - hb - 0.085                                          # frieze panel
+            K.bm_box_oriented(oc, a, t, n, pa, pb, pz0, pz1, -0.01, 0.014)
+            K.bm_box_oriented(tr, a, t, n, pa - 0.025, pb + 0.025, pz0 - 0.025, pz1 + 0.025, -0.01, 0.008)
+            c0, c1, d0, d1 = u0 + hb + 0.04, u1 - hb - 0.04, 0.14, dw - 0.12                   # coffer frame
+            uc, dc = (c0 + c1) / 2, (d0 + d1) / 2
+            for pts in ([(c0, d0), (c1, d0), (c1, d1), (c0, d1)], [(uc, d0), (c1, dc), (uc, d1), (c0, dc)]):
+                q = [Vector(a) + Vector(t) * pu + Vector(n) * pd for pu, pd in pts]
+                for k in range(4):
+                    bm_strip(tr, q[k], q[(k + 1) % 4], 0.035, zm0 - 0.005, zm1)
+    for i in range(4):                             # one large diagonal console at each hip corner (S01)
         a0, t0, n0, L0 = K.edge_frame(MAINW, (i - 1) % 4)
         a1, t1, n1, L1 = K.edge_frame(MAINW, i)
         bis = (n0 + n1).normalized()
         tg = Vector((-bis.y, bis.x))
         prof = [(d * 1.38 if d > 0 else d, z) for d, z in BRACKET_PROF]
-        for s in (-0.18, 0.18):
-            bm_side(tr, a1, tg, bis, prof, s - 0.07, s + 0.07)
-        n_pairs += 1
-    return n_pairs
+        bm_side(tr, a1, tg, bis, prof, -0.13, 0.13)
+        n_br += 1
+    return n_br
 
 
 # ----------------------------------------------------------------------------------------------------
@@ -1193,12 +1295,12 @@ def north_wing(A):
     pair(4, yW0 + 260.5, False)                    # EST mirror
     L0 = Wg.edge_len(0)
     band(Wg, 0, PLINTH_PROF, 0.25, L0 + 0.05)
-    band(Wg, 0, BELT_PROF, 0.25, L0 + 0.05)        # D3.4: the E belt stops at the NE projection (Y -263.44)
+    band(Wg, 0, BELT_PROF, 0.25, L0 + 0.05, mat='orn')     # D3.4: the E belt stops at the NE projection (Y -263.44)
     band(Wg, 2, PLINTH_PROF)
     band(Wg, 3, PLINTH_PROF)
-    band(Wg, 3, BELT_PROF, 0.0)                    # D3.4: N end wall belt (LiDAR S18), ends at the NE corner
+    band(Wg, 3, BELT_PROF, 0.0, mat='orn')                 # D3.4: N end wall belt (LiDAR S18), ends at the NE corner
     band(Wg, 4, PLINTH_PROF)
-    band(Wg, 4, BELT_PROF)                         # EST mirror of the E wall on the W wall
+    band(Wg, 4, BELT_PROF, mat='orn')                      # EST mirror of the E wall on the W wall; carving EST
     for i in range(5):
         band(Wg, i, HEADER_PROF, mat='brick')
     ring_prism(Wg.part('stone'), K.offset_poly(WING, 0.04), K.offset_poly(WING, -0.32), 10.08, 10.28)
@@ -1279,7 +1381,7 @@ def main():
     ensure_root(A)
     materials(A)
     wall, n_cut = main_block(A)
-    pairs = eave(A)
+    n_br = eave(A)
     top = roof(A)
     north_wing(A)
     ne_projection(A)
@@ -1287,7 +1389,7 @@ def main():
     west_landing(A)
     finish_parts(A)
     s = summary(A, dict(path=path, main_wall=wall.name, main_wall_faces=len(wall.data.polygons), cutters=n_cut,
-                        bracket_pairs=pairs, roof_top=round(top, 3)))
+                        brackets=n_br, dsp_shifts=DSP_SHIFTS, roof_top=round(top, 3)))
     A.save()
     print('MTHW_BUILD_SUMMARY ' + json.dumps(s), flush=True)
 

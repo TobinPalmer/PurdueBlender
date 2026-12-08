@@ -1,5 +1,5 @@
 {
- "elapsed_s": 0.7,
+ "elapsed_s": 1.0,
  "objects": [
   {
    "name": "AssetRoot",
@@ -10,8 +10,8 @@
    "name": "MTHW_Eave_Coffer",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 16,
-   "faces": 16,
+   "verts": 1328,
+   "faces": 1000,
    "mats": [
     "MTHW_SP_Coffer"
    ]
@@ -20,8 +20,8 @@
    "name": "MTHW_Eave_Trim",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 6848,
-   "faces": 4748,
+   "verts": 15984,
+   "faces": 11648,
    "mats": [
     "MTHW_SP_Trim"
    ]
@@ -107,6 +107,16 @@
    ]
   },
   {
+   "name": "MTHW_Main_Orn",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 282,
+   "faces": 169,
+   "mats": [
+    "MTHW_SP_StoneCarved"
+   ]
+  },
+  {
    "name": "MTHW_Main_Relief",
    "type": "MESH",
    "parent": "AssetRoot",
@@ -141,8 +151,8 @@
    "name": "MTHW_Main_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 6032,
-   "faces": 4430,
+   "verts": 5882,
+   "faces": 4327,
    "mats": [
     "MTHW_SP_Stone"
    ]
@@ -151,8 +161,8 @@
    "name": "MTHW_Main_Trim",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 280,
-   "faces": 200,
+   "verts": 600,
+   "faces": 440,
    "mats": [
     "MTHW_SP_Trim"
    ]
@@ -239,11 +249,21 @@
    ]
   },
   {
+   "name": "MTHW_NorthWing_Orn",
+   "type": "MESH",
+   "parent": "AssetRoot",
+   "verts": 78,
+   "faces": 45,
+   "mats": [
+    "MTHW_SP_StoneCarved"
+   ]
+  },
+  {
    "name": "MTHW_NorthWing_Stone",
    "type": "MESH",
    "parent": "AssetRoot",
-   "verts": 194,
-   "faces": 147,
+   "verts": 152,
+   "faces": 120,
    "mats": [
     "MTHW_SP_Stone"
    ]

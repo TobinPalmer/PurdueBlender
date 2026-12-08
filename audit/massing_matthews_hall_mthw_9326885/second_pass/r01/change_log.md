@@ -7,11 +7,12 @@
 - Evidence: dossier `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/README.md` (research lead; commits
   9d2d0c79, ad81906c = answer 1, 2213a136 = answer 2; sections cited as D<x>, answer 2 as A2), reference photos S01-S21
   in `second_pass/sources/`, GIS FID 235, and the modeler's own measurements on those photos (method below).
-- Express-lane dry run of this builder (in memory, not saved), 18:27 EST (after the S01 detail pass below): 36 meshes,
-  24372 faces, 143 cutters, main wall 795 faces (fail-loud floor 5 x 143 = 715), 98 bracket pairs, roof top 17.911,
-  bounds (-241.340, -334.002, 0.000)..(-214.076, -255.941, 19.348) (min Y moved 0.117 because the S lanterns now hang
-  on the recessed panels, d 2.03, instead of d 2.15); new meshes `MTHW_Main_Soldier` (576 faces) and
-  `MTHW_Main_Relief` (24 faces) present (`r01/diag_build.json`). Earlier dry run (17:51): 34 meshes, 14249 faces.
+- Express-lane dry run of this builder (in memory, not saved), 19:08 EST (after the band / eave detail pass below): 38
+  meshes, 32580 faces, 143 cutters, main wall 795 faces (fail-loud floor 5 x 143 = 715), 172 consoles, roof top
+  17.911, bounds (-241.340, -334.002, 0.000)..(-214.076, -255.916, 19.348) (max Y +0.025: the new belt sill projects
+  0.205 on the N wing end wall); new meshes `MTHW_Main_Orn` (169 faces) and `MTHW_NorthWing_Orn` (45) carry
+  `MTHW_SP_StoneCarved`; `MTHW_Eave_Trim` 11648 faces, `MTHW_Eave_Coffer` 1000; leader shifts printed as `dsp_shifts`
+  (`r01/diag_build.json`). Earlier dry runs: 18:27 EST 36 meshes / 24372 faces (98 bracket pairs); 17:51 14249 faces.
 
 ## What r01 builds
 | Element | r01 | Label / source |
@@ -20,7 +21,8 @@
 | Brick walls | 1.05 m inside the drip line, 0-14.25 m, American bond (5 stretcher + 1 header course). Brick lengths from GIS: S 23.708, E 56.281, N 23.939, W 56.382 | MEASURED(D1.2, D5, GIS) |
 | Levels | water table 0-1.40 (bevel 1.22-1.40), F1 1.40-3.79, tablets 4.72-4.96, belt 5.13-5.73, F2 5.73-8.40 (sitting on the belt, no slip sills), 3F band 10.08-10.31, F3 10.31-12.81, bed mould 13.42-13.66, soffit 14.17, eave 14.31 | WT / F1 sill / F2 / belt bottom MEASURED(STACK); rest MEASURED(D2.2) |
 | Roof | truncated hip 28.8 deg, slopes run 6.55 m to a flat membrane deck at 17.91 m; clay barrel tile, hip rolls, deck-edge metal | MEASURED(D2.2, D4, LiDAR S18); tile course 0.34 m EST |
-| Eave | fascia/gutter 13.90-14.35 at the drip line, coffered soffit, paired stepped brackets on a 1.72 m module, diamond mouldings, diagonal corner pairs | MEASURED(D4) module/projection; bracket profile EST |
+| Band courses | belt 5.13-5.73 (top down: sill projecting 0.205 with a shadow line under it, bead row, recessed carved frieze, fillet, bottom band); 3F band 10.08-10.31 (top fascia 0.10, recessed dentil course, fillet); bed mould 13.42-13.66 (egg-and-dart, bead row, plain fascia). Carving is a UV-zone stone material `MTHW_SP_StoneCarved` (zero extra faces): diamond diaper 0.10 x 0.095 with block joints every 0.46 in the belt frieze, dentils 0.045 / 0.07 / 0.05 pitch, egg-and-dart 0.15 pitch | heights / projections MEASURED(D2.2); order and proportions MEASURED(S01 6x crops, S12); pitches EST from the same crops; section offsets EST |
+| Eave | fascia/gutter 13.90-14.35 at the drip line, coffered soffit; 168 single stepped consoles 0.22 wide, centres 0.25 from each corner at an even ~0.96 pitch (S 25 at 0.967, E 59 at 0.962, N 25 at 0.977, W 59 at 0.963) with a soffit rib each; one large diagonal console per corner; between consoles a square coffer frame + inscribed diamond (0.66 x 0.65, bars 0.035) and an ochre frieze panel ~0.57 x 0.22 (z 13.73-13.95) with a dark border | MEASURED(S01 crops, S12) count / pitch / corner offset / panels (deviation 8); projection D4; console profile, widths, E/W/N phase EST |
 | Roof equipment | green gable penthouse (walls to 18.60, 26.9 deg), white low hip skylight (18.15, 10.3 deg), hatch, 9 deck hoods + 1 on the E slope | D4 positions/heights; hood sizes and positions EST |
 | Windows | olive-taupe sash, perimeter 0.06, mullion 0.095, rails 0.065, brick reveal 0.14; F1 2 lights x 2 tiers (rail at 0.50), F2 and F3 2 lights x 3 tiers (rails at 0.38 / 0.74 of the height); a 0.032 cross muntin in every light x tier, so 4 panes across and 2 pane rows per tier | MEASURED(D3.1, D3.2) sizes; tiers / muntins MEASURED(S01 bay 1, S12); muntin size EST |
 | Brick details | soldier-brick flat arches 0.34 tall, 0.10 (bottom) to 0.17 (top) wider than the opening each side, 0.014 proud, over every F1 and F2 window (S, E, W, N returns; not over F3, not over doors); tablets now show a soldier-brick infill at the back of the 0.03 recess | MEASURED(S01, S12, S21) presence and size; joint pattern EST |
@@ -30,7 +32,7 @@
 | N7 door | 50.35 m: 1.68 x 3.79 recessed double glazed door, leaves 0-2.36, bar 2.36-2.48, 2-pane transom 2.48-3.79; one-line sign just above the bar: gold sheared "P" (0.19) + white "Matthews Hall" (Bfont 0.15) across both panes at z 2.60; water table stops at the opening | layout MEASURED(A2); bar MEASURED(S10, method below); letter size/font EST |
 | East portal | 7.12 m between outer pier faces (21.60-28.72), 1.10 deep, outer piers 0.57, 2 round columns 0.45 at 25.16 +- 1.10 (0.85 from the wall), 0.48 wall pilasters behind them, cornice cap 7.50 (0.19 overhang), entablature as the S portico; 3 recessed double doors 1.56 at 23.00 / 25.16 / 27.32 (midway in each opening), transom bar 2.81-2.89, transom top 3.79; 3 small frieze reliefs over the doors | MEASURED(A2); relief size, pilasters EST |
 | East stair window | round head 2.90 m wide, sill 6.65, springline 10.68, glazed crown 12.13, limestone keystone 12.11-12.72 (0.36 m at the base), 3 columns x 4 tiers + radial fanlight; 3F band gapped | MEASURED(A2) heights; width D3.2; keystone width S11 |
-| East downspouts | Y_local 5.00, 18.40, 31.92, 45.32 | MEASURED(D3.2 answer 1; FIT back-projection 4.92 / 31.93) |
+| East downspouts | Y_local 5.00, 18.40, 31.92, 45.32, built at 4.884 / 18.348 / 31.812 / 45.276 (nudged -0.116 / -0.052 / -0.108 / -0.044 so each gooseneck clears the EST console rhythm by 0.01 m; W mirror nudged +0.108 / +0.019 / +0.050 / 0; S leaders unchanged). Every leader steps out 0.20 in front of the belt (z 4.90-5.98) | positions MEASURED(D3.2 answer 1; FIT back-projection 4.92 / 31.93); nudge EST; belt jog MEASURED(S01 r_s01_beltL, S12) presence, offsets EST |
 | West face | EST mirror of the east schedule with tablets on all 14 F1 windows; centre door 1.80 m (bar 2.81-2.89, top 3.79) with a flush limestone surround at Y_local 25.16; landing 3.5 x 2.15 m + 4 m ramp running south, 1.8 m wide, rail | D3.5 (S15 ortho, S21 trim); schedule and door heights EST (no modern W photo, A2) |
 | North returns | one 1.89 m window column per floor at the NE (3.66 m) and NW (3.79 m) returns, same levels as the long faces | MEASURED(D3.3) NE; NW EST |
 | North face over the wing | blank brick; junction penthouse covers X -231.4..-223.2 to 13.26 | D3.3 |
@@ -75,6 +77,16 @@
   ~4.58-4.96. Doors: leaves 0-2.65, glazing ~0.17-2.45 with diamond cells ~0.14 x 0.21, rail 2.65-2.78 with the sign on
   the centre door, transom 2.78-3.50 (cells ~0.18 x 0.25), frame top ~3.54, door spacing ~2.21 (2.15 from S06 kept,
   request 3), width 1.62 confirmed; porch floor flush with the plaza.
+- **Band / eave detail pass (18:47-19:08 EST).** Same S01 scales (wall plane ~60-61.6 px/m at the belt, ~57-60 at the
+  eave from the 3.99 m bay width in px at that height); crops `r_s01_belt6x`, `r_s01_band3_6x`, `r_s01_bed6x`,
+  `r_s01_eave2x`, `r_s01_eaveSW3x` and S12 `r_s12_eave`. Belt (S01 y 868-911, S12 agrees), top down: projecting sill
+  ~28 %, bead row ~19 %, incised diamond-lattice frieze ~33 % (cells ~0.08-0.10, block joints every ~28 px = 0.46 m),
+  fillet + bottom band ~21 %; the leaders pass in front of the belt with a jog. 3F band (y 588-610): top fascia, shadow
+  line, fine dentils (~4.2 px = 0.07 m pitch), fillet (linear z 10.04-10.40, D2.2 10.08-10.31 kept). Bed mould (y
+  390-410): egg-and-dart (~9 px = 0.15 m pitch), bead row, plain fascia (D README line 79 also says egg-and-dart).
+  Eave: single consoles at ~57.5 px = 0.956-0.967 m (4.17 per bay; drift ~12 px per bay against the windows), first
+  console foot ~15 px = 0.25 m from the SW corner, console width 12-14 px = 0.21-0.24 m, one diagonal corner console,
+  ochre frieze panels ~34 px = 0.57 m wide between console feet at z ~13.73-13.95 (deviation 8).
 
 ## Deviations from the dossier (with reasons)
 1. **South grid, portico and doors** (D3.1: bays 2.90 + 4.475 k, portico 10.66 m, doors 1.82 m at 2.60). S01 and S06
@@ -90,6 +102,11 @@
    3.72 with a grille band 3.48-3.72; lanterns 1.85-2.50). S01 ratios and door zones give architrave to 4.49, frieze to
    5.05, doors 2.65 / 3.54 (the zone above is a stone strip and a dark ornamental band 3.70-4.03) and lanterns
    2.05-2.85 (method above). 4.08 and 5.73 stay at D3.1.
+8. **Eave consoles** (D4: 15 coffers / 16 bracket PAIRS at ~1.72 m on S, ~34 on E/W). The S01 crops show SINGLE
+   consoles at ~0.96 m, the first ~0.25 m from the corner, one large diagonal console per corner, a square coffer with
+   an inscribed diamond between consoles and an ochre frieze panel between the console feet (method above); S12 (E
+   face) also shows single consoles (~0.9 m, low precision) and the panels. r01 follows the photos (168 + 4 consoles).
+   Not yet confirmed by the research lead.
 
 ## Uncertainties (also in Unverified of the final report)
 - West face: schedule, downspouts, door and its heights are an EST mirror (A2: no modern west photo).
@@ -97,8 +114,9 @@
   blind 0.55-3.10); W wall openings, NW return windows and the penthouse plan size are EST. In request 3.
 - S portico: capital, leaf, volute, medallion, scroll and rinceau shapes are EST simplifications placed at their S01
   positions. S01 puts the portico cornice top (front plane) and the belt top (wall plane) on the same row (y 867), which
-  suggests a cornice top ~5.33-5.48 against the dossier 5.73 (kept; request 3 b/c). The belt's running ornament and
-  the 3F-band / bed-mould dentil rows seen on S01 / S12 are not modelled yet.
+  suggests a cornice top ~5.33-5.48 against the dossier 5.73 (kept; request 3 b/c). The band carving (belt lattice,
+  dentil rows, egg-and-dart) is a material pattern at the S01 positions; its pitches and the north-wing belt carving
+  are EST. E / W / N console phase (same 0.25 corner offset, even pitch) and the leader nudges (<= 0.116 m) are EST.
 - S11 seems to show brick between F2 and the belt near the portal; likely foliage / lamp occlusion (5 other photos
   agree on F2-on-belt). In request 3.
 - Roof hood count/positions, bracket profile, E portal capitals and frieze reliefs, lettering font/size and the
