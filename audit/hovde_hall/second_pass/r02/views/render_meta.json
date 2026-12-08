@@ -1,0 +1,80 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\hovde_hall.blend",
+ "asset_sha256": "c5a52a8c579ee4dfc521af3eb1cf7c138efaf049ce3c3965a8dc4e1017f420e8",
+ "blender": "5.2.3 LTS",
+ "engine": "CYCLES",
+ "device": "CPU",
+ "view_transform": "per view (views[].view_transform)",
+ "denoiser": "OpenImageDenoise",
+ "frames": "camera loc in local xyz (m); heading = compass bearing",
+ "views": [
+  {
+   "name": "i_lobby_axis",
+   "group": "interior",
+   "heading": 172.33747520711714,
+   "pitch": -1.9701499259852562,
+   "note": "F01 lobby diagonal toward the SE wall and the cross corridor",
+   "loc_xyz": [
+    -8.34,
+    25.35,
+    5.59
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_lobby_axis.jpg",
+   "seconds": 144.9
+  },
+  {
+   "name": "i_presidents",
+   "group": "interior",
+   "heading": 15.46604058875652,
+   "pitch": -4.088186264926155,
+   "note": "President's office from the anteroom door: desk, flags, bookcase, sofa",
+   "loc_xyz": [
+    -8.86,
+    13.36,
+    9.57
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_presidents.jpg",
+   "seconds": 96.9
+  }
+ ]
+}

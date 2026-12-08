@@ -1,0 +1,76 @@
+{
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "revision": "r01",
+  "reviewer": "Independent second-pass visual review agent (primary review)",
+  "sources_folder": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/",
+  "method": "Every reference below was opened and inspected by the reviewer (downscaled copies in the reviewer cache). Coverage is judged per face and per interior space; 'gaps' lists where missing or contradictory coverage reduces the points that can be supported.",
+  "exterior": {
+    "south": {
+      "references": ["front_full_1600.jpg (purdue_front)", "front_pavilion_crop.jpg", "front_frieze_crop.jpg", "front_east_wing_crop.jpg", "front_east_wing_panels.jpg", "front_west_wing_panels.jpg", "south_west_wing_5_names_proof.jpg (oep SW view + e-Archives 1408, 1955)", "south_west_wing_7_cols_proof.jpg", "mcgs2023_south_front.jpg", "optics_portico_and_sergeev_1999.jpg", "oep_wthr_southwest_view.jpg", "earchives_wthr_exteriors_sheet.jpg", "wthr_floorplan_1..4.jpg (window positions)", "aerial_esri_z20_plain.jpg (roof band and south strip)"],
+      "coverage": "complete: wings, end bays, pavilion, portico, frieze, name panels, Row D panels and doors, stair and lamp posts all photographed (modern and 1955) and confirmed on the CAD plans",
+      "gaps": []
+    },
+    "west": {
+      "references": ["sergeev_1999_june_nw_west.jpg (the ONLY reference showing the whole west face, NW corner to SW corner: 14 brick-section windows + 5 in the pilastered section per upper row; reviewer crop inspect/sergeev_west_ruler.jpg)", "earchives_pbuildings_1170_west_14cols.jpg (tree-free archival, sharp: pilastered section with 5 giant Ionic pilasters, SW corner bay, at least 10 brick-section bays, doors 1S05/1S06 with lanterns; the facade runs out of the LEFT edge of the frame, so the NW end and the total column count are NOT shown, contrary to the sheet caption '14 cols')", "oep_wthr_southwest_view.jpg (modern; 12 west windows visible before trees hide the north part)", "oep_west_facade_crop.jpg / oep_west_facade_zoom.jpg / oep_west_facade_far.jpg (pilastered SW section, SW corner bay, brick-pier bays, roof stacks)", "streetview_northwest_2017 (sv_northwest_2017)", "wthr_floorplan_1.jpg (west wall window units on a pitch of about 2.8 m, two double doors 1S05/1S06; reviewer crop inspect/cad1_westwall_3row.jpg)"],
+      "coverage": "good: the pilastered section, corner bay, belts and both grade doors are sharp in 1170; the full-length column count rests on one low-resolution 1999 oblique, consistent with the CAD window pitch",
+      "gaps": ["The exact total per row (17-19) cannot be fixed to one window because the only full-length photo is a low-resolution oblique; the model's 12 is outside that range on every reading"]
+    },
+    "east": {
+      "references": ["east_door_1s02_and_east_facade_1411.jpg (e-Archives 1411: east face south part, 4 pilastered bays with 5 giant Ionic pilasters, brick bays; door 1S02 with hood and lanterns)", "east_and_ne_facade_zoom.jpg", "southeast_andrew_2019_crop.jpg (SE plaza view: east face brick-pier bays, Brown connector)", "sv_northeast_2017 (NE block and north end of east face)", "accessibility_tours page (accessible east breezeway entrance)", "oep_aed_brown_2nd_floor_to_wthr.jpg (connector plan)", "wthr_floorplan_1..4.jpg (east wall windows, 1H02 breezeway door, connector 2100/3100/4100)"],
+      "coverage": "good: archival elevation of the south part, modern SE and NE views, plans for the connector zone and the breezeway",
+      "gaps": ["The connector/breezeway zone (y +3.7..+20.3) is seen only obliquely in modern views and on plans; its exact window count on floors 2-4 under the bridge is plan-based"]
+    },
+    "north": {
+      "references": ["streetview_north_service_2017.png (sv_north_service_2017)", "streetview_northwest_2017.png", "streetview_northeast_2017.png", "sergeev_1999_june_nw_west.jpg (NW block north face, roof stacks)", "earchives_wthr_exteriors_sheet.jpg (1403/1412 NE block and recess)", "wthr_floorplan_1..4.jpg"],
+      "coverage": "good: NW block, NE block and the recess with the dock are photographed; recess details partly blurred in street view",
+      "gaps": ["Recess Row D details (dock door, panels) rely on one 2017 street-view frame"]
+    },
+    "light_courts_and_hall_well": {
+      "references": ["wthr_floorplan_2..5.jpg (window symbols per court wall and floor)", "aerial_esri_z20_plain.jpg / aerial_esri_z20_ring.jpg (plan shape, court roofs, E-court monitor)", "jwmcq_wthr104_wthr320_sheet.jpg (E court monitor above WTHR 104)", "lidar_in2018_height_raster.jpg (court roof heights)"],
+      "coverage": "partial: no photograph of any court wall; counts come from the CAD plans only, and the upper-floor CAD symbols are ambiguous (round symbols are not windows)",
+      "gaps": ["No court elevation photos: court brick/trim details, window types and per-wall counts cannot be checked reliably; low street visibility, so court items are weighted low and listed as an uncertainty"]
+    },
+    "roof": {
+      "references": ["aerial_esri_z20_plain.jpg (tile ring, flat roof, ductwork network, ~8 exhaust-fan clusters, penthouse, WTHR 200 roof)", "lidar_in2018_height_raster.jpg", "oep_wthr_southwest_view.jpg and oep_west_facade_crop.jpg (4-stack exhaust fan cluster visible from the street)", "sergeev_1999_june_nw_west.jpg (rows of tall stacks, 1999)", "oep_bep_assembly_map_crop.jpg"],
+      "coverage": "good for plan layout and heights; equipment shapes from aerial and two street photos",
+      "gaps": ["Exact current stack heights/count only from aerial shadows and two oblique photos"]
+    }
+  },
+  "interior": {
+    "main_entrance_stair_hall_1S01_2S01": {
+      "references": ["earchives_wthr_interiors_sheet.jpg (pbuildings 1405, 1406, 1410: split-level hall, two side flights UP to 2H01, centre flight DOWN to 1H01, dark-veined marble balustrades and piers, globe pendants)", "reference_commons.jpg / leighty_commons_1.jpg (modern hall with red marble piers and the molecule light sculpture)", "wthr_plans_south_lobby_1_2_3_detail.jpg", "wthr_floorplan_1/2.jpg"],
+      "coverage": "complete (archival + modern photos + plans)", "gaps": []
+    },
+    "corridor_2H01_and_leighty_commons_281": {
+      "references": ["leighty_commons_1..6.jpg / leighty_commons_sheet.jpg (study bar, 281 lounge, busts, Catalyst Cafe, curved 'Shaping the Future Through Chemistry' display, booths and LECTURE ROOM 200 doors)", "earchives 1404 (2H01 in the 1950s)", "wthr_281_and_mellon_library_grid.jpg", "wthr_floorplan_2.jpg", "bcce_2006_wthr_2nd_floor_northup.jpg"],
+      "coverage": "complete for the public areas", "gaps": ["West end of 281 not photographed"]
+    },
+    "lecture_hall_WTHR_200_and_balcony_300": {
+      "references": ["registrar_seating_wthr200.jpg (rows A-R main floor in 3 sections, balcony rows S-V)", "registrar_seating_wthr_sheet.jpg", "wthr_200_and_court_rooms_grid.jpg (F1 stage, F2 rake, F3 balcony 300)", "bcce_2006_wthr200_detail.jpg"],
+      "coverage": "good for layout (seat rows, balcony, doors); no interior photo of WTHR 200 found",
+      "gaps": ["Finishes and ceiling detail of WTHR 200 are estimates (no photo); plausibility judged"]
+    },
+    "court_lecture_rooms_104_160_172": {
+      "references": ["wthr_200_and_court_rooms_grid.jpg (F1: 160, 172 under W court; 104, 121, 120 under E court)", "jwmcq_wthr104_wthr320_sheet.jpg (WTHR 104 tiered, 9 rows; WTHR 320 tiered)", "registrar_seating_wthr_sheet.jpg"],
+      "coverage": "good (plans + renovation sections/photos)", "gaps": []
+    },
+    "mellon_library_301_482": {
+      "references": ["earchives_wthr_interiors_sheet.jpg (pbuildings 2368: glazed bookcases, long reading tables)", "wthr_281_and_mellon_library_grid.jpg (301/301D/482/401 extents)", "wthr_floorplan_3/4.jpg", "jwmcq sheet (Mellon plaque)"],
+      "coverage": "good (plan + archival photo)", "gaps": []
+    },
+    "labs_offices_corridors_stairs_F1_F5": {
+      "references": ["wthr_floorplan_1..5.jpg (partitions, stairs 1S01-1S07, corridors 1H01-1H03 etc.)", "sergeev_1999_jan_chem_lab.jpg (one lab interior)", "bcce_2006_wthr_2nd_floor_northup.jpg"],
+      "coverage": "plans complete; almost no photos of labs/corridors",
+      "gaps": ["Lab fit-out, corridor finishes are estimates for the type and era (acceptable if plausible and labelled)"]
+    },
+    "basement": {
+      "references": ["wthr_floorplan_b.jpg"],
+      "coverage": "plan only", "gaps": ["Fully below grade; documented in interior_layout.md as 'Below grade (not modelled: sp_render ground constraint)' -> scope exclusion, no deduction"]
+    }
+  },
+  "summary_gaps_reducing_points": [
+    "West face total per row rests on one low-resolution full-length oblique (Sergeev 1999) plus the CAD window pitch; the reviewer uses 'about 19, at least 17' and deducts for the model's 12 accordingly (the dossier's '14' comes from a photo whose frame cuts off the NW end)",
+    "Light courts: CAD-only evidence (no photos) and ambiguous upper-floor symbols; deductions for court window schedules are weighted low because the courts are hardly visible from the ground",
+    "WTHR 200 interior finishes: no photo; layout judged from the seating chart and plans"
+  ]
+}

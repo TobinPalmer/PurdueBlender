@@ -1,0 +1,214 @@
+{
+ "reviewed_at": "2026-12-08T02:25:17Z",
+ "criteria": {
+  "windows_and_openings": {
+   "max": 3.0,
+   "note": "South (21 per row, row D 21 openings incl. 3 portico doors) and North (23 per row, service recess and dock) match exactly. No interior defect shows through any window.",
+   "deductions": [
+    {
+     "points": 0.9,
+     "reason": "West face, rows A/B/C: 12 windows per row on a 4.4-4.9 m pitch with about 3.2 m brick piers, where the reference shows about 19 per row (14 brick-section windows on a pitch of about 2.9 m with narrow piers + 4 pilastered bays + 1 SW corner bay; at least 17 on any reading). The SW corner bay beyond the 5th pilaster is missing and the pilaster group runs to the corner. A whole principal facade has about a third of its windows missing and the wrong rhythm.",
+     "evidence": "sergeev_1999_june_nw_west.jpg (full west face NW to SW; reviewer crop inspect/sergeev_west_ruler.jpg), earchives_pbuildings_1170_west_14cols.jpg panel A (SW corner bay + 4 pilastered bays + at least 10 brick bays, frame cut at the NW end), wthr_floorplan_1.jpg west wall (window units at about 2.8 m pitch, inspect/cad1_westwall_3row.jpg), oep_west_facade_crop.jpg (SW corner bay)",
+     "view": "cmp_west.jpg (rv_ortho_W, rv_W_north, rv_W_south, sp west / eye_west)"
+    },
+    {
+     "points": 0.2,
+     "reason": "West face, row D: the two double doors 1S05 (north brick section, NW stair) and 1S06 (3rd pilastered bay, SW stair) with their limestone surrounds and overdoor lanterns are absent; the model has 12 grey panels and no door on the whole face (1S05 is listed as an open gap, deviations.md A10).",
+     "evidence": "earchives_pbuildings_1170_west_14cols.jpg panels A and B, wthr_floorplan_1.jpg (two double-swing doors on the west wall)",
+     "view": "cmp_west.jpg (rv_W_north, rv_W_south)"
+    },
+    {
+     "points": 0.2,
+     "reason": "East face south of the Brown link: 10 windows per row on the uniform 3.17 m south-wing pitch with brick piers; the reference count is 9-10 but the rhythm differs: SE corner bay, then about 4 wider limestone-pier bays with brick strips (the east twin of the west pilaster group, door 1S02 under bay E-3), then plainer bays to the connector.",
+     "evidence": "southeast_andrew_2019_crop.jpg (inspect/se_andrew_east.jpg), east_door_1s02_and_east_facade_1411.jpg, wthr_floorplan_1.jpg east wall (inspect/cad1_eastwall_3row.jpg)",
+     "view": "cmp_east.jpg (rv_ortho_E, rv_E_south, sp eye_east)"
+    },
+    {
+     "points": 0.1,
+     "reason": "East 1st floor under the Brown link: the reference has an open, piered pedestrian breezeway with the accessible double door 1H02 and ground-floor windows; the model's connector stub is a closed box from grade with dark panels (deviations.md C6).",
+     "evidence": "streetview_northeast_connection_2017.jpg, east_and_ne_facade_zoom.jpg, wthr_floorplan_1.jpg (1H02 doors), dossier README section 3 (breezeway)",
+     "view": "cmp_east.jpg (rv_E_north), cmp_north.jpg (m_northeast)"
+    },
+    {
+     "points": 0.05,
+     "reason": "East door 1S02 is a narrow single opening (about 1.0 m) where the reference is a double-leaf glazed door of about 1.7 m (hood and two lanterns are present).",
+     "evidence": "east_door_1s02_and_east_facade_1411.jpg, wthr_floorplan_1.jpg (two swing arcs)",
+     "view": "cmp_east.jpg (rv_E_south)"
+    },
+    {
+     "points": 0.05,
+     "reason": "Light-court and hall-well walls use one uniform window pitch that disagrees with the modeler's own CAD transcription on several walls (deviations.md C4; low confidence: no photographs, ambiguous CAD symbols, barely visible from the ground).",
+     "evidence": "wthr_floorplan_2..5.jpg, interior_layout.md lines 30-32, aerial_esri_z20_plain.jpg",
+     "view": "cmp_courts.jpg (rv_hi_SE, rv_hi_NW; inspect/probe_courts.json)"
+    }
+   ]
+  },
+  "signature_architecture": {
+   "max": 2.5,
+   "note": "Present and well matched: hexastyle Ionic portico with 3 doors, frieze WETHERILL CHEMISTRY LABORATORY, dentilled copper cornice, quoins, terracotta tile roof band, the 14 wing name panels (consistent with deviation A9), the grilled pavilion windows and the north service recess with the drive-under dock.",
+   "deductions": [
+    {
+     "points": 0.3,
+     "reason": "The SE limestone section of the east face (corner bay + wide limestone-pier bays with brick strips, matching the west pilaster group) is not modelled; the east face shows the plain south-wing bay throughout, so the building's side-face symmetry is lost.",
+     "evidence": "east_door_1s02_and_east_facade_1411.jpg, southeast_andrew_2019_crop.jpg, dossier README section 3",
+     "view": "cmp_east.jpg (rv_E_south, rv_ortho_E)"
+    },
+    {
+     "points": 0.15,
+     "reason": "West brick section uses the wrong bay language: limestone spandrel panels and surrounds between rows with very wide brick piers, where the reference has narrow brick piers, plain brick spandrels with small vent grilles under the windows and a limestone belt only below row A.",
+     "evidence": "earchives_pbuildings_1170_west_14cols.jpg panels A/B, sergeev_1999_june_nw_west.jpg",
+     "view": "cmp_west.jpg (rv_W_north, rv_glz_west)"
+    },
+    {
+     "points": 0.05,
+     "reason": "Portico emblem panels lack their incised department labels (ANALYTICAL, BIOLOGICAL, ...) and foliage; the model adds a small key band above each emblem instead.",
+     "evidence": "front_west_wing_panels.jpg, front_pavilion_crop.jpg",
+     "view": "cmp_portico.jpg (rv_portico, det_portico)"
+    }
+   ]
+  },
+  "proportions_massing_roof": {
+   "max": 2.0,
+   "note": "Footprint, U-plan with the north recess, pavilion projection, courts, cornice height and the tile roof band agree with the GIS footprint, LiDAR and photos (within about 0.3 m).",
+   "deductions": [
+    {
+     "points": 0.3,
+     "reason": "Roof equipment is far too sparse and low: the reference has large multi-cap exhaust-fan clusters that read on the street skyline, a white duct network and about 8 fan clusters on the flat roof (and rows of tall stacks in 1999); the model has about 10 low boxes, 2 small fan boxes and a penthouse with 3 short stacks, none visible from the street views (deviations.md C7).",
+     "evidence": "oep_wthr_southwest_view.jpg, oep_west_facade_crop.jpg (4-cap clusters on the skyline), aerial_esri_z20_plain.jpg (ducts and fan clusters), sergeev_1999_june_nw_west.jpg",
+     "view": "cmp_roof.jpg (top_roof, sp roof, rv_roof_SE); cmp_west.jpg (sp eye_west)"
+    },
+    {
+     "points": 0.1,
+     "reason": "Brown-link stub is a solid 16.4 m box from grade to the 4th floor; the real connector bridges over an open 1st-floor breezeway, so the massing at the east face is closed where it should be open.",
+     "evidence": "streetview_northeast_connection_2017.jpg, east_and_ne_facade_zoom.jpg",
+     "view": "cmp_east.jpg (rv_E_north), cmp_courts.jpg (rv_hi_NE)"
+    }
+   ]
+  },
+  "materials_and_colour": {
+   "max": 1.5,
+   "note": "Terracotta tile (model median about 187,149,136 vs reference 178,140,135) and the verdigris copper cornice match.",
+   "deductions": [
+    {
+     "points": 0.1,
+     "reason": "Limestone renders a cool neutral grey (median sRGB about 186,187,182) where the references show a warm cream-buff (194-231, 189-223, 183-203).",
+     "evidence": "dossier README colour calibration, color_calibration_samples.jpg, front_full_1600.jpg, oep_wthr_southwest_view.jpg (reviewer rv_colour.py medians)",
+     "view": "cmp_south.jpg (rv_ortho_S), cmp_glazing.jpg"
+    },
+    {
+     "points": 0.05,
+     "reason": "Brick is 10-25 % lighter than the references (model about 156,128,116; references 118-144, 95-113, 89-98); hue is right.",
+     "evidence": "front_full_1600.jpg, oep_wthr_southwest_view.jpg, dossier README",
+     "view": "cmp_west.jpg (rv_ortho_W), cmp_south_wings.jpg"
+    },
+    {
+     "points": 0.05,
+     "reason": "Flat roof membrane is light grey where the aerial shows a dark grey membrane; the west-court skylights are absent.",
+     "evidence": "aerial_esri_z20_plain.jpg",
+     "view": "cmp_roof.jpg (top_roof, rv_roof_SE)"
+    }
+   ]
+  },
+  "consistency_across_views": {
+   "max": 1.0,
+   "deductions": [
+    {
+     "points": 0.15,
+     "reason": "Both side faces reuse the south-wing bay and pitch, so obliques read as a uniform box that disagrees with every side-face reference, and the Brown-link stub appears as a pasted-on solid block in the east and NE views.",
+     "evidence": "sergeev_1999_june_nw_west.jpg, earchives_pbuildings_1170_west_14cols.jpg, southeast_andrew_2019_crop.jpg, streetview_northeast_connection_2017.jpg",
+     "view": "cmp_obliques.jpg (sp northwest, sp northeast), cmp_west.jpg, cmp_east.jpg"
+    }
+   ]
+  }
+ },
+ "gates": {
+  "identity": {
+   "status": "pass",
+   "evidence": "SHA-256 of modular/buildings/wetherill_laboratory_of_chemistry.blend = 7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd (12,674,201 bytes) at the start of the review and again when evaluator.py ran (asset_sha256_recheck); the reviewer's cache copy has the same hash. Scene Building_wetherill_laboratory_of_chemistry, collection Asset_wetherill_laboratory_of_chemistry and root AssetRoot_wetherill_laboratory_of_chemistry are present as briefed, and the model is recognisably R. B. Wetherill Laboratory of Chemistry (frieze, portico, wing name panels, U-plan with WTHR 200)."
+  },
+  "reference_coverage": {
+   "status": "pass",
+   "evidence": "viewpoint_coverage.json: South fully covered (front_full_1600, pavilion/frieze/wing crops, mcgs2023, Georgeon 2017); North by three 2017 street views + Sergeev 1999; West by Sergeev 1999 (only full-length view), the 1170 archival photo (frame cut at the NW end), the oep SW views and the CAD 1st-floor wall; East by SE Andrew 2019, the 1411 archival photo, the NE 2017 street view and CAD; roof by the Esri aerial, IN 2018 LiDAR and the oep skyline; interior by official CAD for every floor, archival interiors, the commons photo set and the Registrar seating charts. Gaps that reduce supported points are recorded as uncertainties: courts (aerial + CAD only), the west total rests on one low-resolution oblique, no WTHR 200 interior photo."
+  },
+  "no_unresolved_material_discrepancy": {
+   "status": "fail",
+   "evidence": "Known wrong window pattern on a principal facade: the West face has 12 windows per row on a 4.6 m pitch where the reference has about 19 on about 2.9 m (Sergeev 1999 full oblique + CAD 2.8 m pitch), with no SW corner bay and neither of its two double doors (1S05, 1S06). Further unresolved material items: the SE limestone section of the East face is replaced by the south-wing bay, the Brown-link breezeway is a solid box (deviations.md C6), and the street-visible roof exhaust clusters are missing (C7). None is an accepted deviation; the west count is not acknowledged anywhere in deviations.md."
+  },
+  "reopen": {
+   "status": "pass",
+   "evidence": "review_r01/fresh_open_check_reviewer.json: the reviewer's own fresh open (Blender 5.2.3 LTS, express lane via run_blender.py) of the cache copy: scene, collection and root present, root at identity, 239 objects / 222 meshes, no linked libraries, no external images, no object without material, world bounds X -39.325..39.373, Y -38.047..31.785, Z -0.62..22.6; all reviewer render jobs reopened the copy without errors (job_a_steps.json, job_b_steps.json)."
+  },
+  "collection": {
+   "status": "pass",
+   "evidence": "Asset_wetherill_laboratory_of_chemistry holds the building with AssetRoot_wetherill_laboratory_of_chemistry at identity (fresh_open_check_reviewer.json root_is_identity true). Presentation helpers (4 cameras, 4 lights, WTHR_Commons_Cutaway_Preview_Floor) sit in WTHR_Presentation_Only outside the asset collection and are not exported with it."
+  },
+  "portability": {
+   "status": "pass",
+   "evidence": "fresh_open_check_reviewer.json: linked_libraries [] and external_images [] (no external image files); the cache copy, opened from a different folder, rendered every reviewer view with all materials resolved (no missing-texture magenta)."
+  },
+  "no_footprint_regression": {
+   "status": "pass",
+   "evidence": "Main body faces at x about -38.5 / +38.5 and y about -28.3 (wings) / -31.0 (pavilion) / +30.7 (north) against the verified GIS footprint x +-38.63, y +-31.0 (within about 0.3 m); the extra bounds come from the entrance steps (y -38.05), the cornice overhang and the Brown-link stub (x to 39.37) and the NE penthouse (z 22.6). Note for the modeler: the manifest bounds should be updated for the steps and the penthouse."
+  }
+ },
+ "evidence": [
+  "audit/wetherill_laboratory_of_chemistry/second_pass/reference_index.json and sources/ (48 references; reviewer downscaled copies in the cache refs/ folder)",
+  "sources/front_full_1600.jpg, front_pavilion_crop.jpg, front_frieze_crop.jpg, front_west_wing_panels.jpg, front_east_wing_panels.jpg, south_west_wing_7_cols_proof.jpg, south_west_wing_5_names_proof.jpg, mcgs2023_south_front.jpg, maps_far_front_georgeon_2017.jpg (south)",
+  "sources/sergeev_1999_june_nw_west.jpg, earchives_pbuildings_1170_west_14cols.jpg, oep_west_facade_crop.jpg, oep_west_facade_zoom.jpg, oep_west_facade_far.jpg, oep_wthr_southwest_view.jpg (west)",
+  "sources/southeast_andrew_2019_crop.jpg, east_door_1s02_and_east_facade_1411.jpg, east_and_ne_facade_zoom.jpg, streetview_northeast_connection_2017.jpg (east)",
+  "sources/streetview_north_service_2017.jpg, streetview_northwest_2017.jpg (north)",
+  "sources/aerial_esri_z20_plain.jpg, lidar_in2018_height_raster.jpg, optics_portico_and_sergeev_1999.jpg, earchives_wthr_exteriors_sheet.jpg (roof, obliques)",
+  "sources/wthr_floorplan_1.jpg .. wthr_floorplan_5.jpg (wall openings, doors), color_calibration_samples.jpg",
+  "research/second_pass/buildings/wetherill_laboratory_of_chemistry/README.md, coverage_matrix.md, discrepancy_checklist.md; audit/wetherill_lab/ first-pass audits",
+  "reviewer crops (cache inspect/): sergeev_west_ruler.jpg, sergeev_west_zoom.jpg, west1170_A.jpg, west1170_B.jpg, w1170_leftstrip.jpg, oep_sw_westface_full.jpg, cad1_westwall_3row.jpg, cad1_eastwall_3row.jpg, se_andrew_east.jpg, east1411_A_zoom.jpg",
+  "reviewer measurements: inspect/inspect_wthr.json (window sweeps), inspect/inv.txt (object bounds), inspect/mats.txt, inspect/probe_courts.json, rv_colour.py medians"
+ ],
+ "reviewed_views": [
+  "sp/south.png",
+  "sp/north.png",
+  "sp/east.png",
+  "sp/west.png",
+  "sp/southwest.png",
+  "sp/southeast.png",
+  "sp/northwest.png",
+  "sp/northeast.png",
+  "sp/roof.png",
+  "sp/eye_south.png",
+  "sp/eye_north.png",
+  "sp/eye_east.png",
+  "sp/eye_west.png",
+  "rv_views/rv_ortho_S.jpg",
+  "rv_views/rv_ortho_N.jpg",
+  "rv_views/rv_ortho_W.jpg",
+  "rv_views/rv_ortho_E.jpg",
+  "rv_views/rv_W_south.jpg",
+  "rv_views/rv_W_north.jpg",
+  "rv_views/rv_E_south.jpg",
+  "rv_views/rv_E_north.jpg",
+  "rv_views/rv_N_west.jpg",
+  "rv_views/rv_N_east.jpg",
+  "rv_views/rv_S_wingW.jpg",
+  "rv_views/rv_S_wingE.jpg",
+  "rv_views/rv_portico.jpg",
+  "rv_views/rv_cornice.jpg",
+  "rv_views/rv_glz_west.jpg",
+  "rv_views/rv_glz_pav.jpg",
+  "rv_views/rv_hi_SE.jpg",
+  "rv_views/rv_hi_SW.jpg",
+  "rv_views/rv_hi_NE.jpg",
+  "rv_views/rv_hi_NW.jpg",
+  "rv_views/rv_roof_SE.jpg",
+  "xr_views/m_far_south.jpg",
+  "xr_views/m_southwest.jpg",
+  "xr_views/m_southeast.jpg",
+  "xr_views/m_north_service.jpg",
+  "xr_views/m_northwest.jpg",
+  "xr_views/m_northeast.jpg",
+  "xr_views/glz_south_wing.jpg",
+  "xr_views/glz_north.jpg",
+  "xr_views/glz_east.jpg",
+  "xr_views/det_portico.jpg",
+  "xr_views/det_dock.jpg",
+  "xr_views/top_roof.jpg"
+ ]
+}

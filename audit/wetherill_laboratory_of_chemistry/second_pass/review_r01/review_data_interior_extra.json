@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {"facade_or_feature": "WTHR 200 Balcony 300", "problem": "Missing: the 4-row (S-V) curved balcony over the south end of the hall at floor 3 is not modelled.", "required_correction": "Add Balcony 300: 4 curved tiered rows in 3 sections from the rear wall y -16.6 to a curved parapet at y about -10.8 (x +-9.5) / -12.4 (x 0), entered from 3H01 and stair 3S05, per wthr_floorplan_3 and the Registrar chart.", "priority": "high"},
+    {"facade_or_feature": "Mellon Library 301/301D/482 (pavilion floors 3-4)", "problem": "Pavilion floors 3 and 4 are bench labs instead of the library.", "required_correction": "Model 301 reading room (single height, tall glazed wood bookcases, rolling ladder, reading tables, coffered ceiling), 301D stack room with the 301F tier, 482 upper level and 401A-C/402 per wthr_floorplan_3/4 and pbuildings 2368.", "priority": "high"},
+    {"facade_or_feature": "Floor 5", "problem": "A full ring of labs where the CAD shows a mostly open column-grid attic.", "required_correction": "Rebuild floor 5 per wthr_floorplan_5: open attic grid with only 560/562/565/527/535/537, TA offices 501-505 and library storage 506.", "priority": "medium"},
+    {"facade_or_feature": "Floors 1, 3, 4 layouts", "problem": "Extrapolated from floor 2 (generic lab ring) although the official CAD exists for each floor.", "required_correction": "Lay out the room partitions from wthr_floorplan_1/3/4: F1 shop 141, store 127, teaching labs 165/168/175; F3 NMR 365-369, Biology 316/317 and 312/313, offices 305-310, 373/377; F4 465, 413, 415-423, 475 and 405 suites.", "priority": "medium"},
+    {"facade_or_feature": "Tiered rooms WTHR 104/160/172", "problem": "Flat floors with loose desks.", "required_correction": "Step the floors: 104 9 rows (A-I, front north), 160 8 rows (A-H, front east), 172 12 rows (A-L, front north), with aisle rails as in the jwmcq 104 photo.", "priority": "medium"},
+    {"facade_or_feature": "WTHR 200 rake, ceiling and under-rake rooms", "problem": "16 seat rows plus a cross aisle instead of 18 unbroken rows A-R; ceiling about 8.8 m instead of about 10.0-10.4 m; 199T/182A under the rake not modelled.", "required_correction": "Use 18 rows on the documented 0.90 m pitch from -0.6 to +2.6 m, raise the ceiling to about 10.0-10.4 m, and model rooms 199T and 182A under the rake.", "priority": "medium"},
+    {"facade_or_feature": "Lab interiors", "problem": "Single island bench per room; no fume hoods, wall casework or shelving.", "required_correction": "Add fume-hood rows along the corridor or party walls, perimeter casework and shelving in the research labs, with some variation between suites.", "priority": "low"},
+    {"facade_or_feature": "SW stair and 281 lounge", "problem": "The SW stair is omitted on every floor; 281 ends at x -17.6 instead of about -20 to -22.2.", "required_correction": "Add the SW stair core beside 370/470 per the CAD plans; extend 281 west to the documented end.", "priority": "low"},
+    {"facade_or_feature": "Leighty Commons", "problem": "Molecule sculpture small and high; the glazed 281 wall reads as blank.", "required_correction": "Scale and lower the sculpture to the photos; glaze the 281 wall facing the commons.", "priority": "low"},
+    {"facade_or_feature": "change_log r01 text", "problem": "Lines 85-86 describe the lobby stair the wrong way round (the geometry itself is correct); line 120 says the basement has no plan (wthr_floorplan_b.jpg exists); line 123 calls floors 1/3/4/5 extrapolated although CAD exists.", "required_correction": "Correct the change-log wording.", "priority": "low"}
+  ],
+  "evidence": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_1.jpg .. wthr_floorplan_5.jpg, wthr_floorplan_b.jpg (official CAD, all floors)",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/bcce_2006_wthr_2nd_floor_northup.jpg, bcce_2006_wthr200_detail.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/registrar_seating_wthr200.jpg (18 rows A-R + balcony S-V), registrar_seating_wthr_sheet.jpg (104/160/172 rows)",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/earchives_wthr_interiors_sheet.jpg (pbuildings 1405/1406/1410 stair hall, 1404 corridor 2H01, 2368 Mellon Library 301)",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1..6.jpg, leighty_commons_sheet.jpg, audit/wetherill_lab/reference_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/jwmcq_wthr104_wthr320_sheet.jpg, wthr_200_and_court_rooms_grid.jpg, wthr_281_and_mellon_library_grid.jpg, wthr_plans_south_lobby_1_2_3_detail.jpg, sergeev_1999_jan_chem_lab.jpg",
+    "research/second_pass/buildings/wetherill_laboratory_of_chemistry/interior_layout.md (modeler's dossier: rooms, levels, hall section)",
+    "reviewer inspection of the cache copy: inspect/inv.txt (object bounds), inspect/probe_lobby_east.json, inspect/probe_courts.json"
+  ],
+  "reviewed_views": [
+    "xr_cuts/cut_long_y-6.jpg", "xr_cuts/cut_cross_x0.5.jpg", "rv_views/rv_cut_long_y18.jpg", "rv_views/rv_cut_long_ym26.jpg",
+    "rv_views/rv_cut_cross_xm25.jpg", "rv_views/rv_cut_cross_xp22.jpg",
+    "xr_cuts/cut_plan_f1.jpg .. cut_plan_f5.jpg", "xr_cuts/cut_axo_f2.jpg", "xr_cuts/cut_axo_f3.jpg",
+    "rv_views/rv_cut_axo_f1_SE.jpg", "rv_views/rv_cut_axo_f1_NW.jpg", "rv_views/rv_cut_axo_f4.jpg",
+    "xr_views/int_lobby.jpg", "xr_views/int_lobby_upper.jpg", "xr_views/m_commons.jpg", "xr_views/int_commons.jpg",
+    "xr_views/int_2h01_east.jpg", "xr_views/int_busts.jpg", "xr_views/int_corridor_f2.jpg", "xr_views/int_hall200.jpg",
+    "xr_views/int_hall200_front.jpg", "rv_views/rv_int_hall200_hi.jpg", "xr_views/int_room120.jpg", "xr_views/int_lab_n3.jpg",
+    "rv_views/rv_int_pav_f3.jpg", "rv_views/rv_int_pav_f4.jpg",
+    "xr_views/glz_south_wing.jpg", "xr_views/glz_north.jpg", "xr_views/glz_east.jpg", "rv_views/rv_glz_west.jpg", "rv_views/rv_glz_pav.jpg"
+  ]
+}

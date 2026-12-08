@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "floor_levels_and_slabs": {
+      "max": 3.0,
+      "note": "FFL -0.6 / +2.6 / +6.6 / +10.6 / +14.5 agree with the window rows on all four faces; no slab, wall or void shows across any window in the glazing close-ups or the elevation renders.",
+      "deductions": [
+        {"points": 0.15, "reason": "The three tiered 1st-floor lecture rooms are modelled with flat floors: WTHR 104 (9 tiered rows A-I), WTHR 160 (8 rows A-H) and WTHR 172 (12 rows A-L) are documented as stepped rooms with the front on the north/east wall; the model has level floors with loose rows of desks.", "evidence": "interior_layout.md lines 68-71 (modeler's own dossier), registrar_seating_wthr_sheet.jpg, jwmcq_wthr104_wthr320_sheet.jpg (104 carpeted steps with aisle rails), wthr_200_and_court_rooms_grid.jpg", "view": "cmp_rooms_104_160_172.jpg (rv_cut_cross_xm25, rv_cut_cross_xp22, int_room120)"},
+        {"points": 0.1, "reason": "Under the WTHR 200 rake the documented rooms 199T (y -5.6..+0.1) and 182A (y -8.7..-5.6) are not modelled; the space under the seating is closed, so the 1st-floor section under the hall disagrees with the plan.", "evidence": "interior_layout.md line 73, wthr_floorplan_1.jpg", "view": "cmp_hall200.jpg (cut_cross_x0.5, cut_long_y-6)"}
+      ]
+    },
+    "layout_follows_evidence": {
+      "max": 3.0,
+      "note": "Floor 2 follows wthr_floorplan_2 / bcce 2006 closely (commons, 2H01, 281, Catalyst cafe, hall entries). Official CAD plans exist for every floor, so the other floors are judged against them, not on plausibility.",
+      "deductions": [
+        {"points": 0.35, "reason": "Floor 1 is a generic ring of equal labs plus an inner north row of eight labs. The CAD shows large rooms 141 (shop) and 127 (store) north of the 1H03 corridor, teaching labs 165/168/175 and the lecture-room block, none of which is laid out. change_log r01 says floors 1, 3, 4 and 5 were extrapolated from floor 2 although the CAD plans for them are in the modeler's own sources.", "evidence": "wthr_floorplan_1.jpg, interior_layout.md (1st floor), change_log.md r01 line 123", "view": "cmp_plan_f1.jpg (cut_plan_f1, rv_cut_axo_f1_SE, rv_cut_axo_f1_NW)"},
+        {"points": 0.3, "reason": "Floor 3 repeats the floor-2 lab ring. The CAD has Mellon Library 301/301D in the pavilion, the NMR suite 365-369, Biology 316/317 and 312/313, offices 305-310, Lipton 373/377 and balcony 300; the model has uniform bench labs throughout.", "evidence": "wthr_floorplan_3.jpg, interior_layout.md lines 75-81", "view": "cmp_plan_f3.jpg (cut_plan_f3, cut_axo_f3)"},
+        {"points": 0.25, "reason": "Floor 4 is the same lab ring again. The CAD has library level 482 plus 401A-C/402 in the pavilion, the large labs 465 (west), 413 (east), 415-423 (NE block) and the 475 and 405 suites.", "evidence": "wthr_floorplan_4.jpg, interior_layout.md line 82", "view": "cmp_plan_f4.jpg (cut_plan_f4, rv_cut_axo_f4)"},
+        {"points": 0.3, "reason": "Floor 5 is filled with a full ring of labs, but the CAD shows a mostly open column-grid attic with only rooms 560/562/565/527/535/537, the TA offices 501-505 and the library storage 506.", "evidence": "wthr_floorplan_5.jpg", "view": "cmp_plan_f5.jpg (cut_plan_f5)"},
+        {"points": 0.1, "reason": "The SW stair (west wing, south end, on every floor of the CAD plans, beside rooms 370/470) is omitted; only the NW stair is modelled in the west wing.", "evidence": "wthr_floorplan_1.jpg .. wthr_floorplan_4.jpg", "view": "cmp_plan_f3.jpg, cmp_plan_f4.jpg (cut_plan_f3, cut_plan_f4)"},
+        {"points": 0.05, "reason": "West Study Lounge 281 stops at the x -17.6 suite partition (disclosed deviation A6), where the CAD and the dossier put its west end at x -20 to -22.2; the last 2.4-4.6 m of the lounge is a lab.", "evidence": "wthr_floorplan_2.jpg, interior_layout.md lines 102 and 108, wthr_281_and_mellon_library_grid.jpg, deviations.md A6", "view": "cmp_plan_f2.jpg (cut_plan_f2, cut_axo_f2)"}
+      ]
+    },
+    "signature_interior_spaces": {
+      "max": 2.0,
+      "note": "Present and correct: entrance stair hall 1S01/2S01 (side flights up to 2H01, centre flight down to 1H01, dark marble piers, coffered ceiling, pendants; matches archival pbuildings 1405/1406/1410), Leighty Commons with display wall, caffeine sculpture, booths, Catalyst cafe, Nobel bust display, and the WTHR 200 stage at the north end.",
+      "deductions": [
+        {"points": 0.3, "reason": "WTHR 200 has no Balcony 300: the 4 curved tiered rows S-V that overhang the south end of the hall at floor 3 are missing, so the hall's defining two-level section is lost.", "evidence": "registrar_seating_wthr200.jpg (rows S-V balcony), wthr_floorplan_3.jpg (300), interior_layout.md lines 76 and 93", "view": "cmp_hall200.jpg (rv_int_hall200_hi, int_hall200, cut_cross_x0.5); cut_plan_f3"},
+        {"points": 0.25, "reason": "The M. G. Mellon Library of Chemistry (301 reading room + 301D stacks on floor 3, upper level 482 on floor 4) is absent; the pavilion floors 3 and 4 hold bench labs instead of the tall glazed wood bookcases, reading tables and coffered ceiling.", "evidence": "earchives_wthr_interiors_sheet.jpg (pbuildings 2368, room 301), wthr_floorplan_3.jpg, wthr_floorplan_4.jpg, wthr_281_and_mellon_library_grid.jpg", "view": "cmp_library.jpg (rv_int_pav_f3, rv_int_pav_f4)"},
+        {"points": 0.1, "reason": "WTHR 200 main rake has 16 seat rows plus a cross aisle (17 tiers; deviations.md C1) where the seating chart has 18 rows (A-R) on an unbroken rake, and the ceiling is at about 8.8 m where the dossier's section gives about 10.0-10.4 m; the hall reads lower and shorter.", "evidence": "registrar_seating_wthr200.jpg, interior_layout.md lines 92-94, deviations.md C1", "view": "cmp_hall200.jpg (int_hall200, int_hall200_front, cut_cross_x0.5)"},
+        {"points": 0.1, "reason": "Leighty Commons: the molecule sculpture is small and hung high compared with the photos, and the glazed 281 lounge wall reads as a blank wall from the commons.", "evidence": "leighty_commons_sheet.jpg, reference_commons_orig.jpg (audit/wetherill_lab/reference_commons.jpg), leighty_commons_3.jpg", "view": "cmp_commons.jpg (int_commons, m_commons)"}
+      ]
+    },
+    "interior_materials_ceilings_lighting_glazing": {
+      "max": 2.0,
+      "note": "Nothing wrong through glazing: the glazing close-ups show lit rooms with ceilings, floors and furniture behind every window, no voids, no clipping and no slab edges across windows. The lobby, commons, 2H01 corridor and WTHR 200 finishes follow the photos.",
+      "deductions": [
+        {"points": 0.2, "reason": "The lab rooms (most of the interior and most of what is seen through windows) contain one island bench on an empty floor: no fume-hood rows, wall casework, shelving or services, which is implausible for a chemistry research building of this type and era.", "evidence": "plausibility (building type and era); sergeev_1999_jan_chem_lab.jpg (wood shelving and wall fittings in a 1999 WTHR room); interior_layout.md line 121 (no public wet-lab photo)", "view": "cmp_labs.jpg (int_lab_n3, glz_north)"},
+        {"points": 0.1, "reason": "All labs, offices and the upper-floor corridors share one generic grey wall/floor set with the same flat ceiling and 2x4 troffer layout; no variation by room type, unlike the documented terrazzo/border-strip corridor and room-specific finishes.", "evidence": "earchives_wthr_interiors_sheet.jpg (1404 corridor: terrazzo with dark border strips, recessed display cases), jwmcq_wthr104_wthr320_sheet.jpg", "view": "cmp_labs.jpg (int_corridor_f2, int_lab_n3), cmp_glazing.jpg"}
+      ]
+    }
+  },
+  "scope_exclusions": [
+    {"level": "Basement (FFL about -4.2 m, fully below grade)", "documentation": "interior_layout.md section 'Below grade (not modelled: sp_render ground constraint)' (lines 123-125), based on the official CAD sheet wthr_floorplan_b.jpg", "reviewer_check": "Adequate: the level is fully below grade with no exterior openings in any reference, so it is outside the interior score. Note: change_log r01 line 120 says there is 'no plan' for it, which is inaccurate (wthr_floorplan_b.jpg exists)."}
+  ]
+}

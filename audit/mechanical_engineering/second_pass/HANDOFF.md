@@ -2,6 +2,27 @@
 
 Updated: 2026-12-08 03:20Z (agent 39cc46f6-be52-46b7-8f55-e8f13170cd6d)
 
+## RESUMED 2026-12-08 05:15Z (builder 1e8b242e, replacing ea965837)
+
+- The staged r04 job (log `blender_mechanical_engineering_20261208_000935_22240.log`) built the stage file
+  (sha `bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608`, 296 objects / 287 meshes, fresh-open
+  clean) and was killed after 5 official views. The stage file was byte-copied to the official asset (SHA checked)
+  and to `cache/mechanical_engineering/assets/r04_bd651d9006e5.blend`; the current builder
+  `build_mechanical_engineering_second_pass.py` is now a byte copy of `_r04.py` (sha256 CEBE2519...).
+- Render job on the official asset (new process = fresh-open check): `rev_job.py --rev r04 --out <WC>\audit\...\r04
+  --sp --views 0.45 10`. After it: `render_rev.py --rev r04 --steps sheets --before-test r03/interior --after-test
+  r04/interior --before-label "before: r03 fc9eb2ff2530"`, change_log r04, commit, review folder `review_r04`.
+- `review_r03/` (partial notes of the vanished reviewer) and `_r04_try.py` (scratch, identical to `_r04.py`) stay
+  uncommitted.
+
+## RESUMED 2026-12-08 05:10Z (session 2026-12-08 coordinator workflow, builder ea965837)
+
+- New rules (SESSION_2026-12-08.md): 3-review cap; the coordinator workflow spawns reviewers, builders never do.
+- The old review_r03 reviewer (9989e49d) is gone; `review_r03/` holds only its partial notes and stays
+  uncommitted (not a review). r03 (fc9eb2ff2530) was never reviewed.
+- Decision: build r04 (the committed REQ 12 builder) now and hand r04 to the first review of this session rather
+  than spend a capped round on r03. Staged r04 job re-queued (rev_job --build --sp --views 0.45 10).
+
 ## PAUSED 2026-12-08 03:20Z (coordinator pause: the user paused all agents)
 
 - Stopped at a clean point: r04 parts batches 1-4 committed (245089ce), `_r04.py` BUILDER_SHA 6D620C8F...,

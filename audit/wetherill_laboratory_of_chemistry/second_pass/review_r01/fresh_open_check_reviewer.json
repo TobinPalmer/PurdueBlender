@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\wetherill_laboratory_of_chemistry\\review_r01\\wetherill_r01_copy.blend",
+ "asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
+ "blender": "5.2.3 LTS",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 239,
+ "mesh_count": 222,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -39.325,
+   39.373
+  ],
+  [
+   -38.047,
+   31.785
+  ],
+  [
+   -0.62,
+   22.6
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

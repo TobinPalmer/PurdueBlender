@@ -1,0 +1,18 @@
+{
+ "about": "potter_engineering: the post-build half of build_final.json for a revision whose build/reopen/fresh-open steps already finished (r03: the 2026-12-07 22:17 session stopped during coplanar_export). Start blend = the saved asset. coplanar export, then the official sp_render set, then details. Nothing is saved.",
+ "steps": [
+  {"op": "run", "script": "{tools}/coplanar_export.py", "args": ["{cache}/diag/faces_{rev}.json"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{wc}/scripts/second_pass/sp_render.py",
+   "args": ["{asset}", "{cache}/renders/{rev}/official", "--res", "1100", "--samples", "24",
+            "--collection", "Asset_potter_engineering"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{tools}/render_details.py",
+   "args": ["{cache}/renders/{rev}/details", "--groups", "interiors,glazing,matched",
+            "--res", "1100", "--samples", "20",
+            "--viewpoints", "{wc}/audit/potter_engineering/second_pass/viewpoint_log.json"]},
+  {"op": "open", "path": "{asset}"},
+  {"op": "run", "script": "{tools}/render_details.py",
+   "args": ["{cache}/renders/{rev}/details", "--groups", "plans,sections", "--res", "1100", "--samples", "12"]}
+ ]
+}
