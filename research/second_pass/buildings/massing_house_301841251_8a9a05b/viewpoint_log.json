@@ -1,0 +1,212 @@
+{
+  "building_id": "massing_house_301841251_8a9a05b",
+  "building_name": "Acacia Fraternity (Samekh Chapter / Former Oliver Perkins Terry House, 608 Waldron St)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "local_coordinate_note": "Positions in local asset metres (+X East, +Y North, +Z above West upper front lawn datum Z0 = 191.300 m NAVD88) centered on manifest placement_origin_xy_m = [-325.72923278808594, 363.0310821533203]. Terrestrial camera positions without EXIF GPS are triangulated from sightlines against 3-inch IGIO orthophotos & 3DEP LiDAR landmarks and explicitly labeled.",
+  "viewpoints": [
+    {
+      "view_id": "VP01",
+      "source_id": "S01",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s01_purdue_vpsl_2026_sw_completed_exterior.jpg",
+      "type": "ground_photograph_contemporary_color_twilight",
+      "capture_date": "ca. Fall 2024 - 2025 (published 2026-01-05 by Purdue VPSL)",
+      "camera_position_local_m": [-22.5, -28.0, 1.65],
+      "camera_position_status": "estimated_from_sightline_alignment (SW lawn near Waldron & Tower Dr)",
+      "view_direction_bearing_deg": 48.0,
+      "distance_m": 24.0,
+      "perspective": "medium_sw_two_point_oblique",
+      "faces_visible": [
+        "West elevation (complete span: Vol. A North Tower 2x3 bays, Vol. C Fall 2024 ACACIA portico, Vol. B 1F arched windows + 4 patio brick piers + 2F half-timber + 2 West dormers + twin-pot ridge chimney, Vol. D West quoined French door)",
+        "South elevation (Vol. A South return diagonal ACACIA letters & parapet notch, Vol. D South 2 quoined Sun Room arches & 2F deck parapet/ball finials/railing, Vol. B South brick gable + 2F/3F windows + stone kneelers, Vol. E SE Crenellated Castle Stair Tower + base arch + battlements)"
+      ],
+      "visibility_limits": "Overcast dusk lighting makes polychrome clay roof tiles appear dark brown (true daylight tile hues resolved in S03, S04, S09); small ornamental evergreens partially screen bottom corners of South Sun Room wall."
+    },
+    {
+      "view_id": "VP02",
+      "source_id": "S02",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s02_purdueacacia_2024_west_porch_closeup.jpg",
+      "type": "ground_photograph_contemporary_color_twilight",
+      "capture_date": "Fall 2024 (Phase 1 completion)",
+      "camera_position_local_m": [-20.0, -5.5, 1.60],
+      "camera_position_status": "estimated_on_west_approach_lawn_axis",
+      "view_direction_bearing_deg": 89.0,
+      "distance_m": 12.0,
+      "perspective": "medium_close_frontal_west_elevation",
+      "faces_visible": [
+        "West entry portico (Vol. C brick/limestone piers, warm sconces, glowing ACACIA arch, 5 steps, preserved 1927 limestone Tudor surround & open oak door, 2F half-timber cross-gable)",
+        "Recessed north brick bay (Founders' Room 1F & Room 206 2F windows, open North Patio iron rail, white roof firewall flashing)",
+        "North Tower South return wall (diagonal ACACIA letters & 3 vertical windows) and inner bay of Main West Tudor wall + Dormer WD1 + twin-pot chimney"
+      ],
+      "visibility_limits": "Framed tightly on northern/central West facade (southern bays & SW Sun Room covered in VP01 and VP04); dusk exposure."
+    },
+    {
+      "view_id": "VP03",
+      "source_id": "S03",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s03_rlturner_2024_daylight_nw_oblique.jpg",
+      "type": "ground_photograph_contemporary_color_daylight",
+      "capture_date": "Summer 2024 (pre-porch groundbreaking)",
+      "camera_position_local_m": [-19.5, -9.5, 1.60],
+      "camera_position_status": "estimated_on_west_lawn_looking_ene",
+      "view_direction_bearing_deg": 55.0,
+      "distance_m": 14.5,
+      "perspective": "close_daylight_wsw_to_ene_oblique",
+      "faces_visible": [
+        "North Tower West 2x3 facade, limestone belt courses, stone-lined parapet notches, and South return diagonal ACACIA letters + windows",
+        "West Entry Cross-Gable face & south half-timbered cheek, copper roof valley, white stepped firewall coping, polychrome clay roof tiles, Dormer WD1, and 1F/2F West Tudor bays"
+      ],
+      "visibility_limits": "Taken at groundbreaking immediately before Fall 2024 portico erection (therefore exposes unobstructed 1F brickwork & half-timber base, while S01/S02/S04 provide the completed portico); 5 ceremonies participants & bush screen lower portal base."
+    },
+    {
+      "view_id": "VP04",
+      "source_id": "S04",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s04_purdueacacia_2024_summer_west_facade.jpg",
+      "type": "ground_photograph_contemporary_color_daylight",
+      "capture_date": "Late Summer 2024 (late Phase 1 construction)",
+      "camera_position_local_m": [-23.0, -16.5, 1.65],
+      "camera_position_status": "estimated_on_sw_front_lawn",
+      "view_direction_bearing_deg": 68.0,
+      "distance_m": 18.5,
+      "perspective": "medium_wsw_daylight_oblique",
+      "faces_visible": [
+        "Complete Main West 2-story Tudor wall (all 4 paired 2F casement windows, all 3 preserved 1F segmental-arch windows, all 4 brick patio piers & black iron guardrails)",
+        "Both West 3F gabled dormers (WD1 & WD2), polychrome clay-tile roof, twin-pot brick ridge chimney, new Fall 2024 portico structure, and South Gable west rake"
+      ],
+      "visibility_limits": "Temporary Rush banner hangs between middle two 1F windows (resolved cleanly in S01 and S05); light scaffolding still around portico piers (resolved in S01, S02)."
+    },
+    {
+      "view_id": "VP05",
+      "source_id": "S05",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s05_purdueacacia_archival_full_west_elevation.jpg",
+      "type": "ground_photograph_archival_bw_highres",
+      "capture_date": "ca. 1975-1990 (leaf-off winter/early-spring)",
+      "camera_position_local_m": [-36.0, -7.5, 1.65],
+      "camera_position_status": "estimated_on_west_side_of_waldron_street",
+      "view_direction_bearing_deg": 88.0,
+      "distance_m": 31.0,
+      "perspective": "distant_orthographic_like_frontal_west_elevation",
+      "faces_visible": [
+        "Entire West frontage from Waldron Street: 7-riser sidewalk stair, curved walk, North Tower 2x3 sash + 2 basement well windows + 3 merlons, recessed Founders' bay 1F/2F, 1927 stone portal + 2 lancets, 2F half-timber band, 1F segmental-arch windows, 2 West dormers, ridge chimney, and SW Sun Room corner"
+      ],
+      "visibility_limits": "Pre-2024 B&W print (predates Fall 2024 portico/patio and SW Sun Room French-door enclosure; two bare tree trunks cross narrow strips of facade, fully resolved in S01-S04)."
+    },
+    {
+      "view_id": "VP06",
+      "source_id": "S06",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s06_purdueacacia_color_portal_and_brick_closeup.jpg",
+      "type": "ground_photograph_archival_color_closeup",
+      "capture_date": "ca. 1968-1974",
+      "camera_position_local_m": [-13.5, -5.5, 1.65],
+      "camera_position_status": "estimated_on_front_walk_at_steps",
+      "view_direction_bearing_deg": 89.0,
+      "distance_m": 7.8,
+      "perspective": "near_frontal_architectural_detail_closeup",
+      "faces_visible": [
+        "Close detail of preserved 1927 stepped Indiana limestone Tudor surround, diamond-leaded left lancet window, multi-tone brick running bond & mortar joints, 3-course segmental brick window arch, and 2F half-timber panel joinery"
+      ],
+      "visibility_limits": "Pre-2024 close-up; chapter members stand on entry steps screening lower oak door panels (door panels visible open in S02)."
+    },
+    {
+      "view_id": "VP07",
+      "source_id": "S07",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s07_nw_corner_and_690_waldron_context.jpg",
+      "type": "ground_photograph_contemporary_color_context",
+      "capture_date": "2024-2025",
+      "camera_position_local_m": [-26.0, 32.0, 1.65],
+      "camera_position_status": "estimated_from_690_waldron_front_walk_looking_se",
+      "view_direction_bearing_deg": 145.0,
+      "distance_m": 30.0,
+      "perspective": "medium_nw_to_se_oblique_across_690_waldron",
+      "faces_visible": [
+        "North elevation of Acacia North Tower (western 2 columns of 1F/2F/3F white 6-over-6 sash windows + both continuous limestone belt courses) and NW brick corner (S07a/b)",
+        "Close NW oblique of North Tower West face from front lawn (S07c)"
+      ],
+      "visibility_limits": "Eastern 4 columns of Acacia's North elevation are screened behind neighboring 690 Waldron St (Sigma Phi Epsilon); supplemented by S14 floor plans."
+    },
+    {
+      "view_id": "VP08",
+      "source_id": "S08",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s08_debris_1960_movein_and_2005_corner_sign.jpg",
+      "type": "ground_photograph_archival_yearbook",
+      "capture_date": "1959-11 (S08a) & ca. 2004-2005 (S08b)",
+      "camera_position_local_m": [-21.0, -40.5, 1.50],
+      "camera_position_status": "estimated_at_waldron_and_tower_dr_corner (S08b)",
+      "view_direction_bearing_deg": 45.0,
+      "distance_m": 3.5,
+      "perspective": "closeup_corner_monument_sign_and_1959_entry_steps",
+      "faces_visible": [
+        "1959 move-in confirmation of extant 3-story North Wing brick & 6/6 windows (S08a)",
+        "SW corner diagonal Indiana limestone monument sign ('ACACIA / EST. 1907 / SAMEKH CHAPTER / 608 WALDRON', outside local asset bounds at ~[-18.5, -38.5] m, S08b)"
+      ],
+      "visibility_limits": "Historical monochrome halftone prints; corner sign is outside manifest local_bounds_m and excluded from asset mesh."
+    },
+    {
+      "view_id": "VP09",
+      "source_id": "S09",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s09_igio_2013_3in_ortho_calibrated_grid.jpg",
+      "type": "aerial_orthophoto_3inch_leaf_off",
+      "capture_date": "Spring 2013",
+      "camera_position_local_m": [-180.0, 0.0, 1500.0],
+      "camera_position_status": "georeferenced_epsg3857_state_orthophoto_slight_west_off_nadir",
+      "view_direction_bearing_deg": 90.0,
+      "distance_m": 1510.0,
+      "perspective": "near_nadir_aerial_slight_west_to_east_lean",
+      "faces_visible": [
+        "All roof planes at 7.6 cm/px: polychrome clay tiles, 2 West dormers, 4 upper East 3F dormers, 7 lower East 2F dormers, twin-pot ridge chimney, North Tower flat roof & hatch, SE Tower 4-merlon battlements, SW 2F rooftop deck, and 1F East alley vestibule",
+        "West facade windows (2x3 North Tower, entry gable, and main West bays visible via slight W->E off-nadir lean)"
+      ],
+      "visibility_limits": "Predates 2013-2018 white TPO membrane on North Tower and Fall 2024 West porch/patio (both resolved in S10 and S01-S04)."
+    },
+    {
+      "view_id": "VP10",
+      "source_id": "S10",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s10_igio_2023_3in_ortho_calibrated_grid.jpg",
+      "type": "aerial_orthophoto_3inch_leaf_off",
+      "capture_date": "2023-02-11",
+      "camera_position_local_m": [0.0, -240.0, 1500.0],
+      "camera_position_status": "georeferenced_epsg3857_state_orthophoto_slight_south_off_nadir",
+      "view_direction_bearing_deg": 0.0,
+      "distance_m": 1520.0,
+      "perspective": "near_nadir_aerial_slight_south_to_north_lean",
+      "faces_visible": [
+        "All current roof planes (white TPO on North Tower + hatch at [+6.5,+5.8] m, white firewall flashing at Y=-2.20 m, all 2 West + 11 East dormers, SE Tower merlons, 1F East alley vestibule)",
+        "South elevations via S->N off-nadir lean (South brick gable + white raking coping + 3F window + 2F deck windows, North Tower South return diagonal ACACIA letters & windows)"
+      ],
+      "visibility_limits": "Captured Feb 2023, 18 months before Fall 2024 West porch completion (Fall 2024 porch covered in VP01, VP02, VP04)."
+    },
+    {
+      "view_id": "VP11",
+      "source_id": "S12",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s12_lidar_2018_3d_planes_and_cross_sections.jpg",
+      "type": "airborne_lidar_3d_point_cloud",
+      "capture_date": "2018-04",
+      "camera_position_local_m": [0.0, 0.0, 1200.0],
+      "camera_position_status": "georeferenced_epsg2968_navd88_ql2_lidar",
+      "view_direction_bearing_deg": 0.0,
+      "distance_m": 1200.0,
+      "perspective": "true_orthogonal_3d_elevation_and_cross_sections",
+      "faces_visible": [
+        "Zero-parallax 3D roof geometry across all 5 subvolumes, all 13 dormers, West cross-gable, ridge chimney, East 1F vestibule, SW 2F deck, SE castle tower, and bare-earth grades on N/S/E/W"
+      ],
+      "visibility_limits": "Airborne point cloud (~2-4 pts/m2) measures 3D planes/heights to 2-8 cm RMSE, not vertical wall mullion divisions."
+    },
+    {
+      "view_id": "VP12",
+      "source_id": "S13",
+      "file": "audit/massing_house_301841251_8a9a05b/second_pass/sources/s13_renew_acacia_cad_east_and_south_elevations_labeled.jpg",
+      "type": "architectural_cad_elevations_and_plans",
+      "capture_date": "ca. 2022 (Renew Acacia architectural drawing set, paired with S14)",
+      "camera_position_local_m": null,
+      "camera_position_status": "orthographic_architectural_drawings_not_photographs",
+      "view_direction_bearing_deg": null,
+      "distance_m": null,
+      "perspective": "orthographic_east_and_south_elevations_plus_4_floor_plans",
+      "faces_visible": [
+        "South orthographic elevation (S13b — verified as-built match to S01 & S10)",
+        "East orthographic elevation (S13a — verified for floor datums 90'-3\"/100'-0\"/110'-7\"/119'-10\", SE tower, 1F wall & North Tower East; 3F shed band labeled unbuilt future phase)",
+        "4-level floor plans (S14 — Basement, 1F, 2F, 3F window/door rhythms)"
+      ],
+      "visibility_limits": "Architectural drawings mix existing conditions with unbuilt future-phase concepts (East 3F shed dormer & 1F South-porch French doors); reconciled strictly against 2023-2026 photos/orthos."
+    }
+  ]
+}

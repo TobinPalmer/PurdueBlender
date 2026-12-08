@@ -1,0 +1,260 @@
+{
+  "building_id": "massing_our_saviour_lutheran_church_118afa2",
+  "building_name": "Our Saviour Lutheran Church",
+  "address": "300 W. Fowler Avenue, West Lafayette, IN 47906",
+  "updated_at": "2026-12-08T02:45:00-05:00",
+  "frame_note": "Asset is kind='massing' with placement_transform='identity; object coordinates retained in campus world space' (metres, +X east, +Y north, +Z up above Z0=186.550 m NAVD88 perimeter Class-2 ground median; geographic origin 40.4274 N, -86.9137 E). OSM way 860901797 campus bounds are X=[426.6313, 453.9318] m, Y=[33.3897, 62.7376] m.",
+  "references": [
+    {
+      "id": "S01_SOUTH_OBLIQUE",
+      "type": "photo",
+      "title": "Our Saviour Lutheran Church full South & SW oblique from W. Fowler Avenue",
+      "url": "https://osluth.org/wp-content/uploads/2023/07/2020-0405_110e3.png",
+      "page_url": "https://osluth.org/welcome/",
+      "provider": "Our Saviour Lutheran Church official website (osluth.org)",
+      "author": "Our Saviour Lutheran Church (EXIF: Panasonic DC-ZS70, 4.3 mm / 24 mm eq, f/3.5, ISO 80)",
+      "license": "Copyright Our Saviour Lutheran Church; reduced JPEG reference copy for academic modeling review",
+      "retrieved": "2026-10-26 (re-verified with EXIF 2026-12-08)",
+      "capture_date": "2020-04-05 12:06:44 (EXIF DateTimeOriginal)",
+      "size_px": [1048, 695],
+      "bytes": 167645,
+      "sha256": "cd06bdb4a8c5f82215e2e14972a449a9a97e21362d21addebc8de1b42469d654",
+      "shows": [
+        "1966 Sanctuary South swept-prow gable (right, X=441.4..453.6), concave sage-teal plank soffit, 7-column stained-glass cross/nimbus window, segmental brick arch with 10-board teal double door, 'OUR SAVIOUR LUTHERAN' stand-off lettering, white roof cross, and curved dry-stack limestone planter wall along Fowler Ave",
+        "SW 1-story flat-roofed brick parapet shoulder (X=439.2..442.8) and SE 1-story flat-roofed brick parapet wing (X=452.5..456.8)",
+        "South recessed main entry court: SE-facing dark-bronze double glass door (V3-V4), South 2-sash square window (V4-V5), West-facing narrow slot window & grade vent (V5-V6), stepped eave & gutters",
+        "1994 West Addition 12:12 South roof slope and 1994 Diagonal SW swept-prow teal gable (left); PLM 'Little Yellow House' (330 W. Fowler Ave) at far left background confirming camera looks NNW from Fowler Ave"
+      ],
+      "viewpoint": "South curb/travel lane of W. Fowler Ave near Campus XY (441.5, 19.5 m), eye height ~1.6 m, heading ~352 deg (looking NNW), 24 mm eq wide-angle",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S01_oslc_2020_0405_110e3_south_oblique.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/prior_audit/sources/oslc_photo_2020_0405_110e3.png"
+    },
+    {
+      "id": "S02_SOUTH_FRONTAL",
+      "type": "photo",
+      "title": "Frontal SSE elevation of 1966 Sanctuary South swept prow and flanking parapet wings",
+      "url": "https://osluth.org/wp-content/uploads/2023/08/2020-0405_113e.png",
+      "page_url": "https://osluth.org/wp-json/wp/v2/media/12034",
+      "provider": "Our Saviour Lutheran Church official website (osluth.org, media ID 12034)",
+      "author": "Our Saviour Lutheran Church (EXIF: Panasonic DC-ZS70, 7.2 mm / 40 mm eq)",
+      "license": "Copyright Our Saviour Lutheran Church; downscaled 1352x1800 reference copy from 3646x4855 original",
+      "retrieved": "2026-12-08",
+      "capture_date": "2020-04-05 12:07:28 (EXIF DateTimeOriginal, 44 seconds after S01)",
+      "size_px": [1352, 1800],
+      "original_size_px": [3646, 4855],
+      "bytes": 469454,
+      "sha256": "ee95a716a3e0b40e98ac36d86452a3a7f6678653fdc4a3b4227ef5248a77fb56",
+      "shows": [
+        "Near-orthographic 40 mm frontal projection of the 1966 Sanctuary concave roof cross-section, peak ridge cap, and white Latin cross",
+        "290.3 px/m (19.66 px/course) brick calibration across the South sanctuary wall: 1.72 x 2.25 m teal 10-board double door, 2.55 m wide segmental brick soldier-arch surround, exterior sconce, 3.13 m door-sill-to-glass-sill height, and 2.51 m wide 'OUR SAVIOUR LUTHERAN' lettering",
+        "Complete 7-column stained-glass mullion grid, 0.61 m central cross stem/arms, and 1.80 m diameter 4-quadrant circular nimbus (red/magenta, violet, amber, green)",
+        "Symmetric SW and SE 1-story flat-roofed buff-brick parapet wings meeting the concave eaves"
+      ],
+      "viewpoint": "South side of W. Fowler Ave near Campus XY (448.2, 16.5 m), eye height ~1.6 m, heading ~356 deg (looking N along Sanctuary axis), pitch +15 deg, 40 mm eq",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S02_oslc_2020_0405_113e_south_prow_frontal.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/refs/extra_osluth/full_2020_0405_113e.png"
+    },
+    {
+      "id": "S03_STAINED_GLASS_CLOSEUP",
+      "type": "photo",
+      "title": "Direct upward close-up of South stained-glass window, concave teal plank soffit, and brick sill",
+      "url": "https://osluth.org/wp-content/uploads/2023/08/20210331_174916.jpg",
+      "page_url": "https://osluth.org/wp-json/wp/v2/media/11860",
+      "provider": "Our Saviour Lutheran Church official website (osluth.org, media ID 11860)",
+      "author": "Our Saviour Lutheran Church (EXIF: Samsung SM-G930V, 4.2 mm / 26 mm eq)",
+      "license": "Copyright Our Saviour Lutheran Church; downscaled 1800x1350 reference copy from 4032x3024 original",
+      "retrieved": "2026-12-08",
+      "capture_date": "2021-03-31 17:49:16 (EXIF DateTimeOriginal; GPSTimeStamp 21:49:16 UTC)",
+      "size_px": [1800, 1350],
+      "original_size_px": [4032, 3024],
+      "bytes": 429264,
+      "sha256": "ce3db90d2dd9b2c5dfc1ba3eb0c71a9fbd6297176cba1031407bc72c7c38ef0e",
+      "shows": [
+        "Deep ~2.2 m prow overhang lined with sloped sage-teal V-groove tongue-and-groove soffit planks and brown metal drip-edge trim",
+        "Exact white aluminum mullion profiles, offset lower green/blue central bar vs higher flanking horizontal transom bars, and interior white balcony guardrail visible behind clear lower panes",
+        "Vertical brick soldier-course sill directly under white sill frame and segmental brick arch crown with bronze wall-pack sconce"
+      ],
+      "viewpoint": "Just south of limestone planter on Fowler Ave sidewalk at Campus XY ~(447.2, 31.2 m), eye height ~1.6 m, heading ~1 deg (looking N and steeply upward ~42 deg), 26 mm eq",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S03_oslc_2021_0331_174916_stained_glass_closeup.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/refs/extra_osluth/orig_20210331_174916.jpg"
+    },
+    {
+      "id": "S04_SIGNAGE_SE_WING",
+      "type": "photo",
+      "title": "Close-up of 'OUR SAVIOUR LUTHERAN' stand-off metal letters, SE eave return, and SE flat-roofed brick wing",
+      "url": "https://osluth.org/wp-content/uploads/2023/08/20210331_174931.jpg",
+      "page_url": "https://osluth.org/wp-json/wp/v2/media/11859",
+      "provider": "Our Saviour Lutheran Church official website (osluth.org, media ID 11859)",
+      "author": "Our Saviour Lutheran Church (EXIF: Samsung SM-G930V, 4.2 mm / 26 mm eq)",
+      "license": "Copyright Our Saviour Lutheran Church; downscaled 1800x1350 reference copy from 4032x3024 original",
+      "retrieved": "2026-12-08",
+      "capture_date": "2021-03-31 17:49:31 (EXIF DateTimeOriginal, 15 seconds after S03)",
+      "size_px": [1800, 1350],
+      "original_size_px": [4032, 3024],
+      "bytes": 654056,
+      "sha256": "361620e6e7bd75088764afcd12b19240051969381cb152254261d1d20615fb5d",
+      "shows": [
+        "Individual brushed-metal stand-off capital letters reading 'OUR SAVIOUR LUTHERAN' (~0.20 m tall, 2.51 m span) mounted on running-bond variegated buff brick",
+        "Exact geometry of the Sanctuary East eave base projecting ~0.55 m south of the brick wall with boxed teal plank soffit and brown metal rake/fascia",
+        "1-story SE flat-roofed buff-brick wing stepping slightly north (~0.35 m setback) behind the main South Sanctuary brick plane and capped by thin dark-bronze sheet-metal parapet coping"
+      ],
+      "viewpoint": "Fowler Ave sidewalk at Campus XY ~(450.5, 31.2 m), eye height ~1.6 m, heading ~345 deg (looking NNW upward ~28 deg), 26 mm eq",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S04_oslc_2021_0331_174931_signage_se_wing.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/refs/extra_osluth/orig_20210331_174931.jpg"
+    },
+    {
+      "id": "S05_SW_PROW_WEST_GABLE",
+      "type": "photo",
+      "title": "Southwest viewpoint showing 1994 Diagonal SW swept-prow wing, 4-bay storefront, and 1994 West 12:12 teal gable",
+      "url": "https://osluth.org/wp-content/uploads/2023/08/2020-0920_02.jpg",
+      "page_url": "https://osluth.org/contact/",
+      "provider": "Our Saviour Lutheran Church official website (osluth.org, Contact page / media ID 12030)",
+      "author": "Our Saviour Lutheran Church (EXIF: Panasonic DC-ZS70, 4.3 mm / 26 mm eq)",
+      "license": "Copyright Our Saviour Lutheran Church; downscaled 1800x1014 reference copy from 5184x2920 original",
+      "retrieved": "2026-12-08 (unscaled 5184x2920 EXIF original recovered; 2560x1442 scaled copy in first-pass audit)",
+      "capture_date": "2020-09-20 12:18:28 (EXIF DateTimeOriginal)",
+      "size_px": [1800, 1014],
+      "original_size_px": [5184, 2920],
+      "bytes": 745256,
+      "sha256": "b546ea272acab0cc953bafacc98d14854102716529f7ba9ce56fc16d28e127ed",
+      "shows": [
+        "Frontal view along the 52.7 deg NE axis of the 1994 Diagonal SW Prow Wing (V1-V2-V3-V4): 6.42 m wide buff-brick ground story (237.5 px/m = 16.09 px/course), centered 2.91 m x 2.60 m 4-column x 2-row dark-bronze storefront ('Invite | Equip | Encourage | Inspire') with brick soldier lintel, and concave swept sage-teal vertical board-and-batten prow gable",
+        "1994 West Addition 12:12 (45 deg) West gable (V0-V1) clad in vertical sage-teal board-and-batten siding, plus lower West brick wall with 3 two-level window bays (lower Fellowship Hall windows + sage-teal vertical-board spandrels + upper windows) partially screened by crabapple trees",
+        "West asphalt parking lot curb on left and South concrete entry walk on right"
+      ],
+      "viewpoint": "SW lawn near W. Fowler Ave & parking lot entrance at Campus XY ~(418.5, 31.8 m), eye height ~1.6 m, heading ~48 deg (looking NE), 26 mm eq",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S05_oslc_2020_0920_02_sw_prow_west_gable.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/refs/extra_osluth/orig_2020_0920_02.jpg"
+    },
+    {
+      "id": "S06_INTERIOR_CORROBORATION",
+      "type": "composite_photo",
+      "title": "Interior-to-exterior opening corroboration sheet (East nave windows, solid North chancel wall, and West basement windows/PTACs)",
+      "url": "https://osluth.org/welcome/",
+      "component_urls": [
+        "https://osluth.org/wp-content/uploads/2023/08/2020-0420_129.jpg",
+        "https://osluth.org/wp-content/uploads/2023/07/2023-0716_105.jpg",
+        "https://osluth.org/wp-content/uploads/2023/08/5-1.png",
+        "https://osluth.org/wp-content/uploads/2023/08/IMG_7358.jpeg"
+      ],
+      "provider": "Our Saviour Lutheran Church official website (osluth.org, Welcome & Worship pages)",
+      "author": "Our Saviour Lutheran Church (EXIF 2020-04-19 & 2023-07-15 Panasonic DC-ZS70; 2023-08 iPhone)",
+      "license": "Copyright Our Saviour Lutheran Church; 4-panel review reference composite",
+      "retrieved": "2026-12-08",
+      "capture_date": "2020-04-19, 2023-07-15, and 2023-08",
+      "size_px": [1600, 1100],
+      "bytes": 369826,
+      "sha256": "f947446c5064289e9b62e38b4aab184ebca4ed8b60c6a29eccc3b8c3ed337784",
+      "shows": [
+        "Panel A (2020-0420_129, looking S): 6-bay Sanctuary glulam A-frame structure, South balcony & stained glass, and Nave Bay 5 East clear-glass window",
+        "Panel B (2023-0716_105, looking N): Solid vertical-plank North chancel reredos wall (proving 0 North Sanctuary windows) and East Nave Bay 2 & Bay 4 windows flanking solid Bay 3",
+        "Panel C (5-1.png): Close-up human-scale calibration of East Sanctuary nave window (~0.85 m W x 1.60 m H in ~0.28 m deep reveal)",
+        "Panel D (IMG_7358): Downstairs Fellowship Hall West wall high grade-level windows and 2 through-wall PTAC air-conditioning units"
+      ],
+      "viewpoint": "Interior corroboration views only (exterior-only mode; used strictly to verify unseen East, North, and lower-West exterior openings)",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S06_oslc_interior_opening_corroboration.jpg"
+    },
+    {
+      "id": "S07_MULTI_EPOCH_ORTHO",
+      "type": "orthophoto_sheet",
+      "title": "Multi-epoch metric Campus-XY orthophoto comparison (Indiana GIO 2018, 2005, 2023 off-nadir, and Esri z20 2023-02-11)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "component_urls": [
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+      ],
+      "provider": "Indiana Geographic Information Office (IGIO) & Esri World Imagery (tile IN2018_30001885_12, 30001884H 2005 6-in, IGIO 2023-02-11 3-in)",
+      "author": "State of Indiana GIO / Tippecanoe County",
+      "license": "Public domain (IndianaMap / State of Indiana open geospatial data)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2005 (6-in), 2018 (leaf-off nadir), and 2023-02-11 (3-in leaf-off)",
+      "size_px": [1600, 1600],
+      "bytes": 533839,
+      "sha256": "73b8e919499fe3addec09d4f0c1ecfc7d9eb5ea9dbd4fe4ac6985aa6470e013d",
+      "shows": [
+        "Exact 2 m / 5 m Campus-XY metric grid over X=[418, 462] m, Y=[24, 68] m with OSM way 860901797 vertices V0..V8 and LiDAR ridge axes",
+        "Resolves true South brick wall (Y~35.7 m) vs curved limestone planter (Y~33.5 m), SW flat-roofed shoulder (X=439.2..442.8), SE flat-roofed wing (X=452.5..456.8), North valley brick chimney (X~444.8, Y~60.3), 3 roof vents (X~441, Y~51), NW West-wall entry canopy (Y~59.8..61.8), and 3 two-level West window bays (2023 off-nadir)"
+      ],
+      "viewpoint": "Overhead nadir and slight WSW off-nadir orthophotos reprojected to project Campus XY (0.05 m/px)",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S07_ortho_multi_epoch_campus_xy_grid.jpg"
+    },
+    {
+      "id": "S08_LIDAR_2018_3DEP",
+      "type": "lidar_analysis",
+      "title": "USGS 3DEP / Indiana 2018 QL2 LiDAR point-cloud elevation plan, concave Sanctuary section, and 12:12 West cross-gable fit",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_30001885_12.copc.laz",
+      "provider": "USGS 3DEP / Indiana Statewide LiDAR (Tippecanoe County 2018 QL2, EPSG:2968 NAD83(HARN) Indiana West ftUS + NAVD88 ftUS)",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain (US/Indiana government LiDAR)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2018-04 (Tippecanoe_Co_2018_3DEP leaf-off acquisition)",
+      "size_px": [1600, 1120],
+      "bytes": 332556,
+      "sha256": "0babe5fa333a89921fb38b8a4a0be6507037e6ace447c471479bb1564cb99c15",
+      "shows": [
+        "24,093 LiDAR returns relative to Z0=186.550 m NAVD88 perimeter Class-2 ground median",
+        "1966 Sanctuary concave roof cross-section Z_rel(|u|) (297 clean single returns, crest Z_rel=18.35 m, eave Z_rel=4.14 m, South cross return Z_rel=20.40 m at X=447.23, Y=37.25 m)",
+        "1994 West Addition exact 12:12 (44.80 deg N / 44.95 deg S, RMSE 0.05-0.11 m) cross-gable with ridge at Y=51.63 m, Z_rel=14.82 m, plus SW diagonal prow barrel ridge at Z_rel=10.55 m and SE/SW flat parapet roofs at Z_rel=4.64-4.73 m"
+      ],
+      "viewpoint": "Airborne QL2 LiDAR plan and orthographic structural cross-sections",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S08_lidar_2018_3dep_planes_and_profiles.jpg",
+      "raw_cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_our_saviour_lutheran_church_118afa2/refs/oslc_lidar_2018_clip.npz"
+    },
+    {
+      "id": "S09_FACADE_DETAIL_ZOOMS",
+      "type": "derived_zoom_sheet",
+      "title": "6-panel high-resolution zoom sheet of West gable, SW storefront, South entry court, segmental door arch, stained glass, and West/North aerial crops",
+      "url": "https://osluth.org/",
+      "provider": "Derived from full-resolution S01, S02, S05, and IGIO 2013/2023 aerials",
+      "author": "Our Saviour Lutheran Church & Indiana GIO (compiled for second-pass research)",
+      "license": "Reference derivative from S01, S02, S05, and public-domain IGIO imagery",
+      "retrieved": "2026-12-08",
+      "capture_date": "2013, 2020-04-05, 2020-09-20, and 2023-02-11",
+      "size_px": [1600, 1200],
+      "bytes": 505642,
+      "sha256": "f06278e18df6365f778630616c5e55376ef492101d2b63df1296aa267b5786fa",
+      "shows": [
+        "1:1 crops verifying West 12:12 teal board-and-batten gable, SW 4-column x 2-row dark-bronze storefront with soldier lintel, SE double glass entry door + South 2-sash window + West slot window, South 10-board teal double door in segmental brick arch, 7-column stained-glass 4-color nimbus, and IGIO 2013/2023 West 2-level windows + NW canopy + North chimney"
+      ],
+      "viewpoint": "Multi-view detail verification crops",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S09_facade_detail_zooms_sheet.jpg"
+    },
+    {
+      "id": "S10_NEIGHBORHOOD_CONTEXT",
+      "type": "orthophoto",
+      "title": "Indiana GIO 2023 neighborhood context orthophoto (NW corner of W. Fowler Ave & N. Vine St, North spire shadow, and PLM 330 W. Fowler Ave)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open geospatial data)",
+      "retrieved": "2026-12-08",
+      "capture_date": "2023-02-11",
+      "size_px": [1600, 1600],
+      "bytes": 289808,
+      "sha256": "bf696203210fac499dd86800833295e1abf6e5e5429c5e67ebef0644a96c4f7e",
+      "shows": [
+        "Full block context: W. Fowler Ave along South, N. Vine St along East, service alley & apartment parking along North (with sharp pointed shadow of Sanctuary North gable proving North prow peak without cross), and shared West parking lot toward PLM (330 W. Fowler Ave)"
+      ],
+      "viewpoint": "Overhead orthophoto (~106 m x 106 m)",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S10_indiana_2023_neighborhood_context.jpg"
+    },
+    {
+      "id": "S11_OSM_WAY_860901797",
+      "type": "vector_footprint",
+      "title": "OpenStreetMap building footprint way/860901797 and rejected Purdue GIS FID 823 crosswalk",
+      "url": "https://api.openstreetmap.org/api/0.6/way/860901797/full",
+      "provider": "OpenStreetMap contributors (ODbL)",
+      "author": "user indianajoe (2020-10-20 geometry) / PostaMap_Infinite (2026-07-30 tags)",
+      "license": "ODbL 1.0",
+      "retrieved": "2026-10-26 (retained in first-pass audit)",
+      "capture_date": "2020-10-20 / 2026-07-30",
+      "shows": [
+        "9-vertex closed footprint polygon matching name='Our Saviour Lutheran Church', addr='300 Fowler Avenue', website='https://osluth.org/'; also documents rejection of Purdue ArcGIS FID 823 (Fairway Cooperative, 1320 David Ross Rd)"
+      ],
+      "viewpoint": "2D WGS84 vector polygon projected to Campus XY",
+      "local_path": "audit/massing_our_saviour_lutheran_church_118afa2/sources/osm_way_860901797_full.xml"
+    }
+  ]
+}

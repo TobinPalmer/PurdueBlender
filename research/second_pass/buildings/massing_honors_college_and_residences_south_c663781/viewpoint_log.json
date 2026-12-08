@@ -1,0 +1,199 @@
+{
+  "building_id": "massing_honors_college_and_residences_south_c663781",
+  "building_name": "Honors College and Residences South (John Martinson Honors College South Building)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-08",
+  "coordinate_note": "Simple massing retained in campus world coordinates (metres from 40.4274 N, -86.9137 W; +X East, +Y North, Z=0.00 m at East Russell St sidewalk grade = 190.00 m NAVD88). Terrestrial and helicopter camera positions without embedded GPS EXIF are estimated from perspective sightlines against georeferenced 3-inch orthophoto and LiDAR landmarks and explicitly labeled.",
+  "viewpoints": [
+    {
+      "id": "P1",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P1_cso_03_nw_oblique_north_gable_and_west_facade.jpg",
+      "provider": "CSO Architects & Context Design Portfolio (03_Honors.jpg / PurdueHonor_img1.jpg)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/03_Honors.jpg",
+      "capture_date": "ca. 2016-10..11",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1600, 900],
+      "faces_covered": [
+        "north (complete N0 + N1 North Stepped Double-Gable and 1F 3-bay pale Indiana limestone entrance portal)",
+        "west (entire 92.3 m West elevation: N0 West return + dormer, N1 5-bay West wall + 2 dormers, C1 step-in, M1 & S1 6-story Curtain-Wall Monitors #1 & #2, and P_SW 1-story SW loading podium)"
+      ],
+      "camera_position_world_xy_m": [-528.0, -118.0],
+      "camera_position_status": "estimated_from_sightline_alignment (NW Second St / Windsor Walk looking SE across Outdoor Plaza)",
+      "camera_height_m": 1.70,
+      "distance_m": 35.0,
+      "heading_deg": 148.0,
+      "perspective": "medium eye-level NW-to-SE architectural hero oblique",
+      "lighting": "warm late-afternoon golden-hour sunlight illuminating West facade and North gable rakes",
+      "limitations": "Mature deciduous oak canopy partially filters upper central M1/S1 bays (resolved unobstructed in P4 and P7)."
+    },
+    {
+      "id": "P2",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P2_cso_02_ne_plaza_breezeway_and_north_gable.jpg",
+      "provider": "CSO Architects & Context Design Portfolio (02_Honors.jpg / PurdueHonor_img4-2.jpg)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/02_Honors.jpg",
+      "capture_date": "ca. 2016-10..11",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1600, 900],
+      "faces_covered": [
+        "north (left: N0 + N1 North Stepped Double-Gable and 1F limestone entrance portal facing Outdoor Plaza)",
+        "east (left edge: N0 East return wall with 1F-5F single window stack + paired-window shed dormer, and N1 NE corner)"
+      ],
+      "camera_position_world_xy_m": [-452.0, -124.0],
+      "camera_position_status": "estimated_on_russell_east_curb_at_2nd_st_crosswalk",
+      "camera_height_m": 1.65,
+      "distance_m": 36.0,
+      "heading_deg": 265.0,
+      "perspective": "medium eye-level E-to-W view through Second St Outdoor Plaza breezeway",
+      "lighting": "crisp midday/early-afternoon autumn daylight (ideal color calibration for brick, limestone, slate shingles, and mullions)",
+      "limitations": "Left crop ends just south of N0/N1 NE corner; building on right half of frame is Honors College North (exclude)."
+    },
+    {
+      "id": "P3",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P3_frp_03_se_corner_monument_sign_and_russell_east.jpg",
+      "provider": "Fink Roberts & Petrie Project Portfolio (hel_purdue_honors_03-min.jpg)",
+      "url": "https://frpinc.com/static/4c942d753d5d5529cdf1546eb3dde140/2f1b1/hel_purdue_honors_03-min.jpg",
+      "capture_date": "ca. 2016-10..11",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [800, 581],
+      "faces_covered": [
+        "south (SE stepped corner: S1 South step-back wall at Y=-220.57 m with 1F-3F single windows)",
+        "east (S0 East return wall at X=-480.90 m with 1F recessed egress door + 2F-3F windows, and foreshortened S1/M1/N1 East Russell St elevation)"
+      ],
+      "camera_position_world_xy_m": [-471.5, -231.0],
+      "camera_position_status": "calibrated_on_russell_west_sidewalk_south_of_monument_sign",
+      "camera_height_m": 1.65,
+      "distance_m": 12.5,
+      "heading_deg": 348.0,
+      "perspective": "close eye-level SSE-to-NNW architectural detail view",
+      "lighting": "clear morning/midday sunlight on South face with crisp shade on East Russell St wall",
+      "limitations": "Cropped above 3rd floor at foreground corner (upper floors resolved in P5); close view establishes exact brick bond, soldier bands, precast lintels/sills, and SE monument sign."
+    },
+    {
+      "id": "P4",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P4_frp_04_west_grove_curtain_monitor_and_entry.jpg",
+      "provider": "Fink Roberts & Petrie Project Portfolio (hel_purdue_honors_04-min.jpg)",
+      "url": "https://frpinc.com/static/39bc3eaf894355cf6dadafba4812dab6/2f1b1/hel_purdue_honors_04-min.jpg",
+      "capture_date": "ca. 2016-10..11",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [800, 595],
+      "faces_covered": [
+        "west (M1 West 6-story Curtain-Wall Monitor #1, 1F glazed West entrance, C1 West recessed 2-column connector, and N1 West facade)",
+        "south (N1 South step-back gable wall at Y=-162.38 m rising above C1)"
+      ],
+      "camera_position_world_xy_m": [-532.0, -202.0],
+      "camera_position_status": "estimated_in_windsor_grove_lawn_looking_nne",
+      "camera_height_m": 1.65,
+      "distance_m": 38.0,
+      "heading_deg": 32.0,
+      "perspective": "medium eye-level SW-to-NE oblique from Windsor Grove",
+      "lighting": "clear late-afternoon sunlight",
+      "limitations": "Foreground oak trunk frames left edge; upper right branches lightly cross M1 North dormers (resolved in P7); resolves triangular dark gable vent on N1 South gable peak."
+    },
+    {
+      "id": "P5",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P5_powers_10_25_se_oblique_south_gable_and_east_russell.jpg",
+      "provider": "Powers & Sons Construction Co. Portfolio (10-25.jpg)",
+      "url": "https://powersandsons.com/wp-content/uploads/sites/14/2020/06/10-25.jpg",
+      "capture_date": "ca. 2016-07..08",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1380, 920],
+      "faces_covered": [
+        "south (complete S0 + S1 South Stepped Double-Gable and P_SW 1-story loading bay opening on far left)",
+        "east (complete S0 East return, S1 5-bay East wall + 3 dormers, C2 notch, M1 5-bay East wall + 3 dormers, and N1 East Monitor E1 in distance)"
+      ],
+      "camera_position_world_xy_m": [-462.0, -245.0],
+      "camera_position_status": "estimated_at_first_and_russell_se_corner",
+      "camera_height_m": 1.75,
+      "distance_m": 28.0,
+      "heading_deg": 332.0,
+      "perspective": "unobstructed SE-to-NW eye-level hero oblique",
+      "lighting": "bright clear summer morning daylight",
+      "limitations": "Captured during final streetscape grading weeks before dedication (blue protective film still on some 1F glass; use P1-P4 and P6 for final landscaping/monument sign)."
+    },
+    {
+      "id": "P6",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P6_cso_11_ne_helicopter_aerial_completed_hcrs.jpg",
+      "provider": "CSO Architects Portfolio (11_Honors.jpg, cropped to Honors South)",
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/11_Honors.jpg",
+      "capture_date": "ca. 2016-09..10",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [999, 799],
+      "faces_covered": [
+        "roof (entire completed multi-gable slate/shingle roof, all 11 East dormers, and N1 East + M1/S1 West white-capped monitors)",
+        "east (entire 92.3 m East Russell St elevation including C2 Main Entrance Notch and N1 East areaway)",
+        "north (N0 + N1 North Stepped Double-Gable and Outdoor Plaza)"
+      ],
+      "camera_position_world_xy_m": [-415.0, -75.0],
+      "camera_position_status": "estimated_helicopter_aerial_ne_of_complex",
+      "camera_height_m": 115.0,
+      "distance_m": 155.0,
+      "heading_deg": 218.0,
+      "perspective": "elevated NE-to-SW helicopter oblique aerial",
+      "lighting": "diffused bright daylight",
+      "limitations": "West wall faces away from camera (paired with opposing SW helicopter oblique P7)."
+    },
+    {
+      "id": "P7",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P7_powers_11_23_sw_helicopter_aerial_west_and_sw_podium.jpg",
+      "provider": "Powers & Sons Construction Co. Portfolio (11-23.jpg, cropped to Honors South)",
+      "url": "https://powersandsons.com/wp-content/uploads/sites/14/2020/06/11-23.jpg",
+      "capture_date": "ca. 2016-08",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [759, 469],
+      "faces_covered": [
+        "roof (complete West roof slopes, all 8 West dormers, Monitor W1 & W2 flat white caps, and P_SW 1-story white TPO deck)",
+        "west (complete 92.3 m West elevation across N1, C1, M1, C2, S1, and P_SW)",
+        "south (S0 + S1 South Stepped Double-Gable and South loading court off First St)"
+      ],
+      "camera_position_world_xy_m": [-575.0, -275.0],
+      "camera_position_status": "estimated_helicopter_aerial_sw_of_complex",
+      "camera_height_m": 125.0,
+      "distance_m": 160.0,
+      "heading_deg": 45.0,
+      "perspective": "elevated SW-to-NE helicopter oblique aerial",
+      "lighting": "bright daylight",
+      "limitations": "Captured immediately prior to final turf sodding along West Fire Lane (completed lawn shown in P1 and P4)."
+    },
+    {
+      "id": "P9",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/P9_mark_simons_2016_russell_corridor_context.jpg",
+      "provider": "Purdue University News Service / Mark Simons (pt-honors-college.jpg)",
+      "url": "https://www.purdue.edu/uns/images/2016/pt-honors-college.jpg",
+      "capture_date": "ca. 2016-08..09",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1520, 680],
+      "faces_covered": [
+        "north (distant Russell St corridor view of N1 East Monitor E1 and M1 North 6.37 m step-out gable past Honors North)"
+      ],
+      "camera_position_world_xy_m": [-485.0, 2.0],
+      "camera_position_status": "estimated_on_third_st_north_sidewalk_looking_south",
+      "camera_height_m": 1.65,
+      "distance_m": 145.0,
+      "heading_deg": 185.0,
+      "perspective": "distant N-to-S street-corridor perspective along Russell St",
+      "lighting": "clear morning sunlight from SE",
+      "limitations": "Foreground building is Honors NORTH (Lee-Such Tower); included specifically to resolve the first-pass builder's photo-attribution mistake."
+    },
+    {
+      "id": "A1",
+      "source_file": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/A1_igio_2023_3in_ortho_south_slant_and_grid.jpg",
+      "provider": "Indiana Geographic Information Office (IGIO) - 2023 3-inch Leaf-Off Orthoimagery",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "capture_date": "2023-03..04",
+      "retrieval_date": "2026-12-08",
+      "resolution_px": [1560, 1030],
+      "faces_covered": [
+        "roof (complete 3-inch overhead plan of all 8 sub-volumes, 19 shed dormers, 3 curtain-wall monitors, and P_SW 1F deck)",
+        "south (northward off-nadir slant resolves S0/S1 South gable windows, C2 South gable step, N1 South gable step, and SE monument sign)"
+      ],
+      "camera_position_world_xy_m": [-489.0, -180.0],
+      "camera_position_status": "georeferenced_epsg3857_orthophoto",
+      "camera_height_m": null,
+      "distance_m": null,
+      "heading_deg": 0.0,
+      "perspective": "3-inch overhead aerial with ~7 deg northward off-nadir slant",
+      "lighting": "bright spring leaf-off daylight",
+      "limitations": "North walls face away from northward sensor tilt (resolved directly in P1, P2, P6, and P9)."
+    }
+  ]
+}
