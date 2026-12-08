@@ -5,7 +5,7 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
-## State (2026-12-07 19:00 EST)
+## State (2026-12-07 19:50 EST)
 
 - Baseline: first-pass asset sha256 f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b,
   fresh-open check passed (`baseline_next30/fresh_open_check.json`). Exact copy kept at
@@ -21,8 +21,10 @@ Work lands on master via the coordinator (no per-building branch); commit only t
   (see `modeler_notes.md`): pier 0.914 m, Pier 2 / step wall at u -2.39 (GIS step -4.61),
   lobby corner -7.50, grid 2.76 m, windows 9C at -0.69 and 4.21, sign -9.40 + 5.29 m.
   Commit 9acc3f8c added the dark brown steel band underside (REF-02) and two precast benches at
-  the storefront (REF-01/REF-02); evidence crops in `evidence/`. Offline mock geometry test
-  passes (17 objects, bounds inside the manifest, z 0..4.0585):
+  the storefront (REF-01/REF-02); evidence crops in `evidence/`. At 19:45 EST (job still queued)
+  the Bay 2 long bench and two bowl planters were added (REF-01; see modeler_notes and
+  change_log), so r01 includes them. Offline mock geometry test passes (19 objects, bounds
+  unchanged inside the manifest, z 0..4.0585, no new overlaps):
   `python cache/.../scripts/mock_geom_test.py <builder> <abs png> [<repo root if builder copied>]`.
 - Research: dossier and research answers in
   `research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/`; the lead's

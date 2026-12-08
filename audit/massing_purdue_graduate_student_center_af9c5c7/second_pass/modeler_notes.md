@@ -82,6 +82,15 @@ stretchers (0.51 m); the model has 0.575 m (pier face VF -13.555, Bay 2 wall on 
   `evidence/ref01_benches_3x.jpg` (REF-01 native x 930-1200, y 520-700): seats at x 957-996 and
   1035-1077, mapped on the storefront ruler (corner column 967-982 = u -7.50..-7.13) plus a 0.2-0.3 m
   parallax correction; REF-02 shows the same two benches.
+- Bay 2 site furniture (evidence `evidence/ref01_bay2_bench_planters_2x.jpg`, REF-01 native x
+  1250-1910, y 540-720, 2x): long bench u 1.03..3.26, v -13.86..-13.41, seat slab z 0.13-0.46 on
+  legs u 1.22-1.64 / 2.65-3.07 set 0.06 m in; two bowl planters (profile r 0.32 at the ground to
+  0.445 from z 0.18, rim 0.535, soil 0.47) centred on W1/W2 at v -13.66. Method: f 900 solve,
+  camera height refit to six wall-base readings (zc 1.124 vs 0.988, residuals within 1.4 px), base
+  contacts corrected by the local wall-base residual (cache `scripts/site_backproject2.py`). All
+  values estimates. Planter faces are welded and smooth-shaded with edges over 30 deg kept sharp
+  (bmesh, because Mesh.set_sharp_from_angle does not exist in Blender 5.2.3; express probe
+  `pgsc_smooth_probe.py`: 640 welded verts, 240 sharp edges at the rim and soil, radial body normals).
 
 ## Decisions (unchanged unless noted in change_log.md)
 

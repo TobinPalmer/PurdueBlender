@@ -60,6 +60,18 @@ Bay 2 (u -1.476..5.856)
 - Brick wall on FID line v3-v2 (v -12.98), 0.575 m behind the pier faces (the lead reads 0.51 m;
   inside the estimate tolerance). Two windows 9 soldiers wide x 18 courses (0.61 x 1.22 m, sill
   12C, head 30C) at u -0.69..-0.08 and 4.21..4.82 (estimate, REF-01 solve), dark bronze frames.
+- Site furniture in front of the Bay 2 wall (evidence `evidence/ref01_bay2_bench_planters_2x.jpg`):
+  one long light precast bench, u 1.03..3.26, a 0.33 m seat slab (top 0.46 m) on two block legs
+  0.13 m tall, set 0.06 m back under the slab (REF-01 x 1407-1615, legs x 1425-1461 / 1556-1599);
+  and two round light precast bowl planters, 0.89 m across and 0.53 m tall with a rounded foot,
+  centred under W1 and W2 (REF-01 x 1279-1344 / 1700-1801, REF-11). Positions along u come from
+  the REF-01 camera solve (f 900). Distances out from the wall come from where each base meets the
+  ground, read against the local wall base. With the camera 0.136 m higher than the solve, that
+  model fits the six wall-base readings to within 1.4 px (cache script site_backproject2.py).
+  Results: bench front v -13.86 (the leg fronts read -13.66 / -13.97; estimate, about +-0.15 m),
+  planter centres v -13.66 (they read -13.64 / -13.69; estimate, about +-0.2 m). The bench depth
+  (0.45 m) is assumed because its top is seen
+  edge-on. The planters get soil tops; their flowers are left out under the no-foliage rule.
 
 Rest of the enclosure
 - Windowless brick walls on the GIS ring v2-v1-v0-v8-v7-v6 (REF-12 CSO plan: garage-side walls),
@@ -74,13 +86,15 @@ Documented deviations
 - Photo positions along u were fitted to the GIS ends: the photo span Pier 1 NW -> Pier 3 SE reads
   about 17.6 m, GIS v5 -> v2 is 17.07 m, so photo positions are compressed by 3-4 %.
 - Piers 4-6 (about 20.3-21.4 m SE, outside the GIS footprint and the manifest bounds) are omitted.
-- Planters and flowers (no-foliage rule) and the free-standing push-button pole in the plaza
-  (about 6 m in front of the arcade, not part of the building) are not modelled.
+- Flowers in the planters (no-foliage rule), the trash can by Pier 1, the light block in the
+  walkway and the free-standing push-button pole in the plaza (about 6 m in front of the arcade,
+  not part of the building) are not modelled.
 
 Interior (out of scope; kept)
 - The first-pass interior objects are re-created with identical names, materials, transforms and
   modifiers. One change: the interior floor plate is clipped to the enclosed rooms, because the
   first-pass plate ran out under the open arcade at +0.12 m (a visible exterior defect).
 
-Status (2026-12-07 19:00 EST): r01 builder committed; the r01 build + render job is queued in the
-main Blender lane. Build report, sha, fresh-open check and review results will be added here.
+Status (2026-12-07 19:45 EST): r01 builder committed (Bay 2 bench and planters added before the
+queued job started); the r01 build + render job is queued in the main Blender lane. Build report,
+sha, fresh-open check and review results will be added here.

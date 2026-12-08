@@ -278,7 +278,8 @@ def make_materials():
                            Transmission_Weight=0.85, IOR=1.5)
     M["soffit"] = mat_plain("PGSC | painted arcade soffit", (0.753, 0.716, 0.610), 0.85)
     M["lintel"] = mat_plain("PGSC | dark brown painted steel band underside", (0.12, 0.065, 0.06), 0.55)
-    M["bench"] = mat_plain("PGSC | precast concrete bench", (0.55, 0.51, 0.42), 0.85)
+    M["bench"] = mat_plain("PGSC | light precast concrete (benches, planters)", (0.55, 0.51, 0.42), 0.85)
+    M["soil"] = mat_plain("PGSC | planter soil and mulch", (0.09, 0.06, 0.04), 1.0)
     M["letters"] = mat_plain("PGSC | off-white dimensional letters", (0.83, 0.83, 0.77), 0.35)
     M["roof"] = mat_plain("PGSC | tan roof membrane", (0.305, 0.262, 0.188), 0.9)
     M["lens"] = mat_plain("PGSC | recessed downlight lens", (0.9, 0.88, 0.8), 0.3, 0.0,
@@ -725,6 +726,68 @@ def build_details(M, coll):
          "REF-01/REF-02: two light precast concrete block benches on recessed bases in front of "
          "the lobby storefront; u from REF-01 against the storefront ruler with parallax, size "
          "from REF-01 proportions (estimate)")
+    mb = MB()                              # long bench centred in Bay 2: thick seat slab on 2 recessed legs
+    (b0, b1), (v0, v1), (zl, zs) = BENCH2_U, BENCH2_V, BENCH2_Z
+    for l0, l1 in BENCH2_LEGS:
+        mb.box(l0, l1, v0 + 0.06, v1 - 0.06, 0.0, zl, M["bench"], skip_top=True, skip_bot=True)
+    mb.box(b0, b1, v0, v1, zl, zs, M["bench"])
+    emit("PGSC precast concrete bench in Bay 2", mb, coll, "exterior_site",
+         "REF-01 native x 1407-1615: long light precast concrete bench, 0.33 m seat slab on two low "
+         "block legs (x 1425-1461 / 1556-1599), centred between the Bay 2 windows; u and front v "
+         "from the REF-01 camera solve (f 900) with the leg base read against the local wall base "
+         "(estimate, about +-0.15 m in v); 0.45 m depth assumed (seat top not readable)")
+    mb = MB()
+    for wu0, wu1 in WIN_U:                 # one round planter centred under each Bay 2 window
+        planter(mb, M, L((wu0 + wu1) * 0.5, PLANTER_V))
+    ob = emit("PGSC round precast planters in Bay 2", mb, coll, "exterior_site",
+              "REF-01 native x 1279-1344 / 1700-1801 and REF-11: two round light precast bowl planters "
+              "(rounded foot) centred under the Bay 2 windows; diameter about 0.89 m, height about 0.53 m from "
+              "the REF-01 camera solve (estimate); centre about 0.6 m off the wall from the base "
+              "read against the local wall base (estimate, about +-0.2 m); flowers omitted "
+              "(no-foliage rule), soil top only")
+    smooth_curved(ob)
+
+
+def planter(mb, M, c, seg=40):
+    """Round bowl planter: rounded foot, straight body, flat rim annulus, inner lip, soil top."""
+    ri, zs = PLANTER_IN
+
+    def ring(r, z):
+        return [(c.x + r * math.cos(2 * math.pi * k / seg), c.y + r * math.sin(2 * math.pi * k / seg), z)
+                for k in range(seg)]
+    rings = [ring(r, z) for r, z in PLANTER_PROFILE]
+    ro, zr = PLANTER_PROFILE[-1]
+    b1, i1, i0 = rings[-1], ring(ri, zr), ring(ri, zs)
+    for k in range(seg):
+        j = (k + 1) % seg
+        for a, b in zip(rings, rings[1:]):
+            mb.face([a[k], a[j], b[j], b[k]], M["bench"])       # foot and body, outward
+        mb.face([b1[k], b1[j], i1[j], i1[k]], M["bench"])     # rim annulus, up
+        mb.face([i0[j], i0[k], i1[k], i1[j]], M["bench"])     # inner lip, facing the axis
+    mb.face(i0, M["soil"])                                    # soil, up
+
+
+def smooth_curved(ob, angle=30.0):
+    """Weld the per-face vertices and smooth-shade; edges sharper than angle stay crisp.
+    (Mesh.set_sharp_from_angle is absent in Blender 5.2.3, so the edges are marked in bmesh.)"""
+    if ob is None:
+        return
+    try:
+        import bmesh
+        me = ob.data
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
+        lim = math.radians(angle)
+        for e in bm.edges:
+            e.smooth = not (len(e.link_faces) == 2 and e.calc_face_angle(0.0) > lim)
+        for f in bm.faces:
+            f.smooth = True
+        bm.to_mesh(me)                      # the mesh stays flat and unwelded if anything above fails
+        bm.free()
+        me.update()
+    except Exception as exc:
+        print("PGSC_WARNING smoothing skipped", ob.name, exc)
 
 
 def build_sign(M, coll):
@@ -739,6 +802,12 @@ def build_sign(M, coll):
 
 SIGN_U0, SIGN_LEN = -9.40, 5.29
 BENCH_U = [(-7.60, -6.60), (-5.65, -4.65)]   # REF-01 x 957-996 / 1035-1077 (estimate)
+BENCH2_U, BENCH2_V, BENCH2_Z = (1.03, 3.26), (-13.86, -13.41), (0.13, 0.46)   # REF-01 x 1407-1615
+BENCH2_LEGS = [(1.22, 1.64), (2.65, 3.07)]     # REF-01 x 1425-1461 / 1556-1599 (estimate)
+PLANTER_V = -13.66                              # planter centres (REF-01 base offsets; estimate)
+PLANTER_PROFILE = [(0.32, 0.0), (0.365, 0.018), (0.405, 0.055), (0.432, 0.11), (0.445, 0.18),
+                   (0.445, 0.535)]              # (r, z) bowl profile (REF-01 x 1700-1801 outline; estimate)
+PLANTER_IN = (0.385, 0.47)                      # inner lip radius, soil level (estimate)
 SIGN_CAP = 3 * C
 SIGN_Z = 42 * C + 0.01
 

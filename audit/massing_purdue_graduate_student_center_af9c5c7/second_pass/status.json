@@ -30,7 +30,8 @@
     "Second-pass builder written and API-probed in Blender 5.2.3 (express lane, PGSC_PROBE_OK); the r01 build + official render job is queued in the main lane (queue ~13 of 27 at 18:25 EST).",
     "Layout revised to the photo evidence before r01 (modeler_notes.md): Pier 2 / step wall at u -2.39 instead of the GIS step -4.61 (the lead's RESEARCH UPDATE 5346f823 reaches the same conclusion), pier 0.914 m, lobby corner -7.50, windows 9 courses wide. All estimates.",
     "RESEARCH ANSWER 3 (lead commit ceba6992, REF-14) confirms pier 0.914 m, grid 2.76 m / corner -7.50 and Pier 2 at -2.39 (VP -347.6 px). Builder 9acc3f8c adds the dark brown steel band underside and two precast benches (REF-01/REF-02). r01 job still queued (~10 of 27 at 18:45 EST).",
-    "pgsc_views.py gained cut_s / cut_w / cut_top cutaway views (a0eb10cd) for the interior presence note; change_log.md drafted for r01 (19:00 EST); r01 job still queued (10 of 28)."
+    "pgsc_views.py gained cut_s / cut_w / cut_top cutaway views (a0eb10cd) for the interior presence note; change_log.md drafted for r01 (19:00 EST); r01 job still queued (10 of 28).",
+    "Before the queued r01 job started, the builder gained the Bay 2 long precast bench and two bowl planters centred under W1/W2 (REF-01 back-projection; estimates; evidence/ref01_bay2_bench_planters_2x.jpg). Mock geometry test passes (19 objects, bounds unchanged); express probe confirmed the planter smoothing code in Blender 5.2.3. r01 job still queued (9 of 27 at 19:50 EST)."
   ],
-  "updated_at": "2026-12-07T19:00:00-05:00"
+  "updated_at": "2026-12-07T19:50:00-05:00"
 }
