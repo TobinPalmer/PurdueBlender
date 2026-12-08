@@ -1,0 +1,57 @@
+{
+  "building_id": "massing_baptist_student_foundation_c3d8114",
+  "name": "Baptist Student Foundation (The Found at Purdue)",
+  "address": "200 N. Russell St., West Lafayette, IN 47906 (NE corner of N. Russell St. & 2nd St.)",
+  "completed": "1964 (campus ministry established 1959)",
+  "style": "Mid-Century Modern Brick Campus Ministry & Sanctuary (counter-sloping butterfly-valley monopitch roofs + lower hipped west entry wing)",
+  "coordinate_frame": "campus_world_identity",
+  "export_scene": "Building_massing_baptist_student_foundation_c3d8114",
+  "export_collection": "Asset_massing_baptist_student_foundation_c3d8114",
+  "source_footprint": {
+    "provider": "Indiana Statewide 2018 LiDAR Building Footprints (Feature OID 441814)",
+    "vertex_count": 8,
+    "area_m2": 445.8468,
+    "origin_xy_m": [-445.138961, -113.036819],
+    "axis_rotation_deg": 1.651927,
+    "local_uv_vertices_m": [
+      [0.0000, 23.0184],
+      [24.0398, 23.0184],
+      [24.0394, 10.3453],
+      [17.0603, 10.3453],
+      [17.0600, 0.0001],
+      [4.1356, 0.0000],
+      [4.1357, 8.5348],
+      [0.0000, 8.5349]
+    ],
+    "bounds_world_m": {
+      "x": [-445.8022, -421.4078],
+      "y": [-112.9176, -89.3350]
+    }
+  },
+  "ndhm_elevation_2018": {
+    "tile": "in2018_29951885_12_ndhm.tif",
+    "p10_m": 4.45,
+    "median_m": 5.07,
+    "p90_m": 5.81,
+    "notes": "Confirms high monopitch ridge ~5.85-5.90 m on West side of Main Sanctuary Wing sloping down to ~3.85 m valley, East Wing rising to ~5.35 m, West hipped porch ~3.75 m eave / ~5.15 m ridge, and twin brick chimneys ~6.45-6.55 m."
+  },
+  "sources": [
+    {"id": "A1", "file": "ortho_2023_indiana_6in.jpg", "type": "aerial_orthophoto", "provider": "Indiana GIO 2023 6-in Leaf-Off Orthophoto", "notes": "Shows exact T/L interlocking 3-wing roof plan, light rolled/membrane butterfly-valley monopitch roofs on Main & East wings, darker charcoal-brown shingle hipped roof on West projecting wing, both North & SE brick chimneys, and angled SW lawn sign."},
+    {"id": "A2", "file": "esri_z20_aerial_clean.png", "type": "aerial_orthophoto", "provider": "Esri World Imagery z20"},
+    {"id": "A3", "file": "esri_z20_lidar_overlay.png", "type": "aerial_footprint_overlay", "provider": "Esri z20 + Indiana LiDAR Feature 441814", "notes": "All 8 footprint vertices v0..v7 plotted directly on Esri z20 confirming exact alignment (+1.652 deg)."},
+    {"id": "V1", "file": "sv_01_west_russell_front.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "dd9IhjgIpDfSPm1oEdeIQQ", "notes": "Full West facade along N. Russell St.: lower charcoal-shingle hipped West Wing w/ 4 full-height brick fins & 3 recessed limestone-spandrel stacked window bays, backed by taller monopitch Main Wing w/ 3 brick fins, 2 stacked window bays & projecting white exposed glulam rafter tails."},
+    {"id": "V2", "file": "sv_02_west_entry_closeup.jpg", "type": "street_view_closeup", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "dd9IhjgIpDfSPm1oEdeIQQ", "notes": "Close-up of West finned brick bays, recessed limestone vertical panels, basement + main floor multi-pane windows, white soffits & exposed rafters."},
+    {"id": "V3", "file": "sv_03_nw_russell_oblique.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "vW0Wi4ycsvB-yKjYZ6A8GQ", "notes": "NW oblique showing North hipped end of West Wing, North windows of Main Wing, and tall North brick chimney rising above the roof."},
+    {"id": "V4", "file": "sv_04_sw_russell_oblique.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "GIBs2QhyK6Kh9kBeixXwuA", "notes": "SW oblique along Russell St. showing recessed glass entry, brick wall lettering 'BAPTIST STUDENT FOUNDATION', SW wooden 3-slat lawn sign, picnic table, and blue corner banner."},
+    {"id": "V5", "file": "sv_05_sw_corner_sign.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "wIDnsHGsRq3-forESvb5Aw", "notes": "SW corner (Russell & 2nd) showing glowing globe pendant lights inside floor-to-ceiling aluminum-mullioned glass main entry, angled brick-bordered wooden sign bed, and South monopitch slope."},
+    {"id": "V6", "file": "sv_06_south_2nd_west.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "iWvlzX7XIk7sWai6XFtWGw", "notes": "Direct South elevation along 2nd St.: full-height glass entry curtain wall w/ central glazed door & warm globe pendants on left, dramatic West-to-East monopitch tan-brick South facade w/ centered cream limestone double-column stacked window bay (basement + tall awning upper windows) and SE white downspout."},
+    {"id": "V7", "file": "sv_07_south_2nd_east.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "Pp-fLTcs0PrDxWhzcn7XMQ", "notes": "South-East elevation showing the iconic counter-sloping butterfly-valley meeting of the Main Wing (sloping down East) and East Wing (rising up East), central SE brick chimney, 3 lush evergreen shrubs, and East Wing South twin limestone-spandrel window bay."},
+    {"id": "V8", "file": "sv_08_se_oblique.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "UZ2X61TYRACGU4UnnDnNpA", "notes": "SE oblique showing butterfly roof profile, SE chimney, East Wing exposed white rafters on East facade, and parking apron."},
+    {"id": "V9", "file": "sv_09_east_alley_south.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "POILjfKd2BYj1p2nMmqdhg", "notes": "East inner courtyard & East Wing alley elevation: 3 mini-split AC units, brick basement stairwell retaining wall, red rear upper door, SE chimney, East Wing 3+1 high clerestory square windows w/ limestone sills, red service door w/ glass lite, and 6 exposed white rafter tails."},
+    {"id": "V10", "file": "sv_10_east_alley_north.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "3rfEdigChveaCbf3btJe5g", "notes": "NE oblique from East alley showing full East facade (3+1 clerestories, red service door, 6 white rafter tails, meter/conduit) and North brick wall w/ tall North chimney and black iron basement guardrail."},
+    {"id": "V11", "file": "sv_11_ne_alley_north_rear.jpg", "type": "street_view", "provider": "Google Street View (April 2026 leaf-off)", "pano_id": "E1pKYKW_5a4I6ceHS5u7iQ", "notes": "NE rear view showing North windows of Main Wing and sloping North gable wall of East Wing."},
+    {"id": "O1", "file": "official_sign_entry.jpg", "type": "official_photo", "provider": "The Found at Purdue (thefoundatpurdue.org)", "notes": "Close-up of weathered 3-slat wooden lawn sign: 'Baptist / Student Foundation / \" Be Found at the Found \"' and hipped entry porch."},
+    {"id": "O2", "file": "official_ne_rear.jpg", "type": "official_photo", "provider": "The Found at Purdue", "notes": "Clear NE rear exterior view confirming exposed white rafters on East Wing, tall North rectangular brick chimney, and 3 evenly spaced North windows on Main Wing."},
+    {"id": "O3", "file": "official_int_basement_lounge.jpg", "type": "official_interior_photo", "provider": "The Found at Purdue", "notes": "Real lower-level student coffeehouse lounge ('The Found'): slate-blue painted CMU block walls, burgundy-oxblood diner booths w/ black tabletops, high clerestory daylight-basement windows, B&W framed community photos, cream VCT floor tiles."}
+  ]
+}
