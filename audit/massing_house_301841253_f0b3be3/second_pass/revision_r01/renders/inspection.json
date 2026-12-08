@@ -1,0 +1,58 @@
+{
+  "building_id": "massing_house_301841253_f0b3be3",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_house_301841253_f0b3be3.blend",
+  "asset_sha256": "7e54e5932e963e75a4c5a08f3dd668cfa89dad404bebff92e6c6f175f2a6f53e",
+  "scene": "Building_massing_house_301841253_f0b3be3",
+  "collection": "Asset_massing_house_301841253_f0b3be3",
+  "placement_origin_xy_m": [
+    -280.37159729003906,
+    346.0006408691406
+  ],
+  "coordinate_frame": "local; master placement marker supplies XY origin",
+  "object_count": 39,
+  "mesh_objects": 8,
+  "light_objects": 30,
+  "total_polygons": 83208,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "AGR_Addr607_Tex",
+    "AGR_Composite_Tex",
+    "AGR_CornerSign_Tex",
+    "AGR_Cornerstone_Tex",
+    "AGR_CrestBanner_Tex"
+  ],
+  "external_libraries": [],
+  "coplanar_overlap_count": 0,
+  "coplanar_overlap_pairs": {},
+  "same_mat_overlap_count": 204,
+  "same_mat_overlap_pairs": {
+    "AGR_Plaster_Cream <-> AGR_Plaster_Cream": 149,
+    "AGR_Leather_Brown <-> AGR_Leather_Brown": 4,
+    "AGR_Trim_White <-> AGR_Trim_White": 8,
+    "AGR_Bronze_Dark <-> AGR_Bronze_Dark": 2,
+    "AGR_Fabric_Crimson <-> AGR_Fabric_Crimson": 12,
+    "AGR_Wood_Walnut <-> AGR_Wood_Walnut": 27,
+    "AGR_Fabric_Green <-> AGR_Fabric_Green": 2
+  },
+  "glazing_panes_checked": 85,
+  "blocked_glazing_count": 0,
+  "bounds_min": [
+    -16.98,
+    -19.866,
+    -3.05
+  ],
+  "bounds_max": [
+    12.7,
+    20.0,
+    13.35
+  ],
+  "size_m": [
+    29.68,
+    39.866,
+    16.4
+  ],
+  "blender": "5.3.0"
+}
