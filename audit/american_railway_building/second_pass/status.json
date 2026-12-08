@@ -17,6 +17,7 @@
   "current_revision": "r02",
   "current_asset_sha256": "d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d",
   "current_cache_copy": "cache/american_railway_building/assets/r02_d3daff2cde17.blend",
+  "active_review": {"review": "review_r02", "type": "primary", "revision": "r02", "reviewer_conversation_id": "e363fdd4-b8c3-4797-bec7-cfd1bccacd1d", "started_at": "2026-12-08T02:08:00Z"},
   "baseline": {
     "asset_sha256": "27999a009409f21f6c7eead9f7749e2707831154df4a72f069fd29d47c50aa9a",
     "first_pass_grade": "8.5/10 (audit/american_railway/independent_review.md)",

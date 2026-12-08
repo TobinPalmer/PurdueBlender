@@ -43,7 +43,7 @@ The tools are in `tools/`. Run them from the working copy, starting with `Set-Lo
 
 ## Next steps
 
-1. Primary review r02 (`review_r02/`), fresh reviewer, rules 1-13 verbatim.
+1. Primary review r02 (`review_r02/`) running since 02:08Z: reviewer conversation `e363fdd4-b8c3-4797-bec7-cfd1bccacd1d` (if it was stopped by a restart, message it to resume). Do not change the asset or `r02/` while it runs. r02 committed in 2531d3ac.
 2. Iterate (r03...) on its findings.
 3. Fresh primary review (`review_r02/`), with the current reviewer rules 1-13 verbatim (rule 1 includes the think-like-claude line).
 4. Iterate (r03...) until a primary review reaches 9.5 with every gate passing; then a confirmation review; then brief 1.2 / 1.3.
