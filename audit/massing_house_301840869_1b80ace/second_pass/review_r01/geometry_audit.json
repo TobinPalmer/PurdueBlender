@@ -1,0 +1,710 @@
+{
+  "building_id": "massing_house_301840869_1b80ace",
+  "asset_path": "modular/buildings/massing_house_301840869_1b80ace.blend",
+  "asset_sha256": "c8ad7ec04b34a050a774dae79950112e544e398982e4d53e9c763d110d07eca6",
+  "scene": "Building_massing_house_301840869_1b80ace",
+  "expected_scene": "Building_massing_house_301840869_1b80ace",
+  "collection": "Asset_massing_house_301840869_1b80ace",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 57,
+  "mesh_objects": 6,
+  "mesh_names": [
+    "SK_ArchitecturalTrim",
+    "SK_ExteriorShell",
+    "SK_Glazing",
+    "SK_InteriorFurnishings",
+    "SK_InteriorStructure",
+    "SK_RoofAndDormers"
+  ],
+  "light_objects": 50,
+  "total_vertices": 56800,
+  "total_polygons": 47715,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "SK_AddressPlaque_Tex",
+    "SK_ArtBotanical_Tex",
+    "SK_ArtCampus_Tex",
+    "SK_HeritagePlaque_Tex",
+    "SK_RugMedallion_Tex",
+    "SK_SigKapBench_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -510.4399,
+    161.9986,
+    -2.35
+  ],
+  "bounds_max": [
+    -479.919,
+    202.4391,
+    12.82
+  ],
+  "size_m": [
+    30.5209,
+    40.4405,
+    15.17
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 7,
+  "diff_mat_overlap_pairs": {
+    "SK_WhiteSiding <-> SK_WhiteTrim": 7
+  },
+  "diff_mat_samples": [
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0076,
+      "plane_delta_mm": 0.02,
+      "uvz": [
+        22.79,
+        35.85,
+        7.97
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0081,
+      "plane_delta_mm": 0.02,
+      "uvz": [
+        14.79,
+        35.85,
+        7.97
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0076,
+      "plane_delta_mm": 0.02,
+      "uvz": [
+        6.39,
+        35.85,
+        7.97
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0089,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.65,
+        21.48,
+        7.96
+      ],
+      "normal": [
+        1.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0088,
+      "plane_delta_mm": 0.02,
+      "uvz": [
+        23.65,
+        19.18,
+        7.96
+      ],
+      "normal": [
+        1.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0087,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.65,
+        16.88,
+        7.96
+      ],
+      "normal": [
+        1.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WhiteSiding",
+        "SK_WhiteTrim"
+      ],
+      "objs": [
+        "SK_ArchitecturalTrim",
+        "SK_ArchitecturalTrim"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0089,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.65,
+        14.58,
+        7.96
+      ],
+      "normal": [
+        1.0,
+        0.02,
+        0.0
+      ]
+    }
+  ],
+  "same_mat_overlap_count": 52,
+  "same_mat_overlap_pairs": {
+    "SK_WalnutWood (SK_InteriorFurnishings <-> SK_InteriorFurnishings)": 15,
+    "SK_PlasterCream (SK_ExteriorShell <-> SK_ExteriorShell)": 7,
+    "SK_BrickRed (SK_ExteriorShell <-> SK_ExteriorShell)": 13,
+    "SK_StallPanel (SK_InteriorFurnishings <-> SK_InteriorFurnishings)": 1,
+    "SK_RoofShingle (SK_RoofAndDormers <-> SK_RoofAndDormers)": 8,
+    "SK_WhiteTrim (SK_RoofAndDormers <-> SK_RoofAndDormers)": 8
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        7.96,
+        26.8,
+        3.96
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        9.04,
+        26.8,
+        3.96
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        7.99,
+        27.6,
+        0.76
+      ],
+      "normal": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        6.41,
+        32.8,
+        0.76
+      ],
+      "normal": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        2.76,
+        27.6,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        4.34,
+        27.6,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        2.76,
+        32.8,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        4.34,
+        32.8,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        6.41,
+        27.6,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        7.99,
+        32.8,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        15.52,
+        7.35,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_WalnutWood",
+        "SK_WalnutWood"
+      ],
+      "objs": [
+        "SK_InteriorFurnishings",
+        "SK_InteriorFurnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0091,
+      "plane_delta_mm": 0.0,
+      "uvz": [
+        16.88,
+        7.35,
+        0.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_PlasterCream",
+        "SK_PlasterCream"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0084,
+      "plane_delta_mm": 0.05,
+      "uvz": [
+        13.25,
+        36.24,
+        -0.7
+      ],
+      "normal": [
+        0.02,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_PlasterCream",
+        "SK_PlasterCream"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0076,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        12.43,
+        36.24,
+        -0.7
+      ],
+      "normal": [
+        0.02,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_BrickRed",
+        "SK_BrickRed"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0094,
+      "plane_delta_mm": 0.06,
+      "uvz": [
+        13.25,
+        36.58,
+        -0.7
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_BrickRed",
+        "SK_BrickRed"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.012,
+      "plane_delta_mm": 0.06,
+      "uvz": [
+        13.25,
+        36.58,
+        5.15
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_BrickRed",
+        "SK_BrickRed"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0077,
+      "plane_delta_mm": 0.06,
+      "uvz": [
+        11.6,
+        36.58,
+        -0.7
+      ],
+      "normal": [
+        -0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_PlasterCream",
+        "SK_PlasterCream"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0095,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.98,
+        15.78,
+        -0.35
+      ],
+      "normal": [
+        -1.0,
+        -0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_PlasterCream",
+        "SK_PlasterCream"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0127,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.98,
+        16.39,
+        1.33
+      ],
+      "normal": [
+        -1.0,
+        -0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "SK_PlasterCream",
+        "SK_PlasterCream"
+      ],
+      "objs": [
+        "SK_ExteriorShell",
+        "SK_ExteriorShell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0059,
+      "plane_delta_mm": 0.04,
+      "uvz": [
+        23.98,
+        16.39,
+        1.33
+      ],
+      "normal": [
+        -1.0,
+        -0.02,
+        0.0
+      ]
+    }
+  ],
+  "glass_materials": {
+    "SK_Glass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
