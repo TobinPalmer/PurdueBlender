@@ -54,7 +54,7 @@ def main():
     root = gs.repo_root()
     gdir = gs.git_dir(root)
     sync = [sys.executable, "-u", "-W", "ignore", os.path.join(os.path.dirname(os.path.abspath(__file__)), "git_sync.py"),
-            "--building", "_coordinator", "--sync-only"]
+            "--building", "_coordinator", "--sync-only", "--force-fetch"]
     for attempt in range(1, a.retries + 1):
         s = subprocess.run(sync, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
         print("push_master: attempt %d sync: %s" % (attempt, (s.stdout + s.stderr).strip().splitlines()[-1:]))
