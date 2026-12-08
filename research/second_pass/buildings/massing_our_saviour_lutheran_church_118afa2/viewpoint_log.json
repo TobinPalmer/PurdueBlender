@@ -1,0 +1,191 @@
+{
+  "building_id": "massing_our_saviour_lutheran_church_118afa2",
+  "building_name": "Our Saviour Lutheran Church",
+  "coordinate_frame": "Campus world space in metres (+X east, +Y north, +Z up above Z0=186.550 m NAVD88 perimeter Class-2 ground median; manifest kind='massing', identity transform). Building spans X=[426.63, 453.93] m (456.78 m with SE flat wing), Y=[33.39, 62.74] m.",
+  "updated_at": "2026-12-08T02:45:00-05:00",
+  "viewpoints": [
+    {
+      "id": "VP01_FOWLER_SOUTH_OBLIQUE",
+      "source_id": "S01_SOUTH_OBLIQUE",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S01_oslc_2020_0405_110e3_south_oblique.jpg",
+      "capture_date": "2020-04-05 12:06:44 (EXIF)",
+      "camera_metadata": {
+        "make_model": "Panasonic DC-ZS70",
+        "focal_length_mm": 4.3,
+        "focal_length_35mm_eq": 24,
+        "resolution_px": [1048, 695]
+      },
+      "estimated_pose_campus_m": {
+        "position_xyz": [441.5, 19.5, 1.85],
+        "distance_to_facade_m": 16.5,
+        "heading_deg_cw_from_north": 352.0,
+        "pitch_deg": 11.0,
+        "perspective_type": "medium-distance wide-angle SSW oblique",
+        "status": "estimated from Fowler Ave south curb geometry, LiDAR ridge heights, and 24 mm eq FOV"
+      },
+      "faces_and_features_visible": [
+        "1966 Sanctuary South prow (full elevation, concave teal soffit, 7-col stained glass, segmental arch + teal double door, metal signage, roof cross, limestone planter)",
+        "1966 Sanctuary West concave roof slope",
+        "SW 1-story flat-roofed brick parapet wing (South & West faces)",
+        "SE 1-story flat-roofed brick parapet wing (South face)",
+        "1994 South recessed main entry court: V3-V4 SE double glass door, V4-V5 South 2-sash window, V5-V6 West narrow slot window & grade vent, stepped roof eaves",
+        "1994 West Addition 12:12 South roof slope and SW diagonal swept-prow wing (SE slope + teal prow gable)",
+        "Neighboring PLM Little Yellow House (330 W. Fowler Ave) at far left background"
+      ],
+      "visibility_limits": "Small flowering ornamental tree partially overlaps the left jamb of the V3-V4 glass entry door; North, East, and NW faces are out of view."
+    },
+    {
+      "id": "VP02_FOWLER_SOUTH_PROW_FRONTAL",
+      "source_id": "S02_SOUTH_FRONTAL",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S02_oslc_2020_0405_113e_south_prow_frontal.jpg",
+      "capture_date": "2020-04-05 12:07:28 (EXIF)",
+      "camera_metadata": {
+        "make_model": "Panasonic DC-ZS70",
+        "focal_length_mm": 7.2,
+        "focal_length_35mm_eq": 40,
+        "resolution_px": [3646, 4855]
+      },
+      "estimated_pose_campus_m": {
+        "position_xyz": [448.2, 16.5, 1.85],
+        "distance_to_facade_m": 19.2,
+        "heading_deg_cw_from_north": 356.0,
+        "pitch_deg": 15.0,
+        "wall_scale_px_per_m": 290.3,
+        "perspective_type": "near-frontal medium-telephoto (40 mm eq) elevation",
+        "status": "calibrated on South brick wall by vertical brick-course autocorrelation (19.66 px/course = 290.3 px/m)"
+      },
+      "faces_and_features_visible": [
+        "1966 Sanctuary South prow (frontal symmetry, exact concave cross-section silhouette, ridge cap, white cross)",
+        "7-column stained-glass mullion grid and 4-quadrant circular nimbus",
+        "Segmental brick soldier-arch recess, sconce, 1.72 x 2.25 m 10-board teal double door, and 2.51 m 'OUR SAVIOUR LUTHERAN' lettering",
+        "SW and SE 1-story flat-roofed brick parapet wings flanking the eaves"
+      ],
+      "visibility_limits": "Cropped tightly to Sanctuary South elevation and Eastern part of 1994 South roof; stone planter top mulch edge at bottom."
+    },
+    {
+      "id": "VP03_SOUTH_STAINED_GLASS_UPWARD_NEAR",
+      "source_id": "S03_STAINED_GLASS_CLOSEUP",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S03_oslc_2021_0331_174916_stained_glass_closeup.jpg",
+      "capture_date": "2021-03-31 17:49:16 (EXIF)",
+      "camera_metadata": {
+        "make_model": "Samsung SM-G930V",
+        "focal_length_mm": 4.2,
+        "focal_length_35mm_eq": 26,
+        "resolution_px": [4032, 3024]
+      },
+      "estimated_pose_campus_m": {
+        "position_xyz": [447.2, 31.2, 1.85],
+        "distance_to_facade_m": 4.5,
+        "heading_deg_cw_from_north": 1.0,
+        "pitch_deg": 42.0,
+        "perspective_type": "near low-angle upward close-up",
+        "status": "estimated from Fowler Ave north sidewalk in front of planter"
+      },
+      "faces_and_features_visible": [
+        "Underside of concave sage-teal tongue-and-groove wood soffit (~0.5 m to ~2.2 m overhang depth) and brown metal drip-edge trim",
+        "All 7 stained-glass columns, horizontal mullion offsets, vertical brick soldier-course sill, segmental brick arch crown, and interior balcony guardrail through clear glass"
+      ],
+      "visibility_limits": "Steep upward perspective foreshortens upper apex; lower door below arch crown is below frame."
+    },
+    {
+      "id": "VP04_SE_SIGNAGE_AND_PARAPET_NEAR",
+      "source_id": "S04_SIGNAGE_SE_WING",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S04_oslc_2021_0331_174931_signage_se_wing.jpg",
+      "capture_date": "2021-03-31 17:49:31 (EXIF)",
+      "camera_metadata": {
+        "make_model": "Samsung SM-G930V",
+        "focal_length_mm": 4.2,
+        "focal_length_35mm_eq": 26,
+        "resolution_px": [4032, 3024]
+      },
+      "estimated_pose_campus_m": {
+        "position_xyz": [450.5, 31.2, 1.85],
+        "distance_to_facade_m": 4.8,
+        "heading_deg_cw_from_north": 345.0,
+        "pitch_deg": 28.0,
+        "perspective_type": "near oblique upward detail view",
+        "status": "estimated (~3.3 m east of VP03 along north sidewalk, taken 15 s later)"
+      },
+      "faces_and_features_visible": [
+        "'OUR SAVIOUR LUTHERAN' brushed-metal stand-off capital letters and mounting pins",
+        "Sanctuary East eave base soffit return and junction with SE 1-story flat-roofed brick parapet wing (~0.35 m north setback + dark metal coping)"
+      ],
+      "visibility_limits": "Covers SE quadrant of South facade only."
+    },
+    {
+      "id": "VP05_SW_LAWN_DIAGONAL_PROW_AND_WEST_GABLE",
+      "source_id": "S05_SW_PROW_WEST_GABLE",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S05_oslc_2020_0920_02_sw_prow_west_gable.jpg",
+      "capture_date": "2020-09-20 12:18:28 (EXIF)",
+      "camera_metadata": {
+        "make_model": "Panasonic DC-ZS70",
+        "focal_length_mm": 4.3,
+        "focal_length_35mm_eq": 26,
+        "resolution_px": [5184, 2920]
+      },
+      "estimated_pose_campus_m": {
+        "position_xyz": [418.5, 31.8, 1.80],
+        "distance_to_facade_m": 14.3,
+        "heading_deg_cw_from_north": 48.0,
+        "pitch_deg": 6.0,
+        "wall_scale_px_per_m": 237.5,
+        "perspective_type": "medium-distance frontal to SW diagonal prow / oblique to West gable",
+        "status": "calibrated on V2-V3 SW brick wall by vertical brick-course autocorrelation (16.09 px/course = 237.5 px/m)"
+      },
+      "faces_and_features_visible": [
+        "1994 Diagonal SW Prow Wing (V2-V3 frontal): 6.42 m buff-brick wall, 2.91 x 2.60 m 4-column x 2-row dark-bronze storefront, swept sage-teal vertical board-and-batten prow gable & box finial",
+        "1994 West Addition 12:12 West gable (V0-V1): sage-teal vertical board-and-batten triangle + 3 lower West 2-level window bays glimpsed beneath crabapple canopy",
+        "1966 Sanctuary West shingle roof slope in right background"
+      ],
+      "visibility_limits": "Summer crabapple foliage partially screens middle height of West wall (V0-V1) and V1-V2 return; right side partially framed by street tree and parking sign."
+    },
+    {
+      "id": "VP06_IGIO_2018_AND_2005_NADIR_AERIAL",
+      "source_id": "S07_MULTI_EPOCH_ORTHO",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S07_ortho_multi_epoch_campus_xy_grid.jpg",
+      "capture_date": "2005 and 2018 (leaf-off)",
+      "estimated_pose_campus_m": {
+        "position_xyz": [440.0, 46.0, 1500.0],
+        "heading_deg_cw_from_north": 0.0,
+        "pitch_deg": -90.0,
+        "perspective_type": "overhead true-nadir orthophotos (0.15 m and 0.30 m native, reprojected 0.05 m/px)",
+        "status": "georeferenced via EPSG:3857 / WGS84 to Campus XY"
+      },
+      "faces_and_features_visible": [
+        "Complete roof plan: Sanctuary N-S ridge & prows, 1994 E-W 12:12 ridge & curved valley, SW diagonal prow ridge & valleys, SW & SE flat EPDM roofs with copings, North valley brick chimney, 3 South-slope vents, sidewalks, parking stalls, and curved South limestone planter"
+      ],
+      "visibility_limits": "Nadir view does not resolve vertical wall openings under overhanging eaves."
+    },
+    {
+      "id": "VP07_IGIO_2023_WSW_OFF_NADIR_AERIAL",
+      "source_id": "S07_MULTI_EPOCH_ORTHO",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S07_ortho_multi_epoch_campus_xy_grid.jpg",
+      "capture_date": "2023-02-11 (leaf-off, 0.0762 m native resolution)",
+      "estimated_pose_campus_m": {
+        "description": "High-altitude aerial camera WSW of site with ~12-15 deg off-nadir obliquity exposing West wall (V0-V1) and South wall",
+        "perspective_type": "elevated high-resolution off-nadir orthophoto",
+        "status": "georeferenced via Indiana GIO / Esri citation OBJECTID 1294854"
+      },
+      "faces_and_features_visible": [
+        "West elevation (V0-V1): exposes 3 vertical 2-level window columns and the small NW secondary entrance gable hood near V0 (Y~59.8..61.8 m)",
+        "North alley shadow cast by Sanctuary North prow confirming sharp pointed North peak without a second roof cross"
+      ],
+      "visibility_limits": "East wall (V7-V8) and North wall (V8-V0) face away from off-nadir sensor and lie in winter shadow."
+    },
+    {
+      "id": "VP08_LIDAR_2018_3DEP_CLOUD",
+      "source_id": "S08_LIDAR_2018_3DEP",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S08_lidar_2018_3dep_planes_and_profiles.jpg",
+      "capture_date": "2018-04 (QL2 leaf-off)",
+      "estimated_pose_campus_m": {
+        "description": "Airborne 3D laser point cloud (24,093 returns in clip; EPSG:2968 ftUS + NAVD88 ftUS)",
+        "perspective_type": "3D metric point cloud",
+        "status": "measured"
+      },
+      "faces_and_features_visible": [
+        "All roof ridges, concave/planar slopes, eave heights, SE/SW flat-roof parapet heights, North chimney height (9.47 m), South cross top (20.40 m), South stone planter height (1.15-1.35 m), and N-to-S ground grade"
+      ],
+      "visibility_limits": "~0.5-0.7 m pulse spacing cannot resolve thin mullions or vertical windows beneath eaves."
+    }
+  ]
+}
