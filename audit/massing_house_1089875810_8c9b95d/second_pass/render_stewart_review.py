@@ -379,6 +379,8 @@ def render_review_set(out_dir: str, samples_ext=28, samples_int=28, only_names: 
         ("int_13_f1_piano_console",  ( 6.40,  1.15, 2.20), (10.60,  4.45, 1.70), 24.0),
         ("int_14_bsm_laundry_cubby", ( 7.15, 21.10, -0.75),( 9.20, 17.80, -1.15), 22.0),
         ("int_15_f1_stair_foyer",    ( 4.10, 16.50, 2.20), ( 7.20, 15.20, 2.60), 22.0),
+        ("int_16_f1_kitchen_sink",   ( 7.05, 18.70, 2.35), (11.65, 20.15, 1.65), 22.0),
+        ("int_17_f1_foyer_console",  ( 2.85, 12.60, 2.20), ( 5.35,  6.20, 1.85), 21.0),
     ]
     bpy.ops.wm.open_mainfile(filepath=os.path.abspath(BLEND_PATH))
     scene = bpy.context.scene

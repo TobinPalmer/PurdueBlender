@@ -104,8 +104,8 @@ def gen_rug_blue():
 
 
 def gen_laundry_wall():
-    """Seamless robin's-egg blue textured wall w/ hand-painted teal bubbles (tour_04!)."""
-    W, H = 1024, 512
+    """Seamless 1:1 square robin's-egg blue textured wall w/ round hand-painted teal bubbles (tour_04!)."""
+    W, H = 1024, 1024
     img = Image.new("RGBA", (W, H), (178, 206, 216, 255))
     d = ImageDraw.Draw(img)
     rng = random.Random(42)
@@ -115,13 +115,14 @@ def gen_laundry_wall():
         (68, 134, 144, 255),
         (140, 190, 202, 255),
     ]
-    # Scattered organic soap-bubble clusters across upper 80% of wall (wrapping horizontally!)
+    # Scattered organic round soap-bubble clusters across upper 78% of wall (wrapping horizontally!)
     bubbles = [
-        (78, 92, 28, 0), (118, 142, 42, 1), (168, 108, 18, 2), (205, 290, 26, 1),
-        (292, 178, 46, 3), (344, 128, 22, 0), (430, 96, 34, 0), (412, 262, 32, 2),
-        (518, 206, 28, 2), (590, 138, 44, 3), (658, 98, 20, 0), (684, 274, 29, 1),
-        (762, 188, 42, 2), (824, 118, 26, 1), (912, 168, 40, 0), (968, 108, 22, 2),
-        (860, 282, 24, 0), (142, 340, 20, 3), (540, 330, 18, 1), (975, 256, 20, 3),
+        (82, 140, 44, 0), (138, 224, 62, 1), (206, 165, 28, 2), (242, 460, 38, 1),
+        (338, 290, 68, 3), (402, 198, 34, 0), (496, 152, 50, 0), (474, 425, 48, 2),
+        (588, 338, 42, 2), (668, 218, 64, 3), (742, 150, 30, 0), (765, 442, 44, 1),
+        (850, 305, 62, 2), (918, 185, 38, 1), (976, 280, 56, 0), (42, 340, 34, 2),
+        (930, 465, 36, 0), (168, 565, 32, 3), (596, 555, 28, 1), (860, 595, 30, 3),
+        (368, 540, 26, 0), (692, 608, 24, 2), (108, 425, 28, 1), (288, 168, 26, 2),
     ]
     for (bx, by, br, ci) in bubbles:
         col = palette[ci]
@@ -137,6 +138,129 @@ def gen_laundry_wall():
             c = (max(0, min(255, r + delta)), max(0, min(255, g + delta)), max(0, min(255, b + delta)), 255)
             px[x, y] = c
     img.save(os.path.join(TEX_DIR, "STW_LaundryWall_Tex.png"))
+
+
+def gen_rug_vintage():
+    """Distressed sage-taupe-cream vintage Persian border rug (for 2F NW Sage Study tour_09 & bedrooms!)."""
+    W, H = 1024, 1024
+    img = Image.new("RGBA", (W, H), (212, 206, 194, 255))
+    d = ImageDraw.Draw(img)
+    sage_dk = (74, 98, 82, 255)
+    sage_md = (122, 146, 128, 255)
+    taupe   = (156, 142, 124, 255)
+    cream   = (226, 221, 210, 255)
+    rust    = (146, 94, 74, 255)
+
+    # Triple ornate border
+    d.rectangle([16, 16, W - 16, H - 16], outline=sage_dk, width=26)
+    d.rectangle([54, 54, W - 54, H - 54], outline=taupe, width=16)
+    d.rectangle([82, 82, W - 82, H - 82], outline=sage_dk, width=6)
+    for pos in range(96, W - 95, 56):
+        for (cx, cy) in [(pos, 54), (pos, H - 54), (54, pos), (W - 54, pos)]:
+            d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=sage_md, outline=cream, width=2)
+    # Central Persian diamond medallion + corner spandrels
+    cx, cy = W // 2, H // 2
+    d.polygon([(cx, 200), (W - 200, cy), (cx, H - 200), (200, cy)], fill=sage_md, outline=sage_dk, width=8)
+    d.polygon([(cx, 275), (W - 275, cy), (cx, H - 275), (275, cy)], fill=cream, outline=taupe, width=6)
+    d.polygon([(cx, 355), (W - 355, cy), (cx, H - 355), (355, cy)], fill=rust, outline=sage_dk, width=5)
+    d.ellipse([cx - 72, cy - 72, cx + 72, cy + 72], fill=cream, outline=sage_dk, width=5)
+    d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], fill=sage_dk)
+    # Corner quarter-medallions
+    for (kx, ky) in [(94, 94), (W - 94, 94), (94, H - 94), (W - 94, H - 94)]:
+        d.ellipse([kx - 115, ky - 115, kx + 115, ky + 115], fill=taupe, outline=sage_dk, width=5)
+        d.ellipse([kx - 68, ky - 68, kx + 68, ky + 68], fill=cream, outline=sage_md, width=4)
+    # Re-stamp outer frame clean
+    d.rectangle([0, 0, W - 1, H - 1], outline=cream, width=16)
+    d.rectangle([16, 16, W - 16, H - 16], outline=sage_dk, width=26)
+
+    # Distressed vintage woven grain
+    rng = random.Random(2026)
+    px = img.load()
+    for y in range(0, H, 2):
+        for x in range(0, W, 2):
+            r, g, b, a = px[x, y]
+            wear = rng.randint(-12, 18) + (5 if (x % 6 == 0) else -3)
+            nr, ng, nb = max(0, min(255, r + wear)), max(0, min(255, g + wear)), max(0, min(255, b + wear))
+            px[x, y] = (nr, ng, nb, 255)
+            if x + 1 < W:
+                px[x + 1, y] = (nr, ng, nb, 255)
+    img.save(os.path.join(TEX_DIR, "STW_RugVintage_Tex.png"))
+
+
+def gen_rug_warm_stripe():
+    """Warm cream, terracotta & ochre woven geometric kilim rug (for 2F SW Terracotta Lounge tour_10 & 3F Dormer!)."""
+    W, H = 1024, 1024
+    img = Image.new("RGBA", (W, H), (228, 220, 206, 255))
+    d = ImageDraw.Draw(img)
+    terra = (158, 76, 52, 255)
+    ochre = (196, 148, 76, 255)
+    char  = (68, 64, 62, 255)
+    sand  = (208, 194, 172, 255)
+    cream = (234, 228, 218, 255)
+
+    # Wide woven horizontal kilim bands + diamond chevron accents
+    bands = [
+        (36, 92, terra), (108, 134, char), (154, 198, ochre),
+        (220, 260, sand), (468, 556, terra), (764, 804, sand),
+        (826, 870, ochre), (890, 916, char), (932, 988, terra),
+    ]
+    for (y0, y1, col) in bands:
+        d.rectangle([28, y0, W - 28, y1], fill=col)
+    # Geometric cream & ochre diamond chains across key bands
+    for yc in (64, 512, 960):
+        for xc in range(72, W - 56, 64):
+            d.polygon([(xc, yc - 22), (xc + 24, yc), (xc, yc + 22), (xc - 24, yc)], fill=cream, outline=char, width=2)
+            d.polygon([(xc, yc - 10), (xc + 10, yc), (xc, yc + 10), (xc - 10, yc)], fill=ochre)
+    for yc in (340, 684):
+        for xc in range(92, W - 72, 96):
+            d.polygon([(xc, yc - 34), (xc + 38, yc), (xc, yc + 34), (xc - 38, yc)], fill=sand, outline=terra, width=4)
+            d.polygon([(xc, yc - 16), (xc + 18, yc), (xc, yc + 16), (xc - 18, yc)], fill=ochre)
+    d.rectangle([20, 20, W - 20, H - 20], outline=char, width=10)
+
+    rng = random.Random(3031)
+    px = img.load()
+    for y in range(0, H, 2):
+        for x in range(0, W, 2):
+            r, g, b, a = px[x, y]
+            delta = rng.randint(-9, 9) + (5 if (y % 4 == 0) else -4)
+            nr, ng, nb = max(0, min(255, r + delta)), max(0, min(255, g + delta)), max(0, min(255, b + delta))
+            px[x, y] = (nr, ng, nb, 255)
+            if x + 1 < W:
+                px[x + 1, y] = (nr, ng, nb, 255)
+    img.save(os.path.join(TEX_DIR, "STW_RugWarmStripe_Tex.png"))
+
+
+def gen_rug_neutral():
+    """Subtle woven oatmeal & warm charcoal-slate double-bordered herringbone rug (Basement Chapter & secondary rooms!)."""
+    W, H = 1024, 1024
+    img = Image.new("RGBA", (W, H), (206, 198, 184, 255))
+    d = ImageDraw.Draw(img)
+    slate = (76, 86, 98, 255)
+    taupe = (164, 152, 136, 255)
+    linen = (222, 215, 202, 255)
+
+    # Herringbone subtle diagonal field weave
+    for y in range(72, H - 72, 28):
+        for x in range(72, W - 72, 28):
+            col = linen if ((x // 28 + y // 28) % 2 == 0) else taupe
+            d.line([(x, y), (x + 14, y + 14)], fill=col, width=4)
+            d.line([(x + 14, y + 14), (x + 28, y)], fill=col, width=4)
+    # Clean tailored double border
+    d.rectangle([20, 20, W - 20, H - 20], outline=slate, width=28)
+    d.rectangle([58, 58, W - 58, H - 58], outline=linen, width=10)
+    d.rectangle([74, 74, W - 74, H - 74], outline=slate, width=6)
+
+    rng = random.Random(4049)
+    px = img.load()
+    for y in range(0, H, 2):
+        for x in range(0, W, 2):
+            r, g, b, a = px[x, y]
+            delta = rng.randint(-8, 8)
+            nr, ng, nb = max(0, min(255, r + delta)), max(0, min(255, g + delta)), max(0, min(255, b + delta))
+            px[x, y] = (nr, ng, nb, 255)
+            if x + 1 < W:
+                px[x + 1, y] = (nr, ng, nb, 255)
+    img.save(os.path.join(TEX_DIR, "STW_RugNeutral_Tex.png"))
 
 
 def gen_memories_art():
@@ -236,8 +360,11 @@ def gen_scripture_art():
 
 if __name__ == "__main__":
     gen_rug_blue()
+    gen_rug_vintage()
+    gen_rug_warm_stripe()
+    gen_rug_neutral()
     gen_laundry_wall()
     gen_memories_art()
     gen_calendar_board()
     gen_scripture_art()
-    print("[OK] Generated 5 crisp RGBA textures in", TEX_DIR)
+    print("[OK] Generated 8 crisp RGBA textures in", TEX_DIR)
