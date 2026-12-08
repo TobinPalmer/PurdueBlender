@@ -2,7 +2,9 @@
 
 Updated 2026-12-08 01:25Z. Modeler conversation a13ac93f-37d1-4e5b-b2b7-fd857a1ca218. Mode: exterior and interior. Target 10/10 both; acceptance 9.5/9.5 plus a confirmation review (brief 1.1).
 
-## Paused 2026-12-08 01:25Z (coordinator: halve running agents)
+## Paused 2026-12-08 01:25Z (coordinator: halve running agents); resumed 02:23Z
+
+- Resumed 02:23Z (coordinator UNPAUSE; the building is listed as blocked on facade photo evidence: keep improving with the evidence held and document the gap). The r01 reviewer was messaged to resume and re-queue its killed render; r02d was re-queued as task-2922 (queue position 15 of 15). Research leads are asleep: any RESEARCH REQUEST also needs `RR-PENDING knoy_hall <n>` to the coordinator.
 
 - Stopped at a safe point. Last modeler commits: 08e90d57 (batch F builder, valid: py_compile, `--selftest`, dry run dry4 exit 0) and 956ba9bd (Liu L1 zoom/profile tools). Builder unchanged since 08e90d57.
 - Killed: iteration job r02d (task-2791). It was still waiting for a slot (queue position 12 of 24) and never started, so there are no partial outputs (`cache/knoy_hall/iter/r02d/` holds only run.txt).
