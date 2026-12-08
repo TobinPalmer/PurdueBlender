@@ -1,0 +1,82 @@
+{
+  "asset_id": "frieda_parker_hall",
+  "asset_sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+  "scene_name": "Building_frieda_parker_hall",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 666,
+  "mesh_objects": 542,
+  "light_objects": 123,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 58,
+  "packed_images": [
+    "tex_cfa_menu.png",
+    "tex_cfa_sign.png",
+    "tex_floor_directory.png",
+    "tex_jm_menu.png",
+    "tex_jm_sign.png",
+    "tex_lobby_desk_sign.png",
+    "tex_lobby_tile.png",
+    "tex_monument_sign.png",
+    "tex_tv_purdue_arch.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 376670,
+  "total_faces": 296668,
+  "bounds_min": [
+    -35.46,
+    -49.692,
+    -0.24
+  ],
+  "bounds_max": [
+    27.4,
+    49.702,
+    25.28
+  ],
+  "dimensions": [
+    62.86,
+    99.394,
+    25.52
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 2266,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_shaders_nodes": {
+    "FPH_Glass_Arch": [
+      "BSDF_GLOSSY",
+      "BSDF_TRANSPARENT",
+      "LAYER_WEIGHT",
+      "LIGHT_PATH",
+      "MAP_RANGE",
+      "MIX_SHADER",
+      "OUTPUT_MATERIAL"
+    ],
+    "FPH_Glass_Clear": [
+      "BSDF_GLOSSY",
+      "BSDF_TRANSPARENT",
+      "LAYER_WEIGHT",
+      "LIGHT_PATH",
+      "MAP_RANGE",
+      "MIX_SHADER",
+      "OUTPUT_MATERIAL"
+    ],
+    "FPH_Shower_Tile": [
+      "BSDF_PRINCIPLED",
+      "BUMP",
+      "MIX",
+      "OUTPUT_MATERIAL",
+      "TEX_COORD",
+      "TEX_NOISE"
+    ]
+  }
+}
