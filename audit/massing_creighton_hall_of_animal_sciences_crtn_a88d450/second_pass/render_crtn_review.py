@@ -88,7 +88,7 @@ def run_geometry_audit():
 
     bad_lights = [
         o.name for o in light_objs
-        if o.visible_camera or o.visible_shadow or o.visible_transmission
+        if o.visible_camera or o.visible_glossy or o.visible_shadow or o.visible_transmission
     ]
     unpacked_imgs = [im.name for im in bpy.data.images if not im.packed_file and im.filepath]
 
@@ -262,7 +262,7 @@ def setup_cycles(scene, samples=16, res_x=800, res_y=520):
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.view_settings.look = "None"
     scene.view_settings.exposure = 0.0
 
     # Clean Nishita Daylight Sky (pure daylight for exterior; soft ambient daylight outside windows for interior!)
@@ -377,9 +377,18 @@ VIEWS = [
     ("19_int_restroom_ada",     (  0.6, -11.5,  1.7), (  3.8,  -2.0,  1.4), 22.0, "int", 160.0, 0.7),
     ("20_int_glazed_stairwell", ( 44.5, -13.2,  2.4), ( 43.4,  -3.0,  4.8), 22.0, "int", 110.0, 0.6),
     # --- 3 Horizontal Floor-Plan Cutaways ---
-    ("21_cutaway_L1",           (  0.0,   0.0, 88.0), (  0.0,   0.0,  1.5), 35.0, "cut", 140.0, 0.4),
-    ("22_cutaway_L2",           (  0.0,   0.0, 88.0), (  0.0,   0.0,  6.5), 35.0, "cut", 140.0, 0.4),
-    ("23_cutaway_L3",           (  0.0,   0.0, 88.0), (  0.0,   0.0, 11.5), 35.0, "cut", 140.0, 0.4),
+    ("21_cutaway_L1",           (  0.0,   0.0, 88.0), (  0.0,   0.0,  1.5), 35.0, "cut", 140.0, 0.0),
+    ("22_cutaway_L2",           (  0.0,   0.0, 88.0), (  0.0,   0.0,  6.5), 35.0, "cut", 140.0, 0.0),
+    ("23_cutaway_L3",           (  0.0,   0.0, 88.0), (  0.0,   0.0, 11.5), 35.0, "cut", 140.0, 0.0),
+    # --- 8 Exact @verifier-3 review_r01 Probe Re-Checks (strict neutral AgX exposure=0.0!) ---
+    ("ext_p01_north_atrium_sign_close",   ( -6.0,  32.0,  4.0), ( -6.0,  15.5,  6.2), 28.0, "ext", 165.0, 0.0),
+    ("ext_p02_west_tower_entry_close",    (-66.0,   4.0,  3.5), (-45.0,  -3.5,  5.5), 28.0, "ext", 240.0, 0.0),
+    ("ext_p03_south_connector_sunshades", ( -8.0, -40.0,  5.5), ( -5.0, -14.5,  6.5), 28.0, "ext", 325.0, 0.0),
+    ("int_p01_atrium_stair_and_plaque",   (  5.5,  14.2,  1.8), (  9.5,   6.0,  2.6), 21.0, "int", 160.0, 0.0),
+    ("int_p02_l1_restroom_stalls_reverse",(  3.2,  -3.5,  1.7), (  3.2, -13.5,  1.4), 21.0, "int", 160.0, 0.0),
+    ("int_p03_l1_se_conf_and_admin",      ( 15.5,  -4.5,  1.8), ( 26.5, -10.5,  1.5), 22.0, "int", 140.0, 0.0),
+    ("int_p04_l1_elevator_and_connector", ( -6.5,  -2.5,  1.8), ( -6.5, -15.5,  1.7), 22.0, "int", 160.0, 0.0),
+    ("int_p05_l2_wet_lab_sink_close",     ( 23.0, -11.5,  6.7), ( 18.0,  -8.0,  6.1), 24.0, "int", 160.0, 0.0),
 ]
 CUT_ZS = {"21_cutaway_L1": 3.20, "22_cutaway_L2": 8.10, "23_cutaway_L3": 13.00}
 
@@ -388,7 +397,7 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     skip_audit = "--skip-audit" in argv
     only_arg = None
-    out_dir = Path("audit/massing_creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/revision_r01/renders")
+    out_dir = Path("audit/massing_creighton_hall_of_animal_sciences_crtn_a88d450/second_pass/revision_r02/renders")
     for i, a in enumerate(argv):
         if a == "--only" and i + 1 < len(argv):
             only_arg = argv[i + 1]
@@ -433,8 +442,8 @@ def main():
         if wanted is not None and vname not in wanted:
             continue
         sky.sun_rotation = math.radians(sun_az)
-        bg.inputs["Strength"].default_value = 0.22 if mode != "int" else 0.14
-        scene.view_settings.exposure = exp - (0.15 if mode == "ext" else 0.35)
+        bg.inputs["Strength"].default_value = 0.16 if mode != "int" else 0.12
+        scene.view_settings.exposure = 0.0
         cut_objs = []
         if mode == "cut":
             cut_objs = make_bisected_cutaway(CUT_ZS[vname])
