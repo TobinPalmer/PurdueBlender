@@ -1,0 +1,101 @@
+{
+  "building_id": "massing_house_301840869_1b80ace",
+  "building_name": "Sigma Kappa Sorority \u2014 Phi Chapter (427 N. Russell St.)",
+  "gis_fid": 780,
+  "bldg_abbr": "SOSK",
+  "address": "427 N. Russell Street, West Lafayette, IN 47906",
+  "source_count": 13,
+  "sources": [
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/esri_z20_stitched.jpg",
+      "provider": "Esri World Imagery z20 (3x3 stitched 768x768)",
+      "description": "Leaf-off aerial showing exact T/L-shaped charcoal-shingle roof, 6 North dormers, 4 East dormers, South shed dormer, 2F SW rooftop sun deck, East/North walkways & brick retaining walls",
+      "bytes": 135198,
+      "sha256": "9c0e0937e9b14d01ba66ec1295c2073c24098b6d3d095d2408cc9edb0194254f"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/esri_z20_fid780_overlay.jpg",
+      "provider": "Esri World Imagery z20 + Purdue GIS FID 780 overlay",
+      "description": "Exact 21-vertex Purdue GIS FID 780 ring (623.97 m2) registered 1:1 over leaf-off aerial",
+      "bytes": 140673,
+      "sha256": "2122428d9ad3dff5b1d8602def1db189c31dbb9d7d01461b5a6d9798acf7c856"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+      "description": "Measured heights: main eave 7.0 m, North/East ridges 11.20-11.25 m, South ridge 11.35 m, East portico cornice 7.5 m, North portico cornice 7.0 m, SW sun deck roof 4.3-4.8 m, 3 chimneys 12.1-12.6 m",
+      "bytes": 6117,
+      "sha256": "9196f35994ae4d7a3c8da95efba5f37a4ad4a143dc4ff201bc35a4ab4d059153"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_01_e_front_center.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "Straight-on East N. Russell St. front: twin flanking red-brick gables, central 2-story 4-column white pedimented portico w/ bronze '\u03a3 \u039a' letters, 4 white gabled dormers, white-shuttered windows, front entry door w/ fanlight/sidelights, porch benches & brick chimney w/ triangular crest",
+      "bytes": 188483,
+      "sha256": "583753c3a6b85b67e6bba32c1548417805f8731103f4a64642a550d77ea4fcfd"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_02_e_front_north.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "NE angle from N. Russell St. showing NE red-brick gable w/ monumental chimney, lavender 'SIG KAP' wooden sorority lawn bench, NE brick entry piers & East portico",
+      "bytes": 290472,
+      "sha256": "e4dcc39e7d79478f066ee066709fc45f9560b37696e14fed15798c287cfe6196"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_03_e_front_south.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "SE angle from N. Russell St. showing South wing East gable (3 bays white-shuttered 1F/2F + 2 attic windows), South shed dormer, South red-brick stair wing w/ entry canopy, low brick retaining wall & boxwood hedges",
+      "bytes": 166116,
+      "sha256": "7f24cce7581f40454ecee36cdba276bb6712ebdee8059bce24e223b48211a0da"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_04_ne_oblique.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "NE oblique showing North facade w/ second 2-story 4-column white portico, 6 North white gabled dormers, white-shuttered windows & low red-brick North courtyard wall",
+      "bytes": 212664,
+      "sha256": "a87da81b51803e7b2a00c98d36033c02f3e39e9631f15913ea364984c2119cb9"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_05_se_oblique.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "SE oblique showing South elevation shed dormer, projecting South 3-story brick bay w/ shingled side-entry hood & white door, basement hoppers & East front facade",
+      "bytes": 171761,
+      "sha256": "d7b82db7ea9d351ee0858f269a249714bafc66acb1910d6edd961a77378a4072"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_06_s_oblique_far.jpg",
+      "provider": "Google Street View (2026-04 leaf-off)",
+      "description": "South far oblique corroborating South wing shed dormer, South stair wing white door & canopy, South-West chimney rising behind ridge & full East front",
+      "bytes": 195822,
+      "sha256": "60f464fdd377e5abce05fb4efb37a6d92784990cd081bc0e261cde28439ae397"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_07_w_rear_center.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "Straight-on West rear courtyard showing 1-story brick SW extension topped by elevated 2F sun deck w/ gray parapet & white balustrade, West double rear doors w/ white-railed stair & South-Wing West gable w/ central chimney",
+      "bytes": 116861,
+      "sha256": "3e9f872876af634fc57b239226a29124723f82c5b8d90259db57bdfb63d3d0d6"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_08_nw_rear_oblique.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "NW rear oblique showing West gable of North wing w/ monumental chimney, rear service porch hood & North white-shuttered windows",
+      "bytes": 125192,
+      "sha256": "f3f5124a45c56f43369009edea13bc5ac22e8849e26482524c439630c17230d0"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_09_sw_rear_oblique.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "SW rear oblique showing full West gable of South wing w/ tapered central chimney (12.6 m), 1-story SW brick sun-deck wing w/ white balustrade, rear stairs, West white shed dormer & North wing South roof dormers",
+      "bytes": 112857,
+      "sha256": "87a8d5c753e9e3455a0b4c3083eab5a9a1cded52f1808bd32ef68682f0ac1e8d"
+    },
+    {
+      "file": "audit/massing_house_301840869_1b80ace/second_pass/sources/sv_10_nw_far_north.jpg",
+      "provider": "Google Street View (2009-06)",
+      "description": "NW far context view along West service lot corroborating NW facade brick & white shutters",
+      "bytes": 131669,
+      "sha256": "093360c0deae7d11c133dfa31ae4c387c09185a636d51bd677cb112df87521f9"
+    }
+  ]
+}
