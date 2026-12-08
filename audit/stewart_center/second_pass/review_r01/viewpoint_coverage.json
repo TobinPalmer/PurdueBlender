@@ -5,20 +5,30 @@
  "sources_dir": "audit/stewart_center/second_pass/sources/",
  "reviewer_searches": [
   {
-   "query": "Wikimedia Commons Stewart Center Purdue exterior",
+   "query": "Stewart Center Purdue University exterior photo Wikimedia Commons",
    "result": "nothing usable beyond the indexed references"
   },
   {
-   "query": "Stewart Center Purdue north loading dock / north side",
-   "result": "nothing usable; north yard stays plan/ortho/LiDAR-only"
+   "query": "\"Stewart Center\" Purdue north side loading dock photo",
+   "result": "nothing usable; the north service yard stays plan/ortho/LiDAR-only"
   }
+ ],
+ "reviewer_inspected": [
+  "pmu_stewart_1_se_drone (frames, spandrels, SE pavilion)",
+  "pulibraries_150_south_1982 + pavilions crop",
+  "pced_stew_clean (west setback, foyer)",
+  "pced_academy_park_stew_ne (NE north end)",
+  "ea_1332, ea_1348, ea_1324, ea_1336, ea_1335",
+  "pmu_plan_first/second/third",
+  "interior photos named per space"
  ],
  "faces": {
   "south": {
    "refs": {
-    "ea_1332": "S (near-orthographic elevation, 1950s)",
-    "pmu_stewart_1_se_drone": "S (modern drone: SE pavilion, main bays, east section)",
-    "pulibraries_150_south_1982": "S (elevated, SW pavilion + main bays)",
+    "ea_1332": "S (near-orthographic elevation, 1950s B&W)",
+    "pmu_stewart_1_se_drone": "S (modern colour drone: SE pavilion, main bays, east section; frame and spandrel colours)",
+    "pulibraries_150_south_1982": "S (elevated, both pavilions + main bays)",
+    "pulibraries_150_pavilions_crop": "S (1:1 crop of both pavilions: doors, transoms, spandrels, 2-light uppers, 2-2-2 3F)",
     "ea_1348": "P (aerial SE)",
     "ea_1328": "P (west half 1958)",
     "ea_1339": "P",
@@ -30,7 +40,7 @@
    },
    "covered": true,
    "gaps": [
-    "Dossier and photographs disagree on the pavilion 3F light counts (dossier SW 3-3-3 / SE 2-3-2; pulibraries_150_south_1982 and pmu_stewart_1_se_drone show 2-light windows in both pavilions). Reviewer follows the photographs; deduction kept small."
+    "None that reduce points. Dossier README and photographs now agree on the pavilions (2-2-2 3F, doors + 2-light transom + light-grey ribbed spandrel + 2-light uppers) and on the off-white frames with reddish-brown ribbed main/east spandrels. viewpoint_log.json still describes 'dark charcoal' spandrels and 'dark' doors for pmu_stewart_1_se_drone; the reviewer inspected the photograph and it agrees with the README, so the README and photograph are used."
    ]
   },
   "west": {
@@ -44,70 +54,76 @@
     "ea_1331": "P (lamp pylon)",
     "ea_1327": "P (west wing, relief)",
     "ea_1338": "P (west wing, relief)",
-    "ea_1335": "P (distant)",
+    "ea_1335": "P (distant; X -43.4 3F window)",
     "ea_1329": "P",
     "ea_1334": "P",
     "ea_2770_aerial_2005": "P (very distant)",
     "pmu_plan_first": "D",
-    "pmu_plan_third": "D"
+    "pmu_plan_third": "D",
+    "lidar2017": "D (setback step at Y -27.2..-28.0)"
    },
    "covered": true,
    "gaps": [
-    "Main-block west setback wall (X -57.3) 3F windows: dossier says 5 windows `1 + gap + 4`; pced_stew_clean shows 3 evenly spaced 3-light windows north of a long blank stretch; pmu_plan_third (low resolution) suggests evenly spaced marks between two corner stairs. Contradictory coverage, so only a small deduction is supported."
+    "None that reduce points. The main-block setback (X -57.5) now has consistent evidence: pced_stew_clean shows three 3-light windows with blank brick at both ends, and the refined dossier (pmu_plan_third) gives exactly 3 at Y -2.6, -9.8, -17.2 plus 1 on X -43.4 at Y -29.8 (ea_1335)."
    ]
   },
   "north": {
    "refs": {
-    "academy_park_north_2017": "S (NE block north end only)",
+    "pced_academy_park_stew_ne": "S (modern colour ground view + 1:1 inset of the NE block north end: limestone ground storey, 2 pairs of white double doors, steps, ramp, no porch)",
     "indiana_ortho_2023_leafoff": "D (nadir, 2023)",
-    "indiana_ortho_2018_leafoff": "D (nadir, 2018)",
+    "indiana_ortho_2018_leafoff": "D (nadir, 2018; trucks at the dock)",
     "esri_world_imagery_z20": "D",
-    "lidar2017": "D",
+    "lidar2017": "D (NE L-bump <= 1.2 m; dock roof 5.1 m)",
     "pmu_plan_first": "D",
     "pmu_plan_second": "D",
     "pmu_plan_third": "D",
     "pced_stew_clean": "P (fly tower, Loeb NW corner)",
     "wm_hawkins_se_oblique": "P (roofs)",
-    "ea_1945": "D (1958 attic plan)"
+    "ea_1945": "D (1958 attic plan)",
+    "ea_lib_1904": "P (1913 library, historic)"
    },
    "covered": "partial",
+   "purged": "academy_park_north_2017 was removed by the researcher (heading 120 deg ESE showed PMU's NW entrance, not Stewart); the reviewer does not use it.",
    "gaps": [
-    "No frontal ground photograph of the north service yard (Loeb north wall, fly-tower north wall, main north walls at Y 14.2 and 8.2, loading dock). Window/door counts there rest on plans, two leaf-off orthophotos and LiDAR, so the deductions for those walls are moderated (about half weight)."
+    "No frontal ground photograph of the west/central north service yard (Loeb north wall, fly-tower north wall, main north walls at Y 14.2 and 7.5, scene shop, loading dock). Opening counts there rest on plans, two leaf-off orthophotos and LiDAR, so the deductions for those walls are moderated (about half weight)."
    ]
   },
   "east": {
    "refs": {
     "pmu_stewart_1_se_drone": "S (south-wing east end, ADA ramp)",
-    "oep_stew_1f_se_aed_plan": "D (1H15 4 leaves, east window)",
-    "academy_park_north_2017": "P (NE wing east face, oblique)",
+    "oep_stew_1f_se_aed_plan": "D (1H15 4 leaves, storage window)",
+    "pced_academy_park_stew_ne": "P (NE block, 1913 style, white sashes; oblique)",
     "ea_lib_1932": "P (1913 front, historic)",
+    "ea_lib_1904": "P (1913 west gable twin)",
     "ea_lib_780_plan_1913": "D (1913 bays)",
     "ea_lib_777": "P",
     "ea_lib_774": "P",
     "ea_lib_1902_stacks_1933": "P",
     "wm_hawkins_se_oblique": "P (far)",
     "ea_1348": "P (east end, far)",
+    "pmu_plan_first": "D",
     "indiana_ortho_2023_leafoff": "D"
    },
    "covered": "partial",
    "gaps": [
-    "No modern frontal photograph of the NE (1913) block east face; bay counts rest on the 1913 plan, historic photographs and the dossier, so that deduction is moderated."
+    "No modern frontal photograph of the NE (1913) block east face; bay counts and the south end pavilion trim rest on the 1913 plan, historic photographs and the dossier's symmetry argument, so that deduction is moderated."
    ]
   },
   "roof": {
    "refs": {
     "lidar2017": "D (heights)",
-    "indiana_ortho_2023_leafoff": "S (nadir: skylight, dormers, RTUs)",
+    "indiana_ortho_2023_leafoff": "S (nadir: skylight, 13 dormers, RTUs)",
     "indiana_ortho_2018_leafoff": "S",
     "esri_world_imagery_z20": "S",
     "wm_hawkins_se_oblique": "S (oblique roofs, dormers)",
-    "ea_1348": "P",
+    "ea_1348": "P (domed ventilators)",
     "pced_stew_clean": "S (Loeb ballast deck, hip bands, fly tower)",
+    "pulibraries_150_south_1982": "P (penthouse, stack)",
     "ea_1945": "D"
    },
    "covered": true,
    "gaps": [
-    "Tall exhaust stack: historic photographs show it, modern ones do not clearly show it, so its absence is not deducted."
+    "Tall exhaust stack: historic photographs show it, wm_hawkins_se_oblique (2019) does not clearly show it, so neither its presence nor absence is deducted."
    ]
   }
  },
@@ -134,7 +150,7 @@
    ],
    "covered": true
   },
-  "Loeb lobby 1H10 / upper lobby 2H10": {
+  "Loeb lobby 1H10 / upper lobby 2H10 (+5.2, three curved overlooks, NW/SW dog-leg stairs)": {
    "refs": [
     "ea_1355 (P, historic)",
     "conv_loeb_front_seats_2015 (S)",
@@ -173,10 +189,11 @@
    ],
    "covered": true
   },
-  "4F Archives 462": {
+  "4F Archives 462 (+12.6)": {
    "refs": [
     "libblog_hsse_asc_sheet (S)",
-    "hsse_3d_map_2021 (D)"
+    "hsse_3d_map_2021 (D)",
+    "ea_1945 (D, attic plan)"
    ],
    "covered": true
   },
@@ -217,7 +234,7 @@
    ],
    "covered": true
   },
-  "Theatre (1F, NE block)": {
+  "Theatre (1F, NE block; faces west)": {
    "refs": [
     "wa_theater (S)",
     "wa_theater_preevent (S)",
@@ -233,18 +250,19 @@
    ],
    "covered": true
   },
-  "Meeting rooms 2xx / 3xx, 278, 279": {
+  "Meeting rooms 2xx / 3xx, double-height 278 / 279": {
    "refs": [
     "pmu_plan_second (D)",
     "pmu_plan_third (D)"
    ],
    "covered": "plans only (finishes are estimates; no deduction for plausible labelled estimates)"
   },
-  "South pavilion 2F rooms 226 / 206": {
+  "South pavilion 2F rooms 226 / 206 (+5.2 slabs)": {
    "refs": [
-    "pmu_plan_second (D)"
+    "pmu_plan_second (D)",
+    "pulibraries_150_pavilions_crop (P, spandrel hides the slab)"
    ],
-   "covered": "plan only"
+   "covered": "plan + exterior photo"
   },
   "Ground (-3.0) and Basement (-7.0)": {
    "refs": [
@@ -256,8 +274,6 @@
  },
  "point_reductions_from_gaps": [
   "North service-yard walls: deductions moderated to about half weight (no frontal photograph).",
-  "NE block east face: deduction moderated (historic/plan evidence only).",
-  "Main-block west setback 3F rhythm: contradictory references; small deduction only.",
-  "Pavilion 3F light counts: dossier contradicts photographs; reviewer follows photographs, small deduction."
+  "NE block east face: deduction moderated (historic/plan evidence only)."
  ]
 }

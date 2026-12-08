@@ -1,43 +1,44 @@
 # Stewart Center r01 - window and opening counts (reviewer)
 
-Model counts: the reviewer's own BVH facade scan of the cache copy (0.05 m steps at 22 heights; glass = `Stewart2_Glass`) checked against the reviewer's renders. Reference counts: the sources named per row (photographs win over the dossier where they disagree).
+Model counts: the reviewer's own BVH facade scan of the cache copy (0.05 m steps at 22 heights; glass = `Stewart2_Glass`) checked against the reviewer's own renders. Reference counts: the sources named per row (photographs win over dossier text where they disagree; dossier = README refined 2026-12-07 14:49).
 
 | Facade | Section | Floor | Reference | Model | Match | Sources | Render |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S | Fowler block X -74..-43.4 | 1F-3F | 0 windows; 3 blank panels between 4 limestone pilasters; 1 out-swinging double (solid) service door at X ~-67.5 | 0 windows; single 1.0 m glazed door X -67.5..-66.5 | windows yes / door no | ea_1332, ea_1328, oep_stew_130a_aed_plan | elev_s_w, sp south |
-| S | SW pavilion X -40.1..-31.8 | 1F | 3 bays, 3 pairs of double doors (6 leaves), 2-column glazing | 3 bays, each 3 lights (0.7 m) over a door panel | bays yes / mullions no | pulibraries_150_south_1982, oep_stew_130a_aed_plan | elev_s_w, match_pulibraries_150_south_1982 |
-| S | SW pavilion | 2F | 3 bays, 2-column upper glazing | 3 bays, 3 lights each | bays yes / mullions no | pulibraries_150_south_1982 | elev_s_w |
-| S | SW pavilion | 3F | 3 windows, 2-light (dossier says 3-3-3) | 3 windows, 3-light (2.0 m) | count yes / lights no | pulibraries_150_south_1982 (photo wins over dossier) | elev_s_w |
-| S | Main section X -26.9..23.85 | 1F | 8 bays, 4-light | 8 bays, 4-light (4.2 m, 6.65 m pitch) | yes | ea_1332, ea_1348, pmu_stewart_1_se_drone | elev_s_w, elev_s_e |
-| S | Main section | 2F | 8 bays, 4-light with upper transom bar | 8 bays, 4-light | yes | ea_1332, pmu_stewart_1_se_drone | elev_s_w, elev_s_e |
-| S | Main section | 3F | 8 windows, 3-light | 8 windows, 3-light (3.0 m) | yes | ea_1332, pmu_stewart_1_se_drone | elev_s_w, elev_s_e |
-| S | SE pavilion X 28.65..36.95 | 1F | 3 bays, 3 pairs of double doors (6 leaves), 2-column glazing | 3 bays, 3 lights each over a door panel | bays yes / mullions no | pmu_stewart_1_se_drone, oep_stew_1f_se_aed_plan | elev_s_e, match_pmu_stewart_1_se_drone |
-| S | SE pavilion | 2F | 3 bays, 2-column upper glazing over a grille band | 3 bays, 3 lights each | bays yes / mullions no | pmu_stewart_1_se_drone | elev_s_e |
-| S | SE pavilion | 3F | 3 windows, 2-light (photo 2-2-2; dossier 2-3-2) | 3 windows, 3-light | count yes / lights no | pmu_stewart_1_se_drone | elev_s_e |
-| S | East section X 41.3..58.7 | 1F/2F/3F | 3 bays per floor (4-light 1F/2F, 3-light 3F) | 3 / 3 / 3 | yes | ea_1332, pmu_stewart_1_se_drone | elev_s_e |
-| W | Loeb block west face Y 10..37 | 1F | wide glazed lobby entrance in a limestone frame | glazing Y 17.1..26.9 (7 lights, doors) | yes | ea_1336, ea_1323, pced_stew_clean | match_ea_1336, elev_w |
-| W | Loeb block west face | 3F | 6 small square windows | 6 (Y 14.5..29.5 at 3.0 m) | yes | ea_1336, ea_1323, pced_stew_clean | match_ea_1336 |
-| W | West Foyer Y -8..3 | 1F-2F | 3 tall limestone-framed bays, 4-column glazing, grille band, doors | 3 bays, 4-column upper glazing, doors | yes | ea_1324, pced_stew_clean | match_ea_1324 |
-| W | Pier windows flanking the Foyer | 1F | 3 south + 2 north small windows | 3 (Y -11.4, -10.1, -8.8) + 2 (Y 4.0, 5.4) | yes | pced_stew_clean, ea_1338 | match_pced_stew_clean |
-| W | West wing X -70.6, Y -45..-10 | 1F-2F | 0 windows, limestone relief panel at Y ~-37.5 | 0 windows; relief see review | yes | ea_1327, ea_1338 | elev_w |
-| W | Main-block west setback X -57.3 | 3F | 5 three-light (dossier: Y +4.0 | blank | -11.4, -17.0, -22.6, -28.2); pced_stew_clean shows 3 evenly spaced then blank | 5 three-light evenly at 6 m (Y 0, -6, -12, -18, -24) | count yes (dossier) / rhythm no | pced_stew_clean, pmu_plan_third, dossier | match_pced_stew_clean |
-| E | South-wing east face X 60.2 | 1F/2F/3F | 3 bays per floor | 3 / 3 / 3 (Y -43.6, -39.9, -36.2) | yes | pmu_stewart_1_se_drone, oep_stew_1f_se_aed_plan | elev_e |
-| E | East entrance 1H15 Y ~-29.2 | 1F | 2 pairs of double doors (4 leaves) | 1 pair (2 leaves, Y -30.3..-28.1) | no | oep_stew_1f_se_aed_plan | elev_e |
-| E | Storage 101 window Y ~-21.7 | 1F/2F/3F | 1 per floor | 1 / 1 / 1 (Y -23.0..-20.4) | yes | oep_stew_1f_se_aed_plan, dossier | elev_e |
-| E | NE block south 1913 front Y -19..-2.6 | 1F/2F | 3 bays per floor (Y -4.2, -10.2 infilled arched doorway, -16.2) | 4 per floor (Y -16.8, -12.4, -8.0, -4.2) | no | ea_lib_1932, ea_lib_780_plan_1913, dossier | elev_e |
-| E | NE block neck Y -2.6..9 | 1F/2F | 2 per floor (Y 0.8, 5.8) | 3 per floor (Y 0.3, 3.4, 6.5) | no | ea_lib_780_plan_1913, dossier | elev_e |
-| E | NE block north wing Y 9..31.8 | 1F/2F | 5 per floor | 5 per floor | yes | academy_park_north_2017, dossier | elev_e |
-| N | Loeb north wall Y 37.25 | 1F | 3 doors (X -63.2, -59.5, -41.5), no windows | 2 doors (X -70.0, -42.5) | no | pmu_plan_first, indiana_ortho_2023_leafoff | elev_n |
-| N | Loeb north wall | 3F | 0 windows | 3 small windows (X -62, -56, -50), blind (dark oak 0.28 m behind) | no | pmu_plan_third, indiana_ortho_2023_leafoff | elev_n |
-| N | Fly-tower north wall Y 42.06 | all | blank brick, turf to the wall (no door) | 3.8 m service door X -33.5..-29.7 + 2 small windows (X -36.6, -26.6) + concrete pad | no | indiana_ortho_2018_leafoff, indiana_ortho_2023_leafoff, pmu_plan_first | elev_n |
-| N | Main north wall Y ~14.2 (model Y 15.1) | 2F | 6 (X -12.5, -8.5, -0.5, 2.8, 6.2, 9.5) | 3 (X -8, 0, 8) | no | pmu_plan_second, dossier | elev_n, glass_rv_north |
-| N | Main north wall Y ~14.2 | 3F | 4 (X -11.0, -0.5, 2.8, 6.2) | 3 (X -8, 0, 8) | no | pmu_plan_third, dossier | elev_n |
-| N | Scene-shop wall Y ~8.2 (model Y 7.5) | 3F | 7 small windows X -37..-16.5 (at least 3 in the visible zone X -24..-16) | 0 | no | pmu_plan_third, dossier | elev_n |
-| N | Scene-shop north door | 1F | 1 door ~1.8 m at X ~-17.8 | 1 door 3.8 m (X -21.2..-17.4) | count yes / width no | pmu_plan_first | elev_n |
-| N | Loading dock | 1F | dock doors on the Y 14.2 wall | 3 doors on a Y 20.3 wall | uncertain | indiana_ortho_2018_leafoff, pmu_plan_first | glass_rv_north |
-| N | Stacks wing north Y 31.46 | 1F/2F | 3 bays (X 16.0, 19.7, 23.4) | 3 / 3 | yes | indiana_ortho_2023_leafoff, dossier | elev_n |
-| N | Recess window X 28.4 | 1F | 1 | 1 | yes | dossier | elev_n |
-| N | North entrance (NE block) | 1F | 1H08 vestibule in the recess (X ~33.5, Y ~30.25) with curved red awning + open concrete ADA ramp with pipe rails | enclosed limestone porch with tile roof X 30.15..41.8, glazed double door + 3 windows; no awning | no | academy_park_north_2017, indiana_ortho_2023_leafoff, lidar2017 | match_academy_park_north_2017 |
-| N | NE wing north face Y 31.56 | 1F/2F | 3 bays (X 39.2, 44.0, 48.5) | 2 visible (X 43.9, 47.6); the X 39.2 bay is behind the porch | no | academy_park_north_2017, dossier | match_academy_park_north_2017 |
+| S | Fowler block X -74..-43.4 | 1F-3F | 0 windows; 3 blank panels between 4 limestone pilasters; 1 out-swinging solid double service door (~1.8 m) at X ~-67.5 | 0 windows; a single 1.0 m glazed door X -67.5..-66.5 | windows yes / door no | ea_1332, ea_1328, oep_stew_130a_aed_plan, README 4.1 | elev_s_w, sp south |
+| S | SW pavilion 1H17 X -40.5..-31.4 | 1F | 3 bays; per bay 1 pair of light-framed glazed double doors (1.1-3.1) + 2-light transom (3.2-4.4) | 3 bays; per bay 3 lights (0.7 m) over a door panel, dark bronze band at z 3-4, no transom | bays yes / leaves and lights no | pulibraries_150_pavilions_crop, pulibraries_150_south_1982, oep_stew_130a_aed_plan | elev_s_w, match_pulibraries_150_south_1982 |
+| S | SW pavilion | 2F | light-grey ribbed spandrel 4.4-6.0 + 2-light upper glazing 6.0-8.1 per bay | limestone band 4.0-4.6 + 3-light glazing 4.6-8.0 per bay | bays yes / lights and spandrel no | pulibraries_150_pavilions_crop | elev_s_w |
+| S | SW pavilion | 3F | 3 windows, 2-light each (2-2-2) | 3 windows, 3-light (2.0 m) | count yes / lights no | pulibraries_150_pavilions_crop, ea_1328 | elev_s_w |
+| S | Main section X -28.5..25.1 | 1F | 8 bays, 4 undivided lights (1.7-4.1) | 8 bays, 4 lights (4.2 m, 6.65 m pitch) | yes | ea_1332, ea_1348, pmu_stewart_1_se_drone | elev_s_w, elev_s_e |
+| S | Main section | 2F | 8 bays, 4 undivided lights (6.0-8.1) above a reddish-brown ribbed spandrel | 8 bays, 4 lights above a charcoal spandrel | count yes / spandrel colour no | pmu_stewart_1_se_drone, ea_1332 | elev_s_w, elev_s_e, match_pmu_stewart_1_se_drone |
+| S | Main section | 3F | 8 windows, 3-light (3.2 m) | 8 windows, 3-light (3.0 m) | yes | ea_1332, pmu_stewart_1_se_drone | elev_s_w, elev_s_e |
+| S | SE pavilion 1H16 X 28.5..37.1 | 1F | 3 bays; per bay 1 pair of glazed double doors (1.1-3.1) + 2-light transom (3.2-4.4) | 3 bays; per bay 3 lights over a door panel, bronze band, no transom | bays yes / leaves and lights no | pmu_stewart_1_se_drone, pulibraries_150_pavilions_crop, oep_stew_1f_se_aed_plan | elev_s_e, match_pmu_stewart_1_se_drone |
+| S | SE pavilion | 2F | light-grey ribbed spandrel 4.4-6.0 + 2-light upper glazing 6.0-8.1 | limestone band + 3-light glazing | bays yes / lights and spandrel no | pmu_stewart_1_se_drone | elev_s_e, match_pmu_stewart_1_se_drone |
+| S | SE pavilion | 3F | 3 windows, 2-light each (2-2-2) | 3 windows, 3-light | count yes / lights no | pmu_stewart_1_se_drone, pulibraries_150_pavilions_crop | elev_s_e |
+| S | East section X 40.15..60.4 | 1F/2F/3F | 3 bays per floor (4-light 1F/2F, 3-light 3F) | 3 / 3 / 3 | yes | ea_1332, ea_1348, pmu_stewart_1_se_drone | elev_s_e |
+| W | Loeb block west face Y 6.8..37.2 | 1F | wide glazed lobby entrance (~7 lights, ~10 m) in a limestone frame | glazing Y 17.1..26.9 (7 lights, doors) | yes | ea_1336, ea_1323, pced_stew_clean | elev_w, match_pced_stew_clean |
+| W | Loeb block west face | 3F | 6 small square windows | 6 (Y 14.5..29.5 at 3.0 m) | yes | ea_1336, ea_1323, pced_stew_clean | elev_w |
+| W | West Foyer Y -12.4..6.8 | 1F-2F | 3 tall limestone-framed bays, 4x3 upper glazing, grille band, doors with sidelights | 3 bays, 4-column upper glazing, doors | yes | ea_1324, ea_1331, pced_stew_clean | match_ea_1324 |
+| W | Pier windows flanking the Foyer | 1F | 3 south + 2 north small windows | 3 (Y -11.4, -10.1, -8.8) + 2 (Y 4.0, 5.4) | yes | pced_stew_clean, README 4.3 | match_pced_stew_clean |
+| W | West wing X -70.6, Y -48.4..-12.3 | 1F-2F | 0 windows, one limestone relief panel at Y ~-37.5 | 0 windows; relief see review | yes | ea_1327, ea_1338, ea_2770_aerial_2005 | elev_w |
+| W | Main-block west setback X -57.5, Y +7.2..-27.2 | 3F | exactly 3 three-light windows ~3.2 m wide at Y -2.6, -9.8, -17.2; Y +7.2..+0.4 and -19.8..-27.2 blank | 5 three-light windows 2.0 m wide at 6 m pitch (Y 0, -6, -12, -18, -24) | no | pced_stew_clean, pmu_plan_third, README 4.3 | match_pced_stew_clean, elev_w |
+| W | South-wing west setback X -43.4 | 3F | 1 three-light window at Y ~-29.8 | 0 | no | ea_1335, pmu_plan_third, README 4.3 | elev_w |
+| E | South-wing east face X 60.4 | 1F/2F/3F | 3 bays per floor | 3 / 3 / 3 (Y -43.6, -39.9, -36.2) | yes | ea_1348, pmu_stewart_1_se_drone, oep_stew_1f_se_aed_plan | elev_e |
+| E | East entrance 1H15 Y ~-29.2 | 1F | 2 pairs of double doors (4 leaves) | 1 pair (2 leaves, Y -30.3..-28.1) | no | oep_stew_1f_se_aed_plan, README 4.2 | elev_e |
+| E | Storage 101 window Y ~-21.7 | 1F/2F/3F | 1 per floor | 1 / 1 / 1 (Y -23.0..-20.4) | yes | oep_stew_1f_se_aed_plan, pmu_plan_second/third | elev_e |
+| E | NE block south 1913 end pavilion Y -19..-2.6 | 1F/2F | 3 openings (Y -4.2, -10.2, -16.2); limestone gable trim Y -14.6..-5.8; tall arched 2F/3F window | 4 per floor (Y -16.8, -12.4, -8.0, -4.2); no gable trim or arched window | no | ea_lib_1904, ea_lib_780_plan_1913, PLAN, README 4.2 | elev_e |
+| E | NE block neck X 49.6, Y -2.6..9.5 | 1F/2F | 2-3 per floor (Y 0.8, 5.8) | 3 per floor (Y 0.3, 3.4, 6.5) | yes (within 2-3) | ea_lib_780_plan_1913, PLAN, README 4.2 | elev_e |
+| E | NE block north wing X 51.0, Y 9.4..31.8 | 1F/2F | 5 per floor | 5 per floor | yes | pmu_plan_first/second, ea_lib_780_plan_1913, README 4.2 | elev_e |
+| N | Loeb north wall Y 37.25 | 1F | 3 double egress doors (X -63.2, -59.5, -41.5), no windows | 2 doors (X -70.0, -42.5) | no | pmu_plan_first, indiana_ortho_2023_leafoff | elev_n |
+| N | Loeb north wall | 2F/3F | 0 windows | 3 small 3F windows (X -62, -56, -50), blind (dark panel 0.28 m behind) | no | pmu_plan_second/third, indiana_ortho_2023_leafoff | elev_n |
+| N | Fly-tower north wall Y 42.06 and returns | all | blank brick, zero doors and zero windows | 3.8 m service door X -33.5..-29.7 + 2 small windows (X -36.6, -26.6) + concrete pad | no | pmu_plan_first, indiana_ortho_2018_leafoff, indiana_ortho_2023_leafoff | elev_n |
+| N | Main-block 3F wall above the scene shop Y ~7.5 | 3F | 0 (solid blank brick) | 0 | yes | pmu_plan_third, README 4.4 | elev_n |
+| N | Scene-shop north wall Y 37.2 | 1F | 1 double egress door ~1.8 m at X ~-17.8 | 1 door 3.8 m (X -21.2..-17.4) | count yes / width no | pmu_plan_first, indiana_ortho_2023_leafoff | elev_n |
+| N | Scene-shop east wall X -14.1 | 1F | 1 wide loading bay at Y 21.0..24.5 | loading-bay canopy along X -14.1 (Y 22.6..32.4); bay present | yes | pmu_plan_first | rv_ne_north, sp north-west |
+| N | Main north wall Y ~14.2 (model Y 15.1) | 2F | 6 (X -12.5, -8.5, -0.5, 2.8, 6.2, 9.5) | 3 (X -8, 0, 8) | no | pmu_plan_second, README 4.4 | elev_n |
+| N | Main north wall Y ~14.2 | 3F | 6 (X -12.5, -8.5, -0.5, 2.8, 6.2, 9.5) | 3 (X -8, 0, 8) | no | pmu_plan_third, README 4.4 | elev_n |
+| N | Loading dock Y 14.2..20.5 | 1F | 5.1 m covered dock; trucks back to Y 20.5 | 3 dock doors on a Y 20.3 face | yes (plausible) | lidar2017, indiana_ortho_2018_leafoff, pmu_plan_first | elev_n |
+| N | Stacks wing north end Y 31.68 | 1F/2F | 3 bays (X 15.5, 20.0, 24.5) | 3 / 3 (X 16.0, 19.7, 23.4) | yes | pced_academy_park_stew_ne, PLAN, ea_lib_1904 | elev_n, rv_match_ne_academy |
+| N | NE entrance recess Y 30.23 | 1F | 2 pairs of white glazed double doors + transom at X 30.5..34.2, narrow windows at X 28.5 and 35.5; open +1.1 landing, steps, E-W ADA ramp with dark pipe rails; NO porch block (LiDAR <= 1.2 m) | enclosed limestone porch block with tile roof X 30.15..41.8 to Y ~36.4-37.7 (z to ~8.4) with 1 glazed double door + 3 windows | no | pced_academy_park_stew_ne, pmu_plan_first, lidar2017, indiana_ortho_2018/2023_leafoff | rv_match_ne_academy, rv_ne_north, elev_n |
+| N | NE wing north end Y 31.78 | 1F/2F | 3 bays (X 39.2, 44.0, 48.5) | 2 visible (X 43.9, 47.6); the X 39.2 bay is hidden behind the porch | no | pced_academy_park_stew_ne, PLAN | rv_match_ne_academy, elev_n |
 
-Summary: the south face matches by count on all 17 bays per storey; the pavilion mullion patterns do not (3 lights where photographs show 2). West matches except the rhythm of the main-block setback windows. East: the south wing matches, the 1H15 entrance has half the leaves, the NE block has 12 bays per storey where the evidence has 10. North: most walls disagree (invented porch, fly-tower door, blind Loeb windows, too few windows on the main north walls).
+Summary (16 of 36 rows match outright): the south face matches by bay count on all 17 bays per storey, but both pavilions have the wrong subdivision (3 lights per bay with no transom and no light-grey spandrel where the photographs show a pair of doors, a 2-light transom, a ribbed spandrel and 2-light upper glazing; 3-light 3F windows where the photographs show 2-2-2). West: the main-block setback has 5 narrow windows at a 6 m pitch where the evidence has exactly 3 wide ones, and the X -43.4 window is missing. East: the south wing and north wing match; the 1H15 entrance has half the leaves; the 1913 south end pavilion has 4 plain openings where the evidence has 3 with a gable trim and arched window. North: the Loeb and fly-tower walls carry invented openings, the main north wall has 3 of 6 windows per floor, and an enclosed porch block stands where the evidence shows an open landing, steps and ramp.
