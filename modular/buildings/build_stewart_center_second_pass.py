@@ -195,10 +195,136 @@ def mat_glass(key, tint=(0.80, 0.86, 0.90), refl=0.10):
     return m
 
 
+def _ramp(nt, stops):
+    r = nt.nodes.new('ShaderNodeValToRGB')
+    els = r.color_ramp.elements
+    els[0].position = stops[0][0]; els[0].color = (*stops[0][1], 1)
+    els[1].position = stops[-1][0]; els[1].color = (*stops[-1][1], 1)
+    for pos, col in stops[1:-1]:
+        e = els.new(pos); e.color = (*col, 1)
+    return r
+
+
+def _mixrgb(nt, blend, fac, a_out, b_out, dst):
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = blend
+    fs = next(s for s in mx.inputs if s.type == 'VALUE' and s.name == 'Factor')
+    if isinstance(fac, float):
+        fs.default_value = fac
+    else:
+        nt.links.new(fac, fs)
+    cols = [s for s in mx.inputs if s.type == 'RGBA']
+    for sock, src in ((cols[0], a_out), (cols[1], b_out)):
+        if isinstance(src, tuple):
+            sock.default_value = (*src, 1)
+        else:
+            nt.links.new(src, sock)
+    out = next(s for s in mx.outputs if s.type == 'RGBA')
+    if dst is not None:
+        nt.links.new(out, dst)
+    return out
+
+
+def mat_tile(key, rgb=(0.43, 0.155, 0.08), rgb2=(0.31, 0.105, 0.055)):
+    """r03: darker red-brown barrel tile with relief (review_r01 roof item; indiana_ortho_2023_leafoff,
+    wm_hawkins_se_oblique): sine ribs at a 0.25 m pitch along X and Y (down-slope ribs on every hip face,
+    course lines across), noise colour variation, ribs darken the grooves."""
+    m, nt, p = _nt('Stewart2_' + key)
+    try:
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        add = nt.nodes.new('ShaderNodeMath'); add.operation = 'ADD'
+        for i, ax in enumerate(('X', 'Y')):
+            w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = ax
+            _set(w, 'Scale', 1.26); _set(w, 'Distortion', 0.0)
+            nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+            nt.links.new(w.outputs['Fac'], add.inputs[i])
+        n = nt.nodes.new('ShaderNodeTexNoise'); _set(n, 'Scale', 1.5); _set(n, 'Detail', 4.0)
+        nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+        r = _ramp(nt, ((0.0, rgb2), (1.0, rgb)))
+        nt.links.new(n.outputs['Fac'], r.inputs['Fac'])
+        g = _ramp(nt, ((0.0, (0.55, 0.55, 0.55)), (2.0 / 2.0, (1.0, 1.0, 1.0))))
+        hm = nt.nodes.new('ShaderNodeMath'); hm.operation = 'MULTIPLY'; hm.inputs[1].default_value = 0.5
+        nt.links.new(add.outputs[0], hm.inputs[0]); nt.links.new(hm.outputs[0], g.inputs['Fac'])
+        _mixrgb(nt, 'MULTIPLY', 1.0, r.outputs['Color'], g.outputs['Color'], p.inputs['Base Color'])
+        b = nt.nodes.new('ShaderNodeBump'); _set(b, 'Strength', 0.7); _set(b, 'Distance', 0.03)
+        nt.links.new(hm.outputs[0], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+    except Exception as exc:
+        REP['notes'].append('mat_tile fallback: %s' % exc)
+        _set(p, 'Base Color', (*rgb, 1))
+    _set(p, 'Roughness', 0.62)
+    m.diffuse_color = (*rgb, 1)
+    MATS[key] = m
+    return m
+
+
+def mat_mural(key):
+    """r03: E. Savage 'The Spirit of the Land Grant College' (1961, ea_1350): a dense figure field in muted earth
+    tones, cream, slate blue and olive - large noise bands (figure groups) broken into flat cells of different
+    value (figures, drapery), fine noise as brushwork relief. A procedural stand-in, not a copy of the painting."""
+    m, nt, p = _nt('Stewart2_' + key)
+    try:
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        n1 = nt.nodes.new('ShaderNodeTexNoise'); _set(n1, 'Scale', 0.55); _set(n1, 'Detail', 8.0)
+        _set(n1, 'Distortion', 1.8)
+        nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
+        r1 = _ramp(nt, ((0.0, (0.16, 0.11, 0.08)), (0.30, (0.42, 0.24, 0.13)), (0.42, (0.62, 0.48, 0.30)),
+                        (0.52, (0.80, 0.74, 0.60)), (0.62, (0.36, 0.44, 0.50)), (0.74, (0.50, 0.52, 0.36)),
+                        (1.0, (0.22, 0.18, 0.15))))
+        nt.links.new(n1.outputs['Fac'], r1.inputs['Fac'])
+        vo = nt.nodes.new('ShaderNodeTexVoronoi'); _set(vo, 'Scale', 2.4)
+        nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
+        bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(vo.outputs['Color'], bw.inputs[0])
+        g = _ramp(nt, ((0.0, (0.25, 0.25, 0.25)), (1.0, (0.85, 0.85, 0.85))))
+        nt.links.new(bw.outputs[0], g.inputs['Fac'])
+        _mixrgb(nt, 'OVERLAY', 0.6, r1.outputs['Color'], g.outputs['Color'], p.inputs['Base Color'])
+        n2 = nt.nodes.new('ShaderNodeTexNoise'); _set(n2, 'Scale', 18.0); _set(n2, 'Detail', 4.0)
+        nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
+        b = nt.nodes.new('ShaderNodeBump'); _set(b, 'Strength', 0.08)
+        nt.links.new(n2.outputs['Fac'], b.inputs['Height']); nt.links.new(b.outputs['Normal'], p.inputs['Normal'])
+    except Exception as exc:
+        REP['notes'].append('mat_mural fallback: %s' % exc)
+        _set(p, 'Base Color', (0.45, 0.36, 0.26, 1))
+    _set(p, 'Roughness', 0.8)
+    m.diffuse_color = (0.45, 0.36, 0.26, 1)
+    MATS[key] = m
+    return m
+
+
+def mat_diamond(key, rgb, dark, tile=0.9, k=0.82):
+    """r03: light terrazzo / marble tiles with small dark diamonds at the tile corners (West Foyer, ea_1350):
+    the L1 distance from the tile centre, |fx - 0.5| + |fy - 0.5| > k, marks a diamond round every corner."""
+    m, nt, p = _nt('Stewart2_' + key)
+    try:
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sep.inputs[0])
+        acc = nt.nodes.new('ShaderNodeMath'); acc.operation = 'ADD'
+        for i in (0, 1):
+            prev = sep.outputs[i]
+            for op, val in (('DIVIDE', tile), ('FRACT', None), ('SUBTRACT', 0.5), ('ABSOLUTE', None)):
+                mn = nt.nodes.new('ShaderNodeMath'); mn.operation = op
+                if val is not None:
+                    mn.inputs[1].default_value = val
+                nt.links.new(prev, mn.inputs[0]); prev = mn.outputs[0]
+            nt.links.new(prev, acc.inputs[i])
+        gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = k
+        nt.links.new(acc.outputs[0], gt.inputs[0])
+        n = nt.nodes.new('ShaderNodeTexNoise'); _set(n, 'Scale', 5.0); _set(n, 'Detail', 6.0)
+        nt.links.new(tc.outputs['Object'], n.inputs['Vector'])
+        r = _ramp(nt, ((0.0, rgb), (1.0, tuple(c * 0.88 for c in rgb))))
+        nt.links.new(n.outputs['Fac'], r.inputs['Fac'])
+        _mixrgb(nt, 'MIX', gt.outputs[0], r.outputs['Color'], dark, p.inputs['Base Color'])
+    except Exception as exc:
+        REP['notes'].append('mat_diamond fallback: %s' % exc)
+        _set(p, 'Base Color', (*rgb, 1))
+    _set(p, 'Roughness', 0.22)
+    m.diffuse_color = (*rgb, 1)
+    MATS[key] = m
+    return m
+
+
 # exterior
 mat_brick('Brick', (0.40, 0.17, 0.11), (0.50, 0.47, 0.42))
 mat_noise('Limestone', (0.74, 0.70, 0.62), (0.66, 0.62, 0.54), scale=1.6, rough=0.78, bump=0.05)
-mat_brick('Tile', (0.56, 0.22, 0.11), (0.30, 0.12, 0.07), bw=0.36, rh=0.20, ms=0.014, var=0.16, rough=0.65)
+mat_tile('Tile')                                                      # r03: darker barrel tile with relief
 mat_noise('Membrane', (0.74, 0.74, 0.72), (0.66, 0.66, 0.64), scale=0.6, rough=0.85)
 mat_noise('Ballast', (0.36, 0.36, 0.35), (0.28, 0.28, 0.28), scale=9.0, rough=0.95, bump=0.15)
 mat_plain('Bronze', (0.075, 0.062, 0.050), rough=0.38, metal=0.6)
@@ -234,7 +360,7 @@ mat_plain('SeatBurgundy', (0.33, 0.05, 0.07), rough=0.85)
 mat_plain('StageWood', (0.30, 0.18, 0.09), rough=0.5)
 mat_plain('BlackMatte', (0.025, 0.025, 0.025), rough=0.9)
 mat_plain('CurtainRed', (0.45, 0.04, 0.05), rough=0.9)
-mat_noise('Mural', (0.55, 0.38, 0.22), (0.20, 0.30, 0.38), scale=0.9, rough=0.8)
+mat_mural('Mural')
 mat_plain('LightPanel', (0.95, 0.95, 0.92), rough=0.5, emit=(1.0, 0.96, 0.88), emit_str=1.2)
 mat_plain('CoveGlow', (0.95, 0.85, 0.65), rough=0.5, emit=(1.0, 0.80, 0.55), emit_str=1.0)
 mat_plain('GoldWall', (0.62, 0.48, 0.20), rough=0.45, metal=0.4)
@@ -245,6 +371,8 @@ mat_plain('Upholstery', (0.55, 0.30, 0.10), rough=0.9)
 mat_plain('Shelf', (0.45, 0.42, 0.38), rough=0.6, metal=0.2)
 mat_plain('Screen', (0.05, 0.08, 0.12), rough=0.3, emit=(0.30, 0.45, 0.70), emit_str=0.8)
 mat_plain('Downlight', (0.95, 0.95, 0.92), rough=0.5, emit=(1.0, 0.93, 0.80), emit_str=15.0)   # recessed cans
+mat_diamond('TerrazzoDiamond', (0.86, 0.84, 0.79), (0.13, 0.13, 0.13))   # r03 West Foyer floor (ea_1350)
+mat_plain('PosterLit', (0.86, 0.80, 0.68), rough=0.5, emit=(1.0, 0.92, 0.80), emit_str=0.35)  # r03 poster case
 
 # ----------------------------------------------------------------------------
 # 3. Geometry accumulator: one mesh object per (group, material)
@@ -749,23 +877,40 @@ for u0, u1 in LW_DOORS:
     for uu in (u0 + 0.12, u1 - 0.12):
         rail('W', -72.35, uu, 0.0, -1.8, 0.0, 1.1)
 
-# West Foyer projection: brick piers (f -73.1) flank a recessed limestone front (f -72.1) with three bays
+# West Foyer projection (r03; review_r01 finding 5; ea_1324, ea_1331, pced_stew_clean; dossier 4.3 item 2):
+# brick end piers (f -73.1) flank a recessed BRICK front (f -72.1) that carries three separate deep limestone
+# frames on centres -6.1 / -2.5 / 1.1 (0.40 m wide, 0.30 m proud, 0.80 m deep reveals; outer 2.9 m, so 0.7 m of
+# brick between frames). Each frame: four dark door leaves (1.1-3.3), a light ornamental grille band (3.3-4.0) and
+# a 4 x 2 upper grid (4.0-7.3, light mullions as in ea_1324); each frame has its own six-riser flight, with
+# limestone cheek blocks between the flights. Heights follow dossier 4.3 (frames to 7.7, threshold 1.1).
 FY = (-6.1, -2.5, 1.1)
+FY_HO, FY_HI = 1.45, 1.05                       # outer / inner half-widths of a frame
 f = -72.1
 ops = []
 for yc in FY:
-    u0, u1 = yc - 1.5, yc + 1.5
-    ops.append((u0, u1, 1.1, 7.3))
-    glazing('W', f, u0, u1, 1.1, 3.7, 3, zs=(3.0,), inset=0.5, door_below=3.0)
-    wbox('W', f, u0, u1, 3.7, 4.4, 0.40, 0.56, 'Glazing', 'Grille')
-    glazing('W', f, u0, u1, 4.4, 7.3, 4, zs=(5.37, 6.33), inset=0.5)
-    surround('W', f, u0, u1, 1.1, 7.3, w=0.4, proud=0.3, sill=0)
-wall('W', f, -7.74, 2.7, 0.0, Z_LOW, ops, group='Stone', mat='Limestone')
+    u0, u1 = yc - FY_HI, yc + FY_HI
+    o0, o1 = yc - FY_HO, yc + FY_HO
+    ops.append((o0, o1, 0.0, 7.7))
+    glazing('W', f, u0, u1, 1.1, 3.3, 4, inset=0.5, door_below=3.3)                    # four dark door leaves
+    glazing('W', f, u0, u1, 4.0, 7.3, 4, zs=(5.65,), inset=0.5, fmat='FrameSilver')    # 4 x 2 upper grid
+    wbox('W', f, u0, u1, 3.3, 4.0, 0.50, 0.56, 'Glazing', 'Door')                      # grille backing
+    for zz in (3.3, 3.63, 3.97):
+        wbox('W', f, u0, u1, zz - 0.03, zz + 0.03, 0.385, 0.445, 'Glazing', 'FrameSilver')   # grille rails
+    nb = int((u1 - u0) / 0.11)
+    for i in range(1, nb):
+        uu = u0 + i * (u1 - u0) / nb
+        wbox('W', f, uu - 0.028, uu + 0.028, 3.33, 3.94, 0.40, 0.46, 'Glazing', 'FrameSilver')  # grille bars (light)
+    for a, b in ((o0, u0), (u1, o1)):
+        wbox('W', f, a, b, 1.1, 7.7, -0.30, 0.50, 'Stone', 'Limestone')               # deep jambs
+    wbox('W', f, u0, u1, 7.3, 7.7, -0.30, 0.50, 'Stone', 'Limestone')                 # head
+    steps('W', -72.5, o0, o1, 1.1, 6)                                                 # own flight per frame
+    box('Steps', 'Limestone', -72.5, -71.6, o0, o1, 0.0, 1.1)                          # landing through the frame
+    for uu in (o0 + 0.15, o1 - 0.15):
+        rail('W', -72.5, uu, 0.0, -1.8, 0.0, 1.1)
+wall('W', f, -7.74, 2.7, 0.0, Z_LOW, ops)                                             # brick between the frames
 coping('W', f, -7.74, 2.7, Z_LOW)
-steps('W', -72.5, -7.74, 2.7, 1.1, 6)
-box('Steps', 'Limestone', -72.5, -71.6, -7.74, 2.7, 0.0, 1.1)
-for yy in (-7.45, -4.3, -0.7, 2.4):
-    rail('W', -72.5, yy, 0.0, -1.8, 0.0, 1.1)
+for a, b in ((-7.74, -7.55), (-4.65, -3.95), (-1.05, -0.35), (2.55, 2.7)):
+    box('Stone', 'Limestone', -74.3, f, a, b, 0.0, 1.25)                               # cheek blocks between flights
 for y0, y1 in ((-8.04, -7.74), (2.7, 3.0)):  # cheek walls with lamp pylons
     box('Stone', 'Limestone', -74.3, -73.1, y0, y1, 0.0, 1.5)
     box('Stone', 'Limestone', -74.3, -73.95, y0 - 0.05, y1 + 0.05, 0.0, 2.3)
@@ -1104,12 +1249,13 @@ wall('S', 9.5, 12.35, 14.5, 0.0, Z_EAVE)
 # ----------------------------------------------------------------------------
 # 11. Flat roofs (membrane decks inside the parapets)
 # ----------------------------------------------------------------------------
-box('Roof', 'Membrane', -70.15, -57.5, -47.91, 6.79, 8.8, 9.1)    # west wing
-box('Roof', 'Membrane', -71.65, -70.15, -11.97, 6.79, 8.8, 9.1)   # foyer projection (to the Loeb wall W1)
-box('Roof', 'Membrane', -72.65, -71.65, -11.97, -7.74, 8.8, 9.1)
-box('Roof', 'Membrane', -72.65, -71.65, 2.7, 6.79, 8.8, 9.1)
-box('Roof', 'Membrane', -57.5, -43.4, -47.91, -28.0, 8.8, 9.1)    # Fowler
-box('Roof', 'Membrane', -24.46, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop (from the fly-tower wall)
+# r03: the 9.1 m decks are dark (review_r01 roof item; indiana_ortho_2023_leafoff): ballast, not light membrane
+box('Roof', 'Ballast', -70.15, -57.5, -47.91, 6.79, 8.8, 9.1)    # west wing
+box('Roof', 'Ballast', -71.65, -70.15, -11.97, 6.79, 8.8, 9.1)   # foyer projection (to the Loeb wall W1)
+box('Roof', 'Ballast', -72.65, -71.65, -11.97, -7.74, 8.8, 9.1)
+box('Roof', 'Ballast', -72.65, -71.65, 2.7, 6.79, 8.8, 9.1)
+box('Roof', 'Ballast', -57.5, -43.4, -47.91, -28.0, 8.8, 9.1)    # Fowler
+box('Roof', 'Ballast', -24.46, -14.1, 7.5, 36.75, 8.8, 9.1)      # scene shop (from the fly-tower wall)
 box('Roof', 'Membrane', 26.9, 36.8, 9.5, 29.8, 11.1, 11.3)        # stacks
 for rx, ry in ((28.6, 12.5), (35.0, 12.5), (28.6, 26.5), (35.0, 26.5)):  # 4 small RTUs (dossier 5; positions ESTIMATE)
     box('Roof', 'Louvre', rx - 0.7, rx + 0.7, ry - 0.5, ry + 0.5, 11.3, 12.0)
@@ -1437,7 +1583,7 @@ floor1([(-73.7, -69.0, 7.24, 14.2), (-73.7, -69.0, 30.8, 36.79)], 'Concrete', gr
 box('LoebLobby', 'Terrazzo', -73.7, -68.0, 17.6, 27.4, 0.0, 0.05)              # well floor (estimate)
 floor1([(-24.46, -14.55, 7.5, 36.75), (-14.55, -14.1, 7.5, 14.2)], 'Concrete', group='Shop')
 floor1([(-72.65, -57.5, -11.97, -7.74), (-71.6, -57.5, -7.74, 2.7), (-72.65, -57.5, 2.7, 6.79),
-        (-70.15, -57.5, -32.7, -11.97)], 'Terrazzo', group='Foyer')
+        (-70.15, -57.5, -32.7, -11.97)], 'TerrazzoDiamond', group='Foyer')
 floor1([(-57.5, 59.95, -32.7, -28.0)], None, group='Corridor')           # old concourse floor goes on top
 floor1([(-57.05, 4.0, -27.55, 6.79)], None, group='HSSE')                # old HSSE parquet goes on top
 floor1([(4.0, 11.9, -27.55, 6.79)], 'Vinyl', group='Offices')
@@ -1828,9 +1974,12 @@ for g in ((-73.7, -68.0, 17.54, 17.6), (-71.85, -68.0, 27.4, 27.46), (-68.0, -67
 for x0, x1, y0, y1 in ((-73.7, -68.0, 17.6, 17.62), (-73.7, -68.0, 27.38, 27.4), (-68.02, -68.0, 17.6, 27.4)):
     box('LoebLobby', 'PlasterWhite', x0, x1, y0, y1, 0.05, Z1)
 # benches (first-pass objects kept and refit)
-fit('Loeb_Balcony_Seats_1', -69.0, -68.4, 10.0, 13.6, Z1, Z1 + 0.45)
-fit('Loeb_Balcony_Seats_2', -71.3, -70.7, 19.5, 25.5, 0.05, 0.5)
-fit('Loeb_Balcony_Seats_3', -69.0, -68.4, 31.2, 34.6, Z1, Z1 + 0.45)
+# r03 (review_r01: 'three crimson-velvet boxes left on the Loeb lobby floor'): the lobby has no benches in the
+# evidence, and first-pass objects may not be deleted, so the three are parked inside the solid Fowler stage
+# platform (X -70.15..-64.5, z 0..1.1), where they are fully enclosed and never visible.
+fit('Loeb_Balcony_Seats_1', -69.6, -69.0, -46.5, -43.0, 0.3, 0.75)
+fit('Loeb_Balcony_Seats_2', -69.6, -69.0, -42.0, -38.5, 0.3, 0.75)
+fit('Loeb_Balcony_Seats_3', -69.6, -69.0, -37.5, -34.0, 0.3, 0.75)
 
 
 # ----------------------------------------------------------------------------
@@ -1864,9 +2013,14 @@ wall('S', FY0, -64.2, -43.4, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink
 wall('S', FY0 + 0.02, -64.2, -43.4, 0.1, 2.3, t=0.03, group='Linings', mat='WoodSlat')
 wall('W', -43.42, FY0, FY1, 0.1, 8.6, t=0.02, group='Linings', mat='PlasterPink')
 box('Fowler', 'CeilingMaroon', -64.2, -43.42, FY0, FY1, 8.6, 8.77)
-for i in range(7):                                                                  # recessed downlights
-    for j in range(4):
-        cyl('Fowler', 'Downlight', -61.6 + i * 2.95, -45.6 + j * 3.5, 0.16, 0.16, 8.585, 8.6, seg=16)
+# large round opal ceiling diffusers (PHOTO pced_fowler_IMG_0953, interior_layout 'maroon ceiling with round
+# diffusers'; review_r01 finding: small cans read wrong); 5 x 3 layout and 1.1 m size are estimates
+mat_plain('Diffuser', (0.95, 0.95, 0.92), rough=0.5, emit=(1.0, 0.94, 0.84), emit_str=2.5)
+for i in range(5):
+    for j in range(3):
+        cx, cy = -61.0 + i * 4.1, -45.1 + j * 4.6
+        cyl('Fowler', 'PlasterWhite', cx, cy, 0.62, 0.62, 8.59, 8.6, seg=32)             # white trim ring
+        cyl('Fowler', 'Diffuser', cx, cy, 0.55, 0.55, 8.572, 8.59, seg=32)              # opal diffuser
 for yc in (FY0 + 0.6, FY1 - 0.6):                                                   # wall-wash slots
     box('Fowler', 'CoveGlow', -63.6, -44.0, yc - 0.1, yc + 0.1, 8.585, 8.6)
 box('Fowler', 'Lamp', -64.15, -64.05, -45.3, -35.7, 6.2, 6.35)                    # proscenium light bar
@@ -1889,20 +2043,66 @@ for ya, yb, yh in ((-11.97, -8.3, -8.3), (3.0, 6.79, 3.0)):                     
     box('Foyer', 'PlasterWhite', -72.65, -70.13, ya, yb, 3.6, 3.7)
     box('Foyer', 'LightPanel', -71.8, -71.0, ya + 1.0, yb - 1.0, 3.58, 3.6)
 wall('W', -57.53, -27.55, 6.79, Z1, 4.1, [(2.0, 4.0, 1.1, 3.4)], t=0.03, group='Linings', mat='Marble')
-box('Foyer', 'Mural', -57.54, -57.5, -26.0, -8.3, 4.2, 8.3)                         # Land Grant mural (17.7 m)
+box('Foyer', 'Mural', -57.54, -57.5, -26.0, -8.3, 4.2, 8.0)                         # Land Grant mural (17.7 m)
 box('Foyer', 'Bronze', -57.56, -57.5, -26.1, -8.2, 4.1, 4.2)
-box('Foyer', 'Bronze', -57.56, -57.5, -26.1, -8.2, 8.3, 8.4)
-box('Foyer', 'PlasterWhite', -70.15, -57.5, -32.7, 6.79, 8.45, 8.55)               # upper ceiling field
-for x0, x1, y0, y1 in ((-70.15, -57.5, -32.7, -31.5), (-70.15, -57.5, 5.6, 6.79), (-70.15, -68.9, -32.7, 6.79),
-                       (-58.7, -57.5, -32.7, 6.79)):
-    box('Foyer', 'PlasterWhite', x0, x1, y0, y1, 7.9, 8.45)                          # lower border step
-for i in range(4):
-    for j in range(12):
-        xc, yc = -66.6 + i * 2.4, -29.6 + j * 3.0
-        box('Foyer', 'LightPanel', xc - 0.25, xc + 0.25, yc - 0.25, yc + 0.25, 8.43, 8.45)
-box('Foyer', 'Partition', -71.65, -71.6, -7.74, 2.7, 7.3, 8.45)                    # head above the west bays
-box('Foyer', 'Partition', -72.65, -72.6, -11.97, -7.74, 3.1, 7.9)
-box('Foyer', 'Partition', -72.65, -72.6, 2.7, 6.79, 3.1, 7.9)
+box('Foyer', 'Bronze', -57.56, -57.5, -26.1, -8.2, 8.0, 8.1)
+# r03 stepped coffered ceiling (review_r01 interior finding 3; ea_1350, ea_1352): a 1.2 m perimeter soffit and two
+# 1.2 m cross beams (underside 8.1) frame three deep coffers, each with a 0.5 m inner step (underside 8.4) below the
+# coffer field (8.7, under the 8.8 roof slab); rows of square downlights on the soffits; one hidden area light per
+# coffer (estimate: the photographs show a brightly lit hall but not the fittings inside the coffers).
+CF_X0, CF_X1, CF_Y0, CF_Y1 = -68.95, -58.7, -31.5, 5.6
+CF_C = (CF_Y1 - CF_Y0 - 2.4) / 3.0
+CF_YS = [(CF_Y0 + k * (CF_C + 1.2), CF_Y0 + k * (CF_C + 1.2) + CF_C) for k in range(3)]
+
+
+def add_area_light(name, x, y, z, size, energy):
+    """New downward area light parented to the root (hidden from camera rays where the API allows)."""
+    ld = bpy.data.lights.new(name, 'AREA')
+    try:
+        ld.shape = 'RECTANGLE'; ld.size = size[0]; ld.size_y = size[1]
+    except Exception as exc:
+        REP['notes'].append('area light shape: %s' % exc)
+    ld.energy = energy
+    ob = bpy.data.objects.new(name, ld)
+    COL.objects.link(ob)
+    ob.parent = ROOT
+    ob.matrix_parent_inverse = Matrix.Identity(4)
+    ob.location = (x, y, z)
+    try:
+        ob.visible_camera = False
+    except Exception:
+        pass
+    REP['created_objects'] += 1
+
+
+box('Foyer', 'PlasterWhite', -70.15, -57.5, -32.7, 6.79, 8.7, 8.78)                # coffer field
+for x0, x1, y0, y1 in ((-70.15, -57.5, -32.7, CF_Y0), (-70.15, -57.5, CF_Y1, 6.79), (-70.15, CF_X0, CF_Y0, CF_Y1),
+                       (CF_X1, -57.5, CF_Y0, CF_Y1), (-72.65, -70.15, -11.97, 6.79)):
+    box('Foyer', 'PlasterWhite', x0, x1, y0, y1, 8.1, 8.7)                         # perimeter soffit
+for k in range(3):
+    ya, yb = CF_YS[k]
+    if k < 2:
+        box('Foyer', 'PlasterWhite', CF_X0, CF_X1, yb, yb + 1.2, 8.1, 8.7)             # cross beam
+        for i in range(5):
+            xc = CF_X0 + 1.025 + i * 2.05
+            box('Foyer', 'Downlight', xc - 0.25, xc + 0.25, yb + 0.35, yb + 0.85, 8.08, 8.1)
+    for x0, x1, y0, y1 in ((CF_X0, CF_X1, ya, ya + 0.5), (CF_X0, CF_X1, yb - 0.5, yb),
+                           (CF_X0, CF_X0 + 0.5, ya + 0.5, yb - 0.5), (CF_X1 - 0.5, CF_X1, ya + 0.5, yb - 0.5)):
+        box('Foyer', 'PlasterWhite', x0, x1, y0, y1, 8.4, 8.7)                      # inner step
+    add_area_light('STW2_Foyer_Coffer_Light_%d' % (k + 1), 0.5 * (CF_X0 + CF_X1), 0.5 * (ya + yb), 8.62,
+                   (8.0, 9.5), 650.0)
+for i in range(5):                                                                   # soffit downlight rows
+    xc = CF_X0 + 1.025 + i * 2.05
+    for yc in (-32.1, 6.2):
+        box('Foyer', 'Downlight', xc - 0.25, xc + 0.25, yc - 0.25, yc + 0.25, 8.08, 8.1)
+for j in range(16):
+    yc = CF_Y0 + 0.9 + j * (CF_Y1 - CF_Y0 - 1.8) / 15
+    for xc in (-69.55, -58.1) + ((-71.4,) if -11.2 < yc < 6.0 else ()):
+        box('Foyer', 'Downlight', xc - 0.25, xc + 0.25, yc - 0.25, yc + 0.25, 8.08, 8.1)
+box('Foyer', 'Partition', -71.65, -71.6, -7.74, 2.7, 7.7, 8.1)                     # head above the west bays
+box('Foyer', 'Partition', -72.65, -72.6, -11.97, -7.74, 3.1, 8.1)
+box('Foyer', 'Partition', -72.65, -72.6, 2.7, 6.79, 3.1, 8.1)
+lining('Y', -70.15, 1, -32.7, -11.97, Z1, 8.1, 'PlasterWhite', group='Foyer')        # west wall: plaster, not brick
 # West Foyer NORTH wall (W1, Y 6.79; PHOTO ea_1355, conv_loeb_front_seats_2015; answer 14c): full-height vertical
 # wood panelling with dark joints, a fluted stainless portal canopy (top ~3.75) round the two glazed door pairs and
 # the lit poster pier, dark "LOEB PLAYHOUSE" letters above it, stick-marker wall clock centred at z 5.7 (~2:10)
@@ -1932,7 +2132,7 @@ for i in range(39):                                                             
     x = -65.39 + i * 0.15
     box('Foyer', 'SteelBlack', x, x + 0.03, 6.28, 6.29, 3.27, 3.73)
 box('Foyer', 'FrameSilver', -63.2, -61.8, 6.69, 6.79, Z1, 3.25)                  # poster pier
-box('Foyer', 'LightPanel', -62.95, -62.05, 6.68, 6.69, 1.4, 3.0)
+box('Foyer', 'PosterLit', -62.95, -62.05, 6.68, 6.69, 1.4, 3.0)                    # r03: dimmer lit poster
 FONT = {'L': ((0, 0, 0, 4), (0, 0, 2, 0)),
         'O': ((0, 0, 0, 4), (2, 0, 2, 4), (0, 0, 2, 0), (0, 4, 2, 4)),
         'E': ((0, 0, 0, 4), (0, 0, 2, 0), (0, 2, 1.5, 2), (0, 4, 2, 4)),
@@ -2073,8 +2273,16 @@ for k, (nm, (px, py, ang)) in enumerate(zip(('S1', 'S2', 'S3', 'N1', 'N2', 'N3')
     fit_rot('Ringel_Painting_' + nm, px, py, 1.6, 3.2, 2.4, 0.04, ang)
     fit_rot('Ringel_Painting_%s_Light' % nm, px - 0.12 * math.sin(ang), py + 0.12 * math.cos(ang), 3.45, 3.53,
             1.2, 0.18, ang)
-fit('Ringel_Wall_North', -40.15, -33.05, -20.75, -20.65, Z1, 1.9)                 # low display wall in the centre
-fit('Ringel_Wall_East', -36.65, -36.55, -25.0, -21.0, Z1, 1.9)
+# review_r01: the gallery is one open white room (ringel_gallery_pyp6), so the two first-pass stub walls (which
+# may not be deleted) become one low white bench in the centre; the second is nested inside the first
+fit('Ringel_Wall_North', -38.1, -35.1, -23.2, -22.75, Z1, Z1 + 0.45)
+fit('Ringel_Wall_East', -38.0, -35.2, -23.12, -22.83, Z1, Z1 + 0.40)
+for _nm in ('Ringel_Wall_North', 'Ringel_Wall_East'):
+    _ob = bpy.data.objects.get(_nm)
+    if _ob is not None and _ob.type == 'MESH':
+        _ob.data = _ob.data.copy()
+        _ob.data.materials.clear()
+        _ob.data.materials.append(MATS['PlasterWhite'])
 fit('Ringel_Floor_Terrazzo', -40.15, -33.05, -25.26, -20.69, Z1, Z1 + 0.01)
 fit('Ringel_Ceiling', -40.15, -33.05, -25.26, -20.69, 4.40, 4.45)
 mat_brick('OakStrip', (0.66, 0.50, 0.33), (0.47, 0.34, 0.21), bw=1.2, rh=0.075, ms=0.003, var=0.10, rough=0.4,
@@ -2583,6 +2791,135 @@ for y0 in (-16.0, -11.0, -6.0):                                                 
     box('Attic', 'WoodDark', -39.85, -39.25, y0, y0 + 2.4, ZA + 2.0, ZA + 2.12)
 box('Attic', 'Shelf', -38.0, -16.0, -1.6, -1.15, ZA, ZA + 2.2)                      # archive shelving (north)
 table_set(-17.2, -9.5, ZA, 'y', n=4, l=3.6, w=1.2, group='Attic')                    # reading table
+
+
+# ----------------------------------------------------------------------------
+# 98. Coplanar twin faces (r03; review_r01 'black vertical seams' at pavilion / fly-tower / foyer corners).
+#     Every box() keeps its own 8 vertices, so two solids that share a face plane and face the same way
+#     (e.g. a pier flush with a wall face) render as a black z-fight stripe in Cycles. Fix: for each such pair,
+#     overlapping > 2 mm in both directions, the smaller face moves 6 mm into its own solid (the larger face
+#     becomes the only visible surface); a non-brick face against brick moves 6 mm OUT instead, so stone and
+#     finish faces stay visible. Ground-contact bottoms are skipped; up to 6 passes. Offline test on the r02
+#     dry run: 16,560 pairs -> 54 left, bounds unchanged.
+# ----------------------------------------------------------------------------
+def _tw_rect_faces(acc):
+    recs = []
+    for key, (V, F) in acc.items():
+        for fi, f in enumerate(F):
+            if len(f) != 4:
+                continue
+            pts = [V[i] for i in f]
+            ax = -1
+            for a in range(3):
+                if max(p[a] for p in pts) - min(p[a] for p in pts) < 1e-5:
+                    ax = a
+                    break
+            if ax < 0:
+                continue
+            a1, a2 = (ax + 1) % 3, (ax + 2) % 3
+            us = sorted(set(round(p[a1], 5) for p in pts)); vs = sorted(set(round(p[a2], 5) for p in pts))
+            if len(us) != 2 or len(vs) != 2:
+                continue                                  # not an axis-aligned rectangle
+            n = 0.0
+            for i in range(4):
+                p, q = pts[i], pts[(i + 1) % 4]
+                n += (p[a1] - q[a1]) * (p[a2] + q[a2])
+            if abs(n) < 1e-12:
+                continue
+            s = 1 if n > 0 else -1
+            c = pts[0][ax]
+            if ax == 2 and s < 0 and c < 0.01:
+                continue                                  # ground-contact bottom
+            recs.append((ax, c, s, us[0], us[1], vs[0], vs[1], key, fi))
+    return recs
+
+
+def _tw_find(acc, min_ov=0.002):
+    buckets = {}
+    for r in _tw_rect_faces(acc):
+        buckets.setdefault((r[0], r[2], int(round(r[1] * 1000))), []).append(r)
+    pairs = []
+    for rs in buckets.values():
+        if len(rs) < 2:
+            continue
+        rs.sort(key=lambda r: r[3])
+        for i in range(len(rs)):
+            ri = rs[i]
+            for j in range(i + 1, len(rs)):
+                rj = rs[j]
+                if rj[3] >= ri[4] - min_ov:
+                    break
+                du = min(ri[4], rj[4]) - max(ri[3], rj[3])
+                dv = min(ri[6], rj[6]) - max(ri[5], rj[5])
+                if du > min_ov and dv > min_ov:
+                    pairs.append((ri, rj, du * dv))
+    return pairs
+
+
+def _tw_extents(V, F):
+    """Per-vertex solid id (union-find over faces) and per-solid [min xyz, max xyz]."""
+    par = list(range(len(V)))
+
+    def fnd(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for f in F:
+        r0 = fnd(f[0])
+        for k in f[1:]:
+            rk = fnd(k)
+            if rk != r0:
+                par[rk] = r0
+    comp = [fnd(i) for i in range(len(V))]
+    ext = {}
+    for i, c in enumerate(comp):
+        v = V[i]
+        e = ext.get(c)
+        if e is None:
+            ext[c] = [list(v), list(v)]
+        else:
+            for a in range(3):
+                if v[a] < e[0][a]:
+                    e[0][a] = v[a]
+                if v[a] > e[1][a]:
+                    e[1][a] = v[a]
+    return comp, ext
+
+
+def resolve_twins(acc, eps=0.006, passes=6):
+    log = []
+    for _p in range(passes):
+        pairs = _tw_find(acc)
+        log.append(len(pairs))
+        if not pairs:
+            break
+        moved = set()
+        ext_cache = {}
+        for ri, rj, ov in pairs:
+            ai = (ri[4] - ri[3]) * (ri[6] - ri[5]); aj = (rj[4] - rj[3]) * (rj[6] - rj[5])
+            small, big = (ri, rj) if (ai < aj or (ai == aj and (str(ri[7]), ri[8]) > (str(rj[7]), rj[8]))) else (rj, ri)
+            sign = -1.0                                   # into the solid
+            if big[7][1] == 'Brick' and small[7][1] != 'Brick':
+                sign = 1.0                                # keep the finish / stone face: push it out
+            fk = (small[7], small[8])
+            if fk in moved or (big[7], big[8]) in moved:
+                continue
+            moved.add(fk)
+            V, F = acc[small[7]]
+            if small[7] not in ext_cache:
+                ext_cache[small[7]] = _tw_extents(V, F)
+            comp, ext = ext_cache[small[7]]
+            ax, s = small[0], small[2]
+            e = ext[comp[F[small[8]][0]]]
+            dep = e[1][ax] - e[0][ax]
+            d = eps if (sign > 0 or dep < 1e-6) else min(eps, dep / 3.0)
+            for vi in F[small[8]]:
+                v = list(V[vi]); v[ax] += sign * s * d; V[vi] = tuple(v)
+    return log
+
+
+REP['twin_passes'] = resolve_twins(ACC)
 
 
 # ----------------------------------------------------------------------------

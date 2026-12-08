@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\stewart_center\\r02\\stewart_center.blend",
+  "asset_sha256": "6cfd1e47e74793ca5714b8e80ec4d47d78993aa6dd7755629f54cdc266973696",
+  "collection": "Asset_stewart_center",
+  "object_count": 1174,
+  "mesh_objects": 1163,
+  "bounds_min": [
+    -74.30000305175781,
+    -58.025001525878906,
+    -5.960464477539063e-08
+  ],
+  "bounds_max": [
+    64.25,
+    42.15999984741211,
+    24.0
+  ],
+  "size_m": [
+    138.5500030517578,
+    100.18499755859375,
+    24.0
+  ],
+  "blender": "5.2.3 LTS"
+}
