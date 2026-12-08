@@ -20,7 +20,7 @@
 - **Next:** a fresh primary reviewer for r03 (`review_r03/`, prompt from brief section 10 with rules 1-13 verbatim, incl. the rule 1 think-like-claude line and the rule 8 below-grade bullet). Then plan r04 from its deductions.
 - **Split research mode (brief 1.7):** research lead `6494d931-6f04-437f-84f7-c1854b6700cf` owns `research/second_pass/buildings/<id>/`, `second_pass/sources/` and `reference_index.json` (do not edit). REQUESTs 1-8 answered; the next request number is 9.
 - **Below grade (brief 1.5 waiver):** B121, B137, B142 A-F are not modelled; documented in `interior_layout.md`.
-- **Reviewers:** none running. Every round gets a fresh reviewer.
+- **Reviewers:** r03 primary reviewer `d3d4b564-17ae-4dbf-866e-73e8c1f7ebc5` launched 2026-12-08T03:10Z (prompt `scratch/reviewer_prompt_r03.md` in the modeler's brain folder, rules 1-13 verbatim incl. the rule 1 skill line and the rule 8 below-grade bullet; output `review_r03/`). If it stops on a harness error, resume it by message (same reviewer, same review). Every round gets a fresh reviewer.
 
 ## How to rebuild or render
 
