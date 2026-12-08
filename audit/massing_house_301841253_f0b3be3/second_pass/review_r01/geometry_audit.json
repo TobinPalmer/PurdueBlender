@@ -1,0 +1,53 @@
+{
+  "asset_path": "modular/buildings/massing_house_301841253_f0b3be3.blend",
+  "asset_sha256": "7e54e5932e963e75a4c5a08f3dd668cfa89dad404bebff92e6c6f175f2a6f53e",
+  "scene_name": "Building_massing_house_301841253_f0b3be3",
+  "collection_found": true,
+  "collection_name": "Asset_massing_house_301841253_f0b3be3",
+  "collection_objects": 39,
+  "scene_objects": 39,
+  "stray_objects": [],
+  "mesh_objects": 8,
+  "light_objects": 30,
+  "empty_objects": [
+    "AssetRoot_massing_house_301841253_f0b3be3"
+  ],
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 61,
+  "total_verts": 104238,
+  "total_faces": 83208,
+  "packed_images": [
+    "AGR_Addr607_Tex",
+    "AGR_Composite_Tex",
+    "AGR_CornerSign_Tex",
+    "AGR_Cornerstone_Tex",
+    "AGR_CrestBanner_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -16.98,
+    -19.866,
+    -3.05
+  ],
+  "bbox_max": [
+    12.7,
+    20.0,
+    13.35
+  ],
+  "bbox_size": [
+    29.68,
+    39.866,
+    16.4
+  ],
+  "visible_true_2d_sat_diff_overlaps": 1,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [
+    "AGR_Int_Partitions_Stairs_Ceilings[AGR_Plaster_Cream] vs AGR_Int_Partitions_Stairs_Ceilings[AGR_Epoxy_Kitchen] area=0.0077m2 dist=0.00mm @ (-10.15,4.34,0.53) n=(0.00,0.00,-1.00)"
+  ],
+  "same_overlap_samples": [],
+  "glazing_panes_checked": 85,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

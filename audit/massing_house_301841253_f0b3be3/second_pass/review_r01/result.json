@@ -1,0 +1,180 @@
+{
+  "building_id": "massing_house_301841253_f0b3be3",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841253_f0b3be3.blend",
+  "asset_sha256": "7e54e5932e963e75a4c5a08f3dd668cfa89dad404bebff92e6c6f175f2a6f53e",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-08T03:45:00Z",
+  "score": 6.80,
+  "exterior_score": 9.05,
+  "interior_score": 6.80,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_footprint_massing_proportions": 9.8,
+    "exterior_facades_portico_dormers_doors": 8.6,
+    "exterior_roof_chimneys_site_elements": 9.3,
+    "exterior_materials_signage_calibration": 8.8,
+    "interior_stairwells_safety_ceiling_integrity": 6.0,
+    "interior_spatial_partitioning_programming": 6.6,
+    "interior_bathrooms_kitchen_furnishings": 6.8,
+    "geometry_hygiene_portability_coplanar_sat": 9.6
+  },
+  "evidence": {
+    "reopened_saved_blend_independently": true,
+    "sha256_verified": true,
+    "scene_name": "Building_massing_house_301841253_f0b3be3",
+    "collection_name": "Asset_massing_house_301841253_f0b3be3",
+    "collection_objects": 39,
+    "scene_objects": 39,
+    "stray_objects": 0,
+    "mesh_objects": 8,
+    "light_objects": 30,
+    "empty_objects": ["AssetRoot_massing_house_301841253_f0b3be3"],
+    "camera_objects": 0,
+    "bad_lights": 0,
+    "materials_count": 61,
+    "total_verts": 104238,
+    "total_faces": 83208,
+    "packed_images": [
+      "AGR_Addr607_Tex",
+      "AGR_Composite_Tex",
+      "AGR_CornerSign_Tex",
+      "AGR_Cornerstone_Tex",
+      "AGR_CrestBanner_Tex"
+    ],
+    "external_images": 0,
+    "external_libraries": 0,
+    "local_bounds_m": {
+      "min": [-16.98, -19.866, -3.05],
+      "max": [12.7, 20.0, 13.35],
+      "size": [29.68, 39.866, 16.4]
+    },
+    "visible_true_2d_sat_diff_overlaps": 1,
+    "visible_true_2d_sat_same_overlaps": 0,
+    "glazing_panes_checked": 85,
+    "blocked_glazing_count": 0,
+    "geometry_audit_path": "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/geometry_audit.json",
+    "evaluator_script": "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/audit_and_render.py"
+  },
+  "reviewed_views": [
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/ext_01_east_portico.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/ext_02_se_corner.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/ext_03_sw_rear.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/ext_04_north_nw.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/probe_01_f1_foyer_stair.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/probe_02_f2_bath_showers.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/probe_03_f2_open_south.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/review_r01/renders/probe_04_f3_stair_hole.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_01_east_front_match.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_02_east_portico_close.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_04_se_corner_match.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_05_south_6th_match.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_06_sw_oblique_match.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_07_west_rear.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_09_north_elevation.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders/ext_10_roof_aerial_ortho.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_01_f1_grand_foyer.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_02_f1_formal_parlor.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_03_f1_dining_hall.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_04_f1_commercial_kitchen.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_05_f2_study_lounge.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_06_f2_community_bath.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_07_f2_chapter_suite.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_08_f3_cold_air_dorm.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_09_bsmt_billiards_rec.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/int_10_bsmt_chapter_hall.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/plan_00_basement.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/plan_01_f1.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/plan_02_f2.png",
+    "audit/massing_house_301841253_f0b3be3/second_pass/revision_r01/renders_interior/plan_03_f3.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "moderate",
+      "area": "Exterior — Portico Colors, Glazed Arched Dormer Windows, Rear Entry Doors & SE Sign/Fence",
+      "views": [
+        "review_r01/renders/ext_01_east_portico.png",
+        "review_r01/renders/ext_02_se_corner.png",
+        "review_r01/renders/ext_03_sw_rear.png",
+        "review_r01/renders/ext_04_north_nw.png",
+        "sources/sv_01_east_front.jpg",
+        "sources/sv_02_east_portico_close.jpg",
+        "sources/sv_04_se_corner_oblique.jpg",
+        "sources/sv_05_south_6th_st.jpg",
+        "sources/sv_06_sw_corner_oblique.jpg"
+      ],
+      "issue": "Against sv_01/02/04/05/06: (a) the East portico 3D 'A G R' letters render pale pastel mint-green instead of deep dark forest green, and the portico fascia is slightly light compared to the real deep navy fascia; (b) all 11 white arched roof dormers (and SE gable lunette) use opaque light-blue louvered vents rather than the real dark reflective glazed arched attic windows (clearly glass in sv_01/02/04); (c) the NE North porch and NW West rear porch (ext_04_north_nw.png, ext_07_west_rear.png) appear open/doorless instead of fitted with paneled exterior doors & hardware; (d) 'ALPHA GAMMA RHO' lettering on the SE monument sign (ext_02) is faint in direct sun, and the SW privacy fence (ext_03) reads as a flat light-beige panel with a vertical gap.",
+      "action": "Deepen portico 'A G R' letters to rich dark forest green and portico fascia to deep navy-slate; replace opaque dormer louvers (and SE gable lunette) with dark reflective glazed arched windows; install framed paneled exterior doors with hardware inside both the NE North and NW West rear porches; darken/sharpen carved lettering on AGR_CornerSign_Tex; and articulate the SW privacy fence with weathered brown-gray vertical cedar pickets closing the corner gap."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "Interior — Unguarded Stairwell Drop-Off Holes (F1/F2/F3), Floating Return Flight & Open F3 Ceiling Cavity",
+      "views": [
+        "review_r01/renders/probe_01_f1_foyer_stair.png",
+        "review_r01/renders/probe_04_f3_stair_hole.png",
+        "revision_r01/renders_interior/plan_01_f1.png",
+        "revision_r01/renders_interior/plan_02_f2.png",
+        "revision_r01/renders_interior/plan_03_f3.png"
+      ],
+      "issue": "(a) In the F1 Grand Foyer (probe_01_f1_foyer_stair.png), the basement stair floor cutout has zero safety guardrail along its open front/right edges and the upper F1->F2 return flight cantilevers unsupported into mid-air; (b) on F3 (probe_04_f3_stair_hole.png, plan_03_f3.png), walking off the green corridor runner drops straight into an unguarded open stairwell hole, the West stair hole on F3 is likewise unguarded, and the F3 ceiling slab is missing a huge rectangular cutout directly above the stairwell exposing a pitch-dark roof cavity (despite no 4th floor existing above F3).",
+      "action": "Enclose all open stairwell floor cutouts on F1, F2, and F3 (both Central and West stairs) with code-compliant 3-sided walnut/iron safety guardrails, anchor stair mid-landings onto structural posts/walls, and close the F3 ceiling slab continuously in finished cream plaster over both stairwells with warm overhead stairwell fixtures."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "area": "Interior — 2F & 3F Community Bathrooms (Showerhead Floating Across Window Glass & Unpunched Flat Sinks)",
+      "views": [
+        "review_r01/renders/probe_02_f2_bath_showers.png",
+        "revision_r01/renders_interior/int_06_f2_community_bath.png"
+      ],
+      "issue": "In the 2F (and stacked 3F) Community Bathroom (probe_02_f2_bath_showers.png): (a) the walk-in shower enclosures sit directly against two full-height exterior windows with the left metallic showerhead literally floating in mid-air across the exterior window glass and the tiled divider wall bisecting the window bays; (b) the 3 vanity sinks are flat solid unpunched grey ovals resting on top of a solid countertop instead of 3D recessed hollow porcelain sink basins.",
+      "action": "Relocate the walk-in showers onto a solid interior wet wall completely clear of exterior windows with full-height subway tile and clear glass doors, and punch the granite/quartz vanity countertop around true 3D recessed hollow porcelain sink basins with chrome drains and curved gooseneck faucets."
+    },
+    {
+      "id": "INT-3",
+      "severity": "critical",
+      "area": "Interior — Unpartitioned F2/F3 Warehouse Bedroom Wings & Sparse Basement Rooms",
+      "views": [
+        "review_r01/renders/probe_03_f2_open_south.png",
+        "revision_r01/renders_interior/plan_00_basement.png",
+        "revision_r01/renders_interior/plan_02_f2.png",
+        "revision_r01/renders_interior/plan_03_f3.png",
+        "revision_r01/renders_interior/int_09_bsmt_billiards_rec.png",
+        "revision_r01/renders_interior/int_10_bsmt_chapter_hall.png"
+      ],
+      "issue": "(a) The entire South wing (probe_03_f2_open_south.png) and NW wing of F2 (plan_02_f2.png), as well as the North and South wings of F3 (plan_03_f3.png), are giant unpartitioned open warehouse rooms with isolated single beds/desks floating in open floor space and no suite partition walls, doors, closets/wardrobes, rugs, or wall art; (b) in the Basement (plan_00_basement.png, int_09, int_10), the North Laundry is a bare empty room with 4 small boxes, the Billiards Lounge coffee table sits isolated far from the sofa on bare beige flooring without a rug or cue rack, and the Chapter Hall has bare beige floors/walls with the podium overlapping the lower text of the crest banner.",
+      "action": "Subdivide F2 South/NW wings and F3 North/South wings with interior partition walls and cased doors into properly proportioned furnished chapter suites (beds, desks, wardrobes/dressers, rugs, framed art, warm ceiling lights); furnish and brightly light the Basement North Laundry (6+ washers/dryers, folding tables, carts, troffers), group the Billiards Lounge seating on a woven rug with a wall cue rack, and add carpet/baseboards + raise the Delta Crest banner cleanly above the podium in the Basement Chapter Hall."
+    },
+    {
+      "id": "INT-4",
+      "severity": "moderate",
+      "area": "Interior & Hygiene — Parlor Lighting/Fireplace, Kitchen Sink/Range, Crest Typography & 1 SAT Overlap",
+      "views": [
+        "revision_r01/renders_interior/int_02_f1_formal_parlor.png",
+        "revision_r01/renders_interior/int_04_f1_commercial_kitchen.png",
+        "review_r01/renders/probe_01_f1_foyer_stair.png",
+        "review_r01/geometry_audit.json"
+      ],
+      "issue": "(a) 1F Formal Parlor (int_02) is dim/red-tinted with no visible glowing fire/logs in the fireplace and slightly detached ceiling beams; (b) 1F Commercial Kitchen (int_04) has a plain flat un-recessed sink block without cabinet doors/hollow basins and a range lacking oven doors/handles; (c) AGR_CrestBanner_Tex uses blocky 5x7 pixel-art font; (d) independent exact 2D-clipped SAT audit detects 1 diff-material coplanar overlap (AGR_Int_Partitions_Stairs_Ceilings[AGR_Plaster_Cream] vs [AGR_Epoxy_Kitchen], area=0.0077 m2, dist=0.00 mm at (-10.15, 4.34, 0.53), n=(0,0,-1)).",
+      "action": "Brighten 1F Formal Parlor native lighting, add glowing hearth logs/embers and attach coffered beams flush to ceiling; carve recessed double stainless basins with cabinet doors & oven doors/handles in 1F Commercial Kitchen; re-render AGR_CrestBanner_Tex with crisp TrueType Roman serif typography; and offset the 1 Kitchen epoxy-vs-plaster coplanar face by >=8 mm so exact SAT hits 0/0."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "reopened_saved_asset": "PASS",
+    "sha256_verified": "PASS",
+    "collection_hygiene": "PASS",
+    "portability_self_contained": "PASS",
+    "native_lighting_only": "PASS",
+    "footprint_bounds_preserved": "PASS",
+    "no_clipping_or_zfighting": "FAIL",
+    "no_material_exterior_discrepancies": "FAIL",
+    "no_material_interior_discrepancies": "FAIL",
+    "score_meets_threshold": "FAIL"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
