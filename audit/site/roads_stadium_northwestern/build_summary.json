@@ -1,0 +1,42 @@
+{
+  "blend": "modular/site/roads/roads_stadium_northwestern.blend",
+  "curbs_json": "research/campus_environment/curbs/roads_stadium_northwestern_curbs.json",
+  "ways_processed": 89,
+  "sub_segments": 226,
+  "owned_intersections_built": 177,
+  "roundabout_built": "roundabout_01",
+  "static_meshes": {
+    "Road_Asphalt_Arterial": 2528,
+    "Road_Asphalt_Collector": 7036,
+    "Road_Intersection_Pads_Weath": 2807,
+    "Road_Intersection_Pads_Fresh": 647,
+    "Road_Curbs_6in": 23964,
+    "Road_Paint_Centerlines": 3886,
+    "Road_Paint_LaneStripes": 1670,
+    "Road_Paint_BikeLanes": 66,
+    "Road_Medians_Brick": 4,
+    "Road_Medians_Curbs": 526,
+    "Road_Medians_Turf": 258,
+    "Road_Paint_Crosswalks": 3118,
+    "Road_ADA_Ramps": 4761,
+    "Road_ADA_Tactile": 529,
+    "Road_Roundabout_TruckApron": 64,
+    "Road_Roundabout_Island_Turf": 128,
+    "Road_Concrete_Pedestals": 332,
+    "Road_Concrete_Pedestal_Skirts": 1328
+  },
+  "static_total_faces": 53652,
+  "prop_instances": {
+    "Prop_TrafficSignal_MastArm": 14,
+    "Prop_Lamp_StreetLED_Single": 134,
+    "Prop_Lamp_StreetLED_Double": 14,
+    "Prop_Pedestrian_CrossingBeacon": 40,
+    "Prop_CityBus_Shelter": 2,
+    "Prop_StopSign_Post": 28,
+    "Prop_StreetSign_Post": 55,
+    "Prop_StormGrate_Curb": 172,
+    "Prop_FireHydrant_WL": 45
+  },
+  "prop_total_instances": 504,
+  "curb_rings_exported": 1011
+}
