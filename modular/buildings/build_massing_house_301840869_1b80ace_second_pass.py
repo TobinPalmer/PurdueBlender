@@ -835,16 +835,14 @@ def add_gabled_dormer(g_roof: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
     z_bot_cheek = Z_F3 + 0.006
     cf0 = c_front if out_dir < 0 else c_front - wt
     # Strictly disjoint cheek span behind front face (eliminates ALL SK_WhiteSiding <-> SK_WhiteTrim SAT hits!)
-    # Dormer pitched shingle roof runs full depth to c_back (0 sky gap in int_09 & ext_09!), while an interior SK_PlasterCream
-    # header spandrel at c_back cleanly seals the 16cm space between dormer tunnel ceiling & main sloped roof underside (0 dark triangles!)
+    # Dormer pitched shingle roof (thick=0.07, eave=z_top+0.10 -> underside z_top+0.03 >= main ceiling underside at c_back!)
+    # overlaps main roof by 15mm (c_back -/+ 0.015 -> ZERO coplanar edge SAT, ZERO sky gap, ZERO dark triangles in int_09!)
     if out_dir > 0:
         ck0, ck1 = c_back, cf0 - 0.008
-        rf0, rf1 = c_back - 0.04, c_front + 0.12
-        sp0, sp1 = c_back, c_back + 0.14
+        rf0, rf1 = c_back - 0.015, c_front + 0.12
     else:
         ck0, ck1 = cf0 + wt + 0.008, c_back
-        rf0, rf1 = c_front - 0.12, c_back + 0.04
-        sp0, sp1 = c_back - 0.14, c_back
+        rf0, rf1 = c_front - 0.12, c_back + 0.015
     if axis == "U":
         # Dormer front wall + 6-over-6 window + crisp gable pediment
         ops = [(s_c - hw + 0.22, s_c + hw - 0.22, z_sill + 0.16, z_top - 0.16)]
@@ -855,12 +853,11 @@ def add_gabled_dormer(g_roof: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
         # Seamless interior plaster dormer cheeks (ZERO exterior siding visible inside 3F!)
         g_trim.add_box(s_c - hw, s_c - hw + wt, ck0, ck1, z_bot_cheek, z_top, "SK_PlasterCream")
         g_trim.add_box(s_c + hw - wt, s_c + hw, ck0, ck1, z_bot_cheek, z_top, "SK_PlasterCream")
-        # Flat interior dormer tunnel ceiling + sealed vertical plaster spandrel up into main roof deck (ZERO sky gap / ZERO dark triangles in int_09!)
-        g_trim.add_box(s_c - hw + wt + 0.004, s_c + hw - wt - 0.004, ck0, ck1, z_top - 0.075, z_top - 0.005, "SK_CeilingWhite")
-        g_trim.add_box(s_c - hw - 0.01, s_c + hw + 0.01, sp0, sp1, z_top + 0.004, z_top + 0.36, "SK_PlasterCream")
-        # Pitched charcoal-shingle dormer roof (strictly disjoint halves at s_c ± 0.004 -> ZERO ridge SAT!)
-        g_roof.add_pitched_slab("V", rf0, rf1, s_c - hw - 0.12, z_top - 0.03, s_c - 0.004, z_top + h_gable + 0.06, 0.09, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
-        g_roof.add_pitched_slab("V", rf0, rf1, s_c + 0.004, z_top + h_gable + 0.06, s_c + hw + 0.12, z_top - 0.03, 0.09, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
+        # Flat interior dormer tunnel ceiling flush to main roof ceiling underside at c_back (ZERO sky gap, ZERO dark triangles!)
+        g_trim.add_box(s_c - hw + wt + 0.004, s_c + hw - wt - 0.004, ck0, ck1, z_top - 0.075, z_top + 0.008, "SK_CeilingWhite")
+        # Pitched charcoal-shingle dormer roof strictly ABOVE main attic ceiling plane at c_back (disjoint at s_c ± 0.004 -> 0 SAT!)
+        g_roof.add_pitched_slab("V", rf0, rf1, s_c - hw - 0.12, z_top + 0.10, s_c - 0.004, z_top + h_gable + 0.10, 0.07, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
+        g_roof.add_pitched_slab("V", rf0, rf1, s_c + 0.004, z_top + h_gable + 0.10, s_c + hw + 0.12, z_top + 0.10, 0.07, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
     else:
         ops = [(s_c - hw + 0.22, s_c + hw - 0.22, z_sill + 0.16, z_top - 0.16)]
         g_trim.add_wall_openings("V", cf0, wt, s_c - hw, s_c + hw, z_bot_cheek, z_top, ops,
@@ -869,10 +866,9 @@ def add_gabled_dormer(g_roof: MeshGroup, g_trim: MeshGroup, g_glass: MeshGroup,
         g_trim.add_gable_tri("V", cf0, wt, s_c - hw - 0.04, s_c + hw + 0.04, z_top, z_top + h_gable, "SK_WhiteTrim")
         g_trim.add_box(ck0, ck1, s_c - hw, s_c - hw + wt, z_bot_cheek, z_top, "SK_PlasterCream")
         g_trim.add_box(ck0, ck1, s_c + hw - wt, s_c + hw, z_bot_cheek, z_top, "SK_PlasterCream")
-        g_trim.add_box(ck0, ck1, s_c - hw + wt + 0.004, s_c + hw - wt - 0.004, z_top - 0.075, z_top - 0.005, "SK_CeilingWhite")
-        g_trim.add_box(sp0, sp1, s_c - hw - 0.01, s_c + hw + 0.01, z_top + 0.004, z_top + 0.36, "SK_PlasterCream")
-        g_roof.add_pitched_slab("U", rf0, rf1, s_c - hw - 0.12, z_top - 0.03, s_c - 0.004, z_top + h_gable + 0.06, 0.09, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
-        g_roof.add_pitched_slab("U", rf0, rf1, s_c + 0.004, z_top + h_gable + 0.06, s_c + hw + 0.12, z_top - 0.03, 0.09, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
+        g_trim.add_box(ck0, ck1, s_c - hw + wt + 0.004, s_c + hw - wt - 0.004, z_top - 0.075, z_top + 0.008, "SK_CeilingWhite")
+        g_roof.add_pitched_slab("U", rf0, rf1, s_c - hw - 0.12, z_top + 0.10, s_c - 0.004, z_top + h_gable + 0.10, 0.07, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
+        g_roof.add_pitched_slab("U", rf0, rf1, s_c + 0.004, z_top + h_gable + 0.10, s_c + hw + 0.12, z_top + 0.10, 0.07, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
 
 def add_tapered_chimney(g_shell: MeshGroup, g_trim: MeshGroup, u0: float, u1: float, v0: float, v1: float, z0: float, z_top: float):
     """Monumental Georgian tapered exterior red-brick chimney w/ limestone shoulder caps, corbelled crown & clay flue pots (sv_01, sv_08, sv_09!)."""
@@ -1216,39 +1212,39 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     def z_nn(v): return Z_RIDGE + (6.92 - Z_RIDGE) * (v - V_RN) / (36.84 - V_RN)
     def z_ns(v): return 6.92 + (Z_RIDGE - 6.92) * (v - 23.70) / (V_RN - 23.70)
     n_dorm_us = [2.60, 5.80, 10.60, 14.20, 19.00, 22.20]
-    g_roof.add_pitched_slab("U", -0.25, 24.86, V_RN, z_nn(V_RN), 33.35, z_nn(33.35), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", -0.25, 24.86, V_RN, z_nn(V_RN), 33.55, z_nn(33.55), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     g_roof.add_pitched_slab("U", -0.25, 24.86, 35.94, z_nn(35.94), 36.84, z_nn(36.84), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
     cur_u = -0.25
     for du in n_dorm_us:
-        g_roof.add_pitched_slab("U", cur_u, du - 0.79, 33.35, z_nn(33.35), 35.94, z_nn(35.94), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-        add_gabled_dormer(g_roof, g_trim, g_glass, "U", 35.85, 33.35, +1, du, Z_F3 + 0.42, w=1.56, h_wall=1.52, h_gable=0.56)
+        g_roof.add_pitched_slab("U", cur_u, du - 0.79, 33.55, z_nn(33.55), 35.94, z_nn(35.94), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+        add_gabled_dormer(g_roof, g_trim, g_glass, "U", 35.85, 33.55, +1, du, Z_F3 + 0.42, w=1.56, h_wall=1.52, h_gable=0.56)
         cur_u = du + 0.79
-    g_roof.add_pitched_slab("U", cur_u, 24.86, 33.35, z_nn(33.35), 35.94, z_nn(35.94), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", cur_u, 24.86, 33.55, z_nn(33.55), 35.94, z_nn(35.94), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
 
-    # South slope of North Wing (V = 23.70..30.27): exact linear z_ns(v) -> ZERO slope-drift SAT; Central Core starts at V=23.96 (above 2F ceiling!)
-    g_roof.add_pitched_slab("U", -0.25, 24.86, 27.15, z_ns(27.15), V_RN, z_ns(V_RN), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    # South slope of North Wing (V = 23.70..30.27): exact linear z_ns(v) -> ZERO slope-drift SAT; dormer c_back=26.95 flush w/ ceiling!
+    g_roof.add_pitched_slab("U", -0.25, 24.86, 26.95, z_ns(26.95), V_RN, z_ns(V_RN), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     g_roof.add_pitched_slab("U", -0.25, 13.50, 23.70, z_ns(23.70), 24.66, z_ns(24.66), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     cur_u = -0.25
     for du in (3.20, 9.20):
-        g_roof.add_pitched_slab("U", cur_u, du - 0.79, 24.66, z_ns(24.66), 27.15, z_ns(27.15), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-        add_gabled_dormer(g_roof, g_trim, g_glass, "U", 24.75, 27.15, -1, du, Z_F3 + 0.42, w=1.56, h_wall=1.52, h_gable=0.56)
+        g_roof.add_pitched_slab("U", cur_u, du - 0.79, 24.66, z_ns(24.66), 26.95, z_ns(26.95), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+        add_gabled_dormer(g_roof, g_trim, g_glass, "U", 24.75, 26.95, -1, du, Z_F3 + 0.42, w=1.56, h_wall=1.52, h_gable=0.56)
         cur_u = du + 0.79
-    g_roof.add_pitched_slab("U", cur_u, 13.50, 24.66, z_ns(24.66), 27.15, z_ns(27.15), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", cur_u, 13.50, 24.66, z_ns(24.66), 26.95, z_ns(26.95), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     # Closed roof transition over Central Core junction starting at V=23.98 (clear of V=23.96 brick end & above 2F ceiling!)
-    g_roof.add_pitched_slab("U", 13.54, 24.86, 23.98, z_ns(23.98), 27.15, z_ns(27.15), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", 13.54, 24.86, 23.98, z_ns(23.98), 26.95, z_ns(26.95), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
 
     # 2. Central East Wing Roof (N-S ridge at U_RE = 18.92, V = 13.91..23.96, exact linear z_ce(u) -> ZERO slope-drift SAT!)
     U_RE = 18.92
     def z_ce(u): return Z_RIDGE + (6.94 - Z_RIDGE) * (u - U_RE) / (24.55 - U_RE)
     e_dorm_vs = [15.25, 17.55, 19.85, 22.15]
-    g_roof.add_pitched_slab("V", 13.91, 23.96, U_RE, z_ce(U_RE), 21.65, z_ce(21.65), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("V", 13.91, 23.96, U_RE, z_ce(U_RE), 21.85, z_ce(21.85), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     g_roof.add_pitched_slab("V", 13.91, 23.96, 23.74, z_ce(23.74), 24.55, z_ce(24.55), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
     cur_v = 13.91
     for dv in e_dorm_vs:
-        g_roof.add_pitched_slab("V", cur_v, dv - 0.75, 21.65, z_ce(21.65), 23.74, z_ce(23.74), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-        add_gabled_dormer(g_roof, g_trim, g_glass, "V", 23.65, 21.65, +1, dv, Z_F3 + 0.42, w=1.48, h_wall=1.50, h_gable=0.54)
+        g_roof.add_pitched_slab("V", cur_v, dv - 0.75, 21.85, z_ce(21.85), 23.74, z_ce(23.74), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+        add_gabled_dormer(g_roof, g_trim, g_glass, "V", 23.65, 21.85, +1, dv, Z_F3 + 0.42, w=1.48, h_wall=1.50, h_gable=0.54)
         cur_v = dv + 0.75
-    g_roof.add_pitched_slab("V", cur_v, 23.96, 21.65, z_ce(21.65), 23.74, z_ce(23.74), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("V", cur_v, 23.96, 21.85, z_ce(21.85), 23.74, z_ce(23.74), 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
 
     # West slope of Central Core overlooking SW Sun Deck (U = 13.52..18.92, V = 13.91..23.96):
     # Watertight white-sided 3F WEST SHED DORMER w/ sloped-top trapezoid cheeks (ZERO black cavities, ZERO overhang gaps!)
@@ -1266,21 +1262,24 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # 3. South Wing Roof (E-W ridge at V_RS = 7.32, U = 11.52..24.58, V = 0.45..14.08, Z = 6.92..11.35)
     V_RS = 7.32
     g_roof.add_pitched_slab("U", 11.52, 24.58, V_RS, Z_RIDGE_S, 14.08, 7.12, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-    g_roof.add_pitched_slab("U", 11.52, 13.00, 0.45, 6.92, V_RS, Z_RIDGE_S, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-    g_roof.add_pitched_slab("U", 22.80, 24.58, 0.45, 6.92, V_RS, Z_RIDGE_S, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-    g_roof.add_pitched_slab("U", 13.008, 16.08, 0.45, 6.92, 1.55, 7.65, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
-    g_roof.add_pitched_slab("U", 18.87, 22.792, 0.45, 6.92, 1.55, 7.65, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", 11.52, 13.14, 0.45, 6.92, V_RS, Z_RIDGE_S, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", 22.66, 24.58, 0.45, 6.92, V_RS, Z_RIDGE_S, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", 13.148, 16.08, 0.45, 6.92, 1.55, 7.65, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
+    g_roof.add_pitched_slab("U", 18.87, 22.652, 0.45, 6.92, 1.55, 7.65, 0.16, "SK_RoofShingle", "SK_CeilingWhite", "SK_RoofShingle")
     # Tight-eave South shed dormer roof + sloped-top trapezoid cheeks (ZERO hollow cavities, ZERO white strips in ext_09!)
     g_roof.add_pitched_slab("U", 12.98, 22.82, 1.44, 9.65, V_RS, 11.18, 0.14, "SK_RoofShingle", "SK_CeilingWhite", "SK_WhiteTrim")
     ss_ops_w = [(13.75, 14.95, Z_F3 + 0.65, Z_F3 + 1.95)]
     ss_ops_e = [(20.45, 21.65, Z_F3 + 0.65, Z_F3 + 1.95)]
-    g_trim.add_wall_openings("U", 1.55, 0.16, 13.00, 16.09, Z_F3, 9.64, ss_ops_w, "SK_WhiteSiding", inner_face="N", inner_mat="SK_PlasterCream")
-    g_trim.add_wall_openings("U", 1.55, 0.16, 18.86, 22.80, Z_F3, 9.64, ss_ops_e, "SK_WhiteSiding", inner_face="N", inner_mat="SK_PlasterCream")
+    g_trim.add_wall_openings("U", 1.55, 0.16, 13.165, 16.09, Z_F3, 9.64, ss_ops_w, "SK_WhiteSiding", inner_face="N", inner_mat="SK_PlasterCream")
+    g_trim.add_wall_openings("U", 1.55, 0.16, 18.86, 22.635, Z_F3, 9.64, ss_ops_e, "SK_WhiteSiding", inner_face="N", inner_mat="SK_PlasterCream")
     for wa, wb, za, zb in ss_ops_w + ss_ops_e:
         add_window(g_trim, g_glass, "U", 1.55, 0.16, -1, wa, wb, za, zb, shutters=False)
-    # Sloped-top trapezoid South shed dormer cheeks staying strictly below main roof slope (z0_b=9.45 -> ZERO corner daylight triangle in probe_int_04!)
-    g_trim.add_trapezoid_wall("V", 13.00, 0.16, 1.72, 6.80, Z_F3, 9.62, 9.45, 10.96, "SK_WhiteSiding", "E", "SK_PlasterCream")
-    g_trim.add_trapezoid_wall("V", 22.64, 0.16, 1.72, 6.80, Z_F3, 9.62, 9.45, 10.96, "SK_WhiteSiding", "W", "SK_PlasterCream")
+    # Continuous sloped-top trapezoid South shed dormer cheeks covering the roof end-face 20mm proud (U=13.16 vs roof 13.14 ->
+    # 0 SAT, ZERO dark shingle edge, ZERO hanging fin, ZERO daylight slit in int_p04!) + airtight corner knee walls buried inside roof!
+    g_trim.add_trapezoid_wall("V", 13.00, 0.16, 1.55, 6.80, 7.46, 9.62, 10.84, 10.96, "SK_WhiteSiding", "E", "SK_PlasterCream")
+    g_trim.add_trapezoid_wall("V", 22.64, 0.16, 1.55, 6.80, 7.46, 9.62, 10.84, 10.96, "SK_WhiteSiding", "W", "SK_PlasterCream")
+    g_trim.add_box(12.12, 13.12, 1.57, 1.69, Z_F3, 7.58, "SK_PlasterCream")
+    g_trim.add_box(22.68, 23.97, 1.57, 1.69, Z_F3, 7.58, "SK_PlasterCream")
 
     # ------------------------------------------------------------------
     # D. TWIN MONUMENTAL 2-STORY 4-COLUMN WHITE PORTICOES (EAST 'Σ Κ' FRONT & NORTH PORTICO!)
