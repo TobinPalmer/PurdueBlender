@@ -31,5 +31,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-07T23:55:00Z"
+  "notes": "r03 in the live builder (commit f621f411: research answers 7 and 8 applied, G014 and G140 reworked from I06/I07/I08); fast QC job running before the r03 chain.",
+  "updated_at": "2026-12-08T00:50:00Z"
 }
