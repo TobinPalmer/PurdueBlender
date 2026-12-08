@@ -1,0 +1,132 @@
+{
+  "building_id": "massing_grant_street_parking_garage_pgg_f46c894",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend",
+  "asset_sha256": "9e86e13bcda8c57119a634de1c9956b0c3a515445266669e8fe2a2566816ed80",
+  "scene_name": "Building_massing_grant_street_parking_garage_pgg_f46c894",
+  "scene_match": true,
+  "collection_name": "Asset_massing_grant_street_parking_garage_pgg_f46c894",
+  "root_name": "AssetRoot_massing_grant_street_parking_garage_pgg_f46c894",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 143,
+  "mesh_count": 43,
+  "light_count": 99,
+  "empty_count": 1,
+  "camera_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "total_verts": 126318,
+  "total_faces": 39029,
+  "material_count": 34,
+  "packed_images": [
+    {
+      "name": "PGG_Clearance_Tex",
+      "size": [
+        1024,
+        128
+      ]
+    },
+    {
+      "name": "PGG_ElevatorDir_Tex",
+      "size": [
+        512,
+        320
+      ]
+    },
+    {
+      "name": "PGG_Level_1_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_2_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_3_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_4_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Level_5_Tex",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "PGG_Monument_Tex",
+      "size": [
+        512,
+        640
+      ]
+    },
+    {
+      "name": "PGG_Wayfinding_Tex",
+      "size": [
+        512,
+        128
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      295.1941,
+      372.4524
+    ],
+    "y": [
+      -293.7538,
+      -189.5392
+    ],
+    "z": [
+      -0.28,
+      20.31
+    ],
+    "dx": 77.2583,
+    "dy": 104.2146,
+    "dz": 20.59
+  },
+  "baseline_bounds": {
+    "file": "pgg_baseline.blend",
+    "x": [
+      296.361,
+      371.7464
+    ],
+    "y": [
+      -292.7625,
+      -190.7336
+    ],
+    "z": [
+      -0.16,
+      16.825
+    ]
+  },
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "exterior_glazing_tris_checked": 36,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

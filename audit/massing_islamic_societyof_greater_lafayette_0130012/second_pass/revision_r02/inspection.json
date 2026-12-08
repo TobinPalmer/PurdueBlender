@@ -1,0 +1,36 @@
+{
+  "asset_id": "massing_islamic_societyof_greater_lafayette_0130012",
+  "blend_path": "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend",
+  "sha256": "deedef827921e73c4d02bfa65a3c7c5b86d5d096ce21a78b732dea240ddef8bc",
+  "revision": "r02",
+  "exterior_renders": [
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\east.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_nw_oblique.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_roof_aerial.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_se_oblique.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_south_front.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_sw_gazebo.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\matched_west_russell.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\north.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\northeast.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\roof.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\south.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders\\west.png"
+  ],
+  "interior_renders": [
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_annex_iftar_kitchen.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_foyer_shoe_stair.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_foyer_sw_corner.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_main_prayer_hall.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_prayer_sw_beams.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_restroom.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L1_wudu_room.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L2_classroom.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L2_imam_office.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L2_library_imam.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L2_mashrabiya_niche.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\int_L2_womens_gallery.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\plan_L1_cutaway.png",
+    "audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/revision_r02\\renders_interior\\plan_L2_cutaway.png"
+  ]
+}

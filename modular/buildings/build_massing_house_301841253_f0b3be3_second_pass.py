@@ -1159,9 +1159,9 @@ def create_materials(textures):
     tc = nt.nodes.new("ShaderNodeTexCoord")
     rg = nt.nodes.new("ShaderNodeTexBrick")
     rg.offset = 0.5
-    rg.inputs["Color1"].default_value = (0.072, 0.012, 0.018, 1.0)
-    rg.inputs["Color2"].default_value = (0.048, 0.009, 0.014, 1.0)
-    rg.inputs["Mortar"].default_value = (0.115, 0.074, 0.028, 1.0)
+    rg.inputs["Color1"].default_value = (0.068, 0.044, 0.038, 1.0)
+    rg.inputs["Color2"].default_value = (0.048, 0.032, 0.028, 1.0)
+    rg.inputs["Mortar"].default_value = (0.135, 0.105, 0.068, 1.0)
     rg.inputs["Scale"].default_value = 6.5
     rg.inputs["Brick Width"].default_value = 0.55
     rg.inputs["Row Height"].default_value = 0.55
@@ -2372,9 +2372,9 @@ def add_switchback_stair(mb_int, x0, x1, y0, y1, z_lo, z_hi):
     # Mid-landing slab + oak landing floor + twin full-height structural support columns & header beam (ZERO floating landings!)
     mb_int.add_box(x0 + 0.04, x1 - 0.04, y_land, y1 - 0.04, z_mid - 0.18, z_mid, "AGR_Plaster_Cream")
     mb_int.add_box(x0 + 0.06, x1 - 0.06, y_land + 0.02, y1 - 0.06, z_mid + 0.006, z_mid + 0.034, "AGR_Wood_Oak")
-    mb_int.add_box(x0 + 0.05, x0 + 0.19, y_land + 0.04, y_land + 0.18, z_lo + 0.032, z_mid - 0.186, "AGR_Plaster_Cream")
-    mb_int.add_box(x1 - 0.19, x1 - 0.05, y_land + 0.04, y_land + 0.18, z_lo + 0.032, z_mid - 0.186, "AGR_Plaster_Cream")
-    mb_int.add_box(x0 + 0.05, x1 - 0.05, y_land + 0.04, y_land + 0.18, z_mid - 0.30, z_mid - 0.186, "AGR_Wood_Walnut")
+    mb_int.add_box(x0 + 0.05, x0 + 0.19, y_land + 0.04, y_land + 0.18, z_lo + 0.032, z_mid - 0.308, "AGR_Plaster_Cream")
+    mb_int.add_box(x1 - 0.19, x1 - 0.05, y_land + 0.04, y_land + 0.18, z_lo + 0.032, z_mid - 0.308, "AGR_Plaster_Cream")
+    mb_int.add_box(x0 + 0.05, x1 - 0.05, y_land + 0.04, y_land + 0.18, z_mid - 0.300, z_mid - 0.186, "AGR_Wood_Walnut")
     n_steps = 9
     y_start = y0 + 0.25
     step_d = (y_land - y_start) / n_steps
@@ -2484,8 +2484,8 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, x0, x1, y0, y1, z_fl, z_ce
     mb_int.add_box(x0 + 0.10, x1 - 0.10, y0 + 0.095, y0 + 0.115, z_fl + 0.054, z_fl + 1.50, "AGR_Tile_Subway")
     mb_int.add_box(x0 + 0.095, x0 + 0.115, y0 + 0.12, y1 - 0.12, z_fl + 0.054, z_fl + 0.80, "AGR_Tile_Subway")
 
-    # --- 2 Full-Height Subway-Tiled Walk-In Glass Showers along SOLID NORTH INTERIOR WALL (X = x0+0.48..x0+2.84, 100% clear of West windows!) ---
-    sh_x0, sh_x1 = x0 + 0.48, x0 + 2.84
+    # --- 2 Full-Height Subway-Tiled Walk-In Glass Showers along SOLID NORTH INTERIOR WALL (X = x0+0.72..x0+2.94, 100% clear of West windows!) ---
+    sh_x0, sh_x1 = x0 + 0.72, x0 + 2.94
     sh_xm = 0.5 * (sh_x0 + sh_x1)
     sh_y_front = y1 - 1.24
     # Full-height subway-tile back wall inside showers + 3 tiled partition walls (left, center, right)
@@ -2506,8 +2506,8 @@ def add_community_bathroom(mb_int, mb_furn, mb_glass, x0, x1, y0, y1, z_fl, z_ce
         mb_furn.add_cyl(sx_sh, y1 - 0.155, z_fl + 1.14, z_fl + 1.18, 0.060, "AGR_Stainless", segs=12)
         mb_furn.add_cyl(sx_sh, y1 - 0.65, z_fl + 0.048, z_fl + 0.056, 0.048, "AGR_Stainless", segs=12)  # floor drain
 
-    # --- 3-Basin Shaker Oak Vanity w/ TRUE 3D PUNCHED HOLLOW RECESSED PORCELAIN BASINS along North Wall (X = sh_x1+0.28..x1-0.24) ---
-    vx0, vx1 = sh_x1 + 0.28, x1 - 0.24
+    # --- 3-Basin Shaker Oak Vanity w/ TRUE 3D PUNCHED HOLLOW RECESSED PORCELAIN BASINS along North Wall (X = sh_x1+0.24..x1-0.24) ---
+    vx0, vx1 = sh_x1 + 0.24, x1 - 0.24
     # Glazed subway-tile backsplash behind vanity
     mb_int.add_box(vx0 - 0.12, vx1 + 0.12, y1 - 0.115, y1 - 0.095, z_fl + 0.054, z_fl + 1.50, "AGR_Tile_Subway")
     mb_furn.add_box(vx0 + 0.04, vx1 - 0.04, y1 - 0.68, y1 - 0.12, z_fl + 0.054, z_fl + 0.14, "AGR_Rubber_Cove")
@@ -2730,22 +2730,30 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_partition_y(mb_int, -6.20, ix_w + 0.15, ix_e - 0.15, zb, zbc, door_xs=[(-1.8, -0.4)])
     add_partition_y(mb_int,  8.80, ix_w + 0.15, ix_e - 0.15, zb, zbc, door_xs=[(-2.5, -1.1)])
     # --- Basement Hero 1: Chapter Meeting & Formal Ritual Hall (South, Y = -17..-6.2) ---
-    # Raised oak chapter dais + lectern + framed AGR Delta Chapter Crest Banner on South wall!
-    mb_furn.add_box(-3.6, 2.2, -16.8, -14.8, zb + 0.028, zb + 0.22, "AGR_Wood_Oak")
-    mb_furn.add_box(-1.1, -0.3, -15.4, -14.9, zb + 0.22, zb + 1.24, "AGR_Wood_Walnut")  # lectern
-    mb_furn.add_box(-2.4, 1.0, -17.00, -16.93, zb + 0.65, zb + 2.40, "AGR_Wood_Walnut")
-    mb_furn.add_quad_y(-16.922, -2.30, 0.90, zb + 0.72, zb + 2.33, "AGR_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
+    # Ceremonial woven Oriental chapter carpet inlay (strictly inside ix_e, zero green GI ceiling cast!) + continuous walnut baseboards!
+    mb_int.add_box(-6.2, 5.2, -16.6, -6.8, zb + 0.028, zb + 0.036, "AGR_Rug_Persian")
+    mb_int.add_box(ix_sw + 0.14, ix_se - 0.14, iy_s + 0.132, iy_s + 0.152, zb + 0.038, zb + 0.15, "AGR_Wood_Walnut")
+    mb_int.add_box(ix_sw + 0.132, ix_sw + 0.152, iy_s + 0.16, -6.30, zb + 0.038, zb + 0.15, "AGR_Wood_Walnut")
+    mb_int.add_box(ix_se - 0.152, ix_se - 0.132, iy_s + 0.16, iy_se - 0.16, zb + 0.038, zb + 0.15, "AGR_Wood_Walnut")
+    # Raised oak chapter dais + walnut lectern (shifted forward) + raised framed AGR Delta Chapter Crest Banner cleanly ABOVE lectern!
+    mb_furn.add_box(-3.6, 2.2, -16.8, -14.4, zb + 0.040, zb + 0.22, "AGR_Wood_Oak")
+    mb_furn.add_box(-1.1, -0.3, -14.8, -14.3, zb + 0.222, zb + 1.18, "AGR_Wood_Walnut")
+    mb_furn.add_box(-2.4, 1.0, -17.00, -16.93, zb + 1.12, zb + 2.52, "AGR_Wood_Walnut")
+    mb_furn.add_quad_y(-16.922, -2.30, 0.90, zb + 1.18, zb + 2.46, "AGR_CrestBanner_Mat", face_pos=True, uv_rect=(0, 0, 1, 1))
     # 3 rows of padded fraternity chapter benches
     for ry in (-12.6, -10.8, -9.0):
         for bx in (-3.2, 1.4):
             mb_furn.add_box(bx - 1.5, bx + 1.5, ry - 0.25, ry + 0.25, zb + 0.42, zb + 0.48, "AGR_Fabric_Green")
             mb_furn.add_box(bx - 1.5, bx + 1.5, ry + 0.18, ry + 0.26, zb + 0.48, zb + 0.88, "AGR_Wood_Walnut")
             for lx in (bx - 1.35, bx + 1.35):
-                mb_furn.add_box(lx - 0.05, lx + 0.05, ry - 0.20, ry + 0.20, zb + 0.030, zb + 0.42, "AGR_Wood_Walnut")
-    add_ceiling_luminaire(mb_int, lights_spec, -1.0, -11.5, zbc, energy=620.0, kind="troffer", size=2.2)
-    add_ceiling_luminaire(mb_int, lights_spec,  4.8, -12.5, zbc, energy=420.0, kind="troffer", size=1.8)
+                mb_furn.add_box(lx - 0.05, lx + 0.05, ry - 0.20, ry + 0.20, zb + 0.040, zb + 0.42, "AGR_Wood_Walnut")
+    add_ceiling_luminaire(mb_int, lights_spec, -1.0, -11.5, zbc, energy=660.0, kind="troffer", size=2.2)
+    add_ceiling_luminaire(mb_int, lights_spec,  4.8, -12.5, zbc, energy=440.0, kind="troffer", size=1.8)
 
     # --- Basement Hero 2: Brother Recreation & Billiards Lounge (Center, Y = -6.0..+8.6) ---
+    # Continuous walnut baseboards along East & West lounge walls
+    mb_int.add_box(ix_e - 0.152, ix_e - 0.132, -6.10, 8.70, zb + 0.038, zb + 0.15, "AGR_Wood_Walnut")
+    mb_int.add_box(ix_w + 0.132, ix_w + 0.152, -6.10, 8.70, zb + 0.038, zb + 0.15, "AGR_Wood_Walnut")
     # Regulation Billiards Table (X = 0.2..4.2, Y = -3.8..+0.8) w/ smooth 3D UV-sphere balls & dark recessed pockets!
     px, py = 2.2, -1.6
     mb_furn.add_box(px - 0.86, px + 0.86, py - 1.46, py + 1.46, zb + 0.72, zb + 0.84, "AGR_Wood_Walnut")
@@ -2753,10 +2761,8 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     for lx in (px - 0.72, px + 0.72):
         for ly in (py - 1.25, py + 1.25):
             mb_furn.add_cyl(lx, ly, zb + 0.032, zb + 0.72, 0.085, "AGR_Wood_Walnut", segs=12)
-    # 6 dark recessed leather corner & side pockets
     for pkx, pky in [(px-0.74, py-1.34), (px+0.74, py-1.34), (px-0.74, py), (px+0.74, py), (px-0.74, py+1.34), (px+0.74, py+1.34)]:
         mb_furn.add_cyl(pkx, pky, zb + 0.858, zb + 0.870, 0.062, "AGR_Cast_Iron", segs=12)
-    # Racked 15-ball triangle of true 3D UV-spheres + white cue ball!
     ball_cols = ["AGR_Ball_Yellow", "AGR_Ball_Red", "AGR_Ball_Blue", "AGR_Ball_Black", "AGR_Ball_Red", "AGR_Ball_Yellow", "AGR_Ball_Blue"]
     bi = 0
     for row in range(5):
@@ -2772,20 +2778,44 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_bar((px, py - 0.82, zb + 2.05), (px, py + 0.82, zb + 2.05), 0.018, "AGR_Gold_Brass", segs=8)
     for sy_p in (py - 0.65, py, py + 0.65):
         mb_furn.add_cyl(px, sy_p, zb + 1.88, zb + 2.04, 0.16, "AGR_Emerald_Lamp", segs=14, r_top=0.05)
-    # Leather sectional + big-screen TV + wall cue rack
-    add_lounge_sofa(mb_furn, -6.2, -2.5, zb, length=2.40, face_dir="+x", mat="AGR_Leather_Brown")
-    add_lounge_sofa(mb_furn, -3.6, -5.0, zb, length=2.20, face_dir="+y", mat="AGR_Leather_Brown")
-    mb_furn.add_box(-3.6, -1.6, -2.2, -1.3, zb + 0.42, zb + 0.47, "AGR_Wood_Walnut")
-    for lx in (-3.45, -1.75):
-        for ly in (-2.05, -1.45):
-            mb_furn.add_cyl(lx, ly, zb + 0.032, zb + 0.42, 0.024, "AGR_Bronze_Dark", segs=8)
-    add_ceiling_luminaire(mb_int, lights_spec, 2.2, -1.6, zbc, energy=520.0, kind="drum", size=2.0)
-    add_ceiling_luminaire(mb_int, lights_spec, -5.0, -2.0, zbc, energy=440.0, kind="drum", size=1.8)
-    # North Basement Laundry & Boiler Room (washers/dryers + twin boilers)
-    for wx in (-9.5, -8.3, -7.1, -5.9):
-        mb_furn.add_box(wx - 0.42, wx + 0.42, 16.5, 17.5, zb + 0.032, zb + 1.12, "AGR_Trim_White")
-        mb_furn.add_cyl(wx, 16.48, zb + 0.52, zb + 0.56, 0.22, "AGR_Stainless", segs=14)
-    add_ceiling_luminaire(mb_int, lights_spec, -6.5, 13.5, zbc, energy=360.0, kind="troffer", size=1.8)
+    # Wall-mounted walnut pool-cue rack w/ 5 tapered maple cues on East wall beside billiards table!
+    mb_furn.add_box(ix_e - 0.22, ix_e - 0.14, -2.55, -0.65, zb + 0.45, zb + 0.54, "AGR_Wood_Walnut")
+    mb_furn.add_box(ix_e - 0.22, ix_e - 0.14, -2.55, -0.65, zb + 1.72, zb + 1.80, "AGR_Wood_Walnut")
+    for cy_q in (-2.30, -1.95, -1.60, -1.25, -0.90):
+        mb_furn.add_cyl(ix_e - 0.18, cy_q, zb + 0.54, zb + 1.98, 0.014, "AGR_Wood_Oak", segs=8, r_top=0.007)
+    # Cohesive Leather Lounge Seating Group unified on woven Persian burgundy rug + walnut coffee table & framed Purdue art!
+    mb_furn.add_box(-6.9, -2.1, -5.8, -0.7, zb + 0.028, zb + 0.036, "AGR_Rug_Persian")
+    add_lounge_sofa(mb_furn, -6.1, -2.5, zb, length=2.40, face_dir="+x", mat="AGR_Leather_Brown")
+    add_lounge_sofa(mb_furn, -3.7, -4.9, zb, length=2.20, face_dir="+y", mat="AGR_Leather_Brown")
+    mb_furn.add_box(-4.8, -3.2, -3.2, -2.2, zb + 0.42, zb + 0.47, "AGR_Wood_Walnut")
+    for lx in (-4.68, -3.32):
+        for ly in (-3.08, -2.32):
+            mb_furn.add_cyl(lx, ly, zb + 0.038, zb + 0.42, 0.024, "AGR_Bronze_Dark", segs=8)
+    mb_furn.add_box(ix_e - 0.18, ix_e - 0.13, 1.4, 2.8, zb + 1.15, zb + 2.10, "AGR_Wood_Walnut")
+    mb_furn.add_quad_x(ix_e - 0.186, 1.46, 2.74, zb + 1.21, zb + 2.04, "AGR_SuiteArt_Mat", face_pos=False, uv_rect=(0, 0, 1, 1))
+    add_ceiling_luminaire(mb_int, lights_spec, 2.2, -1.6, zbc, energy=560.0, kind="drum", size=2.0)
+    add_ceiling_luminaire(mb_int, lights_spec, -4.8, -2.6, zbc, energy=480.0, kind="drum", size=1.8)
+    # --- Basement Hero 3: Fully Programmed North Commercial Laundry & Utility Room (Y = 8.9..17.9) ---
+    # 6 Commercial Front-Loading Washers & Dryers w/ front-facing stainless door bezels, dark glass drum windows & control panels
+    for wx in (-12.6, -11.4, -10.2, -9.0, -7.8, -6.6):
+        mb_furn.add_box(wx - 0.44, wx + 0.44, 16.86, 17.85, zb + 0.032, zb + 1.12, "AGR_Trim_White")
+        mb_furn.add_box(wx - 0.42, wx + 0.42, 16.82, 16.852, zb + 0.94, zb + 1.10, "AGR_Stall_Grey")
+        mb_furn.add_box(wx - 0.25, wx + 0.25, 16.826, 16.852, zb + 0.26, zb + 0.76, "AGR_Stainless")
+        mb_furn.add_box(wx - 0.17, wx + 0.17, 16.804, 16.818, zb + 0.34, zb + 0.68, "AGR_Screen_Dark")
+        mb_furn.add_box(wx + 0.20, wx + 0.24, 16.796, 16.822, zb + 0.44, zb + 0.58, "AGR_Bronze_Dark")
+    # 2 Central Oak Laundry Folding Tables w/ folded white & green linen stacks + 2 stainless rolling laundry carts!
+    for ftx in (-10.8, -5.8):
+        mb_furn.add_box(ftx - 1.35, ftx + 1.35, 12.6, 13.7, zb + 0.84, zb + 0.90, "AGR_Wood_Oak")
+        for lx in (ftx - 1.22, ftx + 1.22):
+            for ly in (12.72, 13.58):
+                mb_furn.add_cyl(lx, ly, zb + 0.032, zb + 0.84, 0.026, "AGR_Stainless", segs=8)
+        mb_furn.add_box(ftx - 0.75, ftx - 0.25, 12.90, 13.40, zb + 0.904, zb + 1.06, "AGR_Linen_White")
+        mb_furn.add_box(ftx + 0.25, ftx + 0.75, 12.90, 13.40, zb + 0.904, zb + 1.04, "AGR_Fabric_Green")
+    for ctx in (-8.3, -3.2):
+        mb_furn.add_box(ctx - 0.45, ctx + 0.45, 14.7, 15.4, zb + 0.16, zb + 0.78, "AGR_Stainless")
+        mb_furn.add_box(ctx - 0.40, ctx + 0.40, 14.75, 15.35, zb + 0.74, zb + 0.86, "AGR_Linen_White")
+    add_ceiling_luminaire(mb_int, lights_spec, -10.4, 13.6, zbc, energy=480.0, color=(0.98, 0.99, 1.0), kind="troffer", size=2.0)
+    add_ceiling_luminaire(mb_int, lights_spec,  -4.6, 13.6, zbc, energy=480.0, color=(0.98, 0.99, 1.0), kind="troffer", size=2.0)
 
     # =========================================================================
     # LEVEL 1: FIRST FLOOR (Z = 0.50 m) — Grand Foyer & Curved Stair, Formal Parlor
@@ -2797,9 +2827,14 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     _add_ceiling_plate(z1c, include_se=True, cut_stairs=True)
     _add_interior_perimeter_liners(z1, z1c, include_se=True)
 
-    # F1 Room Partitions (cleanly avoiding EVERY exterior window!)
+    # F1 Room Partitions (cleanly avoiding EVERY exterior window AND BOTH switchback stairwells st1 & st2!)
     add_partition_y(mb_int, -4.40, ix_w + 0.10, ix_e - 0.10, z1, z1c, door_xs=[(0.8, 3.2), (-6.8, -5.2)])   # Foyer <-> Formal Parlor
-    add_partition_y(mb_int,  4.40, ix_w + 0.10, ix_e - 0.10, z1, z1c, door_xs=[(1.0, 3.4), (-7.2, -5.6)])   # Foyer <-> Dining Hall / Kitchen
+    add_partition_y(mb_int,  4.40, -7.68, -4.68, z1, z1c, door_xs=[(-7.0, -5.6)])                           # West Service Hall <-> Kitchen (clear of st2!)
+    add_partition_y(mb_int,  4.40, -0.96, ix_e - 0.10, z1, z1c, door_xs=[(1.0, 3.4)])                       # Foyer <-> Dining Hall East (clear of st1!)
+    add_partition_y(mb_int,  5.88, -4.52, -0.96, z1, z1c, door_xs=[])                                       # st1 Grand Stairwell North Alcove Wall
+    add_partition_x(mb_int, -0.96,  4.48,  5.80, z1, z1c, door_ys=[])                                       # st1 Grand Stairwell East Alcove Return
+    add_partition_x(mb_int, -7.72,  4.48,  8.68, z1, z1c, door_ys=[])                                       # st2 West Stairwell East Enclosure Wall
+    add_partition_y(mb_int,  8.68, ix_w + 0.08, -7.80, z1, z1c, door_xs=[])                                 # st2 West Stairwell North Enclosure Wall
     add_partition_x(mb_int, -4.60, 4.48, iy_n - 0.10, z1, z1c, door_ys=[(6.5, 8.2)])                         # Dining Hall <-> Commercial Kitchen
     add_partition_x(mb_int,  5.62, iy_s + 0.10, iy_se - 0.10, z1, z1c, door_ys=[(-13.8, -11.8)])             # Parlor <-> SE Wing Study Room
     add_partition_x(mb_int, -4.60, -4.32, 4.32, z1, z1c, door_ys=[(-1.8, -0.4)])                             # Foyer <-> West Powder/Service Hall
@@ -2841,11 +2876,14 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # Woven Persian Burgundy Area Rug w/ warm gold border trim
     mb_furn.add_box(-6.9, 3.9, -15.5, -7.1, z1 + 0.026, z1 + 0.034, "AGR_Carpet_Tan")
     mb_furn.add_box(-6.7, 3.7, -15.3, -7.3, z1 + 0.036, z1 + 0.044, "AGR_Rug_Persian")
-    # Coffered White Colonial Ceiling Beams across Formal Parlor (cleanly non-coplanar at crossings & partitions!)
-    for bx in (-5.0, -1.2, 2.6):
-        mb_int.add_box(bx - 0.14, bx + 0.14, iy_s + 0.08, -4.55, z1c - 0.18, z1c - 0.026, "AGR_Trim_White")
+    # Coffered White Colonial Ceiling Beams flush-attached to Parlor ceiling (Y-beams cleanly segmented between X-beams -> ZERO gap & ZERO SAT!)
+    x_beams = (-5.0, -1.2, 2.6)
+    for bx in x_beams:
+        mb_int.add_box(bx - 0.14, bx + 0.14, iy_s + 0.06, -4.55, z1c - 0.18, z1c - 0.006, "AGR_Trim_White")
+    y_spans = [(ix_sw + 0.06, -5.146), (-4.854, -1.346), (-1.054, 2.454), (2.746, 5.48)]
     for by in (-13.0, -8.8):
-        mb_int.add_box(ix_sw + 0.08, 5.45, by - 0.14, by + 0.14, z1c - 0.172, z1c - 0.034, "AGR_Trim_White")
+        for xa_b, xb_b in y_spans:
+            mb_int.add_box(xa_b, xb_b, by - 0.14, by + 0.14, z1c - 0.18, z1c - 0.006, "AGR_Trim_White")
     # White colonial chair rail along Parlor South wall (cleanly below sills!)
     mb_int.add_box(ix_sw + 0.04, ix_e - 0.04, iy_s + 0.008, iy_s + 0.036, z1 + 0.80, z1 + 0.85, "AGR_Trim_White")
     # Carved Colonial White & Walnut Fireplace Mantel centered directly on real South Exterior Chimney (NON-OVERLAPPING piers/frieze -> ZERO black corners!)
@@ -2856,11 +2894,13 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_box(fx - 1.32, fx + 1.32, iy_s + 0.04, iy_s + 0.44, z1 + 1.22, z1 + 1.50, "AGR_Trim_White")
     mb_furn.add_box(fx - 1.44, fx + 1.44, iy_s + 0.04, iy_s + 0.54, z1 + 1.502, z1 + 1.66, "AGR_Wood_Walnut")
     mb_furn.add_box(fx - 0.64, fx + 0.64, iy_s + 0.04, iy_s + 0.20, z1 + 0.14, z1 + 1.216, "AGR_Brick_Retaining")
-    # Wrought-iron fireplace grate + stacked split firewood logs + glowing orange embers + brass fire-tools stand!
-    mb_furn.add_box(fx - 0.42, fx + 0.42, iy_s + 0.22, iy_s + 0.46, z1 + 0.16, z1 + 0.24, "AGR_Cast_Iron")
-    for lz, ang_off in [(z1 + 0.28, -0.18), (z1 + 0.30, 0.16), (z1 + 0.38, 0.0)]:
-        mb_furn.add_bar((fx - 0.36, iy_s + 0.34 + ang_off * 0.2, lz), (fx + 0.36, iy_s + 0.34 - ang_off * 0.2, lz + 0.04), 0.055, "AGR_Wood_Walnut", segs=10)
-    mb_furn.add_sphere(fx, iy_s + 0.34, z1 + 0.25, 0.28, 0.12, 0.08, "AGR_Ember_Glow", u_segs=10, v_segs=6)
+    # Elevated wrought-iron grate + split firewood logs + vivid glowing hearth fire embers clearly visible in Parlor!
+    mb_furn.add_box(fx - 0.44, fx + 0.44, iy_s + 0.22, iy_s + 0.50, z1 + 0.20, z1 + 0.28, "AGR_Cast_Iron")
+    for lz, ang_off in [(z1 + 0.34, -0.18), (z1 + 0.36, 0.18), (z1 + 0.46, -0.04), (z1 + 0.50, 0.12)]:
+        mb_furn.add_bar((fx - 0.38, iy_s + 0.36 + ang_off * 0.22, lz), (fx + 0.38, iy_s + 0.36 - ang_off * 0.22, lz + 0.05), 0.062, "AGR_Wood_Walnut", segs=10)
+    mb_furn.add_sphere(fx, iy_s + 0.38, z1 + 0.38, 0.32, 0.14, 0.15, "AGR_Ember_Glow", u_segs=12, v_segs=8)
+    mb_furn.add_sphere(fx - 0.18, iy_s + 0.36, z1 + 0.52, 0.12, 0.08, 0.16, "AGR_Ember_Glow", u_segs=10, v_segs=6)
+    mb_furn.add_sphere(fx + 0.16, iy_s + 0.36, z1 + 0.50, 0.11, 0.08, 0.14, "AGR_Ember_Glow", u_segs=10, v_segs=6)
     mb_furn.add_cyl(fx + 1.15, iy_s + 0.52, z1 + 0.14, z1 + 0.17, 0.09, "AGR_Gold_Brass", segs=12)
     mb_furn.add_cyl(fx + 1.15, iy_s + 0.52, z1 + 0.17, z1 + 0.78, 0.012, "AGR_Gold_Brass", segs=8)
     # Framed Delta Chapter Crest Banner mounted proudly above fireplace mantel!
@@ -2894,8 +2934,9 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     mb_furn.add_box(3.15, 3.50, -9.95, -9.68, z1 + 0.464, z1 + 0.506, "AGR_Book_Navy")
     add_stocked_bookcase(mb_furn, -2.5, -4.74, z1, width=2.20, face_dir="-y", seed=101)
     add_stocked_bookcase(mb_furn,  0.1, -4.74, z1, width=2.00, face_dir="-y", seed=102)
-    add_ceiling_luminaire(mb_int, lights_spec, -3.1, -14.8, z1c, energy=620.0, kind="chandelier", size=2.2)
-    add_ceiling_luminaire(mb_int, lights_spec,  0.7, -10.9, z1c, energy=560.0, kind="chandelier", size=2.2)
+    add_ceiling_luminaire(mb_int, lights_spec, -3.1, -14.8, z1c, energy=820.0, color=(1.0, 0.96, 0.91), kind="chandelier", size=2.4)
+    add_ceiling_luminaire(mb_int, lights_spec,  0.7, -10.9, z1c, energy=780.0, color=(1.0, 0.96, 0.91), kind="chandelier", size=2.4)
+    add_ceiling_luminaire(mb_int, lights_spec, -6.5,  -8.0, z1c, energy=440.0, color=(1.0, 0.96, 0.91), kind="drum", size=1.8)
 
     # --- F1 SE WING STUDY ROOM (X = 5.75..9.25, Y = -17.1..-9.1, matching KJG render!) ---
     add_study_desk_set(mb_furn, 7.6, -15.4, z1, face_dir="-y")
@@ -2920,15 +2961,21 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     add_ceiling_luminaire(mb_int, lights_spec, -0.6, 13.8, z1c, energy=560.0, kind="chandelier", size=2.2)
 
     # --- F1 HERO 4: COMMERCIAL FRATERNITY KITCHEN (X = -15.0..-4.7, Y = +4.5..+18.0) ---
-    # Commercial speckled epoxy floor + level glazed white subway-tile backsplash!
-    mb_int.add_box(ix_nw + 0.04, -4.72, 9.20, iy_n - 0.04, z1 + 0.026, z1 + 0.036, "AGR_Epoxy_Kitchen")
-    mb_int.add_box(ix_w + 0.04, -4.72, 4.52, 9.20, z1 + 0.026, z1 + 0.036, "AGR_Epoxy_Kitchen")
+    # Commercial speckled epoxy floor (cleanly cut around st2 stairwell & offset 8 mm above partition bottom -> 0/0 SAT!)
+    mb_int.add_box(ix_nw + 0.04, -4.72, 9.20, iy_n - 0.04, z1 + 0.032, z1 + 0.042, "AGR_Epoxy_Kitchen")
+    mb_int.add_box(-7.60, -4.72, 4.56, 9.19, z1 + 0.032, z1 + 0.042, "AGR_Epoxy_Kitchen")
+    mb_int.add_box(ix_w + 0.04, -7.61, 8.78, 9.19, z1 + 0.032, z1 + 0.042, "AGR_Epoxy_Kitchen")
     mb_int.add_box(-4.78, -4.75, 9.20, 17.50, z1 + 0.92, z1 + 2.15, "AGR_Tile_Subway")
-    # 6-Burner Commercial Gas Range (cast-iron spider grates, red knobs, oven doors, smooth 32-seg stockpot & ceiling-ducted stainless hood!)
+    # 6-Burner Commercial Gas Range (cast-iron spider grates, red knobs, framed oven doors w/ tubular chrome handles, 32-seg stockpot & ducted hood!)
     rx, ry = -5.45, 13.6
-    mb_furn.add_box(rx - 0.46, rx + 0.46, ry - 0.95, ry + 0.95, z1 + 0.042, z1 + 0.90, "AGR_Stainless")
-    mb_furn.add_box(rx - 0.50, rx - 0.46, ry - 0.86, ry - 0.06, z1 + 0.16, z1 + 0.68, "AGR_Stainless")  # oven door 1
-    mb_furn.add_box(rx - 0.50, rx - 0.46, ry + 0.06, ry + 0.86, z1 + 0.16, z1 + 0.68, "AGR_Stainless")  # oven door 2
+    mb_furn.add_box(rx - 0.46, rx + 0.46, ry - 0.95, ry + 0.95, z1 + 0.046, z1 + 0.90, "AGR_Stainless")
+    for oy0, oy1 in [(ry - 0.86, ry - 0.06), (ry + 0.06, ry + 0.86)]:
+        mb_furn.add_box(rx - 0.495, rx - 0.462, oy0, oy1, z1 + 0.14, z1 + 0.68, "AGR_Stall_Grey")
+        mb_furn.add_box(rx - 0.506, rx - 0.496, oy0 + 0.05, oy1 - 0.05, z1 + 0.19, z1 + 0.63, "AGR_Bronze_Dark")
+        # Tubular horizontal stainless oven door pull handle
+        mb_furn.add_bar((rx - 0.555, oy0 + 0.08, z1 + 0.60), (rx - 0.555, oy1 - 0.08, z1 + 0.60), 0.014, "AGR_Stainless", segs=8)
+        mb_furn.add_bar((rx - 0.50, oy0 + 0.12, z1 + 0.60), (rx - 0.555, oy0 + 0.12, z1 + 0.60), 0.011, "AGR_Stainless", segs=6)
+        mb_furn.add_bar((rx - 0.50, oy1 - 0.12, z1 + 0.60), (rx - 0.555, oy1 - 0.12, z1 + 0.60), 0.011, "AGR_Stainless", segs=6)
     for ky in [ry - 0.76 + k * 0.30 for k in range(6)]:
         mb_furn.add_cyl(rx - 0.49, ky, z1 + 0.76, z1 + 0.81, 0.026, "AGR_Knob_Red", segs=10)
     # 6 cast-iron square spider grates + mirror-smooth 32-seg stainless stockpot w/ lid & handles!
@@ -2940,14 +2987,27 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # Ceiling-ducted stainless commercial exhaust hood + baffle filters
     mb_furn.add_box(rx - 0.58, rx + 0.52, ry - 1.15, ry + 1.15, z1 + 2.02, z1 + 2.52, "AGR_Stainless")
     mb_furn.add_box(rx - 0.22, rx + 0.22, ry - 0.32, ry + 0.32, z1 + 2.52, z1c - 0.01, "AGR_Stainless")
-    # Recessed Double Stainless Commercial Sink + Curved Gooseneck Pre-Rinse Sprayer along East Kitchen Wall (Y = 9.8..12.0)
-    mb_furn.add_box(-5.85, -4.82, 9.60, 12.10, z1 + 0.042, z1 + 0.88, "AGR_Stainless")
-    for sy_k in (10.30, 11.40):
-        mb_furn.add_box(-5.70, -4.98, sy_k - 0.38, sy_k + 0.38, z1 + 0.884, z1 + 0.900, "AGR_Concrete_Dark")
-        mb_furn.add_cyl(-5.34, sy_k, z1 + 0.902, z1 + 0.910, 0.032, "AGR_Stainless", segs=10)
+    # TRUE 3D PUNCHED RECESSED DOUBLE STAINLESS COMMERCIAL SINK w/ Under-Sink Cabinet Doors, Handles & Gooseneck Pre-Rinse Sprayer!
+    mb_furn.add_box(-5.85, -4.82, 9.60, 12.10, z1 + 0.046, z1 + 0.62, "AGR_Stainless")  # lower cabinet base below tubs
+    # 4 recessed under-sink cabinet doors w/ dark-bronze vertical pulls!
+    for k in range(4):
+        dy0 = 9.68 + k * 0.59
+        dy1 = dy0 + 0.54
+        mb_furn.add_box(-5.885, -5.855, dy0, dy1, z1 + 0.12, z1 + 0.78, "AGR_Stall_Grey")
+        mb_furn.add_box(-5.912, -5.888, dy0 + 0.06, dy0 + 0.10, z1 + 0.44, z1 + 0.66, "AGR_Bronze_Dark")
+    # Hollow punched top counter rails around 2 deep recessed stainless commercial basins (Z = 0.62..0.88)!
+    mb_furn.add_box(-5.85, -5.66, 9.60, 12.10, z1 + 0.622, z1 + 0.88, "AGR_Stainless")  # front counter rim
+    mb_furn.add_box(-5.00, -4.82, 9.60, 12.10, z1 + 0.622, z1 + 0.88, "AGR_Stainless")  # back counter ledge
+    for ya_s, yb_s in [(9.60, 9.90), (10.72, 10.98), (11.80, 12.10)]:
+        mb_furn.add_box(-5.658, -5.002, ya_s, yb_s, z1 + 0.622, z1 + 0.88, "AGR_Stainless")  # end/center divider bridges
+    for sy_k in (10.31, 11.39):
+        # Recessed stainless basin floor + dark drain strainer inside 26 cm deep hollow tub!
+        mb_furn.add_box(-5.65, -5.01, sy_k - 0.40, sy_k + 0.40, z1 + 0.622, z1 + 0.645, "AGR_Stall_Grey")
+        mb_furn.add_cyl(-5.33, sy_k, z1 + 0.648, z1 + 0.658, 0.042, "AGR_Stainless", segs=12)
+        mb_furn.add_cyl(-5.33, sy_k, z1 + 0.660, z1 + 0.665, 0.022, "AGR_Cast_Iron", segs=10)
     mb_furn.add_cyl(-4.92, 10.85, z1 + 0.884, z1 + 1.42, 0.016, "AGR_Stainless", segs=8)
     mb_furn.add_bar((-4.92, 10.85, z1 + 1.42), (-5.28, 10.85, z1 + 1.46), 0.014, "AGR_Stainless", segs=8)
-    mb_furn.add_bar((-5.28, 10.85, z1 + 1.46), (-5.34, 10.85, z1 + 1.26), 0.013, "AGR_Stainless", segs=8)
+    mb_furn.add_bar((-5.28, 10.85, z1 + 1.46), (-5.34, 10.85, z1 + 1.24), 0.013, "AGR_Stainless", segs=8)
     # Stainless Commercial Prep Island (w/ butcher-block cutting board, mixing bowls & cookware) + Upper Dish Shelf + Twin Reach-In Refrigerators (strictly BETWEEN North windows!)
     mb_furn.add_box(-9.2, -7.8, 11.2, 15.2, z1 + 0.86, z1 + 0.92, "AGR_Stainless")
     mb_furn.add_box(-9.1, -7.9, 11.3, 15.1, z1 + 0.22, z1 + 0.26, "AGR_Stainless")
@@ -2979,14 +3039,24 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     _add_ceiling_plate(z2c, include_se=True, cut_stairs=True)
     _add_interior_perimeter_liners(z2, z2c, include_se=True)
 
-    # Central N-S Double-Loaded Corridor (X ∈ [-3.6, -1.0], Y ∈ [-10.2..+10.0]) w/ Forest-Green Carpet Runner!
-    mb_int.add_box(-3.45, -1.15, -10.1, 1.35, z2 + 0.026, z2 + 0.034, "AGR_Carpet_Runner")
-    mb_int.add_box(-3.45, -1.15, 5.85, 13.5, z2 + 0.026, z2 + 0.034, "AGR_Carpet_Runner")
-    add_partition_x(mb_int, -0.95, -10.2, 14.0, z2, z2c, door_ys=[(-8.8, -7.8), (-2.2, -0.4), (7.2, 8.2), (11.5, 12.5)], door_leaf_dir=1)
-    add_partition_x(mb_int, -3.65, -10.2, 1.35, z2, z2c, door_ys=[(-5.8, -4.8), (-2.0, -1.0)], door_leaf_dir=-1)
+    # Central N-S Double-Loaded Corridor & Full Suite Partitions (subdividing ALL F2 South, SE, North & NW wings into real suites!)
+    mb_int.add_box(-3.45, -1.15, -13.5, 1.35, z2 + 0.026, z2 + 0.034, "AGR_Carpet_Runner")
+    mb_int.add_box(-3.45, -1.15,  5.85, 13.8, z2 + 0.026, z2 + 0.034, "AGR_Carpet_Runner")
+    add_partition_x(mb_int, -0.95, -13.6, 13.9, z2, z2c, door_ys=[(-12.4, -11.4), (-8.8, -7.8), (-2.2, -0.4), (7.2, 8.2), (11.5, 12.5)], door_leaf_dir=1)
+    add_partition_x(mb_int, -3.65, -13.6, 1.35, z2, z2c, door_ys=[(-12.4, -11.4), (-7.8, -6.8), (-2.0, -1.0)], door_leaf_dir=-1)
+    add_partition_x(mb_int, -3.65,  5.85, 13.9, z2, z2c, door_ys=[(11.2, 12.2)], door_leaf_dir=-1)
+    # South wing suite cross-walls & SE Wing suite partition (eliminates open warehouse!)
     add_partition_y(mb_int, -4.40, -0.84, ix_e - 0.08, z2, z2c, door_xs=[])
     add_partition_y(mb_int,  4.40, -0.84, ix_e - 0.08, z2, z2c, door_xs=[])
-    add_partition_y(mb_int, -10.20, ix_sw + 0.08, ix_e - 0.08, z2, z2c, door_xs=[(-2.8, -1.8), (1.5, 2.5)])
+    add_partition_y(mb_int, -10.20, -0.84, ix_e - 0.08, z2, z2c, door_xs=[])
+    add_partition_y(mb_int, -13.60, -3.54, -1.06, z2, z2c, door_xs=[])  # corridor south end cap
+    add_partition_x(mb_int, -2.30, iy_s + 0.08, -13.70, z2, z2c, door_ys=[])  # divides SW vs South-Center suites
+    add_partition_x(mb_int,  5.62, iy_s + 0.08, iy_se - 0.08, z2, z2c, door_ys=[(-13.4, -12.2)], door_leaf_dir=1)  # SE Wing Suite
+    # North & NW wing suite partitions (subdivides North warehouse into Mid-East North, NE, North-Center & NW Suites!)
+    add_partition_y(mb_int, 10.20, -0.84, ix_e - 0.08, z2, z2c, door_xs=[])
+    add_partition_y(mb_int, 13.90, -3.54, -1.06, z2, z2c, door_xs=[(-2.8, -1.8)], door_leaf_dir=1)  # North-Center suite door
+    add_partition_x(mb_int, -10.80, iy_nw + 0.08, iy_n - 0.08, z2, z2c, door_ys=[(11.2, 12.2)], door_leaf_dir=-1)  # NW Wing Suite
+    add_partition_y(mb_int,  9.20, -10.70, -3.75, z2, z2c, door_xs=[(-7.2, -6.2)], door_leaf_dir=1)  # North-West hall separator
 
     # --- F2 HERO 1: 2F BROTHER STUDY & COLLABORATION LOUNGE (X = -0.85..+5.65, Y = -4.3..+4.3, KJG render!) ---
     mb_furn.add_box(0.0, 4.8, -3.4, 3.4, z2 + 0.026, z2 + 0.035, "AGR_Carpet_Tan")
@@ -3005,59 +3075,77 @@ def build_interior(mb_struct, mb_int, mb_furn, mb_glass, lights_spec):
     # --- F2 HERO 2: 2F TILED MULTI-FIXTURE COMMUNITY BATHROOM (X = -10.90..-3.75, Y = -10.10..-4.50) ---
     add_community_bathroom(mb_int, mb_furn, mb_glass, ix_w + 0.04, -3.75, -10.10, -4.50, z2, z2c, lights_spec=lights_spec, emit_light=True)
 
-    # --- F2 FURNISHED CHAPTER STUDY/SLEEPING SUITES (South, SE Wing, NE, West, NW Wing!) ---
+    # --- F2 9 FULLY FURNISHED & PARTITIONED CHAPTER SUITES (Beds + Desks + Wardrobes + Rugs + Framed Art + Dedicated Lights!) ---
     suite_specs_f2 = [
-        ( 2.4, -14.8, "-y", "AGR_Fabric_Green"),  # South-East Suite
-        (-5.8, -14.8, "-y", "AGR_Fabric_Navy"),   # South-West Suite
-        ( 7.6, -13.2, "+x", "AGR_Fabric_Green"),  # SE Wing Suite
-        ( 2.8,  -7.2, "+x", "AGR_Fabric_Navy"),   # Mid-East South Suite
-        ( 2.8,   7.2, "+x", "AGR_Fabric_Green"),  # Mid-East North Suite
-        ( 0.6,  14.8, "+y", "AGR_Fabric_Navy"),   # NE Suite
-        (-7.4,  -1.4, "-x", "AGR_Fabric_Green"),  # West Center Suite
-        (-12.8, 13.8, "-x", "AGR_Fabric_Navy"),   # NW Wing Suite
+        # (bed_x, bed_y, hdir, dmat, desk_x, desk_y, desk_dir, wr_x, wr_y, wr_dir, rug_x, rug_y, art_pos)
+        ( 2.4, -14.8, "-y", "AGR_Fabric_Green",  0.8, -14.8, "-y",  4.8, -11.0, "-y",  1.6, -13.2, ("x",   5.52, -15.2, False)),  # South-Center Suite
+        (-6.2, -14.8, "-y", "AGR_Fabric_Navy",  -4.6, -14.8, "-y", -7.9, -11.4, "+x", -5.8, -13.0, ("x",  -3.75, -14.2, False)),  # South-West Suite
+        ( 7.6, -14.2, "+x", "AGR_Fabric_Green",  7.6, -11.2, "+y",  6.1, -15.6, "+x",  7.4, -12.8, ("x",   5.74, -14.6, True)),   # SE Wing Suite
+        ( 3.2,  -7.2, "+x", "AGR_Fabric_Navy",   1.4,  -7.2, "-y",  0.2,  -5.0, "-y",  2.2,  -7.2, ("y",  -4.50,  2.4, False)),  # Mid-East South Suite
+        ( 3.2,   7.2, "+x", "AGR_Fabric_Green",  1.4,   7.2, "+y",  0.2,   5.0, "+y",  2.2,   7.2, ("y",   4.50,  2.4, True)),   # Mid-East North Suite
+        ( 1.2,  15.6, "+y", "AGR_Fabric_Navy",   1.2,  12.6, "-y", -0.5,  15.2, "+x",  1.0,  14.2, ("x",  -0.82, 14.0, True)),   # NE Corner Suite
+        (-6.4,  15.6, "+y", "AGR_Fabric_Green", -6.4,  12.4, "-y", -4.2,  15.4, "-x", -6.4,  14.0, ("x",  -3.78, 13.0, False)),  # North-Center Suite
+        (-7.4,  -1.4, "-x", "AGR_Fabric_Green", -5.6,  -1.4, "-y", -4.2,   1.4, "-x", -6.8,  -1.2, ("x",  -3.78,  0.4, False)),  # West Center Suite
+        (-13.2, 14.6, "-x", "AGR_Fabric_Navy", -13.2,  11.6, "-y", -11.3, 15.2, "-x", -13.0, 13.2, ("x", -10.92, 13.6, False)),  # NW Wing Suite
     ]
-    for si, (sx, sy, hdir, dmat) in enumerate(suite_specs_f2):
+    for sx, sy, hdir, dmat, dx_s, dy_s, ddir, wx, wy, wdir, rgx, rgy, art in suite_specs_f2:
         add_twin_bed(mb_furn, sx, sy, z2, head_dir=hdir, mat_duvet=dmat)
-        dx_d = -1.6 if sx > 0 else 1.6
-        add_study_desk_set(mb_furn, sx + dx_d, sy, z2, face_dir="+y" if sy > 0 else "-y")
-        add_ceiling_luminaire(mb_int, lights_spec, sx, sy, z2c, energy=360.0, kind="drum",
-                              emit_light=(si in (0, 2, 4, 6, 7)), size=1.6)
-    add_ceiling_luminaire(mb_int, lights_spec, -2.3, -6.5, z2c, energy=340.0, kind="drum", size=1.4)
-    add_ceiling_luminaire(mb_int, lights_spec, -2.3,  8.5, z2c, energy=340.0, kind="drum", size=1.4)
+        add_study_desk_set(mb_furn, dx_s, dy_s, z2, face_dir=ddir)
+        add_wardrobe_and_suite_decor(mb_furn, wx, wy, z2, face_dir=wdir, rug_cx=rgx, rug_cy=rgy, art_pos=art)
+        add_ceiling_luminaire(mb_int, lights_spec, rgx, rgy, z2c, energy=380.0, kind="drum", emit_light=True, size=1.6)
+    add_ceiling_luminaire(mb_int, lights_spec, -2.3, -7.2, z2c, energy=360.0, kind="drum", size=1.4)
+    add_ceiling_luminaire(mb_int, lights_spec, -2.3,  9.2, z2c, energy=360.0, kind="drum", size=1.4)
 
     # =========================================================================
-    # LEVEL 3: THIRD FLOOR (Z = 7.05 m) — SIGNATURE COLD-AIR BUNK DORMITORY
-    #          (matching KJG 2018 cutaway!), 3F Study Suites & 3F Community Bathroom
+    # LEVEL 3: THIRD FLOOR (Z = 7.05 m) — SIGNATURE COLD-AIR BUNK DORMITORY,
+    #          SEALED CONTINUOUS CEILING (cut_stairs=False!), & SUBDIVIDED SUITES!
     # =========================================================================
     z3 = Z_F3
     z3c = z3 + 2.70
     _add_floor_finish(z3, mat_main="AGR_Wood_Floor", include_se=False, cut_stairs=True)
-    _add_ceiling_plate(z3c, include_se=False, cut_stairs=True)
+    _add_ceiling_plate(z3c, include_se=False, cut_stairs=False)  # SEALED CONTINUOUS F3 CEILING OVER BOTH STAIRWELLS (ZERO DARK CAVITY!)
     _add_interior_perimeter_liners(z3, z3c, include_se=False)
 
-    # Corridor & Cold-Air Dormitory Partition
+    # Central Corridor + Full F3 South, North & NW Suite Partitions!
     mb_int.add_box(-3.45, -1.15, -10.1, 1.35, z3 + 0.026, z3 + 0.034, "AGR_Carpet_Runner")
-    add_partition_x(mb_int, -0.95, -10.2, 10.2, z3, z3c, door_ys=[(-1.8, -0.2), (6.5, 7.8)], door_leaf_dir=1)
-    add_partition_x(mb_int, -3.65, -10.2, 1.35, z3, z3c, door_ys=[(-5.8, -4.8)], door_leaf_dir=-1)
-    add_partition_y(mb_int, -10.20, ix_sw + 0.08, ix_e - 0.08, z3, z3c, door_xs=[(-2.8, -1.8)])
+    mb_int.add_box(-3.45, -1.15,  5.85, 13.6, z3 + 0.026, z3 + 0.034, "AGR_Carpet_Runner")
+    add_partition_x(mb_int, -0.95, -10.2, 13.8, z3, z3c, door_ys=[(-1.8, -0.2), (6.5, 7.8), (11.5, 12.5)], door_leaf_dir=1)
+    add_partition_x(mb_int, -3.65, -10.2,  1.35, z3, z3c, door_ys=[(-7.8, -6.8), (-2.0, -1.0)], door_leaf_dir=-1)
+    add_partition_x(mb_int, -3.65,  5.85, 13.8, z3, z3c, door_ys=[(11.2, 12.2)], door_leaf_dir=-1)
+    add_partition_y(mb_int, -10.20, ix_sw + 0.08, ix_e - 0.08, z3, z3c, door_xs=[(-2.8, -1.8), (0.8, 1.8)])
+    add_partition_x(mb_int,  -1.80, iy_s + 0.08, -10.30, z3, z3c, door_ys=[])  # divides F3 SW vs SE suites
+    add_partition_y(mb_int,  10.20, -0.84, ix_e - 0.08, z3, z3c, door_xs=[])
+    add_partition_y(mb_int,  13.80, -3.54, -1.06, z3, z3c, door_xs=[(-2.8, -1.8)], door_leaf_dir=1)
+    add_partition_x(mb_int, -10.80, iy_nw + 0.08, iy_n - 0.08, z3, z3c, door_ys=[(11.2, 12.2)], door_leaf_dir=-1)
+    add_partition_y(mb_int,   9.20, -10.70, -3.75, z3, z3c, door_xs=[(-7.2, -6.2)], door_leaf_dir=1)
 
     # --- F3 HERO: SIGNATURE COLD-AIR BUNK DORMITORY (X = -0.85..+5.65, Y = -10.0..+10.0, exact KJG cutaway!) ---
-    # 2 parallel rows x 6 solid-oak double bunk beds (24 brothers sleeping quarters!) with navy & forest-green bedding!
     bunk_ys = [-8.2, -5.2, -2.2, 0.8, 3.8, 6.8]
     for bi, by in enumerate(bunk_ys):
         add_bunk_bed(mb_furn, 0.55, by, z3, along="x", mat_duvet="AGR_Fabric_Navy" if bi % 2 == 0 else "AGR_Fabric_Green")
         add_bunk_bed(mb_furn, 4.15, by, z3, along="x", mat_duvet="AGR_Fabric_Green" if bi % 2 == 0 else "AGR_Fabric_Navy")
-    add_ceiling_luminaire(mb_int, lights_spec, 2.35, -4.8, z3c, energy=520.0, kind="drum", size=2.2)
-    add_ceiling_luminaire(mb_int, lights_spec, 2.35,  3.2, z3c, energy=520.0, kind="drum", size=2.2)
+    add_ceiling_luminaire(mb_int, lights_spec, 2.35, -4.8, z3c, energy=540.0, kind="drum", size=2.2)
+    add_ceiling_luminaire(mb_int, lights_spec, 2.35,  3.2, z3c, energy=540.0, kind="drum", size=2.2)
 
-    # Stacked 3F Tiled Community Bathroom + South & NW 3F Study Suites
+    # Stacked 3F Tiled Community Bathroom + 6 Subdivided & Furnished F3 Chapter Suites!
     add_community_bathroom(mb_int, mb_furn, mb_glass, ix_w + 0.04, -3.75, -10.10, -4.50, z3, z3c, lights_spec=lights_spec, emit_light=False)
-    for sx, sy, hdir in [(2.0, -14.8, "-y"), (-5.5, -14.8, "-y"), (-7.4, -1.4, "-x"), (-12.8, 13.8, "-x")]:
-        add_twin_bed(mb_furn, sx, sy, z3, head_dir=hdir, mat_duvet="AGR_Fabric_Navy")
-        add_study_desk_set(mb_furn, sx + (-1.6 if sx > 0 else 1.6), sy, z3, face_dir="+y")
-    add_ceiling_luminaire(mb_int, lights_spec, -1.5, -14.2, z3c, energy=420.0, kind="drum", size=2.0)
-    add_ceiling_luminaire(mb_int, lights_spec, -10.5, 13.8, z3c, energy=380.0, kind="drum", size=1.8)
-    add_ceiling_luminaire(mb_int, lights_spec, -2.3, 3.6, z3c, energy=320.0, kind="drum", size=1.4)  # stairwell shaft top light
+    suite_specs_f3 = [
+        ( 2.4, -14.8, "-y", "AGR_Fabric_Green",  0.8, -14.8, "-y",  4.8, -11.0, "-y",  1.6, -13.2, ("y", -10.30,  2.2, False)),
+        (-5.8, -14.8, "-y", "AGR_Fabric_Navy",  -4.2, -14.8, "-y", -7.9, -11.4, "+x", -5.4, -13.2, ("x",  -1.92, -14.0, False)),
+        (-7.4,  -1.4, "-x", "AGR_Fabric_Green", -5.6,  -1.4, "-y", -4.2,   1.4, "-x", -6.8,  -1.2, ("x",  -3.78,  0.4, False)),
+        ( 1.2,  15.6, "+y", "AGR_Fabric_Navy",   1.2,  12.6, "-y", -0.5,  15.2, "+x",  1.0,  14.2, ("x",  -0.82, 14.0, True)),
+        (-6.4,  15.6, "+y", "AGR_Fabric_Green", -6.4,  12.4, "-y", -4.2,  15.4, "-x", -6.4,  14.0, ("x",  -3.78, 13.0, False)),
+        (-13.2, 14.6, "-x", "AGR_Fabric_Navy", -13.2,  11.6, "-y", -11.3, 15.2, "-x", -13.0, 13.2, ("x", -10.92, 13.6, False)),
+    ]
+    for sx, sy, hdir, dmat, dx_s, dy_s, ddir, wx, wy, wdir, rgx, rgy, art in suite_specs_f3:
+        add_twin_bed(mb_furn, sx, sy, z3, head_dir=hdir, mat_duvet=dmat)
+        add_study_desk_set(mb_furn, dx_s, dy_s, z3, face_dir=ddir)
+        add_wardrobe_and_suite_decor(mb_furn, wx, wy, z3, face_dir=wdir, rug_cx=rgx, rug_cy=rgy, art_pos=art)
+        add_ceiling_luminaire(mb_int, lights_spec, rgx, rgy, z3c, energy=380.0, kind="drum", emit_light=True, size=1.6)
+    # Warm stairwell shaft ceiling lights directly mounted on sealed F3 plaster ceiling above BOTH stairwells!
+    add_ceiling_luminaire(mb_int, lights_spec, -2.72, 3.60, z3c, energy=420.0, kind="drum", size=1.6)
+    add_ceiling_luminaire(mb_int, lights_spec, -9.35, 6.20, z3c, energy=360.0, kind="drum", size=1.4)
+    add_ceiling_luminaire(mb_int, lights_spec, -2.30, -5.0, z3c, energy=360.0, kind="drum", size=1.4)
 
 
 # ---------------------------------------------------------------------------
