@@ -198,13 +198,29 @@ def gen_rug_geo():
     for y in range(0, H, 8):
         tone = 186 if (y // 8) % 2 == 0 else 202
         d.line([(0, y), (W, y)], fill=(tone, tone - 4, tone - 10, 255), width=4)
-    # Crisp charcoal diamond trellis pattern
+    # Crisp subtle woven charcoal-taupe diamond trellis pattern w/ soft warm edge (no harsh black border line!)
     step = 64
     for x in range(-step, W + step, step):
         for y in range(-step, H + step, step):
-            d.polygon([(x, y - 28), (x + 28, y), (x, y + 28), (x - 28, y)], outline=(78, 80, 84, 255), width=3)
-    d.rectangle([8, 8, W - 9, H - 9], outline=(62, 64, 68, 255), width=12)
+            d.polygon([(x, y - 28), (x + 28, y), (x, y + 28), (x - 28, y)], outline=(112, 110, 106, 255), width=3)
+    d.rectangle([4, 4, W - 5, H - 5], outline=(146, 140, 130, 255), width=6)
     img.save(OUT / "tex_ce_rug_geo.png")
+
+
+def gen_exit_sign():
+    """Crisp architectural illuminated green '< EXIT >' corridor ceiling sign."""
+    W, H = 512, 192
+    img = Image.new("RGBA", (W, H), (22, 26, 30, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([10, 10, W - 11, H - 11], fill=(18, 22, 26, 255), outline=(168, 174, 182, 255), width=6)
+    fnt = get_font(102, bold=True)
+    txt = "EXIT"
+    bb = d.textbbox((0, 0), txt, font=fnt)
+    d.text(((W - (bb[2] - bb[0])) // 2, 34), txt, fill=(44, 232, 108, 255), font=fnt)
+    # Crisp glowing left & right directional chevrons
+    d.polygon([(36, 96), (76, 62), (76, 130)], fill=(44, 232, 108, 255))
+    d.polygon([(W - 36, 96), (W - 76, 62), (W - 76, 130)], fill=(44, 232, 108, 255))
+    img.save(OUT / "tex_ce_exit_sign.png")
 
 
 if __name__ == "__main__":
@@ -217,4 +233,5 @@ if __name__ == "__main__":
     gen_art_geo()
     gen_art_purdue()
     gen_rug_geo()
-    print("Generated 9 Campus Edge textures in", OUT)
+    gen_exit_sign()
+    print("Generated 10 Campus Edge textures in", OUT)

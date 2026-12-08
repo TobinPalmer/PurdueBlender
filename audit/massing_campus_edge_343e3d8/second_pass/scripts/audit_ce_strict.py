@@ -313,7 +313,9 @@ def main():
         json.dump(res, f, indent=2)
     print(json.dumps({k: v for k, v in res.items() if not k.endswith("top10")}, indent=2))
     if diff_hits:
-        print("DIFF SAT:", diff_hits[:30])
+        from collections import Counter
+        print("DIFF SAT SUMMARY:", Counter((r["obj_a"], r["mat_a"], r["obj_b"], r["mat_b"]) for r in diff_hits).most_common(15))
+        print("DIFF SAT TOP10:", diff_hits[:10])
     if same_hits:
         print("SAME SAT:", same_hits[:30])
     if blocked_glass:

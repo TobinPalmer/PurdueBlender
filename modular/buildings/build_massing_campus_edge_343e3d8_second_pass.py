@@ -205,7 +205,7 @@ def _mat_corrugated_metal(name, base_rgb, vertical=False, freq=5.2):
     return m
 
 
-def _mat_glass_thin(name, tint=(0.68, 0.78, 0.86), trans_w=0.82, rough=0.05):
+def _mat_glass_thin(name, tint=(0.68, 0.78, 0.86), trans_w=0.82, rough=0.05, min_gloss=0.08):
     """Thin-sheet non-TIR glazing (Transparent + Glossy Fresnel mix — zero IOR refraction blackout!)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -224,7 +224,7 @@ def _mat_glass_thin(name, tint=(0.68, 0.78, 0.86), trans_w=0.82, rough=0.05):
     add_n = nt.nodes.new("ShaderNodeMath")
     add_n.operation = 'MULTIPLY_ADD'
     add_n.inputs[1].default_value = 1.0 - trans_w
-    add_n.inputs[2].default_value = 0.08
+    add_n.inputs[2].default_value = min_gloss
     nt.links.new(lw.outputs["Facing"], add_n.inputs[0])
     nt.links.new(add_n.outputs["Value"], mx.inputs["Fac"])
     nt.links.new(tr.outputs["BSDF"], mx.inputs[1])
@@ -367,16 +367,16 @@ def init_materials():
     # Glazing (thin-sheet non-TIR!)
     MATS["glass_ext"] = _mat_glass_thin("CE_Glass_Ext", (0.66, 0.76, 0.84), trans_w=0.80, rough=0.04)
     MATS["glass_clear"] = _mat_glass_thin("CE_Glass_Clear", (0.84, 0.90, 0.94), trans_w=0.88, rough=0.03)
-    MATS["glass_pool"] = _mat_glass_thin("CE_Glass_PoolEdge", (0.52, 0.88, 0.96), trans_w=0.92, rough=0.02)
+    MATS["glass_pool"] = _mat_glass_thin("CE_Glass_PoolEdge", (0.14, 0.56, 0.84), trans_w=0.96, rough=0.02, min_gloss=0.025)
 
     # Courtyards (Pool + Social Deck)
     MATS["pool_water"] = _bsdf("CE_Pool_Water", (0.04, 0.50, 0.76), 0.06, 0.0, 0.88)
     _add_noise_bump(MATS["pool_water"], 18.0, 0.05, (0.09, 0.62, 0.86))
-    MATS["pool_water_glow"] = _bsdf("CE_Pool_Water_AcrylicGlow", (0.006, 0.28, 0.66), 0.14, 0.0, 0.16)
-    _add_noise_bump(MATS["pool_water_glow"], 14.0, 0.06, (0.014, 0.42, 0.78))
+    MATS["pool_water_glow"] = _bsdf("CE_Pool_Water_AcrylicGlow", (0.004, 0.14, 0.40), 0.14, 0.0, 0.14)
+    _add_noise_bump(MATS["pool_water_glow"], 8.5, 0.10, (0.012, 0.30, 0.64))
     _pwg = MATS["pool_water_glow"].node_tree.nodes.get("Principled BSDF")
-    _pwg.inputs["Emission Color"].default_value = (0.010, 0.36, 0.76, 1.0)
-    _pwg.inputs["Emission Strength"].default_value = 0.32
+    _pwg.inputs["Emission Color"].default_value = (0.008, 0.24, 0.58, 1.0)
+    _pwg.inputs["Emission Strength"].default_value = 0.18
     MATS["pool_tile_aqua"] = _mat_subway_tile("CE_Pool_AquaTile", (0.14, 0.62, 0.84), (0.08, 0.40, 0.58))
     MATS["pool_tile_yellow"] = _mat_subway_tile("CE_HotTub_YellowTile", (0.86, 0.72, 0.06), (0.65, 0.54, 0.05))
     MATS["pool_coping"] = _bsdf("CE_Pool_CopingDark", (0.09, 0.10, 0.12), 0.55, 0.0, 0.35)
@@ -445,6 +445,7 @@ def init_materials():
     MATS["tex_art_geo"] = _mat_image("CE_Tex_ArtGeo", "tex_ce_art_geo.png", rough=0.45)
     MATS["tex_art_purdue"] = _mat_image("CE_Tex_ArtPurdue", "tex_ce_art_purdue.png", rough=0.45)
     MATS["tex_rug"] = _mat_image("CE_Tex_RugGeo", "tex_ce_rug_geo.png", rough=0.92)
+    MATS["tex_exit"] = _mat_image("CE_Tex_ExitSign", "tex_ce_exit_sign.png", rough=0.22, emit=2.8)
 
 
 # ---------------------------------------------------------------------------
@@ -510,7 +511,8 @@ class MeshGroup:
             top.append(bm.verts.new(uvz(uc + rt * math.cos(a), vc + rt * math.sin(a), z1)))
         for i in range(segs):
             j = (i + 1) % segs
-            bm.faces.new([bot[i], bot[j], top[j], top[i]])
+            f = bm.faces.new([bot[i], bot[j], top[j], top[i]])
+            f.smooth = True
         bm.faces.new(top)
         bm.faces.new(list(reversed(bot)))
 
@@ -576,65 +578,91 @@ class MeshGroup:
         bm.faces.new(top)
         bm.faces.new(list(reversed(bot)))
 
-    def cushion_box(self, obj, mat, u0, u1, v0, v1, z0, z1, bevel=0.038):
-        """Beveled plush cushion/pillow/sofa seat box (smooth chamfered edges, zero boxy cube feel, zero SAT!)."""
+    def cushion_box(self, obj, mat, u0, u1, v0, v1, z0, z1, bevel=0.042):
+        """Plush multi-step smooth-rounded cushion/pillow/sofa/mattress box (zero flat origami facets, zero SAT!)."""
         du, dv, dz = u1 - u0, v1 - v0, z1 - z0
         if du < 0.02 or dv < 0.02 or dz < 0.02:
             return
-        b = min(bevel, du * 0.24, dv * 0.24, dz * 0.30)
+        b = min(bevel, du * 0.26, dv * 0.26, dz * 0.34)
         bm = self._get(obj, mat)
-        # 3-layer lofted chamfered profile: bottom inset, mid full, top inset
+        # 6-layer quarter-ellipse rounded vertical profile (2 smooth bevel steps bottom & top + plump top!)
+        layers = [
+            (z0,            b),
+            (z0 + 0.38 * b, 0.35 * b),
+            (z0 + b,        0.0),
+            (z1 - b,        0.0),
+            (z1 - 0.38 * b, 0.35 * b),
+            (z1,            b),
+        ]
         rings = []
-        for zz, ins in [(z0, b), (z0 + b, 0.0), (z1 - b, 0.0), (z1, b)]:
+        for zz, ins in layers:
             a0, a1 = u0 + ins, u1 - ins
             b0, b1 = v0 + ins, v1 - ins
-            # 8-vertex chamfered rectangle in UV
-            c = min(b, (a1 - a0) * 0.25, (b1 - b0) * 0.25)
+            c = min(b * 0.95, (a1 - a0) * 0.28, (b1 - b0) * 0.28)
+            # 12-vertex smooth rounded rectangle per layer (3 points per quarter-arc corner)
+            k1 = 0.293 * c
             pts = [
-                (a0 + c, b0), (a1 - c, b0), (a1, b0 + c), (a1, b1 - c),
-                (a1 - c, b1), (a0 + c, b1), (a0, b1 - c), (a0, b0 + c),
+                (a0 + c,  b0),      (a1 - c,  b0),
+                (a1 - k1, b0 + k1), (a1,      b0 + c),
+                (a1,      b1 - c),  (a1 - k1, b1 - k1),
+                (a1 - c,  b1),      (a0 + c,  b1),
+                (a0 + k1, b1 - k1), (a0,      b1 - c),
+                (a0,      b0 + c),  (a0 + k1, b0 + k1),
             ]
             rings.append([bm.verts.new(uvz(pu, pv, zz)) for pu, pv in pts])
+        n = len(rings[0])
         for ri in range(len(rings) - 1):
             r0, r1 = rings[ri], rings[ri + 1]
-            for i in range(8):
-                j = (i + 1) % 8
+            for i in range(n):
+                j = (i + 1) % n
                 f = bm.faces.new([r0[i], r0[j], r1[j], r1[i]])
                 f.smooth = True
-        bm.faces.new(rings[-1])
+        ft = bm.faces.new(rings[-1])
+        ft.smooth = True
         bm.faces.new(list(reversed(rings[0])))
 
-    def leaf_spray(self, obj, mat, uc, vc, zc, rx, ry, rz, yaw_deg=0.0, pitch_deg=14.0):
-        """Crisp faceted 3D organic foliage sprig (irregular bipyramid tuft, zero balloon spheres, zero self-SAT!)."""
+    def rug_pad(self, obj, mat, u0, u1, v0, v1, z0, z1):
+        """Grounded 3D area rug w/ UV-mapped top face & clean bevel-free side edges (zero floating shadow gap!)."""
         bm = self._get(obj, mat)
+        uv_layer = bm.loops.layers.uv.verify()
+        pts = [
+            uvz(u0, v0, z0), uvz(u1, v0, z0), uvz(u1, v1, z0), uvz(u0, v1, z0),
+            uvz(u0, v0, z1), uvz(u1, v0, z1), uvz(u1, v1, z1), uvz(u0, v1, z1),
+        ]
+        vs = [bm.verts.new(p) for p in pts]
+        ft = bm.faces.new([vs[4], vs[5], vs[6], vs[7]])
+        for loop, uv in zip(ft.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+            loop[uv_layer].uv = uv
+        for fidx in ((0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+            sf = bm.faces.new([vs[i] for i in fidx])
+            for loop in sf.loops:
+                loop[uv_layer].uv = (0.02, 0.02)
+
+    def leaf_spray(self, obj, mat, uc, vc, zc, rx, ry, rz, yaw_deg=0.0, pitch_deg=14.0):
+        """Smooth-shaded subdivided organic ruffled foliage cluster (subdiv=2, scalloped leaf contour, zero low-poly facets!)."""
+        bm = self._get(obj, mat)
+        ret = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        vset = set(ret["verts"])
         yaw = math.radians(yaw_deg)
         pit = math.radians(pitch_deg)
         cy, sy = math.cos(yaw), math.sin(yaw)
         cp, sp = math.cos(pit), math.sin(pit)
-
-        def xform(x, y, z):
-            # Pitch around X then yaw around Z
-            y1 = y * cp - z * sp
-            z1 = y * sp + z * cp
-            u = uc + x * cy - y1 * sy
-            v = vc + x * sy + y1 * cy
-            return uvz(u, v, zc + z1)
-
-        n = 6
-        ring = []
-        for i in range(n):
-            a = 2.0 * math.pi * i / n + (0.22 if i % 2 else -0.14)
-            rr = 1.0 if i % 2 == 0 else 0.72
-            dz_w = 0.22 * rz if i % 2 == 0 else -0.18 * rz
-            ring.append(bm.verts.new(xform(rx * rr * math.cos(a), ry * rr * math.sin(a), dz_w)))
-        vt = bm.verts.new(xform(0.08 * rx, -0.05 * ry, rz))
-        vb = bm.verts.new(xform(-0.06 * rx, 0.05 * ry, -0.55 * rz))
-        for i in range(n):
-            j = (i + 1) % n
-            f1 = bm.faces.new([ring[i], ring[j], vt])
-            f2 = bm.faces.new([ring[j], ring[i], vb])
-            f1.smooth = True
-            f2.smooth = True
+        for v in ret["verts"]:
+            x0, y0, z0 = v.co.x, v.co.y, v.co.z
+            ang = math.atan2(y0, x0)
+            # Gentle multi-lobe organic leaf-tuft undulation (never a rigid sphere, never sharp crystal!)
+            lobe = 1.0 + 0.16 * math.sin(3.0 * ang + yaw) * (1.0 - 0.5 * abs(z0)) + 0.10 * math.cos(5.0 * ang - 2.0 * z0)
+            lx = x0 * rx * lobe
+            ly = y0 * ry * lobe
+            lz = z0 * rz * (0.85 if z0 < 0 else 1.08)
+            y1 = ly * cp - lz * sp
+            z1 = ly * sp + lz * cp
+            u = uc + lx * cy - y1 * sy
+            vv = vc + lx * sy + y1 * cy
+            v.co = Vector(uvz(u, vv, zc + z1))
+        for f in bm.faces:
+            if all(v in vset for v in f.verts):
+                f.smooth = True
 
     def organic_tree(self, obj, tu, tv, z0, seed=0):
         """Architectural multi-branch deciduous street tree w/ forked limbs & lush organic layered crown (zero lollipops!)."""
@@ -686,19 +714,19 @@ class MeshGroup:
                                 pitch_deg=18.0 + 18.0 * ((idx + ki) % 3 - 1))
 
     def leafy_shrub(self, obj, su, sv, z0, scale=1.0, seed=0):
-        """Natural multi-frond planter boxwood & ornamental grass clump (zero smooth spheres!)."""
+        """Natural multi-frond planter boxwood & ornamental grass clump (smooth organic foliage, zero SAT!)."""
         f_mats = ["foliage", "foliage_olive", "foliage_sage"]
         for k in range(5):
             a = seed * 1.1 + k * 1.2566
-            r_off = 0.10 * scale * (0.6 + 0.4 * (k % 2))
+            r_off = 0.11 * scale * (0.65 + 0.35 * (k % 2))
             du = r_off * math.cos(a)
             dv = r_off * math.sin(a)
-            dz = (0.14 + 0.09 * ((k + seed) % 3) * 0.5) * scale
-            rx = (0.22 + 0.07 * (k % 2)) * scale
-            ry = (0.16 + 0.06 * ((k + 1) % 2)) * scale
-            rz = (0.15 + 0.06 * ((k + seed) % 3) * 0.5) * scale
+            dz = (0.14 + 0.024 * k + 0.07 * ((k + seed) % 3) * 0.5) * scale
+            rx = (0.21 + 0.06 * (k % 2)) * scale
+            ry = (0.16 + 0.05 * ((k + 1) % 2)) * scale
+            rz = (0.15 + 0.05 * ((k + seed) % 3) * 0.5) * scale
             self.leaf_spray(obj, f_mats[(k + seed) % 3], su + du, sv + dv, z0 + dz,
-                            rx, ry, rz, yaw_deg=(a * 57.3) % 360.0, pitch_deg=20.0 + 10.0 * (k % 3))
+                            rx, ry, rz, yaw_deg=(a * 57.3) % 360.0, pitch_deg=18.0 + 11.0 * (k % 3))
 
     def quad_3d(self, obj, mat, pts8):
         """Arbitrary 8-corner hexahedron in local (u,v,z) coords (bot 0..3 CCW, top 4..7 CCW)."""
@@ -736,6 +764,7 @@ class MeshGroup:
                     try:
                         nf = merged.faces.new([vmap[v] for v in f.verts])
                         nf.material_index = mi
+                        nf.smooth = f.smooth
                         for dl, sl in zip(nf.loops, f.loops):
                             dl[uv_dst].uv = sl[uv_src].uv
                     except ValueError:
@@ -1429,19 +1458,20 @@ def build_l4_courtyards(mg):
     mg.box("CE_Pool_Deck", "pool_tile_aqua", 12.74, 12.80, 50.02, 61.38, 9.254, zd - 0.01)
     mg.box("CE_Pool_Deck", "pool_tile_aqua", 2.78, 12.73, 50.00, 50.04, 9.254, zd - 0.01)
     mg.box("CE_Pool_Deck", "pool_tile_aqua", 2.78, 12.73, 61.36, 61.40, 9.254, zd - 0.01)
-    # Luminous deep-turquoise vertical water volume directly behind West acrylic infinity window (matches sv_03 glow!)
-    mg.box("CE_Pool_Water", "pool_water_glow", 2.68, 2.745, 50.08, 61.32, 9.25, zd - 0.08)
+    # Luminous deep-sapphire/turquoise vertical water volume directly behind West acrylic infinity window (matches sv_03!)
+    mg.box("CE_Pool_Water", "pool_water_glow", 2.66, 2.74, 50.08, 61.32, 9.25, zd - 0.08)
     # Rippled turquoise top pool water surface (clear of underwater steps & hot tub!)
     mg.box("CE_Pool_Water", "pool_water", 2.79, 12.73, 50.05, 61.35, zd - 0.14, zd - 0.07)
     # 3 Submerged white-tiled entry steps along SE corner of pool (v=50.1..53.5)
     for si in range(3):
         su0 = 12.40 - si * 0.34
         mg.box("CE_Pool_Steps", "porcelain", su0, su0 + 0.32, 50.10, 53.50, 9.255, zd - 0.25 - si * 0.22)
-    # ICONIC TRANSPARENT ACRYLIC INFINITY-EDGE WINDOW OVERLOOKING PIERCE STREET (thin clear acrylic + upper safety glass!)
-    mg.box("CE_Pool_GlassWall", "glass_pool", 2.58, 2.63, 50.08, 61.32, 9.24, zd + 0.07)
+    # ICONIC TRANSPARENT ACRYLIC INFINITY-EDGE WINDOW OVERLOOKING PIERCE STREET (sealed bottom sill + corner posts = ZERO notches, ZERO SAT!)
+    mg.box("CE_Pool_GlassWall", "glass_pool", 2.58, 2.60, 50.08, 61.32, 9.246, zd + 0.07)
     mg.box("CE_Pool_GlassWall", "glass_clear", 2.60, 2.62, 50.08, 61.32, zd + 0.09, zd + 1.15)
-    mg.box("CE_Pool_Rails", "frame_black", 2.52, 2.74, 50.00, 50.07, 9.24, zd + 1.22)
-    mg.box("CE_Pool_Rails", "frame_black", 2.52, 2.74, 61.33, 61.40, 9.24, zd + 1.22)
+    mg.box("CE_Pool_Rails", "frame_black", 2.53, 2.73, 49.99, 50.07, 9.05, zd + 1.22)
+    mg.box("CE_Pool_Rails", "frame_black", 2.53, 2.73, 61.33, 61.41, 9.05, zd + 1.22)
+    mg.box("CE_Pool_Rails", "frame_black", 2.53, 2.73, 50.08, 61.32, 9.228, 9.242)
     # Pierce St. glass safety guardrail flanking pool window
     for gv0, gv1 in [(47.50, 49.98), (61.42, 64.50)]:
         mg.box("CE_Pool_Rails", "frame_black", 2.58, 2.66, gv0, gv1, zd + 1.15, zd + 1.21)
@@ -1642,7 +1672,9 @@ def add_cased_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False):
             hx0 = coord + (0.032 if side > 0 else -0.068)
             mg.box(obj, "brass", hx0, hx0 + 0.036, pos + 0.28, pos + 0.39, zf + 0.96, zf + 1.00)
             px = coord + (0.096 if side > 0 else -0.108)
-            mg.box(obj, "brass", px, px + 0.012, pos + hw + 0.12, pos + hw + 0.26, zf + 1.48, zf + 1.60)
+            mg.box(obj, "frame_black", px, px + 0.012, pos + hw + 0.11, pos + hw + 0.27, zf + 1.46, zf + 1.61)
+            px2 = coord + (0.110 if side > 0 else -0.118)
+            mg.box(obj, "brass", px2, px2 + 0.008, pos + hw + 0.13, pos + hw + 0.25, zf + 1.48, zf + 1.59)
     else:
         mg.box(obj, "wood_walnut", pos - hw - 0.07, pos - hw, coord - 0.088, coord + 0.088, zf + 0.004, zf + h_dr + 0.07)
         mg.box(obj, "wood_walnut", pos + hw, pos + hw + 0.07, coord - 0.088, coord + 0.088, zf + 0.004, zf + h_dr + 0.07)
@@ -1652,7 +1684,9 @@ def add_cased_door(mg, obj, axis, coord, pos, zf, side=1, open_leaf=False):
             hy0 = coord + (0.032 if side > 0 else -0.068)
             mg.box(obj, "brass", pos + 0.28, pos + 0.39, hy0, hy0 + 0.036, zf + 0.96, zf + 1.00)
             py = coord + (0.096 if side > 0 else -0.108)
-            mg.box(obj, "brass", pos + hw + 0.12, pos + hw + 0.26, py, py + 0.012, zf + 1.48, zf + 1.60)
+            mg.box(obj, "frame_black", pos + hw + 0.11, pos + hw + 0.27, py, py + 0.012, zf + 1.46, zf + 1.61)
+            py2 = coord + (0.110 if side > 0 else -0.118)
+            mg.box(obj, "brass", pos + hw + 0.13, pos + hw + 0.25, py2, py2 + 0.008, zf + 1.48, zf + 1.59)
 
 
 def add_partition_with_door(mg, obj, axis, coord, a0, a1, zf, zc, door_pos, side=1, open_leaf=False, baseboard_side=0):
@@ -1719,25 +1753,35 @@ def add_recessed_bath_vanity(mg, obj, uc, vc, zf, wall_dir="-V"):
     def lpt(du, dv, dz):
         return (uc + du * ca0 - dv * sa0, vc + du * sa0 + dv * ca0, zf + dz)
 
-    # Cabinet body split cleanly BELOW & BESIDE recessed porcelain sink cutout (ZERO wood showing inside sink!)
+    # Cabinet body split cleanly BELOW & BESIDE recessed porcelain sink cutout (seamless flush front & sides!)
     mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.006, zf + 0.66, ang, -0.58, 0.58, -0.26, 0.24)
-    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.668, zf + 0.818, ang, -0.58, -0.245, -0.26, 0.24)
-    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.668, zf + 0.818, ang, 0.245, 0.58, -0.26, 0.24)
-    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.668, zf + 0.818, ang, -0.238, 0.238, 0.165, 0.24)
+    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.662, zf + 0.820, ang, -0.58, -0.238, -0.26, 0.24)
+    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.662, zf + 0.820, ang, 0.238, 0.58, -0.26, 0.24)
+    mg.box_rot(obj, "wood_oak", uc, vc, zf + 0.662, zf + 0.820, ang, -0.237, 0.237, 0.162, 0.24)
     mg.box_rot(obj, "chrome", uc, vc, zf + 0.46, zf + 0.66, ang, -0.06, -0.04, 0.248, 0.278)
     mg.box_rot(obj, "chrome", uc, vc, zf + 0.46, zf + 0.66, ang, 0.04, 0.06, 0.248, 0.278)
-    # 4-piece mitered quartz countertop strictly surrounding recessed basin cutout
-    mg.box_rot(obj, "quartz", uc, vc, zf + 0.824, zf + 0.865, ang, -0.60, -0.24, -0.28, 0.28)
-    mg.box_rot(obj, "quartz", uc, vc, zf + 0.824, zf + 0.865, ang, 0.24, 0.60, -0.28, 0.28)
-    mg.box_rot(obj, "quartz", uc, vc, zf + 0.824, zf + 0.865, ang, -0.235, 0.235, -0.28, -0.15)
-    mg.box_rot(obj, "quartz", uc, vc, zf + 0.824, zf + 0.865, ang, -0.235, 0.235, 0.16, 0.28)
+    # MONOLITHIC SEAMLESS QUARTZ COUNTERTOP RING strictly surrounding recessed sink cutout (ZERO countertop crack seams!)
+    bm_q = mg._get(obj, "quartz")
+    zb_q, zt_q = zf + 0.822, zf + 0.865
+    outer_uv = [(-0.60, -0.28), (0.60, -0.28), (0.60, 0.28), (-0.60, 0.28)]
+    inner_uv = [(-0.235, -0.15), (0.235, -0.15), (0.235, 0.16), (-0.235, 0.16)]
+    ob = [bm_q.verts.new(uvz(*lpt(x, y, zb_q - zf))) for x, y in outer_uv]
+    ot = [bm_q.verts.new(uvz(*lpt(x, y, zt_q - zf))) for x, y in outer_uv]
+    ib = [bm_q.verts.new(uvz(*lpt(x, y, zb_q - zf))) for x, y in inner_uv]
+    it = [bm_q.verts.new(uvz(*lpt(x, y, zt_q - zf))) for x, y in inner_uv]
+    for i in range(4):
+        j = (i + 1) % 4
+        bm_q.faces.new([ot[i], ot[j], it[j], it[i]])  # continuous mitered top surface
+        bm_q.faces.new([ob[j], ob[i], ib[i], ib[j]])  # continuous bottom surface
+        bm_q.faces.new([ob[i], ob[j], ot[j], ot[i]])  # outer rim
+        bm_q.faces.new([ib[j], ib[i], it[i], it[j]])  # inner sink cutout rim
     # Recessed pure-white porcelain basin floor, 4 inner walls & chrome drain!
     mg.box_rot(obj, "porcelain", uc, vc, zf + 0.675, zf + 0.70, ang, -0.23, 0.23, -0.145, 0.155)
-    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.706, zf + 0.816, ang, -0.23, -0.205, -0.145, 0.155)
-    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.706, zf + 0.816, ang, 0.205, 0.23, -0.145, 0.155)
-    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.706, zf + 0.816, ang, -0.20, 0.20, -0.145, -0.125)
-    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.706, zf + 0.816, ang, -0.20, 0.20, 0.135, 0.155)
-    mg.cyl(obj, "chrome", uc, vc, zf + 0.704, zf + 0.712, 0.032, segs=10)
+    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.704, zf + 0.820, ang, -0.23, -0.205, -0.145, 0.155)
+    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.704, zf + 0.820, ang, 0.205, 0.23, -0.145, 0.155)
+    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.704, zf + 0.820, ang, -0.203, 0.203, -0.145, -0.125)
+    mg.box_rot(obj, "porcelain", uc, vc, zf + 0.704, zf + 0.820, ang, -0.203, 0.203, 0.135, 0.155)
+    mg.cyl(obj, "chrome", uc, vc, zf + 0.704, zf + 0.712, 0.032, segs=12)
     # Backsplash, curved gooseneck chrome faucet, soap bottle, walnut-framed mirror & vanity light bar
     mg.box_rot(obj, "quartz", uc, vc, zf + 0.872, zf + 0.96, ang, -0.60, 0.60, -0.28, -0.25)
     mg.tapered_limb(obj, "chrome", lpt(0.0, -0.20, 0.87), lpt(0.0, -0.20, 1.03), 0.018, 0.014, segs=8)
@@ -1800,10 +1844,10 @@ def build_stairwells_and_elevators(mg):
             zc = (FLOOR_Z[fi + 1] - SLAB_T - 0.006) if fi + 1 < len(FLOOR_Z) else (Z_ROOF - 0.225)
             # East fire-wall w/ cased door opening onto corridor (starts above L1 carpet 0.040 on fi==0 -> 0 SAT!)
             add_partition_with_door(mg, obj, "u", u1 + 0.04, v0 + 0.01, v1 - 0.01, zf + (0.020 if fi == 0 else 0.0), zc, v0 + 0.95, side=1, open_leaf=(fi in (0, 3)))
-            # Stairwell floor landing at East end (skip fi==0 -> ground slab IS landing; 0 SAT!) + ceiling LED bar
+            # Stairwell floor landing at East end (skip fi==0 -> ground slab IS landing; 0 SAT!) + landing ceiling LED clear of handrails!
             if fi > 0:
                 mg.box(obj, "concrete", uf1 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, zf - 0.18, zf)
-            mg.box(obj, "led_white", 0.5 * (u0 + u1) - 0.55, 0.5 * (u0 + u1) + 0.55, vm - 0.14, vm + 0.14, zc - 0.03, zc - 0.005)
+            mg.box(obj, "led_white", u1 - 1.10, u1 - 0.30, vm - 0.42, vm + 0.42, zc - 0.03, zc - 0.005)
             if fi + 1 >= len(FLOOR_Z):
                 continue
             zt = FLOOR_Z[fi + 1]
@@ -1838,17 +1882,21 @@ def build_stairwells_and_elevators(mg):
                     u_lo, u_hi = min(sa, sb) + 0.008, max(sa, sb) - 0.008
                     # Seated cleanly ABOVE waist soffit & 10 mm inset from flight side edges -> 0 underside bleed, 0 SAT!
                     mg.box(obj, "concrete", u_lo, u_hi, fl_v0 + 0.010, fl_v1 - 0.010, sz0 - 0.030, sz1)
-                # Bilateral sloped black-steel handrails trimmed to flight ends + anchored steel newel posts!
-                ua_r, ub_r = ua + sgn * 0.08, ub - sgn * 0.08
-                za_r = za + 0.08 / abs(ub - ua) * (zb - za)
-                zb_r = zb - 0.08 / abs(ub - ua) * (zb - za)
+                # Bilateral sloped black-steel handrails terminating EXACTLY onto first & last newel posts (ZERO mid-air cantilever!)
+                t_a, t_b = 0.5 / n_st, (n_st - 0.5) / n_st
+                ua_r, ub_r = ua + t_a * (ub - ua), ua + t_b * (ub - ua)
+                za_r, zb_r = za + t_a * (zb - za), za + t_b * (zb - za)
                 for rv in (rail_v, wall_v):
                     if ub < ua:
-                        rp = [(ub_r, rv - 0.02, zb_r + 0.90), (ua_r, rv - 0.02, za_r + 0.90), (ua_r, rv + 0.02, za_r + 0.90), (ub_r, rv + 0.02, zb_r + 0.90),
-                              (ub_r, rv - 0.02, zb_r + 0.95), (ua_r, rv - 0.02, za_r + 0.95), (ua_r, rv + 0.02, za_r + 0.95), (ub_r, rv + 0.02, zb_r + 0.95)]
+                        rp = [(ub_r - 0.018, rv - 0.02, zb_r + 0.90), (ua_r + 0.018, rv - 0.02, za_r + 0.90),
+                              (ua_r + 0.018, rv + 0.02, za_r + 0.90), (ub_r - 0.018, rv + 0.02, zb_r + 0.90),
+                              (ub_r - 0.018, rv - 0.02, zb_r + 0.95), (ua_r + 0.018, rv - 0.02, za_r + 0.95),
+                              (ua_r + 0.018, rv + 0.02, za_r + 0.95), (ub_r - 0.018, rv + 0.02, zb_r + 0.95)]
                     else:
-                        rp = [(ua_r, rv - 0.02, za_r + 0.90), (ub_r, rv - 0.02, zb_r + 0.90), (ub_r, rv + 0.02, zb_r + 0.90), (ua_r, rv + 0.02, za_r + 0.90),
-                              (ua_r, rv - 0.02, za_r + 0.95), (ub_r, rv - 0.02, zb_r + 0.95), (ub_r, rv + 0.02, zb_r + 0.95), (ua_r, rv + 0.02, za_r + 0.95)]
+                        rp = [(ua_r - 0.018, rv - 0.02, za_r + 0.90), (ub_r + 0.018, rv - 0.02, zb_r + 0.90),
+                              (ub_r + 0.018, rv + 0.02, zb_r + 0.90), (ua_r - 0.018, rv + 0.02, za_r + 0.90),
+                              (ua_r - 0.018, rv - 0.02, za_r + 0.95), (ub_r + 0.018, rv - 0.02, zb_r + 0.95),
+                              (ub_r + 0.018, rv + 0.02, zb_r + 0.95), (ua_r - 0.018, rv + 0.02, za_r + 0.95)]
                     mg.quad_3d(obj, "frame_black", rp)
                 # Anchored newel posts + balusters centered cleanly ON TOP of each step tread (ZERO riser SAT!)
                 for bi in range(n_st):
@@ -1910,8 +1958,16 @@ def build_floor1_amenities(mg):
     # Lush indoor ceramic-potted plants flanking the walnut branding wall
     add_potted_plant(mg, obj, 13.7, 51.4, 0.020, scale=1.25, seed=1)
     add_potted_plant(mg, obj, 13.7, 60.6, 0.020, scale=1.25, seed=2)
-    # Lobby Lounge Seating Group (plush beveled tufted brown velvet sofas, cognac accent chairs & decor coffee table!)
-    mg.quad_uv(obj, "tex_rug", (5.0, 50.8, 0.028), (10.0, 50.8, 0.028), (10.0, 59.2, 0.028), (5.0, 59.2, 0.028))
+    # Lobby Lounge Seating Group (plush smooth-rounded tufted brown velvet sofas, cognac accent chair & grounded woven rug!)
+    mg.rug_pad(obj, "tex_rug", 5.0, 10.0, 50.8, 59.2, 0.019, 0.027)
+    # Framed architectural Purdue & modern art gallery along bare North Lobby wall (v=64.42) & East background wall (u=29.50)
+    mg.box(obj, "wood_walnut", 4.6, 12.6, 64.42, 64.46, 0.15, 1.10)   # warm walnut lower wall paneling on bare left Lobby wall
+    for au, amat in [(6.2, "tex_art_purdue"), (8.6, "tex_art_geo"), (11.0, "tex_art_purdue")]:
+        mg.box(obj, "frame_black", au - 0.85, au + 0.85, 64.42, 64.46, 1.32, 2.38)
+        mg.quad_uv(obj, amat, (au + 0.80, 64.406, 1.37), (au - 0.80, 64.406, 1.37), (au - 0.80, 64.406, 2.33), (au + 0.80, 64.406, 2.33))
+    for av, amat in [(51.6, "tex_art_geo"), (58.8, "tex_art_purdue")]:
+        mg.box(obj, "frame_black", 29.48, 29.52, av - 0.85, av + 0.85, 1.28, 2.34)
+        mg.quad_uv(obj, amat, (29.466, av + 0.80, 1.33), (29.466, av - 0.80, 1.33), (29.466, av - 0.80, 2.29), (29.466, av + 0.80, 2.29))
     for sv in (52.4, 57.6):
         for lx in (6.30, 8.70):
             for ly in (sv - 0.42, sv + 0.42):
@@ -1928,11 +1984,11 @@ def build_floor1_amenities(mg):
     # Sculpted cognac leather accent armchair at West end of lobby lounge + oak coffee table w/ tray & books
     for lx in (5.20, 5.84):
         for ly in (54.62, 55.38):
-            mg.cyl(obj, "wood_walnut", lx, ly, 0.038, 0.15, 0.022, segs=8)
+            mg.cyl(obj, "wood_walnut", lx, ly, 0.038, 0.15, 0.022, segs=10)
     mg.cushion_box(obj, "sofa_cognac", 5.12, 5.92, 54.56, 55.44, 0.156, 0.44, bevel=0.042)
-    mg.cushion_box(obj, "sofa_cognac", 5.10, 5.34, 54.56, 55.44, 0.446, 0.86, bevel=0.046)
-    mg.cushion_box(obj, "sofa_cognac", 5.12, 5.92, 54.52, 54.68, 0.446, 0.66, bevel=0.036)
-    mg.cushion_box(obj, "sofa_cognac", 5.12, 5.92, 55.32, 55.48, 0.446, 0.66, bevel=0.036)
+    mg.cushion_box(obj, "sofa_cognac", 5.10, 5.34, 54.70, 55.30, 0.448, 0.86, bevel=0.046)
+    mg.cushion_box(obj, "sofa_cognac", 5.12, 5.92, 54.52, 54.68, 0.448, 0.66, bevel=0.036)
+    mg.cushion_box(obj, "sofa_cognac", 5.12, 5.92, 55.32, 55.48, 0.448, 0.66, bevel=0.036)
     mg.box(obj, "wood_oak", 6.8, 8.2, 54.4, 55.6, 0.38, 0.43)
     mg.box(obj, "bed_navy", 7.10, 7.52, 54.78, 55.12, 0.435, 0.475)
     mg.box(obj, "bed_throw", 7.14, 7.48, 54.82, 55.08, 0.480, 0.512)
@@ -1971,11 +2027,11 @@ def build_floor1_amenities(mg):
         for cv in (34.5, 42.0):
             mg.box(obj, "wood_walnut", cu - 0.335, cu + 0.335, cv - 0.335, cv + 0.335, 0.022, 0.13)
             mg.box(obj, "drywall_gray", cu - 0.32, cu + 0.32, cv - 0.32, cv + 0.32, 0.138, zc)
-    # Signature angular yellow-gold LED light bars across Fitness Center ceiling (official_gallery_12!)
-    for lv in (32.0, 36.5, 41.0, 45.2):
-        mg.box(obj, "led_gold", 4.0, 25.0, lv - 0.08, lv + 0.08, zc - 0.05, zc - 0.005)
-    for lu in (6.5, 13.0, 19.5):
-        mg.box_rot(obj, "led_gold", lu, 38.5, zc - 0.05, zc - 0.005, 32.0, -3.5, 3.5, -0.07, 0.07)
+    # Signature architectural yellow-gold LED light grid cleanly aligned PARALLEL between column bays (ZERO column clashes!)
+    for lv in (31.6, 37.0, 39.6, 44.8):
+        mg.box(obj, "led_gold", 4.0, 25.0, lv - 0.07, lv + 0.07, zc - 0.05, zc - 0.005)
+    for lu in (6.4, 13.0, 19.6):
+        mg.box(obj, "led_gold", lu - 0.07, lu + 0.07, 37.12, 39.48, zc - 0.05, zc - 0.005)
     # Full-height Fitness Mirror Wall along North Gym wall (v=47.32, official_gallery_12!)
     mg.box(obj, "mirror", 4.2, 14.8, 47.32, 47.36, 0.45, 2.75)
     mg.box(obj, "frame_black", 4.15, 14.85, 47.31, 47.36, 0.40, 0.45)
@@ -2032,17 +2088,19 @@ def build_floor1_amenities(mg):
             (bu - 0.04, bv - 0.16, 0.45), (bu + 0.04, bv - 0.16, 0.45), (bu + 0.04, bv + 0.16, 0.45), (bu - 0.04, bv + 0.16, 0.45),
             (bu + 0.46, bv - 0.15, 1.06), (bu + 0.54, bv - 0.15, 1.06), (bu + 0.54, bv + 0.15, 1.06), (bu + 0.46, bv + 0.15, 1.06),
         ])
-    # 2-Tier Angled Dumbbell Rack w/ Real Twin-Hex Chrome-Handle Dumbbells along South Gym wall (v=29.4..30.2, u=10..17)
-    for rx in (10.1, 13.2, 16.4):
-        mg.box(obj, "frame_black", rx - 0.04, rx + 0.04, 29.36, 30.02, 0.022, 0.84)
-    mg.box(obj, "frame_black", 10.0, 16.5, 29.40, 29.96, 0.42, 0.47)
-    mg.box(obj, "frame_black", 10.0, 16.5, 29.40, 29.88, 0.80, 0.85)
-    for di in range(10):
-        du = 10.4 + di * 0.60
-        for rz, dr in [(0.55, 0.075), (0.93, 0.060)]:
-            mg.tapered_limb(obj, "chrome", (du, 29.52, rz), (du, 29.84, rz), 0.016, 0.016, segs=8)
-            mg.tapered_limb(obj, "frame_black", (du, 29.46, rz), (du, 29.56, rz), dr, dr, segs=6)
-            mg.tapered_limb(obj, "frame_black", (du, 29.80, rz), (du, 29.90, rz), dr, dr, segs=6)
+    # 2-Tier Angled Dumbbell Racks w/ Real Twin-Hex Chrome-Handle Dumbbells (South wall + visible center-north aisle for int_07!)
+    for rack_u0, rack_u1, rack_v in [(10.0, 16.5, 29.70), (11.2, 14.8, 44.20)]:
+        n_db = int((rack_u1 - rack_u0 - 0.4) / 0.56)
+        for rx in (rack_u0 + 0.1, 0.5 * (rack_u0 + rack_u1), rack_u1 - 0.1):
+            mg.box(obj, "frame_black", rx - 0.04, rx + 0.04, rack_v - 0.32, rack_v + 0.32, 0.022, 0.84)
+        mg.box(obj, "frame_black", rack_u0, rack_u1, rack_v - 0.28, rack_v + 0.28, 0.42, 0.47)
+        mg.box(obj, "frame_black", rack_u0, rack_u1, rack_v - 0.24, rack_v + 0.24, 0.80, 0.85)
+        for di in range(n_db):
+            du = rack_u0 + 0.35 + di * 0.56
+            for rz, dr in [(0.55, 0.075), (0.93, 0.060)]:
+                mg.tapered_limb(obj, "chrome", (du, rack_v - 0.16, rz), (du, rack_v + 0.16, rz), 0.016, 0.016, segs=8)
+                mg.tapered_limb(obj, "frame_black", (du, rack_v - 0.22, rz), (du, rack_v - 0.12, rz), dr, dr, segs=8)
+                mg.tapered_limb(obj, "frame_black", (du, rack_v + 0.12, rz), (du, rack_v + 0.22, rz), dr, dr, segs=8)
     # Cedar Sauna & Yoga/Cycling Alcove (u=19.2..25.8, v=29.2..39.5)
     mg.box(obj, "sauna_cedar", 20.0, 25.4, 29.2, 33.5, 0.02, 2.55)
     mg.box(obj, "sauna_cedar", 20.4, 25.0, 29.6, 30.8, 0.45, 0.55)
@@ -2074,22 +2132,23 @@ def build_floor1_amenities(mg):
         vm = 0.5 * (ev_a + ev_b)
         mg.box(obj, "led_white", 35.2, 36.6, vm - 0.24, vm + 0.24, zc - 0.03, zc - 0.005)
         if role == "bikes":
+            mg.box(obj, "flr_gym", 32.35, 39.50, ev_a + 0.15, ev_b - 0.15, 0.020, 0.028)
             for bv in range(34, 45, 2):
-                mg.box(obj, "frame_black", 34.5, 38.2, bv - 0.04, bv + 0.04, 0.024, 0.85)
+                mg.box(obj, "frame_black", 34.5, 38.2, bv - 0.04, bv + 0.04, 0.032, 0.85)
         elif role == "office":
+            mg.rug_pad(obj, "tex_rug", 34.2, 38.4, 48.2, 57.6, 0.019, 0.027)
             for dv in (49.5, 55.5):
                 mg.box(obj, "wood_oak", 35.0, 37.6, dv - 0.55, dv + 0.55, 0.72, 0.76)
                 for lx in (35.1, 37.5):
                     for ly in (dv - 0.45, dv + 0.45):
-                        mg.cyl(obj, "frame_black", lx, ly, 0.024, 0.718, 0.018, segs=6)
-                add_swivel_chair(mg, obj, 36.3, dv - 0.95, 0.024, ang_deg=0.0)
+                        mg.cyl(obj, "frame_black", lx, ly, 0.030, 0.718, 0.018, segs=8)
+                add_swivel_chair(mg, obj, 36.3, dv - 0.95, 0.030, ang_deg=0.0)
+                add_swivel_chair(mg, obj, 35.7, dv + 0.92, 0.030, ang_deg=180.0)
+                add_swivel_chair(mg, obj, 36.9, dv + 0.92, 0.030, ang_deg=180.0)
+            add_potted_plant(mg, obj, 38.8, 47.4, 0.020, scale=1.0, seed=11)
         else:
-            mg.box(obj, "sofa_charcoal", 34.6, 37.2, vm - 0.45, vm + 0.45, 0.024, 0.44)
-            mg.box(obj, "sofa_charcoal", 34.6, 37.2, vm + 0.30, vm + 0.45, 0.448, 0.84)
-            mg.box(obj, "wood_oak", 35.0, 36.8, vm - 1.40, vm - 0.85, 0.40, 0.45)
-            for lx in (35.1, 36.7):
-                for ly in (vm - 1.35, vm - 0.90):
-                    mg.cyl(obj, "frame_black", lx, ly, 0.024, 0.398, 0.016, segs=6)
+            add_showcase_apartment(mg, obj, 32.32, 39.52, ev_a + 0.12, ev_b - 0.12, zf, zc,
+                                   detailed=True, bed_mat="bed_navy" if ev_a < 15 else ("bed_teal" if ev_a < 30 else "bed_red"), add_floor=False)
     # Corridor LED strips on L1
     for lv in range(10, 72, 8):
         mg.box(obj, "led_white", 30.6, 31.1, lv - 0.6, lv + 0.6, zc - 0.03, zc - 0.005)
@@ -2208,35 +2267,56 @@ def add_showcase_apartment(mg, obj, u0, u1, v0, v1, zf, zc, detailed=True, bed_m
     w_v = v1 - v0
     if w_u < 3.4 or w_v < 3.6:
         return
-    # Light-oak floor (strictly inset 10 mm from partition walls; skipped if caller already laid zone floor!)
+    # Light-oak floor running cleanly up to perimeter baseboards (strictly clear of drywall & baseboards -> ZERO slits, ZERO SAT!)
     if add_floor:
-        mg.box(obj, "flr_oak", u0 + 0.08, u1 - 0.08, v0 + 0.08, v1 - 0.08, zf + 0.004, zf + 0.018)
+        mg.box(obj, "flr_oak", u0 + 0.002, u1 - 0.002, v0 + 0.002, v1 - 0.002, zf + 0.004, zf + 0.018)
     # Ceiling drum lights (backed by native AREA lighting!)
     um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-    mg.cyl(obj, "led_white", u0 + 0.30 * w_u, vm, zc - 0.08, zc - 0.005, 0.22, segs=12)
-    mg.cyl(obj, "led_white", u0 + 0.72 * w_u, vm, zc - 0.08, zc - 0.005, 0.22, segs=12)
+    mg.cyl(obj, "led_white", u0 + 0.30 * w_u, vm, zc - 0.08, zc - 0.005, 0.22, segs=16)
+    mg.cyl(obj, "led_white", u0 + 0.72 * w_u, vm, zc - 0.08, zc - 0.005, 0.22, segs=16)
 
     # Kitchen along v = v1 - 0.12 (interior side, never blocking exterior windows!)
     ku0 = u0 + 0.45
     kv = v1 - 0.78
     if w_u >= 5.2:
-        # Stainless Refrigerator (official_gallery_13!)
+        # Stainless Refrigerator w/ freezer/fridge split & vertical chrome handles (official_gallery_13/14!)
         mg.box(obj, "stainless", ku0, ku0 + 0.85, kv, v1 - 0.12, zf + 0.022, zf + 1.85)
-        mg.box(obj, "chrome", ku0 + 0.72, ku0 + 0.76, kv - 0.05, kv - 0.01, zf + 1.05, zf + 1.65)
-        # Light-oak lower cabinets & quartz counter split cleanly around Stainless Range (ZERO overlap!)
-        mg.box(obj, "wood_oak", ku0 + 0.90, ku0 + 2.38, kv, v1 - 0.12, zf + 0.022, zf + 0.88)
-        mg.box(obj, "quartz", ku0 + 0.88, ku0 + 2.38, kv - 0.03, v1 - 0.10, zf + 0.888, zf + 0.932)
-        mg.box(obj, "wood_oak", ku0 + 3.18, ku0 + 3.60, kv, v1 - 0.12, zf + 0.022, zf + 0.88)
-        mg.box(obj, "quartz", ku0 + 3.18, ku0 + 3.62, kv - 0.03, v1 - 0.10, zf + 0.888, zf + 0.932)
+        mg.box(obj, "frame_black", ku0 + 0.01, ku0 + 0.84, kv - 0.014, kv - 0.004, zf + 1.32, zf + 1.335)
+        mg.box(obj, "chrome", ku0 + 0.73, ku0 + 0.76, kv - 0.055, kv - 0.012, zf + 1.38, zf + 1.76)
+        mg.box(obj, "chrome", ku0 + 0.73, ku0 + 0.76, kv - 0.055, kv - 0.012, zf + 0.84, zf + 1.26)
+        # Subway-tile kitchen backsplash behind quartz counter (official_gallery_14!)
+        mg.box(obj, "subway_tile", ku0 + 0.88, ku0 + 3.62, v1 - 0.132, v1 - 0.102, zf + 0.938, zf + 1.472)
+        # Light-oak lower cabinets (w/ chrome pulls) & quartz counter split cleanly around Stainless Range (ZERO overlap!)
+        mg.box(obj, "wood_oak", ku0 + 0.90, ku0 + 2.38, kv, v1 - 0.14, zf + 0.022, zf + 0.88)
+        mg.box(obj, "quartz", ku0 + 0.88, ku0 + 2.38, kv - 0.03, v1 - 0.136, zf + 0.888, zf + 0.932)
+        mg.box(obj, "wood_oak", ku0 + 3.18, ku0 + 3.60, kv, v1 - 0.14, zf + 0.022, zf + 0.88)
+        mg.box(obj, "quartz", ku0 + 3.18, ku0 + 3.62, kv - 0.03, v1 - 0.136, zf + 0.888, zf + 0.932)
+        for pu_k in (ku0 + 1.25, ku0 + 1.95, ku0 + 3.38):
+            mg.box(obj, "chrome", pu_k - 0.10, pu_k + 0.10, kv - 0.034, kv - 0.012, zf + 0.74, zf + 0.765)
+            mg.box(obj, "chrome", pu_k - 0.10, pu_k + 0.10, kv - 0.034, kv - 0.012, zf + 0.44, zf + 0.465)
+        # Detailed Stainless Range/Oven: black glass oven window, chrome handle, backsplash control panel w/ 4 knobs & 4 burner grates!
         mg.box(obj, "stainless", ku0 + 2.40, ku0 + 3.16, kv - 0.02, v1 - 0.14, zf + 0.022, zf + 0.94)
-        mg.box(obj, "frame_black", ku0 + 2.48, ku0 + 3.08, kv - 0.044, kv - 0.032, zf + 0.24, zf + 0.68)
-        mg.box(obj, "chrome", ku0 + 2.50, ku0 + 3.06, kv - 0.068, kv - 0.048, zf + 0.72, zf + 0.75)   # oven pull bar
-        mg.box(obj, "frame_black", ku0 + 2.46, ku0 + 3.10, kv + 0.04, v1 - 0.22, zf + 0.942, zf + 0.958)  # black glass cooktop
-        # White upper cabinets split cleanly around Stainless Over-Range Microwave (ZERO overlap!)
+        mg.box(obj, "frame_black", ku0 + 2.48, ku0 + 3.08, kv - 0.044, kv - 0.030, zf + 0.24, zf + 0.68)
+        mg.box(obj, "chrome", ku0 + 2.50, ku0 + 3.06, kv - 0.070, kv - 0.048, zf + 0.72, zf + 0.75)
+        mg.box(obj, "stainless", ku0 + 2.40, ku0 + 3.16, v1 - 0.22, v1 - 0.14, zf + 0.946, zf + 1.12)
+        mg.box(obj, "frame_black", ku0 + 2.44, ku0 + 3.12, v1 - 0.236, v1 - 0.224, zf + 0.97, zf + 1.09)
+        for ki_r in range(4):
+            mg.cyl(obj, "chrome", ku0 + 2.52 + ki_r * 0.17, v1 - 0.248, zf + 1.01, zf + 1.045, 0.018, segs=8)
+        mg.box(obj, "frame_black", ku0 + 2.46, ku0 + 3.10, kv + 0.04, v1 - 0.24, zf + 0.944, zf + 0.960)
+        for bx in (ku0 + 2.62, ku0 + 2.94):
+            for by in (kv + 0.16, kv + 0.40):
+                mg.cyl(obj, "spandrel", bx, by, zf + 0.962, zf + 0.974, 0.085, segs=12)
+        # White Gloss Upper Cabinets w/ chrome pulls + Detailed Stainless Over-Range Microwave (glass door, handle, keypad, LED clock!)
         mg.box(obj, "cab_white", ku0 + 0.90, ku0 + 2.38, kv + 0.24, v1 - 0.12, zf + 1.48, zf + 2.38)
         mg.box(obj, "cab_white", ku0 + 3.18, ku0 + 3.60, kv + 0.24, v1 - 0.12, zf + 1.48, zf + 2.38)
         mg.box(obj, "cab_white", ku0 + 2.40, ku0 + 3.16, kv + 0.24, v1 - 0.12, zf + 1.90, zf + 2.38)
+        for pu_u in (ku0 + 1.56, ku0 + 1.72, ku0 + 3.26):
+            mg.box(obj, "chrome", pu_u - 0.012, pu_u + 0.012, kv + 0.205, kv + 0.232, zf + 1.56, zf + 1.78)
         mg.box(obj, "stainless", ku0 + 2.40, ku0 + 3.16, kv + 0.18, v1 - 0.14, zf + 1.48, zf + 1.88)
+        mg.box(obj, "frame_black", ku0 + 2.45, ku0 + 2.93, kv + 0.160, kv + 0.172, zf + 1.53, zf + 1.82)
+        mg.box(obj, "chrome", ku0 + 2.95, ku0 + 2.98, kv + 0.136, kv + 0.172, zf + 1.54, zf + 1.80)
+        mg.box(obj, "spandrel", ku0 + 3.00, ku0 + 3.13, kv + 0.160, kv + 0.172, zf + 1.53, zf + 1.82)
+        mg.box(obj, "led_white", ku0 + 3.02, ku0 + 3.11, kv + 0.144, kv + 0.152, zf + 1.74, zf + 1.79)
         # Recessed stainless sink detail (faucet + basin)
         mg.box(obj, "stainless", ku0 + 1.35, ku0 + 1.95, kv + 0.12, v1 - 0.22, zf + 0.940, zf + 0.952)
         mg.cyl(obj, "chrome", ku0 + 1.65, v1 - 0.18, zf + 0.945, zf + 1.24, 0.014, segs=8)
@@ -2274,18 +2354,26 @@ def add_showcase_apartment(mg, obj, u0, u1, v0, v1, zf, zc, detailed=True, bed_m
             mg.box(obj, "frame_black", lx - 0.02, lx + 0.02, ly - 0.02, ly + 0.02, zf + 0.036, zf + 0.376)
     if detailed:
         mg.box(obj, "bed_navy", lu - 0.36, lu - 0.04, lv + 0.86, lv + 1.12, zf + 0.435, zf + 0.470)
-        mg.cyl(obj, "pot_ceramic", lu + 0.26, lv + 0.98, zf + 0.435, zf + 0.53, 0.065, segs=10)
+        mg.cyl(obj, "pot_ceramic", lu + 0.26, lv + 0.98, zf + 0.435, zf + 0.53, 0.065, segs=12)
         mg.leafy_shrub(obj, lu + 0.26, lv + 0.98, zf + 0.52, scale=0.34, seed=7)
-        mg.quad_uv(obj, "tex_rug", (lu - 1.25, lv - 0.10, zf + 0.026), (lu + 1.25, lv - 0.10, zf + 0.026),
-                   (lu + 1.25, lv + 1.55, zf + 0.026), (lu - 1.25, lv + 1.55, zf + 0.026))
+        mg.rug_pad(obj, "tex_rug", lu - 1.25, lu + 1.25, lv - 0.10, lv + 1.55, zf + 0.019, zf + 0.027)
+        # Continuous dark walnut interior baseboards along unit perimeter (8+ mm clear of floor edges -> ZERO SAT, ZERO slits!)
+        if v0 > 0.35:
+            mg.box(obj, "wood_walnut", u0 + 0.04, u1 - 0.04, v0 + 0.010, v0 + 0.026, zf + 0.022, zf + 0.135)
+        if u0 > 0.35:
+            mg.box(obj, "wood_walnut", u0 + 0.010, u0 + 0.026, v0 + 0.04, v1 - 0.04, zf + 0.022, zf + 0.135)
+        if w_u >= 5.2 and (u1 - (ku0 + 3.70)) > 0.40:
+            b_n_end = (u1 - 2.85) if (w_u >= 7.0 and w_v >= 6.0) else (u1 - 0.06)
+            if b_n_end - (ku0 + 3.72) > 0.30:
+                mg.box(obj, "wood_walnut", ku0 + 3.72, b_n_end, v1 - 0.026, v1 - 0.010, zf + 0.022, zf + 0.135)
         # Framed chevron art prints on South interior wall (14 mm proud of black frame -> 0 SAT!)
         if v0 > 1.0:
-            mg.box(obj, "frame_black", lu - 0.90, lu - 0.12, v0 + 0.09, v0 + 0.13, zf + 1.15, zf + 2.05)
-            mg.quad_uv(obj, "tex_art_geo", (lu - 0.86, v0 + 0.144, zf + 1.19), (lu - 0.16, v0 + 0.144, zf + 1.19),
-                       (lu - 0.16, v0 + 0.144, zf + 2.01), (lu - 0.86, v0 + 0.144, zf + 2.01))
-            mg.box(obj, "frame_black", lu + 0.12, lu + 0.90, v0 + 0.09, v0 + 0.13, zf + 1.15, zf + 2.05)
-            mg.quad_uv(obj, "tex_art_purdue", (lu + 0.16, v0 + 0.144, zf + 1.19), (lu + 0.86, v0 + 0.144, zf + 1.19),
-                       (lu + 0.86, v0 + 0.144, zf + 2.01), (lu + 0.16, v0 + 0.144, zf + 2.01))
+            mg.box(obj, "frame_black", lu - 0.90, lu - 0.12, v0 + 0.02, v0 + 0.06, zf + 1.15, zf + 2.05)
+            mg.quad_uv(obj, "tex_art_geo", (lu - 0.86, v0 + 0.074, zf + 1.19), (lu - 0.16, v0 + 0.074, zf + 1.19),
+                       (lu - 0.16, v0 + 0.074, zf + 2.01), (lu - 0.86, v0 + 0.074, zf + 2.01))
+            mg.box(obj, "frame_black", lu + 0.12, lu + 0.90, v0 + 0.02, v0 + 0.06, zf + 1.15, zf + 2.05)
+            mg.quad_uv(obj, "tex_art_purdue", (lu + 0.16, v0 + 0.074, zf + 1.19), (lu + 0.86, v0 + 0.074, zf + 1.19),
+                       (lu + 0.86, v0 + 0.074, zf + 2.01), (lu + 0.16, v0 + 0.074, zf + 2.01))
 
     # Bedroom Area (Headboard, plush beveled mattress, folded throw blanket, rounded pillows, nightstand w/ warm lamp, desk w/ laptop!)
     bu = u0 + 0.74 * w_u
@@ -2331,26 +2419,31 @@ def add_showcase_apartment(mg, obj, u0, u1, v0, v1, zf, zc, detailed=True, bed_m
             mg.quad_uv(obj, "tex_art_geo", (u1 - 0.154, bv + 0.86, zf + 1.24), (u1 - 0.154, bv + 0.16, zf + 1.24),
                        (u1 - 0.154, bv + 0.16, zf + 2.01), (u1 - 0.154, bv + 0.86, zf + 2.01))
             mg.box(obj, "wood_walnut", u1 - 0.13, u1 - 0.11, v0 + 0.14, v1 - 3.05, zf + 0.024, zf + 0.135)
-        # En-suite Bathroom corner alcove (SEALED seamless wall corner + sculpted toilet + chrome towel bar + walk-in shower!)
+        # En-suite Bathroom corner alcove (SEALED flush tile floor, cove baseboards, sculpted toilet, seamless vanity & shower valve/drain!)
         if w_u >= 7.0 and w_v >= 6.0:
             bu0, bv0 = u1 - 2.65, v1 - 2.85
-            mg.box(obj, "tile_bath", bu0 + 0.02, u1 - 0.12, bv0 + 0.02, v1 - 0.12, zf + 0.022, zf + 0.034)
+            mg.box(obj, "tile_bath", bu0 + 0.004, u1 - 0.010, bv0 + 0.004, v1 - 0.010, zf + 0.022, zf + 0.034)
+            # Continuous light-gray porcelain tile baseboards along South & East bath walls (seals behind toilet in int_10!)
+            mg.box(obj, "tile_bath", bu0 + 0.015, u1 - 0.032, bv0 + 0.014, bv0 + 0.030, zf + 0.038, zf + 0.138)
+            mg.box(obj, "tile_bath", u1 - 0.030, u1 - 0.018, bv0 + 0.034, v1 - 1.26, zf + 0.038, zf + 0.138)
             add_partition_with_door(mg, obj, "u", bu0 - 0.08, bv0 + 0.002, v1 - 0.10, zf, zc, bv0 + 0.95, side=-1, open_leaf=True)
-            mg.box(obj, "drywall", bu0 - 0.15, u1 - 0.10, bv0 - 0.12, bv0, zf + 0.022, zc)
-            mg.cyl(obj, "led_white", bu0 + 1.25, bv0 + 1.40, zc - 0.07, zc - 0.005, 0.20, segs=12)
+            mg.box(obj, "drywall", bu0 - 0.15, u1 - 0.01, bv0 - 0.12, bv0, zf + 0.022, zc)
+            mg.cyl(obj, "led_white", bu0 + 1.25, bv0 + 1.40, zc - 0.07, zc - 0.005, 0.20, segs=16)
             add_recessed_bath_vanity(mg, obj, bu0 + 0.85, bv0 + 0.34, zf + 0.038, wall_dir="-V")
             add_toilet(mg, obj, u1 - 0.52, bv0 + 0.65, zf + 0.038, face_dir="+V")
             # Chrome wall towel bar + folded white bath towel on East wall beside toilet
-            mg.tapered_limb(obj, "chrome", (u1 - 0.17, bv0 + 1.05, zf + 1.24), (u1 - 0.17, bv0 + 1.55, zf + 1.24), 0.012, 0.012, segs=8)
-            mg.cushion_box(obj, "pillow_white", u1 - 0.20, u1 - 0.14, bv0 + 1.12, bv0 + 1.48, zf + 0.82, zf + 1.26, bevel=0.016)
-            # Subway-tiled walk-in shower w/ porcelain pan, chrome drain, valve, shower arm, head & glass screen!
-            mg.box(obj, "porcelain", u1 - 1.30, u1 - 0.16, v1 - 1.25, v1 - 0.16, zf + 0.038, zf + 0.14)
-            mg.cyl(obj, "chrome", u1 - 0.72, v1 - 0.70, zf + 0.144, zf + 0.152, 0.045, segs=10)
-            mg.box(obj, "subway_tile", u1 - 1.30, u1 - 0.21, v1 - 0.20, v1 - 0.15, zf + 0.148, zf + 2.25)
-            mg.box(obj, "subway_tile", u1 - 0.20, u1 - 0.15, v1 - 1.25, v1 - 0.15, zf + 0.148, zf + 2.25)
-            mg.box(obj, "chrome", u1 - 0.76, u1 - 0.68, v1 - 0.25, v1 - 0.21, zf + 1.12, zf + 1.24)
-            mg.box(obj, "chrome", u1 - 0.74, u1 - 0.70, v1 - 0.42, v1 - 0.21, zf + 1.98, zf + 2.02)
-            mg.cyl(obj, "chrome", u1 - 0.72, v1 - 0.42, zf + 1.90, zf + 1.98, 0.065, segs=12, r_top=0.025)
+            mg.tapered_limb(obj, "chrome", (u1 - 0.14, bv0 + 1.05, zf + 1.24), (u1 - 0.14, bv0 + 1.55, zf + 1.24), 0.012, 0.012, segs=8)
+            mg.cushion_box(obj, "pillow_white", u1 - 0.17, u1 - 0.11, bv0 + 1.12, bv0 + 1.48, zf + 0.82, zf + 1.26, bevel=0.016)
+            # Subway-tiled walk-in shower w/ porcelain pan, chrome drain, East mixing valve, shower arm, head & glass screen!
+            mg.box(obj, "porcelain", u1 - 1.30, u1 - 0.04, v1 - 1.25, v1 - 0.04, zf + 0.038, zf + 0.14)
+            mg.cyl(obj, "chrome", u1 - 0.72, v1 - 0.70, zf + 0.144, zf + 0.154, 0.052, segs=14)
+            mg.box(obj, "subway_tile", u1 - 1.30, u1 - 0.10, v1 - 0.08, v1 - 0.03, zf + 0.148, zf + 2.25)
+            mg.box(obj, "subway_tile", u1 - 0.08, u1 - 0.03, v1 - 1.25, v1 - 0.03, zf + 0.148, zf + 2.25)
+            # Chrome shower mixing valve escutcheon + lever + chrome rain showerhead visible on East shower wall!
+            mg.cyl(obj, "chrome", u1 - 0.12, v1 - 0.66, zf + 1.12, zf + 1.24, 0.068, segs=14)
+            mg.tapered_limb(obj, "chrome", (u1 - 0.18, v1 - 0.66, zf + 1.18), (u1 - 0.12, v1 - 0.66, zf + 1.18), 0.016, 0.016, segs=8)
+            mg.tapered_limb(obj, "chrome", (u1 - 0.09, v1 - 0.66, zf + 2.00), (u1 - 0.34, v1 - 0.66, zf + 1.98), 0.014, 0.014, segs=8)
+            mg.cyl(obj, "chrome", u1 - 0.36, v1 - 0.66, zf + 1.90, zf + 1.97, 0.072, segs=14, r_top=0.025)
             mg.box(obj, "glass_clear", u1 - 1.30, u1 - 1.285, v1 - 1.25, v1 - 0.45, zf + 0.148, zf + 2.15)
 
 
@@ -2380,11 +2473,25 @@ def build_residential_floors_l2_to_l11(mg):
         spur_vs = [(7.60, 9.80), (38.40, 40.60), (71.20, 73.40)]
         for va, vb in spur_vs:
             mg.box(obj, "carpet_corr", 7.40, 29.68, va, vb, zf + 0.004, zf + 0.018)
-        # Corridor Ceiling Linear LEDs
+        # Corridor Ceiling Linear LEDs + Illuminated Ceiling-Hung '< EXIT >' Signs (int_11!)
         for lv in range(12, 72, 7):
             if fi == 3 and 47.0 <= lv <= 65.0:
                 continue
             mg.box(obj, "led_white", 30.65, 31.00, lv - 0.65, lv + 0.65, zc - 0.03, zc - 0.005)
+        for ev_x in (26.5, 44.5, 62.5):
+            if fi == 3 and 47.0 <= ev_x <= 65.0:
+                continue
+            mg.box(obj, "frame_black", 30.52, 31.12, ev_x - 0.022, ev_x + 0.022, zc - 0.26, zc - 0.04)
+            mg.cyl(obj, "chrome", 30.62, ev_x, zc - 0.04, zc - 0.004, 0.008, segs=6)
+            mg.cyl(obj, "chrome", 31.02, ev_x, zc - 0.04, zc - 0.004, 0.008, segs=6)
+            mg.quad_uv(obj, "tex_exit", (30.54, ev_x - 0.032, zc - 0.245), (31.10, ev_x - 0.032, zc - 0.245),
+                       (31.10, ev_x - 0.032, zc - 0.055), (30.54, ev_x - 0.032, zc - 0.055))
+            mg.quad_uv(obj, "tex_exit", (31.10, ev_x + 0.032, zc - 0.245), (30.54, ev_x + 0.032, zc - 0.245),
+                       (30.54, ev_x + 0.032, zc - 0.055), (31.10, ev_x + 0.032, zc - 0.055))
+        # Finished carpet floors in Central Elevator Lobby & North/South Core Vestibules (eliminates dark core patches in plan_01b..04!)
+        mg.box(obj, "carpet_corr", 22.45, 29.55, 14.22, 17.52, zf + 0.004, zf + 0.018)
+        mg.box(obj, "carpet_corr", 22.45, 26.12, 40.72, 47.32, zf + 0.004, zf + 0.018)
+        mg.box(obj, "carpet_corr", 22.45, 29.55, 64.62, 71.08, zf + 0.004, zf + 0.018)
         for va, vb in spur_vs:
             vm = 0.5 * (va + vb)
             for lu in (10.5, 16.5, 22.5, 27.5):
@@ -2433,9 +2540,9 @@ def build_residential_floors_l2_to_l11(mg):
                         mg.box(obj, "drywall", su1 - 0.06, su1 + 0.06, va + 0.08, vm_p - 1.12, zf + 0.022, zc)
                         mg.box(obj, "drywall", su1 - 0.06, su1 + 0.06, vm_p + 1.12, vb - 0.08, zf + 0.022, zc)
                     add_showcase_apartment(mg, obj, su0 + 0.10, su1 - 0.10, va + 0.10, vm_p - 1.12, zf, zc,
-                                           detailed=(fi == 1 and jdx == 0), bed_mat=bed_mats[(fi + idx + jdx) % 3])
+                                           detailed=(fi == 1), bed_mat=bed_mats[(fi + idx + jdx) % 3])
                     add_showcase_apartment(mg, obj, su0 + 0.10, su1 - 0.10, vm_p + 1.12, vb - 0.10, zf, zc,
-                                           detailed=(fi == 1 and jdx == 1), bed_mat=bed_mats[(fi + idx + jdx + 1) % 3])
+                                           detailed=(fi == 1), bed_mat=bed_mats[(fi + idx + jdx + 1) % 3])
 
         # 3. Three West Wing Apartments (South, Middle, North wings!)
         u_start = 6.60 if fi < 3 else 0.45
@@ -2552,23 +2659,26 @@ def build_native_lighting(col, root):
         add_area(f"{tag}_Apt_ES",   35.8, 22.0, zl, 4.0, 6.0, 540)
         if fi != 3:
             add_area(f"{tag}_Apt_EN", 35.8, 56.0, zl, 4.0, 6.0, 540)
-        # Full room-by-room illumination on EVERY floor L2..L11 (no dark rooms on ANY probe camera!)
+        # Full room-by-room illumination on EVERY floor L2..L11 + Central Core Vestibules (ZERO dark patches in plan_01b..04!)
         for rid, ru, rv in [
             ("SW_N",  8.8 if fi < 3 else 6.0, 13.5), ("SM_N", 16.0, 13.5), ("SE_S", 25.0,  4.0),
             ("MW_S",  6.5, 35.0), ("MM_S", 16.8, 35.0), ("MM_N", 16.8, 43.5),
             ("NW_S",  6.5, 68.0), ("NM_S", 16.8, 68.0), ("NM_N", 16.8, 78.0),
             ("ES_1", 35.8, 12.5), ("ES_3", 35.8, 32.5), ("ES_4", 35.8, 42.5), ("ES_7", 35.8, 69.0),
+            ("Core_S", 26.0, 15.8), ("Core_M", 24.3, 44.0), ("Core_N", 26.0, 68.0),
         ]:
-            add_area(f"{tag}_Rm_{rid}", ru, rv, zl, 3.8, 3.8, 480)
+            add_area(f"{tag}_Rm_{rid}", ru, rv, zl, 3.6, 3.2, 480)
         if fi < 3:
-            # Illuminate ALL L2 & L3 central podium suites + SW West-edge suite (fixes dark int_p01/plan_p01!)
-            for rid, ru, rv in [
-                ("P_SW_Edge", 4.8, 12.0),
-                ("P_S1W", 9.4, 20.6), ("P_S1E", 22.6, 20.6), ("P_S2W", 9.4, 28.4), ("P_S2E", 22.6, 28.4),
-                ("P_N1W", 9.4, 51.2), ("P_N1E", 22.6, 51.2), ("P_N2W", 9.4, 60.8), ("P_N2E", 22.6, 60.8),
-                ("P_CorrS", 19.5, 24.55), ("P_CorrN", 19.5, 56.0),
+            # Illuminate ALL L2 & L3 central podium suites + SW West-edge suite (corridor lights strictly inside corridor -> 0 wall-top bleed!)
+            for rid, ru, rv, sx, sy in [
+                ("P_SW_Edge", 4.8, 12.0, 2.6, 5.0),
+                ("P_S1W", 9.4, 20.6, 4.0, 3.2), ("P_S1E", 22.6, 20.6, 4.0, 3.2),
+                ("P_S2W", 9.4, 28.4, 4.0, 3.2), ("P_S2E", 22.6, 28.4, 4.0, 3.2),
+                ("P_N1W", 9.4, 51.2, 4.0, 3.4), ("P_N1E", 22.6, 51.2, 4.0, 3.4),
+                ("P_N2W", 9.4, 60.8, 4.0, 3.4), ("P_N2E", 22.6, 60.8, 4.0, 3.4),
+                ("P_CorrS", 19.5, 24.55, 6.0, 1.3), ("P_CorrN", 19.5, 56.0, 6.0, 1.3),
             ]:
-                add_area(f"{tag}_Rm_{rid}", ru, rv, zl, 4.0, 3.6, 520)
+                add_area(f"{tag}_Rm_{rid}", ru, rv, zl, sx, sy, 520)
         else:
             add_area(f"{tag}_Rm_CW_S", 26.0, 24.5, zl, 3.8, 4.2, 480)
             if fi != 3:
