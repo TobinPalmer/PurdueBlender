@@ -1,0 +1,139 @@
+{
+  "building_id": "massing_house_301841254_29ab02d",
+  "frame": "campus world metres (X east, Y north, Z up above Z_ref = 190.80 m NAVD88; origin lat 40.4274, lon -86.9137); building-aligned (u, v) has origin at FID 793 v01 (-297.9857, 280.0201) with +u along 91.428 deg compass (east toward N University St) and +v along 1.428 deg compass (north toward W 6th St); heading = compass degrees clockwise from +Y",
+  "updated": "2026-12-08",
+  "viewpoints": [
+    {
+      "id": "SV-EAST-FRONT",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_east_front_525_univ.jpg",
+      "native_px": [900, 600],
+      "saved_px": [900, 600],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "frontal eye-level medium",
+      "face": "east (SE Projecting Front-Gable Wing, SE Wing North Return, NE 4-Column Portico & 3-Bay Recessed Wall, 3 East Dormers, Chimney, Front Retaining Wall, Curved Steps, Red Benches, Flagpole & Timber Sign)",
+      "camera_estimate": {"x": -258.5, "y": 289.2, "z": 1.6, "heading_deg": 270.0, "pitch_deg": 0.0, "lens_mm_equiv": 24, "scale_px_per_m_se_gable": 14.95},
+      "visibility_limits": "Three pyramidal arborvitae trees on the SE lawn partially screen the inner edges of the two F1 double windows on the SE Front-Gable Wing (resolved in AXD-SE-OBLIQUE); South, West, and North elevations are out of view",
+      "status": "calibrated to N University St centerline & 9.50 m GIS width of SE Gable Wing (+-1.2 m)"
+    },
+    {
+      "id": "SV-UNIV-NORTH",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_univ_st_north_context.jpg",
+      "native_px": [900, 600],
+      "saved_px": [900, 600],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "street-corridor eye-level context",
+      "face": "east_streetscape_context (N University St & W 6th St intersection, Alpha Gamma Rho to NW, PUSH to NE)",
+      "camera_estimate": {"x": -258.5, "y": 289.2, "z": 1.6, "heading_deg": 0.0, "pitch_deg": 0.0, "lens_mm_equiv": 24},
+      "visibility_limits": "Same panorama station as SV-EAST-FRONT rotated to yaw=0 (context/orientation proof only; not counted as an independent building facade station)",
+      "status": "same station as SV-EAST-FRONT"
+    },
+    {
+      "id": "AXD-SE-OBLIQUE",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_se_oblique_from_519.jpg",
+      "native_px": [1200, 780],
+      "saved_px": [1200, 780],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "oblique eye-level far-medium",
+      "face": "east (SE Projecting Front-Gable Wing) + roof (south slope of SE Gable & tall brick chimney stack)",
+      "camera_estimate": {"x": -258.5, "y": 232.0, "z": 1.6, "heading_deg": 328.0, "pitch_deg": 4.0, "lens_mm_equiv": 26},
+      "visibility_limits": "Beta Sigma Psi appears on right margin past 519 University St (Alpha Xi Delta); NE Portico Wing is recessed behind SE Gable Wing, and main South wall is screened by 519 University St",
+      "status": "estimated from N University St station south of 519 University St (+-2.0 m)"
+    },
+    {
+      "id": "AXD-NW-WEST",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_nw_west_alley_elevation.jpg",
+      "native_px": [1200, 780],
+      "saved_px": [1200, 780],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "oblique eye-level near-medium",
+      "face": "west (entire 21.29 m West rear brick elevation from NW corner v02 to SW corner v01, 4 West pedimented dormers, white eave cornice, 2 downspouts, all F2 windows/shutters, and F1 windows)",
+      "camera_estimate": {"x": -305.2, "y": 298.5, "z": 1.7, "heading_deg": 152.0, "pitch_deg": 2.0, "lens_mm_equiv": 24},
+      "visibility_limits": "Parked SUVs (red Forester & dark Jeep) partially screen the lower half of one F1 bay near v = 5.5 m (cross-checked in AXD-WEST-ZOOM and ORTHO-2013)",
+      "status": "fitted to rear N-S parking alley geometry NW of v02 (+-1.5 m)"
+    },
+    {
+      "id": "BSP-PORCH-2022",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/beta_rays_winter2023_p3_porch_crest.jpg",
+      "native_px": [1800, 2329],
+      "saved_px": [1237, 1600],
+      "capture_date": "2022-11",
+      "perspective": "close-up eye-level oblique",
+      "face": "east (East Portico Column 3 fluted/paneled shaft, Center Bay B-Sigma-Psi polychrome crest shield plaque, F1 white louvered shutter, and warm running-bond brick)",
+      "camera_estimate": {"x": -275.5, "y": 294.5, "z": 1.5, "heading_deg": 285.0, "pitch_deg": 2.0},
+      "visibility_limits": "Tight close-up crop on East portico center bay; foreground dunk-tank cage partially overlaps lower F1 window sill",
+      "status": "estimated on East front walk in front of portico (+-1.5 m)"
+    },
+    {
+      "id": "AXD-SW-ALLEY",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_sw_alley_south_gable_dormer.jpg",
+      "native_px": [1200, 780],
+      "saved_px": [1200, 780],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "oblique eye-level far",
+      "face": "south (Zone S1 SW brick wall u=0..8.3m, 2 F2 1-over-1 windows, 1-story SW brick vestibule, hipped South roof slope, South arched dormer D-S1) + west (4 West dormers in raking profile)",
+      "camera_estimate": {"x": -305.5, "y": 205.0, "z": 1.7, "heading_deg": 8.0, "pitch_deg": 3.0, "lens_mm_equiv": 35},
+      "visibility_limits": "White pickup truck & dumpster in alley screen lower 1.8 m of SW F1 wall; eastern half of South elevation (u > 9 m) is occluded behind 519 University St's cream-stucco rear wing (resolved in ORTHO-2023)",
+      "status": "estimated from rear N-S alley near W 5th St (+-3.0 m)"
+    },
+    {
+      "id": "AGR-NW-NORTH",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/sv_2026_04_north_6th_st_canopy_oblique.jpg",
+      "native_px": [1200, 800],
+      "saved_px": [1200, 800],
+      "capture_date": "2026-04 (leaf-off)",
+      "perspective": "oblique eye-level medium-far",
+      "face": "north (North brick wall along W 6th St, white eave cornice, white-trimmed F1/F2 windows west of canopy, and 1-story hipped North side-entry porch canopy)",
+      "camera_estimate": {"x": -307.0, "y": 326.0, "z": 1.7, "heading_deg": 155.0, "pitch_deg": 0.0, "lens_mm_equiv": 24},
+      "visibility_limits": "Captured at left margin of wide-angle frame across W 6th St; bare branches and parked cars partially screen eastern North F1 bays (supplemented by ORTHO-2013 & ORTHO-2018)",
+      "status": "estimated from W 6th St & rear alley intersection NW of 607 University St (+-2.5 m)"
+    },
+    {
+      "id": "ORTHO-2023",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/indiana_gio_2023_ortho_3in_south_lean.jpg",
+      "native_px": [1600, 1200],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.0762,
+      "capture_date": "2023-02-11 (leaf-off)",
+      "perspective": "off-nadir 3-inch aerial (aircraft south of building -> northward lean exposing full sunlit South elevation)",
+      "face": "south (Zones S1, S2 White Cross-Gable, S3, S4), roof (hip/gable slopes, white TPO NE flat roof, 12 dormers, chimney), east_site",
+      "visibility_limits": "North vertical wall leaned away from sensor; fine window muntin bars below 8 cm sensor GSD come from ground photos",
+      "status": "registered in EPSG:3857 (+-0.10 m)"
+    },
+    {
+      "id": "ORTHO-2013",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/indiana_gio_2013_ortho_3in_east_lean.jpg",
+      "native_px": [1600, 1200],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.0762,
+      "capture_date": "2013 spring leaf-off",
+      "perspective": "off-nadir 3-inch aerial (aircraft east of building -> westward lean exposing West wall & all 12 dormers)",
+      "face": "west (full West brick wall & 4 West dormers), roof (3 inner E-slope dormers, 2 inner N-slope dormers, 3 East portico dormers, North & East mansard screens, chimney), north_site (North canopy & patio steps)",
+      "visibility_limits": "North vertical wall in north self-shadow; SE lawn shaded by deciduous tree trunk/branches",
+      "status": "registered in EPSG:3857 (+-0.10 m)"
+    },
+    {
+      "id": "ORTHO-2018",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/indiana_gio_2018_ortho_6in_nadir.jpg",
+      "native_px": [1600, 1200],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.1524,
+      "capture_date": "2018 spring leaf-off",
+      "perspective": "near-true-nadir 6-inch aerial",
+      "face": "roof (all ridges, hips, valleys, flat roof, 12 dormers, chimney, and FID 793 plan alignment)",
+      "visibility_limits": "True nadir does not expose vertical walls",
+      "status": "registered in EPSG:3857 (+-0.15 m)"
+    },
+    {
+      "id": "ORTHO-2005",
+      "source": "audit/massing_house_301841254_29ab02d/second_pass/sources/indiana_gio_2005_ortho_6in_roof_deck.jpg",
+      "native_px": [1600, 1200],
+      "scale_m_per_px": 0.040,
+      "native_sensor_m_per_px": 0.1524,
+      "capture_date": "2005 spring leaf-off",
+      "perspective": "off-nadir 6-inch aerial (slight south sensor offset)",
+      "face": "roof (historical wooden sun-deck on Mass D and exposed diagonal braces behind North & East false-mansard screens), south",
+      "visibility_limits": "6-inch GSD; Mass D sun-deck replaced by dark EPDM by 2013 and white TPO by 2023",
+      "status": "registered in EPSG:3857 (+-0.15 m)"
+    }
+  ]
+}
