@@ -6,6 +6,22 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **Paused 01:25Z (12-08), coordinator PAUSE request (01:21Z, halve running agents).** Where I stopped: r02 builders
+  are committed (a5d1966b) but r02 is NOT built. The queued job (task-1672, queue position 13 of 26) was killed
+  before Blender started (`<cache>\multi_r02_blender.log` absent). Asset on disk is still r01 604fd8fde85f. No
+  partial outputs. Resume steps:
+  1. Breezeway column check first. `tools/dry_match.py` (dry-run mesh drawn through the reviewer EVENTS camera,
+     edges over the photo; `<cache>\preview_r02\m_events_overlay.jpg`) puts the strips, single windows, crown and
+     lobby doors on the photo. But the big front columns in EVENTS stand at photo x about 470, 713 and 808, while
+     the model's E columns (x 17.05 at y -19.90/-13.83/-7.74/-1.66/4.45) project to 380, 542, 680, 798 and 901.
+     So the real E columns seem to stand between the pairs (and/or set back), not under them. Ground-plane
+     back-projection is unreliable here (15.9 mm wide-angle lens; door tops do not back-project onto x 15.8), so
+     this is unverified. Send it to the research lead as `math_sciences RESEARCH REQUEST 9` (column positions:
+     plan BOT2022 / EVENTS / Alumnus 2019; also the W row), and fold the answer into r02 before re-queueing.
+  2. Re-queue: `python audit/math_sciences/second_pass/tools/make_revision.py r02 --prev r01 --build --coplanar
+     <cache>\coplanar_r02.json > <cache>\make_rev_r02.log 2>&1` (main lane), then the steps in the 01:06Z entry.
+  - Reviewer: none running (r01 reviewer 2a86e00d finished; no r02 reviewer started yet).
+
 - **01:25Z (12-08): r02 still queued (position 14 of 16 at 01:06Z, no Blender log yet).** New no-Blender check:
   `tools/dry_preview.py` draws z-buffer elevations and axonometric views of the dry-run mesh (run
   `dry_run_builder.py` with env `DRY_MESH_OUT=<mesh.json>`, then `dry_preview.py <mesh.json> <out_dir> [px/m]
