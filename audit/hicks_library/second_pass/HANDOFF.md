@@ -3,6 +3,12 @@
 Agent: Rossen second-pass modeler, conversation d8b4514a-82ae-4a9d-92ce-05257cd3e087. Mode: **exterior-only (brief 1.6)**.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Registry: `audit/second_pass_rossen_next30/buildings.json`.
 
+## PAUSED 2026-12-08 03:18Z (coordinator: user paused all agents)
+
+- Resume point: primary review `review_r03` of r03 (SHA-256 `4baa83081fa4...`, commit `78c1f599`) is unfinished. Reviewer subagent conversation `c6be197b-b70e-42fa-9d36-e86fd21a2b49` was told to pause (kill its queued Blender job, save `review_r03/PARTIAL_NOTES.md`). On resume: send_message it to resume and re-queue its own killed Blender job; if it cannot resume, start a fresh primary reviewer on the same SHA in `review_r03b`. The untracked `review_r03/` folder is the reviewer's partial output; it is committed only when the review finishes.
+- Jobs to re-queue: `tools/jobs/job_r04.json` (killed in the queue at 03:17Z before it started; nothing was built). Command: `python audit/second_pass_rossen_next30/tools/run_blender.py --building hicks_library --timeout 7200 -- --python <WC>/audit/hicks_library/second_pass/tools/pipeline.py -- <WC>/audit/hicks_library/second_pass/tools/jobs/job_r04.json`. It builds and renders r04 in the cache only (`cache/hicks_library/iter/r04/`, builder staged in `iter/r04/builder/`), so it can run while `review_r03` is open.
+- After `review_r03` reports: record it in `status.json`, commit the review folder, merge its findings into the r04 builder (rebuild if needed), copy the asset and builder trio into `modular/buildings/`, run the modeler's post-processing (writes `r04/`), commit, start a fresh primary reviewer.
+
 ## Split research mode (since 2026-12-07 17:39Z)
 
 - Research lead: Gemini Pro agent, conversation 4dc2605b-1115-485e-872e-c3c9b9a65824. It owns `research/second_pass/buildings/hicks_library/`, `audit/hicks_library/second_pass/sources/` and `audit/hicks_library/second_pass/reference_index.json`; the modeler does not edit them.
