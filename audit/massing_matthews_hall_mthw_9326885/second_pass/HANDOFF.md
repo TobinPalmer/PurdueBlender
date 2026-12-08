@@ -1,9 +1,17 @@
 # HANDOFF: Matthews Hall (MTHW), massing_matthews_hall_mthw_9326885 (rank 36)
 
-Updated 2026-12-07 20:27 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
+Updated 2026-12-07 21:24 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
 Mode: exterior-only (brief 1.6). Split research (brief 1.7): research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4
 owns `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/`, `second_pass/sources/` and
 `second_pass/reference_index.json`. Think-like-claude rules (brief 1.8) apply. Work lives on master.
+
+## RESUMED 02:21Z (21:21 EST) after the pause
+- 21:21 EST express dry run of the current builder (incl. the dentil-height edit): exit 0, 39 objects, 34580 faces,
+  178 consoles, roof_top 17.911, same dsp_shifts (log `.git/next30/logs/blender_<id>_20261207_212136_39224.log`).
+  Cache copy `scratch/build_good_a4b.py`.
+- 21:23 EST re-queued in the main lane: Job A (r01 chain, background task-1815, position 12 of 12) and Job B (11
+  baseline views from the cache copy, task-1816, position 13 of 13). Do not edit the builder once Job A's build
+  step has started (check its log).
 
 ## PAUSED (coordinator, 01:21Z = 20:21 EST, user request to halve running agents)
 - No Blender job of this building is queued or running. The two main-lane jobs queued at 20:19 EST (positions 25

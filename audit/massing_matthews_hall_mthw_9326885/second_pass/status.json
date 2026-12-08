@@ -14,7 +14,7 @@
     ],
     "checked_revision": "baseline"
   },
-  "phase": "paused",
+  "phase": "building",
   "current_revision": null,
   "current_asset_sha256": "ce113b68201797cc1126c96424680ffb46daa86d72a49d3774968359ba16ff69",
   "reviews": [],
@@ -26,6 +26,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "PAUSED 2026-12-07 20:21 EST (coordinator, halve running agents). r01 builder adopts research answers 1-4 (A4 4097d78e: 26 S eave consoles at 0.93, portico 8.48, dentil teeth 0.134); express dry run 20:18 EST exit 0 (39 meshes, 34580 faces, 178 consoles); the later dentil-height edit has only passed py_compile. No Blender job queued (the two queued jobs were cancelled at the pause before starting). Resume point and exact commands: HANDOFF.md.",
-  "updated_at": "2026-12-07T20:27:00-05:00"
+  "notes": "Resumed 21:21 EST after the pause. r01 builder adopts research answers 1-4 (A4 4097d78e: 26 S eave consoles at 0.93, portico 8.48, dentil teeth 0.134); express dry run 21:21 EST exit 0 (39 meshes, 34580 faces, 178 consoles). Main lane: Job A r01 chain (build, fresh-open, 13 views, close-ups, matched views) and Job B (11 baseline views from the byte-identical cache copy) queued 21:23 EST. Details: HANDOFF.md.",
+  "updated_at": "2026-12-07T21:24:00-05:00"
 }

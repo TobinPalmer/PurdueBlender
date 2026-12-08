@@ -11,8 +11,9 @@
   portico 8.48): 39 meshes, 34580 faces, 47429 verts, 145 cutters, main wall 802 faces, 178 consoles (S 26, E 61, N 26,
   W 61, + 4 diagonal), roof top 17.911, same bounds as below; dsp_shifts [S +0.121 / -0.121, E1 +0.065, W1 -0.074,
   E2 0, W2 0, E3 +0.115, W3 -0.173, E4 0, W4 0] (log `.git/next30/logs/blender_<id>_20261207_201818_14952.log`).
-  After that run (20:21 EST, py_compile only, NO dry run yet): dentil teeth 0.134 tall hanging from the ovolo (A4(a);
-  were 0.17) and the frieze relief top 4.77 (A4(b); was 4.78).
+  Then (20:21 EST) dentil teeth 0.134 tall hanging from the ovolo (A4(a); were 0.17) and the frieze relief top 4.77
+  (A4(b); was 4.78); express dry run of that state 21:21 EST: exit 0, identical counts / bounds / dsp_shifts (log
+  `.git/next30/logs/blender_<id>_20261207_212136_39224.log`). This is the builder state queued for the r01 build.
 - Previous express-lane dry run of this builder (in memory, not saved), 19:35 EST (after adopting research answer 3, section
   below): 39 meshes, 34178 faces, 145 cutters, main wall 802 faces (fail-loud floor 5 x 145 = 725), 172 consoles, roof
   top 17.911, bounds (-241.340, -333.802, 0.000)..(-214.007, -255.916, 19.348) (min Y: portico now 1.95 + 0.27 deep;
