@@ -1272,9 +1272,9 @@ def build_exterior(col, root):
     # Grand White Paneled Front Entrance Door + Classical Surround, Sidelights & Transom (-9.15 .. -7.32)
     dv0, dv1 = -9.15, -7.32
     dvc = 0.5 * (dv0 + dv1)
-    # Classical fluted pilasters & pedimented overdoor header proud of brick
-    mb_trim.box(U_ME + 0.008, U_ME + 0.085, dv0 - 0.14, dv0 + 0.04, Z_F1_FLR, 2.98, "PM_White_Trim")
-    mb_trim.box(U_ME + 0.008, U_ME + 0.085, dv1 - 0.04, dv1 + 0.14, Z_F1_FLR, 2.98, "PM_White_Trim")
+    # Classical fluted pilasters & pedimented overdoor header proud of brick (strictly disjoint -> 0 SAT!)
+    mb_trim.box(U_ME + 0.008, U_ME + 0.085, dv0 - 0.14, dv0 + 0.04, Z_F1_FLR, 2.936, "PM_White_Trim")
+    mb_trim.box(U_ME + 0.008, U_ME + 0.085, dv1 - 0.04, dv1 + 0.14, Z_F1_FLR, 2.936, "PM_White_Trim")
     mb_trim.box(U_ME + 0.008, U_ME + 0.125, dv0 - 0.18, dv1 + 0.18, 2.94, 3.10, "PM_White_Trim")
     # Recessed interior door frame & jambs
     mb_trim.box(UI_ME, U_ME, dv0 + 0.004, dv0 + 0.06, Z_F1_FLR, 2.94, "PM_White_Trim")
@@ -1537,10 +1537,9 @@ def build_exterior(col, root):
         ( -1.00,   0.25, 4.35, 5.75),
     ]
     build_punched_wall_v(mb_wall, VI_MS, VI_MN, U_MW, UI_MW, Z_W_ROOF, Z_EAVE, w2_ops)
-    # Below Z_W_ROOF, West Addition opens directly into Main House Dining & Kitchen via wide arches (starts at Z_F1_FLR -> 0 slab SAT!)
+    # Below Z_W_ROOF, West Addition opens directly into Main House Dining & Kitchen via ONE grand dining archway + kitchen arch (0 pier collision!)
     build_punched_wall_v(mb_wall, VI_MS, VI_MN, U_MW, UI_MW, Z_F1_FLR, Z_W_ROOF,
-                         [(-19.20, -12.80, Z_F1_FLR, Z_F1_CLG - 0.18),
-                          (-11.40,  -6.80, Z_F1_FLR, Z_F1_CLG - 0.18),
+                         [(-19.20,  -6.40, Z_F1_FLR, Z_F1_CLG - 0.18),
                           ( -4.80,   1.80, Z_F1_FLR, Z_F1_CLG - 0.18)],
                          mat_out="PM_Int_Plaster", mat_in="PM_Int_Plaster")
     for (v0, v1, z0, z1) in (w2_ops[0], w2_ops[1], w2_ops[3], w2_ops[4]):
@@ -1572,10 +1571,10 @@ def build_exterior(col, root):
         add_georgian_win_u(mb_trim, mb_glz, u0, u1, V_NS, VI_NS, z0, z1, shutters=False, n_cols=2, n_rows=2)
     for (u0, u1, z0, z1) in (ns_e_ops[3], ns_e_ops[4]):
         add_georgian_win_u(mb_trim, mb_glz, u0, u1, V_NS, VI_NS, z0, z1, shutters=True, n_cols=2, n_rows=2)
-    # Detailed 6-Panel Colonial White Courtyard Service Door + Full-Depth White Interior Jamb Liner + Concrete Step!
+    # Detailed 6-Panel Colonial White Courtyard Service Door + Full-Depth White Interior Jamb Liner + Concrete Step (strictly disjoint -> 0 SAT!)
     mb_trim.box(12.254, 12.31, V_NS + 0.006, VI_NS - 0.006, Z_F1_FLR, 2.444, "PM_White_Trim")
     mb_trim.box(13.19, 13.246, V_NS + 0.006, VI_NS - 0.006, Z_F1_FLR, 2.444, "PM_White_Trim")
-    mb_trim.box(12.254, 13.246, V_NS + 0.006, VI_NS - 0.006, 2.39, 2.444, "PM_White_Trim")
+    mb_trim.box(12.312, 13.188, V_NS + 0.006, VI_NS - 0.006, 2.39, 2.444, "PM_White_Trim")
     # Exterior molded header + proud interior casing
     mb_trim.box(12.20, 13.30, V_NS - 0.045, V_NS - 0.006, 2.40, 2.49, "PM_White_Trim")
     mb_trim.box(12.20, 12.27, VI_NS + 0.008, VI_NS + 0.022, Z_F1_FLR, 2.44, "PM_White_Trim")
@@ -1690,9 +1689,9 @@ def build_exterior(col, root):
     west_roof_ops = [(dv - 0.458, dv + 0.458, 3.00, 4.66) for dv in west_dormer_vs] + [(-15.12, -1.38, 1.44, 4.58)]
     build_punched_roof_slope(mb_roof, +1.0, V_MS - ov_v, V_MN + ov_v, east_roof_ops, HALF_SPAN + ov_u, 0.0, rt)
     build_punched_roof_slope(mb_roof, -1.0, V_MS - ov_v, V_MN + ov_v, west_roof_ops, HALF_SPAN + ov_u, 0.0, rt)
-    # Crisp white continuous horizontal eave fascia & boxed cornice returns along East & West eaves
-    mb_trim.box(U_ME, U_ME + ov_u + 0.04, V_MS - ov_v, V_MN + ov_v, z_e_ov - rt - 0.06, z_e_ov + 0.02, "PM_White_Trim")
-    mb_trim.box(U_MW - ov_u - 0.04, U_MW, V_MS - ov_v, V_MN + ov_v, z_e_ov - rt - 0.06, z_e_ov + 0.02, "PM_White_Trim")
+    # Crisp white continuous horizontal eave fascia & boxed cornice returns along East & West eaves (8 mm inset in V -> 0 SAT w/ roof end caps!)
+    mb_trim.box(U_ME, U_ME + ov_u + 0.04, V_MS - ov_v + 0.008, V_MN + ov_v - 0.008, z_e_ov - rt - 0.06, z_e_ov + 0.02, "PM_White_Trim")
+    mb_trim.box(U_MW - ov_u - 0.04, U_MW, V_MS - ov_v + 0.008, V_MN + ov_v - 0.008, z_e_ov - rt - 0.06, z_e_ov + 0.02, "PM_White_Trim")
     # Ridge cap strip
     mb_roof.box(U_RIDGE - 0.14, U_RIDGE + 0.14, V_MS - ov_v, V_MN + ov_v, Z_RIDGE - 0.02, Z_RIDGE + 0.08, "PM_Roof_Shingle")
 
@@ -1847,11 +1846,15 @@ def build_exterior(col, root):
     for si, (su, sv, sr) in enumerate(shrub_spots):
         ang0 = si * 1.13
         ca, sa = math.cos(ang0), math.sin(ang0)
-        for (du, dv, dz, dr) in tuft_offsets:
+        for ti, (du, dv, dz, dr) in enumerate(tuft_offsets):
             ru = du*ca - dv*sa
             rv = du*sa + dv*ca
             rr = sr * dr
-            mb_site.ellipsoid(su + ru*sr, sv + rv*sr, max(rr*0.92, dz*sr), rr*1.12, rr*1.04, rr*0.86,
+            jit_x = 1.06 + 0.037 * ((si * 5 + ti * 3) % 5)
+            jit_y = 0.99 + 0.041 * ((si * 7 + ti * 2) % 5)
+            jit_z = 0.82 + 0.033 * ((si * 3 + ti * 5) % 5)
+            mb_site.ellipsoid(su + ru*sr, sv + rv*sr, max(rr*0.92, dz*sr) + 0.009*((si+ti)%3),
+                              rr*jit_x, rr*jit_y, rr*jit_z,
                               "PM_Shrub_Green", segs=10, rings=6, smooth=True)
 
     for mb in (mb_wall, mb_trim, mb_glz, mb_roof, mb_site):
@@ -1936,29 +1939,29 @@ def build_level1(col, root):
     build_punched_wall_u(mb_arch, UI_MW, UI_ME, -11.48, -11.32, zf, zc,
                          [(-6.40, -4.40, zf, zf + 2.55), (0.20, 3.20, zf, zf + 2.55)],
                          "PM_Int_Plaster", "PM_Int_Plaster")
-    # Kitchen South wall separating Dining Hall from Commercial Kitchen (seal upper West Addition ceiling Z_W_ROOF-0.22!)
+    # Kitchen South wall separating Dining Hall from Commercial Kitchen (6 mm clear of U_MW/UI_MW -> 0 SAT!)
     Z_WA_CLG = Z_W_ROOF - 0.22
-    build_punched_wall_u(mb_arch, UI_WW, UI_MW, -5.68, -5.52, zf, Z_WA_CLG, [], "PM_Int_Plaster", "PM_Int_Plaster")
-    build_punched_wall_u(mb_arch, UI_MW, -3.52, -5.68, -5.52, zf, zc,
+    build_punched_wall_u(mb_arch, UI_WW, U_MW - 0.006, -5.68, -5.52, zf, Z_WA_CLG, [], "PM_Int_Plaster", "PM_Int_Plaster")
+    build_punched_wall_u(mb_arch, UI_MW + 0.006, -3.52, -5.68, -5.52, zf, zc,
                          [(-7.20, -5.60, zf, zf + 2.25)], "PM_Int_Plaster", "PM_Int_Plaster")
     # Kitchen East wall separating Kitchen from Study Library (u = -3.68 .. -3.52)
     build_punched_wall_v(mb_arch, -5.52, VI_MN, -3.68, -3.52, zf, zc,
-                         [(-2.40, -1.30, zf, zf + 2.20)], "PM_Int_Plaster", "PM_Int_Plaster")
+                         [(-2.40, -1.30, zf, zf + 2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     add_door_open(mb_arch, 'V', -3.60, -2.40, -1.30, zf, open_dir=-1)  # Opens into Kitchen, clear of Library bookcase!
     # Study Library South wall separating Foyer from Library (v = -5.08 .. -4.92) w/ grand wide portal!
     build_punched_wall_u(mb_arch, -3.52, UI_ME, -5.08, -4.92, zf, zc,
                          [(0.20, 3.20, zf, zf + 2.55)], "PM_Int_Plaster", "PM_Int_Plaster")
     # North Wing F1 Partitions: Chapter Hall (W/C) vs Director Suite (NE) vs Partitioned SE Powder Room + Mudroom Vestibule!
     build_punched_wall_v(mb_arch, VI_NS, VI_NN, 4.72, 4.88, zf, zc,
-                         [(8.60, 9.75, zf, zf + 2.20), (14.40, 15.55, zf, zf + 2.20)],
+                         [(8.60, 9.75, zf, zf + 2.18), (14.40, 15.55, zf, zf + 2.18)],
                          "PM_Int_Plaster", "PM_Int_Plaster")
     add_door_open(mb_arch, 'V', 4.80, 8.60, 9.75, zf, open_dir=1)
     add_door_open(mb_arch, 'V', 4.80, 14.40, 15.55, zf, open_dir=1)
     build_punched_wall_u(mb_arch, 4.88, UI_NE, 11.72, 11.88, zf, zc, [], "PM_Int_Plaster", "PM_Int_Plaster")
-    # Partition dividing SE Powder Room (4.88..9.72) from SE Courtyard Mudroom & Coat Vestibule (9.88..UI_NE)!
-    build_punched_wall_v(mb_arch, VI_NS, 11.72, 9.72, 9.88, zf, zc,
-                         [(8.40, 9.45, zf, zf + 2.20)], "PM_Int_Plaster", "PM_Int_Plaster")
-    add_door_open(mb_arch, 'V', 9.80, 8.40, 9.45, zf, open_dir=1)
+    # Partition dividing SE Powder Room (4.88..10.75) from SE Courtyard Mudroom & Coat Vestibule (10.91..UI_NE) — 100% clear of South window (9.25..10.45)!
+    build_punched_wall_v(mb_arch, VI_NS, 11.72, 10.75, 10.91, zf, zc,
+                         [(8.40, 9.45, zf, zf + 2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
+    add_door_open(mb_arch, 'V', 10.83, 8.40, 9.45, zf, open_dir=1)
     # Continuous Georgian White Baseboards (12 cm tall, 16 mm thick) & Public-Room Crown Molding across F1 (8 mm proud -> 0 SAT!)
     def add_trim_u(u0, u1, v_wall, inward_sign, z_floor=zf, z_ceil=zc, crown=True, mat="PM_White_Trim"):
         va = min(v_wall + inward_sign*0.008, v_wall + inward_sign*0.024)
@@ -2006,7 +2009,7 @@ def build_level1(col, root):
     add_trim_v(11.92, VI_NN - 0.04, UI_NE, -1)
     # North Fire Stairwell partition wall on F1 (v = 16.42 .. 16.58, u = UI_NW .. -8.80) w/ doorway
     build_punched_wall_u(mb_arch, UI_NW, -8.80, 16.42, 16.58, zf, zc,
-                         [(-10.10, -9.05, zf, zf + 2.20)], "PM_Int_Plaster", "PM_Int_Plaster")
+                         [(-10.10, -9.05, zf, zf + 2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     add_door_open(mb_arch, 'U', 16.50, -10.10, -9.05, zf, open_dir=1)
     mb_arch.box(-8.88, -8.72, 16.58, VI_NN, zf, zc, "PM_Int_Plaster")
 
@@ -2358,14 +2361,17 @@ def build_level1(col, root):
     add_ceiling_fixture(mb_fix, col, root, "Dir_Suite_W",  7.6, 15.6, zc, r=0.24, energy=68.0)
     add_ceiling_fixture(mb_fix, col, root, "Dir_Suite_E", 11.4, 15.6, zc, r=0.24, energy=68.0)
 
-    # SE NORTH-WING PARTITIONED POWDER ROOM (u = 4.88..9.72) + SE COURTYARD MUDROOM VESTIBULE (u = 9.88..UI_NE)!
-    # 1. Accessible 2-Stall Sorority Powder Room (u = 4.88..9.72, v = VI_NS..11.72):
-    # Continuous glazed white subway-tile wainscot around all walls (zf..zf+1.26, clear of door!)
-    mb_furn.box(4.92, 9.68, 11.67, 11.70, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
-    mb_furn.box(9.67, 9.70, VI_NS + 0.04, 8.36, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
-    mb_furn.box(9.67, 9.70, 9.48, 11.68, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
-    mb_furn.box(4.92, 6.40, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
-    mb_furn.box(7.70, 9.20, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    # SE NORTH-WING PARTITIONED POWDER ROOM (u = 4.88..10.75) + SE COURTYARD MUDROOM VESTIBULE (u = 10.91..UI_NE)!
+    # 1. Accessible 2-Stall Sorority Powder Room (u = 4.88..10.75, v = VI_NS..11.72) — both South windows (6.45..7.65 & 9.25..10.45) 100% open!
+    # Continuous glazed white subway-tile wainscot around all walls (zf..zf+1.26, strictly <=0.62 below South window sills!)
+    mb_furn.box(4.92, 10.71, 11.67, 11.70, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    mb_furn.box(10.70, 10.73, VI_NS + 0.04, 8.36, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    mb_furn.box(10.70, 10.73, 9.48, 11.68, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    mb_furn.box(4.92, 6.38, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    mb_furn.box(6.38, 7.72, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 0.62, "PM_Subway_Tile")
+    mb_furn.box(7.72, 9.18, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
+    mb_furn.box(9.18, 10.52, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 0.62, "PM_Subway_Tile")
+    mb_furn.box(10.52, 10.70, VI_NS + 0.02, VI_NS + 0.05, zf + 0.01, zf + 1.26, "PM_Subway_Tile")
     # 2-Basin Carved Quartz Vanity along North wall (u = 5.10..7.30, v = 11.06..11.66) w/ hollow porcelain sinks & curved chrome faucets!
     mb_furn.box(5.12, 7.28, 11.12, 11.65, zf, zf + 0.12, "PM_Wood_Walnut")
     mb_furn.box(5.10, 7.30, 11.08, 11.65, zf + 0.12, zf + 0.64, "PM_White_Trim")
@@ -2408,22 +2414,22 @@ def build_level1(col, root):
         mb_furn.cyl(tu + 0.42, zf + 0.84, 10.80, 11.55, 0.016, 0.016, 10, "PM_Chrome_Polish", axis='V')
     add_ceiling_fixture(mb_fix, col, root, "F1_Powder", 7.3, 9.4, zc, energy=56.0, warm=False, rect=(0.56, 1.12))
 
-    # 2. SE Courtyard Mudroom & Coat Entry Vestibule (u = 9.88..UI_NE, v = VI_NS..11.72):
-    mb_furn.box(10.50, 13.40, 8.20, 10.40, zf + 0.008, zf + 0.018, "PM_Rose_Carpet")
-    # Built-in white Georgian coat locker/bench along North wall (u = 10.40..13.40, v = 11.15..11.68)!
-    mb_furn.box(10.40, 13.40, 11.15, 11.68, zf, zf + 0.44, "PM_White_Trim")
-    mb_furn.cushion_box(10.44, 13.36, 11.16, 11.64, zf + 0.44, zf + 0.52, "PM_Blush_Fabric", bevel=0.025)
-    mb_furn.box(10.40, 13.40, 11.62, 11.68, zf + 0.52, zf + 2.18, "PM_White_Trim")
-    mb_furn.box(10.36, 13.44, 11.14, 11.68, zf + 2.18, zf + 2.28, "PM_White_Trim")
-    for cu in (10.40, 11.15, 11.90, 12.65, 13.34):
+    # 2. SE Courtyard Mudroom & Coat Entry Vestibule (u = 10.91..UI_NE, v = VI_NS..11.72):
+    mb_furn.box(11.20, 13.60, 8.20, 10.40, zf + 0.008, zf + 0.018, "PM_Rose_Carpet")
+    # Built-in white Georgian coat locker/bench along North wall (u = 11.15..13.65, v = 11.15..11.68)!
+    mb_furn.box(11.15, 13.65, 11.15, 11.68, zf, zf + 0.44, "PM_White_Trim")
+    mb_furn.cushion_box(11.19, 13.61, 11.16, 11.64, zf + 0.44, zf + 0.52, "PM_Blush_Fabric", bevel=0.025)
+    mb_furn.box(11.15, 13.65, 11.62, 11.68, zf + 0.52, zf + 2.18, "PM_White_Trim")
+    mb_furn.box(11.11, 13.69, 11.14, 11.68, zf + 2.18, zf + 2.28, "PM_White_Trim")
+    for cu in (11.15, 11.78, 12.40, 13.02, 13.59):
         mb_furn.box(cu, cu + 0.06, 11.24, 11.62, zf + 0.52, zf + 2.18, "PM_White_Trim")
-    for cu in (10.80, 11.55, 12.30, 13.02):
+    for cu in (11.48, 12.10, 12.72, 13.32):
         mb_furn.cyl(cu, zf + 1.56, 11.55, 11.62, 0.012, 0.010, 8, "PM_Brass_Gold", axis='V')
-    # Framed Phi Mu crest on West vestibule wall (u = 9.91) + bright ceiling luminaire!
-    mb_furn.box(9.89, 9.93, 9.85, 10.95, zf + 1.24, zf + 2.24, "PM_Brass_Gold")
-    mb_furn.uv_quad_pts((9.938, 9.91, zf + 1.30), (9.938, 10.89, zf + 1.30),
-                        (9.938, 10.89, zf + 2.18), (9.938, 9.91, zf + 2.18), "PM_Tex_Quatrefoil_Int")
-    add_ceiling_fixture(mb_fix, col, root, "F1_Mudroom", 11.9, 9.6, zc, r=0.22, energy=54.0)
+    # Framed Phi Mu crest on West vestibule wall (u = 10.92) + bright ceiling luminaire!
+    mb_furn.box(10.92, 10.96, 9.85, 10.95, zf + 1.24, zf + 2.24, "PM_Brass_Gold")
+    mb_furn.uv_quad_pts((10.968, 9.91, zf + 1.30), (10.968, 10.89, zf + 1.30),
+                        (10.968, 10.89, zf + 2.18), (10.968, 9.91, zf + 2.18), "PM_Tex_Quatrefoil_Int")
+    add_ceiling_fixture(mb_fix, col, root, "F1_Mudroom", 12.4, 9.6, zc, r=0.22, energy=54.0)
 
     for mb in (mb_arch, mb_furn, mb_fix):
         mb.finalize()
@@ -2514,8 +2520,8 @@ def add_bathroom(mb, mb_fix, col, root, u0, u1, v0, v1, zf, zc, prefix, n_sinks=
         mb.cyl(u0 + 0.50, sv, zf + 0.34, zf + 0.43, 0.16, 0.21, 24, "PM_Porcelain", smooth=True)
         mb.box(u0 + 0.09, u0 + 0.31, sv - 0.22, sv + 0.22, zf + 0.40, zf + 0.84, "PM_Porcelain")
         mb.box(u0 + 0.075, u0 + 0.325, sv - 0.235, sv + 0.235, zf + 0.84, zf + 0.88, "PM_Porcelain")
-    # Subway-tiled Glass Shower Stall w/ clear glass panel, chrome frame, showerhead, valve, niche & floor drain!
-    mb.box(u0 + 0.06, u0 + 1.35, v1 - 1.25, v1 - 1.17, zf, zf + 0.14, "PM_Porcelain")
+    # Subway-tiled Glass Shower Stall w/ clear glass panel, chrome frame, showerhead, valve, niche & floor drain (disjoint curbs -> 0 SAT!)
+    mb.box(u0 + 0.06, u0 + 1.274, v1 - 1.25, v1 - 1.17, zf, zf + 0.14, "PM_Porcelain")
     mb.box(u0 + 1.28, u0 + 1.36, v1 - 1.25, v1 - 0.06, zf, zf + 0.14, "PM_Porcelain")
     mb.box(u0 + 0.06, u0 + 1.34, v1 - 0.08, v1 - 0.04, zf + 0.14, zf + 2.15, "PM_Subway_Tile")
     mb.box(u0 + 0.06, u0 + 0.095, v1 - 1.22, v1 - 0.085, zf + 0.14, zf + 2.15, "PM_Subway_Tile")
@@ -2753,7 +2759,7 @@ def build_stairwells_and_upper_levels(col, root):
             ], "PM_Wood_Walnut")
             mb_st.box(u1 - 0.03, u1 + 0.045, v0 + run, v1, z_mid + 0.94, z_mid + 1.00, "PM_Wood_Walnut")
             mb_st.box(u0 + 0.02, u1 + 0.045, v1 - 0.06, v1, z_mid + 0.94, z_mid + 1.00, "PM_Wood_Walnut")
-            for bi in range(8):
+            for bi in range(1, 8):
                 lvp = v0 + run + (v1 - (v0 + run)) * bi / 7.0
                 mb_st.box(u1 - 0.015, u1 + 0.018, lvp - 0.016, lvp + 0.016, z_mid, z_mid + 0.94, "PM_White_Trim")
         # Flight 2 (West side, ascending South from z_mid to z_top!) — SMOOTH SLOPED PLASTER SOFFIT + CLOSED STRINGER (10 mm clear -> 0 SAT!)
@@ -2791,8 +2797,9 @@ def build_stairwells_and_upper_levels(col, root):
     build_switchback_flight(-3.36, -0.34, -9.56, -6.64, Z_F1_FLR, Z_F2_FLR, open_east=True)
     build_switchback_flight(-3.36, -0.34, -9.56, -6.64, Z_F2_FLR, Z_F3_FLR, open_east=True)
     # North Fire Stairwell (enclosed by East plaster wall at u=-8.88..-8.72 -> open_east=False, u1=-8.92 -> 0 SAT!)
+    zc2_nw = Z_N_ROOF - 0.26
     build_switchback_flight(-12.06, -8.92, 16.66, 19.60, Z_F1_FLR, Z_F2_FLR, open_east=False)
-    add_ceiling_fixture(mb_fix, col, root, "North_Stair_Top", -10.46, 18.08, Z_F2_CLG, r=0.18, energy=44.0, warm=False)
+    add_ceiling_fixture(mb_fix, col, root, "North_Stair_Top", -10.46, 18.08, zc2_nw, r=0.18, energy=44.0, warm=False)
 
     # 3-sided code-compliant white-baluster & walnut-rail guardrails around open Main Stairwell on F2 & F3!
     for z_lvl in (Z_F2_FLR, Z_F3_FLR):
@@ -2826,9 +2833,9 @@ def build_stairwells_and_upper_levels(col, root):
 
     # Main House F2 West corridor wall (u = -2.68 .. -2.52) & East corridor wall (u = -0.32 .. -0.16)
     # East Portico Lounge spans cleanly v = -12.25 .. -4.35 -> ALL THREE 2F Portico windows 100% open & unobstructed!
-    build_punched_wall_v(mb_f2a, -15.80, -9.60, -2.68, -2.52, zf2, zc2, [(-13.1, -12.1, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
+    build_punched_wall_v(mb_f2a, -15.714, -9.60, -2.68, -2.52, zf2, zc2, [(-13.1, -12.1, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     build_punched_wall_v(mb_f2a, -6.50, VI_MN,  -2.68, -2.52, zf2, zc2, [(-4.4, -3.4, zf2, zf2+2.18), (-0.4, 0.6, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
-    build_punched_wall_v(mb_f2a, -15.80, -12.25, -0.32, -0.16, zf2, zc2, [(-14.6, -13.6, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
+    build_punched_wall_v(mb_f2a, -15.714, -12.25, -0.32, -0.16, zf2, zc2, [(-14.6, -13.6, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     build_punched_wall_v(mb_f2a, -4.35, VI_MN,   -0.32, -0.16, zf2, zc2, [(-3.6, -2.6, zf2, zf2+2.18), (0.6, 1.6, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     # South end bedrooms divider (v = -15.88 .. -15.72) w/ 2 doors + center divider
     build_punched_wall_u(mb_f2a, UI_MW, UI_ME, -15.88, -15.72, zf2, zc2, [(-2.4, -1.4, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
@@ -2888,45 +2895,46 @@ def build_stairwells_and_upper_levels(col, root):
         mb_f2f.cushion_box(-10.76, -9.44, sv - 0.41, sv + 0.41, Z_W_ROOF + 0.42, Z_W_ROOF + 0.52, "PM_Blush_Fabric", bevel=0.028)
 
     # North Wing F2 Double-Loaded Corridor (v = 12.40 .. 14.40) + 7 Subdivided Sister Suites + North Wing Community Bathroom!
-    build_punched_wall_u(mb_f2a, -8.80, 9.60, 12.32, 12.48, zf2, zc2,
+    # All North-Wing F2 partitions rise flush to Z_NW_TOP = zc2_nw (6.30 m) -> ZERO 6 cm ceiling gap!
+    build_punched_wall_u(mb_f2a, -8.80, 9.60, 12.32, 12.48, zf2, zc2_nw,
                          [(-6.6,-5.6,zf2,zf2+2.18), (-1.4,-0.4,zf2,zf2+2.18), (0.8,2.4,zf2,zf2+2.30), (6.4,7.4,zf2,zf2+2.18)],
                          "PM_Int_Plaster", "PM_Int_Plaster")
-    build_punched_wall_u(mb_f2a, -8.80, 9.60, 14.32, 14.48, zf2, zc2,
+    build_punched_wall_u(mb_f2a, -8.80, 9.60, 14.32, 14.48, zf2, zc2_nw,
                          [(-6.6,-5.6,zf2,zf2+2.18), (-1.4,-0.4,zf2,zf2+2.18), (4.4,5.4,zf2,zf2+2.18)],
                          "PM_Int_Plaster", "PM_Int_Plaster")
     for xu in (-8.80, -3.40, 2.80, 9.60):
         if xu not in (2.80, 9.60):
-            mb_f2a.box(xu - 0.08, xu + 0.08, VI_NS_W, 12.32, zf2, zc2, "PM_Int_Plaster")
-        mb_f2a.box(xu - 0.08, xu + 0.08, 14.48, VI_NN, zf2, zc2, "PM_Int_Plaster")
-    mb_f2a.box(9.52, 9.68, VI_NS, 12.32, zf2, zc2, "PM_Int_Plaster")
+            mb_f2a.box(xu - 0.08, xu + 0.08, VI_NS_W, 12.32, zf2, zc2_nw, "PM_Int_Plaster")
+        mb_f2a.box(xu - 0.08, xu + 0.08, 14.48, VI_NN, zf2, zc2_nw, "PM_Int_Plaster")
+    mb_f2a.box(9.52, 9.68, VI_NS, 12.32, zf2, zc2_nw, "PM_Int_Plaster")
     # Subdivide East Wing bowling alley (u=9.68..UI_NE) at v=13.40 into TWO proportional 2-sister suites w/ twin corridor doors!
-    mb_f2a.box(9.68, UI_NE, 13.32, 13.48, zf2, zc2, "PM_Int_Plaster")
-    build_punched_wall_v(mb_f2a, 12.48, 14.32, -8.88, -8.72, zf2, zc2, [(12.8, 13.8, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
-    build_punched_wall_v(mb_f2a, 12.48, 14.32,  9.52,  9.68, zf2, zc2,
+    mb_f2a.box(9.68, UI_NE, 13.32, 13.48, zf2, zc2_nw, "PM_Int_Plaster")
+    build_punched_wall_v(mb_f2a, 12.48, 14.32, -8.88, -8.72, zf2, zc2_nw, [(12.8, 13.8, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
+    build_punched_wall_v(mb_f2a, 12.48, 14.32,  9.52,  9.68, zf2, zc2_nw,
                          [(12.50, 13.28, zf2, zf2+2.18), (13.52, 14.30, zf2, zf2+2.18)], "PM_Int_Plaster", "PM_Int_Plaster")
     add_door_open(mb_f2a, 'V', -8.80, 12.80, 13.80, zf2, open_dir=-1)
     add_door_open(mb_f2a, 'V',  9.60, 12.50, 13.28, zf2, open_dir=1)
     add_door_open(mb_f2a, 'V',  9.60, 13.52, 14.30, zf2, open_dir=1)
     # North Wing F2 Furnished Suites (all beds/desks/wardrobes on SOLID interior walls!) & Community Bathroom (clear of West & South wins!)
     mb_f2f.box(UI_NW, -8.88, VI_NS_W, 16.40, zf2 + 0.008, zf2 + 0.018, "PM_Bath_Floor_Tile")
-    add_bathroom(mb_f2f, mb_fix, col, root, UI_NW, -8.88, VI_NS_W, 16.40, zf2 + 0.018, zc2, "F2_North", n_sinks=3,
+    add_bathroom(mb_f2f, mb_fix, col, root, UI_NW, -8.88, VI_NS_W, 16.40, zf2 + 0.018, zc2_nw, "F2_North", n_sinks=3,
                  west_win=(10.10, 11.45), south_win=(-9.50, -8.35))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root, -8.72, -3.48, VI_NS_W, 12.32, zf2, zc2, "NW_S1", 2, solid_wall='-u', desk_wall='+v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root, -8.72, -3.48, VI_NS_W, 12.32, zf2, zc2_nw, "NW_S1", 2, solid_wall='-u', desk_wall='+v',
                        desk_u=(-5.20, -4.00), ward_u=(-8.40, -7.30))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root,  2.88,  9.52, VI_NS,   12.32, zf2, zc2, "NW_S2", 2, solid_wall='+u', desk_wall='+v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root,  2.88,  9.52, VI_NS,   12.32, zf2, zc2_nw, "NW_S2", 2, solid_wall='+u', desk_wall='+v',
                        desk_u=(3.55, 4.75), ward_u=(5.00, 6.05))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root, -8.72, -3.48, 14.48,   VI_NN, zf2, zc2, "NW_N1", 2, solid_wall='-u', desk_wall='-v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root, -8.72, -3.48, 14.48,   VI_NN, zf2, zc2_nw, "NW_N1", 2, solid_wall='-u', desk_wall='-v',
                        desk_u=(-5.20, -4.00), ward_u=(-8.40, -7.30))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root, -3.32,  2.72, 14.48,   VI_NN, zf2, zc2, "NW_N2", 2, solid_wall='-u', desk_wall='-v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root, -3.32,  2.72, 14.48,   VI_NN, zf2, zc2_nw, "NW_N2", 2, solid_wall='-u', desk_wall='-v',
                        desk_u=(0.10, 1.30), ward_u=(1.50, 2.52))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root,  2.88,  9.52, 14.48,   VI_NN, zf2, zc2, "NW_N3", 2, solid_wall='+u', desk_wall='-v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root,  2.88,  9.52, 14.48,   VI_NN, zf2, zc2_nw, "NW_N3", 2, solid_wall='+u', desk_wall='-v',
                        desk_u=(5.80, 7.00), ward_u=(7.30, 8.35))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root,  9.68, UI_NE, VI_NS,   13.32, zf2, zc2, "NW_SE", 2, solid_wall='-u', desk_wall='+v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root,  9.68, UI_NE, VI_NS,   13.32, zf2, zc2_nw, "NW_SE", 2, solid_wall='-u', desk_wall='+v',
                        door_zone='+v', desk_u=(11.10, 12.30), ward_u=(12.55, 13.60))
-    add_sister_bedroom(mb_f2f, mb_fix, col, root,  9.68, UI_NE, 13.48,   VI_NN, zf2, zc2, "NW_NE", 2, solid_wall='-u', desk_wall='-v',
+    add_sister_bedroom(mb_f2f, mb_fix, col, root,  9.68, UI_NE, 13.48,   VI_NN, zf2, zc2_nw, "NW_NE", 2, solid_wall='-u', desk_wall='-v',
                        door_zone='-v', desk_u=(11.10, 12.30), ward_u=(12.55, 13.60))
-    for (cu, cv, nm) in [(-1.5, -13.0, "F2_C1"), (-1.5, -3.0, "F2_C2"), (1.6, 5.6, "F2_C3"), (-4.0, 13.4, "F2_C4"), (4.5, 13.4, "F2_C5")]:
-        add_ceiling_fixture(mb_fix, col, root, nm, cu, cv, zc2, r=0.18, energy=44.0)
+    for (cu, cv, nm, zc_c) in [(-1.5, -13.0, "F2_C1", zc2), (-1.5, -3.0, "F2_C2", zc2), (1.6, 5.6, "F2_C3", zc2_nw), (-4.0, 13.4, "F2_C4", zc2_nw), (4.5, 13.4, "F2_C5", zc2_nw)]:
+        add_ceiling_fixture(mb_fix, col, root, nm, cu, cv, zc_c, r=0.18, energy=44.0)
 
     # --- C. LEVEL 3 ATTIC SLEEPING DORMITORY ("COLD DORM", Z = Z_F3_FLR .. Z_RIDGE-0.44) ---
     # 100% SEALED WHITE PLASTER ATTIC w/ ALL 10 TRANSPARENT DAYLIT DORMER ALCOVES & PLASTERED SOUTH GABLE WALL!
