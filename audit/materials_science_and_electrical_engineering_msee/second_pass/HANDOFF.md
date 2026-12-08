@@ -5,6 +5,17 @@
 - Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md` (authority). Scene name in the file is `Scene` (the launch prompt's `Building_...` scene name does not exist).
 - Base asset (first pass R6, graded 8.2): SHA-256 `c43c7459528fc5858842823ca3d45ecc518413f1bf4acff0b197bb48586e8701`, 524,054 bytes, 1,203 objects, **no AssetRoot**; exact copy `cache/<id>/assets/r00_baseline_c43c7459528f.blend`.
 
+## PAUSED 2026-12-08T03:19Z (user paused all agents; coordinator request 03:17Z)
+
+- **Installed files: r03.** The asset is SHA 647e434b and the builder is SHA 517c85f9; both are unchanged and committed.
+- **r03 primary review:** reviewer `9dbd51e5-fc32-4d6c-aec7-308915689325` (folder `review_r03`) was told to pause at 03:17Z. Its Blender job was already rendering in slot_3 (since 02:33Z) and was allowed to finish. Its partial files (`reopen_check.json`, `viewpoint_coverage.json`, `comparisons/`) are left uncommitted until result.json exists.
+  - On resume: send it a resume message. It keeps its context and must re-run any Blender job that was killed.
+- **r04 official job (chain2): killed while queued** (position 24 of 30, before it started). Ticket and wrapper are gone; nothing was built or rendered, and SP/r04 does not exist yet.
+  - **Re-queue first on resume:** `python <cache>/r04/chain2.py` as a background command. It reads `r04/official_cfg.json` and builder_r04.py (SHA ea0fa09f, patches A-D) at job start.
+- **RESEARCH REQUEST 10:** first sent ~02:30Z, resent 03:15Z, and RR-PENDING sent to the coordinator both times. Still no answer.
+  - On resume: if there is still no answer, that counts as the second miss. Tell the coordinator, and keep the column (3.71, -5.92) and the guard at 1.11..1.33 as documented estimates.
+- **Timers:** none left; the 45-min research check (task-3407) was cancelled.
+
 ## State (2026-12-08 ~02:55Z, r03 under review; r04 official job queued, built to the cache)
 
 - r04 cache test1 (builder e816dca6 = r03 + patches A/B, RA9) finished at 02:33Z with rc 0: 36,741 faces, z_min -0.02, warnings []; 10 views are in `cache/<id>/r04/test1/views`. It showed two problems:

@@ -5,6 +5,16 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
+## PAUSED (2026-12-07 22:18 EST, coordinator: user paused all agents)
+
+- Phase `paused` in status.json; nothing is running for this building. The two re-queued main-lane
+  jobs were still waiting (positions 3 and 5 of 30, never started), so they were cancelled.
+  Nothing was built or rendered: the asset on disk is still the baseline (sha f3133fc4...) and the
+  builder is still the r01 version (98D46D753B17).
+- **Resume point:** re-queue the same two jobs (r01 job, then the baseline render) with the exact
+  commands in the earlier PAUSED section below (separate background calls), then follow "Next
+  steps".
+
 ## RESUMED (2026-12-07 21:22 EST, coordinator unpause)
 
 - Both jobs from the PAUSED section below were re-queued with those exact commands (main lane,

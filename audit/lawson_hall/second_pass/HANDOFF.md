@@ -15,7 +15,19 @@
     - exact cache copy: `cache/lawson_hall/assets/r01_d403c2ca0d69.blend`.
   - Base SHA `7a190341cef8c612672c6460850abddfd0f4b1b45165ef9dcbd4e41b1e5cc0eb`. The builder starts from the cache copy `cache/lawson_hall/assets/base_7a190341cef8.blend`.
 
-## State 2026-12-08 02:45Z (resumed after the 02:20Z unpause)
+## Paused 2026-12-08 03:20Z (coordinator pause, user paused all agents)
+
+- **Where I stopped:** the r03 chain (task-1419) started at about 02:55Z and was already rendering when the pause arrived, so it was left to finish (no other jobs of mine were queued; jobs_cancelled=0).
+  - Build: `cache/lawson_hall/assets/r03_0d4a9669455b.blend` (1,013,809 bytes, saved 02:59:49Z) and the identical `r03_build.blend`; `r03/build_report.json` written.
+  - All 13 official views are in `r03/renders/` (02:59-03:13Z). Matched views: 3 of 11 done at 03:17Z (`m_lawson_ext_2006`, `m_flickr_tim1522`, `m_w23_commons`); the rest were still rendering.
+  - Committed at pause: build_report, fresh-open record (if written), inspection/render_settings JSONs and the 13 official PNGs. Not yet verified.
+- **Re-run first on resume:**
+  1. Check `cache/lawson_hall/scratch/r03_chain.log` tail: did the matched views finish? If any of the 11 are missing, re-render only the missing ones from the saved asset: `build_render.py "$sp\r03\renders" --asset "$c\assets\r03_0d4a9669455b.blend" --match --mscale 0.8 --only <names>` (check the args in `tools/build_render.py`; main lane, no build).
+  2. Verify `r03/build_report.json` (slab_cuts 3 entries with non_manifold_edges_after 0, viewport_unhidden, removed_scene_lights, 5 crickets, empty below-grade list) and `r03/fresh_open_r03.json` (SHA 0d4a9669455b..., z min 0).
+  3. Express probes `lwsn_probe_lowz.py` and `lwsn_probe_rays.py` on the r03 cache file; then `post_r.py r03`, `snapshot.py r03`, the change_log r03 entry, a commit, the promotion to the official path and a new primary reviewer.
+- **Official asset:** still r01 (`d403c2ca0d69...`). No reviewer is running.
+
+## State 2026-12-08 02:45Z (resumed after the 02:20Z unpause) [superseded by the 03:20Z pause]
 
 - **r01 primary review: finished** (reviewer `11ecfda2-…`, 02:33Z). `review_r01/result.json`: 7.60, valid, not accepted. Failed gates: reference_coverage and no_unresolved_material_discrepancy. Do not reuse that reviewer.
 - **r03 builders:** committed in e998f566 and e4e19771. e4e19771 adds the removal of the 2 scene lights outside the asset (LWSN_Sun, LWSN_Sky_Fill; review_r01 finding 12) and a 5th cricket on the south bay (research answer 8, research commit 6886cedd).

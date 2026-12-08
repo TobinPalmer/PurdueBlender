@@ -72,3 +72,15 @@ Resolved `RESEARCH REQUEST 11(a)–(e)` for `r03`:
 - **11(c) (`NorthBlock` N face recessed windows):** Measured true 3 grouped pairs on `L01` (`img_9.png`): `(13.02, 14.73), (18.48, 20.19), (23.89, 25.60) m ± 0.10 m` (first axis east of `N-NW` is `x = 13.02 m`).
 - **11(d) (`E_part` roof):** Confirmed `LiDAR` + `MARR-EXT-02` eave `3.85 ± 0.10 m`, west membrane valley `4.00 ± 0.05 m`, and slate ridge `7.15 ± 0.08 m` (`r02` `3.7/3.8/7.2 m` matches).
 - **11(e) (`StairTower` machine room):** Refuted `9.0–14.0 × 78.2–81.5` machine-room box via 2D `1 m` LiDAR grid (`20.29–20.49 m` flat interior deck surrounded by `21.25–21.55 m` outer perimeter parapet) + 5x `Esri z20 N`; recommended removal in `r03`.
+
+## Pause & Resume Note (2026-12-08T03:17Z)
+
+- **Paused by coordinator** (`2026-12-08T03:17:33Z`) before executing `RESEARCH REQUEST 12` (`r04` checks).
+- **Where to resume:**
+  1. Run prepared verification script `C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_union_club_hotel_0d22460\refs\solve_req12.py`.
+  2. Answer `RESEARCH REQUEST 12`:
+     - **(a) Porte-cochere heights:** Mid-span LiDAR `p90/max` (`x_gis 34.5–39.0`) vs W/E gable coping (`33.0–33.7`, `40.0–40.7`) + S/N eaves (`y_gis 11.08, 17.71`) + absolute feature height cross-check (`DD33`, `SHIEL-EXT`, `MARR-EXT-01/02`).
+     - **(b) `D_bay` cornice:** Check whether `D_bay` cornice is continuous at `10.20 m` with `S_body` main cornice in `MARR-EXT-02` & `CDG`.
+     - **(c) `E_part` ridge & east eave `x`:** Verify east slate eave (`30.0` vs `29.8` behind cornice/gutter) and ridge `x`.
+     - **(d) Mansard deck colour & bright roof strips:** Verify deck membrane sRGB in `esri_z20_aerial_clean.jpg` and identify local `(x, y)` and physical features at image pixels `(230, 706)` and `(260, 143)`.
+  3. Commit results to `README.md` and `research_report.md` via `git_sync.py --paths` and send `RESEARCH ANSWER 12 <commit>` to modeler `f249dab7-dc22-4cc3-a416-538fe7c9338c`.

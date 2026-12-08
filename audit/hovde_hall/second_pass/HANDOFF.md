@@ -14,9 +14,17 @@ Updated 2026-12-08 ~03:15Z.
 - Test chain r02t3 (task-2832) built and rendered: 459 objects, bounds OK, z min 0. Its views (`cache/hovde_hall/tests/r02t3_views/`) showed the HOVD 200 reception mirrored relative to the 2026 photo and three dark stair/doorway views; 742b9ce9 fixes both (reception layout mirrored, sign digits, counter normal; light panels and hidden lamps in the stair hall, landing, side wells and secondary stairs; i_recep_photo camera re-estimated).
 - Builder copy `modular/buildings/build_hovde_hall_second_pass_r02.py` (REV r02) made from the main builder at 742b9ce9.
 
-## Queued
+## PAUSED 2026-12-08 ~03:18Z (coordinator: user paused all agents)
 
-- **Official r02 chain** `cache/hovde_hall/tests/chain_r02.json` (task-2981, queued ~03:06Z, main lane, timeout 18000 s). Steps: build_r02 (saves the repo asset and `r02/build_summary.json`), inspect_bounds -> `r02/inspect_bounds_r02.json`, fresh_open_check -> `r02/fresh_open_check.json`, views_key (7 changed interior views), views_all (30 views, `--skip-existing`, scale 0.7, 24/20 samples) -> `r02/views/`, sp_render (13 views, 1200 px, 32 samples) -> `r02/`.
+- Stopped before anything ran: the official r02 chain (task-2981) was still waiting for a slot (queue position 29 of 30) and was killed. Nothing was built or rendered for r02. The repo asset is unchanged (r01, SHA `bd1d8ae7864f...`). No reviewer is running; no timers are set.
+- All code for r02 is committed (742b9ce9, builder copy 8473a344). No partial outputs exist: `audit/hovde_hall/second_pass/r02/` has not been created by a run.
+- **Re-queue first on resume:** the official r02 chain, unchanged:
+  `python audit/second_pass_rossen_next30/tools/run_blender.py --building hovde_hall --timeout 18000 -- C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\hovde_hall\assets\r00_05de95256e9a.blend --python C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30\audit\hovde_hall\second_pass\tools\chain.py -- C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\hovde_hall\tests\chain_r02.json`
+  (the spec json exists; scratch `gen_chain_r02.py` regenerates it). Then continue with "Next" below.
+
+## Queued (before the pause)
+
+- **Official r02 chain** `cache/hovde_hall/tests/chain_r02.json` (task-2981, queued ~03:06Z, main lane, timeout 18000 s; killed unstarted at the 03:17Z pause). Steps: build_r02 (saves the repo asset and `r02/build_summary.json`), inspect_bounds -> `r02/inspect_bounds_r02.json`, fresh_open_check -> `r02/fresh_open_check.json`, views_key (7 changed interior views), views_all (30 views, `--skip-existing`, scale 0.7, 24/20 samples) -> `r02/views/`, sp_render (13 views, 1200 px, 32 samples) -> `r02/`.
 
 ## Next
 

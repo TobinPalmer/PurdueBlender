@@ -15,7 +15,7 @@
     ],
     "checked_revision": "r01"
   },
-  "phase": "in_review",
+  "phase": "paused",
   "current_revision": "r03",
   "current_asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
   "reviews": [
@@ -47,7 +47,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "updated_at": "2026-12-08T02:33:10Z",
+  "updated_at": "2026-12-08T03:18:59Z",
   "best_revision": "r01",
   "best_asset_sha256": "c8fefc15785e5308c9db92a72a73533572d97f37cb05df5b62541c0220d2faa8",
   "review_in_progress": {
@@ -58,5 +58,8 @@
     "asset_commit": "78c1f599",
     "reviewer_conversation": "c6be197b-b70e-42fa-9d36-e86fd21a2b49",
     "started_at": "2026-12-08T02:33:10Z"
-  }
+  },
+  "phase_before_pause": "in_review",
+  "paused_at": "2026-12-08T03:18:59Z",
+  "resume": "resume reviewer c6be197b-b70e-42fa-9d36-e86fd21a2b49 (review_r03, r03 sha 4baa83081fa4); re-queue tools/jobs/job_r04.json (cache-only r04 build, killed in the queue at 03:17Z); see HANDOFF.md PAUSED"
 }

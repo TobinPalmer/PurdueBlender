@@ -2,6 +2,14 @@
 
 Updated: 2026-12-07 ~22:40Z (after the 22:10Z server restart; the coordinator committed the WIP as 46e759f5, pushed to master in f4baef05). Read `audit/second_pass_rossen_next30/AGENT_BRIEF.md` first (sections 1.6 exterior-only, 1.7 split research mode, 1.8 think-like-claude, 10 reviewer rules).
 
+## PAUSED 2026-12-08 03:19Z (user paused all agents)
+
+- **Where I stopped:** r02 is built, rendered and committed (2531d3ac; asset SHA `d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d`, cache copy `assets/r02_d3daff2cde17.blend`). The primary review r02 is in progress.
+- **Reviewer:** conversation `e363fdd4-b8c3-4797-bec7-cfd1bccacd1d` (revived once after the 02:16Z restart). Its render job (run_blender pid 34540, started 02:17Z, renders into `cache/american_railway_building/review_r02/renders/`) was already rendering at the pause and was allowed to finish. The reviewer was told to save partial notes in `review_r02/` and stop. Done so far: SHA check, asset copy, fresh-open and inspection of the copy, `review_r02/viewpoint_coverage.json`, most of its renders.
+- **Partial outputs:** `review_r02/` (incomplete; no result.json yet). Nothing of the modeler's is partial.
+- **Re-run first on resume:** message the reviewer to resume (it re-queues its render job if that was lost). Set status phase back to `in_review`. Do not change the asset or `r02/` until result.json is written.
+- **Next after the review:** see "Next steps" below (r03 on the findings; my own S03 colour boxes show the brick slightly redder and more uniform than the photo: chroma R 0.505 vs 0.484, per-pixel std 0.07 vs 0.13).
+
 ## Mode and contacts
 
 - **Exterior-only** (brief 1.6): only the exterior is scored; the interior gets a level (`interior_status`) at the end.

@@ -56,8 +56,13 @@
   windows fully, 14 part-way (0.35-0.65) and leaves 15 clear. Arch window and doors stay dark glass. Express dry run
   22:11 EST: exit 0, 42 meshes (new `MTHW_Main_Shade`), 34856 faces (+96 = 16 split panes), 47797 verts, same
   cutters / main wall / consoles / bounds / dsp_shifts (log `.git/next30/logs/blender_<id>_20261207_221134_34820.log`);
-  previews `pv8_s_shade` / `pv8_e_shade` show the pattern. The cache copy is `scratch/build_good_a4f.py`. This is
-  the builder state the queued r01 build will run.
+  previews `pv8_s_shade` / `pv8_e_shade` show the pattern. The cache copy is `scratch/build_good_a4f.py`.
+- 22:15 EST, r01 build step still not started (queue position 7): the E water table is now cut across the whole portal
+  between the outer piers (as on the S portico) instead of only at the 3 doors; preview `pv7_e_portal` (before) showed
+  0.08 bevel stubs at every door jamb, `pv8_e_portal` (after) shows a plain limestone back wall (EST). Express dry run
+  22:15 EST: exit 0, 42 meshes, 34842 faces (-14 = 2 band segments), 47777 verts, same cutters / main wall / bounds
+  (log `.git/next30/logs/blender_<id>_20261207_221538_7032.log`). The cache copy is `scratch/build_good_a4g.py`.
+  This is the builder state the queued r01 build will run.
 - Previous express-lane dry run of this builder (in memory, not saved), 19:35 EST (after adopting research answer 3, section
   below): 39 meshes, 34178 faces, 145 cutters, main wall 802 faces (fail-loud floor 5 x 145 = 725), 172 consoles, roof
   top 17.911, bounds (-241.340, -333.802, 0.000)..(-214.007, -255.916, 19.348) (min Y: portico now 1.95 + 0.27 deep;
