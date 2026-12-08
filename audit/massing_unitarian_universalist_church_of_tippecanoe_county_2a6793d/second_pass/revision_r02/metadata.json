@@ -1,0 +1,99 @@
+{
+  "rank": 158,
+  "building_name": "Unitarian Universalist Church of Tippecanoe County",
+  "address": "333 Meridian St, West Lafayette, IN 47906",
+  "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "revision": "revision_r02",
+  "builder_script": "modular/buildings/build_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d_second_pass.py",
+  "asset_path": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+  "asset_sha256": "d08f2b67f3fba615120daac0f43a034993e24d3caac8741f1e3d997331843173",
+  "baseline_backup": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/baseline/baseline.blend",
+  "research_dossier": "research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md",
+  "sources_summary": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/sources/README.md",
+  "audit_report": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/audit_report.json",
+  "addressed_findings": [
+    "EXT-1: Trimmed Fellowship Hall interior diagonal ridge/truss beams strictly inside NW clerestory wall, unified NW clerestory wall with crisp ribbed UU_PaleSiding + dark bronze base counterflashing onto flat EPDM roof, and installed solid mitered limestone parapet corner capstones over v08 and v09 (zero corner voids).",
+    "EXT-2: Replaced blocky 5x7 voxel lettering with smooth beveled extruded 3D mesh typography reading 'UNITARIAN UNIVERSALIST CHURCH' and mounted bronze '333' plaque (0 font objects, 0 fonts retained), upgraded West Sanctuary stained glass with deeper jewel hues, leaded-glass came subdivisions, and sculpted 3D curved Flaming Chalice + interlocking double rings, added bronze wall sconces, and seated Foyer canopy columns cleanly on inset steel baseplates atop the limestone stoop.",
+    "INT-1: Fully sealed upper bulkheads above both the Commercial Kitchen partition (p=7.20) and South Courtyard Corridor transition all the way up to the sloped Fellowship Hall ceiling (zero plenum voids, zero sky slits, zero dark horizontal seams), and clad interior corner pier at v07 cleanly in finished drywall and wood baseboard.",
+    "INT-2: Shifted and upgraded the three north Foyer gallery frames 47 cm clear of the Sanctuary Narthex doorway casing with matted layered artwork, clad the NW Foyer interior corner cleanly inside e15 (zero raw exterior limestone indoors and zero exterior poke-through), and extended skylight well walls to Z=4.88m with an interior warm oak trim collar sealing the glazing perimeter tightly.",
+    "INT-3: Relocated Sanctuary Narthex staircase cleanly to the north wall with dual walnut handrails (wall-mounted + open balustrade) and high stair clerestory window (100% clear of Foyer doorway), added a full code-height 1.08m continuous oak/bronze-baluster guardrail along the rear balcony edge, extended the Chancel wall full-height to the cathedral ceiling with UUCTC's signature diagonal cedar 'V' feature paneling, upgraded all 10 choir seats to 4-legged upholstered chairs, added grand piano black keys & brass pedals, and layered striped liturgical banners with brass hanging rods.",
+    "INT-4: Relocated commercial range + baffled exhaust hood onto solid tiled SE kitchen wall and two detailed double-door stainless reach-in coolers onto solid corner wall bays (keeping all exterior kitchen windows 100% open and unobstructed), placed low stainless 3-compartment sink + gooseneck faucet under NW courtyard window and low stainless prep/dish tables under SW/SE windows, and added detailed range grates, 8 knobs, oven doors with handles, tubular stainless island with undershelf, cutting board & mixing bowl.",
+    "INT-5: Added complete doors to BOTH ADA restroom stalls (including wide stainless ADA horizontal pull bar, chrome latches & hinges), built true recessed glazed porcelain sink basins set into disjoint quartz countertop decks with drains, arched chrome faucets, soap dispensers & paper towel dispenser, sculpted multi-part porcelain toilets with flush levers & TP dispensers, and added glazed ceramic tile wainscoting.",
+    "INT-6: Built real hollow 5-bay recessed oak Library bookcases populated with varied multi-colored individual books + circular meditation rug + floor cushions + matted wall art + brighter dual lighting; furnished RE Classroom 102 with framed whiteboard/marker tray, low oak storage credenza, cork bulletin board with notices, area rug, framed poster & continuous exterior-wall baseboards; upgraded Room 101/103 and Stage upright pianos (black/white keys, sheet music, pedals, benches), Room 101/103 kitchenette (recessed stainless sink, gooseneck faucet, upper/lower walnut cabinet doors with pulls, microwave), and paneled oak interior door leaves with aluminum lever handles across interior doorways."
+  ],
+  "contract": {
+    "coordinate_space": "CAMPUS_WORLD_COORDINATES",
+    "scene_name": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "collection_name": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "only_target_collection": true,
+    "root_name": "AssetRoot_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "osm_way_id": 860918857,
+    "footprint_vertices": 19,
+    "footprint_area_m2": 1542.82
+  },
+  "counts": {
+    "objects": 63,
+    "meshes": 10,
+    "lights": 52,
+    "empties": 1,
+    "cameras": 0,
+    "font_objects": 0,
+    "materials": 52,
+    "total_verts": 39326,
+    "total_faces": 29174
+  },
+  "world_bounds": {
+    "x": [358.165, 418.9047],
+    "y": [708.8118, 756.9557],
+    "z": [0.0, 10.385]
+  },
+  "baseline_bounds": {
+    "x": [360.0464, 418.2605],
+    "y": [710.6449, 756.7435],
+    "z": [0.0, 10.39]
+  },
+  "self_checks": {
+    "scene_match": true,
+    "only_target_collection": true,
+    "stray_objects": 0,
+    "cameras": 0,
+    "font_objects": 0,
+    "all_fonts": 0,
+    "external_fonts": 0,
+    "bad_visible_lights": 0,
+    "packed_images": 0,
+    "unpacked_images": 0,
+    "external_libs": 0,
+    "sat_coplanar_4mm": 0,
+    "sat_coplanar_6mm": 0,
+    "exterior_glazing_tris_checked": 632,
+    "blocked_exterior_glazing": 0,
+    "visual_inspection_passed": true
+  },
+  "renders_exterior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_01_west_meridian_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_02_north_smiley_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_03_south_parking_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_04_east_fellowship_elev.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_05_hero_nw_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_06_hero_se_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_07_closeup_west_signage_stained.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_08_closeup_diagonal_roof_south.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_09_closeup_diagonal_roof_north.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_exterior/ext_10_top_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_00_floorplan_cutaway.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_01_sanctuary_chancel_detail.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_02_sanctuary_narthex_stairs_north.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_03_sanctuary_chancel_to_stained.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_04_foyer_gallery_and_skylight.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_05_fellowship_to_kitchen_junction.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_06_commercial_kitchen_appliances.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_07_commercial_kitchen_nw_sink.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_08_ada_restroom_stalls_closeup.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_09_re_classroom_102.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_10_room_101_103_piano_kitchenette.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r02/renders_interior/int_11_library_meditation_room.png"
+  ]
+}

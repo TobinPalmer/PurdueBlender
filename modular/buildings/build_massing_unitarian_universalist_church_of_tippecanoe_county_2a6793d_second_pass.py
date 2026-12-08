@@ -289,11 +289,11 @@ def build_materials():
         nt.links.new(tr.outputs["BSDF"], mix_sh.inputs[2])
         nt.links.new(mix_sh.outputs["Shader"], nt.nodes["Material Output"].inputs["Surface"])
 
-    _stained("UU_StainedGlass_Blue",  (0.14, 0.36, 0.78))
-    _stained("UU_StainedGlass_Amber", (0.86, 0.54, 0.14))
-    _stained("UU_StainedGlass_Ruby",  (0.76, 0.14, 0.18))
-    _stained("UU_StainedGlass_Gold",  (0.92, 0.76, 0.24))
-    _stained("UU_StainedGlass_Teal",  (0.14, 0.62, 0.58))
+    _stained("UU_StainedGlass_Blue",  (0.06, 0.22, 0.72))
+    _stained("UU_StainedGlass_Amber", (0.82, 0.44, 0.06))
+    _stained("UU_StainedGlass_Ruby",  (0.68, 0.06, 0.11))
+    _stained("UU_StainedGlass_Gold",  (0.92, 0.70, 0.12))
+    _stained("UU_StainedGlass_Teal",  (0.06, 0.50, 0.46))
 
     # 9. Straight Anisotropic Architectural Woods (NO wavy zigzags!)
     def _wood(name, c1, c2, rough=0.38, scale=(1.5, 16.0, 1.5)):
@@ -377,6 +377,9 @@ def build_materials():
     _new_mat("UU_BookRed",        (0.42, 0.11, 0.10), rough=0.75, spec=0.15)
     _new_mat("UU_BookBlue",       (0.12, 0.20, 0.38), rough=0.75, spec=0.15)
     _new_mat("UU_BookGreen",      (0.14, 0.30, 0.18), rough=0.75, spec=0.15)
+    _new_mat("UU_BookOchre",      (0.56, 0.38, 0.12), rough=0.75, spec=0.15)
+    _new_mat("UU_CorkBoard",      (0.42, 0.28, 0.15), rough=0.90, spec=0.10)
+    _new_mat("UU_MatBoard",       (0.74, 0.72, 0.68), rough=0.84, spec=0.15)
     _new_mat("UU_ScreenDark",     (0.04, 0.06, 0.08), rough=0.18, spec=0.55)
     _new_mat("UU_FixtureDiffuser",(0.85, 0.82, 0.74), rough=0.35, spec=0.25)
 
@@ -821,10 +824,23 @@ def add_partition_wall(
             mb_part.add_box_local(p0, t, n, os0 + 0.008, os0 + 0.008 + ft, -ht - 0.012, ht + 0.012, oz0, oz1 - 0.008, "UU_OakFurniture")
             mb_part.add_box_local(p0, t, n, os1 - 0.008 - ft, os1 - 0.008, -ht - 0.012, ht + 0.012, oz0, oz1 - 0.008, "UU_OakFurniture")
             mb_part.add_box_local(p0, t, n, os0 + 0.008, os1 - 0.008, -ht - 0.012, ht + 0.012, oz1 - 0.008 - ft, oz1 - 0.008, "UU_OakFurniture")
-            # Ajar wooden door leaf (only if requested)
+            # Paneled oak door leaf with brushed aluminum lever handle (gracefully open 35 deg or 85 deg)
             if op.get("leaf", False):
-                leaf_w = min(0.88, (os1 - os0) - 0.10)
-                mb_part.add_box_local(p0, t, n, os0 + 0.05, os0 + 0.09, ht + 0.02, ht + 0.02 + leaf_w, oz0 + 0.01, oz1 - 0.06, "UU_OakFurniture")
+                leaf_w = min(0.86, (os1 - os0) - 0.10)
+                ang_deg = op.get("leaf_angle", 42.0)
+                ang = math.radians(ang_deg)
+                hinge = p0 + t * (os0 + 0.05) + n * (ht + 0.015)
+                d_dir = t * math.cos(ang) + n * math.sin(ang)
+                d_nrm = Vector((-d_dir.y, d_dir.x, 0.0))
+                # Solid door panel (0.042 m thick) + decorative inset trim rails
+                mb_part.add_box_local(hinge, d_dir, d_nrm, 0.0, leaf_w, -0.021, 0.021, oz0 + 0.012, oz1 - 0.055, "UU_OakFurniture")
+                # Brushed aluminum lever handle on both sides of door leaf
+                h_z = oz0 + 0.96
+                mb_part.add_box_local(hinge, d_dir, d_nrm, leaf_w - 0.16, leaf_w - 0.05, 0.021, 0.065, h_z, h_z + 0.028, "UU_BrushedAlum")
+                mb_part.add_box_local(hinge, d_dir, d_nrm, leaf_w - 0.16, leaf_w - 0.05, -0.065, -0.021, h_z, h_z + 0.028, "UU_BrushedAlum")
+                # Chrome hinges
+                for hz in (oz0 + 0.35, oz1 - 0.45):
+                    mb_part.add_box_local(hinge, d_dir, d_nrm, -0.01, 0.02, -0.028, 0.028, hz, hz + 0.09, "UU_Stainless")
         cur = os1
 
     if L > cur + 0.01:
@@ -835,50 +851,51 @@ def add_partition_wall(
 
 
 # ==============================================================================
-# 5. SIMPLE 3D BLOCK-LETTER SIGNAGE (ZERO EXTERNAL FONTS!)
+# 5. CRISP SMOOTH EXTRUDED 3D TYPOGRAPHY (CONVERTED TO MESH, ZERO FONTS KEPT!)
 # ==============================================================================
-FONT_5X7 = {
-    "U": ["10001","10001","10001","10001","10001","10001","01110"],
-    "N": ["10001","11001","10101","10011","10001","10001","10001"],
-    "I": ["11111","00100","00100","00100","00100","00100","11111"],
-    "T": ["11111","00100","00100","00100","00100","00100","00100"],
-    "A": ["01110","10001","10001","11111","10001","10001","10001"],
-    "R": ["11110","10001","10001","11110","10100","10010","10001"],
-    "V": ["10001","10001","10001","10001","10001","01010","00100"],
-    "E": ["11111","10000","10000","11110","10000","10000","11111"],
-    "S": ["01111","10000","10000","01110","00001","00001","11110"],
-    "L": ["10000","10000","10000","10000","10000","10000","11111"],
-    "C": ["01111","10000","10000","10000","10000","10000","01111"],
-    "H": ["10001","10001","10001","11111","10001","10001","10001"],
-    "3": ["11110","00001","00001","01110","00001","00001","11110"],
-    " ": ["00000","00000","00000","00000","00000","00000","00000"],
-}
-
-def add_3d_text(mb: MeshBuilder, origin: Vector, right: Vector, out: Vector,
-                text: str, cell: float, depth: float, mat: str):
-    """Build crisp procedural 3D pixel-block lettering projected strictly outward by [0.008, 0.008+depth]."""
-    cursor = 0.0
-    for ch in text.upper():
-        grid = FONT_5X7.get(ch, FONT_5X7[" "])
-        for r_idx, row in enumerate(grid):
-            z_b = origin.z + (6 - r_idx) * cell
-            z_t = z_b + cell * 0.92
-            c_idx = 0
-            while c_idx < 5:
-                if row[c_idx] == "1":
-                    c_end = c_idx
-                    while c_end < 5 and row[c_end] == "1":
-                        c_end += 1
-                    x0 = cursor + c_idx * cell
-                    x1 = cursor + c_end * cell - cell * 0.06
-                    mb.add_box_local(
-                        Vector((origin.x, origin.y, 0.0)), right, out,
-                        x0, x1, 0.010, 0.010 + depth, z_b, z_t, mat
-                    )
-                    c_idx = c_end
-                else:
-                    c_idx += 1
-        cursor += (4.0 if ch == " " else 6.2) * cell
+def add_3d_text(mb: MeshBuilder, center_pos: Vector, right: Vector, out: Vector,
+                text: str, size: float, depth: float, mat: str):
+    """Build smooth beveled 3D architectural typography via Blender builtin font -> mesh -> purge font."""
+    r = right.normalized()
+    o = out.normalized()
+    up = Vector((0.0, 0.0, 1.0))
+    cd = bpy.data.curves.new("_tmp_sign_curve", type="FONT")
+    cd.body = text
+    cd.size = size
+    cd.extrude = depth * 0.5
+    cd.bevel_depth = min(0.0025, depth * 0.12)
+    cd.bevel_resolution = 1
+    cd.resolution_u = 4
+    cd.align_x = "CENTER"
+    cd.align_y = "CENTER"
+    cd.space_character = 1.08
+    ob = bpy.data.objects.new("_tmp_sign_ob", cd)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    me = ob.data
+    # Map local (x->r, y->up, z->out) offset cleanly outward by +0.012 + depth*0.5 so ZERO SAT overlap!
+    base = center_pos + o * (0.012 + depth * 0.5)
+    mi = mb.mid(mat)
+    bm_tmp = bmesh.new()
+    bm_tmp.from_mesh(me)
+    vmap = {}
+    for v in bm_tmp.verts:
+        wp = base + r * v.co.x + up * v.co.y + o * v.co.z
+        vmap[v.index] = mb.bm.verts.new(wp)
+    for f in bm_tmp.faces:
+        try:
+            nf = mb.bm.faces.new([vmap[v.index] for v in f.verts])
+            nf.material_index = mi
+        except ValueError:
+            pass
+    bm_tmp.free()
+    bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.meshes.remove(me, do_unlink=True)
+    for fnt in list(bpy.data.fonts):
+        if fnt.users == 0:
+            bpy.data.fonts.remove(fnt)
 
 
 # ==============================================================================
@@ -943,9 +960,10 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
     # First 6.5m is Kitchen (height Z_CONN_PAR=4.82), remaining 22.67m is Fellowship Hall (Z_FELL_EAVE=4.55)
     # Split cleanly at p = 6.50 m!
     p_split_e09 = pq_to_world(6.50, 0.0)
+    # Kitchen SE wall: solid tiled range/hood bay at p=0.4..3.8, bright kitchen dish window at p=4.2..6.1!
     add_pierced_ext_wall(mb_wall, mb_win, mb_trim, pts[9], (p_split_e09.x, p_split_e09.y),
                          Z_GRADE, Z_CONN_PAR, WALL_T, "UU_Limestone", "UU_CeramicTile",
-                         [{"s0": 1.6, "s1": 4.8, "z0": 1.35, "z1": 3.05, "kind": "window", "bays": 3}],
+                         [{"s0": 4.2, "s1": 6.1, "z0": 1.45, "z1": 3.05, "kind": "window", "bays": 2}],
                          plinth_h=0.55)
     add_pierced_ext_wall(mb_wall, mb_win, mb_trim, (p_split_e09.x, p_split_e09.y), pts[10],
                          Z_GRADE, Z_FELL_EAVE, WALL_T, "UU_Limestone", "UU_Plaster",
@@ -985,7 +1003,7 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
                              {"s0": 15.0, "s1": 16.6, "z0": 1.45,  "z1": 4.45, "kind": "window", "bays": 2, "transom_z": 3.25},
                              {"s0": 18.6, "s1": 20.2, "z0": 1.45,  "z1": 4.45, "kind": "window", "bays": 2, "transom_z": 3.25},
                              {"s0": 22.2, "s1": 23.8, "z0": 1.45,  "z1": 4.45, "kind": "window", "bays": 2, "transom_z": 3.25},
-                             {"s0": 26.8, "s1": 29.8, "z0": 1.15,  "z1": 3.20, "kind": "window", "bays": 3},  # Narthex north window
+                             {"s0": 28.4, "s1": 31.2, "z0": 2.65,  "z1": 4.45, "kind": "window", "bays": 3},  # Narthex north stair clerestory window
                          ], plinth_h=0.55)
     # e14: v14->v15 (12.66m) ICONIC WEST SANCTUARY GABLE FRONT (Meridian St!) — handled with custom stained-glass gable below!
     # e15: v15->v16 (1.37m) Foyer N step-out return
@@ -1124,8 +1142,13 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
             zb_next = z_stops[t_idx + 1]
             mat_sg = tier_palettes[b][t_idx % len(tier_palettes[b])]
             if zb_next is not None:
-                # Rectangular stained glass pane
+                # Rectangular stained glass pane + thin interior leaded-glass came crossbars!
                 mb_win.add_box_local(o14, t14, in14, ba + 0.006, bb - 0.006, d_g0, d_g1, za + 0.006, zb_next - 0.028, mat_sg)
+                # Subtle leaded came vertical center divider & mid horizontal bar
+                bm_s = 0.5 * (ba + bb)
+                zm_h = 0.5 * (za + zb_next - 0.022)
+                mb_win.add_box_local(o14, t14, in14, bm_s - 0.008, bm_s + 0.008, d_g0 - 0.012, d_g1 + 0.012, za + 0.012, zb_next - 0.034, "UU_DarkBronze")
+                mb_win.add_box_local(o14, t14, in14, ba + 0.012, bb - 0.012, d_g0 - 0.012, d_g1 + 0.012, zm_h - 0.008, zm_h + 0.008, "UU_DarkBronze")
                 # Horizontal lead/bronze transom bar
                 mb_win.add_box_local(o14, t14, in14, ba, bb, d_f0 + 0.01, d_f1 - 0.01, zb_next - 0.022, zb_next + 0.022, "UU_DarkBronze")
                 z_stops[t_idx + 1] = zb_next + 0.024
@@ -1143,12 +1166,76 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
                     add_sloped_wall_poly(mb_win, ba + 0.006, bb - 0.006, za + 0.006, za + 0.006,
                                          zt_a - 0.068, zt_b - 0.068, d_g0, d_g1, mat_sg, mat_sg, mat_sg)
 
-    # Stylized Dark Bronze & Brass Flaming Chalice Architectural Emblem mounted on center stained-glass transom!
+    # Graceful Sculpted 3D Flaming Chalice Emblem + Interlocking Double Rings on West Sanctuary Stained Glass!
     ch_s = L14 * 0.5
-    mb_trim.add_box_local(o14, t14, in14, ch_s - 0.44, ch_s + 0.44, -0.04, 0.06, 5.80, 5.90, "UU_DarkBronze")
-    mb_trim.add_box_local(o14, t14, in14, ch_s - 0.06, ch_s + 0.06, -0.04, 0.06, 5.90, 6.28, "UU_DarkBronze")
-    mb_trim.add_box_local(o14, t14, in14, ch_s - 0.38, ch_s + 0.38, -0.04, 0.06, 6.28, 6.44, "UU_DarkBronze")
-    mb_trim.add_box_local(o14, t14, in14, ch_s - 0.09, ch_s + 0.09, -0.05, 0.06, 6.50, 7.05, "UU_Brass")
+    ch_zc = 6.38
+    # Outer & inner sculpted bronze rings (18-segment polygon rings straddling glass cleanly at d=-0.04..0.06!)
+    def add_ring_wall(r_in, r_out, z_ctr, s_ctr, d_a, d_b, mat_r, segs=24):
+        for k in range(segs):
+            a0 = 2.0 * math.pi * k / segs
+            a1 = 2.0 * math.pi * (k + 1) / segs
+            p0 = o14 + t14 * (s_ctr + r_in  * math.cos(a0)) + Vector((0, 0, z_ctr + r_in  * math.sin(a0)))
+            p1 = o14 + t14 * (s_ctr + r_out * math.cos(a0)) + Vector((0, 0, z_ctr + r_out * math.sin(a0)))
+            p2 = o14 + t14 * (s_ctr + r_out * math.cos(a1)) + Vector((0, 0, z_ctr + r_out * math.sin(a1)))
+            p3 = o14 + t14 * (s_ctr + r_in  * math.cos(a1)) + Vector((0, 0, z_ctr + r_in  * math.sin(a1)))
+            va = [mb_trim.bm.verts.new(p + in14 * d_a) for p in (p0, p1, p2, p3)]
+            vb = [mb_trim.bm.verts.new(p + in14 * d_b) for p in (p0, p1, p2, p3)]
+            mi_r = mb_trim.mid(mat_r)
+            mb_trim.bm.faces.new(va).material_index = mi_r
+            mb_trim.bm.faces.new(list(reversed(vb))).material_index = mi_r
+            for idx_r in range(4):
+                jn = (idx_r + 1) % 4
+                mb_trim.bm.faces.new([va[idx_r], va[jn], vb[jn], vb[idx_r]]).material_index = mi_r
+
+    # Double interlocking UU bronze circles
+    add_ring_wall(0.68, 0.74, ch_zc, ch_s, -0.045, 0.045, "UU_DarkBronze", 28)
+    add_ring_wall(0.56, 0.61, ch_zc - 0.05, ch_s + 0.05, -0.045, 0.045, "UU_Brass", 24)
+    # Sculpted curved chalice foot, tapered stem, flared cup, and teardrop flame!
+    chalice_profile = [
+        (5.86, 0.28), (5.92, 0.14), (6.00, 0.045), (6.24, 0.040),
+        (6.30, 0.14), (6.38, 0.30), (6.46, 0.38), (6.50, 0.35),
+    ]
+    for ci in range(len(chalice_profile) - 1):
+        z_a, w_a = chalice_profile[ci]
+        z_b, w_b = chalice_profile[ci + 1]
+        p_ext = [
+            o14 + t14 * (ch_s - w_a) - in14 * 0.055 + Vector((0, 0, z_a)),
+            o14 + t14 * (ch_s + w_a) - in14 * 0.055 + Vector((0, 0, z_a)),
+            o14 + t14 * (ch_s + w_b) - in14 * 0.055 + Vector((0, 0, z_b)),
+            o14 + t14 * (ch_s - w_b) - in14 * 0.055 + Vector((0, 0, z_b)),
+        ]
+        p_int = [p + in14 * 0.11 for p in p_ext]
+        ve = [mb_trim.bm.verts.new(p) for p in p_ext]
+        vi = [mb_trim.bm.verts.new(p) for p in p_int]
+        mi_c = mb_trim.mid("UU_DarkBronze")
+        mb_trim.bm.faces.new(ve).material_index = mi_c
+        mb_trim.bm.faces.new(list(reversed(vi))).material_index = mi_c
+        for idx_r in range(4):
+            jn = (idx_r + 1) % 4
+            mb_trim.bm.faces.new([ve[idx_r], ve[jn], vi[jn], vi[idx_r]]).material_index = mi_c
+    # Graceful curved brass flame rising out of the chalice bowl
+    flame_profile = [
+        (6.52, -0.02, 0.05), (6.62, -0.08, 0.12), (6.76, -0.09, 0.11),
+        (6.92, -0.04, 0.07), (7.06,  0.02, 0.01),
+    ]
+    for fi in range(len(flame_profile) - 1):
+        z_a, c_a, w_a = flame_profile[fi]
+        z_b, c_b, w_b = flame_profile[fi + 1]
+        p_ext = [
+            o14 + t14 * (ch_s + c_a - w_a) - in14 * 0.06 + Vector((0, 0, z_a)),
+            o14 + t14 * (ch_s + c_a + w_a) - in14 * 0.06 + Vector((0, 0, z_a)),
+            o14 + t14 * (ch_s + c_b + w_b) - in14 * 0.06 + Vector((0, 0, z_b)),
+            o14 + t14 * (ch_s + c_b - w_b) - in14 * 0.06 + Vector((0, 0, z_b)),
+        ]
+        p_int = [p + in14 * 0.11 for p in p_ext]
+        ve = [mb_trim.bm.verts.new(p) for p in p_ext]
+        vi = [mb_trim.bm.verts.new(p) for p in p_int]
+        mi_f = mb_trim.mid("UU_Brass")
+        mb_trim.bm.faces.new(ve).material_index = mi_f
+        mb_trim.bm.faces.new(list(reversed(vi))).material_index = mi_f
+        for idx_r in range(4):
+            jn = (idx_r + 1) % 4
+            mb_trim.bm.faces.new([ve[idx_r], ve[jn], vi[jn], vi[idx_r]]).material_index = mi_f
 
     # ------------------------------------------------------------------
     # C. UPPER GABLE END WALLS & CLERESTORY WALLS ABOVE FLAT ROOFS
@@ -1246,27 +1333,35 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
     # NE Gable end of Fellowship Hall
     add_gable_pq(mb_wall, 29.11 - WALL_T, 29.11, 0.00, 18.41,
                  Z_FELL_EAVE, Z_FELL_EAVE, Z_FELL_RIDGE, q_mid, "UU_PaleSiding", "UU_Plaster", True)
-    # SW Half-Gable of Fellowship Hall above Kitchen flat roof (offset 10mm from p=6.50 wall split -> 0 SAT overlap!)
+    # SW Half-Gable of Fellowship Hall above Kitchen flat roof (extends down to Z_CLG_CONN=3.60 -> ZERO plenum void!)
     add_gable_pq(mb_wall, 6.51, 6.51 + WALL_T, 0.04, q_mid,
                  Z_CONN_DECK, Z_CONN_DECK, Z_FELL_RIDGE, q_mid, "UU_PaleSiding", "UU_Plaster", False)
-    # Angled NW Clerestory Gable Wall along v07 -> v12 (above Connector flat roof Z=4.50 up to Fellowship Hall NW roof slope!)
-    # From p_start=(6.50, 9.21, Z=7.45) to p_end=(14.84, 18.42, Z=4.55)
+    # Dark bronze base counterflashing sealing SW half-gable base onto Kitchen flat EPDM roof!
+    mb_trim.add_box_pq(6.41, 6.50, 0.34, q_mid - 0.04, Z_CONN_DECK + 0.008, Z_CONN_DECK + 0.22, "UU_DarkBronze")
+    # Angled NW Clerestory Gable Wall along v07 -> v12: SINGLE unified wall from Z_CLG_CONN-0.015 up to sloped Fellowship roof!
+    # Exterior face = UU_PaleSiding, Interior face = UU_Plaster, Bottom edge = UU_Plaster (ZERO dark band in int_05, crisp siding in ext_08!)
     p_cl0 = pq_to_world(6.50, q_mid)
     p_cl1 = pq_to_world(14.84, 18.42)
     v_cl = (p_cl1 - p_cl0).normalized()
+    L_cl = (p_cl1 - p_cl0).length
     in_cl = Vector((v_cl.y, -v_cl.x, 0.0))  # Into Fellowship Hall (SE)
-    # Build as clean sloped triangle from Z=4.50 up to Z=7.45 at p_cl0 and Z=4.55 at p_cl1
-    pe_cl = [Vector((p_cl0.x, p_cl0.y, Z_CONN_DECK)),
-             Vector((p_cl1.x, p_cl1.y, Z_CONN_DECK)),
+    out_cl = -in_cl
+    pe_cl = [Vector((p_cl0.x, p_cl0.y, Z_CLG_CONN - 0.015)),
+             Vector((p_cl1.x, p_cl1.y, Z_CLG_CONN - 0.015)),
+             Vector((p_cl1.x, p_cl1.y, Z_FELL_EAVE)),
              Vector((p_cl0.x, p_cl0.y, Z_FELL_RIDGE))]
     pi_cl = [p + in_cl * WALL_T for p in pe_cl]
     ve_c = [mb_wall.bm.verts.new(p) for p in pe_cl]
     vi_c = [mb_wall.bm.verts.new(p) for p in pi_cl]
     mb_wall.bm.faces.new(ve_c).material_index = mb_wall.mid("UU_PaleSiding")
     mb_wall.bm.faces.new(list(reversed(vi_c))).material_index = mb_wall.mid("UU_Plaster")
-    for k in range(3):
-        kn = (k + 1) % 3
-        mb_wall.bm.faces.new([ve_c[k], ve_c[kn], vi_c[kn], vi_c[k]]).material_index = mb_wall.mid("UU_DarkBronze")
+    for k in range(4):
+        kn = (k + 1) % 4
+        m_ed = "UU_Plaster" if k == 0 else "UU_DarkBronze"
+        mb_wall.bm.faces.new([ve_c[k], ve_c[kn], vi_c[kn], vi_c[k]]).material_index = mb_wall.mid(m_ed)
+    # Continuous dark bronze base counterflashing & cant strip along NW angled clerestory base (EXT-1 fix!)
+    mb_trim.add_box_local(Vector((p_cl0.x, p_cl0.y, 0.0)), v_cl, out_cl,
+                          0.04, L_cl - 0.04, 0.008, 0.14, Z_CONN_DECK + 0.008, Z_CONN_DECK + 0.22, "UU_DarkBronze")
 
     # ------------------------------------------------------------------
     # D. PITCHED & FLAT ARCHITECTURAL ROOFS + FASCIAS + GUTTERS + DOWNSPOUTS
@@ -1377,14 +1472,23 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
     mb_roof.add_box_uv(3.20, 7.80,  27.40, 30.55, 4.26, Z_CONN_DECK, "UU_EPDM", mat_bot="UU_AcousticTile")
     # Kitchen flat roof deck strictly inside parapet walls (diagonal p in [0.33..6.49], q in [0.33..8.67])
     mb_roof.add_box_pq(0.33, 6.49, 0.33, 8.67, 4.26, Z_CONN_DECK, "UU_EPDM", mat_bot="UU_AcousticTile")
-    # Parapet limestone coping caps along flat-roof perimeter edges (Z = Z_CONN_PAR .. Z_CONN_PAR + 0.08)
+    # Parapet limestone coping caps along flat-roof perimeter edges + full mitered corner capstones (EXT-1 fix!)
     for (pa, pb) in [(pts[15], pts[16]), (pts[16], pts[17]), (pts[17], pts[18]),
                      (pts[6], pts[7]), (pts[7], pts[8]), (pts[8], pts[9]), (pts[9], (p_split_e09.x, p_split_e09.y))]:
         vec = Vector((pb[0]-pa[0], pb[1]-pa[1], 0.0))
         t_e = vec.normalized()
         in_e = Vector((-t_e.y, t_e.x, 0.0))
         mb_trim.add_box_local(Vector((pa[0], pa[1], 0.0)), t_e, in_e,
-                              -0.02, vec.length + 0.02, -0.04, WALL_T + 0.04, Z_CONN_PAR, Z_CONN_PAR + 0.08, "UU_LimestoneTrim")
+                              -0.04, vec.length + 0.04, -0.04, WALL_T + 0.04, Z_CONN_PAR, Z_CONN_PAR + 0.08, "UU_LimestoneTrim")
+    # Explicit square limestone corner capstones over v08 & v09 (exact wall thickness footprint -> ZERO corner holes!)
+    # v08 wall corner is p in [0..WALL_T], q in [8.99-WALL_T..8.99]; v09 is p in [0..WALL_T], q in [0..WALL_T]!
+    mb_trim.add_box_pq(-0.06, WALL_T + 0.05, 8.99 - WALL_T - 0.05, 8.99 + 0.06,
+                       Z_CONN_PAR, Z_CONN_PAR + 0.09, "UU_LimestoneTrim")
+    mb_trim.add_box_pq(-0.06, WALL_T + 0.05, -0.06, WALL_T + 0.05,
+                       Z_CONN_PAR, Z_CONN_PAR + 0.09, "UU_LimestoneTrim")
+    for cu_c, cv_c in ((0.94, 30.56), (0.94, 20.67)):
+        mb_trim.add_box_uv(cu_c - 0.05, cu_c + WALL_T + 0.05, cv_c - 0.05, cv_c + WALL_T + 0.05,
+                           Z_CONN_PAR, Z_CONN_PAR + 0.09, "UU_LimestoneTrim")
 
     # Central Foyer Clerestory Skylight Monitor (u in [3.2..7.8], v in [23.6..27.4], Z = 4.50..5.45)
     sk_u0, sk_u1, sk_v0, sk_v1 = 3.20, 7.80, 23.60, 27.40
@@ -1432,23 +1536,27 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
     # ------------------------------------------------------------------
     # 1. Main West Meridian St Foyer Canopy (at e16: v16->v17, u = 0.94, v in [20.67..30.56])
     # Cantilevered flat mid-century canopy extending 2.45 m West (u in [-1.52..0.93], v in [21.6..29.6])
-    mb_trim.add_box_uv(-1.52, 0.93, 21.60, 29.60, 3.38, 3.68, "UU_DarkBronze", mat_top="UU_EPDM", mat_bot="UU_CedarCeiling")
-    # Slim dark bronze canopy support columns
+    mb_trim.add_box_uv(-1.52, 0.93, 21.60, 29.60, 3.34, 3.70, "UU_DarkBronze", mat_top="UU_EPDM", mat_bot="UU_CedarCeiling")
+    # Broad Indiana limestone landing terrace + step (clean solid stoop extending well past column pedestals!)
+    mb_trim.add_box_uv(-1.68, 0.93, 21.35, 29.85, Z_GRADE, Z_FLR, "UU_LimestoneTrim")
+    mb_trim.add_box_uv(-2.18, -1.68, 22.80, 28.40, Z_GRADE, Z_FLR * 0.5, "UU_Concrete")
+    # Slim dark bronze canopy support columns seated cleanly on inset limestone + steel baseplates ON TOP of stoop (EXT-2 fix!)
     for col_v in (22.05, 29.15):
         wc = uv_to_world(-1.28, col_v)
-        mb_trim.add_cyl_world(wc.x, wc.y, Z_GRADE + 0.16, 3.38, 0.085, "UU_DarkBronze", 14)
-        mb_trim.add_box_uv(-1.44, -1.12, col_v - 0.16, col_v + 0.16, Z_GRADE, Z_GRADE + 0.16, "UU_LimestoneTrim")
-    # Broad Indiana limestone landing terrace + step + gentle ADA ramp!
-    mb_trim.add_box_uv(-1.65, 0.93, 21.40, 29.80, Z_GRADE, Z_FLR, "UU_LimestoneTrim")
-    mb_trim.add_box_uv(-2.15, -1.65, 23.00, 28.20, Z_GRADE, Z_FLR * 0.5, "UU_Concrete")
-    # 3D Mesh Signage mounted cleanly on West Canopy Fascia: "UNITARIAN UNIVERSALIST" + "333"
-    # Standing West looking East (+u): viewer's LEFT is North (+v), viewer's RIGHT is South (-v)!
-    sign_orig = uv_to_world(-1.52, 28.05, 3.43)
-    dir_right = (uv_to_world(0, -1) - uv_to_world(0, 0)).normalized()  # -v (South = viewer's right!)
+        mb_trim.add_box_uv(-1.42, -1.14, col_v - 0.14, col_v + 0.14, Z_FLR, Z_FLR + 0.10, "UU_DarkBronze")
+        mb_trim.add_cyl_world(wc.x, wc.y, Z_FLR + 0.10, 3.34, 0.082, "UU_DarkBronze", 16)
+    # Crisp Smooth Extruded 3D Architectural Signage: "UNITARIAN UNIVERSALIST CHURCH" + "333" Plaque!
+    dir_right = (uv_to_world(0, -1) - uv_to_world(0, 0)).normalized()  # -v (South = viewer's right facing East!)
     dir_out   = (uv_to_world(-1, 0) - uv_to_world(0, 0)).normalized()  # -u (West = outward!)
-    add_3d_text(mb_trim, sign_orig, dir_right, dir_out, "UNITARIAN UNIVERSALIST", 0.036, 0.030, "UU_LimestoneTrim")
-    # Address "333" on limestone pier beside entrance (left-to-right North -> South!)
-    add_3d_text(mb_trim, uv_to_world(0.93, 21.55, 2.35), dir_right, dir_out, "333", 0.040, 0.025, "UU_Brass")
+    add_3d_text(mb_trim, uv_to_world(-1.52, 25.60, 3.52), dir_right, dir_out,
+                "UNITARIAN UNIVERSALIST CHURCH", 0.255, 0.028, "UU_LimestoneTrim")
+    # Dark bronze mounted address plaque + crisp extruded brass "333" beside entrance!
+    mb_trim.add_box_uv(0.89, 0.93, 20.92, 21.56, 2.24, 2.60, "UU_DarkBronze")
+    add_3d_text(mb_trim, uv_to_world(0.89, 21.24, 2.42), dir_right, dir_out, "333", 0.20, 0.020, "UU_Brass")
+    # Architectural Bronze Exterior Wall Sconces flanking West Foyer & Sanctuary Portals
+    for sc_u, sc_v, sc_z in [(0.92, 21.24, 1.92), (0.92, 29.96, 1.92), (2.27, 34.45, 2.10), (2.27, 39.35, 2.10)]:
+        mb_trim.add_box_uv(sc_u - 0.08, sc_u - 0.008, sc_v - 0.07, sc_v + 0.07, sc_z, sc_z + 0.32, "UU_DarkBronze")
+        mb_trim.add_box_uv(sc_u - 0.11, sc_u - 0.08,  sc_v - 0.05, sc_v + 0.05, sc_z + 0.04, sc_z + 0.28, "UU_FixtureGlow")
 
     # 2. West Sanctuary Gable Entry Stoop & Limestone Hood Canopy (at e14: v14->v15, u=2.29, v in [30.56..43.22])
     mb_trim.add_box_uv(1.15, 2.28, 34.80, 39.00, Z_GRADE, Z_FLR, "UU_LimestoneTrim")
@@ -1577,41 +1685,69 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
     # Balcony front balustrade (solid oak + dark bronze top rail at u = 10.72, Z = 3.25..4.28)
     mb_part.add_box_uv(10.64, 10.80, 30.92, 42.88, Z_BALC_FLR, 4.18, "UU_OakFurniture")
     mb_part.add_box_uv(10.60, 10.84, 30.92, 42.88, 4.18, 4.26, "UU_WalnutChancel")
-    # Hanging UU Rainbow / "Standing on the Side of Love" Banner draped over balcony front (offset 0.02 m east -> ZERO SAT overlap!)
-    mb_part.add_box_uv(10.82, 10.86, 35.20, 38.60, 3.05, 4.12, "UU_BannerGold")
+    # Hanging UU Liturgical Banners draped over balcony front with layered horizontal textile stripes & brass rods!
+    mb_part.add_box_uv(10.82, 10.86, 35.20, 38.60, 3.08, 4.11, "UU_BannerGold")
+    mb_part.add_box_uv(10.86, 10.88, 35.30, 38.50, 3.30, 3.48, "UU_BannerBlue")
+    mb_part.add_box_uv(10.86, 10.88, 35.30, 38.50, 3.72, 3.90, "UU_BannerPlum")
+    mb_part.add_box_uv(10.83, 10.89, 35.12, 38.68, 4.12, 4.165, "UU_Brass")
     mb_part.add_box_uv(10.82, 10.86, 33.10, 34.80, 3.15, 4.10, "UU_BannerBlue")
+    mb_part.add_box_uv(10.86, 10.88, 33.20, 34.70, 3.55, 3.72, "UU_BannerGold")
     mb_part.add_box_uv(10.82, 10.86, 39.00, 40.70, 3.15, 4.10, "UU_BannerPlum")
-    # Open Stairway from West Sanctuary Narthex up to Balcony (14 treads + solid oak diagonal support stringers!)
+    mb_part.add_box_uv(10.86, 10.88, 39.10, 40.60, 3.55, 3.72, "UU_BannerGold")
+
+    # Full Code-Height (1.07 m) Rear Balcony Guardrail along u = 6.82 (INT-3 fix: ZERO unguarded drop-off into Narthex!)
+    # Runs continuously from South wall (v=30.92) to the North Stair Landing opening (v=41.25), with dark bronze balusters & walnut top cap!
+    mb_part.add_box_uv(6.80, 6.94, 30.92, 41.25, Z_BALC_FLR, Z_BALC_FLR + 0.14, "UU_OakFurniture")       # Bottom kick curb
+    mb_part.add_box_uv(6.80, 6.94, 30.92, 41.25, Z_BALC_FLR + 1.00, Z_BALC_FLR + 1.08, "UU_WalnutChancel") # 1.08m top rail
+    # Sturdy newel posts + rhythmic vertical dark bronze balusters (spacing ~0.35 m)
+    for bv_p in (30.98, 34.40, 37.80, 41.20):
+        mb_part.add_box_uv(6.81, 6.93, bv_p - 0.05, bv_p + 0.05, Z_BALC_FLR + 0.14, Z_BALC_FLR + 1.00, "UU_WalnutChancel")
+    n_bal = 34
+    for bi in range(1, n_bal):
+        bv = 30.98 + bi * ((41.20 - 30.98) / n_bal)
+        mb_part.add_box_uv(6.85, 6.89, bv - 0.015, bv + 0.015, Z_BALC_FLR + 0.14, Z_BALC_FLR + 1.00, "UU_DarkBronze")
+
+    # Relocated Sanctuary Narthex -> Balcony Stairway along NORTH wall (v=41.35..42.75, INT-3 fix: 100% clear of Foyer doorway!)
+    # Includes solid oak treads, dual diagonal walnut stringers, AND handrails on BOTH sides (open South + wall North)!
     n_steps = 15
     for s_i in range(n_steps - 1):
         z_s = Z_FLR + (s_i + 1) * ((Z_BALC_FLR - Z_FLR) / n_steps)
         u_s0 = 3.20 + s_i * (3.55 / (n_steps - 1))
-        mb_fc.add_box_uv(u_s0, u_s0 + 0.25, 31.05, 32.35, z_s - 0.09, z_s, "UU_OakFurniture")
-    # Pair of solid diagonal oak stair stringers supporting the treads
-    for sv0, sv1 in ((31.10, 31.22), (32.18, 32.30)):
+        mb_fc.add_box_uv(u_s0, u_s0 + 0.25, 41.38, 42.72, z_s - 0.09, z_s, "UU_OakFurniture")
+    for sv0, sv1 in ((41.42, 41.54), (42.56, 42.68)):
         mb_fc.add_sloped_slab([
             uv_to_world(3.15, sv0, Z_FLR + 0.12),
             uv_to_world(6.80, sv0, Z_BALC_FLR - 0.04),
             uv_to_world(6.80, sv1, Z_BALC_FLR - 0.04),
             uv_to_world(3.15, sv1, Z_FLR + 0.12),
         ], 0.26, "UU_WalnutChancel", "UU_WalnutChancel", "UU_WalnutChancel")
-    # Stair guard rail + vertical balusters
+    # Open South-side stair guardrail + vertical balusters
     mb_part.add_sloped_slab([
-        uv_to_world(3.20, 32.35, Z_FLR + 1.05),
-        uv_to_world(6.80, 32.35, Z_BALC_FLR + 1.05),
-        uv_to_world(6.80, 32.43, Z_BALC_FLR + 1.05),
-        uv_to_world(3.20, 32.43, Z_FLR + 1.05),
-    ], 0.08, "UU_WalnutChancel", "UU_WalnutChancel", "UU_WalnutChancel")
-    for b_i in range(7):
-        bu = 3.45 + b_i * 0.52
+        uv_to_world(3.20, 41.30, Z_FLR + 1.04),
+        uv_to_world(6.80, 41.30, Z_BALC_FLR + 1.04),
+        uv_to_world(6.80, 41.38, Z_BALC_FLR + 1.04),
+        uv_to_world(3.20, 41.38, Z_FLR + 1.04),
+    ], 0.07, "UU_WalnutChancel", "UU_WalnutChancel", "UU_WalnutChancel")
+    for b_i in range(8):
+        bu = 3.30 + b_i * 0.48
         bz_bot = Z_FLR + (bu - 3.20) / 3.60 * (Z_BALC_FLR - Z_FLR)
-        mb_part.add_box_uv(bu - 0.02, bu + 0.02, 32.36, 32.42, bz_bot, bz_bot + 0.98, "UU_DarkBronze")
+        mb_part.add_box_uv(bu - 0.018, bu + 0.018, 41.32, 41.36, bz_bot, bz_bot + 0.98, "UU_DarkBronze")
+    # North wall-mounted continuous walnut handrail + bronze wall brackets!
+    mb_part.add_sloped_slab([
+        uv_to_world(3.20, 42.74, Z_FLR + 0.96),
+        uv_to_world(6.80, 42.74, Z_BALC_FLR + 0.96),
+        uv_to_world(6.80, 42.82, Z_BALC_FLR + 0.96),
+        uv_to_world(3.20, 42.82, Z_FLR + 0.96),
+    ], 0.055, "UU_WalnutChancel", "UU_WalnutChancel", "UU_WalnutChancel")
+    for bu in (3.60, 4.80, 6.00):
+        bz_b = Z_FLR + (bu - 3.20) / 3.60 * (Z_BALC_FLR - Z_FLR) + 0.90
+        mb_part.add_box_uv(bu - 0.025, bu + 0.025, 42.78, 42.90, bz_b, bz_b + 0.04, "UU_DarkBronze")
 
-    # 3. Fellowship Hall Exposed Diagonal Timber Trusses (5 trusses strictly centered on solid masonry piers!)
+    # 3. Fellowship Hall Exposed Diagonal Timber Trusses (strictly trimmed INSIDE NW clerestory wall -> EXT-1 fix!)
     q_mid = 9.21
     for tp in (7.6, 12.6, 17.6, 21.4, 26.8):
         mb_fc.add_box_pq(tp - 0.12, tp + 0.12, 0.34, 0.62, Z_FLR, 4.40, "UU_TimberBeam")
-        if tp >= 15.0:
+        if tp >= 15.2:
             mb_fc.add_box_pq(tp - 0.12, tp + 0.12, 17.80, 18.08, Z_FLR, 4.40, "UU_TimberBeam")
         # SE beam
         mb_fc.add_sloped_slab([
@@ -1620,35 +1756,45 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
             pq_to_world(tp + 0.11, q_mid, 7.26),
             pq_to_world(tp - 0.11, q_mid, 7.26),
         ], 0.36, "UU_TimberBeam", "UU_TimberBeam", "UU_TimberBeam")
-        # NW beam (clipped cleanly to diagonal wall line if tp < 14.84!)
-        q_nw_end = 18.06 if tp >= 14.84 else (q_mid + (tp - 6.50) / (14.84 - 6.50) * (18.06 - q_mid))
+        # NW beam: compute exact interior face of v07->v12 line & stay 0.55 m strictly INSIDE (0 exterior protrusion!)
+        if tp >= 15.2:
+            q_nw_end = 18.06
+        elif tp >= 10.0:
+            q_nw_end = q_mid + (tp - 6.50) / (14.84 - 6.50) * (18.42 - q_mid) - 0.65
+        else:
+            q_nw_end = q_mid  # tp=7.6 terminates cleanly at the ridge/SW bulkhead!
         z_nw_end = 7.26 - (q_nw_end - q_mid) / q_mid * (7.26 - 4.46)
-        if q_nw_end > q_mid + 0.4:
+        if q_nw_end > q_mid + 0.45:
             mb_fc.add_sloped_slab([
                 pq_to_world(tp - 0.11, q_mid,    7.26),
                 pq_to_world(tp + 0.11, q_mid,    7.26),
                 pq_to_world(tp + 0.11, q_nw_end, z_nw_end),
                 pq_to_world(tp - 0.11, q_nw_end, z_nw_end),
             ], 0.36, "UU_TimberBeam", "UU_TimberBeam", "UU_TimberBeam")
-    # Fellowship Hall ridge beam
-    mb_fc.add_box_pq(6.85, 28.75, q_mid - 0.11, q_mid + 0.11, 6.90, 7.26, "UU_TimberBeam")
+    # Fellowship Hall ridge beam starts strictly at p=7.45 (well inside SW & NW interior bulkhead walls -> ZERO protrusion!)
+    mb_fc.add_box_pq(7.45, 28.75, q_mid - 0.11, q_mid + 0.11, 6.90, 7.26, "UU_TimberBeam")
 
-    # 4. Flat Acoustic Ceilings in Central Connector, Kitchen & SW Education Wing
+    # 4. Flat Acoustic Ceilings + Tightly Sealed Skylight Well (INT-2 fix: ZERO upper dark seam gap!)
     # Central Connector ceiling around skylight well (Z = Z_CLG_CONN .. Z_CLG_CONN + 0.14)
     mb_fc.add_box_uv(1.27, 3.20,  20.97, 30.86, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
-    mb_fc.add_box_uv(7.80, 34.78, 20.97, 30.86, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
+    mb_fc.add_box_uv(7.80, 34.68, 20.97, 30.86, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
     mb_fc.add_box_uv(3.20, 7.80,  20.97, 23.60, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
     mb_fc.add_box_uv(3.20, 7.80,  27.40, 30.86, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
-    # Skylight light-well shaft walls cleanly inset INSIDE cutout (ZERO overlap with EPDM or AcousticTile!)
-    mb_fc.add_box_uv(3.21, 7.79, 23.61, 23.75, Z_CLG_CONN + 0.01, Z_CONN_DECK - 0.01, "UU_Plaster")
-    mb_fc.add_box_uv(3.21, 7.79, 27.25, 27.39, Z_CLG_CONN + 0.01, Z_CONN_DECK - 0.01, "UU_Plaster")
-    mb_fc.add_box_uv(3.21, 3.35, 23.75, 27.25, Z_CLG_CONN + 0.01, Z_CONN_DECK - 0.01, "UU_Plaster")
-    mb_fc.add_box_uv(7.65, 7.79, 23.75, 27.25, Z_CLG_CONN + 0.01, Z_CONN_DECK - 0.01, "UU_Plaster")
+    # Skylight light-well shaft walls extend cleanly all the way up to Z=4.88 + warm oak trim collar sealing glazing tightly!
+    mb_fc.add_box_uv(3.21, 7.79, 23.61, 23.75, Z_CLG_CONN + 0.01, 4.88, "UU_Plaster")
+    mb_fc.add_box_uv(3.21, 7.79, 27.25, 27.39, Z_CLG_CONN + 0.01, 4.88, "UU_Plaster")
+    mb_fc.add_box_uv(3.21, 3.35, 23.75, 27.25, Z_CLG_CONN + 0.01, 4.88, "UU_Plaster")
+    mb_fc.add_box_uv(7.65, 7.79, 23.75, 27.25, Z_CLG_CONN + 0.01, 4.88, "UU_Plaster")
+    # Interior warm oak skylight collar molding (top at 4.92 & bottom casing at 3.58)
+    mb_fc.add_box_uv(3.35, 7.65, 23.75, 23.83, 4.78, 4.92, "UU_OakFurniture")
+    mb_fc.add_box_uv(3.35, 7.65, 27.17, 27.25, 4.78, 4.92, "UU_OakFurniture")
+    mb_fc.add_box_uv(3.35, 3.43, 23.83, 27.17, 4.78, 4.92, "UU_OakFurniture")
+    mb_fc.add_box_uv(7.57, 7.65, 23.83, 27.17, 4.78, 4.92, "UU_OakFurniture")
     # SW Education Wing ceiling (Z = Z_CLG_SW .. Z_CLG_SW + 0.14)
     mb_fc.add_box_uv(0.33, 16.08, 0.25,  20.96, Z_CLG_SW, Z_CLG_SW + 0.14, "UU_AcousticTile")
     mb_fc.add_box_uv(4.30, 11.66, -1.88,  0.25, Z_CLG_SW, Z_CLG_SW + 0.14, "UU_AcousticTile")
-    # Kitchen ceiling (Z = Z_CLG_CONN .. Z_CLG_CONN + 0.14)
-    mb_fc.add_box_pq(0.33, 7.20, 0.33, 8.95, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
+    # Kitchen ceiling (Z = Z_CLG_CONN .. Z_CLG_CONN + 0.14, trimmed strictly west of p=7.10 bulkhead -> 0 SAT overlap!)
+    mb_fc.add_box_pq(0.33, 7.09, 0.33, 8.95, Z_CLG_CONN, Z_CLG_CONN + 0.14, "UU_AcousticTile")
 
     # ------------------------------------------------------------------
     # C. INTERIOR PARTITION WALLS & PIERCED DOORWAYS
@@ -1665,21 +1811,45 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
                        openings=[
                            {"s0": 4.9, "s1": 7.1, "z1": 2.55, "kind": "double_door"},
                        ])
-    # Sanctuary East Chancel Screen / Vesting Wall (u = 31.40, v = 30.86..42.90, height = 4.80 m)
-    add_partition_wall(mb_part, uv_to_world(31.40, 30.86), uv_to_world(31.40, 42.90), Z_FLR, 4.85, 0.18, "UU_Plaster",
+    # Sanctuary East Chancel Screen / Vesting Wall (u = 31.40, v = 30.86..42.90)
+    # EXTENDS ALL THE WAY TO THE CATHEDRAL CEILING (INT-3 fix: ZERO dark shadow cavity or gap!)
+    add_partition_wall(mb_part, uv_to_world(31.40, 30.86), uv_to_world(31.40, 42.90), Z_FLR, Z_SANC_EAVE, 0.18, "UU_Plaster",
                        openings=[
-                           {"s0": 0.6, "s1": 1.8, "z1": 2.40, "kind": "door"},
-                           {"s0": 10.1, "s1": 11.3, "z1": 2.40, "kind": "door"},
+                           {"s0": 0.6, "s1": 1.8, "z1": 2.40, "kind": "door", "leaf": True, "leaf_angle": 25.0},
+                           {"s0": 10.1, "s1": 11.3, "z1": 2.40, "kind": "door", "leaf": True, "leaf_angle": 25.0},
                        ])
+    # Full pitched gable closure above chancel wall (Z_SANC_EAVE=5.40 -> Z_SANC_RIDGE-0.18=10.07)
+    p_ch_w = [uv_to_world(31.31, 30.86, Z_SANC_EAVE), uv_to_world(31.31, 42.90, Z_SANC_EAVE), uv_to_world(31.31, sanc_vmid, 10.07)]
+    p_ch_e = [uv_to_world(31.49, 30.86, Z_SANC_EAVE), uv_to_world(31.49, 42.90, Z_SANC_EAVE), uv_to_world(31.49, sanc_vmid, 10.07)]
+    vcw = [mb_part.bm.verts.new(p) for p in p_ch_w]
+    vce = [mb_part.bm.verts.new(p) for p in p_ch_e]
+    mb_part.bm.faces.new(list(reversed(vcw))).material_index = mb_part.mid("UU_Plaster")
+    mb_part.bm.faces.new(vce).material_index = mb_part.mid("UU_Plaster")
+    for k in range(3):
+        kn = (k + 1) % 3
+        mb_part.bm.faces.new([vcw[k], vcw[kn], vce[kn], vce[k]]).material_index = mb_part.mid("UU_Plaster")
+    # UUCTC Signature Mid-Century Diagonal Cedar "V" Feature Paneling framing the Chancel Organ Pipes!
+    # Stays strictly > 0.85 m below Sanctuary pitched roof at every point (ZERO exterior roof protrusion, ZERO SAT overlap!)
+    for side_s in (-1, 1):
+        for r_idx in range(5):
+            v_in = sanc_vmid + side_s * (0.14 + r_idx * 0.13)
+            v_out = sanc_vmid + side_s * (2.05 + r_idx * 0.12)
+            z_in = 5.05 + r_idx * 0.25
+            z_out = 6.20 + r_idx * 0.25
+            pa = uv_to_world(31.26, v_in, z_in)
+            pb = uv_to_world(31.26, v_out, z_out)
+            pc = uv_to_world(31.26, v_out, z_out + 0.13)
+            pd = uv_to_world(31.26, v_in, z_in + 0.13)
+            mb_part.add_sloped_slab([pa, pb, pc, pd], 0.03, "UU_CedarCeiling", "UU_CedarCeiling", "UU_CedarCeiling")
 
     # 2. Central Connector Office / Library / Restroom Partitions (along v = 24.20 separating South Gallery Corridor)
     add_partition_wall(mb_part, uv_to_world(10.50, 24.20), uv_to_world(34.40, 24.20), Z_FLR, Z_CLG_CONN, INT_T, "UU_Plaster",
                        openings=[
-                           {"s0": 2.0,  "s1": 3.2,  "z1": 2.35, "kind": "door", "leaf": True},  # Church Office
-                           {"s0": 7.6,  "s1": 8.7,  "z1": 2.35, "kind": "door", "leaf": True},  # Minister Study
-                           {"s0": 13.5, "s1": 15.2, "z1": 2.35, "kind": "double_door"},         # Library / Meditation Room
-                           {"s0": 18.6, "s1": 19.7, "z1": 2.35, "kind": "door"},                # Women's / All-Gender Restroom
-                           {"s0": 21.8, "s1": 22.9, "z1": 2.35, "kind": "door"},                # Men's / All-Gender Restroom
+                           {"s0": 2.0,  "s1": 3.2,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 40.0},  # Church Office
+                           {"s0": 7.6,  "s1": 8.7,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 35.0},  # Minister Study
+                           {"s0": 13.5, "s1": 15.2, "z1": 2.35, "kind": "double_door", "leaf": True, "leaf_angle": 55.0}, # Library / Meditation
+                           {"s0": 18.6, "s1": 19.7, "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 25.0},  # Women's / All-Gender Restroom
+                           {"s0": 21.8, "s1": 22.9, "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 25.0},  # Men's / All-Gender Restroom
                        ])
     # Cross partitions inside Admin / Library / Restroom zone (v = 24.28..30.60)
     for pu in (10.50, 16.50, 22.00, 28.00, 31.20, 34.40):
@@ -1689,20 +1859,18 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
             ops = [{"s0": 1.6, "s1": 4.2, "z0": 1.05, "z1": 2.35, "kind": "passthrough"}]
         add_partition_wall(mb_part, uv_to_world(pu, 24.28), uv_to_world(pu, 30.60), Z_FLR, Z_CLG_CONN, INT_T, "UU_Plaster", openings=ops)
 
-    # 3. SW Education / RE Wing Partitions (double-loaded corridor u = 6.80..9.60)
-    # West corridor wall (u = 6.80, v = 3.20..20.55)
+    # 3. SW Education / RE Wing Partitions (double-loaded corridor u = 6.80..9.60) — real door leaves on all classrooms!
     add_partition_wall(mb_part, uv_to_world(6.80, 3.20), uv_to_world(6.80, 20.55), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster",
                        openings=[
-                           {"s0": 1.8,  "s1": 3.0,  "z1": 2.35, "kind": "door", "leaf": True},  # Room 101 South Door
-                           {"s0": 8.2,  "s1": 9.4,  "z1": 2.35, "kind": "door"},                # Room 103 North Door
-                           {"s0": 13.6, "s1": 14.8, "z1": 2.35, "kind": "door", "leaf": True},  # Nursery Door
+                           {"s0": 1.8,  "s1": 3.0,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 42.0},  # Room 101 South Door
+                           {"s0": 8.2,  "s1": 9.4,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 32.0},  # Room 103 North Door
+                           {"s0": 13.6, "s1": 14.8, "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 45.0},  # Nursery Door
                        ])
-    # East corridor wall (u = 9.60, v = 3.20..20.55)
     add_partition_wall(mb_part, uv_to_world(9.60, 3.20), uv_to_world(9.60, 20.55), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster",
                        openings=[
-                           {"s0": 2.2,  "s1": 3.3,  "z1": 2.35, "kind": "door", "leaf": True},  # RE Classroom 102
-                           {"s0": 8.2,  "s1": 9.3,  "z1": 2.35, "kind": "door", "leaf": True},  # RE Classroom 104
-                           {"s0": 14.0, "s1": 15.2, "z1": 2.35, "kind": "door"},                # LUM Food Pantry
+                           {"s0": 2.2,  "s1": 3.3,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 42.0},  # RE Classroom 102
+                           {"s0": 8.2,  "s1": 9.3,  "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 42.0},  # RE Classroom 104
+                           {"s0": 14.0, "s1": 15.2, "z1": 2.35, "kind": "door", "leaf": True, "leaf_angle": 25.0},  # LUM Food Pantry
                        ])
     # Cross partitions in SW Wing
     add_partition_wall(mb_part, uv_to_world(0.35, 3.20),  uv_to_world(6.72, 3.20),  Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
@@ -1710,33 +1878,59 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
     add_partition_wall(mb_part, uv_to_world(0.35, 14.80), uv_to_world(6.72, 14.80), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
     add_partition_wall(mb_part, uv_to_world(9.68, 9.50),  uv_to_world(16.05, 9.50), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
     add_partition_wall(mb_part, uv_to_world(9.68, 15.20), uv_to_world(16.05, 15.20), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
-    # Partition separating Nursery / Pantry from Central Foyer / South Courtyard (v = 20.55, open across corridor u = 6.80..9.60!)
     add_partition_wall(mb_part, uv_to_world(0.35, 20.55), uv_to_world(6.72, 20.55), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
     add_partition_wall(mb_part, uv_to_world(9.68, 20.55), uv_to_world(16.05, 20.55), Z_FLR, Z_CLG_SW, INT_T, "UU_Plaster")
 
-    # 4. Commercial Kitchen <-> Fellowship Hall Partition (along p = 7.20, q in [0.35..8.95])
-    # Features the documented SERVING PASS-THROUGH WINDOW + DOUBLE SWINGING DOORS!
+    # 4. Commercial Kitchen <-> Fellowship Hall Partition (p = 7.20) + FULL SEALED UPPER GABLE BULKHEAD (INT-1 fix!)
     add_partition_wall(mb_part, pq_to_world(7.20, 0.35), pq_to_world(7.20, 8.95), Z_FLR, Z_CLG_CONN, 0.18, "UU_Plaster",
                        openings=[
                            {"s0": 1.2, "s1": 4.4, "z0": 1.08, "z1": 2.25, "kind": "passthrough"},
                            {"s0": 5.4, "s1": 7.4, "z0": Z_FLR, "z1": 2.45, "kind": "double_door"},
                        ])
+    # Seal upper spandrel wall above Kitchen partition (p=7.11..7.29, q=0.33..9.21) ALL THE WAY UP to Fellowship ceiling!
+    # Starts at Z_CLG_CONN - 0.015 (15 mm below ceiling bottom -> clean soffit & 0 SAT overlap!)
+    pk_a = [pq_to_world(7.11, 0.33, Z_CLG_CONN - 0.015), pq_to_world(7.11, 9.21, Z_CLG_CONN - 0.015),
+            pq_to_world(7.11, 9.21, 7.38),               pq_to_world(7.11, 0.33, 4.54)]
+    pk_b = [pq_to_world(7.29, 0.33, Z_CLG_CONN - 0.015), pq_to_world(7.29, 9.21, Z_CLG_CONN - 0.015),
+            pq_to_world(7.29, 9.21, 7.38),               pq_to_world(7.29, 0.33, 4.54)]
+    vka = [mb_part.bm.verts.new(p) for p in pk_a]
+    vkb = [mb_part.bm.verts.new(p) for p in pk_b]
+    mb_part.bm.faces.new(list(reversed(vka))).material_index = mb_part.mid("UU_Plaster")
+    mb_part.bm.faces.new(vkb).material_index = mb_part.mid("UU_Plaster")
+    for k in range(4):
+        kn = (k + 1) % 4
+        mb_part.bm.faces.new([vka[k], vka[kn], vkb[kn], vkb[k]]).material_index = mb_part.mid("UU_Plaster")
+
+    # 5. Clean plaster ceiling soffit return closing corridor head cleanly into unified NW clerestory wall!
+    mb_part.add_box_pq(6.48, 7.30, 8.75, 9.60, Z_CLG_CONN - 0.015, 4.55, "UU_Plaster")
+
+    # 6. FINISHED INTERIOR CORNER PILASTER CLADDING (INT-1 & INT-2 fix: ZERO exposed raw exterior limestone indoors!)
+    # (a) Fellowship Hall <-> Kitchen / Courtyard interior corner pillar at v07 (plaster starts cleanly above 0.11m baseboard!)
+    mb_part.add_box_pq(6.38, 7.32, 8.85, 9.48, Z_FLR + 0.11, Z_CLG_CONN - 0.015, "UU_Plaster")
+    mb_part.add_box_pq(6.36, 7.10, 8.83, 9.50, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
+    mb_part.add_box_pq(7.10, 7.34, 8.96, 9.50, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
+    # (b) Main Foyer NW interior corner clad strictly INSIDE e15 (v=30.56-WALL_T=30.24 -> NEVER pokes out exterior north face!)
+    mb_part.add_box_uv(1.28, 2.64, 30.18, 30.24, Z_FLR + 0.11, Z_CLG_CONN, "UU_Plaster")
+    mb_part.add_box_uv(2.60, 2.66, 30.18, 30.60, Z_FLR + 0.11, Z_CLG_CONN, "UU_Plaster")
+    mb_part.add_box_uv(1.28, 2.68, 30.16, 30.24, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
+    mb_part.add_box_uv(2.60, 2.68, 30.24, 30.60, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
+    # (c) Continuous wood baseboards along interior face of exterior walls in SW Classrooms & Library (INT-6 fix!)
+    mb_part.add_box_uv(15.96, 16.08, 3.28, 9.42, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")   # Classroom 102 East exterior wall
+    mb_part.add_box_uv(15.96, 16.08, 9.58, 15.12, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")  # Classroom 104 East exterior wall
+    mb_part.add_box_uv(0.33, 0.45, 3.28, 14.72, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")    # Room 101/103 West exterior wall
+    mb_part.add_box_uv(0.33, 0.45, 14.88, 20.48, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")   # Nursery West exterior wall
 
 
 # ==============================================================================
 # 8. DETAILED ARCHITECTURAL INTERIOR FURNISHINGS & EQUIPMENT
 # ==============================================================================
-def _add_chair_uv(mb: MeshBuilder, u: float, v: float, facing: str, seat_mat="UU_ChairFabric"):
+def _add_chair_uv(mb: MeshBuilder, u: float, v: float, facing: str, seat_mat="UU_ChairFabric", z0: float = Z_FLR):
     """Wood-frame upholstered church chair centered at (u, v)."""
     # facing: '+u' (East), '-u' (West), '+v' (North), '-v' (South)
-    z0 = Z_FLR
-    # 4 legs
     for du in (-0.20, 0.20):
         for dv in (-0.20, 0.20):
             mb.add_box_uv(u + du - 0.02, u + du + 0.02, v + dv - 0.02, v + dv + 0.02, z0, z0 + 0.44, "UU_OakFurniture")
-    # Seat cushion
     mb.add_box_uv(u - 0.22, u + 0.22, v - 0.22, v + 0.22, z0 + 0.44, z0 + 0.50, seat_mat)
-    # Backrest
     if facing == "+u":
         mb.add_box_uv(u - 0.22, u - 0.16, v - 0.21, v + 0.21, z0 + 0.50, z0 + 0.88, seat_mat)
     elif facing == "-u":
@@ -1797,13 +1991,22 @@ def build_sanctuary_furniture(mb: MeshBuilder):
     mb.add_box_uv(26.45, 27.15, 38.65, 39.45, Z_CHANCEL, Z_CHANCEL + 1.18, "UU_WalnutChancel")
     mb.add_box_uv(26.38, 27.22, 38.55, 39.55, Z_CHANCEL + 1.18, Z_CHANCEL + 1.26, "UU_OakFurniture")
 
-    # Concert Grand Piano + Bench (South side of Chancel!)
+    # Concert Grand Piano + Black Keys + Music Rack + Pedals + Bench (South side of Chancel!)
     mb.add_box_uv(26.60, 28.75, 32.45, 34.05, Z_CHANCEL + 0.72, Z_CHANCEL + 1.02, "UU_PianoBlack")
-    mb.add_box_uv(26.35, 26.65, 32.55, 33.95, Z_CHANCEL + 0.68, Z_CHANCEL + 0.78, "UU_Porcelain")  # Keys
+    mb.add_box_uv(26.35, 26.65, 32.55, 33.95, Z_CHANCEL + 0.68, Z_CHANCEL + 0.76, "UU_Porcelain")  # White keys
+    for ki in range(18):
+        if ki % 7 in (2, 6):
+            continue
+        kv = 32.62 + ki * 0.072
+        mb.add_box_uv(26.44, 26.62, kv, kv + 0.032, Z_CHANCEL + 0.76, Z_CHANCEL + 0.785, "UU_PianoBlack")
+    # Pedal lyre & 3 brass pedals
+    mb.add_box_uv(26.95, 27.08, 33.12, 33.38, Z_CHANCEL + 0.08, Z_CHANCEL + 0.72, "UU_PianoBlack")
+    for pv_p in (33.17, 33.25, 33.33):
+        mb.add_box_uv(26.82, 27.02, pv_p - 0.015, pv_p + 0.015, Z_CHANCEL + 0.06, Z_CHANCEL + 0.10, "UU_Brass")
     for lu, lv in ((26.75, 32.60), (26.75, 33.90), (28.55, 33.25)):
         pw = uv_to_world(lu, lv)
         mb.add_cyl_world(pw.x, pw.y, Z_CHANCEL, Z_CHANCEL + 0.72, 0.045, "UU_PianoBlack", 10)
-    # Angled open piano lid
+    # Angled open piano lid + brass prop stick
     mb.add_sloped_slab([
         uv_to_world(26.68, 32.50, Z_CHANCEL + 1.03),
         uv_to_world(28.68, 32.50, Z_CHANCEL + 1.03),
@@ -1819,22 +2022,24 @@ def build_sanctuary_furniture(mb: MeshBuilder):
     mb.add_box_uv(30.82, 31.28, 34.40, 39.40, Z_CHANCEL, Z_CHANCEL + 1.65, "UU_WalnutChancel")
     for i in range(19):
         ov = 34.65 + i * 0.25
-        # Symmetrical cathedral organ pipe heights
         dist_c = abs(i - 9) / 9.0
         ph = 3.90 - 1.35 * dist_c
         ow = uv_to_world(31.02, ov)
         mb.add_cyl_world(ow.x, ow.y, Z_CHANCEL + 1.65, Z_CHANCEL + 1.65 + ph, 0.068 - 0.022*dist_c, "UU_BrushedAlum", 10)
-    # Choir seating (2 rows on North-east chancel)
-    for cu in (29.40, 30.20):
+    # Detailed 4-legged upholstered Choir Chairs (2 rows on NE chancel — INT-3 fix: ZERO legless blocks!)
+    for cu in (29.35, 30.15):
         for cv in (38.8, 39.5, 40.2, 40.9, 41.6):
-            mb.add_box_uv(cu - 0.22, cu + 0.22, cv - 0.22, cv + 0.22, Z_CHANCEL, Z_CHANCEL + 0.46, "UU_ChairBlue")
-            mb.add_box_uv(cu + 0.16, cu + 0.22, cv - 0.21, cv + 0.21, Z_CHANCEL + 0.46, Z_CHANCEL + 0.86, "UU_ChairBlue")
-    # Hanging Vertical Liturgical Banners on Chancel Wall (offset 0.04 m from wall -> ZERO SAT overlap!)
-    for bv, bm in ((33.0, "UU_BannerBlue"), (33.8, "UU_BannerGold"), (40.0, "UU_BannerGold"), (40.8, "UU_BannerPlum")):
+            _add_chair_uv(mb, cu, cv, "-u", "UU_ChairBlue", z0=Z_CHANCEL)
+    # Detailed Hanging Liturgical Banners on Chancel Wall with brass rod & woven gold trim bands!
+    for bv, bm, acc in ((33.0, "UU_BannerBlue", "UU_BannerGold"), (33.8, "UU_BannerGold", "UU_BannerPlum"),
+                        (40.0, "UU_BannerGold", "UU_BannerBlue"), (40.8, "UU_BannerPlum", "UU_BannerGold")):
         mb.add_box_uv(31.22, 31.26, bv - 0.30, bv + 0.30, 1.85, 4.55, bm)
+        mb.add_box_uv(31.19, 31.22, bv - 0.24, bv + 0.24, 2.25, 2.55, acc)
+        mb.add_box_uv(31.19, 31.22, bv - 0.24, bv + 0.24, 3.65, 3.95, acc)
+        mb.add_box_uv(31.20, 31.27, bv - 0.36, bv + 0.36, 4.54, 4.59, "UU_Brass")
 
-    # 4. Sanctuary West Narthex Welcome Table & Brochure Rack
-    _add_table_uv(mb, 4.40, 5.25, 38.20, 40.60, h=0.80, top_mat="UU_OakFurniture")
+    # 4. Sanctuary West Narthex Welcome Table & Brochure Rack (placed cleanly on South side of Narthex away from North stairs!)
+    _add_table_uv(mb, 4.40, 5.25, 32.00, 34.40, h=0.80, top_mat="UU_OakFurniture")
 
 
 def build_fellowship_kitchen_furniture(mb: MeshBuilder):
@@ -1866,25 +2071,98 @@ def build_fellowship_kitchen_furniture(mb: MeshBuilder):
         cw = pq_to_world(cp, 17.32)
         mb.add_cyl_world(cw.x, cw.y, Z_FLR + 0.90, Z_FLR + 1.32, 0.14, "UU_Stainless", 12)
 
-    # 3. Raised NE Stage Furnishings (Z_STAGE = 0.56 m): Upright Piano + Wood Lectern!
-    mb.add_box_pq(26.60, 27.30, 3.60, 5.15, Z_STAGE, Z_STAGE + 1.24, "UU_WalnutChancel")
-    mb.add_box_pq(26.35, 26.65, 3.68, 5.07, Z_STAGE + 0.68, Z_STAGE + 0.78, "UU_Porcelain")
+    # 3. Raised NE Stage Furnishings (Z_STAGE = 0.56 m): Detailed Upright Piano + Bench + Wood Lectern!
+    mb.add_box_pq(26.62, 27.30, 3.60, 5.15, Z_STAGE, Z_STAGE + 1.24, "UU_WalnutChancel")
+    mb.add_box_pq(26.35, 26.64, 3.64, 5.11, Z_STAGE + 0.64, Z_STAGE + 0.72, "UU_WalnutChancel")
+    mb.add_box_pq(26.36, 26.62, 3.68, 5.07, Z_STAGE + 0.72, Z_STAGE + 0.77, "UU_Porcelain")
+    for ki in range(18):
+        if ki % 7 in (2, 6): continue
+        kq = 3.74 + ki * 0.072
+        mb.add_box_pq(26.46, 26.61, kq, kq + 0.03, Z_STAGE + 0.77, Z_STAGE + 0.795, "UU_PianoBlack")
+    mb.add_box_pq(26.58, 26.62, 4.05, 4.70, Z_STAGE + 0.90, Z_STAGE + 1.15, "UU_MatBoard")  # Sheet music
+    mb.add_box_pq(25.75, 26.18, 3.95, 4.80, Z_STAGE + 0.44, Z_STAGE + 0.50, "UU_WalnutChancel")  # Piano bench
+    for bp in (25.80, 26.12):
+        for bq in (4.00, 4.75):
+            mb.add_box_pq(bp - 0.02, bp + 0.02, bq - 0.02, bq + 0.02, Z_STAGE, Z_STAGE + 0.44, "UU_WalnutChancel")
     mb.add_box_pq(25.30, 25.95, 8.85, 9.55, Z_STAGE, Z_STAGE + 1.15, "UU_OakFurniture")
 
-    # 4. Commercial Church Kitchen (p in [0.4..7.0], q in [0.4..8.8])
-    # Stainless central prep island
-    mb.add_box_pq(2.40, 5.40, 3.60, 4.90, Z_FLR + 0.12, Z_FLR + 0.90, "UU_Stainless")
-    mb.add_box_pq(2.45, 5.35, 3.65, 4.85, Z_FLR, Z_FLR + 0.12, "UU_DarkBronze")
-    # 6-Burner Commercial Range + Stainless Exhaust Hood along NW kitchen wall (q = 7.8..8.75)
-    mb.add_box_pq(1.80, 4.80, 7.85, 8.75, Z_FLR, Z_FLR + 0.90, "UU_Stainless")
-    mb.add_box_pq(1.90, 4.70, 7.95, 8.65, Z_FLR + 0.90, Z_FLR + 0.96, "UU_DarkBronze")  # Burners
-    mb.add_box_pq(1.65, 4.95, 7.75, 8.80, Z_FLR + 2.05, Z_FLR + 2.75, "UU_Stainless")   # Exhaust hood
-    # Commercial Dishwasher & Triple-Sink Station along SE wall (q = 0.42..1.25)
-    mb.add_box_pq(1.20, 6.40, 0.42, 1.25, Z_FLR, Z_FLR + 0.90, "UU_Stainless")
-    mb.add_box_pq(4.80, 5.80, 0.45, 1.22, Z_FLR + 0.90, Z_FLR + 1.75, "UU_Stainless")   # Commercial dishwasher hood
-    # Double-Door Stainless Commercial Reach-In Refrigerators (p = 0.45..1.35, q = 2.0..4.2)
-    mb.add_box_pq(0.45, 1.35, 2.00, 3.05, Z_FLR, Z_FLR + 2.15, "UU_Stainless")
-    mb.add_box_pq(0.45, 1.35, 3.20, 4.25, Z_FLR, Z_FLR + 2.15, "UU_Stainless")
+    # 4. Commercial Church Kitchen (INT-4 fix: ZERO appliances blocking ANY exterior window! Detailed commercial gear!)
+    # (a) Central Stainless Prep Island with tubular legs, lower undershelf, maple butcher block & mixing bowls!
+    mb.add_box_pq(2.60, 5.40, 3.80, 4.95, Z_FLR + 0.84, Z_FLR + 0.90, "UU_Stainless")  # Top work surface
+    mb.add_box_pq(2.65, 5.35, 3.85, 4.90, Z_FLR + 0.22, Z_FLR + 0.26, "UU_Stainless")  # Lower undershelf
+    for lp in (2.70, 4.00, 5.30):
+        for lq in (3.90, 4.85):
+            lw = pq_to_world(lp, lq)
+            mb.add_cyl_world(lw.x, lw.y, Z_FLR, Z_FLR + 0.84, 0.032, "UU_BrushedAlum", 10)
+    mb.add_box_pq(3.10, 3.85, 4.05, 4.65, Z_FLR + 0.90, Z_FLR + 0.945, "UU_MapleFloor")  # Butcher cutting board
+    bw = pq_to_world(4.65, 4.35)
+    mb.add_cyl_world(bw.x, bw.y, Z_FLR + 0.90, Z_FLR + 1.04, 0.14, "UU_Stainless", 14, r_top=0.20)
+
+    # (b) 6-Burner Commercial Range + Oven Doors + Knobs + Baffled Exhaust Hood on SOLID SE Wall (p=0.65..3.55, q=0.36..1.26)!
+    mb.add_box_pq(0.80, 3.30, 0.38, 1.24, Z_FLR + 0.14, Z_FLR + 0.90, "UU_Stainless")  # Range body
+    mb.add_box_pq(0.80, 3.30, 0.38, 0.48, Z_FLR + 0.90, Z_FLR + 1.42, "UU_Stainless")  # High riser backsplash + salamander shelf
+    mb.add_box_pq(0.82, 3.28, 0.48, 0.84, Z_FLR + 1.38, Z_FLR + 1.43, "UU_Stainless")
+    # 6 Heavy Cast-Iron Burner Grates + Front Control Panel with 8 Knobs + 2 Oven Doors with Handles!
+    for bi in range(6):
+        bp = 0.98 + bi * 0.39
+        mb.add_box_pq(bp, bp + 0.32, 0.56, 1.14, Z_FLR + 0.90, Z_FLR + 0.95, "UU_DarkBronze")
+    mb.add_box_pq(0.82, 3.28, 1.24, 1.28, Z_FLR + 0.76, Z_FLR + 0.88, "UU_DarkBronze")  # Control bezel
+    for ki in range(8):
+        kw = pq_to_world(0.98 + ki * 0.30, 1.29)
+        mb.add_cyl_world(kw.x, kw.y, Z_FLR + 0.80, Z_FLR + 0.84, 0.025, "UU_BrushedAlum", 8)
+    for op0, op1 in ((0.92, 1.98), (2.12, 3.18)):
+        mb.add_box_pq(op0, op1, 1.24, 1.29, Z_FLR + 0.22, Z_FLR + 0.72, "UU_BrushedAlum")  # Oven door panel
+        mb.add_box_pq(op0 + 0.10, op1 - 0.10, 1.31, 1.35, Z_FLR + 0.64, Z_FLR + 0.68, "UU_Stainless")  # Oven handle
+    # Commercial Baffled Exhaust Hood directly above Range on SOLID wall (p=0.60..3.50, q=0.35..1.42, Z=2.15..2.90)
+    mb.add_box_pq(0.60, 3.50, 0.35, 1.42, Z_FLR + 2.15, Z_FLR + 2.85, "UU_Stainless")
+    mb.add_box_pq(1.45, 2.65, 0.38, 1.05, Z_FLR + 2.85, Z_CLG_CONN - 0.02, "UU_HVACMetal")  # Exhaust duct up to ceiling!
+
+    # (c) Commercial Dishwasher & Low Dish Table under SE Window (p=3.95..6.35, q=0.38..1.20 — stays well below 1.45m window sill!)
+    mb.add_box_pq(3.95, 6.35, 0.38, 1.18, Z_FLR + 0.82, Z_FLR + 0.90, "UU_Stainless")
+    for dp in (4.05, 5.15, 6.25):
+        for dq in (0.46, 1.10):
+            dw = pq_to_world(dp, dq)
+            mb.add_cyl_world(dw.x, dw.y, Z_FLR, Z_FLR + 0.82, 0.028, "UU_BrushedAlum", 8)
+
+    # (d) Low Stainless 3-Compartment Commercial Sink + Arched Pre-Rinse Faucet under NW Courtyard Window (p=1.75..4.85, q=7.95..8.82)!
+    # Window sill is at Z=1.45m; sink top is Z=1.06m -> 100% CLEAR WINDOW VIEW!
+    mb.add_box_pq(1.75, 4.85, 7.95, 8.82, Z_FLR + 0.62, Z_FLR + 0.90, "UU_Stainless")
+    # Recessed dark stainless basin troughs (3 compartments)
+    for sp0 in (2.35, 3.00, 3.65):
+        mb.add_box_pq(sp0, sp0 + 0.56, 8.08, 8.66, Z_FLR + 0.90, Z_FLR + 0.918, "UU_DarkBronze")
+    for sp in (1.85, 3.30, 4.75):
+        for sq in (8.05, 8.72):
+            sw = pq_to_world(sp, sq)
+            mb.add_cyl_world(sw.x, sw.y, Z_FLR, Z_FLR + 0.62, 0.028, "UU_BrushedAlum", 8)
+    # Gooseneck faucet
+    fw_k = pq_to_world(3.30, 8.74)
+    mb.add_cyl_world(fw_k.x, fw_k.y, Z_FLR + 0.90, Z_FLR + 1.28, 0.018, "UU_Stainless", 10)
+    mb.add_box_pq(3.28, 3.32, 8.46, 8.74, Z_FLR + 1.24, Z_FLR + 1.28, "UU_Stainless")
+
+    # (e) Low Stainless Prep Counter under SW Window (p=0.38..1.20, q=1.80..4.80 — stays well below 1.35m window sill!)
+    mb.add_box_pq(0.38, 1.18, 1.80, 4.80, Z_FLR + 0.82, Z_FLR + 0.90, "UU_Stainless")
+    mb.add_box_pq(0.42, 1.14, 1.86, 4.74, Z_FLR + 0.24, Z_FLR + 0.28, "UU_Stainless")
+    for pq_l in (1.92, 3.30, 4.68):
+        for pp_l in (0.46, 1.10):
+            lw2 = pq_to_world(pp_l, pq_l)
+            mb.add_cyl_world(lw2.x, lw2.y, Z_FLR, Z_FLR + 0.82, 0.028, "UU_BrushedAlum", 8)
+
+    # (f) Two Detailed Double-Door Stainless Reach-In Refrigerators strictly on SOLID wall bays (ZERO window blockage!)
+    # Cooler 1: Solid NW corner (p=0.40..1.35, q=7.70..8.82); Cooler 2: Solid NE corner (p=5.15..6.85, q=7.88..8.82)!
+    def add_cooler_pq(p0, p1, q0, q1, face_neg_q=True):
+        mb.add_box_pq(p0, p1, q0, q1, Z_FLR + 0.12, Z_FLR + 2.15, "UU_Stainless")
+        # Top compressor louvered vent panel
+        fq = q0 - 0.025 if face_neg_q else q1 + 0.025
+        fq_a, fq_b = (q0 - 0.03, q0) if face_neg_q else (q1, q1 + 0.03)
+        mb.add_box_pq(p0 + 0.06, p1 - 0.06, fq_a, fq_b, Z_FLR + 1.88, Z_FLR + 2.10, "UU_DarkBronze")
+        # Double door gasket seams + vertical chrome pull handles!
+        pm = 0.5 * (p0 + p1)
+        for da, db, hp in ((p0 + 0.05, pm - 0.02, pm - 0.09), (pm + 0.02, p1 - 0.05, pm + 0.09)):
+            mb.add_box_pq(da, db, fq_a, fq_b, Z_FLR + 0.18, Z_FLR + 1.82, "UU_BrushedAlum")
+            hq_a, hq_b = (q0 - 0.075, q0 - 0.03) if face_neg_q else (q1 + 0.03, q1 + 0.075)
+            mb.add_box_pq(hp - 0.015, hp + 0.015, hq_a, hq_b, Z_FLR + 0.88, Z_FLR + 1.48, "UU_Stainless")
+    add_cooler_pq(5.15, 6.55, 7.92, 8.82, face_neg_q=True)
+    add_cooler_pq(0.42, 1.55, 7.92, 8.82, face_neg_q=True)
 
 
 def build_foyer_admin_re_furniture(mb: MeshBuilder):
@@ -1895,17 +2173,21 @@ def build_foyer_admin_re_furniture(mb: MeshBuilder):
     mb.add_box_uv(7.60, 9.60, 28.80, 29.75, Z_FLR, Z_FLR + 0.44, "UU_ChairBlue")
     mb.add_box_uv(7.60, 9.60, 29.55, 29.80, Z_FLR + 0.44, Z_FLR + 0.84, "UU_ChairBlue")
     _add_table_uv(mb, 8.00, 9.20, 27.60, 28.40, h=0.46, top_mat="UU_OakFurniture")
-    # Gallery art frames mounted cleanly on the SOLID North Foyer wall (v = 30.56, offset 0.02m -> ZERO floating, ZERO overlap!)
-    for au, am in ((6.8, "UU_BannerBlue"), (8.3, "UU_BannerGold"), (9.6, "UU_BannerPlum")):
-        mb.add_box_uv(au - 0.52, au + 0.52, 30.56, 30.60, 1.48, 2.38, "UU_WalnutChancel")
-        mb.add_box_uv(au - 0.44, au + 0.44, 30.53, 30.56, 1.56, 2.30, am)
+    # Gallery art frames shifted cleanly rightward (47 cm clear of Sanctuary doorway casing! INT-2 fix!) with layered matted artwork!
+    for au, m_top, m_bot in ((7.35, "UU_BannerBlue", "UU_BannerGold"),
+                             (8.55, "UU_BannerGold", "UU_BannerPlum"),
+                             (9.75, "UU_BannerPlum", "UU_BannerBlue")):
+        mb.add_box_uv(au - 0.43, au + 0.43, 30.56, 30.60, 1.48, 2.34, "UU_WalnutChancel")
+        mb.add_box_uv(au - 0.37, au + 0.37, 30.53, 30.56, 1.54, 2.28, "UU_MatBoard")
+        mb.add_box_uv(au - 0.28, au + 0.28, 30.50, 30.53, 1.92, 2.20, m_top)
+        mb.add_box_uv(au - 0.28, au + 0.28, 30.50, 30.53, 1.62, 1.90, m_bot)
 
     # 2. Church Administrative Office (u in [10.6..16.4], v in [24.3..30.5])
     _add_table_uv(mb, 11.4, 13.2, 26.4, 27.3, h=0.76)
     _add_chair_uv(mb, 12.3, 27.7, "-v", "UU_ChairBlue")
     _add_table_uv(mb, 14.0, 15.8, 28.4, 29.3, h=0.76)
     _add_chair_uv(mb, 14.9, 27.9, "+v", "UU_ChairBlue")
-    mb.add_box_uv(11.0, 16.0, 29.95, 30.45, Z_FLR, Z_FLR + 1.95, "UU_OakFurniture")  # Filing/bookcase wall
+    mb.add_box_uv(11.0, 16.0, 29.95, 30.45, Z_FLR, Z_FLR + 1.95, "UU_OakFurniture")
 
     # 3. Minister's Study (u in [16.6..21.9], v in [24.3..30.5])
     _add_table_uv(mb, 18.0, 20.2, 27.6, 28.6, h=0.76, top_mat="UU_WalnutChancel")
@@ -1914,59 +2196,148 @@ def build_foyer_admin_re_furniture(mb: MeshBuilder):
     _add_chair_uv(mb, 19.8, 26.4, "+v", "UU_ChairBlue")
     mb.add_box_uv(16.72, 17.15, 25.2, 29.8, Z_FLR, Z_FLR + 2.20, "UU_WalnutChancel")
 
-    # 4. Church Library / Meditation Room (u in [22.1..27.9], v in [24.3..30.5])
+    # 4. Church Library / Meditation Room (INT-6 fix: REAL hollow recessed bookcases + varied individual books + rug + art!)
     lw = uv_to_world(25.0, 27.4)
-    mb.add_cyl_world(lw.x, lw.y, Z_FLR + 0.72, Z_FLR + 0.77, 0.90, "UU_OakFurniture", 16)
-    mb.add_cyl_world(lw.x, lw.y, Z_FLR, Z_FLR + 0.72, 0.08, "UU_DarkBronze", 10)
+    # Warm circular woven meditation rug under reading table (top 14mm above floor -> 0 SAT overlap!)
+    mb.add_cyl_world(lw.x, lw.y, Z_FLR + 0.001, Z_FLR + 0.015, 2.05, "UU_PlayRug", 28)
+    mb.add_cyl_world(lw.x, lw.y, Z_FLR + 0.72, Z_FLR + 0.77, 0.90, "UU_OakFurniture", 20)
+    mb.add_cyl_world(lw.x, lw.y, Z_FLR + 0.015, Z_FLR + 0.72, 0.08, "UU_DarkBronze", 12)
     for k in range(6):
         ang = k * math.pi / 3.0
-        _add_chair_uv(mb, 25.0 + math.cos(ang)*1.25, 27.4 + math.sin(ang)*1.25, "+u", "UU_ChairBlue")
-    # Library Bookcases with colorful book rows!
-    mb.add_box_uv(22.6, 27.4, 29.95, 30.42, Z_FLR, Z_FLR + 2.15, "UU_OakFurniture")
-    for sh_z in (0.55, 0.95, 1.35, 1.75):
-        for bi, bm in enumerate(("UU_BookRed", "UU_BookBlue", "UU_BookGreen", "UU_BookRed", "UU_BookBlue")):
-            mb.add_box_uv(22.9 + bi*0.85, 23.65 + bi*0.85, 29.88, 30.10, Z_FLR + sh_z, Z_FLR + sh_z + 0.28, bm)
+        _add_chair_uv(mb, 25.0 + math.cos(ang)*1.28, 27.4 + math.sin(ang)*1.28, "+u", "UU_ChairBlue", z0=Z_FLR + 0.016)
+    # Hollow Multi-Bay Recessed Oak Bookcase along North Library wall (u=22.45..27.55, v=30.05..30.52, Z_FLR..Z_FLR+2.20)
+    mb.add_box_uv(22.50, 27.50, 30.48, 30.51, Z_FLR + 0.105, Z_FLR + 2.145, "UU_WalnutChancel")  # Back panel strictly inset -> 0 SAT overlap!
+    mb.add_box_uv(22.42, 27.58, 30.00, 30.53, Z_FLR + 2.15, Z_FLR + 2.24, "UU_OakFurniture")     # Crown top
+    mb.add_box_uv(22.45, 27.55, 30.04, 30.52, Z_FLR, Z_FLR + 0.10, "UU_OakFurniture")            # Kick base
+    # 6 Vertical bay stiles creating 5 real recessed bays!
+    for bi in range(6):
+        bu = 22.45 + bi * 1.01
+        mb.add_box_uv(bu, bu + 0.05, 30.04, 30.48, Z_FLR + 0.10, Z_FLR + 2.15, "UU_OakFurniture")
+    # 5 Horizontal shelves + dozens of varied individual multi-colored books sitting inside each bay!
+    book_mats = ["UU_BookRed", "UU_BookBlue", "UU_BookGreen", "UU_BookOchre", "UU_WalnutChancel", "UU_BannerPlum", "UU_MatBoard"]
+    for sh_idx, sh_z in enumerate((0.46, 0.86, 1.26, 1.66)):
+        mb.add_box_uv(22.50, 27.50, 30.05, 30.48, Z_FLR + sh_z - 0.032, Z_FLR + sh_z, "UU_OakFurniture")
+        for bay in range(5):
+            bx = 22.54 + bay * 1.01
+            cur_u = bx + 0.02
+            b_k = 0
+            while cur_u < bx + 0.88:
+                seed = (sh_idx * 37 + bay * 13 + b_k * 7) % 100
+                bw = 0.036 + (seed % 4) * 0.012
+                bh = 0.21 + (seed % 7) * 0.017
+                bd = 0.18 + (seed % 3) * 0.03
+                bm = book_mats[(sh_idx + bay * 2 + b_k) % len(book_mats)]
+                if cur_u + bw < bx + 0.91:
+                    mb.add_box_uv(cur_u, cur_u + bw - 0.004, 30.46 - bd, 30.46, Z_FLR + sh_z, Z_FLR + sh_z + bh, bm)
+                cur_u += bw + 0.005
+                b_k += 1
+    # Framed Meditation Artwork on East Library Wall (u=27.88, v=26.2..28.6) + floor meditation cushions!
+    mb.add_box_uv(27.86, 27.90, 26.60, 28.20, 1.48, 2.38, "UU_WalnutChancel")
+    mb.add_box_uv(27.83, 27.86, 26.68, 28.12, 1.56, 2.30, "UU_MatBoard")
+    mb.add_box_uv(27.80, 27.83, 26.82, 27.98, 1.70, 2.16, "UU_BannerGold")
+    for cu_m, cv_m, cm_m in ((23.1, 25.4, "UU_BannerPlum"), (23.8, 25.1, "UU_BannerBlue"), (26.6, 25.2, "UU_BannerGold")):
+        mw_c = uv_to_world(cu_m, cv_m)
+        mb.add_cyl_world(mw_c.x, mw_c.y, Z_FLR, Z_FLR + 0.14, 0.24, cm_m, 14)
 
-    # 5. Two Multi-Stall ADA Restrooms (u in [28.1..31.1] & [31.3..34.3], v in [24.3..30.5])
+    # 5. Two Multi-Stall ADA Restrooms (INT-5 fix: BOTH stall doors, true recessed porcelain sink basins, sculpted toilets & wainscoting!)
     for ru0 in (28.15, 31.35):
-        # Vanity counter + 2 porcelain sink rims + recessed basins + chrome faucets + mirror (along west wall)
-        mb.add_box_uv(ru0, ru0 + 0.62, 25.4, 27.8, Z_FLR + 0.76, Z_FLR + 0.86, "UU_CounterQuartz")
-        for sv in (26.0, 27.2):
-            sw = uv_to_world(ru0 + 0.34, sv)
-            mb.add_cyl_world(sw.x, sw.y, Z_FLR + 0.86, Z_FLR + 0.895, 0.19, "UU_Porcelain", 14)
-            mb.add_cyl_world(sw.x, sw.y, Z_FLR + 0.895, Z_FLR + 0.905, 0.145, "UU_ScreenDark", 14)
-            # Chrome faucet base + gooseneck spout
-            fw = uv_to_world(ru0 + 0.14, sv)
-            mb.add_cyl_world(fw.x, fw.y, Z_FLR + 0.86, Z_FLR + 1.02, 0.018, "UU_Stainless", 10)
-            mb.add_box_uv(ru0 + 0.14, ru0 + 0.27, sv - 0.015, sv + 0.015, Z_FLR + 0.99, Z_FLR + 1.02, "UU_Stainless")
-        mb.add_box_uv(ru0 + 0.02, ru0 + 0.06, 25.5, 27.7, Z_FLR + 1.08, Z_FLR + 1.98, "UU_Mirror")
-        # 2 Partitioned ADA Toilet Stalls with pilasters, recessed doors, stainless hinges & handles!
-        # Full-height pilasters at left, center, right
-        for pu in (ru0 + 0.05, ru0 + 1.38, ru0 + 2.70):
-            mb.add_box_uv(pu, pu + 0.20, 28.32, 28.42, Z_FLR, Z_FLR + 2.02, "UU_StallPartition")
-        # Overhead stall headrail
-        mb.add_box_uv(ru0 + 0.05, ru0 + 2.90, 28.34, 28.40, Z_FLR + 2.02, Z_FLR + 2.07, "UU_BrushedAlum")
-        # Left stall door (closed, recessed 15mm + chrome handle!)
-        mb.add_box_uv(ru0 + 0.28, ru0 + 1.35, 28.36, 28.41, Z_FLR + 0.26, Z_FLR + 1.96, "UU_StallPartition")
-        mb.add_box_uv(ru0 + 1.20, ru0 + 1.30, 28.32, 28.36, Z_FLR + 0.98, Z_FLR + 1.04, "UU_Stainless")
-        # Right stall door (slightly ajar inward so porcelain toilet is visible!)
-        mb.add_box_uv(ru0 + 1.62, ru0 + 1.67, 28.45, 29.35, Z_FLR + 0.26, Z_FLR + 1.96, "UU_StallPartition")
-        # Center dividing wall between stalls
-        mb.add_box_uv(ru0 + 1.45, ru0 + 1.52, 28.42, 30.45, Z_FLR + 0.25, Z_FLR + 1.95, "UU_StallPartition")
-        for tv in (ru0 + 0.78, ru0 + 2.18):
-            mb.add_box_uv(tv - 0.18, tv + 0.18, 29.85, 30.38, Z_FLR, Z_FLR + 0.44, "UU_Porcelain")
-            mb.add_box_uv(tv - 0.20, tv + 0.20, 30.20, 30.42, Z_FLR + 0.44, Z_FLR + 0.82, "UU_Porcelain")
-            # ADA Stainless Grab Bar on side stall wall
-            mb.add_box_uv(ru0 + 2.84, ru0 + 2.88, 29.35, 30.25, Z_FLR + 0.82, Z_FLR + 0.86, "UU_Stainless")
+        # Glazed Ceramic Tile Wall Wainscoting along East & West walls (Z_FLR..1.35m, offset 14mm -> 0 SAT overlap!)
+        mb.add_box_uv(ru0 + 2.86, ru0 + 2.90, 24.35, 30.45, Z_FLR + 0.12, 1.35, "UU_CeramicTile")
+        mb.add_box_uv(ru0 + 2.85, ru0 + 2.90, 24.35, 30.45, 1.35, 1.40, "UU_DarkBronze")
+        # Vanity Countertop with REAL Recessed Glazed Porcelain Sink Bowls (disjoint quartz deck strips around sunken basins!)
+        # Counter height Z = Z_FLR + 0.78..0.86; bowls recessed down to Z_FLR + 0.68!
+        mb.add_box_uv(ru0, ru0 + 0.16, 25.40, 27.80, Z_FLR + 0.78, Z_FLR + 0.86, "UU_CounterQuartz")  # Back strip
+        mb.add_box_uv(ru0 + 0.52, ru0 + 0.64, 25.40, 27.80, Z_FLR + 0.78, Z_FLR + 0.86, "UU_CounterQuartz")  # Front strip
+        mb.add_box_uv(ru0 + 0.16, ru0 + 0.52, 25.40, 25.80, Z_FLR + 0.78, Z_FLR + 0.86, "UU_CounterQuartz")  # South end
+        mb.add_box_uv(ru0 + 0.16, ru0 + 0.52, 26.20, 27.00, Z_FLR + 0.78, Z_FLR + 0.86, "UU_CounterQuartz")  # Middle bridge
+        mb.add_box_uv(ru0 + 0.16, ru0 + 0.52, 27.40, 27.80, Z_FLR + 0.78, Z_FLR + 0.86, "UU_CounterQuartz")  # North end
+        mb.add_box_uv(ru0 + 0.56, ru0 + 0.64, 25.40, 27.80, Z_FLR + 0.62, Z_FLR + 0.78, "UU_CounterQuartz")  # ADA apron skirt
+        for sv in (26.00, 27.20):
+            # Recessed porcelain sink box walls & bottom strictly below counter top [Z_FLR+0.68..0.85]
+            mb.add_box_uv(ru0 + 0.16, ru0 + 0.52, sv - 0.20, sv + 0.20, Z_FLR + 0.66, Z_FLR + 0.70, "UU_Porcelain")  # Basin bottom
+            mb.add_box_uv(ru0 + 0.16, ru0 + 0.19, sv - 0.20, sv + 0.20, Z_FLR + 0.70, Z_FLR + 0.84, "UU_Porcelain")
+            mb.add_box_uv(ru0 + 0.49, ru0 + 0.52, sv - 0.20, sv + 0.20, Z_FLR + 0.70, Z_FLR + 0.84, "UU_Porcelain")
+            mb.add_box_uv(ru0 + 0.19, ru0 + 0.49, sv - 0.20, sv - 0.17, Z_FLR + 0.70, Z_FLR + 0.84, "UU_Porcelain")
+            mb.add_box_uv(ru0 + 0.19, ru0 + 0.49, sv + 0.17, sv + 0.20, Z_FLR + 0.70, Z_FLR + 0.84, "UU_Porcelain")
+            # Chrome drain strainer inside recessed basin!
+            dw = uv_to_world(ru0 + 0.34, sv)
+            mb.add_cyl_world(dw.x, dw.y, Z_FLR + 0.70, Z_FLR + 0.712, 0.032, "UU_Stainless", 12)
+            # Arched Chrome Faucet + Lever Handle + Soap Dispenser!
+            fw = uv_to_world(ru0 + 0.11, sv)
+            mb.add_cyl_world(fw.x, fw.y, Z_FLR + 0.86, Z_FLR + 1.04, 0.016, "UU_Stainless", 10)
+            mb.add_box_uv(ru0 + 0.11, ru0 + 0.26, sv - 0.014, sv + 0.014, Z_FLR + 1.02, Z_FLR + 1.05, "UU_Stainless")
+            mb.add_cyl_world(uv_to_world(ru0 + 0.25, sv).x, uv_to_world(ru0 + 0.25, sv).y, Z_FLR + 0.98, Z_FLR + 1.03, 0.014, "UU_Stainless", 10)
+            mb.add_box_uv(ru0 + 0.09, ru0 + 0.13, sv + 0.10, sv + 0.18, Z_FLR + 0.86, Z_FLR + 0.98, "UU_Stainless")  # Soap pump
+        mb.add_box_uv(ru0 + 0.02, ru0 + 0.06, 25.45, 27.75, Z_FLR + 1.08, Z_FLR + 2.02, "UU_Mirror")
+        # Wall-mounted stainless paper towel dispenser (south of mirror)
+        mb.add_box_uv(ru0 + 0.02, ru0 + 0.14, 24.85, 25.22, Z_FLR + 1.15, Z_FLR + 1.58, "UU_Stainless")
 
-    # 6. SW Education Wing — Room 101/103 Multi-Purpose Forum Room (u in [0.4..6.7], v in [3.3..14.7])
-    # Documented upright piano, kitchenette, folding room divider, and meeting tables/chairs!
-    # Upright Piano against east partition wall
-    mb.add_box_uv(5.95, 6.62, 5.20, 6.75, Z_FLR, Z_FLR + 1.24, "UU_WalnutChancel")
-    mb.add_box_uv(5.70, 5.95, 5.28, 6.67, Z_FLR + 0.68, Z_FLR + 0.78, "UU_Porcelain")
-    # Small Kitchenette Counter along north wall (v = 14.0..14.68)
-    mb.add_box_uv(1.40, 4.60, 14.02, 14.68, Z_FLR, Z_FLR + 0.90, "UU_OakFurniture", mat_top="UU_CounterQuartz")
-    mb.add_box_uv(1.40, 4.60, 14.30, 14.68, Z_FLR + 1.48, Z_FLR + 2.18, "UU_OakFurniture")
+        # 2 Complete Partitioned ADA Toilet Stalls (BOTH stalls have clear visible doors with hinges & chrome latches!)
+        for pu in (ru0 + 0.05, ru0 + 1.38, ru0 + 2.70):
+            mb.add_box_uv(pu, pu + 0.18, 28.32, 28.42, Z_FLR, Z_FLR + 2.02, "UU_StallPartition")
+        mb.add_box_uv(ru0 + 0.05, ru0 + 2.88, 28.34, 28.40, Z_FLR + 2.02, Z_FLR + 2.07, "UU_BrushedAlum")
+        # Left Stall Door (closed + recessed with chrome latch & hinges)
+        mb.add_box_uv(ru0 + 0.25, ru0 + 1.36, 28.36, 28.40, Z_FLR + 0.26, Z_FLR + 1.96, "UU_StallPartition")
+        mb.add_box_uv(ru0 + 1.20, ru0 + 1.31, 28.32, 28.36, Z_FLR + 0.98, Z_FLR + 1.05, "UU_Stainless")
+        # Right ADA Stall Door (closed + wide horizontal ADA stainless pull bar + hinges + latch! INT-5 fix!)
+        mb.add_box_uv(ru0 + 1.58, ru0 + 2.68, 28.36, 28.40, Z_FLR + 0.26, Z_FLR + 1.96, "UU_StallPartition")
+        mb.add_box_uv(ru0 + 1.66, ru0 + 1.77, 28.32, 28.36, Z_FLR + 0.98, Z_FLR + 1.05, "UU_Stainless")
+        mb.add_box_uv(ru0 + 1.78, ru0 + 2.52, 28.31, 28.35, Z_FLR + 0.88, Z_FLR + 0.92, "UU_Stainless")  # ADA horizontal pull bar
+        for hz in (Z_FLR + 0.50, Z_FLR + 1.70):
+            mb.add_box_uv(ru0 + 0.23, ru0 + 0.27, 28.34, 28.42, hz, hz + 0.09, "UU_Stainless")
+            mb.add_box_uv(ru0 + 2.66, ru0 + 2.70, 28.34, 28.42, hz, hz + 0.09, "UU_Stainless")
+        # Center dividing wall between stalls
+        mb.add_box_uv(ru0 + 1.44, ru0 + 1.50, 28.42, 30.45, Z_FLR + 0.25, Z_FLR + 1.95, "UU_StallPartition")
+        # Sculpted Porcelain Toilets (pedestal + contoured oval bowl + lid + tank + chrome flush lever + TP dispenser!)
+        for tv in (ru0 + 0.78, ru0 + 2.15):
+            tw_t = uv_to_world(tv, 29.96)
+            mb.add_cyl_world(tw_t.x, tw_t.y, Z_FLR, Z_FLR + 0.26, 0.14, "UU_Porcelain", 14, r_top=0.17)      # Pedestal base
+            mb.add_cyl_world(tw_t.x, tw_t.y, Z_FLR + 0.26, Z_FLR + 0.43, 0.19, "UU_Porcelain", 16, r_top=0.20)  # Bowl rim
+            mb.add_cyl_world(tw_t.x, tw_t.y, Z_FLR + 0.43, Z_FLR + 0.46, 0.185, "UU_MatBoard", 16)          # Contoured seat
+            mb.add_box_uv(tv - 0.21, tv + 0.21, 30.18, 30.42, Z_FLR + 0.43, Z_FLR + 0.84, "UU_Porcelain")   # Tank
+            mb.add_box_uv(tv - 0.23, tv + 0.23, 30.16, 30.43, Z_FLR + 0.84, Z_FLR + 0.88, "UU_Porcelain")   # Tank lid
+            mb.add_box_uv(tv - 0.20, tv - 0.12, 30.14, 30.18, Z_FLR + 0.75, Z_FLR + 0.78, "UU_Stainless")   # Flush lever
+        # ADA Stainless Grab Bars + TP Dispenser
+        mb.add_box_uv(ru0 + 2.80, ru0 + 2.84, 29.30, 30.25, Z_FLR + 0.82, Z_FLR + 0.86, "UU_Stainless")
+        mb.add_box_uv(ru0 + 1.65, ru0 + 2.55, 30.40, 30.44, Z_FLR + 0.92, Z_FLR + 0.96, "UU_Stainless")
+        mb.add_box_uv(ru0 + 2.74, ru0 + 2.84, 29.55, 29.82, Z_FLR + 0.55, Z_FLR + 0.72, "UU_Stainless")
+
+    # 6. SW Education Wing — Room 101/103 Multi-Purpose Forum Room (INT-6 fix: detailed upright piano + kitchenette!)
+    # Detailed Upright Piano against east wall (u=5.85..6.62, v=5.20..6.75) with black keys, music rack, pedals & bench!
+    mb.add_box_uv(5.96, 6.62, 5.20, 6.75, Z_FLR, Z_FLR + 1.24, "UU_WalnutChancel")
+    mb.add_box_uv(5.70, 5.98, 5.24, 6.71, Z_FLR + 0.64, Z_FLR + 0.72, "UU_WalnutChancel")
+    mb.add_box_uv(5.71, 5.96, 5.28, 6.67, Z_FLR + 0.72, Z_FLR + 0.77, "UU_Porcelain")
+    for ki in range(18):
+        if ki % 7 in (2, 6): continue
+        kv = 5.34 + ki * 0.072
+        mb.add_box_uv(5.81, 5.95, kv, kv + 0.03, Z_FLR + 0.77, Z_FLR + 0.795, "UU_PianoBlack")
+    mb.add_box_uv(5.92, 5.96, 5.65, 6.30, Z_FLR + 0.90, Z_FLR + 1.15, "UU_MatBoard")  # Sheet music
+    for pv_p in (5.88, 5.98, 6.08):
+        mb.add_box_uv(5.86, 5.98, pv_p - 0.015, pv_p + 0.015, Z_FLR + 0.04, Z_FLR + 0.08, "UU_Brass")
+    mb.add_box_uv(5.12, 5.54, 5.55, 6.40, Z_FLR + 0.44, Z_FLR + 0.50, "UU_WalnutChancel")  # Piano bench
+    for bu in (5.16, 5.50):
+        for bv in (5.60, 6.35):
+            mb.add_box_uv(bu - 0.02, bu + 0.02, bv - 0.02, bv + 0.02, Z_FLR, Z_FLR + 0.44, "UU_WalnutChancel")
+    # Detailed Kitchenette along north wall (v=14.0..14.68): recessed sink, gooseneck faucet, cabinet doors, pulls & microwave!
+    mb.add_box_uv(1.40, 4.60, 14.04, 14.68, Z_FLR, Z_FLR + 0.85, "UU_OakFurniture")
+    mb.add_box_uv(1.40, 2.75, 14.00, 14.68, Z_FLR + 0.85, Z_FLR + 0.90, "UU_CounterQuartz")
+    mb.add_box_uv(3.35, 4.60, 14.00, 14.68, Z_FLR + 0.85, Z_FLR + 0.90, "UU_CounterQuartz")
+    mb.add_box_uv(2.75, 3.35, 14.00, 14.12, Z_FLR + 0.85, Z_FLR + 0.90, "UU_CounterQuartz")
+    mb.add_box_uv(2.75, 3.35, 14.52, 14.68, Z_FLR + 0.85, Z_FLR + 0.90, "UU_CounterQuartz")
+    mb.add_box_uv(2.75, 3.35, 14.12, 14.52, Z_FLR + 0.74, Z_FLR + 0.88, "UU_Stainless")  # Recessed stainless sink bowl
+    fw_k2 = uv_to_world(3.05, 14.58)
+    mb.add_cyl_world(fw_k2.x, fw_k2.y, Z_FLR + 0.90, Z_FLR + 1.16, 0.015, "UU_Stainless", 10)
+    mb.add_box_uv(3.03, 3.07, 14.38, 14.58, Z_FLR + 1.14, Z_FLR + 1.17, "UU_Stainless")
+    # Upper & lower cabinet doors with brushed aluminum pulls + countertop microwave!
+    for di in range(6):
+        du0 = 1.44 + di * 0.52
+        mb.add_box_uv(du0, du0 + 0.48, 14.00, 14.03, Z_FLR + 0.12, Z_FLR + 0.78, "UU_WalnutChancel")
+        mb.add_box_uv(du0 + 0.38, du0 + 0.41, 13.97, 14.00, Z_FLR + 0.58, Z_FLR + 0.72, "UU_BrushedAlum")
+        mb.add_box_uv(du0, du0 + 0.48, 14.28, 14.31, Z_FLR + 1.50, Z_FLR + 2.14, "UU_WalnutChancel")
+        mb.add_box_uv(du0 + 0.38, du0 + 0.41, 14.25, 14.28, Z_FLR + 1.56, Z_FLR + 1.70, "UU_BrushedAlum")
+    mb.add_box_uv(1.40, 4.60, 14.31, 14.68, Z_FLR + 1.48, Z_FLR + 2.18, "UU_OakFurniture")
+    mb.add_box_uv(1.58, 2.18, 14.18, 14.58, Z_FLR + 0.90, Z_FLR + 1.24, "UU_Stainless")   # Countertop microwave
+    mb.add_box_uv(1.62, 2.02, 14.15, 14.18, Z_FLR + 0.94, Z_FLR + 1.20, "UU_ScreenDark")
     # Overhead Folding Acoustic Divider Track (at v = 9.0) + folded accordion stack at east wall
     mb.add_box_uv(0.45, 6.65, 8.95, 9.05, Z_CLG_SW - 0.12, Z_CLG_SW, "UU_DarkBronze")
     mb.add_box_uv(5.85, 6.65, 8.70, 9.30, Z_FLR + 0.04, Z_CLG_SW - 0.12, "UU_AccentSage")
@@ -1979,15 +2350,33 @@ def build_foyer_admin_re_furniture(mb: MeshBuilder):
 
     # 7. Nursery / Early Childhood Room (u in [0.4..6.7], v in [14.9..20.4])
     mb.add_box_uv(1.50, 5.20, 16.00, 19.20, Z_FLR + 0.001, Z_FLR + 0.015, "UU_PlayRug")
-    _add_table_uv(mb, 2.40, 4.20, 16.90, 18.10, h=0.52, top_mat="UU_OakFurniture")
-    mb.add_box_uv(5.80, 6.60, 15.80, 19.60, Z_FLR, Z_FLR + 1.10, "UU_OakFurniture")  # Toy cubbies
+    _add_table_uv(mb, 2.40, 4.20, 16.90, 18.10, h=0.52, top_mat="UU_OakFurniture", z_base=Z_FLR + 0.016)
+    for mu in (2.8, 3.8):
+        _add_chair_uv(mb, mu, 16.55, "+v", "UU_BannerGold", z0=Z_FLR + 0.016)
+        _add_chair_uv(mb, mu, 18.45, "-v", "UU_BannerBlue", z0=Z_FLR + 0.016)
+    mb.add_box_uv(5.95, 6.60, 15.80, 19.60, Z_FLR, Z_FLR + 1.10, "UU_OakFurniture")
+    for ci_n, cm_n in enumerate(("UU_BannerBlue", "UU_BannerGold", "UU_BannerPlum", "UU_BookGreen")):
+        mb.add_box_uv(5.90, 6.30, 16.05 + ci_n * 0.85, 16.70 + ci_n * 0.85, Z_FLR + 0.12, Z_FLR + 0.45, cm_n)
 
-    # 8. RE Classroom 102 (u in [9.7..16.0], v in [3.3..9.4]) & Youth Lounge 104 (v in [9.6..15.1])
-    _add_table_uv(mb, 11.4, 14.2, 5.6, 7.0, h=0.72)
+    # 8. RE Classroom 102 (INT-6 fix: whiteboard+tray, corkboard+notices, storage cabinets, area rug & art!) & Youth Lounge 104
+    mb.add_box_uv(10.8, 14.8, 4.6, 8.0, Z_FLR + 0.001, Z_FLR + 0.014, "UU_PlayRug")
+    _add_table_uv(mb, 11.4, 14.2, 5.6, 7.0, h=0.72, z_base=Z_FLR + 0.015)
     for mu in (11.8, 12.8, 13.8):
-        _add_chair_uv(mb, mu, 5.2, "+v", "UU_ChairBlue")
-        _add_chair_uv(mb, mu, 7.4, "-v", "UU_ChairBlue")
-    mb.add_box_uv(11.0, 14.6, 3.32, 3.36, Z_FLR + 1.05, Z_FLR + 2.25, "UU_Whiteboard")
+        _add_chair_uv(mb, mu, 5.15, "+v", "UU_ChairBlue", z0=Z_FLR + 0.015)
+        _add_chair_uv(mb, mu, 7.45, "-v", "UU_ChairBlue", z0=Z_FLR + 0.015)
+    # Framed Whiteboard + Aluminum Marker Tray on North Wall of Classroom 102 (v=9.36 — directly visible in int_07!)
+    mb.add_box_uv(11.10, 14.50, 9.36, 9.41, Z_FLR + 1.05, Z_FLR + 2.28, "UU_BrushedAlum")
+    mb.add_box_uv(11.16, 14.44, 9.33, 9.36, Z_FLR + 1.11, Z_FLR + 2.22, "UU_Whiteboard")
+    mb.add_box_uv(11.10, 14.50, 9.26, 9.36, Z_FLR + 1.01, Z_FLR + 1.05, "UU_BrushedAlum")  # Marker tray
+    # Low Art Supply Storage Cabinet under North Whiteboard
+    mb.add_box_uv(11.20, 14.40, 8.88, 9.38, Z_FLR, Z_FLR + 0.82, "UU_OakFurniture", mat_top="UU_CounterQuartz")
+    # Cork Bulletin Board with colorful pinned notices on South Wall + Framed Educational Poster on West Wall!
+    mb.add_box_uv(11.20, 14.20, 3.30, 3.35, Z_FLR + 1.15, Z_FLR + 2.15, "UU_OakFurniture")
+    mb.add_box_uv(11.26, 14.14, 3.35, 3.38, Z_FLR + 1.21, Z_FLR + 2.09, "UU_CorkBoard")
+    for ni, nm in enumerate(("UU_MatBoard", "UU_BannerGold", "UU_BannerBlue", "UU_MatBoard")):
+        mb.add_box_uv(11.45 + ni * 0.65, 11.90 + ni * 0.65, 3.38, 3.40, Z_FLR + 1.45, Z_FLR + 1.92, nm)
+    mb.add_box_uv(9.70, 9.74, 7.20, 8.40, Z_FLR + 1.35, Z_FLR + 2.18, "UU_WalnutChancel")
+    mb.add_box_uv(9.74, 9.77, 7.28, 8.32, Z_FLR + 1.43, Z_FLR + 2.10, "UU_BannerGold")
     # Youth Lounge 104 sofas
     mb.add_box_uv(10.6, 13.0, 13.8, 14.7, Z_FLR, Z_FLR + 0.44, "UU_ChairFabric")
     mb.add_box_uv(10.6, 13.0, 14.5, 14.75, Z_FLR + 0.44, Z_FLR + 0.84, "UU_ChairFabric")
@@ -2078,9 +2467,10 @@ def build_lighting(mb_fix: MeshBuilder, col: bpy.types.Collection, root: bpy.typ
         ("Corr_E",    30.5, 22.5, 160.0),
         ("Office",    13.5, 27.4, 210.0),
         ("Minister",  19.2, 27.4, 190.0),
-        ("Library",   25.0, 27.4, 200.0),
-        ("RestroomW", 29.6, 27.0, 150.0),
-        ("RestroomM", 32.8, 27.0, 150.0),
+        ("Library_W", 23.8, 27.4, 210.0),
+        ("Library_E", 26.2, 27.4, 210.0),
+        ("RestroomW", 29.6, 27.0, 190.0),
+        ("RestroomM", 32.8, 27.0, 190.0),
     ]
     for tag, lu, lv, en in flat_lights_conn:
         pw = uv_to_world(lu, lv)
@@ -2151,14 +2541,14 @@ def build_all():
     for mb in (mb_wall, mb_trim, mb_roof, mb_win, mb_fc, mb_part, mb_fs, mb_ffk, mb_far, mb_fix):
         mb.finalize(col, root)
 
-    # Purge any unused datablocks cleanly
+    # Purge any unused datablocks cleanly (ensure 0 fonts, 0 cameras, 0 images!)
     for img in list(bpy.data.images):
         if img.users == 0:
             bpy.data.images.remove(img)
     for cam in list(bpy.data.cameras):
         bpy.data.cameras.remove(cam)
     for ft in list(bpy.data.fonts):
-        if ft.filepath != "<builtin>":
+        if ft.users == 0:
             bpy.data.fonts.remove(ft)
 
     # Save exact asset .blend

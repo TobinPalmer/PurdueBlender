@@ -1,0 +1,63 @@
+{
+  "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+  "asset_sha256": "d08f2b67f3fba615120daac0f43a034993e24d3caac8741f1e3d997331843173",
+  "scene_name": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d"
+  ],
+  "only_target_collection": true,
+  "root_name": "AssetRoot_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "object_count": 63,
+  "mesh_count": 10,
+  "light_count": 52,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_objects": [],
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "material_count": 52,
+  "total_verts": 39326,
+  "total_faces": 29174,
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "all_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      358.165,
+      418.9047
+    ],
+    "y": [
+      708.8118,
+      756.9557
+    ],
+    "z": [
+      0.0,
+      10.385
+    ]
+  },
+  "baseline_bounds": {
+    "x": [
+      360.0464,
+      418.2605
+    ],
+    "y": [
+      710.6449,
+      756.7435
+    ],
+    "z": [
+      0.0,
+      10.39
+    ]
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 632,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
