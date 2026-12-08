@@ -39,24 +39,27 @@
   ],
   "footprint_vertex_digest": "5cdce2173d8701b3c8423c43395b6febadb6056e153759dfb45e3db332c624ba"
  },
- "phase": "building",
- "current_revision": "baseline",
- "current_asset_sha256": "58aa4ae10ced6f0814616b7ad7afc624a72925c2d48c708bab8554771eee0b8b",
- "r01_builder_sha256": "bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19",
+ "phase": "rendering",
+ "current_revision": "r01",
+ "current_asset_sha256": "f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7",
+ "r01_builder_sha256": "7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b",
  "pending_jobs": [
-  "r01 chain A (main lane, queued 17:35 EST after the 17:10 server restart; position 7 of 28 at 18:57, not started): frozen builder build_agricultural_administration_building_second_pass_r01.py, re-frozen 18:58 EST with research answer 2 applied, sha256 bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19 (pin file read when the job starts); build+save, cache copy, 4 fitted reference cameras, review views north/south/east/west/NE/NW/SE",
-  "r01 chain B (main lane, queued 17:35 EST): baseline eye_east/eye_west (baseline job timed out at 3600 s after 11/13 views), then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy (needs r01/build_record.json)"
+  "r01 chain A (main lane, task started 19:59:02 EST after the 19:53 server restart): build done 19:59:49 (asset sha256 f5375efb4b13..., builder 7237d468..., 20 objects, cache copy assets/r01_f5375efb4b13.blend, r01/build_record.json); then 4 fitted reference cameras and review views north/south/east/west/NE/NW/SE",
+  "r01 chain B (main lane, queued 19:59 EST, queue position 1 of 1 at 20:00): baseline eye_east/eye_west, then review views SW/roof/eye_* and 13 close-ups of the r01 cache copy"
  ],
  "builder_dry_runs": [
   "express-lane in-memory builds 14:30 and 14:43 EST: 19 objects, all parented to AssetRoot, z=0 outline = 24-vertex GIS ring (max deviation 1.5e-6 m), min z 0, bounds x -34.480..29.577, y -25.886..16.884, z 0..21.8",
   "express-lane in-memory builds 18:28-18:35 EST (r01 frozen 5a077197, superseded): 20 objects, footprint ring exact, bounds unchanged; inscription orientation checked from exported vertices",
-  "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north"
+  "express-lane in-memory builds 18:54-18:58 EST (research answer 2 builder; probe_build_dryrun, probe_export_tris, chain A --pin --dry with sha bd7c13b3, chain B --dry): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839 (manifest max 16.887), z 0..21.8; check_inscription on the exported vertices: ERECTED (E stem at viewer-left, D bowl at viewer-right, centre z 5.870, 1.60 x 0.30 m) and A.D. 1908. (A foot at viewer-left, final period at viewer-right, centre z 5.560, 1.32 x 0.23 m) read correctly from the north",
+  "express-lane chain A --pin --dry 19:59 EST (r01 re-frozen with the WIP of edef91d1, sha 7237d468): 20 objects, all parented to AssetRoot, errors [], z=0 outline = 24-vertex GIS ring (max deviation 1.47e-6 m), min z 0, bounds x -34.4799..29.5767, y -25.8857..16.8839, z 0..21.8"
  ],
  "research_requests": [
   "REQUEST 2 sent 18:15 EST: (a) north portal/window composition, (b) entablature/architrave datum, (c) modillions 0.30 @ 0.60, (d) pediment width",
   "ANSWER 2 received 18:38 EST (research commits 1bedff0d, 52e50fce): all of (a)-(d) applied in the r01 builder re-frozen 18:58 EST (sha bd7c13b3). One deviation: pediment wing blocks at 15.85 instead of ~15.55 (modeler S03/S09 crops read >= 15.9); research lead asked to re-check (non-blocking)",
   "UPDATE 8441666b received 19:05 EST: wing blocks 15.85 confirmed (S09 15.85-15.90, S03 15.95); V09 camera refit with no horizontal offset (overlay checked by the modeler 19:07 EST)",
-  "NOTE sent 19:12 EST: research camera fits use u = k*x/d + shift; Blender lens shift has the opposite sign (tools/probe_shift_sign.py); agad_chain.py negates unless fit.shift_convention == blender"
+  "NOTE sent 19:12 EST: research camera fits use u = k*x/d + shift; Blender lens shift has the opposite sign (tools/probe_shift_sign.py); agad_chain.py negates unless fit.shift_convention == blender",
+  "REQUEST 3 sent ~19:45 EST: (a) WIN_PAIR width (modeler S07 pixel scale 2.76 +/- 0.05 m; README 2.59 was never rescaled to the 3.32 m F1) and whether NPAIR/SINGLE/BSMT_ARCH_WIDE need the same, (b) V07 refit with control points across E10 (the current fit puts the camera ~6 m south of the portal axis)",
+  "ADDENDUM 3(c) sent 19:52 EST: S03 east hyphen E07 - photo bay spacing 104 px vs model 88.75 px through V03; asks for V03 local-scale check, E07/E03 bay X re-measure, refit if needed"
  ],
  "reviews": [],
  "best_score": null,
@@ -67,8 +70,12 @@
  "final_revision": null,
  "final_asset_sha256": null,
  "blockers": [],
- "updated_at": "2026-12-08T00:15:00Z",
+ "updated_at": "2026-12-08T01:00:41Z",
  "chain_fixes": [
   "19:11 EST agad_chain.py matched(): Blender camera shift = -fit shift (proof: tools/probe_shift_sign.py express job, cache tmp/probe_shift_sign.json); chain A dry rerun (pin bd7c13b3) errors [] with blender_shift_xy recorded"
+ ],
+ "restarts": [
+  "17:10 EST server restart: coordinator committed WIP 4ffc2be0; jobs re-queued 17:35",
+  "19:53 EST server restart cancelled both r01 jobs before chain A started; r01 re-frozen 19:59 EST with the r02 WIP of edef91d1 (pair windows 2.75 m, uneven F2 sills); old frozen sha bd7c13b3 never built"
  ]
 }

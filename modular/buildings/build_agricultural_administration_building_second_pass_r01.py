@@ -430,15 +430,18 @@ def head_arch(F, uc, w, zs, zc, earl=0.36, earr=0.36, top=ARC0, kw=0.42, d0=-0.1
         d0, d1 + 0.03)
 
 
-def lug_sill(F, uc, w, z, ext=0.15, h=0.24):
-    box('stone', F, uc - w / 2 - ext, uc + w / 2 + ext, z - h, z, -0.10, 0.06)
+def lug_sill(F, uc, w, z, ext=0.15, h=0.24, ext2=None):
+    """F2 stone sill; ext/ext2 = projection past the jambs at the u-start / u-end side."""
+    e2 = ext if ext2 is None else ext2
+    box('stone', F, uc - w / 2 - ext, uc + w / 2 + e2, z - h, z, -0.10, 0.06)
 
 
 KIND = {'pair': (2, 0.16), 'npair': (2, 0.12), 'single': (1, 0.0)}
 
 
-def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick'):
-    """Main window: brick cut, glazing, head; floor 1 = flat crossette, floor 2 = segmental arch."""
+def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick', scap=0.25):
+    """Main window: brick cut, glazing, head; floor 1 = flat crossette, floor 2 = segmental arch.
+    scap: F2 sill projection cap (r02: 0.25 short lugs on the north faces, S03/S08; 0.72 on E10, S07)."""
     cols, mull = KIND[kind]
     h = zt - z0
     if floor == 2:
@@ -448,7 +451,7 @@ def window(F, uc, w, kind, z0, zt, floor, earl, earr, wall='brick'):
         hs = zs - z0
         glazing(F, uc, w, z0, zs, zt, cols, mull, rails=((z0 + 0.34 * hs, 0.05), (z0 + 0.72 * hs, 0.065)))
         head_arch(F, uc, w, zs, zt, min(0.36, earl), min(0.36, earr))
-        lug_sill(F, uc, w, z0, ext=min(0.15, max(0.04, min(earl, earr) - 0.02)))
+        lug_sill(F, uc, w, z0, ext=max(0.04, min(scap, earl - 0.02)), ext2=max(0.04, min(scap, earr - 0.02)))
     else:
         cut(wall, F, rp(uc - w / 2, uc + w / 2, z0, zt), -0.50)
         glazing(F, uc, w, z0, zt, None, cols, mull, rails=((z0 + 0.31 * h, 0.05), (z0 + 0.62 * h, 0.065)))
@@ -523,7 +526,7 @@ def pilaster(F, u0, u1, cs=False, ce=False, z0=F1_SILL, z1=CAP0, cap=True):
 # ----------------------------------------------------------------------------------------------
 # Facade layout table (dossier 4.2-4.6 + modeler photo measurements, change_log.md) and face builder
 # ----------------------------------------------------------------------------------------------
-WIDTH = {'pair': 2.59, 'npair': 1.60, 'single': 1.28}
+WIDTH = {'pair': 2.75, 'npair': 1.60, 'single': 1.28}   # r02: pair 2.59 -> 2.75 (S07 pixel scale, change_log)
 CORNER_W = 1.45
 
 
@@ -593,7 +596,7 @@ def facade_specs():
     spec(10, 'y', corner=(True, True),
          pils=[(6.95, 1.0), (1.80, 1.0), (-2.83, 0.7), (-6.82, 0.7), (-11.195, 1.45), (-15.75, 1.0), (-20.25, 1.0)],
          wins=[(y, P) for y in e10], bs=[(y, NN) for y in e10],
-         panels=[(12.6, 1.93), (6.95, 1.93), (1.80, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)])
+         panels=[(12.6, 1.93), (6.95, 1.93), (1.80, 1.93)], occ=[(4.37, 1.47)], blk=[(4.37, 1.62)], f2sill=0.72)
     spec(11, 'x', corner=(True, True), pils=[(22.15, 1.0), (16.65, 1.0)],
          wins=[(x, P) for x in (24.9, 19.4, 13.9)], bs=[(19.4, 'w'), (13.9, 'w')], occ=[(25.35, 0.85)])
     e12 = (-21.8, -17.0, -12.2, -7.4)
@@ -632,8 +635,8 @@ def build_face(s):
         spans = [(u - w / 2, u + w / 2) for u, w, _ in wins] + blk
         z0, zt = s.get('f%dz' % floor, (F1_SILL, F1_HEAD) if floor == 1 else (F2_SILL, F2_HEAD))
         for i, (u, w, k) in enumerate(wins):
-            el, er = ears(F, spans, pr, i, 0.72 if floor == 1 else 0.36)
-            window(F, u, w, k, z0, zt, floor, el, er)
+            el, er = ears(F, spans, pr, i, 0.72 if floor == 1 else 0.80)
+            window(F, u, w, k, z0, zt, floor, el, er, scap=s.get('f2sill', 0.25))
             box('stone', F, u - w / 2, u + w / 2, z0 - 0.03, z0 + 0.02, -0.31, -0.07)
     occ = []
     for c, code in s.get('bs', []):

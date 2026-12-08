@@ -1,10 +1,11 @@
 # AGAD second pass: handoff (Opus modeler 85b3a03a)
 
-Updated 2026-12-07 19:15 EST. Read this file and `status.json` to resume after a restart.
+Updated 2026-12-07 20:02 EST. Read this file and `status.json` to resume after a restart.
 
 ## Where things are
 - **Builder:** `modular/buildings/build_agricultural_administration_building_second_pass.py`.
-- **Frozen r01 copy:** `..._second_pass_r01.py`, sha256 `bd7c13b34135...`, re-frozen 18:58 EST with research answer 2. The full hash is in `status.json` and in the pin file `cache/<id>/tmp/r01_builder.pin`.
+- **Frozen r01 copy:** `..._second_pass_r01.py`, sha256 `7237d4685e75...`, re-frozen 19:59 EST after the 19:53 restart (adds the 2.75 m pair windows and uneven F2 sills of edef91d1). The full hash is in `status.json` and in the pin file `cache/<id>/tmp/r01_builder.pin`.
+  - **r01 is BUILT** (chain A, 19:59:49 EST): asset sha256 `f5375efb4b13...`, `r01/build_record.json`, cache copy `assets/r01_f5375efb4b13.blend`. Never touch `_r01.py` again; new work goes into the main builder as r02.
   - Re-freeze while chain A has not started: copy main to `_r01.py`, write the new sha256 into the pin, then run the express dry runs of chain A (`--pin`) and chain B.
   - Once `r01/chain_A_progress.json` exists, chain A has started. From then on, never touch `_r01.py`; use r02.
 - **Chain driver:** `second_pass/tools/agad_chain.py <rev> A|B [--pin F] [--dry]`, run through `run_blender.py --no-quick --timeout 14400 --wait 43200`.
@@ -21,7 +22,11 @@ Updated 2026-12-07 19:15 EST. Read this file and `status.json` to resume after a
 - **Change log:** `second_pass/change_log.md` (baseline + r01; r01 asset SHA filled after chain A).
 
 ## Queue (main lane)
-- r01 chain A (task 473) and r01 chain B (task 474), re-queued 17:35 EST after the server restart. At 18:57, A was at position 7 of 28 and had not started.
+- r01 chain A (task 1338) started 19:59:02 EST; build done, renders running. r01 chain B (task 1339) queued 19:59, position 1 of 1 at 20:00.
+- If a restart kills them: re-queue only the parts whose outputs are missing. Chain B needs `r01/build_record.json` plus the matching cache copy (both exist now). Chain A would rebuild and re-save; the builder opens the existing asset, so re-check the asset sha afterwards.
+
+## Research requests open
+- Request 3 (~19:45 EST): (a) pair/npair/single/basement-wide widths, (b) V07 refit. Addendum (c) (19:52): S03 E07 bay spacing vs the V03 fit.
 
 ## Decisions in r01 (research answer 2, commits 1bedff0d / 52e50fce)
 - **Global datum:**

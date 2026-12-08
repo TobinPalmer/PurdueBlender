@@ -28,16 +28,20 @@ under each revision and marked "modeler". Overlay and crop images are diagnostic
 ## r01
 
 - **Builder:** `modular/buildings/build_agricultural_administration_building_second_pass.py`. The frozen copy
-  `..._second_pass_r01.py` has sha256 `bd7c13b341353992d4ecf1ef396aa82cb240c0a4a46172f1f6f994384d3dae19`
-  (pin `cache/<id>/tmp/r01_builder.pin`).
-- **Asset sha256:** not yet known. It is filled in from `r01/build_record.json` after chain A.
+  `..._second_pass_r01.py` has sha256 `7237d4685e7545399e8b3c5522fda17a960f067f4e2e7db76778402f732a794b`
+  (pin `cache/<id>/tmp/r01_builder.pin`). It was re-frozen at 19:59 EST, after the 19:53 server restart
+  cancelled the queued r01 jobs before chain A started (see "Re-freeze at 19:59 EST" below). The earlier
+  frozen copy, `bd7c13b34135...`, was never built.
+- **Asset sha256:** `f5375efb4b13574fd677e1ba22b6b50a60b51befa06b2445f218800fab910be7` (843,773 bytes), built
+  by chain A at 19:59:49 EST in 16.6 s (`r01/build_record.json`). Cache copy
+  `cache/<id>/assets/r01_f5375efb4b13.blend`.
 - **Driver:** `second_pass/tools/agad_chain.py r01 A|B`.
   - Part A: build and save, cache copy `assets/r01_<sha12>.blend`, `build_record.json`, matched cameras
     S03/S07/S08/S09, review views N/S/E/W/NE/NW/SE.
   - Part B: SW, roof and eye_* views, plus 13 close-ups.
-- **Dry run of the frozen builder** (express job, `cache/<id>/tmp/dryrun_a2.json`):
-  - 20 objects (19 meshes plus AssetRoot), all parented to AssetRoot, procedural materials only.
-  - Footprint: 24 z = 0 vertices, maximum ring deviation 1.5e-6 m, minimum z 0.
+- **Dry run of the frozen builder** (express job `agad_chain.py r01 A --pin ... --dry`, 19:59 EST, sha 7237d468):
+  - 20 objects (19 meshes plus AssetRoot), all parented to AssetRoot, procedural materials only, errors [].
+  - Footprint: 24 z = 0 vertices, maximum ring deviation 1.47e-6 m, minimum z 0.
   - Bounds: x −34.480..29.577, y −25.886..16.884, z 0..21.80.
 
 ### Changes
@@ -159,12 +163,10 @@ All crops are in `r01/evidence/` (`index.json`).
   - The two cameras disagree, so the ridge follows LiDAR (21.27 m), not the photos.
 - **Interior:** none (exterior-only). Glazing shows blinds and a dark backing plane. Floor slabs are not modelled.
 
-## r02 (in progress; not built yet)
+### Re-freeze at 19:59 EST (chain A had not started)
 
-The changes below are only in the main builder so far. Review findings on r01 will be added before r02 is
-frozen.
-
-### Changes so far
+These changes were first committed as r02 work in progress (edef91d1). The restart cancelled both r01 jobs
+before chain A started, so r01 was re-frozen with them instead of building them later as r02.
 
 - **Paired-window width 2.59 → 2.75 m**, for every `pair` opening on F1 and F2 (`WIDTH['pair']`).
   - The README value (2.59 × 3.07 m, w/h 0.844, from S07) was scaled from the old F1 height of 3.07 m.
