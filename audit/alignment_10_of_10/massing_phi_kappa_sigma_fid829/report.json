@@ -1,0 +1,116 @@
+{
+  "building_id": "massing_phi_kappa_sigma_fid829",
+  "rank": "R182",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_phi_kappa_sigma_fid829.blend",
+  "collection_name": "Asset_massing_phi_kappa_sigma_fid829",
+  "asset_sha256": "c9de1c2dfed0f579543d06e3a084a2bb05d3d5c094141609d628201786056388",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 829,
+    "bldg_abbr": "SOFKS",
+    "address": "234 Littleton Street, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        875.564,
+        912.591
+      ],
+      [
+        -218.6,
+        -178.712
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      894.077,
+      -198.656
+    ],
+    "gis_polygon_centroid_xy_m": [
+      896.372,
+      -200.338
+    ],
+    "gis_area_m2": 643.1,
+    "gis_dominant_heading_deg": -22.678
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_phi_kappa_sigma_fid829.blend",
+    "collection_name": "Asset_massing_phi_kappa_sigma_fid829",
+    "visible_in_master": true,
+    "object_count_in_master": 69
+  },
+  "before_world_xy_centroid_m": [
+    894.077,
+    -198.673
+  ],
+  "after_world_xy_centroid_m": [
+    894.077,
+    -198.673
+  ],
+  "before_world_bounds_m": [
+    [
+      875.564,
+      912.591
+    ],
+    [
+      -218.827,
+      -178.519
+    ],
+    [
+      0.0,
+      10.72
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      875.564,
+      912.591
+    ],
+    [
+      -218.827,
+      -178.519
+    ],
+    [
+      0.0,
+      10.72
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      875.564,
+      912.591
+    ],
+    [
+      -218.827,
+      -178.519
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.017,
+  "model_heading_deg": -22.678,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "z_max_m": 10.72,
+  "ground_elevation_notes": "Exterior limestone water table, Southeast 4-column portico, Northwest Phi Kappa Sigma entry, and side walls sit dead-flush at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 12.0,
+    "nearest_road": "Littleton St E & State St/River Rd N (>12m clear on Esri aerial; campus_site road mesh ends west of Littleton St)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_sigma_chi_fid828",
+        "min_dist_m": 32.1,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_phi_kappa_sigma_fid829/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_phi_kappa_sigma_fid829/ground_elevation_check.png"
+  },
+  "notes": "Updated 4.9 MB 10/10 asset verified cleanly against Purdue GIS FID 829 (SOFKS, 234 Littleton St, confirmed via purdueskulls.com) and Esri World Imagery aerial: exact 13-vertex -22.68 deg L-shaped footprint matches GIS X=[875.564,912.591] to 0.000m and Y=[-218.827,-178.519] vs [-218.600,-178.712] (center err 0.017m, rot_err 0.00 deg, 97.8% slice <=0.30m), flush Z_min=0.0000m, zero road/neighbor overlaps (Sigma Chi 32.1m S). Linked directly in purdue_campus_master.blend; recommend @integrator refresh manifest.json sha256/bounds/object_count."
+}

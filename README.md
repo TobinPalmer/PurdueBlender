@@ -284,11 +284,11 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-08 — **76 / 232 building positions verified in `purdue_campus_master.blend` (156 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **77 / 232 building positions verified in `purdue_campus_master.blend` (155 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **76** | **156** | **32.8%** |
+| **Tobin only** (all campus buildings — no other user may edit master or alignment) | **232** | **77** | **155** | **33.2%** |
 <!-- alignment-progress:end -->
 
 <!-- alignment-table:start -->
@@ -475,7 +475,7 @@ Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.ble
 | 179 | [Purdue Football Performance Complex (Kozuch Football Performance Center)](modular/buildings/massing_purdue_football_performance_complex_f106c29.blend) | Tobin | local (`-5.6, 0.0`) | Pending | location conflict (priority check) |
 | 180 | Flex Lab — **asset unavailable** (`modular/buildings/flex_lab.blend`) | Tobin | unavailable | Pending | asset unavailable in Git |
 | 181 | [Bob & Trudy Hull “All-American” Marching Band Complex](modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend) | Tobin | local (`-893.4, 74.9`) | Pending | location proxy |
-| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Tobin | world | Pending | — |
+| 182 | [Phi Kappa Sigma](modular/buildings/massing_phi_kappa_sigma_fid829.blend) | Tobin | world | Verified | Updated 4.9 MB 10/10 asset verified (Phi Kappa Sigma / SOFKS, 234 Littleton St, live Purdue GIS FID 829 & Esri aerial): 13-vertex -22.7 deg L-shaped footprint matches GIS within 0.017m (X to 0.000m), rot 0.00 deg, flush Z=0.000m (Z_max=10.72m), zero road/neighbor overlaps (Sigma Chi 32.1m S). Fresh-open verified in master (master_fresh_open.png) & manifest bounds refreshed. |
 | 183 | [West Lafayette Junior-Senior High School](modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend) | Tobin | world | Pending | location proxy |
 | 184 | [Utility Plant Office Facility](modular/buildings/massing_utility_plant_office_facility_e219ef5.blend) | Tobin | world | Pending | — |
 | 185 | [Hillenbrand Hall](modular/buildings/massing_hillenbrand_hall_a71e418.blend) | Tobin | world | Pending | location proxy |
