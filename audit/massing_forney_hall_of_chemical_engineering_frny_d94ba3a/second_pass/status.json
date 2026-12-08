@@ -3,9 +3,9 @@
   "rank": 14,
   "agent_conversation_id": "84b45220-dcde-41a1-b050-857cb5494761",
   "mode": "exterior_and_interior",
-  "phase": "building",
-  "current_revision": "r02",
-  "current_asset_sha256": "0e37e9837da717f0706d3d85c9e1763e9a1b8994a6a1d7852d6b5206cd09cec5",
+  "phase": "in_review",
+  "current_revision": "r03",
+  "current_asset_sha256": "0d0d7fcd447e02a223dcb2a8644dd774cc8abda419ed5f7e8cbb069239712b26",
   "reviews": [
     {
       "review": "review_r01",
@@ -31,6 +31,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r03 chain re-queued 02:17Z (task-2871) after the server restart killed the 01:33Z queue entry before it started: builder frozen as _r03.py (sha256 ddcaa2a3...c799; research answers 7 and 8, G014/G140 from I06/I07/I08, QC polish eca00ccf/9f7dfee8). Asset on disk is still r02 until the chain finishes.",
-  "updated_at": "2026-12-08T02:18:00Z"
+  "notes": "r03 built 02:16:55Z by chain task-2871 (2542 s): asset sha256 0d0d7fcd447e..., 2,423,651 bytes; fresh_open ok (576 objects / 569 meshes); official 13 views + 44 extra views + comparisons in r03/. Builder _r03.py sha256 ddcaa2a3...c799 (research answers 7 and 8, G014/G140 from I06/I07/I08, QC polish eca00ccf/9f7dfee8). r02 was superseded unreviewed. Next: fresh primary review of r03 (review_r03/).",
+  "updated_at": "2026-12-08T03:20:00Z"
 }
