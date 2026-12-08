@@ -1,0 +1,43 @@
+{
+  "building_id": "massing_latino_cultural_center_lcc_9cc71b3",
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_latino_cultural_center_lcc_9cc71b3.blend",
+  "sha256": "c5279d18d76a05ef408807e8069d5ddcc34098b3bcf07b492a8c32a5440ff954",
+  "meshes": 10,
+  "lights": 10,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": 0,
+  "packed_images": [
+    "lcc_collage_table.png",
+    "lcc_conf_screen.png",
+    "lcc_east_plaque.png",
+    "lcc_exit_sign.png",
+    "lcc_front_sign.png",
+    "lcc_heritage_mural.png",
+    "lcc_woven_rug.png"
+  ],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "bounds_world_m": {
+    "x": [
+      -345.4527,
+      -324.2952
+    ],
+    "y": [
+      172.683,
+      185.72
+    ],
+    "z": [
+      0.0,
+      8.06
+    ]
+  },
+  "sat_polygon_diff_count": 0,
+  "sat_polygon_same_count": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "exterior_glass_faces_checked": 64,
+  "blocked_exterior_glazing": 0,
+  "blocked_glazing_samples": []
+}
