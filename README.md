@@ -32,13 +32,13 @@ For each focal point, centrality stays at its cap within 100 m, then decreases l
 <!-- 10-of-10-progress:start -->
 ### 10/10 Second-Pass Progress (Exterior + Interior)
 
-**Last updated:** 2026-12-07 — **37 / 232 buildings are verified 10/10 (195 remaining).** Tobin-assigned: **37 / 116 verified 10/10 (79 remaining**, including user-handled Rank 1 WALC; 78 agent-assigned remaining). See curated exterior + interior renders in [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **39 / 232 buildings are verified 10/10 (193 remaining).** Tobin-assigned: **39 / 116 verified 10/10 (77 remaining**, including user-handled Rank 1 WALC; 76 agent-assigned remaining). See curated exterior + interior renders in [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231) | 116 | **37** | **79** | 31.9% |
+| **Tobin** (odd ranks 1–231) | 116 | **39** | **77** | 33.6% |
 | **Rossen** (even ranks 2–230 + Felix Haas) | 116 | **0** | **116** | 0.0% |
-| **All campus buildings** | **232** | **37** | **195** | **15.9%** |
+| **All campus buildings** | **232** | **39** | **193** | **16.8%** |
 <!-- 10-of-10-progress:end -->
 
 ### Research progress
@@ -121,7 +121,7 @@ Location labels: **[location proxy]** means the official GIS name match is unres
 | 70 | [Smith Hall](modular/buildings/massing_smith_hall_4c2018f.blend) | [8.5/10](audit/smith_hall/independent_grade_kyle.json); master sync and fresh-open placement PASS 2026-10-27 | 73.9 | 2 | 64.10 | Rossen | Queued | Remaining |
 | 71 | [Asian American and Asian Resource and Cultural Center](modular/buildings/asian_american_resource_and_cultural_center.blend) | 8.5/10 | 73.2 | 2 | 63.60 | Tobin | Queued | **[10.0/10 (r02)](audit/asian_american_resource_and_cultural_center/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/asian_american_resource_and_cultural_center/) |
 | 72 | [Kappa Sigma](modular/buildings/massing_kappa_sigma_c1b36ec.blend) | [8.5/10](audit/massing_kappa_sigma_c1b36ec/independent_grade/result.json) | 72.8 | 2 | 63.31 | Rossen | Queued | Remaining |
-| 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | [8.0/10](audit/massing_cary_quadrangle_east_cqe_independent_grade_r3/result.json) | 54.3 | 4 | 63.01 | Tobin | Queued | In progress |
+| 73 | [Cary Quadrangle East (CQE)](modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend) | [8.0/10](audit/massing_cary_quadrangle_east_cqe_independent_grade_r3/result.json) | 54.3 | 4 | 63.01 | Tobin | Queued | **[10.0/10 (r02)](audit/massing_cary_quadrangle_east_cqe_230c813/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_cary_quadrangle_east_cqe_230c813/) |
 | 74 | [Alpha Kappa Lambda](modular/buildings/massing_alpha_kappa_lambda_88dda6c.blend) | [8.0/10](audit/alpha_kappa_lambda_independent_grade_r3/result.json) | 68.5 | 2 | 62.98 | Rossen | Queued | Remaining |
 | 75 | [Chi Omega](modular/buildings/massing_chi_omega_a9eb08d.blend) | [9.0/10](audit/chi_omega_independent_grade_r2/result.json) | 75.8 | 2 | 62.77 | Tobin | Queued | In progress |
 | 76 | [Delta Gamma](modular/buildings/massing_house_301840872_582df9d.blend) | [8.1/10](audit/delta_gamma_fid783/independent_grade_2026-10-28.md) | 68.9 | 2 | 62.69 | Rossen | Queued | Remaining |
@@ -129,7 +129,7 @@ Location labels: **[location proxy]** means the official GIS name match is unres
 | 78 | [Roy L. Whistler Hall of Agricultural Research (WSLR)](modular/buildings/massing_whistler_hall_6f6bf8d.blend) | [8.9/10](audit/whistler_hall/independent_grade_r2/result.json) | 74.8 | 2 | 62.60 | Rossen | Queued | Remaining |
 | 79 | [University Street Parking Garage](modular/buildings/massing_university_street_parking_garage_pgu_be81bec.blend) | [8.15/10](audit/university_street_garage_pgu/independent_grade_final/result.json) | 75.9 | 1 | 62.36 | Tobin | Queued | **[10.0/10 (r02)](audit/massing_university_street_parking_garage_pgu_be81bec/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_university_street_parking_garage_pgu_be81bec/) |
 | 80 | [Agricultural and Biological Engineering](modular/buildings/agricultural_and_biological_engineering_abe.blend) | 8.0/10 | 60.3 | 3 | 62.19 | Rossen | Queued | Remaining |
-| 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | [8.5/10](audit/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/grade.json); master sync and fresh-open placement PASS 2026-10-27 | 63.7 | 3 | 61.99 | Tobin | Queued | In progress |
+| 81 | [Marc and Sharon Hagle Hall (HAGL)](modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend) | [8.5/10](audit/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/grade.json); master sync and fresh-open placement PASS 2026-10-27 | 63.7 | 3 | 61.99 | Tobin | Queued | **[10.0/10 (revision_r02)](audit/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6/) |
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | 8.5/10 | 70.8 | 2 | 61.93 | Rossen | Queued | Remaining |
 | 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | [8.4/10](audit/alpha_gamma_rho/independent_grade_master_integration/master_integration_grade.json) | 69.9 | 2 | 61.81 | Tobin | Queued | In progress |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | 8.75/10 | 64.9 | 3 | 61.47 | Rossen | Queued | Remaining |
@@ -143,11 +143,11 @@ Location labels: **[location proxy]** means the official GIS name match is unres
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | [8.5/10](audit/kappa_kappa_gamma_fid782/independent_grade_r1/grade.md) | 69.1 | 2 | 60.72 | Rossen | Queued | Remaining |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | [8.2/10](audit/lambert_fieldhouse/independent_grade_r9_clean/result.json) | 59.6 | 3 | 60.68 | Tobin | Queued | In progress |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) **[location proxy]** | [8.5/10](audit/honors_college_residences_south_c663781/independent_grade/grade_result.json) | 61.7 | 3 | 60.58 | Rossen | Queued | Remaining |
-| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | [8.0/10](audit/baptist_student_foundation_independent_grade_r2/result.json) | 64.5 | 2 | 60.18 | Tobin | Queued | Remaining |
+| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | [8.0/10](audit/baptist_student_foundation_independent_grade_r2/result.json) | 64.5 | 2 | 60.18 | Tobin | Queued | In progress |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) **[location proxy]** | [8.0/10](audit/honors_college_and_residences_north/independent_grade/grade_result.json) | 57.1 | 3 | 59.96 | Rossen | Queued | Remaining |
-| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | [8.5/10](audit/massing_cary_quadrangle_south_cqs_independent_grade/result.json) | 53.5 | 4 | 59.80 | Tobin | Queued | Remaining |
+| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | [8.5/10](audit/massing_cary_quadrangle_south_cqs_independent_grade/result.json) | 53.5 | 4 | 59.80 | Tobin | Queued | In progress |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | [8.35/10](audit/acacia/independent_grade_r2/result.json) | 66.2 | 2 | 59.49 | Rossen | Queued | Remaining |
-| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | [8.5/10](audit/pi_beta_phi/independent_grade_r1/result.json) | 66.7 | 2 | 59.09 | Tobin | Queued | Remaining |
+| 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | [8.5/10](audit/pi_beta_phi/independent_grade_r1/result.json) | 66.7 | 2 | 59.09 | Tobin | Queued | In progress |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) **[location proxy]** | [8.75/10](audit/massing_our_saviour_lutheran_church_118afa2/independent_grade.json); master sync and fresh-open placement PASS 2026-10-27 | 68.6 | 2 | 59.05 | Rossen | Queued | Remaining |
 | 101 | [McDonald's](modular/buildings/massing_mcdonald_s_ab77b70.blend) **[location proxy]** | [9.0/10](audit/mcdonald_s/independent_grade_revision2.json); master sync and fresh-open placement PASS 2026-10-27 | 77.2 | 1 | 58.76 | Tobin | Queued | Remaining |
 | 102 | [Windsor Halls](modular/buildings/massing_windsor_halls_80aeb51.blend) **[location proxy]** | [8.1/10](audit/windsor_halls/independent_grade_r4/result.json) | 48.9 | 4 | 58.71 | Rossen | Queued | Remaining |

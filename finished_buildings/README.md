@@ -42,3 +42,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | University Street Parking Garage (PGU, 201 N. University St) | `massing_university_street_parking_garage_pgu_be81bec` | `revision_r02` | 8 |
 | Alpha Xi Delta — Alpha Eta Chapter House (519 N. University St) | `massing_house_301841248_fe939c7` | `revision_r02` | 8 |
 | Franklin Levering Cary Quadrangle East (CQE) | `massing_cary_quadrangle_east_cqe_230c813` | `revision_r02` | 8 |
+| Marc and Sharon Hagle Hall (HAGL, 1091 3rd St.) | `massing_marc_and_sharon_hagle_hall_hagl_071ffd6` | `revision_r02` | 8 |

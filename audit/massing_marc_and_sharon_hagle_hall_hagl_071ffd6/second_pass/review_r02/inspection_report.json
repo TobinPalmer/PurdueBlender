@@ -1,0 +1,198 @@
+{
+  "building_id": "massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+  "asset_sha256": "97bedff3b4ccbf7afa0cc9bf5647c20c992efb3c822156859a3c42f2f340bf96",
+  "scene_name": "Building_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "scene_match": true,
+  "collection_name": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "root_name": "AssetRoot_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "object_count": 54,
+  "mesh_count": 9,
+  "empty_count": 1,
+  "camera_count": 0,
+  "stray_objects": [],
+  "total_verts": 78528,
+  "total_faces": 56735,
+  "material_count": 57,
+  "lights": {
+    "count": 44,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 260.0,
+    "max_energy": 1600.0
+  },
+  "packed_images": [
+    {
+      "name": "HAGL_Atrium_Mural_Tex",
+      "size": [
+        1024,
+        1600
+      ]
+    },
+    {
+      "name": "HAGL_Drumhead_Tex",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "HAGL_Screen_UI_Tex",
+      "size": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -451.0702,
+      -416.206
+    ],
+    "y": [
+      -50.7057,
+      -19.8207
+    ],
+    "z": [
+      -0.38,
+      19.34
+    ],
+    "dx": 34.8642,
+    "dy": 30.8849,
+    "dz": 19.72
+  },
+  "baseline_bounds": {
+    "file": "massing_marc_and_sharon_hagle_hall_hagl_071ffd6_baseline.blend",
+    "x": [
+      -451.5719,
+      -416.1238
+    ],
+    "y": [
+      -50.7448,
+      -19.3621
+    ],
+    "z": [
+      0.0,
+      15.1
+    ]
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 356,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "HAGL_Sign_MainEntrance",
+      "verts": 1192,
+      "faces": 866,
+      "materials": 1,
+      "bounds_z": [
+        4.28,
+        4.569
+      ]
+    },
+    {
+      "name": "HAGL_Sign_CastagnaAtrium",
+      "verts": 13476,
+      "faces": 9995,
+      "materials": 1,
+      "bounds_z": [
+        5.766,
+        6.4
+      ]
+    },
+    {
+      "name": "HAGL_Exterior_Shell",
+      "verts": 2582,
+      "faces": 2903,
+      "materials": 9,
+      "bounds_z": [
+        -0.38,
+        16.54
+      ]
+    },
+    {
+      "name": "HAGL_Exterior_Glazing_Mullions",
+      "verts": 7766,
+      "faces": 6176,
+      "materials": 8,
+      "bounds_z": [
+        0.04,
+        16.5
+      ]
+    },
+    {
+      "name": "HAGL_Roof_Canopy_Penthouse",
+      "verts": 950,
+      "faces": 586,
+      "materials": 8,
+      "bounds_z": [
+        3.535,
+        19.34
+      ]
+    },
+    {
+      "name": "HAGL_Interior_Architecture",
+      "verts": 7654,
+      "faces": 5638,
+      "materials": 21,
+      "bounds_z": [
+        0.004,
+        15.638
+      ]
+    },
+    {
+      "name": "HAGL_Stairs_Railings",
+      "verts": 6052,
+      "faces": 4116,
+      "materials": 6,
+      "bounds_z": [
+        -0.24,
+        13.038
+      ]
+    },
+    {
+      "name": "HAGL_Interior_Furniture_Instruments",
+      "verts": 36910,
+      "faces": 25083,
+      "materials": 30,
+      "bounds_z": [
+        0.008,
+        15.45
+      ]
+    },
+    {
+      "name": "HAGL_Worlds_Largest_Drum",
+      "verts": 1946,
+      "faces": 1372,
+      "materials": 7,
+      "bounds_z": [
+        -0.006,
+        3.435
+      ]
+    }
+  ]
+}
