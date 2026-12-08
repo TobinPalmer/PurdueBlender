@@ -396,6 +396,7 @@ int_views = [
     ("int_11_f3_dormer_suite",       (13.20, 5.10, 8.95), (21.50, 3.30, 8.85), 21.0),
     ("int_12_f3_west_lounge",        (8.50, 10.80, 9.05), (2.20, 17.50, 8.85), 20.0),
     ("int_13_f3_archives",           (16.80, 10.20, 8.85),(13.40, 15.80, 8.60),21.0),
+    ("int_14_f3_community_bath",     (15.20, 18.90, 8.85),(15.00, 25.80, 8.65),20.0),
 ]
 for name, eye, tgt, lens in int_views:
     if ONLY_SET and name not in ONLY_SET:

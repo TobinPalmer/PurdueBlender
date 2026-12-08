@@ -1367,10 +1367,10 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     add_colonial_window(g_trim, g_glass, "U", 0.00, WALL_T, 7.30, 0.70, 8.45, 10.25, arched=False, keystone=False, out_dir=-1)
     add_colonial_window(g_trim, g_glass, "U", 0.00, WALL_T, 9.50, 0.70, 8.45, 10.25, arched=False, keystone=False, out_dir=-1)
 
-    # North Triangular Brick Gable Wall (v = 22.445..22.785, u = 3.65..13.40) with 2 symmetric 3F attic windows
+    # North Triangular Brick Gable Wall (v = 22.445..22.785, clipped cleanly at u <= 12.36 West of NE wing & 3F Bath!)
     g_shell.add_extrude_v([(3.65, Z_EAVE), (6.40, Z_EAVE), (6.40, gable_z(6.40))], 22.785 - WALL_T, 22.785,
                           "CO_Brick", n_mat="CO_Brick", s_mat="CO_PlasterWall")
-    g_shell.add_extrude_v([(10.40, Z_EAVE), (13.40, Z_EAVE), (10.40, gable_z(10.40))], 22.785 - WALL_T, 22.785,
+    g_shell.add_extrude_v([(10.40, Z_EAVE), (12.36, Z_EAVE), (12.36, gable_z(12.36)), (10.40, gable_z(10.40))], 22.785 - WALL_T, 22.785,
                           "CO_Brick", n_mat="CO_Brick", s_mat="CO_PlasterWall")
     g_shell.add_box(6.40, 10.40, 22.785 - WALL_T, 22.785, Z_EAVE, 8.55, "CO_Brick", {"S": "CO_PlasterWall"})
     g_shell.add_box(7.50, 9.30, 22.785 - WALL_T, 22.785, 8.55, 10.15, "CO_Brick", {"S": "CO_PlasterWall"})
@@ -1386,7 +1386,7 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     w_poly_cl = [(5.00, 9.633), (8.40, Z_MN_RIDGE), (8.40, Z_MN_RIDGE - rt), (5.00, 9.633 - rt)]
     # East slope: across NE flat roof (v=7.45..22.45), stop cleanly at u=11.55 (Z_top=9.932, Z_bot=9.692 > Z_3_CLG_NE=9.60!) -> ZERO 3F slate stripe!
     e_poly_north      = [(8.40, Z_MN_RIDGE), (11.55, 9.932), (11.55, 9.932 - rt), (8.40, Z_MN_RIDGE - rt)]
-    e_poly_north_over = [(8.40, Z_MN_RIDGE), (12.65, 8.62),  (12.65, 8.62 - rt),  (8.40, Z_MN_RIDGE - rt)]
+    e_poly_north_over = [(8.40, Z_MN_RIDGE), (12.34, 8.986), (12.34, 8.986 - rt), (8.40, Z_MN_RIDGE - rt)]
     e_poly_top        = [(8.40, Z_MN_RIDGE), (9.65, 12.20),  (9.65, 12.20 - rt),  (8.40, Z_MN_RIDGE - rt)]
     # Clean valley-clipped East slope South of SE ridge (v = -0.20..4.68) & North of SE ridge (v = 4.68..9.35)
     # Triangular valley infill wedges on Main East roof plane strictly OUTSIDE SE roof volume!
@@ -1420,11 +1420,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_extrude_v(e_poly_top,        -0.20,  7.45, "CO_SlateRoof", side_mat="CO_SlateRoof")
     add_mn_e_valley_tri(9.60, 13.50, -0.20, 4.68)  # South half of Main East slope cleanly mitered along valley!
     add_mn_e_valley_tri(9.60, 11.55,  7.45, 4.68)  # North half meets NE flat roof & SE slope cleanly at v=7.45 (ZERO white gap!)
-    g_roof.add_extrude_v(e_poly_tip, 22.52, 22.98, "CO_SlateRoof", side_mat="CO_SlateRoof")
-    # Crisp white raking bargeboard / fascia trim on South & North gables (single continuous chevron -> zero ridge seam!)
-    mn_rake = [(3.25, 7.56), (u_mr, Z_MN_RIDGE + 0.06), (13.55, 7.56), (13.55, 7.36), (u_mr, Z_MN_RIDGE - 0.14), (3.25, 7.36)]
-    for rv0, rv1 in ((-0.28, -0.06), (22.84, 23.06)):
-        g_trim.add_extrude_v(mn_rake, rv0, rv1, "CO_WhiteTrim")
+    # Crisp white raking bargeboard / fascia trim on South (full) & North (clipped cleanly at u=12.35 West of NE wing/3F Bath!)
+    mn_rake_s = [(3.25, 7.56), (u_mr, Z_MN_RIDGE + 0.06), (13.55, 7.56), (13.55, 7.36), (u_mr, Z_MN_RIDGE - 0.14), (3.25, 7.36)]
+    mn_rake_n = [(3.25, 7.56), (u_mr, Z_MN_RIDGE + 0.06), (12.35, 9.03), (12.35, 8.83), (u_mr, Z_MN_RIDGE - 0.14), (3.25, 7.36)]
+    g_trim.add_extrude_v(mn_rake_s, -0.28, -0.06, "CO_WhiteTrim")
+    g_trim.add_extrude_v(mn_rake_n, 22.84, 23.06, "CO_WhiteTrim")
     # Ridge cap along main N-S ridge
     g_roof.add_box(u_mr - 0.12, u_mr + 0.12, -0.20, 22.98, Z_MN_RIDGE - 0.04, Z_MN_RIDGE + 0.08, "CO_SlateRoof")
 
