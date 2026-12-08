@@ -1,0 +1,112 @@
+[
+  {
+    "file": "sv_01_sw_corner_hero.jpg",
+    "panoid": "CeqyGFCRKsrKOn5qDL2XIA",
+    "date": "2023-09",
+    "lat": 40.42445924534722,
+    "lon": -86.91032198235743,
+    "yaw": 34.6,
+    "pitch": 10,
+    "desc": "SW corner hero: Grant St & State St tower + gable vestibule"
+  },
+  {
+    "file": "sv_02_west_grant_south.jpg",
+    "panoid": "11UvcOX8EMp8eaLSIDAdCA",
+    "date": "2017-07",
+    "lat": 40.42488231922431,
+    "lon": -86.9104732388372,
+    "yaw": 56.1,
+    "pitch": 8,
+    "desc": "West Grant St facade looking NE"
+  },
+  {
+    "file": "sv_03_west_grant_north.jpg",
+    "panoid": "fmD8rUdvRz6NocsHGbmqtA",
+    "date": "2025-08",
+    "lat": 40.42550710228182,
+    "lon": -86.91032419997356,
+    "yaw": 132.1,
+    "pitch": 8,
+    "desc": "West Grant St facade looking SE"
+  },
+  {
+    "file": "sv_04_nw_corner_tower.jpg",
+    "panoid": "PfWnhxzdQSLXpnvyy2xR7Q",
+    "date": "2023-07",
+    "lat": 40.425908858156895,
+    "lon": -86.91033154104687,
+    "yaw": 145.7,
+    "pitch": 10,
+    "desc": "NW corner tower: Grant St & North St"
+  },
+  {
+    "file": "sv_05_north_facade_w.jpg",
+    "panoid": "Za1fGNS29WQq7D6NuBpgRA",
+    "date": "2023-07",
+    "lat": 40.42578770010568,
+    "lon": -86.90990048050611,
+    "yaw": 152.1,
+    "pitch": 8,
+    "desc": "North facade along W North St (west half)"
+  },
+  {
+    "file": "sv_06_north_facade_e.jpg",
+    "panoid": "KCVAB1a7ir9MzJJKqYr59Q",
+    "date": "2023-07",
+    "lat": 40.42578187314186,
+    "lon": -86.90942246297759,
+    "yaw": 197.8,
+    "pitch": 8,
+    "desc": "North facade & NE corner along W North St"
+  },
+  {
+    "file": "sv_07_ne_corner.jpg",
+    "panoid": "cS71uDz-IZQtyFNoKAuQZQ",
+    "date": "2023-07",
+    "lat": 40.42577558193882,
+    "lon": -86.90906113639711,
+    "yaw": 220.3,
+    "pitch": 8,
+    "desc": "NE corner oblique"
+  },
+  {
+    "file": "sv_08_south_entry_main.jpg",
+    "panoid": "4Km7Gxpi_2PDc1AeEHjBZw",
+    "date": "2015-07",
+    "lat": 40.42453687200052,
+    "lon": -86.90978975154297,
+    "yaw": 7.3,
+    "pitch": 8,
+    "desc": "South facade main ENTER/EXIT vehicular portal"
+  },
+  {
+    "file": "sv_09_se_corner_tower.jpg",
+    "panoid": "onFyocz-qQJeHX8LQ-Pg9g",
+    "date": "2018-08",
+    "lat": 40.42450535818937,
+    "lon": -86.90916689639357,
+    "yaw": 330.5,
+    "pitch": 10,
+    "desc": "SE corner stair tower & East/South oblique"
+  },
+  {
+    "file": "sv_10_east_facade_s.jpg",
+    "panoid": "vvXMw7DlGL8Y-xWhOxQkkw",
+    "date": "2018-08",
+    "lat": 40.42497062952692,
+    "lon": -86.90915282566264,
+    "yaw": 308.4,
+    "pitch": 8,
+    "desc": "East facade south half"
+  },
+  {
+    "file": "sv_11_east_facade_n.jpg",
+    "panoid": "iCSxnu1nuvdKS00RO6WHxA",
+    "date": "2018-08",
+    "lat": 40.42551601982261,
+    "lon": -86.90916077868499,
+    "yaw": 225.5,
+    "pitch": 8,
+    "desc": "East facade north half"
+  }
+]
