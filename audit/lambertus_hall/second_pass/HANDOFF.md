@@ -3,6 +3,13 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
+## PAUSED 2026-12-08 03:18Z (user pause via coordinator)
+
+- **Exact resume point:** r02 primary review not finished (reviewer `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`, told to pause; resume it by send_message; no `review_r02/result.json` yet; its partial files are in `review_r02/` and `cache/lambertus_hall/review_r02/`). Asset is still r02 (sha 74f6708a050b…).
+- **Jobs to re-queue:** test-c (task-2522 was still queued, position 17/30, and was killed before it started; nothing was built or rendered). Re-queue with: `Copy-Item modular\buildings\build_lambertus_hall_second_pass.py modular\buildings\build_lambertus_hall_second_pass_r03c.py` (the copy currently exists, untracked, identical to commit 4f73fbed), then `run_blender.py --building lambertus_hall --timeout 7200 --wait 36000 --log <cache>\logs\r03test_c\chain.log --tail 30 -- --python audit/lambertus_hall/second_pass/tools/chain.py -- <cache>\logs\r03test_c\steps.json`.
+- Builder (r03 WIP with the north lobby rebuild) committed in 4f73fbed; tool drafts and change_log text in `cache/lambertus_hall/drafts/` (not in git; cache).
+- Then continue the plan below (Current ~02:40Z): r02 result → commit → research requests → fold findings → tools from drafts → official r03 build via `run_rev.ps1 -Rev r03 -ExtraSamples 16` → fresh r03 reviewer.
+
 ## Current 2026-12-08 ~02:40Z (r02 in review; r03 north lobby rebuild committed as WIP)
 
 - **Server restart ~02:19Z** stopped the r02 reviewer; resumed by send_message at ~02:25Z (same conversation `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`; it re-runs its killed Blender job). Asset still r02 (sha 74f6708a050b…); untouched until the review returns.
