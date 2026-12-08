@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **51 / 232 buildings verified 10/10 (181 remaining).** Tobin: **51 / 116** (65 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **52 / 232 buildings verified 10/10 (180 remaining).** Tobin: **52 / 116** (64 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **51** | **65** | 44.0% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **52** | **64** | 44.8% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **51** | **181** | **22.0%** |
+| **All campus buildings** | **232** | **52** | **180** | **22.4%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -131,7 +131,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Rossen | Remaining |
 | 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_baptist_student_foundation_c3d8114/) |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Rossen | Remaining |
-| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | In progress |
+| 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | **[10.0/10 (r02)](audit/massing_cary_quadrangle_south_cqs_7ee2283/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_cary_quadrangle_south_cqs_7ee2283/) |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Rossen | Remaining |
 | 99 | [Pi Beta Phi](modular/buildings/massing_house_301838781_891384f.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301838781_891384f/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301838781_891384f/) |
 | 100 | [Our Saviour Lutheran Church](modular/buildings/massing_our_saviour_lutheran_church_118afa2.blend) | Rossen | Remaining |
@@ -157,7 +157,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | Remaining |
 | 121 | [FUSE](modular/buildings/massing_fuse_39cf4b5.blend) | Tobin | In progress |
 | 122 | [Cary Quadrangle West (CQW)](modular/buildings/massing_cary_quadrangle_west_cqw_3d47a7d.blend) | Rossen | Remaining |
-| 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | Remaining |
+| 123 | [Wiley Hall](modular/buildings/wiley_hall.blend) | Tobin | In progress |
 | 124 | [Von’s Shops](modular/buildings/massing_von_s_d207e41.blend) | Rossen | Remaining |
 | 125 | [Hi Vine](modular/buildings/massing_hi_vine_dbdf0c5.blend) | Tobin | Remaining |
 | 126 | [Kappa Alpha Theta](modular/buildings/massing_house_301840865_cbf7de2.blend) | Rossen | Remaining |

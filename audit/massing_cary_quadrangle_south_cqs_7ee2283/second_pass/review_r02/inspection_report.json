@@ -1,0 +1,66 @@
+{
+  "asset_id": "massing_cary_quadrangle_south_cqs_7ee2283",
+  "asset_sha256": "09241dfad8bd41c117554e95f57e20a69fcb23b346de0a37e4772b57fcae470f",
+  "scene_name": "Building_massing_cary_quadrangle_south_cqs_7ee2283",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 165,
+  "mesh_objects": 15,
+  "light_objects": 149,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 66,
+  "packed_images": [
+    "CQS_Art_Campus_Tex",
+    "CQS_Art_Towers_Tex",
+    "CQS_Crest_Stone_Tex",
+    "CQS_KS_Menu_Tex",
+    "CQS_Lobby_Plaque_Tex",
+    "CQS_Rug_Medallion_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 449322,
+  "total_faces": 336201,
+  "bounds_min": [
+    -447.5782,
+    477.2347,
+    0.0
+  ],
+  "bounds_max": [
+    -277.6022,
+    525.7931,
+    22.1
+  ],
+  "dimensions": [
+    169.976,
+    48.558,
+    22.1
+  ],
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 874,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "mesh_names": [
+    "CQS_Ext_Int_Glazing",
+    "CQS_Ext_Limestone_Trim_Towers",
+    "CQS_Ext_Masonry_Walls",
+    "CQS_Ext_Roofs_Dormers",
+    "CQS_Ext_Terrace_Steps",
+    "CQS_Ext_Windows_Doors_Metal",
+    "CQS_Int_Artwork_Plaques",
+    "CQS_Int_Floors_Slabs",
+    "CQS_Int_KnightSpot_Kitchen",
+    "CQS_Int_Lobby_Heritage_Oriel",
+    "CQS_Int_Luminaires",
+    "CQS_Int_Partitions_Ceilings",
+    "CQS_Int_Restrooms",
+    "CQS_Int_Stairwells",
+    "CQS_Int_Suites_Furniture"
+  ]
+}
