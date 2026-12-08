@@ -1,0 +1,247 @@
+{
+  "building_id": "massing_first_street_towers_central_fstc_929924d",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_first_street_towers_central_fstc_929924d.blend",
+  "asset_sha256": "5ceef37dc6f056887f77a81713c8a60390cb5d93fe584df7f00ab4264b10d90c",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T13:15:00Z",
+  "score": 7.6,
+  "exterior_score": 8.7,
+  "interior_score": 6.5,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 8.8,
+    "exterior_facade_fenestration_and_details": 8.3,
+    "exterior_materials_and_neutral_daylight": 9.4,
+    "interior_spatial_completeness_and_enclosure": 5.8,
+    "interior_architectural_detail_and_furnishings": 6.2,
+    "interior_native_lighting_and_ceilings": 7.5,
+    "technical_gates_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/massing_first_street_towers_central_fstc_929924d/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/massing_first_street_towers_central_fstc_929924d/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/massing_first_street_towers_central_fstc_929924d/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 286,
+      "meshes": 12,
+      "lights": 273,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "bad_visible_lights": 0,
+      "verts": 215232,
+      "faces": 156322,
+      "materials": 56,
+      "packed_images": 2,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "cross_obj_same_mat_sat_overlaps_4mm": 0,
+      "cross_obj_same_mat_sat_overlaps_6mm": 0,
+      "protruding_interior_verts": 0,
+      "interior_verts_checked": 150428,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 1732
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_south_elev.png",
+    "revision_r01/renders_exterior/ext_02_north_elev.png",
+    "revision_r01/renders_exterior/ext_03_east_elev.png",
+    "revision_r01/renders_exterior/ext_04_west_elev.png",
+    "revision_r01/renders_exterior/ext_05_hero_sw.png",
+    "revision_r01/renders_exterior/ext_06_hero_se.png",
+    "revision_r01/renders_exterior/ext_07_hero_ne.png",
+    "revision_r01/renders_exterior/ext_08_hero_nw.png",
+    "revision_r01/renders_exterior/ext_09_entrance_closeup.png",
+    "revision_r01/renders_exterior/ext_10_rooftop_mech.png",
+    "revision_r01/renders_exterior/ext_11_roof_ortho.png",
+    "revision_r01/renders_interior/int_01_f1_lobby_desk_mailroom.png",
+    "revision_r01/renders_interior/int_02_f1_fireside_lounge.png",
+    "revision_r01/renders_interior/int_03_f1_multipurpose_room.png",
+    "revision_r01/renders_interior/int_04_f1_community_kitchen.png",
+    "revision_r01/renders_interior/int_05_f1_ada_restroom.png",
+    "revision_r01/renders_interior/int_06_f2_student_suite_bath.png",
+    "revision_r01/renders_interior/int_07_f2_corridor_fire_door.png",
+    "revision_r01/renders_interior/int_08_f2_glazed_floor_lounge.png",
+    "revision_r01/renders_interior/int_09_f1_cutaway_plan.png",
+    "revision_r01/renders_interior/int_10_f2_cutaway_plan.png",
+    "review_r01/renders/ext_01_entrance_canopy_signage_oblique.png",
+    "review_r01/renders/ext_02_sw_corner_lounge_curtainwall.png",
+    "review_r01/renders/ext_03_rooftop_penthouse_rtus_parapet.png",
+    "review_r01/renders/ext_04_east_wing_facade_closeup.png",
+    "review_r01/renders/ext_05_north_courtyard_eyelevel.png",
+    "review_r01/renders/ext_06_nw_hero_three_quarter.png",
+    "review_r01/renders/int_01_f1_lobby_desk_mailroom.png",
+    "review_r01/renders/int_02_f1_fireside_lounge.png",
+    "review_r01/renders/int_03_f1_multipurpose_room.png",
+    "review_r01/renders/int_04_f1_community_kitchen_cafe.png",
+    "review_r01/renders/int_05_f1_music_practice_room.png",
+    "review_r01/renders/int_06_f1_laundry_room.png",
+    "review_r01/renders/int_07_f1_fitness_studio.png",
+    "review_r01/renders/int_08_f1_game_room_wing.png",
+    "review_r01/renders/int_09_f1_ada_restroom.png",
+    "review_r01/renders/int_10_f3_student_suite_and_bath.png",
+    "review_r01/renders/int_11_f3_nw_wing_corridor_suites.png",
+    "review_r01/renders/int_12_f3_glazed_lounge_corridor_railing.png",
+    "review_r01/renders/int_13_f2_fire_stairwell.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "area": "interior",
+      "title": "Unenclosed student suites and open shower alcoves exposed to corridors and F1 public rooms",
+      "evidence": [
+        "review_r01/renders/int_11_f3_nw_wing_corridor_suites.png",
+        "review_r01/renders/int_08_f1_game_room_wing.png",
+        "revision_r01/renders_interior/int_09_f1_cutaway_plan.png",
+        "revision_r01/renders_interior/int_10_f2_cutaway_plan.png"
+      ],
+      "detail": "Across all 6 floors (F1 ADA suites and F2-F6 NW, NE, West, and East wing junctions), multiple student bedrooms, beds, desks, and tiled shower alcoves lack corridor enclosure walls and entry doors, leaving beds and showers wide open directly to hallways and F1 public spaces (East Game Room and West Computer Lab).",
+      "action": "Add complete floor-to-ceiling corridor partition walls and framed entry doors (with lever handles on both sides and numbered room plates) enclosing every student suite and private bathroom on Floors 1-6, and separate F1 ADA suites from the East Game Room and West Computer Lab with proper corridors and doors."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "interior",
+      "title": "Exposed exterior Purdue red brick and limestone plinth inside F1 fitness studio",
+      "evidence": [
+        "review_r01/renders/int_07_f1_fitness_studio.png"
+      ],
+      "detail": "At the interior corner pier adjacent to the East glazed corner bay (u~64.8, v~16.5), a full-height vertical strip of exterior red-brown brick and limestone plinth pokes directly into the finished interior room, violating the zero-exposed-exterior-brick-indoors standard.",
+      "action": "Line all interior-facing corner piers, column returns, and window jambs (East fitness room, West cafe/kitchen, and all upper corner bays) cleanly with interior drywall and baseboard trim so zero exterior brick or limestone plinth is visible indoors."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "area": "interior",
+      "title": "Pitch-black unlit enclosed fire stairwells",
+      "evidence": [
+        "review_r01/renders/int_13_f2_fire_stairwell.png"
+      ],
+      "detail": "The enclosed West and East fire stairwells lack interior ceiling/wall luminaires and native Cycles AREA lights, rendering near pitch-black inside despite exterior north windows.",
+      "action": "Add physical stairwell landing light fixtures paired with invisible native Cycles AREA lights on every floor landing in both fire stairwells, and brighten stairwell wall/riser finishes so treads, stringers, guardrails, and vision-glass fire doors are clearly illuminated."
+    },
+    {
+      "id": "INT-4",
+      "severity": "major",
+      "area": "interior",
+      "title": "Missing en-suite bathroom doors, partition seam gap, and absence of interior baseboards/doorway casings",
+      "evidence": [
+        "review_r01/renders/int_10_f3_student_suite_and_bath.png",
+        "revision_r01/renders_interior/int_06_f2_student_suite_bath.png",
+        "review_r01/renders/int_01_f1_lobby_desk_mailroom.png",
+        "review_r01/renders/int_02_f1_fireside_lounge.png"
+      ],
+      "detail": "Student en-suite bathrooms have raw untrimmed drywall cutouts with no doors or frames looking directly at toilets/vanities; a visible full-height dark vertical gap separates the bathroom wall from the suite demising wall behind the wardrobe in int_10; and interior baseboards and cased-opening trim are absent across F1 and F2-F6.",
+      "action": "Install framed bathroom doors with lever handles on every en-suite bath, close all vertical partition wall junctions tightly, and add continuous baseboards and cased-opening trim throughout corridors, suites, and ground-floor community rooms."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Broken RTU fan tops, missing East/West penthouse louver slats, and flat frameless penthouse door",
+      "evidence": [
+        "review_r01/renders/ext_03_rooftop_penthouse_rtus_parapet.png",
+        "revision_r01/renders_exterior/ext_10_rooftop_mech.png"
+      ],
+      "detail": "All 4 rooftop RTUs have 8 floating radial rectangular tabs with no cylindrical fan shroud ring, grille, motor hub, or angled fan blades. The mechanical penthouse has louver slats only on the South wall while its East and West walls show solid dark-brown flat panels, and the South penthouse door is a flat grey rectangle with no frame, lever handle, or threshold.",
+      "action": "Model proper cylindrical fan shrouds, recessed wells, central motor hubs, angled fan blades, and protective grilles on all 4 RTUs; add angled horizontal louver slats inside framed housings on the penthouse East and West walls; and give the penthouse access door a recessed metal frame, lever handle, and threshold."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "area": "exterior",
+      "title": "Public restroom toilet stalls exposed through clear street-level North courtyard windows",
+      "evidence": [
+        "review_r01/renders/ext_05_north_courtyard_eyelevel.png",
+        "review_r01/renders/int_09_f1_ada_restroom.png",
+        "revision_r01/renders_interior/int_05_f1_ada_restroom.png"
+      ],
+      "detail": "Ground-floor ADA Men's and Women's restrooms along the North courtyard wall (u~43.5..52.0) feature full-height clear transparent exterior glazing with white toilet stall dividers pressed directly against the glass, visible from outside at eye level.",
+      "action": "Replace clear glazing on F1 ADA restroom exterior windows with realistic frosted/acid-etched translucent privacy glass (or raise to frosted clerestory windows) and keep toilet stall partitions cleanly offset from window reveals."
+    },
+    {
+      "id": "INT-5",
+      "severity": "major",
+      "area": "interior",
+      "title": "Opaque-slab entrance vestibule and raw unframed cutout behind F1 reception desk",
+      "evidence": [
+        "review_r01/renders/int_01_f1_lobby_desk_mailroom.png"
+      ],
+      "detail": "The F1 main entrance vestibule consists of two solid opaque dark-brown slabs jutting into the lobby with no glazed side partitions, no inner vestibule doors, and no soffit/ceiling. Behind the reception desk (u~31.1), a raw unframed rectangular cutout looks into the Fireside Lounge.",
+      "action": "Build a proper dark-bronze-and-glass entrance vestibule with glazed side walls, inner double glass doors with pulls, walk-off mat, and enclosed vestibule ceiling; either close the wall cleanly behind the reception desk or frame it properly as a trimmed interior glazing window."
+    },
+    {
+      "id": "INT-6",
+      "severity": "major",
+      "area": "interior",
+      "title": "Illogical glass guardrails blocking flat floor in F2-F6 central lounges",
+      "evidence": [
+        "review_r01/renders/int_12_f3_glazed_lounge_corridor_railing.png",
+        "revision_r01/renders_interior/int_07_f2_corridor_fire_door.png",
+        "revision_r01/renders_interior/int_10_f2_cutaway_plan.png"
+      ],
+      "detail": "On Floors 2-6, glass balustrades with raised curbs cut across a continuous flat floor slab between the elevator lobby/corridor and the central glazed lounge (there is no double-height void), obstructing circulation from the elevators and colliding visually with the lounge study table.",
+      "action": "Remove the spurious guardrails and curbs across the flat corridor-to-lounge floor on Floors 2-6, using clean architectural portal columns/soffit framing and clear circulation paths between the elevator lobby and lounge."
+    },
+    {
+      "id": "INT-7",
+      "severity": "major",
+      "area": "interior",
+      "title": "Placeholder furniture quality, piano overlapping window, and missing bathroom/kitchen/laundry detail",
+      "evidence": [
+        "review_r01/renders/int_03_f1_multipurpose_room.png",
+        "review_r01/renders/int_04_f1_community_kitchen_cafe.png",
+        "review_r01/renders/int_05_f1_music_practice_room.png",
+        "review_r01/renders/int_06_f1_laundry_room.png",
+        "review_r01/renders/int_07_f1_fitness_studio.png",
+        "review_r01/renders/int_08_f1_game_room_wing.png",
+        "review_r01/renders/int_09_f1_ada_restroom.png",
+        "review_r01/renders/int_10_f3_student_suite_and_bath.png",
+        "review_r01/renders/int_12_f3_glazed_lounge_corridor_railing.png"
+      ],
+      "detail": "Multiple rooms rely on overly crude placeholder geometry: F1 fitness treadmills are solid grey L-blocks (no belts, rails, uprights, or consoles) and no stationary bikes are present; F1 game table is a flat green plank on 4 sticks; F1 upright piano overlaps the exterior north window while the solid East wall is empty; F1 kitchen range hood floats with no ceiling duct, fridge has no freezer/fridge split, and island/upper kitchenettes lack cabinet seams, drawers, pulls, and toe-kicks; F1 laundry machines read as plain grey boxes; ADA restroom mirror is dull matte grey and lacks paper-towel/soap/trash fixtures; potted plants are 3 mint-green spheres on a stick; conference/cafe/desk chairs are sharp 90-degree two-slab blocks (desk chairs lack 5-star caster bases); multipurpose podium is a flat-topped box; student beds have flat rigid slab throws/pillows; and corridor brass room plates have no numbers.",
+      "action": "Upgrade hero furnishings across F1 and F2-F6: model detailed treadmills (belts, uprights, handrails, consoles) + stationary bikes + padded weight bench; a real pool/ping-pong table with rails/pockets/net and lounge seating; relocate the upright piano to the solid East wall with music stand; connect the kitchen range hood to the ceiling and detail fridge/island/upper kitchenettes with door seams, pulls, toe-kicks, and stools; add circular glass drum doors & control panels on front-load washers/dryers; make restroom mirrors genuinely reflective with frames plus soap/towel/trash fixtures; replace 3-sphere blob plants with multi-leaf foliage; refine chairs (beveled cushions, 5-star desk chair bases), slanted lectern podium, draped bedding/pillows, and engraved/textured room number plates."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "minor",
+      "area": "exterior",
+      "title": "Main entrance arched canopy lacks structural tie-rods, brackets, and clean pier integration",
+      "evidence": [
+        "review_r01/renders/ext_01_entrance_canopy_signage_oblique.png",
+        "revision_r01/renders_exterior/ext_09_entrance_closeup.png"
+      ],
+      "detail": "The cantilevered dark-bronze arched canopy projects beyond the flanking brick piers as a thin bare ribbon with a thin bar cutting across the transom glass and no structural wall brackets or tension tie-rods.",
+      "action": "Refine the South entrance canopy with crisp masonry tie-in brackets, diagonal upper steel tie-rods anchored cleanly to the limestone frieze/piers, finished canopy soffit with recessed entry downlights, and clean alignment to the vestibule transom."
+    }
+  ],
+  "uncertainties": [
+    "Exact interior partition layout of upper-floor micro-lounges/clusters in First Street Towers Central is inferred from Purdue University Residences program descriptions rather than confidential floor-plan blueprints, though full room enclosure, bathroom doors, corridor privacy, and architectural realism are mandatory regardless of cluster variation."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "zero_font_objects": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_protruding_interior_verts": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
