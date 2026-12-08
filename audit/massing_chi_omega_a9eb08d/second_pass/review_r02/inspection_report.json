@@ -1,0 +1,128 @@
+{
+  "asset_path": "modular/buildings/massing_chi_omega_a9eb08d.blend",
+  "asset_sha256": "84e56c8eeb7473120dd97c8be5dcf5389e3ef1ffa45698921603363656abd6e4",
+  "scene": "Building_massing_chi_omega_a9eb08d",
+  "collection": "Asset_massing_chi_omega_a9eb08d",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_massing_chi_omega_a9eb08d",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 54,
+  "mesh_count": 6,
+  "light_count": 47,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 83574,
+  "total_faces": 68189,
+  "bounds_min": [
+    -337.1366,
+    113.5554,
+    -0.25
+  ],
+  "bounds_max": [
+    -310.7339,
+    144.4857,
+    15.02
+  ],
+  "size_m": [
+    26.4027,
+    30.9303,
+    15.27
+  ],
+  "materials_count": 57,
+  "packed_images": [
+    "CO_Art_ChiOmegaCrest",
+    "CO_Art_GeorgianFloral",
+    "CO_Art_WabashLandscape"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "non_ground_diff_mat_coplanar_total": 1,
+  "non_ground_diff_mat_coplanar_top": {
+    "CO_ArchitecturalTrim:CO_WhiteTrim vs CO_InteriorStructure:CO_PlasterWall": 1
+  },
+  "coplanar_samples": [
+    {
+      "a": "CO_ArchitecturalTrim:CO_WhiteTrim",
+      "b": "CO_InteriorStructure:CO_PlasterWall",
+      "area_m2": 0.0084,
+      "delta_mm": 2.01,
+      "normal": [
+        -0.002,
+        -1.0,
+        0.0
+      ],
+      "uvz": [
+        18.95,
+        0.34,
+        5.04
+      ]
+    }
+  ],
+  "glazing_checked": 166,
+  "blocked_glazing_count": 4,
+  "blocked_glazing_sample": [
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 0.914,
+      "uvz": [
+        15.1,
+        27.53,
+        8.68
+      ],
+      "hit_dist": 0.165
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 0.914,
+      "uvz": [
+        15.1,
+        27.54,
+        8.68
+      ],
+      "hit_dist": 0.169
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 0.955,
+      "uvz": [
+        12.55,
+        26.2,
+        8.6
+      ],
+      "hit_dist": 0.156
+    },
+    {
+      "obj": "CO_Glazing",
+      "mat": "CO_Glass",
+      "area": 0.955,
+      "uvz": [
+        12.55,
+        26.2,
+        8.6
+      ],
+      "hit_dist": 0.152
+    }
+  ]
+}

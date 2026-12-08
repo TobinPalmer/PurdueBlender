@@ -1,0 +1,37 @@
+{
+  "asset_id": "massing_chi_omega_a9eb08d",
+  "asset_path": "modular\\buildings\\massing_chi_omega_a9eb08d.blend",
+  "sha256": "84e56c8eeb7473120dd97c8be5dcf5389e3ef1ffa45698921603363656abd6e4",
+  "scene": "Building_massing_chi_omega_a9eb08d",
+  "collection": "Asset_massing_chi_omega_a9eb08d",
+  "object_count": 54,
+  "mesh_count": 6,
+  "total_verts": 83574,
+  "total_faces": 68189,
+  "light_count": 47,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "materialless_meshes": [],
+  "material_count": 57,
+  "packed_images": [
+    "CO_Art_ChiOmegaCrest",
+    "CO_Art_GeorgianFloral",
+    "CO_Art_WabashLandscape"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_world_m": {
+    "min": [
+      -337.1366,
+      113.5554,
+      -0.25
+    ],
+    "max": [
+      -310.7339,
+      144.4857,
+      15.02
+    ]
+  },
+  "sat_coplanar_count_ge_0_01": 0,
+  "sat_overlaps": []
+}

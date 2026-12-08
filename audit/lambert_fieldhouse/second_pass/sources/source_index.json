@@ -1,0 +1,200 @@
+{
+  "building_id": "lambert_fieldhouse",
+  "building_name": "Ward L. Lambert Fieldhouse and Gymnasium (LAMB)",
+  "address": "800 W Stadium Avenue, West Lafayette, IN 47907",
+  "gis_feature_id": 261,
+  "generated_on": "2026-12-07",
+  "source_count": 19,
+  "sources": [
+    {
+      "file": "indiana_current_ortho_lamb.jpg",
+      "bytes": 129122,
+      "sha256": "aba14e304d61b80826879acce6215e5c45fb6d39849bfb0fd63a414f0bd7923f",
+      "provider": "Indiana GIO DynamicWebMercator Indiana_Current_Imagery (6-in leaf-off aerial)",
+      "source_date": "2023-2025",
+      "retrieved_date": "2026-12-07",
+      "role": "Overhead roof & plan verification: E-W standing-seam metal pitched gable Fieldhouse roof w/ 6 ridge vents, flat N/S perimeter strips w/ 3 S mechanical units, and South Headhouse flat roof w/ 4 parallel N-S skylight monitors",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer"
+    },
+    {
+      "file": "sv_01_south_front_ctr.jpg",
+      "bytes": 158042,
+      "sha256": "6a7bad8f24d8b1ed3145244b0cba8c912f7de421579c69df02d9911ca6cb92fa",
+      "provider": "Google Street View pano T4kdWoAcgWfC0UFyY_-BHQ yaw=0.1 pitch=12 fov=88",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "South Front Portal (800 W Stadium Ave)",
+      "url": "https://www.google.com/maps/@40.431332,-86.915942"
+    },
+    {
+      "file": "sv_02_south_front_w.jpg",
+      "bytes": 157688,
+      "sha256": "dfa74b691659b703d50f7de2f248fd068056d75663ca84518fb02aab6be6e261",
+      "provider": "Google Street View pano jPo95vWU7GmD2nohAUdmzw yaw=25.0 pitch=12 fov=86",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "South-West Front Oblique (W Stadium Ave)",
+      "url": "https://www.google.com/maps/@40.431344,-86.916321"
+    },
+    {
+      "file": "sv_03_south_front_e.jpg",
+      "bytes": 161519,
+      "sha256": "b4edb769b71ea9d920ee00470cee8108fdfdcc20f8f705abeef9766921a25224",
+      "provider": "Google Street View pano CXuqSxt61GOVfvgF8WfgoA yaw=328.4 pitch=12 fov=86",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "South-East Front Oblique (W Stadium Ave)",
+      "url": "https://www.google.com/maps/@40.431338,-86.915455"
+    },
+    {
+      "file": "sv_04_sw_corner_univ.jpg",
+      "bytes": 161343,
+      "sha256": "6cf95252dc5037fc9e21453cd00e0532a759d7a3c009b5ba19d62be80ec18a4e",
+      "provider": "Google Street View pano WmY5teJz4bn6XuTcIshwyQ yaw=40.3 pitch=12 fov=84",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "SW Corner Oblique (W Stadium & N University)",
+      "url": "https://www.google.com/maps/@40.431621,-86.916684"
+    },
+    {
+      "file": "sv_05_west_south_wing.jpg",
+      "bytes": 128707,
+      "sha256": "2e67e28d21bfb72f0a0d7d085e6a62ff4a352e03cdd8319a29f2f1f867cf25c6",
+      "provider": "Google Street View pano F8uvv_iifyuCb-KqSqMI6Q yaw=86.0 pitch=12 fov=86",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "West Facade South Headhouse (N University St)",
+      "url": "https://www.google.com/maps/@40.431993,-86.916697"
+    },
+    {
+      "file": "sv_06_west_mid_fh.jpg",
+      "bytes": 141905,
+      "sha256": "54ea17105f667d9a5b4ff5f46abc187d9bc1b81764f6288757ae53698ff891b3",
+      "provider": "Google Street View pano 2z2PQ45QsQtUilIObIXbpg yaw=89.0 pitch=14 fov=86",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "West Facade Fieldhouse Wing (N University St)",
+      "url": "https://www.google.com/maps/@40.432293,-86.916697"
+    },
+    {
+      "file": "sv_07_west_north_corner.jpg",
+      "bytes": 145254,
+      "sha256": "b9034e63fbebd3e89fcd7eb21ef433ff3fc077823d789209e2ae1eb57f9e0dd4",
+      "provider": "Google Street View pano _XZ_5vmQS2b_cCCi6OcLnw yaw=122.2 pitch=14 fov=84",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "NW Corner Oblique (N University St)",
+      "url": "https://www.google.com/maps/@40.432642,-86.916709"
+    },
+    {
+      "file": "sv_08_nw_north_side.jpg",
+      "bytes": 122794,
+      "sha256": "a499223d9994e92b352a34744ae7019f209c0c274b571f7d3f85c115d184df6c",
+      "provider": "Google Street View pano T_bRolL9gSSz-iVnwEofjQ yaw=122.3 pitch=14 fov=84",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "North-West Fieldhouse Roof & North Wall",
+      "url": "https://www.google.com/maps/@40.432820,-86.916770"
+    },
+    {
+      "file": "sv_09_north_center.jpg",
+      "bytes": 168883,
+      "sha256": "9571383dda9e72a95878bc6bc5d9361a7f47853e60c917af58fec80a7e0bc193",
+      "provider": "Google Street View pano mWJvXwUSbec9uq27uaGuGA yaw=225.3 pitch=14 fov=88",
+      "source_date": "2025-08",
+      "retrieved_date": "2026-12-07",
+      "role": "North Fieldhouse Facade Center",
+      "url": "https://www.google.com/maps/@40.432952,-86.915232"
+    },
+    {
+      "file": "sv_10_ne_north_side.jpg",
+      "bytes": 147266,
+      "sha256": "e044318ebc497bdd91f5f3cae45154c2af4c923a3cab26ae7951c8fb353b241d",
+      "provider": "Google Street View pano lJv9Dn5ZAuVgdpbhs_mMqA yaw=225.8 pitch=14 fov=84",
+      "source_date": "2025-08",
+      "retrieved_date": "2026-12-07",
+      "role": "North-East Fieldhouse & Mackey Plaza",
+      "url": "https://www.google.com/maps/@40.432861,-86.915226"
+    },
+    {
+      "file": "sv_11_east_north_fh.jpg",
+      "bytes": 136931,
+      "sha256": "d0250da83c5e5dea5037ecffa7b5ceec5e7866f1db3d04ae202e1fc123599239",
+      "provider": "Google Street View pano 34803EXfXhSWbvufJ8Yy2w yaw=254.0 pitch=14 fov=86",
+      "source_date": "2019-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East Facade Fieldhouse Wing (North)",
+      "url": "https://www.google.com/maps/@40.432467,-86.915064"
+    },
+    {
+      "file": "sv_12_east_mid_fh.jpg",
+      "bytes": 139886,
+      "sha256": "077227309470ecac996c08efb30fc20eceeabd89641ccf7d2120e50eb3d43e95",
+      "provider": "Google Street View pano qyufBnHgmwMfKeuqy1r-bw yaw=274.8 pitch=14 fov=86",
+      "source_date": "2025-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East Facade Fieldhouse Wing (Center)",
+      "url": "https://www.google.com/maps/@40.432212,-86.915006"
+    },
+    {
+      "file": "sv_13_east_south_gym.jpg",
+      "bytes": 145960,
+      "sha256": "44c2912f39fbdc804ca6e27366ae94282d1907663c13fa86ef7c25e2dd3527ed",
+      "provider": "Google Street View pano eHy9QhXvAKanMPswVnc2Jw yaw=271.0 pitch=12 fov=86",
+      "source_date": "2025-08",
+      "retrieved_date": "2026-12-07",
+      "role": "East Facade Headhouse / SE Junction",
+      "url": "https://www.google.com/maps/@40.431988,-86.914801"
+    },
+    {
+      "file": "sv_14_se_stadium_far.jpg",
+      "bytes": 165162,
+      "sha256": "2f75130430e87fb985021ab507befe0451f5e8103ff0164cb254431a1eb15979",
+      "provider": "Google Street View pano CR9iQrLqaB36xQe6OqIgpQ yaw=316.6 pitch=12 fov=82",
+      "source_date": "2023-07",
+      "retrieved_date": "2026-12-07",
+      "role": "SE Wide Oblique (W Stadium & Wooden Dr)",
+      "url": "https://www.google.com/maps/@40.431354,-86.914860"
+    },
+    {
+      "file": "sv_15_west_gable_full.jpg",
+      "bytes": 142438,
+      "sha256": "fef947ee2825ffd2f9dd6b97609d59341434fb1eef8985b075ab734983f27a89",
+      "provider": "Google Street View (pitch=-14 upward elevation)",
+      "source_date": "2023-2025",
+      "retrieved_date": "2026-12-07",
+      "role": "Upward-pitched full West Art Deco glass-block gable & spectator pavilion",
+      "url": "https://www.google.com/maps/@40.432250,-86.915941"
+    },
+    {
+      "file": "sv_16_east_gable_full.jpg",
+      "bytes": 118601,
+      "sha256": "ecdfc6c6222fac189bf5194fd869e66df974ebc1a48c73c0f8d8d18ab8bcfbe6",
+      "provider": "Google Street View (pitch=-14 upward elevation)",
+      "source_date": "2023-2025",
+      "retrieved_date": "2026-12-07",
+      "role": "Upward-pitched full East Art Deco glass-block gable, 7 stepped bays (2-3-4-5-4-3-2) & South Headhouse junction",
+      "url": "https://www.google.com/maps/@40.432250,-86.915941"
+    },
+    {
+      "file": "wiki_01_interior_1938.jpg",
+      "bytes": 101147,
+      "sha256": "de2a0d5e9b692af2757b0df243f0a36d5d410e35502063a925212f5a19d836fc",
+      "provider": "Wikimedia Commons (Public Domain archival photograph, 1938)",
+      "source_date": "1938",
+      "retrieved_date": "2026-12-07",
+      "role": "Historic interior verification: sweeping riveted steel plate-girder arches, 7 stepped glass-block end-wall bays, perimeter spectator grandstands, and wide column-free fieldhouse arena span",
+      "url": "https://commons.wikimedia.org/wiki/File:Lambert_Fieldhouse_interior_1938.jpg"
+    },
+    {
+      "file": "wiki_02_exterior_historic.jpg",
+      "bytes": 3311120,
+      "sha256": "53035ea4f51b342c548ccc42ed171ebbe805881d4fb35a86d163b82fccf0d6c8",
+      "provider": "Wikimedia Commons (Public Domain linen postcard #77515, ~1938)",
+      "source_date": "1938",
+      "retrieved_date": "2026-12-07",
+      "role": "Historic SW oblique verification: 7-bay stepped Art Deco gable end, 3-story South Headhouse ribbon windows, 2F West vertical slit windows, and 4-finial limestone South entrance pavilion",
+      "url": "https://commons.wikimedia.org/wiki/File:Purdue_fieldhouse_and_gymnasium,_Purdue_University,_West_Lafayette,_Indiana_(77515).jpg"
+    }
+  ]
+}
