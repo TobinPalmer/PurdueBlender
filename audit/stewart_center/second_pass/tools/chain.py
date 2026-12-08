@@ -8,7 +8,17 @@ python audit/second_pass_rossen_next30/tools/run_blender.py --building stewart_c
 
 Each step runs the unchanged tool script with runpy (sys.argv patched); every step after 'build' reopens the saved
 asset from disk first. Absolute paths only. The asset is only written by the 'build' step (the builder's own save).
+
+Builder snapshot: the 'build' step first copies the live builder to <cache-dir>/builder_snapshot.py and executes that
+copy, so the per-revision builder copy (run_revision.ps1) is exactly the code that built the asset, even if the live
+builder is edited while the job waits in the queue. Its SHA-256 is logged (CHAIN_BUILDER) and added to build_report.json.
+
+Extra views: if <cache-dir>/extra_views.txt exists when the job starts (comma or newline separated view names) and
+--int-views was given, those views are appended to the 'int' step (logged as CHAIN_EXTRA_VIEWS). This lets a job that
+is already waiting in the queue cover more views without taking a second slot.
 """
+import hashlib
+import json
 import os
 import runpy
 import sys
@@ -36,6 +46,12 @@ SCALE = arg('--scale', '0.75')
 MSCALE = arg('--mscale', '0.6')
 SP_SAMPLES = arg('--sp-samples', '24')
 INT_VIEWS = arg('--int-views', '')
+EXTRA = os.path.join(CACHE, 'extra_views.txt')
+if INT_VIEWS and os.path.exists(EXTRA):
+    _x = [v.strip() for v in open(EXTRA, encoding='utf-8').read().replace('\n', ',').split(',') if v.strip()]
+    _have = [v for v in INT_VIEWS.split(',') if v]
+    INT_VIEWS = ','.join(_have + [v for v in _x if v not in _have])
+    print('CHAIN_EXTRA_VIEWS', ','.join(_x), flush=True)
 T = os.path.join('audit', 'stewart_center', 'second_pass', 'tools')
 RESULTS = []
 
@@ -59,9 +75,21 @@ def run(name, script, args, reopen=True):
 
 
 if 'build' in STEPS:
-    if not run('build', os.path.join('modular', 'buildings', 'build_stewart_center_second_pass.py'),
-               ['--out', ASSET, '--report', os.path.join(REV, 'build_report.json')], reopen=False):
+    os.makedirs(CACHE, exist_ok=True)
+    _live = os.path.join(WC, 'modular', 'buildings', 'build_stewart_center_second_pass.py')
+    _src = open(_live, 'rb').read()
+    _snap = os.path.join(CACHE, 'builder_snapshot.py')
+    open(_snap, 'wb').write(_src)
+    _bsha = hashlib.sha256(_src).hexdigest()
+    print('CHAIN_BUILDER sha256=%s bytes=%d snapshot=%s' % (_bsha, len(_src), _snap), flush=True)
+    _rep = os.path.join(REV, 'build_report.json')
+    if not run('build', _snap, ['--out', ASSET, '--report', _rep], reopen=False):
         STEPS = []                         # never render a stale asset after a failed build
+    elif os.path.exists(_rep):
+        _d = json.load(open(_rep, encoding='utf-8'))
+        _d['builder_sha256'] = _bsha
+        _d['builder_bytes'] = len(_src)
+        json.dump(_d, open(_rep, 'w', encoding='utf-8'), indent=1)
 if 'fresh' in STEPS:
     run('fresh', os.path.join('audit', 'second_pass_rossen_next30', 'tools', 'fresh_open_check.py'),
         ['Asset_stewart_center', 'Building_stewart_center', 'AssetRoot_stewart_center',

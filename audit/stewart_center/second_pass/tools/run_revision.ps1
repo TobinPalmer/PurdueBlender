@@ -33,7 +33,9 @@ if (-not $NoChain) {
   Select-String -Path $log -Pattern 'BUILD_OK|CHAIN_STEP|CHAIN_DONE|Traceback|Error:' | Select-Object -Last 20 | ForEach-Object { $_.Line }
   if ($Steps.Split(',') -contains 'build') {
     if (-not (Select-String -Path $log -Pattern 'BUILD_OK' -Quiet)) { Write-Output 'BUILD FAILED'; exit 1 }
-    Copy-Item modular/buildings/build_stewart_center_second_pass.py "modular/buildings/build_stewart_center_second_pass_$Rev.py" -Force
+    # chain.py executed a snapshot of the builder taken when the job got its slot; keep exactly that code
+    if (-not (Test-Path "$CR\builder_snapshot.py")) { Write-Output 'NO BUILDER SNAPSHOT'; exit 1 }
+    Copy-Item "$CR\builder_snapshot.py" "modular/buildings/build_stewart_center_second_pass_$Rev.py" -Force
   }
 }
 $sha = (Get-FileHash $ASSET -Algorithm SHA256).Hash.ToLower()
