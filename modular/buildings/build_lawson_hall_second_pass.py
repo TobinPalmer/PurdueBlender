@@ -196,6 +196,16 @@ for o in coll.all_objects:
     if o.hide_viewport:
         o.hide_viewport = False
         REP["viewport_unhidden"].append({"name": o.name, "hide_render": bool(o.hide_render)})
+# r03: two scene lights outside the asset collection (LWSN_Sun 4.2, LWSN_Sky_Fill 1.2, inherited from the base file)
+# stayed on in every sp_render view on top of the standard rig (review_r01 finding 12). They are not asset objects;
+# remove them so renders use only the harness lighting. Lights inside Asset_lawson_hall are kept. Logged.
+_inside = set(coll.all_objects)
+REP["removed_scene_lights"] = []
+for o in list(bpy.data.objects):
+    if o.type == "LIGHT" and o not in _inside:
+        REP["removed_scene_lights"].append({"name": o.name, "type": o.data.type,
+                                            "energy": getattr(o.data, "energy", None)})
+        bpy.data.objects.remove(o, do_unlink=True)
 bpy.context.view_layer.update()
 REP["raised_below_grade"] = []
 for o in sorted((o for o in interior if o.type in ("MESH", "CURVE", "FONT")), key=lambda o: (depth(o), o.name)):

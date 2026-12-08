@@ -153,10 +153,14 @@ def rooftop(REP):
     REP["notes"].append("rooftop block 15.08-18.62, overrun, lightning rods")
 
 def crickets(REP):
-    # r03: 4 diamond drainage crickets on the 15.08 deck (facade_schedule.md roof, R: 4 on the east half; positions and
-    # sizes are my reading of indiana_gio_2023_ortho_3in.jpg at ~0.098 m/px anchored on the north parapet py 125 =
-    # y 40.6 and the east parapet px 760 = x 14.9, label P/E). Low membrane pyramids (0.14 m) with light valley lines.
-    D = ((8.0, 28.9, 3.4, 5.6), (7.6, 14.7, 3.4, 8.5), (7.1, -10.0, 3.2, 5.0), (-4.7, -35.8, 3.0, 3.0))
+    # r03: 4 diamond drainage crickets on the east half of the 15.08 deck plus 1 smaller E-W diamond on the south bay
+    # (facade_schedule.md roof at research commit 6886cedd, R: east x ~3.5..14.2, Y ~-18..+38; south Y ~-36,
+    # x ~-12..+2; 4 IGIO epochs). Positions and sizes are my reading of indiana_gio_2023_ortho_3in.jpg at ~0.098 m/px
+    # anchored on the north parapet py 125 = y 40.6 and the east parapet px 760 = x 14.9 (label P/E); the third east
+    # cricket (Y ~1) is placed from R between the drain at py ~465 and the V at py ~620. Low membrane pyramids (0.14 m)
+    # with light edge lines.
+    D = ((8.0, 28.9, 3.4, 5.6), (7.6, 14.7, 3.4, 8.5), (7.3, 1.0, 3.3, 4.8), (7.1, -10.0, 3.2, 5.0),
+         (-5.0, -35.8, 6.5, 2.6))
     z0, h = 15.08, 0.14; rf = L.A("roof"); ln = L.A("concrete")
     for cx, cy, hx, hy in D:
         V = [(cx, cy + hy), (cx + hx, cy), (cx, cy - hy), (cx - hx, cy)]; ap = (cx, cy, z0 + h)
