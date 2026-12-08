@@ -6,6 +6,13 @@ Mode: **exterior-only** (brief 1.6). Interior kept as-is; record `interior_statu
 
 ## State (update on every step)
 
+- **01:25Z (12-08): r02 still queued (position 14 of 16 at 01:06Z, no Blender log yet).** New no-Blender check:
+  `tools/dry_preview.py` draws z-buffer elevations and axonometric views of the dry-run mesh (run
+  `dry_run_builder.py` with env `DRY_MESH_OUT=<mesh.json>`, then `dry_preview.py <mesh.json> <out_dir> [px/m]
+  [crops]`). It is a geometry sanity check, not render evidence. On a5d1966b it showed the breezeway, lobby doors,
+  central band and cap, S louvre spandrels, crown screen and drops where the builders put them. The squares in the W
+  fascia are the GIS V-notches (by design). Drafted `TODO_handoff.md`.
+
 - **01:06Z (12-08): the 00:53Z restart cancelled the queued r02 job before Blender started** (asset still r01
   604fd8fde85f, no r02 outputs). Re-queued the same `make_revision.py r02 --prev r01 --build --coplanar
   <cache>\coplanar_r02.json` at 01:05Z. It builds the committed builders a5d1966b (RA7 + RA8).

@@ -93,6 +93,9 @@ try:
 except Exception:
     res["errors"].append(traceback.format_exc())
 
+if os.environ.get("DRY_MESH_OUT"):  # optional mesh dump for tools/dry_preview.py (z-buffer preview, no Blender)
+    json.dump({k: [[[round(c, 4) for c in p] for p in v], [list(fc) for fc in f]] for k, (v, f) in STATS.items()},
+              open(os.environ["DRY_MESH_OUT"], "w", encoding="utf-8"))
 LB = {"x": [-18.815, 18.58], "y": [-34.19, 33.805], "z": [0.0, 42.9]}
 allf = []
 for nm, (v, f) in sorted(STATS.items()):
