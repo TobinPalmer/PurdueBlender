@@ -92,10 +92,16 @@ def corridor_lines(n):
     else:
         L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [0.0, 9.394])]))
     if n == 1:
-        L.append(('y', -17.45, -26.95, -13.55, [D(-23.0), D(-17.0)]))
-        L.append(('y', -17.45, 12.5, 26.45, [D(14.0, 1.5), D(25.0, 1.5)]))
-        L.append(('x', -26.95, -17.45, 5.75, [D(-14.0), D(-6.0), D(1.45)]))
-        L.append(('x', 26.45, -17.45, 5.75, [D(-15.5), D(-5.0, 1.5), D(1.6)]))
+        # 1st-floor lecture rooms (r02, p6b3; interior_layout.md:68-72, deviations.md B7): WTHR 172 rear-corner,
+        # rear-west double, front-west and prep doors; 160 rear-NW and prep doors; 104 rear, mid-east double,
+        # front-east and prep doors; 120 east door. The strip y -17.45..-15.6 east of the lift joins 1H02.
+        L.append(('y', -17.45, -26.95, -13.55, [D(-25.6), D(-14.9)]))
+        L.append(('y', -15.525, 12.5, 26.45, [D(13.55), D(15.7), D(25.35)]))
+        L.append(('x', -26.95, -17.45, 5.75, [D(-12.75, 1.5), D(-4.1), D(4.65)]))
+        L.append(('x', 26.45, -15.525, 5.75, [D(-10.0, 1.5), D(-3.6), D(1.6)]))
+        L.append(('x', -13.625, -17.45, -3.0, [D(-3.9)]))
+        L.append(('x', -16.25, -3.0, 5.75, [D(2.6)]))
+        L.append(('y', -2.475, 14.625, 26.45, [D(15.7)]))
     else:
         L.append(('y', -17.45, 12.5, 26.45, [D(13.5), D(19.5), D(25.4)]))
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
@@ -111,7 +117,7 @@ def corridor_lines(n):
     L.append(('y', 17.7, -26.95, 26.45, [D(u) for u in inner]))
     L.append(('y', 19.6, -29.575, 29.675, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
                                                               15.67, 21.45, 27.3)]))
-    L.append(('y', 5.75, -26.95, -13.55, [D(-20.25)]))
+    L.append(('y', 5.75, -26.95, -13.55, [D(-14.9)] if n == 1 else [D(-20.25)]))
     L.append(('y', 5.75, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', 5.75, 9.95, 26.45, [D(12.3), D(20.5)]))
     L.append(('y', 8.7, -26.95, 26.45, [D(u) for u in inner]))
@@ -147,10 +153,10 @@ def suite_lines(n):
         if x not in (-5.0, -2.4):
             L.append(('x', x, 8.775, 17.625))
     if n == 1:
-        L.append(('y', -3.0, -26.95, -13.55))
-        L.append(('x', -13.625, -17.45, 5.75))
-        L.append(('x', 12.575, -15.05, -2.475))
-        L.append(('y', -2.475, 12.5, 26.45))
+        L.append(('y', -3.0, -26.95, -9.95))           # 172 | 160 and 162; 162B | 162
+        L.append(('x', 14.625, -15.525, -2.475))       # 104 | shafts 199 and the 121 south leg
+        L.append(('y', -8.4, 9.95, 14.625))            # 121 south leg | shafts 199
+        L.append(('x', 19.4, -2.475, 5.75))            # 121 Demo Prep | 120 Outreach
     else:
         L.append(('x', -13.625, -2.85, 5.75))
         L.append(('x', 14.625, -2.55, 5.75))

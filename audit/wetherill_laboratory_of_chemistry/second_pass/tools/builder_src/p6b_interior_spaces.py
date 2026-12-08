@@ -262,7 +262,7 @@ def build_lobby(B):
             lt.cyl(x, y, 5.0, 5.03, 0.075, 'steel', 12)
 
 
-# ---------------------------------------------------------------------------------------------- WTHR 120 / 160
+# ---------------------------------------------------------------------------------------------- classroom helpers (p6b3)
 
 def table_room(acc, ch, x_rows, y_spans, zf):
     """Rows of 0.6 m tables facing west with chairs on their east side."""
@@ -280,22 +280,6 @@ def table_room(acc, ch, x_rows, y_spans, zf):
 def board_wall(acc, face, u0, u1, zf):
     face.box(acc, u0, u1, 0.0, 0.03, zf + 0.9, zf + 2.15, 'chalkboard')
     face.box(acc, u0 - 0.1, u1 + 0.1, 0.0, 0.10, zf + 0.86, zf + 0.9, 'oak')
-
-
-def build_room120(B):
-    zf = FFL[1]
-    acc = B('WTHR2_Room120')
-    ch = B('WTHR2_Room120_Chairs')
-    board_wall(acc, Face('x', 12.575 + PT / 2, 1), -13.6, -4.4, zf)
-    acc.box(13.2, -11.0, zf, 14.0, -6.5, zf + 0.86, 'casework')
-    acc.box(13.15, -11.05, zf + 0.86, 14.05, -6.45, zf + 0.90, 'phenolic')
-    table_room(acc, ch, [15.0 + 1.3 * k for k in range(8)], ((-16.5, -10.5), (-9.5, -3.5)), zf)
-    # lecture room under the west court (OEP: WTHR 160/172 are 1st-floor lecture rooms; position ESTIMATE)
-    acc = B('WTHR2_Room160')
-    board_wall(acc, Face('x', -26.95 + PT / 2, 1), -13.3, -6.7, zf)
-    acc.box(-26.1, -11.4, zf, -25.3, -8.6, zf + 0.86, 'casework')
-    acc.box(-26.15, -11.45, zf + 0.86, -25.25, -8.55, zf + 0.90, 'phenolic')
-    table_room(acc, ch, [-24.4 + 1.3 * k for k in range(7)], ((-16.6, -10.6), (-9.6, -3.6)), zf)
 
 
 # ---------------------------------------------------------------------------------------------- Leighty Commons

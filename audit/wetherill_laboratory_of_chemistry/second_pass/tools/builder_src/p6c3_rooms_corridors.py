@@ -72,15 +72,21 @@ def rooms_of(n):
         else:
             R.append(Room(n, 'I%d_%d' % (n, k), (a, 8.775, b, 17.625), 'S', win=False, v0=1.6))
     if n == 1:
-        R.append(Room(1, 'WS1', (-26.875, -2.925, -13.7, 5.675), 'S', win=False))
-        R.append(Room(1, 'ES1', (12.65, -2.4, 26.375, 5.675), 'S', win=False))
-        R.append(Room(1, 'PREP1', (9.95, -14.95, 12.5, 5.675), 'S', win=False, islands=False, side_bench='u0'))
+        # interior_layout.md:68-72: 121 Demo Prep is L-shaped (121A north leg + 121B south leg), shafts 199
+        # (SH1) south of it, 162 prep east of 160. Lecture rooms 172/160/104/120 are built in p6b3.
+        R.append(Room(1, 'P121A', (9.95, -2.4, 19.325, 5.675), 'S', win=False))
+        R.append(Room(1, 'P121B', (9.95, -8.325, 14.55, -2.4), 'N', win=False, islands=False, side_bench='u0'))
+        R.append(Room(1, 'SH1', (9.95, -14.95, 14.55, -8.475), 'S', win=False, kind='none'))
+        R.append(Room(1, 'R162', (-16.175, -2.925, -9.95, 5.675), 'S', win=False))
     else:
         R.append(Room(n, 'WS%d' % n, (-26.875, -2.85, -13.7, 5.675), 'S'))
         R.append(Room(n, 'ES%d' % n, (14.7, -2.55, 26.375, 5.675), 'S', win=n >= 3))
         R.append(Room(n, 'LONG%d' % n, (9.95, -14.95, 14.55, 5.675), 'S', win=False))
         R.append(Room(n, 'SVC%d' % n, (14.55, -17.375, 26.375, -15.45), 'N', win=n >= 3, islands=False))
-    R.append(Room(n, 'NAR%d' % n, (-13.55, -11.4, -9.95, 5.675), 'S', win=False))
+    if n == 1:      # 162B prep behind 172 (front-east door), north end closed by the 172 | 160 line
+        R.append(Room(1, 'NAR1', (-13.55, -11.4, -9.95, -3.075), 'S', win=False, hood=(-12.5, -10.05)))
+    else:
+        R.append(Room(n, 'NAR%d' % n, (-13.55, -11.4, -9.95, 5.675), 'S', win=False))
     return R
 
 
@@ -106,8 +112,10 @@ def build_labs(B):
     l1, l2 = B('WTHR2_Lab_Lights_F1'), B('WTHR2_Lab_Lights_F2')
     troffers(Room(1, 'ST', (5.05, -30.585, 13.762, -20.075), 'S', kind='none'), l1)
     troffers(Room(2, 'CM', (5.05, -30.585, 13.762, -20.075), 'S', kind='none'), l2)
-    troffers(Room(1, 'C160', (-26.5, -17.0, -14.0, -3.3), 'S', win=False, kind='none'), l1, z=2.95)
-    troffers(Room(1, 'C120', (15.0, -15.0, 26.0, -3.0), 'S', win=False, kind='none'), l1, z=3.15)
+    troffers(Room(1, 'C172', (-26.5, -17.0, -14.0, -3.3), 'S', win=False, kind='none'), l1, z=2.95)
+    troffers(Room(1, 'C104', (15.0, -15.0, 26.0, -3.0), 'S', win=False, kind='none'), l1, z=3.15)
+    troffers(Room(1, 'C160', (-26.875, -2.925, -16.325, 5.675), 'S', win=False, kind='none'), l1)
+    troffers(Room(1, 'C120', (19.475, -2.4, 26.375, 5.675), 'S', win=False, kind='none'), l1)
     log('lab rooms fitted:', cnt)
 
 
