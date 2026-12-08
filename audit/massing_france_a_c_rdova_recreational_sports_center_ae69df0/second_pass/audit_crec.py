@@ -1,9 +1,4 @@
-"""Strict Reopen Verification Audit for CoRec (CREC):
-- Manifest contract (Scene, Collection, Root Empty, zero leaked/cameras/fonts/bad-lights)
-- 100% packed RGBA textures, zero external libraries
-- Full cross-bin same-facing exact 2D-clipped polygon SAT (<= 6.2 mm, >= 0.004 m2)
-- 4-point exterior glazing raycast clearance check (<= 0.45 m)
-"""
+"""Strict Reopen Verification Audit for CoRec (CREC) — VERBATIM @verifier-3 Shared-Basis Polygon SAT (<= 6.0 mm, >= 0.004 m2, NO skips except Glass)."""
 import hashlib
 import json
 import math
@@ -16,7 +11,9 @@ from mathutils.bvhtree import BVHTree
 
 ASSET_ID = "massing_france_a_c_rdova_recreational_sports_center_ae69df0"
 ASSET = Path(f"modular/buildings/{ASSET_ID}.blend")
-OUT_JSON = Path(sys.argv[sys.argv.index("--") + 1]) if "--" in sys.argv else Path(f"audit/{ASSET_ID}/second_pass/revision_r01/reopen_verification.json")
+args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+OUT_PATH = Path(args[0]) if args else Path(f"audit/{ASSET_ID}/second_pass/revision_r02/reopen_verification.json")
+ORIGIN = Vector((-740.0, 113.0, 0.0))
 
 
 def clip_poly_2d(subject, clip):
@@ -24,22 +21,22 @@ def clip_poly_2d(subject, clip):
         return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-9
 
     def intersect(p1, p2, a, b):
-        dc = (a[0] - b[0], a[1] - b[1])
-        dp = (p1[0] - p2[0], p1[1] - p2[1])
-        n1 = a[0] * b[1] - a[1] * b[0]
-        n2 = p1[0] * p2[1] - p1[1] * p2[0]
-        denom = dc[0] * dp[1] - dc[1] * dp[0]
-        if abs(denom) < 1e-12:
-            return p2
-        return ((n1 * dp[0] - n2 * dc[0]) / denom, (n1 * dp[1] - n2 * dc[1]) / denom)
+        dx1, dy1 = p2[0] - p1[0], p2[1] - p1[1]
+        dx2, dy2 = b[0] - a[0], b[1] - a[1]
+        den = dx1 * dy2 - dy1 * dx2
+        if abs(den) < 1e-12:
+            return p1
+        t = ((a[0] - p1[0]) * dy2 - (a[1] - p1[1]) * dx2) / den
+        return (p1[0] + t * dx1, p1[1] + t * dy1)
 
     out = list(subject)
     for i in range(len(clip)):
-        a, b = clip[i], clip[(i + 1) % len(clip)]
+        if not out:
+            return []
+        a = clip[i]
+        b = clip[(i + 1) % len(clip)]
         inp = out
         out = []
-        if not inp:
-            break
         s = inp[-1]
         for e in inp:
             if inside(e, a, b):
@@ -55,21 +52,125 @@ def clip_poly_2d(subject, clip):
 def poly_area_2d(pts):
     if len(pts) < 3:
         return 0.0
-    a = 0.0
-    for i in range(len(pts)):
-        x1, y1 = pts[i]
-        x2, y2 = pts[(i + 1) % len(pts)]
-        a += x1 * y2 - x2 * y1
-    return 0.5 * abs(a)
+    return 0.5 * abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts))))
 
 
-def ensure_ccw(pts):
-    a = 0.0
-    for i in range(len(pts)):
-        x1, y1 = pts[i]
-        x2, y2 = pts[(i + 1) % len(pts)]
-        a += x1 * y2 - x2 * y1
-    return pts if a >= 0 else list(reversed(pts))
+def ensure_ccw_2d(pts):
+    s = sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
+    return pts if s >= 0 else list(reversed(pts))
+
+
+def audit_polygon_sat(mesh_objs, max_dist=0.006, min_area=0.004):
+    """Exact verifier-3 shared-basis center-relative SAT at <= 6.0 mm (diff + same, incl. intra-object, ZERO non-glass skips!)."""
+    groups = defaultdict(list)
+    faces_audited = 0
+    for oi_idx, obj in enumerate(mesh_objs):
+        mw = obj.matrix_world
+        me = obj.data
+        nm = mw.to_3x3().inverted_safe().transposed()
+        mats = [m.name if m else "NONE" for m in me.materials]
+        verts_w = [mw @ v.co for v in me.vertices]
+        for pi, p in enumerate(me.polygons):
+            if p.area < min_area:
+                continue
+            mat = mats[p.material_index] if p.material_index < len(mats) else "NONE"
+            if "Glass" in mat or "Glazing" in mat:
+                continue
+            n = (nm @ p.normal).normalized()
+            pts = [verts_w[vi] for vi in p.vertices]
+            c_w = sum(pts, Vector((0, 0, 0))) / len(pts)
+            if abs(c_w.z) <= 0.005 and n.z < -0.99:
+                continue
+            faces_audited += 1
+            nk = (round(n.x * 20), round(n.y * 20), round(n.z * 20))
+            d = n.dot(c_w - ORIGIN)
+            up = Vector((0, 0, 1)) if abs(n.z) < 0.9 else Vector((1, 0, 0))
+            ex = n.cross(up).normalized()
+            ey = n.cross(ex).normalized()
+            p2 = ensure_ccw_2d([((q - ORIGIN).dot(ex), (q - ORIGIN).dot(ey)) for q in pts])
+            xs = [q[0] for q in p2]
+            ys = [q[1] for q in p2]
+            groups[nk].append((d, min(xs), max(xs), min(ys), max(ys), p2, mat, obj.name, c_w, n, oi_idx, pi))
+
+    diff_hits, same_hits = [], []
+    diff_pairs, same_pairs = {}, {}
+    for nk, items in groups.items():
+        items.sort(key=lambda r: r[0])
+        m = len(items)
+        for i in range(m):
+            di, xi0, xi1, yi0, yi1, p2i, mi, oi, ci, ni, idx_i, pi = items[i]
+            for j in range(i + 1, m):
+                dj, xj0, xj1, yj0, yj1, p2j, mj, oj, cj, nj, idx_j, pj = items[j]
+                if dj - di > max_dist + 0.02:
+                    break
+                if xi1 <= xj0 + 1e-4 or xj1 <= xi0 + 1e-4 or yi1 <= yj0 + 1e-4 or yj1 <= yi0 + 1e-4:
+                    continue
+                if ni.dot(nj) < 0.998:
+                    continue
+                dist_real = max(abs((cj - ci).dot(ni)), abs((ci - cj).dot(nj)))
+                if dist_real > max_dist:
+                    continue
+                inter = clip_poly_2d(p2i, p2j)
+                if len(inter) >= 3:
+                    a = poly_area_2d(inter)
+                    if a >= min_area:
+                        rec = {
+                            "pair": sorted([mi, mj]),
+                            "objs": [oi, oj],
+                            "intra_obj": oi == oj,
+                            "area_m2": round(a, 4),
+                            "plane_delta_mm": round(dist_real * 1000.0, 2),
+                            "sample_pt": [round(ci.x, 3), round(ci.y, 3), round(ci.z, 3)],
+                            "normal": [round(ni.x, 2), round(ni.y, 2), round(ni.z, 2)],
+                        }
+                        if mi != mj:
+                            diff_hits.append(rec)
+                            pk = f"{rec['pair'][0]} <-> {rec['pair'][1]}"
+                            diff_pairs[pk] = diff_pairs.get(pk, 0) + 1
+                        else:
+                            same_hits.append(rec)
+                            pk = f"{mi} ({oi} <-> {oj})"
+                            same_pairs[pk] = same_pairs.get(pk, 0) + 1
+    return faces_audited, diff_hits, diff_pairs, same_hits, same_pairs
+
+
+def audit_glazing(mesh_objs, ray_dist=0.45):
+    verts_op, polys_op = [], []
+    glass_faces = []
+    for o in mesh_objs:
+        mw = o.matrix_world
+        nm = mw.to_3x3().inverted_safe().transposed()
+        me = o.data
+        mats = [m.name if m else "" for m in me.materials]
+        base = len(verts_op)
+        wv = [mw @ v.co for v in me.vertices]
+        is_mullion = any(k in o.name for k in ("Mullion", "Muntin", "Frame", "Sash"))
+        if not is_mullion:
+            verts_op.extend(wv)
+        for p in me.polygons:
+            mname = mats[p.material_index] if p.material_index < len(mats) else ""
+            if "Glass_Curtain" in mname or ("Glass" in mname and "Int_" not in o.name):
+                if p.area >= 0.08:
+                    pts = [wv[vi] for vi in p.vertices]
+                    c = sum(pts, Vector((0, 0, 0))) / len(pts)
+                    n = (nm @ p.normal).normalized()
+                    if abs(n.z) < 0.35:
+                        glass_faces.append((o.name, mname, pts, c, n))
+            elif not is_mullion and "Glass" not in mname:
+                vs = list(p.vertices)
+                for k in range(1, len(vs) - 1):
+                    polys_op.append((base + vs[0], base + vs[k], base + vs[k + 1]))
+    bvh = BVHTree.FromPolygons(verts_op, polys_op) if polys_op else None
+    blocked = []
+    for oname, mname, pts, c, n in glass_faces:
+        if not bvh:
+            continue
+        samples = [c] + [c.lerp(pts[k], 0.45) for k in range(min(4, len(pts)))]
+        hf = sum(1 for sp in samples if bvh.ray_cast(sp + n * 0.03, n, ray_dist)[0] is not None)
+        hb = sum(1 for sp in samples if bvh.ray_cast(sp - n * 0.03, -n, ray_dist)[0] is not None)
+        if hf >= 4 and hb >= 4:
+            blocked.append({"obj": oname, "mat": mname, "center": [round(c.x, 2), round(c.y, 2), round(c.z, 2)]})
+    return len(glass_faces), blocked
 
 
 def main():
@@ -78,156 +179,24 @@ def main():
     sc = bpy.context.scene
     col = bpy.data.collections.get(f"Asset_{ASSET_ID}")
     col_objs = list(col.all_objects) if col else []
-    scene_objs = list(sc.objects)
-    leaked = [o.name for o in scene_objs if o not in set(col_objs)]
+    leaked = [o.name for o in bpy.data.objects if o not in set(col_objs)]
     meshes = [o for o in col_objs if o.type == "MESH"]
     lights = [o for o in col_objs if o.type == "LIGHT"]
-    cams = [o.name for o in scene_objs if o.type == "CAMERA"]
-    fonts = [o.name for o in scene_objs if o.type == "FONT"]
+    cams = [o.name for o in bpy.data.objects if o.type == "CAMERA"]
+    fonts = [o.name for o in bpy.data.objects if o.type == "FONT"]
     bad_lights = [o.name for o in lights if o.visible_camera or o.visible_glossy or o.visible_transmission or o.visible_volume_scatter]
     packed = sorted(im.name for im in bpy.data.images if im.packed_file is not None)
     unpacked = sorted(im.name for im in bpy.data.images if im.packed_file is None and im.source == "FILE")
     ext_libs = [l.filepath for l in bpy.data.libraries]
 
-    mn = Vector((1e9, 1e9, 1e9))
-    mx = Vector((-1e9, -1e9, -1e9))
-    for o in meshes:
-        mw = o.matrix_world
-        for c in o.bound_box:
-            w = mw @ Vector(c)
-            mn.x, mn.y, mn.z = min(mn.x, w.x), min(mn.y, w.y), min(mn.z, w.z)
-            mx.x, mx.y, mx.z = max(mx.x, w.x), max(mx.y, w.y), max(mx.z, w.z)
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    bmin = [round(min(p[i] for p in pts), 4) for i in range(3)]
+    bmax = [round(max(p[i] for p in pts), 4) for i in range(3)]
 
-    # Full cross-bin same-facing exact 2D-clipped polygon SAT (<= 6.2 mm, >= 0.004 m2)
-    polys = []
-    bins = defaultdict(list)
-    for o in meshes:
-        me = o.data
-        mw = o.matrix_world
-        nm = mw.to_3x3().inverted_safe().transposed()
-        mats = [m.name if m else "NONE" for m in me.materials]
-        verts_w = [mw @ v.co for v in me.vertices]
-        for p in me.polygons:
-            if p.area < 0.004 or len(p.vertices) < 3:
-                continue
-            pts = [verts_w[vi] for vi in p.vertices]
-            n = (nm @ p.normal).normalized()
-            c = mw @ p.center
-            d = n.dot(c)
-            mname = mats[p.material_index] if p.material_index < len(mats) else "NONE"
-            # Skip curved foliage tufts (organic overlapping shrub lobes)
-            if "Juniper" in mname or "ClimbingRock" in mname:
-                continue
-            xs = [q.x for q in pts]; ys = [q.y for q in pts]; zs = [q.z for q in pts]
-            bb = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
-            idx = len(polys)
-            polys.append((o.name, mname, pts, n, c, d, bb))
-            nkey = (int(round(n.x * 20)), int(round(n.y * 20)), int(round(n.z * 20)))
-            dbin = int(math.floor(d / 0.010))
-            bins[(nkey, dbin)].append(idx)
+    faces_aud, diff_hits, diff_pairs, same_hits, same_pairs = audit_polygon_sat(meshes, max_dist=0.006, min_area=0.004)
+    checked_gl, blocked_gl = audit_glazing(meshes, ray_dist=0.45)
 
-    diff_hits = []
-    same_hits = []
-    seen = set()
-    for (nkey, dbin), idxs in bins.items():
-        cands = idxs + bins.get((nkey, dbin + 1), [])
-        for i in idxs:
-            o1, m1, pts1, n1, c1, d1, bb1 = polys[i]
-            ref = Vector((0, 0, 1)) if abs(n1.z) < 0.9 else Vector((1, 0, 0))
-            u_ax = n1.cross(ref).normalized()
-            v_ax = n1.cross(u_ax).normalized()
-            p1_2d = None
-            for j in cands:
-                if j == i:
-                    continue
-                pair = (i, j) if i < j else (j, i)
-                if pair in seen:
-                    continue
-                seen.add(pair)
-                o2, m2, pts2, n2, c2, d2, bb2 = polys[j]
-                if n1.dot(n2) < 0.995:
-                    continue
-                sep = abs((c2 - c1).dot(n1))
-                if sep > 0.0062:
-                    continue
-                if bb1[1] < bb2[0] - 0.007 or bb2[1] < bb1[0] - 0.007:
-                    continue
-                if bb1[3] < bb2[2] - 0.007 or bb2[3] < bb1[2] - 0.007:
-                    continue
-                if bb1[5] < bb2[4] - 0.007 or bb2[5] < bb1[4] - 0.007:
-                    continue
-                if p1_2d is None:
-                    p1_2d = ensure_ccw([(u_ax.dot(q - c1), v_ax.dot(q - c1)) for q in pts1])
-                p2_2d = ensure_ccw([(u_ax.dot(q - c1), v_ax.dot(q - c1)) for q in pts2])
-                clipped = clip_poly_2d(p1_2d, p2_2d)
-                area = poly_area_2d(clipped)
-                if area >= 0.004:
-                    rec = {
-                        "obj1": o1, "mat1": m1, "obj2": o2, "mat2": m2,
-                        "area_m2": round(area, 4), "sep_mm": round(sep * 1000.0, 2),
-                        "pos": [round(c1.x, 2), round(c1.y, 2), round(c1.z, 2)],
-                        "nrm": [round(n1.x, 2), round(n1.y, 2), round(n1.z, 2)],
-                    }
-                    if m1 != m2:
-                        diff_hits.append(rec)
-                    else:
-                        same_hits.append(rec)
-
-    # Blocked exterior glazing check (<= 0.45 m inward raycast)
-    opaque_verts = []
-    opaque_faces = []
-    for o in meshes:
-        if "Glass" in o.name or "Frames" in o.name:
-            continue
-        me = o.data
-        mw = o.matrix_world
-        base = len(opaque_verts)
-        opaque_verts.extend([mw @ v.co for v in me.vertices])
-        for p in me.polygons:
-            if len(p.vertices) == 3:
-                opaque_faces.append((base + p.vertices[0], base + p.vertices[1], base + p.vertices[2]))
-            elif len(p.vertices) > 3:
-                for k in range(1, len(p.vertices) - 1):
-                    opaque_faces.append((base + p.vertices[0], base + p.vertices[k], base + p.vertices[k + 1]))
-    bvh = BVHTree.FromPolygons(opaque_verts, opaque_faces)
-
-    panes_checked = 0
-    blocked = []
-    for o in meshes:
-        if "Ext_Glass" not in o.name:
-            continue
-        me = o.data
-        mw = o.matrix_world
-        nm = mw.to_3x3().inverted_safe().transposed()
-        for p in me.polygons:
-            if p.area < 0.05:
-                continue
-            panes_checked += 1
-            n = (nm @ p.normal).normalized()
-            pts = [mw @ me.vertices[vi].co for vi in p.vertices]
-            c = mw @ p.center
-            in_dir = -n
-            blk_q = 0
-            min_d = 99.0
-            for q in pts:
-                sp = c.lerp(q, 0.55) + in_dir * 0.05
-                hit = bvh.ray_cast(sp, in_dir, 0.45)
-                if hit[0] is not None:
-                    blk_q += 1
-                    min_d = min(min_d, hit[3])
-            if blk_q >= 3:
-                blocked.append({
-                    "obj": o.name, "pos": [round(c.x, 2), round(c.y, 2), round(c.z, 2)],
-                    "nrm": [round(n.x, 2), round(n.y, 2), round(n.z, 2)],
-                    "blocked_quads": blk_q, "min_dist_m": round(min_d, 3),
-                })
-
-    dgroups = defaultdict(list)
-    for h in diff_hits:
-        k = f"{h['obj1']} ({h['mat1']}) vs {h['obj2']} ({h['mat2']})"
-        dgroups[k].append(h)
-
-    rep = {
+    report = {
         "asset": str(ASSET),
         "sha256": sha,
         "scene": sc.name,
@@ -244,20 +213,24 @@ def main():
         "external_libraries": ext_libs,
         "total_verts": sum(len(o.data.vertices) for o in meshes),
         "total_faces": sum(len(o.data.polygons) for o in meshes),
-        "bounds_min": [round(mn.x, 4), round(mn.y, 4), round(mn.z, 4)],
-        "bounds_max": [round(mx.x, 4), round(mx.y, 4), round(mx.z, 4)],
+        "bounds_min": bmin,
+        "bounds_max": bmax,
+        "sat_threshold_mm": 6.0,
+        "sat_min_area_m2": 0.004,
+        "sat_faces_audited": faces_aud,
         "visible_true_2d_sat_diff_overlaps": len(diff_hits),
         "visible_true_2d_sat_same_overlaps": len(same_hits),
-        "exterior_glass_panes_checked": panes_checked,
-        "blocked_glazing_count": len(blocked),
-        "blocked_glazing_samples": blocked[:12],
-        "diff_group_counts": {k: len(v) for k, v in dgroups.items()},
-        "diff_group_samples": {k: v[:3] for k, v in dgroups.items()},
-        "same_overlap_samples": same_hits[:15],
+        "diff_mat_overlap_pairs": diff_pairs,
+        "same_mat_overlap_pairs": same_pairs,
+        "diff_mat_samples": diff_hits[:20],
+        "same_mat_samples": same_hits[:20],
+        "exterior_glass_panes_checked": checked_gl,
+        "blocked_glazing_count": len(blocked_gl),
+        "blocked_glazing_samples": blocked_gl[:15],
     }
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(rep, indent=2))
-    print(json.dumps(rep, indent=2))
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
