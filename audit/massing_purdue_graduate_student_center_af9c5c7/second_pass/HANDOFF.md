@@ -5,7 +5,22 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
-## State (2026-12-07 20:10 EST)
+## PAUSED (2026-12-07 20:23 EST, coordinator pause order: user request to halve running agents)
+
+- Phase `paused` in status.json. Nothing is running for this building. Both main-lane jobs below
+  were still waiting (positions 17 and 19, never started), so they were cancelled to keep Blender
+  slots free. Nothing was built or rendered; the asset on disk is still the baseline
+  (sha f3133fc4...). The builder on disk is the r01 builder (sha256 prefix 98D46D753B17, commit
+  7044e82e; copy in `cache/.../assets/builder_r01_98D46D753B17.py`).
+- **Resume point:** from the working copy, re-queue both jobs (separate background calls), then
+  follow "Next steps" below:
+  1. r01 job: `python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_purdue_graduate_student_center_af9c5c7 --timeout 10800 -- --python C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/PurdueBlender-next30/audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/tools/pgsc_job.py -- --spec C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_purdue_graduate_student_center_af9c5c7/tmp/dev_spec.json`
+  2. Baseline render: `python audit/second_pass_rossen_next30/tools/run_blender.py --building massing_purdue_graduate_student_center_af9c5c7 --timeout 10800 -- --python scripts/second_pass/sp_render.py -- C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\cache\massing_purdue_graduate_student_center_af9c5c7\assets\baseline_f3133fc447a1.blend C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30\audit\massing_purdue_graduate_student_center_af9c5c7\second_pass\baseline_next30 --collection Asset_massing_purdue_graduate_student_center_af9c5c7`
+- Prepared in the cache (outside the repo) while waiting: `tmp/r02_spec.json` (r02 copy of the
+  job spec), `tmp/final_README_draft.md` and `tmp/final_TODO_handoff_draft.md` (finish drafts with
+  placeholders), `scripts/post_rev.py` (post-build checks, not yet run).
+
+## State before the pause (2026-12-07 20:10 EST)
 
 - Baseline: first-pass asset sha256 f3133fc447a1d9cc29db970dd286e417ac08b9ced6cdcb07c031bba1d878b25b,
   fresh-open check passed (`baseline_next30/fresh_open_check.json`). Exact copy kept at
