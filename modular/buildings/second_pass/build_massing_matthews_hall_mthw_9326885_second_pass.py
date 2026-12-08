@@ -1093,13 +1093,15 @@ def main_block(A):
     lettering(W, eS, S_C - 0.37, (zl + zr) / 2, dS, 'P', 0.11, mat='gold', shear=0.35)
     s_portico(W, eS)
     # --- East: 6 + portal + 8 (MEASURED D3.2). N7 = accessible door; one-line sign '[gold tilted P] Matthews
-    # Hall' just above the transom bar (MEASURED A2 layout; bar 2.36-2.48 from s10, letter size EST).
-    dsign = -0.30 + 0.06 - 0.024
+    # Hall' just above the transom bar (MEASURED A2 layout; bar 2.36-2.48 from s10). Sign size MEASURED(S10 crop
+    # v_s10_n7, 40.5 px/m from the 1.68 m door): ~0.57 m wide, z ~2.57-2.70, centred on the door and unbroken across
+    # the transom centre bar, so the letters stand 0.002 in front of that bar (front face -0.222); font EST.
+    dsign = -0.30 + 0.06 + 0.018
     for k, u in enumerate(E_S + E_N):
         if u == E_N[E_DOOR]:
             door(W, eE, u, E_WIN_W, 2.36, 3.79, rail=0.12)
-            lettering(W, eE, u + 0.10, 2.60, dsign, 'Matthews Hall', 0.15)
-            lettering(W, eE, u - 0.62, 2.60, dsign, 'P', 0.19, mat='gold', shear=0.35)
+            lettering(W, eE, u + 0.04, 2.63, dsign, 'Matthews Hall', 0.085)
+            lettering(W, eE, u - 0.27, 2.63, dsign, 'P', 0.11, mat='gold', shear=0.35)
         else:
             window(W, eE, u, *Z['f1'], E_WIN_W, rows=2)
             jack_arch(W, eE, u, Z['f1'][1], E_WIN_W)
