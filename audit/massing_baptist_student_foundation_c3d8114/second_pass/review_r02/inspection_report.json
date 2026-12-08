@@ -1,0 +1,87 @@
+{
+  "asset_id": "massing_baptist_student_foundation_c3d8114",
+  "asset_sha256": "93667852398a188444d9dc511d7cb8be9ce1b46e2119fe1a05bdf00832179456",
+  "scene_name": "Building_massing_baptist_student_foundation_c3d8114",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 48,
+  "mesh_objects": 28,
+  "light_objects": 19,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 64,
+  "packed_images": [
+    "BSF_ACE_Sign_Tex",
+    "BSF_Bulletin_Tex",
+    "BSF_FoundBanner_Tex",
+    "BSF_Photo1_Tex",
+    "BSF_Photo2_Tex",
+    "BSF_Photo3_Tex",
+    "BSF_SignSlat1_Tex",
+    "BSF_SignSlat2_Tex",
+    "BSF_SignSlat3_Tex",
+    "BSF_WallLetters_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 51636,
+  "total_faces": 43840,
+  "bounds_min": [
+    -446.4287,
+    -113.4934,
+    -1.85
+  ],
+  "bounds_max": [
+    -420.247,
+    -88.2967,
+    6.82
+  ],
+  "dimensions": [
+    26.182,
+    25.197,
+    8.67
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 42,
+  "blocked_glazing_045m": [],
+  "blocked_glazing_085m": [
+    {
+      "pane_obj": "Ext_Glass",
+      "uvz": [
+        11.75,
+        10.75,
+        -0.45
+      ],
+      "area": 0.35,
+      "hits": [
+        [
+          0.79,
+          "Int_Walls",
+          "BSF_CMU_SlateBlue"
+        ],
+        [
+          0.79,
+          "Int_Walls",
+          "BSF_CMU_SlateBlue"
+        ],
+        [
+          0.79,
+          "Int_Walls",
+          "BSF_CMU_SlateBlue"
+        ],
+        [
+          0.79,
+          "Int_Walls",
+          "BSF_CMU_SlateBlue"
+        ]
+      ]
+    }
+  ]
+}

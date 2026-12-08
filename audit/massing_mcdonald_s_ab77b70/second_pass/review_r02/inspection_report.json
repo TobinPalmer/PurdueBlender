@@ -1,0 +1,89 @@
+{
+  "asset_id": "massing_mcdonald_s_ab77b70",
+  "asset_sha256": "360a84ac5816ee0013fe552a93f85a9f27c2a272789c69502f46c9c0de208f51",
+  "scene_name": "Building_massing_mcdonald_s_ab77b70",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 34,
+  "mesh_objects": 6,
+  "light_objects": 27,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 58,
+  "packed_images": [
+    "MCD_ClearanceSign_Tex",
+    "MCD_DiningTV_Tex",
+    "MCD_DriveThruMenu_Tex",
+    "MCD_KVSOrder_Tex",
+    "MCD_KioskUI_Tex",
+    "MCD_MenuBoard_Tex",
+    "MCD_PickupScreen_Tex",
+    "MCD_RestroomSign_Tex",
+    "MCD_ScheduleBoard_Tex",
+    "MCD_WetFloor_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 23666,
+  "total_faces": 19222,
+  "bounds_min": [
+    29.2146,
+    390.1869,
+    0.0
+  ],
+  "bounds_max": [
+    61.9478,
+    419.1607,
+    6.89
+  ],
+  "dimensions": [
+    32.733,
+    28.974,
+    6.89
+  ],
+  "sat_6mm_diff_count": 2,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_KitchenTile",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_EspressoWood",
+      "dist_mm": 4.0,
+      "area_m2": 0.0058,
+      "uvz": [
+        4.37,
+        10.94,
+        0.09
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_KitchenTile",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_DarkSteel",
+      "dist_mm": 4.0,
+      "area_m2": 0.0058,
+      "uvz": [
+        7.89,
+        19.55,
+        0.09
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  ],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 62,
+  "blocked_glazing_045m": []
+}
