@@ -2097,7 +2097,11 @@ STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S3', (-38.0, 5.83, -33.0, 8.53), 'x', 1, 1.3),
           ('S5', (33.0, 10.0, 38.0, 12.7), 'x', -1, 1.3),
           ('S6', (7.35, 21.0, 10.35, 25.6), 'y', -1, 1.3),
-          ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0)]    # SE stair: 2006 plan hatch east of the corridor end
+          ('S7', (32.6, -20.075, 36.4, -17.825), 'x', -1, 1.0),    # SE stair: 2006 plan hatch east of the corridor end
+          # SW stair 1S06-3S06 (interior_layout.md:85: x -38.3..-33.0, y -20.0..-17.5, floor landings at the east end,
+          # west mid-landings kept >= 0.6 m back from the west-wall glass); it replaces the SWL lab rooms (r02)
+          ('S8', (-37.4, -20.075, -33.0, -17.135), 'x', 1, 1.0)]
+S8_HOLE = (-38.05, -20.075, -33.0, -17.135)    # S8 well opens to the west wall; its mid-landings stop 0.6 m short
 S_CUTS = [-38.007, -23.895, -17.555, -13.837, -4.95, 4.95, 13.837, 21.565, 27.905, 38.023]
 W_CUTS = [-17.06, -7.76, 2.74, 5.83, 8.53, 11.74, 20.94]
 E_CUTS = [-17.75, -11.41, -5.08, 1.26, 10.0, 12.7, 17.7]
@@ -2200,7 +2204,7 @@ def corridor_lines(n):
             L.append(('x', -21.1, -27.81, -20.075, [D(-22.6)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
-    L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
+    L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
     L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
     L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
     L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
@@ -2279,7 +2283,8 @@ def core_lines(n=1):
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
               ('y', 10.0, 29.675, 38.023), ('y', 12.7, 29.675, 38.023),                           # S5
               ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
-              ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825)]                         # S7
+              ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825),                         # S7
+              ('y', -20.175, -38.007, -29.575)]                                                    # S8
     return L
 
 
@@ -2287,7 +2292,7 @@ def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [s[1] for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
+    H += [S8_HOLE if s[0] == 'S8' else s[1] for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
     if n == 2:
         H.append(LOBBY)
     return H
@@ -2404,6 +2409,10 @@ def build_stairs_and_cores(B):
                     well_guard(rail, box, run, land, LD, FFL[4])
                     continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
+                if nm == 'S8':      # glass guard on the free west edge of the mid-landing, 0.6 m off the glass
+                    zm = (FFL[n] + FFL[n + 1]) / 2.0
+                    rail.box(box[0] - 0.02, box[1], zm, box[0], box[3], zm + 0.98, 'glass')
+                    rail.box(box[0] - 0.03, box[1], zm + 0.98, box[0] + 0.01, box[3], zm + 1.03, 'steel')
         else:
             # roof-access stair to the penthouse (straight flight, 5th floor to the roof slab)
             nr = 16
@@ -3632,7 +3641,7 @@ def rooms_of(n):
             # 277 "Brown Archive" (wthr_floorplan_2.jpg label) is fitted as an office, not a lab
             kind = 'office' if (n == 2 and i == 1) else None
             R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
-        R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
+        # the SW corner of the west range holds stair S8 (interior_layout.md:85); no SWL lab room any more (r02)
         # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
         for k, (a, b) in enumerate(W_RANGE):

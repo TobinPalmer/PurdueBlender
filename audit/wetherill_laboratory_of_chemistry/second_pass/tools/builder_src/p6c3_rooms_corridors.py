@@ -48,7 +48,7 @@ def rooms_of(n):
             # 277 "Brown Archive" (wthr_floorplan_2.jpg label) is fitted as an office, not a lab
             kind = 'office' if (n == 2 and i == 1) else None
             R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
-        R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
+        # the SW corner of the west range holds stair S8 (interior_layout.md:85); no SWL lab room any more (r02)
         # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
         for k, (a, b) in enumerate(W_RANGE):
