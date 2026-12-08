@@ -1,0 +1,42 @@
+{
+  "asset_path": "modular\\buildings\\massing_marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+  "sha256": "97bedff3b4ccbf7afa0cc9bf5647c20c992efb3c822156859a3c42f2f340bf96",
+  "scene_name": "Building_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "collection_name": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "root_name": "AssetRoot_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "object_count": 54,
+  "mesh_count": 9,
+  "light_count": 44,
+  "camera_count": 0,
+  "total_verts": 78528,
+  "total_faces": 56735,
+  "leaked_objects": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "HAGL_Atrium_Mural_Tex",
+    "HAGL_Drumhead_Tex",
+    "HAGL_Screen_UI_Tex"
+  ],
+  "external_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -451.0702,
+      -416.206
+    ],
+    "y": [
+      -50.7057,
+      -19.8207
+    ],
+    "z": [
+      -0.38,
+      19.34
+    ]
+  },
+  "true_2d_sat_diff_mat_overlaps": 0,
+  "overlap_samples": [],
+  "exterior_glazing_tris_checked": 352,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
