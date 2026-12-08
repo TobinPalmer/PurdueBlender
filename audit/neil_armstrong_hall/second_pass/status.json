@@ -5,15 +5,15 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "r09 interior module (build_neil_armstrong_hall_interior.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby, ARMS 1010, high bay, corridors/rooms (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet reviewed.",
+    "summary": "r10 interior module (build_neil_armstrong_hall_interior_r10.py): slabs L1/L2/L3 + west wing W2/W3, atrium with the Apollo capsule replica, NW lobby and vestibule, ARMS 1010 150-seat tiered hall, high bay, east lobby open to the east tower, SE wing rooms/corridor, corridors/offices (layout mostly estimates, labelled in interior_layout.md); below-grade levels documented, not modelled. Not yet reviewed.",
     "evidence": [
       "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md"
     ],
-    "checked_revision": "r09 (WIP)"
+    "checked_revision": "r10 (built, not reviewed)"
   },
-  "phase": "building",
-  "current_revision": "r09",
-  "current_asset_sha256": null,
+  "phase": "paused",
+  "current_revision": "r10",
+  "current_asset_sha256": "796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f",
   "reviews": [
     {
       "review": "review_r02",
@@ -37,6 +37,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "Split research mode since 17:38Z (research lead 2c73419b-d280-43c9-b352-95015faa4590). r09 = r08 exterior (user decisions r3-r8 kept) + exterior detail pass (north/south brick runs from RESEARCH ANSWER 7, wings, curtain walls; commits 7b13c5a8, 3b29271e) + new interior. The r09 build + full evidence pass (tools/final_pass.py) is ONE run_blender job; task-1613 was cancelled (19:51Z) and the server restarted at 22:10Z; re-queued as task-1975, which got a slot at 22:29Z (builders == 3b29271e). The asset committed by the coordinator in 8ff38059 is an unreviewed interior WIP build, not a revision; the last reviewed asset is r02 0baafbd1 and the last numbered asset r08 e899a287. Next: verify the build log and check views, comparison sheets, docs, commit, then primary review_r03.",
-  "updated_at": "2026-12-07T22:31:00Z"
+  "notes": "PAUSED 2026-12-08T03:17Z (coordinator). r10 is built and saved in the cache only: cache/neil_armstrong_hall/assets/r10_cand.blend, SHA-256 796b4dce86da..., 1,393,556 bytes, 1802 objects; check set + fresh-open done (r10/wip/check, r10/fresh_open_r10.json). modular/buildings/neil_armstrong_hall.blend still holds r09 (98cdcb520153...). Resume: re-queue final_pass sets plans,interior and matched,views on r10_cand.blend (commands in HANDOFF 'Paused 2026-12-08T03:20Z'), then sheets, docs, copy the asset, commit, primary review in review_r10. Split research mode: research lead 2c73419b-d280-43c9-b352-95015faa4590, nothing pending.",
+  "updated_at": "2026-12-08T03:20:00Z"
 }

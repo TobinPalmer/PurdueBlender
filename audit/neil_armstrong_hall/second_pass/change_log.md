@@ -284,7 +284,10 @@ exist; the views set never ran because a server restart killed the job at 00:53Z
 first-pass strays (service module, engine nozzle) read at the origin after a fresh open, so the harness ground sits at
 -1.42 m and the building floats about 1.3 m in its official views. r10 supersedes it.
 
-## r10 (built by task-2566; release "r10 d")
+## r10 (2026-12-08) — asset SHA-256 `796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f`
+
+1,393,556 bytes. Built by task-2566 (release "r10 d", `build_neil_armstrong_hall_second_pass_r10.py` +
+`build_neil_armstrong_hall_interior_r10.py`) on the cache copy `cache/neil_armstrong_hall/assets/r10_cand.blend`.
 
 ### Exterior (RESEARCH ANSWER 8; README rows 187/188/203/204; sources/annotated_roof_and_east_end_req8.jpg)
 
@@ -312,8 +315,8 @@ All widths, pitches and heights below are estimates from photos and aerials, not
 - **SE wing.** The SW-side corridor is now v 5.5-7.25. Its walls meet the SE face 0.17 / 0.18 m clear of the r10
   windows. The SE-face rooms are cut at 7.3 / 12.86 / 19.29 / 22.5 / 26.4 m (lab, class, office, windowless store), with a
   wall on the tower side.
-- **Strays.** The r8 strays' pose is baked into their meshes (`bake_pose`). Expected minimum z is -0.10 m (to verify
-  in r10).
+- **Strays.** The r8 strays' pose is baked into their meshes (`bake_pose`). Verified: `r10/fresh_open_r10.json`
+  gives world z -0.10..22.911 (r09: -1.40).
 - Also new in r10 (releases a-c): the ARMS 1010 150-seat tiered hall, rig 13, the NW vestibule and X-37B, and the NW
   doors bay with 2 door pairs and a Sea Wolf pier.
 
@@ -322,3 +325,11 @@ All widths, pitches and heights below are estimates from photos and aerials, not
 - py_compile and undef_check: 0 problems on both builders.
 - Facade harness: 0 conflicts on all 9 faces.
 - Stub run of build_inner_roof: z 16.70..21.58 m.
+
+### Build checks (task-2566 Blender log and `r10/fresh_open_r10.json`)
+
+- Log: `ARMS_INT release r10 d src c694b4bf1af3`, window check 0 slab/ceiling crossings (7 slab edges hidden behind
+  floor-line transoms), `ARMS_SP_DONE 1802`, no `ARMS_INT_ERROR` or `ARMS_EXT_SOFT_ERROR` lines.
+- Fresh open: scene, collection and root present, root at identity, 1802 objects (1766 meshes), no linked libraries,
+  no external images, no objects without a material. World bounds x -93.808..89.695, y -42.32..21.632,
+  z -0.10..22.911 m.

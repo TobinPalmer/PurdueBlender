@@ -175,3 +175,22 @@ West wing = plain rectangle with straight 45-degree west wall, only the glass to
 - Footprint note for the review/handoff: the west wing's north end lies about 11-14 m west of the ortho/LiDAR outline because
   of the user's r5 widening (change_log r6), and the SE wing west junction is at x 40.5 versus about 31.5 on the ortho
   (dossier README, south brick run). Both are user decisions; they stay as they are and go into TODO_handoff as human-review items.
+
+## Paused 2026-12-08T03:20Z (coordinator pause; user paused all agents)
+- Stopped while the two r10 render jobs were still queued (task-2819 at position 19 of 30, task-2820 at 20 of 30). Both were
+  killed before they got a slot, so nothing rendered and no output is partial. No Blender process of this building is running.
+- State: r10 built and saved in the cache only (`cache/neil_armstrong_hall/assets/r10_cand.blend`, SHA-256
+  796b4dce86dae5cf57ca5f3d4c3d8aa920c7833e6a00f801c5acd2a6f576453f, 1,393,556 bytes). Done for r10: check set
+  (`r10/wip/check/`, 6 views) and fresh-open (`r10/fresh_open_r10.json`). The 5 old interior PNGs in `r10/interior/` have
+  no settings record, so the interior set is re-run whole. `modular/buildings/neil_armstrong_hall.blend` still holds r09.
+- Re-queue first (run from the working copy; `$C` = the r10_cand.blend path above, `$R` = absolute path of
+  `audit/neil_armstrong_hall/second_pass/r10`, `$F` = absolute path of `audit/neil_armstrong_hall/second_pass/tools/final_pass.py`):
+  1. `python audit/second_pass_rossen_next30/tools/run_blender.py --building neil_armstrong_hall --timeout 28800 --wait 54000 --tail 120 -- "$C" --python "$F" -- "$C" "$R" --sets plans,interior --res 1000 --samples 24`
+  2. the same command with `--sets matched,views`
+  Afterwards check that the SHA of r10_cand.blend is still 796b4dce...
+- Then: review the renders (east end, SE door bay, roof court, tower_lobby, se_wing_lab, sections); build the comparison
+  sheets (`tools/sheets.py r10/sheet_pairs.json r10/comparisons`); make the r10 plan_L1 footprint overlays
+  (`cache/.../scratch/overlay_ortho.py`, `overlay_ndhm.py`); Copy-Item the candidate to the asset path and verify its SHA;
+  update change_log, status and HANDOFF; commit; start the primary review. The prompt is ready:
+  `cache/.../scratch/reviewer_prompt_r10.md` (review folder **review_r10**, per brief section 7; confirmation folder review_r10_confirm).
+- No reviewer subagent is running, no research request is pending (the next request number is 9), and no timers are set.
