@@ -164,7 +164,7 @@
         "north_basement_bulkhead_pre_conifer_growth",
         "west_porch_steps_and_roof_valleys"
       ],
-      "limitations": "Overhead view only; resolves shingle course directions (N-S on main West/East slopes, E-W on West/East dormers and 1S East wing), central masonry chimney at (304.60, 150.33), and 2005 uncovered North cellar bulkhead, but not vertical wall openings."
+      "limitations": "Overhead view only; resolves shingle course directions (N-S on main West/East slopes, E-W on West/East dormers and 1S East wing), central masonry chimney at (304.4, 152.1), and 2005 uncovered North cellar bulkhead, but not vertical wall openings."
     },
     {
       "view_id": "V10_ECN_CAM67_2020_OCCLUSION_CHECK",

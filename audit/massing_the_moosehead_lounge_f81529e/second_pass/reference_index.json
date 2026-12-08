@@ -27,7 +27,10 @@
       ],
       "features": "Directly resolves warm reddish-brown architectural asphalt shingle roof across all zones; crisp white painted bargeboard/rake trim on South main gable peaking at X=302.18 m; dark slate/blue-gray shaded South gable wall with two symmetric 2F window openings (X~299.6 m, 304.3 m); West covered front porch shed roof (X=292.6..295.6 m) with 5 white porch steps at Y=151.5 m and 3 street-curb terrace steps at X=289.1 m; West front cross-gable dormer; East rear gabled dormer; and white south fascia/gutter on the 1-story East wing.",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 95.0],
+        "position_campus_xy_m": [
+          308.0,
+          95.0
+        ],
         "height_above_z0_m": 600.0,
         "heading_deg": 0.0,
         "perspective": "near-nadir aerial with slight S->N off-nadir lean (~5 deg)"
@@ -35,7 +38,7 @@
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s01_esri_z20_2023_ortho_clean.jpg",
       "annotated_local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s01b_esri_z20_2023_south_gable_zoom.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/esri_z20_2023_clean.jpg",
-      "sha256": "5db93acbf36b1c199911cd6bbdb463d5148b7034cf85db257be4da5a10fd0187",
+      "sha256": "5db93acbf36b1c1925a5f2ef9b025ea4a27968d2a75634cd0c382eee8efcde35",
       "annotated_sha256": "2ff0eda304b4c1e95e4ff47d67fbcf22e9cf4ef00f0bd716cdbf236a8eb03121"
     },
     {
@@ -57,14 +60,17 @@
       ],
       "features": "14,922 cropped 3D returns (1,223 over building+porch+1.2 m eave buffer) in EPSG:2968 + NAVD88 ftUS converted to campus XY and metres above perimeter ground median Z0 = 188.342 m NAVD88. Measures: Grant St sidewalk -0.41 m, front lawn +0.13 m, W Lutz sidewalk -1.01 m, East parking lot -0.79 m; P1 West porch shed roof Z=3.17->4.11 m (25.3 deg / 5.67:12); P2/P3 Main N-S side-gable roof ridge at X=302.18 m, Z=8.07 m, eaves Z~4.34-4.50 m (27.35 deg / 6.2:12); P4/P5 West front cross-gable ridge at Y=152.10 m, Z=7.87 m (33.3 deg / 7.9:12); P6 East rear gabled dormer ridge at Y=152.85 m, Z=7.23 m, eaves Z=6.55 m (20.3 deg); NE catslide down to Z=3.95 m at X=310.95 m; North bulkhead roof Z=1.48-1.62 m; P7/P8 1-story East wing E-W gable ridge at Y=149.76 m, Z=3.29 m, eaves Z=2.58-2.64 m (10.76 deg / 2.28:12).",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 152.0],
+        "position_campus_xy_m": [
+          308.0,
+          152.0
+        ],
         "height_above_z0_m": 1200.0,
         "heading_deg": null,
         "perspective": "airborne LiDAR 3D point cloud + top-down elevation map and 3 orthographic sections"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s02_lidar_3dep_2018_elevation_sections.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/moosehead_lidar_2018.npz",
-      "sha256": "82e9d1e5991f8145dddb24d07bc209044006c419bf435bfaa147e7e2b99b0862"
+      "sha256": "82e9d1e5991f814537fe871e2511d9c9e0f6f9ca1c40decb4bcb450f162c151b"
     },
     {
       "id": "S03",
@@ -82,14 +88,17 @@
       ],
       "features": "Demonstrates why 2018 automated state footprint OBJECTID 409924 overlaps 94.45% of OSM 910910470 (including the West porch roof edge to X~291-292.9 m) while erroneously merging across the narrow ~1.1-2.2 m southern roof gap onto 432 and 428 N Grant St.",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 145.0],
+        "position_campus_xy_m": [
+          308.0,
+          145.0
+        ],
         "height_above_z0_m": 600.0,
         "heading_deg": 0.0,
         "perspective": "near-nadir orthophoto with vector footprint overlay"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s03_indiana_current_imagery_footprint_conflict.jpg",
       "prior_audit_path": "audit/massing_the_moosehead_lounge_f81529e/sources/indiana_current_imagery_site.tif",
-      "sha256": "44bb473edc780c188240ca69a282c8b02de74b2b1031e1939365b33d08a40cf2"
+      "sha256": "44bb473edc780c18e6a1b28f4cb35bc5405c091da13846d9abdedfddb327587c"
     },
     {
       "id": "S04",
@@ -106,14 +115,17 @@
       ],
       "features": "Establishes roof renovation timeline: light-medium gray shingles in 2007-2018 replaced c. 2019-2020 (prior to 2020-12-16 release) with warm reddish-brown architectural asphalt shingles across all roof sections (main house, W porch, dormers, and 1S East wing). Confirms unchanged roof geometry between 2018 LiDAR and 2023-2025 imagery.",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 152.0],
+        "position_campus_xy_m": [
+          308.0,
+          152.0
+        ],
         "height_above_z0_m": 600.0,
         "heading_deg": 0.0,
         "perspective": "multi-epoch near-nadir satellite/aerial sequence"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s04_wayback_multi_epoch_2014_2025.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/wayback_multi_epoch_sheet.jpg",
-      "sha256": "f944053a3b49bf4456433a903923e6d687d432989ab2a38a03737a2b5da7209f"
+      "sha256": "f944053a3b49bf44bf25a0b91ba70463652a605e9f729d742050a39c2a901a63"
     },
     {
       "id": "S05",
@@ -130,14 +142,17 @@
       ],
       "features": "Shows 434 N Grant St at far right edge across N Grant St from Northwestern Parking Garage and south across W Lutz Ave from 442-454 N Grant St; confirms pre-2019 gray shingle roof and demonstrates lower-facade occlusion by PGNW and mature street trees.",
       "viewpoint": {
-        "position_campus_xy_m": [-220.0, -320.0],
+        "position_campus_xy_m": [
+          -220.0,
+          -320.0
+        ],
         "height_above_z0_m": 260.0,
         "heading_deg": 48.0,
         "perspective": "distant helicopter oblique looking NE"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s05_purdue_earchives_pb2613_2007_oblique.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/pbuildings_2613_max.jpg",
-      "sha256": "0c614a719b888116ca8d7798e2734e2cc7b4717a7a528a290985c69c5d376c6f"
+      "sha256": "0c614a719b8881168b19052ea0e3d71dcdcfcd7338a8cf5fdf7c82fd01caf948"
     },
     {
       "id": "S06",
@@ -154,14 +169,17 @@
       ],
       "features": "Opposing distant helicopter oblique looking NW across Chauncey Village toward Knoy Hall (401 N Grant St), PGNW, and the tree-lined 400 N Grant St residential block.",
       "viewpoint": {
-        "position_campus_xy_m": [820.0, -340.0],
+        "position_campus_xy_m": [
+          820.0,
+          -340.0
+        ],
         "height_above_z0_m": 280.0,
         "heading_deg": 310.0,
         "perspective": "distant helicopter oblique looking NW"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s06_purdue_earchives_pb2618_2007_oblique.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/pbuildings_2618_max.jpg",
-      "sha256": "7ab1f43fcbfec4ddcc378c18b62c1e6e1c147729335c3b17cb66c278f3a154d9"
+      "sha256": "7ab1f43fcbfec4ddbac65a1d0fba603112b0ad915055d78707e63686b6e5a2d5"
     },
     {
       "id": "S07",
@@ -187,14 +205,17 @@
       ],
       "features": "Establishes legal parcel 79-07-19-227-011.000-026 (Rusk's Addn Lot 6, 5,655 sq ft, distinct from 432 N Grant St to south); Year Built 1925, Remodeled 1980; 3-Family Dwelling (Units 1-3, 8 BR / 4 BA); StoryHeight 1.5; OverallConstruction '2/6 Masonry' (1/3 masonry, 2/3 frame/siding); exact tape-measured CAMA sub-areas: 131177 1.5S Main House 42x26 ft = 1,092 sf Floor 1 + 1,092 sf Upper + 1,092 sf Basement; 131180 1S East Wing = 794 sf Floor 1 (0 sf Upper, 0 sf Basement; Floor1UseArea = 1,886 sf, TotalUseArea = 2,978 sf); 131178 West Porch 9x26 ft = 234 sf; 131179 North Bulkhead 8x4 ft = 32 sf (TotalPorchArea = 266 sf); SHAARD 157-333-13100 Contributing historic status; 5 OSM doors (V21 Unit 1 main L=0, V20 Unit 2 main L=0, V14 Unit 3 main L=0, V10 Unit 1 secondary L=-0.5, V03 Unit 1 cellar L=-1); and OSM 3+5 front steps + W Lutz side steps.",
       "viewpoint": {
-        "position_campus_xy_m": [306.0, 152.0],
+        "position_campus_xy_m": [
+          306.0,
+          152.0
+        ],
         "height_above_z0_m": null,
         "heading_deg": null,
         "perspective": "planimetric GIS/CAMA/OSM registration diagram"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s07_assessor_parcel_sketch_osm_plan.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/assessor_GRM25_1to4_L0.json",
-      "sha256": "3e3949111f1b723dfa5632f848bd463922f24d47c8e18e677a0b04e05a21ba18"
+      "sha256": "3e3949111f1b723d28fbdfbf9883ff5bb6bf6870c4b971ffdc9ab06c77d45c65"
     },
     {
       "id": "S08",
@@ -210,14 +231,17 @@
       ],
       "features": "Shows the NE corner of N Grant St & W Lutz Ave (~18 m north of 434 N Grant St) for streetscape curb, sidewalk, and local multi-family masonry/siding context; confirms 434 N Grant St itself is not depicted on Weida's public website.",
       "viewpoint": {
-        "position_campus_xy_m": [280.0, 172.0],
+        "position_campus_xy_m": [
+          280.0,
+          172.0
+        ],
         "height_above_z0_m": 1.6,
         "heading_deg": 45.0,
         "perspective": "street-level oblique of neighboring parcel north across W Lutz Ave"
       },
       "local_path": "audit/massing_the_moosehead_lounge_f81529e/second_pass/sources/s08_weida_442_grant_context.jpg",
       "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_the_moosehead_lounge_f81529e/refs/weida_442_grant.jpg",
-      "sha256": "7c0a246d0b99b3668557c8d9bf5cb715ab6613e5a36567bc0661e125eb3b5908"
+      "sha256": "7c0a246d0b99b366466a64c22097293f688cdc2674357334b1b70685cde818c2"
     },
     {
       "id": "S09",
@@ -239,7 +263,10 @@
       ],
       "features": "Sharp low-sun leaf-off 2013 orthophoto resolves N–S shingle courses on the West main slope vs E–W shingle courses on the West & East gable dormers and 1-story East wing; pinpoints the square central masonry chimney (~0.55 x 0.55 m brick shaft + concrete cap + dark flue pot at X~304.4 m, Y~152.1 m, casting a ~1.7 m due-North shadow to Y~153.8 m in S01); and compares 2005 light-gray shingles (with unobstructed North cellar bulkhead) against 2013/2018/2023 imagery.",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 151.0],
+        "position_campus_xy_m": [
+          308.0,
+          151.0
+        ],
         "height_above_z0_m": 600.0,
         "heading_deg": 0.0,
         "perspective": "multi-epoch leaf-off aerial orthophotos (0.05-0.15 m/px)"
@@ -268,7 +295,10 @@
       ],
       "features": "Independent RANSAC plane calibration confirming symmetric 6.2:12 (27.2 deg) N–S main gable slopes (RMSE 0.033-0.036 m), West and East E–W gable dormers, and 1-story East wing 2.25:12 E–W gable (RMSE 0.025 m). Intensity check (int=6390 vs roof 9500-11800) also confirms isolated point (304.60, 150.33, Z_Z0=8.96 m) is a lower twig of the 14.5 m SE yard tree, while the ~0.55 m chimney at (304.4, 152.1) sits between ~0.65 m LiDAR posts.",
       "viewpoint": {
-        "position_campus_xy_m": [308.0, 152.0],
+        "position_campus_xy_m": [
+          308.0,
+          152.0
+        ],
         "height_above_z0_m": 1200.0,
         "heading_deg": null,
         "perspective": "plan + E-W and N-S analytical RANSAC elevation sections"
@@ -291,7 +321,10 @@
       ],
       "features": "5-anchor 3D pinhole camera calibration on 3840x2160 cam67 proves 434 N Grant St (308.3, 152.2, Z=7.5 m) projects to u=1092, v=619 at depth 280.8 m directly behind Knoy Hall's 4-story West brick mass (u=885..2565, depth 85..115 m), preventing misattribution of residential gables visible right of Knoy (which lie south of Northwestern Ave near Delta Tau Delta).",
       "viewpoint": {
-        "position_campus_xy_m": [95.7, -48.5],
+        "position_campus_xy_m": [
+          95.7,
+          -48.5
+        ],
         "height_above_z0_m": 14.2,
         "heading_deg": 60.8,
         "perspective": "elevated 4K campus webcam looking ENE across MGL demolition & Knoy Hall"
