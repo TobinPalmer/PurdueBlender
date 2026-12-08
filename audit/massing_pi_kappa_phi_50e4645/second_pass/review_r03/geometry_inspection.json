@@ -1,0 +1,38 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_pi_kappa_phi_50e4645.blend",
+  "asset_sha256": "4a55858c4dbfc57ccd0ef0ef30ddd9111b2a3e5019f1e35aabed4034a4c34665",
+  "expected_collection": "Asset_massing_pi_kappa_phi_50e4645",
+  "collection_found": true,
+  "object_count": 100,
+  "mesh_count": 65,
+  "light_count": 35,
+  "other_types": [],
+  "visible_lights": [],
+  "leaked_objects": [],
+  "total_verts": 203267,
+  "total_faces": 57997,
+  "bounds_min": [
+    300.0027,
+    -89.3995,
+    0.0
+  ],
+  "bounds_max": [
+    318.5401,
+    -65.5544,
+    10.55
+  ],
+  "size_m": [
+    18.5374,
+    23.8451,
+    10.55
+  ],
+  "packed_images": [],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "true_2d_diff_mat_coplanar_total": 0,
+  "true_2d_diff_mat_coplanar_top": {},
+  "true_2d_diff_mat_samples": [],
+  "glazing_checked": 110,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}
