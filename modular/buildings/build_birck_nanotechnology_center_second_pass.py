@@ -41,8 +41,8 @@ Z_PARAPET    = 13.50  # Perimeter parapet metal coping top
 Z_ATRIUM_CAP = 13.68  # Curved North Atrium fascia top
 Z_PROW_TOP   = 13.85  # Central Oxidized Copper Prow top
 Z_SKYLIGHT   = 14.15  # Central Atrium skylight monitor ridge
-Z_PENT_MAIN  = 15.40  # Main cleanroom AHU penthouse screen top
-Z_PENT_WING  = 14.90  # Wing mechanical penthouse screen top
+Z_PENT_MAIN  = 14.55  # Main cleanroom AHU penthouse screen top (leaves dramatic 1.65 m high-plume stacks to 16.20 m!)
+Z_PENT_WING  = 14.30  # Wing mechanical penthouse screen top
 Z_STACK_TOP  = 16.20  # High-plume lab exhaust stack nozzle top (matches baseline 16.20 m)
 
 WALL_T = 0.36         # Exterior wall thickness (inward from exact GIS perimeter)
@@ -472,6 +472,11 @@ def build_materials():
     _new_mat("BRK_Porcelain", (0.86, 0.86, 0.85), rough=0.12, spec=0.75)
     _new_mat("BRK_Mirror", (0.88, 0.90, 0.92), rough=0.02, metal=1.0, spec=0.90)
     _new_mat("BRK_SafetyYellow", (0.72, 0.52, 0.04), rough=0.42, spec=0.40)
+    _new_mat("BRK_LightLens", (0.94, 0.95, 0.97), rough=0.18, spec=0.60)
+    _new_mat("BRK_RubberBlack", (0.025, 0.026, 0.028), rough=0.78, spec=0.20)
+    _new_mat("BRK_ValveRed", (0.58, 0.055, 0.045), rough=0.35, metal=0.25, spec=0.50)
+    _new_mat("BRK_PlantGreen", (0.055, 0.21, 0.075), rough=0.72, spec=0.25)
+    _new_mat("BRK_Baseboard", (0.14, 0.15, 0.17), rough=0.55, spec=0.30)
 
 # ==============================================================================
 # 4. BMESH GEOMETRY BUILDER WITH AUTO WORLD-SCALE BOX UVs & MATERIAL SLOTS
@@ -532,16 +537,16 @@ class MeshBuilder:
             self._apply_box_uv(f)
 
     def add_oriented_box(self, origin: Vector, t_vec: Vector, n_vec: Vector,
-                         s0: float, s1: float, d0: float, d1: float, z0: float, z1: float, mat_name: str):
-        """Box aligned with tangent t_vec (s0..s1), outward normal n_vec (d0..d1), and Z (z0..z1)."""
+                         s0: float, s1: float, d0: float, d1: float, z0: float, z1: float, mat_name: str,
+                         mat_inner: str | None = None):
+        """Box aligned with tangent t_vec (s0..s1), outward normal n_vec (d0..d1), and Z (z0..z1).
+        When mat_inner is given, inward-facing (-n_vec) face uses mat_inner (e.g. BRK_Drywall inside exterior walls!)."""
         if s1 <= s0 + 1e-5 or d1 <= d0 + 1e-5 or z1 <= z0 + 1e-5:
             return
         mi = self.mat_i(mat_name)
-        # Ensure right-handed orientation: t x n = +Z or -Z
+        mi_in = self.mat_i(mat_inner) if mat_inner else mi
         cross_z = t_vec.x * n_vec.y - t_vec.y * n_vec.x
         if cross_z < 0:
-            # standard CCW: t = dir, n = outward right-hand normal -> t x n = -Z
-            # so (s0,d0), (s0,d1), (s1,d1), (s1,d0) is CCW looking from +Z!
             corners2 = [(s0, d0), (s0, d1), (s1, d1), (s1, d0)]
         else:
             corners2 = [(s0, d0), (s1, d0), (s1, d1), (s0, d1)]
@@ -560,9 +565,72 @@ class MeshBuilder:
         ]
         for fv in f_defs:
             f = self.bm.faces.new(fv)
+            f.normal_update()
+            # Detect inward (-n_vec) face cleanly via normal dot product!
+            if mat_inner and f.normal.dot(n_vec) < -0.85:
+                f.material_index = mi_in
+            else:
+                f.material_index = mi
+            self._apply_box_uv(f)
+
+    def add_sloped_beam(self, x0: float, x1: float, y_a: float, z_a: float, y_b: float, z_b: float,
+                        h_thick: float, mat_name: str):
+        """Continuous sloped structural prism (for solid stair stringers, soffits, glass balustrades, & handrails!)."""
+        if x1 <= x0 + 1e-5:
+            return
+        mi = self.mat_i(mat_name)
+        # Ensure y_a -> y_b ordering keeps positive outward normals
+        if y_b < y_a:
+            y_a, z_a, y_b, z_b = y_b, z_b, y_a, z_a
+        v = [
+            self.bm.verts.new((x0, y_a, z_a)),
+            self.bm.verts.new((x1, y_a, z_a)),
+            self.bm.verts.new((x1, y_b, z_b)),
+            self.bm.verts.new((x0, y_b, z_b)),
+            self.bm.verts.new((x0, y_a, z_a + h_thick)),
+            self.bm.verts.new((x1, y_a, z_a + h_thick)),
+            self.bm.verts.new((x1, y_b, z_b + h_thick)),
+            self.bm.verts.new((x0, y_b, z_b + h_thick)),
+        ]
+        f_defs = [
+            (v[0], v[3], v[2], v[1]),
+            (v[4], v[5], v[6], v[7]),
+            (v[0], v[1], v[5], v[4]),
+            (v[2], v[3], v[7], v[6]),
+            (v[3], v[0], v[4], v[7]),
+            (v[1], v[2], v[6], v[5]),
+        ]
+        for fv in f_defs:
+            f = self.bm.faces.new(fv)
             f.material_index = mi
             f.normal_update()
             self._apply_box_uv(f)
+
+    def add_cyl_axis(self, p0: tuple[float, float, float], p1: tuple[float, float, float],
+                     r: float, segs: int, mat_name: str):
+        """Arbitrary-axis cylinder (for horizontal grab bars, gooseneck faucets, pipes, handrails, guy struts!)."""
+        a = Vector(p0); b = Vector(p1); d = b - a
+        L = d.length
+        if L < 1e-4:
+            return
+        axis = d / L
+        ref = Vector((0, 0, 1)) if abs(axis.z) < 0.9 else Vector((1, 0, 0))
+        u = axis.cross(ref).normalized()
+        w = axis.cross(u).normalized()
+        mi = self.mat_i(mat_name)
+        va = []; vb = []
+        for k in range(segs):
+            ang = 2.0 * math.pi * k / segs
+            off = (u * math.cos(ang) + w * math.sin(ang)) * r
+            va.append(self.bm.verts.new(a + off))
+            vb.append(self.bm.verts.new(b + off))
+        for k in range(segs):
+            k2 = (k + 1) % segs
+            f = self.bm.faces.new((va[k], va[k2], vb[k2], vb[k]))
+            f.material_index = mi; f.normal_update(); self._apply_box_uv(f)
+        for cap in (list(reversed(va)), vb):
+            f = self.bm.faces.new(cap)
+            f.material_index = mi; f.normal_update(); self._apply_box_uv(f)
 
     def add_prism(self, poly_xy: list[tuple[float, float]], z0: float, z1: float,
                   mat_top: str, mat_side: str | None = None, mat_bot: str | None = None):
@@ -714,11 +782,12 @@ class MeshBuilder:
                          mullion_step: float = 1.60,
                          transom_rel_z: list[float] | None = None,
                          add_louvers: bool = False,
-                         sill_mat: str | None = None):
+                         sill_mat: str | None = None,
+                         mat_inner: str | None = None):
         """
         Build a clean, solid pierced exterior or interior wall from p0 to p1 (CCW -> outward normal = (dy, -dx)).
         openings = [(s0, s1, oz0, oz1), ...] in distance-along-wall s in [0, L] and elevation Z.
-        ZERO blocked glazing, ZERO coplanar overlaps!
+        When mat_inner is set (e.g. BRK_Drywall), inward faces & interior sill/jamb trims are finished cleanly!
         """
         dv = p1 - p0
         L = dv.length
@@ -738,7 +807,7 @@ class MeshBuilder:
                 ops.append((a, b, za, zb))
 
         if not ops:
-            self.add_oriented_box(p0, t, n, 0.0, L, -thickness, 0.0, z_bot, z_top, mat_wall)
+            self.add_oriented_box(p0, t, n, 0.0, L, -thickness, 0.0, z_bot, z_top, mat_wall, mat_inner=mat_inner)
             return
 
         # Partition wall into non-overlapping rectangular grid cells in (s, z)
@@ -757,7 +826,7 @@ class MeshBuilder:
                     continue
                 is_open = any(o[0] <= sm <= o[1] and o[2] <= zm <= o[3] for o in ops)
                 if not is_open:
-                    self.add_oriented_box(p0, t, n, sa, sb, -thickness, 0.0, za, zb, mat_wall)
+                    self.add_oriented_box(p0, t, n, sa, sb, -thickness, 0.0, za, zb, mat_wall, mat_inner=mat_inner)
 
         # Build recessed glazing, mullions, limestone sills, and solar louvers inside each opening
         for sa, sb, za, zb in ops:
@@ -788,10 +857,13 @@ class MeshBuilder:
                             frame_mb.add_oriented_box(p0, t, n, sa + ft + 0.002, sb - ft - 0.002,
                                                       fd0 + 0.01, fd1 + 0.020, tz - 0.028, tz + 0.028, mat_frame)
 
-                # Projecting Indiana Limestone Sill (offset cleanly below frame)
+                # Projecting Indiana Limestone Sill (exterior) + clean interior sill ledge when mat_inner set
                 if sill_mat is not None:
                     frame_mb.add_oriented_box(p0, t, n, sa - 0.04, sb + 0.04, -0.05, 0.075,
                                               za - 0.085, za - 0.012, sill_mat)
+                if mat_inner is not None:
+                    frame_mb.add_oriented_box(p0, t, n, sa - 0.02, sb + 0.02, -thickness - 0.045, -thickness + 0.07,
+                                              za - 0.055, za - 0.012, "BRK_Limestone")
 
             if glass_mb is not None:
                 # Single continuous pane strictly inside frame rebate (never coplanar with frame faces!)
@@ -892,9 +964,14 @@ def build_exterior(col, root):
             sz = z0 + ft + ks * dz
             mb.add_oriented_box(p0, t, n_out, s0 + ft + 0.01, s1 - ft - 0.01, 0.055, 0.155, sz - 0.032, sz + 0.032, "BRK_Aluminum")
 
-    # 6A. Ground Plinth Foundation (Z = 0.00..0.185 m, inset 0.02 m inside outer wall line so never coplanar!)
+    # 6A. Ground Plinth Foundation (Z = 0.00..0.175 m -> 10 mm clear of Int_Slabs_F1 at 0.185 -> 0 same-mat overlap!)
     plinth_xy = inset_polygon_2d(ENV_XY, 0.02)
-    mb_plinth.add_prism(plinth_xy, Z_GRADE, Z_1_FLR - GAP, "BRK_Concrete", "BRK_Limestone", "BRK_Concrete")
+    mb_plinth.add_prism(plinth_xy, Z_GRADE, Z_1_FLR - 0.025, "BRK_Concrete", "BRK_Limestone", "BRK_Concrete")
+
+    def add_ext_box(p0, t, n_out, s0, s1, d0, d1, z0, z1, mat_name):
+        """Exterior wall box with automatic finished BRK_Drywall on inward (-n_out) face for occupied levels!"""
+        in_mat = "BRK_Drywall" if z0 < Z_ROOF - 0.05 else None
+        mb_walls.add_oriented_box(p0, t, n_out, s0, s1, d0, d1, z0, z1, mat_name, mat_inner=in_mat)
 
     # 6B. Walk every segment of ENV_PTS to construct exact pierced 3-story exterior walls
     n_pts = len(ENV_PTS)
@@ -949,12 +1026,8 @@ def build_exterior(col, root):
 
         # 3) Splayed North-West & North-East Office/Research Wings (Pale Metal Panels + Pierced Ribbon Windows + Solar Louvers!)
         if tag in ("north_ne_splay", "north_nw_splay"):
-            # Limestone ground plinth band (0.00..0.95)
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
-            # Brick lower/pier accent band on outer half, Metal panel upper
-            # Actually match photo: pale warm-gray metal panels across the entire splayed north office wing!
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops = []
-            # 4 structural 6.09m window bays + exterior pilasters centered strictly on the solid wall piers!
             bay_count = 4
             margin = 1.60
             usable = seg_len - 2 * margin
@@ -962,27 +1035,27 @@ def build_exterior(col, root):
             for b in range(bay_count):
                 s_a = margin + b * bay_w + 0.65
                 s_b = margin + (b + 1) * bay_w - 0.65
-                ops.append((s_a, s_b, 1.08, 3.65))   # F1 office/lab ribbon
-                ops.append((s_a, s_b, 5.28, 7.85))   # F2 office/lab ribbon
-                ops.append((s_a, s_b, 9.48, 12.00))  # F3 office/lab ribbon
+                ops.append((s_a, s_b, 1.08, 3.65))
+                ops.append((s_a, s_b, 5.28, 7.85))
+                ops.append((s_a, s_b, 9.48, 12.00))
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.45, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.45, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            # Crisp aluminum roof fascia/parapet
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
-            # Structural exterior pilasters aligned strictly on the 5 solid piers (projecting OUTWARD 0.02..0.72 m -> NEVER blocking glass!)
+            # Structural exterior pilasters aligned strictly on the 5 solid piers (caps strictly outward d=0.065..0.75 -> 0 overlap with coping!)
             for b in range(bay_count + 1):
                 ps = margin + b * bay_w
                 mb_walls.add_oriented_box(p0, t, n_out, ps - 0.30, ps + 0.30, 0.02, 0.72, Z_GRADE, 0.94, "BRK_Limestone")
                 mb_walls.add_oriented_box(p0, t, n_out, ps - 0.30, ps + 0.30, 0.02, 0.72, 0.96, Z_PARAPET, "BRK_MetalPanel")
-                mb_walls.add_oriented_box(p0, t, n_out, ps - 0.33, ps + 0.33, 0.01, 0.75, Z_PARAPET + 0.015, Z_PARAPET + 0.095, "BRK_Aluminum")
+                mb_walls.add_oriented_box(p0, t, n_out, ps - 0.33, ps + 0.33, 0.065, 0.75, Z_PARAPET + 0.030, Z_PARAPET + 0.105, "BRK_Aluminum")
             continue
 
         # 4) Recessed North Atrium Flank Joins (north_ne_recess, north_nw_recess) — glazed connector bays
         if tag in ("north_ne_recess", "north_nw_recess"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops = [
                 (0.75, seg_len - 0.75, 1.08, 3.65),
                 (0.75, seg_len - 0.75, 5.28, 7.85),
@@ -991,26 +1064,28 @@ def build_exterior(col, root):
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.45, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.45, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         # 5) East & West Projecting Stairwell Tower Outer Faces — full-height vertical stair glazing!
         if tag in ("east_stair_bump_e", "west_stair_bump_w"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops = [(0.65, seg_len - 0.65, 1.10, 12.10)]
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, Z_ROOF, WALL_T, "BRK_PurdueBrick", ops,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.40, transom_rel_z=[2.2, 4.4, 6.6, 8.8], add_louvers=False, sill_mat="BRK_Limestone"
+                mullion_step=1.40, transom_rel_z=[2.2, 4.4, 6.6, 8.8], add_louvers=False, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         # 6) East & West Splayed Office Wing Side Walls (east_ne_splay, west_nw_splay)
         if tag in ("east_ne_splay", "west_nw_splay"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops = []
             for s_a, s_b in ((1.6, 5.4), (6.8, seg_len - 1.6)):
                 if s_b - s_a > 1.2:
@@ -1022,108 +1097,132 @@ def build_exterior(col, root):
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.50, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.50, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
-        # 7) East Mid Wall (Facing Bindley Bioscience Center — F1 Brick + F2 Bindley Skybridge Glazed Portal + Lab Ribbons!)
+        # 7) East Mid Wall (Facing Bindley Bioscience Center — F1 Brick + Distinctive F2 Bindley Skybridge Architectural Collar!)
         if tag == "east_mid":
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops = [
-                # Southern lab bays (F1, F2, F3)
                 (2.0, 10.5, 1.15, 3.55),
                 (2.0, 10.5, 5.30, 7.75),
                 (2.0, 10.5, 9.50, 11.95),
-                # Central Bindley F2 Connector Glazed Portal & F1/F3 ribbons
                 (13.0, 20.0, 1.15, 3.55),
-                (13.0, 20.0, 4.65, 8.20),  # tall Bindley skybridge portal glazing at F2!
+                (13.0, 20.0, 4.60, 8.28),  # Tall Bindley skybridge connector portal at F2!
                 (13.0, 20.0, 9.50, 11.95),
-                # Northern lab bay
                 (22.5, 29.8, 1.15, 3.55),
                 (22.5, 29.8, 5.30, 7.75),
                 (22.5, 29.8, 9.50, 11.95),
             ]
-            # Grounded Discovery Park Purdue Brick lower 2 floors + Metal Panel 3rd floor!
+            # Lower 2 floors: Bindley portal built separately with add_louvers=False so collar & louvers never overlap!
+            ops_f1_f2_std = [o for o in ops if o[3] < 8.6 and not (o[0] == 13.0 and o[2] > 4.0)]
+            ops_bindley   = [o for o in ops if o[0] == 13.0 and 4.0 < o[2] < 8.6]
             mb_walls.add_wall_pierced(
-                p0, p1, 0.95, 8.65, WALL_T, "BRK_PurdueBrick", [o for o in ops if o[3] < 8.6],
+                p0, p1, 0.95, 8.65, WALL_T, "BRK_PurdueBrick", ops_f1_f2_std + ops_bindley,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=False, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            # Add solar louvers ONLY on standard lab windows (skip Bindley skybridge portal which has its own collar canopy!)
+            for sa, sb, za, zb in ops_f1_f2_std:
+                w = sb - sa; lz = zb + 0.04
+                n_br = max(2, int(round(w / 2.8)) + 1)
+                for kb in range(n_br):
+                    bs = sa + 0.08 + kb * ((w - 0.16) / max(1, n_br - 1))
+                    mb_louvers.add_oriented_box(p0, t, n_out, bs - 0.025, bs + 0.025, 0.020, 0.80, lz - 0.070, lz + 0.070, "BRK_Louvers")
+                mb_louvers.add_oriented_box(p0, t, n_out, sa + 0.04, sb - 0.04, 0.74, 0.82, lz - 0.055, lz + 0.055, "BRK_Louvers")
+                for b_idx in range(5):
+                    bd0 = 0.08 + b_idx * 0.130
+                    mb_louvers.add_oriented_box(p0, t, n_out, sa + 0.05, sb - 0.05, bd0, bd0 + 0.085, lz - 0.022, lz + 0.022, "BRK_Aluminum")
+            # Distinctive Projecting Aluminum Architectural Collar around F2 Bindley Skybridge Portal (s=12.6..20.4, z=4.38..8.56!)
+            mb_mull.add_oriented_box(p0, t, n_out, 12.60, 20.40, 0.015, 0.34, 8.32, 8.56, "BRK_Aluminum")
+            mb_mull.add_oriented_box(p0, t, n_out, 12.60, 20.40, 0.015, 0.34, 4.38, 4.58, "BRK_Aluminum")
+            mb_mull.add_oriented_box(p0, t, n_out, 12.60, 12.96, 0.015, 0.34, 4.59, 8.31, "BRK_Aluminum")
+            mb_mull.add_oriented_box(p0, t, n_out, 20.04, 20.40, 0.015, 0.34, 4.59, 8.31, "BRK_Aluminum")
+            # Mid-portal aluminum transom & stainless connector door pulls (aluminum material -> recognized framing!)
+            mb_mull.add_oriented_box(p0, t, n_out, 13.02, 19.98, 0.015, 0.14, 6.95, 7.08, "BRK_Aluminum")
+            for hx in (16.36, 16.64):
+                mb_mull.add_oriented_box(p0, t, n_out, hx - 0.02, hx + 0.02, -0.05, 0.04, 5.25, 5.95, "BRK_Stainless")
+
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
             mb_walls.add_wall_pierced(
                 p0, p1, 8.95, Z_ROOF, WALL_T, "BRK_MetalPanel", [o for o in ops if o[2] > 9.0],
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         # 8) East SE Wall (Auditorium & Upper Lab Wing)
         if tag == "east_se":
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
-            # F1 is solid brick enclosing the 160-seat auditorium; F2 & F3 have pierced research lab windows!
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 4.45, "BRK_PurdueBrick")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 4.45, 4.70, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 4.45, "BRK_PurdueBrick")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 4.45, 4.70, "BRK_Limestone")
             ops_f2 = [(2.2, 9.8, 5.30, 7.75), (12.2, 20.4, 5.30, 7.75)]
             ops_f3 = [(2.2, 9.8, 9.50, 11.95), (12.2, 20.4, 9.50, 11.95)]
             mb_walls.add_wall_pierced(
                 p0, p1, 4.70, 8.65, WALL_T, "BRK_PurdueBrick", ops_f2,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
             mb_walls.add_wall_pierced(
                 p0, p1, 8.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops_f3,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         # 9) West Research Lab & Office Facades (west_mid_upper, west_sw_lab, west_sw_south)
         if tag in ("west_mid_upper", "west_sw_lab", "west_sw_south"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops_lo = [(1.6, seg_len - 1.6, 1.15, 3.55), (1.6, seg_len - 1.6, 5.30, 7.75)]
             ops_hi = [(1.6, seg_len - 1.6, 9.50, 11.95)]
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, 8.65, WALL_T, "BRK_PurdueBrick", ops_lo,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.60, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.60, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
             mb_walls.add_wall_pierced(
                 p0, p1, 8.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops_hi,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.60, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.60, transom_rel_z=[1.65], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         # 10) South Cleanroom & Lab Back Elevation (south_cleanroom, south_sw, south_se)
         if tag == "south_cleanroom":
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
-            # F1 is cleanroom solid brick + dark bronze mechanical louver bays; F2 has characterization lab ribbons; F3 is cleanroom AHU mechanical louvered wall!
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 4.45, "BRK_PurdueBrick")
-            # Architectural real 3D intake louver banks on F1 & F3
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 4.45, "BRK_PurdueBrick")
             for lx in (4.5, 16.0, 27.5, 39.0):
                 if lx + 5.0 < seg_len:
                     add_louver_bank(mb_louvers, p0, t, n_out, lx, lx + 5.0, 1.35, 3.70)
                     add_louver_bank(mb_louvers, p0, t, n_out, lx, lx + 5.0, 9.35, 12.10)
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 4.45, 4.70, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 4.45, 4.70, "BRK_Limestone")
             ops_f2 = [(3.0, 12.0, 5.35, 7.75), (15.5, 25.0, 5.35, 7.75), (28.5, 37.5, 5.35, 7.75)]
             mb_walls.add_wall_pierced(
                 p0, p1, 4.70, 8.65, WALL_T, "BRK_PurdueBrick", ops_f2,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.75, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.75, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_ROOF, "BRK_MetalPanel")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_PARAPET, "BRK_MetalPanel")
             continue
 
         if tag in ("south_sw", "south_se"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
             ops_lo = [(1.6, seg_len - 1.6, 5.35, 7.75)]
             ops_hi = [(1.6, seg_len - 1.6, 9.50, 11.95)]
             if tag == "south_sw" and seg_len > 14.0:
@@ -1131,31 +1230,56 @@ def build_exterior(col, root):
             mb_walls.add_wall_pierced(
                 p0, p1, 0.95, 8.65, WALL_T, "BRK_PurdueBrick", ops_lo,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
             mb_walls.add_wall_pierced(
                 p0, p1, 8.95, Z_ROOF, WALL_T, "BRK_MetalPanel", ops_hi,
                 glass_mb=mb_glass, frame_mb=mb_mull, louver_mb=mb_louvers,
-                mullion_step=1.65, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone"
+                mullion_step=1.65, transom_rel_z=[1.60], add_louvers=True, sill_mat="BRK_Limestone",
+                mat_inner="BRK_Drywall"
             )
             mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.02, Z_ROOF, Z_PARAPET, "BRK_MetalPanel")
             continue
 
-        # 11) South Loading Dock Bay & West Mechanical Notch (architectural service doors + louvers)
-        if tag in ("south_dock_bay", "west_notch_wall"):
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 8.65, "BRK_PurdueBrick")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_PARAPET, "BRK_MetalPanel")
-            if tag == "south_dock_bay":
-                # Overhead sectional steel roll-up loading dock door + yellow safety bollards
-                mb_dock.add_oriented_box(p0, t, n_out, 1.2, seg_len - 1.2, 0.02, 0.08, 0.95, 3.95, "BRK_Aluminum")
-                for b_s in (0.9, seg_len - 0.9):
-                    bp = p0 + t * b_s + n_out * 0.45
-                    mb_dock.add_cylinder(bp.x, bp.y, Z_GRADE, 1.10, 0.11, 0.11, 12, "BRK_SafetyYellow")
+        # 11) South Loading Dock Bay (south_dock_ret1 faces straight SOUTH!) & West Mechanical Notch
+        if tag in ("south_dock_ret1", "west_notch_wall"):
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 8.65, "BRK_PurdueBrick")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_PARAPET, "BRK_MetalPanel")
+            if tag == "south_dock_ret1":
+                # Properly oriented recessed sectional overhead steel loading dock door facing SOUTH!
+                d_s0, d_s1 = 1.05, seg_len - 1.05
+                # Raised concrete loading dock apron platform & steel edge channel
+                mb_dock.add_oriented_box(p0, t, n_out, 0.25, seg_len - 0.25, 0.02, 1.45, Z_GRADE, 0.92, "BRK_Concrete")
+                mb_dock.add_oriented_box(p0, t, n_out, 0.25, seg_len - 0.25, 1.46, 1.54, 0.80, 0.93, "BRK_DarkBronze")
+                # Heavy dark bronze steel door jambs & protective canopy header
+                mb_dock.add_oriented_box(p0, t, n_out, d_s0 - 0.14, d_s0, 0.02, 0.22, 0.94, 4.18, "BRK_DarkBronze")
+                mb_dock.add_oriented_box(p0, t, n_out, d_s1, d_s1 + 0.14, 0.02, 0.22, 0.94, 4.18, "BRK_DarkBronze")
+                mb_dock.add_oriented_box(p0, t, n_out, d_s0 - 0.20, d_s1 + 0.20, 0.02, 0.85, 4.18, 4.38, "BRK_DarkBronze")
+                # Dark door recess backing + 6 crisp horizontal ribbed insulated steel door sections
+                mb_dock.add_oriented_box(p0, t, n_out, d_s0 + 0.02, d_s1 - 0.02, 0.02, 0.05, 0.94, 4.16, "BRK_DarkBronze")
+                n_sec = 6
+                sh = (4.12 - 0.96) / n_sec
+                for ks in range(n_sec):
+                    za = 0.96 + ks * sh + 0.015
+                    zb = 0.96 + (ks + 1) * sh - 0.015
+                    mb_dock.add_oriented_box(p0, t, n_out, d_s0 + 0.04, d_s1 - 0.04, 0.065, 0.125, za, zb, "BRK_MetalPanel")
+                    # Small glazed vision strip panels in 4th section
+                    if ks == 3:
+                        for vl in range(4):
+                            va = d_s0 + 0.30 + vl * ((d_s1 - d_s0 - 0.60) / 4.0) + 0.08
+                            vb = d_s0 + 0.30 + (vl + 1) * ((d_s1 - d_s0 - 0.60) / 4.0) - 0.08
+                            mb_dock.add_oriented_box(p0, t, n_out, va, vb, 0.14, 0.16, za + 0.10, zb - 0.10, "BRK_ScreenDark")
+                # Heavy black rubber dock bumpers at truck bed level + safety-yellow steel bollards
+                for b_s in (d_s0 + 0.18, d_s1 - 0.18):
+                    mb_dock.add_oriented_box(p0, t, n_out, b_s - 0.22, b_s + 0.22, 1.56, 1.72, 0.42, 0.90, "BRK_RubberBlack")
+                for b_s in (d_s0 - 0.40, d_s1 + 0.40):
+                    bp = p0 + t * b_s + n_out * 1.95
+                    mb_dock.add_cylinder(bp.x, bp.y, Z_GRADE, 1.15, 0.11, 0.11, 14, "BRK_SafetyYellow")
             else:
-                # West mechanical service notch real 3D intake louver banks
                 for s_l in (1.5, 7.5):
                     if s_l + 4.5 < seg_len:
                         add_louver_bank(mb_louvers, p0, t, n_out, s_l, s_l + 4.5, 1.4, 3.8)
@@ -1163,14 +1287,14 @@ def build_exterior(col, root):
             continue
 
         # 12) Default Return / Wing / Tower Side Walls (Brick lower 2 floors + Limestone band + Metal upper)
-        mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
+        add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, Z_GRADE, 0.95, "BRK_Limestone")
         is_metal_wing = tag.startswith("north_") or tag.endswith("_splay") or tag in ("atrium_e_arc",)
         if is_metal_wing:
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, Z_PARAPET, "BRK_MetalPanel")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, Z_PARAPET, "BRK_MetalPanel")
         else:
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 8.65, "BRK_PurdueBrick")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
-            mb_walls.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_PARAPET, "BRK_MetalPanel")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 0.95, 8.65, "BRK_PurdueBrick")
+            add_ext_box(p0, t, n_out, 0.05, seg_len - 0.05, -WALL_T, 0.04, 8.65, 8.95, "BRK_Limestone")
+            add_ext_box(p0, t, n_out, 0.0, seg_len, -WALL_T, 0.0, 8.95, Z_PARAPET, "BRK_MetalPanel")
 
     # 6C. SIGNATURE CENTRAL OXIDIZED COPPER / WARM BRONZE PROW (Exact GIS v083..v103, Z=0.00..13.85 m!)
     # Structural dark-bronze inner core backing (inset 0.035 m behind outer copper cladding so crisp recessed panel reveals!)
@@ -1305,7 +1429,7 @@ def build_exterior(col, root):
         ori = Vector((px, py, 0.0))
         mb_walls.add_oriented_box(ori, t, n, -0.30, 0.30, -0.34, 0.34, Z_GRADE, 0.94, "BRK_Limestone")
         mb_walls.add_oriented_box(ori, t, n, -0.30, 0.30, -0.34, 0.34, 0.96, Z_PARAPET, "BRK_MetalPanel")
-        mb_walls.add_oriented_box(ori, t, n, -0.33, 0.33, -0.37, 0.37, Z_PARAPET + 0.015, Z_PARAPET + 0.095, "BRK_Aluminum")
+        mb_walls.add_oriented_box(ori, t, n, -0.33, 0.33, -0.37, 0.37, Z_PARAPET + 0.030, Z_PARAPET + 0.105, "BRK_Aluminum")
 
     # 6F. EXACT GIS SOUTH LOADING DOCK & GAS-YARD ARCHITECTURAL CONCRETE SCREEN WALLS (Z=0.00..4.20 m!)
     # Matches exact GIS vertices (-13.79, -50.16) and (-34.29, -47.75) so Y_min = -50.17 m matches GIS 100%!
@@ -1323,7 +1447,7 @@ def build_exterior(col, root):
         roof_inner_xy, [skylight_hole], Z_3_CLG + 0.02, Z_ROOF,
         "BRK_EPDM", "BRK_Concrete", "BRK_AcousticTile"
     )
-    # Continuous Aluminum Parapet Coping on top of perimeter walls (excluding prow_bridge)
+    # Continuous Aluminum Parapet Coping on top of perimeter walls (mitered cleanly at corners -> zero SE notch!)
     for i in range(n_pts):
         x0, y0, tag = ENV_PTS[i]
         x1, y1, _ = ENV_PTS[(i + 1) % n_pts]
@@ -1337,7 +1461,8 @@ def build_exterior(col, root):
         t = (p1 - p0).normalized()
         n_out = Vector((t.y, -t.x, 0.0))
         top_z = Z_ATRIUM_CAP if tag.startswith("atrium_") else Z_PARAPET
-        mb_parapet.add_oriented_box(p0, t, n_out, 0.0, seg_len, -WALL_T - 0.04, 0.05, top_z + 0.015, top_z + 0.085, "BRK_Aluminum")
+        # Extend slightly by 0.045 m on ends to close outer 90-deg coping miters cleanly
+        mb_parapet.add_oriented_box(p0, t, n_out, -0.045, seg_len + 0.045, -WALL_T - 0.04, 0.05, top_z + 0.015, top_z + 0.085, "BRK_Aluminum")
 
     # Central Atrium Clerestory Skylight Monitor (x in [-13.5, 13.5], y in [20.5, 33.5], Z = 12.90..14.15 m!)
     # Curb walls around skylight opening
@@ -1357,46 +1482,82 @@ def build_exterior(col, root):
     # Clear skylight glass pane (strictly above rafters so 0 coplanar!)
     mb_glass.add_box(-13.44, 13.44, 20.56, 33.44, 13.975, 14.005, "BRK_GlassExt")
 
-    # 6H. SCREENED ROOFTOP MECHANICAL PENTHOUSES & HIGH-PLUME LAB EXHAUST STACKS (Z = 12.90..16.20 m!)
+    # 6H. LOUVER-SCREENED ROOFTOP MECHANICAL PENTHOUSES & HIGH-PLUME LAB EXHAUST STACKS (Z = 12.90..16.20 m!)
     def add_penthouse(x0, x1, y0, y1, z_top, n_stacks_x, n_stacks_y):
         # Concrete roof curb
         mb_mech.add_box(x0 - 0.25, x1 + 0.25, y0 - 0.25, y1 + 0.25, Z_ROOF + 0.015, Z_ROOF + 0.26, "BRK_Concrete")
         # Enclosed insulated penthouse equipment room inset 0.8 m inside acoustic screen
-        mb_mech.add_box(x0 + 0.80, x1 - 0.80, y0 + 0.80, y1 - 0.80, Z_ROOF + 0.275, z_top - 0.22, "BRK_MetalPanel")
-        # Architectural louvered mechanical screen walls (4 perimeter panels + steel corner posts + aluminum coping)
-        wt = 0.22
-        mb_mech.add_box(x0, x1, y0, y0 + wt, Z_ROOF + 0.275, z_top - 0.08, "BRK_Louvers")
-        mb_mech.add_box(x0, x1, y1 - wt, y1, Z_ROOF + 0.275, z_top - 0.08, "BRK_Louvers")
-        mb_mech.add_box(x0, x0 + wt, y0 + wt + 0.01, y1 - wt - 0.01, Z_ROOF + 0.275, z_top - 0.08, "BRK_Louvers")
-        mb_mech.add_box(x1 - wt, x1, y0 + wt + 0.01, y1 - wt - 0.01, Z_ROOF + 0.275, z_top - 0.08, "BRK_Louvers")
+        mb_mech.add_box(x0 + 0.80, x1 - 0.80, y0 + 0.80, y1 - 0.80, Z_ROOF + 0.275, z_top - 0.16, "BRK_MetalPanel")
+        # Dark bronze recessed screen backing (strictly between corner mullions -> ZERO coplanar overlaps!)
+        wt = 0.18
+        z_s0, z_s1 = Z_ROOF + 0.28, z_top - 0.08
+        mb_mech.add_box(x0 + 0.23, x1 - 0.23, y0 + 0.04, y0 + wt, z_s0, z_s1, "BRK_DarkBronze")
+        mb_mech.add_box(x0 + 0.23, x1 - 0.23, y1 - wt, y1 - 0.04, z_s0, z_s1, "BRK_DarkBronze")
+        mb_mech.add_box(x0 + 0.04, x0 + wt, y0 + 0.23, y1 - 0.23, z_s0, z_s1, "BRK_DarkBronze")
+        mb_mech.add_box(x1 - wt, x1 - 0.04, y0 + 0.23, y1 - 0.23, z_s0, z_s1, "BRK_DarkBronze")
+        # Corner steel vertical screen mullions
+        for cx in (x0, x1 - 0.22):
+            for cy in (y0, y1 - 0.22):
+                mb_mech.add_box(cx, cx + 0.22, cy, cy + 0.22, z_s0, z_s1, "BRK_Louvers")
+        # Real 3D horizontal architectural louver blades wrapping all 4 screen walls!
+        n_blades = 5
+        dz_b = (z_s1 - z_s0) / (n_blades + 1)
+        for kb in range(1, n_blades + 1):
+            bz = z_s0 + kb * dz_b
+            mb_mech.add_box(x0 + 0.24, x1 - 0.24, y0 - 0.04, y0 + 0.03, bz - 0.045, bz + 0.045, "BRK_Aluminum")
+            mb_mech.add_box(x0 + 0.24, x1 - 0.24, y1 - 0.03, y1 + 0.04, bz - 0.045, bz + 0.045, "BRK_Aluminum")
+            mb_mech.add_box(x0 - 0.04, x0 + 0.03, y0 + 0.24, y1 - 0.24, bz - 0.045, bz + 0.045, "BRK_Aluminum")
+            mb_mech.add_box(x1 - 0.03, x1 + 0.04, y0 + 0.24, y1 - 0.24, bz - 0.045, bz + 0.045, "BRK_Aluminum")
         # Aluminum coping cap around screen
-        mb_mech.add_box(x0 - 0.04, x1 + 0.04, y0 - 0.04, y0 + wt + 0.04, z_top - 0.065, z_top, "BRK_Aluminum")
-        mb_mech.add_box(x0 - 0.04, x1 + 0.04, y1 - wt - 0.04, y1 + 0.04, z_top - 0.065, z_top, "BRK_Aluminum")
-        mb_mech.add_box(x0 - 0.04, x0 + wt + 0.04, y0 + wt + 0.05, y1 - wt - 0.05, z_top - 0.065, z_top, "BRK_Aluminum")
-        mb_mech.add_box(x1 - wt - 0.04, x1 + 0.04, y0 + wt + 0.05, y1 - wt - 0.05, z_top - 0.065, z_top, "BRK_Aluminum")
-        # High-plume laboratory fume exhaust stacks (tapered conical dilution nozzles!)
+        mb_mech.add_box(x0 - 0.06, x1 + 0.06, y0 - 0.06, y0 + wt + 0.04, z_top - 0.065, z_top, "BRK_Aluminum")
+        mb_mech.add_box(x0 - 0.06, x1 + 0.06, y1 - wt - 0.04, y1 + 0.06, z_top - 0.065, z_top, "BRK_Aluminum")
+        mb_mech.add_box(x0 - 0.06, x0 + wt + 0.04, y0 + wt + 0.05, y1 - wt - 0.05, z_top - 0.065, z_top, "BRK_Aluminum")
+        mb_mech.add_box(x1 - wt - 0.04, x1 + 0.06, y0 + wt + 0.05, y1 - wt - 0.05, z_top - 0.065, z_top, "BRK_Aluminum")
+        # High-plume laboratory fume exhaust stacks (cylindrical fan bases, tall risers, tapered conical nozzles + guy struts!)
         for ix in range(n_stacks_x):
-            sx = (x0 + 2.5) + ix * ((x1 - x0 - 5.0) / max(1, n_stacks_x - 1)) if n_stacks_x > 1 else 0.5 * (x0 + x1)
+            sx = (x0 + 2.8) + ix * ((x1 - x0 - 5.6) / max(1, n_stacks_x - 1)) if n_stacks_x > 1 else 0.5 * (x0 + x1)
             for iy in range(n_stacks_y):
-                sy = (y0 + 2.5) + iy * ((y1 - y0 - 5.0) / max(1, n_stacks_y - 1)) if n_stacks_y > 1 else 0.5 * (y0 + y1)
-                # Fan housing base box
-                mb_mech.add_box(sx - 0.65, sx + 0.65, sy - 0.65, sy + 0.65, z_top - 0.20, z_top + 0.15, "BRK_Aluminum")
-                # Cylindrical stack riser + tapered high-plume nozzle reaching Z_STACK_TOP (16.20 m)
-                stack_h = Z_STACK_TOP if z_top > 15.0 else Z_STACK_TOP - 0.45
-                mb_mech.add_cylinder(sx, sy, z_top + 0.165, stack_h - 0.35, 0.36, 0.36, 16, "BRK_Stainless")
-                mb_mech.add_cylinder(sx, sy, stack_h - 0.335, stack_h, 0.42, 0.30, 16, "BRK_Stainless")
+                sy = (y0 + 2.8) + iy * ((y1 - y0 - 5.6) / max(1, n_stacks_y - 1)) if n_stacks_y > 1 else 0.5 * (y0 + y1)
+                stack_h = Z_STACK_TOP if z_top > 14.4 else Z_STACK_TOP - 0.30
+                # Cylindrical fan plenum housing + bolted base curb
+                mb_mech.add_box(sx - 0.72, sx + 0.72, sy - 0.72, sy + 0.72, z_top - 0.14, z_top + 0.18, "BRK_Louvers")
+                mb_mech.add_cylinder(sx, sy, z_top + 0.195, z_top + 0.52, 0.54, 0.44, 16, "BRK_Aluminum")
+                # Tall cylindrical stainless riser + flared induction collar + conical high-plume discharge nozzle
+                mb_mech.add_cylinder(sx, sy, z_top + 0.535, stack_h - 0.52, 0.36, 0.36, 16, "BRK_Stainless")
+                mb_mech.add_cylinder(sx, sy, stack_h - 0.505, stack_h - 0.32, 0.48, 0.48, 16, "BRK_Aluminum")
+                mb_mech.add_cylinder(sx, sy, stack_h - 0.305, stack_h, 0.44, 0.28, 16, "BRK_Stainless")
+                # 3 diagonal tubular steel support braces anchoring riser to fan base
+                for ka in range(3):
+                    ang = math.radians(ka * 120.0 + 30.0)
+                    mb_mech.add_cyl_axis(
+                        (sx + 0.62 * math.cos(ang), sy + 0.62 * math.sin(ang), z_top + 0.18),
+                        (sx + 0.36 * math.cos(ang), sy + 0.36 * math.sin(ang), stack_h - 0.58),
+                        0.025, 8, "BRK_DarkBronze"
+                    )
 
-    # Main South-Central Cleanroom AHU Penthouse (2 rows × 5 high-plume exhaust stacks!)
+    # Main South-Central Cleanroom AHU Penthouse (2 rows × 5 tall high-plume exhaust stacks!)
     add_penthouse(-24.0, 22.0, -30.0, -10.0, Z_PENT_MAIN, 5, 2)
     # West Wing Lab Exhaust Penthouse
     add_penthouse(-43.0, -30.0, 11.0, 23.0, Z_PENT_WING, 2, 1)
     # East Wing Lab Exhaust Penthouse
     add_penthouse( 28.0,  42.0, 11.0, 23.0, Z_PENT_WING, 2, 1)
 
-    # Rooftop chilled-water insulated pipe headers & maintenance walkway pads connecting penthouses
+    # Properly Supported Rooftop Insulated Supply/Return Duct Runs on Concrete/Steel Sleepers turning down into Roof Curbs!
     for py in (-16.0, -24.0):
-        mb_mech.add_box(-32.0, -24.3, py - 0.18, py + 0.18, Z_ROOF + 0.45, Z_ROOF + 0.80, "BRK_Aluminum")
-        mb_mech.add_box( 22.3,  34.0, py - 0.18, py + 0.18, Z_ROOF + 0.45, Z_ROOF + 0.80, "BRK_Aluminum")
+        # West duct run (-31.5 to -24.25): roof curb at -31.5, vertical elbow, horizontal run, 3 sleepers
+        mb_mech.add_box(-32.2, -30.8, py - 0.55, py + 0.55, Z_ROOF + 0.015, Z_ROOF + 0.28, "BRK_Concrete")
+        mb_mech.add_box(-31.9, -31.1, py - 0.32, py + 0.32, Z_ROOF + 0.295, Z_ROOF + 0.88, "BRK_DuctGalv")
+        mb_mech.add_box(-31.08, -24.26, py - 0.30, py + 0.30, Z_ROOF + 0.44, Z_ROOF + 0.88, "BRK_DuctGalv")
+        for sx in (-29.8, -27.6, -25.4):
+            mb_mech.add_box(sx - 0.14, sx + 0.14, py - 0.42, py + 0.42, Z_ROOF + 0.015, Z_ROOF + 0.18, "BRK_Concrete")
+            mb_mech.add_box(sx - 0.05, sx + 0.05, py - 0.34, py + 0.34, Z_ROOF + 0.195, Z_ROOF + 0.425, "BRK_DarkBronze")
+        # East duct run (+22.26 to +31.5): horizontal run, 3 sleepers, vertical elbow into roof curb at +31.5
+        mb_mech.add_box(22.26, 31.08, py - 0.30, py + 0.30, Z_ROOF + 0.44, Z_ROOF + 0.88, "BRK_DuctGalv")
+        mb_mech.add_box(31.10, 31.90, py - 0.32, py + 0.32, Z_ROOF + 0.295, Z_ROOF + 0.88, "BRK_DuctGalv")
+        mb_mech.add_box(30.80, 32.20, py - 0.55, py + 0.55, Z_ROOF + 0.015, Z_ROOF + 0.28, "BRK_Concrete")
+        for sx in (24.4, 26.8, 29.2):
+            mb_mech.add_box(sx - 0.14, sx + 0.14, py - 0.42, py + 0.42, Z_ROOF + 0.015, Z_ROOF + 0.18, "BRK_Concrete")
+            mb_mech.add_box(sx - 0.05, sx + 0.05, py - 0.34, py + 0.34, Z_ROOF + 0.195, Z_ROOF + 0.425, "BRK_DarkBronze")
 
     # Finalize all exterior meshes
     for mb in (mb_plinth, mb_walls, mb_prow, mb_glass, mb_mull, mb_louvers, mb_vest, mb_roof, mb_parapet, mb_mech, mb_dock):
@@ -1461,17 +1622,14 @@ def build_interiors(col, root):
 
     # F1 main terrazzo finished floor (0.185..0.200) — strictly 15 mm above plinth concrete!
     mb_slab_f1.add_prism(inner_xy, Z_1_FLR - GAP, Z_1_FLR, "BRK_Terrazzo", "BRK_Terrazzo", "BRK_Concrete")
-    # F1 specialized zone floor overlays (raised 15 mm at 0.200..0.215? Better: cut/replace? No, 15 mm raised floor pad has bottom at 0.200 (-Z) and top at 0.215 (+Z) -> 15 mm above 0.200 terrazzo -> ZERO SAT overlap!)
-    # Scifres Cleanroom raised perforated floor (F1 Core: x in [-32, 22], y in [-40, 6])
+    # F1 specialized zone floor overlays (strictly non-overlapping, +18 mm above terrazzo -> 0 SAT overlap!)
     mb_slab_f1.add_box(-31.8, 21.8, -39.8, 5.8, Z_1_FLR, Z_1_FLR + 0.020, "BRK_CleanroomFloor")
-    # Research Labs epoxy floor (strictly inside exterior walls — split around West Mechanical Notch!)
     mb_slab_f1.add_box( 23.0, 49.8, -14.0, 14.0, Z_1_FLR, Z_1_FLR + 0.018, "BRK_LabEpoxy")
     mb_slab_f1.add_box(-47.0, -32.2,   1.2, 13.8, Z_1_FLR, Z_1_FLR + 0.018, "BRK_LabEpoxy")
     mb_slab_f1.add_box(-47.4, -32.2, -32.0, -14.4, Z_1_FLR, Z_1_FLR + 0.018, "BRK_LabEpoxy")
-    # Conference & Office carpet pads (NW & NE F1 wings)
+    mb_slab_f1.add_box(-38.8, -20.6, -44.2, -40.2, Z_1_FLR, Z_1_FLR + 0.018, "BRK_LabEpoxy")  # SW F1 Receiving & Prep Lab!
     mb_slab_f1.add_box(-50.0, -24.5, 16.0, 40.0, Z_1_FLR, Z_1_FLR + 0.018, "BRK_Carpet")
     mb_slab_f1.add_box( 24.5,  50.0, 16.0, 40.0, Z_1_FLR, Z_1_FLR + 0.018, "BRK_Carpet")
-    # Restrooms ceramic tile floor
     mb_slab_f1.add_box(-23.8, -17.2, 22.2, 31.8, Z_1_FLR, Z_1_FLR + 0.018, "BRK_RestroomTile")
     mb_slab_f1.add_box( 17.2,  23.8, 22.2, 31.8, Z_1_FLR, Z_1_FLR + 0.018, "BRK_RestroomTile")
 
@@ -1480,7 +1638,9 @@ def build_interiors(col, root):
     mb_slab_f2.add_polygon_slab_with_hole(inner_xy, all_holes, Z_2_FLR - GAP, Z_2_FLR, "BRK_Terrazzo", "BRK_Terrazzo", "BRK_Concrete")
     # F2 specialized zone overlays (18 mm thick, strictly inside slab -> 0 SAT overlap!)
     mb_slab_f2.add_box(-31.8, 21.8, -39.8, 5.8, Z_2_FLR, Z_2_FLR + 0.018, "BRK_LabEpoxy")
-    mb_slab_f2.add_box( 23.0, 45.0, -38.4, -14.0, Z_2_FLR, Z_2_FLR + 0.018, "BRK_LabEpoxy")
+    mb_slab_f2.add_box( 30.2, 45.0, -38.4, -14.0, Z_2_FLR, Z_2_FLR + 0.018, "BRK_LabEpoxy")
+    mb_slab_f2.add_box( 30.2, 49.6, -12.0,   8.0, Z_2_FLR, Z_2_FLR + 0.018, "BRK_Carpet")     # F2 Bindley Connector Lounge carpet!
+    mb_slab_f2.add_box(-47.4, -32.2, -32.0, -14.4, Z_2_FLR, Z_2_FLR + 0.018, "BRK_LabEpoxy")
     mb_slab_f2.add_box(-50.0, -24.5, 16.0, 40.0, Z_2_FLR, Z_2_FLR + 0.018, "BRK_Carpet")
     mb_slab_f2.add_box( 24.5,  50.0, 16.0, 40.0, Z_2_FLR, Z_2_FLR + 0.018, "BRK_Carpet")
     mb_slab_f2.add_box(-23.8, -17.2, 22.2, 31.8, Z_2_FLR, Z_2_FLR + 0.018, "BRK_RestroomTile")
@@ -1489,105 +1649,150 @@ def build_interiors(col, root):
     # F3 structural slab (8.415..8.685) + finished terrazzo (8.685..8.700) with atrium & stairwell openings
     mb_slab_f3.add_polygon_slab_with_hole(inner_xy, all_holes, Z_2_CLG + GAP, Z_3_FLR - GAP, "BRK_Concrete", "BRK_Drywall", "BRK_AcousticTile")
     mb_slab_f3.add_polygon_slab_with_hole(inner_xy, all_holes, Z_3_FLR - GAP, Z_3_FLR, "BRK_Terrazzo", "BRK_Terrazzo", "BRK_Concrete")
-    # F3 cleanroom AHU mechanical deck concrete pad + perimeter office carpet
     mb_slab_f3.add_box(-31.8, 21.8, -39.8, 5.8, Z_3_FLR, Z_3_FLR + 0.020, "BRK_Concrete")
+    mb_slab_f3.add_box( 30.2, 49.6, -38.4, 14.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
+    mb_slab_f3.add_box(-47.4, -32.2, -32.0, -14.4, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box(-50.0, -24.5, 16.0, 40.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box( 24.5,  50.0, 16.0, 40.0, Z_3_FLR, Z_3_FLR + 0.018, "BRK_Carpet")
     mb_slab_f3.add_box(-23.8, -17.2, 22.2, 31.8, Z_3_FLR, Z_3_FLR + 0.018, "BRK_RestroomTile")
     mb_slab_f3.add_box( 17.2,  23.8, 22.2, 31.8, Z_3_FLR, Z_3_FLR + 0.018, "BRK_RestroomTile")
 
-    # --- 7B. SOARING 3-STORY ATRIUM: COLUMNS, MONUMENTAL STAIR & STADIUM SEATING, GLASS BRIDGES, TIMBER BAFFLES ---
+    # --- 7B. SOARING 3-STORY ATRIUM: COLUMNS, SOLID MONUMENTAL STAIRS, CONTINUOUS SLOPED BALUSTRADES, SKYBRIDGES ---
     mb_atrium = MeshBuilder("Int_Atrium_Stair_Bridges")
-    # Slender white structural steel columns visible through the curved north curtain wall (matches purdue_ece_birck_2023.jpg!)
+    # Slender white structural steel columns visible through curved north curtain wall
     for cx in (-14.2, -9.0, -4.2, 4.2, 9.0, 14.2):
         mb_atrium.add_cylinder(cx, 41.2, Z_1_FLR, Z_3_CLG, 0.24, 0.24, 20, "BRK_SteelStruct")
     for cx in (-14.2, -7.2, 7.2, 14.2):
         mb_atrium.add_cylinder(cx, 35.8, Z_1_FLR, Z_3_CLG, 0.24, 0.24, 20, "BRK_SteelStruct")
         mb_atrium.add_cylinder(cx, 17.6, Z_1_FLR, Z_3_CLG, 0.24, 0.24, 20, "BRK_SteelStruct")
 
-    # Warm Honey-Oak Acoustic Ceiling Baffles flanking the skylight well at Z = 12.25..12.55 m (visible from outside & inside!)
+    # Warm Honey-Oak Acoustic Ceiling Baffles flanking the skylight well
     for by in [14.5 + k * 0.95 for k in range(6)] + [34.5 + k * 0.95 for k in range(10)]:
         mb_atrium.add_box(-16.2, 16.2, by, by + 0.14, 12.15, 12.55, "BRK_OakWood")
 
-    # Laminated Clear Glass Guardrails & Brushed Stainless Handrails around F2 & F3 Atrium Balconies and Skybridges!
-    for z_flr in (Z_2_FLR, Z_3_FLR):
-        # South balcony railing (y = 18.08)
-        mb_atrium.add_box(-13.35, 13.35, 17.92, 18.06, z_flr, z_flr + 0.12, "BRK_Aluminum")
-        mb_atrium.add_box(-13.35, 13.35, 17.98, 18.01, z_flr + 0.13, z_flr + 1.05, "BRK_GlassInt")
-        mb_atrium.add_box(-13.35, 13.35, 17.96, 18.04, z_flr + 1.06, z_flr + 1.11, "BRK_Stainless")
-        # Skybridge south edge railing (y = 36.45) & north edge railing (y = 40.55)
-        for ry in (36.45, 40.55):
-            mb_atrium.add_box(-13.35, 13.35, ry - 0.06, ry + 0.06, z_flr, z_flr + 0.12, "BRK_Aluminum")
-            mb_atrium.add_box(-13.35, 13.35, ry - 0.015, ry + 0.015, z_flr + 0.13, z_flr + 1.05, "BRK_GlassInt")
-            mb_atrium.add_box(-13.35, 13.35, ry - 0.04, ry + 0.04, z_flr + 1.06, z_flr + 1.11, "BRK_Stainless")
-        # East & West balcony railings (x = ±13.45)
-        for rx in (-13.45, 13.45):
-            mb_atrium.add_box(rx - 0.06, rx + 0.06, 18.08, 36.38, z_flr, z_flr + 0.12, "BRK_Aluminum")
-            mb_atrium.add_box(rx - 0.015, rx + 0.015, 18.08, 36.38, z_flr + 0.13, z_flr + 1.05, "BRK_GlassInt")
-            mb_atrium.add_box(rx - 0.04, rx + 0.04, 18.08, 36.38, z_flr + 1.06, z_flr + 1.11, "BRK_Stainless")
-            # Vertical stainless stanchions every 3.0 m
-            for sy in range(19, 37, 3):
-                mb_atrium.add_box(rx - 0.03, rx + 0.03, sy - 0.03, sy + 0.03, z_flr + 0.12, z_flr + 1.05, "BRK_Stainless")
+    # Helper to draw clean horizontal balcony guardrail spans (glass strictly between posts -> ZERO coplanar overlaps!)
+    def add_balustrade_x(x0, x1, ry, z_flr):
+        if x1 <= x0 + 0.15:
+            return
+        mb_atrium.add_box(x0, x1, ry - 0.06, ry + 0.06, z_flr, z_flr + 0.12, "BRK_Aluminum")
+        mb_atrium.add_box(x0 + 0.07, x1 - 0.07, ry - 0.015, ry + 0.015, z_flr + 0.135, z_flr + 1.04, "BRK_GlassInt")
+        mb_atrium.add_box(x0, x1, ry - 0.04, ry + 0.04, z_flr + 1.06, z_flr + 1.11, "BRK_Stainless")
+        for sx in (x0 + 0.03, x1 - 0.03):
+            mb_atrium.add_box(sx - 0.03, sx + 0.03, ry - 0.035, ry + 0.035, z_flr + 0.125, z_flr + 1.055, "BRK_Stainless")
 
-    # Monumental Architectural Open Staircase & Integrated Wood Stadium Seating (F1 -> F2, x in [-7.5, 7.5], y in [18.2, 28.8])
-    # Central wide oak stadium seating terraces (x in [-4.0, 4.0]) flanked by wide terrazzo/steel circulation stairs ([-7.4, -4.2] and [4.2, 7.4])
+    def add_balustrade_y(rx, y0, y1, z_flr):
+        if y1 <= y0 + 0.15:
+            return
+        mb_atrium.add_box(rx - 0.06, rx + 0.06, y0, y1, z_flr, z_flr + 0.12, "BRK_Aluminum")
+        mb_atrium.add_box(rx - 0.04, rx + 0.04, y0, y1, z_flr + 1.06, z_flr + 1.11, "BRK_Stainless")
+        n_st = max(2, int(round((y1 - y0) / 3.0)) + 1)
+        st_ys = [y0 + 0.04 + k * ((y1 - y0 - 0.08) / max(1, n_st - 1)) for k in range(n_st)]
+        for sy in st_ys:
+            mb_atrium.add_box(rx - 0.035, rx + 0.035, sy - 0.03, sy + 0.03, z_flr + 0.125, z_flr + 1.055, "BRK_Stainless")
+        for k in range(len(st_ys) - 1):
+            mb_atrium.add_box(rx - 0.015, rx + 0.015, st_ys[k] + 0.04, st_ys[k + 1] - 0.04, z_flr + 0.135, z_flr + 1.04, "BRK_GlassInt")
+
+    # F2 Balustrades: South edge CUT OPEN at [-7.25, +7.25] for F1->F2 monumental stair; West edge CUT OPEN at [29.0, 31.4] for F2->F3 entry landing!
+    add_balustrade_x(-13.35, -7.28, 17.98, Z_2_FLR)
+    add_balustrade_x(  7.28, 13.35, 17.98, Z_2_FLR)
+    add_balustrade_x(-13.35, 13.35, 36.45, Z_2_FLR)
+    add_balustrade_x(-13.35, 13.35, 40.55, Z_2_FLR)
+    add_balustrade_y(-13.45, 18.08, 28.95, Z_2_FLR)
+    add_balustrade_y(-13.45, 31.45, 36.38, Z_2_FLR)
+    add_balustrade_y( 13.45, 18.08, 36.38, Z_2_FLR)
+
+    # F3 Balustrades: South edge CUT OPEN at [-13.25, -10.55] for F2->F3 stair arrival!
+    add_balustrade_x(-10.52, 13.35, 17.98, Z_3_FLR)
+    add_balustrade_x(-13.35, 13.35, 36.45, Z_3_FLR)
+    add_balustrade_x(-13.35, 13.35, 40.55, Z_3_FLR)
+    add_balustrade_y(-13.45, 18.08, 36.38, Z_3_FLR)
+    add_balustrade_y( 13.45, 18.08, 36.38, Z_3_FLR)
+
+    # Monumental Architectural Staircase & Integrated Wood Stadium Seating (F1 -> F2, x in [-7.2, 7.2], y in [18.1, 28.8])
     n_steps = 22
-    step_h = (Z_2_FLR - 0.02 - Z_1_FLR) / n_steps
-    step_d = (28.8 - 18.25) / n_steps
+    y_bot1, y_top1 = 28.80, 18.10
+    z_bot1, z_top1 = Z_1_FLR, Z_2_FLR - 0.02
+    step_h = (z_top1 - z_bot1) / n_steps
+    step_d = (y_bot1 - y_top1) / n_steps
+    # Solid continuous sloped structural steel carriage slabs strictly underneath both side circulation flights!
+    for x0, x1 in ((-7.20, -4.08), (4.08, 7.20)):
+        mb_atrium.add_sloped_beam(x0, x1, y_top1, z_top1 - 0.40, y_bot1 - 2.0 * step_d, z_bot1 + 0.015, 0.18, "BRK_SteelStruct")
     for s in range(n_steps):
-        za = Z_1_FLR + s * step_h
+        za = z_bot1 + s * step_h
         zb = za + step_h
-        y_f = 28.8 - s * step_d
+        y_f = y_bot1 - s * step_d
         y_b = y_f - step_d
-        # Left & right open circulation stairs with solid steel carriages & warm oak treads
-        for x0, x1 in ((-7.2, -4.1), (4.1, 7.2)):
-            mb_atrium.add_box(x0, x1, y_b, y_f, za, zb - 0.03, "BRK_SteelStruct")
-            mb_atrium.add_box(x0 + 0.02, x1 - 0.02, y_b - 0.02, y_f + 0.02, zb - 0.025, zb, "BRK_OakWood")
-        # Central stadium-seating tiers (every 2 steps = 1 comfortable seated tier!)
+        for x0, x1 in ((-7.18, -4.10), (4.10, 7.18)):
+            mb_atrium.add_box(x0, x1, y_b, y_f, za + 0.02, zb - 0.042, "BRK_SteelStruct")
+            mb_atrium.add_box(x0 + 0.02, x1 - 0.02, y_b - 0.01, y_f + 0.02, zb - 0.028, zb, "BRK_OakWood")
         if s % 2 == 0:
-            z_seat = Z_1_FLR + (s + 2) * step_h
-            mb_atrium.add_box(-3.95, 3.95, y_f - 2 * step_d, y_f, Z_1_FLR, z_seat - 0.04, "BRK_Concrete")
-            mb_atrium.add_box(-3.93, 3.93, y_f - 2 * step_d, y_f + 0.03, z_seat - 0.035, z_seat, "BRK_OakWood")
-    # Glass balustrade panels flanking the monumental stair (sitting on crisp aluminum stringer curb above next tread!)
-    for gx in (-7.28, -4.02, 4.02, 7.28):
-        for s in range(0, n_steps, 2):
-            za = Z_1_FLR + (s + 2) * step_h
-            y_f = 28.8 - s * step_d
-            mb_atrium.add_box(gx - 0.03, gx + 0.03, y_f - 2 * step_d, y_f, za - 0.10, za + 0.06, "BRK_Aluminum")
-            mb_atrium.add_box(gx - 0.015, gx + 0.015, y_f - 2 * step_d + 0.02, y_f - 0.02, za + 0.08, za + 0.96, "BRK_GlassInt")
-            mb_atrium.add_box(gx - 0.035, gx + 0.035, y_f - 2 * step_d, y_f, za + 0.98, za + 1.04, "BRK_Stainless")
+            z_seat = z_bot1 + (s + 2) * step_h
+            mb_atrium.add_box(-3.95, 3.95, y_f - 2 * step_d, y_f, Z_1_FLR + 0.015, z_seat - 0.045, "BRK_Concrete")
+            mb_atrium.add_box(-3.93, 3.93, y_f - 2 * step_d, y_f + 0.03, z_seat - 0.032, z_seat, "BRK_OakWood")
+    # CONTINUOUS SLOPING structural stringer curbs + laminated glass guardrails + stainless handrails (ZERO floating sticks!)
+    for gx in (-7.24, -4.02, 4.02, 7.24):
+        mb_atrium.add_sloped_beam(gx - 0.045, gx + 0.045, y_top1, z_top1 - 0.14, y_bot1, z_bot1 + 0.02, 0.22, "BRK_Aluminum")
+        mb_atrium.add_sloped_beam(gx - 0.014, gx + 0.014, y_top1 + 0.06, z_top1 + 0.12, y_bot1 - 0.06, z_bot1 + 0.26, 0.88, "BRK_GlassInt")
+        mb_atrium.add_sloped_beam(gx - 0.038, gx + 0.038, y_top1, z_top1 + 1.02, y_bot1, z_bot1 + 1.16, 0.055, "BRK_Stainless")
+        mb_atrium.add_box(gx - 0.035, gx + 0.035, y_bot1 - 0.04, y_bot1 + 0.04, z_bot1 + 0.02, z_bot1 + 1.15, "BRK_Stainless")
+        mb_atrium.add_box(gx - 0.035, gx + 0.035, y_top1 - 0.04, y_top1 + 0.04, z_top1 + 0.02, z_top1 + 1.07, "BRK_Stainless")
 
-    # Feature open steel-and-oak stair rising from F2 -> F3 along the West Atrium Edge (x in [-13.1, -10.6], y in [18.25, 29.0])
+    # Feature Structurally Supported F2 -> F3 Stair (West Atrium Edge: solid F2 cantilevered entry landing strictly inside well x=-13.38..-10.56!)
+    mb_atrium.add_box(-13.38, -10.56, 29.00, 31.42, Z_2_FLR - 0.28, Z_2_FLR - 0.035, "BRK_SteelStruct")
+    mb_atrium.add_box(-13.38, -10.58, 29.02, 31.40, Z_2_FLR - 0.020, Z_2_FLR, "BRK_Terrazzo")
+    mb_atrium.add_cylinder(-10.75, 31.20, Z_1_FLR + 0.02, Z_2_FLR - 0.29, 0.16, 0.16, 16, "BRK_SteelStruct")
+    add_balustrade_x(-13.36, -10.58, 31.38, Z_2_FLR)
+    add_balustrade_y(-10.60, 29.02, 31.36, Z_2_FLR)
     n_s2 = 22
-    sh2 = (Z_3_FLR - 0.02 - Z_2_FLR) / n_s2
-    sd2 = (29.0 - 18.25) / n_s2
+    y_bot2, y_top2 = 29.00, 18.10
+    z_bot2, z_top2 = Z_2_FLR, Z_3_FLR - 0.02
+    sh2 = (z_top2 - z_bot2) / n_s2
+    sd2 = (y_bot2 - y_top2) / n_s2
+    # Non-overlapping soffit & twin outer box stringers!
+    mb_atrium.add_sloped_beam(-13.14, -10.78, y_top2, z_top2 - 0.34, y_bot2, z_bot2 - 0.28, 0.30, "BRK_SteelStruct")
+    mb_atrium.add_sloped_beam(-13.34, -13.16, y_top2, z_top2 - 0.36, y_bot2, z_bot2 - 0.30, 0.50, "BRK_DarkBronze")
+    mb_atrium.add_sloped_beam(-10.76, -10.58, y_top2, z_top2 - 0.36, y_bot2, z_bot2 - 0.30, 0.50, "BRK_DarkBronze")
     for s in range(n_s2):
-        za = Z_2_FLR + s * sh2
+        za = z_bot2 + s * sh2
         zb = za + sh2
-        y_f = 29.0 - s * sd2
+        y_f = y_bot2 - s * sd2
         y_b = y_f - sd2
-        mb_atrium.add_box(-13.1, -10.6, y_b, y_f, za, zb - 0.03, "BRK_SteelStruct")
-        mb_atrium.add_box(-13.08, -10.62, y_b - 0.02, y_f + 0.02, zb - 0.025, zb, "BRK_OakWood")
-        if s % 2 == 0:
-            z_top_b = Z_2_FLR + (s + 2) * sh2
-            mb_atrium.add_box(-10.55, -10.51, y_f - 2 * sd2 + 0.02, y_f - 0.02, z_top_b + 0.08, z_top_b + 0.96, "BRK_GlassInt")
-            mb_atrium.add_box(-10.57, -10.49, y_f - 2 * sd2, y_f, z_top_b + 0.98, z_top_b + 1.04, "BRK_Stainless")
+        mb_atrium.add_box(-13.12, -10.80, y_b, y_f, za + 0.02, zb - 0.042, "BRK_SteelStruct")
+        mb_atrium.add_box(-13.10, -10.82, y_b - 0.01, y_f + 0.02, zb - 0.028, zb, "BRK_OakWood")
+    for gx in (-13.24, -10.66):
+        mb_atrium.add_sloped_beam(gx - 0.014, gx + 0.014, y_top2 + 0.06, z_top2 + 0.14, y_bot2 - 0.06, z_bot2 + 0.14, 0.88, "BRK_GlassInt")
+        mb_atrium.add_sloped_beam(gx - 0.038, gx + 0.038, y_top2, z_top2 + 1.04, y_bot2, z_bot2 + 1.04, 0.055, "BRK_Stainless")
+        mb_atrium.add_box(gx - 0.035, gx + 0.035, y_top2 - 0.04, y_top2 + 0.04, z_top2 + 0.02, z_top2 + 1.09, "BRK_Stainless")
 
-    # Atrium Reception Desk (centered cleanly inside North Lobby behind Copper Prow: x in [-4.5, 4.5], y in [38.5, 41.2])
-    mb_atrium.add_box(-4.2, 4.2, 38.6, 39.5, Z_1_FLR, Z_1_FLR + 1.08, "BRK_OakWood")
+    # Atrium Reception Desk (behind Copper Prow: walnut top + oak front + bronze kickplate + dual monitors!)
+    mb_atrium.add_box(-4.2, 4.2, 38.6, 39.5, Z_1_FLR, Z_1_FLR + 0.12, "BRK_DarkBronze")
+    mb_atrium.add_box(-4.2, 4.2, 38.6, 39.5, Z_1_FLR + 0.13, Z_1_FLR + 1.08, "BRK_OakWood")
     mb_atrium.add_box(-4.25, 4.25, 38.55, 39.65, Z_1_FLR + 1.095, Z_1_FLR + 1.16, "BRK_Limestone")
     mb_atrium.add_box(-3.8, 3.8, 39.55, 40.35, Z_1_FLR + 0.72, Z_1_FLR + 0.78, "BRK_Walnut")
-    # Modern Atrium Lounge Seating Clusters (West & East Atrium Lobby: x ~ ±11.5, y ~ 33..37)
+    for mx in (-1.6, 1.6):
+        mb_atrium.add_box(mx - 0.30, mx + 0.30, 39.65, 39.72, Z_1_FLR + 0.86, Z_1_FLR + 1.24, "BRK_ScreenDark")
+        mb_atrium.add_cylinder(mx, 39.68, Z_1_FLR + 0.79, Z_1_FLR + 0.86, 0.03, 0.06, 10, "BRK_ChairDark")
+    # Modern Atrium Lounge Seating Clusters WITH GROUNDED CHROME LEGS & ARMRESTS (zero floating sofas!)
+    def add_lounge_sofa(mb, cx, cy, z0, face_y=1, width=2.4):
+        # 4 grounded stainless steel legs!
+        for lx_o in (-width * 0.44, width * 0.44):
+            for ly_o in (-0.34, 0.34):
+                mb.add_cylinder(cx + lx_o, cy + ly_o, z0 + 0.015, z0 + 0.16, 0.025, 0.025, 10, "BRK_Stainless")
+        # Upholstered seat base + armrests + plush backrest
+        mb.add_box(cx - width * 0.5, cx + width * 0.5, cy - 0.42, cy + 0.42, z0 + 0.16, z0 + 0.44, "BRK_LoungeFabric")
+        mb.add_box(cx - width * 0.5, cx - width * 0.5 + 0.16, cy - 0.42, cy + 0.42, z0 + 0.45, z0 + 0.68, "BRK_LoungeFabric")
+        mb.add_box(cx + width * 0.5 - 0.16, cx + width * 0.5, cy - 0.42, cy + 0.42, z0 + 0.45, z0 + 0.68, "BRK_LoungeFabric")
+        by0, by1 = (cy - 0.42, cy - 0.22) if face_y > 0 else (cy + 0.22, cy + 0.42)
+        mb.add_box(cx - width * 0.5 + 0.17, cx + width * 0.5 - 0.17, by0, by1, z0 + 0.45, z0 + 0.86, "BRK_LoungeFabric")
+
     for lx in (-11.2, 11.2):
-        # Area rug pad (15 mm raised)
         mb_atrium.add_box(lx - 2.4, lx + 2.4, 31.2, 36.2, Z_1_FLR, Z_1_FLR + 0.015, "BRK_Carpet")
-        # Pair of modern lounge sofas facing each other + coffee table
-        for sy, face_s in ((32.2, 1), (35.2, -1)):
-            mb_atrium.add_box(lx - 1.3, lx + 1.3, sy - 0.42, sy + 0.42, Z_1_FLR + 0.14, Z_1_FLR + 0.46, "BRK_LoungeFabric")
-            by0, by1 = (sy - 0.42, sy - 0.24) if face_s > 0 else (sy + 0.24, sy + 0.42)
-            mb_atrium.add_box(lx - 1.3, lx + 1.3, by0, by1, Z_1_FLR + 0.47, Z_1_FLR + 0.84, "BRK_LoungeFabric")
-        mb_atrium.add_box(lx - 0.75, lx + 0.75, 33.25, 34.15, Z_1_FLR + 0.36, Z_1_FLR + 0.42, "BRK_OakWood")
-        mb_atrium.add_box(lx - 0.65, lx + 0.65, 33.35, 34.05, Z_1_FLR + 0.02, Z_1_FLR + 0.35, "BRK_ChairDark")
+        add_lounge_sofa(mb_atrium, lx, 32.2, Z_1_FLR, face_y=1, width=2.5)
+        add_lounge_sofa(mb_atrium, lx, 35.2, Z_1_FLR, face_y=-1, width=2.5)
+        mb_atrium.add_box(lx - 0.78, lx + 0.78, 33.25, 34.15, Z_1_FLR + 0.38, Z_1_FLR + 0.44, "BRK_OakWood")
+        for px in (lx - 0.68, lx + 0.68):
+            for py in (33.35, 34.05):
+                mb_atrium.add_cylinder(px, py, Z_1_FLR + 0.016, Z_1_FLR + 0.37, 0.025, 0.025, 10, "BRK_ChairDark")
     # Silicon Wafer & Nanotech Exhibit Vitrines in Atrium
     for vx in (-10.5, 10.5):
         mb_atrium.add_box(vx - 0.65, vx + 0.65, 22.5, 23.8, Z_1_FLR, Z_1_FLR + 0.92, "BRK_AccentWall")
@@ -1704,19 +1909,33 @@ def build_interiors(col, root):
             # Brushed stainless elevator doors on north/corridor face (15 mm proud -> 0 coplanar!)
             mb_w.add_box(ex0 + 1.3, ex1 - 1.3, 19.58, 19.63, zf + 0.02, zf + 2.35, "BRK_Stainless")
 
-        # NW & NE Splayed Office & Conference Room Corridor Walls (glass-fronted suites along y = 32.5, x in [±26, ±48])
+        # NW & NE Splayed Office & Conference Room Suites — PARTITIONS STRICTLY ALIGNED ONTO EXTERIOR PIER CENTERS (EXT-3 & INT-2!)
         for sign_x in (-1, 1):
-            xa, xb = (26.5, 48.0) if sign_x > 0 else (-48.0, -26.5)
+            # Corridor glazed storefront wall (y = 31.5, x from ±24.3 to ±50.5)
+            xa, xb = (24.3, 50.2) if sign_x > 0 else (-50.2, -24.3)
             add_part(mb_w, xa, 31.5, xb, 31.5, zf + 0.02, zc, "BRK_Drywall",
-                     openings=[(1.5, 9.5, zf + 0.05, zc - 0.45), (12.0, 20.0, zf + 0.05, zc - 0.45)],
+                     openings=[(1.2, 5.4, zf + 0.05, zc - 0.45),
+                               (7.8, 12.0, zf + 0.05, zc - 0.45),
+                               (14.4, 18.6, zf + 0.05, zc - 0.45),
+                               (21.0, 24.8, zf + 0.05, zc - 0.45)],
                      mb_g=mb_g)
-            # Room dividers perpendicular to north window wall (stopping 0.8 m short of glazing? No, stop at y=40.5 -> >1.2 m clear of splayed glass!)
-            for div_x in (34.0, 41.0):
+            # Enclosing glass storefront wall between Atrium & Conference Room 1 (x = ±24.3, y = 31.6..42.4)
+            ex_c = sign_x * 24.3
+            add_part(mb_w, ex_c, 31.6, ex_c, 42.2, zf + 0.02, zc, "BRK_Drywall",
+                     openings=[(1.4, 5.2, zf + 0.05, zc - 0.45), (6.4, 9.2, zf + 0.05, zc - 0.45)],
+                     mb_g=mb_g)
+            # Pier-aligned room dividers (x = ±30.9, ±37.5, ±44.1 -> dead-center on exterior solid piers! ZERO glass clipping!)
+            for div_x, y_end in ((30.9, 43.2), (37.5, 42.4), (44.1, 41.6)):
                 dx = sign_x * div_x
-                add_part(mb_w, dx, 31.6, dx, 40.2, zf + 0.02, zc, "BRK_Drywall")
+                add_part(mb_w, dx, 31.6, dx, y_end, zf + 0.02, zc, "BRK_Drywall")
+            # South office/support wing enclosing walls (y = 22.0 & y = 14.0) so NW/NE back zones are NEVER open warehouse voids!
+            ya_s, yb_s = (26.0, 49.0) if sign_x > 0 else (-49.0, -26.0)
+            add_part(mb_w, ya_s, 22.5, yb_s, 22.5, zf + 0.02, zc, "BRK_Drywall",
+                     openings=[(2.0, 9.0, zf + 0.05, zc - 0.45), (12.0, 19.0, zf + 0.05, zc - 0.45)],
+                     mb_g=mb_g)
+            add_part(mb_w, sign_x * 36.0, 14.2, sign_x * 36.0, 22.4, zf + 0.02, zc, "BRK_Drywall")
 
-    # F2 & F3 Core Corridor & Lab/Mechanical Walls
-    # F2 Characterization & Metrology Labs (south of y=6.0, with viewing gallery windows along y=6.0!)
+    # F2 COMPLETE ARCHITECTURAL PARTITIONING (Core Labs + Double-Loaded East Corridor + Bindley Lounge + SE Labs + West Suites!)
     add_part(mb_walls_f2, -32.0, 6.0, 22.0, 6.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
              openings=[(3.0, 15.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40),
                        (20.0, 34.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40),
@@ -1725,15 +1944,48 @@ def build_interiors(col, root):
     add_part(mb_walls_f2, -2.0, -39.5, -2.0, 5.8, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall")
     add_part(mb_walls_f2, 22.0, -39.5, 22.0, 5.8, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall")
     add_part(mb_walls_f2, -32.0, -39.5, -32.0, 5.8, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall")
-    # F2 East Bindley Connector Lounge & SE Optics Lab
-    add_part(mb_walls_f2, 26.0, -42.0, 26.0, -14.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
-             openings=[(4.0, 14.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40)], mb_g=mb_glz_f2)
+    add_part(mb_walls_f2, -32.0, -39.5, 22.0, -39.5, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(8.0, 18.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40), (34.0, 44.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40)],
+             mb_g=mb_glz_f2)
+    # F2 East Corridor Spine (x = 30.0 from y = -38.4 to y = +14.0) framing SE Optics Labs, Bindley Connector Lounge, & NE Labs!
+    add_part(mb_walls_f2, 30.0, -38.4, 30.0, -12.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(3.0, 11.5, Z_2_FLR + 0.85, Z_2_CLG - 0.40), (15.0, 23.5, Z_2_FLR + 0.85, Z_2_CLG - 0.40)],
+             mb_g=mb_glz_f2)
+    # Framed F2 Bindley Skybridge Connector Lounge enclosure (y = -12.0 south glass wall, y = +8.0 north glass wall, x = 30.0 west portal!)
+    add_part(mb_walls_f2, 30.0, -12.0, 50.0, -12.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(2.5, 11.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40)], mb_g=mb_glz_f2)
+    add_part(mb_walls_f2, 30.0,   8.0, 50.0,   8.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(2.5, 11.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40)], mb_g=mb_glz_f2)
+    add_part(mb_walls_f2, 30.0, -12.0, 30.0,   8.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(6.5, 13.5, Z_2_FLR + 0.02, Z_2_CLG - 0.40)], mb_g=None)  # Wide architectural portal into Bindley Lounge!
+    add_part(mb_walls_f2, 30.0,   8.2, 30.0,  14.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall")
+    # F2 East SE Lab subdividers (y = -24.0) & West Lab corridor wall (x = -36.0)
+    add_part(mb_walls_f2, 30.1, -24.0, 45.2, -24.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall")
+    add_part(mb_walls_f2, -36.0, -32.0, -36.0, 14.0, Z_2_FLR + 0.02, Z_2_CLG, "BRK_Drywall",
+             openings=[(4.0, 14.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40), (28.0, 38.0, Z_2_FLR + 0.85, Z_2_CLG - 0.40)],
+             mb_g=mb_glz_f2)
 
-    # F3 Cleanroom Air-Filtration Mechanical Gallery Enclosure (x in [-32, 22], y in [-40, 6])
+    # F3 COMPLETE ARCHITECTURAL PARTITIONING (Cleanroom AHU Mechanical Plant + Enclosed East & West Office/Computational Suites!)
     add_part(mb_walls_f3, -32.0, 6.0, 22.0, 6.0, Z_3_FLR + 0.025, Z_3_CLG, "BRK_Concrete",
              openings=[(18.0, 26.0, Z_3_FLR + 1.0, Z_3_CLG - 0.50)], mb_g=mb_glz_f3)
     add_part(mb_walls_f3, -32.0, -40.0, -32.0, 6.0, Z_3_FLR + 0.025, Z_3_CLG, "BRK_Concrete")
     add_part(mb_walls_f3, 22.0, -40.0, 22.0, 6.0, Z_3_FLR + 0.025, Z_3_CLG, "BRK_Concrete")
+    add_part(mb_walls_f3, -32.0, -40.0, 22.0, -40.0, Z_3_FLR + 0.025, Z_3_CLG, "BRK_Concrete")
+    # F3 East Corridor & Computational Nanotech Suites (x = 30.0 spine + cross partitions at y = -24, -12, 0, +10!)
+    add_part(mb_walls_f3, 30.0, -38.4, 30.0, 14.0, Z_3_FLR + 0.02, Z_3_CLG, "BRK_Drywall",
+             openings=[(4.0, 12.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40),
+                       (16.0, 24.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40),
+                       (28.0, 36.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40),
+                       (40.0, 48.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40)],
+             mb_g=mb_glz_f3)
+    for dy_e in (-24.0, -12.0, 0.0, 10.0):
+        x_end_e = 45.2 if dy_e < -22.0 else 50.0
+        add_part(mb_walls_f3, 30.1, dy_e, x_end_e, dy_e, Z_3_FLR + 0.02, Z_3_CLG, "BRK_Drywall")
+    # F3 West Corridor & Grad Research Suites (x = -36.0)
+    add_part(mb_walls_f3, -36.0, -32.0, -36.0, 14.0, Z_3_FLR + 0.02, Z_3_CLG, "BRK_Drywall",
+             openings=[(4.0, 14.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40), (28.0, 38.0, Z_3_FLR + 0.85, Z_3_CLG - 0.40)],
+             mb_g=mb_glz_f3)
+    add_part(mb_walls_f3, -47.5, -22.0, -36.1, -22.0, Z_3_FLR + 0.02, Z_3_CLG, "BRK_Drywall")
 
     # --- 7E. SCIFRES NANOFABRICATION CLEANROOM (F1 WHITE BAY + AMBER PHOTOLITHOGRAPHY BAY) ---
     mb_clean = MeshBuilder("Int_Cleanroom_Scifres_F1")
@@ -1750,234 +2002,492 @@ def build_interiors(col, root):
     for gy in range(-38, 6, 4):
         mb_litho.add_box(-1.5, 21.5, gy, gy + 0.14, 4.115, 4.18, "BRK_Aluminum")
 
+    # Helper: Hero-Fidelity 5-Star Ringed Swivel Lab Stool (ZERO single sticks!)
+    def add_lab_stool(mb, sx, sy, z0):
+        # 5-star caster base legs + casters
+        for k in range(5):
+            a = 2.0 * math.pi * k / 5.0
+            ca, sa = math.cos(a), math.sin(a)
+            mb.add_cyl_axis((sx, sy, z0 + 0.08), (sx + 0.24 * ca, sy + 0.24 * sa, z0 + 0.05), 0.018, 6, "BRK_ChairDark")
+            mb.add_cylinder(sx + 0.24 * ca, sy + 0.24 * sa, z0 + 0.005, z0 + 0.05, 0.024, 0.024, 8, "BRK_RubberBlack")
+        # Pneumatic chrome column + circular chrome footring (6-sided polygon ring)
+        mb.add_cylinder(sx, sy, z0 + 0.07, z0 + 0.56, 0.028, 0.028, 10, "BRK_Stainless")
+        for k in range(6):
+            a0 = 2.0 * math.pi * k / 6.0; a1 = 2.0 * math.pi * (k + 1) / 6.0
+            mb.add_cyl_axis((sx + 0.19 * math.cos(a0), sy + 0.19 * math.sin(a0), z0 + 0.24),
+                            (sx + 0.19 * math.cos(a1), sy + 0.19 * math.sin(a1), z0 + 0.24), 0.012, 6, "BRK_Stainless")
+        # Contoured cushioned seat pan
+        mb.add_cylinder(sx, sy, z0 + 0.56, z0 + 0.63, 0.21, 0.20, 16, "BRK_ChairDark")
+
     # WHITE CLEANROOM BAY (x in [-31, -3], y in [-38, +5]):
-    # 3 rows of stainless-steel laminar-flow wet process benches, metrology instruments, & wafer processing racks
+    # Laminar-flow wet benches with transparent glass sashes, pull handles, microscopes, wafer cassettes, utility drops & 5-star stools!
     for row_y in (-2.5, -13.5, -24.5, -33.5):
         for bx in (-28.0, -20.5, -13.0, -6.5):
-            # Stainless wet bench / laminar flow hood (non-intersecting back & shroud -> ZERO black corner dots!)
             mb_clean.add_box(bx - 1.9, bx + 1.9, row_y - 0.65, row_y + 0.65, z_cr, z_cr + 0.90, "BRK_Stainless")
             mb_clean.add_box(bx - 1.92, bx + 1.92, row_y - 0.68, row_y + 0.68, z_cr + 0.915, z_cr + 0.98, "BRK_EpoxyBlack")
-            # Upper laminar hood shroud + glazed sash
+            # Back plenum + side glazed cheeks + top HEPA laminar shroud + overhead utility umbilical drop
             mb_clean.add_box(bx - 1.85, bx + 1.85, row_y - 0.60, row_y - 0.35, z_cr + 0.99, z_cr + 2.13, "BRK_EquipWhite")
+            mb_clean.add_box(bx - 1.85, bx - 1.76, row_y - 0.34, row_y + 0.56, z_cr + 0.99, z_cr + 2.13, "BRK_Aluminum")
+            mb_clean.add_box(bx + 1.76, bx + 1.85, row_y - 0.34, row_y + 0.56, z_cr + 0.99, z_cr + 2.13, "BRK_Aluminum")
             mb_clean.add_box(bx - 1.85, bx + 1.85, row_y - 0.60, row_y + 0.60, z_cr + 2.15, z_cr + 2.45, "BRK_EquipWhite")
-            mb_clean.add_box(bx - 1.75, bx + 1.75, row_y + 0.52, row_y + 0.56, z_cr + 1.38, z_cr + 2.12, "BRK_GlassInt")
-            # Control monitor + wafer cassette station
-            mb_clean.add_box(bx - 0.9, bx - 0.3, row_y - 0.10, row_y + 0.25, z_cr + 1.00, z_cr + 1.48, "BRK_EquipBlue")
-            mb_clean.add_box(bx + 0.4, bx + 1.1, row_y - 0.15, row_y + 0.20, z_cr + 1.00, z_cr + 1.32, "BRK_ScreenDark")
-            # Cleanroom swivel lab stools in front
+            mb_clean.add_cylinder(bx, row_y - 0.25, z_cr + 2.46, 3.98, 0.14, 0.14, 12, "BRK_Stainless")
+            # Transparent glass sash + horizontal stainless pull handle
+            mb_clean.add_box(bx - 1.74, bx + 1.74, row_y + 0.50, row_y + 0.53, z_cr + 1.46, z_cr + 2.12, "BRK_GlassInt")
+            mb_clean.add_box(bx - 1.74, bx + 1.74, row_y + 0.48, row_y + 0.56, z_cr + 1.40, z_cr + 1.45, "BRK_Stainless")
+            # Wafer microscope + process controller monitor + wafer cassette rack inside hood
+            mb_clean.add_box(bx - 1.25, bx - 0.55, row_y - 0.18, row_y + 0.18, z_cr + 0.99, z_cr + 1.12, "BRK_EquipBlue")
+            mb_clean.add_cylinder(bx - 0.90, row_y, z_cr + 1.13, z_cr + 1.52, 0.06, 0.05, 12, "BRK_Stainless")
+            mb_clean.add_box(bx - 1.05, bx - 0.75, row_y - 0.06, row_y + 0.22, z_cr + 1.48, z_cr + 1.62, "BRK_ChairDark")
+            mb_clean.add_box(bx + 0.20, bx + 1.10, row_y - 0.22, row_y - 0.14, z_cr + 1.08, z_cr + 1.54, "BRK_ScreenDark")
+            mb_clean.add_cylinder(bx + 0.65, row_y - 0.18, z_cr + 0.99, z_cr + 1.08, 0.04, 0.06, 8, "BRK_ChairDark")
+            mb_clean.add_box(bx + 1.25, bx + 1.65, row_y - 0.20, row_y + 0.20, z_cr + 0.99, z_cr + 1.24, "BRK_EquipAmber")
             for stx in (bx - 0.85, bx + 0.85):
-                mb_clean.add_cylinder(stx, row_y + 1.25, z_cr, z_cr + 0.56, 0.04, 0.04, 10, "BRK_Stainless")
-                mb_clean.add_cylinder(stx, row_y + 1.25, z_cr + 0.57, z_cr + 0.64, 0.22, 0.22, 16, "BRK_ChairDark")
-    # Shared Bio-Cleanroom Pass-Through Glove Box (featured in Purdue 2005 News!)
+                add_lab_stool(mb_clean, stx, row_y + 1.25, z_cr)
+    # Shared Bio-Cleanroom Pass-Through Glove Box with circular glove ports
     mb_clean.add_box(-31.5, -29.2, -9.5, -5.5, z_cr, z_cr + 0.95, "BRK_Stainless")
     mb_clean.add_box(-31.4, -29.3, -9.4, -5.6, z_cr + 0.96, z_cr + 1.92, "BRK_GlassInt")
     mb_clean.add_box(-31.5, -29.2, -9.5, -5.5, z_cr + 1.93, z_cr + 2.15, "BRK_EquipBlue")
+    for gy in (-8.3, -7.5, -6.7):
+        mb_clean.add_cyl_axis((-29.35, gy, z_cr + 1.38), (-29.22, gy, z_cr + 1.38), 0.13, 12, "BRK_DarkBronze")
 
-    # AMBER-LIT PHOTOLITHOGRAPHY BAY (x in [-1.5, +21.5], y in [-38, +5]) — ICONIC YELLOW ROOM!
+    # AMBER-LIT PHOTOLITHOGRAPHY BAY (x in [-1.5, +21.5], y in [-38, +5]) — DETAILED STEPPERS, FOUP LOAD PORTS & STATUS TOWERS!
     for row_y in (-2.0, -13.0, -24.0, -33.5):
         for lx in (2.2, 9.8, 17.4):
-            # Stepper / Mask Aligner Lithography Tool Cabinet (iconic semiconductor fab enclosure)
             mb_litho.add_box(lx - 1.8, lx + 1.8, row_y - 1.1, row_y + 1.1, z_cr, z_cr + 2.35, "BRK_EquipWhite")
-            # Amber UV-shielded tool viewport panel + golden trim
-            mb_litho.add_box(lx - 1.35, lx + 1.35, row_y + 1.115, row_y + 1.15, z_cr + 1.05, z_cr + 2.05, "BRK_EquipAmber")
-            mb_litho.add_box(lx - 1.65, lx + 1.65, row_y + 1.115, row_y + 1.18, z_cr + 2.10, z_cr + 2.28, "BRK_DarkBronze")
-            # Wafer load-port pedestal + stainless spin-coater table
+            # Recessed dark tool frame + amber UV shield + illuminated control display + signal status tower!
+            mb_litho.add_box(lx - 1.50, lx + 1.50, row_y + 1.11, row_y + 1.14, z_cr + 1.00, z_cr + 2.10, "BRK_DarkBronze")
+            mb_litho.add_box(lx - 1.35, lx + 1.35, row_y + 1.145, row_y + 1.17, z_cr + 1.06, z_cr + 2.04, "BRK_EquipAmber")
+            mb_litho.add_box(lx - 1.65, lx + 1.65, row_y + 1.115, row_y + 1.20, z_cr + 2.12, z_cr + 2.30, "BRK_DarkBronze")
+            # Vertical signal status tower (red/amber/green stack light on top corner)
+            mb_litho.add_cylinder(lx + 1.55, row_y + 0.90, z_cr + 2.36, z_cr + 2.66, 0.045, 0.045, 10, "BRK_Stainless")
+            mb_litho.add_cylinder(lx + 1.55, row_y + 0.90, z_cr + 2.67, z_cr + 2.86, 0.055, 0.055, 10, "BRK_EquipAmber")
+            # Side touchscreen operator console arm
+            mb_litho.add_box(lx + 1.82, lx + 2.25, row_y + 0.65, row_y + 0.72, z_cr + 1.25, z_cr + 1.65, "BRK_ScreenDark")
+            # Wafer FOUP load-port pedestal + stainless spin-coater table with silicon wafer chucks & robot arm
             mb_litho.add_box(lx - 1.5, lx + 1.5, row_y + 1.25, row_y + 2.15, z_cr, z_cr + 0.92, "BRK_Stainless")
-            mb_litho.add_cylinder(lx - 0.65, row_y + 1.70, z_cr + 0.94, z_cr + 1.06, 0.24, 0.24, 20, "BRK_EquipAmber")
-            mb_litho.add_cylinder(lx + 0.65, row_y + 1.70, z_cr + 0.94, z_cr + 1.06, 0.24, 0.24, 20, "BRK_Stainless")
-            # Overhead exhaust duct risers connecting into ceiling plenum
-            mb_litho.add_cylinder(lx, row_y, z_cr + 2.37, 4.02, 0.26, 0.26, 16, "BRK_DuctGalv")
+            mb_litho.add_cylinder(lx - 0.75, row_y + 1.70, z_cr + 0.94, z_cr + 1.08, 0.25, 0.25, 20, "BRK_EquipAmber")
+            mb_litho.add_cylinder(lx + 0.75, row_y + 1.70, z_cr + 0.94, z_cr + 1.08, 0.25, 0.25, 20, "BRK_Stainless")
+            mb_litho.add_cylinder(lx, row_y + 1.65, z_cr + 0.94, z_cr + 1.22, 0.07, 0.07, 12, "BRK_ChairDark")
+            mb_litho.add_box(lx - 0.45, lx + 0.45, row_y + 1.60, row_y + 1.70, z_cr + 1.18, z_cr + 1.24, "BRK_Stainless")
+            # Overhead exhaust duct risers + HEPA umbilical drops
+            mb_litho.add_cylinder(lx, row_y, z_cr + 2.37, 3.98, 0.26, 0.26, 16, "BRK_DuctGalv")
+            mb_litho.add_cylinder(lx - 1.0, row_y - 0.3, z_cr + 2.37, 3.98, 0.12, 0.12, 12, "BRK_PipeBlue")
 
     # --- 7F. F1 SE 160-SEAT TIERED SEMINAR AUDITORIUM (BRK 1001, x in [24.4, 45.0], y in [-38.3, -16.2]) ---
     mb_aud = MeshBuilder("Int_Auditorium_F1")
-    # Raised Lecture Stage strictly NORTH of SE alcove (y in [-38.2, -33.6])
-    mb_aud.add_box(25.0, 44.4, -38.2, -33.6, Z_1_FLR, Z_1_FLR + 0.58, "BRK_OakWood")
-    # Walnut Speaker Lectern / Podium
-    mb_aud.add_box(33.8, 35.6, -35.4, -34.5, Z_1_FLR + 0.595, Z_1_FLR + 1.72, "BRK_Walnut")
-    # Dual Large Projection Screens mounted cleanly on South Auditorium Stage Wall (y = -38.36)
-    mb_aud.add_box(26.8, 33.6, -38.40, -38.32, Z_1_FLR + 1.30, Z_1_FLR + 3.60, "BRK_ProjScreen")
-    mb_aud.add_box(35.8, 42.6, -38.40, -38.32, Z_1_FLR + 1.30, Z_1_FLR + 3.60, "BRK_ProjScreen")
-    # Acoustic Honey-Oak Wall Slats on West & East Auditorium Walls (offset 25 mm off interior accent walls!)
+    # Raised Lecture Stage strictly NORTH of SE alcove (y in [-38.2, -33.6]) with stage front nosing + side access steps
+    mb_aud.add_box(25.0, 44.4, -38.2, -33.6, Z_1_FLR, Z_1_FLR + 0.56, "BRK_OakWood")
+    mb_aud.add_box(25.0, 44.4, -33.62, -33.54, Z_1_FLR + 0.52, Z_1_FLR + 0.58, "BRK_DarkBronze")
+    for st in range(3):
+        mb_aud.add_box(25.1, 26.8, -33.54 + st * 0.34, -33.20 + st * 0.34, Z_1_FLR, Z_1_FLR + 0.18 * (3 - st), "BRK_OakWood")
+        mb_aud.add_box(42.6, 44.3, -33.54 + st * 0.34, -33.20 + st * 0.34, Z_1_FLR, Z_1_FLR + 0.18 * (3 - st), "BRK_OakWood")
+    # Detailed Walnut & Bronze Speaker Lectern with slanted top, gooseneck mic & presenter monitor!
+    mb_aud.add_box(33.9, 35.5, -35.3, -34.5, Z_1_FLR + 0.58, Z_1_FLR + 1.56, "BRK_Walnut")
+    mb_aud.add_box(34.0, 35.4, -34.52, -34.46, Z_1_FLR + 0.72, Z_1_FLR + 1.48, "BRK_DarkBronze")
+    mb_aud.add_box(33.8, 35.6, -35.4, -34.4, Z_1_FLR + 1.57, Z_1_FLR + 1.64, "BRK_Walnut")
+    mb_aud.add_box(34.4, 35.0, -35.15, -35.08, Z_1_FLR + 1.65, Z_1_FLR + 1.92, "BRK_ScreenDark")
+    mb_aud.add_cyl_axis((34.2, -34.7, Z_1_FLR + 1.64), (34.45, -34.9, Z_1_FLR + 1.98), 0.012, 8, "BRK_ChairDark")
+    # Dual Framed Large Projection Screens on South Auditorium Stage Wall (y = -38.36)
+    for sx0, sx1 in ((26.6, 33.8), (35.6, 42.8)):
+        mb_aud.add_box(sx0 - 0.10, sx1 + 0.10, -38.42, -38.36, Z_1_FLR + 1.24, Z_1_FLR + 3.66, "BRK_DarkBronze")
+        mb_aud.add_box(sx0, sx1, -38.35, -38.30, Z_1_FLR + 1.32, Z_1_FLR + 3.58, "BRK_ProjScreen")
+    # Acoustic Honey-Oak Wall Slats on West & East Auditorium Walls
     for ay in range(-37, -17, 1):
         mb_aud.add_box(24.36, 24.48, ay, ay + 0.28, Z_1_FLR + 0.90, Z_1_CLG - 0.35, "BRK_OakWood")
         mb_aud.add_box(44.96, 45.08, ay, ay + 0.28, Z_1_FLR + 0.90, Z_1_CLG - 0.35, "BRK_OakWood")
-    # 9 Raked Seating Tiers rising northward (y = -31.8 to -17.85) with Purdue Old-Gold upholstered chairs!
+    # Finished Rear Auditorium Wall (y = -16.12): Twin Double Honey-Oak Acoustic Doors + Elevated Glazed AV Control Booth Window!
+    for dx0, dx1 in ((28.25, 30.55), (38.45, 40.75)):
+        # Double oak door leaves + stainless push bars + glazed vision lites
+        mid_d = 0.5 * (dx0 + dx1)
+        mb_aud.add_box(dx0, mid_d - 0.02, -16.16, -16.08, Z_1_FLR + 0.02, Z_1_FLR + 2.42, "BRK_OakWood")
+        mb_aud.add_box(mid_d + 0.02, dx1, -16.16, -16.08, Z_1_FLR + 0.02, Z_1_FLR + 2.42, "BRK_OakWood")
+        mb_aud.add_box(dx0 + 0.15, mid_d - 0.15, -16.21, -16.17, Z_1_FLR + 1.05, Z_1_FLR + 1.12, "BRK_Stainless")
+        mb_aud.add_box(mid_d + 0.15, dx1 - 0.15, -16.21, -16.17, Z_1_FLR + 1.05, Z_1_FLR + 1.12, "BRK_Stainless")
+        mb_aud.add_box(mid_d - 0.32, mid_d - 0.10, -16.19, -16.16, Z_1_FLR + 1.35, Z_1_FLR + 2.15, "BRK_ScreenDark")
+        mb_aud.add_box(mid_d + 0.10, mid_d + 0.32, -16.19, -16.16, Z_1_FLR + 1.35, Z_1_FLR + 2.15, "BRK_ScreenDark")
+    # Elevated Glazed AV Control Booth Window centered on Rear Wall (x in [31.8, 37.6], z = 2.45..3.55 m)
+    mb_aud.add_box(31.70, 37.70, -16.22, -16.10, 2.40, 3.60, "BRK_Aluminum")
+    mb_aud.add_box(31.82, 37.58, -16.24, -16.22, 2.50, 3.50, "BRK_ScreenDark")
+    # Suspended Warm Honey-Oak Acoustic Ceiling Clouds + Recessed Downlight Cans + Ceiling AV Projector (INT-3!)
+    for cy_cloud in (-34.5, -29.0, -23.5, -18.5):
+        mb_aud.add_box(26.2, 43.2, cy_cloud - 1.6, cy_cloud + 1.6, Z_1_CLG - 0.24, Z_1_CLG - 0.16, "BRK_OakWood")
+        for cx_can in (28.0, 32.2, 37.2, 41.4):
+            mb_aud.add_cylinder(cx_can, cy_cloud, Z_1_CLG - 0.265, Z_1_CLG - 0.242, 0.12, 0.12, 12, "BRK_DarkBronze")
+            mb_aud.add_cylinder(cx_can, cy_cloud, Z_1_CLG - 0.275, Z_1_CLG - 0.266, 0.09, 0.09, 12, "BRK_LightLens")
+    # Ceiling-mounted AV Projector aiming at stage screens
+    mb_aud.add_cylinder(34.7, -24.0, Z_1_CLG - 0.55, Z_1_CLG - 0.02, 0.04, 0.04, 10, "BRK_ChairDark")
+    mb_aud.add_box(34.25, 35.15, -24.45, -23.65, Z_1_CLG - 0.78, Z_1_CLG - 0.54, "BRK_ChairDark")
+    mb_aud.add_cyl_axis((34.7, -24.46, Z_1_CLG - 0.66), (34.7, -24.62, Z_1_CLG - 0.66), 0.075, 12, "BRK_Aluminum")
+    # 9 Raked Seating Tiers rising northward with CONTOURED Purdue Old-Gold Auditorium Seats & Oak Armrests!
     for r in range(9):
         ry0 = -31.8 + r * 1.52
         ry1 = ry0 + 1.52
         rz = Z_1_FLR + 0.14 * (r + 1)
         mb_aud.add_box(24.8, 44.6, ry0, ry1, Z_1_FLR, rz, "BRK_Carpet")
-        # 16 seats per row (split by central aisle at x=34.7)
+        # Crisp step nosing strip along central aisle
+        mb_aud.add_box(33.7, 35.7, ry0 - 0.02, ry0 + 0.04, rz - 0.03, rz + 0.015, "BRK_Aluminum")
         for sx in [26.2 + k * 0.96 for k in range(8)] + [36.2 + k * 0.96 for k in range(8)]:
-            mb_aud.add_box(sx - 0.34, sx + 0.34, ry0 + 0.45, ry0 + 0.98, rz + 0.36, rz + 0.48, "BRK_AudFabric")
-            mb_aud.add_box(sx - 0.34, sx + 0.34, ry0 + 0.88, ry0 + 1.04, rz + 0.49, rz + 1.02, "BRK_AudFabric")
-            mb_aud.add_box(sx - 0.38, sx - 0.32, ry0 + 0.42, ry0 + 0.96, rz + 0.02, rz + 0.64, "BRK_ChairDark")
-            mb_aud.add_box(sx + 0.32, sx + 0.38, ry0 + 0.42, ry0 + 0.96, rz + 0.02, rz + 0.64, "BRK_ChairDark")
+            # Cast-iron side stanchions + sculpted oak armrest caps
+            mb_aud.add_box(sx - 0.39, sx - 0.33, ry0 + 0.44, ry0 + 0.94, rz + 0.02, rz + 0.60, "BRK_ChairDark")
+            mb_aud.add_box(sx + 0.33, sx + 0.39, ry0 + 0.44, ry0 + 0.94, rz + 0.02, rz + 0.60, "BRK_ChairDark")
+            mb_aud.add_box(sx - 0.40, sx - 0.32, ry0 + 0.40, ry0 + 0.96, rz + 0.61, rz + 0.65, "BRK_OakWood")
+            mb_aud.add_box(sx + 0.32, sx + 0.40, ry0 + 0.40, ry0 + 0.96, rz + 0.61, rz + 0.65, "BRK_OakWood")
+            # Contoured upholstered seat cushion + lumbar lower back + headrest upper back + dark rear shell!
+            mb_aud.add_box(sx - 0.32, sx + 0.32, ry0 + 0.42, ry0 + 0.90, rz + 0.35, rz + 0.46, "BRK_AudFabric")
+            mb_aud.add_box(sx - 0.32, sx + 0.32, ry0 + 0.84, ry0 + 0.97, rz + 0.47, rz + 0.82, "BRK_AudFabric")
+            mb_aud.add_box(sx - 0.30, sx + 0.30, ry0 + 0.88, ry0 + 1.00, rz + 0.83, rz + 1.04, "BRK_AudFabric")
+            mb_aud.add_box(sx - 0.31, sx + 0.31, ry0 + 0.98, ry0 + 1.02, rz + 0.46, rz + 1.02, "BRK_ChairDark")
 
-    # --- 7G. RESEARCH LABS (F1 OPTICS & WET LABS, F2 METROLOGY & OPTICS LABS, F3 COMPUTATIONAL/OPTICS LABS) ---
+    # --- 7G. RESEARCH LABS (F1 OPTICS, WET & SW PREP LABS; F2 METROLOGY & OPTICS LABS; F3 COMPUTATIONAL LABS) ---
     mb_labs_f1 = MeshBuilder("Int_Labs_F1")
     mb_labs_f2 = MeshBuilder("Int_Labs_F2")
     mb_labs_f3 = MeshBuilder("Int_Labs_F3")
 
     def add_lab_bench(mb, cx, cy, z0, length=4.8, depth=1.35, has_hood=False):
-        # Base steel lab casework + black chemical-resistant epoxy top + reagent shelf
         mb.add_box(cx - length * 0.5, cx + length * 0.5, cy - depth * 0.5, cy + depth * 0.5, z0, z0 + 0.88, "BRK_EquipWhite")
+        # Cabinet drawer face reveals & stainless pulls
+        for dx in (-length * 0.32, 0.0, length * 0.32):
+            mb.add_box(cx + dx - 0.38, cx + dx + 0.38, cy + depth * 0.5 + 0.015, cy + depth * 0.5 + 0.035, z0 + 0.72, z0 + 0.76, "BRK_Stainless")
         mb.add_box(cx - length * 0.5 - 0.03, cx + length * 0.5 + 0.03, cy - depth * 0.5 - 0.03, cy + depth * 0.5 + 0.03,
                    z0 + 0.895, z0 + 0.95, "BRK_EpoxyBlack")
         if has_hood:
-            # Ducted chemical fume hood (non-intersecting back & top shroud -> ZERO black corner dots!)
-            mb.add_box(cx - 1.1, cx + 1.1, cy - 0.55, cy - 0.25, z0 + 0.96, z0 + 2.16, "BRK_EquipWhite")
-            mb.add_box(cx - 1.1, cx + 1.1, cy - 0.55, cy + 0.55, z0 + 2.18, z0 + 2.48, "BRK_EquipWhite")
-            mb.add_box(cx - 1.0, cx + 1.0, cy + 0.44, cy + 0.48, z0 + 1.38, z0 + 2.14, "BRK_GlassInt")
-            mb.add_cylinder(cx, cy - 0.15, z0 + 2.50, z0 + 3.85, 0.20, 0.20, 14, "BRK_DuctGalv")
+            # Detailed Ducted Chemical Fume Hood: side jambs, interior baffle wall, chemical bottles, glass sash with handle!
+            mb.add_box(cx - 1.15, cx + 1.15, cy - 0.55, cy - 0.34, z0 + 0.96, z0 + 2.16, "BRK_EquipWhite")
+            mb.add_box(cx - 1.15, cx - 1.02, cy - 0.32, cy + 0.52, z0 + 0.96, z0 + 2.16, "BRK_EquipWhite")
+            mb.add_box(cx + 1.02, cx + 1.15, cy - 0.32, cy + 0.52, z0 + 0.96, z0 + 2.16, "BRK_EquipWhite")
+            mb.add_box(cx - 1.15, cx + 1.15, cy - 0.55, cy + 0.55, z0 + 2.18, z0 + 2.48, "BRK_EquipWhite")
+            # Interior angled exhaust baffle & chemical flasks/bottles inside hood
+            mb.add_box(cx - 0.98, cx + 0.98, cy - 0.30, cy - 0.24, z0 + 1.12, z0 + 2.08, "BRK_Aluminum")
+            for b_off, b_mat in ((-0.55, "BRK_EquipBlue"), (-0.25, "BRK_EquipAmber"), (0.35, "BRK_PipeGreen")):
+                mb.add_cylinder(cx + b_off, cy + 0.02, z0 + 0.96, z0 + 1.24, 0.06, 0.055, 10, b_mat)
+                mb.add_cylinder(cx + b_off, cy + 0.02, z0 + 1.25, z0 + 1.32, 0.025, 0.025, 8, "BRK_ChairDark")
+            # Transparent glass sash + horizontal stainless pull handle + exhaust riser
+            mb.add_box(cx - 0.98, cx + 0.98, cy + 0.44, cy + 0.47, z0 + 1.46, z0 + 2.14, "BRK_GlassInt")
+            mb.add_box(cx - 0.98, cx + 0.98, cy + 0.42, cy + 0.51, z0 + 1.40, z0 + 1.45, "BRK_Stainless")
+            mb.add_cylinder(cx, cy - 0.15, z0 + 2.50, z0 + 3.74, 0.20, 0.20, 14, "BRK_DuctGalv")
         else:
-            # Central double-sided reagent rack + instruments
-            mb.add_box(cx - length * 0.46, cx + length * 0.46, cy - 0.16, cy + 0.16, z0 + 0.96, z0 + 1.62, "BRK_Aluminum")
-            mb.add_box(cx - 1.4, cx - 0.5, cy - 0.45, cy - 0.18, z0 + 0.96, z0 + 1.35, "BRK_EquipBlue")
-            mb.add_box(cx + 0.6, cx + 1.5, cy + 0.18, cy + 0.45, z0 + 0.96, z0 + 1.32, "BRK_ScreenDark")
-        # Stools along front
+            # Multi-tier overhead reagent shelf uprights + 2 shelves + microscope, oscilloscope & chemical bottles!
+            for ux in (-length * 0.44, 0.0, length * 0.44):
+                mb.add_box(cx + ux - 0.03, cx + ux + 0.03, cy - 0.14, cy + 0.14, z0 + 0.96, z0 + 1.88, "BRK_Aluminum")
+            for sz in (1.42, 1.82):
+                mb.add_box(cx - length * 0.46, cx + length * 0.46, cy - 0.18, cy + 0.18, z0 + sz, z0 + sz + 0.04, "BRK_Aluminum")
+            # Scientific instruments: oscilloscope/analyzer, monitor, optical microscope, glassware bottles
+            mb.add_box(cx - 1.5, cx - 0.7, cy - 0.52, cy - 0.20, z0 + 0.96, z0 + 1.32, "BRK_EquipBlue")
+            mb.add_box(cx + 0.5, cx + 1.3, cy + 0.20, cy + 0.28, z0 + 1.04, z0 + 1.48, "BRK_ScreenDark")
+            mb.add_cylinder(cx + 0.9, cy + 0.24, z0 + 0.96, z0 + 1.04, 0.04, 0.06, 8, "BRK_ChairDark")
+            mb.add_cylinder(cx - 0.15, cy + 0.35, z0 + 0.96, z0 + 1.34, 0.055, 0.045, 10, "BRK_Stainless")
+            mb.add_box(cx - 0.32, cx + 0.02, cy + 0.24, cy + 0.46, z0 + 0.96, z0 + 1.04, "BRK_ChairDark")
+            for bx_o in (-1.6, -1.35, 1.1, 1.4):
+                mb.add_cylinder(cx + bx_o, cy, z0 + 1.47, z0 + 1.70, 0.055, 0.05, 8, "BRK_EquipAmber")
+        # Hero 5-star ringed lab stools along front!
         for sx in (cx - length * 0.3, cx + length * 0.3):
-            mb.add_cylinder(sx, cy + depth * 0.5 + 0.45, z0, z0 + 0.54, 0.04, 0.04, 10, "BRK_Stainless")
-            mb.add_cylinder(sx, cy + depth * 0.5 + 0.45, z0 + 0.55, z0 + 0.62, 0.20, 0.20, 14, "BRK_ChairDark")
+            add_lab_stool(mb, sx, cy + depth * 0.5 + 0.50, z0)
 
     def add_optical_table(mb, cx, cy, z0):
-        # Vibration-isolated stainless honeycomb laser optical bench
+        # Vibration-isolated pneumatic legs + thick stainless honeycomb laser optical breadboard
         for dx in (-1.6, 1.6):
             for dy in (-0.65, 0.65):
                 mb.add_cylinder(cx + dx, cy + dy, z0, z0 + 0.78, 0.12, 0.12, 14, "BRK_ChairDark")
+                mb.add_cylinder(cx + dx, cy + dy, z0 + 0.70, z0 + 0.79, 0.15, 0.15, 14, "BRK_Aluminum")
         mb.add_box(cx - 2.0, cx + 2.0, cy - 0.85, cy + 0.85, z0 + 0.80, z0 + 1.04, "BRK_Stainless")
-        # Laser source & mirror mounts
-        mb.add_box(cx - 1.6, cx - 0.6, cy - 0.35, cy + 0.35, z0 + 1.06, z0 + 1.36, "BRK_EquipBlue")
-        mb.add_box(cx + 0.5, cx + 1.4, cy - 0.25, cy + 0.25, z0 + 1.06, z0 + 1.28, "BRK_DarkBronze")
+        # Overhead laser utility gantry frame + optical rail + laser head + mirror posts + probe microscope!
+        for gx in (-1.85, 1.85):
+            mb.add_box(cx + gx - 0.04, cx + gx + 0.04, cy - 0.82, cy - 0.74, z0 + 1.05, z0 + 2.12, "BRK_Aluminum")
+            mb.add_box(cx + gx - 0.04, cx + gx + 0.04, cy + 0.74, cy + 0.82, z0 + 1.05, z0 + 2.12, "BRK_Aluminum")
+        mb.add_box(cx - 1.90, cx + 1.90, cy - 0.82, cy + 0.82, z0 + 2.08, z0 + 2.16, "BRK_Aluminum")
+        mb.add_box(cx - 1.65, cx - 0.65, cy - 0.32, cy + 0.32, z0 + 1.05, z0 + 1.36, "BRK_EquipBlue")
+        mb.add_box(cx - 0.55, cx + 1.45, cy - 0.08, cy + 0.08, z0 + 1.05, z0 + 1.12, "BRK_DarkBronze")
+        for mx in (-0.20, 0.40, 1.05):
+            mb.add_cylinder(cx + mx, cy, z0 + 1.12, z0 + 1.30, 0.025, 0.025, 8, "BRK_Stainless")
+            mb.add_box(cx + mx - 0.04, cx + mx + 0.04, cy - 0.10, cy + 0.10, z0 + 1.24, z0 + 1.40, "BRK_DarkBronze")
+        mb.add_box(cx + 0.90, cx + 1.65, cy + 0.25, cy + 0.65, z0 + 1.05, z0 + 1.48, "BRK_EquipWhite")
+        # Gas cylinder safety rack beside optical table
+        mb.add_cylinder(cx - 2.35, cy - 0.40, z0, z0 + 1.45, 0.13, 0.13, 12, "BRK_PipeGreen")
+        mb.add_cylinder(cx - 2.35, cy + 0.00, z0, z0 + 1.45, 0.13, 0.13, 12, "BRK_PipeBlue")
 
     # F1 East Optics & Bio-Nano Labs (x in [27, 49], y in [-13, +13])
     for ly in (-9.0, -3.5, 4.0, 9.5):
         add_lab_bench(mb_labs_f1, 33.0, ly, Z_1_FLR + 0.02, length=5.2, has_hood=(ly in (-9.0, 9.5)))
         add_optical_table(mb_labs_f1, 43.0, ly, Z_1_FLR + 0.02)
-    # F1 West Nanomaterials Synthesis Labs (x in [-48, -37], y in [-30, +10])
+    # F1 West Nanomaterials Synthesis Labs + SW Receiving/Prep Lab behind SW F1 window (EXT-1!)
     for ly in (-26.0, -18.0, 4.0, 9.0):
         add_lab_bench(mb_labs_f1, -43.0, ly, Z_1_FLR + 0.02, length=5.2, has_hood=(ly in (-26.0, 9.0)))
+    for sx_p in (-31.0, -25.0):
+        add_lab_bench(mb_labs_f1, sx_p, -42.2, Z_1_FLR + 0.02, length=4.6, depth=1.20, has_hood=False)
 
-    # F2 Core Characterization / Electron Microscopy & Optics Labs (x in [-30, 44], y in [-38, +4])
+    # F2 Core Characterization / Electron Microscopy & Optics Labs + SE Optics Labs + West Labs
     for lx in (-24.0, -12.0, 6.0, 16.0):
         for ly in (-32.0, -20.0, -8.0, 0.5):
             if lx < 0:
                 add_optical_table(mb_labs_f2, lx, ly, Z_2_FLR + 0.02)
             else:
                 add_lab_bench(mb_labs_f2, lx, ly, Z_2_FLR + 0.02, length=4.6, has_hood=(ly == -32.0))
-    for ly in (-36.0, -26.0, -18.0):
-        add_lab_bench(mb_labs_f2, 35.5, ly, Z_2_FLR + 0.02, length=5.6, has_hood=(ly == -36.0))
+    for ly in (-35.0, -28.0, -19.0):
+        add_lab_bench(mb_labs_f2, 37.5, ly, Z_2_FLR + 0.02, length=5.6, has_hood=(ly == -35.0))
+    for ly in (-26.0, -18.0):
+        add_lab_bench(mb_labs_f2, -43.0, ly, Z_2_FLR + 0.02, length=5.0, has_hood=(ly == -26.0))
 
-    # F3 East & West Computational Nanotech & Simulation Labs (south wings)
-    for ly in (-34.0, -24.0, -14.0):
-        add_lab_bench(mb_labs_f3, 35.5, ly, Z_3_FLR + 0.02, length=5.4, has_hood=False)
+    # F3 East & West Computational Nanotech & Simulation Suites (every east & west room furnished!)
+    for ly in (-34.0, -28.0, -18.0, -6.0, 5.0):
+        add_lab_bench(mb_labs_f3, 38.0, ly, Z_3_FLR + 0.02, length=5.4, has_hood=False)
     for ly in (-26.0, -18.0):
         add_lab_bench(mb_labs_f3, -43.0, ly, Z_3_FLR + 0.02, length=5.0, has_hood=False)
 
-    # --- 7H. F3 CLEANROOM AIR-FILTRATION MECHANICAL INTERSTITIAL PLANT (Core x in [-30, 20], y in [-38, +4]) ---
+    # --- 7H. F3 CLEANROOM AIR-FILTRATION MECHANICAL INTERSTITIAL PLANT (MULTI-SECTION DUCTED AHUs + CATWALK + VALVES!) ---
     mb_ahu = MeshBuilder("Int_Cleanroom_AHU_Plant_F3")
     z_m3 = Z_3_FLR + 0.025
-    # Two grand arrays of massive modular Cleanroom Air Handling Units (AHUs) + Galvanized Duct Headers + Chilled Water Pipes
     for ahu_x in (-24.0, -14.0, -4.0, 6.0, 15.0):
         for ahu_y in (-28.0, -14.0, -2.0):
-            # Modular insulated AHU housing
-            mb_ahu.add_box(ahu_x - 3.2, ahu_x + 3.2, ahu_y - 2.2, ahu_y + 2.2, z_m3, z_m3 + 2.55, "BRK_DuctGalv")
-            # Inspection door & blue accent header
-            mb_ahu.add_box(ahu_x - 0.8, ahu_x + 0.8, ahu_y + 2.22, ahu_y + 2.28, z_m3 + 0.35, z_m3 + 2.15, "BRK_EquipBlue")
-            # Vertical HEPA supply plenum riser
-            mb_ahu.add_box(ahu_x - 1.1, ahu_x + 1.1, ahu_y - 1.1, ahu_y + 1.1, z_m3 + 2.57, Z_3_CLG - 0.05, "BRK_Aluminum")
-    # Overhead chilled-water (blue) & process exhaust (green) main distribution headers
-    for py in (-21.0, -7.5):
-        mb_ahu.add_box(-29.5, 20.5, py - 0.25, py + 0.25, z_m3 + 2.85, z_m3 + 3.25, "BRK_PipeBlue")
-        mb_ahu.add_box(-29.5, 20.5, py + 0.55, py + 1.05, z_m3 + 2.85, z_m3 + 3.25, "BRK_PipeGreen")
+            # Concrete housekeeping equipment pad
+            mb_ahu.add_box(ahu_x - 3.35, ahu_x + 3.35, ahu_y - 2.35, ahu_y + 2.35, z_m3, z_m3 + 0.14, "BRK_Concrete")
+            # Multi-section modular stainless/galvanized AHU body with structural corner framing & bolted access doors
+            mb_ahu.add_box(ahu_x - 3.20, ahu_x + 3.20, ahu_y - 2.20, ahu_y + 2.20, z_m3 + 0.15, z_m3 + 2.48, "BRK_DuctGalv")
+            # Vertical dark-bronze section seam flanges (offset 15 mm above base -> ZERO coplanar overlaps!)
+            for fx in (-1.60, 0.0, 1.60):
+                mb_ahu.add_box(ahu_x + fx - 0.05, ahu_x + fx + 0.05, ahu_y - 2.24, ahu_y + 2.24, z_m3 + 0.165, z_m3 + 2.52, "BRK_DarkBronze")
+            # Bolted blue access doors + stainless latch handles + pressure gauge dial + intake louver grille!
+            mb_ahu.add_box(ahu_x - 1.35, ahu_x - 0.25, ahu_y + 2.22, ahu_y + 2.28, z_m3 + 0.36, z_m3 + 2.10, "BRK_EquipBlue")
+            mb_ahu.add_box(ahu_x - 0.42, ahu_x - 0.34, ahu_y + 2.29, ahu_y + 2.35, z_m3 + 1.05, z_m3 + 1.35, "BRK_Stainless")
+            mb_ahu.add_box(ahu_x + 0.35, ahu_x + 1.45, ahu_y + 2.22, ahu_y + 2.28, z_m3 + 0.60, z_m3 + 2.00, "BRK_DarkBronze")
+            for lz in (0.85, 1.15, 1.45, 1.75):
+                mb_ahu.add_box(ahu_x + 0.42, ahu_x + 1.38, ahu_y + 2.29, ahu_y + 2.34, z_m3 + lz, z_m3 + lz + 0.06, "BRK_Aluminum")
+            # Flanged supply/return vertical plenum riser + horizontal branch duct into main header!
+            mb_ahu.add_box(ahu_x - 1.05, ahu_x + 1.05, ahu_y - 0.95, ahu_y + 0.95, z_m3 + 2.50, Z_3_CLG - 0.06, "BRK_Aluminum")
+            mb_ahu.add_box(ahu_x - 1.15, ahu_x + 1.15, ahu_y - 1.05, ahu_y + 1.05, z_m3 + 2.52, z_m3 + 2.60, "BRK_DarkBronze")
+            mb_ahu.add_box(ahu_x - 0.45, ahu_x + 0.45, ahu_y + 0.96, ahu_y + 2.80, z_m3 + 2.65, z_m3 + 3.25, "BRK_DuctGalv")
+    # Overhead Flanged Main Galvanized Supply Duct Trunks + Cylindrical Chilled-Water (Blue) & Exhaust (Green) Headers with Red Valves!
+    for py in (-21.0, -7.8, 2.2):
+        mb_ahu.add_box(-30.0, 20.5, py - 0.55, py + 0.55, z_m3 + 2.75, z_m3 + 3.35, "BRK_DuctGalv")
+        for fx in range(-28, 20, 4):
+            mb_ahu.add_box(fx - 0.04, fx + 0.04, py - 0.60, py + 0.60, z_m3 + 2.72, z_m3 + 3.38, "BRK_DarkBronze")
+        mb_ahu.add_cyl_axis((-30.0, py - 1.05, z_m3 + 3.05), (20.5, py - 1.05, z_m3 + 3.05), 0.16, 12, "BRK_PipeBlue")
+        mb_ahu.add_cyl_axis((-30.0, py + 1.05, z_m3 + 3.05), (20.5, py + 1.05, z_m3 + 3.05), 0.16, 12, "BRK_PipeGreen")
+        # Red shutoff valve handwheels along chilled-water headers
+        for vx in (-24.0, -14.0, -4.0, 6.0, 15.0):
+            mb_ahu.add_cylinder(vx, py - 1.05, z_m3 + 2.72, z_m3 + 2.88, 0.16, 0.16, 12, "BRK_ValveRed")
+    # Elevated Steel Maintenance Catwalk Grating & Safety-Yellow Tubular Handrails down the North Service Aisle (y = 2.4..3.6)!
+    mb_ahu.add_box(-30.2, 20.8, 2.25, 3.65, z_m3 + 0.18, z_m3 + 0.25, "BRK_Louvers")
+    for px in range(-30, 21, 3):
+        mb_ahu.add_box(px - 0.05, px + 0.05, 2.28, 2.38, z_m3, z_m3 + 1.25, "BRK_SafetyYellow")
+        mb_ahu.add_box(px - 0.05, px + 0.05, 3.52, 3.62, z_m3, z_m3 + 1.25, "BRK_SafetyYellow")
+    for hz in (0.72, 1.22):
+        mb_ahu.add_cyl_axis((-30.0, 2.33, z_m3 + hz), (20.5, 2.33, z_m3 + hz), 0.025, 8, "BRK_SafetyYellow")
+        mb_ahu.add_cyl_axis((-30.0, 3.57, z_m3 + hz), (20.5, 3.57, z_m3 + hz), 0.025, 8, "BRK_SafetyYellow")
 
-    # --- 7I. CONFERENCE ROOMS, FACULTY OFFICES & BINDLEY LOUNGE (F1, F2, F3) ---
+    # --- 7I. HERO-FIDELITY CONFERENCE ROOMS, PIER-ALIGNED OFFICES & F2 BINDLEY LOUNGE (F1, F2, F3) ---
     mb_furn_f1 = MeshBuilder("Int_Furniture_F1")
     mb_furn_f2 = MeshBuilder("Int_Furniture_F2")
     mb_furn_f3 = MeshBuilder("Int_Furniture_F3")
 
-    def add_conference_room(mb, cx, cy, z0):
-        # Long walnut conference table + 10 ergonomic chairs + wall presentation display
-        mb.add_box(cx - 2.4, cx + 2.4, cy - 0.85, cy + 0.85, z0 + 0.72, z0 + 0.78, "BRK_Walnut")
-        mb.add_box(cx - 1.8, cx - 1.5, cy - 0.45, cy + 0.45, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
-        mb.add_box(cx + 1.5, cx + 1.8, cy - 0.45, cy + 0.45, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
-        # Wall-mounted 85" presentation display + oak credenza along the x=±34.0 divider wall
-        wx = (cx + 3.65) if cx > 0 else (cx - 3.65)
-        mb.add_box(wx - 0.06, wx + 0.06, cy - 1.25, cy + 1.25, z0 + 1.15, z0 + 2.45, "BRK_ScreenDark")
-        mb.add_box(wx - 0.35 if cx > 0 else wx + 0.08, wx - 0.08 if cx > 0 else wx + 0.35, cy - 1.4, cy + 1.4, z0 + 0.02, z0 + 0.76, "BRK_OakWood")
-        for sx in (cx - 1.8, cx - 0.9, cx, cx + 0.9, cx + 1.8):
-            for dy in (-1.25, 1.25):
-                mb.add_box(sx - 0.26, sx + 0.26, cy + dy - 0.26, cy + dy + 0.26, z0 + 0.42, z0 + 0.48, "BRK_ChairDark")
-                mb.add_box(sx - 0.24, sx + 0.24, cy + dy + (0.20 if dy > 0 else -0.26), cy + dy + (0.26 if dy > 0 else -0.20),
-                           z0 + 0.49, z0 + 0.96, "BRK_ChairDark")
-                mb.add_cylinder(sx, cy + dy, z0 + 0.02, z0 + 0.41, 0.04, 0.04, 8, "BRK_Stainless")
+    def add_ergo_chair(mb, cx, cy, z0, face_y=1):
+        """5-star wheeled ergonomic executive/conference chair with armrests & contoured backrest (ZERO single sticks!)."""
+        for k in range(5):
+            a = 2.0 * math.pi * k / 5.0
+            ca, sa = math.cos(a), math.sin(a)
+            mb.add_cyl_axis((cx, cy, z0 + 0.08), (cx + 0.27 * ca, cy + 0.27 * sa, z0 + 0.05), 0.018, 6, "BRK_ChairDark")
+            mb.add_cylinder(cx + 0.27 * ca, cy + 0.27 * sa, z0 + 0.005, z0 + 0.05, 0.025, 0.025, 8, "BRK_RubberBlack")
+        mb.add_cylinder(cx, cy, z0 + 0.07, z0 + 0.42, 0.028, 0.028, 10, "BRK_Stainless")
+        # Contoured upholstered seat cushion + side armrests
+        mb.add_box(cx - 0.26, cx + 0.26, cy - 0.25, cy + 0.25, z0 + 0.42, z0 + 0.48, "BRK_ChairDark")
+        for ax in (-0.27, 0.27):
+            mb.add_box(cx + ax - 0.02, cx + ax + 0.02, cy - 0.08, cy + 0.04, z0 + 0.48, z0 + 0.65, "BRK_Aluminum")
+            mb.add_box(cx + ax - 0.03, cx + ax + 0.03, cy - 0.18, cy + 0.16, z0 + 0.65, z0 + 0.69, "BRK_ChairDark")
+        # Ergonomic contoured backrest + lumbar spine bar
+        by0, by1 = (cy - 0.26, cy - 0.19) if face_y > 0 else (cy + 0.19, cy + 0.26)
+        mb.add_box(cx - 0.24, cx + 0.24, by0, by1, z0 + 0.50, z0 + 0.98, "BRK_ChairDark")
+        mb.add_box(cx - 0.04, cx + 0.04, by0 - (0.03 if face_y > 0 else -0.01), by1 + (0.01 if face_y > 0 else 0.03),
+                   z0 + 0.44, z0 + 0.88, "BRK_Aluminum")
 
-    def add_faculty_office(mb, cx, cy, z0):
-        # L-shaped walnut executive desk + task chair + dual monitor + oak bookshelf
+    def add_conference_room(mb, cx, cy, z0, wall_side=1):
+        # Long walnut conference table with brushed aluminum cable grommet tray + 8 ergonomic 5-star chairs + 85" display + oak credenza!
+        mb.add_box(cx - 2.1, cx + 2.1, cy - 0.85, cy + 0.85, z0 + 0.72, z0 + 0.78, "BRK_Walnut")
+        mb.add_box(cx - 0.8, cx + 0.8, cy - 0.14, cy + 0.14, z0 + 0.782, z0 + 0.795, "BRK_Aluminum")
+        mb.add_box(cx - 1.5, cx - 1.2, cy - 0.45, cy + 0.45, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
+        mb.add_box(cx + 1.2, cx + 1.5, cy - 0.45, cy + 0.45, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
+        # Wall-mounted 85" display + oak credenza strictly along the solid interior divider wall (x = ±30.9!)
+        wx = cx + wall_side * 3.12
+        mb.add_box(wx - 0.05, wx + 0.05, cy - 1.25, cy + 1.25, z0 + 1.15, z0 + 2.45, "BRK_ScreenDark")
+        mb.add_box(wx - 0.36 if wall_side > 0 else wx + 0.06, wx - 0.06 if wall_side > 0 else wx + 0.36,
+                   cy - 1.4, cy + 1.4, z0 + 0.02, z0 + 0.76, "BRK_OakWood")
+        for sx in (cx - 1.5, cx - 0.5, cx + 0.5, cx + 1.5):
+            add_ergo_chair(mb, sx, cy - 1.25, z0, face_y=1)
+            add_ergo_chair(mb, sx, cy + 1.25, z0, face_y=-1)
+
+    def add_faculty_office(mb, cx, cy, z0, shelf_side=-1):
+        # Executive walnut desk + dual monitors + 5-star ergonomic task chair + guest chair + bookshelf flush on solid interior partition!
         mb.add_box(cx - 1.1, cx + 1.1, cy - 0.45, cy + 0.45, z0 + 0.72, z0 + 0.77, "BRK_Walnut")
         mb.add_box(cx - 1.05, cx - 0.95, cy - 0.40, cy + 0.40, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
         mb.add_box(cx + 0.95, cx + 1.05, cy - 0.40, cy + 0.40, z0 + 0.02, z0 + 0.71, "BRK_ChairDark")
-        mb.add_box(cx - 0.55, cx + 0.55, cy - 0.25, cy - 0.15, z0 + 0.85, z0 + 1.28, "BRK_ScreenDark")
-        # Task chair
-        mb.add_box(cx - 0.28, cx + 0.28, cy + 0.62, cy + 1.14, z0 + 0.42, z0 + 0.48, "BRK_ChairDark")
-        mb.add_box(cx - 0.26, cx + 0.26, cy + 1.08, cy + 1.16, z0 + 0.49, z0 + 0.98, "BRK_ChairDark")
-        # Bookshelf along partition
-        mb.add_box(cx - 2.3, cx - 1.85, cy - 1.2, cy + 1.2, z0 + 0.02, z0 + 1.95, "BRK_OakWood")
+        for mx in (-0.34, 0.34):
+            mb.add_box(cx + mx - 0.28, cx + mx + 0.28, cy - 0.24, cy - 0.18, z0 + 0.86, z0 + 1.24, "BRK_ScreenDark")
+            mb.add_cylinder(cx + mx, cy - 0.21, z0 + 0.775, z0 + 0.86, 0.025, 0.045, 8, "BRK_ChairDark")
+        add_ergo_chair(mb, cx, cy + 0.85, z0, face_y=-1)
+        add_ergo_chair(mb, cx, cy - 1.05, z0, face_y=1)
+        # Tall oak bookcase mounted strictly against solid interior pier divider (NEVER blocking window bays!)
+        bx_w = cx + shelf_side * 2.95
+        mb.add_box(bx_w - 0.22, bx_w + 0.22, cy - 1.15, cy + 1.15, z0 + 0.02, z0 + 1.95, "BRK_OakWood")
+
+    def add_planter(mb, px, py, z0):
+        mb.add_cylinder(px, py, z0 + 0.02, z0 + 0.56, 0.26, 0.30, 14, "BRK_Limestone")
+        mb.add_cylinder(px, py, z0 + 0.56, z0 + 1.18, 0.04, 0.03, 8, "BRK_Walnut")
+        mb.add_cylinder(px, py, z0 + 0.88, z0 + 1.48, 0.34, 0.16, 12, "BRK_PlantGreen")
+        mb.add_cylinder(px, py, z0 + 0.62, z0 + 1.02, 0.40, 0.28, 12, "BRK_PlantGreen")
 
     for mb_f, zf in ((mb_furn_f1, Z_1_FLR + 0.02), (mb_furn_f2, Z_2_FLR + 0.02), (mb_furn_f3, Z_3_FLR + 0.02)):
-        # NE & NW Conference Rooms (nearest atrium: x = ±30.2, y = 36.2)
-        add_conference_room(mb_f,  30.2, 36.2, zf)
-        add_conference_room(mb_f, -30.2, 36.2, zf)
-        # NE & NW Faculty Offices (x = ±37.5 and ±44.5, y = 36.2)
-        for ox in (37.5, 44.5, -37.5, -44.5):
-            add_faculty_office(mb_f, ox, 36.2, zf)
-        # Corridor collaboration benches & display monitors
+        # Pier-aligned NW & NE Conference Suites (Bay 1: x = ±27.6, between x = ±24.3 and ±30.9!)
+        add_conference_room(mb_f,  27.6, 36.6, zf, wall_side= 1)
+        add_conference_room(mb_f, -27.6, 36.6, zf, wall_side=-1)
+        # Pier-aligned NW & NE Faculty Offices (Bay 2: ±34.2, Bay 3: ±40.8, Bay 4: ±47.3!)
+        for ox, ss in ((34.2, -1), (40.8, -1), (47.3, -1), (-34.2, 1), (-40.8, 1), (-47.3, 1)):
+            add_faculty_office(mb_f, ox, 36.2, zf, shelf_side=ss)
+        # Back NW & NE Graduate Collaboration Pods (y ~ 18.2, x = ±31 & ±42 -> ZERO empty back rooms!)
+        for gx in (-42.0, -31.0, 31.0, 42.0):
+            add_faculty_office(mb_f, gx, 18.2, zf, shelf_side=(-1 if gx > 0 else 1))
+        # Corridor upholstered oak-and-fabric collaboration benches with grounded legs
         for cx in (-18.0, 0.0, 14.0):
-            mb_f.add_box(cx - 1.2, cx + 1.2, 9.6, 10.4, zf, zf + 0.46, "BRK_OakWood")
+            mb_f.add_box(cx - 1.2, cx + 1.2, 9.6, 10.4, zf + 0.38, zf + 0.46, "BRK_OakWood")
+            for lx_b in (cx - 1.05, cx + 1.05):
+                mb_f.add_box(lx_b - 0.05, lx_b + 0.05, 9.65, 10.35, zf, zf + 0.37, "BRK_DarkBronze")
 
-    # F2 Bindley Skybridge Connector Lounge (East side x in [38, 49], y in [-10, +8])
-    for ly in (-5.0, 2.0):
-        mb_furn_f2.add_box(42.0, 44.6, ly - 0.45, ly + 0.45, Z_2_FLR + 0.14, Z_2_FLR + 0.48, "BRK_LoungeFabric")
-        mb_furn_f2.add_box(42.0, 44.6, ly - 0.45, ly - 0.26, Z_2_FLR + 0.49, Z_2_FLR + 0.88, "BRK_LoungeFabric")
-    mb_furn_f2.add_box(42.5, 44.1, -2.0, -1.0, Z_2_FLR + 0.36, Z_2_FLR + 0.42, "BRK_OakWood")
+    # Framed F2 Bindley Skybridge Connector Lounge (x in [31, 49.5], y in [-11.5, +7.5]) — RICHLY FURNISHED!
+    z2f = Z_2_FLR + 0.02
+    for ly_g in (-6.0, 2.0):
+        add_lounge_sofa(mb_furn_f2, 43.2, ly_g - 1.5, z2f, face_y=1, width=2.6)
+        add_lounge_sofa(mb_furn_f2, 43.2, ly_g + 1.5, z2f, face_y=-1, width=2.6)
+        mb_furn_f2.add_box(42.3, 44.1, ly_g - 0.45, ly_g + 0.45, z2f + 0.38, z2f + 0.44, "BRK_Walnut")
+        for px in (42.4, 44.0):
+            for py in (ly_g - 0.36, ly_g + 0.36):
+                mb_furn_f2.add_cylinder(px, py, z2f, z2f + 0.37, 0.025, 0.025, 8, "BRK_Stainless")
+    mb_furn_f2.add_box(34.5, 37.5, -5.5, 1.5, z2f + 0.72, z2f + 0.78, "BRK_Walnut")
+    mb_furn_f2.add_box(34.8, 37.2, -5.2, -4.9, z2f, z2f + 0.71, "BRK_DarkBronze")
+    mb_furn_f2.add_box(34.8, 37.2,  0.9,  1.2, z2f, z2f + 0.71, "BRK_DarkBronze")
+    for sy_t in (-4.2, -2.6, -1.0, 0.4):
+        add_ergo_chair(mb_furn_f2, 33.8, sy_t, z2f, face_y=1)
+        add_ergo_chair(mb_furn_f2, 38.2, sy_t, z2f, face_y=-1)
+    for px_p, py_p in ((48.2, -10.2), (48.2, 6.2), (31.8, -10.2), (31.8, 6.2)):
+        add_planter(mb_furn_f2, px_p, py_p, z2f)
 
-    # --- 7J. ADA MULTI-STALL RESTROOMS ON ALL 3 FLOORS (Men's West & Women's East) ---
+    # --- 7J. HERO-FIDELITY ADA MULTI-STALL RESTROOMS ON ALL 3 FLOORS (Men's West & Women's East) ---
     mb_rest = MeshBuilder("Int_Restrooms_All")
     for zf in (Z_1_FLR + 0.02, Z_2_FLR + 0.02, Z_3_FLR + 0.02):
         for sign_x in (-1, 1):
-            # Restroom footprint: x in [-23.8, -17.2] (West) or [17.2, 23.8] (East), y in [22.2, 31.8]
             x_in  = 17.35 if sign_x > 0 else -17.35
             x_out = 23.65 if sign_x > 0 else -23.65
-            # Stall partitions along inner wall (3 standard stalls + 1 wide ADA stall at north end!)
+            d_in  = 1.0 if sign_x > 0 else -1.0
+            x_front = x_in + d_in * 1.78
+            # Floor-anchored steel pilasters (strictly ABOVE stainless floor shoe -> ZERO coplanar!)
+            for sy in (24.5, 26.2, 27.9, 29.6, 31.65):
+                mb_rest.add_box(x_front - 0.09, x_front + 0.09, sy - 0.11, sy + 0.11, zf, zf + 0.10, "BRK_Stainless")
+                mb_rest.add_box(x_front - 0.08, x_front + 0.08, sy - 0.10, sy + 0.10, zf + 0.115, zf + 2.13, "BRK_PartitionSlate")
+            mb_rest.add_box(x_front - 0.05, x_front + 0.05, 24.4, 31.75, zf + 2.145, zf + 2.20, "BRK_Aluminum")
             for sy in (24.5, 26.2, 27.9, 29.6):
-                xa, xb = (x_in, x_in + 1.75) if sign_x > 0 else (x_in - 1.75, x_in)
-                mb_rest.add_box(xa, xb, sy - 0.03, sy + 0.03, zf + 0.30, zf + 2.05, "BRK_PartitionSlate")
-            # Stall fronts + porcelain toilets
+                xa, xb = (x_in, x_front - 0.08) if sign_x > 0 else (x_front + 0.08, x_in)
+                mb_rest.add_box(xa, xb, sy - 0.025, sy + 0.025, zf + 0.28, zf + 2.04, "BRK_PartitionSlate")
             for k, sy in enumerate((25.35, 27.05, 28.75, 30.65)):
-                tx = x_in + 0.45 if sign_x > 0 else x_in - 0.45
-                mb_rest.add_box(tx - 0.22, tx + 0.22, sy - 0.20, sy + 0.20, zf + 0.02, zf + 0.44, "BRK_Porcelain")
-                mb_rest.add_box(tx - 0.16, tx + 0.16, sy - 0.24, sy + 0.24, zf + 0.45, zf + 0.86, "BRK_Porcelain")
-                # Stall door
-                dx = x_in + 1.75 if sign_x > 0 else x_in - 1.75
-                mb_rest.add_box(dx - 0.03, dx + 0.03, sy - 0.45, sy + 0.45, zf + 0.30, zf + 2.05, "BRK_PartitionSlate")
-            # Opposite Vanity Counter with 4 recessed sinks, chrome faucets & full-width backlit mirror!
-            vx0, vx1 = (x_out - 0.72, x_out - 0.05) if sign_x > 0 else (x_out + 0.05, x_out + 0.72)
-            mb_rest.add_box(vx0, vx1, 25.2, 31.2, zf + 0.78, zf + 0.86, "BRK_Limestone")
-            mb_rest.add_box(vx0 + 0.08, vx1 - 0.08, 25.3, 31.1, zf + 0.56, zf + 0.76, "BRK_PartitionSlate")
-            for sink_y in (26.0, 27.4, 28.8, 30.2):
+                tx = x_in + d_in * 0.42
+                mb_rest.add_cylinder(tx, sy, zf, zf + 0.36, 0.14, 0.18, 14, "BRK_Porcelain")
+                mb_rest.add_cylinder(tx + d_in * 0.08, sy, zf + 0.36, zf + 0.45, 0.21, 0.22, 16, "BRK_Porcelain")
+                mb_rest.add_box(tx - d_in * 0.18 if sign_x > 0 else tx + d_in * 0.04,
+                                tx - d_in * 0.04 if sign_x > 0 else tx + d_in * 0.18,
+                                sy - 0.22, sy + 0.22, zf + 0.46, zf + 0.90, "BRK_Porcelain")
+                mb_rest.add_cylinder(tx - d_in * 0.02, sy + 0.14, zf + 0.88, zf + 0.96, 0.018, 0.018, 8, "BRK_Stainless")
+                dh = 0.72 if k == 3 else 0.56
+                mb_rest.add_box(x_front - 0.025, x_front + 0.025, sy - dh, sy + dh, zf + 0.28, zf + 2.04, "BRK_PartitionSlate")
+                for hz in (0.55, 1.80):
+                    mb_rest.add_box(x_front - 0.04, x_front + 0.04, sy - dh - 0.02, sy - dh + 0.04, zf + hz, zf + hz + 0.08, "BRK_Stainless")
+                mb_rest.add_box(x_front - 0.05, x_front + 0.05, sy + dh - 0.14, sy + dh - 0.04, zf + 1.05, zf + 1.15, "BRK_Stainless")
+                if k == 3:
+                    mb_rest.add_cyl_axis((x_in + d_in * 0.08, 29.95, zf + 0.86), (x_in + d_in * 0.08, 31.35, zf + 0.86), 0.022, 10, "BRK_Stainless")
+                    mb_rest.add_cyl_axis((x_in + d_in * 0.18, 29.72, zf + 0.86), (x_in + d_in * 1.25, 29.72, zf + 0.86), 0.022, 10, "BRK_Stainless")
+            vx0, vx1 = (x_out - 0.74, x_out - 0.04) if sign_x > 0 else (x_out + 0.04, x_out + 0.74)
+            mb_rest.add_box(vx0, vx1, 25.0, 31.2, zf + 0.80, zf + 0.87, "BRK_Limestone")
+            mb_rest.add_box(vx0 + 0.08, vx1 - 0.08, 25.1, 31.1, zf + 0.56, zf + 0.79, "BRK_PartitionSlate")
+            for sink_y in (25.9, 27.3, 28.7, 30.1):
                 mx = 0.5 * (vx0 + vx1)
-                mb_rest.add_cylinder(mx, sink_y, zf + 0.87, zf + 0.90, 0.22, 0.24, 16, "BRK_Porcelain")
-                mb_rest.add_cylinder(mx + (0.18 if sign_x > 0 else -0.18), sink_y, zf + 0.87, zf + 1.06, 0.02, 0.02, 10, "BRK_Stainless")
-            # Mirror mounted cleanly 25 mm off outer wall
-            mx0, mx1 = (x_out - 0.05, x_out - 0.02) if sign_x > 0 else (x_out + 0.02, x_out + 0.05)
-            mb_rest.add_box(mx0, mx1, 25.2, 31.2, zf + 1.10, zf + 2.15, "BRK_Mirror")
+                # Recessed oval porcelain basin rim + dark drain strictly separated >10 mm vertically!
+                mb_rest.add_cylinder(mx - d_in * 0.04, sink_y, zf + 0.872, zf + 0.900, 0.24, 0.26, 16, "BRK_Porcelain")
+                mb_rest.add_cylinder(mx - d_in * 0.04, sink_y, zf + 0.902, zf + 0.914, 0.16, 0.16, 14, "BRK_DarkBronze")
+                fx = mx + d_in * 0.20
+                mb_rest.add_cylinder(fx, sink_y, zf + 0.875, zf + 1.08, 0.018, 0.016, 10, "BRK_Stainless")
+                mb_rest.add_cyl_axis((fx, sink_y, zf + 1.08), (fx - d_in * 0.16, sink_y, zf + 1.11), 0.015, 8, "BRK_Stainless")
+                mb_rest.add_cylinder(fx - d_in * 0.16, sink_y, zf + 1.03, zf + 1.11, 0.014, 0.014, 8, "BRK_Stainless")
+                mb_rest.add_cylinder(fx, sink_y + 0.16, zf + 0.875, zf + 0.98, 0.022, 0.022, 8, "BRK_Stainless")
+            # Framed mirror strictly in front of aluminum backing (>10 mm clearance -> ZERO coplanar!)
+            mx0, mx1 = (x_out - 0.045, x_out - 0.020) if sign_x > 0 else (x_out + 0.020, x_out + 0.045)
+            mb_rest.add_box(mx0, mx1, 25.0, 31.2, zf + 1.14, zf + 2.18, "BRK_Aluminum")
+            if sign_x > 0:
+                mb_rest.add_box(mx0 - 0.025, mx0 - 0.010, 25.06, 31.14, zf + 1.20, zf + 2.12, "BRK_Mirror")
+            else:
+                mb_rest.add_box(mx1 + 0.010, mx1 + 0.025, 25.06, 31.14, zf + 1.20, zf + 2.12, "BRK_Mirror")
+            mb_rest.add_box(vx0 + 0.50 if sign_x > 0 else vx0, vx1 if sign_x > 0 else vx1 - 0.50,
+                            24.1, 24.75, zf + 1.15, zf + 1.65, "BRK_Stainless")
+
+    # --- 7K. PHYSICAL CEILING SYSTEMS, ACOUSTIC TILE GRIDS, RECESSED 2x4 LED TROFFERS & LINEAR FIXTURES (INT-3!) ---
+    mb_ceil = MeshBuilder("Int_Ceilings_Fixtures")
+
+    def add_troffer_2x4(cx, cy, z_clg):
+        # Strictly >= 10 mm clearance from ceiling T-bars (z_clg - 0.044..-0.014) and between bezel & lens!
+        mb_ceil.add_box(cx - 0.65, cx + 0.65, cy - 0.35, cy + 0.35, z_clg - 0.068, z_clg - 0.054, "BRK_Aluminum")
+        mb_ceil.add_box(cx - 0.58, cx + 0.58, cy - 0.28, cy + 0.28, z_clg - 0.088, z_clg - 0.078, "BRK_LightLens")
+
+    def add_ceiling_grid(x0, x1, y0, y1, z_clg, step_x=2.4, step_y=2.4):
+        x = x0
+        while x <= x1 + 0.01:
+            mb_ceil.add_box(x - 0.025, x + 0.025, y0, y1, z_clg - 0.044, z_clg - 0.028, "BRK_Aluminum")
+            x += step_x
+        y = y0
+        while y <= y1 + 0.01:
+            mb_ceil.add_box(x0, x1, y - 0.025, y + 0.025, z_clg - 0.026, z_clg - 0.014, "BRK_Aluminum")
+            y += step_y
+
+    for fi, z_c in ((1, Z_1_CLG), (2, Z_2_CLG), (3, Z_3_CLG)):
+        add_ceiling_grid(-30.0, 26.0, 6.6, 13.4, z_c, 3.2, 2.4)
+        for tx in range(-28, 25, 6):
+            add_troffer_2x4(tx, 10.0, z_c)
+        for sx in (-1, 1):
+            add_ceiling_grid(sx * 24.5 if sx > 0 else -49.5, sx * 49.5 if sx > 0 else -24.5, 16.0, 40.0, z_c, 3.2, 3.2)
+            for ox in (27.6, 34.2, 40.8, 47.3):
+                add_troffer_2x4(sx * ox, 34.8, z_c)
+                add_troffer_2x4(sx * ox, 38.0, z_c)
+            for gx in (31.0, 42.0):
+                add_troffer_2x4(sx * gx, 18.2, z_c)
+            for ry in (25.5, 29.5):
+                add_troffer_2x4(sx * 20.5, ry, z_c)
+
+    add_ceiling_grid(26.5, 49.0, -13.5, 13.5, Z_1_CLG, 3.2, 3.2)
+    for tx in (31.0, 38.0, 45.0):
+        for ty in (-10.0, -4.0, 4.0, 10.0):
+            add_troffer_2x4(tx, ty, Z_1_CLG)
+    add_ceiling_grid(-47.0, -36.5, -31.0, -15.0, Z_1_CLG, 3.0, 3.2)
+    for ty in (-27.0, -19.0):
+        add_troffer_2x4(-42.0, ty, Z_1_CLG)
+    for sx_p in (-31.0, -25.0):
+        add_troffer_2x4(sx_p, -42.2, Z_1_CLG)
+
+    add_ceiling_grid(-31.0, 21.0, -38.5, 5.2, Z_2_CLG, 4.0, 4.0)
+    for tx in (-24.0, -12.0, 6.0, 16.0):
+        for ty in (-32.0, -20.0, -8.0, 0.5):
+            add_troffer_2x4(tx, ty, Z_2_CLG)
+    add_ceiling_grid(30.5, 49.5, -38.0, 13.0, Z_2_CLG, 3.2, 3.2)
+    for tx in (34.5, 40.5, 46.5):
+        for ty in (-34.0, -26.0, -18.0, -8.0, -2.0, 4.0):
+            add_troffer_2x4(tx, ty, Z_2_CLG)
+
+    add_ceiling_grid(30.5, 49.5, -38.0, 13.0, Z_3_CLG, 3.2, 3.2)
+    for tx in (35.0, 42.5):
+        for ty in (-34.0, -26.0, -18.0, -6.0, 5.0):
+            add_troffer_2x4(tx, ty, Z_3_CLG)
+    for mx in (-24.0, -16.0, -8.0, 0.0, 8.0, 16.0):
+        for my in (2.8, -8.0, -21.0):
+            mb_ceil.add_box(mx - 1.4, mx + 1.4, my - 0.14, my + 0.14, Z_3_CLG - 0.16, Z_3_CLG - 0.08, "BRK_Aluminum")
+            mb_ceil.add_box(mx - 1.35, mx + 1.35, my - 0.10, my + 0.10, Z_3_CLG - 0.195, Z_3_CLG - 0.172, "BRK_LightLens")
 
     # Finalize all interior meshes
     for mb in (
         mb_slab_f1, mb_slab_f2, mb_slab_f3, mb_atrium, mb_stairs,
         mb_walls_f1, mb_walls_f2, mb_walls_f3, mb_glz_f1, mb_glz_f2, mb_glz_f3,
         mb_clean, mb_litho, mb_aud, mb_labs_f1, mb_labs_f2, mb_labs_f3, mb_ahu,
-        mb_furn_f1, mb_furn_f2, mb_furn_f3, mb_rest
+        mb_furn_f1, mb_furn_f2, mb_furn_f3, mb_rest, mb_ceil
     ):
         mb.finalize(col, root)
 
@@ -2039,36 +2549,43 @@ def build_lights(col, root):
     for ay in (-30.0, -24.5, -19.0):
         add_area_light(f"Lgt_F1_Aud_Row_{ay:.0f}", 34.7, ay, 4.05, 1400.0, 13.0, 4.0, WARM_GAL, 120.0)
 
-    # 6. F1 East & West Research Labs
+    # 6. F1 East & West Research Labs + SW Receiving/Prep Lab behind SW window
     for ly in (-7.0, 6.5):
-        add_area_light(f"Lgt_F1_LabE_{ly:.0f}", 38.0, ly, 4.05, 1800.0, 12.0, 6.0, LAB_WHT, 120.0)
+        add_area_light(f"Lgt_F1_LabE_{ly:.0f}", 38.0, ly, 4.05, 1900.0, 12.0, 6.0, LAB_WHT, 120.0)
     for ly in (-22.0, 6.5):
-        add_area_light(f"Lgt_F1_LabW_{ly:.0f}", -43.0, ly, 4.05, 1500.0, 7.0, 6.0, LAB_WHT, 120.0)
+        add_area_light(f"Lgt_F1_LabW_{ly:.0f}", -43.0, ly, 4.05, 1600.0, 7.0, 6.0, LAB_WHT, 120.0)
+    add_area_light("Lgt_F1_PrepSW", -28.0, -42.2, 4.05, 1600.0, 12.0, 3.0, LAB_WHT, 120.0)
 
-    # 7. F2 Characterization Labs, Bindley Connector Lounge & Upper Viewing Gallery
+    # 7. F2 Characterization Labs, Framed Bindley Connector Lounge, Corridors & West Labs (rebalanced bright & even!)
     for cx in (-22.0, -10.0, 6.0, 16.0):
         for cy in (-26.0, -8.0):
-            add_area_light(f"Lgt_F2_LabCore_{cx:.0f}_{cy:.0f}", cx, cy, 8.25, 1600.0, 6.0, 8.0, LAB_WHT, 125.0)
-    add_area_light("Lgt_F2_LabSE", 35.5, -28.0, 8.25, 1800.0, 10.0, 12.0, LAB_WHT, 120.0)
-    add_area_light("Lgt_F2_BindleyLounge", 43.0, -1.5, 8.25, 1400.0, 8.0, 10.0, WARM_GAL, 120.0)
-    for vx in (-18.0, 0.0, 14.0):
-        add_area_light(f"Lgt_F2_Corr_{vx:.0f}", vx, 10.0, 8.25, 900.0, 6.0, 3.0, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F2_LabCore_{cx:.0f}_{cy:.0f}", cx, cy, 8.25, 2200.0, 7.0, 9.0, LAB_WHT, 125.0)
+    for ly_e in (-31.0, -18.5):
+        add_area_light(f"Lgt_F2_LabSE_{ly_e:.0f}", 38.0, ly_e, 8.25, 2200.0, 10.0, 8.0, LAB_WHT, 120.0)
+    add_area_light("Lgt_F2_Bindley_S", 40.5, -6.0, 8.25, 2200.0, 14.0, 6.0, WARM_GAL, 125.0)
+    add_area_light("Lgt_F2_Bindley_N", 40.5,  2.5, 8.25, 2200.0, 14.0, 6.0, WARM_GAL, 125.0)
+    add_area_light("Lgt_F2_LabW", -43.0, -22.0, 8.25, 1800.0, 8.0, 12.0, LAB_WHT, 120.0)
+    for vx in (-18.0, 0.0, 14.0, 26.5):
+        add_area_light(f"Lgt_F2_Corr_{vx:.0f}", vx, 10.0, 8.25, 1100.0, 6.0, 3.0, WARM_GAL, 120.0)
 
-    # 8. F3 Cleanroom Air-Filtration Mechanical Gallery (placed directly down the OPEN service aisles!)
+    # 8. F3 Cleanroom Air-Filtration Mechanical Gallery + East & West Computational Suites
     for mx in (-20.0, -6.0, 10.0):
-        for my in (2.6, -8.2, -21.2):
-            add_area_light(f"Lgt_F3_AHU_{mx:.0f}_{my:.0f}", mx, my, 12.40, 2600.0, 8.0, 3.0, LAB_WHT, 125.0)
-    add_area_light("Lgt_F3_LabE", 35.5, -24.0, 12.40, 1600.0, 10.0, 12.0, LAB_WHT, 120.0)
-    add_area_light("Lgt_F3_LabW", -43.0, -22.0, 12.40, 1300.0, 7.0, 10.0, LAB_WHT, 120.0)
+        for my in (2.8, -8.0, -21.0):
+            add_area_light(f"Lgt_F3_AHU_{mx:.0f}_{my:.0f}", mx, my, 12.35, 2800.0, 8.0, 3.0, LAB_WHT, 125.0)
+    for ly_e3 in (-31.0, -18.0, -5.0, 5.0):
+        add_area_light(f"Lgt_F3_SuiteE_{ly_e3:.0f}", 39.0, ly_e3, 12.40, 1800.0, 10.0, 7.0, LAB_WHT, 120.0)
+    add_area_light("Lgt_F3_LabW", -43.0, -22.0, 12.40, 1600.0, 7.0, 10.0, LAB_WHT, 120.0)
 
-    # 9. NW & NE Offices, Conference Rooms, Restrooms, and Stairwells across F1, F2, F3
+    # 9. NW & NE Pier-Aligned Offices, Conference Rooms, Back Grad Pods, Restrooms & Stairwells across F1, F2, F3
     for fi, z_lgt in ((1, 4.05), (2, 8.25), (3, 12.40)):
         for sx in (-1, 1):
-            add_area_light(f"Lgt_F{fi}_Conf_{sx:+d}", sx * 30.2, 36.2, z_lgt, 950.0, 4.5, 4.5, WARM_GAL, 120.0)
-            add_area_light(f"Lgt_F{fi}_Off1_{sx:+d}", sx * 37.5, 36.2, z_lgt, 750.0, 3.5, 4.0, WARM_GAL, 120.0)
-            add_area_light(f"Lgt_F{fi}_Off2_{sx:+d}", sx * 44.5, 36.2, z_lgt, 750.0, 3.5, 4.0, WARM_GAL, 120.0)
-            add_area_light(f"Lgt_F{fi}_Rest_{sx:+d}", sx * 20.5, 27.5, z_lgt, 650.0, 3.5, 5.0, LAB_WHT, 120.0)
-            add_area_light(f"Lgt_F{fi}_Stair_{sx:+d}", sx * 52.0, 18.5, z_lgt, 700.0, 3.0, 4.5, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Conf_{sx:+d}", sx * 27.6, 36.6, z_lgt, 1050.0, 4.5, 4.5, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Off1_{sx:+d}", sx * 34.2, 36.2, z_lgt, 850.0, 3.5, 4.0, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Off2_{sx:+d}", sx * 40.8, 36.2, z_lgt, 850.0, 3.5, 4.0, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Off3_{sx:+d}", sx * 47.3, 36.2, z_lgt, 850.0, 3.5, 4.0, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Grad_{sx:+d}", sx * 36.5, 18.2, z_lgt, 1200.0, 12.0, 5.0, WARM_GAL, 120.0)
+            add_area_light(f"Lgt_F{fi}_Rest_{sx:+d}", sx * 20.5, 27.5, z_lgt, 750.0, 3.5, 5.0, LAB_WHT, 120.0)
+            add_area_light(f"Lgt_F{fi}_Stair_{sx:+d}", sx * 52.0, 18.5, z_lgt, 750.0, 3.0, 4.5, WARM_GAL, 120.0)
 
 # ==============================================================================
 # 9. CLEAN SCENE SETUP & SAVE
@@ -2084,7 +2601,7 @@ def reset_clean_scene():
     col["building_id"] = ASSET_ID
     col["source_feature"] = "Purdue BuildingShapes FeatureServer/0 FID 604 (BRK)"
     col["local_origin_project_m"] = [-927.1537475585938, -525.4301910400391]
-    col["second_pass_revision"] = "revision_r01"
+    col["second_pass_revision"] = "revision_r02"
 
     root = bpy.data.objects.new(ROOT_NAME, None)
     root.empty_display_type = "PLAIN_AXES"
@@ -2127,7 +2644,7 @@ def main():
             p = o.matrix_world @ v.co
             mn.x, mn.y, mn.z = min(mn.x, p.x), min(mn.y, p.y), min(mn.z, p.z)
             mx.x, mx.y, mx.z = max(mx.x, p.x), max(mx.y, p.y), max(mx.z, p.z)
-    print(f"[BUILD BRK r01] Saved {OUT_BLEND}")
+    print(f"[BUILD BRK r02] Saved {OUT_BLEND}")
     print(f"  Scene={sc.name} Collection={col.name} Root={root.name}")
     print(f"  Objects={len(col.objects)} (Meshes={len(meshes)}, Lights={len(lights)}, Empties=1)")
     print(f"  Verts={nv:,} Faces={nf:,} Materials={len(bpy.data.materials)}")
