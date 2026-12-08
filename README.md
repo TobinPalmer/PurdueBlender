@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **48 / 232 buildings verified 10/10 (184 remaining).** Tobin: **48 / 116** (68 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **49 / 232 buildings verified 10/10 (183 remaining).** Tobin: **49 / 116** (67 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **48** | **68** | 41.4% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **49** | **67** | 42.2% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **48** | **184** | **20.7%** |
+| **All campus buildings** | **232** | **49** | **183** | **21.1%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -129,7 +129,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Rossen | Remaining |
 | 93 | [Ward L. Lambert Fieldhouse and Gymnasium](modular/buildings/lambert_fieldhouse.blend) | Tobin | **[10.0/10 (r02)](audit/lambert_fieldhouse/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/lambert_fieldhouse/) |
 | 94 | [Honors College and Residences South](modular/buildings/massing_honors_college_and_residences_south_c663781.blend) | Rossen | Remaining |
-| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | In progress |
+| 95 | [Baptist Student Foundation](modular/buildings/massing_baptist_student_foundation_c3d8114.blend) | Tobin | **[10.0/10 (r03)](audit/massing_baptist_student_foundation_c3d8114/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_baptist_student_foundation_c3d8114/) |
 | 96 | [Honors College and Residences North](modular/buildings/massing_honors_college_and_residences_north_3de3b7c.blend) | Rossen | Remaining |
 | 97 | [Cary Quadrangle South (CQS)](modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend) | Tobin | In progress |
 | 98 | [Acacia](modular/buildings/massing_house_301841251_8a9a05b.blend) | Rossen | Remaining |
@@ -151,7 +151,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |
 | 115 | [Philip E. Nelson Hall of Food Science (NLSN)](modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend) | Tobin | In progress |
 | 116 | [MRI Modular Facility (MRI1 / PMRI)](modular/buildings/massing_mri_modular_facility_mri1_a93e22b.blend) | Rossen | Remaining |
-| 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | Remaining |
+| 117 | [Sigma Kappa](modular/buildings/massing_house_301840869_1b80ace.blend) | Tobin | In progress |
 | 118 | [Delta Chi](modular/buildings/delta_chi.blend) | Rossen | Remaining |
 | 119 | [Wiley Dining Court (WDCT)](modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend) | Tobin | Remaining |
 | 120 | [Life Science Ranges Greenhouse & Service Building (LSR)](modular/buildings/massing_life_science_ranges_greenhouse_and_service_building_c96231f.blend) | Rossen | Remaining |
@@ -279,7 +279,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 Every building linked in [`purdue_campus_master.blend`](purdue_campus_master.blend) is assigned solely to **Tobin** (232 / 232) to verify exact XY placement, heading/rotation, ground elevation (`Z = 0`), and clean clearance from adjacent roads and buildings. Placement metadata is sourced from [`modular/manifest.json`](modular/manifest.json). Mark each row `Verified` (with brief notes) once checked in `purdue_campus_master.blend`, then run `python3 scripts/update_readme_10_of_10.py`.
 
 <!-- alignment-progress:start -->
-**Last updated:** 2026-12-07 — **0 / 232 building positions verified in `purdue_campus_master.blend` (232 remaining; Tobin-only).**
+**Last updated:** 2026-12-08 — **0 / 232 building positions verified in `purdue_campus_master.blend` (232 remaining; Tobin-only).**
 
 | Scope | Total buildings | Position verified | Remaining to verify | Complete |
 | --- | ---: | ---: | ---: | ---: |
