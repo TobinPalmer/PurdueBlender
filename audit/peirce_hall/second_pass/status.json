@@ -16,7 +16,7 @@
   "current_revision": "r02",
   "current_asset_sha256": "86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c",
   "research_mode": "split (brief 1.7, joined 2026-12-07 12:30 EST); research lead 5b8a379c-8252-4d61-a570-880af650deb5",
-  "current_step": "r02 (rebuild 2, sha 86275803271d; 890e3d13 superseded, never reviewed) built, checked (fresh_open PASS, below_grade 0, coplanar 6 tiny louvre hits) and rendered (r02/views, r02/sp, r02/comparisons, r02/colour_check_p1_match.json); primary review r02 (review_r02/) next",
+  "current_step": "r02 (rebuild 2, sha 86275803271d; 890e3d13 superseded, never reviewed) built, checked (fresh_open PASS, below_grade 0, coplanar 6 tiny louvre hits) and rendered (r02/views, r02/sp, r02/comparisons, r02/colour_check_p1_match.json); primary review r02 running since 02:00Z (review_r02/, reviewer dffca039-0a5f-48b9-a0e9-421824cabb94)",
   "base_asset_sha256": "2bdd1fd2981f989e0ced79d11f84dff0b450181f70076812cd6c909a2c3fd509",
   "acceptance_threshold": 9.5,
   "target_score": 10.0,
