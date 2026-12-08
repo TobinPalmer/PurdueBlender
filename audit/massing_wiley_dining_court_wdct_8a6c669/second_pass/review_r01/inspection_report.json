@@ -1,0 +1,135 @@
+{
+  "asset_id": "massing_wiley_dining_court_wdct_8a6c669",
+  "asset_sha256": "de46b94f3f4f1e5b737525a16139d3d31d18827f31d5e0ec73fc100250c258d3",
+  "scene_name": "Building_massing_wiley_dining_court_wdct_8a6c669",
+  "collection_present": true,
+  "root_empties": [
+    "Wiley Dining Court (WDCT)"
+  ],
+  "total_objects": 59,
+  "mesh_objects": 28,
+  "light_objects": 30,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 65,
+  "packed_images": [
+    "WDCT_Sign_CaffeOrigins_Tex",
+    "WDCT_Sign_Churrascaria_Tex",
+    "WDCT_Sign_Classics_Tex",
+    "WDCT_Sign_Delectables_Tex",
+    "WDCT_Sign_KitchenSched_Tex",
+    "WDCT_Sign_LaFonda_Tex",
+    "WDCT_Sign_Lobby_Tex",
+    "WDCT_Sign_MenuBoard_Tex",
+    "WDCT_Sign_Mozzarella_Tex",
+    "WDCT_Sign_TVPurdue_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 129960,
+  "total_faces": 30134,
+  "bounds_min": [
+    -40.7349,
+    -22.25,
+    0.0
+  ],
+  "bounds_max": [
+    41.14,
+    24.45,
+    10.85
+  ],
+  "dimensions": [
+    81.875,
+    46.7,
+    10.85
+  ],
+  "sat_6mm_diff_count": 5,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [
+    {
+      "obj_a": "WDCT_Int_Walls",
+      "mat_a": "WDCT_Ext_Brick",
+      "obj_b": "WDCT_Int_Floors",
+      "mat_b": "WDCT_Int_DiningCarpet",
+      "dist_mm": 4.0,
+      "area_m2": 0.1645,
+      "center": [
+        -20.85,
+        22.05,
+        0.21
+      ]
+    },
+    {
+      "obj_a": "WDCT_Int_Walls",
+      "mat_a": "WDCT_Ext_Brick",
+      "obj_b": "WDCT_Int_Floors",
+      "mat_b": "WDCT_Int_DiningCarpet",
+      "dist_mm": 4.0,
+      "area_m2": 0.1316,
+      "center": [
+        1.41,
+        22.05,
+        0.21
+      ]
+    },
+    {
+      "obj_a": "WDCT_Int_Walls",
+      "mat_a": "WDCT_Ext_Brick",
+      "obj_b": "WDCT_Int_Floors",
+      "mat_b": "WDCT_Int_DiningCarpet",
+      "dist_mm": 4.0,
+      "area_m2": 0.1595,
+      "center": [
+        -20.85,
+        -19.9,
+        0.21
+      ]
+    },
+    {
+      "obj_a": "WDCT_Int_Walls",
+      "mat_a": "WDCT_Ext_Brick",
+      "obj_b": "WDCT_Int_Floors",
+      "mat_b": "WDCT_Int_DiningCarpet",
+      "dist_mm": 4.0,
+      "area_m2": 0.1276,
+      "center": [
+        1.41,
+        -19.9,
+        0.21
+      ]
+    },
+    {
+      "obj_a": "WDCT_Int_Walls",
+      "mat_a": "WDCT_Int_WarmPlaster",
+      "obj_b": "WDCT_Int_Fixtures",
+      "mat_b": "WDCT_Int_LampKitchen",
+      "dist_mm": 5.0,
+      "area_m2": 0.108,
+      "center": [
+        18.49,
+        -11.72,
+        4.64
+      ]
+    }
+  ],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 40,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_shaders": {
+    "WDCT_Ext_ClearGlass": [
+      "BSDF_PRINCIPLED",
+      "OUTPUT_MATERIAL"
+    ],
+    "WDCT_Int_Mirror": [
+      "BSDF_PRINCIPLED",
+      "OUTPUT_MATERIAL"
+    ],
+    "WDCT_Int_SneezeGlass": [
+      "BSDF_PRINCIPLED",
+      "OUTPUT_MATERIAL"
+    ]
+  }
+}
