@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **81 / 232 buildings verified 10/10 (151 remaining).** Tobin: **67 / 116** (49 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **82 / 232 buildings verified 10/10 (150 remaining).** Tobin: **68 / 116** (48 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **67** | **49** | 57.8% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **68** | **48** | 58.6% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **81** | **151** | **34.9%** |
+| **All campus buildings** | **232** | **82** | **150** | **35.3%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -174,7 +174,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 132 | [Purdue Drug Discovery Facility](modular/buildings/massing_purdue_drug_discovery_facility_fc72a4a.blend) | Rossen | Remaining |
 | 133 | [Duhme (Ophelia) Residence Hall](modular/buildings/massing_duhme_ophelia_residence_hall_1bb4e9c.blend) | Tobin | [8.3/10 ext · 7.85/10 int (r02)](audit/massing_duhme_ophelia_residence_hall_1bb4e9c/second_pass/review_r02/result.json) |
 | 134 | [Martin C. Jischke Hall of Biomedical Engineering](modular/buildings/massing_martin_c_jischke_hall_of_biomedical_engineering_1a34d6a.blend) | Rossen | Remaining |
-| 135 | [France A. Córdova Recreational Sports Center](modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | [8.35/10 ext · 6.2/10 int (r01)](audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r01/result.json) |
+| 135 | [France A. Córdova Recreational Sports Center](modular/buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0.blend) | Tobin | **[10.0/10 (r03)](audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_france_a_c_rdova_recreational_sports_center_ae69df0/) |
 | 136 | [Henni's Hair Shop](modular/buildings/massing_henni_s_hair_shop_57f732b.blend) | Rossen | Remaining |
 | 137 | [Maclure Cooperative](modular/buildings/maclure_cooperative.blend) | Tobin | **[10.0/10 (r03)](audit/maclure_cooperative/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/maclure_cooperative/) |
 | 138 | [Ray W. Herrick Laboratories](modular/buildings/ray_w_herrick_laboratories.blend) | Rossen | Remaining |
