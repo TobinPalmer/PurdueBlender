@@ -78,6 +78,8 @@ persp('close_atrium_top', 'close', (5.0, 75.0, 34.0), (14.7, 33.0, 15.0), 30,
       note='Henson Atrium skylight between the SW wing hip and the addition roof (D07, D08)')
 persp('close_add_step', 'close', (70.0, 45.0, 14.0), (54.5, 29.69, 10.0), 30,
       note='addition E face set-back (A_Estep) above the crescent roof (GIS jog, D07)')
+persp('close_vestibule', 'close', (66.0, 21.0, 1.7), (55.51, 23.5, 2.6), 28,
+      note='r03 E storefront vestibule (lintel, coping) with the NE curtain wall and proud overrun pier above (P03, README 110-118)')
 # ---------------------------------------------------------------- through the glazing
 persp('glass_sw', 'glazing', (-3.2, 21.0, 5.6), (1.0, 21.7, 5.4), 28,
       note='through the SW F1 window of bay 6')
@@ -124,6 +126,8 @@ persp('int_lab_add', 'interior', (31.0, 27.0, 9.35), (24.8, 18.6, 8.6), 18, expo
       note='addition floor-2 S teaching lab: benches and fume hoods (layout estimate)')
 persp('int_room_sw', 'interior', (6.0, 18.5, 5.3), (0.2, 14.0, 5.6), 20, exposure=0.5,
       note='SW wing floor-1 room toward the windows: slab, sill and head agreement')
+persp('int_crescent_foyer', 'interior', (51.4, 31.2, 1.6), (56.0, 50.0, 2.0), 18, exposure=0.5,
+      note='r03 G foyer in the vestibule and crescent drum looking N along the arc (layout estimate; P03/W02 show the exterior only)')
 # ---------------------------------------------------------------- matched views (approximate photo cameras)
 # r02: level cameras + vertical lens shift (the photos have vertical verticals), solved by hand from the image
 # positions of the S corner / W corner / portal / far ends and their eave-to-ground heights (approximate).
