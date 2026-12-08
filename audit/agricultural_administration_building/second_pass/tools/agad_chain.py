@@ -10,8 +10,9 @@ Part A: check the frozen builder modular/buildings/build_agricultural_administra
         cache copy: the four fitted reference cameras (research viewpoint_log.json, blender_camera_fit) into
         <rev>/comparisons/ and review views part A with scripts/second_pass/sp_render.py into <rev>/.
 Part B: baseline eye_east/eye_west if missing (cached baseline asset, the 12:11 baseline job timed out before
-        them), then, if <rev>/build_record.json exists and the cache copy hash matches, review views part B and
-        the close-ups (<rev>/closeups/).
+        them), then, if <rev>/build_record.json exists and the cache copy hash matches, review views part B,
+        the close-ups (<rev>/closeups/) and three cheap interior-status cutaways (brief 1.6) into
+        second_pass/interior_status/<rev>/ (asset meshes bisected in memory, never saved).
 --dry:  nothing is saved or rendered (part A builds in memory); every camera is set up; JSON only.
 Progress after every step: <rev>/chain_<part>_progress.json.
 """
@@ -76,6 +77,20 @@ CLOSEUPS = {
                       'Straight-on glazing (what is visible through the windows: interior_status)'),
     'glazing_east': ((33.6, -13.0, 1.7), (28.6, -3.0, 5.5), 30,
                      'Oblique glazing on E10 (backing depth, blinds; interior_status)'),
+}
+
+# Interior-status cutaways (brief 1.6, one per main axis, cheap settings).  In memory only: every mesh of the asset
+# collection is cut with bmesh.ops.bisect_plane(clear_outer=True), which removes the part on the +normal side, and an
+# orthographic camera looks at the cut from that side.  name -> (plane point, plane normal, camera xyz, target xyz,
+# ortho scale m, what it shows).  Local metres.
+CUT_RES, CUT_SAMPLES = (900, 560), 8
+CUTAWAYS = {
+    'cutaway_x': ((-1.98, 0.0, 0.0), (1.0, 0.0, 0.0), (80.0, -4.5, 9.0), (-1.98, -4.5, 9.0), 52.0,
+                  'part east of x = -1.98 (north portal axis) removed, looking west'),
+    'cutaway_y': ((0.0, 6.0, 0.0), (0.0, 1.0, 0.0), (-2.45, 80.0, 9.0), (-2.45, 6.0, 9.0), 72.0,
+                  'part north of y = 6.0 (inside the main bar) removed, looking south'),
+    'cutaway_z': ((0.0, 0.0, 5.0), (0.0, 0.0, 1.0), (-2.45, -4.5, 80.0), (-2.45, -4.5, 0.0), 75.0,
+                  'everything above z = 5.0 (mid first floor) removed, looking down'),
 }
 
 
@@ -296,6 +311,46 @@ class Chain:
             wjson(mpath, meta)
         return sorted(k for k, v in meta['cameras'].items() if v['written']) or list(meta['cameras'])
 
+    def cutaways(self, blend):
+        import bmesh
+        from mathutils import Vector
+        odir = os.path.join(self.out, 'interior_status') if self.dry else os.path.join(SP, 'interior_status', self.rev)
+        meta = {'blend': blend, 'blend_sha256': sha256(blend), 'res': list(CUT_RES), 'samples': CUT_SAMPLES,
+                'method': 'in-memory bmesh.ops.bisect_plane(clear_outer=True) on every mesh of %s (file never '
+                          'saved); orthographic camera on the removed side; sp_render lighting and ground' % COLL,
+                'cameras': {}}
+        mpath = os.path.join(odir, 'cutaways_meta.json')
+        for nm, (pco, pno, loc, tgt, osc, what) in CUTAWAYS.items():
+            sc = self.open_scene(blend)
+            self.clear_cams()
+            faces = [0, 0]
+            for o in bpy.data.collections[COLL].all_objects:
+                if o.type != 'MESH':
+                    continue
+                mw = o.matrix_world
+                co = mw.inverted() @ Vector(pco)
+                no = (mw.to_3x3().transposed() @ Vector(pno)).normalized()
+                bm = bmesh.new()
+                bm.from_mesh(o.data)
+                faces[0] += len(bm.faces)
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5,
+                                       plane_co=co, plane_no=no, clear_outer=True)
+                faces[1] += len(bm.faces)
+                bm.to_mesh(o.data)
+                bm.free()
+                o.data.update()
+            cam = SPR.cam_at(sc, loc, tgt, ortho=osc)
+            if abs(loc[0] - tgt[0]) < 1e-9 and abs(loc[1] - tgt[1]) < 1e-9:
+                cam.rotation_euler = (0.0, 0.0, 0.0)      # straight down, +Y up (to_track_quat is degenerate)
+            path = os.path.join(odir, nm + '.png')
+            t0 = time.time()
+            ok = self.shoot(sc, path, CUT_RES[0], CUT_RES[1], CUT_SAMPLES)
+            meta['cameras'][nm] = {'plane_point': pco, 'plane_normal': pno, 'loc': loc, 'target': tgt,
+                                   'ortho_scale': osc, 'shows': what, 'asset_faces_before_after': faces,
+                                   'written': ok, 'seconds': round(time.time() - t0, 1)}
+            wjson(mpath, meta)
+        return {k: [v['written'], v['asset_faces_before_after']] for k, v in meta['cameras'].items()}
+
     def baseline_views(self, views):
         if not os.path.exists(BASELINE):
             raise RuntimeError('baseline cache copy missing: ' + BASELINE)
@@ -337,6 +392,7 @@ class Chain:
             blend = BASELINE          # dry run: exercise the camera set-up on the baseline file
         self.step('review_views_B', self.review, blend, PART_B_VIEWS, self.out, '_partB', 'partB')
         self.step('closeups', self.closeups, blend)
+        self.step('cutaways', self.cutaways, blend)
 
 
 def main():
