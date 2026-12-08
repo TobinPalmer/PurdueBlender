@@ -1,0 +1,135 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "revision": "r02",
+ "asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+ "asset_unchanged_after_renders": true,
+ "created": "2026-12-08T01:39:42-0500",
+ "blender": "5.2.3 LTS via run_blender.py (Cycles CPU)",
+ "official_views": {
+  "dir": "r02/renders",
+  "script": "scripts/second_pass/sp_render.py",
+  "res": 1100,
+  "samples": 24,
+  "settings_file": "r02/renders/render_settings.json"
+ },
+ "extra_views": {
+  "dir": "r02/extra",
+  "script": "audit/wetherill_laboratory_of_chemistry/second_pass/tools/render_extra.py",
+  "scale": 0.6,
+  "samples": 12,
+  "cameras_file": "r02/extra/render_meta_extra.json",
+  "note": "camera/target/lens per view in render_meta_extra.json; m_* views use asset-local coordinates (viewpoint_log.json frame), the rest the building frame"
+ },
+ "comparisons": [
+  {
+   "sheet": "comparisons/cmp_north_service.jpg",
+   "reference": "research\\second_pass\\buildings\\wetherill_laboratory_of_chemistry\\sources\\streetview_north_service_2017.png",
+   "render": "extra/m_north_service.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_northwest.jpg",
+   "reference": "research\\second_pass\\buildings\\wetherill_laboratory_of_chemistry\\sources\\streetview_northwest_2017.png",
+   "render": "extra/m_northwest.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_northeast.jpg",
+   "reference": "research\\second_pass\\buildings\\wetherill_laboratory_of_chemistry\\sources\\streetview_northeast_connection_2017.png",
+   "render": "extra/m_northeast.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_far_south.jpg",
+   "reference": "research\\second_pass\\buildings\\wetherill_laboratory_of_chemistry\\sources\\maps_far_front_georgeon_2017.png",
+   "render": "extra/m_far_south.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_southwest.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\oep_wthr_southwest_view.jpg",
+   "render": "extra/m_southwest.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_southeast.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\southeast_andrew_2019_crop.jpg",
+   "render": "extra/m_southeast.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_roof_aerial.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\aerial_esri_z20_plain.jpg",
+   "render": "extra/top_roof.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f2.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\bcce_2006_wthr_2nd_floor_northup.jpg",
+   "render": "extra/cut_plan_f2.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_portico.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\front_full_1600.jpg",
+   "render": "extra/det_portico.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_commons.jpg",
+   "reference": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\sources\\leighty_commons_1.jpg",
+   "render": "extra/m_commons.jpg"
+  },
+  {
+   "sheet": "comparisons/before_after_elevations.jpg",
+   "left": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\renders",
+   "right": "r02/renders",
+   "views": [
+    "north",
+    "south",
+    "east",
+    "west"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_obliques.jpg",
+   "left": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\renders",
+   "right": "r02/renders",
+   "views": [
+    "northeast",
+    "northwest",
+    "southeast",
+    "southwest"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_eye_level.jpg",
+   "left": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\renders",
+   "right": "r02/renders",
+   "views": [
+    "eye_south",
+    "eye_north",
+    "eye_east",
+    "eye_west"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_roof.jpg",
+   "left": "audit\\wetherill_laboratory_of_chemistry\\second_pass\\r01\\renders",
+   "right": "r02/renders",
+   "views": [
+    "roof"
+   ]
+  }
+ ],
+ "commands": {},
+ "session": {
+  "file": "r02/session_steps.json",
+  "script": "audit/wetherill_laboratory_of_chemistry/second_pass/tools/blender_session.py",
+  "asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+  "matches_asset": true,
+  "steps": [
+   [
+    "extra",
+    "audit\\wetherill_laboratory_of_chemistry\\second_pass\\tools\\render_extra.py",
+    "--out C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r02\\extra --scale 0.6 --samples 12"
+   ],
+   [
+    "sp",
+    "scripts\\second_pass\\sp_render.py",
+    "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\PurdueBlender-next30\\audit\\wetherill_laboratory_of_chemistry\\second_pass\\r02\\renders --res 1100 --samples 24 --collection Asset_wetherill_laboratory_of_chemistry"
+   ]
+  ]
+ }
+}

@@ -5,17 +5,17 @@
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods (189 labs, 12 offices in r01), stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan) + elevator, split-level entrance lobby finished per reference_commons.jpg (red marble, stepped coffer, glass pendants, busts), WTHR 200 tiered lecture hall, Leighty Commons (study bar, curved 2H01 display, booths), WTHR 120/160 rooms; basement documented as not modelled (sp_render ground constraint); the SW stair of the 2006 plan is not in r01 (planned for r02). r02 (in the builder, not built): WTHR 200 rebuilt to the registrar seating chart with balcony and booth, room 281 lounge, per-wall court window schedule. Self-description, to be checked by the reviewer.",
+    "summary": "All above-grade floors modelled (FFL 2.6/6.6/10.6 + ground -0.6 + attic 14.5): corridor ring per the BCCE 2006 2nd-floor plan, lab suites with fitted benches/hoods (189 labs, 12 offices in r01), stairs S1/S2/S3/S5/S6 + SE stair S7 (2006 plan) + elevator, split-level entrance lobby finished per reference_commons.jpg (red marble, stepped coffer, glass pendants, busts), WTHR 200 tiered lecture hall, Leighty Commons (study bar, curved 2H01 display, booths), WTHR 120/160 rooms; basement documented as not modelled (sp_render ground constraint); the SW stair of the 2006 plan is not in r01 (planned for r02). r02 (built): WTHR 200 rebuilt to the registrar seating chart with balcony and booth, room 281 lounge, per-wall court window schedule. Self-description, to be checked by the reviewer.",
     "evidence": [
       "research/second_pass/buildings/wetherill_laboratory_of_chemistry/interior_layout.md",
       "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md",
       "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
     ],
-    "checked_revision": "r01"
+    "checked_revision": "r02"
   },
-  "phase": "paused",
-  "current_revision": "r01",
-  "current_asset_sha256": "7d83dc5062c5cd30b79796c8d9baa678b3f5645e355c4043f69357941185e1fd",
+  "phase": "awaiting_review",
+  "current_revision": "r02",
+  "current_asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
   "reviews": [
     {
       "revision": "r01",
@@ -24,7 +24,7 @@
       "reviewer_conversation_id": "e5663b36-7288-4c4d-9931-c93399e5cb48",
       "started_at": "2026-12-07T23:30:00Z",
       "result": "audit/wetherill_laboratory_of_chemistry/second_pass/review_r01/result.json",
-      "state": "running"
+      "state": "abandoned (paused 2026-12-08 03:20Z before result.json; partial data committed ff558d40; not counted)"
     }
   ],
   "best_score": 0.0,
@@ -35,6 +35,14 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "PAUSED 2026-12-08 03:20Z (user pause via coordinator): r01 review pending (reviewer e5663b36 told to pause; no result.json yet); r02 builder committed e0e4f785, not built; queued preview3 killed before it started; resume point in HANDOFF.md 'PAUSED' section. Earlier: r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
-  "updated_at": "2026-12-08T03:20:00Z"
+  "notes": "2026-12-08 06:40Z: r02 built (sha 6e18481186d4, 13.45 MiB, 211 objects, 422,002 faces), fresh-open check OK, monitor gate PASS, 38 extra views + 13 official sp_render views (second session --steps extra,sp after the first session stopped mid render_extra), 14 comparison sheets; ready for review 1 of 3 in review_r02. 2026-12-08 05:15Z session resumed (addendum SESSION_2026-12-08, 3-review cap): r01 review never finished; building frozen r02 builder (dry run OK, 389,468 faces) in one-slot session task (build,fresh,probe,gate,extra,sp). Earlier: PAUSED 2026-12-08 03:20Z (user pause via coordinator): r01 review pending (reviewer e5663b36 told to pause; no result.json yet); r02 builder committed e0e4f785, not built; queued preview3 killed before it started; resume point in HANDOFF.md 'PAUSED' section. Earlier: r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
+  "updated_at": "2026-12-08T06:42:00Z",
+  "current_renders": "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders",
+  "next_review_folder": "audit/wetherill_laboratory_of_chemistry/second_pass/review_r02",
+  "session_2026_12_08": {
+    "review_cap": 3,
+    "reviews_done": 0
+  },
+  "latest_review_score": null,
+  "latest_interior_score": null
 }
