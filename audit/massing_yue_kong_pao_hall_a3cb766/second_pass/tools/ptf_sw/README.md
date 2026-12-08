@@ -1,0 +1,20 @@
+# PTF p01 south-west wall analysis scripts (r02)
+
+Copied from the modeler's cache scratch folder so the method is on record.
+They read images from the cache folder
+(`cache/massing_yue_kong_pao_hall_a3cb766/refs/sheets/PTF_p01_cover_west_twilight.jpg`)
+and some use paths relative to that cache folder, so they are records of the
+method, not turnkey tools.
+
+- sw_h1d.py: 1D homography test of candidate window layouts along the SW wall.
+- brick_fft3.py: running-bond head-joint period (brick module scale) along the wall.
+- joint_prof.py / vjoint_prof.py: luminance profiles for horizontal control joints / vertical joints.
+- corner_prof.py, frame_peaks.py: window frame edge peaks along the wall.
+- rail_prof.py: luminance profile through each window (sheared through the vanishing point) for rail heights.
+- add_view_ptf.py: writes the m_ptf01 view (26 SW-wall points + 2 tower checks) into camera_fit/points.json.
+- ptf_sx_test2.py: checks that the horizontal shift sx is unconstrained by the wall points.
+- sw_windows.py: reads SW glass extents from a mesh dump (dry-run check).
+- lidar_tower.py: LiDAR returns around the west stair tower.
+- ptf_proj.py: projects model corners with the fitted m_ptf01 camera.
+
+Numbers and method: modeler_measurements_2.md section 10.

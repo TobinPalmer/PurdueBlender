@@ -13,8 +13,13 @@ Sources (modeler_measurements.md 3-4; lead README south schedule):
               shapes from P1; E2 and the E3 door layout are estimates (not seen frontally);
   lettering extent u 35.8-55.7, z 10.62-11.06 (measured in P1/P2, estimate grade);
   control joints z 1.54/3.97/6.41/8.85/11.29 (P4: 36 brick courses apart, FFT of the coursing, anchored on
-              the brick top under the coping, 12.47); vertical joints every 8.512 m
-              above W1/W3/bays 1-3-5-7/E1/E3 (seen in P1 and P4).
+              the brick top under the coping, 12.47; also found on the SW wall in PTF p01); vertical joints
+              every 8.512 m above W1/W3/bays 1-3-5-7/E1/E3 (seen in P1 and P4);
+  SW wall (r02, PTF p01, modeler_measurements_2.md 10): 3 windows centred 7.34 / 11.67 / 15.95 m from the SW
+              corner (along-wall scale from the running-bond head joints), 3.06 wide, z 3.03-10.10 (from the
+              control-joint lines), columns ~0.47|2.07|0.47, 5 rails 4.01/5.29/6.45/7.68/8.875, no spandrel,
+              no stone sill; the brick wall runs the whole 24.69 m GIS edge, so the MainBand segment on the
+              same line (MAIN edge 11, v 24.4-27.62) gets a brick skin, joints and coping up to 12.55.
 """
 import math
 
@@ -27,6 +32,9 @@ E_BAYS = [(67.022, False, False), (71.278, False, False), (75.534, True, True)]
 JOINTS = [1.54, 3.97, 6.41, 8.85, 11.29]   # 36 brick courses (2.438 m) apart, from the brick top 12.47 (P4)
 VJOINTS = [32.974 + 8.512 * k for k in range(-2, 6)]                            # 15.950 ... 75.534
 HEAD = 5.25                                # side-bay head (P4 W1/E1 brick coursing 5.17-5.30; P1 5.1 +-0.3)
+SW_WIN = (7.34, 11.67, 15.95)              # SW-wall window centres, m from the SW corner (PTF p01, +-0.1)
+SW_W, SW_Z = 3.06, (3.03, 10.10)           # opening width; sill / head (PTF p01 joint lines, +-0.05)
+SW_RAILS = [4.01, 5.29, 6.45, 7.68, 8.875]  # transom rails (3 of them on the control-joint lines)
 
 
 def seg_of(C, u):
@@ -114,16 +122,24 @@ def run(C):
             box(vb, a, t, n, sc - 0.15, sc - 0.12, 0.85, 1.65, 1.80, 1.84)
             box(vb, a, t, n, sc + 0.12, sc + 0.15, 0.85, 1.65, 1.80, 1.84)
 
-    # ---------------------------------------------------------- SW slanted wall: 3 tall windows (lead schedule)
+    # ---------------------------------------------------------- SW slanted wall: 3 tall windows (r02, PTF p01)
     iw = len(C['BREAKS']) + 1                       # edge index of the SW wall (starts at its north end)
     a, t, n, L = W.edge(iw)
-    for s_lead in (6.95, 12.35, 17.75):
-        s = L - s_lead
-        op(W, iw, s, 1.50, 3.10, 7.85, depth=0.21, mull=(1, 1), sill=True, frame_w=0.07)
+    for s_c in SW_WIN:
+        s = L - s_c
+        op(W, iw, s, SW_Z[0], SW_W, SW_Z[1] - SW_Z[0], depth=0.21, mull=(1, 1), sill=False, frame_w=0.07)
         gd = -0.21 + 0.03
-        bars(iw, [s - 0.80, s + 0.80], 1.50, 9.35, 0.07, gd - 0.005, gd + 0.09)
-        hbars(iw, s - 1.55, s + 1.55, [2.35, 4.40, 7.54], 0.06, gd - 0.005, gd + 0.07)
-        box(acc('South_Spandrels', 'spandrel'), a, t, n, s - 1.55, s + 1.55, 5.25, 5.73, gd, gd + 0.02)
+        bars(iw, [s - 1.04, s + 1.04], SW_Z[0], SW_Z[1], 0.07, gd - 0.005, gd + 0.09)
+        hbars(iw, s - SW_W / 2, s + SW_W / 2, SW_RAILS, 0.07, gd - 0.005, gd + 0.07)
+
+    # r02: the brick wall continues on the same line past the south wing (PTF p01: brick parapet up to the
+    # west stair tower, GIS edge 24.69 m), over the MainBand segment v 24.4-27.62 (MAIN edge 11)
+    M = C['WG']['main']
+    a, t, n, L = M.edge(11)
+    M.panel(11, 0.0, L, 0.0, 12.47, proj=0.006, mat='brick')
+    box(M.part('stone'), a, t, n, 0.0, L, 12.47, 12.55, -0.02, 0.05)
+    for z in JOINTS:
+        box(M.part('joint'), a, t, n, 0.0, L, z, z + 0.012, -0.004, 0.008)
 
     # ---------------------------------------------------------- SE slanted wall: 3 blind brick niches
     ie = len(C['BREAKS']) - 1
