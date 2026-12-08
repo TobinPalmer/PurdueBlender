@@ -1,0 +1,105 @@
+{
+  "module_id": "precinct_chauncey_riverfront",
+  "blend": "modular/site/precincts/precinct_chauncey_riverfront.blend",
+  "bounds_xy_m": [
+    280.0,
+    1900.0,
+    -1250.0,
+    1200.0
+  ],
+  "overlook_terrace_z_m": -13.779,
+  "static_total_faces": 21852,
+  "static_meshes": {
+    "ChaunceyRiverfront_Hero_Plazas_And_Overlook": {
+      "faces": 2094,
+      "x": [
+        289.99,
+        1230.2
+      ],
+      "y": [
+        -826.0,
+        -328.0
+      ],
+      "z": [
+        -15.179,
+        0.51
+      ]
+    },
+    "ChaunceyRiverfront_Walkways_And_HeritageTrail": {
+      "faces": 16268,
+      "x": [
+        280.0,
+        1900.0
+      ],
+      "y": [
+        -1250.0,
+        1200.0
+      ],
+      "z": [
+        -15.825,
+        2.244
+      ]
+    },
+    "ChaunceyRiverfront_Parks_And_Turf": {
+      "faces": 2842,
+      "x": [
+        292.461,
+        1899.98
+      ],
+      "y": [
+        -1250.0,
+        1199.98
+      ],
+      "z": [
+        -17.044,
+        0.885
+      ]
+    },
+    "ChaunceyRiverfront_Arboretum_MulchBeds": {
+      "faces": 648,
+      "x": [
+        291.56,
+        374.615
+      ],
+      "y": [
+        -565.87,
+        -185.694
+      ],
+      "z": [
+        0.022,
+        0.022
+      ]
+    }
+  },
+  "total_instances": 1464,
+  "vegetation_stats": {
+    "trees_lod0": 38,
+    "trees_lod1": 168,
+    "trees_lod2": 947,
+    "osm_trees": 327,
+    "riparian_woodland": 732,
+    "shrubs": 4,
+    "grates": 27,
+    "mulch_rings": 63,
+    "planter_plants": 100,
+    "bed_shrubs": 30,
+    "skipped_blocked": 8
+  },
+  "prop_stats": {
+    "Prop_Wayfinding_Monolith": 2,
+    "Prop_Lamp_PurdueAcorn_Double": 4,
+    "Prop_Lamp_PurdueAcorn_Single": 12,
+    "Prop_Lamp_Pedestrian_Bollard": 6,
+    "Prop_Bench_Purdue_TeakLimestone": 7,
+    "Prop_Bench_Purdue_SteelSlat": 28,
+    "Prop_BikeRack_Wave5": 13,
+    "Prop_TrashRecycling_Station": 12,
+    "Prop_BlueLight_EmergencyPhone": 2,
+    "Prop_BikeRack_UShape": 1
+  },
+  "libraries": [
+    "//../libraries/campus_foliage_library.blend",
+    "//../libraries/campus_materials_library.blend",
+    "//../libraries/campus_props_library.blend"
+  ]
+}
