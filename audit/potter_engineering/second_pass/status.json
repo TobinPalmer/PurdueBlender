@@ -9,7 +9,7 @@
     "evidence": ["plans_2016", "study_text", "smart_lab_facilities", "study_potr_interior_labs", "lidar_2018"],
     "checked_revision": null
   },
-  "phase": "building",
+  "phase": "paused",
   "current_revision": "r03",
   "current_asset_sha256": null,
   "reviews": [],
@@ -21,6 +21,6 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r03 build + full review render set queued as ONE Blender session (tools/plans/build_final.json rev=r03, from the first-pass base; logs cache/diag/pipe_r03.log and blender_r03.log): first queued 22:54Z (task-1941, cancelled by the ~01:00Z server restart before it got a slot), relaunched 01:01Z (task-2721). current_asset_sha256 is filled after the build. r03b changes made while queued (~00:48Z): NW core re-trace, room 141 arena/pool per RA10 c, arm roof door per RA10 b, two room 141 cameras; sha_check ALL MATCH, dry run problems 0. r02 (15f3a42e3e02, commit 27d4dd29) built with a passing fresh-open check, but its render session stalled at 8/13 official views: superseded by r03, never reviewed. r01 never reviewed, superseded. Split research mode (brief 1.7): research lead 1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35; RESEARCH REQUESTS 7-10 answered (RA10 commit b724f5c8); next request RR11. Next: verify r03 outputs, finalize renders, commit, primary review r03. See HANDOFF.md.",
-  "updated_at": "2026-12-08T01:04:00Z"
+  "notes": "PAUSED 2026-12-08 01:23Z (coordinator request): the queued r03 job (task-2721, no Blender output) was killed; resume by relaunching the r03 pipeline unchanged (HANDOFF 'Paused'). Corridor/partition re-trace analysis is in progress (scratch only, no repo edits; findings in HANDOFF). r03 build + full review render set as ONE Blender session (tools/plans/build_final.json rev=r03, from the first-pass base; logs cache/diag/pipe_r03.log and blender_r03.log): first queued 22:54Z (task-1941, cancelled by the ~01:00Z server restart before it got a slot), relaunched 01:01Z (task-2721), killed 01:22Z for the pause. current_asset_sha256 is filled after the build. r03b changes made while queued (~00:48Z): NW core re-trace, room 141 arena/pool per RA10 c, arm roof door per RA10 b, two room 141 cameras; sha_check ALL MATCH, dry run problems 0. r02 (15f3a42e3e02, commit 27d4dd29) built with a passing fresh-open check, but its render session stalled at 8/13 official views: superseded by r03, never reviewed. r01 never reviewed, superseded. Split research mode (brief 1.7): research lead 1deb894a-7a83-4bf5-b4f6-d6fcfa55ee35; RESEARCH REQUESTS 7-10 answered (RA10 commit b724f5c8); next request RR11. Next: verify r03 outputs, finalize renders, commit, primary review r03. See HANDOFF.md.",
+  "updated_at": "2026-12-08T01:25:00Z"
 }

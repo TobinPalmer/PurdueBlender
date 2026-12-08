@@ -3,6 +3,38 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
+## Paused (2026-12-08 01:23Z, coordinator PAUSE to halve the number of running agents)
+- **Stopped at:** the r03 pipeline was still queued (task-2721, queue position 3, no Blender output). I killed it at
+  01:22Z per the pause; no potter python/blender process is left. The live builder is r03b, committed in ab56bd0d
+  (sha_check ALL MATCH ~00:48Z). Nothing in the repo is partial; the worktree asset is still r02 (15f3a42e3e02).
+- **Re-run first:** the r03 pipeline with the same command as task-2721 (Current state below / "How to run"):
+  `run_blender.py --building potter_engineering --no-quick --timeout 28800 --wait 57600 --log <cache>\diag\blender_r03.log
+  -- <cache>\assets\base_db9c22c8cd12.blend --python <W>\...\tools\pipeline.py -- <W>\...\tools\plans\build_final.json
+  rev=r03`, wrapped in the potter-process check, output `*> <cache>\diag\pipe_r03.log`. No queue spot is held now.
+- **No reviewer running** (none started for r03; no conversation id to resume).
+- **In progress (analysis only, no repo file edited): corridor/partition re-trace** for r03c (live-edit rule, only
+  while r03 still waits for a slot) or r04. Wall runs scanned on the registered plans with the agent scratch tool
+  `scan_walls.py` (outputs `scan_retrace1-3.txt`, overlays `ovl_pre3_F{1,2,3}_east.png` in
+  `<appDataDir>\brain\1463f8f8-...\scratch\`). Plan registration checked first: exterior walls on the plans sit within
+  ~0.1-0.3 m of the model (east x 58.1-58.3, west x 8.4-8.6, north y 51.75-52.3). Plan vs model:
+  - F1-F3 corridor walls y 38.9-39.1 / 41.5-41.9 (model 40.1 / 42.6, ~1 m north).
+  - East corridor x 48.3-48.4 / 50.9-51.0 on all floors (model F1 47.8 / 50.3, F2-F3 49.5 / 52.3).
+  - F2/F3 core block: west wall x 21.4 (model 20.8), east 48.4 (49.5), south y 26.8 (27.5), F2 middle wall y 32.95
+    (33.6); south corridor's south wall y 24.2 (24.8). F2 offices x 28.46 / 31.83 / 34.96 / 38.29 / 41.58 (the room
+    areas of 235A, 233, 237A+235B and 237 agree); F2 south band x 31.8 / 38.3 / 44.9; F3 x 31.75 / 34.8, 335 y 35.95.
+  - North rooms: F1 x 22.85 / 25.75 / 29.35 / 44.5 (136 group y 48.45 / 45.4; 127A/B y 45.3 / 47.85); F2 x 31.8 /
+    43.25 / 48.4 (227 south wall y 46.9); F3 x 28.4 / 32.4 / 38.2 / 48.4 (336A south wall y 43.7).
+  - East rooms (dividers y): F1 47.67 / 40.08 / 31.6 / 22.4 / 17.25 (wall x 54.85); F2 48.5 / 45.2 / 41.95 / 38.6 /
+    35.3 / 32.0 / 12.2 (wall x 54.8 at y 12.2-32.0; east-part dividers 27.0 / 22.1 / 17.2); F3 48.5 / 41.92 / 32.0 /
+    22.1 / 12.2, east part 45.2 / 38.6 / 35.25, walls x 54.2 and 53.05.
+  - F1 135 complex: x 42.95 (model 43.5), y 32.4 (33.0), x 40.8 (40.5), 135C south wall y 28.4 (30.4); room 141 east
+    wall x 31.4 (31.0).
+  - Dependents: BASE_RUNS, F1 terrazzo rects, F2/F3 east carpet, K.S. Fu carpet and the int_c SKIP box, room 141
+    carpet and workbenches (int_c), cameras `int_corridor_F1_north` (y 41.35 -> ~40.3) and `int_corridor_F1_east`
+    (x 49.05 -> ~49.6).
+- **Resume plan:** relaunch r03 first, then do the re-trace in the scratch wc while it waits; go live (r03c) only if
+  it is verified (overlays, dry run, ray previews) before Blender starts, otherwise carry it into r04.
+
 ## Current state (2026-12-08 ~01:05Z)
 - **r03b, then r03 re-queued at 01:01Z.** The ~01:00Z server restart cancelled task-1941 while it was still waiting
   for a slot (no Blender output). Relaunched unchanged as task-2721 at 01:01Z (queue position 4 of 4). Before that,
