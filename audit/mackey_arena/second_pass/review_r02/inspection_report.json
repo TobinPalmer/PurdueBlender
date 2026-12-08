@@ -1,0 +1,178 @@
+{
+  "asset_path": "modular/buildings/mackey_arena.blend",
+  "asset_sha256": "1f59a52778b62c0afc8871aa8d11626699d30d5d76ccbfdcd9e304def34da369",
+  "scene": "Building_mackey_arena",
+  "collection": "Asset_mackey_arena",
+  "expected_collection_present": true,
+  "stray_objects": [],
+  "asset_root": {
+    "name": "AssetRoot_mackey_arena",
+    "loc": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "object_count": 101,
+  "mesh_count": 81,
+  "light_count": 19,
+  "bad_visible_lights": [],
+  "cameras_in_asset": [],
+  "total_verts": 184539,
+  "total_faces": 51459,
+  "bounds_min": [
+    -64.2409,
+    -73.929,
+    0.0
+  ],
+  "bounds_max": [
+    66.0333,
+    139.5329,
+    28.5269
+  ],
+  "size_m": [
+    130.2743,
+    213.4619,
+    28.5269
+  ],
+  "materials_count": 73,
+  "packed_images": [
+    "MACK_ArenaBanner_Tex",
+    "MACK_Banner_44_Tex",
+    "MACK_Banner_60_Tex",
+    "MACK_Banner_EastCenter_Tex",
+    "MACK_Concessions_Tex",
+    "MACK_EastBeamSign_Tex",
+    "MACK_Heritage_1_Tex",
+    "MACK_Heritage_2_Tex",
+    "MACK_Heritage_3_Tex",
+    "MACK_Heritage_4_Tex",
+    "MACK_Jumbotron_Tex",
+    "MACK_KeadyCourt_Tex",
+    "MACK_NorthSign_Tex",
+    "MACK_Playbook_Tex",
+    "MACK_PracticeCourt_Tex",
+    "MACK_RibbonLED_Tex",
+    "MACK_SWSign_Tex",
+    "MACK_SpurgeonSign_Tex",
+    "MACK_TowerP_Tex",
+    "MACK_WestAnnexP_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "missing_material_objs": [],
+  "non_ground_diff_mat_coplanar_total": 3,
+  "non_ground_diff_mat_coplanar_top": {
+    "MACK_Ext_copper:MACK_Dome_Copper vs MACK_Ext_seam:MACK_Dome_Seam": 2,
+    "MACK_Ext_brick:MACK_Brick_Purdue vs MACK_Ext_frame:MACK_Frame_Silver": 1
+  },
+  "coplanar_samples": [
+    {
+      "a": "MACK_Ext_brick:MACK_Brick_Purdue",
+      "b": "MACK_Ext_frame:MACK_Frame_Silver",
+      "area_m2": 0.3304,
+      "delta_mm": 2.03,
+      "normal": [
+        -0.793,
+        0.609,
+        0.0
+      ],
+      "center": [
+        49.92,
+        136.2,
+        2.24
+      ]
+    },
+    {
+      "a": "MACK_Ext_seam:MACK_Dome_Seam",
+      "b": "MACK_Ext_copper:MACK_Dome_Copper",
+      "area_m2": 0.1584,
+      "delta_mm": 2.23,
+      "normal": [
+        -0.351,
+        0.152,
+        0.924
+      ],
+      "center": [
+        -36.75,
+        1.79,
+        19.75
+      ]
+    },
+    {
+      "a": "MACK_Ext_seam:MACK_Dome_Seam",
+      "b": "MACK_Ext_copper:MACK_Dome_Copper",
+      "area_m2": 0.0748,
+      "delta_mm": 0.81,
+      "normal": [
+        0.229,
+        0.038,
+        -0.973
+      ],
+      "center": [
+        -23.93,
+        -18.09,
+        24.87
+      ]
+    }
+  ],
+  "glazing_checked": 208,
+  "blocked_glazing_count": 4,
+  "blocked_glazing_sample": [
+    {
+      "obj": "MACK_Ext_glass_tower",
+      "mat": "MACK_Glass_Tower",
+      "area": 56.946,
+      "center": [
+        65.23,
+        -37.25,
+        2.34
+      ],
+      "hit_dist": 0.1346
+    },
+    {
+      "obj": "MACK_Ext_glass_tower",
+      "mat": "MACK_Glass_Tower",
+      "area": 138.895,
+      "center": [
+        65.23,
+        -37.25,
+        10.5
+      ],
+      "hit_dist": 0.1346
+    },
+    {
+      "obj": "MACK_Int_chrome_mir",
+      "mat": "MACK_Mirror_Glass",
+      "area": 5.654,
+      "center": [
+        51.2,
+        21.67,
+        1.68
+      ],
+      "hit_dist": 0.07
+    },
+    {
+      "obj": "MACK_Int_chrome_mir",
+      "mat": "MACK_Mirror_Glass",
+      "area": 5.654,
+      "center": [
+        51.2,
+        21.69,
+        1.68
+      ],
+      "hit_dist": 0.05
+    }
+  ]
+}
