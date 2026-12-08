@@ -1,0 +1,729 @@
+{
+  "asset_id": "massing_mcdonald_s_ab77b70",
+  "asset_sha256": "3ce87b9b4c4fdb230d51e8a83a135119f7c314b84c9a259fd967cdec2bd1dd73",
+  "scene_name": "Building_massing_mcdonald_s_ab77b70",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 34,
+  "mesh_objects": 6,
+  "light_objects": 27,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 52,
+  "packed_images": [
+    "MCD_DiningTV_Tex",
+    "MCD_DriveThruMenu_Tex",
+    "MCD_KioskUI_Tex",
+    "MCD_MenuBoard_Tex",
+    "MCD_PickupScreen_Tex",
+    "MCD_RestroomSign_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 16636,
+  "total_faces": 12549,
+  "bounds_min": [
+    29.2146,
+    390.1869,
+    0.0
+  ],
+  "bounds_max": [
+    61.9478,
+    419.1607,
+    6.89
+  ],
+  "dimensions": [
+    32.733,
+    28.974,
+    6.89
+  ],
+  "sat_5mm_diff_count": 51,
+  "sat_5mm_same_count": 60,
+  "sat_6mm_diff_count": 51,
+  "sat_6mm_same_count": 62,
+  "sat_6mm_diff_samples": [
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_Concrete",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_Mulch",
+      "dist_mm": 0.0,
+      "area_m2": 0.2128,
+      "uvz": [
+        8.07,
+        25.34,
+        0.16
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_Mulch",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.2128,
+      "uvz": [
+        8.28,
+        24.98,
+        0.16
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_Mulch",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_Concrete",
+      "dist_mm": 0.0,
+      "area_m2": 0.2128,
+      "uvz": [
+        4.22,
+        25.62,
+        0.16
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_Stainless",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_WhiteSteel",
+      "dist_mm": 1.0,
+      "area_m2": 0.1344,
+      "uvz": [
+        5.52,
+        6.22,
+        3.45
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_IntWall",
+      "obj_b": "MCD_InteriorStructure",
+      "mat_b": "MCD_KitchenWall",
+      "dist_mm": 0.0,
+      "area_m2": 0.0082,
+      "uvz": [
+        7.25,
+        16.26,
+        3.45
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ExteriorShell",
+      "mat_a": "MCD_StoneBuff",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_SilverMetal",
+      "dist_mm": 0.99,
+      "area_m2": 0.0041,
+      "uvz": [
+        4.06,
+        -2.83,
+        3.79
+      ],
+      "normal": [
+        -0.79,
+        -0.61,
+        0.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_SilverMetal",
+      "obj_b": "MCD_ExteriorShell",
+      "mat_b": "MCD_StoneBuff",
+      "dist_mm": 1.09,
+      "area_m2": 0.004,
+      "uvz": [
+        10.06,
+        -2.71,
+        5.6
+      ],
+      "normal": [
+        0.79,
+        0.61,
+        -0.0
+      ]
+    },
+    {
+      "obj_a": "MCD_RoofAndRTUs",
+      "mat_a": "MCD_WalkPad",
+      "obj_b": "MCD_RoofAndRTUs",
+      "mat_b": "MCD_DarkSteel",
+      "dist_mm": 0.0,
+      "area_m2": 0.1548,
+      "uvz": [
+        6.3,
+        14.37,
+        3.76
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_LEDWarm",
+      "dist_mm": 4.0,
+      "area_m2": 0.0196,
+      "uvz": [
+        2.2,
+        2.14,
+        3.43
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_LEDWarm",
+      "dist_mm": 4.0,
+      "area_m2": 0.0196,
+      "uvz": [
+        2.2,
+        2.26,
+        3.43
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_LEDWarm",
+      "dist_mm": 4.0,
+      "area_m2": 0.0196,
+      "uvz": [
+        6.8,
+        -0.86,
+        3.43
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_LEDWarm",
+      "dist_mm": 4.0,
+      "area_m2": 0.0196,
+      "uvz": [
+        6.8,
+        -0.74,
+        3.43
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  ],
+  "sat_6mm_same_samples": [
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WarmOak",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_WarmOak",
+      "dist_mm": 0.0,
+      "area_m2": 0.045,
+      "uvz": [
+        7.95,
+        -1.22,
+        0.57
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WarmOak",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_WarmOak",
+      "dist_mm": 0.0,
+      "area_m2": 0.045,
+      "uvz": [
+        6.35,
+        -1.22,
+        0.57
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WarmOak",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_WarmOak",
+      "dist_mm": 0.0,
+      "area_m2": 0.045,
+      "uvz": [
+        6.21,
+        -1.08,
+        0.57
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorFurnishings",
+      "mat_a": "MCD_WarmOak",
+      "obj_b": "MCD_InteriorFurnishings",
+      "mat_b": "MCD_WarmOak",
+      "dist_mm": 0.0,
+      "area_m2": 0.045,
+      "uvz": [
+        7.81,
+        -1.08,
+        0.57
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_WhiteSteel",
+      "dist_mm": 0.0,
+      "area_m2": 0.016,
+      "uvz": [
+        12.15,
+        24.67,
+        3.25
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ArchitecturalTrim",
+      "mat_a": "MCD_WhiteSteel",
+      "obj_b": "MCD_ArchitecturalTrim",
+      "mat_b": "MCD_WhiteSteel",
+      "dist_mm": 0.0,
+      "area_m2": 0.0145,
+      "uvz": [
+        12.09,
+        24.73,
+        3.25
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_IntWall",
+      "obj_b": "MCD_InteriorStructure",
+      "mat_b": "MCD_IntWall",
+      "dist_mm": 0.0,
+      "area_m2": 0.0168,
+      "uvz": [
+        12.47,
+        15.85,
+        3.45
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_IntWall",
+      "obj_b": "MCD_InteriorStructure",
+      "mat_b": "MCD_IntWall",
+      "dist_mm": 0.0,
+      "area_m2": 0.0107,
+      "uvz": [
+        12.43,
+        17.5,
+        3.45
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_InteriorStructure",
+      "mat_a": "MCD_IntWall",
+      "obj_b": "MCD_InteriorStructure",
+      "mat_b": "MCD_IntWall",
+      "dist_mm": 0.0,
+      "area_m2": 0.0065,
+      "uvz": [
+        18.11,
+        14.27,
+        3.45
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ExteriorShell",
+      "mat_a": "MCD_BrickEspresso",
+      "obj_b": "MCD_ExteriorShell",
+      "mat_b": "MCD_BrickEspresso",
+      "dist_mm": 0.0,
+      "area_m2": 0.0245,
+      "uvz": [
+        3.88,
+        -1.97,
+        4.62
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ExteriorShell",
+      "mat_a": "MCD_BrickEspresso",
+      "obj_b": "MCD_ExteriorShell",
+      "mat_b": "MCD_BrickEspresso",
+      "dist_mm": 0.0,
+      "area_m2": 0.0324,
+      "uvz": [
+        3.64,
+        -1.96,
+        4.62
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj_a": "MCD_ExteriorShell",
+      "mat_a": "MCD_BrickEspresso",
+      "obj_b": "MCD_ExteriorShell",
+      "mat_b": "MCD_BrickEspresso",
+      "dist_mm": 0.0,
+      "area_m2": 0.0455,
+      "uvz": [
+        3.54,
+        -1.84,
+        4.62
+      ],
+      "normal": [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 62,
+  "blocked_glazing_045m": [],
+  "lights_summary": [
+    {
+      "name": "LT_Counter_5",
+      "energy": 115.0,
+      "uvz": [
+        9.15,
+        5.6,
+        2.93
+      ]
+    },
+    {
+      "name": "LT_Counter_8",
+      "energy": 115.0,
+      "uvz": [
+        9.15,
+        8.2,
+        2.93
+      ]
+    },
+    {
+      "name": "LT_Counter_10",
+      "energy": 115.0,
+      "uvz": [
+        9.15,
+        10.8,
+        2.93
+      ]
+    },
+    {
+      "name": "LT_Din_SE1",
+      "energy": 120.0,
+      "uvz": [
+        2.2,
+        2.2,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_SE2",
+      "energy": 130.0,
+      "uvz": [
+        6.8,
+        -0.8,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_SE3",
+      "energy": 120.0,
+      "uvz": [
+        9.8,
+        1.2,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_SE4",
+      "energy": 120.0,
+      "uvz": [
+        13.2,
+        0.4,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_E1",
+      "energy": 130.0,
+      "uvz": [
+        17.8,
+        2.2,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_E2",
+      "energy": 130.0,
+      "uvz": [
+        17.8,
+        5.6,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_E3",
+      "energy": 135.0,
+      "uvz": [
+        18.2,
+        9.0,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_NE1",
+      "energy": 130.0,
+      "uvz": [
+        17.6,
+        12.4,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_Mid1",
+      "energy": 135.0,
+      "uvz": [
+        11.4,
+        7.6,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_Mid2",
+      "energy": 135.0,
+      "uvz": [
+        13.2,
+        10.6,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_Bev",
+      "energy": 130.0,
+      "uvz": [
+        10.4,
+        12.8,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Din_Banq",
+      "energy": 130.0,
+      "uvz": [
+        15.4,
+        5.2,
+        3.4
+      ]
+    },
+    {
+      "name": "LT_Kit_1",
+      "energy": 240.0,
+      "uvz": [
+        2.4,
+        6.8,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Kit_2",
+      "energy": 240.0,
+      "uvz": [
+        5.5,
+        6.8,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Kit_3",
+      "energy": 240.0,
+      "uvz": [
+        2.4,
+        12.2,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Kit_4",
+      "energy": 240.0,
+      "uvz": [
+        5.5,
+        11.4,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Kit_5",
+      "energy": 240.0,
+      "uvz": [
+        4.2,
+        15.6,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Bath_Women",
+      "energy": 180.0,
+      "uvz": [
+        13.98,
+        15.97,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Bath_Men",
+      "energy": 180.0,
+      "uvz": [
+        17.09,
+        15.97,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Cooler",
+      "energy": 180.0,
+      "uvz": [
+        3.8,
+        19.6,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_DryStorage",
+      "energy": 210.0,
+      "uvz": [
+        9.85,
+        16.0,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Office",
+      "energy": 200.0,
+      "uvz": [
+        9.9,
+        19.6,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_Crew",
+      "energy": 180.0,
+      "uvz": [
+        14.0,
+        19.6,
+        3.39
+      ]
+    },
+    {
+      "name": "LT_ServiceVest",
+      "energy": 110.0,
+      "uvz": [
+        19.4,
+        16.3,
+        3.4
+      ]
+    }
+  ]
+}
