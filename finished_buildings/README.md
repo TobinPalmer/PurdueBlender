@@ -69,3 +69,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Ernest C. Young Hall (YONG, 155 S. Grant St.) | `massing_young_hall_yong_cae1b95` | `revision_r02` | 8 |
 | Sigma Kappa Sorority (Phi Chapter, 427 N. Russell St.) | `massing_house_301840869_1b80ace` | `revision_r03` | 8 |
 | Latino Cultural Center at Purdue (LCC, 426 Waldron St.) | `massing_latino_cultural_center_lcc_9cc71b3` | `revision_r02` | 8 |
+| Veterinary Medicine Isolation Facility (VMIF, 625 Harrison St.) | `massing_veterinary_medicine_isolation_facility_66d1305` | `revision_r03` | 8 |
