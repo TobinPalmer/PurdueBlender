@@ -1,0 +1,42 @@
+{
+  "asset_id": "massing_shealy_frances_m_residence_hall_a210e50",
+  "sha256": "2beb0b64a1d0f7b3062120aa4c81e1b422c21b602fc2ba4d408c417072b7edb0",
+  "scene": "Building_massing_shealy_frances_m_residence_hall_a210e50",
+  "collection": "Asset_massing_shealy_frances_m_residence_hall_a210e50",
+  "root": "AssetRoot_massing_shealy_frances_m_residence_hall_a210e50",
+  "object_count": 71,
+  "mesh_count": 9,
+  "total_verts": 214164,
+  "total_polys": 54537,
+  "light_count": 61,
+  "bad_visible_lights": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": [
+    "SHLY_Art_Tex",
+    "SHLY_LionShield_Tex",
+    "SHLY_Mosaic_Tex",
+    "SHLY_Plaque_Tex",
+    "SHLY_Rug_Tex",
+    "SHLY_TunnelSign_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_min": [
+    -629.0945,
+    -171.2023,
+    -2.57
+  ],
+  "bounds_max": [
+    -561.4673,
+    -128.1758,
+    19.55
+  ],
+  "coplanar_diff_mat_count": 0,
+  "coplanar_same_mat_count": 0,
+  "coplanar_diff_samples": [],
+  "coplanar_same_samples": [],
+  "glass_pane_count": 440,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
