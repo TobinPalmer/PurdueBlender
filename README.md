@@ -639,7 +639,7 @@ Every site module is graded from its exact saved `.blend` using **at least 1 top
 <!-- site-realism-table:start -->
 | Wave | Module ID | Target Asset Path | Scope / Bounds (`X`, `Y` in campus m) | Target | Status |
 | --- | --- | --- | --- | ---: | --- |
-| Wave 0 | `env_data_pack` | `research/campus_environment/` | Full campus OSM, Purdue Arboretum (~4k+ plants), building clearance mask, LiDAR & Street View refs | 10.0/10 | Pending |
+| Wave 0 | `env_data_pack` | `research/campus_environment/` | Full campus OSM, Purdue Arboretum (~4k+ plants), building clearance mask, LiDAR & Street View refs | 10.0/10 | **[10.0/10 (r02)](audit/site/env_data_pack/review_r02/result.json)** · [Gallery](finished_site/env_data_pack/) |
 | Wave 0 | `lib_foliage` | `modular/site/libraries/campus_foliage_library.blend` | Multi-species LOD0/LOD1/LOD2 Purdue trees, shrubs, bioswale grasses, mulch rings & grates | 10.0/10 | Pending |
 | Wave 0 | `lib_materials` | `modular/site/libraries/campus_materials_library.blend` | Calibrated meter-scaled asphalt, markings, concrete, red brick pavers, Bedford limestone, turf, water | 10.0/10 | Pending |
 | Wave 0 | `lib_props` | `modular/site/libraries/campus_props_library.blend` | Purdue acorn lampposts, LEDs, benches, seatwalls, bollards, racks, blue lights, signals, bus shelters | 10.0/10 | Pending |

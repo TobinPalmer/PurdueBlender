@@ -1,0 +1,63 @@
+{
+  "module_id": "env_data_pack",
+  "revision": "r02",
+  "asset_path": "research/campus_environment/",
+  "asset_sha256": {
+    "research/campus_environment/osm_campus_full.json": "eb93c22b49c626aec419a0790b778383ba80bbe153c0f479ac668e713a60e645",
+    "research/campus_environment/arboretum_plants_full.json": "df24743e48abcc0f8009931987a5380ffc4be0dd450f533b8e58d537a6514952",
+    "research/campus_environment/building_footprints_mask.json": "542a44806cbf47fbcfd89438bac618d1487500464367495d45a70cd3f247e0f8",
+    "research/campus_environment/road_intersections.json": "e6c589924b02596da063d2f9241f95d16fc9adb7c329616f0d14bd50f0633b19",
+    "research/campus_environment/README.md": "af60b5fdab3a1bbb56e992482de60b5b18433a28e9c8bc51e946c5f84006182b",
+    "scripts/site_tools/verify_site_module.py": "34295c97fbedc15049cde50873e44efe3bc822c318f1131f1f847b6f2c222002",
+    "audit/site/env_data_pack/campus_coverage_diagnostic_map.png": "f8ce35d020b33c7526cead5a1ca2fc0dec0c7d002a7d41d849f64ea60036da8b",
+    "audit/site/env_data_pack/hero_core_diagnostic_map.png": "dc6c81a7afce1363408a0f068a18ef72339b060fb4653a2879a4c3dc541d2d5b"
+  },
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T16:23:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_arboretum_alignment_and_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Verified exact CRS projection (0 projection errors across 9,406 Arboretum plants), exact half-open precinct tagging (0 errors), 7,944 unique OSM ways with 0 invalid coords, Wabash River rel 1603405 & Eng Fountain way 283274215 present, 836 active buildings (533 in campus bbox, 98.6% exact GIS/OSM polygons, origin-0 AABB artifacts stripped, Football Performance Complex resolved north of Ross-Ade)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "100% mutually exclusive way_ids across all 5 Wave 1 corridors (0 overlap, 0 missing out of 1,506 road ways), 991 intersections, 160 major arterial seams, 6 roundabouts, 10 Purdue cross-section profiles with clear primary_owner_corridor and stop_bar_offset_m stitching protocol."
+    },
+    "vegetation_botanical_coverage_and_mapping": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "9,406 live Purdue Arboretum plants + 2,599 mass-planting beds in campus bounds; 100% mapped to lib_foliage families with explicit measured vs estimated dimension flags."
+    },
+    "infrastructure_and_reference_documentation": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Complete data dictionary, CRS, 2018 Tippecanoe County QL2 LiDAR notes, and 12-precinct reference guide cross-referencing street_view_pavement_audit.md; all corridor counts in README Section 3.4 now match road_intersections.json to the exact integer."
+    },
+    "verifier_tool_calibration_and_robustness": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "verify_site_module.py runs cleanly in Blender 5.3 with zero DeprecationWarnings across all module types, enforces Z=0 building-pad lock on all continuous terrain surfaces including sloped hills (Slayter Hill / State St Hill), and catches real building clipping and LOD violations accurately."
+    },
+    "diagnostic_visual_clarity_and_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Full-campus (8.33 km^2) and Tier 1 hero-core diagnostic PNGs are publication-grade, accurately aligned to real Purdue West Lafayette geography, and curated into finished_site/env_data_pack/."
+    }
+  },
+  "findings": [
+    "All r01 findings resolved cleanly in r02 and independently re-verified in Blender 5.3 headless."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "schema_and_crs_integrity": true,
+    "full_campus_coverage": true,
+    "corridor_mutual_exclusivity": true,
+    "headless_blender_53_verifier_runs": true,
+    "docs_and_verifier_zero_blemish": true
+  },
+  "accepted": true
+}

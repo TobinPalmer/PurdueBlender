@@ -1,0 +1,253 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:22:17Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\campus_site.blend",
+  "asset_sha256": "1b498744fa2e5512d9ccd924b9e4d59e16062caf219519c1bc7a63fadc236322",
+  "file_size_bytes": 1627926,
+  "blender_version": "5.3.0",
+  "module_type": "terrain",
+  "precinct_id": null,
+  "passed": false,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": false,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 1,
+    "objects_total": 287,
+    "materials_total": 26,
+    "libraries": [],
+    "images": {
+      "packed": 0,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 4,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 25,
+      "sample_mesh_violations": [
+        {
+          "object": "Fountain_Perimeter_Bench_90",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "Fountain_Perimeter_Bench_135",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "EngFountain_Teak_Bench_Seat_90",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "EngFountain_Teak_Bench_Seat_135",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        }
+      ],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": [
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -900.0,
+            -531.429,
+            1.125
+          ],
+          "building_id": "birck_nanotechnology_center"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            800.0,
+            -434.286,
+            -2.0
+          ],
+          "building_id": "massing_marwood_cooperative_fid827"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -1100.0,
+            -240.0,
+            1.875
+          ],
+          "building_id": "benjamin_harrison_hall"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -1100.0,
+            -142.857,
+            1.875
+          ],
+          "building_id": "south_hall"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -800.0,
+            -142.857,
+            0.75
+          ],
+          "building_id": "massing_meredith_hall_4bb4188"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -1100.0,
+            -45.714,
+            1.875
+          ],
+          "building_id": "massing_hillenbrand_hall_a71e418"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -800.0,
+            -45.714,
+            0.75
+          ],
+          "building_id": "massing_smalley_center_1902608"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -800.0,
+            51.429,
+            0.75
+          ],
+          "building_id": "morgan_j_burke_boilermaker_aquatic_center"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -900.0,
+            148.571,
+            1.125
+          ],
+          "building_id": "massing_turf_recreation_exercise_center_9622f45"
+        },
+        {
+          "object": "Purdue_Terrain_Ground",
+          "xyz_m": [
+            -700.0,
+            148.571,
+            0.375
+          ],
+          "building_id": "massing_france_a_c_rdova_recreational_sports_center_ae69df0"
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "xyz_m": [
+            412.236,
+            -642.411,
+            0.05
+          ],
+          "building_id": "massing_house_970455229_ac730ab"
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "xyz_m": [
+            331.353,
+            -474.349,
+            0.05
+          ],
+          "building_id": "massing_wood_street_garage_pgw_2fa056e"
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "xyz_m": [
+            269.144,
+            -273.639,
+            0.05
+          ],
+          "building_id": "massing_union_club_hotel_0d22460"
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "xyz_m": [
+            275.543,
+            -273.521,
+            0.05
+          ],
+          "building_id": "massing_union_club_hotel_0d22460"
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "xyz_m": [
+            175.53,
+            -528.84,
+            0.05
+          ],
+          "building_id": "massing_hawkins_hall_282335f"
+        }
+      ]
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": -14.0,
+        "max_z_m": 13.2,
+        "checked_objects": 190
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 0,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 190,
+      "static_total_faces": 48292,
+      "static_total_verts": 97226,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": [
+    "4 mesh object(s) clip inside building footprints.",
+    "25 terrain vertices violate Z=0 building-pad lock."
+  ]
+}
