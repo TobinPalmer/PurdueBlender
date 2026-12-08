@@ -243,11 +243,12 @@ VIEWS = {
     'i_ne_vestibule': dict(cam=(-1.5, 10.5, 1.6), tgt=(5.8, 15.5, 2.2), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_stair_1s04': dict(cam=(-5.5, -4.5, 1.7), tgt=(0.0, 0.5, 0.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
     'i_sw_vestibules': dict(cam=(0.0, -6.0, 1.6), tgt=(0.0, -D, 2.0), lens=18, sun=SW_SUN, exp=0.8, interior=True),
-    # r03: ECE2019_BROWN refit (cache r03/work/solve_brown_cam.py): wall X'' 7.20 from Y' +1.24 (x 225/1500) to -6.25
-    # (x 1285), depth ratio 1.2425 -> camera (-1.0, -5.0), yaw +14.5 deg, f 1250 px of 1500 (30 mm), pitch -3.4 deg.
-    # Estimate (one of a family of fits along the 1S04 SW end; r02 used cam (-3, -5) -> (7.42, -9.5), 24 mm).
-    'm_ECE2019_BROWN': dict(cam=(-1.0, -5.0, 1.6), tgt=(8.68, -2.50, 1.0), lens=30.0, aspect=0.665, sun=SW_SUN, exp=1.0,
-                            interior=True),
+    # r04: ECE2019_BROWN camera from RESEARCH ANSWER 9 (research commit 4ecddcc9): EXIF-calibrated fit (Nikon D4S, 38 mm,
+    # f 1587.7 px at 1500x998): camera (-3.15, -5.42, 1.50), yaw +14.90 deg from +X'' toward +Y', pitch +0.67 deg;
+    # target 10 m along the view axis.  Check: the Brown wall ends (Y' +1.36 / -6.11 at X'' 7.22) project to x 225.6 /
+    # 1287.6 of 1500.  (r03 used an uncalibrated refit: cam (-1.0, -5.0, 1.6) -> (8.68, -2.50, 1.0), 30 mm.)
+    'm_ECE2019_BROWN': dict(cam=(-3.15, -5.42, 1.50), tgt=(6.514, -2.849, 1.617), lens=38.0, aspect=0.665, sun=SW_SUN,
+                            exp=1.0, interior=True),
     # r03 (RA4-RA8 answers, 513de6a3 / c8130e34; layouts are estimates): Brown wall lettering, Starbucks, recess and
     # elevator lobby, NE passage, 2F upper elevator lobby, 3F corridor jog, core stair section
     'i_brown_r03': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.22, -2.98, 2.4), lens=22, sun=SW_SUN, exp=1.0, interior=True),
