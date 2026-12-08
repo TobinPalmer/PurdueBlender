@@ -1,0 +1,229 @@
+{
+  "building_id": "massing_harrison_street_parking_garage_823c7d2",
+  "building_name": "Harrison Street Parking Garage (PGH, 719 Clinic Dr., R147)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+  "asset_sha256": "3ed423d1bdb3c6e12d8f44889a096509f7c1a307167450119eb42bac1681ec8e",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T22:28:00Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_01_south_harrison_center.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_05_west_clinic_entry_mid.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_06_nw_clinic_chamfer_tower.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_07_north_clinic_center.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_02_south_harrison_facade.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_04_west_clinic_entry_portal.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_05_nw_chamfer_tower_hero.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_06_north_clinic_4lane_portal.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_08_east_lyles_core_close.png"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_02_sw_corner_harrison_clinic.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_03_se_corner_harrison_lyles.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_06_nw_clinic_chamfer_tower.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_01_sw_hero_harrison_clinic.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_03_se_lyles_porter_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_05_nw_chamfer_tower_hero.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_08_east_lyles_core_close.png"
+      ],
+      "deductions": []
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/esri_z19_gis_overlay_pgh.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_09_sw_aerial_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_10_ne_aerial_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_11_roof_deck_ramp_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_12_roof_aerial_ortho.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_01_south_harrison_center.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_07_north_clinic_center.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_01_sw_hero_harrison_clinic.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_02_south_harrison_facade.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_06_north_clinic_4lane_portal.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_08_east_lyles_core_close.png"
+      ],
+      "deductions": []
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_01_sw_hero_harrison_clinic.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_03_se_lyles_porter_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_07_ne_corner_east_facade.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_09_sw_aerial_oblique.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_10_ne_aerial_oblique.png"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_05_b1_subterranean_deck.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_06_l2_center_sloped_ramp.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_07_l3_west_drive_aisle.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_08_sw_glazed_stairwell.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_09_l4_north_cross_aisle.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_00_b1_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_01_l1_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_02_l3_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_03_l5_roof_plan.png"
+      ],
+      "deductions": []
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/esri_z19_gis_overlay_pgh.jpg",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_01_l1_west_entry_gates.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_02_l1_ev_charging_clinical.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_00_b1_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_01_l1_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_02_l3_cutaway.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_03_l5_roof_plan.png"
+      ],
+      "deductions": []
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_02_l1_ev_charging_clinical.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_03_l1_east_lyles_elevator_lobby.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_04_l1_nw_chamfer_lobby_stair.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_08_sw_glazed_stairwell.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_10_l5_roof_elevator_vestibule.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/probes/int_p04_l5_east_vestibule_entry.png"
+      ],
+      "deductions": []
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_01_l1_west_entry_gates.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_03_l1_east_lyles_elevator_lobby.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_04_l1_nw_chamfer_lobby_stair.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_05_b1_subterranean_deck.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_06_l2_center_sloped_ramp.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_08_sw_glazed_stairwell.png",
+        "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_10_l5_roof_elevator_vestibule.png"
+      ],
+      "deductions": []
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/fresh_open_check.json",
+    "sha256_verified_on_disk": "3ed423d1bdb3c6e12d8f44889a096509f7c1a307167450119eb42bac1681ec8e",
+    "object_count": 159,
+    "mesh_objects": 70,
+    "light_objects": 88,
+    "total_vertices": 159940,
+    "total_polygons": 46249,
+    "stray_objects": 0,
+    "cameras_in_saved_file": 0,
+    "fonts_in_saved_file": 0,
+    "bad_visible_lights": 0,
+    "packed_images_count": 10,
+    "unpacked_images_count": 0,
+    "external_libraries": 0,
+    "sat_5mm_diff_count": 0,
+    "sat_5mm_same_count": 0,
+    "sat_6mm_diff_count": 0,
+    "sat_6mm_same_count": 0,
+    "glazing_panes_checked": 235,
+    "blocked_glazing_count": 0
+  },
+  "reviewed_views": [
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/esri_z19_gis_overlay_pgh.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_01_south_harrison_center.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_02_sw_corner_harrison_clinic.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_03_se_corner_harrison_lyles.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_05_west_clinic_entry_mid.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_06_nw_clinic_chamfer_tower.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_07_north_clinic_center.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/sources/sv_08_ne_clinic_east_drive.jpg",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_01_sw_hero_harrison_clinic.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_02_south_harrison_facade.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_03_se_lyles_porter_oblique.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_04_west_clinic_entry_portal.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_05_nw_chamfer_tower_hero.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_06_north_clinic_4lane_portal.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_07_ne_corner_east_facade.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_08_east_lyles_core_close.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_09_sw_aerial_oblique.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_10_ne_aerial_oblique.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_11_roof_deck_ramp_oblique.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_12_roof_aerial_ortho.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_01_l1_west_entry_gates.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_02_l1_ev_charging_clinical.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_03_l1_east_lyles_elevator_lobby.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_04_l1_nw_chamfer_lobby_stair.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_05_b1_subterranean_deck.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_06_l2_center_sloped_ramp.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_07_l3_west_drive_aisle.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_08_sw_glazed_stairwell.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_09_l4_north_cross_aisle.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_10_l5_roof_elevator_vestibule.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_00_b1_cutaway.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_01_l1_cutaway.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_02_l3_cutaway.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_03_l5_roof_plan.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/probes/int_p04_l5_east_vestibule_entry.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking: Subterranean B1 mechanical wall finishes and exact EV stall count are derived from Purdue Parking Operations & WGI structural specifications rather than interior street-level photography."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": true,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "curated_gallery": [
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_01_sw_hero_harrison_clinic.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_04_west_clinic_entry_portal.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_05_nw_chamfer_tower_hero.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_08_east_lyles_core_close.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_09_sw_aerial_oblique.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders/ext_12_roof_aerial_ortho.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_02_l1_ev_charging_clinical.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_03_l1_east_lyles_elevator_lobby.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_08_sw_glazed_stairwell.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/int_10_l5_roof_elevator_vestibule.png",
+    "audit/massing_harrison_street_parking_garage_823c7d2/second_pass/r02/renders_interior/plan_01_l1_cutaway.png"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}
