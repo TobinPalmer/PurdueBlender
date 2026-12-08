@@ -1,0 +1,193 @@
+{
+  "building_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "asset_sha256": "e56ac6f48e21c8e50651a2567af90d8f7c7ca3561f24bb242c9817c4bdcc93e1",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T12:14:00Z",
+  "score": 8.7,
+  "exterior_score": 8.8,
+  "interior_score": 8.6,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 8.3,
+    "exterior_facade_fenestration_and_details": 8.5,
+    "exterior_materials_and_neutral_daylight": 9.5,
+    "interior_spatial_completeness_and_enclosure": 8.8,
+    "interior_architectural_detail_and_furnishings": 7.4,
+    "interior_native_lighting_and_ceilings": 9.6,
+    "technical_gates_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 38,
+      "meshes": 8,
+      "lights": 29,
+      "cameras": 0,
+      "stray_objects": 0,
+      "verts": 24164,
+      "faces": 17977,
+      "materials": 49,
+      "packed_images": 4,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "cross_obj_same_mat_sat_overlaps_4mm": 0,
+      "cross_obj_same_mat_sat_overlaps_6mm": 0,
+      "interior_protrusion_count": 0,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 186
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_elev_north.png",
+    "revision_r01/renders_exterior/ext_elev_south.png",
+    "revision_r01/renders_exterior/ext_elev_east.png",
+    "revision_r01/renders_exterior/ext_elev_west.png",
+    "revision_r01/renders_exterior/ext_hero_nw.png",
+    "revision_r01/renders_exterior/ext_hero_ne.png",
+    "revision_r01/renders_exterior/ext_hero_sw.png",
+    "revision_r01/renders_exterior/ext_hero_se.png",
+    "revision_r01/renders_exterior/ext_closeup_staff_entry.png",
+    "revision_r01/renders_exterior/ext_closeup_receiving_bay.png",
+    "revision_r01/renders_exterior/ext_roof_ortho.png",
+    "revision_r01/renders_interior/int_00_cutaway_plan.png",
+    "revision_r01/renders_interior/int_01_corridor_stalls.png",
+    "revision_r01/renders_interior/int_02_equine_stall.png",
+    "revision_r01/renders_interior/int_03_cattle_stall.png",
+    "revision_r01/renders_interior/int_04_treatment_exam.png",
+    "revision_r01/renders_interior/int_05_sterilization_autoclave.png",
+    "revision_r01/renders_interior/int_06a_staff_airlock.png",
+    "revision_r01/renders_interior/int_06b_ada_restroom.png",
+    "revision_r01/renders_interior/int_07_clinician_office.png",
+    "revision_r01/renders_interior/int_08_hepa_mechanical.png",
+    "review_r01/renders/ext_01_nw_hero_neutral.png",
+    "review_r01/renders/ext_02_se_hero_neutral.png",
+    "review_r01/renders/ext_03_staff_entry_and_signage.png",
+    "review_r01/renders/ext_04_west_receiving_bay_closeup.png",
+    "review_r01/renders/ext_05_roof_mansard_reentrant_and_hvac.png",
+    "review_r01/renders/ext_06_reentrant_corner_closeup.png",
+    "review_r01/renders/int_01_corridor_east_stalls.png",
+    "review_r01/renders/int_02_equine_stall_closeup.png",
+    "review_r01/renders/int_02b_equine_stall_fixtures.png",
+    "review_r01/renders/int_03_cattle_stall_chute.png",
+    "review_r01/renders/int_04_treatment_exam_room.png",
+    "review_r01/renders/int_05_sterilization_autoclave.png",
+    "review_r01/renders/int_06_feed_bedding_storage.png",
+    "review_r01/renders/int_07_laundry_decon_utility.png",
+    "review_r01/renders/int_08_staff_airlock_gowning.png",
+    "review_r01/renders/int_09_ada_restroom_shower.png",
+    "review_r01/renders/int_10_clinician_office_cctv.png",
+    "review_r01/renders/int_11_hepa_mechanical_plant.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Roof re-entrant parapet junctions & rooftop HEPA duct chase",
+      "views": [
+        "review_r01/renders/ext_05_roof_mansard_reentrant_and_hvac.png",
+        "review_r01/renders/ext_06_reentrant_corner_closeup.png",
+        "revision_r01/renders_exterior/ext_roof_ortho.png"
+      ],
+      "description": "At all four re-entrant corners where the East/West standing-seam metal mansard meets the North and South wing parapet walls, the dark-bronze parapet coping stops ~0.40-0.45 m short of the mansard, leaving raw uncapped CMU masonry tops exposed to the sky, and creating a dark open triangular notch/gap at the NW mansard-to-parapet junction. Additionally, both the East and West longitudinal galvanized rooftop duct runs terminate abruptly in mid-air ~0.20-0.30 m short of (and slightly offset in V from) the central rooftop HEPA AHU box instead of connecting cleanly into its plenum.",
+      "action": "Extend the dark-bronze parapet coping continuously to cleanly terminate/flash against the standing-seam mansard at all 4 re-entrant corners, close the open triangular mansard end-cap/return at the NW/NE/SW/SE junctions, and extend/align both the East and West rooftop duct runs (with sheet-metal transition collars/flanges) directly into the central rooftop HEPA AHU plenum with zero air gaps."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "moderate",
+      "area": "North bio-security staff entrance stoop alignment",
+      "views": [
+        "review_r01/renders/ext_03_staff_entry_and_signage.png",
+        "revision_r01/renders_exterior/ext_closeup_staff_entry.png"
+      ],
+      "description": "The concrete entrance stoop at the North staff vestibule is visibly shifted ~0.35-0.40 m west relative to the glazed entry door+sidelight frame, overhead canopy, and flanking wall sconces (extending barely ~0.15 m past the east jamb vs ~0.80 m past the west jamb).",
+      "action": "Re-center the North staff entrance concrete stoop symmetrically on the entry doorway + sidelight centerline (matching the overhead canopy and sconce symmetry) with a crisp subtle chamfered edge/threshold."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "moderate",
+      "area": "West large-animal receiving bay overhead door seams & apron ramp",
+      "views": [
+        "review_r01/renders/ext_04_west_receiving_bay_closeup.png",
+        "revision_r01/renders_exterior/ext_closeup_receiving_bay.png"
+      ],
+      "description": "The closed West receiving bay sectional overhead door exhibits bright white horizontal slits/gaps between door panels (especially above and below the vision lite row) where bright interior light leaks straight through the panel joints. Furthermore, the concrete loading pad is a flat ~15 cm raised vertical curb slab with no sloped ramp transition to Z = 0.00 (contradicting large-animal unloading functionality and the dossier's 'concrete loading apron ramp grading to Z = 0.00').",
+      "action": "Close all horizontal gaps between the sectional overhead door panels with continuous dark weatherstripped panel-joint reveal strips (so light passes ONLY through the framed glass vision lites), and grade the front/west edge of the concrete receiving apron smoothly as a sloped ramp down to Z = 0.00."
+    },
+    {
+      "id": "INT-1",
+      "severity": "major",
+      "area": "ADA Restroom floating disconnected toilet tank",
+      "views": [
+        "review_r01/renders/int_09_ada_restroom_shower.png",
+        "revision_r01/renders_interior/int_06b_ada_restroom.png"
+      ],
+      "description": "In the Staff Shower & ADA Restroom, the rectangular porcelain toilet tank floats detached behind/above the tapered round toilet bowl with a blatant ~10-15 cm vertical/horizontal air gap between the tank underside and the bowl rear deck, and the bowl lacks a sculpted rim/seat and integral rear deck connecting to the tank.",
+      "action": "Rebuild the ADA toilet as a properly joined two-piece (or commercial flushometer) fixture where the rear porcelain bowl deck seats cleanly underneath and supports the tank with zero air gap, adding a sculpted seat/lid ring, pedestal foot, and flush handle."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "Placeholder geometry in Feed/Bedding Storage & Bio-Security Laundry rooms",
+      "views": [
+        "review_r01/renders/int_06_feed_bedding_storage.png",
+        "review_r01/renders/int_07_laundry_decon_utility.png"
+      ],
+      "description": "Neither West-wing utility room was rendered by the builder in revision_r01, and independent probes reveal glaring primitive placeholders: (1) In Feed & Bedding Storage, the 'equine muck cart / wheelbarrow' is a solid light-blue cube balanced on top of a giant dark-grey horizontal cylinder with zero handles, legs, wheels, or recessed tub cavity, and the hay bales/bedding bags are uniform sharp-edged cubes. (2) In Bio-Security Laundry & Decontamination Utility, the 'biohazard linen hampers' are two completely solid featureless pink/salmon blocks (no open top/lid/frame/wheels) and the folding counter is a single bare un-detailed white box.",
+      "action": "Replace the cube-on-drum muck cart with a recognizable wheeled equine muck cart / wheelbarrow (sloped hollowed tub with rim, tubular push handles, two spoked/rubber wheels on an axle, and rear stand legs) and add twine bands/slumped bag detail to hay bales and shavings bags. In the Laundry room, replace the solid pink blocks with proper wheeled tubular-frame biohazard linen hampers with recessed bags/hinged lids, add lower cabinet doors/drawers and folded towel/gown stacks on the counter, ensure commercial front-loading stainless washer-extractor & dryer doors/control panels face cleanly into the room, and include dedicated renders of BOTH rooms in revision_r02."
+    },
+    {
+      "id": "INT-3",
+      "severity": "moderate",
+      "area": "Raw uncased West-wing interior doorway cutouts & Treatment/Sterilization fixture polish",
+      "views": [
+        "review_r01/renders/int_04_treatment_exam_room.png",
+        "review_r01/renders/int_05_sterilization_autoclave.png",
+        "review_r01/renders/int_06_feed_bedding_storage.png"
+      ],
+      "description": "The wide corridor opening into Treatment/Exam Room, the interior doorway between Treatment/Exam and Sterilization/Autoclave, and the corridor opening into Feed/Bedding Storage are raw uncased cutouts in the CMU walls with zero hollow-metal jamb frames, headers, or doors. In Treatment/Exam, the rear vertical posts of the equine exam stocks end abruptly as open tubes in mid-air with no top cross-bar or domed caps. In Sterilization, the yellow flammable/chemical cabinet has a thick 3D salmon slab spanning across both doors (blocking the door seam), and the autoclave reads as two plain stacked cubes with a flat disc.",
+      "action": "Add brushed stainless / dark hollow-metal door frames, jambs, headers (and doors/double swinging biosecurity doors where appropriate) to the Treatment/Exam, Sterilization, and Feed Storage openings. Cap or connect the exam-stock rear vertical posts with a clean overhead tubular cross-bar/domed caps. Refine the autoclave with recessed chamber bezel, locking handwheel spokes, pressure gauges, and stainless stand legs, and make the chemical cabinet hazard label flush on individual doors without bridging across the center seam."
+    },
+    {
+      "id": "INT-4",
+      "severity": "minor",
+      "area": "Equine stall fixture hollows, Clinician office ergonomics, & Mechanical floor seam",
+      "views": [
+        "review_r01/renders/int_02b_equine_stall_fixtures.png",
+        "review_r01/renders/int_10_clinician_office_cctv.png",
+        "review_r01/renders/int_11_hepa_mechanical_plant.png",
+        "revision_r01/renders_interior/int_08_hepa_mechanical.png"
+      ],
+      "description": "(1) Equine stall automatic waterers and corner grain troughs under the hay racks are solid closed flat-topped grey blocks with no recessed water bowl or feed trough cavity, and stalls lack visible negative-pressure exhaust duct grilles/hoods near the ceiling. (2) Clinician Office chair uses sharp flat rectangular slabs for seat/backrest and the bookcase sits tight in the NW corner facing the desk side. (3) The HEPA Mechanical Plant shows a visible two-tone floor material boundary across the middle aisle (VM_MechFloor vs VM_EpoxyFloor), and the interior face of exterior intake louvers renders as flat dark rectangles.",
+      "action": "Carve recessed stainless bowl/trough cavities into the stall automatic waterers and corner grain troughs and add ceiling/high-wall negative-pressure exhaust grilles in all 8 stalls. Contour the clinician office chair seat/backrest slightly and orient the bookcase cleanly along the west/north wall with unobstructed shelf access. Make the mechanical room floor finish uniform throughout the mechanical room boundary (with clean floor trench drain grates) and add louver blades/plenum frame on the interior face of the mechanical louvers."
+    }
+  ],
+  "uncertainties": [
+    "No contemporary ground-level exterior street-view photograph of VMIF was available in the sources archive; exterior masonry colors (buff-tan split-face CMU over red-tan Purdue institutional brick wainscot) are calibrated conservatively to adjacent Lynn Hall / ADDL veterinary complex architecture and the Esri level-19 aerial roof plan."
+  ],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_interior_protrusions": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
