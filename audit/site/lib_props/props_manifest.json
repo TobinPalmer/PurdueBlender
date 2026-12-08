@@ -1,0 +1,807 @@
+{
+  "blend_path": "modular/site/libraries/campus_props_library.blend",
+  "blender_version": "5.3.0",
+  "prop_count": 23,
+  "packed_images": [
+    "Tex_BlueLight_EmergencyColumn",
+    "Tex_CityBus_Header",
+    "Tex_CityBus_RouteMap",
+    "Tex_PedSignal_Display",
+    "Tex_Plaque_Recycle",
+    "Tex_Plaque_Trash",
+    "Tex_Purdue_Wayfinding_Map",
+    "Tex_Sign_ALLWAY",
+    "Tex_Sign_Arrow_W16_7P",
+    "Tex_Sign_BLADE_MITCH",
+    "Tex_Sign_BLADE_THIRD",
+    "Tex_Sign_BLADE_UNIV",
+    "Tex_Sign_Crosswalk_W11_2",
+    "Tex_Sign_STOP"
+  ],
+  "unpacked_images": [],
+  "props": [
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Single",
+      "group": "Lighting",
+      "faces": 916,
+      "verts": 1134,
+      "min_xyz": [
+        -0.356,
+        -0.206,
+        0.0
+      ],
+      "max_xyz": [
+        0.356,
+        0.206,
+        4.055
+      ],
+      "dims_m": [
+        0.712,
+        0.412,
+        4.055
+      ],
+      "materials": [
+        "Mat_Purdue_CastIron_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Prismatic_Acorn_Glass",
+        "Mat_Warm_LED_Emitter"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Double",
+      "group": "Lighting",
+      "faces": 1605,
+      "verts": 1948,
+      "min_xyz": [
+        -0.7536,
+        -0.1936,
+        0.0
+      ],
+      "max_xyz": [
+        0.7536,
+        0.1936,
+        4.2237
+      ],
+      "dims_m": [
+        1.507,
+        0.387,
+        4.224
+      ],
+      "materials": [
+        "Mat_Purdue_CastIron_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Prismatic_Acorn_Glass",
+        "Mat_Warm_LED_Emitter"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Single",
+      "group": "Lighting",
+      "faces": 521,
+      "verts": 716,
+      "min_xyz": [
+        -0.395,
+        -0.18,
+        0.0
+      ],
+      "max_xyz": [
+        2.84,
+        0.18,
+        9.09
+      ],
+      "dims_m": [
+        3.235,
+        0.36,
+        9.09
+      ],
+      "materials": [
+        "Mat_Purdue_DarkBronze",
+        "Mat_Galvanized_Steel",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Neutral_LED_Emitter"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Double",
+      "group": "Lighting",
+      "faces": 681,
+      "verts": 916,
+      "min_xyz": [
+        -2.84,
+        -0.18,
+        0.0
+      ],
+      "max_xyz": [
+        2.84,
+        0.18,
+        9.09
+      ],
+      "dims_m": [
+        5.68,
+        0.36,
+        9.09
+      ],
+      "materials": [
+        "Mat_Purdue_DarkBronze",
+        "Mat_Galvanized_Steel",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Neutral_LED_Emitter"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Lamp_Pedestrian_Bollard",
+      "group": "Lighting",
+      "faces": 458,
+      "verts": 604,
+      "min_xyz": [
+        -0.095,
+        -0.095,
+        0.0
+      ],
+      "max_xyz": [
+        0.095,
+        0.095,
+        1.0
+      ],
+      "dims_m": [
+        0.19,
+        0.19,
+        1.0
+      ],
+      "materials": [
+        "Mat_Purdue_DarkBronze",
+        "Mat_Prismatic_Acorn_Glass",
+        "Mat_Warm_LED_Emitter",
+        "Mat_Stainless_Brushed"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Bench_Purdue_SteelSlat",
+      "group": "Seating_Edge",
+      "faces": 716,
+      "verts": 764,
+      "min_xyz": [
+        -0.915,
+        -0.3025,
+        0.0
+      ],
+      "max_xyz": [
+        0.915,
+        0.3156,
+        0.8484
+      ],
+      "dims_m": [
+        1.83,
+        0.618,
+        0.848
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Bench_Purdue_TeakLimestone",
+      "group": "Seating_Edge",
+      "faces": 406,
+      "verts": 392,
+      "min_xyz": [
+        -1.062,
+        -0.264,
+        0.0
+      ],
+      "max_xyz": [
+        1.062,
+        0.264,
+        0.6227
+      ],
+      "dims_m": [
+        2.124,
+        0.528,
+        0.623
+      ],
+      "materials": [
+        "Mat_Purdue_DarkBronze",
+        "Mat_Indiana_Limestone_Dressed",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Teak_Hardwood",
+        "Mat_Stainless_Brushed"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_2m",
+      "group": "Seating_Edge",
+      "faces": 494,
+      "verts": 520,
+      "min_xyz": [
+        -1.0,
+        -0.251,
+        0.0
+      ],
+      "max_xyz": [
+        1.004,
+        0.251,
+        0.513
+      ],
+      "dims_m": [
+        2.004,
+        0.502,
+        0.513
+      ],
+      "materials": [
+        "Mat_Indiana_Limestone_Dressed",
+        "Mat_Purdue_Brick_Seatwall",
+        "Mat_Curb_Concrete",
+        "Mat_Purdue_DarkBronze"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_Corner",
+      "group": "Seating_Edge",
+      "faces": 562,
+      "verts": 584,
+      "min_xyz": [
+        -0.249,
+        -0.249,
+        0.0
+      ],
+      "max_xyz": [
+        1.0,
+        1.0005,
+        0.513
+      ],
+      "dims_m": [
+        1.249,
+        1.249,
+        0.513
+      ],
+      "materials": [
+        "Mat_Indiana_Limestone_Dressed",
+        "Mat_Purdue_Brick_Seatwall",
+        "Mat_Curb_Concrete",
+        "Mat_Purdue_DarkBronze"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Bollard_Granite",
+      "group": "Seating_Edge",
+      "faces": 513,
+      "verts": 544,
+      "min_xyz": [
+        -0.146,
+        -0.146,
+        0.0
+      ],
+      "max_xyz": [
+        0.146,
+        0.146,
+        0.9
+      ],
+      "dims_m": [
+        0.292,
+        0.292,
+        0.9
+      ],
+      "materials": [
+        "Mat_Granite_Gray"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Bollard_BlackSteel",
+      "group": "Seating_Edge",
+      "faces": 415,
+      "verts": 520,
+      "min_xyz": [
+        -0.128,
+        -0.128,
+        0.0
+      ],
+      "max_xyz": [
+        0.128,
+        0.128,
+        0.92
+      ],
+      "dims_m": [
+        0.256,
+        0.256,
+        0.92
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_OldGold_Metal"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_BlueLight_EmergencyPhone",
+      "group": "Amenities_Transit",
+      "faces": 532,
+      "verts": 652,
+      "min_xyz": [
+        -0.18,
+        -0.1825,
+        0.0
+      ],
+      "max_xyz": [
+        0.18,
+        0.16,
+        2.86
+      ],
+      "dims_m": [
+        0.36,
+        0.343,
+        2.86
+      ],
+      "materials": [
+        "Mat_Curb_Concrete",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_BlueLight_EmergencyColumn",
+        "Mat_Purdue_DarkBronze",
+        "Mat_Emergency_Red",
+        "Mat_Neutral_LED_Emitter",
+        "Mat_BlueLight_Emitter",
+        "Mat_BlueLight_Beacon_Glass"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_TrashRecycling_Station",
+      "group": "Amenities_Transit",
+      "faces": 976,
+      "verts": 1300,
+      "min_xyz": [
+        -0.62,
+        -0.266,
+        0.0
+      ],
+      "max_xyz": [
+        0.62,
+        0.26,
+        1.058
+      ],
+      "dims_m": [
+        1.24,
+        0.526,
+        1.058
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_CatchBasin_DarkPit",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Plaque_Trash",
+        "Mat_Recycle_Blue_Metal",
+        "Mat_Plaque_Recycle"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_BikeRack_UShape",
+      "group": "Amenities_Transit",
+      "faces": 400,
+      "verts": 472,
+      "min_xyz": [
+        -0.42,
+        -0.07,
+        0.0
+      ],
+      "max_xyz": [
+        0.42,
+        0.07,
+        0.8669
+      ],
+      "dims_m": [
+        0.84,
+        0.14,
+        0.867
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_OldGold_Metal"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_BikeRack_Wave5",
+      "group": "Amenities_Transit",
+      "faces": 1200,
+      "verts": 1212,
+      "min_xyz": [
+        -0.93,
+        -0.27,
+        0.0
+      ],
+      "max_xyz": [
+        0.93,
+        0.27,
+        0.874
+      ],
+      "dims_m": [
+        1.86,
+        0.54,
+        0.874
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_CityBus_Shelter",
+      "group": "Amenities_Transit",
+      "faces": 1557,
+      "verts": 1644,
+      "min_xyz": [
+        -2.0,
+        -1.052,
+        0.0
+      ],
+      "max_xyz": [
+        2.0,
+        1.05,
+        2.6275
+      ],
+      "dims_m": [
+        4.0,
+        2.102,
+        2.627
+      ],
+      "materials": [
+        "Mat_Purdue_DarkBronze",
+        "Mat_Stainless_Brushed",
+        "Mat_Tempered_Safety_Glass",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_CityBus_RouteMap",
+        "Mat_Canopy_Polycarb",
+        "Mat_Warm_LED_Emitter",
+        "Mat_CityBus_Header",
+        "Mat_Purdue_Steel_Black"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Wayfinding_Monolith",
+      "group": "Amenities_Transit",
+      "faces": 664,
+      "verts": 720,
+      "min_xyz": [
+        -0.49,
+        -0.17,
+        0.0
+      ],
+      "max_xyz": [
+        0.49,
+        0.17,
+        2.478
+      ],
+      "dims_m": [
+        0.98,
+        0.34,
+        2.478
+      ],
+      "materials": [
+        "Mat_Indiana_Limestone_Dressed",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Purdue_DarkBronze",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Purdue_Wayfinding_Map",
+        "Mat_Warm_LED_Emitter"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_TrafficSignal_MastArm",
+      "group": "Roadway_Utility",
+      "faces": 828,
+      "verts": 1186,
+      "min_xyz": [
+        -0.58,
+        -0.515,
+        0.0
+      ],
+      "max_xyz": [
+        7.551,
+        0.26,
+        6.89
+      ],
+      "dims_m": [
+        8.131,
+        0.775,
+        6.89
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Galvanized_Steel",
+        "Mat_Safety_Yellow_Reflective",
+        "Mat_Signal_Lens_Red",
+        "Mat_Signal_Lens_Amber",
+        "Mat_Signal_Lens_Green",
+        "Mat_Sign_Blade_MitchDaniels",
+        "Mat_PedSignal_Display",
+        "Mat_Stainless_Brushed"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_Pedestrian_CrossingBeacon",
+      "group": "Roadway_Utility",
+      "faces": 615,
+      "verts": 680,
+      "min_xyz": [
+        -0.5155,
+        -0.1546,
+        0.0
+      ],
+      "max_xyz": [
+        0.5155,
+        0.1546,
+        3.3743
+      ],
+      "dims_m": [
+        1.031,
+        0.309,
+        3.374
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Galvanized_Steel",
+        "Mat_Sign_Crosswalk_W11_2",
+        "Mat_RRFB_Amber_Beacon",
+        "Mat_Stainless_Brushed",
+        "Mat_Sign_Arrow_W16_7P",
+        "Mat_Safety_Yellow_Reflective",
+        "Mat_Solar_PV_Panel"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_StopSign_Post",
+      "group": "Roadway_Utility",
+      "faces": 453,
+      "verts": 512,
+      "min_xyz": [
+        -0.38,
+        -0.09,
+        0.0
+      ],
+      "max_xyz": [
+        0.38,
+        0.09,
+        2.913
+      ],
+      "dims_m": [
+        0.76,
+        0.18,
+        2.913
+      ],
+      "materials": [
+        "Mat_Galvanized_Steel",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_Steel_Black",
+        "Mat_Sign_STOP",
+        "Mat_Sign_ALLWAY"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_StreetSign_Post",
+      "group": "Roadway_Utility",
+      "faces": 428,
+      "verts": 544,
+      "min_xyz": [
+        -0.4725,
+        -0.4325,
+        0.0
+      ],
+      "max_xyz": [
+        0.4725,
+        0.4325,
+        3.28
+      ],
+      "dims_m": [
+        0.945,
+        0.865,
+        3.28
+      ],
+      "materials": [
+        "Mat_Purdue_Steel_Black",
+        "Mat_Stainless_Brushed",
+        "Mat_Galvanized_Steel",
+        "Mat_Sign_Blade_University",
+        "Mat_Sign_Blade_ThirdSt"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_StormGrate_Curb",
+      "group": "Roadway_Utility",
+      "faces": 786,
+      "verts": 788,
+      "min_xyz": [
+        -0.51,
+        -0.36,
+        0.0
+      ],
+      "max_xyz": [
+        0.51,
+        0.37,
+        0.188
+      ],
+      "dims_m": [
+        1.02,
+        0.73,
+        0.188
+      ],
+      "materials": [
+        "Mat_CatchBasin_DarkPit",
+        "Mat_CastIron_Weathered_Grate",
+        "Mat_Curb_Concrete",
+        "Mat_Purdue_DarkBronze"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "Prop_FireHydrant_WL",
+      "group": "Roadway_Utility",
+      "faces": 772,
+      "verts": 1030,
+      "min_xyz": [
+        -0.224,
+        -0.243,
+        0.0
+      ],
+      "max_xyz": [
+        0.224,
+        0.16,
+        0.87
+      ],
+      "dims_m": [
+        0.448,
+        0.403,
+        0.87
+      ],
+      "materials": [
+        "Mat_Hydrant_SafetyYellow",
+        "Mat_Stainless_Brushed",
+        "Mat_Purdue_OldGold_Metal",
+        "Mat_Galvanized_Steel",
+        "Mat_Purdue_Steel_Black"
+      ],
+      "asset_marked": true,
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

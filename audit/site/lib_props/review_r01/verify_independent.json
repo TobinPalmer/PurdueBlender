@@ -1,0 +1,105 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:32:45Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\libraries\\campus_props_library.blend",
+  "asset_sha256": "c8671ba5b8317c5e5b5637f634afcd4a7a58eb932c8dc4f6d8da71d8037aa9a6",
+  "file_size_bytes": 1025043,
+  "blender_version": "5.3.0",
+  "module_type": "library_props",
+  "precinct_id": null,
+  "passed": true,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 26,
+    "objects_total": 51,
+    "materials_total": 44,
+    "libraries": [],
+    "images": {
+      "packed": 14,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": false,
+      "buildings_loaded": 0,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": 0.0,
+        "max_z_m": 9.09,
+        "checked_objects": 23
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 0,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 24,
+      "static_total_faces": 16499,
+      "static_total_verts": 19386,
+      "marked_collection_assets": 23,
+      "marked_material_assets": 0,
+      "asset_face_table": {
+        "Prop_Bench_Purdue_SteelSlat": 716,
+        "Prop_Bench_Purdue_TeakLimestone": 406,
+        "Prop_BikeRack_UShape": 400,
+        "Prop_BikeRack_Wave5": 1200,
+        "Prop_BlueLight_EmergencyPhone": 532,
+        "Prop_Bollard_BlackSteel": 415,
+        "Prop_Bollard_Granite": 513,
+        "Prop_CityBus_Shelter": 1557,
+        "Prop_FireHydrant_WL": 772,
+        "Prop_Lamp_Pedestrian_Bollard": 458,
+        "Prop_Lamp_PurdueAcorn_Double": 1605,
+        "Prop_Lamp_PurdueAcorn_Single": 916,
+        "Prop_Lamp_StreetLED_Double": 681,
+        "Prop_Lamp_StreetLED_Single": 521,
+        "Prop_Pedestrian_CrossingBeacon": 615,
+        "Prop_Seatwall_Limestone_2m": 494,
+        "Prop_Seatwall_Limestone_Corner": 562,
+        "Prop_StopSign_Post": 453,
+        "Prop_StormGrate_Curb": 786,
+        "Prop_StreetSign_Post": 428,
+        "Prop_TrafficSignal_MastArm": 828,
+        "Prop_TrashRecycling_Station": 976,
+        "Prop_Wayfinding_Monolith": 664
+      },
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

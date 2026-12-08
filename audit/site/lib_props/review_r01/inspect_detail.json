@@ -1,0 +1,1208 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\libraries\\campus_props_library.blend",
+  "blender_version": "5.3.0",
+  "libraries": [],
+  "collections_all": [
+    "Assets_Showcase_Grid",
+    "Prop_Bench_Purdue_SteelSlat",
+    "Prop_Bench_Purdue_TeakLimestone",
+    "Prop_BikeRack_UShape",
+    "Prop_BikeRack_Wave5",
+    "Prop_BlueLight_EmergencyPhone",
+    "Prop_Bollard_BlackSteel",
+    "Prop_Bollard_Granite",
+    "Prop_CityBus_Shelter",
+    "Prop_FireHydrant_WL",
+    "Prop_Lamp_Pedestrian_Bollard",
+    "Prop_Lamp_PurdueAcorn_Double",
+    "Prop_Lamp_PurdueAcorn_Single",
+    "Prop_Lamp_StreetLED_Double",
+    "Prop_Lamp_StreetLED_Single",
+    "Prop_Pedestrian_CrossingBeacon",
+    "Prop_Seatwall_Limestone_2m",
+    "Prop_Seatwall_Limestone_Corner",
+    "Prop_StopSign_Post",
+    "Prop_StormGrate_Curb",
+    "Prop_StreetSign_Post",
+    "Prop_TrafficSignal_MastArm",
+    "Prop_TrashRecycling_Station",
+    "Prop_Wayfinding_Monolith",
+    "Props_Asset_Sources",
+    "Showcase_Studio"
+  ],
+  "asset_collections": [
+    {
+      "name": "Prop_Bench_Purdue_SteelSlat",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 716,
+      "tris": 1364,
+      "verts": 764,
+      "min_xyz": [
+        -0.915,
+        -0.3025,
+        0.0
+      ],
+      "max_xyz": [
+        0.915,
+        0.3156,
+        0.84838
+      ],
+      "dims_m": [
+        1.83,
+        0.6181,
+        0.8484
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Bench_Purdue_TeakLimestone",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 406,
+      "tris": 708,
+      "verts": 392,
+      "min_xyz": [
+        -1.062,
+        -0.264,
+        0.0
+      ],
+      "max_xyz": [
+        1.062,
+        0.264,
+        0.62265
+      ],
+      "dims_m": [
+        2.124,
+        0.528,
+        0.6227
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_BikeRack_UShape",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 400,
+      "tris": 884,
+      "verts": 472,
+      "min_xyz": [
+        -0.42,
+        -0.07,
+        0.0
+      ],
+      "max_xyz": [
+        0.42,
+        0.07,
+        0.86694
+      ],
+      "dims_m": [
+        0.84,
+        0.14,
+        0.8669
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_BikeRack_Wave5",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 1200,
+      "tris": 2352,
+      "verts": 1212,
+      "min_xyz": [
+        -0.93,
+        -0.27,
+        0.0
+      ],
+      "max_xyz": [
+        0.93,
+        0.27,
+        0.874
+      ],
+      "dims_m": [
+        1.86,
+        0.54,
+        0.874
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_BlueLight_EmergencyPhone",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 532,
+      "tris": 1132,
+      "verts": 652,
+      "min_xyz": [
+        -0.18,
+        -0.1825,
+        0.0
+      ],
+      "max_xyz": [
+        0.18,
+        0.16,
+        2.86
+      ],
+      "dims_m": [
+        0.36,
+        0.3425,
+        2.86
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Bollard_BlackSteel",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 415,
+      "tris": 898,
+      "verts": 520,
+      "min_xyz": [
+        -0.128,
+        -0.128,
+        0.0
+      ],
+      "max_xyz": [
+        0.128,
+        0.128,
+        0.92
+      ],
+      "dims_m": [
+        0.256,
+        0.256,
+        0.92
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Bollard_Granite",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 513,
+      "tris": 1054,
+      "verts": 544,
+      "min_xyz": [
+        -0.146,
+        -0.146,
+        0.0
+      ],
+      "max_xyz": [
+        0.146,
+        0.146,
+        0.9
+      ],
+      "dims_m": [
+        0.292,
+        0.292,
+        0.9
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_CityBus_Shelter",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 1557,
+      "tris": 2882,
+      "verts": 1644,
+      "min_xyz": [
+        -2.0,
+        -1.052,
+        0.0
+      ],
+      "max_xyz": [
+        2.0,
+        1.05,
+        2.6275
+      ],
+      "dims_m": [
+        4.0,
+        2.102,
+        2.6275
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_FireHydrant_WL",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 772,
+      "tris": 1896,
+      "verts": 1030,
+      "min_xyz": [
+        -0.224,
+        -0.243,
+        0.0
+      ],
+      "max_xyz": [
+        0.224,
+        0.16,
+        0.87
+      ],
+      "dims_m": [
+        0.448,
+        0.403,
+        0.87
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Lamp_Pedestrian_Bollard",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 458,
+      "tris": 996,
+      "verts": 604,
+      "min_xyz": [
+        -0.095,
+        -0.095,
+        0.0
+      ],
+      "max_xyz": [
+        0.095,
+        0.095,
+        1.0
+      ],
+      "dims_m": [
+        0.19,
+        0.19,
+        1.0
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Double",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 1605,
+      "tris": 3478,
+      "verts": 1948,
+      "min_xyz": [
+        -0.75364,
+        -0.19364,
+        0.0
+      ],
+      "max_xyz": [
+        0.75364,
+        0.19364,
+        4.2237
+      ],
+      "dims_m": [
+        1.5073,
+        0.3873,
+        4.2237
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Single",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 916,
+      "tris": 1976,
+      "verts": 1134,
+      "min_xyz": [
+        -0.356,
+        -0.206,
+        0.0
+      ],
+      "max_xyz": [
+        0.356,
+        0.206,
+        4.055
+      ],
+      "dims_m": [
+        0.712,
+        0.412,
+        4.055
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Double",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 681,
+      "tris": 1640,
+      "verts": 916,
+      "min_xyz": [
+        -2.84,
+        -0.18,
+        0.0
+      ],
+      "max_xyz": [
+        2.84,
+        0.18,
+        9.09
+      ],
+      "dims_m": [
+        5.68,
+        0.36,
+        9.09
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Single",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 521,
+      "tris": 1288,
+      "verts": 716,
+      "min_xyz": [
+        -0.395,
+        -0.18,
+        0.0
+      ],
+      "max_xyz": [
+        2.84,
+        0.18,
+        9.09
+      ],
+      "dims_m": [
+        3.235,
+        0.36,
+        9.09
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Pedestrian_CrossingBeacon",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 615,
+      "tris": 1218,
+      "verts": 680,
+      "min_xyz": [
+        -0.51548,
+        -0.15459,
+        0.0
+      ],
+      "max_xyz": [
+        0.51548,
+        0.15459,
+        3.37431
+      ],
+      "dims_m": [
+        1.031,
+        0.3092,
+        3.3743
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_2m",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 494,
+      "tris": 980,
+      "verts": 520,
+      "min_xyz": [
+        -1.0,
+        -0.251,
+        0.0
+      ],
+      "max_xyz": [
+        1.004,
+        0.251,
+        0.513
+      ],
+      "dims_m": [
+        2.004,
+        0.502,
+        0.513
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_Corner",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 562,
+      "tris": 1108,
+      "verts": 584,
+      "min_xyz": [
+        -0.249,
+        -0.249,
+        0.0
+      ],
+      "max_xyz": [
+        1.0,
+        1.0005,
+        0.513
+      ],
+      "dims_m": [
+        1.249,
+        1.2495,
+        0.513
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_StopSign_Post",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 453,
+      "tris": 934,
+      "verts": 512,
+      "min_xyz": [
+        -0.38,
+        -0.09,
+        0.0
+      ],
+      "max_xyz": [
+        0.38,
+        0.09,
+        2.913
+      ],
+      "dims_m": [
+        0.76,
+        0.18,
+        2.913
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_StormGrate_Curb",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 786,
+      "tris": 1464,
+      "verts": 788,
+      "min_xyz": [
+        -0.51,
+        -0.36,
+        0.0
+      ],
+      "max_xyz": [
+        0.51,
+        0.37,
+        0.188
+      ],
+      "dims_m": [
+        1.02,
+        0.73,
+        0.188
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_StreetSign_Post",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 428,
+      "tris": 968,
+      "verts": 544,
+      "min_xyz": [
+        -0.4725,
+        -0.4325,
+        0.0
+      ],
+      "max_xyz": [
+        0.4725,
+        0.4325,
+        3.28
+      ],
+      "dims_m": [
+        0.945,
+        0.865,
+        3.28
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_TrafficSignal_MastArm",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 828,
+      "tris": 1934,
+      "verts": 1186,
+      "min_xyz": [
+        -0.58,
+        -0.515,
+        0.0
+      ],
+      "max_xyz": [
+        7.551,
+        0.26,
+        6.89
+      ],
+      "dims_m": [
+        8.131,
+        0.775,
+        6.89
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_TrashRecycling_Station",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 976,
+      "tris": 2276,
+      "verts": 1300,
+      "min_xyz": [
+        -0.62,
+        -0.266,
+        0.0
+      ],
+      "max_xyz": [
+        0.62,
+        0.26,
+        1.058
+      ],
+      "dims_m": [
+        1.24,
+        0.526,
+        1.058
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    },
+    {
+      "name": "Prop_Wayfinding_Monolith",
+      "catalog_id": "00000000-0000-0000-0000-000000000000",
+      "instance_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "col_hide_viewport": false,
+      "col_hide_render": false,
+      "object_count": 1,
+      "faces": 664,
+      "tris": 1320,
+      "verts": 720,
+      "min_xyz": [
+        -0.49,
+        -0.17,
+        0.0
+      ],
+      "max_xyz": [
+        0.49,
+        0.17,
+        2.478
+      ],
+      "dims_m": [
+        0.98,
+        0.34,
+        2.478
+      ],
+      "hidden_objs": [],
+      "negative_scales": [],
+      "zero_area_faces": 0,
+      "missing_mat_slots": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "Tex_BlueLight_EmergencyColumn",
+      "size": [
+        256,
+        1024
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 24620,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_CityBus_Header",
+      "size": [
+        1024,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 24830,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_CityBus_RouteMap",
+      "size": [
+        768,
+        1024
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 85811,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_PedSignal_Display",
+      "size": [
+        256,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 7337,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Plaque_Recycle",
+      "size": [
+        512,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 19606,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Plaque_Trash",
+      "size": [
+        512,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 16895,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Purdue_Wayfinding_Map",
+      "size": [
+        768,
+        1280
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 110863,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_ALLWAY",
+      "size": [
+        512,
+        192
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 13352,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_Arrow_W16_7P",
+      "size": [
+        512,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 6704,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_BLADE_MITCH",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 24640,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_BLADE_THIRD",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 18715,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_BLADE_UNIV",
+      "size": [
+        1024,
+        256
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 26917,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_Crosswalk_W11_2",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 17627,
+      "filepath": "",
+      "source": "FILE"
+    },
+    {
+      "name": "Tex_Sign_STOP",
+      "size": [
+        512,
+        512
+      ],
+      "channels": 4,
+      "packed": true,
+      "packed_bytes": 20447,
+      "filepath": "",
+      "source": "FILE"
+    }
+  ],
+  "materials_count": 44,
+  "material_issues": [],
+  "geometry_issues": [],
+  "view_layer_check": [
+    {
+      "name": "Scene Collection",
+      "depth": 0,
+      "exclude": false,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Props_Asset_Sources",
+      "depth": 1,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Single",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Lamp_PurdueAcorn_Double",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Single",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Lamp_StreetLED_Double",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Lamp_Pedestrian_Bollard",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Bench_Purdue_SteelSlat",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Bench_Purdue_TeakLimestone",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_2m",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Seatwall_Limestone_Corner",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Bollard_Granite",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Bollard_BlackSteel",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_BlueLight_EmergencyPhone",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_TrashRecycling_Station",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_BikeRack_UShape",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_BikeRack_Wave5",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_CityBus_Shelter",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Wayfinding_Monolith",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_TrafficSignal_MastArm",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_Pedestrian_CrossingBeacon",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_StopSign_Post",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_StreetSign_Post",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_StormGrate_Curb",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Prop_FireHydrant_WL",
+      "depth": 2,
+      "exclude": true,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Assets_Showcase_Grid",
+      "depth": 1,
+      "exclude": false,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    },
+    {
+      "name": "Showcase_Studio",
+      "depth": 1,
+      "exclude": false,
+      "hide_viewport": false,
+      "col_hide_viewport": false,
+      "col_hide_render": false
+    }
+  ]
+}
