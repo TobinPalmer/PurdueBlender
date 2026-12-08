@@ -31,6 +31,17 @@ TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
+def s_cuts(n):
+    """South-range cross-partition lines of floor n. 2nd floor (r02): 277 Brown Archive | 273 labs at x -26.6
+    and 281 | 277 at x -21.1 (wthr_floorplan_2.jpg room labels; RR11d grid wthr_281_and_mellon_library_grid.jpg
+    reads the 277 | 281 wall at x -21.07). Both sit on piers (SW-3|SW-4, SW-5|SW-6 of p3b S_W_COLS); the
+    research text's x -22.2 would cut the SW-5 window column (deviations.md A6)."""
+    if n != 2:
+        return S_CUTS
+    m = ((-23.895, -26.6), (-17.555, -21.1))
+    return [next((v for (k, v) in m if abs(x - k) < 1e-6), x) for x in S_CUTS]
+
+
 def wall_line_y_south(x):
     return -31.035 if abs(x) < 14.28 else -28.26
 
@@ -83,7 +94,9 @@ def corridor_lines(n):
     L = []
     dS = [-26.735, -20.725, -15.696, -9.394, 17.70, 24.735, 28.79]
     if n in (1, 2):
-        L.append(('y', -20.0, -29.575, -4.95, [D(u) for u in dS if u < 0]))
+        # 2nd floor west doors read on the RR11d grid: 273, 277, 281 and the 281 alcove (r02)
+        west = dS if n == 1 else [-28.3, -22.3, -15.45, -12.05]
+        L.append(('y', -20.0, -29.575, -4.95, [D(u) for u in west if u < 0]))
         if n == 2:      # Leighty Commons storefront on the corridor
             L.append(('y', -20.0, 4.95, 29.675, [G(5.5, 8.6, 0.1, 2.6), D(9.4, 1.5), G(10.2, 13.3, 0.1, 2.6)] +
                       [D(u) for u in dS if u > 14.0]))
@@ -107,6 +120,8 @@ def corridor_lines(n):
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
         L.append(('x', 26.45, -17.45, -15.45, []))
         L.append(('x', 26.45, -2.55, 5.75, [D(1.6)]))
+        if n == 2:      # 281 | 277 with the door seen in Commons photo 1 (y -23.4..-22.1) and on the RR11d grid
+            L.append(('x', -21.1, -27.81, -20.075, [D(-22.6)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
@@ -127,9 +142,11 @@ def corridor_lines(n):
 def suite_lines(n):
     """(axis, c, a, b) cross partitions of floor n (5th floor handled by attic_partition)."""
     L = []
-    for x in S_CUTS[1:-1]:
+    for x in s_cuts(n)[1:-1]:
         if n in (1, 2) and abs(abs(x) - 4.95) < 1e-6:
             continue                      # lobby walls are built with the lobby
+        if n == 2 and abs(x + 21.1) < 1e-6:
+            continue                      # 281 | 277 is built in corridor_lines with its door
         if n == 2 and abs(x + 13.837) < 1e-6:
             continue                      # room 281 runs on west past this line (Commons photo 3)
         y0 = -30.585 if abs(x) < 13.8 else -27.81

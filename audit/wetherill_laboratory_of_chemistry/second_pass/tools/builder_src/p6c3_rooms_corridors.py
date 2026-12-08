@@ -33,7 +33,7 @@ def rooms_of(n):
     R = []
     lob = n in (1, 2)
     if n < 5:
-        cuts = S_CUTS
+        cuts = s_cuts(n)
         last = len(cuts) - 2
         for i in range(last + 1):
             a, b = cuts[i], cuts[i + 1]
@@ -45,7 +45,9 @@ def rooms_of(n):
             x1 = b if i == last else b - ib
             y0 = -30.585 if abs((a + b) / 2.0) < 13.837 else -27.81
             hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
-            R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood))
+            # 277 "Brown Archive" (wthr_floorplan_2.jpg label) is fitted as an office, not a lab
+            kind = 'office' if (n == 2 and i == 1) else None
+            R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
         R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
         # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))

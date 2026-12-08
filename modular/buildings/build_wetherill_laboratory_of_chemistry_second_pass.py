@@ -2107,6 +2107,17 @@ TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
+def s_cuts(n):
+    """South-range cross-partition lines of floor n. 2nd floor (r02): 277 Brown Archive | 273 labs at x -26.6
+    and 281 | 277 at x -21.1 (wthr_floorplan_2.jpg room labels; RR11d grid wthr_281_and_mellon_library_grid.jpg
+    reads the 277 | 281 wall at x -21.07). Both sit on piers (SW-3|SW-4, SW-5|SW-6 of p3b S_W_COLS); the
+    research text's x -22.2 would cut the SW-5 window column (deviations.md A6)."""
+    if n != 2:
+        return S_CUTS
+    m = ((-23.895, -26.6), (-17.555, -21.1))
+    return [next((v for (k, v) in m if abs(x - k) < 1e-6), x) for x in S_CUTS]
+
+
 def wall_line_y_south(x):
     return -31.035 if abs(x) < 14.28 else -28.26
 
@@ -2159,7 +2170,9 @@ def corridor_lines(n):
     L = []
     dS = [-26.735, -20.725, -15.696, -9.394, 17.70, 24.735, 28.79]
     if n in (1, 2):
-        L.append(('y', -20.0, -29.575, -4.95, [D(u) for u in dS if u < 0]))
+        # 2nd floor west doors read on the RR11d grid: 273, 277, 281 and the 281 alcove (r02)
+        west = dS if n == 1 else [-28.3, -22.3, -15.45, -12.05]
+        L.append(('y', -20.0, -29.575, -4.95, [D(u) for u in west if u < 0]))
         if n == 2:      # Leighty Commons storefront on the corridor
             L.append(('y', -20.0, 4.95, 29.675, [G(5.5, 8.6, 0.1, 2.6), D(9.4, 1.5), G(10.2, 13.3, 0.1, 2.6)] +
                       [D(u) for u in dS if u > 14.0]))
@@ -2183,6 +2196,8 @@ def corridor_lines(n):
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
         L.append(('x', 26.45, -17.45, -15.45, []))
         L.append(('x', 26.45, -2.55, 5.75, [D(1.6)]))
+        if n == 2:      # 281 | 277 with the door seen in Commons photo 1 (y -23.4..-22.1) and on the RR11d grid
+            L.append(('x', -21.1, -27.81, -20.075, [D(-22.6)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
     L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
@@ -2203,9 +2218,11 @@ def corridor_lines(n):
 def suite_lines(n):
     """(axis, c, a, b) cross partitions of floor n (5th floor handled by attic_partition)."""
     L = []
-    for x in S_CUTS[1:-1]:
+    for x in s_cuts(n)[1:-1]:
         if n in (1, 2) and abs(abs(x) - 4.95) < 1e-6:
             continue                      # lobby walls are built with the lobby
+        if n == 2 and abs(x + 21.1) < 1e-6:
+            continue                      # 281 | 277 is built in corridor_lines with its door
         if n == 2 and abs(x + 13.837) < 1e-6:
             continue                      # room 281 runs on west past this line (Commons photo 3)
         y0 = -30.585 if abs(x) < 13.8 else -27.81
@@ -3600,7 +3617,7 @@ def rooms_of(n):
     R = []
     lob = n in (1, 2)
     if n < 5:
-        cuts = S_CUTS
+        cuts = s_cuts(n)
         last = len(cuts) - 2
         for i in range(last + 1):
             a, b = cuts[i], cuts[i + 1]
@@ -3612,7 +3629,9 @@ def rooms_of(n):
             x1 = b if i == last else b - ib
             y0 = -30.585 if abs((a + b) / 2.0) < 13.837 else -27.81
             hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
-            R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood))
+            # 277 "Brown Archive" (wthr_floorplan_2.jpg label) is fitted as an office, not a lab
+            kind = 'office' if (n == 2 and i == 1) else None
+            R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
         R.append(Room(n, 'SWL%d' % n, (-38.007, -20.075, -29.575, -17.135), 'W', islands=False, side_bench='u1'))
         # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
         R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
@@ -3787,16 +3806,16 @@ def build_corridor_trim(B):
 # element print, an oak-slat soffit with linear lights and yellow drum pendants over a study counter
 # behind the reeded parapet, suspended linear lights, acoustic tile ceiling, a high counter with stools,
 # round beige tables with lime chairs, a white high-back booth, a slatted bench and cube seats.
-# Every position and size here is an ESTIMATE read from those photos. The real 281 runs west to about
-# x -20; this model stops at the S2_1 partition (x -17.555), see deviations.md.
+# Every position and size here is an ESTIMATE read from those photos. r02: 281 runs west to the 277 wall
+# at x -21.1 (RR11d grid, p6a s_cuts); Commons photo 1 shows the two posters and the 277 door on that wall.
 # ----------------------------------------------------------------------------------------------
 
 COMMONS_ROOMS = ('S2_2', 'S2_3')              # lab rooms replaced by the lounge (build_labs skips them)
-L_X0, L_X1, L_XW = -13.837, -5.05, -17.48     # return-wall face, lobby-wall face, west partition face
+L_X0, L_X1, L_XW = -13.837, -5.05, -21.025     # return-wall face, lobby-wall face, west (277) partition face
 L_YS, L_YW, L_YN = -30.585, -27.81, -20.075   # pavilion south wall, wing south wall, corridor wall faces
 L_CEIL = 6.0                                   # acoustic tile ceiling (photo 3); slab soffit is CEIL[2]
 SOFFIT = (-8.6, -29.9, -5.05, -24.5, 5.30)     # lowered oak-slat soffit inside the west portal (photo 1)
-L_CEIL_RECTS = [(-17.48, -24.5, -5.05, -20.075), (-17.48, -27.81, -13.837, -24.5),
+L_CEIL_RECTS = [(L_XW, -24.5, -5.05, -20.075), (L_XW, -27.81, -13.837, -24.5),
                 (-13.837, -30.585, -8.6, -24.5), (-8.6, -30.585, -5.05, -29.9)]
 LW_OPP = {'N': 'S', 'S': 'N', 'E': 'W', 'W': 'E'}
 
@@ -3885,7 +3904,14 @@ def lw_finishes(fin, lt, zf):
     # paint: yellow between the south windows and on the corridor wall, sage return and west walls
     Face('y', L_YS, 1).box(fin, -11.60, -7.40, 0.0, 0.006, zf + 0.008, cz, 'wall_yellow')
     Face('x', L_X0, 1).box(fin, L_YS, L_YW, 0.0, 0.006, zf + 0.008, cz, 'wall_sage')
-    Face('x', L_XW, 1).box(fin, L_YW, L_YN, 0.0, 0.006, zf + 0.008, cz, 'wall_sage')
+    ww, wd = Face('x', L_XW, 1), []
+    for (ax, c, a, b, ents) in lines_of(2):
+        if ax == 'x' and abs(c + PT / 2.0 - L_XW) < 0.01:      # partition centre line c, east face L_XW
+            wd += [(e[0] - 0.06, e[1] + 0.06) for e in ents]
+    for (u0, u1) in free_iv(L_YW, L_YN, wd):
+        ww.box(fin, u0, u1, 0.0, 0.006, zf + 0.008, cz, 'wall_sage')
+    for (u0, u1) in wd:
+        ww.box(fin, u0, u1, 0.0, 0.006, zf + DOOR_H + 0.06, cz, 'wall_sage')
     cw = Face('y', L_YN, -1)
     doors = []
     for (ax, c, a, b, ents) in lines_of(2):
@@ -3915,6 +3941,10 @@ def lw_finishes(fin, lt, zf):
     for yl in (-26.55, -25.3):
         lt.poly([(sx0 + 0.3, yl - 0.05, sz - 0.003), (sx1 - 0.3, yl - 0.05, sz - 0.003),
                  (sx1 - 0.3, yl + 0.05, sz - 0.003), (sx0 + 0.3, yl + 0.05, sz - 0.003)], 'strip_light', (0, 0, -1))
+    # recessed gypsum soffit with four downlights over the N-S high counter (interior_layout.md:108-110)
+    fin.box(-17.5, -27.5, cz - 0.35, -15.5, -23.0, cz - 0.001, 'ceiling')
+    for y in (-26.6, -25.6, -24.6, -23.6):
+        lt.cyl(-16.5, y, cz - 0.354, cz - 0.35, 0.08, 'pendant_glow', 16)
     # pier by the portal's north end: white south face, grey east face with a framed dark poster (photo 1)
     fin.box(-7.2, -24.5, zf, -6.0, -24.0, cz, 'plaster')
     fin.box(-6.0, -24.5, zf + 0.008, -5.995, -24.0, cz, 'column_grey')
@@ -3924,7 +3954,7 @@ def lw_finishes(fin, lt, zf):
     # suspended N-S linear lights (photo 3), hung on cords from the tile ceiling
     for (x, spans) in ((-12.4, ((-29.7, -27.3), (-26.7, -24.3), (-23.7, -21.3))),
                        (-9.6, ((-29.4, -27.0), (-26.7, -24.3), (-23.7, -21.3))),
-                       (-15.7, ((-25.6, -23.2), (-22.9, -20.5)))):
+                       (-19.0, ((-27.3, -24.9), (-24.3, -21.9)))):
         for (y0, y1) in spans:
             lt.box(x - 0.035, y0, zf + 2.50, x + 0.035, y1, zf + 2.56, 'tbar')
             lt.poly([(x - 0.03, y0 + 0.02, zf + 2.499), (x + 0.03, y0 + 0.02, zf + 2.499),
@@ -3943,16 +3973,16 @@ def lw_furniture(fu, lt, art, zf):
         fu.box(-5.62, yp - 0.02, zf, -5.58, yp + 0.02, zf + 1.02, 'steel')
     for y in (-29.3, -28.2, -27.1, -26.0, -24.95):
         lw_bar_stool(fu, -6.05, y, zf)
-    for y in (-28.85, -27.98, -27.11, -26.24):
+    # three drums: photo 1 seen through the m_commons camera puts them at px 200/272/355 (model 193/269/343);
+    # nothing shows at a fourth position y -28.85 (it would hang in front of the element print)
+    for y in (-27.98, -27.11, -26.24):
         lw_drum(lt, -5.6, y, zf, sz - 0.035)
-    # high counter in the wing (photo 3): wood body, light top, stools on both sides, drums over its north end
-    fu.box(-14.65, -27.1, zf, -14.05, -23.4, zf + 1.0, 'desk')
-    fu.box(-14.72, -27.15, zf + 1.0, -13.98, -23.35, zf + 1.04, 'counter_stone')
+    # N-S high counter in the wing under its gypsum soffit (photo 3; interior_layout.md:108-110), stools
+    fu.box(-16.8, -27.1, zf, -16.2, -23.4, zf + 1.0, 'desk')
+    fu.box(-16.87, -27.15, zf + 1.0, -16.13, -23.35, zf + 1.04, 'counter_stone')
     for y in (-26.5, -25.5, -24.5):
-        lw_bar_stool(fu, -15.12, y, zf)
-        lw_bar_stool(fu, -13.58, y, zf)
-    for y in (-25.3, -24.5, -23.7):
-        lw_drum(lt, -14.35, y, zf, L_CEIL - 0.006)
+        lw_bar_stool(fu, -17.27, y, zf)
+        lw_bar_stool(fu, -15.73, y, zf)
     # booth pair by the south wall: white high-back seat with a brown cushion facing a dark grey seat
     y0, y1 = -30.35, -29.25
     fu.box(-12.40, y0, zf, -12.28, y1, zf + 1.40, 'booth_white')
@@ -3976,7 +4006,8 @@ def lw_furniture(fu, lt, art, zf):
     chair(fu, fu, fu, -8.68, -28.2, 'W', zf, 'accent_green')
     # round tables with lime chairs
     for (x, y, ch) in ((-11.75, -28.65, 'WN'), (-12.3, -25.0, 'WEN'), (-10.5, -25.1, 'NES'),
-                       (-7.9, -22.0, 'WES'), (-11.6, -22.1, 'WEN'), (-16.3, -22.4, 'WE')):
+                       (-7.9, -22.0, 'WES'), (-11.6, -22.1, 'WEN'), (-16.9, -21.45, 'WE'),
+                       (-18.9, -21.45, 'WS'), (-19.25, -25.8, 'WEN')):
         lw_round_table(fu, x, y, zf, ch)
     # slatted oak bench on dark legs along the return wall, grey cushion; green and teal cubes (photo 3)
     bx0, bx1, by0, by1 = -13.79, -13.37, -28.9, -27.6
