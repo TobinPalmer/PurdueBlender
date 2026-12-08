@@ -44,7 +44,7 @@
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code: 7d509dc7, 031caf9f, 82e6c906, df7c1b59, 10bbd33f committed; now writing the measured rear projection/pediment, end faces, SE rear entrance and NW pavilion fixes from research answers 7-8 (3a00b95b, adfcf14c), then folding the r01 findings (materials, front pavilions, portico, interior circulation). Test chain chain_r02t2 (task-1935) queued; official r02 after the fixes are verified.",
+  "work_in_progress": "r01 primary review done: ext 6.80, int 8.30, failed gate no_unresolved_material_discrepancy (brick/tile colour). r02 code committed: 7d509dc7, 031caf9f, 82e6c906, dfd62181, df7c1b59, 10bbd33f, plus the measured rear projection/pediment, end faces, SE Staff Entrance (landing 1.64) and NW rear pavilion fixes from research answers 7-8 (3a00b95b, adfcf14c). Next: fold the r01 findings (materials, portico, rooftop units, interior circulation/rooms, matched cameras). Test chain chain_r02t2 (task-1935) queued; official r02 after the fixes are verified.",
   "blockers": [],
-  "updated_at": "2026-12-07T23:52:53Z"
+  "updated_at": "2026-12-08T00:06:18Z"
 }

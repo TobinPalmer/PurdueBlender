@@ -63,17 +63,17 @@ def flight(st, b, lane, v0, dirn, z0, n, rise, tread, rail_side=None):
 
 
 def sec_stair(s, st, b):
-    """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24). Half landings 1.99 / 5.98 / 9.79 lie against
-    the rear wall: the 1.99 landing serves the raised rear entrance (2019 SE-rear Street View, r02), the 5.98 and
-    9.79 landings sit below and above the rear stair window (6.30-9.20)."""
+    """Dog-leg secondary stair in the rear bay-5 bay (u -3.48..0.24). Half landings 1.64 / 5.98 / 9.79 lie against
+    the rear wall: the 1.64 landing serves the SE Staff Entrance (door sill z 1.64, CAD/LiDAR, research answer 8;
+    the NW mirror has no door there), the 5.98 and 9.79 landings sit below and above the rear stair window."""
     slab(s, -3.48, 0.24, -9.43, -2.0, 0.02, 0.02, "terrazzo", "plaster")
-    for (top, v0) in ((1.99, -7.93), (5.98, -7.93), (9.79, -7.93)):
+    for (top, v0) in ((1.64, -6.81), (5.98, -7.93), (9.79, -7.93)):
         slab(s, -3.48, 0.24, -9.43, v0, top, 0.30, "terrazzo", "ceil_plaster")
     for top in (3.99, 7.97):
         slab(s, -3.48, 0.24, -4.57, -2.0, top, 0.30, "terrazzo", "ceil_plaster")
     slab(s, -3.48, 0.24, -4.85, -2.0, 11.60, 0.30, "terrazzo", "ceil_plaster")
-    flight(st, b, SA, -4.57, -1, 0.02, 13, 1.97 / 13, 0.28, 1)
-    flight(st, b, SB, -7.93, 1, 1.99, 13, 2.0 / 13, 0.28, -1)
+    flight(st, b, SA, -4.57, -1, 0.02, 9, 1.62 / 9, 0.28, 1)  # 9 risers of 0.18, 8 treads end at v -6.81
+    flight(st, b, SB, -7.93, 1, 1.64, 13, 2.35 / 13, 0.28, -1)
     flight(st, b, SA, -4.57, -1, 3.99, 13, 1.99 / 13, 0.28, 1)
     flight(st, b, SB, -7.93, 1, 5.98, 13, 1.99 / 13, 0.28, -1)
     flight(st, b, SA, -4.57, -1, 7.97, 12, 1.82 / 12, 0.305, 1)

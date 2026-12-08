@@ -6,17 +6,25 @@ research/second_pass/buildings/hovde_hall/second_pass_findings.md; the stair lay
 """
 import math
 from build_hovde_hall_sp_lib import MB, box, Plane, lbox, lprism, sweep, dentils, lathe, loft, poly_out
-from build_hovde_hall_sp_ext_a import Mirror, OF, beam, MC
+from build_hovde_hall_sp_ext_a import Mirror, OF, beam, MC, ZCR
 
 COLS = [13.19, 15.59, 18.14, 20.82, 23.37, 25.77]
 CV = 13.05
-SL = 0.3835  # pediment rake (21 deg)
+SL = 0.3835  # front pediment rake (21 deg, front photos)
+ZRK = 16.23  # r02: front raking-cornice underside at u 12.18, so the apex top is 19.55 (LiDAR 2018, research answer 7)
 
 P_ARCH = [(0.0, 14.15), (0.03, 14.15), (0.03, 14.45), (0.05, 14.45), (0.05, 14.75), (0.08, 14.78), (0.08, 14.95),
           (0.0, 14.95)]
 P_BED2 = [(0.0, 15.66), (0.045, 15.70), (0.045, 15.75), (0.0, 15.75)]
 P_CORN = [(0.0, 16.05), (0.12, 16.05), (0.15, 16.10), (0.36, 16.14), (0.36, 16.40), (0.42, 16.45), (0.50, 16.58),
           (0.50, 16.67), (0.0, 16.67)]
+# r02 rear entablature (LiDAR 2018 via research answer 7): architrave and frieze 14.45-15.40, bed moulding, dentils
+# 15.48-15.70, cornice to the 16.13 ledge
+P_ARCH_R = [(0.0, 14.45), (0.03, 14.45), (0.03, 14.62), (0.05, 14.62), (0.05, 14.80), (0.08, 14.82), (0.08, 14.95),
+            (0.0, 14.95)]
+P_BED2_R = [(0.0, 15.40), (0.045, 15.43), (0.045, 15.48), (0.0, 15.48)]
+P_CORN_R = [(0.0, 15.70), (0.12, 15.70), (0.15, 15.73), (0.36, 15.76), (0.36, 15.94), (0.42, 15.98), (0.50, 16.07),
+            (0.50, ZCR), (0.0, ZCR)]
 PF = [(26.28, 6.6), (26.28, 13.45), (12.68, 13.45), (12.68, 6.6)]
 PR = [(12.68, -6.6), (12.68, -10.47), (15.84, -10.47), (15.84, -11.07), (23.12, -11.07), (23.12, -10.47),
       (26.28, -10.47), (26.28, -6.6)]
@@ -36,8 +44,8 @@ PEDS = [(13.65, 14.40), (17.685, 18.435), (21.495, 22.245), (24.93, 25.68)]
 
 
 def zr(u):
-    """Underside line of the raking cornice (symmetric about the portico axis)."""
-    return 16.67 + SL * (min(u, MC - u) - 12.18)
+    """Underside line of the front raking cornice and of the roof slopes (symmetric about the portico axis)."""
+    return ZRK + SL * (min(u, MC - u) - 12.18)
 
 
 def interp(pts, v):
@@ -52,16 +60,15 @@ def interp(pts, v):
 # ---------------------------------------------------------------- entablature and pediments
 
 def entablature(t):
+    """Front entablature (PF, 14.15-16.67) and the r02 rear one (PR, 14.45-16.13, LiDAR 2018)."""
     box(t, 12.68, 26.28, 12.45, 13.45, 14.15, 16.67, "lime_s", "")
-    for path in (PF, PR):
-        for prof in (P_ARCH, P_BED2, P_CORN):
+    for path, profs, (zd0, zd1) in ((PF, (P_ARCH, P_BED2, P_CORN), (15.75, 16.05)),
+                                    (PR, (P_ARCH_R, P_BED2_R, P_CORN_R), (15.48, 15.70))):
+        for prof in profs:
             sweep(t, path, False, prof, "lime_s", caps=True)
         outs = poly_out(path, False)
         for i in range(len(path) - 1):
-            dentils(t, path[i], path[i + 1], outs[i], 15.75, 16.05, 0.12, 0.12, 0.24, "lime_s", 0.0, 0.14)
-    # cap over the rear projection (its wall top sits outside the gable roof)
-    t.face([(15.84, -11.07, 16.67), (23.12, -11.07, 16.67), (23.12, -10.47, 16.67), (15.84, -10.47, 16.67)],
-           "lime_s", (0, 0, 1))
+            dentils(t, path[i], path[i + 1], outs[i], zd0, zd1, 0.12, 0.12, 0.24, "lime_s", 0.0, 0.14)
 
 
 def acroterion(t, vface, osign):
@@ -77,8 +84,9 @@ def acroterion(t, vface, osign):
 
 
 def oculus(t, pl, a, zc, rw, rh, ring=0.15, n=28):
-    """Vertical oval oculus on a tympanum (r02, rear pediment, pbuildings/404; size and height estimated): moulded
-    stone ring proud of the face, glazed field with a thin cross bar."""
+    """Vertical oval oculus on the stepped rear tympanum (r02, research answer 7: glazed 0.75 x 1.05 m, ring
+    1.05 x 1.35 m, four radial keystones, overall 1.20 x 1.55 m, centre z 17.40): moulded stone ring proud of the
+    face, glazed field with a thin cross bar."""
     def ell(k, r0, r1):
         th = 2 * math.pi * k / n
         return (a + r0 * math.cos(th), zc + r1 * math.sin(th))
@@ -88,23 +96,57 @@ def oculus(t, pl, a, zc, rw, rh, ring=0.15, n=28):
     lprism(t, pl, [ell(k, rw, rh) for k in range(n)], 0.0, 0.012, "glass")
     lbox(t, pl, a - 0.02, a + 0.02, 0.012, 0.04, zc - rh, zc + rh, "frame", "b")
     lbox(t, pl, a - rw, a + rw, 0.012, 0.04, zc - 0.02, zc + 0.02, "frame", "b")
+    for sg in (-1, 1):
+        r0, r1 = rh - 0.02, rh + ring + 0.10
+        lprism(t, pl, [(a - 0.10, zc + sg * r0), (a + 0.10, zc + sg * r0), (a + 0.13, zc + sg * r1),
+                       (a - 0.13, zc + sg * r1)], 0.0, 0.12, "lime_c")
+        r0, r1 = rw - 0.02, rw + ring + 0.075
+        lprism(t, pl, [(a + sg * r0, zc - 0.10), (a + sg * r1, zc - 0.13), (a + sg * r1, zc + 0.13),
+                       (a + sg * r0, zc + 0.10)], 0.0, 0.12, "lime_c")
 
 
-def pediment(t, vface, osign, vmid, w, oc=False):
-    pl = Plane("v", vface, osign)
-    za, z0 = zr(19.48), zr(12.68)
-    lprism(t, pl, [(12.68, 16.67), (26.28, 16.67), (26.28, z0), (19.48, za), (12.68, z0)], -1.0, 0.0, "lime")
-    if oc:
-        oculus(t, pl, 19.48, 18.05, 0.36, 0.52)
-    d0, d1 = sorted((vface, vface + 0.12 * osign))
+def pediment(t, vface, osign, vmid, w, base, bump=None):
+    """Pediment over a horizontal cornice whose top is `base` (r02): tympanum, two-layer raking cornice, modillions
+    on a 0.24 m grid, acroterion; apex top zr(19.48) + 0.52 = 19.55 on both fronts (LiDAR 2018). Where `base` lies
+    below the front rake line (rear, 16.13) the rake springs from the cornice corner, which makes it 21.7 deg (LiDAR
+    22.7). `bump` = (u0, u1, dv) steps the tympanum and the rakes forward by dv over the rear projection, with the
+    oval oculus on the stepped face (research answer 7)."""
+    za = zr(19.48)
+    z0c = min(base, ZRK)
+    s = (za - z0c) / (19.48 - 12.18)
+
+    def rk(u):
+        return z0c + s * (min(u, MC - u) - 12.18)
+
+    def tymp(p, u0, d0):
+        ua = 12.18 + (base - z0c) / s
+        if ua >= u0:
+            poly = [(ua, base), (MC - ua, base), (19.48, za)]
+        else:
+            poly = [(u0, base), (MC - u0, base), (MC - u0, rk(u0)), (19.48, za), (u0, rk(u0))]
+        lprism(t, p, poly, d0, 0.0, "lime")
+
+    tymp(Plane("v", vface, osign), 12.70, -1.0)
+    segs = [(12.18, 12.12, 19.48, vmid)]
+    vstep = 0.0
+    if bump:
+        u0, u1, vstep = bump
+        pb = Plane("v", vface + vstep * osign, osign)
+        tymp(pb, u0, -vstep)
+        oculus(t, pb, 19.48, 17.40, 0.375, 0.525)
+        segs = [(12.18, 12.12, u0 + 0.02, vmid), (u0, u0, 19.48, vmid + vstep * osign)]
     for m in (t, Mirror(t)):
-        beam(m, (12.18, vmid, zr(12.18)), (19.48, vmid, za), w, 0.42, "lime_s")
-        beam(m, (12.12, vmid, zr(12.12)), (19.48, vmid, za), w + 0.12, 0.10, "lime_s", lift=0.42)
+        for (ub, ub2, ue, vm) in segs:
+            beam(m, (ub, vm, rk(ub)), (ue, vm, rk(ue)), w, 0.42, "lime_s")
+            beam(m, (ub2, vm, rk(ub2)), (ue, vm, rk(ue)), w + 0.12, 0.10, "lime_s", lift=0.42)
         u = 12.86
         while u < 19.30:
-            box(m, u - 0.06, u + 0.06, d0, d1, zr(u) - 0.20, zr(u) + 0.02, "lime_s", "")
+            if rk(u) - 0.20 >= base:
+                vf = vface + (vstep * osign if bump and u >= bump[0] else 0.0)
+                d0, d1 = sorted((vf, vf + 0.12 * osign))
+                box(m, u - 0.06, u + 0.06, d0, d1, rk(u) - 0.20, rk(u) + 0.02, "lime_s", "")
             u += 0.24
-    acroterion(t, vface + 0.10 * osign, osign)
+    acroterion(t, vface + (vstep + 0.10) * osign, osign)
 
 
 def soffit(t):
@@ -224,9 +266,11 @@ def wing_roof(t, d, rid):
 
 
 def gable(t, rid):
+    """Central gable roof, r02: lowered with the pediments (eave tiles 16.36-16.66 at u 12.10; research answer 7 gives
+    16.40-16.55 at the rear corner), ridge top about 19.56."""
     for m in (t, Mirror(t)):
-        beam(m, (12.10, 1.49, zr(12.10)), (19.48, 1.49, zr(19.48)), 23.92, 0.30, "tile")
-    za = zr(19.48) + 0.30
+        beam(m, (12.10, 1.49, zr(12.10)), (19.48, 1.49, zr(19.48)), 23.92, 0.30, "tile", lift=0.16)
+    za = zr(19.48) + 0.46
     beam(rid, (19.48, -10.47, za), (19.48, 13.45, za), 0.32, 0.14, "ridge", lift=-0.07)
 
 
@@ -247,8 +291,8 @@ def build_exterior_b(M, coll, parent, build):
     rl, roof, deck = MB("HOVD2_Stair_Railings"), MB("HOVD2_Roof_Tiles"), MB("HOVD2_Roof_Decks")
     rid, un = MB("HOVD2_Roof_Ridges_Flashing"), MB("HOVD2_Rooftop_Units")
     entablature(ent)
-    pediment(ent, 13.45, 1, 13.20, 1.50)
-    pediment(ent, -10.47, -1, -10.37, 1.00, oc=True)
+    pediment(ent, 13.45, 1, 13.22, 1.54, 16.67)
+    pediment(ent, -10.47, -1, -10.37, 1.00, ZCR, bump=(15.84, 23.12, 0.60))
     soffit(ent)
     for cu in COLS:
         column(col, cu, CV)

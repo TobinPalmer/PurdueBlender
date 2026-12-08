@@ -20,19 +20,27 @@ BW = [10.72, 7.64, 4.56, 1.48, -1.60]          # wing bays, from the portico out
 BP = [-12.24, -9.47, -6.70]                     # pavilion bays
 PIL_P = [-13.62, -10.85, -8.09, -5.32]          # pavilion pilasters
 # end faces (r02): six bays, pbuildings/405, 374, 604 and 2009 Street View via second_pass_findings.md: outer brick
-# bays 1 and 6, four limestone frontispiece bays 2-5 between five colossal pilasters, twin G doors in bays 3-4
-BE = [-8.72, -5.00, -1.94, 1.08, 4.14, 7.86]
-PIL_E = [-6.44, -3.48, -0.43, 2.62, 5.58]
-E_FR = (-6.84, 5.98)                            # limestone frontispiece field = outer pilaster edges
+# bays 1 and 6, four limestone frontispiece bays 2-5 between five colossal pilasters, twin G doors in bays 3-4.
+# Bay and pilaster centres, 0.76 m pilasters and the frontispiece edges from the CAD plan (research answer 7d).
+BE = [-8.70, -4.69, -1.83, 1.03, 3.89, 7.86]
+PIL_E = [-6.12, -3.26, -0.40, 2.46, 5.31]
+E_FR = (-6.50, 5.69)                            # limestone frontispiece field = outer pilaster edges
+# rear central projection (r02, research answer 7, LiDAR 2018 + CAD): entablature 14.45-16.13, bump bays and
+# pilasters, attic windows 12.35-13.95 on the bump only, belt course run around the projection
+ZCR = 16.13
+B_REAR = [(0.0, 14.45, "lime"), (14.45, 16.13, "lime_s")]
+ZAT = (12.35, 13.95)
+BB = [17.325, 19.48, 21.635]
+PIL_B = [16.25, 18.40, 20.56, 22.71]
+RP_BELT = [(12.68, -10.03), (12.68, -10.47), (15.84, -10.47), (15.84, -11.07), (23.12, -11.07), (23.12, -10.47),
+           (26.28, -10.47), (26.28, -10.03)]
+ED = [(-2.55, -1.11), (0.31, 1.75)]            # end-face twin G doors (v ranges) for the base moulding gaps
+WT_DOOR = (-2.87, -1.21)                        # SE rear Staff Entrance surround (u range) for the water table gap
 ZE1, ZE2 = (4.35, 6.95), (8.10, 10.55)          # end-face F01 / F02 windows (estimated from 405, +/- 0.3 m)
 BL = [0.0, 0.35, 0.0, 0.6, 0.2, 0.0, 0.8, 0.0, 0.45, 0.1, 0.0, 0.3]  # deterministic blind fractions
 
 PATH = [(12.68, 9.18), (-3.38, 9.18), (-3.38, 10.04), (-15.56, 10.04), (-15.56, -10.90), (-3.38, -10.90),
         (-3.38, -10.03), (12.68, -10.03)]
-BASE_PIECES = [[(12.68, 9.18), (-3.38, 9.18), (-3.38, 10.04), (-8.47, 10.04)],
-               [(-10.47, 10.04), (-15.56, 10.04), (-15.56, -10.90), (-10.47, -10.90)],
-               [(-8.47, -10.90), (-3.38, -10.90), (-3.38, -10.03), (-2.45, -10.03)],
-               [(-0.75, -10.03), (12.68, -10.03)]]
 P_BASE = [(0.0, 0.0), (0.06, 0.0), (0.06, 0.32), (0.0, 0.40)]
 P_WT = [(0.0, 2.65), (0.08, 2.65), (0.08, 3.60), (0.03, 3.74), (0.0, 3.80)]
 P_BELT = [(0.0, 10.99), (0.03, 10.99), (0.03, 11.71), (0.06, 11.74), (0.09, 11.82), (0.10, 11.94), (0.13, 11.94),
@@ -121,6 +129,7 @@ class Ctx:
         for k in self.KEYS:
             setattr(self, k, Mirror(mbs[k]) if mirror else mbs[k])
         self.n = 7 if mirror else 0
+        self.mirror = mirror
 
 
 def op(b, w, zz, kind, sill=None):
@@ -248,11 +257,11 @@ def keystone(t, pl, a, zb, zt):
     lbox(t, pl, a - 0.23, a + 0.23, 0.0, 0.13, zt, zt + 0.03, "lime_s", "b")
 
 
-def surround(t, pl, a0, a1, z0, z1, w=0.22, proj=0.10, stoop=True, zj=0.0):
+def surround(t, pl, a0, a1, z0, z1, w=0.22, proj=0.10, stoop=True, zj=0.0, hc=0.26):
     lbox(t, pl, a0 - w, a0, 0, proj, zj, z1 + w, "lime_s", "bz")
     lbox(t, pl, a1, a1 + w, 0, proj, zj, z1 + w, "lime_s", "bz")
     lbox(t, pl, a0, a1, 0, proj, z1, z1 + w, "lime_s", "blr")
-    lbox(t, pl, a0 - w - 0.14, a1 + w + 0.14, 0, proj + 0.10, z1 + w, z1 + w + 0.26, "lime_c", "b")
+    lbox(t, pl, a0 - w - 0.14, a1 + w + 0.14, 0, proj + 0.10, z1 + w, z1 + w + hc, "lime_c", "b")
     if stoop and z0 > 0.01:
         lbox(t, pl, a0 - w - 0.30, a1 + w + 0.30, 0, 1.0, 0.0, z0, "step", "bz")
 
@@ -346,15 +355,19 @@ def pavilion(c, v, osign):
             if i != 1:
                 apron(t, pl, b, 7.12, 8.34, hw=0.80)
     else:
-        ops = [op(BP[0], 1.42, ZG, "G"), op(BP[2], 1.42, ZG, "G"),
-               (BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60, "D2", False)]
+        # rear pavilions (r02, research answer 7): only the SE one keeps the HOVD7 door in the centre G bay; the NW
+        # rear pavilion has three G windows and no door
+        door = not c.mirror
+        ops = [op(BP[0], 1.42, ZG, "G"), op(BP[2], 1.42, ZG, "G")]
+        ops.append((BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60, "D2", False) if door else op(BP[1], 1.42, ZG, "G"))
         for b in BP:
             ops += [op(b, 1.42, Z1, "F1"), op(b, 1.42, Z2, "F2"), op(b, 1.42, Z3, "F3", False)]
         facade(c, pl, -15.56, -3.38, 0.0, 14.67, ops, B_PAV)
         for b in BP:
             lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
             lintel(t, pl, b - 0.71, b + 0.71, Z2[1])
-        surround(t, pl, BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60)
+        if door:
+            surround(t, pl, BP[1] - 0.75, BP[1] + 0.75, 0.12, 2.60)
     for a in PIL_P:
         pilaster(t, pl, a, 0.8, 3.80, 10.99)
         finial(t, pl, a, 0.06, 12.14)
@@ -363,42 +376,48 @@ def pavilion(c, v, osign):
 
 
 def end_face(c):
-    """End face (r02): six bays. Outer brick bays 1 and 6 (flat F01 shelf; F02 architrave with keystone), a limestone
-    frontispiece over bays 2-5 between five colossal pilasters (triangular F01 hoods over sunk aprons, finials), a
-    limestone G storey across the full width with twin doors in bays 3-4 and one bronze lantern on the centre pier."""
+    """End face (r02): six bays. Outer brick bays 1 and 6 (stone sills, flat brick jack-arch lintels with carved
+    keystones at F01 and F02, no architrave or shelf; research answer 7), a limestone frontispiece over bays 2-5
+    between five 0.76 m colossal pilasters (triangular F01 hoods over sunk aprons, finials), a limestone G storey
+    across the full width with twin recessed doors in bays 3-4 (1.44 x 2.52 m, CAD) and one bronze lantern on the
+    centre pier (centre at z 1.85, LiDAR/photo via research answer 7). Bay and pilaster centres from the CAD plan."""
     pl = Plane("u", -15.56, -1)
     t = c.trim
     for (a0, a1, b) in ((-10.90, E_FR[0], BE[0]), (E_FR[1], 10.04, BE[5])):
         ops = [op(b, 1.42, ZG, "G"), op(b, 1.42, ZE1, "F1"), op(b, 1.42, ZE2, "F2"), op(b, 1.42, Z3, "F3", False)]
         facade(c, pl, a0, a1, 0.0, 14.67, ops, B_PAV)
-        f01_hood(t, pl, b - 0.71, b + 0.71, "F", ZE1)
-        architrave(t, pl, b - 0.71, b + 0.71, ZE2[0] - 0.08, ZE2[1])
-        keystone(t, pl, b, ZE2[1] - 0.05, ZE2[1] + 0.41)
+        for zz in (ZE1, ZE2):
+            lintel(t, pl, b - 0.71, b + 0.71, zz[1])
+            keystone(t, pl, b, zz[1] - 0.05, zz[1] + 0.41)
     ops = []
     for i, b in enumerate(BE[1:5]):
         if i in (1, 2):
-            ops.append((b - 0.62, b + 0.62, 0.02, 2.70, "D2", False))
+            ops.append((b - 0.72, b + 0.72, 0.02, 2.54, "D2", False))
         else:
             ops.append(op(b, 1.42, ZG, "G"))
         ops += [op(b, 1.42, ZE1, "F1"), op(b, 1.42, ZE2, "F2"), op(b, 1.42, Z3, "F3", False)]
     facade(c, pl, E_FR[0], E_FR[1], 0.0, 14.67, ops, B_END)
     for a in PIL_E:
-        pilaster(t, pl, a, 0.8, 3.80, 10.99)
+        pilaster(t, pl, a, 0.76, 3.80, 10.99)
         finial(t, pl, a, 0.06, 12.14)
     for b in BE[1:5]:
         f01_hood(t, pl, b - 0.71, b + 0.71, "T", ZE1)
         apron(t, pl, b, 3.90, 4.22)
-    lantern(c.dr, pl, PIL_E[2], 2.05)
+    lantern(c.dr, pl, PIL_E[2], 1.57)
 
 
 def rear_wing(c):
-    """Rear wing face (r02, 2019 SE-rear Street View): windows in bays 1-4 on G, F01 and F02; the stair bay has the
-    tall stair window between the 5.98 and 9.79 landings and a raised entrance on the 1.99 half landing, reached by
-    a side flight that rises from the portico side to a landing against the pavilion (brick cheek wall, stone coping)."""
+    """Rear wing face (r02): windows in bays 1-4 on G, F01 and F02; the stair bay has the tall stair window between
+    the landings. SE only: the Staff Entrance on the 1.64 half landing (clear door 1.03 x 2.36 m at u -2.04 in a stone
+    surround projecting 0.20, lintel top 4.73), reached by an 11-riser side flight rising SE to a landing against the
+    pavilion (brick cheek wall, stone coping, metal rail top about 2.55); CAD, LiDAR and photos via research answer 8.
+    NW: no exterior door or stoop in the stair bay (blank brick at G)."""
     pl = Plane("v", -10.03, -1)
-    zd, dh = 1.99, 2.35
+    se = not c.mirror
+    zd, dh, dc, dw = 1.64, 2.36, -2.04, 0.515
     ops = [op(b, 1.42, ZG, "G") for b in BW[:4]]
-    ops += [(BW[4] - 0.55, BW[4] + 0.55, zd, zd + dh, "D2", False)]
+    if se:
+        ops += [(dc - dw, dc + dw, zd, zd + dh, "D2", False)]
     ops += [op(b, 1.42, Z1, "F1") for b in BW[:4]]
     ops += [op(BW[4], 1.0, (6.30, 9.20), "ST")]
     ops += [op(b, 1.42, Z2, "F2") for b in BW[:4]]
@@ -409,13 +428,15 @@ def rear_wing(c):
         lintel(t, pl, b - 0.71, b + 0.71, Z1[1])
         lintel(t, pl, b - 0.71, b + 0.71, Z2[1])
     lintel(t, pl, BW[4] - 0.5, BW[4] + 0.5, 9.20)
-    surround(t, pl, BW[4] - 0.55, BW[4] + 0.55, zd, zd + dh, stoop=False, zj=zd)
-    entrance_flight(t, pl, -3.38, -0.85, zd)
+    if se:
+        surround(t, pl, dc - dw, dc + dw, zd, zd + dh, w=0.31, proj=0.20, stoop=False, zj=zd, hc=0.42)
+        entrance_flight(t, pl, -3.39, -1.52, zd, n=11, tread=0.232, dep=1.72, hr=0.75)
 
 
-def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.25):
+def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.25, hr=0.95):
     """External side flight along a wall: landing a_end..a_land at zd, n risers falling towards +a, a brick cheek
-    wall with a stone coping along the outer edge (estimate from the 2019 SE-rear Street View)."""
+    wall with a stone coping along the outer edge and a metal rail hr above the coping (SE Staff Entrance: landing,
+    flight extent and rail height from CAD/LiDAR/photos via research answer 8; tread and cheek details estimated)."""
     r = zd / n
     a_foot = a_land + (n - 1) * tread
     lbox(t, pl, min(a_end, a_land), max(a_end, a_land), 0.0, dep, 0.0, zd, "step", "bfz")
@@ -430,7 +451,7 @@ def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.2
            d1 + 0.03, "lime_s", back=True)
     lbox(t, pl, a_end, a_land, d0 - 0.03, d1 + 0.03, zd + 0.08, zd + 0.18, "lime_s", "")
     # metal guard rail on the coping (posts about 0.9 m apart, flat bar top rail 0.95 m above the coping)
-    dm, hr = (d0 + d1) / 2, 0.95
+    dm = (d0 + d1) / 2
 
     def ztop(a):
         return zd + 0.18 if a <= a_land else 0.30 + (zd + 0.18 - 0.30) * (ae + 0.04 - a) / (ae + 0.04 - a_land)
@@ -443,30 +464,30 @@ def entrance_flight(t, pl, a_end, a_land, zd, n=12, tread=0.28, dep=1.30, cw=0.2
     lbox(t, pl, a_end + 0.08, a_land, dm - 0.03, dm + 0.03, zd + 0.18 + hr, zd + 0.23 + hr, "metal", "")
 
 
-# rear projection bays (r02): F01, F02 and F03 windows in one recessed vertical strip per bay with red-brown brick
-# spandrels between them (2019 Street View SE-rear oblique and pbuildings/404; SV shows F02 and F03 above the Elliott
-# connector, height ratio ~0.72 = F03/F02; 404 shows all three rows in the NW outer bay). Panel depth estimated.
-ZA = (15.02, 15.58)   # attic windows in the rear frieze over the three bump bays (SV 2019, 404; size estimated)
+# rear projection bays (r02, research answer 7: LiDAR 2018, CAD plan, pbuildings/404, 2019 Street View): each bay has
+# one recessed vertical slot holding the F01 and F02 windows with a red-brown brick spandrel between them (brick also
+# in the narrow margins of the bump slots); F03 is blank ashlar on the flanks and has attic windows (ZAT) between
+# short piers on the bump. Slot depth 0.11 per the research; brick margin widths estimated.
 
 
 def strip_op(b, w=1.30):
-    """Wall hole for one rear-projection bay strip, F01 sill to F03 head (filled by strip_fill)."""
-    return (b - w / 2, b + w / 2, Z1[0], Z3[1], "OPEN", False)
+    """Wall hole for one rear-projection bay slot, F01 sill to F02 head (filled by strip_fill)."""
+    return (b - w / 2, b + w / 2, Z1[0], Z2[1], "OPEN", False)
 
 
-def strip_fill(c, pl, b, th, w=1.30):
+def strip_fill(c, pl, b, th, w=1.30, ww=None):
     a0, a1 = b - w / 2, b + w / 2
-    for zz, kind in ((Z1, "F1"), (Z2, "F2"), (Z3, "F3")):
-        window(c, pl, a0, a1, zz[0], zz[1], kind, True)
-    for zh, zs in ((Z1[1], Z2[0]), (Z2[1], Z3[0])):
-        lbox(c.wall, pl, a0, a1, -0.20, -0.09, zh, zs, "brick", "blr")
-        lbox(c.wall, pl, a0, a1, -th, -0.20, zh, zs, "plaster", "flr")
-
-
-def attic_window(c, pl, b, th, w=1.30):
-    a0, a1 = b - w / 2, b + w / 2
-    window(c, pl, a0, a1, ZA[0], ZA[1], "F3", False)
-    lbox(c.wall, pl, a0, a1, -th - 0.02, -th, ZA[0], ZA[1], "plaster", "blrzZ")
+    ww = w if ww is None else ww
+    w0, w1 = b - ww / 2, b + ww / 2
+    for zz, kind in ((Z1, "F1"), (Z2, "F2")):
+        window(c, pl, w0, w1, zz[0], zz[1], kind, True)
+    lbox(c.wall, pl, a0, a1, -0.20, -0.09, Z1[1], Z2[0], "brick", "blr")
+    lbox(c.wall, pl, a0, a1, -th, -0.20, Z1[1], Z2[0], "plaster", "flr")
+    if ww < w - 1e-6:
+        for zz in (Z1, Z2):
+            for (m0, m1, sk) in ((a0, w0, "l"), (w1, a1, "r")):
+                lbox(c.wall, pl, m0, m1, -0.20, -0.09, zz[0], zz[1], "brick", "blrzZ")
+                lbox(c.wall, pl, m0, m1, -th, -0.20, zz[0], zz[1], "plaster", "f" + sk + "zZ")
 
 
 def central_side(c):
@@ -484,31 +505,34 @@ def central_side(c):
     box(t, 12.60, 13.36, 12.37, 12.55, 13.62, 14.15, "lime_c", "")
     facade(c, pl, -10.03, 9.18, 13.75, 16.67, [], [(13.75, 14.15, "lime"), (14.15, 16.67, "lime_s")],
            omat="lime", inner=False)
-    facade(c, pl, -10.47, -10.03, 0.0, 16.67, [], B_STONE, omat="lime", inner=False)
-    # rear projection, SE part
+    facade(c, pl, -10.47, -10.03, 0.0, ZCR, [], B_REAR, omat="lime", inner=False)
+    # rear projection flank, SE part (r02, research answer 7): plain ashlar at G, one 1.30 m recessed slot (F01 and
+    # F02 with a brick spandrel), blank ashlar at F03, entablature 14.45-16.13; pilaster at the wing corner
     pr = Plane("v", -10.47, -1)
-    ops = [op(14.26, 1.30, ZG, "G"), strip_op(14.26)]
-    facade(c, pr, 12.68, 15.84, 0.0, 16.67, ops, B_STONE, omat="lime")
-    strip_fill(c, pr, 14.26, 0.6)
-    pilaster(t, pr, 12.98, 0.6, 3.80, 14.15, proj=0.10, cap=0.5)
-    facade(c, Plane("u", 15.84, -1), -11.07, -10.47, 0.0, 16.67, [], B_STONE, omat="lime", inner=False)
+    facade(c, pr, 12.68, 15.84, 0.0, ZCR, [strip_op(14.09)], B_REAR, omat="lime")
+    strip_fill(c, pr, 14.09, 0.6)
+    pilaster(t, pr, 12.98, 0.6, 3.80, 10.99, proj=0.10, cap=0.5)
+    facade(c, Plane("u", 15.84, -1), -11.07, -10.47, 0.0, ZCR, [], B_REAR, omat="lime", inner=False)
 
 
 def central(c):
     """Full-width central pieces: rear projection bump and the loggia back wall."""
     t = c.trim
     pl = Plane("v", -11.07, -1)
-    BB = [17.205, 19.48, 21.755]
-    ops = [op(BB[0], 1.30, ZG, "G"), op(BB[2], 1.30, ZG, "G"), (BB[1] - 0.75, BB[1] + 0.75, 0.12, 2.60, "D2", False)]
+    # bump (r02, research answer 7): G windows (estimated; no exit door per the BEP), one 1.39 m recessed slot per
+    # bay with 1.19 m F01/F02 windows, brick margins and spandrel, F02 keystones, attic windows between short piers
+    # above the belt, four 0.76 m colossal pilasters, the belt course run around the whole projection
+    ops = []
     for b in BB:
-        ops += [strip_op(b), (b - 0.65, b + 0.65, ZA[0], ZA[1], "OPEN", False)]
-    facade(c, pl, 15.84, 23.12, 0.0, 16.67, ops, B_STONE, omat="lime", th=1.2)
+        ops += [op(b, 1.30, ZG, "G"), strip_op(b, 1.39), (b - 0.62, b + 0.62, ZAT[0], ZAT[1], "F3", False)]
+    facade(c, pl, 15.84, 23.12, 0.0, ZCR, ops, B_REAR, omat="lime", th=1.2)
     for b in BB:
-        strip_fill(c, pl, b, 1.2)
-        attic_window(c, pl, b, 1.2)
-    for a in (16.09, 18.32, 20.64, 22.87):
-        pilaster(t, pl, a, 0.5, 3.80, 14.15, proj=0.10, cap=0.5)
-    surround(t, pl, BB[1] - 0.75, BB[1] + 0.75, 0.12, 2.60)
+        strip_fill(c, pl, b, 1.2, 1.39, 1.19)
+        keystone(t, pl, b, 10.50, 10.96)
+    for a in PIL_B:
+        pilaster(t, pl, a, 0.76, 3.80, 10.99, proj=0.10, cap=0.5)
+        lbox(t, pl, a - 0.38, a + 0.38, 0, 0.10, 12.14, 14.45, "lime", "b")
+    sweep(t, RP_BELT, False, P_BELT, "lime_s", caps=True)
     pl = Plane("v", 11.2, 1)
     C = [14.28, 16.88, 19.48, 22.08, 24.68]
     ops = [op(C[0], 1.42, Z1, "F1"), op(C[4], 1.42, Z1, "F1")]
@@ -548,10 +572,29 @@ def antefixes(m, p0, p1, out, pitch=1.5):
                "lime_s", back=True)
 
 
-def wing_mouldings(m):
-    for piece in BASE_PIECES:
+def base_pieces(se):
+    """Base moulding runs (r02): gaps at the end-face twin doors and, SE only, at the rear pavilion door and the
+    Staff Entrance flight; continuous across the front pavilion, the NW rear pavilion and the NW stair bay."""
+    p = [[(12.68, 9.18), (-3.38, 9.18), (-3.38, 10.04), (-15.56, 10.04), (-15.56, ED[1][1])],
+         [(-15.56, ED[1][0]), (-15.56, ED[0][1])]]
+    if se:
+        p += [[(-15.56, ED[0][0]), (-15.56, -10.90), (-10.47, -10.90)],
+              [(-8.47, -10.90), (-3.38, -10.90), (-3.38, -10.03)],
+              [(1.10, -10.03), (12.68, -10.03)]]
+    else:
+        p.append([(-15.56, ED[0][0]), (-15.56, -10.90), (-3.38, -10.90), (-3.38, -10.03), (12.68, -10.03)])
+    return p
+
+
+def wing_mouldings(m, se=False):
+    for piece in base_pieces(se):
         sweep(m, piece, False, P_BASE, "lime_s", caps=True)
-    for prof in (P_WT, P_BELT, P_BED, P_COR):
+    if se:  # water table stops at the Staff Entrance surround
+        sweep(m, PATH[:-1] + [(WT_DOOR[0], -10.03)], False, P_WT, "lime_s", caps=False)
+        sweep(m, [(WT_DOOR[1], -10.03), PATH[-1]], False, P_WT, "lime_s", caps=False)
+    else:
+        sweep(m, PATH, False, P_WT, "lime_s", caps=False)
+    for prof in (P_BELT, P_BED, P_COR):
         sweep(m, PATH, False, prof, "lime_s", caps=False)
     outs = poly_out(PATH, False)
     for i in range(len(PATH) - 1):
@@ -576,7 +619,7 @@ def build_facades(M, coll, parent, build):
         rear_wing(c)
         central_side(c)
         fillers(c)
-        wing_mouldings(Mirror(mould) if mirror else mould)
+        wing_mouldings(Mirror(mould) if mirror else mould, se=not mirror)
     central(Ctx(mbs, False))
     objs = [build(mbs[k], M, coll, parent, merge=k in ("wall", "trim", "fr", "dr", "rail")) for k, _ in NAMES]
     objs.append(build(mould, M, coll, parent, merge=True))
