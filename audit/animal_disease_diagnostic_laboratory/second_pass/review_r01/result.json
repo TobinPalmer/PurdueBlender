@@ -1,0 +1,228 @@
+{
+  "building_id": "animal_disease_diagnostic_laboratory",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/animal_disease_diagnostic_laboratory.blend",
+  "asset_sha256": "8f3e092bfa9c9f0d93c631f42d95b5947d35820b0468a87044e5f9a22707cb51",
+  "reviewer": "independent-second-pass-reviewer",
+  "reviewed_at": "2026-12-08T12:20:00Z",
+  "score": 8.2,
+  "exterior_score": 8.7,
+  "interior_score": 7.7,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior_massing_footprint_and_roof": 8.8,
+    "exterior_facade_fenestration_and_details": 8.2,
+    "exterior_materials_and_neutral_daylight": 9.2,
+    "interior_spatial_completeness_and_enclosure": 7.2,
+    "interior_architectural_detail_and_furnishings": 7.5,
+    "interior_native_lighting_and_ceilings": 8.5,
+    "technical_gates_and_portability": 8.5
+  },
+  "evidence": {
+    "inspection_report": "audit/animal_disease_diagnostic_laboratory/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/animal_disease_diagnostic_laboratory/second_pass/review_r01/inspect_and_render.py",
+    "independent_renders_dir": "audit/animal_disease_diagnostic_laboratory/second_pass/review_r01/renders/",
+    "gallery_dir": null,
+    "counts": {
+      "objects": 169,
+      "meshes": 11,
+      "lights": 157,
+      "cameras": 0,
+      "font_objects": 0,
+      "stray_objects": 0,
+      "verts": 136728,
+      "faces": 101656,
+      "materials": 56,
+      "packed_images": 2,
+      "unpacked_images": 0,
+      "external_fonts": 0,
+      "external_libs": 0,
+      "same_facing_sat_overlaps_4mm": 0,
+      "same_facing_sat_overlaps_6mm": 0,
+      "same_mat_cross_obj_sat_overlaps_4mm": 0,
+      "same_mat_cross_obj_sat_overlaps_6mm": 0,
+      "int_protrusion_vertex_count": 8,
+      "blocked_glazing_count": 0,
+      "exterior_glazing_tris_checked": 2313
+    }
+  },
+  "reviewed_views": [
+    "revision_r01/renders_exterior/ext_01_west_elevation.png",
+    "revision_r01/renders_exterior/ext_02_east_elevation.png",
+    "revision_r01/renders_exterior/ext_03_north_elevation.png",
+    "revision_r01/renders_exterior/ext_04_south_elevation.png",
+    "revision_r01/renders_exterior/ext_05_sw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_06_nw_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_07_se_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_08_ne_hero_oblique.png",
+    "revision_r01/renders_exterior/ext_09_west_entrance_signage.png",
+    "revision_r01/renders_exterior/ext_10_east_loading_dock.png",
+    "revision_r01/renders_exterior/ext_11_roof_ortho.png",
+    "revision_r01/renders_interior/plan_01_floor1_cutaway.png",
+    "revision_r01/renders_interior/plan_02_floor2_cutaway.png",
+    "revision_r01/renders_interior/plan_03_floor3_cutaway.png",
+    "revision_r01/renders_interior/plan_04_penthouse_mech.png",
+    "revision_r01/renders_interior/int_01_1f_reception_lobby.png",
+    "revision_r01/renders_interior/int_02_1f_bacteriology_lab.png",
+    "revision_r01/renders_interior/int_03_1f_necropsy_suite.png",
+    "revision_r01/renders_interior/int_04_1f_receiving_dock_int.png",
+    "revision_r01/renders_interior/int_05_2f_bsl3_containment.png",
+    "revision_r01/renders_interior/int_06_2f_histology_lab.png",
+    "revision_r01/renders_interior/int_07_3f_boardroom_conference.png",
+    "revision_r01/renders_interior/int_08_3f_digital_pathology.png",
+    "revision_r01/renders_interior/int_09_1f_ada_restroom.png",
+    "revision_r01/renders_interior/int_10_north_stairwell.png",
+    "revision_r01/renders_interior/int_11_4f_mech_hepa_penthouse.png",
+    "revision_r01/renders_interior/int_12_2f_faculty_office.png",
+    "review_r01/renders/ext_01_entrance_canopy_signage_oblique.png",
+    "review_r01/renders/ext_02_se_loading_dock_closeup.png",
+    "review_r01/renders/ext_03_rooftop_penthouse_stacks_hatch.png",
+    "review_r01/renders/ext_04_nw_corner_stair_reveals.png",
+    "review_r01/renders/ext_05_se_wing_rooftop_stack_and_corner.png",
+    "review_r01/renders/int_01_lobby_reception_sign_closeup.png",
+    "review_r01/renders/int_02_receiving_dock_ramp_and_door.png",
+    "review_r01/renders/int_03_necropsy_curb_monorail_reverse.png",
+    "review_r01/renders/int_04_2f_bsl3_cabinet_door_clash.png",
+    "review_r01/renders/int_05_2f_toxicology_microscopes_hoods.png",
+    "review_r01/renders/int_06_3f_boardroom_reverse.png",
+    "review_r01/renders/int_07_2f_faculty_office_reverse.png",
+    "review_r01/renders/int_08_north_stairwell_upper_landing.png",
+    "review_r01/renders/int_09_1f_ada_restroom_stalls_closeup.png",
+    "review_r01/renders/int_10_4f_mech_catwalk_ahu_piping.png",
+    "review_r01/renders/int_11_central_stairwell_landing.png",
+    "review_r01/renders/int_12_2f_west_study_and_corridor.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "high",
+      "category": "exterior_and_gate",
+      "summary": "2F ceiling grid bars protrude 0.64 m outside the west entrance pavilion brick facade (fails 0-protrusion gate).",
+      "details": "8 vertices of ADDL_CeilingsLights (z=[8.086, 8.096], at v=[-5.898, -5.862] and v=[-3.498, -3.462]) extend west to u=-19.370, piercing 0.6373 m outside the stepped southern half of the west entrance pavilion wall (u≈-18.73) directly above the two right-hand 2F window lintels and casting visible shadows on the brick.",
+      "evidence_views": [
+        "revision_r01/renders_exterior/ext_09_west_entrance_signage.png",
+        "revision_r01/renders_exterior/ext_11_roof_ortho.png",
+        "review_r01/renders/ext_01_entrance_canopy_signage_oblique.png"
+      ],
+      "action": "Clip all ceiling T-bar grid strips in the southern half of the west entrance pavilion (v < -1.2) to terminate cleanly inside the interior drywall face (u >= -18.30) so 0 interior vertices protrude outside the exterior footprint."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "medium",
+      "category": "exterior",
+      "summary": "Rooftop access hatch safety guardrail is missing all horizontal rails.",
+      "details": "On the north main roof (u∈[-5.57, -4.03], v∈[29.43, 30.97], z∈[13.08, 14.08]), ADDL_RoofsPenthouse has four isolated vertical safety-yellow corner posts (32 vertical faces) and 0 horizontal rail faces connecting them.",
+      "evidence_views": [
+        "review_r01/renders/ext_03_rooftop_penthouse_stacks_hatch.png"
+      ],
+      "action": "Add top rails (z≈14.06), mid rails (z≈13.58) on three sides of the hatch perimeter, and a self-closing safety gate bar on the entry side."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "low",
+      "category": "exterior_and_interior",
+      "summary": "West entrance planter shrubs and interior lobby potted plants are crude faceted low-poly spheres.",
+      "details": "The exterior limestone planter beside the main entrance pier shows three squashed low-poly faceted mint-green spheres, and lobby potted plants use similar primitive faceted balls on straight rods.",
+      "evidence_views": [
+        "revision_r01/renders_exterior/ext_09_west_entrance_signage.png",
+        "review_r01/renders/ext_01_entrance_canopy_signage_oblique.png",
+        "revision_r01/renders_interior/int_01_1f_reception_lobby.png"
+      ],
+      "action": "Replace with smooth-shaded, multi-clustered organic foliage with darker natural green variation and recessed soil/mulch beds."
+    },
+    {
+      "id": "INT-1",
+      "severity": "high",
+      "category": "interior",
+      "summary": "3F boardroom whiteboard cantilevers 1.20 m past the south partition wall into mid-air over the open hallway.",
+      "details": "ADDL_FurnitureFixtures/ADDL_Whiteboard at v=[-8.99, -8.94], z=[9.65, 10.85] spans u=[-11.00, -6.20], whereas the supporting south partition wall (ADDL_InteriorStructure at v=-9.00) ends at u=-7.40, leaving 1.20 m of whiteboard hanging unsupported in mid-air across the corridor.",
+      "evidence_views": [
+        "review_r01/renders/int_06_3f_boardroom_reverse.png"
+      ],
+      "action": "Center and resize the 3F boardroom whiteboard cleanly within the solid wall span (e.g., u∈[-13.2, -8.8]) with an aluminum perimeter frame and marker tray."
+    },
+    {
+      "id": "INT-2",
+      "severity": "high",
+      "category": "interior",
+      "summary": "1F Receiving Dock: north service door blocked 50% by raised concrete dock deck/guardrail, plus open sky-leak gap in NE upper corner and 16 mm overhead door panel gaps.",
+      "details": "(a) The north exterior service door (ADDL_DoorsFrames, u=[15.25, 16.35], v=-15.15, z=[0.39, 2.57]) is overlapped across its eastern 0.55 m (~50% of width) by the raised concrete dock deck (u=[15.80, 19.48], z=[0.37, 1.10]) and yellow guardrail (u=15.90, z=[1.10, 2.10]). (b) In the NE upper corner (u≈19.48, v≈-15.31, z=4.10), the east exterior wall ends at z=4.10 while the 2F floor slab stops 12 mm short of the north wall (v=-15.322 vs -15.310), creating an open gap to the sky (dock_ne_corner_sky_leak_rays=2) that casts a sharp diagonal bright light streak across the north wall. (c) Horizontal 16 mm open daylight gaps exist between the sectional overhead garage door panels (z=2.210..2.226, 2.754..2.770, 3.298..3.314).",
+      "evidence_views": [
+        "revision_r01/renders_interior/int_04_1f_receiving_dock_int.png",
+        "review_r01/renders/int_02_receiving_dock_ramp_and_door.png"
+      ],
+      "action": "Relocate the north exterior service door west onto the floor-level apron (e.g. u∈[13.5, 14.6], clear of stairs/deck and shelving); extend the east wall spandrel continuously past z=4.55 and seal the 2F slab edge flush to v=-15.31; close the 16 mm gaps between garage door sections with dark rubber weatherseal strips."
+    },
+    {
+      "id": "INT-3",
+      "severity": "high",
+      "category": "interior",
+      "summary": "2F BSL-3 Containment Lab fume hood physically blocks half of the corridor double wood doorway.",
+      "details": "A fume hood (ADDL_LabEquipment, u=[0.69, 1.51], v=[-26.40, -24.60], z=[4.51, 6.76]) sits 0.20 m in front of the west corridor double doorway (ADDL_DoorsFrames, u=0.45, v=[-24.95, -23.05]) and overlaps 0.35 m of the opening width, visually blocking ~40-50% of the door leaf. Also the adjacent corner autoclave/freezer box is a featureless plain white block.",
+      "evidence_views": [
+        "revision_r01/renders_interior/int_05_2f_bsl3_containment.png",
+        "review_r01/renders/int_04_2f_bsl3_cabinet_door_clash.png"
+      ],
+      "action": "Move the fume hood south along the west wall (e.g. v∈[-28.8, -27.0], >=1.5 m clear of the door frame at v=-24.99) or onto the south/east containment wall, and add door frame, handle, and pressure/temperature display detail to the corner autoclave/freezer unit."
+    },
+    {
+      "id": "INT-4",
+      "severity": "high",
+      "category": "interior",
+      "summary": "Exposed exterior red brick faces into the interior of the 2F west entrance pavilion study room.",
+      "details": "At both stepped inside corners of the 2F west entrance pavilion (v≈-1.2 and v≈-8.8), full-height vertical strips of exterior brick (ADDL_Brick) remain exposed inside the drywall-finished interior room.",
+      "evidence_views": [
+        "review_r01/renders/int_12_2f_west_study_and_corridor.png"
+      ],
+      "action": "Assign ADDL_Drywall to all inward-facing interior return jambs/end-caps of the west entrance pavilion walls on 1F and 2F so zero exterior brick is visible indoors."
+    },
+    {
+      "id": "INT-5",
+      "severity": "medium",
+      "category": "interior",
+      "summary": "Stairwell wall/slab enclosure gaps, abrupt handrail terminations, and dark central stairwell soffit.",
+      "details": "In the North Stairwell, the south partition wall (u_max=10.828) stops 12 mm short of the east exterior wall (u_min=10.840), producing a bright vertical light crack on upper floors, and the floor slab edge leaves an unfinished dark recessed band. In the Central Stairwell, there is a bright horizontal seam along the exposed dark concrete slab edge, thin bright gaps between treads/risers under the dark soffit, handrails terminate abruptly at the top tread without horizontal landing returns, and the stair underside is under-lit.",
+      "evidence_views": [
+        "revision_r01/renders_interior/int_10_north_stairwell.png",
+        "review_r01/renders/int_08_north_stairwell_upper_landing.png",
+        "review_r01/renders/int_11_central_stairwell_landing.png"
+      ],
+      "action": "Seal the 12 mm north stairwell corner gap flush to u=10.840, line exposed slab edges continuously with drywall inside both stair shafts, close tread/riser gaps, add proper horizontal landing guardrails/wall returns, and add soft invisible AREA lights at stair landings."
+    },
+    {
+      "id": "INT-6",
+      "severity": "low",
+      "category": "interior",
+      "summary": "Secondary interior polish: lobby sign legibility over matching oak slats, sparse 2F faculty offices, flat-shaded 4F pipes, and simple 3F slide scanners.",
+      "details": "(a) Gold 'INDIANA ADDL | RECEPTION' letters sit directly over warm oak vertical slats of nearly identical hue, reducing straight-on contrast, and lobby sofas are boxy un-beveled slabs. (b) 2F faculty offices have completely blank long walls and desks lacking keyboards/mice/task lamps. (c) 4F mechanical penthouse color-coded pipes are flat-shaded 6-sided prisms. (d) 3F digital pathology slide scanners are simple white boxes with flat blue rectangles.",
+      "evidence_views": [
+        "revision_r01/renders_interior/int_01_1f_reception_lobby.png",
+        "review_r01/renders/int_01_lobby_reception_sign_closeup.png",
+        "revision_r01/renders_interior/int_12_2f_faculty_office.png",
+        "review_r01/renders/int_07_2f_faculty_office_reverse.png",
+        "review_r01/renders/int_10_4f_mech_catwalk_ahu_piping.png",
+        "revision_r01/renders_interior/int_08_3f_digital_pathology.png"
+      ],
+      "action": "Mount a slim dark-charcoal/bronze backing strip behind the lobby gold letters and add seat/back cushion detail to sofas; add keyboards/mice/desk lamps and framed whiteboards/art to faculty offices; smooth-shade/increase segments on 4F piping with flange rings; add recessed tray/bezel detail to 3F digital pathology scanners."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "manifest_collection_and_root_ok": true,
+    "zero_stray_objects": true,
+    "zero_cameras_in_asset": true,
+    "portable_materials_and_packed_textures": true,
+    "zero_external_fonts_or_libraries": true,
+    "native_invisible_cycles_lights_only": true,
+    "zero_same_facing_sat_coplanar_overlaps": true,
+    "zero_interior_protrusions_outside_footprint": false,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

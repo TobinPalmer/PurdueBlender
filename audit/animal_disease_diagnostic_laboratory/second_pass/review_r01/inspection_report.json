@@ -1,0 +1,488 @@
+{
+  "building_id": "animal_disease_diagnostic_laboratory",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/animal_disease_diagnostic_laboratory.blend",
+  "expected_sha256": "8f3e092bfa9c9f0d93c631f42d95b5947d35820b0468a87044e5f9a22707cb51",
+  "asset_sha256": "8f3e092bfa9c9f0d93c631f42d95b5947d35820b0468a87044e5f9a22707cb51",
+  "sha256_verified": true,
+  "scene_name": "Scene",
+  "scene_match": true,
+  "collections": [
+    "Asset_animal_disease_diagnostic_laboratory"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_animal_disease_diagnostic_laboratory",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_non_root": [],
+  "object_count": 169,
+  "mesh_count": 11,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "total_verts": 136728,
+  "total_faces": 101656,
+  "material_count": 56,
+  "lights": {
+    "count": 157,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 140.0,
+    "max_energy": 260.0
+  },
+  "packed_images": [
+    {
+      "name": "ADDL_Img_DigitalPathology",
+      "size": [
+        512,
+        320
+      ],
+      "bytes": 7133
+    },
+    {
+      "name": "ADDL_Img_SurveillanceMap",
+      "size": [
+        512,
+        320
+      ],
+      "bytes": 5809
+    }
+  ],
+  "invalid_packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -19.9628,
+      19.5392
+    ],
+    "y": [
+      -37.5494,
+      40.9888
+    ],
+    "z": [
+      0.0,
+      17.72
+    ],
+    "dx": 39.502,
+    "dy": 78.5381,
+    "dz": 17.72
+  },
+  "baseline_bounds_m": {
+    "file": "baseline.blend",
+    "x": [
+      -19.9502,
+      19.5484
+    ],
+    "y": [
+      -37.5394,
+      40.9646
+    ],
+    "z": [
+      0.05,
+      17.7236
+    ],
+    "dx": 39.4986,
+    "dy": 78.504,
+    "dz": 17.6736
+  },
+  "manifest_entry": {
+    "id": "animal_disease_diagnostic_laboratory",
+    "kind": "detailed",
+    "scene": "Scene",
+    "collection": "Asset_animal_disease_diagnostic_laboratory",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -196.3559772433905,
+      -1028.3665309334529
+    ],
+    "local_bounds_m": [
+      [
+        -19.950218200683594,
+        19.548385620117188
+      ],
+      [
+        -37.539390563964844,
+        40.96461486816406
+      ],
+      [
+        0.05000000074505806,
+        17.723600387573242
+      ]
+    ]
+  },
+  "footprint_polygon_verts": 18,
+  "int_protrusion_vertex_count": 8,
+  "int_protrusion_samples": [
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6373,
+      "xyz": [
+        -19.514,
+        -5.403,
+        8.086
+      ],
+      "uvz": [
+        -19.37,
+        -5.898,
+        8.086
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6373,
+      "xyz": [
+        -19.513,
+        -5.367,
+        8.086
+      ],
+      "uvz": [
+        -19.37,
+        -5.862,
+        8.086
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6373,
+      "xyz": [
+        -19.514,
+        -5.403,
+        8.096
+      ],
+      "uvz": [
+        -19.37,
+        -5.898,
+        8.096
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6373,
+      "xyz": [
+        -19.513,
+        -5.367,
+        8.096
+      ],
+      "uvz": [
+        -19.37,
+        -5.862,
+        8.096
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6371,
+      "xyz": [
+        -19.453,
+        -3.004,
+        8.086
+      ],
+      "uvz": [
+        -19.37,
+        -3.498,
+        8.086
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6371,
+      "xyz": [
+        -19.452,
+        -2.968,
+        8.086
+      ],
+      "uvz": [
+        -19.37,
+        -3.462,
+        8.086
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6371,
+      "xyz": [
+        -19.453,
+        -3.004,
+        8.096
+      ],
+      "uvz": [
+        -19.37,
+        -3.498,
+        8.096
+      ]
+    },
+    {
+      "obj": "ADDL_CeilingsLights",
+      "dist_out_m": 0.6371,
+      "xyz": [
+        -19.452,
+        -2.968,
+        8.096
+      ],
+      "uvz": [
+        -19.37,
+        -3.462,
+        8.096
+      ]
+    }
+  ],
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "same_mat_cross_obj_coplanar_4mm": 0,
+  "same_mat_cross_obj_coplanar_6mm": 0,
+  "diff_mat_coplanar_samples": [],
+  "same_mat_cross_samples": [],
+  "exterior_glazing_tris_checked": 2313,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "architectural_defect_diagnostics": {
+    "roof_hatch_yellow_vert_faces": 32,
+    "roof_hatch_yellow_horiz_rail_faces": 0,
+    "boardroom_whiteboard_u_m": [
+      -11.0,
+      -6.2
+    ],
+    "boardroom_south_wall_u_max_m": -7.4,
+    "boardroom_whiteboard_cantilever_m": 1.2,
+    "dock_north_door_u_m": [
+      15.249,
+      16.351
+    ],
+    "dock_raised_deck_u_m": [
+      15.8,
+      18.23
+    ],
+    "dock_door_blocked_width_m": 0.551,
+    "dock_ne_corner_sky_leak_rays": 2,
+    "bsl3_corridor_door_v_m": [
+      -24.951,
+      -23.049
+    ],
+    "bsl3_fume_hood_v_m": [
+      -26.4,
+      -24.6
+    ],
+    "bsl3_door_overlap_v_m": 0.351,
+    "north_stairwell_south_wall_u_max_m": 10.828,
+    "north_stairwell_east_wall_u_min_m": 10.84,
+    "north_stairwell_corner_gap_mm": 12.0
+  },
+  "meshes": [
+    {
+      "name": "ADDL_ExteriorShell",
+      "verts": 1968,
+      "faces": 1476,
+      "materials": 7,
+      "bounds_x": [
+        -19.877,
+        19.453
+      ],
+      "bounds_y": [
+        -37.463,
+        40.898
+      ],
+      "bounds_z": [
+        0.36,
+        15.8
+      ]
+    },
+    {
+      "name": "ADDL_TrimLimestone",
+      "verts": 10514,
+      "faces": 7926,
+      "materials": 16,
+      "bounds_x": [
+        -19.963,
+        19.539
+      ],
+      "bounds_y": [
+        -37.549,
+        40.989
+      ],
+      "bounds_z": [
+        0.0,
+        15.88
+      ]
+    },
+    {
+      "name": "ADDL_RoofsPenthouse",
+      "verts": 1876,
+      "faces": 1230,
+      "materials": 12,
+      "bounds_x": [
+        -19.504,
+        19.072
+      ],
+      "bounds_y": [
+        -37.082,
+        40.516
+      ],
+      "bounds_z": [
+        8.1,
+        17.72
+      ]
+    },
+    {
+      "name": "ADDL_Glazing",
+      "verts": 5128,
+      "faces": 3846,
+      "materials": 1,
+      "bounds_x": [
+        -19.743,
+        19.31
+      ],
+      "bounds_y": [
+        -37.315,
+        40.749
+      ],
+      "bounds_z": [
+        0.525,
+        14.611
+      ]
+    },
+    {
+      "name": "ADDL_DoorsFrames",
+      "verts": 5880,
+      "faces": 4404,
+      "materials": 7,
+      "bounds_x": [
+        -18.66,
+        18.031
+      ],
+      "bounds_y": [
+        -31.527,
+        37.413
+      ],
+      "bounds_z": [
+        0.365,
+        15.092
+      ]
+    },
+    {
+      "name": "ADDL_Signage",
+      "verts": 19200,
+      "faces": 16444,
+      "materials": 2,
+      "bounds_x": [
+        -19.915,
+        19.356
+      ],
+      "bounds_y": [
+        -27.12,
+        4.766
+      ],
+      "bounds_z": [
+        2.228,
+        5.619
+      ]
+    },
+    {
+      "name": "ADDL_InteriorStructure",
+      "verts": 2504,
+      "faces": 1878,
+      "materials": 12,
+      "bounds_x": [
+        -19.505,
+        19.072
+      ],
+      "bounds_y": [
+        -37.094,
+        40.528
+      ],
+      "bounds_z": [
+        0.342,
+        12.57
+      ]
+    },
+    {
+      "name": "ADDL_CeilingsLights",
+      "verts": 3592,
+      "faces": 2694,
+      "materials": 3,
+      "bounds_x": [
+        -19.514,
+        18.933
+      ],
+      "bounds_y": [
+        -36.932,
+        39.367
+      ],
+      "bounds_z": [
+        4.056,
+        15.636
+      ]
+    },
+    {
+      "name": "ADDL_LabEquipment",
+      "verts": 48492,
+      "faces": 32750,
+      "materials": 15,
+      "bounds_x": [
+        -14.313,
+        18.694
+      ],
+      "bounds_y": [
+        -35.397,
+        36.797
+      ],
+      "bounds_z": [
+        0.365,
+        11.22
+      ]
+    },
+    {
+      "name": "ADDL_FurnitureFixtures",
+      "verts": 36498,
+      "faces": 28292,
+      "materials": 29,
+      "bounds_x": [
+        -17.782,
+        11.358
+      ],
+      "bounds_y": [
+        -31.496,
+        40.331
+      ],
+      "bounds_z": [
+        0.23,
+        13.582
+      ]
+    },
+    {
+      "name": "ADDL_MechanicalHVAC",
+      "verts": 1076,
+      "faces": 716,
+      "materials": 11,
+      "bounds_x": [
+        -8.644,
+        7.261
+      ],
+      "bounds_y": [
+        -17.667,
+        18.398
+      ],
+      "bounds_z": [
+        12.806,
+        15.64
+      ]
+    }
+  ]
+}
