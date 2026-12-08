@@ -27,7 +27,7 @@ import sp_kit as K  # noqa: E402
 
 BID = 'agricultural_administration_building'
 BLEND = os.path.join(REPO, 'modular', 'buildings', BID + '.blend')
-REV = 'r01'
+REV = 'r02'
 
 # ----------------------------------------------------------------------------------------------
 # GIS ring (local metres, clockwise), dossier section 2 / cache refs ring_local_xy.json
@@ -1212,6 +1212,8 @@ def main(save=True):
         pv.hide_render = True           # kept in the scene layout, excluded from renders
     for sc in bpy.data.scenes:
         sc.render.filepath = '//'       # baseline pointed at another machine's absolute path
+        sc.render.engine = 'CYCLES'     # r02: baseline scene was EEVEE (headless EEVEE crashes here; brief 4)
+        sc.cycles.device = 'CPU'
     if A.root is None:
         root = bpy.data.objects.new('AssetRoot', None)
         root.empty_display_type = 'PLAIN_AXES'

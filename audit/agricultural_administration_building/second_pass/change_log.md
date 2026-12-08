@@ -216,3 +216,11 @@ before chain A started, so r01 was re-frozen with them instead of building them 
   - E1 F1 projects to x 452–560; the photo has 468–597.
 - **Consequence:** S07 matched renders show E1 misaligned by 16–37 px whatever the model does. Research request 3
   asks for a refit with control points spread across E10.
+
+## r02 (in progress; not built yet)
+
+Only in the main builder so far (REV 'r02'). Findings from the r01 review are added before r02 is frozen.
+
+- **Scene engine:** set to Cycles with the CPU device. The scene was still EEVEE, inherited from the baseline;
+  headless EEVEE crashes on this machine (brief section 4). Renders are not affected, because `sp_render.py` sets
+  its own engine.
