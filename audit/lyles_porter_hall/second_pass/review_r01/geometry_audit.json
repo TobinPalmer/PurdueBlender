@@ -1,0 +1,49 @@
+{
+  "asset_path": "modular/buildings/lyles_porter_hall.blend",
+  "asset_sha256": "5030d17a2fb4fd7349fa1e8b2e73c57aa4ee86ee3aa72f62b06d866d449f561f",
+  "scene_name": "Scene",
+  "collection_found": true,
+  "collection_name": "Asset_lyles_porter_hall",
+  "collection_objects": 56,
+  "scene_objects": 56,
+  "stray_objects": [],
+  "mesh_objects": 6,
+  "light_objects": 50,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 46,
+  "total_verts": 59736,
+  "total_faces": 40166,
+  "packed_images": [
+    "LYLE_Packed_Atrium_Sign",
+    "LYLE_Packed_Audiogram_Art",
+    "LYLE_Packed_Campus_Art",
+    "LYLE_Packed_Clinic_Sign",
+    "LYLE_Packed_IUSM_Sign",
+    "LYLE_Packed_Monument_Sign"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -45.701,
+    -35.3555,
+    0.0
+  ],
+  "bbox_max": [
+    46.2656,
+    34.7135,
+    16.45
+  ],
+  "bbox_size": [
+    91.9666,
+    70.069,
+    16.45
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": [],
+  "ext_glass_faces_checked": 316,
+  "blocked_ext_glass_count": 0,
+  "blocked_ext_glass_samples": []
+}

@@ -1,0 +1,239 @@
+{
+  "building_id": "frieda_parker_hall",
+  "revision": "r01",
+  "asset_path": "modular/buildings/frieda_parker_hall.blend",
+  "asset_sha256": "950b9ae2a40371f879951dde930a8c7d46ee81583045716c7b34ac986bdcaecb",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-08T00:08:00Z",
+  "score": 6.7,
+  "exterior_score": 8.75,
+  "interior_score": 6.7,
+  "max_score": 10,
+  "criteria": {
+    "exterior_massing_and_footprint": 9.5,
+    "exterior_facade_and_materials": 8.2,
+    "exterior_enclosure_and_glazing": 8.4,
+    "exterior_site_and_signage": 8.9,
+    "interior_enclosure_and_safety": 6.2,
+    "interior_glazing_and_materials": 6.0,
+    "interior_lighting_and_atmosphere": 7.4,
+    "interior_furnishing_and_craftsmanship": 7.1,
+    "technical_hygiene_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/frieda_parker_hall/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/frieda_parker_hall/second_pass/review_r01/inspect_and_render.py",
+    "scene_name": "Building_frieda_parker_hall",
+    "collection_name": "Asset_frieda_parker_hall",
+    "root_name": "AssetRoot_frieda_parker_hall",
+    "total_objects": 552,
+    "mesh_objects": 461,
+    "light_objects": 90,
+    "total_verts": 194458,
+    "total_faces": 136624,
+    "materials_count": 54,
+    "packed_images_count": 9,
+    "unpacked_images_count": 0,
+    "external_libraries_count": 0,
+    "external_fonts_count": 0,
+    "leaked_objects_count": 0,
+    "cameras_count": 0,
+    "bad_visible_lights_count": 0,
+    "bounds_min": [-35.46, -49.692, -0.24],
+    "bounds_max": [27.4, 49.702, 25.28],
+    "dimensions_m": [62.86, 99.394, 25.52],
+    "sat_6mm_diff_count": 0,
+    "sat_6mm_same_count": 0,
+    "glazing_panes_checked": 2164,
+    "blocked_glazing_count": 0,
+    "glass_shaders_principled_fields": {
+      "FPH_Glass_Arch": {},
+      "FPH_Glass_Clear": {}
+    }
+  },
+  "reviewed_views": [
+    "audit/frieda_parker_hall/second_pass/sources/purdue_housing_exterior.jpg",
+    "audit/frieda_parker_hall/second_pass/sources/sv_02.jpg",
+    "audit/frieda_parker_hall/second_pass/sources/sv_04.jpg",
+    "audit/frieda_parker_hall/second_pass/sources/sv_08.jpg",
+    "audit/frieda_parker_hall/second_pass/sources/sv_12.jpg",
+    "audit/frieda_parker_hall/second_pass/sources/esri_z19_aerial_clean.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_01_east_main_sv02.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_02_ne_corner_sv04.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_03_courtyard_g4.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_04_se_corner_sv12.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_05_west_end_sv08.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_06_nw_oblique.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_07_north_ortho.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_08_south_ortho.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_09_aerial_sw.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/ext_10_aerial_ne.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_01_lobby_reception.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_02_lobby_lounge_fireplace.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_03_chick_fil_a.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_04_jersey_mikes.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_05_south_commons.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_06_sky_lounge_4f.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_07_sky_bridge.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_08_exposed_stairwell.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_09_semi_suite_bedroom.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_10_semi_suite_bath.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_11_corner_suite_living.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/int_12_public_restroom.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/cut_01_aerial_1f.png",
+    "audit/frieda_parker_hall/second_pass/revision_r01/renders/cut_02_aerial_4f.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/ext_p01_courtyard_retail_close.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/ext_p02_west_end_1f_close.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/ext_p03_east_tower_top_close.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p01_exposed_stair_landing.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p02_sky_bridge_close.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p03_semi_suite_bath_shower.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p04_semi_suite_reverse.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p05_1f_study_room.png",
+    "audit/frieda_parker_hall/second_pass/review_r01/renders/int_p06_1f_laundry_mailroom.png"
+  ],
+  "findings": [
+    {
+      "id": "GLASS-1",
+      "severity": "critical",
+      "scope": "exterior+interior",
+      "location": "All glazed curtain walls, Sky-Bridges (2F-6F), 4F Sky-Lounge, Semi-Suite shower glass, and retail sneeze guards",
+      "views": [
+        "revision_r01/renders/int_07_sky_bridge.png",
+        "review_r01/renders/int_p02_sky_bridge_close.png",
+        "revision_r01/renders/int_10_semi_suite_bath.png",
+        "review_r01/renders/int_p03_semi_suite_bath_shower.png",
+        "revision_r01/renders/int_06_sky_lounge_4f.png",
+        "revision_r01/renders/ext_02_ne_corner_sv04.png",
+        "revision_r01/renders/ext_04_se_corner_sv12.png"
+      ],
+      "issue": "FPH_Glass_Arch and FPH_Glass_Clear use raw refractive ShaderNodeBsdfGlass on thick double-sided glass boxes (0 Principled BSDF nodes detected in inspection_report.json), triggering severe Cycles total-internal-reflection artifacts: Sky-Bridge glazing turns 100% pitch-black mirror-opaque at grazing angles, Semi-Suite shower glass displays massive black curved refraction bands covering the stall, 4F Sky-Lounge windows show dark vertical refraction bands, NE/SE 5-story exterior glass bays show dark diagonal refraction waves, and retail sneeze guards look opaque foggy gray.",
+      "action": "Replace raw ShaderNodeBsdfGlass on FPH_Glass_Arch, FPH_Glass_Clear, and retail sneeze-guard glazing with a clean thin-sheet architectural glass node setup: MixShader(Transparent BSDF [cool/neutral tint], Glossy BSDF [roughness ~0.03-0.06], LayerWeight Fresnel/Facing factor ~0.08-0.14) mixed with IsShadowRay -> Transparent BSDF so grazing angles stay crisp, transparent, and artifact-free."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "All brick facades (East, North, South, West wings)",
+      "views": [
+        "revision_r01/renders/ext_01_east_main_sv02.png",
+        "revision_r01/renders/ext_02_ne_corner_sv04.png",
+        "revision_r01/renders/ext_04_se_corner_sv12.png",
+        "review_r01/renders/ext_p01_courtyard_retail_close.png",
+        "sources/purdue_housing_exterior.jpg",
+        "sources/sv_02.jpg",
+        "sources/sv_04.jpg",
+        "sources/sv_12.jpg"
+      ],
+      "issue": "Exterior brick reads overly bright salmon/orange terracotta rather than the deep, dark variegated Purdue red-brown/mahogany brick shown in purdue_housing_exterior.jpg and sv_02/sv_04/sv_12.",
+      "action": "Darken and desaturate the primary brick shader toward deep Purdue red-brown/mahogany with subtle multi-tone brick course variation and crisp recessed mortar lines."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "East Wing 6F Sky-Lounge clerestory & 6F Sky-Bridge roof junction (Z ~ 22.2 m)",
+      "views": [
+        "review_r01/renders/ext_p03_east_tower_top_close.png",
+        "revision_r01/renders/ext_01_east_main_sv02.png"
+      ],
+      "issue": "In ext_p03_east_tower_top_close.png, the 6F Sky-Lounge top glazing reveals an open hollow void/missing interior back wall above the interior ceiling, and the 6F Sky-Bridge roof has a visible open sky gap against the 6F tower wall.",
+      "action": "Seal the 6F Sky-Lounge ceiling/back-wall enclosure behind the top clerestory glazing and extend the 6F Sky-Bridge roof slab + parapet flashing cleanly into the 6F tower wall with zero sky gap."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "1F West Wing West & NW facades flanking central stair bay",
+      "views": [
+        "revision_r01/renders/ext_05_west_end_sv08.png",
+        "revision_r01/renders/ext_06_nw_oblique.png",
+        "review_r01/renders/ext_p02_west_end_1f_close.png",
+        "sources/sv_08.jpg"
+      ],
+      "issue": "The 1F West and NW punched rectangular openings flanking the central stair tower read as empty unframed cutouts in bare brick exposing a recessed floating frame/dark void instead of flush framed architectural windows/doors.",
+      "action": "Fit every 1F West/NW punched opening with flush dark-bronze window/door frames, mullions, limestone sills/lintels, and glazed panes (or articulated service doors) properly seated in the wall opening."
+    },
+    {
+      "id": "EXT-4",
+      "severity": "moderate",
+      "scope": "exterior",
+      "location": "West Wing South courtyard retail dining patio & Chick-fil-A / Jersey Mike's fascia signage",
+      "views": [
+        "revision_r01/renders/ext_03_courtyard_g4.png",
+        "review_r01/renders/ext_p01_courtyard_retail_close.png",
+        "sources/esri_z19_aerial_clean.png"
+      ],
+      "issue": "The West Wing South retail dining patio is missing the iconic architectural overhead louvered pergola canopy clearly visible in esri_z19_aerial_clean.png, and the Chick-fil-A / Jersey Mike's exterior fascia signs wash out slightly pale under direct sun.",
+      "action": "Add the dark-bronze architectural overhead pergola canopy with structural columns and parallel rafters over the West Wing South retail patio, and deepen signage saturation/contrast (slightly lower roughness/spec washout) so branding stays crisp in bright daylight."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "scope": "interior",
+      "location": "Exposed Stairwell A (4F landing & elevator lobby), 4F Semi-Suite bedroom-to-bath doorway, 4F Sky-Bridge junction, and 1F SE wing",
+      "views": [
+        "revision_r01/renders/int_08_exposed_stairwell.png",
+        "review_r01/renders/int_p04_semi_suite_reverse.png",
+        "review_r01/renders/int_p03_semi_suite_bath_shower.png",
+        "revision_r01/renders/int_10_semi_suite_bath.png",
+        "revision_r01/renders/int_07_sky_bridge.png",
+        "review_r01/renders/int_p02_sky_bridge_close.png",
+        "review_r01/renders/int_p05_1f_study_room.png"
+      ],
+      "issue": "Multiple architectural safety, enclosure, and lighting failures: (1) In Exposed Stairwell A (int_08), the open left-hand floor landing overlooking the 6-story stair shaft has ZERO safety guardrail (sheer unguarded drop-off), and twin elevator doors lack call-button panels and floor indicators; (2) in Semi-Suite bedroom (int_p04), a featureless brown cube wardrobe is placed directly across the bathroom doorway, blocking entry (bright white bathroom interior is visible through the vertical gap behind the wardrobe), and the bathroom door in the mirror (int_p03, int_10) has no casing/frame, no lever handle, and a vertical light gap along the left jamb; (3) the right-hand Sky-Bridge-to-corridor junction shows a white horizontal wall/baseboard gap (int_07, int_p02), the far residential corridor end is pitch-black unlit (int_07), and the 1F SE wing room probed at (20.5, -39.0, 1.65) (int_p05) is completely pitch-black unlit and empty.",
+      "action": "Install continuous glass-and-metal guardrails along every open floor slab edge of Exposed Stairwell A plus elevator call panels and floor indicators; relocate the Semi-Suite wardrobe clear of the bathroom doorway, add full door casing/jambs/lever handle with zero light gap; close the Sky-Bridge floor/wall junction gap; add native ceiling lighting along the full residential corridor and illuminate/furnish (or cleanly partition & light) the 1F SE wing rooms."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "scope": "interior",
+      "location": "1F Chick-fil-A, 1F Jersey Mike's, 1F Lobby Community Kitchen & Billiards, and 1F Public Restroom",
+      "views": [
+        "revision_r01/renders/int_03_chick_fil_a.png",
+        "revision_r01/renders/int_04_jersey_mikes.png",
+        "revision_r01/renders/int_02_lobby_lounge_fireplace.png",
+        "review_r01/renders/int_p06_1f_laundry_mailroom.png",
+        "revision_r01/renders/int_12_public_restroom.png"
+      ],
+      "issue": "Hero 1F amenity and retail interiors rely on bare placeholder primitives: Chick-fil-A POS terminals are 3 blank dark-gray cubes (int_03); Jersey Mike's meat slicer is a solid bright-red brick (int_04); retail dining chairs are thin razor-sharp 90-degree planks and retail rooms lack drink fountains, condiment/napkin stations, trash receptacles, back-line prep gear, and wall baseboards; the 1F Lobby Community Kitchen (int_02, int_p06) is a bare white/brown counter monolith with zero sink, faucet, cooktop/microwave, refrigerator, or cabinet doors/pulls and an unframed tile wall edge; the billiards table lacks cues, rack, and distinct pockets; the 1F Public Restroom (int_12) shows a dark floor seam under the right stall wall and lacks soap dispensers, paper-towel dispenser/hand dryer, waste bin, and an ajar stall showing a porcelain toilet.",
+      "action": "Articulate Chick-fil-A POS screens/card readers, Jersey Mike's stainless meat slicer with angled carriage/blade guard + sub-prep cold well, contoured café chairs, drink fountains, condiment/trash stations, and kitchen back-line equipment; outfit the 1F Lobby Community Kitchen with a recessed stainless sink + gooseneck faucet, stove/microwave, fridge, articulated cabinet doors/pulls, and edge trim on the blue-and-white tile wall; add billiards cues/wall rack/pockets; seal the 1F Restroom right stall floor seam and add soap dispensers, hand dryer/towel dispenser, trash bin, and visible toilet inside an ajar stall."
+    },
+    {
+      "id": "INT-4",
+      "severity": "major",
+      "scope": "interior",
+      "location": "All lounge seating (1F Lobby, South Commons, 4F Sky-Lounge, Corner Suite) and 4F Semi-Suite Bedroom + Bath",
+      "views": [
+        "revision_r01/renders/int_01_lobby_reception.png",
+        "revision_r01/renders/int_02_lobby_lounge_fireplace.png",
+        "revision_r01/renders/int_05_south_commons.png",
+        "revision_r01/renders/int_06_sky_lounge_4f.png",
+        "revision_r01/renders/int_09_semi_suite_bedroom.png",
+        "revision_r01/renders/int_11_corner_suite_living.png",
+        "review_r01/renders/int_p03_semi_suite_bath_shower.png",
+        "review_r01/renders/int_p04_semi_suite_reverse.png"
+      ],
+      "issue": "Interior furniture and residential rooms are overly blocky/un-beveled: lounge sofas and armchairs across Lobby, South Commons, Sky-Lounges, and Corner Suites are sharp 90-degree cubes with rigid cube throw pillows (int_11) and blank white cube side tables (int_01, int_06); Semi-Suite bedroom (int_09, int_p04) has a razor-edged rectangular brick pillow, plain blue mattress block with no folded duvet or bed frame rails, doorless/handleless brown monolith wardrobe, two sharp flat gray planks on an octagonal coaster disc as a desk chair, drawerless desk pedestal, and flat black L-plank laptop; Semi-Suite shower stall (int_p03) is a bare white box with no tile surround, showerhead arm, mixing valve, drain, towel bar, or bathroom baseboards.",
+      "action": "Bevel and contour all lounge sofas, armchairs, cushioned throw pillows, and wood-topped side/coffee tables; upgrade Semi-Suite bedrooms to match Purdue Housing references (rounded pillow, layered folded duvet/blanket, articulated wood bed frame/underbed drawers, two-door wardrobe with pulls & top molding, 5-star caster swivel desk chair with contoured seat/backrest, 3-drawer desk pedestal with pulls, articulated laptop with screen/keyboard); outfit the Semi-Suite shower with ceramic tile surround, chrome showerhead arm, mixing valve, floor drain, towel bar, toilet, and tiled baseboards."
+    }
+  ],
+  "uncertainties": [
+    "Probe int_p01_exposed_stair_landing at (11.8, -7.0, 13.05) fell inside a partition wall; Exposed Stairwell A's unguarded left landing drop-off and elevator lobby were instead directly verified via revision_r01/renders/int_08_exposed_stairwell.png."
+  ],
+  "gates": {
+    "reopen_saved_asset": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "zero_stray_objects_and_cameras": true,
+    "portable_pbr_no_external_assets": true,
+    "native_interior_lights_invisible": true,
+    "zero_sat_6mm_coplanar_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "visual_exterior_10_of_10": false,
+    "visual_interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

@@ -1,0 +1,200 @@
+{
+  "building_id": "lyles_porter_hall",
+  "revision": "r01",
+  "asset_path": "modular/buildings/lyles_porter_hall.blend",
+  "asset_sha256": "5030d17a2fb4fd7349fa1e8b2e73c57aa4ee86ee3aa72f62b06d866d449f561f",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-08T08:05:00Z",
+  "score": 6.4,
+  "exterior_score": 9.15,
+  "interior_score": 6.4,
+  "max_score": 10,
+  "criteria": {
+    "exterior_massing_and_silhouette": 9.8,
+    "exterior_facade_articulation_and_fenestration": 9.5,
+    "exterior_materials_and_signage": 8.4,
+    "interior_spatial_layout_and_navigation": 6.5,
+    "interior_enclosure_and_finishes": 5.8,
+    "interior_furnishing_and_craft": 6.2,
+    "interior_lighting_and_portability": 9.0,
+    "technical_hygiene_and_zfighting": 10.0
+  },
+  "evidence": {
+    "audit_script": "audit/lyles_porter_hall/second_pass/review_r01/audit_and_render.py",
+    "geometry_audit": "audit/lyles_porter_hall/second_pass/review_r01/geometry_audit.json",
+    "scene_name": "Scene",
+    "collection_name": "Asset_lyles_porter_hall",
+    "collection_objects": 56,
+    "scene_objects": 56,
+    "stray_objects": 0,
+    "mesh_objects": 6,
+    "light_objects": 50,
+    "camera_objects": 0,
+    "bad_lights": 0,
+    "materials_count": 46,
+    "total_verts": 59736,
+    "total_faces": 40166,
+    "packed_images": [
+      "LYLE_Packed_Atrium_Sign",
+      "LYLE_Packed_Audiogram_Art",
+      "LYLE_Packed_Campus_Art",
+      "LYLE_Packed_Clinic_Sign",
+      "LYLE_Packed_IUSM_Sign",
+      "LYLE_Packed_Monument_Sign"
+    ],
+    "external_images": 0,
+    "external_libraries": 0,
+    "bbox_min": [-45.701, -35.3555, 0.0],
+    "bbox_max": [46.2656, 34.7135, 16.45],
+    "bbox_size": [91.9666, 70.069, 16.45],
+    "visible_true_2d_sat_diff_overlaps": 0,
+    "visible_true_2d_sat_same_overlaps": 0,
+    "ext_glass_faces_checked": 316,
+    "blocked_ext_glass_count": 0
+  },
+  "reviewed_views": [
+    "audit/lyles_porter_hall/second_pass/sources/indiana_current_ortho_lyle.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_02_north_clinic_main_entry.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_04_ne_corner_university.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_05_east_university_north.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_07_se_harrison_university.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_09_south_harrison_courtyard.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_12_nw_clinic_garage_link.jpg",
+    "audit/lyles_porter_hall/second_pass/sources/sv_14_south_atrium_closeup.jpg",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_01_south_courtyard_hero.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_02_se_harrison_univ.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_03_east_university_st.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_04_ne_clinic_univ.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_05_north_clinic_main.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_06_nw_clinic_garage.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_07_sw_playground_block.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_08_south_atrium_close.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/ext_09_roof_ortho_matched.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_01_central_atrium_hero.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_02_atrium_stair_bridges.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_03_audiology_sound_booths.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_04_pediatric_speech_clinic.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_05_ismail_fitness_nursing.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_06_tiled_ada_restroom.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_07_2f_courtyard_lounge.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_08_2f_seminar_classroom.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_09_3f_iusm_simulation.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_10_switchback_stairwell.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/plan_01_level1_cutaway.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/plan_02_level2_cutaway.png",
+    "audit/lyles_porter_hall/second_pass/revision_r01/renders/plan_03_level3_cutaway.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_01_se_monument_shrubs.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_02_north_atrium_canopy.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_03_east_entry_tower.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_04_sw_playground_close.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_01_atrium_l2_balcony.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_02_1f_nursing_exams.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_03_1f_restroom_stalls.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_04_2f_west_slhs_labs.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_05_3f_debrief_conf.png",
+    "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_06_3f_atrium_bridges.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "moderate",
+      "domain": "exterior",
+      "location": "SE/South/North foundation shrubs & East S. University St. entry storefront",
+      "summary": "Foundation shrubs render as stacked 8-sided flat-topped octagonal green drums rather than organic rounded boxwood hedges + tall slender SE columnar arborvitae (sv_07, sv_14); East S. University St. entry storefront lacks clear articulated double doors/push-bars.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_01_se_monument_shrubs.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/ext_03_east_entry_tower.png",
+        "audit/lyles_porter_hall/second_pass/sources/sv_05_east_university_north.jpg",
+        "audit/lyles_porter_hall/second_pass/sources/sv_07_se_harrison_university.jpg"
+      ],
+      "action": "Replace octagonal drum shrubs with lush organic rounded dark-forest-green boxwoods seated in mulch beds plus slender columnar arborvitae at the SE corner/courtyard; articulate glazed double doors w/ pulls & push-bars in the East entry storefront."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "3F Central Atrium ceiling edges & West-Center connector ceiling junction",
+      "summary": "Two wide open unglazed strips of exterior blue sky run along both sides of the 3F Central Atrium oak ceiling baffles, and an open sky slit appears above the West-Center connector ceiling/wall junction.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_06_3f_atrium_bridges.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_05_3f_debrief_conf.png"
+      ],
+      "action": "Seal the 3F Central Atrium roof soffit/ceiling watertight along both West and East sides of the oak ceiling baffles and close the West-Center connector upper ceiling gap so zero open exterior sky leaks into any interior space."
+    },
+    {
+      "id": "INT-2",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "2F & 3F Central Atrium West balcony edges, Atrium staircase mid-landing, L1 Atrium-to-East-Commons floor edge",
+      "summary": "The entire West atrium overlook edge on BOTH 2F and 3F has zero guardrails (wide-open lethal drop-offs); the Atrium stair mid-landing is a floating unguarded pole-supported plank colliding with the stair stringer; and an exposed ~12 cm floor step runs along the L1 Atrium-to-East-Commons transition.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_01_atrium_l2_balcony.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_06_3f_atrium_bridges.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_02_atrium_stair_bridges.png"
+      ],
+      "action": "Install continuous glass-and-oak guardrails along the entire 2F and 3F West atrium overlook edges; connect the Atrium staircase L2 landing cleanly to the L2 atrium bridge/walkway with full perimeter guardrails; make the L1 Atrium-to-East-Commons floor transition flush."
+    },
+    {
+      "id": "INT-3",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "1F Multi-Fixture Tiled ADA Restroom",
+      "summary": "All 3 toilet stalls float ~35 cm above the floor with zero floor-mounted pilasters/legs, zero overhead headrail, and no visible toilets; subway-tile wainscot stops before the North window wall (leaving a wood baseboard); vanity area lacks soap/paper-towel dispensers and waste bin.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_03_1f_restroom_stalls.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_06_tiled_ada_restroom.png"
+      ],
+      "action": "Ground all 3 toilet stalls on full floor-mounted pilasters + continuous overhead headrail with visible toilets & latches; wrap subway-tile wainscot + Purdue Gold mosaic stripe continuously around all 4 walls below window sills; add soap dispensers, paper-towel dispenser, and waste bin."
+    },
+    {
+      "id": "INT-4",
+      "severity": "critical",
+      "domain": "interior",
+      "location": "1F Ismail Fitness Clinic ceiling troffer; Atrium, Pediatric Clinic, 2F Courtyard Lounge & 2F West Lab interior jambs",
+      "summary": "A glowing ceiling LED troffer slices halfway into the left partition wall in the 1F Ismail Fitness Clinic, and raw exterior red brick is visible indoors along curtain-wall/corner jambs across Atrium, Pediatric Clinic, 2F Courtyard Lounge, and 2F West Labs.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_05_ismail_fitness_nursing.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_01_central_atrium_hero.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_04_pediatric_speech_clinic.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_07_2f_courtyard_lounge.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_01_atrium_l2_balcony.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_04_2f_west_slhs_labs.png"
+      ],
+      "action": "Shift the clipped Fitness Clinic ceiling troffer cleanly clear of the left wall; line every interior curtain-wall/corner jamb and header with plaster/trim so zero raw exterior red brick appears inside any room."
+    },
+    {
+      "id": "INT-5",
+      "severity": "major",
+      "domain": "interior",
+      "location": "1F Ismail Fitness Clinic, 3F IUSM Simulation Suite, 1F Pediatric Clinic, 1F Nursing Exam Bays, 2F SLHS Labs & Lounges",
+      "summary": "Stationary bikes are abstract T-shaped bollards, treadmills lack handrails, dumbbell rack is a solid box; 3F red crash cart is a plain red cube w/ white cube on top and ECG monitor is blank; 1F Pediatric Clinic lacks ceiling lights, has a solid-block bench & grey-tile play mat; credenzas in 2F Lounge & 3F Conf are flat brown boxes; 1F Nursing Exam Bays & 2F West SLHS Labs are sparse.",
+      "evidence": [
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_05_ismail_fitness_nursing.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_09_3f_iusm_simulation.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_04_pediatric_speech_clinic.png",
+        "audit/lyles_porter_hall/second_pass/revision_r01/renders/int_07_2f_courtyard_lounge.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_02_1f_nursing_exams.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_04_2f_west_slhs_labs.png",
+        "audit/lyles_porter_hall/second_pass/review_r01/renders/probe_05_3f_debrief_conf.png"
+      ],
+      "action": "Articulate stationary bikes (flywheel, angled frame, handlebars, saddle, pedals), treadmill handrails & individual dumbbells on rack; articulate 5-drawer red crash cart (drawers, pulls, push handle, defibrillator screen/paddles) + ECG waveform on vitals monitor + baseboards; add ceiling lights, colorful play mat & articulated bench/cubbies in Pediatric Clinic; articulate credenza doors/pulls & open-hinged laptops; enrich Nursing Exam Bays & 2F West SLHS Labs."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "saved_asset_reopened": true,
+    "asset_sha256_verified": true,
+    "collection_and_bounds_clean": true,
+    "portable_procedural_pbr": true,
+    "zero_external_textures": true,
+    "zero_visible_coplanar_zfighting": true,
+    "zero_blocked_exterior_glazing": true,
+    "native_interior_illumination": true,
+    "zero_raw_exterior_masonry_in_finished_rooms": false,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
