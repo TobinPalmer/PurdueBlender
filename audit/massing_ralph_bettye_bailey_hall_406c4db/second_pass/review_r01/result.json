@@ -1,0 +1,246 @@
+{
+  "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
+  "building_name": "Ralph & Bettye Bailey Hall (BALY)",
+  "rank": 44,
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend",
+  "asset_sha256": "852e1b35d5f06007260f0d6e5bf91577e7bb52d674055ed7e697440f027e9452",
+  "reviewer": "rev-w2-b (independent visual reviewer, exterior_only mode)",
+  "reviewed_at": "2026-12-08T16:25:00Z",
+  "mode": "exterior_only",
+  "score": 7.2,
+  "exterior_score": 7.2,
+  "interior_score": null,
+  "interior_status": "placeholder",
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.2,
+      "deducted": 0.8,
+      "citations": [
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/southeast.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P4.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P1.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P2.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D4_igio_lossless_south_f2_windows_and_se_ahu.jpg",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+        "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.35,
+          "reason": "South F2 wall above the loading canopy is modelled as blank brick in r01 (iter/southeast.png), omitting all 3 F2 single office windows (S2_W5..S2_W7) verified in lossless 2023 aerial D4; SW wing (e13) pair 2 also sits ~0.67 m too far east near the canopy edge."
+        },
+        {
+          "points": 0.15,
+          "reason": "North curtain wall (e21) is 9x7 instead of 9x8 (matched/P4.png vs P4_purdue_lib304_north_frontal.jpg), missing the bottom transom at z ~1.24 m aligned with the watertable cap."
+        },
+        {
+          "points": 0.3,
+          "reason": "East 1-story outer wall (e4) and upper C-notch walls lack ground photographs (plan/aerial-constrained only), and r01 has no cardinal elevation or eye-level renders to verify east/south openings directly."
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 1.9,
+      "deducted": 0.6,
+      "citations": [
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P1.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P2.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P4.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P5.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P7.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P2_archives_nw_oblique_2016.jpg",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.4,
+          "reason": "West entrance site architecture is largely omitted in r01 (matched/P1.png, P2.png vs P1, P2): replaces the long retaining planter curbs, square planter box, paved entrance plaza, bench alcove, and white-railed 180-degree two-run ADA switchback ramp with a small isolated 5-riser stair stub."
+        },
+        {
+          "points": 0.2,
+          "reason": "West entrance 'BAILEY HALL' lettering is too wide for the recessed buff bay and clips against the right brick return corner (matched/P1.png, P2.png); default Bfont glyphs differ from P7; 3D musical-note sculpture omits the curved inner eighth-note flag/stem relief seen in P4/P5."
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.5,
+      "deducted": 0.5,
+      "citations": [
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/roof.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/southeast.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/northwest.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/A1_igio_2023_aerial_6in.jpg",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D4_igio_lossless_south_f2_windows_and_se_ahu.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "SE mechanical well models two generic grey rectangular boxes (iter/roof.png, southeast.png) instead of the single packaged 4-fan AHU with sloping south hood and west/north duct bridges visible in A1 and D4."
+        },
+        {
+          "points": 0.15,
+          "reason": "Main and LR1 roofs are flat slabs without the tapered drainage crickets, central ridge, or roof drains clearly visible in A1_igio_2023_aerial_6in.jpg."
+        },
+        {
+          "points": 0.1,
+          "reason": "Missing cardinal elevation and NE/SW oblique renders limit full silhouette verification across all sides."
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.1,
+      "deducted": 0.4,
+      "citations": [
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/colour_vs_photos.json",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P1.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P2.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P4.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P5.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/roof.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Red brick renders noticeably washed-out and pinkish-grey with excessive cool sky sheen on shaded walls (colour_vs_photos.json: P1 render chroma 0.426/0.293/0.281 vs photo 0.609/0.241/0.151; P4/P5 shaded b/g ~0.95-0.97 vs photos 0.64-0.88)."
+        },
+        {
+          "points": 0.15,
+          "reason": "Glazing renders flat dark matte grey without crisp sky reflections (matched/P2, P4, P5 vs photos), and the SE mechanical well deck is dark grey instead of white TPO (iter/roof.png vs A1/D4)."
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.5,
+      "deducted": 0.5,
+      "citations": [
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/northwest.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/southeast.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/roof.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P1.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P2.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P4.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P5.png",
+        "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P7.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.5,
+          "reason": "Official 13-view review set was never rendered for r01: only 3 low-resolution (700 px, 8 samples) iteration views (northwest, southeast, roof) and 5 of 11 matched views exist, leaving all 4 cardinal elevations, northeast, southwest, and all 4 eye-level views unrendered."
+        }
+      ]
+    }
+  },
+  "interior": {
+    "scored": false,
+    "presence": "placeholder",
+    "summary": "Exterior-only mode (Wave 2): retains only the flat first-pass schematic first-floor zone plate (BALY_Interior_FirstFloorSchematic, 2610 faces at z ~0.08 m with Bailey_Schematic_* materials); no second floor, walls, rooms, stairs, ceilings, or signature spaces."
+  },
+  "evidence": [
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/fresh_open_r01.json",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/inspect_r01.json",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/colour_vs_photos.json",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/change_log.md",
+    "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/coverage_matrix.md",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P1_oep_west_south_2026.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P2_archives_nw_oblique_2016.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P4_purdue_lib304_north_frontal.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P5_purdue_news_2014_ne_oblique.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P7_pmo_staff_2026_brick_letters_closeup.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/A1_igio_2023_aerial_6in.jpg",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D4_igio_lossless_south_f2_windows_and_se_ahu.jpg"
+  ],
+  "reviewed_views": [
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/northwest.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/southeast.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/iter/roof.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P1.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P2.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P4.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P5.png",
+    "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/r01/matched/P7.png"
+  ],
+  "findings": [
+    {
+      "priority": "high",
+      "facade_or_feature": "South elevation F2 & SW wing (e13)",
+      "problem": "Three F2 office windows above the south canopy (S2_W5..S2_W7) are missing (blank brick), and SW wing window pair 2 sits ~0.67 m too far east near the canopy edge.",
+      "required_correction": "Add the 3 flush F2 office windows above the canopy and shift SW wing e13 pairs to the lean-corrected D4 positions (staged in frozen r04 builder)."
+    },
+    {
+      "priority": "high",
+      "facade_or_feature": "West entrance site works (plaza, planter curbs, ADA ramp)",
+      "problem": "r01 models only a generic 5-riser stair stub, omitting the retaining planter curbs, square planter box, paved plaza, bench alcove, and 180-degree two-run ADA switchback ramp clearly seen in P1/P2.",
+      "required_correction": "Build the full west entrance site works from D3 CAD/LiDAR (staged in frozen r04 builder)."
+    },
+    {
+      "priority": "high",
+      "facade_or_feature": "SE mechanical well AHU, well deck, and roof drainage",
+      "problem": "Two generic grey boxes sit on a dark grey well deck instead of the single packaged 4-fan cool-grey AHU with sloping south hood and duct bridges on white TPO; MAIN and LR1 roofs lack tapered crickets and roof drains.",
+      "required_correction": "Replace the twin boxes with the measured 4-fan AHU + ducts on white TPO and add tapered roof membranes and drains (staged in frozen r04 builder)."
+    },
+    {
+      "priority": "medium",
+      "facade_or_feature": "North curtain wall (e21) & west entrance lettering",
+      "problem": "North curtain wall omits the bottom transom at z ~1.24 m (9x7 vs 9x8 in P4); west 'BAILEY HALL' lettering clips the right brick corner; musical-note sculpture omits curved inner flag detail.",
+      "required_correction": "Add the z=1.25 m curtain-wall transom (staged in r04), fit/center west lettering cleanly inside the buff recess, and refine the musical-note sculpture relief."
+    },
+    {
+      "priority": "medium",
+      "facade_or_feature": "Materials & official render coverage",
+      "problem": "Red brick renders washed-out/pinkish-grey with blue sky specular sheen; glass lacks reflections; official 13-view set and 6 of 11 matched views were never rendered for r01.",
+      "required_correction": "Warm/saturate red brick with reduced specular IOR level, improve glazing reflectivity, and render the complete 13-view + 11 matched view set when r04 is built."
+    }
+  ],
+  "uncertainties": [
+    "East 1-story outer wall (e4) and upper C-notch east/south-notch walls lack ground photographs (plan/aerial-constrained only).",
+    "Cardinal elevations (north, south, east, west), NE/SW obliques, and eye-level views were not rendered for r01.",
+    "Interior is placeholder-only (exterior_only Wave 2 scope)."
+  ],
+  "gates": {
+    "identity": {
+      "pass": true,
+      "evidence": "modular/buildings/massing_ralph_bettye_bailey_hall_406c4db.blend SHA-256 852e1b35...9452 matches r01 fresh_open_r01.json and inspect_r01.json; GIS FID 411 footprint and matched views P1/P2/P4/P5/P7 confirm Bailey Hall."
+    },
+    "reference_coverage": {
+      "pass": false,
+      "evidence": "North and west faces have strong photo coverage, but east e4/C-notch lack ground photos, and 10 of 13 official review views + 6 of 11 matched views were never rendered for r01."
+    },
+    "no_unresolved_material_discrepancy": {
+      "pass": false,
+      "evidence": "Unresolved in saved r01: 3 missing F2 south windows, missing north curtain-wall bottom transom, missing west ADA ramp/planter curbs/plaza, clipped west lettering, twin generic RTU boxes on dark deck instead of 4-fan AHU on white TPO, and washed-out red brick."
+    },
+    "reopen": {
+      "pass": true,
+      "evidence": "r01/fresh_open_r01.json: opened cleanly in Blender 5.2.3 LTS, scene Building_massing_ralph_bettye_bailey_hall_406c4db, 37 objects (36 meshes + AssetRoot)."
+    },
+    "collection": {
+      "pass": true,
+      "evidence": "r01/inspect_r01.json: Asset_massing_ralph_bettye_bailey_hall_406c4db present with 37 objects, AssetRoot at identity, no objects without material."
+    },
+    "portability": {
+      "pass": true,
+      "evidence": "r01/fresh_open_r01.json and inspect_r01.json: linked_libraries = [], external_images = [] (4 broken first-pass brick images removed), render_filepath = '//', all 20 materials procedural."
+    },
+    "no_footprint_regression": {
+      "pass": true,
+      "evidence": "r01/fresh_open_r01.json: world_bounds x [-14.95, 14.89], y [-21.30, 19.245], z [0.0, 10.64] follow verified GIS FID 411 footprint plus documented south canopy/west stair, removing baseline's unsupported west tower to x=-15.21."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

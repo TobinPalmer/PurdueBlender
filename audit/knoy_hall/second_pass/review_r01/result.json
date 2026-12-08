@@ -1,0 +1,371 @@
+{
+  "building_id": "knoy_hall",
+  "revision": "r01",
+  "asset_path": "modular/buildings/knoy_hall.blend",
+  "asset_sha256": "2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5",
+  "reviewer": "rev-w1-d (independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:18:00Z",
+  "mode": "exterior_and_interior",
+  "score": 6.2,
+  "exterior_score": 6.2,
+  "interior_score": 6.75,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "name": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 1.5,
+      "citations": [
+        "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+        "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+        "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+        "audit/knoy_hall/second_pass/r01/west.png",
+        "audit/knoy_hall/second_pass/r01/south.png",
+        "audit/knoy_hall/second_pass/r01/east.png",
+        "audit/knoy_hall/second_pass/r01/northwest.png",
+        "audit/knoy_hall/second_pass/review_r01/window_counts.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.55,
+          "reason": "West face has major phantom strips and a missing L4 strip: central projecting brick block (W_3_4, JOG_2_3, south W_4_Pw) is blank brick in cam67 yet has ~46 phantom panes; W3 L2 is blank brick in cam67 yet has 20 phantom panes; RS4S_e L4 setback wall has ~28 panes in cam67 yet is blank (0 panes) in r01.",
+          "evidence": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg; audit/knoy_hall/second_pass/review_r01/window_counts.md",
+          "view": "audit/knoy_hall/second_pass/r01/west.png; audit/knoy_hall/second_pass/r01/northwest.png"
+        },
+        {
+          "points": 0.45,
+          "reason": "Pane module is ~1.5 m wide across every ribbon strip instead of the real ~0.91 m module (~2/3 of real pane counts: SB_E 16 vs 24, S 20 vs 27, CH_A+D 15-16 vs 26-28); South strips run to 1 m from SE corner instead of stopping 6.9 m short for the solid corner pier, and South L1 egress door is missing.",
+          "evidence": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg; audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/south.png; audit/knoy_hall/second_pass/r01/east.png; audit/knoy_hall/second_pass/r01/southeast.png"
+        },
+        {
+          "points": 0.35,
+          "reason": "Recessed 4-leaf dark-bronze NW/west bar secondary entrance is missing (replaced by a 6-pane window strip); J15 jog egress door is missing while J19 has an erroneous door.",
+          "evidence": "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg; audit/knoy_hall/second_pass/review_r01/window_counts.md",
+          "view": "audit/knoy_hall/second_pass/r01/west.png; audit/knoy_hall/second_pass/r01/northwest.png; audit/knoy_hall/second_pass/r01/east.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "NE14 end has 16 phantom panes behind Stair A (2S03); NE16/18/20 and NW_13_14 are short of plan schedules, with remaining photo coverage gaps on N/NE faces.",
+          "evidence": "audit/knoy_hall/second_pass/review_r01/window_counts.md; audit/knoy_hall/second_pass/status.json",
+          "view": "audit/knoy_hall/second_pass/r01/east.png; audit/knoy_hall/second_pass/r01/northwest.png"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "name": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 1.45,
+      "citations": [
+        "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+        "audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+        "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+        "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg",
+        "audit/knoy_hall/second_pass/r01/eye_east.png",
+        "audit/knoy_hall/second_pass/r01/west.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.5,
+          "reason": "Main entrance porch lacks the defining cantilevered brick fascia overhanging ENT/SED and opening freely to the south corner (v23) with no corner pier, 6-bay storefront, pale plaster soffit, and 4 square precast bollard-seats; r01 has a narrow 4.6 m punched doorway framed by brick walls on both sides.",
+          "evidence": "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg; audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg; audit/knoy_hall/second_pass/r01/eye_east.png"
+        },
+        {
+          "points": 0.35,
+          "reason": "Characteristic 8-course vertical double-soldier brick sill aprons beneath every ribbon window are completely absent across all elevations.",
+          "evidence": "audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg; audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg; audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg; audit/knoy_hall/second_pass/r01/east.png; audit/knoy_hall/second_pass/r01/south.png"
+        },
+        {
+          "points": 0.2,
+          "reason": "Missing NW entrance alcove with concrete ramp wall, wall sconces, and square bollard-seats, plus missing penthouse/tower L5 maintenance doors and galvanized caged ladders.",
+          "evidence": "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg; audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/west.png; audit/knoy_hall/second_pass/r01/northwest.png"
+        }
+      ]
+    },
+    "proportions_wings_roof": {
+      "name": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.5,
+      "citations": [
+        "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+        "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+        "audit/knoy_hall/second_pass/r01/west.png",
+        "audit/knoy_hall/second_pass/r01/roof.png",
+        "audit/knoy_hall/second_pass/r01/southeast.png",
+        "audit/knoy_hall/second_pass/r01/eye_east.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Era mismatch: both 1-storey west connector bumps (demolished in 2020 with MGL and repaired flush by 2021) remain modeled as projecting brick volumes with doors.",
+          "evidence": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg; audit/knoy_hall/second_pass/review_r01/window_counts.md",
+          "view": "audit/knoy_hall/second_pass/r01/west.png; audit/knoy_hall/second_pass/r01/northwest.png; audit/knoy_hall/second_pass/r01/roof.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "ENT/SED 1-storey block lacks the overhanging upper brick fascia step and sets the SED ribbon window too low relative to the entrance head line.",
+          "evidence": "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg; audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/eye_east.png; audit/knoy_hall/second_pass/r01/extra/match_p38.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Penthouse/tower rooftop details simplified to generic boxes without documented L5 door, louver, and ladder details.",
+          "evidence": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/roof.png; audit/knoy_hall/second_pass/r01/southeast.png"
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "name": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.1,
+      "citations": [
+        "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+        "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+        "audit/knoy_hall/second_pass/r01/east.png",
+        "audit/knoy_hall/second_pass/r01/southeast.png",
+        "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Brick material reads too cool/muddy cocoa-brown at distance instead of Knoy Hall's warm variegated ironspot reddish-brown brick with crisp light mortar joints.",
+          "evidence": "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg; audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/east.png; audit/knoy_hall/second_pass/r01/southeast.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "Parapet copings read as heavy pale chalky bands rather than crisp painted-metal edges, and the entrance porch soffit is dark instead of pale warm grey/off-white plaster.",
+          "evidence": "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg; audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg; audit/knoy_hall/second_pass/r01/eye_east.png"
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "name": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.65,
+      "citations": [
+        "audit/knoy_hall/second_pass/r01/east.png",
+        "audit/knoy_hall/second_pass/r01/south.png",
+        "audit/knoy_hall/second_pass/r01/west.png",
+        "audit/knoy_hall/second_pass/r01/northwest.png",
+        "audit/knoy_hall/second_pass/status.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Large accuracy disparity between the photographed East entrance side and the West/South elevations (dozens of phantom/missing openings and demolished bumps).",
+          "evidence": "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+          "view": "audit/knoy_hall/second_pass/r01/west.png; audit/knoy_hall/second_pass/r01/south.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Unphotographed N/NE perimeter faces rely on plan estimates with documented source-coverage limitations.",
+          "evidence": "audit/knoy_hall/second_pass/status.json",
+          "view": "audit/knoy_hall/second_pass/r01/northwest.png"
+        }
+      ]
+    }
+  },
+  "interior": {
+    "scored": true,
+    "score": 6.75,
+    "max_score": 10,
+    "criteria": {
+      "levels_and_slabs": {
+        "name": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.4,
+        "deductions": [
+          {
+            "points": 0.35,
+            "reason": "No plan or section cutaway renders exist for r01 (all 16 plan/section/cut3d cutaways were skipped), preventing visual verification of slab edges, stair openings, and core stacks across L1-L4.",
+            "evidence": "audit/knoy_hall/second_pass/HANDOFF.md",
+            "view": "Missing plan/section cutaways in audit/knoy_hall/second_pass/r01/extra/"
+          },
+          {
+            "points": 0.25,
+            "reason": "Stair B (int_stair_B.jpg) shows open floating treads with a thick dark black unlit slab edge overhanging the stairwell and un-reconciled stair placement (remapping to Gateway p24 coordinates was deferred to r02).",
+            "evidence": "research/second_pass/buildings/knoy_hall/interior_layout.md; audit/knoy_hall/second_pass/HANDOFF.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          }
+        ]
+      },
+      "layout": {
+        "name": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.0,
+        "deductions": [
+          {
+            "points": 0.45,
+            "reason": "L1 retains only 45 sparse first-pass trace pieces (full Liu Fig. 3.19d room fill deferred to r02); Stair B, passenger lift 2E01, and NW freight lift 2E02 hoistway were not yet reconciled to Gateway p24 in r01, leaving first-pass drawing-symbol partitions on L2-L4.",
+            "evidence": "audit/knoy_hall/second_pass/HANDOFF.md; audit/knoy_hall/second_pass/change_log.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_corridor_L2.jpg; audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          },
+          {
+            "points": 0.35,
+            "reason": "No floor-plan cutaway renders exist for r01, int_lab_L3.jpg camera is blocked ~80% by a blank grey wall, and HANDOFF documents 27 close-pane partition clashes near strip glazing in r01.",
+            "evidence": "audit/knoy_hall/second_pass/HANDOFF.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_lab_L3.jpg"
+          },
+          {
+            "points": 0.2,
+            "reason": "Documented Polytechnic labs (KNOY 106, 114, 155, 206, 228, 238, 304, 346, 374, 376, 425) are not differentiated in r01 — only generic identical black-top lab bench blocks are placed.",
+            "evidence": "research/second_pass/buildings/knoy_hall/interior_layout.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_lab_L1.jpg"
+          }
+        ]
+      },
+      "signature_spaces": {
+        "name": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.1,
+        "deductions": [
+          {
+            "points": 0.35,
+            "reason": "Main East Lobby floor is plain flat grey instead of warm speckled oatmeal-tan epoxy terrazzo; lockers read too dark navy in dim lighting instead of medium cerulean blue; vestibule is a 4-bay frame rather than the 6-bay storefront with enclosed brick vestibule and inner doors.",
+            "evidence": "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg; research/second_pass/buildings/knoy_hall/interior_layout.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_lobby.jpg; audit/knoy_hall/second_pass/r01/extra/int_lobby_to_entrance.jpg"
+          },
+          {
+            "points": 0.35,
+            "reason": "None of the documented signature Polytechnic labs (e.g., KNOY 346 chroma-green VFX studio, KNOY 114 Fluid Power, KNOY 155 BoilerMAKER, KNOY 304 Games Lab, KNOY 425 Applied Energy) are modeled in r01.",
+            "evidence": "research/second_pass/buildings/knoy_hall/interior_layout.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_lab_L1.jpg; audit/knoy_hall/second_pass/r01/extra/int_lab_L3.jpg"
+          },
+          {
+            "points": 0.2,
+            "reason": "Stair B consists of floating unenclosed concrete step slabs in a window-lit room without stairwell walls, stringers, risers, or guardrails.",
+            "evidence": "research/second_pass/buildings/knoy_hall/interior_layout.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "name": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.25,
+        "deductions": [
+          {
+            "points": 0.3,
+            "reason": "High-contrast grey checkerboard VCT flooring across corridors, labs, and stair directly contradicts the documented low-contrast mottled light beige/grey VCT and carpet finishes.",
+            "evidence": "research/second_pass/buildings/knoy_hall/interior_layout.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_corridor_L2.jpg; audit/knoy_hall/second_pass/r01/extra/int_lab_L1.jpg; audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          },
+          {
+            "points": 0.3,
+            "reason": "Dim corridor and lobby illumination, pitch-black stair soffit/slab edge, and bare featureless dark-grey slab door blocks without frames or vision panels.",
+            "evidence": "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_corridor_L2.jpg; audit/knoy_hall/second_pass/r01/extra/int_lobby.jpg; audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          },
+          {
+            "points": 0.15,
+            "reason": "27 close-pane partition clashes behind exterior strip glazing documented in HANDOFF glass_clearance audit.",
+            "evidence": "audit/knoy_hall/second_pass/HANDOFF.md",
+            "view": "audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+          }
+        ]
+      }
+    },
+    "accepted": false
+  },
+  "evidence": [
+    "audit/knoy_hall/second_pass/r01/fresh_open.json",
+    "audit/knoy_hall/second_pass/HANDOFF.md",
+    "audit/knoy_hall/second_pass/change_log.md",
+    "audit/knoy_hall/second_pass/status.json",
+    "audit/knoy_hall/second_pass/review_r01/window_counts.md",
+    "audit/knoy_hall/second_pass/review_r01/raycast_glazing_inspect.json",
+    "research/second_pass/buildings/knoy_hall/interior_layout.md",
+    "audit/knoy_hall/second_pass/sources/ecn_cam67_2020_08_04_knoy_sunlit_south_west.jpg",
+    "audit/knoy_hall/second_pass/sources/flickr_3609465860_knoy_east_porch_letters.jpg",
+    "audit/knoy_hall/second_pass/sources/flickr_69087768_knoy_west_nw_entrance.jpg",
+    "audit/knoy_hall/second_pass/sources/gateway2018_p38_knoy_hall_1984_entrance.jpg",
+    "audit/knoy_hall/second_pass/sources/purdue_campus_bldg75_historic_photo.jpg",
+    "audit/knoy_hall/second_pass/sources/psd4198_knoy_hallway_2009.jpg"
+  ],
+  "reviewed_views": [
+    "audit/knoy_hall/second_pass/r01/east.png",
+    "audit/knoy_hall/second_pass/r01/south.png",
+    "audit/knoy_hall/second_pass/r01/west.png",
+    "audit/knoy_hall/second_pass/r01/roof.png",
+    "audit/knoy_hall/second_pass/r01/eye_east.png",
+    "audit/knoy_hall/second_pass/r01/northwest.png",
+    "audit/knoy_hall/second_pass/r01/southeast.png",
+    "audit/knoy_hall/second_pass/r01/extra/match_p38.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_lobby.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_lobby_to_entrance.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_corridor_L2.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_lab_L1.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_lab_L3.jpg",
+    "audit/knoy_hall/second_pass/r01/extra/int_stair_B.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "West & South ribbon-window schedules and pane module",
+      "problem": "West central brick projection and W3 L2 contain ~66 phantom window panes while RS4S_e L4 is missing ~28 panes; South strips run too close to the SE corner (missing 6.9 m solid pier and L1 egress door); all strips use a ~1.5 m pane pitch instead of ~0.91 m.",
+      "required_correction": "Correct all strip extents and pane counts to the ~0.91 m module per cam67/bldg75/p24, remove phantom strips on W_3_4/JOG_2_3/W3 L2, add RS4S_e L4 strip and South L1 egress door.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "East main entrance cantilevered porch & double-soldier sill aprons",
+      "problem": "Main entrance is a narrow 4.6 m punched hole with brick walls on both sides and dark soffit instead of the overhanging cantilevered brick fascia open to v23 with 6-bay storefront, pale soffit, and 4 bollard-seats; all ribbon windows lack 8-course double-soldier brick sill aprons.",
+      "required_correction": "Rebuild the cantilevered ENT porch open to v23 with overhanging fascia, 6-bay bronze storefront, pale soffit, and bollard-seats; add double-soldier brick sill aprons beneath every ribbon window.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "West NW secondary entrance & demolished 1-storey west bumps",
+      "problem": "Recessed 4-leaf dark-bronze NW entrance (flickr_69087768) is missing, while both demolished 2020 MGL west bumps remain modeled.",
+      "required_correction": "Remove the two demolished west bumps and add the recessed 4-leaf NW entrance alcove with ramp, railings, sconces, and bollard-seats.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Interior: Stair B, elevator cores, L1 room fill, cutaways, and finishes",
+      "problem": "Stair B floats unenclosed with a pitch-black slab edge; L1 room fill, p24 cores (2S02/2E01/2E02), and signature Polytechnic labs are incomplete; floors use high-contrast checkerboard VCT; no plan/section cutaways were rendered for r01.",
+      "required_correction": "Apply p24 stair/core reconciliation and Liu L1 room fill, pull partitions back from glazing (glass_fix), replace checkerboard VCT with low-contrast mottled VCT and warm tan lobby terrazzo, fit out signature labs, and render plan/section cutaways.",
+      "priority": "high"
+    }
+  ],
+  "uncertainties": [
+    "No public exterior photographs of the N/NE perimeter ends (NE14/16/18/20, NW_13_14) exist in the source bundle; those schedules rely on floor plans.",
+    "No plan or section cutaway renders were generated for r01; interior floor-wide layout verification is limited to eye-level interior views and metadata."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/knoy_hall.blend (SHA-256 2dfb059bc7f3e28ef7a703356dae9ede4596f940a1997db5ffebe3201d8e1ce5) matches Maurice G. Knoy Hall of Technology."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "status.json records evidence_unobtainable gap on N/NE perimeter faces (plan-only estimates), and r01 omits all 16 plan/section interior cutaway renders."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Unresolved major defects: ~66 phantom panes & missing L4 strip on West face, wrong ~1.5 m pane module across all faces, missing cantilevered porch form & double-soldier brick sill aprons, missing NW entrance, demolished west bumps retained, unenclosed floating Stair B, and checkerboard VCT."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "audit/knoy_hall/second_pass/r01/fresh_open.json confirms clean Blender 5.2.3 LTS reopen of exact SHA 2dfb059b... (228 objects, 227 meshes)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "fresh_open.json confirms scene_present=true, collection_present=true, root_present=true, root_is_identity=true."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "fresh_open.json confirms linked_libraries=[], external_images=[], objects_without_material=[]."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "fresh_open.json confirms KNOY_Footprint_Reference_Wire preserved (30 verts, digest e98182cd...) and world_bounds Z_min = -0.15 m."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

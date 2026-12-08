@@ -1,0 +1,394 @@
+{
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "revision": "r03",
+  "asset_path": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05",
+  "reviewer": "rev-w1-c (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T16:15:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.9,
+  "exterior_score": 8.9,
+  "interior_score": 7.25,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max": 3.0,
+      "awarded": 2.6,
+      "citations": [
+        "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+        "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/southwest.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/northeast.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/northwest.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/southeast.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "SE end wall below/SW of the 2F EE skybridge still has no ground-level exterior photograph (coverage_matrix.md Gap 1); its 1F/2F window and door positions remain constrained estimates from the NW 8-bay template, LiDAR, and GIS points.",
+          "evidence": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md (Gap 1), research_report.md",
+          "view": "r03/southeast.png, r03/south.png, r03/eye_south.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "NE and NW photo sets (WANG2013/2014, BEP_PHYS_*) are cache-only and absent from the repository, and no r03 exterior close-ups or matched-view comparisons were rendered for SHA 647e434b before the job was interrupted.",
+          "evidence": "coverage_matrix.md (Gap 3), change_log.md (r03 Before/after proof)",
+          "view": "r03/northeast.png, r03/northwest.png, r03/eye_east.png, r03/eye_north.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "SW 1F eared stone lintels read slightly heavy/blocky compared to MSEE_jainrajat11_2007.jpg, end-wall bridge-door setback is capped at 0.34 m vs 0.6-0.9 m from photos (change_log.md), and end-wall lanterns glow overly brightly in daylight.",
+          "evidence": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg, change_log.md (r03 Deviations)",
+          "view": "r03/eye_south.png, r03/eye_west.png, r03/comparisons/before_after_eye_north_endwall.jpg"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.25,
+      "citations": [
+        "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/southwest.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/northeast.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "NE 3-part projecting portal (curved 4-facet bow and wing doors) and NW/SE end-wall alcoves and skybridge portals lack r03 close-up/matched renders and rely on cache-only photos (and unphotographed lower SE wall).",
+          "evidence": "coverage_matrix.md (Gaps 1 & 3), change_log.md",
+          "view": "r03/northeast.png, r03/eye_east.png, r03/northwest.png, r03/southeast.png"
+        },
+        {
+          "points": 0.05,
+          "reason": "End-wall central alcove wide trapezoidal eared lintel (RA2) is simplified to the standard eared lintel band.",
+          "evidence": "change_log.md (Additions after RA1-RA3)",
+          "view": "r03/northwest.png, r03/southeast.png"
+        },
+        {
+          "points": 0.05,
+          "reason": "End-wall entry lanterns appear boxy and strongly emissive in neutral daylight views.",
+          "evidence": "r03/comparisons/before_after_eye_north_endwall.jpg",
+          "view": "r03/northwest.png, r03/southeast.png, r03/eye_north.png"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.9,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_msee_z20.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/roof.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/fresh_open_check.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Penthouse PH1 remains slightly wider/closer to the NE roof ring (Y' +9.2 m) than indicated in the Esri z20 orthophoto and LiDAR roof_spec (+6.5 m) flagged in review_r01.",
+          "evidence": "sources/esri_aerial_msee_z20.jpg, review_r01/result.json",
+          "view": "r03/roof.png"
+        },
+        {
+          "points": 0.05,
+          "reason": "Fine NW-deck piping/minor units remain slightly simplified versus esri_aerial_msee_z20.jpg, and NE portal bow projection depth (0.80/1.05 m) is an estimate.",
+          "evidence": "sources/esri_aerial_msee_z20.jpg, change_log.md",
+          "view": "r03/roof.png, r03/eye_east.png"
+        }
+      ]
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "awarded": 1.3,
+      "citations": [
+        "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_msee_z20.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Procedural brick reads slightly flat/uniform chocolate-brown with faint horizontal banding at full elevation distance compared to the richer variegated reddish-brown brick in MSEE_jainrajat11_2007.jpg and DD19.",
+          "evidence": "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg, sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+          "view": "r03/southwest.png, r03/northeast.png, r03/eye_south.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Roof barrel tile still reads slightly brighter/more uniform terracotta-red than the weathered muted brown-red tile in DD19 and esri_aerial_msee_z20.jpg, and stone bands/lintels read slightly stark uniform grey-beige.",
+          "evidence": "sources/DD19_DiegoDelso_2012-10-15_1600.jpg, sources/esri_aerial_msee_z20.jpg",
+          "view": "r03/southwest.png, r03/roof.png, r03/east.png"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.85,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/southwest.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/northeast.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/north.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/south.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/east.png",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/west.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "No r03 matched-view exterior comparison sheets or glazing close-ups exist for SHA 647e434b (render job interrupted), preventing direct side-by-side close inspection of glazing and facade details.",
+          "evidence": "change_log.md (r03 Before/after proof), HANDOFF.md",
+          "view": "r03/*.png (13 official views only)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Lower SE end wall remains unverified by ground-level photographs.",
+          "evidence": "coverage_matrix.md (Gap 1)",
+          "view": "r03/southeast.png, r03/south.png"
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 7.25,
+    "max_score": 10,
+    "scope_exclusions": [
+      "Basement (B, including lecture hall B012) and Sub-basement (SB): fully below grade, documented in interior_layout.md and excluded per brief 1.5 sp_render ground constraint."
+    ],
+    "criteria": {
+      "floor_levels_slabs": {
+        "max": 3.0,
+        "awarded": 2.55,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/builder_log.json",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_brown_r03.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/comparisons/before_after_i_brown.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.3,
+            "reason": "Zero cutaway or floor-plan renders exist for r03 SHA 647e434b (extra-view job interrupted after 7 1F views); the rebuilt 2F side galleries, 2F/3F corridor jogs, 3F slab over the atrium, core stair (88 risers), and slab-to-window clearances are visually unverified in r03.",
+            "evidence": "change_log.md (r03 Before/after proof), HANDOFF.md",
+            "view": "r03/views/ (only 7 1F interior views present)"
+          },
+          {
+            "points": 0.15,
+            "reason": "1F Brown Atrium feature wall soffit/ceiling sits too low at 3.60 m (instead of the RA9-calibrated 5.30 m spine ceiling / 4.85-5.29 m stone band) and exhibits a visible black horizontal gap seam along the ceiling bulkhead edge.",
+            "evidence": "research_report.md (RA9), HANDOFF.md (L40), change_log.md (L199)",
+            "view": "r03/views/i_brown_r03.jpg, r03/comparisons/before_after_i_brown.jpg, r03/views/i_recess.jpg"
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 2.35,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_brown_r03.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_starbucks.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_passage.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_recess.jpg",
+          "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/research_report.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.35,
+            "reason": "Outer 1F wings, 2F, and 3F lack public floor plans (coverage_matrix.md Gap 2) AND have zero r03 renders (no 2F/3F jog, upper elevator lobby, rack room, core stair, or corridor renders exist for SHA 647e434b).",
+            "evidence": "coverage_matrix.md (Gap 2), change_log.md (L193)",
+            "view": "r03/views/ (missing 2F/3F/corridor/plan views)"
+          },
+          {
+            "points": 0.2,
+            "reason": "Known r03 1F spine geometry mismatches vs BEP_MSEE_PLAN_1F and RA9/RQ10: stair 1S04 guard sits at |X''| 1.33-1.55 m instead of 1.11-1.33 m (HANDOFF.md L23), Brown wall band height is 3.25-3.60 m vs calibrated 4.85-5.29 m, and E1's NW lobby door pair and (7.7, 5.4) column are omitted.",
+            "evidence": "HANDOFF.md (L23, L40), research_report.md (RQ10), change_log.md (L122)",
+            "view": "r03/views/m_ECE2019_BROWN.jpg, r03/views/i_brown_r03.jpg"
+          },
+          {
+            "points": 0.1,
+            "reason": "1F NE passage (i_passage.jpg) terminates in a large completely blank unarticulated beige wall.",
+            "evidence": "r03/views/i_passage.jpg",
+            "view": "r03/views/i_passage.jpg"
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 1.15,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/m_ECE2019_BROWN.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_brown_r03.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_starbucks.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/comparisons/before_after_i_cafe.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.45,
+            "reason": "Max W. Brown Atrium feature wall is marred by a prominent dark charcoal vertical coplanar-wall stripe slicing directly through 'Brown' (plus a second vertical stripe at the right edge), wrong low ceiling/band height (3.60 m vs 5.30 m), a black ceiling bulkhead seam, and a flat-faceted beige spine column (vs smooth charcoal column in RQ10).",
+            "evidence": "change_log.md (L191), research_report.md (L8, L15), r03/views/m_ECE2019_BROWN.jpg",
+            "view": "r03/views/m_ECE2019_BROWN.jpg, r03/views/i_brown_r03.jpg, r03/comparisons/before_after_i_cafe.jpg"
+          },
+          {
+            "points": 0.35,
+            "reason": "Rice Design Studio (MSEE 190), 2F atrium galleries, and the 3 interlocking ring chandeliers were rebuilt in r02c/r03 but have zero renders for SHA 647e434b and cannot earn verified signature-space marks.",
+            "evidence": "change_log.md (L193)",
+            "view": "r03/views/ (no i_rice, i_atrium_gallery, or chandelier renders)"
+          },
+          {
+            "points": 0.05,
+            "reason": "Starbucks @MSEE (i_starbucks.jpg) reads noticeably dark/murky behind heavy black storefront mullions.",
+            "evidence": "r03/views/i_starbucks.jpg",
+            "view": "r03/views/i_starbucks.jpg"
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "max": 2.0,
+        "awarded": 1.2,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/m_ECE2019_BROWN.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_brown_r03.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_recess.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_starbucks.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.35,
+            "reason": "Prominent coplanar-geometry dark vertical stripes cut straight across the hero Max W. Brown Atrium feature wall (core cross-wall end faces coplanar with the blue-grey finish face).",
+            "evidence": "change_log.md (L191), HANDOFF.md (L22)",
+            "view": "r03/views/m_ECE2019_BROWN.jpg, r03/views/i_brown_r03.jpg, r03/comparisons/before_after_i_cafe.jpg"
+          },
+          {
+            "points": 0.2,
+            "reason": "Visible black horizontal gap/seam along the atrium ceiling bulkhead and obvious flat-shaded polygon faceting on the foreground round spine column.",
+            "evidence": "r03/views/i_brown_r03.jpg, r03/comparisons/before_after_i_brown.jpg",
+            "view": "r03/views/i_brown_r03.jpg, r03/views/m_ECE2019_BROWN.jpg, r03/views/i_recess.jpg"
+          },
+          {
+            "points": 0.25,
+            "reason": "Starbucks and elevator recess are dim/underlit, and corridors, Rice Studio radial-beam ceiling, and glazing-closeup checks were never rendered for r03.",
+            "evidence": "r03/views/i_starbucks.jpg, r03/views/i_recess.jpg, change_log.md (L193)",
+            "view": "r03/views/i_starbucks.jpg, r03/views/i_recess.jpg"
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "facade_or_feature": "Interior: Max W. Brown Atrium feature wall coplanar stripes & height",
+        "priority": "high",
+        "problem": "Core cross-wall end faces are coplanar with the blue-grey Brown wall, creating a glaring dark vertical stripe straight through 'Brown' and at the right edge; the stone band/ceiling sits at 3.25-3.60 m instead of calibrated 4.85-5.30 m, with a black ceiling bulkhead gap.",
+        "required_correction": "Recess core cross-wall start faces (X'' 7.37 per r04 patch C), raise the Brown wall band/spine ceiling per RA9/RQ10, close the ceiling bulkhead seam, smooth-shade and paint the spine column per RQ10, and reposition the 1S04 guard to |X''| 1.11-1.33 m."
+      },
+      {
+        "facade_or_feature": "Interior: Missing r03 verification renders (cutaways, plans, Rice Studio, 2F/3F)",
+        "priority": "high",
+        "problem": "Because the r03 extra-view job was interrupted after 7 1F views, zero cutaways, floor plans, Rice Studio views, 2F side-gallery/chandelier views, 2F/3F corridor-jog views, or glazing close-ups exist for SHA 647e434b.",
+        "required_correction": "Render the complete cutaway, plan, Rice Studio, 2F/3F, corridor, chandelier, and glazing-closeup set for the next revision so every rebuilt interior zone is visually verified."
+      },
+      {
+        "facade_or_feature": "Interior: Starbucks & elevator recess lighting and NE passage articulation",
+        "priority": "medium",
+        "problem": "Starbucks interior and elevator recess read dim/murky, and the 1F NE passage faces a large blank cream wall.",
+        "required_correction": "Increase interior lighting inside Starbucks and the elevator recess and add appropriate wall articulation/trim in the NE passage."
+      }
+    ],
+    "evidence": [
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_brown_r03.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/m_ECE2019_BROWN.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_starbucks.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_passage.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/views/i_recess.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/comparisons/before_after_i_brown.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/comparisons/before_after_i_cafe.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/builder_log.json",
+      "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/research_report.md"
+    ],
+    "reviewed_views": [
+      "r03/views/i_brown_r03.jpg",
+      "r03/views/m_ECE2019_BROWN.jpg",
+      "r03/views/i_starbucks.jpg",
+      "r03/views/i_passage.jpg",
+      "r03/views/i_recess.jpg",
+      "r03/comparisons/before_after_i_brown.jpg",
+      "r03/comparisons/before_after_i_cafe.jpg"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/status.json",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/HANDOFF.md",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/change_log.md",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/fresh_open_check.json",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r03/builder_log.json",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/review_r01/result.json",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/sources/esri_aerial_msee_z20.jpg",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/research_report.md"
+  ],
+  "reviewed_views": [
+    "official 13-view set: r03/north.png, south.png, east.png, west.png, northeast.png, northwest.png, southeast.png, southwest.png, roof.png, eye_north.png, eye_south.png, eye_east.png, eye_west.png",
+    "comparisons: r03/comparisons/before_after_eye_north_endwall.jpg, before_after_i_brown.jpg, before_after_i_cafe.jpg",
+    "interior views: r03/views/i_brown_r03.jpg, m_ECE2019_BROWN.jpg, i_starbucks.jpg, i_passage.jpg, i_recess.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Interior: Max W. Brown Atrium feature wall coplanar stripes & ceiling height",
+      "priority": "high",
+      "problem": "Dark vertical coplanar-wall stripes cut directly across the 'Max W. Brown Atrium' wall, a black horizontal gap runs along the ceiling bulkhead, the column is visibly flat-faceted, and the wall/band sits at 3.25-3.60 m instead of calibrated 4.85-5.30 m.",
+      "required_correction": "Recess core cross-wall faces (r04 patch C), update wall/band/ceiling heights per RA9/RQ10, close the ceiling seam, smooth-shade and recolor the spine column, and shift the 1S04 guard to |X''| 1.11-1.33 m."
+    },
+    {
+      "facade_or_feature": "Verification coverage: Incomplete r03 renders & SE lower end-wall photo gap",
+      "priority": "high",
+      "problem": "r03 lacks exterior close-ups/matched-view comparisons, all cutaways/plans, and renders of Rice Studio, 2F galleries, chandeliers, corridors, and 2F/3F jogs; additionally, the lower SE end wall below/SW of the EE skybridge still lacks a ground-level photograph and NE/NW photo references are cache-only.",
+      "required_correction": "Render the complete exterior closeup/matched and interior cutaway/plan/room set on the next revision, and obtain a ground-level photo of the SE lower wall if publicly available."
+    },
+    {
+      "facade_or_feature": "Exterior: Brick/tile shading, PH1 penthouse extent, and daylight lanterns",
+      "priority": "medium",
+      "problem": "Brick reads slightly uniform/banded at distance, roof tile is slightly brighter terracotta than DD19/Esri, PH1 extends slightly too far NE vs Esri/LiDAR roof_spec, and end-wall lanterns glow overly brightly in daylight.",
+      "required_correction": "Add subtle multi-tone brick variegation, slightly mute roof tile saturation, re-verify PH1 NE extent against LiDAR roof_spec, and tone down daytime lantern emission."
+    }
+  ],
+  "uncertainties": [
+    "No ground-level exterior photograph exists for the lower SE end wall below/SW of the EE skybridge.",
+    "NE and NW facade photo sets (WANG2013/2014, BEP_PHYS_*) and interior photos (ECE2019_BROWN, ECE2019_RICE, ECN_HALL, BEP_MSEE_PLAN_1F) are cache-only and not committed in the repository.",
+    "No floor plans exist for outer 1F wings, 2F, or 3F, and zero r03 renders exist for cutaways, floor plans, Rice Studio, 2F galleries, chandeliers, or 2F/3F corridors.",
+    "Basement (B, including B012) and Sub-basement (SB) are documented and excluded from 3D geometry per brief 1.5 sp_render ground constraint."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/materials_science_and_electrical_engineering_msee.blend SHA-256 647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05 verified on disk (1,794,296 bytes, real .blend) matching status.json, r03/builder_log.json, and r03/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "SE lower end wall below/SW of the EE skybridge still lacks any ground-level photograph (coverage_matrix.md Gap 1); NE/NW/interior photo references are cache-only and unavailable in git for independent inspection; and r03 lacks exterior close-ups, matched comparisons, cutaways, plans, and 2F/3F/Rice Studio renders."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Material interior defects are clearly visible in r03 renders: dark vertical coplanar-wall stripes slicing straight through the 'Max W. Brown Atrium' feature wall, black ceiling bulkhead seam, low 3.60 m vs 5.30 m calibrated Brown wall height, and flat-faceted spine column."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json (Blender 5.2.3 LTS) confirms clean fresh reopen of exact SHA 647e434bb1de4d32979ff3855f3205c49acc62e0d0743999ec196cd712f92a05 with 690 objects / 689 meshes and 0 material errors."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms scene Scene, collection Asset_materials_science_and_electrical_engineering_msee, and AssetRoot present at identity."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json reports linked_libraries: [], external_images: [], objects_without_material: []."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X -38.27..38.271, Y -41.247..41.248, Z -0.02..19.68 match GIS FID 646 (corner fit residual 0.0055 m, unchanged footprint vertex digest df592292...) with below-grade plinth drop eliminated."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}

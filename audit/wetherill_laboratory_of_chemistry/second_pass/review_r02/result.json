@@ -1,0 +1,412 @@
+{
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "building_name": "R. B. Wetherill Laboratory of Chemistry",
+  "rank": 4,
+  "revision": "r02",
+  "mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+  "asset_size_bytes": 14104180,
+  "asset_is_lfs_pointer": false,
+  "asset_collection": "Asset_wetherill_laboratory_of_chemistry",
+  "asset_scene": "Building_wetherill_laboratory_of_chemistry",
+  "asset_root": "AssetRoot_wetherill_laboratory_of_chemistry",
+  "reviewer": "rev-w1-a (independent visual review swarm)",
+  "reviewed_at": "2026-12-08T16:07:00Z",
+  "score": 8.95,
+  "exterior_score": 8.95,
+  "interior_score": 8.60,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.70,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_north_service.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_east.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "South ground-floor (Row D) wing openings read slightly shorter/narrower than the tall dark grade-level openings seen in front_full_1600 (cmp_portico.jpg), and the east facade column count/pitch plus NE block north face remain partially estimated from oblique-only imagery per coverage_matrix.md.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/east.png"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "Window AC units (det_portico, glz_east) include oversized flat bright-white square filler panels rising prominently up the sash glass rather than the darker recessed sash-mounted units in front_full_1600; and the Brown connector stub's glazed bridge bays simplify the finer closely-spaced curtain-wall mullions visible in southeast_andrew_2019_crop (cmp_southeast.jpg).",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_east.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.20,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.20,
+          "reason": "The 5 south portico chemistry bas-relief panels are simplified flat line-extrusion icons rather than sculpted relief plaques; the two SW wing spandrel name panels nearest the pavilion remain blank (deviations.md A9); and the grand south entrance stair lacks the intermediate handrails and detailed lantern-cage fixtures seen in front_full_1600 and oep_wthr_southwest_view.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southwest.png"
+          ]
+        },
+        {
+          "points": 0.10,
+          "reason": "Secondary grade entrance surrounds (east 1S02 CHEMISTRY hood, west 1S05/1S06 doors) and the east connector abutment cornice/fluted stone detailing are simplified relative to southeast_andrew_2019_crop and oep_wthr_southwest_view.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/east.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg"
+          ]
+        }
+      ]
+    },
+    "proportions_wings_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.80,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_roof_aerial.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/northeast.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.20,
+          "reason": "Rooftop exhaust duct runs are modeled as oversized, thick, blocky solid rectangular grey bars that loom as a continuous grey wall behind the hipped tile ridge in south/southeast views (south.png, southeast.png), whereas aerial_esri_z20_plain (cmp_roof_aerial.jpg) and maps_far_front_georgeon_2017 show narrower, branched silver-white ducts feeding discrete exhaust stack clusters; central roof membrane tonal split and light-well roof details are also simplified.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_roof_aerial.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_roof_aerial.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southeast.png"
+          ]
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.35,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_roof_aerial.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Terracotta hipped roof band renders as a pale salmon/peach flat slope rather than the deeper weathered crimson-terracotta ribbed tile seen in maps_far_front_georgeon_2017 and oep_wthr_southwest_view; facade brick renders slightly uniform chocolate-brown rather than richer variegated reddish-crimson brick (streetview_northwest_2017, front_full_1600); and limestone trim lacks subtle ashlar joint variation.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northwest.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northwest.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southeast.png"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.90,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/east.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/northeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.10,
+          "reason": "East facade and NE block north face still rely on oblique-only photo coverage (coverage_matrix.md), and the blocky rooftop duct runs slightly intrude on the clean skyline silhouette across long south/east views.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northeast.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/east.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/northeast.png",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png"
+          ]
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 8.60,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.85,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_cross_x0.5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_long_y-6.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.15,
+            "reason": "Basement floor (wthr_floorplan_b.jpg) is not modeled per ground-plane rule, and SE stair S7 1st-floor east exit uses an open wall cut rather than a dedicated grade-level landing (deviations.md A3).",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_cross_x0.5.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_long_y-6.jpg"
+            ]
+          }
+        ]
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.35,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_plan_f2.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/HANDOFF.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.65,
+            "reason": "Floors 3, 4, and 5 still use a generic repeated 2nd-floor corridor ring and uniform twin-bench lab bays that directly contradict the committed CAD floor plans on disk (acknowledged as deferred to r03 in HANDOFF.md): wthr_floorplan_3.jpg has NO north perimeter corridor and NO east corridor north of the middle corridor (occupied by large Biology/research suites 316, 317, 327, 333, 345, 357-359); wthr_floorplan_5.jpg is an open column-grid attic mechanical/storage floor with only a few partitioned TA/library rooms, whereas cut_plan_f5.jpg fills the entire 5th floor with enclosed perimeter lab suites; and Floor 2 north/west/east ranges also overly homogenize varied CAD room divisions into identical twin-bench cubicles.",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_3.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_5.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/HANDOFF.md"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f3.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f5.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_plan_f2.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.70,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lobby.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_2h01_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_hall200.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_room120.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.30,
+            "reason": "In Leighty Commons (cmp_commons.jpg), the hanging caffeine-molecule sculpture has overly slender rods and low-saturation pastel globes vs the thick black tubes and vivid cyan/green/pink glowing spheres in leighty_commons_1, the marble piers are too bright pinkish-red compared to dark mahogany-burgundy marble, and the study-bar glass screen has coarse opaque-looking horizontal corrugation instead of crisp semi-frosted glass; in WTHR 200 (int_hall200.jpg), the balcony soffit forms a heavy black band across the view and seating/room 120 chairs remain flat blocky slabs.",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_commons.jpg"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_commons.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lobby.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_hall200.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_room120.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.70,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lab_n3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_hall200.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lobby.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_2h01_east.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.30,
+            "reason": "WTHR 200 (int_hall200.jpg) is noticeably under-lit under the balcony and across the seating tiers; lab and lecture room interiors (int_lab_n3.jpg, int_room120.jpg) have bare flat walls, un-gridded flat ceilings, and blocky untextured equipment/furniture; lobby marble texture stretches noticeably along the sloped stair balustrade (int_lobby.jpg); and corridor 2H01 (int_2h01_east.jpg) shows a cool blue-grey ceiling cast with blocky grey booths.",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_commons.jpg"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_hall200.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lab_n3.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lobby.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_2h01_east.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "findings": [
+      "Per-floor CAD layouts for Floors 3, 4, and 5 (wthr_floorplan_3.jpg, wthr_floorplan_5.jpg) are not yet implemented; r02 repeats a generic 2nd-floor corridor ring and uniform perimeter lab suites even across the open 5th-floor attic.",
+      "Leighty Commons caffeine sculpture thickness/glow, dark marble tone/UV scaling, and frosted glass divider need refinement to match leighty_commons_1.",
+      "WTHR 200 lighting under the balcony is too dark, and standard lab/corridor/classroom walls and ceilings need acoustic grids, trim, and better lighting."
+    ],
+    "uncertainties": [
+      "No public interior photographs of Wetherill research laboratories, corridors, or WTHR 200 auditorium were located; room fit-outs remain labelled estimates.",
+      "Basement floor is intentionally unmodeled (ground-plane constraint)."
+    ]
+  },
+  "evidence": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/status.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/HANDOFF.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/fresh_open_check.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/inspection.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_5.jpg",
+    "front_full_1600, maps_far_front_georgeon_2017, oep_wthr_southwest_view, southeast_andrew_2019_crop, streetview_north_service_2017, streetview_northwest_2017, streetview_northeast_connection_2017, aerial_esri_z20_plain, leighty_commons_1, bcce_2006_wthr_2nd_floor_northup embedded in r02/comparisons/cmp_*.jpg"
+  ],
+  "reviewed_views": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_portico.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_far_south.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southwest.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_southeast.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_north_service.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northwest.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_northeast.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_roof_aerial.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/comparisons/cmp_plan_f2.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/south.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/east.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southeast.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/southwest.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders/northeast.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/det_cornice_sw.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_south_wing.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/glz_east.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_cross_x0.5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_long_y-6.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/cut_plan_f5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_hall200.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lobby.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_lab_n3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_room120.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r02/extra/int_2h01_east.jpg"
+  ],
+  "findings": [
+    {
+      "id": "WTHR-INT-01",
+      "severity": "major",
+      "facade": "Interior: Floors 3, 4, and 5 (and Floor 2 north/east)",
+      "feature": "Per-floor CAD corridor ring and attic layout",
+      "issue": "r02 repeats the generic 2nd-floor corridor ring and uniform twin-bench lab suites on Floors 3-5, contradicting committed CAD plans wthr_floorplan_3.jpg (no north corridor / no NE corridor) and wthr_floorplan_5.jpg (open column-grid attic with only small TA/library rooms).",
+      "required_correction": "Implement the per-floor CAD layouts (F5 open column grid + rooms 501-506/535/537/560-565, F3/F4 large north/NE suites without north corridor, F2 NE block 216/217) already drafted as the r03 resume task in HANDOFF.md."
+    },
+    {
+      "id": "WTHR-EXT-01",
+      "severity": "moderate",
+      "facade": "Roof / silhouette",
+      "feature": "Rooftop exhaust ductwork and terracotta roof color",
+      "issue": "Rooftop duct runs are oversized boxy grey bars that project as a solid wall above the hipped tile ridge in south/southeast views; terracotta roof tile renders pale salmon-orange without visible tile ribbing.",
+      "required_correction": "Slim and branch the rooftop exhaust ducts to match aerial_esri_z20_plain so stack clusters read cleanly above the ridge; deepen the terracotta tile shader to weathered crimson-terracotta with subtle ribbed tile relief."
+    },
+    {
+      "id": "WTHR-EXT-02",
+      "severity": "moderate",
+      "facade": "South portico, wings, and east/west elevations",
+      "feature": "Window AC filler blocks, brick color, bas-reliefs, and entrance stair details",
+      "issue": "Window AC filler panels are overly stark white squares; brick tone reads uniform milk-chocolate brown rather than variegated dark crimson-red; portico chemistry reliefs and south stair handrails/lanterns are simplified; east facade lacks direct frontal photo verification.",
+      "required_correction": "Tone down and recess window AC filler panels; add subtle brick color variegation and crimson warmth; sculpt fuller depth on the 5 portico chemistry reliefs and add intermediate south stair handrails; resolve the 2 blank SW name panels if archival evidence confirms them."
+    },
+    {
+      "id": "WTHR-INT-02",
+      "severity": "moderate",
+      "facade": "Interior: Leighty Commons, Lobby, WTHR 200",
+      "feature": "Caffeine sculpture, dark burgundy marble UV/color, frosted study screen, WTHR 200 lighting",
+      "issue": "Caffeine sculpture rods are too thin and globes too pale pastel; lobby marble is overly pink-red and stretched on stair balustrades; study-bar screen corrugations are too coarse; WTHR 200 under-balcony area is overly dark.",
+      "required_correction": "Thicken the caffeine sculpture's matte-black tubes and increase vivid cyan/green/pink globe emission; darken and fix UV scale on the burgundy marble shader; replace corrugated study screen with smooth frosted glass + chrome clamps; add under-balcony and tier fill lighting in WTHR 200."
+    }
+  ],
+  "uncertainties": [
+    "East facade window pitch/count and NE block north face rely on oblique photography rather than frontal elevation photos (coverage_matrix.md).",
+    "Two SW wing spandrel name panels nearest the pavilion are hidden by the pavilion in purdue_front.jpg and left blank pending archival verification (deviations.md A9).",
+    "No public interior photographs exist for Wetherill research labs, typical corridors, or WTHR 200 auditorium; lab and corridor fit-outs remain labelled estimates."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "adequate_reference_coverage": false,
+    "no_unresolved_material_exterior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

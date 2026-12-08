@@ -1,0 +1,247 @@
+{
+  "building_id": "massing_union_club_hotel_0d22460",
+  "building_name": "Union Club Hotel",
+  "rank": 32,
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_union_club_hotel_0d22460.blend",
+  "asset_sha256": "eb2f11307edb67b0ba97b2124ea9833edba84fb792a6855ca4c71339e5052ce2",
+  "reviewer": "rev-w2-b (independent visual reviewer, exterior_only mode)",
+  "reviewed_at": "2026-12-08T16:10:00Z",
+  "mode": "exterior_only",
+  "score": 6.6,
+  "exterior_score": 6.6,
+  "interior_score": null,
+  "interior_status": "none",
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.05,
+      "deducted": 0.95,
+      "citations": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_marr02.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_marr01.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_dd33.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_mid_east.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_porte_se.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/inspect_copy.json",
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_south_cantedbay.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_52518027190_2022_grant_st_nw.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.35,
+          "reason": "SW canted bay wall mesh (UCH_CantedBay_Walls) collapsed to 0 vertices in the EXACT boolean (r02/inspect_copy.json, r02/canted_probe.txt), leaving the canted bay windows/frames without enclosing limestone walls or ashlar reveals (vs purdue_vpix2020_patio_south_cantedbay.jpg)."
+        },
+        {
+          "points": 0.45,
+          "reason": "West middle block, west 1955 north block, north elevation, and north courtyard lack elevation photographs (plan-only constraints), and r02 has no usable close-up or standard renders of the west, north, or courtyard elevations (10 planned close-ups unrendered after the 00:53Z job crash, while standard west/north/eye views are ruined by origin-bounds mis-framing)."
+        },
+        {
+          "points": 0.15,
+          "reason": "Minor east/entrance glazing details: porte-cochere vestibule storefront glazing is simplified vs SHIEL-EXT/DD33 (ref_dd33.jpg, c_porte_se.png), and the C-link round-arched window omits the multi-pane grille divisions visible in MARR-EXT-02 (ref_marr02.jpg)."
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 1.55,
+      "deducted": 0.95,
+      "citations": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_porte_se.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_tower_se.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_shiel.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_shiel2.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_dd33.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/canted_probe.txt",
+        "audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_south_cantedbay.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.45,
+          "reason": "Complete geometric loss of UCH_CantedBay_Walls (0 verts / 0 faces), eliminating the masonry body, recessed spandrel walls, and recessed frieze of the signature 3-storey SW limestone canted bay."
+        },
+        {
+          "points": 0.25,
+          "reason": "Porte-cochere south beam 'UNION CLUB HOTEL' lettering is too wide and directly collides with both wall lanterns (right lantern obscures 'EL' and left lantern touches 'U' in c_porte_se.png, ref_shiel.jpg, ref_shiel2.jpg; compare clean margins in SHIEL-EXT and flickr_52518027190)."
+        },
+        {
+          "points": 0.15,
+          "reason": "E_part south gable includes an erroneous second horizontal limestone band mid-triangle (ref_shiel.jpg, ref_shiel2.jpg); SHIEL-EXT and SHIEL-EXT-2 show plain brick above the single base stone band."
+        },
+        {
+          "points": 0.1,
+          "reason": "Porte-cochere south beam cap lacks the projecting slate eave strip, and rainwater leaders and east gable band proportions deviate slightly from SHIEL-EXT/DD33."
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.3,
+      "deducted": 0.7,
+      "citations": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/fresh_open_check.json",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_esri_roof.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_obliques.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_marr02.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.45,
+          "reason": "0-vertex UCH_CantedBay_Walls at (0,0,0) corrupts asset world_bounds to x [0.0, 277.905], y [-284.94, 0.0] (r02/fresh_open_check.json) and leaves a structural massing gap at the SW canted bay."
+        },
+        {
+          "points": 0.2,
+          "reason": "Roof layout and west/north massing cannot be fully verified in r02 renders: ref_esri_roof.jpg clips off the southern half of the hotel in the bottom-right corner due to the corrupted bounds, and west/north elevations are tiny specks."
+        },
+        {
+          "points": 0.05,
+          "reason": "Minor gable coping and porte-cochere/E_part roof junction refinement still needed (ref_shiel.jpg, ref_marr01.jpg)."
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "max": 1.5,
+      "awarded": 1.25,
+      "deducted": 0.25,
+      "citations": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_tower_se.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_mid_east.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_porte_se.png",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_shiel.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/inspect_copy.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Opaque UCH_Glass (transmission 0) reads slightly flat in close-ups (c_tower_se.png, c_mid_east.png), and C-link limestone reads slightly darker/warmer relative to adjacent trim in ref_marr02.jpg."
+        },
+        {
+          "points": 0.1,
+          "reason": "Missing limestone masonry faces on UCH_CantedBay_Walls (0 faces) and unrendered west/north brick/trim finishes remain unverified in r02."
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.45,
+      "deducted": 0.55,
+      "citations": [
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_elevations.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_obliques.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_eye.jpg",
+        "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_esri_roof.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.55,
+          "reason": "Corrupted origin bounding box breaks all 13 standard review views: eye_north shows empty sky/ground with no building, roof.png cuts off the south half, and all cardinal/oblique/eye views shrink the hotel to a tiny speck; additionally 10 planned west/north/courtyard close-ups were never rendered after the 00:53Z job crash."
+        }
+      ]
+    }
+  },
+  "interior": {
+    "scored": false,
+    "presence": "none",
+    "summary": "Exterior-only mode (Wave 2): no interior geometry modeled. Closed brick/limestone exterior shells with opaque reflective glass (transmission 0); no floor slabs, partitions, rooms, or furniture."
+  },
+  "evidence": [
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/fresh_open_check.json",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/inspect_copy.json",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/canted_probe.txt",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/build_info.json",
+    "audit/massing_union_club_hotel_0d22460/second_pass/review_r02/CANCELLED.md",
+    "audit/massing_union_club_hotel_0d22460/second_pass/change_log.md",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_south_cantedbay.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/purdue_vpix2020_patio_north_westface.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_3667506224_2009_garage_elevated.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/flickr_52518027190_2022_grant_st_nw.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext_2024.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/shiel_ext2_2024.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/commons_DD33_2012_porte_cochere_east.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/sources/esri_z20_aerial_clean.jpg"
+  ],
+  "reviewed_views": [
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_elevations.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_obliques.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/before_after_eye.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_marr02.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_cdg.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_marr01.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_shiel.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_shiel2.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_dd33.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/comparisons/ref_esri_roof.jpg",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_porte_se.png",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_tower_se.png",
+    "audit/massing_union_club_hotel_0d22460/second_pass/r02/match/c_mid_east.png"
+  ],
+  "findings": [
+    {
+      "priority": "critical",
+      "facade_or_feature": "SW canted bay (UCH_CantedBay_Walls) and collection world bounds",
+      "problem": "EXACT boolean with full-length overlapping frieze cutters produced a 0-vertex, 0-face mesh at (0,0,0), removing the 3-storey limestone bay walls and stretching world_bounds to x [0.0, 277.905], y [-284.94, 0.0], which breaks all 13 standard renders.",
+      "required_correction": "Rebuild with the r03 frieze-cutter clearance fix (stopping cutters 0.03 m short of corners per canted_probe.txt), enforce fail-closed non-empty mesh and bounds checks, and re-render all 13 standard + matched/west/north/courtyard views."
+    },
+    {
+      "priority": "high",
+      "facade_or_feature": "Porte-cochere south beam lettering and lanterns",
+      "problem": "'UNION CLUB HOTEL' lettering is too wide and collides directly with both south-face wall lanterns (obscuring 'EL' on the right and touching 'U' on the left).",
+      "required_correction": "Reduce lettering width/spacing and center it cleanly between the two lanterns with visible limestone margins matching SHIEL-EXT and flickr_52518027190."
+    },
+    {
+      "priority": "medium",
+      "facade_or_feature": "E_part south gable",
+      "problem": "Extra horizontal limestone band appears halfway up the brick gable triangle, contradicting SHIEL-EXT and SHIEL-EXT-2.",
+      "required_correction": "Remove the mid-triangle stone band so the gable triangle is plain brick above the base eave band."
+    },
+    {
+      "priority": "medium",
+      "facade_or_feature": "West, north, and north-courtyard coverage and renders",
+      "problem": "West middle/north blocks, north facade, and north courtyard have no elevation photographs and no usable r02 renders.",
+      "required_correction": "Render all west, north, and courtyard views after fixing bounds in r03, and gather west/north/courtyard photographs where available."
+    }
+  ],
+  "uncertainties": [
+    "West middle block, west 1955 north block, north elevation, and north courtyard facade details are derived from 2019 BoT floor plans, ESRI aerial, and LiDAR without ground/oblique elevation photographs, and were not rendered cleanly in r02.",
+    "Interior is unmodeled (exterior_only Wave 2 scope)."
+  ],
+  "gates": {
+    "identity": {
+      "pass": true,
+      "evidence": "modular/buildings/massing_union_club_hotel_0d22460.blend SHA-256 eb2f1130...52ce2 matches r02 build_info.json and fresh_open_check.json; footprint object 'Union Club Hotel' (106 verts, digest 97e4e7cd...) and matched east views confirm Union Club Hotel."
+    },
+    "reference_coverage": {
+      "pass": false,
+      "evidence": "East facade and SW patio (S_body west + canted bay) have good photos, but west middle/north blocks, north facade, and north courtyard still lack photographs, and r02 lacks readable renders of those faces."
+    },
+    "no_unresolved_material_discrepancy": {
+      "pass": false,
+      "evidence": "Critical 0-vertex UCH_CantedBay_Walls mesh defect, porte-cochere south lettering colliding with lanterns, and extraneous mid-gable limestone band on E_part."
+    },
+    "reopen": {
+      "pass": true,
+      "evidence": "r02/fresh_open_check.json: opened cleanly in Blender 5.2.3 LTS, scene Building_massing_union_club_hotel_0d22460, 246 objects (245 meshes)."
+    },
+    "collection": {
+      "pass": true,
+      "evidence": "r02/inspect_copy.json: Asset_massing_union_club_hotel_0d22460 present, AssetRoot at identity, not_under_root = []."
+    },
+    "portability": {
+      "pass": true,
+      "evidence": "r02/fresh_open_check.json and inspect_copy.json: linked_libraries = [], external_images = [], all 23 materials procedural/internal; file-browser paths scrubbed."
+    },
+    "no_footprint_regression": {
+      "pass": false,
+      "evidence": "Footprint object retains its 106-vertex digest (97e4e7cd...), but the 0-vertex UCH_CantedBay_Walls object at (0,0,0) expands asset world_bounds to x [0.0, 277.905], y [-284.94, 0.0] (a ~236 m X / ~165 m Y bounds regression to origin)."
+    }
+  },
+  "failed_gates": [
+    "reference_coverage",
+    "no_unresolved_material_discrepancy",
+    "no_footprint_regression"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}
