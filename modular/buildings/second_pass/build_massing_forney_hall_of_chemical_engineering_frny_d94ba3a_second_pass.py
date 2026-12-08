@@ -2427,6 +2427,14 @@ for hw_, z0_, z1_ in ((0.825, 1.0, 2.8), (0.975, 4.55, 6.35)):
     edges_ = [50.74] + [e for c in NOTCH_C for e in (c - hw_, c + hw_)] + [61.92]
     for ya_, yb_ in zip(edges_[0::2], edges_[1::2]):
         mbUO.box(20.29, 20.325, ya_, yb_, z0_, z1_, 'cmu')
+# r04 (I07 shows painted reveals around the G014 windows): cream CMU returns in the 6 notch-wall reveals, from just
+# behind the window frames (frame back at x' <= 20.15) to the lining face 20.325, so no brick shows inside the lab
+for hw_, z0_, z1_ in ((0.825, 1.0, 2.8), (0.975, 4.55, 6.35)):
+    for c in NOTCH_C:
+        mbUO.box(20.16, 20.325, c - hw_, c - hw_ + 0.015, z0_, z1_, 'cmu')
+        mbUO.box(20.16, 20.325, c + hw_ - 0.015, c + hw_, z0_, z1_, 'cmu')
+        mbUO.box(20.16, 20.325, c - hw_ + 0.015, c + hw_ - 0.015, z0_, z0_ + 0.015, 'cmu')
+        mbUO.box(20.16, 20.325, c - hw_ + 0.015, c + hw_ - 0.015, z1_ - 0.015, z1_, 'cmu')
 # exposed roof structure: cream deck soffit, wide-flange joists, suspended linear strip lights (ANSWER 8 c1)
 mbUO.box(20.25, 32.7, 43.9, 61.95, 7.43, 7.449, 'steel_cream', top=False)
 for k in range(9):

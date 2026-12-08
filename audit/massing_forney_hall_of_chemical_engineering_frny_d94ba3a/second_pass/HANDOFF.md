@@ -4,7 +4,7 @@
 - **Agent:** `84b45220-dcde-41a1-b050-857cb5494761`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 - **Brief:** `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. It is the authority; reread it after any restart.
 
-## State (updated 2026-12-08T03:20Z)
+## State (updated 2026-12-08T03:11Z)
 
 - **r01:** SHA `d801bd3b3941...`, exact copy `cache/<id>/assets/r01_d801bd3b3941.blend`. Reviewed 8.55 ext / 8.75 int; gate `no_unresolved_material_discrepancy` failed (`review_r01/`, commit c7f0e04).
 - **r02:** SHA `0e37e9837da7...`, exact copy `cache/<id>/assets/r02_0e37e9837da7.blend`, built 23:31:54Z by task-1968. fresh_open ok (324 objects, 317 meshes). Trimmed QC render set only (12 extra views). **Not reviewed: superseded by r03** (change_log r02 entry).
@@ -40,6 +40,7 @@ python audit/<id>/second_pass/tools/dryrun.py [builder.py] [--probe x0 x1 y0 y1 
 
 ## Candidates for r04 (not started)
 
+- **r04 WIP in the live builder (not built, not rendered; the r03 asset under review is untouched):** cream CMU returns in the 6 G014 notch-wall window reveals (x' 20.16-20.325, I07 shows painted reveals). DRYRUN OK, 39 accumulators, 68,191 faces.
 - From the r03 self-check (wait for the review before acting): G140 reads greyer and cooler than I08's warm cream walls; the G014 W-wall window reveals read brick-red rather than painted CMU, and the stair has a guard on its E side only; the crescent foyer is sparse (benches only); the atrium NE view is dim.
 - Done in r02/r03 (kept for history): I01 hexes 0.35 m, furnished int_room_sw, SW corridor lighting, I02 pinboards. (The r02 idea of auditorium tiers continuing into the crescent is dropped: ANSWER 8 b confirms the tiers stay inside x' 32.9-50.2.)
 - Site lamp posts in front of the vestibule (ANSWER 6 e) are site furniture and are not modelled.
