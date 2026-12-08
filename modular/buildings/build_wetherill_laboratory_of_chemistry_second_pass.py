@@ -1920,7 +1920,7 @@ def build_pavilion(B):
 
 
 # ----------------------------------------------------------------------------------------------
-# Copper cornice, red tile roof band, flat roof, light courts, monitor, penthouse, rooftop units
+# Copper cornice, red tile roof band, flat roof, light courts, monitor, penthouse (roof equipment: p5b)
 # (research_notes.md "Roof"; aerial imagery: tile band about 5.6 m deep around a flat centre)
 # ----------------------------------------------------------------------------------------------
 
@@ -1962,7 +1962,9 @@ HALL_DOORS_N = ((-8.2, -7.0), (7.0, 8.2))         # from the 1st-floor north cor
 # east-court raised monitor: an OPAQUE curbed sheet-metal plenum box, not a laylight (research ANSWER 4:
 # wthr_floorplan_1.jpg puts the windowless WTHR 104 below; jwmcq_wthr104_wthr320_sheet.jpg shows no daylight)
 MONITOR = (18.5, -11.0, 22.5, -7.5, 3.5, 5.2)
-PENTHOUSE = (13.0, 12.0, 18.0, 16.0, Z_FLAT, 21.0)
+# NE penthouse from the 2018 LiDAR blob x 12.6..18.6, y 8.1..15.1, top 22.04 (slab top = zt + 0.25); research
+# README:222 gives y ~12..16 from the oblique views, the orthographic LiDAR is used for the plan position
+PENTHOUSE = (12.6, 8.2, 18.4, 15.0, Z_FLAT, 21.75)
 
 
 def court_holes(expand=TW):
@@ -2044,9 +2046,9 @@ def tile_roof(B):
 def flat_roof(B):
     acc = B('WTHR2_Roof')
     poly = offset_pts(RING_ROOF, -ROOF_IN - 0.10)    # runs 2 cm under the curb face (no slot at the edge)
-    slab_cells(acc, poly, court_holes(), Z_FLAT_U, Z_FLAT, 'membrane', 'ceiling', None, sides=False)
-    # roof hatches and drains
-    for (x, y) in ((-6.5, 14.0), (12.0, 19.0), (-30.0, 0.0), (30.0, 12.0)):
+    slab_cells(acc, poly, court_holes(), Z_FLAT_U, Z_FLAT, 'roof_dark', 'ceiling', None, sides=False)
+    # roof hatches and drains (hatches kept clear of the p5b fan curbs and ducts)
+    for (x, y) in ((-4.6, 14.6), (12.0, 19.0), (-27.7, -1.2), (30.0, 12.0)):
         acc.box(x - 0.55, y - 0.55, Z_FLAT, x + 0.55, y + 0.55, Z_FLAT + 0.35, 'galv')
     for (x, y) in ((-20.0, -20.0), (0.0, -21.0), (20.0, -20.0), (-30.0, 20.0), (0.0, 20.5), (30.0, 22.0)):
         acc.cyl(x, y, Z_FLAT, Z_FLAT + 0.05, 0.18, 'iron', 10)
@@ -2057,7 +2059,7 @@ def court_walls(B):
     for (nm, x0, y0, x1, y1, zr, floors) in COURTS:
         zbot = COURT_WALL_Z0[nm]
         zc = zr - 0.35
-        flat_box(rf, x0, y0, x1, y1, zc, zr, 'gravel', 'ceiling')
+        flat_box(rf, x0, y0, x1, y1, zc, zr, 'roof_white' if nm == 'H' else 'gravel', 'ceiling')  # aerial: white hall roof
         faces = [(Face('y', y0, 1, 'C%s_S' % nm), x0, x1, True), (Face('y', y1, -1, 'C%s_N' % nm), x0, x1, True),
                  (Face('x', x0, 1, 'C%s_W' % nm), y0, y1, False), (Face('x', x1, -1, 'C%s_E' % nm), y0, y1, False)]
         for (f, a, b, ext) in faces:
@@ -2129,19 +2131,11 @@ def penthouse(B):
     fs.box(acc, 14.2, 15.2, 0.0, 0.05, zb, zb + 2.2, 'door_dark')
     fs.box(acc, 14.1, 15.3, 0.0, 0.07, zb + 2.2, zb + 2.3, 'frame')
     fe = Face('x', x1, 1, 'PH_E')
-    fe.box(acc, 12.8, 15.2, 0.0, 0.06, zb + 0.9, zb + 2.7, 'frame')
+    fe.box(acc, 10.0, 12.4, 0.0, 0.06, zb + 0.9, zb + 2.7, 'frame')
     for k in range(9):
         z = zb + 0.98 + k * 0.19
-        fe.box(acc, 12.88, 15.12, 0.06, 0.14, z, z + 0.07, 'louver')
-    for (x, y) in ((14.0, 13.2), (15.5, 14.0), (17.0, 14.8)):
-        acc.cyl(x, y, zt + 0.25, 22.4, 0.28, 'galv', 16)
-        acc.cyl(x, y, 22.4, 22.6, 0.40, 'galv', 16, r1=0.18)
-
-
-# Rooftop units of the first pass: lifted onto the new roof (17.5) and moved off the courts and hall well.
-UNIT_MOVES = {'01': (-20.0, 9.0), '02': (-27.0, -20.0), '03': (22.0, 8.5), '04': (12.2, -10.0),
-              '05': (-12.6, 2.0), '06': (-20.0, 17.0), '07': (29.2, -8.0)}
-UNIT_LIFT = 1.15
+        fe.box(acc, 10.08, 12.32, 0.06, 0.14, z, z + 0.07, 'louver')
+    # no stacks on the penthouse: the LiDAR blob is flat at 22.0 (the exhaust fans stand on the ranges, p5b)
 
 
 def apply_world(objs, T):
@@ -2159,27 +2153,6 @@ def apply_world(objs, T):
         bpy.context.view_layer.update()
 
 
-def move_rooftop_units():
-    moved = 0
-    for k in ['%02d' % i for i in range(1, 11)]:
-        ah = bpy.data.objects.get('WTHR_RooftopAirHandler_' + k)
-        if ah is None:
-            continue
-        group = [o for o in bpy.data.objects if o.name.startswith('WTHR_Rooftop') and
-                 (o.name.endswith('_' + k) or ('_' + k + '.') in o.name)]
-        bb = [ah.matrix_world @ Vector(c) for c in ah.bound_box]
-        cx = sum(v.x for v in bb) / 8.0
-        cy = sum(v.y for v in bb) / 8.0
-        dx = dy = 0.0
-        if k in UNIT_MOVES:
-            t = to_local((UNIT_MOVES[k][0], UNIT_MOVES[k][1], 0.0))
-            dx, dy = t[0] - cx, t[1] - cy
-        T = Matrix.Translation((dx, dy, UNIT_LIFT))
-        apply_world(group, T)
-        moved += len(group)
-    log('rooftop objects moved:', moved)
-
-
 def build_roof(B):
     cornice(B)
     tile_roof(B)
@@ -2187,6 +2160,114 @@ def build_roof(B):
     court_walls(B)
     monitor(B)
     penthouse(B)
+    roof_equipment(B)
+
+
+
+
+# ----------------------------------------------------------------------------------------------
+# Roof equipment (C7), traced from the 2018 LiDAR height grid (sources/lidar_in2018_height_raster.jpg; the flat
+# roof reads 17.5 m there, the hall roof 11.3 and the court roofs 3.3-3.6, exactly the model levels) and the Esri
+# aerial (sources/aerial_esri_z20_plain.jpg; it leans ~0.29 m north per metre of height, so roof items are read
+# from the LiDAR and only counted on the aerial). Research README:222 lists the same items: NE penthouse,
+# two overruns beside the south end of the WTHR 200 well, silver exhaust clusters over the north and south ranges.
+# The fictional first-pass air-handler boxes are deleted (p7 DELETE_PREFIXES) in favour of these.
+# ----------------------------------------------------------------------------------------------
+
+MATDEF['roof_dark'] = lambda n: mat_plain(n, (0.26, 0.25, 0.21), 0.9, noise=0.14)   # aerial flat roof (143,140,126)
+MATDEF['roof_white'] = lambda n: mat_plain(n, (0.72, 0.70, 0.66), 0.8, noise=0.06)  # aerial hall roof (234,228,220)
+
+# overruns: x0, y0, x1, y1, top (LiDAR blobs x -14.9..-9.4 / 8.6..14.1, y -17.9..-10.4; medians 20.42 / 22.15),
+# trimmed to clear the court walls of the model (W court east wall -13.55, well walls -9.95 / 9.95)
+OVERRUNS = ((-13.45, -17.3, -10.05, -10.5, 20.4), (10.05, -17.2, 14.0, -10.3, 22.1))
+# high-plume lab exhaust fan clusters: name, fan x centres, fan y centres, top (LiDAR red cells 22.0-22.5;
+# the aerial shows round fan discs: 2x2 N1, 2x3 N2, N3, S1 and a 2x2 group W1 on the west duct)
+FANS = (('N1', (-16.5, -14.3), (14.6, 16.8), 22.2), ('N2', (-10.3, -8.9, -7.5), (14.4, 16.4), 22.3),
+        ('N3', (-4.0, -2.8, -1.6), (8.9, 10.6), 22.2), ('W1', (-30.7, -28.6), (6.7, 8.8), 22.0),
+        ('S1', (-3.9, -2.5, -1.1), (-22.3, -20.4), 22.1))
+# exhaust ducts: x0, y0, x1, y1, top (LiDAR bands: yellow 19.0-19.6, orange 19.6-20.3, blue 18.3-19.0), depth
+DUCTS = ((-30.4, -19.4, -29.0, 6.2, 19.9, 1.2), (-30.4, 9.3, -29.0, 19.7, 19.9, 1.2),      # west run
+         (-30.4, -20.8, -4.4, -19.4, 19.9, 1.2), (-0.6, -20.8, 31.0, -19.4, 19.8, 1.1),    # south run
+         (30.6, -19.4, 31.8, 2.4, 19.3, 0.9), (12.5, 1.0, 30.6, 2.4, 18.2, 0.55),          # east runs
+         (-23.5, 20.5, 9.0, 22.0, 19.3, 1.0), (-29.0, 14.2, -17.0, 15.5, 19.8, 1.1),       # north runs
+         (-24.0, 9.8, -4.5, 11.2, 19.3, 1.0), (-24.5, 7.0, -10.0, 8.4, 19.3, 1.0),
+         (-2.0, 11.0, -0.6, 20.6, 19.3, 1.0), (-29.0, 0.6, -13.0, 1.9, 18.7, 0.7),
+         (-13.4, -8.0, -12.2, 0.6, 18.6, 0.7))
+# (run ends stop on the first fan housing of their cluster, so no duct ends in the air)
+NW_MANIFOLD = (-31.8, 19.6, -27.0, 24.4, 19.6)
+# small vent stacks (LiDAR single blobs 19.9-20.6 on the east half): x, y, top
+VENTS = ((16.1, 19.4, 20.5), (20.1, 21.9, 20.2), (24.6, 24.1, 20.5), (25.4, 5.6, 20.0), (25.9, -21.4, 20.1),
+         (7.1, -23.4, 20.6), (31.2, -1.4, 20.2), (31.2, -7.1, 20.3), (31.2, -17.4, 19.9), (-11.9, -11.0, 22.1))
+
+
+def duct_run(acc, x0, y0, x1, y1, top, depth):
+    zb = max(Z_FLAT + 0.15, top - depth)
+    acc.box(x0, y0, zb, x1, y1, top, 'galv')
+    along_x = (x1 - x0) >= (y1 - y0)
+    a0, a1 = (x0, x1) if along_x else (y0, y1)
+    n = max(1, int((a1 - a0) / 2.4))
+    for k in range(1, n):                                  # flanged joints
+        u = a0 + (a1 - a0) * k / n
+        if along_x:
+            acc.box(u - 0.03, y0 - 0.03, zb - 0.03, u + 0.03, y1 + 0.03, top + 0.03, 'galv')
+        else:
+            acc.box(x0 - 0.03, u - 0.03, zb - 0.03, x1 + 0.03, u + 0.03, top + 0.03, 'galv')
+    m = max(1, int((a1 - a0) / 3.0))                       # steel stands (sleepers under the low runs)
+    for k in range(m + 1):
+        u = a0 + 0.3 + (a1 - a0 - 0.6) * k / m
+        if along_x:
+            acc.box(u - 0.04, y0 - 0.1, Z_FLAT, u + 0.04, y1 + 0.1, zb, 'steel')
+        else:
+            acc.box(x0 - 0.1, u - 0.04, Z_FLAT, x1 + 0.1, u + 0.04, zb, 'steel')
+
+
+def exhaust_fan(acc, cx, cy, zb, top):
+    acc.cyl(cx, cy, zb, zb + 1.1, 0.50, 'galv', 16)                       # fan and motor housing
+    acc.cyl(cx, cy, zb + 1.1, zb + 1.55, 0.50, 'galv', 16, r1=0.34)       # transition
+    acc.cyl(cx, cy, zb + 1.55, top - 0.45, 0.34, 'galv', 16, r1=0.30)     # discharge nozzle
+    acc.cyl(cx, cy, top - 0.45, top, 0.52, 'galv', 16, cap=False, r1=0.56)  # open wind band
+    acc.cyl(cx, cy, top - 0.30, top - 0.29, 0.50, 'door_dark', 16)       # dark throat seen from above
+
+
+def roof_equipment(B):
+    acc = B('WTHR2_Roof_Equipment')
+    for (x0, y0, x1, y1, top) in OVERRUNS:
+        ov = B('WTHR2_Penthouse')
+        ov.box(x0, y0, Z_FLAT, x1, y1, top - 0.25, 'brick_court')
+        flat_box(ov, x0 - 0.1, y0 - 0.1, x1 + 0.1, y1 + 0.1, top - 0.25, top, 'membrane', None, 'lime')
+        fn = Face('y', y1, 1, 'OV_N')
+        cx = 0.5 * (x0 + x1)
+        fn.box(ov, cx - 0.5, cx + 0.5, 0.0, 0.05, Z_FLAT, Z_FLAT + 2.15, 'door_dark')
+        fn.box(ov, cx - 0.6, cx + 0.6, 0.0, 0.07, Z_FLAT + 2.15, Z_FLAT + 2.25, 'frame')
+    nf = 0
+    for (nm, xs, ys, top) in FANS:
+        px0, px1 = min(xs) - 0.9, max(xs) + 0.9
+        py0, py1 = min(ys) - 0.9, max(ys) + 0.9
+        zb = Z_FLAT + 1.3
+        acc.box(px0, py0, Z_FLAT, px1, py1, Z_FLAT + 0.2, 'concrete')              # curb
+        acc.box(px0 + 0.05, py0 + 0.05, Z_FLAT + 0.2, px1 - 0.05, py1 - 0.05, zb, 'galv')   # plenum
+        for x in xs:
+            for y in ys:
+                exhaust_fan(acc, x, y, zb, top)
+                nf += 1
+    for d in DUCTS:
+        duct_run(acc, *d)
+    x0, y0, x1, y1, top = NW_MANIFOLD
+    acc.box(x0, y0, Z_FLAT, x1, y1, Z_FLAT + 0.15, 'concrete')
+    acc.box(x0 + 0.1, y0 + 0.1, Z_FLAT + 0.15, x1 - 0.1, y1 - 0.1, top, 'galv')
+    for (x, y, top) in VENTS:
+        zb = Z_FLAT
+        for d in DUCTS:
+            if d[0] <= x <= d[2] and d[1] <= y <= d[3]:
+                zb = d[4]
+        for o in OVERRUNS:                                  # the tall stack stands on the west overrun
+            if o[0] <= x <= o[2] and o[1] <= y <= o[3]:
+                zb = o[4]
+        r = 0.45 if top > 21.5 else 0.16
+        acc.cyl(x, y, zb, top - 0.25, r, 'galv', 12)
+        acc.cyl(x, y, top - 0.25, top, r + 0.16, 'galv', 12, r1=0.06)          # rain cap
+    log('roof equipment: overruns %d | exhaust fans %d in %d clusters | duct runs %d | vents %d'
+        % (len(OVERRUNS), nf, len(FANS), len(DUCTS), len(VENTS)))
 
 
 
@@ -4754,6 +4835,7 @@ DELETE_PREFIXES = (
     'WTHR_WindowStoneHeadSill', 'WTHR_WindowGlass', 'WTHR_WindowSash', 'WTHR_WindowMullion',
     'WTHR_StonePilaster', 'WTHR_PilasterBase', 'WTHR_PilasterCapital', 'WTHR_MainEntry_',
     'WTHR_Chemistry', 'WTHR_EngravedName_', 'WTHR_CopperCornice', 'WTHR_CorniceMolding', 'WTHR_RoofDeck',
+    'WTHR_Rooftop',   # first-pass air handlers, louvers, lids and fan cowls: no LiDAR/aerial support (C7, p5b)
 )
 # first-pass objects that are handled without a Builder accumulator (moved, re-placed or relabelled)
 HANDLED_SUBSTR = ('Rooftop', 'Molecular', 'CafeLabel', 'CubbyNumber', 'DisplayTitle', 'DisplaySubtitle',
@@ -4914,7 +4996,7 @@ def main():
     deleted = delete_first_pass_shell(coll, root)
     B = Builder(coll, root)
     steps = [('exterior faces', lambda: build_exterior_faces(B)), ('pavilion', lambda: build_pavilion(B)),
-             ('roof and courts', lambda: build_roof(B)), ('rooftop units', move_rooftop_units),
+             ('roof and courts', lambda: build_roof(B)),
              ('slabs', lambda: build_slabs(B)), ('stairs and cores', lambda: build_stairs_and_cores(B)),
              ('partitions', lambda: build_partitions(B)), ('lobby', lambda: build_lobby(B)),
              ('WTHR 200', lambda: build_hall200(B)), ('room 120', lambda: build_room120(B)),
