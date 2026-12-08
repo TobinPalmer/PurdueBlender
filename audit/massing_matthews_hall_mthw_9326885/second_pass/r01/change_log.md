@@ -58,6 +58,19 @@
 | NE projection | one storey, no openings, limestone water table 0-1.40, walls to 6.28, coping 6.28-6.48, membrane deck | MEASURED(D3.4, A3 S18); water table A3 (screened, EST) |
 | Colours | sRGB photo estimates from D5 (brick 122/58/46, stone 208/200/184, frame 138/136/120, tile 146/78/62, ...), converted to linear; sign gold 196/160/80 EST | MEASURED(D5); gold EST |
 
+## Footprint check (no footprint regression)
+- GIS FID 235 ring (14 vertices, `audit/matthews_hall_mthw_9326885/sources/feature_235_wgs84.json` through the builder's
+  `campus_xy`, computed 21:50 EST): X -240.405..-214.287, Y -332.718..-256.121. No `local_bounds_m` in `buildings.json`.
+- r01 (21:33 EST dry run): X -241.340..-214.007, Y -333.802..-255.916, Z 0..19.348. Main-block brick sits 1.05 inside the
+  ring's drip-line quad; wing and NE projection walls stand on ring vertices v4-v9. What reaches past the ring: the
+  W entrance landing (to X -241.34, 2.15 m from the brick; D3.5, S15), the eave flare / gutter (0.28 past the drip line;
+  A3), the S portico (to Y -333.80, 2.22 from the brick; A3) and the wing belt sill on the N end wall (0.205 proud, to
+  Y -255.916).
+- The first-pass bounds (`baseline_next30/fresh_open.json`: X -240.885..-213.807, Y -337.383..-255.641, Z 0..11.95) are
+  larger only because its builder added a 0.48 m slab eave and an invented 3.5 m portico + steps
+  (`modular/buildings/build_massing_matthews_hall_mthw_9326885.py` lines 233-247) outside the ring; r01 replaces them
+  with the measured eave reach and the A3 portico (1.95 + 0.27 cap).
+
 ## Modeler measurements (method)
 - **East bay fit (FIT).** 1-D projective fit (numpy grid search) of 17 bay-centre / corner points on S04 (1923 photo,
   full resolution): SE corner, 6 S bay centres, portal centre P, 8 N bay centres, NE corner; rms 0.60 px. Result:
