@@ -1,0 +1,187 @@
+{
+  "building_id": "massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "asset_path": "modular/buildings/massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+  "asset_sha256": "5513834689498e8e501d197aacffc04e12d434da1758d8c477c36c58911a6abe",
+  "scene": "Building_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "expected_scene": "Building_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "collection": "Asset_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "object_count": 131,
+  "mesh_objects": 5,
+  "light_objects": 126,
+  "total_vertices": 153988,
+  "total_polygons": 93770,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "CRTN_Packed_AtriumDonorWall",
+    "CRTN_Packed_CampusArt",
+    "CRTN_Packed_ClassroomScreen",
+    "CRTN_Packed_LabSafetyChart",
+    "CRTN_Packed_NorthFasciaSign",
+    "CRTN_Packed_StripedPanels"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -486.9272,
+    -690.7889,
+    0.0
+  ],
+  "bounds_max": [
+    -386.8872,
+    -650.8862,
+    20.3
+  ],
+  "size_m": [
+    100.04,
+    39.9027,
+    20.3
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.004,
+  "sat_faces_audited": 58114,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 4,
+  "same_mat_overlap_pairs": {
+    "CRTN_Shrub_Boxwood (CRTN_Site_Plinth_Landscaping <-> CRTN_Site_Plinth_Landscaping)": 1,
+    "CRTN_Int_PlasterWhite (CRTN_Interior_Architecture <-> CRTN_Interior_Architecture)": 1,
+    "CRTN_Int_LabBenchBlack (CRTN_Interior_Architecture <-> CRTN_Interior_Architecture)": 2
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "CRTN_Shrub_Boxwood",
+        "CRTN_Shrub_Boxwood"
+      ],
+      "objs": [
+        "CRTN_Site_Plinth_Landscaping",
+        "CRTN_Site_Plinth_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0138,
+      "plane_delta_mm": 1.14,
+      "sample_pt": [
+        -479.951,
+        -663.081,
+        0.518
+      ],
+      "normal": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "CRTN_Int_PlasterWhite",
+        "CRTN_Int_PlasterWhite"
+      ],
+      "objs": [
+        "CRTN_Interior_Architecture",
+        "CRTN_Interior_Architecture"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0067,
+      "plane_delta_mm": 0.06,
+      "sample_pt": [
+        -438.409,
+        -687.151,
+        4.815
+      ],
+      "normal": [
+        0.02,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CRTN_Int_LabBenchBlack",
+        "CRTN_Int_LabBenchBlack"
+      ],
+      "objs": [
+        "CRTN_Interior_Architecture",
+        "CRTN_Interior_Architecture"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0062,
+      "plane_delta_mm": 0.51,
+      "sample_pt": [
+        -433.426,
+        -683.535,
+        5.77
+      ],
+      "normal": [
+        0.01,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "CRTN_Int_LabBenchBlack",
+        "CRTN_Int_LabBenchBlack"
+      ],
+      "objs": [
+        "CRTN_Interior_Architecture",
+        "CRTN_Interior_Architecture"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0062,
+      "plane_delta_mm": 0.51,
+      "sample_pt": [
+        -433.426,
+        -683.535,
+        10.72
+      ],
+      "normal": [
+        0.01,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 1134,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "CRTN_Glass_Atrium": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "CRTN_Glass_Exterior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "CRTN_Glass_Interior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
