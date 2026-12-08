@@ -1,0 +1,881 @@
+{
+  "building_id": "rawls_hall",
+  "official_name": "Jerry S. Rawls Hall (RAWL)",
+  "generated": "2026-12-08",
+  "mode": "exterior_only",
+  "frame": "asset-local metres, +X east, +Y north, +Z up; origin = manifest placement_origin_xy_m (323.6582336425781, -409.62242126464844) in campus frame",
+  "source_count": 22,
+  "sources": [
+    {
+      "id": "goodyclancy_nw_dusk",
+      "kind": "photograph",
+      "provider": "Goody Clancy (Design Co-Architect Portfolio)",
+      "url": "https://www.goodyclancy.com/wp-content/uploads/2023/07/Purdue_Rawls-Hall_Goody-Clancy.jpg",
+      "author": "Goody, Clancy & Associates / Architectural Photographer",
+      "license": "Architect portfolio press/reference image",
+      "capture_date": "ca. 2003-2004 (uploaded 2023-07)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27, partial)",
+        "skybridge north/bottom",
+        "curved roof vault"
+      ],
+      "interior": [
+        "1st-floor north study/classrooms (through glass)",
+        "NW corner stair/collaboration tiers F2-F5 (through glass)"
+      ],
+      "shows": [
+        "Full North State St limestone elevation: 7 paired-window bays (N1-N7) + 1 single-window bay (N8) + 3-story sage-green projecting oriel bay (N9) over 7 wide 3-lite F1 storefronts + 2 narrow single F1 windows",
+        "Recessed NE entry block (V10-V15) at far left: 2-bay open F1 colonnade + 2 columns of 3-lite windows on F2-F4",
+        "NW entrance return (V1-V6): 'RAWLS HALL' carved inscription, sage-green cantilevered canopy, double glass doors, 3 stacked picture windows on F2-F4",
+        "NW/West pavilion (V28-V0-V1): F1 channel-rusticated buff brick with 16-slat intake louver, F2-F4 corner curtain wall + F5 arched clerestory with silver sunshades, sweeping curved metal roof canopy",
+        "Floor-4 pedestrian skybridge across S. Grant St with X-braced steel trusses and sage-grey metal fascia"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -48.0,
+          38.0
+        ],
+        "heading_deg": 132,
+        "height_m": 1.8,
+        "distance_m": 38,
+        "perspective": "medium oblique",
+        "confidence": "projective estimate from Grant/State NW corner"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/goodyclancy_nw_dusk.jpg",
+      "dimensions_px": [
+        1400,
+        1050
+      ],
+      "original_dimensions_px": [
+        1400,
+        1050
+      ],
+      "size_bytes": 259434,
+      "sha256": "c108303ad4c5c481a25fef657308351facb138b609131eea746c3daa36db79a7"
+    },
+    {
+      "id": "events_rawls_nw_wide",
+      "kind": "photograph",
+      "provider": "Purdue University Events Calendar (Jerry S. Rawls Hall)",
+      "url": "https://localist-images.azureedge.net/photos/40101125907233/original/2d33c9ba021a239af0393a0511c92cdeeb925043.jpg",
+      "author": "Purdue University Marketing and Media",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2015-2022 (post-pedestrian signal upgrade)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north (V6-V7)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27, 2 bays F2-F4)",
+        "skybridge full span + Krannert pier"
+      ],
+      "interior": [
+        "NW corner curtain-wall rooms"
+      ],
+      "shows": [
+        "Diffuse overcast daylight color truth across limestone, channel-rusticated buff brick, charcoal granite plinth, sage-green metal spandrels/canopy, and silver curved roof soffit",
+        "Full Grant St skybridge span including chamfered concrete pier at Krannert east face and 2 visible paired-window bays on SW core west wall (V26-V27)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -52.0,
+          36.0
+        ],
+        "heading_deg": 135,
+        "height_m": 1.7,
+        "distance_m": 40,
+        "perspective": "wide-angle corner oblique",
+        "confidence": "crosswalk corner geometry"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/events_rawls_nw_wide.jpg",
+      "dimensions_px": [
+        1200,
+        798
+      ],
+      "original_dimensions_px": [
+        1200,
+        798
+      ],
+      "size_bytes": 209508,
+      "sha256": "b831c65d99bcfe80017f385a4a620396028ba8d445f5e37a83d8f6f08156f69c"
+    },
+    {
+      "id": "wm_rawls_hall_nw_daylight",
+      "kind": "photograph",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Rawls_Hall,_Purdue_University.png",
+      "author": "Wikimedia Commons contributor (Hu12 / Purdue user upload)",
+      "license": "CC BY-SA / Public Domain (Wikimedia Commons)",
+      "capture_date": "ca. 2006-2009 (pre-State St cycletrack)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27)",
+        "skybridge"
+      ],
+      "interior": [],
+      "shows": [
+        "Direct afternoon sunlit vs shaded contrast on Indiana limestone and West channel-rusticated buff brick; crisp shadow of skybridge onto West pavilion showing exact F4 junction height"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -62.0,
+          42.0
+        ],
+        "heading_deg": 128,
+        "height_m": 1.7,
+        "distance_m": 50,
+        "perspective": "medium-far corner oblique",
+        "confidence": "Wikimedia geotag (40.424111, -86.910694)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/wm_rawls_hall_nw_daylight.jpg",
+      "dimensions_px": [
+        960,
+        576
+      ],
+      "original_dimensions_px": [
+        960,
+        576
+      ],
+      "size_bytes": 125038,
+      "sha256": "7142ed59752e12edb1c0c11fbb0c910bd39255cfedc6f4632decd0015aacff6d"
+    },
+    {
+      "id": "wm_happy_hollow_north_state_st",
+      "kind": "photograph (cropped upper frame)",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:6002_-_Happy_Hollow_-_10-18-18_-1.jpg",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 4.0",
+      "capture_date": "2018-10-18",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)"
+      ],
+      "interior": [],
+      "shows": [
+        "Close street-level detail (from 2018 redeveloped Mitch Daniels Blvd / State St cycletrack) of North ashlar limestone coursing, window reveals, upper transom mullions, 3-story projecting sage-green oriel bay soffit, and NE recessed block"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -6.6,
+          32.5
+        ],
+        "heading_deg": 115,
+        "height_m": 1.6,
+        "distance_m": 18,
+        "perspective": "near street oblique looking ESE",
+        "confidence": "EXIF GPS (40.424072, -86.910014)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/wm_happy_hollow_north_state_st.jpg",
+      "dimensions_px": [
+        1800,
+        918
+      ],
+      "original_dimensions_px": [
+        1800,
+        918
+      ],
+      "size_bytes": 357199,
+      "sha256": "3087d4bb5317f1180f33968637e0f86e8e99a9bd1a92ee58199ede0a54b323ae"
+    },
+    {
+      "id": "events_rawls_memorial_mall_arch",
+      "kind": "photograph",
+      "provider": "Purdue University Events Calendar",
+      "url": "https://localist-images.azureedge.net/photos/40176561215718/original/d46fa5c419b7d40580837619893cd512a6857335.jpg",
+      "author": "Purdue University Marketing and Media",
+      "license": "Purdue official web reference",
+      "capture_date": "ca. 2019-2023",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "northwest pavilion",
+        "west Grant St skybridge (north side, all 6 glazed bays)",
+        "curved roof vault"
+      ],
+      "interior": [],
+      "shows": [
+        "Distant NNW view from Memorial Mall plaza north of the Purdue Gateway Arch looking SSE down S. Grant St, showing full 6-bay skybridge rhythm between Rawls Hall and Krannert Building"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -58.0,
+          92.0
+        ],
+        "heading_deg": 152,
+        "height_m": 1.4,
+        "distance_m": 95,
+        "perspective": "distant street-corridor oblique",
+        "confidence": "estimate from Memorial Mall seating wall"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/events_rawls_memorial_mall_arch.jpg",
+      "dimensions_px": [
+        1800,
+        1067
+      ],
+      "original_dimensions_px": [
+        1920,
+        1138
+      ],
+      "size_bytes": 290200,
+      "sha256": "0098eecf9b9c8f657c997582bd041f7dea80aeca72a1af5c521e95dc3a125e0d"
+    },
+    {
+      "id": "earchives_pbuildings_1128_nw_sunshades",
+      "kind": "archival photograph",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (pbuildings:1128)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1128/",
+      "author": "David Umberger (Purdue University News Service)",
+      "license": "Courtesy of Purdue University News Service (reference use)",
+      "capture_date": "2003-04-24",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "northwest curtain wall (V0-V1, close detail)",
+        "curved roof north eave soffit & steel outriggers",
+        "skybridge north side & Krannert connection"
+      ],
+      "interior": [
+        "NW corner stair/study rooms (through glass)"
+      ],
+      "shows": [
+        "Elevated close-up detail of NW curtain wall horizontal anodized aluminum sunshade blades (3 vision transoms per floor + spandrel glass band), exposed dark-steel tapered outrigger beams under curved roof eave, and skybridge junction at Krannert"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -28.0,
+          24.0
+        ],
+        "heading_deg": 215,
+        "height_m": 14.0,
+        "distance_m": 15,
+        "perspective": "elevated close-up detail looking SW",
+        "confidence": "estimate from PMU upper window / lift"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/earchives_pbuildings_1128_nw_sunshades.jpg",
+      "dimensions_px": [
+        1151,
+        1800
+      ],
+      "original_dimensions_px": [
+        1285,
+        2010
+      ],
+      "size_bytes": 292179,
+      "sha256": "cd8e6ccff8e90a87a5bfdb6116d9312d8b91cf4e7fca50f85facbe83aff7510b"
+    },
+    {
+      "id": "earchives_pbuildings_2752_south_skybridge",
+      "kind": "archival photograph",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (pbuildings:2752)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2752/",
+      "author": "Purdue University News Service",
+      "license": "Courtesy of Purdue University News Service (reference use)",
+      "capture_date": "2003 (late construction / completion)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south face of west Grant St block (V27-V28)",
+        "skybridge south side & octagonal pier",
+        "curved roof south-west overhang & clerestory"
+      ],
+      "interior": [
+        "skybridge interior X-braced steel truss"
+      ],
+      "shows": [
+        "Elevated view from Young Hall looking NNW/N at Krannert + Skybridge + Rawls Hall south-west wall (V27-V28): proves V27-V28 is windowless buff/tan running-bond brick with two double dark-glazed brick accent bands, limestone parapet coping, and setback F5 clerestory under curved silver roof overhang"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -45.0,
+          -58.0
+        ],
+        "heading_deg": 18,
+        "height_m": 22.0,
+        "distance_m": 58,
+        "perspective": "elevated medium oblique from Young Hall",
+        "confidence": "projective match from Young Hall upper floor"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/earchives_pbuildings_2752_south_skybridge.jpg",
+      "dimensions_px": [
+        1800,
+        1328
+      ],
+      "original_dimensions_px": [
+        2400,
+        1771
+      ],
+      "size_bytes": 363985,
+      "sha256": "cd216606af3a56e0d752a8cbb2d33bce4f4839551de83791fd54085e6192926c"
+    },
+    {
+      "id": "frp_scholer_01_nw_dusk",
+      "kind": "photograph",
+      "provider": "Fink Roberts & Petrie, Inc. (Structural Engineer Portfolio / Scholer Corp.)",
+      "url": "https://frpinc.com/projects/rawls-hall-krannert-school-of-management/",
+      "author": "Scholer Corporation",
+      "license": "Engineer/Architect portfolio reference",
+      "capture_date": "ca. 2003-2004",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north (V6-V7)",
+        "northeast recessed entry",
+        "northwest return",
+        "west Grant St pavilion & skybridge"
+      ],
+      "interior": [
+        "NW corner curtain wall & F1 classrooms"
+      ],
+      "shows": [
+        "Wider crop of the Scholer/Goody Clancy architectural dusk photograph including Krannert Building's east wall and full skybridge landing"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -48.0,
+          38.0
+        ],
+        "heading_deg": 135,
+        "height_m": 1.8,
+        "distance_m": 38,
+        "perspective": "medium oblique",
+        "confidence": "same camera station as goodyclancy_nw_dusk, wider horizontal crop"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/frp_scholer_01_nw_dusk.jpg",
+      "dimensions_px": [
+        743,
+        582
+      ],
+      "original_dimensions_px": [
+        743,
+        582
+      ],
+      "size_bytes": 111131,
+      "sha256": "9886948c5288702ff396141fb46a8f55b6c0204d1f98a76368a9e7721f669ac2"
+    },
+    {
+      "id": "frp_scholer_02_atrium_interior",
+      "kind": "photograph (interior)",
+      "provider": "Fink Roberts & Petrie, Inc. / Scholer Corp.",
+      "url": "https://frpinc.com/projects/rawls-hall-krannert-school-of-management/",
+      "author": "Scholer Corporation",
+      "license": "Engineer/Architect portfolio reference",
+      "capture_date": "ca. 2003-2004",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "atrium clerestory & curved vault underside (interior)"
+      ],
+      "interior": [
+        "central 4-story atrium",
+        "curved mezzanine balconies F2-F4",
+        "wood feature stair",
+        "cylindrical structural columns"
+      ],
+      "shows": [
+        "As-built interior view of central atrium confirming curved balcony openings, round columns, wood stair enclosure, glass/wood guardrails, and steel-framed clerestory supporting the arched vault"
+      ],
+      "viewpoint": {
+        "type": "interior (4th-floor atrium overlook)",
+        "confidence": "estimate"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/frp_scholer_02_atrium_interior.jpg",
+      "dimensions_px": [
+        800,
+        534
+      ],
+      "original_dimensions_px": [
+        800,
+        534
+      ],
+      "size_bytes": 45917,
+      "sha256": "370e3a6e99ff9ea6d157bc6162c114ac35c5805d434dce0b37a041854d5a8c32"
+    },
+    {
+      "id": "earchives_pbuildings_3050_atrium",
+      "kind": "archival photograph (interior)",
+      "provider": "Purdue University Libraries, Karnes Archives (pbuildings:3050 / PPBUC03065)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/3050/",
+      "author": "David Umberger",
+      "license": "Courtesy of University News Service",
+      "capture_date": "2003-07-25",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "arched skylight barrel/half-vault underside (interior)"
+      ],
+      "interior": [
+        "central atrium looking up at curved vaulted ceiling, clerestory windows, ochre/wood finishes"
+      ],
+      "shows": [
+        "Interior upward view confirming the asymmetric half-arch ceiling vault with north-facing clerestory glazing and steel arch ribs"
+      ],
+      "viewpoint": {
+        "type": "interior (1st-floor atrium looking up)",
+        "confidence": "known interior"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/earchives_pbuildings_3050_atrium.jpg",
+      "dimensions_px": [
+        1000,
+        1527
+      ],
+      "original_dimensions_px": [
+        1000,
+        1527
+      ],
+      "size_bytes": 179860,
+      "sha256": "060b28ac42a7b635fd04fe6f02e75390b6a62831a92db0b699881f6dab837236"
+    },
+    {
+      "id": "frp_scholer_04_preconstruction_render",
+      "kind": "architectural rendering (historical design study \u2014 NOT as-built)",
+      "provider": "Fink Roberts & Petrie, Inc. / Scholer Corp.",
+      "url": "https://frpinc.com/projects/rawls-hall-krannert-school-of-management/",
+      "author": "Goody Clancy / Scholer Corporation",
+      "license": "Architect design rendering (retained for design-vs-built reconciliation only)",
+      "capture_date": "ca. 2001-2002 (pre-construction)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north",
+        "northwest",
+        "west"
+      ],
+      "interior": [],
+      "shows": [
+        "Pre-construction CAD rendering retained ONLY to document design-vs-as-built differences: shows 3 unbuilt punched windows on the West rusticated pier (omitted in actual construction) and an unbuilt reflecting pool foreground"
+      ],
+      "viewpoint": {
+        "type": "synthetic design rendering",
+        "confidence": "not a real camera"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/frp_scholer_04_preconstruction_render.jpg",
+      "dimensions_px": [
+        800,
+        553
+      ],
+      "original_dimensions_px": [
+        800,
+        553
+      ],
+      "size_bytes": 81446,
+      "sha256": "ed3a43d84d6b7d33057c3c95e30c73b52558b468c9e00ea55960956f7ad55dd3"
+    },
+    {
+      "id": "kmag_fall2003_p07_dedication",
+      "kind": "archival publication page",
+      "provider": "Purdue University Libraries e-Archives (Krannert Magazine, Fall 2003, p. 4 / kmag:2911)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/kmag/id/2911/",
+      "author": "Tim Newton / Krannert School of Management",
+      "license": "Purdue archival publication",
+      "capture_date": "2003-10-02 (published Fall 2003)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "northwest pavilion",
+        "west Grant St facade",
+        "southwest core west face (V26-V27)",
+        "skybridge"
+      ],
+      "interior": [],
+      "shows": [
+        "October 2, 2003 dedication record ($35M cost, 3rd-floor ceremony) plus tree-free autumn 2003 NW/West street-level photograph before street trees matured, exposing F1-F4 paired windows on SW core west wall (V26-V27)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -55.0,
+          22.0
+        ],
+        "heading_deg": 118,
+        "height_m": 1.7,
+        "distance_m": 34,
+        "perspective": "street-level WNW oblique",
+        "confidence": "estimate"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/kmag_fall2003_p07_dedication.jpg",
+      "dimensions_px": [
+        1365,
+        1800
+      ],
+      "original_dimensions_px": [
+        1800,
+        2374
+      ],
+      "size_bytes": 356211,
+      "sha256": "d004fda1955f468da61c9d4460f98528f7b5754a7354e8a60de70216995ddec0"
+    },
+    {
+      "id": "wm_storm_clouds_young_hall_context",
+      "kind": "photograph (site context from Rawls Hall upper window)",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Storm_Clouds_Rolling_Over_Young_Hall.jpg",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA",
+      "capture_date": "2012-05 (Wikimedia metadata)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "south/southeast parking & Young Hall / Krannert context"
+      ],
+      "interior": [],
+      "shows": [
+        "View looking SSW from an upper-floor south/SE window of Rawls Hall over the south surface parking lot toward Young Hall (right) and Krannert south wings (left), confirming open sightlines and grade context"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          2.0,
+          -14.0
+        ],
+        "heading_deg": 205,
+        "height_m": 17.5,
+        "distance_m": 0,
+        "perspective": "outward from Rawls 4th floor looking SSW",
+        "confidence": "EXIF GPS (40.423675, -86.909658)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/wm_storm_clouds_young_hall_context.jpg",
+      "dimensions_px": [
+        1800,
+        1350
+      ],
+      "original_dimensions_px": [
+        3840,
+        2880
+      ],
+      "size_bytes": 363060,
+      "sha256": "d1382b577508e2061b5621fed92ff6695331e5bef2e0a3300ebab711419d6403"
+    },
+    {
+      "id": "roadschool_2024_first_floor_plan",
+      "kind": "floor plan (first floor)",
+      "provider": "Purdue Road School (2024 Rawls Hall First Floor Map)",
+      "url": "https://roadschool.purdue.edu/maps/2024%20Rawls%20Hall.pdf",
+      "author": "Purdue University",
+      "license": "Public conference map (reference use)",
+      "capture_date": "2024",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north F1 doors",
+        "northeast F1 vestibule doors",
+        "northwest F1 vestibule doors",
+        "southeast F1 exit doors",
+        "south/southwest F1 exit & stair doors"
+      ],
+      "interior": [
+        "RAWL 1086, 1071, 1062, 1057, 1054, 1011, 1098, 1008, elevators, stairs, restrooms"
+      ],
+      "shows": [
+        "Authoritative first-floor room & exterior doorway topology: NE vestibule double doors (North & East), NW vestibule double doors (North & West), SE classroom 1054 exit double doors, SE corridor pinch-point exit double doors, SW lobby double doors, and South stair exit double doors"
+      ],
+      "viewpoint": {
+        "type": "plan (First Floor, East-up orientation)",
+        "confidence": "schematic plan (+/- 1-2 m registration)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/roadschool_2024_first_floor_plan.jpg",
+      "dimensions_px": [
+        486,
+        972
+      ],
+      "original_dimensions_px": [
+        486,
+        972
+      ],
+      "size_bytes": 40029,
+      "sha256": "b781311bb116d4b838adab8e8ceaa4adf6b4a2642b25a2ddba8b59e7d8b62282"
+    },
+    {
+      "id": "roadschool_2024_gis_registration",
+      "kind": "plan overlay",
+      "provider": "Purdue Campus GIS FID 219 (formerly 69) overlaid on 2024 Road School Plan",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "author": "Repository audit registration (batch2_rawls)",
+      "license": "Derived verification overlay",
+      "capture_date": "2026-10-22",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "all F1 perimeter walls & doors"
+      ],
+      "interior": [
+        "F1 room alignment"
+      ],
+      "shows": [
+        "Overlay confirming 29-vertex GIS polygon matches the asymmetric East 1098 spur, 18.2-deg diagonal SE classroom wing (1086/1062/1054), South 1008 stair/restroom wing, and West 1011 pavilion within ~1-2 m"
+      ],
+      "viewpoint": {
+        "type": "plan registration overlay",
+        "confidence": "approximate (+/- 1-2 m)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/roadschool_2024_gis_registration.jpg",
+      "dimensions_px": [
+        486,
+        972
+      ],
+      "original_dimensions_px": [
+        486,
+        972
+      ],
+      "size_bytes": 47154,
+      "sha256": "0840189a6c0caddddb483c1d540a0eab62088fb18d6cb9167999c111952d6fa7"
+    },
+    {
+      "id": "esri_z20_ortho_plain",
+      "kind": "aerial orthophoto (SSE off-nadir)",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics, Zoom 20 stitched)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "author": "Esri / Maxar",
+      "license": "Esri World Imagery reference snapshot",
+      "capture_date": "leaf-off spring imagery (retrieved 2026-12-08)",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "roof (all zones)",
+        "southeast diagonal facade (V19-V20, sunlit off-nadir)",
+        "south core walls (V23-V27, sunlit off-nadir)",
+        "east trellis/pergola (V16-V18)",
+        "skybridge"
+      ],
+      "interior": [],
+      "shows": [
+        "Unobscured leaf-off view of entire roof: continuous 54.5m curved standing-seam vault from Grant St to diagonal SE cut, 5 north skylight/arch buttress drums, white TPO 4-story flat roof decks, South core rooftop penthouse, East 3-slot roof pergola/trellis (V16-V18), and sunlit SE diagonal wall window pattern"
+      ],
+      "viewpoint": {
+        "type": "high-resolution satellite oblique-nadir (~12-15 deg from SSE)",
+        "confidence": "Web Mercator tile grid"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/esri_z20_ortho_plain.jpg",
+      "dimensions_px": [
+        1620,
+        870
+      ],
+      "original_dimensions_px": [
+        1620,
+        870
+      ],
+      "size_bytes": 168198,
+      "sha256": "25c7aefcbcc346824e9adf341025eadcf7605ecc2d50489de7b643c8e9cfe4d4"
+    },
+    {
+      "id": "esri_z20_gis_vertices_overlay",
+      "kind": "aerial footprint overlay",
+      "provider": "Esri World Imagery z20 + Purdue Campus GIS BuildingShapesZip4 (RAWL FID 219 / 69)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0",
+      "author": "Derived GIS verification overlay",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "footprint V0-V28",
+        "roof",
+        "southeast",
+        "south",
+        "east"
+      ],
+      "interior": [],
+      "shows": [
+        "29-vertex GIS ground footprint (V0-V28) and manifest origin (323.658, -409.622) plotted in campus XY over z20 imagery, demonstrating ground-footprint precision and northward ~4-5m relief displacement of the +20.8m roof/skybridge in off-nadir imagery"
+      ],
+      "viewpoint": {
+        "type": "vertical campus-XY projection",
+        "confidence": "measured"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/esri_z20_gis_vertices_overlay.jpg",
+      "dimensions_px": [
+        1620,
+        870
+      ],
+      "original_dimensions_px": [
+        1620,
+        870
+      ],
+      "size_bytes": 182365,
+      "sha256": "c6bf04729829491ae89a9cd63a62eac789a5e7fa2000dc92aef7de5ce5972bca"
+    },
+    {
+      "id": "esri_z20_se_south_east_zoom",
+      "kind": "aerial elevation zoom",
+      "provider": "Esri World Imagery z20 (2x crop of SE, South, and East wings)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "author": "Esri / Maxar",
+      "license": "Reference analysis crop",
+      "capture_date": "retrieved 2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "southeast diagonal (V19-V20)",
+        "south core (V22-V27)",
+        "east pergola/spur (V16-V19)"
+      ],
+      "interior": [],
+      "shows": [
+        "Sunlit off-nadir elevation evidence for SE diagonal wing (V19-V20): buff masonry wall (NOT a 44-pane curtain wall) with 4 paired-window columns \u2014 3-story pairs (F2-F4) at SW and NE ends and single top-floor (F4) pairs in the two central bays above windowless tiered lecture halls; South stair 3-floor window stack at V25-V26; blank restroom wall at V23-V24; 4-bay x 4-floor windows on V26-V27; and 3-slot open trellis frame at V16-V18"
+      ],
+      "viewpoint": {
+        "type": "off-nadir SSE aerial crop",
+        "confidence": "observed"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/esri_z20_se_south_east_zoom.jpg",
+      "dimensions_px": [
+        1800,
+        1037
+      ],
+      "original_dimensions_px": [
+        1800,
+        1037
+      ],
+      "size_bytes": 170130,
+      "sha256": "1a85a87313e95f3b52be030806ecd14025f4fafeff50b04f9c84016b3a957644"
+    },
+    {
+      "id": "lidar_2018_height_map",
+      "kind": "LiDAR elevation map",
+      "provider": "Indiana Statewide 3DEP LiDAR 2018 (Tile in2018_30001885_12.copc.laz)",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/",
+      "author": "USGS 3DEP / Indiana Geographic Information Office",
+      "license": "Public Domain (US/Indiana government LiDAR)",
+      "capture_date": "2018-04",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "roof (all zones)",
+        "skybridge",
+        "perimeter ground"
+      ],
+      "interior": [],
+      "shows": [
+        "Classified point-cloud height map relative to median bare-earth perimeter ground (z0 = 186.642 m NAVD88 / 612.34 ftUS, n=6,522 ground pts, n=8,278 building pts): proves uniform +20.94 m 4-story flat roof, +21.82 m parapet, +24.05/+24.85 m south penthouse, +20.78 m skybridge at local Y=[-4.98, -0.60] m, and +23.6..+28.26 m curved vault"
+      ],
+      "viewpoint": {
+        "type": "orthographic nadir point cloud (NAD83(HARN) Indiana West ftUS -> campus XY)",
+        "confidence": "measured (+/- 0.08 m vertical)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/lidar_2018_height_map.jpg",
+      "dimensions_px": [
+        1620,
+        870
+      ],
+      "original_dimensions_px": [
+        1620,
+        870
+      ],
+      "size_bytes": 716349,
+      "sha256": "23183aacb627b8bc91e13be75debfdd7fe343c8390e73fa492f967023c904ded"
+    },
+    {
+      "id": "lidar_2018_cross_sections",
+      "kind": "LiDAR structural cross-sections",
+      "provider": "Indiana Statewide 3DEP LiDAR 2018 (in2018_30001885_12.copc.laz)",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/",
+      "author": "Derived from USGS/Indiana 3DEP point cloud",
+      "license": "Public Domain",
+      "capture_date": "2018-04",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "curved roof profile",
+        "north parapet",
+        "southeast parapet",
+        "south mechanical screen",
+        "east wing"
+      ],
+      "interior": [],
+      "shows": [
+        "Three N-S slices (X=298, 315, 332 m) and one E-W slice (Y=-405.5 m) proving the circular-arc profile of the curved metal vault (R=22.160 m, center local Y=-0.653 m, Z_c=+6.025 m, 2.07 cm median residual), flat +20.94 m roof decks, +21.82 m parapets, and U-walled +24.05/+24.85 m south mechanical enclosure"
+      ],
+      "viewpoint": {
+        "type": "orthographic cross-sections",
+        "confidence": "measured"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/lidar_2018_cross_sections.jpg",
+      "dimensions_px": [
+        1600,
+        960
+      ],
+      "original_dimensions_px": [
+        1600,
+        960
+      ],
+      "size_bytes": 122481,
+      "sha256": "491fe630dae3ef7142693a880915746e484b915de299260ee3b1ae2bd76be449"
+    },
+    {
+      "id": "material_color_swatches",
+      "kind": "multi-view material comparison sheet",
+      "provider": "Derived from Wikimedia, Purdue Events, and Purdue e-Archives photographs",
+      "url": "audit/rawls_hall/second_pass/sources/material_color_swatches.jpg",
+      "author": "Second-pass research analysis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north",
+        "northwest",
+        "west",
+        "south-west",
+        "skybridge",
+        "roof"
+      ],
+      "interior": [],
+      "shows": [
+        "12 cross-illuminated (sunlit, shaded, overcast) uncalibrated sRGB swatches comparing Indiana limestone, channel-rusticated & flush buff brick, charcoal granite plinth, sage/celadon-green painted aluminum trim/spandrels, anodized silver roof/sunshades, and low-E green-grey glass"
+      ],
+      "viewpoint": {
+        "type": "composite swatch table",
+        "confidence": "photographic appearance (uncalibrated)"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/material_color_swatches.jpg",
+      "dimensions_px": [
+        1040,
+        1152
+      ],
+      "original_dimensions_px": [
+        1040,
+        1152
+      ],
+      "size_bytes": 180956,
+      "sha256": "5f7f0b371f30904ecad598cbcf8235c2f725cd03f96355a37f68b9714584d460"
+    },
+    {
+      "id": "annotated_north_nw_schedule",
+      "kind": "annotated facade bay diagram",
+      "provider": "Annotated copy of Goody Clancy dusk photograph (unaltered original retained as goodyclancy_nw_dusk.jpg)",
+      "url": "https://www.goodyclancy.com/wp-content/uploads/2023/07/Purdue_Rawls-Hall_Goody-Clancy.jpg",
+      "author": "Second-pass research analysis",
+      "license": "Reference analysis",
+      "capture_date": "2026-12-08",
+      "retrieved": "2026-12-08",
+      "faces": [
+        "north",
+        "northeast",
+        "northwest",
+        "west",
+        "skybridge",
+        "roof"
+      ],
+      "interior": [],
+      "shows": [
+        "Bay-by-bay indexing diagram (NE recessed block, Bays N1-N9, NW Return, NW Curtain Wall, West Rusticated Pier, SW Core West face, Skybridge, Curved Vault)"
+      ],
+      "viewpoint": {
+        "local_xy": [
+          -48.0,
+          38.0
+        ],
+        "heading_deg": 132,
+        "height_m": 1.8,
+        "distance_m": 38,
+        "perspective": "annotated oblique",
+        "confidence": "estimate"
+      },
+      "local_path": "audit/rawls_hall/second_pass/sources/annotated_north_nw_schedule.jpg",
+      "dimensions_px": [
+        1400,
+        1050
+      ],
+      "original_dimensions_px": [
+        1400,
+        1050
+      ],
+      "size_bytes": 281492,
+      "sha256": "96134ccfca52fbbd2fa51ad826ef6e946f137c7427d5e68770f599a329bb0150"
+    }
+  ]
+}

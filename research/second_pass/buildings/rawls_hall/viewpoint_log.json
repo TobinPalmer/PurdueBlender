@@ -1,0 +1,347 @@
+{
+  "building_id": "rawls_hall",
+  "generated": "2026-12-08",
+  "frame": "asset-local metres, +X east, +Y north, +Z up; origin = manifest placement_origin_xy_m (323.6582336425781, -409.62242126464844) in campus frame",
+  "distinct_real_camera_stations": 9,
+  "note": "frp_scholer_01_nw_dusk and goodyclancy_nw_dusk share one dusk camera station (wider vs tighter crop) and are counted as 1 distinct camera position; annotated_north_nw_schedule is an annotated diagram of goodyclancy_nw_dusk.",
+  "viewpoints": [
+    {
+      "ref": "goodyclancy_nw_dusk",
+      "local_xy": [
+        -48.0,
+        38.0
+      ],
+      "heading_deg": 132,
+      "height_m": 1.8,
+      "distance_m": 38,
+      "perspective": "medium oblique",
+      "capture_date": "ca. 2003-2004 (uploaded 2023-07)",
+      "faces_visible": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27, partial)",
+        "skybridge north/bottom",
+        "curved roof vault"
+      ],
+      "confidence": "projective estimate from Grant/State NW corner"
+    },
+    {
+      "ref": "events_rawls_nw_wide",
+      "local_xy": [
+        -52.0,
+        36.0
+      ],
+      "heading_deg": 135,
+      "height_m": 1.7,
+      "distance_m": 40,
+      "perspective": "wide-angle corner oblique",
+      "capture_date": "ca. 2015-2022 (post-pedestrian signal upgrade)",
+      "faces_visible": [
+        "north (V6-V7)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27, 2 bays F2-F4)",
+        "skybridge full span + Krannert pier"
+      ],
+      "confidence": "crosswalk corner geometry"
+    },
+    {
+      "ref": "wm_rawls_hall_nw_daylight",
+      "local_xy": [
+        -62.0,
+        42.0
+      ],
+      "heading_deg": 128,
+      "height_m": 1.7,
+      "distance_m": 50,
+      "perspective": "medium-far corner oblique",
+      "capture_date": "ca. 2006-2009 (pre-State St cycletrack)",
+      "faces_visible": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)",
+        "northwest return (V1-V6)",
+        "northwest curtain wall (V0-V1)",
+        "west Grant St pavilion (V28-V0)",
+        "southwest core west face (V26-V27)",
+        "skybridge"
+      ],
+      "confidence": "Wikimedia geotag (40.424111, -86.910694)"
+    },
+    {
+      "ref": "wm_happy_hollow_north_state_st",
+      "local_xy": [
+        -6.6,
+        32.5
+      ],
+      "heading_deg": 115,
+      "height_m": 1.6,
+      "distance_m": 18,
+      "perspective": "near street oblique looking ESE",
+      "capture_date": "2018-10-18",
+      "faces_visible": [
+        "north (V6-V7)",
+        "northeast recessed entry (V10-V15)"
+      ],
+      "confidence": "EXIF GPS (40.424072, -86.910014)"
+    },
+    {
+      "ref": "events_rawls_memorial_mall_arch",
+      "local_xy": [
+        -58.0,
+        92.0
+      ],
+      "heading_deg": 152,
+      "height_m": 1.4,
+      "distance_m": 95,
+      "perspective": "distant street-corridor oblique",
+      "capture_date": "ca. 2019-2023",
+      "faces_visible": [
+        "northwest pavilion",
+        "west Grant St skybridge (north side, all 6 glazed bays)",
+        "curved roof vault"
+      ],
+      "confidence": "estimate from Memorial Mall seating wall"
+    },
+    {
+      "ref": "earchives_pbuildings_1128_nw_sunshades",
+      "local_xy": [
+        -28.0,
+        24.0
+      ],
+      "heading_deg": 215,
+      "height_m": 14.0,
+      "distance_m": 15,
+      "perspective": "elevated close-up detail looking SW",
+      "capture_date": "2003-04-24",
+      "faces_visible": [
+        "northwest curtain wall (V0-V1, close detail)",
+        "curved roof north eave soffit & steel outriggers",
+        "skybridge north side & Krannert connection"
+      ],
+      "confidence": "estimate from PMU upper window / lift"
+    },
+    {
+      "ref": "earchives_pbuildings_2752_south_skybridge",
+      "local_xy": [
+        -45.0,
+        -58.0
+      ],
+      "heading_deg": 18,
+      "height_m": 22.0,
+      "distance_m": 58,
+      "perspective": "elevated medium oblique from Young Hall",
+      "capture_date": "2003 (late construction / completion)",
+      "faces_visible": [
+        "south face of west Grant St block (V27-V28)",
+        "skybridge south side & octagonal pier",
+        "curved roof south-west overhang & clerestory"
+      ],
+      "confidence": "projective match from Young Hall upper floor"
+    },
+    {
+      "ref": "frp_scholer_01_nw_dusk",
+      "local_xy": [
+        -48.0,
+        38.0
+      ],
+      "heading_deg": 135,
+      "height_m": 1.8,
+      "distance_m": 38,
+      "perspective": "medium oblique",
+      "capture_date": "ca. 2003-2004",
+      "faces_visible": [
+        "north (V6-V7)",
+        "northeast recessed entry",
+        "northwest return",
+        "west Grant St pavilion & skybridge"
+      ],
+      "confidence": "same camera station as goodyclancy_nw_dusk, wider horizontal crop"
+    },
+    {
+      "ref": "frp_scholer_02_atrium_interior",
+      "type": "interior (4th-floor atrium overlook)",
+      "capture_date": "ca. 2003-2004",
+      "faces_visible": [
+        "atrium clerestory & curved vault underside (interior)"
+      ],
+      "confidence": "estimate"
+    },
+    {
+      "ref": "earchives_pbuildings_3050_atrium",
+      "type": "interior (1st-floor atrium looking up)",
+      "capture_date": "2003-07-25",
+      "faces_visible": [
+        "arched skylight barrel/half-vault underside (interior)"
+      ],
+      "confidence": "known interior"
+    },
+    {
+      "ref": "frp_scholer_04_preconstruction_render",
+      "type": "synthetic design rendering",
+      "capture_date": "ca. 2001-2002 (pre-construction)",
+      "faces_visible": [
+        "north",
+        "northwest",
+        "west"
+      ],
+      "confidence": "not a real camera"
+    },
+    {
+      "ref": "kmag_fall2003_p07_dedication",
+      "local_xy": [
+        -55.0,
+        22.0
+      ],
+      "heading_deg": 118,
+      "height_m": 1.7,
+      "distance_m": 34,
+      "perspective": "street-level WNW oblique",
+      "capture_date": "2003-10-02 (published Fall 2003)",
+      "faces_visible": [
+        "northwest pavilion",
+        "west Grant St facade",
+        "southwest core west face (V26-V27)",
+        "skybridge"
+      ],
+      "confidence": "estimate"
+    },
+    {
+      "ref": "wm_storm_clouds_young_hall_context",
+      "local_xy": [
+        2.0,
+        -14.0
+      ],
+      "heading_deg": 205,
+      "height_m": 17.5,
+      "distance_m": 0,
+      "perspective": "outward from Rawls 4th floor looking SSW",
+      "capture_date": "2012-05 (Wikimedia metadata)",
+      "faces_visible": [
+        "south/southeast parking & Young Hall / Krannert context"
+      ],
+      "confidence": "EXIF GPS (40.423675, -86.909658)"
+    },
+    {
+      "ref": "roadschool_2024_first_floor_plan",
+      "type": "plan (First Floor, East-up orientation)",
+      "capture_date": "2024",
+      "faces_visible": [
+        "north F1 doors",
+        "northeast F1 vestibule doors",
+        "northwest F1 vestibule doors",
+        "southeast F1 exit doors",
+        "south/southwest F1 exit & stair doors"
+      ],
+      "confidence": "schematic plan (+/- 1-2 m registration)"
+    },
+    {
+      "ref": "roadschool_2024_gis_registration",
+      "type": "plan registration overlay",
+      "capture_date": "2026-10-22",
+      "faces_visible": [
+        "all F1 perimeter walls & doors"
+      ],
+      "confidence": "approximate (+/- 1-2 m)"
+    },
+    {
+      "ref": "esri_z20_ortho_plain",
+      "type": "high-resolution satellite oblique-nadir (~12-15 deg from SSE)",
+      "capture_date": "leaf-off spring imagery (retrieved 2026-12-08)",
+      "faces_visible": [
+        "roof (all zones)",
+        "southeast diagonal facade (V19-V20, sunlit off-nadir)",
+        "south core walls (V23-V27, sunlit off-nadir)",
+        "east trellis/pergola (V16-V18)",
+        "skybridge"
+      ],
+      "confidence": "Web Mercator tile grid"
+    },
+    {
+      "ref": "esri_z20_gis_vertices_overlay",
+      "type": "vertical campus-XY projection",
+      "capture_date": "2026-12-08",
+      "faces_visible": [
+        "footprint V0-V28",
+        "roof",
+        "southeast",
+        "south",
+        "east"
+      ],
+      "confidence": "measured"
+    },
+    {
+      "ref": "esri_z20_se_south_east_zoom",
+      "type": "off-nadir SSE aerial crop",
+      "capture_date": "retrieved 2026-12-08",
+      "faces_visible": [
+        "southeast diagonal (V19-V20)",
+        "south core (V22-V27)",
+        "east pergola/spur (V16-V19)"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "ref": "lidar_2018_height_map",
+      "type": "orthographic nadir point cloud (NAD83(HARN) Indiana West ftUS -> campus XY)",
+      "capture_date": "2018-04",
+      "faces_visible": [
+        "roof (all zones)",
+        "skybridge",
+        "perimeter ground"
+      ],
+      "confidence": "measured (+/- 0.08 m vertical)"
+    },
+    {
+      "ref": "lidar_2018_cross_sections",
+      "type": "orthographic cross-sections",
+      "capture_date": "2018-04",
+      "faces_visible": [
+        "curved roof profile",
+        "north parapet",
+        "southeast parapet",
+        "south mechanical screen",
+        "east wing"
+      ],
+      "confidence": "measured"
+    },
+    {
+      "ref": "material_color_swatches",
+      "type": "composite swatch table",
+      "capture_date": "2026-12-08",
+      "faces_visible": [
+        "north",
+        "northwest",
+        "west",
+        "south-west",
+        "skybridge",
+        "roof"
+      ],
+      "confidence": "photographic appearance (uncalibrated)"
+    },
+    {
+      "ref": "annotated_north_nw_schedule",
+      "local_xy": [
+        -48.0,
+        38.0
+      ],
+      "heading_deg": 132,
+      "height_m": 1.8,
+      "distance_m": 38,
+      "perspective": "annotated oblique",
+      "capture_date": "2026-12-08",
+      "faces_visible": [
+        "north",
+        "northeast",
+        "northwest",
+        "west",
+        "skybridge",
+        "roof"
+      ],
+      "confidence": "estimate"
+    }
+  ]
+}
