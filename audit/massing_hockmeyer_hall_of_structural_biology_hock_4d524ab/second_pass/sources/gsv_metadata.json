@@ -1,0 +1,83 @@
+[
+  {
+    "panoid": "1871O7QBRqis5Nwu35altg",
+    "lat": 40.42168486990923,
+    "lon": -86.92200266491312,
+    "date": "2016-07",
+    "file": "sv_01_nw_harrison_jischke.jpg",
+    "target_heading": 136.5,
+    "pitch": -6
+  },
+  {
+    "panoid": "bBhRq8dquQ90clnMyfckTw",
+    "lat": 40.42133140982382,
+    "lon": -86.92179968703861,
+    "date": "2026-03",
+    "file": "sv_02_west_jischke_north.jpg",
+    "target_heading": 119.9,
+    "pitch": -8
+  },
+  {
+    "panoid": "0UX-0rxmC2_PstmZoaRr1w",
+    "lat": 40.42067204271011,
+    "lon": -86.9219768244628,
+    "date": "2026-03",
+    "file": "sv_04_sw_jischke_roundabout.jpg",
+    "target_heading": 51.3,
+    "pitch": -6
+  },
+  {
+    "panoid": "55FDSE8k6OfdkxlGDkFUVg",
+    "lat": 40.42170121840961,
+    "lon": -86.92179334157717,
+    "date": "2026-03",
+    "file": "sv_05_north_harrison_west.jpg",
+    "target_heading": 146.6,
+    "pitch": -6
+  },
+  {
+    "panoid": "cUFjdMKJ9Nt52JSOPOLIgg",
+    "lat": 40.42234607844843,
+    "lon": -86.9217782806593,
+    "date": "2026-03",
+    "file": "sv_06_north_harrison_east.jpg",
+    "target_heading": 162.9,
+    "pitch": -6
+  },
+  {
+    "panoid": "1byTzXS0ot2Hil3FfNe_qQ",
+    "lat": 40.420391489411095,
+    "lon": -86.92160894057392,
+    "date": "2026-03",
+    "file": "sv_08_south_jischke_circle.jpg",
+    "target_heading": 19.8,
+    "pitch": -6
+  },
+  {
+    "panoid": "AX0A4OLPuHVBr79WIz_osQ",
+    "lat": 40.42087281324108,
+    "lon": -86.92186749932749,
+    "date": "2026-03",
+    "file": "sv_03_west_jischke_mid_2026.jpg",
+    "target_heading": 63.2,
+    "pitch": -8
+  },
+  {
+    "panoid": "3nxbQ-KDOz_4LULDPKAQfg",
+    "lat": 40.4204292851347,
+    "lon": -86.9206626893447,
+    "date": "2026-03",
+    "file": "sv_07_se_discovery_park.jpg",
+    "target_heading": 325.3,
+    "pitch": -6
+  },
+  {
+    "panoid": "P8n1bwrLk8COeqlgyJJs-g",
+    "lat": 40.420496724326604,
+    "lon": -86.92034731911264,
+    "date": "2009-06",
+    "file": "sv_09_east_service_drive.jpg",
+    "target_heading": 310.6,
+    "pitch": -8
+  }
+]
