@@ -1,0 +1,77 @@
+{
+  "rank": 158,
+  "building_name": "Unitarian Universalist Church of Tippecanoe County",
+  "address": "333 Meridian St, West Lafayette, IN 47906",
+  "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "revision": "revision_r03",
+  "builder_script": "modular/buildings/build_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d_second_pass.py",
+  "asset_path": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+  "asset_sha256": "2a0ca51ef265aab780f53758ce33e16bacba14f3d23e0a21ad3eef1eda32f05c",
+  "baseline_backup": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/baseline/baseline.blend",
+  "research_dossier": "research/second_pass/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/README.md",
+  "sources_summary": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/sources/README.md",
+  "audit_report": "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r03/audit_report.json",
+  "addressed_findings": [
+    "TECH-1 (3 cross-object UU_Plaster soffit overlaps at Z=3.585m): Offset the South Courtyard Corridor bulkhead soffit cap and v07 interior pier top in Int_Partitions_Doors_Balcony to Z_CLG_CONN - 0.030m (3.570m), creating a clean 15mm separation below the NW Fellowship Hall clerestory wall bottom in Ext_Limestone_Shell (3.585m).",
+    "TECH-1 (1 cross-object UU_DarkBronze overlap at Z in [7.35, 7.45]m): Trimmed the Fellowship SW half-gable NW vertical end cap peak in Ext_Limestone_Shell cleanly to q_mid - 0.02 and Z_FELL_RIDGE - 0.14 (7.31m), clear of the Fellowship Hall ridge cap NW face in Ext_Roofs_Metal_HVAC (Z in [7.35, 7.59]m)."
+  ],
+  "contract": {
+    "coordinate_space": "CAMPUS_WORLD_COORDINATES",
+    "scene_name": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "collection_name": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "only_target_collection": true,
+    "root_name": "AssetRoot_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+    "osm_way_id": 860918857,
+    "footprint_vertices": 19,
+    "footprint_area_m2": 1542.82
+  },
+  "counts": {
+    "objects": 63,
+    "meshes": 10,
+    "lights": 52,
+    "empties": 1,
+    "cameras": 0,
+    "font_objects": 0,
+    "materials": 52,
+    "total_verts": 39326,
+    "total_faces": 29174
+  },
+  "world_bounds": {
+    "x": [358.165, 418.9047],
+    "y": [708.8118, 756.9557],
+    "z": [0.0, 10.385]
+  },
+  "baseline_bounds": {
+    "x": [360.0464, 418.2605],
+    "y": [710.6449, 756.7435],
+    "z": [0.0, 10.39]
+  },
+  "self_checks": {
+    "scene_match": true,
+    "only_target_collection": true,
+    "stray_objects": 0,
+    "cameras": 0,
+    "font_objects": 0,
+    "all_fonts": 0,
+    "external_fonts": 0,
+    "bad_visible_lights": 0,
+    "packed_images": 0,
+    "unpacked_images": 0,
+    "external_libs": 0,
+    "sat_coplanar_4mm": 0,
+    "sat_coplanar_6mm": 0,
+    "cross_obj_same_mat_coplanar_4mm": 0,
+    "cross_obj_same_mat_coplanar_6mm": 0,
+    "exterior_glazing_tris_checked": 632,
+    "blocked_exterior_glazing": 0,
+    "visual_inspection_passed": true
+  },
+  "renders_exterior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r03/renders_exterior/ext_05_hero_nw_oblique.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r03/renders_exterior/ext_07_closeup_west_signage_stained.png",
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r03/renders_exterior/ext_08_closeup_diagonal_roof_south.png"
+  ],
+  "renders_interior": [
+    "audit/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d/second_pass/revision_r03/renders_interior/int_05_fellowship_to_kitchen_junction.png"
+  ]
+}

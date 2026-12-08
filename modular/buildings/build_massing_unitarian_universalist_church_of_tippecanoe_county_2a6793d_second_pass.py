@@ -1333,9 +1333,9 @@ def build_exterior(mb_wall: MeshBuilder, mb_trim: MeshBuilder, mb_roof: MeshBuil
     # NE Gable end of Fellowship Hall
     add_gable_pq(mb_wall, 29.11 - WALL_T, 29.11, 0.00, 18.41,
                  Z_FELL_EAVE, Z_FELL_EAVE, Z_FELL_RIDGE, q_mid, "UU_PaleSiding", "UU_Plaster", True)
-    # SW Half-Gable of Fellowship Hall above Kitchen flat roof (extends down to Z_CLG_CONN=3.60 -> ZERO plenum void!)
-    add_gable_pq(mb_wall, 6.51, 6.51 + WALL_T, 0.04, q_mid,
-                 Z_CONN_DECK, Z_CONN_DECK, Z_FELL_RIDGE, q_mid, "UU_PaleSiding", "UU_Plaster", False)
+    # SW Half-Gable of Fellowship Hall above Kitchen flat roof (peak tucked cleanly below roof deck at Z=7.31, q=q_mid-0.02 -> 0 cross-obj SAT!)
+    add_gable_pq(mb_wall, 6.51, 6.51 + WALL_T, 0.04, q_mid - 0.02,
+                 Z_CONN_DECK, Z_CONN_DECK, Z_FELL_RIDGE - 0.14, q_mid - 0.02, "UU_PaleSiding", "UU_Plaster", False)
     # Dark bronze base counterflashing sealing SW half-gable base onto Kitchen flat EPDM roof!
     mb_trim.add_box_pq(6.41, 6.50, 0.34, q_mid - 0.04, Z_CONN_DECK + 0.008, Z_CONN_DECK + 0.22, "UU_DarkBronze")
     # Angled NW Clerestory Gable Wall along v07 -> v12: SINGLE unified wall from Z_CLG_CONN-0.015 up to sloped Fellowship roof!
@@ -1901,12 +1901,12 @@ def build_interior_architecture(mb_fc: MeshBuilder, mb_part: MeshBuilder):
         kn = (k + 1) % 4
         mb_part.bm.faces.new([vka[k], vka[kn], vkb[kn], vkb[k]]).material_index = mb_part.mid("UU_Plaster")
 
-    # 5. Clean plaster ceiling soffit return closing corridor head cleanly into unified NW clerestory wall!
-    mb_part.add_box_pq(6.48, 7.30, 8.75, 9.60, Z_CLG_CONN - 0.015, 4.55, "UU_Plaster")
+    # 5. Clean plaster ceiling soffit return closing corridor head cleanly (bottom 15mm below NW clerestory wall bottom -> 0 cross-obj SAT!)
+    mb_part.add_box_pq(6.48, 7.30, 8.75, 9.60, Z_CLG_CONN - 0.030, 4.55, "UU_Plaster")
 
     # 6. FINISHED INTERIOR CORNER PILASTER CLADDING (INT-1 & INT-2 fix: ZERO exposed raw exterior limestone indoors!)
     # (a) Fellowship Hall <-> Kitchen / Courtyard interior corner pillar at v07 (plaster starts cleanly above 0.11m baseboard!)
-    mb_part.add_box_pq(6.38, 7.32, 8.85, 9.48, Z_FLR + 0.11, Z_CLG_CONN - 0.015, "UU_Plaster")
+    mb_part.add_box_pq(6.38, 7.32, 8.85, 9.48, Z_FLR + 0.11, Z_CLG_CONN - 0.030, "UU_Plaster")
     mb_part.add_box_pq(6.36, 7.10, 8.83, 9.50, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
     mb_part.add_box_pq(7.10, 7.34, 8.96, 9.50, Z_FLR, Z_FLR + 0.11, "UU_Baseboard")
     # (b) Main Foyer NW interior corner clad strictly INSIDE e15 (v=30.56-WALL_T=30.24 -> NEVER pokes out exterior north face!)
