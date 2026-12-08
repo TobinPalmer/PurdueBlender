@@ -604,17 +604,20 @@ def mat_glass(name, trans=(0.5, 0.54, 0.56), refl=(0.85, 0.88, 0.92), base=0.12)
 
 def make_materials():
     M = {}
-    M["brick"] = mat_brick("HOVD2_Brick_Red", (0.235, 0.072, 0.048), (0.19, 0.058, 0.04), (0.47, 0.44, 0.40))
+    # r02 (r01 review M3): warmer red-brown units and a mortar closer in value to the brick, so the wall still reads
+    # red-brown at distance (photo median hue ~22 deg, sat ~0.35); albedo mean with 18 % joints ~ sRGB (136, 99, 79).
+    M["brick"] = mat_brick("HOVD2_Brick_Red", (0.30, 0.12, 0.058), (0.235, 0.09, 0.045), (0.30, 0.275, 0.24),
+                           noise=0.12)
     M["brick_int"] = M["brick"]
     M["lime"] = mat_brick("HOVD2_Limestone_Ashlar", (0.62, 0.56, 0.42), (0.58, 0.52, 0.39), (0.50, 0.46, 0.36),
                           bw=1.25, rh=0.62, msize=0.006, rough=0.75, bump=0.2, noise=0.25)
     M["lime_s"] = mat_noise("HOVD2_Limestone_Smooth", (0.63, 0.57, 0.43), 0.7, 3.0, 0.2, bump=0.08)
     M["lime_c"] = mat_noise("HOVD2_Limestone_Carved", (0.60, 0.54, 0.40), 0.75, 8.0, 0.3, bump=0.3)
-    M["soldier"] = mat_brick("HOVD2_Brick_Soldier_Course", (0.235, 0.072, 0.048), (0.19, 0.058, 0.04),
-                             (0.47, 0.44, 0.40), bw=0.072, rh=0.215, offset=0.0)
-    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.40, 0.10, 0.055), (0.28, 0.065, 0.04), 1.4, 0.65, 0.6,
-                         axis="X", fac_noise=0.3, dist=0.04)
-    M["ridge"] = mat_noise("HOVD2_Roof_Ridge_Tile", (0.36, 0.09, 0.05), 0.6, 4.0, 0.25)
+    M["soldier"] = mat_brick("HOVD2_Brick_Soldier_Course", (0.30, 0.12, 0.058), (0.235, 0.09, 0.045),
+                             (0.30, 0.275, 0.24), bw=0.072, rh=0.215, offset=0.0, noise=0.12)
+    M["tile"] = mat_wave("HOVD2_Roof_Barrel_Tile", (0.30, 0.078, 0.042), (0.20, 0.05, 0.03), 1.4, 0.72, 0.6,
+                         axis="X", fac_noise=0.2, dist=0.04)
+    M["ridge"] = mat_noise("HOVD2_Roof_Ridge_Tile", (0.25, 0.065, 0.036), 0.7, 4.0, 0.2)
     M["membrane"] = mat_noise("HOVD2_Roof_Membrane", (0.45, 0.45, 0.43), 0.8, 2.0, 0.15)
     M["frame"] = new_mat("HOVD2_Window_Frame_White", (0.74, 0.74, 0.71), 0.45)[0]
     M["glass"] = mat_glass("HOVD2_Glass")
