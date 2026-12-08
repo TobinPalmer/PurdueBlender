@@ -1,0 +1,167 @@
+{
+  "precinct_id": "precinct_north_central_quads",
+  "bounds_xy_m": [
+    -700.0,
+    -160.0,
+    90.0,
+    380.0
+  ],
+  "blend_path": "modular/site/precincts/precinct_north_central_quads.blend",
+  "static_total_faces": 32648,
+  "building_clipped_faces_removed": 0,
+  "walkways_built": 189,
+  "mulch_beds_built": 82,
+  "sunken_rain_gardens": 4,
+  "rain_gardens": [
+    {
+      "name": "RainGarden_Auto_-660_150",
+      "center_xy": [
+        -660.0,
+        150.0
+      ],
+      "size_xy": [
+        4.4,
+        10.5
+      ]
+    },
+    {
+      "name": "RainGarden_Auto_-444_150",
+      "center_xy": [
+        -444.0,
+        150.0
+      ],
+      "size_xy": [
+        4.4,
+        10.5
+      ]
+    },
+    {
+      "name": "RainGarden_Auto_-390_182",
+      "center_xy": [
+        -390.0,
+        182.0
+      ],
+      "size_xy": [
+        4.4,
+        10.5
+      ]
+    },
+    {
+      "name": "RainGarden_Auto_-570_262",
+      "center_xy": [
+        -570.0,
+        262.0
+      ],
+      "size_xy": [
+        4.4,
+        10.5
+      ]
+    }
+  ],
+  "arboretum_placed": 327,
+  "arboretum_nudged": 27,
+  "arboretum_skipped": 53,
+  "supplemental_canopy_placed": 40,
+  "total_instances": 778,
+  "instance_counts": {
+    "Bioswale_OrnamentalGrass_A": 11,
+    "Bioswale_OrnamentalGrass_B": 11,
+    "Bioswale_OrnamentalGrass_C": 10,
+    "Bioswale_Perennial_A": 24,
+    "Bioswale_Perennial_B": 12,
+    "Fern_Cluster": 28,
+    "Prop_Bench_Purdue_SteelSlat": 7,
+    "Prop_Bench_Purdue_TeakLimestone": 5,
+    "Prop_BikeRack_UShape": 1,
+    "Prop_BikeRack_Wave5": 8,
+    "Prop_BlueLight_EmergencyPhone": 5,
+    "Prop_Bollard_Granite": 4,
+    "Prop_Lamp_Pedestrian_Bollard": 8,
+    "Prop_Lamp_PurdueAcorn_Double": 11,
+    "Prop_Lamp_PurdueAcorn_Single": 19,
+    "Prop_TrashRecycling_Station": 13,
+    "Prop_Wayfinding_Monolith": 3,
+    "Shrub_Boxwood_Hedge": 19,
+    "Shrub_Deciduous_A": 28,
+    "Shrub_Deciduous_B": 23,
+    "Shrub_Deciduous_C": 21,
+    "Shrub_Evergreen_A": 21,
+    "Shrub_Evergreen_B": 23,
+    "Tree_Arborvitae_LOD0": 13,
+    "Tree_Crabapple_LOD0": 30,
+    "Tree_Crabapple_LOD1": 6,
+    "Tree_Elm_LOD0": 26,
+    "Tree_Elm_LOD1": 9,
+    "Tree_Ginkgo_LOD0": 4,
+    "Tree_Grate_CastIron": 28,
+    "Tree_HoneyLocust_A_LOD0": 16,
+    "Tree_HoneyLocust_A_LOD1": 3,
+    "Tree_HoneyLocust_B_LOD0": 12,
+    "Tree_Maple_Sugar_A_LOD0": 63,
+    "Tree_Maple_Sugar_A_LOD1": 4,
+    "Tree_Maple_Sugar_B_LOD0": 59,
+    "Tree_Maple_Sugar_B_LOD1": 6,
+    "Tree_MulchRing": 80,
+    "Tree_Oak_Red_A_LOD0": 20,
+    "Tree_Oak_Red_A_LOD1": 3,
+    "Tree_Oak_Red_B_LOD0": 25,
+    "Tree_Oak_Red_B_LOD1": 3,
+    "Tree_Redbud_LOD0": 12,
+    "Tree_Redbud_LOD1": 4,
+    "Tree_Serviceberry_LOD0": 15,
+    "Tree_Spruce_Norway_LOD0": 9,
+    "Tree_Sycamore_LOD0": 8,
+    "Tree_Sycamore_LOD1": 5
+  },
+  "meshes": {
+    "NCQ_Lawn_Turf": {
+      "faces": 21009,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Walks_Concrete": {
+      "faces": 6378,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Plazas_Concrete_ExposedAgg": {
+      "faces": 306,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Plazas_Brick_Herringbone": {
+      "faces": 135,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Plazas_Brick_Flemish": {
+      "faces": 243,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Walks_Brick_Soldier_Border": {
+      "faces": 4265,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Seatwalls_Limestone_Base": {
+      "faces": 105,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Seatwalls_Limestone_Coping": {
+      "faces": 105,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Planting_Beds_Mulch": {
+      "faces": 82,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Bioswale_Basins_Soil": {
+      "faces": 4,
+      "building_clipped_removed": 0
+    },
+    "NCQ_Bioswale_Rims_Gravel": {
+      "faces": 16,
+      "building_clipped_removed": 0
+    }
+  },
+  "linked_libraries": [
+    "//../libraries/campus_foliage_library.blend",
+    "//../libraries/campus_materials_library.blend",
+    "//../libraries/campus_props_library.blend"
+  ]
+}
