@@ -1,0 +1,142 @@
+[
+  {
+    "file": "sv_01_sw_corner_northwestern.jpg",
+    "panoid": "B4UOuzqzOxtD6DxvBMRTtg",
+    "pano_lat": 40.43233103208614,
+    "pano_lon": -86.91509436232315,
+    "yaw": 45.7,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 117867
+  },
+  {
+    "file": "sv_02_west_northwestern_south.jpg",
+    "panoid": "EEa38CMl_OfxU56PcHXdYQ",
+    "pano_lat": 40.43258981264027,
+    "pano_lon": -86.91520270880326,
+    "yaw": 75.4,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 121942
+  },
+  {
+    "file": "sv_03_west_northwestern_mid.jpg",
+    "panoid": "lJv9Dn5ZAuVgdpbhs_mMqA",
+    "pano_lat": 40.43286094265256,
+    "pano_lon": -86.91522648841455,
+    "yaw": 97.1,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 125673
+  },
+  {
+    "file": "sv_04_west_northwestern_north.jpg",
+    "panoid": "cWPaVchEPeEfM2KlGYVDcA",
+    "pano_lat": 40.43304342017954,
+    "pano_lon": -86.91523711659714,
+    "yaw": 88.5,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 117153
+  },
+  {
+    "file": "sv_05_nw_corner_northwestern.jpg",
+    "panoid": "T2uIdtMFu-0EMzLsFjBzPw",
+    "pano_lat": 40.433350045301935,
+    "pano_lon": -86.91509765018745,
+    "yaw": 140.7,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 105932
+  },
+  {
+    "file": "sv_06_north_dodge_west.jpg",
+    "panoid": "b683OY4OUOJ8SWX8CtyNXw",
+    "pano_lat": 40.43332806607725,
+    "pano_lon": -86.91466854377207,
+    "yaw": 174.6,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 121341
+  },
+  {
+    "file": "sv_07_north_dodge_east.jpg",
+    "panoid": "8SMd2GQAPOdZS0DKTr-uJA",
+    "pano_lat": 40.43332160495202,
+    "pano_lon": -86.91431192071208,
+    "yaw": 161.6,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 117438
+  },
+  {
+    "file": "sv_08_ne_corner_dodge_vine.jpg",
+    "panoid": "dnyz472IXtFiQWn8ulag8Q",
+    "pano_lat": 40.43334476640282,
+    "pano_lon": -86.91391866885839,
+    "yaw": 204.0,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 87722
+  },
+  {
+    "file": "sv_09_east_vine_north.jpg",
+    "panoid": "hOQtlhIMQcrPj35fR_kMgg",
+    "pano_lat": 40.43304832646278,
+    "pano_lon": -86.91386300316115,
+    "yaw": 256.7,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 124943
+  },
+  {
+    "file": "sv_10_east_vine_mid.jpg",
+    "panoid": "XUzq5rMLEO6QvGKfWz_nPg",
+    "pano_lat": 40.432784363554674,
+    "pano_lon": -86.91384878087108,
+    "yaw": 285.3,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 105899
+  },
+  {
+    "file": "sv_11_east_vine_south.jpg",
+    "panoid": "ieJtzDAOJwVvbM4xP-cvtA",
+    "pano_lat": 40.43259553288908,
+    "pano_lon": -86.91384166972445,
+    "yaw": 271.9,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 123162
+  },
+  {
+    "file": "sv_12_se_corner_evergreen_vine.jpg",
+    "panoid": "hLat4OFmhtuXCUlYS7wDtg",
+    "pano_lat": 40.432282953726464,
+    "pano_lon": -86.91380420237553,
+    "yaw": 320.6,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 101516
+  },
+  {
+    "file": "sv_13_south_evergreen_east.jpg",
+    "panoid": "44e4YSEWJh2C55G1cSt7Jw",
+    "pano_lat": 40.432328488964394,
+    "pano_lon": -86.914248685602,
+    "yaw": 359.6,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 126421
+  },
+  {
+    "file": "sv_14_south_evergreen_west.jpg",
+    "panoid": "652qzeQ_wl9t2vTpHqY8BQ",
+    "pano_lat": 40.43234232361096,
+    "pano_lon": -86.91474523573679,
+    "yaw": 19.8,
+    "pitch": -14,
+    "fov": 88,
+    "bytes": 153368
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "label": "street_N_stadium",
+    "lat": 40.4333,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "street_E_northwestern",
+    "lat": 40.43283,
+    "lon": -86.9138,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "street_S_lutz",
+    "lat": 40.43235,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "street_W_salisbury",
+    "lat": 40.43283,
+    "lon": -86.91512,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_NW_corner",
+    "lat": 40.43312,
+    "lon": -86.91485,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_N_wing",
+    "lat": 40.43312,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_NE_corner",
+    "lat": 40.43312,
+    "lon": -86.9141,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_E_wing",
+    "lat": 40.43283,
+    "lon": -86.9141,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_SE_corner",
+    "lat": 40.43254,
+    "lon": -86.9141,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_S_wing",
+    "lat": 40.43254,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_SW_corner",
+    "lat": 40.43254,
+    "lon": -86.91485,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "roof_W_wing",
+    "lat": 40.43283,
+    "lon": -86.91485,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "courtyard_center",
+    "lat": 40.43283,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "courtyard_N",
+    "lat": 40.43295,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  },
+  {
+    "label": "courtyard_S",
+    "lat": 40.4327,
+    "lon": -86.91448,
+    "dsm_ft": NaN,
+    "dsm_m": NaN,
+    "dtm_ft": NaN,
+    "dtm_m": NaN,
+    "agl_m": NaN
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "building_id": "massing_fuse_39cf4b5",
+  "building_name": "FUSE (720 Northwestern Ave)",
+  "address": "720 Northwestern Avenue, West Lafayette, IN 47906",
+  "osm_way_id": 256639574,
+  "architect": "Shepley Bulfinch (CA Ventures, 2014-2015)",
+  "generated_on": "2026-12-08",
+  "source_count": 17,
+  "sources": [
+    {
+      "file": "esri_z20_fuse.jpg",
+      "bytes": 260470,
+      "sha256": "29edc7f48a8dabb87613d3701e2d2a4b03311d21e7affd3a32834e6ac006ec38",
+      "role": "Esri World Imagery z20 top-down aerial: confirms true dual parallel N-S interior courtyards (West mechanical RTU court + East landscaped resident amenity terrace w/ pergola/seating), central N-S residential bar, SE rooftop mechanical penthouse, and exact perimeter vertical wall notches."
+    },
+    {
+      "file": "ndhm_heights_2018.json",
+      "bytes": 3890,
+      "sha256": "cd632d081b8e479a2ab7144d0b61c337b30c006492ec913eaeb3349a7def4094",
+      "role": "Indiana 2018 3DEP 5-ft LiDAR NDHM (tile in2018_29951885_12_ndhm.tif): measures main 5F roof deck 19.15-19.25 m, perimeter parapet ~20.05 m, SW silver FUSE corner tower ~20.6-21.1 m, SE rooftop penthouse 24.65-24.74 m, East courtyard deck 5.75 m, and West courtyard mechanical units 8.85-9.05 m."
+    },
+    {
+      "file": "official_01_archilovers_ext.jpg",
+      "bytes": 101417,
+      "sha256": "1fe8071cbbac9c2ef72ca4b89020b5188fc3961f7c52a439228f4b728fbb48ae",
+      "role": "F.A. Wilhelm / Josh Humble architectural dusk photo (Archilovers #255213): close-up of iconic SW silver-white metal panel FUSE corner tower w/ orange wireframe cube + black FUSE letters, wraparound corner glazing, dark charcoal 1F fascia, red-brown brick bays, and light silver 5F attic story."
+    },
+    {
+      "file": "sv_01_sw_corner_northwestern.jpg",
+      "bytes": 117867,
+      "sha256": "833156267d9948b0bde249fdb480d555dc7b1967e8e31e76c94b87dc74b197bb",
+      "role": "SW corner hero (Northwestern Ave & Evergreen St, Mar 2026): projecting 5-story silver-panel FUSE tower w/ twin orange cube + FUSE signs, recessed glazed corner retail entry, dark charcoal fascia, red brick + silver 5F wings."
+    },
+    {
+      "file": "sv_02_west_northwestern_south.jpg",
+      "bytes": 121942,
+      "sha256": "148a05715ecdd2cf947b7799dc01e6c7cbde56e762c9b0a44dd8f1a4ddb2aa62",
+      "role": "West facade South half (Northwestern Ave): SW FUSE tower, projecting red-brown brick bays w/ full-height vertical white metal panel window ribbons, recessed dark-brown fiber-cement slots w/ horizontal slot windows, and ground-floor storefronts."
+    },
+    {
+      "file": "sv_03_west_northwestern_mid.jpg",
+      "bytes": 125673,
+      "sha256": "3c98bddbf9aed8f85f4fbf1753ca7d69d71542f59920a341fe2a272c3cb9102a",
+      "role": "West facade center (Northwestern Ave): University Book Store gold signage, 720 Northwestern white-framed double entry doors, vertical white metal ribbons, staggered modern window grid, and silver 5F metal attic."
+    },
+    {
+      "file": "sv_04_west_northwestern_north.jpg",
+      "bytes": 117153,
+      "sha256": "5bc26b9f792c38f179dee99a6ca3b4f4eb1cb04a4c8f2e528202235cc7d1783b",
+      "role": "West facade North half (Northwestern Ave): CVS pharmacy red fascia signage, double sliding glass doors, recessed NW corner colonnade on round tan column, brick + vertical white ribbon bays."
+    },
+    {
+      "file": "sv_05_nw_corner_northwestern.jpg",
+      "bytes": 105932,
+      "sha256": "e958317b9549c251fb40d7ee73d5182b2f6714ac02616bec253764117f61a97e",
+      "role": "NW corner hero (Northwestern Ave & Dodge St): recessed CVS pharmacy corner colonnade on cylindrical column, twin red CVS pharmacy fascia signs, wraparound 2F/4F corner windows, red brick & silver 5F attic."
+    },
+    {
+      "file": "sv_06_north_dodge_west.jpg",
+      "bytes": 121341,
+      "sha256": "a0dbcc74a927c13756c104f44f6bd3b9171ab67fdcaa1d552f0f23d40f4b78c2",
+      "role": "North facade West half (Dodge St): clear glazed FUSE Leasing Office & Resident Commons Lounge storefronts, dark charcoal fascia w/ white headers over dark-brown vertical recesses, vertical white ribbons."
+    },
+    {
+      "file": "sv_07_north_dodge_east.jpg",
+      "bytes": 117438,
+      "sha256": "c0a499749b2fa1442ddd5945db2c074505c73717d186c50ac67ac8fd44512e7b",
+      "role": "North facade East half (Dodge St): RESIDENTIAL PARKING underground heated garage ramp portal flanked by yellow safety bollards, twin gray roll-up loading doors, mechanical louver, and split-face tan masonry base."
+    },
+    {
+      "file": "sv_08_ne_corner_dodge_vine.jpg",
+      "bytes": 87722,
+      "sha256": "dec73b032c2fabaa0a999c000b285c6d2d2e83a6c8c14807549668bd80dfb447",
+      "role": "NE corner (Dodge St & Allen St): covered NE loading/service bay, roll-up door, RESIDENTIAL PARKING ramp, wraparound corner windows in red brick, silver 5F attic."
+    },
+    {
+      "file": "sv_09_east_vine_north.jpg",
+      "bytes": 124943,
+      "sha256": "def8d7466726a14cc0e5749a1f7246bbfa6acc4498de1093d3bea1be7d28821b",
+      "role": "East facade North half (Allen St): Exit Only / Do Not Enter covered garage exit portal, split-face tan CMU podium base, stainless steel cable green-wall trellises, dark-brown vertical slot."
+    },
+    {
+      "file": "sv_10_east_vine_mid.jpg",
+      "bytes": 105899,
+      "sha256": "88cd32f84b327942faf49179913cb3f28f0255a18b755a79c8add5c43df182a5",
+      "role": "East facade center (Allen St): RETAIL PARKING overhead sectional garage door on dark charcoal fascia, green pad-mounted utility transformers & yellow bollards, vertical white metal window ribbons."
+    },
+    {
+      "file": "sv_11_east_vine_south.jpg",
+      "bytes": 123162,
+      "sha256": "3ceb526ea18b49628c98d5ce71dcef468122e28226108edba35397c27cc293b7",
+      "role": "East facade South half (Allen St): split-face tan CMU base w/ stainless cable trellis, hollow-metal service door + louver, transitioning to glazed SE corner amenity/fitness room."
+    },
+    {
+      "file": "sv_12_se_corner_evergreen_vine.jpg",
+      "bytes": 101516,
+      "sha256": "bd096df3b27c4679f32b67dc3a82bcb217cf12ca30a916539244667fb723c0eb",
+      "role": "SE corner (Evergreen St & Allen St): full-height glazed SE Fitness Center corner wrapped by low manicured shrubs & bike racks, red-brown brick residential bays, silver 5F attic."
+    },
+    {
+      "file": "sv_13_south_evergreen_east.jpg",
+      "bytes": 126421,
+      "sha256": "959f61f13a9876f877cbf3a0ed3b8ceef218e9d8b517c7e4e5eb6f4cc64c112e",
+      "role": "South facade East half (Evergreen St): SUBWAY (720 Suite 2) & JIMMY JOHN'S retail storefronts + recessed glazed FUSE Resident Entry Vestibule tucked into the SE vertical notch slot."
+    },
+    {
+      "file": "sv_14_south_evergreen_west.jpg",
+      "bytes": 153368,
+      "sha256": "2351236ce45064cf59c42b99b57635458b2474411ad146b5ed764d24d53c7a53",
+      "role": "South facade West half (Evergreen St): full-height clear commercial storefronts, bike racks & boxwood planters, dark-brown vertical notch w/ white fascia header, staggered modern brick windows."
+    }
+  ]
+}
