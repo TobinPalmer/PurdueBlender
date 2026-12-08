@@ -1,0 +1,1378 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\hovde_hall.blend",
+ "asset_sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
+ "blender": "5.3.0",
+ "engine": "CYCLES",
+ "device": "CPU",
+ "view_transform": "per view (views[].view_transform)",
+ "denoiser": "OpenImageDenoise",
+ "frames": "camera loc in local xyz (m); heading = compass bearing",
+ "views": [
+  {
+   "name": "m_herzog02",
+   "group": "matched",
+   "heading": 230.7,
+   "pitch": 0.0,
+   "note": "Herzog 2016 02 (CC BY 4.0): portico axis, 48 m, f about 4300-4580 px at 3840 px; level camera with a vertical lens shift (the photo keeps verticals parallel and has the horizon below the centre)",
+   "loc_xyz": [
+    35.64,
+    54.34,
+    1.6
+   ],
+   "fov": [
+    "h",
+    46.77044211442751
+   ],
+   "ortho": null,
+   "shift": [
+    0.0,
+    0.17
+   ],
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "audit/hovde_hall/second_pass/sources/herzog_2016_02.jpg",
+   "mode": "day",
+   "res": [
+    840,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 88.7,
+   "file": "m_herzog02.jpg",
+   "seconds": 6.8
+  },
+  {
+   "name": "m_herzog01",
+   "group": "matched",
+   "heading": 222.0,
+   "pitch": 0.0,
+   "note": "Herzog 2016 01, 34 mm FF; level camera with a vertical lens shift (verticals parallel in the photo)",
+   "loc_xyz": [
+    27.93,
+    61.67,
+    1.6
+   ],
+   "fov": [
+    "lens",
+    34.0
+   ],
+   "ortho": null,
+   "shift": [
+    0.0,
+    0.14
+   ],
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "audit/hovde_hall/second_pass/sources/herzog_2016_01.jpg",
+   "mode": "day",
+   "res": [
+    840,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 80.0,
+   "file": "m_herzog01.jpg",
+   "seconds": 7.7
+  },
+  {
+   "name": "m_rear2019",
+   "group": "matched",
+   "heading": 28.67,
+   "pitch": -1.18,
+   "note": "Street View 2019, 75y 88.82t; camera fitted to 17 points, rms 5.2 px",
+   "loc_xyz": [
+    -13.46,
+    -43.59,
+    2.43
+   ],
+   "fov": [
+    "v",
+    75.24
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "research/second_pass/buildings/hovde_hall/sources/streetview_southeast_rear_oblique_2019.png",
+   "mode": "day",
+   "res": [
+    896,
+    503
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 246.7,
+   "file": "m_rear2019.jpg",
+   "seconds": 4.5
+  },
+  {
+   "name": "m_se2017",
+   "group": "matched",
+   "heading": 301.14,
+   "pitch": 12.0,
+   "note": "Street View 2017, 90y 102t; camera fitted to 13 points (height and fov fixed), rms 2.9 px",
+   "loc_xyz": [
+    45.1,
+    -12.22,
+    2.5
+   ],
+   "fov": [
+    "v",
+    90.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "research/second_pass/buildings/hovde_hall/sources/streetview_front_southeast_oblique_2017.png",
+   "mode": "day",
+   "res": [
+    896,
+    503
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 159.1,
+   "file": "m_se2017.jpg",
+   "seconds": 3.8
+  },
+  {
+   "name": "m_nw2009",
+   "group": "matched",
+   "heading": 102.05,
+   "pitch": 10.0,
+   "note": "Street View 2009, 75y 100t; camera fitted to 16 points (height fixed), rms 4.2 px",
+   "loc_xyz": [
+    -76.31,
+    34.92,
+    2.5
+   ],
+   "fov": [
+    "v",
+    75.55
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "research/second_pass/buildings/hovde_hall/sources/streetview_northwest_rear_oblique_2009.png",
+   "mode": "day",
+   "res": [
+    896,
+    503
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 320.1,
+   "file": "m_nw2009.jpg",
+   "seconds": 4.8
+  },
+  {
+   "name": "m_tyler2013",
+   "group": "matched",
+   "heading": 225.7,
+   "pitch": 15.0,
+   "note": "user photosphere 2013, 90y 105t; the photosphere heading (155.98) is not georeferenced, so the camera is aimed along the portico axis as the reference shows (bearing 225.7 from the camera position)",
+   "loc_xyz": [
+    11.05,
+    36.34,
+    1.6
+   ],
+   "fov": [
+    "v",
+    90.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": "research/second_pass/buildings/hovde_hall/sources/maps_front_stairs_tyler_2013.png",
+   "mode": "day",
+   "res": [
+    896,
+    503
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 83.7,
+   "file": "m_tyler2013.jpg",
+   "seconds": 6.7
+  },
+  {
+   "name": "m_e601",
+   "group": "matched",
+   "heading": 275.6976932272246,
+   "pitch": 5.091447082631357,
+   "note": "approximate camera of e-Archives pbuildings/601 from the SE front (analysis only, not composited); aimed so the whole front from the SE pavilion to the portico is in frame",
+   "loc_xyz": [
+    71.06,
+    0.02,
+    1.7
+   ],
+   "fov": [
+    "h",
+    52.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    840,
+    630
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 133.7,
+   "file": "m_e601.jpg",
+   "seconds": 6.3
+  },
+  {
+   "name": "m_e603",
+   "group": "matched",
+   "heading": 170.0,
+   "pitch": 2.0,
+   "note": "approximate camera of e-Archives pbuildings/603 (analysis only, not composited)",
+   "loc_xyz": [
+    1.47,
+    36.09,
+    3.0
+   ],
+   "fov": [
+    "h",
+    62.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    840,
+    630
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 28.0,
+   "file": "m_e603.jpg",
+   "seconds": 10.4
+  },
+  {
+   "name": "m_e604",
+   "group": "matched",
+   "heading": 174.00832504518925,
+   "pitch": 7.212559455312482,
+   "note": "approximate camera of e-Archives pbuildings/604 from the NW front (analysis only, not composited); aimed at the NW end face so the end face and the front are in frame",
+   "loc_xyz": [
+    -34.49,
+    81.61,
+    1.7
+   ],
+   "fov": [
+    "h",
+    52.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    840,
+    630
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 32.0,
+   "file": "m_e604.jpg",
+   "seconds": 7.0
+  },
+  {
+   "name": "i_lobby_front",
+   "group": "interior",
+   "heading": 50.69769630446001,
+   "pitch": 5.079701964648445,
+   "note": "F01 lobby toward the front doors: seal, coffers, chandeliers, portraits",
+   "loc_xyz": [
+    -11.02,
+    16.15,
+    5.59
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_lobby_front.jpg",
+   "seconds": 23.3
+  },
+  {
+   "name": "i_lobby_axis",
+   "group": "interior",
+   "heading": 172.33747520711714,
+   "pitch": -1.9701499259852562,
+   "note": "F01 lobby diagonal toward the SE wall and the cross corridor",
+   "loc_xyz": [
+    -8.34,
+    25.35,
+    5.59
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_lobby_axis.jpg",
+   "seconds": 23.0
+  },
+  {
+   "name": "i_stair_hall",
+   "group": "interior",
+   "heading": 230.69769037608577,
+   "pitch": 9.462498893871695,
+   "note": "imperial stair from the F01 cross corridor",
+   "loc_xyz": [
+    -11.87,
+    15.45,
+    5.59
+   ],
+   "fov": [
+    "h",
+    80.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_stair_hall.jpg",
+   "seconds": 22.8
+  },
+  {
+   "name": "i_stair_gallery",
+   "group": "interior",
+   "heading": 281.3571734616727,
+   "pitch": -20.69797937447633,
+   "note": "stair hall from the SE F02 gallery: NW return flight and gallery, landing, rear windows",
+   "loc_xyz": [
+    -13.17,
+    10.41,
+    9.57
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_stair_gallery.jpg",
+   "seconds": 19.6
+  },
+  {
+   "name": "i_presidents",
+   "group": "interior",
+   "heading": 15.46604058875652,
+   "pitch": -4.088186264926155,
+   "note": "President's office from the anteroom door: desk, flags, bookcase, sofa",
+   "loc_xyz": [
+    -8.86,
+    13.36,
+    9.57
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_presidents.jpg",
+   "seconds": 15.6
+  },
+  {
+   "name": "i_presidents_rev",
+   "group": "interior",
+   "heading": 196.85763378780882,
+   "pitch": -3.2413421950439005,
+   "note": "President's office toward the fireplace wall",
+   "loc_xyz": [
+    -6.61,
+    24.18,
+    9.57
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_presidents_rev.jpg",
+   "seconds": 15.8
+  },
+  {
+   "name": "i_presidents_w",
+   "group": "interior",
+   "heading": 104.57834878561633,
+   "pitch": -1.8756989247912024,
+   "note": "President's office toward the SE side wall: credenza, painting, desk, Purdue flag",
+   "loc_xyz": [
+    -12.09,
+    19.82,
+    9.57
+   ],
+   "fov": [
+    "h",
+    80.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_presidents_w.jpg",
+   "seconds": 15.7
+  },
+  {
+   "name": "i_trustees",
+   "group": "interior",
+   "heading": 140.69769345088963,
+   "pitch": -2.770265894491951,
+   "note": "Trustees' Room along the table (cf. e-Archives pada/197)",
+   "loc_xyz": [
+    -20.54,
+    32.81,
+    9.57
+   ],
+   "fov": [
+    "h",
+    72.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_trustees.jpg",
+   "seconds": 15.6
+  },
+  {
+   "name": "i_trustees_rev",
+   "group": "interior",
+   "heading": 347.461682567427,
+   "pitch": -2.66721361357427,
+   "note": "Trustees' Room from the SE door-wall corner toward the windows and the NW end wall (lectern corner, screens on the NW end wall)",
+   "loc_xyz": [
+    -15.39,
+    21.65,
+    9.57
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_trustees_rev.jpg",
+   "seconds": 16.2
+  },
+  {
+   "name": "i_trustees_p196",
+   "group": "interior",
+   "heading": 126.11475237426443,
+   "pitch": -2.9277892585185135,
+   "note": "Trustees' Room from the NW end, corridor-side corner, toward the SE door wall (cf. e-Archives pada/196: windows on the left)",
+   "loc_xyz": [
+    -22.4,
+    31.16,
+    9.72
+   ],
+   "fov": [
+    "h",
+    72.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_trustees_p196.jpg",
+   "seconds": 17.2
+  },
+  {
+   "name": "i_f02_hall",
+   "group": "interior",
+   "heading": 136.4613012979519,
+   "pitch": -0.4232515021760485,
+   "note": "NW wing F02 corridor toward the central block: past-president portraits on the front-room wall",
+   "loc_xyz": [
+    -24.22,
+    28.64,
+    9.57
+   ],
+   "fov": [
+    "h",
+    70.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_f02_hall.jpg",
+   "seconds": 19.3
+  },
+  {
+   "name": "i_corridor",
+   "group": "interior",
+   "heading": 320.6976928802992,
+   "pitch": -0.6714152199166481,
+   "note": "SE wing F02 corridor",
+   "loc_xyz": [
+    8.3,
+    -10.78,
+    9.57
+   ],
+   "fov": [
+    "h",
+    70.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_corridor.jpg",
+   "seconds": 17.2
+  },
+  {
+   "name": "i_office",
+   "group": "interior",
+   "heading": 18.83802697784923,
+   "pitch": -2.747312568475008,
+   "note": "typical F01 front office (SE wing)",
+   "loc_xyz": [
+    0.78,
+    1.41,
+    5.59
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_office.jpg",
+   "seconds": 16.4
+  },
+  {
+   "name": "i_sec_stair",
+   "group": "interior",
+   "heading": 238.60485740486945,
+   "pitch": 10.139710710793397,
+   "note": "SE secondary stair from G: first flight to the half landing and the raised rear-wing door",
+   "loc_xyz": [
+    -0.21,
+    -3.53,
+    1.62
+   ],
+   "fov": [
+    "h",
+    80.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_sec_stair.jpg",
+   "seconds": 19.5
+  },
+  {
+   "name": "i_recep_photo",
+   "group": "interior",
+   "heading": 43.19528606991448,
+   "pitch": -17.96451135645311,
+   "note": "HOVD 200 reception through the glazed entry, camera set to match the 2026 photo oep_aed_hovd_200_2026.jpg (portrait, about 26 mm equivalent; eye 1.45 m, about 1.35 m from the glass, pitch -18 deg, yaw 7.5 deg left, estimated from the threshold, chair-leg and wall-line positions)",
+   "loc_xyz": [
+    -4.76,
+    5.42,
+    9.42
+   ],
+   "fov": [
+    "h",
+    53.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    630,
+    840
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_recep_photo.jpg",
+   "seconds": 21.0
+  },
+  {
+   "name": "i_end_bay",
+   "group": "interior",
+   "heading": 140.3793869413127,
+   "pitch": -1.9091589819458903,
+   "note": "SE wing G corridor toward the end bay and the twin end-face doors; oak wainscot (estimates)",
+   "loc_xyz": [
+    3.45,
+    -4.93,
+    1.62
+   ],
+   "fov": [
+    "h",
+    70.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_end_bay.jpg",
+   "seconds": 18.9
+  },
+  {
+   "name": "i_foyer_elev",
+   "group": "interior",
+   "heading": 269.73321033875413,
+   "pitch": -4.800161628264697,
+   "note": "SE wing G: HOVD7 foyer off the corridor with the elevator doors on its side wall (estimate)",
+   "loc_xyz": [
+    6.96,
+    -9.29,
+    1.62
+   ],
+   "fov": [
+    "h",
+    80.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_foyer_elev.jpg",
+   "seconds": 19.0
+  },
+  {
+   "name": "i_restroom",
+   "group": "interior",
+   "heading": 235.09640068694966,
+   "pitch": -6.128774027336512,
+   "note": "SE wing G men's restroom from the door: stalls, vanity, urinals, rear window (estimate)",
+   "loc_xyz": [
+    -2.88,
+    -0.42,
+    1.62
+   ],
+   "fov": [
+    "h",
+    84.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_restroom.jpg",
+   "seconds": 18.7
+  },
+  {
+   "name": "i_bridge_door",
+   "group": "interior",
+   "heading": 249.0912077679594,
+   "pitch": -3.9241928426411548,
+   "note": "F01 stair hall central promenade under the landing: glazed Elliott Hall bridge double doorway",
+   "loc_xyz": [
+    -16.26,
+    10.08,
+    5.59
+   ],
+   "fov": [
+    "h",
+    74.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_bridge_door.jpg",
+   "seconds": 18.3
+  },
+  {
+   "name": "i_g_side_stair",
+   "group": "interior",
+   "heading": 230.54691720135412,
+   "pitch": 7.495971288408487,
+   "note": "G cross corridor: SE G-F01 side stair rising toward the rear (estimate)",
+   "loc_xyz": [
+    -9.3,
+    10.73,
+    1.62
+   ],
+   "fov": [
+    "h",
+    70.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "int",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 28,
+   "exposure": 0.6000000238418579,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "i_g_side_stair.jpg",
+   "seconds": 18.7
+  },
+  {
+   "name": "g_wing_windows",
+   "group": "glazing",
+   "heading": 252.27993712475876,
+   "pitch": 35.232008760061646,
+   "note": "SE wing front windows, G-F02",
+   "loc_xyz": [
+    10.09,
+    12.14,
+    1.7
+   ],
+   "fov": [
+    "h",
+    52.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 110.3,
+   "file": "g_wing_windows.jpg",
+   "seconds": 9.1
+  },
+  {
+   "name": "g_portico_doors",
+   "group": "glazing",
+   "heading": 257.1097489975483,
+   "pitch": 3.417018216631272,
+   "note": "portico back wall: F01 doors and F02 windows",
+   "loc_xyz": [
+    2.7,
+    23.54,
+    5.6
+   ],
+   "fov": [
+    "h",
+    64.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 115.1,
+   "file": "g_portico_doors.jpg",
+   "seconds": 10.9
+  },
+  {
+   "name": "g_rear_entrance",
+   "group": "glazing",
+   "heading": 87.85598922174928,
+   "pitch": 6.2241410524420795,
+   "note": "SE rear wing: raised stair-bay door on the half landing, side flight with brick cheek wall",
+   "loc_xyz": [
+    -18.89,
+    -7.71,
+    1.7
+   ],
+   "fov": [
+    "h",
+    60.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 305.9,
+   "file": "g_rear_entrance.jpg",
+   "seconds": 7.5
+  },
+  {
+   "name": "g_rear_projection",
+   "group": "glazing",
+   "heading": 30.125896370744442,
+   "pitch": 24.720114800490002,
+   "note": "rear central projection from the rear (SE side): F01-F03 window strips with brick spandrels, attic windows in the frieze, pilasters, pediment with oculus (the Elliott Hall connector is not part of this asset, so the ground storey it hides is exposed)",
+   "loc_xyz": [
+    -31.59,
+    -10.35,
+    1.7
+   ],
+   "fov": [
+    "h",
+    56.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 248.1,
+   "file": "g_rear_projection.jpg",
+   "seconds": 5.3
+  },
+  {
+   "name": "g_portico_side",
+   "group": "glazing",
+   "heading": 281.0222211684714,
+   "pitch": 27.21709288249795,
+   "note": "SE side return of the portico: anta, side door, loggia openings, entablature return",
+   "loc_xyz": [
+    11.78,
+    14.81,
+    1.7
+   ],
+   "fov": [
+    "h",
+    60.0
+   ],
+   "ortho": null,
+   "shift": null,
+   "clip_start": 0.05,
+   "cut": null,
+   "ref": null,
+   "mode": "day",
+   "res": [
+    896,
+    560
+   ],
+   "samples": 24,
+   "exposure": -0.4000000059604645,
+   "view_transform": "Standard",
+   "sky_strength": 0.6,
+   "sun_energy": 2.6,
+   "sun_azimuth": 139.0,
+   "file": "g_portico_side.jpg",
+   "seconds": 8.3
+  },
+  {
+   "name": "c_plan_G",
+   "group": "cutaway",
+   "heading": 50.697692677947174,
+   "pitch": -90.0,
+   "note": "plan cut 1.50 m above floor G (front NE at the top, NW at the left)",
+   "loc_xyz": [
+    -10.4,
+    16.66,
+    60.0
+   ],
+   "fov": null,
+   "ortho": 76.0,
+   "shift": null,
+   "clip_start": 58.48,
+   "cut": [
+    "plan",
+    1.52
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    1120,
+    461
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_plan_G.jpg",
+   "seconds": 11.7
+  },
+  {
+   "name": "c_plan_F01",
+   "group": "cutaway",
+   "heading": 50.697692677947174,
+   "pitch": -90.0,
+   "note": "plan cut 1.50 m above floor F01 (front NE at the top, NW at the left)",
+   "loc_xyz": [
+    -10.4,
+    16.66,
+    60.0
+   ],
+   "fov": null,
+   "ortho": 76.0,
+   "shift": null,
+   "clip_start": 54.51,
+   "cut": [
+    "plan",
+    5.49
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    1120,
+    461
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_plan_F01.jpg",
+   "seconds": 12.0
+  },
+  {
+   "name": "c_plan_F02",
+   "group": "cutaway",
+   "heading": 50.697692677947174,
+   "pitch": -90.0,
+   "note": "plan cut 1.50 m above floor F02 (front NE at the top, NW at the left)",
+   "loc_xyz": [
+    -10.4,
+    16.66,
+    60.0
+   ],
+   "fov": null,
+   "ortho": 76.0,
+   "shift": null,
+   "clip_start": 50.53,
+   "cut": [
+    "plan",
+    9.469999999999999
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    1120,
+    461
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_plan_F02.jpg",
+   "seconds": 11.6
+  },
+  {
+   "name": "c_plan_F03",
+   "group": "cutaway",
+   "heading": 50.697692677947174,
+   "pitch": -90.0,
+   "note": "plan cut 1.50 m above floor F03 (front NE at the top, NW at the left)",
+   "loc_xyz": [
+    -10.4,
+    16.66,
+    60.0
+   ],
+   "fov": null,
+   "ortho": 76.0,
+   "shift": null,
+   "clip_start": 46.9,
+   "cut": [
+    "plan",
+    13.1
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    1120,
+    461
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_plan_F03.jpg",
+   "seconds": 11.3
+  },
+  {
+   "name": "c_section_long",
+   "group": "cutaway",
+   "heading": 50.697692677947174,
+   "pitch": 0.0,
+   "note": "long section at v = 4.0 seen from the rear (front rooms: offices, lobby, President's office, Trustees' Room)",
+   "loc_xyz": [
+    -58.77,
+    -22.93,
+    10.0
+   ],
+   "fov": null,
+   "ortho": 76.0,
+   "shift": null,
+   "clip_start": 64.0,
+   "cut": [
+    "long",
+    4.0
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    1120,
+    364
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_section_long.jpg",
+   "seconds": 7.0
+  },
+  {
+   "name": "c_section_cross",
+   "group": "cutaway",
+   "heading": 320.69769267794715,
+   "pitch": 0.0,
+   "note": "cross section at u = 19.3 seen from the SE (lobby, President's office, stair hall, portico)",
+   "loc_xyz": [
+    26.11,
+    -30.32,
+    10.0
+   ],
+   "fov": null,
+   "ortho": 42.0,
+   "shift": null,
+   "clip_start": 59.3,
+   "cut": [
+    "cross",
+    19.3
+   ],
+   "ref": null,
+   "mode": "cut",
+   "res": [
+    909,
+    475
+   ],
+   "samples": 24,
+   "exposure": 0.30000001192092896,
+   "view_transform": "AgX",
+   "sky_strength": 1.0,
+   "sun_energy": 4.0,
+   "sun_azimuth": 140.0,
+   "file": "c_section_cross.jpg",
+   "seconds": 7.1
+  }
+ ]
+}

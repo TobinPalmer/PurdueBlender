@@ -29,7 +29,7 @@ from mathutils import Matrix, Vector
 
 U = (-0.6334, 0.7738)
 V = (0.7738, 0.6334)
-WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
+WC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 SRC = "audit/hovde_hall/second_pass/sources/"
 SV = "research/second_pass/buildings/hovde_hall/sources/"
 HU = math.degrees(math.atan2(U[0], U[1])) % 360  # bearing of +u (NW), 320.7
@@ -133,8 +133,8 @@ VIEWS = [
          note="SE wing G: HOVD7 foyer off the corridor with the elevator doors on its side wall (estimate)"),
     look("i_restroom", "interior", W(1.5, -2.5, F[0] + 1.6), W(2.0, -9.0, F[0] + 0.9), ("h", 84.0), mode="int",
          note="SE wing G men's restroom from the door: stalls, vanity, urinals, rear window (estimate)"),
-    look("i_bridge_door", "interior", W(16.4, -8.4, F[1] + 1.6), W(19.48, -9.87, F[1] + 1.3), ("h", 80.0),
-         mode="int", note="F01 stair hall under the landing: Elliott Hall bridge doorway in the rear wall (estimate)"),
+    look("i_bridge_door", "interior", W(18.1, -6.2, F[1] + 1.6), W(19.48, -10.35, F[1] + 1.3), ("h", 74.0),
+         mode="int", note="F01 stair hall central promenade under the landing: glazed Elliott Hall bridge double doorway"),
     look("i_g_side_stair", "interior", W(14.2, -0.4, F[0] + 1.6), W(14.18, -8.0, F[0] + 2.6), ("h", 70.0),
          mode="int", note="G cross corridor: SE G-F01 side stair rising toward the rear (estimate)"),
     # ---- glazing close-ups

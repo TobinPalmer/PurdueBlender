@@ -279,6 +279,7 @@ def update_upgrades_section(
             continue
 
         rank_str, asset_cell, owner_raw = parts[0], parts[1], parts[2]
+        prev_status = parts[3] if len(parts) > 3 else ""
         owner = normalize_owner(owner_raw)
         bm = re.search(r"modular/buildings/([^)`]+)\.blend", asset_cell)
         stem = bm.group(1) if bm else None
@@ -292,6 +293,10 @@ def update_upgrades_section(
             status_cell = f"**[10.0/10 ({info['revision']})]({info['review_path']})**"
             if info.get("gallery_dir"):
                 status_cell += f" · [Gallery]({info['gallery_dir']})"
+        elif prev_status.startswith("**[10.0/10"):
+            # Preserve an already-verified 10/10 row from origin/master if not materialized locally
+            dones[owner] += 1
+            status_cell = prev_status
         elif bid == "walc":
             status_cell = "User-handled (remaining)"
         elif bid and bid in latest_reviews:
@@ -299,6 +304,9 @@ def update_upgrades_section(
             status_cell = format_latest_review_cell(latest_reviews[bid])
         elif bid and detect_in_progress(bid):
             status_cell = "In progress"
+        elif prev_status == "In progress" or (prev_status.startswith("[") and "](" in prev_status):
+            # Preserve existing graded or in-progress status from partial-clone rows not checked out locally
+            status_cell = prev_status
         else:
             status_cell = "Remaining"
 

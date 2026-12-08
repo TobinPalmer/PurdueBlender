@@ -15,7 +15,7 @@ import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
+WC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 SP = os.path.join(WC, "audit", "hovde_hall", "second_pass")
 SPV = ["north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "roof",
        "eye_south", "eye_north", "eye_east", "eye_west"]
