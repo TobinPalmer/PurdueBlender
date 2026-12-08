@@ -5,6 +5,12 @@ worker mindset (1.8). Modeler: Opus conversation 7e5fb402-7a31-4153-a328-aa02751
 (Gemini): 138fff30-2476-4c49-8c87-9969b5edd67b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Work lands on master via the coordinator (no per-building branch); commit only through git_sync.
 
+## RESUMED (2026-12-07 21:22 EST, coordinator unpause)
+
+- Both jobs from the PAUSED section below were re-queued with those exact commands (main lane,
+  positions 8 and 10 of 10 at 21:22 EST). Phase back to `building`. Continue with "Next steps".
+  If they are lost again (restart), re-queue them with the same commands.
+
 ## PAUSED (2026-12-07 20:23 EST, coordinator pause order: user request to halve running agents)
 
 - Phase `paused` in status.json. Nothing is running for this building. Both main-lane jobs below
