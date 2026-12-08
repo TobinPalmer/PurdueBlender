@@ -1,0 +1,2005 @@
+{
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_beta_theta_pi_fid826.blend",
+  "expected_sha256": "7883bf79848446ca1da84f19b82367020f6ada2624dc5383a0333f1cb46cfc3d",
+  "actual_sha256": "7883bf79848446ca1da84f19b82367020f6ada2624dc5383a0333f1cb46cfc3d",
+  "sha256_match": true,
+  "contract": {
+    "scenes": [
+      "Building_massing_beta_theta_pi_fid826"
+    ],
+    "scene_exact_match": true,
+    "collections": [
+      "Asset_massing_beta_theta_pi_fid826"
+    ],
+    "collection_exact_match": true,
+    "root_identity_ok": true,
+    "unparented_objects": [],
+    "stray_objects": [],
+    "cameras": 0,
+    "font_objects": 0,
+    "font_datablocks": [],
+    "unpacked_images": [],
+    "external_libraries": [],
+    "light_count": 49,
+    "bad_lights": [],
+    "total_objects": 56,
+    "mesh_count": 6,
+    "total_verts": 71710,
+    "total_faces": 56315
+  },
+  "bounds_world_m": {
+    "min": [
+      805.9382,
+      -417.7854,
+      -0.12
+    ],
+    "max": [
+      827.3329,
+      -375.2563,
+      15.0
+    ],
+    "size": [
+      21.3947,
+      42.5291,
+      15.12
+    ],
+    "baseline_min": [
+      805.9833,
+      -417.2683,
+      -0.12
+    ],
+    "baseline_max": [
+      827.1098,
+      -375.6523,
+      15.0
+    ]
+  },
+  "gis_footprint_check": {
+    "gis_vertex_count": 19,
+    "max_vertex_deviation_m": 7e-05,
+    "all_deviations_m": [
+      2e-05,
+      4e-05,
+      4e-05,
+      5e-05,
+      6e-05,
+      4e-05,
+      3e-05,
+      5e-05,
+      4e-05,
+      7e-05,
+      2e-05,
+      7e-05,
+      4e-05,
+      3e-05,
+      2e-05,
+      5e-05,
+      2e-05,
+      3e-05,
+      2e-05
+    ]
+  },
+  "objects": {
+    "Ext_Glass": {
+      "verts": 784,
+      "faces": 570,
+      "min": [
+        806.7047,
+        -416.6036,
+        1.11
+      ],
+      "max": [
+        826.3766,
+        -376.4083,
+        11.88
+      ],
+      "materials": [
+        "BT_Glass"
+      ]
+    },
+    "Ext_Roof": {
+      "verts": 350,
+      "faces": 287,
+      "min": [
+        805.9832,
+        -417.7457,
+        9.14
+      ],
+      "max": [
+        827.2932,
+        -375.2961,
+        14.92
+      ],
+      "materials": [
+        "BT_LeadDeck",
+        "BT_SlateRoof",
+        "BT_PlasterCeiling",
+        "BT_PlasterWall"
+      ]
+    },
+    "Ext_Shell": {
+      "verts": 4134,
+      "faces": 3131,
+      "min": [
+        806.1368,
+        -417.2683,
+        -0.12
+      ],
+      "max": [
+        827.1098,
+        -375.6523,
+        14.84
+      ],
+      "materials": [
+        "BT_Concrete",
+        "BT_Limestone",
+        "BT_Brick",
+        "BT_PlasterWall"
+      ]
+    },
+    "Ext_Trim": {
+      "verts": 22800,
+      "faces": 18512,
+      "min": [
+        805.9382,
+        -417.7854,
+        0.0
+      ],
+      "max": [
+        827.3329,
+        -375.2563,
+        15.0
+      ],
+      "materials": [
+        "BT_Limestone",
+        "BT_CreamTrim",
+        "BT_DarkOak",
+        "BT_PlasterWall",
+        "BT_Mahogany",
+        "BT_Brass",
+        "BT_DarkBronze",
+        "BT_LampWarm",
+        "BT_Brick",
+        "BT_OakFloor",
+        "BT_PlasterCeiling",
+        "BT_Terracotta",
+        "BT_Concrete"
+      ]
+    },
+    "Int_Furnishings": {
+      "verts": 42176,
+      "faces": 32602,
+      "min": [
+        807.775,
+        -415.9146,
+        0.196
+      ],
+      "max": [
+        825.7265,
+        -376.8984,
+        9.232
+      ],
+      "materials": [
+        "BT_DarkOak",
+        "BT_WarmOak",
+        "BT_Brass",
+        "BT_CreamTrim",
+        "BT_PlasterCeiling",
+        "BT_Mahogany",
+        "BT_BetaPink",
+        "BT_BetaBlue",
+        "BT_BedWhite",
+        "BT_ArtCrest",
+        "BT_ArtComposite",
+        "BT_Terracotta",
+        "BT_LeafGreen",
+        "BT_LeafDark",
+        "BT_LampWarm",
+        "BT_RugPersian",
+        "BT_RugBorder",
+        "BT_Limestone",
+        "BT_FireboxDark",
+        "BT_CastIron",
+        "BT_Ember",
+        "BT_BookRed",
+        "BT_BookBlue",
+        "BT_BookGreen",
+        "BT_BookGold",
+        "BT_Burgundy",
+        "BT_ArtLandscape",
+        "BT_Leather",
+        "BT_NavyFabric",
+        "BT_SofaCream",
+        "BT_CarpetWarm",
+        "BT_Porcelain",
+        "BT_MarbleWhite",
+        "BT_Stainless",
+        "BT_Chrome",
+        "BT_LampCrisp",
+        "BT_Mirror",
+        "BT_DarkBronze",
+        "BT_ScreenDark",
+        "BT_Forest",
+        "BT_StallPanel",
+        "BT_ShowerCurtain"
+      ]
+    },
+    "Int_Structure": {
+      "verts": 1466,
+      "faces": 1213,
+      "min": [
+        806.6008,
+        -416.8322,
+        0.428
+      ],
+      "max": [
+        826.6329,
+        -376.0916,
+        9.24
+      ],
+      "materials": [
+        "BT_OakFloor",
+        "BT_Concrete",
+        "BT_PlasterCeiling",
+        "BT_CheckeredMarble",
+        "BT_KitchenTile",
+        "BT_BathTileFloor",
+        "BT_PlasterWall",
+        "BT_DiningWall",
+        "BT_LibraryWall",
+        "BT_SubwayTile",
+        "BT_MarbleWhite"
+      ]
+    }
+  },
+  "sat_coplanar_audit": {
+    "elapsed_s": 18.56,
+    "total_triangles": 116476,
+    "same_facing_tri_pairs_4mm": {
+      "diff_mat": 112,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 4633
+    },
+    "same_facing_tri_pairs_6mm": {
+      "diff_mat": 181,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 4970
+    },
+    "same_facing_poly_pairs_4mm": {
+      "diff_mat": 57,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 1832
+    },
+    "same_facing_poly_pairs_6mm": {
+      "diff_mat": 85,
+      "cross_obj_same_mat": 0,
+      "same_obj_same_mat": 1926
+    },
+    "opp_facing_poly_pairs_6mm_reference": {
+      "diff_mat": 2248,
+      "cross_obj_same_mat": 12,
+      "same_obj_same_mat": 2473
+    },
+    "top_pairs_same_facing_6mm": {
+      "diff_mat": [
+        [
+          "Int_Furnishings:BT_CreamTrim <-> Int_Furnishings:BT_WarmOak",
+          93
+        ],
+        [
+          "Ext_Trim:BT_DarkBronze <-> Ext_Trim:BT_Limestone",
+          26
+        ],
+        [
+          "Int_Furnishings:BT_PlasterCeiling <-> Int_Furnishings:BT_WarmOak",
+          23
+        ],
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Furnishings:BT_WarmOak",
+          16
+        ],
+        [
+          "Ext_Shell:BT_Limestone <-> Ext_Trim:BT_PlasterWall",
+          13
+        ],
+        [
+          "Int_Furnishings:BT_LeafDark <-> Int_Furnishings:BT_LeafGreen",
+          8
+        ],
+        [
+          "Ext_Roof:BT_Limestone <-> Ext_Trim:BT_SlateRoof",
+          2
+        ]
+      ],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": [
+        [
+          "Int_Furnishings:BT_DarkBronze <-> Int_Furnishings:BT_DarkBronze",
+          1484
+        ],
+        [
+          "Ext_Trim:BT_CreamTrim <-> Ext_Trim:BT_CreamTrim",
+          1398
+        ],
+        [
+          "Int_Furnishings:BT_DarkOak <-> Int_Furnishings:BT_DarkOak",
+          1301
+        ],
+        [
+          "Int_Furnishings:BT_Brass <-> Int_Furnishings:BT_Brass",
+          530
+        ],
+        [
+          "Ext_Trim:BT_DarkBronze <-> Ext_Trim:BT_DarkBronze",
+          118
+        ],
+        [
+          "Int_Furnishings:BT_Chrome <-> Int_Furnishings:BT_Chrome",
+          34
+        ],
+        [
+          "Int_Furnishings:BT_Limestone <-> Int_Furnishings:BT_Limestone",
+          27
+        ],
+        [
+          "Int_Furnishings:BT_Mahogany <-> Int_Furnishings:BT_Mahogany",
+          26
+        ],
+        [
+          "Int_Furnishings:BT_WarmOak <-> Int_Furnishings:BT_WarmOak",
+          18
+        ],
+        [
+          "Ext_Trim:BT_Limestone <-> Ext_Trim:BT_Limestone",
+          17
+        ],
+        [
+          "Int_Furnishings:BT_MarbleWhite <-> Int_Furnishings:BT_MarbleWhite",
+          12
+        ],
+        [
+          "Ext_Roof:BT_SlateRoof <-> Ext_Roof:BT_SlateRoof",
+          4
+        ],
+        [
+          "Int_Furnishings:BT_Stainless <-> Int_Furnishings:BT_Stainless",
+          1
+        ]
+      ]
+    },
+    "samples_same_facing_6mm": {
+      "diff_mat": [
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_LeafGreen",
+          "poly_a": 9967,
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_LeafDark",
+          "poly_b": 10399,
+          "perp_dist_mm": 4.777,
+          "max_vdist_mm": 4.813,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 0.179,
+          "center_world": [
+            808.885,
+            -398.636,
+            1.068
+          ],
+          "normal_a": [
+            -0.625,
+            0.67,
+            0.402
+          ]
+        },
+        {
+          "obj_a": "Int_Furnishings",
+          "mat_a": "BT_LeafDark",
+          "poly_a": 10396,
+          "obj_b": "Int_Furnishings",
+          "mat_b": "BT_LeafGreen",
+          "poly_b": 9964,
+          "perp_dist_mm": 4.77,
+          "max_vdist_mm": 4.808,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 0.179,
+          "center_world": [
+            808.885,
+            -398.636,
+            1.04
+          ],
+          "normal_a": [
+            -0.625,
+            0.67,
+            -0.401
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1508,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.015,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 325.425,
+          "center_world": [
+            812.041,
+            -403.99,
+            2.015
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1514,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.015,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 71.843,
+          "center_world": [
+            812.041,
+            -403.99,
+            2.64
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1508,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.002,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 9.84,
+          "center_world": [
+            812.094,
+            -404.009,
+            2.295
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "poly_a": 100,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 17239,
+          "perp_dist_mm": 1.012,
+          "max_vdist_mm": 4.522,
+          "ndot_signed": 0.9995,
+          "overlap_area_cm2": 116.922,
+          "center_world": [
+            808.782,
+            -412.137,
+            9.283
+          ],
+          "normal_a": [
+            -0.943,
+            0.331,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Roof",
+          "mat_a": "BT_SlateRoof",
+          "poly_a": 100,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 17239,
+          "perp_dist_mm": 1.738,
+          "max_vdist_mm": 4.522,
+          "ndot_signed": 0.9995,
+          "overlap_area_cm2": 194.871,
+          "center_world": [
+            808.769,
+            -412.178,
+            9.257
+          ],
+          "normal_a": [
+            -0.943,
+            0.331,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1654,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7613,
+          "perp_dist_mm": 0.003,
+          "max_vdist_mm": 0.029,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 2.397,
+          "center_world": [
+            811.408,
+            -405.888,
+            1.017
+          ],
+          "normal_a": [
+            0.343,
+            0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1654,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7613,
+          "perp_dist_mm": 0.022,
+          "max_vdist_mm": 0.029,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 147.305,
+          "center_world": [
+            811.354,
+            -405.868,
+            1.144
+          ],
+          "normal_a": [
+            0.343,
+            0.939,
+            -0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1502,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.017,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 15.422,
+          "center_world": [
+            811.985,
+            -403.969,
+            1.017
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1502,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.015,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 129.399,
+          "center_world": [
+            812.041,
+            -403.99,
+            1.482
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Shell",
+          "mat_a": "BT_PlasterWall",
+          "poly_a": 1502,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 7605,
+          "perp_dist_mm": 0.002,
+          "max_vdist_mm": 0.013,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.452,
+          "center_world": [
+            812.094,
+            -404.009,
+            1.609
+          ],
+          "normal_a": [
+            -0.343,
+            -0.939,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6897,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.258,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 34.469,
+          "center_world": [
+            815.357,
+            -375.94,
+            2.343
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6897,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.195,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 8.561,
+          "center_world": [
+            815.361,
+            -375.941,
+            3.83
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkBronze",
+          "poly_a": 18359,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 6897,
+          "perp_dist_mm": 3.95,
+          "max_vdist_mm": 4.25,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 5.489,
+          "center_world": [
+            815.363,
+            -375.942,
+            2.4
+          ],
+          "normal_a": [
+            -0.331,
+            -0.944,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6897,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.186,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 5.016,
+          "center_world": [
+            815.367,
+            -375.943,
+            3.887
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6921,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.258,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 22.572,
+          "center_world": [
+            815.357,
+            -375.94,
+            3.123
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6921,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.195,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 20.458,
+          "center_world": [
+            815.361,
+            -375.941,
+            4.61
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkBronze",
+          "poly_a": 18359,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 6921,
+          "perp_dist_mm": 3.95,
+          "max_vdist_mm": 4.25,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 1.942,
+          "center_world": [
+            815.363,
+            -375.942,
+            3.18
+          ],
+          "normal_a": [
+            -0.331,
+            -0.944,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6921,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.186,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 8.58,
+          "center_world": [
+            815.367,
+            -375.943,
+            4.667
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6933,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.258,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 8.874,
+          "center_world": [
+            815.357,
+            -375.94,
+            3.903
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6933,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.195,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 34.156,
+          "center_world": [
+            815.361,
+            -375.941,
+            5.39
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_DarkBronze",
+          "poly_a": 18359,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_Limestone",
+          "poly_b": 6933,
+          "perp_dist_mm": 3.95,
+          "max_vdist_mm": 4.25,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 0.198,
+          "center_world": [
+            815.363,
+            -375.942,
+            3.96
+          ],
+          "normal_a": [
+            -0.331,
+            -0.944,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6933,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.186,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 10.342,
+          "center_world": [
+            815.367,
+            -375.943,
+            5.447
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_Limestone",
+          "poly_a": 6957,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_DarkBronze",
+          "poly_b": 18359,
+          "perp_dist_mm": 4.195,
+          "max_vdist_mm": 4.358,
+          "ndot_signed": 0.99994,
+          "overlap_area_cm2": 43.03,
+          "center_world": [
+            815.361,
+            -375.941,
+            6.17
+          ],
+          "normal_a": [
+            -0.321,
+            -0.947,
+            0.0
+          ]
+        }
+      ],
+      "cross_obj_same_mat": [],
+      "same_obj_same_mat": [
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 178,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.587,
+          "center_world": [
+            816.465,
+            -388.049,
+            1.713
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 178,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.484,
+          "center_world": [
+            816.395,
+            -388.244,
+            1.716
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 178,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 172,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.256,
+          "center_world": [
+            816.462,
+            -388.056,
+            1.969
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 178,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.359,
+          "center_world": [
+            816.392,
+            -388.251,
+            1.973
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 184,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.097,
+          "center_world": [
+            816.465,
+            -388.049,
+            1.927
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 190,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.112,
+          "center_world": [
+            816.465,
+            -388.049,
+            2.105
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 184,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.828,
+          "center_world": [
+            816.395,
+            -388.244,
+            1.934
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 190,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.019,
+          "center_world": [
+            816.395,
+            -388.244,
+            2.109
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 184,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 172,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.709,
+          "center_world": [
+            816.462,
+            -388.056,
+            2.184
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 190,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 172,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.731,
+          "center_world": [
+            816.462,
+            -388.056,
+            2.362
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 184,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.978,
+          "center_world": [
+            816.392,
+            -388.251,
+            2.19
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 172,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 190,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.824,
+          "center_world": [
+            816.392,
+            -388.251,
+            2.366
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 250,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.589,
+          "center_world": [
+            816.465,
+            -388.049,
+            4.971
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 250,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.483,
+          "center_world": [
+            816.395,
+            -388.244,
+            4.974
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 250,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 244,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.255,
+          "center_world": [
+            816.462,
+            -388.056,
+            5.204
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 250,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.361,
+          "center_world": [
+            816.392,
+            -388.251,
+            5.208
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 262,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.114,
+          "center_world": [
+            816.465,
+            -388.049,
+            5.328
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 262,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 1.017,
+          "center_world": [
+            816.395,
+            -388.244,
+            5.331
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 262,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 244,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.729,
+          "center_world": [
+            816.462,
+            -388.056,
+            5.561
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 262,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.826,
+          "center_world": [
+            816.392,
+            -388.251,
+            5.565
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 256,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.103,
+          "center_world": [
+            816.465,
+            -388.049,
+            5.165
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 256,
+          "perp_dist_mm": 2.183,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.822,
+          "center_world": [
+            816.395,
+            -388.244,
+            5.172
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 256,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 244,
+          "perp_dist_mm": 2.035,
+          "max_vdist_mm": 2.021,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.703,
+          "center_world": [
+            816.462,
+            -388.056,
+            5.398
+          ],
+          "normal_a": [
+            -0.941,
+            0.339,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 244,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 256,
+          "perp_dist_mm": 2.148,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 4.983,
+          "center_world": [
+            816.392,
+            -388.251,
+            5.405
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        },
+        {
+          "obj_a": "Ext_Trim",
+          "mat_a": "BT_CreamTrim",
+          "poly_a": 316,
+          "obj_b": "Ext_Trim",
+          "mat_b": "BT_CreamTrim",
+          "poly_b": 322,
+          "perp_dist_mm": 1.992,
+          "max_vdist_mm": 2.237,
+          "ndot_signed": 1.0,
+          "overlap_area_cm2": 3.591,
+          "center_world": [
+            816.465,
+            -388.049,
+            7.928
+          ],
+          "normal_a": [
+            -0.941,
+            0.34,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "interior_containment": {
+    "xy_protrusion_count": 0,
+    "below_floor1_slab_count": 8,
+    "below_floor1_min_z": 0.196,
+    "above_roof_count": 0,
+    "outside_lights_count": 0,
+    "xy_protrusion_samples": [],
+    "below_floor1_samples": [
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.196,
+        "pierce_below_42cm_m": 0.224,
+        "co": [
+          814.878,
+          -403.885,
+          0.196
+        ],
+        "mats": [
+          "BT_PlasterCeiling"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.196,
+        "pierce_below_42cm_m": 0.224,
+        "co": [
+          815.452,
+          -402.251,
+          0.196
+        ],
+        "mats": [
+          "BT_PlasterCeiling"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.206,
+        "pierce_below_42cm_m": 0.214,
+        "co": [
+          814.831,
+          -403.928,
+          0.206
+        ],
+        "mats": [
+          "BT_DarkOak"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.206,
+        "pierce_below_42cm_m": 0.214,
+        "co": [
+          814.842,
+          -403.898,
+          0.206
+        ],
+        "mats": [
+          "BT_DarkOak"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.196,
+        "pierce_below_42cm_m": 0.224,
+        "co": [
+          816.573,
+          -383.706,
+          0.196
+        ],
+        "mats": [
+          "BT_PlasterCeiling"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.196,
+        "pierce_below_42cm_m": 0.224,
+        "co": [
+          816.915,
+          -382.732,
+          0.196
+        ],
+        "mats": [
+          "BT_PlasterCeiling"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.206,
+        "pierce_below_42cm_m": 0.214,
+        "co": [
+          816.951,
+          -382.72,
+          0.206
+        ],
+        "mats": [
+          "BT_DarkOak"
+        ]
+      },
+      {
+        "obj": "Int_Furnishings",
+        "z": 0.206,
+        "pierce_below_42cm_m": 0.214,
+        "co": [
+          816.962,
+          -382.69,
+          0.206
+        ],
+        "mats": [
+          "BT_DarkOak"
+        ]
+      }
+    ],
+    "above_roof_samples": [],
+    "outside_lights": []
+  },
+  "attic_interior_verts_above_9p30m": 0,
+  "glazing_audit": {
+    "panes_checked": 89,
+    "blocked_outward_count": 1,
+    "blocked_inward_strict_lt18cm_count": 2,
+    "blocked_inward_near_lt45cm_count": 6,
+    "blocked_outward": [
+      {
+        "pane_idx": 81,
+        "center": [
+          811.85,
+          -404.99,
+          2.9
+        ],
+        "size": [
+          1.76,
+          0.61
+        ],
+        "hits_of_9": 2,
+        "details": [
+          [
+            "Ext_Trim",
+            "BT_Limestone",
+            0.182
+          ],
+          [
+            "Ext_Trim",
+            "BT_Limestone",
+            0.182
+          ]
+        ]
+      }
+    ],
+    "blocked_inward_strict": [
+      {
+        "pane_idx": 87,
+        "center": [
+          814.05,
+          -381.95,
+          10.83
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ]
+        ]
+      },
+      {
+        "pane_idx": 88,
+        "center": [
+          815.31,
+          -378.37,
+          10.83
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ]
+        ]
+      }
+    ],
+    "blocked_inward_near": [
+      {
+        "pane_idx": 83,
+        "center": [
+          810.15,
+          -411.53,
+          10.87
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ]
+        ]
+      },
+      {
+        "pane_idx": 84,
+        "center": [
+          812.4,
+          -405.12,
+          10.87
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.276
+          ]
+        ]
+      },
+      {
+        "pane_idx": 85,
+        "center": [
+          815.62,
+          -415.04,
+          10.87
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ]
+        ]
+      },
+      {
+        "pane_idx": 86,
+        "center": [
+          818.5,
+          -406.84,
+          10.87
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.269
+          ]
+        ]
+      },
+      {
+        "pane_idx": 87,
+        "center": [
+          814.05,
+          -381.95,
+          10.83
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ]
+        ]
+      },
+      {
+        "pane_idx": 88,
+        "center": [
+          815.31,
+          -378.37,
+          10.83
+        ],
+        "size": [
+          0.8,
+          0.86
+        ],
+        "hits_of_9": 3,
+        "details": [
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.379
+          ],
+          [
+            "Ext_Roof",
+            "BT_SlateRoof",
+            0.16
+          ]
+        ]
+      }
+    ],
+    "inward_hit_materials": [
+      [
+        "Ext_Roof:BT_SlateRoof",
+        42
+      ],
+      [
+        "Int_Structure:BT_SubwayTile",
+        12
+      ]
+    ]
+  },
+  "materials_audit": {
+    "total": 55,
+    "textured_count": 15,
+    "flat_untextured_count": 40,
+    "flat_untextured_names": [
+      "BT_BedWhite",
+      "BT_BetaBlue",
+      "BT_BetaPink",
+      "BT_BookBlue",
+      "BT_BookGold",
+      "BT_BookGreen",
+      "BT_BookRed",
+      "BT_Brass",
+      "BT_Burgundy",
+      "BT_CarpetWarm",
+      "BT_CastIron",
+      "BT_Chrome",
+      "BT_Concrete",
+      "BT_CreamTrim",
+      "BT_DarkBronze",
+      "BT_DiningWall",
+      "BT_Ember",
+      "BT_FireboxDark",
+      "BT_Forest",
+      "BT_Glass",
+      "BT_LampCrisp",
+      "BT_LampWarm",
+      "BT_LeadDeck",
+      "BT_LeafDark",
+      "BT_LeafGreen",
+      "BT_Leather",
+      "BT_LibraryWall",
+      "BT_Mirror",
+      "BT_NavyFabric",
+      "BT_PlasterCeiling",
+      "BT_PlasterWall",
+      "BT_Porcelain",
+      "BT_RugBorder",
+      "BT_RugPersian",
+      "BT_ScreenDark",
+      "BT_ShowerCurtain",
+      "BT_SofaCream",
+      "BT_Stainless",
+      "BT_StallPanel",
+      "BT_Terracotta"
+    ],
+    "textured_without_bump": [
+      "BT_ArtComposite",
+      "BT_ArtCrest",
+      "BT_ArtLandscape",
+      "BT_BathTileFloor",
+      "BT_CheckeredMarble",
+      "BT_DarkOak",
+      "BT_KitchenTile",
+      "BT_Mahogany",
+      "BT_MarbleWhite",
+      "BT_WarmOak"
+    ]
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_01_ext_portal_signage_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_02_ext_limestone_bay_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_03_ext_gable_roof_eaves_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_04_ext_oriel_north_eave_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_05_ext_rear_chimney_dormer_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_06_ext_north_rear_elev_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_07_ext_roof_overview_sw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_08_int_foyer_entry_door_back.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_09_int_great_room_closeup.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_10_int_library_limestone_bay.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_11_int_dining_sideboard_art.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_12_int_kitchen_sink_coolers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_13_int_chapter_room_oriel.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_14_int_north_stairwell.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_15_int_laundry_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_16_int_2f_stair_gallery_bay.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_17_int_2f_bathroom_stalls_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_18_int_2f_north_corridor_bedroom.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_19_int_3f_stair_landing.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_20_int_powder_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_beta_theta_pi_fid826/second_pass/review_r01/renders/probe_21_int_cutaway_iso_2f.png"
+  ],
+  "total_runtime_s": 927.61
+}
