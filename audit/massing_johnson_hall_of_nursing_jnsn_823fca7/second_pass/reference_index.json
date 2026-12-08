@@ -1,0 +1,579 @@
+{
+  "building_id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
+  "building_name": "Helen R. Johnson Hall of Nursing (JNSN)",
+  "updated_at": "2026-12-08T06:05:00Z",
+  "frame_note": "Direct campus-world coordinate frame (metres, +X east, +Y north, Z = 0 at local median grade 189.851 m NAVD88 = 622.87 ftUS; placement_origin_xy_m is null in buildings.json). FID 218 vertices V0..V11 lie in X [-176.384, -133.981], Y [201.421, 244.141], rotated with long axis at azimuth 320.8 deg NW / 140.8 deg SE.",
+  "references": [
+    {
+      "id": "LOCALIST_SSW",
+      "type": "photo",
+      "title": "Helen R. Johnson Hall of Nursing official campus events photograph (SSW daylight oblique)",
+      "url": "https://localist-images.azureedge.net/photos/41093669939099/original/1658d07bdbd991dc3540c4bf7a9345e8dc3c94d1.jpg",
+      "provider": "Purdue University Events Calendar (events.purdue.edu/helen_r_johnson_hall_of_nursing)",
+      "author": "Purdue University Marketing and Media",
+      "license": "Copyright Purdue University; downscaled/original <=2MB reference copy for academic campus audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "c. 2018-2022 (modern summer daylight; matches current mature landscaping and yellow fire curb on N. University St)",
+      "bytes": 342291,
+      "sha256": "932a37cb0ad5eba9889b46a3732beabb2586d5e2263a9bbeab2b060f5b54e1fc",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/localist_jnsn_ssw_1200x800.jpg",
+      "shows": [
+        "Seg 0 (SW long face, 29.32 m): white/light-buff weathered exposed-aggregate precast concrete 2nd-floor box cantilevered over recessed 1st-floor red-brick wall; 1D projective homography across visible unobstructed bays confirms 17 beveled precast fins (1.764 m o.c., 0.55 m corner piers) framing 16 recessed dark-bronze fixed windows",
+        "Seg 0 1st floor: recessed dark red-brown running-bond brick wall (~0.65 m setback) with tall vertical slit-window groups above recessed brick dado panels, plus open West corner loggia at V1",
+        "Seg 11 (SE-south precast return, 3.39 m): 3 vertical precast fins framing 2 recessed dark-bronze windows on 2nd floor; recessed 1st-floor brick return with narrow alcove window slot at V11",
+        "Seg 10 (SE brick core SW cheek, 5.69 m): full-height (z ~ 8.95 m) variegated red-russet running-bond brick rising ~0.40 m above precast parapet; continuous tall brick soldier belt at z ~ 2.85-3.15 m; 1 horizontal dark-bronze 2nd-floor window (~1.65 x 0.88 m) and 3 tall narrow 1st-floor vertical slit windows (~0.38 m wide each) over recessed brick sill panels",
+        "Seg 9 (SE brick core end wall, 16.99 m): full-height brick core with 1 small near-square 2nd-floor window (~2.4 m NE of V10), 3 narrow 1st-floor slit windows below it, rectangular ~1.85 m tall red-brick sunken-courtyard enclosure wall with pale stone/precast coping surrounded by U-shaped evergreen hedge, two wall-pack sconces, and solid windowless brick across the NE two-thirds of the wall"
+      ],
+      "viewpoint": "N. University St west curb/driveway SSW of South corner V0/V10, local approx (-166.5, 182.0, 1.65 m), heading ~18 deg (NNE), pitch +4 deg, horizontal FOV ~54 deg",
+      "limitations": "Summer street trees partially screen Bays 1-9 of Seg 0; NE long wall (Seg 6) and NW end (Seg 3-5) are on far side.",
+      "used_for": [
+        "primary colour/material reference",
+        "Seg 0 16-bay homography",
+        "Seg 11 2-bay schedule",
+        "Seg 10 & Seg 9 complete opening schedule",
+        "brick coursing & soldier belt",
+        "SE courtyard wall"
+      ],
+      "size_px": [
+        1200,
+        800
+      ]
+    },
+    {
+      "id": "WB00_JNSN1_ESE",
+      "type": "photo",
+      "title": "School of Nursing Facilities page JNSN1.jpg (ESE view of SE brick core and East main entrance)",
+      "url": "https://web.archive.org/web/20010613163044id_/http://www.nursing.purdue.edu:80/facilities/JNSN1.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival thumbnail retained for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "<= 2001-06-13 (Wayback capture timestamp)",
+      "bytes": 13791,
+      "sha256": "075360f9c7b17fa1d56f7f194cc6cbae3adb7d236b5ac5ebe7816c87f4f720cd",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
+      "shows": [
+        "Seg 9 (left): SE brick core end wall showing 1 upper window on left, 3 lower slit windows, and projecting brick courtyard enclosure",
+        "Seg 8 & Seg 7 (right): step-in from SE brick core to cantilevered white precast 2nd-floor East entrance facade (Seg 7) with vertical precast fins and recessed upper windows over deeply recessed 1st-floor East entrance loggia (JNSN2) and foreground brick/concrete stair cheek wall"
+      ],
+      "viewpoint": "East service turnaround / walk SE of Seg 9/Seg 7, local approx (-126.0, 196.0, 1.6 m), heading ~308 deg (WNW)",
+      "limitations": "Low resolution (225x138 px) archival web graphic; evergreen tree partially overlaps Seg 7 right corner V7.",
+      "used_for": [
+        "East entrance (Seg 7) overhang & loggia verification",
+        "Seg 9 historical consistency check"
+      ],
+      "size_px": [
+        225,
+        138
+      ]
+    },
+    {
+      "id": "WB01_WSW",
+      "type": "photo",
+      "title": "School of Nursing About page johnson.jpg (WSW oblique of West entrance plaza, NW brick core, and SW long wall)",
+      "url": "https://web.archive.org/web/20060116152208id_/http://www.nursing.purdue.edu:80/abouttheschool/johnson.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival thumbnail retained for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "<= 2006-01-16 (Wayback capture timestamp; late summer/early autumn foliage)",
+      "bytes": 27102,
+      "sha256": "8c986aa6381ac0fe5c7f782bded8a3111013073ad123e5944c84d646643cc88f",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_abouttheschool_johnson_wsw.jpg",
+      "shows": [
+        "Seg 3 & Seg 2 (far left): higher dark red-brown NW brick core rising above the white precast 2nd-floor parapet",
+        "Seg 1 (left-center, 7.90 m): white precast 2nd-floor flank with 5 vertical fins framing 4 recessed windows cantilevered over the deep West entrance loggia (JNSN1) and freestanding square red-brick corner column at V1",
+        "Seg 0 (center-right): white precast 2nd-floor finned box over recessed dark red-brick 1st floor; curved precast concrete plaza benches and Acorn pedestrian lamps in West corner plaza"
+      ],
+      "viewpoint": "Walkway WSW of West corner V1 toward Psychological Sciences (PRCE), local approx (-198.0, 224.0, 1.6 m), heading ~82 deg (E)",
+      "limitations": "300x225 px web resolution; tree canopy covers upper half of Seg 3 NW face.",
+      "used_for": [
+        "Seg 1 4-bay schedule",
+        "West entrance plaza & curved benches",
+        "NW brick core step-up verification"
+      ],
+      "size_px": [
+        300,
+        225
+      ]
+    },
+    {
+      "id": "WB02_SW_OBLIQUE",
+      "type": "photo",
+      "title": "Center for Nursing Education johnsonhall.jpg (WSW closer oblique along SW facade and L1 slit windows)",
+      "url": "https://web.archive.org/web/20060814040251id_/http://www.nursing.purdue.edu:80/centersandclinics/cne/johnsonhall.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival thumbnail retained for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "<= 2006-08-14 (Wayback capture timestamp)",
+      "bytes": 26750,
+      "sha256": "81c25da8919a0758d6045d5bfda9fcc758d18494f2aea59ecfff8a40151e640f",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
+      "shows": [
+        "Seg 0 (SW long face): clear raking view of white precast vertical fins, recessed 1st-floor red-brick wall stepping out behind Bay 2/3, and 1st-floor vertical slit-window groups behind pedestrian walkway and curved concrete bench"
+      ],
+      "viewpoint": "West plaza walk SW of V1, local approx (-188.0, 220.0, 1.6 m), heading ~105 deg (ESE)",
+      "limitations": "250x275 px web resolution; foliage screens NW corner left of V1.",
+      "used_for": [
+        "Seg 0 L1 brick step-out & slit windows",
+        "precast fin projection & bevel profile"
+      ],
+      "size_px": [
+        250,
+        275
+      ]
+    },
+    {
+      "id": "WB03_W_CORNER",
+      "type": "photo",
+      "title": "School of Nursing About Us johnson-with-people.jpg (close-up of West corner V1 column, precast panels, and loggia)",
+      "url": "https://web.archive.org/web/20100609194446id_/http://www.nursing.purdue.edu/aboutus/johnson-with-people.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival photo retained for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "<= 2010-06-09 (Wayback capture timestamp)",
+      "bytes": 59409,
+      "sha256": "e1040ff28f6c342aad32fe8c61835bfbf37a035c3e0ed72dfc69a0c4531c4fe4",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2010_aboutus_johnson_with_people_w_close.jpg",
+      "shows": [
+        "West corner V1 close-up: freestanding ~0.65x0.65 m square red-brick column supporting cantilevered white exposed-aggregate precast corner pier (0.55 m wide on both Seg 1 and Seg 0)",
+        "Precast panel articulation: vertical centerline joint down each 0.18 m fin (adjacent 1.764 m channel panels meeting at half-fins), 45-deg beveled undercut at fin bottoms (~0.15 m above soffit), flush upper fascia above window heads, dark-bronze window frames",
+        "West entrance loggia (Seg 1 L1): flat light-toned soffit and deep (~3.2 m) shadowed brick recess leading to JNSN1 entrance doors"
+      ],
+      "viewpoint": "Walkway SW of West corner V1, local approx (-187.5, 222.5, 1.55 m), heading ~75 deg (ENE)",
+      "limitations": "320x512 px portrait crop covering Bays 1-5 of Seg 0 and corner of Seg 1.",
+      "used_for": [
+        "precast panel & fin bevel geometry",
+        "V1 square brick corner column",
+        "West entrance loggia depth & soffit"
+      ],
+      "size_px": [
+        320,
+        512
+      ]
+    },
+    {
+      "id": "WB07_NCFH_MAP",
+      "type": "map",
+      "title": "Nursing Center for Family Health annotated aerial map ('Enter here' at West corner V1)",
+      "url": "https://web.archive.org/web/20100609221139id_/http://www.nursing.purdue.edu/centersandclinics/ncfh/parkingmap.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival visitor map for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "<= 2010-06-09",
+      "bytes": 99318,
+      "sha256": "2ff9b5d410185da0e77b39d561b3935601676811f845f12f0bac65c3df3b8a2b",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2010_ncfh_parkingmap_aerial.jpg",
+      "shows": [
+        "Official School of Nursing visitor aerial annotating 'Johnson Hall of Nursing' and pointing 'Enter here' directly to the West corner recessed loggia (V1 / Seg 1, ADA entry JNSN1) off N. University St"
+      ],
+      "viewpoint": "North-up annotated campus orthophoto crop covering N. University St, RHPH, HSSE/PRCE, and JNSN",
+      "limitations": "Annotated visitor map, not a high-resolution facade photo.",
+      "used_for": [
+        "West main public/clinic entrance confirmation (JNSN1)"
+      ],
+      "size_px": [
+        600,
+        400
+      ]
+    },
+    {
+      "id": "WB09_LOBBY_SIGN",
+      "type": "photo",
+      "title": "Homecoming 2009 IMG_8634.jpg interior lobby welcome sign (corroborating floor/room program)",
+      "url": "https://web.archive.org/web/20100612062840id_/http://www.nursing.purdue.edu/features/2009-10-03.Homecoming/IMG_8634.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive Wayback Machine)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival thumbnail retained for research audit",
+      "retrieved": "2026-12-08",
+      "capture_date": "2009-10-03",
+      "bytes": 19956,
+      "sha256": "a104d009541203cdc5e68b2055ef044c167cf078e5b94e11a7c998484159315f",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2009_hc09_8634_lobby_directory.jpg",
+      "shows": [
+        "Interior lobby directory sign: 'WELCOME TO Johnson Hall of Nursing \u2014 Center for Nursing Education Room 108 -> / <- Nursing Center for Family Health B88 / Simulation Lab Room B12', set against interior red-brick lobby walls and stair"
+      ],
+      "viewpoint": "Interior 1st-floor lobby (corroborating evidence only; mode is exterior_only)",
+      "limitations": "Interior view only; used solely to verify B-prefix basement / 100-prefix 1st-floor room numbering.",
+      "used_for": [
+        "corroborating floor numbering (Basement + L1 + L2)"
+      ],
+      "size_px": [
+        320,
+        213
+      ]
+    },
+    {
+      "id": "EA2613_SSE_AERIAL",
+      "type": "aerial_oblique",
+      "title": "Purdue Campus Aerial Photographs PPBUC2372 (pbuildings/2613, 2007-10-30 SSE elevated aerial + 1:1 JNSN inset)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2613",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Dave Umberger, Purdue News Service",
+      "license": "Copyright Purdue University Archives and Special Collections; downscaled 1600px reference + native JNSN crop",
+      "retrieved": "2026-12-08",
+      "capture_date": "2007-10-30",
+      "bytes": 692756,
+      "sha256": "ecd61a1ffd95625535690591dab2351067b825454102fd537a42e9ad61306ea5",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/earchives_2613_2007_sse_aerial.jpg",
+      "shows": [
+        "Unobstructed elevated SSE view of JNSN behind Pharmacy (RHPH) and Mechanical Engineering: Seg 7 (SE-East entrance flank) clearly exposes 4 dark upper windows framed by 5 vertical precast fins above the recessed East entrance and exterior stair/areaway",
+        "Seg 9 & Seg 10 (SE brick core): full-height red-brick massing stepping ~0.40 m above white precast parapet, single upper window near V10 on Seg 9 and Seg 10, sunken courtyard wall",
+        "Seg 11 & Seg 0 (SW precast box): white precast 2nd floor, flat light-grey membrane roof with central-SE mechanical curb unit"
+      ],
+      "viewpoint": "Helicopter/aircraft SSE of Life Science/Mechanical Engineering looking NNW (~330 deg), pitch ~-25 deg",
+      "limitations": "JNSN occupies a ~260x165 px background region in the 2400x1506 master scan; clear enough to count all 4 upper windows on Seg 7.",
+      "used_for": [
+        "Seg 7 4-bay upper window count",
+        "SE core vs precast parapet step",
+        "roof membrane & RTU context"
+      ],
+      "size_px": [
+        1600,
+        1400
+      ]
+    },
+    {
+      "id": "EA2617_SSW_AERIAL",
+      "type": "aerial_oblique",
+      "title": "Purdue Campus Aerial Photographs PPBUC2376 (pbuildings/2617, 2007-10-30 SSW elevated aerial + 1:1 JNSN inset)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2617",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "author": "Dave Umberger, Purdue News Service",
+      "license": "Copyright Purdue University Archives and Special Collections; downscaled 1600px reference + native JNSN crop",
+      "retrieved": "2026-12-08",
+      "capture_date": "2007-10-30",
+      "bytes": 725466,
+      "sha256": "fcede2e14706db803bf3dd936c9de4a82f6acd5b8eb8a1339cc38fe9a32cd692",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/earchives_2617_2007_ssw_aerial.jpg",
+      "shows": [
+        "Elevated SSW oblique across Armory and Heine Pharmacy showing full 29.3 m Seg 0 SW precast facade with continuous dark upper window band, SE brick core (Seg 10 & Seg 9), Seg 7 East precast wing, and flat light-grey roof"
+      ],
+      "viewpoint": "Aircraft SSW of Armory looking NNE (~30 deg), pitch ~-28 deg",
+      "limitations": "Medium-distance campus aerial; lower 1st floor on Seg 0 partially screened by N. University St trees.",
+      "used_for": [
+        "overall massing & campus context",
+        "Seg 0 + Seg 10 + Seg 9 + Seg 7 simultaneous check"
+      ],
+      "size_px": [
+        1600,
+        1398
+      ]
+    },
+    {
+      "id": "ORTHO13_NE",
+      "type": "orthophoto",
+      "title": "Indiana 2013 3-inch Tippecanoe County Leaf-Off Orthophoto (NE off-nadir camera lean exposing Seg 6, Seg 4, Seg 5, Seg 7)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana / Tippecanoe County",
+      "license": "Public domain / IndianaMap open state geospatial imagery",
+      "retrieved": "2026-12-08",
+      "capture_date": "Spring 2013 (leaf-off)",
+      "bytes": 353818,
+      "sha256": "8af46708ef810d57bdc7e50ca5d3a9dc765652f07b0b4e74f4590c9c77514fe2",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2013_ortho_3in_ne_lean.jpg",
+      "shows": [
+        "Seg 6 (NE long wall, 29.38 m): off-nadir NE camera lean directly exposes the entire NE precast facade, resolving all 17 bright vertical precast fins (F1..F17) and 16 dark recessed window bays, proving exact 16-bay bilateral symmetry with Seg 0",
+        "Seg 4 (NW brick core NE cheek, 5.54 m): exposes 1 upper 2nd-floor recessed window (~1.5 m from V4, matching rotational twin Seg 10) and full-height brick cheek parapet returning ~2.4 m onto roof",
+        "Seg 5 (NW-north return, 3.38 m): shows precast parapet/corner pier at V6 and rectangular sunken concrete basement stairwell/areaway (~3.2 x 2.2 m) in front of Seg 5",
+        "Seg 7 & Seg 8 (SE-east entrance): clearly resolves exterior sunken basement stairwell (~4.4 x 2.6 m) outside NE half of Seg 7 and concrete ADA entrance apron outside SW half of Seg 7",
+        "Roof & SE courtyard: 6 symmetrically placed internal roof drains in 2x3 grid, SE-central curb-mounted RTU + round exhaust dome + vent stacks, and 5.2 x 3.2 m sunken SE brick courtyard on Seg 9"
+      ],
+      "viewpoint": "Near-overhead aerial with ~10-14 deg camera lean from ENE/NE (~3.9 cm/px ground sample distance)",
+      "limitations": "Faces tilting SW/NW (Seg 0, Seg 2, Seg 3) are occluded by roof edge; recessed L1 wall of Seg 6 lies in deep overhang shadow.",
+      "used_for": [
+        "Seg 6 17-fin / 16-bay proof",
+        "Seg 4 upper window",
+        "Seg 5 & Seg 7 sunken stairwells",
+        "roof drains & mechanical plant"
+      ],
+      "size_px": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "id": "ORTHO23_SSW",
+      "type": "orthophoto",
+      "title": "Indiana 2023 3-inch Tippecanoe County Leaf-Off Orthophoto / Esri World Imagery (proving 2023+ standing status & SSW faces)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana",
+      "license": "Public domain / IndianaMap open state geospatial imagery",
+      "retrieved": "2026-12-08",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "bytes": 183942,
+      "sha256": "f36356d6caae1639bfa138069b06e021c1233fbc86afc6cd096212d85e5bbfb5",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2023_ortho_3in_ssw_lean.jpg",
+      "shows": [
+        "Proves legacy JNSN at 502 N. University St is intact and standing in 2023 (and matches live Esri World Imagery z20 tiles)",
+        "SSW off-nadir lean exposes Seg 0 (17 precast fins / 16 bays), Seg 11, Seg 10, Seg 9 + sunken courtyard wall, Seg 2 (NW brick core SW cheek), both NW and SE U-shaped raised brick core parapets returning ~2.4 m onto roof, and rooftop RTU/dome"
+      ],
+      "viewpoint": "Near-overhead aerial with ~8-12 deg camera lean from SSW (~3.9 cm/px ground sample distance)",
+      "limitations": "Seg 3 (NW end wall) and Seg 6 (NE long wall) tilt away from camera.",
+      "used_for": [
+        "standing lifecycle verification",
+        "Seg 0/2/9/10/11 parapet & wall alignment",
+        "roof membrane colour & equipment"
+      ],
+      "size_px": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "id": "ORTHO05_W",
+      "type": "orthophoto",
+      "title": "Indiana 2005 6-inch Leaf-Off Orthophoto (West camera lean showing Seg 0, Seg 1, Seg 2, and former CA3 context)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author": "State of Indiana",
+      "license": "Public domain / IndianaMap open state geospatial imagery",
+      "retrieved": "2026-12-08",
+      "capture_date": "Spring 2005 (leaf-off)",
+      "bytes": 306044,
+      "sha256": "1d37b555fb7f7254e664ca3c6eee1ed6efb97abd1f076a95684d52ac10985aab",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2005_ortho_6in_w_lean.jpg",
+      "shows": [
+        "West off-nadir lean exposes Seg 1 (West precast entrance flank) and Seg 0 simultaneously, plus curved West plaza benches and pre-demolition CA3 annex formerly NE of JNSN"
+      ],
+      "viewpoint": "Near-overhead aerial with ~10 deg camera lean from WSW/W (~15 cm/px ground sample distance)",
+      "limitations": "Lower spatial resolution (6-inch GSD) than 2013/2023 3-inch flights.",
+      "used_for": [
+        "historical consistency of roof & West plaza",
+        "Seg 1 overhang alignment"
+      ],
+      "size_px": [
+        1400,
+        1400
+      ]
+    },
+    {
+      "id": "OEP_BEP_2026",
+      "type": "official_document",
+      "title": "Purdue Office of Emergency Preparedness \u2014 Helen R. Johnson Hall of Nursing (JNSN) Building Emergency Plan (Rev. 03/23/2026)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/jnsn/",
+      "provider": "Purdue University Administrative Operations / Office of Emergency Preparedness",
+      "author": "Purdue Office of Emergency Preparedness / School of Nursing",
+      "license": "Copyright Purdue University; HTML snapshot retained for lifecycle and floor-level verification",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-03-23 (Revision Date in document table)",
+      "bytes": 113801,
+      "sha256": "c6ab81300a5593653b3b084e2ba7c9f2fe3e3a04e77521f3839bf93d8778be20",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purdue_oep_bep_jnsn_2026.html",
+      "shows": [
+        "Proves JNSN at 502 N. University St remains an active, occupied campus building as of March 23, 2026 (resolving the 2026-10-30 demolition question)",
+        "Explicitly defines JNSN's 3 levels as: Basement (below grade; 'Rooms on the west side of the basement have no windows': B21, B26, B28, B29, B31, B33, B35, B37, B39, B56, B58, B60, B62, B64, B66-B73, B78), 1st Floor (rooms 105-190), and 2nd Floor (rooms 201-290)"
+      ],
+      "viewpoint": "Not applicable (text record)",
+      "limitations": "Does not include CAD floorplan graphics on the public HTML page.",
+      "used_for": [
+        "2026 active standing status proof",
+        "2-above-grade + 1-basement story structure"
+      ]
+    },
+    {
+      "id": "GIS_ADA_2026",
+      "type": "gis_vector",
+      "title": "Purdue Campus Map BldgAccessibleEntry_view FeatureServer records for JNSN (JNSN1, JNSN2, JNSN3)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0/query?where=BLDG_ABBR%3D%27JNSN%27&outFields=*&outSR=4326&f=pjson",
+      "provider": "Purdue University GIS / Campus Facilities",
+      "author": "Purdue University",
+      "license": "Institutional public GIS service",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-12-08 (live query)",
+      "bytes": 1262,
+      "sha256": "272fdb8b2ff636af55779c802abe3cf2fd971d9ae4ee3b77745940cb5e263c62",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purdue_gis_ada_entries_jnsn_2026.json",
+      "shows": [
+        "Exact georeferenced coordinates of JNSN's 3 accessible doorways: JNSN1 at (-167.86, 228.74) inside West recessed loggia behind Seg 1; JNSN2 at (-142.23, 217.38) inside East recessed loggia behind Seg 7; JNSN3 at (-144.91, 208.67) at SE sunken courtyard/lower entry on Seg 9"
+      ],
+      "viewpoint": "EPSG:4326 point features transformed to campus local metres",
+      "limitations": "Map point symbols (~1-2 m interior placement behind outer overhang drip line).",
+      "used_for": [
+        "exact entrance doorway locations (JNSN1, JNSN2, JNSN3)"
+      ]
+    },
+    {
+      "id": "DERIVED_16BAY",
+      "type": "derived_analysis",
+      "title": "Photogrammetric 1D homography on Seg 0 (LOCALIST_SSW) + direct ortho fin count on Seg 6 (ORTHO13_NE)",
+      "url": "derived from LOCALIST_SSW and ORTHO13_NE",
+      "provider": "Second-pass research verification script (shadow_boost_and_camera_fit.py)",
+      "author": "Antigravity second-pass research",
+      "license": "Derived diagnostic overlay from cited sources",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "bytes": 300341,
+      "sha256": "ac9672c334c3cb3512eae9727596b8e822043d2d2406cf268ce4728dca76a070",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/evidence_16bay_verification.jpg",
+      "shows": [
+        "Top: 1D projective homography x(u)=(a*u+b)/(c*u+1) fitted to 3 unobstructed precast fins on Seg 0 (u in [0, 29.318 m], 0.55 m corner piers, 1.7636 m pitch) predicts V0 at x=626.1 px (observed 626.0 px) and aligns with all visible fins 1..17",
+        "Bottom: Direct tick-mark count of F1..F17 along Seg 6 in 2013 3-inch NE-lean orthophoto, confirming 17 fins / 16 windows on both 29.35 m long walls"
+      ],
+      "viewpoint": "Composite verification sheet",
+      "limitations": "Derived overlay; refer to clean localist_jnsn_ssw_1200x800.jpg and indiana_2013_ortho_3in_ne_lean.jpg for unannotated pixels.",
+      "used_for": [
+        "16-bay long-wall proof"
+      ],
+      "size_px": [
+        1120,
+        1140
+      ]
+    },
+    {
+      "id": "DERIVED_LIDAR_FID218",
+      "type": "derived_analysis",
+      "title": "FID 218 V0..V11 vertex/segment overlay on 2013 ortho + 2018 3DEP LiDAR elevation heightmap",
+      "url": "derived from ORTHO13_NE, GIS_FID218, and LIDAR18",
+      "provider": "Second-pass research verification script (verify_bay_counts_and_lidar.py)",
+      "author": "Antigravity second-pass research",
+      "license": "Derived diagnostic overlay from cited sources",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "bytes": 429081,
+      "sha256": "f29a2ccf831bedfb4c7924f20e48b513302419233f3aaa21b4796a706dcea82a",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/evidence_lidar_fid218_roof_parapets.jpg",
+      "shows": [
+        "Left: V0..V11 vertices and Seg 0..11 indices overlaid on 2013 3-inch ortho",
+        "Right: 0.5 m gridded max-Z heightmap from in2018_29951885_12.copc.laz above 189.851 m NAVD88 local grade: green = 8.14 m main roof membrane, red perimeter = 8.55 m precast parapet and 8.95 m NW/SE brick core parapets plus 8.82-9.15 m SE-central rooftop RTU/exhaust fan, yellow = ~1.85 m SE courtyard wall & parked vehicles"
+      ],
+      "viewpoint": "North-up local plan frame",
+      "limitations": "0.5 m bin resolution; see README.md Section 3 for exact unbinned point quantiles per segment.",
+      "used_for": [
+        "vertex/segment indexing V0..V11",
+        "stepped parapet & roof heights"
+      ],
+      "size_px": [
+        1600,
+        840
+      ]
+    },
+    {
+      "id": "DERIVED_SHADOW_L1",
+      "type": "derived_analysis",
+      "title": "Gamma-lifted shadow inspection sheet for recessed 1st-floor walls and West/East entrance loggias",
+      "url": "derived from LOCALIST_SSW, WB00_JNSN1_ESE, WB01_WSW, WB02_SW_OBLIQUE, WB03_W_CORNER",
+      "provider": "Second-pass research verification script (shadow_boost_and_camera_fit.py)",
+      "author": "Antigravity second-pass research",
+      "license": "Derived diagnostic shadow-lifted sheet; do NOT use for material colour targets",
+      "retrieved": "2026-12-08",
+      "capture_date": "2026-12-08",
+      "bytes": 527332,
+      "sha256": "93c33ac866121295f68a63adee1c280f66b34f241bd790aa59c5aa8e19e64bc6",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/evidence_shadow_zooms_l1_entries.jpg",
+      "shows": [
+        "Resolves recessed 1st-floor red-brick walls, grouped vertical slit windows on Seg 0/Seg 9/Seg 10, square red-brick corner column at V1, and West/East covered loggias"
+      ],
+      "viewpoint": "Composite shadow-lifted inspection sheet",
+      "limitations": "Gamma 0.35-0.40 tone-mapped for geometry reading only; never sample colours from this sheet.",
+      "used_for": [
+        "L1 slit window schedule",
+        "V1 corner column & loggia geometry"
+      ],
+      "size_px": [
+        1600,
+        1600
+      ]
+    },
+    {
+      "id": "GIS_FID218",
+      "type": "gis_vector",
+      "title": "Purdue BuildingShapesZip4 FeatureServer FID 218 polygon ring (Helen R. Johnson Hall of Nursing)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D218&outFields=%2A&returnGeometry=true&outSR=4326&f=pjson",
+      "provider": "Purdue University GIS",
+      "retrieved": "2026-10-22 / re-verified 2026-12-08",
+      "sha256": "f81105445e336fc97c0cbfe49cda7267911e25f7b6c1550123e2a3eac094860a",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/purdue_building_shapes_fid218_jnsn.json",
+      "shows": [
+        "12-vertex stepped footprint V0..V11 (area 984.01 m2, bounds 42.40 x 42.72 m)"
+      ],
+      "used_for": [
+        "authoritative outer 2nd-floor precast & brick-core plan ring"
+      ]
+    },
+    {
+      "id": "OSM_117146488",
+      "type": "gis_vector",
+      "title": "OpenStreetMap way 117146488 (Johnson Hall of Nursing, 502 N. University St)",
+      "url": "https://api.openstreetmap.org/api/0.6/way/117146488/full",
+      "provider": "OpenStreetMap contributors",
+      "retrieved": "2026-10-26",
+      "sha256": "5ac8ae00ca06a7bbf3b64eb45ef47f5880dcd1a46c6834aa90d94ef346477751",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/osm_way_117146488.xml",
+      "shows": [
+        "16-vertex independent footprint including the 4.42 x 2.62 m exterior basement stairwell projection on Seg 7"
+      ],
+      "used_for": [
+        "independent footprint & Seg 7 exterior stairwell cross-check"
+      ]
+    },
+    {
+      "id": "LIDAR18",
+      "type": "lidar",
+      "title": "Indiana 2018 3DEP QL2 LiDAR COPC tile in2018_29951885_12.copc.laz",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951885_12.copc.laz",
+      "provider": "Indiana GIO / USGS 3DEP / Purdue GDSL",
+      "retrieved": "2026-10-30",
+      "sha256": "bf86ba1431c8a568b536a3993475390a004bddd6896cbb4652e8c2b42b503257",
+      "local_path": "research/second_pass/buildings/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/in2018_29951885_12.copc.laz",
+      "shows": [
+        "Local ground median 189.851 m NAVD88 (622.87 ftUS), main roof membrane 8.135 m, precast parapet 8.55 m, NW/SE brick core parapets 8.95 m, RTU 8.82-9.15 m, SE courtyard wall 1.85 m, Seg 7 basement stair bottom -4.02 m"
+      ],
+      "used_for": [
+        "all primary vertical height datums"
+      ]
+    },
+    {
+      "id": "ORTHO18_NADIR",
+      "type": "orthophoto",
+      "title": "Indiana 2018 Tippecanoe County Orthophoto crop",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office",
+      "retrieved": "2026-10-26",
+      "sha256": "cfa95b078bc1b12c3186bfa6397e5678b0a1674b739d0e2f003fa0bcd71500a4",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/indiana_2018_ortho_jnsn_bbox.jpg",
+      "shows": [
+        "Near-nadir plan check of roof membrane, 6 roof drains, NW/SE brick core parapet walls, and rooftop RTU"
+      ],
+      "used_for": [
+        "near-nadir roof plan geometry"
+      ]
+    },
+    {
+      "id": "HIST_DB_58",
+      "type": "official_document",
+      "title": "Purdue Campus Facilities and Buildings Historic Database ID 58 (Helen R. Johnson Hall of Nursing)",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/58",
+      "provider": "Purdue University Libraries, Archives and Special Collections",
+      "retrieved": "2026-10-26",
+      "sha256": "c1566057372e9363c338bc1a449d49f2ef71e6b63ef075c86c556195278a6afc",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/purdue_historic_building_record_jnsn.html",
+      "shows": [
+        "Architect: Scholer Corporation; Built: 1975-1977; Dedicated/renamed: 1990; Gross area: 30,503 sq ft; Material: Brick"
+      ],
+      "used_for": [
+        "architect, dates, gross floor area"
+      ]
+    },
+    {
+      "id": "GSV07_WSW",
+      "type": "street_level_metadata",
+      "title": "Google Street View pano A9uia6rcKZF_CDi5NSntjQ (September 2007, 502 N. University St)",
+      "url": "https://www.google.com/maps/@40.4292381,-86.9159019,192a,30y,110.44h,90t",
+      "provider": "Google Maps Street View (metadata reference only; no image redistributed)",
+      "retrieved": "2026-10-26",
+      "local_path": null,
+      "shows": [
+        "Corroborating September 2007 WSW street view from (-186.8, 204.0) looking ESE across N. University St toward Seg 0"
+      ],
+      "used_for": [
+        "corroborating view only"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "objectIdFieldName": "FID",
+  "uniqueIdField": {
+    "name": "FID",
+    "isSystemMaintained": true
+  },
+  "globalIdFieldName": "",
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 4326,
+    "latestWkid": 4326
+  },
+  "fields": [
+    {
+      "name": "FID",
+      "type": "esriFieldTypeOID",
+      "alias": "FID",
+      "sqlType": "sqlTypeInteger",
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Join_",
+      "type": "esriFieldTypeString",
+      "alias": "Join_",
+      "sqlType": "sqlTypeNVarchar",
+      "length": 50,
+      "domain": null,
+      "defaultValue": null
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "FID": 23,
+        "Join_": "JNSN3"
+      },
+      "geometry": {
+        "x": -86.91540863365387,
+        "y": 40.42927925733911
+      }
+    },
+    {
+      "attributes": {
+        "FID": 21,
+        "Join_": "JNSN1"
+      },
+      "geometry": {
+        "x": -86.91567926578574,
+        "y": 40.42945993372084
+      }
+    },
+    {
+      "attributes": {
+        "FID": 22,
+        "Join_": "JNSN2"
+      },
+      "geometry": {
+        "x": -86.91537696772912,
+        "y": 40.429357658919116
+      }
+    }
+  ]
+}
