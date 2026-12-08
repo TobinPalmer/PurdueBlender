@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **45 / 232 buildings verified 10/10 (187 remaining).** Tobin: **45 / 116** (71 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **46 / 232 buildings verified 10/10 (186 remaining).** Tobin: **46 / 116** (70 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **45** | **71** | 38.8% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **46** | **70** | 39.7% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **45** | **187** | **19.4%** |
+| **All campus buildings** | **232** | **46** | **186** | **19.8%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -119,7 +119,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 82 | [Biochemistry Building](modular/buildings/biochemistry_building.blend) | Rossen | Remaining |
 | 83 | [Alpha Gamma Rho](modular/buildings/massing_house_301841253_f0b3be3.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841253_f0b3be3/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841253_f0b3be3/) |
 | 84 | [Bechtel Innovation Design Center](modular/buildings/bechtel_innovation_design_center_bidc.blend) | Rossen | Remaining |
-| 85 | [Phi Mu](modular/buildings/massing_house_301836574_fff1661.blend) | Tobin | In progress |
+| 85 | [Phi Mu](modular/buildings/massing_house_301836574_fff1661.blend) | Tobin | **[10.0/10 (r03)](audit/massing_house_301836574_fff1661/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_house_301836574_fff1661/) |
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Rossen | Remaining |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | **[10.0/10 (r02)](audit/massing_islamic_societyof_greater_lafayette_0130012/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_islamic_societyof_greater_lafayette_0130012/) |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Rossen | Remaining |
@@ -145,7 +145,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 108 | [Pi Kappa Alpha (Pike)](modular/buildings/massing_house_301841252_e4f8f05.blend) | Rossen | Remaining |
 | 109 | [FarmHouse Fraternity, Purdue Chapter](modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend) | Tobin | In progress |
 | 110 | [Winifred Parker Hall](modular/buildings/winifred_parker_hall.blend) | Rossen | Remaining |
-| 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | Remaining |
+| 111 | [Lyles-Porter Hall](modular/buildings/lyles_porter_hall.blend) | Tobin | In progress |
 | 112 | [Sigma Phi Epsilon](modular/buildings/massing_house_301841250_d63b09a.blend) | Rossen | Remaining |
 | 113 | [Ernest C. Young Hall (YONG)](modular/buildings/massing_young_hall_yong_cae1b95.blend) | Tobin | Remaining |
 | 114 | [Dauch Alumni Center](modular/buildings/dauch_alumni_center.blend) | Rossen | Remaining |

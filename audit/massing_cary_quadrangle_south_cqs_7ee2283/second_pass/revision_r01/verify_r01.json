@@ -1,0 +1,58 @@
+{
+  "asset_id": "massing_cary_quadrangle_south_cqs_7ee2283",
+  "sha256": "5d3a31f4e2d7160de59d924fd1324a9d0f2af50796ae4c52c5d5af650adc8f3e",
+  "scene_name": "Building_massing_cary_quadrangle_south_cqs_7ee2283",
+  "collection_name": "Asset_massing_cary_quadrangle_south_cqs_7ee2283",
+  "root_name": "AssetRoot_massing_cary_quadrangle_south_cqs_7ee2283",
+  "total_objects": 141,
+  "mesh_count": 15,
+  "vertex_count": 315640,
+  "face_count": 231895,
+  "light_count": 125,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "camera_objects": [],
+  "material_count": 64,
+  "packed_images": [
+    "CQS_Art_Campus_Tex",
+    "CQS_Art_Towers_Tex",
+    "CQS_Crest_Stone_Tex",
+    "CQS_KS_Menu_Tex",
+    "CQS_Lobby_Plaque_Tex",
+    "CQS_Rug_Medallion_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "world_bounds_min": [
+    -447.5782,
+    477.2347,
+    0.0
+  ],
+  "world_bounds_max": [
+    -277.6829,
+    525.7931,
+    22.1
+  ],
+  "world_size_m": [
+    169.895,
+    48.558,
+    22.1
+  ],
+  "bounds_delta_min": [
+    0.045,
+    -0.067,
+    0.0
+  ],
+  "bounds_delta_max": [
+    -0.122,
+    0.329,
+    -0.025
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "glazing_panes_audited": 459,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
