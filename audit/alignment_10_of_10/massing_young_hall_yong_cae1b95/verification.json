@@ -1,0 +1,28 @@
+{
+  "building_id": "massing_young_hall_yong_cae1b95",
+  "rank": 113,
+  "verifier": "verifier-2",
+  "asset_sha256": "0db598de892ac2d99bb85012c5f469e8f1d743094e27eaffcd6cd64f3aa3c26f",
+  "passed": true,
+  "xy_error_m": 0.0,
+  "rotation_err_deg": -0.01,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED 566.76m world-origin displacement (was piled on WALC at 0,0): translated world-space .blend to live Purdue GIS (YONG, 155 S Grant St) & Esri z20 aerial; fresh-open verified world bounds X=[241.63,274.35], Y=[-564.60,-442.44], Z=[0.0,34.7], 0.000m center err (p90 0.059m), rot -0.01 deg OBB (-0.48 deg edge), flush Z=0.00m, Grant St bike lane 4.74m & walls >=1.01m asphalt clear (East 5-barrel porte-cochere spans drop-off drive per aerial), neighbors clear (Krannert 4.3m, Rawls 6.6m, Hawkins 40.6m).",
+  "findings": {
+    "critical_fix_verification": "Independently fresh-opened modular/buildings/massing_young_hall_yong_cae1b95.blend (SHA-256 0db598de892ac2d99bb85012c5f469e8f1d743094e27eaffcd6cd64f3aa3c26f) in Blender 5.3: ALL meshes in Asset_massing_young_hall_yong_cae1b95 evaluate cleanly to X=[241.6257, 274.3457], Y=[-564.5966, -442.4366], Z=[0.0, 34.7] — zero geometry remaining near campus origin (0,0)! Matches live Purdue GIS BLDG_ABBR='YONG' (155 S Grant Street, X=[241.6241, 274.3473], Y=[-564.6024, -442.4308]) within 0.0000m bbox center error (5.8mm max edge diff).",
+    "independent_gis_check": {
+      "bldg_abbr": "YONG",
+      "address": "155 S Grant Street",
+      "gis_bbox_x": [241.6241, 274.3473],
+      "gis_bbox_y": [-564.6024, -442.4308],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.059,
+      "wall_slice_p95_dist_to_gis_m": 0.202,
+      "heading_obb_delta_deg": -0.01
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms limestone piers, brick walls, 5-barrel porte-cochere columns, and planter walls sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps at true 155 S Grant St site: independent campus_site.blend wall-slice check gives asphalt >=1.005m, curb >=0.825m, Grant St bike lane >=4.74m (East 5-barrel porte-cochere canopy intentionally spans Grant St semicircular drop-off drive per Esri aerial). Neighbors Krannert (4.31m), Rawls (6.58m), Wood St Garage (19.8m), and Hawkins (40.6m) cleanly clear. MASTER ACTION for @integrator: fresh-open verify purdue_campus_master.blend, refresh manifest bounds_world_m to [[241.6257, 274.3457], [-564.5966, -442.4366], [0.0, 34.7]], and save master_fresh_open.png."
+  }
+}

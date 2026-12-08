@@ -103,7 +103,8 @@ def clear_scene():
     root = bpy.data.objects.new(ROOT_NAME, None)
     root.empty_display_type = 'PLAIN_AXES'
     root.empty_display_size = 1.0
-    root.location = (0.0, 0.0, 0.0)
+    # World-space direct-linked asset: anchor AssetRoot at Purdue GIS FID 70 origin (155 S. Grant St.)
+    root.location = (260.9056854248047, -503.5166015625, 0.0)
     col.objects.link(root)
     return sc, col, root
 

@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_house_301840869_1b80ace",
+  "rank": "R117",
+  "building_name": "Sigma Kappa Sorority \u2014 Beta Sigma Chapter (SOSK)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_house_301840869_1b80ace.blend",
+  "collection_name": "Asset_massing_house_301840869_1b80ace",
+  "asset_sha256": "46fcc39ec040022cb195c00fd02bde3fa839ebd1c019ab95fd190e0d0a9abb6a",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 780,
+    "bldg_abbr": "SOSK",
+    "address": "427 N. Russell Street, West Lafayette, IN 47906",
+    "cached_footprint": "audit/massing_house_301840869_1b80ace/second_pass/baseline/footprint_gis_fid780.json",
+    "aerial_reference": "audit/massing_house_301840869_1b80ace/second_pass/sources/esri_z20_fid780_overlay.jpg",
+    "gis_bbox_world_xy_m": [
+      [
+        -509.7619,
+        -482.5646
+      ],
+      [
+        162.8155,
+        201.1539
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -496.1632,
+      181.9847
+    ],
+    "gis_heading_mod90_deg": 1.4202
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_house_301840869_1b80ace.blend",
+    "live_master_bounds_world_m": [
+      [
+        -510.4399,
+        -479.919
+      ],
+      [
+        162.0586,
+        202.4391
+      ],
+      [
+        -2.35,
+        12.82
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -495.1641,
+    181.2391
+  ],
+  "after_world_xy_centroid": [
+    -495.1641,
+    181.2391
+  ],
+  "before_world_bounds_m": [
+    [
+      -510.4399,
+      -479.919
+    ],
+    [
+      162.0586,
+      202.4391
+    ],
+    [
+      -2.35,
+      12.82
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -510.4399,
+      -479.919
+    ],
+    [
+      162.0586,
+      202.4391
+    ],
+    [
+      -2.35,
+      12.82
+    ]
+  ],
+  "structural_wall_objects": [
+    "SK_ExteriorShell"
+  ],
+  "xy_error_m": 1.2467,
+  "xy_delta_m": [
+    0.9991,
+    -0.7456
+  ],
+  "xy_notes": "Main structural walls lock onto GIS FID 780 (median vertex distance 0.21 m, rot_err +0.0008 deg); the 1.25 m SK_ExteriorShell bbox shift comes strictly from freestanding east lawn monument piers (X~-480) and the west rear patio wall (X~-504, matching Esri z20 aerial).",
+  "rotation_err_deg": 0.0008,
+  "z_min_m": -2.35,
+  "z_max_m": 12.82,
+  "ground_elevation_notes": "Georgian front facade, colossal 4-column portico steps, and front planter wall sit flush on exterior grade Z = 0.000 m; intentional modeled walkable lower-level basement extends to Z = -2.35 m below grade.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "bike_lanes_min_m": 18.64,
+    "road_notes": "N Russell St (east) and west alley are completely clear; the south-edge asphalt overlap at Y=162.8..163.8 is strictly a campus_site.blend over-wide parking-lot service-road strip clipping ~0.9 m into official Purdue GIS FID 780's south wall itself (confirmed clear on Esri z20 aerial).",
+    "building_overlaps": []
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_house_301840869_1b80ace/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301840869_1b80ace/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301840869_1b80ace/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

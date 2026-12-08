@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "rank": 143,
+  "verifier": "verifier-1",
+  "asset_sha256": "5513834689498e8e501d197aacffc04e12d434da1758d8c477c36c58911a6abe",
+  "passed": true,
+  "xy_error_m": 0.193,
+  "rotation_err_deg": -0.036,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (CRTN, 270 S Russell St): verified against Purdue GIS FID 914 & Esri aerial (97.3% Z=2m walls <=0.30m, exterior shell err 0.193m, rot -0.04 deg at -0.97 deg), clean Z_min=0.000m flush, S Russell St >=7.66m clear, joins Land O'Lakes Center cleanly on south. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+    "mesh_object_count": 5,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -486.9272,
+        -386.8872
+      ],
+      [
+        -690.7889,
+        -650.8862
+      ],
+      [
+        0.0,
+        20.3
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 97.3,
+    "road_clearance_min_m": 7.66,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; Creighton Hall aligns cleanly to GIS FID 914 / Esri aerial and grounds flush at Z=0.0."
+  }
+}

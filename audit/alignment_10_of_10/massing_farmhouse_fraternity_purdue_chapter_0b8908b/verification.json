@@ -1,0 +1,33 @@
+{
+  "building_id": "massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "rank": 109,
+  "verifier": "verifier-2",
+  "asset_sha256": "77bb15b42274978de7e6763b14fdaca24aa8dfd63fd4fe74a02c0455a47ea1b6",
+  "passed": true,
+  "xy_error_m": 0.047,
+  "rotation_err_deg": -0.173,
+  "z_min_m": -3.25,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved: confirmed true site 1028 Mitch Daniels Blvd / 1028 W State St (FarmHouse 2016 rebuild, purduefarmhousefraternity.com + live OSM Way 301923755 + 6-in Indiana leaf-off ortho; old GIS FID 778 is demolished 1966 house). Center err 0.047m (live OSM vert med 0.049m / max 0.327m), rot -0.17 deg, SE porch/plinth/steps flush Z=0.00m (intentional walkable Basement B1 to Z=-3.25m), roads >=2.19m curb / 2.37m asphalt, zero neighbor overlaps. Linked in master; no fix needed.",
+  "findings": {
+    "location_proxy_verification": "Confirmed official address 1028 Mitch Daniels Blvd (formerly 1028 W State St), West Lafayette, IN 47906 via purduefarmhousefraternity.com, live OSM Way 301923755, and visual inspection of aerial_indiana_6in_osm_overlay.png (2016 rebuilt L-shaped fraternity house at NW corner Mitch Daniels Blvd & Russell St).",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+      "standalone_world_bounds_x": [-508.3884, -476.8402],
+      "standalone_world_bounds_y": [-339.0478, -299.7442],
+      "standalone_bounds_z": [-3.25, 16.36],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_osm_check": {
+      "osm_way_id": 301923755,
+      "osm_bbox_x": [-506.4974, -478.8237],
+      "osm_bbox_y": [-338.883, -299.8968],
+      "osm_verts_median_dist_to_wall_m": 0.049,
+      "osm_verts_max_dist_to_wall_m": 0.327
+    },
+    "ground_elevation_check": "Wrap-around SE porch, limestone plinth, entry steps, monument sign, and shrubs sit flush on Z=0.000m (ground_elevation_check.png); intentional walkable below-grade Basement B1 extends to Z=-3.25m.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=2.37m, curb >=2.19m; zero building overlaps."
+  }
+}

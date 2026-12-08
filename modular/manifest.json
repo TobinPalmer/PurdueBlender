@@ -19950,16 +19950,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -484.4724426269531,
-          -389.5445556640625
+          -486.9272,
+          -386.8872
         ],
         [
-          -690.8076171875,
-          -653.338134765625
+          -690.7889,
+          -650.8862
         ],
         [
           0.0,
-          12.119999885559082
+          20.3
         ]
       ],
       "exterior_bounds_world_m": [
@@ -23290,16 +23290,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -506.737396,
-          -476.337342
+          -508.3884,
+          -476.8402
         ],
         [
-          -342.082977,
-          -299.65683
+          -339.0478,
+          -299.7442
         ],
         [
-          -1.35,
-          19.23
+          -3.25,
+          16.36
         ]
       ],
       "exterior_bounds_world_m": [
@@ -87934,16 +87934,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -509.8826904296875,
-          -482.447021484375
+          -510.4399,
+          -479.919
         ],
         [
-          162.71551513671875,
-          206.1538848876953
+          162.0586,
+          202.4391
         ],
         [
-          0.0,
-          12.06563663482666
+          -2.35,
+          12.82
         ]
       ],
       "exterior_bounds_world_m": [
@@ -130968,16 +130968,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          441.600341796875,
-          456.3064880371094
+          441.1205,
+          457.9797
         ],
         [
-          -411.2921447753906,
-          -391.97119140625
+          -411.6749,
+          -389.5259
         ],
         [
           0.0,
-          16.0
+          5.6194
         ]
       ],
       "exterior_bounds_world_m": [
@@ -134143,16 +134143,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -179.8848114013672,
-          -124.10089111328125
+          -181.9044,
+          -121.7224
         ],
         [
-          -681.63623046875,
-          -614.798583984375
+          -681.878,
+          -611.2724
         ],
         [
           0.0,
-          16.399999618530273
+          20.92
         ]
       ],
       "exterior_bounds_world_m": [
@@ -139652,16 +139652,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          360.04644775390625,
-          418.2604675292969
+          360.0464,
+          418.2605
         ],
         [
-          710.6448974609375,
-          756.1934814453125
+          710.6449,
+          756.7435
         ],
         [
           0.0,
-          16.0
+          10.39
         ]
       ],
       "exterior_bounds_world_m": [
@@ -146283,16 +146283,16 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          243.38099670410156,
-          274.58282470703125
+          -19.28,
+          13.44
         ],
         [
-          -566.4705810546875,
-          -444.4264831542969
+          -61.08,
+          61.08
         ],
         [
           0.0,
-          31.699199676513672
+          34.7
         ]
       ],
       "exterior_bounds_world_m": [
@@ -166452,16 +166452,16 @@
       "object_count": 11,
       "bounds_world_m": [
         [
-          -303.5415885925293,
-          -211.8083923339844
+          -303.376,
+          -211.4094
         ],
         [
-          -751.0676300354004,
-          -681.8645012207031
+          -752.8124,
+          -682.6297
         ],
         [
-          -4.119999885559082,
-          15.87600040435791
+          0.0,
+          16.45
         ]
       ],
       "accuracy_status": "Finished at independent full-building grade 8.2/10; the saved marker matches the manifest origin with zero rotation and unit scale, and the shell area is within 0.118 percent of the raw Purdue GIS ring. Roof, basement, and interior layouts retain documented uncertainty in audit/lyles_porter_hall/evidence.json and audit/lyles_porter_hall/INDEPENDENT_REVIEW_round1.md",
@@ -176818,12 +176818,12 @@
           -748.683
         ],
         [
-          28.481947052001956,
-          172.7370015258789
+          28.4819,
+          172.737
         ],
         [
-          -5.00160026550293,
-          12.389999389648438
+          -5.0016,
+          12.39
         ]
       ],
       "accuracy_status": "independently graded 8.5/10; master placement and footprint correspondence verified; roof profile, truss sizing/layout, and total height remain unverified",

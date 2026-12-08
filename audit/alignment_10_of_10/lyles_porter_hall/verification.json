@@ -1,0 +1,34 @@
+{
+  "building_id": "lyles_porter_hall",
+  "rank": 111,
+  "verifier": "verifier-2",
+  "asset_sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+  "passed": true,
+  "xy_error_m": 0.917,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (LYLE, 715 Clinic Dr) & Indiana ortho; all 4 main facades trace 132-vert GIS polygon (p50 0.00m, med vert dist 0.43m, -0.90m Y bbox solely from south planter retaining wall), rot 0.00 deg, flush Z=0.00m, public streets clear (NW garage access stub passes under NW enclosed connector to Harrison St Garage), zero building overlaps. Placement_lyles_porter_hall (-257.675, -717.457) verified; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_lyles_porter_hall",
+      "standalone_shifted_bounds_x": [-303.376, -211.4094],
+      "standalone_shifted_bounds_y": [-752.8125, -682.6297],
+      "standalone_bounds_z": [0.0, 16.45],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "LYLE",
+      "address": "715 Clinic Drive",
+      "gis_bbox_x": [-303.3302, -212.0189],
+      "gis_bbox_y": [-750.8562, -684.0569],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "gis_verts_median_dist_to_wall_m": 0.433,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms brick/limestone base, North canopy columns, and monument sign sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Clinic Dr, University St, and Harrison St are completely clear (curbs >=0.48m); the 2 NW asphalt points are strictly the Harrison St Garage access drive stub passing under Lyles-Porter's NW enclosed connector inside the GIS polygon itself. Clean seam with Harrison St Garage, zero building overlaps."
+  }
+}

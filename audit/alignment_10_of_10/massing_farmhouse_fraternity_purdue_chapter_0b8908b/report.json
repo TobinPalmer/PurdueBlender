@@ -1,0 +1,113 @@
+{
+  "building_id": "massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "rank": "R109",
+  "building_name": "FarmHouse Fraternity, Purdue Chapter",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+  "collection_name": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "asset_sha256": "77bb15b42274978de7e6763b14fdaca24aa8dfd63fd4fe74a02c0455a47ea1b6",
+  "gis_source": {
+    "provider": "OpenStreetMap Way 301923755 (verified 1:1 against 6-inch Indiana leaf-off orthoimagery; Purdue GIS FID 778 retains demolished 1966 footprint)",
+    "osm_way_id": 301923755,
+    "address": "1028 Mitch Daniels Blvd (formerly 1028 W. State St.), West Lafayette, IN 47906 (NW corner Mitch Daniels Blvd & Russell St)",
+    "aerial_reference": "audit/massing_farmhouse_fraternity_purdue_chapter_0b8908b/second_pass/sources/aerial_indiana_6in_osm_overlay.png",
+    "osm_bbox_world_xy_m": [
+      [
+        -506.4974,
+        -478.8237
+      ],
+      [
+        -338.883,
+        -299.8968
+      ]
+    ],
+    "osm_bbox_center_xy_m": [
+      -492.6606,
+      -319.3899
+    ],
+    "osm_heading_mod90_deg": 0.7258,
+    "location_proxy_resolution": "Resolved README 'location proxy' flag: confirmed true address 1028 Mitch Daniels Blvd (purduefarmhousefraternity.com + live OSM Way 301923755 + 6-inch Indiana leaf-off orthoimagery). The 2016 rebuilt L-shaped fraternity house matches OSM Way 301923755 within 0.047 m center / 0.28 m max vertex distance (Purdue GIS FID 778 is the obsolete pre-2015 demolished rectangular building)."
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+    "live_master_bounds_world_m": [
+      [
+        -508.3884,
+        -476.8402
+      ],
+      [
+        -339.0478,
+        -299.7442
+      ],
+      [
+        -3.25,
+        16.36
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -492.6143,
+    -319.396
+  ],
+  "after_world_xy_centroid": [
+    -492.6143,
+    -319.396
+  ],
+  "before_world_bounds_m": [
+    [
+      -508.3884,
+      -476.8402
+    ],
+    [
+      -339.0478,
+      -299.7442
+    ],
+    [
+      -3.25,
+      16.36
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -508.3884,
+      -476.8402
+    ],
+    [
+      -339.0478,
+      -299.7442
+    ],
+    [
+      -3.25,
+      16.36
+    ]
+  ],
+  "structural_wall_objects": [
+    "FH_Exterior_Shell"
+  ],
+  "xy_error_m": 0.0467,
+  "xy_delta_m": [
+    0.0463,
+    -0.0061
+  ],
+  "rotation_err_deg": -0.173,
+  "z_min_m": -3.25,
+  "z_max_m": 16.36,
+  "ground_elevation_notes": "Wrap-around SE porch, limestone water-table base, entry steps, monument sign, and shrubs sit flush on exterior grade Z = 0.000 m; intentional full walkable below-grade basement (B1 Chapter Hall, Rec Lounge, Laundry) extends to Z = -3.25 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 2.38,
+    "raised_curbs_min_m": 2.2,
+    "building_overlaps": []
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_farmhouse_fraternity_purdue_chapter_0b8908b/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_farmhouse_fraternity_purdue_chapter_0b8908b/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_farmhouse_fraternity_purdue_chapter_0b8908b/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

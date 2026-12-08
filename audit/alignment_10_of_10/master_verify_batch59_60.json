@@ -1,0 +1,200 @@
+{
+  "verification": {
+    "status": "PASS",
+    "date": "2026-12-08",
+    "blender_version": "5.3.0",
+    "asset_count": 1994,
+    "building_count": 1993,
+    "detailed_asset_count": 110,
+    "master_placement_markers": 110,
+    "library_count": 837,
+    "missing_library_count": 0,
+    "verified_10_of_10_integrated_count": 76,
+    "pgsc_garage_master_override": {
+      "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
+      "status": "PASS"
+    },
+    "errors": []
+  },
+  "checked": {
+    "massing_farmhouse_fraternity_purdue_chapter_0b8908b": {
+      "collection": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+      "library_filepath": "//modular\\buildings\\massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -508.3884,
+          -476.8402
+        ],
+        [
+          -339.0478,
+          -299.7442
+        ],
+        [
+          -3.25,
+          16.36
+        ]
+      ]
+    },
+    "lyles_porter_hall": {
+      "collection": "Asset_lyles_porter_hall",
+      "library_filepath": "//modular\\buildings\\lyles_porter_hall.blend",
+      "marker_loc": [
+        -257.675,
+        -717.457,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -303.376,
+          -211.4094
+        ],
+        [
+          -752.8124,
+          -682.6297
+        ],
+        [
+          0.0,
+          16.45
+        ]
+      ]
+    },
+    "massing_young_hall_yong_cae1b95": {
+      "collection": "Asset_massing_young_hall_yong_cae1b95",
+      "library_filepath": "//modular\\buildings\\massing_young_hall_yong_cae1b95.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          241.6257,
+          274.3457
+        ],
+        [
+          -564.5966,
+          -442.4366
+        ],
+        [
+          0.0,
+          34.7
+        ]
+      ]
+    },
+    "massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b": {
+      "collection": "Asset_massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+      "library_filepath": "//modular\\buildings\\massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -181.9044,
+          -121.7224
+        ],
+        [
+          -681.878,
+          -611.2724
+        ],
+        [
+          0.0,
+          20.92
+        ]
+      ]
+    },
+    "massing_house_301840869_1b80ace": {
+      "collection": "Asset_massing_house_301840869_1b80ace",
+      "library_filepath": "//modular\\buildings\\massing_house_301840869_1b80ace.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -510.4399,
+          -479.919
+        ],
+        [
+          162.0586,
+          202.4391
+        ],
+        [
+          -2.35,
+          12.82
+        ]
+      ]
+    },
+    "massing_jimmy_john_s_12edba1": {
+      "collection": "Asset_massing_jimmy_john_s_12edba1",
+      "library_filepath": "//modular\\buildings\\massing_jimmy_john_s_12edba1.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          441.1205,
+          457.9797
+        ],
+        [
+          -411.6749,
+          -389.5259
+        ],
+        [
+          0.0,
+          5.6194
+        ]
+      ]
+    },
+    "massing_creighton_hall_of_animal_sciences_crtn_a88d450": {
+      "collection": "Asset_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+      "library_filepath": "//modular\\buildings\\massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          -486.9272,
+          -386.8872
+        ],
+        [
+          -690.7889,
+          -650.8862
+        ],
+        [
+          0.0,
+          20.3
+        ]
+      ]
+    },
+    "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d": {
+      "collection": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "library_filepath": "//modular\\buildings\\massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          360.0464,
+          418.2605
+        ],
+        [
+          710.6449,
+          756.7435
+        ],
+        [
+          0.0,
+          10.39
+        ]
+      ]
+    },
+    "morgan_j_burke_boilermaker_aquatic_center": {
+      "collection": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+      "library_filepath": "//modular\\buildings\\morgan_j_burke_boilermaker_aquatic_center.blend",
+      "marker_loc": [
+        -808.683,
+        80.337,
+        0.0
+      ],
+      "world_bbox_m": [
+        [
+          -839.968,
+          -778.2288
+        ],
+        [
+          28.4819,
+          132.037
+        ],
+        [
+          -5.0016,
+          12.39
+        ]
+      ]
+    }
+  }
+}
