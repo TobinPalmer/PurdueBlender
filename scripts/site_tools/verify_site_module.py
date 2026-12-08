@@ -57,19 +57,22 @@ PRECINCT_BOUNDS: dict[str, tuple[float, float, float, float]] = {
 }
 
 FOLIAGE_KEYWORDS = (
-    "plant_", "tree", "shrub", "hedge", "bush", "fir", "pine", "spruce", "oak",
+    "plant_", "tree_", "tree", "shrub", "hedge", "bush", "fir", "pine", "spruce", "oak",
     "maple", "locust", "ginkgo", "crabapple", "redbud", "dogwood", "elm",
     "sycamore", "foliage", "fern", "grass_tuft", "perennial", "bioswale_plant",
+    "bioswale_ornamental", "bioswale_perennial", "arborvitae", "mulchring",
     "ph_tree", "ph_shrub", "ph_fir", "ph_fern", "ph_grass",
 )
 PROP_KEYWORDS = (
     "prop_", "lamp", "light", "bench", "bollard", "bike_rack", "bikerack",
     "blue_light", "bluelight", "trash", "recycling", "shelter", "wayfinding",
     "signal", "beacon", "stopsign", "stop_sign", "streetsign", "street_sign",
-    "hydrant", "grate", "kiosk", "monolith",
+    "hydrant", "grate", "kiosk", "monolith", "streetled", "bus_shelter",
 )
 SUBGRADE_KEYWORDS = ("subgrade", "underlay", "terrain_base", "ground_base", "campus_terrain")
 SLOPED_TERRAIN_KEYWORDS = ("slayter", "hill", "river", "bank", "bridge", "ramp", "slope", "valley", "embankment")
+SLOPED_PRECINCT_IDS = ("precinct_slayter_north_res", "precinct_chauncey_riverfront")
+DEFAULT_TERRAIN_BLEND = ROOT / "modular" / "site" / "terrain" / "campus_terrain.blend"
 
 
 def sha256_file(path: Path) -> str:
@@ -144,14 +147,33 @@ def infer_precinct_id(blend_path: Path) -> str | None:
     return None
 
 
+def _has_token_keyword(text: str, keywords: tuple[str, ...]) -> bool:
+    """Match keywords on non-letter boundaries so 'street' never matches 'tree' and 'fire' never matches 'fir'."""
+    for k in keywords:
+        if k.endswith("_"):
+            if re.search(rf"(?<![a-z]){re.escape(k)}", text):
+                return True
+        else:
+            if re.search(rf"(?<![a-z]){re.escape(k)}(?![a-z])", text):
+                return True
+    return False
+
+
 def classify_object_role(name: str, inst_col_name: str = "") -> str:
-    low = f"{name} {inst_col_name}".lower()
+    low_name = name.lower()
+    low_inst = inst_col_name.lower()
+    low = f"{low_name} {low_inst}"
     if any(k in low for k in SUBGRADE_KEYWORDS):
         return "subgrade"
-    if any(k in low for k in FOLIAGE_KEYWORDS):
-        return "foliage"
-    if any(k in low for k in PROP_KEYWORDS):
+    # Explicit linked asset collection prefixes take priority (fixes Prop_Lamp_StreetLED_* & FireHydrant!)
+    if low_inst.startswith("prop_") or low_name.startswith("prop_"):
         return "prop"
+    if low_inst.startswith(("tree_", "shrub_", "bioswale_", "fern_")) or low_name.startswith(("plant_", "treegrate", "treemulch", "bioswaleplant")):
+        return "foliage"
+    if _has_token_keyword(low, PROP_KEYWORDS):
+        return "prop"
+    if _has_token_keyword(low, FOLIAGE_KEYWORDS):
+        return "foliage"
     return "hardscape"
 
 
@@ -523,17 +545,66 @@ def run_inside_blender(args: argparse.Namespace) -> int:
                     "issue": "asset_not_flush_at_z0",
                 })
     elif module_type != "library_materials":
+        # For sloped precincts (Slayter Hill & Chauncey/Wabash River Valley), sample exact terrain surface Z_ground(x, y)
+        terrain_bvh = None
+        if module_type == "precinct" and precinct_id in SLOPED_PRECINCT_IDS and DEFAULT_TERRAIN_BLEND.is_file():
+            try:
+                from mathutils.bvhtree import BVHTree
+                with bpy.data.libraries.load(str(DEFAULT_TERRAIN_BLEND), link=False) as (src, dst):
+                    t_names = [n for n in src.objects if "terrain" in n.lower() or "subgrade" in n.lower() or "bank" in n.lower()]
+                    dst.objects = t_names[:4]
+                verts_all = []
+                polys_all = []
+                v_off = 0
+                for tob in dst.objects:
+                    if tob and tob.type == "MESH" and tob.data:
+                        mw_t = tob.matrix_world
+                        for v in tob.data.vertices:
+                            verts_all.append(mw_t @ v.co)
+                        for poly in tob.data.polygons:
+                            if len(poly.vertices) >= 3:
+                                for ti in range(1, len(poly.vertices) - 1):
+                                    polys_all.append((v_off + poly.vertices[0], v_off + poly.vertices[ti], v_off + poly.vertices[ti + 1]))
+                        v_off = len(verts_all)
+                        mesh_tmp = tob.data
+                        bpy.data.objects.remove(tob, do_unlink=True)
+                        if mesh_tmp.users == 0:
+                            bpy.data.meshes.remove(mesh_tmp)
+                if verts_all and polys_all:
+                    terrain_bvh = BVHTree.FromPolygons(verts_all, polys_all)
+                    z_stats["terrain_draped_check"] = True
+                    z_stats["max_abs_dz_from_terrain_m"] = 0.0
+            except Exception:
+                terrain_bvh = None
+
         for o in scene_local_objs:
             if o.type == "EMPTY" and o.instance_type == "COLLECTION":
-                z = o.matrix_world.translation.z
+                loc_w = o.matrix_world.translation
+                z = loc_w.z
                 z_stats["checked_objects"] += 1
                 z_stats["min_z_m"] = z if z_stats["min_z_m"] is None else min(z_stats["min_z_m"], z)
                 z_stats["max_z_m"] = z if z_stats["max_z_m"] is None else max(z_stats["max_z_m"], z)
                 is_sloped = any(k in o.name.lower() for k in SLOPED_TERRAIN_KEYWORDS)
-                if not is_sloped and (z < -0.50 or z > 1.50):
-                    # Check if precinct is slayter or chauncey riverfront (allowed terrain elevation)
-                    if precinct_id not in ("precinct_slayter_north_res", "precinct_chauncey_riverfront"):
-                        z_issues.append({"object": o.name, "z_m": round(z, 4), "issue": "instance_z_out_of_stack"})
+                if precinct_id in SLOPED_PRECINCT_IDS:
+                    if terrain_bvh is not None:
+                        hit_loc, _, _, _ = terrain_bvh.ray_cast(Vector((loc_w.x, loc_w.y, 120.0)), Vector((0.0, 0.0, -1.0)), 250.0)
+                        if hit_loc is not None:
+                            dz = z - hit_loc.z
+                            z_stats["max_abs_dz_from_terrain_m"] = round(max(z_stats["max_abs_dz_from_terrain_m"], abs(dz)), 4)
+                            if dz < -0.85 or dz > 1.85:
+                                z_issues.append({
+                                    "object": o.name,
+                                    "z_m": round(z, 4),
+                                    "terrain_z_m": round(hit_loc.z, 4),
+                                    "dz_m": round(dz, 4),
+                                    "issue": "instance_z_not_draped_to_terrain",
+                                })
+                        elif z < -21.0 or z > 20.0:
+                            z_issues.append({"object": o.name, "z_m": round(z, 4), "issue": "instance_z_out_of_sloped_bounds"})
+                    elif z < -21.0 or z > 20.0:
+                        z_issues.append({"object": o.name, "z_m": round(z, 4), "issue": "instance_z_out_of_sloped_bounds"})
+                elif not is_sloped and (z < -0.50 or z > 1.50):
+                    z_issues.append({"object": o.name, "z_m": round(z, 4), "issue": "instance_z_out_of_stack"})
             elif o.type == "MESH" and o.data and len(o.data.vertices) > 0:
                 mw = o.matrix_world
                 zs = [(mw @ Vector(c)).z for c in o.bound_box]
@@ -541,15 +612,24 @@ def run_inside_blender(args: argparse.Namespace) -> int:
                 z_stats["checked_objects"] += 1
                 z_stats["min_z_m"] = min_z if z_stats["min_z_m"] is None else min(z_stats["min_z_m"], min_z)
                 z_stats["max_z_m"] = max_z if z_stats["max_z_m"] is None else max(z_stats["max_z_m"], max_z)
-                if module_type in ("precinct", "roads") and precinct_id not in ("precinct_slayter_north_res", "precinct_chauncey_riverfront"):
-                    is_sloped = any(k in o.name.lower() for k in SLOPED_TERRAIN_KEYWORDS)
-                    if not is_sloped and (min_z < -1.0 or max_z > 25.0):
-                        z_issues.append({
-                            "object": o.name,
-                            "min_z_m": round(min_z, 4),
-                            "max_z_m": round(max_z, 4),
-                            "issue": "mesh_z_out_of_bounds",
-                        })
+                if module_type in ("precinct", "roads"):
+                    if precinct_id in SLOPED_PRECINCT_IDS:
+                        if min_z < -22.0 or max_z > 28.0:
+                            z_issues.append({
+                                "object": o.name,
+                                "min_z_m": round(min_z, 4),
+                                "max_z_m": round(max_z, 4),
+                                "issue": "sloped_mesh_z_out_of_bounds",
+                            })
+                    else:
+                        is_sloped = any(k in o.name.lower() for k in SLOPED_TERRAIN_KEYWORDS)
+                        if not is_sloped and (min_z < -1.0 or max_z > 25.0):
+                            z_issues.append({
+                                "object": o.name,
+                                "min_z_m": round(min_z, 4),
+                                "max_z_m": round(max_z, 4),
+                                "issue": "mesh_z_out_of_bounds",
+                            })
 
     if z_stats["min_z_m"] is not None:
         z_stats["min_z_m"] = round(z_stats["min_z_m"], 4)
