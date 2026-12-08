@@ -12,7 +12,7 @@ from mathutils import Vector, bvhtree
 
 ASSET_ID = "maclure_cooperative"
 BLEND_PATH = os.path.abspath(os.path.join("modular", "buildings", f"{ASSET_ID}.blend"))
-OUT_DIR = os.path.abspath(os.path.join("audit", ASSET_ID, "second_pass", "revision_r02"))
+OUT_DIR = os.path.abspath(os.path.join("audit", ASSET_ID, "second_pass", "revision_r03"))
 EXT_DIR = os.path.join(OUT_DIR, "renders_exterior")
 INT_DIR = os.path.join(OUT_DIR, "renders_interior")
 
@@ -254,7 +254,9 @@ def run_strict_audit():
         "blocked_glass_samples": blocked[:15],
     }
     os.makedirs(OUT_DIR, exist_ok=True)
-    with open(os.path.join(OUT_DIR, "verify_r02.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DIR, "verify_r03.json"), "w", encoding="utf-8") as f:
+        json.dump(rep, f, indent=2)
+    with open(os.path.join(OUT_DIR, "fresh_open_check.json"), "w", encoding="utf-8") as f:
         json.dump(rep, f, indent=2)
     print(json.dumps({k: rep[k] for k in ("asset_sha256", "objects_in_collection", "mesh_count", "light_count", "camera_count", "font_count", "bad_lights", "sat_diff_material_total", "sat_same_material_total", "glass_panes_checked", "blocked_glass_count")}, indent=2))
     if diff_hits:
@@ -374,25 +376,25 @@ def render_suite(mode="all"):
         setup_cycles(scene, samples=24, res=(960, 720), exposure=0.25, sky_strength=0.14)
 
         int_shots = [
-            ("int_01_1f_foyer_entry", (1.20, -6.30, Z_F1 + 1.48), (3.10, -8.35, Z_F1 + 1.05), 22.0),
+            ("int_01_1f_foyer_entry", (1.05, -5.65, Z_F1 + 1.54), (2.45, -8.35, Z_F1 + 0.72), 20.0),
             ("int_02_1f_living_fireplace_piano", (-1.10, -8.35, Z_F1 + 1.50), (-2.50, -4.00, Z_F1 + 1.25), 22.0),
             ("int_03_1f_living_sofa_windows", (-4.40, -4.00, Z_F1 + 1.45), (-1.40, -7.80, Z_F1 + 1.15), 22.0),
             ("int_04_1f_study_dining_pocket", (-4.50, 2.50, Z_F1 + 1.50), (-2.00, -1.50, Z_F1 + 1.10), 22.0),
             ("int_05_1f_kitchen_remodel", (2.10, 4.10, Z_F1 + 1.52), (-3.10, 6.80, Z_F1 + 1.15), 22.0),
-            ("int_06_1f_office_guest", (4.05, -0.75, Z_F1 + 1.48), (5.35, -2.50, Z_F1 + 1.15), 22.0),
+            ("int_06_1f_office_guest", (4.05, -0.75, Z_F1 + 1.48), (5.35, -2.50, Z_F1 + 1.15), 21.0),
             ("int_07_2f_the_tea_sw", (-0.25, -4.45, Z_F2 + 1.48), (-3.10, -7.65, Z_F2 + 1.10), 22.0),
-            ("int_08_2f_yeehaw_se", (1.20, -4.25, Z_F2 + 1.48), (2.40, -7.80, Z_F2 + 1.10), 22.0),
-            ("int_09_2f_community_bath", (4.65, 2.15, Z_F2 + 1.50), (4.65, -2.20, Z_F2 + 1.05), 22.0),
-            ("int_09b_2f_bath_vanity", (4.55, 0.25, Z_F2 + 1.48), (4.95, 2.95, Z_F2 + 1.15), 22.0),
+            ("int_08_2f_yeehaw_se", (2.35, -4.18, Z_F2 + 1.48), (1.45, -7.55, Z_F2 + 1.02), 20.0),
+            ("int_09_2f_community_bath", (4.68, 1.85, Z_F2 + 1.48), (4.72, -2.40, Z_F2 + 1.05), 19.0),
+            ("int_09b_2f_bath_vanity", (4.72, 0.35, Z_F2 + 1.46), (4.95, 2.95, Z_F2 + 1.05), 22.0),
             ("int_10_3f_cad_dorm", (-0.65, -3.95, Z_F3 + 1.45), (-0.75, 4.50, Z_F3 + 0.95), 22.0),
             ("int_11_bsm_bum_lounge", (2.60, -1.20, Z_BSM + 1.42), (-2.80, -5.60, Z_BSM + 0.95), 22.0),
             ("int_12_bsm_laundry", (-3.80, 1.00, Z_BSM + 1.42), (-0.40, 5.20, Z_BSM + 1.00), 22.0),
-            # Exact probe angles matching verifier-1 review_r01 interior probes!
+            # Exact probe angles matching verifier-1 & v-2 interior probes!
             ("int_p01_1f_kitchen_sink_ranges", (-1.50, 4.10, Z_F1 + 1.52), (-3.80, 6.80, Z_F1 + 1.25), 20.0),
             ("int_p02_2f_hall_and_stair", (-0.20, -2.40, Z_F2 + 1.48), (0.80, 2.20, Z_F2 + 1.25), 22.0),
-            ("int_p03_2f_community_bath_check", (4.70, 1.40, Z_F2 + 1.48), (4.70, -2.50, Z_F2 + 1.05), 22.0),
+            ("int_p03_2f_community_bath_check", (4.72, -2.55, Z_F2 + 1.46), (4.78, 2.85, Z_F2 + 1.10), 19.0),
             ("int_p04_3f_cad_dorm_reverse", (-0.40, 4.80, Z_F3 + 1.42), (-0.40, -4.40, Z_F3 + 1.00), 22.0),
-            ("int_p05_bsm_bum_and_boiler", (1.60, -2.20, Z_BSM + 1.40), (-3.50, -7.20, Z_BSM + 0.95), 22.0),
+            ("int_p05_bsm_bum_and_boiler", (-1.15, -4.55, Z_BSM + 1.42), (2.95, -2.20, Z_BSM + 1.02), 20.0),
         ]
         only = set(sys.argv[sys.argv.index("--") + 2:]) if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 2 else None
         for name, loc, tgt, lens in int_shots:

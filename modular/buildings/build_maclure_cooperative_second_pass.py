@@ -441,19 +441,19 @@ def make_materials():
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     M["MC_Siding_White"] = m
 
-    # 2. Charcoal architectural asphalt shingles (deep weathered slate-charcoal matching img-6426.jpg)
+    # 2. Charcoal architectural asphalt shingles (matte granular weathered slate-charcoal, zero grazing washout!)
     m = bpy.data.materials.new("MC_Roof_Shingle")
     m.use_nodes = True
     nt = m.node_tree
     bs = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
-    bs.inputs["Roughness"].default_value = 0.88
+    bs.inputs["Roughness"].default_value = 0.94
     if "Specular IOR Level" in bs.inputs:
-        bs.inputs["Specular IOR Level"].default_value = 0.16
+        bs.inputs["Specular IOR Level"].default_value = 0.08
     tc = nt.nodes.new("ShaderNodeTexCoord")
     brk = nt.nodes.new("ShaderNodeTexBrick")
-    brk.inputs["Color1"].default_value = (0.048, 0.054, 0.064, 1.0)
-    brk.inputs["Color2"].default_value = (0.095, 0.104, 0.118, 1.0)
-    brk.inputs["Mortar"].default_value = (0.022, 0.025, 0.030, 1.0)
+    brk.inputs["Color1"].default_value = (0.042, 0.048, 0.058, 1.0)
+    brk.inputs["Color2"].default_value = (0.084, 0.094, 0.108, 1.0)
+    brk.inputs["Mortar"].default_value = (0.018, 0.020, 0.024, 1.0)
     brk.inputs["Scale"].default_value = 1.0
     brk.inputs["Brick Width"].default_value = 0.34
     brk.inputs["Row Height"].default_value = 0.15
@@ -461,8 +461,8 @@ def make_materials():
     nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], bs.inputs["Base Color"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = 0.28
-    bp.inputs["Distance"].default_value = 0.015
+    bp.inputs["Strength"].default_value = 0.42
+    bp.inputs["Distance"].default_value = 0.018
     nt.links.new(brk.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bs.inputs["Normal"])
     M["MC_Roof_Shingle"] = m
@@ -653,7 +653,29 @@ def make_materials():
     nt.links.new(brk.outputs["Color"], bs.inputs["Base Color"])
     M["MC_Tile_White"] = mt
     pbr("MC_Tile_RoseM", (0.58, 0.34, 0.31), rough=0.30)
-    pbr("MC_Tile_Slate", (0.14, 0.15, 0.16), rough=0.40, noise_scale=10.0, bump_str=0.08, var=0.08)
+    # Dark charcoal ceramic slate floor tile grid w/ crisp grout lines for 2F Community Bath (26_2F_1_2.jpg!)
+    msl = bpy.data.materials.new("MC_Tile_Slate")
+    msl.use_nodes = True
+    ntsl = msl.node_tree
+    bssl = next(n for n in ntsl.nodes if n.type == "BSDF_PRINCIPLED")
+    bssl.inputs["Roughness"].default_value = 0.34
+    tcsl = ntsl.nodes.new("ShaderNodeTexCoord")
+    brksl = ntsl.nodes.new("ShaderNodeTexBrick")
+    brksl.offset = 0.0
+    brksl.inputs["Color1"].default_value = (0.046, 0.049, 0.054, 1.0)
+    brksl.inputs["Color2"].default_value = (0.072, 0.076, 0.082, 1.0)
+    brksl.inputs["Mortar"].default_value = (0.145, 0.150, 0.158, 1.0)
+    brksl.inputs["Scale"].default_value = 1.0
+    brksl.inputs["Brick Width"].default_value = 0.32
+    brksl.inputs["Row Height"].default_value = 0.32
+    brksl.inputs["Mortar Size"].default_value = 0.008
+    ntsl.links.new(tcsl.outputs["Object"], brksl.inputs["Vector"])
+    ntsl.links.new(brksl.outputs["Color"], bssl.inputs["Base Color"])
+    bpsl = ntsl.nodes.new("ShaderNodeBump"); bpsl.inputs["Strength"].default_value = 0.16; bpsl.inputs["Distance"].default_value = 0.008
+    ntsl.links.new(brksl.outputs["Fac"], bpsl.inputs["Height"])
+    ntsl.links.new(bpsl.outputs["Normal"], bssl.inputs["Normal"])
+    M["MC_Tile_Slate"] = msl
+    pbr("MC_Charcoal_Matte", (0.10, 0.11, 0.12), rough=0.78, noise_scale=18.0, bump_str=0.10, var=0.08)
     pbr("MC_Wall_Cream", (0.88, 0.85, 0.79), rough=0.80, noise_scale=8.0, bump_str=0.04, var=0.03)
     pbr("MC_Wall_Sage", (0.58, 0.74, 0.67), rough=0.78, noise_scale=8.0, bump_str=0.04, var=0.03)
     pbr("MC_Wall_Blush", (0.86, 0.56, 0.52), rough=0.78, noise_scale=8.0, bump_str=0.04, var=0.03)
@@ -662,7 +684,28 @@ def make_materials():
     pbr("MC_Wall_Lavender", (0.66, 0.63, 0.74), rough=0.78)
     pbr("MC_Wall_BlueGray", (0.62, 0.67, 0.70), rough=0.78)
     pbr("MC_Wall_BSM_Sage", (0.56, 0.65, 0.58), rough=0.72, noise_scale=16.0, bump_str=0.12, var=0.04)
-    pbr("MC_CAD_Navy", (0.048, 0.065, 0.115), rough=0.72, noise_scale=18.0, bump_str=0.14, var=0.08)
+    # 3F CAD painted midnight-navy tongue-and-groove plank / beadboard texture (28_CAD_img-0228-orig.jpg!)
+    mnv = bpy.data.materials.new("MC_CAD_Navy")
+    mnv.use_nodes = True
+    ntnv = mnv.node_tree
+    bsnv = next(n for n in ntnv.nodes if n.type == "BSDF_PRINCIPLED")
+    bsnv.inputs["Roughness"].default_value = 0.62
+    tcnv = ntnv.nodes.new("ShaderNodeTexCoord")
+    brknv = ntnv.nodes.new("ShaderNodeTexBrick")
+    brknv.offset = 0.0
+    brknv.inputs["Color1"].default_value = (0.038, 0.054, 0.098, 1.0)
+    brknv.inputs["Color2"].default_value = (0.056, 0.076, 0.130, 1.0)
+    brknv.inputs["Mortar"].default_value = (0.016, 0.024, 0.046, 1.0)
+    brknv.inputs["Scale"].default_value = 1.0
+    brknv.inputs["Brick Width"].default_value = 0.115
+    brknv.inputs["Row Height"].default_value = 2.40
+    brknv.inputs["Mortar Size"].default_value = 0.005
+    ntnv.links.new(tcnv.outputs["Object"], brknv.inputs["Vector"])
+    ntnv.links.new(brknv.outputs["Color"], bsnv.inputs["Base Color"])
+    bpnv = ntnv.nodes.new("ShaderNodeBump"); bpnv.inputs["Strength"].default_value = 0.22; bpnv.inputs["Distance"].default_value = 0.008
+    ntnv.links.new(brknv.outputs["Fac"], bpnv.inputs["Height"])
+    ntnv.links.new(bpnv.outputs["Normal"], bsnv.inputs["Normal"])
+    M["MC_CAD_Navy"] = mnv
     pbr("MC_Ceiling_White", (0.93, 0.92, 0.90), rough=0.86)
     pbr("MC_Cabinet_Gray", (0.34, 0.35, 0.33), rough=0.45)
     pbr("MC_Cabinet_White", (0.92, 0.91, 0.89), rough=0.40)
@@ -686,7 +729,26 @@ def make_materials():
     pbr("MC_Fabric_Navy", (0.14, 0.20, 0.34), rough=0.88)
     pbr("MC_Fabric_Teal", (0.24, 0.48, 0.50), rough=0.86)
     pbr("MC_Fabric_Curtain", (0.92, 0.91, 0.89), rough=0.82)
-    pbr("MC_Shower_Curtain", (0.20, 0.14, 0.12), rough=0.84, noise_scale=12.0, var=0.18)
+    # Iconic dark-espresso & taupe-gray geometric square patterned shower curtain (26_2F_1_2.jpg!)
+    msc = bpy.data.materials.new("MC_Shower_Curtain")
+    msc.use_nodes = True
+    ntsc = msc.node_tree
+    bssc = next(n for n in ntsc.nodes if n.type == "BSDF_PRINCIPLED")
+    bssc.inputs["Roughness"].default_value = 0.82
+    tcsc = ntsc.nodes.new("ShaderNodeTexCoord")
+    wsc = _wall_uv(ntsc, tcsc)
+    brksc = ntsc.nodes.new("ShaderNodeTexBrick")
+    brksc.offset = 0.5
+    brksc.inputs["Color1"].default_value = (0.095, 0.055, 0.042, 1.0)
+    brksc.inputs["Color2"].default_value = (0.145, 0.092, 0.072, 1.0)
+    brksc.inputs["Mortar"].default_value = (0.52, 0.50, 0.49, 1.0)
+    brksc.inputs["Scale"].default_value = 1.0
+    brksc.inputs["Brick Width"].default_value = 0.22
+    brksc.inputs["Row Height"].default_value = 0.22
+    brksc.inputs["Mortar Size"].default_value = 0.032
+    ntsc.links.new(wsc, brksc.inputs["Vector"])
+    ntsc.links.new(brksc.outputs["Color"], bssc.inputs["Base Color"])
+    M["MC_Shower_Curtain"] = msc
     pbr("MC_FireRed", (0.68, 0.08, 0.06), rough=0.32, metal=0.45)
     pbr("MC_Screen_Black", (0.025, 0.028, 0.032), rough=0.08)
 
@@ -1020,32 +1082,54 @@ def build_roof_and_chimney(mg_roof: MeshGroup, mg_siding: MeshGroup, mg_trim: Me
     m_co = M["MC_Concrete"]
     m_nv = M["MC_CAD_Navy"]
 
-    def add_roof_slab(pts_top, thick=0.14, mat_top=m_sh, mat_bot=m_nv, mat_edge=m_tr):
-        """Extrude a planar sloped roof polygon downward by `thick` in Z with guaranteed outward (+Z) top normal."""
+    def set_slope_uv(face, uv_layer):
+        """Assign strictly horizontal eave-aligned U and up-slope V UVs on ANY 3D roof plane (0 rotated shingles!)."""
+        face.normal_update()
+        n = face.normal
+        u_dir = Vector((-n.y, n.x, 0.0))
+        if u_dir.length < 1e-4:
+            u_dir = Vector((1.0, 0.0, 0.0))
+        else:
+            u_dir.normalize()
+        v_dir = n.cross(u_dir).normalized()
+        if v_dir.z < 0.0:
+            v_dir = -v_dir
+        for lp in face.loops:
+            co = lp.vert.co
+            lp[uv_layer].uv = (co.dot(u_dir), co.dot(v_dir))
+
+    def add_roof_slab(pts_top, thick=0.14, mat_top=m_sh, mat_bot=m_nv, mat_edge=m_tr, dark_internal_edges=None):
+        """Extrude a planar sloped roof polygon downward by `thick` in Z with outward (+Z) top normal & horizontal shingle UVs."""
         n = len(pts_top)
         if n < 3:
             return
-        # Ensure CCW winding in XY so ft always points outward (+Z) -> eliminates inverted-normal TIR glare in ext_06!
+        # Ensure CCW winding in XY so ft always points outward (+Z) -> eliminates inverted-normal glare!
         area2 = sum(pts_top[i][0] * pts_top[(i + 1) % n][1] - pts_top[(i + 1) % n][0] * pts_top[i][1] for i in range(n))
         if area2 < 0:
             pts_top = list(reversed(pts_top))
         si_t = mg_roof.slot(mat_top)
         si_b = mg_roof.slot(mat_bot)
         si_e = mg_roof.slot(mat_edge)
+        si_d = mg_roof.slot(m_fl)
         vt = [mg_roof.bm.verts.new(p) for p in pts_top]
         vb = [mg_roof.bm.verts.new((p[0], p[1], p[2] - thick)) for p in pts_top]
         ft = mg_roof.bm.faces.new(vt)
         ft.material_index = si_t
-        for lp in ft.loops:
-            lp[mg_roof.uv].uv = (lp.vert.co.x, lp.vert.co.y)
+        set_slope_uv(ft, mg_roof.uv)
         fb = mg_roof.bm.faces.new(list(reversed(vb)))
         fb.material_index = si_b
-        for lp in fb.loops:
-            lp[mg_roof.uv].uv = (lp.vert.co.x, lp.vert.co.y)
+        set_slope_uv(fb, mg_roof.uv)
         for i in range(n):
             j = (i + 1) % n
             fe = mg_roof.bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
-            fe.material_index = si_e
+            # Paint internal ridge/valley seam edges dark charcoal instead of bright white fascia (eliminates white crease in ext_p02!)
+            p_a, p_b = pts_top[i], pts_top[j]
+            is_internal = (
+                (abs(p_a[0] - X_R) < 0.05 and abs(p_b[0] - X_R) < 0.05) or
+                (abs(p_a[1] - Y_EGR) < 0.05 and abs(p_b[1] - Y_EGR) < 0.05) or
+                (p_a[2] > Z_E + 0.10 and p_b[2] > Z_E + 0.10 and (abs(p_a[0] - p_b[0]) > 0.2 or abs(p_a[1] - p_b[1]) > 0.2) and abs(p_a[1] - Y_SG_S) > 0.1 and abs(p_a[0] - X_W) > 0.1 and abs(p_a[0] - X_EG_E) > 0.1)
+            )
+            fe.material_index = si_d if is_internal else si_e
             for lp in fe.loops:
                 lp[mg_roof.uv].uv = (lp.vert.co.x + lp.vert.co.y, lp.vert.co.z)
 
@@ -1108,8 +1192,8 @@ def build_roof_and_chimney(mg_roof: MeshGroup, mg_siding: MeshGroup, mg_trim: Me
         (X_E_S, Y_S, Z_E),
         (X_SGR, Y_SG_MEET, Z_SG_R),
     ])
-    # Tiny shingle transition cheek sealing the 0.54 m pitch step cleanly at Y = Y_EGR (8 mm clear of both slopes -> 0 SAT!)
-    mg_roof.poly([(X_R, Y_EGR, Z_T), (X_EG_MEET_N, Y_EGR, Z_EG_R), (X_EG_MEET_S, Y_EGR, Z_EG_R)], m_sh)
+    # Clean dark flashing transition cheek sealing the 0.54 m pitch step at Y = Y_EGR (matches valley flashing -> ZERO white crease in ext_p02!)
+    mg_roof.poly([(X_R, Y_EGR, Z_T - 0.01), (X_EG_MEET_S, Y_EGR, Z_EG_R - 0.01), (X_EG_MEET_N, Y_EGR, Z_EG_R - 0.01)], m_fl)
 
     # 4. East Mid Cross-Gable Roof (South & North slopes — 8 mm ridge separation under ridge cap -> 0 SAT!)
     add_roof_slab([
@@ -1214,18 +1298,38 @@ def build_roof_and_chimney(mg_roof: MeshGroup, mg_siding: MeshGroup, mg_trim: Me
     mg_trim.box(1.81, 2.95, -9.55, -9.32, z_fw0 - 0.06, z_fw0 + 0.020, m_tr)
     mg_trim.box(2.36, 2.40, -9.46, -9.43, z_fw0 + 0.04, z_fw1 - 0.04, m_tr)
 
+    # 8b. Iconic Queen Anne Horizontal Closed-Pediment Eave-Return Cornices (35_EXT_img-8619 & 36_EXT_img-6426!; 10 mm clear -> 0 SAT!)
+    # (1) SE Projecting South Front Cross-Gable Pediment Cornice (X = 0.46..4.30, projecting South Y = -9.84..-9.49)
+    mg_trim.box(0.46, 4.30, -9.84, -9.49, Z_EAVE - 0.10, Z_EAVE + 0.025, m_tr)
+    add_roof_slab([
+        (0.45, -9.855, Z_EAVE + 0.075),
+        (4.31, -9.855, Z_EAVE + 0.075),
+        (4.31, -9.49, Z_EAVE + 0.26),
+        (0.45, -9.49, Z_EAVE + 0.26),
+    ], thick=0.04, mat_top=m_sh, mat_bot=m_tr, mat_edge=m_tr)
+    # (2) SW Front West Gable Pediment Cornice (Y = -9.36..-0.34, projecting West X = -5.90..-5.57)
+    mg_trim.box(-5.90, -5.57, -9.36, -0.34, Z_EAVE - 0.10, Z_EAVE + 0.025, m_tr)
+    add_roof_slab([
+        (-5.915, -9.37, Z_EAVE + 0.075),
+        (-5.57, -9.37, Z_EAVE + 0.26),
+        (-5.57, -0.33, Z_EAVE + 0.26),
+        (-5.915, -0.33, Z_EAVE + 0.075),
+    ], thick=0.04, mat_top=m_sh, mat_bot=m_tr, mat_edge=m_tr)
+
     # 9. Crisp Ridge Caps strictly trimmed inside gable peaks (ZERO protruding tabs in ext_05/07/08!)
     mg_roof.box(X_R - 0.11, X_R + 0.11, Y_R - 0.11, y_north_wall(X_R) + 0.02, Z_T + 0.015, Z_T + 0.055, m_fl)
     mg_roof.box(X_W + 0.18, X_R - 0.115, Y_R - 0.11, Y_R + 0.11, Z_T + 0.015, Z_T + 0.055, m_fl)
     mg_roof.box(X_SGR - 0.09, X_SGR + 0.09, Y_SG_S + 0.16, Y_SG_MEET, Z_SG_R + 0.015, Z_SG_R + 0.052, m_fl)
     mg_roof.box(X_EG_MEET_S, X_EG_E - 0.18, Y_EGR - 0.09, Y_EGR + 0.09, Z_EG_R + 0.015, Z_EG_R + 0.052, m_fl)
 
-    # 9. Tall Red-Brick Chimney right on Front Ridge Junction (X=-0.62, Y=-4.85, Z=12.15 m!)
+    # 9b. Tall Slender Red-Brick Chimney right on Front Ridge Junction (35_EXT & 36_EXT: ~1.85 m slender shaft, flush brick top & narrow dark flue cap!)
     cx, cy = -0.62, -4.85
-    mg_roof.box(cx - 0.36, cx + 0.36, cy - 0.40, cy + 0.40, Z_F3_CLG + 0.20, Z_CHIM - 0.14, m_br)
-    mg_roof.box(cx - 0.42, cx + 0.42, cy - 0.46, cy + 0.46, Z_T - 0.28, Z_T + 0.24, m_fl)
-    mg_roof.box(cx - 0.42, cx + 0.42, cy - 0.46, cy + 0.46, Z_CHIM - 0.135, Z_CHIM - 0.03, m_co)
-    mg_roof.box(cx - 0.18, cx + 0.18, cy - 0.20, cy + 0.20, Z_CHIM - 0.025, Z_CHIM + 0.14, m_fl)
+    z_chim_top = Z_T + 1.85  # 12.95 m (~1.85 m above ridge matching 35_EXT_img-8619.jpg!)
+    mg_roof.box(cx - 0.29, cx + 0.29, cy - 0.32, cy + 0.32, Z_F3_CLG + 0.20, z_chim_top, m_br)
+    mg_roof.box(cx - 0.34, cx + 0.34, cy - 0.37, cy + 0.37, Z_T - 0.28, Z_T + 0.24, m_fl)
+    mg_roof.box(cx - 0.305, cx + 0.305, cy - 0.335, cy + 0.335, z_chim_top + 0.004, z_chim_top + 0.042, m_co)  # flush slim mortar wash
+    mg_roof.box(cx - 0.15, cx + 0.15, cy - 0.17, cy + 0.17, z_chim_top + 0.046, z_chim_top + 0.16, m_fl)       # narrow dark metal flue hood
+    mg_roof.box(cx - 0.20, cx + 0.20, cy - 0.22, cy + 0.22, z_chim_top + 0.162, z_chim_top + 0.195, m_fl)      # slim rain cap
 
     # 10. White Roof Gutters & Downspouts
     mg_trim.box(X_W - 0.08, X_SG0 - 0.02, Y_S - 0.10, Y_S - 0.01, Z_E - 0.16, Z_E - 0.04, m_tr)
@@ -1254,56 +1358,85 @@ def build_porch_deck_and_site(mg_ext: MeshGroup, mg_deck: MeshGroup, mg_glass: M
     m_co = M["MC_Concrete"]
     m_fl = M["MC_Flashing_Dark"]
 
-    # 1. SE Covered Entry Porch Canopy (X = +4.08..+6.45, Y = -9.65..-3.28, LiDAR 3.35 m!)
-    # Sloped roof: ledger at X=4.10 Z=4.12 down to outer eave at X=6.45 Z=3.36
-    si_sh = mg_ext.slot(m_sh)
-    si_tr = mg_ext.slot(m_tr)
-    # Build cleanly extruded shed roof polygon
-    pts_top = [(4.10, -9.75, 4.16), (6.50, -9.75, 3.38), (6.50, -3.28, 3.38), (4.10, -3.28, 4.16)]
-    vt = [mg_ext.bm.verts.new(p) for p in pts_top]
-    vb = [mg_ext.bm.verts.new((p[0], p[1], p[2] - 0.14)) for p in pts_top]
-    f = mg_ext.bm.faces.new(vt); f.material_index = si_sh
-    for lp in f.loops: lp[mg_ext.uv].uv = (lp.vert.co.x, lp.vert.co.y)
-    f = mg_ext.bm.faces.new(list(reversed(vb))); f.material_index = si_tr
-    for i in range(4):
-        j = (i + 1) % 4
-        fe = mg_ext.bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
-        fe.material_index = si_tr
-    # Porch ceiling soffit box + solid enclosed South porch gable triangle (img-6426.jpg!)
-    mg_ext.box(4.10, 6.40, -9.60, -3.30, 3.16, 3.24, m_tr)
-    mg_ext.poly([(4.12, -9.58, 3.245), (6.36, -9.58, 3.245), (4.12, -9.58, 4.00)], m_sd)
-    mg_ext.poly([(6.36, -9.48, 3.245), (4.12, -9.48, 3.245), (4.12, -9.48, 4.00)], m_tr)
+    def add_ext_roof_slab(pts_top, thick=0.14, mat_top=m_sh, mat_bot=m_tr, mat_edge=m_tr):
+        """Planar hipped/sloped exterior roof slab with guaranteed +Z normal & horizontal eave-aligned shingle UVs."""
+        n = len(pts_top)
+        area2 = sum(pts_top[i][0] * pts_top[(i + 1) % n][1] - pts_top[(i + 1) % n][0] * pts_top[i][1] for i in range(n))
+        if area2 < 0:
+            pts_top = list(reversed(pts_top))
+        si_t = mg_ext.slot(mat_top)
+        si_b = mg_ext.slot(mat_bot)
+        si_e = mg_ext.slot(mat_edge)
+        vt = [mg_ext.bm.verts.new(p) for p in pts_top]
+        vb = [mg_ext.bm.verts.new((p[0], p[1], p[2] - thick)) for p in pts_top]
+        ft = mg_ext.bm.faces.new(vt)
+        ft.material_index = si_t
+        ft.normal_update()
+        nm = ft.normal
+        u_dir = Vector((-nm.y, nm.x, 0.0))
+        u_dir = u_dir.normalized() if u_dir.length > 1e-4 else Vector((1.0, 0.0, 0.0))
+        v_dir = nm.cross(u_dir).normalized()
+        if v_dir.z < 0.0:
+            v_dir = -v_dir
+        for lp in ft.loops:
+            lp[mg_ext.uv].uv = (lp.vert.co.dot(u_dir), lp.vert.co.dot(v_dir))
+        fb = mg_ext.bm.faces.new(list(reversed(vb)))
+        fb.material_index = si_b
+        for i in range(n):
+            j = (i + 1) % n
+            fe = mg_ext.bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
+            fe.material_index = si_e
+
+    # 1. SE Covered Entry Porch Hipped Roof Canopy (35_EXT & 36_EXT: hipped shingle wrap around SE corner, level white fascia!)
+    # Outer eaves at Z = 3.38 (South Y=-9.75, East X=6.50), ledger at X=4.08 Z=4.16, 45-deg hip apex at (4.08, -7.33, 4.16)!
+    add_ext_roof_slab([(4.08, -9.75, 3.38), (6.50, -9.75, 3.38), (4.08, -7.33, 4.16)], thick=0.12)  # South hip triangle
+    add_ext_roof_slab([(6.50, -9.75, 3.38), (6.50, -3.28, 3.38), (4.08, -3.28, 4.16), (4.08, -7.33, 4.16)], thick=0.12)  # East slope
+    # Crisp dark hip ridge cap along SE hip diagonal
+    mg_ext.cyl((6.44, -9.69, 3.41), (4.12, -7.37, 4.17), 0.036, m_fl, segs=6)
+    # Level white porch ceiling soffit & trim beam underneath (ZERO triangular South gable!)
+    mg_ext.box(4.10, 6.44, -9.68, -3.30, 3.16, 3.25, m_tr)
     # Two dark-stained square porch support posts sitting cleanly on the front deck
     for py in (-9.38, -6.20):
         mg_deck.box(6.02, 6.18, py - 0.08, py + 0.08, Z_DECK + 0.008, 3.155, m_dr)
 
-    # 2. West 1F Dining Bay Window (X = -6.22..-5.60, Y = -2.75..-0.45, matches img-8619 & 02_1F!)
-    # Foundation skirt + clapboard walls + 3 windows + hipped mini shingle roof (clean 12 mm separations -> 0 SAT!)
-    mg_ext.box(-6.22, -5.60, -2.75, -0.45, Z_GRADE + 0.01, Z_F1 - 0.030, M["MC_Foundation"])
-    # Outer white clapboard piers & spandrel below/above windows
-    mg_ext.box(-6.22, -5.60, -2.75, -0.45, Z_F1 - 0.018, 1.408, m_sd)
-    mg_ext.box(-6.22, -5.60, -2.75, -0.45, 3.22, Z_F1_CLG - 0.014, m_sd)
-    # Corner piers of bay
-    mg_ext.box(-6.22, -6.06, -2.75, -2.56, 1.490, 3.210, m_tr)
-    mg_ext.box(-6.22, -6.06, -0.64, -0.45, 1.490, 3.210, m_tr)
-    mg_ext.box(-6.22, -6.06, -1.66, -1.54, 1.490, 3.210, m_tr)  # center mullion
-    # Bay window glazing (West paired panes + North/South side panes)
-    mg_glass.box(-6.16, -6.15, -2.54, -1.68, 1.50, 3.20, M["MC_Glass_Exterior"])
-    mg_glass.box(-6.16, -6.15, -1.52, -0.66, 1.50, 3.20, M["MC_Glass_Exterior"])
-    mg_glass.box(-6.05, -5.62, -2.70, -2.69, 1.50, 3.20, M["MC_Glass_Exterior"])
-    mg_glass.box(-6.05, -5.62, -0.51, -0.50, 1.50, 3.20, M["MC_Glass_Exterior"])
-    # Bay window sill & hipped shingle cap
-    mg_ext.box(-6.28, -5.60, -2.80, -0.40, 1.420, 1.482, m_tr)
-    mg_ext.box(-6.32, -5.60, -2.86, -0.34, Z_F1_CLG + 0.005, Z_F1_CLG + 0.10, m_tr)
-    # Sloped bay roof
-    bpts = [(-6.34, -2.88, Z_F1_CLG + 0.11), (-5.58, -2.88, Z_F1_CLG + 0.56), (-5.58, -0.32, Z_F1_CLG + 0.56), (-6.34, -0.32, Z_F1_CLG + 0.11)]
-    bvt = [mg_ext.bm.verts.new(p) for p in bpts]
-    bvb = [mg_ext.bm.verts.new((p[0], p[1], p[2] - 0.08)) for p in bpts]
-    bf = mg_ext.bm.faces.new(bvt); bf.material_index = si_sh
-    mg_ext.bm.faces.new(list(reversed(bvb))).material_index = si_tr
-    for i in range(4):
-        j = (i + 1) % 4
-        mg_ext.bm.faces.new((bvb[i], bvb[j], bvt[j], bvt[i])).material_index = si_tr
+    # 2. 3-Sided Canted Victorian West 1F Dining Bay Window (35_EXT_img-8619.jpg: angled framed sash windows & hipped shingle roof!)
+    # Outer trapezoidal footprint: (-5.58,-2.76) -> (-6.22,-2.22) -> (-6.22,-0.98) -> (-5.58,-0.44)
+    bay_outer = [(-5.58, -2.76), (-6.22, -2.22), (-6.22, -0.98), (-5.58, -0.44)]
+    bay_sill  = [(-5.58, -2.81), (-6.28, -2.24), (-6.28, -0.96), (-5.58, -0.39)]
+    bay_corn  = [(-5.58, -2.86), (-6.32, -2.26), (-6.32, -0.94), (-5.58, -0.34)]
+    # Foundation skirt + lower clapboard spandrel + upper clapboard frieze + sill + cornice
+    mg_ext.prism(bay_outer, Z_GRADE + 0.01, Z_F1 - 0.030, M["MC_Foundation"])
+    mg_ext.prism(bay_outer, Z_F1 - 0.018, 1.410, m_sd)
+    mg_ext.prism(bay_outer, 3.220, Z_F1_CLG - 0.014, m_sd)
+    mg_ext.prism(bay_sill, 1.420, 1.480, m_tr)
+    mg_ext.prism(bay_corn, Z_F1_CLG + 0.004, Z_F1_CLG + 0.095, m_tr)
+    # Corner mullion posts at all 4 trapezoidal vertices
+    for bx_p, by_p in ((-5.64, -2.71), (-6.18, -2.20), (-6.18, -1.00), (-5.64, -0.49)):
+        mg_ext.box(bx_p - 0.065, bx_p + 0.065, by_p - 0.065, by_p + 0.065, 1.488, 3.212, m_tr)
+    # 3 framed double-hung sash windows on South canted, West center, and North canted bay faces (with center meeting rail!)
+    bay_faces = [
+        ((-5.64, -2.71), (-6.18, -2.20)),  # South canted face
+        ((-6.18, -2.20), (-6.18, -1.00)),  # West center face
+        ((-6.18, -1.00), (-5.64, -0.49)),  # North canted face
+    ]
+    for p_a, p_b in bay_faces:
+        vx, vy = p_b[0] - p_a[0], p_b[1] - p_a[1]
+        flen = math.hypot(vx, vy)
+        ang_f = math.atan2(vy, vx)
+        mx, my = 0.5 * (p_a[0] + p_b[0]), 0.5 * (p_a[1] + p_b[1])
+        win_w = flen - 0.16
+        # Top/bottom sash rails + horizontal center meeting rail + interior & exterior trim frame
+        mg_ext.box_rot((mx, my, 1.52), (win_w, 0.075, 0.06), (0, 0, ang_f), m_tr)
+        mg_ext.box_rot((mx, my, 3.17), (win_w, 0.075, 0.06), (0, 0, ang_f), m_tr)
+        mg_ext.box_rot((mx, my, 2.34), (win_w, 0.055, 0.042), (0, 0, ang_f), m_tr)
+        # Thin-sheet glazing pane cleanly centered in sash frame
+        mg_glass.box_rot((mx, my, 2.345), (win_w - 0.04, 0.008, 1.58), (0, 0, ang_f), M["MC_Glass_Exterior"])
+    # 3-Sided Hipped Gray Shingle Roof Cap over Canted Bay (10 mm proud & above cornice -> 0 SAT, horizontal shingles on all 3 facets!)
+    z_b0 = Z_F1_CLG + 0.175
+    z_b1 = Z_F1_CLG + 0.62
+    add_ext_roof_slab([(-5.58, -2.875, z_b0), (-6.335, -2.265, z_b0), (-5.58, -2.14, z_b1)], thick=0.07)  # South hip
+    add_ext_roof_slab([(-6.335, -2.265, z_b0), (-6.335, -0.935, z_b0), (-5.58, -1.06, z_b1), (-5.58, -2.14, z_b1)], thick=0.07)  # West center
+    add_ext_roof_slab([(-6.335, -0.935, z_b0), (-5.58, -0.325, z_b0), (-5.58, -1.06, z_b1)], thick=0.07)  # North hip
 
     # 3. Full-Width Raised Cedar/Mahogany Front Deck (South facade facing Wiggins St, img-6426.jpg!)
     # Main front deck: X = -5.65..+6.28, Y = -11.95..-9.50 (plus East porch extension Y = -9.50..-3.30, X = +4.10..+6.28)
@@ -1679,30 +1812,90 @@ def add_radiator(mg: MeshGroup, M, x, y, z0, length=0.95, along_x=True, green=Fa
 
 
 def add_swivel_chair(mg: MeshGroup, M, x, y, z0, yaw_deg=0.0, seat_mat=None):
-    """True 5-star caster swivel office/study chair (grounded cleanly on floor)."""
+    """Softened ergonomic 5-star caster swivel chair with rounded cushion bolsters & curved tubular armrests."""
     m_met = M["MC_Stainless"]
     m_bk = M["MC_Iron_Black"]
     m_up = seat_mat or M["MC_Fabric_Navy"]
     yaw = math.radians(yaw_deg)
+    c, s = math.cos(yaw), math.sin(yaw)
+
+    def loc(lx, ly, lz):
+        return (x + lx * c - ly * s, y + lx * s + ly * c, z0 + lz)
+
     # 5 radial legs + 5 casters
     for i in range(5):
         a = yaw + i * (2.0 * math.pi / 5.0)
         lx, ly = x + 0.27 * math.cos(a), y + 0.27 * math.sin(a)
         mg.cyl((x, y, z0 + 0.10), (lx, ly, z0 + 0.06), 0.016, m_met, segs=6)
         mg.cyl((lx, ly, z0 + 0.006), (lx, ly, z0 + 0.056), 0.022, m_bk, segs=8)
-    # Gas lift column
-    mg.cyl((x, y, z0 + 0.10), (x, y, z0 + 0.44), 0.026, m_bk, segs=8)
-    # Contoured seat & backrest
-    mg.box_rot((x, y, z0 + 0.465), (0.46, 0.44, 0.065), (0.0, 0.0, yaw), m_up)
-    bx = x - 0.20 * math.cos(yaw)
-    by = y - 0.20 * math.sin(yaw)
-    mg.box_rot((bx, by, z0 + 0.72), (0.06, 0.43, 0.42), (0.0, 0.0, yaw), m_up)
-    # Armrests
-    for s in (-1, 1):
-        ax = x - 0.23 * math.sin(yaw) * s
-        ay = y + 0.23 * math.cos(yaw) * s
-        mg.box_rot((ax, ay, z0 + 0.62), (0.30, 0.04, 0.03), (0.0, 0.0, yaw), m_bk)
-        mg.cyl((ax, ay, z0 + 0.48), (ax, ay, z0 + 0.61), 0.014, m_bk, segs=6)
+    # Gas lift column + curved spine bracket
+    mg.cyl((x, y, z0 + 0.10), (x, y, z0 + 0.43), 0.026, m_bk, segs=8)
+    mg.cyl(loc(-0.04, 0.0, 0.43), loc(-0.20, 0.0, 0.50), 0.022, m_bk, segs=8)
+    # Softened contoured seat w/ rounded front waterfall roll + slightly reclined cushioned backrest w/ rounded top crest!
+    mg.box_rot(loc(0.0, 0.0, 0.465), (0.44, 0.44, 0.065), (0.0, 0.0, yaw), m_up)
+    mg.cyl(loc(0.21, -0.21, 0.465), loc(0.21, 0.21, 0.465), 0.032, m_up, segs=10)
+    mg.box_rot(loc(-0.21, 0.0, 0.72), (0.062, 0.42, 0.38), (0.0, -0.14, yaw), m_up)
+    mg.cyl(loc(-0.235, -0.20, 0.90), loc(-0.235, 0.20, 0.90), 0.032, m_up, segs=10)
+    mg.cyl(loc(-0.185, -0.20, 0.54), loc(-0.185, 0.20, 0.54), 0.028, m_up, segs=10)
+    # Curved tubular loop armrests
+    for side in (-1, 1):
+        mg.cyl(loc(-0.14, side * 0.22, 0.62), loc(0.14, side * 0.22, 0.62), 0.018, m_bk, segs=8)
+        mg.cyl(loc(0.06, side * 0.22, 0.46), loc(0.12, side * 0.22, 0.62), 0.014, m_bk, segs=8)
+        mg.cyl(loc(-0.14, side * 0.22, 0.48), loc(-0.14, side * 0.22, 0.62), 0.014, m_bk, segs=8)
+
+
+def add_oval_parlor_chair(mg: MeshGroup, M, x, y, z0, yaw_deg=0.0, frame_mat=None, seat_mat=None):
+    """Victorian Louis-XVI oval-back parlor chair matching 04_1F_img-8289.jpg (tapered legs, oval oak medallion back!)."""
+    m_fr = frame_mat or M["MC_Oak_Victorian"]
+    m_st = seat_mat or M["MC_Fabric_Beige"]
+    yaw = math.radians(yaw_deg)
+    c, s = math.cos(yaw), math.sin(yaw)
+
+    def loc(lx, ly, lz):
+        return (x + lx * c - ly * s, y + lx * s + ly * c, z0 + lz)
+
+    # 4 slender tapered turned legs
+    for dx in (-0.19, 0.19):
+        for dy in (-0.19, 0.19):
+            mg.cyl(loc(dx, dy, 0.005), loc(dx, dy, 0.43), 0.014, m_fr, segs=8, r_top=0.022)
+    # Rounded upholstered cushion seat + wooden seat apron
+    mg.cyl(loc(0.0, 0.0, 0.42), loc(0.0, 0.0, 0.46), 0.24, m_fr, segs=16)
+    mg.cyl(loc(0.0, 0.0, 0.455), loc(0.0, 0.0, 0.505), 0.23, m_st, segs=16, r_top=0.215)
+    # Twin short rear back-support posts connecting seat to oval medallion
+    for dy in (-0.10, 0.10):
+        mg.cyl(loc(-0.19, dy, 0.44), loc(-0.20, dy, 0.60), 0.014, m_fr, segs=8)
+    # Sculpted 16-segment oval oak frame + tufted cream medallion cushion!
+    cz_ov = 0.78
+    ry_ov, rz_ov = 0.20, 0.23
+    for k in range(16):
+        a0 = k * (2.0 * math.pi / 16.0)
+        a1 = (k + 1) * (2.0 * math.pi / 16.0)
+        p0 = loc(-0.21, ry_ov * math.cos(a0), cz_ov + rz_ov * math.sin(a0))
+        p1 = loc(-0.21, ry_ov * math.cos(a1), cz_ov + rz_ov * math.sin(a1))
+        mg.cyl(p0, p1, 0.018, m_fr, segs=6)
+    mg.ico(loc(-0.20, 0.0, cz_ov), (0.042, ry_ov - 0.018, rz_ov - 0.018), m_st, subdiv=2, smooth=True, seed=31)
+
+
+def add_window_curtains(mg: MeshGroup, M, p_center, axis_x=True, w=1.10, z_top=3.20, z_bot=1.32, rod_offset=0.0):
+    """Crisp dark-iron curtain rod + softly pleated sheer white panels framing window sides (0 blocked glass!)."""
+    cx, cy = p_center
+    m_rod = M["MC_Iron_Black"]
+    m_cur = M["MC_Fabric_Curtain"]
+    half_r = w * 0.5 + 0.24
+    if axis_x:
+        mg.cyl((cx - half_r, cy + rod_offset, z_top), (cx + half_r, cy + rod_offset, z_top), 0.011, m_rod, segs=8)
+        for side in (-1, 1):
+            mg.ico((cx + side * (half_r + 0.02), cy + rod_offset, z_top), (0.022, 0.022, 0.022), m_rod, subdiv=1, smooth=True, seed=1)
+            for pi in range(3):
+                px = cx + side * (w * 0.5 - 0.04 + pi * 0.075)
+                mg.cyl((px, cy + rod_offset, z_bot), (px, cy + rod_offset, z_top - 0.02), 0.036, m_cur, segs=8)
+    else:
+        mg.cyl((cx + rod_offset, cy - half_r, z_top), (cx + rod_offset, cy + half_r, z_top), 0.011, m_rod, segs=8)
+        for side in (-1, 1):
+            mg.ico((cx + rod_offset, cy + side * (half_r + 0.02), z_top), (0.022, 0.022, 0.022), m_rod, subdiv=1, smooth=True, seed=2)
+            for pi in range(3):
+                py = cy + side * (w * 0.5 - 0.04 + pi * 0.075)
+                mg.cyl((cx + rod_offset, py, z_bot), (cx + rod_offset, py, z_top - 0.02), 0.036, m_cur, segs=8)
 
 
 def add_dining_chair(mg: MeshGroup, M, x, y, z0, yaw_deg=0.0, frame_mat=None, seat_mat=None):
@@ -1888,10 +2081,11 @@ def add_floor_with_cutout(mg: MeshGroup, z0, z1, mat_top, mat_bot, hole=None, in
         rects.append((mx0, mx1, my0, my1))
     else:
         hx0, hx1, hy0, hy1 = hole
-        rects.append((mx0, hx0 - 0.004, my0, my1))
-        rects.append((hx1 + 0.004, mx1, my0, my1))
-        rects.append((hx0 - 0.002, hx1 + 0.002, my0, hy0 - 0.004))
-        rects.append((hx0 - 0.002, hx1 + 0.002, hy1 + 0.004, my1))
+        # Exact 0.0 mm flush opposite-normal cutout joins -> ZERO Yeehaw/Hall ceiling seam lines & strict 0 SAT!
+        rects.append((mx0, hx0, my0, my1))
+        rects.append((hx1, mx1, my0, my1))
+        rects.append((hx0, hx1, my0, hy0))
+        rects.append((hx0, hx1, hy1, my1))
 
     # SW South-projection strip & SE South-projection bay (flush 0.0 mm seam joins -> ZERO ceiling lines & 0 SAT!)
     # SW strip extends to X = -3.93 to cover concave corner V10 cleanly (eliminates black corner speck in int_03/07!)
@@ -2004,11 +2198,45 @@ def build_basement(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
                   door=(2.10, 0.94, 2.08, 0), trim_mat=M["MC_Trim_White"])
 
     # --- BUM Lounge Furnishings (30_BSM & 32_BSM!) ---
-    # Warm camel-tan L-shaped microfiber sectional sofa facing the East white-brick TV wall!
-    add_sofa(mg_furn, M, -3.55, -4.35, z0, length=2.70, depth=0.96, yaw_deg=-90.0,
-             mat=M["MC_Fabric_Camel"], pillow_mat=M["MC_Rug_Cream"])
-    add_sofa(mg_furn, M, -1.75, -5.95, z0, length=2.30, depth=0.96, yaw_deg=0.0,
-             mat=M["MC_Fabric_Camel"], pillow_mat=M["MC_Rug_Cream"])
+    # Continuous L-Shaped Camel Microfiber Sectional Sofa w/ open corner wedge & SE chaise ottoman (10 mm clean part insets -> 0 SAT!)
+    m_cm = M["MC_Fabric_Camel"]
+    m_cr = M["MC_Rug_Cream"]
+    m_wd = M["MC_Walnut_Dark"]
+    # Lower deck frames (non-overlapping clean segments!)
+    for (fx0, fx1, fy0, fy1) in ((-4.08, -3.16, -5.39, -2.62), (-4.08, -3.16, -6.34, -5.41), (-3.14, -0.82, -6.34, -5.41), (-1.68, -0.82, -5.39, -4.38)):
+        mg_furn.box(fx0, fx1, fy0, fy1, z0 + 0.12, z0 + 0.275, m_cm)
+    # Tapered wooden feet under sectional corners
+    for fx, fy in ((-4.02, -2.68), (-3.22, -2.68), (-4.02, -6.28), (-0.88, -6.28), (-0.88, -4.44), (-1.62, -4.44)):
+        mg_furn.cyl((fx, fy, z0 + 0.005), (fx, fy, z0 + 0.12), 0.028, m_wd, segs=8)
+    # Continuous L-shaped backrest along West & South outer perimeter (10 mm inset from deck outer faces -> 0 SAT!)
+    mg_furn.box(-4.068, -3.88, -6.328, -2.79, z0 + 0.285, z0 + 0.78, m_cm)
+    mg_furn.box(-3.868, -0.99, -6.328, -6.14, z0 + 0.285, z0 + 0.78, m_cm)
+    mg_furn.cyl((-3.974, -6.234, z0 + 0.785), (-3.974, -2.72, z0 + 0.785), 0.078, m_cm, segs=10)
+    mg_furn.cyl((-3.94, -6.234, z0 + 0.785), (-0.90, -6.234, z0 + 0.785), 0.078, m_cm, segs=10)
+    # Rolled outer arms ONLY at the two outer ends (strictly clear of backrest & deck faces -> 0 SAT!)
+    mg_furn.box(-4.065, -3.175, -2.775, -2.635, z0 + 0.285, z0 + 0.56, m_cm)
+    mg_furn.cyl((-4.03, -2.705, z0 + 0.58), (-3.21, -2.705, z0 + 0.58), 0.092, m_cm, segs=12)
+    mg_furn.box(-0.975, -0.835, -6.325, -5.425, z0 + 0.285, z0 + 0.56, m_cm)
+    mg_furn.cyl((-0.905, -6.29, z0 + 0.58), (-0.905, -5.45, z0 + 0.58), 0.092, m_cm, segs=12)
+    # Plush individual seat cushions (West 3 seats + Corner seat + South 2 seats + Chaise lounge cushion — strictly separated -> 0 SAT!)
+    for cy_s in (-3.22, -4.08, -4.94):
+        mg_furn.box(-3.86, -3.175, cy_s - 0.41, cy_s + 0.41, z0 + 0.292, z0 + 0.44, m_cm)
+        mg_furn.cyl((-3.17, cy_s - 0.39, z0 + 0.366), (-3.17, cy_s + 0.39, z0 + 0.366), 0.070, m_cm, segs=10)
+        mg_furn.box_rot((-3.76, cy_s, z0 + 0.63), (0.15, 0.80, 0.35), (0.0, 0.14, 0.0), m_cm)
+    # Corner wedge cushion + back cushions
+    mg_furn.box(-3.86, -3.175, -6.11, -5.42, z0 + 0.292, z0 + 0.44, m_cm)
+    mg_furn.box_rot((-3.74, -5.76, z0 + 0.63), (0.15, 0.64, 0.35), (0.0, 0.14, 0.0), m_cm)
+    for cx_s in (-2.78, -2.06):
+        mg_furn.box(cx_s - 0.34, cx_s + 0.34, -6.11, -5.425, z0 + 0.292, z0 + 0.44, m_cm)
+        mg_furn.cyl((cx_s - 0.32, -5.425, z0 + 0.366), (cx_s + 0.32, -5.425, z0 + 0.366), 0.070, m_cm, segs=10)
+        mg_furn.box_rot((cx_s, -6.01, z0 + 0.63), (0.66, 0.15, 0.35), (0.14, 0.0, 0.0), m_cm)
+    # SE Chaise lounge cushion (strictly clear of South seat at X=-1.72 -> 0 SAT!)
+    mg_furn.box(-1.66, -0.99, -6.11, -4.40, z0 + 0.292, z0 + 0.44, m_cm)
+    mg_furn.cyl((-1.64, -4.40, z0 + 0.366), (-1.01, -4.40, z0 + 0.366), 0.070, m_cm, segs=10)
+    mg_furn.box_rot((-1.325, -6.01, z0 + 0.63), (0.62, 0.15, 0.35), (0.14, 0.0, 0.0), m_cm)
+    # 4 plush cream throw pillows nestled along sectional corners
+    for px, py, rot_p in ((-3.60, -3.00, (0.1, 0.2, 0.3)), (-3.62, -5.70, (0.15, 0.15, 0.78)), (-2.55, -5.82, (0.2, 0.0, 0.0)), (-1.20, -5.75, (0.2, -0.1, -0.3))):
+        mg_furn.ico((px, py, z0 + 0.56), (0.18, 0.12, 0.18), m_cr, subdiv=2, smooth=True, seed=20)
     # Floating walnut wall shelf + framed 'M' art, books & greenery + Recessed Framed Hopper Windows on West wall (30_BSM!)
     mg_furn.box(-5.20, -4.94, -5.45, -2.95, z0 + 1.66, z0 + 1.70, M["MC_Walnut_Dark"])
     # Framed 'M' art, stacked books & potted plant on walnut shelf
@@ -2094,7 +2322,7 @@ def build_basement(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
         mg_furn.box(0.28, 1.06, wy - 0.38, wy + 0.38, z0 + 0.01, z0 + 0.94, M["MC_Cabinet_White"])
         # Sloped rear control backsplash console w/ rotary black/chrome dials
         mg_furn.box(0.88, 1.06, wy - 0.36, wy + 0.36, z0 + 0.944, z0 + 1.14, M["MC_Cabinet_White"])
-        mg_furn.box(0.86, 0.878, wy - 0.32, wy + 0.32, z0 + 0.98, z0 + 1.10, M["MC_Tile_Slate"])
+        mg_furn.box(0.86, 0.878, wy - 0.32, wy + 0.32, z0 + 0.98, z0 + 1.10, M["MC_Charcoal_Matte"])
         for dy_d in (-0.20, 0.0, 0.20):
             mg_furn.cyl((0.855, wy + dy_d, z0 + 1.04), (0.835, wy + dy_d, z0 + 1.04), 0.026, M["MC_Stainless"], segs=10)
         # Recessed hinged top lid + stainless handle strip (washers vs front-load dryer porthole!)
@@ -2106,7 +2334,7 @@ def build_basement(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
             mg_furn.cyl((0.252, wy, z0 + 0.52), (0.262, wy, z0 + 0.52), 0.17, M["MC_Screen_Black"], segs=16)
     # Extra white overflow fridge w/ split freezer/fridge doors & vertical stainless handles (33_BSM!)
     mg_furn.box(-2.40, -1.62, 7.15, 7.98, z0 + 0.01, z0 + 1.72, M["MC_Cabinet_White"])
-    mg_furn.box(-2.38, -1.64, 7.135, 7.148, z0 + 1.24, z0 + 1.26, M["MC_Tile_Slate"])  # door split seam
+    mg_furn.box(-2.38, -1.64, 7.135, 7.148, z0 + 1.24, z0 + 1.26, M["MC_Charcoal_Matte"])  # door split seam
     mg_furn.cyl((-2.28, 7.10, z0 + 1.32), (-2.28, 7.10, z0 + 1.62), 0.014, M["MC_Stainless"], segs=8)
     mg_furn.cyl((-2.28, 7.10, z0 + 0.82), (-2.28, 7.10, z0 + 1.18), 0.014, M["MC_Stainless"], segs=8)
     # White member laundry cubby shelves along West wall + colorful laundry baskets inside cubbies!
@@ -2151,9 +2379,10 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     # 1F floor slab with clean cutout over basement stair (X=1.95..3.08, Y=0.45..3.45)
     add_floor_with_cutout(mg_arch, Z_BSM_CLG, z0, M["MC_Floor_Hardwood"], M["MC_Ceiling_White"],
                           hole=(1.95, 3.08, 0.45, 3.45))
-    # 1F West Dining Bay Window floor & ceiling inside the bay (-6.04..-5.62, -2.62..-0.58; clean 16 mm clear!)
-    mg_arch.box(-6.04, -5.62, -2.62, -0.58, Z_BSM_CLG + 0.02, z0 - 0.016, M["MC_Floor_Hardwood"])
-    mg_arch.box(-6.04, -5.62, -2.62, -0.58, z1 - 0.095, z1 - 0.024, M["MC_Ceiling_White"])
+    # 1F West Canted Dining Bay Window floor & ceiling matching trapezoidal bay footprint!
+    bay_in_pts = [(-5.60, -2.62), (-6.12, -2.16), (-6.12, -1.04), (-5.60, -0.58)]
+    mg_arch.prism(bay_in_pts, Z_BSM_CLG + 0.02, z0 - 0.016, M["MC_Floor_Hardwood"])
+    mg_arch.prism(bay_in_pts, z1 - 0.095, z1 - 0.024, M["MC_Ceiling_White"])
 
     # --- Signature Foyer White Tile Floor + Burgundy-Rose 'M' Mosaic Inlay (01_1F!) ---
     # Raised 8 mm cleanly above z0 floor slab over SE Foyer (X = +0.76..+3.74, Y = -9.14..-6.20)
@@ -2165,8 +2394,8 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     mg_arch.box(mx - 0.32, mx - 0.08, my + 0.14, my + 0.36, z0 + 0.026, z0 + 0.032, M["MC_Tile_RoseM"])
     mg_arch.box(mx + 0.08, mx + 0.32, my + 0.14, my + 0.36, z0 + 0.026, z0 + 0.032, M["MC_Tile_RoseM"])
     mg_arch.box(mx - 0.10, mx + 0.10, my - 0.10, my + 0.12, z0 + 0.026, z0 + 0.032, M["MC_Tile_RoseM"])
-    # Dark entry doormat inside East entry door
-    mg_furn.box(3.05, 3.68, -8.35, -7.45, z0 + 0.026, z0 + 0.042, M["MC_Tile_Slate"])
+    # Dark woven entry doormat inside East entry door
+    mg_furn.box(3.05, 3.68, -8.35, -7.45, z0 + 0.026, z0 + 0.042, M["MC_Charcoal_Matte"])
 
     # --- Kitchen Gray Wood-Plank Floor Overlay (North rear, Y = +3.60..+8.08, strictly clear of South wall!) ---
     mg_arch.box(-5.24, 3.74, 3.60, 8.08, z0 + 0.008, z0 + 0.018, M["MC_Floor_GrayPlank"])
@@ -2191,9 +2420,12 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     # 4. East 1F Suite Wall X = +3.74 separating Hall/Stairs from Office, Guest Bath & Guest Bedroom
     add_partition(mg_arch, 3.68, 3.80, -2.994, 3.42, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Cream"],
                   door=(-1.75, 0.88, 2.25, 38), trim_mat=m_oak, bb_mat=m_oak)
-    # Seal concave corner V05 gap cleanly at SW corner of 1F Office (X = 3.680..3.924, Y = -3.104..-2.994 -> ZERO corner gap & 0 SAT!)
+    # Seal concave corner V05 gap cleanly at SW corner of 1F Office + continuous oak baseboard to Edge 4 (ZERO 8 cm gap in int_06!)
     mg_arch.box(3.680, 3.924, -3.104, -2.994, z0, z1, M["MC_Wall_Cream"])
-    mg_arch.box(3.828, 3.924, -2.992, -2.976, z0 + 0.020, z0 + 0.155, m_oak)
+    mg_arch.box(3.828, 4.048, -2.992, -2.976, z0 + 0.020, z0 + 0.155, m_oak)
+    # Continuous 1F Living oak baseboard wrap around SW notch V10 (eliminates baseboard stop gap in int_03!)
+    mg_arch.box(-3.828, -3.812, -8.75, -8.198, z0 + 0.024, z0 + 0.159, m_oak)
+    mg_arch.box(-4.06, -3.830, -8.196, -8.180, z0 + 0.020, z0 + 0.155, m_oak)
     # Cross dividers inside East Suite: Office (Y=-2.98..-0.55), Guest Bath (-0.55..+1.10), Guest Bedroom (+1.10..+3.40)
     add_partition(mg_arch, 3.82, 6.062, -0.60, -0.50, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_SkyBlue"],
                   door=(4.45, 0.78, 2.15, 0), trim_mat=M["MC_Trim_White"], bb_mat=M["MC_Trim_White"])
@@ -2224,7 +2456,10 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
         bx += 0.14
 
     # --- FOYER FURNISHINGS (01_1F, 02_1F, 03_1F!) ---
-    add_radiator(mg_furn, M, 1.55, -8.88, z0 + 0.012, length=0.92, along_x=True, green=True)
+    # Dark-green cast-iron radiator cleanly on West solid wall clear of South window oak casing (X=0.88..1.60 vs casing X=1.75!)
+    add_radiator(mg_furn, M, 1.24, -8.92, z0 + 0.012, length=0.72, along_x=True, green=True)
+    # Twin sheer white floor-length curtains framing Foyer South window (01_1F_img-8297.jpg; 0 blocked glass!)
+    add_window_curtains(mg_furn, M, (2.38, -9.14), axis_x=True, w=1.08, z_top=3.26, z_bot=z0 + 0.18, rod_offset=0.05)
     # Small green foyer bench beside radiator
     mg_furn.box(0.82, 1.24, -8.70, -7.75, z0 + 0.42, z0 + 0.47, M["MC_Radiator_Green"])
     for bx in (0.86, 1.20):
@@ -2299,24 +2534,32 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     mg_furn.box(-3.65, -0.55, -7.25, -4.75, z0 + 0.004, z0 + 0.022, M["MC_Rug_Cream"])
     add_sofa(mg_furn, M, -2.15, -7.85, z0, length=2.25, depth=0.88, yaw_deg=0.0,
              mat=M["MC_Fabric_Beige"], pillow_mat=M["MC_Fabric_Blush"])
-    # Espresso coffee table w/ smooth rounded multi-petal floral bouquet in vase!
+    # Espresso coffee table w/ framed wood serving tray & smooth rounded multi-petal floral bouquet in vase (04_1F!)
     mg_furn.box(-2.80, -1.50, -6.45, -5.65, z0 + 0.44, z0 + 0.49, m_wl)
     for cx in (-2.74, -1.56):
         for cy in (-6.39, -5.71):
             mg_furn.box(cx - 0.028, cx + 0.028, cy - 0.028, cy + 0.028, z0 + 0.024, z0 + 0.44, m_wl)
-    mg_furn.cyl((-2.15, -6.05, z0 + 0.49), (-2.15, -6.05, z0 + 0.66), 0.055, M["MC_Radiator_Green"], segs=16, r_top=0.072)
+    # Light-oak framed serving tray w/ raised perimeter lip & brass handles under floral vase
+    mg_furn.box(-2.38, -1.92, -6.26, -5.84, z0 + 0.494, z0 + 0.510, m_oak)
+    mg_furn.box(-2.38, -1.92, -6.26, -6.235, z0 + 0.512, z0 + 0.542, m_oak)
+    mg_furn.box(-2.38, -1.92, -5.865, -5.84, z0 + 0.512, z0 + 0.542, m_oak)
+    mg_furn.box(-2.38, -2.355, -6.232, -5.868, z0 + 0.512, z0 + 0.542, m_oak)
+    mg_furn.box(-1.945, -1.92, -6.232, -5.868, z0 + 0.512, z0 + 0.542, m_oak)
+    mg_furn.cyl((-2.15, -6.05, z0 + 0.514), (-2.15, -6.05, z0 + 0.68), 0.055, M["MC_Radiator_Green"], segs=16, r_top=0.072)
     for fi in range(11):
         fa = fi * 2.39996
         fr = 0.025 + 0.085 * ((fi % 4) / 3.0)
-        fz = z0 + 0.71 + 0.055 * math.sin(fi * 1.7)
+        fz = z0 + 0.73 + 0.055 * math.sin(fi * 1.7)
         fx_, fy_ = -2.15 + fr * math.cos(fa), -6.05 + fr * math.sin(fa)
-        mg_furn.cyl((-2.15, -6.05, z0 + 0.62), (fx_, fy_, fz), 0.005, M["MC_Foliage_Green"], segs=5)
+        mg_furn.cyl((-2.15, -6.05, z0 + 0.64), (fx_, fy_, fz), 0.005, M["MC_Foliage_Green"], segs=5)
         fmat = M["MC_Flower_Pink"] if fi % 3 != 0 else M["MC_Porcelain"]
         mg_furn.ico((fx_, fy_, fz + 0.015), (0.032, 0.032, 0.022), fmat, subdiv=2, smooth=True, seed=50 + fi)
-    # Two oval-back parlor chairs on West side + white radiator
-    add_dining_chair(mg_furn, M, -4.45, -6.30, z0, yaw_deg=0.0, frame_mat=M["MC_Oak_Victorian"], seat_mat=M["MC_Fabric_Beige"])
-    add_dining_chair(mg_furn, M, -4.45, -7.10, z0, yaw_deg=0.0, frame_mat=M["MC_Oak_Victorian"], seat_mat=M["MC_Fabric_Beige"])
+    # Two iconic Victorian oval-back parlor chairs on West side + white radiator + sheer white curtains (04_1F_img-8289.jpg!)
+    add_oval_parlor_chair(mg_furn, M, -4.45, -6.05, z0, yaw_deg=0.0, frame_mat=M["MC_Oak_Victorian"], seat_mat=M["MC_Fabric_Beige"])
+    add_oval_parlor_chair(mg_furn, M, -4.45, -6.85, z0, yaw_deg=0.0, frame_mat=M["MC_Oak_Victorian"], seat_mat=M["MC_Fabric_Beige"])
     add_radiator(mg_furn, M, -5.06, -7.65, z0, length=0.95, along_x=False, green=False)
+    add_window_curtains(mg_furn, M, (-1.96, -8.74), axis_x=True, w=1.34, z_top=3.26, z_bot=z0 + 0.16, rod_offset=0.06)
+    add_window_curtains(mg_furn, M, (-5.28, -6.21), axis_x=False, w=1.08, z_top=3.26, z_bot=z0 + 0.16, rod_offset=0.06)
     # Framed botanical art on East wall of Living Room
     mg_furn.box(0.47, 0.50, -7.45, -6.75, z0 + 1.35, z0 + 2.20, m_oak)
     mg_furn.quad((0.462, -6.78, z0 + 1.39), (0.462, -7.42, z0 + 1.39), (0.462, -7.42, z0 + 2.16), (0.462, -6.78, z0 + 2.16), M["MC_Tex_ArtHome"])
@@ -2416,13 +2659,32 @@ def build_first_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     # Fire extinguisher
     mg_furn.cyl((3.88, 5.45, z0 + 1.05), (3.88, 5.45, z0 + 1.55), 0.075, M["MC_FireRed"], segs=12)
 
+    # Subtle white top roller-blind valances on Kitchen West & North windows (strictly above glass top -> 0 blocked glazing!)
+    mg_furn.box(-5.26, -5.20, 5.26, 6.42, 3.06, 3.16, M["MC_Fabric_Curtain"])
+    for kx_w in (-3.60, -2.10):
+        mg_furn.box(kx_w - 0.56, kx_w + 0.56, 8.12, 8.18, 3.06, 3.16, M["MC_Fabric_Curtain"])
     # --- 1F EAST SUITE: OFFICE, GUEST BATH & GUEST BEDROOM (11_1F, 15_1F, 16_1F!) ---
-    # PC '21 Office (X = 3.82..6.06, Y = -2.96..-0.62)
-    add_desk(mg_furn, M, 5.45, -1.80, z0, w=1.25, d=0.64, yaw_deg=-90.0, desk_mat=M["MC_Oak_Victorian"])
-    add_swivel_chair(mg_furn, M, 4.78, -1.80, z0, yaw_deg=0.0, seat_mat=M["MC_Iron_Black"])
-    # Framed Maclure Cooperative Sisterhood Composite on Office South wall (faces +Y -> right-to-left X!)
+    # PC '21 Office (X = 3.82..6.06, Y = -2.96..-0.62; mahogany desk, printer stand w/ white inkjet printer, mug & framed wall prints!)
+    add_desk(mg_furn, M, 5.45, -1.65, z0, w=1.22, d=0.62, yaw_deg=-90.0, desk_mat=M["MC_Oak_Victorian"])
+    add_swivel_chair(mg_furn, M, 4.78, -1.65, z0, yaw_deg=0.0, seat_mat=M["MC_Iron_Black"])
+    # Desk coffee mug + scented candle
+    mg_furn.cyl((5.32, -1.25, z0 + 0.764), (5.32, -1.25, z0 + 0.855), 0.042, M["MC_Iron_Black"], segs=12)
+    mg_furn.cyl((5.58, -1.16, z0 + 0.764), (5.58, -1.16, z0 + 0.840), 0.038, M["MC_Rug_Cream"], segs=12)
+    # Matching mahogany printer stand cabinet beside desk + sculpted white inkjet printer w/ paper tray (11_1F_img-0562!)
+    mg_furn.box(5.18, 5.76, -2.84, -2.30, z0 + 0.01, z0 + 0.82, M["MC_Oak_Victorian"])
+    mg_furn.box(5.15, 5.78, -2.86, -2.28, z0 + 0.824, z0 + 0.855, M["MC_Oak_Victorian"])
+    mg_furn.box(5.162, 5.176, -2.80, -2.34, z0 + 0.58, z0 + 0.78, M["MC_Oak_Victorian"])   # upper drawer front
+    mg_furn.box(5.145, 5.160, -2.62, -2.52, z0 + 0.67, z0 + 0.70, M["MC_Stainless"])       # chrome cup pull
+    mg_furn.box(5.26, 5.68, -2.78, -2.36, z0 + 0.86, z0 + 1.02, M["MC_Porcelain"])         # white inkjet printer body
+    mg_furn.box(5.22, 5.26, -2.72, -2.42, z0 + 0.88, z0 + 0.93, M["MC_Charcoal_Matte"])    # dark output tray
+    mg_furn.box_rot((5.56, -2.57, z0 + 1.09), (0.012, 0.22, 0.16), (0.0, 0.25, 0.0), M["MC_Porcelain"])  # paper sheet in rear feeder
+    # Framed Maclure Cooperative Sisterhood Composite on Office South wall + small decorative wall prints on East/South wall!
     mg_furn.box(4.45, 5.65, -2.94, -2.90, z0 + 1.25, z0 + 2.15, m_oak)
     mg_furn.quad((5.61, -2.89, z0 + 1.29), (4.49, -2.89, z0 + 1.29), (4.49, -2.89, z0 + 2.11), (5.61, -2.89, z0 + 2.11), M["MC_Tex_Composite"])
+    for py_art, pz_art in ((-2.45, 1.82), (-2.45, 1.38)):
+        mg_furn.box(6.05, 6.08, py_art - 0.18, py_art + 0.18, z0 + pz_art - 0.18, z0 + pz_art + 0.18, m_oak)
+        mg_furn.quad((6.042, py_art + 0.14, z0 + pz_art - 0.14), (6.042, py_art - 0.14, z0 + pz_art - 0.14),
+                     (6.042, py_art - 0.14, z0 + pz_art + 0.14), (6.042, py_art + 0.14, z0 + pz_art + 0.14), M["MC_Tex_ArtHome"])
     # Sky-Blue Guest Bath (X = 3.82..6.06, Y = -0.48..+1.04, 15_1F!)
     add_hollow_sink(mg_furn, M, 4.90, -0.22, z0, w=0.56, d=0.44, yaw_deg=0.0, pedestal=True)
     mg_furn.box(4.58, 5.22, -0.47, -0.44, z0 + 1.15, z0 + 1.95, M["MC_Mirror"])
@@ -2485,16 +2747,19 @@ def build_second_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
                   door=(-0.45, 0.90, 2.18, 30), trim_mat=m_wh, bb_mat=m_wh)
     add_partition(mg_arch, 0.320, 3.10, 2.19, 2.31, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Blush"],
                   door=(1.20, 0.90, 2.18, -30), trim_mat=m_wh, bb_mat=m_wh)
-    # 2F Community Bath North & South closure partitions (aligned 100% flush to Edge 2 Y=3.186 & Edge 4 X=3.926 -> ZERO slit or step!)
-    add_partition(mg_arch, 3.24, 5.294, 3.186, 3.296, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Blush"],
+    # 2F Community Bath North & South closure partitions (exact 0.0 mm flush join at X=5.298 -> ZERO vertical seam behind mirror!)
+    add_partition(mg_arch, 3.24, 5.298, 3.186, 3.296, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Blush"],
                   trim_mat=m_wh, bb_mat=m_wh)
-    add_partition(mg_arch, 3.24, 3.924, -3.104, -2.994, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Cream"],
+    add_partition(mg_arch, 3.24, 3.926, -3.104, -2.994, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Cream"],
                   trim_mat=m_wh, bb_mat=m_wh)
     add_partition(mg_arch, 0.252, 0.388, 2.318, 8.11, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Blush"],
                   trim_mat=m_wh, bb_mat=m_wh)
     # 2F Community Bathroom West wall X = +3.18 (Y = -3.104..+3.296 -> encloses 100% of Bath corners airtight!)
     add_partition(mg_arch, 3.12, 3.24, -3.104, 3.296, z0, z1, M["MC_Wall_Cream"], M["MC_Wall_Cream"],
                   door=(1.15, 0.88, 2.18, -38), trim_mat=M["MC_Stall_Navy"], bb_mat=m_wh)
+    # Continuous 2F Tea white baseboard wrap around SW notch V10
+    mg_arch.box(-3.828, -3.812, -8.75, -8.198, z0 + 0.024, z0 + 0.144, m_wh)
+    mg_arch.box(-4.06, -3.830, -8.196, -8.180, z0 + 0.020, z0 + 0.140, m_wh)
 
     # --- 2F Main Stair Complete Safety Guardrail (West + South around cutout) + Stair Ascending to 3F CAD! ---
     for px, py in ((1.92, -3.87), (3.08, -3.87), (1.92, 0.30)):
@@ -2515,6 +2780,8 @@ def build_second_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
         bx += 0.14
     add_stair_flight(mg_arch, M, 0.55, 1.55, -3.55, 0.25, z0, Z_F3, n_steps=15,
                      tread_mat=M["MC_Oak_Victorian"], rail_mat=m_wh, side_rail=True)
+    # Crisp white stairwell ceiling-cutout rim liner sealing the gap at top of 2F->3F stringer (11 mm clear of stringer -> 0 SAT!)
+    mg_arch.box(0.520, 0.540, -3.58, 0.28, Z_F2_CLG + 0.004, Z_F3 - 0.010, M["MC_Ceiling_White"])
 
     # Hallway 'Proud to be a Lady of Maclure!' & Duties Board (19_2F, 20_2F!)
     mg_furn.quad((-0.76, -2.10, z0 + 1.25), (-0.76, -0.90, z0 + 1.25), (-0.76, -0.90, z0 + 2.05), (-0.76, -2.10, z0 + 2.05), M["MC_Tex_DutiesBoard"])
@@ -2536,7 +2803,7 @@ def build_second_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     # Storage bins alternating blush & charcoal inside cube wall
     for ri in range(5):
         for ci in range(4):
-            bm = M["MC_Fabric_Blush"] if (ri + ci) % 2 == 0 else M["MC_Tile_Slate"]
+            bm = M["MC_Fabric_Blush"] if (ri + ci) % 2 == 0 else M["MC_Charcoal_Matte"]
             cy = -7.40 + ci * 0.80
             cz = z0 + 0.08 + ri * 0.38
             mg_furn.box(0.02, 0.40, cy - 0.32, cy + 0.32, cz, cz + 0.30, bm)
@@ -2596,49 +2863,77 @@ def build_second_floor(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
     add_swivel_chair(mg_furn, M, 4.00, 6.60, z0, yaw_deg=0.0, seat_mat=M["MC_Fabric_Beige"])
     add_sofa(mg_furn, M, 2.25, 7.20, z0, length=1.85, depth=0.84, yaw_deg=180.0, mat=M["MC_Fabric_Blush"])
 
-    # --- 2F COMMUNITY BATHROOM (2 Tiled Showers w/ Chrome Fixtures & Pleated Curtains, 3 Charcoal Stalls, Double Vanity!) ---
+    # --- 2F COMMUNITY BATHROOM (2 Tiled Showers w/ Geometric Patterned Curtains, 3 Charcoal Stalls, Recessed Double Vanity!) ---
     zb2 = z0 + 0.020
+    # Generous 70 cm central aisle (X=4.36..5.04) so patterned curtains, chrome showerheads & open stall doors read unobstructed!
     for sy0, sy1 in ((-2.85, -1.72), (-1.62, -0.49)):
-        # Porcelain shower curb/pan + crisp white subway-tile divider walls (replaces blank cream slabs!)
-        mg_arch.box(4.95, 6.06, sy0, sy1, zb2, z0 + 0.14, M["MC_Porcelain"])
-        mg_arch.box(4.95, 6.06, sy1, sy1 + 0.10, zb2, z0 + 2.22, M["MC_Subway_Tile"])
+        # Porcelain shower curb/pan + crisp white subway-tile divider walls
+        mg_arch.box(5.05, 6.06, sy0, sy1, zb2, z0 + 0.14, M["MC_Porcelain"])
+        mg_arch.box(5.05, 6.06, sy1, sy1 + 0.10, zb2, z0 + 2.22, M["MC_Subway_Tile"])
         # Wainscot East subway-tile liner strictly below 2F East window sill (z0 + 0.80 < 4.75 -> 0 blocked glazing!)
         mg_arch.box(6.03, 6.07, sy0 + 0.01, sy1 - 0.01, z0 + 0.145, z0 + 0.78, M["MC_Subway_Tile"])
         # Chrome showerhead, angled arm & mixing valve mounted cleanly on North tiled divider wall!
-        mg_furn.cyl((5.52, sy1 - 0.01, z0 + 1.98), (5.52, sy1 - 0.18, z0 + 1.92), 0.012, M["MC_Stainless"], segs=8)
-        mg_furn.cyl((5.52, sy1 - 0.18, z0 + 1.92), (5.52, sy1 - 0.23, z0 + 1.87), 0.052, M["MC_Stainless"], segs=12, r_top=0.018)
-        mg_furn.cyl((5.52, sy1 - 0.01, z0 + 1.15), (5.52, sy1 - 0.06, z0 + 1.15), 0.055, M["MC_Stainless"], segs=12)
-        # Chrome curtain rod + undulating pleated brown-patterned shower curtains drawn slightly back to reveal tiled stall!
-        mg_furn.cyl((4.98, sy0 + 0.04, z0 + 2.08), (4.98, sy1 - 0.04, z0 + 2.08), 0.014, M["MC_Stainless"], segs=8)
+        mg_furn.cyl((5.58, sy1 - 0.01, z0 + 1.98), (5.58, sy1 - 0.18, z0 + 1.92), 0.012, M["MC_Stainless"], segs=8)
+        mg_furn.cyl((5.58, sy1 - 0.18, z0 + 1.92), (5.58, sy1 - 0.23, z0 + 1.87), 0.052, M["MC_Stainless"], segs=12, r_top=0.018)
+        mg_furn.cyl((5.58, sy1 - 0.01, z0 + 1.15), (5.58, sy1 - 0.06, z0 + 1.15), 0.055, M["MC_Stainless"], segs=12)
+        # Chrome curtain rod + undulating pleated geometric-patterned brown/taupe shower curtains (26_2F_1_2.jpg!)
+        mg_furn.cyl((5.08, sy0 + 0.04, z0 + 2.08), (5.08, sy1 - 0.04, z0 + 2.08), 0.014, M["MC_Stainless"], segs=8)
         for p_i in range(7):
             py_p = sy0 + 0.10 + p_i * 0.108
-            px_p = 4.98 + (0.022 if p_i % 2 == 0 else -0.022)
+            px_p = 5.08 + (0.022 if p_i % 2 == 0 else -0.022)
             mg_furn.cyl((px_p, py_p, z0 + 0.16), (px_p, py_p, z0 + 2.05), 0.046, M["MC_Shower_Curtain"], segs=8)
-        mg_furn.box(4.54, 4.90, sy0 + 0.16, sy1 - 0.16, z0 + 0.026, z0 + 0.038, M["MC_Iron_Black"])  # bath mat clear of stall pilasters
-    # 3 dark charcoal/navy toilet stalls along West/South side (X = 3.26..4.45, Y = -2.85..-0.10)
+        mg_furn.box(4.56, 4.98, sy0 + 0.16, sy1 - 0.16, z0 + 0.026, z0 + 0.038, M["MC_Iron_Black"])  # dark bath mat
+    # 3 dark charcoal/navy toilet stalls along West/South side (X = 3.26..4.36, Y = -2.85..-0.10)
     for k in range(3):
         ty = -2.40 + k * 0.90
-        add_toilet(mg_furn, M, 3.62, ty, zb2, yaw_deg=-90.0)
-        mg_furn.box(3.30, 4.46, ty + 0.42, ty + 0.46, z0 + 0.30, z0 + 1.85, M["MC_Stall_Navy"])
+        add_toilet(mg_furn, M, 3.60, ty, zb2, yaw_deg=-90.0)
+        mg_furn.box(3.30, 4.36, ty + 0.42, ty + 0.46, z0 + 0.30, z0 + 1.85, M["MC_Stall_Navy"])
         # Floor-anchored front pilasters + overhead headrail
-        mg_furn.box(4.42, 4.48, ty + 0.38, ty + 0.50, zb2, z0 + 2.08, M["MC_Stall_Navy"])
+        mg_furn.box(4.32, 4.38, ty + 0.38, ty + 0.50, zb2, z0 + 2.08, M["MC_Stall_Navy"])
         # Middle stall door swung ajar revealing toilet!
         if k == 1:
-            mg_furn.box_rot((4.18, ty + 0.08, z0 + 1.08), (0.036, 0.72, 1.50), (0, 0, math.radians(-58)), M["MC_Stall_Navy"])
+            mg_furn.box_rot((4.08, ty + 0.08, z0 + 1.08), (0.036, 0.72, 1.50), (0, 0, math.radians(-58)), M["MC_Stall_Navy"])
         else:
-            mg_furn.box(4.43, 4.47, ty - 0.36, ty + 0.36, z0 + 0.32, z0 + 1.82, M["MC_Stall_Navy"])
+            mg_furn.box(4.33, 4.37, ty - 0.36, ty + 0.36, z0 + 0.32, z0 + 1.82, M["MC_Stall_Navy"])
     # Stainless stall headrail cleanly trimmed flush at last front pilaster Y = -0.10 (ZERO cantilevered overhang!)
-    mg_furn.box(4.42, 4.48, -2.85, -0.10, z0 + 2.085, z0 + 2.14, M["MC_Stainless"])
-    # Double-sink vanity along North wall of 2F Bath (X = 3.95..5.95, Y = 2.45..3.10)
-    mg_furn.box(4.00, 5.95, 2.50, 3.12, zb2, z0 + 0.80, M["MC_Cabinet_White"])
-    # Articulated white vanity doors & stainless pulls (clean 4 cm spacing between doors -> 0 SAT!)
+    mg_furn.box(4.32, 4.38, -2.85, -0.10, z0 + 2.085, z0 + 2.14, M["MC_Stainless"])
+    # Double-sink vanity along North wall of 2F Bath with TRUE RECESSED PORCELAIN BASINS & CURVED CHROME GOOSENECK FAUCETS!
+    # Lower cabinet box stopped cleanly at z0 + 0.64 under basins, front/side apron up to z0 + 0.80, quartz counter w/ open cutouts!
+    mg_furn.box(4.00, 5.95, 2.50, 3.16, zb2, z0 + 0.635, M["MC_Cabinet_White"])
+    mg_furn.box(4.00, 5.95, 2.50, 2.58, z0 + 0.638, z0 + 0.798, M["MC_Cabinet_White"])     # front apron rail
+    mg_furn.box(4.00, 5.95, 3.04, 3.16, z0 + 0.638, z0 + 0.798, M["MC_Cabinet_White"])     # rear apron rail
+    mg_furn.box(4.00, 4.26, 2.582, 3.038, z0 + 0.638, z0 + 0.798, M["MC_Cabinet_White"])   # left end apron
+    mg_furn.box(5.69, 5.95, 2.582, 3.038, z0 + 0.638, z0 + 0.798, M["MC_Cabinet_White"])   # right end apron
+    mg_furn.box(4.78, 5.17, 2.582, 3.038, z0 + 0.638, z0 + 0.798, M["MC_Cabinet_White"])   # center divider
+    # White quartz vanity countertop with TWO open recessed basin cutouts (X=4.28..4.76 & X=5.19..5.67, Y=2.62..2.98)!
+    mg_furn.box(3.98, 5.97, 2.48, 2.62, z0 + 0.800, z0 + 0.838, M["MC_Quartz_White"])      # front counter strip
+    mg_furn.box(3.98, 5.97, 2.98, 3.17, z0 + 0.800, z0 + 0.838, M["MC_Quartz_White"])      # rear faucet deck
+    mg_furn.box(3.98, 4.28, 2.622, 2.978, z0 + 0.800, z0 + 0.838, M["MC_Quartz_White"])    # left counter wing
+    mg_furn.box(4.76, 5.19, 2.622, 2.978, z0 + 0.800, z0 + 0.838, M["MC_Quartz_White"])    # center counter bridge
+    mg_furn.box(5.67, 5.97, 2.622, 2.978, z0 + 0.800, z0 + 0.838, M["MC_Quartz_White"])    # right counter wing
+    # Articulated white vanity doors & stainless pulls
     for vx in (4.26, 4.74, 5.22, 5.70):
         mg_furn.box(vx - 0.21, vx + 0.21, 2.482, 2.496, z0 + 0.12, z0 + 0.74, M["MC_Cabinet_White"])
         mg_furn.box(vx - 0.015, vx + 0.015, 2.464, 2.478, z0 + 0.56, z0 + 0.68, M["MC_Stainless"])
-    for sx in (4.55, 5.45):
-        add_hollow_sink(mg_furn, M, sx, 2.82, z0 + 0.014, w=0.56, d=0.46, yaw_deg=180.0, pedestal=False)
-    mg_furn.box(4.15, 5.85, 3.09, 3.12, z0 + 1.12, z0 + 1.98, M["MC_Mirror"])
-    mg_furn.box(4.45, 5.55, 3.04, 3.12, z0 + 2.04, z0 + 2.14, M["MC_Fixture_Glow"])
+    # Two true recessed undermount porcelain basins + chrome drain rings + curved gooseneck chrome faucets & lever handles!
+    for sx in (4.52, 5.43):
+        # Recessed porcelain basin floor & 4 sloped/vertical inner basin walls + slim 1.4 cm drop-in porcelain rim lip!
+        mg_furn.box(sx - 0.23, sx + 0.23, 2.63, 2.97, z0 + 0.642, z0 + 0.672, M["MC_Porcelain"])   # basin floor
+        mg_furn.box(sx - 0.23, sx + 0.23, 2.63, 2.652, z0 + 0.674, z0 + 0.840, M["MC_Porcelain"])  # front inner wall
+        mg_furn.box(sx - 0.23, sx + 0.23, 2.948, 2.97, z0 + 0.674, z0 + 0.840, M["MC_Porcelain"])  # rear inner wall
+        mg_furn.box(sx - 0.23, sx - 0.208, 2.654, 2.946, z0 + 0.674, z0 + 0.840, M["MC_Porcelain"])
+        mg_furn.box(sx + 0.208, sx + 0.23, 2.654, 2.946, z0 + 0.674, z0 + 0.840, M["MC_Porcelain"])
+        mg_furn.cyl((sx, 2.80, z0 + 0.674), (sx, 2.80, z0 + 0.684), 0.028, M["MC_Iron_Black"], segs=12)  # drain ring
+        # Multi-segment curved chrome gooseneck faucet + twin hot/cold lever handles on rear faucet deck (Y = 3.05)!
+        mg_furn.cyl((sx, 3.05, z0 + 0.840), (sx, 3.05, z0 + 0.99), 0.014, M["MC_Stainless"], segs=10)
+        mg_furn.cyl((sx, 3.05, z0 + 0.99), (sx, 2.97, z0 + 1.045), 0.012, M["MC_Stainless"], segs=10)
+        mg_furn.cyl((sx, 2.97, z0 + 1.045), (sx, 2.88, z0 + 1.015), 0.011, M["MC_Stainless"], segs=10)
+        mg_furn.cyl((sx, 2.88, z0 + 1.015), (sx, 2.85, z0 + 0.965), 0.010, M["MC_Stainless"], segs=10)
+        for hx in (-0.09, 0.09):
+            mg_furn.cyl((sx + hx, 3.05, z0 + 0.840), (sx + hx, 3.05, z0 + 0.885), 0.014, M["MC_Stainless"], segs=8)
+            mg_furn.cyl((sx + hx, 3.05, z0 + 0.880), (sx + hx, 3.00, z0 + 0.880), 0.008, M["MC_Stainless"], segs=6)
+    mg_furn.box(4.15, 5.85, 3.14, 3.17, z0 + 1.12, z0 + 1.98, M["MC_Mirror"])
+    mg_furn.box(4.45, 5.55, 3.09, 3.17, z0 + 2.04, z0 + 2.14, M["MC_Fixture_Glow"])
 
     # --- 2F Physical Ceiling Luminaires + Paired Invisible Native Cycles AREA Lights ---
     add_ceiling_fan(mg_arch, M, -2.20, -6.30, z1)
@@ -2774,7 +3069,7 @@ def build_third_floor_cad(mg_arch: MeshGroup, mg_furn: MeshGroup, M, col, root):
             a = k * (2.0 * math.pi / 3.0) + 0.35
             bx_f = fx + 0.105 * math.cos(a)
             bz_f = fc_z + 0.105 * math.sin(a)
-            mg_furn.box_rot((bx_f, fy + 0.008, bz_f), (0.15, 0.010, 0.068), (0.28, -a, 0.0), M["MC_Tile_Slate"])
+            mg_furn.box_rot((bx_f, fy + 0.008, bz_f), (0.15, 0.010, 0.068), (0.28, -a, 0.0), M["MC_Charcoal_Matte"])
     # Glowing red EXIT sign over North rear CAD fire-escape window (seated cleanly on slanted North wall!)
     y_ex = y_north_cad(0.20) - 0.04
     mg_furn.box(-0.22, 0.62, y_ex, y_ex + 0.08, z0 + 1.98, z0 + 2.22, M["MC_Iron_Black"])
