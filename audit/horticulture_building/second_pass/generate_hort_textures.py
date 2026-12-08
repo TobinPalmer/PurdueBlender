@@ -49,23 +49,22 @@ def make_portal_inscription():
     # Recessed classical border molding frame
     d.rectangle([16, 16, W - 16, H - 16], outline=(168, 155, 132, 255), width=5)
     d.rectangle([22, 22, W - 22, H - 22], outline=(238, 230, 212, 255), width=3)
-    # Incised Roman serif "H O R T I C U L T U R E" with V-carved shadow + lower light catch!
-    font = load_font(104, serif=True, bold=True)
+    # Incised Roman serif "H O R T I C U L T U R E" with crisp deep V-carved shadow + bright lower light catch!
+    font = load_font(108, serif=True, bold=True)
     text = "HORTICULTURE"
-    # Wide classical letter spacing
     chars = list(text)
     widths = [d.textbbox((0, 0), c, font=font)[2] for c in chars]
     track = 14
     tot_w = sum(widths) + track * (len(chars) - 1)
     x = (W - tot_w) // 2
-    y = 78
+    y = 74
     for c, cw in zip(chars, widths):
-        # Lower sunlit bevel highlight
-        d.text((x + 3, y + 4), c, font=font, fill=(240, 233, 216, 255))
-        # Deep incised V-cut shadow
-        d.text((x - 2, y - 2), c, font=font, fill=(102, 92, 76, 255))
-        # Recessed carved letter face
-        d.text((x, y), c, font=font, fill=(128, 117, 98, 255))
+        # Bright sunlit lower bevel highlight
+        d.text((x + 4, y + 5), c, font=font, fill=(248, 242, 228, 255))
+        # Deep crisp incised V-cut shadow
+        d.text((x - 3, y - 3), c, font=font, fill=(44, 38, 30, 255))
+        # Dark carved letter recess face (high legibility under AgX daylight!)
+        d.text((x, y), c, font=font, fill=(68, 60, 48, 255))
         x += cw + track
     img.save(os.path.join(OUT_DIR, "hort_portal_inscription.png"))
 

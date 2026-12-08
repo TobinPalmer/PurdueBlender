@@ -1,0 +1,40 @@
+# Second-Pass Revision `r02` Changelog — Rank 105: Horticulture Building (`horticulture_building`)
+
+- **Asset Path:** `modular/buildings/horticulture_building.blend`
+- **Asset SHA-256:** `7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b`
+- **Reopened Strict Technical Audit (`audit_r02.json`):**
+  - `Scene`: `Scene` (`scene_ok: true`) | Export Collection: `Asset_horticulture_building` (`collection_ok: true`)
+  - Objects: `133` (`70` meshes [`417,558` verts / `112,210` faces], `62` invisible native Cycles `AREA` lights, `1` root empty `AssetRoot_horticulture_building` at `(0,0,0)`)
+  - Hygiene: `0` leaked/stray objects, `0` cameras, `0 / 62` bad visible lights, `5` self-contained packed RGBA textures (`0` unpacked, `0` external libs, `0` external fonts)
+  - Bounds (local m): `x = [-33.2307, 33.2770]`, `y = [-22.4127, 21.7457]`, `z = [0.0000, 17.5000]` (`Z_min_ok = true`)
+  - Exact 2D-Clipped Polygon SAT (`<= 6.0 mm`): **`0` diff-mat same-facing overlaps**, **`0` same-mat same-facing overlaps** (down from `53` in `r01`!)
+  - Strict 4-Quadrant `0.45 m` Glazing Raycast: **`0 / 966` blocked exterior glazing panes** (down from `2 / 958` in `r01`!)
+
+## Resolution of All 5 Independent `review_r01` Findings (`#349`)
+
+1. **`TECH-1` (Blocked Glazing & Same-Material SAT Overlaps <= 6.0 mm):**
+   - Relocated the L1 SW stainless walk-in cold-storage chamber off the South exterior window wall onto the solid interior West corridor partition (`U = -23.22..-22.28, V = -19.20..-16.80`) with recessed stainless cooler door relief and chrome handle -> **`0 / 966` blocked exterior glazing panes** (verified visually in `ext_p03_south_annex_egress.png`).
+   - Eliminated all `53` same-facing same-material SAT overlaps at `<= 6.0 mm` (`53 -> 0`): started the NE courtyard jog wall `V_CN` strictly east of `U_NE`'s brick leaf (`U_NE + EXT_T + 0.012`), moved pilaster limestone capitals strictly proud of the upper frieze band (`outer_c ± 0.072..0.128`), shifted portal cornices strictly clear of L2 window sills (`outer_c ± 0.024..0.320`), and mitered South Courtyard `V_CS` / `U_CW` facade band ends `60 mm` clear at corners.
+
+2. **`EXT-1` (Brick Tone, Carved Portal Inscription, West/East Juliet-Balcony Transom & SE Sunken Egress Pit):**
+   - Deepened `HORT_Brick` (`Color1=(0.072,0.015,0.0085)`, `Color2=(0.036,0.0075,0.0045)`, `Mortar=(0.145,0.125,0.100)`) and `HORT_TerracottaTile` (`Color1=(0.132,0.035,0.017)`, `Color2=(0.076,0.019,0.009)`) to match the authentic deep 1926 Purdue red-brown brick and warm russet clay tile across all 15 neutral-daylight exterior views.
+   - Regenerated packed `hort_portal_inscription.png` with deeper V-cut carved limestone shadows and highlights so `HORTICULTURE` reads crisply at close and mid-range (`ext_p01_north_portal_close.png`, `matched_north_portal.png`).
+   - Added the authentic recessed 2-pane horizontal glazed transom window (`Z = 4.94..5.54 m`, clear `HORT_Glass` + central dark-bronze mullion + 4-sided interior plaster reveal) directly behind BOTH the West and East wrought-iron Juliet balconies beneath the carved limestone spandrel (`ext_p02_west_arched_portal.png`, `matched_east_marsteller.png`).
+   - Rebuilt the SE West-Wing basement egress as a recessed dark-concrete stairwell pit (`U = -19.65..-14.20`, `0.60 m` clear of the South service door jamb) with perimeter curb walls, dark concrete pit floor, 4 descending concrete steps, bottom iron drain grating, 3-sided wrought-iron guardrail stopping cleanly clear of the door, and a separate concrete door stoop (`ext_p03_south_annex_egress.png`).
+
+3. **`INT-1` (Grounded Restroom Stalls, 4-Wall Tile & 2F East-Wing Public Corridor Circulation):**
+   - Rebuilt `add_restroom_suite` with 3 full-height floor-mounted vertical pilasters (`zf+0.022..zf+2.02`) + stainless floor shoes + continuous brushed-stainless overhead headrail + chrome slide latches + smooth 20-segment porcelain toilets, shifted 1F stalls cleanly Eastward away from the West exterior windows, wrapped continuous white `HORT_SubwayTile` wainscot around ALL 4 walls (strictly below exterior sills at `Z <= 0.88 m` on window walls, split around doorways), and added chrome soap pumps, wall stainless paper-towel dispenser, and floor stainless waste bin (`int_L1_restroom.png`, `int_L2_east_restroom.png`).
+   - Reconfigured Level 2 East Wing (`plan_L2_cutaway.png`) to create a continuous, lit `2.10 m` wide **Public East-Wing N–S Corridor (`U = 19.63..21.72`)** with enclosed walls (`U = 14.30` and `U = 19.55`) so the 2F ADA Restroom (`U = 14.41..19.44, V = 8.11..14.69`), 2F Advising Office, and all 4 East Private Faculty Offices open directly onto the public corridor with ZERO private-office-to-restroom doorway.
+
+4. **`INT-2` (Seamless Curved Arched Stairwell Reveal, Under-Landing Columns, Zero Wall Seam Slits & Lit Corridors):**
+   - Oversized the stepped arched masonry punch (`r_punch = r_arch + 0.055`, 12 steps) and wrapped the interior arched stairwell openings in a smooth 20-segment curved white-plaster barrel liner (`r_in = r_arch - 0.045`) plus flush L2/L3 stairwell floor-band plaster strips (`1.568/4.032` West, `3.968/6.432` East) eliminating all raw brick teeth and corner specks (`int_L2_east_stairwell_arched.png`, `int_L3_east_stair_and_lab.png`).
+   - Stopped stairwell structural plaster columns strictly underneath each mid-landing slab (no column piercing stair flights or L3 windows), extended stair flights flush to the L2/L3 floor slab edges, and grounded all L2/L3 top-landing oak-and-iron guardrails solidly on the terrazzo floor slab with zero floating rail crossing the arched windows.
+   - Merged West Wing `V = 5.18` and `V = 0.42` partitions into single unbroken walls from `U_W + WALL_T + 0.012` to `-14.38` and extended Central Bar axial walls `U = -10.40 / +10.70` to `3.478..18.232`, eliminating every vertical floor-to-ceiling seam slit in `Seminar 222`, `LA Drafting Studio`, `HORT 117`, and `Conservatory`.
+   - Added 19 invisible native Cycles `AREA` lights across all N–S shoulder corridors, E–W wing corridors, new L2 East public corridor, L3 Herbarium aisles, and boosted L1–L3 stairwells (`62` native lights total, `0` bad visible lights) eliminating all dark doorways.
+
+5. **`INT-3` (Herbarium Specimen Cabinets, Relocated L3 Freezers, Organic Lab Props, Smooth Curved Silhouettes & HLA Office):**
+   - Added shared-vertex smooth-ring shading in `MeshBuf` / `Builder.cyl` / `Builder.rod` (flat crisp caps + smoothly interpolated curved barrels), upgrading the Lobby circular botanical kiosk (`32` smooth segs, 16 fluted oak trim ribs, tufted leather bench seat, brass accent band), flared smooth `24`-seg terracotta pots, smooth `24`-seg lab & drafting stools with chrome footrest rings, and smooth `12`-seg arched emerald glass banker's lamps across desks and L3 Library tables.
+   - Rebuilt L3 NW Herbarium (`int_L3_nw_herbarium_stacks.png`) with 3 double-sided articulated olive-steel & walnut Herbarium Specimen Cabinet Banks (paired doors on both faces, brushed chrome handles, brass taxonomy label frames, top archival folio boxes) + central oak Herbarium Examination Table, 4 green chairs, open pressed-plant folios, arched emerald lamp, and dissecting microscope.
+   - Relocated L3 Genetics Lab twin `-80°C` ultra-low freezers strictly onto the solid East Stairwell North wall (`U = 25.75..27.92, V = 7.70..8.56`, zero overhang) with the Genetics Lab Whiteboard shifted `33 cm` clear (`U = 28.25..31.15`) + added a stainless biosafety cabinet (`int_L3_genetics_lab.png`).
+   - Replaced blocky 8-sided lab bench cylinders with miniature lush organic multi-frond potted botanical specimens and smooth 20-segment translucent glass Erlenmeyer flasks (`int_L1_plant_science_lab.png`, `int_L3_genetics_lab.png`).
+   - Enriched L2 HLA Main Office (`int_L2_hla_main_office.png`) with an L-shaped oak reception return, warm woven rug, walnut coffee table, 2 leather visitor chairs, 2 charcoal 4-drawer steel filing cabinets with brass pulls, framed 1926 botanical art, and refined slender varied archival book spines across all bookcases.
