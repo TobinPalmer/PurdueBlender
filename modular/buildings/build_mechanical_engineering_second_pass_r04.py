@@ -1934,7 +1934,7 @@ def wboard(mb, F, a0, b0, a1, b1, z):
     F.box(mb, "lab_base", a0, b0, a1, b1, z + 0.86, z + 0.9)
 
 
-def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
+def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45, bspan=None):
     """Rows of 2-seat tables with black chairs facing 'front' (a whiteboard on the front wall)."""
     if front in ("-b", "+b"):
         span, depth = (a0 + 0.9, a1 - 0.9), (b0 + 1.9, b1 - 0.8) if front == "-b" else (b0 + 0.8, b1 - 1.9)
@@ -1956,14 +1956,16 @@ def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
                 ca = d + (0.45 if front == "-a" else -0.45)
                 for k in (-0.4, 0.4):
                     chair(mb, F, ca, s + k, z, face="+a" if front == "+a" else "-a")
+    # bspan: explicit board extent along the front wall (keeps the board on a solid stretch, off the windows)
+    s0, s1 = bspan if bspan else ((a0 + 1.5, a1 - 1.5) if front in ("-b", "+b") else (b0 + 1.5, b1 - 1.5))
     if front == "-b":
-        wboard(mb, F, a0 + 1.5, b0, a1 - 1.5, b0 + 0.03, z)
+        wboard(mb, F, s0, b0, s1, b0 + 0.03, z)
     elif front == "+b":
-        wboard(mb, F, a0 + 1.5, b1 - 0.03, a1 - 1.5, b1, z)
+        wboard(mb, F, s0, b1 - 0.03, s1, b1, z)
     elif front == "-a":
-        wboard(mb, F, a0, b0 + 1.5, a0 + 0.03, b1 - 1.5, z)
+        wboard(mb, F, a0, s0, a0 + 0.03, s1, z)
     else:
-        wboard(mb, F, a1 - 0.03, b0 + 1.5, a1, b1 - 1.5, z)
+        wboard(mb, F, a1 - 0.03, s0, a1, s1, z)
 
 
 def office(mb, F, a0, b0, a1, b1, z, win="-b"):
@@ -2216,13 +2218,13 @@ def restroom(mb, F, a0, b0, a1, b1, z):
     F.box(mb, "lab_top", a1 - 0.6, b0 + 1.0, a1 - 0.05, b1 - 1.0, z + 0.8, z + 0.86)
 
 
-def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a"):
+def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a", bspan=None):
     if a1 - a0 < 2.0 or b1 - b0 < 2.0:
         return
     if kind == "office":
         office(mb, F, a0, b0, a1, b1, z, win)
     elif kind in ("class", "complab"):
-        classroom(mb, F, a0, b0, a1, b1, z, front=front)
+        classroom(mb, F, a0, b0, a1, b1, z, front=front, bspan=bspan)
     elif kind == "lab":
         labroom(mb, F, a0, b0, a1, b1, z, machines=z < 1.0)
     elif kind == "rest":
@@ -2350,7 +2352,8 @@ def build_bar_interior(mb):
         # r04: NE end room - mall side from the NE pier (END_A), court side from the r03 pier line (END_C)
         wall(mb, F, END_A, 0.35, END_A, 11.475, z0, z1, doors=(10.15,))
         wall(mb, F, END_C, 11.475, END_C, 19.2, z0, z1)
-        room_fill(mb, F, END_ROOM[i], END_C + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b")
+        # board on the solid court-wall stretch past the last court window (65.41-67.15), not over the glass
+        room_fill(mb, F, END_ROOM[i], END_C + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b", bspan=(67.45, 69.15))
         lights(mb, F, END_A + 0.4, 0.75, 69.0, 11.0, z1)
         lights(mb, F, END_C + 0.4, 11.9, 69.0, 18.8, z1)
     bar_features(mb)
@@ -2840,7 +2843,8 @@ EAST = [(26.8, 39.8), (26.8, 53.99), (9.365, 53.99), (6.04, 50.665), (2.86, 53.8
 LOBBY = [(6.04, 50.665), (9.22, 53.845), (6.955, 56.11), (3.775, 52.93)]
 W_ST = (-13.0, 9.0, -9.7, 18.4)     # W block switch-back stair (GF frame)
 G3_ST = (0.25, 4.2, 3.55, 13.4)     # courtyard-block stair (GF frame)
-E_ST = (23.0, 44.5, 26.3, 53.5)     # east wing stair (BAR frame)
+E_ST = (23.35, 44.5, 26.3, 53.5)    # east wing stair (BAR frame); r04: west edge 23.0 -> 23.35 (enclosure wall EW)
+EW, ES = 23.2, 42.98   # r04: east stair enclosure walls on the facade piers (u 22.98-24.16 NE face, v 42.36-43.59 E face)
 
 
 def xy(F, ab):
@@ -3135,7 +3139,8 @@ def build_g3_interior(mb):
     fam = FAM["gw20"]
     sp = sorted(piers(S[0], S[1], fam, F) + piers(S[4], S[5], fam, F) +
                 piers(S[2], S[3], dict(fam, rows=fam["rows"][1:]), F))
-    a7, a28 = snap(7.0, sp), snap(28.0, sp)
+    a7, a28 = snap(8.8, sp), snap(28.0, sp)   # r04: a7 on the pier past the 6.4-7.6 window (snap(7.0) missed by 0.07)
+    a5 = snap(5.1, sp)   # r04: F2 landing / first office wall on the pier between the 2.47-4.07 and 6.2-7.8 windows
     # ---- floor 1: corridor open to the atrium, interior-window wall, study rooms, labs 1185 / 1183, south lobby
     z0, z1 = 0.15, 7.3
     iwall(mb, F, 3.8, 4.0, 13.65, 4.0, z0, z1, doors=(5.4, a7 + 1.0))
@@ -3144,12 +3149,12 @@ def build_g3_interior(mb):
     for a in (a7, 13.65, 21.75, a28):
         wall(mb, F, a, 4.0, a, 17.3 if a in (13.65, 21.75) else 18.75, z0, z1)
     wall(mb, F, 3.8, 11.4, a7, 11.4, z0, 4.0, doors=(5.4,))
-    for r in (rect(3.8, 4.0, a7, 18.75), rect(0.0, 13.5, 3.8, 18.75)):
+    for r in (rect(3.8, 4.0, a7, 18.75), rect(0.0, 13.75, 3.8, 18.75)):
         F.box(mb, "int_white", *r[0], *r[2], 4.0, 4.06, fm={"bottom": "ceil_bar"})
         lights(mb, F, r[0][0] + 0.4, r[0][1] + 0.4, r[2][0] - 0.4, r[2][1] - 0.4, 4.0)
     grid_fill(mb, F, 3.9, 4.1, a7 - 0.1, 11.3, z0, g3p, "study", sa=3.0, sb=3.4)
     grid_fill(mb, F, 3.9, 11.5, a7 - 0.1, 18.6, z0, g3p, "study", sa=3.0, sb=3.4)
-    grid_fill(mb, F, 0.1, 13.6, 3.7, 18.6, z0, g3p, "study", sa=3.6, sb=2.5)
+    grid_fill(mb, F, 0.1, 13.85, 3.7, 18.6, z0, g3p, "study", sa=3.6, sb=2.5)
     labroom(mb, F, a7 + 0.1, 4.1, 13.55, 18.65, z0)
     grid_fill(mb, F, 14.3, 5.2, 21.1, 16.4, z0, g3p, "lounge", sa=3.4, sb=3.7)
     grid_fill(mb, F, 21.9, 4.2, a28 - 0.1, 18.6, z0, g3p, "machine", sa=3.0, sb=2.8)
@@ -3165,10 +3170,10 @@ def build_g3_interior(mb):
         4.0, 11.0, z0, z1, 11.0, "-b", front="-a")
     lights(mb, F, 0.8, 0.6, 33.4, 3.6, z1, sa=3.4, sb=3.0)
     lights(mb, F, 4.1, 11.1, 33.6, 13.5, z1, sa=3.4, sb=2.4)
-    for (a0, a1, b1) in ((3.8, 13.65, 18.75), (13.65, 21.75, 17.255), (21.75, 33.85, 18.75)):
+    for (a0, a1, b1) in ((a5, 13.65, 18.75), (13.65, 21.75, 17.255), (21.75, 33.85, 18.75)):
         e = [a0] + [m for m in sp if a0 + 1.5 < m < a1 - 1.5] + [a1]
         row(mb, F, [(x, y, "office") for x, y in zip(e, e[1:])], 13.6, b1, z0, z1, 13.6, "+b", ends=(True, False))
-    lights(mb, F, 0.4, 13.9, 3.4, 18.4, z1, sa=1.5, sb=2.4)
+    lights(mb, F, 0.4, 13.9, a5 - 0.4, 18.4, z1, sa=1.5, sb=2.4)
     # ---- floor 3: open research lab under the hip ceiling and the light-well bulkhead
     z0 = 12.9
     grid_fill(mb, F, 4.4, 0.8, 33.4, 18.2, z0, g3p, "bench", sa=4.2, sb=2.9)
@@ -3178,8 +3183,8 @@ def build_g3_interior(mb):
     ustair(mb, F, *G3_ST, [0.15, 7.9, 12.9])
     seg_rail(mb, F.p(G3_ST[0], G3_ST[1] + 1.3), F.p((G3_ST[0] + G3_ST[2]) / 2, G3_ST[1] + 1.3), 12.9)
     for z0, z1 in ((0.15, 7.3), (7.9, 11.75), (12.9, 19.4)):
-        wall(mb, F, 3.8, 4.0, 3.8, 13.5, z0, z1, doors=(4.85,))
-        wall(mb, F, 0.0, 13.5, 3.8, 13.5, z0, z1)
+        wall(mb, F, 3.8, 4.0, 3.8, 13.75, z0, z1, doors=(4.85,))
+        wall(mb, F, 0.0, 13.75, 3.8, 13.75, z0, z1)   # r04: 13.5 -> 13.75, clear of the F3 clerestory window (b 12.07-13.57)
     # ---- party walls: east wing / atrium corner (cased links), floor-3 strip above the atrium roof
     party_runs(mb, F.p(34.2, 19.1), F.p(34.2, 0.0), 0.0, 19.2,
                cased=[(5.5, 8.1, 0.15, 3.4), (5.5, 8.1, 7.9, 10.2), (5.5, 8.1, 12.9, 15.2)])
@@ -3328,26 +3333,26 @@ def build_east_interior(mb):
     fam = dict(FAM["gw18"], end=0.45, pitch=2.9)
     npr = edge_piers(VOL["gw_east"][0], -Vector(V2), fam, F)
     spr = edge_piers(VOL["gw_east"][0], Vector(V2), fam, F)
-    ex = [uvp(rect(E_ST[0] - 0.6, E_ST[1] - 0.4, 26.8, 53.99))]
+    ex = [uvp(rect(EW - 0.3, ES - 0.3, 26.8, 53.99))]
     # ---- floor 1: high-bay lab open to the side lobby, stair enclosure
     grid_fill(mb, F, -5.0, 40.4, 22.4, 53.6, 0.15, east, "machine", ex + [uvp(rect(2.5, 47.5, 9.5, 54.0))],
               sa=3.4, sb=2.6)
     plights(mb, F, -6.0, 39.8, 26.8, 54.0, 7.3, east, ex, 3.0, 3.0)
     for (z0, z1) in ((0.15, 7.3), (7.9, 11.75), (12.9, 15.45)):
-        wall(mb, F, 22.9, 44.4, 22.9, 53.99, z0, z1, doors=(45.15,))
-        wall(mb, F, 22.9, 44.4, 26.8, 44.4, z0, z1)
+        wall(mb, F, EW, ES, EW, 53.99, z0, z1, doors=(45.15,))
+        wall(mb, F, EW, ES, 26.8, ES, z0, z1)
     ustair(mb, F, *E_ST, [0.15, 7.9, 12.9])
     seg_rail(mb, F.p(E_ST[0], E_ST[1] + 1.3), F.p((E_ST[0] + E_ST[2]) / 2, E_ST[1] + 1.3), 12.9)
     # ---- floors 2 and 3: corridor v 44.5-46.5, offices / classroom on the north, labs in the sawtooth bays
     for k, (z0, z1) in enumerate(((7.9, 11.75), (12.9, 15.45))):
-        F.box(mb, "terrazzo", -0.5, 44.5, 22.9, 46.5, z0, z0 + 0.006, skip=("bottom",))
+        F.box(mb, "terrazzo", -0.5, 44.5, EW, 46.5, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, 0.0, 44.5, 22.6, 46.5, z1, sa=3.0, sb=2.0)
-        e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [22.9]
+        e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [EW]
         kinds = ("office", "class", "office", "open") if k == 0 else ("office",) * 4   # F2: link to the atrium
         row(mb, F, [(x, y, kd) for x, y, kd in zip(e, e[1:], kinds)], 39.8, 44.5, z0, z1, 44.5, "-b",
             front="-a", ends=(False, False))
         s1 = snap(14.5, spr)
-        pwall(mb, F, -0.5, 46.5, 22.9, 46.5, z0, z1, doors=(1.0, 7.0, s1 + 1.0))
+        pwall(mb, F, -0.5, 46.5, EW, 46.5, z0, z1, doors=(1.0, 7.0, s1 + 1.0))
         wall(mb, F, 6.04, 46.5, 6.04, 50.6, z0, z1)
         wall(mb, F, s1, 46.5, s1, 53.9, z0, z1)
         grid_fill(mb, F, -6.0, 46.8, 22.6, 53.8, z0, east, "bench" if k == 0 else "desk", ex, sa=3.6, sb=2.6)

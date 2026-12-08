@@ -22,7 +22,8 @@ EAST = [(26.8, 39.8), (26.8, 53.99), (9.365, 53.99), (6.04, 50.665), (2.86, 53.8
 LOBBY = [(6.04, 50.665), (9.22, 53.845), (6.955, 56.11), (3.775, 52.93)]
 W_ST = (-13.0, 9.0, -9.7, 18.4)     # W block switch-back stair (GF frame)
 G3_ST = (0.25, 4.2, 3.55, 13.4)     # courtyard-block stair (GF frame)
-E_ST = (23.0, 44.5, 26.3, 53.5)     # east wing stair (BAR frame)
+E_ST = (23.35, 44.5, 26.3, 53.5)    # east wing stair (BAR frame); r04: west edge 23.0 -> 23.35 (enclosure wall EW)
+EW, ES = 23.2, 42.98   # r04: east stair enclosure walls on the facade piers (u 22.98-24.16 NE face, v 42.36-43.59 E face)
 
 
 def xy(F, ab):

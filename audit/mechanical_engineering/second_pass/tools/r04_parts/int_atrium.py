@@ -140,26 +140,26 @@ def build_east_interior(mb):
     fam = dict(FAM["gw18"], end=0.45, pitch=2.9)
     npr = edge_piers(VOL["gw_east"][0], -Vector(V2), fam, F)
     spr = edge_piers(VOL["gw_east"][0], Vector(V2), fam, F)
-    ex = [uvp(rect(E_ST[0] - 0.6, E_ST[1] - 0.4, 26.8, 53.99))]
+    ex = [uvp(rect(EW - 0.3, ES - 0.3, 26.8, 53.99))]
     # ---- floor 1: high-bay lab open to the side lobby, stair enclosure
     grid_fill(mb, F, -5.0, 40.4, 22.4, 53.6, 0.15, east, "machine", ex + [uvp(rect(2.5, 47.5, 9.5, 54.0))],
               sa=3.4, sb=2.6)
     plights(mb, F, -6.0, 39.8, 26.8, 54.0, 7.3, east, ex, 3.0, 3.0)
     for (z0, z1) in ((0.15, 7.3), (7.9, 11.75), (12.9, 15.45)):
-        wall(mb, F, 22.9, 44.4, 22.9, 53.99, z0, z1, doors=(45.15,))
-        wall(mb, F, 22.9, 44.4, 26.8, 44.4, z0, z1)
+        wall(mb, F, EW, ES, EW, 53.99, z0, z1, doors=(45.15,))
+        wall(mb, F, EW, ES, 26.8, ES, z0, z1)
     ustair(mb, F, *E_ST, [0.15, 7.9, 12.9])
     seg_rail(mb, F.p(E_ST[0], E_ST[1] + 1.3), F.p((E_ST[0] + E_ST[2]) / 2, E_ST[1] + 1.3), 12.9)
     # ---- floors 2 and 3: corridor v 44.5-46.5, offices / classroom on the north, labs in the sawtooth bays
     for k, (z0, z1) in enumerate(((7.9, 11.75), (12.9, 15.45))):
-        F.box(mb, "terrazzo", -0.5, 44.5, 22.9, 46.5, z0, z0 + 0.006, skip=("bottom",))
+        F.box(mb, "terrazzo", -0.5, 44.5, EW, 46.5, z0, z0 + 0.006, skip=("bottom",))
         lights(mb, F, 0.0, 44.5, 22.6, 46.5, z1, sa=3.0, sb=2.0)
-        e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [22.9]
+        e = [4.75] + [snap(x, npr) for x in (9.4, 14.1, 18.6)] + [EW]
         kinds = ("office", "class", "office", "open") if k == 0 else ("office",) * 4   # F2: link to the atrium
         row(mb, F, [(x, y, kd) for x, y, kd in zip(e, e[1:], kinds)], 39.8, 44.5, z0, z1, 44.5, "-b",
             front="-a", ends=(False, False))
         s1 = snap(14.5, spr)
-        pwall(mb, F, -0.5, 46.5, 22.9, 46.5, z0, z1, doors=(1.0, 7.0, s1 + 1.0))
+        pwall(mb, F, -0.5, 46.5, EW, 46.5, z0, z1, doors=(1.0, 7.0, s1 + 1.0))
         wall(mb, F, 6.04, 46.5, 6.04, 50.6, z0, z1)
         wall(mb, F, s1, 46.5, s1, 53.9, z0, z1)
         grid_fill(mb, F, -6.0, 46.8, 22.6, 53.8, z0, east, "bench" if k == 0 else "desk", ex, sa=3.6, sb=2.6)

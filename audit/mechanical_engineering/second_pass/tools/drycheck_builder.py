@@ -56,6 +56,7 @@ class Probe:
         self.lo, self.hi = [1e9] * 3, [-1e9] * 3
         self.npoly, self.degen, self.objs = Counter(), Counter(), Counter()
         self.panes, self.glass, self.walls = [], [], defaultdict(list)
+        self.gl = []   # exterior glass panes as (name, mat, u0, u1, v0, v1, z0, z1) for --near
 
     def to_uv(self, x, y):
         dx, dy = x - self.o[0], y - self.o[1]
@@ -99,6 +100,7 @@ class Probe:
             self.glass.append(rec)
             uvs = [self.to_uv(p[0], p[1]) for p in pts]
             us, vs = [a for a, _ in uvs], [b for _, b in uvs]
+            self.gl.append((name, mat, min(us), max(us), min(vs), max(vs), rec[4], rec[5]))
             if max(us) - min(us) < 0.03 and NE_GLASS_U[0] <= sum(us) / len(us) <= NE_GLASS_U[1]:
                 self.panes.append((min(vs), max(vs), rec[4], rec[5]))
         elif not ext and "glass" not in mat and rec[3] - rec[2] >= 0.02 and rec[5] - rec[4] >= 0.02:
@@ -266,6 +268,15 @@ def main():
                                          g[6], g[2], g[3], g[4], g[5]))
             P["interior face right behind exterior glass"].append("%s %s: %d overlaps, %.1f m2; e.g. %s" % (
                 nm.replace("ME_SP_", ""), mat, len(hs), sum(h[0] for h in hs), " | ".join(ex)))
+        for i, a in enumerate(args):   # --near u,v,r: list the exterior glass panes around a bar-uv point
+            if a == "--near" and i + 1 < len(args):
+                qu, qv, qr = (float(x) for x in args[i + 1].split(","))
+                out("\n== exterior glass within %.1f m of bar uv (%.2f, %.2f): u0-u1 / v0-v1 / z0-z1" % (qr, qu, qv))
+                for g in sorted(probe.gl, key=lambda g: (g[6], g[2], g[4])):
+                    cu, cv = (g[2] + g[3]) / 2, (g[4] + g[5]) / 2
+                    if math.hypot(cu - qu, cv - qv) <= qr:
+                        out("  %-24s %-10s u %7.3f-%7.3f  v %7.3f-%7.3f  z %6.2f-%6.2f" % (
+                            g[0].replace("ME_SP_", ""), g[1], *g[2:]))
     for m in M_missing:
         P["material key missing from mats() (KeyError in Blender)"].append(m)
     out("\n== problems")

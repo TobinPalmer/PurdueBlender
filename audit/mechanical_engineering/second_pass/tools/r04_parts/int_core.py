@@ -202,7 +202,7 @@ def wboard(mb, F, a0, b0, a1, b1, z):
     F.box(mb, "lab_base", a0, b0, a1, b1, z + 0.86, z + 0.9)
 
 
-def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
+def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45, bspan=None):
     """Rows of 2-seat tables with black chairs facing 'front' (a whiteboard on the front wall)."""
     if front in ("-b", "+b"):
         span, depth = (a0 + 0.9, a1 - 0.9), (b0 + 1.9, b1 - 0.8) if front == "-b" else (b0 + 0.8, b1 - 1.9)
@@ -224,14 +224,16 @@ def classroom(mb, F, a0, b0, a1, b1, z, front="-b", rows=None, tw=0.45):
                 ca = d + (0.45 if front == "-a" else -0.45)
                 for k in (-0.4, 0.4):
                     chair(mb, F, ca, s + k, z, face="+a" if front == "+a" else "-a")
+    # bspan: explicit board extent along the front wall (keeps the board on a solid stretch, off the windows)
+    s0, s1 = bspan if bspan else ((a0 + 1.5, a1 - 1.5) if front in ("-b", "+b") else (b0 + 1.5, b1 - 1.5))
     if front == "-b":
-        wboard(mb, F, a0 + 1.5, b0, a1 - 1.5, b0 + 0.03, z)
+        wboard(mb, F, s0, b0, s1, b0 + 0.03, z)
     elif front == "+b":
-        wboard(mb, F, a0 + 1.5, b1 - 0.03, a1 - 1.5, b1, z)
+        wboard(mb, F, s0, b1 - 0.03, s1, b1, z)
     elif front == "-a":
-        wboard(mb, F, a0, b0 + 1.5, a0 + 0.03, b1 - 1.5, z)
+        wboard(mb, F, a0, s0, a0 + 0.03, s1, z)
     else:
-        wboard(mb, F, a1 - 0.03, b0 + 1.5, a1, b1 - 1.5, z)
+        wboard(mb, F, a1 - 0.03, s0, a1, s1, z)
 
 
 def office(mb, F, a0, b0, a1, b1, z, win="-b"):

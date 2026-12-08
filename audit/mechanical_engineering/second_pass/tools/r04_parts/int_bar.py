@@ -181,13 +181,13 @@ def restroom(mb, F, a0, b0, a1, b1, z):
     F.box(mb, "lab_top", a1 - 0.6, b0 + 1.0, a1 - 0.05, b1 - 1.0, z + 0.8, z + 0.86)
 
 
-def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a"):
+def room_fill(mb, F, kind, a0, b0, a1, b1, z, win, front="-a", bspan=None):
     if a1 - a0 < 2.0 or b1 - b0 < 2.0:
         return
     if kind == "office":
         office(mb, F, a0, b0, a1, b1, z, win)
     elif kind in ("class", "complab"):
-        classroom(mb, F, a0, b0, a1, b1, z, front=front)
+        classroom(mb, F, a0, b0, a1, b1, z, front=front, bspan=bspan)
     elif kind == "lab":
         labroom(mb, F, a0, b0, a1, b1, z, machines=z < 1.0)
     elif kind == "rest":
@@ -315,7 +315,8 @@ def build_bar_interior(mb):
         # r04: NE end room - mall side from the NE pier (END_A), court side from the r03 pier line (END_C)
         wall(mb, F, END_A, 0.35, END_A, 11.475, z0, z1, doors=(10.15,))
         wall(mb, F, END_C, 11.475, END_C, 19.2, z0, z1)
-        room_fill(mb, F, END_ROOM[i], END_C + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b")
+        # board on the solid court-wall stretch past the last court window (65.41-67.15), not over the glass
+        room_fill(mb, F, END_ROOM[i], END_C + 0.075, 0.35, 69.38, 19.2, z0, "+a", front="+b", bspan=(67.45, 69.15))
         lights(mb, F, END_A + 0.4, 0.75, 69.0, 11.0, z1)
         lights(mb, F, END_C + 0.4, 11.9, 69.0, 18.8, z1)
     bar_features(mb)
