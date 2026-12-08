@@ -1,0 +1,563 @@
+{
+  "building_id": "massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "asset_path": "modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+  "asset_sha256": "ec393a443d963e1e3a67396df750eec7571bee80230154fcb38ba78683751b29",
+  "scene": "Building_massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "expected_scene": "Building_massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "collection": "Asset_massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 70,
+  "mesh_objects": 14,
+  "mesh_names": [
+    "NLSN_Ceiling_Luminaires_Baseboards",
+    "NLSN_Exterior_Glazing_Frames",
+    "NLSN_Exterior_Limestone_Trim",
+    "NLSN_Exterior_Masonry",
+    "NLSN_Exterior_Signage",
+    "NLSN_Floor1_Furnishings_Atrium_Lecture",
+    "NLSN_Floor2_Sensory_Labs_Offices",
+    "NLSN_Floor3_Research_Commons",
+    "NLSN_Interior_Partitions_Doors",
+    "NLSN_Interior_Slabs_Ceilings",
+    "NLSN_Interior_Stairs_Restrooms_Elevators",
+    "NLSN_PilotPlant_Skidmore_Equipment",
+    "NLSN_Roof_Penthouse_HVAC",
+    "NLSN_Site_Hardscape_Landscaping"
+  ],
+  "light_objects": 55,
+  "total_vertices": 124626,
+  "total_polygons": 110199,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "building_directory.png",
+    "corridor_poster_foodsci.png",
+    "facade_lettering_nlsn.png",
+    "lobby_dedication_plaque.png",
+    "monument_sign_nlsn.png",
+    "pilot_plant_sign.png",
+    "room_1195_display.png",
+    "room_1215_screen.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -181.9044,
+    -681.878,
+    0.0
+  ],
+  "bounds_max": [
+    -121.7224,
+    -611.2724,
+    20.92
+  ],
+  "size_m": [
+    60.182,
+    70.6056,
+    20.92
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 20,
+  "same_mat_overlap_pairs": {
+    "NLSN_Evergreen_Foliage (NLSN_Site_Hardscape_Landscaping <-> NLSN_Site_Hardscape_Landscaping)": 20
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0069,
+      "plane_delta_mm": 0.19,
+      "sample_pt": [
+        -141.835,
+        -681.239,
+        0.303
+      ],
+      "normal": [
+        -1.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0062,
+      "plane_delta_mm": 0.21,
+      "sample_pt": [
+        -124.726,
+        -641.452,
+        0.405
+      ],
+      "normal": [
+        -0.99,
+        -0.12,
+        0.01
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0072,
+      "plane_delta_mm": 0.11,
+      "sample_pt": [
+        -125.36,
+        -657.796,
+        0.333
+      ],
+      "normal": [
+        -0.95,
+        -0.32,
+        0.01
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0054,
+      "plane_delta_mm": 0.33,
+      "sample_pt": [
+        -166.812,
+        -680.312,
+        0.419
+      ],
+      "normal": [
+        0.71,
+        -0.25,
+        0.65
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0096,
+      "plane_delta_mm": 0.27,
+      "sample_pt": [
+        -141.789,
+        -614.911,
+        0.209
+      ],
+      "normal": [
+        0.08,
+        1.0,
+        -0.01
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0068,
+      "plane_delta_mm": 0.54,
+      "sample_pt": [
+        -159.652,
+        -680.476,
+        0.113
+      ],
+      "normal": [
+        0.08,
+        0.17,
+        -0.98
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0085,
+      "plane_delta_mm": 0.24,
+      "sample_pt": [
+        -143.325,
+        -680.59,
+        0.421
+      ],
+      "normal": [
+        -0.23,
+        0.34,
+        0.91
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0052,
+      "plane_delta_mm": 0.05,
+      "sample_pt": [
+        -160.154,
+        -680.473,
+        0.756
+      ],
+      "normal": [
+        -0.18,
+        -0.63,
+        0.75
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0079,
+      "plane_delta_mm": 0.14,
+      "sample_pt": [
+        -140.914,
+        -615.395,
+        0.493
+      ],
+      "normal": [
+        0.39,
+        0.67,
+        0.64
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0075,
+      "plane_delta_mm": 0.09,
+      "sample_pt": [
+        -135.597,
+        -615.843,
+        0.294
+      ],
+      "normal": [
+        -0.19,
+        -0.89,
+        0.42
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0066,
+      "plane_delta_mm": 0.07,
+      "sample_pt": [
+        -161.202,
+        -615.426,
+        0.484
+      ],
+      "normal": [
+        0.42,
+        -0.84,
+        0.34
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0053,
+      "plane_delta_mm": 0.3,
+      "sample_pt": [
+        -134.437,
+        -615.42,
+        0.305
+      ],
+      "normal": [
+        0.5,
+        0.38,
+        0.78
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0093,
+      "plane_delta_mm": 0.1,
+      "sample_pt": [
+        -148.889,
+        -680.161,
+        0.239
+      ],
+      "normal": [
+        0.01,
+        0.99,
+        -0.15
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0093,
+      "plane_delta_mm": 0.09,
+      "sample_pt": [
+        -178.904,
+        -620.347,
+        0.344
+      ],
+      "normal": [
+        0.91,
+        -0.19,
+        0.36
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0073,
+      "plane_delta_mm": 0.2,
+      "sample_pt": [
+        -158.544,
+        -680.115,
+        0.395
+      ],
+      "normal": [
+        0.07,
+        0.96,
+        0.26
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0071,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -164.068,
+        -680.697,
+        0.432
+      ],
+      "normal": [
+        0.63,
+        -0.04,
+        0.78
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0144,
+      "plane_delta_mm": 0.28,
+      "sample_pt": [
+        -124.417,
+        -648.348,
+        0.268
+      ],
+      "normal": [
+        0.97,
+        -0.25,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0094,
+      "plane_delta_mm": 0.13,
+      "sample_pt": [
+        -180.332,
+        -643.183,
+        0.188
+      ],
+      "normal": [
+        -0.91,
+        0.07,
+        -0.41
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0082,
+      "plane_delta_mm": 0.17,
+      "sample_pt": [
+        -153.141,
+        -680.29,
+        0.258
+      ],
+      "normal": [
+        0.69,
+        0.67,
+        -0.28
+      ]
+    },
+    {
+      "pair": [
+        "NLSN_Evergreen_Foliage",
+        "NLSN_Evergreen_Foliage"
+      ],
+      "objs": [
+        "NLSN_Site_Hardscape_Landscaping",
+        "NLSN_Site_Hardscape_Landscaping"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0212,
+      "plane_delta_mm": 0.22,
+      "sample_pt": [
+        -130.088,
+        -681.613,
+        0.271
+      ],
+      "normal": [
+        -0.12,
+        -0.84,
+        -0.53
+      ]
+    }
+  ],
+  "glazing_panes_checked": 258,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "NLSN_Exterior_Glazing": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "NLSN_Interior_Glazing": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}
