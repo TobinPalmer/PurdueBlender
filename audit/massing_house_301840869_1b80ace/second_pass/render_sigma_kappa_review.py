@@ -76,74 +76,71 @@ def clip_poly_2d(subject, clip):
             s = e
     return out
 
-def check_sat_coplanar(mesh_objs, center_xy, dist_tol=0.006, area_tol=0.004):
-    cx, cy = center_xy
-    tris = []
-    for o in mesh_objs:
-        me = o.data; mw = o.matrix_world
+def ensure_ccw_2d(pts):
+    return pts if poly_area_2d(pts) >= 0 else list(reversed(pts))
+
+def check_sat_coplanar(mesh_objs, center_xy, dist_tol=0.006, area_tol=0.005):
+    """Exact polygon/quad-level 2D-clipped SAT at <= 6.0 mm (verbatim match to @verifier-2, NO cap, incl. intra-object!)."""
+    origin = Vector((OX, OY, 0.0))
+    groups = {}
+    for oi_idx, obj in enumerate(mesh_objs):
+        mw = obj.matrix_world
+        me = obj.data
+        nm = mw.to_3x3().inverted_safe().transposed()
         mats = [m.name if m else "NONE" for m in me.materials]
-        me.calc_loop_triangles()
-        wverts = [mw @ v.co for v in me.vertices]
-        for lt in me.loop_triangles:
-            p0, p1, p2 = wverts[lt.vertices[0]], wverts[lt.vertices[1]], wverts[lt.vertices[2]]
-            cr = (p1 - p0).cross(p2 - p0)
-            area = 0.5 * cr.length
-            if area < area_tol: continue
-            n = cr.normalized()
-            c = (p0 + p1 + p2) / 3.0
-            if abs(n.z) > 0.99 and abs(c.z) < 0.025: continue
-            r0 = Vector((p0.x - cx, p0.y - cy, p0.z))
-            r1 = Vector((p1.x - cx, p1.y - cy, p1.z))
-            r2 = Vector((p2.x - cx, p2.y - cy, p2.z))
-            d = n.dot(r0)
-            mn = (min(r0.x, r1.x, r2.x), min(r0.y, r1.y, r2.y), min(r0.z, r1.z, r2.z))
-            mx = (max(r0.x, r1.x, r2.x), max(r0.y, r1.y, r2.y), max(r0.z, r1.z, r2.z))
-            mat = mats[lt.material_index] if lt.material_index < len(mats) else "NONE"
-            tris.append((o.name, mat, n, d, (r0, r1, r2), mn, mx, c))
-
-    buckets = {}
-    for idx, t in enumerate(tris):
-        n = t[2]
-        buckets.setdefault((round(n.x, 2), round(n.y, 2), round(n.z, 2)), []).append(idx)
-
+        verts_w = [mw @ v.co for v in me.vertices]
+        for pi, p in enumerate(me.polygons):
+            if p.area < area_tol:
+                continue
+            mat = mats[p.material_index] if p.material_index < len(mats) else "NONE"
+            if "Glass" in mat or "Glazing" in mat:
+                continue
+            n = (nm @ p.normal).normalized()
+            pts = [verts_w[vi] for vi in p.vertices]
+            c_w = sum(pts, Vector((0, 0, 0))) / len(pts)
+            if abs(n.z) > 0.98 and abs(c_w.z) < 0.025:
+                continue
+            nk = (round(n.x * 20), round(n.y * 20), round(n.z * 20))
+            d = n.dot(c_w - origin)
+            up = Vector((0, 0, 1)) if abs(n.z) < 0.9 else Vector((1, 0, 0))
+            ex = n.cross(up).normalized()
+            ey = n.cross(ex).normalized()
+            p2 = ensure_ccw_2d([((q - origin).dot(ex), (q - origin).dot(ey)) for q in pts])
+            xs = [q[0] for q in p2]; ys = [q[1] for q in p2]
+            groups.setdefault(nk, []).append(
+                (d, min(xs), max(xs), min(ys), max(ys), p2, mat, obj.name, c_w, n, oi_idx, pi)
+            )
     diff_hits, same_hits = [], []
-    seen = set()
-    for key, idxs in buckets.items():
-        if len(idxs) < 2: continue
-        idxs.sort(key=lambda i: tris[i][3])
-        n0 = tris[idxs[0]][2]
-        ref = Vector((1, 0, 0)) if abs(n0.x) < 0.8 else Vector((0, 1, 0))
-        t1 = n0.cross(ref).normalized(); t2 = n0.cross(t1).normalized()
-        for a_i, ia in enumerate(idxs):
-            oa, ma, na, da, ptsa, mna, mxa, ca = tris[ia]
-            for b_i in range(a_i + 1, len(idxs)):
-                ib = idxs[b_i]
-                ob, mb, nb, db, ptsb, mnb, mxb, cb = tris[ib]
-                if db - da > dist_tol: break
-                if na.dot(nb) < 0.995: continue
-                if (mxa[0] < mnb[0] - dist_tol or mxb[0] < mna[0] - dist_tol or
-                        mxa[1] < mnb[1] - dist_tol or mxb[1] < mna[1] - dist_tol or
-                        mxa[2] < mnb[2] - dist_tol or mxb[2] < mna[2] - dist_tol):
+    for nk, items in groups.items():
+        items.sort(key=lambda r: r[0])
+        m = len(items)
+        for i in range(m):
+            di, xi0, xi1, yi0, yi1, p2i, mi, oi, ci, ni, idx_i, pi = items[i]
+            for j in range(i + 1, m):
+                dj, xj0, xj1, yj0, yj1, p2j, mj, oj, cj, nj, idx_j, pj = items[j]
+                if dj - di > dist_tol + 0.02:
+                    break
+                if xi1 <= xj0 + 1e-4 or xj1 <= xi0 + 1e-4 or yi1 <= yj0 + 1e-4 or yj1 <= yi0 + 1e-4:
                     continue
-                q1 = [(p.dot(t1), p.dot(t2)) for p in ptsa]
-                q2 = [(p.dot(t1), p.dot(t2)) for p in ptsb]
-                if poly_area_2d(q1) < 0: q1 = list(reversed(q1))
-                if poly_area_2d(q2) < 0: q2 = list(reversed(q2))
-                ov_area = abs(poly_area_2d(clip_poly_2d(q1, q2)))
-                if ov_area >= area_tol:
-                    sig = (tuple(sorted([ma, mb])), round(ca.x, 1), round(ca.y, 1), round(ca.z, 1))
-                    if sig in seen: continue
-                    seen.add(sig)
-                    u, v, z = world_to_uv(ca)
-                    rec = {
-                        "obj_a": oa, "mat_a": ma, "obj_b": ob, "mat_b": mb,
-                        "dist_mm": round((db - da) * 1000.0, 2),
-                        "area_m2": round(ov_area, 4),
-                        "uvz": [round(u, 2), round(v, 2), round(z, 2)],
-                        "normal": [round(na.x, 2), round(na.y, 2), round(na.z, 2)],
-                    }
-                    if ma != mb: diff_hits.append(rec)
-                    else: same_hits.append(rec)
+                if ni.dot(nj) < 0.998:
+                    continue
+                dist_real = max(abs((cj - ci).dot(ni)), abs((ci - cj).dot(nj)))
+                if dist_real > dist_tol:
+                    continue
+                inter = clip_poly_2d(p2i, p2j)
+                if len(inter) >= 3:
+                    a = abs(poly_area_2d(inter))
+                    if a >= area_tol:
+                        u, v, z = world_to_uv(ci)
+                        rec = {
+                            "obj_a": oi, "mat_a": mi, "obj_b": oj, "mat_b": mj,
+                            "dist_mm": round(dist_real * 1000.0, 2),
+                            "area_m2": round(a, 4),
+                            "uvz": [round(u, 2), round(v, 2), round(z, 2)],
+                            "normal": [round(ni.x, 2), round(ni.y, 2), round(ni.z, 2)],
+                        }
+                        if mi != mj: diff_hits.append(rec)
+                        else: same_hits.append(rec)
     return diff_hits, same_hits
 
 def check_blocked_glazing(mesh_objs, max_dist=0.45):
@@ -230,7 +227,7 @@ for o in meshes:
 
 if not SKIP_AUDIT:
     cxy = (0.5 * (bmin[0] + bmax[0]), 0.5 * (bmin[1] + bmax[1]))
-    sat_diff, sat_same = check_sat_coplanar(meshes, cxy, dist_tol=0.006, area_tol=0.004)
+    sat_diff, sat_same = check_sat_coplanar(meshes, cxy, dist_tol=0.006, area_tol=0.005)
     glazing_checked, blocked_glazing = check_blocked_glazing(meshes, max_dist=0.45)
     report = {
         "asset_id": ASSET_ID,
@@ -334,6 +331,10 @@ ext_views = [
     ("ext_07_west_sundeck_rear",  (-18.0, 18.5, 4.5),  (12.0, 18.5, 5.2),  26.0, 255.0, None),
     ("ext_08_sw_oblique_chimney", (-14.0, -10.0, 4.8), (13.0, 14.0, 5.2),  26.0, 235.0, None),
     ("ext_09_roof_aerial_ortho",  (13.5, 19.2, 62.0),  (13.5, 19.2, 0.0),  35.0, 130.0, 48.0),
+    ("probe_ext_01_east_portico_bench_close",    (42.0,  26.0, 3.4), (24.5, 22.5, 5.2), 30.0, 115.0, None),
+    ("probe_ext_02_north_portico_dormers_close", (26.0,  55.0, 4.4), (12.5, 34.0, 5.8), 30.0,  45.0, None),
+    ("probe_ext_03_south_stair_bay_shed_dormer", (34.0, -14.0, 4.2), (18.0,  5.0, 5.2), 30.0, 165.0, None),
+    ("probe_ext_04_west_sundeck_rear_close",     (-6.0,   5.0, 4.8), (11.0, 18.0, 5.2), 28.0, 245.0, None),
 ]
 bg_n.inputs["Strength"].default_value = 0.16
 for name, eye, tgt, lens, srot, ortho in ext_views:
@@ -357,6 +358,12 @@ int_views = [
     ("int_08_f2_sundeck_lounge",    (17.75, 14.80, 5.55), (12.00, 18.60, 5.15), 21.0),
     ("int_09_f3_dormer_dormitory",  (1.50, 29.80, 8.55),  (12.00, 30.80, 8.40), 21.0),
     ("int_10_bsm_chapter_room",     (12.20, 25.20, -0.55),(12.20, 35.00, -0.75),21.0),
+    ("probe_int_01_f1_house_director_suite",   (23.2, 12.8,  2.35), (20.2,  2.2,  1.95), 21.0),
+    ("probe_int_02_f1_powder_room",            (15.2, 10.6,  2.30), (13.2, 13.6,  1.85), 20.0),
+    ("probe_int_03_f2_main_stair_and_corridor",(19.5, 23.2,  5.55), (15.5, 17.5,  5.10), 20.0),
+    ("probe_int_04_f3_south_dormer_and_stair", (23.0,  8.8,  8.55), (14.5,  2.6,  8.10), 21.0),
+    ("probe_int_05_bsm_laundry",               (12.2, 22.8, -0.55), ( 7.2, 16.0, -1.05), 21.0),
+    ("probe_int_06_bsm_center_and_media",      (19.5, 22.0, -0.55), (18.0,  4.0, -0.95), 20.0),
 ]
 for name, eye, tgt, lens in int_views:
     if ONLY_SET and name not in ONLY_SET: continue
