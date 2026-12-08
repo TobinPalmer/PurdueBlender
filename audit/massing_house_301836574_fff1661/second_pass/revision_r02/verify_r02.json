@@ -1,0 +1,264 @@
+{
+  "asset_path": "modular/buildings/massing_house_301836574_fff1661.blend",
+  "asset_sha256": "2a6fae960bd3490fed611629e1611ea1f81d6156950179b72149504a2563232d",
+  "scene_name": "Building_massing_house_301836574_fff1661",
+  "collection_name": "Asset_massing_house_301836574_fff1661",
+  "objects_in_collection": 67,
+  "mesh_objects": 13,
+  "light_objects": 53,
+  "bad_lights": [],
+  "objects_outside_collection": 0,
+  "cameras": 0,
+  "packed_images": [
+    "phimu_composite_wall.png",
+    "phimu_monument_plaque.png",
+    "phimu_quatrefoil_badge.png"
+  ],
+  "unpacked_external_images": [],
+  "external_fonts": [],
+  "libraries": 0,
+  "total_verts": 100226,
+  "total_faces": 83427,
+  "bounds_world_m": {
+    "x": [
+      -403.134,
+      -374.425
+    ],
+    "y": [
+      -116.764,
+      -74.641
+    ],
+    "z": [
+      0.0,
+      12.06
+    ]
+  },
+  "same_facing_zfighting_total": 28,
+  "true_2d_diff_mat_sat_total": 0,
+  "glass_faces_checked": 157,
+  "blocked_glass_count": 0,
+  "zfighting_samples": [
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0001,
+      "area": 0.0072,
+      "center": [
+        -384.798,
+        -104.15,
+        1.65
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0001,
+      "area": 0.0072,
+      "center": [
+        -384.817,
+        -102.22,
+        1.65
+      ]
+    },
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist": 0.0,
+      "area": 0.0128,
+      "center": [
+        -390.092,
+        -110.202,
+        6.24
+      ]
+    },
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist": 0.0,
+      "area": 0.0128,
+      "center": [
+        -392.459,
+        -109.475,
+        6.24
+      ]
+    },
+    {
+      "a": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "b": "PM_Exterior_Brick_Walls:PM_Int_Plaster",
+      "plane_dist": 1e-05,
+      "area": 0.5296,
+      "center": [
+        -397.459,
+        -100.673,
+        1.975
+      ]
+    },
+    {
+      "a": "PM_Exterior_Roofs_Dormers_Chimneys:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0572,
+      "center": [
+        -387.998,
+        -90.638,
+        8.335
+      ]
+    },
+    {
+      "a": "PM_Exterior_Roofs_Dormers_Chimneys:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0572,
+      "center": [
+        -387.752,
+        -115.876,
+        8.335
+      ]
+    },
+    {
+      "a": "PM_Interior_Stairwells:PM_White_Trim",
+      "b": "PM_Interior_Stairwells:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0301,
+      "center": [
+        -390.281,
+        -102.593,
+        5.44
+      ]
+    },
+    {
+      "a": "PM_Interior_Stairwells:PM_White_Trim",
+      "b": "PM_Interior_Stairwells:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0301,
+      "center": [
+        -390.248,
+        -102.593,
+        5.44
+      ]
+    },
+    {
+      "a": "PM_Exterior_Roofs_Dormers_Chimneys:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 1e-05,
+      "area": 0.0572,
+      "center": [
+        -394.59,
+        -115.943,
+        8.335
+      ]
+    },
+    {
+      "a": "PM_Exterior_Roofs_Dormers_Chimneys:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0572,
+      "center": [
+        -394.837,
+        -90.705,
+        8.335
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist": 0.00027,
+      "area": 0.0055,
+      "center": [
+        -384.68,
+        -111.597,
+        0.267
+      ]
+    },
+    {
+      "a": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "b": "PM_Exterior_Steps_Sign_Shrubs:PM_Shrub_Green",
+      "plane_dist": 0.00041,
+      "area": 0.0067,
+      "center": [
+        -384.577,
+        -94.19,
+        0.267
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0184,
+      "center": [
+        -377.79,
+        -87.554,
+        2.444
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0177,
+      "center": [
+        -377.818,
+        -87.554,
+        1.382
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0184,
+      "center": [
+        -376.854,
+        -87.544,
+        2.444
+      ]
+    },
+    {
+      "a": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "b": "PM_Exterior_White_Trim_Portico:PM_White_Trim",
+      "plane_dist": 0.0,
+      "area": 0.0177,
+      "center": [
+        -376.826,
+        -87.544,
+        1.382
+      ]
+    },
+    {
+      "a": "PM_F1_Floors_Ceilings_Partitions:PM_Int_Plaster",
+      "b": "PM_Exterior_Brick_Walls:PM_Int_Plaster",
+      "plane_dist": 0.0,
+      "area": 0.0544,
+      "center": [
+        -399.649,
+        -100.694,
+        0.32
+      ]
+    },
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist": 0.0,
+      "area": 0.0128,
+      "center": [
+        -392.459,
+        -109.475,
+        3.48
+      ]
+    },
+    {
+      "a": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "b": "PM_F2_Partitions_And_Ceiling:PM_Int_Plaster",
+      "plane_dist": 0.0,
+      "area": 0.0128,
+      "center": [
+        -390.092,
+        -110.202,
+        3.48
+      ]
+    }
+  ],
+  "sat_diff_samples": [],
+  "blocked_glass_samples": []
+}
