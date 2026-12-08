@@ -1,0 +1,46 @@
+{
+  "asset_path": "modular/buildings/lambert_fieldhouse.blend",
+  "asset_sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+  "scene_name": "Building_lambert_fieldhouse",
+  "collection_found": true,
+  "collection_name": "Asset_lambert_fieldhouse",
+  "collection_objects": 99,
+  "scene_objects": 99,
+  "stray_objects": [],
+  "mesh_objects": 6,
+  "light_objects": 93,
+  "camera_objects": 0,
+  "bad_lights": [],
+  "materials_count": 52,
+  "total_verts": 64480,
+  "total_faces": 43726,
+  "packed_images": [
+    "LAMB_Packed_Heritage_Photo",
+    "LAMB_Packed_Motion_P",
+    "LAMB_Packed_Plaque_Lobby",
+    "LAMB_Packed_Scoreboard",
+    "LAMB_Packed_Spectator_Sign",
+    "LAMB_Packed_Wrestling_Banner"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "bbox_min": [
+    -51.5786,
+    -48.9879,
+    0.0
+  ],
+  "bbox_max": [
+    51.5718,
+    47.1876,
+    21.6083
+  ],
+  "bbox_size": [
+    103.1504,
+    96.1755,
+    21.6083
+  ],
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_overlap_samples": [],
+  "same_overlap_samples": []
+}
