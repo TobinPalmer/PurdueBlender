@@ -1544,13 +1544,15 @@ def add_contoured_chair(bank, cu, cv, z0, yaw_deg=0.0, seat_mat="fab_navy", swiv
         bm.faces.new([in_b[k], in_b[k+1], out_b[k+1], out_b[k]]).material_index = mi
     bm.faces.new([in_b[0], out_b[0], out_t[0], in_t[0]]).material_index = mi
     bm.faces.new([in_b[-1], in_t[-1], out_t[-1], out_b[-1]]).material_index = mi
-    # Twin slender black-steel backrest uprights mounted STRICTLY on outer rear surface of shell (ZERO clipping through backrest!)
-    for sx in (-0.11, 0.11):
-        p_seat = (cu + t[0]*sx - n[0]*0.19, cv + t[1]*sx - n[1]*0.19, z0 + 0.41)
-        p_elbow = (cu + t[0]*sx - n[0]*0.258, cv + t[1]*sx - n[1]*0.258, z0 + 0.44)
-        p_back = (cu + t[0]*sx - n[0]*0.278, cv + t[1]*sx - n[1]*0.278, z0 + 0.67)
+    # Twin slender black-steel backrest uprights flush-bolted to outer rear curve of shell (sx=±0.085 -> ZERO float, ZERO clip!)
+    for sx in (-0.085, 0.085):
+        p_seat = (cu + t[0]*sx - n[0]*0.170, cv + t[1]*sx - n[1]*0.170, z0 + 0.41)
+        p_elbow = (cu + t[0]*sx - n[0]*0.232, cv + t[1]*sx - n[1]*0.232, z0 + 0.44)
+        p_back = (cu + t[0]*sx - n[0]*0.244, cv + t[1]*sx - n[1]*0.244, z0 + 0.68)
+        p_lug = (cu + t[0]*sx - n[0]*0.222, cv + t[1]*sx - n[1]*0.222, z0 + 0.68)
         add_rod(bank, "Int_Hardware", "iron", p_seat, p_elbow, r=0.009, segs=6)
         add_rod(bank, "Int_Hardware", "iron", p_elbow, p_back, r=0.009, segs=6)
+        add_rod(bank, "Int_Hardware", "iron", p_back, p_lug, r=0.009, segs=6)
 
 
 def add_tufted_sofa(bank, cu, cv, z0, yaw_deg=0.0, width=2.05, mat="fab_navy", pillow_mat="fab_gold"):
@@ -1706,12 +1708,12 @@ def add_restroom_suite(bank, u0, u1, v0, v1, z0, zc, n_sinks=2, n_stalls=2, vani
     vv0 = vanity_v_start if vanity_v_start is not None else (v0 + 0.35)
     vv1 = min(v1 - 0.30, vv0 + 1.05 * n_sinks)
     zv_top = z0 + 0.86
-    # Shaker oak vanity cabinet: lower carcass + full-height front/back rails + CLOSED South & North oak end panels (ZERO side slot!)
+    # Shaker oak vanity cabinet: lower carcass + full-height front/back rails + CLOSED South & North oak end panels (ZERO side slot or corner notch!)
     add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu1 - 0.06, vv0, vv1, z0 + 0.11, zv_top - 0.20)
-    add_box(bank, "Int_FurnWood", "oak_warm", vu1 - 0.11, vu1 - 0.06, vv0 + 0.048, vv1 - 0.048, zv_top - 0.196, zv_top - 0.042)
-    add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu0 + 0.12, vv0 + 0.048, vv1 - 0.048, zv_top - 0.196, zv_top - 0.042)
-    add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu1 - 0.06, vv0, vv0 + 0.042, zv_top - 0.196, zv_top - 0.042)
-    add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu1 - 0.06, vv1 - 0.042, vv1, zv_top - 0.196, zv_top - 0.042)
+    add_box(bank, "Int_FurnWood", "oak_warm", vu1 - 0.11, vu1 - 0.068, vv0 + 0.025, vv1 - 0.025, zv_top - 0.210, zv_top - 0.050)
+    add_box(bank, "Int_FurnWood", "oak_warm", vu0 + 0.008, vu0 + 0.12, vv0 + 0.025, vv1 - 0.025, zv_top - 0.210, zv_top - 0.050)
+    add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu1 - 0.06, vv0, vv0 + 0.042, zv_top - 0.194, zv_top - 0.042)
+    add_box(bank, "Int_FurnWood", "oak_warm", vu0, vu1 - 0.06, vv1 - 0.042, vv1, zv_top - 0.194, zv_top - 0.042)
     add_box(bank, "Int_FurnWood", "walnut", vu0, vu1 - 0.14, vv0 + 0.02, vv1 - 0.02, z0 + 0.026, z0 + 0.105)
     for k in range(n_sinks * 2):
         da = vv0 + 0.04 + k * (vv1 - vv0 - 0.08) / (n_sinks * 2)
@@ -1851,10 +1853,11 @@ def build_entry_vestibule_and_stairs(bank):
     add_box(bank, "Int_Walls", "plaster", U_M_W - 0.02, U_M_W + 0.15, V_W_S + 1.15, 12.25, Z_ENTRY_FL - 0.02, 3.535)
     # Seal under-Sanctuary floor skirt wall beside UP stairs (V = 12.26..14.20, Z = -1.73..+1.04 -> ZERO under-floor gap!)
     add_box(bank, "Int_Walls", "plaster", U_M_W + 0.06, U_M_W + 0.22, 12.26, 14.20, Z_FL_BSM + 0.014, Z_FL_MAIN - 0.004)
-    # Seal West Entry/Stairwell slab-band plaster strip + left landing fascia strictly below Main floor slab (0 SAT!)
+    # Seal West Entry/Stairwell slab-band plaster strip + left/right landing fascia strictly below Main floor slab (0 notch, 0 SAT!)
     add_box(bank, "Int_Walls", "plaster", U_W_OUT + 0.21, U_W_OUT + WALL_T, V_W_S + 1.16, 15.64, Z_CEIL_BSM + 0.006, Z_FL_MAIN - 0.006)
     add_box(bank, "Int_Walls", "plaster", U_W_OUT + 0.35, 2.04, 15.62, 15.642, Z_CEIL_BSM - 0.01, Z_FL_MAIN - 0.088)
     add_box(bank, "Int_Walls", "plaster", 2.04, 2.11, 14.22, 15.642, Z_CEIL_BSM - 0.01, Z_FL_MAIN - 0.088)
+    add_box(bank, "Int_Walls", "plaster", 3.92, U_M_W + 0.052, 14.170, 14.190, Z_CEIL_BSM - 0.01, Z_FL_MAIN - 0.010)
     add_box(bank, "Int_FurnWood", "walnut", 3.45, 4.02, 10.35, 11.75, z0 + 0.72, z0 + 0.77)
     for lx in (3.52, 3.95):
         for ly in (10.42, 11.68):
@@ -1995,30 +1998,31 @@ def build_main_level(bank):
     # ------------------------------------------------------------------
     # (3) MAIN CORRIDOR, PASTOR'S STUDY, SEMINAR ROOM & HERO ADA RESTROOM (U=4.48..16.70, V=11.75..22.66)
     # ------------------------------------------------------------------
-    # Corridor North wall at V = 16.35 (clear of East divider -> 0 SAT!)
+    # Corridor North wall at V = 16.35 (Seminar Room door at U=11.35 strictly inside Main Corridor clear of Main Restroom!)
     add_int_wall(bank, U_M_W + 0.35, U_M_E - 0.46, 16.30, 16.44, z0, 4.80,
-                 doors=[(7.80, 0.96, 2.12, True), (13.40, 0.96, 2.12, True)], z1_fn=zm_ceil)
+                 doors=[(7.80, 0.96, 2.12, True), (11.35, 0.96, 2.12, True)], z1_fn=zm_ceil)
     # Partition between Main Wing and East Fellowship Hall at U = U_M_E - 0.34
     # Archway shifted to V = 12.72 opening cleanly from Main Cross-Corridor (solid wall hides Main ADA Restroom from diners!)
     add_int_wall(bank, U_M_E - 0.44, U_M_E - 0.30, V_E_S + 0.34, V_N_OUT - 0.34, z0, Z_VALLEY - 0.18,
                  doors=[(12.72, 1.48, 2.32, False)])
     # Divider between Pastor's Study (West) & Leadership Seminar Room (East) at U = 10.60 (>=20mm clear of 16.44 baseboard!)
     add_int_wall(bank, 10.53, 10.67, 16.50, V_N_OUT - 0.36, z0 + 0.008, zm_ceil(10.60))
-    # Main-Level ADA Restroom enclosed cleanly North of Cross-Corridor (U = 11.82..16.58, V = 13.84..16.28)!
-    # Entered from Main Cross-Corridor via closed cased oak door w/ chrome lever at U = 13.20, V = 13.76!
-    add_int_wall(bank, 11.68, 11.82, 13.86, 16.24, z0 + 0.008, zm_ceil(11.75), base_sides="W")
-    add_int_wall(bank, 11.70, U_M_E - 0.48, 13.70, 13.84, z0 + 0.008, 4.30,
-                 door_at=13.20, door_w=0.96, door_h=2.12, door_leaf=True, base_sides="S", z1_fn=zm_ceil)
+    # Main-Level ADA Restroom enclosed cleanly East of Seminar Room doorway (U = 12.24..16.58, V = 13.84..16.28)!
+    # North wall (V=16.30) is 100% solid plaster + tile; West wall tucks 25mm into South/North walls -> ZERO corner crack & ZERO SAT!
+    add_int_wall(bank, 12.10, 12.24, 13.815, 16.325, z0 + 0.008, zm_ceil(12.17), base_sides="none")
+    add_box(bank, "Int_WoodTrim", "walnut", 12.082, 12.094, 13.86, 16.26, z0 + 0.018, z0 + 0.135)
+    add_int_wall(bank, 12.12, U_M_E - 0.48, 13.70, 13.84, z0 + 0.008, 4.30,
+                 door_at=13.55, door_w=0.96, door_h=2.12, door_leaf=True, base_sides="S", z1_fn=zm_ceil)
 
     # Main Cross-Corridor carpeted runner, SE chimney North-face plaster wrap & lighting (ZERO raw brick anywhere!)
     add_box(bank, "Int_Walls", "plaster", 15.64, 16.58, 11.77, 11.96, z0 + 0.008, zm_ceil(15.64))
     add_box(bank, "Int_Floors", "carpet_teal", 4.90, 16.10, 12.10, 13.32, z0 + 0.008, z0 + 0.018)
     add_ceiling_fixture(bank, 8.10, 12.70, zm_ceil(8.10), style="drum")
 
-    # Hero Main-Level Tiled Multi-Fixture ADA Restroom (completely isolated from Fellowship Hall, U=11.82..16.58, V=13.84..16.28!)
-    add_restroom_suite(bank, 11.82, 16.58, 13.84, 16.28, z0, zm_ceil(14.20), n_sinks=2, n_stalls=2,
-                       vanity_v_start=14.04, skip_south_tile_u=(12.60, 13.80))
-    add_ceiling_fixture(bank, 14.20, 15.05, zm_ceil(14.20), style="drum")
+    # Hero Main-Level Tiled Multi-Fixture ADA Restroom (completely isolated w/ solid North wall, U=12.24..16.58, V=13.84..16.28!)
+    add_restroom_suite(bank, 12.24, 16.58, 13.84, 16.28, z0, zm_ceil(14.40), n_sinks=2, n_stalls=2,
+                       vanity_v_start=14.04, skip_south_tile_u=(12.95, 14.15))
+    add_ceiling_fixture(bank, 14.40, 15.05, zm_ceil(14.40), style="drum")
 
     # Parish Pastor's Study & Counseling Office (U = 4.48..10.52, V = 16.46..22.66)
     add_box(bank, "Int_Floors", "carpet_oat", 5.20, 9.80, 17.20, 21.80, z0 + 0.008, z0 + 0.018)
