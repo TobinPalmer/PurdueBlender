@@ -1,0 +1,832 @@
+{
+  "schema_version": "2.0",
+  "building_id": "bechtel_innovation_design_center_bidc",
+  "official_name": "Bechtel Innovation Design Center",
+  "abbreviation": "BIDC",
+  "queue_rank": 84,
+  "research_mode": "exterior_only",
+  "updated_utc": "2026-12-08T07:05:00Z",
+  "placement_origin_xy_m": [
+    -431.493128,
+    14.837793
+  ],
+  "vertical_datum_z0_navd88_m": 190.1,
+  "summary_counts": {
+    "committed_image_snapshots": 26,
+    "exterior_photos": 6,
+    "interior_glazing_support_photos": 7,
+    "design_intent_renderings": 1,
+    "cad_plans_and_maps": 4,
+    "aerial_orthophotos": 4,
+    "derived_calibration_sheets": 4,
+    "gis_lidar_and_text_datasets": 7
+  },
+  "sources": [
+    {
+      "id": "P01",
+      "filename": "P01_shive_hattery_n48_sw_hero.jpg",
+      "category": "exterior_photo_architect",
+      "source_name": "Shive-Hattery Architecture & Engineering \u2014 Project 7151300 Portfolio Photo N48",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N48_1200X650.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio press/documentation image (permitted local research snapshot, downscaled JPEG)",
+      "capture_date": "2017-2018 (post-completion twilight architectural shoot; uploaded 2023-04)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-01",
+      "camera_viewpoint": "SW corner of 3rd St & N Russell St looking NE (2-point rectified architectural lens)",
+      "faces_covered": [
+        "South (full)",
+        "West (full oblique)",
+        "NW mechanical louver screen (West/South)",
+        "SE recessed brick return (partial)"
+      ],
+      "features_verified": [
+        "16-column x 5-row outward-sloping Floor 2 South aluminum curtain wall & 4-column SW West return",
+        "Cantilevered silver composite roof eyebrow (+10.42 m) & East silver vertical portal fin (+10.42 m)",
+        "Two horizontal tubular aluminum sunshade louver racks wrapping South & SW return",
+        "Dark charcoal metal ground-floor canopy (+3.35..+3.85 m), East portal leg (v11..v14), and pin-mounted brushed-silver BECHTEL INNOVATION DESIGN CENTER signage",
+        "All-glass 1H02 entrance vestibule, 4-bay angled storefront (e14), 3-bay East F1 storefront (e10) with red-brick piers, and SE red-brick return (e06)",
+        "Flat silver-grey insulated metal West facade (5 horizontal courses) with narrow barcode slot windows & 4-bay NW rooftop louver screen (+10.12 m)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P01_shive_hattery_n48_sw_hero.jpg",
+      "bytes": 160150,
+      "width_px": 1200,
+      "height_px": 651,
+      "original_width_px": 1200,
+      "original_height_px": 651,
+      "sha256": "63afda040f30b3fe33d23434e7a56ff04e161417763cace8b6c65ec691711082"
+    },
+    {
+      "id": "P02",
+      "filename": "P02_purdue_dsc0066_south_twilight.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 Bechtel-DSC_0066_edit-featured.jpg",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2020/04/Bechtel-DSC_0066_edit-featured.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (permitted research snapshot)",
+      "capture_date": "2017-2019 (uploaded 2020-04)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-02",
+      "camera_viewpoint": "South sidewalk of 3rd St opposite central/east bays looking NNW (distinct azimuth from VP-01)",
+      "faces_covered": [
+        "South (full)",
+        "West (foreshortened SW return)",
+        "SE recessed brick return"
+      ],
+      "features_verified": [
+        "Independent camera confirmation of 8-major-bay (16-lite) South curtain wall rhythm, interior round steel columns, and warm wood/acoustic ceiling baffles visible through clear low-iron vision glass",
+        "Ground-floor 3-bay East storefront (e10) red-brick piers, East silver fin (v07..v10), and SE corner conference room glazing"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P02_purdue_dsc0066_south_twilight.jpg",
+      "bytes": 284908,
+      "width_px": 1600,
+      "height_px": 900,
+      "original_width_px": 1600,
+      "original_height_px": 900,
+      "sha256": "5685f975c56e2593fefd6babde37bc740741990ed7572fac171de01ab1b81fb3"
+    },
+    {
+      "id": "P03",
+      "filename": "P03_purdue_2017_dedication_south_canopy.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University News Service \u2014 September 23, 2017 Dedication Photo (bertoline-bechtel.jpg)",
+      "url": "https://www.purdue.edu/uns/images/2017/bertoline-bechtel.jpg",
+      "page_url": "https://www.purdue.edu/newsroom/releases/2017/Q3/purdue-dedicates-bechtel-innovation-design-center.html",
+      "license_or_terms": "Purdue University News Service press release photo (permitted research snapshot)",
+      "capture_date": "2017-09-23",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-03",
+      "camera_viewpoint": "South entry plaza on 3rd St looking NNE at close range under daylight",
+      "faces_covered": [
+        "South (central canopy, spandrel signage, angled storefront e14, East canopy pier v11..v14)"
+      ],
+      "features_verified": [
+        "Daylight color & finish calibration of dark charcoal-grey composite canopy/pier panels, brushed-silver pin-mounted dimensional letters ('BECHTEL' over 'INNOVATION DESIGN CENTER'), and clear-anodized silver curtain-wall mullions",
+        "Steel sunshade outrigger brackets bolted to vertical mullions and 4-bay (8-lite) angled ground-floor storefront (e14) with 3 intermediate dark column covers"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P03_purdue_2017_dedication_south_canopy.jpg",
+      "bytes": 611145,
+      "width_px": 1920,
+      "height_px": 1278,
+      "original_width_px": 2580,
+      "original_height_px": 1717,
+      "sha256": "3e084268b3c0ce5bcae425a3458c01eaddc52e9e09e0212fc82019e7b886d618"
+    },
+    {
+      "id": "P04",
+      "filename": "P04_purdue_2025_north_overhead_doors_brick.jpg",
+      "category": "exterior_photo_official",
+      "source_name": "Purdue University BIDC Official Media \u2014 High-Resolution North Plaza Photo (IMG_1023.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/12/IMG_1023.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled from 6960x4640 original to 1920x1280 JPEG)",
+      "capture_date": "2025 (uploaded 2025-12)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-04",
+      "camera_viewpoint": "North concrete loading apron / plaza looking SE at North wall e04",
+      "faces_covered": [
+        "North (west/central high-bay loading bays, x in [-14.5, -4.0] m)"
+      ],
+      "features_verified": [
+        "Direct daylight proof that North wall e04 is running-bond red-brown modular face brick with light grey mortar (0.06773 m/course; 7-brick = 1.43 m pier between Door #1 and Door #2)",
+        "Both North overhead coiling steel doors: Door #1 (x=[-13.90,-10.83] m, 3.07 m w) and Door #2 (x=[-9.40,-4.56] m, 4.84 m w), lintel at Z\u2248+3.20 m",
+        "Galvanized hot-dip steel C-channel cantilevered North canopy (soffit Z\u2248+3.35 m, top Z\u2248+3.53 m, 1.20 m projection) with diagonal steel tie-rod/gusset hangers and grey cylindrical downlight cans",
+        "Red/white 'LOADING ZONE 20 MIN. LIMIT' sign & weatherproof outlet box on center brick pier"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P04_purdue_2025_north_overhead_doors_brick.jpg",
+      "bytes": 455171,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 6960,
+      "original_height_px": 4640,
+      "sha256": "240bc5dba7710c80566e883281f44e703a4ec6189549c6c0770af6d0b249ad5c"
+    },
+    {
+      "id": "P05",
+      "filename": "P05_purdue_2026_north_door_plaza_container.jpg",
+      "category": "threshold_exterior_context_photo",
+      "source_name": "Purdue University BIDC Official Media \u2014 North Door Looking Out to North Plaza (IMG_3842-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2026/02/IMG_3842-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025-2026 (uploaded 2026-02)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-05",
+      "camera_viewpoint": "Just inside North Overhead Door #2 threshold looking NNE onto North Plaza",
+      "faces_covered": [
+        "North (door jamb brick return, exterior concrete apron, bollards, North Plaza container)"
+      ],
+      "features_verified": [
+        "Deep red-brick exterior reveal at North overhead door jamb, yellow steel pipe bollard, white 40-ft shipping container staged on North Plaza (site prop, non-building), and Frieda Parker Hall across plaza"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P05_purdue_2026_north_door_plaza_container.jpg",
+      "bytes": 358307,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "fa06bedc3c457a8e11e2b793cda88bce25118d610610b3304331890491852e85"
+    },
+    {
+      "id": "P06",
+      "filename": "P06_purdue_2025_north_coiling_door_view.jpg",
+      "category": "threshold_exterior_context_photo",
+      "source_name": "Purdue University BIDC Official Media \u2014 North Coiling Door & Russell St View (IMG_8129-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/08/IMG_8129-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025 (uploaded 2025-08)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-06",
+      "camera_viewpoint": "North Overhead Door #1 threshold looking NW toward Russell St",
+      "faces_covered": [
+        "North (Door #1 coiling steel curtain slats, steel guide channels, red-brick jamb)"
+      ],
+      "features_verified": [
+        "Horizontal ribbed light-grey painted/galvanized interlocking steel slats of partially lowered North coiling overhead door, interior/exterior steel guide tracks, and yellow plaza bollard"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P06_purdue_2025_north_coiling_door_view.jpg",
+      "bytes": 362225,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "8f4d3757d13241a58af454fbd658a69f31397fb222ea1e1917e7b3aceacecdb5"
+    },
+    {
+      "id": "P07",
+      "filename": "P07_purdue_2025_north_highbay_doors_interior.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue University BIDC Official Media \u2014 Room 137 High-Bay Looking North (IMG_8049-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/08/IMG_8049-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025 (uploaded 2025-08)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-07",
+      "camera_viewpoint": "Interior of Room 137 Multipurpose High-Bay looking North toward e04",
+      "faces_covered": [
+        "North (interior elevation of Door #1, Door #2, and upper clerestory transoms Z=+4.05..+6.65 m)"
+      ],
+      "features_verified": [
+        "Proves clear aluminum-framed multi-lite clerestory transom windows (Z\u2248+4.05..+6.65 m) sit directly above the coiling door hoods of BOTH North overhead doors beneath the +7.32 m high-bay roof deck!"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P07_purdue_2025_north_highbay_doors_interior.jpg",
+      "bytes": 458292,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "b87ec241f1a65f4c63d68206bcae0a3151c2ed1bc927fd162f1bc9157c33c191"
+    },
+    {
+      "id": "P08",
+      "filename": "P08_shive_hattery_n20_f2_west_south_glazing.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Shive-Hattery Portfolio Photo N20 \u2014 Floor 2 Design Studio (Rm 203/2H01) Looking SW",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N20_1200X800.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio documentation image (permitted research snapshot)",
+      "capture_date": "2017-2018",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-08",
+      "camera_viewpoint": "Floor 2 Design Studio (203) looking South-Southwest toward West barcode slots & SW sloped return",
+      "faces_covered": [
+        "West (Floor 2 slot windows interior)",
+        "South & SW Return (Floor 2 sloped curtain wall interior)"
+      ],
+      "features_verified": [
+        "Verifies Floor 2 West narrow vertical slot window sills (~0.90 m above F2 slab, Z\u2248+5.55 m) & heads (Z\u2248+7.95 m), 4-column SW West curtain-wall return, and outward-tilting steel columns along South curtain wall"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P08_shive_hattery_n20_f2_west_south_glazing.jpg",
+      "bytes": 275607,
+      "width_px": 1200,
+      "height_px": 800,
+      "original_width_px": 1200,
+      "original_height_px": 800,
+      "sha256": "f1199c01749b7f275591792ca6d7f61e79ccbc69c31d7594f71a0907049bf03e"
+    },
+    {
+      "id": "P09",
+      "filename": "P09_shive_hattery_n22_f2_atrium_west_slots.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Shive-Hattery Portfolio Photo N22 \u2014 Central Atrium & Floor 2 West Barcode Slots",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N22_1200X800.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio documentation image (permitted research snapshot)",
+      "capture_date": "2017-2018",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-09",
+      "camera_viewpoint": "Floor 2 east of central atrium looking West across Open-To-Below void toward West wall e01",
+      "faces_covered": [
+        "West (Floor 2 slot windows)",
+        "Roof (central pentagonal atrium clerestory daylight zone)"
+      ],
+      "features_verified": [
+        "Confirms staggered narrow/medium vertical slot window rhythm along West wall e01, glass atrium guardrails, angled monumental stair 1S01/2S01, and high-level daylight from the +11.61 m pentagonal atrium monitor"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P09_shive_hattery_n22_f2_atrium_west_slots.jpg",
+      "bytes": 257398,
+      "width_px": 1200,
+      "height_px": 800,
+      "original_width_px": 1200,
+      "original_height_px": 800,
+      "sha256": "45e72e52f6ab72916430b47488b0368548a4221b5dcda37d3b001b943aa1f5f9"
+    },
+    {
+      "id": "P10",
+      "filename": "P10_shive_hattery_n33_f1_west_slots_vestibule.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Shive-Hattery Portfolio Photo N33 \u2014 Floor 1 Gene Haas Manufacturing (103) Looking SW",
+      "url": "https://www.shive-hattery.com/wp-content/uploads/2023/04/7151300_N33_1200X800.jpg",
+      "page_url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "license_or_terms": "Architect portfolio documentation image (permitted research snapshot)",
+      "capture_date": "2017-2018",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-10",
+      "camera_viewpoint": "Floor 1 Room 103 looking SW toward West barcode slots & 1H02 entrance vestibule",
+      "faces_covered": [
+        "West (Floor 1 slot windows)",
+        "South-West (1H02 glass vestibule & SW corner)"
+      ],
+      "features_verified": [
+        "Verifies Floor 1 West narrow vertical slot windows (sill Z\u2248+0.90 m, head Z\u2248+3.05 m) and full-height glazing of SW vestibule 1H02"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P10_shive_hattery_n33_f1_west_slots_vestibule.jpg",
+      "bytes": 285280,
+      "width_px": 1200,
+      "height_px": 800,
+      "original_width_px": 1200,
+      "original_height_px": 800,
+      "sha256": "fbd9bd7539c7d2b4bb5bba2c5a863bd1b79609064133be91d22e6d0f8652da00"
+    },
+    {
+      "id": "P11",
+      "filename": "P11_purdue_2026_f2_south_sloped_cw_interior.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue University BIDC Official Media \u2014 Floor 2 South Curtain Wall Span (IMG_0253-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2026/02/IMG_0253-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025-2026 (uploaded 2026-02)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-11",
+      "camera_viewpoint": "Floor 2 Collaboration Lounge (2H01) looking SE along sloped South curtain wall",
+      "faces_covered": [
+        "South (Floor 2 sloped curtain wall interior, bays 2..7)"
+      ],
+      "features_verified": [
+        "Shows outward-leaning structural columns (~9\u00b0 tilt matching exterior slope), floor-to-ceiling vision glass above F2 slab (Rows 2-5), and exterior tubular sunshades visible through glass"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P11_purdue_2026_f2_south_sloped_cw_interior.jpg",
+      "bytes": 381257,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "0b22cd1c6728695fade00d077f755e2d52b63c89a76e5390d6dadd8977f0c1b7"
+    },
+    {
+      "id": "P12",
+      "filename": "P12_purdue_2025_f1_west_slot_window_closeup.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue University BIDC Official Media \u2014 Floor 1 West Slot Window Close-Up (IMG_9412-scaled.jpg)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/08/IMG_9412-scaled.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2025 (uploaded 2025-08)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-12",
+      "camera_viewpoint": "Floor 1 wood lathe station looking West through narrow slot window toward Russell St",
+      "faces_covered": [
+        "West (Floor 1 narrow 0.27-0.35 m slot window frame & deep reveal)"
+      ],
+      "features_verified": [
+        "Close-up scale proof of narrow 0.27-0.35 m single-lite clear-anodized aluminum West slot window (~0.20 m interior drywall/stud reveal, sill at Z\u2248+0.90 m)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P12_purdue_2025_f1_west_slot_window_closeup.jpg",
+      "bytes": 410655,
+      "width_px": 1920,
+      "height_px": 1280,
+      "original_width_px": 2560,
+      "original_height_px": 1707,
+      "sha256": "ac2ba8c50704a2108b9485975402ffedd6524897efde6c2f629641a41326477b"
+    },
+    {
+      "id": "P13",
+      "filename": "P13_purdue_2017_f1_south_storefront_interior.jpg",
+      "category": "interior_glazing_support_photo",
+      "source_name": "Purdue University BIDC 2017 Media \u2014 Floor 1 Lobby (1H01) Angled South Storefront",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-Foul-weather-gathering-spot.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue University official web media (downscaled JPEG)",
+      "capture_date": "2017",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-13",
+      "camera_viewpoint": "Floor 1 South corridor 1H01 looking SSE through angled storefront e14 toward 3rd St",
+      "faces_covered": [
+        "South (Floor 1 angled storefront e14 interior mullions & ceiling soffit)"
+      ],
+      "features_verified": [
+        "Confirms 2-tier ground-floor storefront mullion division (tall lower vision lite + upper transom lite below +3.35 m canopy soffit) along e14"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/P13_purdue_2017_f1_south_storefront_interior.jpg",
+      "bytes": 307444,
+      "width_px": 1920,
+      "height_px": 1080,
+      "original_width_px": 4608,
+      "original_height_px": 2592,
+      "sha256": "93243a67e9bf35d33d260851d55019526fc1bd242fddd0fb70faa0e04d022da6"
+    },
+    {
+      "id": "R01",
+      "filename": "R01_shive_hattery_2017_rendering_design_intent.jpg",
+      "category": "architectural_rendering_design_intent",
+      "source_name": "Shive-Hattery Pre-Completion Architectural Rendering (flagged design_intent_only)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/08/Bechtel-Rendering.jpg",
+      "page_url": "https://www.purdue.edu/bidc/",
+      "license_or_terms": "Purdue / Shive-Hattery pre-construction media (design_intent_only=true; never treated as built truth where photos/LiDAR differ)",
+      "capture_date": "2016-2017 (pre-dedication design rendering)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": true,
+      "viewpoint_id": "VP-R01",
+      "camera_viewpoint": "Synthetic SW perspective from 3rd St & Russell St",
+      "faces_covered": [
+        "South",
+        "West",
+        "SE brick return"
+      ],
+      "features_verified": [
+        "Design-intent corroboration ONLY; explicitly superseded by P01/P03/LiDAR where R01 differs (e.g., R01 exaggerated NW rooftop louver screen height to 5+ louvers and placed single-line sign on canopy fascia, whereas built P01/P03 + 2018 LiDAR prove NW louver screen tops out at Z=+10.12 m with 4 louvers and 2-line sign sits on dark spandrel above canopy)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/R01_shive_hattery_2017_rendering_design_intent.jpg",
+      "bytes": 420344,
+      "width_px": 1920,
+      "height_px": 905,
+      "original_width_px": 3853,
+      "original_height_px": 1817,
+      "sha256": "071e369b12df3587bd049bdc54be6329ad4fb36917cfa1616e52a8bb346386e9"
+    },
+    {
+      "id": "PLAN1",
+      "filename": "PLAN1_purdue_first_floor_plan.jpg",
+      "category": "official_cad_floor_plan",
+      "source_name": "Purdue BIDC Official First Floor Plan (Rooms 103, 103A, 103B, 122-143, 1H01-1H03, 1S01-1S02)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2024/09/Screenshot-2024-09-17-at-2.49.57-PM.png",
+      "page_url": "https://www.purdue.edu/bidc/about/",
+      "license_or_terms": "Purdue University official facility diagram (registered to FID 912 at 40.69x40.45 px/m, \u00b10.04 m residual)",
+      "capture_date": "2024-09-17",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "PLAN-F1",
+      "camera_viewpoint": "Orthographic North-Up CAD plan of Floor 1 (Z = 0.00 m)",
+      "faces_covered": [
+        "North (F1)",
+        "East (F1)",
+        "South (F1)",
+        "West (F1)"
+      ],
+      "features_verified": [
+        "Exact horizontal widths & local (x,y) coordinates of all 14 West F1 barcode slots, 2 North overhead doors + BIDC-4 + BIDC-5 + NE stair window, 4 East F1 windows, 1H02 dual-door vestibule, angled storefront e14, and structural columns"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/PLAN1_purdue_first_floor_plan.jpg",
+      "bytes": 202466,
+      "width_px": 1534,
+      "height_px": 1506,
+      "original_width_px": 1534,
+      "original_height_px": 1506,
+      "sha256": "538ce3622f3188b906639ae33c890db9d55efd1c0e1c69840bc5c8a11468877e"
+    },
+    {
+      "id": "PLAN2",
+      "filename": "PLAN2_purdue_second_floor_plan.jpg",
+      "category": "official_cad_floor_plan",
+      "source_name": "Purdue BIDC Official Second Floor Plan (Rooms 203, 220-241, 2H01, Open To Below voids)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2025/03/2nd.png",
+      "page_url": "https://www.purdue.edu/bidc/about/",
+      "license_or_terms": "Purdue University official facility diagram (registered to FID 912 at 39.96x40.01 px/m, \u00b10.04 m residual)",
+      "capture_date": "2025-03",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "PLAN-F2",
+      "camera_viewpoint": "Orthographic North-Up CAD plan of Floor 2 (Z \u2248 +4.65 m)",
+      "faces_covered": [
+        "North (F2 & canopy roof projection)",
+        "East (F2)",
+        "South (F2 overhanging sloped CW)",
+        "West (F2)"
+      ],
+      "features_verified": [
+        "Exact horizontal coordinates of all 10 West F2 barcode slots, 3 North F2 windows (241 PESC & 2S02) + 2 North canopy footprints, 7 East F2 windows (2S02, corridor, 3x Rm 222, Rm 220 corner), 5-sided central Atrium void, and NW 137 High-Bay Open-To-Below void"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/PLAN2_purdue_second_floor_plan.jpg",
+      "bytes": 200122,
+      "width_px": 1506,
+      "height_px": 1515,
+      "original_width_px": 1506,
+      "original_height_px": 1515,
+      "sha256": "9763af19fd096118b4d6afebb93ae5796593258bfbe68a73b012d12785d41590"
+    },
+    {
+      "id": "PLAN3",
+      "filename": "PLAN3_purdue_basement_plan.jpg",
+      "category": "official_cad_floor_plan",
+      "source_name": "Purdue BIDC Official Basement Plan (Rooms B003-B041, B0S1-B0S2, BE01)",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2024/09/Screenshot-2024-09-17-at-2.50.25-PM.png",
+      "page_url": "https://www.purdue.edu/bidc/about/",
+      "license_or_terms": "Purdue University official facility diagram",
+      "capture_date": "2024-09-17",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "PLAN-BSMT",
+      "camera_viewpoint": "Orthographic North-Up CAD plan of below-grade Basement",
+      "faces_covered": [
+        "Below-grade foundation perimeter (zero exterior window wells or areaways)"
+      ],
+      "features_verified": [
+        "Confirms full below-grade basement footprint explaining 34,465 GSF across 3 total levels (~11,971 SF/floor) and confirms zero exterior basement areaways/wells (excluded from 3D asset per Z>=0 ground plane rule)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/PLAN3_purdue_basement_plan.jpg",
+      "bytes": 189450,
+      "width_px": 1496,
+      "height_px": 1462,
+      "original_width_px": 1496,
+      "original_height_px": 1462,
+      "sha256": "22a45f22ffcf5ac9bc5219b9cd9894fefe8f9f91ce0ce92041678d6b01fe8746"
+    },
+    {
+      "id": "MAP1",
+      "filename": "MAP1_purdue_bep_site_context.jpg",
+      "category": "site_context_diagram",
+      "source_name": "Purdue BIDC Building Emergency Plan (BEP) Site Exits & Assembly Map",
+      "url": "https://www.purdue.edu/bidc/wp-content/uploads/2017/10/BIDC-BEP-shelter-in-place-location.jpg",
+      "page_url": "https://www.purdue.edu/bidc/policies/building-emergency-plan/",
+      "license_or_terms": "Purdue University safety/operations diagram",
+      "capture_date": "2017",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "MAP-BEP",
+      "camera_viewpoint": "Plan site map of 3rd St, N Russell St, North Plaza, and East residential alley",
+      "faces_covered": [
+        "Site perimeter & egress doors"
+      ],
+      "features_verified": [
+        "Verifies primary public entry at SW (1H02) and north emergency/service exits onto North Plaza"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/MAP1_purdue_bep_site_context.jpg",
+      "bytes": 69776,
+      "width_px": 583,
+      "height_px": 689,
+      "original_width_px": 583,
+      "original_height_px": 689,
+      "sha256": "890b18ff61434ecc499693faeff33af3eb42afd182f096a9ca63efd56bc621a1"
+    },
+    {
+      "id": "A01",
+      "filename": "A01_igio_2023_3in_leafoff_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Indiana Geographic Information Office (IGIO) 2023 3-Inch Leaf-Off Orthophoto (Indiana_2023_Imagery)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-9675791.443,4928229.667,-9675719.443,4928301.667&bboxSR=3857&size=1200,1200&imageSR=3857&format=png&f=image",
+      "page_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "license_or_terms": "State of Indiana IGIO Public Domain Open GIS Data",
+      "capture_date": "2023 (Spring leaf-off, tile 29971885_12)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A01",
+      "camera_viewpoint": "Near-nadir aerial orthophoto ( slight north-northwest sensor relief lean: dx=-0.027*Z, dy=+0.168*Z )",
+      "faces_covered": [
+        "Roof (all levels)",
+        "South (parapet/eyebrow overhang & plaza)",
+        "East (parapet coping & alley)",
+        "North (canopies & 137B duct shadow)"
+      ],
+      "features_verified": [
+        "Crisp 3-inch proof of bright white TPO main roof, 5-sided pentagonal central atrium monitor + south shadow, NW sunken mechanical roof well with 2 grey RTUs & silver louver screen, NE penthouse + exhaust stacks, red-brown brick East/NE parapet coping, 3 main roof drains, and both North canopies + 137B exterior duct housing"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A01_igio_2023_3in_leafoff_ortho.jpg",
+      "bytes": 135362,
+      "width_px": 1200,
+      "height_px": 1200,
+      "original_width_px": 1200,
+      "original_height_px": 1200,
+      "sha256": "3b598a4d7e9e494546e639469f9e66e93f81f3f75e281aa50f9c2c4bcc0b9f2a"
+    },
+    {
+      "id": "A02",
+      "filename": "A02_igio_2018_leafoff_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Indiana Geographic Information Office (IGIO) 2018 Leaf-Off Orthophoto (Indiana_2018_Imagery)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-9675791.443,4928229.667,-9675719.443,4928301.667&bboxSR=3857&size=1200,1200&imageSR=3857&format=png&f=image",
+      "page_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "license_or_terms": "State of Indiana IGIO Public Domain Open GIS Data",
+      "capture_date": "2018 (Spring leaf-off, contemporaneous with 2018 3DEP QL2 LiDAR)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A02",
+      "camera_viewpoint": "Near-nadir aerial orthophoto (contemporaneous baseline for 2018 LiDAR)",
+      "faces_covered": [
+        "Roof (all levels)",
+        "North Plaza (newly completed)",
+        "West/South/East margins"
+      ],
+      "features_verified": [
+        "Proves BIDC roof equipment, 5-sided atrium monitor, NW RTUs, NE penthouse, and North canopies in 2018 are 100% identical to 2023/2025 (zero post-2018 structural additions; only the removable 40-ft white shipping container on North Plaza was added later)"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A02_igio_2018_leafoff_ortho.jpg",
+      "bytes": 138992,
+      "width_px": 1200,
+      "height_px": 1200,
+      "original_width_px": 1200,
+      "original_height_px": 1200,
+      "sha256": "1480e33e54b36906e46fc9e12377a8c61c0543b9e5c85a2ff2b2837cea48354f"
+    },
+    {
+      "id": "A03",
+      "filename": "A03_igio_2025_6in_leafon_ortho.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "IGIO 2025 6-Inch Leaf-On Cloud-Optimized GeoTIFF (in2025_29971885_06.tif, EPSG:2968)",
+      "url": "https://gisimageryleafoningov.s3.us-east-2.amazonaws.com/imageryoptimized/2025/SPW/06in/in2025_29971885_06.tif",
+      "page_url": "https://www.indianamap.org/",
+      "license_or_terms": "State of Indiana IGIO Public Domain Open GIS Data",
+      "capture_date": "2025 (Summer leaf-on)",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A03",
+      "camera_viewpoint": "Slightly east-looking oblique/ortho tile exposing West wall e01 & NW well",
+      "faces_covered": [
+        "Roof (all levels)",
+        "West (oblique view of silver wall & barcode slots!)",
+        "North Plaza (white 40-ft shipping container)"
+      ],
+      "features_verified": [
+        "Independent 2025 verification of West facade narrow vertical slot windows, NW sunken well louver screen, white TPO roof, and exact position of the white 40-ft shipping container on North Plaza"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A03_igio_2025_6in_leafon_ortho.jpg",
+      "bytes": 55337,
+      "width_px": 520,
+      "height_px": 520,
+      "original_width_px": 520,
+      "original_height_px": 520,
+      "sha256": "158c827da1dd4820bfd885382d2733253343a41d49ca02df1f8f9be942964005"
+    },
+    {
+      "id": "A04",
+      "filename": "A04_esri_world_imagery_z20_mosaic.jpg",
+      "category": "aerial_orthophoto",
+      "source_name": "Esri World Imagery Zoom-20 Tile Mosaic (ArcGIS Online)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/397027/270125",
+      "page_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "license_or_terms": "Esri World Imagery basemap (permitted local research reference crop)",
+      "capture_date": "2022-2024 leaf-off",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "VP-A04",
+      "camera_viewpoint": "True-nadir aerial mosaic including 3rd St, Russell St, Hagle Hall (south), and ATO/fraternity context (east)",
+      "faces_covered": [
+        "Roof (true nadir)",
+        "Site & neighbor context"
+      ],
+      "features_verified": [
+        "Minimal-relief-lean nadir verification of 5-sided atrium monitor geometry, parapet alignments, street crosswalks, and immediate East/South/West neighbors"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/A04_esri_world_imagery_z20_mosaic.jpg",
+      "bytes": 150947,
+      "width_px": 1024,
+      "height_px": 1024,
+      "original_width_px": 1024,
+      "original_height_px": 1024,
+      "sha256": "81a4df129011a831f8638f363069680917a8b29af148a6afd3fb4c73ca669a52"
+    },
+    {
+      "id": "D1",
+      "filename": "D1_lidar_2018_and_orthos_2018_2023_2025.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Second-Pass Sheet D1: 2018 3DEP QL2 LiDAR Elevation Map + 2018/2023/2025 Orthos",
+      "url": "local://derived/D1_lidar_2018_and_orthos_2018_2023_2025.jpg",
+      "page_url": "local://audit/bechtel_innovation_design_center_bidc/second_pass/sources/",
+      "license_or_terms": "Derived from public-domain USGS/Indiana 3DEP LiDAR & IGIO orthophotos + Purdue GIS FID 912",
+      "capture_date": "2026-12-08",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D1",
+      "camera_viewpoint": "Planimetric local meter grid (Z0 = 190.10 m NAVD88)",
+      "faces_covered": [
+        "Roof",
+        "Footprint FID 912",
+        "Canopies & Mechanical"
+      ],
+      "features_verified": [
+        "Visual proof of all 9 LiDAR height tiers and 2018-2025 orthophoto consistency"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D1_lidar_2018_and_orthos_2018_2023_2025.jpg",
+      "bytes": 530286,
+      "width_px": 1600,
+      "height_px": 1200,
+      "original_width_px": 1600,
+      "original_height_px": 1200,
+      "sha256": "7bc69a98d1d7ef7e4014c8b4d376df12b0e270c8ee9a9edcfd8bc532cf6823e2"
+    },
+    {
+      "id": "D2",
+      "filename": "D2_calibrated_floor_plans_local_grid.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Second-Pass Sheet D2: PLAN1 (F1) & PLAN2 (F2) Registered to Local Meter Grid & FID 912",
+      "url": "local://derived/D2_calibrated_floor_plans_local_grid.jpg",
+      "page_url": "local://audit/bechtel_innovation_design_center_bidc/second_pass/sources/",
+      "license_or_terms": "Derived calibration overlay on Purdue BIDC floor plans",
+      "capture_date": "2026-12-08",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D2",
+      "camera_viewpoint": "Orthographic North-Up 5 m local coordinate grid",
+      "faces_covered": [
+        "North",
+        "East",
+        "South",
+        "West",
+        "Atrium & High-Bay Voids"
+      ],
+      "features_verified": [
+        "\u00b10.04 m registration of FID 912 to CAD walls and green tick verification of all 14 F1 & 10 F2 West barcode slots"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D2_calibrated_floor_plans_local_grid.jpg",
+      "bytes": 293502,
+      "width_px": 1600,
+      "height_px": 920,
+      "original_width_px": 1600,
+      "original_height_px": 920,
+      "sha256": "bd966a30ecfde16cacab689cfad4e35dfc8aad0922e4be484c011cebc761e5e4"
+    },
+    {
+      "id": "D3",
+      "filename": "D3_south_and_west_facade_calibration.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Second-Pass Sheet D3: South Sloped Curtain Wall & West Barcode Facade Calibration",
+      "url": "local://derived/D3_south_and_west_facade_calibration.jpg",
+      "page_url": "local://audit/bechtel_innovation_design_center_bidc/second_pass/sources/",
+      "license_or_terms": "Derived calibration sheet from P01, P03, P08, P11, P12",
+      "capture_date": "2026-12-08",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D3",
+      "camera_viewpoint": "Multi-view exterior-to-interior synthesis",
+      "faces_covered": [
+        "South",
+        "West",
+        "NW louver screen",
+        "SE brick bay"
+      ],
+      "features_verified": [
+        "16x5 South curtain-wall grid, ~9\u00b0 outward column/glazing tilt, sunshade racks, dark canopy, and West slot heights"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D3_south_and_west_facade_calibration.jpg",
+      "bytes": 515269,
+      "width_px": 1600,
+      "height_px": 1140,
+      "original_width_px": 1600,
+      "original_height_px": 1140,
+      "sha256": "7265c77c895bc9636d8bf514ccb56a9f6e42d15d9391ff60947c9f7dff15beb9"
+    },
+    {
+      "id": "D4",
+      "filename": "D4_north_and_east_evidence_sheet.jpg",
+      "category": "derived_calibration_sheet",
+      "source_name": "Derived Second-Pass Sheet D4: North Brick High-Bay Facade, Overhead Doors, Clerestory & East Brick",
+      "url": "local://derived/D4_north_and_east_evidence_sheet.jpg",
+      "page_url": "local://audit/bechtel_innovation_design_center_bidc/second_pass/sources/",
+      "license_or_terms": "Derived calibration sheet from P04, P05, P06, P07, A01",
+      "capture_date": "2026-12-08",
+      "retrieval_date": "2026-12-08",
+      "design_intent_only": false,
+      "viewpoint_id": "DERIVED-D4",
+      "camera_viewpoint": "Multi-view North Plaza & Rm 137 synthesis",
+      "faces_covered": [
+        "North",
+        "East"
+      ],
+      "features_verified": [
+        "0.06773 m/course red-brick scale, +3.48 m galvanized steel canopy, both coiling doors, and +4.05..+6.65 m upper clerestory transoms"
+      ],
+      "local_path": "audit/bechtel_innovation_design_center_bidc/second_pass/sources/D4_north_and_east_evidence_sheet.jpg",
+      "bytes": 466155,
+      "width_px": 1600,
+      "height_px": 1140,
+      "original_width_px": 1600,
+      "original_height_px": 1140,
+      "sha256": "96087d64ecd210d5e8da3fb8393085c9f462b9074cd6bccad5293517b1bda4a2"
+    }
+  ],
+  "datasets_and_documents": [
+    {
+      "id": "G1",
+      "type": "gis_footprint",
+      "local_path": "audit/bechtel_innovation_design_center_bidc/sources/gis_feature_912.json",
+      "source_name": "Purdue Campus GIS Building Footprint FID 912 (BUILDING_1=1698)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/Purdue_Campus_Map/FeatureServer/0/query?where=FID%3D912&f=json",
+      "retrieval_date": "2026-04-06 (verified 2026-12-08)",
+      "notes": "Authoritative 24-vertex exterior footprint polygon (1,112.124 m2; placement_origin_xy_m=[-431.493128, 14.837793]). Note: legacy GIS attributes NUM_LEVELS=0 and Extrution=48 are non-physical schema defaults superseded by LiDAR & CAD plans."
+    },
+    {
+      "id": "G2",
+      "type": "historic_gis_metadata",
+      "source_name": "Purdue Historic Campus Buildings ArcGIS Layer (OBJECTID=767, buildingidlong=321)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/Historic_Campus_Buildings/FeatureServer/0/query?where=OBJECTID%3D767&outFields=*&f=json",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms official address 1090 3rd Street, gross area 34,465 GSF, occupancy date 2017-07-01, and contractor MacDougall Pierce Construction."
+    },
+    {
+      "id": "L1",
+      "type": "airborne_lidar_copc",
+      "source_name": "2018 Indiana Statewide 3DEP QL2 LiDAR (in2018_29951885_12.copc.laz, EPSG:2968 / NAVD88 ftUS)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019_l2/in2018_29951885_12.copc.laz",
+      "retrieval_date": "2026-12-08",
+      "notes": "25,353 LiDAR returns clipped around BIDC (post-completion 2018 collect). Establishes ground datum Z0 = 190.10 m NAVD88 and measures all 9 roof/canopy/equipment elevation tiers to \u00b10.05 m."
+    },
+    {
+      "id": "OSM1",
+      "type": "openstreetmap_vector",
+      "source_name": "OpenStreetMap Overpass API \u2014 Way 693623661 (Bechtel Innovation Design Center)",
+      "url": "https://www.openstreetmap.org/way/693623661",
+      "retrieval_date": "2026-12-08",
+      "notes": "Tags: building=university, building:levels=2, start_date=2017-09, addr:housenumber=1090, addr:street=3rd Street, operator=Purdue University."
+    },
+    {
+      "id": "H1",
+      "type": "architect_project_sheet",
+      "local_path": "audit/bechtel_innovation_design_center_bidc/sources/architect_shive_hattery.html",
+      "source_name": "Shive-Hattery Official Project Page \u2014 Purdue University Bechtel Innovation Design Center",
+      "url": "https://www.shive-hattery.com/projects/purdue-university-bechtel-innovation-design-center/",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms Shive-Hattery as architect/engineer of record (Project 7151300, 32,000+ SF, $18.5M total project)."
+    },
+    {
+      "id": "H2",
+      "type": "university_press_release",
+      "source_name": "Purdue Newsroom \u2014 'Purdue dedicates Bechtel Innovation Design Center' (Sept 23, 2017) & BOT Naming Approval (May 15, 2015)",
+      "url": "https://www.purdue.edu/newsroom/releases/2017/Q3/purdue-dedicates-bechtel-innovation-design-center.html",
+      "retrieval_date": "2026-12-08",
+      "notes": "Confirms May 15, 2015 Board of Trustees approval (originally Student Project Building), S.D. Bechtel, Jr. Foundation lead gift, and September 23, 2017 dedication."
+    },
+    {
+      "id": "H3",
+      "type": "facility_operations_pages",
+      "source_name": "Purdue BIDC Official Website & Policies (About, Receiving Policy, Shipping Container Policy, BEP)",
+      "url": "https://www.purdue.edu/bidc/policies/receiving-policy/",
+      "retrieval_date": "2026-12-08",
+      "notes": "Documents North loading/receiving operations, Room 143 Receiving, Room 137 Multipurpose high-bay overhead doors, and North Plaza 40-ft shipping container."
+    }
+  ]
+}
