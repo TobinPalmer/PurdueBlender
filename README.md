@@ -22,14 +22,14 @@ Pull origin/master, confirm you are running as Tobin (never Tobin Mac or Rossen)
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-07 — **40 / 232 buildings verified 10/10 (192 remaining).** Tobin: **40 / 116** (76 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-07 — **41 / 232 buildings verified 10/10 (191 remaining).** Tobin: **41 / 116** (75 remaining, incl. user-handled R1 WALC). Tobin Mac: **0 / 35** (35 remaining). Rossen: **0 / 81** (81 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **40** | **76** | 34.5% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **41** | **75** | 35.3% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **0** | **35** | 0.0% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **0** | **81** | 0.0% |
-| **All campus buildings** | **232** | **40** | **192** | **17.2%** |
+| **All campus buildings** | **232** | **41** | **191** | **17.7%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -123,7 +123,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 86 | [Sigma Pi](modular/buildings/massing_house_301836568_0fbca0e.blend) | Rossen | Remaining |
 | 87 | [Islamic Society of Greater Lafayette (ISGL)](modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend) | Tobin | In progress |
 | 88 | [Rawls Hall](modular/buildings/rawls_hall.blend) | Rossen | Remaining |
-| 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | In progress |
+| 89 | [Grant Street Parking Garage (PGG)](modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend) | Tobin | **[10.0/10 (r02)](audit/massing_grant_street_parking_garage_pgg_f46c894/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_grant_street_parking_garage_pgg_f46c894/) |
 | 90 | [Beta Sigma Psi](modular/buildings/massing_house_301841254_29ab02d.blend) | Rossen | Remaining |
 | 91 | [Black Cultural Center](modular/buildings/black_cultural_center.blend) | Tobin | In progress |
 | 92 | [Kappa Kappa Gamma](modular/buildings/massing_house_301840871_5d1bc06.blend) | Rossen | Remaining |
