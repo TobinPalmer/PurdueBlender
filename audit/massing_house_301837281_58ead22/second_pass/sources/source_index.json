@@ -1,0 +1,105 @@
+{
+  "building_id": "massing_house_301837281_58ead22",
+  "building_name": "Phi Gamma Delta (FIJI \u2014 Lambda Iota Chapter, 640 N. Russell St.)",
+  "gis_fid": 787,
+  "bldg_abbr": "SOFGD",
+  "address": "640 N. Russell Street, West Lafayette, IN 47906",
+  "source_count": 19,
+  "sources": [
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/construction_progress_june_2025.jpg",
+      "bytes": 336536,
+      "sha256": "9f9fe6563e0db501f1e984896a4931e9aa64e7a382739ad11d90c533afe1394f"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/esri_fid787_footprint_overlay.jpg",
+      "bytes": 74610,
+      "sha256": "e38b36bef74b35f0b00059da9372b8304db9cde24fd0828b5ba55db66dd8e3ef"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/floor_plan-1.png",
+      "bytes": 992109,
+      "sha256": "5bcd9df635a52d8d4652f8bec61f32e7ccfc5c6cc8f1c592a0097264d786f969"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/floor_plan-2.png",
+      "bytes": 954722,
+      "sha256": "29a735b222ee0ae23ede74106c48b7e2eabcfa35f2e02bc53cacf888e01c547e"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/ndhm_heights_2018.json",
+      "bytes": 6334,
+      "sha256": "6ec0497de4560fcf8e0ecd7249db06f23819e5d40fb50b02cb7daa9c5a4a5603"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/official_addition_front_render_2024.png",
+      "bytes": 846088,
+      "sha256": "f7cd3f6d5cfccbe6912ae6b212a94b935ca66eb9b6f59d9ef3611c82189fc03e"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/official_addition_render_2024.png",
+      "bytes": 972602,
+      "sha256": "f85ff670af6121a19935d4cb4b71f52120056320444e383ae7a7522885471d76"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/official_site_plan_2024.png",
+      "bytes": 100756,
+      "sha256": "e1c75f64285134d6d64311d10c79f742139b7590208fe7882e20dc06ed0ebe60"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/panos_discovered.json",
+      "bytes": 1868,
+      "sha256": "0684d9e70569ab5741042e1b9572ff7b169697f17309a5f304ea36033c0b41a2"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/purdue_fid787.geojson",
+      "bytes": 9177,
+      "sha256": "d4fec7deb374691b080fabcf9d7f5cf3e6f90eb4af93a66845d33973f1f0f7c2"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_01_w_russell_north.jpg",
+      "bytes": 242678,
+      "sha256": "bae656dfd6b0926c6b0bbd64d8d3b639a3dc16ee256a0f67741a37b0a026b0c7"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_02_w_russell_south.jpg",
+      "bytes": 256664,
+      "sha256": "cbb5c2f8d012746855c456e1d9205acd218f4ad8432838f0b201a156802ec23d"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_03_w_russell_far_s.jpg",
+      "bytes": 261710,
+      "sha256": "dc7669a5a1d70f0f7335f09236dcd5a41ad1ad151e0754ac3a449b92f465972a"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_04_w_russell_very_s.jpg",
+      "bytes": 232976,
+      "sha256": "8113e7ea17d322535a6c833bc3bb97a5c05e3836d008dc9807a0a2e2a1e92aa7"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_05_nw_corner.jpg",
+      "bytes": 140949,
+      "sha256": "48b38b69c6a1fff1ae0c2537554784d11ffb3b4adc21abdb9dcf9b85e4b1a080"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_06_n_stadium_w.jpg",
+      "bytes": 254403,
+      "sha256": "b54510674dd275530be9afff35216f1b8280e27a8cc2cea1c0e3209c48b2bb28"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_07_n_stadium_c.jpg",
+      "bytes": 238248,
+      "sha256": "29e0d8ba9ef673e7186b0f93322ae09296c4e4897925098391f78cc3ee262621"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_08_n_stadium_e.jpg",
+      "bytes": 231695,
+      "sha256": "4e845063122aee492b118035226162da12a00059ceee60587b4e130acc9f8a1e"
+    },
+    {
+      "file": "audit/massing_house_301837281_58ead22/second_pass/sources/sv_09_ne_stadium_far.jpg",
+      "bytes": 203743,
+      "sha256": "0f9800c68bef1290fbf4da75cdf974ce680acbbb111522bf536379e8108d3d11"
+    }
+  ]
+}

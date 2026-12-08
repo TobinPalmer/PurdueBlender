@@ -1,0 +1,82 @@
+[
+  {
+    "pano_id": "xv0X6LnT10LSHsB7t8121w",
+    "lat": 40.43108393110473,
+    "lon": -86.91921097528606,
+    "heading": 180.11282,
+    "date": "2017-09",
+    "tag": "W_russell_front"
+  },
+  {
+    "pano_id": "pk8CLwSaAd_F-u4FJpqX9g",
+    "lat": 40.43124130830317,
+    "lon": -86.91922083803684,
+    "heading": 178.63939,
+    "date": "2026-04",
+    "tag": "W_russell_north"
+  },
+  {
+    "pano_id": "Lh_EscQSucTILexLkB0pnA",
+    "lat": 40.43091312168676,
+    "lon": -86.91921296312746,
+    "heading": 178.60779,
+    "date": "2026-04",
+    "tag": "W_russell_south"
+  },
+  {
+    "pano_id": "ojWfrAKQo2qRyMAGez_kRg",
+    "lat": 40.43073140508453,
+    "lon": -86.9192078406129,
+    "heading": 178.44673,
+    "date": "2026-04",
+    "tag": "W_russell_far_s"
+  },
+  {
+    "pano_id": "ukJ-5EiL8nkVglDDotskWQ",
+    "lat": 40.4305513473302,
+    "lon": -86.91920378847414,
+    "heading": 179.09784,
+    "date": "2026-04",
+    "tag": "W_russell_very_s"
+  },
+  {
+    "pano_id": "ad5_wzasQZ_zeLnKVhYXVw",
+    "lat": 40.43144034264516,
+    "lon": -86.91912366309423,
+    "heading": 126.54311,
+    "date": "2026-04",
+    "tag": "NW_corner"
+  },
+  {
+    "pano_id": "D185Ck5VDFJVORJMxAw_SA",
+    "lat": 40.43140907440934,
+    "lon": -86.91887051800916,
+    "heading": 89.685684,
+    "date": "2026-04",
+    "tag": "N_stadium_w"
+  },
+  {
+    "pano_id": "eYJkhyOVRz8-QVHxhA-yjQ",
+    "lat": 40.43141019011598,
+    "lon": -86.91874298926628,
+    "heading": 89.25924,
+    "date": "2026-04",
+    "tag": "N_stadium_c"
+  },
+  {
+    "pano_id": "rCmb6Kb5f-XWliYCtAZe1g",
+    "lat": 40.431406699899945,
+    "lon": -86.918491830055,
+    "heading": 91.10251,
+    "date": "2026-04",
+    "tag": "N_stadium_e"
+  },
+  {
+    "pano_id": "sKErZw7le55kr2kIB406PQ",
+    "lat": 40.43140123365141,
+    "lon": -86.91824816231957,
+    "heading": 91.44656,
+    "date": "2026-04",
+    "tag": "NE_stadium_far"
+  }
+]
