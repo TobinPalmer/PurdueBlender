@@ -1,0 +1,73 @@
+{
+  "module_id": "precinct_memorial_mall_union",
+  "revision": "r02",
+  "asset_path": "modular/site/precincts/precinct_memorial_mall_union.blend",
+  "asset_sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2",
+  "builder_script_sha256": "efc62f2331d105b9f93121dbb97e15d986df587c55356942db66ed75d1290991",
+  "reviewer": "reviewer-2",
+  "reviewed_at": "2026-12-08T18:59:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "acceptance_bar": 10.0,
+  "accepted": true,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact alignment across Memorial Mall, Oval Drive, preserved Loeb Fountain surround (100% clean circular stitch, 0 Loeb instances), John Purdue's Grave, Unfinished Block P, Purdue Gateway Piers, PMU South Plaza, Stewart/Hicks surround, Founders Garden Radial Plaza, and University Hall East Forecourt. Independently verified 0 building clipping across 533 footprints, 0 OOB vertices across all 6 static meshes, and 0 OOB instances across X[-160, 280) x Y[-370, -130)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "r01 soldier-border defect 100% resolved: exterior-only red-brick soldier borders sit cleanly at Z=+0.028m beneath crossing Z=+0.030m concrete cores, yielding completely clean concrete walkway intersections across Memorial Mall (01, 02) and an unbroken concrete promenade east of Unfinished Block P toward Stewart Center (04). Museum-grade hardscape throughout PMU South herringbone plaza (03, 08), John Purdue's Grave (07), Unfinished Block P medallion & curved seatwalls (04), Founders Garden radial plaza (05), and Oval Drive curb stitch (06) with zero green slivers under seatwalls."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,596 strictly linked multi-LOD Purdue Arboretum instances (345 trees incl. 174 LOD0 hero specimens, 129 cast-iron grates on paved plazas, 189 mulch rings on turf, 933 shrubs/perennials/ornamental grasses strictly inside curbed dark-mulch beds, zero bare-paving shrubs). Lush manicured Memorial Mall turf with zero Oval Drive bleed (02, 06) and vibrant Founders Garden / PMU ornamental beds (03, 05, 08)."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "172 strictly linked Purdue street-furniture instances (fluted single/double acorn lampposts, teak-limestone & steel-slat benches on flush alcoves, bike racks, Code Blue towers, waste/recycling stations on concrete pads, granite & pedestrian light bollards, 4 unobstructed Wayfinding Monoliths) plus iconic custom-crafted John Purdue's Grave (07), Unfinished Block P Monument (04), and Purdue Gateway Piers."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "43,148 static faces across 6 ultra-clean merged meshes (<<150k cap), 0 local duplicated materials, 0 non-library instances, 0.000m static mesh boundary overshoot across all 6 meshes, forward-slash '//../libraries/...' portable relative links confirmed in Blender 5.3 read logs, and independent verify_site_module.py 7/7 gates PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Unmistakable, museum-quality Purdue West Lafayette architectural photography across all 8 contextual Cycles OPTIX views (01-08) — framing Loeb Fountain, Bell Tower, PMU South Tower, Stewart Center, Founders Garden, University Hall, and John Purdue's Grave."
+    }
+  },
+  "findings": [
+    "Achieved 10.0/10.0 (r02) for Wave 2 Tier 1 Hero Precinct #3 with all 9 technical & visual gates PASS, exact SHA-256 verified, 0.000m boundary overshoot across all 6 static meshes, and all 8 curated proof renders saved in finished_site/precinct_memorial_mall_union/."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "z_stack_compliance": true,
+    "instance_only_foliage_and_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_zero_oob_vertices_and_instances": true,
+    "loeb_fountain_preserved_untouched": true
+  },
+  "independent_verification": {
+    "verify_report": "audit/site/precinct_memorial_mall_union/review_r02/verify_independent.json",
+    "exported_collection": "Precinct_Memorial_Mall_Union",
+    "static_mesh_objects": 6,
+    "static_total_faces": 43148,
+    "instances_total": 1768,
+    "local_materials": 0,
+    "non_library_instances": 0,
+    "oob_meshes": 0,
+    "oob_instances": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "curated_gallery": "finished_site/precinct_memorial_mall_union/"
+}
