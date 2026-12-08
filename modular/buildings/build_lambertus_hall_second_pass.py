@@ -552,6 +552,8 @@ def make_materials():
     M["epoxy"] = mat_basic("LMBS int lab bench top, black epoxy", (0.025, 0.025, 0.027), 0.3)
     M["butcher"] = mat_basic("LMBS int teaching bench top, butcher-block maple", (0.58, 0.38, 0.18), 0.55, 0.0,
                              0.5, 0.25, 9.0)
+    M["maple"] = mat_basic("LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+                           (0.60, 0.42, 0.24), 0.55, 0.0, 0.5, 0.25, 9.0)
     M["teal"] = mat_basic("LMBS int alcove accent wall, teal blue", (0.06, 0.16, 0.22), 0.85)
     M["cabinet"] = mat_basic("LMBS int lab casework, light grey", (0.62, 0.63, 0.63), 0.5)
     M["machine"] = mat_basic("LMBS int machine casing, grey-white", (0.55, 0.57, 0.58), 0.45, 0.2)
@@ -1157,7 +1159,7 @@ def grid_place(pr, name, x0, x1, y0, y1, z, nx, ny, rot=0.0):
 
 # ---------------------------------------------------------------- slabs, roof deck
 STAIR_HOLE = (16.6, 20.1, 26.0, 30.8)
-L2_VOIDS = [(-99.0, 10.6, -27.6, 26.4), (-99.0, 7.8, 26.4, 99.0),   # high bay; north lounge and lobby
+L2_VOIDS = [(-99.0, 10.6, -27.6, 26.4), (-99.0, 8.10, 26.4, 99.0),  # high bay; north lobby (edge in the box fascia)
             (XV, 99.0, -15.13, -9.77), (XV, 99.0, 8.77, 14.08)]   # east notch alcoves (corridor steps to XV)
 
 
@@ -1751,46 +1753,104 @@ def build_high_bay():
     ROOMS.append((1, "service core", 10.85, 13.95, -10.55, -6.45))
     fixtures(part("High-bay | LED light rows"), -1.6, 9.4, -27.0, 25.6, LV[2] - SLAB, dx=2.75, dy=2.6, L=1.6, w=0.22)
     fixtures(part("Interior | L1 light fixtures"), 10.9, 13.6, -27.2, 26.0, LV[1] - SLAB, dx=2.6, dy=3.0)
-    ROOMS.append((1, "high bay (Build@Scale)", -3.7, 10.6, -27.6, 26.17))
+    ROOMS.append((1, "high bay (Build@Scale)", -3.7, 10.6, -27.6, round(YG - 0.08, 2)))
     # partitions
-    p = part("Interior | high-bay north partition")
-    gpart(p, p, "x", 26.17, W(26.17), 9.0, 0.0, LV[2] - SLAB, step=1.55, doors=[(7.6, 8.8)])
-    abox(p, MAT["frame"], "x", 26.17, W(26.17), 9.0, 4.18, 4.28, 0.08)
+    north_partition()
     p = part("Interior | high-bay south partition")
     gpart(p, p, "x", -27.6, W(-27.6), 13.8, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=[(-1.0, 0.8), (7.6, 8.6)])
     gpart(p, p, "x", -27.6, W(-27.6), 9.0, LV[1], LV[2] - SLAB, step=1.6, base=0.0)
     p = part("Interior | high-bay east partition")
     for a0, a1, dd in ((-27.6, -10.55, [(-16.4, -15.5), (-12.0, -10.8)]), (-6.45, 5.45, []),
-                       (8.95, 26.3, [(12.0, 13.2), (20.0, 20.9), (21.6, 22.5)])):   # broken by the cores
+                       (8.95, YG, [(12.0, 13.2), (20.0, 20.9), (21.6, 22.5)])):   # broken by the cores
         gpart(p, p, "y", 13.8, a0, a1, 0.0, LV[1] - SLAB, step=1.6, base=0.9, doors=dd)
+
+
+# ---------------------------------------------------------------- north lobby (research 5aaf6ba9 + 69caba9e,
+# plan B/C grid, ennead_int0028 = bsa_n290). Glass line y 26.45: west pier return x -3.83..-3.15, eight equal
+# lites to the east jamb (x 8.07..8.22), white knee wall with a projecting sill (top 0.60), white transom bar
+# z 4.07..4.17, black mullions, no door. East of the jamb the L1 lobby runs open under the L2 maple box: fluted
+# maple slat wall on y 26.65 (x 8.22..11.50, dark reveals z 1.02 / 2.38), recessed slatted maple soffit z 3.25
+# (x 8.22..11.35, y 26.65..31.85), smooth maple fascia z 3.15..4.85 with two dark HVAC slots, storefront glazing
+# above it (build_l2). A 1.10 m passage (y 26.65..27.75) runs east to the corridor behind a white rail (y 27.73,
+# x 3.95..10.75, six bays); three slatted platform benches sit end to end in front of the rail. Not modelled:
+# the passage floor's 0.08-0.12 m fall and the 2-3 risers at x 10.75..11.35 (no geometry below z 0).
+YG, XG0, XJ0, XJ1 = 26.45, -3.15, 8.07, 8.22
+
+
+def north_partition():
+    p = part("Interior | high-bay north partition")
+    F, WH, zt = MAT["frame"], MAT["rail_white"], LV[2] - SLAB
+    box(p, MAT["wall"], min(W(YG), XG0 - 0.3), YG - 0.08, 0.0, XG0, YG + 0.08, zt)   # west pier return
+    box(p, MAT["wall"], XG0, YG - 0.075, 0.0, XJ0, YG + 0.075, 0.55)         # knee wall
+    box(p, WH, XG0, YG - 0.11, 0.55, XJ0, YG + 0.11, 0.60)                   # projecting sill cap
+    p.face([(XG0, YG, 0.60), (XJ0, YG, 0.60), (XJ0, YG, zt), (XG0, YG, zt)], MAT["glass_int"])
+    box(p, F, XG0, YG - 0.03, 0.60, XJ0, YG + 0.03, 0.63)                    # bottom glazing channel
+    box(p, F, XG0, YG - 0.05, zt - 0.06, XJ0, YG + 0.05, zt)                 # head
+    box(p, WH, XG0, YG - 0.07, 4.07, XJ0, YG + 0.07, 4.17)                   # white transom bar
+    for k in range(1, 8):                                                    # eight equal lites
+        x = XG0 + (XJ0 - XG0) * k / 8
+        box(p, F, x - 0.03, YG - 0.06, 0.63, x + 0.03, YG + 0.06, zt - 0.06)
+
+
+def lobby_north(pw, z1):
+    MP, WL, DK = MAT["maple"], MAT["wall"], MAT["dark"]
+    zs = 3.25                                                                # soffit (slat underside)
+    pj = part("Interior | north lobby maple jamb and box fascia")
+    box(pj, MP, XJ0, YG - 0.08, 0.0, XJ1, 26.69, 3.15)                       # smooth maple jamb strip
+    box(pj, MP, XJ0, YG - 0.08, 3.15, XJ1, YS_N, 4.85)                       # spandrel fascia (hides the L2 slab)
+    box(pj, MP, XJ0, 31.85, 0.0, XJ1, YS_N, 3.15)                            # north pier (plan B)
+    for y0, y1 in ((26.95, 29.05), (29.55, 31.65)):                          # two dark linear HVAC slots
+        box(pj, DK, XJ0 - 0.012, y0, 3.42, XJ0 + 0.01, y1, 3.55)
+    ps = part("Interior | north lobby fluted maple slat wall")
+    box(ps, WL, XJ1, 26.39, 0.0, 11.50, 26.58, z1)                           # wall (white to the high bay)
+    box(ps, MAT["wood"], XJ1, 26.58, 0.0, 11.50, 26.61, zs + 0.05)           # darker wood in the flutes
+    for za, zb in ((0.995, 1.045), (2.355, 2.405)):                          # dark horizontal reveals
+        box(ps, DK, XJ1, 26.61, za, 11.50, 26.62, zb)
+    for i in range(int((11.50 - XJ1) / 0.075)):
+        x = XJ1 + 0.009 + i * 0.075
+        for za, zb in ((0.0, 0.995), (1.045, 2.355), (2.405, zs)):
+            box(ps, MP, x, 26.61, za, x + 0.058, 26.65, zb)
+    box(pw, WL, 11.50, YG, 0.0, 13.87, 26.65, z1)                            # plain wall on to the corridor
+    pf = part("Interior | north lobby slatted maple soffit")
+    pf.face([(XJ1, 26.61, zs + 0.06), (11.47, 26.61, zs + 0.06), (11.47, 31.85, zs + 0.06),
+             (XJ1, 31.85, zs + 0.06)], DK, normal=(0, 0, -1))
+    x = XJ1 + 0.02
+    while x + 0.05 <= 11.35:
+        box(pf, MP, x, 26.61, zs, x + 0.05, 31.85, zs + 0.04, skip=("+z",))
+        x += 0.09
+    for yy in (27.95, 29.6, 31.05):                                          # small square downlights
+        box(pf, MAT["led"], 9.69, yy - 0.09, zs - 0.012, 9.87, yy + 0.09, zs + 0.04, skip=("+z",))
+    box(pw, WL, 11.35, 26.61, 3.15, 11.47, 31.85, z1)                        # bulkhead over the risers
+    box(pw, WL, XJ1, 31.85, 0.0, 11.47, 31.97, z1)                           # north wall under the box
+    box(pw, WL, 10.75, 27.675, 0.0, 11.35, 27.825, zs)                       # passage wall (plan B)
+    box(pw, WL, 11.35, 27.675, 0.0, 13.85, 27.825, z1)
+    pr = part("Interior | north lobby passage guard rail")
+    R, yr, xa, xb = MAT["rail_white"], 27.73, 3.95, 10.75
+    for za, zb in ((0.86, 0.90), (0.75, 0.78)):
+        box(pr, R, xa, yr - 0.02, za, xb, yr + 0.02, zb)
+    for k in range(7):
+        x = min(xa + (xb - xa) * k / 6, xb - 0.02)
+        box(pr, R, x - 0.02, yr - 0.02, 0.0, x + 0.02, yr + 0.02, 0.86)
+    for k in range(3):                                                       # butted end to end (bsa_n290)
+        place("lobby bench", "Interior | lobby slatted bench %02d" % (k + 1), 4.05 + 1.93 * (k + 0.5), 28.055, 0.0)
+    ROOMS.append((1, "north lobby (double height, L1-L2)", round(W(28.0), 2), XJ0, 27.75, YS_N))
+    ROOMS.append((1, "lobby under the L2 maple box (open, slatted soffit z 3.25)", XJ1, 11.35, 27.75, 31.85))
+    ROOMS.append((1, "passage to the east corridor (behind the lobby rail)", 3.95, 13.85, 26.65, 27.75))
 
 
 def build_l1_commons():
     pw = part("Interior | L1 partitions")
     z1 = LV[1] - SLAB
-    # wood-clad meeting room under the L2 meeting rooms, slatted face to the commons
-    pwall(pw, "x", 27.0, 9.0, 12.6, 0.0, z1, t=0.15, mat=MAT["wood"], doors=[(10.6, 11.6)])
-    pwall(pw, "x", 31.0, 9.0, 12.6, 0.0, z1, t=0.15, mat=MAT["wood"])
-    pwall(pw, "y", 9.0, 27.0, 31.0, 0.0, z1, t=0.15, mat=MAT["wood"])
-    pwall(pw, "y", 12.6, 27.0, 31.0, 0.0, z1, t=0.15, mat=MAT["wood"])
-    ps = part("Interior | collaboration commons wood feature wall")
-    y = 27.05
-    while y < 30.95:
-        box(ps, MAT["wood"], 8.86, y, 0.0, 8.925, y + 0.05, z1)
-        y += 0.12
-    place("conference table, 8 seats", "Interior | L1 wood meeting room table", 10.8, 29.0, 0.0, 0.0)
-    fill("lounge", W(28.0), 2.7, 26.2, YS_N - 0.05, 0, zc=False)
-    for k, x in enumerate((3.9, 6.35)):
-        place("lobby bench", "Interior | lobby bench %02d" % (k + 1), x, 26.62, 0.0, math.pi)
-        place("commons table", "Interior | commons table %02d" % (k + 1), x, 28.4, 0.0)
-    fixtures(part("Interior | L1 light fixtures"), W(28.0) + 0.3, 7.5, 26.4, 32.1, LV[2] - SLAB, dx=2.6, dy=2.9)
-    fixtures(part("Interior | L1 light fixtures"), 9.1, 16.4, 26.4, 32.2, z1, dx=2.4, dy=2.8)
+    lobby_north(pw, z1)
+    fill("lounge", W(28.0), 2.7, 26.62, YS_N - 0.05, 0, zc=False)
+    fixtures(part("Interior | L1 light fixtures"), W(28.0) + 0.3, 7.5, 26.6, 32.1, LV[2] - SLAB, dx=2.6, dy=2.9)
+    fixtures(part("Interior | L1 light fixtures"), 11.6, 16.4, 26.8, 32.2, z1, dx=2.4, dy=2.8)
     # plan B: east strip between the crane columns and the glass corridor wall - conference room and
     # office to the north, an office to the south (doors on the corridor, x 13.8), small rooms against
     # the two cores (desk on the core)
-    pwall(pw, "y", 10.94, 13.64, 26.17, 0.0, z1)
-    walls_x(pw, [13.64, 21.2, 26.17], 10.94, 13.87, 0.0, z1)
-    fill("conf", 11.01, 13.73, 21.27, 26.1, 0, zc=False)
+    pwall(pw, "y", 10.94, 13.64, YG, 0.0, z1)
+    walls_x(pw, [13.64, 21.2, YG], 10.94, 13.87, 0.0, z1)
+    fill("conf", 11.01, 13.73, 21.27, YG - 0.07, 0, zc=False)
     fill("office", 11.01, 13.73, 13.71, 21.13, 0, zc=False)
     pwall(pw, "y", 10.94, -21.7, -15.0, 0.0, z1)
     walls_x(pw, [-21.7, -15.0], 10.94, 13.87, 0.0, z1)
@@ -1874,30 +1934,21 @@ def build_l2():
             cores(lv, [(10.92, XC - 0.07, a + 0.07, b - 0.07)])
         else:
             fill(k, 10.92, XC - 0.07, a + 0.07, b - 0.07, lv)
-    # guard rail where the L2 floor meets the high-bay void (y 26.4) and the lobby void (x 7.8)
-    pr = part("Interior | L2 overlook guard rail")
-    R = MAT["rail_white"]
-    for zz, h in ((z0 + 1.02, 0.05), (z0 + 0.06, 0.04)):
-        box(pr, R, 7.81, 26.41, zz, 9.05, 26.45, zz + h)
-        box(pr, R, 7.81, 26.45, zz, 7.85, 27.6, zz + h)
-    for px_, py_ in ((7.83, 26.43), (8.44, 26.43), (9.03, 26.43), (7.83, 27.02), (7.83, 27.58)):
-        box(pr, R, px_ - 0.025, py_ - 0.025, z0, px_ + 0.025, py_ + 0.025, z0 + 1.07)
-    G = MAT["glass_int"]
-    pg.face([(7.85, 26.43, z0 + 0.15), (9.01, 26.43, z0 + 0.15), (9.01, 26.43, z0 + 1.0), (7.85, 26.43, z0 + 1.0)], G)
-    pg.face([(7.83, 26.45, z0 + 0.15), (7.83, 27.56, z0 + 0.15), (7.83, 27.56, z0 + 1.0), (7.83, 26.45, z0 + 1.0)], G)
-    # glass meeting room over the L1 wood meeting room, looking west over the lobby void
+    # north maple box (plan C x 8.05..11.30, y 26.45..32.30; research 5aaf6ba9): the maple fascia below z 4.85
+    # (lobby_north) hides the L2 slab, storefront glazing above it looks west over the lobby void, the south
+    # face closes the high-bay side over the L1 slat wall; door on the east wall to the cross corridor
     yn = YS_N - 0.04
-    gpart(pg, pfr, "y", 7.86, 27.6, yn, z0, z1, step=1.2)
-    gpart(pg, pfr, "x", 27.6, 7.86, 12.4, z0, z1, step=1.2, doors=[(11.0, 12.0)])
-    pwall(pw, "y", 12.4, 27.6, yn, z0, z1, mat=MAT["wood"])
+    box(pw, MAT["wall"], XJ0, 26.39, LV[1] - SLAB, 10.85, 26.51, z1)
+    gpart(pg, pfr, "y", (XJ0 + XJ1) / 2, 26.51, yn, 4.85, z1, step=1.2)
+    pwall(pw, "y", 11.30, 26.51, yn, z0, z1, mat=MAT["maple"], doors=[(26.62, 27.52)])
     pwall(pw, "x", 32.40, 7.79, 8.47, z0, 7.4, t=0.12, mat=MAT["wood"])   # closure under the transfer beam
-    for k, yy in enumerate((28.9, 31.1)):        # plan C: two tables for four
-        place("commons table", "Interior | L2 meeting room table %02d" % (k + 1), 9.95, yy, z0)
-    place("display screen", "Interior | L2 meeting room display screen", 12.285, 30.0, z0 + 1.0, -math.pi / 2)
-    carpet(part("Interior | carpet tile areas"), 7.9, 12.33, 27.65, yn, z0)
-    fixtures(part("Interior | L2 light fixtures"), 8.2, 12.1, 27.9, yn - 0.2, z1, dx=1.9, dy=2.0)
-    ROOMS.append((2, "meeting", 7.86, 12.4, 27.6, round(yn, 2)))
-    fill("huddle", 12.47, 16.48, 27.6, YS_N - 0.05, lv, pts=[(13.45, 31.25), (13.45, 29.0)])   # stair path kept
+    for k, yy in enumerate((28.65, 30.95)):      # plan C: two tables in the box
+        place("commons table", "Interior | L2 meeting room table %02d" % (k + 1), 9.75, yy, z0)
+    place("display screen", "Interior | L2 meeting room display screen", 11.185, 29.55, z0 + 1.0, -math.pi / 2)
+    carpet(part("Interior | carpet tile areas"), XJ1 + 0.03, 11.22, 26.55, yn, z0)
+    fixtures(part("Interior | L2 light fixtures"), 8.5, 11.0, 26.8, yn - 0.2, z1, dx=1.9, dy=2.0)
+    ROOMS.append((2, "meeting (maple box)", XJ1, 11.30, 26.51, round(yn, 2)))
+    fill("huddle", 11.37, 16.48, 27.6, YS_N - 0.05, lv, pts=[(13.45, 31.25), (13.45, 29.0)])   # stair path kept
     # south (plan C): collaboration room open to a cross corridor (y -29.62..-27.6) that runs east to the
     # corridor; two offices and a store on the corridor
     pwall(pw, "x", -29.62, 7.93, XC + 0.07, z0, z1, doors=[(8.7, 9.7), (12.0, 13.0)])
@@ -2144,9 +2195,15 @@ def make_protos():
     box(p, MAT["yellow"], -1.21, -0.92, 2.0, 1.21, 0.91, 2.11)
     p = proto("safety base")
     box(p, MAT["yellow"], -1.8, -1.5, 0.0, 1.8, 1.5, 0.06, skip=("-z",))
-    p = proto("lobby bench")
-    box(p, D, -1.15, -0.22, 0.0, 1.15, 0.22, 0.10)
-    box(p, MAT["wood"], -1.2, -0.25, 0.10, 1.2, 0.25, 0.45)
+    p = proto("lobby bench")      # Nelson-style slatted maple platform bench 1.93 x 0.47 x 0.39 (research 5aaf6ba9)
+    for k in range(9):
+        y0 = -0.235 + k * 0.05375
+        box(p, MAT["maple"], -0.965, y0, 0.355, 0.965, y0 + 0.04, 0.39)
+    for sx in (-0.80, 0.0, 0.80):
+        box(p, MAT["maple"], sx - 0.03, -0.215, 0.32, sx + 0.03, 0.215, 0.355, skip=("+z",))
+    for sx in (-0.80, 0.80):
+        for sy in (-1.0, 1.0):
+            bar(p, D, (sx, sy * 0.15, 0.325), (sx * 1.04, sy * 0.20, 0.0), 0.022)
     p = proto("commons table")
     box(p, MAT["table"], -0.6, -0.6, 0.72, 0.6, 0.6, 0.75)
     box(p, D, -0.04, -0.04, 0.05, 0.04, 0.04, 0.72)
