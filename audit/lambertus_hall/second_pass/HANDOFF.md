@@ -3,7 +3,16 @@
 Agent: Rossen second-pass agent, conversation `e9bf3e13-ed08-4201-9f6f-d093ae6d7127`. Coordinator: `caedf53d-cd98-484b-9f9e-864ecb70a98c`.
 Brief: `audit/second_pass_rossen_next30/AGENT_BRIEF.md`. Re-read it after any restart. Mode: exterior_and_interior.
 
-## Current 2026-12-08 ~00:28Z (r02 in review)
+## Current 2026-12-08 ~00:50Z (r02 in review; r03 builder WIP)
+
+- **r02 primary reviewer** `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8` still running; result goes to `review_r02/result.json`. The asset and r02 renders stay untouched until it returns.
+- **r03 test** (task-2120, exit 0 at 00:30Z, cache only; builder blob 59c039ff): 512 objects / 511 meshes, 42 materials, 446 instances, 153 rooms, bounds unchanged. 7 test renders in `cache/lambertus_hall/qa/r03_test/` (sheet `sheet_r03test.jpg`). `audit/lambertus_hall/second_pass/r03/interior_rooms.json` (untracked) is from this test build and will be overwritten by the official r03 build; do not commit it.
+- **Arch-shaped highlight in the east-notch glass (r02 notch close-ups): investigated, no change.** Express probes (`cache/lambertus_hall/scripts/diag_arch_probe.py`, `diag_arch_map.py`, logs in `logs/r03test/`) show transmitted rays reach only sky and the two brick notch returns, and mirror rays reach the shaded east face of the L2 corridor wall; glass faces are flat and not shared, no refraction, no lamps. The curve is a brightness gradient on that reflected wall.
+- **r03 builder edits after the test** (uncommitted until this commit): blue inset carpet in each L1 alcove (new material `carpet_alc`, 43 materials), teal lifted to (0.06, 0.16, 0.22), the round table replaced by a 4-chair lounge group (new proto `lounge group, 4 chairs`) per interior_layout L176, and a linear LED pendant over each banquette table (L148). The first test build had dropped the alcove carpet (L145); this restores it as an inset. static_check OK; dryrun (`qa/dry_r03.txt`): instances 446, rooms 153, 0 wall / obstacle / door / overlap hits, outside 1 (known false positive).
+- **Planned render_extra changes for r03** (after the r02 review): add the 5 alcove cameras from `cache/lambertus_hall/scripts/render_extra_r03test.py`, drop `int_l2_alcove_overlook` (blind behind the solid L2 wall), move `int_l1_east_shop` out of the storage rack to ((17.05, 1.9, 1.7) → (21.0, −6.0, 1.2)).
+- Draft change_log text: `cache/lambertus_hall/drafts/r03_doc_draft.md`.
+
+## Earlier 2026-12-08 ~00:28Z (r02 in review)
 
 - **r02 chain done** (task-2050, 22:27Z–00:22Z, exit 0, `CHAIN done failed=none`): `r02/fresh_open_r02.json` passes (510 objects / 509 meshes, root at identity, no libraries, no external images, no objects without material); `r02/brush_scan_r02.txt` has no `Program Files` / `essentials_brushes-gp_draw` match (the "LI-like markers: 1" line is the scan's crude `LI\0\0` byte count, the same as r01, whose fresh-open also listed no libraries); 13 official views + `contact_r02.jpg`; 51 extras with `render_meta.json` and sheets; 16 comparisons, 13 before/after.
 - **r02 primary reviewer running since 00:27Z:** conversation `08a0e6a8-48c9-44d5-b5df-8bf269c0f0d8`, prompt `tools/prompts/review_r02_prompt.md` (with a slot note appended). If it is stopped by a restart, send_message it to resume (it keeps its context and must re-run any killed Blender job).

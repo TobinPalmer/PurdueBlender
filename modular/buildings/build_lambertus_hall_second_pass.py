@@ -536,6 +536,7 @@ def make_materials():
     M["wall"] = mat_basic("LMBS int painted wall, white", (0.78, 0.78, 0.76), 0.9)
     M["floor"] = mat_basic("LMBS int polished concrete floor", (0.34, 0.33, 0.31), 0.35, 0.0, 0.5, 0.2, 1.5)
     M["carpet"] = mat_basic("LMBS int carpet tile, blue-grey", (0.075, 0.085, 0.10), 1.0, 0.0, 0.2, 0.3, 6.0)
+    M["carpet_alc"] = mat_basic("LMBS int alcove inset carpet, blue", (0.025, 0.085, 0.25), 1.0, 0.0, 0.2, 0.3, 6.0)
     M["wood"] = mat_basic("LMBS int light wood (slats, panels)", (0.46, 0.31, 0.17), 0.6, 0.0, 0.5, 0.25, 9.0)
     M["yellow"] = mat_basic("LMBS int crane and safety yellow", (0.85, 0.55, 0.03), 0.45, 0.1)
     M["green"] = mat_basic("LMBS int catwalk green steel", (0.09, 0.27, 0.16), 0.5, 0.2)
@@ -551,7 +552,7 @@ def make_materials():
     M["epoxy"] = mat_basic("LMBS int lab bench top, black epoxy", (0.025, 0.025, 0.027), 0.3)
     M["butcher"] = mat_basic("LMBS int teaching bench top, butcher-block maple", (0.58, 0.38, 0.18), 0.55, 0.0,
                              0.5, 0.25, 9.0)
-    M["teal"] = mat_basic("LMBS int alcove accent wall, teal blue", (0.045, 0.13, 0.17), 0.85)
+    M["teal"] = mat_basic("LMBS int alcove accent wall, teal blue", (0.06, 0.16, 0.22), 0.85)
     M["cabinet"] = mat_basic("LMBS int lab casework, light grey", (0.62, 0.63, 0.63), 0.5)
     M["machine"] = mat_basic("LMBS int machine casing, grey-white", (0.55, 0.57, 0.58), 0.45, 0.2)
     M["core"] = mat_basic("LMBS int service core, grey", (0.40, 0.40, 0.41), 0.8)
@@ -1437,21 +1438,34 @@ def fill(kind, x0, x1, y0, y1, lv, side="x1", zc=None, ext=None, turn=None, pts=
             if s:
                 place("round table, 4 seats", "Interior | %s round table" % tag, s[0], s[1], z)
     elif kind == "alcove":                       # L1 notch alcove (bsa_n292, plan B, research 3777ce19): teal
-        # end wall with the banquette set (north alcove: north wall; the south alcove is its mirror) and a
-        # round table for four in the other half; west of XV the teal face stops under the L2 corridor
+        # end wall with the banquette set (north alcove: north wall; the south alcove is its mirror), a lounge
+        # group of four chairs in the other half, a blue carpet inset in the corridor's grey concrete floor and
+        # a linear pendant over the banquette table; west of XV the teal face stops under the L2 corridor
         zt = zc if zc not in (None, False) else ceil_of(lv)
         south = (y0 + y1) / 2 < 0
         ya = y0 + 0.012 if south else y1 - 0.012
         pa = part("Interior | notch alcove accent walls")
         for xa, xb, zb in ((x0 + 0.02, XV, LV[lv + 1] - SLAB), (XV, x1 - 0.02, zt)):
             pa.face([(xa, ya, z), (xb, ya, z), (xb, ya, zb), (xa, ya, zb)], MAT["teal"])
+        cy0, cy1 = (y0 + 0.04, y1 - 0.30) if south else (y0 + 0.30, y1 - 0.04)
+        zk = z + 0.008
+        part("Interior | notch alcove inset carpet").face(
+            [(XV - 0.10, cy0, zk), (x1 - 0.04, cy0, zk), (x1 - 0.04, cy1, zk), (XV - 0.10, cy1, zk)],
+            MAT["carpet_alc"], normal=(0, 0, 1))
         xm = (x0 + x1) / 2
-        s = spot(lv, xm, y0 + 0.83 if south else y1 - 0.83, 0.74, 0.80, (x0, x1, y0, y1), gap=0.0)
+        yb = y0 + 0.83 if south else y1 - 0.83
+        s = spot(lv, xm, yb, 0.74, 0.80, (x0, x1, y0, y1), gap=0.0)
         if s:
             place("banquette set", "Interior | %s banquette set" % tag, s[0], s[1], z, math.pi if south else 0.0)
         s = spot(lv, xm, -11.55 if south else 10.25, 0.89, 0.89, (x0, x1, y0, y1), gap=0.0)
         if s:
-            place("round table, 4 seats", "Interior | %s round table" % tag, s[0], s[1], z)
+            place("lounge group, 4 chairs", "Interior | %s lounge group" % tag, s[0], s[1], z)
+        pp = part("Interior | notch alcove pendants")
+        yp, zp = yb + (0.07 if south else -0.07), z + 3.30     # over the banquette table (bsa_n292)
+        box(pp, MAT["dark"], xm - 0.60, yp - 0.04, zp + 0.01, xm + 0.60, yp + 0.04, zp + 0.07, skip=("-z",))
+        box(pp, MAT["led"], xm - 0.60, yp - 0.04, zp, xm + 0.60, yp + 0.04, zp + 0.01, skip=("+z",))
+        for xr in (xm - 0.45, xm + 0.45):
+            cyl(pp, MAT["dark"], (xr, yp, zp + 0.07), (xr, yp, zt), 0.006, seg=4, caps=False, smooth=False)
     elif kind == "collab":                       # collaboration area: tables for four on a loose grid
         for cx in axis_positions(x0, x1, 1.03, 2.4, 0.3):
             for cy in axis_positions(y0, y1, 1.03, 2.4, 0.3):
@@ -1801,7 +1815,7 @@ def build_l1_commons():
     fill("lab", xr_in(YS_S, -27.6)[0], 6.99, YS_S, -27.65, 0, side="x1", ext="w")
     fill("lab", 7.13, 13.73, YS_S, -27.65, 0, side="x0")
     # east band (plan B): conference room, benching, team room, double-height notch alcoves open to the
-    # corridor (teal end wall, banquette set and a round table for four: bsa_n292, research 3777ce19),
+    # corridor (teal end wall, banquette set, lounge group of four, inset carpet: bsa_n292, research 3777ce19),
     # two service shafts, the loading room behind the overhead door and service door, a store and three
     # conference rooms
     shafts = [(16.67, 18.6, -9.63, -8.6), (16.67, 18.3, 7.6, 8.63)]
@@ -2200,6 +2214,27 @@ def make_protos():
     box(p, D, -0.30, -0.30, 0.0, 0.30, 0.16, 0.03)
     for sx in (-0.40, 0.40):
         chair(p, MAT["rail_white"], sx, -0.62, -1)
+    p = proto("lounge group, 4 chairs")        # notch alcove (Plan B): four lounge chairs round a side table
+    cyl(p, MAT["table"], (0.0, 0.0, 0.50), (0.0, 0.0, 0.53), 0.22, seg=16)
+    cyl(p, D, (0.0, 0.0, 0.02), (0.0, 0.0, 0.50), 0.025, seg=8)
+    cyl(p, D, (0.0, 0.0, 0.0), (0.0, 0.0, 0.02), 0.18, seg=12)
+    F = MAT["blue_fab"]
+    for cx, cy, bx, by in ((0.0, -0.62, 0, -1), (0.0, 0.62, 0, 1), (-0.62, 0.0, -1, 0), (0.62, 0.0, 1, 0)):
+        box(p, F, cx - 0.27, cy - 0.27, 0.12, cx + 0.27, cy + 0.27, 0.42)
+        if by:
+            yb = cy + by * 0.22
+            box(p, F, cx - 0.27, yb - 0.05, 0.42, cx + 0.27, yb + 0.05, 0.78, skip=("-z",))
+            for sx in (-0.23, 0.23):
+                box(p, F, cx + sx - 0.04, cy - 0.27, 0.42, cx + sx + 0.04, cy + 0.27, 0.60, skip=("-z",))
+        else:
+            xb = cx + bx * 0.22
+            box(p, F, xb - 0.05, cy - 0.27, 0.42, xb + 0.05, cy + 0.27, 0.78, skip=("-z",))
+            for sy in (-0.23, 0.23):
+                box(p, F, cx - 0.27, cy + sy - 0.04, 0.42, cx + 0.27, cy + sy + 0.04, 0.60, skip=("-z",))
+        for sx in (-0.22, 0.22):
+            for sy in (-0.22, 0.22):
+                box(p, D, cx + sx - 0.015, cy + sy - 0.015, 0.0, cx + sx + 0.015, cy + sy + 0.015, 0.12,
+                    skip=("+z",))
     p = proto("teaching lab bench")            # teaching lab (ennead_dsc6339): butcher-block top, shelf, stools
     WH = MAT["rail_white"]
     box(p, MAT["butcher"], -1.80, -0.45, 0.88, 1.80, 0.45, 0.93)
