@@ -1,0 +1,361 @@
+{
+ "building_id": "materials_science_and_electrical_engineering_msee",
+ "started": "2026-12-08T12:12:18",
+ "warnings": [],
+ "base_file": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\materials_science_and_electrical_engineering_msee.blend",
+ "revision": "r04",
+ "base_sha256": "a1c08e862800a7171748871865cf2a9ae291cdbc9c0280aa3d7c26b162626828",
+ "frame": {
+  "a": [
+   0.6320443153381348,
+   -0.7748106122016907
+  ],
+  "b": [
+   0.772373378276825,
+   0.6350148916244507
+  ],
+  "O": [
+   0.0004200935363769531,
+   0.000812530517578125
+  ],
+  "ang": -0.886531003079458,
+  "corners": {
+   "W": [
+    -37.0934,
+    18.0528
+   ],
+   "S": [
+    10.316,
+    -40.0671
+   ],
+   "E": [
+    37.0881,
+    -18.0421
+   ],
+   "N": [
+    -10.3091,
+    40.0597
+   ]
+  },
+  "zmin_shell": 0.30000001192092896,
+  "corner_fit_residual_m": 0.005477573339646166
+ },
+ "deleted": {
+  "MSEE2 (MESH)": {
+   "count": 689,
+   "examples": [
+    "MSEE2_atrium",
+    "MSEE2_atrium_lettering",
+    "MSEE2_bench",
+    "MSEE2_bench.001",
+    "MSEE2_bench.002",
+    "MSEE2_bench.003"
+   ]
+  }
+ },
+ "deleted_total": 689,
+ "old_to_new": {
+  "MSEE_window / MSEE_mullion / MSEE_sill / MSEE_atrium_mullion (first pass, per-window objects)": "MSEE2_glazing + MSEE2_window_frames + MSEE2_stone_trim (measured SW schedule, estimated other faces)",
+  "first-pass walls, brick bands, roof and cornice objects": "MSEE2_exterior_walls, MSEE2_stone_trim, MSEE2_cornice, MSEE2_roof_*",
+  "MSEE_SCHEMATIC_INTERIOR_NOT_AS_BUILT collection (schematic floors, cores, studio partitions, atrium furniture)": "MSEE2_slabs, MSEE2_walls_<level>, MSEE2_stairs, MSEE2_atrium, MSEE2_fitout_<level>, MSEE2_ceilings, furniture instances",
+  "R4_MSEE_atrium_skyway_deck": "dropped (no evidence of an atrium skyway deck)",
+  "R2_ site items, PreviewCamera, AREA lights, CURVE fanlight / arched head, FONT label": "removed (strays; rebuilt as meshes)"
+ },
+ "openings": {
+  "SW": {
+   "win3": 18,
+   "win2": 14,
+   "gf1": 2,
+   "gf2": 6,
+   "tall": 2,
+   "door2": 2,
+   "arch_side": 2,
+   "arch_door": 1,
+   "fan": 1
+  },
+  "NE": {
+   "win3": 18,
+   "win2": 15,
+   "gf1": 4,
+   "gf2": 4,
+   "ne_main": 1,
+   "ne_wing": 2
+  },
+  "SE": {
+   "win3": 8,
+   "win2": 7,
+   "gf1": 5,
+   "door_end": 1,
+   "portal": 1,
+   "alcove": 1
+  },
+  "NW": {
+   "win3": 8,
+   "win2": 7,
+   "gf1": 5,
+   "door_end": 1,
+   "portal": 1,
+   "alcove": 1
+  }
+ },
+ "ne_bow": {
+  "facets": 4,
+  "mullions": 3,
+  "d_ends": 0.8,
+  "d_centre": 1.05,
+  "glass_z": [
+   0.2,
+   4.47
+  ],
+  "transom_z": 3.24,
+  "source": "RA1 WANG2013_NE_FRONTAL (bays, heights) + BEP 1F plan E1 (plan depth scaled, estimate)"
+ },
+ "lanterns": [
+  [
+   "SE",
+   7.945
+  ],
+  [
+   "SE",
+   10.605
+  ],
+  [
+   "SE",
+   -1.68
+  ],
+  [
+   "NW",
+   -6.895
+  ],
+  [
+   "NW",
+   -4.235
+  ],
+  [
+   "NW",
+   1.68
+  ]
+ ],
+ "alcove": {
+  "half_width": 1.4,
+  "head": 3.05,
+  "depth": 1.35,
+  "door_pair_w": 1.83,
+  "side_lights": true,
+  "lintel": "trapezoidal eared stone jack-arch (RA2)",
+  "source": "RA2 (span + trapezoidal lintel) + RA4-RA7 (513de6a3): 2.80 x 1.35 x 3.05, bronze 1.83 pair with side-lights and transom, lantern on the SW pier; depth / lantern size estimates"
+ },
+ "r03": {
+  "sources": [
+   "RA4-RA7 (research commit 513de6a3): Brown wall, core stair, elevator recess, Starbucks photos and the RQ6/RQ7 measurement sheet",
+   "RA8 a-e (research commit c8130e34): 2F/3F corridor jog, upper elevator lobby, 3F side corridor, 2F side galleries"
+  ],
+  "changes": [
+   "two-storey Brown atrium: 2F side galleries 4.20-7.42 m off the axis with glass balustrades, well ceiling on the 2F ceiling line",
+   "Brown-wall core stair (two switchbacks per storey) in the corridor line; elevator core SW of it; recess with a double door to the 1F elevator lobby; restrooms",
+   "1F NE passage and Starbucks behind black-framed glass; 2F/3F corridor jog round the stair; 2F rack room NE of the jog; 3F side corridor to the upper lobby",
+   "chandelier rings smaller and hung lower; Brown lettering on the Brown wall scaled to 4.29 m",
+   "Rice studio: plum soffit band with the downlights; beams stop at the soffit and short of the hubs",
+   "exterior: SE bridge doors set back with lanterns; NE wing and alcove changes (see LOG alcove)"
+  ],
+  "deviations": {
+   "jog_se_end": "X'' 13.275 vs RA8 a estimate 12.2 (keeps a 1.6 m return)",
+   "end_door_setback": "0.34 m vs 0.6-0.9 m from photos (capped by the wall depth)",
+   "lettering": "scaled to the 4.29 m run measured on the RQ6/RQ7 sheet",
+   "gallery_door_2F_nw": "Y' -4.6 (a shelf blocks -3.1)",
+   "rack_room_2F": "BEP 2F note; rows, sizes and the CRAC unit are estimates"
+  },
+  "status": "positions, sizes and finishes of the r03 additions are estimates unless a measurement is cited"
+ },
+ "r04": {
+  "sources": [
+   "RA9 (research commit 4ecddcc9): EXIF-calibrated ECE2019_BROWN vertical heights (1.00 m wainscot, 4.85-5.295 m stone band, 5.30 m spine ceiling, 3.79 m SW soffit, 4.85 m NE passage 2x2 lay-in ceiling, 3.78 m lettering baseline, round tube 1S04 rail)",
+   "RQ10 (research_report.md): smooth dark-charcoal atrium spine columns at (+-3.71, -5.92); 1S04 limestone guard inside +-1.33 m at |X''| 1.11..1.33 m",
+   "review_r03 findings: coplanar core cross-wall stripes, black ceiling bulkhead seams, PH A/B LiDAR roof extents + NW piping, multi-tone Purdue russet brick + muted terracotta tile + warm buff limestone, sleeker 1F eared lintels + RA2 trapezoidal alcove lintel + 0.70 m bridge-door recess + natural daylight lanterns, clear Starbucks/balustrade interior glass + brighter Starbucks & elevator recess lighting, NE passage SE wall wainscot & displays"
+  ],
+  "changes": [
+   "Interior core patch C: all core cross-walls recessed to X'' = 7.37 (eliminating dark vertical stripes on Brown wall)",
+   "Brown Atrium wall raised to RA9 calibrated heights: 0..1.00 m limestone wainscot w/ cap, 1.00..4.85 m unbroken blue-grey, 4.85..5.295 m upper stone frieze, lettering baseline z = 3.78 m",
+   "Spine / crossing / under-gallery soffit raised to 5.30 m (stepping cleanly to 3.79 m SW of Y' -10.2), continuous across elevator recess to X'' 8.12, skip=(\"-z\",) on all gallery fascias (eliminating all black ceiling seams)",
+   "All 5 round spine columns built in smooth-shaded MSEE2_columns (seg=48, welded seams); atrium columns painted dark charcoal per RQ10",
+   "Stair 1S04 limestone guard shifted to |X''| 1.11..1.33 m with smooth round stainless tube handrail (r=0.024 m) on stanchion posts",
+   "1F NE passage ceiling raised to 4.85 m (2x2 acoustic lay-in + 5 linear LEDs) with 1.00 m limestone wainscot + 3 framed ECE display/directory panels on SE end wall; NW lobby wainscot split cleanly around E1 door pair",
+   "Clear interior glass (glass_interior) on Starbucks storefront, vestibules, and 2F glass balustrades; 9 warm ceiling downlights + brighter pendants/cove inside Starbucks; 6 downlights in 1F elevator lobby + 2 in recess",
+   "Exterior materials: richer 3-tone variegated Purdue russet-red brick (softer mortar anti-aliasing + macro weathering), deeper weathered muted terracotta roof tile, variegated warm buff Indiana limestone",
+   "Exterior details: refined 0.50 m 1F eared lintels, wide trapezoidal eared stone jack-arch lintel on end-wall central alcoves (RA2), genuine 0.70 m brick recess for bridge doors, sleeker bronze sconces with natural frosted daylight glass (lantern_glass)",
+   "Roof: PH B (6.0..15.5, -3.0..6.5) and PH A (20.5..30.5, 0.5..7.0) verified against LiDAR roof_spec/rooftop_objects, light-topped mechanical units matching Esri z20, plus NW-deck insulated duct/piping runs and SE roof hatch"
+  ]
+ },
+ "lettering_width_m": {
+  "rice_lettering": 6.31,
+  "atrium_lettering": 4.291
+ },
+ "stair_1s04": {
+  "guard_abs_x": [
+   1.11,
+   1.33
+  ],
+  "entry_y": -4.11,
+  "arc_centre_y": 3.1,
+  "guard_h": 1.0,
+  "rail": "round stainless tube r=0.024 m on posts at z=1.075 m (RA9/RQ10)",
+  "below_grade": "not modelled (brief 1.5); well closed at grade with a dark finish"
+ },
+ "chandelier": {
+  "rings": [
+   {
+    "centre": [
+     0.6,
+     -9.0,
+     6.7
+    ],
+    "radius": 1.45,
+    "tilt_deg": 14.0
+   },
+   {
+    "centre": [
+     -0.2,
+     -10.0,
+     6.1
+    ],
+    "radius": 1.55,
+    "tilt_deg": 18.0
+   },
+   {
+    "centre": [
+     -1.6,
+     -9.5,
+     5.4
+    ],
+    "radius": 1.15,
+    "tilt_deg": 12.0
+   }
+  ],
+  "band_h": 0.24,
+  "band_tk": 0.15,
+  "cables": 6,
+  "source": "RA3 ECE_HISTORY_309; r03 smaller rings hung lower in the two-storey well (RA4-RA8 photos, research commits 513de6a3 / c8130e34); sizes, heights and tilts are estimates"
+ },
+ "rice_ceiling": {
+  "source": "ECE_HISTORY_309 (ECE309_TL wide view, cache only); ECE2019_RICE",
+  "column": [
+   18.55,
+   -9.6
+  ],
+  "hubs": [
+   [
+    18.55,
+    -9.6
+   ],
+   [
+    23.4,
+    -5.2
+   ],
+   [
+    25.8,
+    -12.8
+   ]
+  ],
+  "beams": 14,
+  "beam_w_h": [
+   0.18,
+   0.22
+  ],
+  "pendants": 10,
+  "downlights": 18,
+  "soffit": {
+   "width": 0.9,
+   "drop": 0.2,
+   "finish": "paint_plum"
+  },
+  "status": "feature types from photos; pattern, soffit and positions are estimates"
+ },
+ "lowest_objects": [
+  [
+   -0.02,
+   "MSEE2_slabs"
+  ],
+  [
+   -0.02,
+   "MSEE2_stone_trim"
+  ],
+  [
+   0.0,
+   "MSEE2_atrium"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.001"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.002"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.003"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.004"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.005"
+  ],
+  [
+   0.0,
+   "MSEE2_cafe_table.006"
+  ]
+ ],
+ "stats": {
+  "faces": 37722,
+  "objects": 691,
+  "roof_units": 23,
+  "brown_wall": 3,
+  "r03_zones": [
+   "1F:secore",
+   "1F:sbux",
+   "2F:coreup",
+   "2F:nejog",
+   "3F:sidecorr",
+   "3F:coreup",
+   "3F:nejog"
+  ],
+  "vestibules": 4,
+  "starbucks": {
+   "tables": 6,
+   "pendants": 9,
+   "menus": 3,
+   "downlights": 9
+  },
+  "posters": 56,
+  "galleries": {
+   "front_x": 4.2,
+   "soffit_z_hi": 5.3,
+   "soffit_z_lo": 3.79,
+   "well_ceiling_z": 9.31
+  },
+  "spine_columns": 5,
+  "atrium_lettering_size": 0.462,
+  "stair_risers": 238,
+  "core_stair_risers": 88,
+  "troffers": 596,
+  "rice_downlights": 18,
+  "rice_beams": 14,
+  "rice_pendants": 10,
+  "furniture_instances": 665,
+  "library_meshes": 14,
+  "z_min": -0.02,
+  "mesh_objects": 690,
+  "materials": 72
+ },
+ "out": "C:/Users/Tobin/Documents/Blender/PurdueMap/modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+ "out_sha256": "9f76c4bb66c841eea27c05ace21b4b9a52688695eb3fdc552e37243514e5a8f0",
+ "out_bytes": 2045767,
+ "finished": "2026-12-08T12:12:21"
+}

@@ -1,0 +1,1453 @@
+{
+ "_asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+ "det_portico": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   0.0,
+   -47.0,
+   1.7
+  ],
+  "tgt": [
+   0.0,
+   -31.0,
+   6.5
+  ],
+  "lens": 40,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "det_portico.jpg"
+ },
+ "top_roof": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   80.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "top_roof.jpg"
+ },
+ "m_far_south": {
+  "kind": "persp",
+  "res": [
+   1280,
+   720
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   10.0,
+   -125.0,
+   0.9800000000000001
+  ],
+  "tgt": [
+   3.0582958859528624,
+   -75.60720872515925,
+   4.467823687206265
+  ],
+  "lens": 30,
+  "local": true,
+  "ref": "maps_far_front_georgeon_2017.png",
+  "samples": 16,
+  "resolution": [
+   832,
+   468
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_far_south.jpg"
+ },
+ "m_commons": {
+  "kind": "persp",
+  "res": [
+   1200,
+   798
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   8.4,
+   -26.8,
+   4.05
+  ],
+  "tgt": [
+   -20.0,
+   -26.8,
+   5.3
+  ],
+  "lens": 45,
+  "ref": "leighty_commons_1.jpg",
+  "samples": 16,
+  "resolution": [
+   780,
+   518
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "m_commons.jpg"
+ },
+ "int_lobby": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -3.6,
+   -27.3,
+   2.45
+  ],
+  "tgt": [
+   1.5,
+   -21.0,
+   4.6
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_lobby.jpg"
+ },
+ "int_hall200": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   4.3,
+   -15.7,
+   4.55
+  ],
+  "tgt": [
+   -1.5,
+   3.0,
+   0.6
+  ],
+  "lens": 16,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_hall200.jpg"
+ },
+ "int_lab_n3": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -7.65,
+   20.0,
+   8.25
+  ],
+  "tgt": [
+   -7.65,
+   27.6,
+   7.3
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_lab_n3.jpg"
+ },
+ "int_2h01_east": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   2.5,
+   -18.6,
+   4.2
+  ],
+  "tgt": [
+   12.0,
+   -18.1,
+   3.6
+  ],
+  "lens": 20,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_2h01_east.jpg"
+ },
+ "int_attic_a9": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -22.0,
+   18.5,
+   16.15
+  ],
+  "tgt": [
+   6.0,
+   13.5,
+   15.6
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_attic_a9.jpg"
+ },
+ "int_library": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -3.6,
+   -29.2,
+   8.25
+  ],
+  "tgt": [
+   8.5,
+   -24.0,
+   8.0
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_library.jpg"
+ },
+ "cut_plan_f3": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   60.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    8.05
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_plan_f3.jpg"
+ },
+ "cut_plan_f5": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   60.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    15.9
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_plan_f5.jpg"
+ },
+ "int_lobby_upper": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   3.4,
+   -19.2,
+   4.2
+  ],
+  "tgt": [
+   -1.5,
+   -29.5,
+   2.4
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_lobby_upper.jpg"
+ },
+ "int_hall200_front": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   6.5,
+   4.0,
+   1.15
+  ],
+  "tgt": [
+   -2.0,
+   -12.0,
+   2.6
+  ],
+  "lens": 16,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_hall200_front.jpg"
+ },
+ "int_commons": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   5.6,
+   -18.2,
+   4.2
+  ],
+  "tgt": [
+   12.5,
+   -27.5,
+   3.3
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_commons.jpg"
+ },
+ "int_room120": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   22.0,
+   -3.3,
+   1.05
+  ],
+  "tgt": [
+   14.0,
+   -13.0,
+   0.3
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_room120.jpg"
+ },
+ "int_lab_w3": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -30.0,
+   -2.51,
+   8.25
+  ],
+  "tgt": [
+   -37.5,
+   -6.5,
+   7.4
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_lab_w3.jpg"
+ },
+ "int_corridor_f3": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -23.0,
+   7.225,
+   8.2
+  ],
+  "tgt": [
+   20.0,
+   7.225,
+   7.9
+  ],
+  "lens": 22,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_corridor_f3.jpg"
+ },
+ "glz_south_wing": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -25.5,
+   -44.0,
+   1.7
+  ],
+  "tgt": [
+   -25.5,
+   -28.3,
+   6.0
+  ],
+  "lens": 50,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "glz_south_wing.jpg"
+ },
+ "glz_north": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   320,
+   35
+  ],
+  "pos": [
+   2.0,
+   44.0,
+   1.7
+  ],
+  "tgt": [
+   2.0,
+   28.5,
+   7.0
+  ],
+  "lens": 50,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "glz_north.jpg"
+ },
+ "int_corridor_f2": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   16.5,
+   18.65,
+   4.2
+  ],
+  "tgt": [
+   -20.0,
+   18.65,
+   3.9
+  ],
+  "lens": 22,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_corridor_f2.jpg"
+ },
+ "glz_east": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   110,
+   35
+  ],
+  "pos": [
+   52.0,
+   -8.0,
+   1.7
+  ],
+  "tgt": [
+   38.5,
+   -8.0,
+   6.5
+  ],
+  "lens": 50,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "glz_east.jpg"
+ },
+ "det_cornice_sw": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -46.0,
+   -40.0,
+   6.0
+  ],
+  "tgt": [
+   -38.4,
+   -28.3,
+   15.0
+  ],
+  "lens": 50,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "det_cornice_sw.jpg"
+ },
+ "det_dock": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   320,
+   35
+  ],
+  "pos": [
+   13.35,
+   40.0,
+   1.7
+  ],
+  "tgt": [
+   13.35,
+   28.5,
+   2.0
+  ],
+  "lens": 35,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "det_dock.jpg"
+ },
+ "int_busts": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   0.0,
+   -24.2,
+   1.0
+  ],
+  "tgt": [
+   0.0,
+   -17.45,
+   0.75
+  ],
+  "lens": 22,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_busts.jpg"
+ },
+ "int_display": {
+  "kind": "persp",
+  "res": [
+   1200,
+   800
+  ],
+  "spp": 48,
+  "exp": 2.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   0.0,
+   -22.9,
+   4.2
+  ],
+  "tgt": [
+   0.1,
+   -17.5,
+   4.1
+  ],
+  "lens": 18,
+  "samples": 16,
+  "resolution": [
+   780,
+   520
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "int_display.jpg"
+ },
+ "m_southwest": {
+  "kind": "persp",
+  "res": [
+   1600,
+   757
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   -75.0,
+   -60.0,
+   3.38
+  ],
+  "tgt": [
+   -36.79108013216003,
+   -27.93890943121324,
+   6.867823687206265
+  ],
+  "lens": 24,
+  "local": true,
+  "ref": "oep_wthr_southwest_view.jpg",
+  "samples": 16,
+  "resolution": [
+   1040,
+   492
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_southwest.jpg"
+ },
+ "m_southeast": {
+  "kind": "persp",
+  "res": [
+   1272,
+   945
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   200,
+   40
+  ],
+  "pos": [
+   52.7,
+   -38.9,
+   1.88
+  ],
+  "tgt": [
+   17.538341187329785,
+   -3.7383411873297945,
+   7.106423163382673
+  ],
+  "lens": 22,
+  "local": true,
+  "ref": "southeast_andrew_2019_crop.jpg",
+  "samples": 16,
+  "resolution": [
+   826,
+   614
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_southeast.jpg"
+ },
+ "m_north_service": {
+  "kind": "persp",
+  "res": [
+   1280,
+   720
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   180,
+   40
+  ],
+  "pos": [
+   -0.9,
+   39.7,
+   1.88
+  ],
+  "tgt": [
+   -0.899999999999994,
+   -9.414362536434432,
+   11.249065729286233
+  ],
+  "lens": 11.1,
+  "local": true,
+  "ref": "streetview_north_service_2017.png",
+  "samples": 16,
+  "resolution": [
+   832,
+   468
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_north_service.jpg"
+ },
+ "m_northwest": {
+  "kind": "persp",
+  "res": [
+   1280,
+   720
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   250,
+   35
+  ],
+  "pos": [
+   -43.9,
+   43.0,
+   1.88
+  ],
+  "tgt": [
+   -9.415692611934176,
+   7.539008532184653,
+   9.18415142812058
+  ],
+  "lens": 11.1,
+  "local": true,
+  "ref": "streetview_northwest_2017.png",
+  "samples": 16,
+  "resolution": [
+   832,
+   468
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_northwest.jpg"
+ },
+ "m_northeast": {
+  "kind": "persp",
+  "res": [
+   1280,
+   720
+  ],
+  "spp": 32,
+  "exp": 0.0,
+  "cut": null,
+  "sun": [
+   230,
+   30
+  ],
+  "pos": [
+   66.6,
+   42.9,
+   1.88
+  ],
+  "tgt": [
+   30.983038257484843,
+   8.505099852520125,
+   8.838655048003272
+  ],
+  "lens": 11.1,
+  "local": true,
+  "ref": "streetview_northeast_connection_2017.png",
+  "samples": 16,
+  "resolution": [
+   832,
+   468
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "asset local (viewpoint_log.json frame)",
+  "file": "m_northeast.jpg"
+ },
+ "cut_plan_f1": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   60.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    0.85
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_plan_f1.jpg"
+ },
+ "cut_plan_f2": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   60.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    4.05
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_plan_f2.jpg"
+ },
+ "cut_plan_f4": {
+  "kind": "top",
+  "pos": [
+   0.0,
+   -3.0,
+   60.0
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   1440
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    12.05
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   200,
+   62
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   936
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_plan_f4.jpg"
+ },
+ "cut_axo_f2": {
+  "kind": "persp",
+  "pos": [
+   -55.0,
+   -75.0,
+   70.0
+  ],
+  "tgt": [
+   0.0,
+   -5.0,
+   2.6
+  ],
+  "lens": 35,
+  "res": [
+   1400,
+   1000
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    4.05
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   210,
+   55
+  ],
+  "samples": 16,
+  "resolution": [
+   910,
+   650
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_axo_f2.jpg"
+ },
+ "cut_axo_f3": {
+  "kind": "persp",
+  "pos": [
+   60.0,
+   -70.0,
+   70.0
+  ],
+  "tgt": [
+   0.0,
+   0.0,
+   6.6
+  ],
+  "lens": 35,
+  "res": [
+   1400,
+   1000
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    0.0,
+    8.05
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "sun": [
+   160,
+   55
+  ],
+  "samples": 16,
+  "resolution": [
+   910,
+   650
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_axo_f3.jpg"
+ },
+ "cut_long_y-6": {
+  "kind": "ortho",
+  "pos": [
+   0.0,
+   -70.0,
+   10.5
+  ],
+  "tgt": [
+   0.0,
+   0.0,
+   10.5
+  ],
+  "scale": 84.0,
+  "res": [
+   1600,
+   520
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.0,
+    -6.0,
+    0.0
+   ],
+   [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  ],
+  "sun": [
+   180,
+   35
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   338
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_long_y-6.jpg"
+ },
+ "cut_cross_x0.5": {
+  "kind": "ortho",
+  "pos": [
+   -70.0,
+   -3.0,
+   10.5
+  ],
+  "tgt": [
+   0.0,
+   -3.0,
+   10.5
+  ],
+  "scale": 74.0,
+  "res": [
+   1600,
+   580
+  ],
+  "spp": 24,
+  "exp": 0.0,
+  "cut": [
+   [
+    0.5,
+    0.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "sun": [
+   270,
+   35
+  ],
+  "samples": 16,
+  "resolution": [
+   1040,
+   377
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "denoiser": "OIDN",
+  "view_transform": "AgX",
+  "coords": "building frame (asset local = BF turned 0.38 deg CCW)",
+  "file": "cut_cross_x0.5.jpg"
+ }
+}

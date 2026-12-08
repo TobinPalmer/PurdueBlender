@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "e221562952c64b18eb1dc4804feffe7b8597e3b7c40d20f408d2422fa38db739",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 579,
+ "mesh_count": 572,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -70.733,
+   18.535
+  ],
+  [
+   191.868,
+   279.112
+  ],
+  [
+   0.0,
+   27.505
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

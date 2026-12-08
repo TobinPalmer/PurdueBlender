@@ -98,7 +98,7 @@ def mat_plain(name, color, rough=0.6, metal=0.0, spec=0.5, noise=0.0, emit=None,
     return m
 
 
-def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.85):
+def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.84):
     m, nt, out = _new_mat(name)
     b = _principled(nt, c1, rough)
     uv = _uv(nt)
@@ -109,30 +109,53 @@ def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.85)
     br.squash_frequency = 1
     _set(br, 'Scale', 1.0)
     _set(br, 'Mortar Size', ms)
-    _set(br, 'Mortar Smooth', 0.1)
-    _set(br, 'Bias', 0.0)
+    _set(br, 'Mortar Smooth', 0.12)
+    _set(br, 'Bias', -0.08)
     _set(br, 'Brick Width', bw)
     _set(br, 'Row Height', rh)
     nt.links.new(uv, br.inputs['Vector'])
-    f = _noise(nt, uv, 2.5, 3.0)
-    c1b = tuple(k * 0.82 for k in c1)
-    nt.links.new(_ramp(nt, f, c1b, c1, 0.35, 0.65), br.inputs['Color1'])
-    br.inputs['Color2'].default_value = _rgba(c2)
+    # Multi-scale brick variegation: subtle kiln-fired crimson/russet/clinker variation across wall
+    f1 = _noise(nt, uv, 3.2, 4.0, 0.6)
+    f2 = _noise(nt, uv, 0.75, 2.0, 0.5)
+    c1a = tuple(k * 0.72 for k in c1)
+    c1b = tuple(min(1.0, k * 1.18) for k in c1)
+    nt.links.new(_ramp(nt, f1, c1a, c1b, 0.25, 0.75), br.inputs['Color1'])
+    c2a = tuple(k * 0.78 for k in c2)
+    c2b = tuple(min(1.0, k * 1.25) for k in c2)
+    nt.links.new(_ramp(nt, f2, c2a, c2b, 0.30, 0.72), br.inputs['Color2'])
     br.inputs['Mortar'].default_value = _rgba(mortar)
     nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
-    _bump(nt, b, br.outputs['Fac'], 0.25, 0.01, invert=True)
+    _bump(nt, b, br.outputs['Fac'], 0.32, 0.012, invert=True)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
 
-def mat_stone(name, c0, c1, rough=0.7, scale=1.6, bump=0.08):
+def mat_stone(name, c0, c1, rough=0.68, scale=1.6, bump=0.08, joints=False):
     m, nt, out = _new_mat(name)
     b = _principled(nt, c1, rough)
     uv = _uv(nt)
     f = _noise(nt, uv, scale, 5.0, 0.6)
-    nt.links.new(_ramp(nt, f, c0, c1, 0.25, 0.75), b.inputs['Base Color'])
-    f2 = _noise(nt, uv, 40.0, 3.0, 0.5)
-    _bump(nt, b, f2, bump, 0.005)
+    col_out = _ramp(nt, f, c0, c1, 0.22, 0.78)
+    if joints:
+        # Subtle dressed Indiana limestone ashlar joints & per-block tonal nuance
+        br = nt.nodes.new('ShaderNodeTexBrick')
+        br.offset = 0.5
+        br.offset_frequency = 2
+        _set(br, 'Scale', 1.0)
+        _set(br, 'Mortar Size', 0.005)
+        _set(br, 'Mortar Smooth', 0.35)
+        _set(br, 'Brick Width', 1.35)
+        _set(br, 'Row Height', 0.52)
+        nt.links.new(uv, br.inputs['Vector'])
+        nt.links.new(col_out, br.inputs['Color1'])
+        br.inputs['Color2'].default_value = _rgba(tuple(k * 0.94 for k in c1))
+        br.inputs['Mortar'].default_value = _rgba(tuple(k * 0.76 for k in c0))
+        nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+        _bump(nt, b, br.outputs['Fac'], 0.14, 0.006, invert=True)
+    else:
+        nt.links.new(col_out, b.inputs['Base Color'])
+        f2 = _noise(nt, uv, 40.0, 3.0, 0.5)
+        _bump(nt, b, f2, bump, 0.005)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -160,33 +183,79 @@ def mat_ashlar(name, c0, c1, mortar, bw=1.25, rh=0.46, rough=0.7):
     return m
 
 
-def mat_tile(name, c0, c1, period=0.26, course=0.36):
+def mat_tile(name, c0, c1, period=0.22, course=0.34):
+    """Weathered crimson-terracotta ribbed barrel clay roof tile with crisp fluted ribs and course shadow."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, c1, 0.6)
+    b = _principled(nt, c1, 0.58)
     uv = _uv(nt)
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
     w.bands_direction = 'X'
-    _set(w, 'Scale', 1.0 / period / 3.1416 * 3.1416)
+    w.wave_profile = 'SIN'
+    _set(w, 'Scale', 1.0 / period)
     _set(w, 'Distortion', 0.0)
     nt.links.new(uv, w.inputs['Vector'])
     w2 = nt.nodes.new('ShaderNodeTexWave')
     w2.wave_type = 'BANDS'
     w2.bands_direction = 'Y'
+    w2.wave_profile = 'SAW'
     _set(w2, 'Scale', 1.0 / course)
     _set(w2, 'Distortion', 0.0)
     nt.links.new(uv, w2.inputs['Vector'])
-    mx = nt.nodes.new('ShaderNodeMath')
-    mx.operation = 'MULTIPLY'
-    nt.links.new(w.outputs['Fac'], mx.inputs[0])
-    nt.links.new(w2.outputs['Fac'], mx.inputs[1])
-    f = _noise(nt, uv, 0.7, 3.0)
-    add = nt.nodes.new('ShaderNodeMath')
-    add.operation = 'ADD'
-    nt.links.new(mx.outputs[0], add.inputs[0])
-    nt.links.new(f, add.inputs[1])
-    nt.links.new(_ramp(nt, add.outputs[0], c0, c1, 0.25, 1.1), b.inputs['Base Color'])
-    _bump(nt, b, w.outputs['Fac'], 0.45, 0.03)
+    # Combine strong vertical rib shading + horizontal course overlap + subtle weathering mottling
+    m1 = nt.nodes.new('ShaderNodeMath')
+    m1.operation = 'MULTIPLY'
+    nt.links.new(w.outputs['Fac'], m1.inputs[0])
+    m1.inputs[1].default_value = 0.55
+    m2 = nt.nodes.new('ShaderNodeMath')
+    m2.operation = 'MULTIPLY'
+    nt.links.new(w2.outputs['Fac'], m2.inputs[0])
+    m2.inputs[1].default_value = 0.25
+    add1 = nt.nodes.new('ShaderNodeMath')
+    add1.operation = 'ADD'
+    nt.links.new(m1.outputs[0], add1.inputs[0])
+    nt.links.new(m2.outputs[0], add1.inputs[1])
+    f = _noise(nt, uv, 0.9, 4.0, 0.6)
+    m3 = nt.nodes.new('ShaderNodeMath')
+    m3.operation = 'MULTIPLY'
+    nt.links.new(f, m3.inputs[0])
+    m3.inputs[1].default_value = 0.35
+    add2 = nt.nodes.new('ShaderNodeMath')
+    add2.operation = 'ADD'
+    nt.links.new(add1.outputs[0], add2.inputs[0])
+    nt.links.new(m3.outputs[0], add2.inputs[1])
+    nt.links.new(_ramp(nt, add2.outputs[0], c0, c1, 0.15, 0.95), b.inputs['Base Color'])
+    # Strong fluted tile rib bump combined with course lap
+    bh = nt.nodes.new('ShaderNodeMath')
+    bh.operation = 'ADD'
+    nt.links.new(m1.outputs[0], bh.inputs[0])
+    nt.links.new(m2.outputs[0], bh.inputs[1])
+    _bump(nt, b, bh.outputs[0], 0.85, 0.045)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_ceiling_grid(name, c_tile=(0.82, 0.80, 0.76), c_bar=(0.64, 0.63, 0.60), cell=0.61):
+    """2x2 ft suspended acoustic ceiling tile with crisp recessed T-bar grid and subtle warm mineral speckle."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c_tile, 0.88)
+    uv = _uv(nt)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.0
+    br.offset_frequency = 1
+    _set(br, 'Scale', 1.0)
+    _set(br, 'Mortar Size', 0.018)
+    _set(br, 'Mortar Smooth', 0.08)
+    _set(br, 'Brick Width', cell)
+    _set(br, 'Row Height', cell)
+    nt.links.new(uv, br.inputs['Vector'])
+    f = _noise(nt, uv, 24.0, 5.0, 0.65)
+    c0 = tuple(k * 0.94 for k in c_tile)
+    nt.links.new(_ramp(nt, f, c0, c_tile, 0.3, 0.75), br.inputs['Color1'])
+    br.inputs['Color2'].default_value = _rgba(c_tile)
+    br.inputs['Mortar'].default_value = _rgba(c_bar)
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    _bump(nt, b, br.outputs['Fac'], 0.22, 0.008, invert=True)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -237,25 +306,28 @@ MATDEF = {
     # r02: the r01 review measured rendered brick ~156/128/116 (10-25 % light vs photos 118-144/95-113/89-98) and
     # limestone ~186/187/182 (cool vs warm cream 194-231/189-223/183-203), so brick and mortar are ~22 % darker
     # (linear) and the limestone family is warmer and slightly lighter.
-    'brick': lambda n: mat_brick(n, (0.21, 0.066, 0.043), (0.128, 0.039, 0.026), (0.36, 0.30, 0.20)),
+    # r03: enriched variegated Purdue reddish-crimson brick (matching front_full_1600 / streetview_northwest_2017),
+    # deeper weathered crimson-terracotta ribbed tile roof (maps_far_front_georgeon_2017 / oep_wthr_southwest_view),
+    # subtle Indiana limestone ashlar joints, darker recessed AC housings, and gridded warm acoustic ceilings.
+    'brick': lambda n: mat_brick(n, (0.24, 0.048, 0.032), (0.095, 0.022, 0.017), (0.39, 0.34, 0.26)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55)),
-    'lime_carved': lambda n: mat_stone(n, (0.53, 0.48, 0.395), (0.65, 0.59, 0.49), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.46, 0.42, 0.35), 1.6, 0.78),
-    'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
+    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55), joints=True),
+    'lime_carved': lambda n: mat_stone(n, (0.52, 0.47, 0.385), (0.66, 0.60, 0.50), 0.74, 3.2, 0.18),
+    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.44, 0.40, 0.33), 1.6, 0.78),
+    'incised': lambda n: mat_plain(n, (0.15, 0.13, 0.10), 0.9),
     'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
     'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
-    'tile': lambda n: mat_tile(n, (0.36, 0.14, 0.085), (0.60, 0.25, 0.15)),
+    'tile': lambda n: mat_tile(n, (0.145, 0.028, 0.020), (0.32, 0.072, 0.044)),
     'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
     'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
     'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),
     'glass': lambda n: mat_glass(n),
-    'panel_dark': lambda n: mat_plain(n, (0.07, 0.075, 0.08), 0.45, 0.2),
-    'panel_grey': lambda n: mat_plain(n, (0.16, 0.165, 0.17), 0.55, 0.3),
+    'panel_dark': lambda n: mat_plain(n, (0.065, 0.070, 0.075), 0.45, 0.2),
+    'panel_grey': lambda n: mat_plain(n, (0.14, 0.145, 0.15), 0.55, 0.3),
     'blind': lambda n: mat_plain(n, (0.62, 0.60, 0.55), 0.8),
-    'ac': lambda n: mat_plain(n, (0.55, 0.55, 0.52), 0.5, 0.2),
-    'louver': lambda n: mat_plain(n, (0.20, 0.20, 0.20), 0.5, 0.5),
-    'galv': lambda n: mat_plain(n, (0.55, 0.56, 0.57), 0.35, 0.9),
+    'ac': lambda n: mat_plain(n, (0.24, 0.24, 0.23), 0.55, 0.25),
+    'louver': lambda n: mat_plain(n, (0.11, 0.11, 0.11), 0.5, 0.45),
+    'galv': lambda n: mat_plain(n, (0.62, 0.64, 0.65), 0.32, 0.85),
     'door_dark': lambda n: mat_plain(n, (0.03, 0.028, 0.025), 0.45, 0.3),
     'bronze': lambda n: mat_plain(n, (0.13, 0.08, 0.04), 0.4, 0.8),
     'iron': lambda n: mat_plain(n, (0.015, 0.015, 0.015), 0.5, 0.6),
@@ -268,12 +340,14 @@ MATDEF = {
     # interior
     'terrazzo': lambda n: mat_stone(n, (0.50, 0.46, 0.40), (0.62, 0.58, 0.51), 0.3, 25.0, 0.01),
     'vinyl': lambda n: mat_plain(n, (0.46, 0.45, 0.42), 0.5, noise=0.05),
-    'plaster': lambda n: mat_plain(n, (0.72, 0.70, 0.65), 0.9),
-    'ceiling': lambda n: mat_plain(n, (0.80, 0.80, 0.78), 0.9),
-    'partition': lambda n: mat_plain(n, (0.68, 0.67, 0.62), 0.85),
-    'light_panel': lambda n: mat_emit(n, (1.0, 0.96, 0.88), 1.6),
-    'lobby_light': lambda n: mat_emit(n, (1.0, 0.93, 0.82), 4.0),
-    'plaster_warm': lambda n: mat_plain(n, (0.80, 0.76, 0.68), 0.85),
+    'plaster': lambda n: mat_plain(n, (0.76, 0.73, 0.67), 0.88),
+    'ceiling': lambda n: mat_ceiling_grid(n, (0.84, 0.82, 0.77), (0.64, 0.62, 0.58)),
+    'ceiling_flat': lambda n: mat_plain(n, (0.85, 0.83, 0.79), 0.88),
+    'partition': lambda n: mat_plain(n, (0.72, 0.70, 0.64), 0.85),
+    'light_panel': lambda n: mat_emit(n, (1.0, 0.95, 0.86), 2.4),
+    'hall_light': lambda n: mat_emit(n, (1.0, 0.94, 0.82), 5.5),
+    'lobby_light': lambda n: mat_emit(n, (1.0, 0.91, 0.76), 4.5),
+    'plaster_warm': lambda n: mat_plain(n, (0.84, 0.80, 0.72), 0.84),
     'casework': lambda n: mat_plain(n, (0.42, 0.40, 0.35), 0.6),
     'phenolic': lambda n: mat_plain(n, (0.03, 0.03, 0.03), 0.35),
     'hood': lambda n: mat_plain(n, (0.66, 0.66, 0.62), 0.45),
@@ -288,8 +362,11 @@ MATDEF = {
     'teal': lambda n: mat_plain(n, (0.0, 0.17, 0.18), 0.5),
     'accent_green': lambda n: mat_plain(n, (0.08, 0.30, 0.10), 0.5),
     'oak': lambda n: mat_plain(n, (0.45, 0.30, 0.16), 0.5, noise=0.1),
-    'sculpt_black': lambda n: mat_plain(n, (0.02, 0.02, 0.02), 0.35, 0.6),
-    'sculpt_cyan': lambda n: mat_emit(n, (0.25, 0.85, 1.0), 6.0),
+    'sculpt_black': lambda n: mat_plain(n, (0.015, 0.015, 0.017), 0.42, 0.25),
+    # Tuned for AgX +2.0 EV interior exposure (4x linear -> ~3.1) for vivid neon cyan/emerald/coral matching leighty_commons_1.jpg.
+    'sculpt_cyan': lambda n: mat_emit(n, (0.0, 0.58, 1.0), 0.78),
+    'sculpt_green': lambda n: mat_emit(n, (0.0, 0.85, 0.16), 0.76),
+    'sculpt_coral': lambda n: mat_emit(n, (1.0, 0.14, 0.22), 0.78),
     'mech': lambda n: mat_plain(n, (0.30, 0.30, 0.29), 0.6, 0.4),
     'stair_tread': lambda n: mat_stone(n, (0.48, 0.46, 0.42), (0.56, 0.54, 0.50), 0.5, 10.0, 0.02),
     'black_mat': lambda n: mat_plain(n, (0.01, 0.01, 0.01), 0.9),
@@ -389,9 +466,17 @@ class Builder:
 
     def flush(self):
         made = 0
+        removed = 0
         for name in self.order:
             acc = self.accs[name]
             if not acc.f:
+                old_obj = bpy.data.objects.get(name)
+                if old_obj is not None and old_obj.type == 'MESH':
+                    old_me = old_obj.data
+                    bpy.data.objects.remove(old_obj, do_unlink=True)
+                    if old_me is not None and old_me.users == 0:
+                        bpy.data.meshes.remove(old_me)
+                    removed += 1
                 continue
             obj = bpy.data.objects.get(name)
             if obj is not None and obj.type != 'MESH':
@@ -399,4 +484,4 @@ class Builder:
                 name = name + '_m'
             mesh_from_acc(name, acc, self.coll, self.root, obj)
             made += 1
-        log('meshes written:', made)
+        log('meshes written:', made, '| empty base meshes removed:', removed)

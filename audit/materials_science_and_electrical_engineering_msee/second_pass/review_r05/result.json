@@ -1,0 +1,242 @@
+{
+  "building_id": "materials_science_and_electrical_engineering_msee",
+  "revision": "r05",
+  "asset_path": "modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+  "reviewer": "rev-w1-c (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T18:22:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/M01_vs_m_M01.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_e_SW.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_closeups.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_elevations.jpg",
+        "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/M01_vs_m_M01.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_closeups.jpg"
+      ],
+      "deductions": []
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/ESRI_z20_vs_roof.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/DD19_vs_m_DD19.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/fresh_open_check.json"
+      ],
+      "deductions": []
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/M01_vs_m_M01.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_e_SW.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_closeups.jpg"
+      ],
+      "deductions": []
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_elevations.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_closeups.jpg",
+        "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/DD19_vs_m_DD19.jpg"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "scope_exclusions": [
+      "Basement (B, including lecture hall B012) and Sub-basement (SB): fully below grade, documented in interior_layout.md and excluded per brief 1.5 sp_render ground constraint."
+    ],
+    "criteria": {
+      "floor_levels_slabs": {
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_cutaways.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_plans.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_atrium_arch.jpg"
+        ],
+        "deductions": []
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_plans.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rack_2F.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_core_2F.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_2.jpg"
+        ],
+        "deductions": []
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_m_ECE2019_BROWN.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_atrium_arch.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rice_band.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_1.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_2.jpg"
+        ],
+        "deductions": []
+      },
+      "materials_ceilings_lighting": {
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rice_band.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rack_2F.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_recess.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_1.jpg",
+          "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_2.jpg"
+        ],
+        "deductions": []
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_cutaways.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_plans.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_1.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_2.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rice_band.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_rack_2F.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_m_ECE2019_BROWN.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_atrium_arch.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_core_2F.jpg",
+      "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_i_recess.jpg"
+    ],
+    "reviewed_views": [
+      "cutaways: c_core_stair, c_cross_atrium, c_cross_rice, c_long_mid, c_long_sw, c_stair_se",
+      "plans: p_1F, p_2F, p_3F",
+      "interiors (22 views): i_atrium_arch, i_atrium_gallery, i_atrium_ne, i_brown, i_brown_r03, i_cafe, i_core_2F, i_corridor_1F, i_corridor_2F, i_corridor_3F, i_jog_3F, i_lobby, i_lobby_axis, i_ne_vestibule, i_passage, i_rack_2F, i_recess, i_rice, i_rice_band, i_stair_1s04, i_starbucks, i_sw_vestibules",
+      "matched interior: m_ECE2019_BROWN"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/fresh_open_check.json",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/M01_vs_m_M01.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/DD19_vs_m_DD19.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/ESRI_z20_vs_roof.jpg",
+    "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_e_SW.jpg",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/coverage_matrix.md",
+    "research/second_pass/buildings/materials_science_and_electrical_engineering_msee/research_report.md"
+  ],
+  "reviewed_views": [
+    "ortho elevations: r05/views/contact_elevations.jpg (e_NE, e_NW, e_SE, e_SW)",
+    "close-ups & glazing: r05/views/contact_closeups.jpg (11 views)",
+    "exterior comparisons: M01_vs_m_M01.jpg, DD19_vs_m_DD19.jpg, ESRI_z20_vs_roof.jpg, before_after_e_SW.jpg",
+    "cutaways & plans: r05/views/contact_cutaways.jpg (6 views), r05/views/contact_plans.jpg (3 plans)",
+    "interiors & before/after: r05/views/contact_interiors_1.jpg, contact_interiors_2.jpg, before_after_i_rice_band.jpg, before_after_i_rack_2F.jpg, before_after_m_ECE2019_BROWN.jpg, before_after_i_atrium_arch.jpg, before_after_i_core_2F.jpg, before_after_i_recess.jpg"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking public-evidence limits documented in coverage_matrix.md: lower SE brick wall below/SW of the 2F EE skybridge lacks a ground-level public photo (constrained 8-bay template), Purdue-hosted NE/NW/interior photos are cache-only due to reuse licensing, outer 1F/2F/3F floor plans are unobtainable (plausible layouts labelled in interior_layout.md), and Basement/Sub-basement are excluded per brief 1.5 sp_render ground constraint."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/materials_science_and_electrical_engineering_msee.blend SHA-256 d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0 verified on disk (2,256,241 bytes, real .blend) matching r05/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "~88% of exterior perimeter and all major signature interior spaces are backed by documented primary photographs, LiDAR, GIS, and Esri imagery, and r05 provides the full 13 official + 46 extra + 17 comparison render package."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "Every exterior and interior finding from r01-r04 is cleanly resolved in r05 with zero regressions (3 fixed SW arch central bays, bronze-tinted vestibule glazing eliminating sky hollows, russet brick & cut ashlar limestone, 9 NW/central rooftop vents, bright gleaming Rice Design Studio, 24 ventilated 42U server cabinets in MSEE 214, high-contrast Max W. Brown Atrium with wall-wash cans & slim opal ring chandeliers, aligned vestibule soffit, seamless elevator recess terrazzo, flush 10 mm corridor posters, illuminated elevator indicators/directories, NW double doors, and enriched Starbucks)."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json (Blender 5.3.0) confirms clean fresh reopen of exact SHA d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0 with 691 objects / 690 meshes and 0 material errors."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json confirms scene Scene, collection Asset_materials_science_and_electrical_engineering_msee, and AssetRoot present at identity."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json reports linked_libraries: [], external_images: [], objects_without_material: []."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X -38.27..38.271, Y -41.247..41.248, Z -0.02..19.68 match GIS FID 646 (corner fit residual 0.0055 m, unchanged footprint vertex digest df592292...)."
+    }
+  },
+  "recommended_gallery_renders": [
+    {
+      "gallery_filename": "01_ext_southwest_hero.png",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/southwest.png"
+    },
+    {
+      "gallery_filename": "02_ext_sw_arch_closeup.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/x_arch_detail.jpg"
+    },
+    {
+      "gallery_filename": "03_ext_northeast_portal_oblique.png",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/northeast.png"
+    },
+    {
+      "gallery_filename": "04_ext_northwest_end_oblique.png",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/northwest.png"
+    },
+    {
+      "gallery_filename": "05_ext_roof_aerial.png",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/roof.png"
+    },
+    {
+      "gallery_filename": "06_int_brown_atrium_arch.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/i_atrium_arch.jpg"
+    },
+    {
+      "gallery_filename": "07_int_brown_atrium_wall.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/m_ECE2019_BROWN.jpg"
+    },
+    {
+      "gallery_filename": "08_int_rice_design_studio.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/i_rice_band.jpg"
+    },
+    {
+      "gallery_filename": "09_int_starbucks_at_msee.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/i_starbucks.jpg"
+    },
+    {
+      "gallery_filename": "10_int_ecn_rack_room_2f.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/i_rack_2F.jpg"
+    },
+    {
+      "gallery_filename": "11_int_cutaways.jpg",
+      "source_path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_cutaways.jpg"
+    }
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "valid": true
+}

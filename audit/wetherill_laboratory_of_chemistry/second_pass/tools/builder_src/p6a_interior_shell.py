@@ -13,8 +13,29 @@ HALL_X = (-9.95, -17.45, 9.95, 5.75)
 LOBBY = (-4.95, -30.585, 4.95, -23.6)
 DOCK = (10.45, 24.4, 16.25, 28.02)        # drive-under loading bay (east end of the north recess)
 ELEV = (10.025, -17.45, 12.5, -15.05)
-CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 19.6),
-             (-26.95, 17.7, 26.45, 19.6), (-26.95, 5.75, 26.45, 8.7)]
+CORRIDORS_BY_FLOOR = {
+    # Per-floor CAD corridors read directly from wthr_floorplan_1..5.jpg (r03):
+    # F1: south/west/east/middle ring + east breezeway vestibule + short N/NE stubs; NO north corridor
+    #     (Store Room 127 and Shop 141A span full north depth y 8.7..28.02).
+    1: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 8.7), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 29.6, 8.7), (29.6, 5.75, 38.023, 9.15), (-26.95, 8.7, -24.8, 19.6),
+        (17.9, 8.7, 20.6, 17.7)],
+    # F2: south/west/middle ring + north corridor ONLY west of x 17.9 (NE block is Biology/Tasker 216/217)
+    #     + east corridor ONLY south of y 8.7; middle corridor 2H02 runs east to the Brown connector.
+    2: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 17.7, 17.9, 19.6), (-26.95, 5.75, 38.023, 8.7)],
+    # F3: NO north perimeter corridor and NO east corridor north of middle corridor 3H02 (occupied by
+    #     large Biology/research suites 316, 317, 327, 333, 345, 357-359); short stubs 3H05 & 3H04.
+    3: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 38.023, 8.7), (-2.4, 8.7, 0.2, 18.0)],
+    # F4: NO north perimeter corridor and NO east corridor north of middle corridor 499C (occupied by
+    #     large suites 415/417, 419/423, 427, 430, 440, 450); short west stub 499H.
+    4: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 18.0), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 38.023, 8.7)],
+    # F5: Open column-grid attic mechanical/storage floor; ONLY short TA-office south corridor 599A!
+    5: [(-10.5, -21.8, 4.2, -19.8)],
+}
+CORRIDORS = CORRIDORS_BY_FLOOR[2]
 # name, hole box, run axis, floor-landing side (-1 = low end), mid-landing depth
 STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
@@ -38,7 +59,7 @@ E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 17.7]     # on piers of the r02 ea
 E_CUTS_F1 = [-17.75, -11.41, -5.08, 0.665, 12.2, 15.3, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
-TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 stops at the 4th floor)
+TOP_STAIRS = ('S1', 'S2', 'S3', 'S6')  # CAD wthr_floorplan_5.jpg: S1, S2(599S), S3(599J), S6 reach F5; SW/SE stop at F4
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
@@ -103,8 +124,48 @@ def attic_partition(acc, axis, c, u_corr, u_wall, z0, sgn):
 
 
 def corridor_lines(n):
-    """(axis, c, a, b, entries) for the corridor walls of floor n."""
+    """(axis, c, a, b, entries) for the corridor walls of floor n, matched to CAD plans wthr_floorplan_1..5.jpg."""
     L = []
+    # ---- Floor 5: Open column-grid attic (wthr_floorplan_5.jpg) ----
+    if n == 5:
+        # TA offices 501-505 south of WTHR 200 well (x -9.5..3.8, y -19.8..-17.45) + corridor 599A (-21.8..-19.8)
+        L.append(('y', -19.8, -9.95, 3.8, [D(-8.17), D(-5.51), D(-2.85), D(-0.19), D(2.47)]))
+        L.append(('y', -21.8, -10.5, 4.2, [D(-1.5)]))
+        L.append(('x', -9.95, -21.8, -17.45, [D(-20.8)]))
+        L.append(('x', 3.8, -21.8, -17.45, [D(-20.8)]))
+        # Library storage 506 south of East court (x 14.0..26.5, y -19.6..-15.45)
+        L.append(('y', -19.6, 12.5, 26.5, [D(19.5)]))
+        L.append(('x', 14.0, -19.6, -15.45, [D(-17.5)]))
+        L.append(('x', 26.5, -19.6, -15.45, [D(-17.5)]))
+        # Swihart/Safety 560 & Wolinsky 562 north of West court (x -26.5..-9.95, y -2.85..5.75)
+        L.append(('x', -26.5, -2.85, 5.75, [D(1.5)]))
+        L.append(('y', 5.75, -26.5, -9.95, [D(-18.0), D(-11.8)]))
+        L.append(('x', -13.625, -2.85, 5.75, [D(3.0)]))
+        L.append(('y', 1.4, -13.625, -9.95, [D(-11.8)]))
+        # North attic storage rooms 537 (-17.5..-11.2) & 535 (-11.2..-4.8) along y 21.5..25.7
+        L.append(('y', 21.5, -17.5, 4.0, [D(-14.3), D(-8.0)]))
+        L.append(('x', -17.5, 21.5, 25.7, []))
+        L.append(('x', -11.2, 21.5, 25.7, []))
+        L.append(('x', -4.8, 21.5, 25.7, []))
+        # Room 527 partial L-partition (x 4.0..12.8, y 16.5..25.7)
+        L.append(('x', 4.0, 16.5, 21.5, []))
+        # West room 565 (x -35.68..-31.5, y -2.5..5.75)
+        L.append(('x', -31.5, -2.5, 5.75, [D(1.5)]))
+        L.append(('y', -2.5, -35.68, -31.5, []))
+        L.append(('y', 5.75, -35.68, -31.5, []))
+        # East rooms 516 (x 30.2..35.7, y 5.5..9.2) & 513 (x 28.0..31.5, y -10.5..-7.5)
+        L.append(('x', 30.2, 5.5, 9.2, [D(7.35)]))
+        L.append(('y', 5.5, 30.2, 35.7, []))
+        L.append(('y', 9.2, 30.2, 35.7, []))
+        L.append(('x', 28.0, -10.5, -7.5, [D(-9.0)]))
+        L.append(('x', 31.5, -10.5, -7.5, []))
+        L.append(('y', -10.5, 28.0, 31.5, []))
+        L.append(('y', -7.5, 28.0, 31.5, []))
+        # Core doors (S2, lift, S3/599J)
+        L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
+        L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
+        return L
+
     dS = [-26.735, -20.725, -15.696, -9.394, 17.70, 24.735, 28.79]
     if n in (1, 2):
         # 2nd floor west doors read on the RR11d grid: 273, 277, 281 and the 281 alcove (r02)
@@ -116,9 +177,7 @@ def corridor_lines(n):
         else:
             L.append(('y', -20.0, 4.95, 29.675, [D(u) for u in [9.394] + dS if u > 0]))
     elif n == 3:
-        # Mellon Library floor (p6b4; interior_layout.md:78-79): no corridor doors at x 0 / 9.394; the 301
-        # entrance is a recess x -0.8..1.0 to a double door at y -22.8; 301A door (ESTIMATE); the S3_1 door
-        # moves off the new x -20.2 partition
+        # Mellon Library floor (p6b4; interior_layout.md:78-79)
         ds = [(-21.6 if abs(u + 20.725) < 1e-6 else u) for u in dS] + [-4.5]
         L.append(('y', -20.0, -29.575, 29.675, sorted([D(u) for u in ds] + [(-0.725, 0.925, 0.0, 2.6, 'open')])))
         L.append(('x', -4.95, -30.585, -22.8, [D(-29.2)]))
@@ -126,11 +185,9 @@ def corridor_lines(n):
         for x in (-14.1, -8.2, -0.8, 1.0):
             L.append(('x', x, -22.8, -20.075, []))
     else:
-        L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [0.0, 9.394])]))
+        # Floor 4: 475 SW, 482/401/402 library upper, 405/409/410 SE
+        L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [-2.0, 2.0, 9.394])]))
     if n == 1:
-        # 1st-floor lecture rooms (r02, p6b3; interior_layout.md:68-72, deviations.md B7): WTHR 172 rear-corner,
-        # rear-west double, front-west and prep doors; 160 rear-NW and prep doors; 104 rear, mid-east double,
-        # front-east and prep doors; 120 east door. The strip y -17.45..-15.6 east of the lift joins 1H02.
         L.append(('y', -17.45, -26.95, -13.55, [D(-25.6), D(-14.9)]))
         L.append(('y', -15.525, 12.5, 26.45, [D(13.55), D(15.7), D(25.35)]))
         L.append(('x', -26.95, -17.45, 5.75, [D(-12.75, 1.5), D(-4.1), D(4.65)]))
@@ -143,38 +200,81 @@ def corridor_lines(n):
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
         L.append(('x', 26.45, -17.45, -15.45, []))
         L.append(('x', 26.45, -2.55, 5.75, [D(1.6)]))
-        if n == 2:      # 281 | 277 with its door at y -22.6..-21.6 (RESEARCH ANSWER 12c, RR11d grid reading)
+        if n == 2:      # 281 | 277 + 281 north alcove and 285 remnant
             L.append(('x', -21.1, -27.81, -20.075, [D(-22.1)]))
-            # 281 north alcove and the enclosed 285 remnant (RESEARCH ANSWER 12f): partition at x -13.3 to a
-            # square column at y -22.5 (p6b2), room x -8.0..lobby wall, y -22.6..corridor, south door at x -6.0
             L.append(('x', -13.3, -22.3, -20.075, []))
             L.append(('x', -8.0, -22.6, -20.075, []))
             L.append(('y', -22.6, -8.075, -5.05, [D(-6.0)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
-    L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
-    if n == 1:      # r02 C6: the 1H02 corridor runs on east to the breezeway double door (vestibule 5.825..9.075)
-        L.append(('x', 29.6, -20.075, 19.675, sorted([D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.3, 10.7,
-                                                                       13.75, 16.5)] + [(5.825, 9.075, 0.0, 2.5, 'open')])))
-        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))          # 114 (north end) | vestibule
-        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))          # vestibule | 116B
+
+    # West corridor outer wall (x = -29.5)
+    if n == 1:
+        L.append(('x', -29.5, -20.075, 8.775, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18)]))
+        # Short NW stub corridor 1H04 (x -26.95..-24.8, y 8.7..19.6)
+        L.append(('x', -26.95, 8.7, 19.675, [D(10.5), D(15.2)]))
+        L.append(('x', -24.8, 8.7, 19.675, [D(11.0), D(15.8)]))
+        L.append(('y', 19.6, -26.95, -24.8, [D(-25.87)]))
+    elif n == 2:
+        L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
+        L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
+    elif n == 3:
+        # West corridor runs to 3H05 stub (y 19.6) serving 352/354/358/355/353
+        L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 11.0, 16.5)]))
+        L.append(('x', -26.95, 8.7, 19.675, [D(11.2), D(16.2)]))
+        L.append(('y', 19.6, -29.575, -26.95, [D(-28.25)]))
+        # Short central north stub 3H04 (x -2.4..0.2, y 8.7..18.0) serving 333/327/331
+        L.append(('x', 0.2, 8.7, 18.0, [D(11.5), D(15.8)]))
+        L.append(('y', 18.0, -2.4, 0.2, [D(-1.1)]))
+    else:  # Floor 4
+        L.append(('x', -29.5, -20.075, 18.0, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 13.5)]))
+        L.append(('x', -26.95, 8.7, 18.0, [D(13.0)]))
+        L.append(('y', 18.0, -29.575, -26.95, [D(-28.25)]))
+
+    # East corridor outer wall (x = 29.6): stops at middle corridor y = 8.7 on ALL floors F1-F4!
+    if n == 1:
+        # 1H02 runs east through the breezeway vestibule (5.75..9.15) to the east door; 116/117 NE north stub
+        L.append(('x', 29.6, -20.075, 9.15, sorted([D(u) for u in (-18.95, -11.0, -2.0, 3.0)] +
+                                                    [(5.825, 9.075, 0.0, 2.5, 'open')])))
+        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))
+        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))
+        # Short 1H02 north stub into 116/117 Resource Room (x 17.9..20.6, y 8.7..17.7)
+        L.append(('x', 17.9, 8.7, 17.7, [D(12.5)]))
+        L.append(('x', 20.6, 8.7, 17.7, [D(12.5), D(16.0)]))
+        L.append(('y', 17.7, 17.9, 20.6, [D(19.25)]))
     else:
-        L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
-    L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
-    L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
-    inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
-    L.append(('y', 17.7, -26.95, 26.45, [D(u) for u in inner]))
-    L.append(('y', 19.6, -29.575, 29.675, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
-                                                              15.67, 21.45, 27.3)]))
+        # F2-F4: east corridor stops at y = 8.7; middle corridor runs east to Brown link (y 5.75..8.7, x 29.6..38.023)
+        L.append(('x', 29.6, -20.075, 5.75, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.0)]))
+        L.append(('y', 5.75, 29.6, 38.023, [D(32.5)]))
+        L.append(('y', 8.7, 29.6, 38.023, [D(33.5)]))
+
+    # North corridor walls: ONLY Floor 2 has the north corridor (y 17.7..19.6, x -26.95..17.9)
+    if n == 2:
+        inner2 = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 15.5)
+        L.append(('y', 17.7, -26.95, 17.9, [D(u) for u in inner2]))
+        L.append(('y', 19.6, -29.575, 17.9, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
+                                                              15.67)]))
+        L.append(('x', 17.9, 8.7, 19.675, [D(18.65)]))         # closes east end of 2H03 at NE block 217
+
+    # Middle corridor south & north walls (y = 5.75 and y = 8.7)
     L.append(('y', 5.75, -26.95, -13.55, [D(-14.9)] if n == 1 else [D(-20.25)]))
     L.append(('y', 5.75, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', 5.75, 9.95, 26.45, [D(12.3), D(20.5)]))
-    L.append(('y', 8.7, -26.95, 26.45, [D(u) for u in inner]))
+    if n == 1:
+        L.append(('y', 8.7, -24.8, 17.9, [D(-20.0), D(-11.0), D(-3.7), D(4.5), D(13.5)]))
+        L.append(('y', 8.7, 20.6, 29.6, [D(25.0)]))
+    elif n == 2:
+        L.append(('y', 8.7, -26.95, 29.6, [D(u) for u in (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 15.5, 23.2)]))
+    elif n == 3:
+        L.append(('y', 8.7, -26.95, -2.4, [D(-22.0), D(-13.5), D(-7.2), D(-3.7)]))
+        L.append(('y', 8.7, 0.2, 29.6, [D(5.5), D(13.5), D(23.0)]))
+    else:  # Floor 4
+        L.append(('y', 8.7, -26.95, 29.6, [D(-21.5), D(-12.5), D(-6.5), D(-3.7), D(5.5), D(13.5), D(23.0)]))
     return L
 
 
 def suite_lines(n):
-    """(axis, c, a, b) cross partitions of floor n (5th floor handled by attic_partition)."""
+    """(axis, c, a, b) cross partitions of floor n, matched to CAD plans wthr_floorplan_1..4.jpg."""
     L = []
     for x in s_cuts(n)[1:-1]:
         if n in (1, 2) and abs(abs(x) - 4.95) < 1e-6:
@@ -184,25 +284,98 @@ def suite_lines(n):
         if n == 3 and abs(x + 4.95) < 1e-6:
             continue                      # 301 | 301D is built in corridor_lines with its door
         if n == 2 and abs(x + 13.837) < 1e-6:
-            continue                      # room 281 runs on west past this line (Commons photo 3)
+            continue                      # room 281 runs west past this line
+        if n == 1 and abs(x + 23.895) < 1e-6:
+            continue                      # F1: WTHR 175 is one large SW teaching lab (x -32.5..-17.55)
+        if n == 4 and abs(x + 23.895) < 1e-6:
+            continue                      # F4: WTHR 475 is one large SW lab (x -33..-17.55)
         y0 = -30.585 if abs(x) < 13.8 else -27.81
         L.append(('x', x, y0, -20.075))
-    for y in W_CUTS:
+    # West range cross partitions per floor
+    if n in (1, 4):
+        # F1: 165/168 Mass Spec + 144/148/152 NW; F4: 465 large Mei lab (y -17..5.8) + 454/450 NW
+        w_cuts_n = [-17.06, -5.0, 5.83, 8.53, 19.6] if n == 1 else [-17.06, 5.83, 8.53, 19.6]
+    elif n == 3:
+        # F3: NMR 365/367B/369 + 352/354/358 NW
+        w_cuts_n = [-17.06, -11.0, -3.5, 5.83, 8.53, 13.5, 19.6]
+    else:
+        w_cuts_n = W_CUTS
+    for y in w_cuts_n:
         if y in (5.83, 8.53):
             continue
         L.append(('y', y, -38.007, -29.575))
-    for y in (E_CUTS_F1 if n == 1 else E_CUTS):
-        L.append(('y', y, 29.675, 38.023))
-    for x in N_CUTS:
-        if x in (7.35, 10.35):
-            continue
-        y1 = 28.02 if -17.95 < x < 18.0 else 30.415
-        if n == 1 and DOCK[0] < x < DOCK[2]:
-            y1 = 24.3                     # stops at the back wall of the loading bay
-        L.append(('x', x, 19.675, y1))
-    for x in I_CUTS[1:-1]:
-        if x not in (-5.0, -2.4):
+
+    # East range cross partitions (south of middle corridor y = 5.75)
+    if n == 1:
+        # 111 + large open 114 ITaP (y -14.2..5.75) + NE 116 offices north of y 9.15
+        L.append(('y', -14.2, 29.675, 38.023))
+        for y in (12.2, 15.3, 19.6, 24.5):
+            L.append(('y', y, 29.675, 38.023))
+    elif n == 2:
+        # 211 + large 214 ITaP (y -13.0..5.75)
+        L.append(('y', -13.0, 29.675, 38.023))
+        L.append(('y', -3.5, 29.675, 38.023))
+    elif n == 3:
+        # 311 + 312/313 Biology + 314
+        for y in (-14.0, -3.5):
+            L.append(('y', y, 29.675, 38.023))
+    else:  # Floor 4: 411 + large 413 Wei lab (y -14.0..5.75)
+        L.append(('y', -14.0, 29.675, 38.023))
+
+    # North & NE suites per floor (TRUE CAD layouts!)
+    if n == 1:
+        # Shop 141A (-17.9..-5.0, y 8.7..28.02), Store Room 127 (-2.4..17.9, y 8.7..28.02),
+        # NW Mass Spec 152/151/149/148/150, NE 117/116 Resource Room (x 20.6..38.02)
+        L.append(('x', -17.914, 8.775, 30.415))
+        L.append(('x', -24.8, 19.675, 30.415))
+        L.append(('y', 19.6, -24.8, -17.914))
+        L.append(('x', 17.9, 17.7, 30.415))
+        L.append(('x', 29.6, 9.15, 30.415))                   # 117 | 116 spine
+        for y in (15.5, 22.0):
+            L.append(('y', y, 20.6, 29.6))                    # 117A/B/C/D
+    elif n == 2:
+        # North range (west of x 17.9) + inner north band (west of x 17.9) + large NE Biology 217 & Tasker 216
+        for x in (-24.78, -17.914, -10.65, -4.65, 1.35, 13.35):
+            y1 = 28.02 if -17.95 < x < 18.0 else 30.415
+            L.append(('x', x, 19.675, y1))
+        for x in (-20.2, -13.55, 2.2, 6.8, 13.4):
             L.append(('x', x, 8.775, 17.625))
+        # NE block (x 17.9..38.023, y 8.7..30.415): 217 Biology (17.9..28.5) | 216 Tasker (28.5..38.023)
+        L.append(('x', 28.5, 8.775, 30.415))
+        L.append(('y', 21.5, 17.9, 28.5))
+        L.append(('y', 19.6, 28.5, 38.023))
+    elif n == 3:
+        # F3 CAD (wthr_floorplan_3.jpg): NO north corridor! Large suites spanning y 8.7..28.02/30.415:
+        # NW 358/359 Mao (-38..-24.8, y 19.6..30.4), 357 Mei (-24.8..-17.9, y 19.6..30.4),
+        # 345/333 Skrynnikov (-26.95..-5.0, y 8.7..28.02), 327 Tantama (0.2..17.9, y 8.7..28.02),
+        # 317 Biology (17.9..28.5, y 8.7..30.415), 316 Biology (28.5..38.023, y 8.7..30.415)
+        L.append(('x', -24.8, 19.6, 30.415))
+        L.append(('x', -17.914, 8.775, 30.415))
+        L.append(('y', 19.6, -26.95, -17.914))
+        L.append(('y', 19.0, -17.914, -5.0))                  # 345 | 333A/B/C sub-division
+        L.append(('x', -11.0, 19.0, 28.02))                   # 333C | 333B
+        L.append(('x', -5.0, 17.625, 28.02))                  # 333B | 331/327 (closes east wall of 333B!)
+        L.append(('x', 6.5, 8.775, 28.02))                    # 327 west | 327 east
+        L.append(('y', 19.675, 6.5, 10.35))                   # closes south of S6 stair bay in 327
+        L.append(('x', 10.35, 8.775, 19.675))                 # divides 327e clear of S6
+        L.append(('x', 17.997, 8.775, 30.415))                # 327 | 317 Biology
+        L.append(('x', 28.5, 8.775, 30.415))                  # 317 | 316 Biology
+        L.append(('y', 14.5, 28.5, 38.023))                   # 316A | 316 main
+    else:
+        # F4 CAD (wthr_floorplan_4.jpg): NO north corridor! Large suites spanning y 8.7..28.02/30.415:
+        # 450 Negishi (NW), 442/440 Chmielewski, 430 Darkroom/Wei, 427 Wei, 419/423 Uyeda, 415/417 Negishi
+        L.append(('y', 19.6, -38.007, -17.914))               # 454 | 450
+        L.append(('x', -24.8, 19.6, 30.415))                  # 450A | 450D
+        L.append(('x', -17.914, 8.775, 30.415))               # 442/450 | 440
+        L.append(('y', 19.6, -17.914, 6.5))                   # 440/428 | 440B/430C
+        L.append(('x', -9.0, 8.775, 28.02))                   # 440 | 430
+        L.append(('x', 0.5, 8.775, 28.02))                    # 430 | 428
+        L.append(('x', 10.5, 8.775, 28.02))                   # 428/430 | 427 Wei
+        L.append(('x', 17.997, 8.775, 30.415))                # 427 | 419/423 Uyeda
+        L.append(('x', 28.5, 8.775, 30.415))                  # 419/423 | 415/417 Negishi
+        L.append(('y', 20.5, 17.997, 38.023))                 # 419/417 | 423/415
+
+    # Central strip (between light courts and WTHR 200)
     if n == 1:
         L.append(('y', -3.0, -26.95, -9.95))           # 172 | 160 and 162; 162B | 162
         L.append(('x', 14.625, -15.525, -2.475))       # 104 | shafts 199 and the 121 south leg
@@ -215,17 +388,8 @@ def suite_lines(n):
 
 
 def attic_lines():
-    """5th floor: (axis, c, corridor-side u, wall-line u, sgn)."""
-    L = []
-    for x in (-23.895, -4.95, 4.95, 21.565):
-        L.append(('x', x, -20.075, wall_line_y_south(x), 1))
-    for y in (-7.76, 11.74):
-        L.append(('y', y, -29.575, -38.457, 1))
-    for y in (-11.41, 0.665):
-        L.append(('y', y, 29.675, 38.473, -1))
-    for x in (-24.78, -4.65, 13.35, 24.9):
-        L.append(('x', x, 19.675, wall_line_y_north(x), -1))
-    return L
+    """5th floor CAD rooms (wthr_floorplan_5.jpg): open attic; only TA offices 501-505 cross-walls."""
+    return []
 
 
 def core_lines(n=1):
@@ -236,8 +400,13 @@ def core_lines(n=1):
     if n < 5:
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
               ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
-              ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825),                         # S7
+              ('y', -20.175, 29.675, 38.023), ('y', -17.75, 29.675, 38.023),                       # S7 full enclosure
               ('y', -20.175, -38.007, -29.575)]                                                    # S8
+        if n > 1:
+            L.append(('x', 36.5, -20.275, -17.825))
+    else:
+        # F5: S3 (599J) reaches F5 inside knee wall (-35.68..-31.5, y 5.83..8.53) -> clipped below roof slope
+        L += [('y', 5.83, -33.8, -31.5), ('y', 8.53, -33.8, -31.5)]
     return L
 
 
@@ -245,19 +414,31 @@ def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [HOLE_OVR.get(s[0], s[1]) for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
+    for s in STAIRS:
+        if n == 5 and s[0] not in TOP_STAIRS:
+            continue
+        if n == 2 and s[0] == 'S7':
+            H.append((31.4, -20.075, 36.6, -17.825))          # F1 straight flight 1S02 from grade landing
+        else:
+            H.append(HOLE_OVR.get(s[0], s[1]))
+    H.append(ELEV)
     if n == 2:
         H.append(LOBBY)
     return H
 
 
-def floor_mat(x, y):
-    for r in CORRIDORS:
-        if in_rect(x, y, r):
+def floor_mat_for(n):
+    corrs = CORRIDORS_BY_FLOOR[n]
+    def _fn(x, y):
+        for r in corrs:
+            if in_rect(x, y, r):
+                return 'terrazzo'
+        if n in (1, 2) and in_rect(x, y, (-4.95, -30.6, 4.95, -20.0)):
             return 'terrazzo'
-    if in_rect(x, y, (-4.95, -30.6, 4.95, -20.0)):
-        return 'terrazzo'
-    return 'vinyl'
+        if n == 1 and in_rect(x, y, (36.4, -20.1, 38.05, -17.8)):
+            return 'terrazzo'                                  # 1S02 at-grade east entrance landing
+        return 'concrete' if n == 5 else 'vinyl'
+    return _fn
 
 
 def hole_edge(acc, rect, side, z0, z1, mat='plaster'):
@@ -274,13 +455,14 @@ def hole_edge(acc, rect, side, z0, z1, mat='plaster'):
 
 
 def build_slabs(B):
-    ex = [r[0] for r in CORRIDORS] + [r[2] for r in CORRIDORS] + [-4.95, 4.95]
-    ey = [r[1] for r in CORRIDORS] + [r[3] for r in CORRIDORS]
     for n in range(1, 6):
+        corrs = CORRIDORS_BY_FLOOR[n]
+        ex = [r[0] for r in corrs] + [r[2] for r in corrs] + [-4.95, 4.95, 36.4]
+        ey = [r[1] for r in corrs] + [r[3] for r in corrs] + [-20.1, -17.8]
         acc = B('WTHR_InteriorFloor_%d' % n)
         z0, z1 = (ZB, FFL[1]) if n == 1 else (CEIL[n - 1], FFL[n])
         slab_cells(acc, INNER, slab_holes(n), z0, z1, None, 'ceiling' if n > 1 else None, None, ex, ey,
-                   top_fn=floor_mat, sides=False)
+                   top_fn=floor_mat_for(n), sides=False)
         if n == 1:
             continue
         for (nm, box, run, land, LD) in STAIRS:
@@ -361,6 +543,24 @@ def build_stairs_and_cores(B):
                 if n == 4 and nm not in TOP_STAIRS:
                     well_guard(rail, box, run, land, LD, FFL[4])
                     continue
+                if n == 1 and nm == 'S7':
+                    # 1S02 dedicated at-grade east entrance landing (x 36.6..38.023, FFL[1] = -0.60) + straight
+                    # CAD flight rising WEST from x = 36.6 to Floor 2 landing x = 31.4 (wthr_floorplan_1.jpg)
+                    nr = 18
+                    rise = (FFL[2] - FFL[1]) / nr
+                    tr_w = (36.6 - 31.4) / nr
+                    for k in range(nr):
+                        xa = 36.6 - (k + 1) * tr_w
+                        xb = 36.6 - k * tr_w
+                        zt = FFL[1] + (k + 1) * rise
+                        tr.box(xa, -20.02, max(zt - rise - 0.20, ZB), xb, -17.88, zt, 'stair_tread')
+                    for yr in (-19.95, -17.95):
+                        rail.beam((36.6, yr, FFL[1] + 0.92), (31.4, yr, FFL[2] + 0.92), 0.045, 0.045, 'steel')
+                        for t in (0.0, 0.33, 0.66, 1.0):
+                            xr = 36.6 - 5.2 * t
+                            zr = FFL[1] + (FFL[2] - FFL[1]) * t
+                            rail.box(xr - 0.015, yr - 0.015, zr, xr + 0.015, yr + 0.015, zr + 0.92, 'steel')
+                    continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
                 if nm in HOLE_OVR:  # S3/S8: glass guard on the free west edge of the mid-landing, 0.6 m off the glass
                     zm = (FFL[n] + FFL[n + 1]) / 2.0
@@ -380,14 +580,6 @@ def build_stairs_and_cores(B):
         cw = B('WTHR_StairCoreWall_F%d' % n)
         z0 = ZB if n == 1 else FFL[n] - 0.35
         for (axis, c, a, b) in core_lines(n):
-            if n == 1 and axis == 'x' and abs(c - 36.5) < 0.01:
-                # 1S02 grade exit (wthr_floorplan_1.jpg; research README.md:200-201): the glazed east door (p3b
-                # east_door, y -18.85) opens into a vestibule closed by this wall, with a door through to the
-                # stair, and by a short wall to the SE room. Simplification (deviations.md A13): the real stair
-                # has its landing at grade at this end; the model's S7 mid-landing sits over it instead.
-                thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], [D(-18.85)], mat='plaster', t=0.2, leaf=cw)
-                thin_wall(cw, 'y', -20.175, 36.6, 38.023, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
-                continue
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
         if n == 5:
             # S6 stands under the north roof slope: its walls follow the attic ceiling profile
@@ -414,13 +606,56 @@ def build_partitions(B):
         z0, z1 = FFL[n] - 0.02, CEIL[n]
         for (axis, c, a, b, entries) in corridor_lines(n):
             ents = [e for e in entries if a + 0.1 < e[0] and e[1] < b - 0.1]
-            thin_wall(cp, axis, c, a, b, z0, z1, FFL[n], ents, leaf=cp, glass=glass)
+            # On Floor 5, clip walls that enter the sloped-roof perimeter band (outside KNEE_FLAT) to z = 16.15
+            # so no partition edge ever pokes through the sloped terracotta tile roof!
+            wz1 = z1
+            if n == 5:
+                mx = (a + b) / 2.0 if axis == 'y' else c
+                my = c if axis == 'y' else (a + b) / 2.0
+                if not (under_flat(mx, my) and (under_flat(a, c) if axis == 'y' else under_flat(c, a))
+                        and (under_flat(b, c) if axis == 'y' else under_flat(c, b))):
+                    wz1 = 16.15
+            thin_wall(cp, axis, c, a, b, z0, wz1, FFL[n], ents, leaf=cp, glass=glass)
         if n < 5:
             for (axis, c, a, b) in suite_lines(n):
                 thin_wall(sp, axis, c, a, b, z0, z1, FFL[n])
         else:
-            for (axis, c, uc, uw, sgn) in attic_lines():
-                attic_partition(sp, axis, c, uc, uw, z0, sgn)
+            # Floor 5 (wthr_floorplan_5.jpg): TA offices 501-505 cross-partitions + open column grid!
+            for xc in (-6.84, -4.18, -1.52, 1.14):
+                thin_wall(sp, 'x', xc, -19.8, -17.45, z0, z1, FFL[5])
+            # Structural attic column grid (~6.3 m spacing across open attic floor per wthr_floorplan_5.jpg)
+            cols = B('WTHR2_Attic_Columns')
+            col_xs = (-31.5, -25.2, -18.9, -12.6, -6.3, 0.0, 6.3, 12.6, 18.9, 25.2, 31.5)
+            col_ys = (-23.8, -16.8, -10.2, -3.6, 3.0, 9.6, 16.2, 22.8)
+            for cx in col_xs:
+                for cy in col_ys:
+                    if not under_flat(cx, cy):
+                        continue
+                    if any(in_rect(cx, cy, h, 0.6) for h in slab_holes(5)):
+                        continue
+                    if -9.9 < cx < 3.8 and -21.8 < cy < -17.4:
+                        continue
+                    cols.box(cx - 0.18, cy - 0.18, FFL[5], cx + 0.18, cy + 0.18, Z_FLAT_U, 'concrete')
+            # Attic mechanical air handlers & ductwork in open NW / NE / S bays (matching wthr_floorplan_5.jpg)
+            mech = B('WTHR2_Attic_Mech')
+            for (mx0, my0, mx1, my1, mz1) in (
+                (-31.0, 12.0, -24.5, 16.8, FFL[5] + 2.1),    # NW AHU
+                (-22.0, 12.0, -15.5, 15.8, FFL[5] + 1.9),    # N-W fan unit
+                (21.0, 18.0, 29.0, 23.5, FFL[5] + 2.1),      # NE attic AHU
+                (21.0, 10.5, 27.5, 14.2, FFL[5] + 1.8),      # NE fan unit
+                (-31.0, -15.5, -28.0, -6.0, FFL[5] + 1.7),   # West duct plenum
+                (-23.0, -24.2, -13.5, -21.8, FFL[5] + 1.7),  # SW attic mechanical
+                (17.0, -24.2, 27.5, -21.6, FFL[5] + 1.6),    # 596A library storage racks
+            ):
+                mech.box(mx0, my0, FFL[5], mx1, my1, mz1, 'mech')
+                mech.box(mx0 + 0.2, my0 + 0.2, mz1, mx1 - 0.2, my1 - 0.2, mz1 + 0.18, 'galv')
+            # Exposed overhead galvanized supply trunks running beneath the flat roof
+            for (dx0, dy0, dx1, dy1) in (
+                (-28.0, 14.0, 24.0, 15.0),
+                (-29.5, -22.5, -28.6, 14.5),
+                (27.5, -18.5, 28.4, 21.0),
+            ):
+                mech.box(dx0, dy0, Z_FLAT_U - 0.65, dx1, dy1, Z_FLAT_U - 0.10, 'galv')
     # attic storey: knee wall and sloped ceiling under the tile band
     at = B('WTHR2_Attic_Ceiling')
     sweep(at, RING_ROOF, [(-ROOF_IN - 0.10, Z_FLAT_U), (-KNEE_FLAT, Z_FLAT_U), (-KNEE, 16.2), (-KNEE, FFL[5] - 0.02)],

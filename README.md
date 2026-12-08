@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **77 / 232 buildings verified 10/10 (155 remaining).** Tobin: **66 / 116** (50 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **1 / 81** (80 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **80 / 232 buildings verified 10/10 (152 remaining).** Tobin: **66 / 116** (50 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | **Tobin** (odd ranks 1–231; master blend owner) | 116 | **66** | **50** | 56.9% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
-| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **1** | **80** | 1.2% |
-| **All campus buildings** | **232** | **77** | **155** | **33.2%** |
+| **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
+| **All campus buildings** | **232** | **80** | **152** | **34.5%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -43,7 +43,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 1 | [Walc](modular/buildings/walc.blend) | Tobin | User-handled (remaining) |
 | 2 | [Mechanical Engineering](modular/buildings/mechanical_engineering.blend) | Rossen | [8.05/10 ext · 8.7/10 int (r04)](audit/mechanical_engineering/second_pass/review_r04/result.json) |
 | 3 | [Bell Tower](modular/buildings/bell_tower.blend) | Tobin | **[10.0/10 (r05)](audit/bell_tower/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/bell_tower/) |
-| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | [9.65/10 ext · 9.25/10 int (r03)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r03/result.json) |
+| 4 | [R. B. Wetherill Laboratory of Chemistry](modular/buildings/wetherill_laboratory_of_chemistry.blend) | Rossen | **[10.0/10 (r04)](audit/wetherill_laboratory_of_chemistry/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/wetherill_laboratory_of_chemistry/) |
 | 5 | [University Hall](modular/buildings/university_hall.blend) | Tobin | **[10.0/10 (r06)](audit/university_hall/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/university_hall/) |
 | 6 | [Hovde Hall](modular/buildings/hovde_hall.blend) | Rossen | **[10.0/10 (r03)](audit/hovde_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/hovde_hall/) |
 | 7 | [Electrical Engineering](modular/buildings/electrical_engineering.blend) | Tobin | **[10.0/10 (r06)](audit/electrical_engineering/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/electrical_engineering/) |
@@ -51,9 +51,9 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 9 | [Stanley Coulter Hall](modular/buildings/stanley_coulter_hall.blend) | Tobin | **[10.0/10 (r05)](audit/stanley_coulter_hall/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/stanley_coulter_hall/) |
 | 10 | [Lambertus Hall](modular/buildings/lambertus_hall.blend) | Rossen | [8.3/10 ext · 7.9/10 int (r02)](audit/lambertus_hall/second_pass/review_r02/result.json) |
 | 11 | [Beering Hall](modular/buildings/beering_hall.blend) | Tobin | **[10.0/10 (r07)](audit/beering_hall/second_pass/review_r07/result.json)** · [Gallery](finished_buildings/beering_hall/) |
-| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | [9.45/10 ext · 9.15/10 int (r04)](audit/materials_science_and_electrical_engineering_msee/second_pass/review_r04/result.json) |
+| 12 | [Materials Science and Electrical Engineering](modular/buildings/materials_science_and_electrical_engineering_msee.blend) | Rossen | **[10.0/10 (r05)](audit/materials_science_and_electrical_engineering_msee/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/materials_science_and_electrical_engineering_msee/) |
 | 13 | [Purdue Memorial Union](modular/buildings/purdue_memorial_union.blend) | Tobin | **[10.0/10 (r04)](audit/purdue_memorial_union/second_pass/review_r04/result.json)** · [Gallery](finished_buildings/purdue_memorial_union/) |
-| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | [9.65/10 ext · 9.5/10 int (r04)](audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r04/result.json) |
+| 14 | [Forney Hall of Chemical Engineering](modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | Rossen | **[10.0/10 (r05)](audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/review_r05/result.json)** · [Gallery](finished_buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/) |
 | 15 | [Dudley Hall](modular/buildings/dudley_hall.blend) | Tobin | **[10.0/10 (r03)](audit/dudley_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/dudley_hall/) |
 | 16 | [Stewart Center](modular/buildings/stewart_center.blend) | Rossen | [6.6/10 ext · 7.3/10 int (r01)](audit/stewart_center/second_pass/review_r01/result.json) |
 | 17 | [Armory](modular/buildings/armory.blend) | Tobin | **[10.0/10 (r06)](audit/armory/second_pass/review_r06/result.json)** · [Gallery](finished_buildings/armory/) |

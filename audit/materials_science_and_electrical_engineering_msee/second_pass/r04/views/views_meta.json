@@ -1,0 +1,1752 @@
+{
+ "asset_path": "C:/Users/Tobin/Documents/Blender/PurdueMap/modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+ "asset_sha256": "9f76c4bb66c841eea27c05ace21b4b9a52688695eb3fdc552e37243514e5a8f0",
+ "script": "audit/materials_science_and_electrical_engineering_msee/second_pass/tools/msee_views.py",
+ "engine": "CYCLES CPU (OpenImageDenoise), Standard view transform, sky 0.6 (0.62,0.72,0.85), sun 2.6 angle 2 deg",
+ "frame": {
+  "a": [
+   0.6320443153381348,
+   -0.7748106122016907
+  ],
+  "b": [
+   0.772373378276825,
+   0.6350148916244507
+  ],
+  "O": [
+   0.0004200935363769531,
+   0.000812530517578125
+  ],
+  "ux": [
+   0.6351415118628511,
+   -0.7725273874230377
+  ],
+  "uy": [
+   0.7749651073257044,
+   0.6321703432517211
+  ]
+ },
+ "materials_wrapped_for_sections": 72,
+ "ground": "plane z=-0.02 (finished grade), section-cut with the building",
+ "views": {
+  "m_M01": {
+   "camera_Fpp": [
+    0,
+    -109.33500000000001,
+    1.6
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    6.5
+   ],
+   "camera_local": [
+    -84.447021484375,
+    -69.42854309082031,
+    1.600000023841858
+   ],
+   "lens_mm": 40,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 4.2
+  },
+  "m_M04": {
+   "camera_Fpp": [
+    0,
+    -39.335,
+    1.6
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    5.0
+   ],
+   "camera_local": [
+    -30.38088607788086,
+    -24.97749900817871,
+    1.600000023841858
+   ],
+   "lens_mm": 26,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 6.6
+  },
+  "m_M05": {
+   "camera_Fpp": [
+    -38.8,
+    -85.6,
+    1.6
+   ],
+   "target_Fpp": [
+    -8,
+    -17.335,
+    6.0
+   ],
+   "camera_local": [
+    -90.6380615234375,
+    -24.29380989074707,
+    1.600000023841858
+   ],
+   "lens_mm": 32,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 4.2
+  },
+  "m_DD19": {
+   "camera_Fpp": [
+    0,
+    -147.335,
+    1.6
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    7.0
+   ],
+   "camera_local": [
+    -113.79721069335938,
+    -93.5591049194336,
+    1.600000023841858
+   ],
+   "lens_mm": 50,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 3.9
+  },
+  "m_PB1137": {
+   "camera_Fpp": [
+    0.0,
+    -9.0,
+    7.9
+   ],
+   "target_Fpp": [
+    0.0,
+    -17.335,
+    6.6
+   ],
+   "camera_local": [
+    -6.950940132141113,
+    -5.714321613311768,
+    7.900000095367432
+   ],
+   "lens_mm": 32,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 0.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.4
+  },
+  "m_WANG_NE": {
+   "camera_Fpp": [
+    -49.13,
+    91.6,
+    5.87
+   ],
+   "target_Fpp": [
+    -26.22,
+    58.87,
+    7.87
+   ],
+   "camera_local": [
+    39.69748306274414,
+    96.234619140625,
+    5.869999885559082
+   ],
+   "lens_mm": 60.5,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    50,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    667
+   ],
+   "seconds": 5.3
+  },
+  "m_WANG_NW": {
+   "camera_Fpp": [
+    -55.07,
+    88.01,
+    21.92
+   ],
+   "target_Fpp": [
+    -41.71,
+    50.52,
+    17.97
+   ],
+   "camera_local": [
+    33.17032241821289,
+    98.55729675292969,
+    21.920000076293945
+   ],
+   "lens_mm": 71.0,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    50,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    667
+   ],
+   "seconds": 5.1
+  },
+  "m_PB2751": {
+   "camera_Fpp": [
+    0.0,
+    -2.0,
+    7.9
+   ],
+   "target_Fpp": [
+    0.0,
+    -17.335,
+    3.2
+   ],
+   "camera_local": [
+    -1.544326663017273,
+    -1.2692172527313232,
+    7.900000095367432
+   ],
+   "lens_mm": 40,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 0.6,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    1500
+   ],
+   "seconds": 39.4
+  },
+  "e_SW": {
+   "camera_Fpp": [
+    0,
+    -117.33500000000001,
+    9.6
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    9.6
+   ],
+   "camera_local": [
+    -90.62600708007812,
+    -74.50865936279297,
+    9.600000381469727
+   ],
+   "lens_mm": null,
+   "ortho_scale": 82,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    340
+   ],
+   "seconds": 2.8
+  },
+  "e_NE": {
+   "camera_Fpp": [
+    0,
+    117.33500000000001,
+    9.6
+   ],
+   "target_Fpp": [
+    0,
+    17.335,
+    9.6
+   ],
+   "camera_local": [
+    90.6268539428711,
+    74.51028442382812,
+    9.600000381469727
+   ],
+   "lens_mm": null,
+   "ortho_scale": 82,
+   "sun_bearing_elev_deg": [
+    50,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    340
+   ],
+   "seconds": 2.7
+  },
+  "e_SE": {
+   "camera_Fpp": [
+    137.5,
+    0,
+    9.6
+   ],
+   "target_Fpp": [
+    37.5,
+    0,
+    9.6
+   ],
+   "camera_local": [
+    86.9065170288086,
+    -106.53564453125,
+    9.600000381469727
+   ],
+   "lens_mm": null,
+   "ortho_scale": 42,
+   "sun_bearing_elev_deg": [
+    141,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 4.7
+  },
+  "e_NW": {
+   "camera_Fpp": [
+    -137.5,
+    0,
+    9.6
+   ],
+   "target_Fpp": [
+    -37.5,
+    0,
+    9.6
+   ],
+   "camera_local": [
+    -86.90567016601562,
+    106.53726959228516,
+    9.600000381469727
+   ],
+   "lens_mm": null,
+   "ortho_scale": 42,
+   "sun_bearing_elev_deg": [
+    321,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 4.8
+  },
+  "x_arch_detail": {
+   "camera_Fpp": [
+    0,
+    -29.335,
+    2.0
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    5.5
+   ],
+   "camera_local": [
+    -22.65715217590332,
+    -18.627349853515625,
+    2.0
+   ],
+   "lens_mm": 35,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 7.2
+  },
+  "x_sw_upper_glazing": {
+   "camera_Fpp": [
+    -22,
+    -31.335,
+    4.5
+   ],
+   "target_Fpp": [
+    -22,
+    -17.335,
+    9.6
+   ],
+   "camera_local": [
+    -38.106876373291016,
+    -2.851545572280884,
+    4.5
+   ],
+   "lens_mm": 40,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 6.1
+  },
+  "x_sw_gf_glazing": {
+   "camera_Fpp": [
+    22.3,
+    -26.335,
+    1.6
+   ],
+   "target_Fpp": [
+    22.3,
+    -17.335,
+    2.0
+   ],
+   "camera_local": [
+    -6.2454447746276855,
+    -34.000579833984375,
+    1.600000023841858
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 11.1
+  },
+  "x_eave_corner_w": {
+   "camera_Fpp": [
+    -46.5,
+    -26.335,
+    1.6
+   ],
+   "target_Fpp": [
+    -35.5,
+    -15.335,
+    13.5
+   ],
+   "camera_local": [
+    -49.73009490966797,
+    19.30638885498047,
+    1.600000023841858
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 6.0
+  },
+  "x_portal_se": {
+   "camera_Fpp": [
+    55.5,
+    10.0,
+    4.0
+   ],
+   "target_Fpp": [
+    37.5,
+    9.5,
+    7.5
+   ],
+   "camera_local": [
+    42.8026123046875,
+    -36.65102767944336,
+    4.0
+   ],
+   "lens_mm": 35,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    141,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 12.5
+  },
+  "x_portal_nw": {
+   "camera_Fpp": [
+    -55.5,
+    7.4,
+    4.0
+   ],
+   "target_Fpp": [
+    -37.5,
+    7.4,
+    7.5
+   ],
+   "camera_local": [
+    -29.362476348876953,
+    47.70191192626953,
+    4.0
+   ],
+   "lens_mm": 35,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    321,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 12.4
+  },
+  "x_se_alcove": {
+   "camera_Fpp": [
+    51.5,
+    -4.5,
+    1.8
+   ],
+   "target_Fpp": [
+    37.5,
+    2.5,
+    2.4
+   ],
+   "camera_local": [
+    29.075021743774414,
+    -42.75950241088867,
+    1.7999999523162842
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    141,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 11.1
+  },
+  "x_nw_alcove": {
+   "camera_Fpp": [
+    -51.5,
+    4.5,
+    1.8
+   ],
+   "target_Fpp": [
+    -37.5,
+    -1.5,
+    2.4
+   ],
+   "camera_local": [
+    -29.074182510375977,
+    42.76112747192383,
+    1.7999999523162842
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    321,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 13.4
+  },
+  "x_ne_entrance": {
+   "camera_Fpp": [
+    0.0,
+    41.335,
+    1.6
+   ],
+   "target_Fpp": [
+    0.0,
+    17.335,
+    4.0
+   ],
+   "camera_local": [
+    31.92647361755371,
+    26.24915313720703,
+    1.600000023841858
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    50,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 10.5
+  },
+  "x_ne_portal_glazing": {
+   "camera_Fpp": [
+    -6.0,
+    27.335,
+    1.6
+   ],
+   "target_Fpp": [
+    0.0,
+    17.335,
+    2.6
+   ],
+   "camera_local": [
+    17.320980072021484,
+    22.007808685302734,
+    1.600000023841858
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    50,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 14.4
+  },
+  "x_roof_oblique": {
+   "camera_Fpp": [
+    -60,
+    -70,
+    45
+   ],
+   "target_Fpp": [
+    0,
+    0,
+    14
+   ],
+   "camera_local": [
+    -91.98837280273438,
+    2.0384068489074707,
+    45.0
+   ],
+   "lens_mm": 35,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.4,
+   "section": null,
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 9.6
+  },
+  "c_long_sw": {
+   "camera_Fpp": [
+    0,
+    -92.33500000000001,
+    1.5
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    1.5
+   ],
+   "camera_local": [
+    -71.3166732788086,
+    -58.6332893371582,
+    1.5
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "y_lt",
+    -16.2
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 12.5
+  },
+  "c_long_mid": {
+   "camera_Fpp": [
+    0,
+    -92.33500000000001,
+    1.5
+   ],
+   "target_Fpp": [
+    0,
+    -17.335,
+    1.5
+   ],
+   "camera_local": [
+    -71.3166732788086,
+    -58.6332893371582,
+    1.5
+   ],
+   "lens_mm": 30,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "y_lt",
+    -0.6
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 13.2
+  },
+  "c_cross_atrium": {
+   "camera_Fpp": [
+    57.5,
+    0,
+    3.8
+   ],
+   "target_Fpp": [
+    2.0,
+    0,
+    3.8
+   ],
+   "camera_local": [
+    36.34296798706055,
+    -44.55079650878906,
+    3.799999952316284
+   ],
+   "lens_mm": 40,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    141,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "x_gt",
+    2.0
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 32.9
+  },
+  "c_cross_rice": {
+   "camera_Fpp": [
+    40.0,
+    0,
+    3.8
+   ],
+   "target_Fpp": [
+    -20.0,
+    0,
+    3.8
+   ],
+   "camera_local": [
+    25.28219223022461,
+    -30.99161148071289,
+    3.799999952316284
+   ],
+   "lens_mm": 40,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    141,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "x_gt",
+    22.0
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 43.8
+  },
+  "c_stair_se": {
+   "camera_Fpp": [
+    26.0,
+    -25.0,
+    3.8
+   ],
+   "target_Fpp": [
+    26.0,
+    3.0,
+    3.8
+   ],
+   "camera_local": [
+    -2.8757622241973877,
+    -36.01963424682617,
+    3.799999952316284
+   ],
+   "lens_mm": 24,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "y_lt",
+    1.45
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    1000
+   ],
+   "seconds": 36.4
+  },
+  "p_1F": {
+   "camera_Fpp": [
+    0,
+    0,
+    80
+   ],
+   "target_Fpp": "plan (down, NE up)",
+   "camera_local": [
+    0.0004200935363769531,
+    0.000812530517578125,
+    80.0
+   ],
+   "lens_mm": null,
+   "ortho_scale": 80,
+   "sun_bearing_elev_deg": [
+    230,
+    65
+   ],
+   "exposure": -0.4,
+   "section": [
+    "z_gt",
+    1.4
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 30.6
+  },
+  "p_2F": {
+   "camera_Fpp": [
+    0,
+    0,
+    80
+   ],
+   "target_Fpp": "plan (down, NE up)",
+   "camera_local": [
+    0.0004200935363769531,
+    0.000812530517578125,
+    80.0
+   ],
+   "lens_mm": null,
+   "ortho_scale": 80,
+   "sun_bearing_elev_deg": [
+    230,
+    65
+   ],
+   "exposure": -0.4,
+   "section": [
+    "z_gt",
+    7.7
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 23.0
+  },
+  "p_3F": {
+   "camera_Fpp": [
+    0,
+    0,
+    80
+   ],
+   "target_Fpp": "plan (down, NE up)",
+   "camera_local": [
+    0.0004200935363769531,
+    0.000812530517578125,
+    80.0
+   ],
+   "lens_mm": null,
+   "ortho_scale": 80,
+   "sun_bearing_elev_deg": [
+    230,
+    65
+   ],
+   "exposure": -0.4,
+   "section": [
+    "z_gt",
+    12.2
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.6
+  },
+  "i_atrium_ne": {
+   "camera_Fpp": [
+    3.0,
+    -15.0,
+    1.6
+   ],
+   "target_Fpp": [
+    -1.0,
+    1.5,
+    2.6
+   ],
+   "camera_local": [
+    -9.689047813415527,
+    -11.84884262084961,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.5
+  },
+  "i_atrium_arch": {
+   "camera_Fpp": [
+    0.5,
+    -4.6,
+    1.6
+   ],
+   "target_Fpp": [
+    0.5,
+    -17.335,
+    5.2
+   ],
+   "camera_local": [
+    -3.2364752292633057,
+    -3.307661294937134,
+    1.600000023841858
+   ],
+   "lens_mm": 18,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 0.8,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.9
+  },
+  "i_atrium_gallery": {
+   "camera_Fpp": [
+    -6.4,
+    -0.8,
+    7.91
+   ],
+   "target_Fpp": [
+    5.0,
+    -12.0,
+    4.0
+   ],
+   "camera_local": [
+    -4.662562370300293,
+    4.4515886306762695,
+    7.909999847412109
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 17.2
+  },
+  "i_rice": {
+   "camera_Fpp": [
+    16.2,
+    -3.8,
+    1.6
+   ],
+   "target_Fpp": [
+    27.5,
+    -14.2,
+    1.4
+   ],
+   "camera_local": [
+    7.304519176483154,
+    -14.964176177978516,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 13.0
+  },
+  "i_cafe": {
+   "camera_Fpp": [
+    1.0,
+    -4.6,
+    1.6
+   ],
+   "target_Fpp": [
+    12.5,
+    -3.4,
+    1.5
+   ],
+   "camera_local": [
+    -2.9204530715942383,
+    -3.6950666904449463,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.9
+  },
+  "i_brown": {
+   "camera_Fpp": [
+    -2.0,
+    -7.0,
+    1.6
+   ],
+   "target_Fpp": [
+    7.42,
+    -8.5,
+    2.6
+   ],
+   "camera_local": [
+    -6.670282363891602,
+    -2.8946704864501953,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.8
+  },
+  "i_lobby": {
+   "camera_Fpp": [
+    0.0,
+    5.3,
+    1.6
+   ],
+   "target_Fpp": [
+    0.0,
+    16.0,
+    2.5
+   ],
+   "camera_local": [
+    4.093998908996582,
+    3.36639142036438,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.9
+  },
+  "i_lobby_axis": {
+   "camera_Fpp": [
+    0.0,
+    14.0,
+    1.6
+   ],
+   "target_Fpp": [
+    0.0,
+    -12.0,
+    2.5
+   ],
+   "camera_local": [
+    10.813647270202637,
+    8.891020774841309,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.2,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.5
+  },
+  "i_corridor_1F": {
+   "camera_Fpp": [
+    13.5,
+    0.0,
+    1.6
+   ],
+   "target_Fpp": [
+    36.0,
+    0.0,
+    1.4
+   ],
+   "camera_local": [
+    8.533018112182617,
+    -10.45913028717041,
+    1.600000023841858
+   ],
+   "lens_mm": 24,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.6,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.0
+  },
+  "i_corridor_2F": {
+   "camera_Fpp": [
+    -20.0,
+    0.0,
+    7.91
+   ],
+   "target_Fpp": [
+    18.0,
+    0.0,
+    7.6
+   ],
+   "camera_local": [
+    -12.640466690063477,
+    15.497024536132812,
+    7.909999847412109
+   ],
+   "lens_mm": 24,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.6,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.9
+  },
+  "i_corridor_3F": {
+   "camera_Fpp": [
+    -20.0,
+    0.0,
+    12.39
+   ],
+   "target_Fpp": [
+    30.0,
+    0.0,
+    12.0
+   ],
+   "camera_local": [
+    -12.640466690063477,
+    15.497024536132812,
+    12.390000343322754
+   ],
+   "lens_mm": 24,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.6,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 22.6
+  },
+  "i_rack_2F": {
+   "camera_Fpp": [
+    8.2,
+    4.8,
+    7.91
+   ],
+   "target_Fpp": [
+    13.5,
+    13.5,
+    7.4
+   ],
+   "camera_local": [
+    8.890575408935547,
+    -3.304563045501709,
+    7.909999847412109
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.5,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 12.7
+  },
+  "i_rice_band": {
+   "camera_Fpp": [
+    22.3,
+    -15.6,
+    1.6
+   ],
+   "target_Fpp": [
+    22.3,
+    -1.4,
+    2.7
+   ],
+   "camera_local": [
+    2.0459835529327393,
+    -27.183696746826172,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 15.1
+  },
+  "i_ne_vestibule": {
+   "camera_Fpp": [
+    -1.5,
+    10.5,
+    1.6
+   ],
+   "target_Fpp": [
+    5.8,
+    15.5,
+    2.2
+   ],
+   "camera_local": [
+    7.16227388381958,
+    7.830684661865234,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 35.1
+  },
+  "i_stair_1s04": {
+   "camera_Fpp": [
+    -5.5,
+    -4.5,
+    1.7
+   ],
+   "target_Fpp": [
+    0.0,
+    0.5,
+    0.6
+   ],
+   "camera_local": [
+    -6.951503753662109,
+    1.4047038555145264,
+    1.7000000476837158
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 18.0
+  },
+  "i_sw_vestibules": {
+   "camera_Fpp": [
+    0.0,
+    -6.0,
+    1.6
+   ],
+   "target_Fpp": [
+    0.0,
+    -17.335,
+    2.0
+   ],
+   "camera_local": [
+    -4.633820056915283,
+    -3.809276819229126,
+    1.600000023841858
+   ],
+   "lens_mm": 18,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 0.8,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.0
+  },
+  "m_ECE2019_BROWN": {
+   "camera_Fpp": [
+    -2.35,
+    -4.8,
+    1.5
+   ],
+   "target_Fpp": [
+    7.336,
+    -2.313,
+    2.65
+   ],
+   "camera_local": [
+    -5.192276477813721,
+    -1.2264540195465088,
+    1.5
+   ],
+   "lens_mm": 38.0,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    665
+   ],
+   "seconds": 15.9
+  },
+  "i_brown_r03": {
+   "camera_Fpp": [
+    -2.0,
+    -7.0,
+    1.6
+   ],
+   "target_Fpp": [
+    7.22,
+    -2.98,
+    2.85
+   ],
+   "camera_local": [
+    -6.670282363891602,
+    -2.8946704864501953,
+    1.600000023841858
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.0,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 14.8
+  },
+  "i_starbucks": {
+   "camera_Fpp": [
+    8.0,
+    5.0,
+    1.6
+   ],
+   "target_Fpp": [
+    13.5,
+    14.5,
+    1.5
+   ],
+   "camera_local": [
+    8.918641090393066,
+    -3.0225977897644043,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 14.8
+  },
+  "i_recess": {
+   "camera_Fpp": [
+    2.5,
+    -9.0,
+    1.6
+   ],
+   "target_Fpp": [
+    12.0,
+    -6.6,
+    1.5
+   ],
+   "camera_local": [
+    -5.3708295822143555,
+    -7.651348114013672,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.2,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 16.1
+  },
+  "i_passage": {
+   "camera_Fpp": [
+    6.0,
+    3.0,
+    1.6
+   ],
+   "target_Fpp": [
+    14.5,
+    6.0,
+    1.5
+   ],
+   "camera_local": [
+    6.109806060791016,
+    -2.743006467819214,
+    1.600000023841858
+   ],
+   "lens_mm": 22,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.4,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 19.7
+  },
+  "i_core_2F": {
+   "camera_Fpp": [
+    5.5,
+    -7.2,
+    7.91
+   ],
+   "target_Fpp": [
+    14.0,
+    -7.0,
+    7.6
+   ],
+   "camera_local": [
+    -2.0844244956970215,
+    -8.83275318145752,
+    7.909999847412109
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.2,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 22.6
+  },
+  "i_jog_3F": {
+   "camera_Fpp": [
+    3.0,
+    -0.3,
+    12.39
+   ],
+   "target_Fpp": [
+    12.5,
+    2.8,
+    12.2
+   ],
+   "camera_local": [
+    1.6648410558700562,
+    -2.5141236782073975,
+    12.390000343322754
+   ],
+   "lens_mm": 20,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": 1.6,
+   "section": null,
+   "samples": 24,
+   "res": [
+    1000,
+    620
+   ],
+   "seconds": 22.3
+  },
+  "c_core_stair": {
+   "camera_Fpp": [
+    9.4,
+    -25.0,
+    8.0
+   ],
+   "target_Fpp": [
+    9.4,
+    3.0,
+    8.0
+   ],
+   "camera_local": [
+    -13.367697715759277,
+    -23.157779693603516,
+    8.0
+   ],
+   "lens_mm": 35,
+   "ortho_scale": null,
+   "sun_bearing_elev_deg": [
+    230,
+    35
+   ],
+   "exposure": -0.2,
+   "section": [
+    "y_lt",
+    -2.8
+   ],
+   "samples": 16,
+   "res": [
+    1000,
+    1000
+   ],
+   "seconds": 45.3
+  }
+ }
+}

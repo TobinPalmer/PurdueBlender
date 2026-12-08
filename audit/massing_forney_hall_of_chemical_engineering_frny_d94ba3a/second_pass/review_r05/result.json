@@ -1,0 +1,239 @@
+{
+  "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "revision": "r05",
+  "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+  "asset_sha256": "e221562952c64b18eb1dc4804feffe7b8597e3b7c40d20f408d2422fa38db739",
+  "reviewer": "rev-w1-c (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T18:10:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/F01_vs_match_F01.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P02_vs_match_P02.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P03_vs_match_P03.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_glazing.jpg",
+        "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/coverage_matrix.md"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_close.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P03_vs_match_P03.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/F01_vs_match_F01.jpg"
+      ],
+      "deductions": []
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/D07_vs_roof.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/F01_vs_match_F01.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P02_vs_match_P02.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_close.jpg"
+      ],
+      "deductions": []
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P03_vs_match_P03.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/F01_vs_match_F01.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_close.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_glazing.jpg"
+      ],
+      "deductions": []
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/contact_official.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_close.jpg",
+        "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_glazing.jpg"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "scope_exclusions": [
+      "Basement level B (rooms B121, B137, B142 A-F): fully below grade, documented in interior_layout.md and excluded per brief 1.5 sp_render ground constraint."
+    ],
+    "criteria": {
+      "floor_levels_slabs": {
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_cutaway.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_plan.jpg"
+        ],
+        "deductions": []
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_plan.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior_2.jpg",
+          "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/interior_layout.md"
+        ],
+        "deductions": []
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I04_vs_int_atrium_up.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I05_vs_int_atrium.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I03_vs_int_lobby_display.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_auditorium.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior_2.jpg"
+        ],
+        "deductions": []
+      },
+      "materials_ceilings_lighting": {
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior_2.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_auditorium.jpg",
+          "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_glazing.jpg"
+        ],
+        "deductions": []
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_plan.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_cutaway.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_interior_2.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_auditorium.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I03_vs_int_lobby_display.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I04_vs_int_atrium_up.jpg",
+      "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/I05_vs_int_atrium.jpg"
+    ],
+    "reviewed_views": [
+      "cutaways: cut_x14, cut_x21, cut_y14, cut_y45",
+      "plans: plan_G, plan_F1, plan_F2, plan_F3",
+      "interior rooms (14 views): int_atrium, int_atrium_ne, int_atrium_up, int_i01_wall, int_auditorium, int_auditorium_i08, int_unitops, int_unitops_i06, int_lobby_display, int_corridor_sw, int_corridor_se, int_lab_add, int_room_sw, int_crescent_foyer"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/fresh_open_check.json",
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/F01_vs_match_F01.jpg",
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/P03_vs_match_P03.jpg",
+    "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/comparisons/D07_vs_roof.jpg",
+    "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/coverage_matrix.md",
+    "research/second_pass/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/research_report.md"
+  ],
+  "reviewed_views": [
+    "official 13-view contact sheet: r05/contact_official.jpg (north, south, east, west, northeast, northwest, southeast, southwest, roof, eye_north, eye_south, eye_east, eye_west)",
+    "exterior comparisons: F01_vs_match_F01.jpg, P03_vs_match_P03.jpg, D07_vs_roof.jpg",
+    "close-ups & glazing: r05/extra/contact_close.jpg (9 views), r05/extra/contact_glazing.jpg (4 views)",
+    "cutaways & plans: r05/extra/contact_cutaway.jpg (4 views), r05/extra/contact_plan.jpg (4 views)",
+    "interior: r05/extra/contact_interior.jpg (9 views), r05/extra/contact_interior_2.jpg (5 views), int_auditorium.jpg, and I03/I04/I05 photo comparisons"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking public-evidence limits documented in coverage_matrix.md: ~10-15% obscured exterior perimeter strips (1939 SE-wing NE end beyond corner, eastern 3 bays of head-block NW face, deep light-well notch return) and unobtainable public architectural floor plans (plausible bay-aligned estimates clearly labelled in interior_layout.md); Basement level B excluded per brief 1.5 sp_render ground constraint."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend SHA-256 e221562952c64b18eb1dc4804feffe7b8597e3b7c40d20f408d2422fa38db739 verified on disk (3,272,698 bytes, real .blend) matching r05/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": ">85% of exterior perimeter and all signature interior spaces backed by committed photographs (F01, F02, P01-P03, W01-W03, A425/A427, D07-D09, I01-I08), LiDAR, GIS, and Esri imagery."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "Every exterior and interior finding from r01-r04 is cleanly resolved in r05 with zero regressions (branching leafy ficus trees, bright adjacent atrium glazed room, seamless G140 front wall/screen, high-contrast full-width I03 title, detailed fume-hood & apparatus ChE labs, bronze NE F3 louver, warmed 2004 addition brick, deeply carved SW medallion relief, and insulated SE-deck process pipework)."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json (Blender 5.3.0) confirms clean fresh reopen of exact SHA e221562952c64b18eb1dc4804feffe7b8597e3b7c40d20f408d2422fa38db739 with 579 objects / 572 meshes and 0 material errors."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json confirms scene, collection, and AssetRoot present at identity."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r05/fresh_open_check.json reports linked_libraries: [], external_images: [], objects_without_material: []."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds X -70.733..18.535, Y 191.868..279.112, Z 0.0..27.505 match GIS 485/12 footprint + eave overhang and LiDAR roof/stack heights; z_min = 0.0."
+    }
+  },
+  "recommended_gallery_renders": [
+    {
+      "gallery_filename": "01_ext_south_hero.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/south.jpg"
+    },
+    {
+      "gallery_filename": "02_ext_sw_portal_closeup.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/close_sw_portal.jpg"
+    },
+    {
+      "gallery_filename": "03_ext_se_entrance_closeup.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/close_se_entrance.jpg"
+    },
+    {
+      "gallery_filename": "04_ext_northeast_crescent_oblique.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/northeast.jpg"
+    },
+    {
+      "gallery_filename": "05_ext_roof_aerial.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/roof.jpg"
+    },
+    {
+      "gallery_filename": "06_int_henson_atrium.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_atrium.jpg"
+    },
+    {
+      "gallery_filename": "07_int_henson_atrium_up.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_atrium_up.jpg"
+    },
+    {
+      "gallery_filename": "08_int_g140_dow_auditorium.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_auditorium_i08.jpg"
+    },
+    {
+      "gallery_filename": "09_int_g014_unit_ops_lab.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_unitops_i06.jpg"
+    },
+    {
+      "gallery_filename": "10_int_lobby_research_display.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/int_lobby_display.jpg"
+    },
+    {
+      "gallery_filename": "11_int_cutaways.jpg",
+      "source_path": "audit/massing_forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/r05/extra/contact_cutaway.jpg"
+    }
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "valid": true
+}

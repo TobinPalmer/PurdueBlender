@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:/Users/Tobin/Documents/Blender/PurdueMap/modular/buildings/materials_science_and_electrical_engineering_msee.blend",
+  "asset_sha256": "9f76c4bb66c841eea27c05ace21b4b9a52688695eb3fdc552e37243514e5a8f0",
+  "collection": "Asset_materials_science_and_electrical_engineering_msee",
+  "object_count": 691,
+  "mesh_objects": 690,
+  "bounds_min": [
+    -38.27004623413086,
+    -41.246822357177734,
+    -0.019999999552965164
+  ],
+  "bounds_max": [
+    38.2708854675293,
+    41.24844741821289,
+    19.68000030517578
+  ],
+  "size_m": [
+    76.54093170166016,
+    82.49526977539062,
+    19.700000762939453
+  ],
+  "blender": "5.3.0"
+}

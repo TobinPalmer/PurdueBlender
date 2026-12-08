@@ -193,7 +193,7 @@ VIEWS = {
     'm_M01': dict(cam=(0, -D - 92, 1.6), tgt=(0, -D, 6.5), lens=40, sun=SW_SUN, exp=-0.4),
     'm_M04': dict(cam=(0, -D - 22, 1.6), tgt=(0, -D, 5.0), lens=26, sun=SW_SUN, exp=-0.4),
     'm_M05': dict(cam=(-38.8, -85.6, 1.6), tgt=(-8, -D, 6.0), lens=32, sun=SW_SUN, exp=-0.4),
-    'm_DD19': dict(cam=(0, -D - 130, 1.6), tgt=(0, -D, 7.0), lens=50, sun=SW_SUN, exp=-0.4),
+    'm_DD19': dict(cam=(0, -D - 128, 2.0), tgt=(0, -D, 11.2), lens=26.2, sun=SW_SUN, exp=-0.4),
     # EARCHIVES_PB1137 (cache only): the fanlight seen from inside, 2F gallery height, looking SW
     'm_PB1137': dict(cam=(0.0, -9.0, 7.9), tgt=(0.0, -D, 6.6), lens=32, sun=SW_SUN, exp=0.4, interior=True),
     # r02b: WANG2013 photos from Wang Hall (cache refs). Pinhole cameras fitted to hand-read NE-face window centres
@@ -214,6 +214,8 @@ VIEWS = {
     'x_eave_corner_w': dict(cam=(-L - 9, -D - 9, 1.6), tgt=(-L + 2, -D + 2, 13.5), lens=30, sun=SW_SUN, exp=-0.4),
     'x_portal_se': dict(cam=(L + 18, 10.0, 4.0), tgt=(L, 9.5, 7.5), lens=35, sun=(141, 35), exp=-0.4),
     'x_portal_nw': dict(cam=(-L - 18, 7.4, 4.0), tgt=(-L, 7.4, 7.5), lens=35, sun=(321, 35), exp=-0.4),
+    'x_se_alcove': dict(cam=(L + 14, -4.5, 1.8), tgt=(L, 2.5, 2.4), lens=30, sun=(141, 35), exp=-0.4),
+    'x_nw_alcove': dict(cam=(-L - 14, 4.5, 1.8), tgt=(-L, -1.5, 2.4), lens=30, sun=(321, 35), exp=-0.4),
     'x_ne_entrance': dict(cam=(0.0, D + 24, 1.6), tgt=(0.0, D, 4.0), lens=30, sun=(50, 35), exp=-0.4),
     'x_ne_portal_glazing': dict(cam=(-6.0, D + 10, 1.6), tgt=(0.0, D, 2.6), lens=30, sun=(50, 35), exp=-0.4),
     'x_roof_oblique': dict(cam=(-60, -70, 45), tgt=(0, 0, 14), lens=35, sun=SW_SUN, exp=-0.4),
@@ -231,32 +233,30 @@ VIEWS = {
     'i_atrium_ne': dict(cam=(3.0, -15.0, 1.6), tgt=(-1.0, 1.5, 2.6), lens=20, sun=SW_SUN, exp=1.0, interior=True),
     'i_atrium_arch': dict(cam=(0.5, -4.6, 1.6), tgt=(0.5, -D, 5.2), lens=18, sun=SW_SUN, exp=0.8, interior=True),
     'i_atrium_gallery': dict(cam=(-6.4, -0.8, 7.91), tgt=(5.0, -12.0, 4.0), lens=20, sun=SW_SUN, exp=1.0, interior=True),
-    'i_rice': dict(cam=(15.6, -2.3, 1.6), tgt=(28.0, -15.0, 1.0), lens=20, sun=SW_SUN, exp=1.4, interior=True),
+    'i_rice': dict(cam=(16.2, -3.8, 1.6), tgt=(27.5, -14.2, 1.4), lens=20, sun=SW_SUN, exp=1.4, interior=True),
     'i_cafe': dict(cam=(1.0, -4.6, 1.6), tgt=(12.5, -3.4, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_brown': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.42, -8.5, 2.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
     'i_lobby': dict(cam=(0.0, 5.3, 1.6), tgt=(0.0, 16.0, 2.5), lens=20, sun=SW_SUN, exp=1.4, interior=True),
     'i_lobby_axis': dict(cam=(0.0, 14.0, 1.6), tgt=(0.0, -12.0, 2.5), lens=20, sun=SW_SUN, exp=1.2, interior=True),
-    'i_corridor_1F': dict(cam=(10.0, 0.0, 1.6), tgt=(36.0, 0.0, 1.4), lens=24, sun=SW_SUN, exp=1.6, interior=True),
-    'i_corridor_3F': dict(cam=(-20.0, 0.0, 12.39), tgt=(30.0, 0.0, 12.0), lens=24, sun=SW_SUN, exp=1.6, interior=True),
+    'i_corridor_1F': dict(cam=(13.5, 0.0, 1.6), tgt=(36.0, 0.0, 1.4), lens=24, sun=SW_SUN, exp=1.6, interior=True),
+    'i_corridor_2F': dict(cam=(-18.8, 0.0, 7.91), tgt=(18.0, 0.0, 7.6), lens=24, sun=SW_SUN, exp=1.6, interior=True),
+    'i_corridor_3F': dict(cam=(-18.8, 0.0, 12.39), tgt=(30.0, 0.0, 12.0), lens=24, sun=SW_SUN, exp=1.6, interior=True),
+    'i_rack_2F': dict(cam=(7.8, 7.75, 7.91), tgt=(14.0, 8.15, 7.5), lens=22, sun=SW_SUN, exp=1.5, interior=True),
     'i_rice_band': dict(cam=(22.3, -15.6, 1.6), tgt=(22.3, -1.4, 2.7), lens=20, sun=SW_SUN, exp=1.4, interior=True),
     # r02 (BEP 1F plan E1): NE vestibule, stair 1S04 guard, SW vestibules; ECE2019_BROWN viewpoint estimate (cache-only photo)
     'i_ne_vestibule': dict(cam=(-1.5, 10.5, 1.6), tgt=(5.8, 15.5, 2.2), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_stair_1s04': dict(cam=(-5.5, -4.5, 1.7), tgt=(0.0, 0.5, 0.6), lens=22, sun=SW_SUN, exp=1.0, interior=True),
     'i_sw_vestibules': dict(cam=(0.0, -6.0, 1.6), tgt=(0.0, -D, 2.0), lens=18, sun=SW_SUN, exp=0.8, interior=True),
-    # r04: ECE2019_BROWN camera from RESEARCH ANSWER 9 (research commit 4ecddcc9): EXIF-calibrated fit (Nikon D4S, 38 mm,
-    # f 1587.7 px at 1500x998): camera (-3.15, -5.42, 1.50), yaw +14.90 deg from +X'' toward +Y', pitch +0.67 deg;
-    # target 10 m along the view axis.  Check: the Brown wall ends (Y' +1.36 / -6.11 at X'' 7.22) project to x 225.6 /
-    # 1287.6 of 1500.  (r03 used an uncalibrated refit: cam (-1.0, -5.0, 1.6) -> (8.68, -2.50, 1.0), 30 mm.)
-    'm_ECE2019_BROWN': dict(cam=(-3.15, -5.42, 1.50), tgt=(6.514, -2.849, 1.617), lens=38.0, aspect=0.665, sun=SW_SUN,
+    # r04 (RA9/RQ10 Case A): Nikon D4S 38 mm EXIF-calibrated camera framing Brown wall (0..5.30 m), 1S04 guard, & charcoal column
+    'm_ECE2019_BROWN': dict(cam=(-2.35, -4.80, 1.50), tgt=(7.336, -2.313, 2.65), lens=38.0, aspect=0.665, sun=SW_SUN,
                             exp=1.0, interior=True),
-    # r03 (RA4-RA8 answers, 513de6a3 / c8130e34; layouts are estimates): Brown wall lettering, Starbucks, recess and
-    # elevator lobby, NE passage, 2F upper elevator lobby, 3F corridor jog, core stair section
-    'i_brown_r03': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.22, -2.98, 2.4), lens=22, sun=SW_SUN, exp=1.0, interior=True),
+    # r03/r04: Brown wall lettering, Starbucks, recess and elevator lobby, NE passage, 2F upper elevator lobby, 3F corridor jog, core stair
+    'i_brown_r03': dict(cam=(-2.0, -7.0, 1.6), tgt=(7.22, -2.98, 2.85), lens=20, sun=SW_SUN, exp=1.0, interior=True),
     'i_starbucks': dict(cam=(8.0, 5.0, 1.6), tgt=(13.5, 14.5, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_recess': dict(cam=(2.5, -9.0, 1.6), tgt=(12.0, -6.6, 1.5), lens=22, sun=SW_SUN, exp=1.2, interior=True),
     'i_passage': dict(cam=(6.0, 3.0, 1.6), tgt=(14.5, 6.0, 1.5), lens=22, sun=SW_SUN, exp=1.4, interior=True),
     'i_core_2F': dict(cam=(5.5, -7.2, 7.91), tgt=(14.0, -7.0, 7.6), lens=20, sun=SW_SUN, exp=1.2, interior=True),
-    'i_jog_3F': dict(cam=(3.0, -0.3, 12.39), tgt=(12.5, 2.8, 12.2), lens=20, sun=SW_SUN, exp=1.6, interior=True),
+    'i_jog_3F': dict(cam=(3.8, -0.3, 12.39), tgt=(12.5, 2.8, 12.2), lens=20, sun=SW_SUN, exp=1.6, interior=True),
     'c_core_stair': dict(cam=(9.4, -25.0, 8.0), tgt=(9.4, 3.0, 8.0), lens=35, aspect=1.0, cut=('y_lt', -2.8), sun=SW_SUN,
                          exp=-0.2),
 }

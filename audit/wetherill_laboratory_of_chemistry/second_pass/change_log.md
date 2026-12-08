@@ -3,6 +3,51 @@
 Base asset (first pass, graded 8.3): SHA-256 `e94d053c69ce3ca462e0bbee0f44f8c395c39e880964c72c9b8425ef847790c7`
 (exact copy `cache/wetherill_laboratory_of_chemistry/assets/base_e94d053c69ce.blend`; recoverable from git history).
 
+## r04 (2026-12-08, built & rendered in Blender 5.3.0 OPTIX)
+
+- **Asset SHA-256:** `744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8`
+  (15,390,506 bytes = 14.68 MiB, compressed; 208 objects, 191 meshes, 130 procedural materials,
+  0 linked libraries, 0 external images, 0 objects without material; bounds `(-39.325, -38.047, -0.620)..(39.453, 31.785, 22.300)`).
+- **Builder:** frozen `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass_r04.py` (0 static check problems, `dry_run.py` OK).
+- **Fresh-open check:** `r04/fresh_open_check.json` & `r04/renders/inspection.json` (PASS; exact SHA match `744115ff56a9`).
+- **Package:** `r04/renders/` (13 official views at 1100 px / 24 spp), `r04/extra/` (38 extra interior, detail, glazing, matched, and cutaway views incl. `int_library`), `r04/comparisons/` (18 side-by-side comparison sheets).
+
+### What changed from r03 (resolving `review_r03` finding `WTHR-R03-01` + polish)
+
+- **Deleted orphaned first-pass Floor-5 lab/fume-hood objects (`WTHR-R03-01`):** added `WTHR_LabBaseCabinet_F5`, `WTHR_LabBenchTop_F5`, `WTHR_FumeHoodBody_F5`, `WTHR_FumeHoodSash_F5`, `WTHR_FumeHoodSill_F5`, and `WTHR_FumeHoodMullion_F5` to `DELETE_PREFIXES` (`p7_cleanup_main.py`, 238 first-pass objects deleted vs 232 in r03) and hardened `Builder.flush()` (`p2_materials_mesh.py`) to delete/unlink any existing base mesh object when an accumulator has `not acc.f`. Verified zero stale base meshes and zero floating objects inside both West and East light courts across `top_roof.jpg`, `cmp_roof_aerial.jpg`, `cmp_plan_f5.jpg`, and `cut_long_y-6.jpg`.
+- **Caffeine-molecule globe glow polish (`p2_materials_mesh.py`):** calibrated `sculpt_cyan`, `sculpt_green`, and `sculpt_coral` emission strength (`0.76–0.78`) with saturated pure hues for AgX `+2.0 EV` interior exposure so the globes glow vivid electric sky-cyan, emerald-green, and coral-pink matching `leighty_commons_1.jpg` (`cmp_commons.jpg`).
+
+## r03 (2026-12-08, built & rendered in Blender 5.3.0 OPTIX)
+
+- **Asset SHA-256:** `40429da9215ca44d4c379af4f6403aaf4ce31e87d21979efa5f72f47531a4c0c`
+  (15,419,812 bytes = 14.71 MiB, compressed; 214 objects, 197 meshes, 428,450+ faces, 130 materials,
+  0 linked libraries, 0 external images, 0 objects without material; bounds `(-39.325, -38.047, -0.620)..(39.453, 31.785, 22.300)`).
+- **Builder:** frozen `modular/buildings/build_wetherill_laboratory_of_chemistry_second_pass_r03.py` (assembled cleanly from `tools/builder_src/` via `assemble_builder.py r03`, 0 static check problems, `dry_run.py` OK).
+- **Fresh-open check:** `r03/fresh_open_check.json` (PASS; matches `40429da9215c`).
+- **Package:** `r03/renders/` (13 official views at 1100 px / 24 spp + `inspection.json` + `render_settings.json`), `r03/extra/` (38 extra interior, detail, glazing, matched, and cutaway views incl. `int_library` + `render_meta_extra.json`), `r03/comparisons/` (18 side-by-side sheets including `cmp_plan_f1`..`cmp_plan_f5`, `cmp_roof_aerial`, `cmp_portico`, `cmp_commons`, `cmp_southeast`, `cmp_southwest`, `cmp_far_south`, `cmp_north_service`, `cmp_northwest`, `cmp_northeast`, and 4 `before_after_*` r02 vs r03 sheets).
+
+### What changed from r02 (addressing every finding in `review_r02`)
+
+- **Exterior — Roof & Silhouette (`WTHR-EXT-01`):** Slimmed and lowered all rooftop exhaust ducts (`top 18.12..18.42 m`, width `0.65..0.85 m`, depth `0.48..0.62 m`) and added branched silver-white galvanized collector spurs matching `aerial_esri_z20_plain.jpg` so ducts never loom as a continuous grey wall behind the `18.05 m` hipped tile ridge (`south.png`, `southeast.png`, `m_far_south.jpg`), leaving only the discrete silver exhaust stack clusters and penthouses rising cleanly above the skyline. Split the central `WTHR 200` roof deck into its real two-tone aerial pattern (dark charcoal south third over Balcony 300 + bright white north two-thirds + drains & seam flashing) and added light-well roof detail.
+- **Exterior — Materials, Windows, Portico & Surrounds (`WTHR-EXT-02`):**
+  - Deepened terracotta hipped roof tile to weathered crimson-terracotta with strong fluted barrel-tile rib relief (`mat_tile`).
+  - Enriched facade brick with multi-scale variegated dark crimson-red kiln variation and warmer buff mortar (`mat_brick`), and added subtle Indiana limestone ashlar joints on `lime`.
+  - Removed the oversized bright-white AC filler panel in `win66` (`p3a_facade_kit.py`), replacing it with a compact recessed dark-charcoal sash-mounted AC unit with dark accordion side fillers strictly at AC height (`det_portico.jpg`, `glz_east.jpg`).
+  - Tallened and darkened South wing Row D grade-level openings (`ROW_D_SW = (0.32, 2.12)`, `panel_dark`) to match `front_full_1600.jpg`.
+  - Upgraded the Brown connector stub (`p3b_faces.py`) with fluted limestone piers, 4 closely-spaced vertical aluminum mullions per bay, dark reflective spandrel glass bands, and a stepped limestone cornice matching `southeast_andrew_2019_crop.jpg`.
+  - Sculpted volumetric multi-layered limestone bas-relief plaques inside moulded frames for all 5 south portico panels AND incised the 5 discipline labels (`ANALYTICAL`, `INORGANIC`, `GENERAL`, `ORGANIC`, `PHYSICAL`) per `front_pavilion_crop.jpg`.
+  - Upgraded south entrance stairs to double-bar white tubular handrails (top + intermediate rail) and 8-ribbed octagonal bronze lantern cages; enriched East `1S02` (`CHEMISTRY`) and West `1S05`/`1S06` surrounds with moulded architraves, stone console brackets, and ribbed lantern cages.
+  - Synced `audit/.../coverage_matrix.md` with the 46-source verified `research/.../coverage_matrix.md` (direct coverage of all 17 East columns via `pbuildings:1411, 1412` and NE north face via `pbuildings:1403`).
+- **Interior — Per-Floor CAD Layouts (`WTHR-INT-01`):**
+  - Rebuilt **Floor 5** (`wthr_floorplan_5.jpg`) as an open structural column-grid attic mechanical/storage floor (`~6.3 m` column grid, attic AHUs & overhead supply trunks) with ONLY the real CAD rooms: TA offices `501-505` + south corridor `599A`, Library Storage `506/596A`, Swihart/Safety `560` & Wolinsky `561/562`, north rooms `537/535/527`, west `565`, east `516/513` (perimeter walls clipped cleanly under the sloped tile roof).
+  - Rebuilt **Floor 3** (`wthr_floorplan_3.jpg`) and **Floor 4** (`wthr_floorplan_4.jpg`): removed the nonexistent north perimeter corridor and NE east corridor north of the middle corridor; extended middle corridors `3H02`/`499C` east to the Brown connector; modeled full-depth Biology/research suites (`316/317`, `327` split cleanly around stair `S6`, `333/345`, `357/358`; `415/417`, `419/423`, `427`, `428/430/440`, `450/454`, `465`, `413`), and fitted `WTHR 320` as a classroom.
+  - Refined **Floor 2** (`wthr_floorplan_2.jpg`) so north corridor `2H03` terminates at `x = 17.9` (preserving NE block `216/217` Biology/Tasker), middle corridor `2H02` runs east to Brown, and `214` ITaP / `225-227` Business Office are fitted as offices.
+  - Refined **Floor 1** (`wthr_floorplan_1.jpg`): removed the nonexistent north corridor so `127` Store Room and `141A` Shop span full depth, fitted `114` ITaP and `116/117` offices, and rebuilt SE stair **S7 (`1S02`)** with a true at-grade east terrazzo entrance landing (`x = 36.6..38.023, FFL -0.60`) and straight 18-riser CAD flight rising west to Floor 2.
+- **Interior — Signature Spaces, Ceilings & Lighting (`WTHR-INT-02`):**
+  - **Caffeine-molecule sculpture (`cmp_commons.jpg`):** thickened all bond rods radially (`2.45x`, matte-black `sculpt_black`), turned ring carbon hubs (`C2/C4/C5/C6/C8`) and methyl carbons into bold matte-black spheres, added 3D tetrahedral methyl-hydrogen branches with glowing electric-cyan globes, and calibrated cyan/emerald-green/coral-pink globe emission for vivid AgX color saturation matching `leighty_commons_1.jpg`.
+  - **Lobby & Leighty Commons (`int_lobby.jpg`, `cmp_commons.jpg`, `int_2h01_east.jpg`):** deepened `marble_dark` to rich mahogany-burgundy with 3D Object-mapped veining (eliminating sloped balustrade UV stretching); replaced corrugated study screen with smooth semi-frosted translucent glass + slim chrome clamps; added smooth white plaster coffer field; warmed `2H01` strip lights (removing blue-grey ceiling cast) and upgraded the 4 charging booths with tapered oak-capped acoustic wings and bolstered cushions.
+  - **WTHR 200, WTHR 104/172/160, Mellon Library & Labs:** brightened WTHR 200 under-balcony soffits (`plaster_warm` + 24 recessed warm LED downlights + front cove strip + vertical oak wall ribs/sconces + stage wash + contoured armchair seating); added 2×2 ft suspended acoustic T-bar ceiling grids (`mat_ceiling_grid`), contoured lecture seats in WTHR 104/172/160, warmer Mellon Library globe lighting, and lab side-wall detail (dark vinyl baseboard, steel utility raceway, dry-erase whiteboards, glassware drying pegboards, safety placards, and detailed benchtop instruments).
+
 ## r02 (2026-12-08, built 05:09Z; renders finished in a second session)
 
 - **Asset SHA-256:** `6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af`

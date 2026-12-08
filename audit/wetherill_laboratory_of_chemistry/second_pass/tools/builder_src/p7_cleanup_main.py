@@ -10,6 +10,10 @@ DELETE_PREFIXES = (
     'WTHR_StonePilaster', 'WTHR_PilasterBase', 'WTHR_PilasterCapital', 'WTHR_MainEntry_',
     'WTHR_Chemistry', 'WTHR_EngravedName_', 'WTHR_CopperCornice', 'WTHR_CorniceMolding', 'WTHR_RoofDeck',
     'WTHR_Rooftop',   # first-pass air handlers, louvers, lids and fan cowls: no LiDAR/aerial support (C7, p5b)
+    # first-pass Floor-5 lab benches/fume hoods (r04 WTHR-R03-01): Floor 5 is an open CAD column-grid attic
+    # with 0 wet-lab rooms, so these 6 base objects must be deleted rather than left floating in the light courts.
+    'WTHR_LabBaseCabinet_F5', 'WTHR_LabBenchTop_F5',
+    'WTHR_FumeHoodBody_F5', 'WTHR_FumeHoodSash_F5', 'WTHR_FumeHoodSill_F5', 'WTHR_FumeHoodMullion_F5',
 )
 # first-pass objects that are handled without a Builder accumulator (moved, re-placed or relabelled)
 HANDLED_SUBSTR = ('Rooftop', 'Molecular', 'CafeLabel', 'CubbyNumber', 'DisplayTitle', 'DisplaySubtitle',

@@ -140,7 +140,20 @@ def court_walls(B):
     for (nm, x0, y0, x1, y1, zr, floors) in COURTS:
         zbot = COURT_WALL_Z0[nm]
         zc = zr - 0.35
-        flat_box(rf, x0, y0, x1, y1, zc, zr, 'roof_white' if nm == 'H' else 'gravel', 'ceiling')  # aerial: white hall roof
+        if nm == 'H':
+            # Aerial_esri_z20_plain shows a distinct tonal split on WTHR 200's roof: dark charcoal membrane
+            # over the south third (Balcony 300 zone, y -17.0..-10.2) and bright white membrane north of it.
+            flat_box(rf, x0, y0, x1, -10.2, zc, zr, 'roof_dark_h', 'ceiling')
+            flat_box(rf, x0, -10.2, x1, y1, zc, zr, 'roof_white', 'ceiling')
+            rf.box(x0, -10.28, zr, x1, -10.12, zr + 0.06, 'galv')              # seam flashing strip
+            for dx in (-6.0, 0.0, 6.0):
+                rf.cyl(dx, -13.5, zr, zr + 0.06, 0.22, 'iron', 10)             # roof drains
+                rf.cyl(dx, -2.5, zr, zr + 0.06, 0.22, 'iron', 10)
+        else:
+            flat_box(rf, x0, y0, x1, y1, zc, zr, 'gravel', 'ceiling')
+            # perimeter gravel-stop flashing and court roof drain/walkway pads seen in aerial_esri_z20_plain
+            rf.box(x0 + 0.8, y0 + 0.8, zr, x1 - 0.8, y0 + 1.5, zr + 0.04, 'concrete')
+            rf.cyl((x0 + x1) / 2.0, (y0 + y1) / 2.0, zr, zr + 0.05, 0.20, 'iron', 10)
         faces = [(Face('y', y0, 1, 'C%s_S' % nm), x0, x1, True), (Face('y', y1, -1, 'C%s_N' % nm), x0, x1, True),
                  (Face('x', x0, 1, 'C%s_W' % nm), y0, y1, False), (Face('x', x1, -1, 'C%s_E' % nm), y0, y1, False)]
         for (f, a, b, ext) in faces:

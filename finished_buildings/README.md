@@ -81,3 +81,6 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Hobart and Russell Creighton Hall of Animal Sciences (CRTN, 270 S. Russell St.) | `massing_creighton_hall_of_animal_sciences_crtn_a88d450` | `revision_r02` | 8 |
 | Sigma Chi Fraternity (Delta Delta Chapter, 202 Littleton St.) | `massing_sigma_chi_fid828` | `revision_r03` | 8 |
 | Frederick L. Hovde Hall of Administration (HOVD) | `hovde_hall` | `r03` | 11 |
+| R. B. Wetherill Laboratory of Chemistry (WTHR) | `wetherill_laboratory_of_chemistry` | `r04` | 11 |
+| Forney Hall of Chemical Engineering (FRNY) | `massing_forney_hall_of_chemical_engineering_frny_d94ba3a` | `r05` | 11 |
+| Materials Science and Electrical Engineering (MSEE) | `materials_science_and_electrical_engineering_msee` | `r05` | 11 |

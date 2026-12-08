@@ -1,0 +1,11 @@
+{
+ "revision": "r04",
+ "asset_path": "modular/buildings/massing_forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+ "asset_sha256": "870356a3f346f34e60b303415079c3517133882a07fe042b0d2b58bb469e3961",
+ "size_bytes": 3193494,
+ "base_asset_sha256": "0d0d7fcd447e02a223dcb2a8644dd774cc8abda419ed5f7e8cbb069239712b26",
+ "builder": "modular/buildings/second_pass/build_massing_forney_hall_of_chemical_engineering_frny_d94ba3a_second_pass_r04.py",
+ "builder_sha256": "572b04a100b59fa3a2ca0ae28efa34053ca568bce1c2606a5e6f2e24e91c756c",
+ "built_at": "2026-12-08T17:41:58+00:00",
+ "fresh_open_check_status": "ok"
+}

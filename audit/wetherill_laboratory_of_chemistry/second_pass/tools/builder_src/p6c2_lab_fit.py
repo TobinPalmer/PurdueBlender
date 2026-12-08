@@ -132,6 +132,34 @@ def fit_room(R, A):
         blk = [(p - 0.35, q + 0.35) for (p, q) in R.doors(fc)]
         for (s, t) in free_iv(a, b, blk):
             wall_bench(R, fc, s, t, cab, top, fit)
+    # Lab wall architectural trim & fixtures on side walls (prevents bare blank walls in int_lab_n3/w3):
+    # dark vinyl cove base, wall service raceway, dry-erase whiteboard + drying pegboard + safety sign
+    for idx_s, sd in enumerate(('u0', 'u1')):
+        fc = R.face(sd)
+        a, b = R.side_range(0.15, R.V - 0.15)
+        blk = [(p - 0.15, q + 0.15) for (p, q) in R.doors(fc)]
+        for (s, t) in free_iv(a, b, blk):
+            if t - s < 0.4:
+                continue
+            fc.box(fit, s, t, 0.0, 0.015, zf, zf + 0.10, 'base_dark')
+            if sd not in sides:
+                fc.box(fit, s, t, 0.0, 0.03, zf + 1.12, zf + 1.18, 'steel')          # lab utility/gas raceway
+                if t - s >= 2.2:
+                    um = (s + t) / 2.0
+                    if idx_s == 0:
+                        # Framed dry-erase whiteboard + marker tray
+                        fc.box(fit, um - 0.95, um + 0.95, 0.0, 0.028, zf + 1.24, zf + 2.28, 'steel')
+                        fc.box(fit, um - 0.91, um + 0.91, 0.022, 0.032, zf + 1.28, zf + 2.24, 'label_white')
+                        fc.box(fit, um - 0.95, um + 0.95, 0.0, 0.08, zf + 1.22, zf + 1.25, 'steel')
+                    else:
+                        # Glassware drying pegboard + chemical safety placard + wall cabinet
+                        fc.box(fit, um - 0.65, um + 0.25, 0.0, 0.035, zf + 1.26, zf + 2.06, 'phenolic')
+                        for px in range(4):
+                            for pz in range(3):
+                                fc.box(fit, um - 0.56 + px * 0.22, um - 0.52 + px * 0.22, 0.035, 0.11,
+                                       zf + 1.38 + pz * 0.24, zf + 1.41 + pz * 0.24, 'label_white')
+                        fc.box(fit, um + 0.40, um + 0.85, 0.0, 0.025, zf + 1.45, zf + 1.95, 'accent_green')
+                        fc.box(fit, um + 0.45, um + 0.80, 0.022, 0.030, zf + 1.62, zf + 1.88, 'label_white')
     if not R.win and R.v0 >= 1.5:
         fr = R.face('front')
         blk = [(p - 0.35, q + 0.35) for (p, q) in R.doors(fr)]

@@ -13,7 +13,7 @@ MATDEF['instrument'] = lambda n: mat_plain(n, (0.78, 0.76, 0.70), 0.45)
 MATDEF['instrument_dark'] = lambda n: mat_plain(n, (0.12, 0.13, 0.14), 0.4)
 MATDEF['amber'] = lambda n: mat_plain(n, (0.35, 0.14, 0.03), 0.15)
 MATDEF['reagent'] = lambda n: mat_plain(n, (0.80, 0.82, 0.84), 0.2)
-MATDEF['strip_light'] = lambda n: mat_emit(n, (1.0, 0.97, 0.92), 2.5)
+MATDEF['strip_light'] = lambda n: mat_emit(n, (1.0, 0.93, 0.83), 3.2)
 MATDEF['desk'] = lambda n: mat_plain(n, (0.52, 0.40, 0.27), 0.5, noise=0.06)
 MATDEF['stool'] = lambda n: mat_plain(n, (0.06, 0.06, 0.07), 0.6)
 MATDEF['carton'] = lambda n: mat_plain(n, (0.45, 0.33, 0.20), 0.85, noise=0.1)
@@ -214,10 +214,16 @@ def island(F, zf, wc, sa, sb, cab, top, fit, stools_lr, seed):
         while s < se - 0.6:
             k = (k * 37 + 11) % 1000
             if k % 4 == 0:
-                w = 0.35 + (k % 3) * 0.1
-                F.box(fit, wc + g * 0.25, wc + g * 0.62, s, s + w, zf + 0.90, zf + 1.12 + (k % 5) * 0.06,
-                      ('instrument', 'instrument_dark')[k % 2])
-                s += w + 0.3
+                # Detailed benchtop analytical instrument: stepped chassis, recessed dark LCD display & keypad
+                w = 0.36 + (k % 3) * 0.10
+                ih = 0.22 + (k % 4) * 0.06
+                wa, wb = sorted((wc + g * 0.24, wc + g * 0.62))
+                F.box(fit, wa, wb, s, s + w, zf + 0.90, zf + 0.90 + ih, ('instrument', 'instrument_dark')[k % 2])
+                F.box(fit, wa + 0.02, wb - 0.02, s + 0.03, s + w - 0.03, zf + 0.90 + ih, zf + 0.90 + ih + 0.04, 'steel')
+                face_w = wb if g > 0 else wa
+                F.box(fit, face_w - 0.015, face_w + 0.015, s + 0.05, s + w * 0.58, zf + 0.90 + ih * 0.42,
+                      zf + 0.90 + ih * 0.86, 'display')
+                s += w + 0.32
             elif k % 4 == 1:
                 for j in range(2 + k % 3):
                     q = F.P(wc + g * 0.1, s + j * 0.09)

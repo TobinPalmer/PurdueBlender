@@ -82,7 +82,7 @@ def face_south_wings(B):
     fs.rect(-37.457, -36.607, BB[1], CORN0, 'lime')
     for c in S_W_COLS:
         ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
-        wing_column(fs, c, 1.6, S_W_NAMES.get(c), ac, 'panel', ROW_D_SW)
+        wing_column(fs, c, 1.6, S_W_NAMES.get(c), ac, 'panel_dark', ROW_D_SW)
     build_face(B, fs)
     f = Face('y', -28.26, -1, 'S_E')
     fs = FaceSpec(f, 13.834, 38.473)
@@ -90,7 +90,7 @@ def face_south_wings(B):
     fs.rect(38.473 - 0.5, 38.473, BB[1], CORN0, 'lime')
     for c in S_E_COLS:
         ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
-        wing_column(fs, c, 1.6, S_E_NAMES.get(c), ac, 'panel', ROW_D_SW)
+        wing_column(fs, c, 1.6, S_E_NAMES.get(c), ac, 'panel_dark', ROW_D_SW)
     build_face(B, fs)
 
 
@@ -134,21 +134,35 @@ def west_door(B, fs, c):
     z0, z1 = FFL[1], FFL[1] + 2.30
     fs.op(c - hw, c + hw, z0, z1, 'door', 'lime', leaves=2, transom=0.0, mat='panel_grey')
     fs.rect(c - hw - 0.26, c + hw + 0.26, ZB, DB[0], 'lime')
-    fs.box(c - hw - 0.26, c - hw, 0.0, 0.10, z0, z1 + 0.24, 'lime')            # jambs
-    fs.box(c + hw, c + hw + 0.26, 0.0, 0.10, z0, z1 + 0.24, 'lime')
-    fs.box(c - hw, c + hw, 0.0, 0.10, z1, z1 + 0.24, 'lime')                    # head
-    fs.box(c - hw - 0.36, c + hw + 0.36, 0.0, 0.20, z1 + 0.24, z1 + 0.38, 'lime')   # cornice
+    fs.box(c - hw - 0.26, c - hw, 0.0, 0.11, z0, z1 + 0.24, 'lime')            # jambs
+    fs.box(c + hw, c + hw + 0.26, 0.0, 0.11, z0, z1 + 0.24, 'lime')
+    fs.box(c - hw - 0.26, c - hw - 0.19, 0.11, 0.145, z0, z1 + 0.24, 'lime_carved')   # moulded outer architrave
+    fs.box(c + hw + 0.19, c + hw + 0.26, 0.11, 0.145, z0, z1 + 0.24, 'lime_carved')
+    fs.box(c - hw, c + hw, 0.0, 0.11, z1, z1 + 0.24, 'lime')                    # head
+    fs.box(c - hw - 0.26, c + hw + 0.26, 0.11, 0.145, z1 + 0.18, z1 + 0.24, 'lime_carved')
+    # console brackets supporting the flat cornice hood
+    for sg in (-1, 1):
+        bu = c + sg * (hw + 0.15)
+        fs.box(bu - 0.07, bu + 0.07, 0.11, 0.25, z1 + 0.02, z1 + 0.24, 'lime_carved')
+    fs.box(c - hw - 0.36, c + hw + 0.36, 0.0, 0.26, z1 + 0.24, z1 + 0.36, 'lime')   # cornice
+    fs.box(c - hw - 0.40, c + hw + 0.40, 0.0, 0.30, z1 + 0.36, z1 + 0.42, 'lime')   # cornice cap
     fs.box(c - hw - 0.30, c + hw + 0.30, 0.0, 0.60, ZB, z0 + 0.02, 'lime')         # sill / landing
     f = fs.face
     lp = B('WTHR2_Lamp_Posts')
     za = 2.60                                       # bracket arm from the D-belt fascia
     lp.beam(f.p(c, 0.0, za), f.p(c, 0.42, za), 0.05, 0.05, 'lamp_green')
+    lp.beam(f.p(c, 0.0, za - 0.22), f.p(c, 0.30, za), 0.03, 0.03, 'lamp_green')
     q = f.p(c, 0.40, 0.0)
     zb = za - 0.10
     lp.cyl(q[0], q[1], zb, za, 0.015, 'lamp_green', 6, True)
-    lp.cyl(q[0], q[1], zb - 0.10, zb, 0.13, 'lamp_green', 8, True, 0.05)
-    lp.cyl(q[0], q[1], zb - 0.50, zb - 0.10, 0.10, 'lamp_glass', 8, True, 0.12)
-    lp.cyl(q[0], q[1], zb - 0.58, zb - 0.50, 0.05, 'lamp_green', 8, True, 0.10)
+    lp.cyl(q[0], q[1], zb - 0.10, zb, 0.14, 'lamp_green', 8, True, 0.05)
+    lp.cyl(q[0], q[1], zb - 0.50, zb - 0.10, 0.095, 'lamp_glass', 8, True, 0.115)
+    for k in range(4):
+        ang = math.pi * k / 2.0 + math.pi / 4.0
+        dx, dy = math.cos(ang), math.sin(ang)
+        lp.beam((q[0] + 0.105 * dx, q[1] + 0.105 * dy, zb - 0.50),
+                (q[0] + 0.125 * dx, q[1] + 0.125 * dy, zb - 0.10), 0.014, 0.014, 'lamp_green')
+    lp.cyl(q[0], q[1], zb - 0.58, zb - 0.50, 0.05, 'lamp_green', 8, True, 0.105)
     lp.sphere(q[0], q[1], zb - 0.61, 0.03, 'lamp_green', 6, 3)
 
 
@@ -354,27 +368,39 @@ def east_door(B, fs, c):
     z0, z1 = FFL[1], FFL[1] + 2.15
     fs.op(c - hw, c + hw, z0, z1, 'door', 'lime', leaves=2, transom=0.0, mat='door_dark', glass_frac=0.55)
     fs.rect(c - s, c + s, ZB, DB[0], 'lime')
-    fs.box(c - s, c - hw, 0.0, 0.10, z0, z1 + 0.12, 'lime')                  # jambs
-    fs.box(c + hw, c + s, 0.0, 0.10, z0, z1 + 0.12, 'lime')
-    fs.box(c - s, c - s + 0.06, 0.10, 0.13, z0, z1 + 0.12, 'lime')           # jamb mouldings
-    fs.box(c + s - 0.06, c + s, 0.10, 0.13, z0, z1 + 0.12, 'lime')
-    fs.box(c - hw, c + hw, 0.0, 0.10, z1, z1 + 0.12, 'lime')                 # architrave
-    fs.box(c - s, c + s, 0.0, 0.08, z1 + 0.12, z1 + 0.38, 'lime')            # frieze
-    fs.text('CHEMISTRY', c, z1 + 0.25, 0.08, 0.15, 'serif', 'incised', 1.1)
-    fs.box(c - s, c + s, 0.0, 0.30, z1 + 0.38, z1 + 0.50, 'lime')            # cornice hood
-    fs.box(c - s - 0.03, c + s + 0.03, 0.0, 0.34, z1 + 0.50, z1 + 0.55, 'lime')   # hood cap
+    fs.box(c - s, c - hw, 0.0, 0.12, z0, z1 + 0.12, 'lime')                  # jambs
+    fs.box(c + hw, c + s, 0.0, 0.12, z0, z1 + 0.12, 'lime')
+    fs.box(c - s, c - s + 0.07, 0.12, 0.16, z0, z1 + 0.12, 'lime_carved')    # stepped jamb mouldings
+    fs.box(c + s - 0.07, c + s, 0.12, 0.16, z0, z1 + 0.12, 'lime_carved')
+    fs.box(c - hw, c + hw, 0.0, 0.12, z1, z1 + 0.12, 'lime')                 # architrave
+    fs.box(c - s, c + s, 0.12, 0.155, z1 + 0.07, z1 + 0.12, 'lime_carved')   # architrave cap
+    fs.box(c - s, c + s, 0.0, 0.10, z1 + 0.12, z1 + 0.38, 'lime')            # frieze
+    fs.text('CHEMISTRY', c, z1 + 0.25, 0.10, 0.15, 'serif', 'incised', 1.1)
+    # carved stone console brackets flanking the CHEMISTRY frieze under the projecting hood
+    for sg in (-1, 1):
+        bu = c + sg * (s - 0.08)
+        fs.box(bu - 0.07, bu + 0.07, 0.10, 0.28, z1 + 0.06, z1 + 0.38, 'lime_carved')
+        fs.box(bu - 0.055, bu + 0.055, 0.28, 0.33, z1 + 0.18, z1 + 0.38, 'lime_carved')
+    fs.box(c - s - 0.05, c + s + 0.05, 0.0, 0.34, z1 + 0.38, z1 + 0.49, 'lime')       # cornice hood
+    fs.box(c - s - 0.10, c + s + 0.10, 0.0, 0.40, z1 + 0.49, z1 + 0.56, 'lime')       # hood cap
     fs.box(c - hw - 0.30, c + hw + 0.30, 0.0, 0.60, ZB, z0 + 0.02, 'lime')   # landing slab
     f = fs.face
     lp = B('WTHR2_Lamp_Posts')
     for sg in (-1, 1):
-        u = c + sg * (hw + 0.12)
+        u = c + sg * (hw + 0.13)
         zb = z1 - 0.25
-        lp.beam(f.p(u, 0.10, zb + 0.12), f.p(u, 0.32, zb + 0.12), 0.04, 0.04, 'lamp_green')
-        q = f.p(u, 0.32, 0.0)
-        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.05, 'lamp_green', 8, True, 0.08)
-        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.08, 'lamp_glass', 8, True, 0.10)
-        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.08, 0.11, 'lamp_green', 8, True, 0.05)
-        lp.sphere(q[0], q[1], zb + 0.11, 0.03, 'lamp_green', 6, 3)
+        lp.beam(f.p(u, 0.12, zb + 0.12), f.p(u, 0.34, zb + 0.12), 0.04, 0.04, 'lamp_green')
+        lp.beam(f.p(u, 0.12, zb - 0.10), f.p(u, 0.28, zb + 0.12), 0.025, 0.025, 'lamp_green')
+        q = f.p(u, 0.34, 0.0)
+        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.05, 'lamp_green', 8, True, 0.085)
+        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.075, 'lamp_glass', 8, True, 0.095)
+        for k in range(4):
+            ang = math.pi * k / 2.0 + math.pi / 4.0
+            dx, dy = math.cos(ang), math.sin(ang)
+            lp.beam((q[0] + 0.085 * dx, q[1] + 0.085 * dy, zb - 0.40),
+                    (q[0] + 0.105 * dx, q[1] + 0.105 * dy, zb - 0.02), 0.012, 0.012, 'lamp_green')
+        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.09, 0.115, 'lamp_green', 8, True, 0.045)
+        lp.sphere(q[0], q[1], zb + 0.12, 0.03, 'lamp_green', 6, 3)
 
 
 def breezeway_door(B, fs, c):
@@ -433,21 +459,46 @@ def face_east(B):
             multipane(B, face, u0, u1, z0, z1, 3, 2)
         elif kind == 'panel':
             panel_infill(B, face, u0, u1, z0, z1)
-    # connector to Brown (modern limestone + dark glazing): only the bridge abutment over the open 1st-floor
-    # breezeway is modelled (r02 C6, streetview_northeast_connection_2017: the bridge rests on piers several
-    # metres east, outside the asset); edge beam at the soffit, glazed bays on floors 2-4
+    # connector to Brown (modern limestone + finely mullioned dark curtain-wall glazing, matching
+    # southeast_andrew_2019_crop): fluted limestone piers, closely-spaced vertical aluminum mullions,
+    # dark reflective spandrel glass bands, and stepped limestone cornice over the open 1st-floor breezeway.
     c = B('WTHR2_Connector_Stub')
-    c.box(38.473, 4.10, STUB_Z0 + 0.15, 39.30, 20.31, 13.9, 'lime')
-    c.box(38.473, 4.0, STUB_Z0, 39.40, 20.41, STUB_Z0 + 0.15, 'lime')
+    c.box(38.473, 4.10, STUB_Z0 + 0.18, 39.30, 20.31, 13.85, 'lime')
+    c.box(38.473, 3.98, STUB_Z0, 39.42, 20.43, STUB_Z0 + 0.18, 'lime')          # stepped soffit fascia
+    c.box(38.473, 4.02, STUB_Z0 + 0.18, 39.38, 20.39, STUB_Z0 + 0.32, 'lime')
+    # fluted vertical limestone piers flanking the curtain-wall bays along east face
+    for k in range(7):
+        yp = 4.35 + k * 2.60
+        c.box(39.26, yp - 0.28, STUB_Z0 + 0.32, 39.38, yp + 0.28, 13.85, 'lime')
+        for fl in (-0.14, 0.0, 0.14):
+            c.box(39.38, yp + fl - 0.035, STUB_Z0 + 0.45, 39.41, yp + fl + 0.035, 13.72, 'lime_carved')
+    # finely divided curtain-wall bays on east face (4 narrow vertical lites per bay, crisp aluminum mullions)
     for k in range(6):
-        y = 5.0 + k * 2.6
-        for (za, zb) in ((3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
-            c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
-        for zm in (4.5, 8.5, 12.1):
-            c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
-        c.box(39.31, y + 0.62, 3.0, 39.33, y + 0.68, 13.2, 'frame')
-    c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
-    c.box(38.65, 4.09, 3.0, 39.2, 4.10, 13.4, 'panel_dark')
+        y0, y1 = 4.63 + k * 2.60, 6.67 + k * 2.60
+        c.box(39.29, y0, 2.85, 39.31, y1, 13.55, 'panel_dark')
+        # spandrel bands at floor slabs
+        for (sa, sb) in ((5.95, 6.95), (9.95, 10.95)):
+            c.box(39.31, y0, sa, 39.34, y1, sb, 'panel_grey')
+            c.box(39.34, y0, sa - 0.025, 39.365, y1, sa + 0.025, 'steel')
+            c.box(39.34, y0, sb - 0.025, 39.365, y1, sb + 0.025, 'steel')
+        # perimeter frame & intermediate transoms
+        for zm in (2.85, 4.45, 8.45, 12.25, 13.55):
+            c.box(39.31, y0, zm - 0.028, 39.36, y1, zm + 0.028, 'steel')
+        # 4 closely-spaced vertical aluminum mullions per bay
+        for j in range(5):
+            ym = y0 + (y1 - y0) * j / 4.0
+            c.box(39.31, ym - 0.026, 2.85, 39.365, ym + 0.026, 13.55, 'steel')
+    # stepped cornice & parapet coping at roof of connector stub
+    c.box(38.473, 3.96, 13.85, 39.44, 20.45, 14.02, 'lime')
+    c.box(38.473, 3.92, 14.02, 39.48, 20.49, 14.16, 'lime')
+    # south & north return faces of connector stub: finely mullioned vertical glass bay matching southeast photo
+    for yr, sgn in ((4.09, -1), (20.32, 1)):
+        ya, yb = sorted((yr, yr + sgn * 0.04))
+        c.box(38.62, ya, 2.85, 39.24, yb, 13.55, 'panel_dark')
+        for zm in (2.85, 5.95, 6.95, 9.95, 10.95, 13.55):
+            c.box(38.60, ya - 0.015, zm - 0.028, 39.26, yb + 0.015, zm + 0.028, 'steel')
+        for xm in (38.62, 38.82, 39.03, 39.24):
+            c.box(xm - 0.022, ya - 0.015, 2.85, xm + 0.022, yb + 0.015, 13.55, 'steel')
 
 
 def plinth_and_belts(B):
