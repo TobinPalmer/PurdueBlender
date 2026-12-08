@@ -337,15 +337,20 @@ def render_int(out_dir: str, samples: int, only: set[str] | None):
     rdir = os.path.join(out_dir, "renders_interior")
     os.makedirs(rdir, exist_ok=True)
     views = [
-        ("int_f1_octagonal_lobby.png",  to_local(3.85, -8.80, 1.75),  to_local(3.85, 0.50, 4.20),   22.0),
-        ("int_f1_rotunda_gallery.png",  to_local(5.60, -4.40, 1.70),  to_local(11.40, -10.10, 2.05),22.0),
-        ("int_f1_multipurpose_hall.png",to_local(9.00, 1.50, 2.10),   to_local(13.80, 10.20, 2.60), 22.0),
-        ("int_f1_formal_lounge.png",    to_local(-2.20, -12.00, 1.65),to_local(-9.00, -7.80, 1.55), 22.0),
-        ("int_f1_restroom.png",         to_local(-5.40, 8.85, 1.60),  to_local(-3.20, 12.20, 1.35), 22.0),
-        ("int_f2_mezzanine_balcony.png",to_local(3.85, -8.20, 6.10),  to_local(3.85, 1.00, 6.20),   22.0),
-        ("int_f2_rotunda_reading.png",  to_local(7.60, -6.20, 6.10),  to_local(11.60, -10.20, 5.95),22.0),
-        ("int_f2_bcc_library.png",      to_local(-2.20, -6.00, 6.15), to_local(-11.80, -10.40, 5.75),22.0),
-        ("int_f2_computer_lab.png",     to_local(-7.00, 12.20, 6.15), to_local(-13.20, 4.50, 5.55), 22.0),
+        ("int_f1_octagonal_lobby.png",      to_local(3.85, -8.80, 1.75),   to_local(3.85, 0.50, 4.20),    22.0),
+        ("int_f1_rotunda_gallery.png",      to_local(5.60, -4.40, 1.70),   to_local(11.40, -10.10, 2.05), 22.0),
+        ("int_f1_multipurpose_hall.png",    to_local(9.00, 1.50, 2.10),    to_local(13.80, 10.20, 2.60),  22.0),
+        ("int_f1_formal_lounge.png",        to_local(-2.20, -12.00, 1.65), to_local(-9.00, -7.80, 1.55),  22.0),
+        ("int_f1_restroom.png",             to_local(-5.40, 8.85, 1.60),   to_local(-3.20, 12.20, 1.35),  22.0),
+        ("int_f1_nw_rehearsal_studio.png",  to_local(-14.80, 1.60, 1.80),  to_local(-9.80, 9.80, 1.55),   22.0),
+        ("int_f1_central_west_gallery.png", to_local(-0.80, 0.20, 1.70),   to_local(-5.60, 5.40, 1.55),   22.0),
+        ("int_f1_west_stairwell.png",       to_local(-13.80, -4.90, 1.65), to_local(-16.50, -3.20, 2.10), 20.0),
+        ("int_f2_mezzanine_balcony.png",    to_local(3.85, -8.20, 6.10),   to_local(3.85, 1.00, 6.20),    22.0),
+        ("int_f2_mezzanine_study.png",      to_local(0.30, 0.60, 6.10),    to_local(-4.20, 5.20, 5.50),   22.0),
+        ("int_f2_rotunda_reading.png",      to_local(7.60, -6.20, 6.10),   to_local(11.60, -10.20, 5.95), 22.0),
+        ("int_f2_bcc_library.png",          to_local(-2.20, -6.00, 6.15),  to_local(-11.80, -10.40, 5.75),22.0),
+        ("int_f2_computer_lab.png",         to_local(-7.00, 12.20, 6.15),  to_local(-13.20, 4.50, 5.55),  22.0),
+        ("int_f2_west_stair_top.png",       to_local(-13.80, -2.10, 6.00), to_local(-16.40, -4.40, 4.80), 20.0),
     ]
     for fn, loc, tgt, lens in views:
         if only and fn not in only:

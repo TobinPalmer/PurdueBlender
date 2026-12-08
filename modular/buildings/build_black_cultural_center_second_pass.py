@@ -365,106 +365,73 @@ def _pack_rgba(name: str, w: int, h: int, buf: bytearray, rough: float = 0.45,
     return m
 
 
+def _pack_png(name: str, rel_path: str, rough: float = 0.45, emission: float = 0.0, spec: float = 0.22):
+    bimg = bpy.data.images.load(os.path.abspath(rel_path))
+    bimg.name = f"{name}_Tex"
+    bimg.pack()
+    m, nt, bsdf = _new_mat(name)
+    bsdf.inputs["Roughness"].default_value = rough
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bimg
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["UV"], tex.inputs["Vector"])
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    if emission > 0.0:
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = emission
+    return m
+
+
 def _create_packed_graphics():
     # 1. Iconic Zaire/Congo African Interlocking Diamond/Octagon Patterned Brick Tapestry (sv_2026-04_east_russell_mid.jpg!)
-    # Tile represents 1.72m wide x 1.26m tall (8 bricks wide x 18 courses tall)
+    # Tile represents 1.72m wide x 1.26m tall (8 bricks wide x 18 courses tall), deepened for neutral physical daylight!
     W, H = 512, 384
-    c = Canvas(W, H, (92, 84, 76, 255))  # Warm grey mortar background
+    c = Canvas(W, H, (68, 60, 52, 255))  # Muted warm dark mortar background
     cols_n, rows_n = 8, 18
     bw, rh = W / cols_n, H / rows_n
-    # Diamond / octagon lattice mask matching real BCC Russell St & 2F frieze dark-charcoal & warm-tan accent bricks!
     for r in range(rows_n):
         off = 0.5 if (r % 2 == 1) else 0.0
         for col in range(-1, cols_n + 1):
             bx = (col + off) * bw
             by = r * rh
-            # Repeating geometric African diamond-lozenge pattern across 8x9 cell period
             u = ((col + off) % 4.0) - 2.0
             v = ((r % 9) - 4.0) * 0.48
             d = abs(u) + abs(v)
             if 1.15 <= d <= 1.78:
-                # Dark manganese-charcoal accent brick course forming bold diamond weave!
-                shade = 38 + ((r * 13 + col * 7) % 14)
-                col_b = (shade, shade - 4, shade - 6, 255)
+                shade = 30 + ((r * 13 + col * 7) % 14)
+                col_b = (shade, shade - 3, shade - 5, 255)
             elif 0.55 <= d < 1.15 and (r % 9 in (3, 4, 5)) and abs(u) < 0.7:
-                # Subtle warm ochre-buff center diamond eye
-                col_b = (158, 122, 84, 255)
+                col_b = (128, 96, 62, 255)
             else:
-                # Rich deep Purdue terracotta-red field brick w/ natural kiln variation (harmonized w/ BCC_Brick_Red!)
-                v0 = (r * 19 + col * 31) % 22
-                col_b = (122 + v0, 56 + v0 // 2, 36 + v0 // 3, 255)
+                v0 = (r * 19 + col * 31) % 24
+                col_b = (92 + v0, 41 + v0 // 2, 26 + v0 // 3, 255)
             c.rect(int(bx) + 2, int(by) + 2, int(bx + bw) - 2, int(by + rh) - 2, col_b)
-    _pack_rgba("BCC_Brick_Pattern", W, H, c.buf, rough=0.88, triplanar_scale=(1.0 / 1.72, 1.0 / 1.26), bump_strength=0.38, spec=0.14)
+    _pack_rgba("BCC_Brick_Pattern", W, H, c.buf, rough=0.90, triplanar_scale=(1.0 / 1.72, 1.0 / 1.26), bump_strength=0.40, spec=0.12)
 
-    # 2. Carved Cast-Stone African Lattice Relief Medallion (4x South Keyhole + 3x North Portal, ext_visit_indiana.jpg!)
-    c = Canvas(256, 256, (194, 178, 146, 255))
-    c.frame(6, 6, 250, 250, 12, (162, 144, 114, 255))
-    c.frame(22, 22, 234, 234, 6, (214, 200, 168, 255))
-    # Carved Adinkra-inspired windmill & diamond relief grooves
+    # 2. Carved Cast-Stone African Lattice Relief Medallion (warm golden-ochre Indiana limestone tone!)
+    c = Canvas(256, 256, (172, 152, 114, 255))
+    c.frame(6, 6, 250, 250, 12, (136, 118, 84, 255))
+    c.frame(22, 22, 234, 234, 6, (192, 174, 134, 255))
     for d in range(28, 110, 18):
-        c.circle(128, 128, d, (148, 132, 102, 255), ring_w=5)
-    c.rect(120, 28, 136, 228, (148, 132, 102, 255))
-    c.rect(28, 120, 228, 136, (148, 132, 102, 255))
+        c.circle(128, 128, d, (124, 106, 74, 255), ring_w=5)
+    c.rect(120, 28, 136, 228, (124, 106, 74, 255))
+    c.rect(28, 120, 228, 136, (124, 106, 74, 255))
     for ox, oy in ((72, 72), (184, 72), (72, 184), (184, 184)):
-        c.circle(ox, oy, 22, (162, 145, 114, 255), ring_w=6)
-    c.circle(128, 128, 20, (218, 204, 172, 255))
-    _pack_rgba("BCC_Medallion_Carved", 256, 256, c.buf, rough=0.78, bump_strength=0.45, spec=0.18)
+        c.circle(ox, oy, 22, (138, 120, 86, 255), ring_w=6)
+    c.circle(128, 128, 20, (196, 178, 138, 255))
+    _pack_rgba("BCC_Medallion_Carved", 256, 256, c.buf, rough=0.82, bump_strength=0.45, spec=0.16)
 
-    # 3. Vertical SE Rotunda Hanging Banners (Purdue Gold/Black 50th & Cultural Arts, ext_visit_indiana.jpg!)
-    c = Canvas(256, 512, (24, 24, 28, 255))
-    c.rect(0, 0, 256, 120, (206, 162, 54, 255))
-    c.text_center(128, 56, "BCC", 8, (20, 20, 24, 255))
-    c.rect(18, 136, 238, 354, (238, 186, 62, 255))
-    # African shield & drum geometric emblem
-    c.circle(128, 245, 76, (34, 28, 24, 255))
-    c.circle(128, 245, 58, (182, 54, 34, 255))
-    c.circle(128, 245, 32, (238, 198, 86, 255))
-    c.rect(122, 168, 134, 322, (24, 24, 28, 255))
-    c.text_center(128, 402, "BLACK CULTURAL", 2, (240, 224, 178, 255))
-    c.text_center(128, 434, "CENTER", 3, (240, 224, 178, 255))
-    c.text_center(128, 476, "PURDUE", 3, (206, 162, 54, 255))
-    _pack_rgba("BCC_Banner_Gold", 256, 512, c.buf, rough=0.74)
-
-    c = Canvas(256, 512, (24, 26, 30, 255))
-    c.rect(0, 0, 256, 112, (86, 152, 54, 255))
-    c.text_center(128, 54, "ARTS", 7, (244, 242, 234, 255))
-    c.rect(18, 130, 238, 356, (236, 230, 214, 255))
-    for i, col in enumerate(((196, 56, 38, 255), (226, 168, 44, 255), (42, 128, 72, 255))):
-        c.rect(34 + i * 64, 154, 86 + i * 64, 336, col)
-    c.circle(128, 244, 52, (24, 24, 28, 255))
-    c.circle(128, 244, 28, (236, 196, 78, 255))
-    c.text_center(128, 404, "PERFORMING", 2, (240, 234, 214, 255))
-    c.text_center(128, 436, "ENSEMBLES", 2, (240, 234, 214, 255))
-    c.text_center(128, 476, "PURDUE", 3, (206, 162, 54, 255))
-    _pack_rgba("BCC_Banner_Art", 256, 512, c.buf, rough=0.74)
-
-    # 4. North Core Bronze Architectural Sign ('BLACK CULTURAL CENTER', sv_2026-04_ne_russell_north.jpg!)
-    c = Canvas(512, 96, (108, 52, 36, 255))
-    c.rect(10, 14, 502, 82, (36, 28, 24, 255))
-    c.frame(14, 18, 498, 78, 3, (194, 164, 96, 255))
-    c.text_center(256, 48, "BLACK CULTURAL CENTER", 3, (236, 224, 186, 255))
-    _pack_rgba("BCC_Sign_North", 512, 96, c.buf, rough=0.36)
-
-    # 5. SE Rotunda Gallery Header ('A JOURNEY THROUGH BLACK EXCELLENCE', int_rotunda_exhibition_gallery.jpg!)
-    c = Canvas(640, 160, (34, 36, 38, 255))
-    c.text_center(320, 56, "A JOURNEY THROUGH BLACK EXCELLENCE", 3, (244, 244, 242, 255))
-    c.text_center(320, 108, "THE BLACK CULTURAL CENTER: 50 YEAR RETROSPECTIVE", 2, (214, 194, 146, 255))
-    _pack_rgba("BCC_Gallery_Header", 640, 160, c.buf, rough=0.58)
-
-    # 6. SE Rotunda Golden-Ochre Heritage Mural (int_rotunda_exhibition_gallery.jpg!)
-    c = Canvas(512, 384, (204, 146, 34, 255))
-    c.rect(0, 0, 512, 64, (176, 118, 24, 255))
-    c.rect(0, 310, 512, 384, (148, 140, 128, 255))  # Iconic stone-block base display!
-    for i in range(9):
-        cx = 44 + i * 54
-        c.circle(cx, 126 + (i % 3) * 14, 22, (148, 92, 18, 255))
-        c.rect(cx - 18, 152 + (i % 3) * 14, cx + 18, 288, (158, 102, 20, 255))
-    c.rect(52, 82, 154, 190, (238, 206, 118, 255))
-    c.rect(198, 66, 326, 232, (238, 206, 118, 255))
-    c.rect(354, 88, 464, 204, (238, 206, 118, 255))
-    c.text_center(262, 92, "1969 - THE DAWN", 2, (46, 34, 18, 255))
-    c.text_center(262, 134, "BLACK CULTURAL CENTER", 2, (46, 34, 18, 255))
-    _pack_rgba("BCC_Gallery_Mural", 512, 384, c.buf, rough=0.55)
+    # 3-6 & 8: High-resolution anti-aliased TrueType PNGs loaded & 100% packed inside .blend!
+    tex_dir = os.path.join("audit", "black_cultural_center", "second_pass", "textures")
+    _pack_png("BCC_Banner_Gold", os.path.join(tex_dir, "BCC_Banner_Gold.png"), rough=0.74)
+    _pack_png("BCC_Banner_Art", os.path.join(tex_dir, "BCC_Banner_Art.png"), rough=0.74)
+    _pack_png("BCC_Sign_North", os.path.join(tex_dir, "BCC_Sign_North.png"), rough=0.36)
+    _pack_png("BCC_Gallery_Header", os.path.join(tex_dir, "BCC_Gallery_Header.png"), rough=0.56)
+    _pack_png("BCC_Gallery_Mural", os.path.join(tex_dir, "BCC_Gallery_Mural.png"), rough=0.52)
+    _pack_png("BCC_IT_Screen", os.path.join(tex_dir, "BCC_IT_Screen.png"), rough=0.18, emission=1.10)
+    _pack_png("BCC_ADA_Restroom", os.path.join(tex_dir, "BCC_ADA_Restroom.png"), rough=0.34)
 
     # 7. Vibrant African Kente Textile & Black Diaspora Exhibition Artwork!
     c = Canvas(384, 256, (28, 24, 22, 255))
@@ -485,38 +452,13 @@ def _create_packed_graphics():
         c.rect(sx - 16, 258 - sh, sx + 16, 248, (26, 22, 24, 255))
     _pack_rgba("BCC_Artwork_Diaspora", 384, 256, c.buf, rough=0.45)
 
-    # 8. Room 204 Computer Lab Dark-UI Purdue ITaP Screen & Blue ADA Restroom Sign
-    c = Canvas(320, 200, (18, 24, 34, 255))
-    c.rect(0, 0, 320, 26, (12, 16, 22, 255))
-    c.rect(8, 5, 132, 21, (207, 185, 145, 255))
-    c.text_center(74, 13, "BCC LAB 204", 1, (18, 20, 24, 255))
-    c.rect(14, 36, 196, 182, (30, 40, 54, 255))
-    for y in range(48, 170, 16):
-        c.rect(24, y, 102 + (y * 27) % 78, y + 7, (112, 182, 226, 255))
-    c.rect(210, 36, 306, 104, (40, 52, 70, 255))
-    c.rect(210, 114, 306, 182, (36, 56, 50, 255))
-    _pack_rgba("BCC_IT_Screen", 320, 200, c.buf, rough=0.18, emission=1.10)
-
-    c = Canvas(256, 320, (24, 92, 168, 255))
-    c.frame(12, 12, 244, 308, 6, (242, 244, 248, 255))
-    wht = (244, 246, 250, 255)
-    c.circle(118, 66, 16, wht)
-    c.rect(112, 86, 128, 152, wht)
-    c.rect(112, 112, 166, 126, wht)
-    c.rect(112, 140, 174, 156, wht)
-    c.rect(158, 140, 174, 204, wht)
-    c.rect(158, 192, 188, 206, wht)
-    c.circle(116, 174, 44, wht, ring_w=12)
-    c.text_center(128, 250, "RESTROOM", 3, wht)
-    _pack_rgba("BCC_ADA_Restroom", 256, 320, c.buf, rough=0.34)
-
 
 def build_materials():
-    # Warm Golden-Cream Indiana Limestone Ashlar (neutral-daylight calibrated to ext_visit_indiana.jpg!)
+    # Warm Golden-Ochre Indiana Limestone Ashlar (neutral-daylight calibrated to ext_visit_indiana.jpg & sv_2026-04_se_rotunda_corner.jpg!)
     m, nt, bsdf = _new_mat("BCC_Limestone_Ashlar")
-    bsdf.inputs["Roughness"].default_value = 0.78
+    bsdf.inputs["Roughness"].default_value = 0.84
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.22
+        bsdf.inputs["Specular IOR Level"].default_value = 0.16
     hv, _ = _triplanar_hv(nt, 1.0, 1.0)
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
@@ -525,23 +467,24 @@ def build_materials():
     br.inputs["Row Height"].default_value = 0.34
     br.inputs["Mortar Size"].default_value = 0.008
     br.inputs["Mortar Smooth"].default_value = 0.18
-    br.inputs["Color1"].default_value = (0.64, 0.55, 0.36, 1.0)
-    br.inputs["Color2"].default_value = (0.55, 0.47, 0.30, 1.0)
-    br.inputs["Mortar"].default_value = (0.36, 0.30, 0.20, 1.0)
+    br.inputs["Color1"].default_value = (0.48, 0.38, 0.21, 1.0)
+    br.inputs["Color2"].default_value = (0.40, 0.31, 0.16, 1.0)
+    br.inputs["Mortar"].default_value = (0.24, 0.19, 0.10, 1.0)
     nt.links.new(hv, br.inputs["Vector"])
     nt.links.new(br.outputs["Color"], bsdf.inputs["Base Color"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.26; bp.inputs["Distance"].default_value = 0.008
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.28; bp.inputs["Distance"].default_value = 0.008
     nt.links.new(br.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
 
-    # Smooth Carved Indiana Limestone Trim (water tables, copings, banner corbels, portal springers!)
-    _make_simple_pbr("BCC_Limestone_Trim", (0.65, 0.56, 0.38), (0.56, 0.48, 0.32), rough=0.76, noise_scale=14.0, bump_strength=0.06, spec=0.22)
+    # Smooth Carved Indiana Limestone Trim & Dark Limestone Groove Shadow
+    _make_simple_pbr("BCC_Limestone_Trim", (0.50, 0.40, 0.22), (0.42, 0.33, 0.17), rough=0.82, noise_scale=14.0, bump_strength=0.06, spec=0.16)
+    _make_simple_pbr("BCC_Limestone_Groove", (0.25, 0.20, 0.12), (0.20, 0.16, 0.09), rough=0.90, noise_scale=18.0, bump_strength=0.04, spec=0.10)
 
-    # Rich Variegated Purdue Red-Brown Running-Bond Brick (harmonized 1:1 w/ BCC_Brick_Pattern & ext_visit_indiana.jpg!)
+    # Rich Deep Variegated Purdue Red-Brown Running-Bond Brick (neutral-daylight calibrated, harmonized w/ BCC_Brick_Pattern!)
     m, nt, bsdf = _new_mat("BCC_Brick_Red")
-    bsdf.inputs["Roughness"].default_value = 0.88
+    bsdf.inputs["Roughness"].default_value = 0.90
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.14
+        bsdf.inputs["Specular IOR Level"].default_value = 0.12
     hv, _ = _triplanar_hv(nt, 1.0, 1.0)
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
@@ -549,9 +492,9 @@ def build_materials():
     br.inputs["Brick Width"].default_value = 0.215
     br.inputs["Row Height"].default_value = 0.070
     br.inputs["Mortar Size"].default_value = 0.006
-    br.inputs["Color1"].default_value = (0.24, 0.058, 0.030, 1.0)
-    br.inputs["Color2"].default_value = (0.17, 0.040, 0.020, 1.0)
-    br.inputs["Mortar"].default_value = (0.10, 0.086, 0.072, 1.0)
+    br.inputs["Color1"].default_value = (0.145, 0.036, 0.019, 1.0)
+    br.inputs["Color2"].default_value = (0.088, 0.022, 0.012, 1.0)
+    br.inputs["Mortar"].default_value = (0.068, 0.058, 0.048, 1.0)
     nt.links.new(hv, br.inputs["Vector"])
     nt.links.new(br.outputs["Color"], bsdf.inputs["Base Color"])
     bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.42; bp.inputs["Distance"].default_value = 0.010
@@ -627,8 +570,9 @@ def build_materials():
     _make_simple_pbr("BCC_Leather_Cognac", (0.28, 0.12, 0.05), (0.22, 0.09, 0.035), rough=0.42, noise_scale=22.0, bump_strength=0.04)
     _make_simple_pbr("BCC_Fabric_Charcoal", (0.11, 0.11, 0.12), (0.08, 0.08, 0.09), rough=0.88, noise_scale=38.0, bump_strength=0.06)
     _make_simple_pbr("BCC_Fabric_Burgundy", (0.26, 0.045, 0.055), (0.19, 0.032, 0.040), rough=0.86, noise_scale=34.0, bump_strength=0.06)
-    _make_simple_pbr("BCC_Foliage_Green", (0.055, 0.145, 0.035), (0.030, 0.085, 0.018), rough=0.76, noise_scale=24.0, bump_strength=0.10)
-    _make_simple_pbr("BCC_Foliage_Coleus", (0.19, 0.042, 0.052), (0.11, 0.026, 0.032), rough=0.74, noise_scale=28.0, bump_strength=0.10)
+    _make_simple_pbr("BCC_Foliage_Green", (0.036, 0.105, 0.022), (0.018, 0.062, 0.012), rough=0.80, noise_scale=24.0, bump_strength=0.12)
+    _make_simple_pbr("BCC_Foliage_Coleus", (0.135, 0.022, 0.030), (0.078, 0.014, 0.018), rough=0.78, noise_scale=28.0, bump_strength=0.12)
+    _make_simple_pbr("BCC_Flower_White", (0.78, 0.74, 0.64), (0.68, 0.64, 0.52), rough=0.72, noise_scale=30.0, bump_strength=0.06)
     _make_simple_pbr("BCC_Soil", (0.08, 0.055, 0.035), (0.05, 0.035, 0.02), rough=0.95, noise_scale=30.0, bump_strength=0.18)
     _make_simple_pbr("BCC_Terracotta_Pot", (0.36, 0.14, 0.07), (0.28, 0.10, 0.05), rough=0.76, noise_scale=18.0, bump_strength=0.08)
 
@@ -782,6 +726,19 @@ class UVBuilder:
             self.bm.verts.new(to_local(u1, v1, z1_bot)), self.bm.verts.new(to_local(u0, v1, z1_bot)),
             self.bm.verts.new(to_local(u0, v0, z0_top)), self.bm.verts.new(to_local(u1, v0, z0_top)),
             self.bm.verts.new(to_local(u1, v1, z1_top)), self.bm.verts.new(to_local(u0, v1, z1_top)),
+        ]
+        for idx in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5)):
+            f = self.bm.faces.new([vs[k] for k in idx])
+            f.material_index = mi
+
+    def add_sloped_prism_u(self, u0: float, z0_bot: float, z0_top: float,
+                           u1: float, z1_bot: float, z1_top: float, v0: float, v1: float, mat_name: str):
+        mi = self.midx(mat_name)
+        vs = [
+            self.bm.verts.new(to_local(u0, v0, z0_bot)), self.bm.verts.new(to_local(u1, v0, z1_bot)),
+            self.bm.verts.new(to_local(u1, v1, z1_bot)), self.bm.verts.new(to_local(u0, v1, z0_bot)),
+            self.bm.verts.new(to_local(u0, v0, z0_top)), self.bm.verts.new(to_local(u1, v0, z1_top)),
+            self.bm.verts.new(to_local(u1, v1, z1_top)), self.bm.verts.new(to_local(u0, v1, z0_top)),
         ]
         for idx in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (3, 0, 4, 7), (1, 2, 6, 5)):
             f = self.bm.faces.new([vs[k] for k in idx])
@@ -961,39 +918,53 @@ def add_framed_graphic(b: UVBuilder, u0: float, u1: float, v0: float, v1: float,
 
 
 def add_planter_round(b: UVBuilder, uc: float, vc: float, z0: float, r: float = 0.56, h: float = 0.64):
-    """Iconic smooth cast-concrete round entry planter flanking South keyhole portal w/ dense dark ornamental foliage & center bronze uplight (ext_visit_indiana.jpg!)."""
+    """Iconic smooth cast-concrete round entry planter flanking South keyhole portal w/ organic ruffled leafy foliage, white blossoms & bronze uplight (int_matterport_lobby_thumb.jpg!)."""
     b.add_cyl(uc, vc, z0, z0 + h, r, r, 32, "BCC_Concrete", smooth=True)
     b.add_cyl(uc, vc, z0 + h - 0.04, z0 + h + 0.012, r - 0.07, r - 0.07, 28, "BCC_Soil")
-    # Lush organic multi-tiered dark-evergreen & burgundy-plum ornamental foliage clusters
-    for i in range(28):
-        ang = 2.0 * math.pi * i / 28.0 + (i % 5) * 0.27
-        rad = (0.16 + (i % 4) * 0.095) * (r / 0.56)
+    # 38 overlapping multi-layered ruffled leafy foliage blades (deep forest green + burgundy coleus + delicate cream blossoms!)
+    for i in range(38):
+        ang = 2.0 * math.pi * (i * 0.6180339)  # golden-angle natural phyllotaxis spiral!
+        tier = i % 3
+        rad = (0.14 + tier * 0.115) * (r / 0.56)
         pu, pv = uc + rad * math.cos(ang), vc + rad * math.sin(ang)
-        pz = z0 + h + 0.03 + (i % 4) * 0.024
+        ca, sa = math.cos(ang), math.sin(ang)
+        tx, ty = -sa, ca
+        zb = z0 + h + 0.005 + (i % 2) * 0.015
+        len_l = 0.15 + (i % 3) * 0.045
+        hw_l = 0.045 + (i % 2) * 0.018
+        rise_m = 0.11 + (2 - tier) * 0.045 + (i % 3) * 0.02
+        droop_t = rise_m - (0.03 + tier * 0.035)
         mat = "BCC_Foliage_Coleus" if i % 3 == 0 else "BCC_Foliage_Green"
-        b.add_ellipsoid(pu, pv, pz, 0.068 + (i % 2) * 0.024, 0.056 + (i % 3) * 0.018, 0.048 + (i % 2) * 0.022, mat, 9, 6)
+        # Two-segment curved lanceolate leaf blade (stem -> arched mid-leaf -> drooping tip!)
+        p_stem = (pu, pv, zb)
+        p_ml = (pu + 0.52 * len_l * ca - hw_l * tx, pv + 0.52 * len_l * sa - hw_l * ty, zb + rise_m)
+        p_mr = (pu + 0.52 * len_l * ca + hw_l * tx, pv + 0.52 * len_l * sa + hw_l * ty, zb + rise_m)
+        p_tip = (pu + len_l * ca, pv + len_l * sa, zb + droop_t)
+        b.add_quad([p_stem, p_mr, p_tip, p_ml], mat)
+        if i % 5 == 0:
+            # Tiny ruffled cream-white flower clusters perched in inner canopy
+            b.add_ellipsoid(pu + 0.35 * len_l * ca, pv + 0.35 * len_l * sa, zb + rise_m + 0.035, 0.028, 0.028, 0.020, "BCC_Flower_White", 7, 5)
     # Iconic dark-bronze architectural uplight bollard mounted on center stem (ext_visit_indiana.jpg!)
-    b.add_cyl(uc, vc, z0 + h + 0.01, z0 + h + 0.16, 0.034, 0.034, 12, "BCC_Bronze_Dark")
-    b.add_cyl(uc, vc, z0 + h + 0.16, z0 + h + 0.28, 0.105, 0.115, 18, "BCC_Bronze_Dark", smooth=True)
+    b.add_cyl(uc, vc, z0 + h + 0.01, z0 + h + 0.17, 0.034, 0.034, 12, "BCC_Bronze_Dark")
+    b.add_cyl(uc, vc, z0 + h + 0.17, z0 + h + 0.29, 0.105, 0.115, 18, "BCC_Bronze_Dark", smooth=True)
 
 
 def add_keyhole_portal(b: UVBuilder, g_b: UVBuilder, uc: float, v_front: float, t: float,
                        z0: float, z_top: float, w: float = 3.16, arch_r: float = 1.04,
                        arch_zc: float = 2.08, n_medallions: int = 4, wall_mat: str = "BCC_Brick_Red",
                        facing: str = "S"):
-    """True smooth circular African Keyhole Arch Portal w/ exact tangent beveled limestone springer blocks, coping & carved cast-stone medallions!"""
+    """True smooth circular African Keyhole Arch Portal w/ ZERO pinch cracks, exact tangent springers, coping & carved medallions!"""
     u0, u1 = uc - 0.5 * w, uc + 0.5 * w
     va, vb = (v_front, v_front + t) if facing == "S" else (v_front - t, v_front)
     z_sp_bot = 0.90
     z_sp_top = 1.38
     half_pass = 0.64
-    # Exact geometric intersection of circular arch with z = z_sp_top!
     dy_sp = z_sp_top - arch_zc
     x_sp = math.sqrt(max(0.04, arch_r * arch_r - dy_sp * dy_sp))
     # Left & right lower rectangular jamb piers (z0..z_sp_bot)
     b.add_box(u0, uc - half_pass, va, vb, z0, z_sp_bot, wall_mat)
     b.add_box(uc + half_pass, u1, va, vb, z0, z_sp_bot, wall_mat)
-    # Beveled cream limestone springer blocks transitioning narrow base -> exact circular keyhole start (ZERO step/lip!)
+    # Beveled cream limestone springer blocks transitioning narrow base -> exact circular keyhole start!
     for side in (-1.0, +1.0):
         if side < 0:
             b.add_box(u0, uc - x_sp - 0.24, va, vb, z_sp_bot + 0.002, z_sp_top, wall_mat)
@@ -1015,14 +986,42 @@ def add_keyhole_portal(b: UVBuilder, g_b: UVBuilder, uc: float, v_front: float, 
         fa = b.bm.faces.new(f0); fa.material_index = mi_st
         fb = b.bm.faces.new(list(reversed(f1))); fb.material_index = mi_st
 
-    # Razor-crisp 28-segment circular keyhole arch spandrel projected cleanly via exact ray-AABB intersection!
-    z_arch_top = arch_zc + arch_r + 0.22
-    n_seg = 28
-    ang0 = math.atan2(z_sp_top - arch_zc, x_sp)
-    ang1 = math.pi - ang0
+    # Helper to extrude a strictly non-degenerate CCW quad along V = [va..vb]
     mi_w = b.midx(wall_mat)
 
-    def _ray_rect(ang: float) -> tuple[float, float]:
+    def _extrude_uz_quad(quad_uz: list[tuple[float, float]]):
+        # Enforce positive signed area in (u, z) -> zero flipped normals or dark pinch cracks!
+        area2 = sum(quad_uz[i][0] * quad_uz[(i + 1) % 4][1] - quad_uz[(i + 1) % 4][0] * quad_uz[i][1] for i in range(4))
+        if abs(area2) < 1e-6:
+            return
+        q = quad_uz if area2 > 0 else list(reversed(quad_uz))
+        v_a = [b.bm.verts.new(to_local(qu, va, qz)) for qu, qz in q]
+        v_b = [b.bm.verts.new(to_local(qu, vb, qz)) for qu, qz in q]
+        for i in range(4):
+            j = (i + 1) % 4
+            fc = b.bm.faces.new([v_a[i], v_a[j], v_b[j], v_b[i]]); fc.material_index = mi_w
+        fc1 = b.bm.faces.new(v_a); fc1.material_index = mi_w
+        fc2 = b.bm.faces.new(list(reversed(v_b))); fc2.material_index = mi_w
+
+    # 1) Lower horseshoe spandrels (z_sp_top .. arch_zc): horizontal quad strips directly to u1 (right) & u0 (left) -> ZERO pinch cracks!
+    ang0 = math.atan2(z_sp_top - arch_zc, x_sp)  # negative angle (~ -41 deg)
+    n_lo = 8
+    for k in range(n_lo):
+        a0 = ang0 + (0.0 - ang0) * (k / n_lo)
+        a1 = ang0 + (0.0 - ang0) * ((k + 1) / n_lo)
+        # Right lower horseshoe strip
+        p0_u, p0_z = uc + arch_r * math.cos(a0), arch_zc + arch_r * math.sin(a0)
+        p1_u, p1_z = uc + arch_r * math.cos(a1), arch_zc + arch_r * math.sin(a1)
+        _extrude_uz_quad([(p0_u, p0_z), (u1, p0_z), (u1, p1_z), (p1_u, p1_z)])
+        # Left lower horseshoe strip (exact mirror)
+        l0_u, l1_u = uc - arch_r * math.cos(a0), uc - arch_r * math.cos(a1)
+        _extrude_uz_quad([(u0, p0_z), (l0_u, p0_z), (l1_u, p1_z), (u0, p1_z)])
+
+    # 2) Upper semicircular arch spandrel (0 .. pi -> [u0..u1, arch_zc..z_arch_top]) via exact ray-AABB intersection!
+    z_arch_top = arch_zc + arch_r + 0.22
+    n_hi = 24
+
+    def _ray_upper(ang: float) -> tuple[float, float]:
         ca, sa = math.cos(ang), math.sin(ang)
         ts = []
         if ca > 1e-6:
@@ -1031,47 +1030,19 @@ def add_keyhole_portal(b: UVBuilder, g_b: UVBuilder, uc: float, v_front: float, 
             ts.append((u0 - uc) / ca)
         if sa > 1e-6:
             ts.append((z_arch_top - arch_zc) / sa)
-        elif sa < -1e-6:
-            ts.append((z_sp_top - arch_zc) / sa)
         t_hit = min(t_v for t_v in ts if t_v > 0.0)
         return uc + t_hit * ca, arch_zc + t_hit * sa
 
-    # Corner angles of the bounding rectangle [u0..u1, z_sp_top..z_arch_top] so outer boundary hits exact corners!
-    corner_angs = sorted([
-        math.atan2(z_sp_top - arch_zc, u1 - uc),
-        math.atan2(z_arch_top - arch_zc, u1 - uc),
-        math.atan2(z_arch_top - arch_zc, u0 - uc),
-        math.atan2(z_sp_top - arch_zc, u0 - uc),
-    ])
-    angs = sorted({ang0 + (ang1 - ang0) * (k / n_seg) for k in range(n_seg + 1)} |
-                  {a for a in corner_angs if ang0 + 1e-4 < a < ang1 - 1e-4})
-    for k in range(len(angs) - 1):
-        a0, a1 = angs[k], angs[k + 1]
+    c_r = math.atan2(z_arch_top - arch_zc, u1 - uc)
+    c_l = math.atan2(z_arch_top - arch_zc, u0 - uc)
+    hi_angs = sorted({math.pi * (k / n_hi) for k in range(n_hi + 1)} | {c_r, c_l})
+    for k in range(len(hi_angs) - 1):
+        a0, a1 = hi_angs[k], hi_angs[k + 1]
         p0_u, p0_z = uc + arch_r * math.cos(a0), arch_zc + arch_r * math.sin(a0)
         p1_u, p1_z = uc + arch_r * math.cos(a1), arch_zc + arch_r * math.sin(a1)
-        o0_u, o0_z = _ray_rect(a0)
-        o1_u, o1_z = _ray_rect(a1)
-        quad_uz = [(p0_u, p0_z), (o0_u, o0_z), (o1_u, o1_z), (p1_u, p1_z)]
-        v_a = [b.bm.verts.new(to_local(qu, va, qz)) for qu, qz in quad_uz]
-        v_b = [b.bm.verts.new(to_local(qu, vb, qz)) for qu, qz in quad_uz]
-        for i in range(4):
-            j = (i + 1) % 4
-            fc = b.bm.faces.new([v_a[i], v_a[j], v_b[j], v_b[i]]); fc.material_index = mi_w
-        fc1 = b.bm.faces.new(v_a); fc1.material_index = mi_w
-        fc2 = b.bm.faces.new(list(reversed(v_b))); fc2.material_index = mi_w
-    # Close lower left & right triangular wedges between ang0 / ang1 and z_sp_top!
-    for side_ang, corner_u in ((ang0, u1), (ang1, u0)):
-        pu, pz = uc + arch_r * math.cos(side_ang), arch_zc + arch_r * math.sin(side_ang)
-        ou, oz = _ray_rect(side_ang)
-        if abs(oz - z_sp_top) > 1e-3:
-            tri_uz = [(pu, pz), (corner_u, z_sp_top), (ou, oz)] if side_ang == ang0 else [(pu, pz), (ou, oz), (corner_u, z_sp_top)]
-            v_a = [b.bm.verts.new(to_local(qu, va, qz)) for qu, qz in tri_uz]
-            v_b = [b.bm.verts.new(to_local(qu, vb, qz)) for qu, qz in tri_uz]
-            for i in range(3):
-                j = (i + 1) % 3
-                fc = b.bm.faces.new([v_a[i], v_a[j], v_b[j], v_b[i]]); fc.material_index = mi_w
-            fc1 = b.bm.faces.new(v_a); fc1.material_index = mi_w
-            fc2 = b.bm.faces.new(list(reversed(v_b))); fc2.material_index = mi_w
+        o0_u, o0_z = _ray_upper(a0)
+        o1_u, o1_z = _ray_upper(a1)
+        _extrude_uz_quad([(p0_u, p0_z), (o0_u, o0_z), (o1_u, o1_z), (p1_u, p1_z)])
 
     # Upper frieze wall above keyhole arch (z_arch_top..z_top - 0.18) + projecting cream limestone coping cap!
     b.add_box(u0, u1, va, vb, z_arch_top + 0.002, z_top - 0.18, wall_mat)
@@ -1220,8 +1191,8 @@ def build_exterior(b: UVBuilder, g_b: UVBuilder):
                "BCC_Limestone_Ashlar", "BCC_Wall_Cream", 4)
     _arc_shell(math.radians(-135.0), math.radians(-168.0), R_ROT_IN - 0.04, R_ROT_OUT + 0.06, Z_ROT_PAR - 0.135, Z_ROT_PAR,
                "BCC_Limestone_Trim", "BCC_Limestone_Trim", 4)
-    # Short limestone return wall connecting Rotunda drum end cleanly to South Vestibule East jamb (8mm below coping!)
-    b.add_box(5.33, 5.74, -10.50, -9.90, Z_F1, Z_ROT_PAR - 0.144, "BCC_Limestone_Ashlar", face_mats={3: "BCC_Wall_Cream"})
+    # Short limestone return wall connecting Rotunda drum end cleanly to South Vestibule East jamb (16mm below coping -> ZERO same-mat SAT!)
+    b.add_box(5.33, 5.74, -10.50, -9.90, Z_F1, Z_ROT_PAR - 0.156, "BCC_Limestone_Ashlar", face_mats={3: "BCC_Wall_Cream"})
 
     # 5.3 ICONIC SOUTH KEYHOLE BRICK ENTRY PORTAL + RECESSED 2-STORY GLAZED ENTRY VESTIBULE!
     # Keyhole brick portal stands cleanly 12mm proud of foundation & 12mm clear of SW wing East corner!
@@ -1269,12 +1240,13 @@ def build_exterior(b: UVBuilder, g_b: UVBuilder):
     # Recessed vertical red-brick slot (flush inside w/ cream plaster -> ZERO raw brick indoors!)
     b.add_box(U_SW_SLOT_W + 0.008, U_SW_SLOT_E - 0.008, V_S_SLOT, V_S_MAIN + T_EXT, Z_F1, Z_PAR_SW - 0.104,
               "BCC_Brick_Red", face_mats={3: "BCC_Wall_Cream"})
-    # Subtle projecting limestone belt course capping 1F limestone along SW South wall
+    # Subtle projecting limestone belt course & bold architectural horizontal + vertical grid scoring channels (sv_2019-08_south_west_wing.jpg!)
     for bu0, bu1 in ((U_W_MAIN - 0.02, U_SW_SLOT_W + 0.02), (U_SW_SLOT_E - 0.02, U_ENT_W + 0.02)):
         b.add_box(bu0, bu1, V_S_MAIN - 0.07, V_S_MAIN - 0.008, Z_F2 - 0.14, Z_F2 + 0.04, "BCC_Limestone_Trim")
-        # Scored relief bands mimicking the architectural grid grooves on 1F limestone (sv_2019-08_south_west_wing.jpg!)
-        for gz in (1.02, 2.78):
-            b.add_box(bu0 + 0.04, bu1 - 0.04, V_S_MAIN - 0.024, V_S_MAIN - 0.008, gz, gz + 0.055, "BCC_Limestone_Trim")
+        for gz in (1.02, 2.78, 3.68):
+            b.add_box(bu0 + 0.04, bu1 - 0.04, V_S_MAIN - 0.026, V_S_MAIN - 0.008, gz, gz + 0.036, "BCC_Limestone_Groove")
+    for vu_g in (-15.05, -12.50, -9.55, -5.25, -2.30, 0.70):
+        b.add_box(vu_g - 0.018, vu_g + 0.018, V_S_MAIN - 0.026, V_S_MAIN - 0.008, Z_F1 + 0.08, Z_F2 - 0.16, "BCC_Limestone_Groove")
     for op in sw_e_f1_ops + sw_w_f1_ops:
         add_bronze_window_u(b, 0.5 * (op[0] + op[1]), op[1] - op[0], V_S_MAIN, -1.0, op[2], op[3], cols=1)
 
@@ -1313,11 +1285,16 @@ def build_exterior(b: UVBuilder, g_b: UVBuilder):
               "BCC_Brick_Red", face_mats={3: "BCC_Wall_Cream", 5: "BCC_Wall_Cream"})
     b.add_box(U_W_STAIR + T_EXT + 0.004, U_W_MAIN + T_EXT, V_W_STAIR_N - T_EXT, V_W_STAIR_N, Z_F1, Z_PAR_CORE - 0.10,
               "BCC_Brick_Red", face_mats={2: "BCC_Wall_Cream", 5: "BCC_Wall_Cream"})
-    # West stair tower dark-bronze parapet coping & flat roof
+    # West stair tower dark-bronze parapet coping & AIRTIGHT flat roof extending cleanly over U_W_MAIN + T_EXT (ZERO 2F stairwell sky hole!)
     b.add_box(U_W_STAIR - 0.04, U_W_MAIN + 0.04, V_W_STAIR_S - 0.04, V_W_STAIR_N + 0.04, Z_PAR_CORE - 0.096, Z_PAR_CORE, "BCC_Bronze_Dark")
-    b.add_box(U_W_STAIR + 0.04, U_W_MAIN, V_W_STAIR_S + 0.04, V_W_STAIR_N - 0.04, Z_PAR_CORE - 0.28, Z_PAR_CORE - 0.12, "BCC_Roof_TPO")
-    # Recessed service exit door on West stair face
-    b.add_box(U_W_STAIR - 0.015, U_W_STAIR + 0.012, -4.35, -3.35, Z_F1 + 0.01, Z_F1 + 2.18, "BCC_Bronze_Dark")
+    b.add_box(U_W_STAIR + 0.04, U_W_MAIN + T_EXT + 0.04, V_W_STAIR_S + 0.04, V_W_STAIR_N - 0.04, Z_PAR_CORE - 0.28, Z_PAR_CORE - 0.12, "BCC_Roof_TPO")
+    # Detailed West stair core service exit door: dark-bronze frame, warm buff-cream flush steel leaf, vision lite, chrome pull & concrete stoop (sv_2019-08_sw_west_oblique.jpg!)
+    b.add_box(U_W_STAIR - 0.032, U_W_STAIR - 0.008, -4.38, -3.32, Z_F1 + 0.01, Z_F1 + 2.22, "BCC_Bronze_Dark")
+    b.add_box(U_W_STAIR - 0.046, U_W_STAIR - 0.036, -4.31, -3.39, Z_F1 + 0.04, Z_F1 + 2.15, "BCC_Trim_White")
+    b.add_box(U_W_STAIR - 0.056, U_W_STAIR - 0.048, -4.05, -3.65, Z_F1 + 1.38, Z_F1 + 1.98, "BCC_Bronze_Dark")
+    b.add_box(U_W_STAIR - 0.058, U_W_STAIR - 0.048, -4.30, -3.40, Z_F1 + 0.04, Z_F1 + 0.26, "BCC_Chrome")
+    b.add_cyl(U_W_STAIR - 0.072, -3.50, Z_F1 + 0.94, Z_F1 + 1.24, 0.014, 0.014, 10, "BCC_Chrome")
+    b.add_box(U_W_STAIR - 0.12, U_W_STAIR - 0.008, -4.65, -3.05, Z_BASE, Z_F1 - 0.004, "BCC_Concrete")
 
     # NW West bay (v = -1.099..13.430): 1F limestone w/ 3 vertical windows, 2F brick w/ 4 windows + diamond frieze!
     w_nw_f1_ops = [(1.20, 2.08, 0.96, 3.12), (5.20, 6.08, 0.96, 3.12), (9.20, 10.08, 0.96, 3.12)]
@@ -1354,7 +1331,8 @@ def build_exterior(b: UVBuilder, g_b: UVBuilder):
     b.add_box(U_N_CORE_E - T_EXT, U_N_CORE_E, V_N_VEST + 0.004, V_N_CORE - T_EXT - 0.004, Z_F1, Z_PAR_CORE - 0.10,
               "BCC_Brick_Red", face_mats={2: "BCC_Wall_Cream", 4: "BCC_Wall_Cream"})
     b.add_box(U_N_CORE_W - 0.04, U_N_CORE_E + 0.04, V_N_MAIN - 0.04, V_N_CORE + 0.04, Z_PAR_CORE - 0.096, Z_PAR_CORE, "BCC_Bronze_Dark")
-    b.add_box(U_N_CORE_W + 0.04, U_N_CORE_E - 0.04, V_N_MAIN + 0.02, V_N_CORE - 0.04, Z_PAR_CORE - 0.28, Z_PAR_CORE - 0.12, "BCC_Roof_TPO")
+    # Airtight North core TPO roof tucked cleanly inside parapet while overlapping Z_C2 interior ceiling!
+    b.add_box(U_N_CORE_W + 0.04, U_N_CORE_E - 0.04, V_N_MAIN - T_EXT + 0.04, V_N_CORE - 0.04, Z_PAR_CORE - 0.28, Z_PAR_CORE - 0.12, "BCC_Roof_TPO")
     # Crisp architectural 'BLACK CULTURAL CENTER' sign across North core (sv_2026-04_ne_russell_north.jpg!)
     add_framed_graphic(g_b, -1.65, 1.45, V_N_CORE + 0.010, V_N_CORE + 0.036, 3.65, 4.22, "N", "BCC_Sign_North", "BCC_Bronze_Dark", pad=0.012)
 
@@ -1624,26 +1602,31 @@ def add_lounge_sofa(b: UVBuilder, uc: float, vc: float, z0: float, width: float,
 
 
 def add_bookstack(b: UVBuilder, u0: float, u1: float, v0: float, v1: float, z0: float, z1: float, n_shelves: int = 6):
-    """Double-sided oak BCC Library bookstack packed with varied colorful books (6,000+ collection!)."""
+    """Double-sided oak BCC Library bookstack packed with varied colorful books + solid center spine (ZERO shelf light gaps!)."""
+    vm = 0.5 * (v0 + v1)
     b.add_box(u0, u0 + 0.045, v0, v1, z0 + 0.008, z1, "BCC_Wood_Oak")
     b.add_box(u1 - 0.045, u1, v0, v1, z0 + 0.008, z1, "BCC_Wood_Oak")
     b.add_box(u0 + 0.048, u1 - 0.048, v0, v1, z0 + 0.008, z0 + 0.09, "BCC_Wood_Oak")
     b.add_box(u0 + 0.048, u1 - 0.048, v0, v1, z1 - 0.05, z1, "BCC_Wood_Oak")
+    # Solid full-height central oak backing panel eliminating any white light gaps between shelves!
+    b.add_box(u0 + 0.050, u1 - 0.050, vm - 0.014, vm + 0.014, z0 + 0.094, z1 - 0.054, "BCC_Wood_Walnut")
     sh_h = (z1 - z0 - 0.15) / n_shelves
     bmats = [f"BCC_Book_{k}" for k in range(6)]
     for s in range(n_shelves):
         sz = z0 + 0.092 + s * sh_h
         if s > 0:
-            b.add_box(u0 + 0.048, u1 - 0.048, v0 + 0.02, v1 - 0.02, sz - 0.024, sz, "BCC_Wood_Oak")
-        cur_u = u0 + 0.07
-        bi = s * 11
-        while cur_u < u1 - 0.10:
-            bw = 0.032 + (bi % 4) * 0.012
-            bh = min(sh_h - 0.055, 0.20 + ((bi * 3) % 5) * 0.022)
-            if cur_u + bw < u1 - 0.06:
-                b.add_box(cur_u, cur_u + bw, v0 + 0.04, v1 - 0.04, sz + 0.008, sz + bh, bmats[bi % 6])
-            cur_u += bw + (0.014 if bi % 7 == 0 else 0.005)
-            bi += 1
+            b.add_box(u0 + 0.048, u1 - 0.048, v0 + 0.018, vm - 0.018, sz - 0.024, sz, "BCC_Wood_Oak")
+            b.add_box(u0 + 0.048, u1 - 0.048, vm + 0.018, v1 - 0.018, sz - 0.024, sz, "BCC_Wood_Oak")
+        for side_v0, side_v1 in ((v0 + 0.03, vm - 0.022), (vm + 0.022, v1 - 0.03)):
+            cur_u = u0 + 0.07
+            bi = s * 11 + (0 if side_v0 < vm else 37)
+            while cur_u < u1 - 0.10:
+                bw = 0.032 + (bi % 4) * 0.012
+                bh = min(sh_h - 0.045, 0.21 + ((bi * 3) % 5) * 0.022)
+                if cur_u + bw < u1 - 0.06:
+                    b.add_box(cur_u, cur_u + bw, side_v0, side_v1, sz + 0.008, sz + bh, bmats[bi % 6])
+                cur_u += bw + (0.014 if bi % 7 == 0 else 0.005)
+                bi += 1
 
 
 def add_cased_door(b: UVBuilder, a0: float, a1: float, b0: float, b1: float, z0: float, z1: float,
@@ -1712,6 +1695,15 @@ def add_restroom_suite(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection,
     b.add_box(vu0 + 0.70, vu0 + 1.30, vv0 + 0.104, vv1 - 0.124, z0 + 0.82, z0 + 0.87, "BCC_Porcelain")
     b.add_box(vu0 + 1.70, vu1, vv0 + 0.104, vv1 - 0.124, z0 + 0.82, z0 + 0.87, "BCC_Porcelain")
     b.add_box(vu0, vu1, vv0, vv0 + 0.034, z0 + 0.688, z0 + 0.812, "BCC_Wood_Oak")  # Front apron
+    # 4 Recessed Shaker cabinet door panels & dark-bronze bar pulls along oak vanity front!
+    dw_v = (vu1 - vu0 - 0.10) / 4.0
+    for di in range(4):
+        du0 = vu0 + 0.05 + di * dw_v + 0.015
+        du1 = vu0 + 0.05 + (di + 1) * dw_v - 0.015
+        b.add_box(du0, du1, vv0 - 0.014, vv0 - 0.004, z0 + 0.16, z0 + 0.64, "BCC_Wood_Walnut")
+        b.add_box(du0 + 0.035, du1 - 0.035, vv0 - 0.022, vv0 - 0.016, z0 + 0.20, z0 + 0.60, "BCC_Wood_Oak")
+        pu = du1 - 0.055 if di % 2 == 0 else du0 + 0.055
+        b.add_box(pu - 0.008, pu + 0.008, vv0 - 0.042, vv0 - 0.024, z0 + 0.48, z0 + 0.60, "BCC_Bronze_Dark")
     for bc in (vu0 + 0.50, vu0 + 1.50):
         # Recessed porcelain basin bottom & walls + drain + curved chrome gooseneck faucet!
         b.add_box(bc - 0.195, bc + 0.195, vv0 + 0.11, vv1 - 0.13, z0 + 0.70, z0 + 0.73, "BCC_Porcelain")
@@ -1723,11 +1715,13 @@ def add_restroom_suite(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection,
     b.add_box(vu0 + 0.08, vu1 - 0.08, v1 - 0.065, v1 - 0.036, z0 + 1.12, z0 + 2.02, "BCC_Bronze_Dark")
     b.add_box(vu0 + 0.14, vu1 - 0.14, v1 - 0.078, v1 - 0.068, z0 + 1.18, z0 + 1.96, "BCC_Mirror")
     b.add_box(vu0 + 0.35, vu1 - 0.35, v1 - 0.10, v1 - 0.04, z0 + 2.12, z0 + 2.20, "BCC_Light_Cool")
-    # 2 Commercial Toilet Stalls along East wall (dark-bronze partitions, overhead headrail, hinged doors & porcelain toilets!)
+    # 2 Commercial Toilet Stalls along East wall (dark-bronze partitions, trimmed overhead headrail strictly spanning pilasters, hinged doors & porcelain toilets!)
     st_u0 = u1 - 1.65
+    sv_min, sv_max = v0 + 0.15, v0 + 0.15
     for si, sv in enumerate((v0 + 0.75, v0 + 2.15)):
         if sv + 0.65 > v1 - 0.68:
             continue
+        sv_max = max(sv_max, sv + 0.62)
         b.add_box(u1 - 0.36, u1 - 0.14, sv - 0.20, sv + 0.20, z0 + 0.38, z0 + 0.86, "BCC_Porcelain")
         b.add_cyl(u1 - 0.48, sv, z0 + 0.030, z0 + 0.43, 0.16, 0.19, 18, "BCC_Porcelain")
         # Partition wall & front pilaster + slightly ajar stall door!
@@ -1735,7 +1729,8 @@ def add_restroom_suite(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection,
         b.add_box(st_u0, st_u0 + 0.05, sv - 0.60, sv - 0.44, z0 + 0.030, z0 + 2.10, "BCC_Bronze_Dark")
         b.add_box(st_u0, st_u0 + 0.05, sv + 0.44, sv + 0.62, z0 + 0.030, z0 + 2.10, "BCC_Bronze_Dark")
         b.add_box(st_u0 + 0.01, st_u0 + 0.04, sv - 0.42, sv + 0.42, z0 + 0.34, z0 + 1.92, "BCC_Wood_Oak")
-    b.add_box(st_u0 - 0.01, st_u0 + 0.06, v0 + 0.12, v1 - 0.72, z0 + 2.11, z0 + 2.16, "BCC_Chrome")
+    # Overhead stainless stall headrail trimmed cleanly at leftmost & rightmost pilasters (ZERO floating cantilever!)
+    b.add_box(st_u0 - 0.01, st_u0 + 0.06, sv_min, sv_max, z0 + 2.11, z0 + 2.16, "BCC_Chrome")
     add_ceiling_troffer(b, 0.5 * (u0 + u1), 0.5 * (v0 + v1), z_ceil, 0.60, 0.60, "BCC_Light_Cool")
     add_fixture_light(coll, root, f"L_Bath_{tag}", 0.5 * (u0 + u1), 0.5 * (v0 + v1), z_ceil - 0.14, 0.65, 0.65, 160.0, (0.95, 0.98, 1.0))
 
@@ -1756,69 +1751,107 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     b.add_box(U_ENT_W, 7.40, V_S_VEST + T_EXT + 0.016, V_N_VEST - T_EXT - 0.016, Z_F1 - 0.036, Z_F1, "BCC_Tile_Lobby")
     b.add_cyl(U_ATRIUM, V_ATRIUM, Z_F1 + 0.008, Z_F1 + 0.022, 2.20, 2.20, 8, "BCC_Carpet_Dark", smooth=False, rot_deg=22.5)
     b.add_cyl(U_ATRIUM, V_ATRIUM, Z_F1 + 0.028, Z_F1 + 0.038, 1.10, 1.10, 8, "BCC_Carpet_Ochre", smooth=False, rot_deg=22.5)
-    # 1F SE Rotunda Exhibition Gallery floor (elevated 8mm atop subfloor -> ZERO overlap w/ adjacent Lobby tile!)
-    b.add_cyl(U_ROT, V_ROT, Z_F1 + 0.008, Z_F1 + 0.022, R_ROT_IN - 0.05, R_ROT_IN - 0.05, 24, "BCC_Carpet_Dark")
+    # 1F SE Rotunda Exhibition Gallery floor (8mm clear of closure stone base + continuous curved charcoal baseboard -> ZERO SAT & ZERO light sliver!)
+    b.add_cyl(U_ROT, V_ROT, Z_F1 + 0.016, Z_F1 + 0.028, R_ROT_IN + 0.015, R_ROT_IN + 0.015, 36, "BCC_Carpet_Dark")
+    for k in range(18):
+        aa = math.radians(45.0 - 180.0 * (k / 18.0))
+        ab = math.radians(45.0 - 180.0 * ((k + 1) / 18.0))
+        r_bb0, r_bb1 = R_ROT_IN - 0.032, R_ROT_IN - 0.006
+        b.add_prism([
+            (U_ROT + r_bb0 * math.cos(ab), V_ROT + r_bb0 * math.sin(ab)),
+            (U_ROT + r_bb1 * math.cos(ab), V_ROT + r_bb1 * math.sin(ab)),
+            (U_ROT + r_bb1 * math.cos(aa), V_ROT + r_bb1 * math.sin(aa)),
+            (U_ROT + r_bb0 * math.cos(aa), V_ROT + r_bb0 * math.sin(aa)),
+        ], Z_F1 + 0.036, Z_F1 + 0.145, "BCC_Wall_GalleryCharcoal")
     # NE Double-Height Multipurpose Performance & Dance Hall: authentic sprung maple hardwood dance floor!
     b.add_box(7.42, in_u1, V_NE_S + T_EXT + 0.016, in_v1, Z_F1 - 0.036, Z_F1, "BCC_Floor_Maple")
     # Bridge floor between Lobby, SE Rotunda & NE Hall (cleanly stops clear of Rotunda!)
     b.add_box(7.42, 12.60, -6.20, V_NE_S + T_EXT + 0.012, Z_F1 - 0.036, Z_F1, "BCC_Tile_Lobby")
+    # West Stairwell Tower interior F1 floor slab (u = U_W_STAIR + T_EXT .. in_u0)
+    b.add_box(U_W_STAIR + T_EXT + 0.012, in_u0 - 0.004, V_W_STAIR_S + T_EXT + 0.012, V_W_STAIR_N - T_EXT - 0.012, Z_F1 - 0.036, Z_F1, "BCC_Concrete")
 
-    # 7.2 FLOOR 1 CEILINGS & FLOOR 2 SLABS (100% NON-OVERLAPPING AROUND OCTAGONAL ATRIUM & SE ROTUNDA!)
-    r_rot_fl = R_ROT_IN - 0.02  # 4.604m -> westmost u = 5.758, northmost v = -4.426
+    # 7.2 FLOOR 1 CEILINGS & FLOOR 2 SLABS (FLUSH TO EXACT OCTAGONAL BALCONY EDGE -> ZERO FLOATING RAILINGS OR DROP-OFFS!)
+    r_rot_fl = R_ROT_IN - 0.02   # 4.60m exact 48-seg Rotunda floor radius
+    r_fan = r_rot_fl + 0.032     # 4.632m -> westmost u = 5.730, northmost v = -4.398 (strictly outside 48-seg cylinder!)
+    r_bal = R_ATRIUM_IN - 0.10   # exact octagonal balcony rim
+    bal_h = r_bal * math.cos(math.radians(22.5))
+    bal_s = r_bal * math.sin(math.radians(22.5))
     f2_slabs = [
-        (in_u0, -13.20, in_v0, -5.65),                        # SW far-west
-        (in_u0, -13.20, -1.25, in_v1),                        # NW far-west
+        (in_u0, -13.20, in_v0, -5.76),                        # SW far-west (cleanly South of enclosed West Stairwell shaft!)
+        (in_u0, -13.20, -1.24, in_v1),                        # NW far-west (cleanly North of enclosed West Stairwell shaft!)
         (-13.18, 0.00, in_v0, in_v1),                         # Main West half (SW Library + NW Lab)
         (0.02, U_ENT_W - T_EXT - 0.016, in_v0, -5.95),        # South of atrium West (cleanly clear of entry cheek!)
         (0.02, 2.26, 1.75, in_v1),                            # North of atrium West (F2 offices)
-        (2.28, U_ROT - r_rot_fl - 0.012, V_S_VEST + T_EXT + 0.016, -5.95),  # South 2F entry overlook (strictly West of Rotunda!)
+        (2.28, U_ROT - r_fan - 0.008, V_S_VEST + T_EXT + 0.016, -5.95),    # South 2F entry overlook (strictly West of Rotunda fan!)
         (2.28, 7.40, 1.75, V_N_VEST - T_EXT - 0.016),         # North 2F entry overlook gallery!
-        (7.42, 13.80, V_ROT + r_rot_fl + 0.012, V_NE_S + T_EXT),            # NE 2F connector (strictly North of Rotunda!)
+        (7.42, 13.80, V_ROT + r_fan + 0.008, V_NE_S + T_EXT),              # NE 2F connector (strictly North of Rotunda fan!)
+        # Exact perimeter mezzanine decks flush against the 8-sided Octagonal Balcony (ZERO unguarded drop-off!)
+        (0.02, U_ATRIUM - bal_h - 0.004, -5.94, 1.74),        # West octagonal balcony deck!
+        (U_ATRIUM - bal_h + 0.004, U_ROT - r_fan - 0.008, -5.94, V_ATRIUM - bal_h - 0.004),   # South balcony deck!
+        (U_ATRIUM - bal_h + 0.004, 7.40, V_ATRIUM + bal_h + 0.004, 1.74),                     # North balcony deck!
+        (U_ATRIUM + bal_h + 0.004, 7.40, V_ROT + r_fan + 0.008, V_ATRIUM + bal_h - 0.004),    # East balcony deck!
     ]
     for rx0, rx1, ry0, ry1 in f2_slabs:
         b.add_box(rx0, rx1, ry0, ry1, Z_C1, Z_C1 + 0.06, "BCC_Ceiling_ACT")
         b.add_box(rx0, rx1, ry0, ry1, Z_C1 + 0.072, Z_F2, "BCC_Floor_Oak")
+    # 4 Exact Triangular Balcony Corner Wedges closing square-to-octagon 2F balcony floor & 1F ceiling 100% flush!
+    for su, sv in ((1.0, 1.0), (-1.0, 1.0), (-1.0, -1.0), (1.0, -1.0)):
+        tri_b = [
+            (U_ATRIUM + su * (bal_h - 0.004), V_ATRIUM + sv * (bal_h - 0.004)),
+            (U_ATRIUM + su * (bal_h - 0.004), V_ATRIUM + sv * bal_s),
+            (U_ATRIUM + su * bal_s, V_ATRIUM + sv * (bal_h - 0.004)),
+        ]
+        if su * sv < 0:
+            tri_b.reverse()
+        b.add_prism(tri_b, Z_C1, Z_C1 + 0.06, "BCC_Ceiling_ACT")
+        b.add_prism(tri_b, Z_C1 + 0.072, Z_F2, "BCC_Floor_Oak")
+    # Small South-East bridge strip strictly OUTSIDE Rotunda circle (u = 5.73..6.84, v = -5.94..-5.57 -> dist to Rotunda >= 4.69m > 4.60m!)
+    b.add_box(U_ROT - r_fan - 0.002, 6.84, -5.94, V_ATRIUM - bal_h - 0.004, Z_C1, Z_C1 + 0.06, "BCC_Ceiling_ACT")
+    b.add_box(U_ROT - r_fan - 0.002, 6.84, -5.94, V_ATRIUM - bal_h - 0.004, Z_C1 + 0.072, Z_F2, "BCC_Floor_Oak")
 
     # Exact non-overlapping radial transition fans filling ONLY the spandrel corners OUTSIDE Rotunda circle (ZERO same-mat Z-fighting!)
     def _add_rotunda_spandrel_fans(z0: float, z1: float, mat_name: str):
-        r_fan = r_rot_fl + 0.010
-        # 1) West-South spandrel (v <= -5.954, u >= U_ROT - r_rot_fl - 0.010)
-        a_ws0 = math.degrees(math.acos(max(-1.0, min(1.0, (U_ROT - r_fan - U_ROT) / r_fan))))  # 180 deg
-        a_ws1 = math.degrees(math.pi - math.asin(max(-1.0, min(1.0, (-5.954 - V_ROT) / r_fan))))  # ~138.1 deg
-        piv_ws = (U_ROT - r_rot_fl - 0.010, -5.954)
-        for k in range(6):
-            aa = math.radians(a_ws1 + (a_ws0 - a_ws1) * (k / 6.0))
-            ab = math.radians(a_ws1 + (a_ws0 - a_ws1) * ((k + 1) / 6.0))
+        # 1) West-South spandrel (v <= -5.954, u >= U_ROT - r_fan)
+        a_ws0 = 180.0
+        a_ws1 = math.degrees(math.pi - math.asin(max(-1.0, min(1.0, (-5.954 - V_ROT) / r_fan))))
+        piv_ws = (U_ROT - r_fan - 0.002, -5.954)
+        for k in range(8):
+            aa = math.radians(a_ws1 + (a_ws0 - a_ws1) * (k / 8.0))
+            ab = math.radians(a_ws1 + (a_ws0 - a_ws1) * ((k + 1) / 8.0))
             b.add_prism([piv_ws, (U_ROT + r_fan * math.cos(ab), V_ROT + r_fan * math.sin(ab)),
                          (U_ROT + r_fan * math.cos(aa), V_ROT + r_fan * math.sin(aa))], z0, z1, mat_name)
-        # 2) North-West spandrel (u >= 7.422, v <= V_ROT + r_rot_fl + 0.010)
-        a_nw0 = math.degrees(math.acos(max(-1.0, min(1.0, (7.422 - U_ROT) / r_fan))))  # ~129.6 deg
-        piv_nw = (7.422, V_ROT + r_rot_fl + 0.010)
-        for k in range(6):
-            aa = math.radians(90.0 + (a_nw0 - 90.0) * (k / 6.0))
-            ab = math.radians(90.0 + (a_nw0 - 90.0) * ((k + 1) / 6.0))
+        # 2) North-West spandrel (u >= 7.422, v <= V_ROT + r_fan)
+        a_nw0 = math.degrees(math.acos(max(-1.0, min(1.0, (7.422 - U_ROT) / r_fan))))
+        piv_nw = (7.422, V_ROT + r_fan + 0.002)
+        for k in range(8):
+            aa = math.radians(90.0 + (a_nw0 - 90.0) * (k / 8.0))
+            ab = math.radians(90.0 + (a_nw0 - 90.0) * ((k + 1) / 8.0))
             b.add_prism([piv_nw, (U_ROT + r_fan * math.cos(ab), V_ROT + r_fan * math.sin(ab)),
                          (U_ROT + r_fan * math.cos(aa), V_ROT + r_fan * math.sin(aa))], z0, z1, mat_name)
         # 3) North-East spandrel (behind diagonal brick chamfer, a in 48..90 deg)
-        piv_ne = (13.30, V_ROT + r_rot_fl + 0.010)
-        for k in range(6):
-            aa = math.radians(48.0 + 42.0 * (k / 6.0))
-            ab = math.radians(48.0 + 42.0 * ((k + 1) / 6.0))
+        piv_ne = (13.30, V_ROT + r_fan + 0.002)
+        for k in range(8):
+            aa = math.radians(48.0 + 42.0 * (k / 8.0))
+            ab = math.radians(48.0 + 42.0 * ((k + 1) / 8.0))
             b.add_prism([piv_ne, (U_ROT + r_fan * math.cos(ab), V_ROT + r_fan * math.sin(ab)),
                          (U_ROT + r_fan * math.cos(aa), V_ROT + r_fan * math.sin(aa))], z0, z1, mat_name)
 
     _add_rotunda_spandrel_fans(Z_C1, Z_C1 + 0.06, "BCC_Ceiling_ACT")
     _add_rotunda_spandrel_fans(Z_C1 + 0.072, Z_F2, "BCC_Floor_Oak")
-    # 2F SE Rotunda Reading Room floor slab & 1F Rotunda ceiling (leaving room for iconic octagonal backlit coffer!)
-    b.add_cyl(U_ROT, V_ROT, Z_C1, Z_C1 + 0.06, r_rot_fl, r_rot_fl, 24, "BCC_Ceiling_ACT")
-    b.add_cyl(U_ROT, V_ROT, Z_C1 + 0.072, Z_F2, r_rot_fl, r_rot_fl, 24, "BCC_Floor_Oak")
+    # 2F SE Rotunda Reading Room floor slab & 1F Rotunda ceiling (48-seg smooth circle, ZERO overlap w/ spandrel fans!)
+    b.add_cyl(U_ROT, V_ROT, Z_C1, Z_C1 + 0.06, r_rot_fl, r_rot_fl, 48, "BCC_Ceiling_ACT")
+    b.add_cyl(U_ROT, V_ROT, Z_C1 + 0.072, Z_F2, r_rot_fl, r_rot_fl, 48, "BCC_Floor_Oak")
 
-    # 7.3 FLOOR 2 CEILINGS (exact octagonal cupola opening + 4 triangular corner seals -> ZERO sky slits!)
+    # 7.3 FLOOR 2 CEILINGS (airtight around Cupola, West Stair Tower & North Core -> ZERO sky holes!)
     cup_h = R_CUPOLA * math.cos(math.radians(22.5))
     cup_s = R_CUPOLA * math.sin(math.radians(22.5))
     b.add_box(in_u0, 0.00, in_v0, in_v1, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
-    b.add_box(0.02, U_ROT - r_rot_fl - 0.012, V_S_VEST + T_EXT + 0.016, V_ATRIUM - cup_h, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
-    b.add_box(U_ROT - r_rot_fl - 0.008, 7.40, -5.94, V_ATRIUM - cup_h, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
+    # Solid finished interior ceilings sealing West Stair Tower & North Central Core shafts 100% airtight!
+    b.add_box(U_W_STAIR + T_EXT + 0.008, in_u0 - 0.004, V_W_STAIR_S + T_EXT + 0.008, V_W_STAIR_N - T_EXT - 0.008, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_White")
+    b.add_box(U_N_CORE_W + T_EXT + 0.008, U_N_CORE_E - T_EXT - 0.008, in_v1 + 0.004, V_N_CORE - T_EXT - 0.008, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_White")
+    b.add_box(0.02, U_N_CORE_E - T_EXT - 0.008, V_N_VEST - T_EXT - 0.012, in_v1, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
+    b.add_box(0.02, U_ROT - r_fan - 0.008, V_S_VEST + T_EXT + 0.016, V_ATRIUM - cup_h, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
+    b.add_box(U_ROT - r_fan - 0.002, 7.40, -5.94, V_ATRIUM - cup_h, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     b.add_box(0.02, 7.40, V_ATRIUM + cup_h, V_N_VEST - T_EXT - 0.016, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     b.add_box(0.02, U_ATRIUM - cup_h, V_ATRIUM - cup_h + 0.004, V_ATRIUM + cup_h - 0.004, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     b.add_box(U_ATRIUM + cup_h, 7.40, V_ATRIUM - cup_h + 0.004, V_ATRIUM + cup_h - 0.004, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
@@ -1833,7 +1866,7 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
             tri.reverse()
         b.add_prism(tri, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     # 2F NE connector ceiling + Rotunda ceiling
-    b.add_box(7.42, 13.80, V_ROT + r_rot_fl + 0.012, V_NE_S + T_EXT, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
+    b.add_box(7.42, 13.80, V_ROT + r_fan + 0.008, V_NE_S + T_EXT, Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     _add_rotunda_spandrel_fans(Z_C2, Z_C2 + 0.08, "BCC_Ceiling_ACT")
     b.add_cyl(U_ROT, V_ROT, Z_C2 + 0.45, Z_C2 + 0.55, r_rot_fl, r_rot_fl, 24, "BCC_Ceiling_White")
     # NE Multipurpose Hall double-height acoustic ceiling w/ warm oak acoustic baffles!
@@ -1853,17 +1886,18 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
         b.add_box(pu - 0.25, pu + 0.25, pv - 0.25, pv + 0.25, Z_F2 - 0.260, Z_F2 + 0.02, "BCC_Wall_Ochre")
         b.add_box(pu - 0.22, pu + 0.22, pv - 0.22, pv + 0.22, Z_F2 + 0.028, Z_C2 - 0.008, "BCC_Wall_Cream")
 
-    # Iconic 2F Black Wrought-Iron Geometric Balcony Guardrail wrapping ALL 8 sides of the Octagonal Atrium!
+    # Iconic 2F Black Wrought-Iron Geometric Balcony Guardrail GROUNDED onto solid 2F oak deck w/ flush walnut handrail!
     for oi in range(8):
         a0 = math.radians(22.5 + oi * 45.0)
         a1 = math.radians(22.5 + (oi + 1) * 45.0)
-        p0 = (U_ATRIUM + (R_ATRIUM_IN - 0.10) * math.cos(a0), V_ATRIUM + (R_ATRIUM_IN - 0.10) * math.sin(a0))
-        p1 = (U_ATRIUM + (R_ATRIUM_IN - 0.10) * math.cos(a1), V_ATRIUM + (R_ATRIUM_IN - 0.10) * math.sin(a1))
+        r_rail = R_ATRIUM_IN - 0.04  # Seated solidly 6cm onto the 2F balcony slab!
+        p0 = (U_ATRIUM + r_rail * math.cos(a0), V_ATRIUM + r_rail * math.sin(a0))
+        p1 = (U_ATRIUM + r_rail * math.cos(a1), V_ATRIUM + r_rail * math.sin(a1))
         dx, dy = p1[0] - p0[0], p1[1] - p0[1]
         L = math.hypot(dx, dy)
         nx, ny = -dy / L, dx / L
-        # Skip thin overlap with piers by starting 0.28m from each pier center
-        f0, f1 = 0.28 / L, 1.0 - 0.28 / L
+        # Skip thin overlap with piers by starting 0.27m from each pier center
+        f0, f1 = 0.27 / L, 1.0 - 0.27 / L
         q0 = (p0[0] + dx * f0, p0[1] + dy * f0)
         q1 = (p0[0] + dx * f1, p0[1] + dy * f1)
 
@@ -1873,15 +1907,19 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
                 (q1[0] + hw * nx, q1[1] + hw * ny), (q0[0] + hw * nx, q0[1] + hw * ny),
             ], za, zb, mat)
 
-        _rail_bar(Z_F2 + 0.02, Z_F2 + 0.08, 0.032, "BCC_Iron_Black")        # Bottom shoe rail
-        _rail_bar(Z_F2 + 0.88, Z_F2 + 0.94, 0.032, "BCC_Iron_Black")        # Upper geometric frieze rail
-        _rail_bar(Z_F2 + 0.99, Z_F2 + 1.05, 0.044, "BCC_Wood_Walnut")       # Warm walnut top handrail!
+        _rail_bar(Z_F2 + 0.036, Z_F2 + 0.086, 0.032, "BCC_Iron_Black")        # Bottom shoe rail
+        _rail_bar(Z_F2 + 0.886, Z_F2 + 0.944, 0.032, "BCC_Iron_Black")        # Upper iron top rail
+        _rail_bar(Z_F2 + 0.950, Z_F2 + 1.015, 0.046, "BCC_Wood_Walnut")       # Warm walnut handrail seated FLUSH atop iron rail!
+        # 3 Solid steel mounting stanchion posts grounding shoe rail directly into 2F oak balcony slab!
+        for tf in (f0 + 0.04, 0.5 * (f0 + f1), f1 - 0.04):
+            su, sv = p0[0] + dx * tf, p0[1] + dy * tf
+            b.add_box(su - 0.024, su + 0.024, sv - 0.024, sv + 0.024, Z_F2 + 0.006, Z_F2 + 0.032, "BCC_Iron_Black")
         # Dense code-compliant black wrought-iron vertical balusters (<= 0.11m spacing) + decorative brass diamond medallions!
-        nb = max(12, int((L - 0.56) / 0.105))
+        nb = max(12, int((L - 0.54) / 0.105))
         for k in range(1, nb):
             t = f0 + (f1 - f0) * (k / nb)
             bu, bv = p0[0] + dx * t, p0[1] + dy * t
-            b.add_cyl(bu, bv, Z_F2 + 0.088, Z_F2 + 0.872, 0.011, 0.011, 8, "BCC_Iron_Black")
+            b.add_cyl(bu, bv, Z_F2 + 0.092, Z_F2 + 0.880, 0.011, 0.011, 8, "BCC_Iron_Black")
             if k % 5 == 0:
                 b.add_ellipsoid(bu, bv, Z_F2 + 0.50, 0.038, 0.038, 0.052, "BCC_Brass", 8, 6)
 
@@ -1902,9 +1940,15 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     # -------------------------------------------------------------------------
     # 7.5 1F SE ROTUNDA EXHIBITION GALLERY (PHOTO-MATCHED TO int_rotunda_exhibition_gallery.jpg!)
     # -------------------------------------------------------------------------
-    # Dark charcoal exhibition entry portal between Lobby and SE Rotunda + header plaque 'A JOURNEY THROUGH BLACK EXCELLENCE'!
+    # Dark charcoal exhibition entry portal between Lobby and SE Rotunda + header plaque + flanking dark slatted African sconces (int_rotunda_exhibition_gallery.jpg!)
     b.add_box(6.25, 6.65, -7.65, -7.20, Z_F1 + 0.028, Z_C1 - 0.008, "BCC_Wall_Cream")
     b.add_box(8.80, 9.20, -5.05, -4.60, Z_F1 + 0.028, Z_C1 - 0.008, "BCC_Wall_Cream")
+    # Twin flanking dark slatted wooden African archway light sconces on the Rotunda entry piers (8mm clear of walnut backbox!)
+    for su, sv in ((6.20, -7.16), (8.76, -4.56)):
+        b.add_box(su - 0.14, su + 0.10, sv - 0.10, sv + 0.14, Z_F1 + 1.65, Z_F1 + 2.38, "BCC_Wood_Walnut")
+        b.add_box(su - 0.16, su + 0.08, sv - 0.08, sv + 0.16, Z_F1 + 1.72, Z_F1 + 2.31, "BCC_Light_Warm")
+        for sz in (1.80, 1.94, 2.08, 2.22):
+            b.add_box(su - 0.18, su + 0.090, sv - 0.09, sv + 0.18, Z_F1 + sz, Z_F1 + sz + 0.035, "BCC_Bronze_Dark")
     # Diagonal dark-charcoal exhibition archway fascia facing NW toward Lobby (with packed retrospective header!)
     p_g0, p_g1 = (6.65, -7.35), (8.95, -4.95)
     b.add_prism([p_g0, p_g1, (p_g1[0] + 0.30, p_g1[1] - 0.30), (p_g0[0] + 0.30, p_g0[1] - 0.30)],
@@ -1926,7 +1970,7 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
         (mu_c - mw_h * mt_u, mv_c - mw_h * mt_v), (mu_c + mw_h * mt_u, mv_c + mw_h * mt_v),
         (mu_c + mw_h * mt_u + 0.12 * math.cos(m_ang), mv_c + mw_h * mt_v + 0.12 * math.sin(m_ang)),
         (mu_c - mw_h * mt_u + 0.12 * math.cos(m_ang), mv_c - mw_h * mt_v + 0.12 * math.sin(m_ang)),
-    ], Z_F1 + 0.028, Z_F1 + 3.15, "BCC_Wall_GalleryCharcoal")
+    ], Z_F1 + 0.044, Z_F1 + 3.15, "BCC_Wall_GalleryCharcoal")
     g_b.add_quad([
         (mu_c + (mw_h - 0.06) * mt_u - 0.015 * math.cos(m_ang), mv_c + (mw_h - 0.06) * mt_v - 0.015 * math.sin(m_ang), Z_F1 + 0.12),
         (mu_c - (mw_h - 0.06) * mt_u - 0.015 * math.cos(m_ang), mv_c - (mw_h - 0.06) * mt_v - 0.015 * math.sin(m_ang), Z_F1 + 0.12),
@@ -1977,9 +2021,9 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     # -------------------------------------------------------------------------
     # 7.7 1F SW FORMAL LOUNGE & ART GALLERY + NW OFFICES & 1F ADA RESTROOMS!
     # -------------------------------------------------------------------------
-    # Dividing wall separating SW Formal Lounge (v < -4.2) from NW Admin/Restrooms/Stair (v > -4.2)
-    b.add_wall_u_punched(in_u0, 0.00, -4.35, -4.18, z1_lo, z1_hi, [
-        (-13.20, -11.40, z1_lo, z1_lo + 2.35),  # Corridor to West stair & NW suite
+    # Dividing wall separating SW Formal Lounge (v < -4.2) from NW Admin/Restrooms/Corridor (stops cleanly East of enclosed West Stairwell at u = -13.16!)
+    b.add_wall_u_punched(-13.16, 0.00, -4.35, -4.18, z1_lo, z1_hi, [
+        (-12.60, -11.00, z1_lo, z1_lo + 2.35),  # Corridor doorway to NW suite & West stair
         (-3.20, -1.60, z1_lo, z1_lo + 2.35),    # Wide archway into Formal Lounge
     ], "BCC_Wall_Cream")
     # Dividing wall separating SW Lounge from South Lobby at u = -0.08 (wide cased gallery portal!)
@@ -2008,9 +2052,10 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
             for pv in (-10.17, -9.33):
                 b.add_box(pu, pu + 0.022, pv, pv + 0.022, Z_F1 + 0.966, Z_F1 + 1.874, "BCC_Bronze_Dark")
         b.add_ellipsoid(vu, -9.75, Z_F1 + 1.24, 0.16, 0.16, 0.24, "BCC_Brass", 18, 12)
-    # Continuous dark-oak baseboards in Formal Lounge
-    b.add_box(-15.90, -0.20, -4.385, -4.365, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    # Continuous dark-walnut baseboards in Formal Lounge (aligned cleanly with u = -13.16 partition!)
+    b.add_box(-13.14, -0.20, -4.385, -4.365, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
     b.add_box(-15.90, -0.20, in_v0 + 0.008, in_v0 + 0.028, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.008, in_u0 + 0.028, in_v0 + 0.032, -5.80, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
     add_framed_graphic(g_b, -10.80, -8.40, -4.42, -4.36, Z_F1 + 1.30, Z_F1 + 2.85, "S", "BCC_Artwork_Diaspora", "BCC_Wood_Walnut")
     add_framed_graphic(g_b, -7.80, -5.40, -4.42, -4.36, Z_F1 + 1.30, Z_F1 + 2.85, "S", "BCC_Artwork_Kente", "BCC_Wood_Walnut")
     for lu, lv in ((-11.5, -9.0), (-5.5, -9.0)):
@@ -2024,14 +2069,36 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     add_cased_door(b, -5.40, -4.30, 8.10, 8.26, z1_lo, z1_lo + 2.20, axis="U", swing=+1.0, ajar_deg=30.0)
     add_framed_graphic(g_b, -4.10, -3.86, 8.06, 8.09, z1_lo + 1.36, z1_lo + 1.66, "S", "BCC_ADA_Restroom", "BCC_Bronze_Dark", pad=0.010)
     add_restroom_suite(b, g_b, coll, root, -5.96, -2.32, 8.28, in_v1, Z_F1, Z_C1, "F1")
-    # NW Rehearsal Studio: conference table + seating + upright walnut rehearsal piano & bench + Central-West Heritage Gallery bench & credenza!
-    b.add_box(-13.80, -10.80, 6.20, 7.60, Z_F1 + 0.72, Z_F1 + 0.77, "BCC_Wood_Oak")
+    # NW Rehearsal Studio (Black Voices of Inspiration & Haraka Writers): richly furnished & brightly lit!
+    b.add_box(-13.80, -10.80, 5.40, 6.80, Z_F1 + 0.72, Z_F1 + 0.77, "BCC_Wood_Oak")
     for lu in (-13.65, -10.95):
-        for lv in (6.30, 7.45):
+        for lv in (5.50, 6.65):
             b.add_box(lu, lu + 0.06, lv, lv + 0.06, Z_F1 + 0.008, Z_F1 + 0.714, "BCC_Wood_Oak")
     for cu in (-13.2, -12.2, -11.2):
-        add_contoured_chair(b, cu, 5.65, Z_F1, 0.0)
-        add_contoured_chair(b, cu, 8.15, Z_F1, 180.0)
+        add_contoured_chair(b, cu, 4.85, Z_F1, 0.0)
+        add_contoured_chair(b, cu, 7.35, Z_F1, 180.0)
+    # 2-Tier Walnut Choral Rehearsal Risers + Burgundy Choir Chairs along North wall of NW Rehearsal Studio!
+    b.add_box(-14.60, -8.80, 11.40, 12.80, Z_F1 + 0.008, Z_F1 + 0.36, "BCC_Wood_Walnut")
+    b.add_box(-14.60, -8.80, 10.45, 11.39, Z_F1 + 0.008, Z_F1 + 0.18, "BCC_Wood_Walnut")
+    for cu in (-13.9, -12.7, -11.5, -10.3, -9.3):
+        add_contoured_chair(b, cu, 12.10, Z_F1 + 0.36, 0.0, "BCC_Fabric_Burgundy", "BCC_Wood_Oak")
+        add_contoured_chair(b, cu, 10.92, Z_F1 + 0.18, 0.0, "BCC_Fabric_Burgundy", "BCC_Wood_Oak")
+    # 4 Black Steel Sheet-Music Stands facing choir risers & piano!
+    for mu in (-13.6, -12.2, -10.8, -9.4):
+        b.add_cyl(mu, 9.45, Z_F1 + 0.008, Z_F1 + 0.04, 0.14, 0.04, 10, "BCC_Iron_Black")
+        b.add_cyl(mu, 9.45, Z_F1 + 0.044, Z_F1 + 1.06, 0.014, 0.014, 8, "BCC_Iron_Black")
+        b.add_box(mu - 0.24, mu + 0.24, 9.38, 9.52, Z_F1 + 1.064, Z_F1 + 1.38, "BCC_Iron_Black")
+    # Framed Burgundy & Ochre Acoustic Wall Panels + Framed Kente Art + Paneled Sheet-Music Storage Cabinet!
+    for av in (3.0, 6.8, 10.6):
+        b.add_box(in_u0 + 0.014, in_u0 + 0.064, av - 0.72, av + 0.72, Z_F1 + 1.25, Z_F1 + 2.65, "BCC_Wood_Walnut")
+        b.add_box(in_u0 + 0.068, in_u0 + 0.092, av - 0.66, av + 0.66, Z_F1 + 1.31, Z_F1 + 2.59,
+                  "BCC_Fabric_Burgundy" if av != 6.8 else "BCC_Wall_Ochre")
+    add_framed_graphic(g_b, -11.95, -9.75, in_v1 - 0.07, in_v1 - 0.02, Z_F1 + 1.55, Z_F1 + 2.95, "S", "BCC_Artwork_Kente", "BCC_Wood_Walnut")
+    # Paneled Oak Sheet-Music & Percussion Storage Cabinet on East wall South of piano
+    b.add_box(-6.75, -6.18, 5.20, 7.60, Z_F1 + 0.008, Z_F1 + 1.95, "BCC_Wood_Oak")
+    for dv in (5.35, 6.45):
+        b.add_box(-6.775, -6.755, dv, dv + 1.00, Z_F1 + 0.14, Z_F1 + 1.84, "BCC_Wood_Walnut")
+        b.add_box(-6.792, -6.780, dv + 0.46, dv + 0.50, Z_F1 + 0.90, Z_F1 + 1.12, "BCC_Bronze_Dark")
     # Upright mahogany rehearsal piano & piano bench along East wall of NW Rehearsal Studio (Black Voices of Inspiration!)
     b.add_box(-6.95, -6.28, 8.80, 10.40, Z_F1 + 0.008, Z_F1 + 1.26, "BCC_Wood_Walnut")
     b.add_box(-7.22, -6.96, 8.84, 10.36, Z_F1 + 0.68, Z_F1 + 0.78, "BCC_Wood_Walnut")
@@ -2039,44 +2106,113 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     b.add_box(-7.75, -7.35, 9.15, 10.05, Z_F1 + 0.44, Z_F1 + 0.49, "BCC_Wood_Walnut")
     for blv in (9.20, 9.95):
         b.add_box(-7.70, -7.40, blv, blv + 0.05, Z_F1 + 0.008, Z_F1 + 0.434, "BCC_Wood_Walnut")
-    # Central-West 1F Heritage Gallery bench + credenza + cultural vitrine (eliminating any sparse cutaway zone!)
+    # Continuous dark-walnut baseboards across 1F NW Rehearsal Studio & Central-West Gallery
+    b.add_box(in_u0 + 0.008, in_u0 + 0.028, -1.20, in_v1 - 0.03, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.032, -6.18, in_v1 - 0.028, in_v1 - 0.008, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(-6.178, -6.156, 4.24, in_v1 - 0.03, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(-5.974, -5.952, 4.24, 8.08, Z_F1 + 0.008, Z_F1 + 0.13, "BCC_Wood_Walnut")
+    # Central-West 1F Heritage Gallery: slatted oak bench + detailed 4-door museum credenza w/ brass pulls, pottery & art books!
     b.add_box(-4.60, -2.20, 2.60, 3.25, Z_F1 + 0.42, Z_F1 + 0.48, "BCC_Wood_Oak")
     for bu in (-4.45, -2.40):
         b.add_box(bu, bu + 0.08, 2.66, 3.19, Z_F1 + 0.008, Z_F1 + 0.414, "BCC_Wood_Walnut")
-    b.add_box(-5.90, -5.30, 4.80, 7.20, Z_F1 + 0.008, Z_F1 + 0.86, "BCC_Wood_Walnut")
-    add_framed_graphic(g_b, -5.96, -5.91, 5.00, 7.00, Z_F1 + 1.25, Z_F1 + 2.55, "E", "BCC_Artwork_Diaspora", "BCC_Wood_Walnut")
-    for lu, lv in ((-11.2, 6.5), (-3.5, 4.5)):
+    # Detailed 4-door paneled walnut museum credenza (recessed plinth, 4 doors w/ brass pulls, top tabletop & pottery!)
+    b.add_box(-5.86, -5.34, 4.86, 7.14, Z_F1 + 0.008, Z_F1 + 0.10, "BCC_Iron_Black")
+    b.add_box(-5.90, -5.32, 4.80, 7.20, Z_F1 + 0.106, Z_F1 + 0.82, "BCC_Wood_Walnut")
+    b.add_box(-5.92, -5.28, 4.78, 7.22, Z_F1 + 0.826, Z_F1 + 0.87, "BCC_Wood_Oak")
+    for ci in range(4):
+        cv0 = 4.86 + ci * 0.57
+        b.add_box(-5.316, -5.302, cv0 + 0.03, cv0 + 0.53, Z_F1 + 0.15, Z_F1 + 0.77, "BCC_Wood_Oak")
+        pv_h = cv0 + 0.46 if ci % 2 == 0 else cv0 + 0.10
+        b.add_box(-5.298, -5.282, pv_h - 0.01, pv_h + 0.01, Z_F1 + 0.54, Z_F1 + 0.68, "BCC_Brass")
+    # Sculpted African terracotta vase & stacked exhibition catalogs atop credenza!
+    b.add_ellipsoid(-5.60, 5.45, Z_F1 + 1.07, 0.15, 0.15, 0.19, "BCC_Terracotta_Pot", 18, 12)
+    b.add_cyl(-5.60, 5.45, Z_F1 + 1.24, Z_F1 + 1.33, 0.07, 0.10, 14, "BCC_Terracotta_Pot")
+    b.add_box(-5.76, -5.42, 6.20, 6.62, Z_F1 + 0.876, Z_F1 + 0.918, "BCC_Book_0")
+    b.add_box(-5.74, -5.44, 6.22, 6.60, Z_F1 + 0.922, Z_F1 + 0.960, "BCC_Book_2")
+    add_framed_graphic(g_b, -5.94, -5.90, 5.00, 7.00, Z_F1 + 1.25, Z_F1 + 2.55, "E", "BCC_Artwork_Diaspora", "BCC_Wood_Walnut")
+    add_framed_graphic(g_b, -5.94, -5.90, 0.40, 2.30, Z_F1 + 1.25, Z_F1 + 2.55, "E", "BCC_Artwork_Kente", "BCC_Wood_Walnut")
+    # Bright balanced lighting across NW Rehearsal Studio (3 troffers) & Central-West Gallery (2 troffers)!
+    for lu, lv in ((-13.4, 3.8), (-11.6, 8.8), (-8.4, 6.4), (-3.5, 5.2), (-3.5, 1.0)):
         add_ceiling_troffer(b, lu, lv, Z_C1, 0.72, 0.72)
-        add_fixture_light(coll, root, f"L_F1_NW_{int(abs(lu))}", lu, lv, Z_C1 - 0.14, 1.4, 1.4, 240.0)
+        add_fixture_light(coll, root, f"L_F1_NW_{int(abs(lu))}_{int(lv)}", lu, lv, Z_C1 - 0.14, 1.4, 1.4, 240.0)
 
-    # 7.8 CODE-COMPLIANT WEST STAIRWELL (u = -17.1..-13.4, v = -5.6..-1.3, F1 -> F2 w/ sloped plaster soffit & balusters!)
-    n_st = 16
-    st_dv = 3.80 / n_st
-    st_dz = (Z_F2 - Z_F1) / n_st
-    for i in range(n_st):
-        sv0 = -5.45 + i * st_dv
-        sv1 = sv0 + st_dv
-        sz1 = Z_F1 + (i + 1) * st_dz
-        b.add_box(-15.20, -13.65, sv0, sv1, max(Z_F1 + 0.014, sz1 - st_dz - 0.012), sz1 - 0.044, "BCC_Concrete")
-        b.add_box(-15.20, -13.65, sv0, sv1 + 0.018, sz1 - 0.036, sz1, "BCC_Wood_Oak")
-    b.add_sloped_prism_v(-15.16, -13.69, -5.436, Z_F1, Z_F1 + 0.06, -1.664, Z_F2 - 0.36, Z_F2 - 0.10, "BCC_Ceiling_White")
-    # Sloped iron handrail + dense vertical balusters along East stair edge (u = -13.56)
-    b.add_sloped_prism_v(-13.60, -13.52, -5.45, Z_F1 + 0.90, Z_F1 + 0.96, -1.65, Z_F2 + 0.90, Z_F2 + 0.96, "BCC_Iron_Black")
-    for k in range(1, 28):
-        f = k / 28.0
-        bv = -5.45 + f * 3.80
-        bz = Z_F1 + f * (Z_F2 - Z_F1)
-        b.add_cyl(-13.56, bv, bz + 0.05, bz + 0.892, 0.012, 0.012, 8, "BCC_Iron_Black")
-    # Code-compliant 2F West stairwell guardrail along South & East edges of stairwell opening (u = -13.18, v = -5.65..-1.25)!
-    b.add_box(-15.90, -13.18, -5.72, -5.64, Z_F2 + 0.94, Z_F2 + 1.00, "BCC_Iron_Black")
-    for k in range(1, 24):
-        bu = -15.85 + k * (2.62 / 24.0)
-        b.add_cyl(bu, -5.68, Z_F2 + 0.014, Z_F2 + 0.934, 0.011, 0.011, 8, "BCC_Iron_Black")
-    b.add_box(-13.22, -13.14, -5.65, -1.25, Z_F2 + 0.94, Z_F2 + 1.00, "BCC_Iron_Black")
-    for k in range(1, 36):
-        bv = -5.60 + k * (4.30 / 36.0)
-        b.add_cyl(-13.18, bv, Z_F2 + 0.014, Z_F2 + 0.934, 0.011, 0.011, 8, "BCC_Iron_Black")
-    add_fixture_light(coll, root, "L_WestStair", -14.8, -3.5, Z_C2 - 0.20, 1.2, 1.6, 220.0)
+    # -------------------------------------------------------------------------
+    # 7.8 ENCLOSED CODE-COMPLIANT WEST SWITCHBACK STAIRWELL (u = -17.30..-13.18, v = -5.75..-1.25, F1 <-> F2!)
+    # -------------------------------------------------------------------------
+    # Full-height continuous fire-rated stairwell enclosure walls (Z_F1..Z_C2 -> wraps slab edge in cream plaster & seals all corners airtight!)
+    b.add_wall_u_punched(in_u0, -13.18, -5.76, -5.58, z1_lo, z2_hi, [], "BCC_Wall_Cream")
+    b.add_wall_u_punched(in_u0, -13.18, -1.42, -1.24, z1_lo, z2_hi, [], "BCC_Wall_Cream")
+    b.add_wall_v_punched(-13.34, -13.18, -5.582, -1.418, z1_lo, z2_hi, [
+        (-5.35, -4.15, z1_lo, z1_lo + 2.30),
+        (-2.95, -1.75, z2_lo, z2_lo + 2.30),
+    ], "BCC_Wall_Cream")
+    add_cased_door(b, -5.35, -4.15, -13.34, -13.18, z1_lo, z1_lo + 2.30, axis="V", swing=+1.0, ajar_deg=42.0)
+    add_cased_door(b, -2.95, -1.75, -13.34, -13.18, z2_lo, z2_lo + 2.30, axis="V", swing=+1.0, ajar_deg=42.0)
+
+    # True 2-flight U-shaped switchback stair cleanly inside [-17.28..-13.36, -5.56..-1.44]!
+    z_mid = 0.5 * (Z_F1 + Z_F2)  # 2.27m exact mid-landing!
+    n_fl = 8
+    du_st = 2.20 / n_fl
+    dz_st = (z_mid - Z_F1) / n_fl
+    # Grounded Full-Width West Mid-Landing anchored straight into West Stair Tower walls!
+    b.add_box(U_W_STAIR + T_EXT + 0.012, -15.84, -5.54, -1.46, z_mid - 0.18, z_mid - 0.044, "BCC_Concrete")
+    b.add_box(U_W_STAIR + T_EXT + 0.012, -15.84, -5.54, -1.46, z_mid - 0.036, z_mid, "BCC_Wood_Oak")
+    # 2 Solid steel support columns grounding East corners of mid-landing down to F1 slab!
+    for lv_p in (-5.44, -1.56):
+        b.add_box(-15.92, -15.84, lv_p - 0.04, lv_p + 0.04, Z_F1 + 0.008, z_mid - 0.186, "BCC_Iron_Black")
+    # Flight 1 (Lower): Runs WEST (u = -13.64 -> -15.84) along South half (v = -5.48 .. -3.86), Z_F1 -> z_mid!
+    for i in range(n_fl):
+        su1 = -13.64 - i * du_st
+        su0 = su1 - du_st
+        sz1 = Z_F1 + (i + 1) * dz_st
+        nose = 0.0 if i == n_fl - 1 else 0.016
+        b.add_box(su0, su1, -5.48, -3.86, max(Z_F1 + 0.012, sz1 - dz_st - 0.014), sz1 - 0.044, "BCC_Concrete")
+        b.add_box(su0 - nose, su1, -5.48, -3.86, sz1 - 0.036, sz1, "BCC_Wood_Oak")
+    b.add_sloped_prism_u(-13.66, Z_F1 - 0.04, Z_F1 + 0.08, -15.82, z_mid - 0.38, z_mid - 0.14, -5.49, -3.85, "BCC_Ceiling_White")
+    # Flight 2 (Upper Return): Runs EAST (u = -15.84 -> -13.64) along North half (v = -3.14 .. -1.52), z_mid -> Z_F2!
+    for i in range(n_fl):
+        su0 = -15.84 + i * du_st
+        su1 = su0 + du_st
+        sz1 = z_mid + (i + 1) * dz_st
+        nose = 0.0 if i == n_fl - 1 else 0.016
+        b.add_box(su0, su1, -3.14, -1.52, max(z_mid + 0.012, sz1 - dz_st - 0.014), sz1 - 0.044, "BCC_Concrete")
+        b.add_box(su0, su1 + nose, -3.14, -1.52, sz1 - 0.036, sz1, "BCC_Wood_Oak")
+    b.add_sloped_prism_u(-15.82, z_mid - 0.34, z_mid - 0.08, -13.66, Z_F2 - 0.44, Z_F2 - 0.14, -3.15, -1.51, "BCC_Ceiling_White")
+    # 2F East Landing inside shaft connecting upper flight cleanly to 2F corridor door (u = -13.64..-13.35, v = -5.54..-1.46)!
+    b.add_box(-13.64, -13.35, -5.54, -1.46, Z_C1, Z_C1 + 0.06, "BCC_Ceiling_White")
+    b.add_box(-13.64, -13.35, -5.54, -1.46, Z_C1 + 0.072, Z_F2, "BCC_Floor_Oak")
+    # Grounded steel corner newel posts + sloped steel stringers + handrails + dense vertical balusters along inner stairwell well!
+    # Lower flight inner rail (v = -3.80) w/ sloped closed steel stringer grounding 100% of balusters!
+    b.add_box(-13.67, -13.61, -3.83, -3.77, Z_F1 + 0.008, Z_F1 + 0.98, "BCC_Iron_Black")
+    b.add_box(-15.87, -15.81, -3.83, -3.77, z_mid + 0.008, z_mid + 0.98, "BCC_Iron_Black")
+    b.add_sloped_prism_u(-13.64, Z_F1 + 0.010, Z_F1 + 0.130, -15.84, z_mid - 0.120, z_mid + 0.040, -3.848, -3.752, "BCC_Iron_Black")
+    b.add_sloped_prism_u(-13.64, Z_F1 + 0.90, Z_F1 + 0.96, -15.84, z_mid + 0.90, z_mid + 0.96, -3.83, -3.77, "BCC_Iron_Black")
+    for k in range(1, 18):
+        f = k / 18.0
+        bu = -13.64 - f * 2.20
+        bz = Z_F1 + f * (z_mid - Z_F1)
+        z_str_top = (Z_F1 + 0.130) + f * ((z_mid + 0.040) - (Z_F1 + 0.130))
+        b.add_cyl(bu, -3.80, z_str_top - 0.020, bz + 0.894, 0.011, 0.011, 8, "BCC_Iron_Black")
+    # Upper flight inner rail (v = -3.20) + sloped steel stringer + grounded newel posts at z_mid & Z_F2!
+    b.add_box(-15.87, -15.81, -3.23, -3.17, z_mid + 0.008, z_mid + 0.98, "BCC_Iron_Black")
+    b.add_box(-13.67, -13.61, -3.23, -3.17, Z_F2 + 0.008, Z_F2 + 0.98, "BCC_Iron_Black")
+    b.add_sloped_prism_u(-15.84, z_mid + 0.010, z_mid + 0.130, -13.64, Z_F2 - 0.120, Z_F2 + 0.040, -3.248, -3.152, "BCC_Iron_Black")
+    b.add_sloped_prism_u(-15.84, z_mid + 0.90, z_mid + 0.96, -13.64, Z_F2 + 0.90, Z_F2 + 0.96, -3.23, -3.17, "BCC_Iron_Black")
+    for k in range(1, 18):
+        f = k / 18.0
+        bu = -15.84 + f * 2.20
+        bz = z_mid + f * (Z_F2 - z_mid)
+        z_str_top = (z_mid + 0.130) + f * ((Z_F2 + 0.040) - (z_mid + 0.130))
+        b.add_cyl(bu, -3.20, z_str_top - 0.020, bz + 0.894, 0.011, 0.011, 8, "BCC_Iron_Black")
+    # 2F Safety Guardrail across open drop-off along South side of 2F East landing (u = -13.64, v = -5.54..-3.20) w/ grounded newels & shoe rail!
+    b.add_box(-13.67, -13.61, -5.52, -5.46, Z_F2 + 0.008, Z_F2 + 1.00, "BCC_Iron_Black")
+    b.add_box(-13.67, -13.61, -5.45, -3.24, Z_F2 + 0.010, Z_F2 + 0.056, "BCC_Iron_Black")
+    b.add_box(-13.67, -13.61, -5.48, -3.22, Z_F2 + 0.94, Z_F2 + 1.00, "BCC_Iron_Black")
+    for k in range(1, 20):
+        bv = -5.46 + k * (2.22 / 20.0)
+        b.add_cyl(-13.64, bv, Z_F2 + 0.062, Z_F2 + 0.934, 0.011, 0.011, 8, "BCC_Iron_Black")
+    add_ceiling_troffer(b, -15.20, -3.50, Z_C2, 0.72, 0.72)
+    add_fixture_light(coll, root, "L_WestStair", -15.20, -3.50, Z_C2 - 0.16, 1.4, 1.8, 260.0)
 
     # -------------------------------------------------------------------------
     # 7.9 FLOOR 2: SE ROTUNDA READING ROOM, SW BCC LIBRARY (RM 219), NW COMPUTER LAB (RM 204) & 2F RESTROOM!
@@ -2098,12 +2234,25 @@ def build_interior(b: UVBuilder, g_b: UVBuilder, coll: bpy.types.Collection, roo
     add_fixture_light(coll, root, "L_F2_Rotunda", U_ROT, V_ROT, Z_C2 - 0.08, 2.2, 2.2, 320.0)
 
     # 2F SW BCC LIBRARY (Room 219: u = -15.8..0.0, v = -13.4..-4.4 — 6,000+ books & study tables!)
-    b.add_wall_u_punched(in_u0, 0.00, -4.35, -4.18, z2_lo, z2_hi, [(-3.20, -1.60, z2_lo, z2_lo + 2.35)], "BCC_Wall_Cream")
+    b.add_wall_u_punched(-13.16, 0.00, -4.35, -4.18, z2_lo, z2_hi, [(-3.20, -1.60, z2_lo, z2_lo + 2.35)], "BCC_Wall_Cream")
     b.add_wall_v_punched(-0.16, 0.02, in_v0, -4.36, z2_lo, z2_hi, [(-9.80, -8.00, z2_lo, z2_lo + 2.40)], "BCC_Wall_Cream")
     add_cased_door(b, -9.80, -8.00, -0.16, 0.02, z2_lo, z2_lo + 2.40, axis="V", swing=-1.0, ajar_deg=45.0)
-    # 5 Double-sided floor-to-ceiling oak bookstacks stocked with colorful volumes!
-    for sv in (-12.4, -10.5, -8.6, -6.7):
-        add_bookstack(b, -15.40, -10.20, sv - 0.30, sv + 0.30, Z_F2, Z_F2 + 2.28, n_shelves=6)
+    # 4 Double-sided floor-to-ceiling oak bookstacks (pulled cleanly clear of South windows -> ZERO window clip!)
+    for sv in (-12.00, -10.20, -8.40, -6.60):
+        add_bookstack(b, -15.10, -10.20, sv - 0.30, sv + 0.30, Z_F2, Z_F2 + 2.28, n_shelves=6)
+    # Continuous dark-walnut baseboards across 2F Library, Computer Lab & Mezzanine!
+    b.add_box(-13.14, -0.20, -4.385, -4.365, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(-15.90, -0.20, in_v0 + 0.008, in_v0 + 0.028, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.008, in_u0 + 0.028, in_v0 + 0.032, -5.80, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.008, in_u0 + 0.028, -1.20, in_v1 - 0.03, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.032, -6.18, in_v1 - 0.028, in_v1 - 0.008, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(-6.178, -6.156, 4.24, in_v1 - 0.03, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    b.add_box(-5.974, -5.952, 4.24, 8.08, Z_F2 + 0.008, Z_F2 + 0.13, "BCC_Wood_Walnut")
+    # Clean interior walnut chair-rail molding along 2F exterior walls masking exterior brick/frieze masonry joint at Z=7.25!
+    b.add_box(in_u0 + 0.008, -0.20, in_v0 + 0.008, in_v0 + 0.026, 7.22, 7.28, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.008, in_u0 + 0.026, in_v0 + 0.030, -5.80, 7.22, 7.28, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.008, in_u0 + 0.026, -1.20, in_v1 - 0.03, 7.22, 7.28, "BCC_Wood_Walnut")
+    b.add_box(in_u0 + 0.030, -6.18, in_v1 - 0.026, in_v1 - 0.008, 7.22, 7.28, "BCC_Wood_Walnut")
     # Library oak reading tables, brass banker's lamps, contoured chairs & circulation desk!
     for tv in (-11.0, -7.2):
         b.add_box(-7.80, -4.40, tv - 0.60, tv + 0.60, Z_F2 + 0.72, Z_F2 + 0.77, "BCC_Wood_Oak")
