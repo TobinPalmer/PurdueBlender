@@ -1,6 +1,6 @@
 # HANDOFF: Matthews Hall (MTHW), massing_matthews_hall_mthw_9326885 (rank 36)
 
-Updated 2026-12-07 21:24 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
+Updated 2026-12-07 21:36 EST by the modeler (conversation 7eb161cc-f77a-4086-83cd-81453318ca39).
 Mode: exterior-only (brief 1.6). Split research (brief 1.7): research lead 9c21cbe3-80b4-4a26-8d38-3ee0eb04cfa4
 owns `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/`, `second_pass/sources/` and
 `second_pass/reference_index.json`. Think-like-claude rules (brief 1.8) apply. Work lives on master.
@@ -12,6 +12,11 @@ owns `research/second_pass/buildings/massing_matthews_hall_mthw_9326885/`, `seco
 - 21:23 EST re-queued in the main lane: Job A (r01 chain, background task-1815, position 12 of 12) and Job B (11
   baseline views from the cache copy, task-1816, position 13 of 13). Do not edit the builder once Job A's build
   step has started (check its log).
+- 21:28-21:34 EST (Job A still waiting, position 11 of 25): louver back plate / stone jambs / centre stile and the
+  bronze-toned portico header scrolls added to the builder (see `r01/change_log.md`); py_compile + express dry run
+  21:33 EST exit 0, 41 objects, 34676 faces (log `..._20261207_213356_30392.log`); cache copy
+  `scratch/build_good_a4c.py`. Job A's build step reads the builder when it starts, so r01 includes these fixes.
+  `tools/geom_preview.py` is now a z-buffer rasteriser (previews are not evidence).
 
 ## PAUSED (coordinator, 01:21Z = 20:21 EST, user request to halve running agents)
 - No Blender job of this building is queued or running. The two main-lane jobs queued at 20:19 EST (positions 25

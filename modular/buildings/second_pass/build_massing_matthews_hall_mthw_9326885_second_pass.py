@@ -168,6 +168,7 @@ COL = dict(
     infill=(150, 122, 92), concrete=(176, 172, 164), hood=(44, 44, 46), dark=(12, 12, 12),
     gold=(196, 160, 80),                                     # EST N7 sign 'P' (A2: gold tilted P)
     relief=(78, 92, 110),                                    # EST(S01) blue-grey carved panels of the S portico
+    bronze=(100, 86, 70),                                    # EST(S01 crop: header scrolls light-15% (96,83,71))
 )
 
 
@@ -379,8 +380,8 @@ def materials(A):
     P = 'MTHW_SP_'
     plain = dict(stone=0.78, frame=0.5, door=0.45, membrane=0.9, epdm=0.85, metal=0.5, coffer=0.8, trim=0.55,
                  green=0.5, white=0.4, lamp=0.25, infill=0.8, concrete=0.9, hood=0.6, dark=0.9, gold=0.35,
-                 relief=0.55)
-    metal = dict(frame=0.15, door=0.25, metal=0.6, trim=0.1, green=0.3, hood=0.5, gold=0.8)
+                 relief=0.55, bronze=0.45)
+    metal = dict(frame=0.15, door=0.25, metal=0.6, trim=0.1, green=0.3, hood=0.5, gold=0.8, bronze=0.2)
     A.mats.clear()
     A.mats['brick'] = mat_brick_american(P + 'Brick', LC('brick'), LC('mortar'))
     A.mats['glass'] = K.mat_glass(P + 'Glass', LC('glass'), 0.04)
@@ -672,9 +673,19 @@ def louver(W, i, u):
     for k in range(5):
         z = z0 + 0.03 + k * 0.055
         K.bm_box_oriented(wh, a, t, n, u - 0.45, u + 0.45, z, z + 0.03, -0.08, -0.03)
+    K.bm_box_oriented(wh, a, t, n, u - 0.012, u + 0.012, z0, z1, -0.085, -0.025)   # centre stile (D: '2-panel')
+    # dark back plate so the slat gaps read as a vent, not as the cut brick (edges run 0.01 into the wall solid)
+    K.bm_box_oriented(W.part('dark'), a, t, n, u - 0.47, u + 0.47, z0 - 0.01, z1 + 0.01, -0.099, -0.093)
     st = W.part('stone')
     K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, 0.0, z0, -0.02, 0.08)
     K.bm_box_oriented(st, a, t, n, u - 0.48, u + 0.48, z1, 1.22, -0.02, 0.08)
+    for s in (-1, 1):                              # stone jambs + reveal linings: no brick shows round the vent
+        K.bm_box_oriented(st, a, t, n, min(u + s * 0.46, u + s * 0.48), max(u + s * 0.46, u + s * 0.48),
+                          z0, z1, -0.02, 0.08)
+        K.bm_box_oriented(st, a, t, n, min(u + s * 0.452, u + s * 0.462), max(u + s * 0.452, u + s * 0.462),
+                          z0, z1, -0.10, 0.0)
+    K.bm_box_oriented(st, a, t, n, u - 0.46, u + 0.46, z0 - 0.002, z0 + 0.008, -0.10, 0.0)
+    K.bm_box_oriented(st, a, t, n, u - 0.46, u + 0.46, z1 - 0.008, z1 + 0.002, -0.10, 0.0)
     bm_side(st, a, t, n, [(-0.02, 1.22), (0.08, 1.22), (0.0, 1.40), (-0.02, 1.40)], u - 0.48, u + 0.48)
 
 
@@ -903,7 +914,7 @@ def s_portico(W, i):
     frieze reliefs (FRIEZE_RELIEF), soffit lights over the doors. Pier depth, base split, moulding overhangs,
     loggia floor height (from the A3 door foot) and ornament shapes EST."""
     a, t, n, L = W.edge(i)
-    st, rl, wh, dm, mt = (W.part(k) for k in ('stone', 'relief', 'white', 'door', 'metal'))
+    st, rl, wh, dm, bz = (W.part(k) for k in ('stone', 'relief', 'white', 'door', 'bronze'))
     u0, u1 = S_POR
     D = POR_D
     zs = CAP_Z[0] - 0.02                           # shaft top = capital necking bottom
@@ -981,8 +992,9 @@ def s_portico(W, i):
         box(st, u + hw - 0.008, u + hw, 0.0, zd, -0.24, 0.02)
         box(st, u - hw, u + hw, zd - 0.008, zd, -0.24, 0.02)
         box(W.part('lamp'), u - 0.11, u + 0.11, CAP_Z[1] - 0.03, CAP_Z[1], 0.88, 1.02)   # soffit downlight (S01)
-    # Continuous pierced scroll header MEASURED(A3) 3.46-3.68; S01 shows a dark ground with light scrolls running
-    # behind both columns from pilaster to pilaster. Vine + rosette pattern, relief depth and edge fillets EST.
+    # Continuous pierced scroll header MEASURED(A3) 3.46-3.68; S01 shows a dark ground with light bronze-toned scrolls
+    # running behind both columns from pilaster to pilaster. Vine + rosette pattern, relief depth and edge fillets EST;
+    # scroll colour EST from the S01 portico crop (COL['bronze']).
     zh0, zh1 = S_HEADER
     box(dm, xa, xb, zh0, zh1, 0.02, 0.04)
     for (za, zb) in ((zh0 - 0.015, zh0), (zh1, zh1 + 0.02)):
@@ -992,10 +1004,10 @@ def s_portico(W, i):
     pts = [(ua + (ub - ua) * j / nseg, zc + amp * math.sin(2 * math.pi * (ub - ua) * j / nseg / per))
            for j in range(nseg + 1)]
     for j in range(nseg):
-        bm_segment_uz(mt, a, t, n, pts[j], pts[j + 1], 0.018, 0.04, 0.055)
+        bm_segment_uz(bz, a, t, n, pts[j], pts[j + 1], 0.024, 0.04, 0.055)
     m = 0
     while ua + per * (0.25 + 0.5 * m) < ub - 0.04:
-        disc(mt, ua + per * (0.25 + 0.5 * m), zc - 0.045 if m % 2 == 0 else zc + 0.045, 0.03, 0.04, 0.06)
+        disc(bz, ua + per * (0.25 + 0.5 * m), zc - 0.045 if m % 2 == 0 else zc + 0.045, 0.034, 0.04, 0.06)
         m += 1
     for (za, zb, o) in ENT_S:
         box(st, u0 - o, u1 + o, za, zb, -0.02, D + o)

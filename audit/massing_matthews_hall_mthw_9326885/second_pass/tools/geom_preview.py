@@ -1,8 +1,9 @@
 """Offline flat-shaded preview of a geometry probe (.npz from mthw_geom_probe.py), numpy + PIL only (no Blender).
 
-Painter's algorithm (triangles sorted by mean depth), one flat colour per triangle = viewport colour (sRGB) x a
-simple directional shade. NOT an official render and never used as review evidence: it only lets the modeler catch
-gross geometry errors while the official build/render job waits in the main queue.
+Per-pixel z-buffer (barycentric rasterisation at 2x supersampling, perspective-correct depth), one flat colour per
+triangle = viewport colour (sRGB) x a simple directional shade. NOT an official render and never used as review
+evidence: it only lets the modeler catch gross geometry errors while the official build/render job waits in the main
+queue. (The first version used a painter's algorithm, which drew slivers of large wall triangles over small details.)
 
 Usage:
   python geom_preview.py <in.npz> <out.png> persp <views_match.json> <view name> [photo to place on the left]
@@ -37,18 +38,40 @@ def tri_colours(V, T, M, cols, eye_of, light):
     return np.clip(srgb(cols[M]) * s[:, None], 0, 1), ok
 
 
-def paint(P, depth, rgb, ok, W, H, ss=2, bg=(196, 212, 230), pre=None):
+def paint(P, depth, rgb, ok, W, H, ss=2, bg=(196, 212, 230), pre=None, persp_z=True):
+    """Z-buffer rasteriser. P (n, 3, 2) pixel coordinates, depth (n, 3) per-vertex depth (> 0 for persp)."""
     img = Image.new('RGB', (W * ss, H * ss), bg)
-    dr = ImageDraw.Draw(img)
     if pre:
-        pre(dr, ss)
+        pre(ImageDraw.Draw(img), ss)
+    cbuf = np.array(img)
+    zbuf = np.full((H * ss, W * ss), np.inf, np.float64)
     rgb8 = (rgb * 255).astype(np.uint8)
     Q = P * ss
-    for i in np.argsort(-depth):
-        if ok[i]:
-            q = Q[i]
-            dr.polygon([(q[0, 0], q[0, 1]), (q[1, 0], q[1, 1]), (q[2, 0], q[2, 1])], fill=tuple(int(x) for x in rgb8[i]))
-    return img.resize((W, H), Image.LANCZOS)
+    Hs, Ws = H * ss, W * ss
+    for i in np.nonzero(ok)[0]:
+        q = Q[i]
+        x0, x1 = max(int(np.floor(q[:, 0].min())), 0), min(int(np.ceil(q[:, 0].max())), Ws - 1)
+        y0, y1 = max(int(np.floor(q[:, 1].min())), 0), min(int(np.ceil(q[:, 1].max())), Hs - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        (ax, ay), (bx, by), (cx, cy) = q
+        den = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if abs(den) < 1e-9:
+            continue
+        X, Y = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        l1 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / den
+        l2 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / den
+        l3 = 1.0 - l1 - l2
+        inside = (l1 >= -1e-6) & (l2 >= -1e-6) & (l3 >= -1e-6)
+        if not inside.any():
+            continue
+        za, zb, zc = depth[i]
+        z = 1.0 / (l1 / za + l2 / zb + l3 / zc) if persp_z else l1 * za + l2 * zb + l3 * zc
+        sub = zbuf[y0:y1 + 1, x0:x1 + 1]
+        upd = inside & (z < sub)
+        sub[upd] = z[upd]
+        cbuf[y0:y1 + 1, x0:x1 + 1][upd] = rgb8[i]
+    return Image.fromarray(cbuf).resize((W, H), Image.LANCZOS)
 
 
 def persp(V, T, M, cols, cam):
@@ -78,7 +101,7 @@ def persp(V, T, M, cols, cam):
     def ground(dr, ss):
         if (gz > 0).all():
             dr.polygon([tuple(p * ss) for p in gp], fill=(118, 128, 104))
-    return paint(P, Z.mean(1), rgb, ok & ok_v & inb, W, H, pre=ground)
+    return paint(P, Z, rgb, ok & ok_v & inb, W, H, pre=ground)
 
 
 def ortho(V, T, M, cols, face, h0, z0, h1, z1, ppm):
@@ -90,7 +113,8 @@ def ortho(V, T, M, cols, face, h0, z0, h1, z1, ppm):
     side = np.cross([0.0, 0.0, 1.0], eye)
     light = unit(eye + np.array([0, 0, 0.9]) + 0.35 * side)
     rgb, ok = tri_colours(V, T, M, cols, lambda c: np.broadcast_to(eye, c.shape), light)
-    return paint(P, dep[T].mean(1), rgb, ok, W, H)
+    D = dep[T]
+    return paint(P, D - D.min() + 1.0, rgb, ok, W, H, persp_z=False)
 
 
 def main():
