@@ -126,17 +126,17 @@
       "source_id": "S09",
       "type": "ground_photo",
       "capture_date": "2013-06-24",
-      "approx_local_xyz_m": [-2.60, 64.55, 1.56],
-      "compass_bearing_deg": 176.0,
+      "approx_local_xyz_m": [-3.093, 65.603, 2.297],
+      "compass_bearing_deg": 177.8,
       "blender_camera_fit": {
         "image_size": [768, 1024],
-        "location_xyz_m": [-2.60, 64.55, 1.56],
-        "rotation_euler_xyz_deg": [86.55, -0.08, 184.01],
+        "location_xyz_m": [-3.093, 65.603, 2.297],
+        "rotation_euler_xyz_deg": [92.08, -0.19, 182.24],
         "sensor_width_mm": 36.0,
-        "focal_length_mm": 72.03,
-        "shift_x": -0.1280,
-        "shift_y": -0.4448,
-        "reprojection_rmse_px": 5.20
+        "focal_length_mm": 76.18,
+        "shift_x": -0.0627,
+        "shift_y": -0.2121,
+        "reprojection_rmse_px": 5.08
       },
       "faces_covered": ["north_central_pavilion_E05", "north_pediment", "north_roof_standing_seam"],
       "limitations": "Telephoto crop of central bay only; flanking trees clip outer pilaster edges; definitive detail view of 'ERECTED A.D. 1908.' tympanum, columns, 3x3 arched window, modillions, and standing-seam metal roof."
