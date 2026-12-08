@@ -1,0 +1,233 @@
+{
+  "building_id": "massing_twin_pines_cooperative_8f606f9",
+  "building_name": "Twin Pines Cooperative",
+  "coordinate_frame": "Campus world space (metres, +X east, +Y north, +Z up above local ground datum 190.10 m NAVD88; placement_origin_xy_m = null; simple massing asset retained in campus coordinates)",
+  "distinct_camera_positions_summary": {
+    "distinct_real_camera_stations": 10,
+    "note": "Street View yaw0/90/180/270 thumbnails from pano XKAFcpWp8-dXtncTT3msZQ count as ONE camera station (V10), not four. Distinct camera positions span nadir/off-nadir 3-inch orthophotos (2005, 2013, 2018, 2023), 2018 3DEP airborne LiDAR, SW street oblique, W frontal walk, W porch deck close-up, N W. 4th St lawn wide, N bench close-ups (2 positions), W. 4th & Waldron intersection pano, and 1954-55 archival W front."
+  },
+  "viewpoints": [
+    {
+      "view_id": "V01_IGIO_2023_SOUTH_OFFNADIR",
+      "source_id": "S01",
+      "type": "airborne_orthophoto_slight_south_offnadir",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [-330.0, 20.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "distance_category": "far_overhead",
+      "height_category": "aerial",
+      "faces_covered": [
+        "roof_all_facets",
+        "west_porch_roof",
+        "south_facade_west_segment",
+        "south_3sided_canted_bay",
+        "south_rear_wall_sunlit_openings",
+        "south_wooden_ada_ramp",
+        "east_parking_and_walk"
+      ],
+      "limitations": "0.0762 m/px native GSD; slight south-to-north off-nadir angle exposes sunlit South wall window rectangles and canted bay facets, while North wall is in self-shadow."
+    },
+    {
+      "view_id": "V02_IGIO_2013_LEAF_OFF_ROOF",
+      "source_id": "S02",
+      "type": "airborne_orthophoto",
+      "capture_date": "2013-03/04 (spring leaf-off)",
+      "approx_campus_xyz_m": [-330.0, 73.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "distance_category": "far_overhead",
+      "height_category": "aerial",
+      "faces_covered": [
+        "roof_all_8_slopes_and_valleys",
+        "main_ridge_and_2m_ns_transverse_ridge",
+        "central_brick_chimney",
+        "east_hip_attic_dormer_and_ridge_curb",
+        "west_front_cross_gable",
+        "south_bay_cross_gable",
+        "west_porch_roof_and_steps",
+        "south_ada_ramp_and_pad",
+        "east_sidewalk_and_stoop_zone"
+      ],
+      "limitations": "Near-vertical 3-inch orthophoto; resolves roof intersections, dormers, chimney, steps, and walks sharply (~5 cm/px), but does not show vertical East or North wall elevations."
+    },
+    {
+      "view_id": "V03_LIDAR_3DEP_2018",
+      "source_id": "S04",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [-330.0, 73.0, 1200.0],
+      "compass_bearing_deg": null,
+      "distance_category": "far_overhead",
+      "height_category": "aerial",
+      "faces_covered": [
+        "roof_planes_3d",
+        "west_porch_roof_3d",
+        "central_chimney_3d",
+        "south_ada_ramp_guardrail_3d",
+        "perimeter_ground_datum"
+      ],
+      "limitations": "QL2 point spacing (~0.45 m; 12,174 returns in block); measures roof pitches (39.0-41.9 deg), ridge Z (10.19 m), eave Z (5.85-5.95 m), porch roof Z (3.31-3.80 m), and chimney Z (10.55 m) to +/-0.07 m, not facade fenestration."
+    },
+    {
+      "view_id": "V04_SW_WALDRON_OBLIQUE_2011",
+      "source_id": "S08",
+      "type": "ground_photo_oblique",
+      "capture_date": "2011-11-16 (published; leaf-off sunny)",
+      "approx_campus_xyz_m": [-351.5, 63.0, 1.55],
+      "compass_bearing_deg": 52.0,
+      "blender_camera_match_approx": {
+        "location_xyz_m": [-351.5, 63.0, 1.55],
+        "target_xyz_m": [-337.5, 72.5, 4.8],
+        "focal_length_mm_35mm_equiv": 35.0
+      },
+      "distance_category": "medium_14m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "west_front_facade_full",
+        "west_front_porch_all_columns_and_rails",
+        "west_front_cross_gable_attic_window",
+        "south_facade_west_segment",
+        "south_3sided_canted_bay_west_and_center",
+        "south_wooden_ada_ramp",
+        "south_rear_wall_foreshortened"
+      ],
+      "limitations": "Shows pre-repaint white siding and black shutters (superseded in color by S05-S07/S10-S12, though architecture is unchanged); two bare tree trunks partially cross the SW porch corner, and steep foreshortening compresses the eastern bays of South rear wall."
+    },
+    {
+      "view_id": "V05_WEST_FRONT_WALK_CURRENT",
+      "source_id": "S05",
+      "type": "ground_photo_frontal",
+      "capture_date": "c. 2023-2025",
+      "approx_campus_xyz_m": [-347.5, 74.6, 1.65],
+      "compass_bearing_deg": 90.0,
+      "blender_camera_match_approx": {
+        "location_xyz_m": [-347.5, 74.6, 1.65],
+        "target_xyz_m": [-340.1, 74.6, 3.6],
+        "focal_length_mm_35mm_equiv": 26.0
+      },
+      "distance_category": "near_7m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "west_front_entry_bay_L1_and_L2",
+        "west_porch_nw_and_center_columns_piers",
+        "west_porch_frieze_and_lantern",
+        "rusticated_foundation_and_front_walk"
+      ],
+      "limitations": "Group portrait hides lower leaves of the front door and step risers; southern half of West facade is outside right frame."
+    },
+    {
+      "view_id": "V06_WEST_PORCH_COLUMNS_CURRENT",
+      "source_id": "S06",
+      "type": "ground_photo_frontal",
+      "capture_date": "Contemporary",
+      "approx_campus_xyz_m": [-348.5, 74.5, 1.55],
+      "compass_bearing_deg": 88.0,
+      "distance_category": "near_8m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "west_porch_columns_and_engaged_rear_pilaster",
+        "west_porch_brick_piers_and_caps",
+        "west_porch_fretwork_railing",
+        "west_door_entablature_322"
+      ],
+      "limitations": "Cropped below porch roof cornice; residents obscure front steps and lower door."
+    },
+    {
+      "view_id": "V07_WEST_PORCH_DECK_DOOR_2024",
+      "source_id": "S07",
+      "type": "porch_closeup",
+      "capture_date": "2024 autumn",
+      "approx_campus_xyz_m": [-341.4, 73.8, 1.65],
+      "compass_bearing_deg": 35.0,
+      "distance_category": "close_1.5m",
+      "height_category": "porch_deck_eye_level",
+      "faces_covered": [
+        "west_front_door_panel_and_glass_detail",
+        "west_porch_north_return_fretwork_railing",
+        "west_porch_gray_concrete_deck",
+        "clapboard_siding_profile"
+      ],
+      "limitations": "Tight close-up on porch deck; covers entry door leaf, northern rail return, and clapboard profile only."
+    },
+    {
+      "view_id": "V08_NORTH_LAWN_WIDE_2011",
+      "source_id": "S09",
+      "type": "ground_photo_frontal_north",
+      "capture_date": "2011-11-16 (published)",
+      "approx_campus_xyz_m": [-333.5, 87.5, 1.55],
+      "compass_bearing_deg": 182.0,
+      "blender_camera_match_approx": {
+        "location_xyz_m": [-333.5, 87.5, 1.55],
+        "target_xyz_m": [-333.0, 77.0, 4.2],
+        "focal_length_mm_35mm_equiv": 35.0
+      },
+      "distance_category": "medium_11m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "north_northeast_wing_wall_V04_V03",
+        "north_2m_stepback_return_V03_V02",
+        "north_recessed_main_wall_V02_V00",
+        "north_roof_slope",
+        "west_porch_north_eave_return"
+      ],
+      "limitations": "Two evergreen pine trunks and group standing at boulder partially mask lower L1 window sills; shows 2011 white/black paint prior to sage/olive repaint."
+    },
+    {
+      "view_id": "V09_NORTH_BENCH_CLOSEUPS_CURRENT",
+      "source_id": "S10, S11",
+      "type": "ground_photo_closeup_north",
+      "capture_date": "c. 2023-2025 autumn",
+      "approx_campus_xyz_m": [-335.3, 80.3, 1.45],
+      "compass_bearing_deg": 180.0,
+      "distance_category": "close_3.3m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "north_recessed_main_wall_stair_landing_window",
+        "north_recessed_main_wall_westmost_tall_L1_window",
+        "north_clapboard_and_shutter_palette"
+      ],
+      "limitations": "Close framing behind the white 'Twin Pines' bench; covers X=-337.5..-332.5 m zone of Recessed Main North Wall."
+    },
+    {
+      "view_id": "V10_4TH_WALDRON_INTERSECTION_2026",
+      "source_id": "S12",
+      "type": "street_panorama_station",
+      "capture_date": "2026-04",
+      "approx_campus_xyz_m": [-360.5, 96.9, 2.50],
+      "compass_bearing_deg": 90.0,
+      "distance_category": "distant_35m",
+      "height_category": "vehicle_roof_2.5m",
+      "faces_covered": [
+        "north_northeast_wing_L1_and_L2",
+        "north_recessed_main_wall_L1_windows_and_bench"
+      ],
+      "limitations": "Single street station ~35 m NW of house (yaw0/90/180/270 in prior dossier are rotations of this one station); pine canopy hides North roof ridge and upper L2 heads, though L1 openings under canopy are legible in yaw90."
+    },
+    {
+      "view_id": "V11_WEST_PORCH_ARCHIVAL_1955",
+      "source_id": "S13",
+      "type": "archival_ground_photo",
+      "capture_date": "1954-1955",
+      "approx_campus_xyz_m": [-347.5, 74.5, 1.50],
+      "compass_bearing_deg": 90.0,
+      "distance_category": "near_7m",
+      "height_category": "eye_level",
+      "faces_covered": [
+        "west_porch_columns_door_casing_and_siding_1954_state"
+      ],
+      "limitations": "Black-and-white historical yearbook group portrait; used only to verify architectural continuity since 1954 opening."
+    }
+  ],
+  "missing_viewpoints": [
+    {
+      "target": "East Rear Elevation (GIS Edge V05->V04, X=-317.18 m) ground-level close-up",
+      "tried": [
+        "All 7 Twin Pines Wix pages and 19 embedded media files",
+        "Purdue e-Archives (/twinpines 44 composites, /debris 230 hits 1940-1993, /ua175, /AESMimeoHE)",
+        "Neighboring Lawson Hall 94 construction/dedication photos (2004-2006) and 2015 CC-BY Flickr campus aerials",
+        "Wikimedia Commons API and Purdue News / HHS blog archives",
+        "IGIO 2005, 2013, 2018, and 2023 3-inch orthophotos (plan/roof/walkway visible, vertical wall hidden)"
+      ],
+      "impact": "East Hip roof, attic dormer, ridge curb, wall length (11.01 m), eave height (5.90 m), and parking-lot concrete walk/stoop are measured from IGIO 3-inch ortho + 3DEP LiDAR, but exact East wall window/door count is unverified from ground photography."
+    }
+  ]
+}

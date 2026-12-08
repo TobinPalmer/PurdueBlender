@@ -1,0 +1,182 @@
+{
+  "building_id": "massing_the_moosehead_lounge_f81529e",
+  "building_name": "The Moosehead Lounge (434 North Grant Street)",
+  "coordinate_frame": "Direct campus world-space coordinates (metres, +X east, +Y north, +Z up above local perimeter ground median Z0 = 188.342 m NAVD88; campus geographic origin lat 40.4274, lon -86.9137).",
+  "building_centroid_campus_xy_m": [307.2, 151.4],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_2023_OFFNADIR_SN",
+      "source_id": "S01",
+      "type": "high_res_orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [308.0, 95.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "near-nadir aerial with slight S->N oblique lean (~5 deg)",
+      "distance_class": "overhead_high_res_0.076m_px",
+      "faces_covered": [
+        "roof_all_8_facets",
+        "south_main_gable_2f_wall_and_rake",
+        "east_wing_south_fascia_line",
+        "west_porch_roof_and_steps",
+        "north_bulkhead_plan",
+        "east_parking_and_grant_lutz_walks"
+      ],
+      "limitations": "Slight S->N off-nadir angle exposes South 2F gable wall and its 2 symmetric windows, but 1F walls under eaves/porch and North/West/East vertical walls remain concealed or occluded by W Lutz Ave conifers."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018_3D",
+      "source_id": "S02",
+      "type": "airborne_lidar_point_cloud",
+      "capture_date": "2018-04-20",
+      "approx_campus_xyz_m": [308.0, 152.0, 1200.0],
+      "compass_bearing_deg": null,
+      "perspective": "3D point cloud (1,223 building+buffer returns; plan + 3 orthographic cross-sections)",
+      "distance_class": "measured_3d_point_cloud",
+      "faces_covered": [
+        "west_porch_shed_roof_P1",
+        "main_house_west_slope_P2",
+        "main_house_east_slope_and_ne_catslide_P3",
+        "west_front_cross_gable_P4_P5",
+        "east_rear_gabled_dormer_P6",
+        "north_basement_bulkhead_roof",
+        "east_1story_wing_gable_P7_P8",
+        "surrounding_street_lawn_and_lot_grades"
+      ],
+      "limitations": "QL2 point spacing (~0.45-0.65 m) measures all 8 roof planes, ridges, eaves, porch shed, and bulkhead heights to +/-0.02-0.05 m RMSE, and penetrates W Lutz Ave conifers on last returns, but does not capture vertical wall fenestration."
+    },
+    {
+      "view_id": "V03_INDIANA_CURRENT_IMAGERY_EXPORT",
+      "source_id": "S03",
+      "type": "orthophoto_footprint_registration",
+      "capture_date": "2023-02-11",
+      "approx_campus_xyz_m": [308.0, 145.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "near-nadir orthophoto with OSM 910910470 vs 2018 state polygon 409924 overlay",
+      "distance_class": "overhead_high_res_0.076m_px",
+      "faces_covered": [
+        "roof_all",
+        "west_porch_drip_line",
+        "south_gap_to_432_n_grant"
+      ],
+      "limitations": "Same base aerial epoch as S01; resolves planimetric conflict with 2018 merged polygon 409924, not vertical wall elevations."
+    },
+    {
+      "view_id": "V04A_WAYBACK_2014_02_20",
+      "source_id": "S04",
+      "type": "historical_satellite_nadir",
+      "capture_date": "2014-02-20 (Wayback release 10)",
+      "approx_campus_xyz_m": [308.0, 152.0, 600000.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "high-sun winter satellite view (Zoom 19)",
+      "distance_class": "overhead_medium_res_0.30m_px",
+      "faces_covered": [
+        "roof_all_facets_pre_reroof",
+        "west_front_cross_gable",
+        "east_rear_dormer"
+      ],
+      "limitations": "0.30 m/px Zoom-19 resolution; documents pre-2019 light-medium gray asphalt shingle roof and confirms identical cross-gable + rear-dormer roof geometry prior to c.2019-2020 re-roofing."
+    },
+    {
+      "view_id": "V04B_WAYBACK_2020_12_16_TO_2024_03_28",
+      "source_id": "S04",
+      "type": "satellite_multi_epoch",
+      "capture_date": "2020-12-16 (rel 29260) & 2024-03-28 (rel 13968)",
+      "approx_campus_xyz_m": [308.0, 152.0, 600000.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "multi-season satellite views (Zoom 19)",
+      "distance_class": "overhead_medium_res_0.30m_px",
+      "faces_covered": [
+        "roof_all_facets_post_reroof",
+        "south_gable_sunlit_rake"
+      ],
+      "limitations": "0.30 m/px resolution; confirms warm reddish-brown roof shingle replacement occurred between 2018-09 and 2020-12 and persists unchanged in 2024-2025."
+    },
+    {
+      "view_id": "V05_PB2613_OBLIQUE_SW_TO_NE",
+      "source_id": "S05",
+      "type": "archival_helicopter_oblique",
+      "capture_date": "2007-10-30",
+      "approx_campus_xyz_m": [-220.0, -320.0, 260.0],
+      "compass_bearing_deg": 48.0,
+      "perspective": "distant elevated oblique looking NE across Northwestern Parking Garage",
+      "distance_class": "far_oblique_710m",
+      "faces_covered": [
+        "upper_west_cross_gable_and_south_slope_silhouette"
+      ],
+      "limitations": "Captured at ~710 m range near right frame margin in leaf-on October; Northwestern Parking Garage upper deck and street trees occlude Floor 1 and West porch; shows historical 2007 gray roof."
+    },
+    {
+      "view_id": "V06_PB2618_OBLIQUE_SE_TO_NW",
+      "source_id": "S06",
+      "type": "archival_helicopter_oblique",
+      "capture_date": "2007-10-30",
+      "approx_campus_xyz_m": [820.0, -340.0, 280.0],
+      "compass_bearing_deg": 310.0,
+      "perspective": "distant elevated oblique looking NW across Chauncey toward Knoy Hall & PGNW",
+      "distance_class": "far_oblique_710m",
+      "faces_covered": [
+        "upper_south_east_roof_context"
+      ],
+      "limitations": "Captured at ~710 m range at right frame margin in leaf-on October; dense deciduous canopy conceals East 1-story wing and lower walls."
+    },
+    {
+      "view_id": "V07_ASSESSOR_CAMA_SKETCH_AND_OSM_GROUND_SURVEY",
+      "source_id": "S07",
+      "type": "planimetric_survey_and_cama_record",
+      "capture_date": "2018-2026 (OSM 2021-02-25; WL BPW 2026-02-19; CAMA 2024-2026)",
+      "approx_campus_xyz_m": [306.0, 152.0, 0.0],
+      "compass_bearing_deg": null,
+      "perspective": "ground-verified tape-measured Assessor sketch + micro-mapped OSM entrances/steps",
+      "distance_class": "direct_planimetric",
+      "faces_covered": [
+        "west_porch_and_unit1_unit2_entrances",
+        "north_bulkhead_cellar_entrance",
+        "ne_vestibule_secondary_entrance",
+        "north_east_wing_unit3_entrance",
+        "all_foundation_wall_vs_eave_lines"
+      ],
+      "limitations": "Provides exact sub-area square footages, story counts, '2/6 Masonry' construction ratio, 5 door positions/levels, and step counts, but no elevation drawings or window schedules. Six 2014-10-30 County Cyclical Photo GPS points (RIMG0317-RIMG0322) are logged on the plan, while their image files on beacon.schneidercorp.com are HTTP 403 gated."
+    },
+    {
+      "view_id": "V08_WEIDA_442_GRANT_STREETSCAPE",
+      "source_id": "S08",
+      "type": "adjacent_parcel_ground_photo",
+      "capture_date": "contemporary winter leaf-off",
+      "approx_campus_xyz_m": [280.0, 172.0, 1.6],
+      "compass_bearing_deg": 45.0,
+      "perspective": "eye-level street oblique of 442-454 N Grant St (~18 m north across W Lutz Ave)",
+      "distance_class": "near_context_only",
+      "faces_covered": [],
+      "limitations": "Camera faces NE away from 434 N Grant St; documents adjacent N Grant St curb, sidewalk, and local multi-unit residential brick/vinyl trim context only."
+    },
+    {
+      "view_id": "V09_ORTHO_IGIO_2005_2013_LEAFOFF",
+      "source_id": "S09",
+      "type": "historical_high_res_orthophoto_pair",
+      "capture_date": "Spring 2005 & Spring 2013 (leaf-off)",
+      "approx_campus_xyz_m": [308.0, 151.0, 600.0],
+      "compass_bearing_deg": 0.0,
+      "perspective": "near-nadir high-contrast leaf-off aerials (Indiana_2005_Imagery & Indiana_2013_Imagery)",
+      "distance_class": "overhead_high_res_0.08_to_0.15m_px",
+      "faces_covered": [
+        "roof_shingle_course_orientations",
+        "central_masonry_chimney_and_shadow",
+        "north_basement_bulkhead_pre_conifer_growth",
+        "west_porch_steps_and_roof_valleys"
+      ],
+      "limitations": "Overhead view only; resolves shingle course directions (N-S on main West/East slopes, E-W on West/East dormers and 1S East wing), central masonry chimney at (304.4, 152.1), and 2005 uncovered North cellar bulkhead, but not vertical wall openings."
+    },
+    {
+      "view_id": "V10_ECN_CAM67_2020_OCCLUSION_CHECK",
+      "source_id": "S11",
+      "type": "elevated_campus_webcam_4k",
+      "capture_date": "2020-03-17 (also checked 2019-12-21, 2020-02-15, 2020-08-04, 2021-02-20; plus cam06, cam15, cam34, cam68, cam91)",
+      "approx_campus_xyz_m": [95.7, -48.5, 14.2],
+      "compass_bearing_deg": 60.8,
+      "perspective": "elevated 4K oblique looking ENE across MGL demolition & Knoy Hall",
+      "distance_class": "far_oblique_281m_occluded",
+      "faces_covered": [],
+      "limitations": "Pinhole camera calibration proves 434 N Grant St (u=1092, v=619, depth=280.8 m) is 100% occluded behind Knoy Hall's 4-story West brick wing; cam68 is similarly occluded behind Electrical Engineering (EE)."
+    }
+  ]
+}

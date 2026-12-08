@@ -1,0 +1,221 @@
+{
+  "building_id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
+  "updated_at": "2026-12-08T06:05:00Z",
+  "coordinate_frame": "campus_local_metres (+X east, +Y north, Z above 189.851 m NAVD88 local grade)",
+  "distinct_exterior_viewpoint_count": 11,
+  "viewpoints": [
+    {
+      "id": "LOCALIST_SSW",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/localist_jnsn_ssw_1200x800.jpg",
+      "type": "ground_photo",
+      "capture_date": "c. 2018-2022",
+      "faces": [
+        "Seg 0 (SW long wall, full raking)",
+        "Seg 11 (SE-south precast return, direct)",
+        "Seg 10 (SE brick core SW cheek, direct)",
+        "Seg 9 (SE brick core end wall & sunken courtyard, direct)"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -166.5,
+          182.0,
+          1.65
+        ],
+        "heading_deg": 18.0,
+        "pitch_deg": 4.0,
+        "hfov_deg": 54.0,
+        "distance_to_nearest_corner_m": 23.3,
+        "calibration": "1D projective homography on Seg 0 fascia plane (V1 u=0 to V0 u=29.318 m; 3-fin fit predicts V0 within 0.1 px at x=626.1 px)"
+      },
+      "visibility_limits": "Street trees partially screen Seg 0 Bays 1-9; L1 recessed wall in overhang shade (resolved in DERIVED_SHADOW_L1)."
+    },
+    {
+      "id": "WB00_JNSN1_ESE",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_jnsn1_ese_entry.jpg",
+      "type": "ground_photo",
+      "capture_date": "<= 2001-06-13",
+      "faces": [
+        "Seg 9 (SE brick core end wall, oblique)",
+        "Seg 8 (SE core NE cheek)",
+        "Seg 7 (SE-east precast entrance flank & recessed East entrance JNSN2, near-frontal)"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -126.0,
+          196.0,
+          1.6
+        ],
+        "heading_deg": 308.0,
+        "pitch_deg": 3.0,
+        "distance_to_nearest_corner_m": 18.5
+      },
+      "visibility_limits": "Low resolution (225x138 px); conifer tree overlaps right edge V7."
+    },
+    {
+      "id": "WB01_WSW",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_abouttheschool_johnson_wsw.jpg",
+      "type": "ground_photo",
+      "capture_date": "<= 2006-01-16",
+      "faces": [
+        "Seg 1 (NW-west precast entrance flank & JNSN1 loggia, oblique)",
+        "Seg 3 & Seg 2 (NW brick core upper mass)",
+        "Seg 0 (SW long wall, raking)"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -198.0,
+          224.0,
+          1.6
+        ],
+        "heading_deg": 82.0,
+        "pitch_deg": 2.0,
+        "distance_to_nearest_corner_m": 21.8
+      },
+      "visibility_limits": "300x225 px; canopy screens Seg 3 lower and northern brick wall."
+    },
+    {
+      "id": "WB02_SW_OBLIQUE",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2006_cne_johnsonhall_sw_oblique.jpg",
+      "type": "ground_photo",
+      "capture_date": "<= 2006-08-14",
+      "faces": [
+        "Seg 0 (SW long wall precast fins & recessed L1 brick wall with vertical slit windows)"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -188.0,
+          220.0,
+          1.6
+        ],
+        "heading_deg": 105.0,
+        "pitch_deg": 4.0,
+        "distance_to_nearest_corner_m": 13.3
+      },
+      "visibility_limits": "250x275 px; shows Bays 2-12 of Seg 0."
+    },
+    {
+      "id": "WB03_W_CORNER",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2010_aboutus_johnson_with_people_w_close.jpg",
+      "type": "ground_photo",
+      "capture_date": "<= 2010-06-09",
+      "faces": [
+        "V1 West corner brick column & loggia soffit",
+        "Seg 0 Bays 1-5 (close-up)",
+        "Seg 1 corner pier & loggia opening"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -187.5,
+          222.5,
+          1.55
+        ],
+        "heading_deg": 75.0,
+        "pitch_deg": 6.0,
+        "distance_to_nearest_corner_m": 11.8
+      },
+      "visibility_limits": "320x512 px close-up crop around V1 corner."
+    },
+    {
+      "id": "GSV07_WSW",
+      "reference": "Google Street View pano A9uia6rcKZF_CDi5NSntjQ (metadata only, no image redistributed)",
+      "type": "street_panorama",
+      "capture_date": "2007-09",
+      "faces": [
+        "Seg 0 (SW long wall upper window band through trees)"
+      ],
+      "estimated_pose_campus_m": {
+        "position_m": [
+          -186.78,
+          204.04,
+          2.4
+        ],
+        "heading_deg": 110.44,
+        "pitch_deg": 0.0,
+        "distance_to_nearest_corner_m": 24.7
+      },
+      "visibility_limits": "Heavy September foliage screens L1 and ends."
+    },
+    {
+      "id": "EA2613_SSE_AERIAL",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/earchives_2613_2007_sse_aerial.jpg",
+      "type": "aerial_oblique",
+      "capture_date": "2007-10-30",
+      "faces": [
+        "Seg 7 (SE-east entrance flank, 4 upper windows unobstructed)",
+        "Seg 9 & Seg 10 (SE brick core)",
+        "Seg 11 & Seg 0 (SW precast box)",
+        "Roof membrane & SE-central RTU"
+      ],
+      "estimated_pose_campus_m": {
+        "description": "Elevated aircraft oblique SSE of Life Science / Mechanical Engineering (~450 m SSE, alt ~220 m), looking NNW (~330 deg)"
+      },
+      "visibility_limits": "Background crop (~260x165 px native on JNSN); resolves L2 bay counts and roof massing cleanly, finer L1 trim below pixel limit."
+    },
+    {
+      "id": "EA2617_SSW_AERIAL",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/earchives_2617_2007_ssw_aerial.jpg",
+      "type": "aerial_oblique",
+      "capture_date": "2007-10-30",
+      "faces": [
+        "Seg 0 (SW long wall)",
+        "Seg 11, Seg 10, Seg 9",
+        "Seg 7 (oblique)",
+        "Roof"
+      ],
+      "estimated_pose_campus_m": {
+        "description": "Elevated aircraft oblique SSW of Armory (~420 m SSW, alt ~210 m), looking NNE (~30 deg)"
+      },
+      "visibility_limits": "Background crop; confirms full building massing in campus context."
+    },
+    {
+      "id": "ORTHO13_NE",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2013_ortho_3in_ne_lean.jpg",
+      "type": "off_nadir_orthophoto",
+      "capture_date": "Spring 2013",
+      "faces": [
+        "Seg 6 (NE long wall, all 17 fins / 16 bays)",
+        "Seg 4 (NW core NE cheek, 1 upper window)",
+        "Seg 5 (parapet & sunken basement stairwell)",
+        "Seg 7 & Seg 8 (sunken stairwell & East entry apron)",
+        "Seg 9 sunken courtyard",
+        "Roof drains & mechanical units"
+      ],
+      "estimated_pose_campus_m": {
+        "description": "3-inch GSD leaf-off aerial with ~12 deg off-nadir camera lean from ENE/NE (exposing NE- and SE-facing vertical walls)"
+      },
+      "visibility_limits": "SW/NW-facing walls tilt away; Seg 6 L1 recessed wall is in deep overhang shadow."
+    },
+    {
+      "id": "ORTHO23_SSW",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2023_ortho_3in_ssw_lean.jpg",
+      "type": "off_nadir_orthophoto",
+      "capture_date": "Spring 2023",
+      "faces": [
+        "Seg 0 (SW long wall, 17 fins / 16 bays)",
+        "Seg 11, Seg 10, Seg 9",
+        "Seg 2 (NW core SW cheek)",
+        "Roof & raised NW/SE brick core parapets"
+      ],
+      "estimated_pose_campus_m": {
+        "description": "3-inch GSD leaf-off aerial with ~10 deg off-nadir camera lean from SSW (exposing SW- and SE-facing vertical walls)"
+      },
+      "visibility_limits": "NE- and NW-facing walls (Seg 6, Seg 3) tilt away."
+    },
+    {
+      "id": "ORTHO05_W",
+      "reference": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/indiana_2005_ortho_6in_w_lean.jpg",
+      "type": "off_nadir_orthophoto",
+      "capture_date": "Spring 2005",
+      "faces": [
+        "Seg 1 (NW-west entrance flank)",
+        "Seg 0 (SW long wall)",
+        "Seg 2",
+        "Roof & West plaza"
+      ],
+      "estimated_pose_campus_m": {
+        "description": "6-inch GSD leaf-off aerial with ~10 deg off-nadir camera lean from WSW/W"
+      },
+      "visibility_limits": "15 cm/px GSD; Seg 3/4/6 tilt away."
+    }
+  ]
+}
