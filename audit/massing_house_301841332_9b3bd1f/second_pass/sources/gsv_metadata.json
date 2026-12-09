@@ -1,0 +1,74 @@
+[
+  {
+    "label": "sv_01_david_ross_sw",
+    "panoid": "8iJODtpBgb55mEyK-YooWg",
+    "lat": 40.43426126521358,
+    "lon": -86.92580946946921,
+    "date": "2019-08",
+    "dist_m": 52.7,
+    "yaw_deg": 100.0
+  },
+  {
+    "label": "sv_02_david_ross_w",
+    "panoid": "WZRE_sK1Ay6wpi27FgK-kQ",
+    "lat": 40.43437722772663,
+    "lon": -86.92561965620587,
+    "date": "2019-08",
+    "dist_m": 42.0,
+    "yaw_deg": 121.6
+  },
+  {
+    "label": "sv_03_david_ross_nw",
+    "panoid": "RWCaZQNMjBMvAHEQ3qYfaw",
+    "lat": 40.43450759152591,
+    "lon": -86.9254487242508,
+    "date": "2019-08",
+    "dist_m": 42.3,
+    "yaw_deg": 149.7
+  },
+  {
+    "label": "sv_04_david_ross_n",
+    "panoid": "nNDlyd_Qxl5dXhV8mVLlKQ",
+    "lat": 40.43465493371807,
+    "lon": -86.9253060001909,
+    "date": "2019-08",
+    "dist_m": 53.6,
+    "yaw_deg": 170.1
+  },
+  {
+    "label": "sv_05_david_ross_ne",
+    "panoid": "tUkf59k-bPJaL1VO2wzWsA",
+    "lat": 40.43481492015255,
+    "lon": -86.92518911445175,
+    "date": "2019-08",
+    "dist_m": 70.6,
+    "yaw_deg": 180.5
+  },
+  {
+    "label": "sv_06_tower_dr_s",
+    "panoid": "LA2K__HAU69ktlLpzowhAg",
+    "lat": 40.43332871711116,
+    "lon": -86.9253909313776,
+    "date": "2023-07",
+    "dist_m": 95.8,
+    "yaw_deg": 9.8
+  },
+  {
+    "label": "sv_07_tower_dr_se",
+    "panoid": "e4OLq1xdD0_hX3oz6B9UgQ",
+    "lat": 40.43342450715184,
+    "lon": -86.92504952391725,
+    "date": "2023-07",
+    "dist_m": 84.7,
+    "yaw_deg": 351.5
+  },
+  {
+    "label": "sv_08_tower_dr_e",
+    "panoid": "_UnnNsiDNanSD88MSQfP6g",
+    "lat": 40.43346095224482,
+    "lon": -86.92480436037401,
+    "date": "2023-07",
+    "dist_m": 86.4,
+    "yaw_deg": 337.4
+  }
+]

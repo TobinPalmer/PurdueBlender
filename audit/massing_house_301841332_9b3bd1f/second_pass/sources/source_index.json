@@ -1,0 +1,140 @@
+{
+  "count": 27,
+  "files": [
+    {
+      "file": "esri_z19_zbt.jpg",
+      "bytes": 167165,
+      "sha256": "1406407b67379934b0e564da45ad485bec664973293175938500dc270c533532"
+    },
+    {
+      "file": "esri_z20_zbt.jpg",
+      "bytes": 144752,
+      "sha256": "046bdd63d60cdfde0e7dca463d0113bb8b1fdc7cc507e794e90da7a294cfb8c8"
+    },
+    {
+      "file": "esri_z20_zbt_overlay.jpg",
+      "bytes": 158298,
+      "sha256": "6cad48ecb72529a1ff407130a9552eeb91308906ac2dc095450c9b974b5a9c2b"
+    },
+    {
+      "file": "gsv_metadata.json",
+      "bytes": 1667,
+      "sha256": "f8eb2a62db2d7921dbd244e5194bea84eb2d19445cb5d9846f76dcef8124e157"
+    },
+    {
+      "file": "indiana_ortho_6in_zbt.jpg",
+      "bytes": 95774,
+      "sha256": "092d8e4619b64dbe75a4f9b43eb4dbb14d50ccd9e241623c6a4244a157e5c3b7"
+    },
+    {
+      "file": "indiana_ortho_6in_zbt_overlay.jpg",
+      "bytes": 181150,
+      "sha256": "2f9502cc45fc656e05f7f324d5a35e7c372f7740af12273b3313e27b4a58d742"
+    },
+    {
+      "file": "ndhm_heights_zbt_2018.json",
+      "bytes": 587,
+      "sha256": "7fe9fee24d7f438a0d76b7db358fcd247bbfb3e740455a4bcdb812662428d21d"
+    },
+    {
+      "file": "ndhm_zbt_heatmap.png",
+      "bytes": 12861,
+      "sha256": "cef381b2fd79a4168e2dab3d96471d3cd670bc4aef524f2c9881c29c61ad9232"
+    },
+    {
+      "file": "purdue_gis_fid762_wgs84.json",
+      "bytes": 15273,
+      "sha256": "ff38b5752c83399b014af6e5d93b23ac142aef922d267473a411a06b7eb6c557"
+    },
+    {
+      "file": "sv_01_david_ross_sw_wide.jpg",
+      "bytes": 158498,
+      "sha256": "5c639a99160ade830e56e08102535ad546d235ab4bd16885c4cde90e68f82f15"
+    },
+    {
+      "file": "sv_01_david_ross_sw_zoom.jpg",
+      "bytes": 115795,
+      "sha256": "ec8a9dfe6fe03f36f9dd7adefce05a01b9beeaf6671f9721a57d3ebeab9a1faa"
+    },
+    {
+      "file": "sv_02_david_ross_w_wide.jpg",
+      "bytes": 166145,
+      "sha256": "beace21aa2a6fe7ae7fbb9bacb19ccfb0b65ec54dfd280f3b39a6b55764996bb"
+    },
+    {
+      "file": "sv_02_david_ross_w_zoom.jpg",
+      "bytes": 105680,
+      "sha256": "0cbbc6521146480d7e3f4f8b004f9115e1d95de5c3d1af439fec0c947a9604ca"
+    },
+    {
+      "file": "sv_03_david_ross_nw_wide.jpg",
+      "bytes": 240888,
+      "sha256": "8c2a2dee3bc6b8bd36eb8f1e3a43d8633453f774a84e381660c84d6216502a47"
+    },
+    {
+      "file": "sv_03_david_ross_nw_zoom.jpg",
+      "bytes": 161238,
+      "sha256": "c7dc00afe37b1e90d96a8a0364c821b5b1c19be930cc82da54257c8daed01aae"
+    },
+    {
+      "file": "sv_04_david_ross_n_wide.jpg",
+      "bytes": 221717,
+      "sha256": "62579051fc53af48903aaa32e3e7599491b9fc8f035fc108272526d7081e8882"
+    },
+    {
+      "file": "sv_04_david_ross_n_zoom.jpg",
+      "bytes": 168444,
+      "sha256": "5f5fb53d3b4d6e4496afd1ab20806b9103c78b09d784c4612dad8b261bd1cab4"
+    },
+    {
+      "file": "sv_05_david_ross_ne_wide.jpg",
+      "bytes": 200781,
+      "sha256": "9d7d22aa5d0bae72a1377b950ffa3c4feb89df871b671d63eb26b07c68c7851f"
+    },
+    {
+      "file": "sv_05_david_ross_ne_zoom.jpg",
+      "bytes": 182395,
+      "sha256": "b385b8206302ab6f76245e3bcc3755e3805204b69e1b20fd55dbe918d53cdaa5"
+    },
+    {
+      "file": "sv_06_tower_dr_s_wide.jpg",
+      "bytes": 205880,
+      "sha256": "6e8247d4f48e557b5815870cce369e8941cd49e52f7fdd77ebb88bd91f16058d"
+    },
+    {
+      "file": "sv_06_tower_dr_s_zoom.jpg",
+      "bytes": 181519,
+      "sha256": "caf305a5534cd2cec613fad22ed4ba7182d65aaf999f5be83585c4c240d23b35"
+    },
+    {
+      "file": "sv_07_tower_dr_se_wide.jpg",
+      "bytes": 206020,
+      "sha256": "be12b4a6e72a3b472f0cf507d0fa5f7efc67502940bafb5a6b0204bd94636a66"
+    },
+    {
+      "file": "sv_07_tower_dr_se_zoom.jpg",
+      "bytes": 194892,
+      "sha256": "e949c4493c2c10612140fa449eeda5e7ffc152ae3d3b0c06c61e030e4f9e9b58"
+    },
+    {
+      "file": "sv_08_tower_dr_e_wide.jpg",
+      "bytes": 200111,
+      "sha256": "5b0abe628d68a5f8ab496f47d660ba5805ec48f8824dc3453d6d090f9a9b50cf"
+    },
+    {
+      "file": "sv_08_tower_dr_e_zoom.jpg",
+      "bytes": 199597,
+      "sha256": "57088ad4a021fc4d4137b281295049cb1081851a60d45aaebecac3c29591f4fd"
+    },
+    {
+      "file": "zbt_footprint_world.json",
+      "bytes": 1633,
+      "sha256": "f631eca0701278e10fde162698f76793299ab675eb2001b36f450c09d56c8ee2"
+    },
+    {
+      "file": "zbt_official_chapter_house_photo.jpg",
+      "bytes": 47001,
+      "sha256": "c6d833e2a1658f5ca898b5d3aae65870f4e22fd8f81ed2176af8944ee683bc9a"
+    }
+  ]
+}
