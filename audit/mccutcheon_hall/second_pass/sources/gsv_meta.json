@@ -1,0 +1,158 @@
+[
+  {
+    "name": "sv_01_W_center",
+    "panoid": "YHicqjEwiD-so_ABntVP-A",
+    "lat": 40.42501895411461,
+    "lon": -86.92899704340101,
+    "date": [
+      2026,
+      3
+    ],
+    "yaw": 87.5,
+    "pitch": -10,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_01_W_center.jpg"
+  },
+  {
+    "name": "sv_02_W_south",
+    "panoid": "-cQeYKnJ8w9lsk9ZRw2hZw",
+    "lat": 40.42465956732518,
+    "lon": -86.92900025387789,
+    "date": [
+      2026,
+      3
+    ],
+    "yaw": 75.1,
+    "pitch": -14,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_02_W_south.jpg"
+  },
+  {
+    "name": "sv_03_W_north",
+    "panoid": "QwulOVUFqU6PFLywe4xJwg",
+    "lat": 40.42547779834838,
+    "lon": -86.92897770409532,
+    "date": [
+      2026,
+      3
+    ],
+    "yaw": 111.7,
+    "pitch": -14,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_03_W_north.jpg"
+  },
+  {
+    "name": "sv_04_SW_oblique",
+    "panoid": "4gsOJtrrmu2uaiSs79zUuw",
+    "lat": 40.424233023981685,
+    "lon": -86.92895194382231,
+    "date": [
+      2026,
+      5
+    ],
+    "yaw": 44.2,
+    "pitch": -16,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_04_SW_oblique.jpg"
+  },
+  {
+    "name": "sv_05_SW_south",
+    "panoid": "NtPYPmhAEkT4W-R5W93jQA",
+    "lat": 40.42423471190884,
+    "lon": -86.92871360331422,
+    "date": [
+      2026,
+      5
+    ],
+    "yaw": 39.8,
+    "pitch": -16,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_05_SW_south.jpg"
+  },
+  {
+    "name": "sv_06_S_center",
+    "panoid": "wrFN0OliIyPzeFS-GPtjOg",
+    "lat": 40.42423461033245,
+    "lon": -86.92799429399548,
+    "date": [
+      2026,
+      5
+    ],
+    "yaw": 354.5,
+    "pitch": -18,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_06_S_center.jpg"
+  },
+  {
+    "name": "sv_08_SE_far",
+    "panoid": "nh7_XPP84OVwcthAd8BzLA",
+    "lat": 40.42424076620093,
+    "lon": -86.92704816804398,
+    "date": [
+      2026,
+      5
+    ],
+    "yaw": 314.9,
+    "pitch": -15,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_08_SE_far.jpg"
+  },
+  {
+    "name": "sv_10_E_lot_north",
+    "panoid": "zgZzulxls8B6TbC-NjA9Ig",
+    "lat": 40.42567912925626,
+    "lon": -86.92739751137088,
+    "date": [
+      2007,
+      9
+    ],
+    "yaw": 216.1,
+    "pitch": -15,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_10_E_lot_north.jpg"
+  },
+  {
+    "name": "sv_11_NE_oblique",
+    "panoid": "zgZzulxls8B6TbC-NjA9Ig",
+    "lat": 40.42567912925626,
+    "lon": -86.92739751137088,
+    "date": [
+      2007,
+      9
+    ],
+    "yaw": 223.2,
+    "pitch": -15,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_11_NE_oblique.jpg"
+  },
+  {
+    "name": "sv_12_N_center",
+    "panoid": "-i6M_EcH3RISXKGn9WkLdA",
+    "lat": 40.42567246461108,
+    "lon": -86.92810459897981,
+    "date": [
+      2007,
+      9
+    ],
+    "yaw": 174.0,
+    "pitch": -18,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_12_N_center.jpg"
+  },
+  {
+    "name": "sv_13_NW_oblique",
+    "panoid": "qgPetEssvM9CbQ8Q7vSReA",
+    "lat": 40.42567269735572,
+    "lon": -86.92871742533296,
+    "date": [
+      2007,
+      9
+    ],
+    "yaw": 132.0,
+    "pitch": -15,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_13_NW_oblique.jpg"
+  },
+  {
+    "name": "sv_14_W_far_north",
+    "panoid": "03ZPNIy1WVb0scoeqgbKsg",
+    "lat": 40.425755098312095,
+    "lon": -86.9289780862951,
+    "date": [
+      2026,
+      3
+    ],
+    "yaw": 130.9,
+    "pitch": -12,
+    "file": "audit/mccutcheon_hall/second_pass/sources/sv_14_W_far_north.jpg"
+  }
+]
