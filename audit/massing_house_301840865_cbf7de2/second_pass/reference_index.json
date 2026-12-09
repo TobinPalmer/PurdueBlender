@@ -1,0 +1,512 @@
+{
+  "building_id": "massing_house_301840865_cbf7de2",
+  "name": "Kappa Alpha Theta \u2014 Alpha Chi Chapter House",
+  "address": "607 North Russell Street, West Lafayette, IN 47906-2826",
+  "purdue_gis_bldg_abbr": "SOKAT",
+  "purdue_gis_fid_cached": 786,
+  "purdue_gis_fid_live": 693,
+  "osm_courtyard_way": 481648536,
+  "osm_legacy_id_note": "Asset stable ID retains legacy string 301840865 (an adjacent small house polygon at 525 N. Russell St.), while manifest placement_origin_xy_m = [-496.8858331765, 343.5669554848] and first-pass integration officially bind this asset to Purdue GIS FID 786 / live FID 693 (Kappa Alpha Theta, 607 N. Russell St.). First-pass photos audit/kappa_alpha_theta/house_2019.jpg and house_2021.jpg were misattributed downloads from kappaalphatheta-rho.com (Rho Chapter, University of Nebraska-Lincoln, 1545 S St, Lincoln, NE) and are excluded from valid Purdue building evidence.",
+  "mode": "exterior_only",
+  "updated": "2026-12-09",
+  "dossier": "research/second_pass/buildings/massing_house_301840865_cbf7de2/README.md",
+  "coverage_matrix": "research/second_pass/buildings/massing_house_301840865_cbf7de2/coverage_matrix.md",
+  "viewpoint_log": "research/second_pass/buildings/massing_house_301840865_cbf7de2/viewpoint_log.json",
+  "discrepancy_checklist": "research/second_pass/buildings/massing_house_301840865_cbf7de2/discrepancy_checklist.md",
+  "research_report": "research/second_pass/buildings/massing_house_301840865_cbf7de2/research_report.md",
+  "references": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2013 & 2023-02-11 3-Inch Leaf-Off Orthophotos with Purdue GIS FID 786 Perimeter & 2 m (u,v) Rulers",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2013_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS framework orthophotography)",
+      "capture_date": "2013 spring leaf-off (left) & 2023-02-11 winter leaf-off (right)",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        884
+      ],
+      "bytes": 237918,
+      "sha256": "c5f02d98151fcf69addb40dd3e4acb47d7b21651266c92eeeb6e95b07901d8d1",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s01_igio_2013_2023_ortho_uv_rulers.jpg",
+      "faces": [
+        "all_roof_planes",
+        "enclosed_courtyard",
+        "east_front_porch_and_steps",
+        "west_wall_and_chimney",
+        "south_elevations",
+        "ne_pavilion"
+      ],
+      "viewpoint": {
+        "type": "orthophoto_pair_with_uv_rulers",
+        "pos_campus_m": [
+          -496.9,
+          343.6,
+          1400.0
+        ],
+        "heading_deg": 0.0,
+        "pitch_deg": -85.0
+      },
+      "use": "Primary metric plan registration proving 14-vertex Purdue GIS FID 786 / live FID 693 courtyard-quadrangle perimeter (31.69 x 39.93 m), exact East porch & steps location (centered at v=20.30 m), inner courtyard walls (u=11.65..21.60 m, v=13.20..26.80 m), two distinct shingle colors (slate-grey on Mass A & D vs taupe-brown on Mass B & C), both chimneys, and two NW rooftop vents.",
+      "secondary_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "native_resolution_m": 0.0762
+    },
+    {
+      "id": "S02",
+      "title": "Indiana GIO Four-Epoch Leaf-Off Orthophoto Registration (2005, 2013, 2018, 2023) with FID 786 Vertex IDs v0..v13",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS framework orthophotography)",
+      "capture_date": "2005 spring, 2013 spring, 2018 spring, and 2023-02-11",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1467,
+        1600
+      ],
+      "bytes": 436733,
+      "sha256": "07c0a3f7df5d30c8930cbee45ce242b6cc051556e7250d3b413253c487a1d077",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s02_igio_4year_2005_2023_fid786.jpg",
+      "faces": [
+        "roof_evolution_2005_2023",
+        "fid786_14_vertices",
+        "courtyard_patio",
+        "north_and_west_parking_aprons"
+      ],
+      "viewpoint": {
+        "type": "orthophoto_multiyear_grid",
+        "pos_campus_m": [
+          -496.9,
+          343.6,
+          1400.0
+        ],
+        "heading_deg": 0.0,
+        "pitch_deg": -88.0
+      },
+      "use": "Proves 100% structural stability of the 4-wing quadrangle from 2005 through 2023 and labels all 14 FID 786 / live FID 693 vertices (v0..v13)."
+    },
+    {
+      "id": "S03",
+      "title": "Esri World Imagery Zoom-20 Campus Context Mosaic with Purdue GIS FID 786 (Cyan) & OSM Way 301840865 (Yellow)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "provider": "Esri World Imagery / Maxar / IGIO",
+      "author": "Esri and the GIS User Community",
+      "license": "Esri Master License Agreement (research/academic verification snapshot)",
+      "capture_date": "c. 2022-2023 leaf-off",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1024,
+        1024
+      ],
+      "bytes": 164768,
+      "sha256": "0237aae070583593902585a41cfc363b350ee292344be07d2e6e966a46da9db9",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s03_esri_z20_site_and_osm_context.jpg",
+      "faces": [
+        "site_context",
+        "fid786_vs_osm_301840865",
+        "courtyard_furniture",
+        "neighboring_buildings"
+      ],
+      "viewpoint": {
+        "type": "aerial_mosaic_context",
+        "pos_campus_m": [
+          -496.9,
+          343.6,
+          1200.0
+        ],
+        "heading_deg": 0.0,
+        "pitch_deg": -90.0
+      },
+      "use": "Documents site boundaries (N. Russell St to East, North member parking lot toward W. Stadium Ave, Tarkington Hall parking drive to West, 525 N. Russell St / OSM way 301840865 immediately to South) and confirms why stable ID massing_house_301840865_cbf7de2 is anchored at FID 786 centroid (-496.8858, 343.5670)."
+    },
+    {
+      "id": "S04",
+      "title": "USGS / Indiana 2018 3DEP QL2 LiDAR Point Cloud (in2018_29951885_12.copc.laz) Plan & Fitted E-W / N-S Cross-Sections",
+      "url": "https://giselevationingov.s3.amazonaws.com/copc/statewide/2018/SPW/ql2/in2018_29951885_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP Statewide LiDAR",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain",
+      "capture_date": "2018-04 / LAS header 2018-10-19 (EPSG:2966 NAD83(HARN) Indiana West ftUS + NAVD88 Geoid12B ftUS)",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        1000
+      ],
+      "bytes": 368137,
+      "sha256": "e46b0103b1e0634d4cc773434dd1846d600276e41a7a41af2bcc5c13af3b8409",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s04_lidar_2018_ql2_plan_and_sections.jpg",
+      "faces": [
+        "all_roof_slopes_and_ridges",
+        "eave_heights",
+        "chimneys_and_vents",
+        "courtyard_and_porch_elevations",
+        "perimeter_grades"
+      ],
+      "viewpoint": {
+        "type": "airborne_lidar_point_cloud",
+        "pos_campus_m": [
+          -496.9,
+          343.6,
+          1200.0
+        ],
+        "heading_deg": null,
+        "pitch_deg": -90.0
+      },
+      "use": "16,141-point QL2 crop establishing Z0 = 189.59 m NAVD88 at East front walk, Mass A 9.75-10.25 m eaves to 11.75 m asymmetrical ridge (24.3 deg East street pitch / 15.4 deg West courtyard pitch), Mass B & C 9.75 m eaves to 11.05-11.08 m ridges (13.8-14.1 deg), Mass D (1957 SE Wing) 4.25 m eaves to 5.95 m ridge (14.0 deg) + 5.45 m flat link parapet, 12.08 m SE fireplace chimney, 11.98 m West chimney, +0.76 m East porch deck, and +0.89 m enclosed courtyard floor.",
+      "cache_crop": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301840865_cbf7de2/refs/kat_lidar_2018_crop.npz"
+    },
+    {
+      "id": "S05",
+      "title": "Alpha Chi Facility Corporation Official Full East Street Elevation Across N. Russell Street (1990-607-Russell.jpg)",
+      "url": "https://alphachithetas.org/wp-content/uploads/2022/10/1990-607-Russell.jpg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta Facility Corporation (alphachithetas.org)",
+      "author": "Alpha Chi Chapter Facility Corporation",
+      "license": "Copyright Alpha Chi Facility Corporation; downscaled research reference snapshot",
+      "capture_date": "c. 1995-2013 (post-1992 expansion, summer leaf-on)",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        700,
+        350
+      ],
+      "bytes": 73328,
+      "sha256": "de9c3b3f4c33d84e125fe818de18b409162e7ce73d95af119db8b9579c9e1da8",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s05_east_russell_full_elevation.jpg",
+      "faces": [
+        "mass_a_east_facade",
+        "mass_d_1957_east_living_room_wing",
+        "1957_brick_fireplace_chimney",
+        "flat_parapet_link",
+        "east_loggia_and_steps",
+        "mass_a_hipped_roof"
+      ],
+      "viewpoint": {
+        "type": "eye_level_wide_frontal_east",
+        "pos_campus_m": [
+          -450.0,
+          336.5,
+          1.65
+        ],
+        "heading_deg": 274.0,
+        "pitch_deg": 4.0
+      },
+      "use": "Only single wide ground photograph capturing both the 1957 SE 1-story Ranch Living-Room Wing (left: 5-column white-mullioned picture window wall, buff frieze band, 5.45 m link, 12.08 m brick chimney) and the 1992 3-story East Classical Wing (right: distyle-in-antis Tuscan column loggia, KAPPA ALPHA THETA frieze, brick piers, 6-riser bluestone steps, 6-over-6 shuttered windows, carved spandrel reliefs, and slate-grey hipped roof).",
+      "page_url": "https://alphachithetas.org/facility-corporation/"
+    },
+    {
+      "id": "S06",
+      "title": "2025 Alpha Chi Frontal Bid Day Photograph of East Loggia, Entablature, Spandrel Reliefs & South Downspout (New-class-2.jpeg)",
+      "url": "https://alphachithetas.org/wp-content/uploads/2025/10/New-class-2.jpeg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta (alphachithetas.org)",
+      "author": "Alpha Chi Chapter",
+      "license": "Copyright Alpha Chi Chapter; downscaled research reference snapshot",
+      "capture_date": "2025-08 / uploaded 2025-10",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1200,
+        1600
+      ],
+      "bytes": 556357,
+      "sha256": "a1f61d6a495ba00e6a115accda2ae61a7fb0b2671132eb5716334f589724efa3",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s06_east_loggia_frontal_bid_day.jpg",
+      "faces": [
+        "mass_a_east_facade (Bays 2, 3, 4)",
+        "east_loggia_columns_and_frieze",
+        "porch_cheek_walls_and_607_plaque",
+        "south_loggia_downspout"
+      ],
+      "viewpoint": {
+        "type": "eye_level_near_frontal_east",
+        "pos_campus_m": [
+          -469.5,
+          344.2,
+          1.7
+        ],
+        "heading_deg": 271.0,
+        "pitch_deg": 10.0
+      },
+      "use": "High-resolution frontal elevation proving full incised Roman inscription 'K A P P A   A L P H A   T H E T A', 3 upper window bays (Bays 2-4) aligned over the 3 loggia intercolumniations, carved Theta relief spandrel panels (kite/book, twin stars, pansy), 6-over-6 white sash with dark charcoal-slate 2-panel shutters, tan downspout at left end of entablature, and oval '607' plaque on right step pier.",
+      "native_px": [
+        1512,
+        2016
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "2023 Alpha Chi Wide SE-to-NW Upward Oblique Proving Two Outer Northern Bays (Bays 5 & 6) & Eave Gutter Profile",
+      "url": "https://alphachithetas.org/wp-content/uploads/2023/09/20230905_225314_2C104B-2.jpeg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta (alphachithetas.org)",
+      "author": "Alpha Chi Chapter",
+      "license": "Copyright Alpha Chi Chapter; downscaled research reference snapshot",
+      "capture_date": "2023-09-05",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1200,
+        1600
+      ],
+      "bytes": 557782,
+      "sha256": "5ef45d91db0ed98cc95af8aef7d95d206b3bd2219a962a39ca5cf7f68347765f",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s07_east_oblique_north_bays.jpg",
+      "faces": [
+        "mass_a_east_facade (Bays 3, 4, 5, 6 to NE corner v06)",
+        "eave_cornice_and_gutter"
+      ],
+      "viewpoint": {
+        "type": "low_angle_se_oblique_looking_nw",
+        "pos_campus_m": [
+          -471.0,
+          340.5,
+          1.45
+        ],
+        "heading_deg": 325.0,
+        "pitch_deg": 18.0
+      },
+      "use": "Crucial unobscured oblique looking past the mature front trees along the northern half of Mass A: proves there are TWO full window bays (Bay 5 & Bay 6, both with shutters and carved spandrel panels) north of the KAPPA ALPHA THETA entablature before the NE corner downspout and hip eave.",
+      "native_px": [
+        1512,
+        2016
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Close-Up Detail Plate of Carved Theta Spandrel Reliefs, Tuscan Column Capital, Frieze Lettering & Flush Arched F1 Window",
+      "url": "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_nine.jpg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta (alphachithetas.org)",
+      "author": "Alpha Chi Chapter",
+      "license": "Copyright Alpha Chi Chapter; composite research detail snapshot",
+      "capture_date": "2022-08 / uploaded 2022-10",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        1000
+      ],
+      "bytes": 474697,
+      "sha256": "5f820e7309e4768f9d74b715bef37a91a54323453c88f5ef41e3f45858a3a9c7",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s08_east_spandrel_reliefs_and_columns.jpg",
+      "faces": [
+        "carved_spandrel_relief_panels",
+        "tuscan_column_capital_and_shaft",
+        "incised_stone_entablature",
+        "north_outer_bays_5_and_6_f1_arched_windows",
+        "porch_brick_pier_and_coping"
+      ],
+      "viewpoint": {
+        "type": "close_up_oblique_pair_east",
+        "pos_campus_m": [
+          -473.5,
+          344.5,
+          1.45
+        ],
+        "heading_deg": 295.0,
+        "pitch_deg": 22.0
+      },
+      "use": "Resolves fine architectural profiles: (left, instagram_nine) carved relief panel motif (kite/open book upper-left, twin 4-point stars upper-right, 5-petal pansy lower-right), molded stone sills/caps, 2-panel shutter stiles/rails, and wrought-iron step handrail; (right, instagram_two) turned Tuscan echinus/abacus/necking ring, 'THETA' V-cut serif lettering, window AC unit note, and Bay 5 & Bay 6 flush segmental-arched F1 windows.",
+      "secondary_url": "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_two.jpg"
+    },
+    {
+      "id": "S09",
+      "title": "Four-Panel Close-Up Plate: Recessed Main Entrance Double Doors, Loggia Soffit/Dado, NE Sidewalk Arched Window & Terrace Plinth",
+      "url": "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_three.jpg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta (alphachithetas.org)",
+      "author": "Alpha Chi Chapter",
+      "license": "Copyright Alpha Chi Chapter; composite research detail snapshot",
+      "capture_date": "2022-08 / uploaded 2022-10",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1407,
+        1600
+      ],
+      "bytes": 752097,
+      "sha256": "235e909d7fd5f40f9b7299a1a8c4f3b1cb718645fbaed3b69aae3e186b55afd4",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg",
+      "faces": [
+        "main_entrance_double_doors_and_transom",
+        "loggia_rear_wall_and_ceiling",
+        "bluestone_terrace_paving",
+        "water_table_stone_plinth",
+        "ne_corner_downspout"
+      ],
+      "viewpoint": {
+        "type": "close_up_loggia_and_terrace_quad",
+        "pos_campus_m": [
+          -478.0,
+          344.0,
+          2.1
+        ],
+        "heading_deg": 270.0,
+        "pitch_deg": 0.0
+      },
+      "use": "Proves (top-left, instagram_three) recessed main entrance assembly: charcoal-black 2-panel double doors with brass mail slot, narrow glazed sidelights, and 4-pane segmental-arched transom in white wood casing over grey bluestone paving; (top-right, instagram_one) recessed loggia buff stucco/precast dado & smooth soffit with round recessed downlights; (bottom-left, instagram_four) NE sidewalk view of Bay 6 arched F1 window & corner downspout; (bottom-right, instagram_seven) molded buff limestone water-table plinth along north terrace.",
+      "secondary_urls": [
+        "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_one.jpg",
+        "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_four.jpg",
+        "https://alphachithetas.org/wp-content/uploads/2022/10/instagram_seven.jpg"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Left Loggia Span ('KAPPA ALPHA'), Porch Northward View to 600 N. Russell & North Parking Lot View Toward Tarkington Hall",
+      "url": "https://alphachithetas.org/wp-content/uploads/2024/09/Copy-of-20240904_125738_52773E-2236573499-e1726790886431.jpeg",
+      "provider": "Alpha Chi Chapter of Kappa Alpha Theta (alphachithetas.org)",
+      "author": "Alpha Chi Chapter",
+      "license": "Copyright Alpha Chi Chapter; composite research context snapshot",
+      "capture_date": "2023-08 to 2025-05",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        1370
+      ],
+      "bytes": 669541,
+      "sha256": "8b662bef2080a76ee69a8f553687162e4e48debfcddfc00c6a556fa61a4c708d",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s10_loggia_left_span_and_north_lot_views.jpg",
+      "faces": [
+        "east_loggia_left_span",
+        "porch_cheek_walls",
+        "north_parking_lot_and_neighbors"
+      ],
+      "viewpoint": {
+        "type": "multi_view_porch_and_parking_lot",
+        "pos_campus_m": [
+          -477.5,
+          346.5,
+          2.2
+        ],
+        "heading_deg": 10.0,
+        "pitch_deg": 0.0
+      },
+      "use": "Confirms (top-left) distyle-in-antis loggia column arrangement (no freestanding column at left brick anta under 'KAPPA'; Column 1 stands between 'KAPPA' and 'ALPHA', Column 2 between 'ALPHA' and 'THETA'); (top-right, thumbnail-5) view north from porch across North member parking lot toward 600 N. Russell LCC; (bottom, Dunk-tank) view west from North parking lot toward Tarkington Hall.",
+      "secondary_urls": [
+        "https://alphachithetas.org/wp-content/uploads/2023/08/thumbnail-5.jpeg",
+        "https://alphachithetas.org/wp-content/uploads/2025/05/Dunk-tank-.jpg"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Four-Panel Off-Nadir 3-Inch/6-Inch Orthophoto Wall Inspection Plate (Courtyard, South, West & East Walls)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "author": "State of Indiana GIO",
+      "license": "Public domain (State of Indiana open GIS framework orthophotography)",
+      "capture_date": "2005, 2013, and 2023-02-11",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        1200
+      ],
+      "bytes": 251716,
+      "sha256": "02edc8444863b9d73476cfb96500c40af2de7381f5fb91812759ab21b9d36337",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s11_ortho_offnadir_wall_zooms.jpg",
+      "faces": [
+        "courtyard_north_east_west_south_walls",
+        "south_elevations_v0_to_v9_5",
+        "west_outer_wall_and_3flue_chimney",
+        "east_porch_and_north_entry_walk"
+      ],
+      "viewpoint": {
+        "type": "off_nadir_aerial_wall_zooms",
+        "pos_campus_m": [
+          -496.9,
+          120.0,
+          1400.0
+        ],
+        "heading_deg": 0.0,
+        "pitch_deg": -78.0
+      },
+      "use": "Direct visual proof of unphotographed elevations: (top-left, IGIO 2023) sunlit North Courtyard Wall showing upper paired/grouped windows and F1 glazed courtyard doors/windows opening onto paved patio; (top-right, IGIO 2023) sunlit blank South return wall of Mass A (v07-v08), 1957 SE Wing South wall (v09-v10), and 3-story SW hip end (v11-v12); (bottom-left, IGIO 2013) 34.69 m West wall showing 3-flue brick chimney at v=16.8..18.8 m and concrete service stoop at v=21.5..26.5 m; (bottom-right, IGIO 2005) East porch geometry and North parking-lot entry walk at u=21.0..23.5 m."
+    },
+    {
+      "id": "S12",
+      "title": "Historic Phase I Proof Plate: 1957 Architectural Rendering & 1964/1965 Purdue Debris Photographs of Original 607 N. Russell House",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/39331",
+      "provider": "Purdue University Libraries e-Archives (1964 Debris p. 323, 1965 Debris p. 319) & Alpha Chi Archives",
+      "author": "Purdue Debris Yearbook / Alpha Chi Chapter",
+      "license": "Public university archive / historical educational reference",
+      "capture_date": "1957 rendering; 1963-1965 photographs",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1600,
+        1200
+      ],
+      "bytes": 424513,
+      "sha256": "9917d21d5e5a3eaa6633e3e8374ffe2f208022dc424c58959585e0b4a6e9d907",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s12_historic_1957_rendering_and_debris.jpg",
+      "faces": [
+        "mass_d_1957_living_room_wing",
+        "1957_brick_fireplace_chimney",
+        "plan_chronology_1957_vs_1992"
+      ],
+      "viewpoint": {
+        "type": "archival_ground_views_east",
+        "pos_campus_m": [
+          -452.0,
+          338.0,
+          1.6
+        ],
+        "heading_deg": 275.0,
+        "pitch_deg": 3.0
+      },
+      "use": "Explains the asymmetrical 2-era composition of 607 N. Russell: proves the surviving SE 1-story gable wing (Mass D, u=7.70..26.80 m, v=0.00..9.53 m) with its large East mullioned living-room window wall and 12.08 m brick fireplace chimney is the preserved southern parlor of the 1957 ranch house, onto whose north side the 1992 $2M 3-story quadrangle (Masses A, B, C) was built.",
+      "secondary_urls": [
+        "https://earchives.lib.purdue.edu/digital/collection/debris/id/41735",
+        "https://alphachithetas.org/wp-content/uploads/2022/10/1957-607-Russell.png"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "2026 Purdue Panhellenic Association Official Kappa Alpha Theta Chapter Profile Composite",
+      "url": "https://www.purduepanhellenic.com/cost/kappa-alpha-theta",
+      "provider": "Purdue University Panhellenic Association",
+      "author": "Purdue Panhellenic / Alpha Chi of Kappa Alpha Theta",
+      "license": "Copyright Purdue Panhellenic Association; downscaled research snapshot",
+      "capture_date": "c. 2024-2025 / retrieved 2026-12-09",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1179,
+        635
+      ],
+      "bytes": 222225,
+      "sha256": "05a74a96be74b1b454fe8b817cddb301108ddb380b0b5646f983460d4dbdbb05",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s13_panhellenic_2026_loggia_and_courtyard.jpg",
+      "faces": [
+        "loggia_wall_lantern_and_door_casing",
+        "courtyard_ivy_arched_window",
+        "foyer_interior_note"
+      ],
+      "viewpoint": {
+        "type": "close_up_composite",
+        "pos_campus_m": [
+          -478.2,
+          340.5,
+          2.1
+        ],
+        "heading_deg": 250.0,
+        "pitch_deg": 5.0
+      },
+      "use": "Documents (bottom-left) brass/black wall carriage lantern and molded white classical door casing inside the East loggia, (top-left) segmental-arched fanlight window/doorway on concrete patio with ivy-clad brick wall in the private courtyard, and (top-right) interior foyer double French doors.",
+      "image_url": "https://static.wixstatic.com/media/504fc1_66078765fefb4f99a667b4011456cf7f~mv2.png"
+    },
+    {
+      "id": "S14",
+      "title": "Multi-View Uncalibrated Photographic & Nadir-Ortho sRGB Material Calibration Sheet",
+      "url": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s14_calibrated_material_color_swatches.jpg",
+      "provider": "Derived multi-illumination calibration plate from S01, S05, S06, S08, S09 and IMG_1431",
+      "author": "PurdueBlender second-pass research",
+      "license": "Project audit derivative",
+      "capture_date": "2013-2025 source imagery",
+      "retrieved_at": "2026-12-09",
+      "saved_px": [
+        1500,
+        920
+      ],
+      "bytes": 137435,
+      "sha256": "2b6ec346444dfd9797e35e134525eaa0eb7739c977cc68281e214b08ef52d330",
+      "local_path": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s14_calibrated_material_color_swatches.jpg",
+      "faces": [
+        "all_exterior_materials"
+      ],
+      "viewpoint": null,
+      "use": "Cross-compares sunlit, raking-sun, overcast, shaded, and nadir-ortho sRGB medians across 8 distinct exterior materials (tan-salmon wall brick, red-brown porch cheek-wall brick, buff limestone/precast, charcoal-slate shutters/doors, crisp white sash/mullions, slate-grey shingles on Mass A/D, taupe-brown shingles on Mass B/C, and grey bluestone porch paving)."
+    }
+  ]
+}

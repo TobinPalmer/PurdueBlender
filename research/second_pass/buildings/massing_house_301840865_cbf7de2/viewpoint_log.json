@@ -1,0 +1,357 @@
+{
+  "building_id": "massing_house_301840865_cbf7de2",
+  "name": "Kappa Alpha Theta \u2014 Alpha Chi Chapter House (607 N. Russell St.)",
+  "frame": "Campus world metres (X east, Y north, Z up above Z0 = 189.59 m NAVD88 at East front walk; campus origin lat 40.4274, lon -86.9137) and Asset local metres relative to manifest placement_origin_xy_m = (-496.885833, 343.566955). Building-aligned orthogonal (u, v) frame has origin (u=0, v=0) at SW envelope datum World (-512.3900, 323.8104) / Local (-15.5042, -19.7565), rotated +0.5229 deg CCW from Campus +X/+Y (+u East toward N. Russell St, +v North toward W. Stadium Ave).",
+  "updated": "2026-12-09",
+  "distinct_viewpoint_count": 13,
+  "viewpoints": [
+    {
+      "id": "VP-01-EAST-WIDE",
+      "source_id": "S05",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s05_east_russell_full_elevation.jpg",
+      "capture_date": "c. 1995-2013 (summer leaf-on)",
+      "perspective": "eye-level wide frontal-oblique from East sidewalk of N. Russell St",
+      "faces": [
+        "Mass A East 3-story facade",
+        "Mass D 1957 1-story SE wing East facade",
+        "D-A flat link & 1957 chimney",
+        "East loggia & 6-riser steps",
+        "Mass A hipped roof"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -450.0,
+        "y": 336.5,
+        "z": 1.65,
+        "heading_deg": 274.0,
+        "pitch_deg": 4.0,
+        "lens_mm_equiv": 35
+      },
+      "camera_estimate_local_m": {
+        "x": 46.9,
+        "y": -7.1,
+        "z": 1.65
+      },
+      "visibility_limits": "Three street/lawn shade trees partially screen Bay 1 (south end of Mass A), Bay 5 F2, and the far-left edge of Mass D."
+    },
+    {
+      "id": "VP-02-LOGGIA-FRONTAL",
+      "source_id": "S06",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s06_east_loggia_frontal_bid_day.jpg",
+      "capture_date": "2025-08",
+      "perspective": "near eye-level frontal on front entry walk looking due West",
+      "faces": [
+        "Mass A East facade Bays 2, 3, 4",
+        "KAPPA ALPHA THETA entablature & 2 Tuscan columns",
+        "Porch brick cheek piers & 607 plaque",
+        "South loggia downspout"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -469.5,
+        "y": 344.2,
+        "z": 1.7,
+        "heading_deg": 271.0,
+        "pitch_deg": 10.0,
+        "lens_mm_equiv": 24
+      },
+      "camera_estimate_local_m": {
+        "x": 27.4,
+        "y": 0.6,
+        "z": 1.7
+      },
+      "visibility_limits": "Chapter members on steps partially screen the lower half of the recessed rear loggia wall."
+    },
+    {
+      "id": "VP-03-EAST-SE-TO-NW-OBLIQUE",
+      "source_id": "S07",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s07_east_oblique_north_bays.jpg",
+      "capture_date": "2023-09-05",
+      "perspective": "low-angle sharp upward oblique from SE of porch looking NW along Mass A",
+      "faces": [
+        "Mass A East facade Bays 3, 4, 5, and 6 up to NE corner v06",
+        "East eave cornice & gutter"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -471.0,
+        "y": 340.5,
+        "z": 1.45,
+        "heading_deg": 325.0,
+        "pitch_deg": 18.0,
+        "lens_mm_equiv": 24
+      },
+      "camera_estimate_local_m": {
+        "x": 25.9,
+        "y": -3.1,
+        "z": 1.45
+      },
+      "visibility_limits": "Crowd on porch obscures F1 below the entablature; F2 and F3 across Bays 3-6 are unobscured."
+    },
+    {
+      "id": "VP-04-PIER-UPWARD-OBLIQUE",
+      "source_id": "S08 (left)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s08_east_spandrel_reliefs_and_columns.jpg",
+      "capture_date": "2022-08",
+      "perspective": "close-up low-angle upward oblique at south step pier looking WNW",
+      "faces": [
+        "South brick step pier & limestone cap",
+        "Tuscan Column 1",
+        "Bays 2, 3, 4, 5 F2/F3 windows & carved Theta relief spandrels",
+        "Wrought-iron step handrail"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -474.2,
+        "y": 341.8,
+        "z": 1.35,
+        "heading_deg": 298.0,
+        "pitch_deg": 24.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 22.7,
+        "y": -1.8,
+        "z": 1.35
+      },
+      "visibility_limits": "Steep upward perspective foreshortens roof slope above eave."
+    },
+    {
+      "id": "VP-05-NORTH-LOGGIA-COLUMN-CLOSEUP",
+      "source_id": "S08 (right)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s08_east_spandrel_reliefs_and_columns.jpg",
+      "capture_date": "2022-08",
+      "perspective": "close-up on East terrace next to Column 2 looking NW",
+      "faces": [
+        "Tuscan Column 2 capital & shaft",
+        "Incised 'THETA' frieze",
+        "North loggia brick anta",
+        "Bays 5 & 6 F1 segmental-arched tripartite windows"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -476.8,
+        "y": 345.0,
+        "z": 2.25,
+        "heading_deg": 318.0,
+        "pitch_deg": 16.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 20.1,
+        "y": 1.4,
+        "z": 2.25
+      },
+      "visibility_limits": "Small ornamental tree partially screens Bay 6."
+    },
+    {
+      "id": "VP-06-MAIN-DOOR-INSIDE-LOGGIA",
+      "source_id": "S09 (top-left)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg",
+      "capture_date": "2022-08",
+      "perspective": "close-up frontal inside recessed East loggia facing Bay 2 main entrance",
+      "faces": [
+        "Main entrance black 2-panel double doors, sidelights, 4-pane segmental-arched transom, brass mail slot & bluestone floor"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -478.2,
+        "y": 340.2,
+        "z": 2.15,
+        "heading_deg": 271.0,
+        "pitch_deg": 2.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 18.7,
+        "y": -3.4,
+        "z": 2.15
+      },
+      "visibility_limits": "Lower door panels partly behind subjects; frame, sidelights, hinges, mail slot and arched transom fully visible."
+    },
+    {
+      "id": "VP-07-NE-WALK-AND-TERRACE-PLINTH",
+      "source_id": "S09 (bottom-left & bottom-right)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s09_loggia_doors_terrace_and_plinth.jpg",
+      "capture_date": "2022-08",
+      "perspective": "eye-level along NE front walk looking East and on North flagstone terrace looking NNW",
+      "faces": [
+        "Bay 6 arched F1 window",
+        "NE corner v06 tan downspout",
+        "Molded buff stone water-table plinth",
+        "North terrace bluestone paving"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -477.5,
+        "y": 352.0,
+        "z": 1.65,
+        "heading_deg": 105.0,
+        "pitch_deg": 0.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 19.4,
+        "y": 8.4,
+        "z": 1.65
+      },
+      "visibility_limits": "Covers NE corner zone and plinth profile; North parking-lot elevation around corner remains unseen."
+    },
+    {
+      "id": "VP-08-LEFT-LOGGIA-SPAN-OBLIQUE",
+      "source_id": "S10 (top-left)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s10_loggia_left_span_and_north_lot_views.jpg",
+      "capture_date": "2024-09-04",
+      "perspective": "near oblique from right of steps looking WSW into south end of loggia",
+      "faces": [
+        "South brick porch cheek wall",
+        "South loggia brick pier & downspout",
+        "'KAPPA ALPHA T' frieze",
+        "Bays 2 & 3 upper windows & reliefs"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -472.0,
+        "y": 345.5,
+        "z": 1.55,
+        "heading_deg": 252.0,
+        "pitch_deg": 12.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 24.9,
+        "y": 1.9,
+        "z": 1.55
+      },
+      "visibility_limits": "Proves absence of freestanding column at south end of entablature (distyle-in-antis layout)."
+    },
+    {
+      "id": "VP-09-PORCH-LOOKING-NORTH-AND-LOT-LOOKING-WEST",
+      "source_id": "S10 (top-right & bottom)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s10_loggia_left_span_and_north_lot_views.jpg",
+      "capture_date": "2023-08 & 2025-04",
+      "perspective": "eye-level from East porch looking North and from North parking lot looking West",
+      "faces": [
+        "Porch north brick cheek wall & coping",
+        "North member parking lot",
+        "600 N. Russell LCC (NE neighbor)",
+        "Tarkington Hall (West neighbor)"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -478.0,
+        "y": 347.5,
+        "z": 2.2,
+        "heading_deg": 5.0,
+        "pitch_deg": 0.0,
+        "lens_mm_equiv": 26
+      },
+      "camera_estimate_local_m": {
+        "x": 18.9,
+        "y": 3.9,
+        "z": 2.2
+      },
+      "visibility_limits": "Shows outward site context rather than North building facade."
+    },
+    {
+      "id": "VP-10-ARCHIVAL-1964-1965-EAST",
+      "source_id": "S12",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s12_historic_1957_rendering_and_debris.jpg",
+      "capture_date": "1957 rendering & 1963-1965 photographs",
+      "perspective": "archival eye-level wide views from East across N. Russell St",
+      "faces": [
+        "1957 SE 1-story Ranch Living-Room Wing (Mass D)",
+        "1957 brick fireplace chimney",
+        "Pre-1992 recessed 2-story wing (superseded in 1992)"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -452.0,
+        "y": 338.0,
+        "z": 1.6,
+        "heading_deg": 275.0,
+        "pitch_deg": 3.0,
+        "lens_mm_equiv": 50
+      },
+      "camera_estimate_local_m": {
+        "x": 44.9,
+        "y": -5.6,
+        "z": 1.6
+      },
+      "visibility_limits": "Historical black-and-white halftone; directly validates surviving Mass D (SE wing & chimney) while pre-1992 northern wings were replaced in 1992."
+    },
+    {
+      "id": "VP-11-ORTHO-2013-WEST-LEAN",
+      "source_id": "S01 (left) & S11 (bottom-left)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s01_igio_2013_2023_ortho_uv_rulers.jpg",
+      "capture_date": "2013 spring leaf-off",
+      "perspective": "3-inch leaf-off aerial orthophoto with eastward sensor position (westward lean)",
+      "faces": [
+        "All 4 wing roofs & ridges",
+        "West outer wall (v12-v13, 34.69 m)",
+        "West 3-flue brick chimney (v=16.8..18.8 m)",
+        "West rear stoop (v=21.5..26.5 m)",
+        "East porch & North entry walk"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -310.0,
+        "y": 344.0,
+        "z": 1400.0,
+        "heading_deg": 270.0,
+        "pitch_deg": -82.0,
+        "lens_mm_equiv": null
+      },
+      "camera_estimate_local_m": {
+        "x": 186.9,
+        "y": 0.4,
+        "z": 1400.0
+      },
+      "visibility_limits": "0.0762 m/px ground sample distance resolves chimney flues, stoops, roof materials and wall planes, but steep oblique angle compresses West wall vertical sash details."
+    },
+    {
+      "id": "VP-12-ORTHO-2023-SOUTH-AND-COURTYARD-LEAN",
+      "source_id": "S01 (right) & S11 (top-left, top-right)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s11_ortho_offnadir_wall_zooms.jpg",
+      "capture_date": "2023-02-11 winter leaf-off",
+      "perspective": "3-inch leaf-off aerial orthophoto with southward sensor position (northward lean)",
+      "faces": [
+        "Sunlit North Courtyard inner wall (v=26.8 m)",
+        "East & West Courtyard returns",
+        "Mass A blank South return wall (v07-v08)",
+        "Mass D 1957 South wall (v09-v10)",
+        "Mass C SW 3-story South wall (v11-v12)"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -497.0,
+        "y": 95.0,
+        "z": 1400.0,
+        "heading_deg": 0.0,
+        "pitch_deg": -80.0,
+        "lens_mm_equiv": null
+      },
+      "camera_estimate_local_m": {
+        "x": -0.1,
+        "y": -248.6,
+        "z": 1400.0
+      },
+      "visibility_limits": "Directly exposes sunlit south-facing walls (proving Mass A South return v07-v08 is windowless and resolving North Courtyard upper windows & F1 patio doors); fine muntins remain sub-pixel."
+    },
+    {
+      "id": "VP-13-ORTHO-2005-EAST-LEAN",
+      "source_id": "S02 (top-left) & S11 (bottom-right)",
+      "source": "audit/massing_house_301840865_cbf7de2/second_pass/sources/s02_igio_4year_2005_2023_fid786.jpg",
+      "capture_date": "2005 spring leaf-off",
+      "perspective": "6-inch leaf-off aerial orthophoto with westward sensor position (eastward lean)",
+      "faces": [
+        "East 3-story wall & projecting porch",
+        "NE cross-hip pavilion (v02-v05)",
+        "North parking-lot entry walk",
+        "Courtyard patio & tables"
+      ],
+      "camera_estimate_campus_m": {
+        "x": -680.0,
+        "y": 344.0,
+        "z": 1400.0,
+        "heading_deg": 90.0,
+        "pitch_deg": -82.0,
+        "lens_mm_equiv": null
+      },
+      "camera_estimate_local_m": {
+        "x": -183.1,
+        "y": 0.4,
+        "z": 1400.0
+      },
+      "visibility_limits": "0.1524 m/px GSD; confirms pre-2013 continuity of all 4 wings, porch piers, and courtyard."
+    }
+  ]
+}
