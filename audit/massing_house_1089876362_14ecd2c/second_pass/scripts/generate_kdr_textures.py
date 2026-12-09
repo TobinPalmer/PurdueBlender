@@ -43,11 +43,11 @@ def make_limestone():
         x = -off
         while x < W:
             bw = rng.randint(155, 310)
-            # Warm Indiana buff/gray limestone variation matching gsv_01..08
-            base = rng.randint(168, 198)
-            r = min(230, base + rng.randint(4, 14))
-            g = min(225, base + rng.randint(0, 8))
-            b = max(120, base - rng.randint(10, 22))
+            # Rich weathered Indiana buff-tan limestone variation matching 2023-07 GSV
+            base = rng.randint(138, 168)
+            r = min(195, base + rng.randint(6, 16))
+            g = min(188, base + rng.randint(0, 8))
+            b = max(92, base - rng.randint(12, 24))
             dr.rectangle([x + 3, y + 3, x + bw - 3, y + h - 3], fill=(r, g, b, 255))
             # Subtle chiselled ashlar texture flecks inside block
             for _ in range(18):
@@ -74,8 +74,8 @@ def make_slate():
         off = (r_i % 2) * 64
         for c_i in range(-1, 9):
             x = c_i * 128 + off
-            v = rng.randint(52, 74)
-            col = (v, v + rng.randint(1, 4), v + rng.randint(4, 9), 255)
+            v = rng.randint(36, 52)
+            col = (v, v + rng.randint(1, 3), v + rng.randint(3, 7), 255)
             dr.rectangle([x + 2, y + 2, x + 126, y + rh - 3], fill=col)
             # Bottom shadow lap edge
             dr.rectangle([x + 2, y + rh - 6, x + 126, y + rh - 2], fill=(28, 30, 34, 255))
@@ -97,35 +97,33 @@ def make_stucco():
 
 # 4. Carved Limestone Front Terrace Plinth "Κ Δ Ρ" (1024x512)
 def make_terrace_plinth():
-    im = Image.new("RGBA", (1024, 512), (186, 179, 164, 255))
+    im = Image.new("RGBA", (1024, 512), (156, 148, 132, 255))
     dr = ImageDraw.Draw(im)
     rng = random.Random(42)
     for _ in range(3500):
         x, y = rng.randint(0, 1023), rng.randint(0, 511)
         d = rng.randint(-12, 10)
         dr.rectangle([x, y, x + rng.randint(3, 12), y + rng.randint(2, 5)],
-                     fill=(186 + d, 179 + d, 164 + d, 255))
-    # Subtle beveled stone border inset
-    dr.rectangle([38, 38, 986, 474], outline=(140, 134, 120, 255), width=8)
-    dr.rectangle([48, 48, 976, 464], outline=(208, 202, 188, 255), width=4)
+                     fill=(156 + d, 148 + d, 132 + d, 255))
+    dr.rectangle([38, 38, 986, 474], outline=(112, 106, 94, 255), width=8)
+    dr.rectangle([48, 48, 976, 464], outline=(176, 168, 152, 255), width=4)
     fnt = load_font(220, bold=True, serif=True)
-    # Incised shadow + dark carved stone face
-    draw_centered(dr, 516, 256, "Κ Δ Ρ", fnt, (212, 206, 192, 255))
-    draw_centered(dr, 510, 250, "Κ Δ Ρ", fnt, (92, 86, 76, 255))
+    draw_centered(dr, 516, 256, "Κ Δ Ρ", fnt, (182, 174, 158, 255))
+    draw_centered(dr, 510, 250, "Κ Δ Ρ", fnt, (68, 62, 54, 255))
     im.save(f"{TEX_DIR}/kdr_terrace_kdr_plinth.png")
 
 # 5. NW Turret Princeton Orange "Κ Δ Ρ" Badge Plaque (1024x1024 limestone-matched)
 def make_nw_turret_letters():
-    im = Image.new("RGBA", (1024, 1024), (182, 175, 160, 255))
+    im = Image.new("RGBA", (1024, 1024), (154, 146, 130, 255))
     dr = ImageDraw.Draw(im)
     rng = random.Random(77)
     for _ in range(4000):
         x, y = rng.randint(0, 1023), rng.randint(0, 1023)
         d = rng.randint(-11, 10)
-        dr.rectangle([x, y, x + 8, y + 4], fill=(182 + d, 175 + d, 160 + d, 255))
+        dr.rectangle([x, y, x + 8, y + 4], fill=(154 + d, 146 + d, 130 + d, 255))
     fnt = load_font(360, bold=True, serif=True)
-    orange = (224, 92, 34, 255)
-    shad = (118, 52, 22, 255)
+    orange = (212, 76, 22, 255)
+    shad = (96, 38, 14, 255)
     # Classic KDR triangular layout matching gsv_02: Κ left-high, Ρ right-high, Δ center-low
     for ch, cx, cy in [("Κ", 320, 340), ("Ρ", 704, 340), ("Δ", 512, 650)]:
         draw_centered(dr, cx + 10, cy + 12, ch, fnt, shad)
@@ -134,11 +132,10 @@ def make_nw_turret_letters():
 
 # 6. SW Turret Carved Circular Limestone KDR Crest Medallion (1024x1024)
 def make_sw_crest_medallion():
-    im = Image.new("RGBA", (1024, 1024), (182, 175, 160, 255))
+    im = Image.new("RGBA", (1024, 1024), (154, 146, 130, 255))
     dr = ImageDraw.Draw(im)
-    # Concentric carved stone wreath & shield
-    dr.ellipse([90, 90, 934, 934], fill=(166, 158, 144, 255), outline=(104, 98, 86, 255), width=22)
-    dr.ellipse([150, 150, 874, 874], fill=(192, 186, 170, 255), outline=(126, 120, 108, 255), width=12)
+    dr.ellipse([90, 90, 934, 934], fill=(134, 126, 112, 255), outline=(82, 76, 66, 255), width=22)
+    dr.ellipse([150, 150, 874, 874], fill=(164, 156, 140, 255), outline=(102, 96, 86, 255), width=12)
     # Heraldic shield polygon
     sh = [(310, 260), (714, 260), (714, 560), (512, 780), (310, 560)]
     dr.polygon(sh, fill=(154, 146, 132, 255), outline=(88, 82, 72, 255))
@@ -152,7 +149,7 @@ def make_sw_crest_medallion():
 
 # 7. Left & Right Middlebury Blue Porch Bench Backrests (1024x384)
 def make_bench_textures():
-    blue = (44, 72, 114, 255)
+    blue = (32, 54, 88, 255)
     for fn, mode in [("kdr_bench_left_kdr.png", "kdr"), ("kdr_bench_right_crest.png", "crest")]:
         im = Image.new("RGBA", (1024, 384), blue)
         dr = ImageDraw.Draw(im)
@@ -181,19 +178,19 @@ def make_interior_crest():
     dr = ImageDraw.Draw(im)
     dr.rectangle([28, 28, 996, 996], outline=(218, 174, 72, 255), width=16)
     dr.rectangle([52, 52, 972, 972], outline=(228, 108, 38, 255), width=6)
-    f_top = load_font(72, bold=True, serif=True)
-    f_sub = load_font(44, bold=True)
-    f_mid = load_font(120, bold=True, serif=True)
-    draw_centered(dr, 512, 140, "KAPPA DELTA RHO", f_top, (244, 236, 214, 255))
-    draw_centered(dr, 512, 215, "THETA CHAPTER • PURDUE UNIVERSITY", f_sub, (232, 128, 54, 255))
+    f_top = load_font(62, bold=True, serif=True)
+    f_sub = load_font(30, bold=True)
+    f_mid = load_font(104, bold=True, serif=True)
+    draw_centered(dr, 512, 138, "KAPPA DELTA RHO", f_top, (244, 236, 214, 255))
+    draw_centered(dr, 512, 206, "THETA CHAPTER • PURDUE UNIVERSITY", f_sub, (232, 128, 54, 255))
     # Central heraldic shield
-    sh = [(312, 285), (712, 285), (712, 595), (512, 775), (312, 595)]
+    sh = [(290, 270), (734, 270), (734, 595), (512, 775), (290, 595)]
     dr.polygon(sh, fill=(224, 106, 36, 255), outline=(232, 192, 86, 255))
-    sh2 = [(342, 315), (682, 315), (682, 580), (512, 735), (342, 580)]
+    sh2 = [(322, 302), (702, 302), (702, 578), (512, 732), (322, 578)]
     dr.polygon(sh2, fill=(22, 42, 76, 255), outline=(232, 192, 86, 255))
-    draw_centered(dr, 512, 485, "Κ Δ Ρ", f_mid, (242, 206, 104, 255))
-    draw_centered(dr, 512, 610, "EST. 1905 • THETA 1921", load_font(34, bold=True), (235, 228, 214, 255))
-    draw_centered(dr, 512, 875, "HONOR SUPER OMNIA", load_font(62, bold=True, serif=True), (242, 206, 104, 255))
+    draw_centered(dr, 512, 460, "Κ Δ Ρ", f_mid, (242, 206, 104, 255))
+    draw_centered(dr, 512, 560, "EST. 1905 • THETA 1921", load_font(24, bold=True), (235, 228, 214, 255))
+    draw_centered(dr, 512, 875, "HONOR SUPER OMNIA", load_font(54, bold=True, serif=True), (242, 206, 104, 255))
     im.save(f"{TEX_DIR}/kdr_crest_shield_wall.png")
 
 # 9. Framed Brother Composite Wall (1536x1024)

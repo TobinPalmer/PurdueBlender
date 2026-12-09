@@ -70,14 +70,14 @@ def _glass_arch(name, frosted=False):
     transp = nt.nodes.new("ShaderNodeBsdfTransparent")
     transp.inputs["Color"].default_value = (0.94, 0.96, 0.98, 1.0)
     if frosted:
+        # Acid-etched frosted privacy glass on BOTH exterior & interior faces!
         fro = nt.nodes.new("ShaderNodeBsdfPrincipled")
         fro.inputs["Base Color"].default_value = (0.86, 0.90, 0.93, 1.0)
-        fro.inputs["Roughness"].default_value = 0.42
-        fro.inputs["Transmission Weight"].default_value = 0.55
-        fro.inputs["Alpha"].default_value = 0.78
-        nt.links.new(geom.outputs["Backfacing"], mix_bf.inputs["Fac"])
-        nt.links.new(fro.outputs["BSDF"], mix_bf.inputs[1])
-        nt.links.new(transp.outputs["BSDF"], mix_bf.inputs[2])
+        fro.inputs["Roughness"].default_value = 0.45
+        fro.inputs["Transmission Weight"].default_value = 0.48
+        fro.inputs["Alpha"].default_value = 0.86
+        nt.links.new(fro.outputs["BSDF"], out.inputs["Surface"])
+        return m
     else:
         gloss = nt.nodes.new("ShaderNodeBsdfGlossy")
         gloss.inputs["Color"].default_value = (0.78, 0.86, 0.94, 1.0)
@@ -96,18 +96,18 @@ def _glass_arch(name, frosted=False):
 
 def create_materials():
     M = {}
-    # Exterior primary architectural palette (ground-truthed to 2023-07 GSV)
-    M["limestone"]   = _pbr("KDR_Limestone_Ashlar", (0.48, 0.45, 0.39), 0.76, 0.0, "kdr_limestone_ashlar.png", bump=0.22, tile=(0.22, 0.22))
-    M["stone_trim"]  = _pbr("KDR_Limestone_Trim", (0.50, 0.47, 0.41), 0.68, 0.0)
-    M["stucco"]      = _pbr("KDR_Stucco_Cream", (0.76, 0.74, 0.68), 0.82, 0.0, "kdr_stucco_cream.png", bump=0.10, tile=(0.35, 0.35))
-    M["timber"]      = _pbr("KDR_Tudor_Timber", (0.045, 0.036, 0.030), 0.64, 0.0)
-    M["slate"]       = _pbr("KDR_Slate_Roof", (0.09, 0.095, 0.105), 0.62, 0.0, "kdr_slate_roof.png", bump=0.26, tile=(0.45, 0.45))
-    M["epdm"]        = _pbr("KDR_Crown_EPDM", (0.065, 0.068, 0.074), 0.78, 0.0)
-    M["bronze"]      = _pbr("KDR_Dark_Bronze", (0.045, 0.042, 0.038), 0.36, 0.72)
-    M["oak_door"]    = _pbr("KDR_Oak_Door", (0.14, 0.075, 0.042), 0.42, 0.0)
-    M["concrete"]    = _pbr("KDR_Concrete_Walk", (0.46, 0.45, 0.42), 0.84, 0.0)
-    M["kdr_blue"]    = _pbr("KDR_Middlebury_Blue", (0.048, 0.115, 0.245), 0.52, 0.0)
-    M["kdr_orange"]  = _pbr("KDR_Princeton_Orange", (0.68, 0.18, 0.035), 0.44, 0.0)
+    # Exterior primary architectural palette (AgX-calibrated to 2023-07 GSV)
+    M["limestone"]   = _pbr("KDR_Limestone_Ashlar", (0.38, 0.35, 0.30), 0.78, 0.0, "kdr_limestone_ashlar.png", bump=0.26, tile=(0.22, 0.22))
+    M["stone_trim"]  = _pbr("KDR_Limestone_Trim", (0.34, 0.31, 0.26), 0.72, 0.0)
+    M["stucco"]      = _pbr("KDR_Stucco_Cream", (0.64, 0.62, 0.56), 0.84, 0.0, "kdr_stucco_cream.png", bump=0.12, tile=(0.35, 0.35))
+    M["timber"]      = _pbr("KDR_Tudor_Timber", (0.018, 0.014, 0.012), 0.68, 0.0)
+    M["slate"]       = _pbr("KDR_Slate_Roof", (0.045, 0.048, 0.055), 0.66, 0.0, "kdr_slate_roof.png", bump=0.30, tile=(0.45, 0.45))
+    M["epdm"]        = _pbr("KDR_Crown_EPDM", (0.038, 0.040, 0.045), 0.82, 0.0)
+    M["bronze"]      = _pbr("KDR_Dark_Bronze", (0.022, 0.020, 0.018), 0.38, 0.68)
+    M["oak_door"]    = _pbr("KDR_Oak_Door", (0.062, 0.032, 0.018), 0.42, 0.0)
+    M["concrete"]    = _pbr("KDR_Concrete_Walk", (0.36, 0.35, 0.32), 0.86, 0.0)
+    M["kdr_blue"]    = _pbr("KDR_Middlebury_Blue", (0.025, 0.065, 0.155), 0.56, 0.0)
+    M["kdr_orange"]  = _pbr("KDR_Princeton_Orange", (0.62, 0.14, 0.022), 0.46, 0.0)
     M["glass"]       = _glass_arch("KDR_Glass_Clear", frosted=False)
     M["glass_frost"] = _glass_arch("KDR_Glass_Frosted", frosted=True)
     # Exterior signage & flag textures (UV 0..1)
@@ -137,10 +137,11 @@ def create_materials():
     M["fabric_blue"] = _pbr("KDR_Fabric_Blue", (0.06, 0.13, 0.28), 0.82, 0.0)
     M["fabric_org"]  = _pbr("KDR_Fabric_Orange", (0.64, 0.22, 0.05), 0.80, 0.0)
     M["linen"]       = _pbr("KDR_Bed_Linen", (0.84, 0.82, 0.78), 0.84, 0.0)
-    M["rug_persian"] = _pbr("KDR_Persian_Rug", (0.26, 0.07, 0.07), 0.88, 0.0)
-    M["billiard"]    = _pbr("KDR_Billiard_Felt", (0.05, 0.18, 0.38), 0.86, 0.0)
+    M["rug_persian"] = _pbr("KDR_Persian_Rug", (0.12, 0.018, 0.020), 0.88, 0.0)
+    M["billiard"]    = _pbr("KDR_Billiard_Felt", (0.04, 0.14, 0.34), 0.86, 0.0)
     M["stainless"]   = _pbr("KDR_Stainless", (0.68, 0.70, 0.72), 0.24, 0.92)
-    M["chrome"]      = _pbr("KDR_Chrome", (0.80, 0.82, 0.85), 0.14, 0.96)
+    M["chrome"]      = _pbr("KDR_Chrome", (0.84, 0.86, 0.88), 0.08, 0.98)
+    M["mirror"]      = _pbr("KDR_Mirror", (0.92, 0.94, 0.96), 0.02, 0.98)
     M["brass"]       = _pbr("KDR_Brass", (0.72, 0.54, 0.20), 0.26, 0.88)
     M["porcelain"]   = _pbr("KDR_Porcelain", (0.90, 0.90, 0.89), 0.16, 0.0)
     M["granite"]     = _pbr("KDR_Granite_Top", (0.14, 0.14, 0.15), 0.22, 0.0)
@@ -264,20 +265,20 @@ class MeshBuilder:
         uv01 = [(0, 0), (1, 0), (1, 1), (0, 1)]
         if face_dir == "W":
             self.box(u0, u0 + dep, v0, v1, z0, z1, frame_mk)
-            self.quad((u0 - 0.004, v1 - f_w, z0 + f_w), (u0 - 0.004, v0 + f_w, z0 + f_w),
-                      (u0 - 0.004, v0 + f_w, z1 - f_w), (u0 - 0.004, v1 - f_w, z1 - f_w), tex_mk, uvs=uv01)
+            self.quad((u0 - 0.008, v1 - f_w, z0 + f_w), (u0 - 0.008, v0 + f_w, z0 + f_w),
+                      (u0 - 0.008, v0 + f_w, z1 - f_w), (u0 - 0.008, v1 - f_w, z1 - f_w), tex_mk, uvs=uv01)
         elif face_dir == "E":
             self.box(u1 - dep, u1, v0, v1, z0, z1, frame_mk)
-            self.quad((u1 + 0.004, v0 + f_w, z0 + f_w), (u1 + 0.004, v1 - f_w, z0 + f_w),
-                      (u1 + 0.004, v1 - f_w, z1 - f_w), (u1 + 0.004, v0 + f_w, z1 - f_w), tex_mk, uvs=uv01)
+            self.quad((u1 + 0.008, v0 + f_w, z0 + f_w), (u1 + 0.008, v1 - f_w, z0 + f_w),
+                      (u1 + 0.008, v1 - f_w, z1 - f_w), (u1 + 0.008, v0 + f_w, z1 - f_w), tex_mk, uvs=uv01)
         elif face_dir == "S":
             self.box(u0, u1, v0, v0 + dep, z0, z1, frame_mk)
-            self.quad((u0 + f_w, v0 - 0.004, z0 + f_w), (u1 - f_w, v0 - 0.004, z0 + f_w),
-                      (u1 - f_w, v0 - 0.004, z1 - f_w), (u0 + f_w, v0 - 0.004, z1 - f_w), tex_mk, uvs=uv01)
+            self.quad((u0 + f_w, v0 - 0.008, z0 + f_w), (u1 - f_w, v0 - 0.008, z0 + f_w),
+                      (u1 - f_w, v0 - 0.008, z1 - f_w), (u0 + f_w, v0 - 0.008, z1 - f_w), tex_mk, uvs=uv01)
         elif face_dir == "N":
             self.box(u0, u1, v1 - dep, v1, z0, z1, frame_mk)
-            self.quad((u1 - f_w, v1 + 0.004, z0 + f_w), (u0 + f_w, v1 + 0.004, z0 + f_w),
-                      (u0 + f_w, v1 + 0.004, z1 - f_w), (u1 - f_w, v1 + 0.004, z1 - f_w), tex_mk, uvs=uv01)
+            self.quad((u1 - f_w, v1 + 0.008, z0 + f_w), (u0 + f_w, v1 + 0.008, z0 + f_w),
+                      (u0 + f_w, v1 + 0.008, z1 - f_w), (u1 - f_w, v1 + 0.008, z1 - f_w), tex_mk, uvs=uv01)
 
     def wall_with_holes(self, axis, coord, thick, s0, s1, z0, z1, holes, mk_out, mk_in=None, out_side="-", mk_jamb=None):
         """Watertight seamless wall with rectangular openings, ZERO internal faces and ZERO SAT overlaps!
@@ -306,9 +307,9 @@ class MeshBuilder:
                 self.quad(pt(c1, sa, za), pt(c1, sb, za), pt(c1, sb, zb), pt(c1, sa, zb), mk_pos)
             else:
                 # -V face (South): outward (0,-1,0) -> (sa,c0,za),(sb,c0,za),(sb,c0,zb),(sa,c0,zb)
-                self.quad(pt(sa, c0, za), pt(sb, c0, za), pt(sb, c0, zb), pt(sa, c0, zb), mk_neg)
+                self.quad(pt(c0, sa, za), pt(c0, sb, za), pt(c0, sb, zb), pt(c0, sa, zb), mk_neg)
                 # +V face (North): outward (0,+1,0) -> (sb,c1,za),(sa,c1,za),(sa,c1,zb),(sb,c1,zb)
-                self.quad(pt(sb, c1, za), pt(sa, c1, za), pt(sa, c1, zb), pt(sb, c1, zb), mk_pos)
+                self.quad(pt(c1, sb, za), pt(c1, sa, za), pt(c1, sa, zb), pt(c1, sb, zb), mk_pos)
 
         cur = s0
         for hs0, hs1, hz0, hz1 in holes:
@@ -328,29 +329,31 @@ class MeshBuilder:
                 self.quad(pt(c0, hs1, hz0), pt(c1, hs1, hz0), pt(c1, hs1, hz1), pt(c0, hs1, hz1), mk_jamb)
             else:
                 if hz0 > z0 + 1e-4:
-                    self.quad(pt(hs0, c0, hz0), pt(hs1, c0, hz0), pt(hs1, c1, hz0), pt(hs0, c1, hz0), mk_jamb)
+                    self.quad(pt(c0, hs0, hz0), pt(c0, hs1, hz0), pt(c1, hs1, hz0), pt(c1, hs0, hz0), mk_jamb)
                 if z1 > hz1 + 1e-4:
-                    self.quad(pt(hs0, c1, hz1), pt(hs1, c1, hz1), pt(hs1, c0, hz1), pt(hs0, c0, hz1), mk_jamb)
-                self.quad(pt(hs0, c0, hz0), pt(hs0, c1, hz0), pt(hs0, c1, hz1), pt(hs0, c0, hz1), mk_jamb)
-                self.quad(pt(hs1, c1, hz0), pt(hs1, c0, hz0), pt(hs1, c0, hz1), pt(hs1, c1, hz1), mk_jamb)
+                    self.quad(pt(c1, hs0, hz1), pt(c1, hs1, hz1), pt(c0, hs1, hz1), pt(c0, hs0, hz1), mk_jamb)
+                self.quad(pt(c0, hs0, hz0), pt(c1, hs0, hz0), pt(c1, hs0, hz1), pt(c0, hs0, hz1), mk_jamb)
+                self.quad(pt(c1, hs1, hz0), pt(c0, hs1, hz0), pt(c0, hs1, hz1), pt(c1, hs1, hz1), mk_jamb)
             cur = max(cur, hs1)
         if s1 > cur + 1e-4:
             emit_panel(cur, s1, z0, z1)
 
-        # Perimeter caps (top, bottom, s0 end, s1 end)
+        # Perimeter caps (use mk_in on vertical s0/s1 end-caps so raw exterior stone never peeks indoors!)
+        mk_end = mk_in if mk_in != mk_out else mk_out
         if axis == "U":
             self.quad(pt(c0, s0, z1), pt(c1, s0, z1), pt(c1, s1, z1), pt(c0, s1, z1), mk_out)
             self.quad(pt(c0, s1, z0), pt(c1, s1, z0), pt(c1, s0, z0), pt(c0, s0, z0), mk_out)
-            self.quad(pt(c0, s0, z0), pt(c1, s0, z0), pt(c1, s0, z1), pt(c0, s0, z1), mk_out)
-            self.quad(pt(c1, s1, z0), pt(c0, s1, z0), pt(c0, s1, z1), pt(c1, s1, z1), mk_out)
+            self.quad(pt(c0, s0, z0), pt(c1, s0, z0), pt(c1, s0, z1), pt(c0, s0, z1), mk_end)
+            self.quad(pt(c1, s1, z0), pt(c0, s1, z0), pt(c0, s1, z1), pt(c1, s1, z1), mk_end)
         else:
-            self.quad(pt(s0, c0, z1), pt(s1, c0, z1), pt(s1, c1, z1), pt(s0, c1, z1), mk_out)
-            self.quad(pt(s0, c1, z0), pt(s1, c1, z0), pt(s1, c0, z0), pt(s0, c0, z0), mk_out)
-            self.quad(pt(s0, c1, z0), pt(s0, c0, z0), pt(s0, c0, z1), pt(s0, c1, z1), mk_out)
-            self.quad(pt(s1, c0, z0), pt(s1, c1, z0), pt(s1, c1, z1), pt(s1, c0, z1), mk_out)
+            self.quad(pt(c0, s0, z1), pt(c0, s1, z1), pt(c1, s1, z1), pt(c1, s0, z1), mk_out)
+            self.quad(pt(c1, s0, z0), pt(c1, s1, z0), pt(c0, s1, z0), pt(c0, s0, z0), mk_out)
+            self.quad(pt(c1, s0, z0), pt(c0, s0, z0), pt(c0, s0, z1), pt(c1, s0, z1), mk_end)
+            self.quad(pt(c0, s1, z0), pt(c1, s1, z0), pt(c1, s1, z1), pt(c0, s1, z1), mk_end)
 
-    def to_object(self, col, root=None, recalc=True):
+    def to_object(self, col, root=None, recalc=False):
         if recalc:
+            bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-5)
             bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         me = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(me)
