@@ -1,0 +1,399 @@
+{
+  "building_id": "knoy_hall",
+  "frame": "asset-local metres; heading degrees clockwise from north; camera heights above the plaza datum (z = 0)",
+  "note": "Approximate viewpoints recovered by matching visible faces against the verified footprint and LiDAR massing. Used for the matched cameras in audit/knoy_hall/second_pass/tools/render_knoy_extra.py.",
+  "viewpoints": [
+    {
+      "source": "polytechnic_featured",
+      "camera_local_m": [
+        17.5,
+        -17.0,
+        1.6
+      ],
+      "target_local_m": [
+        9.0,
+        -6.0,
+        3.5
+      ],
+      "lens_mm": 28,
+      "faces": [
+        "ENT",
+        "SED corner"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "hist152_2018",
+      "camera_local_m": [
+        32.0,
+        -30.0,
+        1.6
+      ],
+      "target_local_m": [
+        9.0,
+        -10.0,
+        5.0
+      ],
+      "lens_mm": 30,
+      "faces": [
+        "ENT",
+        "CH_A",
+        "D",
+        "SED"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "gateway2018_p38",
+      "camera_local_m": [
+        27.0,
+        -22.0,
+        1.6
+      ],
+      "target_local_m": [
+        8.0,
+        -8.0,
+        6.0
+      ],
+      "lens_mm": 30,
+      "faces": [
+        "ENT",
+        "CH_A",
+        "D",
+        "flags"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "earchives_pbuildings_1125",
+      "camera_local_m": [
+        36.0,
+        -4.0,
+        1.7
+      ],
+      "target_local_m": [
+        12.0,
+        -4.0,
+        4.0
+      ],
+      "lens_mm": 35,
+      "faces": [
+        "SED",
+        "ENT",
+        "D"
+      ],
+      "confidence": "low-medium"
+    },
+    {
+      "source": "earchives_pbuildings_1126",
+      "camera_local_m": [
+        60.0,
+        0.0,
+        2.0
+      ],
+      "target_local_m": [
+        5.0,
+        -12.0,
+        8.0
+      ],
+      "lens_mm": 35,
+      "faces": [
+        "CH_A",
+        "D",
+        "ENT",
+        "SED",
+        "NE terrace risers"
+      ],
+      "confidence": "low"
+    },
+    {
+      "source": "campus_bldg75",
+      "camera_local_m": [
+        73.6,
+        -19.1,
+        1.6
+      ],
+      "target_local_m": [
+        4.0,
+        -5.0,
+        8.5
+      ],
+      "lens_mm": 36,
+      "faces": [
+        "SB_E",
+        "CH_A",
+        "D",
+        "SED",
+        "NE terraces",
+        "penthouse",
+        "tower"
+      ],
+      "confidence": "high (6-landmark ground-level solve)"
+    },
+    {
+      "source": "polytechnic_news_2017_pv",
+      "camera_local_m": [
+        8.0,
+        -28.0,
+        20.5
+      ],
+      "target_local_m": [
+        0.0,
+        -40.0,
+        20.5
+      ],
+      "lens_mm": 24,
+      "faces": [
+        "R4 south roof PV"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "source": "esri_world_imagery_z20",
+      "camera": "orthographic top",
+      "faces": [
+        "roof"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ecn_cam67_2020_south_west",
+      "camera_local_m": [
+        -62.0,
+        -135.0,
+        24.0
+      ],
+      "target_local_m": [
+        -5.0,
+        -15.0,
+        12.0
+      ],
+      "lens_mm": 50,
+      "faces": [
+        "S",
+        "RS4S_e",
+        "W3",
+        "W_3_4",
+        "W_8_9",
+        "PH",
+        "TW",
+        "R4_south PV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "ecn_cam68_2020_nw_west",
+      "camera_local_m": [
+        -95.0,
+        130.0,
+        22.0
+      ],
+      "target_local_m": [
+        -10.0,
+        5.0,
+        12.0
+      ],
+      "lens_mm": 55,
+      "faces": [
+        "W_8_9",
+        "PH",
+        "W_3_4",
+        "W3",
+        "RS4S_e"
+      ],
+      "confidence": "qualitative only (off-centre crop of 4K frame)"
+    },
+    {
+      "source": "flickr_69087768_west_nw",
+      "camera_local_m": [
+        -28.0,
+        24.0,
+        1.6
+      ],
+      "target_local_m": [
+        -15.5,
+        19.0,
+        4.5
+      ],
+      "lens_mm": 35,
+      "faces": [
+        "NW_9_10",
+        "W_8_9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "flickr_3609465860_east_porch",
+      "camera_local_m": [
+        21.0,
+        -18.0,
+        1.6
+      ],
+      "target_local_m": [
+        9.5,
+        -9.0,
+        3.5
+      ],
+      "lens_mm": 45,
+      "faces": [
+        "ENT",
+        "CH_A"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "flickr_3608675023_east_sed_wrap",
+      "camera_local_m": [
+        28.0,
+        -23.0,
+        1.6
+      ],
+      "target_local_m": [
+        11.0,
+        -5.0,
+        3.5
+      ],
+      "lens_mm": 35,
+      "faces": [
+        "ENT",
+        "SED",
+        "CH_A",
+        "D"
+      ],
+      "confidence": "high"
+    },
+    {
+      "source": "flickr_3608643465_east_winter_elev",
+      "camera_local_m": [
+        62.0,
+        -4.5,
+        1.6
+      ],
+      "target_local_m": [
+        2.0,
+        -2.0,
+        10.0
+      ],
+      "lens_mm": 50,
+      "faces": [
+        "ENT",
+        "SED",
+        "D (incl. L4 under PH)",
+        "RS21",
+        "RS32",
+        "RS43",
+        "PH",
+        "TW"
+      ],
+      "confidence": "high (frontal leaf-off East elevation)"
+    },
+    {
+      "source": "purdue_shorthand_1980s_east",
+      "camera_local_m": [
+        34.0,
+        -31.0,
+        1.6
+      ],
+      "target_local_m": [
+        8.0,
+        -12.0,
+        8.0
+      ],
+      "lens_mm": 32,
+      "faces": [
+        "SB_E",
+        "CH_A",
+        "D",
+        "ENT",
+        "SED",
+        "RS21",
+        "RS32",
+        "RS43",
+        "PH"
+      ],
+      "confidence": "high (pre-tree 1980s plaza oblique)"
+    },
+    {
+      "source": "bsa_dudley_highbay_44",
+      "camera_local_m": [
+        2.0,
+        -59.0,
+        6.0
+      ],
+      "target_local_m": [
+        -4.0,
+        -46.2,
+        8.5
+      ],
+      "lens_mm": 28,
+      "faces": [
+        "S (L2-L3 strips & double-soldier apron, SW corner v26)"
+      ],
+      "confidence": "high (proven by CraneWerks N/S/E/W compass beam + Dudley L2 plan)"
+    },
+    {
+      "source": "earchives_pbuildings_2618",
+      "camera_local_m": [
+        -240.0,
+        -110.0,
+        145.0
+      ],
+      "target_local_m": [
+        0.0,
+        -5.0,
+        12.0
+      ],
+      "lens_mm": 85,
+      "faces": [
+        "S",
+        "RS4S_e",
+        "W3",
+        "W_3_4",
+        "PH",
+        "TW",
+        "R1-R4 roofs"
+      ],
+      "confidence": "medium-high (2007 helicopter oblique from WSW)"
+    },
+    {
+      "source": "ecn_cam34_2017_duncan_annex",
+      "camera_local_m": [
+        -26.0,
+        82.0,
+        14.5
+      ],
+      "target_local_m": [
+        -11.0,
+        30.0,
+        21.0
+      ],
+      "lens_mm": 28,
+      "faces": [
+        "TW_11_12",
+        "TW_12_13",
+        "tower flagpole"
+      ],
+      "confidence": "medium (far-left edge past Duncan Annex)"
+    },
+    {
+      "source": "indiana_multiepoch_orthos_2005_2013_2023",
+      "camera": "off-nadir 6-inch leaf-off aerial orthophotos: 2005 & 2013 from NW (exposing W_N, TW_10-12, NW_13_14); 2023 from SE (exposing NE14, NE16, NE18, NE20, J15, S, all roofs)",
+      "faces": [
+        "NW_13_14",
+        "TW_10_11",
+        "TW_11_12",
+        "TW_12_13",
+        "W_N",
+        "NE14",
+        "NE16",
+        "NE18",
+        "NE20",
+        "J15",
+        "S",
+        "roof"
+      ],
+      "confidence": "high (0.15 m/px leaf-off aerials)"
+    }
+  ],
+  "compiled": "2026-12-09 (round 4: 19 distinct ground, rooftop, webcam, helicopter and off-nadir aerial viewpoints)"
+}

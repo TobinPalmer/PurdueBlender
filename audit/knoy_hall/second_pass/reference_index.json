@@ -2,7 +2,7 @@
   "building_id": "knoy_hall",
   "building_name": "Maurice G. Knoy Hall of Technology (Purdue bldg 75, KNOY)",
   "frame": "asset-local metres: +X east, +Y north, origin at manifest placement origin (campus 218.3895, 44.1200); headings are degrees clockwise from north",
-  "compiled": "2026-12-08 (round 3d: roof PV/thermal LiDAR+ortho calibration + p24/Liu cores & labs)",
+  "compiled": "2026-12-09 (round 4: multi-epoch IndianaMap NW/NE/TW proof, Flickr 3608643465 winter East elev, e-Archives 2618/2634, ECN cam34, Purdue GIS FID 560/KNOY4/KNOY9, IT Room Support)",
   "compiled_by": "Rossen second-pass agent (knoy_hall)",
   "note": "All images are public Purdue/agency sources viewed through ordinary public pages. Snapshots are downscaled reference copies for review; full-size originals stay in the cache folder. No site visit; no Street View/Maps image endpoints; no AI images.",
   "sources": [
@@ -651,11 +651,136 @@
       "shows": [
         "KNOY B038 (D. Dorsey Moss Construction Lab): 2-storey below-grade high-bay lab with steel mezzanine, yellow stairs, blue upper-basement lockers and structural test frame (identifies eArchives pbuildings:4!)",
         "KNOY B028 (Soils Lab), G001 (CAT Simulator), G007 (DCI Lab): painted CMU/drywall, exposed ducts/pipes or 2x4 acoustic tile ceilings",
-        "KNOY 106, 114, 155 (L1 labs), 206, 228, 238 (L2 central labs), 304, 346 (L3 central labs), 374 & 376 (L3 NE-wing perimeter labs showing NW_13_14 dark-bronze ribbon windows, operable hoppers and horizontal mini-blinds), 425 (L4\u6771/SB_E lab)"
+        "KNOY 106, 114, 155 (L1 labs), 206, 228, 238 (L2 central labs), 304, 346 (L3 central labs), 374 & 376 (L3 NE-wing perimeter labs showing NW_13_14 dark-bronze ribbon windows, operable hoppers and horizontal mini-blinds), 425 (L4 E/SB_E lab)"
       ],
       "viewpoint": null,
       "local_path": "audit/knoy_hall/second_pass/sources/polytechnic_knoy_interior_labs_sheet.jpg",
       "measured_or_estimated": "qualitative interior finishes, furniture, ceiling grids and NW_13_14 window confirmation"
+    },
+    {
+      "id": "indiana_multiepoch_orthos_2005_2013_2023",
+      "title": "State of Indiana leaf-off 6-inch orthophotos across opposing NW (2005, 2013) and SE (2023) flight lines: visual proof of NW_13_14, TW_10-13, NE14-20, J15 and all 8 roof zones",
+      "provider": "State of Indiana / IndianaMap ArcGIS ImageServer (Indiana_2005_Imagery, Indiana_2013_Imagery, Indiana_2023_Imagery)",
+      "page_url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator",
+      "author_license": "State of Indiana; public domain",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2005 (spring leaf-off), 2013 (spring leaf-off), 2023 (spring leaf-off)",
+      "shows": [
+        "2023 SE flight-line relief exposes sunlit NE stepped terrace ends: NE14 (v14-v15, 4 storeys) is 100% solid unbroken brick (0 windows); NE16 (3 storeys) has 3 centered ribbon strips; NE18 (2 storeys) has 2 centered ribbon strips; NE20 (1 storey) has 1 centered ribbon strip; J15 has a concrete egress sidewalk spur to Northwestern Ave while J17/J19 have none",
+        "2005 & 2013 NW flight-line relief exposes W_N (3 upper ribbon strips + 5-6 square bollard-seats), TW_10_11/TW_11_12/TW_12_13 (100% solid brick down to planted triangular lawn/mulch bed with 0 ground-level doors), and NW_13_14 (continuous L2-L4 ribbon strips from u~0.6 m stopping ~3.7 m SW of v14 where Stair 2S03 is solid brick; 2023 shows paved walk meeting NW_13_14 at u~1.0..2.8 m)",
+        "Full 8-zone rooftop equipment comparison (2013 pre-upgrade 24-PV vs 2023 28-PV 14x2 + unchanged 6 flat-plate + 1 evacuated-tube solar-thermal rack; 2x2 white curb units at south end of R3_strip; curved exhaust hood, round dome vent, paired exhaust fans and SE white curb on R4_south; white roof curb on R5_PH; NW dome vent + SE flagpole on R5_T; NE hatch over Stair 2S03 on R4_north; 3 white curb units along RS43 on R3_terrNE; perimeter walkway pads)"
+      ],
+      "viewpoint": {
+        "type": "off-nadir leaf-off aerial orthophotos (NW sensor azimuth in 2005/2013; SE sensor azimuth in 2023)"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/indiana_multiepoch_nw_ne_tw_proof.jpg; audit/knoy_hall/second_pass/sources/indiana_ortho_2013_2023_full_roof_comparison.jpg",
+      "measured_or_estimated": "MEASURED on roof/wall planes (+/-0.25 m); visually confirms NE14-20, NW_13_14 and TW schedules"
+    },
+    {
+      "id": "flickr_3608643465_east_winter_elev",
+      "title": "Knoy Hall frontal East winter elevation across Grant St plaza in snowfall (boilermakerwes)",
+      "provider": "Flickr (public photo page)",
+      "page_url": "https://www.flickr.com/photos/boilermakerwes/3608643465/",
+      "image_url": "https://live.staticflickr.com/3069/3608643465_5b26eb0022_b.jpg",
+      "author_license": "boilermakerwes (Flickr); all rights reserved; reference only",
+      "retrieval_date": "2026-12-07 (indexed 2026-12-09)",
+      "capture_date": "c. 2009 (winter, leaf-off)",
+      "shows": [
+        "Frontal East elevation across Grant St plaza showing L4 D-face ribbon window continuing directly underneath the Penthouse (PH) above the R3 terrace parapet (resolving review_r01/window_counts.md line 14)",
+        "Full stepped NE brick risers RS21, RS32, RS43 with pale painted-metal coping strictly limited to R1, R2 and R3 parapets, and dark flush metal caps on R4, Penthouse (PH) and NW Tower (TW, with US flag at top right)",
+        "ENT fascia lettering 'KNOY HALL OF TECHNOLOGY' and SED recessed clerestory strip"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          62,
+          -4.5
+        ],
+        "height_m": 1.6,
+        "heading_deg": 272,
+        "note": "Grant St east sidewalk looking due West across snow-covered plaza"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/flickr_3608643465_knoy_east_winter_elev.jpg",
+      "measured_or_estimated": "direct visual confirmation of L4 D strip under PH and coping distribution"
+    },
+    {
+      "id": "earchives_pbuildings_2618_2634",
+      "title": "Purdue e-Archives pbuildings:2618 (2007-10-30 WSW helicopter oblique) and pbuildings:2634 (2005-09-29 KNOY B038 Moss Construction high-bay lab)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (CONTENTdm)",
+      "page_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2618/; https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/2634/",
+      "author_license": "Courtesy Purdue University Libraries, Archives and Special Collections; reference only",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2007-10-30 (2618) and 2005-09-29 (2634)",
+      "shows": [
+        "pbuildings:2618: elevated helicopter oblique from WSW showing Knoy S face (with wide SE solid brick pier), RS4S_e L4 strip, W3 L3 strip + blank L2, Penthouse, NW Tower, and stepped NE roof terraces prior to Gateway construction",
+        "pbuildings:2634: second independent archival interior photograph of KNOY B038 (D. Dorsey Moss Construction Lab) showing the central round poured-concrete column, Lower Basement slab, painted CMU walls, and yellow pipe guardrails/stairs of the Upper Basement mezzanine"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -240,
+          -110
+        ],
+        "height_m": 145.0,
+        "heading_deg": 65,
+        "note": "helicopter oblique for 2618; interior Upper Basement mezzanine overlook for 2634"
+      },
+      "local_path": "audit/knoy_hall/second_pass/sources/earchives_pbuildings_2618_2634_aerial_and_b038.jpg",
+      "measured_or_estimated": "corroborating massing oblique and below-grade high-bay verification"
+    },
+    {
+      "id": "ecn_cam34_2017_duncan_annex",
+      "title": "Purdue ECN WebCam cam34 ('EE Duncan Annex', 1920x1080 archive, 2017-01-30 leaf-off winter)",
+      "provider": "Purdue University College of Engineering (ECN Engineering Webcams Archive)",
+      "page_url": "https://engineering.purdue.edu/ECN/WebCam/cam34",
+      "image_url": "https://engineering.purdue.edu/ECN/WebCam/cam34/2017_01_30_14.jpg",
+      "author_license": "Purdue University College of Engineering; reference only",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2017-01-30",
+      "shows": [
+        "View SW from EE Main Block past Duncan Annex catching Knoy Hall's NW Tower (TW) upper blank brick faces, flush dark parapet cap, and US flag over Indiana flag at far left"
+      ],
+      "viewpoint": {
+        "position_local_m": [
+          -26,
+          82
+        ],
+        "height_m": 14.5,
+        "heading_deg": 195
+      },
+      "local_path": "cache only (C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/knoy_hall/refs/round4_webcams/cam34_2017_01_30_14.jpg)",
+      "measured_or_estimated": "qualitative NW tower cap and flag confirmation"
+    },
+    {
+      "id": "purdue_gis_zip4_and_accessible_entries",
+      "title": "Purdue University ArcGIS BuildingShapesZip4 (FID 560, KNOY) floor datums & BldgAccessibleEntry_view (FID 39 KNOY4, FID 40 KNOY9)",
+      "provider": "Purdue University GIS (services1.arcgis.com/mLNdQKiKsj5Z5YMN)",
+      "page_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0; https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+      "author_license": "Purdue University; public GIS feature services",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "current live GIS layer",
+      "shows": [
+        "BuildingShapesZip4 FID 560 (BLDG_ABBR='KNOY', BUILDING_1='1101', 401 N Grant Street, Elevation=621.4 ft): official relative floor elevation attributes B = -22 ft (-6.71 m, Lower Basement), M = -10.4 ft (-3.17 m, Upper Basement / Mezzanine), G = 0, F01 = 0 ft, F02 = 14.7 ft (4.48 m), F03 = 29.4 ft (8.96 m), F04 = 44.1 ft (13.44 m), R = 63 ft (19.20 m)",
+        "BldgAccessibleEntry_view: KNOY4 at (-86.9112791, 40.4279322) = asset-local (-13.07, +14.98) m (confirming the recessed 4-leaf West entrance on W_N at y=+12.5..+16.2 m); KNOY9 at (-86.9110369, 40.4277531) = asset-local (+7.47, -4.91) m (confirming the East main entrance ENT); zero accessible or public entries on TW_10_11..TW_12_13"
+      ],
+      "viewpoint": {
+        "type": "GIS vector points and building attributes (EPSG:4326)"
+      },
+      "local_path": "cache only (C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/knoy_hall/refs/round4_hunt2/accessible_entries.json; building_shapes_zip4.json)",
+      "measured_or_estimated": "MEASURED official Purdue GIS floor elevation and entrance attributes"
+    },
+    {
+      "id": "purdue_roomsupport_and_directory_rooms",
+      "title": "Purdue IT Classroom & Conference Room Support (Knoy 178, 202, 256) and Purdue Polytechnic / Schedule Room Directory (B019, B033, 145, 208, 242)",
+      "provider": "Purdue University Information Technology & Purdue Polytechnic Institute",
+      "page_url": "https://roomsupport.it.purdue.edu/room/knoy/knoy-178; https://roomsupport.it.purdue.edu/room/knoy/knoy-202; https://roomsupport.it.purdue.edu/room/knoy/knoy-256",
+      "author_license": "Purdue University; public room documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2025",
+      "shows": [
+        "Verified room functions matching Gateway p. 24 and Liu L1 room numbers: KNOY 178 (L1 NE-wing conference room), KNOY 202 (L2 central windowless conference/instructional room, x=-9.55..-2.95, y=-14.40..-5.85 m), KNOY 256 (L2 central-north conference room, x=-9.55..-3.10, y=+5.30..+10.50 m), KNOY 208 (L2 High-Performance Computing Lab, x=-9.55..+0.78, y=-34.25..-29.00 m), KNOY 242 (L2 Mobile App Dev Lab), KNOY 145 (L1 SOET main administrative office suite), plus below-grade general classrooms KNOY B019 and B033"
+      ],
+      "viewpoint": null,
+      "local_path": "cache only (C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/knoy_hall/refs/round4_webcams/_room_knoy_knoy-178.html)",
+      "measured_or_estimated": "room function verification matched to calibrated CAD floor plans"
     }
   ],
   "searches_without_usable_results": [
@@ -698,7 +823,17 @@
       "where": "search_web + page scraping round 2 (Purdue News/Today, Polytechnic, IE, BSA, Brickworks, REA, Flickr-style pages): 72 candidate images reviewed on contact sheets",
       "date": "2026-12-07",
       "result": "site plan and history found; no photo of Knoy's S, W, N or NW faces (only the Gateway neighbours)"
+    },
+    {
+      "where": "Wikimedia Commons geosearch (800 m radius around 40.4280, -86.9110: 100 files) + ECN archived webcams cam05, cam06 (Northwestern Ave), cam15 (Wang Hall)",
+      "date": "2026-12-09",
+      "result": "cam06 points E at NWP garage; cam15 points WNW at Wang Hall; cam05 points NW up Engineering Mall; Commons geosearch hits cover Bell Tower, Hovde, EE front and Schleman only"
+    },
+    {
+      "where": "Shiel Sexton & Purdue Physical Facilities Gateway pages + MSKTD BHEE 2019/2025 galleries",
+      "date": "2026-12-09",
+      "result": "Gateway exterior photos look N/NW from South plaza (away from Knoy); MSKTD 2019_01 arched connector window looks NE at Wang Hall, not SE at Knoy; Flickr 2384874872 ('EET Labs') shows demolished MGL brick-arch doorway, not Knoy"
     }
   ],
-  "coverage_gap": "RESOLVED in round 3 (2026-12-07): South (S) and West (W3, RS4S_e, W_3_4, W_4_Pw, W_8_9, NW_9_10, TW) faces are now directly documented by 4K Purdue ECN WebCams cam67 & cam68 (2019-2021 MGL demolition window), Dudley Hall North high-bay window photos (bsa_n248/n266), and Flickr close-up 69087768. Remaining minor gap: NW_13_14 and NE stepped ends NE16/NE18/NE20 have no close exterior ground photo (partially tree-occluded from Northwestern Ave), so their opening spans are taken from the vector-calibrated Gateway p. 24 CAD plan (+/-0.22 m), Liu L1 CAD plan, Street View pano 37BzxutMJc4KJ68n5M55xw qualitative notes, and interior window views in KNOY 374/376."
+  "coverage_gap": "RESOLVED in rounds 3-4 (2026-12-07..09): Every exterior face now has direct photographic or off-nadir leaf-off aerial visual confirmation in addition to vector CAD calibration. South (S) and West (W3, RS4S_e, W_3_4, W_N, NW_9_10, TW, PH) are covered by 4K ECN cam67/cam68, Dudley North high-bay photos (bsa_n248/n266), Flickr 69087768, and e-Archives pbuildings:2618; East/SE/NE chamfer and L4 D-under-PH are covered by Flickr 3609465860/3608675023/3608643465,featured, HIST152, p38, shorthand 1980s, e-Archives 1125/1126, and bldg75; NE stepped ends (NE14 solid, NE16 3 strips, NE18 2 strips, NE20 1 strip, J15 egress walk) and NW_13_14 / TW base (NW_13_14 L2-L4 strips stopping ~3.7 m SW of v14 + L1 walk near v13; TW_10-13 solid brick with 0 ground doors) are visually confirmed in multi-epoch leaf-off 6-inch State of Indiana orthophotos (2005/2013 NW flight lines + 2023 SE flight line) and measured to +/-0.22 m on Gateway p. 24 vector CAD. Remaining minor limitation: no close eye-level frontal street photo of NW_13_14 or NE16/18/20 exists due to street trees along Northwestern Ave, so individual mullion subdivisions within those confirmed ribbon spans rely on the universal 0.9144 m (3'-0\") CAD module and KNOY 374/376 interior window photos."
 }
