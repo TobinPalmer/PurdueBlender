@@ -199,8 +199,11 @@ Samples below are median overcast-daylight values measured on `COMMONS-PAN-2013`
 
 ---
 
-### 7. Interior Evidence Note (`mode: exterior_only`, `AGENT_BRIEF.md` §1.6)
+### 7. Interior Evidence Note (superseded 2026-12-09 by full interior dossier: [`interior_layout.md`](interior_layout.md))
 
+> **2026-12-09 update (`exterior_and_interior` 10/10 scope):** Full second-pass interior evidence — georeferenced 2026 Purdue Space Management 1st-Floor (`12,728 GSF`) & Basement CAD plans (`OEP-PLAN-F1-2026`, `OEP-PLAN-BS-2026`), April 2026 Narthex/Room 114 colour finishes (`OEP-AED-2026`), October 2026 Registrar 273-seat layout (`REGISTRAR-UC114-2026`), high-resolution 1945–1965 interior photographs, vertical slab schedules (`z >= 0.00 m` per `sp_render`), and glazing anti-clipping rules — is now documented in [`interior_layout.md`](interior_layout.md). `OEP-PLAN-F1-2026` also resolves exact F1 window placements on `F-N2` (North Connector rear) and `F-E3` (East Wing East alley).
+
+*(Original 2026-12-08 `exterior_only` note preserved below:)*
 Interior modeling is **out of scope** for this pass (`mode: exterior_only`). For project tracking and glazing-support compliance:
 - **Existing first-pass asset interior status:** `none` — `build_massing_university_church_84b2a1b.py` generated a single hollow extruded shell (`University Church | GIS brick envelope`) with zero interior floors, walls, or rooms.
 - **Public interior evidence located (recorded for future reference, retained in cache/sources):**
