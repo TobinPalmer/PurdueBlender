@@ -201,9 +201,15 @@ def build_exterior_shell(mats, col, root):
         e_wins.append((bv - 0.56, bv + 0.56, 7.72, 9.18, (idx_b == 2)))
     e_doors = [(4.60, 5.80, 0.128, 2.38)]
     _emit_3story_wall(mb, gl, "U", U_E - T_WALL, V_S_E, V_N_E - T_WALL - 0.006, "+", e_wins, z_plinth=Z_PLINTH, door_holes=e_doors)
-    # East service oak door & stainless kitchen exhaust louver hood (gsv_03!)
+    # East service oak door & sculpted brushed-stainless commercial kitchen exhaust louver hood w/ wall collar (gsv_03!)
     mb.box(U_E - 0.18, U_E - 0.11, 4.62, 5.78, 0.13, 2.36, "oak_door")
-    mb.cyl_axis((U_E + 0.01, 7.60, 3.45), (U_E + 0.62, 7.60, 3.45), 0.36, "stainless", segs=16)
+    mb.box(U_E + 0.004, U_E + 0.075, 7.16, 8.04, 3.01, 3.89, "stainless")             # Wall flange collar
+    mb.cyl_axis((U_E + 0.076, 7.60, 3.45), (U_E + 0.36, 7.60, 3.45), 0.35, "stainless", segs=18)
+    mb.cyl_axis((U_E + 0.362, 7.60, 3.45), (U_E + 0.56, 7.60, 3.45), 0.30, "stainless", segs=18)
+    mb.box(U_E + 0.50, U_E + 0.68, 7.26, 7.94, 3.68, 3.76, "stainless")               # Rain cowl hood top
+    mb.box(U_E + 0.556, U_E + 0.576, 7.34, 7.86, 3.20, 3.67, "black_mat")             # Dark recessed exhaust plenum
+    for lz in (3.24, 3.34, 3.44, 3.54, 3.64):                                         # 5 crisp angled stainless louver blades
+        mb.box(U_E + 0.578, U_E + 0.635, 7.32, 7.88, lz, lz + 0.036, "stainless")
 
     # 4. WEST SIDE ELEVATION (u = U_W = -16.41, v in [V_S_W..V_N_M - T_WALL - 0.006], 2 bays + WHITE OCTAGONAL BAY WINDOW! gsv_04!)
     w_v_bays = [3.20, -3.80]

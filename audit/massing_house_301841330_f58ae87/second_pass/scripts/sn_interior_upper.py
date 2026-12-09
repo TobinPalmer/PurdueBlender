@@ -92,7 +92,7 @@ def build_interior_upper(mats, col, root):
     Z2 = Z_F1 + 0.13   # 3.58m
     Z2C = Z_F2         # 6.75m
     Z3 = Z_F2 + 0.13   # 6.88m
-    Z3C = Z_EAVE - 0.08# 10.07m
+    Z3C = Z_EAVE - 0.20# 9.95m (cleanly 2cm below exterior eave cornice 9.97m -> 0 seam, 100% visible 3F ceiling troffers!)
 
     # 1. LEVEL 2 & LEVEL 3 SEALED FLOOR FINISHES & CEILING SLABS (aligned around stairwell u=[1.95..4.15], v=[1.25..5.85]!)
     # F2 Dark Walnut Plank Flooring (matching Spring 2022 page_2 2F Hallway!) + Geometric Bath Tile in 2F Bath!
@@ -102,8 +102,8 @@ def build_interior_upper(mats, col, root):
         mb.box(1.95, U_CE + 0.18, V_S_C + 0.20, 1.244, z_flr, z_top, "walnut_flr")
         mb.box(1.95, U_CE + 0.18, 5.856, V_N_M - 0.20, z_flr, z_top, "walnut_flr")
         mb.box(U_CE + 0.20, U_E - 0.20, V_S_E + 0.20, V_N_E - 0.20, z_flr, z_top, "walnut_flr")
-    # F2 Ceiling (= F3 subfloor) & F3 Ceiling (sealed insulated ceiling under steep hipped roof!)
-    for z_c0, z_c1 in [(Z2C, Z2C + 0.12), (Z3C, Z3C + 0.08)]:
+    # F2 Ceiling (= F3 subfloor) & F3 Ceiling (sealed insulated ceiling cleanly below eave cornice 9.97m -> 0 SAT!)
+    for z_c0, z_c1 in [(Z2C, Z2C + 0.12), (Z3C - 0.01, Z3C + 0.015)]:
         mb.box(U_W + 0.20, U_CW - 0.006, V_S_W + 0.20, V_N_M - 0.20, z_c0, z_c1, "ceiling")
         mb.box(U_CW, 1.944, V_S_C + 0.20, V_N_M - 0.20, z_c0, z_c1, "ceiling")
         mb.box(1.95, U_CE + 0.18, V_S_C + 0.20, 1.244, z_c0, z_c1, "ceiling")
@@ -113,22 +113,27 @@ def build_interior_upper(mats, col, root):
     mb.box(9.20, U_E - 0.35, -2.30, 2.70, Z2 + 0.006, Z2 + 0.018, "bath_floor")
     mb.box(9.20, U_E - 0.35, -2.30, 2.70, Z3 + 0.006, Z3 + 0.018, "bath_floor")
 
-    # Staircase Run F2 -> F3 inside stairwell (u=[2.05..4.12], v=[1.30..5.80]) + F2 & F3 safety balustrades!
+    # Staircase Run F2 -> F3 inside stairwell w/ solid sloped soffits + sealed 4-sided F2 stairwell bulkhead (0 sky sliver in int_01!)
+    mb.box(1.94, 2.04, 1.24, 4.55, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 West stairwell enclosure wall
+    mb.box(2.048, 4.17, 1.24, 1.32, Z2 + 0.006, Z2C - 0.004, "plaster")       # F2 South stairwell enclosure wall
+    mb.box(1.94, 4.17, 5.84, 5.92, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 North stairwell enclosure wall
+    mb.box(4.18, 4.28, 1.24, 5.92, Z2 + 0.006, Z2C - 0.004, "plaster")        # F2 East stairwell shaft wall (100% seals East sky sliver!)
     for i in range(8):
         va = 4.65 - i * 0.28; zz = Z2 + (i + 1) * 0.205
         mb.box(2.05, 3.05, va - 0.30, va, zz - 0.20, zz, "oak_trim")
         mb.cyl_z(2.09, va - 0.14, zz, zz + 0.86, 0.020, 0.020, segs=8, mk="walnut")
+    mb.quad((2.05, 4.65, Z2 + 0.02), (3.05, 4.65, Z2 + 0.02), (3.05, 2.38, Z2 + 1.50), (2.05, 2.38, Z2 + 1.50), "plaster")
     mb.box(2.05, 4.12, 1.30, 2.38, Z2 + 1.56, Z2 + 1.68, "oak_trim")
     for j in range(8):
         va = 2.38 + j * 0.28; zz = Z2 + 1.68 + (j + 1) * 0.202
         mb.box(3.10, 4.12, va, va + 0.30, zz - 0.198, zz, "oak_trim")
         mb.cyl_z(3.14, va + 0.14, zz, zz + 0.86, 0.020, 0.020, segs=8, mk="walnut")
+    mb.quad((3.10, 2.38, Z2 + 1.52), (4.12, 2.38, Z2 + 1.52), (4.12, 4.62, Z3 - 0.16), (3.10, 4.62, Z3 - 0.16), "plaster")
     mb.cyl_axis((2.09, 4.65, Z2 + 1.06), (2.09, 2.38, Z2 + 2.54), 0.032, "walnut", segs=10)
     mb.cyl_axis((3.14, 2.38, Z2 + 2.54), (3.14, 4.62, Z3 + 0.90), 0.032, "walnut", segs=10)
-    for z_g in (Z2, Z3):
-        mb.box(1.94, 4.12, 1.18, 1.26, z_g + 0.92, z_g + 0.98, "walnut")
-        for bu in (2.00, 2.45, 2.90, 3.35, 3.80, 4.08):
-            mb.cyl_z(bu, 1.22, z_g + 0.006, z_g + 0.92, 0.020, 0.020, segs=8, mk="walnut")
+    mb.box(1.94, 4.12, 1.18, 1.26, Z3 + 0.92, Z3 + 0.98, "walnut")
+    for bu in (2.00, 2.45, 2.90, 3.35, 3.80, 4.08):
+        mb.cyl_z(bu, 1.22, Z3 + 0.006, Z3 + 0.92, 0.020, 0.020, segs=8, mk="walnut")
 
     # 2. LEVEL 2 CENTRAL CORRIDOR & SUITE PARTITIONS (matching Spring 2022 page_2 2F Hallway w/ charcoal chair rail!)
     # Main E-W corridor walls along v = +1.15 (North side) and v = -0.85 (South side) across u = [-11.5..+9.1]
@@ -165,9 +170,13 @@ def build_interior_upper(mats, col, root):
     mb.box(13.91, 13.95, -2.18, -0.38, Z2 + 0.02, Z2C - 0.02, "bath_wall")
     mb.box(13.91, 13.95,  0.78,  2.68, Z2 + 0.02, Z2C - 0.02, "bath_wall")
     mb.box(13.91, 13.95, -0.38,  0.78, Z2 + 0.02, 4.66, "bath_wall")
-    # TWO Sleek Wall-Mounted White Double-Faucet Trough Sinks w/ Wide Dark-Framed Mirrors along West Wall (u=9.26, v=-1.35 & +0.42!)
+    # TWO Sleek Wall-Mounted White Double-Faucet Trough Sinks w/ Wide Dark-Framed Mirrors + Linear Vanity LED Light Bar (Spring 2022 page_0!)
     _add_trough_sink(pr, 9.26, -1.25, Z2 + 0.02)
     _add_trough_sink(pr, 9.26,  0.48, Z2 + 0.02)
+    pr.box(9.26, 9.35, -1.98, 1.22, Z2 + 2.30, Z2 + 2.38, "chrome")                   # Continuous brushed-chrome linear vanity light bar!
+    pr.box(9.352, 9.385, -1.94, 1.18, Z2 + 2.312, Z2 + 2.368, "lamp_glow")            # Glowing LED diffuser bar above mirrors!
+    mb.cyl_z(11.40, -1.15, Z2C - 0.042, Z2C - 0.004, 0.22, 0.22, segs=16, mk="chrome")
+    mb.cyl_z(11.40, -1.15, Z2C - 0.056, Z2C - 0.043, 0.185, 0.185, segs=16, mk="lamp_glow")
     # Framed Ajar Solid-Oak Privacy Entry Door hinged on North jamb (u=9.22, v=2.26) swinging cleanly inward/North!
     bd_a = math.radians(15.0)
     bp0 = (9.24, 2.26); bp1 = (9.24 + 0.84 * math.cos(bd_a), 2.26 + 0.84 * math.sin(bd_a))
@@ -182,21 +191,27 @@ def build_interior_upper(mats, col, root):
         pr.box(10.75, 11.25, 2.26, 2.58, Z2 + sz + 0.038, Z2 + sz + 0.22, "linen")  # Folded bath towels!
     pr.box(11.65, 12.05, 2.46, 2.68, Z2 + 1.15, Z2 + 1.65, "stainless")             # North wall dispenser
     pr.box(11.62, 12.08, 2.38, 2.68, Z2 + 0.02, Z2 + 0.65, "stainless")             # North wall waste bin
-    # Prominently visible brushed-stainless towel dispenser & grounded waste bin on South tiled wall between sinks & open stall!
+    # Brushed-stainless towel dispenser w/ dark paper slot & open-chute waste bin on South tiled wall between sinks & open stall!
     pr.box(10.18, 10.58, -2.16, -1.94, Z2 + 1.15, Z2 + 1.65, "stainless")
-    pr.box(10.14, 10.62, -2.16, -1.86, Z2 + 0.02, Z2 + 0.66, "stainless")
+    pr.box(10.22, 10.54, -1.930, -1.918, Z2 + 1.19, Z2 + 1.26, "black_mat")           # Paper towel dispensing slot (10mm proud -> 0 SAT!)
+    pr.box(10.22, 10.54, -1.930, -1.920, Z2 + 1.56, Z2 + 1.60, "chrome")              # Brushed-chrome dispenser accent
+    pr.box(10.14, 10.62, -2.16, -1.86, Z2 + 0.02, Z2 + 0.64, "stainless")
+    pr.box(10.19, 10.57, -2.11, -1.91, Z2 + 0.652, Z2 + 0.665, "black_mat")           # Dark recessed open trash chute
+    pr.box(10.13, 10.63, -2.16, -1.85, Z2 + 0.642, Z2 + 0.668, "chrome", skip=("+Z", "-Z")) # Crisp top stainless bezel
     # Dark-Navy Pilastered Toilet Stalls along South Bathroom Wall (v = -2.18..-0.62, u = 11.15..13.88, 34cm door clearance!)
     for pu in (11.15, 12.50, 13.86):
         pr.box(pu - 0.04, pu + 0.04, -0.76, -0.62, Z2 + 0.02, Z2 + 2.12, "navy_wall")
         pr.box(pu - 0.025, pu + 0.025, -2.16, -0.764, Z2 + 0.34, Z2 + 1.98, "navy_wall")
     pr.box(11.11, 13.90, -0.73, -0.65, Z2 + 2.122, Z2 + 2.18, "chrome")
-    # Stall 1 (East): closed door w/ chrome pull; Stall 2 (Center-West): ajar 75 deg showing sculpted toilet + BOTH ADA grab bars!
+    # Stall 1 (East): closed door w/ chrome pull; Stall 2 (Center-West): ajar 100 deg hinged FLUSH to center pilaster w/ barrel hinges!
     pr.box(12.56, 13.80, -0.72, -0.67, Z2 + 0.34, Z2 + 1.96, "navy_wall")
     pr.cyl_z(12.68, -0.64, Z2 + 1.02, Z2 + 1.18, 0.010, 0.010, segs=8, mk="chrome")
-    da = math.radians(105.0); dl = 0.78
-    p0d = (12.45, -0.62); p1d = (12.45 + dl * math.cos(da), -0.62 + dl * math.sin(da))
-    pr.prism_uv([p0d, p1d, (p1d[0] - 0.04*math.sin(da), p1d[1] + 0.04*math.cos(da)),
-                 (p0d[0] - 0.04*math.sin(da), p0d[1] + 0.04*math.cos(da))], Z2 + 0.34, Z2 + 1.96, "navy_wall")
+    da = math.radians(102.0); dl = 0.78
+    p0d = (12.456, -0.68); p1d = (12.456 + dl * math.cos(da), -0.68 + dl * math.sin(da))
+    pr.prism_uv([p0d, p1d, (p1d[0] - 0.036*math.sin(da), p1d[1] + 0.036*math.cos(da)),
+                 (p0d[0] - 0.036*math.sin(da), p0d[1] + 0.036*math.cos(da))], Z2 + 0.34, Z2 + 1.96, "navy_wall")
+    for hz in (Z2 + 0.56, Z2 + 1.72):
+        pr.cyl_z(12.456, -0.68, hz, hz + 0.08, 0.014, 0.014, segs=8, mk="chrome")
     _add_toilet(pr, 11.82, -1.78, Z2 + 0.02, yaw_deg=0.0)
     _add_toilet(pr, 13.18, -1.78, Z2 + 0.02, yaw_deg=0.0)
     # Full Side & Rear Tubular Chrome ADA Grab Bars w/ Wall Flanges + TP Dispenser!
@@ -229,16 +244,20 @@ def build_interior_upper(mats, col, root):
     pr.box(-15.95, -15.42, 3.55, 4.15, Z2 + 0.006, Z2 + 0.58, "oak_trim")
     pr.cyl_z(-15.68, 3.85, Z2 + 0.582, Z2 + 0.80, 0.055, 0.028, segs=10, mk="brass")
     pr.cyl_z(-15.68, 3.85, Z2 + 0.802, Z2 + 1.00, 0.14, 0.09, segs=12, mk="lamp_glow")
-    pr.box(-12.85, -11.45, 5.82, 6.35, Z2 + 0.006, Z2 + 0.96, "walnut")
+    pr.box(-12.85, -11.45, 5.79, 6.32, Z2 + 0.006, Z2 + 0.96, "walnut")
     for dz in (0.14, 0.36, 0.58, 0.78):
-        pr.box(-12.78, -11.52, 5.802, 5.818, Z2 + dz, Z2 + dz + 0.16, "oak_trim")
+        pr.box(-12.78, -11.52, 5.772, 5.788, Z2 + dz, Z2 + dz + 0.16, "oak_trim")
     pr.art_panel(-12.75, -11.55, 6.30, 6.35, Z2 + 1.24, Z2 + 2.12, "S", "tex_purdue", "walnut")
+
+    # Suite 201 NW baseboards (white trim 12mm proud of West & North inner walls -> 0 SAT, crisp finish in int_10!)
+    mb.box(U_W + 0.352, U_W + 0.372, 1.32, 6.34, Z2 + 0.006, Z2 + 0.14, "white_trim")
+    mb.box(U_W + 0.378, -6.56, 6.348, 6.368, Z2 + 0.006, Z2 + 0.14, "white_trim")
 
     # Suite 202 (SW West Wing: u=[-16.0..-6.6], v=[-7.8..-0.95])
     _add_bed(pr, -14.80, -2.35, Z2 + 0.006, yaw_deg=90.0, quilt_mk="book_gold")
     _add_bed(pr, -14.80, -6.45, Z2 + 0.006, yaw_deg=90.0, quilt_mk="sn_navy")
     _add_study_desk(pr, -8.60, -7.45, Z2 + 0.006, yaw_deg=180.0)
-    pr.box(-13.20, -10.00, -5.80, -2.80, Z2 + 0.006, Z2 + 0.018, "rug_gold")
+    pr.box(-12.90, -10.10, -5.60, -3.10, Z2 + 0.006, Z2 + 0.012, "rug_gold")
 
     # Suite 203 (Center North: u=[-6.4..+1.8], v=[+1.3..+6.35]) & Suite 204 (Center South: u=[-6.4..+4.2], v=[-3.3..-0.95])
     _add_bed(pr, -5.30, 5.20, Z2 + 0.006, yaw_deg=90.0, quilt_mk="sn_navy")
@@ -252,13 +271,17 @@ def build_interior_upper(mats, col, root):
     _add_study_desk(pr, 11.40, 8.28, Z2 + 0.006, yaw_deg=180.0)
     pr.box(7.80, 10.80, 9.60, 12.10, Z2 + 0.006, Z2 + 0.018, "rug_navy")
     # North-pier walnut dresser + lamp + Sigma Nu Crest (between windows u=6.75 & 11.85!) + bedside nightstand!
-    pr.box(8.55, 10.05, 12.62, 13.15, Z2 + 0.006, Z2 + 0.96, "walnut")
+    pr.box(8.55, 10.05, 12.59, 13.13, Z2 + 0.006, Z2 + 0.96, "walnut")
     for dz in (0.14, 0.36, 0.58, 0.78):
-        pr.box(8.62, 9.98, 12.602, 12.618, Z2 + dz, Z2 + dz + 0.16, "oak_trim")
+        pr.box(8.62, 9.98, 12.572, 12.588, Z2 + dz, Z2 + dz + 0.16, "oak_trim")
     pr.art_panel(8.80, 9.80, 13.10, 13.15, Z2 + 1.24, Z2 + 2.24, "S", "tex_crest", "walnut")
     pr.box(13.32, 13.86, 10.55, 11.15, Z2 + 0.006, Z2 + 0.58, "oak_trim")
     pr.cyl_z(13.59, 10.85, Z2 + 0.582, Z2 + 0.80, 0.055, 0.028, segs=10, mk="brass")
     pr.cyl_z(13.59, 10.85, Z2 + 0.802, Z2 + 1.00, 0.14, 0.09, segs=12, mk="lamp_glow")
+    # Suite 205 NE crisp baseboards along North, East & South walls (12mm proud -> 0 SAT, visible in int_11!)
+    mb.box(4.65, U_E - 0.378, 13.158, 13.178, Z2 + 0.006, Z2 + 0.14, "white_trim")
+    mb.box(U_E - 0.372, U_E - 0.352, 7.92, 13.15, Z2 + 0.006, Z2 + 0.14, "white_trim")
+    mb.box(8.60, U_E - 0.378, 7.902, 7.922, Z2 + 0.006, Z2 + 0.14, "white_trim")
     _add_bed(pr, 12.60, -6.70, Z2 + 0.006, yaw_deg=-90.0, quilt_mk="book_gold")
     _add_bed(pr,  6.00, -6.70, Z2 + 0.006, yaw_deg=90.0, quilt_mk="sn_navy")
     _add_study_desk(pr, 10.60, -2.85, Z2 + 0.006, yaw_deg=0.0)
@@ -283,9 +306,21 @@ def build_interior_upper(mats, col, root):
             add_curved_chair(pr, cu_s, tv_s + 0.72, Z3 + 0.006, yaw_deg=180.0, seat_mk="sn_navy", back_mk="walnut", leg_mk="walnut")
         add_open_laptop(pr, -12.90, tv_s - 0.14, Z3 + 0.802, yaw_deg=0.0)
         add_open_laptop(pr, -10.70, tv_s + 0.14, Z3 + 0.802, yaw_deg=180.0)
-        # Sculpted emerald-glass bankers lamp centered on each study table!
-        pr.cyl_z(-11.80, tv_s, Z3 + 0.802, Z3 + 1.12, 0.015, 0.015, segs=8, mk="brass")
-        pr.cyl_axis((-11.92, tv_s, Z3 + 1.15), (-11.68, tv_s, Z3 + 1.15), 0.060, "banker_grn", segs=12)
+        # Weighted stepped-brass deep-emerald glass bankers lamp centered on each study table!
+        pr.cyl_z(-11.80, tv_s, Z3 + 0.802, Z3 + 0.835, 0.095, 0.082, segs=14, mk="brass")
+        pr.cyl_z(-11.80, tv_s, Z3 + 0.836, Z3 + 0.865, 0.055, 0.032, segs=12, mk="brass")
+        pr.cyl_z(-11.80, tv_s, Z3 + 0.866, Z3 + 1.12, 0.015, 0.015, segs=8, mk="brass")
+        pr.cyl_axis((-11.94, tv_s, Z3 + 1.15), (-11.66, tv_s, Z3 + 1.15), 0.062, "banker_grn", segs=14)
+        pr.cyl_axis((-11.96, tv_s, Z3 + 1.15), (-11.942, tv_s, Z3 + 1.15), 0.065, "brass", segs=14)
+        pr.cyl_axis((-11.658, tv_s, Z3 + 1.15), (-11.64, tv_s, Z3 + 1.15), 0.065, "brass", segs=14)
+        # Architectural recessed ceiling LED troffer panel centered above each collaborative study table (visible in int_12!)
+        mb.box(-12.75, -10.85, tv_s - 0.28, tv_s + 0.28, Z3C - 0.045, Z3C - 0.002, "white_trim")
+        mb.box(-12.68, -10.92, tv_s - 0.22, tv_s + 0.22, Z3C - 0.052, Z3C - 0.046, "lamp_glow")
+    # Crisp charcoal architectural baseboards around 3F Study Room perimeter (12mm proud -> 0 SAT, visible in int_12!)
+    mb.box(U_W + 0.352, U_W + 0.372, -7.86, 6.34, Z3 + 0.006, Z3 + 0.14, "charcoal")
+    mb.box(U_W + 0.378, -6.65, 6.348, 6.368, Z3 + 0.006, Z3 + 0.14, "charcoal")
+    mb.box(-6.658, -6.634, -3.20, 0.08, Z3 + 0.006, Z3 + 0.14, "charcoal")
+    mb.box(-6.658, -6.634,  1.38, 6.34, Z3 + 0.006, Z3 + 0.14, "charcoal")
     # Open-shelf walnut study bookcases centered strictly in blank pier between South windows (-12.50..-10.20 -> 0 blocked glass!)
     rng_bk = random.Random(1891)
     for bc_u0, bc_u1 in [(-12.55, -11.40), (-11.30, -10.15)]:
@@ -331,7 +366,7 @@ def build_interior_upper(mats, col, root):
         ("SN_L_F2_SuiteNW", -11.50,  3.80, Z2C - 0.12, 3.4, 3.2, 440),
         ("SN_L_F2_SuiteSW", -11.50, -4.40, Z2C - 0.12, 3.4, 3.2, 420),
         ("SN_L_F2_SuiteCN",  -2.40,  4.00, Z2C - 0.12, 3.0, 2.8, 360),
-        ("SN_L_F2_SuiteNE",   9.20, 10.60, Z2C - 0.12, 3.6, 3.2, 420),
+        ("SN_L_F2_SuiteNE",  10.80, 11.20, Z2C - 0.12, 3.6, 3.2, 420),
         ("SN_L_F2_SuiteSE",   9.20, -5.20, Z2C - 0.12, 3.6, 3.2, 420),
         ("SN_L_F2_Bath",     11.40,  0.25, Z2C - 0.12, 3.2, 3.2, 520),
         ("SN_L_F3_Study_N", -11.50,  2.40, Z3C - 0.12, 4.2, 4.0, 520),
