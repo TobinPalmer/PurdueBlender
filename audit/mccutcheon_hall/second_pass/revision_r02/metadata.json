@@ -1,0 +1,110 @@
+{
+  "building_id": "mccutcheon_hall",
+  "revision": "revision_r02",
+  "verified_utc": "2026-12-09T21:20:42.354310+00:00",
+  "blender_version": "5.3.1",
+  "asset_path": "modular/buildings/mccutcheon_hall.blend",
+  "asset_size_bytes": 14059519,
+  "asset_sha256": "68fc1d252cc9a91f39cee4860e772620f93afdb94c22ea8c31a5926bb59b2eca",
+  "scene_name": "Building_mccutcheon_hall",
+  "collection_name": "Asset_mccutcheon_hall",
+  "root_name": "AssetRoot_mccutcheon_hall",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "object_count": 97,
+  "mesh_count": 14,
+  "light_count": 82,
+  "total_vertices": 597408,
+  "total_faces": 469592,
+  "total_closed_shells": 68909,
+  "packed_images": 23,
+  "unpacked_images": 0,
+  "bounds_local_m": [
+    [
+      -37.7439,
+      33.6925
+    ],
+    [
+      -43.9101,
+      42.6081
+    ],
+    [
+      -0.03,
+      25.95
+    ]
+  ],
+  "sat_overlaps_sameN_ge20cm2": {
+    "diff_4mm": 0,
+    "diff_6mm": 0,
+    "xobj_4mm": 0,
+    "xobj_6mm": 0,
+    "sobj_4mm": 0,
+    "sobj_6mm": 0
+  },
+  "inverted_closed_shells": 0,
+  "truly_floating_18mm_count": 0,
+  "ext_glazing_panes_checked": 3020,
+  "blocked_exterior_glazing_count": 0,
+  "direct_sky_leaks_count": 0,
+  "flat_2node_materials_count": 0,
+  "bad_visible_lights_count": 0,
+  "font_objects_count": 0,
+  "smooth_sharp_boxes_count": 0,
+  "non_manifold_edges_total": 0,
+  "gates": {
+    "fresh_open_ok": true,
+    "scene_match": true,
+    "collection_match": true,
+    "root_at_origin": true,
+    "zero_stray_or_unparented": true,
+    "zero_cameras_fonts_libs_massing": true,
+    "zero_unpacked_images": true,
+    "zero_bad_visible_lights": true,
+    "zero_flat_2node_materials": true,
+    "zero_inverted_closed_shells": true,
+    "zero_non_manifold_edges": true,
+    "zero_smooth_90deg_edges": true,
+    "zero_sat_4mm_and_6mm": true,
+    "zero_floating_18mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "zero_direct_sky_leaks": true
+  },
+  "rendered_views": [
+    "ext_01_west_hero_frontal.png",
+    "ext_02_sw_hero_oblique.png",
+    "ext_03_nw_hero_oblique.png",
+    "ext_04_south_frontal.png",
+    "ext_05_north_frontal.png",
+    "ext_06_east_ne_oblique.png",
+    "ext_07_aerial_topdown.png",
+    "ext_08_aerial_sw_iso.png",
+    "ext_09_closeup_west_solar_screen.png",
+    "ext_10_closeup_nw_entrance_sign.png",
+    "ext_11_closeup_east_service_wings.png",
+    "int_01_nw_lobby_front_desk.png",
+    "int_02_grand_lounge_solar_screen.png",
+    "int_03_piano_study_lounge.png",
+    "int_04_rec_room_billiards_pingpong.png",
+    "int_05_computer_lab.png",
+    "int_06_kitchenette_cafe.png",
+    "int_07_central_laundry.png",
+    "int_08_tower_corridor_elevators.png",
+    "int_09_double_dorm_room.png",
+    "int_10_community_restroom_showers.png",
+    "int_11_dorm_built_in_closets.png",
+    "int_12_elevator_lobby.png",
+    "int_13_fire_stairwell.png",
+    "int_14_commons_public_restroom.png",
+    "int_15_piano_to_lab_doorway.png",
+    "cut_01_commons_floorplan_cutaway.png",
+    "cut_02_tower_floors_cutaway.png"
+  ]
+}
