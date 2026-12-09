@@ -294,10 +294,10 @@ def setup_world_and_horizon(scene):
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"])
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Seamless distant horizon turf plane flush at Z = -0.028 m (4000 m radius -> zero raised lawn edge!)
+    # Seamless distant horizon turf plane flush at Z = -0.0285 m (0.5 mm below -0.028 lawn -> 0 edge shadow, below -0.024 subfloor!)
     bm = bmesh.new()
     s = 4000.0
-    vs = [bm.verts.new(p) for p in [(-s, -s, -0.028), (s, -s, -0.028), (s, s, -0.028), (-s, s, -0.028)]]
+    vs = [bm.verts.new(p) for p in [(-s, -s, -0.0285), (s, -s, -0.0285), (s, s, -0.0285), (-s, s, -0.0285)]]
     bm.faces.new(vs)
     mesh = bpy.data.meshes.new("_AuditHorizon")
     bm.to_mesh(mesh)
@@ -351,18 +351,18 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
     renders_dir = out_dir / "renders"
     renders_dir.mkdir(parents=True, exist_ok=True)
 
-    # 10 Exterior Camera Views (in building UVZ space!)
+    # 10 Exterior Camera Views (in building UVZ space — generous uncropped margins on all 4 elevations & aerial!)
     ext_shots = [
-        ("ext_01_south_hero_photo_match", uvz(-1.5, -34.5, 2.2),  uvz(-0.5, -10.5, 2.4), 30.0),
-        ("ext_02_sw_oblique_west_wing",   uvz(-28.5, -28.0, 3.2), uvz(-5.5, -6.5, 2.3),  30.0),
-        ("ext_03_se_oblique_east_wing",   uvz(30.5, -27.5, 3.4),  uvz(4.0, -5.0, 2.2),   30.0),
+        ("ext_01_south_hero_photo_match", uvz(0.6, -46.0, 2.6),   uvz(0.6, -10.5, 2.4),  26.0),
+        ("ext_02_sw_oblique_west_wing",   uvz(-29.5, -29.0, 3.3), uvz(-5.5, -6.5, 2.3),  29.0),
+        ("ext_03_se_oblique_east_wing",   uvz(31.5, -28.5, 3.5),  uvz(4.0, -5.0, 2.2),   29.0),
         ("ext_04_closeup_3bays_doors",    uvz(-3.4, -22.5, 1.8),  uvz(-3.4, -12.0, 2.1), 32.0),
         ("ext_05_closeup_east_plaque",    uvz(8.2, -25.0, 1.7),   uvz(8.8, -15.2, 1.7),  36.0),
         ("ext_06_closeup_west_hydrant",   uvz(-13.2, -23.5, 1.6), uvz(-12.2, -11.5, 1.6),34.0),
-        ("ext_07_east_elevation_patio",   uvz(31.5, 1.5, 3.2),    uvz(13.5, 1.0, 2.1),   28.0),
-        ("ext_08_north_rear_drive_thru",  uvz(-2.5, 33.5, 3.8),   uvz(-1.0, 9.5, 2.3),   28.0),
-        ("ext_09_nw_oblique_rear",        uvz(-28.0, 25.0, 5.2),  uvz(-3.0, 3.0, 2.2),   30.0),
-        ("ext_10_aerial_roof_hvac",       uvz(26.0, -28.0, 29.0), uvz(0.5, 0.5, 2.0),    34.0),
+        ("ext_07_east_elevation_patio",   uvz(43.5, 0.5, 3.6),    uvz(13.5, 0.5, 2.1),   25.0),
+        ("ext_08_north_rear_drive_thru",  uvz(-2.5, 41.5, 4.0),   uvz(-1.0, 9.5, 2.3),   26.0),
+        ("ext_09_nw_oblique_rear",        uvz(-29.5, 26.5, 5.4),  uvz(-3.0, 3.0, 2.2),   29.0),
+        ("ext_10_aerial_roof_hvac",       uvz(33.0, -35.0, 34.5), uvz(1.5, -2.5, 2.0),   30.0),
     ]
 
     # 14 Interior Camera Views (covering every single station zone cleanly with zero foreground obstruction!)
@@ -378,7 +378,7 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
         ("int_09_kitchen_dining_hall",    uvz(7.2, 0.9, 1.65),    uvz(12.2, 4.2, 1.20),   21.0),
         ("int_10_training_cpr_class",     uvz(13.8, 5.8, 1.60),   uvz(10.0, 8.4, 1.25),   21.0),
         ("int_11_bunkroom_quarters",      uvz(5.6, 9.7, 1.72),    uvz(8.3, 14.3, 0.95),   21.0),
-        ("int_12_restroom_and_fitness",   uvz(14.0, 10.6, 1.55),  uvz(11.3, 11.2, 1.05),  20.0),
+        ("int_12_restroom_and_fitness",   uvz(10.42, 9.85, 1.56), uvz(12.25, 11.05, 1.00), 17.5),
         ("int_13_fitness_pt_room",        uvz(10.6, 13.4, 1.55),  uvz(13.3, 15.6, 1.15),  22.0),
         ("int_14_west_decon_workshop",    uvz(-11.2, -10.4, 1.60),uvz(-14.8, -7.2, 1.15), 22.0),
     ]
@@ -426,10 +426,10 @@ def render_views(out_dir: pathlib.Path, mode: str, only_filter: set, samples: in
                 bm.free()
 
         cut_shots = [
-            ("cutaway_f1_full_station",      uvz(0.2, 0.5, 36.0),  uvz(0.2, 0.5, 0.0),  40.5),
+            ("cutaway_f1_full_station",      uvz(0.2, 0.5, 36.0),  uvz(0.2, 0.5, 0.0),  44.5),
             ("cutaway_apparatus_bay_detail", uvz(-3.2, -3.5, 22.0),uvz(-3.2, -3.5, 0.0), 19.5),
         ]
-        scene.render.resolution_x, scene.render.resolution_y = 1280, 1024
+        scene.render.resolution_x, scene.render.resolution_y = 1280, 1152
         for name, eye, tgt, oscale in cut_shots:
             if only_filter and name not in only_filter:
                 continue

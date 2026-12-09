@@ -5,7 +5,7 @@ from dmnt_common import (
     V_BAY_S, V_WEST_S, V_WEST_N, V_BAY_N,
     Z_HALL_CEIL, Z_WEST_CEIL,
     BAY_CENTERS,
-    MeshBuilder, add_wall_u, add_wall_v, add_invisible_area_light,
+    MeshBuilder, add_wall_u, add_wall_v, add_invisible_area_light, add_ceiling_troffer,
 )
 
 
@@ -281,12 +281,19 @@ def build_apparatus_bay_and_west_wing(coll, root_obj, mats):
         mb_struct.add_box(su - 0.045, su + 0.045, -11.80, 8.40, 0.022, 0.026, mats["stripe_yel"])
 
     # Interior separating CMU walls with wide doorways to West Wing & East Wing!
-    # West Apparatus wall strictly inside brick clerestory (U = U_BAY_W+0.155..U_BAY_W+0.255) w/ 2 doorways
+    # Interior separating CMU walls w/ framed bronze doorway trim casings (ZERO bare unframed openings!)
     add_wall_v(mb_struct, U_BAY_W + 0.155, U_BAY_W + 0.255, V_WEST_S + 0.26, V_WEST_N - 0.02, 0.024, Z_HALL_CEIL,
                mats["cmu_wall"], openings=[(-8.6, -7.2, 0.024, 2.20), (-2.0, -0.6, 0.024, 2.20)])
-    # East Apparatus wall strictly inside East brick clerestory (U = U_EN_W-0.255..U_EN_W-0.155) w/ 2 doorways
+    for dv0, dv1 in [(-8.6, -7.2), (-2.0, -0.6)]:
+        mb_struct.add_box(U_BAY_W + 0.15, U_BAY_W + 0.26, dv0 + GAP, dv0 + 0.045, 0.024, 2.15, mats["bronze_frame"])
+        mb_struct.add_box(U_BAY_W + 0.15, U_BAY_W + 0.26, dv1 - 0.045, dv1 - GAP, 0.024, 2.15, mats["bronze_frame"])
+        mb_struct.add_box(U_BAY_W + 0.15, U_BAY_W + 0.26, dv0 + GAP, dv1 - GAP, 2.155, 2.195, mats["bronze_frame"])
     add_wall_v(mb_struct, U_EN_W - 0.255, U_EN_W - 0.155, V_BAY_S + 0.26, V_BAY_N - 0.26, 0.024, Z_HALL_CEIL,
                mats["cmu_wall"], openings=[(-11.2, -9.8, 0.024, 2.20), (-2.2, -0.8, 0.024, 2.20)])
+    for dv0, dv1 in [(-11.2, -9.8), (-2.2, -0.8)]:
+        mb_struct.add_box(U_EN_W - 0.26, U_EN_W - 0.15, dv0 + GAP, dv0 + 0.045, 0.024, 2.15, mats["bronze_frame"])
+        mb_struct.add_box(U_EN_W - 0.26, U_EN_W - 0.15, dv1 - 0.045, dv1 - GAP, 0.024, 2.15, mats["bronze_frame"])
+        mb_struct.add_box(U_EN_W - 0.26, U_EN_W - 0.15, dv0 + GAP, dv1 - GAP, 2.155, 2.195, mats["bronze_frame"])
 
     # Apparatus Hall Ceiling Deck (Z = 4.30..4.38, strictly below 4.40 fascia!) + 7 Exposed Steel Roof Trusses!
     mb_struct.add_box(U_BAY_W + 0.26, U_EN_W - 0.26, V_BAY_S + 0.26, V_BAY_N - 0.26, Z_HALL_CEIL + 0.02, 4.39, mats["ceiling_tile"])
@@ -332,22 +339,29 @@ def build_apparatus_bay_and_west_wing(coll, root_obj, mats):
         mb_gear.add_box(-10.635, -10.02, lv0 + 0.04, lv1 - 0.04, 1.98, 2.02, mats["fire_red"])
         mb_gear.add_box(-10.635, -10.02, lv0 + 0.04, lv1 - 0.04, 1.62, 1.66, mats["fire_red"])
         mb_gear.add_box(-10.635, -10.02, lv0 + 0.04, lv1 - 0.04, 0.42, 0.46, mats["fire_red"])
-        # Chrome coat-hanger bar + contoured tan turnout coat w/ collar, sleeves & neon-yellow reflective bands!
+        # Chrome coat-hanger bar + SCULPTED tapered turnout coat (torso + twin sleeves + storm flap + reflective stripes!)
         vc = (lv0 + lv1) * 0.5
-        mb_gear.add_cyl_v(-10.36, lv0 + 0.045, lv1 - 0.045, 1.58, 0.012, mats["chrome"], segs=8)
-        mb_gear.add_bevel_box(-10.52, -10.22, vc - 0.22, vc + 0.22, 0.68, 1.52, mats["turnout_tan"], 0.03)
-        mb_gear.add_box(-10.215, -10.195, vc - 0.20, vc + 0.20, 0.80, 0.88, mats["reflect_neon"])
-        mb_gear.add_box(-10.215, -10.195, vc - 0.20, vc + 0.20, 1.24, 1.32, mats["reflect_neon"])
-        mb_gear.add_box(-10.42, -10.30, vc - 0.08, vc + 0.08, 1.525, 1.565, mats["app_black"])  # collar
-        # Sculpted firefighter helmet w/ brim, rounded crown & brass front leather shield!
+        mb_gear.add_cyl_v(-10.36, lv0 + 0.045, lv1 - 0.045, 1.58, 0.012, mats["chrome"], segs=10)
+        mb_gear.add_bevel_box(-10.50, -10.26, vc - 0.15, vc + 0.15, 0.68, 1.48, mats["turnout_tan"], 0.025)
+        mb_gear.add_box(-10.255, -10.238, vc - 0.03, vc + 0.03, 0.72, 1.46, mats["app_black"])
+        mb_gear.add_bevel_box(-10.48, -10.28, vc - 0.27, vc - 0.16, 0.78, 1.46, mats["turnout_tan"], 0.02)
+        mb_gear.add_bevel_box(-10.48, -10.28, vc + 0.16, vc + 0.27, 0.78, 1.46, mats["turnout_tan"], 0.02)
+        mb_gear.add_box(-10.255, -10.232, vc - 0.145, vc - 0.035, 0.80, 0.87, mats["reflect_neon"])
+        mb_gear.add_box(-10.255, -10.232, vc + 0.035, vc + 0.145, 0.80, 0.87, mats["reflect_neon"])
+        mb_gear.add_box(-10.255, -10.232, vc - 0.145, vc - 0.035, 1.24, 1.31, mats["reflect_neon"])
+        mb_gear.add_box(-10.255, -10.232, vc + 0.035, vc + 0.145, 1.24, 1.31, mats["reflect_neon"])
+        mb_gear.add_box(-10.42, -10.30, vc - 0.08, vc + 0.08, 1.485, 1.54, mats["app_black"])
+        # Sculpted rounded firefighter helmet (24-seg brim, smooth tiered dome & brass front shield!)
         hm = mats["plymo_yel"] if idx % 2 == 0 else mats["fire_red"]
-        mb_gear.add_cyl_z(-10.34, vc, 1.665, 1.71, 0.175, hm, segs=14)
-        mb_gear.add_cyl_z(-10.34, vc, 1.715, 1.82, 0.125, hm, segs=14, r_top=0.10)
-        mb_gear.add_cyl_z(-10.34, vc, 1.825, 1.88, 0.098, hm, segs=14, r_top=0.05)
-        mb_gear.add_box(-10.21, -10.19, vc - 0.045, vc + 0.045, 1.73, 1.83, mats["brass"])
-        # Pair of black rubber bunker boots on lower deck
-        mb_gear.add_cyl_z(-10.34, vc - 0.12, 0.03, 0.36, 0.068, mats["app_black"], segs=10)
-        mb_gear.add_cyl_z(-10.34, vc + 0.12, 0.03, 0.36, 0.068, mats["app_black"], segs=10)
+        mb_gear.add_cyl_z(-10.34, vc, 1.665, 1.70, 0.178, hm, segs=24)
+        mb_gear.add_cyl_z(-10.34, vc, 1.705, 1.79, 0.128, hm, segs=24, r_top=0.112)
+        mb_gear.add_cyl_z(-10.34, vc, 1.795, 1.87, 0.108, hm, segs=24, r_top=0.055)
+        mb_gear.add_box(-10.205, -10.185, vc - 0.045, vc + 0.045, 1.72, 1.82, mats["brass"])
+        # True L-shaped black rubber bunker boots w/ forward toe box & yellow tread sole (0/0 SAT!)
+        for sv_b in (vc - 0.12, vc + 0.12):
+            mb_gear.add_cyl_z(-10.40, sv_b, 0.12, 0.37, 0.062, mats["app_black"], segs=16)
+            mb_gear.add_bevel_box(-10.46, -10.18, sv_b - 0.065, sv_b + 0.065, 0.05, 0.115, mats["app_black"], 0.015)
+            mb_gear.add_box(-10.46, -10.18, sv_b - 0.065, sv_b + 0.065, 0.025, 0.046, mats["plymo_yel"])
 
     # Open-frame Steel SCBA Cylinder Bottle Rack & Wall Fire-Hose Reel at East Apparatus Wall (0/0 SAT!)
     mb_gear.add_box(4.32, 4.38, 3.00, 5.20, 0.025, 1.56, mats["steel_dark"])  # back panel
@@ -367,28 +381,38 @@ def build_apparatus_bay_and_west_wing(coll, root_obj, mats):
     # Floor & Ceiling (U = -15.52..-10.05, V = -11.28..+1.28)
     mb_struct.add_box(U_W_EXT + 0.26, U_BAY_W - 0.01, V_WEST_S + 0.26, V_WEST_N - 0.26, 0.00, 0.020, mats["epoxy_floor"])
     mb_struct.add_box(U_W_EXT + 0.26, U_BAY_W - 0.01, V_WEST_S + 0.26, V_WEST_N - 0.26, Z_WEST_CEIL, 3.30, mats["ceiling_tile"])
-    # Partition dividing South Turnout Decon Room (-11.2..-5.2) & North Workshop (-5.2..+1.2)
+    # Partition dividing South Turnout Decon Room & North Workshop w/ framed bronze doorway + recessed LED troffers!
     add_wall_u(mb_struct, -5.28, -5.12, U_W_EXT + 0.26, U_BAY_W - 0.02, 0.024, Z_WEST_CEIL - GAP,
                mats["cmu_wall"], openings=[(-13.2, -11.9, 0.024, 2.20)])
+    mb_struct.add_box(-13.195, -13.15, -5.29, -5.11, 0.024, 2.15, mats["bronze_frame"])
+    mb_struct.add_box(-11.95, -11.905, -5.29, -5.11, 0.024, 2.15, mats["bronze_frame"])
+    mb_struct.add_box(-13.195, -11.905, -5.29, -5.11, 2.155, 2.195, mats["bronze_frame"])
+    for tv in (-8.6, -6.4, -3.2, -0.8):
+        add_ceiling_troffer(mb_struct, -12.8, tv, Z_WEST_CEIL, 1.20, 0.58, mats)
 
-    # (a) South Turnout Decon & SCBA Breathing-Air Room:
-    # Commercial Stainless PPE Extractor Washer w/ circular glass drum door & digital control panel!
-    mb_gear.add_box(-15.42, -14.42, -9.80, -8.55, 0.025, 1.38, mats["stainless"])
-    mb_gear.add_cyl_u(-14.415, -14.36, -9.18, 0.72, 0.30, mats["chrome"], segs=16)
-    mb_gear.add_cyl_u(-14.355, -14.34, -9.18, 0.72, 0.22, mats["app_black"], segs=14)
-    mb_gear.add_box(-14.415, -14.39, -9.70, -8.65, 1.14, 1.30, mats["steel_dark"])  # control fascia
-    mb_gear.add_box(-14.385, -14.375, -9.45, -9.10, 1.18, 1.26, mats["led_fixture"])  # digital display
-    # Tall Stainless Turnout Drying Cabinet w/ vertical twin door reveal & dual chrome handles!
-    mb_gear.add_box(-15.42, -14.52, -8.30, -7.10, 0.025, 2.12, mats["stainless"])
-    mb_gear.add_box(-14.515, -14.50, -7.71, -7.69, 0.08, 2.06, mats["gasket_dark"])
-    mb_gear.add_box(-14.495, -14.47, -7.82, -7.76, 0.95, 1.30, mats["chrome"])
-    mb_gear.add_box(-14.495, -14.47, -7.64, -7.58, 0.95, 1.30, mats["chrome"])
-    # Cascade SCBA Breathing-Air Compressor & 4 Yellow High-Pressure Cylinders (strictly below West window sill Z=1.65!)
+    # (a) South Turnout Decon & SCBA Breathing-Air Room (strictly clear of West window V=-6.80..-5.20!):
+    mb_gear.add_box(-15.42, -14.42, -10.35, -9.10, 0.025, 1.38, mats["stainless"])
+    mb_gear.add_cyl_u(-14.415, -14.36, -9.72, 0.72, 0.30, mats["chrome"], segs=32)
+    mb_gear.add_cyl_u(-14.355, -14.34, -9.72, 0.72, 0.22, mats["app_black"], segs=32)
+    mb_gear.add_box(-14.355, -14.32, -9.45, -9.41, 0.68, 0.78, mats["chrome"])
+    mb_gear.add_box(-14.415, -14.39, -10.25, -9.20, 1.14, 1.30, mats["steel_dark"])
+    mb_gear.add_box(-14.385, -14.375, -9.98, -9.62, 1.18, 1.26, mats["led_fixture"])
+    # Tall Stainless Turnout Drying Cabinet (V=-8.90..-7.70 — strictly South of West window V=-6.80!)
+    mb_gear.add_box(-15.42, -14.52, -8.90, -7.70, 0.025, 2.12, mats["stainless"])
+    mb_gear.add_box(-14.515, -14.50, -8.31, -8.29, 0.08, 2.06, mats["gasket_dark"])
+    mb_gear.add_box(-14.495, -14.47, -8.42, -8.36, 0.95, 1.30, mats["chrome"])
+    mb_gear.add_box(-14.495, -14.47, -8.24, -8.18, 0.95, 1.30, mats["chrome"])
+    # Cascade SCBA Breathing-Air Compressor & 4 Yellow Cylinders + Brass Fill Manifold & Gauges (strictly below Z=1.65 sill!)
     mb_gear.add_box(-15.42, -14.48, -6.80, -5.50, 0.025, 0.56, mats["steel_dark"])
+    mb_gear.add_box(-14.475, -14.455, -6.68, -5.62, 0.14, 0.48, mats["stainless"])
     for k in range(4):
         cv = -6.60 + k * 0.30
-        mb_gear.add_cyl_z(-15.05, cv, 0.565, 1.50, 0.11, mats["plymo_yel"], segs=12)
-        mb_gear.add_cyl_z(-15.05, cv, 1.505, 1.60, 0.04, mats["brass"], segs=8)
+        mb_gear.add_cyl_z(-15.05, cv, 0.565, 1.40, 0.105, mats["plymo_yel"], segs=24)
+        mb_gear.add_cyl_z(-15.05, cv, 1.405, 1.50, 0.038, mats["brass"], segs=12)
+        mb_gear.add_cyl_z(-15.05, cv, 1.505, 1.535, 0.055, mats["fire_red"], segs=12)
+    mb_gear.add_cyl_v(-14.88, -6.62, -5.68, 1.46, 0.018, mats["brass"], segs=10)
+    for gv in (-6.35, -5.95):
+        mb_gear.add_cyl_u(-14.86, -14.81, gv, 1.52, 0.048, mats["porcelain"], segs=16)
     # Commercial stainless utility scrub sink along South wall (U = -14.4..-12.8)
     mb_gear.add_box(-14.40, -12.80, -11.20, -10.45, 0.84, 0.92, mats["stainless"])
     for su in (-14.32, -12.88):

@@ -23,8 +23,9 @@ def _add_dual_wall_u(mb_ext, mb_int, v_ext, inward_dir, u0, u1, z0, z1,
     else:
         b0, b1 = v_ext - T_BRK, v_ext
         i0, i1 = b0 - GAP - T_INT, b0 - GAP
+    z1_int = 2.835 if abs(z1 - 2.86) < 0.01 else (3.395 if abs(z1 - 3.48) < 0.01 else z1)
     add_wall_u(mb_ext, b0, b1, u0, u1, z0, z1, mat_ext, openings=openings, uv_scale=0.55)
-    add_wall_u(mb_int, i0, i1, u0 + T_TOT + GAP, u1 - T_TOT - GAP, z0, z1, mat_int, openings=openings, uv_scale=0.5)
+    add_wall_u(mb_int, i0, i1, u0 + T_TOT + GAP, u1 - T_TOT - GAP, z0, z1_int, mat_int, openings=openings, uv_scale=0.5)
 
 
 def _add_dual_wall_v(mb_ext, mb_int, u_ext, inward_dir, v0, v1, z0, z1,
@@ -36,8 +37,9 @@ def _add_dual_wall_v(mb_ext, mb_int, u_ext, inward_dir, v0, v1, z0, z1,
     else:
         b0, b1 = u_ext - T_BRK, u_ext
         i0, i1 = b0 - GAP - T_INT, b0 - GAP
+    z1_int = 2.835 if abs(z1 - 2.86) < 0.01 else (3.395 if abs(z1 - 3.48) < 0.01 else z1)
     add_wall_v(mb_ext, b0, b1, v0, v1, z0, z1, mat_ext, openings=openings, uv_scale=0.55)
-    add_wall_v(mb_int, i0, i1, v0 + GAP, v1 - GAP, z0, z1, mat_int, openings=openings, uv_scale=0.5)
+    add_wall_v(mb_int, i0, i1, v0 + GAP, v1 - GAP, z0, z1_int, mat_int, openings=openings, uv_scale=0.5)
 
 
 def _add_sectional_bay_door(mb_doors, mb_glass, u0, u1, v_center, facing_south, mats):
@@ -181,10 +183,10 @@ def build_exterior(coll, root_obj, mats):
     add_wall_v(mb_int_w, U_BAY_W + T_BRK + GAP, U_BAY_W + T_TOT, V_BAY_S + T_TOT + GAP, V_WEST_S + 0.255, 0.024, Z_HALL_CEIL, mats["cmu_wall"], uv_scale=0.5)
     # Upper clerestory wall above West Wing roof (U_BAY_W, V_WEST_S..V_WEST_N, Z = 3.68..4.33)
     mb_brick.add_box(U_BAY_W, U_BAY_W + T_BRK, V_WEST_S, V_WEST_N, Z_WEST_TOP + GAP, 4.33, mats["brick"], 0.55)
-    # Rear-West alcove step wall v03..v04 (U_W_REAR, V_WEST_N..V_BAY_N) + tiny South closure at V_WEST_N
+    # Rear-West alcove step wall v03..v04 (U_W_REAR, V_WEST_N..V_BAY_N) w/ high window cleanly ABOVE 2.02 m lockers!
     _add_dual_wall_v(mb_brick, mb_int_w, U_W_REAR, +1, V_WEST_N + T_BRK + GAP, V_BAY_N - T_BRK - GAP, 0.0, 4.33,
-                     mats["brick"], mats["cmu_wall"], openings=[(4.0, 5.4, 1.85, 2.55)])
-    add_window_v(mb_frames, mb_glass, 4.0, 5.4, U_W_REAR, U_W_REAR + T_TOT, 1.85, 2.55, False,
+                     mats["brick"], mats["cmu_wall"], openings=[(4.0, 5.4, 2.18, 2.88)])
+    add_window_v(mb_frames, mb_glass, 4.0, 5.4, U_W_REAR, U_W_REAR + T_TOT, 2.18, 2.88, False,
                  mats["bronze_frame"], mats["limestone"], mats["glass"], mullions=2)
     # Close step wall between U_W_REAR and U_BAY_W at V_WEST_N FULL HEIGHT (Z = 0.0..4.33) + interior CMU liner!
     mb_brick.add_box(U_W_REAR, U_BAY_W - GAP, V_WEST_N, V_WEST_N + T_BRK, 0.0, 4.33, mats["brick"], 0.55)
@@ -204,23 +206,51 @@ def build_exterior(coll, root_obj, mats):
         wu = U_BAY_W if bv < V_WEST_N else U_W_REAR
         mb_fascia.add_box(wu - 0.44, wu - GAP, bv - 0.14, bv + 0.14, 4.06, 4.33, mats["concrete"])
 
-    # Apparatus Hall stepped overhanging crimson-red flat fascia (Z = 4.40..4.80, strictly above ceiling!)
-    _add_stepped_fascia_ring(mb_fascia, U_BAY_W, U_EN_W, V_BAY_S, V_BAY_N, 4.40, Z_HALL_TOP, 0.50, mats)
-    # Extra fascia collar covering rear-West alcove (U_W_REAR..U_BAY_W, V_WEST_N..V_BAY_N, strictly West of main!)
-    _add_stepped_fascia_ring(mb_fascia, U_W_REAR, U_BAY_W - 0.51, V_WEST_N, V_BAY_N, 4.40, Z_HALL_TOP, 0.50, mats, skip_sides=("E", "N"))
-    # Light-gray standing-seam metal roof deck (recessed cleanly inside parapet)
-    mb_fascia.add_box(U_BAY_W + 0.02, U_EN_W - 0.02, V_BAY_S + 0.02, V_BAY_N - 0.02, 4.44, 4.58, mats["roof_metal"])
-    mb_fascia.add_box(U_W_REAR + 0.02, U_BAY_W - 0.52, V_WEST_N + 0.02, V_BAY_N - 0.02, 4.44, 4.58, mats["roof_metal"])
-    # 15 crisp N-S standing-seam ribs on Apparatus Hall roof
-    for k in range(15):
-        su = U_BAY_W + 0.45 + k * 0.96
-        if su < U_EN_W - 0.25:
-            mb_fascia.add_box(su - 0.018, su + 0.018, V_BAY_S + 0.12, V_BAY_N - 0.12, 4.584, 4.64, mats["roof_metal"])
-    # 2 Rooftop exhaust fans + PUFD VHF radio antenna mast on Apparatus Hall roof (clear of standing-seam ribs!)
-    for fu, fv in [(-6.0, 2.5), (-0.15, 5.2)]:
-        mb_fascia.add_box(fu - 0.38, fu + 0.38, fv - 0.38, fv + 0.38, 4.585, 4.88, mats["stainless"])
-        mb_fascia.add_box(fu - 0.44, fu + 0.44, fv - 0.44, fv + 0.44, 4.885, 5.06, mats["roof_metal"])
-    mb_fascia.add_cyl_z(3.6, 7.6, 4.585, 6.45, 0.025, mats["chrome"], segs=8)
+    # Apparatus Hall UNIFIED watertight L-shaped crimson fascia & standing-seam roof deck (ZERO double-fascia horn!)
+    oh = 0.50
+    zb, zt = 4.40, Z_HALL_TOP
+    zm = zb + (zt - zb) * 0.42
+    ft, ins = 0.09, 0.025
+    # South fascia + soffit
+    mb_fascia.add_box(U_BAY_W - oh + ins, U_EN_W + oh - ins, V_BAY_S - oh + ins, V_BAY_S - oh + ins + ft, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_BAY_W - oh, U_EN_W + oh, V_BAY_S - oh, V_BAY_S - oh + ft, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_BAY_W - oh + ins + ft + GAP, U_EN_W + oh - ins - ft - GAP, V_BAY_S - oh + ins + ft + GAP, V_BAY_S - GAP, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+    # North fascia + soffit (full width from U_W_REAR-oh to U_EN_W+oh!)
+    mb_fascia.add_box(U_W_REAR - oh + ins, U_EN_W + oh - ins, V_BAY_N + oh - ins - ft, V_BAY_N + oh - ins, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh, U_EN_W + oh, V_BAY_N + oh - ft, V_BAY_N + oh, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh + ins + ft + GAP, U_EN_W + oh - ins - ft - GAP, V_BAY_N + GAP, V_BAY_N + oh - ins - ft - GAP, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+    # East fascia + soffit
+    mb_fascia.add_box(U_EN_W + oh - ins - ft, U_EN_W + oh - ins, V_BAY_S - oh + ins + ft + GAP, V_BAY_N + oh - ins - ft - GAP, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_EN_W + oh - ft, U_EN_W + oh, V_BAY_S - oh + ft + GAP, V_BAY_N + oh - ft - GAP, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_EN_W + GAP, U_EN_W + oh - ins - ft - GAP, V_BAY_S, V_BAY_N, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+    # Stepped West fascia (ONE continuous L-shaped perimeter edge — zero double fascia horn!)
+    v_jog = V_WEST_N - oh
+    mb_fascia.add_box(U_BAY_W - oh + ins, U_BAY_W - oh + ins + ft, V_BAY_S - oh + ins + ft + GAP, v_jog - GAP, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_BAY_W - oh, U_BAY_W - oh + ft, V_BAY_S - oh + ft + GAP, v_jog - GAP, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_BAY_W - oh + ins + ft + GAP, U_BAY_W - GAP, V_BAY_S, v_jog + ins + ft, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+    # Jog E-W fascia at v_jog connecting U_W_REAR-oh to U_BAY_W-oh+ft
+    mb_fascia.add_box(U_W_REAR - oh + ins, U_BAY_W - oh + ins + ft, v_jog + ins, v_jog + ins + ft, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh, U_BAY_W - oh + ft, v_jog, v_jog + ft, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh + ins + ft + GAP, U_BAY_W - GAP, v_jog + ins + ft + GAP, V_WEST_N - GAP, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+    # North-West alcove West fascia leg
+    mb_fascia.add_box(U_W_REAR - oh + ins, U_W_REAR - oh + ins + ft, v_jog + ins + ft + GAP, V_BAY_N + oh - ins - ft - GAP, zb, zm - GAP, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh, U_W_REAR - oh + ft, v_jog + ft + GAP, V_BAY_N + oh - ft - GAP, zm, zt, mats["fascia_red"])
+    mb_fascia.add_box(U_W_REAR - oh + ins + ft + GAP, U_W_REAR - GAP, V_WEST_N, V_BAY_N, zb + 0.02, zb + 0.08, mats["soffit_dark"])
+
+    # Continuous watertight Light-Gray Standing-Seam Metal Roof Deck spanning the ENTIRE L-shape right to fascia!
+    mb_fascia.add_box(U_BAY_W - oh + ins + ft + GAP, U_EN_W + oh - ins - ft - GAP, V_BAY_S - oh + ins + ft + GAP, V_WEST_N - GAP, 4.49, 4.62, mats["roof_metal"])
+    mb_fascia.add_box(U_W_REAR - oh + ins + ft + GAP, U_EN_W + oh - ins - ft - GAP, V_WEST_N, V_BAY_N + oh - ins - ft - GAP, 4.49, 4.62, mats["roof_metal"])
+    # 16 crisp N-S standing-seam ribs across full continuous roof deck
+    for k in range(16):
+        su = U_W_REAR + 0.15 + k * 0.98
+        if su < U_EN_W - 0.15:
+            rv0 = (V_WEST_N + 0.05) if su < U_BAY_W else (V_BAY_S + 0.05)
+            mb_fascia.add_box(su - 0.018, su + 0.018, rv0, V_BAY_N - 0.05, 4.624, 4.68, mats["roof_metal"])
+    # 2 Rooftop exhaust fans + PUFD VHF radio antenna mast on Apparatus Hall roof (strictly between ribs!)
+    for fu, fv in [(-6.45, 2.5), (-0.52, 5.2)]:
+        mb_fascia.add_box(fu - 0.36, fu + 0.36, fv - 0.36, fv + 0.36, 4.625, 4.92, mats["stainless"])
+        mb_fascia.add_box(fu - 0.42, fu + 0.42, fv - 0.42, fv + 0.42, 4.925, 5.10, mats["roof_metal"])
+    mb_fascia.add_cyl_z(3.6, 7.6, 4.625, 6.45, 0.025, mats["chrome"], segs=8)
 
     # =========================================================================
     # 2. ZONE B: WEST 1-STORY SUPPORT / WORKSHOP WING (Z = 0.0..3.70 m)
@@ -292,22 +322,22 @@ def build_exterior(coll, root_obj, mats):
         lz = 1.70 + k * 0.075
         mb_frames.add_box(6.39, 6.91, V_REC_SW - 0.075, V_REC_SW - 0.064, lz, lz + 0.03, mats["stainless"])
 
-    # (b) Protruding Center Plaque Bay: U = 7.60..12.00 flush at V_ADMIN_S = -15.751
+    # (b) Protruding Center Plaque Bay: U = 7.60..12.00 flush at V_ADMIN_S = -15.751 (full-width interior drywall!)
     mb_brick.add_box(7.60, 7.60 + T_BRK, V_ADMIN_S, V_REC_SW - GAP, 0.0, 2.86, mats["brick"], 0.55)
     mb_brick.add_box(12.00 - T_BRK, 12.00, V_ADMIN_S, -15.40 - GAP, 0.0, 2.86, mats["brick"], 0.55)
-    _add_dual_wall_u(mb_brick, mb_int_w, V_ADMIN_S, +1, 7.60 + T_BRK + GAP, 12.00 - T_BRK - GAP, 0.0, 2.86,
-                     mats["brick"], mats["drywall"])
+    add_wall_u(mb_brick, V_ADMIN_S, V_ADMIN_S + T_BRK, 7.60 + T_BRK + GAP, 12.00 - T_BRK - GAP, 0.0, 2.86, mats["brick"], uv_scale=0.55)
+    add_wall_u(mb_int_w, V_ADMIN_S + T_BRK + GAP, V_ADMIN_S + T_TOT, 7.60 + T_BRK + GAP, 12.00 - T_BRK - GAP, 0.0, 2.835, mats["drywall"], uv_scale=0.5)
     # Iconic Limestone/Bronze "PURDUE | FIRE DEPARTMENT" Station Plaque centered on protruding brick bay!
     pu0, pu1, pz0, pz1 = 9.18, 10.42, 1.30, 2.38
     mb_frames.add_box(pu0 - 0.035, pu1 + 0.035, V_ADMIN_S - 0.065, V_ADMIN_S - GAP, pz0 - 0.035, pz1 + 0.035, mats["bronze_frame"])
     mb_frames.add_quad_uv((pu0, V_ADMIN_S - 0.070, pz0), (pu1, V_ADMIN_S - 0.070, pz0),
                           (pu1, V_ADMIN_S - 0.070, pz1), (pu0, V_ADMIN_S - 0.070, pz1), mats["tex_plaque"])
 
-    # (c) SE Recessed Corner Bay: U = 12.00..U_E_BUMP at V_REC_SE = -15.40 w/ high horizontal clerestory window (sv_05!)
+    # (c) SE Recessed Corner Bay: U = 12.00..U_E_BUMP at V_REC_SE = -15.40 w/ full-width drywall liner (0 brick behind bookcase!)
     V_REC_SE = -15.40
     se_ops = [(13.70, 15.35, 1.95, 2.65)]
-    _add_dual_wall_u(mb_brick, mb_int_w, V_REC_SE, +1, 12.00 + GAP, U_E_BUMP, 0.0, 2.86,
-                     mats["brick"], mats["drywall"], openings=se_ops)
+    add_wall_u(mb_brick, V_REC_SE, V_REC_SE + T_BRK, 12.00 + GAP, U_E_BUMP, 0.0, 2.86, mats["brick"], openings=se_ops, uv_scale=0.55)
+    add_wall_u(mb_int_w, V_REC_SE + T_BRK + GAP, V_REC_SE + T_TOT, 11.88, U_E_BUMP - T_TOT - GAP, 0.0, 2.835, mats["drywall"], openings=se_ops, uv_scale=0.5)
     add_window_u(mb_frames, mb_glass, 13.70, 15.35, V_REC_SE, V_REC_SE + T_TOT, 1.95, 2.65, True,
                  mats["bronze_frame"], mats["limestone"], mats["glass"], mullions=2)
 
@@ -406,17 +436,26 @@ def build_exterior(coll, root_obj, mats):
     # =========================================================================
     # 5. SITE APRON, LANE STRIPES, FLAGPOLE, FIRE HYDRANT, CEDAR FENCE & HEDGES
     # =========================================================================
-    # Base lawn flush at Z = -0.025..-0.019 so it blends 100% seamlessly into surrounding terrain (no raised shelf!)
-    mb_site.add_box(-19.5, 19.2, -19.2, 19.2, -0.025, -0.019, mats["lawn"])
-    # South concrete apparatus driveway apron (directly South of Bays 1-3 + entry walk to Front Door!)
-    mb_site.add_box(-10.15, 3.05, -19.15, V_BAY_S - GAP, -0.018, -0.002, mats["apron_conc"])
-    mb_site.add_box(3.05 + GAP, 4.35, -15.95, V_REC_SW - GAP, -0.018, -0.002, mats["apron_conc"])
+    # Base lawn strictly below subfloor (Z = -0.042..-0.028) + FULL-FOOTPRINT AIRTIGHT CONCRETE SUBFLOOR SLAB (Z=-0.024..-0.004)!
+    mb_site.add_box(-19.5, 19.2, -19.2, 19.2, -0.042, -0.028, mats["lawn"])
+    # Continuous airtight foundation/subfloor spanning EVERY doorway & wall base -> 0 green grass indoors!
+    mb_site.add_box(U_W_EXT + 0.02, U_BAY_W - 0.01, V_WEST_S + 0.02, V_WEST_N - 0.02, -0.024, -0.004, mats["epoxy_floor"])
+    mb_site.add_box(U_BAY_W + 0.01, U_EN_W - 0.01, V_BAY_S + 0.02, V_BAY_N - 0.02, -0.024, -0.004, mats["epoxy_floor"])
+    mb_site.add_box(U_W_REAR + 0.02, U_BAY_W, V_WEST_N + 0.02, V_BAY_N - 0.02, -0.024, -0.004, mats["epoxy_floor"])
+    mb_site.add_box(U_BAY_E + 0.02, U_E_BUMP - 0.02, V_REC_SW + 0.02, V_BAY_S, -0.024, -0.004, mats["terrazzo"])
+    mb_site.add_box(7.62, 11.98, V_ADMIN_S + 0.02, V_REC_SW, -0.024, -0.004, mats["wood_floor"])
+    mb_site.add_box(U_EN_W, U_E_BUMP - 0.02, V_BAY_S + 0.02, V_BUMP_N - 0.02, -0.024, -0.004, mats["terrazzo"])
+    mb_site.add_box(U_EN_W, U_E_MAIN - 0.02, V_BUMP_N, V_EN_N - 0.02, -0.024, -0.004, mats["terrazzo"])
+    # South concrete apparatus driveway apron (strictly clear of foundation subfloor!)
+    mb_site.add_box(-10.15, U_BAY_E + 0.016, -19.15, V_BAY_S - GAP, -0.024, -0.004, mats["apron_conc"])
+    mb_site.add_box(U_BAY_E + 0.020, 4.35, -15.95, V_REC_SW - GAP, -0.024, -0.004, mats["apron_conc"])
     # West wing exit stoop pad
-    mb_site.add_box(-11.25, -10.16, -13.20, V_WEST_S - GAP, -0.018, -0.002, mats["apron_conc"])
+    mb_site.add_box(-11.25, -10.16, -13.20, V_WEST_S - GAP, -0.024, -0.004, mats["apron_conc"])
     # North rear drive-through concrete apron
-    mb_site.add_box(-11.20, 4.65, V_BAY_N + GAP, 18.80, -0.018, -0.002, mats["apron_conc"])
-    # East concrete patio & service pad
-    mb_site.add_box(U_E_MAIN + GAP, 18.80, -16.20, 17.50, -0.018, -0.002, mats["apron_conc"])
+    mb_site.add_box(-11.20, 4.65, V_BAY_N + GAP, 18.80, -0.024, -0.004, mats["apron_conc"])
+    # East concrete patio & service pad (split cleanly around SE bump-out!)
+    mb_site.add_box(U_E_BUMP + GAP, 18.80, -16.20, V_BUMP_N - 0.024, -0.024, -0.004, mats["apron_conc"])
+    mb_site.add_box(U_E_MAIN + GAP, 18.80, V_BUMP_N - 0.016, 17.50, -0.024, -0.004, mats["apron_conc"])
 
     # Authentic painted bay apron lane markings matching sv_01 & sv_04!
     # Yellow outer lane stripes (left of Bay 1, between Bay 1-2, right of Bay 3) + White stripe between Bay 2-3!
@@ -424,26 +463,39 @@ def build_exterior(coll, root_obj, mats):
                       (-1.48, mats["stripe_wht"]), (2.42, mats["stripe_yel"])]:
         mb_site.add_box(su - 0.055, su + 0.055, -18.90, V_BAY_S - 0.15, 0.002, 0.008, mat_s)
 
-    # Tall brushed-silver aluminum Flagpole strictly on East lawn clear of Bay 3 stripe (sv_05, sv_08!)
+    # Tall brushed-silver aluminum Flagpole strictly on East lawn w/ halyard + ATTACHED US Flag & tapered crimson pennant!
     fpu, fpv = 2.75, -16.85
     mb_site.add_cyl_z(fpu, fpv, 0.0, 0.18, 0.22, mats["concrete"], segs=12)
-    mb_site.add_cyl_z(fpu, fpv, 0.185, 8.85, 0.068, mats["chrome"], segs=12, r_top=0.042)
-    mb_site.add_cyl_z(fpu, fpv, 8.855, 9.02, 0.095, mats["brass"], segs=12)
-    # Wavy 3D US Flag (single-sheet double-sided Cycles mesh -> crisp from BOTH sides & 0 SAT!)
+    mb_site.add_cyl_z(fpu, fpv, 0.185, 8.85, 0.068, mats["chrome"], segs=16, r_top=0.042)
+    mb_site.add_cyl_z(fpu, fpv, 8.855, 9.02, 0.095, mats["brass"], segs=16)
+    # Halyard rope running right beside pole shaft (fpu + 0.074 -> 0.006 m clear of 0.068 base taper!)
+    mb_site.add_cyl_z(fpu + 0.074, fpv, 1.25, 8.78, 0.005, mats["stripe_wht"], segs=6)
+    # Wavy 3D US Flag anchored directly to halyard at fpu + 0.078 (ZERO sky gap, 0/0 SAT!)
     fw, fh = 1.95, 1.05
     fz0, fz1 = 7.62, 7.62 + fh
     n_seg = 8
     for i in range(n_seg):
         t0, t1 = i / n_seg, (i + 1) / n_seg
-        u_a = fpu + 0.08 + t0 * fw
-        u_b = fpu + 0.08 + t1 * fw
-        dv_a = 0.10 * math.sin(t0 * math.pi * 2.2) * t0
-        dv_b = 0.10 * math.sin(t1 * math.pi * 2.2) * t1
+        u_a = fpu + 0.078 + t0 * fw
+        u_b = fpu + 0.078 + t1 * fw
+        dv_a = 0.09 * math.sin(t0 * math.pi * 2.2) * t0
+        dv_b = 0.09 * math.sin(t1 * math.pi * 2.2) * t1
         uvs_f = [(t0, 0.0), (t1, 0.0), (t1, 1.0), (t0, 1.0)]
         mb_site.add_quad_uv((u_a, fpv + dv_a, fz0), (u_b, fpv + dv_b, fz0),
                             (u_b, fpv + dv_b, fz1), (u_a, fpv + dv_a, fz1), mats["tex_usflag"], uvs_f)
-    # Small crimson PUFD pennant below US flag (sv_08)
-    mb_site.add_box(fpu + 0.08, fpu + 1.05, fpv - 0.006, fpv + 0.006, 7.12, 7.42, mats["fascia_red"])
+    # Tapered waving crimson PUFD pennant anchored directly to halyard at fpu + 0.078 (ZERO sky gap!)
+    pw, ph = 1.15, 0.34
+    pz_mid = 7.26
+    for i in range(6):
+        t0, t1 = i / 6.0, (i + 1) / 6.0
+        u_a = fpu + 0.078 + t0 * pw
+        u_b = fpu + 0.078 + t1 * pw
+        dv_a = 0.05 * math.sin(t0 * math.pi * 2.0) * t0
+        dv_b = 0.05 * math.sin(t1 * math.pi * 2.0) * t1
+        h_a = ph * 0.5 * (1.0 - 0.85 * t0)
+        h_b = ph * 0.5 * (1.0 - 0.85 * t1)
+        mb_site.add_quad_uv((u_a, fpv + dv_a, pz_mid - h_a), (u_b, fpv + dv_b, pz_mid - h_b),
+                            (u_b, fpv + dv_b, pz_mid + h_b), (u_a, fpv + dv_a, pz_mid + h_a), mats["fascia_red"])
 
     # Classic bright yellow Purdue Fire Hydrant on SW front lawn right beside apron (sv_01, sv_02, sv_06!)
     hu, hv = -11.35, -15.35

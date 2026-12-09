@@ -275,8 +275,9 @@ def make_campus_map():
     img = Image.new("RGBA", (W, H), (236, 232, 220, 255))
     d = ImageDraw.Draw(img)
     d.rectangle((20, 20, W - 20, H - 20), outline=(48, 42, 34, 255), width=10)
+    # Header with generous horizontal padding (0 clipping!)
     d.rectangle((36, 36, W - 36, 128), fill=(36, 32, 28, 255))
-    draw_centered(d, (W // 2, 82), "PURDUE UNIVERSITY — FIRE RESPONSE & HYDRANT MAP", get_font(40), (232, 198, 92, 255))
+    draw_centered(d, (W // 2, 82), "PURDUE UNIVERSITY — FIRE RESPONSE & HYDRANT MAP", get_font(32), (232, 198, 92, 255))
     # Colored response zones
     d.rectangle((64, 156, 620, 510), fill=(238, 218, 208, 255), outline=(176, 62, 54, 255), width=4)
     d.rectangle((636, 156, 1216, 510), fill=(214, 228, 238, 255), outline=(54, 102, 156, 255), width=4)
@@ -308,11 +309,11 @@ def make_heritage_plaque():
     d = ImageDraw.Draw(img)
     d.rectangle((22, 22, W - 22, H - 22), outline=(206, 168, 72, 255), width=14)
     d.rectangle((46, 46, W - 46, H - 46), outline=(156, 122, 48, 255), width=4)
-    draw_centered(d, (W // 2, 110), "PURDUE UNIVERSITY FIRE DEPARTMENT", get_font(44), (236, 202, 98, 255))
-    draw_centered(d, (W // 2, 166), "CLAYTON W. DEMENT FIRE STATION  •  DEDICATED 1964", get_font(28), (238, 232, 214, 255))
-    draw_maltese_cross(d, W // 2, 395, 165)
-    draw_centered(d, (W // 2, 616), "24/7 FIRE SUPPRESSION • ALS EMS • HAZMAT • RESCUE", get_font(30), (236, 202, 98, 255))
-    draw_centered(d, (W // 2, 672), "PROTECTING BOILERMAKERS SINCE 1963", get_font(34), (246, 242, 230, 255))
+    draw_centered(d, (W // 2, 110), "PURDUE UNIVERSITY FIRE DEPARTMENT", get_font(36), (236, 202, 98, 255))
+    draw_centered(d, (W // 2, 166), "CLAYTON W. DEMENT FIRE STATION  •  DEDICATED 1964", get_font(24), (238, 232, 214, 255))
+    draw_maltese_cross(d, W // 2, 395, 160)
+    draw_centered(d, (W // 2, 616), "24/7 FIRE SUPPRESSION • ALS EMS • HAZMAT • RESCUE", get_font(24), (236, 202, 98, 255))
+    draw_centered(d, (W // 2, 672), "PROTECTING BOILERMAKERS SINCE 1963", get_font(30), (246, 242, 230, 255))
     save_2x(img, "DMNT_Heritage_Plaque_Tex.png")
 
 
@@ -346,10 +347,10 @@ def make_training_board():
     d = ImageDraw.Draw(img)
     d.rectangle((14, 14, W - 14, H - 14), outline=(146, 154, 164, 255), width=10)
     d.rectangle((30, 30, W - 30, 120), fill=(158, 28, 30, 255))
-    draw_centered(d, (W // 2, 75), "PURDUE FIRE  —  CPR / AED & FIRE-GROUND ICS", get_font(42), (255, 250, 240, 255))
-    # Left column: CPR / Stop the Bleed checklist
+    draw_centered(d, (W // 2, 75), "PURDUE FIRE  —  CPR / AED & FIRE-GROUND ICS", get_font(36), (255, 250, 240, 255))
+    # Left column: CPR / Stop the Bleed checklist (generous inner padding!)
     d.rectangle((56, 152, 620, 710), fill=(252, 252, 254, 255), outline=(44, 98, 168, 255), width=5)
-    d.text((84, 174), "HANDS-ONLY CPR & AED", font=get_font(36), fill=(26, 74, 146, 255))
+    draw_centered(d, (338, 194), "HANDS-ONLY CPR & AED", get_font(30), (26, 74, 146, 255))
     steps = [
         "1. Scene Safe & Call 911",
         "2. Check Responsiveness",
@@ -359,23 +360,23 @@ def make_training_board():
         "   & CAT Tourniquet 2-3\" Above",
     ]
     for i, s in enumerate(steps):
-        d.text((84, 244 + i * 70), s, font=get_font(30, bold=False), fill=(28, 34, 42, 255))
-    # Right column: Incident Command Diagram
+        d.text((80, 244 + i * 70), s, font=get_font(26, bold=False), fill=(28, 34, 42, 255))
+    # Right column: Incident Command Diagram (strictly centered inside frame!)
     d.rectangle((660, 152, 1224, 710), fill=(252, 252, 254, 255), outline=(168, 38, 36, 255), width=5)
-    d.text((688, 174), "ICS COMMAND STRUCTURE", font=get_font(36), fill=(156, 28, 28, 255))
+    draw_centered(d, (942, 194), "ICS COMMAND STRUCTURE", get_font(30), (156, 28, 28, 255))
     # Org boxes
     d.rectangle((830, 246, 1054, 316), fill=(172, 32, 32, 255))
-    draw_centered(d, (942, 281), "INCIDENT CMD", get_font(28), (255, 255, 255, 255))
+    draw_centered(d, (942, 281), "INCIDENT CMD", get_font(26), (255, 255, 255, 255))
     d.line((942, 316, 942, 386), fill=(48, 52, 60, 255), width=5)
-    d.line((748, 386, 1136, 386), fill=(48, 52, 60, 255), width=5)
-    for bx, label, col in [(748, "OPERATIONS", (38, 112, 178)), (942, "SAFETY / RIT", (212, 142, 28)), (1136, "EMS / TRIAGE", (42, 154, 78))]:
+    d.line((760, 386, 1124, 386), fill=(48, 52, 60, 255), width=5)
+    for bx, label, col in [(760, "OPERATIONS", (38, 112, 178)), (942, "SAFETY / RIT", (212, 142, 28)), (1124, "EMS / TRIAGE", (42, 154, 78))]:
         d.line((bx, 386, bx, 426), fill=(48, 52, 60, 255), width=5)
-        d.rectangle((bx - 82, 426, bx + 82, 502), fill=col + (255,))
-        draw_centered(d, (bx, 464), label, get_font(20), (255, 255, 255, 255))
-    # Hydrant & attack line sketch
-    d.rectangle((700, 548, 1184, 676), fill=(238, 242, 246, 255), outline=(112, 122, 134, 255), width=3)
-    draw_centered(d, (942, 586), "ENGINE 11: 5\" LDH SUPPLY -> 1.75\" ATTACK", get_font(22), (32, 36, 44, 255))
-    draw_centered(d, (942, 636), "TRUCK 11: VENTILATION • LADDERS • SEARCH", get_font(22), (156, 28, 28, 255))
+        d.rectangle((bx - 78, 426, bx + 78, 502), fill=col + (255,))
+        draw_centered(d, (bx, 464), label, get_font(19), (255, 255, 255, 255))
+    # Hydrant & attack line sketch (generous margins!)
+    d.rectangle((696, 548, 1188, 676), fill=(238, 242, 246, 255), outline=(112, 122, 134, 255), width=3)
+    draw_centered(d, (942, 586), "ENGINE 11: 5\" LDH SUPPLY -> 1.75\" ATTACK", get_font(19), (32, 36, 44, 255))
+    draw_centered(d, (942, 636), "TRUCK 11: VENTILATION • LADDERS • SEARCH", get_font(19), (156, 28, 28, 255))
     save_2x(img, "DMNT_TrainingBoard_Tex.png")
 
 
@@ -403,9 +404,9 @@ def make_tv_screen():
         d.text((888, y + 16), day, font=get_font(28), fill=(232, 198, 86, 255))
         d.text((888, y + 54), temp, font=get_font(42), fill=(250, 252, 255, 255))
         d.text((888, y + 106), desc, font=get_font(24), fill=(168, 208, 236, 255))
-    # Bottom news ticker
+    # Bottom news ticker (generous left/right padding!)
     d.rectangle((0, H - 64, W, H), fill=(164, 26, 30, 255))
-    draw_centered(d, (W // 2, H - 32), "PURDUE UNIVERSITY CAMPUS ALERT SYSTEM: ALL CLEAR  •  FIRE SAFETY WEEK", get_font(30), (255, 250, 236, 255))
+    draw_centered(d, (W // 2, H - 32), "PURDUE UNIVERSITY CAMPUS ALERT: ALL CLEAR  •  FIRE SAFETY WEEK", get_font(24), (255, 250, 236, 255))
     save_2x(img, "DMNT_TVScreen_Tex.png")
 
 

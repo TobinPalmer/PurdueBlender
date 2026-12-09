@@ -230,42 +230,40 @@ class MeshBuilder:
 
 
 def add_wall_u(mb: MeshBuilder, v0: float, v1: float, u0: float, u1: float,
-               z0: float, z1: float, mat, openings=None, uv_scale=0.5):
-    """Build a solid wall along U with exact punched openings [(ou0, ou1, oz0, oz1), ...] and GAP clearance."""
+               z0: float, z1: float, mat, openings=None, uv_scale=0.5, gap=0.0005):
+    """Build a solid wall along U with exact punched openings [(ou0, ou1, oz0, oz1), ...] and seamless micro-gap."""
     ops = sorted(openings or [], key=lambda o: o[0])
     cur = u0
     for ou0, ou1, oz0, oz1 in ops:
         ou0 = max(u0, ou0)
         ou1 = min(u1, ou1)
-        if ou0 > cur + GAP * 2:
-            mb.add_box(cur, ou0 - GAP, v0, v1, z0, z1, mat, uv_scale)
-        # Sill below opening
-        if oz0 > z0 + GAP * 2:
-            mb.add_box(ou0, ou1, v0, v1, z0, oz0 - GAP, mat, uv_scale)
-        # Header above opening
-        if z1 > oz1 + GAP * 2:
-            mb.add_box(ou0, ou1, v0, v1, oz1 + GAP, z1, mat, uv_scale)
-        cur = ou1 + GAP
-    if u1 > cur + GAP:
+        if ou0 > cur + gap * 2:
+            mb.add_box(cur, ou0 - gap, v0, v1, z0, z1, mat, uv_scale)
+        if oz0 > z0 + gap * 2:
+            mb.add_box(ou0, ou1, v0, v1, z0, oz0 - gap, mat, uv_scale)
+        if z1 > oz1 + gap * 2:
+            mb.add_box(ou0, ou1, v0, v1, oz1 + gap, z1, mat, uv_scale)
+        cur = ou1 + gap
+    if u1 > cur + gap:
         mb.add_box(cur, u1, v0, v1, z0, z1, mat, uv_scale)
 
 
 def add_wall_v(mb: MeshBuilder, u0: float, u1: float, v0: float, v1: float,
-               z0: float, z1: float, mat, openings=None, uv_scale=0.5):
-    """Build a solid wall along V with exact punched openings [(ov0, ov1, oz0, oz1), ...] and GAP clearance."""
+               z0: float, z1: float, mat, openings=None, uv_scale=0.5, gap=0.0005):
+    """Build a solid wall along V with exact punched openings [(ov0, ov1, oz0, oz1), ...] and seamless micro-gap."""
     ops = sorted(openings or [], key=lambda o: o[0])
     cur = v0
     for ov0, ov1, oz0, oz1 in ops:
         ov0 = max(v0, ov0)
         ov1 = min(v1, ov1)
-        if ov0 > cur + GAP * 2:
-            mb.add_box(u0, u1, cur, ov0 - GAP, z0, z1, mat, uv_scale)
-        if oz0 > z0 + GAP * 2:
-            mb.add_box(u0, u1, ov0, ov1, z0, oz0 - GAP, mat, uv_scale)
-        if z1 > oz1 + GAP * 2:
-            mb.add_box(u0, u1, ov0, ov1, oz1 + GAP, z1, mat, uv_scale)
-        cur = ov1 + GAP
-    if v1 > cur + GAP:
+        if ov0 > cur + gap * 2:
+            mb.add_box(u0, u1, cur, ov0 - gap, z0, z1, mat, uv_scale)
+        if oz0 > z0 + gap * 2:
+            mb.add_box(u0, u1, ov0, ov1, z0, oz0 - gap, mat, uv_scale)
+        if z1 > oz1 + gap * 2:
+            mb.add_box(u0, u1, ov0, ov1, oz1 + gap, z1, mat, uv_scale)
+        cur = ov1 + gap
+    if v1 > cur + gap:
         mb.add_box(u0, u1, cur, v1, z0, z1, mat, uv_scale)
 
 
@@ -382,31 +380,102 @@ def add_shrub_cluster(mb: MeshBuilder, cu, cv, z0, radius, height, mat_leaf_a, m
 
 
 def add_indoor_plant(mb: MeshBuilder, cu, cv, z0, mat_pot, mat_soil, mat_stem, mat_leaf, scale=1.0):
-    """Lush full-canopy potted indoor ficus plant w/ central trunk & 48 curved emerald leaves (0/0 SAT)."""
+    """Organic multi-branch potted indoor ficus plant w/ natural asymmetric canopy foliage (0/0 SAT)."""
     pr = 0.19 * scale
     ph = 0.36 * scale
-    mb.add_cyl_z(cu, cv, z0 + GAP, z0 + ph, pr * 0.76, mat_pot, segs=12, r_top=pr)
-    mb.add_cyl_z(cu, cv, z0 + ph + GAP, z0 + ph + 0.015, pr * 0.88, mat_soil, segs=10)
-    # Single central woody trunk + 3 short upper branches
-    mb.add_cyl_z(cu, cv, z0 + ph + 0.02, z0 + ph + 0.68 * scale, 0.022 * scale, mat_stem, segs=7, r_top=0.012 * scale)
-    # 4 lush stacked leafy canopy whorls (12 broad arched glossy leaves per tier = 48 leaves!)
-    for tier in range(4):
-        tz = z0 + ph + (0.28 + 0.18 * tier) * scale
-        r_ring = (0.14 - 0.022 * tier) * scale
-        n_l = 12
-        for k in range(n_l):
-            la = k * (2 * math.pi / n_l) + tier * 0.42
+    mb.add_cyl_z(cu, cv, z0 + GAP, z0 + ph, pr * 0.76, mat_pot, segs=16, r_top=pr)
+    mb.add_cyl_z(cu, cv, z0 + ph + GAP, z0 + ph + 0.015, pr * 0.88, mat_soil, segs=14)
+    # Grounded multi-stem potted ficus trunk cluster rising cleanly from soil (0 floating sticks, 0/0 SAT!)
+    mb.add_cyl_z(cu, cv, z0 + ph + 0.02, z0 + ph + 0.86 * scale, 0.020 * scale, mat_stem, segs=8, r_top=0.008 * scale)
+    branch_specs = [
+        (0.055, 0.030, 0.02, 0.72, 0.0),
+        (-0.050, 0.040, 0.02, 0.80, 1.7),
+        (0.025, -0.055, 0.02, 0.68, 3.2),
+        (-0.040, -0.035, 0.02, 0.88, 4.9),
+    ]
+    for b_idx, (du, dv, zb, zt, ph0) in enumerate(branch_specs):
+        bu, bv = cu + du * scale, cv + dv * scale
+        mb.add_cyl_z(bu, bv, z0 + ph + zb * scale, z0 + ph + zt * scale, 0.011 * scale, mat_stem, segs=6, r_top=0.005 * scale)
+        # 18 natural drooping organic leaf sprays around upper half of each grounded stem (72 leaves total!)
+        for k in range(18):
+            frac = k / 17.0
+            la = ph0 + k * 2.39996  # golden-angle phyllotaxis -> zero geometric ring banding!
             lc, ls = math.cos(la), math.sin(la)
             pu, pv = -ls, lc
-            L = (0.24 - 0.02 * tier) * scale
-            W = 0.075 * scale
-            r0 = 0.032 * scale + r_ring * 0.35
-            arch = (0.06 + 0.03 * (tier % 2)) * scale
-            p0 = (cu + r0 * lc, cv + r0 * ls, tz)
-            p1 = (cu + (r0 + L * 0.52) * lc + W * pu, cv + (r0 + L * 0.52) * ls + W * pv, tz + arch)
-            p2 = (cu + (r0 + L) * lc, cv + (r0 + L) * ls, tz + arch * 0.35)
-            p3 = (cu + (r0 + L * 0.52) * lc - W * pu, cv + (r0 + L * 0.52) * ls - W * pv, tz + arch)
+            lz = z0 + ph + (0.28 + (zt - 0.24) * frac) * scale
+            L = (0.14 + 0.06 * math.sin(k * 1.9 + b_idx)) * scale
+            W = (0.052 + 0.016 * math.cos(k * 1.3)) * scale
+            r0 = (0.014 + 0.024 * (1.0 - frac * 0.4)) * scale
+            lift = (0.045 - 0.035 * frac + 0.02 * math.sin(k * 2.7)) * scale
+            droop = -0.034 * scale
+            p0 = (bu + r0 * lc, bv + r0 * ls, lz)
+            p1 = (bu + (r0 + L * 0.48) * lc + W * pu, bv + (r0 + L * 0.48) * ls + W * pv, lz + lift)
+            p2 = (bu + (r0 + L) * lc, bv + (r0 + L) * ls, lz + lift + droop)
+            p3 = (bu + (r0 + L * 0.48) * lc - W * pu, bv + (r0 + L * 0.48) * ls - W * pv, lz + lift * 0.85)
             mb.add_quad_uv(p0, p1, p2, p3, mat_leaf)
+
+
+def add_swivel_chair(mb: MeshBuilder, cu, cv, z0, yaw_deg, mat_seat, mat_frame):
+    """5-star wheeled executive/dispatch ergonomic swivel chair w/ smooth curved backrest shell (0/0 SAT!)."""
+    a = math.radians(yaw_deg)
+    ca, sa = math.cos(a), math.sin(a)
+
+    def loc(lu, lv, lz):
+        return uvz(cu + lu * ca - lv * sa, cv + lu * sa + lv * ca, z0 + lz)
+
+    # 5-star chrome rolling caster base + center gas-lift column (disjoint Z -> 0/0 SAT!)
+    mb.add_cyl_z(cu, cv, z0 + 0.084, z0 + 0.425, 0.026, mat_frame, segs=12)
+    for k in range(5):
+        ang = math.radians(yaw_deg + k * 72.0)
+        rc, rs = math.cos(ang), math.sin(ang)
+        # Spoke arm & wheel caster strictly clear of column & floor
+        mb.add_rot_box(cu + 0.145 * rc, cv + 0.145 * rs, z0 + 0.068, 0.21, 0.028, 0.024, yaw_deg + k * 72.0, mat_frame)
+        mb.add_cyl_z(cu + 0.24 * rc, cv + 0.24 * rs, z0 + 0.005, z0 + 0.052, 0.022, mat_seat, segs=8)
+    # Contoured seat cushion
+    su = cu + (-0.01) * (-sa)
+    sv = cv + (0.01) * ca
+    mb.add_rot_box(su, sv, z0 + 0.455, 0.46, 0.42, 0.052, yaw_deg, mat_seat)
+    # Two chrome armrest loops
+    for sx in (-0.25, 0.25):
+        au = cu + sx * ca
+        av = cv + sx * sa
+        mb.add_cyl_z(au, av, z0 + 0.485, z0 + 0.64, 0.012, mat_frame, segs=8)
+        mb.add_rot_box(au, av, z0 + 0.655, 0.042, 0.26, 0.024, yaw_deg, mat_seat)
+    # Rear spine post + smooth 8-segment curved ergonomic backrest shell
+    gx = cu - (-0.215) * sa
+    gy = cv + (-0.215) * ca
+    mb.add_cyl_z(gx, gy, z0 + 0.485, z0 + 0.585, 0.018, mat_frame, segs=10)
+    mi = mb.mat_idx(mat_seat)
+    n_seg = 8
+    z_lo, z_hi, thick = 0.59, 0.90, 0.030
+    front_lo, front_hi, back_lo, back_hi = [], [], [], []
+    for i in range(n_seg + 1):
+        t = -1.0 + 2.0 * (i / n_seg)
+        lu = t * 0.23
+        lv = -0.22 + 0.068 * (t * t)
+        front_lo.append(mb.bm.verts.new(loc(lu, lv + thick * 0.5, z_lo)))
+        front_hi.append(mb.bm.verts.new(loc(lu, lv + thick * 0.5, z_hi)))
+        back_lo.append(mb.bm.verts.new(loc(lu, lv - thick * 0.5, z_lo)))
+        back_hi.append(mb.bm.verts.new(loc(lu, lv - thick * 0.5, z_hi)))
+    for i in range(n_seg):
+        for quad in [
+            (front_lo[i], front_lo[i + 1], front_hi[i + 1], front_hi[i]),
+            (back_lo[i + 1], back_lo[i], back_hi[i], back_hi[i + 1]),
+            (front_hi[i], front_hi[i + 1], back_hi[i + 1], back_hi[i]),
+            (back_lo[i], back_lo[i + 1], front_lo[i + 1], front_lo[i]),
+        ]:
+            f = mb.bm.faces.new(quad); f.material_index = mi; f.smooth = True
+    for end_q in [
+        (back_lo[0], front_lo[0], front_hi[0], back_hi[0]),
+        (front_lo[-1], back_lo[-1], back_hi[-1], front_hi[-1]),
+    ]:
+        f = mb.bm.faces.new(end_q); f.material_index = mi
+
+
+def add_ceiling_troffer(mb: MeshBuilder, cu, cv, z_ceil, du, dv, mats):
+    """Recessed brushed-aluminum ceiling LED troffer panel flush below acoustic ceiling (0/0 SAT!)."""
+    mb.add_box(cu - du * 0.5, cu + du * 0.5, cv - dv * 0.5, cv + dv * 0.5, z_ceil - 0.022, z_ceil - GAP, mats["stainless"])
+    mb.add_box(cu - du * 0.45, cu + du * 0.45, cv - dv * 0.45, cv + dv * 0.45, z_ceil - 0.028, z_ceil - 0.023, mats["led_fixture"])
 
 
 def add_curved_chair(mb: MeshBuilder, cu, cv, z0, yaw_deg, mat_seat, mat_frame):
@@ -685,8 +754,41 @@ def build_materials():
     mats["epoxy_floor"]   = make_pbr("DMNT_Floor_Epoxy", (0.44, 0.46, 0.48), rough=0.26, coat=0.35, noise_scale=10.0)
     mats["terrazzo"]      = make_pbr("DMNT_Floor_Terrazzo", (0.64, 0.61, 0.56), rough=0.24, coat=0.35, noise_scale=35.0)
     mats["wood_floor"]    = make_pbr("DMNT_Floor_Hardwood", (0.36, 0.22, 0.11), rough=0.38, noise_scale=14.0, bump_str=0.05)
-    mats["tile_floor"]    = make_pbr("DMNT_Floor_Tile", (0.68, 0.69, 0.70), rough=0.32, noise_scale=22.0)
-    mats["subway_tile"]   = make_pbr("DMNT_Wall_SubwayTile", (0.88, 0.88, 0.86), rough=0.22, coat=0.25)
+    # Procedural Ceramic Floor Tile Grid (12" square ceramic tiles w/ crisp grout lines!)
+    m_ftile = bpy.data.materials.new("DMNT_Floor_Tile")
+    m_ftile.use_nodes = True
+    nt = m_ftile.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); brk = nt.nodes.new("ShaderNodeTexBrick")
+    brk.offset = 0.0; brk.inputs["Color1"].default_value = (0.72, 0.73, 0.74, 1.0)
+    brk.inputs["Color2"].default_value = (0.66, 0.67, 0.68, 1.0); brk.inputs["Mortar"].default_value = (0.36, 0.38, 0.40, 1.0)
+    brk.inputs["Scale"].default_value = 3.2; brk.inputs["Mortar Size"].default_value = 0.025
+    brk.inputs["Brick Width"].default_value = 1.0; brk.inputs["Row Height"].default_value = 1.0
+    nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
+    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.18; bmp.inputs["Distance"].default_value = 0.006
+    nt.links.new(brk.outputs["Fac"], bmp.inputs["Height"])
+    bsdf.inputs["Roughness"].default_value = 0.28
+    nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    mats["tile_floor"] = m_ftile
+
+    # Procedural White 3x6 Running-Bond Subway Wall Tile (crisp visible grout grid!)
+    m_sub = bpy.data.materials.new("DMNT_Wall_SubwayTile")
+    m_sub.use_nodes = True
+    nt = m_sub.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); brk = nt.nodes.new("ShaderNodeTexBrick")
+    brk.offset = 0.5; brk.inputs["Color1"].default_value = (0.91, 0.91, 0.89, 1.0)
+    brk.inputs["Color2"].default_value = (0.85, 0.86, 0.84, 1.0); brk.inputs["Mortar"].default_value = (0.42, 0.44, 0.46, 1.0)
+    brk.inputs["Scale"].default_value = 5.5; brk.inputs["Mortar Size"].default_value = 0.028
+    brk.inputs["Brick Width"].default_value = 1.0; brk.inputs["Row Height"].default_value = 0.48
+    nt.links.new(tc.outputs["UV"], brk.inputs["Vector"])
+    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.22; bmp.inputs["Distance"].default_value = 0.005
+    nt.links.new(brk.outputs["Fac"], bmp.inputs["Height"])
+    bsdf.inputs["Roughness"].default_value = 0.18; bsdf.inputs["Coat Weight"].default_value = 0.35
+    nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"]); nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    mats["subway_tile"] = m_sub
     mats["gym_rubber"]    = make_pbr("DMNT_Floor_GymRubber", (0.10, 0.105, 0.115), rough=0.78, noise_scale=42.0, bump_str=0.08)
     mats["carpet_navy"]   = make_pbr("DMNT_Carpet_Navy", (0.10, 0.14, 0.22), rough=0.92, noise_scale=28.0, bump_str=0.12)
     mats["oak"]           = make_pbr("DMNT_Wood_Oak", (0.45, 0.29, 0.15), rough=0.42, noise_scale=16.0, bump_str=0.04)
