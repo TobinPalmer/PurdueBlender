@@ -235,7 +235,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 193 | [Benjamin Harrison Hall](modular/buildings/benjamin_harrison_hall.blend) | Tobin | **[10.0/10 (r02)](audit/benjamin_harrison_hall/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/benjamin_harrison_hall/) |
 | 194 | [Delta Delta Delta](modular/buildings/massing_house_301841333_affe21e.blend) | Tobin Mac | In progress |
 | 195 | [Delta Zeta](modular/buildings/massing_house_301841601_7ae6159.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841601_7ae6159/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841601_7ae6159/) |
-| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | [7.8/10 ext · 5.5/10 int (r01)](audit/massing_faith_west_community_center_84aa829/second_pass/review_r01/result.json) |
+| 196 | [Faith West Community Center](modular/buildings/massing_faith_west_community_center_84aa829.blend) | Tobin Mac | [9.8/10 ext · 8.7/10 int (r02)](audit/massing_faith_west_community_center_84aa829/second_pass/review_r02/result.json) |
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | **[10.0/10 (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/) |
 | 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | In progress |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | [10.0/10 ext · 9.8/10 int (r02)](audit/massing_house_301841330_f58ae87/second_pass/review_r02/result.json) |
