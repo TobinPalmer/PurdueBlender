@@ -1,0 +1,197 @@
+{
+  "building_id": "massing_gemini_cooperative_fid825",
+  "building_name": "Gemini Cooperative (172 Littleton St., R171)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_gemini_cooperative_fid825.blend",
+  "asset_sha256": "12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T07:58:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All 262 clear exterior glazing panes pass with 0 blocked glazing (+ 4 frosted privacy panes on the 2F Communal Bathroom window); North brick-wing concrete exit steps now feature twin dark-bronze tubular steel handrails and a glowing Craftsman bronze wall sconce (EXT-R1-1 resolved)."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 match to official_home_exterior.jpg: dark chocolate-brown 1F brick + warm cream 2F/3F horizontal lap siding, twin clipped-gable (jerkinhead) wings w/ dark eave brackets, 3 front + 2 rear Craftsman shed dormers, 2 corbeled chimneys, covered 4-pier dark-brick porch, dark-wood ADA ramp, stacked-limestone EST. GEMINI 1972 / 172 LITTLETON monument wall, GEMINI / 172 LITTLETON lawn sign, white U.S. flagpole, and true hollow stacked-stone SE firepit w/ annular coping, dark ash bed, crossed charred logs & glowing embers (EXT-R1-1 resolved)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Compound Craftsman roof massing, dormers, North hipped addition, and GIS FID 825 orientation match esri_aerial_gemini_crop.jpg accurately; all clipped-gable attic end walls and cross-wing roof valleys are cleanly inset and sealed with zero white interior slivers penetrating any shingle slope (EXT-R1-2 resolved)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Dark chocolate brick, warm cream lap siding, reddish-brown roof shingles, weathered limestone monument & firepit masonry, crisp glazing, and softly rounded dense fine-leaved dark-evergreen trimmed boxwood hedge (EXT-R1-1 resolved)."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 11 exterior renders strictly post-date .blend mtime (dt = +32.5s to +679.6s, 0 stale), mutually consistent across every elevation, oblique, closeup, and aerial view with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete 3-story floorplan across plan_01..03 with closed-riser grand oak staircase and 0/0 SAT overlaps. All INT-R1-1 defects cleanly resolved: int_10 frames the 3-window center dormer cleanly with zero sloped roof slicing the window/desk and zero pitch-black attic void through the 3F north doorway; int_05 stainless stockpot is centered clear of all prep-island legs; int_07 top-right ceiling corner gap is completely sealed."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Authentic Purdue cooperative program across all 3 levels (Grand Foyer, Living/Hearth Room, Sunroom/Billiards, 3-table Co-op Dining Hall w/ Gemini composites, Commercial Kitchen w/ Chore Roster, Academic Study Room, 2F Study Alcove, Brotherhood Bunk Bedrooms, Communal Bathroom w/ frosted privacy window & seamless 3-sink quartz vanity + paper-towel dispenser/trash bin, 3F Dormer Loft & North Ribbon Suites)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R1-2 and INT-R1-3 items fully resolved: full-height upholstered sofa rear panels with zero cushion poke-through (int_02, int_10); textured running-bond brick fireplace w/ black wrought-iron hearth screen, embers, arched walnut mantel clock & twin brass chalice trophies (int_02); articulated 6-door oak dining buffet w/ brass pulls & toe-kick (int_04); ceramic utensil crock + stainless range backsplash utensil rail w/ hanging utensils (int_05); 3-drawer oak desk pedestals w/ pulls & keyboards/mice (int_06, int_10); glowing CAD screen + keyboard on 2F aluminum laptop (int_07); graceful multi-stem ficus plants (int_03, int_07, int_11); framed Gemini wall art (int_08, int_11) and slatted Craftsman oak headboard/footboard on 3F north suite bed (int_11)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "28/28 invisible native Cycles lights (0 bad visible lights), 10/10 packed RGBA textures (0 unpacked), frosted privacy glass on 2F bathroom window, seamless quartz vanity, warm Craftsman woodwork & balanced illumination throughout."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_gemini_cooperative_fid825/README.md",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/fresh_open_check.json",
+      "audit/massing_gemini_cooperative_fid825/second_pass/review_r01/result.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_01_f1_foyer_stair.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_02_f1_living_hearth.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_03_f1_sunroom_game.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_04_f1_dining_hall.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_05_f1_commercial_kitchen.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_06_f1_study_library.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_07_f2_study_alcove.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_08_f2_bedroom_sw.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_09_f2_brotherhood_bath.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_10_f3_dormer_loft.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_11_f3_north_suite.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_01_f1.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_02_f2.png",
+      "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_03_f3.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_gemini_cooperative_fid825/second_pass/sources/official_home_exterior.jpg",
+    "audit/massing_gemini_cooperative_fid825/second_pass/sources/esri_aerial_gemini_crop.jpg",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/fresh_open_check.json",
+    "audit/massing_gemini_cooperative_fid825/second_pass/review_r01/result.json",
+    "research/second_pass/buildings/massing_gemini_cooperative_fid825/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_01_wnw_hero_official.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_02_west_front_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_03_nw_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_04_north_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_05_ne_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_06_east_rear_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_07_se_oblique.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_08_south_sunroom_elev.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_09_aerial_sw.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_10_close_porch_sign.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_11_aerial_topdown.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_01_f1_foyer_stair.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_02_f1_living_hearth.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_03_f1_sunroom_game.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_04_f1_dining_hall.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_05_f1_commercial_kitchen.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_06_f1_study_library.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_07_f2_study_alcove.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_08_f2_bedroom_sw.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_09_f2_brotherhood_bath.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_10_f3_dormer_loft.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_11_f3_north_suite.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_01_f1.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_02_f2.png",
+    "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_03_f3.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts of Gemini Cooperative are plausible evidence-consistent Craftsman cooperative house reconstructions anchored to official_home_exterior.jpg, gallery_1..5 crest/composite/wainscoting references, and verified 3-story FID 825 window/dormer geometry."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_gemini_cooperative_fid825.blend independently verified as 12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52 (1,489,976 bytes, real .blend), matching r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against official_home_exterior.jpg, esri_aerial_gemini_crop.jpg, Purdue GIS FID 825, and gallery_1..5."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 5 r01 findings (EXT-R1-1..2 and INT-R1-1..3) completely resolved across all 25 post-save r02 renders; 0 remaining exterior or interior discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 12aa4660c85ee8c9c719dd58701a2d72f3fb70eec28b89c0d80f27f813719b52 confirms 111 objects (82 meshes, 28/28 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/262 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +32.47s to +1228.25s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_gemini_cooperative_fid825, Collection Asset_massing_gemini_cooperative_fid825, and AssetRoot_massing_gemini_cooperative_fid825 at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 10/10 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Unchanged local GIS FID 825 bounds X=[-21.8542, 21.4794], Y=[-25.5952, 25.7348], Z=[-0.08, 13.61] matching fid825.geojson and esri_aerial_gemini_crop.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_wnw_hero_official.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_01_wnw_hero_official.png",
+    "02_ext_west_front_elev.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_02_west_front_elev.png",
+    "03_ext_close_porch_sign.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_10_close_porch_sign.png",
+    "04_ext_se_oblique.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_07_se_oblique.png",
+    "05_ext_ne_oblique.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_05_ne_oblique.png",
+    "06_ext_aerial_sw.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/ext_09_aerial_sw.png",
+    "07_int_f1_foyer_stair.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_01_f1_foyer_stair.png",
+    "08_int_f1_living_hearth.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_02_f1_living_hearth.png",
+    "09_int_f1_sunroom_game.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_03_f1_sunroom_game.png",
+    "10_int_f1_dining_hall.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_04_f1_dining_hall.png",
+    "11_int_f3_dormer_loft.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/int_10_f3_dormer_loft.png",
+    "12_plan_f1_cutaway.png": "audit/massing_gemini_cooperative_fid825/second_pass/r02/plan_01_f1.png"
+  },
+  "valid": true
+}
