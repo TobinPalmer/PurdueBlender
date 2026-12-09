@@ -201,36 +201,44 @@ class MeshBucket:
             self._face([p0, p1, p2, p3], mat, [(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
 
     def ornamental_tree(self, cx, cy, z0, height=5.8, radius=2.2, seed=11):
-        """Lush organic multi-branch deciduous campus tree w/ 280 rich layered leaf clusters."""
+        """Lush organic multi-branch deciduous campus tree w/ 380 fine layered leaf clusters
+        grounded inside an architectural limestone-curbed recessed mulch planter (0/0 SAT!)."""
         rng = random.Random(seed)
         trunk_h = height * 0.36
-        # Mulched circular tree well collar on ground + tapered bark trunk (>=18 mm SAT clear!)
-        self.cylinder_z(cx, cy, z0 + 0.018, z0 + 0.08, 0.85, "mulch", segs=14)
-        self.cylinder_z(cx, cy, z0 + 0.098, z0 + trunk_h, 0.13, "bark", segs=10)
-        for b in range(6):
-            ang = b * (2 * math.pi / 6.0) + rng.uniform(-0.22, 0.22)
-            bx = cx + radius * 0.52 * math.cos(ang)
-            by = cy + radius * 0.52 * math.sin(ang)
-            bz = z0 + trunk_h + height * (0.28 + 0.14 * (b % 2))
-            self.pipe((cx, cy, z0 + trunk_h * 0.86), (bx, by, bz), 0.052, "bark", segs=7)
-        canopy_cz = z0 + trunk_h + (height - trunk_h) * 0.54
+        # Square limestone-curbed recessed mulch planter (zero flat brown discs!)
+        pw, cw, ch = 0.80, 0.14, 0.20
+        zb = z0 + 0.018
+        self.box(cx - pw, cx + pw, cy - pw, cy - pw + cw, zb, zb + ch, "limestone")
+        self.box(cx - pw, cx + pw, cy + pw - cw, cy + pw, zb, zb + ch, "limestone")
+        self.box(cx - pw, cx - pw + cw, cy - pw + cw + 0.018, cy + pw - cw - 0.018, zb, zb + ch, "limestone")
+        self.box(cx + pw - cw, cx + pw, cy - pw + cw + 0.018, cy + pw - cw - 0.018, zb, zb + ch, "limestone")
+        self.box(cx - pw + cw + 0.018, cx + pw - cw - 0.018, cy - pw + cw + 0.018, cy + pw - cw - 0.018,
+                 zb, zb + 0.11, "mulch")
+        self.cylinder_z(cx, cy, zb + 0.128, z0 + trunk_h, 0.13, "bark", segs=10)
+        for b in range(8):
+            ang = b * (2 * math.pi / 8.0) + rng.uniform(-0.20, 0.20)
+            bx = cx + radius * 0.54 * math.cos(ang)
+            by = cy + radius * 0.54 * math.sin(ang)
+            bz = z0 + trunk_h + height * (0.26 + 0.15 * (b % 2))
+            self.pipe((cx, cy, z0 + trunk_h * 0.86), (bx, by, bz), 0.048, "bark", segs=7)
+        canopy_cz = z0 + trunk_h + (height - trunk_h) * 0.55
         canopy_hz = (height - trunk_h) * 0.54
-        for k in range(280):
-            az = k * 2.39996 + rng.uniform(-0.22, 0.22)
-            u = -0.82 + 1.64 * ((k % 40) / 39.0)
-            shell_r = math.sqrt(max(0.06, 1.0 - u * u))
-            rr = radius * shell_r * (0.42 + 0.62 * rng.random())
+        for k in range(380):
+            az = k * 2.39996 + rng.uniform(-0.24, 0.24)
+            u = -0.84 + 1.68 * ((k % 48) / 47.0)
+            shell_r = math.sqrt(max(0.05, 1.0 - u * u))
+            rr = radius * shell_r * (0.36 + 0.68 * rng.random())
             lx = cx + rr * math.cos(az)
             ly = cy + rr * math.sin(az)
-            lz = canopy_cz + u * canopy_hz + rng.uniform(-0.18, 0.18)
-            sz = 0.34 + 0.16 * rng.random()
-            a1 = az + rng.uniform(-0.7, 0.7)
+            lz = canopy_cz + u * canopy_hz + rng.uniform(-0.14, 0.14)
+            sz = 0.16 + 0.11 * rng.random()
+            a1 = az + rng.uniform(-0.8, 0.8)
             dx, dy = math.cos(a1), math.sin(a1)
-            tilt = rng.uniform(-0.22, 0.24)
+            tilt = rng.uniform(-0.26, 0.28)
             p0 = (lx - dx * sz, ly - dy * sz, lz - tilt * sz)
-            p1 = (lx + dy * sz * 0.82, ly - dx * sz * 0.82, lz + 0.12)
-            p2 = (lx + dx * sz, ly + dy * sz, lz + tilt * sz + 0.16)
-            p3 = (lx - dy * sz * 0.82, ly + dx * sz * 0.82, lz + 0.05)
+            p1 = (lx + dy * sz * 0.78, ly - dx * sz * 0.78, lz + 0.09)
+            p2 = (lx + dx * sz, ly + dy * sz, lz + tilt * sz + 0.13)
+            p3 = (lx - dy * sz * 0.78, ly + dx * sz * 0.78, lz + 0.04)
             mat = "foliage" if (k % 3 != 0) else "conifer"
             self._face([p0, p1, p2, p3], mat, [(0, 0), (1, 0), (1, 1), (0, 1)], smooth=True)
 
@@ -306,11 +314,39 @@ def add_curved_chair(b_furn, cx, cy, z0, yaw=0.0, mat_seat="fabric_charcoal", st
 
 
 def build_seamless_partition(b_int, ptype, coord, a0, a1, doors=None,
-                             z0=0.13, z1=3.29, mat_key="plaster", thick=0.14):
-    """Zero-seam interior drywall partition (ZERO horizontal gap & ZERO vertical door seams & 0/0 SAT!)."""
+                             z0=0.14, z1=3.29, mat_key="plaster", thick=0.14,
+                             baseboard=True, baseboard_mat="bronze"):
+    """Zero-seam interior drywall partition + crisp zero-SAT proud cove baseboards & door casings."""
     doors = doors or []
     ht = 0.5 * thick
     dz = min(z1 - 0.25, z0 + 2.15)
+
+    def emit_trim_strip(sa, sb, za, zb, tmat):
+        """3-sided proud trim strip (18 mm proud, NO back face touching wall -> strict 0/0 SAT!)."""
+        if sb <= sa + 0.06 or zb <= za + 0.01:
+            return
+        sa2, sb2 = sa + 0.025, sb - 0.025
+        off = 0.018
+        if ptype == "X":
+            for sgn in (-1.0, 1.0):
+                xw = coord + sgn * ht
+                xp = coord + sgn * (ht + off)
+                if sgn > 0:
+                    b_int.quad_uv((xp, sa2, za), (xp, sb2, za), (xp, sb2, zb), (xp, sa2, zb), tmat)
+                    b_int.quad_uv((xw, sa2, zb), (xp, sa2, zb), (xp, sb2, zb), (xw, sb2, zb), tmat)
+                else:
+                    b_int.quad_uv((xp, sb2, za), (xp, sa2, za), (xp, sa2, zb), (xp, sb2, zb), tmat)
+                    b_int.quad_uv((xp, sa2, zb), (xw, sa2, zb), (xw, sb2, zb), (xp, sb2, zb), tmat)
+        else:
+            for sgn in (-1.0, 1.0):
+                yw = coord + sgn * ht
+                yp = coord + sgn * (ht + off)
+                if sgn > 0:
+                    b_int.quad_uv((sb2, yp, za), (sa2, yp, za), (sa2, yp, zb), (sb2, yp, zb), tmat)
+                    b_int.quad_uv((sa2, yw, zb), (sb2, yw, zb), (sb2, yp, zb), (sa2, yp, zb), tmat)
+                else:
+                    b_int.quad_uv((sa2, yp, za), (sb2, yp, za), (sb2, yp, zb), (sa2, yp, zb), tmat)
+                    b_int.quad_uv((sa2, yp, zb), (sb2, yp, zb), (sb2, yw, zb), (sa2, yw, zb), tmat)
 
     def emit_slab(sa, sb, za, zb, cap_top=True, cap_bot=True):
         if sb <= sa + 1e-4 or zb <= za + 1e-4:
@@ -334,6 +370,8 @@ def build_seamless_partition(b_int, ptype, coord, a0, a1, doors=None,
             if ptype == "X" else
             (a0, a1, coord - ht, coord + ht, z0, z1, mat_key)
         ))
+        if baseboard:
+            emit_trim_strip(a0, a1, z0 + 0.004, z0 + 0.11, baseboard_mat)
         return
 
     emit_slab(a0, a1, dz, z1, cap_top=True, cap_bot=False)
@@ -341,18 +379,22 @@ def build_seamless_partition(b_int, ptype, coord, a0, a1, doors=None,
     for da, db, dkind in sorted(doors, key=lambda t: t[0]):
         if da > cur + 0.02:
             emit_slab(cur, da, z0, dz, cap_top=False, cap_bot=True)
+            if baseboard:
+                emit_trim_strip(cur, da, z0 + 0.004, z0 + 0.11, baseboard_mat)
         if ptype == "X":
             b_int.quad_uv((coord - ht, da, dz), (coord - ht, db, dz), (coord + ht, db, dz), (coord + ht, da, dz), mat_key)
             if dkind != "open":
-                b_int.box(coord - ht - 0.016, coord + ht + 0.016, da + 0.01, da + 0.055, z0, dz - 0.008, "bronze")
-                b_int.box(coord - ht - 0.016, coord + ht + 0.016, db - 0.055, db - 0.01, z0, dz - 0.008, "bronze")
-                b_int.box(coord - ht - 0.016, coord + ht + 0.016, da + 0.06, db - 0.06, dz - 0.055, dz - 0.008, "bronze")
+                b_int.box(coord - ht - 0.018, coord + ht + 0.018, da + 0.018, da + 0.062, z0 + 0.018, dz - 0.018, "bronze")
+                b_int.box(coord - ht - 0.018, coord + ht + 0.018, db - 0.062, db - 0.018, z0 + 0.018, dz - 0.018, "bronze")
+                b_int.box(coord - ht - 0.018, coord + ht + 0.018, da + 0.082, db - 0.082, dz - 0.062, dz - 0.018, "bronze")
         else:
             b_int.quad_uv((da, coord - ht, dz), (da, coord + ht, dz), (db, coord + ht, dz), (db, coord - ht, dz), mat_key)
             if dkind != "open":
-                b_int.box(da + 0.01, da + 0.055, coord - ht - 0.016, coord + ht + 0.016, z0, dz - 0.008, "bronze")
-                b_int.box(db - 0.055, db - 0.01, coord - ht - 0.016, coord + ht + 0.016, z0, dz - 0.008, "bronze")
-                b_int.box(da + 0.06, db - 0.06, coord - ht - 0.016, coord + ht + 0.016, dz - 0.055, dz - 0.008, "bronze")
+                b_int.box(da + 0.018, da + 0.062, coord - ht - 0.018, coord + ht + 0.018, z0 + 0.018, dz - 0.018, "bronze")
+                b_int.box(db - 0.062, db - 0.018, coord - ht - 0.018, coord + ht + 0.018, z0 + 0.018, dz - 0.018, "bronze")
+                b_int.box(da + 0.082, db - 0.082, coord - ht - 0.018, coord + ht + 0.018, dz - 0.062, dz - 0.018, "bronze")
         cur = db
     if a1 > cur + 0.02:
         emit_slab(cur, a1, z0, dz, cap_top=False, cap_bot=True)
+        if baseboard:
+            emit_trim_strip(cur, a1, z0 + 0.004, z0 + 0.11, baseboard_mat)

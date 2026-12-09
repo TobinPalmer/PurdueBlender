@@ -212,38 +212,52 @@ def draw_centered(d, W, y, text, font, fill):
     d.text(((W - tw) // 2, y), text, font=font, fill=fill)
 
 
-def make_signage():
-    # 1. Grant Street Historic Buff-Brick Facade Title Lettering (sv_02)
-    W, H = 768, 768
-    im = Image.new("RGBA", (W, H), (186, 162, 128, 255))
+def make_act_ceiling():
+    """Crisp 2x4 commercial acoustic ceiling tile grid w/ fine perforated pinholes."""
+    rng = random.Random(311)
+    W, H = 512, 512
+    im = Image.new("RGBA", (W, H), (228, 228, 224, 255))
     d = ImageDraw.Draw(im)
-    # Subtle matching buff-brick mortar texture so panel blends seamlessly into facade!
-    for rr in range(16):
-        y_l = rr * (H // 16)
-        d.line([(0, y_l), (W, y_l)], fill=(198, 182, 158, 255), width=2)
-    lines = [("WEST", 90), ("LAFAYETTE", 210), ("JUNIOR / SENIOR", 330), ("HIGH", 450), ("SCHOOL", 570)]
-    f1 = get_font(74, True)
+    # 2x4 grid lines (metallic T-bar shadow)
+    for x in (0, 256):
+        d.rectangle([x, 0, x + 5, H], fill=(168, 170, 172, 255))
+    for y in (0, 128, 256, 384):
+        d.rectangle([0, y, W, y + 5], fill=(168, 170, 172, 255))
+    for _ in range(1800):
+        x, y = rng.randint(6, W - 2), rng.randint(6, H - 2)
+        d.point((x, y), fill=(202, 202, 198, 255))
+    save_rgba(im, "wl_act_ceil.png")
+
+
+def make_signage():
+    # 1. Grant Street Historic Buff-Brick Facade Title Lettering (TRUE TRANSPARENT ALPHA -> zero backing slab!)
+    W, H = 768, 768
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    lines = [("WEST", 75), ("LAFAYETTE", 195), ("JUNIOR / SENIOR", 315), ("HIGH", 435), ("SCHOOL", 555)]
+    f1 = get_font(76, True)
     for txt, yy in lines:
-        draw_centered(d, W, yy + 5, txt, f1, (108, 92, 70, 255))
-        draw_centered(d, W, yy, txt, f1, (248, 247, 242, 255))
+        draw_centered(d, W, yy + 6, txt, f1, (54, 46, 36, 175))
+        draw_centered(d, W, yy, txt, f1, (250, 249, 244, 255))
     save_rgba(im, "wl_sign_grant_facade.png")
 
-    # 2. MAIN ENTRANCE Portico Plaque (sv_02)
+    # 2. MAIN ENTRANCE Portico Plaque (high-contrast crisp crimson-on-cream matching sv_02!)
     W, H = 768, 220
-    im = Image.new("RGBA", (W, H), (242, 240, 236, 255))
+    im = Image.new("RGBA", (W, H), (236, 232, 224, 255))
     d = ImageDraw.Draw(im)
-    d.rectangle([10, 10, W - 10, H - 10], outline=(145, 26, 30, 255), width=10)
-    draw_centered(d, W, 38, "MAIN", get_font(62, True), (145, 26, 30, 255))
-    draw_centered(d, W, 114, "ENTRANCE", get_font(62, True), (145, 26, 30, 255))
+    d.rectangle([8, 8, W - 8, H - 8], outline=(128, 18, 24, 255), width=12)
+    draw_centered(d, W, 36, "MAIN", get_font(62, True), (128, 18, 24, 255))
+    draw_centered(d, W, 114, "ENTRANCE", get_font(62, True), (128, 18, 24, 255))
     save_rgba(im, "wl_sign_main_entrance.png")
 
-    # 3. JAMES R. GUY ACADEMIC WING Limestone Tower Lettering (sv_04)
+    # 3. JAMES R. GUY ACADEMIC WING Limestone Tower Lettering (TRUE TRANSPARENT ALPHA -> zero slab!)
     W, H = 768, 512
-    im = Image.new("RGBA", (W, H), (206, 196, 178, 255))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.text((54, 86), "JAMES R. GUY", font=get_font(64, True), fill=(250, 250, 248, 255))
-    d.text((54, 178), "ACADEMIC", font=get_font(96, True), fill=(250, 250, 248, 255))
-    d.text((54, 294), "WING", font=get_font(96, True), fill=(250, 250, 248, 255))
+    for (tx, ty, txt, sz) in [(48, 76, "JAMES R. GUY", 64), (48, 170, "ACADEMIC", 96), (48, 288, "WING", 96)]:
+        f = get_font(sz, True)
+        d.text((tx + 5, ty + 5), txt, font=f, fill=(70, 66, 58, 175))
+        d.text((tx, ty), txt, font=f, fill=(252, 252, 250, 255))
     save_rgba(im, "wl_sign_james_guy.png")
 
     # 4. Grant Street Red Devils Digital Monument Marquee
@@ -276,13 +290,13 @@ def make_signage():
     draw_centered(d, W, 535, "SWIMMING & DIVING", get_font(74, True), (36, 38, 44, 255))
     save_rgba(im, "wl_sign_wl_swimming.png")
 
-    # 7. KELLY FAMILY PERFORMING ARTS CENTER Lobby Header (f82d1c03f7)
-    W, H = 1024, 320
-    im = Image.new("RGBA", (W, H), (34, 36, 42, 255))
+    # 7. KELLY FAMILY PERFORMING ARTS CENTER Lobby Header (generous padding -> P & R cleanly clear red border!)
+    W, H = 1200, 340
+    im = Image.new("RGBA", (W, H), (30, 32, 38, 255))
     d = ImageDraw.Draw(im)
-    d.rectangle([16, 16, W - 16, H - 16], outline=(176, 34, 42, 255), width=6)
-    draw_centered(d, W, 62, "KELLY FAMILY", get_font(62, True), (244, 244, 246, 255))
-    draw_centered(d, W, 152, "PERFORMING ARTS CENTER", get_font(66, True), (244, 244, 246, 255))
+    d.rectangle([18, 18, W - 18, H - 18], outline=(176, 32, 40, 255), width=7)
+    draw_centered(d, W, 68, "KELLY FAMILY", get_font(56, True), (244, 244, 246, 255))
+    draw_centered(d, W, 166, "PERFORMING ARTS CENTER", get_font(58, True), (244, 244, 246, 255))
     save_rgba(im, "wl_sign_pac_lobby.png")
 
     # 8. Dining Commons Servery Header (a676652c3b — crisp wide spacing!)
@@ -326,6 +340,71 @@ def make_signage():
     draw_centered(d, W, 32, "EXIT", get_font(86, True), (255, 255, 255, 255))
     save_rgba(im, "wl_sign_exit.png")
 
+    # 11. PAC Lobby Theatrical Playbill Poster Triptych (int_10)
+    W, H = 960, 480
+    im = Image.new("RGBA", (W, H), (24, 26, 30, 255))
+    d = ImageDraw.Draw(im)
+    posters = [
+        (30,  (156, 24, 32),  "SPRING MUSICAL", "THE MUSIC MAN",  "APRIL 18-20"),
+        (340, (24, 48, 92),   "SYMPHONIC BAND", "WINTER CONCERT", "DEC 14  7PM"),
+        (650, (118, 78, 20),  "DRAMA CLUB",     "OUR TOWN",       "NOV 8-10"),
+    ]
+    for px, col, top_t, mid_t, bot_t in posters:
+        d.rectangle([px, 28, px + 280, 452], fill=(*col, 255), outline=(235, 215, 165, 255), width=5)
+        d.rectangle([px + 18, 48, px + 262, 432], outline=(245, 245, 245, 180), width=2)
+        d.text((px + 34, 86), top_t, font=get_font(26, True), fill=(250, 224, 140, 255))
+        d.text((px + 28, 195), mid_t, font=get_font(28, True), fill=(252, 252, 252, 255))
+        d.text((px + 54, 340), bot_t, font=get_font(24, True), fill=(235, 238, 244, 255))
+    save_rgba(im, "wl_sign_playbill.png")
+
+    # 12. Varsity Gym IHSAA Red Devils Championship Banner (int_12)
+    W, H = 512, 768
+    im = Image.new("RGBA", (W, H), (156, 20, 26, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([16, 16, W - 16, H - 16], outline=(242, 242, 242, 255), width=10)
+    d.rectangle([32, 32, W - 32, H - 32], outline=(228, 190, 82, 255), width=4)
+    draw_centered(d, W, 72, "WL", get_font(154, True), (250, 250, 250, 255))
+    draw_centered(d, W, 275, "RED DEVILS", get_font(56, True), (242, 204, 96, 255))
+    d.rectangle([68, 368, W - 68, 378], fill=(245, 245, 245, 255))
+    draw_centered(d, W, 415, "IHSAA STATE", get_font(52, True), (252, 252, 252, 255))
+    draw_centered(d, W, 495, "CHAMPIONS", get_font(56, True), (252, 252, 252, 255))
+    draw_centered(d, W, 600, "2018 • 2020 • 2022", get_font(38, True), (242, 204, 96, 255))
+    save_rgba(im, "wl_sign_banner_champ.png")
+
+    # 13. Active STEM Physics/CAD Computer Monitor Screen (int_03, int_04)
+    W, H = 640, 400
+    im = Image.new("RGBA", (W, H), (18, 26, 40, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 46], fill=(156, 24, 30, 255))
+    d.text((18, 12), "WLJSHS STEM LAB  •  PHYSICS DATA ACQUISITION", font=get_font(20, True), fill=(252, 252, 252, 255))
+    for gx in range(40, 420, 48):
+        d.line([(gx, 72), (gx, 360)], fill=(38, 56, 82, 255), width=1)
+    for gy in range(72, 365, 48):
+        d.line([(40, gy), (420, gy)], fill=(38, 56, 82, 255), width=1)
+    pts = [(40 + i * 8, int(215 - 105 * math.sin(i * 0.28) * math.exp(-i * 0.02))) for i in range(48)]
+    d.line(pts, fill=(80, 215, 255, 255), width=4)
+    d.rectangle([442, 72, 616, 360], fill=(26, 36, 54, 255), outline=(72, 108, 152, 255), width=2)
+    d.text((456, 94), "f0 = 2.42 Hz", font=get_font(22, True), fill=(250, 215, 92, 255))
+    d.text((456, 142), "A  = 0.84 m", font=get_font(22, True), fill=(120, 235, 165, 255))
+    d.text((456, 190), "Q  = 14.6", font=get_font(22, True), fill=(235, 240, 248, 255))
+    save_rgba(im, "wl_sign_stem_screen.png")
+
+    # 14. Learning Stair KJG Bold Diagonal Black/White Architectural Mural + Red Devil Pride (int_01!)
+    W, H = 1600, 512
+    im = Image.new("RGBA", (W, H), (240, 240, 236, 255))
+    d = ImageDraw.Draw(im)
+    # Bold geometric diagonal black architectural stripes matching KJG photo d552257c5d & 3434078b21!
+    d.polygon([(0, 0), (340, 0), (140, 512), (0, 512)], fill=(26, 30, 38, 255))
+    d.polygon([(410, 0), (540, 0), (310, 512), (185, 512)], fill=(26, 30, 38, 255))
+    d.polygon([(590, 120), (740, 512), (610, 512), (485, 190)], fill=(26, 30, 38, 255))
+    d.polygon([(1260, 0), (1440, 0), (1600, 380), (1600, 512), (1460, 512)], fill=(26, 30, 38, 255))
+    # Crisp crimson WL & RED DEVIL PRIDE centerpiece
+    draw_centered(d, W, 62, "WL", get_font(168, True), (168, 24, 30, 255))
+    draw_centered(d, W, 256, "RED DEVIL PRIDE", get_font(76, True), (28, 30, 36, 255))
+    d.rectangle([580, 362, 1020, 376], fill=(168, 24, 30, 255))
+    draw_centered(d, W, 396, "JAMES R. GUY ACADEMIC WING", get_font(36, True), (96, 98, 104, 255))
+    save_rgba(im, "wl_sign_learning_mural.png")
+
 
 if __name__ == "__main__":
     make_brick_pair(
@@ -342,6 +421,7 @@ if __name__ == "__main__":
     make_terrazzo()
     make_carpet()
     make_restroom_tile()
+    make_act_ceiling()
     make_gym_court()
     make_pool_lanes()
     make_us_flag()

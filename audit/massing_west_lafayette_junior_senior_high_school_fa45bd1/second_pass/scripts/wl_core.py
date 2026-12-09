@@ -134,6 +134,30 @@ def _new_sign_mat(name, img, emit_strength=0.0, roughness=0.32):
     return mat
 
 
+def _new_alpha_sign_mat(name, img, roughness=0.34, metallic=0.18):
+    """Transparent-alpha architectural facade lettering (ZERO backing slab!)."""
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.extension = "CLIP"
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = metallic
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(tex.outputs["Alpha"], mix.inputs["Fac"])
+    nt.links.new(tr.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(bsdf.outputs["BSDF"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return mat
+
+
 def _new_backfacing_glass(name, ext_tint, int_tint, ext_refl=0.28, int_refl=0.05, roughness=0.04):
     """Single-sheet museum glazing using Geometry.Backfacing: crisp architectural reflectivity
     from outside, clear unobstructed interior view from inside, zero solid-pane double refraction!
@@ -206,6 +230,7 @@ def build_materials(tex_dir):
     im_tile = _load_packed_image(tex_dir, "wl_tile_restroom.png")
     im_court = _load_packed_image(tex_dir, "wl_gym_court.png")
     im_pool = _load_packed_image(tex_dir, "wl_pool_water_lanes.png")
+    im_act = _load_packed_image(tex_dir, "wl_act_ceil.png")
 
     mats = {
         "brick_red": _new_tex_pbr("WL_Brick_Red", im_br_r, 0.80, 0.0, im_br_rb, 0.25, (0.45, 0.45), box_proj=True),
@@ -234,7 +259,9 @@ def build_materials(tex_dir):
         "granite": _new_pbr("WL_Granite_Counter", (0.52, 0.51, 0.49), 0.26, coat=0.35),
         "plaster": _new_pbr("WL_Drywall_OffWhite", (0.88, 0.87, 0.84), 0.78),
         "cmu_white": _new_pbr("WL_CMU_White_Gym", (0.86, 0.87, 0.88), 0.82),
-        "act_ceil": _new_pbr("WL_ACT_Ceiling", (0.87, 0.87, 0.86), 0.84),
+        "act_ceil": _new_tex_pbr("WL_ACT_Ceiling", im_act, 0.84, 0.0, None, 0.0, (0.82, 0.82), box_proj=True),
+        "mirror_glass": _new_pbr("WL_Mirror_Glass", (0.94, 0.96, 0.97), 0.008, 1.0, coat=0.0),
+        "velvet_red": _new_pbr("WL_Velvet_Crimson", (0.50, 0.045, 0.060), 0.72),
         "acoustic_dark": _new_pbr("WL_Acoustic_Charcoal", (0.10, 0.11, 0.13), 0.88),
         "fabric_charcoal": _new_pbr("WL_Fabric_Charcoal", (0.16, 0.17, 0.20), 0.86),
         "fabric_red": _new_pbr("WL_Fabric_Crimson", (0.62, 0.06, 0.07), 0.80),
@@ -261,10 +288,10 @@ def build_materials(tex_dir):
     }
 
     # Packed signage & graphic wall panels
+    mats["WL_Sign_Grant"] = _new_alpha_sign_mat("WL_Sign_Grant", _load_packed_image(tex_dir, "wl_sign_grant_facade.png"), roughness=0.30, metallic=0.22)
+    mats["WL_Sign_JamesGuy"] = _new_alpha_sign_mat("WL_Sign_JamesGuy", _load_packed_image(tex_dir, "wl_sign_james_guy.png"), roughness=0.32, metallic=0.25)
     sign_specs = [
-        ("WL_Sign_Grant", "wl_sign_grant_facade.png", 0.0),
         ("WL_Sign_MainEnt", "wl_sign_main_entrance.png", 0.0),
-        ("WL_Sign_JamesGuy", "wl_sign_james_guy.png", 0.0),
         ("WL_Sign_Marquee", "wl_sign_marquee.png", 1.2),
         ("WL_Sign_Pride", "wl_sign_red_devil_pride.png", 0.0),
         ("WL_Sign_Swim", "wl_sign_wl_swimming.png", 0.0),
@@ -274,6 +301,10 @@ def build_materials(tex_dir):
         ("WL_Sign_Scoreboard", "wl_sign_gym_scoreboard.png", 1.8),
         ("WL_Sign_Board", "wl_sign_classroom_board.png", 0.0),
         ("WL_Sign_Exit", "wl_sign_exit.png", 2.4),
+        ("WL_Sign_Playbill", "wl_sign_playbill.png", 0.0),
+        ("WL_Sign_Banner", "wl_sign_banner_champ.png", 0.0),
+        ("WL_Sign_Stem", "wl_sign_stem_screen.png", 1.15),
+        ("WL_Sign_Mural", "wl_sign_learning_mural.png", 0.0),
     ]
     for key, fn, emit in sign_specs:
         mats[key] = _new_sign_mat(key, _load_packed_image(tex_dir, fn), emit_strength=emit)

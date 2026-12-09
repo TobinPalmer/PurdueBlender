@@ -27,6 +27,7 @@ if SCRIPTS_DIR not in sys.path:
 from wl_core import COLL_NAME, ROOT_NAME, SCENE_NAME, build_materials, load_osm_footprint
 from wl_exterior import build_exterior_shell
 from wl_interior_east import build_east_academic_interiors
+from wl_interior_nw import build_nw_and_central_interiors
 from wl_interior_west import build_west_athletic_pac_dining
 from wl_mesh import MeshBucket
 
@@ -63,6 +64,7 @@ def main():
 
     build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site)
     build_east_academic_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
+    build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn)
     build_west_athletic_pac_dining(col, root, b_int, b_ceil, b_furn, b_iglass)
 
     for bucket in (b_ext, b_roof, b_int, b_ceil, b_furn, b_glass, b_iglass, b_site):

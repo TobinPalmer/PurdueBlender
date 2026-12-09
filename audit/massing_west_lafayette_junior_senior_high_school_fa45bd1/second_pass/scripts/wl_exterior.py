@@ -40,12 +40,10 @@ def _edge_roof_z(idx):
     """Authoritative wing roof parapet height per OSM edge index (strictly <= 11.40 m)."""
     if idx in (29, 30, 31):
         return 10.60  # NE James R. Guy Academic Wing (limestone towers rise to 11.35 m)
-    if idx in (32, 33):
-        return 10.20  # North Academic Wing (NW tower rises to 11.15 m)
-    if idx in (0, 1, 2):
-        return 4.60   # NW recessed 1-story loading/service bay (sv_05)
-    if idx in (3, 4, 5, 6):
-        return 7.80   # NW 2-story classroom & kitchen wing
+    if idx in (32, 33, 0):
+        return 10.20  # North Academic Wing + its West end wall (e00) overlooking NW dock
+    if idx in (1, 2, 3, 4, 5, 6):
+        return 7.80   # NW 2-story classroom, band & kitchen wing (seals loading bay!)
     if idx in (7, 8, 9):
         return 10.20  # Center-West Bob Kelly Auditorium West wall
     if idx in (10, 11):
@@ -54,10 +52,10 @@ def _edge_roof_z(idx):
         return 10.20  # South-Center West Aux Gym
     if idx in (14, 15, 16, 17):
         return 5.20   # Projecting chamfered South Entrance (Door 12)
-    if idx in (18, 19, 20):
+    if idx == 18:
         return 7.80   # South-Central Dining Commons wing
-    if idx in (21, 22):
-        return 10.60  # SE Varsity Gymnasium
+    if idx in (19, 20, 21, 22):
+        return 10.60  # SE Varsity Gymnasium (including SW corner return e19-e20!)
     if idx in (23, 24):
         return 10.60  # Historic East Grant St 3-story wing
     if idx in (25, 26, 27, 28):
@@ -230,16 +228,14 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
             bands = [(0.0, 3.55, "brick_red"), (3.55, 3.78, "limestone"),
                      (3.78, 9.62, "brick_buff"), (9.62, 10.40, "brick_red"), (10.40, zt, "limestone")]
             if i == 24:
-                # 5 classroom bays + tall double-height center glazed bay near portico!
+                # 5 balanced symmetrical classroom bays south of Main Portico (tall center bay is directly above portico!)
                 for k in range(5):
-                    ta = 0.06 + k * 0.145
-                    tb = ta + 0.105
+                    ta = 0.07 + k * 0.175
+                    tb = ta + 0.115
                     wins.append((ta, tb, 4.35, 6.45, "bronze", "glass_ext"))
                     wins.append((ta, tb, 7.55, 9.15, "bronze", "glass_ext"))
                     if k >= 2:
                         wins.append((ta, tb, 1.15, 2.75, "bronze", "glass_ext"))
-                # Tall 2-story glazed stair/entry bay above Main Entrance!
-                wins.append((0.80, 0.96, 4.35, 9.15, "bronze", "glass_ext"))
             else:
                 # Edge 23 (South half of Grant St facade: solid title panel + 2 classroom bays)
                 for k in range(2):
@@ -248,9 +244,12 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
                     wins.append((ta, tb, 4.35, 6.45, "bronze", "glass_ext"))
                     wins.append((ta, tb, 7.55, 9.15, "bronze", "glass_ext"))
         elif i in (26, 27):
-            # Projecting Main Entrance Portico open glazing behind limestone columns (sv_02)
+            # Projecting Main Entrance Portico continuous wide glazing behind 4 limestone columns (sv_02 — ZERO middle brick pier!)
             bands = [(0.0, 3.25, "brick_red"), (3.25, 4.15, "brick_red"), (4.15, zt, "limestone")]
-            wins.append((0.10, 0.90, 0.15, 3.15, "bronze", "glass_ext"))
+            if i == 26:
+                wins.append((0.06, 0.992, 0.14, 3.15, "bronze", "glass_ext"))
+            else:
+                wins.append((0.008, 0.94, 0.14, 3.15, "bronze", "glass_ext"))
         elif i in (10, 11):
             # SW Richard Wachs Aquatic Center (red brick + pale limestone upper frieze + tall clerestory slits!)
             bands = [(0.0, 7.60, "brick_red"), (7.60, zt - 0.22, "limestone"), (zt - 0.22, zt, "limestone")]
@@ -262,7 +261,7 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
                 for k in range(4):
                     ta = 0.18 + k * 0.18
                     wins.append((ta, ta + 0.045, 7.20, 9.50, "alu_silver", "glass_ext"))
-        elif i in (12, 13, 18, 21, 22):
+        elif i in (12, 13, 18, 19, 20, 21, 22):
             # South & SE Varsity / Aux Gym + Dining Commons: signature buff brick + horizontal red brick stripe! (sv_08)
             bands = [(0.0, 6.10, "brick_buff"), (6.10, 6.95, "brick_red"),
                      (6.95, zt - 0.22, "brick_buff"), (zt - 0.22, zt, "limestone")]
@@ -278,7 +277,14 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
             # West & NW wings (two-tone buff brick w/ red cornice & classroom windows)
             bands = [(0.0, 3.35, "brick_red"), (3.35, zt - 0.70, "brick_buff"),
                      (zt - 0.70, zt - 0.18, "brick_red"), (zt - 0.18, zt, "limestone")]
-            if L > 14.0 and zt > 6.5:
+            if i == 6:
+                # West 2-story classroom wing (L1 & L2 windows cleanly revealing furnished NW classrooms!)
+                for k in range(4):
+                    ta = 0.09 + k * 0.21
+                    tb = ta + 0.13
+                    wins.append((ta, tb, 1.05, 2.75, "bronze", "glass_ext"))
+                    wins.append((ta, tb, 4.30, 6.20, "bronze", "glass_ext"))
+            elif L > 14.0 and zt > 6.5 and i not in (0, 8):
                 nb = max(2, int(L // 6.5))
                 for k in range(nb):
                     ta = 0.10 + k * (0.80 / nb)
@@ -291,10 +297,10 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
     # ARCHITECTURAL TOWERS, PORTICOS, COLONNADE & SIGNATURE EXTERIOR SIGNAGE
     # (All proud architectural projections strictly >= 25 mm clear of outer walls -> 0/0 SAT!)
     # -----------------------------------------------------------------------
-    # 1. Tall NE Limestone Corner Tower proud cap & limestone architectural cladding (1ef8ff260e!)
-    b_ext.box(213.6, 219.5, 1026.8, 1031.4, 10.62, 11.35, "limestone")  # Rising tower parapet strictly above roof!
-    b_ext.box(214.0, 219.4, 1031.85, 1032.45, 2.38, 11.35, "limestone")  # North proud limestone pier
-    b_ext.box(214.0, 219.4, 1031.85, 1032.48, 0.0, 2.34, "brick_red")    # Red brick base matching photo!
+    # 1. Tall NE Limestone Corner Tower monolithic wrap around NE corner v31 (ZERO red-brick corner sliver!)
+    b_ext.box(213.6, 219.92, 1026.8, 1031.48, 10.62, 11.35, "limestone")  # Rising tower parapet strictly above roof!
+    b_ext.box(213.6, 219.95, 1031.78, 1032.38, 2.38, 11.35, "limestone")  # North monolithic limestone wrap flush to corner!
+    b_ext.box(213.6, 219.95, 1031.78, 1032.42, 0.0, 2.34, "brick_red")    # Red brick base matching photo!
     # 2. Tall North Entry Limestone Tower ("JAMES R. GUY ACADEMIC WING", sv_04!)
     b_ext.box(188.9, 194.8, 1026.8, 1032.1, 10.62, 11.35, "limestone")   # Rising tower parapet strictly above roof!
     b_ext.box(189.0, 194.8, 1032.38, 1032.95, 2.38, 11.35, "limestone")  # Proud North limestone face
@@ -310,8 +316,10 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
     b_ext.box(128.0, 134.2, 1026.25, 1026.80, 2.38, 11.15, "limestone")
     b_ext.box(128.0, 134.2, 1026.25, 1026.84, 0.0, 2.34, "brick_red")
     b_ext.box(134.4, 141.4, 1026.25, 1029.2, 3.65, 4.18, "limestone")
-    # Ribbed tan metal rooftop mechanical screen over NW loading bay (sv_05!)
-    b_ext.box(118.4, 127.6, 1015.8, 1021.2, 4.64, 6.35, "limestone")
+    # Grounded ribbed tan metal rooftop mechanical screen on 2-story NW roof behind e01 + loading dock slab (sv_05!)
+    b_roof.box(118.4, 127.4, 1007.2, 1014.6, 7.72, 9.45, "limestone")
+    b_site.box(118.4, 127.5, 1015.65, 1021.6, 0.0, 0.32, "concrete")
+    b_ext.box(120.5, 125.4, 1015.56, 1015.64, 0.34, 3.25, "galv")  # Roll-up service dock bay door on e01!
 
     # 4. Historic Grant Street Main Entrance Portico Columns, Signage, Flagpole & Marquee! (sv_02)
     for col_y in (995.35, 996.55, 1000.65, 1001.85):
@@ -351,57 +359,94 @@ def build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site):
         b_ext.cylinder_z(226.0, cy, 0.16, 3.53, 0.22, "limestone", segs=12)
         b_ext.cylinder_z(225.2, cy, 0.16, 3.53, 0.22, "limestone", segs=12)
 
-    # 7. Seal upper exterior walls directly behind projecting 1-story Portico & South Door 12 (ZERO hollow gaps!)
-    b_ext.box(222.65, 223.15, 995.22, 1002.36, 4.38, 9.60, "brick_buff")
-    b_ext.box(222.65, 223.15, 995.22, 1002.36, 9.62, 10.38, "brick_red")
-    b_ext.box(222.65, 223.18, 995.22, 1002.36, 10.40, 10.58, "limestone")
-    b_ext.box(152.45, 165.34, 904.22, 904.56, 5.24, 6.10, "brick_buff")
-    b_ext.box(152.45, 165.34, 904.22, 904.56, 6.12, 6.94, "brick_red")
-    b_ext.box(152.45, 165.34, 904.22, 904.56, 6.96, 7.58, "brick_buff")
-    b_ext.box(152.45, 165.34, 904.20, 904.58, 7.60, 7.78, "limestone")
+    # 7. Seal upper exterior walls directly behind projecting 1-story Portico (w/ tall 2-story glazed center bay!) & South Door 12!
+    # Main Portico roof deck + tall 2-story bronze-mullioned center window bay DIRECTLY ABOVE PORTICO (sv_02!)
+    b_roof.box(223.18, 228.05, 995.15, 1002.18, 4.08, 4.30, "roof_white")
+    b_ext.box(222.70, 223.15, 995.18, 996.70, 4.38, 9.60, "brick_buff")
+    b_ext.box(222.70, 223.15, 1000.80, 1002.42, 4.38, 9.60, "brick_buff")
+    b_ext.box(222.70, 223.15, 996.72, 1000.78, 4.38, 4.58, "limestone")  # Center bay sill
+    b_ext.box(222.70, 223.15, 996.72, 1000.78, 9.28, 9.60, "brick_buff") # Center bay header
+    b_ext.box(222.70, 223.15, 995.18, 1002.42, 9.62, 10.38, "brick_red")
+    b_ext.box(222.70, 223.18, 995.18, 1002.42, 10.40, 10.58, "limestone")
+    # Bronze mullions + 6 single-sheet Backfacing glazing panes inside tall 2-story center bay (0 blocked glazing!)
+    for iv in range(3):
+        gy0 = 996.76 + iv * (3.98 / 3.0) + (0.04 if iv > 0 else 0.02)
+        gy1 = 996.76 + (iv + 1) * (3.98 / 3.0) - (0.04 if iv < 2 else 0.02)
+        for ih in range(2):
+            gz0 = 4.62 + ih * 2.30 + (0.04 if ih > 0 else 0.02)
+            gz1 = 4.62 + (ih + 1) * 2.30 - (0.04 if ih < 1 else 0.02)
+            b_glass.quad_uv((222.92, gy0, gz0), (222.92, gy1, gz0),
+                            (222.92, gy1, gz1), (222.92, gy0, gz1), "glass_ext")
+    for ky in (998.08, 999.42):
+        b_ext.pipe((222.98, ky, 4.62), (222.98, ky, 9.24), 0.028, "bronze", segs=6)
+    b_ext.pipe((222.98, 996.76, 6.92), (222.98, 1000.74, 6.92), 0.032, "bronze", segs=6)
+    # South Door 12 roof deck + full airtight upper back wall + West step closure sealing left slit (ext_06!)
+    b_roof.box(152.50, 165.25, 900.15, 904.30, 4.94, 5.16, "roof_white")
+    b_ext.box(152.10, 152.44, 901.24, 904.58, 5.22, 6.10, "brick_buff")
+    b_ext.box(152.10, 152.44, 901.24, 904.58, 6.12, 6.94, "brick_red")
+    b_ext.box(152.10, 152.44, 901.24, 904.58, 6.96, 9.96, "brick_buff")
+    b_ext.box(152.10, 152.46, 901.24, 904.58, 9.98, 10.18, "limestone")
+    b_ext.box(152.46, 165.42, 904.22, 904.56, 5.22, 6.10, "brick_buff")
+    b_ext.box(152.46, 165.42, 904.22, 904.56, 6.12, 6.94, "brick_red")
+    b_ext.box(152.46, 165.42, 904.22, 904.56, 6.96, 7.58, "brick_buff")
+    b_ext.box(152.46, 165.42, 904.20, 904.58, 7.60, 7.78, "limestone")
 
-    # 8. L2 & L3 Interior Floor Slabs across 3-story Academic Wings (ZERO empty sky through upper windows!)
-    # Skips the 2-story open Learning Stair Atrium (X > 210, Y > 1003) on L2!
+    # 8. L2 & L3 Interior Floor Slabs across 3-story Academic Wings + disjoint NW 2-story L2 slabs (0/0 SAT!)
     for zf in (3.55, 7.10):
         b_roof.box(128.6, 209.6, 1003.2, 1025.4, zf, zf + 0.14, "concrete")
         b_roof.box(135.0, 221.4, 976.6, 1002.8, zf, zf + 0.14, "concrete")
         if zf > 6.5:
             b_roof.box(209.8, 219.2, 1003.2, 1030.2, zf, zf + 0.14, "concrete")
+    b_roof.box(92.4, 128.4, 977.6, 1005.4, 3.55, 3.69, "concrete")
+    b_roof.box(128.6, 134.8, 977.6, 1003.0, 3.55, 3.69, "concrete")
+    b_roof.box(88.5, 117.5, 1005.6, 1020.8, 3.55, 3.69, "concrete")
+    b_roof.box(117.7, 128.4, 1005.6, 1015.0, 3.55, 3.69, "concrete")
 
     # -----------------------------------------------------------------------
-    # MULTI-ZONE STEPPED ROOF DECKS (MATCHING ESRI AERIAL WHITE/DARK/GREY!)
+    # MULTI-ZONE STEPPED ROOF DECKS (100% AIRTIGHT COVERAGE MATCHING ESRI AERIAL!)
     # -----------------------------------------------------------------------
     tris = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in pts_in]])
     for t in tris:
         b_ext._face([(pts_in[v][0], pts_in[v][1], 0.08) for v in t], "concrete")
-    # Complete airtight stepped roof decks covering 100% of the footprint (ZERO uncovered gaps!)
     roof_zones = [
         (188.6, 222.4, 1002.6, 1016.2, 10.22, 10.44, "roof_white"),   # NE James Guy South half
-        (188.6, 219.2, 1016.3, 1031.1, 10.22, 10.44, "roof_white"),   # NE James Guy North half
-        (128.4, 188.4, 1012.2, 1025.6, 9.88, 10.10, "roof_white"),    # North Academic Wing
+        (188.6, 219.2, 1016.3, 1031.3, 10.22, 10.44, "roof_white"),   # NE James Guy North half
+        (128.2, 188.4, 1012.2, 1025.8, 9.88, 10.10, "roof_white"),    # North Academic Wing
         (195.2, 222.4, 955.2, 1002.4, 10.22, 10.44, "roof_dark"),     # Historic East Grant St Core
         (134.8, 195.0, 976.6, 1012.0, 10.05, 10.28, "roof_dark"),     # Central 3-Story Academic Core
-        (88.6, 134.6, 977.4, 1020.8, 7.45, 7.68, "roof_grey"),        # NW West Classroom & Kitchen
-        (92.6, 148.2, 946.6, 976.4, 9.88, 10.10, "roof_dark"),        # Center-West Bob Kelly Auditorium House
+        (88.4, 117.6, 1005.7, 1021.1, 7.45, 7.68, "roof_grey"),       # NW Bump 2-Story Roof (disjoint!)
+        (117.8, 128.0, 1005.7, 1015.2, 7.45, 7.68, "roof_grey"),      # NW Service Roof behind e01 (disjoint!)
+        (128.2, 134.6, 1005.7, 1012.0, 7.45, 7.68, "roof_grey"),      # NW Connector Roof (disjoint!)
+        (92.2, 134.6, 977.2, 1005.5, 7.45, 7.68, "roof_grey"),        # NW Main 2-Story Classroom Roof (disjoint!)
+        (89.7, 148.2, 946.5, 976.8, 9.88, 10.10, "roof_dark"),        # Center-West Bob Kelly Auditorium House
         (148.4, 182.0, 945.8, 976.4, 10.95, 11.35, "roof_dark"),      # Raised Auditorium Stage Fly Loft!
-        (182.1, 195.0, 945.6, 976.4, 7.45, 7.68, "roof_white"),       # PAC Lobby & Spine Roof (seals center notch!)
-        (83.6, 115.4, 894.0, 945.8, 10.24, 10.46, "roof_white"),      # SW Richard Wachs Aquatic Center (airtight!)
-        (115.6, 148.2, 902.8, 945.4, 9.88, 10.10, "roof_dark"),       # South-Center West Aux Gym
-        (148.4, 195.0, 904.6, 945.4, 7.45, 7.68, "roof_white"),       # South-Central Dining Commons
-        (195.2, 221.5, 901.2, 955.0, 10.22, 10.44, "roof_dark"),      # SE Varsity Gymnasium (airtight!)
+        (182.1, 195.0, 945.6, 976.4, 7.45, 7.68, "roof_white"),       # PAC Lobby & Spine Roof
+        (83.6, 115.4, 894.0, 945.8, 10.24, 10.46, "roof_white"),      # SW Richard Wachs Aquatic Center
+        (115.6, 152.06, 902.2, 945.4, 9.88, 10.10, "roof_dark"),      # South-Center West Aux Gym (flush to Door 12!)
+        (152.46, 194.64, 904.6, 945.4, 7.45, 7.68, "roof_white"),     # South-Central Dining Commons
+        (194.66, 220.6, 900.9, 955.0, 10.22, 10.44, "roof_dark"),     # SE Varsity Gymnasium (overlaps CMU top cleanly -> ZERO sky sliver!)
     ]
     for x0, x1, y0, y1, z0, z1, rmat in roof_zones:
         b_roof.box(x0, x1, y0, y1, z0, z1, rmat)
-    # Triangular roof cap sealing canted NE corner (219.2, 1016.2)-(222.4, 1016.2)-(219.2, 1031.1)
+    # Exact trapezoidal roof fill along slightly canted East Varsity Gym wall e22 (X=220.6..221.6)
     for zf, flip in [(10.22, True), (10.44, False)]:
-        tri = [(219.2, 1016.25, zf), (222.4, 1016.25, zf), (219.2, 1031.0, zf)]
+        q_e22 = [(220.62, 901.15, zf), (220.78, 901.15, zf), (221.62, 954.90, zf), (220.62, 954.90, zf)]
+        b_roof._face(list(reversed(q_e22)) if flip else q_e22, "roof_dark")
+    # Triangular roof cap sealing canted NE corner (219.2, 1016.2)-(222.4, 1016.2)-(219.2, 1031.3)
+    for zf, flip in [(10.22, True), (10.44, False)]:
+        tri = [(219.2, 1016.25, zf), (222.4, 1016.25, zf), (219.2, 1031.2, zf)]
         b_roof._face(list(reversed(tri)) if flip else tri, "roof_white")
-    # Vertical roof-step closure walls sealing all height transitions cleanly (7.68 -> 10.2..11.35 m!)
-    b_roof.box(148.2, 182.0, 945.45, 945.75, 7.72, 10.92, "brick_buff")   # South Fly Loft step wall
-    b_roof.box(182.02, 182.30, 945.8, 976.3, 7.72, 10.92, "brick_buff")   # East Fly Loft step wall
-    b_roof.box(182.1, 195.0, 976.42, 976.62, 7.72, 10.02, "brick_buff")   # North PAC Lobby step wall
-    b_roof.box(194.95, 195.18, 955.2, 976.3, 7.72, 10.20, "brick_buff")   # East PAC Lobby step wall
-    b_roof.box(148.0, 148.25, 904.8, 945.2, 7.72, 9.86, "brick_buff")     # West Dining/Aux Gym step wall
+    # Complete vertical roof-step closure walls sealing EVERY height transition cleanly (ZERO sky slits & 0/0 SAT!)
+    b_roof.box(127.88, 128.16, 1012.0, 1015.35, 7.72, 10.12, "brick_buff") # NW North-Wing step wall
+    b_roof.box(134.50, 134.76, 976.85, 1012.15, 7.72, 10.24, "brick_buff") # West Central Core step wall (fixes ext_09!)
+    b_roof.box(92.0, 134.46, 976.84, 977.12, 7.72, 10.06, "brick_buff")    # North Auditorium / NW step wall (fixes ext_09!)
+    b_roof.box(148.2, 181.96, 945.45, 945.75, 7.72, 10.92, "brick_buff")   # South Fly Loft step wall
+    b_roof.box(182.02, 182.30, 945.8, 976.3, 7.72, 10.92, "brick_buff")    # East Fly Loft step wall
+    b_roof.box(182.1, 194.90, 976.42, 976.62, 7.72, 10.02, "brick_buff")   # North PAC Lobby step wall
+    b_roof.box(194.95, 195.18, 955.2, 976.3, 7.72, 10.18, "brick_buff")    # East PAC Lobby / Grant Wing step wall
+    b_roof.box(194.54, 194.64, 904.4, 954.94, 7.72, 10.40, "brick_buff")   # West Varsity Gym exterior step wall (strictly OUTSIDE indoor CMU!)
+    b_roof.box(152.10, 152.42, 904.62, 945.34, 7.72, 10.06, "brick_buff")  # East Aux Gym step wall (fixes ext_06 & ext_10!)
+    b_roof.box(115.35, 115.56, 902.2, 945.6, 10.12, 10.56, "limestone")    # East Aquatic / Aux Gym step cap!
 
     # Screened rooftop HVAC cooling-tower enclosure on South-Central wing (sv_08!) & RTUs matching Esri aerial!
     b_roof.box(178.0, 192.5, 912.0, 926.0, 7.72, 10.82, "limestone")

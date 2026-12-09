@@ -334,18 +334,18 @@ def get_camera_specs():
         ("ext_09_west_elevation_full",      (36.0, 962.0, 8.0),   (90.0, 962.0, 5.0),   24, "EXT", 1280, 720),
         ("ext_10_aerial_roof_hvac",         (298.0, 824.0, 128.0),(155.0, 962.0, 4.0),  34, "EXT", 1280, 720),
         # --- SHOWCASE INTERIORS (12 views) ---
-        ("int_01_learning_stair_atrium",    (213.5, 1004.2, 1.8), (215.5, 1020.0, 3.2), 20, "INT", 1280, 720),
+        ("int_01_learning_stair_atrium",    (218.0, 1004.5, 1.9), (213.2, 1018.5, 3.6), 20, "INT", 1280, 720),
         ("int_02_library_media_center",     (187.0, 1005.2, 1.8), (201.0, 1018.5, 1.6), 22, "INT", 1280, 720),
-        ("int_03_main_lobby_trophy_cases",  (219.0, 996.0, 1.7),  (204.0, 983.0, 1.5),  22, "INT", 1280, 720),
+        ("int_03_main_lobby_trophy_cases",  (219.0, 996.0, 1.7),  (204.0, 983.5, 1.5),  22, "INT", 1280, 720),
         ("int_04_stem_physics_classroom",   (183.5, 1006.5, 1.7), (164.0, 1015.0, 1.5), 20, "INT", 1280, 720),
         ("int_05_locker_corridor_spine",    (190.5, 950.0, 1.65), (190.5, 994.0, 1.6),  24, "INT", 1280, 720),
-        ("int_06_ada_student_restroom",     (160.4, 987.5, 1.6),  (148.5, 987.5, 1.25), 18, "INT", 1280, 720),
+        ("int_06_ada_student_restroom",     (145.1, 984.4, 1.52), (152.6, 981.6, 1.05), 17, "INT", 1280, 720),
         ("int_07_aquatic_center_natatorium",(113.0, 902.0, 4.3),  (95.0, 932.0, 2.2),   20, "INT", 1280, 720),
         ("int_08_aquatic_deck_lanes",       (108.5, 898.5, 1.7),  (96.0, 926.0, 1.4),   22, "INT", 1280, 720),
         ("int_09_kelly_auditorium_stage",   (174.0, 961.0, 4.6),  (124.0, 961.0, 2.2),  20, "INT", 1280, 720),
-        ("int_10_pac_slate_lobby",          (184.2, 949.5, 1.65), (179.0, 958.5, 1.75), 20, "INT", 1280, 720),
+        ("int_10_pac_slate_lobby",          (184.4, 951.2, 1.62), (179.0, 959.5, 1.65), 20, "INT", 1280, 720),
         ("int_11_dining_commons_cafeteria", (171.5, 908.5, 2.0),  (171.5, 938.0, 2.2),  20, "INT", 1280, 720),
-        ("int_12_varsity_red_devils_gym",   (201.0, 948.5, 3.8),  (208.5, 912.0, 2.2),  20, "INT", 1280, 720),
+        ("int_12_varsity_red_devils_gym",   (198.8, 947.5, 3.6),  (208.2, 910.0, 3.3),  20, "INT", 1280, 720),
         # --- FLOORPLAN CUTAWAYS (2 views) ---
         ("plan_01_campus_l1_cutaway",       (155.0, 962.0, 180.0),(155.0, 962.0, 0.5), 165, "PLAN", 1200, 1200),
         ("plan_02_east_academic_zoom",      (192.0, 995.0, 80.0), (192.0, 995.0, 0.5),  68, "PLAN", 1200, 1200),
@@ -380,7 +380,8 @@ def render_views(rev_dir, shard_idx, shard_total):
                 ceil_obj.hide_render = True
             if roof_obj:
                 roof_obj.hide_render = True
-            cam_data.clip_start = 0.08
+            # True horizontal architectural section cut cleanly at Z = 3.20 m (slices off L2/L3 cleanly!)
+            cam_data.clip_start = float(loc[2]) - 3.20
         else:
             cam_data.type = "PERSP"
             cam_data.lens = float(lens)
