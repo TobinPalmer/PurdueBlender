@@ -1,0 +1,216 @@
+{
+  "building_id": "massing_wood_street_garage_pgw_2fa056e",
+  "building_name": "Wood Street Parking Garage (PGW)",
+  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "local_coordinate_note": "Camera positions in local asset frame (metres, +X east, +Y north, +Z above surrounding median bare-earth datum Z0 = 185.343 m NAVD88 = 608.08 ftUS; local origin [0, 0] at Purdue GIS FID 254 bounding-box center [313.53060834, -503.85230335] m). Distinct camera positions only; excluded Slide 10 left inset (misattributed 4-bay end elevation of another campus garage).",
+  "viewpoints": [
+    {
+      "view_id": "VP01",
+      "source_id": "S01",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s01_purdue_campus_map_sw_hero.jpg",
+      "type": "ground_photograph_contemporary_color_hero",
+      "capture_date": "ca. 2015-2022",
+      "camera_position_local_m": [-31.0, -76.0, 1.6],
+      "view_direction_bearing_deg": 32,
+      "distance_m": 25.0,
+      "perspective": "eye_level_southwest_two_point_oblique",
+      "faces_visible": [
+        "Southwest Glazed Stair Tower (v10-v13, +22.34 m): dark smoked-bronze corner curtainwall wrap, stepped warm-buff precast pier, narrow east glass slot, & ground pedestrian door",
+        "West S. Grant Street 13-bay elevation (close detail on Bays W08-W13; full sweep to NW Core)",
+        "South W. Wood Street 2-bay clear-span elevation (western & central spandrel panels + central spine column)",
+        "Mid-West Glazed Elevator/Stair Tower (v15-v17, +23.78 m) & NW Elevator Core (+27.83 m) silhouette"
+      ],
+      "visibility_limits": "Two street trees on S. Grant St partially screen ground-level bays W10-W11, and summer trees at right partially screen the easternmost South bay (resolved by VP10, VP11)."
+    },
+    {
+      "view_id": "VP02",
+      "source_id": "S02",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s02_purdue_events_nw_daylight.jpg",
+      "type": "ground_photograph_contemporary_color_wide",
+      "capture_date": "ca. 2016-2022",
+      "camera_position_local_m": [-42.0, 138.0, 1.7],
+      "view_direction_bearing_deg": 158,
+      "distance_m": 84.0,
+      "perspective": "eye_level_north_northwest_street_oblique",
+      "faces_visible": [
+        "Northwest Elevator/Stair Core (v01-v07, +27.83 m): twin-panel precast elevator overrun penthouse, two 2-pane smoked-bronze North curtainwall slots, chamfered east precast shoulder, & narrow West return glass slot",
+        "North elevation western spandrel bay (v07-T3)",
+        "West S. Grant Street northern bays (Bays W01-W06), including Bay W01 ground vehicular portal, yellow bollards, & clearance bar"
+      ],
+      "visibility_limits": "Rawls Hall (east wing) occludes the eastern half of the North elevation (resolved by VP10, VP11, VP13); traffic signal head overlaps one column jamb near NW corner (resolved completely by VP03)."
+    },
+    {
+      "view_id": "VP03",
+      "source_id": "S03",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s03_goodyclancy_frp_nw_dusk.jpg",
+      "type": "ground_photograph_architect_portfolio_dusk",
+      "capture_date": "ca. 2003-2005",
+      "camera_position_local_m": [-45.0, 132.0, 1.7],
+      "view_direction_bearing_deg": 154,
+      "distance_m": 80.0,
+      "perspective": "eye_level_northwest_blue_hour_oblique",
+      "faces_visible": [
+        "Unoccluded NW Elevator/Stair Core showing all 7 warm-amber lit stairwell landings (PGW1 ADA lobby at ground)",
+        "Bay W01 ground vehicular exit/entry portal with white curved steel pipe guardrails and yellow bollards",
+        "West Bays W01-W05 (5 upper spandrel bands sloping down southward) stepping UP at Column G06 (Y = +11.0 m) into 6-band Bay W06 + rooftop ramp bulkhead",
+        "Mid-West Glazed Elevator/Stair Tower (+23.78 m, glowing North return & West face)"
+      ],
+      "visibility_limits": "Blue-hour twilight shifts precast concrete color cool grey-taupe (use VP01 & VP02 for neutral daylight color calibration)."
+    },
+    {
+      "view_id": "VP04",
+      "source_id": "S04",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s04_slideshare_s03_west_grant_views.jpg",
+      "type": "ground_photograph_dusk_street_perspective",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [-26.0, -28.0, 1.7],
+      "view_direction_bearing_deg": 10,
+      "distance_m": 32.0,
+      "perspective": "eye_level_west_south_west_looking_north_along_grant_st",
+      "faces_visible": [
+        "Mid-West Glazed Elevator/Stair Tower (v15-v17, +23.78 m): South glass return, West smoked-bronze shaft with 7 lit landings + ground lobby door, and flanking precast piers",
+        "Bay W08 ground/lower-level vehicular ramp portal & yellow bollards immediately south of Mid-West Tower",
+        "West S. Grant Street Bays W01-W10 and proud exterior precast columns"
+      ],
+      "visibility_limits": "Right inset of composite slide; warm high-pressure sodium streetlamps cast amber glare on lower spandrels."
+    },
+    {
+      "view_id": "VP05",
+      "source_id": "S04",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s04_slideshare_s03_west_grant_views.jpg",
+      "type": "ground_photograph_daylight_sidewalk_perspective",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [-20.5, 54.0, 1.6],
+      "view_direction_bearing_deg": 172,
+      "distance_m": 18.0,
+      "perspective": "near_sidewalk_looking_south_along_west_facade",
+      "faces_visible": [
+        "West S. Grant Street Bay W01 ground portal jamb & lintel, proud column tops extending slightly above roof parapet, and Mid-West Glazed Tower North return"
+      ],
+      "visibility_limits": "Left inset of composite slide; leaf-on sidewalk trees obscure lower spandrels of Bays W02-W05 (resolved by VP03 & VP11)."
+    },
+    {
+      "view_id": "VP06",
+      "source_id": "S05",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s05_slideshare_s10_west_mid_oblique.jpg",
+      "type": "ground_photograph_upward_oblique",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [-25.0, -34.0, 1.7],
+      "view_direction_bearing_deg": 14,
+      "distance_m": 34.0,
+      "perspective": "near_upward_oblique_west_central_bays",
+      "faces_visible": [
+        "West Bays W07-W11 spandrel recess depth behind proud exterior pilasters, double-tee soffit planes through open slots, & Mid-West Glazed Tower"
+      ],
+      "visibility_limits": "Dusk handheld motion blur at street level; used for spandrel/pilaster relief and soffit visibility."
+    },
+    {
+      "view_id": "VP07",
+      "source_id": "S06",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s06_slideshare_s05_roof_deck_north.jpg",
+      "type": "rooftop_eye_level_photograph",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [-9.0, -18.0, 21.7],
+      "view_direction_bearing_deg": 15,
+      "distance_m": 30.0,
+      "perspective": "rooftop_deck_looking_north_northeast",
+      "faces_visible": [
+        "Open-air Top Roof Deck (Deck 8) bare concrete surface, white stall stripes, longitudinal black expansion joint, ~1.10 m central concrete ramp divider wall, paired white steel pipe bollards, and tapered dark-bronze central light pole"
+      ],
+      "visibility_limits": "Shows northern/central roof deck looking toward Rawls & Krannert; southern roof half covered by VP10 & VP11."
+    },
+    {
+      "view_id": "VP08",
+      "source_id": "S07",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s07_slideshare_s13_roof_parapet_bollards.jpg",
+      "type": "rooftop_closeup_photograph",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [10.0, 25.0, 21.4],
+      "view_direction_bearing_deg": 345,
+      "distance_m": 14.0,
+      "perspective": "rooftop_closeup_ramp_guardwall_coping_and_bollards",
+      "faces_visible": [
+        "Stepped pale-precast cap blocks on the ~1.08 m central ramp pit guardwall, paired white steel pipe bollards, regulatory post, and North parapet interior face"
+      ],
+      "visibility_limits": "Tight framing on northern ramp wall and parapet."
+    },
+    {
+      "view_id": "VP09",
+      "source_id": "S08",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s08_slideshare_s04_interior_decks_backdrop.jpg",
+      "type": "interior_deck_backdrop_photograph",
+      "capture_date": "ca. 2010",
+      "camera_position_local_m": [-6.0, 10.0, 11.6],
+      "view_direction_bearing_deg": 110,
+      "distance_m": 12.0,
+      "perspective": "interior_clear_span_double_tee_deck_looking_toward_east_slots",
+      "faces_visible": [
+        "Precast prestressed double-tee ceiling ribs, deep inverted-T center spine girders, central columns, amber luminaires, and bare concrete decks visible through open exterior spandrel slots"
+      ],
+      "visibility_limits": "Interior perspective; used strictly to ensure accurate through-slot structural ceilings/girders in exterior_only mode."
+    },
+    {
+      "view_id": "VP10",
+      "source_id": "S09",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s09_earchives_debris1995_portal_gate.jpg",
+      "type": "archival_ground_closeup_photograph_bw",
+      "capture_date": "1994-1995",
+      "camera_position_local_m": [-8.0, -61.0, 1.5],
+      "view_direction_bearing_deg": 5,
+      "distance_m": 4.0,
+      "perspective": "ground_closeup_vehicular_portal_jamb_and_gate",
+      "faces_visible": [
+        "Textured concrete vehicular portal pier, metal regulatory sign, automated barrier gate housing, and gate arm"
+      ],
+      "visibility_limits": "Monochrome 1995 close-up; portal gate equipment modernized to LPR/ParkMobile/card kiosks in later operations, while concrete portal piers remain."
+    },
+    {
+      "view_id": "VP11",
+      "source_id": "S10",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s10_esri_2023_z20_ortho_clean.jpg",
+      "type": "aerial_orthophoto_leaf_off_3in",
+      "capture_date": "2023-02-11",
+      "camera_position_local_m": [-15.0, -25.0, 1500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 1500.0,
+      "perspective": "nadir_orthophoto_slight_southwest_lean",
+      "faces_visible": [
+        "Complete Deck 8 stall striping (4 rows), central ramp divider walls & crossover gaps, 8 central spine light poles, NW/Mid-W/SW tower roofs, South W. Wood St ENTER/EXIT lanes & exit kiosk, and West S. Grant St Bay W01 & Bay W08 aprons"
+      ],
+      "visibility_limits": "Near-nadir angle; North service drive lies in winter shadow (resolved by VP02, VP03, & VP13)."
+    },
+    {
+      "view_id": "VP12",
+      "source_id": "S11",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s11_igio_multi_epoch_2005_2013_2018_2023.jpg",
+      "type": "aerial_orthophoto_opposing_east_and_west_leans",
+      "capture_date": "2005, 2013, 2018, 2023",
+      "camera_position_local_m": [240.0, 0.0, 1500.0],
+      "view_direction_bearing_deg": 270,
+      "distance_m": 1520.0,
+      "perspective": "opposing_off_nadir_east_2005_and_west_2013_aerial_obliques",
+      "faces_visible": [
+        "Full 115.0 m East elevation (all 13 bays G01-G14, 6-band north/center section & 5-band south section stepping at G09 = -11.0 m)",
+        "Full 115.1 m West elevation (all 13 bays G01-G14, 5-band north section & 6-band center/south section stepping at G06 = +11.0 m)"
+      ],
+      "visibility_limits": "10 cm/px aerial oblique resolves all 14 column lines, all spandrel tiers, and ramp steps, though not small ground-level pedestrian door hardware on East Lot 15."
+    },
+    {
+      "view_id": "VP13",
+      "source_id": "S13",
+      "file": "audit/massing_wood_street_garage_pgw_2fa056e/second_pass/sources/s13_lidar_2018_3dep_dsm_and_sections.jpg",
+      "type": "airborne_lidar_dsm_and_elevation_sections",
+      "capture_date": "2018-04-20",
+      "camera_position_local_m": [0.0, 0.0, 500.0],
+      "view_direction_bearing_deg": 0,
+      "distance_m": 500.0,
+      "perspective": "orthographic_plan_and_longitudinal_transverse_sections",
+      "faces_visible": [
+        "All 18 GIS vertices, 3.3%-sloped West & East roof decks, 7 oblique laser spandrel tiers (exact 3.048 m = 10.0 ft spacing), 3 tower roofs (+22.34, +23.78, +27.83 m), 8 light poles, and N/S/E/W ground grades"
+      ],
+      "visibility_limits": "QL2 point density (~8-12 pts/m2) resolves horizontal/sloped deck, parapet, and tower elevations to +/-0.05 m."
+    }
+  ],
+  "missing_viewpoint_summary": "No public non-gated eye-level ground photograph taken from inside private East surface parking Lot 15 or directly inside the narrow 12.6 m North service alley behind Rawls Hall was found on Purdue archives, Wikimedia Commons, Flickr, or SlideShare (KartaView API failed SSL hostname verification). However, the entire 115.0 m East elevation (all 14 columns G01-G14, all spandrel bands, and the G09 = -11.0 m ramp step) is directly resolved by the 2005 IGIO east-leaning orthophoto (VP12 / S11-S12) and oblique 2018 3DEP LiDAR spandrel returns (VP13 / S13), while the North elevation's NW Core and western spandrel bay are directly resolved in high-res ground photos VP02/VP03 (S02-S03) and its eastern bay is constrained by 2023 3-inch orthophoto + LiDAR (VP11, VP13). Minor ground-level service/door details along East Lot 15 and the eastern half of the North alley are explicitly logged in the Gap Register."
+}
