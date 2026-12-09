@@ -71,19 +71,21 @@
     {
       "ref": "P3_commons_se_east_pano_2016",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_flytower_connector_crop.jpg",
+      "niches_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_se_niches_and_boxc_crop.jpg",
       "camera_xy": [
-        114.0,
-        -581.0
+        114.6,
+        -575.15
       ],
       "eye_z": 1.65,
       "heading_deg": 325.0,
-      "focal": "iPhone 6s cylindrical panorama (full sweep 290-345 deg; crop centered ~325 deg toward SE wall, fly tower & E stair tower)",
+      "focal": "iPhone 6s cylindrical panorama (7376x3786; fitted f_horiz = 2038.3 px/rad, f_vert = 2183.6 px/rad, ~3.8 deg handheld roll across 290-345 deg sweep)",
       "faces": [
-        "SE slanted theatre wall (3 blind niches with pale jambs & dark lintels)",
+        "SE slanted theatre wall (3 blind niches at s = 7.12 / 12.00 / 17.17 m, 2.87 m outer W, z = 3.03..10.08 m, 9.55..9.85 m dark projecting lintels)",
+        "SE theatre-house Box C (13.92 m, off-white horizontal-ribbed metal panels)",
+        "16.30 m light-buff Main Spine orthogonal SE corner (u = 87.55) running underneath Fly Tower",
+        "White horizontal-ribbed Fly Tower (z = 16.30..24.46 m, S & E faces)",
         "East 6x9 glass stair tower",
-        "Tan 3-story spine collar",
-        "White ribbed fly tower (S & E faces)",
-        "South facade oblique + E3 entry canopy"
+        "South facade oblique + E3 entry canopy & steps"
       ]
     },
     {
@@ -142,6 +144,34 @@
       "focal": "~35 mm full-frame (800x595)",
       "faces": [
         "SW end of South facade: 3 canopied 2-story bays W1, W2, W3"
+      ]
+    },
+    {
+      "ref": "LPS_2006_01_south_plaza_unobstructed",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_south_plaza_unobstructed.jpg",
+      "camera_xy": [
+        49.0,
+        -589.5
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 8.0,
+      "focal": "~35 mm full-frame equiv (864x648, Spring 2006 pre-canopy-tree view)",
+      "faces": [
+        "South curved plaza facade frontal unobstructed: Bay 1 vestibule, Bays 2-6 full mullion grids & door headers (Bays 3 & 5), stepped silver coping, original 2006 'AND' lettering"
+      ]
+    },
+    {
+      "ref": "LPS_2006_02_west_bays_oblique",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_west_bays_oblique.jpg",
+      "camera_xy": [
+        67.5,
+        -581.5
+      ],
+      "eye_z": 1.65,
+      "heading_deg": 282.0,
+      "focal": "~28 mm full-frame equiv (864x648, Spring 2006 pre-canopy-tree view)",
+      "faces": [
+        "South plaza looking WNW across diamond pavers: unobstructed view of W1, W2, W3 canopies & lower storefront glazing, plus Bay 1 silver aluminum vestibule front & E cheek"
       ]
     },
     {

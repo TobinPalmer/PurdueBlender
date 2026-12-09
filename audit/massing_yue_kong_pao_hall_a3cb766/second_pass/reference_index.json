@@ -1,7 +1,7 @@
 {
   "building_id": "massing_yue_kong_pao_hall_a3cb766",
   "name": "Yue-Kong Pao Hall of Visual and Performing Arts (PAO)",
-  "generated": "2026-12-07",
+  "generated": "2026-12-09",
   "mode": "exterior_only",
   "frames": {
     "campus_xy": "metres, +X east, +Y north; project conversion X=(lon+86.9137)*111412.84*cos(40.4274 deg), Y=(lat-40.4274)*111040.0; massing asset retains campus world coordinates directly (placement_origin_xy_m = null / identity).",
@@ -88,15 +88,17 @@
       "retrieved": "2026-10-30 (cropped/downscaled 2026-12-07)",
       "captured": "2016-11-16 09:52:46",
       "faces_or_spaces": [
-        "SE slanted theatre wall (x=98.9..104.0, y=-569.7..-545.5): 3 tall blind-brick recessed niches with pale precast jambs and dark steel/louver lintels",
+        "SE slanted theatre wall (x=98.9..104.0, y=-569.7..-545.5): 3 tall blind-brick recessed niches at s=7.12/12.00/17.17 m (2.87 m outer W, z=3.03..10.08 m) with 0.42 m pale precast jambs, 9.55..9.85 m projecting dark steel lintels, and 5-strip recessed brick",
+        "SE theatre-house Box C (z=12.53..13.92 m): off-white horizontal-ribbed metal panels matching Fly Tower",
         "East 4-story glass curtain-wall stair tower (x=102.5..108.0, y=-544.4..-533.7)",
-        "Nancy T. Hansen Theatre white horizontal-ribbed fly tower (x=74.5..101.2, z=17.5..24.46 m) and tan 3-story spine collar below",
-        "South curved facade + East canopied entry E3 (x~91.5..95.2)"
+        "Nancy T. Hansen Theatre off-white horizontal-ribbed fly tower (z=16.30..24.46 m) sitting directly atop the 16.30 m light-buff Main 3-Story Spine (orthogonal SE corner at u=87.55; no separate 17.5 m collar)",
+        "South curved facade + East canopied entry E3 & concrete steps (E1 & E2 flush fixed glass without canopies)"
       ],
-      "viewpoint": "Southeast lawn near Wood & Sheetz Streets approx campus XY (114.0, -581.0), eye_z ~1.65 m, cylindrical panorama sweeping WNW (290 deg) to NNW (345 deg), center heading ~318 deg.",
-      "evidence_type": "measured (SE niche count, fly-tower & east stair-tower cladding and mullion grid)",
+      "viewpoint": "Southeast lawn near Wood & Sheetz Streets fitted campus XY (114.60, -575.15), eye_z ~1.65 m, cylindrical panorama (7376x3786, f_horiz=2038.3 px/rad, f_vert=2183.6 px/rad) sweeping WNW (290 deg) to NNW (345 deg).",
+      "evidence_type": "measured (SE niche s/z/width schedule, Box C & Fly Tower ribbed cladding, Main Spine u=87.55 SE setback, and E2/E3 entry condition)",
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_commons_se_east_panorama_2016.jpg",
       "detail_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_flytower_connector_crop.jpg",
+      "niches_and_boxc_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_se_niches_and_boxc_crop.jpg",
       "east_entry_crop_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/p3_east_entry_e3_crop.jpg",
       "dossier_path": "research/second_pass/buildings/massing_yue_kong_pao_hall_a3cb766/sources/commons_pao_panorama_2016.jpg",
       "sha256": "7ec346af14eb40ecc8adbef58483f0ac06675ad46153b0c4673063aff19e7ad7"
@@ -245,6 +247,7 @@
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p05_site_plan.jpg",
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p06_lower_plan.jpg",
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p08_level1_plan.jpg",
+        "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p09_scenery_lab_clerestory.jpg",
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p10_level2_plan.jpg",
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p12_level3_plan.jpg",
         "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_facilities_p13_level4_roof_plan.jpg",
@@ -322,6 +325,42 @@
       "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_sylvan_plaza_2026.jpg",
       "map_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/purdue_campus_visit_map.jpg",
       "sha256": "08144272d629c78f3bad4531699fd0d5752dd148856b4bb2131c3fbfdb40eba6"
+    },
+    {
+      "id": "LPS_2006_01_south_plaza_unobstructed",
+      "provider": "LPS Pavement Company / J.R. Kelly Company Portfolio",
+      "url": "http://www.lpspavement.com/images/projects/purdue01-lg.jpg",
+      "page_url": "http://www.lpspavement.com/projects/purdue.htm",
+      "author": "LPS Pavement Company",
+      "license": "Public contractor portfolio reference snapshot",
+      "retrieved": "2026-12-09",
+      "captured": "Spring 2006",
+      "faces_or_spaces": [
+        "Unobstructed 2006 pre-canopy-tree view of South curved plaza facade: Bay 1 silver vestibule, Bays 2-6 full mullion grids, opaque silver door-head panels in Bays 3 & 5 vs vision glass in Bays 2/4/6, stepped silver coping, and original 2006 uppercase 'AND' sign (later changed to lowercase 'and' by 2015)"
+      ],
+      "viewpoint": "South edge of Pao Hall Plaza approx campus XY (49.0, -589.5), eye_z ~1.65 m, looking NNE (heading ~8 deg).",
+      "evidence_type": "measured (tall-bay door-header vs fixed-bay mullion detail & historical sign reconciliation)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_south_plaza_unobstructed.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\pass2_web\\lps_purdue01-lg.jpg",
+      "sha256": "cdaf5bb294990f3b94731cb0e792ede99df4ac3e1c2da9d891e960b69a79918b"
+    },
+    {
+      "id": "LPS_2006_02_west_bays_oblique",
+      "provider": "LPS Pavement Company / J.R. Kelly Company Portfolio",
+      "url": "http://www.lpspavement.com/images/projects/purdue02-lg.jpg",
+      "page_url": "http://www.lpspavement.com/projects/purdue.htm",
+      "author": "LPS Pavement Company",
+      "license": "Public contractor portfolio reference snapshot",
+      "retrieved": "2026-12-09",
+      "captured": "Spring 2006",
+      "faces_or_spaces": [
+        "Unobstructed 2006 pre-canopy-tree view looking WNW across Pao Hall Plaza toward West 2-story bays W1, W2, W3 (all 3 projecting silver canopies, fixed glass in W1-W2, single door in W3) and Bay 1 silver aluminum vestibule"
+      ],
+      "viewpoint": "East-central diamond plaza approx campus XY (67.5, -581.5), eye_z ~1.65 m, looking WNW (heading ~282 deg).",
+      "evidence_type": "measured (committable public proof of W1-W3 canopies, bases, and Bay 1 vestibule cheek)",
+      "local_path": "audit/massing_yue_kong_pao_hall_a3cb766/second_pass/sources/lps_2006_west_bays_oblique.jpg",
+      "full_size_cache": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\massing_yue_kong_pao_hall_a3cb766\\refs\\pass2_web\\lps_purdue02-lg.jpg",
+      "sha256": "a55458738ba94efe888b8a13d1a22cd013f0e09c479a1004a1ac7d0519e37493"
     }
   ]
 }
