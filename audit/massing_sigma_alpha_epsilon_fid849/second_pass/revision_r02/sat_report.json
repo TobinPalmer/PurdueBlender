@@ -1,0 +1,19 @@
+{
+ "triangles_checked": 302218,
+ "large_triangles": 494,
+ "elapsed_sec": 11.86,
+ "counts": {
+  "diff_mat_4mm": 0,
+  "diff_mat_6mm": 0,
+  "cross_obj_same_mat_4mm": 0,
+  "cross_obj_same_mat_6mm": 0,
+  "same_obj_same_mat_4mm": 0,
+  "same_obj_same_mat_6mm": 0
+ },
+ "samples": {
+  "diff_mat_6mm": [],
+  "cross_obj_same_mat_6mm": [],
+  "same_obj_same_mat_6mm": []
+ },
+ "grouped": []
+}
