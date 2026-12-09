@@ -1,0 +1,9 @@
+# Execution Plan — Rank 227: Provenance Apartments 005 (`massing_provenance_apartments_005_960f6b0`)
+
+1. **Phase 1 (Complete):** Inspected baseline `.blend` + `modular/manifest.json` (`kind = massing`, 32-vertex Purdue GIS FID 506 world ring, `X=[-1573.27, -1523.54]`, `Y=[-466.85, -447.57]`, `Z=[0, 11.40]`), archived 31 SHA-256 primary sources (2025 6-inch Indiana ortho + overlay, Esri z19/z20, Studio M exterior photos `studio_m_photo_1/2/poi26`, 18 official `provenanceapartments.com` interior photos `prov_web_01..18`, county plan C1.4 crop), wrote research dossier, and push Phase 1 checkpoint via `@committer`.
+2. **Phase 2 (Modular Textures & Builder `<=420` lines/file):**
+   - `generate_p05_textures.py`: 18+ 2×-supersampled TrueType RGBA textures (buff/greige brick + bump, charcoal accent brick + bump, cedar horizontal siding + bump, charcoal architectural roof shingles + bump, smoked-grey wood plank, matte white/oak cabinetry/tile, Provenance gold-sunburst charcoal monument sign, West lobby directory, 3 unique pastel/Purdue framed art canvases, Smart TV UI, illuminated EXIT sign, orange/teal/green striped shower curtain!).
+   - `scripts/p05_core.py`, `scripts/p05_mesh.py`, `scripts/p05_exterior.py`, `scripts/p05_interior_l1.py`, `scripts/p05_interior_upper.py`, `modular/buildings/build_massing_provenance_apartments_005_960f6b0_second_pass.py`.
+3. **Phase 3 (Strict Fresh-Open Audit + 25 Post-Save Cycles Renders + Visual Self-Audit):**
+   - Verify `PASS_ALL = true` (`0/0` SAT, `0` blocked glazing outward & inward, `100%` invisible lights, `100%` packed RGBA images).
+   - Render `ext_01..10`, `int_01..12`, `plan_01..03` strictly post-save with `--threads 4`, self-inspect all 25 views, polish any micro-defects before submission, and submit `r01` to `@committer` + `@verifier-3`.
