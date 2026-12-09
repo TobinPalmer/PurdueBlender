@@ -1,8 +1,8 @@
 {
   "building_id": "massing_house_301840870_c45a5f4",
   "building_name": "Alpha Tau Omega Fraternity House (Maltese Manor, Indiana Gamma Omicron Chapter, SOATO), 314 N. Russell Street, West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated": "2026-12-09",
   "frame": "Purdue campus world metres (massing asset, placement_transform: identity; root at [0,0,0]): +X east, +Y north, +Z up, geographic origin (-86.9137, 40.4274); X = (lon + 86.9137) * 111412.84 * cos(radians(40.4274)), Y = (lat - 40.4274) * 111040.0; z = 0.00 m at surrounding sidewalk/lawn grade (624.210 ftUS = 190.260 m NAVD88). GIS FID 785 campus bounds: X [-436.873, -413.695] m, Y [46.099, 83.938] m (building axes rotated +1.39 deg CCW, az 358.61 deg).",
   "sources": [
     {
@@ -308,6 +308,148 @@
       ],
       "viewpoint": {"pos_campus_m": [-475.0, 57.0, 27.0], "heading_deg": 80, "note": "Orthographic review renders from build_massing_house_301840870_c45a5f4.py"},
       "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/BASELINE-R0_renders_and_defects_1560.jpg"
+    },
+    {
+      "id": "NPS-2000-P06-P14",
+      "aliases": ["NPS-2000-P06", "NPS-2000-P14"],
+      "title": "National Register Photos #6 (2000-04-17) & #14 (2000-11-17) — Entry Foyer Random-Polygon Natural-Edge Limestone Floor & Doorways",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker (ATO Gamma Omicron)",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17 (Photo #6) and 2000-11-17 (Photo #14)",
+      "retrieved": "2026-10-26 (native 765x533 & 1074x1517 JPX streams staged 2026-12-09)",
+      "native_px": [1074, 1517],
+      "stored_px": [1560, 1080],
+      "bytes": 332677,
+      "sha256": "908350e496910c9c250e99ccb878bcce16989cdfaf3cdc2ddda6591ece9a01c3",
+      "faces": [
+        "F1 Entry Foyer (X = -436.7..-428.0 m, Y = 63.95..68.75 m, z = +1.12 m): original natural-edge irregular polygonal Indiana limestone flagstone floor, recessed dark-grey mortar joints, dark-oak baseboards & recessed-panel door frames, and base treads of Main Oak Staircase"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.8, 66.2, 2.55], "heading_deg": 88.6, "pitch_deg": -28.0, "note": "Interior Foyer looking East toward Main Oak Staircase (#6) and along East Foyer passage (#14)"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P06-P14_foyer_limestone_floor_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/nps_historic_photos.pdf"
+    },
+    {
+      "id": "NPS-2000-P07-P15",
+      "aliases": ["NPS-2000-P07", "NPS-2000-P15"],
+      "title": "National Register Photos #15 (2000-11-17) & #7 (2000-04-17) — Main Oak Staircase, Polygonal Gothic Pier Newel & North Oak Archway",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17 (Photo #7) and 2000-11-17 (Photo #15)",
+      "retrieved": "2026-10-26 (native 542x769, 172x499 & 542x763 JPX streams staged 2026-12-09)",
+      "native_px": [542, 769],
+      "stored_px": [1560, 1060],
+      "bytes": 236804,
+      "sha256": "3e9be5ec783eeaedf62799e17dcc2c7988f51b4b35de0d26fb02337ffbdfd603",
+      "faces": [
+        "F1-F2 Main Oak Staircase (X = -432.6..-428.2 m, Y = 64.0..68.6 m): floor-to-ceiling octagonal/polygonal Gothic oak column newel, turned Jacobean oak balusters (1:1 detail), molded oak rail, intermediate landing & wall-hung fraternity paddles (#15)",
+        "F1 North Foyer Gothic-pointed oak doorway/archway looking North into Formal Living Room, oak-encased structural post-and-beam framing, and North 4th St window (#7)"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.2, 65.8, 2.45], "heading_deg": 75.0, "pitch_deg": 12.0, "note": "Interior Foyer looking East at Main Staircase (#15) and North at Living Room portal (#7)"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P07-P15_staircase_and_oak_archway_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/nps_historic_photos.pdf"
+    },
+    {
+      "id": "NPS-2000-P08-P13",
+      "aliases": ["NPS-2000-P08", "NPS-2000-P13"],
+      "title": "National Register Photos #8 (2000-04-17) & #13 (2000-11-17) — North Formal Living Room, Oak Post-and-Beam Ceiling & Tudor Limestone Inglenook",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17 (Photo #8) and 2000-11-17 (Photo #13)",
+      "retrieved": "2026-10-26 (native 773x540 & 915x736 JPX streams staged 2026-12-09)",
+      "native_px": [915, 736],
+      "stored_px": [1560, 1020],
+      "bytes": 294920,
+      "sha256": "eba5fc4bc2035b51923453e4b22a3768d4c30332bb48b5f0e7f9d722a84b78f3",
+      "faces": [
+        "F1 South-wall Tudor Inglenook (X = -429.7..-425.4 m, Y = 68.05..69.55 m, backed by CH-2 at -427.55, 67.55): twin square recessed-panel dark-oak columns, smooth ashlar Indiana limestone Tudor 4-centered arch fireplace, gold sconces, and natural-edge limestone hearth floor (#8)",
+        "F1 Full-depth North Formal Living / Gathering Room looking East (X = -435.25..-420.15 m, Y = 68.8..83.8 m): coffered oak-cased ceiling beams, 2 F-E1 rear multi-light windows (Y = 70.6, 73.6 m) with dark valances, gold sconces, club furniture, and Inglenook West oak column on right (#13)"
+      ],
+      "viewpoint": {"pos_campus_m": [-433.2, 74.0, 2.65], "heading_deg": 92.0, "pitch_deg": -2.0, "note": "Interior Formal Living Room facing South at CH-2 Inglenook (#8) and East toward F-E1 rear windows (#13)"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P08-P13_living_room_and_inglenook_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/nps_historic_photos.pdf"
+    },
+    {
+      "id": "NPS-2000-P09-P16",
+      "aliases": ["NPS-2000-P09", "NPS-2000-P16"],
+      "title": "National Register Photos #9 (2000-04-17) & #16 (2000-11-17) — East Billiards Room Gothic Oak Case & Basement 'Bum Room' Limestone Fireplace",
+      "url": "https://npgallery.nps.gov/GetAsset/bf9b5e1a-7202-4a32-81d7-1db2923d8731",
+      "provider": "National Park Service — National Register of Historic Places (#02000197)",
+      "author": "Chad M. Rinker",
+      "license": "U.S. National Register public archive record",
+      "captured": "2000-04-17 (Photo #9) and 2000-11-17 (Photo #16)",
+      "retrieved": "2026-10-26 (native 537x759 & 543x764 JPX streams staged 2026-12-09; Photo #16 rotated 90 deg CW upright)",
+      "native_px": [537, 759],
+      "stored_px": [1560, 1020],
+      "bytes": 232154,
+      "sha256": "29c550adbf1f560eb2de295a6290be61e035f45d10cf5a55980e48ab4217dbdc",
+      "faces": [
+        "F1 East Billiards Room (X = -428.0..-420.35 m, Y = 59.5..68.75 m, behind Main Staircase): one of twin original floor-to-ceiling built-in dark-oak display cases with Gothic-pointed upper glazed doors, wall cue rack, and F-E1 window blinds (#9)",
+        "Basement 'Bum Room' Lounge (z ~ -2.60 m, documented & omitted < 0.00 m per sp_render rule): smooth-cut ashlar Indiana limestone fireplace under CH-2 (-427.55, 67.55) and 1960s vertical knotty-pine wall paneling (#16)"
+      ],
+      "viewpoint": {"pos_campus_m": [-424.5, 64.2, 2.50], "heading_deg": 88.6, "pitch_deg": 0.0, "note": "Interior Billiards Room facing East toward Gothic oak display case (#9); Basement 'Bum Room' facing CH-2 fireplace (#16)"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/NPS-2000-P09-P16_billiards_cases_and_bum_room_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/prior_audit/sources/nps_historic_photos.pdf"
+    },
+    {
+      "id": "PALM-1920-V40",
+      "title": "The Palm of Alpha Tau Omega, Vol. 40 No. 4 (Dec. 1920, pp. 291-293) & Vol. 49 (May/Oct. 1929) — Builder A. V. Stackhouse's Room Program & 1929 Remodeling",
+      "url": "https://archive.org/details/palmofalphatauom4019alph/page/291/mode/2up",
+      "secondary_url": "https://archive.org/details/palmofalphatauom4919alph/page/290/mode/2up",
+      "provider": "Internet Archive / Alpha Tau Omega Fraternity (University of Illinois Library digitization)",
+      "author": "Allan V. Stackhouse '13 (Master Builder), G. A. Ross '16, E. M. Gardner, and C. K. Huxtable",
+      "license": "Public domain (published pre-1930 in the United States)",
+      "captured": "December 1920 (Vol. 40 No. 4) and May/October 1929 (Vol. 49 Nos. 2-3)",
+      "retrieved": "2026-12-09",
+      "stored_px": [1560, 1080],
+      "bytes": 525964,
+      "sha256": "d09cc34e41cdced7cb50121b47e02921f6861bdd86bf899105615eb7223651cf",
+      "faces": [
+        "Documents exact 1920 50x50 ft (15.24x15.24 m = FID 785 V01-V02-V04-V05) wood-frame core, 5-room basement (Chapter Hall, Commissary, Storage, Coal, Boiler), F1 23x31 ft living room + 23x27 ft 5-table dining room + card room + kitchen/pantry, 8 F2 4-man study rooms + bath, and 3 F3 study rooms + 20-bunk cold-air dorm (41 men), plus the April-Dec. 1929 Collegiate Gothic brick/limestone remodeling and southward enlargement"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0, "note": "Primary archival text and 1920 house photograph"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/PALM-1920-V40_stackhouse_original_plan_program_1560.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/palm_1920/palm_v40_leaf_0323.jpg"
+    },
+    {
+      "id": "COMMONS-2009-GLAZING",
+      "title": "Through-Glazing Interior Visibility Calibration — 3x Shadow-Lifted Crops from Wikimedia Commons 2816x2112 Overcast Elevation",
+      "url": "https://commons.wikimedia.org/wiki/File:Alpha_Tau_Omega_Fraternity_House,_West_Lafayette.jpg",
+      "provider": "Wikimedia Commons (through-glazing detail crops)",
+      "author": "User:Nyttend",
+      "license": "Public domain (PD-self)",
+      "captured": "2009-11-06",
+      "retrieved": "2026-12-09",
+      "native_px": [2816, 2112],
+      "stored_px": [1600, 1080],
+      "bytes": 397150,
+      "sha256": "353b5b36c8b729084e02a29661483dc6f151f461690e0c8f6d7d8496380d6e22",
+      "faces": [
+        "Verifies exterior through-glazing appearance across Bays 1-4 F1 Living Room (pale sheer transom headers & dark oak interior), Bay 5 Tower F2 Study Room (cream plaster walls & desk silhouette), Bay 6 F1 door & Bays 7-9 F1 1963 Dining Room (off-white vertical blinds/curtains behind lower sashes, clear dark transoms), and F2/F3 dormers (zero window-slab intersections)"
+      ],
+      "viewpoint": {"pos_campus_m": [-462.5, 65.6, 1.68], "heading_deg": 88.6, "pitch_deg": 9.2, "note": "Derived from single COMMONS-2009 camera position; not counted as an extra exterior viewpoint"},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/COMMONS-2009_glazing_interior_visibility_1600.jpg",
+      "cache_original": "cache/massing_house_301840870_c45a5f4/refs/photos/commons_ato_west_lafayette_full.jpg"
+    },
+    {
+      "id": "INT-ZONING-PLANS",
+      "title": "Calibrated Campus World-Metre Interior Floor Zoning (F1, F2, F3) & Glazing-Clearance Cross-Section Diagram (FID 785)",
+      "url": "https://npgallery.nps.gov/GetAsset/cc869c53-05ea-4ad1-8495-b156bc7fb81b/",
+      "provider": "Synthesized from Purdue GIS FID 785, LIDAR-2018, NRHP #02000197, NPS-2000-P06..P16, and PALM-1920-V40",
+      "retrieved": "2026-12-09",
+      "stored_px": [1600, 1160],
+      "bytes": 258715,
+      "sha256": "ef3d4a12e8e4bd399d4e8296086183000617989a2b7a2bc52cdd50fa234c58eb",
+      "faces": [
+        "Maps calibrated F1 (+1.12 m / +0.15 m kitchen), F2 (+4.35 m), and F3 (+7.20 m) room-use zones to exact FID 785 vertices and CH-1..CH-3 chimneys, and proves zero slab-window conflicts and z >= 0.00 m sp_render compliance"
+      ],
+      "viewpoint": {"pos_campus_m": null, "heading_deg": 0},
+      "local_path": "audit/massing_house_301840870_c45a5f4/second_pass/sources/ATO-INTERIOR-PLANS_calibrated_level_zoning_1600.jpg"
     }
   ]
 }

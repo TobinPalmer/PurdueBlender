@@ -1,13 +1,13 @@
 # Alpha Tau Omega (`massing_house_301840870_c45a5f4`) — Second-Pass Exterior Research Dossier
 
 - **Queue rank:** 104 · **Stable asset ID:** `massing_house_301840870_c45a5f4` · **Second-pass owner:** Rossen
-- **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6; `SESSION_2026-12-08.md` §C)
+- **Mode:** Exterior + Interior (`AGENT.md` 10/10 exterior & interior target; `interior_layout.md` added 2026-12-09)
 - **Official identity:** Alpha Tau Omega Fraternity House (*Maltese Manor*, Indiana Gamma Omicron Chapter; `BUILDING_N = "Alpha Tau Omega"`, `BLDG_ABBR = "SOATO"`, Purdue GIS `FID 785`, OpenStreetMap `way/301840870`, National Register of Historic Places `#02000197` listed 2002-03-20, Tippecanoe County Parcel `79-07-19-127-023.000-026` / Alt ID `164-01800-0300`)
 - **Street address & block context:** **314 N. Russell Street, West Lafayette, IN 47906** — SE corner of N. Russell Street (West) and 4th Street (North), set ~`15 m` (`50 ft`) East of Russell Street
 - **Architect & builder:** Designed 1916 / built summer 1920 by **Robert Frost Daggett** (École des Beaux-Arts; designer of Purdue Agricultural Hall & Butler Jordan Hall) and **Allan V. Stackhouse** (`NRHP-02000197` §8 pp. 6–8)
 - **Target reference condition:** Complete standing historic Alpha Tau Omega chapter house (`1920 Daggett Tudor Revival Manor + 1940s East 1-story Kitchen Wing + 1963 South 2.5-story Addition`) in its **2009–2023 post-reroofing exterior state**, directly verified across `COMMONS-2009` (`2816 × 2112 px` color), `BIL-2023`, `LIDAR-2018`, and `IND-ORT-2012-2023` (`prior to the post-2023 "Revive 314" apartment redevelopment; see §1.3`)
-- **Research date:** 2026-12-08 · **Phase:** Research only (no `.blend` asset, builder script, or shared file modified)
-- **Companion files:** [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../../audit/massing_house_301840870_c45a5f4/second_pass/reference_index.json`](../../../../audit/massing_house_301840870_c45a5f4/second_pass/reference_index.json) · First-pass audit (`origin/master`): `audit/alpha_tau_omega/`
+- **Research date:** 2026-12-08 (exterior) · 2026-12-09 (interior) · **Phase:** Research only (no `.blend` asset, builder script, or shared file modified)
+- **Companion files:** [`interior_layout.md`](interior_layout.md) · [`coverage_matrix.md`](coverage_matrix.md) · [`viewpoint_log.json`](viewpoint_log.json) · [`discrepancy_checklist.md`](discrepancy_checklist.md) · [`research_report.md`](research_report.md) · [`../../../../audit/massing_house_301840870_c45a5f4/second_pass/reference_index.json`](../../../../audit/massing_house_301840870_c45a5f4/second_pass/reference_index.json) · First-pass audit (`origin/master`): `audit/alpha_tau_omega/`
 
 ---
 
@@ -137,12 +137,12 @@ Diffuse overcast `sRGB` medians sampled directly from `COMMONS-2009` (`2816 × 2
 
 ---
 
-## 7. Exterior-Only Interior Evidence & Glazing Support (`AGENT_BRIEF.md` §1.6)
+## 7. Interior Evidence, Signature Spaces & Glazing Alignment (`interior_layout.md`)
 
-- **Interior modeling is out of scope** (`mode: exterior_only`). Existing interior status and evidence are recorded below per `AGENT_BRIEF.md` §1.6:
-  - **Current First-Pass Asset (`SHA 99c798326ed7...`) Interior Status:** **`partial`** (`schematic vignette`) — `38` of the `126` objects (`ato_interior_schematic.png`) depict schematic floor plates (`z = 0.20, 3.45, 6.65 m`), foyer limestone floor, oak stair/newel, living-room Tudor fireplace, billiards table + 2 oak display cases, dining table, and 6 floating `FONT` text labels (`one protruding outside the South wall at Y = 45.6 m!`).
-  - **Documented Archival Interior Evidence (`cached in prior_audit/sources/nps_historic_photos.pdf` Photos #6–#9, #13–#16 & `NRHP-02000197` §7 p. 3):** Names and photographs F1 flagstone entry foyer + polygonal oak newel staircase (`Photos #6, #14, #15`), north formal living room with beamed ceiling & Tudor limestone inglenook fireplace (`Photos #7, #8, #13`), east billiards room with twin Gothic oak display cases (`Photo #9`), south dining room, basement *"Bum Room"* lounge with limestone fireplace (`Photo #16`), and `26` F2/F3 student rooms (`no measured floor plan exists`).
-  - **Required Exterior Glazing Fix (`D9`):** Keep existing interior objects per `AGENT_BRIEF.md` §1.6 **except** shift floor slabs to **`z = 1.05 m` (`F1`), `z = 4.25 m` (`F2`), and `z = 7.15 m` (`F3`)** so **zero slabs cut across F1 transoms (`z = 3.05..3.65 m`) or F2/F3 windows**, delete/retract the exterior-protruding text label at `Y = 45.6 m`, and add dark matte interior backing partitions/blinds behind upper windows so exterior renders show subtle realistic interior depth with zero voids or light leaks.
+- **Complete Second-Pass Interior Dossier (`AGENT.md` 10/10 Exterior + Interior Target):** See [`interior_layout.md`](interior_layout.md) for the full 4-level vertical datum schedule, below-grade `sp_render.py` documentation, room-by-room coordinates, interior PBR finishes, and through-glazing rules:
+  - **Current First-Pass Asset (`SHA 99c798326ed7...`) Interior Defects:** Contains `38` schematic objects (`ato_interior_schematic.png`) with wrong slab heights (`z = 0.20, 3.45, 6.65 m` — slicing across `z = 3.05..3.65 m` F1 transoms), places the living-room fireplace on the East wall (`X = -420.15, Y = 75.2`) instead of the South Inglenook wall (`backed by CH-2 at X = -427.55, Y = 67.55 m`), and leaves `6` floating `FONT` text labels (`one protruding outside the South wall at Y = 45.6 m!`).
+  - **Documented Archival Interior Evidence (`NPS-2000-P06-P14`, `NPS-2000-P07-P15`, `NPS-2000-P08-P13`, `NPS-2000-P09-P16`, `PALM-1920-V40` pp. 291–293 & `NRHP-02000197` §7 pp. 1, 3–4):** Directly photographs and specifies the `F1` natural-edge polygonal limestone Entry Foyer + floor-to-ceiling polygonal oak column staircase (`Photos #6, #14, #15`), full-depth (`15.2 m`) North Formal Living Room with oak-encased post-and-beam framing & South-wall Tudor limestone inglenook (`Photos #7, #8, #13`), East Billiards Room with twin Gothic-pointed oak display cases (`Photo #9`), `1963` South Dining Room + `1940s` East Kitchen Wing, `26` `F2/F3` student rooms + cold-air dormitories (`restored 1995–1996`), and the unmodelled below-grade Basement *"Bum Room"* lounge (`Photo #16`).
+  - **Calibrated Floor Slabs & Glazing Rules (`D9`):** Place finished floors at **`z = +1.12 m` (`F1` main / `+0.15 m` `1940s` kitchen), `z = +4.35 m` (`F2`), and `z = +7.20 m` (`F3`, stopping East of `Bay 5` Tower at `X = -433.0 m`)** so **zero slabs cut across any window or transom**, remove all floating `FONT` text labels, and model the documented `F1–F3` rooms and window treatments (`COMMONS-2009-GLAZING`).
 
 ---
 
