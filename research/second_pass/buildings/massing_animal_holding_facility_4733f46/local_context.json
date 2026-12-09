@@ -1,0 +1,3029 @@
+{
+  "roads": [
+    {
+      "id": 5331578,
+      "tags": {
+        "highway": "tertiary_link",
+        "oneway": "yes",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Tippecanoe, IN",
+        "tiger:name_base": "David Ross",
+        "tiger:name_type": "Rd"
+      },
+      "bbox": [
+        -1198.4247,
+        -1174.8304,
+        459.0283,
+        493.917
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 5331579,
+      "tags": {
+        "highway": "residential",
+        "name": "David Ross Road",
+        "oneway": "no",
+        "tiger:cfcc": "A41",
+        "tiger:county": "Tippecanoe, IN",
+        "tiger:name_base": "David Ross",
+        "tiger:name_type": "Rd",
+        "tiger:reviewed": "no"
+      },
+      "bbox": [
+        -1175.4326,
+        -1165.0942,
+        459.7722,
+        493.917
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 5334804,
+      "tags": {
+        "bicycle": "designated",
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "3rd Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "tiger:cfcc": "A41",
+        "tiger:name_base": "Third Street",
+        "tiger:name_type": "Dr"
+      },
+      "bbox": [
+        -1295.2021,
+        -1024.2746,
+        0.3442,
+        0.5552
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 301841327,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph"
+      },
+      "bbox": [
+        -1175.0848,
+        -1063.2621,
+        578.6961,
+        644.7427
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 544529508,
+      "tags": {
+        "highway": "service",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1379.2494,
+        -1318.8049,
+        416.8442,
+        453.9537
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 547547673,
+      "tags": {
+        "golf": "cartpath",
+        "golf_cart": "designated",
+        "highway": "service",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1222.1887,
+        -1216.3028,
+        1001.5253,
+        1050.716
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 551306775,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1025.1651,
+        -971.0899,
+        330.4995,
+        349.2319
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 551306778,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1008.6864,
+        -967.3413,
+        136.0351,
+        166.7155
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 705121734,
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "25 mph",
+        "name": "West Stadium Avenue",
+        "oneway": "yes",
+        "sidewalk:both": "no"
+      },
+      "bbox": [
+        -1538.7103,
+        -1447.276,
+        375.8149,
+        418.21
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 705121735,
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "25 mph",
+        "name": "West Stadium Avenue",
+        "oneway": "yes",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate"
+      },
+      "bbox": [
+        -1529.4235,
+        -1447.276,
+        353.7179,
+        418.21
+      ],
+      "n_pts": 8
+    },
+    {
+      "id": 708789984,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -981.8524,
+        -971.9041,
+        628.6085,
+        659.511
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 708816062,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1183.4641,
+        -1140.8722,
+        511.0283,
+        556.5436
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 708816063,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1168.6392,
+        -1155.3155,
+        525.5967,
+        548.8707
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 708816064,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1161.8714,
+        -1106.1847,
+        481.214,
+        521.777
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 708844496,
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1005.1414,
+        -975.4831,
+        662.0982,
+        707.4247
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 708844497,
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1017.5152,
+        -990.537,
+        675.3564,
+        685.7164
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 708849122,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1294.4812,
+        -1273.7196,
+        -57.763,
+        -57.4632
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 709144399,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1294.5236,
+        -1273.6772,
+        -39.9411,
+        -39.83
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 709146756,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1095.8293,
+        -1015.9462,
+        460.2608,
+        539.2769
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 709146757,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1052.5674,
+        -1001.8422,
+        539.2769,
+        549.7035
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 709189004,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1028.7611,
+        -976.662,
+        631.4845,
+        645.5755
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 709189005,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1046.4017,
+        -1012.698,
+        572.6333,
+        631.4845
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 709195199,
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -1103.7761,
+        -1050.5744,
+        643.9432,
+        719.8834
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 722213381,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1084.2697,
+        -1084.2272,
+        0.3442,
+        16.0342
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 802709241,
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "David Ross Road",
+        "oneway": "no",
+        "tiger:cfcc": "A41",
+        "tiger:name_base": "David Ross",
+        "tiger:name_type": "Rd"
+      },
+      "bbox": [
+        -1143.7304,
+        -939.0315,
+        665.7625,
+        901.5116
+      ],
+      "n_pts": 20
+    },
+    {
+      "id": 866952933,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1305.0232,
+        -1253.5431,
+        1162.5777,
+        1263.3576
+      ],
+      "n_pts": 12
+    },
+    {
+      "id": 888428645,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph"
+      },
+      "bbox": [
+        -1026.4288,
+        -985.4823,
+        252.5605,
+        252.9824
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 895395066,
+      "tags": {
+        "bicycle": "designated",
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "3rd Street",
+        "tiger:cfcc": "A41",
+        "tiger:name_base": "Third Street",
+        "tiger:name_type": "Dr"
+      },
+      "bbox": [
+        -1437.3447,
+        -1295.2021,
+        -2.0098,
+        0.5552
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 895564814,
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "David Ross Road",
+        "oneway": "no",
+        "tiger:cfcc": "A41",
+        "tiger:name_base": "David Ross",
+        "tiger:name_type": "Rd"
+      },
+      "bbox": [
+        -1186.9159,
+        -1143.7304,
+        493.917,
+        665.7625
+      ],
+      "n_pts": 8
+    },
+    {
+      "id": 901641397,
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "30 mph",
+        "name": "McCormick Road",
+        "old_ref": "SR 526",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "tiger:cfcc": "A31",
+        "tiger:name_base": "McCormick",
+        "tiger:name_type": "Rd"
+      },
+      "bbox": [
+        -1520.7474,
+        -1437.3447,
+        -2.0098,
+        258.5233
+      ],
+      "n_pts": 12
+    },
+    {
+      "id": 902495053,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "30 mph",
+        "name": "West Stadium Avenue",
+        "oneway": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "paved",
+        "tiger:cfcc": "A41",
+        "tiger:name_base": "Stadium",
+        "tiger:name_direction_prefix": "W",
+        "tiger:name_type": "Ave"
+      },
+      "bbox": [
+        -1447.276,
+        -1165.0942,
+        418.21,
+        459.7722
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 911281557,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1081.3606,
+        -1060.9891,
+        744.3677,
+        756.5488
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 911281558,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1117.8886,
+        -1110.9256,
+        714.9088,
+        729.4662
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 911281559,
+      "tags": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "bbox": [
+        -1117.4476,
+        -1081.3606,
+        729.4662,
+        752.3959
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 911281560,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -972.2264,
+        -938.6074,
+        787.6067,
+        833.5218
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 911281562,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1029.7364,
+        -961.6759,
+        851.9766,
+        896.5925
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 911281563,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -974.0668,
+        -939.0315,
+        901.5116,
+        946.0053
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 926232015,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1074.0754,
+        -1008.6356,
+        755.927,
+        814.2563
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 926434508,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph"
+      },
+      "bbox": [
+        -1025.8267,
+        -982.1153,
+        294.7446,
+        294.8001
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936947591,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -970.2333,
+        -970.1485,
+        166.7488,
+        195.5303
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1034030156,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "parking_aisle"
+      },
+      "bbox": [
+        -975.6527,
+        -975.5679,
+        348.7655,
+        384.7425
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1034030157,
+      "tags": {
+        "access": "private",
+        "highway": "service"
+      },
+      "bbox": [
+        -985.4823,
+        -970.2333,
+        195.5303,
+        252.5605
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 1087117435,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -994.6164,
+        -994.5146,
+        167.0375,
+        181.2506
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1087770426,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -986.5169,
+        -986.4745,
+        0.4997,
+        26.7495
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 1088309775,
+      "tags": {
+        "highway": "track",
+        "surface": "unpaved"
+      },
+      "bbox": [
+        -1184.7448,
+        -1170.1489,
+        0.4331,
+        236.6929
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1088309776,
+      "tags": {
+        "highway": "track",
+        "surface": "unpaved",
+        "tracktype": "grade4"
+      },
+      "bbox": [
+        -1322.0531,
+        -1220.8571,
+        0.5219,
+        346.6447
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1088309777,
+      "tags": {
+        "highway": "service",
+        "maxspeed": "15 mph",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1134.6811,
+        -1024.3934,
+        366.7984,
+        410.7148
+      ],
+      "n_pts": 8
+    },
+    {
+      "id": 1088309778,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1058.0292,
+        -1023.3841,
+        412.6802,
+        413.2687
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1088309779,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1058.1225,
+        -1023.7997,
+        393.8478,
+        394.7694
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1088309781,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "bbox": [
+        -1470.6837,
+        -1433.2822,
+        -59.8061,
+        69.8331
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1447921554,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1056.0616,
+        -997.7713,
+        790.2162,
+        868.1218
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 1447921555,
+      "tags": {
+        "highway": "service"
+      },
+      "bbox": [
+        -1042.8566,
+        -1031.068,
+        840.917,
+        855.9074
+      ],
+      "n_pts": 2
+    }
+  ],
+  "parking": [
+    {
+      "id": 544529509,
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "gravel"
+      },
+      "bbox": [
+        -1382.591,
+        -1357.3344,
+        406.8506,
+        427.4707
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 551306773,
+      "tags": {
+        "amenity": "parking",
+        "capacity:disabled": "0",
+        "parking": "surface",
+        "surface": "gravel"
+      },
+      "bbox": [
+        -1023.8251,
+        -965.8995,
+        321.3387,
+        387.7739
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 551306776,
+      "tags": {
+        "amenity": "parking",
+        "parking": "surface",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1007.7366,
+        -964.4323,
+        125.2198,
+        146.3729
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1087376172,
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1033.1373,
+        -1005.7605,
+        582.6269,
+        621.7574
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1087376173,
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1055.5697,
+        -1028.5321,
+        577.9299,
+        617.5045
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1087376175,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -988.264,
+        -933.2983,
+        700.8956,
+        755.6716
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1087376176,
+      "tags": {
+        "access": "private",
+        "amenity": "parking"
+      },
+      "bbox": [
+        -983.2941,
+        -942.5766,
+        912.2047,
+        957.2536
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1088309782,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1468.6059,
+        -1458.0385,
+        -22.7188,
+        33.6562
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656538,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1062.1426,
+        -1000.5955,
+        516.4359,
+        560.0747
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1151656539,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1126.9633,
+        -1098.3737,
+        478.116,
+        503.7219
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656540,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1176.1619,
+        -1131.6109,
+        518.7678,
+        560.752
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1151656541,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1164.28,
+        -1057.9275,
+        569.6019,
+        633.6609
+      ],
+      "n_pts": 16
+    },
+    {
+      "id": 1151656542,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1030.1774,
+        -973.6088,
+        664.852,
+        711.722
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 1151656543,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1102.5633,
+        -1062.5157,
+        694.9327,
+        706.9028
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656544,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1062.2274,
+        -1010.2978,
+        780.589,
+        825.9044
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656545,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1085.6436,
+        -1039.2691,
+        757.104,
+        795.6904
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656546,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -981.3096,
+        -931.4833,
+        774.926,
+        831.0123
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 1151656549,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -977.5779,
+        -949.1324,
+        868.0996,
+        914.3145
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1151656550,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1042.687,
+        -973.507,
+        849.3672,
+        908.2184
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 1151656551,
+      "tags": {
+        "amenity": "parking"
+      },
+      "bbox": [
+        -1051.5158,
+        -1026.2507,
+        835.7426,
+        861.7037
+      ],
+      "n_pts": 5
+    }
+  ],
+  "walkways": [
+    {
+      "id": 50979086,
+      "tags": {
+        "bicycle": "designated",
+        "foot": "designated",
+        "highway": "cycleway",
+        "lit": "no",
+        "name": "Cattail Trail",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1527.9818,
+        -1323.5967,
+        8.8277,
+        439.5629
+      ],
+      "n_pts": 40
+    },
+    {
+      "id": 301843249,
+      "tags": {
+        "highway": "footway",
+        "surface": "unpaved"
+      },
+      "bbox": [
+        -1409.001,
+        -1393.7266,
+        326.9906,
+        379.2016
+      ],
+      "n_pts": 8
+    },
+    {
+      "id": 301843251,
+      "tags": {
+        "highway": "footway",
+        "surface": "unpaved"
+      },
+      "bbox": [
+        -1443.5783,
+        -1393.7266,
+        11.8813,
+        326.9906
+      ],
+      "n_pts": 19
+    },
+    {
+      "id": 301919606,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1398.3064,
+        -1384.8639,
+        379.2016,
+        425.1388
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 301954593,
+      "tags": {
+        "bicycle": "yes",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1286.8737,
+        -1031.9245,
+        -10.5266,
+        -6.1516
+      ],
+      "n_pts": 11
+    },
+    {
+      "id": 301955651,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1057.0115,
+        -1052.4402,
+        -63.9257,
+        -54.3763
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 301955653,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1083.4555,
+        -1083.43,
+        -42.1286,
+        -38.5531
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 301955654,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1083.2434,
+        -1083.1417,
+        -28.4373,
+        -10.5266
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 301955655,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1066.2898,
+        -1062.5412,
+        -59.4064,
+        -59.3509
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 301955656,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1078.2735,
+        -1057.0115,
+        -54.3763,
+        -33.634
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 301955657,
+      "tags": {
+        "highway": "steps",
+        "incline": "up",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1117.5833,
+        -1117.5154,
+        -15.9342,
+        -7.2731
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 301955658,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1057.0115,
+        -1032.2468,
+        -54.3763,
+        -28.0598
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 301955985,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1165.0263,
+        -1088.1285,
+        -71.5764,
+        -15.9342
+      ],
+      "n_pts": 18
+    },
+    {
+      "id": 301955986,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1189.2482,
+        -1155.5106,
+        -33.523,
+        -7.1177
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 301955987,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1177.1966,
+        -1164.8397,
+        -71.6985,
+        -33.523
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 301955988,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1177.1966,
+        -1159.768,
+        -54.7094,
+        -42.3396
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 301955991,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1052.4657,
+        -1031.8821,
+        -58.5403,
+        -49.546
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 301956436,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1078.2735,
+        -1052.3978,
+        -33.634,
+        -7.4286
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 301956439,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1109.2973,
+        -1096.2958,
+        -16.8337,
+        -9.8826
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 301956443,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1045.4264,
+        -1037.2931,
+        -95.4611,
+        -93.3735
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 301956798,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -980.3173,
+        -980.224,
+        -34.6667,
+        -7.0621
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 301956799,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -930.8812,
+        -930.4317,
+        -34.6223,
+        -6.8401
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 301956800,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -980.241,
+        -930.8473,
+        -30.5027,
+        -10.3822
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 301956801,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -980.3003,
+        -930.508,
+        -30.7359,
+        -10.1157
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 481892223,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1164.8397,
+        -1121.7729,
+        -71.6097,
+        -67.59
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 481892256,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1016.6756,
+        -992.3519,
+        -20.2648,
+        -7.1843
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 481892257,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1016.5653,
+        -980.2494,
+        -35.6772,
+        -26.5497
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 481892258,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1012.1043,
+        -1001.5369,
+        -41.3402,
+        -41.1625
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 481892259,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -980.207,
+        -947.8348,
+        -38.8307,
+        -34.5556
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 483606742,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1154.4589,
+        -1140.0241,
+        -81.6255,
+        -71.0989
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 483678100,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1295.041,
+        -1286.8737,
+        -7.6173,
+        -7.5618
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 547547670,
+      "tags": {
+        "access": "private",
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path"
+      },
+      "bbox": [
+        -955.9003,
+        -935.1472,
+        1196.667,
+        1245.3691
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 547547671,
+      "tags": {
+        "access": "private",
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1325.6491,
+        -945.1124,
+        808.0492,
+        1222.8946
+      ],
+      "n_pts": 48
+    },
+    {
+      "id": 547547672,
+      "tags": {
+        "access": "private",
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1296.1689,
+        -1006.8376,
+        896.437,
+        1240.45
+      ],
+      "n_pts": 31
+    },
+    {
+      "id": 547547688,
+      "tags": {
+        "access": "private",
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1927.4736,
+        -1293.6416,
+        664.2746,
+        1217.0872
+      ],
+      "n_pts": 146
+    },
+    {
+      "id": 547549710,
+      "tags": {
+        "access": "private",
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1708.8404,
+        -1353.925,
+        852.3875,
+        934.0574
+      ],
+      "n_pts": 15
+    },
+    {
+      "id": 634027481,
+      "tags": {
+        "golf": "cartpath",
+        "golf_cart": "yes",
+        "highway": "path"
+      },
+      "bbox": [
+        -1225.615,
+        -1173.8212,
+        858.1393,
+        924.4413
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 802709239,
+      "tags": {
+        "bicycle": "yes",
+        "crossing": "marked",
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "bbox": [
+        -1148.4458,
+        -1147.937,
+        452.7434,
+        468.3445
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 803755088,
+      "tags": {
+        "bicycle": "designated",
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "crossing:signals": "no",
+        "cycleway": "crossing",
+        "foot": "designated",
+        "highway": "cycleway",
+        "lit": "no",
+        "name": "Cattail Trail",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1429.593,
+        -1427.0317,
+        -10.4822,
+        8.8277
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 882181165,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1361.7954,
+        -1355.8586,
+        1049.6611,
+        1075.3114
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 887997469,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1496.0167,
+        -1334.1047,
+        868.7436,
+        1011.3523
+      ],
+      "n_pts": 115
+    },
+    {
+      "id": 887997470,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1702.0895,
+        -1376.0605,
+        1067.1943,
+        1247.7232
+      ],
+      "n_pts": 176
+    },
+    {
+      "id": 888450507,
+      "tags": {
+        "bridge": "yes",
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "wood",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1344.5364,
+        -1343.8919,
+        1011.3523,
+        1013.5509
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 888450508,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1366.0444,
+        -1330.636,
+        1013.5509,
+        1050.7604
+      ],
+      "n_pts": 20
+    },
+    {
+      "id": 888450509,
+      "tags": {
+        "bridge": "yes",
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "wood",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1367.4692,
+        -1366.0444,
+        1012.0741,
+        1015.8272
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 888450510,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1487.2133,
+        -1318.966,
+        957.9421,
+        1133.6074
+      ],
+      "n_pts": 86
+    },
+    {
+      "id": 932698811,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -958.4786,
+        -958.4701,
+        468.8664,
+        472.0644
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973414,
+      "tags": {
+        "crossing": "marked",
+        "crossing:markings": "yes",
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1031.9245,
+        -1016.3024,
+        -6.8068,
+        6.9844
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 936973415,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -944.4679,
+        -937.3522,
+        -34.6334,
+        -27.9044
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 936973416,
+      "tags": {
+        "highway": "steps"
+      },
+      "bbox": [
+        -947.9112,
+        -944.4679,
+        -34.6112,
+        -34.5556
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973417,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -980.2155,
+        -980.1986,
+        -42.4173,
+        -37.3761
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 936973418,
+      "tags": {
+        "highway": "steps",
+        "surface": "paved"
+      },
+      "bbox": [
+        -980.224,
+        -980.2155,
+        -37.3761,
+        -34.6667
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973421,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -941.4656,
+        -941.3807,
+        -41.1958,
+        -34.6334
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973425,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -930.3808,
+        -930.2875,
+        -42.1952,
+        -37.1762
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973426,
+      "tags": {
+        "highway": "steps",
+        "incline": "up",
+        "surface": "paved"
+      },
+      "bbox": [
+        -930.4317,
+        -930.3808,
+        -37.1762,
+        -34.6223
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973440,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1016.5229,
+        -1014.6656,
+        -41.4068,
+        -41.3846
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973441,
+      "tags": {
+        "highway": "steps",
+        "incline": "up"
+      },
+      "bbox": [
+        -1014.6656,
+        -1012.1043,
+        -41.3846,
+        -41.3402
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973442,
+      "tags": {
+        "highway": "steps"
+      },
+      "bbox": [
+        -1001.5369,
+        -998.4668,
+        -41.1625,
+        -41.107
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 936973443,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1005.54,
+        -999.7898,
+        -41.2292,
+        -26.5497
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 936973454,
+      "tags": {
+        "highway": "footway",
+        "ramp:wheelchair": "yes"
+      },
+      "bbox": [
+        -947.8772,
+        -944.4679,
+        -40.6295,
+        -34.6112
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 937388249,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1088.4084,
+        -1078.2735,
+        -38.5531,
+        -31.7796
+      ],
+      "n_pts": 13
+    },
+    {
+      "id": 937388253,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1272.2863,
+        -1272.2099,
+        -90.1756,
+        -82.7359
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 937388254,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1286.6617,
+        -1272.2269,
+        -83.6686,
+        -83.5909
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 937388255,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1286.6532,
+        -1272.2778,
+        -89.3761,
+        -89.2984
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 937388256,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1188.5697,
+        -1188.5104,
+        -32.4015,
+        -29.8142
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 937388257,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1119.5169,
+        -1117.5833,
+        -21.0643,
+        -15.9342
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 937388259,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "paving_stones"
+      },
+      "bbox": [
+        -1169.8944,
+        -1164.8397,
+        -85.5785,
+        -71.5764
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 937388262,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1033.4681,
+        -1031.6192,
+        -93.3513,
+        -93.3402
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 937388263,
+      "tags": {
+        "highway": "steps",
+        "incline": "down",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1037.2931,
+        -1033.4681,
+        -93.3735,
+        -93.3513
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1034030155,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -971.0899,
+        -952.9828,
+        311.3895,
+        330.4995
+      ],
+      "n_pts": 6
+    },
+    {
+      "id": 1053833702,
+      "tags": {
+        "highway": "footway",
+        "surface": "unpaved"
+      },
+      "bbox": [
+        -1393.7266,
+        -1258.1484,
+        326.9906,
+        446.4696
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 1070769687,
+      "tags": {
+        "bicycle": "designated",
+        "foot": "designated",
+        "highway": "cycleway",
+        "surface": "asphalt"
+      },
+      "bbox": [
+        -1419.5005,
+        -926.0046,
+        0.744,
+        14.9904
+      ],
+      "n_pts": 29
+    },
+    {
+      "id": 1070791213,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1698.3069,
+        -1496.0167,
+        869.6653,
+        1065.1401
+      ],
+      "n_pts": 109
+    },
+    {
+      "id": 1087088849,
+      "tags": {
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1062.5412,
+        -1055.1542,
+        -64.4476,
+        -54.3763
+      ],
+      "n_pts": 13
+    },
+    {
+      "id": 1087088850,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "footway",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1088.1285,
+        -1078.2735,
+        -33.634,
+        -28.4373
+      ],
+      "n_pts": 10
+    },
+    {
+      "id": 1087114629,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1031.8397,
+        -1031.7888,
+        6.9622,
+        11.848
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1087114630,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1016.4127,
+        -1016.3448,
+        6.9844,
+        13.7023
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1087373275,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -945.1463,
+        -945.087,
+        159.7199,
+        163.3287
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1087373277,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -928.8797,
+        -925.4448,
+        88.3212,
+        88.4323
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1088309783,
+      "tags": {
+        "highway": "footway",
+        "surface": "unpaved"
+      },
+      "bbox": [
+        -1633.8084,
+        -1486.3058,
+        -35.877,
+        93.851
+      ],
+      "n_pts": 13
+    },
+    {
+      "id": 1108072061,
+      "tags": {
+        "highway": "path",
+        "horse": "no",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1394.2439,
+        -1318.966,
+        1138.0823,
+        1220.5073
+      ],
+      "n_pts": 12
+    },
+    {
+      "id": 1108072062,
+      "tags": {
+        "bridge": "yes",
+        "highway": "path",
+        "horse": "no",
+        "layer": "1",
+        "name": "McCormick Woods MTB Trail",
+        "surface": "earth",
+        "width": "0.8"
+      },
+      "bbox": [
+        -1345.4269,
+        -1333.969,
+        1133.6074,
+        1138.0823
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1212825507,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete",
+        "width": "1"
+      },
+      "bbox": [
+        -997.5508,
+        -966.9596,
+        672.3583,
+        719.2061
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 1212825508,
+      "tags": {
+        "handrail": "no",
+        "highway": "steps",
+        "incline": "down",
+        "surface": "concrete",
+        "tactile_paving": "no",
+        "width": "1"
+      },
+      "bbox": [
+        -1014.3263,
+        -997.5508,
+        719.2061,
+        743.3573
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1212825509,
+      "tags": {
+        "highway": "footway",
+        "surface": "concrete",
+        "width": "1"
+      },
+      "bbox": [
+        -1028.1335,
+        -1014.3263,
+        743.3573,
+        764.2106
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1237979743,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1152.5252,
+        -1121.968,
+        629.4191,
+        652.0269
+      ],
+      "n_pts": 9
+    },
+    {
+      "id": 1237979744,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1134.732,
+        -1120.7891,
+        611.6972,
+        634.2272
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1237979745,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1101.9272,
+        -1074.1602,
+        614.1067,
+        628.2976
+      ],
+      "n_pts": 4
+    },
+    {
+      "id": 1237979746,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1100.3921,
+        -1087.7299,
+        608.9656,
+        615.095
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1237979747,
+      "tags": {
+        "highway": "footway"
+      },
+      "bbox": [
+        -1090.3336,
+        -1087.2804,
+        657.5123,
+        673.3244
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1237979748,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "bbox": [
+        -1030.7457,
+        -994.7266,
+        682.5518,
+        714.8866
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1237979749,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway"
+      },
+      "bbox": [
+        -1023.2315,
+        -1021.0942,
+        686.7824,
+        692.2456
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1507503813,
+      "tags": {
+        "bicycle": "designated",
+        "foot": "designated",
+        "highway": "cycleway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1430.1103,
+        -1419.5005,
+        11.2928,
+        11.8813
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 1507503814,
+      "tags": {
+        "bicycle": "designated",
+        "foot": "designated",
+        "highway": "cycleway",
+        "surface": "concrete",
+        "width": "2"
+      },
+      "bbox": [
+        -1432.0016,
+        -1430.1103,
+        11.6148,
+        11.8813
+      ],
+      "n_pts": 2
+    },
+    {
+      "id": 1507503815,
+      "tags": {
+        "bicycle": "designated",
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "crossing:signals": "no",
+        "cycleway": "crossing",
+        "foot": "designated",
+        "highway": "cycleway",
+        "surface": "asphalt",
+        "width": "2"
+      },
+      "bbox": [
+        -1445.495,
+        -1432.0016,
+        9.6827,
+        11.6148
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 1507503816,
+      "tags": {
+        "bicycle": "designated",
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "crossing:signals": "no",
+        "cycleway": "crossing",
+        "foot": "designated",
+        "highway": "cycleway",
+        "lit": "no",
+        "name": "Cattail Trail",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1323.5967,
+        -1315.4888,
+        439.5629,
+        441.1841
+      ],
+      "n_pts": 3
+    },
+    {
+      "id": 1507503817,
+      "tags": {
+        "bicycle": "designated",
+        "foot": "designated",
+        "highway": "cycleway",
+        "lit": "no",
+        "name": "Cattail Trail",
+        "surface": "paved"
+      },
+      "bbox": [
+        -1315.4888,
+        -1258.1484,
+        441.1841,
+        447.5689
+      ],
+      "n_pts": 5
+    },
+    {
+      "id": 1558636639,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "surface": "concrete"
+      },
+      "bbox": [
+        -1427.0317,
+        -1295.041,
+        -10.4822,
+        -7.5618
+      ],
+      "n_pts": 4
+    }
+  ],
+  "barriers": [
+    {
+      "id": 283275008,
+      "tags": {
+        "barrier": "fence",
+        "name": "Purdue Northwest",
+        "power": "substation",
+        "voltage": "138000"
+      },
+      "bbox": [
+        -1129.8045,
+        -1052.983,
+        388.0404,
+        443.094
+      ],
+      "n_pts": 7
+    },
+    {
+      "id": 932698812,
+      "tags": {
+        "barrier": "retaining_wall"
+      },
+      "bbox": [
+        -1009.789,
+        -959.1146,
+        471.4092,
+        484.8228
+      ],
+      "n_pts": 20
+    },
+    {
+      "id": 936947589,
+      "tags": {
+        "barrier": "wall"
+      },
+      "bbox": [
+        -1010.7219,
+        -985.355,
+        222.191,
+        248.9961
+      ],
+      "n_pts": 4
+    }
+  ],
+  "nearby_buildings": [
+    {
+      "id": "massing_3rd_and_west_ffa3d05",
+      "bbox": [
+        -1417.2446,
+        -1308.6445,
+        -104.311,
+        -12.8362
+      ],
+      "z": [
+        0.0,
+        18.0
+      ]
+    },
+    {
+      "id": "massing_fairway_cooperative_2101b77",
+      "bbox": [
+        -1148.6409,
+        -1117.5493,
+        488.4983,
+        532.5589
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "massing_house_1034030158_496610b",
+      "bbox": [
+        -995.4136,
+        -982.6665,
+        281.8861,
+        292.868
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_1047163440_bb941a5",
+      "bbox": [
+        -935.7154,
+        -921.4672,
+        1321.487,
+        1332.8131
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_1196645144_a743419",
+      "bbox": [
+        -966.5101,
+        -929.1086,
+        180.9952,
+        199.3612
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_1326355760_f740868",
+      "bbox": [
+        -1292.5984,
+        -1262.8723,
+        1216.321,
+        1230.2566
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_1326355761_0268ebf",
+      "bbox": [
+        -1291.5891,
+        -1261.9393,
+        1173.0598,
+        1186.9287
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_1326355762_a7d46fc",
+      "bbox": [
+        -1288.2222,
+        -1272.1506,
+        1131.3755,
+        1154.6272
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_278460781_155ff0c",
+      "bbox": [
+        -1113.6226,
+        -1076.73,
+        1428.1743,
+        1465.2616
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_278460782_43e46e7",
+      "bbox": [
+        -1152.186,
+        -1127.3704,
+        1377.3734,
+        1418.8136
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_278460783_2bd1220",
+      "bbox": [
+        -1187.1006,
+        -1127.1329,
+        1286.8092,
+        1336.8507
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_278460784_e0d562b",
+      "bbox": [
+        -1121.3658,
+        -1107.7961,
+        1328.9933,
+        1352.4339
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_301841256_1cc7641",
+      "bbox": [
+        -1081.8356,
+        -1032.9762,
+        484.6008,
+        507.1838
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_301841328_39f169f",
+      "bbox": [
+        -1099.3506,
+        -1060.0327,
+        668.3409,
+        700.6143
+      ],
+      "z": [
+        0.0,
+        8.8
+      ]
+    },
+    {
+      "id": "massing_house_301841330_f58ae87",
+      "bbox": [
+        -1009.364,
+        -975.5867,
+        606.5777,
+        636.395
+      ],
+      "z": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "massing_house_301841331_735e92f",
+      "bbox": [
+        -1138.2283,
+        -1097.7427,
+        750.2991,
+        779.209
+      ],
+      "z": [
+        -0.1,
+        8.26
+      ]
+    },
+    {
+      "id": "massing_house_301841332_9b3bd1f",
+      "bbox": [
+        -994.4835,
+        -952.0588,
+        721.3238,
+        775.7902
+      ],
+      "z": [
+        0.0,
+        7.65
+      ]
+    },
+    {
+      "id": "massing_house_301841334_fa7e5a2",
+      "bbox": [
+        -995.8376,
+        -967.7568,
+        747.9765,
+        775.9808
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    {
+      "id": "massing_house_301841603_654031c",
+      "bbox": [
+        -1035.7644,
+        -1004.0955,
+        830.2736,
+        874.3992
+      ],
+      "z": [
+        -0.03,
+        10.44
+      ]
+    },
+    {
+      "id": "massing_house_301841607_63d85b5",
+      "bbox": [
+        -1013.8938,
+        -986.5848,
+        879.4812,
+        922.4383
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    {
+      "id": "massing_house_301911802_84bf1cd",
+      "bbox": [
+        -1054.6368,
+        -1041.8983,
+        285.4172,
+        345.1025
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_301911805_b68f48c",
+      "bbox": [
+        -1001.2825,
+        -989.4144,
+        18.9323,
+        26.4252
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    {
+      "id": "massing_house_936947592_2c9982f",
+      "bbox": [
+        -1001.5539,
+        -989.4599,
+        150.7257,
+        158.7206
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_house_936947593_6c6c6ff",
+      "bbox": [
+        -1082.1642,
+        -1075.7632,
+        12.2033,
+        18.8666
+      ],
+      "z": [
+        0.0,
+        10.0
+      ]
+    },
+    {
+      "id": "massing_purdue_university_daniel_turf_center_e69b7da",
+      "bbox": [
+        -1408.4805,
+        -1363.8765,
+        1609.4889,
+        1627.1295
+      ],
+      "z": [
+        0.0,
+        4.05
+      ]
+    },
+    {
+      "id": "massing_shreve_hall_06d270a",
+      "bbox": [
+        -998.5007,
+        -912.1381,
+        -105.4436,
+        -30.6408
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    {
+      "id": "massing_the_pete_dye_clubhouse_a3a9641",
+      "bbox": [
+        -1063.6606,
+        -1019.1206,
+        1240.3057,
+        1277.5707
+      ],
+      "z": [
+        0.0,
+        16.0
+      ]
+    },
+    {
+      "id": "northwest_chiller_plant",
+      "bbox": [
+        -1012.3022,
+        -969.3093,
+        180.7005,
+        221.9654
+      ],
+      "z": [
+        0.0,
+        13.77
+      ]
+    },
+    {
+      "id": "alpha_epsilon_pi",
+      "bbox": [
+        -966.572,
+        -932.3433,
+        934.8692,
+        976.9789
+      ],
+      "z": [
+        0.0,
+        13.57
+      ]
+    },
+    {
+      "id": "gamma_phi_beta",
+      "bbox": [
+        -1046.6254,
+        -1014.0144,
+        687.5429,
+        726.8262
+      ],
+      "z": [
+        -0.56,
+        12.82
+      ]
+    },
+    {
+      "id": "alpha_chi_omega_fid765",
+      "bbox": [
+        -1098.3105,
+        -1061.3935,
+        797.3322,
+        833.9627
+      ],
+      "z": [
+        -2.705,
+        15.2
+      ]
+    },
+    {
+      "id": "chi_psi",
+      "bbox": [
+        -938.5448,
+        -909.1215,
+        777.8463,
+        810.3011
+      ],
+      "z": [
+        0.0,
+        10.0558
+      ]
+    },
+    {
+      "id": "phi_kappa_psi_fid856",
+      "bbox": [
+        -1134.5545,
+        -1098.9788,
+        590.6236,
+        620.4068
+      ],
+      "z": [
+        -0.52,
+        18.15
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "name": "Common Lilac",
+      "habit": "Shrub",
+      "xy": [
+        -78.94,
+        -979.53
+      ],
+      "h_m": 1.23
+    },
+    {
+      "name": "Common Lilac",
+      "habit": "Shrub",
+      "xy": [
+        -79.11,
+        -977.42
+      ],
+      "h_m": 1.23
+    },
+    {
+      "name": "Common Lilac",
+      "habit": "Shrub",
+      "xy": [
+        -78.94,
+        -975.66
+      ],
+      "h_m": 1.23
+    }
+  ]
+}
