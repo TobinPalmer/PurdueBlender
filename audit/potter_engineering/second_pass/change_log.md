@@ -308,3 +308,61 @@ are estimates chosen to frame the saved crops).
   (the r03 note had the two values the other way round); F2 238/238A-C cluster is coarse, and the plan's 236 west
   wall jogs to x ~24.9 for y 41.65-48 where the model has one wall at x 23.2.
 - Unchanged: items 4, 5, 6, 7, 12, 13, 16, 19, 20 (see r02), partitions +/-0.5 m, door positions.
+
+## r04 (2026-12-09) - fixes for review_r03 (independent review rev-w1-b, exterior 7.80, interior 8.85)
+
+- **Why:** review_r03 (`review_r03/result.json`, from the Tobin-run commit bdd5bec9e, the first review of
+  this session; failed gate `no_unresolved_material_discrepancy`). Every finding was evidence-checked against the
+  reference photos it cites and fixed below. Labels: M = measured, E = shown in a photo or named in a source, Est = estimate.
+- **Asset SHA-256:** 6d082f19a8f1907c0590a22f1e930e2c3b3b83f476d01e047a9ac60e6eab809c (1,571,407 bytes; exact copy `cache/potter_engineering/assets/r04_6d082f19a8f1.blend`),
+  saved by Blender 5.2.3 LTS. Base: the first-pass asset db9c22c8cd12 (as for r03).
+- **Builder:** snapshot `modular/buildings/build_potter_engineering_second_pass_r04.py`. Its header holds the
+  LF-normalised module sha256 values; they match the committed (LF) files. Raw-byte `sha_check.py` reports MISMATCH
+  only because the master checkout writes CRLF, the same as in r03.
+- **Changes (finding number = review_r03 findings order):**
+  1. NE/SE corners (high, E: archives_166 NE entrance, DSCF1157 SE): removed the spurious cream precast return
+     bays. SE_Bay and NE_Bay are now plain brick faces from x 0.0 to 5.6 with their doors (`ext_a`). The bay-return
+     precast pieces are deleted.
+  2. NW loading dock (high, E: study loading-dock photo, cam18 2015): removed the intermediate canopy columns at
+     x 10.3/14.3 (the x 6.35 columns are kept), plus the x 17.3 bumper and the bollard at (18.0, 44.8). Added a
+     yellow platform-edge strip and a ribbed roll-up door (x 11.8-14.6, z F1 to 3.6, with head box) in a new opening
+     in the y 42 wall. Added a sloped ramp at the dock's east end (x 16.9-18.25, y 44.5 to 49.0, 0.61 m to grade),
+     with a rail and 3 yellow bollards. The lean-to canopy is lowered (high side 3.0, low side 0.9) (`ext_b`, `ext_a`).
+  3. Room 205 (high, E: study2016 room-205 photos): the white wall panel behind the spine is replaced by red-orange
+     casework (back x 42.33-44.38, end panels, dark top cap) (`int_c.room_205_spine`).
+  4. Precast F2/F3 windows (high, E: archives_166, sv north panels 2017): window openings widened 0.85 to 1.20 m
+     (`WIN_W`). Brow hoods now project 0.15 m (`HOOD_D`). No mullions added (none visible in the photos).
+  5. NW brick wall above the dock and tower slots (medium, E: study loading-dock photo, cam68 2020): the y 42 wall now
+     has a door (x 1.3-3.0), the roll-up opening, and 2 small windows per floor (c 4.1/4.75, 0.5 m wide) on F2 and F3.
+     D-tower slots resized to 0.3 x 1.1 m (the reviewer asked for about 0.35 x 0.8-1.0, Est).
+  6. Penthouse cladding and north red-metal enclosure (medium, E: cam68 2020, sv north 2017): precast panels rebuilt
+     as recessed panels (back field 0.08 m in, 0.12 m rims) in place of the flat field with applied divider strips.
+     The brick skirt under the strip wall is lowered (top z 15.4 to 14.0). The red standing-seam material is brighter
+     (0.52, 0.035, 0.035), matching the photos (`ext_b.paneled`, `lib`).
+  7. Embedded site foliage (medium; brief: no site landscaping): removed the west-plaza trees, trunks and planter
+     shrubs and the NE-entrance shrubs. The built tree pits, curbs and mulch stay as hardscape.
+  8. Interior (medium):
+     - Room 141 arena: rebuilt as a 5.6 x 3.5 m net enclosure over the cubicle triplet. It runs x 9.25-12.75,
+       y 28.0-33.6, with finer mesh (0.1 m pitch, 3 mm strands) and an open west side.
+     - Central F2/F3 rooms: new `central_rooms()` places office desks with chairs and monitors in the south bands,
+       and lab benches with stools in the north bands, on a 3.2 x 3.0 m grid. Each spot is clipped to the traced
+       partitions (Est layout, E use: interior_layout.md).
+     - Room 337 (F3): exposed concrete waffle soffit (0.9 m ribs) with pendant 2-lamp strip lights. Troffers are
+       skipped there (E: interior_layout.md, study2016 p. 242; rib sizes Est).
+     - Stair-tower exposed-aggregate walls: a new Voronoi aggregate material (E: tower stair photos).
+- **Result:** one Blender session with `tools/plans/build_final.json rev=r04` (exit 0, 3164 s, log
+  `cache/diag/blender_r04.log`). Build 6.9 s. 162 objects (128 second-pass + 33 kept room-205 vignette + root),
+  201,782 verts, 49,976 faces. World bounds x 0.36..58.80, y -8.185..59.37, z 0.0..18.98: y min moved 0.115 m south
+  because the deeper brow hoods project further; the footprint did not shrink. No fallback materials. Nothing below
+  grade was dropped or clipped. Fresh-open check (`r04/fresh_open.json`): SHA matches; collection, root at identity,
+  no linked libraries, no external images, and no objects without material all pass. Review set via
+  `finalize_renders.py r04 --baseline baseline_next30`: 13 official views, 34 details, 15 comparisons, 13 before/after
+  (vs r03), 4 contact sheets. Stub-bpy dry run before the build: exit 0, problems 0.
+- **Remaining uncertainties:**
+  - Room 141 arena: `interior_layout.md` puts it north of the triplet, but the reviewer's reading of dronearena.png
+    has the net over the triplet. I followed the reviewer with a 5.6 x 3.5 m compromise.
+  - Ramp size, slope and rail are estimated from one photo looking south.
+  - Waffle rooms 254/256 could not be located on the 2016 plans, so they have no waffle ceiling.
+  - Tower slot size is an estimate (1.1 x 0.3 m).
+  - The NW F2/F3 window positions above the dock are estimated from one oblique photo.
+- Not reviewed yet. Review folder for the next reviewer: `audit/potter_engineering/second_pass/review_r04/`.

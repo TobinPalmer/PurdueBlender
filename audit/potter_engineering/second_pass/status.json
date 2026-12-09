@@ -1,11 +1,11 @@
 {
   "building_id": "potter_engineering",
   "rank": 8,
-  "agent_conversation_id": "658a8275-184e-48db-aa56-ec597fff717a",
+  "agent_conversation_id": "28473c80-f12c-4b47-82b6-882fecf5d5d8",
   "mode": "exterior_and_interior",
   "interior_status": {
     "level": "complete",
-    "summary": "Interior rebuilt from the registered 2016 plans (r01-r03). r03 (built, asset 0d24efae659c): F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors (oak leaves in dark frames), stairs in both D towers (F1 to roof, exposed-aggregate walls), shafts 1S03/4S04 and the 1S05 enclosure, elevators (stops F1+); furnished signature spaces: K.S. Fu Room 234, room 102 / Malott Commons open to lobby 1H01 (terrazzo/carpet diagonal, laptop counter, teaming tables), room 141 SMART lab (cubicles, workbenches, 3D printers, netted arena in the NW corner, robot pool), room-205 vignette (red-orange casework). The fully below-grade basement and mezzanine M060 are documented in interior_layout.md and not modelled (brief 1.5). Corridors and the F1-F3 partitions east of x 18.3 re-traced in r03c (+/-0.15-0.3 m); other partitions +/-0.5 m; furnishing and door positions are estimates.",
+    "summary": "Interior rebuilt from the registered 2016 plans (r01-r03). r03 (built, asset 0d24efae659c): F1-F3 and penthouse slabs/ceilings, hand-traced partitions with doors (oak leaves in dark frames), stairs in both D towers (F1 to roof, exposed-aggregate walls), shafts 1S03/4S04 and the 1S05 enclosure, elevators (stops F1+); furnished signature spaces: K.S. Fu Room 234, room 102 / Malott Commons open to lobby 1H01 (terrazzo/carpet diagonal, laptop counter, teaming tables), room 141 SMART lab (cubicles, workbenches, 3D printers, netted arena in the NW corner, robot pool), room-205 vignette (red-orange casework). The fully below-grade basement and mezzanine M060 are documented in interior_layout.md and not modelled (brief 1.5). Corridors and the F1-F3 partitions east of x 18.3 re-traced in r03c (+/-0.15-0.3 m); other partitions +/-0.5 m; furnishing and door positions are estimates. r04 (6d082f19a8f1): room 141 arena rebuilt over the cubicle triplet, room 205 red-orange casework spine, central F2/F3 rooms furnished, waffle soffit with strip lights in room 337.",
     "evidence": [
       "plans_2016",
       "study_text",
@@ -13,26 +13,43 @@
       "study_potr_interior_labs",
       "lidar_2018"
     ],
-    "checked_revision": "r03"
+    "checked_revision": "r04"
   },
   "phase": "in_review",
-  "current_revision": "r03",
-  "current_asset_sha256": "0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a",
-  "reviews": [],
-  "best_score": 0.0,
-  "best_interior_score": 0.0,
+  "current_revision": "r04",
+  "current_asset_sha256": "6d082f19a8f1907c0590a22f1e930e2c3b3b83f476d01e047a9ac60e6eab809c",
+  "reviews": [
+    {
+      "revision": "r03",
+      "folder": "audit/potter_engineering/second_pass/review_r03",
+      "reviewer": "rev-w1-b (independent visual reviewer, Tobin-run commit bdd5bec9e)",
+      "reviewed_at": "2026-12-08T16:08:51Z",
+      "review_type": "primary",
+      "asset_sha256": "0d24efae659cf49a2068bbe862b475338b885b87de06126b770ed5cc8268558a",
+      "score": 7.8,
+      "interior_score": 8.85,
+      "accepted": false,
+      "overall_accepted": false,
+      "failed_gates": [
+        "no_unresolved_material_discrepancy"
+      ],
+      "consumed_by": "r04"
+    }
+  ],
+  "best_score": 7.8,
+  "best_interior_score": 8.85,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "blockers": [],
-  "notes": "r03 (0d24efae659c, built in the 2026-12-07 22:17 local session, committed 9fdb16aa) passed the fresh-open check; its full review render set ran as a separate session on the saved asset (plans/renders_after_build.json, exit 0, 2026-12-08 00:21-02:33 local) and was finalized into audit/potter_engineering/second_pass/r03/ (13 official, 34 details, 15 comparisons, 13 before/after, 4 contact sheets). Ready for review 1 of 3 (addendum B) in audit/potter_engineering/second_pass/review_r03/. r01/r02 never reviewed (superseded). See HANDOFF.md and change_log r03.",
-  "updated_at": "2026-12-08T07:34:55Z",
+  "notes": "r04 (6d082f19a8f1, Blender 5.2.3) fixes all 8 review_r03 findings (change_log r04). Built and rendered in one session (build_final.json, exit 0), fresh-open check passes, renders finalized into r04/. Ready for review 2 of 3 in audit/potter_engineering/second_pass/review_r04/. review_r03 (7.80 / 8.85) counted as review 1 of this session.",
+  "updated_at": "2026-12-09T07:50:47Z",
   "session_2026_12_08": {
     "review_cap": 3,
-    "reviews_this_session": 0,
-    "latest_review_score": null,
-    "latest_interior_score": null
+    "reviews_this_session": 1,
+    "latest_review_score": 7.8,
+    "latest_interior_score": 8.85
   }
 }

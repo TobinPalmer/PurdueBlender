@@ -249,7 +249,7 @@ def main():
     nf = sum(len(c[1]) for c in comp.values())
     print("objects (non-empty buckets) %d, verts %d, faces %d, z min %.4f" % (len(nonempty), nv, nf, zmin))
     want = ["POTR_SP_Ext_Tower_NE_Door_Frames", "POTR_SP_Ext_Tower_SE_Door_Frames", "POTR_SP_Ext_Penthouse_Arm_Brick",
-            "POTR_SP_Ext_Site_Tree_Trunks", "POTR_SP_Interior_F1_Wall_Base", "POTR_SP_Interior_F1_Room102_Carpet",
+            "POTR_SP_Ext_Dock_RollUp_Door", "POTR_SP_Interior_F1_Wall_Base", "POTR_SP_Interior_F1_Room102_Carpet",
             "POTR_SP_Interior_F1_Room141_Carpet"]
     for w in want:
         print("  expected bucket %-40s %s" % (w, "present" if w in nonempty else "MISSING"))

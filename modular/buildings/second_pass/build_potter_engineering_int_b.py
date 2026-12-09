@@ -145,6 +145,10 @@ EDGES_H = [(2.15, 25.4, 48.3, 1, "P"), (-7.5, 8.7, 25.4, 1, "B"), (2.67, 52.7, 5
 EDGES_V = [(58.3, 2.67, 51.19, -1, "P"), (8.7, -4.62, 19.15, 1, "P"), (8.7, 19.15, 42.0, 1, "B"),
            (8.7, -7.5, -4.62, 1, "B"), (18.3, 42.0, 51.75, 1, "B"), (25.4, -7.5, 2.15, -1, "B")]
 WALLS = {}
+# r04: rooms with an exposed two-way concrete waffle-slab soffit and suspended strip lights instead of the tile ceiling
+# and recessed troffers [E: interior_layout.md, study2016 p. 242 room 337; M: room 337 = F3 central north x 21.4-31.75,
+# y 26.8-39.0 between the traced walls]. Rooms 254/256 (pp. 231-233) are not located on the plans -> not applied.
+WAFFLE = {"F3": [(21.4, 26.8, 31.75, 39.0)]}
 
 
 def clip(ax, c, a, b, lv):
@@ -277,6 +281,8 @@ def build_lights():
         cents = []
 
         def free(r):
+            if any(w[0] < r[2] and r[0] < w[2] and w[1] < r[3] and r[1] < w[3] for w in WAFFLE.get(lv, [])):
+                return False
             return inside(pl, *r) and not any(h[0] - 0.3 < r[2] and r[0] < h[2] + 0.3 and h[1] - 0.3 < r[3] and r[1] < h[3] + 0.3
                                               for h in holes)
 

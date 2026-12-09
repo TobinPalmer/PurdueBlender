@@ -3,6 +3,19 @@
 Agent conversation: 1463f8f8-c3e0-48b5-8ca0-fa6236444b1b. Coordinator: caedf53d-cd98-484b-9f9e-864ecb70a98c.
 Brief: audit/second_pass_rossen_next30/AGENT_BRIEF.md (authority). Mode: exterior_and_interior (wave 1).
 
+## Session 2026-12-09 (builder conversation 28473c80-f12c-4b47-82b6-882fecf5d5d8)
+- review_r03 (independent review rev-w1-b, Tobin-run commit bdd5bec9e, exterior 7.80, interior 8.85, not accepted,
+  failed gate no_unresolved_material_discrepancy) is review 1 of 3 for this session. It is consumed by r04.
+- **r04 is built, rendered and ready for review 2:** asset SHA-256 6d082f19a8f1907c0590a22f1e930e2c3b3b83f476d01e047a9ac60e6eab809c (Blender 5.2.3; cache copy
+  `assets/r04_6d082f19a8f1.blend`). `r04/fresh_open.json` passes. The render set is finalized in
+  `audit/potter_engineering/second_pass/r04/`. Changes are listed per finding in change_log r04. The prompt is
+  `review_prompts/r04_primary.md`.
+- Review folder for the next reviewer: `audit/potter_engineering/second_pass/review_r04/`.
+- The asset was last saved by Blender 5.2.3 (not 5.3), so overwriting it was safe.
+- Raw-byte sha_check MISMATCH comes from the CRLF checkout only; the LF-normalised hashes match the snapshot header.
+- Next: when review 2 returns, record it in status.json, fix the findings as r05 (`plans/build_final.json rev=r05`),
+  render, commit. Cap: 3 reviews this session.
+
 ## Session 2026-12-08 (addendum SESSION_2026-12-08.md; builder conversation 658a8275-184e-48db-aa56-ec597fff717a)
 - Branch is now `master`. Review cap: at most 3 reviews this session; the coordinator workflow spawns reviewers
   (builders no longer spawn them). Reviews this session: 0.

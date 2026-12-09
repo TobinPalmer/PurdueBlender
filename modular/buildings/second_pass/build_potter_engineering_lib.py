@@ -277,6 +277,32 @@ def brick_like(name, c1, c2, mortar, bw, rh, msize, rough, offset=0.5, bump=0.25
     return m
 
 
+def aggregate(name, matrix, scale=70.0):
+    """r04: exposed-aggregate concrete (D-tower stairwell walls, review_r03 item 8): per-pebble random tones from a
+    Voronoi cell colour multiplied into the matrix colour, with a pebble bump [E: study2016 pp. 159, 188; Est: scale]."""
+    m, nt, out = _mat(name)
+    b = _bsdf(nt, matrix, 0.92)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    vo = nt.nodes.new("ShaderNodeTexVoronoi")
+    vo.inputs["Scale"].default_value = scale
+    nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Factor"].default_value = 0.55
+    mix.inputs[6].default_value = (*matrix, 1.0)
+    nt.links.new(vo.outputs["Color"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.invert = True
+    bp.inputs["Strength"].default_value = 0.35
+    bp.inputs["Distance"].default_value = 0.004
+    nt.links.new(vo.outputs["Distance"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    nt.links.new(b.outputs[0], out.inputs[0])
+    return m
+
+
 def precast(name, color):
     m, nt, out = _mat(name)
     b = _bsdf(nt, color, 0.82)
@@ -377,7 +403,8 @@ def make_materials():
     glass("POTR_SP_Glass_Storefront", (0.50, 0.53, 0.53), 0.25, 0.6)
     plain("POTR_SP_Frame_DarkBronze", (0.035, 0.028, 0.022), 0.4, 0.6)
     plain("POTR_SP_Roof_Membrane", (0.42, 0.42, 0.41), 0.9, 0, 0.3, 0.5)
-    brick_like("POTR_SP_RedMetal_StandingSeam", (0.33, 0.045, 0.035), (0.33, 0.045, 0.035), (0.22, 0.03, 0.025), 100.0, 0.40, 0.02, 0.45, 0.0, 0.3, 0.3)
+    # r04: brighter red (review_r03 item 6; E: streetview_northwest_loading_2017, study_2016_loading_dock)
+    brick_like("POTR_SP_RedMetal_StandingSeam", (0.52, 0.035, 0.035), (0.52, 0.035, 0.035), (0.32, 0.022, 0.022), 100.0, 0.40, 0.02, 0.45, 0.0, 0.3, 0.3)
     plain("POTR_SP_Concrete", (0.45, 0.44, 0.41), 0.9, 0, 0.25, 3)
     plain("POTR_SP_Concrete_Foundation", (0.33, 0.32, 0.30), 0.95, 0, 0.3, 3)
     plain("POTR_SP_Bollard_Yellow", (0.80, 0.55, 0.02), 0.45)
@@ -426,7 +453,7 @@ def make_materials():
     plain("POTR_SP_Interior_Net", (0.08, 0.08, 0.08), 0.8)
     plain("POTR_SP_Interior_Cabinet_RedOrange", (0.55, 0.13, 0.04), 0.5)
     plain("POTR_SP_Interior_Metal_DarkFrame", (0.06, 0.055, 0.05), 0.45, 0.6)
-    plain("POTR_SP_Interior_ExposedAggregate", (0.48, 0.44, 0.38), 0.95, 0, 0.7, 60)
+    aggregate("POTR_SP_Interior_ExposedAggregate", (0.62, 0.57, 0.50))
     plain("POTR_SP_Tree_Bark", (0.12, 0.09, 0.07), 0.95, 0, 0.4, 20)
 
 

@@ -4,7 +4,7 @@ import math
 from mathutils import Vector
 
 from build_potter_engineering_lib import (SMOOTH, Frame, add_poly, box, bucket, fbox, prism, quad_up, rects_minus, seg_frame, shrub)
-from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, ZF, ZR, holes_wall, window_unit, door_unit)
+from build_potter_engineering_ext_a import (BRICK, CONC, COP, FOUND, FR, GL, PRE, WALL, Z1, ZF, ZR, holes_wall, window_unit, door_unit)
 
 MEM, EQ, RAIL = "POTR_SP_Roof_Membrane", "POTR_SP_Equipment", "POTR_SP_Rail_Metal"
 RED, PLANT, MULCH, BOLL = "POTR_SP_RedMetal_StandingSeam", "POTR_SP_Planting", "POTR_SP_Mulch", "POTR_SP_Bollard_Yellow"
@@ -50,12 +50,17 @@ def rail_run(acc, p0, p1, h=0.92, posts=2):
     prism(acc, [a - side - up, a + side - up, a + side + up, a - side + up], d, RAIL)
 
 
-def paneled(acc, F, s0, s1, d0, d1, z0, z1, pitch=1.5):
-    fbox(acc, F, s0, s1, d0, d1, z0, z1, PRE)
+def paneled(acc, F, s0, s1, d0, d1, z0, z1, pitch=1.5, rim=0.12, depth=0.08):
+    """r04: recessed fascia panels (review_r03 item 2; E: study_2016_loading_dock.jpeg, cam68): a back field set
+    `depth` behind the face, with full-depth rims along the top, the bottom and at each panel joint and end."""
+    fbox(acc, F, s0, s1, d0, d1 - depth, z0, z1, PRE)
+    fbox(acc, F, s0, s1, d1 - depth, d1, z0, z0 + rim, PRE)
+    fbox(acc, F, s0, s1, d1 - depth, d1, z1 - rim, z1, PRE)
     n = max(1, round((s1 - s0) / pitch))
-    for k in range(1, n):
+    for k in range(0, n + 1):
         s = s0 + (s1 - s0) * k / n
-        fbox(acc, F, s - 0.008, s + 0.008, d1, d1 + 0.004, z0 + 0.01, z1 - 0.01, FR)
+        a, b = (s0, s0 + rim) if k == 0 else ((s1 - rim, s1) if k == n else (s - rim / 2, s + rim / 2))
+        fbox(acc, F, a, b, d1 - depth, d1, z0 + rim, z1 - rim, PRE)
 
 
 def steps_down(acc, x0, x1, y_edge, direction, top=0.61, n=4, g=0.3, along="y"):
@@ -126,7 +131,7 @@ def ph_wall(acc, accg, accfr, x0, y0, x1, y1, z0, zroof, ztop, windows=True):
         window_unit(accfr, accg, None, F, (a + b) / 2, b - a, za, zb, -0.15, sill=False, fw=0.03)
 
 
-def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=15.4, pitch=1.8, s_start=0.0, face_len=None):
+def ph_strip_wall(acc, x0, y0, x1, y1, z0, zroof, ztop, ext_end=False, zb=14.0, pitch=1.8, s_start=0.0, face_len=None):
     """r03 [E: cam18 2015, native px x 352-680, y 222-292]: cream precast band with vertical fins between a sill
     band and a plain cornice, over a dark brick base; no windows. Fin pitch 1.8 m [M/Est, 2026-12-07 ~23:26Z]:
     cam18 autocorrelation gives a 19 px period on the west face (~10.4-11.7 px/m there -> 1.6-1.8 m) and 10-11 px
@@ -252,13 +257,7 @@ def build_entrances():
     for x in (53.75, 56.45):
         rail_run(rail, (x, 53.9, 0.61), (x, 54.8, 0.15), posts=2)
     rail_run(rail, (57.35, 51.4, 0.61), (57.35, 53.85, 0.61), posts=3)
-    for (x0, y0, x1, y1) in ((57.45, 51.19, 58.6, 54.6),):
-        box(pl, x0, y0, 0.0, x1, y1, 0.15, MULCH)
-        for k in range(int((x1 - x0) / 0.55) + 1):
-            for j in range(int((y1 - y0) / 0.55) + 1):
-                cx, cy = x0 + 0.27 + k * 0.55 + 0.05 * math.sin(3.1 * j + k), y0 + 0.27 + j * 0.55
-                if cx < x1 - 0.1 and cy < y1 - 0.1:
-                    shrub(pl, cx, cy, 0.12, 0.30 + 0.04 * ((k + 2 * j) % 3), 0.42 + 0.08 * ((k + j) % 3), PLANT, seed=k * 7 + j)
+    box(pl, 57.45, 51.19, 0.0, 58.6, 54.6, 0.15, MULCH)  # r04: planter bed kept, shrubs removed (review_r03 item 7)
     # --- SE corner entrance (doors in the SE bay, y 2.67) ---
     # r03 [E: dscf1157 SE photo, RA7 f]: the canopy abuts the SE tower east wall (x 52.7, embedded 0.1 m) like the NE
     # one; 3 fascia panels on the south face, 2 on the east return, no west fascia; one brick pier at the SE corner
@@ -283,13 +282,31 @@ def build_dock():
     paneled(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.25, 0.0, 4.1, 5.3, 1.5)
     fbox(acc, Frame(18.3, 46.5, -1, 0), 0.0, 12.3, -0.28, 0.03, 5.3, 5.38, COP)
     fbox(acc, Frame(6.0, 46.5, 0, -1), 0.0, 4.5, -0.28, 0.03, 5.3, 5.38, COP)
-    for (x, y) in ((6.35, 46.1), (10.3, 46.1), (14.3, 46.1), (6.35, 42.4)):
+    # r04: clear-span front; only the two west-end columns (over the plaza, beyond the building) stay. The r03 columns
+    # at x 10.3 / 14.3 are gone (review_r03 item 2; E: study_2016_loading_dock.jpeg shows an open dock front)
+    for (x, y) in ((6.35, 46.1), (6.35, 42.4)):
         box(acc, x - 0.2, y - 0.2, 0.0, x + 0.2, y + 0.2, 4.5, CONC)
     box(plat, 8.7, 42.0, 0.0, 18.3, 44.5, 0.61, CONC)
-    for x in (9.5, 11.5, 13.5, 15.5, 17.3):
+    box(plat, 8.7, 44.42, 0.61, 18.3, 44.5, 0.615, BOLL)  # yellow safety edge (E: study_2016_loading_dock.jpeg)
+    for x in (9.5, 11.5, 13.5, 15.5):
         box(plat, x - 0.25, 44.5, 0.12, x + 0.25, 44.62, 0.55, "POTR_SP_Interior_Furniture_Dark")
     rail_run(bucket("POTR_SP_Ext_Entrance_Rails", "Est"), (8.9, 42.2, 0.61), (8.9, 44.3, 0.61), posts=3)
-    for (x, y) in ((8.45, 44.8), (12.0, 44.9), (15.0, 44.9), (18.0, 44.8)):
+    # r04: overhead roll-up door in the y 42 brick wall, x 11.8-14.6, head 3.6 (hole cut in ext_a NW_North) and a
+    # sloped walk down from the platform's east end along the NW block (x 16.9-18.25, y 44.5 -> 49.0) with a dark rail
+    # and yellow bollards [E: study_2016_loading_dock.jpeg; Est: sizes, slope]
+    dr = bucket("POTR_SP_Ext_Dock_RollUp_Door", "E")
+    box(dr, 11.8, 41.68, Z1, 14.6, 41.75, 3.6, FR)
+    z = Z1 + 0.12
+    while z < 3.5:
+        box(dr, 11.8, 41.75, z, 14.6, 41.77, z + 0.04, FR)
+        z += 0.15
+    box(dr, 11.7, 41.75, 3.6, 14.7, 41.95, 3.9, FR)  # coil hood / head trim
+    rp = bucket("POTR_SP_Ext_Dock_Ramp", "Est")
+    prism(rp, [(16.9, 44.5, 0.0), (16.9, 49.0, 0.0), (16.9, 49.0, 0.02), (16.9, 44.5, 0.61)], (1.35, 0, 0), CONC)
+    rail_run(rp, (16.95, 44.6, 0.6), (16.95, 48.9, 0.03), posts=4)
+    for y in (45.2, 46.6, 48.0):
+        cyl(rp, 16.75, y, 0.12, 0.0, 1.1, BOLL, 12)
+    for (x, y) in ((8.45, 44.8), (12.0, 44.9), (15.0, 44.9)):
         cyl(bucket("POTR_SP_Ext_Dock_Bollards", "E"), x, y, 0.14, 0.0, 1.1, BOLL, 12)
 
 
@@ -301,7 +318,9 @@ def red_uv(p, n):
 
 def build_leanto():
     acc = bucket("POTR_SP_Ext_NW_RedMetal_LeanTo", "E")
-    x0, x1, y0, y1, zh, zl = 18.5, 22.5, 51.75, 55.1, 2.4, 1.2
+    # r04: longer, steeper bright-red standing-seam slope (review_r03 item 6; E: streetview_northwest_loading_2017:
+    # the roof meets the wall near the F1 window heads and drops to ~0.9 m at the north edge; Est heights)
+    x0, x1, y0, y1, zh, zl = 18.5, 22.5, 51.75, 55.1, 3.0, 0.9
     prism(acc, [(x0 - 0.05, y0, zh), (x1 + 0.05, y0, zh), (x1 + 0.05, y1 + 0.08, zl - 0.03), (x0 - 0.05, y1 + 0.08, zl - 0.03)], (0, 0, 0.05), RED, uvfn=red_uv)
     k = 0
     while x0 + k * 0.4 <= x1:
@@ -335,18 +354,12 @@ def build_plaza():
     box(par, 7.1, 22.8, 0.6, 8.7, 31.0, 1.05, BRICK)
     box(par, 7.15, 22.85, 1.05, 8.65, 30.95, 1.06, MULCH)
     pl = bucket("POTR_SP_Ext_Site_Planting", "Est")
-    for k in range(14):
-        y = 23.3 + k * 0.55
-        shrub(pl, 7.7 + 0.08 * math.sin(1.3 * k), y, 1.03, 0.30 + 0.04 * (k % 3), 0.42 + 0.07 * ((k * 2) % 3), PLANT, seed=40 + k)
-        if k % 2 == 0:
-            shrub(pl, 8.25, y + 0.27, 1.03, 0.26, 0.36 + 0.05 * (k % 3), PLANT, seed=80 + k)
+    # r04: the three plaza trees and the planter shrubs are gone (no site landscaping in the asset; review_r03 item 7);
+    # the planter box, mulch and the tree pits stay as hardscape.
     box(par, 0.72, 26.45, 0.6, 7.1, 26.75, 1.0, BRICK)
     box(par, 0.69, 26.42, 1.0, 7.1, 26.78, 1.05, COP)
-    trunks = bucket("POTR_SP_Ext_Site_Tree_Trunks", "Est")
     for i, (tx, ty) in enumerate(((3.0, 21.3), (5.7, 22.7), (3.3, 24.9))):
         box(par, tx - 0.6, ty - 0.6, 0.6, tx + 0.6, ty + 0.6, 0.62, MULCH)
-        cyl(trunks, tx, ty, 0.12, 0.62, 2.8, BARK, 10)
-        shrub(pl, tx, ty, 2.4, 1.7 - 0.1 * i, 4.8 - 0.3 * i, PLANT, seed=120 + 9 * i, n=14)
     # benches on the deck (r03: the y 27 bench moved to y 28.6, clear of the dividing curb)
     for y in (28.6, 36.0, 40.0):
         box(acc, 2.2, y - 0.9, 0.6, 2.7, y + 0.9, 1.05, CONC)

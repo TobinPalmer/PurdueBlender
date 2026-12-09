@@ -3,9 +3,9 @@
 All furnishing is an estimate [Est] except where interior_layout.md names the use (K.S. Fu Room 234 seats 50,
 Malott Commons, room 141 POTR lab with 12 workstations and a meeting table). Runs after int_b (uses int_b.WALLS).
 """
-from build_potter_engineering_lib import Frame, box, bucket, quad_up
+from build_potter_engineering_lib import Frame, box, bucket, quad_down, quad_up
 from build_potter_engineering_ext_a import ZB, Z1, Z2, Z3, WALL
-from build_potter_engineering_int_b import WALLS, hits_wall, inside
+from build_potter_engineering_int_b import WAFFLE, WALLS, hits_wall, inside
 from build_potter_engineering_int_a import CEIL_H, plates
 
 WOOD, DARK, MGREY = "POTR_SP_Interior_Wood", "POTR_SP_Interior_Furniture_Dark", "POTR_SP_Interior_Metal_Grey"
@@ -247,12 +247,12 @@ def robot_pool(a, px0, py0, px1, py1, z, h=0.84):
             box(a, x - 0.02, y - 0.02, z, x + 0.02, y + 0.02, z + h - 0.02, POOLF)
 
 
-def netted_arena(a, x0, y0, x1, y1, z, h=2.5, step=0.125, open_w=False):
+def netted_arena(a, x0, y0, x1, y1, z, h=2.5, step=0.125, open_w=False, s=0.006):
     """r03: safety-netted drone/robot arena, 2.5 m high [E: SMART Lab facilities page (RA8 e) gives 5.0 x 3.5 x 2.5 m;
     black floor-to-ceiling netting beside the pool in the smartlab_potr141 sheet photo; Est: footprint, dark frame,
     mesh drawn as 12 mm strings every ~0.125 m on the sides and the roof]. open_w: no net on the west side (the arena
     backs onto the room wall, RA10 c)."""
-    zt, s = z + h, 0.006
+    zt = z + h
     mx = (x0 + x1) / 2
     for (x, y) in ((x0, y0), (x1 - 0.05, y0), (x0, y1 - 0.05), (x1 - 0.05, y1 - 0.05), (mx - 0.025, y0),
                    (mx - 0.025, y1 - 0.05), (x0, (y0 + y1) / 2 - 0.025), (x1 - 0.05, (y0 + y1) / 2 - 0.025)):
@@ -338,7 +338,11 @@ def room_141_lab():
     box(a, 9.17, 31.7, z, 9.47, 32.2, z + CEIL_H, WALL)  # west-wall pilaster [M: plan y 31.7-32.2; Est: depth]
     box(a, 9.48, 31.45, z + 0.9, 9.49, 32.45, z + 2.2, WB)  # projection screen hung on the pilaster
     box(a, 9.47, 31.42, z + 2.2, 9.55, 32.48, z + 2.28, DARK)  # screen roller case
-    netted_arena(a, 9.25, 30.9, 13.2, 35.15, z, open_w=True)
+    # r04 (review_r03 item 8; E: smartlab sheet dronearena.png, a view from inside the net looking west with the three
+    # windows, the window desk and the pilaster screen all under the net): the arena now spans y 28.0-33.6 (encloses
+    # the northern window triplet y 28.55-30.37 and the pilaster) and x 9.25-12.75 (clear of the cubicles at x 12.9;
+    # ~5.6 x 3.5 m vs 5.0 x 3.5 m on the facilities page, Est); finer, thinner dark mesh.
+    netted_arena(a, 9.25, 28.0, 12.75, 33.6, z, step=0.1, s=0.003, open_w=True)
     robot_pool(a, 13.35, 30.25, 15.33, 33.25, z)
     box(a, 13.6, 33.55, z, 14.05, 34.1, z + 1.33, MGREY)  # file cabinet on the back wall
     box(a, 14.25, 34.105, z + 0.9, 15.3, 34.125, z + 2.1, WB)  # whiteboard on the back wall
@@ -357,9 +361,16 @@ def room_141_lab():
 
 
 def room_205_spine():
-    """Back panel and reagent shelf behind the kept first-pass room 205 vignette (it had no wall behind it)."""
+    """Back panel and reagent shelf behind the kept first-pass room 205 vignette (it had no wall behind it).
+    r04 (review_r03 item 3): the r03 white 2.3 m panel (x 42.2-44.5) was wider than the casework and read as a
+    partition slicing through it. The back is now a red-orange casework back exactly on the vignette's extents
+    (x 42.326-44.376, top 7.105) with matching end panels and a cap, so the unit reads as one tall casework island."""
     a = bucket("POTR_SP_Interior_F2_Room205_Lab", "Est")
-    box(a, 42.2, 10.2, Z2, 44.5, 10.34, Z2 + 2.3, WALL)
+    x0, x1, yb, top = 42.326, 44.376, 10.2, 7.105
+    box(a, x0, yb, Z2, x1, yb + 0.06, top, REDCAB)
+    for (ea, eb) in ((x0 - 0.025, x0), (x1, x1 + 0.025)):
+        box(a, ea, 9.462, Z2, eb, yb + 0.06, top, REDCAB)
+    box(a, x0 - 0.025, 9.462, top, x1 + 0.025, yb + 0.06, top + 0.03, TOP)
     for (x0, y0, x1, y1) in ((39.0, 11.3, 44.0, 12.05), (45.0, 6.0, 48.2, 6.75), (45.0, 9.3, 48.2, 10.05)):  # r03c: x <= 48.2
         bench(a, x0, y0, x1, y1, Z2, shelf=True, cab=REDCAB)  # r03: red-orange casework (study2016 room 205 photos)
     for x in (40.0, 41.6, 43.2):
@@ -383,6 +394,70 @@ def area_160():
         box(a, x, 13.6, z, x + 1.2, 14.2, z + 1.9, SHELF)
 
 
+def central_rooms():
+    """r04 (review_r03 item 8): furnish the central F2/F3 rooms that were empty in r03 [E: interior_layout.md 'lab
+    benches in the labs, desks in the offices'; Est: layout]. A 3.2 x 3.0 m grid over the central blocks between the
+    traced corridors; each spot gets a desk + chair + monitor (south blocks, offices) or a lab bench + two stools
+    (north blocks, labs) when it fits inside the floor plate and clears every traced partition (int_b.WALLS).
+    Room 205 and K.S. Fu are furnished separately and skipped."""
+    bands = {"F2": [((5.6, 23.9), "office"), ((27.0, 38.8), "lab")],
+             "F3": [((12.4, 23.9), "office"), ((27.0, 38.8), "lab")]}
+    skip = {"F2": [(37.95, 5.2, 48.35, 14.7)], "F3": []}
+    for lv, z in (("F2", Z2), ("F3", Z3)):
+        a = bucket(f"POTR_SP_Interior_{lv}_Central_Rooms_Furniture", "Est")
+        for (ya, yb), kind in bands[lv]:
+            x = 22.6
+            while x < 47.4:
+                y = ya + 1.1
+                while y + 0.45 < yb:
+                    hw = 0.75 if kind == "office" else 1.25
+                    fp = (x - hw, y - 1.05, x + hw, y + 0.42)
+                    if not any(s[0] < fp[2] and fp[0] < s[2] and s[1] < fp[3] and fp[1] < s[3] for s in skip[lv]) \
+                            and ok(lv, fp):
+                        if kind == "office":
+                            desk(a, x - 0.7, y - 0.35, x + 0.7, y + 0.35, z)
+                            monitor(a, x, y + 0.15, z)
+                            chair(a, x, y - 0.75, z, (0, 1))
+                        else:
+                            bench(a, x - 1.2, y - 0.375, x + 1.2, y + 0.375, z, shelf=True)
+                            for k in (-0.6, 0.6):
+                                stool(a, x + k, y - 0.75, z)
+                    y += 3.0
+                x += 3.2
+
+
+def waffle_ceilings():
+    """r04: exposed grey two-way concrete waffle slab with suspended 2-lamp strip fluorescents in the rooms listed in
+    int_b.WAFFLE [E: interior_layout.md, study2016 p. 242; Est: 0.9 m rib pitch, 0.15 m ribs, 0.33 m deep]. The soffit
+    sits 3 mm under the tile ceiling plane so the tile is hidden; int_b leaves these rooms without troffers."""
+    conc, lt = "POTR_SP_Concrete", "POTR_SP_Interior_LightPanel"
+    for lv, rooms in WAFFLE.items():
+        zc = {"F1": Z1, "F2": Z2, "F3": Z3}[lv] + CEIL_H
+        a = bucket(f"POTR_SP_Interior_{lv}_Waffle_Slab", "E")
+        al = bucket(f"POTR_SP_Interior_{lv}_Waffle_Strip_Lights", "Est")
+        for (rx0, ry0, rx1, ry1) in rooms:
+            x0, y0, x1, y1 = rx0 + 0.08, ry0 + 0.08, rx1 - 0.08, ry1 - 0.08
+            quad_down(a, x0, y0, x1, y1, zc - 0.003, conc)
+            zr = zc - 0.33
+            x = x0 + 0.45
+            while x < x1 - 0.2:
+                box(a, x - 0.075, y0, zr, x + 0.075, y1, zc - 0.006, conc)
+                x += 0.9
+            y = y0 + 0.45
+            while y < y1 - 0.2:
+                box(a, x0, y - 0.075, zr + 0.01, x1, y + 0.075, zc - 0.007, conc)
+                y += 0.9
+            y = y0 + 1.6
+            while y < y1 - 1.0:
+                xs = x0 + 1.0
+                while xs + 2.4 < x1 - 0.6:
+                    box(al, xs, y - 0.08, zc - 0.78, xs + 2.4, y + 0.08, zc - 0.72, lt)
+                    for xr in (xs + 0.3, xs + 2.1):
+                        box(al, xr - 0.008, y - 0.008, zc - 0.72, xr + 0.008, y + 0.008, zr, MGREY)
+                    xs += 3.2
+                y += 2.4
+
+
 def build_int_c():
     perimeter()
     ks_fu_room()
@@ -390,3 +465,5 @@ def build_int_c():
     room_141_lab()
     room_205_spine()
     area_160()
+    central_rooms()
+    waffle_ceilings()

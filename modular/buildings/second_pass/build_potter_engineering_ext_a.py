@@ -15,6 +15,8 @@ WALL, FOUND, CONC = "POTR_SP_Interior_Wall", "POTR_SP_Concrete_Foundation", "POT
 WIN_ROWS = [(5.65, 6.25), (9.90, 10.50)]
 EXPAGG = "POTR_SP_Interior_ExposedAggregate"  # r03: D-tower stairwell walls (interior_layout.md, study2016 pp. 159, 188)
 HOODS = [(6.30, 6.45), (10.55, 10.70)]
+HOOD_D = 0.15  # r04: brows project 0.15 m beyond the fin faces (review_r03 item 4; E: purdue_exterior, sv_east 2017)
+WIN_W = 1.20  # r04: F2/F3 precast window width, nearly the clear bay between fins (review_r03 item 4; E: photos)
 
 
 def window_unit(acc_f, acc_g, acc_s, F, c, w, za, zb, dglass, sill=True, fw=0.04):
@@ -57,7 +59,7 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
     fbox(ap, F, s0, s1, -0.6 - t, 0.0, 13.2, ZTOP, PRE)
     fbox(ap, F, s0, s1, -0.63 - t, 0.03, ZTOP, ZTOP + 0.1, COP)
     # panels with window holes
-    holes = [(c - 0.425, c + 0.425, za, zb) for c in cents for (za, zb) in WIN_ROWS]
+    holes = [(c - WIN_W / 2, c + WIN_W / 2, za, zb) for c in cents for (za, zb) in WIN_ROWS]
     holes_wall(ap, F, s0, s1, -0.71 - t, -0.406, 3.5, 13.2, holes, PRE, mat_in=WALL)
     # fins
     for k in range(nmod + 1):
@@ -65,10 +67,10 @@ def precast_face(tag, F, s0, s1, sa, sb, nmod, base_z0=2.7, windows=True, f1=Non
         a, b = max(s0, s - 0.1), min(s1, s + 0.1)
         fbox(af, F, a, b, -0.406, 0.0, 3.5, 13.2, PRE)
     for za, zb in HOODS:
-        fbox(af, F, s0, s1, -0.406, 0.0, za, zb, PRE)
+        fbox(af, F, s0, s1, -0.406, HOOD_D, za, zb, PRE)
     for c in cents:
         for za, zb in WIN_ROWS:
-            window_unit(afr, ag, asl, F, c, 0.85, za, zb, -0.51)
+            window_unit(afr, ag, asl, F, c, WIN_W, za, zb, -0.51)
     # first floor
     ab = bucket(f"POTR_SP_Ext_{tag}_F1_Brick_Piers", "M")
     dw = f1.get("wall", -0.25) if f1 else -0.25
@@ -202,19 +204,23 @@ def build_facades():
     brick_face("SouthProj_East", Frame(25.4, -7.5, 0, 1), 0.0, 9.65)
     # SE bay y 2.67, x 52.7 -> 58.3: brick with doors, precast return x 56.6-58.3
     F = Frame(52.7, 2.67, 1, 0)
-    brick_face("SE_Bay", F, 0.0, 3.9, [(1.3, 3.8, Z1, 3.3, "door")])
-    precast_face("SE_Bay_Return", F, 3.9, 5.6, 3.95, 5.5, 1, windows=False, f1=dict(kind="brick", piers=[3.95, 5.35]))
+    # r04: solid red brick to the SE corner; the r03 cream precast return (x 56.6-58.3) and its F1 window are gone
+    # (review_r03 item 1; E: sv_southeast_entry_2017, purdue_exterior, cam68)
+    brick_face("SE_Bay", F, 0.0, 5.6, [(1.3, 3.8, Z1, 3.3, "door")])
     # NE bay y 51.19, x 58.3 -> 52.7: precast return then brick with two door pairs
     F = Frame(58.3, 51.19, -1, 0)
-    precast_face("NE_Bay_Return", F, 0.0, 1.7, 0.1, 1.65, 1, windows=False, f1=dict(kind="brick", piers=[0.25, 1.45]))
-    brick_face("NE_Bay", F, 1.7, 5.6, [(1.8, 3.25, Z1, 3.3, "door"), (3.35, 4.8, Z1, 3.3, "door")])
+    # r04: solid red brick to the NE corner (review_r03 item 1; E: north/NE Street View 2017)
+    brick_face("NE_Bay", F, 0.0, 5.6, [(1.8, 3.25, Z1, 3.3, "door"), (3.35, 4.8, Z1, 3.3, "door")])
     # NW block west face x 18.3, y 51.75 -> 42 (blank brick, above the dock canopy)
     brick_face("NW_Block_West", Frame(18.3, 51.75, 0, -1), 0.0, 9.75)
     # North face of the NW part y 42, x 18.3 -> 8.7: dock doors + 3 small windows on F2/F3
     F = Frame(18.3, 42.0, -1, 0)
-    ops = [(1.3, 3.0, Z1, 2.9, "door")]
-    for c in (3.7, 4.4, 5.1):
-        for za, zb in WIN_ROWS:
+    # r04: two vertical windows per upper floor instead of three slits (review_r03 item 5; E:
+    # streetview_northwest_loading_2017.png, ~0.5 x 0.85 m each, Est from the photo) and the overhead roll-up dock door
+    # (cmp_study_loading_dock.jpg; s 3.7-6.5 = x 14.6-11.8, head 3.6 Est); the door panel is built in ext_b build_dock.
+    ops = [(1.3, 3.0, Z1, 2.9, "door"), (3.7, 6.5, Z1, 3.6, "none")]
+    for c in (4.1, 4.75):
+        for za, zb in ((5.45, 6.30), (9.70, 10.55)):
             ops.append((c - 0.25, c + 0.25, za, zb, "win"))
     brick_face("NW_North", F, 0.0, 9.6, ops)
     # West brick zone x 8.7, y 42 -> 19.15. r03: two triplets of narrow windows on each of F1-F3 at y 23.63/24.55/25.48
@@ -285,7 +291,8 @@ def tower(tag, x0, x1, cy, ym_w, ym_e, sgn, slot_deg, door_y=None, slot_y=None):
     if door_y:
         holes_e.append((door_y[0], Z1, door_y[1], Z1 + 2.25))
     if slot_y is not None:
-        holes_e += [(slot_y - 0.1, c - 1.2, slot_y + 0.1, c + 1.2) for c in slot_c[1:]]
+        # r04: shorter, wider slots ~0.3 x 1.1 m (review_r03 item 5; E: cam68, DSCF1157; Est size)
+        holes_e += [(slot_y - 0.15, c - 0.55, slot_y + 0.15, c + 0.55) for c in slot_c[1:]]
 
     def uvr(p, n):
         return (p.x, p.z) if abs(n.y) > 0.7 else uvf(p, n)
