@@ -9,7 +9,7 @@ from cw_core import (
     Z_L2, Z_L2_TOP, Z_L2_CEIL, Z_L3, Z_L3_TOP, Z_L3_CEIL, Z_L4, Z_L4_TOP, Z_L4_CEIL,
 )
 from cw_mesh import (
-    add_area_light, add_curved_chair, add_sofa, add_troffer, build_partition,
+    add_area_light, add_baseboard, add_curved_chair, add_sofa, add_troffer, build_partition,
 )
 from cw_interior_l1 import _add_furn_bedroom_unit
 
@@ -24,19 +24,19 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l34):
     # 1. LEVEL 2 FLOOR SLABS & CEILINGS (strictly inside 14-vertex footprint — ZERO West SW notch protrusion!
     #    Leaves u=16.0..28.4, v=-7.7..1.85 OPEN for 2-Story Great Room Mezzanine void!)
     # -----------------------------------------------------------------------
-    b_l2.box(-28.42, 4.80, -8.82, -1.20, Z_L2, z2, "wood_plank")      # West South L2 Suites
-    b_l2.box(-28.42, 4.80, -1.16, 1.46, Z_L2, z2, "carpet_pat")       # West L2 Corridor
-    b_l2.box(0.45, 4.80, 1.50, 6.88, Z_L2, z2, "tile_floor")          # L2 Suite Bathroom (frosted North window!)
-    b_l2.box(-28.42, 0.40, 1.50, 6.88, Z_L2, z2, "wood_plank")        # West North L2 Suites
-    b_l2.box(-31.90, -28.45, -5.18, 6.85, Z_L2, z2, "concrete")       # West Stairwell L2 Landing (strictly v>=-5.18!)
+    b_l2.box(-28.20, 4.80, -8.60, -1.20, Z_L2, z2, "wood_plank")      # West South L2 Suites (inset >=0.22 m!)
+    b_l2.box(-28.20, 4.80, -1.16, 1.46, Z_L2, z2, "carpet_pat")       # West L2 Corridor
+    b_l2.box(0.45, 4.80, 1.50, 6.80, Z_L2, z2, "tile_floor")          # L2 Suite Bathroom (frosted North window!)
+    b_l2.box(-28.20, 0.40, 1.50, 6.80, Z_L2, z2, "wood_plank")        # West North L2 Suites
+    b_l2.box(-31.75, -28.25, -5.05, 6.75, Z_L2, z2, "concrete")       # West Stairwell L2 Landing (strictly inside!)
     b_l2.box(4.84, 15.95, -7.72, 1.85, Z_L2, z2, "wood_plank")        # L2 Showcase Apt Living & Kitchen!
     b_l2.box(4.84, 28.42, 1.90, 4.45, Z_L2, z2, "carpet_pat")         # East L2 Corridor & Mezzanine Overlook!
     b_l2.box(4.84, 28.42, 4.50, 8.50, Z_L2, z2, "wood_plank")         # East North L2 Suites & Elevator Lobby
-    b_l2.box(28.45, 31.40, -2.80, 7.00, Z_L2, z2, "concrete")         # East Stairwell L2 Landing (seals int_09 left!)
+    b_l2.box(28.45, 31.35, -2.70, 6.80, Z_L2, z2, "concrete")         # East Stairwell L2 Landing (seals int_09 left!)
 
-    # Unified non-overlapping L2 Ceilings (strictly inside 14-vertex exterior walls, clear of Great Room void!)
-    b_l2_ceil.box(-28.42, 4.82, -8.82, 6.95, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
-    b_l2_ceil.box(-31.90, -28.45, -5.18, 6.85, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
+    # Unified non-overlapping L2 Ceilings (strictly >=0.22 m inside 14-vertex exterior walls — ZERO SW corner specks!)
+    b_l2_ceil.box(-28.20, 4.82, -8.60, 6.82, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
+    b_l2_ceil.box(-31.75, -28.25, -5.05, 6.75, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
     b_l2_ceil.box(4.86, 15.95, -7.72, 8.56, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
     b_l2_ceil.box(16.00, 28.45, 1.90, 8.56, Z_L2_CEIL, Z_L2_CEIL + 0.10, "act_ceil")
 
@@ -69,7 +69,12 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l34):
     b_l2.box(24.0, 26.2, 4.30, 4.39, z2 + 0.02, z2 + 2.15, "chrome")
     b_l2.sign_on_wall("-V", 25.1, 4.38, z2 + 2.38, 0.52, 0.24, "CW_Sign_Exit", frame_mat="steel_dark")
     b_l2.sign_on_wall("-V", 14.0, 4.40, z2 + 1.75, 1.35, 0.90, "CW_Sign_Art", frame_mat="cherry_wood")
-    b_l2.sign_on_wall("-U", 4.72, 0.14, z2 + 1.75, 1.35, 0.90, "CW_Sign_Art", frame_mat="cherry_wood")
+    # Solid North corridor wall art (clear of ALL doorways — removed floating doorway painting at u=4.72!) + Continuous Corridor Baseboards!
+    b_l2.sign_on_wall("-V", -8.2, 1.40, z2 + 1.72, 1.35, 0.90, "CW_Sign_ArtCampus", frame_mat="cherry_wood")
+    for a0, a1 in [(-20.3, -12.1), (-10.3, -2.3), (-0.3, 4.65)]:
+        add_baseboard(b_l2, "V", -1.13, a0, a1, z2, "cherry_wood", side=1)
+    for a0, a1 in [(-22.3, -14.1), (-12.3, -4.1), (-2.3, 1.7), (3.3, 4.65)]:
+        add_baseboard(b_l2, "V", 1.41, a0, a1, z2, "cherry_wood", side=-1)
     for lu in (-22.0, -11.0, 0.0, 10.5, 20.0):
         lv = 0.14 if lu < 4.5 else 3.20
         add_troffer(b_l2_ceil, col, root, f"L_Corr2_{int(lu)}", lu, lv, Z_L2_CEIL, 0.58, 1.20, 200.0)
@@ -84,13 +89,23 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l34):
     for lu in (6.92, 8.28):
         for lv in (-4.28, -3.62):
             b_l2.cylinder_z(lu, lv, z2 + 0.02, z2 + 0.40, 0.028, "walnut", segs=8)
-    # Walnut TV Media Console + Grounded Smart TV along North living wall (strictly clear of v=1.88 partition!)
-    b_l2.box(6.2, 9.0, 1.15, 1.76, z2 + 0.02, z2 + 0.62, "walnut")
-    b_l2.box(6.5, 9.6, -3.30, -0.80, z2 + 0.015, z2 + 0.032, "carpet_pat")  # Cozy Living Area Rug (clear of legs!)
-    b_l2.box(7.35, 7.85, 1.32, 1.62, z2 + 0.64, z2 + 0.664, "steel_dark")
-    b_l2.box(7.55, 7.65, 1.44, 1.50, z2 + 0.652, z2 + 0.80, "steel_dark")
-    b_l2.box(6.65, 8.55, 1.42, 1.50, z2 + 0.72, z2 + 1.72, "steel_dark")
-    b_l2.quad_uv((6.70, 1.40, z2 + 0.76), (8.50, 1.40, z2 + 0.76), (8.50, 1.40, z2 + 1.68), (6.70, 1.40, z2 + 1.68), "CW_Sign_Monitor")
+    # Articulated Walnut TV Media Console (toe-kick, Shaker side doors + pulls, center media shelf!) + Unclipped Smart TV!
+    b_l2.box(6.55, 9.05, 1.18, 1.76, z2 + 0.02, z2 + 0.08, "steel_dark")
+    b_l2.box(6.50, 9.10, 1.15, 1.76, z2 + 0.10, z2 + 0.58, "walnut")
+    b_l2.box(6.46, 9.14, 1.12, 1.77, z2 + 0.60, z2 + 0.64, "walnut")
+    for du0, du1 in [(6.58, 7.36), (8.24, 9.02)]:
+        b_l2.box(du0, du1, 1.105, 1.132, z2 + 0.14, z2 + 0.54, "cherry_wood")
+        b_l2.box(0.5 * (du0 + du1) - 0.06, 0.5 * (du0 + du1) + 0.06, 1.072, 1.088, z2 + 0.34, z2 + 0.38, "chrome")
+    b_l2.box(7.44, 8.16, 1.105, 1.132, z2 + 0.16, z2 + 0.52, "basin_dark")     # Open recessed center media niche
+    b_l2.box(7.52, 8.08, 1.058, 1.086, z2 + 0.22, z2 + 0.29, "steel_dark")     # Streaming console box (19 mm clear!)
+    b_l2.box(6.5, 9.6, -3.30, -0.80, z2 + 0.015, z2 + 0.032, "carpet_pat")     # Cozy Living Area Rug (clear of legs!)
+    b_l2.box(7.55, 8.05, 1.32, 1.62, z2 + 0.66, z2 + 0.684, "steel_dark")
+    b_l2.box(7.75, 7.85, 1.44, 1.50, z2 + 0.672, z2 + 0.82, "steel_dark")
+    b_l2.box(6.90, 8.70, 1.42, 1.50, z2 + 0.74, z2 + 1.72, "steel_dark")
+    b_l2.quad_uv((6.95, 1.40, z2 + 0.78), (8.65, 1.40, z2 + 0.78), (8.65, 1.40, z2 + 1.68), (6.95, 1.40, z2 + 1.68), "CW_Sign_Monitor")
+    # Continuous L2 Apartment Living/Kitchen Baseboards (0/0 SAT!)
+    add_baseboard(b_l2, "V", 1.81, 4.92, 6.42, z2, "cherry_wood", side=-1)
+    add_baseboard(b_l2, "U", 15.88, -7.50, -0.65, z2, "cherry_wood", side=-1)
     # Full Student Apartment Kitchen (East half u=11.0..15.7, strictly clear of v=1.88 partition!): Cabinets, Range, Microwave, Fridge, Sink!
     b_l2.box(11.0, 15.7, 1.08, 1.76, z2 + 0.02, z2 + 0.12, "steel_dark")
     b_l2.box(11.0, 15.7, 1.05, 1.76, z2 + 0.14, z2 + 0.86, "cherry_wood")
@@ -144,15 +159,18 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l34):
     build_partition(b_l2, "U", -6.5, -8.7, -1.28, z2 + 0.02, Z_L2_CEIL + 0.04, mat="plaster_cream")
     build_partition(b_l2, "U", -0.95, -8.7, -1.28, z2 + 0.02, Z_L2_CEIL + 0.04, mat="plaster_cream")  # Proper Suite Bedroom Divider!
     build_partition(b_l2, "U", 0.42, 1.56, 6.85, z2 + 0.02, Z_L2_CEIL + 0.04, mat="plaster_white")
-    # Showcase Furnished Student Suite Bedrooms w/ Area Rug, 4-Drawer Cherry Dresser & Framed Purdue Art!
+    # Showcase Furnished Student Suite Bedrooms: bed strictly +0.63 m clear of South window jamb + Unique Bell Tower Art + Baseboards!
     _add_furn_bedroom_unit(b_l2, -6.2, -1.1, -8.4, -1.5, z2, flip_v=False)
-    _add_furn_bedroom_unit(b_l2, -0.75, 4.45, -8.4, -1.5, z2, flip_v=False)
-    b_l2.box(0.4, 3.2, -6.2, -3.6, z2 + 0.015, z2 + 0.032, "carpet_pat")  # Cozy Student Bedroom Rug!
-    b_l2.box(3.85, 4.55, -8.2, -6.4, z2 + 0.02, z2 + 0.92, "cherry_wood")  # 4-Drawer Dresser w/ pulls!
+    _add_furn_bedroom_unit(b_l2, -0.75, 4.45, -8.4, -1.5, z2, flip_v=False, bed_u=2.15)
+    b_l2.box(0.5, 3.2, -6.0, -3.6, z2 + 0.015, z2 + 0.032, "carpet_pat")    # Cozy Student Bedroom Rug!
+    b_l2.box(3.85, 4.55, -8.2, -6.4, z2 + 0.02, z2 + 0.92, "cherry_wood")   # 4-Drawer Dresser w/ pulls!
     for dz in (0.16, 0.36, 0.56, 0.76):
         b_l2.box(3.80, 3.83, -7.8, -6.8, z2 + dz, z2 + dz + 0.03, "chrome")
-    b_l2.sign_on_wall("+U", -0.85, -4.8, z2 + 1.72, 1.45, 0.96, "CW_Sign_Art", frame_mat="cherry_wood")
+    b_l2.sign_on_wall("+U", -0.85, -4.8, z2 + 1.72, 1.50, 1.00, "CW_Sign_ArtCampus", frame_mat="cherry_wood")
     b_l2.sign_on_wall("-U", 4.65, -4.8, z2 + 1.72, 1.45, 0.96, "CW_Sign_Art", frame_mat="cherry_wood")
+    add_baseboard(b_l2, "U", -0.88, -8.45, -1.32, z2, "cherry_wood", side=1)
+    add_baseboard(b_l2, "V", -8.52, -0.82, 1.45, z2, "cherry_wood", side=1)
+    add_baseboard(b_l2, "U", 4.75, -6.30, -1.32, z2, "cherry_wood", side=-1)
     add_troffer(b_l2_ceil, col, root, "L_Bed2_A", -3.6, -4.9, Z_L2_CEIL, 0.60, 1.15, 220.0)
     add_troffer(b_l2_ceil, col, root, "L_Bed2_B",  1.8, -4.9, Z_L2_CEIL, 0.60, 1.15, 220.0)
 
@@ -188,10 +206,10 @@ def build_upper_levels(col, root, b_l2, b_l2_ceil, b_l34):
     # Strictly inside 14-vertex exterior walls -> ZERO West SW notch protrusions & ZERO see-through upper windows!
     # -----------------------------------------------------------------------
     for z_fl, z_top, z_cl in [(Z_L3, Z_L3_TOP, Z_L3_CEIL), (Z_L4, Z_L4_TOP, Z_L4_CEIL)]:
-        b_l34.box(-28.42, 4.80, -8.82, 6.95, z_fl, z_top, "wood_plank")
-        b_l34.box(-31.90, -28.45, -5.18, 6.85, z_fl, z_top, "concrete")
-        b_l34.box(4.84, 28.45, -7.75, 8.56, z_fl, z_top, "wood_plank")
-        b_l34.box(28.48, 31.40, -2.80, 7.00, z_fl, z_top, "concrete")
+        b_l34.box(-28.20, 4.80, -8.60, 6.82, z_fl, z_top, "wood_plank")
+        b_l34.box(-31.75, -28.25, -5.05, 6.75, z_fl, z_top, "concrete")
+        b_l34.box(4.84, 28.45, -7.72, 8.56, z_fl, z_top, "wood_plank")
+        b_l34.box(28.48, 31.35, -2.70, 6.80, z_fl, z_top, "concrete")
         # Opaque central double-loaded corridor walls eliminating straight-through exterior sky sightlines!
         b_l34.box(-28.4, 28.3, -1.25, -1.12, z_top + 0.02, z_cl, "plaster_cream")
         b_l34.box(-28.4, 28.3, 1.42, 1.55, z_top + 0.02, z_cl, "plaster_cream")
