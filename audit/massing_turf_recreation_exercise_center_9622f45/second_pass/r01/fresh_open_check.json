@@ -1,0 +1,48 @@
+{
+  "asset": "modular\\buildings\\massing_turf_recreation_exercise_center_9622f45.blend",
+  "sha256": "d9d4fade3af4fc37f2964df36f75d0c8f43879ddb7c52db0eed53843a5f2fea6",
+  "scene": "Building_massing_turf_recreation_exercise_center_9622f45",
+  "collection": "Asset_massing_turf_recreation_exercise_center_9622f45",
+  "total_objects": 49,
+  "mesh_objects": 22,
+  "light_objects": 27,
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "trec_banner_boilerup.png",
+    "trec_ext_plaque.png",
+    "trec_lobby_welcome.png",
+    "trec_rules_sign.png",
+    "trec_scoreboard.png",
+    "trec_turf_field.png",
+    "trec_tv_schedule.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "total_verts": 21372,
+  "total_faces": 14644,
+  "bounds_min": [
+    -924.2326,
+    83.8084,
+    0.0
+  ],
+  "bounds_max": [
+    -871.7678,
+    163.1836,
+    14.48
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.004,
+  "sat_faces_audited": 10540,
+  "visible_true_2d_sat_diff_overlaps": 0,
+  "visible_true_2d_sat_same_overlaps": 0,
+  "diff_mat_overlap_pairs": {},
+  "same_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_samples": [],
+  "exterior_glass_panes_checked": 7,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}
