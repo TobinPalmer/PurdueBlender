@@ -1,4 +1,4 @@
-# PSYC second pass: coverage matrix (exterior)
+# PSYC second pass: coverage matrix (exterior + interior)
 
 Evidence strength:
 - **D**: direct ground-level or crisp oblique aerial photo of the face
@@ -8,7 +8,7 @@ Evidence strength:
 - **P**: plan (GIS / OSM / OEP) or 3DEP LiDAR height/edge data
 - **-**: none (system-consistent **estimate**)
 
-Source ids match `audit/psychological_sciences/second_pass/reference_index.json`. Interior is out of scope (exterior-only rule, brief 1.6).
+Source ids match `audit/psychological_sciences/second_pass/reference_index.json`. Exterior and interior coverage blocks are tracked below (full interior dossier in `interior_layout.md`).
 
 | Face / element | EVENTS-2022 | PEIRCE-P1 | EARCH-2617/2618 (SW) | EARCH-2621/2622/2613 (NE/NNW) | IND-ORT-2023 / ORT-1 | w001 / w004 / k7_006 | V1 | LiDAR / OSM / OEP | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,4 +27,26 @@ Source ids match `audit/psychological_sciences/second_pass/reference_index.json`
 | **Penthouse (`x -7.75..-2.95, y -1.0..7.6, z ~20.4 m`) & rooftop mechanical schedule**: red-brown brick penthouse + `0.16 m` silver cap; 8 verified F4 curbs/fans/stacks + 1 low Stem S vent (`-6.7, -22.7`); N apron & Stem N/mid & F4 NW bare | - | - | **D (2617, 2618)** | **D (2621, 2622, 2613)** | **A (3-in + LiDAR fit)** | D (w031 silhouette) | - | P | **verified (`IND-ORT-2023` + `nr=1` LiDAR)** |
 | **Materials & colours**: subdued umber-red brick, two-tone buff-grey/tan precast, dark bronze frames, reflective grey glass | **D (2022)** | **D (2022)** | **D (2007)** | **D (2001/07)** | - | D/O | **D (2014)** | - | **verified** |
 
-**Coverage summary:** Over **90% of exterior facade and roof area** is now directly covered by multi-angle daylight ground and oblique aerial photography (`1995-2023`) plus `3-inch` leaf-off orthophotography and `2018` 3DEP LiDAR. Only tree/building-occluded ground-level F1 slot counts (West wing, East half of Courtyard F1, lower Stem East) and exact vestibule door mullions remain bounded architectural estimates.
+**Exterior coverage summary:** Over **90% of exterior facade and roof area** is now directly covered by multi-angle daylight ground and oblique aerial photography (`1995-2024`) plus `3-inch` leaf-off orthophotography and `2018` 3DEP LiDAR. Only tree/building-occluded ground-level F1 slot counts (West wing, East half of Courtyard F1, lower Stem East) and exact vestibule door mullions remain bounded architectural estimates (`CAPS-BANNER-2024`, `CAPS-FRONT-2013`, and `CAPS-NW-2024` additionally verify the West Wing S/N/W brick slots behind trees and the `PSYC1` dual-bay vestibule).
+
+---
+
+## Interior spaces × sources
+
+Additional evidence codes for interior spaces:
+- **D**: direct interior photo or exterior through-glazing view into the space
+- **T**: official Purdue operational, directory, handbook, or course-schedule text (`OEP-2026`, `CAPS-HOURS-2022`, `CLIN-HB-2022`, `GRAD-HB-2018`, `PSY-SCHED-2019-2021`, `PSY-PRINTERS-2017`, `PSY-DIR-2026`)
+- **P**: structural/vertical lock from 3DEP LiDAR, 2-D projective facade window heights (`EVENTS-PSYC-2022`), or GIS (`PSYC-GIS-1`, `GIS-ADA-ENTRIES`, `OSM`)
+- **-**: none (bounded architectural **estimate** `[Est]` or explicit **`[Gap]`**; no public CAD/evacuation plan exists online)
+
+| Interior space / system | OEP-AED-2F (2026) | CLINIC-70TH-2018 | DEBRIS-2003 | CAPS-BANNER-2024 / FRONT-2013 / V1 | OEP-2026 | Handbooks / Sched / Printers / Dir | LiDAR / GIS / Facade Fit | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Vertical levels, floor count & slab-to-glazing clearance** (`4` above-grade stories + `1` basement; `F1 +0.15 m`, `F2 +4.16 m`, `F3 +8.33 m`, `F4 +12.60 m`, `Penthouse +17.00 m`; resolves `S0..S4` / `D14`) | D (`~2.64 m` ceiling) | D (`~2.64–2.74 m` ceiling) | - | D (F1 thresholds) | **T (`4 stories + basement`)** | T (`84,878 GSF` `BOT-2012`) | **P (`4.166 m` F2–F3 window pitch; `4.38 / 12.58 / 17.00 / 20.0 m` decks)** | **verified** (`[E][M]`; thresholds `±0.15 m` `[Est]`) |
+| **North Main Entrance Airlock & Reception/Waiting Lobby** (`PSYC11`, `x ~ -8.0, y 16.8..24.1`; outer storefront + inner airlock doors at `y ~ 21.2 m`; CAPS `1120` reception east / waiting west) | - | - | **D (`1120` sign, glazed sidelight, doors)** | **D (`CAPS-FRONT-2013` inner doors; `PSYC-V1` jamb/decal)** | T (`1120` CAPS) | **T (`CAPS-HOURS-2022` left/right layout)** | **P (`PSYC11` ADA + `OSM`)** | **verified** (`[E][M]`; exact inner lobby partitions `[Est]`) |
+| **Southern Stem Dual-Signed Pass-Through Concourse** (`PSYC1` W to `PSYC5` E, `x -15.8..-0.2, y -21.9..-16.1`; `"Psychological Sciences Building"` N doors + `"Peirce Hall"` S doors; clear E–W daylight sightline) | - | - | - | **D (`CAPS-BANNER-2024` through-glass E–W daylight)** | T | - | **P (`PSYC1` & `PSYC5` ADA + `IND-ORT-2023`)** | **verified** (`[E][M]`) |
+| **Circulation Spine, Central Stair/Elevator Core & East Stairwell ("Fire Chimney")** (`N–S` spine `x ~ -8.0`; `N` corridor `y ~ 16.8..18.9` via `NENeck`; Central Core under Penthouse; East Stair `x 31.48..38.86, y 16.53..20.75` + `2` N windows + `(35.2,19.0)` smoke hood; F2/F3 Peirce fire doors at `y = -24.35`) | D (2F core corridor corner) | D (1F corridor width/grid) | D | - | **T (2 stairs, fire chimney, F2/F3 Peirce fire doors, elevator)** | - | **P (Penthouse, `NENeck`, `EARCH-2621/2622`)** | **cores & primary axes verified** (`[E][M]`); Main/W-Wing loop partitions **`[Est]`** (`PSYC.html` non-public **`[Gap]`**) |
+| **Floor 1 Two-Wing Zoning (`11xx` Clinical Suite vs. `12xx` Developmental/BNS Labs)** (`1120` CAPS, `1124–1150` faculty/admin, `1135` printer, `1160` practicum classroom; `1220` printer, `1226` Infant Lab, `1230–1242` offices) | - | **D (`1130` corridor & open office)** | **D (`1120` clinic entry)** | D (F1 slots & blinds) | **T (`2 wings` on F1; `1120`)** | **T (`CLIN-HB-2022`, `PSY-PRINTERS-2017`, `PSY-SCHED`, `PSY-DIR`)** | P (Main F1 + 1-storey W Wing) | **zoning & room roster verified** (`[E]`); exact `1130+` vs `12xx` wing polarity **`[Gap]`** |
+| **Floor 2 (`21xx`) & Floor 3 (`31xx`) Single-Wing Classrooms, Computer Lab & Research Suites** (`2102, 2115, 2176` seminars; `2197` printer; 2F restrooms/AED; `3102, 3187` methods/honors lab classrooms; `3132` 12-PC lab; `3117–3186` offices/labs) | **D (2F restroom/AED corridor)** | - | - | - | **T (`1 wing` each; 2F restroom AED)** | **T (`PSY-SCHED`, `wb_shared_labs`, `PSY-PRINTERS`, `GRAD-HB`, `PSY-DIR`)** | P (`3.26 m` perimeter module) | **zoning & room roster verified** (`[E]`); classroom interior furnishings **`[Est]`** |
+| **Floor 4 (`41xx`) Locked Animal Research Facility & Penthouse** (`4121` caretaker, `4149D` fume hood; windowless vivarium `z = 12.60..17.00 m`; S service doors; `17.00..20.00 m` Penthouse) | - | - | - | - | **T (locked animal facility; `4121, 4149D`)** | - | **P (`EARCH-2617/2621`, `LIDAR-2018` F4 fans)** | **function & envelope verified** (`[E][M]`); card-locked interior partitions **`[Est]/[Gap]`** |
+| **Interior Finishes, Colours, Doors, Signage & Ceiling Lighting** (`12"×12"` cream waxed VCT, `4"` charcoal-brown cove base, `3"` dark-umber corner guards, cream drywall, flush oak doors in umber-bronze frames, brown fabric tackboards, `2×4` acoustic grid + recessed troffers) | **D (colour, 2026)** | **D (colour, 2018)** | **D (B&W, 2003)** | **D (vestibules & through-glass)** | - | - | - | **photo-verified** (`[E]`; stair/classroom/F4 finishes **`[Est]`**) |
+| **Below-Grade Basement (`B110–B182`, `z ~ -4.00 m`)** — *documented only; not modelled (`sp_render` `z >= 0` constraint)* | - | - | - | - | **T (tornado shelter, `B110` maint, IT/comp lab, `B118–B182` animal/fume-hood labs)** | **T (`B121–B123` 8-PC lab)** | P (`-4.2 m` pit at `(-22, 20)`; `BOT-2012` tunnel) | **documented (`[E][M]`), excluded from 3D below `z = 0`** |
