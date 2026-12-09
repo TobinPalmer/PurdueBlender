@@ -1,0 +1,42 @@
+{
+  "sv_04_north_leslie_e": {
+    "pano": "JJB_k1TDXx5wAxvzccBcaA",
+    "lat": 40.43685609691811,
+    "lon": -86.9112960413164,
+    "date": "2019-08",
+    "yaw": 200.9,
+    "bytes": 149481
+  },
+  "sv_05_north_leslie_w": {
+    "pano": "lc164ETZDXV-lErqdc9Q2A",
+    "lat": 40.43691243216755,
+    "lon": -86.91222741233125,
+    "date": "2019-08",
+    "yaw": 171.9,
+    "bytes": 132817
+  },
+  "sv_06_west_ravinia_n": {
+    "pano": "4WS1PpQIJeSRlTamNaTRbA",
+    "lat": 40.43639701450597,
+    "lon": -86.91330037840339,
+    "date": "2023-07",
+    "yaw": 102.1,
+    "bytes": 173215
+  },
+  "sv_07_west_aquatic_sw": {
+    "pano": "EUduU08ZxBWGZRqge37UPA",
+    "lat": 40.43552163255277,
+    "lon": -86.91345996018809,
+    "date": "2023-07",
+    "yaw": 80.0,
+    "bytes": 182397
+  },
+  "sv_08_south_athletic": {
+    "pano": "hgmfkR1x3oOkq5SKGGBIgQ",
+    "lat": 40.43500357946016,
+    "lon": -86.91186197752096,
+    "date": "2016-07",
+    "yaw": 3.9,
+    "bytes": 144478
+  }
+}
