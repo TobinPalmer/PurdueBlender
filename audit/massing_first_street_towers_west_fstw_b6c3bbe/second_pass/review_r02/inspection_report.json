@@ -1,0 +1,1645 @@
+{
+  "review_round": "review_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_first_street_towers_west_fstw_b6c3bbe.blend",
+  "sha256": "049654f550b8f64b1c7f6f2e02f10e89dfcae85603e8e2fedbbe0010ce0f3b60",
+  "sha256_matches_expected": true,
+  "contract": {
+    "scenes": [
+      "Building_massing_first_street_towers_west_fstw_b6c3bbe"
+    ],
+    "scene_ok": true,
+    "sole_collection_ok": true,
+    "root_empty": {
+      "name": "AssetRoot_massing_first_street_towers_west_fstw_b6c3bbe",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "parent": null
+    },
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      {
+        "name": "FSTW_Tex_bronze_plaque",
+        "size": [
+          1200,
+          480
+        ]
+      },
+      {
+        "name": "FSTW_Tex_campus_art",
+        "size": [
+          1000,
+          700
+        ]
+      },
+      {
+        "name": "FSTW_Tex_exit_sign",
+        "size": [
+          512,
+          220
+        ]
+      },
+      {
+        "name": "FSTW_Tex_laundry_sign",
+        "size": [
+          1200,
+          420
+        ]
+      },
+      {
+        "name": "FSTW_Tex_lobby_welcome",
+        "size": [
+          1600,
+          920
+        ]
+      },
+      {
+        "name": "FSTW_Tex_monitor_ui",
+        "size": [
+          1024,
+          600
+        ]
+      },
+      {
+        "name": "FSTW_Tex_music_sign",
+        "size": [
+          900,
+          320
+        ]
+      },
+      {
+        "name": "FSTW_Tex_portal_header",
+        "size": [
+          1600,
+          240
+        ]
+      },
+      {
+        "name": "FSTW_Tex_room_plaque",
+        "size": [
+          256,
+          192
+        ]
+      },
+      {
+        "name": "FSTW_Tex_rug_pattern",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "FSTW_Tex_sheet_music",
+        "size": [
+          900,
+          560
+        ]
+      },
+      {
+        "name": "FSTW_Tex_titan_art",
+        "size": [
+          1000,
+          700
+        ]
+      },
+      {
+        "name": "FSTW_Tex_tv_campus",
+        "size": [
+          1024,
+          576
+        ]
+      },
+      {
+        "name": "FSTW_Tex_whiteboard_notes",
+        "size": [
+          1400,
+          720
+        ]
+      }
+    ],
+    "external_libraries": [],
+    "bad_visible_lights": [],
+    "fste_leaks": [],
+    "light_count": 285,
+    "mesh_count": 12,
+    "mesh_names": [
+      "FSTW_Courtyards",
+      "FSTW_ExteriorShell",
+      "FSTW_ExteriorTrim",
+      "FSTW_F1_Furnishings",
+      "FSTW_F1_Structure",
+      "FSTW_F2_Furnishings",
+      "FSTW_F2_Structure",
+      "FSTW_F3_F6_Furnishings",
+      "FSTW_F3_F6_Structure",
+      "FSTW_Glazing",
+      "FSTW_InteriorGlazing",
+      "FSTW_MultiGableRoof"
+    ],
+    "total_verts": 405894,
+    "total_polys": 310258
+  },
+  "bounds_world_m": {
+    "x": [
+      -1005.0167,
+      -967.5346
+    ],
+    "y": [
+      -316.8046,
+      -242.2706
+    ],
+    "z": [
+      -0.1,
+      23.996
+    ],
+    "size": [
+      37.4821,
+      74.534,
+      24.096
+    ]
+  },
+  "manifest_bounds_world_m": [
+    [
+      -1005.172241,
+      -967.099976
+    ],
+    [
+      -316.943146,
+      -242.241013
+    ],
+    [
+      0.16,
+      22.65
+    ]
+  ],
+  "materials_summary": {
+    "total_materials": 82,
+    "flat_2node_untextured_count": 0,
+    "flat_2node_untextured": [],
+    "materials_with_bump_count": 63,
+    "materials_without_bump": [
+      "FSTW_Art_BellTower",
+      "FSTW_Art_FSTWPrint",
+      "FSTW_Glass_EntryPortal",
+      "FSTW_Glass_Exterior",
+      "FSTW_Glass_FrostedPrivacy",
+      "FSTW_Glass_Interior",
+      "FSTW_Prop_SheetMusic",
+      "FSTW_Prop_WhiteboardUI",
+      "FSTW_Sign_BronzePlaque",
+      "FSTW_Sign_Directory",
+      "FSTW_Sign_Exit",
+      "FSTW_Sign_Laundry",
+      "FSTW_Sign_Music",
+      "FSTW_Sign_PortalHeader",
+      "FSTW_Sign_RoomPlaque",
+      "FSTW_Tex_LobbyRug",
+      "FSTW_UI_MonitorScreen",
+      "FSTW_UI_TitanClubTV"
+    ]
+  },
+  "sat_coplanar_audit": {
+    "triangles_tested": 650940,
+    "bvh_candidate_pairs": 534426,
+    "elapsed_s": 4.5,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "same_normal_count": 5,
+          "opp_normal_count": 251,
+          "total_count": 256,
+          "by_pair": {
+            "FSTW_F3_F6_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze (oppN)": 104,
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_IndianaLimestone (oppN)": 40,
+            "FSTW_F2_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F2_Structure:FSTW_Metal_DarkBronze (oppN)": 26,
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_Brick_PurdueRed (oppN)": 25,
+            "FSTW_F1_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F1_Structure:FSTW_Metal_DarkBronze (oppN)": 24,
+            "FSTW_ExteriorShell:FSTW_Brick_PurdueRed <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 21,
+            "FSTW_ExteriorShell:FSTW_Brick_PurdueRed <-> FSTW_ExteriorTrim:FSTW_Limestone_Trim (oppN)": 4,
+            "FSTW_Courtyards:FSTW_Foliage_Boxwood <-> FSTW_Courtyards:FSTW_Foliage_Bright (sameN)": 3,
+            "FSTW_ExteriorShell:FSTW_IndianaLimestone <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 3,
+            "FSTW_Courtyards:FSTW_Foliage_Olive <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (oppN)": 2,
+            "FSTW_Courtyards:FSTW_Foliage_Bright <-> FSTW_Courtyards:FSTW_Foliage_Olive (oppN)": 2,
+            "FSTW_Courtyards:FSTW_Foliage_Olive <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (sameN)": 2
+          },
+          "same_normal_samples": [
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.1,
+              "overlap_cm2": 2.23,
+              "dxyz": [
+                20.5,
+                -18.94,
+                0.79
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.114,
+              "overlap_cm2": 2.32,
+              "dxyz": [
+                6.5,
+                -16.67,
+                0.75
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Olive",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.092,
+              "overlap_cm2": 19.88,
+              "dxyz": [
+                13.15,
+                18.56,
+                0.72
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.13,
+              "overlap_cm2": 2.44,
+              "dxyz": [
+                6.39,
+                9.06,
+                0.88
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Olive",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.061,
+              "overlap_cm2": 19.34,
+              "dxyz": [
+                6.48,
+                -5.97,
+                0.68
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 6,
+          "total_count": 6,
+          "by_pair": {
+            "FSTW_F2_Structure:FSTW_Int_StairConcrete <-> FSTW_F3_F6_Structure:FSTW_Int_StairConcrete (oppN)": 3,
+            "FSTW_F1_Structure:FSTW_Int_StairConcrete <-> FSTW_F2_Structure:FSTW_Int_StairConcrete (oppN)": 3
+          },
+          "same_normal_samples": []
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 127,
+          "opp_normal_count": 768,
+          "total_count": 895,
+          "by_pair": {
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 320,
+            "FSTW_F3_F6_Structure:FSTW_Int_DrywallCream <-> FSTW_F3_F6_Structure:FSTW_Int_DrywallCream (oppN)": 246,
+            "FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze <-> FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze (sameN)": 72,
+            "FSTW_F1_Structure:FSTW_Int_DrywallCream <-> FSTW_F1_Structure:FSTW_Int_DrywallCream (oppN)": 66,
+            "FSTW_F2_Structure:FSTW_Int_DrywallCream <-> FSTW_F2_Structure:FSTW_Int_DrywallCream (oppN)": 65,
+            "FSTW_F3_F6_Structure:FSTW_Int_StairConcrete <-> FSTW_F3_F6_Structure:FSTW_Int_StairConcrete (oppN)": 36,
+            "FSTW_F2_Structure:FSTW_Metal_DarkBronze <-> FSTW_F2_Structure:FSTW_Metal_DarkBronze (sameN)": 24,
+            "FSTW_F1_Structure:FSTW_Metal_DarkBronze <-> FSTW_F1_Structure:FSTW_Metal_DarkBronze (sameN)": 24,
+            "FSTW_F1_Furnishings:FSTW_Stone_Quartz <-> FSTW_F1_Furnishings:FSTW_Stone_Quartz (oppN)": 13,
+            "FSTW_F2_Structure:FSTW_Int_StairConcrete <-> FSTW_F2_Structure:FSTW_Int_StairConcrete (oppN)": 9,
+            "FSTW_F3_F6_Furnishings:FSTW_Stone_Quartz <-> FSTW_F3_F6_Furnishings:FSTW_Stone_Quartz (oppN)": 7,
+            "FSTW_Courtyards:FSTW_Foliage_Boxwood <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (sameN)": 6,
+            "FSTW_F1_Structure:FSTW_Int_StairConcrete <-> FSTW_F1_Structure:FSTW_Int_StairConcrete (oppN)": 6,
+            "FSTW_Courtyards:FSTW_Foliage_Bright <-> FSTW_Courtyards:FSTW_Foliage_Bright (sameN)": 1
+          },
+          "same_normal_samples": [
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.442,
+              "overlap_cm2": 51.84,
+              "dxyz": [
+                16.83,
+                -18.82,
+                0.46
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.811,
+              "overlap_cm2": 6.88,
+              "dxyz": [
+                12.61,
+                -18.31,
+                0.35
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.57
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.42
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.27
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F2_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F2_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                7.11
+              ]
+            }
+          ]
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "same_normal_count": 5,
+          "opp_normal_count": 251,
+          "total_count": 256,
+          "by_pair": {
+            "FSTW_F3_F6_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze (oppN)": 104,
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_IndianaLimestone (oppN)": 40,
+            "FSTW_F2_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F2_Structure:FSTW_Metal_DarkBronze (oppN)": 26,
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_Brick_PurdueRed (oppN)": 25,
+            "FSTW_F1_Furnishings:FSTW_Int_BathFloorTile <-> FSTW_F1_Structure:FSTW_Metal_DarkBronze (oppN)": 24,
+            "FSTW_ExteriorShell:FSTW_Brick_PurdueRed <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 21,
+            "FSTW_ExteriorShell:FSTW_Brick_PurdueRed <-> FSTW_ExteriorTrim:FSTW_Limestone_Trim (oppN)": 4,
+            "FSTW_Courtyards:FSTW_Foliage_Boxwood <-> FSTW_Courtyards:FSTW_Foliage_Bright (sameN)": 3,
+            "FSTW_ExteriorShell:FSTW_IndianaLimestone <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 3,
+            "FSTW_Courtyards:FSTW_Foliage_Olive <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (oppN)": 2,
+            "FSTW_Courtyards:FSTW_Foliage_Bright <-> FSTW_Courtyards:FSTW_Foliage_Olive (oppN)": 2,
+            "FSTW_Courtyards:FSTW_Foliage_Olive <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (sameN)": 2
+          },
+          "same_normal_samples": [
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.1,
+              "overlap_cm2": 2.23,
+              "dxyz": [
+                20.5,
+                -18.94,
+                0.79
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.114,
+              "overlap_cm2": 2.32,
+              "dxyz": [
+                6.5,
+                -16.67,
+                0.75
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Olive",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.092,
+              "overlap_cm2": 19.88,
+              "dxyz": [
+                13.15,
+                18.56,
+                0.72
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Bright",
+              "sep_mm": 0.13,
+              "overlap_cm2": 2.44,
+              "dxyz": [
+                6.39,
+                9.06,
+                0.88
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Olive",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.061,
+              "overlap_cm2": 19.34,
+              "dxyz": [
+                6.48,
+                -5.97,
+                0.68
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 6,
+          "total_count": 6,
+          "by_pair": {
+            "FSTW_F2_Structure:FSTW_Int_StairConcrete <-> FSTW_F3_F6_Structure:FSTW_Int_StairConcrete (oppN)": 3,
+            "FSTW_F1_Structure:FSTW_Int_StairConcrete <-> FSTW_F2_Structure:FSTW_Int_StairConcrete (oppN)": 3
+          },
+          "same_normal_samples": []
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 127,
+          "opp_normal_count": 768,
+          "total_count": 895,
+          "by_pair": {
+            "FSTW_ExteriorShell:FSTW_Int_DrywallCream <-> FSTW_ExteriorShell:FSTW_Int_DrywallCream (oppN)": 320,
+            "FSTW_F3_F6_Structure:FSTW_Int_DrywallCream <-> FSTW_F3_F6_Structure:FSTW_Int_DrywallCream (oppN)": 246,
+            "FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze <-> FSTW_F3_F6_Structure:FSTW_Metal_DarkBronze (sameN)": 72,
+            "FSTW_F1_Structure:FSTW_Int_DrywallCream <-> FSTW_F1_Structure:FSTW_Int_DrywallCream (oppN)": 66,
+            "FSTW_F2_Structure:FSTW_Int_DrywallCream <-> FSTW_F2_Structure:FSTW_Int_DrywallCream (oppN)": 65,
+            "FSTW_F3_F6_Structure:FSTW_Int_StairConcrete <-> FSTW_F3_F6_Structure:FSTW_Int_StairConcrete (oppN)": 36,
+            "FSTW_F2_Structure:FSTW_Metal_DarkBronze <-> FSTW_F2_Structure:FSTW_Metal_DarkBronze (sameN)": 24,
+            "FSTW_F1_Structure:FSTW_Metal_DarkBronze <-> FSTW_F1_Structure:FSTW_Metal_DarkBronze (sameN)": 24,
+            "FSTW_F1_Furnishings:FSTW_Stone_Quartz <-> FSTW_F1_Furnishings:FSTW_Stone_Quartz (oppN)": 13,
+            "FSTW_F2_Structure:FSTW_Int_StairConcrete <-> FSTW_F2_Structure:FSTW_Int_StairConcrete (oppN)": 9,
+            "FSTW_F3_F6_Furnishings:FSTW_Stone_Quartz <-> FSTW_F3_F6_Furnishings:FSTW_Stone_Quartz (oppN)": 7,
+            "FSTW_Courtyards:FSTW_Foliage_Boxwood <-> FSTW_Courtyards:FSTW_Foliage_Boxwood (sameN)": 6,
+            "FSTW_F1_Structure:FSTW_Int_StairConcrete <-> FSTW_F1_Structure:FSTW_Int_StairConcrete (oppN)": 6,
+            "FSTW_Courtyards:FSTW_Foliage_Bright <-> FSTW_Courtyards:FSTW_Foliage_Bright (sameN)": 1
+          },
+          "same_normal_samples": [
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.442,
+              "overlap_cm2": 51.84,
+              "dxyz": [
+                16.83,
+                -18.82,
+                0.46
+              ]
+            },
+            {
+              "obj_a": "FSTW_Courtyards",
+              "mat_a": "FSTW_Foliage_Boxwood",
+              "obj_b": "FSTW_Courtyards",
+              "mat_b": "FSTW_Foliage_Boxwood",
+              "sep_mm": 0.811,
+              "overlap_cm2": 6.88,
+              "dxyz": [
+                12.61,
+                -18.31,
+                0.35
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.56
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                16.57
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.42
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                13.41
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.041,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.27
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.036,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F3_F6_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F3_F6_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.034,
+              "overlap_cm2": 0.65,
+              "dxyz": [
+                4.96,
+                -16.68,
+                10.26
+              ]
+            },
+            {
+              "obj_a": "FSTW_F2_Structure",
+              "mat_a": "FSTW_Metal_DarkBronze",
+              "obj_b": "FSTW_F2_Structure",
+              "mat_b": "FSTW_Metal_DarkBronze",
+              "sep_mm": 0.02,
+              "overlap_cm2": 0.43,
+              "dxyz": [
+                4.96,
+                -16.68,
+                7.11
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "normals_centroid_audit": {
+    "FSTW_Courtyards": {
+      "closed_outward": 968,
+      "closed_inverted": 0,
+      "open_components": 4,
+      "inverted_samples": []
+    },
+    "FSTW_ExteriorShell": {
+      "closed_outward": 54,
+      "closed_inverted": 0,
+      "open_components": 2940,
+      "inverted_samples": []
+    },
+    "FSTW_ExteriorTrim": {
+      "closed_outward": 4218,
+      "closed_inverted": 0,
+      "open_components": 1693,
+      "inverted_samples": []
+    },
+    "FSTW_F1_Furnishings": {
+      "closed_outward": 2749,
+      "closed_inverted": 0,
+      "open_components": 130,
+      "inverted_samples": []
+    },
+    "FSTW_F1_Structure": {
+      "closed_outward": 590,
+      "closed_inverted": 0,
+      "open_components": 266,
+      "inverted_samples": []
+    },
+    "FSTW_F2_Furnishings": {
+      "closed_outward": 2911,
+      "closed_inverted": 0,
+      "open_components": 73,
+      "inverted_samples": []
+    },
+    "FSTW_F2_Structure": {
+      "closed_outward": 751,
+      "closed_inverted": 0,
+      "open_components": 318,
+      "inverted_samples": []
+    },
+    "FSTW_F3_F6_Furnishings": {
+      "closed_outward": 11596,
+      "closed_inverted": 0,
+      "open_components": 284,
+      "inverted_samples": []
+    },
+    "FSTW_F3_F6_Structure": {
+      "closed_outward": 2926,
+      "closed_inverted": 0,
+      "open_components": 1263,
+      "inverted_samples": []
+    },
+    "FSTW_Glazing": {
+      "closed_outward": 0,
+      "closed_inverted": 0,
+      "open_components": 390,
+      "inverted_samples": []
+    },
+    "FSTW_InteriorGlazing": {
+      "closed_outward": 0,
+      "closed_inverted": 0,
+      "open_components": 27,
+      "inverted_samples": []
+    },
+    "FSTW_MultiGableRoof": {
+      "closed_outward": 8,
+      "closed_inverted": 0,
+      "open_components": 22,
+      "inverted_samples": []
+    }
+  },
+  "floating_furnishings_audit": {
+    "furn_objects_checked": [
+      "FSTW_F1_Furnishings",
+      "FSTW_F2_Furnishings",
+      "FSTW_F3_F6_Furnishings"
+    ],
+    "floating_groups_gt_18mm": 396,
+    "samples": [
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 2,
+        "gap_mm": 57.4,
+        "dxyz": [
+          3.32,
+          -16.66,
+          3.6
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 2,
+        "gap_mm": 57.5,
+        "dxyz": [
+          3.38,
+          16.64,
+          3.6
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 1,
+        "gap_mm": 24.0,
+        "dxyz": [
+          4.95,
+          -8.9,
+          0.43
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 1,
+        "gap_mm": 24.0,
+        "dxyz": [
+          4.98,
+          5.67,
+          0.43
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 1,
+        "gap_mm": 24.0,
+        "dxyz": [
+          -4.98,
+          -8.88,
+          0.43
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Metal_DarkBronze",
+        "parts": 2,
+        "gap_mm": 560.0,
+        "dxyz": [
+          4.96,
+          -0.01,
+          3.0
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Metal_DarkBronze",
+        "parts": 2,
+        "gap_mm": 560.0,
+        "dxyz": [
+          -4.96,
+          0.01,
+          3.0
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Metal_Stainless",
+        "parts": 2,
+        "gap_mm": 20.0,
+        "dxyz": [
+          4.75,
+          10.3,
+          1.69
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 2,
+        "gap_mm": 22.0,
+        "dxyz": [
+          3.37,
+          8.86,
+          3.6
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Metal_Stainless",
+        "parts": 2,
+        "gap_mm": 100.0,
+        "dxyz": [
+          4.75,
+          13.56,
+          1.69
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Int_WhiteTrim",
+        "parts": 2,
+        "gap_mm": 22.0,
+        "dxyz": [
+          3.37,
+          12.09,
+          3.6
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -1.22,
+          19.22,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -1.22,
+          13.98,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -1.77,
+          19.22,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -1.77,
+          13.98,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -2.32,
+          19.22,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -2.33,
+          13.98,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -2.87,
+          19.23,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -2.87,
+          13.99,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -3.42,
+          19.23,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -3.43,
+          13.99,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -3.97,
+          19.23,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -3.97,
+          13.99,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -4.52,
+          19.23,
+          2.05
+        ]
+      },
+      {
+        "obj": "FSTW_F1_Furnishings",
+        "mat": "FSTW_Wood_Walnut",
+        "parts": 1,
+        "gap_mm": 20.0,
+        "dxyz": [
+          -4.52,
+          13.99,
+          2.05
+        ]
+      }
+    ]
+  },
+  "exterior_glazing_audit": {
+    "exterior_panes_found": 390,
+    "blocked_panes_count": 0,
+    "blocked_samples": [],
+    "partial_obstruction_count": 376,
+    "partial_obstruction_samples": [
+      {
+        "pane_idx": 0,
+        "size": [
+          1.11,
+          2.07
+        ],
+        "dxyz": [
+          5.17,
+          -14.61,
+          2.23
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 1,
+        "size": [
+          1.11,
+          2.07
+        ],
+        "dxyz": [
+          5.17,
+          -11.41,
+          2.23
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 2,
+        "size": [
+          1.11,
+          2.07
+        ],
+        "dxyz": [
+          5.18,
+          -8.41,
+          2.23
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 3,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -14.61,
+          5.56
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 4,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -11.41,
+          5.56
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 5,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.18,
+          -8.41,
+          5.56
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 6,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -14.61,
+          8.7
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 7,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -11.41,
+          8.7
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 8,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.18,
+          -8.41,
+          8.7
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 9,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -14.61,
+          11.86
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 10,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -11.41,
+          11.86
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 11,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.18,
+          -8.41,
+          11.86
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 12,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -14.61,
+          15.0
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 13,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.17,
+          -11.41,
+          15.0
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      },
+      {
+        "pane_idx": 14,
+        "size": [
+          1.11,
+          1.72
+        ],
+        "dxyz": [
+          5.18,
+          -8.41,
+          15.0
+        ],
+        "hits_pos_9": 3,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ],
+          [
+            "FSTW_ExteriorTrim",
+            "FSTW_Window_CreamAlum",
+            0.093
+          ]
+        ],
+        "sample_neg": []
+      }
+    ]
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_ext_01_east_courtyard_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_ext_02_west_courtyard_portal.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_ext_03_east_entry_sign_macro.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_ext_04_aerial_se_teardrop.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_01_east_portal_arch_check.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_02_lobby_sofa_pillows.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_03_laundry_door_props.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_04_ada_restroom_probe.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_05_2f_north_enclosed_suites.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_06_2f_suite_ensuite_door.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_07_stairwell_rails_walls.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_first_street_towers_west_fstw_b6c3bbe/second_pass/review_r02/renders/r02_int_08_2f_south_reading_alcove.png"
+  ]
+}
