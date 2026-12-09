@@ -27,14 +27,14 @@ Pull origin/master, read Section 3 of README.md and AGENT.md, and launch a paral
 All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231), **Rossen** (81, even ranks 2–156, unavailable 180/210, plus Rank 232 Felix Haas Hall), and **Tobin Mac** (35 buildings — ~30% of Rossen's original share, even ranks 158–230 excluding unavailable 180/210, **building upgrades only**). `Tobin Mac` follows the same non-Tobin rules as `Rossen`: commit and push assigned building changes directly to `origin/master`, and **never touch `purdue_campus_master.blend`** or master alignment. Priority ordering comes from [`research/second_pass/queue.json`](research/second_pass/queue.json).
 
 <!-- 10-of-10-progress:start -->
-**Last updated:** 2026-12-08 — **88 / 232 buildings verified 10/10 (144 remaining).** Tobin: **74 / 116** (42 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
+**Last updated:** 2026-12-08 — **89 / 232 buildings verified 10/10 (143 remaining).** Tobin: **75 / 116** (41 remaining, incl. user-handled R1 WALC). Tobin Mac: **10 / 35** (25 remaining). Rossen: **4 / 81** (77 remaining). Curated galleries: [`finished_buildings/`](finished_buildings/README.md).
 
 | Scope | Total buildings | Verified 10/10 | Remaining to 10/10 | Complete |
 | --- | ---: | ---: | ---: | ---: |
-| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **74** | **42** | 63.8% |
+| **Tobin** (odd ranks 1–231; master blend owner) | 116 | **75** | **41** | 64.7% |
 | **Tobin Mac** (30% of Rossen's original share; non-Tobin rules — no master edits) | 35 | **10** | **25** | 28.6% |
 | **Rossen** (remaining even ranks + Rank 232 Felix Haas; no master edits) | 81 | **4** | **77** | 4.9% |
-| **All campus buildings** | **232** | **88** | **144** | **37.9%** |
+| **All campus buildings** | **232** | **89** | **143** | **38.4%** |
 <!-- 10-of-10-progress:end -->
 
 <!-- building-upgrades-table:start -->
@@ -188,7 +188,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 146 | [Herrick Laboratories (HERL)](modular/buildings/massing_herrick_laboratories_2138103.blend) | Rossen | Remaining |
 | 147 | [Harrison Street Parking Garage](modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend) | Tobin | **[10.0/10 (r02)](audit/massing_harrison_street_parking_garage_823c7d2/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_harrison_street_parking_garage_823c7d2/) |
 | 148 | [National Soil Erosion Laboratory](modular/buildings/national_soil_erosion_laboratory.blend) | Rossen | Remaining |
-| 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | [9.65/10 ext · 9.75/10 int (r02)](audit/owen_hall/second_pass/review_r02/result.json) |
+| 149 | [Owen Hall](modular/buildings/owen_hall.blend) | Tobin | **[10.0/10 (r03)](audit/owen_hall/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/owen_hall/) |
 | 150 | [Chauncey Cooperative](modular/buildings/massing_chauncey_cooperative_fid805.blend) | Rossen | Remaining |
 | 151 | [Slayter Center for Performing Arts](modular/buildings/massing_slayter_center_for_performing_arts_f45259b.blend) | Tobin | **[10.0/10 (r03)](audit/massing_slayter_center_for_performing_arts_f45259b/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/massing_slayter_center_for_performing_arts_f45259b/) |
 | 152 | [Hanley Hall](modular/buildings/massing_hanley_hall_c8a4551.blend) | Rossen | Remaining |
