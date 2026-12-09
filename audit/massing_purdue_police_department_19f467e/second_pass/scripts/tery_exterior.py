@@ -399,10 +399,16 @@ def build_exterior(fr, mats, col, root):
         (u_sw + 0.30, v_s + 0.30, "plaster"),
         (u_se - 0.30, v_s + 0.30, "plaster"),
         (u_se - 0.30, v_se + 0.30, "tile_restroom"),
+        (u_se + 0.24, v_se + 0.30, "tile_restroom"),  # Seals reflex SE restroom corner past rightmost clerestory (int_09)!
     ]
     for cu_c, cv_c, cmat in corners_in:
-        b_int_liner.box(cu_c - 0.14, cu_c + 0.14, cv_c - 0.14, cv_c + 0.14,
+        b_int_liner.box(cu_c - 0.16, cu_c + 0.16, cv_c - 0.16, cv_c + 0.16,
                         Z_FLOOR_TOP + 0.032, Z_F1_CEIL - 0.022, cmat)
+    # Seal SW return of ADA Restroom South wall cleanly between corridor (5.09) and pilaster (u_se - 0.48)!
+    b_int_liner.box(5.09, u_se - 0.48, v_se + 0.22, v_se + 0.34,
+                    Z_FLOOR_TOP + 0.044, 2.24, "tile_restroom")
+    b_int_liner.box(5.09, u_se - 0.48, v_se + 0.22, v_se + 0.34,
+                    2.25, Z_F1_CEIL - 0.034, "plaster")
 
     # 4. Bold Two-Tier Mid-Century Terracotta-Red Roof Fascia + Dark-Bronze Cap + EPDM Deck
     # Built as 100% CONVEX rectangular bands -> ZERO black concave triangulation triangles!
@@ -544,30 +550,39 @@ def build_exterior(fr, mats, col, root):
     b_site.box(u_e + 0.08, u_e + 6.4, -0.22, 2.45, -0.05, 0.012, "concrete_walk")
     # Angled SE concrete walkway connecting South plaza & East entrance to Jischke sidewalk
     b_site.box(u_e + 6.42, u_e + 8.6, v_se - 2.0, v_ne + 2.0, -0.05, 0.010, "concrete_walk")
-    # Lush dark mulch perennial foundation beds along North & South East ribbon walls!
-    b_site.box(u_e + 0.08, u_e + 2.75, 3.05, v_ne - 0.35, -0.05, 0.022, "mulch")
-    b_site.box(u_e + 0.08, u_e + 2.45, v_se + 0.40, -3.55, -0.05, 0.022, "mulch")
-    # Continuous lush overlapping mounded flowering perennial borders (exact match to photo!)
-    for idx in range(18):
-        sv = 3.6 + idx * 1.24
-        if sv > v_ne - 0.8:
+    # Flush-recessed dark mulch perennial foundation beds cleanly into grade w/ sleek bronze lawn edging!
+    b_site.box(u_e + 0.08, u_e + 2.74, 3.05, v_ne - 0.35, -0.065, -0.008, "mulch")
+    b_site.box(u_e + 2.76, u_e + 2.84, 3.05, v_ne - 0.35, -0.052, 0.012, "bronze")
+    b_site.box(u_e + 0.08, u_e + 2.44, v_se + 0.40, -3.55, -0.065, -0.008, "mulch")
+    b_site.box(u_e + 2.46, u_e + 2.54, v_se + 0.40, -3.55, -0.052, 0.012, "bronze")
+    # Continuous lush fine-leaved flowering perennial mounds (exact match to photo!)
+    for idx in range(19):
+        sv = 3.55 + idx * 1.18
+        if sv > v_ne - 0.7:
             break
         bloom = "flower_rose" if idx % 3 != 0 else "flower_lav"
-        du_jit = ((idx * 17) % 7 - 3) * 0.07
-        b_site.shrub_perennial(u_e + 1.38 + du_jit, sv, 0.024, 0.92, 0.86, "foliage", bloom, seed=idx + 5)
-    for idx in range(17):
-        sv = -4.2 - idx * 1.28
-        if sv < v_se + 0.8:
+        du_jit = ((idx * 17) % 7 - 3) * 0.075
+        b_site.shrub_perennial(u_e + 1.38 + du_jit, sv, -0.01 + (idx % 5) * 0.011, 0.88, 0.84, "foliage", bloom, seed=idx * 7 + 11)
+    for idx in range(19):
+        sv = -4.1 - idx * 1.14
+        if sv < v_se + 0.7:
             break
-        bloom = "flower_lav" if idx < 5 else "flower_rose"
+        bloom = "flower_lav" if idx < 6 else "flower_rose"
         du_jit = ((idx * 13) % 7 - 3) * 0.06
-        b_site.shrub_perennial(u_e + 1.26 + du_jit, sv, 0.024, 0.86, 0.82, "foliage", bloom, seed=idx + 25)
-    # Lush lavender salvia bed directly in front of South canopy brick planter wall (photo match!)
+        b_site.shrub_perennial(u_e + 1.26 + du_jit, sv, -0.01 + (idx % 3) * 0.013, 0.86, 0.80, "foliage", bloom, seed=idx * 3 + 29)
+    # Lush lavender salvia bed in low flush mulch strip in front of South canopy brick planter wall!
+    b_site.box(u_e + 3.76, u_e + 4.95, -3.45, -0.15, -0.065, -0.008, "mulch")
     for idx, sv in enumerate([-3.05, -2.15, -1.25, -0.45]):
-        b_site.shrub_perennial(u_e + 4.30, sv, -0.04, 0.72, 0.74, "foliage", "flower_lav", seed=41 + idx)
-    # South monument flanking perennials
-    b_site.shrub_perennial(5.8, v_s - 3.9, 0.015, 0.75, 0.76, "foliage", "flower_rose", seed=51)
-    b_site.shrub_perennial(1.5, v_s - 3.9, 0.015, 0.72, 0.72, "foliage", "flower_lav", seed=53)
+        b_site.shrub_perennial(u_e + 4.30, sv, -0.01, 0.72, 0.72, "foliage", "flower_lav", seed=41 + idx)
+    # South monument raised limestone-curbed mulch planter beds flanking monument (zero flowers on bare concrete!)
+    for mu0, mu1, mseed, mblm in [
+        (5.26, 6.56, 51, "flower_rose"),
+        (0.84, 2.14, 53, "flower_lav"),
+    ]:
+        mv0, mv1 = v_s - 4.44, v_s - 3.66
+        b_site.box(mu0, mu1, mv0, mv1, 0.015, 0.14, "limestone")
+        b_site.box(mu0 + 0.08, mu1 - 0.08, mv0 + 0.08, mv1 - 0.08, 0.145, 0.175, "mulch")
+        b_site.shrub_perennial(0.5 * (mu0 + mu1), 0.5 * (mv0 + mv1), 0.17, 0.62, 0.66, "foliage", mblm, seed=mseed)
 
     for b in (b_ext, b_int_liner, b_glass, b_roof, b_site):
         b.build_object(col, root)

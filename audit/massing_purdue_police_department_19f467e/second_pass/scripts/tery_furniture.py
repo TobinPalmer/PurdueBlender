@@ -7,34 +7,102 @@ import math
 
 
 def add_ergonomic_chair(b_furn, cu, cv, z0, yaw=0.0, mat_seat="leather_dark"):
-    """5-star rolling ergonomic office/dispatch chair with curved 3-facet lumbar back."""
+    """5-star rolling ergonomic office/dispatch chair w/ smooth 7-segment contoured
+    curved lumbar backrest, sleek curved tubular steel J-bar support & waterfall seat!
+    """
     c, s = math.cos(yaw), math.sin(yaw)
 
     def loc(du, dv):
         return (cu + du * c - dv * s, cv + du * s + dv * c)
 
-    b_furn.cylinder_z(cu, cv, z0 + 0.07, z0 + 0.43, 0.028, "chrome", segs=12)
+    b_furn.cylinder_z(cu, cv, z0 + 0.07, z0 + 0.42, 0.026, "chrome", segs=12)
     for k in range(5):
         ang = yaw + 2.0 * math.pi * k / 5.0
         eu = cu + 0.27 * math.cos(ang)
         ev = cv + 0.27 * math.sin(ang)
-        b_furn.pipe((cu, cv, z0 + 0.09), (eu, ev, z0 + 0.055), 0.016, "steel_dark", segs=10)
-        b_furn.cylinder_z(eu, ev, z0 + 0.006, z0 + 0.050, 0.024, "steel_dark", segs=10)
-    # Sculpted seat cushion
-    b_furn.box(cu - 0.23, cu + 0.23, cv - 0.22, cv + 0.22, z0 + 0.435, z0 + 0.505, mat_seat, yaw=yaw)
-    # Clean rear spine bar strictly BEHIND backrest (zero clipping!)
-    su, sv = loc(0.0, -0.255)
-    b_furn.box(su - 0.032, su + 0.032, sv - 0.012, sv + 0.012, z0 + 0.46, z0 + 0.72, "steel_dark", yaw=yaw)
-    # Curved 3-facet lumbar backrest
-    bu, bv = loc(0.0, -0.205)
-    b_furn.box(bu - 0.17, bu + 0.17, bv - 0.028, bv + 0.028, z0 + 0.55, z0 + 0.98, mat_seat, yaw=yaw)
+        b_furn.pipe((cu, cv, z0 + 0.09), (eu, ev, z0 + 0.055), 0.015, "steel_dark", segs=10)
+        b_furn.cylinder_z(eu, ev, z0 + 0.006, z0 + 0.050, 0.022, "steel_dark", segs=10)
+    b_furn.box(cu - 0.21, cu + 0.21, cv - 0.20, cv + 0.20, z0 + 0.425, z0 + 0.455, "steel_dark", yaw=yaw)
+    b_furn.box(cu - 0.225, cu + 0.225, cv - 0.21, cv + 0.215, z0 + 0.460, z0 + 0.510, mat_seat, yaw=yaw)
+    # Sleek curved tubular steel J-bar under-seat lumbar support (zero LEGO spine block!)
+    p_hub = loc(0.0, -0.06)
+    p_knee = loc(0.0, -0.235)
+    p_lum = loc(0.0, -0.245)
+    b_furn.pipe((p_hub[0], p_hub[1], z0 + 0.41), (p_knee[0], p_knee[1], z0 + 0.43), 0.016, "steel_dark", segs=10)
+    b_furn.pipe((p_knee[0], p_knee[1], z0 + 0.43), (p_lum[0], p_lum[1], z0 + 0.64), 0.016, "steel_dark", segs=10)
+    # True smooth contoured 3D curved ergonomic lumbar backrest shell (10-seg continuous mesh, ZERO voxel steps!)
+    n_seg = 10
+    r_curve = 0.50
+    half_t = 0.017
+
+    def bpt(t_ang, dr, z_val):
+        du = (r_curve + dr) * math.sin(t_ang)
+        dv = -0.225 + (r_curve - (r_curve + dr) * math.cos(t_ang))
+        # Subtle ergonomic recline (+3.5 cm top leanback)
+        dv -= 0.035 * max(0.0, (z_val - (z0 + 0.54)) / 0.42)
+        wu, wv = loc(du, dv)
+        return (wu, wv, z_val)
+
+    def z_bounds(t_ang):
+        u_norm = t_ang / 0.45
+        zt = z0 + 0.96 - 0.045 * (u_norm * u_norm)
+        zb = z0 + 0.54 + 0.015 * (u_norm * u_norm)
+        return zb, zt
+
+    for i in range(n_seg):
+        t0 = -0.45 + 0.90 * (i / float(n_seg))
+        t1 = -0.45 + 0.90 * ((i + 1) / float(n_seg))
+        zb0, zt0 = z_bounds(t0)
+        zb1, zt1 = z_bounds(t1)
+        # Front face (facing local +v toward sitter)
+        f00, f10 = bpt(t0, -half_t, zb0), bpt(t1, -half_t, zb1)
+        f11, f01 = bpt(t1, -half_t, zt1), bpt(t0, -half_t, zt0)
+        # Back face (facing local -v away from sitter)
+        k00, k10 = bpt(t0, +half_t, zb0), bpt(t1, +half_t, zb1)
+        k11, k01 = bpt(t1, +half_t, zt1), bpt(t0, +half_t, zt0)
+        b_furn.quad_uv(f10, f00, f01, f11, mat_seat)   # +V front
+        b_furn.quad_uv(k00, k10, k11, k01, mat_seat)   # -V back
+        b_furn.quad_uv(f01, k01, k11, f11, mat_seat)   # +Z smooth arched top
+        b_furn.quad_uv(k00, f00, f10, k10, mat_seat)   # -Z smooth bottom
+        if i == 0:
+            b_furn.quad_uv(f00, k00, k01, f01, mat_seat)  # Left cap
+        if i == n_seg - 1:
+            b_furn.quad_uv(k10, f10, f11, k11, mat_seat)  # Right cap
     for side in (-1, 1):
-        wu, wv = loc(side * 0.20, -0.165)
-        b_furn.box(wu - 0.038, wu + 0.038, wv - 0.030, wv + 0.030,
-                   z0 + 0.57, z0 + 0.95, mat_seat, yaw=yaw + side * 0.35)
-        au, av = loc(side * 0.245, -0.02)
-        b_furn.box(au - 0.022, au + 0.022, av - 0.14, av + 0.14, z0 + 0.64, z0 + 0.68, "steel_dark", yaw=yaw)
-        b_furn.cylinder_z(au, av, z0 + 0.48, z0 + 0.635, 0.014, "steel_dark", segs=8)
+        au, av = loc(side * 0.25, -0.01)
+        b_furn.box(au - 0.022, au + 0.022, av - 0.13, av + 0.13, z0 + 0.64, z0 + 0.675, "steel_dark", yaw=yaw)
+        pu, pv = loc(side * 0.24, -0.03)
+        b_furn.pipe((pu, pv, z0 + 0.45), (au, av, z0 + 0.635), 0.013, "chrome", segs=8)
+
+
+def add_cafe_chair(b_furn, cu, cv, z0, yaw=0.0, mat_seat="fabric_navy"):
+    """Slender 4-leg modern break-room cafe chair w/ splayed tubular steel legs & curved wrap back."""
+    c, s = math.cos(yaw), math.sin(yaw)
+
+    def loc(du, dv):
+        return (cu + du * c - dv * s, cv + du * s + dv * c)
+
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            t_pt = loc(sx * 0.19, sy * 0.18)
+            b_pt = loc(sx * 0.23, sy * 0.22)
+            b_furn.pipe((b_pt[0], b_pt[1], z0 + 0.008), (t_pt[0], t_pt[1], z0 + 0.44), 0.013, "steel_dark", segs=8)
+    b_furn.box(cu - 0.21, cu + 0.21, cv - 0.20, cv + 0.20, z0 + 0.445, z0 + 0.485, mat_seat, yaw=yaw)
+    for sx in (-0.15, 0.15):
+        p0 = loc(sx, -0.18)
+        p1 = loc(sx, -0.21)
+        b_furn.pipe((p0[0], p0[1], z0 + 0.45), (p1[0], p1[1], z0 + 0.72), 0.012, "steel_dark", segs=8)
+    r_curve = 0.42
+    for i in range(5):
+        t0 = -0.48 + 0.96 * (i / 5.0)
+        t1 = -0.48 + 0.96 * ((i + 1) / 5.0)
+        tm = 0.5 * (t0 + t1)
+        du = r_curve * math.sin(tm)
+        dv = -0.21 + r_curve * (1.0 - math.cos(tm))
+        su, sv = loc(du, dv)
+        seg_w = (r_curve * (t1 - t0)) * 0.52
+        b_furn.box(su - seg_w, su + seg_w, sv - 0.015, sv + 0.015,
+                   z0 + 0.64, z0 + 0.85, mat_seat, yaw=yaw + tm)
 
 
 def add_plush_armchair(b_furn, cu, cv, z0, yaw=0.0, mat_fab="fabric_navy"):
@@ -175,16 +243,18 @@ def add_sculpted_toilet(b_furn, cu, cv, z0, facing="+V"):
     # Recessed dark-water interior bottom + true 3D HOLLOW porcelain bowl rim!
     b_furn.cylinder_z(bu, bv, z0 + 0.352, z0 + 0.362, 0.130, "basin_dark", segs=16)
     b_furn.hollow_ring_z(bu, bv, z0 + 0.370, z0 + 0.440, 0.138, 0.198, "porcelain", segs=18)
-    # Rear ceramic cistern tank & lid
     tu, tv = loc(0.0, -0.14)
     b_furn.box(tu - 0.20, tu + 0.20, tv - 0.095, tv + 0.095, z0 + 0.39, z0 + 0.79, "porcelain", yaw=yaw)
     b_furn.box(tu - 0.215, tu + 0.215, tv - 0.11, tv + 0.11, z0 + 0.795, z0 + 0.835, "porcelain", yaw=yaw)
     fu, fv = loc(0.22, -0.11)
     b_furn.box(fu - 0.025, fu + 0.025, fv - 0.015, fv + 0.015, z0 + 0.72, z0 + 0.75, "chrome", yaw=yaw)
-    # Rear stainless ADA grab bar
-    g0 = loc(-0.42, -0.26)
-    g1 = loc(0.42, -0.26)
-    b_furn.pipe((g0[0], g0[1], z0 + 0.90), (g1[0], g1[1], z0 + 0.90), 0.018, "chrome", segs=10)
+    fl_u, fl_v = loc(0.0, -0.05)
+    b_furn.cylinder_z(fl_u, fl_v, z0 + 0.84, z0 + 1.04, 0.022, "chrome", segs=12)
+    fl_h = loc(0.14, -0.05)
+    b_furn.pipe((fl_u, fl_v, z0 + 1.00), (fl_h[0], fl_h[1], z0 + 1.00), 0.012, "chrome", segs=8)
+    g0 = loc(-0.44, -0.26)
+    g1 = loc(0.44, -0.26)
+    b_furn.pipe((g0[0], g0[1], z0 + 0.92), (g1[0], g1[1], z0 + 0.92), 0.019, "chrome", segs=10)
 
 
 def add_vanity_station(b_furn, u0, u1, v_back, z0, n_sinks=3):
@@ -230,10 +300,11 @@ def add_vanity_station(b_furn, u0, u1, v_back, z0, n_sinks=3):
         b_furn.pipe((su + 0.24, v_back - 0.11, z0 + 1.03), (su + 0.24, v_back - 0.19, z0 + 1.01),
                     0.008, "chrome", segs=8)
 
-    # Wall-mounted stainless paper towel dispenser & grounded stainless waste bin beside vanity
-    b_furn.box(u0 - 0.54, u0 - 0.18, v_back - 0.18, v_back - 0.02, z0 + 1.16, z0 + 1.56, "chrome")
-    b_furn.box(u0 - 0.52, u0 - 0.16, v_back - 0.36, v_back - 0.04, z0 + 0.008, z0 + 0.68, "steel_dark")
-    b_furn.box(u0 - 0.50, u0 - 0.18, v_back - 0.34, v_back - 0.06, z0 + 0.685, z0 + 0.72, "chrome")
+    # Wall-mounted stainless paper towel dispenser & grounded open-top stainless waste bin beside vanity
+    b_furn.box(u0 - 0.56, u0 - 0.16, v_back - 0.20, v_back - 0.03, z0 + 1.24, z0 + 1.66, "chrome")
+    b_furn.box(u0 - 0.50, u0 - 0.22, v_back - 0.22, v_back - 0.205, z0 + 1.26, z0 + 1.32, "steel_dark")
+    b_furn.box(u0 - 0.56, u0 - 0.16, v_back - 0.42, v_back - 0.06, z0 + 0.008, z0 + 0.70, "chrome")
+    b_furn.box(u0 - 0.52, u0 - 0.20, v_back - 0.38, v_back - 0.10, z0 + 0.705, z0 + 0.72, "steel_dark")
 
 
 def add_locker_unit(b_furn, u_back, v0, v1, z0, facing="-U"):
