@@ -48,6 +48,33 @@
       "local_path": "cache_only: refs/req5_bot_pdfs/bot_2013-05-09_physical_facilities_54660.pdf",
       "retrieval_date": "2026-12-07",
       "notes": "Reconciles initial 2010 18,000 GSF/$8.182M concept (PID 10069) with final May 2013 as-built contract (PID 11983: 15,328 GSF / 8,490 ASF, $7,636,500, Kettelhut Construction, including Alternate No. 1 South Canopy $42,000 and Alternate No. 7 Mechanical acoustical upgrade $4,800)"
+    },
+    {
+      "id": "H6",
+      "kind": "building_emergency_plan",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/baly/",
+      "provider": "Purdue University Office of Emergency Preparedness \u2014 Building Emergency Plan (BALY, rev. 2026-04-03)",
+      "local_path": "research/second_pass/buildings/massing_ralph_bettye_bailey_hall_406c4db/sources/baly_oep_page_2026-10-30.html",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms AED Location 1 in Lobby on wall between elevator and restrooms, first-floor tornado shelter-in-place (zero basement), Dudley Hall terrace/entrance EAA, and current Floor 2 staff office assignments: Room 230 (Director Bill Griffel), Room 234 (Admin Assistant Lead & Building Deputy Kris Webster), Room 242 (Associate Director & Facility Manager Amanda Dunkle)."
+    },
+    {
+      "id": "H7",
+      "kind": "pmo_newsletter_articles",
+      "url": "https://www.purdue.edu/pmo/newsletter/2022/spring/tradition-of-excellence.php",
+      "provider": "Purdue Musical Organizations \u2014 Yours in Song Official Newsletter (Spring 2022 & Fall 2023)",
+      "local_path": "cache_only: refs/interior_hunt/pmo_newsletter__article-feed.php",
+      "retrieval_date": "2026-12-09",
+      "notes": "Establishes exact Floor-1 rehearsal room-to-plan mapping: Smith Rehearsal Room (Room 117) = L.R. 1 (1,356 SF largest hall for PVGC, Purduettes, University Choir, Heart & Soul, AC3); Linda Rohrman Rehearsal Room (Room 118) = L.R. 2 (999 SF); Luhman Rehearsal Room (Room 128A) = S.R. 1 (702 SF original Purdue Bells handbell room)."
+    },
+    {
+      "id": "V1",
+      "kind": "video_walkthrough_and_transcript",
+      "url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "provider": "Purdue for Life Foundation / Purdue Alumni Association \u2014 'Tuesday Tour | Bailey Hall' (hosted by John Sautter, 2018-01-18, 21m52s)",
+      "local_path": "cache_only: refs/interior_hunt/gOsb0TqwGkk_clean_transcript.txt",
+      "retrieval_date": "2026-12-09",
+      "notes": "Continuous 21m52s interior walkthrough & 496-line transcript covering West Vestibule, Stewart Student Lounge (112), Deufel Lobby, Schwingendorf Reception Desk, Hazleton Grand Stairway, Al Stewart bronze bust, mahogany/brass Donor Wall, Smith Rehearsal Room (117 / L.R.1), Central Display-Case Corridor (678 SF), Rohrman Rehearsal Room (118 / L.R.2 w/ East choreography mirror), Sound Lock & Luhman Rehearsal Room (128A / S.R.1 handbells), and South Exit Vestibule (102 SF)."
     }
   ],
   "references": [
@@ -827,6 +854,311 @@
         "heading_deg": null,
         "perspective": "composite close-up photogrammetric & radiometric specification",
         "basis": "calibrated to FID 411, 2018 LiDAR, and P1-P8 native pixel arrays"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P11",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P11_pmo_north_curtainwall_glazing_interior_hero.jpg",
+        "bytes": 484448,
+        "width_px": 1920,
+        "height_px": 1080,
+        "original_width_px": 1920,
+        "original_height_px": 1080,
+        "sha256": "373d92a8be826a2ac90d858e00550239afc9f6241d45a3ba1f23c8af943e7ea5"
+      },
+      "url": "https://www.purdue.edu/pmo/images/_hero/bailey-hall-hero-image.jpg",
+      "page_url": "https://www.purdue.edu/pmo/newsletter/index.php",
+      "provider": "Purdue Musical Organizations (PMO)",
+      "author_license": "Purdue Musical Organizations official website hero photograph; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2021-2024 (autumn)",
+      "faces_shown": [
+        "north (logo panel + 9x8 curtain wall)",
+        "interior through glazing (Floor 2 ceiling LEDs, Row 5 spandrel shadow-box, Floor 1 Hazleton Grand Stairway)"
+      ],
+      "features_shown": [
+        "Close daylight view through North 9x8 Curtain Wall Rows 6-8 exposing white 2x2 acoustic ceiling grid at Z=+8.02 m and N-S rows of recessed linear/2x4 LED troffers",
+        "Confirms opaque dark grey-green spandrel shadow-box across Curtain Wall Row 5 (Z=+3.91..+6.03 m) concealing the Floor 2 slab edge",
+        "Shows unshaded Curtain Wall Rows 1-4 revealing Hazleton Grand Stairway and Lobby lights"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          1.5,
+          26.5
+        ],
+        "camera_height_m": 1.55,
+        "heading_deg": 185.0,
+        "perspective": "close NNE oblique of North logo panel and 9x8 curtain wall",
+        "basis": "estimated from logo panel border and curtain-wall mullion alignment"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P12",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P12_pmo_smith_rehearsal_lr1_interior_west.jpg",
+        "bytes": 166739,
+        "width_px": 1024,
+        "height_px": 576,
+        "original_width_px": 1024,
+        "original_height_px": 576,
+        "sha256": "b55b57862642617ee1adb4e762f679c12f43496245fc950fde8a7bdb9ec30c65"
+      },
+      "url": "https://www.purdue.edu/pmo/images/content/ac3-rehearsal.jpg",
+      "page_url": "https://www.purdue.edu/pmo/about/index.php",
+      "provider": "Purdue Musical Organizations (PMO)",
+      "author_license": "Purdue Musical Organizations official rehearsal photograph; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "ca. 2018-2022",
+      "faces_shown": [
+        "interior: Floor 1 Smith Rehearsal Room (Room 117 / L.R. 1, 1,356 SF) looking West"
+      ],
+      "features_shown": [
+        "High-bay (~6.0 m clear) rehearsal hall interior looking West at corridor partition wall (x=+1.55 m)",
+        "Flush warm medium-oak double acoustic doors (left/SW) and single oak door (right/NW) with vertical vision lites and red EXIT signs",
+        "Recessed central West sound/AV alcove with white wall-mounted PA speakers and large bevel-edged oatmeal fabric acoustical wall panels (Alternate No. 3)",
+        "Glossy black Yamaha grand piano, black musician chairs, rehearsal schedule whiteboards, and cream painted walls"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          11.2,
+          0.5
+        ],
+        "camera_height_m": 2.4,
+        "heading_deg": 270.0,
+        "perspective": "elevated interior wide view from top of East choral risers looking West across Smith Rehearsal Room (117)",
+        "basis": "matched to L.R. 1 West wall doors, central alcove, and South whiteboard wall on P3/D8"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P13",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P13_pmo_stewart_lounge_112_west_windows.jpg",
+        "bytes": 74713,
+        "width_px": 562,
+        "height_px": 450,
+        "original_width_px": 562,
+        "original_height_px": 450,
+        "sha256": "b7a964da9045af0e0e7a25e04ae637fddf39e1a9079a1fb19876df59d3e33ded"
+      },
+      "url": "https://www.purdue.edu/pmo/images/content/ace_food_drive_2021_rs.jpg",
+      "page_url": "https://www.purdue.edu/pmo/about/index.php",
+      "provider": "Purdue Musical Organizations (PMO)",
+      "author_license": "Purdue Musical Organizations official photograph; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2021 (winter)",
+      "faces_shown": [
+        "interior: Floor 1 Al P. Stewart Student Lounge (Room 112, 533 SF) looking West"
+      ],
+      "features_shown": [
+        "Interior view of Stewart Lounge West windows (W_N1/W_N2/W_N3) confirming clear-anodized silver aluminum interior mullions, white sill stools (Z=+1.28 m), and top-mounted white translucent solar roller shades",
+        "Smooth warm cream painted perimeter drywall, dark espresso table against window pier, tan lounge chair, and resilient flooring"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -7.5,
+          14.5
+        ],
+        "camera_height_m": 1.5,
+        "heading_deg": 270.0,
+        "perspective": "interior medium view inside Stewart Lounge (112) looking West toward Grant Street",
+        "basis": "matched to West Lounge 3-col window mullions and snow-covered Grant Street sidewalk outside"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P14",
+      "kind": "video_still_sheet",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P14_tour_2018_lobby_reception_and_hazleton_stair.jpg",
+        "bytes": 164008,
+        "width_px": 1304,
+        "height_px": 812,
+        "original_width_px": 640,
+        "original_height_px": 360,
+        "sha256": "5ed148aff07788d04ed2d5dd7504a1efdf4a695c9f5b575b74e71b83305ced29"
+      },
+      "url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "page_url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "provider": "Purdue for Life Foundation \u2014 'Tuesday Tour | Bailey Hall' (2018-01-18, timestamps 03:33, 04:12, 04:19, 08:05)",
+      "author_license": "Purdue for Life Foundation official public campus tour video; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-01-18",
+      "faces_shown": [
+        "interior: Floor 1 West Vestibule (144 SF), Deufel Lobby (692 SF), Schwingendorf Reception (125 SF), Lee Elevator (10), and Hazleton Grand Stairway (165 SF)"
+      ],
+      "features_shown": [
+        "West Vestibule clear-anodized inner storefront double doors and dark charcoal walk-off mat",
+        "Curved white-and-black Schwingendorf Reception Desk backed by warm Purdue-gold TV wall, plus stainless doors of Lee Elevator (Room 10)",
+        "Hazleton Grand Stairway 12+12 dog-leg cream terrazzo flights, Z=+2.82 m North Curtain-Wall half-landing, and off-white steel picket guardrails",
+        "Bronze bust of Dr. Albert P. Stewart on walnut/black-granite pedestal, rich mahogany Donor Recognition Wall with 4 curved brass plaques, and 24x24 cream Lobby floor tile"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -4.5,
+          10.5
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 35.0,
+        "perspective": "4-frame composite interior walkthrough of Deufel Lobby, Reception, and Hazleton Stairway",
+        "basis": "registered directly to calibrated P3/D8 plan coordinates"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P15",
+      "kind": "video_still_sheet",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P15_tour_2018_stewart_lounge_and_corridor_displays.jpg",
+        "bytes": 175867,
+        "width_px": 1304,
+        "height_px": 812,
+        "original_width_px": 640,
+        "original_height_px": 360,
+        "sha256": "4685c431c94155113a160a43996336d900f7fd190f13f2c2f069c66694150136"
+      },
+      "url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "page_url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "provider": "Purdue for Life Foundation \u2014 'Tuesday Tour | Bailey Hall' (2018-01-18, timestamps 03:46, 03:56, 09:45, 14:05)",
+      "author_license": "Purdue for Life Foundation official public campus tour video; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-01-18",
+      "faces_shown": [
+        "interior: Floor 1 Al P. Stewart Student Lounge (112), Central Display-Case Corridor (678 SF), and South Exit Vestibule (102 SF)"
+      ],
+      "features_shown": [
+        "Stewart Student Lounge (112): warm Purdue-gold East wall with 'HAIL PURDUE' bronze lyrics, two-tone brown/cream club chairs, dark espresso round cafe/bar tables, black chairs/stools, white window shades, and black vending machine",
+        "Central Corridor (678 SF): recessed floor-to-ceiling dark-mahogany and tempered-glass PMO Ensemble & Hall-of-Fame Display Cases (Alternate No. 2) with LED downlights",
+        "South Corridor end: white hollow-metal double egress doors with upper square vision lites, panic bars, and red EXIT sign opening into South Vestibule (102 SF) and outer e11 storefront"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -1.0,
+          -2.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 180.0,
+        "perspective": "4-frame composite interior walkthrough of Stewart Lounge and Central Corridor",
+        "basis": "registered directly to calibrated P3/D8 plan coordinates"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P16",
+      "kind": "video_still_sheet",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P16_tour_2018_rehearsal_rooms_lr1_lr2_sr1.jpg",
+        "bytes": 181640,
+        "width_px": 1304,
+        "height_px": 812,
+        "original_width_px": 640,
+        "original_height_px": 360,
+        "sha256": "6525e00e2c1937d6a0f2491266b82e50893c2f3202d80a9c9b7f7506a1d9db1f"
+      },
+      "url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "page_url": "https://www.youtube.com/watch?v=gOsb0TqwGkk",
+      "provider": "Purdue for Life Foundation \u2014 'Tuesday Tour | Bailey Hall' (2018-01-18, timestamps 08:55, 12:48, 12:58, 13:45)",
+      "author_license": "Purdue for Life Foundation official public campus tour video; academic reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018-01-18",
+      "faces_shown": [
+        "interior: Floor 1 Smith Rehearsal Room (117 / L.R.1), Rohrman Rehearsal Room (118 / L.R.2), and Luhman Rehearsal Room (128A / S.R.1)"
+      ],
+      "features_shown": [
+        "Smith Rehearsal Room (117 / L.R.1): 4 East windows (E_W1..E_W4) with white shades, 4-tier dark choral risers, black Yamaha grand piano, drum/PA corner, oatmeal acoustical wall panels, and ivory resilient floor",
+        "Rohrman Rehearsal Room (118 / L.R.2): cool slate-grey painted walls, full-width East choreography mirror reflecting the single black grand piano, 3-tier West risers, white binder cubbies, and upper acoustical panels",
+        "Luhman Rehearsal Room (128A / S.R.1): U-shaped black-draped Purdue Bells handbell tables with bronze handbells & music stands, beige window curtains, white storage cabinet, whiteboards, and acoustical panels"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          -7.0,
+          0.0
+        ],
+        "camera_height_m": 1.65,
+        "heading_deg": 270.0,
+        "perspective": "4-frame composite interior walkthrough of all three major rehearsal rooms",
+        "basis": "registered directly to calibrated P3/D8 plan coordinates"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D8",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D8_floor1_calibrated_interior_layout_diagram.jpg",
+        "bytes": 702817,
+        "width_px": 1600,
+        "height_px": 1821,
+        "original_width_px": 1600,
+        "original_height_px": 1821,
+        "sha256": "f66866423fc65d0aa910491d7a077741d7ca810f78dcfcb51d04a4849b6e4cd2"
+      },
+      "url": "Derived from Schmidt Associates First Floor Plan (P3, rotated 90 CW to true North-Up and calibrated to FID 411 at 28.67 px/m X, 28.81 px/m Y) + Purdue Libraries DB #304 + Purdue OEP BEP (H6) + PMO Yours in Song (H7)",
+      "page_url": null,
+      "provider": "Derived metric-calibrated Floor 1 interior layout & room directory sheet by second-pass research agent",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Computed 2026-12-09",
+      "faces_shown": [
+        "interior: Floor 1 complete architectural plan (9,065 GSF, North-Up)"
+      ],
+      "features_shown": [
+        "True North-Up First Floor CAD plan overlaid with 1-metre asset-local (X, Y) coordinate grid (+/-0.05 m wall precision)",
+        "Cross-references every architectural space to official donor/room numbers (112 Stewart Lounge, Deufel Lobby, Schwingendorf Reception, Hazleton Stair, 10 Lee Elevator, 117 Smith LR1, 118 Rohrman LR2, 128 Sound Lock + SR2, 128A Luhman SR1, South Stair, Storage/134, MEP) and resolves the 180-deg upside-down orientation bug in r01/r04 (I01)"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic North-Up Floor 1 plan with 1m local grid",
+        "basis": "calibrated to FID 411 22-vertex GIS polygon"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D9",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D9_floor2_reconstructed_zoning_and_section_diagram.jpg",
+        "bytes": 145031,
+        "width_px": 1600,
+        "height_px": 1140,
+        "original_width_px": 1600,
+        "original_height_px": 1140,
+        "sha256": "fd4aef22b89264b1414afb12011bfab567e9f7fb0335d21d8b6226ec6af2d904"
+      },
+      "url": "Derived from FID 411 (G2: F02=16.7 ft, R=33.4 ft), 2018 QL2 LiDAR (L4), D2/D4 Floor-2 window coordinates, P3 vertical cores, Purdue Libraries DB #304 (rooms 210-242), and OEP BEP (H6: rooms 230, 234, 242)",
+      "page_url": null,
+      "provider": "Derived Floor 2 constrained zoning plan & vertical slab/window clearance section by second-pass research agent",
+      "author_license": "Derived academic measurement & architectural synthesis sheet",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Computed 2026-12-09",
+      "faces_shown": [
+        "interior: Floor 2 constrained zoning plan (~6,263 GSF) and vertical E-W / North Curtain-Wall section"
+      ],
+      "features_shown": [
+        "Maps measured C-shaped 2-story shell, all 18 exterior Floor-2 windows + 9x8 Curtain Wall, and fixed vertical cores (Hazleton Stair 2S1, South Stair 2S2, Lee Elevator 2E, stacked Restrooms & Telecom)",
+        "Bounded [Est] Floor-2 layout of all 15 DB #304 + BEP rooms (7 daylit West/South offices 210/220/226/230/234/240/242, 5 practice rooms 212/218/219/224/228, Ziek Conference Room 221, Kroemer Music Library 225, Risk Staff Workroom 239) with zero partition-window clashes",
+        "Vertical section proving Z_FF1=+0.62 m, Hazleton mid-landing Z=+2.82 m, CW Row 5 spandrel shadow-box Z=+3.91..+6.03 m, Z_FF2=+5.02 m, LR1 high-bay ceiling Z=+6.65 m, and 2F ceiling grid Z=+8.02 m clear every window opening cleanly"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": 0.0,
+        "perspective": "orthographic North-Up Floor 2 plan + vertical elevation/section diagram",
+        "basis": "calibrated to FID 411, 2018 3DEP LiDAR, and D2/D4 photogrammetry"
       },
       "design_intent_only": false
     }

@@ -217,9 +217,9 @@ Cross-comparing overcast April daylight [P1], close March portrait light [P7], b
 
 ---
 
-## 7. Interior Evidence Note (Brief 1.6 Exterior-Only Scope) & Gap Register
+## 7. Interior Layout Cross-Reference & Exterior Gap Register
 
-- **Interior Evidence Inventory (Out of Scope — Exterior-Only Mode):** First-floor room layout and square footages are documented in Schmidt Associates' `BALY-First-Floor.jpg` [P3] (Lobby 692 SF, Reception 125 SF, Stewart Lounge 533 SF, L.R.1 1356 SF, L.R.2 999 SF, S.R.1 702 SF, S.R.2 171 SF, Storage 381 SF, Stairs, Elevator, Restrooms, Mechanical). Purdue Libraries DB `#304` (`lib_campus_buildings_304_data.json` [H4]) lists all 15 Floor 1 rooms and 23 Floor 2 rooms (`210–242`: Ziek Conference Room 221, Kroemer Music Library 225, Director's Office 230, practice rooms, offices) and confirms **no basement**. No Second Floor plan or interior photo set is publicly posted on `purdue.edu`. For exterior glazing support (brief 1.6), simple Floor 2 slab at `Z ≈ +5.05 m`, interior backing walls, and visible north curtain-wall stair/landing hint prevent black voids or slab-across-window defects.
+- **Full Second-Pass Interior Dossier ([interior_layout.md](interior_layout.md)):** Compiled `2026-12-09` for the updated exterior-and-interior 10/10 target (`AGENT.md`), integrating calibrated North-Up First Floor CAD coordinates (`P3, D8`), Purdue GIS `FID 411` elevation datums (`F02 = 16.7 ft = +5.09 m`, `R = 33.4 ft = +10.18 m`, `SB=B=G=0` `[G2]`), BOT May 2013 interior contract alternates (`Maregatti Interiors`, `Display cases`, `Acoustical panels`, `LED lights` `[H5]`), Purdue OEP BEP (`H6`), PMO *Yours in Song* room mappings (`H7`), PMO interior/curtain-wall photos (`P11–P13`), Purdue for Life Foundation's 22-minute *Tuesday Tour | Bailey Hall* video walkthrough & transcript (`V1, P14–P16`), Floor-2 constrained zoning & vertical window-clearance section (`D9`), procedural material/lighting targets, and active interior discrepancies (`I01–I08`).
 
 ### Specific Unresolved Gaps & Conflicts
 | Affected Face / Feature | Limitation & Sources Checked | Impact & Builder Guidance |
