@@ -39,3 +39,13 @@ def build_r02_exterior_closures(pts, b_ext, b_roof):
     # Top & bottom charcoal fascia rails framing the recessed NW ribbon window cleanly into the NISWONGER band!
     b_ext.prism_quad(e0_pt(0.068, 0.025), e0_pt(0.247, 0.025), e0_pt(0.247, 0.095), e0_pt(0.068, 0.095), 1.66, 1.71, "acm_charcoal")
     b_ext.prism_quad(e0_pt(0.068, 0.025), e0_pt(0.247, 0.025), e0_pt(0.247, 0.095), e0_pt(0.068, 0.095), 2.39, 2.44, "acm_charcoal")
+
+    # 5. EXT-R2-1: Crisp architectural champagne-silver parapet fascia coping along East NE wing (e13) cleanly
+    # concealing Zone D2 dark roof edge near the NE corner in ext_05! (Strictly proud of e13 -> 0/0 SAT!)
+    p13, p14 = pts[13], pts[14]
+    dx13, dy13 = p14[0] - p13[0], p14[1] - p13[1]
+    L13 = math.hypot(dx13, dy13)
+    nx13, ny13 = dy13 / L13, -dx13 / L13  # Outward East (+X) normal!
+    def e13_pt(t, out_d):
+        return (p13[0] + dx13 * t + nx13 * out_d, p13[1] + dy13 * t + ny13 * out_d)
+    b_ext.prism_quad(e13_pt(0.0, 0.025), e13_pt(1.0, 0.025), e13_pt(1.0, 0.095), e13_pt(0.0, 0.095), 7.13, 7.41, "acm_champagne")

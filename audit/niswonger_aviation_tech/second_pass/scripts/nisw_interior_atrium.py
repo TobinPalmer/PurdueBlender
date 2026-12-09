@@ -168,9 +168,8 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     b_int.box(-35.2, -23.2, 22.0, 32.8, 0.09, z0, "tile_cafe")
     # Angled ceiling slab tracking West exterior wall e00 tightly -> ZERO left ceiling-wall black gap (INT-R1-1!)
     b_ceil.prism_quad((-36.9, 21.8), (-22.8, 21.8), (-22.8, 33.2), (-34.6, 33.2), 3.85, 3.95, "act_ceil")
-    # Seal X=-23.0 up to Z=4.22 between Y=21.0..36.8 (NO door behind SATT plaque!), move corridor door North to 38.2..39.8!
-    build_seamless_partition(b_int, "X", -23.0, 21.0, 36.8, doors=[(25.5, 28.0, "door")], z0=z0 + 0.018, z1=4.22)
-    build_seamless_partition(b_int, "X", -23.0, 36.84, 41.15, doors=[(38.2, 39.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # ONE continuous uninterrupted X=-23.0 partition from Y=21.0..41.15 at z1=4.22 -> ZERO vertical seam behind SATT plaque (INT-R2-1c!)
+    build_seamless_partition(b_int, "X", -23.0, 21.0, 41.15, doors=[(25.5, 28.0, "door"), (38.2, 39.8, "door")], z0=z0 + 0.018, z1=4.22)
     build_seamless_partition(b_int, "Y", 33.0, -34.7, -23.1, doors=[(-29.5, -27.5, "door")], z0=z0 + 0.018, z1=3.90)
     # Closed walnut-trimmed interior double doors at Cafe->Lecture Hall (X=-23.0) & Cafe->SATT (Y=33.0)!
     b_furn.box(-23.08, -22.92, 25.58, 27.92, z0 + 0.02, z0 + 2.08, "walnut")
@@ -278,8 +277,8 @@ def build_atrium_and_north_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
     # Unified East Spine ceiling slab covers Restroom/Avionics/Gallery/Vestibule w/ ZERO seams & 0/0 SAT!
     # -----------------------------------------------------------------------
     b_int.box(4.3, 14.9, 33.7, 42.4, 0.09, z0, "tile_restroom")
-    # Extend Y=33.6 cleanly from X=4.30 to X=19.65 (clear of X=4.2 T-junction & sealing back-right slit in int_07!)
-    build_seamless_partition(b_int, "Y", 33.6, 4.30, 19.65, doors=[(15.8, 17.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # Extend Y=33.6 cleanly from X=4.30 to X=19.55 (0.16 m strictly inside e13 outer brick -> sealed indoors & ZERO exterior poke!)
+    build_seamless_partition(b_int, "Y", 33.6, 4.30, 19.55, doors=[(15.8, 17.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
     # Stop X=15.0 partition cleanly at Y=42.45 (clear of North exterior window -> 0/188 blocked glazing!)
     build_seamless_partition(b_int, "X", 15.0, 33.72, 42.45, doors=[(36.8, 38.6, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
     build_seamless_partition(b_int, "X", 4.2, 12.8, 42.55, doors=[(14.8, 17.4, "door"), (38.0, 40.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
