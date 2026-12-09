@@ -1,0 +1,58 @@
+{
+  "esri_z19_scho_aerial.jpg": {
+    "bytes": 202439,
+    "sha256": "2d9cddd521b2730b7b51017823cf9cde97a35be8d4d505463242bdf5a29f1c18"
+  },
+  "esri_z20_scho_aerial.jpg": {
+    "bytes": 137497,
+    "sha256": "62dc0c62a72d1982a5970c525d877d9353500d222729f956fa2447111105c7e5"
+  },
+  "esri_z20_scho_aerial_overlay.jpg": {
+    "bytes": 147307,
+    "sha256": "1d6f4a82149bfb5383f664a505d83779847050c32793d9d5bc533c9541ee5d41"
+  },
+  "fid295_arcgis_snapshot.json": {
+    "bytes": 5286,
+    "sha256": "eb3a6ba5e40ab7f96abedc638d489c6aae28465c758060dade161b269746759e"
+  },
+  "fid295_geometry_summary.json": {
+    "bytes": 11325,
+    "sha256": "e755144d3fbce653e998f27d2c546a4d5be95cb3c34fb16c01e3e757ee705662"
+  },
+  "gsv_01_east_northwestern_drive_2023-09.jpg": {
+    "bytes": 190510,
+    "sha256": "90747b819e8f8c5f3dd4f2e81ac8c14bb766a1669280b0977c9ed79ef67b0f88"
+  },
+  "gsv_02_south_cherry_mid_2023-09.jpg": {
+    "bytes": 193255,
+    "sha256": "ed4a915e57d710691005b68f93b5045d2b39d466423cc1d90cec044fffbf6b39"
+  },
+  "gsv_03_east_northwestern_mid_2023-09.jpg": {
+    "bytes": 190955,
+    "sha256": "1914373b44ca506bcb0c0b5c8d32321ac72fd5a677ec6570ee2dbe9b24ef8724"
+  },
+  "gsv_04_south_cherry_east_2023-09.jpg": {
+    "bytes": 185391,
+    "sha256": "d93f6ded0a2ae4090135da8f602d0eec3de9a8c2f3e39113f6c9dc99aa3632ee"
+  },
+  "gsv_05_ne_northwestern_north_2023-09.jpg": {
+    "bytes": 183538,
+    "sha256": "05d574a1bc6ccdb26e09bb6c853bab03fd2c6661848bd4abc1dfd213db3a5391"
+  },
+  "gsv_06_sw_cherry_west_2023-09.jpg": {
+    "bytes": 206476,
+    "sha256": "092208d28adbe806839dbe28be5b02ba7dabfee4e42a8e993571df84176f3747"
+  },
+  "gsv_07_se_northwestern_corner_2023-09.jpg": {
+    "bytes": 141894,
+    "sha256": "2f805e6e0056417f0b0d64107385a5f2d60af9307738c58060553746a7c7bc28"
+  },
+  "lidar_ndhm_scho.json": {
+    "bytes": 1047,
+    "sha256": "e5dcfd7d682795800297a4f71f0518269a5c349b70169dcfe35f0baaf78ac84a"
+  },
+  "pcrd_official_photo_2025.png": {
+    "bytes": 849729,
+    "sha256": "b80de8f5906bbdf50f260314e06875d6347078e2e18dc00a76bcc6b8d6d65134"
+  }
+}
