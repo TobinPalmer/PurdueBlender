@@ -1,0 +1,19 @@
+# R204 — Chi Psi Fraternity Lodge (`chi_psi`) Second-Pass Architectural Research Dossier
+
+## 1. Identity, Address & Coordinate Registration
+- **Asset ID:** `chi_psi` (`modular/buildings/chi_psi.blend`)
+- **Building Name:** Chi Psi Fraternity — Alpha Epsilon Tau Lodge (historical Purdue GIS `FID 748` site crosswalk: `Zeta Psi` / `SOZY`)
+- **Civic Address:** 950 David Ross Rd, West Lafayette, IN 47906 (Tippecanoe Parcel `79-06-13-476-005.000-029`)
+- **Coordinate Contract:** `local_coordinates: true`, `Scene: Building_chi_psi`, `Collection: Asset_chi_psi`, `placement_origin_xy_m: [-923.8331544758521, 794.7118364890861]`, zero extra yaw at placement (`axis_x = +57.740°` NE–SW, `axis_y = +147.740°` SE–NW).
+- **Footprint (`Indiana 2018 LiDAR OBJECTID 409718`):** `24.8687 m` (NE–SW length, `X ∈ [-12.434, +12.434]`) × `19.0136 m` (SE–NW depth, `Y ∈ [-9.507, +9.507]`), area `472.84 m²`, `Z_min = 0.000 m`.
+
+## 2. Critical Photogrammetric Findings (Correcting First-Pass R1 Errors)
+1. **180° Reversed Front Facade Corrected:** Comparing `esri_z20_aerial_gis_overlay.png` (`v0..v3`) against `build_chi_psi.py` proved that `+Y` (`v2–v3`, NW edge) faces the paved parking lot and David Ross Rd, whereas R1 placed the front facade and entry portico on `-Y` (`v1–v0`, the wooded rear yard!). `revision_r01` rotates the architecture to its true georegistered orientation: **NW (`+Y`) = Front Parking-Lot Facade**, **SE (`-Y`) = Rear Wooded Patio Facade**, **NE (`+X`) = Left/Entry Gable side**, **SW (`-X`) = Right Gable side**.
+2. **True Unified Hipped Roof + Twin Projecting Front Cross-Gables:** `google_z20_aerial.png`, `esri_z20_aerial.png`, and `chipsi_lodge_front_2024_native.jpg` show a **unified dark espresso-brown architectural-shingle hipped main roof** (`Z_eave ≈ 7.10 m`, `Z_ridge ≈ 10.15 m`) with overhanging taupe/tan soffits and gutters, intersected on the NW front facade by **two symmetrical forward-projecting 2-story brick cross-gables** (`~1.35 m` proud of the recessed center & outer brick wall planes) with crisp gable eave cornice returns — replacing R1's incorrect flat horizontal parapet and unattached triangular roof tunnels.
+3. **Exact NW Front Facade Bay Rhythm (8 Bays):**
+   - **Left Outer Wing (`+X` recessed):** 1F + 2F rectangular double-hung windows (white casings, dark bronze/charcoal sashes, limestone sills) + dark wood exterior bench.
+   - **Left Projecting Gable (`+X` proud):** 2F paired tall windows crowned by **solid white semicircular arched lunette panels**; 1F **raised pedimented white classical entrance portico** on twin square tan/cream columns framing a **warm golden-ochre paneled front door** w/ dark glass transom, bronze sconces, concrete landing, and wide concrete steps flanked by **3 parallel galvanized steel pipe handrails**.
+   - **Center Recessed Bay (`X ≈ 0`):** 2F paired windows flanking bold **3D brushed-gold `Χ Ψ` Greek letters** (`Χ` upper-left, `Ψ` lower-right) + small **`CHI PSI`** gold lettering directly on the red brick; 1F paired windows framing a dark stained-wood exterior deck/slat bench rail, with twin downspouts tucked in the inside gable corners.
+   - **Right Projecting Gable (`-X` proud):** **Two continuous vertical recessed bays** running from 1F to gable peak (`1F dark-sash window` -> `crisp white spandrel panel` -> `2F dark-sash window` -> `solid white semicircular arched lunette crown`).
+   - **Right Outer Wing (`-X` recessed):** 1F + 2F aligned rectangular double-hung windows + foundation boxwood shrubs.
+4. **Aerial-Verified Secondary & Rear Features:** Row of **12 evenly spaced dark-brown square roof box vents** along the SE rear hip slope, 3 small plumbing vent stacks on the NE hip slope, **SE rear concrete hangout patio (`~8.5 × 5.8 m`)** w/ rear French patio doors, outdoor picnic/lounge seating & firepit, and rear brick-screened HVAC condenser pad (`google_z20_aerial.png`).

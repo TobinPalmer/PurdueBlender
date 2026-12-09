@@ -1,0 +1,37 @@
+{
+  "asset_id": "chi_psi",
+  "building_name": "R204 Chi Psi Fraternity Lodge (Alpha Epsilon Tau)",
+  "address": "950 David Ross Rd, West Lafayette, IN 47906",
+  "coordinate_frame": {
+    "local_coordinates": true,
+    "placement_origin_xy_m": [-923.8331544758521, 794.7118364890861],
+    "axis_x_deg": 57.740,
+    "axis_y_deg": 147.740,
+    "front_facade": "+Y (NW parking lot, v2-v3)",
+    "rear_facade": "-Y (SE wooded patio, v1-v0)",
+    "left_side": "+X (NE, Entry Gable)",
+    "right_side": "-X (SW, Spandrel Gable)"
+  },
+  "planned_exterior_views": [
+    {"id": "ext_01_nw_front_hero", "purpose": "Direct frontal comparison matching chipsi_lodge_front_2024_native.jpg"},
+    {"id": "ext_02_nw_portico_signage_close", "purpose": "Close-up of pedimented portico, golden door, 3-rail concrete steps, paired arched lunettes, and 3D gold ΧΨ / CHI PSI letters"},
+    {"id": "ext_03_nw_ne_oblique", "purpose": "Front-left 3/4 oblique showing Entry Gable, NE elevation & hip roof overhang"},
+    {"id": "ext_04_nw_sw_oblique", "purpose": "Front-right 3/4 oblique showing Right Gable vertical white spandrel bays & SW elevation"},
+    {"id": "ext_05_se_rear_patio", "purpose": "Rear SE wooded patio, French doors, patio seating, firepit, HVAC pad & 12-vent SE roof slope"},
+    {"id": "ext_06_top_ortho_roof", "purpose": "Uncropped nadir ortho matching google_z20_aerial.png & esri_z20_aerial.png"},
+    {"id": "ext_07_aerial_elevated", "purpose": "Elevated 3/4 aerial overview showing full hipped roof + twin cross-gables"}
+  ],
+  "planned_interior_views": [
+    {"id": "int_01_1f_grand_foyer_stair", "purpose": "1F Grand Entry Foyer, checkered floor, console, ΧΨ crest & full oak staircase"},
+    {"id": "int_02_1f_great_hall_fireplace", "purpose": "1F Great Hall / Chapter Lounge w/ stone fireplace, grate/logs/embers, leather sofas & billiards gable bay"},
+    {"id": "int_03_1f_library_study", "purpose": "1F Brotherhood Library w/ stocked walnut bookcases, study table & banker's lamps"},
+    {"id": "int_04_1f_dining_hall", "purpose": "1F Formal Dining Hall w/ 4 banquet tables, 24 chairs, buffet, chandeliers & SE patio French doors"},
+    {"id": "int_05_1f_commercial_kitchen", "purpose": "1F Commercial Chapter Kitchen w/ 6-burner range, hood, hollow double sink, prep island & twin fridges"},
+    {"id": "int_06_1f_laundry_powder", "purpose": "1F Chapter Laundry (washers/dryers/tub/boiler) & Powder Room"},
+    {"id": "int_07_2f_stair_gallery_corridor", "purpose": "2F Open Stair Gallery w/ continuous oak safety guardrail, hallway doors & arched Left-Gable study nook"},
+    {"id": "int_08_2f_gable_bedroom", "purpose": "2F Right-Gable Bedroom w/ arched lunette windows, beveled beds, desks, wardrobes & framed lamps"},
+    {"id": "int_09_2f_communal_bath", "purpose": "2F Communal Spa Bathroom w/ 3 hollowed sinks, 3 private stalls & 3 tiled walk-in showers"},
+    {"id": "int_cut_01_floor1", "purpose": "Uncropped 1F full-floor architectural plan cutaway"},
+    {"id": "int_cut_02_floor2", "purpose": "Uncropped 2F full-floor architectural plan cutaway"}
+  ]
+}
