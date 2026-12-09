@@ -1,0 +1,321 @@
+{
+  "building_id": "massing_house_301841603_654031c",
+  "building_name": "Alpha Sigma Phi Fraternity — Alpha Pi Chapter (SOASF, R209)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_house_301841603_654031c.blend",
+  "asset_sha256": "44391a358067947786d698c55e888f5ce62a9c6b77911d1b644d7899e7a8b4c0",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T21:15:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.55,
+  "exterior_score": 8.65,
+  "interior_score": 7.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0 blocked exterior glazing outward AND inward; exact 6 full-height dark-bronze window-and-spandrel ribbons w/ room AC units on SE David Ross Rd facade, 7 matching ribbons on NE flank, double-sided acid-etched frosted privacy glass on stacked NE bathroom column, and crisp transparent L1 foyer glazing revealing the illuminated Cardinal-Red trophy case."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.2,
+      "deductions": [
+        "-0.15: American flag on the SE flagpole (ext_01, ext_08) displays a blank solid pale-blue canton with zero white stars.",
+        "-0.15: Close-up deciduous trees in ext_03 & ext_09 read as sparse disconnected flat green triangles casting triangular confetti shadows, over a smooth untextured circular beige disc."
+      ],
+      "notes": "Authentic 1966 Mid-Century Modern 3-story L-shaped house matching sv_01..06 & indiana_ortho_6in_asp_overlay.jpg closely: cantilevered horizontal pale-concrete eyebrow canopy, prominent blind brick SE end gable, coursed Indiana limestone terrace retaining wall w/ Cardinal-Red 'AlphaSig • PURDUE UNIVERSITY • EST. 1939' patio sign, carved limestone 'Α Σ Φ / ALPHA SIGMA PHI / 951 DAVID ROSS ROAD' monument sign, and NW brick fireplace chimney."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.8,
+      "deductions": [
+        "-0.20: Bright white interior ceiling/drywall sliver peeks out beneath the upper-right dark roof eave trim on the SE blind brick gable (ext_09_east_blind_gable_trees.png, upper right behind canopy leaves)."
+      ],
+      "notes": "ASP_Ext_BrickShell locked <= 3.3 mm to exact 8-vertex Purdue GIS FID 763 local polygon (X=[-14.8730, 16.5542], Y=[-22.1575, 21.7143], Z=[0.0, 9.35]) with 2018 3DEP LiDAR-calibrated pitched gabled roof (Z=11.15 m) and chimney (12.25 m)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 0.9,
+      "deductions": [
+        "-0.45: Sunlit ASP_Brick reads pale sandy tan/khaki (ext_01, ext_03, ext_07..10) and shadowed brick reads cool olive-gray (ext_04..06) rather than the deep, rich warm Purdue reddish-brown brick clearly documented in sv_02_wide.jpg and sv_04_wide.jpg.",
+        "-0.15: Smooth featureless flat circular beige disc beneath the SE tree and sparse flat-triangle leaves in ext_03 & ext_09."
+      ],
+      "notes": "Indiana limestone retaining wall & monument sign, pale concrete eyebrow canopy, dark-bronze mullions/spandrels, and dark charcoal roof shingles read cleanly."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        "-0.15: Dark navy sky horizon band visible above the short green ground plane at the top of ext_10_aerial_roof_overview.png, plus left/right building corners slightly clipped in ext_04_ne_flank_ribbons.png.",
+        "-0.10: White interior eave sliver visible on the SE blind brick gable in ext_09."
+      ],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (0 stale) with 0/0 3D BVH SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.3,
+        "deductions": [
+          "-0.50: In int_05_commercial_kitchen.png (and plan_01), the double-door stainless commercial fridge is parked directly across ~70% of an open South Kitchen doorway (white doorway trim and open room clearly peek out behind the left side of the fridge).",
+          "-0.20: Missing wall baseboards on the left wall of int_09_l2_suite_se.png and across all walls of int_10_l2_suite_sw.png."
+        ],
+        "notes": "100% furnished multi-story L1/L2/L3 floor plans (plan_01, plan_02) with sealed drywall stairwell shaft (int_01), zero raw exterior brick indoors, and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.05,
+        "deductions": [
+          "-0.65: Both bathroom renders — int_07_l1_guest_ada_restroom.png and int_11_l2_communal_bathroom.png — are blocked ~28-30% on the left by a foreground gray stall partition wall, cropping the entire 2-sink/3-sink vanity, mirrors, stainless towel dispenser, waste bin, and walk-in shower interior/curtain/showerhead (int_11) out of view.",
+          "-0.30: Oversized floating rectangular subway-tile backsplash panel behind the range extends awkwardly past the right edge of the range in int_05_commercial_kitchen.png, and int_10_l2_suite_sw.png duplicates int_09's exact 'Α Σ Φ / BOILER UP!' wall print."
+        ],
+        "notes": "Standout r01 spaces already at 10/10 quality: Entry Foyer w/ Cardinal-Red Trophy Case & Oak Staircase (int_01), Fireplace & Upright Piano Social Parlor (int_02), Cardinal-Red Billiards Rec Lounge (int_03), 36-seat Grand Chapter Dining Hall (int_04), Academic Study Library w/ emerald bankers lamps & Brightspace laptops (int_06), L2 Corridor w/ red runner & bulletin board (int_08), and L3 Executive Chapter Ritual Room (int_12)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.55,
+        "deductions": [
+          "-0.45: Giant monolithic featureless flat-brown box wardrobe (zero doors, seams, handles, or trim) parked right behind the desk/chair in int_10_l2_suite_sw.png (and clipping the right edge of int_09_l2_suite_se.png), plus monolithic plain-box nightstand lacking drawer seams/handles."
+        ],
+        "notes": "Foyer trophy case, Fireplace Parlor hearth & beveled leather sofas, Billiards room, Grand Dining Hall, Study Library, and beamed L3 Chapter Ritual Room are museum-grade."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.65,
+        "deductions": [
+          "-0.35: Bare blank ceilings with zero visible recessed or flush ceiling light fixtures in int_07_l1_guest_ada_restroom.png, int_09_l2_suite_se.png, int_10_l2_suite_sw.png, and int_11_l2_communal_bathroom.png."
+        ],
+        "notes": "16/16 invisible native Cycles AREA lights (0 bad), 14/14 packed RGBA images (0 unpacked), 0 blocked glazing outward & inward, and crisp double-sided frosted privacy glass on stacked bathrooms."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "major",
+        "scope": "exterior",
+        "views": [
+          "ext_01_se_hero_david_ross.png",
+          "ext_03_se_east_oblique.png",
+          "ext_04_ne_flank_ribbons.png",
+          "ext_07_sw_end_gable_drive.png",
+          "ext_09_east_blind_gable_trees.png"
+        ],
+        "title": "Pale sandy tan brick albedo (vs deep reddish-brown in sv_02/sv_04) & white interior eave sliver on SE blind gable (ext_09)",
+        "details": "(a) Deepen and warm ASP_Brick from pale sandy tan/khaki (and cool olive-gray in shadow) to the authentic deep warm Purdue reddish-brown brick documented in sv_02_wide.jpg and sv_04_wide.jpg; (b) seal/inset the bright white interior ceiling/drywall sliver peeking out beneath the upper-right dark roof eave trim on the SE blind brick gable (ext_09_east_blind_gable_trees.png)."
+      },
+      {
+        "id": "EXT-R1-2",
+        "severity": "moderate",
+        "scope": "exterior",
+        "views": [
+          "ext_01_se_hero_david_ross.png",
+          "ext_03_se_east_oblique.png",
+          "ext_04_ne_flank_ribbons.png",
+          "ext_08_south_oblique_flagpole.png",
+          "ext_09_east_blind_gable_trees.png",
+          "ext_10_aerial_roof_overview.png"
+        ],
+        "title": "Sparse confetti-triangle close-up tree canopies & blank gravel disc (ext_03, ext_09), starless American flag (ext_01, ext_08) & ext_10 dark horizon strip",
+        "details": "(a) Densify the 3 deciduous tree crowns with tighter overlapping multi-scale leaf clusters to eliminate sparse disconnected flat green triangles in ext_09, and texture/edge the smooth flat beige disc under the SE tree (ext_03, ext_09) to resemble river gravel (sv_04); (b) add white stars to the blank solid pale-blue canton of the American flag (ext_01, ext_08); (c) widen the temporary review ground plane in audit_and_render_asp.py (never saved in .blend) to eliminate the dark navy horizon strip at the top of ext_10 and pull ext_04 slightly back so both end corners frame cleanly."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "views": [
+          "int_05_commercial_kitchen.png",
+          "int_07_l1_guest_ada_restroom.png",
+          "int_11_l2_communal_bathroom.png",
+          "plan_01_level1_commons.png"
+        ],
+        "title": "Commercial fridge blocking open Kitchen doorway (int_05) & foreground-obstructed/cropped 1F/2F Bathroom renders (int_07, int_11)",
+        "details": "(a) In int_05_commercial_kitchen.png (and plan_01), relocate the double-door stainless fridge cleanly onto a solid wall span clear of the open South Kitchen doorway (or seal that redundant doorway cleanly flush) so the fridge no longer blocks ~70% of an open doorway, and refine the range subway-tile backsplash to fit cleanly/proportionately behind the range & hood rather than floating past the right edge; (b) reposition/widen BOTH int_07_l1_guest_ada_restroom.png and int_11_l2_communal_bathroom.png cameras cleanly clear of the foreground gray stall walls so the full 2-sink/3-sink recessed vanities, mirrors, stainless towel dispensers, waste bins, open ADA stalls (toilets + grab bars), frosted windows, and L2 walk-in shower interior/curtain/showerhead (int_11) are all clearly visible together."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "scope": "interior",
+        "views": [
+          "int_07_l1_guest_ada_restroom.png",
+          "int_09_l2_suite_se.png",
+          "int_10_l2_suite_sw.png",
+          "int_11_l2_communal_bathroom.png"
+        ],
+        "title": "Monolithic featureless brown box wardrobe & nightstand (int_09, int_10), missing ceiling light fixtures (int_07, int_09..11) & missing suite baseboards",
+        "details": "(a) Articulate the monolithic plain flat-brown box wardrobe in int_10_l2_suite_sw.png (and clipping right edge of int_09) with paneled twin cabinet doors, center reveal seam, bronze pulls, and toe-kick/crown, plus add drawer fronts & pulls to the plain box nightstands; (b) add visible flush brass/LED ceiling light fixtures in int_07, int_09, int_10, and int_11; (c) add continuous white baseboards along ALL walls in int_09 (currently missing left wall) and int_10 (missing all walls), and give int_10 distinct wall artwork (e.g., Purdue campus print or student schedule board) rather than duplicating int_09's exact 'BOILER UP!' print."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_house_301841603_654031c/README.md",
+      "audit/massing_house_301841603_654031c/second_pass/r01/fresh_open_check.json",
+      "audit/massing_house_301841603_654031c/second_pass/sources/sv_02_wide.jpg",
+      "audit/massing_house_301841603_654031c/second_pass/sources/sv_04_wide.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_01_foyer_trophy_stairs.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_02_parlor_fireplace_piano.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_03_billiards_rec_tv.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_04_grand_dining_hall.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_05_commercial_kitchen.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_06_academic_study_library.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_07_l1_guest_ada_restroom.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_08_l2_corridor_bulletin.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_09_l2_suite_se.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_10_l2_suite_sw.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_11_l2_communal_bathroom.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_12_l3_chapter_ritual_room.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_01_level1_commons.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_02_level2_suites.png",
+      "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_03_roof_aerial_top.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_house_301841603_654031c/second_pass/sources/sv_02_wide.jpg",
+    "audit/massing_house_301841603_654031c/second_pass/sources/sv_04_wide.jpg",
+    "audit/massing_house_301841603_654031c/second_pass/sources/indiana_ortho_6in_asp_overlay.jpg",
+    "audit/massing_house_301841603_654031c/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_house_301841603_654031c/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_01_se_hero_david_ross.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_02_se_patio_alphasig_closeup.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_03_se_east_oblique.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_04_ne_flank_ribbons.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_05_nw_rear_gable.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_06_west_courtyard_lot.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_07_sw_end_gable_drive.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_08_south_oblique_flagpole.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_09_east_blind_gable_trees.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/ext_10_aerial_roof_overview.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_01_foyer_trophy_stairs.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_02_parlor_fireplace_piano.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_03_billiards_rec_tv.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_04_grand_dining_hall.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_05_commercial_kitchen.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_06_academic_study_library.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_07_l1_guest_ada_restroom.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_08_l2_corridor_bulletin.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_09_l2_suite_se.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_10_l2_suite_sw.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_11_l2_communal_bathroom.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/int_12_l3_chapter_ritual_room.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_01_level1_commons.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_02_level2_suites.png",
+    "audit/massing_house_301841603_654031c/second_pass/r01/renders/plan_03_roof_aerial_top.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "major",
+      "scope": "exterior",
+      "views": [
+        "ext_01_se_hero_david_ross.png",
+        "ext_03_se_east_oblique.png",
+        "ext_04_ne_flank_ribbons.png",
+        "ext_07_sw_end_gable_drive.png",
+        "ext_09_east_blind_gable_trees.png"
+      ],
+      "title": "Pale sandy tan brick albedo (vs deep reddish-brown in sv_02/sv_04) & white interior eave sliver on SE blind gable (ext_09)",
+      "details": "(a) Deepen and warm ASP_Brick from pale sandy tan/khaki (and cool olive-gray in shadow) to the authentic deep warm Purdue reddish-brown brick documented in sv_02_wide.jpg and sv_04_wide.jpg; (b) seal/inset the bright white interior ceiling/drywall sliver peeking out beneath the upper-right dark roof eave trim on the SE blind brick gable (ext_09_east_blind_gable_trees.png)."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "views": [
+        "ext_01_se_hero_david_ross.png",
+        "ext_03_se_east_oblique.png",
+        "ext_04_ne_flank_ribbons.png",
+        "ext_08_south_oblique_flagpole.png",
+        "ext_09_east_blind_gable_trees.png",
+        "ext_10_aerial_roof_overview.png"
+      ],
+      "title": "Sparse confetti-triangle close-up tree canopies & blank gravel disc (ext_03, ext_09), starless American flag (ext_01, ext_08) & ext_10 dark horizon strip",
+      "details": "(a) Densify the 3 deciduous tree crowns with tighter overlapping multi-scale leaf clusters to eliminate sparse disconnected flat green triangles in ext_09, and texture/edge the smooth flat beige disc under the SE tree (ext_03, ext_09) to resemble river gravel (sv_04); (b) add white stars to the blank solid pale-blue canton of the American flag (ext_01, ext_08); (c) widen the temporary review ground plane in audit_and_render_asp.py (never saved in .blend) to eliminate the dark navy horizon strip at the top of ext_10 and pull ext_04 slightly back so both end corners frame cleanly."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "views": [
+        "int_05_commercial_kitchen.png",
+        "int_07_l1_guest_ada_restroom.png",
+        "int_11_l2_communal_bathroom.png",
+        "plan_01_level1_commons.png"
+      ],
+      "title": "Commercial fridge blocking open Kitchen doorway (int_05) & foreground-obstructed/cropped 1F/2F Bathroom renders (int_07, int_11)",
+      "details": "(a) In int_05_commercial_kitchen.png (and plan_01), relocate the double-door stainless fridge cleanly onto a solid wall span clear of the open South Kitchen doorway (or seal that redundant doorway cleanly flush) so the fridge no longer blocks ~70% of an open doorway, and refine the range subway-tile backsplash to fit cleanly/proportionately behind the range & hood rather than floating past the right edge; (b) reposition/widen BOTH int_07_l1_guest_ada_restroom.png and int_11_l2_communal_bathroom.png cameras cleanly clear of the foreground gray stall walls so the full 2-sink/3-sink recessed vanities, mirrors, stainless towel dispensers, waste bins, open ADA stalls (toilets + grab bars), frosted windows, and L2 walk-in shower interior/curtain/showerhead (int_11) are all clearly visible together."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "scope": "interior",
+      "views": [
+        "int_07_l1_guest_ada_restroom.png",
+        "int_09_l2_suite_se.png",
+        "int_10_l2_suite_sw.png",
+        "int_11_l2_communal_bathroom.png"
+      ],
+      "title": "Monolithic featureless brown box wardrobe & nightstand (int_09, int_10), missing ceiling light fixtures (int_07, int_09..11) & missing suite baseboards",
+      "details": "(a) Articulate the monolithic plain flat-brown box wardrobe in int_10_l2_suite_sw.png (and clipping right edge of int_09) with paneled twin cabinet doors, center reveal seam, bronze pulls, and toe-kick/crown, plus add drawer fronts & pulls to the plain box nightstands; (b) add visible flush brass/LED ceiling light fixtures in int_07, int_09, int_10, and int_11; (c) add continuous white baseboards along ALL walls in int_09 (currently missing left wall) and int_10 (missing all walls), and give int_10 distinct wall artwork (e.g., Purdue campus print or student schedule board) rather than duplicating int_09's exact 'BOILER UP!' print."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Private chapter interiors beyond archived 1966/1979 Alpha Pi documentation and verified exterior fenestration are evidence-consistent reconstructions."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_house_301841603_654031c.blend independently verified as 44391a358067947786d698c55e888f5ce62a9c6b77911d1b644d7899e7a8b4c0 (1,980,171 bytes), exact match to r01/fresh_open_check.json and board #362."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "30 primary sources archived in audit/massing_house_301841603_654031c/second_pass/sources/ including 20 GSV captures (sv_01..10 wide/zoom), Esri z19/z20 aerials, 2023 6-inch Indiana ortho, 2018 3DEP LiDAR NDHM, and Purdue GIS FID 763."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "2 exterior findings (EXT-R1-1..2) and 2 interior findings (INT-R1-1..2) require r02 resolution before 10/10 certification."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open audit verified exact saved SHA 44391a358067947786d698c55e888f5ce62a9c6b77911d1b644d7899e7a8b4c0 (32 objects, 15 meshes / 66,995 verts / 40,747 faces, 16/16 invisible AREA lights, 0 bad, 0/0 3D BVH SAT overlaps, 0 blocked exterior glazing outward & inward) AND 25/25 PNG renders strictly post-date saved .blend (+75.6s..+1327.7s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified exact manifest kind=detailed Scene Building_massing_house_301841603_654031c, Collection Asset_massing_house_301841603_654031c, AssetRoot at (0,0,0), 0 leaked objects, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent Blender 5.3 fresh-open verified 14/14 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "ASP_Ext_BrickShell local bounds X=[-14.8730, 16.5542], Y=[-22.1575, 21.7143], Z=[0.0, 9.35] locked <= 3.3 mm to Purdue GIS FID 763 and 2018 3DEP LiDAR heights (roof Z=11.15 m, chimney 12.25 m)."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
