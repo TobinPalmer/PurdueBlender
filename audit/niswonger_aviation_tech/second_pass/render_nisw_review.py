@@ -295,7 +295,7 @@ def get_camera_specs():
         # --- SHOWCASE INTERIORS (12 views) ---
         ("int_01_atrium_east_msktd06_match", (-34.5,  11.5,  1.8), ( -4.0,   9.6,  2.8), 20, "INT", 1280, 720),
         ("int_02_atrium_west_msktd01_match", ( -2.0,   9.8,  1.8), (-36.0,  13.0,  2.6), 20, "INT", 1280, 720),
-        ("int_03_student_cafe_msktd02",      (-34.2,  23.4,  1.7), (-27.0,  29.5,  1.6), 20, "INT", 1280, 720),
+        ("int_03_student_cafe_msktd02",      (-33.4,  24.1,  1.72),(-27.0,  29.8,  1.60),20, "INT", 1280, 720),
         ("int_04_lecture_hall_149_msktd03",  (-11.2,  35.2,  2.8), (-16.2,  23.5,  1.8), 20, "INT", 1280, 720),
         ("int_05_flight_simulator_bay",      (  5.3, -22.0,  1.95),( 10.8, -25.6,  1.55),18, "INT", 1280, 720),
         ("int_06_atc_radar_tower_lab",       (  5.6, -10.2,  1.8), ( 13.5,  -1.5,  1.5), 20, "INT", 1280, 720),

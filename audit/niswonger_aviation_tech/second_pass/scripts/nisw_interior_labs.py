@@ -128,17 +128,20 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
 
     # -----------------------------------------------------------------------
     # ROOM 7: HOLLEMAN-NISWONGER FLIGHT SIMULATOR BAY (SE Wing, X=4.4..16.2, Y=-30.2..-12.0!)
+    # Strictly convex 5-gon ceiling inset 0.15 m inside angled e09 & e11 brick -> ZERO exterior ledges (EXT-R2-1!)
     # -----------------------------------------------------------------------
     b_int.box(4.3, 16.6, -30.3, -11.9, 0.09, z0, "carpet")
-    b_ceil.box(4.15, 16.8, -30.5, -11.82, Z_L1_CEIL, Z_L1_CEIL + 0.10, "acoustic_dark")
+    sim_c_pts = [(4.66, -30.38), (16.95, -30.38), (16.60, -11.82), (4.14, -11.82), (4.26, -27.20)]
+    b_ceil._face([(x, y, Z_L1_CEIL + 0.10) for x, y in sim_c_pts], "acoustic_dark")
+    b_ceil._face([(x, y, Z_L1_CEIL) for x, y in reversed(sim_c_pts)], "acoustic_dark")
     # Stop X=4.2 partition cleanly at Y=-27.0 (strictly inside e09 -> ZERO exterior poke!); extend top to Z_L1_CEIL+0.05!
     build_seamless_partition(b_int, "X", 4.2, -27.0, 6.2, doors=[(-24.5, -22.5, "door"), (-16.0, -14.0, "door"), (-4.0, -2.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
-    build_seamless_partition(b_int, "Y", -11.8, 4.3, 16.4, doors=[(6.0, 7.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
-    # Closed walnut-framed fire doors w/ chrome kickplates inside Hangar->Sim/ATC doorways (ZERO outdoor grass behind tool chests!)
-    for dy_d0, dy_d1 in [(-15.92, -14.08), (-3.92, -2.08)]:
-        b_furn.box(4.14, 4.26, dy_d0, dy_d1, z0 + 0.02, z0 + 2.08, "walnut")
-        b_furn.box(4.10, 4.12, dy_d0 + 0.06, dy_d1 - 0.06, z0 + 0.04, z0 + 0.34, "chrome")
-        b_furn.box(4.10, 4.12, dy_d1 - 0.28, dy_d1 - 0.16, z0 + 0.94, z0 + 1.24, "chrome")
+    build_seamless_partition(b_int, "Y", -11.8, 4.3, 16.56, doors=[(6.0, 7.8, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # Closed walnut-framed fire doors recessed cleanly inside X=4.13..4.27 partition (ZERO sky sliver & 0/0 SAT!)
+    for dy_d0, dy_d1 in [(-15.90, -14.10), (-3.90, -2.10)]:
+        b_furn.box(4.16, 4.24, dy_d0, dy_d1, z0 + 0.02, z0 + 2.18, "walnut")
+        b_furn.box(4.12, 4.14, dy_d0 + 0.06, dy_d1 - 0.06, z0 + 0.04, z0 + 0.34, "chrome")
+        b_furn.box(4.12, 4.14, dy_d1 - 0.28, dy_d1 - 0.16, z0 + 0.94, z0 + 1.24, "chrome")
     # 2 Full-Cockpit Jet Flight Training Devices + Instructor Operator Stations (IOS)!
     _add_flight_simulator(b_furn, 9.8, -25.6, z0)
     _add_flight_simulator(b_furn, 9.8, -16.8, z0)
@@ -157,10 +160,11 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
 
     # -----------------------------------------------------------------------
     # ROOM 8: AIR TRAFFIC CONTROL (ATC) TOWER & TRACON RADAR LAB (X=4.4..16.2, Y=-11.6..+5.0!)
+    # Angled ceiling tracking e11 strictly 0.15 m inside East brick -> ZERO white bar in ext_06/ext_07!
     # -----------------------------------------------------------------------
     b_int.box(4.3, 16.3, -11.7, 5.3, 0.09, z0, "carpet")
-    b_ceil.box(4.10, 16.5, -11.78, 5.38, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    build_seamless_partition(b_int, "Y", 5.4, 4.30, 16.4, doors=[(6.0, 8.2, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    b_ceil.prism_quad((4.10, -11.78), (16.60, -11.78), (16.29, 5.38), (4.10, 5.38), Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    build_seamless_partition(b_int, "Y", 5.4, 4.30, 16.28, doors=[(6.0, 8.2, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
     # 180-deg Panoramic Tower Cab Projection Screen along East wall (X=15.6)!
     b_furn.sign_on_wall("-X", 15.85, -3.2, 2.05, 11.5, 2.15, "NISW_Sign_Runway", frame_mat="steel_dark")
     # 6 Dual-Screen ATC TRACON Radar Scope Workstations w/ grounded monitor pedestals & keyboards!
@@ -182,15 +186,15 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
             add_troffer(b_ceil, col, root, f"L_ATC_{int(lx)}_{int(ly)}", lx, ly, Z_L1_CEIL, 0.60, 1.20, 185.0, (0.92, 0.96, 1.0))
 
     # -----------------------------------------------------------------------
-    # ROOM 9: AVIONICS & UNMANNED AERIAL SYSTEMS (UAS) LAB (NE Wing, X=4.3..19.6, Y=12.9..33.5!)
-    # ONE continuous unified East Spine ceiling slab covering Gallery + Avionics + ADA Restroom + Vestibule (0/0 SAT!)
+    # ROOM 9: AVIONICS & UNMANNED AERIAL SYSTEMS (UAS) LAB (NE Wing, X=4.3..19.4, Y=12.9..33.5!)
+    # Unified East Spine angled ceiling strictly 0.15 m inside e13 outer brick -> ZERO East white bar in ext_05/06!
     # -----------------------------------------------------------------------
-    b_int.box(4.3, 19.6, 12.9, 33.5, 0.09, z0, "terrazzo")
-    b_ceil.box(4.10, 19.75, 5.42, 42.72, Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
-    build_seamless_partition(b_int, "Y", 12.8, 4.30, 19.70, doors=[(6.5, 9.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
-    # East Connector Hall — PURDUE AVIATION HERITAGE & MODEL AIRCRAFT GALLERY (X=4.3..19.6, Y=5.5..12.7!)
-    b_int.box(4.3, 19.6, 5.5, 12.7, 0.09, z0, "terrazzo")
-    b_int.box(15.1, 19.6, 33.7, 42.6, 0.09, z0, "terrazzo")
+    b_int.box(4.3, 19.4, 12.9, 33.5, 0.09, z0, "terrazzo")
+    b_ceil.prism_quad((4.10, 5.42), (19.90, 5.42), (19.45, 42.75), (4.10, 42.75), Z_L1_CEIL, Z_L1_CEIL + 0.10, "act_ceil")
+    build_seamless_partition(b_int, "Y", 12.8, 4.30, 19.80, doors=[(6.5, 9.0, "door")], z0=z0 + 0.018, z1=Z_L1_CEIL + 0.05)
+    # East Connector Hall — PURDUE AVIATION HERITAGE & MODEL AIRCRAFT GALLERY (X=4.3..19.5, Y=5.5..12.7!)
+    b_int.box(4.3, 19.5, 5.5, 12.7, 0.09, z0, "terrazzo")
+    b_int.box(15.1, 19.3, 33.7, 42.5, 0.09, z0, "terrazzo")
     # Continuous cherry-wood wainscot + stainless bumper rails on North & South Gallery walls (strictly clear of doors & e12!)
     b_furn.box(9.4, 18.8, 12.56, 12.68, z0 + 0.02, z0 + 1.15, "cherry_wood")
     b_furn.box(9.4, 18.8, 12.50, 12.54, z0 + 0.92, z0 + 1.00, "chrome")
@@ -264,8 +268,10 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
     # -----------------------------------------------------------------------
     b_int.box(-25.6, 4.1, -20.2, 6.3, 0.09, z0, "concrete_floor")
     build_seamless_partition(b_int, "Y", -20.2, -25.8, 4.1, doors=[(-12.5, -9.0, "door")], z0=z0 + 0.018, z1=6.39)
-    # Upper East Hangar plaster closure wall above L1 partition (Z=3.52..6.39) -> closes sky hole above yellow crane beam!
+    # Upper East Hangar plaster closure wall (Z=3.52..6.39) + North Hangar upper spandrel above 1934 brick wall (Z=4.36..6.39)
+    # Closes BOTH sky hole above crane beam AND dark triangular plenum void above far-right red brick wall (INT-R2-1b!)
     b_int.box(4.12, 4.24, -20.10, 6.22, Z_L1_CEIL + 0.08, 6.39, "plaster")
+    b_int.box(-25.80, 4.10, 6.27, 6.33, 4.36, 6.39, "plaster")
     # Closed twin steel hangar service doors at Y=-20.2 (-12.5..-9.0) so zero unframed void shows
     b_furn.box(-12.42, -9.08, -20.26, -20.14, z0 + 0.02, z0 + 2.08, "steel_gunmetal")
     b_furn.box(-10.82, -10.68, -20.12, -20.10, z0 + 0.92, z0 + 1.24, "chrome")
@@ -317,12 +323,14 @@ def build_labs_hangar_and_tower(col, root, b_int, b_ceil, b_furn, b_iglass, b_l2
 
     # -----------------------------------------------------------------------
     # ROOM 11: 3RD-FLOOR HISTORIC 1934 CONTROL TOWER OBSERVATION DECK (X=-14.4..-6.7, Y=-28.6..-20.0, Z=6.75..9.50!)
-    # Full chamfered floor & ceiling slabs + lined plaster walls meeting ceiling -> ZERO ceiling/floor gaps (INT-R1-1!)
+    # ONE seamless 6-gon carpet floor covering SW chamfer corner + ONE inset 6-gon ceiling -> ZERO seams or pokes!
     # -----------------------------------------------------------------------
-    b_l2.box(-14.39, -6.81, -27.20, -20.05, 6.62, 6.76, "carpet")
-    b_l2.prism_quad((-14.39, -27.22), (-13.20, -28.48), (-8.04, -28.60), (-6.81, -27.22), 6.62, 6.76, "carpet")
-    b_l2.box(-14.46, -6.66, -27.22, -19.98, 9.42, 9.52, "act_ceil")
-    b_l2.prism_quad((-14.46, -27.24), (-13.20, -28.50), (-8.02, -28.62), (-6.66, -27.24), 9.42, 9.52, "act_ceil")
+    t3_flr = [(-14.52, -27.12), (-13.24, -28.44), (-8.02, -28.58), (-6.74, -27.12), (-6.81, -20.05), (-14.39, -20.05)]
+    b_l2._face([(x, y, 6.77) for x, y in t3_flr], "carpet")
+    b_l2._face([(x, y, 6.62) for x, y in reversed(t3_flr)], "carpet")
+    t3_ceil = [(-14.38, -27.14), (-13.18, -28.36), (-8.04, -28.48), (-6.82, -27.14), (-6.82, -20.08), (-14.38, -20.08)]
+    b_l2._face([(x, y, 9.52) for x, y in t3_ceil], "act_ceil")
+    b_l2._face([(x, y, 9.42) for x, y in reversed(t3_ceil)], "act_ceil")
     # Interior warm plaster & oak wainscot lining extending cleanly into ceiling (Z=9.47 -> ZERO 3-wall ceiling gap!)
     b_l2.box(-14.36, -14.26, -27.14, -20.16, 6.78, 9.47, "plaster")
     b_l2.box(-14.24, -14.18, -27.10, -20.26, 6.80, 7.82, "oak_light")
