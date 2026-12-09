@@ -26,7 +26,7 @@ SCENE_NAME = f"Building_{ASSET_ID}"
 COL_NAME = f"Asset_{ASSET_ID}"
 ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.abspath(f"modular/buildings/{ASSET_ID}.blend")
-OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r01")
+OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/r02")
 
 CX = -44.6711
 CY = -993.0343
@@ -277,7 +277,7 @@ def audit_blend():
         and len(strays) == 0
         and len(ext_libs) == 0
         and len(unpacked_imgs) == 0
-        and len(packed_imgs) >= 16
+        and len(packed_imgs) >= 17
         and len(lights) >= 35
         and len(bad_lights) == 0
         and len(inter_sat) == 0
@@ -479,7 +479,7 @@ def render_views(part="all", samples=24, width=960, height=640, only=None):
             ("int_08_kennel_suite_b", (13.8, 17.6, 1.62), (13.8, 33.0, 1.05), 20.0),
             ("int_09_vet_exam_suite", (11.2, 7.5, 1.65), (16.4, 12.6, 1.20), 20.0),
             ("int_10_large_animal_wing", (12.2, -35.4, 1.65), (16.8, -22.0, 1.10), 20.0),
-            ("int_11_cage_wash_autoclave", (-0.6, -24.2, 1.72), (4.6, -22.8, 1.35), 18.0),
+            ("int_11_cage_wash_autoclave", (-0.4, -23.8, 1.72), (4.8, -22.8, 1.35), 18.0),
             ("int_12_receiving_dock", (-1.8, -19.2, 1.72), (-8.4, -23.6, 1.15), 19.0),
             ("int_13_hvac_hepa_plant", (6.5, -29.0, 1.85), (-2.2, -34.2, 1.40), 18.0),
         ]
@@ -548,6 +548,7 @@ def render_views(part="all", samples=24, width=960, height=640, only=None):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
+    ap.add_argument("--rev", default="r02")
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--part", default="all", choices=["all", "ext", "int", "int_a", "int_b", "plan"])
@@ -556,6 +557,8 @@ def main():
     ap.add_argument("--width", type=int, default=960)
     ap.add_argument("--height", type=int, default=640)
     args = ap.parse_args(argv)
+    global OUT_DIR
+    OUT_DIR = os.path.abspath(f"audit/{ASSET_ID}/second_pass/{args.rev}")
 
     if args.audit_only or args.part == "all":
         res = audit_blend()
