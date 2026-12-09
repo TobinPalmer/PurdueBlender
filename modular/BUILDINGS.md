@@ -54,7 +54,7 @@ Edit geometry in its source library; campus placement is controlled by its Place
 | Elliott Hall Of Music | [elliott_hall_of_music.blend](buildings/elliott_hall_of_music.blend) | 137 |
 | Fairway Cooperative | [massing_fairway_cooperative_2101b77.blend](buildings/massing_fairway_cooperative_2101b77.blend) | 571 |
 | Family Express | [massing_family_express_a07e1fb.blend](buildings/massing_family_express_a07e1fb.blend) | 503 |
-| Faith West Community Center | [massing_faith_west_community_center_84aa829.blend](buildings/massing_faith_west_community_center_84aa829.blend) | 34 |
+| Faith West Community Center | [faith_west_community_center_84aa829.blend](buildings/faith_west_community_center_84aa829.blend) | 135 |
 | Forney Hall of Chemical Engineering | [forney_hall_of_chemical_engineering_frny_d94ba3a.blend](buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend) | 21 |
 | FarmHouse Fraternity, Purdue Chapter | [farmhouse_fraternity_purdue_chapter_0b8908b.blend](buildings/farmhouse_fraternity_purdue_chapter_0b8908b.blend) | 1 |
 | First Street Towers, Central (FSTC) | [first_street_towers_central_fstc_929924d.blend](buildings/first_street_towers_central_fstc_929924d.blend) | 1 |

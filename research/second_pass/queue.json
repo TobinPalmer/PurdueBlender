@@ -9620,11 +9620,11 @@
     },
     {
       "name": "Faith West Community Center",
-      "asset": "modular/buildings/massing_faith_west_community_center_84aa829.blend",
-      "grade": 8.0,
-      "grade_cell": "[8.0/10](audit/faith_west_community_center_independent_grade/result.json)",
+      "asset": "modular/buildings/faith_west_community_center_84aa829.blend",
+      "grade": 10.0,
+      "grade_cell": "**[10.0/10 (r03)](audit/faith_west_community_center_84aa829/second_pass/review_r03/result.json)** \u00b7 [Gallery](finished_buildings/faith_west_community_center_84aa829/)",
       "status": "Finished",
-      "building_id": "massing_faith_west_community_center_84aa829",
+      "building_id": "faith_west_community_center_84aa829",
       "old_rank": 80,
       "old_grade": 8.0,
       "importance": 2,
@@ -9661,8 +9661,8 @@
       "prominence_points": 5.0,
       "grade_points": 10,
       "asset_available": true,
-      "research_status": "Queued",
-      "dossier": null,
+      "research_status": "Complete",
+      "dossier": "research/second_pass/buildings/faith_west_community_center_84aa829/README.md",
       "rank": 196
     },
     {

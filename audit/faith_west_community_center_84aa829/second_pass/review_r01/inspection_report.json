@@ -1,0 +1,1207 @@
+{
+  "building_id": "faith_west_community_center_84aa829",
+  "revision": "revision_r01",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/faith_west_community_center_84aa829.blend",
+  "asset_sha256": "53178ee83f2395e4eb433111b2a88ff79623319037a3611892c07f826beabb00",
+  "sha256_matches_expected": true,
+  "bounds": {
+    "x": [
+      -701.7141,
+      -634.425
+    ],
+    "y": [
+      2139.6301,
+      2225.8584
+    ],
+    "z": [
+      0.0,
+      15.88
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_faith_west_community_center_84aa829"
+    ],
+    "collections": [
+      "Asset_faith_west_community_center_84aa829"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "FW_Cafe_Menu.png",
+      "FW_Exit_Sign.png",
+      "FW_Gym_Scoreboard.png",
+      "FW_Lobby_Carpet.png",
+      "FW_Lobby_Directory.png",
+      "FW_Preschool_ABC.png",
+      "FW_Preschool_Tile.png",
+      "FW_Sign_Childcare.png",
+      "FW_Sign_Preschool.png",
+      "FW_TV_Display.png",
+      "FW_WallArt_01.png",
+      "FW_WallArt_02.png"
+    ],
+    "bad_lights": [],
+    "lights_count": 78,
+    "mesh_count": 26,
+    "mesh_names": [
+      "FW_Cafe_Sculpture_CA",
+      "FW_Cafe_Sculpture_FE",
+      "FW_Ceiling_L1",
+      "FW_Ceilings_L2_L4",
+      "FW_Exterior_Trim_Balconies",
+      "FW_Exterior_Walls",
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Glazing",
+      "FW_Interior_Doors_And_Trim",
+      "FW_Interior_Glazing",
+      "FW_Interior_Partitions",
+      "FW_Interior_Perimeter_Drywall",
+      "FW_Interior_Window_Casings",
+      "FW_Patio_And_Playground",
+      "FW_Roofs_And_HVAC",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main",
+      "FW_Stairwells",
+      "FW_Structural_Slabs_And_Floors"
+    ],
+    "total_verts": 150740
+  },
+  "materials_total": 83,
+  "flat_2node_materials": [
+    "Glazing_Clear",
+    "Int_Fire_Glow",
+    "Int_LED_Green",
+    "Int_Luminaire_Lens"
+  ],
+  "sat": {
+    "triangles_tested": 239974,
+    "elapsed_s": 1.02,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 21,
+          "oppN": 181,
+          "samples": [
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                5.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.36,
+              "area_cm2": 986.32,
+              "uvz": [
+                20.96,
+                28.6,
+                4.03
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.94,
+              "area_cm2": 532.64,
+              "uvz": [
+                21.07,
+                28.57,
+                3.96
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.72,
+              "area_cm2": 518.76,
+              "uvz": [
+                17.9,
+                30.71,
+                3.96
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.11,
+              "area_cm2": 980.67,
+              "uvz": [
+                17.83,
+                30.8,
+                4.03
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 0.83,
+              "area_cm2": 445.92,
+              "uvz": [
+                32.49,
+                28.25,
+                4.07
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 1.27,
+              "area_cm2": 4277.5,
+              "uvz": [
+                32.15,
+                28.25,
+                3.99
+              ]
+            },
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.07,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.08,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.08,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                5.65
+              ]
+            },
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                5.65
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 43,
+          "oppN": 638,
+          "samples": [
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.1,
+              "area_cm2": 1723.15,
+              "uvz": [
+                31.65,
+                6.17,
+                12.38
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 1723.15,
+              "uvz": [
+                31.73,
+                6.17,
+                11.87
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.73,
+                6.17,
+                8.12
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.65,
+                6.17,
+                8.83
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.73,
+                6.17,
+                4.92
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.65,
+                6.17,
+                5.63
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2001.63,
+              "uvz": [
+                31.65,
+                6.17,
+                2.15
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.04,
+              "area_cm2": 1226.36,
+              "uvz": [
+                31.71,
+                6.17,
+                1.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.07,
+              "area_cm2": 775.27,
+              "uvz": [
+                31.75,
+                6.17,
+                1.29
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.16,
+              "area_cm2": 426.61,
+              "uvz": [
+                31.64,
+                6.17,
+                0.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.1,
+              "area_cm2": 570.77,
+              "uvz": [
+                31.73,
+                6.17,
+                0.6
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.03,
+              "area_cm2": 4.76,
+              "uvz": [
+                53.34,
+                43.19,
+                2.25
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.08,
+              "area_cm2": 0.15,
+              "uvz": [
+                52.94,
+                43.16,
+                2.26
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.12,
+              "area_cm2": 4.81,
+              "uvz": [
+                52.94,
+                43.16,
+                2.25
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.05,
+              "area_cm2": 2.39,
+              "uvz": [
+                52.94,
+                43.05,
+                2.25
+              ]
+            }
+          ]
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 21,
+          "oppN": 181,
+          "samples": [
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.72,
+              "uvz": [
+                43.03,
+                34.1,
+                5.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.36,
+              "area_cm2": 986.32,
+              "uvz": [
+                20.96,
+                28.6,
+                4.03
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.94,
+              "area_cm2": 532.64,
+              "uvz": [
+                21.07,
+                28.57,
+                3.96
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.72,
+              "area_cm2": 518.76,
+              "uvz": [
+                17.9,
+                30.71,
+                3.96
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 3.11,
+              "area_cm2": 980.67,
+              "uvz": [
+                17.83,
+                30.8,
+                4.03
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 0.83,
+              "area_cm2": 445.92,
+              "uvz": [
+                32.49,
+                28.25,
+                4.07
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Roofs_And_HVAC:Ext_Roof_TPO_White",
+              "sep_mm": 1.27,
+              "area_cm2": 4277.5,
+              "uvz": [
+                32.15,
+                28.25,
+                3.99
+              ]
+            },
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.07,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.08,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.08,
+              "area_cm2": 4.71,
+              "uvz": [
+                45.37,
+                60.76,
+                5.65
+              ]
+            },
+            {
+              "a": "FW_Furniture_L4:Int_Subway_Tile",
+              "b": "FW_Furniture_L4:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                12.05
+              ]
+            },
+            {
+              "a": "FW_Furniture_L3:Int_Subway_Tile",
+              "b": "FW_Furniture_L3:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                8.85
+              ]
+            },
+            {
+              "a": "FW_Furniture_L2:Int_Subway_Tile",
+              "b": "FW_Furniture_L2:Int_Wood_Walnut",
+              "sep_mm": 0.1,
+              "area_cm2": 4.71,
+              "uvz": [
+                43.03,
+                62.4,
+                5.65
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 43,
+          "oppN": 638,
+          "samples": [
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.1,
+              "area_cm2": 1723.15,
+              "uvz": [
+                31.65,
+                6.17,
+                12.38
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 1723.15,
+              "uvz": [
+                31.73,
+                6.17,
+                11.87
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.73,
+                6.17,
+                8.12
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.65,
+                6.17,
+                8.83
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.08,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.73,
+                6.17,
+                4.92
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2390.83,
+              "uvz": [
+                31.65,
+                6.17,
+                5.63
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.11,
+              "area_cm2": 2001.63,
+              "uvz": [
+                31.65,
+                6.17,
+                2.15
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.04,
+              "area_cm2": 1226.36,
+              "uvz": [
+                31.71,
+                6.17,
+                1.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.07,
+              "area_cm2": 775.27,
+              "uvz": [
+                31.75,
+                6.17,
+                1.29
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.16,
+              "area_cm2": 426.61,
+              "uvz": [
+                31.64,
+                6.17,
+                0.65
+              ]
+            },
+            {
+              "a": "FW_Exterior_Walls:Ext_Brick_Red",
+              "b": "FW_Exterior_Walls:Ext_Brick_Red",
+              "sep_mm": 0.1,
+              "area_cm2": 570.77,
+              "uvz": [
+                31.73,
+                6.17,
+                0.6
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.03,
+              "area_cm2": 4.76,
+              "uvz": [
+                53.34,
+                43.19,
+                2.25
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.08,
+              "area_cm2": 0.15,
+              "uvz": [
+                52.94,
+                43.16,
+                2.26
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.12,
+              "area_cm2": 4.81,
+              "uvz": [
+                52.94,
+                43.16,
+                2.25
+              ]
+            },
+            {
+              "a": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "b": "FW_Exterior_Trim_Balconies:Ext_Trim_White",
+              "sep_mm": 0.05,
+              "area_cm2": 2.39,
+              "uvz": [
+                52.94,
+                43.05,
+                2.25
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 14277,
+    "inverted_total": 0,
+    "by_obj": {
+      "FW_Cafe_Sculpture_CA": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Cafe_Sculpture_FE": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Ceiling_L1": {
+        "closed": 21,
+        "inverted": 0
+      },
+      "FW_Ceilings_L2_L4": {
+        "closed": 30,
+        "inverted": 0
+      },
+      "FW_Exterior_Trim_Balconies": {
+        "closed": 2810,
+        "inverted": 0
+      },
+      "FW_Exterior_Walls": {
+        "closed": 638,
+        "inverted": 0
+      },
+      "FW_Furniture_L1": {
+        "closed": 2000,
+        "inverted": 0
+      },
+      "FW_Furniture_L2": {
+        "closed": 1164,
+        "inverted": 0
+      },
+      "FW_Furniture_L3": {
+        "closed": 1164,
+        "inverted": 0
+      },
+      "FW_Furniture_L4": {
+        "closed": 1164,
+        "inverted": 0
+      },
+      "FW_Glazing": {
+        "closed": 617,
+        "inverted": 0
+      },
+      "FW_Interior_Doors_And_Trim": {
+        "closed": 1336,
+        "inverted": 0
+      },
+      "FW_Interior_Glazing": {
+        "closed": 17,
+        "inverted": 0
+      },
+      "FW_Interior_Partitions": {
+        "closed": 245,
+        "inverted": 0
+      },
+      "FW_Interior_Perimeter_Drywall": {
+        "closed": 608,
+        "inverted": 0
+      },
+      "FW_Interior_Window_Casings": {
+        "closed": 1850,
+        "inverted": 0
+      },
+      "FW_Patio_And_Playground": {
+        "closed": 247,
+        "inverted": 0
+      },
+      "FW_Roofs_And_HVAC": {
+        "closed": 76,
+        "inverted": 0
+      },
+      "FW_Sign_East_Main1": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Sign_East_Main2": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Sign_Fitness": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Sign_Preschool_East": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Sign_Preschool_West": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Sign_West_Main": {
+        "closed": 0,
+        "inverted": 0
+      },
+      "FW_Stairwells": {
+        "closed": 192,
+        "inverted": 0
+      },
+      "FW_Structural_Slabs_And_Floors": {
+        "closed": 98,
+        "inverted": 0
+      }
+    },
+    "samples": []
+  },
+  "floating": {
+    "furn_objs": [
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Patio_And_Playground",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main"
+    ],
+    "floating_gt_18mm": 43,
+    "samples": [
+      {
+        "obj": "FW_Furniture_L1",
+        "mat": "Int_Duct_Galv",
+        "parts": 7,
+        "gap_mm": 20.0,
+        "uvz": [
+          26.68,
+          36.44,
+          3.35
+        ]
+      },
+      {
+        "obj": "FW_Patio_And_Playground",
+        "mat": "Ext_Patio_Concrete",
+        "parts": 1,
+        "gap_mm": 40.3,
+        "uvz": [
+          48.42,
+          5.03,
+          0.07
+        ]
+      },
+      {
+        "obj": "FW_Patio_And_Playground",
+        "mat": "Ext_Mulch_Tan",
+        "parts": 60,
+        "gap_mm": 215.6,
+        "uvz": [
+          26.45,
+          11.8,
+          0.84
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main1",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 20.5,
+        "uvz": [
+          55.9,
+          46.92,
+          3.94
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main2",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.0,
+        "uvz": [
+          55.9,
+          47.39,
+          3.47
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main2",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.0,
+        "uvz": [
+          55.91,
+          47.2,
+          3.46
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main2",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.0,
+        "uvz": [
+          55.9,
+          46.27,
+          3.52
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main2",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.0,
+        "uvz": [
+          55.91,
+          46.03,
+          3.46
+        ]
+      },
+      {
+        "obj": "FW_Sign_East_Main2",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.0,
+        "uvz": [
+          55.91,
+          45.81,
+          3.47
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 26.3,
+        "uvz": [
+          68.0,
+          28.97,
+          3.26
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          68.01,
+          28.75,
+          3.29
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          68.01,
+          28.47,
+          3.29
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 26.4,
+        "uvz": [
+          68.0,
+          28.21,
+          3.3
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 13,
+        "gap_mm": 26.3,
+        "uvz": [
+          68.01,
+          27.7,
+          3.3
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_East",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          68.0,
+          27.24,
+          3.33
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.55,
+          12.53,
+          3.23
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.56,
+          12.75,
+          3.26
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.56,
+          13.03,
+          3.26
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.56,
+          13.29,
+          3.27
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 13,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.55,
+          13.8,
+          3.27
+        ]
+      },
+      {
+        "obj": "FW_Sign_Preschool_West",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 26.3,
+        "uvz": [
+          33.55,
+          14.26,
+          3.3
+        ]
+      },
+      {
+        "obj": "FW_Sign_West_Main",
+        "mat": "Ext_Sign_Gold",
+        "parts": 4,
+        "gap_mm": 27.6,
+        "uvz": [
+          14.95,
+          46.54,
+          6.55
+        ]
+      },
+      {
+        "obj": "FW_Sign_West_Main",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.6,
+        "uvz": [
+          14.95,
+          46.89,
+          6.55
+        ]
+      },
+      {
+        "obj": "FW_Sign_West_Main",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.6,
+        "uvz": [
+          14.95,
+          47.25,
+          6.64
+        ]
+      },
+      {
+        "obj": "FW_Sign_West_Main",
+        "mat": "Ext_Sign_Gold",
+        "parts": 3,
+        "gap_mm": 27.6,
+        "uvz": [
+          14.95,
+          47.67,
+          6.55
+        ]
+      }
+    ]
+  },
+  "probes_rendered": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_ext_01_sw_hero.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_ext_02_east_rotunda_plaque.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_ext_03_fitness_curve_plaque.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_ext_04_cafe_patio_macro.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_int_01_restroom_window_toilet.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_int_02_l2_apt_open_toilet.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_int_03_lobby_rotunda.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r01/renders/r01_int_04_study_lounge.png"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "building_id": "faith_west_community_center_84aa829",
+  "revision": "revision_r03",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/faith_west_community_center_84aa829.blend",
+  "asset_sha256": "403019e4725ce4a38b61be09cbbb4bffef0ff1a0d13db089d1c5942cc332e183",
+  "sha256_matches_expected": true,
+  "bounds": {
+    "x": [
+      -701.7141,
+      -634.425
+    ],
+    "y": [
+      2139.6301,
+      2225.8584
+    ],
+    "z": [
+      0.0,
+      15.88
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_faith_west_community_center_84aa829"
+    ],
+    "collections": [
+      "Asset_faith_west_community_center_84aa829"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "FW_Cafe_Menu.png",
+      "FW_Exit_Sign.png",
+      "FW_Gym_Scoreboard.png",
+      "FW_Lobby_Carpet.png",
+      "FW_Lobby_Directory.png",
+      "FW_Preschool_ABC.png",
+      "FW_Preschool_Tile.png",
+      "FW_Sign_Childcare.png",
+      "FW_Sign_Preschool.png",
+      "FW_TV_Display.png",
+      "FW_WallArt_01.png",
+      "FW_WallArt_02.png"
+    ],
+    "bad_lights": [],
+    "lights_count": 108,
+    "mesh_count": 26,
+    "mesh_names": [
+      "FW_Cafe_Sculpture_CA",
+      "FW_Cafe_Sculpture_FE",
+      "FW_Ceiling_L1",
+      "FW_Ceilings_L2_L4",
+      "FW_Exterior_Trim_Balconies",
+      "FW_Exterior_Walls",
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Glazing",
+      "FW_Interior_Doors_And_Trim",
+      "FW_Interior_Glazing",
+      "FW_Interior_Partitions",
+      "FW_Interior_Perimeter_Drywall",
+      "FW_Interior_Window_Casings",
+      "FW_Patio_And_Playground",
+      "FW_Roofs_And_HVAC",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main",
+      "FW_Stairwells",
+      "FW_Structural_Slabs_And_Floors"
+    ],
+    "total_verts": 228400
+  },
+  "materials_total": 89,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 367036,
+    "dot_min": 0.994,
+    "elapsed_s": 2.11,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 1689,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 672,
+          "samples": []
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 1689,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 672,
+          "samples": []
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 21336,
+    "inverted_total": 0,
+    "samples": []
+  },
+  "floating": {
+    "furn_objs": [
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Patio_And_Playground",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main"
+    ],
+    "floating_gt_18mm": 0,
+    "samples": []
+  },
+  "glazing_and_uvs": {
+    "panes_tested_large": 1232,
+    "blocked_count": 0,
+    "blocked_samples": [],
+    "uv_image_quads_total": 85,
+    "uv_visible_mirrored": 0
+  },
+  "probes_rendered": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r03/renders/r03_v_ext_01_sw_hero_fitness.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r03/renders/r03_v_int_01_stairwell_south_verified.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r03/renders/r03_v_int_02_l2_apt_bath_verified.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r03/renders/r03_v_int_03_l1_restroom_vanity_verified.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r03/renders/r03_v_int_04_se_laundry_verified.png"
+  ]
+}

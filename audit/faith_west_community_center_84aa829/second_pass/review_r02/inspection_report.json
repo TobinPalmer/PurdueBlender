@@ -1,0 +1,361 @@
+{
+  "building_id": "faith_west_community_center_84aa829",
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/faith_west_community_center_84aa829.blend",
+  "asset_sha256": "7579d93ad9d9981880dac6c867efb9a7c0b69f06d1379ee706723e6d3498a458",
+  "sha256_matches_expected": true,
+  "bounds": {
+    "x": [
+      -701.7141,
+      -634.425
+    ],
+    "y": [
+      2139.6301,
+      2225.8584
+    ],
+    "z": [
+      0.0,
+      15.88
+    ]
+  },
+  "contract": {
+    "scenes": [
+      "Building_faith_west_community_center_84aa829"
+    ],
+    "collections": [
+      "Asset_faith_west_community_center_84aa829"
+    ],
+    "root_ok": true,
+    "unparented": [],
+    "stray": [],
+    "cameras": 0,
+    "fonts": 0,
+    "libs": 0,
+    "unpacked_imgs": [],
+    "packed_imgs": [
+      "FW_Cafe_Menu.png",
+      "FW_Exit_Sign.png",
+      "FW_Gym_Scoreboard.png",
+      "FW_Lobby_Carpet.png",
+      "FW_Lobby_Directory.png",
+      "FW_Preschool_ABC.png",
+      "FW_Preschool_Tile.png",
+      "FW_Sign_Childcare.png",
+      "FW_Sign_Preschool.png",
+      "FW_TV_Display.png",
+      "FW_WallArt_01.png",
+      "FW_WallArt_02.png"
+    ],
+    "bad_lights": [],
+    "lights_count": 99,
+    "mesh_count": 26,
+    "mesh_names": [
+      "FW_Cafe_Sculpture_CA",
+      "FW_Cafe_Sculpture_FE",
+      "FW_Ceiling_L1",
+      "FW_Ceilings_L2_L4",
+      "FW_Exterior_Trim_Balconies",
+      "FW_Exterior_Walls",
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Glazing",
+      "FW_Interior_Doors_And_Trim",
+      "FW_Interior_Glazing",
+      "FW_Interior_Partitions",
+      "FW_Interior_Perimeter_Drywall",
+      "FW_Interior_Window_Casings",
+      "FW_Patio_And_Playground",
+      "FW_Roofs_And_HVAC",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main",
+      "FW_Stairwells",
+      "FW_Structural_Slabs_And_Floors"
+    ],
+    "total_verts": 208600
+  },
+  "materials_total": 89,
+  "flat_2node_materials": [],
+  "sat": {
+    "triangles_tested": 334248,
+    "elapsed_s": 1.7,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 310,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 4,
+          "oppN": 652,
+          "samples": [
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 3.22,
+              "area_m2": 0.00193,
+              "uvz": [
+                26.57,
+                28.41,
+                2.37
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 2.8,
+              "area_m2": 0.00089,
+              "uvz": [
+                26.57,
+                28.3,
+                2.39
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 2.83,
+              "area_m2": 0.00089,
+              "uvz": [
+                16.49,
+                34.43,
+                2.39
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 3.27,
+              "area_m2": 0.0019,
+              "uvz": [
+                16.59,
+                34.44,
+                2.37
+              ]
+            }
+          ]
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "sameN": 0,
+          "oppN": 310,
+          "samples": []
+        },
+        "cross_obj_same_mat": {
+          "sameN": 0,
+          "oppN": 0,
+          "samples": []
+        },
+        "same_obj_same_mat": {
+          "sameN": 4,
+          "oppN": 652,
+          "samples": [
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 3.22,
+              "area_m2": 0.00193,
+              "uvz": [
+                26.57,
+                28.41,
+                2.37
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 2.8,
+              "area_m2": 0.00089,
+              "uvz": [
+                26.57,
+                28.3,
+                2.39
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 2.83,
+              "area_m2": 0.00089,
+              "uvz": [
+                16.49,
+                34.43,
+                2.39
+              ]
+            },
+            {
+              "obj1": "FW_Exterior_Trim_Balconies",
+              "mat1": "Ext_Trim_White",
+              "obj2": "FW_Exterior_Trim_Balconies",
+              "mat2": "Ext_Trim_White",
+              "dist_mm": 3.27,
+              "area_m2": 0.0019,
+              "uvz": [
+                16.59,
+                34.44,
+                2.37
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "normals": {
+    "closed_total": 19636,
+    "inverted_total": 0,
+    "samples": []
+  },
+  "floating": {
+    "furn_objs": [
+      "FW_Furniture_L1",
+      "FW_Furniture_L2",
+      "FW_Furniture_L3",
+      "FW_Furniture_L4",
+      "FW_Patio_And_Playground",
+      "FW_Sign_East_Main1",
+      "FW_Sign_East_Main2",
+      "FW_Sign_Fitness",
+      "FW_Sign_Preschool_East",
+      "FW_Sign_Preschool_West",
+      "FW_Sign_West_Main"
+    ],
+    "floating_gt_18mm": 0,
+    "samples": []
+  },
+  "glazing_and_uvs": {
+    "panes_tested": 3918,
+    "blocked_count": 1625,
+    "blocked_samples": [
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          65.89,
+          0.76
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          65.26,
+          1.54
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          65.89,
+          2.89
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          65.26,
+          2.63
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          67.2,
+          0.76
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          67.2,
+          2.89
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          68.51,
+          0.76
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          69.14,
+          1.54
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          68.51,
+          2.89
+        ]
+      },
+      {
+        "obj": "FW_Glazing",
+        "mat": "Glazing_Clear",
+        "uvz": [
+          0.1,
+          69.14,
+          2.63
+        ]
+      }
+    ],
+    "uv_image_quads_total": 77,
+    "uv_image_quads_mirrored": 8
+  },
+  "probes_rendered": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_ext_01_sw_hero_fitness_cafe.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_ext_02_east_rotunda_restrooms.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_01_mpr_room.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_02_fitness_childcare_inside.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_03_mens_restroom_urinals_sinks.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_04_l2_apt_bath_tub_cage.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_05_l2_apt_kitchen_slit.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_06_se_laundry_ceiling_seam.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/faith_west_community_center_84aa829/second_pass/review_r02/renders/r02_int_07_stairwell_south_railing.png"
+  ]
+}

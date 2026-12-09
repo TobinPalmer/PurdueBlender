@@ -101,3 +101,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Beta Theta Pi Fraternity — Beta Mu Chapter (150 Littleton St.) | `beta_theta_pi_fid826` | `revision_r04` | 12 |
 | First Street Towers, West (FSTW, 1250 W. State St.) | `first_street_towers_west_fstw_b6c3bbe` | `revision_r03` | 12 |
 | SAMARA (John and Catherine Christian House, 1301 Woodland Ave.) | `samara_f6b8e61` | `revision_r02` | 12 |
+| Faith West Community Center (1920 Northwestern Ave.) | `faith_west_community_center_84aa829` | `revision_r03` | 12 |
