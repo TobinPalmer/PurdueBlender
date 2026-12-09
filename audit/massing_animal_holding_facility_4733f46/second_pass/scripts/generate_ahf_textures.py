@@ -443,6 +443,52 @@ def make_steam_gauge():
     img.save(os.path.join(OUT_DIR, "AHF_Steam_Gauge_Tex.png"))
 
 
+def make_biohazard_decal():
+    """High-contrast OSHA red/white/black BIOHAZARD decal for AHF infectious waste bin."""
+    w, h = 512, 512
+    red_bg = (178, 22, 22, 255)
+    white = (248, 248, 246, 255)
+    black = (18, 18, 20, 255)
+    amber = (232, 168, 20, 255)
+    img = Image.new("RGBA", (w, h), red_bg)
+    d = ImageDraw.Draw(img)
+    # Crisp white border frame & top header band
+    d.rectangle([16, 16, w - 16, h - 16], fill=white, outline=black, width=8)
+    d.rectangle([28, 28, w - 28, 114], fill=black)
+    draw_centered(d, w, 46, "BIOHAZARD", get_font(54, True), amber)
+
+    # Geometric international biohazard trefoil emblem centered at (256, 248)
+    cx, cy = 256, 252
+    r_out = 58
+    r_in = 42
+    d_off = 44
+    # 3 outer black rings at -90 deg, 30 deg, 150 deg
+    angles = [-90.0, 30.0, 150.0]
+    for ang in angles:
+        rad = math.radians(ang)
+        ox = cx + d_off * math.cos(rad)
+        oy = cy + d_off * math.sin(rad)
+        d.ellipse([ox - r_out, oy - r_out, ox + r_out, oy + r_out], fill=red_bg, outline=black, width=4)
+    # Inner offset cutouts creating classic biohazard crescents
+    for ang in angles:
+        rad = math.radians(ang)
+        ix = cx + (d_off + 15) * math.cos(rad)
+        iy = cy + (d_off + 15) * math.sin(rad)
+        d.ellipse([ix - r_in, iy - r_in, ix + r_in, iy + r_in], fill=white)
+    # Central connecting ring & core cutout + 3 radial notches
+    d.ellipse([cx - 34, cy - 34, cx + 34, cy + 34], outline=black, width=9)
+    d.ellipse([cx - 17, cy - 17, cx + 17, cy + 17], fill=white)
+    for ang in (-30.0, 90.0, 210.0):
+        rad = math.radians(ang)
+        d.line([cx, cy, cx + 28 * math.cos(rad), cy + 28 * math.sin(rad)], fill=white, width=7)
+
+    # Bottom bold safety footer bar
+    d.rectangle([28, 378, w - 28, h - 28], fill=red_bg, outline=black, width=4)
+    draw_centered(d, w, 392, "INFECTIOUS WASTE", get_font(34, True), white)
+    draw_centered(d, w, 438, "AUTOCLAVE BEFORE DISPOSAL", get_font(22, True), amber)
+    img.save(os.path.join(OUT_DIR, "AHF_Biohazard_Decal_Tex.png"))
+
+
 if __name__ == "__main__":
     make_plaque_ext()
     make_directory()
@@ -460,4 +506,5 @@ if __name__ == "__main__":
     make_office_screen()
     make_scale_lcd()
     make_steam_gauge()
-    print("Generated 16 crisp AHF RGBA textures in", OUT_DIR)
+    make_biohazard_decal()
+    print("Generated 17 crisp AHF RGBA textures in", OUT_DIR)
