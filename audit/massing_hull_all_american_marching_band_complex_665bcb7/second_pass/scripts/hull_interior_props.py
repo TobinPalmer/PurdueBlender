@@ -108,24 +108,52 @@ def _add_percussion_and_marimba(g: MeshBuilder, u_c: float, v_c: float, z0: floa
 
 
 def _add_band_utility_cart(g: MeshBuilder, cu: float, cv: float, z0: float):
-    """Purdue Black & Gold electric field-equipment utility cart staged inside the overhead garage door."""
-    # 4 rubber tires + steel chassis
+    """Purdue Black & Gold electric utility cart w/ smooth 28-seg tires, steering wheel & detailed hydration coolers!"""
+    # 4 smooth 28-segment rubber tires w/ Old Gold rims & recessed chrome lug hubs!
     for sx in (-0.62, +0.62):
         for sy in (-0.82, +0.82):
-            g.cyl_axis((cu + sx - 0.09, cv + sy, z0 + 0.22), (cu + sx + 0.09, cv + sy, z0 + 0.22), 0.22, "rubber_black", 14)
-            g.cyl_axis((cu + sx - 0.095, cv + sy, z0 + 0.22), (cu + sx + 0.095, cv + sy, z0 + 0.22), 0.10, "purdue_gold", 10)
-    g.box(cu - 0.56, cu + 0.56, cv - 1.10, cv + 1.10, z0 + 0.28, z0 + 0.44, "steel_dark")
-    # Front Purdue black cowling w/ gold stripe & headlights
+            g.cyl_axis((cu + sx - 0.088, cv + sy, z0 + 0.22), (cu + sx + 0.088, cv + sy, z0 + 0.22), 0.22, "rubber_black", 28)
+            g.cyl_axis((cu + sx - 0.096, cv + sy, z0 + 0.22), (cu + sx + 0.096, cv + sy, z0 + 0.22), 0.115, "purdue_gold", 24)
+            g.cyl_axis((cu + sx - 0.104, cv + sy, z0 + 0.22), (cu + sx + 0.104, cv + sy, z0 + 0.22), 0.042, "chrome", 14)
+    g.box(cu - 0.56, cu + 0.56, cv - 1.12, cv + 1.12, z0 + 0.28, z0 + 0.44, "steel_dark")
+    # Front Purdue black cowling w/ Old Gold band, bumper & dual LED headlights
     g.box(cu - 0.54, cu + 0.54, cv - 1.08, cv - 0.42, z0 + 0.446, z0 + 0.94, "purdue_black")
     g.box(cu - 0.55, cu + 0.55, cv - 1.09, cv - 0.43, z0 + 0.72, z0 + 0.80, "purdue_gold")
-    # Bench seat & backrest + steering column
+    for hx in (-0.34, +0.34):
+        g.box(cu + hx - 0.09, cu + hx + 0.09, cv - 1.105, cv - 1.088, z0 + 0.54, z0 + 0.64, "led_lens")
+    # Bench seat & backrest + steering column + 16-segment circular steering wheel w/ 3 spokes!
     g.box(cu - 0.50, cu + 0.50, cv - 0.18, cv + 0.24, z0 + 0.68, z0 + 0.80, "chair_fabric")
     g.box(cu - 0.48, cu + 0.48, cv + 0.16, cv + 0.24, z0 + 0.82, z0 + 1.18, "chair_fabric")
-    g.cyl_axis((cu - 0.22, cv - 0.46, z0 + 0.74), (cu - 0.22, cv - 0.26, z0 + 1.08), 0.022, "steel_dark", 8)
-    # Rear equipment cargo bed w/ gold hydration coolers!
+    sw_c = (cu - 0.22, cv - 0.24, z0 + 1.06)
+    g.cyl_axis((cu - 0.22, cv - 0.46, z0 + 0.72), sw_c, 0.020, "steel_dark", 10)
+    # Tilted circular steering wheel rim (16 tubular segments + center hub + 3 spokes)
+    g.cyl_axis((sw_c[0], sw_c[1] - 0.012, sw_c[2] - 0.008), (sw_c[0], sw_c[1] + 0.018, sw_c[2] + 0.012), 0.042, "steel_dark", 12)
+    rw = 0.155
+    tilt = math.radians(32.0)  # tilted back toward driver
+    ct, st = math.cos(tilt), math.sin(tilt)
+    ring_pts = []
+    for k in range(16):
+        a = 2.0 * math.pi * k / 16.0
+        px = sw_c[0] + rw * math.cos(a)
+        py = sw_c[1] + rw * math.sin(a) * st
+        pz = sw_c[2] + rw * math.sin(a) * ct
+        ring_pts.append((px, py, pz))
+    for k in range(16):
+        g.cyl_axis(ring_pts[k], ring_pts[(k + 1) % 16], 0.014, "rubber_black", 8, cap=False)
+    for sp_k in (0, 5, 11):
+        g.cyl_axis(sw_c, ring_pts[sp_k], 0.010, "chrome", 6)
+    # Rear equipment cargo bed w/ 2 detailed 10-gallon Igloo-style hydration coolers (white lids, handles & spigots!)
     g.box(cu - 0.54, cu + 0.54, cv + 0.28, cv + 1.08, z0 + 0.446, z0 + 0.76, "charcoal_flat")
-    g.cylinder(cu - 0.24, cv + 0.68, z0 + 0.766, z0 + 1.24, 0.19, "cooler_gold", 14)
-    g.cylinder(cu + 0.24, cv + 0.68, z0 + 0.766, z0 + 1.24, 0.19, "cooler_gold", 14)
+    for cx_c in (cu - 0.25, cu + 0.25):
+        cy_c = cv + 0.68
+        g.cylinder(cx_c, cy_c, z0 + 0.766, z0 + 1.20, 0.185, "cooler_gold", 20)
+        g.cylinder(cx_c, cy_c, z0 + 1.204, z0 + 1.265, 0.195, "white_alum", 20)        # white twist-off lid
+        g.cylinder(cx_c, cy_c, z0 + 1.268, z0 + 1.285, 0.095, "white_alum", 14)        # lid grip knob
+        # Side molded carry handles + front dispense spigot
+        for hy in (-0.195, +0.195):
+            g.box(cx_c - 0.055, cx_c + 0.055, cy_c + hy - 0.014, cy_c + hy + 0.014, z0 + 1.06, z0 + 1.13, "white_alum")
+        g.box(cx_c - 0.024, cx_c + 0.024, cy_c + 0.19, cy_c + 0.245, z0 + 0.84, z0 + 0.89, "white_alum")
+        g.box(cx_c - 0.014, cx_c + 0.014, cy_c + 0.22, cy_c + 0.242, z0 + 0.81, z0 + 0.84, "fire_red")
     # Canopy roof on 4 slim tubular struts
     for sx in (-0.48, +0.48):
         for sy in (-0.46, +0.26):
@@ -335,10 +363,31 @@ def build_interior_props(g: MeshBuilder):
         g.box(ru - 0.26, ru + 0.26, -7.13, -3.41, zf + 1.88, zf + 1.92, "oak")  # top shako shelf
         for k in range(12):
             jv = -6.96 + k * 0.29
-            g.cylinder(ru, jv, zf + 1.62, zf + 1.67, 0.006, "chrome", 6)
-            g.box(ru - 0.22, ru + 0.22, jv - 0.055, jv + 0.055, zf + 0.98, zf + 1.56, "purdue_black")
-            g.box(ru - 0.16, ru + 0.16, jv - 0.048, jv + 0.048, zf + 1.564, zf + 1.615, "purdue_black")
-            g.box(ru - 0.226, ru + 0.226, jv - 0.045, jv + 0.045, zf + 1.48, zf + 1.54, "purdue_gold")
+            # Chrome wire coat hanger hook & shoulder triangle hanging directly from chrome closet rod!
+            g.cylinder(ru, jv, zf + 1.62, zf + 1.695, 0.006, "chrome", 6)
+            g.cyl_axis((ru, jv, zf + 1.62), (ru - 0.20, jv, zf + 1.54), 0.006, "chrome", 6)
+            g.cyl_axis((ru, jv, zf + 1.62), (ru + 0.20, jv, zf + 1.54), 0.006, "chrome", 6)
+            # Tapered AAMB marching uniform coat silhouette (sloped shoulders, tailored torso, sleeves, gold collar & sash!)
+            # Built as a smooth 8-point coat profile extruded along V (jv - 0.042 .. jv + 0.042)!
+            prof = [
+                (ru - 0.16, zf + 0.96), (ru + 0.16, zf + 0.96),   # bottom hem
+                (ru + 0.18, zf + 1.24), (ru + 0.22, zf + 1.50),   # right sleeve/arm
+                (ru + 0.07, zf + 1.57), (ru - 0.07, zf + 1.57),   # sloped shoulders to neck
+                (ru - 0.22, zf + 1.50), (ru - 0.18, zf + 1.24),   # left arm/sleeve
+            ]
+            v0j, v1j = jv - 0.040, jv + 0.040
+            g.poly([(u, v0j, z) for u, z in prof], "purdue_black")
+            g.poly([(u, v1j, z) for u, z in reversed(prof)], "purdue_black")
+            for pi in range(len(prof)):
+                ua, za = prof[pi]
+                ub, zb = prof[(pi + 1) % len(prof)]
+                g.quad((ua, v0j, za), (ua, v1j, za), (ub, v1j, zb), (ub, v0j, zb), "purdue_black")
+            # Stand-up Old Gold braided marching collar + gold shoulder epaulettes & chest braid!
+            g.box(ru - 0.068, ru + 0.068, v0j - 0.004, v1j + 0.004, zf + 1.574, zf + 1.620, "purdue_gold")
+            for es in (-0.17, +0.17):
+                g.box(ru + es - 0.05, ru + es + 0.05, v0j - 0.006, v1j + 0.006, zf + 1.49, zf + 1.535, "purdue_gold")
+            g.box(ru - 0.14, ru + 0.14, v0j - 0.008, v0j - 0.002, zf + 1.36, zf + 1.41, "purdue_gold")
+            g.box(ru - 0.14, ru + 0.14, v1j + 0.002, v1j + 0.008, zf + 1.36, zf + 1.41, "purdue_gold")
         for k in range(7):
             sv = -6.88 + k * 0.50
             g.box(ru - 0.18, ru + 0.18, sv - 0.16, sv + 0.16, zf + 1.926, zf + 2.22, "purdue_black")

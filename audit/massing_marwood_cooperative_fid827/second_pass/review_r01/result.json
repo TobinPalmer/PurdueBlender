@@ -1,0 +1,265 @@
+{
+  "building_id": "massing_marwood_cooperative_fid827",
+  "building_name": "Marwood Cooperative (136 Littleton St., R177)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_marwood_cooperative_fid827.blend",
+  "asset_sha256": "3cd93441223b6f62e1b1cd018fce291c1b5996b8bf60843e0591bdebb1a63eac",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T11:05:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 7.25,
+  "exterior_score": 9.55,
+  "interior_score": 7.25,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.95,
+      "deductions": [
+        "-0.05: Rear concrete egress steps on the East side of the North addition (ext_06, ext_10) lack dark tubular steel handrails and an exterior wall sconce."
+      ],
+      "notes": "All 243 exterior glazing panes pass with 0 blocked glazing; authentic multi-pane wood casements w/ alternating brick quoins, frosted privacy bathroom glazing (ext_06), arched-top dark-oak front door w/ brass kickplate & peek lite, and clear warm interior views read cleanly."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Breathtaking 1:1 match to official_house_front_photo.jpg, gallery_06.jpeg, and esri_aerial_gis_overlay.jpg: steep projecting Tudor front cross-gable w/ half-timbered peak & 3 pairs of stepped rafter corbels, arched reddish-brown MARWOOD serif lettering over curved underline bar, corbeled window-box shelf, raised running-bond dark-brick front terrace wall w/ Indiana limestone coping & twin 3-baluster classical limestone balustrades, bright-red wooden porch bench, flagpole w/ rippled U.S. flag, stone urn, 5 round-wheeled parked bicycles on campus rack, railroad-tie wheel stops, corbeled chimney, and bright white flat-roof 1-story North addition."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.9,
+      "deductions": [
+        "-0.10: ext_11_aerial_top.png slightly crops the North and South ends of the building and parking apron (pull camera back ~15% for clean margin)."
+      ],
+      "notes": "Exact GIS FID 827 world placement & WNW Littleton St orientation; seamless valley-notched hip-and-cross-gable chocolate architectural shingle roof with zero poke-throughs matching esri_aerial_gis_overlay.jpg."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.25,
+      "deductions": [
+        "-0.25: Foundation shrubs along the front terrace wall and south/rear walls (ext_03, ext_06..10) read as thin, sparse twiggy stems with very few scattered leaves rather than lush full botanical foundation shrubs."
+      ],
+      "notes": "Warm cream sand stucco, dark chocolate-brown Tudor timbers & shingles, multi-tone dark brown/burgundy running-bond brick & quoins, weathered Indiana limestone, and white flat TPO roof look crisp and authentic."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.95,
+      "deductions": [
+        "-0.05: Slight North/South crop on ext_11_aerial_top.png."
+      ],
+      "notes": "All 11 exterior renders strictly post-date .blend mtime (dt = +337.7s to +945.1s, 0 stale) with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 7.25,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.35,
+        "deductions": [
+          "-0.30: Thin bright white horizontal ceiling-wall daylight gap at top-left of int_09_bedroom_101.png and faint greenish-sky roof-eave seam sliver behind the right bed in int_10_suite_201_front_gable.png.",
+          "-0.35: In plan_02_floor2_cutaway.png, the 2F Upper Washroom's toilet and vanity sit completely unenclosed in the open 2F hallway (missing enclosing walls/door), the stair opening is covered by a blank flat white slab, and plan_01/plan_02 crop the North/South ends of the house."
+        ],
+        "notes": "Complete walkable 1F + vaulted 2F attic suite floorplan with closed-riser solid-oak staircase and 0/0 SAT overlaps."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          "-0.40: Bare unframed drywall doorway cutout right beside the formal Living Room fireplace (int_01, int_02) opens straight into the men's communal bathroom exposing the toilet stall divider directly from the formal living room; all interior room doorways lack wood door casings/trim and hinged/ajar oak door leaves, and rooms lack baseboards.",
+          "-0.40: In int_08_bathroom_1f.png, the toilet is a coarse faceted 12-sided cylinder stump (no sculpted bowl/seat/lid/pedestal), toilet stalls lack front pilasters, headrail & doors, the back window wall is bare untiled drywall, faucets are dull matte-white blocks, and soap/paper-towel dispensers & waste bin are missing."
+        ],
+        "notes": "Rich authentic Purdue cooperative program: Entry Foyer & Oak Stair, Formal Tudor Living Room w/ fireplace aligned under exterior chimney, South Rec/Billiards & Study Lounge, Grand 16-seat Dining Hall, Commercial Kitchen, 1F Bedrooms 101/102, Mudroom/Laundry, and vaulted 2F Attic Suites."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.25,
+        "deductions": [
+          "-0.35: Living Room brown sofas & blue armchairs (int_01..04) are sharp 90-deg stepped LEGO-block rectangles with stiff flat brick-shaped throw pillows, and the fireplace mantel clock (int_01, int_02) is a completely blank featureless yellow-brass cube (zero clock face/dial/hands).",
+          "-0.25: In int_07_commercial_kitchen.png, the prep island crock is a bare empty white cylinder (no utensils inside), the range backsplash rail is empty, the twin-door fridge shows only its blank white side panel, and the rear kitchen door lacks a lever handle; in int_04/int_05, mudroom washers visible through the doorway are plain white boxes with flat brown squares.",
+          "-0.15: Bare flat 1F ceilings across int_01..09 with zero visible Craftsman ceiling light fixtures or billiard pendant."
+        ],
+        "notes": "Textured brick fireplace w/ glowing hearth & Bell Tower art, regulation billiards table & Purdue 84-IU 68 Smart TV, crisp CAD desks & ME 300/MA 266 whiteboard, 16-seat Dining Hall w/ Marwood Class Composite, and cozy vaulted 2F attic suites are strong highlights."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.45,
+        "deductions": [
+          "-0.25: Ceiling-wall daylight sliver in int_09 and roof-eave sky sliver in int_10.",
+          "-0.15: Bare untiled back window wall & dull white block faucets in int_08.",
+          "-0.15: Missing room baseboards, door casings, and visible ceiling light fixtures across 1F rooms."
+        ],
+        "notes": "14/14 invisible native Cycles lights (0 bad visible lights), 12/12 packed bespoke RGBA textures (0 unpacked), frosted privacy bathroom window, warm balanced illumination."
+      }
+    },
+    "findings": [
+      {
+        "id": "EXT-R1-1",
+        "severity": "moderate",
+        "scope": "exterior",
+        "title": "Sparse twiggy foundation shrubs (ext_03, ext_06..10), missing East step handrails (ext_06, ext_10) & cropped aerial (ext_11)",
+        "details": "(a) Thicken the sparse twiggy foundation shrubs along the front terrace wall, south wall & rear corners into fuller, denser dark-evergreen multi-branch botanical shrubs; (b) add dark tubular steel handrails and a small brass exterior sconce at the East concrete kitchen steps (ext_06, ext_10); (c) pull back ext_11_aerial_top.png ~15% so the full North & South building ends and parking apron frame cleanly."
+      },
+      {
+        "id": "INT-R1-1",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "Ceiling/eave daylight slivers (int_09, int_10), unenclosed 2F hallway toilet/vanity & stair slab (plan_02)",
+        "details": "(a) Seal the bright white horizontal ceiling-wall gap at top-left of int_09_bedroom_101.png and seal the faint greenish-sky roof-eave seam behind the right bed in int_10_suite_201_front_gable.png; (b) enclose the 2F Upper Washroom (plan_02_floor2_cutaway.png) with full partition walls & doorway so the toilet & vanity do not sit in the open 2F hallway, remove the blank white slab covering the 2F stair opening (showing the open stairwell & oak balustrade), and pull back plan_01/plan_02 slightly so North/South ends aren't cropped."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "critical",
+        "scope": "interior",
+        "title": "1F Communal Bathroom faceted cylinder toilet, missing stall doors/pilasters, untiled back wall & missing accessories (int_08) + bare Living Room bathroom cutout (int_01, int_02)",
+        "details": "(a) In int_08_bathroom_1f.png, replace the coarse 12-sided cylinder toilet stump with a sculpted porcelain toilet (pedestal base, contoured bowl, seat/lid, tank & chrome flush lever), add floor-mounted front stall pilasters, brushed-chrome headrail & hinged stall doors (one cleanly ajar ~65 deg), extend subway tile cleanly across the back window wall, upgrade faucets to gleaming curved chrome goosenecks, and add soap dispensers, wall paper-towel dispenser & stainless waste bin; (b) frame the bathroom & interior room doorways (int_01..05) with oak wood casings and add realistic hinged/ajar oak door leaves (especially a privacy door on the communal bathroom so the toilet stall isn't exposed straight into the formal living room!) plus continuous oak baseboards throughout."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Razor-sharp LEGO-block sofas/pillows & blank cube mantel clock (int_01..04), empty kitchen crock/rail (int_07), bare mudroom washers (int_04..05) & missing ceiling fixtures",
+        "details": "(a) Smooth/bevel the sharp 90-deg stepped block cushions, arms & backs on the Living Room brown sofas & blue armchairs (int_01..04) and soften/tilt the stiff brick-shaped throw pillows; replace the blank featureless yellow-brass cube on the fireplace mantel (int_01, int_02) with a detailed arched walnut/brass mantel clock w/ cream dial & hands; (b) in int_07_commercial_kitchen.png, fill the empty white island crock with wooden spoons/utensils + add a cutting board, hang ladles/spatulas on the empty range backsplash rail, orient or detail the stainless fridge doors/handles, and add a lever handle on the exterior kitchen door; upgrade mudroom washers visible in int_04/int_05 w/ circular porthole doors & control panels; (c) add Craftsman ceiling light fixtures (flush/semi-flush oak-and-glass fixtures + billiard pendant in int_04) across 1F rooms."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_marwood_cooperative_fid827/README.md",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_01_foyer_stair.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_02_living_fireplace.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_03_living_front_window.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_04_rec_billiards_tv.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_05_study_alcove.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_06_dining_hall.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_07_commercial_kitchen.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_08_bathroom_1f.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_09_bedroom_101.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_10_suite_201_front_gable.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_11_suite_202_2f_hall.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_01_floor1_cutaway.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_02_floor2_cutaway.png",
+      "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_03_section_oblique.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_marwood_cooperative_fid827/second_pass/sources/official_house_front_photo.jpg",
+    "audit/massing_marwood_cooperative_fid827/second_pass/sources/gallery_06.jpeg",
+    "audit/massing_marwood_cooperative_fid827/second_pass/sources/esri_aerial_gis_overlay.jpg",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_marwood_cooperative_fid827/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_01_front_photo_match.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_02_front_gable_closeup.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_03_front_terrace_closeup.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_04_elev_west_front.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_05_elev_north.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_06_elev_east_rear.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_07_elev_south.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_08_oblique_nw.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_09_oblique_se.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_10_oblique_ne.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/ext_11_aerial_top.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_01_foyer_stair.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_02_living_fireplace.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_03_living_front_window.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_04_rec_billiards_tv.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_05_study_alcove.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_06_dining_hall.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_07_commercial_kitchen.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_08_bathroom_1f.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_09_bedroom_101.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_10_suite_201_front_gable.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/int_11_suite_202_2f_hall.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_01_floor1_cutaway.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_02_floor2_cutaway.png",
+    "audit/massing_marwood_cooperative_fid827/second_pass/r01/plan_03_section_oblique.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Sparse twiggy foundation shrubs (ext_03, ext_06..10), missing East step handrails (ext_06, ext_10) & cropped aerial (ext_11)",
+      "details": "(a) Thicken the sparse twiggy foundation shrubs along the front terrace wall, south wall & rear corners into fuller, denser dark-evergreen multi-branch botanical shrubs; (b) add dark tubular steel handrails and a small brass exterior sconce at the East concrete kitchen steps (ext_06, ext_10); (c) pull back ext_11_aerial_top.png ~15% so the full North & South building ends and parking apron frame cleanly."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "Ceiling/eave daylight slivers (int_09, int_10), unenclosed 2F hallway toilet/vanity & stair slab (plan_02)",
+      "details": "(a) Seal the bright white horizontal ceiling-wall gap at top-left of int_09_bedroom_101.png and seal the faint greenish-sky roof-eave seam behind the right bed in int_10_suite_201_front_gable.png; (b) enclose the 2F Upper Washroom (plan_02_floor2_cutaway.png) with full partition walls & doorway so the toilet & vanity do not sit in the open 2F hallway, remove the blank white slab covering the 2F stair opening (showing the open stairwell & oak balustrade), and pull back plan_01/plan_02 slightly so North/South ends aren't cropped."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "1F Communal Bathroom faceted cylinder toilet, missing stall doors/pilasters, untiled back wall & missing accessories (int_08) + bare Living Room bathroom cutout (int_01, int_02)",
+      "details": "(a) In int_08_bathroom_1f.png, replace the coarse 12-sided cylinder toilet stump with a sculpted porcelain toilet (pedestal base, contoured bowl, seat/lid, tank & chrome flush lever), add floor-mounted front stall pilasters, brushed-chrome headrail & hinged stall doors (one cleanly ajar ~65 deg), extend subway tile cleanly across the back window wall, upgrade faucets to gleaming curved chrome goosenecks, and add soap dispensers, wall paper-towel dispenser & stainless waste bin; (b) frame the bathroom & interior room doorways (int_01..05) with oak wood casings and add realistic hinged/ajar oak door leaves (especially a privacy door on the communal bathroom so the toilet stall isn't exposed straight into the formal living room!) plus continuous oak baseboards throughout."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Razor-sharp LEGO-block sofas/pillows & blank cube mantel clock (int_01..04), empty kitchen crock/rail (int_07), bare mudroom washers (int_04..05) & missing ceiling fixtures",
+      "details": "(a) Smooth/bevel the sharp 90-deg stepped block cushions, arms & backs on the Living Room brown sofas & blue armchairs (int_01..04) and soften/tilt the stiff brick-shaped throw pillows; replace the blank featureless yellow-brass cube on the fireplace mantel (int_01, int_02) with a detailed arched walnut/brass mantel clock w/ cream dial & hands; (b) in int_07_commercial_kitchen.png, fill the empty white island crock with wooden spoons/utensils + add a cutting board, hang ladles/spatulas on the empty range backsplash rail, orient or detail the stainless fridge doors/handles, and add a lever handle on the exterior kitchen door; upgrade mudroom washers visible in int_04/int_05 w/ circular porthole doors & control panels; (c) add Craftsman ceiling light fixtures (flush/semi-flush oak-and-glass fixtures + billiard pendant in int_04) across 1F rooms."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts of Marwood Cooperative are plausible evidence-consistent 1936 Tudor Revival cooperative house reconstructions anchored to official_house_front_photo.jpg, gallery_01..06, esri_aerial_gis_overlay.jpg, and verified 1.5-story FID 827 geometry."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_marwood_cooperative_fid827.blend independently verified as 3cd93441223b6f62e1b1cd018fce291c1b5996b8bf60843e0591bdebb1a63eac (1,132,325 bytes, real .blend), matching r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against official_house_front_photo.jpg, gallery_06.jpeg, esri_aerial_gis_overlay.jpg, and Purdue GIS FID 827."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "1 exterior finding (EXT-R1-1) and 3 interior findings (INT-R1-1..3) require r02 resolution before 10/10 acceptance."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 3cd93441223b6f62e1b1cd018fce291c1b5996b8bf60843e0591bdebb1a63eac confirms 17 objects (2 meshes, 14/14 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/243 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +337.74s to +1578.56s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_marwood_cooperative_fid827, Collection Asset_massing_marwood_cooperative_fid827, and AssetRoot_massing_marwood_cooperative_fid827 at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 12/12 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World XY bounds X=[777.574, 812.6465], Y=[-466.3911, -424.4194], Z=[-0.05, 9.32] match Purdue GIS FID 827 and esri_aerial_gis_overlay.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}

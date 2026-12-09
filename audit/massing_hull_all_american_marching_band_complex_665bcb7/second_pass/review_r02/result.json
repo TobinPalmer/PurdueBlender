@@ -1,0 +1,197 @@
+{
+  "building_id": "massing_hull_all_american_marching_band_complex_665bcb7",
+  "building_name": "Bob & Trudy Hull \"All-American\" Marching Band Complex (HULL, R181)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend",
+  "asset_sha256": "3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T11:12:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/14 blocked exterior glazing; SW & NW white-framed glazed double commercial entry doors, deeply recessed dark-charcoal sectional overhead roll-up garage door w/ yellow steel bollards, upper-SE slatted dark aluminum HVAC louver, East high clerestory windows (with matching frosted privacy glazing across both ADA restrooms and Band Locker Room), and hollow-metal service doors match April 2026 GSV photos accurately."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "1:1 photorealistic match to the 2021 Browning Day / Gilbane pavilion (gsv_hull_sw_third_far_zoom.jpg, gsv_auto_3rd_w1.jpg): deep charcoal vertical ribbed architectural metal siding, asymmetric West-to-East mono-slope roof w/ silver raking coping, continuous silver-gray horizontal accent band w/ exact NW vertical Z-jog step-up, giant 3D-mounted oval PURDUE All-American MARCHING BAND crest medallion w/ stars-and-stripes shield & gold crescent swoosh, stepped-in North TREC connector bay, and East eave gutter w/ twin downspouts."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 8-vertex Purdue GIS FID 431 local footprint (14.10 x 20.99 x 7.63 m, yaw -1.446 deg) strictly inside manifest XY envelope; pale-gray TPO standing-batten mono-slope roof deck w/ flush-seated sloped rooftop HVAC curb & twin fan shrouds matches esri_world_imagery_fid431_z20_mosaic.jpg."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Deep charcoal vertical ribbed metal panels, brushed silver-gray accent ribbon & coping, crisp 3D oval medallion graphics, matte charcoal sectional door, bright yellow bollards, frosted restroom & locker clerestories, and seamless grass-to-sky horizon read cleanly across all 12 exterior views."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 12 exterior renders strictly post-date .blend mtime (dt = +57.2s to +523.5s, 0 stale), cleanly framed with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Zero raw exterior metal siding indoors, clean monopitch exposed steel rafters & purlins, zero ceiling/wall gaps, 0/0 SAT overlaps, and crisp top & isometric cutaways (plan_01, plan_02)."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Authentic Purdue AAMB fieldside support program: High-Bay Instrument & Big Drum Staging Hall (int_01 hero view now 100% unobstructed across the World's Largest Drum face!), Director's Field Office w/ Pyware Block P drill monitors & observation window, Uniform & Shako Storage, Band Locker Room w/ frosted privacy clerestory glass (INT-R1-2 resolved), Dual ADA Restrooms, North TREC Transfer Vestibule w/ Bob & Trudy Hull plaque & TREC portal doors, and enclosed MEP Closet."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R1-1 fully resolved: Purdue Black & Gold band utility cart upgraded w/ smooth 28-segment tires, Old Gold rims/chrome hubs, tilted 3-spoke steering wheel, dual LED headlights, and detailed Igloo hydration coolers w/ white twist lids, carry handles & spigots (int_01, int_05); Uniform Room (int_07) upgraded w/ 24 sculpted tapered Purdue marching coats featuring sloped shoulders, stand-up gold collars, shoulder epaulettes, chest braid & visible chrome wire hangers on the garment rod; World's Largest Drum (int_03), marimba, sousaphones, Director's Field Office (int_06), ADA Restroom (int_09), TREC Vestibule (int_10), and MEP Closet (int_11) are museum-grade."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "16/16 invisible native Cycles lights (0 bad visible lights), 10/10 packed RGBA textures (0 unpacked); INT-R1-2 fully resolved with clean medallion ring & border margins on hull_aamb_history_art.png (int_01, int_03, int_06) and frosted privacy clerestory glass in Band Locker Room (int_08)."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_hull_all_american_marching_band_complex_665bcb7/README.md",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/fresh_open_check.json",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r01/result.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_01_highbay_hero_big_drum.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_02_highbay_north_to_south.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_03_highbay_drum_closeup.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_04_highbay_brass_percussion.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_05_highbay_cart_overhead.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_06_directors_field_office.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_07_uniform_shako_room.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_08_band_locker_room.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_09_ada_restroom_south.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_10_trec_transfer_vestibule.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_11_mep_mechanical_closet.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/plan_01_f1_cutaway_top.png",
+      "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/plan_02_f1_cutaway_iso.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_auto_3rd_w1.jpg",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_hull_sw_third_far_zoom.jpg",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/sources/gsv_auto_east_dr2.jpg",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/fresh_open_check.json",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/review_r01/result.json",
+    "research/second_pass/buildings/massing_hull_all_american_marching_band_complex_665bcb7/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_01_sw_hero_photo_match.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_02_south_hero_medallion.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_03_se_oblique.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_04_west_hull_field_elev.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_05_nw_oblique_connector.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_06_north_trec_connector.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_07_ne_oblique.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_08_east_parking_elev.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_09_west_entry_closeup.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_10_south_medallion_closeup.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_12_aerial_roof_top.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_01_highbay_hero_big_drum.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_02_highbay_north_to_south.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_03_highbay_drum_closeup.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_04_highbay_brass_percussion.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_05_highbay_cart_overhead.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_06_directors_field_office.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_07_uniform_shako_room.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_08_band_locker_room.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_09_ada_restroom_south.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_10_trec_transfer_vestibule.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_11_mep_mechanical_closet.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/plan_01_f1_cutaway_top.png",
+    "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/plan_02_f1_cutaway_iso.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior room layouts follow official Purdue Bands & Orchestras / VPSL program specifications for the 2,821 sq ft TREC-attached Hull Complex."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_hull_all_american_marching_band_complex_665bcb7.blend independently verified as 3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80 (897,763 bytes, real .blend), matching r02/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against April 2026 & July 2023 multi-angle GSV photos (gsv_auto_3rd_w1.jpg, gsv_hull_sw_third_far_zoom.jpg, gsv_auto_east_dr2.jpg), esri_world_imagery_fid431_z20_mosaic.jpg, and Purdue GIS FID 431."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "Both r01 interior findings (INT-R1-1..2) completely resolved with zero exterior regressions; 0 remaining exterior or interior discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 3e6f7523acd4366811c0203ce30cee2ca7532945017da4854ffd4ea0b7422d80 confirms 23 objects (6 meshes, 16/16 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r02/fresh_open_check.json confirms 0/0 SAT overlaps and 0/14 blocked exterior glazing; 25/25 PNG renders strictly post-date .blend mtime (dt = +57.17s to +539.52s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_hull_all_american_marching_band_complex_665bcb7, Collection Asset_massing_hull_all_american_marching_band_complex_665bcb7, and AssetRoot_massing_hull_all_american_marching_band_complex_665bcb7 at (0,0,0) with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 10/10 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Local coordinate bounds [-7.1147, 6.983] x [-10.2493, 10.7437] x [0.0, 7.6313] m sit strictly inside manifest XY envelope and match Purdue GIS FID 431."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_sw_hero_photo_match.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_01_sw_hero_photo_match.png",
+    "02_ext_south_medallion_closeup.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_10_south_medallion_closeup.png",
+    "03_ext_west_entry_closeup.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_09_west_entry_closeup.png",
+    "04_ext_se_oblique.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_03_se_oblique.png",
+    "05_ext_nw_oblique_connector.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_05_nw_oblique_connector.png",
+    "06_ext_aerial_sw_oblique.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_exterior/ext_11_aerial_sw_oblique.png",
+    "07_int_highbay_hero_big_drum.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_01_highbay_hero_big_drum.png",
+    "08_int_highbay_drum_closeup.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_03_highbay_drum_closeup.png",
+    "09_int_directors_field_office.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_06_directors_field_office.png",
+    "10_int_uniform_shako_room.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_07_uniform_shako_room.png",
+    "11_int_trec_transfer_vestibule.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/int_10_trec_transfer_vestibule.png",
+    "12_plan_f1_cutaway_iso.png": "audit/massing_hull_all_american_marching_band_complex_665bcb7/second_pass/r02/renders_interior/plan_02_f1_cutaway_iso.png"
+  },
+  "valid": true
+}
