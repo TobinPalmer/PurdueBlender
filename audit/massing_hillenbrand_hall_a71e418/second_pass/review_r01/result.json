@@ -1,0 +1,348 @@
+{
+  "building_id": "massing_hillenbrand_hall_a71e418",
+  "building_name": "Hillenbrand Residence Hall & Dining Court (1301 Third Street, HILL, FID 210, R185)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_hillenbrand_hall_a71e418.blend",
+  "asset_sha256": "bfc50ace43afc0aa847a5126affb4de804155dc7dbe0a264028f3f1c10d5d7fa",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T16:18:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 5.5,
+  "exterior_score": 6.75,
+  "interior_score": 5.5,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "amount": 0.65,
+          "reason": "EXT-R1-1: Giant wide-open unglazed wall gap immediately left of the South Rotunda (ext_05, ext_06, plan_01) and open triangular undercut gaps where the 1F Central Crossing meets both 8-story towers & SE dining servery (ext_05 right, ext_09, int_04, plan_01); upper residential tower floors 3F-8F are hollow shells with transparent glass on both sides letting bright blue sky shine straight through the building (ext_01, ext_03, ext_04, ext_06, ext_07, ext_08)."
+        },
+        {
+          "amount": 0.5,
+          "reason": "EXT-R1-3: Tower windows are single wide nearly-square openings split by a thin crossbar instead of the real building's paired tall narrow portrait openings separated by brick piers (ext_01/ext_04/ext_08 vs purdue_hill_01_hillenbrand_exterior.jpg); dining octagon picture windows lack the signature diamond-lattice leaded-glass sidelights (ext_01..03); SW service gable doors are two featureless flat grey rectangles on a blank dark wall (ext_06)."
+        }
+      ],
+      "notes": "0/1,231 blocked exterior glazing and clean frosted privacy glass on the center ADA restroom windows, but exterior watertightness, paired tower window proportions, and diamond-lattice dining sidelights must be corrected."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 1.55,
+      "deductions": [
+        {
+          "amount": 0.55,
+          "reason": "EXT-R1-2: All 4 octagonal pavilion cupola lanterns look like thin flat lids floating on 8 skinny open black sticks instead of solid verdigris-clad octagonal drums with recessed dark-bronze clerestory windows and pitched pyramidal standing-seam caps; main octagonal roof slopes and SW diagonal gable/ridge have smooth mottled surfaces with zero raised standing-seam ribs (ext_01..03, ext_05, ext_06 vs purdue_hill_01); tower end stairwells are completely blank brown slabs lacking ground egress doors & articulation (ext_04, ext_07)."
+        },
+        {
+          "amount": 0.4,
+          "reason": "EXT-R1-3 & EXT-R1-4: North canopy 'HILLENBRAND HALL' lettering uses jagged 5x7 voxel-grid blocks on a giant black backing plaque instead of smooth brushed-silver sans-serif letters mounted directly onto the variegated brick fascia (ext_02 vs purdue_hill_01); green grass strips block pedestrian entry paths between circular plazas, bollards, and doors (ext_01..03, ext_05), bollards sit in front of a solid window wall on the South Rotunda (ext_05), sidewalks float disconnected on grass (ext_09..10), and birch trees are 3 rigid white poles with sparse floating confetti cards."
+        }
+      ],
+      "notes": "Overall twin L-tower + four-octagon Hillenbrand silhouette is recognizable, and curved raised-brick foundation planters + seamless walkways + authentic cupolas/lettering will bring it to true photo fidelity."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.35,
+      "deductions": [
+        {
+          "amount": 0.65,
+          "reason": "EXT-R1-2: In ext_10_aerial_top_plan.png vs esri_z19_hill_aerial.jpg, the SW diagonal bar rooftop layout is swapped — the 3 white AHUs sit on the NW side instead of inside the screened mechanical well on the SE side of the verdigris clerestory ridge; tower penthouses and stairwells have flat solid beige lids instead of recessed dark-membrane roofs inside parapet coping walls; a bright vertical white seam line runs along the stairwell-to-tower joint (ext_04, ext_06)."
+        }
+      ],
+      "notes": "Exact 62-vertex Purdue GIS FID 210 shell footprint (X=[-1161.438,-1043.929], Y=[-137.055,-19.554], Z=[0,30.25] <= 30.40 m ceiling) verified against 2018 Indiana 3DEP LiDAR NDHM."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.25,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-2 & EXT-R1-3: Entire low 1F dining connector and SW diagonal roof deck uses dark charcoal matching the towers instead of the bright white/light-grey TPO membrane clearly visible in esri_z19_hill_aerial.jpg; dining octagon masonry lacks the bold polychrome charcoal-black and terracotta-red horizontal accent bands above/below windows and wrapping piers shown in purdue_hill_01_hillenbrand_exterior.jpg."
+        }
+      ],
+      "notes": "Verdigris roof hue and Purdue red-brown brick base tone are well chosen."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.75,
+      "deductions": [
+        {
+          "amount": 0.25,
+          "reason": "EXT-R1-4: ext_07_west_nw_tower.png crops the top of the NW West stairwell penthouse completely off the top frame edge, and ext_08_nw_corner_3rd_st.png crops the NW North wing parapet off the top and right edges."
+        }
+      ],
+      "notes": "Zero stale renders (26/26 post-save +61.7s..+2038.9s), exact SHA-256 match, and 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 5.5,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 1.3,
+        "deductions": [
+          {
+            "amount": 1.0,
+            "reason": "INT-R1-1: Missing interior floor slabs let exterior green lawn show directly inside the Dining Court (int_01, int_02, int_04, plan_01), South Rotunda lobby transition (int_05, int_07), and the SW wing room behind Music Practice (plan_01 upper-right); open triangular ceiling gaps let bright blue sky and exterior green fascia show straight inside the Dining Court (int_02 upper-right/left, int_01 corner slits); an abrupt flat ceiling overhang cuts straight across the middle of the South Rotunda chandelier (int_05); black ceiling gap runs across the top of the left wall in Suite 210A (int_13), and the mirror in Suite Bath (int_14) reflects an open back-wall gap."
+          },
+          {
+            "amount": 0.7,
+            "reason": "INT-R1-1: Raw red exterior brick is exposed indoors on octagonal connector piers/walls and window reveals (int_01, int_02, int_04, int_07, int_08, int_09, int_10); radial walnut rafters on the vaulted octagonal domes are broken into 3 disconnected floating rectangular stubs per valley instead of continuous structural beams reaching the cupola ring (int_01, int_04, int_05)."
+          }
+        ],
+        "notes": "Once floor slabs, ceiling valences, continuous dome rafters, and interior drywall window casings are sealed watertight, the triple-octagon dining court and diagonal nave will read cleanly."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 1.65,
+        "deductions": [
+          {
+            "amount": 0.6,
+            "reason": "INT-R1-2: int_02_dining_entry_and_sign.png places the camera directly behind a dark vertical center door mullion slicing straight through the 'HILLENBRAND DINING COURT' sign and host podium; int_04_dining_grill_and_kitchen.png shows NO commercial kitchen or grill and exposes a wide-open missing exterior wall hole straight to grass behind the counter; the 1F Central Crossing concourse is a huge empty unlit pitch-black cave visible from Dining (int_02, int_03, plan_01)."
+          },
+          {
+            "amount": 0.75,
+            "reason": "INT-R1-4: In plan_02_f2_tower_suites_cutaway.png, ~80% of the 2F residential floor (10+ suites, corner elevator lobby, floor study lounge, community kitchenette) is completely bare empty unfurnished boxes; int_13_2f_dorm_suite_210a.png fails to frame the signature Purdue 49x66 inch oak hutch desks & chairs; int_14_2f_suite_bathroom.png completely lacks a shower/tub alcove; int_10_ada_restroom.png is an oversized cavernous empty dance floor; SE Tower 1F seminar/lounge rooms in plan_01 are nearly bare."
+          }
+        ],
+        "notes": "Crisp, authentic TrueType Purdue signage (HILLENBRAND DINING COURT, SafeBytes, Comfort Kitchen, Fresh Market, The Data Mine mural, Phoenix Club Heritage wall, Building Directory) is a major strength."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          {
+            "amount": 0.45,
+            "reason": "INT-R1-3: All 12 stacked laundry washers/dryers have 8-pointed star doors formed by two overlapping rotated squares instead of smooth circular portholes, plus unlabeled brick detergent and unframed open Laundry doorway (int_06, int_09); Suite Bathroom toilet is a detached boxy tower beside a white trash bucket (int_14); ADA Restroom left window behind stalls is clear blue sky instead of frosted privacy glass, lacking soap pumps, vanity light bar, towel/waste bin, toilets/grab bars & privacy entry door (int_07, int_10); Music Room has blank white sheet music and a tiny toaster-backed chair (int_08); Main Desk & coffee table are flat featureless boxes with no keyboards/chairs/mailroom behind (int_05)."
+          },
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-2 & INT-R1-4: Servery counters are flat empty boxes topped with solid grey blocks (zero recessed food wells, colorful dishes, utensils, plate stacks, tray rails, beverage dispensers, or clear glass sneeze guard canopies in int_03..04); Fireplace Living Room has sharp 90-degree LEGO-block sofas and a flat glowing orange rectangle brick instead of charred logs/grate/stone hearth (int_11); Billiards Lounge has square/cubic 'billiard balls' on an otherwise completely empty floor (int_12); Suite 210A has blank solid-cube nightstands and flat slab-board beds instead of Purdue's slatted 3-rail oak beds (int_13 vs purdue_hill_04_new_bed.jpg)."
+          }
+        ],
+        "notes": "Baby Grand Piano geometry (int_08), framed Hillenbrand Hall architectural print (int_11), and dining chandeliers are strong anchors to build around."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "amount": 0.35,
+            "reason": "INT-R1-1 & INT-R1-2: Unlit pitch-black Central Crossing void (int_02, int_03); flat featureless ceiling without downlights/soffits in servery (int_03) and no ceiling light fixture in Suite 210A (int_13); smooth plastic flat peach/beige/grey floors lacking wood-plank grain, terrazzo/tile grids, carpet texture, and continuous baseboards across int_01..13."
+          },
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-3: Wall subway-tile texture is inappropriately tiled across both the Laundry floor (int_09) and Restroom floors (int_10, int_14); restroom wall subway tile stops at one wall leaving bare drywall on wet window walls; Suite Bathroom window leaves the top transom clear instead of full frosted privacy glass (int_14)."
+          }
+        ],
+        "notes": "TrueType graphic boards and warm dining chandelier glow look good; fixing floor materials, ceiling fixtures, privacy glazing, and central crossing illumination will transform interior realism."
+      }
+    }
+  },
+  "accepted": false,
+  "overall_accepted": false,
+  "findings": [
+    {
+      "id": "EXT-R1-1",
+      "severity": "critical",
+      "views": [
+        "ext_01_ne_hero_photo_match.png",
+        "ext_03_east_dining_plaza.png",
+        "ext_04_se_tower_corner.png",
+        "ext_05_south_rotunda_entry.png",
+        "ext_06_sw_diagonal_gable.png",
+        "ext_07_west_nw_tower.png",
+        "ext_08_nw_corner_3rd_st.png",
+        "ext_09_aerial_ne_iso.png",
+        "plan_01_f1_dining_lobby_cutaway.png"
+      ],
+      "issue": "Giant wide-open unglazed exterior wall hole immediately left of the South Rotunda (ext_05, ext_06) and open undercut holes where the 1F Central Crossing meets both 8-story towers & SE dining servery (ext_05 right, ext_09, int_04, plan_01); upper residential tower floors 3F-8F are hollow shells letting bright blue sky shine straight through the entire building.",
+      "fix": "Close all exterior perimeter walls & glazed vestibule doors cleanly around the South Rotunda, SW gable junction, SE dining servery, and 1F Central Crossing tower junctions; add opaque interior corridor walls/room backing partitions across floors 3F-8F in both towers so upper windows never show sky straight through."
+    },
+    {
+      "id": "EXT-R1-2",
+      "severity": "major",
+      "views": [
+        "ext_01_ne_hero_photo_match.png",
+        "ext_02_north_canopy_detail.png",
+        "ext_03_east_dining_plaza.png",
+        "ext_04_se_tower_corner.png",
+        "ext_05_south_rotunda_entry.png",
+        "ext_06_sw_diagonal_gable.png",
+        "ext_07_west_nw_tower.png",
+        "ext_09_aerial_ne_iso.png",
+        "ext_10_aerial_top_plan.png"
+      ],
+      "issue": "SW diagonal bar rooftop AHUs & clerestory ridge are swapped onto the wrong side vs esri_z19_hill_aerial.jpg (AHUs belong inside the SE screened well, white TPO deck on NW); low 1F roof deck is dark charcoal instead of bright white/light-grey TPO membrane; all 4 octagonal cupolas look like flat lids floating on 8 open black sticks & roof slopes lack raised standing-seam ribs; tower penthouses/stairwells have flat beige caps, blank end walls lacking egress doors, and vertical white seam lines along tower joints.",
+      "fix": "Swap SW diagonal bar AHUs to the SE side of the verdigris ridge and change the 1F flat roof membrane to bright light-grey/white TPO matching esri_z19_hill_aerial.jpg; add physical raised radial standing-seam ribs on all 4 octagonal roofs + SW ridge/gable and rebuild cupolas as solid verdigris drums w/ recessed dark-bronze clerestory windows & pitched standing-seam pyramidal caps matching purdue_hill_01; add dark recessed penthouse roof decks w/ parapet coping, rooftop duct/walkway details, stairwell egress doors & eliminate the vertical white seam."
+    },
+    {
+      "id": "EXT-R1-3",
+      "severity": "major",
+      "views": [
+        "ext_01_ne_hero_photo_match.png",
+        "ext_02_north_canopy_detail.png",
+        "ext_03_east_dining_plaza.png",
+        "ext_04_se_tower_corner.png",
+        "ext_06_sw_diagonal_gable.png",
+        "ext_08_nw_corner_3rd_st.png"
+      ],
+      "issue": "North entrance 'HILLENBRAND HALL' sign is made of jagged 5x7 voxel-grid pixel blocks on a giant black backing plaque; tower windows are single wide square openings instead of paired narrow portrait windows separated by brick piers; dining octagon windows lack diamond-lattice leaded-glass sidelights and bold polychrome charcoal+terracotta brick accent courses; SW service gable doors are blank grey rectangles.",
+      "fix": "Replace voxel lettering & black plaque with smooth high-res brushed-silver sans-serif 'HILLENBRAND HALL' letters mounted directly onto the variegated brick fascia matching purdue_hill_01; rebuild tower suite bays with paired tall narrow portrait windows separated by brick piers; add diamond-lattice mullions to dining octagon sidelights & bold horizontal charcoal/terracotta brick bands; detail SW service/loading doors with sectional slats, frames, dock apron & canopy."
+    },
+    {
+      "id": "EXT-R1-4",
+      "severity": "major",
+      "views": [
+        "ext_01_ne_hero_photo_match.png",
+        "ext_02_north_canopy_detail.png",
+        "ext_03_east_dining_plaza.png",
+        "ext_04_se_tower_corner.png",
+        "ext_05_south_rotunda_entry.png",
+        "ext_07_west_nw_tower.png",
+        "ext_08_nw_corner_3rd_st.png",
+        "ext_09_aerial_ne_iso.png",
+        "ext_10_aerial_top_plan.png"
+      ],
+      "issue": "Green grass strips slice across pedestrian paths between circular plazas, bollards, and entrance doors; bollards sit in front of a solid window wall on the South Rotunda; sidewalks float disconnected on grass; river birch trees are 3 stiff white vertical poles with floating confetti cards; ext_07 and ext_08 crop the NW tower & stairwell rooftops off-frame.",
+      "fix": "Pave continuous curving walkways connecting all entrances, bollards, circular plazas (w/ raised circular brick planter beds & curved brick-and-limestone foundation planters matching purdue_hill_01), and tower courtyards; move South entry bollards/plaza to the real South entrance vestibule; replace pole trees with organic multi-branch trees & dense canopies; pull back ext_07 & ext_08 cameras so full tower/penthouse heights fit cleanly in frame."
+    },
+    {
+      "id": "INT-R1-1",
+      "severity": "critical",
+      "views": [
+        "int_01_dining_ne_octagon_hero.png",
+        "int_02_dining_entry_and_sign.png",
+        "int_04_dining_grill_and_kitchen.png",
+        "int_05_south_rotunda_main_desk.png",
+        "int_06_datamine_hub_mural.png",
+        "int_07_datamine_phoenix_study.png",
+        "int_08_music_room_piano.png",
+        "int_09_central_laundry.png",
+        "int_10_ada_restroom.png",
+        "int_13_2f_dorm_suite_210a.png",
+        "int_14_2f_suite_bathroom.png",
+        "plan_01_f1_dining_lobby_cutaway.png"
+      ],
+      "issue": "Missing interior floor slabs expose exterior green grass inside the Dining Court, South Rotunda transition, and SW room behind Music Practice; open ceiling gaps expose blue sky & exterior fascia inside Dining Court (int_01, int_02); overhanging flat ceiling slab bisects the South Rotunda chandelier (int_05); ceiling gap in Suite 210A (int_13) & mirror-reflected back-wall gap in Suite Bath (int_14); dome rafters are 3 disconnected floating stubs per hip; raw red exterior brick shows inside interior connector walls & window reveals.",
+      "fix": "Build continuous watertight 1F interior floor slabs & sealed ceiling valences across all 3 Dining Octagons, Dining Connector, Central Crossing, South Rotunda, and SW wing rooms; trim South Rotunda flat ceiling cleanly back from the dome/chandelier; build continuous structural walnut hip rafters reaching the cupola ring; close Suite 210A ceiling seam & Suite Bath rear wall; line all interior window reveals & connector walls with clean drywall/trim so zero raw exterior brick appears indoors."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "critical",
+      "views": [
+        "int_02_dining_entry_and_sign.png",
+        "int_03_dining_servery_safebytes.png",
+        "int_04_dining_grill_and_kitchen.png",
+        "plan_01_f1_dining_lobby_cutaway.png"
+      ],
+      "issue": "int_02 camera is positioned directly behind a center door mullion blocking 'HILLENBRAND DINING COURT' and the host podium; int_04 shows no commercial kitchen or grill and opens straight onto exterior grass; Central Crossing concourse behind the servery is a huge pitch-black unlit empty cave; servery counters are empty flat boxes topped with grey blocks lacking food wells, food items, sneeze-guard canopies, tray rails, dispensers, and ceiling lighting.",
+      "fix": "Move int_02 camera inside the dining lobby clear of door mullions; close the exterior wall behind Comfort Kitchen and furnish/frame the actual Commercial Kitchen (hood, flattop grill, combi ovens, prep tables, walk-in doors) in int_04; detail all 4 servery stations with recessed stainless chafing wells filled with colorful dishes, glass sneeze guards, plate stacks, tray rails, beverage/soft-serve dispensers, upgraded host podium w/ POS, recessed ceiling downlights & terrazzo flooring; illuminate and furnish the 1F Central Crossing concourse."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "critical",
+      "views": [
+        "int_05_south_rotunda_main_desk.png",
+        "int_06_datamine_hub_mural.png",
+        "int_07_datamine_phoenix_study.png",
+        "int_08_music_room_piano.png",
+        "int_09_central_laundry.png",
+        "int_10_ada_restroom.png",
+        "int_14_2f_suite_bathroom.png"
+      ],
+      "issue": "All 12 laundry washers/dryers have 8-pointed overlapping-square star doors instead of round circular portholes & lack signage/carts/framed doorway (int_06, int_09); Suite Bath toilet is a detached boxy tower beside a white bucket & room has no shower/tub alcove or full frosted transom (int_14); ADA Restroom left window behind stalls is clear blue sky, room is an oversized empty dance floor reusing wall subway tile on the floor, missing soap pumps/towel/waste/grab bars/privacy entry door (int_07, int_10); Music Room has blank sheet music & tiny toaster chair (int_08); Main Desk & Data Mine Hub are sparse/boxy (int_05..07).",
+      "fix": "Rebuild washer/dryer doors as smooth 24-seg circular glass portholes w/ dials, signage, vending, rolling carts, floor tile & framed doorway; replace Suite Bath toilet w/ sculpted porcelain bowl/seat/tank + TP holder, add tiled shower/tub alcove, vanity light bar, soap pump, towel bar & full frosted glazing; right-size ADA Restroom w/ frosted glass on ALL 3 windows, ceramic floor tile, full wet-wall tile, framed mirror + light bar, soap/towel/waste, stall toilets/grab bars & framed privacy door; add printed sheet music, real practice chairs, wood floor grain & Purdue Music posters in int_08; articulate Main Desk (panels, crest, chairs, keyboards, mailroom behind) & add keyboards/mice/whiteboards/seating pods in Data Mine Hub."
+    },
+    {
+      "id": "INT-R1-4",
+      "severity": "major",
+      "views": [
+        "int_11_fireplace_living_room.png",
+        "int_12_billiards_rec_lounge.png",
+        "int_13_2f_dorm_suite_210a.png",
+        "plan_01_f1_dining_lobby_cutaway.png",
+        "plan_02_f2_tower_suites_cutaway.png"
+      ],
+      "issue": "Sharp LEGO-block sofas & glowing flat orange brick fireplace on bare orange floor in int_11; square/cubic billiard 'balls' on an empty bare floor in int_12; Suite 210A has blank solid-cube nightstands, flat slab-board beds instead of Purdue's 3-rail slatted beds (purdue_hill_04), no ceiling light fixture/blinds/art, and fails to frame the 49x66 inch oak hutch desks (int_13); ~80% of 2F cutaway rooms/lounge/elevator lobby in plan_02 and SE Tower 1F seminar/lounge in plan_01 are bare unfurnished boxes.",
+      "fix": "Bevel lounge sofas w/ throw pillows, add limestone hearth texture, charred logs/grate/layered embers, end tables, lamps, bookshelves & hardwood grain in int_11; upgrade billiard balls to 16-seg spheres + rack, cue rack, ping-pong table, pub stools & Purdue art in int_12; build Suite 210A beds w/ 3-rail slatted headboards/footboards, open computer-cube nightstands, ceiling light, blinds & reframe int_13 to showcase the signature oak hutch desks & dressers; furnish the remaining 2F suites, corner study lounge, kitchenette, elevator lobby in plan_02 and SE Tower 1F rooms in plan_01."
+    }
+  ],
+  "gates": {
+    "asset_sha_verified": {
+      "passed": true,
+      "details": "Disk SHA-256 of modular/buildings/massing_hillenbrand_hall_a71e418.blend = bfc50ace43afc0aa847a5126affb4de804155dc7dbe0a264028f3f1c10d5d7fa (4,815,085 bytes), exact match to r01/fresh_open_check.json."
+    },
+    "post_save_renders": {
+      "passed": true,
+      "details": "All 26/26 PNG renders (ext_01..10, int_01..14, plan_01..02) strictly post-date saved .blend mtime (min_dt = +61.70s, max_dt = +2038.95s, 0 stale)."
+    },
+    "manifest_and_bounds": {
+      "passed": true,
+      "details": "Exact manifest scene Building_massing_hillenbrand_hall_a71e418, collection Asset_massing_hillenbrand_hall_a71e418, root AssetRoot_massing_hillenbrand_hall_a71e418, kind=massing world coords locked to 62-vertex Purdue GIS FID 210 & 2018 3DEP LiDAR (shell X=[-1161.438,-1043.929], Y=[-137.055,-19.554], Z=[0,30.25] <= 30.40 m ceiling)."
+    },
+    "asset_hygiene": {
+      "passed": true,
+      "details": "4 semantic meshes (141,016 verts / 100,793 faces), 25/25 invisible native Cycles AREA lights (0 bad), 12/12 packed RGBA images (0 unpacked, 0 external libs), 0 leaked cameras/fonts/strays."
+    },
+    "sat_and_glazing": {
+      "passed": true,
+      "details": "0/0 SAT overlaps across 30,852 pairs; 0/1,231 blocked exterior glazing."
+    },
+    "visual_acceptance": {
+      "passed": false,
+      "details": "Exterior 6.75/10.0 (4 findings: EXT-R1-1..4) and Interior 5.50/10.0 (4 findings: INT-R1-1..4); both must reach 10.0/10.0."
+    }
+  },
+  "reviewed_views": [
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_01_ne_hero_photo_match.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_02_north_canopy_detail.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_03_east_dining_plaza.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_04_se_tower_corner.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_05_south_rotunda_entry.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_06_sw_diagonal_gable.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_07_west_nw_tower.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_08_nw_corner_3rd_st.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_09_aerial_ne_iso.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/ext_10_aerial_top_plan.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_01_dining_ne_octagon_hero.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_02_dining_entry_and_sign.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_03_dining_servery_safebytes.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_04_dining_grill_and_kitchen.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_05_south_rotunda_main_desk.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_06_datamine_hub_mural.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_07_datamine_phoenix_study.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_08_music_room_piano.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_09_central_laundry.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_10_ada_restroom.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_11_fireplace_living_room.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_12_billiards_rec_lounge.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_13_2f_dorm_suite_210a.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/int_14_2f_suite_bathroom.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/plan_01_f1_dining_lobby_cutaway.png",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/renders/plan_02_f2_tower_suites_cutaway.png"
+  ],
+  "evidence": [
+    "research/second_pass/buildings/massing_hillenbrand_hall_a71e418/README.md",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/r01/fresh_open_check.json",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_01_hillenbrand_exterior.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/esri_z19_hill_aerial.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_03_hillenbrand_desk_dimensions.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_04_new_bed.jpg",
+    "audit/massing_hillenbrand_hall_a71e418/second_pass/sources/purdue_hill_06_hillenbrand_dresser_resized.jpg"
+  ],
+  "recommended_gallery_renders": []
+}
