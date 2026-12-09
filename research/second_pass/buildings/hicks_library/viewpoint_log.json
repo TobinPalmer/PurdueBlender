@@ -1,6 +1,6 @@
 {
   "building_id": "hicks_library",
-  "updated_at": "2026-12-07T18:32:00Z",
+  "updated_at": "2026-12-09T08:05:00Z",
   "viewpoints": [
     {
       "id": "WILCOX15_NE",
@@ -177,6 +177,155 @@
         "heading_deg": 0
       },
       "matched_render": "audit/hicks_library/second_pass/r01/comparisons/cmp_plan_orthophoto.jpg"
+    },
+    {
+      "id": "FL05_EAST_OBLIQUE",
+      "reference": "audit/hicks_library/second_pass/sources/flickr05_east_oblique_8247979.jpg (2005-03-13, 800x600)",
+      "faces": [
+        "east (full elevation & unobstructed lower recess, ENE oblique)",
+        "SE berm & E slot",
+        "NE berm",
+        "north (east corner return)"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          24.5,
+          4.0,
+          1.6
+        ],
+        "heading_deg": 248,
+        "distance_m": 12.0,
+        "perspective": "near/medium eye-level oblique",
+        "status": "estimated from lamppost & NE/SE berm alignment; exposes full East 0.66 m knee wall and 4 equal fixed bays"
+      },
+      "visibility_limits": "Foreground lamppost shaft crosses right side of NE berm; pre-2015 narrow East walk.",
+      "matched_render": null
+    },
+    {
+      "id": "FL05_EAST_FRONTAL",
+      "reference": "audit/hicks_library/second_pass/sources/flickr05_east_frontal_64952903.jpg (2005-11-19, 800x600)",
+      "faces": [
+        "east (dead-on frontal elevation)",
+        "SE berm & E slot",
+        "NE berm"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          31.0,
+          -0.8,
+          1.6
+        ],
+        "heading_deg": 270,
+        "distance_m": 18.0,
+        "perspective": "medium eye-level frontal",
+        "status": "estimated; camera nearly perpendicular to East wall x = +13.13 m"
+      },
+      "visibility_limits": "East wall in deep afternoon shade (readable when shadow-lifted); pre-2015 narrow East walk.",
+      "matched_render": null
+    },
+    {
+      "id": "FL09_SE_OBLIQUE",
+      "reference": "audit/hicks_library/second_pass/sources/flickr09_se_oblique_3373401643.jpg (2009-03-19, 640x480)",
+      "faces": [
+        "south (full elevation, sunlit ESE/SE oblique \u2014 post-1982!)",
+        "east (full elevation, SE oblique)",
+        "SE and SW berms"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          22.5,
+          -13.5,
+          1.55
+        ],
+        "heading_deg": 305,
+        "distance_m": 11.5,
+        "perspective": "near/medium eye-level two-face corner oblique",
+        "status": "estimated from SE corner vertical and berm toes"
+      },
+      "visibility_limits": "640x480 resolution and raking angle on South recess prevent sub-centimetre mullion measurement inside the South recess, though both S slots, S central recess, SE/SW berms, coping, and E 4-bay + knee-wall storefront are clear.",
+      "matched_render": null
+    },
+    {
+      "id": "FL03_WEST_TWILIGHT",
+      "reference": "audit/hicks_library/second_pass/sources/flickr03_west_twilight_1538087996.jpg (2003-07-24, 1024x768)",
+      "faces": [
+        "west (unobstructed full elevation)",
+        "NW and SW berms"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          -29.0,
+          0.5,
+          1.6
+        ],
+        "heading_deg": 92,
+        "distance_m": 16.0,
+        "perspective": "medium eye-level near-frontal",
+        "status": "estimated; unobstructed upper wall & NW corner"
+      },
+      "visibility_limits": "Ornamental grasses partially screen lower left fixed bays of W knee wall; dusk diffuse sky.",
+      "matched_render": null
+    },
+    {
+      "id": "FL05_WEST_SUNNY",
+      "reference": "audit/hicks_library/second_pass/sources/flickr05_west_sunny_65320878.jpg (2005-11-20, 800x600)",
+      "faces": [
+        "west (full elevation, sunlit)",
+        "NW and SW berms",
+        "south (raking SW berm hip)"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          -33.0,
+          -4.5,
+          1.6
+        ],
+        "heading_deg": 80,
+        "distance_m": 20.5,
+        "perspective": "medium eye-level WSW oblique",
+        "status": "estimated"
+      },
+      "visibility_limits": "Ornamental grasses in front of northern W bays.",
+      "matched_render": null
+    },
+    {
+      "id": "STEW_DRONE_NE",
+      "reference": "audit/hicks_library/second_pass/sources/stew_drone_ne_1920x1080.jpg (circa 2021-2023, 1920x1080)",
+      "faces": [
+        "roof (NE corner white membrane & inner dark-brick parapet)",
+        "north (NE corner & N soldier lintel)",
+        "NE berm",
+        "site (widened modern East walk & North lawn)"
+      ],
+      "estimated_pose_local": {
+        "position_m": [
+          38.0,
+          2.0,
+          18.0
+        ],
+        "heading_deg": 295,
+        "distance_m": 31.0,
+        "perspective": "elevated drone oblique",
+        "status": "estimated; Hicks NE corner cropped at bottom-left of frame"
+      },
+      "visibility_limits": "Only NE portion of Hicks roof, parapet, NE berm, and East walk lies inside camera frame.",
+      "matched_render": null
+    },
+    {
+      "id": "IN_ORTHO23_NATIVE",
+      "reference": "audit/hicks_library/second_pass/sources/indiana_ortho23_native_90m.jpg (2023-02-11, 1600x1600 native 7.62 cm)",
+      "faces": [
+        "roof (full membrane, 2 drains, central seam, inner parapet shadow)",
+        "four corner berms",
+        "all surrounding walks, D-lawns, stadium island, and State St sunken court"
+      ],
+      "estimated_pose_local": {
+        "position_m": "nadir",
+        "heading_deg": 0,
+        "perspective": "orthophoto (0.0762 m native GSD)"
+      },
+      "visibility_limits": "Nadir plan view only; February sun casts north shadow over unbroken N turf.",
+      "matched_render": "audit/hicks_library/second_pass/r03/comparisons/cmp_plan_orthophoto.jpg"
     }
   ]
 }
