@@ -1,0 +1,28 @@
+{
+  "unlink_collections": [
+    "Asset_massing_veterinary_animal_isolation_building_2_ebb4142"
+  ],
+  "placement_updates": {
+    "massing_purdue_football_performance_complex_f106c29": {
+      "xy": [
+        -266.617178,
+        982.336821
+      ],
+      "z": 0.0,
+      "rot_z_deg": 0.0
+    }
+  },
+  "ensure_linked_ids": [
+    "massing_veterinary_animal_isolation_building_2_ebb4142"
+  ],
+  "verify_ids": [
+    "massing_purdue_football_performance_complex_f106c29",
+    "massing_veterinary_animal_isolation_building_2_ebb4142",
+    "american_railway_building",
+    "bell_tower",
+    "walc",
+    "ross_ade"
+  ],
+  "render_ids": [],
+  "verify_report_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\audit\\alignment_10_of_10\\bell_tower_walc_fix\\master_verify_report.json"
+}

@@ -1,0 +1,158 @@
+{
+  "massing_house_301841254_29ab02d": {
+    "manifest_kind": "massing",
+    "manifest_xy": null,
+    "manifest_bounds_world_m": [
+      [
+        -298.1092834472656,
+        -276.3129577636719
+      ],
+      [
+        278.0774841308594,
+        301.107177734375
+      ],
+      [
+        0.0,
+        16.0
+      ]
+    ],
+    "gis_fid": 793,
+    "gis": {
+      "name": "Beta Sigma Psi",
+      "abbr": "SOBSY",
+      "bbox_xy": [
+        [
+          -297.9857,
+          -276.4754
+        ],
+        [
+          278.3182,
+          301.3035
+        ]
+      ],
+      "ctr_xy": [
+        -287.2305,
+        289.8108
+      ]
+    },
+    "master_links_count": 1,
+    "master_links": [
+      {
+        "link_type": "direct_root_collection",
+        "col_name": "Asset_massing_house_301841254_29ab02d",
+        "world_bbox": [
+          [
+            -299.9289,
+            -274.5322
+          ],
+          [
+            278.0767,
+            301.5449
+          ],
+          [
+            -0.15,
+            9.0
+          ]
+        ],
+        "wall_bbox_xy": [
+          [
+            -297.6845,
+            -274.5322
+          ],
+          [
+            279.0941,
+            301.4677
+          ]
+        ],
+        "wall_ctr_xy": [
+          -286.1083,
+          290.2809
+        ],
+        "dist_to_origin_m": 407.58,
+        "gis_dx_dy_err_m": [
+          -1.1222,
+          -0.4701,
+          1.2167
+        ]
+      }
+    ]
+  },
+  "massing_veterinary_pathology_building_48b5a5b": {
+    "manifest_kind": "massing",
+    "manifest_xy": null,
+    "manifest_bounds_world_m": [
+      [
+        -182.1138153076172,
+        -127.49578094482422
+      ],
+      [
+        -840.4395751953125,
+        -798.7440185546875
+      ],
+      [
+        0.0,
+        16.0
+      ]
+    ],
+    "gis_fid": 220,
+    "gis": {
+      "name": "Veterinary Pathology Building",
+      "abbr": "VPTH",
+      "bbox_xy": [
+        [
+          -182.0404,
+          -127.4128
+        ],
+        [
+          -840.0303,
+          -797.8532
+        ]
+      ],
+      "ctr_xy": [
+        -154.7266,
+        -818.9417
+      ]
+    },
+    "master_links_count": 1,
+    "master_links": [
+      {
+        "link_type": "direct_root_collection",
+        "col_name": "Asset_massing_veterinary_pathology_building_48b5a5b",
+        "world_bbox": [
+          [
+            -182.2125,
+            -127.2407
+          ],
+          [
+            -840.3142,
+            -797.5693
+          ],
+          [
+            -1.9,
+            15.925
+          ]
+        ],
+        "wall_bbox_xy": [
+          [
+            -182.2125,
+            -127.2407
+          ],
+          [
+            -840.3142,
+            -797.5693
+          ]
+        ],
+        "wall_ctr_xy": [
+          -154.7266,
+          -818.9418
+        ],
+        "dist_to_origin_m": 833.43,
+        "gis_dx_dy_err_m": [
+          0.0,
+          0.0001,
+          0.0001
+        ]
+      }
+    ]
+  }
+}

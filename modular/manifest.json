@@ -10631,30 +10631,30 @@
       "local_coordinates": true,
       "local_bounds_m": [
         [
-          -9.42767333984375,
-          8.471390724182129
+          -9.9487,
+          11.4472
         ],
         [
-          -9.08520793914795,
-          10.051583290100098
+          -9.1693,
+          9.8981
         ],
         [
           0.0,
-          7.970000267028809
+          9.66
         ]
       ],
       "bounds_world_m": [
         [
-          73.61025238015625,
-          91.50931644418213
+          73.0892,
+          94.4852
         ],
         [
-          50.95803547085205,
-          70.0948267001001
+          50.874,
+          69.9414
         ],
         [
           0.0,
-          7.970000267028809
+          9.66
         ]
       ]
     },
@@ -137201,30 +137201,30 @@
       "object_count": 402,
       "bounds_world_m": [
         [
-          -94.99545669555664,
-          83.85046005249023
+          -356.0402,
+          -177.1942
         ],
         [
-          -27.358043670654297,
-          27.358043670654297
+          954.9788,
+          1009.6948
         ],
         [
           0.0,
-          14.550000190734863
+          14.55
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -94.9954605102539,
-          83.8504638671875
+          -356.0402,
+          -177.1942
         ],
         [
-          -27.358043670654297,
-          27.358043670654297
+          954.9788,
+          1009.6948
         ],
         [
           0.0,
-          14.550000190734863
+          14.55
         ]
       ],
       "accuracy_status": "independent grade 8.3/10; height, roof slopes and portions of facade remain estimated",
@@ -137245,22 +137245,21 @@
       ],
       "local_coordinates": true,
       "placement_origin_xy_m": [
-        -5.572498321533203,
-        0.0
+        -266.617178,
+        982.336821
       ],
-      "master_visibility": "superseded by detailed purdue_football_performance_complex",
       "local_bounds_m": [
         [
-          -89.42295837402344,
-          89.42295837402344
+          -89.423,
+          89.423
         ],
         [
-          -27.358043670654297,
-          27.358043670654297
+          -27.358,
+          27.358
         ],
         [
           0.0,
-          14.550000190734863
+          14.55
         ]
       ]
     },
@@ -143044,7 +143043,7 @@
     },
     {
       "id": "massing_veterinary_animal_isolation_building_2_ebb4142",
-      "kind": "massing",
+      "kind": "detailed",
       "file": "buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
       "collection": "Asset_massing_veterinary_animal_isolation_building_2_ebb4142",
       "scene": "Building_massing_veterinary_animal_isolation_building_2_ebb4142",
@@ -143054,34 +143053,34 @@
       "object_count": 1,
       "bounds_world_m": [
         [
-          -207.95559692382812,
-          -193.6226043701172
+          -209.685,
+          -191.856
         ],
         [
-          -968.2132568359375,
-          -929.6157836914062
+          -969.8919,
+          -927.0299
         ],
         [
-          0.0,
-          16.0
+          -0.22,
+          6.902
         ]
       ],
       "exterior_bounds_world_m": [
         [
-          -207.95559692382812,
-          -193.6226043701172
+          -209.685,
+          -191.856
         ],
         [
-          -968.2132568359375,
-          -929.6157836914062
+          -969.8919,
+          -927.0299
         ],
         [
-          0.0,
-          16.0
+          -0.22,
+          6.902
         ]
       ],
       "accuracy_status": "unverified; see ../audit/master_building_audit.json",
-      "placement_transform": "identity; object coordinates retained in campus world space",
+      "placement_transform": "master collection-instance marker translates local geometry to placement_origin_xy_m",
       "source_bounds_world_m": [
         [
           -207.95559692382812,
@@ -143094,6 +143093,25 @@
         [
           0.0,
           16.0
+        ]
+      ],
+      "local_coordinates": true,
+      "placement_origin_xy_m": [
+        -201.170017,
+        -948.4519
+      ],
+      "local_bounds_m": [
+        [
+          -8.515,
+          9.314
+        ],
+        [
+          -21.44,
+          21.422
+        ],
+        [
+          -0.22,
+          6.902
         ]
       ]
     },

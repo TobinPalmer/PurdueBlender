@@ -1,0 +1,497 @@
+{
+  "master_integrity": {
+    "blender_version": "5.3.0",
+    "library_count": 857,
+    "missing_library_count": 0,
+    "non_relative_library_count": 0,
+    "pgsc_override_ok": true,
+    "placement_marker_count": 111,
+    "va2_still_direct_in_root": false,
+    "kfpc_still_direct_in_root": false
+  },
+  "centennial_neighbors_within_120m": [
+    {
+      "id": "bell_tower",
+      "kind": "placement",
+      "c_bell_m": 0.0,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 39.327,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -31.1216,
+        -12.9836
+      ],
+      "z_range": [
+        0.0,
+        48.768
+      ]
+    },
+    {
+      "id": "psychological_sciences",
+      "kind": "placement",
+      "c_bell_m": 36.388,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 79.967,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -106.6966,
+        -48.3226
+      ],
+      "z_range": [
+        0.0,
+        20.31
+      ]
+    },
+    {
+      "id": "walc",
+      "kind": "placement",
+      "c_bell_m": 39.327,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 0.0,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        42.24,
+        -1.137
+      ],
+      "z_range": [
+        -5.05,
+        22.536
+      ]
+    },
+    {
+      "id": "stanley_coulter_hall",
+      "kind": "placement",
+      "c_bell_m": 51.579,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 52.536,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -57.4957,
+        -95.8282
+      ],
+      "z_range": [
+        -0.2,
+        16.25
+      ]
+    },
+    {
+      "id": "elliott_hall_of_music",
+      "kind": "placement",
+      "c_bell_m": 69.682,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 77.988,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -110.9336,
+        54.0815
+      ],
+      "z_range": [
+        -0.04,
+        33.64
+      ]
+    },
+    {
+      "id": "hovde_hall",
+      "kind": "placement",
+      "c_bell_m": 70.553,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 53.148,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -62.4741,
+        93.0455
+      ],
+      "z_range": [
+        0.0,
+        20.5254
+      ]
+    },
+    {
+      "id": "wetherill_laboratory_of_chemistry",
+      "kind": "placement",
+      "c_bell_m": 70.677,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 26.68,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        51.2133,
+        -106.1826
+      ],
+      "z_range": [
+        -0.62,
+        22.3
+      ]
+    },
+    {
+      "id": "mechanical_engineering",
+      "kind": "placement",
+      "c_bell_m": 82.217,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 12.973,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        70.5014,
+        100.2163
+      ],
+      "z_range": [
+        0.0,
+        23.3
+      ]
+    },
+    {
+      "id": "peirce_hall",
+      "kind": "placement",
+      "c_bell_m": 84.877,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 112.257,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -115.2031,
+        -85.3113
+      ],
+      "z_range": [
+        0.0,
+        12.84
+      ]
+    },
+    {
+      "id": "class_of_1950",
+      "kind": "placement",
+      "c_bell_m": 103.248,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 121.698,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        -116.3495,
+        -116.5735
+      ],
+      "z_range": [
+        0.0,
+        10.96
+      ]
+    },
+    {
+      "id": "potter_engineering",
+      "kind": "placement",
+      "c_bell_m": 107.3,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 6.468,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        106.982,
+        15.4675
+      ],
+      "z_range": [
+        0.0,
+        18.98
+      ]
+    },
+    {
+      "id": "american_railway_building",
+      "kind": "placement",
+      "c_bell_m": 123.249,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 13.716,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        84.4229,
+        60.8264
+      ],
+      "z_range": [
+        0.0,
+        9.66
+      ]
+    },
+    {
+      "id": "brown_laboratory_of_chemistry",
+      "kind": "placement",
+      "c_bell_m": 135.765,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 46.844,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        146.4313,
+        -90.6755
+      ],
+      "z_range": [
+        0.0,
+        24.08
+      ]
+    },
+    {
+      "id": "electrical_engineering",
+      "kind": "placement",
+      "c_bell_m": 201.127,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 92.068,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        148.0872,
+        137.3087
+      ],
+      "z_range": [
+        -0.18,
+        19.15
+      ]
+    },
+    {
+      "id": "massing_union_club_hotel_0d22460",
+      "kind": "direct",
+      "c_bell_m": 305.825,
+      "ov_bell_m2": 0.0,
+      "c_walc_m": 211.234,
+      "ov_walc_m2": 0.0,
+      "wall_ctr": [
+        256.5244,
+        -225.0008
+      ],
+      "z_range": [
+        -0.25,
+        21.55
+      ]
+    }
+  ],
+  "kfpc_check": {
+    "marker_loc": [
+      -266.617188,
+      982.336792,
+      0.0
+    ],
+    "marker_rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_range": [
+      0.0,
+      14.55
+    ],
+    "plinth_bbox_m": [
+      [
+        -344.8401,
+        -177.2492
+      ],
+      [
+        955.0338,
+        1009.6398
+      ],
+      [
+        0.0,
+        0.45
+      ]
+    ],
+    "full_bbox_xy": [
+      [
+        -356.0401,
+        -177.1942
+      ],
+      [
+        954.9788,
+        1009.6948
+      ]
+    ],
+    "neighbors_within_130m": [
+      {
+        "id": "massing_house_1095763310_0819a80",
+        "dist_m": 31.485,
+        "ov_m2": 0.0,
+        "wall_ctr": [
+          -381.5799,
+          922.1705
+        ]
+      },
+      {
+        "id": "ross_ade",
+        "dist_m": 56.027,
+        "ov_m2": 0.0,
+        "wall_ctr": [
+          -406.95,
+          830.2
+        ]
+      },
+      {
+        "id": "massing_house_1095763311_e597f1c",
+        "dist_m": 74.351,
+        "ov_m2": 0.0,
+        "wall_ctr": [
+          -345.6626,
+          883.3177
+        ]
+      }
+    ]
+  },
+  "va2_check": {
+    "marker_loc": [
+      -201.170013,
+      -948.451904,
+      0.0
+    ],
+    "marker_rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_range": [
+      -0.22,
+      6.902
+    ],
+    "wall_slice": {
+      "bbox_xy": [
+        [
+          -208.0725,
+          -193.4152
+        ],
+        [
+          -968.7247,
+          -928.1617
+        ]
+      ],
+      "ctr_xy": [
+        -200.7438,
+        -948.4432
+      ],
+      "dims_xy": [
+        14.6573,
+        40.563
+      ]
+    },
+    "gis_fid942_bbox_xy": [
+      [
+        -208.0365,
+        -194.3035
+      ],
+      [
+        -967.6385,
+        -929.2653
+      ]
+    ],
+    "neighbors_within_80m": [
+      {
+        "id": "animal_disease_diagnostic_laboratory",
+        "dist_m": 18.972,
+        "ov_m2": 0.0,
+        "wall_ctr": [
+          -196.5569,
+          -1026.654
+        ]
+      },
+      {
+        "id": "massing_house_301832121_95d8806",
+        "dist_m": 23.142,
+        "ov_m2": 0.0,
+        "wall_ctr": [
+          -128.9927,
+          -967.919
+        ]
+      }
+    ]
+  },
+  "rail_check": {
+    "marker_loc": [
+      83.037926,
+      60.043243,
+      0.0
+    ],
+    "z_range": [
+      0.0,
+      9.66
+    ],
+    "upper_walls_z4_to_9_8": {
+      "bbox_xy": [
+        [
+          73.5232,
+          91.5963
+        ],
+        [
+          50.874,
+          67.8968
+        ]
+      ],
+      "ctr_xy": [
+        82.5598,
+        59.3854
+      ],
+      "dims_xy": [
+        18.0731,
+        17.0228
+      ]
+    },
+    "gis_fid107_ctr_xy": [
+      82.5598,
+      59.3854
+    ],
+    "upper_walls_vs_fid107_err_m": 0.0
+  },
+  "manifest_check": {
+    "bell_tower": {
+      "kind": "detailed",
+      "master_visibility": null,
+      "manifest_xy": [
+        -31.121594429016113,
+        -12.983627319335938
+      ],
+      "marker_loc": [
+        -31.121593,
+        -12.983627,
+        0.0
+      ],
+      "marker_vs_manifest_delta_m": 1e-06
+    },
+    "walc": {
+      "kind": "detailed",
+      "master_visibility": null,
+      "manifest_xy": [
+        28.930004119873047,
+        -1.2199935913085938
+      ],
+      "marker_loc": [
+        28.930004,
+        -1.219994,
+        0.0
+      ],
+      "marker_vs_manifest_delta_m": 0.0
+    },
+    "massing_purdue_football_performance_complex_f106c29": {
+      "kind": "detailed",
+      "master_visibility": null,
+      "manifest_xy": [
+        -266.617178,
+        982.336821
+      ],
+      "marker_loc": [
+        -266.617188,
+        982.336792,
+        0.0
+      ],
+      "marker_vs_manifest_delta_m": 3.1e-05
+    },
+    "massing_veterinary_animal_isolation_building_2_ebb4142": {
+      "kind": "detailed",
+      "master_visibility": null,
+      "manifest_xy": [
+        -201.170017,
+        -948.4519
+      ],
+      "marker_loc": [
+        -201.170013,
+        -948.451904,
+        0.0
+      ],
+      "marker_vs_manifest_delta_m": 6e-06
+    },
+    "american_railway_building": {
+      "kind": "detailed",
+      "master_visibility": null,
+      "manifest_xy": [
+        83.03792572,
+        60.04324341
+      ],
+      "marker_loc": [
+        83.037926,
+        60.043243,
+        0.0
+      ],
+      "marker_vs_manifest_delta_m": 0.0
+    }
+  }
+}

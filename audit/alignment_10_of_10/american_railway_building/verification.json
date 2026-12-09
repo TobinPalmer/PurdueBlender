@@ -1,0 +1,53 @@
+{
+  "building_id": "american_railway_building",
+  "rank": 22,
+  "verifier": "alignment-fixer",
+  "asset_sha256": "d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d",
+  "passed": true,
+  "xy_error_m": 0.0,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 107 (RAIL, 500 3rd St) & FID 110 (NE equipment yard) and Esri/Indiana 3in aerial; 2F walls & parapet center (82.5598, 59.3854) matches GIS FID 107 to 0.000m, rot=0 deg (local frame +39.37 deg), flush Z=0.000m, 13.7m clear of WALC and clean between ME & Potter. Placement_american_railway_building (83.038, 60.043) verified unchanged (earlier +1.86E/+1.44N slice offset was NE equipment yard fence Z=0..2.02m); refreshed r02 bounds in manifest.",
+  "findings": {
+    "collection_verified": "Asset_american_railway_building",
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      83.037926,
+      60.043243,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 0.0,
+    "upper_wall_center_err_vs_fid107_m": 0.0,
+    "ne_equipment_yard_object": "RAILX_Equipment_Yard_Estimate (Z=0..2.02m, GIS FID 110)",
+    "clearance_to_walc_m": 13.704,
+    "independent_blender_check": {
+      "master_eval_world_bounds_x": [
+        73.0892,
+        94.4852
+      ],
+      "master_eval_world_bounds_y": [
+        50.874,
+        69.9414
+      ],
+      "master_eval_world_bounds_z": [
+        0.0,
+        9.66
+      ],
+      "standalone_local_bounds_x": [
+        -9.9487,
+        11.4472
+      ],
+      "standalone_local_bounds_y": [
+        -9.1693,
+        9.8981
+      ],
+      "standalone_bounds_z": [
+        0.0,
+        9.66
+      ]
+    },
+    "visual_check": "Fresh-open overlay_topdown.png inspected directly against GIS FID 107/110 and Indiana 3in/Esri z20 aerials; all 4 brick walls lock inside FID 107 and NE equipment pad aligns inside FID 110 with clean clearances to WALC, ME, and Potter."
+  }
+}

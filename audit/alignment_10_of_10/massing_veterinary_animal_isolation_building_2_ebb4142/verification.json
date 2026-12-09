@@ -1,0 +1,56 @@
+{
+  "building_id": "massing_veterinary_animal_isolation_building_2_ebb4142",
+  "rank": 155,
+  "verifier": "alignment-fixer",
+  "asset_sha256": "497684f9f31e4a300f2f5430fadd7f1f689b5d2f5a34b0fe05d97cd1cf54ab3c",
+  "passed": true,
+  "xy_error_m": 0.3059,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.22,
+  "overlap_clear": true,
+  "proposed_manifest_xy": [
+    -201.170017,
+    -948.4519
+  ],
+  "readme_notes": "Fixed critical 970m Centennial Mall intrusion after local-frame second-pass upgrade: unlinked direct Asset_massing_veterinary_animal_isolation_building_2_ebb4142 from root scene (0,0) and instanced via Placement_massing_veterinary_animal_isolation_building_2_ebb4142 at (-201.170, -948.452, 0.0) rot=0 deg matching Purdue GIS FID 942 (VA2, 400 S University St) walls within <0.01m (0.31m incl. side HVAC pad), Z=-0.22..6.90m (foundation skirt), clear of VA1, ADDL, and Vet Med roads.",
+  "findings": {
+    "collection_verified": "Asset_massing_veterinary_animal_isolation_building_2_ebb4142",
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -201.170013,
+      -948.451904,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 5.7e-06,
+    "wall_center_err_vs_fid942_m": 0.3059,
+    "clearance_to_bell_tower_m": 926.207,
+    "clearance_to_walc_m": 908.23,
+    "independent_blender_check": {
+      "master_eval_world_bounds_x": [
+        -209.6847,
+        -191.8556
+      ],
+      "master_eval_world_bounds_y": [
+        -969.8914,
+        -927.03
+      ],
+      "master_eval_world_bounds_z": [
+        -0.22,
+        6.902
+      ],
+      "standalone_local_bounds_x": [
+        -8.515,
+        9.314
+      ],
+      "standalone_local_bounds_y": [
+        -21.44,
+        21.422
+      ],
+      "standalone_bounds_z": [
+        -0.22,
+        6.902
+      ]
+    },
+    "visual_check": "Fresh-open overlay_topdown.png inspected directly against GIS FID 942/943/241; all 4 walls and recessed end alcoves lock pixel-perfect inside FID 942 with clean road and neighbor clearances to VA1 and ADDL."
+  }
+}
