@@ -6,8 +6,8 @@
     "Farm Mechanics Building (informal early archival label, c.1928)"
   ],
   "address": "225 S. University Street, West Lafayette, IN 47907-2093",
-  "compiled": "2026-12-08",
-  "compiled_by": "Rossen second-pass research agent (exterior_only mode, SESSION_2026-12-08 section C / AGENT_BRIEF section 6)",
+  "compiled": "2026-12-09",
+  "compiled_by": "Rossen second-pass research agent (exterior S01-S13 + second-pass interior S14-S25)",
   "local_frame": "metres, +X east, +Y north, +Z up above local perimeter ground median (188.912 m NAVD88 = 619.79 ftUS); placement_origin_xy_m = (-246.71846085020562, -632.8773862787382), WGS84 origin (40.421700, -86.916609). Principal building axes are rotated 1.80 deg clockwise from cardinal (North wall outward normal azimuth = 1.80 deg NNE; East wall along S. University St outward normal azimuth = 91.80 deg ESE).",
   "sources": [
     {
@@ -269,6 +269,215 @@
       "viewpoint": "Archival ground-level 3/4 views from NE (pb/117) and NNW close-up (pb/116).",
       "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_earchives_1928_1956_north_east.jpg",
       "sha256": "1b596776bff4534ef03b4584a5b4eef4bdd35181ab96b1402a862d72434bc97c"
+    },
+    {
+      "id": "S14",
+      "title": "Purdue Office of Emergency Preparedness 2026 Building Emergency Plan (BEP) CAD Floor Plan \u2014 Basement (25,959 GSF)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/abe/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/Basement-Floorplan-2026.png",
+      "provider": "Purdue University Office of Emergency Preparedness / Space Management & Academic Scheduling",
+      "author_license": "Official Purdue University public Building Emergency Plan diagram (revised 2026-04-06); research reference snapshot",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-04-06 (BEP revision date)",
+      "faces": [
+        "Interior Basement (Building ABE-1004, Basement; Exterior Gross Area 25,959 GSF; below grade, not modelled below Z=0.00 m per sp_render ground constraint)"
+      ],
+      "features": "Official georegistered CAD floor plan of the 2021 Addition Basement (no basement under 1928 North Wing): resolves BH01 tornado shelter corridor, general-assignment classrooms B053 (32 seats), B061 (48 seats), and B073 (80 seats), B069 Makerspace, scale-up teaching labs B083 (wet) and B107 (dry/electronics), B078 Grinding Lab, B058 Dust Collection, B098 Main Mechanical Room, restrooms B080/B084, open monumental East stair BS03, enclosed fire stairs BS02 & BS04, passenger elevator BE01, and service elevator BE02.",
+      "viewpoint": "Orthographic North-up architectural CAD floor plan (819x390 px).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/plan_bep_2026_basement.jpg",
+      "sha256": "5ca3561ef046833d699f2e1fe744ec3fed20c88d317eff2e03737ffdde862961",
+      "alt_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/ABE-Shelter-in-place-locations-.png"
+    },
+    {
+      "id": "S15",
+      "title": "Purdue Office of Emergency Preparedness 2026 Building Emergency Plan (BEP) CAD Floor Plan \u2014 1st Floor (35,236 GSF)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/abe/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/1st-floor-AED-location-.png",
+      "provider": "Purdue University Office of Emergency Preparedness / Space Management & Academic Scheduling",
+      "author_license": "Official Purdue University public Building Emergency Plan diagram (revised 2026-04-06); research reference snapshot",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-04-06 (BEP revision date)",
+      "faces": [
+        "Interior 1st Floor \u2014 both 1928+1940 Historic North Wing (1001-1045) and 2021 South Addition (1050-1166), plus all 13 exterior ground-level door locations"
+      ],
+      "features": "Official CAD plan (35,236 GSF, matching GIS FID 406 3,277.10 m2 = 35,274 sq ft within 0.11%) resolving: 1928 North Wing twin North portal vestibules 1H01 & 1H03, West Stair 1S01, Main Dept Office suite 1005 (1005A-E), Business Office 1021, and Vorst Family Student Advisory Hub 1H12 (1031-1044); East Connector Vestibule 1H05, Parker Grand Lobby 1H06/1055 with 4 concrete columns, 1054 Copper Moon Coffee counter, and Open Stair 1S03 behind Bay E21; Addition cores (1S02+1E01, restrooms 1081/1085, 1S04+1E02), Machine Shop 1108, CNC Lab 1120, Distillation/Fermentation Lab 1082, West High-Bay 1121 & Field Equipment 1131, Safety Research 1105, SE/SW corner vestibules 1H10 & 1H09, and South teaching labs 1166 (Seminar), 1158 (Hydraulics), 1144/1144B (Engines), and 1140.",
+      "viewpoint": "Orthographic North-up architectural CAD floor plan (925x562 px).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/plan_bep_2026_floor1.jpg",
+      "sha256": "16ff0623cb5d0fd8241bd3f75f805056aa0ada2879632946a1d390a4af9afaba"
+    },
+    {
+      "id": "S16",
+      "title": "Purdue Office of Emergency Preparedness 2026 Building Emergency Plan (BEP) CAD Floor Plan \u2014 2nd Floor / Mezzanine (23,990 GSF)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/abe/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/2nd-Floor-AED-location-.png",
+      "provider": "Purdue University Office of Emergency Preparedness / Space Management & Academic Scheduling",
+      "author_license": "Official Purdue University public Building Emergency Plan diagram (revised 2026-04-06); research reference snapshot",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-04-06 (BEP revision date)",
+      "faces": [
+        "Interior 2nd Floor \u2014 1928+1940 North Wing 2nd Floor (2006-2044, Z = 3.96 m) and flush 2021 Addition Mezzanine (2H02, 2078-2107) with perimeter OPEN TO BELOW double-height voids"
+      ],
+      "features": "Proves that Purdue 2nd Floor (23,990 GSF) sits at Z = 3.96 m (13'-0\") flush across both the 1928 North Wing (North grad bullpen 2041A-AC, inner glass-fronted faculty offices 2041D-P, South faculty offices 2006-2040) and the interior Mezzanine of the 2021 Addition (2H02 Mezzanine overlook, 2084/2087 Collaboration Hubs, 2078 Kitchenette, 2086/2088 Computational Labs, 2107 Grad Gallery), while ALL 12 exterior perimeter bays of the 2021 Addition (Parker Grand Lobby, South 6 bays, SE/SW portals, West High-Bay, and North shops 1108/1082) are labeled OPEN TO BELOW.",
+      "viewpoint": "Orthographic North-up architectural CAD floor plan (917x569 px).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/plan_bep_2026_floor2_mezzanine.jpg",
+      "sha256": "5095dd16b1ed993d0f12f3b4d37ddc95c9875c9d8d826fafa2ed807fab4c261c"
+    },
+    {
+      "id": "S17",
+      "title": "Purdue Office of Emergency Preparedness 2026 Building Emergency Plan (BEP) CAD Floor Plan \u2014 3rd Floor (31,793 GSF)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/abe/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/3rd-Floor-AED-Location-.png",
+      "provider": "Purdue University Office of Emergency Preparedness / Space Management & Academic Scheduling",
+      "author_license": "Official Purdue University public Building Emergency Plan diagram (revised 2026-04-06); research reference snapshot",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-04-06 (BEP revision date)",
+      "faces": [
+        "Interior 3rd Floor \u2014 1928+1940 North Wing 3rd Floor (3006-3043, Z = 7.32 m), Courtyard Skybridge & split-level ramp (3H03), and 2021 Addition 3rd Floor (3053-3116, Z = 6.40 m, lower tier of 2-story exterior curtain walls & South oriels)"
+      ],
+      "features": "Resolves the split-level connection (3H03 4-5 step stair/ramp bridging Z = 7.32 m in 1928 Wing to Z = 6.40 m in Addition across the North Courtyard skybridge at U = +14.8..+17.8 m) and the complete upper-floor lab template of the 2021 Addition: 6-bay South Oriel Open Wet Research Lab 3087 (10 N-S island lab benches + 2 south exhaust shafts + prep rooms 3087A-D), East Open Lab 3070 (4 benches + 3070A-C/3068A), West Open Lab 3115 (5 E-W benches + 3115A-D), SE/SW corner Grad Suites 3068B & 3115C, and North Courtyard Grad/Research rooms 3116, 3110, 3086, 3078, 3054.",
+      "viewpoint": "Orthographic North-up architectural CAD floor plan (940x577 px).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/plan_bep_2026_floor3.jpg",
+      "sha256": "701d6b9f028fb9a5bf6c9210aa7358f29f71c80da7bf5f08a28c50c2fd0449d1"
+    },
+    {
+      "id": "S18",
+      "title": "Flad Architects / Education Snapshots interior photograph of Parker Grand Lobby looking North (10856-13 / es_35)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building-7.jpg",
+      "provider": "Flad Architects / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x1022 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021 daylight",
+      "faces": [
+        "Interior Parker Grand Lobby (1H06 / 1055, Z = 0.02..5.95/6.40 m)",
+        "East Curtain Wall interior face (Edge E09 & E13)",
+        "2nd-Floor Mezzanine edge (2H02) & Copper Moon Coffee kiosk (1054)"
+      ],
+      "features": "Shows double-height Parker Grand Lobby looking North toward the warm horizontal white-oak plank bulkhead inscribed PARKER GRAND LOBBY and NE vestibule 1H05: East red-brick piers and dark-mullioned curtain wall on right, 4 square board-formed concrete columns (U = +23.2 m) supporting the glass-railed 2nd-floor Mezzanine on left, Copper Moon Coffee curved white-tile counter under wood-slat soffit, large-format warm grey-beige porcelain floor tile + charcoal inset carpet rug, dark acoustic baffle ceiling with continuous linear LED strips, and collaborative study tables/lounge chairs.",
+      "viewpoint": "Interior 1st-floor Parker Grand Lobby (~U = +27.5, V = -7.5, Z = +1.6 m), looking North (bearing ~2 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_parker_grand_lobby_north.jpg",
+      "sha256": "cad414699f2c71b95e9ec9209f744ec399c2fa9a1a817a5634e6037298df5bcd"
+    },
+    {
+      "id": "S19",
+      "title": "MSKTD & Associates interior photograph of 2nd-Floor Mezzanine Overlook, Passenger Elevator Core & Lounge (032323)",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2023/03/Purdue-ABE-2nd-Floor-Mezzanine-032323-scaled.jpg",
+      "provider": "MSKTD & Associates",
+      "author_license": "Copyright MSKTD & Associates; downscaled 1600x1013 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021-2023",
+      "faces": [
+        "Interior 2nd-Floor Mezzanine Bridge (2H02, Z = 3.96 m)",
+        "East Core blackened-steel wall (Passenger Elevator 2E01 & Fire Stair 2S02 door)",
+        "Upper Parker Grand Lobby & 1928 Historic Wing brick wall visible across atrium"
+      ],
+      "features": "Directly confirms floor designation \"2\" on the Passenger Elevator 2E01 jamb at Mezzanine level (Z = 3.96 m), blackened-steel panel cladding on the East elevator/stair core with perimeter LED cove wash, honey-oak fire door to Stair 2S02, multi-tone hexagonal carpet tiles (warm grey, charcoal, cream, bright cyan), teal lounge chairs along the stainless-and-glass mezzanine guardrail, perforated grey metal ceiling grid with flush linear LEDs, and built-in wood/upholstered bench niche with backlit hops/bioprocess graphic at north end.",
+      "viewpoint": "Interior 2nd-floor Mezzanine (~U = +20.8, V = -12.5, Z = +5.55 m), looking NNW (bearing ~350 deg).",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_mezzanine_bridge_2f.jpg",
+      "sha256": "3c472f7f83ceadedff909e381295bc5d930229542d640952dc7425743d2720a0"
+    },
+    {
+      "id": "S20",
+      "title": "MSKTD & Associates interior photograph of 1st-Floor Parker Wing Elevator Lobby & Main E-W Corridor",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2023/03/Purdue-ABE-Main-Elevator-Lobby.jpg",
+      "provider": "MSKTD & Associates",
+      "author_license": "Copyright MSKTD & Associates; downscaled 1600x1067 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021-2023",
+      "faces": [
+        "Interior 1st-Floor Elevator Lobby (1H06 / 1E01, Z = 0.02..3.55 m) and Main E-W Corridor looking West"
+      ],
+      "features": "Resolves the junction between Parker Grand Lobby and the Addition E-W corridor: horizontal white-oak plank wall on South/left bearing dimensional brushed-metal PARKER WING letters and round LEED Silver 2021 plaque, blackened-steel North/right wall housing Passenger Elevator 1E01 (marked *1, blue ombre cab wall) and recessed digital touchscreen directory, large-format warm beige porcelain floor tile transitioning to polished epoxy/terrazzo corridor with lime-green accent walls and agricultural wall mural.",
+      "viewpoint": "Interior 1st-floor Elevator Lobby (~U = +22.0, V = -12.8, Z = +1.6 m), looking West along South/North core corridor.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_main_elevator_lobby_1f.jpg",
+      "sha256": "0c2e5a5c5c0db82f4e83506df7e57d5f97e35e4b11690aeac075706fd48ff835"
+    },
+    {
+      "id": "S21",
+      "title": "Pepper Construction / Brad Feinknopf photograph of 3-Level Monumental Open Stair S03 behind East Bay E21 (10856-08)",
+      "url": "https://www.pepperconstruction.com/project/purdue-university-agriculture-and-biological-engineering-renovation-addition",
+      "image_url": "https://www.pepperconstruction.com/sites/default/files/styles/max_1300x1300/public/images/10856-08_lores_resize.jpg",
+      "provider": "Pepper Construction / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Pepper Construction; 540x750 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021",
+      "faces": [
+        "Interior Open Monumental Stair S03 (BS03 -> 1S03 -> 2S03 at U = +26.8..+32.18, V = -16.8..-11.2 m, directly visible from S. University St. through East Curtain-Wall Bay E21)"
+      ],
+      "features": "Shows the signature 3-level open U-return stair from Basement level looking up through 1st Floor to 2nd Floor Mezzanine: exposed running-bond red-brick East wall, matte dark-charcoal West core wall, exposed architectural concrete stair undersides with integrated linear LED strip lighting, light terrazzo/precast treads and risers, and frameless tempered glass guardrails with brushed stainless top rails and standoffs.",
+      "viewpoint": "Interior Basement landing BS03 (~U = +24.5, V = -15.5, Z = -3.0 m), looking ENE upward.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_pepper_east_open_stair_s03.jpg",
+      "sha256": "b8c647653c1cbb9fa83e96844f700abb30ebae0eaf8746ead47e4a7a4b11b0f6"
+    },
+    {
+      "id": "S22",
+      "title": "Flad Architects / Education Snapshots photograph of Interior Viewing Gallery looking into West High-Bay Machine Systems Lab 1121 (10856-20 / es_09)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building-1.jpg",
+      "provider": "Flad Architects / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x1067 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021 daylight",
+      "faces": [
+        "Interior West Corridor Viewing Gallery (1H07) & Double-Height West High-Bay Machine Systems Lab (1121, U = -35.46..-20.2, V = -10.5..+3.84, Z = 0.02..6.00 m)"
+      ],
+      "features": "Documents both sides of the West High-Bay glazing: interior gallery 1H07 with multi-tone grey/charcoal hexagonal carpet tiles, silver aluminum full-height observation storefront, and flush honey-oak lab door with vision panel; inside High-Bay 1121, sealed medium-grey concrete slab, square concrete column (U = -25.8, V = -4.0 m), white painted open-web/wide-flange steel ceiling structure, red overhead bridge crane rail, suspended linear high-bay LEDs, utility reels, and the 4x8 glazed anodized sectional tractor doors on Edge E73.",
+      "viewpoint": "Interior 1st-floor West Gallery 1H07 (~U = -19.0, V = -7.5, Z = +1.6 m), looking NW across High-Bay 1121.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_highbay_viewing_gallery_1f.jpg",
+      "sha256": "db12cec7174117d2ad297a3712b0fa2ebf52562a07f5b6e6cc66b88258134230"
+    },
+    {
+      "id": "S23",
+      "title": "Flad Architects / Education Snapshots photograph of Double-Height Engines & Powertrain Teaching Lab 1144 (10856-01 / es_31)",
+      "url": "https://educationsnapshots.com/projects/26667/purdue-university-agriculture-and-biological-engineering-building/",
+      "image_url": "https://media.educationsnapshots.com/wp-content/uploads/sites/4/2023/03/purdue-university-agriculture-and-biological-engineering-building-6.jpg",
+      "provider": "Flad Architects / Education Snapshots / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / Flad Architects; downscaled 1600x1067 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021 daylight",
+      "faces": [
+        "Interior Double-Height South Engines/Powertrain Teaching Lab (1144, U = -12.8..+0.3, V = -26.56..-16.8, Z = 0.02..6.00 m, directly visible from South street views through Bays E50 & E54)"
+      ],
+      "features": "Confirms what is seen glowing lime-green through the South F1 storefronts in dusk photo S07: full-height (~5.8 m) bright chartreuse/lime-green painted end walls (#bab757 / #a5a934) with grey tackable acoustic panels, white painted open ceiling structure with suspended industrial dome/linear LEDs, upper North interior observation window at 2nd-floor Mezzanine level (Z = 3.96..6.0 m from 2107), heavy butcher-block wood-top mobile steel tables with white KI Strive stools, perimeter base cabinets, diesel/tractor engines on stands, and tall STOREFRONT_F1 South window on right.",
+      "viewpoint": "Interior 1st-floor Lab 1144 (~U = -1.5, V = -21.5, Z = +1.6 m), looking West.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_flad_engines_teaching_lab_1144.jpg",
+      "sha256": "a3918f5e1a9c36c35f115375a4c6b65ad838b1c03c9c79a7f481cb80061dd40b"
+    },
+    {
+      "id": "S24",
+      "title": "MSKTD & Associates / Brad Feinknopf photograph of 3rd-Floor NE Open Research & UAV Lab 3070 (10856-30)",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2021/06/10856-30_LoRes.jpg",
+      "provider": "MSKTD & Associates / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / MSKTD & Associates; 1500x1000 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021 daylight",
+      "faces": [
+        "Interior 3rd-Floor NE Open Research Lab (3070, U = +25.5..+32.18, V = -17.9..+3.9, Z = 6.40..10.6 m; representative of all 3rd-5th floor open research labs 3070/3087/3115 & 4F/5F stacks)"
+      ],
+      "features": "Directly calibrates 3rd-floor interior datum (Z_floor = 6.40 m puts eye level ~8.0 m dead-even with the 1928 North Wing 3rd-floor windows Z = 8.02..9.88 m visible out the left/North curtain wall, while Nelson Hall sits across S. University St. out the right/East curtain wall). Shows standard upper-floor lab architecture visible through all East, South, and West curtain walls and 5th-floor clerestories (compare S08): polished grey concrete/epoxy floor (#7b7a79), mobile white steel lab benches with grey phenolic/epoxy tops, twin-post white overhead double reagent shelving & ceiling power/data umbilical drops, white 2x4 ACT ceiling (~Z = 10.2-10.6 m), and continuous suspended white linear LED bars.",
+      "viewpoint": "Interior 3rd-floor Open Lab 3070 (~U = +27.0, V = -1.5, Z = +8.0 m), looking NNE toward corner E09/E13.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_ne_research_lab_3070.jpg",
+      "sha256": "42f424cfbbcb97f788758837da8fb4c21313f09cba977eadaa6057832ed18c07"
+    },
+    {
+      "id": "S25",
+      "title": "MSKTD & Associates / Brad Feinknopf photograph of Renovated 1928+1940 North Wing Graduate Open Office Suite 2041 / 3031 (10856-06)",
+      "url": "https://msktd.com/project/purdue-university-agricultural-and-biological-engineering-abe-building/",
+      "image_url": "https://msktd.com/wp-content/uploads/2022/06/10856-06.jpg",
+      "provider": "MSKTD & Associates / Photography by Brad Feinknopf",
+      "author_license": "Copyright Brad Feinknopf / MSKTD & Associates; 1500x1000 research reference snapshot",
+      "retrieved": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "c. 2021 daylight",
+      "faces": [
+        "Interior Renovated 1928+1940 North Wing 2nd & 3rd Floor North Perimeter Graduate Bullpens (2041A-AC at Z = 3.96 m; 3031A-AD at Z = 7.32 m) & Inner Glass-Fronted Faculty Offices"
+      ],
+      "features": "Shows what sits directly behind all 2nd- and 3rd-floor North punched windows (Edge E02) of the renovated 1928+1940 wing: deep plastered window reveals with white 1-over-1 insulated sash, exposed white-painted 1928 reinforced-concrete beams and slab deck (~Z = 3.96->7.10 m on 2F; 7.32->10.80 m on 3F) with suspended white linear direct/indirect LED fixtures and round white spiral HVAC ducts, grey-carpeted open bullpen filled with royal-blue/grey low cubicles (#3875b8 / #676871), and continuous aluminum-framed sliding glass doors along the inner South partition into private faculty offices (2041D-P / 3041D-P).",
+      "viewpoint": "Interior 1928 North Wing 2nd or 3rd floor North bay (~U = -18.0, V = +23.5 m), looking East along Edge E02.",
+      "local_path": "audit/agricultural_and_biological_engineering_abe/second_pass/sources/photo_msktd_historic_north_wing_grad_suite.jpg",
+      "sha256": "5d5b5ce5740048e31064cf391158b6be17111895fd1ada88a8b6ce46dd96e797"
     }
   ]
 }
