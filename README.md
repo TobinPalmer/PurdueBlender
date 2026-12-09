@@ -239,7 +239,7 @@ All **232** campus buildings are split across **Tobin** (116, odd ranks 1–231)
 | 197 | [Niswonger Aviation Tech](modular/buildings/niswonger_aviation_tech.blend) | Tobin | **[10.0/10 (r03)](audit/niswonger_aviation_tech/second_pass/review_r03/result.json)** · [Gallery](finished_buildings/niswonger_aviation_tech/) |
 | 198 | [Redeemer Lutheran Church](modular/buildings/massing_redeemer_lutheran_church_2e5ce2f.blend) | Tobin Mac | In progress |
 | 199 | [Sigma Nu](modular/buildings/massing_house_301841330_f58ae87.blend) | Tobin | [10.0/10 ext · 9.8/10 int (r02)](audit/massing_house_301841330_f58ae87/second_pass/review_r02/result.json) |
-| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | In progress |
+| 200 | [Alpha Phi](modular/buildings/massing_house_301841331_735e92f.blend) | Tobin Mac | [8.4/10 ext · 5.4/10 int (r01)](audit/massing_house_301841331_735e92f/second_pass/review_r01/result.json) |
 | 201 | [3rd and West](modular/buildings/massing_3rd_and_west_ffa3d05.blend) | Tobin | [8.6/10 ext · 7.6/10 int (r01)](audit/massing_3rd_and_west_ffa3d05/second_pass/review_r01/result.json) |
 | 202 | [Alpha Chi Omega](modular/buildings/alpha_chi_omega_fid765.blend) | Tobin Mac | [8.8/10 ext · 4.4/10 int (r01)](audit/alpha_chi_omega_fid765/second_pass/review_r01/result.json) |
 | 203 | [Alpha Gamma Delta](modular/buildings/massing_house_301841608_d56a4c4.blend) | Tobin | **[10.0/10 (r02)](audit/massing_house_301841608_d56a4c4/second_pass/review_r02/result.json)** · [Gallery](finished_buildings/massing_house_301841608_d56a4c4/) |
