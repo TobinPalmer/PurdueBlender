@@ -1,7 +1,7 @@
 {
   "building_id": "massing_johnson_hall_of_nursing_jnsn_823fca7",
   "building_name": "Helen R. Johnson Hall of Nursing (JNSN)",
-  "updated_at": "2026-12-08T06:05:00Z",
+  "updated_at": "2026-12-09T10:15:00Z",
   "frame_note": "Direct campus-world coordinate frame (metres, +X east, +Y north, Z = 0 at local median grade 189.851 m NAVD88 = 622.87 ftUS; placement_origin_xy_m is null in buildings.json). FID 218 vertices V0..V11 lie in X [-176.384, -133.981], Y [201.421, 244.141], rotated with long axis at azimuth 320.8 deg NW / 140.8 deg SE.",
   "references": [
     {
@@ -573,6 +573,328 @@
       ],
       "used_for": [
         "corroborating view only"
+      ]
+    },
+    {
+      "id": "PLAN_2008_L1_GIF",
+      "type": "floor_plan",
+      "title": "Purdue School of Nursing official 1st-floor color-zoned room map (JNSN_level1.gif + official legend)",
+      "url": "https://web.archive.org/web/20100609212456id_/http://www.pnhs.purdue.edu/images/buildingmaps/JNSN_level1.gif",
+      "provider": "Purdue College of Pharmacy, Nursing, and Health Sciences / School of Nursing (via Internet Archive)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival floor plan graphic retained for academic interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "2008-09-25 / 2010-06-09 (pre-2015 CNES renovation layout; South admin/student-services wing & building cores unchanged)",
+      "bytes": 104802,
+      "sha256": "e12d77d9b427f466e411c10be9e01463eff87b3269d631048d3e89adb910a544",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/pnhs_2008_jnsn_level1_floorplan.jpg",
+      "shows": [
+        "Complete Level 1 room-number plan across full 12-segment JNSN footprint: NW Stairwell, West Entrance (JNSN1) + twin corner brick piers, East Entrance (JNSN2) + twin corner brick piers, SE Stairwell, single Passenger Elevator, and SE Sunken Courtyard doorway (JNSN3)",
+        "South administrative/advising bar along Seg 0 & Seg 9-10 (preserved after 2015 CNES remodel): Student Services suite (109 reception, 109A SW office, 109B, 109C), windowless Men's Restroom, and Main Office suite (117 reception, 117A, 117B School Head's corner office at V10, 117C, 117D)",
+        "Pre-2015 CNES & Student Lounge layout on North/Central side: Rooms 102, 108, 112, 132 (Student Lounge), 134 central core with 3 freestanding columns, 134A-134F skills/exam bays, and two-room Women's Restroom"
+      ],
+      "viewpoint": "Orthographic plan view (Plan North = NE, azimuth 50.8 deg; Left = NW Seg 3, Right = SE Seg 9, Bottom = SW Seg 0)",
+      "limitations": "Schematic line thicknesses; pre-dates 2015 $1M CNES remodel of northern/central suite (superseded there by PLAN_2014_PID14397_CAD).",
+      "used_for": [
+        "complete Level 1 room numbering",
+        "South wing (109/109A-C, Men's Restroom, 117/117A-D) layout",
+        "core stair/elevator & West/East loggia pier confirmation"
+      ],
+      "size_px": [
+        1196,
+        866
+      ]
+    },
+    {
+      "id": "PLAN_2014_PID14397_CAD",
+      "type": "floor_plan",
+      "title": "PID 14397 \u2014 Johnson Hall Feasibility Study: Proposed Floor Plan (Scale 1/8\" = 1'-0\", Nov 25, 2014)",
+      "url": "https://web.archive.org/web/20151002053251id_/http://www.purdue.edu/hhs/nur/media/documents/summer2015.pdf",
+      "provider": "Purdue University School of Nursing / Physical Facilities (Purdue Nurse Magazine, Summer 2015, p. 16)",
+      "author": "Purdue University Physical Facilities / Architectural Feasibility Study (PID 14397)",
+      "license": "Copyright Purdue University; downscaled raster render of published vector floor plan for academic audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "2014-11-25 (drawing date; published Summer 2015 for $1M CNES renovation completed autumn 2015)",
+      "bytes": 253931,
+      "sha256": "14fda4a65d3b705a84f20819fdc333ce10db29de98a653b62988db5030b7f42c",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2015_pid14397_cnes_floorplan.jpg",
+      "shows": [
+        "True-scale (1/8\" = 1'-0\", verified 7.9474 PDF pt/m against FID 218 within 0.02 m) architectural floor plan of the 2015 $1M Center for Nursing Education and Simulation (CNES) renovation on Level 1",
+        "Six hospital-grade simulation rooms: SIMULATION LAB-1 & SIMULATION LAB-2 + STORAGE along blank NW brick wall (Seg 3); SIMULATION LAB-3 (16'-3\" x 12'-6\"), SIMULATION LAB-4 (13'-5\" x 12'-6\"), SIMULATION LAB-5 (13'-5\" x 12'-6\"), and HOME SIMULATION LAB (16'-3\" x 12'-6\") along NE recessed wall (Seg 6)",
+        "Three instructor control rooms with angled/flush cross-hatched one-way observation mirrors: CONTROL ROOM-1/STORAGE (NW) and CONTROL ROOM-2 & CONTROL ROOM-3 (6'-0\" x 7'-0\" + twin 2'-10\" x 5'-2\" rear storage closets)",
+        "Central & south-central CNES spaces: COLLABORATION SPACE (35'-7\" x 19'-5\"), WAITING/STUDY (Dr. Pamela Aaltonen Student Learning & Engagement Space), BREAK AREA (10'-2\" with sink & bar stools), OFFICE (IT) (10'-0\" x 5'-8\"), COMPUTER LAB (11'-7\" wide, 10 stations + copier/printer), OFFICE (134P, 10'-0\" x 8'-1\"), DEBRIEFING-1 & DEBRIEFING-2 (9'-8\" x 14'-0\"), A/V CLOSET (4'-6\"/9'-6\" x 6'-3\"), and 2-room Women's Restroom",
+        "Exact 4x3 structural column grid (20'-0\" / 25'-0\" / 20'-0\" E-W x 20'-2\" N-S), Main E-W Corridor (7'-1.5\" clear width), NW & SE dogleg stairwells, single Passenger Elevator, West/East entrance airlock vestibules, Seg 6 L1's 12 narrow exterior slit windows (3+1+2+2+1+3 = 4 symmetric triplets), and Seg 3 L1's zero exterior openings"
+      ],
+      "viewpoint": "Orthographic architectural CAD plan (Plan North = NE 50.8 deg; True North arrow shown at bottom right)",
+      "limitations": "South wing (Rooms 109 & 117 outside CNES scope) is clipped below y_pt = 541.34 (resolved by PLAN_2008_L1_GIF); represents Nov 2014 design for the 2015 buildout.",
+      "used_for": [
+        "exact post-2015 Level 1 room walls, doors, furnishings, and dimensions",
+        "4x3 structural column grid",
+        "Seg 6 L1 12-slit window schedule & Seg 3 L1 windowless proof"
+      ],
+      "size_px": [
+        1896,
+        1248
+      ]
+    },
+    {
+      "id": "PHOTO_2015_P16_LOGGIA_THROUGHVIEW",
+      "type": "photo",
+      "title": "Purdue Nurse Summer 2015 p. 16 banner photograph (Seg 10 L1 slit windows & West Loggia glazing pass-through)",
+      "url": "https://web.archive.org/web/20151002053251id_/http://www.purdue.edu/hhs/nur/media/documents/summer2015.pdf",
+      "provider": "Purdue University School of Nursing (Purdue Nurse Magazine, Summer 2015, p. 16)",
+      "author": "Purdue University Marketing and Media / School of Nursing",
+      "license": "Copyright Purdue University; native PDF image retained for glazing transparency and L1 verification",
+      "retrieved": "2026-12-09",
+      "capture_date": "c. 2014-2015",
+      "bytes": 250923,
+      "sha256": "def5cc79df81d334faa494c1db0e6cb7c562f35a36d2463496222fbbbad26981",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2015_p16_se_slits_and_west_loggia.jpg",
+      "shows": [
+        "Close-up daylight view along Seg 0 / Seg 10 showing dark-tinted L1 vertical slit windows (117B Head's office on right) and clear straight-through daylight transmission across the glazed West Entrance Loggia / corner vestibule at V1 on the far left"
+      ],
+      "viewpoint": "N. University St sidewalk SSE of V0 looking WNW along Seg 0 toward V1 loggia",
+      "limitations": "Wide banner crop covering lower 1st floor and bottom of 2nd-floor precast spandrel/fins.",
+      "used_for": [
+        "exterior-to-interior glazing visibility calibration (tinted opaque-reading L1 slits vs see-through corner entrance loggia)"
+      ],
+      "size_px": [
+        1275,
+        500
+      ]
+    },
+    {
+      "id": "PHOTO_2017_AALTONEN_ENTRY",
+      "type": "photo",
+      "title": "Pamela Aaltonen at the dedication entrance of The Dr. Pamela Aaltonen Student Learning and Engagement Space (CNES, 1st Floor)",
+      "url": "https://web.archive.org/web/20170802094704id_/https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/larger/Content-Larger.jpg",
+      "provider": "Purdue Nurse Online (Spring 2017, 'Larger than life')",
+      "author": "Rebecca Wilcox, Purdue University",
+      "license": "Copyright Purdue University; archival editorial photo retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "c. 2015-2016 (published Spring 2017)",
+      "bytes": 25199,
+      "sha256": "7de343ed40da67ace02d0f1e84def31f8d90dad7fdabc0ed3862971f68d1f9e7",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_aaltonen_engagement_space_entry.jpg",
+      "shows": [
+        "Entrance to the remodeled CNES / Dr. Pamela Aaltonen Student Learning and Engagement Space off the 1st-floor corridor: warm beige/cream painted drywall, brushed-metal/frosted-acrylic dedication plaque, dark-bronze hollow-metal door and sidelight frame, medium honey-oak flush wood door with narrow vision lite and brushed stainless lever hardware, and 2x4 white acoustic tile ceiling with recessed LED troffer inside"
+      ],
+      "viewpoint": "Interior 1st-floor CNES entry vestibule looking north into Waiting/Study & Collaboration Space",
+      "limitations": "Portrait framing (309x400 px) focused on doorway, plaque, and ceiling beyond.",
+      "used_for": [
+        "post-2015 corridor/CNES doorframe, wood door leaf, wall paint, dedication plaque, and ceiling/lighting verification"
+      ],
+      "size_px": [
+        309,
+        400
+      ]
+    },
+    {
+      "id": "PHOTO_2017_DEBRIEFING_ROOM",
+      "type": "photo",
+      "title": "Post-2015 JNSN Debriefing / Seminar Room with video-review display, whiteboard, and blue accent wall",
+      "url": "https://web.archive.org/web/20170802id_/https://www.purdue.edu/hhs/nur/nurse-online/images/2017spring/scientists/main.jpg",
+      "provider": "Purdue Nurse Online (Spring 2017, 'Scientists and scholars')",
+      "author": "John Underwood, Purdue University",
+      "license": "Copyright Purdue University; archival editorial photo retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "c. 2016 (published Spring 2017)",
+      "bytes": 68682,
+      "sha256": "78b26b885e1a8e4969bceb8c1a8f1f2190079f5ec1d32ea7d38ecfc23d7acd0a",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2017_debriefing_room_av_accent_wall.jpg",
+      "shows": [
+        "Remodeled JNSN debriefing / small-group seminar room (matches DEBRIEFING-1 / DEBRIEFING-2 ~9'-8\" x 13'-14' proportions and video-review function): warm off-white drywall + slate-blue painted accent wall (#4f83a6), wall-mounted ~60-inch flat-panel display over black PC workstation desk, aluminum-framed magnetic whiteboard, oval cherry/mahogany conference table (#6a3c28), black swivel task chairs, and dark charcoal vinyl cove base"
+      ],
+      "viewpoint": "Interior corner view inside debriefing/seminar room",
+      "limitations": "Ceiling cropped just above top of wall-mounted display.",
+      "used_for": [
+        "debriefing/conference room furniture, AV wall monitor, whiteboard, and two-tone wall palette"
+      ],
+      "size_px": [
+        750,
+        487
+      ]
+    },
+    {
+      "id": "PHOTO_2022_CNES_SIM_MIRROR",
+      "type": "photo",
+      "title": "Purdue HHS CNES Hospital-Grade Simulation Room showing one-way control-room mirror and dark wood door",
+      "url": "https://hhs.purdue.edu/nur/wp-content/uploads/sites/13/2023/06/nursing-1.jpg",
+      "provider": "Purdue University College of Health and Human Sciences / School of Nursing (live CNES page)",
+      "author": "Purdue University College of Health and Human Sciences",
+      "license": "Copyright Purdue University; public web image retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "c. 2021-2023",
+      "bytes": 102892,
+      "sha256": "cb3bde199903d0447a40825a8ec43f374e69b1d9d1222706a06fa47063983541",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/hhs_2022_cnes_sim_room_mirror_door.jpg",
+      "shows": [
+        "Post-2015 CNES Simulation Lab interior: rectangular dark-tinted one-way observation mirror (~1.2 x 0.9 m in dark-bronze frame) looking from adjacent Control Room, dark espresso/walnut flush wood room door in dark-bronze hollow-metal frame, warm off-white drywall, clinical hospital headwall with O2/suction/monitor console, hospital bed with Laerdal SimMan, brown vinyl clinical sleeper-recliner, and light grey-beige mottled sheet-vinyl clinical flooring"
+      ],
+      "viewpoint": "Interior eye-level view across one of the 6 Level-1 CNES Simulation Labs toward the Control Room partition",
+      "limitations": "Ceiling above upper wall is outside top frame.",
+      "used_for": [
+        "simulation room architecture, one-way control mirror, dark walnut door & bronze frame, clinical flooring, and furnishings"
+      ],
+      "size_px": [
+        960,
+        640
+      ]
+    },
+    {
+      "id": "PHOTO_2018_CNES_ROOM_WIDE",
+      "type": "photo",
+      "title": "Purdue Nursing faculty standing inside CNES room showing sheet-vinyl floor, dark cove base, cream walls, and oak casework",
+      "url": "https://web.archive.org/web/20181102id_/https://www.purdue.edu/hhs/nur/nurse-online/images/2018fall/featured/school/faculty.jpg",
+      "provider": "Purdue Nurse Online (Fall 2018, 'School draws on diversity of disciplines')",
+      "author": "John Underwood, Purdue University",
+      "license": "Copyright Purdue University; archival editorial photo retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "Autumn 2018",
+      "bytes": 81277,
+      "sha256": "56fd826f8cf97a1d12b910281bf3c2877a608e7c29c15d05906b9c912a157be5",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_room_cabinet_floor_base.jpg",
+      "shows": [
+        "Full floor-to-upper-wall shot inside CNES: light grey-taupe mottled hospital sheet-vinyl floor (#b6b2aa), 4-inch dark brown/charcoal vinyl cove base (#3a332e), warm cream painted drywall (#dbd4c5), honey-oak laminate base cabinet (#9e7346), and mobile clinical medication/supply cart"
+      ],
+      "viewpoint": "Interior wide view inside CNES room (Level 1)",
+      "limitations": "Ceiling out of frame.",
+      "used_for": [
+        "unretouched colour target for clinical sheet-vinyl floor, dark vinyl cove base, cream drywall, and oak casework"
+      ],
+      "size_px": [
+        750,
+        487
+      ]
+    },
+    {
+      "id": "PHOTO_2018_CNES_HEADWALL",
+      "type": "photo",
+      "title": "Nursing students working at CNES hospital simulation bay headwall and patient monitor",
+      "url": "https://web.archive.org/web/20181102021641id_/https://www.purdue.edu/hhs/nur/nurse-online/images/2018fall/news/simulator.jpg",
+      "provider": "Purdue Nurse Online (Fall 2018, '150 Years of Giant Leaps')",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival editorial photo retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "c. 2017-2018",
+      "bytes": 89446,
+      "sha256": "239dcf0dd01986323847ad225ed119c1dcbbbc72ff6340105df660eeff8eabc9",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/purduenurse_2018_cnes_sim_headwall_monitors.jpg",
+      "shows": [
+        "Hospital simulation bay headwall details: horizontal medical-gas/electrical rail, green O2 & yellow vacuum flowmeters, wall-mounted Welch Allyn diagnostic set, vital-signs patient monitor on articulating arm, red sharps box, triple glove-box dispenser, cubicle privacy curtain on ceiling track, and hospital bed"
+      ],
+      "viewpoint": "Interior CNES simulation room looking toward patient headwall",
+      "limitations": "Tight medium shot around bed and headwall.",
+      "used_for": [
+        "clinical headwall equipment & privacy curtain specification"
+      ],
+      "size_px": [
+        750,
+        487
+      ]
+    },
+    {
+      "id": "PHOTO_2015_WOOD_HEADWALL",
+      "type": "photo",
+      "title": "CNES simulation room with full-height warm wood-grain architectural hospital headwall panel (cnes1.jpg)",
+      "url": "https://web.archive.org/web/20150919id_/https://www.purdue.edu/hhs/nur/images/cnes1.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival web photo retained for interior audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "<= 2015-09",
+      "bytes": 34382,
+      "sha256": "1df6189f1e656894ebced6b056da4f10536d1322a5c7cd6ce8683d4c55701562",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2015_cnes1_wood_headwall_sim.jpg",
+      "shows": [
+        "Simulation room featuring a floor-to-ceiling warm cherry/maple wood-grain laminate architectural headwall unit with recessed medical gas/electrical vertical side channels, vital-signs monitor, wall-mounted cubicle curtain, and hospital bed"
+      ],
+      "viewpoint": "Interior simulation room looking at headwall",
+      "limitations": "400x300 px web resolution.",
+      "used_for": [
+        "architectural wood-grain hospital headwall variant"
+      ],
+      "size_px": [
+        400,
+        300
+      ]
+    },
+    {
+      "id": "PHOTO_2001_ROOM134_CORE_CEILING",
+      "type": "photo",
+      "title": "Wide view of Level 1 central Room 134 core showing 2x4 acoustic tile ceiling, recessed troffers, and square structural column",
+      "url": "https://web.archive.org/web/20010708id_/http://www.nursing.purdue.edu/centersandclinics/cnerp/images/cnerp.jpg",
+      "provider": "Purdue University School of Nursing (via Internet Archive)",
+      "author": "Purdue University School of Nursing",
+      "license": "Copyright Purdue University; archival web photo retained for interior ceiling & structural column audit",
+      "retrieved": "2026-12-09",
+      "capture_date": "<= 2001-07",
+      "bytes": 21000,
+      "sha256": "2a7edfa69d2a6b9b79c56850d9f9876428e4b55faf99ac49b7faa839214f0301",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/second_pass/sources/wb_2001_cnerp_room134_core_column_ceiling.jpg",
+      "shows": [
+        "Wide interior view across central Level 1 open core (Room 134 / Collaboration Space): exposes one of the freestanding ~0.35 m square drywall-furred structural columns on the 20'-0\" bay grid, continuous white 2x4 ft suspended acoustic ceiling grid at z ~ 2.85-2.95 m with flush 2x4 recessed fluorescent/LED troffers, perimeter exam/simulation room doors and interior observation windows, and central work island"
+      ],
+      "viewpoint": "Interior Level 1 central core (Room 134) looking NW/NE across structural column grid",
+      "limitations": "Pre-2015 renovation furnishings (364x258 px), but structural column grid and ceiling plenum height are permanent 1977 base-building elements corroborated by PID 14397.",
+      "used_for": [
+        "freestanding square column appearance",
+        "2x4 suspended ACT ceiling grid & recessed troffer layout"
+      ],
+      "size_px": [
+        364,
+        258
+      ]
+    },
+    {
+      "id": "NUR_DIR_2016_2017",
+      "type": "official_directory",
+      "title": "Purdue School of Nursing Faculty & Staff Directories (2016 Staff + 2017 Faculty room assignments across JNSN 1F & 2F)",
+      "url": "https://web.archive.org/web/20170616164622id_/https://www.purdue.edu/hhs/nur/directory/faculty/index.html",
+      "provider": "Purdue University School of Nursing (via Internet Archive; paired with 20160415151307 staff directory)",
+      "retrieved": "2026-12-09",
+      "capture_date": "2016-04-15 (staff) / 2017-06-16 (faculty)",
+      "local_path": null,
+      "shows": [
+        "70 faculty and staff office assignments in JNSN: Level 1 suites 109A-C (Student Services), 117/117A-D (Main Office, 117B Head Jane Kirkpatrick), 134P (CNES Coordinator); Level 2 perimeter private offices 206, 208, 210, 212, 214, 216, 218, 220, 222, 224, 232, 234, 236, 238, 240, 244, 246, 248, 250 and multi-office suites 226/226A-H (Graduate Program), 243, 247A-D, and 256A-H (Undergraduate Program Director & Lecturers)"
+      ],
+      "used_for": [
+        "Level 2 room numbering and faculty/program office zoning",
+        "Level 1 administrative & advising suite verification"
+      ]
+    },
+    {
+      "id": "NUR_GRAD_HANDBOOK_2022",
+      "type": "official_document",
+      "title": "Purdue School of Nursing Graduate Program Handbook 2022-2023 (pp. 6-8: Building ASF, 2015 $1M CNES renovation, Room 221 Graduate Office) + 2015 Undergraduate Handbook (pp. 12, 15)",
+      "url": "https://hhs.purdue.edu/nur/",
+      "provider": "Purdue University School of Nursing",
+      "retrieved": "2026-10-26 / 2026-12-09",
+      "local_path": "audit/massing_johnson_hall_of_nursing_jnsn_823fca7/sources/purdue_nursing_graduate_handbook_2022.pdf",
+      "shows": [
+        "Confirms 18,095 assignable sq ft (ASF) inside JNSN (out of 29,742-30,503 GSF), $1 million 2015 renovation of 1st-floor CNES, most faculty offices on 2nd floor, shared Graduate Student Office in Room 221 (desks, computers, printer, worktable, lounge chairs; formerly Center for Nursing History, Ethics, Human Rights and Innovations), digital scholarship display on 1F south wall, and 2014 relocation of NCFH clinic from JNSN Basement B-5/B88 to Lyles-Porter Hall"
+      ],
+      "used_for": [
+        "assignable floor area (18,095 ASF)",
+        "Room 221 graduate student office program & furniture",
+        "NCFH basement clinic relocation history"
+      ],
+      "sha256": "54787ebe724cb5e1d3a9855cfdebd32ecf8a5728781bcd38266c3b15210d995d",
+      "bytes": 2125718
+    },
+    {
+      "id": "CNES_POLICIES_2021_2026",
+      "type": "official_document",
+      "title": "Purdue CNES Student Expectations & Policies (Effective Oct 2015, Revised Dec 2021, Review Feb 2026) + Live HHS CNES Web Page + Spring 2017 Purdue Nurse Online ('Larger than life')",
+      "url": "https://hhs.purdue.edu/nur/nursing-center-for-education-and-simulation/",
+      "provider": "Purdue University College of Health and Human Sciences / School of Nursing",
+      "retrieved": "2026-12-09",
+      "local_path": null,
+      "shows": [
+        "Documents active CNES configuration in JNSN: 6 hospital-grade simulation rooms (3 adult SimMan, SimBaby, pediatric, Gaumard Noelle S575 maternity + newborn HAL, 10 static manikins), ceiling cameras/microphones, 3 one-way-mirror control rooms, debriefing rooms with video playback, computer lab, collaborative work space, and The Dr. Pamela Aaltonen Student Learning and Engagement Space"
+      ],
+      "used_for": [
+        "active 2026 CNES equipment, A/V, and room-function verification"
       ]
     }
   ]
