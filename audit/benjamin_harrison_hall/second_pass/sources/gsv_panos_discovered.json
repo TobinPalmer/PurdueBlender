@@ -1,0 +1,122 @@
+[
+  {
+    "file": "sv_01_east_macarthur_center.jpg",
+    "label": "east_macarthur_center",
+    "panoid": "JrF9uly6IqSv7_Y4YCs1Gw",
+    "date": "2017-09",
+    "local_xy": [
+      88.5,
+      -3.6
+    ],
+    "yaw": 273.1,
+    "pitch": 8
+  },
+  {
+    "file": "sv_02_east_macarthur_ne.jpg",
+    "label": "east_macarthur_ne",
+    "panoid": "yzkEUBJmB0NJFlVv8VGX5A",
+    "date": "2019-08",
+    "local_xy": [
+      86.3,
+      37.7
+    ],
+    "yaw": 260.0,
+    "pitch": 10
+  },
+  {
+    "file": "sv_03_east_macarthur_se.jpg",
+    "label": "east_macarthur_se",
+    "panoid": "NjnYV4oGo4dWylyeBBs83g",
+    "date": "2017-09",
+    "local_xy": [
+      88.6,
+      -44.4
+    ],
+    "yaw": 285.0,
+    "pitch": 10
+  },
+  {
+    "file": "sv_04_south_state_se.jpg",
+    "label": "south_state_se",
+    "panoid": "_XzfLt3n2oQjq8wRkcwlig",
+    "date": "2025-08",
+    "local_xy": [
+      58.3,
+      -90.4
+    ],
+    "yaw": 317.2,
+    "pitch": 12
+  },
+  {
+    "file": "sv_05_south_state_center.jpg",
+    "label": "south_state_center",
+    "panoid": "uvjPOMxTqFrbOJYSK2cK4g",
+    "date": "2025-08",
+    "local_xy": [
+      -1.9,
+      -90.5
+    ],
+    "yaw": 2.0,
+    "pitch": 12
+  },
+  {
+    "file": "sv_06_south_state_sw.jpg",
+    "label": "south_state_sw",
+    "panoid": "hm1fhVdKHqOlLbXWN5tN8g",
+    "date": "2025-08",
+    "local_xy": [
+      -51.9,
+      -91.1
+    ],
+    "yaw": 38.6,
+    "pitch": 12
+  },
+  {
+    "file": "sv_07_west_service_lot.jpg",
+    "label": "west_service_lot",
+    "panoid": "wCzv0ToZO9upK2ZqQWfanw",
+    "date": "2009-06",
+    "local_xy": [
+      -132.8,
+      67.9
+    ],
+    "yaw": 121.1,
+    "pitch": 8
+  },
+  {
+    "file": "sv_08_west_service_nw.jpg",
+    "label": "west_service_nw",
+    "panoid": "bLKkSvwXnj0A5dAyL3h4aw",
+    "date": "2009-06",
+    "local_xy": [
+      -61.5,
+      68.6
+    ],
+    "yaw": 126.5,
+    "pitch": 12
+  },
+  {
+    "file": "sv_09_north_first_st_nw.jpg",
+    "label": "north_first_st_nw",
+    "panoid": "NL7oE2gTsLFAVvp0512zMA",
+    "date": "2007-09",
+    "local_xy": [
+      -23.4,
+      69.4
+    ],
+    "yaw": 145.0,
+    "pitch": 10
+  },
+  {
+    "file": "sv_10_north_first_st_ne.jpg",
+    "label": "north_first_st_ne",
+    "panoid": "d8N8yHS258L6i55rwxojEQ",
+    "date": "2007-09",
+    "local_xy": [
+      25.8,
+      69.7
+    ],
+    "yaw": 207.8,
+    "pitch": 10
+  }
+]

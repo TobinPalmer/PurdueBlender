@@ -1,0 +1,153 @@
+{
+  "asset_id": "benjamin_harrison_hall",
+  "source_count": 21,
+  "sources": [
+    {
+      "file": "esri_z19_harrison_clean.jpg",
+      "bytes": 252510,
+      "sha256": "8016268def0c2118baf34fa8ed09f9903ab9bed0c50346a89135be1b5c282285",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "note": "Esri World Imagery z19 clean aerial centered on Benjamin Harrison Hall"
+    },
+    {
+      "file": "esri_z19_harrison_gis_overlay.jpg",
+      "bytes": 258142,
+      "sha256": "8680d4ddf2f5e45868d6dc1841e6880c0fca319f5a315c693302b796cdc04fb9",
+      "url": "Esri World Imagery z19 + Purdue GIS FID 85",
+      "note": "Esri z19 aerial with registered 28-vertex Purdue GIS FID 85 footprint overlay"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 2308,
+      "sha256": "42b42bb5aee6aff0c3e29bee2587d753184c038757c3e240aaebf92d21d87563",
+      "url": "Google Street View SingleImageSearch",
+      "note": "Discovered GSV panoramas surrounding Benjamin Harrison Hall (107 MacArthur Dr)"
+    },
+    {
+      "file": "harr_local_polygon.json",
+      "bytes": 1867,
+      "sha256": "3a34acf644c58ba574a94c93660638701466ae99ee5fb8cda836b3764259189a",
+      "url": "derived from purdue_gis_harr_fid85.json",
+      "note": "28-vertex HARR footprint in manifest local meters"
+    },
+    {
+      "file": "ndhm_harrison_heatmap.png",
+      "bytes": 4611,
+      "sha256": "25886f04529df3feb6bdd953bbf95051df9e462718ac3db487bb815171612546",
+      "url": "derived from in2018_29951885_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM heightmap over Harrison Hall w/ GIS FID 85 polygon"
+    },
+    {
+      "file": "ndhm_heights_harrison_2018.json",
+      "bytes": 2255,
+      "sha256": "1f1c5a4f971889a66f49b1ba0da9fde69e08110408af42322d8768091e26d1a2",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM verified per-zone roof heights for Harrison Hall"
+    },
+    {
+      "file": "purdue_gis_harr_fid85.json",
+      "bytes": 16187,
+      "sha256": "80658b616c372dc35741593b2174467ea60b3e15b9289158079aad447f19ed22",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=BLDG_ABBR%3D%27HARR%27",
+      "note": "Purdue official ArcGIS BuildingShapesZip4 polygon for HARR (FID 85, 28 vertices, 107 MacArthur Dr)"
+    },
+    {
+      "file": "purdue_harrison_entrance_and_tower.jpg",
+      "bytes": 257685,
+      "sha256": "3846cf987a8cbc7cb9524558f075ebbbf0d0187df58dcbf3017eae04b82b8070",
+      "url": "Purdue University official archive",
+      "note": "Official Purdue photo showing glazed entrance pavilion, steps, HARRISON HALL brick lettering & blue spandrel bay"
+    },
+    {
+      "file": "purdue_harrison_exterior_hero.jpg",
+      "bytes": 625477,
+      "sha256": "969c3e26c28ae2b9f953cc6247aa826c9b7583d6e6ee9ba5c558c804c0fbfafd",
+      "url": "Purdue University official archive",
+      "note": "Official Purdue Housing hero photo showing breeze-block solar screen, entrance plaza & brick towers"
+    },
+    {
+      "file": "purdue_harrison_facade_window_detail.jpg",
+      "bytes": 263424,
+      "sha256": "d1d63594c881bd61b7773320f2166e843e36e1f6090dc363e700d9cd0c0d2256",
+      "url": "Purdue University official archive",
+      "note": "Close-up architectural photo showing variegated Purdue brick, sky-blue enamel spandrels & 3-tier awning windows"
+    },
+    {
+      "file": "purdue_oep_harr.html",
+      "bytes": 123600,
+      "sha256": "4df31c7c6e18e05d5e6320fd2b353a28019b247dbd1a304c731ebe4fef67b887",
+      "url": "Purdue University official archive",
+      "note": "Purdue OEP HARR building emergency plan confirming 8-story N/S wings & 2-story center section"
+    },
+    {
+      "file": "sv_01_east_macarthur_center.jpg",
+      "bytes": 212212,
+      "sha256": "d64749b67ec6c2a696e472c59f4f4cc72a814871a7a9abb0b2f09949dac5a573",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=JrF9uly6IqSv7_Y4YCs1Gw&yaw=273.1&thumbfov=65",
+      "note": "GSV east_macarthur_center (date=2017-09, local_xy=(88.5,-3.6), yaw=273.1\u00b0, pitch=8\u00b0)"
+    },
+    {
+      "file": "sv_02_east_macarthur_ne.jpg",
+      "bytes": 208411,
+      "sha256": "0386d65452836251b8248929e1f6525d3eb6483019791988e1581da4cd555d62",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=10&panoid=yzkEUBJmB0NJFlVv8VGX5A&yaw=260.0&thumbfov=68",
+      "note": "GSV east_macarthur_ne (date=2019-08, local_xy=(86.3,37.7), yaw=260.0\u00b0, pitch=10\u00b0)"
+    },
+    {
+      "file": "sv_03_east_macarthur_se.jpg",
+      "bytes": 228114,
+      "sha256": "dec8344554a0855fc9133a8836a2c46ae923dd3478ac48e06e75c4ac858402bf",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=10&panoid=NjnYV4oGo4dWylyeBBs83g&yaw=285.0&thumbfov=68",
+      "note": "GSV east_macarthur_se (date=2017-09, local_xy=(88.6,-44.4), yaw=285.0\u00b0, pitch=10\u00b0)"
+    },
+    {
+      "file": "sv_04_south_state_se.jpg",
+      "bytes": 188420,
+      "sha256": "7fc0bb1e7ab7f080bae8205dc47f8a4eba76d31cb5a225ac3b59a8c3d9f34bd0",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=12&panoid=_XzfLt3n2oQjq8wRkcwlig&yaw=317.2&thumbfov=68",
+      "note": "GSV south_state_se (date=2025-08, local_xy=(58.3,-90.4), yaw=317.2\u00b0, pitch=12\u00b0)"
+    },
+    {
+      "file": "sv_05_south_state_center.jpg",
+      "bytes": 204222,
+      "sha256": "bc74178cdde2833750ee1b715ba7b29b156af1eda567e95e3b59d9ddea094310",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=12&panoid=uvjPOMxTqFrbOJYSK2cK4g&yaw=2.0&thumbfov=70",
+      "note": "GSV south_state_center (date=2025-08, local_xy=(-1.9,-90.5), yaw=2.0\u00b0, pitch=12\u00b0)"
+    },
+    {
+      "file": "sv_06_south_state_sw.jpg",
+      "bytes": 187018,
+      "sha256": "ffe41c75047c4f78a47fae0bc762311cd1bc14ab50f85b4b5dc0be4e2b77e59b",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=12&panoid=hm1fhVdKHqOlLbXWN5tN8g&yaw=38.6&thumbfov=68",
+      "note": "GSV south_state_sw (date=2025-08, local_xy=(-51.9,-91.1), yaw=38.6\u00b0, pitch=12\u00b0)"
+    },
+    {
+      "file": "sv_07_west_service_lot.jpg",
+      "bytes": 72173,
+      "sha256": "3d5ec6116b34a8e99c598176ba768199e65a723828e948275585d243a01be87c",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=8&panoid=wCzv0ToZO9upK2ZqQWfanw&yaw=121.1&thumbfov=72",
+      "note": "GSV west_service_lot (date=2009-06, local_xy=(-132.8,67.9), yaw=121.1\u00b0, pitch=8\u00b0)"
+    },
+    {
+      "file": "sv_08_west_service_nw.jpg",
+      "bytes": 81813,
+      "sha256": "20406121727436d985c62ce7f74b1efefd93d697b7704ca3d905c26b849dc722",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=12&panoid=bLKkSvwXnj0A5dAyL3h4aw&yaw=126.5&thumbfov=70",
+      "note": "GSV west_service_nw (date=2009-06, local_xy=(-61.5,68.6), yaw=126.5\u00b0, pitch=12\u00b0)"
+    },
+    {
+      "file": "sv_09_north_first_st_nw.jpg",
+      "bytes": 75916,
+      "sha256": "cf7ba93f468ee4fe964c21a952303f4fa2f1e92028f189ac0619e6cdbc3329ee",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=10&panoid=NL7oE2gTsLFAVvp0512zMA&yaw=145.0&thumbfov=65",
+      "note": "GSV north_first_st_nw (date=2007-09, local_xy=(-23.4,69.4), yaw=145.0\u00b0, pitch=10\u00b0)"
+    },
+    {
+      "file": "sv_10_north_first_st_ne.jpg",
+      "bytes": 76686,
+      "sha256": "fd87958891f2ebbad26e6601b22feb17d1dbf9c78cc462d123ea755b6d1dbe13",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=10&panoid=d8N8yHS258L6i55rwxojEQ&yaw=207.8&thumbfov=65",
+      "note": "GSV north_first_st_ne (date=2007-09, local_xy=(25.8,69.7), yaw=207.8\u00b0, pitch=10\u00b0)"
+    }
+  ]
+}

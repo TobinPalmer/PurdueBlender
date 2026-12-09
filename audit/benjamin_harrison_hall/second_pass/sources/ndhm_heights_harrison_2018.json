@@ -1,0 +1,120 @@
+{
+  "crs": "EPSG:2966",
+  "tiles": [
+    "in2018_29951885_12_ndhm.tif"
+  ],
+  "zones": {
+    "NorthTower_Roof_West": {
+      "n": 49,
+      "p10_m": 20.51,
+      "med_m": 20.67,
+      "p90_m": 20.74,
+      "max_m": 21.52
+    },
+    "NorthTower_Roof_East": {
+      "n": 49,
+      "p10_m": 20.57,
+      "med_m": 25.2,
+      "p90_m": 25.49,
+      "max_m": 25.52
+    },
+    "NorthTower_Penthouse": {
+      "n": 49,
+      "p10_m": 20.63,
+      "med_m": 25.84,
+      "p90_m": 25.99,
+      "max_m": 26.08
+    },
+    "SouthTower_Roof_West": {
+      "n": 49,
+      "p10_m": 20.6,
+      "med_m": 20.64,
+      "p90_m": 20.72,
+      "max_m": 21.55
+    },
+    "SouthTower_Roof_East": {
+      "n": 49,
+      "p10_m": 24.93,
+      "med_m": 25.27,
+      "p90_m": 25.62,
+      "max_m": 25.83
+    },
+    "SouthTower_Penthouse": {
+      "n": 49,
+      "p10_m": 26.0,
+      "med_m": 26.06,
+      "p90_m": 26.25,
+      "max_m": 26.29
+    },
+    "Center_Roof_Main": {
+      "n": 49,
+      "p10_m": 6.35,
+      "med_m": 9.93,
+      "p90_m": 10.02,
+      "max_m": 10.1
+    },
+    "Center_Roof_WestScreen": {
+      "n": 49,
+      "p10_m": 5.22,
+      "med_m": 5.41,
+      "p90_m": 5.63,
+      "max_m": 5.71
+    },
+    "Center_Roof_SW_Wing": {
+      "n": 49,
+      "p10_m": 5.55,
+      "med_m": 5.7,
+      "p90_m": 5.9,
+      "max_m": 6.53
+    },
+    "Center_Roof_MechScreen": {
+      "n": 49,
+      "p10_m": 6.12,
+      "med_m": 6.18,
+      "p90_m": 6.22,
+      "max_m": 6.28
+    },
+    "Center_Roof_NorthNeck": {
+      "n": 49,
+      "p10_m": 0.02,
+      "med_m": 0.22,
+      "p90_m": 0.44,
+      "max_m": 0.85
+    },
+    "Center_Roof_SouthNeck": {
+      "n": 49,
+      "p10_m": 0.52,
+      "med_m": 5.31,
+      "p90_m": 7.8,
+      "max_m": 8.31
+    },
+    "Center_Roof_East": {
+      "n": 49,
+      "p10_m": 6.1,
+      "med_m": 6.15,
+      "p90_m": 6.18,
+      "max_m": 6.22
+    },
+    "West_Entry_Canopy": {
+      "n": 49,
+      "p10_m": 0.02,
+      "med_m": 3.92,
+      "p90_m": 5.89,
+      "max_m": 6.16
+    },
+    "Grade_West_Plaza": {
+      "n": 49,
+      "p10_m": 0.01,
+      "med_m": 0.02,
+      "p90_m": 0.04,
+      "max_m": 0.05
+    },
+    "Grade_East_Lawn": {
+      "n": 49,
+      "p10_m": 0.0,
+      "med_m": 0.02,
+      "p90_m": 0.03,
+      "max_m": 0.04
+    }
+  }
+}
