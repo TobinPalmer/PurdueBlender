@@ -1,0 +1,734 @@
+{
+  "asset_id": "massing_campus_edge_343e3d8",
+  "blend_path": "modular/buildings/massing_campus_edge_343e3d8.blend",
+  "asset_sha256": "a2d4a7a9274f7a28e9be9b75812bcde47c2d89fb14ea1d7201febffcf947fdad",
+  "collections": [
+    "Asset_massing_campus_edge_343e3d8"
+  ],
+  "asset_collection_present": true,
+  "stray_objects": [],
+  "counts": {
+    "total_objects": 238,
+    "meshes": 60,
+    "lights": 177,
+    "cameras": 0,
+    "empties": 1,
+    "total_verts": 307766,
+    "total_faces": 233170
+  },
+  "bounds": {
+    "min": [
+      387.9269,
+      -582.5895,
+      -0.22
+    ],
+    "max": [
+      434.7112,
+      -485.5365,
+      38.8
+    ],
+    "size": [
+      46.7843,
+      97.0529,
+      39.02
+    ]
+  },
+  "lights_audit": {
+    "total": 177,
+    "bad_visibility_count": 0,
+    "bad_lights": [],
+    "by_floor_band": {
+      "L10": 11,
+      "L11": 29,
+      "L1_0_3.8": 14,
+      "L2_3.8_6.9": 11,
+      "L3_6.9_10.0": 11,
+      "L4_10.0_13.5": 27,
+      "L5": 29,
+      "L6": 11,
+      "L7": 11,
+      "L8": 12,
+      "L9": 11
+    }
+  },
+  "floor_interior_face_counts": {
+    "L4_int": 12513,
+    "L5_int": 12166,
+    "L10_int": 9118,
+    "L1_int": 3625,
+    "L2_int": 7883,
+    "L3_int": 4972
+  },
+  "images": {
+    "packed_count": 9,
+    "unpacked_count": 0,
+    "packed": [
+      {
+        "name": "tex_ce_art_geo.png",
+        "size": [
+          512,
+          640
+        ]
+      },
+      {
+        "name": "tex_ce_art_purdue.png",
+        "size": [
+          640,
+          480
+        ]
+      },
+      {
+        "name": "tex_ce_badge_se.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "tex_ce_lobby_brand.png",
+        "size": [
+          1024,
+          384
+        ]
+      },
+      {
+        "name": "tex_ce_pool_rules.png",
+        "size": [
+          768,
+          512
+        ]
+      },
+      {
+        "name": "tex_ce_rug_geo.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "tex_ce_sign_fascia.png",
+        "size": [
+          1024,
+          256
+        ]
+      },
+      {
+        "name": "tex_ce_tv_sports.png",
+        "size": [
+          1024,
+          576
+        ]
+      },
+      {
+        "name": "tex_ce_whiteboard.png",
+        "size": [
+          1024,
+          576
+        ]
+      }
+    ],
+    "unpacked": []
+  },
+  "external_libraries": [],
+  "external_fonts": [],
+  "glass_materials": {
+    "CE_Glass_Clear": {
+      "has_bsdf_glass": false,
+      "has_transparent": true,
+      "has_glossy": true,
+      "has_principled": false,
+      "node_types": [
+        "BSDF_GLOSSY",
+        "BSDF_TRANSPARENT",
+        "LAYER_WEIGHT",
+        "MATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL"
+      ]
+    },
+    "CE_Glass_Ext": {
+      "has_bsdf_glass": false,
+      "has_transparent": true,
+      "has_glossy": true,
+      "has_principled": false,
+      "node_types": [
+        "BSDF_GLOSSY",
+        "BSDF_TRANSPARENT",
+        "LAYER_WEIGHT",
+        "MATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL"
+      ]
+    },
+    "CE_Glass_PoolEdge": {
+      "has_bsdf_glass": false,
+      "has_transparent": true,
+      "has_glossy": true,
+      "has_principled": false,
+      "node_types": [
+        "BSDF_GLOSSY",
+        "BSDF_TRANSPARENT",
+        "LAYER_WEIGHT",
+        "MATH",
+        "MIX_SHADER",
+        "OUTPUT_MATERIAL"
+      ]
+    },
+    "CE_Pool_Water": {
+      "has_bsdf_glass": false,
+      "has_transparent": false,
+      "has_glossy": false,
+      "has_principled": true,
+      "node_types": [
+        "BSDF_PRINCIPLED",
+        "BUMP",
+        "MIX",
+        "OUTPUT_MATERIAL",
+        "TEX_COORD",
+        "TEX_NOISE"
+      ]
+    }
+  },
+  "sat_coplanar_6mm_004m2": {
+    "polygons_checked": 220210,
+    "diff_mat_count": 4,
+    "same_mat_count": 4,
+    "diff_mat_top20": [
+      {
+        "obj_a": "CE_Ext_Podium",
+        "mat_a": "CE_Metal_Vert_Podium",
+        "obj_b": "CE_Pool_Rails",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.005,
+        "area_m2": 0.048,
+        "center": [
+          393.96,
+          -516.37,
+          9.545
+        ]
+      },
+      {
+        "obj_a": "CE_Ext_Podium",
+        "mat_a": "CE_Metal_Vert_Podium",
+        "obj_b": "CE_Pool_Rails",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.02,
+        "area_m2": 0.048,
+        "center": [
+          394.18,
+          -516.367,
+          9.545
+        ]
+      },
+      {
+        "obj_a": "CE_Ext_Podium",
+        "mat_a": "CE_Metal_Vert_Podium",
+        "obj_b": "CE_Pool_Rails",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.026,
+        "area_m2": 0.048,
+        "center": [
+          394.105,
+          -530.599,
+          9.545
+        ]
+      },
+      {
+        "obj_a": "CE_Ext_Podium",
+        "mat_a": "CE_Metal_Vert_Podium",
+        "obj_b": "CE_Pool_Rails",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.026,
+        "area_m2": 0.048,
+        "center": [
+          394.325,
+          -530.597,
+          9.545
+        ]
+      }
+    ],
+    "same_mat_top20": [
+      {
+        "obj_a": "CE_Soc_Pergola",
+        "mat_a": "CE_Frame_BlackAlum",
+        "obj_b": "CE_Soc_Pergola",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.031,
+        "area_m2": 0.0108,
+        "center": [
+          412.653,
+          -548.996,
+          11.7
+        ]
+      },
+      {
+        "obj_a": "CE_Soc_Pergola",
+        "mat_a": "CE_Frame_BlackAlum",
+        "obj_b": "CE_Soc_Pergola",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.001,
+        "area_m2": 0.0108,
+        "center": [
+          402.997,
+          -559.245,
+          11.7
+        ]
+      },
+      {
+        "obj_a": "CE_Soc_Pergola",
+        "mat_a": "CE_Frame_BlackAlum",
+        "obj_b": "CE_Soc_Pergola",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.0,
+        "area_m2": 0.0108,
+        "center": [
+          402.894,
+          -549.096,
+          11.7
+        ]
+      },
+      {
+        "obj_a": "CE_Soc_Pergola",
+        "mat_a": "CE_Frame_BlackAlum",
+        "obj_b": "CE_Soc_Pergola",
+        "mat_b": "CE_Frame_BlackAlum",
+        "dist_mm": 0.0,
+        "area_m2": 0.0108,
+        "center": [
+          412.756,
+          -559.146,
+          11.7
+        ]
+      }
+    ],
+    "elapsed_sec": 9.64
+  },
+  "glazing_raycast_45cm": {
+    "panes_checked": 5818,
+    "blocked_count": 0,
+    "blocked_top20": [],
+    "elapsed_sec": 2.57
+  },
+  "mesh_objects": [
+    {
+      "name": "CE_Balconies",
+      "verts": 6688,
+      "faces": 5016,
+      "zmin": 9.81,
+      "zmax": 33.54
+    },
+    {
+      "name": "CE_Brick_Beams",
+      "verts": 40,
+      "faces": 30,
+      "zmin": 9.05,
+      "zmax": 10.04
+    },
+    {
+      "name": "CE_Canopies",
+      "verts": 64,
+      "faces": 48,
+      "zmin": 3.05,
+      "zmax": 3.34
+    },
+    {
+      "name": "CE_Columns",
+      "verts": 104,
+      "faces": 60,
+      "zmin": 0.0,
+      "zmax": 9.03
+    },
+    {
+      "name": "CE_Elevators",
+      "verts": 800,
+      "faces": 600,
+      "zmin": 0.04,
+      "zmax": 35.38
+    },
+    {
+      "name": "CE_Ext_Courtyards",
+      "verts": 10912,
+      "faces": 8184,
+      "zmin": 10.05,
+      "zmax": 36.45
+    },
+    {
+      "name": "CE_Ext_Podium",
+      "verts": 6232,
+      "faces": 4674,
+      "zmin": 0.0,
+      "zmax": 10.04
+    },
+    {
+      "name": "CE_Ext_TowerE",
+      "verts": 7304,
+      "faces": 5478,
+      "zmin": 10.05,
+      "zmax": 36.45
+    },
+    {
+      "name": "CE_Ext_TowerN",
+      "verts": 6680,
+      "faces": 5010,
+      "zmin": 10.05,
+      "zmax": 36.45
+    },
+    {
+      "name": "CE_Ext_TowerS",
+      "verts": 8016,
+      "faces": 6012,
+      "zmin": 10.05,
+      "zmax": 36.45
+    },
+    {
+      "name": "CE_Ext_TowerW",
+      "verts": 10184,
+      "faces": 7638,
+      "zmin": 10.05,
+      "zmax": 36.45
+    },
+    {
+      "name": "CE_Int_L1",
+      "verts": 3304,
+      "faces": 2354,
+      "zmin": 0.0,
+      "zmax": 3.29
+    },
+    {
+      "name": "CE_Int_L10",
+      "verts": 9128,
+      "faces": 6626,
+      "zmin": 29.3,
+      "zmax": 32.24
+    },
+    {
+      "name": "CE_Int_L11",
+      "verts": 17232,
+      "faces": 12268,
+      "zmin": 32.45,
+      "zmax": 35.38
+    },
+    {
+      "name": "CE_Int_L2",
+      "verts": 8248,
+      "faces": 5990,
+      "zmin": 3.5,
+      "zmax": 6.14
+    },
+    {
+      "name": "CE_Int_L3",
+      "verts": 8248,
+      "faces": 5990,
+      "zmin": 6.35,
+      "zmax": 9.84
+    },
+    {
+      "name": "CE_Int_L4",
+      "verts": 13952,
+      "faces": 9947,
+      "zmin": 10.05,
+      "zmax": 13.34
+    },
+    {
+      "name": "CE_Int_L4_Clubhouse",
+      "verts": 4448,
+      "faces": 2979,
+      "zmin": 10.05,
+      "zmax": 13.34
+    },
+    {
+      "name": "CE_Int_L5",
+      "verts": 17232,
+      "faces": 12268,
+      "zmin": 13.55,
+      "zmax": 16.49
+    },
+    {
+      "name": "CE_Int_L6",
+      "verts": 9128,
+      "faces": 6626,
+      "zmin": 16.7,
+      "zmax": 19.64
+    },
+    {
+      "name": "CE_Int_L7",
+      "verts": 9128,
+      "faces": 6626,
+      "zmin": 19.85,
+      "zmax": 22.79
+    },
+    {
+      "name": "CE_Int_L8",
+      "verts": 17232,
+      "faces": 12268,
+      "zmin": 23.0,
+      "zmax": 25.94
+    },
+    {
+      "name": "CE_Int_L9",
+      "verts": 9128,
+      "faces": 6626,
+      "zmin": 26.15,
+      "zmax": 29.09
+    },
+    {
+      "name": "CE_Int_WallShell",
+      "verts": 47368,
+      "faces": 35526,
+      "zmin": 0.0,
+      "zmax": 35.37
+    },
+    {
+      "name": "CE_Pool_Deck",
+      "verts": 128,
+      "faces": 80,
+      "zmin": 10.03,
+      "zmax": 10.98
+    },
+    {
+      "name": "CE_Pool_GlassWall",
+      "verts": 16,
+      "faces": 12,
+      "zmin": 9.24,
+      "zmax": 11.2
+    },
+    {
+      "name": "CE_Pool_HotTub",
+      "verts": 24,
+      "faces": 18,
+      "zmin": 9.99,
+      "zmax": 10.63
+    },
+    {
+      "name": "CE_Pool_Lamps",
+      "verts": 132,
+      "faces": 78,
+      "zmin": 10.1,
+      "zmax": 13.27
+    },
+    {
+      "name": "CE_Pool_Loungers",
+      "verts": 576,
+      "faces": 432,
+      "zmin": 10.1,
+      "zmax": 10.97
+    },
+    {
+      "name": "CE_Pool_Rails",
+      "verts": 176,
+      "faces": 120,
+      "zmin": 9.24,
+      "zmax": 11.27
+    },
+    {
+      "name": "CE_Pool_Rules",
+      "verts": 12,
+      "faces": 7,
+      "zmin": 11.4,
+      "zmax": 12.7
+    },
+    {
+      "name": "CE_Pool_Screen",
+      "verts": 128,
+      "faces": 92,
+      "zmin": 10.2,
+      "zmax": 12.07
+    },
+    {
+      "name": "CE_Pool_Steps",
+      "verts": 24,
+      "faces": 18,
+      "zmin": 9.26,
+      "zmax": 9.8
+    },
+    {
+      "name": "CE_Pool_Water",
+      "verts": 8,
+      "faces": 6,
+      "zmin": 9.24,
+      "zmax": 9.98
+    },
+    {
+      "name": "CE_Roof_Coping",
+      "verts": 96,
+      "faces": 72,
+      "zmin": 36.46,
+      "zmax": 36.56
+    },
+    {
+      "name": "CE_Roof_Deck",
+      "verts": 56,
+      "faces": 42,
+      "zmin": 35.38,
+      "zmax": 35.6
+    },
+    {
+      "name": "CE_Roof_HVAC",
+      "verts": 1408,
+      "faces": 1056,
+      "zmin": 35.62,
+      "zmax": 36.6
+    },
+    {
+      "name": "CE_Roof_Penthouses",
+      "verts": 32,
+      "faces": 24,
+      "zmin": 35.61,
+      "zmax": 38.8
+    },
+    {
+      "name": "CE_Signage",
+      "verts": 48,
+      "faces": 28,
+      "zmin": 9.18,
+      "zmax": 36.15
+    },
+    {
+      "name": "CE_Site_Apron",
+      "verts": 24,
+      "faces": 18,
+      "zmin": -0.14,
+      "zmax": 0.0
+    },
+    {
+      "name": "CE_Site_Bikes",
+      "verts": 200,
+      "faces": 130,
+      "zmin": 0.0,
+      "zmax": 0.78
+    },
+    {
+      "name": "CE_Site_Planters",
+      "verts": 176,
+      "faces": 132,
+      "zmin": 0.0,
+      "zmax": 0.69
+    },
+    {
+      "name": "CE_Site_Shrubs",
+      "verts": 2898,
+      "faces": 5520,
+      "zmin": 0.49,
+      "zmax": 1.09
+    },
+    {
+      "name": "CE_Site_Trees",
+      "verts": 3568,
+      "faces": 6096,
+      "zmin": 0.01,
+      "zmax": 3.63
+    },
+    {
+      "name": "CE_Slabs_Podium",
+      "verts": 72,
+      "faces": 54,
+      "zmin": -0.22,
+      "zmax": 6.33
+    },
+    {
+      "name": "CE_Slabs_Tower",
+      "verts": 392,
+      "faces": 294,
+      "zmin": 13.35,
+      "zmax": 32.43
+    },
+    {
+      "name": "CE_Soc_BBQ",
+      "verts": 344,
+      "faces": 238,
+      "zmin": 10.1,
+      "zmax": 11.53
+    },
+    {
+      "name": "CE_Soc_Deck",
+      "verts": 16,
+      "faces": 12,
+      "zmin": 10.03,
+      "zmax": 10.1
+    },
+    {
+      "name": "CE_Soc_FirePit",
+      "verts": 16,
+      "faces": 12,
+      "zmin": 10.1,
+      "zmax": 10.81
+    },
+    {
+      "name": "CE_Soc_Furn",
+      "verts": 288,
+      "faces": 216,
+      "zmin": 10.1,
+      "zmax": 11.01
+    },
+    {
+      "name": "CE_Soc_Pergola",
+      "verts": 552,
+      "faces": 358,
+      "zmin": 10.1,
+      "zmax": 13.37
+    },
+    {
+      "name": "CE_Soc_PingPong",
+      "verts": 56,
+      "faces": 42,
+      "zmin": 10.1,
+      "zmax": 11.0
+    },
+    {
+      "name": "CE_Soc_Rails",
+      "verts": 112,
+      "faces": 84,
+      "zmin": 10.1,
+      "zmax": 11.26
+    },
+    {
+      "name": "CE_Soc_Screen",
+      "verts": 140,
+      "faces": 99,
+      "zmin": 10.2,
+      "zmax": 12.07
+    },
+    {
+      "name": "CE_Soffits_Gold",
+      "verts": 40,
+      "faces": 30,
+      "zmin": 9.04,
+      "zmax": 9.09
+    },
+    {
+      "name": "CE_Stair_S_North",
+      "verts": 4216,
+      "faces": 3162,
+      "zmin": -0.22,
+      "zmax": 35.38
+    },
+    {
+      "name": "CE_Stair_S_South",
+      "verts": 4216,
+      "faces": 3162,
+      "zmin": -0.22,
+      "zmax": 35.38
+    },
+    {
+      "name": "CE_Transfer_Deck",
+      "verts": 40,
+      "faces": 30,
+      "zmin": 9.06,
+      "zmax": 10.03
+    },
+    {
+      "name": "CE_Win_Podium",
+      "verts": 7040,
+      "faces": 5280,
+      "zmin": 0.16,
+      "zmax": 8.74
+    },
+    {
+      "name": "CE_Win_Tower",
+      "verts": 49696,
+      "faces": 37272,
+      "zmin": 10.14,
+      "zmax": 35.19
+    }
+  ]
+}

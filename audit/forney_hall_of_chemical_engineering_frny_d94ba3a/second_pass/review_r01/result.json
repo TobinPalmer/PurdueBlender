@@ -1,0 +1,619 @@
+{
+  "building_id": "forney_hall_of_chemical_engineering_frny_d94ba3a",
+  "revision": "r01",
+  "asset_path": "modular/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+  "asset_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "expected_sha256": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "sha_at_review_start": "d801bd3b394179c42bb2bf9d4d9089e8016094c3388b505f5c098acad33de32e",
+  "reviewer": "Independent second-pass visual review agent (modular/AGENTS.md), fresh primary reviewer",
+  "reviewed_at": "2026-12-07T12:56:59Z",
+  "evaluated_at": "2026-12-07T12:56:59Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.549999999999999,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "max": 3.0,
+      "awarded": 2.55,
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Supported-points reduction: no photographs of the 2004 addition faces (NE side incl. 1-storey arc, NW face incl. loading box), the SE-wing NE end, the head-block NE face or the atrium faces (~45% of the perimeter). Window counts there (model: SE-wing NE end 5/floor; head-block NW 5/floor, only 2 bays seen in P02; addition NE side 6/7/7/7; addition NW face 6/6/8/8) cannot be verified.",
+          "evidence": "viewpoint_coverage.json; reference_index.json (no image covers these faces); A246/A428/Commons C01-C10 rejected",
+          "view": "elev_NE, elev_NW, c_add_east, c_add_north, c_nw_end"
+        },
+        {
+          "points": 0.1,
+          "reason": "Envelope void on the addition NW face beside the loading box: x' 50.4-53.45, z 0-3.4 has neither wall, door nor glazing; the interior (purple wainscot corridor, ceiling light) is seen straight through it and rays travel to y' 16.8-55.8.",
+          "evidence": "No reference shows an open void here; any service entrance would have a door/wall (D07 shows a closed building edge).",
+          "view": "elev_NW (crops/elevNW_add.jpg), c_add_north, extra/rays.json NW_face(-y)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Slab edges exposed in the envelope: grey concrete bar seen through a hole in the spandrel panel of SW bay 17 (y' 63.25-64.65, z ~7.6) and grey slab-edge bars with see-through slits at z ~7.6 on the addition NW end piers (x' 50.5-55.05 and ~17.1-19.8).",
+          "evidence": "P02/D04 show continuous brick at the W-end bay; slab edges are never exposed in references.",
+          "view": "elev_SW, m_P02, elev_NW"
+        },
+        {
+          "points": 0.05,
+          "reason": "Sash subdivision simplified: F01 shows a short upper transom row over taller lower lites (2 wide); the model uses near-equal 2x3 / 2x2 grids. Window heights run ~5-8% taller than F01 at the same bay (ruler crop).",
+          "evidence": "F01 ruler crops grids/r_f3.jpg, grids/r_g.jpg",
+          "view": "m_F01, g_sw_f1, c_sw_bays"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 1.95,
+      "deductions": [
+        {
+          "points": 0.2,
+          "reason": "F1-F2 spandrel panels (about 40 bays on SW, SE and head-block faces) use a bold diamond lattice ('diaper') of dark brick. F01 at 5x shows a framed rectangular decorative-bond (basket-weave/header) panel in the same brick colour; P02 shows the panels as barely visible. Wrong motif on a repeated defining detail.",
+          "evidence": "F01 crop 590,240-700,340 (grids/g_spandrel.jpg); P02 crop 280,170-760,480; cmp_F01_S_corner.jpg",
+          "view": "m_F01, m_P02, c_sw_bays, g_sw_dist"
+        },
+        {
+          "points": 0.15,
+          "reason": "Course lines simplified: above F2 the model has one thick limestone band plus individual F3 sills, whereas F01 shows a continuous F3 sill course, then two thin limestone strips with a brick dentil course between them; at the base F01 shows the G windows sitting directly on a continuous ~0.6 m limestone water table, while the model gives individual sills with brick below and a lower base course.",
+          "evidence": "F01 ruler crops grids/r_f3.jpg and grids/r_g.jpg (same bay, same camera)",
+          "view": "m_F01, c_s_corner, c_cornice_w"
+        },
+        {
+          "points": 0.15,
+          "reason": "SE entrance (bay 8) simplified: F02 shows a scrolled/broken pediment with a carved cartouche over limestone pilasters, a glazed door, and stone stair cheek walls carrying three cross-hatched domed finials; the model has a stepped block with two balls, a solid brown door and plain pipe railings with no cheek walls or domes.",
+          "evidence": "F02 / D03 (cmp_SE_entrance.jpg)",
+          "view": "c_se_entrance, m_F02"
+        },
+        {
+          "points": 0.05,
+          "reason": "Extra downspout on the SE face right at the S corner; F01 shows no pipe there (the only pipe near the corner is on the SW face, which the model also has).",
+          "evidence": "F01 (cmp_F01_S_corner.jpg)",
+          "view": "m_F01, c_s_corner"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.85,
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Rooftop plant layout: P02 shows a cluster of 3-4 thin stacks of varied height near the pavilion and the dark penthouse above the SW-wing ridge at bays 4-6 from the W end; D07 shows many more units/fans on the SE-wing inner deck and the addition roofs. The model has a few large boxes, twin stacks elsewhere and an almost empty SE-wing deck.",
+          "evidence": "P02 (crops/p02_roof.jpg), D07 (cmp_roof_D07.jpg)",
+          "view": "m_P02, roofplan, c_aerial_ne, c_aerial_s"
+        },
+        {
+          "points": 0.05,
+          "reason": "Supported-points reduction: addition-face articulation (setbacks, band levels, loading box, arc) is known only from aerial/LiDAR plan and heights.",
+          "evidence": "D07, D08, GIS12 only",
+          "view": "c_add_east, c_add_north, c_aerial_ne"
+        }
+      ]
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "awarded": 1.25,
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Spandrel lattice is built in a much darker brick, producing a high-contrast pattern on every bay; references show the panels in the field-brick colour.",
+          "evidence": "F01, P02 (grids/g_spandrel.jpg)",
+          "view": "m_F01, m_P02, c_s_corner"
+        },
+        {
+          "points": 0.05,
+          "reason": "Main penthouse reads light grey with a dark louvre band; P02 shows it dark grey/black.",
+          "evidence": "P02 (crops/p02_roof.jpg)",
+          "view": "m_P02, c_aerial_s"
+        },
+        {
+          "points": 0.05,
+          "reason": "Through-glass appearance: bright emissive ceiling panels (FRNY2_ceiling_light) make every window read as lit in daylight; F01/P02 show dark glazing with sky reflection.",
+          "evidence": "F01, P02",
+          "view": "g_sw_dist, c_sw_portal, m_F01, m_P02"
+        },
+        {
+          "points": 0.05,
+          "reason": "Field brick is a uniform red with light, regular mortar; F01 shows a darker, varied brick with many dark (flashed) headers.",
+          "evidence": "F01 ruler crop grids/r_f3.jpg",
+          "view": "g_sw_f1, g_se_f1, c_sw_bays"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.95,
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Parapet coping on the addition NE and NW faces renders mottled (coincident faces / z-fighting), which changes between views.",
+          "evidence": "Rendering artefact; no reference shows a mottled coping",
+          "view": "elev_NE, elev_NW (crops/elevNW_add.jpg)"
+        }
+      ]
+    }
+  },
+  "evidence": [
+    "References (audit/<id>/second_pass/sources/): F01 Purdue events photo (S corner, SW + SE), P02 Purdue Libraries CAMPUSDB #253 (SW from W, head-block NW, rooftop), F02 Wikimedia Commons 2021 CC BY-SA 4.0 (SE entrance), A425 / A427 Purdue e-Archives historic, P01 1939 aerial-oblique, D01-D08 derivatives (D07 Esri roof aerial + GIS, D08 USGS 2017 LiDAR bands), I01-I03 interior photos",
+    "Reviewer checks: own camera solves (cache cams_solved.json), BVH ray analysis of glazing (cache extra/rays.json), same-bay ruler crops (evidence_courses_F3_ruler.jpg, evidence_courses_G_ruler.jpg), spandrel 5x crop (evidence_spandrel_F01_vs_model.jpg), NW void crops (evidence_NW_void.jpg), Commons C01-C10 inspected and rejected",
+    "Comparison sheets (review_r01/): cmp_F01_S_corner, cmp_P02_SW_from_W, cmp_F02_SE_fountain, cmp_A425_SW_historic, cmp_A427_SE_historic, cmp_P01_aerial_1939, cmp_roof_D07, cmp_SW_portal, cmp_SE_entrance, cmp_int_I01_atrium, cmp_int_I02_corridor, cmp_int_I03_display",
+    "Contact sheets (review_r01/): contact_exterior_reviewer.jpg, contact_cutaways_reviewer.jpg, contact_interior_reviewer.jpg",
+    "Reopen: cache review_r01/fresh_open_check.json (reviewer's own fresh open of copy_r01.blend)",
+    "Dossier: research/second_pass/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/ (README, interior_layout, coverage_matrix, discrepancy_checklist, viewpoint_log); manifest bounds from modular/manifest.json",
+    "Coverage: review_r01/viewpoint_coverage.json"
+  ],
+  "reviewed_views": [
+    "m_F01",
+    "m_P02",
+    "m_F02",
+    "m_A425",
+    "m_A427",
+    "m_P01",
+    "elev_SW",
+    "elev_SE",
+    "elev_NE",
+    "elev_NW",
+    "roofplan",
+    "c_sw_portal",
+    "c_se_entrance",
+    "c_s_corner",
+    "c_sw_bays",
+    "c_cornice_w",
+    "c_nw_end",
+    "c_add_east",
+    "c_add_north",
+    "c_aerial_ne",
+    "c_aerial_s",
+    "g_sw_f1",
+    "g_se_f1",
+    "g_sw_dist",
+    "cut_y45",
+    "cut_x21",
+    "cut_x8_inSW",
+    "cut_y8_inSE",
+    "plan_G",
+    "plan_F1",
+    "plan_F2",
+    "plan_F3",
+    "i_atrium",
+    "i_atrium_up",
+    "i_auditorium",
+    "i_unitops",
+    "i_lobby_display",
+    "i_corridor_sw",
+    "i_room_sw"
+  ],
+  "window_counts": [
+    {
+      "face": "SW (main, 1939), 17 bays",
+      "floor": "G",
+      "reference": "17 bays = 16 windows + central portal",
+      "model": "16 + portal",
+      "source": "F01, A425, P01, P02",
+      "match": true
+    },
+    {
+      "face": "SW",
+      "floor": "F1",
+      "reference": "16 + arched window over portal",
+      "model": "16 + arch",
+      "source": "F01, A425",
+      "match": true
+    },
+    {
+      "face": "SW",
+      "floor": "F2",
+      "reference": "16 + roundel over portal",
+      "model": "16 + roundel",
+      "source": "F01, A425",
+      "match": true
+    },
+    {
+      "face": "SW",
+      "floor": "F3",
+      "reference": "17",
+      "model": "17",
+      "source": "F01, A425, P02",
+      "match": true
+    },
+    {
+      "face": "SE (1939), 15 bays",
+      "floor": "G",
+      "reference": "14 + bay-8 entrance",
+      "model": "14 + door",
+      "source": "A427/D05, P01, F02",
+      "match": true
+    },
+    {
+      "face": "SE",
+      "floor": "F1",
+      "reference": "14 + glass-block stair window (bay 8)",
+      "model": "14 + glass block",
+      "source": "F02/D03, A427",
+      "match": true
+    },
+    {
+      "face": "SE",
+      "floor": "F2",
+      "reference": "14 + bay 8 (type not clearly legible)",
+      "model": "14 + glass block",
+      "source": "A427/D05, F02 (partly occluded)",
+      "match": "count yes; bay-8 type unverified"
+    },
+    {
+      "face": "SE",
+      "floor": "F3",
+      "reference": "15",
+      "model": "15",
+      "source": "A427/D05, P01",
+      "match": true
+    },
+    {
+      "face": "Head-block NW face (y'=67.3)",
+      "floor": "G-F3",
+      "reference": "2 bays visible (partial)",
+      "model": "5 per floor",
+      "source": "P02",
+      "match": "partial (2 of 5 seen)"
+    },
+    {
+      "face": "SE-wing NE end (x'=56.95)",
+      "floor": "G-F3",
+      "reference": "no photo",
+      "model": "5 per floor",
+      "source": "none",
+      "match": "unverified"
+    },
+    {
+      "face": "2004 addition NE side incl. 1-storey arc",
+      "floor": "G/F1/F2/F3",
+      "reference": "no photo",
+      "model": "6 / 7 / 7 / 7 plus arc glazing",
+      "source": "D07/D08 massing only",
+      "match": "unverified"
+    },
+    {
+      "face": "2004 addition NW face incl. loading box",
+      "floor": "G/F1/F2/F3",
+      "reference": "no photo",
+      "model": "6 / 6 / 8 / 8 (+1), plus a void at G beside the loading box",
+      "source": "D07/D08 massing only",
+      "match": "unverified"
+    },
+    {
+      "face": "Atrium / courtyard faces",
+      "floor": "all",
+      "reference": "no photo",
+      "model": "1939 windows on the old wall; addition curtain wall",
+      "source": "none",
+      "match": "unverified"
+    }
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "F1-F2 spandrel panels (SW, SE, head block; ~40 bays)",
+      "problem": "Bold dark-brick diamond lattice; F01 at 5x shows a framed rectangular decorative-bond (basket-weave/header) panel in the field-brick colour, barely visible in P02",
+      "required_correction": "Replace the lattice with a framed rectangular decorative-bond panel in field-brick colour, low contrast as in F01/P02",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Course lines (SW/SE)",
+      "problem": "One thick band plus individual F3 sills; individual G sills over brick and a lower base course",
+      "required_correction": "Model a continuous F3 sill course, then two thin limestone strips with a brick dentil course between; seat the G windows directly on a continuous ~0.6 m limestone water table and drop the individual G sills",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "SE entrance, bay 8",
+      "problem": "Stepped block with two balls, solid door, pipe rails",
+      "required_correction": "Scrolled/broken pediment with carved cartouche over limestone pilasters; glazed door; stone stair cheek walls with three cross-hatched domed finials (F02/D03)",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "2004 addition NW face, beside the loading box",
+      "problem": "Envelope void x' 50.4-53.45, z 0-3.4; interior corridor visible through it",
+      "required_correction": "Close it with brick wall, or with a service door and frame matching the addition",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Slab edges in the envelope",
+      "problem": "Hole in SW bay-17 spandrel shows the slab edge (z ~7.6); see-through slits on addition NW piers",
+      "required_correction": "Fill the spandrel hole and close the pier slits so the brick is continuous",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Sash pattern and window heights",
+      "problem": "Near-equal 2x3 / 2x2 grids; windows ~5-8% taller than F01 at the same bay",
+      "required_correction": "Short upper transom row over taller lower lites, two wide (F01); trim heights ~5% to the F01 ruler",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Rooftop plant",
+      "problem": "Few large boxes and twin stacks; SE-wing inner deck nearly empty",
+      "required_correction": "Add P02's cluster of 3-4 thin stacks of varied height near the pavilion; populate the SE-wing deck and addition roofs with the units and fans visible in D07",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Glazing in daylight",
+      "problem": "Bright emissive ceiling panels make every window read lit",
+      "required_correction": "Lower panel brightness as seen through glass, or adjust glass reflectance, so windows read dark with sky reflection as in F01/P02 while interiors stay lit",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Main penthouse",
+      "problem": "Light grey with dark louvre band",
+      "required_correction": "Dark grey/black cladding as in P02",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "Field brick",
+      "problem": "Uniform red, light regular mortar",
+      "required_correction": "Darker, varied brick with flashed (dark) headers and a darker mortar per F01",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "SE face at S corner",
+      "problem": "Extra downspout not in F01",
+      "required_correction": "Remove it (keep the SW-face pipe)",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "Addition NE/NW parapet coping",
+      "problem": "Mottled z-fighting",
+      "required_correction": "Remove coincident coping faces",
+      "priority": "low"
+    },
+    {
+      "facade_or_feature": "Reference coverage of rear and addition faces",
+      "problem": "No photos of ~45% of the perimeter; 0.30 of supported points withheld",
+      "required_correction": "Find and record photos of the addition NE/NW faces, SE-wing NE end and head-block NW/NE faces (allowed sources only) and verify window counts there",
+      "priority": "medium"
+    }
+  ],
+  "uncertainties": [
+    "The 2004 addition faces, SE-wing NE end, head-block NW/NE faces and atrium faces are unphotographed. Their window counts and articulation are unverified and treated as supported-points reductions, not as errors.",
+    "SE bay 8 at F2: the glass-block type is not clearly legible in F02/A427.",
+    "Camera fits for m_F02 and m_A425 are approximate (focal length unknown; historic lens). Comparisons rely on bay rhythm and features, not pixel overlay.",
+    "The basement omission follows from a renderer constraint (sp_render ground at the lowest point). Whether the brief owner waives it is outside this review.",
+    "Interior plans do not exist; every interior position is the modeler's labelled estimate (interior_layout.md).",
+    "Official sp_render set: queued at 11:38Z, it never got one of the five shared Blender slots and was cancelled at 12:55Z. Scoring rests on the reviewer's own 39 views of the copy (Cycles CPU), which cover every face, the obliques, the roof and the interiors. The modeler's r01 contact_official.jpg (same SHA) was viewed as secondary context and agrees with them."
+  ],
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "File, collection Asset_<id>, scene Building_<id> and AssetRoot match the assignment; SHA at start equals expected d801...e32e. The geometry is Forney's 1939 L (17-bay SW, 15-bay SE, portal/arch/roundel pavilion, hip roofs) plus the 2004 addition on the GIS485/GIS12 outline with LiDAR heights (eave 15.9, ridge 18.6, mech 26.5)."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "Street faces (SW, SE, S corner), entrances and roofs are covered by F01, P02, F02, A425, A427, P01 and D07/D08. Gaps on rear/addition faces are documented in viewpoint_coverage.json and reduce supported points (windows -0.25, proportions -0.05)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Under AGENTS.md line 66 ('a known wrong window pattern, missing defining arch, or other material exterior mismatch must be corrected'), three discrepancies are unresolved. (1) The diamond-lattice spandrel motif on ~40 bays contradicts F01's decorative-bond panels (evidence_spandrel_F01_vs_model.jpg). (2) The SE entrance surround and stair (pediment, cartouche, domed finials) are missing against F02 (cmp_SE_entrance.jpg). (3) An open envelope void on the addition NW face (evidence_NW_void.jpg)."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Reviewer's own fresh open of cache copy_r01.blend (fresh_open_check.json, exit 0): scene, collection and root found; 115 objects / 108 meshes; SHA OK."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Collection Asset_forney_hall_of_chemical_engineering_frny_d94ba3a contains AssetRoot at identity transform (fresh_open_check.json)."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "No linked libraries, no external images, every object has a material (fresh_open_check.json)."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Asset bounds X -70.733..18.535, Y 191.868..279.112 against manifest X -69.355..17.182, Y 193.220..279.034. The ~1.35 m excess on each side is eave/gutter overhang (gutters reach -0.96 m outside the wall line); walls sit on the GIS485/GIS12 lines; the 1939 SW wing depth of 12.6 m matches D07's 1939 outline (~12.4 m); orientation and scale unchanged."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 9.5,
+  "threshold_approval": "User (Rossen) /goal instruction, 2026-12-07: 'Follow the guidance of the agent.md file to figure out how to grade models ... Don't stop until every Rossen assigned building gets a 10 out of 10, or the highest you can make, including the interior.' Target 10/10; the AGENT.md user direction of 2026-11-03 sets 9.5/10 as the acceptance bar for this upgrade run; a building that plateaus below 9.5 is finished as 'best achievable' (not accepted) per the same instruction.",
+  "accepted": false,
+  "interior": {
+    "scored": true,
+    "score": 8.75,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_and_slabs": {
+        "max": 3.0,
+        "awarded": 2.7,
+        "deductions": [
+          {
+            "points": 0.2,
+            "reason": "Documented basement level absent. CAMPUSDB lists levels B, G, 1, 2, 3, with B121, B137, B142 (Stenerson undergraduate lounge), B142A (reading room) and B142D-F; the model stops at G. The renderer constraint (sp_render.add_ground puts the ground plane at the asset's lowest point) explains the omission, but the floor count still disagrees with the evidence, and discrepancy_checklist item I2 remains open.",
+            "evidence": "CAMPUSDB room list as cited in interior_layout.md (sections 1, 2 and 4); discrepancy_checklist.md I2; scripts/second_pass/sp_render.py line 72",
+            "view": "cut_y45, cut_x21, cut_x8_inSW, cut_y8_inSE (no level below G)"
+          },
+          {
+            "points": 0.1,
+            "reason": "Slab and envelope not closed at two places. A grey slab edge shows through a hole in the SW bay-17 spandrel (z ~7.6), and the addition's NW end piers have see-through slits at slab level (z ~7.6).",
+            "evidence": "P02/D04 show continuous brick in the W-end bay; no reference shows exposed slab edges",
+            "view": "elev_SW, m_P02, elev_NW"
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 2.9,
+        "deductions": [
+          {
+            "points": 0.05,
+            "reason": "Generic rooms (1939-wing offices along the street facades, classrooms, conference rooms) are empty shells with no desks, seating, boards or casework. Only the labs, auditorium and atrium/lobby are furnished, so the CAMPUSDB programme cannot be read from inside.",
+            "evidence": "interior_layout.md sections 3-4 (programme placement) and line 97 (furniture limited)",
+            "view": "i_room_sw, cut_x8_inSW, plan_F1, plan_F2"
+          },
+          {
+            "points": 0.05,
+            "reason": "Plan not closed at the addition's NW face. The G corridor/E-strip zone beside the loading box runs out through an unframed 3 m opening (x' 50.4-53.45, z 0-3.4) with no door, wall or glazing. interior_layout.md places the only service door at the N tip.",
+            "evidence": "interior_layout.md section 3 (N tip service door); D07 closed building edge",
+            "view": "elev_NW (crops/elevNW_add.jpg), c_add_north"
+          }
+        ]
+      },
+      "signature_interior_spaces": {
+        "max": 2.0,
+        "awarded": 1.5,
+        "deductions": [
+          {
+            "points": 0.2,
+            "reason": "Li Separations display (I03) is low-fidelity. The hex tiles are ~0.76 m, against ~0.25-0.35 m in I03 (about 2.5x too large). The silver title is undersized for the wall and breaks up against the hexes. The nine banners are plain black, missing I03's white texts and graphics. The benches read as plain planks. The terrazzo floor reads as flat grey, and the lobby renders dim and empty.",
+            "evidence": "I03 (cmp_int_I03_display.jpg); modeler change_log acknowledges the hex scale",
+            "view": "i_lobby_display"
+          },
+          {
+            "points": 0.15,
+            "reason": "G014 unit-operations lab reads schematic and implausible. The steel platform at z 3.4 floats with no visible columns, stair or guardrails, and the equipment is four plain cylinders with no piping, frames, skirts or ladders.",
+            "evidence": "No public photo; plausibility for a working ChE unit-ops high bay; interior_layout.md line 56",
+            "view": "i_unitops"
+          },
+          {
+            "points": 0.1,
+            "reason": "G140 auditorium is simplistic. The 200 seats are blocky boxes. Two bright horizontal slits on the front wall read as light leaks rather than fixtures. There is no lectern or teaching wall equipment beyond a flat screen.",
+            "evidence": "T02/DOSSIER0 (200-seat multimedia auditorium); plausibility",
+            "view": "i_auditorium"
+          },
+          {
+            "points": 0.05,
+            "reason": "Henson Atrium details. The G-1 open stair is a solid monolithic block rather than an open stair. The I01 hexagon cluster uses 0.76 m hexes, against ~0.3-0.35 m in I01.",
+            "evidence": "I01 (cmp_int_I01_atrium.jpg); T03",
+            "view": "i_atrium, i_atrium_up"
+          }
+        ]
+      },
+      "materials_ceilings_lighting_glazing": {
+        "max": 2.0,
+        "awarded": 1.65,
+        "deductions": [
+          {
+            "points": 0.15,
+            "reason": "The SW-wing corridor renders unlit. Beyond ~5 m from the camera it goes black, with no lit ceiling panels visible along it, unlike the SE corridor (modeler's int_corridor_se) and the bright corridor in I02. interior_layout.md section 5 promises panels on a 3.0-3.6 m grid. The modeler's own int_corridor_sw shows the same darkness.",
+            "evidence": "I02 (cmp_int_I02_corridor.jpg); r01/extra/contact_interior.jpg",
+            "view": "i_corridor_sw"
+          },
+          {
+            "points": 0.05,
+            "reason": "I02 corridor dressing missing: no large white pinboards with photos and posters, and no framed art. Corridor walls are bare.",
+            "evidence": "I02",
+            "view": "i_corridor_sw"
+          },
+          {
+            "points": 0.05,
+            "reason": "The finish scheme departs from I02 and from the modeler's own spec. The purple lower wall continues inside rooms (i_room_sw; modeler int_lab_add), whereas interior_layout.md line 83 puts it on corridor walls only. Corridor floors are light grey VCT, but I02 shows a dark floor, as interior_layout.md line 16 itself notes.",
+            "evidence": "I02; interior_layout.md lines 16, 83, 86",
+            "view": "i_room_sw, i_corridor_sw"
+          },
+          {
+            "points": 0.05,
+            "reason": "Little daylight reaches the atrium floor through the skylight. The atrium and G lobby rely on the emissive panels and read dim, with light plaster appearing mid-grey, which does not fit a skylit atrium or the bright lobby in I03.",
+            "evidence": "T03 (skylit multi-level atrium); D07 glazed strip; I03",
+            "view": "i_atrium, i_atrium_up, i_lobby_display"
+          },
+          {
+            "points": 0.05,
+            "reason": "Through the glazing, the bright emissive ceiling panels make the windows read as lit in daylight. This contradicts interior_layout.md section 5's stated intent ('dim enough not to blow out through the glazing'); F01/P02 show dark glazing.",
+            "evidence": "F01, P02",
+            "view": "g_sw_dist, g_sw_f1, g_se_f1"
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "facade_or_feature": "Interior: SW-wing corridor lighting",
+        "problem": "Corridor renders black beyond ~5 m; no lit panels along it",
+        "required_correction": "Add ceiling light panels along the SW-wing corridor on every level (3.0-3.6 m grid as documented) and check the head-block and addition corridors the same way",
+        "priority": "high"
+      },
+      {
+        "facade_or_feature": "Interior: Li Separations display (I03)",
+        "problem": "Hex tiles ~2.5x too large, title undersized, plain banners, plank benches, flat floor",
+        "required_correction": "Rescale hex tiles to ~0.3 m; enlarge the title and subtitle to I03 proportions (title spanning about 60% of the display width); add the white banner texts and graphics; give the benches visible steel frames; make the terrazzo speckle legible; light the lobby to read as in I03",
+        "priority": "high"
+      },
+      {
+        "facade_or_feature": "Interior: basement level",
+        "problem": "Documented B level (B121, B137, B142 A-F) not modelled",
+        "required_correction": "Model the B level below G if the pipeline can keep the render ground at grade (e.g. agree a ground offset with the brief owner); otherwise keep discrepancy I2 open with an explicit waiver from the brief owner",
+        "priority": "medium"
+      },
+      {
+        "facade_or_feature": "Interior: G014 unit-operations lab",
+        "problem": "Floating platform with no columns, stair or guardrails; equipment is plain cylinders",
+        "required_correction": "Add platform columns, an access stair and 1.07 m guardrails; add piping, frames, skirts and ladders to the vessels (distillation and absorption columns)",
+        "priority": "medium"
+      },
+      {
+        "facade_or_feature": "Interior: Henson Atrium",
+        "problem": "Monolithic stair block; I01 hexes 0.76 m; dim for a skylit space",
+        "required_correction": "Model an open stair (treads, stringers, guards); rescale the I01 hex cluster to ~0.3-0.35 m; let daylight through the skylight (check glass transmission and any plate under it)",
+        "priority": "medium"
+      },
+      {
+        "facade_or_feature": "Interior: G140 auditorium",
+        "problem": "Blocky seats; light-leak slits on the front wall",
+        "required_correction": "Replace the front-wall slits with proper fixtures or remove them; give the seats backs, arms and gaps; add a lectern and teaching wall",
+        "priority": "low"
+      },
+      {
+        "facade_or_feature": "Interior: corridor finishes",
+        "problem": "No pinboards or art; wainscot inside rooms; light floor where I02 shows a dark one",
+        "required_correction": "Add I02-style pinboards and framed art along the corridors; limit the purple lower wall to corridor faces; use a darker corridor floor as in I02",
+        "priority": "low"
+      },
+      {
+        "facade_or_feature": "Interior: room furnishing",
+        "problem": "Offices, classrooms and conference rooms are bare shells",
+        "required_correction": "Add simple desks, chairs, tables and whiteboards (linked duplicates) so each room's function reads",
+        "priority": "low"
+      },
+      {
+        "facade_or_feature": "Interior/exterior: addition NW opening and slab edges",
+        "problem": "Corridor runs out through an open 3 m hole; slab edges and slits visible at z ~7.6",
+        "required_correction": "Close the NW opening with wall or door and glazing as for a service exit; fill the SW bay-17 spandrel hole and the addition NW pier slits",
+        "priority": "high"
+      }
+    ],
+    "evidence": [
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I01_che_about_leadership_interior.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I02_che_about_corridor_interior.jpg",
+      "audit/forney_hall_of_chemical_engineering_frny_d94ba3a/second_pass/sources/I03_che_news_li_dedication_henson_atrium.jpg",
+      "review_r01/cmp_int_I01_atrium.jpg",
+      "review_r01/cmp_int_I02_corridor.jpg",
+      "review_r01/cmp_int_I03_display.jpg",
+      "review_r01/contact_interior_reviewer.jpg",
+      "research/second_pass/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/interior_layout.md (M/D/E labels, CAMPUSDB programme)",
+      "research/second_pass/buildings/forney_hall_of_chemical_engineering_frny_d94ba3a/discrepancy_checklist.md (I2 basement open)",
+      "cache review_r01/extra/rays.json (no slab behind glazing)"
+    ],
+    "reviewed_views": [
+      "cut_y45",
+      "cut_x21",
+      "cut_x8_inSW",
+      "cut_y8_inSE",
+      "plan_G",
+      "plan_F1",
+      "plan_F2",
+      "plan_F3",
+      "i_atrium",
+      "i_atrium_up",
+      "i_auditorium",
+      "i_unitops",
+      "i_lobby_display",
+      "i_corridor_sw",
+      "i_room_sw",
+      "g_sw_f1",
+      "g_se_f1",
+      "g_sw_dist",
+      "elev_NW",
+      "c_add_north"
+    ],
+    "accepted": false
+  },
+  "overall_accepted": false,
+  "valid": true
+}

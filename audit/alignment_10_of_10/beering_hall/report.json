@@ -1,0 +1,144 @@
+{
+  "building_id": "beering_hall",
+  "rank": "R11",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/beering_hall.blend",
+  "collection_name": "Asset_beering_hall",
+  "asset_sha256": "0320b21b1b4414b230c528113e65bdc76fdb9a03691927e1bdc1d2c5f4461a8b",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 251,
+    "bldg_abbr": "BRNG",
+    "address": "100 N University Street, West Lafayette, IN 47907",
+    "cached_footprint": "research/second_pass/buildings/beering_hall/sources/purdue_footprint.json",
+    "aerial_reference": "research/second_pass/buildings/beering_hall/sources/aerial_world_imagery.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -237.853,
+        -162.618
+      ],
+      [
+        -240.075,
+        -164.746
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -200.235,
+      -202.411
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -211.291,
+      -202.826
+    ],
+    "gis_area_m2": 3535.2,
+    "gis_dominant_heading_deg": 0.434
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_beering_hall",
+    "master_location_xyz_m": [
+      -201.350006,
+      -206.149994,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -201.349998,
+      -206.149994
+    ],
+    "master_vs_manifest_delta_m": 8e-06,
+    "library_filepath": "//modular\\buildings\\beering_hall.blend",
+    "instance_collection": "Asset_beering_hall",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -200.245,
+    -202.295
+  ],
+  "after_world_xy_centroid_m": [
+    -200.245,
+    -202.295
+  ],
+  "before_world_bounds_m": [
+    [
+      -238.814,
+      -162.545
+    ],
+    [
+      -241.171,
+      -163.592
+    ],
+    [
+      -0.25,
+      36.15
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -238.814,
+      -162.545
+    ],
+    [
+      -241.171,
+      -163.592
+    ],
+    [
+      -0.25,
+      36.15
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -237.934,
+      -162.555
+    ],
+    [
+      -239.89,
+      -164.7
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.116,
+  "model_heading_deg": 0.29,
+  "rotation_err_deg": 0.14,
+  "z_min_m": -0.25,
+  "z_max_m": 36.15,
+  "ground_elevation_notes": "Exterior walls and doorways sit flush at Z=0.00m (BRNG_Ext_Semicircle Z_min=0.000m; BRNG_Ext_WestWing/CourtyardConn Z_min=-0.012m). Interior Floor 1 slab underside & stairwell footings intentionally extend to Z_min=-0.250m below grade (BRNG_Int_Floor1, BRNG_Int_Stairwells); zero floating or unintended sinking confirmed visually.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 1.34,
+    "nearest_road": "North service loop / N University Street (Purdue_Road_Asphalt_Surface: 1.34m clear, matching GIS 1.41m)",
+    "nearest_neighbors": [
+      {
+        "id": "math_sciences",
+        "min_dist_m": 15.37,
+        "overlap": false
+      },
+      {
+        "id": "university_hall",
+        "min_dist_m": 31.68,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -201.349998,
+    -206.149994
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/beering_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/beering_hall/ground_elevation_check.png"
+  },
+  "notes": "All structural masses (75m West Wing, semicircular SE auditorium, central tower, office bar, curved SE rotunda, recessed east facade & NE tower) match Purdue GIS FID 251 (+0.29 deg CCW) and Esri World Imagery cleanly (98.4% of wall slice within 0.15m; small +-1.05m Y projections are solely north/south entrance canopies). Verified in purdue_campus_master.blend that superseded Asset_massing_beering_hall_brng_b5c3fdf has hide_viewport=True and hide_render=True (zero visible overlap)."
+}

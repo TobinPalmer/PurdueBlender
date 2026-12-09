@@ -1,0 +1,44 @@
+{
+  "building_id": "massing_house_301836574_fff1661",
+  "rank": 85,
+  "verifier": "verifier-2",
+  "asset_sha256": "f047d8ec91df1b68992395d8ac93e2cc45509d2ef466ef1170d50501300013c2",
+  "passed": true,
+  "xy_error_m": 0.0004,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location conflict resolved: true site confirmed 201 Waldron St (Phi Mu / SOFM, phimu.org + live Purdue GIS + Esri z20 aerial); conflict flag came from transposed bounds_world_m in manifest.json. Live .blend & master walls match GIS within 0.0004m, rot 0.00 deg, flush Z=0.00m, roads >=4.32m curb / 4.50m asphalt, north neighbor 3.26m clear. No geometry fix needed (fix transposed manifest bounds).",
+  "findings": {
+    "location_conflict_verification": "Confirmed official address 201 Waldron Street, West Lafayette, IN 47906 via phimu.org, live Purdue GIS BLDG_ABBR='SOFM' (201 Waldron St, bbox X=[-402.6184,-375.7489], Y=[-115.6922,-74.8832]), and aerial_esri_z20_gis_overlay.png (NW corner Waldron St & 2nd St). Root cause of conflict flag independently confirmed in modular/manifest.json: bounds_world_m is transposed as [[-404.0, -116.042], [-375.199, -71.683], [0.0, 9.4]] (storing [[xmin,ymin],[xmax,ymax]] instead of [[xmin,xmax],[ymin,ymax]]).",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_house_301836574_fff1661",
+      "standalone_world_bounds_x": [-403.1345, -374.407],
+      "standalone_world_bounds_y": [-116.7722, -74.6409],
+      "standalone_bounds_z": [0.0, 12.06],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_house_301836574_fff1661.blend",
+      "master_eval_world_bounds_x": [-403.1345, -374.407],
+      "master_eval_world_bounds_y": [-116.7722, -74.6409],
+      "master_eval_world_bounds_z": [0.0, 12.06]
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "SOFM",
+      "address": "201 Waldron St",
+      "gis_bbox_x": [-402.6184, -375.7489],
+      "gis_bbox_y": [-115.6922, -74.8832],
+      "gis_bbox_center": [-389.1837, -95.2877],
+      "structural_wall_obj": "PM_Exterior_Brick_Walls",
+      "structural_wall_center": [-389.1834, -95.2879],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.068,
+      "gis_heading_deg": 0.559,
+      "model_heading_deg": 0.559
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms Georgian brick base, East portico platform/steps, monument sign, and shrubs sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=4.50m, curb >=4.32m; north neighbor house_301836572 cleanly separated (3.26m)."
+  }
+}

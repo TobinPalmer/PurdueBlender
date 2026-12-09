@@ -1,0 +1,77 @@
+{
+  "module_id": "wave4_master_integration",
+  "revision": "r01",
+  "asset_path": "purdue_campus_master.blend",
+  "asset_sha256": "49db8342bfc47cd4a9f52a572f8e4e49de665667730986198c379b27817ac6ff",
+  "builder_script": "scripts/rebuild_master_clean_53.py",
+  "builder_script_sha256": "576caa5e188cd39b9aa53ab65540aaaf35da048012337f76ef9c2b1856a7d963",
+  "verification_json_sha256": "d572f0c442ac7c99445ab2cce0d480bc1aba6d275a6fa5a14a9cecf7e0169fe1",
+  "seam_audit_json_sha256": "936713e90d3eed2775ca6c0c75c7f24ebf3ea85b2f7028314057e4de282ea06c",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T20:34:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "independent_audit_metrics": {
+    "total_libraries": 857,
+    "missing_libraries_count": 0,
+    "non_relative_libraries_count": 0,
+    "site_modules_linked_count": 18,
+    "site_03_preserved_breakdown": {
+      "loeb": 129,
+      "engineering_fountain": 48,
+      "skybridge": 3,
+      "camera": 84,
+      "other": 0
+    },
+    "legacy_conflicts_count": 0,
+    "placement_markers_count": 110,
+    "pgsc_override_present": true,
+    "scene_objects_total": 17544,
+    "seam_audit_combined_static_faces": 757986,
+    "seam_audit_combined_linked_instances": 26196
+  },
+  "criteria": {
+    "master_link_integrity_and_portability": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Fresh headless Blender 5.3 open of purdue_campus_master.blend loaded 857/857 libraries with 0 missing/broken links and 0 non-relative paths (100% portable //...). All 18 verified site modules linked cleanly into Site_00_Terrain_Wabash (1), Site_01_Roads_Corridors (5), and Site_02_Campus_Precincts (12), while all 110 Placement_<id> detailed building markers, active massing, and MasterOverride_NorthwesternParkingGarage_PGSC remain intact."
+    },
+    "legacy_retirement_and_landmark_preservation": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Zero legacy crude terrain/road/sidewalk/plaza conflicts (0/23 excluded legacy objects active; Linked_Engineering_Mall_Patch retired cleanly without mutating campus_site.blend). Site_03_Preserved_Fountains_And_Landmarks preserves all 264 landmark/camera objects (129 Loeb Fountain, 48 Engineering Fountain, 3 MSEE-EE Skybridge, 84 Cameras) with clean visual stitch confirmed in live renders 02 (Engineering Fountain & Skybridge) and 03 (Loeb Fountain in Memorial Mall)."
+    },
+    "cross_precinct_seams_and_campus_realism": {
+      "score": 2.2,
+      "max_score": 2.5,
+      "notes": "Across the entire West Lafayette campus plateau (X <= 650 m — all 4 Hero Precincts, North Athletics, West Res/Co-Rec, Discovery Park, South Campus Ag, Slayter Hill, and Chauncey Village), all 18 modules + 232 campus buildings stitch seamlessly with zero Z-fighting, lush calibrated Midwest turf, crisp 26,196 linked Arboretum trees & Purdue street furniture, and authentic Purdue landmarks (01-05). Honest deduction (-0.3) for far-east Wabash floodplain (X > 650 m in 06): flat Z=0 Wave 1 road ribbons and surface lots east of Chauncey Hill hover over the descending Wabash floodplain terrain (documented as a clean Wave 5 terrain-draping follow-up for roads east of X=650)."
+    },
+    "performance_instancing_and_architecture": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Combined 18-module campus environment totals 757,986 static faces and 26,196 linked collection instances with zero duplicated library assets, clean modular separation, and reliable headless Cycles OPTIX rendering directly from purdue_campus_master.blend."
+    },
+    "whole_campus_photorealism_and_showcase_consistency": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "All 6 live 1600x900 Cycles OPTIX showcase renders directly from purdue_campus_master.blend (full-campus aerial, WALC/Bell Tower/Engineering Mall, Memorial Mall/Loeb/PMU, Third Street Promenade aligned to Bell Tower, North Athletics/Slayter Hill, and Wabash Riverfront) showcase an unmistakable, cohesive Purdue West Lafayette campus."
+    }
+  },
+  "findings": [
+    "ALL mandatory Wave 4 Master Integration hard gates PASS: exact SHA-256 verified, clean Blender 5.3 fresh-open, 857/857 libraries with 0 missing and 0 non-relative, 18/18 site modules linked, 264 preserved Loeb/Engineering Fountain/Skybridge/Camera objects intact, 110 Placement_<id> markers + PGSC override intact, 0 legacy terrain/road conflicts, and 6 live full-campus showcase renders curated in finished_site/wave4_master_integration/.",
+    "Non-blocking future polish note (Wave 5): East of Chauncey Hill (X > 650 m in 06_master_wabash_chauncey_myers_bridge.png), flat Z=0 Wave 1 road/parking ribbons hover above the descending Wabash River floodplain terrain; draping Wave 1 road/parking segments east of X=650 to Campus_Terrain_Subgrade Z_ground(x,y) would close that final floodplain gap."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_fresh_open_blender_53": true,
+    "zero_missing_libraries": true,
+    "portable_relative_links_100pct": true,
+    "all_18_site_modules_linked": true,
+    "preserved_fountains_skybridges_cameras_intact": true,
+    "all_110_building_placements_intact": true,
+    "zero_legacy_terrain_road_conflicts": true,
+    "live_master_showcase_curated": true
+  },
+  "accepted": true
+}

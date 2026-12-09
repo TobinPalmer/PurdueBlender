@@ -1,0 +1,80 @@
+{
+  "building_id": "walc",
+  "rank": 1,
+  "verifier": "alignment-fixer",
+  "asset_sha256": "cabc5f020fc67303f4cc9d4228c5d70677c6cc452acc169974847028b9fba665",
+  "passed": true,
+  "xy_error_m": 0.14,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -5.05,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 906 (WALC, 340 Centennial Mall Dr) & Esri aerial; final 10/10 r03 Z=2m walls [12.18, 71.15] x [-45.37, 42.68] match GIS within 0.14m, rot=0 deg, ground level Z=0.0m (basement slab -5.05m), trimmed east low canopy preserves 6.47m Potter wall clearance (6.12m eave), 39.33m clear of Bell Tower, 13.72m RAIL, 12.97m ME, 26.68m WTHR, 0 intruders after KFPC & VA2 fixes. Placement_walc (28.930, -1.220) verified unchanged; refreshed r03 bounds & SHA in manifest.",
+  "findings": {
+    "collection_verified": "Asset_walc",
+    "object_count": 68,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      28.930004,
+      -1.219994,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 0.0,
+    "slice_1_5_to_2_5_xy": [
+      [
+        12.1783,
+        71.15
+      ],
+      [
+        -45.3694,
+        42.68
+      ]
+    ],
+    "gis_fid906_xy": [
+      [
+        12.0678,
+        70.9894
+      ],
+      [
+        -45.4859,
+        45.044
+      ]
+    ],
+    "clearances_m": {
+      "bell_tower": 39.327,
+      "potter_wall_slice": 6.468,
+      "potter_full_eave": 6.119,
+      "rail": 13.716,
+      "mechanical_engineering": 12.973,
+      "wetherill": 26.68
+    },
+    "intruders_near_origin": [],
+    "independent_blender_check": {
+      "master_eval_world_bounds_x": [
+        10.09,
+        72.65
+      ],
+      "master_eval_world_bounds_y": [
+        -45.66,
+        44.62
+      ],
+      "master_eval_world_bounds_z": [
+        -5.05,
+        22.536
+      ],
+      "standalone_local_bounds_x": [
+        -18.84,
+        43.72
+      ],
+      "standalone_local_bounds_y": [
+        -44.44,
+        45.84
+      ],
+      "standalone_bounds_z": [
+        -5.05,
+        22.536
+      ]
+    },
+    "visual_check": "Fresh-open master_fresh_open.png and overlay_topdown.png inspected directly; 10/10 WALC r03 locks onto GIS FID 906 and Precinct_Centennial_WALC west forecourt apron with trimmed east canopy, clear Potter/Bell Tower gaps, and zero Centennial Mall intruders."
+  }
+}

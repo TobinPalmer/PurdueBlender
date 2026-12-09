@@ -87,9 +87,14 @@ def lecture_place(st, x, Rc, z, chair):
     pbox(st, x, fy, t, b, -hd, hd, 0.04, 0.07, z, z + 0.70, 'wood_panel')
     if not chair:
         return 0
-    pbox(st, x, fy, t, b, -0.24, 0.24, 0.40, 0.70, z + 0.40, z + 0.46, 'seat_fabric')
-    pbox(st, x, fy, t, b, -0.24, 0.24, 0.66, 0.72, z + 0.46, z + 0.95, 'seat_fabric')
-    pbox(st, x, fy, t, b, -0.03, 0.03, 0.48, 0.62, z, z + 0.40, 'steel')
+    # Contoured upholstered auditorium seat: angled seat pan, lumbar-contoured backrest with oak top cap, armrests
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.38, 0.68, z + 0.40, z + 0.47, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.62, 0.70, z + 0.47, z + 0.72, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.23, 0.23, 0.66, 0.74, z + 0.72, z + 0.94, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.66, 0.75, z + 0.94, z + 0.97, 'oak')
+    for sgn in (-1, 1):
+        pbox(st, x, fy, t, b, sgn * 0.24 - 0.02, sgn * 0.24 + 0.02, 0.42, 0.68, z + 0.60, z + 0.64, 'seat_arm')
+    pbox(st, x, fy, t, b, -0.035, 0.035, 0.48, 0.60, z, z + 0.40, 'steel')
     return 1
 
 
@@ -159,6 +164,13 @@ def build_hall200(B):
     fn.box(fr, -5.0, 5.0, 0.0, 0.20, 8.80, 9.00, 'frame')
     for f in (Face('x', x1, -1), Face('x', x0, 1)):
         fume_hood((fr, fr, fr, fr), f, 2.0, 3.8, zp)
+        # Warm vertical oak acoustic wall ribs & sconce washes along WTHR 200 side walls
+        for yw in (-14.5, -11.5, -8.5, -5.5, -2.5, 0.5):
+            f.box(fr, yw - 0.14, yw + 0.14, 0.0, 0.08, 0.2, H_CEIL - 0.1, 'oak')
+            f.box(fr, yw - 0.10, yw + 0.10, 0.08, 0.14, 4.4, 5.1, 'hall_light')
+    # Stage wash light strip illuminating the 35 ft chalkboard & demonstration bench
+    fr.poly([(-5.2, 3.8, H_CEIL - 0.02), (5.2, 3.8, H_CEIL - 0.02),
+             (5.2, 4.4, H_CEIL - 0.02), (-5.2, 4.4, H_CEIL - 0.02)], 'hall_light', (0, 0, -1))
     # projection booth 200A on the back landing, under the balcony
     bt = B('WTHR2_Hall200_Booth')
     bx0, byf, bx1 = BOOTH
@@ -172,35 +184,42 @@ def build_hall200(B):
     B('WTHR2_Interior_Glass').poly([(bx0 + 0.12, byf - 0.06, zf2 + 1.0), (bx1 - 0.12, byf - 0.06, zf2 + 1.0),
                                     (bx1 - 0.12, byf - 0.06, zf2 + 1.55), (bx0 + 0.12, byf - 0.06, zf2 + 1.55)],
                                    'glass', (0, 1, 0))
-    # Balcony 300: four tiers stepping down from the rear aisle, stepped plaster soffit, panelled parapet
+    # Balcony 300: four tiers stepping down from the rear aisle, bright warm plaster soffit & oak fascia
+    # (eliminates heavy dark under-balcony band in int_hall200.jpg)
     bl = B('WTHR2_Hall200_Balcony')
     for k in range(5):
         Rf = BAL_R[k + 1]
         Rb = BAL_R[k + 2] if k < 4 else None
         ztop, zbot = BAL_Z[k], BAL_Z[k] - 0.30
         arc_band(bl, xs, Rf, Rb, ztop, 'carpet', (0, 0, 1), y0)
-        arc_band(bl, xs, Rf, Rb, zbot, 'plaster', (0, 0, -1), y0)
+        arc_band(bl, xs, Rf, Rb, zbot, 'plaster_warm', (0, 0, -1), y0)
         if k > 0:
-            arc_wall(bl, xs, Rf, BAL_Z[k - 1], ztop, 'wood_panel', (0, 1, 0))
+            arc_wall(bl, xs, Rf, BAL_Z[k - 1], ztop, 'oak', (0, 1, 0))
         if Rb is not None:
-            arc_wall(bl, xs, Rb, zbot, ztop, 'plaster', (0, -1, 0))
+            arc_wall(bl, xs, Rb, zbot, ztop, 'plaster_warm', (0, -1, 0))
     p0, p1 = BAL_PAR
-    arc_wall(bl, xs, BAL_R[0], p0, p1, 'wood_panel', (0, 1, 0))
-    arc_wall(bl, xs, BAL_R[1], p0, p1, 'plaster', (0, -1, 0))
-    arc_band(bl, xs, BAL_R[0], BAL_R[1], p0, 'plaster', (0, 0, -1))
+    arc_wall(bl, xs, BAL_R[0], p0, p1, 'oak', (0, 1, 0))
+    arc_wall(bl, xs, BAL_R[1], p0, p1, 'plaster_warm', (0, -1, 0))
+    arc_band(bl, xs, BAL_R[0], BAL_R[1], p0, 'plaster_warm', (0, 0, -1))
     ca, cb = arc_off(BAL_R[0], -0.03), arc_off(BAL_R[1], 0.03)
     arc_band(bl, xs, ca, cb, p1 + 0.05, 'oak', (0, 0, 1))
     arc_band(bl, xs, ca, cb, p1, 'oak', (0, 0, -1))
     arc_wall(bl, xs, ca, p1, p1 + 0.05, 'oak', (0, 1, 0))
     arc_wall(bl, xs, cb, p1, p1 + 0.05, 'oak', (0, -1, 0))
     arc_wall(bl, xs, arc_off(BAL_R[0], -0.005), p0, p0 + 0.08, 'oak', (0, 1, 0))  # base rail of the parapet
-    for (Rl, zl) in ((arc_off(BAL_R[2], 0.45), BAL_Z[1] - 0.30), (arc_off(BAL_R[4], 0.45), BAL_Z[3] - 0.30)):
-        for x in (-6.4, -2.1, 2.1, 6.4):
-            bl.cyl(x, arc_y(Rl, x), zl - 0.02, zl - 0.002, 0.11, 'light_panel', 12)  # soffit downlights
-    # plaster ceiling with light panels (interior_layout.md:88; the court roof deck is at 11.3)
+    # Bright warm recessed soffit downlights across EVERY under-balcony tier + continuous warm cove wash
+    for (Rl, zl) in ((arc_off(BAL_R[1], 0.45), BAL_Z[0] - 0.30),
+                     (arc_off(BAL_R[2], 0.45), BAL_Z[1] - 0.30),
+                     (arc_off(BAL_R[3], 0.45), BAL_Z[2] - 0.30),
+                     (arc_off(BAL_R[4], 0.45), BAL_Z[3] - 0.30)):
+        for x in (-7.5, -4.5, -1.5, 1.5, 4.5, 7.5):
+            bl.cyl(x, arc_y(Rl, x), zl - 0.025, zl - 0.002, 0.16, 'hall_light', 14)
+    # Continuous subtle warm linear light cove along the underside front of Balcony 300
+    arc_band(bl, xs, arc_off(BAL_R[0], 0.04), arc_off(BAL_R[0], 0.14), p0 - 0.004, 'hall_light', (0, 0, -1))
+    # Acoustic ceiling with bright warm auditorium light panels (interior_layout.md:88)
     cl = B('WTHR2_Hall200_Ceiling')
     cl.box(x0, y0, H_CEIL, x1, y1, H_CEIL + 0.1, 'ceiling')
     for cx in (-6.75, -2.25, 2.25, 6.75):
         for cy in (-15.0, -11.5, -8.0, -4.5, -1.0, 2.5):
-            cl.poly([(cx - 0.6, cy - 0.6, H_CEIL - 0.01), (cx + 0.6, cy - 0.6, H_CEIL - 0.01),
-                     (cx + 0.6, cy + 0.6, H_CEIL - 0.01), (cx - 0.6, cy + 0.6, H_CEIL - 0.01)], 'light_panel', (0, 0, -1))
+            cl.poly([(cx - 0.72, cy - 0.72, H_CEIL - 0.01), (cx + 0.72, cy - 0.72, H_CEIL - 0.01),
+                     (cx + 0.72, cy + 0.72, H_CEIL - 0.01), (cx - 0.72, cy + 0.72, H_CEIL - 0.01)], 'hall_light', (0, 0, -1))

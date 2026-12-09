@@ -1,0 +1,238 @@
+{
+  "building_id": "duhme_ophelia_residence_hall_1bb4e9c",
+  "revision": "r03",
+  "asset_path": "modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend",
+  "asset_sha256": "639c216b42924df4c3cdf3035b2af318b36802d461d4347ec7f9e64713e3b0f3",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T22:21:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 9.85,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All review_r02 window/opening findings resolved and visually verified across ext_01..10 against sv_01..09 and purdue_duhme_sq.jpg: outward-normal Cycles Backfacing/Fresnel sky-reflective architectural glass eliminates daylight interior blowout across every facade and shaded North courtyard (ext_02, ext_07..09) while preserving crystal-clear outward interior views; bold cream Indiana limestone center mullions and paired dark-bronze casement stiles on 2F/3F windows (sv_09); 4-light + 4-transom cream limestone-mullioned SE 1F Living Room window (sv_08, ext_05); bold limestone transoms on South flanking 1F windows (sv_01, ext_01); glazed dark-bronze-mullioned angled flanks on the SE 3F limestone bay (ext_05, ext_06); crisp 3D diamond leaded cames on all 4 panes of both 2F/3F South Oriel Bay tiers (ext_02); 0/524 blocked glazing. (Note: ext_01..10 must be freshly re-rendered AFTER the final saved .blend per GATE-R3-1.)"
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "All review_r02 signature architecture findings resolved: BOTH outer and inner wing roof eaves cleanly interrupted around every wall-dormer, SE 3F bay, and cross-gable so flush running-bond red brickwork rises continuously into every gable around 3F windows (sv_02, sv_05, sv_07, sv_08, ext_03..09); SE 3F limestone bay crowned with steep limestone-coped Tudor gable roof tying cleanly into the main slate roof over a restored continuous water-table & B1/1F/2F windows (ground brick cube removed, ext_05, ext_06); SW 1F polygonal bay base rebuilt in running-bond red brick with staggered Indiana limestone corner quoins beneath copper hip roof (sv_02, ppbuc01766, ext_03, ext_04); smooth four-centered Tudor pointed-arch South limestone entrance portal, arched oak door, carved quatrefoil oriel spandrels, owl apex finial, ball kneeler finials, brass DUHME HALL plaque, copper lantern, and dark-bronze vertical re-entrant corner downspouts with collector leader heads (ext_01, ext_03, ext_05)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact alignment to Purdue GIS OBJECTID 229 52-vertex V-plan footprint (68.08 x 39.42 m) and Indiana 2018 3DEP LiDAR NDHM heights (main V-wing & South gable ridge 17.00 m, stepped wing-end pavilions 16.05 m, North courtyard peak 15.40 m, 3 chimneys at 18.20 / 17.81 / 17.35 m), with authentic eave-breaking Tudor wall-dormer roofline matching esri_z20_duhme_aerial.jpg and sv_07, and refined low stepped weathered stone stair curbs on the South entrance (ext_01, ext_03, ext_05, ext_10)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Crisp world-horizontal running-bond variegated English brick across all orientations (0, +-45, +-90, +-135, 180 deg), warm cream Indiana limestone, weathered dark-charcoal slate, weathered stone stair/planter curbing, smooth multi-layered organic evergreen juniper & sage foundation hedges, sky-reflective architectural glass, and exact 0/0 strict 6.2 mm polygon SAT overlaps across 94,179 faces."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight seams, consistent sky-reflective glazing, and unified Tudor Collegiate Gothic detailing across all 10 exterior angles (ext_01..10); zero clipping, zero z-fighting, zero daylight interior blowout."
+    }
+  },
+  "interior": {
+    "score": 9.85,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.95,
+        "deductions": [
+          "-0.05: Thin ~1-2 cm bright horizontal light sliver remains visible right above the wide doorway top edge in int_02 (right) and int_03 (center) (and int_01 far-left door, which was rendered at 13:37 prior to final save)."
+        ],
+        "notes": "All 5 levels (B1, F1, F2, F3, F4) verified across cutaway_b1..f4 and all 20 interior views; int_09 ceiling-corner slit sealed, zero raw exterior red brick inside any window reveal (int_03, int_04, int_09, int_20), all B1 baseboards seated flush on floor, and 0/524 blocked glazing."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "100% of floor area across all 5 levels partitioned, connected, illuminated, and furnished: ALL 6 outer wing-end pavilions (NW & NE on F1, F2, F3) partitioned into egress stair vestibules + sunlit Wing-End Corner Study Lounges (cutaway_f1, cutaway_f2, int_20); all 16 F4 attic studios upgraded with sloped Tudor ceiling eaves, exposed oak collar beams, sunlit white-cased dormer window alcoves, and enclosed Bay-0 partitions (cutaway_f4, int_10, int_17); seamless tiled Central Stairwell landing with continuous descending guardrail & bracketed wall handrail (int_11)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.9,
+        "deductions": [
+          "-0.10: In int_19_b1_central_lobby_tunnel.png, the opening beneath the 'WINDSOR TUNNEL' sign is a flat pitch-black blank rectangle rather than recessed double tunnel doors (with glazed vision lites & stainless push bars) or a lit recessed tunnel corridor."
+        ],
+        "notes": "F1 Grand Lobby (int_01), F1 Main Living Room (int_02, deep recessed brick firebox w/ grate/embers/logs + black recessed ceiling trough & 3 chandeliers + Windsor Arches art + rounded sofas), F1 Amelia Earhart Reading Room (int_03, archival compass-rose & Electra tribute wall, stocked walnut bookcase, emerald banker's lamps, cognac armchairs), F2/F3 South Oriel Bay Lounges (int_04, int_09), and F4 Attic Lounge & Dormer Studios (int_10, int_17) all look fantastic."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "100% native invisible Cycles illumination (165 AREA lights, 0 bad visible lights) backed by physical ceiling fixtures across every room, corridor, and stairwell; 16/16 packed RGBA textures; smooth 5-ring rounded sofas & contoured slat-back chairs; engraved bronze numbered corridor plaques (DUHME 202/206/402/406) with brass L-levers & varied door swings (int_05, int_15); paneled Shaker wardrobes & full-suite framing (int_06, int_17); Kitchenette upper+lower Shaker doors & pulls, 48-seg table, ceiling luminaire & lever (int_08); Laundry woven wicker baskets, utility sink & sign (int_12); Music tilted sheet-music stands & slatted walnut acoustic panel (int_13); Fitness open 2-tier steel A-frame hex dumbbell rack & treadmill handrails (int_16)."
+      }
+    },
+    "findings": [
+      "GATE-R3-1",
+      "INT-R3-1"
+    ],
+    "evidence": [
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/rgcollaborative_image1.jpg",
+      "research/second_pass/buildings/duhme_ophelia_residence_hall_1bb4e9c/README.md",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_b1.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f1.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f2.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f4.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_01_f1_grand_lobby.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_02_f1_main_living_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_03_f1_earhart_reading_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_04_f2_oriel_bay_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_05_f2_nw_corridor.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_06_f2_student_suite.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_07_f2_community_bath.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_08_f2_kitchenette.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_09_f3_oriel_bay_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_10_f4_attic_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_11_central_stairwell.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_12_b1_laundry_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_13_b1_music_piano_room.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_14_b1_rec_billiards_tunnel.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_15_f4_nw_attic_corridor.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_16_b1_ne_fitness_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_17_f4_nw_dormer_studio.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_18_b1_nw_study_lounge.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_19_b1_central_lobby_tunnel.png",
+      "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_20_f2_wing_end_lounge.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/purdue_duhme_sq.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/purdue_archives_ppbuc01766.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/rgcollaborative_image1.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/esri_z20_duhme_aerial.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/esri_z20_duhme_aerial_overlay.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/ndhm_heights_2018.json",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_01_south_hero_center.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_02_sw_wing_oblique.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_03_se_wing_oblique.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_04_west_end_gable.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_05_far_west_2026_leafoff.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_06_east_end_se.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_07_nw_wing_2026_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_08_se_wing_gable_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/sources/sv_09_south_bay_closeup.jpg",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/fresh_open_check.json",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/changelog.md",
+    "research/second_pass/buildings/duhme_ophelia_residence_hall_1bb4e9c/README.md"
+  ],
+  "reviewed_views": [
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_01_south_hero_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_02_south_oriel_closeup.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_03_sw_oblique_wing.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_04_nw_wing_full_leafoff.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_05_se_oblique_wing.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_06_ne_wing_end_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_07_north_courtyard_vista.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_08_nw_courtyard_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_09_ne_courtyard_gable.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ext_10_aerial_roof_top.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_b1.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f1.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f2.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/cutaway_f4.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_01_f1_grand_lobby.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_02_f1_main_living_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_03_f1_earhart_reading_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_04_f2_oriel_bay_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_05_f2_nw_corridor.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_06_f2_student_suite.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_07_f2_community_bath.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_08_f2_kitchenette.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_09_f3_oriel_bay_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_10_f4_attic_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_11_central_stairwell.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_12_b1_laundry_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_13_b1_music_piano_room.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_14_b1_rec_billiards_tunnel.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_15_f4_nw_attic_corridor.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_16_b1_ne_fitness_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_17_f4_nw_dormer_studio.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_18_b1_nw_study_lounge.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_19_b1_central_lobby_tunnel.png",
+    "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_interior/int_20_f2_wing_end_lounge.png"
+  ],
+  "findings": [
+    {
+      "id": "GATE-R3-1",
+      "severity": "critical",
+      "scope": "gate",
+      "location": "audit/duhme_ophelia_residence_hall_1bb4e9c/second_pass/r03/renders_exterior/ and renders_interior/",
+      "summary": "33 of 34 renders (ext_01..10, cutaway_b1/f1/f2/f4, int_01..18, int_20) have mtimes (13:33-14:08) strictly earlier than the final saved .blend file (14:09:45, SHA 639c216b...); only int_19 (14:11:13) was rendered after the final save.",
+      "action": "Save final r04 .blend after applying INT-R3-1, run fresh_open_check.json, and freshly render ALL 34 views AFTER the final .blend save so 34/34 PNGs strictly post-date the saved asset."
+    },
+    {
+      "id": "INT-R3-1",
+      "severity": "minor",
+      "scope": "interior",
+      "location": "B1 Central Lobby 'WINDSOR TUNNEL' portal (int_19) and wide doorway top headers in int_01, int_02, int_03",
+      "summary": "1) The opening beneath the 'WINDSOR TUNNEL' sign in int_19 is a flat pitch-black blank rectangle rather than recessed double tunnel doors with glazed vision lites & stainless push bars (or a lit tunnel vestibule). 2) A thin ~1-2 cm bright horizontal light sliver remains visible above the top edge of the wide doorway leaves in int_02 (right) and int_03 (center) (and int_01 far-left door).",
+      "action": "Add recessed dark-oak/bronze double tunnel doors with glazed upper vision lites & brushed-chrome push bars (or a recessed lit tunnel vestibule) inside the WINDSOR TUNNEL portal in int_19, and raise door leaf height/drop header stop ~2 cm so zero bright sliver shows above the door leaves in int_01, int_02, and int_03."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/duhme_ophelia_residence_hall_1bb4e9c.blend verified as 639c216b42924df4c3cdf3035b2af318b36802d461d4347ec7f9e64713e3b0f3 (6,390,114 bytes, real .blend), matching r03/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 15 primary sources verified (Esri z20 aerial + Purdue GIS FID 229 overlay, 2018 3DEP LiDAR NDHM, purdue_duhme_sq.jpg, purdue_archives_ppbuc01766.jpg, rgcollaborative_image1.jpg, and 9 Street View captures including 2026 leaf-off views)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior is 10.0/10.0; minor interior polish INT-R3-1 remains (flat pitch-black rectangle in WINDSOR TUNNEL portal int_19 + thin 1-2 cm door-top light sliver in int_02/int_03)."
+    },
+    "reopen": {
+      "result": "fail",
+      "evidence": "GATE-R3-1: While r03/fresh_open_check.json (14:10:10) matches the final 14:09:45 .blend save (0/0 SAT, 0/524 glazing), 33/34 PNG renders pre-date the final .blend save (13:33-14:08 vs 14:09:45). Per modular/AGENTS.md, all reviewed views must be rendered from the exact final saved .blend."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms scene Building_duhme_ophelia_residence_hall_1bb4e9c, collection Asset_duhme_ophelia_residence_hall_1bb4e9c, 0 leaked objects, 0 cameras, 0/165 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms 16/16 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms world bounds [-629.1613, -223.1895, -1.49] to [-561.082, -183.7697, 18.72] (68.0793 x 39.4198 x 20.21 m), matching Purdue GIS OBJECTID 229 and 2018 3DEP LiDAR with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy",
+    "reopen"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}

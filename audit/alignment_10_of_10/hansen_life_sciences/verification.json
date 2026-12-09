@@ -1,0 +1,41 @@
+{
+  "building_id": "hansen_life_sciences",
+  "rank": 65,
+  "verifier": "verifier-2",
+  "asset_sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+  "passed": true,
+  "xy_error_m": 0.007,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -4.262,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 547 (HANS, 201 S University St) & Esri z19 aerial; masonry shell center err 0.007m (p90 0.029m), rot 0.00 deg, ground colonnade/towers/dock flush Z=0.00m (intentional modeled below-grade basement vivarium to Z=-4.262m), roads >=1.28m asphalt / 1.85m curb, neighbors >=6.13m clear. Placement_hansen_life_sciences (-288.0, -570.0) verified in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_hansen_life_sciences",
+      "master_placement_obj": "Placement_hansen_life_sciences",
+      "master_placement_loc": [-288.0, -570.0, 0.0],
+      "master_placement_rot_deg": [0.0, 0.0, 0.0],
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\hansen_life_sciences.blend",
+      "master_eval_world_bounds_x": [-312.7628, -250.3298],
+      "master_eval_world_bounds_y": [-590.8628, -544.7433],
+      "master_eval_world_bounds_z": [-4.262, 23.308]
+    },
+    "independent_gis_check": {
+      "fid": 547,
+      "bldg_abbr": "HANS",
+      "address": "201 S University Street",
+      "gis_bbox_x": [-310.8018, -251.0228],
+      "gis_bbox_y": [-590.8211, -544.7726],
+      "gis_bbox_center": [-280.9123, -567.7968],
+      "structural_wall_obj": "HANS_Ext_Masonry_Shell",
+      "structural_wall_err_m": 0.0069,
+      "wall_slice_p90_dist_to_gis_m": 0.029,
+      "gis_heading_deg": -3.437,
+      "model_heading_deg": -3.437
+    },
+    "ground_elevation_check": "Ground-floor glass colonnade, bronze towers, entrance plaza, and SW loading dock meet Z=0.000m flush (confirmed visually in ground_elevation_check.png); intentional full below-grade basement vivarium extends underground to Z=-4.262m.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: SW service drive asphalt >=1.28m, curb >=1.85m; neighbors BCHM (6.13m), DRUG (6.78m), and ABE (14.64m) cleanly clear."
+  }
+}

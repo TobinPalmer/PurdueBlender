@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_smalley_center_1902608",
+  "rank": 162,
+  "verifier": "verifier-2",
+  "asset_sha256": "f8f489f9927f2bead74291b97d7e1301f5f35d52efdf4ad81b3435a9a53b63d5",
+  "passed": true,
+  "xy_error_m": 0.496,
+  "rotation_err_deg": -0.18,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved: confirmed true site 1225 Third St (SMLY, purdue.edu + live Purdue GIS FID 524 + Esri z19 aerial). All GIS verts <=0.000m of walls (p90 0.175m; 0.496m bbox center shift from W monument sign/dock), rot -0.18 deg OBB (+1.02 deg full), flush Z=0.00m (Z_max=7.60m; refresh stale manifest z_max=3.8m), roads >=3.52m curb / 3.70m asphalt, zero neighbor overlaps. Linked in master; no fix needed.",
+  "findings": {
+    "location_proxy_verification": "Confirmed official address 1225 Third Street, West Lafayette, IN 47907 via purdue.edu, live Purdue GIS FID 524 (SMLY, X=[-830.4545,-786.1482], Y=[-56.4322,-23.8744]), and Esri z19 aerial (overlay_topdown.png).",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_smalley_center_1902608",
+      "standalone_world_bounds_x": [-831.7303, -785.9567],
+      "standalone_world_bounds_y": [-56.6238, -23.6828],
+      "standalone_bounds_z": [0.0, 7.6],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_flags": [],
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "fid": 524,
+      "bldg_abbr": "SMLY",
+      "address": "1225 3rd Street",
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.175,
+      "gis_verts_max_dist_to_wall_m": 0.0,
+      "heading_obb_delta_deg": -0.18
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms North and East facades rest flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=3.70m, curb >=3.52m; zero building overlaps."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "asset_id": "massing_veterinary_animal_isolation_building_2_ebb4142",
+  "sha256": "497684f9f31e4a300f2f5430fadd7f1f689b5d2f5a34b0fe05d97cd1cf54ab3c",
+  "scene_name": "Building_massing_veterinary_animal_isolation_building_2_ebb4142",
+  "collection_ok": true,
+  "root_ok": true,
+  "origin_xy_m": [
+    -201.17001685170442,
+    -948.4519000771968
+  ],
+  "mesh_count": 17,
+  "verts": 32624,
+  "faces": 31408,
+  "materials": 60,
+  "packed_images": 9,
+  "unpacked_images": [],
+  "lights_count": 34,
+  "bad_visible_lights": [],
+  "cameras": [],
+  "fonts": [],
+  "strays": [],
+  "external_libs": [],
+  "bbox_x": [
+    -8.515,
+    9.314
+  ],
+  "bbox_y": [
+    -21.44,
+    21.422
+  ],
+  "bbox_z": [
+    -0.22,
+    6.902
+  ],
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_ext_total": 27,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": [],
+  "PASS_ALL": true
+}

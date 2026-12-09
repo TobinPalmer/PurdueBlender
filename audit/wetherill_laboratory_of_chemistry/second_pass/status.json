@@ -11,11 +11,11 @@
       "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md",
       "audit/wetherill_laboratory_of_chemistry/second_pass/deviations.md"
     ],
-    "checked_revision": "r02"
+    "checked_revision": "r04"
   },
   "phase": "awaiting_review",
-  "current_revision": "r02",
-  "current_asset_sha256": "6e18481186d414e33e2c3a72d99dd34ad7d0ff695dbd699e8d5016b1d18ce7af",
+  "current_revision": "r04",
+  "current_asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
   "reviews": [
     {
       "revision": "r01",
@@ -36,9 +36,9 @@
   "final_asset_sha256": null,
   "blockers": [],
   "notes": "2026-12-08 06:40Z: r02 built (sha 6e18481186d4, 13.45 MiB, 211 objects, 422,002 faces), fresh-open check OK, monitor gate PASS, 38 extra views + 13 official sp_render views (second session --steps extra,sp after the first session stopped mid render_extra), 14 comparison sheets; ready for review 1 of 3 in review_r02. 2026-12-08 05:15Z session resumed (addendum SESSION_2026-12-08, 3-review cap): r01 review never finished; building frozen r02 builder (dry run OK, 389,468 faces) in one-slot session task (build,fresh,probe,gate,extra,sp). Earlier: PAUSED 2026-12-08 03:20Z (user pause via coordinator): r01 review pending (reviewer e5663b36 told to pause; no result.json yet); r02 builder committed e0e4f785, not built; queued preview3 killed before it started; resume point in HANDOFF.md 'PAUSED' section. Earlier: r01 built 22:25Z (task-2029, one Blender session: build, fresh-open, probe, monitor gate PASS 0.684, render_extra 38, sp_render 13; asset SHA unchanged after renders). Builder: frozen build_..._second_pass_r01.py (byte-identical to the main builder at c26aa3e0). r01 primary review running since 23:30Z (reviewer e5663b36). r02 builder work in progress (WTHR 200 rebuild C1 with per-row arcs from the RR11 grid sheet, court windows C4, room 281 lounge; see deviations.md). Split research mode since 17:37Z (research lead c89286f2-b2f6-4067-95d4-93a61be95db4); RESEARCH ANSWERS 10/11 received 23:32Z.",
-  "updated_at": "2026-12-08T06:42:00Z",
-  "current_renders": "audit/wetherill_laboratory_of_chemistry/second_pass/r02/renders",
-  "next_review_folder": "audit/wetherill_laboratory_of_chemistry/second_pass/review_r02",
+  "updated_at": "2026-12-08T18:04:00Z",
+  "current_renders": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders",
+  "next_review_folder": "audit/wetherill_laboratory_of_chemistry/second_pass/review_r04",
   "session_2026_12_08": {
     "review_cap": 3,
     "reviews_done": 0

@@ -1,0 +1,1018 @@
+{
+  "building_id": "massing_alpha_chi_rho_0cb591a",
+  "asset_path": "modular/buildings/massing_alpha_chi_rho_0cb591a.blend",
+  "asset_sha256": "1214b5d594bdfd608fc92ac57e466ec4e3efbd2988802fea9155a338d7d0e66b",
+  "scene": "Building_massing_alpha_chi_rho_0cb591a",
+  "expected_scene": "Building_massing_alpha_chi_rho_0cb591a",
+  "collection": "Asset_massing_alpha_chi_rho_0cb591a",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 48,
+  "mesh_objects": 9,
+  "mesh_names": [
+    "AXP_Ext_Brick_Tower_Chimneys",
+    "AXP_Ext_Roof_Shingles",
+    "AXP_Ext_Siding_Shell",
+    "AXP_Ext_Trim_Portico_Balconies",
+    "AXP_Glazing_All",
+    "AXP_Int_Furnishings",
+    "AXP_Int_Partitions_Stairs_Ceilings",
+    "AXP_Int_Structural_Slabs",
+    "AXP_Site_Monument_Shrubs"
+  ],
+  "light_objects": 38,
+  "total_vertices": 76730,
+  "total_polygons": 57201,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "AXP_Addr27_Tex",
+    "AXP_BalconySign_Tex",
+    "AXP_Composite_Tex",
+    "AXP_CrestBanner_Tex",
+    "AXP_Monument_Tex",
+    "AXP_SuiteArt_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -504.7248,
+    -277.2256,
+    -2.75
+  ],
+  "bounds_max": [
+    -473.8804,
+    -246.2279,
+    12.46
+  ],
+  "size_m": [
+    30.8444,
+    30.9977,
+    15.21
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 3,
+  "diff_mat_overlap_pairs": {
+    "AXP_SuiteArt_Mat <-> AXP_Wood_Walnut": 2,
+    "AXP_BalconySign_Mat <-> AXP_Bronze_Dark": 1
+  },
+  "diff_mat_samples": [
+    {
+      "pair": [
+        "AXP_SuiteArt_Mat",
+        "AXP_Wood_Walnut"
+      ],
+      "objs": [
+        "AXP_Int_Furnishings",
+        "AXP_Int_Furnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.6336,
+      "plane_delta_mm": 6.0,
+      "sample_pt": [
+        -490.158,
+        -254.014,
+        5.5
+      ],
+      "normal": [
+        0.01,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_BalconySign_Mat",
+        "AXP_Bronze_Dark"
+      ],
+      "objs": [
+        "AXP_Ext_Trim_Portico_Balconies",
+        "AXP_Ext_Trim_Portico_Balconies"
+      ],
+      "intra_obj": true,
+      "area_m2": 1.064,
+      "plane_delta_mm": 5.98,
+      "sample_pt": [
+        -476.164,
+        -256.367,
+        8.1
+      ],
+      "normal": [
+        1.0,
+        -0.01,
+        0.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_SuiteArt_Mat",
+        "AXP_Wood_Walnut"
+      ],
+      "objs": [
+        "AXP_Int_Furnishings",
+        "AXP_Int_Furnishings"
+      ],
+      "intra_obj": true,
+      "area_m2": 1.0624,
+      "plane_delta_mm": 5.98,
+      "sample_pt": [
+        -480.078,
+        -253.169,
+        -0.825
+      ],
+      "normal": [
+        -1.0,
+        0.01,
+        0.0
+      ]
+    }
+  ],
+  "same_mat_overlap_count": 353,
+  "same_mat_overlap_pairs": {
+    "AXP_Siding_White (AXP_Ext_Siding_Shell <-> AXP_Ext_Siding_Shell)": 16,
+    "AXP_Plaster_Cream (AXP_Int_Partitions_Stairs_Ceilings <-> AXP_Int_Partitions_Stairs_Ceilings)": 121,
+    "AXP_Door_Silver (AXP_Ext_Trim_Portico_Balconies <-> AXP_Ext_Trim_Portico_Balconies)": 8,
+    "AXP_Trim_White (AXP_Ext_Trim_Portico_Balconies <-> AXP_Ext_Trim_Portico_Balconies)": 6,
+    "AXP_Shutter_Garnet (AXP_Ext_Trim_Portico_Balconies <-> AXP_Ext_Trim_Portico_Balconies)": 30,
+    "AXP_Wood_Walnut (AXP_Int_Partitions_Stairs_Ceilings <-> AXP_Int_Partitions_Stairs_Ceilings)": 108,
+    "AXP_Fabric_Garnet (AXP_Int_Furnishings <-> AXP_Int_Furnishings)": 12,
+    "AXP_Wood_Walnut (AXP_Int_Furnishings <-> AXP_Int_Furnishings)": 16,
+    "AXP_Fabric_Green (AXP_Int_Furnishings <-> AXP_Int_Furnishings)": 4,
+    "AXP_Fabric_Navy (AXP_Int_Furnishings <-> AXP_Int_Furnishings)": 8,
+    "AXP_Leather_Brown (AXP_Int_Furnishings <-> AXP_Int_Furnishings)": 8,
+    "AXP_Iron_Black (AXP_Ext_Trim_Portico_Balconies <-> AXP_Ext_Trim_Portico_Balconies)": 16
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "AXP_Siding_White",
+        "AXP_Siding_White"
+      ],
+      "objs": [
+        "AXP_Ext_Siding_Shell",
+        "AXP_Ext_Siding_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.1156,
+      "plane_delta_mm": 2.0,
+      "sample_pt": [
+        -498.739,
+        -265.519,
+        10.36
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Siding_White",
+        "AXP_Siding_White"
+      ],
+      "objs": [
+        "AXP_Ext_Siding_Shell",
+        "AXP_Ext_Siding_Shell"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.1156,
+      "plane_delta_mm": 2.0,
+      "sample_pt": [
+        -498.739,
+        -265.519,
+        10.36
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0268,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -495.623,
+        -263.308,
+        6.874
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.1512,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -495.586,
+        -257.961,
+        6.874
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0092,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -484.479,
+        -271.339,
+        3.774
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0268,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -495.623,
+        -263.308,
+        3.774
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.1512,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -495.586,
+        -257.961,
+        3.774
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0092,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -487.082,
+        -251.74,
+        0.674
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0105,
+      "plane_delta_mm": 2.0,
+      "sample_pt": [
+        -503.445,
+        -258.124,
+        -2.424
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0287,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -486.047,
+        -252.437,
+        -0.9
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0225,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -502.75,
+        -254.301,
+        -0.9
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0287,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -486.047,
+        -252.437,
+        2.2
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0225,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -502.75,
+        -254.301,
+        2.2
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Door_Silver",
+        "AXP_Door_Silver"
+      ],
+      "objs": [
+        "AXP_Ext_Trim_Portico_Balconies",
+        "AXP_Ext_Trim_Portico_Balconies"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0099,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -479.717,
+        -256.757,
+        2.968
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Door_Silver",
+        "AXP_Door_Silver"
+      ],
+      "objs": [
+        "AXP_Ext_Trim_Portico_Balconies",
+        "AXP_Ext_Trim_Portico_Balconies"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0099,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -479.711,
+        -255.927,
+        2.968
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0092,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -487.082,
+        -251.74,
+        3.444
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0287,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -486.047,
+        -252.437,
+        5.3
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0225,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -502.75,
+        -254.301,
+        5.3
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0092,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -484.479,
+        -271.339,
+        6.544
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "pair": [
+        "AXP_Plaster_Cream",
+        "AXP_Plaster_Cream"
+      ],
+      "objs": [
+        "AXP_Int_Partitions_Stairs_Ceilings",
+        "AXP_Int_Partitions_Stairs_Ceilings"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0268,
+      "plane_delta_mm": 0.0,
+      "sample_pt": [
+        -495.623,
+        -263.308,
+        6.544
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "glazing_panes_checked": 81,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "AXP_Glass_Block": {
+      "node_types": [
+        "ShaderNodeBsdfPrincipled",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "AXP_Glass_Window": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "lights_summary": [
+    {
+      "name": "AXP_Light_002",
+      "type": "AREA",
+      "energy": 560.0,
+      "uvz": [
+        7.6,
+        4.2,
+        0.09
+      ]
+    },
+    {
+      "name": "AXP_Light_003",
+      "type": "AREA",
+      "energy": 480.0,
+      "uvz": [
+        -1.2,
+        0.8,
+        0.09
+      ]
+    },
+    {
+      "name": "AXP_Light_000",
+      "type": "AREA",
+      "energy": 560.0,
+      "uvz": [
+        6.7,
+        -12.0,
+        0.15
+      ]
+    },
+    {
+      "name": "AXP_Light_001",
+      "type": "AREA",
+      "energy": 540.0,
+      "uvz": [
+        6.7,
+        -6.8,
+        0.15
+      ]
+    },
+    {
+      "name": "AXP_Light_004",
+      "type": "AREA",
+      "energy": 480.0,
+      "uvz": [
+        -8.5,
+        -1.8,
+        0.15
+      ]
+    },
+    {
+      "name": "AXP_Light_005",
+      "type": "AREA",
+      "energy": 480.0,
+      "uvz": [
+        -8.5,
+        3.6,
+        0.15
+      ]
+    },
+    {
+      "name": "AXP_Light_006",
+      "type": "AREA",
+      "energy": 580.0,
+      "uvz": [
+        7.6,
+        1.2,
+        2.83
+      ]
+    },
+    {
+      "name": "AXP_Light_009",
+      "type": "AREA",
+      "energy": 720.0,
+      "uvz": [
+        7.8,
+        6.9,
+        2.83
+      ]
+    },
+    {
+      "name": "AXP_Light_010",
+      "type": "AREA",
+      "energy": 560.0,
+      "uvz": [
+        6.7,
+        -12.6,
+        2.83
+      ]
+    },
+    {
+      "name": "AXP_Light_011",
+      "type": "AREA",
+      "energy": 560.0,
+      "uvz": [
+        6.7,
+        -6.4,
+        2.83
+      ]
+    },
+    {
+      "name": "AXP_Light_007",
+      "type": "AREA",
+      "energy": 440.0,
+      "uvz": [
+        3.9,
+        1.4,
+        3.21
+      ]
+    },
+    {
+      "name": "AXP_Light_008",
+      "type": "AREA",
+      "energy": 320.0,
+      "uvz": [
+        3.9,
+        8.9,
+        3.21
+      ]
+    },
+    {
+      "name": "AXP_Light_013",
+      "type": "AREA",
+      "energy": 440.0,
+      "uvz": [
+        -1.5,
+        -2.5,
+        3.21
+      ]
+    },
+    {
+      "name": "AXP_Light_014",
+      "type": "AREA",
+      "energy": 420.0,
+      "uvz": [
+        -8.5,
+        -1.5,
+        3.21
+      ]
+    },
+    {
+      "name": "AXP_Light_015",
+      "type": "AREA",
+      "energy": 420.0,
+      "uvz": [
+        -8.5,
+        6.2,
+        3.21
+      ]
+    },
+    {
+      "name": "AXP_Light_012",
+      "type": "AREA",
+      "energy": 560.0,
+      "uvz": [
+        -1.7,
+        5.4,
+        3.27
+      ]
+    },
+    {
+      "name": "AXP_Light_016",
+      "type": "AREA",
+      "energy": 540.0,
+      "uvz": [
+        7.9,
+        3.6,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_017",
+      "type": "AREA",
+      "energy": 420.0,
+      "uvz": [
+        7.9,
+        7.6,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_019",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        6.8,
+        -13.8,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_020",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        7.6,
+        -9.4,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_021",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        7.6,
+        -4.6,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_022",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        -1.6,
+        7.6,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_023",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        -7.4,
+        7.6,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_024",
+      "type": "AREA",
+      "energy": 380.0,
+      "uvz": [
+        -7.6,
+        -2.0,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_025",
+      "type": "AREA",
+      "energy": 340.0,
+      "uvz": [
+        4.3,
+        -4.5,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_026",
+      "type": "AREA",
+      "energy": 340.0,
+      "uvz": [
+        -1.6,
+        4.9,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_027",
+      "type": "AREA",
+      "energy": 320.0,
+      "uvz": [
+        -8.0,
+        3.8,
+        6.31
+      ]
+    },
+    {
+      "name": "AXP_Light_018",
+      "type": "AREA",
+      "energy": 460.0,
+      "uvz": [
+        -1.65,
+        0.83,
+        6.37
+      ]
+    },
+    {
+      "name": "AXP_Light_028",
+      "type": "AREA",
+      "energy": 520.0,
+      "uvz": [
+        6.65,
+        -12.2,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_029",
+      "type": "AREA",
+      "energy": 520.0,
+      "uvz": [
+        6.65,
+        -6.2,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_030",
+      "type": "AREA",
+      "energy": 480.0,
+      "uvz": [
+        7.9,
+        3.7,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_032",
+      "type": "AREA",
+      "energy": 360.0,
+      "uvz": [
+        -1.6,
+        7.6,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_033",
+      "type": "AREA",
+      "energy": 360.0,
+      "uvz": [
+        -7.4,
+        7.6,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_034",
+      "type": "AREA",
+      "energy": 360.0,
+      "uvz": [
+        -7.6,
+        -2.0,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_035",
+      "type": "AREA",
+      "energy": 440.0,
+      "uvz": [
+        3.9,
+        6.2,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_036",
+      "type": "AREA",
+      "energy": 360.0,
+      "uvz": [
+        -12.8,
+        3.8,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_037",
+      "type": "AREA",
+      "energy": 340.0,
+      "uvz": [
+        4.3,
+        1.2,
+        9.33
+      ]
+    },
+    {
+      "name": "AXP_Light_031",
+      "type": "AREA",
+      "energy": 460.0,
+      "uvz": [
+        -1.65,
+        0.83,
+        9.39
+      ]
+    }
+  ],
+  "blender": "5.3.0"
+}

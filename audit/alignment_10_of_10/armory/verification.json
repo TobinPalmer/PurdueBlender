@@ -1,0 +1,45 @@
+{
+  "building_id": "armory",
+  "rank": 17,
+  "verifier": "verifier-2",
+  "asset_sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+  "passed": true,
+  "xy_error_m": 0.03,
+  "rotation_err_deg": -0.31,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 587 (AR, 812 3rd St) & aerial; wall center err 0.03m, rot -0.31 deg, flush Z=0.00m, roads >=1.63m curb / 8.25m asphalt, neighbors >=10.4m clear. Placement_armory (-208.775, 68.350) verified in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_armory",
+      "standalone_local_bounds_x": [-36.6851, 15.9988],
+      "standalone_local_bounds_y": [-44.8873, 44.76],
+      "standalone_bounds_z": [0.0, 18.74],
+      "master_placement_obj": "Placement_armory",
+      "master_placement_loc": [-208.774994, 68.349998, 0.0],
+      "master_placement_rot_deg": [0.0, 0.0, 0.0],
+      "master_library_filepath": "//modular\\buildings\\armory.blend",
+      "master_eval_world_bounds_x": [-245.4601, -192.7762],
+      "master_eval_world_bounds_y": [23.4627, 113.11],
+      "master_eval_world_bounds_z": [0.0, 18.74],
+      "manifest_origin_xy_matches_master": true
+    },
+    "independent_gis_check": {
+      "fid": 587,
+      "bldg_abbr": "AR",
+      "building_name": "Armory",
+      "address": "812 3rd Street",
+      "gis_bbox_x": [-244.0101, -193.1342],
+      "gis_bbox_y": [24.3526, 112.9649],
+      "gis_bbox_center": [-218.5721, 68.6588],
+      "wall_slice_p50_dist_to_gis_m": 0.134,
+      "gis_verts_max_dist_to_wall_m": 0.48,
+      "gis_heading_deg": 0.311,
+      "model_heading_deg": 0.001,
+      "notes": "Main brick walls match FID 587 within 0.030m center offset; South Headhouse portal projects ~0.9m S and West side stair projects ~1.45m W, matching aerial."
+    },
+    "ground_elevation_check": "All 4 meshes sit flush at Z=0.000m (zero neg-Z objects); ground_elevation_check.png confirms limestone water-table plinth meets Z=0.0 cleanly.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=8.25m, bike lane >=8.36m, Third St Promenade granite curb >=1.63m / brick corridor >=1.91m; neighbors CHAS and LWSN cleanly separated."
+  }
+}

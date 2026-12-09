@@ -189,7 +189,38 @@ def mat_simple(name, rgb, rough=0.6, metal=0.0, nscale=0.0, nvar=0.0, spec=0.5):
     return m
 
 
-def mat_brick(name, c_a, c_b, mortar, width=0.2032, height=0.0677, msize=0.0095, soldier=False):
+def mat_stone(name, rgb, rough=0.68, macro_scale=0.45, fine_scale=4.2, var=0.10):
+    """r05: variegated warm Indiana limestone ashlar with subtle block-to-block variation,
+    macro/fine noise, and micro-bump so stringcourses and lintels read like cut stone at all distances."""
+    m, nt, out = new_mat(name)
+    uv = uvnode(nt)
+    col = srgb(rgb)
+    n1 = noise(nt, uv, macro_scale, 3.0)
+    n2 = noise(nt, uv, fine_scale, 4.0)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.5; br.offset_frequency = 2
+    br.inputs['Scale'].default_value = 1.0
+    br.inputs['Brick Width'].default_value = 1.25
+    br.inputs['Row Height'].default_value = 0.45
+    br.inputs['Mortar Size'].default_value = 0.004
+    br.inputs['Mortar Smooth'].default_value = 0.5
+    c_lo = tuple(max(0.0, c * (1.0 - var)) for c in col[:3]) + (1.0,)
+    c_hi = tuple(min(1.0, c * (1.0 + var)) for c in col[:3]) + (1.0,)
+    c_mt = tuple(max(0.0, c * 0.86) for c in col[:3]) + (1.0,)
+    nt.links.new(uv, br.inputs['Vector'])
+    nt.links.new(ramp(nt, n1.outputs['Fac'], c_lo, c_hi, 0.22, 0.78), br.inputs['Color1'])
+    nt.links.new(ramp(nt, n2.outputs['Fac'], c_hi, c_lo, 0.25, 0.75), br.inputs['Color2'])
+    br.inputs['Mortar'].default_value = c_mt
+    p = principled(nt, col, rough, 0.0, 0.42)
+    nt.links.new(br.outputs['Color'], p.inputs['Base Color'])
+    nt.links.new(bump(nt, n2.outputs['Fac'], 0.07, 0.004), p.inputs['Normal'])
+    nt.links.new(p.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_brick(name, c_a, c_b, mortar, width=0.2032, height=0.0677, msize=0.0085, soldier=False, c_c=None):
+    """r05: rich multi-tone variegated Purdue russet-red brick with medium + macro patch weathering
+    so both close-ups and full-elevation renders (M01, DD19) display authentic masonry warmth."""
     m, nt, out = new_mat(name)
     uv = uvnode(nt)
     if soldier:   # soldier course: bricks stand on end -> swap axes
@@ -201,30 +232,48 @@ def mat_brick(name, c_a, c_b, mortar, width=0.2032, height=0.0677, msize=0.0095,
     br.offset = 0.5; br.offset_frequency = 2
     br.inputs['Scale'].default_value = 1.0
     br.inputs['Mortar Size'].default_value = msize
-    br.inputs['Mortar Smooth'].default_value = 0.1
+    br.inputs['Mortar Smooth'].default_value = 0.28
     br.inputs['Bias'].default_value = 0.0
     br.inputs['Brick Width'].default_value = width
     br.inputs['Row Height'].default_value = height
     nt.links.new(uv, br.inputs['Vector'])
-    n = noise(nt, uv, 2.0, 2.0)
-    nt.links.new(ramp(nt, n.outputs['Fac'], srgb(c_a), srgb(c_b), 0.35, 0.65), br.inputs['Color1'])
-    n2 = noise(nt, uv, 7.0, 2.0)
-    nt.links.new(ramp(nt, n2.outputs['Fac'], srgb(c_b), srgb(c_a), 0.3, 0.7), br.inputs['Color2'])
+    c_mid = c_c or tuple(int((a + b) * 0.44) for a, b in zip(c_a, c_b))
+    n1 = noise(nt, uv, 1.35, 3.0)
+    r1 = nt.nodes.new('ShaderNodeValToRGB')
+    e1 = r1.color_ramp.elements
+    e1[0].position = 0.22; e1[0].color = srgb(c_mid)
+    e1[1].position = 0.76; e1[1].color = srgb(c_a)
+    e1m = e1.new(0.48); e1m.color = srgb(c_b)
+    nt.links.new(n1.outputs['Fac'], r1.inputs['Fac'])
+    nt.links.new(r1.outputs['Color'], br.inputs['Color1'])
+    n2 = noise(nt, uv, 6.5, 3.0)
+    r2 = nt.nodes.new('ShaderNodeValToRGB')
+    e2 = r2.color_ramp.elements
+    e2[0].position = 0.24; e2[0].color = srgb(c_b)
+    e2[1].position = 0.78; e2[1].color = srgb(c_a)
+    e2m = e2.new(0.50); e2m.color = srgb(c_mid)
+    nt.links.new(n2.outputs['Fac'], r2.inputs['Fac'])
+    nt.links.new(r2.outputs['Color'], br.inputs['Color2'])
     br.inputs['Mortar'].default_value = srgb(mortar)
-    p = principled(nt, srgb(c_a), 0.85, 0.0, 0.3)
-    nt.links.new(br.outputs['Color'], p.inputs['Base Color'])
+    # multi-scale macro weathering across large wall expanses so elevation views show warm russet depth
+    nm = noise(nt, uv, 0.22, 3.0)
+    wfac = ramp(nt, nm.outputs['Fac'], (0.84, 0.82, 0.81, 1.0), (1.16, 1.11, 1.07, 1.0), 0.22, 0.78)
+    mul = nt.nodes.new('ShaderNodeVectorMath'); mul.operation = 'MULTIPLY'
+    nt.links.new(br.outputs['Color'], mul.inputs[0]); nt.links.new(wfac, mul.inputs[1])
+    p = principled(nt, srgb(c_a), 0.84, 0.0, 0.28)
+    nt.links.new(mul.outputs[0], p.inputs['Base Color'])
     inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'
     inv.inputs[0].default_value = 1.0; nt.links.new(br.outputs['Fac'], inv.inputs[1])
-    nt.links.new(bump(nt, inv.outputs[0], 0.25, 0.005), p.inputs['Normal'])
+    nt.links.new(bump(nt, inv.outputs[0], 0.18, 0.004), p.inputs['Normal'])
     nt.links.new(p.outputs['BSDF'], out.inputs['Surface'])
     return m
 
 
 def mat_tile(name):
-    """Terracotta barrel tile: colour variation + course shadow lines along the slope (UV v)."""
+    """r04: weathered muted brown-terracotta barrel tile (DD19 / Esri z20 calibrated) with multi-scale
+    tile-to-tile tonal variation and course shadow lines along the slope (UV v)."""
     m, nt, out = new_mat(name)
     uv = uvnode(nt)
-    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(uv, sep.inputs[0])
     w = nt.nodes.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'
     try:
         w.bands_direction = 'Y'
@@ -233,13 +282,19 @@ def mat_tile(name):
     w.inputs['Scale'].default_value = 1.0 / 0.36
     w.inputs['Distortion'].default_value = 0.0
     nt.links.new(uv, w.inputs['Vector'])
-    n = noise(nt, uv, 0.9, 3.0)
-    base = ramp(nt, n.outputs['Fac'], srgb((152, 70, 50)), srgb((176, 86, 62)), 0.3, 0.7)   # r02: muted terracotta (M01/DD19 samples)
-    p = principled(nt, srgb((164, 78, 56)), 0.62, 0.0, 0.45)
-    # darken the lower lip of each course
+    n_fine = noise(nt, uv, 2.2, 3.5)
+    n_mac = noise(nt, uv, 0.38, 2.5)
+    mix = nt.nodes.new('ShaderNodeMix')
+    mix.data_type = 'FLOAT'
+    mix.inputs['Factor'].default_value = 0.42
+    nt.links.new(n_fine.outputs['Fac'], mix.inputs['A'])
+    nt.links.new(n_mac.outputs['Fac'], mix.inputs['B'])
+    base = ramp(nt, mix.outputs['Result'], srgb((128, 60, 44)), srgb((156, 76, 54)), 0.25, 0.75)
+    p = principled(nt, srgb((142, 68, 49)), 0.70, 0.0, 0.38)
+    # darken the lower lip of each course subtly
     cr = nt.nodes.new('ShaderNodeValToRGB')
     e = cr.color_ramp.elements
-    e[0].position = 0.0; e[0].color = (0.55, 0.55, 0.55, 1)
+    e[0].position = 0.0; e[0].color = (0.68, 0.68, 0.68, 1)
     e[1].position = 0.18; e[1].color = (1, 1, 1, 1)
     nt.links.new(w.outputs['Fac'], cr.inputs['Fac'])
     mul = nt.nodes.new('ShaderNodeVectorMath'); mul.operation = 'MULTIPLY'
@@ -339,43 +394,70 @@ def mat_grid(name, tile_rgb, grid_rgb, w, h, gsize=0.022, rough=0.8):
     return m
 
 
+def mat_lantern(name):
+    """r04: frosted daylight sconce diffuser (warm cream glass with subtle 0.15 emission so lanterns
+    read naturally in neutral daylight instead of glowing like bright yellow cubes)."""
+    m, nt, out = new_mat(name)
+    p = principled(nt, srgb((236, 228, 208)), 0.24, 0.0, 0.5)
+    if 'Emission Color' in p.inputs:
+        p.inputs['Emission Color'].default_value = srgb((255, 232, 192))
+        p.inputs['Emission Strength'].default_value = 0.15
+    nt.links.new(p.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_ring_opal(name):
+    """r05: soft opal-acrylic chandelier diffuser — shows subtle 3D curvature & shading instead of flat clipped white."""
+    m, nt, out = new_mat(name)
+    p = principled(nt, srgb((248, 244, 236)), 0.32, 0.0, 0.45)
+    if 'Emission Color' in p.inputs:
+        p.inputs['Emission Color'].default_value = srgb((255, 244, 224))
+        nt.links.new(emit_strength(nt, 1.15, through_glass=0.25), p.inputs['Emission Strength'])
+    nt.links.new(p.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
 def build_materials():
-    mat_brick('brick', (136, 70, 50), (110, 57, 44), (150, 138, 124))        # r02: red-brown, less saturated (M01/DD19 samples)
-    mat_brick('brick_soldier', (130, 66, 48), (106, 55, 42), (150, 138, 124), soldier=True)
-    mat_simple('stone', (214, 204, 184), 0.7, nscale=3.0, nvar=0.06)
-    mat_simple('stone_int', (222, 212, 192), 0.45, nscale=2.0, nvar=0.05)      # interior limestone cladding
+    mat_brick('brick', (168, 84, 54), (130, 63, 42), (164, 154, 140), c_c=(96, 48, 35))  # r05: warmer variegated Purdue russet-red brick
+    mat_brick('brick_soldier', (158, 78, 50), (122, 59, 40), (164, 154, 140), soldier=True, c_c=(92, 46, 34))
+    mat_stone('stone', (210, 198, 174), 0.70, var=0.10)
+    mat_stone('stone_int', (220, 209, 188), 0.48, var=0.06)                     # interior limestone cladding
     mat_tile('tile')
-    mat_simple('tile_cap', (156, 70, 52), 0.6, nscale=1.5, nvar=0.12)
+    mat_simple('tile_cap', (138, 64, 46), 0.68, nscale=1.5, nvar=0.14)
     mat_glass('glass')
-    mat_glass('glass_door', tint=0.5, refl_lo=0.12, refl_hi=0.7)
+    mat_glass('glass_door', tint=0.35, refl_lo=0.18, refl_hi=0.82, col=(0.28, 0.33, 0.39))      # r05: realistic bronze-tinted ext door glass
+    mat_glass('glass_vestibule', tint=0.58, refl_lo=0.10, refl_hi=0.38, col=(0.56, 0.62, 0.68)) # r05: interior vestibule glass (no sky blowout)
+    mat_glass('glass_interior', tint=0.86, refl_lo=0.04, refl_hi=0.22, col=(0.88, 0.92, 0.94))  # r04: clear Starbucks/balustrade glass
+    mat_lantern('lantern_glass')                                                # r04: natural daylight sconce diffuser
     mat_simple('fan_white', (226, 227, 222), 0.4)                              # r02: painted fanlight bars (M01/M04)
     mat_simple('spandrel', (28, 30, 34), 0.15, spec=0.8)
     mat_simple('bronze', (52, 43, 34), 0.38, 0.6)
     mat_simple('fascia', (46, 40, 34), 0.45, 0.4)
     mat_simple('soffit', (70, 62, 52), 0.8)
-    mat_simple('modillion', (226, 216, 192), 0.6)
+    mat_simple('modillion', (224, 214, 190), 0.6)
     mat_simple('gutter', (120, 128, 118), 0.4, 0.5)
     mat_simple('membrane', (176, 178, 176), 0.85, nscale=4.0, nvar=0.05)
-    mat_simple('panel_metal', (168, 172, 172), 0.45, 0.5)
+    mat_simple('panel_metal', (178, 182, 182), 0.45, 0.5)
     mat_simple('roof_white', (214, 216, 214), 0.7)
-    mat_simple('mech_grey', (150, 154, 156), 0.5, 0.4)
+    mat_simple('mech_grey', (154, 158, 160), 0.5, 0.4)
     mat_simple('concrete', (150, 148, 142), 0.9, nscale=6.0, nvar=0.08)
     mat_simple('paint_cream', (226, 218, 198), 0.75)
-    mat_simple('paint_bluegrey', (170, 182, 192), 0.7)                         # r02: light blue-grey (ECE2019_BROWN)
-    mat_simple('paint_plum', (124, 38, 84), 0.7)                               # r02: Rice studio band (ECE2019_RICE)
-    mat_simple('stone_beige', (210, 196, 168), 0.6)                            # r02: Brown atrium band (ECE2019_BROWN)
-    mat_simple('paint_charcoal', (58, 58, 60), 0.75)
+    mat_simple('paint_bluegrey', (182, 195, 206), 0.68)                        # r05: lighter cool blue-grey (ECE2019_BROWN)
+    mat_simple('paint_plum', (148, 48, 102), 0.68)                             # r05: brighter raspberry-plum band (ECE2019_RICE)
+    mat_stone('stone_beige', (208, 194, 168), 0.58, var=0.06)                  # r04: warm ashlar Brown atrium band (ECE2019_BROWN)
+    mat_simple('paint_charcoal', (56, 56, 60), 0.70)
     mat_simple('paint_maroon', (132, 36, 64), 0.7)                             # r02: raspberry band (ECE2019_RICE)
     mat_simple('ph_crimson', (118, 30, 36), 0.5, 0.15)                         # r02b: penthouse ribbed siding (RA1)
     mat_simple('ph_coping', (150, 34, 34), 0.45, 0.2)                          # r02b: red penthouse coping caps (RA1)
     mat_simple('stack_white', (226, 228, 228), 0.35, 0.3)                      # r02b: white / silver exhaust stacks (RA1)
-    mat_emit('ring_light', (255, 252, 246), 2.5)                               # r02b: atrium ring chandeliers (RA3); r02c 4.0 -> 2.5 (large lit area)
+    mat_ring_opal('ring_light')                                                # r05: soft sculpted opal-acrylic chandelier diffuser
     mat_simple('poster_a', (196, 168, 120), 0.5, nscale=6.0, nvar=0.35)
     mat_simple('poster_b', (92, 128, 168), 0.5, nscale=6.0, nvar=0.35)
-    mat_simple('poster_c', (210, 206, 196), 0.5, nscale=9.0, nvar=0.30)
+    mat_simple('poster_c', (212, 188, 138), 0.5, nscale=5.0, nvar=0.28)        # r05: warm Purdue gold-cream poster (replaces muddy grey)
     mat_simple('paint_white', (236, 236, 232), 0.6)
     mat_simple('ceiling_dark', (40, 40, 44), 0.8)
     mat_grid('ceiling_tile', (232, 230, 222), (190, 190, 186), 1.2192, 0.6096)
+    mat_grid('ceiling_2x2', (234, 232, 225), (194, 194, 190), 0.6096, 0.6096, 0.016, 0.8)   # r04: 2x2 ft acoustic lay-in (RA9 NE passage)
     mat_grid('vct', (206, 200, 186), (176, 170, 158), 0.3048, 0.3048, 0.004, 0.15)   # r02: waxed, glossy (ECN_HALL)
     mat_grid('terrazzo', (196, 190, 178), (150, 146, 138), 1.2, 1.2, 0.006, 0.25)
     mat_simple('carpet_grey', (92, 94, 98), 0.95, nscale=40.0, nvar=0.12)
@@ -384,6 +466,7 @@ def build_materials():
     mat_simple('wood_warm', (168, 112, 66), 0.4, nscale=6.0, nvar=0.12)
     mat_simple('steel', (180, 182, 184), 0.25, 1.0)
     mat_simple('brushed_metal', (200, 202, 204), 0.3, 1.0)
+    mat_simple('letter_metal', (242, 244, 248), 0.24, 0.65, spec=0.7)          # r05: bright high-contrast brushed-aluminum wall lettering
     mat_simple('white_table', (240, 240, 236), 0.35)
     mat_simple('chair_grey', (196, 198, 200), 0.6)                             # r02: light-grey shells (ECE2019_RICE)
     mat_simple('maroon_chair', (128, 28, 40), 0.6)                             # r02: tablet chairs (ECE2019_RICE)
@@ -395,18 +478,28 @@ def build_materials():
     mat_simple('lab_top', (24, 26, 28), 0.3)
     mat_simple('pipe_insul', (210, 210, 204), 0.7)
     mat_simple('equip_green', (78, 112, 92), 0.45, 0.3)
+    mat_simple('sbux_green', (18, 92, 60), 0.45)                               # r05: Starbucks signature accent trim
     mat_simple('elevator', (170, 172, 172), 0.3, 0.9)
     mat_emit('troffer', (255, 250, 238), 2.0)                                  # r02: 1.2 -> 2.0 (interiors read too dark)
     mat_emit('led_strip', (255, 248, 236), 3.0)
+    mat_emit('led_rice', (255, 248, 236), 6.0)                                 # r05: brighter Rice Studio radial beam LEDs
     mat_emit('pendant', (255, 236, 200), 3.0)
+    mat_emit('pendant_bright', (255, 242, 216), 4.5)                           # r04: brighter warm interior downlights/Starbucks pendants
+    mat_emit('pendant_rice', (255, 246, 226), 7.5)                             # r05: bright Rice Studio pendants & downlights
     mat_emit('screen_lit', (205, 220, 255), 0.6)
     mat_screen('screen_dir', (14, 28, 60), (222, 228, 238), 0.7)                 # r02: lobby directory (dark board)
     mat_screen('screen_slide', (226, 232, 244), (46, 66, 112), 0.6, row=0.09, word=0.45, gap=0.04)
-    # r03 (RA6 / RA7 Starbucks fit-out, RA4 core, RA8 2F rack rooms; colours are estimates read from cached photos)
+    mat_screen('screen_rice', (204, 212, 224), (48, 68, 110), 0.16, row=0.09, word=0.45, gap=0.04)  # r05: non-clipping Rice slide screen
+    mat_screen('sbux_menu', (30, 34, 30), (232, 224, 198), 0.45, row=0.07, word=0.28, gap=0.025)    # r05: Starbucks chalkboard menus
+    # r03/r05 (Starbucks fit-out, core, detailed 2F ventilated server racks)
     mat_grid('tile_beige', (214, 204, 186), (180, 170, 152), 0.6, 0.6, 0.004, 0.3)
     mat_grid('wood_honey', (188, 136, 80), (120, 82, 46), 2.4, 0.15, 0.006, 0.45)
     mat_simple('wood_espresso', (52, 34, 24), 0.4, nscale=8.0, nvar=0.1)
-    mat_emit('led_warm', (255, 214, 160), 2.5)
+    mat_emit('led_warm', (255, 220, 170), 4.0)                                 # r04: warmer/brighter Starbucks cove & indicators
+    mat_emit('led_green', (80, 230, 120), 2.5)                                 # r05: server rack status LEDs
+    mat_emit('led_blue', (90, 175, 255), 2.5)
+    mat_simple('rack_body', (54, 58, 64), 0.45, 0.4)                           # r05: dark slate steel 42U server cabinets
+    mat_grid('rack_mesh', (38, 42, 48), (22, 24, 28), 0.045, 0.045, 0.012, 0.55)  # r05: perforated ventilated rack door mesh
     mat_simple('glass_frost', (206, 214, 216), 0.2)
     mat_grid('raised_floor', (186, 188, 190), (120, 122, 124), 0.6096, 0.6096, 0.006, 0.4)
 
@@ -439,8 +532,8 @@ def newell(pts):
 class MB:
     raw = False          # True: vertices are object-local (furniture library meshes), no F''->local map
 
-    def __init__(self, name, col='exterior'):
-        self.name, self.col = name, col
+    def __init__(self, name, col='exterior', smooth=False):
+        self.name, self.col, self.smooth = name, col, smooth
         self.v, self.f, self.uv, self.mi, self.mats = [], [], [], [], []
 
     def midx(self, m):
@@ -505,6 +598,33 @@ class MB:
             self.face([(p[0], p[1], z1) for p in ring], mat)
             self.face([(p[0], p[1], z0) for p in reversed(ring)], mat)
 
+    def tube(self, pts, r, mat, seg=12):
+        """r04: horizontal smooth round tube along a polyline of (x, y, z) points (for stair 1S04 rail)."""
+        rings = []
+        n = len(pts)
+        for i, p in enumerate(pts):
+            if i == 0:
+                tx, ty = pts[1][0] - p[0], pts[1][1] - p[1]
+            elif i == n - 1:
+                tx, ty = p[0] - pts[-2][0], p[1] - pts[-2][1]
+            else:
+                tx, ty = pts[i + 1][0] - pts[i - 1][0], pts[i + 1][1] - pts[i - 1][1]
+            ln = math.hypot(tx, ty) or 1.0
+            nx, ny = -ty / ln, tx / ln
+            ring = []
+            for j in range(seg):
+                th = 2.0 * math.pi * j / seg
+                ca, sa = math.cos(th), math.sin(th)
+                ring.append((p[0] + r * ca * nx, p[1] + r * ca * ny, p[2] + r * sa))
+            rings.append(ring)
+        for i in range(n - 1):
+            r0, r1 = rings[i], rings[i + 1]
+            for j in range(seg):
+                jn = (j + 1) % seg
+                self.face([r0[j], r1[j], r1[jn], r0[jn]], mat)
+        self.face(list(reversed(rings[0])), mat)
+        self.face(rings[-1], mat)
+
     def build(self, parent=None):
         if not self.f:
             return None
@@ -520,10 +640,22 @@ class MB:
         for m in self.mats:
             me.materials.append(MATS[m])
         me.polygons.foreach_set('material_index', self.mi)
-        try:
-            me.shade_flat()
-        except Exception:
-            me.polygons.foreach_set('use_smooth', [False] * len(me.polygons))
+        if self.smooth:
+            # merge shared vertices along cylindrical seams so smooth shading interpolates cleanly
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+            bm.to_mesh(me)
+            bm.free()
+            try:
+                me.shade_smooth()
+            except Exception:
+                me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
+        else:
+            try:
+                me.shade_flat()
+            except Exception:
+                me.polygons.foreach_set('use_smooth', [False] * len(me.polygons))
         me.validate(clean_customdata=False)
         me.update()
         ob = bpy.data.objects.new(PFX + self.name, me)
@@ -669,7 +801,7 @@ Z3 = (11.39, 12.93); Z2 = (7.02, 8.79); ZG = (0.85, 2.75)
 W3, W2 = 1.19, 1.60
 BAND2 = (6.58, 7.13); BAND3 = (11.22, 11.61)
 EARS2 = (8.75, 9.08); EARS3 = (12.88, 13.16)
-LINTEL = (3.10, 3.77)
+LINTEL = (3.08, 3.58)                         # r04: refined 0.50 m tall 1F eared lintel matching M01 proportions
 TALL = (4.48, 9.01); DOOR_H = 3.74
 ARCH_R, ARCH_ZC, ARCH_SPR = 3.67, 4.55, 4.48
 ENT_IN, ENT_OUT = 4.42, 6.74          # door / tall-window jambs |X''|
@@ -689,7 +821,7 @@ PORT_KC, PORT_KW = 0.32, 0.33                  # coping thickness: centre / wing
 PORT_DC, PORT_DW = 1.10, 0.60                  # projection of centre / wings
 PORT_ZG, PORT_TR, PORT_LH = 0.20, 3.24, 2.20   # glass sill, transom centre, door-leaf head (end doors: assumed)
 ALC_W, ALC_H, ALC_D = 1.40, 3.05, 1.35         # r03 (RA4-RA7, 513de6a3): alcove 2.80 wide x 1.35 deep x 3.05 head (estimates)
-END_DOOR = (1.05, 3.05, 0.34)                  # r03 bridge doors: half-width / head / setback (RA: recess 0.6-0.9; capped by T)
+END_DOOR = (1.05, 3.05, 0.70)                  # r04 bridge doors: half-width / head / genuine 0.70 m brick recess (photos: 0.6-0.9 m)
 
 
 def op(s0, s1, z0, z1, typ, **kw):
@@ -722,7 +854,7 @@ def schedule(f):
                 ops.append(op(a, b, *TALL, 'tall'))
                 ops.append(op(a, b, 0.0, DOOR_H, 'door2'))
             ops.append(op(-3.65, -1.565, 0.0, DOOR_H, 'arch_side'))
-            ops.append(op(-1.025, 1.025, 0.0, DOOR_H, 'arch_door'))
+            ops.append(op(-1.025, 1.025, 0.0, DOOR_H, 'arch_center'))        # r05 (Rank 7: BEP_MSEE_PLAN_1F & PB2751 prove 3 fixed central bays)
             ops.append(op(1.565, 3.65, 0.0, DOOR_H, 'arch_side'))
             ops.append(op(-ARCH_R, ARCH_R, ARCH_SPR, ARCH_ZC + ARCH_R, 'fan', kind='arch', zc=ARCH_ZC, r=ARCH_R))
         else:
@@ -744,7 +876,7 @@ def schedule(f):
             if not (y + W2 / 2 + 0.22 > portal[0] - 0.25 and y - W2 / 2 - 0.22 < portal[1] + 0.25):   # ears clear the surround
                 ops.append(op(s - W2 / 2, s + W2 / 2, *Z2, 'win2'))
             if j == pj:
-                ops.append(op(s - END_DOOR[0], s + END_DOOR[0], 0.0, END_DOOR[1], 'door_end', setback=END_DOOR[2]))
+                ops.append(op(s - END_DOOR[0], s + END_DOOR[0], 0.0, END_DOOR[1], 'door_end', setback=T))
             elif j not in (4, 5):
                 ops.append(op(s - 1.1, s + 1.1, *ZG, 'gf1'))
         ops.append(op(ps0, ps1, PORTAL_Z[0], PORTAL_Z[1], 'portal', setback=0.30, rev='stone'))
@@ -841,16 +973,19 @@ def ne_bow(mf, mg, f, s0, s1, z0, z1, n=4, bow=0.25):
                      'source': 'RA1 WANG2013_NE_FRONTAL (bays, heights) + BEP 1F plan E1 (plan depth scaled, estimate)'}
 
 
-def lantern(mb, f, s, z0=2.05, z1=2.72):
-    """r03 (RA4-RA7: end-wall alcove and bridge-door lanterns; size an estimate): wall plate, bronze caps and corner
-    posts, warm lit body standing off the wall face at d 0.04..0.36."""
-    fbox(mb, f, s - 0.05, s + 0.05, 0.0, 0.04, z0 + 0.10, z1 - 0.10, 'bronze')
-    fbox(mb, f, s - 0.16, s + 0.16, 0.04, 0.36, z1 - 0.06, z1, 'bronze')
-    fbox(mb, f, s - 0.16, s + 0.16, 0.04, 0.36, z0, z0 + 0.07, 'bronze')
-    fbox(mb, f, s - 0.13, s + 0.13, 0.07, 0.33, z0 + 0.07, z1 - 0.06, 'led_warm')
-    for ss in (s - 0.145, s + 0.145):
-        for dd in (0.055, 0.345):
-            fbox(mb, f, ss - 0.015, ss + 0.015, dd - 0.015, dd + 0.015, z0 + 0.07, z1 - 0.06, 'bronze')
+def lantern(mb, f, s, z0=2.08, z1=2.66):
+    """r04 (RA4-RA7: end-wall alcove and bridge-door architectural sconces): sleeker bronze housing with
+    stepped hood/base caps, slim corner stiles, mid-bar, and frosted daylight glass (lantern_glass)."""
+    fbox(mb, f, s - 0.045, s + 0.045, 0.0, 0.045, z0 + 0.08, z1 - 0.08, 'bronze')
+    fbox(mb, f, s - 0.135, s + 0.135, 0.04, 0.285, z1 - 0.055, z1 - 0.015, 'bronze')
+    fbox(mb, f, s - 0.11, s + 0.11, 0.06, 0.265, z1 - 0.015, z1 + 0.015, 'bronze')       # stepped top cap
+    fbox(mb, f, s - 0.13, s + 0.13, 0.04, 0.28, z0, z0 + 0.055, 'bronze')
+    fbox(mb, f, s - 0.105, s + 0.105, 0.065, 0.255, z0 + 0.055, z1 - 0.055, 'lantern_glass')
+    zm = (z0 + z1) / 2
+    fbox(mb, f, s - 0.115, s + 0.115, 0.055, 0.268, zm - 0.012, zm + 0.012, 'bronze')    # horizontal mid-bar
+    for ss in (s - 0.115, s + 0.115):
+        for dd in (0.055, 0.265):
+            fbox(mb, f, ss - 0.012, ss + 0.012, dd - 0.012, dd + 0.012, z0 + 0.055, z1 - 0.055, 'bronze')
     LOG.setdefault('lanterns', []).append([f, round(s, 3)])
 
 
@@ -868,14 +1003,14 @@ def build_unit(mf, mg, f, o):
         unit(mf, mg, f, s0, s1, z0, z1, trans=((6.55, 6.65), (7.05, 7.15)), spand=((6.65, 7.05),), fw=0.21)
     elif t == 'door2':
         door_pair(mf, mg, f, s0, s1, z0, 2.58, z1)
-    elif t == 'arch_door':
-        door_pair(mf, mg, f, s0, s1, z0, 2.58, z1)
+    elif t == 'arch_center':              # r05 (BEP_MSEE_PLAN_1F & PB2751): fixed 2-pane storefront under SW arch (no center doors)
+        unit(mf, mg, f, s0, s1, z0, z1, mull=((s0 + s1) / 2,), trans=((2.58, 2.67),), fw=0.08, gmat='glass_door', mw=0.06)
     elif t == 'arch_side':
         unit(mf, mg, f, s0, s1, z0, z1, trans=((2.58, 2.67),), fw=0.08, gmat='glass_door')
     elif t == 'fan':
         fanlight(mf, mg, f, (s0 + s1) / 2, z0, o['zc'], o['r'])
-    elif t == 'door_end':                 # r03 (RA4-RA7 bridge doors): 1.83 m bronze pair, leaf head 2.20, transom to 3.05
-        sb = o.get('setback', SET) + 0.06
+    elif t == 'door_end':                 # r04 (RA4-RA7 bridge doors): 1.83 m bronze pair recessed 0.70 m inside brick alcove
+        sb = END_DOOR[2] + 0.06
         door_pair(mf, mg, f, s0 + 0.135, s1 - 0.135, z0, PORT_LH, z1, sb=sb)
         for a, b in ((s0, s0 + 0.135), (s1 - 0.135, s1)):
             fbox(mf, f, a, b, -sb - 0.045, -sb + 0.035, z0, z1, 'bronze')
@@ -961,20 +1096,42 @@ def facade_trim(mt, f, ops, half):
     for o in ops:
         if o['type'] in ('gf1', 'gf2'):
             fbox(mt, f, o['s0'] - 0.08, o['s1'] + 0.08, -0.02, 0.06, 0.70, 0.85, 'stone')
-        if o['type'] in ('gf1', 'gf2', 'door_end', 'alcove'):
-            a, b = o['s0'] - 0.45, o['s1'] + 0.45
+        if o['type'] in ('gf1', 'gf2', 'door_end'):
+            a, b = o['s0'] - 0.32, o['s1'] + 0.32
             fbox(mt, f, a, b, -0.02, 0.04, LINTEL[0], LINTEL[1], 'stone')
-            fbox(mt, f, a, a + 0.35, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
-            fbox(mt, f, b - 0.35, b, -0.02, 0.04, 2.80, LINTEL[0], 'stone')
-        if o['type'] == 'alcove':          # r02b: recessed end-wall entrance alcove (RA2); depth ALC_D is an estimate
+            fbox(mt, f, a, a + 0.28, -0.02, 0.04, 2.82, LINTEL[0], 'stone')
+            fbox(mt, f, b - 0.28, b, -0.02, 0.04, 2.82, LINTEL[0], 'stone')
+        if o['type'] == 'door_end':        # r04: 0.70 m deep brick recess behind end-wall bridge door (matches 0.6-0.9 m photos)
             a, b, zt = o['s0'], o['s1'], o['z1']
+            dB = -END_DOOR[2] - 0.18
+            fbox(mt, f, a - 0.18, a, dB, -T, 0.0, zt + 0.20, 'brick')
+            fbox(mt, f, b, b + 0.18, dB, -T, 0.0, zt + 0.20, 'brick')
+            fbox(mt, f, a, b, dB, -T, zt, zt + 0.20, 'stone')
+            fbox(mt, f, a, b, -END_DOOR[2] - 0.10, 0.0, 0.0, 0.006, 'terrazzo')
+        if o['type'] == 'alcove':          # r04: wide trapezoidal eared stone lintel (RA2) + 1.35 m recessed entrance alcove
+            a, b, zt = o['s0'], o['s1'], o['z1']
+            la, lb = a - 0.52, b + 0.52
+            ta, tb = a - 0.28, b + 0.28
+            zl0, zl1, zl2 = 3.05, 3.24, 3.68
+            fbox(mt, f, la, lb, -0.02, 0.055, zl0, zl1, 'stone')                     # lower shoulder course
+            fbox(mt, f, la, la + 0.30, -0.02, 0.055, 2.82, zl0, 'stone')             # dropped ears
+            fbox(mt, f, lb - 0.30, lb, -0.02, 0.055, 2.82, zl0, 'stone')
+            nf = FN(f); ni = (-nf[0], -nf[1], 0.0); tj = FACES[f][1]
+            # trapezoidal upper stone jack-arch lintel (d = -0.02 .. 0.055)
+            fquad(mt, f, [(la, 0.055, zl1), (lb, 0.055, zl1), (tb, 0.055, zl2), (ta, 0.055, zl2)], 'stone', nrm=nf)
+            fquad(mt, f, [(la, -0.02, zl1), (ta, -0.02, zl2), (tb, -0.02, zl2), (lb, -0.02, zl1)], 'stone', nrm=ni)
+            fquad(mt, f, [(ta, -0.02, zl2), (ta, 0.055, zl2), (tb, 0.055, zl2), (tb, -0.02, zl2)], 'stone', nrm=(0, 0, 1))
+            fquad(mt, f, [(la, -0.02, zl1), (la, 0.055, zl1), (ta, 0.055, zl2), (ta, -0.02, zl2)], 'stone', nrm=(-tj[0], -tj[1], 0.6))
+            fquad(mt, f, [(lb, 0.055, zl1), (lb, -0.02, zl1), (tb, -0.02, zl2), (tb, 0.055, zl2)], 'stone', nrm=(tj[0], tj[1], 0.6))
+            fbox(mt, f, ta - 0.05, tb + 0.05, -0.02, 0.07, zl2, zl2 + 0.06, 'stone')  # subtle top cornice lip
             dB = -ALC_D - 0.20
             fbox(mt, f, a - 0.20, a, dB, -T, 0.0, zt + 0.20, 'brick')                # side walls
             fbox(mt, f, b, b + 0.20, dB, -T, 0.0, zt + 0.20, 'brick')
             fbox(mt, f, a, b, dB, -T, zt, zt + 0.20, 'stone')                       # soffit
             fbox(mt, f, a, b, -ALC_D - 0.10, 0.0, 0.0, 0.006, 'terrazzo')            # alcove floor (to the glazing)
             LOG['alcove'] = {'half_width': ALC_W, 'head': ALC_H, 'depth': ALC_D, 'door_pair_w': 1.83, 'side_lights': True,
-                             'source': 'RA2 (span) + RA4-RA7 (513de6a3): 2.80 x 1.35 x 3.05, bronze 1.83 pair with '
+                             'lintel': 'trapezoidal eared stone jack-arch (RA2)',
+                             'source': 'RA2 (span + trapezoidal lintel) + RA4-RA7 (513de6a3): 2.80 x 1.35 x 3.05, bronze 1.83 pair with '
                                        'side-lights and transom, lantern on the SW pier; depth / lantern size estimates'}
     # base course (plinth), interrupted at openings that reach the ground
     doors = sorted((o['s0'], o['s1']) for o in ops if o['z0'] <= 0.001)
@@ -1182,9 +1339,9 @@ def build_roof():
     # membrane deck on insulation over the roof slab
     for c in cells(-RIDGE_X + tw, RIDGE_X - tw, -RIDGE_Y + tw, RIDGE_Y - tw, [stair_hole('SE'), CORE_HOLE]):
         ms.box(c[0], c[1], c[2], c[3], LV['R'], Z_DECK, 'membrane', skip=('-z',))      # openings: SE + r03 core stair heads
-    # penthouses (LiDAR roof_spec.json, tops 19.68).  r02b (RA1, WANG2013 IMG_1747/1762): vertical-ribbed crimson /
-    # maroon painted metal siding with red coping caps (replaces the estimated grey panel + louvre bands)
-    for name, (x0, x1, y0, y1) in (('B', (6.0, 15.5, -3.0, 6.5)), ('A', (20.5, 30.5, 0.5, 7.5))):
+    # penthouses (LiDAR roof_spec.json & rooftop_objects.json, tops 19.68).  r04: PH B exact LiDAR (-3.0..6.5),
+    # PH A NE trimmed 7.5 -> 7.0 per rooftop_objects.json & Esri z20 walkway clearance.
+    for name, (x0, x1, y0, y1) in (('B', (6.0, 15.5, -3.0, 6.5)), ('A', (20.5, 30.5, 0.5, 7.0))):
         ztop = 19.68
         zr = ztop - 0.12
         mp.box(x0, x1, y0, y1, Z_DECK, zr, 'ph_crimson', skip=('-z', '+z'))      # r03: B open below too
@@ -1199,15 +1356,27 @@ def build_roof():
                 mp.box(xx, xx + sg * 0.035, ya - 0.025, ya + 0.025, Z_DECK, zr, 'ph_crimson', skip=('-z', '+z'))
         if name == 'A':
             mp.box(29.0, 30.0, y1, y1 + 0.05, Z_DECK, Z_DECK + 2.2, 'fascia')    # roof access door
-    # PH B footprint = LiDAR penthouses_gt_18p2[0] (X'' 6.0..15.5, Y' -3.0..6.5); the dark block NE/NW of it in Esri
-    # z20 is its cast shadow (deck-level LiDAR returns there), not roof structure.
+    # PH B footprint = LiDAR penthouses_gt_18p2[0] (X'' 6.0..15.5, Y' -3.0..6.5); PH A = (20.5..30.5, 0.5..7.0).
     # r02: PH3 (LiDAR u 21.5..23, v 4..6, top 18.6) reads in Esri z20 as a round domed tank on a curb (was a box)
     mp.box(-24.0, -21.2, 3.9, 6.4, Z_DECK, Z_DECK + 0.25, 'mech_grey')
     for r, za, zb in ((0.95, Z_DECK + 0.25, 18.20), (0.80, 18.20, 18.40), (0.56, 18.40, 18.53), (0.30, 18.53, 18.60)):
-        mp.cyl(-22.6, 5.15, r, za, zb, 'mech_grey', seg=20)
+        mp.cyl(-22.6, 5.15, r, za, zb, 'roof_white', seg=20)
     # r02: LiDAR item u 23..25 (p50 16.64, max 18.13) = fan unit + exhaust stack (was a solid 2.7 m block)
-    mp.box(-25.0, -23.2, -1.3, 0.8, Z_DECK, 16.64, 'mech_grey')
+    mp.box(-25.0, -23.2, -1.3, 0.8, Z_DECK, 16.64, 'panel_metal', mats={'+z': 'roof_white'})
     mp.cyl(-23.7, -0.25, 0.2, 16.64, 18.13, 'stack_white', seg=10)
+    # r04/r05: NW-deck insulated horizontal duct/pipe runs, gooseneck vents, & service hatch matching Esri z20 aerial
+    for x0, x1, y0, y1 in ((-24.8, -19.2, -1.8, -1.35), (-22.9, -22.45, -1.35, 3.9), (-21.8, -16.2, 0.3, 0.75),
+                           (-16.5, -11.0, 8.3, 8.65), (-11.0, -5.0, 8.3, 8.65), (-19.2, -16.2, -2.5, -2.15)):
+        mp.box(x0, x1, y0, y1, Z_DECK + 0.28, Z_DECK + 0.56, 'pipe_insul')
+        mp.box(x0 + 0.3, x0 + 0.5, y0 + 0.05, y1 - 0.05, Z_DECK, Z_DECK + 0.28, 'mech_grey')
+        mp.box(x1 - 0.5, x1 - 0.3, y0 + 0.05, y1 - 0.05, Z_DECK, Z_DECK + 0.28, 'mech_grey')
+    # r05: minor NW/central rooftop vents & mushroom exhaust cowls from Esri z20
+    for vx, vy, vr, vh in ((-14.0, 4.2, 0.24, 0.70), (-12.5, 4.2, 0.24, 0.70), (-14.0, -7.2, 0.28, 0.65),
+                           (-5.5, 3.0, 0.22, 0.65), (-18.2, 5.5, 0.26, 0.75), (-25.5, -5.5, 0.24, 0.70),
+                           (-4.0, -8.2, 0.26, 0.65), (1.0, 6.2, 0.25, 0.70), (17.5, -6.5, 0.26, 0.70)):
+        mp.cyl(vx, vy, vr * 0.65, Z_DECK, Z_DECK + vh - 0.14, 'panel_metal', seg=10)
+        mp.cyl(vx, vy, vr, Z_DECK + vh - 0.14, Z_DECK + vh, 'roof_white', seg=12)
+    mp.box(25.8, 27.6, -2.6, -1.2, Z_DECK, Z_DECK + 0.45, 'panel_metal', mats={'+z': 'roof_white'})  # SE roof hatch
     units = [(19.5, 23, 8, 10, 16.5), (28.5, 30, -10, -7.5, 16.6), (28.5, 30.5, 8, 10, 16.6), (-16.5, -14.5, 8, 9.5, 16.4),
              (-22.5, -19.5, -10, -8.5, 16.5), (-7.5, -6.5, -1.5, 0, 16.3), (-17.5, -16, 0, 1, 16.3), (-10, -9, 1.5, 2.5, 16.3),
              # r02: smaller units read from the Esri z20 orthophoto (NE-up crop, +-1 m), below the LiDAR 0.7 m / 3-cell
@@ -1223,10 +1392,13 @@ def build_roof():
         mp.cyl(sx, sy, 0.13, Z_DECK, zt, 'stack_white', seg=10)
     STATS['roof_units'] = len(units)
     for x0, x1, y0, y1, zt in units:
-        mp.box(x0, x1, y0, y1, Z_DECK, zt, 'mech_grey')
-        mp.face([(x0 + 0.1, y0 + 0.1, zt + 0.003), (x1 - 0.1, y0 + 0.1, zt + 0.003), (x1 - 0.1, y1 - 0.1, zt + 0.003),
-                 (x0 + 0.1, y1 - 0.1, zt + 0.003)], 'spandrel', nrm=(0, 0, 1))
-        mp.box(x0 + 0.2, x0 + 0.35, y0 + 0.2, y0 + 0.35, Z_DECK - 0.01, Z_DECK + 0.0, 'mech_grey')
+        mp.box(x0, x1, y0, y1, Z_DECK, zt, 'panel_metal', mats={'+z': 'roof_white'})
+        # subtle top equipment fan/curb detail (light grey metal matching Esri z20, not black rectangles)
+        cx_, cy_ = (x0 + x1) / 2, (y0 + y1) / 2
+        rw = min(x1 - x0, y1 - y0) * 0.28
+        if rw >= 0.18:
+            mp.cyl(cx_, cy_, rw, zt, zt + 0.08, 'mech_grey', seg=12)
+        mp.box(x0 + 0.05, x1 - 0.05, y0 + 0.05, y1 - 0.05, Z_DECK - 0.01, Z_DECK + 0.08, 'mech_grey')
     for m in (mr, ms, mp):
         m.build()
 
@@ -1248,6 +1420,10 @@ LECT_Y = -11.975                            # r02: partition between the lecture
 LECT_HOLE = (-29.68 + TH / 2, -14.84 - TH / 2, LECT_Y + TH / 2, -CW - TH / 2)   # B slab opening under the tiered hall
 SB_STAIR = (8.0, 17.5, 8.35, 9.70)          # straight service stair B -> SB, top at X''=8.0
 LOBBY_CEIL = 5.30                           # r02: NE entrance lobby ceiling, above the 4.47 m portal glass head (RA1)
+SPINE_CEIL = 5.30                           # r04 (RA9): continuous 5.30 m spine/crossing/under-gallery soffit NE of Y' -10.2
+PASS_CEIL = 4.85                            # r04 (RA9): 1F NE passage 2x2 acoustic lay-in ceiling at bottom of Brown stone band
+VEST_SOFFIT = 3.79                          # r04/r05 (PB2751): under-gallery soffit directly over SW vestibules 1H05/1H04
+SOFFIT_Y = -13.6                            # r05: aligned cleanly to SW vestibule glass line (zero chunky hanging step boxes)
 # r03 core block NE of the Brown atrium (RA4-RA7 513de6a3 measurement sheet; RA8 c8130e34).  Estimates unless noted.
 BW_X = 7.22                                 # Brown wall NW face (X''), measured on the RQ6/RQ7 sheet
 CORE_LAND = 1.0                             # core stair end landings (fits the 4.06 m enclosure)
@@ -1265,7 +1441,7 @@ CLOSET = (11.575, 14.765, -2.75, -1.40)     # janitor closet SE of the stair (es
 EDGE_MOD = {('1F', 1, 7.42): None,          # lobby | passage + Starbucks: built by the r03 Starbucks front instead
             ('2F', 1, 7.42): (JOG[2], IN_Y), ('3F', 1, 7.42): (JOG[2], IN_Y),     # NE of the jog only
             ('3F', -1, 7.42): (UPL_Y, IN_Y)}                                       # 3F side corridor opens here
-EDGE_DOORS = {('1F', 1, -7.42): ((6.425, 1.05), (7.475, 1.05))}                    # closed pair (BEP 1F plan E1)
+EDGE_DOORS = {('1F', 1, -7.42): ((6.95, 1.85),)}                                     # r05: true closed double-door pair (BEP 1F plan E1)
 PARTS = []                                  # (level, axis, c, a0, a1, th) for troffer clearance
 TROW = [0.0] + [s * v for v in (3.0, 5.4, 7.8, 10.2, 12.6, 15.0) for s in (1, -1)]
 
@@ -1771,14 +1947,15 @@ def zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
             cdoor(x0 + 1.2)
             conf_set(z0, cx, aY((CW + ys) / 2 + 0.3), 2)
         else:
-            sub(ys, [cx + 1.6])
+            ys_use = 11.2 if (lv == '1F' and sd == 1 and x1 > 30.0) else ys       # r04: clears SE 1F bridge-door recess (Y' 8.22..10.33)
+            sub(ys_use, [cx + 1.6])
             cdoor(cx - 1.6)
-            office_set(z0, cx, sd, IN_Y, ys, 2)
+            office_set(z0, cx, sd, IN_Y, ys_use, 2)
             if kind == 'tunnel':
                 for j in range(3):
                     inst('shelf', cx + 2.5, aY(CW + 1.5 + j * 1.2), z0, yaw_face(-1, 0))
             else:
-                conf_set(z0, cx, aY((CW + ys) / 2 + 0.2), 2)
+                conf_set(z0, cx, aY((CW + ys_use) / 2 + 0.2), 2)
     elif kind == 'stair':
         k = 'SE' if x0 > 0 else 'NW'
         n_, f_, d, y0, y1 = STAIRS[k]
@@ -1841,12 +2018,32 @@ def build_level(lv):
         for yy in dxs:
             ops.append(dop(sd * yy, z0))
             door(md, 'y', x, sd * yy, z0, side=1 if x > 0 else -1)
-        for yy, w in EDGE_DOORS.get((lv, sd, x), ()):            # r03: closed leaves (BEP 1F plan E1, estimate)
+        for yy, w in EDGE_DOORS.get((lv, sd, x), ()):            # r05: true closed double-door pair (BEP 1F plan E1)
             ops.append(dop(sd * yy, z0, w))
-            door(md, 'y', x, sd * yy, z0, w, side=1 if x > 0 else -1, open_=False)
+            if w >= 1.5:
+                # single continuous white frame with twin honey-wood leaves, vision lites & paired steel pulls
+                a_, b_, e_ = sd * yy - w / 2, sd * yy + w / 2, TH / 2 + 0.012
+                md.box(x - e_, x + e_, a_, a_ + 0.05, z0, z0 + 2.13, 'paint_white')
+                md.box(x - e_, x + e_, b_ - 0.05, b_, z0, z0 + 2.13, 'paint_white')
+                md.box(x - e_, x + e_, a_, b_, z0 + 2.08, z0 + 2.13, 'paint_white')
+                mid_ = sd * yy
+                for la, lb in ((a_ + 0.055, mid_ - 0.008), (mid_ + 0.008, b_ - 0.055)):
+                    vl0, vl1 = (la + lb) / 2 - 0.08, (la + lb) / 2 + 0.08
+                    md.box(x - 0.022, x + 0.022, la, vl0, z0 + 0.01, z0 + 2.07, 'wood_warm')
+                    md.box(x - 0.022, x + 0.022, vl1, lb, z0 + 0.01, z0 + 2.07, 'wood_warm')
+                    md.box(x - 0.022, x + 0.022, vl0, vl1, z0 + 0.01, z0 + 1.05, 'wood_warm')
+                    md.box(x - 0.022, x + 0.022, vl0, vl1, z0 + 1.85, z0 + 2.07, 'wood_warm')
+                    md.face([(x + 0.002, vl0, z0 + 1.05), (x + 0.002, vl1, z0 + 1.05),
+                             (x + 0.002, vl1, z0 + 1.85), (x + 0.002, vl0, z0 + 1.85)], 'glass_interior', nrm=(1, 0, 0))
+                for py_ in (mid_ - 0.09, mid_ + 0.09):
+                    md.box(x - 0.06, x + 0.06, py_ - 0.012, py_ + 0.012, z0 + 0.92, z0 + 1.24, 'steel')
+            else:
+                door(md, 'y', x, sd * yy, z0, w, side=1 if x > 0 else -1, open_=False)
         zt = ZTOP[lv] if 'stair' in kinds else z1                  # stair enclosures run slab to slab
         if lv == '1F' and 'lobby' in kinds:
             zt = max(zt, LOBBY_CEIL + 0.05)                        # r02: lobby side walls reach its higher ceiling
+        if lv == '1F' and 'sbux' in kinds:
+            zt = max(zt, PASS_CEIL + 0.05)                         # r04: NE passage SE end wall seals cleanly to 4.85 m ceiling
         iwall(mw, lv, 'y', x, sd * rng[0], sd * rng[1], z0, zt, ops)
     for (sd, x0, x1, kind) in zs:
         zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr)
@@ -1884,12 +2081,12 @@ def posters(mx, lv, sd, z0, ops, opens):
         if any(a < xc + 0.33 and b > xc - 0.33 for a, b in blocked):
             continue
         last = xc
-        yb, yf = sd * CY, sd * (CY - 0.025)
-        mx.box(xc - 0.32, xc + 0.32, min(yb, yf), max(yb, yf), z0 + 1.25, z0 + 2.15, 'black_plastic',
+        yb, yf = sd * CY, sd * (CY - 0.010)                                            # r05: slim 10 mm flush-mounted bronze frames
+        mx.box(xc - 0.30, xc + 0.30, min(yb, yf), max(yb, yf), z0 + 1.28, z0 + 2.12, 'bronze',
                skip=('+y',) if sd > 0 else ('-y',))
-        yp = sd * (CY - 0.027)
+        yp = sd * (CY - 0.012)
         mat = ('poster_a', 'poster_b', 'poster_c')[(j + (3 if sd > 0 else 0)) % 3]
-        mx.face([(xc - 0.28, yp, z0 + 1.29), (xc + 0.28, yp, z0 + 1.29), (xc + 0.28, yp, z0 + 2.11), (xc - 0.28, yp, z0 + 2.11)],
+        mx.face([(xc - 0.27, yp, z0 + 1.31), (xc + 0.27, yp, z0 + 1.31), (xc + 0.27, yp, z0 + 2.09), (xc - 0.27, yp, z0 + 2.09)],
                 mat, nrm=(0, -sd, 0))
         n += 1
     STATS['posters'] = STATS.get('posters', 0) + n
@@ -1929,8 +2126,8 @@ def vestibule(mx, sg, xi, xo, yi, ye, xd, z0, zv, ztop=None, dw=1.8):
     mx.box(xi - 0.3, xi + 0.3, yi + ns * 0.15, yi - ns * 0.75, z0, ztop or zv + 0.08, 'stone_int')   # corner post
     ga, gb = sorted((xi + sg * 0.3, xo))
     ha, hb = sorted((yi + ns * 0.15, ye))
-    mx.face([(ga, yi, z0), (gb, yi, z0), (gb, yi, zv), (ga, yi, zv)], 'glass_door', nrm=(0, -ns, 0))
-    mx.face([(xi, ha, z0), (xi, hb, z0), (xi, hb, zv), (xi, ha, zv)], 'glass_door', nrm=(-sg, 0, 0))
+    mx.face([(ga, yi, z0), (gb, yi, z0), (gb, yi, zv), (ga, yi, zv)], 'glass_vestibule', nrm=(0, -ns, 0))
+    mx.face([(xi, ha, z0), (xi, hb, z0), (xi, hb, zv), (xi, ha, zv)], 'glass_vestibule', nrm=(-sg, 0, 0))
     for za, zb in ((z0, z0 + 0.10), (zv - 0.08, zv)):                          # sills and heads
         mx.box(ga, gb, yi - 0.04, yi + 0.04, za, zb, 'brushed_metal')
         mx.box(xi - 0.04, xi + 0.04, ha, hb, za, zb, 'brushed_metal')
@@ -1966,6 +2163,13 @@ def r03_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         floor_fin(mx, x0, x1 - TH / 2, -UPL_Y + TH / 2, CORE_Y[0], z0, 'terrazzo')
         iwall(mw, lv, 'x', -UPL_Y, x0, x1, z0, zc, [dop(9.0, z0)])
         door(md, 'x', -UPL_Y, 9.0, z0, side=-1)
+        # r05: framed floor directory on SE end wall of upper elevator lobby + ceiling downlights so lobby reads crisp & bright
+        xw_l = x1 - TH / 2
+        mx.box(xw_l - 0.025, xw_l, -7.65, -6.55, z0 + 1.25, z0 + 2.05, 'bronze', skip=('+x',))
+        mx.face([(xw_l - 0.028, -7.60, z0 + 1.30), (xw_l - 0.028, -6.60, z0 + 1.30),
+                 (xw_l - 0.028, -6.60, z0 + 2.00), (xw_l - 0.028, -7.60, z0 + 2.00)], 'screen_dir', nrm=(-1, 0, 0))
+        for lx_ in (9.2, 11.4, 13.6):
+            disc(mx, lx_, -7.12, CEIL[lv] - 0.005, 0.12, 'pendant_bright')
         lab_set(z0, x0, x1, sd, y_in=UPL_Y)
         build_core(lv, mw, md, mx, corr)
     elif kind == 'nejog':                    # 2F / 3F corridor jog round the core stair (RA8 a)
@@ -1974,6 +2178,12 @@ def r03_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         door(md, 'x', JOG[2], xd, z0, side=1)
         for xx in (JOG[0], JOG[1]):
             iwall(mw, lv, 'y', xx, CW, JOG[2], z0, zc)
+        # r05: wayfinding signage & extra lighting in 2F/3F corridor jog
+        mx.box(BW_X - 0.02, BW_X, -0.55, 0.55, z0 + 1.30, z0 + 2.05, 'bronze', skip=('+x',))
+        mx.face([(BW_X - 0.022, -0.50, z0 + 1.35), (BW_X - 0.022, 0.50, z0 + 1.35),
+                 (BW_X - 0.022, 0.50, z0 + 2.00), (BW_X - 0.022, -0.50, z0 + 2.00)], 'poster_b', nrm=(-1, 0, 0))
+        for lx_, ly_ in ((6.4, 2.6), (9.4, 2.6), (12.4, 2.6)):
+            disc(mx, lx_, ly_, CEIL[lv] - 0.005, 0.12, 'pendant_bright')
         corr[sd].append(dop(14.1, z0, 0.9))
         door(md, 'x', CW, 14.1, z0, 0.9, side=1, open_=False)
         if lv == '2F':
@@ -1991,39 +2201,66 @@ def r03_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
 
 def build_core(lv, mw, md, mx, corr):
     """Brown-wall stair in the corridor line (enclosure Y' -2.63..1.17), elevator / shaft core SW of it (two cars facing
-    SW), janitor closet SE of it.  RA4-RA7 sheet + RA8; thicknesses and positions are estimates."""
+    SW), janitor closet SE of it.  RA4-RA7 sheet + RA8; r04 patch C starts all cross-walls at BW_X + TH (7.37) so
+    no end face is coplanar with the blue-grey Brown wall at X'' = 7.22."""
     z0, zt = LV[lv], ZTOP[lv]
     iwall(mw, lv, 'y', BW_X + TH / 2, CORE_Y[0], PASS_Y[0], z0, zt,
           mA='paint_bluegrey' if lv == '1F' else 'paint_cream', mB='paint_white')          # Brown wall
     dx, dw = (8.255, 0.95) if lv == '1F' else (7.90, 0.90)
-    iwall(mw, lv, 'x', 1.265, BW_X, CLOSET[0], z0, zt, [dop(dx, z0, dw)], mA='paint_white', mB='paint_cream', th=0.19)
+    x_st = BW_X + TH                                                                       # r04 patch C: recessed behind Brown face
+    iwall(mw, lv, 'x', 1.265, x_st, CLOSET[0], z0, zt, [dop(dx, z0, dw)], mA='paint_white', mB='paint_cream', th=0.19)
     door(md, 'x', 1.265, dx, z0, dw, side=1, th=0.19, open_=False)
     iwall(mw, lv, 'y', 11.5, -2.63, 1.17, z0, zt, mA='paint_white', mB='paint_cream')
-    iwall(mw, lv, 'x', -2.765, BW_X, CLOSET[0], z0, zt, mA='concrete', mB='paint_white', th=0.27)
+    iwall(mw, lv, 'x', -2.765, x_st, CLOSET[0], z0, zt, mA='concrete', mB='paint_white', th=0.27)
     iwall(mw, lv, 'x', -2.825, CLOSET[0], 14.765, z0, zt, mA='concrete', mB='paint_white')
-    iwall(mw, lv, 'x', -6.02, BW_X, 14.765, z0, zt, mA='paint_cream', mB='concrete', th=0.18)
+    if lv == '1F':
+        # seamless blue-grey return inside elevator recess (7.37..8.115), cream inside elevator lobby (8.115..14.765)
+        iwall(mw, lv, 'x', -6.02, x_st, 8.115, z0, zt, mA='paint_bluegrey', mB='concrete', th=0.18)
+        iwall(mw, lv, 'x', -6.02, 8.115, 14.765, z0, zt, mA='paint_cream', mB='concrete', th=0.18)
+    else:
+        iwall(mw, lv, 'x', -6.02, x_st, 14.765, z0, zt, mA='paint_cream', mB='concrete', th=0.18)
     for xx in SHAFTS:
         iwall(mw, lv, 'y', xx, -5.93, -2.90, z0, zt, mA='concrete')
-    for c in CARS:                           # car doors, header and call button panel on the lobby face
+    for c in CARS:                           # r05: stainless elevator doors w/ center seam, jambs, illuminated floor indicators & call panels
         mx.box(c - 0.55, c + 0.55, -6.122, -6.11, z0, z0 + 2.2, 'elevator')
-        mx.box(c - 0.65, c + 0.65, -6.13, -6.11, z0 + 2.2, z0 + 2.4, 'brushed_metal')
-        mx.box(c + 0.80, c + 0.90, -6.125, -6.11, z0 + 1.0, z0 + 1.25, 'brushed_metal')
+        mx.box(c - 0.008, c + 0.008, -6.128, -6.11, z0, z0 + 2.2, 'black_plastic')          # center door seam
+        for sx_ in (-0.61, 0.61):
+            mx.box(c + sx_ - 0.06, c + sx_ + 0.06, -6.132, -6.11, z0, z0 + 2.2, 'brushed_metal')
+        mx.box(c - 0.67, c + 0.67, -6.135, -6.11, z0 + 2.2, z0 + 2.38, 'brushed_metal')
+        mx.box(c - 0.24, c + 0.24, -6.142, -6.11, z0 + 2.40, z0 + 2.58, 'black_plastic')    # floor indicator housing
+        mx.face([(c - 0.18, -6.145, z0 + 2.44), (c + 0.18, -6.145, z0 + 2.44),
+                 (c + 0.18, -6.145, z0 + 2.54), (c - 0.18, -6.145, z0 + 2.54)], 'led_warm', nrm=(0, -1, 0))
+        mx.box(c + 0.78, c + 0.92, -6.128, -6.11, z0 + 0.98, z0 + 1.28, 'brushed_metal')    # call button plate
+        mx.face([(c + 0.82, -6.132, z0 + 1.08), (c + 0.88, -6.132, z0 + 1.08),
+                 (c + 0.88, -6.132, z0 + 1.14), (c + 0.82, -6.132, z0 + 1.14)], 'led_warm', nrm=(0, -1, 0))
     corr[-1].append(dop(13.2, z0, 0.9))      # janitor closet door
     door(md, 'x', -CW, 13.2, z0, 0.9, side=-1, open_=False)
     STATS['brown_wall'] = STATS.get('brown_wall', 0) + 1
 
 
 def r03_secore(lv, mw, md, mx, z0):
-    """1F SW: recess off the atrium with a double door to the elevator lobby, the lobby, restrooms (RA4 / RA5)."""
+    """1F SW: recess off the atrium with a double door to the elevator lobby, the lobby, restrooms (RA4 / RA5).
+    r04 (RA9): raised to SPINE_CEIL 5.30 m with 1.00 m wainscot, 4.85-5.295 m stone band, and bright lobby downlights."""
     zc = CEIL[lv] + 0.05
-    iwall(mw, lv, 'y', 8.115, -8.24, CORE_Y[0], z0, 3.95, [dop(-7.53, z0, 1.4)], mA='paint_bluegrey', mB='paint_cream')
+    iwall(mw, lv, 'y', 8.115, -8.24, CORE_Y[0], z0, z0 + SPINE_CEIL + 0.05, [dop(-7.53, z0, 1.4)], mA='paint_bluegrey', mB='paint_cream')
     for yy in (-7.88, -7.18):
         door(md, 'y', 8.115, yy, z0, 0.7, side=1)
-    mx.box(7.21, 8.19, -9.90, -8.24, z0, z0 + 3.90, 'paint_bluegrey', skip=('-z', '+z'))      # pier recess | W1
-    mx.box(7.19, 7.21, -9.90, -8.24, z0, z0 + 0.39, 'stone_int')
-    mx.box(7.18, 7.21, -9.90, -8.24, z0 + 3.25, z0 + 3.60, 'stone_beige')
-    floor_fin(mx, 8.19, 14.765, -9.90, CORE_Y[0], z0, 'terrazzo')
-    floor_fin(mx, 7.345, 8.04, -8.24, CORE_Y[0], z0, 'terrazzo')
+    # recessed-door pier between elevator recess (-8.24) and frosted window (-9.90), full height to 5.30 m
+    mx.box(7.21, 8.19, -9.90, -8.24, z0, z0 + SPINE_CEIL, 'paint_bluegrey', skip=('-z', '+z'))
+    mx.box(7.19, 7.21, -9.90, -8.24, z0, z0 + 0.89, 'stone_int')
+    mx.box(7.178, 7.21, -9.90, -8.24, z0 + 0.89, z0 + 1.00, 'stone_int')             # 1.00 m wainscot cap (RA9)
+    mx.box(7.175, 7.21, -9.90, -8.24, z0 + 4.85, z0 + 4.96, 'stone_beige')           # 4.85-5.295 m stone frieze (RA9)
+    mx.box(7.188, 7.21, -9.90, -8.24, z0 + 4.96, z0 + 5.295, 'stone_beige')
+    # matching 1.00 m limestone wainscot on recess back wall beside double door
+    for ya_, yb_ in ((-8.24, -8.23), (-6.83, CORE_Y[0])):
+        if yb_ - ya_ > 0.05:
+            mx.box(8.02, 8.04, ya_, yb_, z0, z0 + 1.00, 'stone_int')
+    floor_fin(mx, 8.19, 14.765, -9.90, -8.24, z0, 'terrazzo')
+    floor_fin(mx, 7.345, 14.765, -8.24, CORE_Y[0], z0, 'terrazzo')             # r05: cleanly butt-jointed at X'' 7.345 (zero coplanar hairline!)
+    # r04: warm recessed downlights in 1F elevator lobby so recess view reads crisp and well-lit
+    for lx in (9.4, 11.4, 13.4):
+        for ly in (-7.2, -8.8):
+            disc(mx, lx, ly, z0 + CEIL[lv] - 0.005, 0.11, 'pendant_bright')
     iwall(mw, lv, 'x', -9.975, 7.42, 13.2, z0, zc, [dop(9.5, z0, 0.9)], mA='paint_white', mB='paint_cream')
     door(md, 'x', -9.975, 9.5, z0, 0.9, side=-1, open_=False)
     iwall(mw, lv, 'y', 13.2, -13.42, -9.975, z0, zc, mA='paint_white')
@@ -2038,64 +2275,95 @@ def r03_secore(lv, mw, md, mx, z0):
 
 
 def glazing(mx, axis, c, a, b, z0, zh, step=0.56):
-    """r03: black-framed storefront run (glass, mullions about `step` apart, sill) along `axis` at c from a to b."""
+    """r04: clear interior storefront run (glass_interior, slim black mullions, sill) along `axis` at c from a to b."""
     n = max(1, int(round((b - a) / step)))
     if axis == 'y':
-        mx.face([(c, a, z0), (c, b, z0), (c, b, zh), (c, a, zh)], 'glass_door', nrm=(-1, 0, 0))
-        mx.box(c - 0.04, c + 0.04, a, b, z0, z0 + 0.08, 'black_plastic')
+        mx.face([(c, a, z0), (c, b, z0), (c, b, zh), (c, a, zh)], 'glass_interior', nrm=(-1, 0, 0))
+        mx.box(c - 0.035, c + 0.035, a, b, z0, z0 + 0.07, 'black_plastic')
     else:
-        mx.face([(a, c, z0), (b, c, z0), (b, c, zh), (a, c, zh)], 'glass_door', nrm=(0, -1, 0))
-        mx.box(a, b, c - 0.04, c + 0.04, z0, z0 + 0.08, 'black_plastic')
+        mx.face([(a, c, z0), (b, c, z0), (b, c, zh), (a, c, zh)], 'glass_interior', nrm=(0, -1, 0))
+        mx.box(a, b, c - 0.035, c + 0.035, z0, z0 + 0.07, 'black_plastic')
     for i in range(n + 1):
         s = a + (b - a) * i / n
         if axis == 'y':
-            mx.box(c - 0.03, c + 0.03, s - 0.022, s + 0.022, z0, zh, 'black_plastic')
+            mx.box(c - 0.025, c + 0.025, s - 0.016, s + 0.016, z0, zh, 'black_plastic')
         else:
-            mx.box(s - 0.022, s + 0.022, c - 0.03, c + 0.03, z0, zh, 'black_plastic')
+            mx.box(s - 0.016, s + 0.016, c - 0.025, c + 0.025, z0, zh, 'black_plastic')
 
 
 def r03_sbux(lv, mx, z0):
-    """1F NE: passage lobby -> SE corridor (round column) and the Starbucks behind black-framed glass (RA6 / RA7 photos,
-    BEP 1F plan).  Front positions scaled from the plan; counter, back bar, menus and seating are estimates."""
-    zc, ya = z0 + CEIL[lv], PASS_Y[1]
+    """1F NE: passage lobby -> SE corridor (smooth round column built in MSEE2_columns) and Starbucks behind clear
+    interior glass (RA6/RA7/RA9).  r04: 4.85 m passage ceiling bulkheads, SE passage limestone wainscot + framed ECE
+    displays, and brighter warm Starbucks interior lighting."""
+    zc, zp, ya = z0 + CEIL[lv], z0 + PASS_CEIL, PASS_Y[1]
     floor_fin(mx, 7.345, 14.765, PASS_Y[0], ya, z0, 'terrazzo')
-    mx.cyl(7.57, 5.48, 0.45, z0, zc, 'paint_cream', seg=24, caps=False)
-    mx.box(7.345, 7.495, PASS_Y[0], ya, zc, z0 + LOBBY_CEIL + 0.05, 'paint_cream')     # bulkhead lobby | passage
+    # bulkhead lobby (5.30) | passage (4.85) — skip -z/+z to avoid coplanar ceiling Z-fighting
+    mx.box(7.345, 7.495, PASS_Y[0], ya, zp, z0 + SPINE_CEIL + 0.05, 'paint_cream', skip=('-z', '+z'))
+    # bulkhead passage (4.85) | SE corridor (3.60) along Y' = 1.36 from stair end X'' 11.50 to 14.84
+    mx.face([(11.50, PASS_Y[0], zc), (14.84, PASS_Y[0], zc), (14.84, PASS_Y[0], zp), (11.50, PASS_Y[0], zp)],
+            'paint_cream', nrm=(0, 1, 0))
+    # r04: 1.00 m limestone wainscot + framed ECE display wall at SE end of NE passage (X'' = 14.765, Y' = 1.36..8.11)
+    xw_p = 14.765
+    mx.box(xw_p - 0.022, xw_p, PASS_Y[0] + 0.02, ya - 0.02, z0, z0 + 0.89, 'stone_int')
+    mx.box(xw_p - 0.032, xw_p, PASS_Y[0] + 0.02, ya - 0.02, z0 + 0.89, z0 + 1.00, 'stone_int')
+    mx.box(xw_p - 0.025, xw_p, PASS_Y[0] + 0.02, ya - 0.02, z0 + 3.55, z0 + 3.63, 'stone_beige')  # architectural belt align w/ corridor head
+    # three framed Purdue ECE architectural / directory display panels on SE passage wall
+    for yc_, hw_, mat_ in ((2.65, 0.72, 'poster_b'), (4.70, 0.95, 'screen_dir'), (6.75, 0.72, 'poster_a')):
+        mx.box(xw_p - 0.045, xw_p, yc_ - hw_, yc_ + hw_, z0 + 1.30, z0 + 2.55, 'bronze', skip=('+x',))
+        mx.face([(xw_p - 0.048, yc_ - hw_ + 0.06, z0 + 1.36), (xw_p - 0.048, yc_ + hw_ - 0.06, z0 + 1.36),
+                 (xw_p - 0.048, yc_ + hw_ - 0.06, z0 + 2.49), (xw_p - 0.048, yc_ - hw_ + 0.06, z0 + 2.49)],
+                mat_, nrm=(-1, 0, 0))
+    # matching 1.00 m limestone wainscot on core stair NE wall (Y' = 1.36) split cleanly around stair door 7.78..8.73
+    for xa_, xb_ in ((7.37, 7.74), (8.77, 11.50)):
+        mx.box(xa_, xb_, PASS_Y[0], PASS_Y[0] + 0.022, z0, z0 + 0.89, 'stone_int')
+        mx.box(xa_, xb_, PASS_Y[0], PASS_Y[0] + 0.032, z0 + 0.89, z0 + 1.00, 'stone_int')
     # NW front to the lobby: two glazed runs, a charcoal pier, solid wall behind the lobby vestibule
     glazing(mx, 'y', 7.42, ya, 9.51, z0, z0 + 2.55)
     glazing(mx, 'y', 7.42, 10.26, 12.51, z0, z0 + 2.55)
     mx.box(7.345, 7.495, 9.51, 10.26, z0, z0 + 2.55, 'paint_charcoal')
     mx.box(7.345, 7.495, 12.51, IN_Y, z0, z0 + 2.55, 'paint_cream')
     mx.box(7.345, 7.495, ya, IN_Y, z0 + 2.55, zc, 'paint_charcoal')
-    mx.box(7.345, 7.495, ya, IN_Y, zc, z0 + LOBBY_CEIL + 0.05, 'paint_cream')
-    # SW front to the passage, door pair near its SE end
+    mx.box(7.345, 7.495, ya, IN_Y, zc, z0 + SPINE_CEIL + 0.05, 'paint_cream')
+    # SW front to the passage, door pair near its SE end (charcoal bulkhead 2.55..3.60, cream closure 3.60..4.85)
     glazing(mx, 'x', ya, 7.495, 9.40, z0, z0 + 2.55)
     glazing(mx, 'x', ya, 9.50, 13.80, z0, z0 + 2.55)
     mx.box(9.40, 9.50, ya - 0.05, ya + 0.05, z0, z0 + 2.55, 'paint_charcoal')
-    mx.box(13.80, 14.765, ya - 0.075, ya + 0.075, z0, zc, 'paint_cream')
+    mx.box(13.80, 14.765, ya - 0.075, ya + 0.075, z0, zp, 'paint_cream')
     mx.box(7.495, 13.80, ya - 0.05, ya + 0.05, z0 + 2.55, zc, 'paint_charcoal')
+    mx.box(7.495, 13.80, ya - 0.05, ya + 0.05, zc, zp, 'paint_cream', skip=('-z', '+z'))
     for xx in (12.2, 12.9, 13.6):
-        mx.box(xx - 0.03, xx + 0.03, ya - 0.04, ya + 0.04, z0, z0 + 2.25, 'black_plastic')
+        mx.box(xx - 0.025, xx + 0.025, ya - 0.04, ya + 0.04, z0, z0 + 2.25, 'black_plastic')
     mx.box(12.2, 13.6, ya - 0.04, ya + 0.04, z0 + 2.22, z0 + 2.30, 'black_plastic')
     for xh in (12.82, 12.98):
         mx.box(xh - 0.015, xh + 0.015, ya - 0.12, ya + 0.12, z0 + 0.9, z0 + 1.5, 'steel')
-    # interior: tile floor, honey-wood feature wall with a lit espresso cove, back bar, L counter, case, menus
+    # interior: tile floor, slatted honey-wood feature wall w/ lit espresso cove, back bar, espresso machine, L counter, menus
     floor_fin(mx, 7.495, 14.765, ya + 0.075, IN_Y, z0, 'tile_beige')
     xw = 14.765 - 0.006
     mx.face([(xw, 13.5, z0), (xw, 16.5, z0), (xw, 16.5, z0 + 2.70), (xw, 13.5, z0 + 2.70)], 'wood_honey', nrm=(-1, 0, 0))
+    for sy_ in (13.65, 14.25, 14.85, 15.45, 16.05):
+        mx.box(xw - 0.025, xw, sy_ - 0.02, sy_ + 0.02, z0 + 0.96, z0 + 2.70, 'wood_espresso')
     mx.box(14.45, 14.765, 13.5, 16.5, z0 + 2.70, z0 + 2.80, 'wood_espresso', mats={'-z': 'led_warm'})
     mx.box(14.15, 14.75, 13.6, 16.4, z0, z0 + 0.92, 'wood_espresso')
     mx.box(14.13, 14.75, 13.58, 16.42, z0 + 0.92, z0 + 0.96, 'lab_top')
-    mx.box(14.40, 14.75, 13.7, 16.3, z0 + 1.25, z0 + 2.10, 'wood_espresso', mats={'-x': 'glass_door'})
+    # espresso machine & grinders on back bar
+    mx.box(14.25, 14.65, 14.55, 15.35, z0 + 0.96, z0 + 1.38, 'steel')
+    mx.box(14.22, 14.62, 14.55, 15.35, z0 + 1.38, z0 + 1.44, 'black_plastic')
+    mx.cyl(14.42, 15.55, 0.09, z0 + 0.96, z0 + 1.34, 'black_plastic', seg=12)
+    mx.box(14.40, 14.75, 13.7, 16.3, z0 + 1.50, z0 + 2.08, 'wood_espresso', mats={'-x': 'glass_interior'})
     mx.box(12.6, 13.2, 13.6, 15.8, z0, z0 + 1.05, 'wood_honey')
+    mx.box(12.56, 12.62, 13.6, 15.8, z0 + 0.88, z0 + 0.96, 'sbux_green')              # signature Starbucks green accent stripe
     mx.box(12.55, 13.25, 13.55, 15.85, z0 + 1.05, z0 + 1.09, 'lab_top')
+    mx.box(12.68, 13.12, 13.80, 14.35, z0 + 1.09, z0 + 1.42, 'glass_interior', skip=('-z',))  # pastry display dome on counter
     mx.box(13.2, 13.55, 13.6, 14.2, z0, z0 + 1.05, 'wood_honey')
     mx.box(13.2, 13.6, 13.55, 14.25, z0 + 1.05, z0 + 1.09, 'lab_top')
-    mx.box(7.8, 9.4, 8.4, 9.1, z0, z0 + 0.95, 'wood_espresso')                    # grab-and-go case
-    mx.box(7.8, 9.4, 8.4, 9.1, z0 + 0.95, z0 + 1.35, 'glass_door', skip=('-z',))
+    mx.box(7.8, 9.4, 8.4, 9.1, z0, z0 + 0.95, 'wood_espresso')                        # grab-and-go case
+    mx.box(7.8, 9.4, 8.4, 9.1, z0 + 0.95, z0 + 1.35, 'glass_interior', skip=('-z',))
+    for zz_s in (1.06, 1.20):
+        mx.box(7.85, 9.35, 8.46, 9.04, z0 + zz_s, z0 + zz_s + 0.02, 'steel')
     for (y0, y1) in ((13.8, 14.55), (14.6, 15.4), (15.45, 16.2)):
-        mx.face([(14.745, y0, z0 + 2.15), (14.745, y1, z0 + 2.15), (14.745, y1, z0 + 2.65), (14.745, y0, z0 + 2.65)],
-                'screen_dir', nrm=(-1, 0, 0))
+        mx.box(14.72, 14.755, y0 - 0.02, y1 + 0.02, z0 + 2.13, z0 + 2.67, 'wood_espresso', skip=('+x',))
+        mx.face([(14.715, y0, z0 + 2.15), (14.715, y1, z0 + 2.15), (14.715, y1, z0 + 2.65), (14.715, y0, z0 + 2.65)],
+                'sbux_menu', nrm=(-1, 0, 0))
     tabs = ((8.9, 14.2), (8.9, 15.9), (10.7, 14.2), (10.7, 15.9), (10.3, 9.4), (11.9, 9.4))
     for (tx, ty) in tabs:
         inst('cafe_table', tx, ty, z0, 0.0)
@@ -2104,23 +2372,58 @@ def r03_sbux(lv, mx, z0):
     pend = tabs + ((12.9, 14.0), (12.9, 14.7), (12.9, 15.4))
     for (px, py) in pend:
         mx.cyl(px, py, 0.17, z0 + 2.45, z0 + 2.65, 'black_plastic', seg=12)
-        mx.cyl(px, py, 0.15, z0 + 2.44, z0 + 2.45, 'led_warm', seg=12)
+        mx.cyl(px, py, 0.15, z0 + 2.43, z0 + 2.45, 'pendant_bright', seg=12)
         mx.box(px - 0.006, px + 0.006, py - 0.006, py + 0.006, z0 + 2.65, zc, 'black_plastic')
-    STATS['starbucks'] = {'tables': len(tabs), 'pendants': len(pend), 'menus': 3}
+    # r04: warm ceiling downlights inside Starbucks so the café reads bright and inviting through the storefront
+    for lx in (8.6, 10.6, 12.8):
+        for ly in (10.4, 12.6, 14.8):
+            disc(mx, lx, ly, zc - 0.006, 0.11, 'pendant_bright')
+    STATS['starbucks'] = {'tables': len(tabs), 'pendants': len(pend), 'menus': 3, 'downlights': 9}
 
 
 def r03_racks(mx, z0):
-    """2F NE of the jog: windowless rack room (RA8, BEP 2F note; rows, sizes and the CRAC unit are estimates)."""
+    """r05 (2F NE ECN server room MSEE 214, BEP 2F raised-floor note): 4 rows of 6 individual 42U ventilated
+    server cabinets with perforated mesh doors, brushed steel rack posts, recessed server chassis faceplates,
+    green/blue status LEDs, overhead cable trays, detailed Liebert CRAC unit, and bright cold-aisle lighting."""
     floor_fin(mx, 7.495, 14.765, JOG[2] + TH / 2, IN_Y, z0, 'raised_floor')
     floor_fin(mx, JOG[1] + TH / 2, 14.765, CW + TH / 2, JOG[2] + TH / 2, z0, 'raised_floor')
-    for c in (6.5, 9.0, 11.5, 14.0):
-        mx.box(8.2, 13.8, c - 0.5, c + 0.5, z0, z0 + 2.0, 'black_plastic')
-        for s in (-1, 1):
-            yf = c + s * 0.503
-            for zz in (1.0, 1.55):
-                mx.face([(8.3, yf, z0 + zz), (13.7, yf, z0 + zz), (13.7, yf, z0 + zz + 0.03), (8.3, yf, z0 + zz + 0.03)],
-                        'screen_lit', nrm=(0, s, 0))
-    mx.box(13.6, 14.6, 15.4, 16.7, z0, z0 + 1.9, 'mech_grey')
+    zc_ = CEIL['2F']
+    for row_i, c in enumerate((6.5, 9.0, 11.5, 14.0)):
+        # 6 individual 42U cabinets per row (each 0.86 m wide, 0.96 m deep, 2.08 m tall, 0.04 m bay seam)
+        for k in range(6):
+            xa = 8.40 + k * 0.90
+            xb = xa + 0.86
+            mx.box(xa, xb, c - 0.48, c + 0.48, z0, z0 + 2.08, 'rack_body',
+                   mats={'-y': 'rack_mesh', '+y': 'rack_mesh'})
+            # brushed steel outer cabinet frame stiles & top bezel on both aisle faces
+            for s in (-1, 1):
+                yf = c + s * 0.486
+                mx.box(xa, xa + 0.045, c + s * 0.47, yf, z0, z0 + 2.08, 'steel')
+                mx.box(xb - 0.045, xb, c + s * 0.47, yf, z0, z0 + 2.08, 'steel')
+                mx.box(xa, xb, c + s * 0.47, yf, z0 + 2.01, z0 + 2.08, 'steel')
+                mx.box(xa, xb, c + s * 0.47, yf, z0, z0 + 0.07, 'black_plastic')
+                # horizontal U-bay server faceplates + subtle green/blue status LEDs
+                for u_i, zz in enumerate((0.28, 0.56, 0.84, 1.12, 1.40, 1.68)):
+                    mx.box(xa + 0.06, xb - 0.06, c + s * 0.475, c + s * 0.485, z0 + zz, z0 + zz + 0.03, 'panel_metal')
+                    lmat = 'led_green' if (k + u_i + row_i) % 3 != 0 else 'led_blue'
+                    lx0 = xa + 0.12 + ((k + u_i) % 3) * 0.04
+                    mx.face([(lx0, yf + s * 0.002, z0 + zz + 0.07), (lx0 + 0.035, yf + s * 0.002, z0 + zz + 0.07),
+                             (lx0 + 0.035, yf + s * 0.002, z0 + zz + 0.10), (lx0, yf + s * 0.002, z0 + zz + 0.10)],
+                            lmat, nrm=(0, s, 0))
+        # overhead galvanized steel cable ladder tray above each row
+        mx.box(8.35, 13.85, c - 0.20, c + 0.20, z0 + 2.30, z0 + 2.36, 'steel')
+        for sx_ in (8.6, 11.1, 13.6):
+            mx.box(sx_ - 0.02, sx_ + 0.02, c - 0.18, c - 0.14, z0 + 2.08, zc_, 'steel')
+            mx.box(sx_ - 0.02, sx_ + 0.02, c + 0.14, c + 0.18, z0 + 2.08, zc_, 'steel')
+    # detailed Liebert CRAC cooling unit at NE corner (X'' 13.4..14.6, Y' 15.3..16.7)
+    mx.box(13.45, 14.65, 15.35, 16.70, z0, z0 + 2.05, 'panel_metal', mats={'+z': 'mech_grey'})
+    mx.box(13.43, 13.46, 15.50, 16.55, z0 + 0.25, z0 + 1.15, 'rack_mesh')                 # intake louver
+    mx.face([(13.43, 15.85, z0 + 1.45), (13.43, 16.25, z0 + 1.45),
+             (13.43, 16.25, z0 + 1.72), (13.43, 15.85, z0 + 1.72)], 'screen_dir', nrm=(-1, 0, 0))
+    # bright cold-aisle linear LED ceiling lights over every aisle so server racks read crisply lit
+    for ay_ in (5.25, 7.75, 10.25, 12.75, 15.25):
+        mx.face([(8.2, ay_ - 0.08, zc_ - 0.005), (14.2, ay_ - 0.08, zc_ - 0.005),
+                 (14.2, ay_ + 0.08, zc_ - 0.005), (8.2, ay_ + 0.08, zc_ - 0.005)], 'pendant_bright', nrm=(0, 0, -1))
 
 
 def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
@@ -2136,9 +2439,9 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
                                     ('x', -CW, -1, x0 + TH / 2, x1 - TH / 2)):
             clad(mx, ax, c, ns, a0, a1, z0, z0 + 2.65, 'paint_charcoal')
             clad(mx, ax, c, ns, a0, a1, z0 + 2.65, CEIL[lv], 'paint_plum')
-        # r02: title-case brushed-metal letters (~0.33 m caps) centred on the plum band, facing the tables (ECE2019_RICE)
-        lettering('Bill and Shirley Rice Design Studio', 0.46, 22.26, -CW - TH / 2 - 0.02, z0 + 2.98,
-                  (0.0, -1.0), 'brushed_metal', depth=0.02, oname='rice_lettering')
+        # r05: larger, brighter brushed-aluminum title-case lettering on brighter plum band (ECE2019_RICE)
+        lettering('Bill and Shirley Rice Design Studio', 0.54, 22.26, -CW - TH / 2 - 0.025, z0 + 2.94,
+                  (0.0, -1.0), 'letter_metal', depth=0.026, oname='rice_lettering')
         floor_fin(mx, x0 + TH / 2, x1 - TH / 2, -IN_Y, -CW - TH / 2, z0, 'carpet_grey')
         for xx in (16.6, 18.45, 20.3, 24.2, 26.05, 27.9):             # rows of 2-seat tables facing the lettering wall
             for yy in (-4.4, -6.8, -9.2, -11.6):
@@ -2152,8 +2455,9 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         for xx in (16.6, 17.6, 25.6, 26.6):
             inst('lounge', xx, -14.6, z0, yaw_face(0, 1))
         wb = x1 - TH / 2 - 0.012
-        mx.face([(wb, -11.6, z0 + 0.9), (wb, -6.4, z0 + 0.9), (wb, -6.4, z0 + 2.45), (wb, -11.6, z0 + 2.45)], 'screen_slide',
-                nrm=(-1, 0, 0))
+        mx.box(wb - 0.01, wb + 0.01, -11.65, -6.35, z0 + 0.86, z0 + 2.49, 'black_plastic', skip=('+x',))
+        mx.face([(wb - 0.014, -11.6, z0 + 0.9), (wb - 0.014, -6.4, z0 + 0.9), (wb - 0.014, -6.4, z0 + 2.45), (wb - 0.014, -11.6, z0 + 2.45)],
+                'screen_rice', nrm=(-1, 0, 0))                                       # r05: non-clipping slide screen
         cx, cy = RICE_COL                    # r02c: square white column (ECE_HISTORY_309); position ESTIMATE
         mx.box(cx - 0.38, cx + 0.38, cy - 0.38, cy + 0.38, z0, CEIL[lv], 'paint_white', skip=('+z', '-z'))
         for xx in (16.6, 19.6, 24.9):        # r02c: rolling whiteboards (ECE_HISTORY_309), clear of the i_rice_band frame
@@ -2174,8 +2478,9 @@ def special_zone(lv, sd, x0, x1, kind, mw, md, mx, corr, open_corr):
         mx.box(xd, xd + 0.04, 8.15, 9.85, z0 + 0.8, z0 + 2.4, 'brushed_metal', skip=('-x',))
         mx.face([(xd + 0.045, 8.25, z0 + 0.9), (xd + 0.045, 9.75, z0 + 0.9), (xd + 0.045, 9.75, z0 + 2.3), (xd + 0.045, 8.25, z0 + 2.3)],
                 'screen_dir', nrm=(1, 0, 0))
-        for (c, ns) in ((x0, 1),):                                    # r02: 1.0 m limestone wainscot (r03: NW only)
-            clad(mx, 'y', c, ns, CW + TH / 2, IN_Y, z0, z0 + 1.0, 'stone_int')
+        for (c, ns) in ((x0, 1),):                                    # r05: 1.0 m limestone wainscot split cleanly around E1 NW double door (Y' 6.02..7.88)
+            for ya_, yb_ in ((CW + TH / 2, 6.00), (7.90, IN_Y)):
+                clad(mx, 'y', c, ns, ya_, yb_, z0, z0 + 1.0, 'stone_int')
         for yy in (10.8, 12.0):
             inst('lounge', x0 + TH / 2 + 0.55, yy, z0, yaw_face(1, 0))
     elif kind == 'lecture':
@@ -2289,7 +2594,7 @@ def cone_pendant(mb, x, y, zb, zc, h=0.27, rb=0.12, rt=0.075, seg=16):
                  (x + rt * math.cos(a1), y + rt * math.sin(a1), zt), (x + rt * math.cos(a0), y + rt * math.sin(a0), zt)],
                 'paint_white', nrm=(math.cos(am), math.sin(am), sl))
     disc(mb, x, y, zt, rt, 'paint_white', seg, 1)
-    disc(mb, x, y, zb + 0.03, rb - 0.012, 'pendant', seg, -1)
+    disc(mb, x, y, zb + 0.03, rb - 0.012, 'pendant_rice', seg, -1)             # r05: brighter Rice cone pendants
     mb.box(x - 0.004, x + 0.004, y - 0.004, y + 0.004, zt, zc - 0.003, 'black_plastic')
 
 
@@ -2333,9 +2638,9 @@ def rice_ceiling(mc, z):
               (H2, (21.0, yb)), (H2, (27.0, yb)), (H2, (xb, -4.4)),
               (H3, (xb, -9.6)), (H3, (xb, -16.2)), (H3, (22.4, ya)), (H3, (28.2, ya))]
     for (p, q) in links:
-        obeam(mc, p, q, z, 0.18, 0.22, 'black_plastic', strip='led_strip', ins=(0.5, 0.5))
+        obeam(mc, p, q, z, 0.18, 0.22, 'black_plastic', strip='led_rice', sw=0.08, ins=(0.5, 0.5))
     for (p, q) in spokes:
-        obeam(mc, p, clip(q), z, 0.18, 0.22, 'black_plastic', strip='led_strip', ins=(0.5, 0.0))
+        obeam(mc, p, clip(q), z, 0.18, 0.22, 'black_plastic', strip='led_rice', sw=0.08, ins=(0.5, 0.0))
     beams = links + spokes
     for (x0, x1, y0, y1) in ((xa, xb, ya, ja), (xa, xb, jb, yb), (xa, ia, ja, jb), (ib, xb, ja, jb)):
         mc.face([(x0, y0, zs), (x1, y0, zs), (x1, y1, zs), (x0, y1, zs)], 'paint_plum', nrm=(0, 0, -1))
@@ -2349,7 +2654,14 @@ def rice_ceiling(mc, z):
     dl = [(x, y) for x in (16.0, 18.3, 20.6, 22.9, 25.2, 27.5) for y in (-2.05, -16.15)]
     dl += [(x, y) for x in (15.65, 28.95) for y in (-5.4, -8.9, -12.4)]
     for (x, y) in dl:
-        disc(mc, x, y, zs - 0.004, 0.075, 'pendant')
+        disc(mc, x, y, zs - 0.004, 0.11, 'pendant_rice')                               # r05: brighter perimeter downlights
+    # r05: acoustic-tile field fill downlights + lettering wall-wash cans so Rice Studio lower half & lettering read bright
+    field_dl = [(17.5, -5.8), (21.5, -5.8), (25.8, -5.8), (17.5, -10.8), (21.5, -10.8), (25.8, -10.8),
+                (19.5, -13.8), (24.5, -13.8)]
+    for (x, y) in field_dl:
+        disc(mc, x, y, z - 0.005, 0.14, 'pendant_rice')
+    for xw_ in (19.2, 21.2, 23.2, 25.2):                                               # wall-wash cans illuminating Rice lettering
+        disc(mc, xw_, -2.15, zs - 0.004, 0.11, 'pendant_rice')
     STATS['rice_downlights'] = len(dl)
     STATS['rice_beams'] = len(beams)
     STATS['rice_pendants'] = len(pend)
@@ -2364,25 +2676,30 @@ def build_ceilings():
     mc = MB('ceilings', 'interior')
     st = [stair_rect('SE'), stair_rect('NW'), CORE_CEIL_HOLE]     # r03: core stair open to the slab above
     atr = [(-7.42, 7.42, -IN_Y - 0.1, -CY)]
-    lob = [(-7.42, 7.42, CW, IN_Y + 0.05)]                     # r02: NE lobby ceiling raised to LOBBY_CEIL
-    rice = [(14.84, 29.68, -IN_Y - 0.1, -CW)]                  # r02: Rice studio downlights instead of troffers
-    sbx = [(7.42, 14.84, PASS_Y[0], IN_Y + 0.05)]              # r03: passage + Starbucks get their own ceilings
-    rec = [(7.42, 8.04, -8.24, CORE_Y[0])]                     # r03: elevator-lobby recess, soffit at 3.90
-    ceiling(mc, '1F', CEIL['1F'], st + atr + lob + rice + sbx + rec)
-    ceiling(mc, '1F', LOBBY_CEIL, [], ext=(-7.42, 7.42, CW, IN_Y + 0.02))
-    mc.face([(-7.42, CW, CEIL['1F']), (7.42, CW, CEIL['1F']), (7.42, CW, LOBBY_CEIL), (-7.42, CW, LOBBY_CEIL)],
-            'paint_white', nrm=(0, 1, 0))                           # bulkhead between corridor and lobby ceilings
+    cross = [(-7.42, 7.42, -CY - 0.05, CW + 0.05)]               # r04 (RA9): crossing raised to SPINE_CEIL 5.30 m
+    lob = [(-7.42, 7.42, CW, IN_Y + 0.05)]                       # r02: NE lobby ceiling at 5.30 m
+    rice = [(14.84, 29.68, -IN_Y - 0.1, -CW)]                    # r02: Rice studio downlights instead of troffers
+    sbx = [(7.42, 14.84, PASS_Y[0], IN_Y + 0.05)]                # r03/r04: passage (4.85 m) + Starbucks (3.60 m)
+    rec = [(7.42, 8.15, -8.24, CORE_Y[0])]                       # r04: elevator recess ceiled continuously at 5.30 m in build_atrium
+    ceiling(mc, '1F', CEIL['1F'], st + atr + cross + lob + rice + sbx + rec)
+    # r04 (RA9): continuous 5.30 m spine ceiling — NE lobby (CW+0.01..IN_Y) + smooth crossing (-1.26..CW+0.01)
+    ceiling(mc, '1F', SPINE_CEIL, [], ext=(-7.42, 7.42, CW + 0.01, IN_Y + 0.02))
+    ceiling(mc, '1F', SPINE_CEIL, [], ext=(-7.42, 7.225, -1.26, CW + 0.01), mat='paint_white', lights=False)
+    # recessed round can downlights in the 5.30 m crossing soffit (RA9)
+    for cx_ in (-5.6, -2.8, 0.0, 2.8, 5.6):
+        disc(mc, cx_, 0.0, SPINE_CEIL - 0.005, 0.09, 'pendant_bright')
+    # vertical cream bulkhead closing NW corridor (3.60 m) -> crossing (5.30 m) at X'' = -7.42
+    mc.face([(-7.42, -CY, CEIL['1F']), (-7.42, CW + 0.01, CEIL['1F']),
+             (-7.42, CW + 0.01, SPINE_CEIL), (-7.42, -CY, SPINE_CEIL)], 'paint_cream', nrm=(1, 0, 0))
     ceiling(mc, '1F', CEIL['1F'], [], ext=(14.84, 29.68, -IN_Y - 0.02, -CW), lights=False)
     rice_ceiling(mc, CEIL['1F'])                                # r02c: radial LED beams + cone pendants (ECE_HISTORY_309)
-    # r03: passage with linear LEDs (RA6), dark open ceiling over the Starbucks (RA7), recess soffit (estimates)
-    ceiling(mc, '1F', CEIL['1F'], [], ext=(7.42, 14.84, PASS_Y[0], PASS_Y[1]), mat='paint_white', lights=False)
-    zl = CEIL['1F'] - 0.004
+    # r04 (RA9): 1F NE passage 2x2 ft acoustic lay-in ceiling at PASS_CEIL 4.85 m + parallel linear LEDs
+    ceiling(mc, '1F', PASS_CEIL, [], ext=(7.37, 14.84, PASS_Y[0], PASS_Y[1]), mat='ceiling_2x2', lights=False)
+    zl = PASS_CEIL - 0.005
     for yy in (2.0, 3.3, 4.6, 5.9, 7.2):
         mc.face([(7.5, yy - 0.04, zl), (14.6, yy - 0.04, zl), (14.6, yy + 0.04, zl), (7.5, yy + 0.04, zl)], 'led_strip',
                 nrm=(0, 0, -1))
     ceiling(mc, '1F', CEIL['1F'], [], ext=(7.42, 14.84, PASS_Y[1], IN_Y + 0.02), mat='ceiling_dark', lights=False)
-    mc.face([(7.42, -8.24, 3.90), (8.04, -8.24, 3.90), (8.04, CORE_Y[0], 3.90), (7.42, CORE_Y[0], 3.90)], 'paint_white',
-            nrm=(0, 0, -1))
     ceiling(mc, '2F', CEIL['2F'], st + [(-GAL_X, GAL_X, -IN_Y - 0.1, -CY)])     # r03: galleries ceiled, well open
     ceiling(mc, '3F', CEIL['3F'], st)
     mc.build()
@@ -2456,11 +2773,14 @@ def ring_band(mb, c, R, h, tk, phi, tilt, mi, mo, mr, n=48, mbot=None, ncab=3):
 
 
 def build_atrium():
-    """r03 (RA8 e c8130e34, RA4-RA7 513de6a3): two-storey Brown atrium.  1F floor X'' -7.42..7.42 out to the SW wall;
-    2F side galleries |X''| 4.20..7.42 with glass balustrades over a well |X''| < 4.20; the well ceiling sits on the 2F
-    ceiling line (the 3F slab is continuous over the atrium, RQ8).  Positions and finishes are estimates."""
+    """r04 (RA8 e, RA9/RQ10 EXIF-calibrated): two-storey Brown atrium.  1F floor X'' -7.42..7.42 out to SW wall;
+    Brown wall wainscot 0..1.00 m, blue-grey 1.00..4.85 m, stone frieze 4.85..5.295 m, spine ceiling 5.30 m (stepping
+    to 3.79 m SW of Y' -10.2), lettering baseline z 3.78 m; smooth-shaded charcoal atrium spine columns; stair 1S04
+    guard at |X''| 1.11..1.33 m with smooth round stainless tube rail; 2F side galleries |X''| 4.20..7.42."""
     ma = MB('atrium', 'interior')
-    z0, z2, zw, zs = LV['1F'], LV['2F'], CEIL['2F'], 3.90
+    mcol = MB('columns', 'interior', smooth=True)
+    z0, z2, zw = LV['1F'], LV['2F'], CEIL['2F']
+    zs_hi, zs_lo = SPINE_CEIL, VEST_SOFFIT
     # NW wall (split per storey so each door gets its own opening): 1F reception door, 2F gallery door at Y' -4.6
     iwall(ma, '1F', 'y', -7.42, -IN_Y, -CW + TH / 2, z0, z2, [(-3.6, -2.6, z0, z0 + 2.13)],
           mA='paint_cream', mB='paint_bluegrey')
@@ -2471,41 +2791,66 @@ def build_atrium():
     w = -7.42 + TH / 2
     for (a0, a1) in ((-IN_Y, -3.62), (-2.58, -CW + TH / 2)):
         ma.box(w, w + 0.025, a0, a1, z0, z0 + 1.0, 'stone_int')
-    # SE side: W1 with a frosted window SW of the elevator recess (the Brown wall NE of it is built by build_core)
-    iwall(ma, '1F', 'y', 7.42, -IN_Y, -9.87, z0, z2 - SLAB, [(-11.65, -9.87, z0 + 0.9, z0 + 2.4)],
+    # SE side: W1 with a frosted window SW of the elevator recess (stopped at -9.90 to avoid overlapping pier)
+    iwall(ma, '1F', 'y', 7.42, -IN_Y, -9.90, z0, z2 - SLAB, [(-11.65, -9.90, z0 + 0.9, z0 + 2.4)],
           mA='paint_bluegrey', mB='paint_white')
     ma.face([(7.42, -11.65, z0 + 0.9), (7.42, -9.90, z0 + 0.9), (7.42, -9.90, z0 + 2.4), (7.42, -11.65, z0 + 2.4)],
             'glass_frost', nrm=(-1, 0, 0))
     ma.box(7.30, 7.42, -11.65, -9.90, z0 + 0.86, z0 + 0.9, 'stone_int')
-    ma.box(7.325, 7.345, -IN_Y, -9.90, z0, z0 + 0.39, 'stone_int')
-    ma.box(7.315, 7.345, -IN_Y, -9.90, z0 + 3.25, z0 + 3.60, 'stone_beige')
+    ma.box(7.32, 7.345, -IN_Y, -11.65, z0, z0 + 1.00, 'stone_int')
+    ma.box(7.32, 7.345, -11.65, -9.90, z0, z0 + 0.86, 'stone_int')
+    ma.box(7.31, 7.345, SOFFIT_Y, -9.90, z0 + 4.85, z0 + 5.295, 'stone_beige')
     iwall(ma, '2F', 'y', 7.42, -IN_Y, -UPL_Y, z2, ZTOP['2F'], mA='paint_cream', mB='paint_white')
-    ma.box(BW_X - 0.02, BW_X, CORE_Y[0], PASS_Y[0], z0, z0 + 0.39, 'stone_int')          # Brown wall base + band
-    ma.box(BW_X - 0.03, BW_X, CORE_Y[0], PASS_Y[0], z0 + 3.25, z0 + 3.60, 'stone_beige')
+    # r04 (RA9): Brown wall limestone wainscot (0..1.00 m w/ cap) + upper stone frieze band (4.85..5.295 m w/ lip)
+    ma.box(BW_X - 0.022, BW_X, CORE_Y[0], PASS_Y[0], z0, z0 + 0.89, 'stone_int')
+    ma.box(BW_X - 0.034, BW_X, CORE_Y[0], PASS_Y[0], z0 + 0.89, z0 + 1.00, 'stone_int')
+    ma.box(BW_X - 0.042, BW_X, CORE_Y[0], PASS_Y[0], z0 + 4.85, z0 + 4.96, 'stone_beige')
+    ma.box(BW_X - 0.028, BW_X, CORE_Y[0], PASS_Y[0], z0 + 4.96, z0 + 5.295, 'stone_beige')
     floor_fin(ma, -7.42 + TH / 2, 7.42 - TH / 2, -IN_Y, CY, z0, 'terrazzo')
-    # gallery soffits with downlights, steps up from the corridor ceiling, fascias, copings
+    # r05: gallery soffits run cleanly at 5.30 m all the way to SW vestibule glass line (SOFFIT_Y = -13.6) —
+    # eliminating chunky hanging soffit step boxes flanking the SW vestibules!
+    ma.face([(-7.35, SOFFIT_Y, zs_hi), (-4.19, SOFFIT_Y, zs_hi), (-4.19, -1.26, zs_hi), (-7.35, -1.26, zs_hi)],
+            'paint_white', nrm=(0, 0, -1))
+    ma.face([(-7.35, SOFFIT_Y, zs_lo), (-4.19, SOFFIT_Y, zs_lo), (-4.19, SOFFIT_Y, zs_hi), (-7.35, SOFFIT_Y, zs_hi)],
+            'paint_cream', nrm=(0, 1, 0))
+    # SE gallery soffit (4.19..7.225 in front of Brown wall / pier, extending seamlessly to 8.12 across elevator recess!)
+    ma.face([(4.19, CORE_Y[0], zs_hi), (7.225, CORE_Y[0], zs_hi), (7.225, -1.26, zs_hi), (4.19, -1.26, zs_hi)],
+            'paint_white', nrm=(0, 0, -1))
+    ma.face([(4.19, -8.24, zs_hi), (8.12, -8.24, zs_hi), (8.12, CORE_Y[0], zs_hi), (4.19, CORE_Y[0], zs_hi)],
+            'paint_white', nrm=(0, 0, -1))
+    ma.face([(4.19, -9.90, zs_hi), (7.215, -9.90, zs_hi), (7.215, -8.24, zs_hi), (4.19, -8.24, zs_hi)],
+            'paint_white', nrm=(0, 0, -1))
+    ma.face([(4.19, SOFFIT_Y, zs_hi), (7.35, SOFFIT_Y, zs_hi), (7.35, -9.90, zs_hi), (4.19, -9.90, zs_hi)],
+            'paint_white', nrm=(0, 0, -1))
+    ma.face([(4.19, SOFFIT_Y, zs_lo), (7.35, SOFFIT_Y, zs_lo), (7.35, SOFFIT_Y, zs_hi), (4.19, SOFFIT_Y, zs_hi)],
+            'paint_cream', nrm=(0, 1, 0))
+    # recessed round can downlights in gallery soffits + Brown wall-wash cans + elevator recess (RA9: 6-in round cans)
     for sg in (-1, 1):
-        xa, xb = sorted((sg * GAL_X, sg * (7.42 - TH / 2)))
-        ma.face([(xa, -IN_Y, zs), (xb, -IN_Y, zs), (xb, -CY, zs), (xa, -CY, zs)], 'paint_white', nrm=(0, 0, -1))
-        ma.face([(xa, -CY, CEIL['1F']), (xb, -CY, CEIL['1F']), (xb, -CY, zs), (xa, -CY, zs)], 'paint_white', nrm=(0, 1, 0))
-        for yy in (-3.0, -6.0, -9.0, -12.0, -15.0):
-            disc(ma, sg * 5.8, yy, zs - 0.004, 0.09, 'pendant')
+        for yy in (-2.6, -5.4, -8.2, -11.0, -12.8):
+            disc(ma, sg * 5.75, yy, zs_hi - 0.005, 0.09, 'pendant_bright')
+    for yy in (-1.2, -3.0, -4.8):                                                         # r05: Brown wall-wash cans for crisp lettering
+        disc(ma, 6.45, yy, zs_hi - 0.005, 0.10, 'pendant_bright')
+    for yy in (-6.75, -7.65):                                                             # elevator recess downlights
+        disc(ma, 7.62, yy, zs_hi - 0.005, 0.09, 'pendant_bright')
+    # gallery fascias & stone copings: skip=('-z',) eliminates all coplanar ceiling-edge black seams!
+    for sg in (-1, 1):
         fa, fb = sorted((sg * 4.19, sg * 4.35))
-        ma.box(fa, fb, -IN_Y, -CY, zs, z2 - 0.10, 'paint_cream')
+        ma.box(fa, fb, SOFFIT_Y, -1.26, zs_hi, z2 - 0.10, 'paint_cream', skip=('-z',))
+        ma.box(fa, fb, -IN_Y, SOFFIT_Y, zs_lo, z2 - 0.10, 'paint_cream', skip=('-z',))
         ca, cb = sorted((sg * 4.17, sg * 4.37))
-        ma.box(ca, cb, -IN_Y, -CY, z2 - 0.10, z2 + 0.005, 'stone_int')
-    ma.box(-4.35, 4.35, -1.26, -1.10, CEIL['1F'], z2 - 0.10, 'paint_cream')            # well edge at the corridor
+        ma.box(ca, cb, -IN_Y, -1.28, z2 - 0.10, z2 + 0.005, 'stone_int')       # r04: stops cleanly at corridor coping (-1.28)
+    ma.box(-4.35, 4.35, -1.26, -1.10, zs_hi, z2 - 0.10, 'paint_cream', skip=('-z',))     # well edge at corridor (5.30..6.21)
     ma.box(-4.37, 4.37, -1.28, -1.08, z2 - 0.10, z2 + 0.005, 'stone_int')
-    # glass balustrades with bronze posts and cap rails (RA8 e photos; post spacing an estimate)
+    # glass balustrades with bronze posts and cap rails (RA8 e photos; clear interior glass)
     zb0, zb1 = z2 + 0.005, z2 + 0.99
     for sg in (-1, 1):
         x = sg * 4.27
-        ma.face([(x, -IN_Y, zb0), (x, -1.18, zb0), (x, -1.18, zb1), (x, -IN_Y, zb1)], 'glass_door', nrm=(-sg, 0, 0))
+        ma.face([(x, -IN_Y, zb0), (x, -1.18, zb0), (x, -1.18, zb1), (x, -IN_Y, zb1)], 'glass_interior', nrm=(-sg, 0, 0))
         ma.box(x - 0.03, x + 0.03, -IN_Y, -1.15, zb1, zb1 + 0.06, 'bronze')
         for i in range(11):
             yy = -IN_Y + 0.1 + i * (IN_Y - 1.28) / 10
             ma.box(x - 0.025, x + 0.025, yy - 0.025, yy + 0.025, zb0, zb1, 'bronze')
-    ma.face([(-4.27, -1.18, zb0), (4.27, -1.18, zb0), (4.27, -1.18, zb1), (-4.27, -1.18, zb1)], 'glass_door', nrm=(0, 1, 0))
+    ma.face([(-4.27, -1.18, zb0), (4.27, -1.18, zb0), (4.27, -1.18, zb1), (-4.27, -1.18, zb1)], 'glass_interior', nrm=(0, 1, 0))
     ma.box(-4.30, 4.30, -1.21, -1.15, zb1, zb1 + 0.06, 'bronze')
     for i in range(1, 6):
         xx = -4.27 + i * 8.54 / 6
@@ -2521,26 +2866,40 @@ def build_atrium():
         ma.box(xa, xb, -IN_Y, -IN_Y + 0.02, 3.79, 6.60, 'spandrel')
         ma.box(xa, xb, -IN_Y, -16.60, z2, z2 + 0.74, 'paint_cream')
         ma.box(xa - 0.02, xb + 0.02, -IN_Y, -16.58, z2 + 0.74, z2 + 0.78, 'stone_int')
-    STATS['galleries'] = {'front_x': GAL_X, 'soffit_z': zs, 'well_ceiling_z': zw}
-    # r02: stair 1S04 (BEP plan E1, DN only): straight well with a semicircular NE end; limestone guard with a flat
-    # stainless rail (ECE2019_BROWN photo).  Scaled positions (estimate).  The basement is not modelled (brief 1.5:
-    # sp_render grounds the asset at its lowest z), so the well is closed at grade with a dark finish.
-    gx, gy0, gyc, t = 1.33, -4.11, 3.10, 0.22
-    zg = z0 + 1.0
+    STATS['galleries'] = {'front_x': GAL_X, 'soffit_z_hi': zs_hi, 'soffit_z_lo': zs_lo, 'well_ceiling_z': zw}
+    # r04 (RA9/RQ10): stair 1S04 limestone guard moved inside +-1.33 m outer line -> |X''| 1.11..1.33 m,
+    # with smooth round stainless tube handrail on stanchion posts (ECE2019_BROWN photo).
+    gx_in, gx_out, gy0, gyc = 1.11, 1.33, -4.11, 3.10
+    rm = (gx_in + gx_out) / 2                                                           # 1.22 m rail centreline
+    zg, zr = z0 + 1.00, z0 + 1.075
     for sg in (-1, 1):
-        ma.box(sg * gx, sg * (gx + t), gy0, gyc, z0, zg, 'stone_int')
-        ma.box(sg * (gx + 0.06), sg * (gx + t - 0.06), gy0, gyc, zg, zg + 0.05, 'steel')
-    arc_wall(ma, 0.0, gyc, gx, gx + t, z0, zg, 'stone_int')
-    arc_wall(ma, 0.0, gyc, gx + 0.06, gx + t - 0.06, zg, zg + 0.05, 'steel')
-    well = [(-gx, gy0), (gx, gy0)] + [(gx * math.cos(math.pi * i / 16), gyc + gx * math.sin(math.pi * i / 16))
-                                      for i in range(17)]
+        ma.box(sg * gx_in, sg * gx_out, gy0, gyc, z0, zg, 'stone_int')
+    arc_wall(ma, 0.0, gyc, gx_in, gx_out, z0, zg, 'stone_int', n=24)
+    # continuous round stainless tube handrail + round mounting posts in smooth mesh mcol
+    rail_pts = [(-rm, gy0, zr)]
+    for i in range(25):
+        th = math.pi * (1.0 - i / 24.0)                                                 # pi -> 0 along NE semicircle
+        rail_pts.append((rm * math.cos(th), gyc + rm * math.sin(th), zr))
+    rail_pts.append((rm, gy0, zr))
+    mcol.tube(rail_pts, 0.024, 'steel', seg=12)
+    for sg in (-1, 1):
+        for py in (-3.95, -2.55, -1.15, 0.25, 1.65, 3.10):
+            mcol.cyl(sg * rm, py, 0.014, zg, zr, 'steel', seg=10, caps=False)
+    for th in (math.pi * 0.75, math.pi * 0.50, math.pi * 0.25):
+        mcol.cyl(rm * math.cos(th), gyc + rm * math.sin(th), 0.014, zg, zr, 'steel', seg=10, caps=False)
+    well = [(-gx_in, gy0), (gx_in, gy0)] + [(gx_in * math.cos(math.pi * i / 24), gyc + gx_in * math.sin(math.pi * i / 24))
+                                            for i in range(25)]
     ma.face([(x, y, z0 + 0.008) for (x, y) in well], 'paint_charcoal', nrm=(0, 0, 1))
-    LOG['stair_1s04'] = {'well_half_width': gx, 'entry_y': gy0, 'arc_centre_y': gyc, 'guard_h': 1.0,
+    LOG['stair_1s04'] = {'guard_abs_x': [gx_in, gx_out], 'entry_y': gy0, 'arc_centre_y': gyc, 'guard_h': 1.0,
+                         'rail': 'round stainless tube r=0.024 m on posts at z=1.075 m (RA9/RQ10)',
                          'below_grade': 'not modelled (brief 1.5); well closed at grade with a dark finish'}
-    for sg in (-1, 1):                          # r02: round spine columns, ~0.9 m (BEP plan E1); finish an estimate
-        ma.cyl(sg * BAY, 5.37, 0.45, z0, LOBBY_CEIL, 'paint_cream', seg=24, caps=False)
-        ma.cyl(sg * BAY, -5.92, 0.45, z0, zw, 'paint_cream', seg=24, caps=False)     # r03: up to the well ceiling
-    STATS['spine_columns'] = 4
+    # r04 (RQ10): all 5 round columns smooth-shaded (seg=48); atrium spine columns painted dark charcoal per RQ10
+    for sg in (-1, 1):
+        mcol.cyl(sg * BAY, 5.37, 0.45, z0, SPINE_CEIL, 'paint_cream', seg=48, caps=False)
+        mcol.cyl(sg * BAY, -5.92, 0.45, z0, zw, 'paint_charcoal', seg=48, caps=False)
+        mcol.cyl(sg * BAY, -5.92, 0.462, z0, z0 + 0.08, 'black_plastic', seg=48, caps=True)
+    mcol.cyl(7.57, 5.48, 0.45, z0, PASS_CEIL, 'paint_cream', seg=48, caps=False)        # 5th column (NE passage, E1)
+    STATS['spine_columns'] = 5
     for sg in (-1, 1):                          # r02: SW corner vestibules (BEP plan E1; scaled estimate)
         xo = sg * (7.42 - TH / 2)               # r03: both sides stop at the atrium wall face (feature wall removed)
         vestibule(ma, sg, sg * 4.2, xo, -13.6, -IN_Y, sg * (ENT_IN + ENT_OUT) / 2, z0, DOOR_H + 0.05)
@@ -2549,26 +2908,22 @@ def build_atrium():
         inst('lounge', xx, yy, z0, yaw_face(fx, 0))
     for xx in (-3.4, 3.4):
         inst('cafe_table', xx, -9.2, z0, 0.0)
-    # r03: three luminous ring-band chandeliers (RA3 ECE_HISTORY_309), smaller and hung lower in the two-storey well
-    # (RA4-RA8 photos): lit inner face and underside, white outer face, dark top rim, six cables each.  Centres,
-    # diameters, heights and tilts are estimates.
+    # r05: three sculpted opal-acrylic ring chandeliers (slimmer 0.10 m profile, soft opal glow, bronze top rim)
     rings = ((0.6, -9.0, 6.7, 1.45, 0.0, math.radians(14)), (-0.2, -10.0, 6.1, 1.55, math.pi, math.radians(18)),
              (-1.6, -9.5, 5.4, 1.15, math.pi / 2, math.radians(12)))
     for (rx, ry, rz, rr, ph, tl) in rings:
-        for (px, py, pz) in ring_band(ma, (rx, ry, rz), rr, 0.24, 0.15, ph, tl, 'ring_light', 'paint_white',
-                                      'black_plastic', mbot='ring_light', ncab=6):
+        for (px, py, pz) in ring_band(ma, (rx, ry, rz), rr, 0.22, 0.10, ph, tl, 'ring_light', 'paint_white',
+                                      'bronze', mbot='ring_light', ncab=6):
             ma.cyl(px, py, 0.006, pz, zw - 0.005, 'steel', seg=6, caps=False)
     LOG['chandelier'] = {'rings': [{'centre': [rx, ry, rz], 'radius': rr, 'tilt_deg': round(math.degrees(tl), 1)}
-                                   for (rx, ry, rz, rr, ph, tl) in rings], 'band_h': 0.24, 'band_tk': 0.15,
+                                   for (rx, ry, rz, rr, ph, tl) in rings], 'band_h': 0.22, 'band_tk': 0.10,
                          'cables': 6,
-                         'source': 'RA3 ECE_HISTORY_309; r03 smaller rings hung lower in the two-storey well (RA4-RA8 '
-                                   'photos, research commits 513de6a3 / c8130e34); sizes, heights and tilts are '
-                                   'estimates'}
+                         'source': 'RA3 ECE_HISTORY_309; r05 sculpted opal-acrylic rings (soft 1.15 emission, slimmer 0.10 m profile)'}
     ma.build()
-    # r03: raised metal letters on the Brown wall, scaled to the 4.29 m run measured on the RQ6/RQ7 sheet (the r02
-    # text was 5.108 m long at size 0.55); centre Y' -2.98, z 2.41 from the same sheet (estimate)
-    lettering('Max W. Brown Atrium', round(0.55 * 4.29 / 5.108, 3), BW_X - 0.03, -2.98, 2.41, (-1.0, 0.0),
-              'brushed_metal', depth=0.03)
+    mcol.build()
+    # r05 (RA9): bright brushed-aluminum raised letters on cool blue-grey Brown wall, baseline z = 3.78 m, 4.29 m width
+    lettering('Max W. Brown Atrium', round(0.55 * 4.29 / 5.108, 3), BW_X - 0.032, -2.98, 3.78, (-1.0, 0.0),
+              'letter_metal', depth=0.032)
     STATS['atrium_lettering_size'] = round(0.55 * 4.29 / 5.108, 3)
 
 
@@ -2640,9 +2995,46 @@ R03_LOG = {
 }
 
 
+R04_LOG = {
+    'sources': [
+        'RA9 (research commit 4ecddcc9): EXIF-calibrated ECE2019_BROWN vertical heights (1.00 m wainscot, 4.85-5.295 m stone band, 5.30 m spine ceiling, 3.79 m SW soffit, 4.85 m NE passage 2x2 lay-in ceiling, 3.78 m lettering baseline, round tube 1S04 rail)',
+        'RQ10 (research_report.md): smooth dark-charcoal atrium spine columns at (+-3.71, -5.92); 1S04 limestone guard inside +-1.33 m at |X\'\'| 1.11..1.33 m',
+        'review_r03 findings: coplanar core cross-wall stripes, black ceiling bulkhead seams, PH A/B LiDAR roof extents + NW piping, multi-tone Purdue russet brick + muted terracotta tile + warm buff limestone, sleeker 1F eared lintels + RA2 trapezoidal alcove lintel + 0.70 m bridge-door recess + natural daylight lanterns, clear Starbucks/balustrade interior glass + brighter Starbucks & elevator recess lighting, NE passage SE wall wainscot & displays',
+    ],
+    'changes': [
+        'Interior core patch C: all core cross-walls recessed to X\'\' = 7.37 (eliminating dark vertical stripes on Brown wall)',
+        'Brown Atrium wall raised to RA9 calibrated heights: 0..1.00 m limestone wainscot w/ cap, 1.00..4.85 m unbroken blue-grey, 4.85..5.295 m upper stone frieze, lettering baseline z = 3.78 m',
+        'Spine / crossing / under-gallery soffit raised to 5.30 m (stepping cleanly to 3.79 m SW of Y\' -10.2), continuous across elevator recess to X\'\' 8.12, skip=("-z",) on all gallery fascias (eliminating all black ceiling seams)',
+        'All 5 round spine columns built in smooth-shaded MSEE2_columns (seg=48, welded seams); atrium columns painted dark charcoal per RQ10',
+        'Stair 1S04 limestone guard shifted to |X\'\'| 1.11..1.33 m with smooth round stainless tube handrail (r=0.024 m) on stanchion posts',
+        '1F NE passage ceiling raised to 4.85 m (2x2 acoustic lay-in + 5 linear LEDs) with 1.00 m limestone wainscot + 3 framed ECE display/directory panels on SE end wall; NW lobby wainscot split cleanly around E1 door pair',
+        'Clear interior glass (glass_interior) on Starbucks storefront, vestibules, and 2F glass balustrades; 9 warm ceiling downlights + brighter pendants/cove inside Starbucks; 6 downlights in 1F elevator lobby + 2 in recess',
+        'Exterior materials: richer 3-tone variegated Purdue russet-red brick (softer mortar anti-aliasing + macro weathering), deeper weathered muted terracotta roof tile, variegated warm buff Indiana limestone',
+        'Exterior details: refined 0.50 m 1F eared lintels, wide trapezoidal eared stone jack-arch lintel on end-wall central alcoves (RA2), genuine 0.70 m brick recess for bridge doors, sleeker bronze sconces with natural frosted daylight glass (lantern_glass)',
+        'Roof: PH B (6.0..15.5, -3.0..6.5) and PH A (20.5..30.5, 0.5..7.0) verified against LiDAR roof_spec/rooftop_objects, light-topped mechanical units matching Esri z20, plus NW-deck insulated duct/piping runs and SE roof hatch',
+    ],
+}
+
+
+R05_LOG = {
+    'sources': ['review_r04 findings (all actionable exterior & interior refinements toward 10.0/10)'],
+    'changes': [
+        'SW grand arch central bay converted from exterior double door (arch_door) to fixed 2-pane storefront glazing (arch_center) per BEP_MSEE_PLAN_1F & EARCHIVES_PB2751 (Rank 7)',
+        'Tuned exterior glass_door tint & added interior glass_vestibule so full-elevation views (e_SW, e_NE) show realistic bronze-tinted glazing with zero bright sky-blue hollows',
+        'Boosted warm variegated Purdue russet brick macro contrast & cut Indiana limestone ashlar block variation for full-elevation views (M01, DD19); added fine NW-deck vents/ducts',
+        'Rice Design Studio: brightened plum band, larger brighter brushed-aluminum lettering (letter_metal, size 0.54), boosted radial LEDs & cone pendants + 8 ceiling-field downlights + 4 lettering wall-wash cans, tamed side screen (screen_rice)',
+        '2F Rack Room (MSEE 214): rebuilt as 24 individual 42U ventilated server cabinets (perforated rack_mesh fronts, brushed steel rails, server faceplates, green/blue status LEDs, overhead cable trays, louvered Liebert CRAC unit, cold-aisle LED lighting)',
+        'Max W. Brown Atrium: lighter cool blue-grey wall, bright letter_metal lettering + 3 Brown wall-wash ceiling cans, sculpted opal-acrylic ring chandeliers (0.10 m profile, bronze rim), aligned gallery soffit step cleanly to SW vestibule glass line (SOFFIT_Y=-13.6)',
+        'Corridors, NW lobby & elevator lobbies: true 1.85 m closed double-door pair at NW lobby (E1), flush-mounted 10 mm bronze corridor poster frames, illuminated elevator floor indicators & call panels + floor directories in 2F/3F lobbies/jogs, cleanly butt-jointed 1F elevator recess terrazzo (zero dark threshold hairline), enriched Starbucks menus/espresso machine/wood slats/green accent',
+    ],
+}
+
+
 def build_interior():
     build_library()
     LOG['r03'] = R03_LOG
+    LOG['r04'] = R04_LOG
+    LOG['r05'] = R05_LOG
     for lv in ('1F', '2F', '3F'):                 # r02: B / SB documented, not modelled (brief 1.5)
         build_level(lv)
     build_atrium()

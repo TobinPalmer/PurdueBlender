@@ -1,0 +1,59 @@
+{
+  "module_id": "roads_stadium_northwestern",
+  "revision": "r02",
+  "asset_path": "modular/site/roads/roads_stadium_northwestern.blend",
+  "asset_sha256": "a1b8b7152e60dd6cfa46c92e9b5b9f75f60c701f885729799625068cc59c01f0",
+  "builder_script_sha256": "69cea8f99ef0d34b497b1c360e62db66ca08148230ca4ef0aa9f6fcb144fc15f",
+  "curbs_json_sha256": "3b95dac21308cda0b3062fda37445a08a61c8dbfa9967f31036a1f9150506b8b",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T18:26:00Z",
+  "score": 9.7,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 1.9,
+      "max_score": 2.0,
+      "notes": "All 89/89 assigned OSM ways, 177 owned intersections, Roundabout 01, 0 building-clipping violations across 533 campus buildings, and clean 1,011-segment curb export in roads_stadium_northwestern_curbs.json. Minor (-0.1) for the OSM dual-carriageway parallel stub transition behind Northwestern & Grant in 04."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Complete turnaround from r01: Roundabout 01 (05) features seamless G1-tangent curved approach curb flares, closed solid curb ends, matched fresh asphalt across approach and circulatory lanes, herringbone brick truck apron, and double-yellow centerlines stopping cleanly before white yield shark's teeth. Skewed junctions (02, 04, 07, 08) have clean non-overlapping crosswalks, zero protruding curbs/ADA blocks in lanes, stop bars terminating cleanly before green bike lanes, and centerlines stopping before crosswalks. Minor (-0.1) for tight stop-bar proximity on one skewed far-side leg in 07."
+    },
+    "vegetation_turf_medians_and_islands": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Calibrated linked Midwest turf on Northwestern Ave raised medians and the mounded Roundabout 01 central island."
+    },
+    "street_furniture_signage_and_props": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "504/504 linked collection instances from //../libraries/campus_props_library.blend (0 raw meshes). Independent Blender 5.3 BVH raycast confirmed 0/332 floating elevated props (every mast-arm signal, LED pole, RRFB beacon, sign, hydrant, and CityBus shelter solidly grounded on poured concrete pedestals/boarding pads Z=-0.025..+0.150 m) and 172/172 flush storm grates at Z=0.000 m."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Lean 53,652 static faces, 0 duplicated local materials, clean Blender 5.3 reopen with forward-slash //../libraries/... links confirmed in read logs, and independent verify_site_module.py --module-type roads 7/7 gates PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_consistency": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Cohesive, realistic West Lafayette arterial corridor across all 8 renders with zero floating assets and textbook roundabout/intersection geometry. Minor (-0.1) for exposed crisp pedestal edges prior to Wave 2/3 surrounding turf/sidewalk fill."
+    }
+  },
+  "findings": [
+    "All r01 defects (#37) completely resolved and verified in r02 renders (01-08), independent SHA-256 check (a1b8b715...), independent verify_site_module.py 7/7 PASS (0 errors, 0 warnings), and independent Blender 5.3 BVH raycast grounding check (0/332 floating elevated props, 0 local duplicate materials). Exceeds >=9.5/10 Wave 1 bar."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "clean_intersection_and_roundabout_geometry": true,
+    "curbs_json_valid": true
+  },
+  "accepted": true
+}

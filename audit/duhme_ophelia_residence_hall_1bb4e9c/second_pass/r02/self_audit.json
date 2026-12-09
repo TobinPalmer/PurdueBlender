@@ -1,0 +1,35 @@
+{
+  "sha256": "b9f71b393087be68621b9704e05af1b88f0082d39d751f8230e195e61ca409ef",
+  "scene": "Building_massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "collection": "Asset_massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "objects_in_collection": 158,
+  "lights": 153,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "packed_images": 13,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -629.1613,
+    -223.2697,
+    -1.49
+  ],
+  "bounds_world_max": [
+    -561.082,
+    -183.7697,
+    18.72
+  ],
+  "size_m": [
+    68.0793,
+    39.5,
+    20.21
+  ],
+  "total_faces": 67936,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 509,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}

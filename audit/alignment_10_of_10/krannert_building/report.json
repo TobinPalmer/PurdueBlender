@@ -1,0 +1,143 @@
+{
+  "building_id": "krannert_building",
+  "rank": "R45",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/krannert_building.blend",
+  "collection_name": "Asset_krannert_building",
+  "asset_sha256": "cc60d21db8cae5ee882412a2eeed33a37f343952862a2c82494437a8f96d2473",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 54,
+    "bldg_abbr": "KRAN",
+    "address": "403 Mitch Daniels Blvd, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        196.535,
+        272.534
+      ],
+      [
+        -435.484,
+        -387.954
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      234.535,
+      -411.719
+    ],
+    "gis_polygon_centroid_xy_m": [
+      232.712,
+      -411.621
+    ],
+    "gis_area_m2": 2086.6,
+    "gis_dominant_heading_deg": 0.486
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_krannert_building",
+    "master_location_xyz_m": [
+      234.5345,
+      -412.718994,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      234.5345,
+      -412.719009
+    ],
+    "master_vs_manifest_delta_m": 1.5e-05,
+    "library_filepath": "//modular\\buildings\\krannert_building.blend",
+    "instance_collection": "Asset_krannert_building",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    233.735,
+    -411.819
+  ],
+  "after_world_xy_centroid_m": [
+    233.735,
+    -411.819
+  ],
+  "before_world_bounds_m": [
+    [
+      196.005,
+      275.475
+    ],
+    [
+      -438.119,
+      -388.319
+    ],
+    [
+      -0.2,
+      37.0
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      196.005,
+      275.475
+    ],
+    [
+      -438.119,
+      -388.319
+    ],
+    [
+      -0.2,
+      37.0
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      196.535,
+      270.935
+    ],
+    [
+      -435.319,
+      -388.319
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.806,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": 0.49,
+  "z_min_m": -0.2,
+  "z_max_m": 37.0,
+  "ground_elevation_notes": "Ground-floor brick facade, hexagonal North canopy columns, and all doorways sit dead-flush at Z=0.00m. Intentional concrete footing meshes (KRAN_Ext_Footing_concrete, SWDock, SouthEnd_Entry, SouthPav, North_Canopy) extend below grade to Z_min=-0.200m (top at Z=-0.02..+0.04m); confirmed flush visually.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 3.2,
+    "nearest_road": "South service drive (3.20m clear), Mitch Daniels Blvd N (>10m clear), Grant St E (>6m from main walls; 2F skybridge spans overhead toward Rawls Hall)",
+    "nearest_neighbors": [
+      {
+        "id": "rawls_hall",
+        "min_dist_m": 0.0,
+        "overlap": false,
+        "note": "Elevated 2F East Skybridge joins Rawls Hall skybridge cleanly over Grant St; ground-level walls >20m clear"
+      },
+      {
+        "id": "massing_young_hall_yong_cae1b95",
+        "min_dist_m": 6.71,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    234.5345,
+    -412.719009
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/krannert_building/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/krannert_building/ground_elevation_check.png"
+  },
+  "notes": "7-story limestone North bar, West L-wing, SW loading pavilion, South pavilion, East stepped stair wing, and hexagonal North canopy align cleanly to Purdue GIS FID 54 and Esri World Imagery (99.4% of wall slice within 0.25m of GIS). Elevated 2F East Rawls skybridge portal extends to local X=+40.90m (world 275.4m) cleanly over Grant St. Superseded massing_krannert_school_of_management_26f5358 is not linked in master."
+}

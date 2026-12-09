@@ -1,0 +1,175 @@
+{
+  "building_id": "massing_house_301838781_891384f",
+  "rank": 99,
+  "official_code": "SOPBF",
+  "official_name": "Pi Beta Phi (Indiana Delta Chapter House)",
+  "address": "1012 W State St (1012 Mitch Daniels Blvd), West Lafayette, IN",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_house_301838781_891384f.blend",
+  "collection": "Asset_massing_house_301838781_891384f",
+  "asset_sha256": "3514642a7aee894daab5816cb28c9544b030a0fa23642ae6c0038710fdce84d7",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 668, legacy FID 774) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      668
+    ],
+    "legacy_feature_ids": [
+      774
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_house_301838781_891384f/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    -429.57779,
+    -311.88037,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    -429.57778493112545,
+    -311.88038117902056
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -442.2914,
+        -413.535
+      ],
+      [
+        -336.7254,
+        -295.1043
+      ],
+      [
+        -2.77,
+        13.18
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -441.48,
+        -413.747
+      ],
+      [
+        -332.522,
+        -295.312
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -427.6135,
+      -313.917
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -441.5293,
+        -413.7842
+      ],
+      [
+        -332.7786,
+        -295.3607
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -427.6567,
+      -314.0697
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -429.5778,
+      -311.8804
+    ],
+    "gis_primary_area_m2": 694.75,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0493,
+      "dx_max": 0.0372,
+      "dy_min": 0.2566,
+      "dy_max": 0.0487
+    },
+    "wall_vs_gis_ref_center_err_m": 0.1587,
+    "all_mesh_vs_gis_center_err_m": 1.8629,
+    "primary_ground_truth_xy_err_m": 0.1587
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -442.2914,
+        -413.535
+      ],
+      [
+        -336.7254,
+        -295.1043
+      ],
+      [
+        -2.77,
+        13.18
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -441.48,
+        -413.747
+      ],
+      [
+        -332.522,
+        -295.312
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -427.6135,
+      -313.917
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -441.5293,
+        -413.7842
+      ],
+      [
+        -332.7786,
+        -295.3607
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -427.6567,
+      -314.0697
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -429.5778,
+      -311.8804
+    ],
+    "gis_primary_area_m2": 694.75,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0493,
+      "dx_max": 0.0372,
+      "dy_min": 0.2566,
+      "dy_max": 0.0487
+    },
+    "wall_vs_gis_ref_center_err_m": 0.1587,
+    "all_mesh_vs_gis_center_err_m": 1.8629,
+    "primary_ground_truth_xy_err_m": 0.1587
+  },
+  "rotation_err_deg": -0.014,
+  "z_min_m": -2.77,
+  "z_max_m": 13.18,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All exterior walls, porches, and monument/shrubs sit cleanly at Z=0.000 m. Subzero geometry (Z_min=-2.770 m) is an intentional modeled walkable basement level (PBP_Interior_Slabs_Walls_Ceilings Z=-2.77..10.15m, PBP_Interior_Stairs_Guardrails Z=-2.75..8.36m, PBP_Interior_Furniture_Fixtures Z=-2.54..9.58m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 1.502,
+      "min_road_dist_upper_m": 1.477,
+      "notes": "Zero road overlaps. Clears east service alley by 1.48m, north alley by >7m, and Mitch Daniels Blvd (south) by >15m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (1012W garage ~14m north, Waldron 19 ~6m NE, Christian Campus House >15m east, FarmHouse >35m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301838781_891384f/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301838781_891384f/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_grant_street_parking_garage_pgg_f46c894",
+  "rank": 89,
+  "name": "Grant Street Parking Garage (PGG)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_grant_street_parking_garage_pgg_f46c894.blend",
+  "collection_name": "Asset_massing_grant_street_parking_garage_pgg_f46c894",
+  "asset_sha256": "9e86e13bcda8c57119a634de1c9956b0c3a515445266669e8fe2a2566816ed80",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 603,
+    "bldg_abbr": "PGG",
+    "building_name": "Grant Street Parking Garage",
+    "address": "120 N Grant Street",
+    "gis_bbox_world_xy_m": [
+      [
+        296.361,
+        371.7464
+      ],
+      [
+        -292.5725,
+        -190.7336
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      334.0537,
+      -241.653
+    ],
+    "gis_heading_deg": 89.33
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_grant_street_parking_garage_pgg_f46c894.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    333.898,
+    -241.646
+  ],
+  "after_world_xy_centroid_m": [
+    333.898,
+    -241.646
+  ],
+  "before_world_bounds_m": [
+    [
+      295.1941,
+      372.4524
+    ],
+    [
+      -293.7538,
+      -189.5392
+    ],
+    [
+      -0.28,
+      20.31
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      295.1941,
+      372.4524
+    ],
+    [
+      -293.7538,
+      -189.5392
+    ],
+    [
+      -0.28,
+      20.31
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      295.393,
+      372.403
+    ],
+    [
+      -293.556,
+      -189.736
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.157,
+  "model_heading_deg": 89.36,
+  "rotation_err_deg": 0.031,
+  "z_min_m": -0.28,
+  "z_max_m": 20.31,
+  "ground_elevation_notes": "Exterior brick piers and limestone spandrels (PGG_Ext_brick, PGG_Ext_lime) rest flush on Z = 0.000 m; internal structural slabs and columns (PGG_Int_deck -0.14m, PGG_Int_col_conc -0.24m, PGG_Int_ceil_conc -0.28m) extend intentionally below grade as foundation thickness. Eye-level renders confirm clean Z=0.0 grade contact with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_bike_lane_dist_m": 6.12,
+    "min_grant_st_asphalt_dist_m": 6.12,
+    "road_overlap": false,
+    "site_road_context_note": "Public streets (Grant St W >=6.12m, North St N, State St S, east alley) are completely clear. The two campus_site.blend asphalt spurs touching the North (X=343, Y=-190) and South (X=327, Y=-291) garage facades are the intentional vehicular garage entry/exit drive lanes entering the garage openings.",
+    "neighbor_clearances_m": {
+      "massing_house_1039675245_39cb220": 0.71,
+      "purdue_memorial_union": 29.0,
+      "massing_university_church_84b2a1b": 27.29
+    },
+    "neighbor_overlap": false,
+    "notes": "Clean separation from Grant St, North St, east alley, PMU (29m W), University Church (27m N), and adjacent south commercial building (0.71m S)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_grant_street_parking_garage_pgg_f46c894/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_grant_street_parking_garage_pgg_f46c894/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_grant_street_parking_garage_pgg_f46c894/ground_elevation_check.png"
+  },
+  "notes": "PGG_Ext_brick/lime matches live Purdue GIS FID 603 (PGG, 120 N Grant St) within 0.157m center offset and +0.031 deg heading; verified on Esri z18 aerial and live master link. No geometry changes required."
+}

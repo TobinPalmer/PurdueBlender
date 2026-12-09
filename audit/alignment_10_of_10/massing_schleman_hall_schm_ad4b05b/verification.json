@@ -1,0 +1,46 @@
+{
+  "building_id": "massing_schleman_hall_schm_ad4b05b",
+  "rank": 29,
+  "verifier": "verifier-2",
+  "asset_sha256": "f4916886512d3c81dfff61f5776c51bf943ee5f62ba818ded305bde339bd418f",
+  "passed": true,
+  "xy_error_m": 0.016,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.15,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 522 (SCHM, 656 Oval Dr / former Recitation) & aerial; wall center err 0.016m (all 16 GIS verts <=0.085m), rot 0.00 deg, intentional -0.15m plinth foundation skirt (thresholds flush Z=0.00m), Oval Dr >=10.20m clear, neighbors >=9.2m. No fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_schleman_hall_schm_ad4b05b",
+      "standalone_world_bounds_x": [-141.8705, -113.7104],
+      "standalone_world_bounds_y": [-204.8494, -148.6808],
+      "standalone_bounds_z": [-0.15, 16.73],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_schleman_hall_schm_ad4b05b.blend",
+      "master_eval_world_bounds_x": [-141.8705, -113.7104],
+      "master_eval_world_bounds_y": [-204.8494, -148.6808],
+      "master_eval_world_bounds_z": [-0.15, 16.73]
+    },
+    "independent_gis_check": {
+      "fid": 522,
+      "bldg_abbr": "SCHM",
+      "other_abbr": "REC",
+      "building_name": "Helen B. Schleman Hall",
+      "address": "656 Oval Drive",
+      "gis_bbox_x": [-140.956, -114.6549],
+      "gis_bbox_y": [-203.922, -149.609],
+      "gis_bbox_center": [-127.8054, -176.7655],
+      "wall_slice_bbox_center": [-127.7904, -176.77],
+      "wall_slice_p50_dist_to_gis_m": 0.023,
+      "gis_verts_max_dist_to_wall_m": 0.085,
+      "gis_heading_deg": 1.276,
+      "model_heading_deg": 1.276,
+      "notes": "All 16 stepped perimeter vertices match live GIS FID 522 within 0.085m and 0.00 deg heading."
+    },
+    "ground_elevation_check": "Z_min=-0.150m is solely the intentional below-grade limestone water-table plinth foundation skirt in SCHM_Exterior_Shell; ground_elevation_check.png confirms doors, ADA ramps, and water-table band sit cleanly flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: Oval Dr asphalt >=10.20m, curb >=10.02m; University Hall >=8.67m bbox / 9.20m actual south, Class of 1950 >=13.32m north."
+  }
+}

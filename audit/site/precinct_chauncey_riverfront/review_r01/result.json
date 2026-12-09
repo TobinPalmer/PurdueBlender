@@ -1,0 +1,75 @@
+{
+  "module_id": "precinct_chauncey_riverfront",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_chauncey_riverfront.blend",
+  "asset_sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7",
+  "builder_script_sha256": "69069c00052e417eae87cf4da87e7f19f2bfb4fc9e49e395a68a314b33079e08",
+  "reviewer": "reviewer-2",
+  "reviewed_at": "2026-12-08T19:26:00Z",
+  "score": 9.9,
+  "max_score": 10.0,
+  "acceptance_bar": 9.5,
+  "accepted": true,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact alignment across Chauncey Village, Rawls Hall, State Street Hill descent, Tapawingo Park, Wabash Heritage Trail, 5 surveyed parks, 18 OSM woodland/forest polygons, and 902 terrain-draped walkways across X[280, 1900) x Y[-1250, 1200). Independently verified 0 building clipping across 533 footprints, 0 OOB static vertices across all 4 meshes, 0 OOB instances, and 0 trees inside the Wabash River water channel (987 valley instances draped cleanly across Z=-15.28..0.89m, 0 below -16.8m)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Smooth BVH terrain-draping against Campus_Terrain_Subgrade across the entire 0m to -15.8m State Street Hill / Wabash floodplain elevation drop with zero floating trails or structures (04, 05, 06). Crisp exterior-only red-brick soldier borders tucked at Z_WALK-0.002m in Chauncey Village, Rawls Hall brick/concrete gateway plaza & tiered Bedford limestone seatwall planter on flush concrete collar (02, 07), Chauncey Square Flemish-bond brick plaza (03), and Tapawingo Park herringbone brick Overlook terrace at Z=-13.78m with grounded -1.4m concrete retaining skirt meeting the John T. Myers Pedestrian Bridge cleanly (04, 08)."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,377 strictly linked multi-LOD foliage instances from campus_foliage_library.blend: 38 LOD0 hero trees (Rawls/Chauncey/Myers Overlook), 168 LOD1 east campus trees, 947 LOD2 State St Hill & Wabash riparian canopy trees lining both banks cleanly outside the water channel, 27 cast-iron urban tree grates, 63 mulch rings, 100 blooming limestone seatwall perennials/grasses/ferns, and 34 bed shrubs (zero bare-paving orphan shrubs)."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "87 strictly linked Purdue street-furniture instances from campus_props_library.blend: 4 double + 12 single fluted acorn lampposts, 6 LED pedestrian bollards, 7 teak-limestone + 28 steel-slat trailhead benches, 14 Wave5/U-shape bike racks, 12 waste/recycling stations, 2 Code Blue emergency towers, and 2 unobstructed Wayfinding Monoliths (Rawls gateway 02 & Tapawingo Myers Bridge trailhead 04/08), all solidly grounded on plateau and valley terrain."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Ultra-lean 21,852 static faces across 4 merged meshes (<<150k budget despite 3.97 km^2 footprint), 0 local duplicated materials, 0 non-library instances, 0.000m static mesh boundary overshoot across all 4 meshes, forward-slash '//../libraries/...' portable relative links confirmed in Blender 5.3 read logs, and independent verify_site_module.py --module-type precinct --precinct-id precinct_chauncey_riverfront 7/7 gates PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Outstanding photorealism across both the Chauncey Village urban edge (02, 07) and the dramatic Wabash River valley, Myers Pedestrian Bridge, Tapawingo Overlook, and Wabash Heritage Trail (04, 05, 06, 08). Minor -0.1 for slight small edge snippet visible on far-left grass of 04 and bright un-upgraded context massing contrast in 03."
+    }
+  },
+  "findings": [
+    "Passed Wave 3 acceptance bar (>=9.5/10) at 9.9/10 (r01) on first attempt with all 9 technical & visual gates PASS, exact SHA-256 verified, 0.000m boundary overshoot, flawless BVH terrain draping from Z=0m down to Z=-15.8m with 0 trees in the Wabash River channel, and all 8 curated proof renders saved in finished_site/precinct_chauncey_riverfront/."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "z_stack_and_terrain_draping_clean": true,
+    "instance_only_foliage_and_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_zero_oob_vertices_and_instances": true,
+    "zero_assets_in_wabash_river": true
+  },
+  "independent_verification": {
+    "verify_report": "audit/site/precinct_chauncey_riverfront/review_r01/verify_independent.json",
+    "exported_collection": "Precinct_Chauncey_Riverfront",
+    "static_mesh_objects": 4,
+    "static_total_faces": 21852,
+    "instances_total": 1464,
+    "local_materials": 0,
+    "non_library_instances": 0,
+    "oob_meshes": 0,
+    "oob_instances": 0,
+    "valley_instances_x_gt_800": 987,
+    "instances_below_river_z_minus_16_8": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "curated_gallery": "finished_site/precinct_chauncey_riverfront/"
+}

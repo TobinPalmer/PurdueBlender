@@ -1,0 +1,37 @@
+# Revision r01 Changelog — Maclure Cooperative (`maclure_cooperative`, 128 Wiggins St., Purdue GIS FID 822)
+
+## Asset Identity & Strict Reopened Audit (`verify_r01.json`)
+- **Asset:** `modular/buildings/maclure_cooperative.blend`
+- **SHA-256:** `840d51a61ff762f423e8dc3b54890ea446e532bc6d1a0f1329afcbf4af51eb16`
+- **Manifest Contract Preserved:**
+  - `Scene`: `Building_maclure_cooperative`
+  - `Export Collection`: `Asset_maclure_cooperative`
+  - `Root Empty`: `AssetRoot_maclure_cooperative` at `(0.0, 0.0, 0.0)`
+  - `local_coordinates`: `true`, `placement_origin_xy_m = [588.724845, -56.856275]` (shoelace centroid of Purdue GIS `FID 822`)
+  - Exact 12-vertex `FID 822` perimeter wall footprint (`0.000 m` Hausdorff match on closed mitered foundation shell)
+  - Local bounds: `X = [-7.500, +7.200]`, `Y = [-14.200, +10.500]`, `Z = [-2.150, +12.290]`
+- **Objects:** `38` total (`11` semantic portable procedural PBR meshes [`33,780` verts / `24,790` faces], `26` invisible native Cycles `AREA` lights, `1` root empty), `0` outside collection, `0` cameras, `0` `FONT` objects
+- **Portability:** `8` self-contained packed RGBA PNG textures (`maclure_art_home.png`, `maclure_boulder_sign.png`, `maclure_chalkboard.png`, `maclure_composite.png`, `maclure_duties_board.png`, `maclure_exit_sign.png`, `maclure_tagboard.png`, `maclure_welcome_board.png`), `0` unpacked external images, `0` external libraries, `0` external fonts
+- **Coplanar / Z-Fighting Hygiene (exact 2D-clipped same-facing polygon SAT `<= 6.0 mm`, `>= 0.005 m²`, incl. all intra-object pairs):** **`0` diff-material SAT**, **`0` same-material SAT**
+- **Exterior Glazing Occlusion (4-quadrant `0.45 m` raycast):** **`0 / 64` blocked panes** (thin-sheet non-TIR `MC_Glass_Exterior` with shadow-ray pass-through)
+- **Lighting Hygiene:** **`0 / 26` bad visible lights** — 100% native invisible Cycles `AREA` lights paired 1:1 with physical ceiling luminaires (brass 5-blade ceiling fans w/ frosted glass bowls, dome lights, linear LED fixtures, recessed cans); all 12 interior renders verified bright and natural at honest neutral physical `exposure = 0.25`.
+
+---
+
+## Major Second-Pass Upgrades Over Legacy Baseline (`8.8/10`)
+1. **Corrected 90° Orientation Error:** Aligned hero South front facade, projecting SE front cross-gable, full-width raised cedar/mahogany front deck, SE 4-riser porch steps, covered SE entry porch canopy, and `MACLURE est. 1966` garden boulder strictly to the **South (`-Y`, facing Wiggins Street)** with Chauncey Avenue along the West (`-X`) — matching Purdue GIS `FID 822`, OSM streets, `esri_z20_fid822_overlay.png`, and official gallery photos.
+2. **2018 Indiana 3DEP LiDAR Height Calibration (`+2.1 m`):** Calibrated to Indiana 2018 5-ft NDHM (`in2018_30001885_12_ndhm.tif` -> `ndhm_heights_2018.json`): main N–S & E–W roof ridges at **`11.10 m`**, central red-brick chimney rising through ridge junction to **`12.15 m`** (w/ dark step-flashing & concrete cap), main eaves at **`6.95 m`**, SE covered entry porch roof at **`3.36–4.16 m`**, and East mid cross-gable + NE rear shed roof matching Esri Z20 aerial geometry.
+3. **Photo-Faithful Exterior Craftsmanship (`ext_01..ext_10`):**
+   - Crisp white horizontal Victorian clapboard siding, white corner trim boards, water-table drip band, white gutters/downspouts, dark charcoal architectural shingles, and muted burgundy louvered shutters (`4` across paired 2F SW windows, `2` per single window).
+   - 1F West projecting dining bay window (`35_EXT_img-8619.jpg`, `02_1F_img-8298.jpg`), full-width raised cedar front deck w/ dense vertical balusters, diagonal wooden lattice skirting, freestanding A-frame wooden porch swing, wooden picnic table, SE covered entry porch w/ glass-top oak entry door, and grounded concrete North rear backdoor stoop w/ steps & iron handrails.
+   - Curved 2-course split-face stone landscape border, dark mulch bed, ornamental fountain grasses, spring tulips/daffodils, lush multi-branch flowering pink hibiscus at SW corner, and craggy sculpted limestone boulder with shadow-free transparent-alpha carved lettering **`MACLURE / est. 1966`** + dark-green uplight (`37_EXT_img-6427.jpg`).
+4. **Complete 4-Level Walkable Photo-Faithful Interior (`int_01..int_12`, `plan_00..plan_03`):**
+   - Two-leaf cavity walls with mitered watertight interior room drywall & continuous perimeter baseboards (`0` raw exterior clapboard visible indoors) and sloped North floor/ceiling slabs matching `V00->V01`.
+   - **Basement (`-1.95 m`):** *BUM Lounge* (camel-tan L-sectional on oatmeal carpet, coffee table, sage vertical beadboard walls, white-painted brick wall w/ walnut/iron TV console & smart TV, boxed structural ceiling beam, olive X-braced barn door, recessed cans), *Laundry Room* (3 white washers/dryers, overflow fridge, folding table, member cubbies, water-softener tanks, insulated steam pipes, red fire-alarm panel), and *Boiler/Mechanical Room* + basement stair.
+   - **First Floor (`+0.76 m`):** *SE Foyer* (white ceramic square tile grid w/ signature burgundy-rose **`M`** inlay, glass-top oak door, green radiator, bench, `Maclure Tagboard`), *Formal Living Room* (sage-mint walls, original 1900 walnut Corinthian fireplace mantel + tall overmantel mirror + white subway-brick surround + coal grate, upright walnut piano & bench, beige sofa, coffee table w/ multi-stem floral bouquet, parlor chairs, `HOME SWEET MACLURE` botanical art, brass ceiling fan), *Blush-Pink Study / Dining Room* (original 7-panel oak double pocket doors, West bay window, white dining table & 6 chairs on navy rug, floating Studying Bar w/ 4 chrome stools & `WELCOME TO MACLURE` letterboard), *PC '20 Remodeled Kitchen* (articulated gray shaker lower & white upper cabinets w/ handles, white quartz counters, subway backsplash, twin black commercial gas ranges w/ grates/knobs & stainless hood on solid North wall, shaker island, recessed hollow stainless sink w/ spring sprayer, stainless dishwasher, microwave, commercial fridge, `LATE PLATES` chalkboard, coffee alcove), and *East 1F Suite* (PC '21 Office w/ `Maclure Cooperative` portrait composite, sky-blue Guest Bath w/ hollow pedestal sink & toilet, PC '21 Guest Bedroom).
+   - **Second Floor (`+3.92 m`):** Central hall w/ `Duties & Dallies` board & smooth-soffit stairs, *"The Tea"* (5-man SW room: lavender walls, paired windows, sage sofa, steamer trunk, cube organizer wall w/ alternating bins, desks & 5-star swivel chairs), *"The Yeehaw Room"* (SE blue-gray senior room: twin desks, honey-oak dresser, iron daybed, radiator), *"The Burrow"*, *"The Boxcar"*, *"The Pink Room"*, and *2F Community Bathroom* (flat white ceiling, slate tile floor, 2 walk-in showers w/ curtains & bath mats, 3 dark charcoal toilet stalls w/ middle stall ajar revealing toilet, double hollow-sink vanity & mirror).
+   - **Third Floor / Attic Cold Air Dorm (`CAD`, `+6.88 m`):** Midnight-navy painted beadboard pitched eaves, collar-tie ceiling & plank floor; central white-baluster stair guardrail; single dorm beds & 3 bunk beds along both eaves; standing cooling fans; glowing red `EXIT` sign over rear fire-escape window/door; flush ceiling globes.
+
+## Verification Renders Generated & Visually Inspected (`26` Cycles PNGs)
+- **Exterior (`10` PNGs):** `renders_exterior/ext_01..ext_10`
+- **Interior (`16` PNGs, neutral `exposure = 0.25`):** `renders_interior/int_01..int_12` + orthographic BMesh-clipped floor cutaways `plan_00_bsm_cutaway.png`, `plan_01_1f_cutaway.png`, `plan_02_2f_cutaway.png`, `plan_03_3f_cad_cutaway.png`.

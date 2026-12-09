@@ -1,0 +1,31 @@
+{
+  "building_id": "massing_phi_kappa_sigma_fid829",
+  "rank": 182,
+  "verifier": "verifier-1",
+  "asset_sha256": "c9de1c2dfed0f579543d06e3a084a2bb05d3d5c094141609d628201786056388",
+  "passed": true,
+  "xy_error_m": 0.017,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Updated 4.9 MB 10/10 asset verified (Phi Kappa Sigma / SOFKS, 234 Littleton St, Purdue GIS FID 829 & Esri aerial): 13-vertex -22.7 deg L-shaped footprint matches GIS X=[875.564,912.591] to 0.000m and center within 0.017m (rot 0.00 deg on primary wing), clean Z_min=0.000m flush (Z_max=10.72m), zero road/neighbor overlaps (Littleton/State St >12m on aerial, Sigma Chi 32.1m S). Linked directly in purdue_campus_master.blend; refresh manifest.json sha256/bounds & fresh-open verify master.",
+  "findings": {
+    "collection_verified": "Asset_massing_phi_kappa_sigma_fid829",
+    "mesh_object_count": 6,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [875.564, 912.5907],
+      [-218.8269, -178.5191],
+      [0.0, 10.72]
+    ],
+    "gis_bbox_world_xy_m": [
+      [875.564, 912.5907],
+      [-218.5996, -178.7123]
+    ],
+    "slice_pts_within_030m_gis_pct": 91.8,
+    "integrator_action_required": "Fresh-open verify purdue_campus_master.blend with the updated 4.9 MB LFS asset and refresh manifest.json sha256/bounds/object_count.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 13-vertex L-plan locks tightly onto GIS FID 829 / Esri aerial and SE 4-column portico + NW entry sit flush at Z=0.0."
+  }
+}

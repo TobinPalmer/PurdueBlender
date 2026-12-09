@@ -1,0 +1,205 @@
+{
+  "building_id": "harrison_street_parking_garage_823c7d2",
+  "building_name": "Harrison Street Parking Garage (PGH, 719 Clinic Dr., R147)",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/harrison_street_parking_garage_823c7d2.blend",
+  "asset_sha256": "75ad84c306bc90f9b276e4f412d6cd054c6b63ce2844b7bbd54aa9ac99b41e56",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-08T15:09:58.389611+00:00",
+  "score": 8.25,
+  "exterior_score": 8.4,
+  "interior_score": 8.1,
+  "max_score": 10.0,
+  "criteria": {
+    "ext_massing_gis_and_roof_fidelity": {
+      "score": 9.8,
+      "notes": "Outstanding 1:1 match to Purdue GIS FID 892, 45-deg NW chamfer tower, East Lyles-Porter elevator core, open L5 roof deck & sloped central ramp (ext_12 matches esri_z19 identically), and crisp West/North vehicle portals (ext_p02)."
+    },
+    "ext_glazing_portals_and_signage": {
+      "score": 8.0,
+      "notes": "West/North portals, LED ENTER/EXIT & CLEARANCE 8'-2\" signage are crisp (ext_p02), but SW HARRISON STREET GARAGE monument sign physically blocks the SW ground-level glass stairwell door (ext_p01 vs sv_02), East ground-level portal renders pitch-black inner side panels with a waist-high mullion crossing the entry & no door handles (ext_p03, ext_08), and 3 East tower exterior glass panes fail the 0.45 m blockage probe."
+    },
+    "ext_materials_landscaping_and_sat": {
+      "score": 7.4,
+      "notes": "Boxwood shrubs read as glossy green cabbage balls in single-file rows (ext_p01, ext_01..05) and generate all 9 diff-mat SAT overlaps (PGH_ShrubBoxwood vs PGH_Mulch/PGH_Foliage); sunlit South/North brick washes slightly pale tan/pink vs sv_01/sv_07; glass shaders lack LightPath shadow-ray bypass."
+    },
+    "int_structural_decks_ramps_and_lighting": {
+      "score": 9.3,
+      "notes": "Complete 6-level (B1-L5) walkable coffered concrete frame, continuous sloped central ramp (int_06, int_p05), bright native illumination at strict AgX exposure=0.0 with 0/88 bad visible lights, and readable L1 gate lanes & EV/Clinical stalls (int_01, int_02). Minor: flatten raised 3D floor arrows (~2 cm wedges -> ~3 mm paint)."
+    },
+    "int_elevator_lobbies_and_vestibules": {
+      "score": 7.4,
+      "notes": "L5 East roof-deck vestibule has a continuous waist-high mullion across all 3 bays with ZERO walkable entry doorway, floating dark sign backing inside right bay blocking 1 glass pane, unjointed right penthouse wall & blank blue call box (int_10, int_p04); L1 East lobby has full-height black vertical gap on right of elevator wall + sideways blank EXIT block (int_03, int_p01); L1 NW lobby has full-width black ceiling slit, missing cove baseboard & missing call button (int_04, int_p02); PGH_IntFrame_Aluminum has 48/60 intra-object same-mat SAT overlaps."
+    },
+    "int_stairwells_and_detail_craft": {
+      "score": 7.6,
+      "notes": "SW glazed stairwell (int_08, int_p03) shows jagged sawtooth stepped underside cutting into right doorway header, white bottom stair rail slicing straight into the concrete floor on bottom-right, missing upper handrail return, and missing yellow safety tread nosings."
+    }
+  },
+  "exterior_criteria": {
+    "massing_gis_and_roof_fidelity": {
+      "score": 9.8,
+      "notes": "Outstanding 1:1 match to Purdue GIS FID 892, 45-deg NW chamfer tower, East Lyles-Porter elevator core, open L5 roof deck & sloped central ramp (ext_12 matches esri_z19 identically), and crisp West/North vehicle portals (ext_p02)."
+    },
+    "glazing_portals_and_signage": {
+      "score": 8.0,
+      "notes": "West/North portals, LED ENTER/EXIT & CLEARANCE 8'-2\" signage are crisp (ext_p02), but SW HARRISON STREET GARAGE monument sign physically blocks the SW ground-level glass stairwell door (ext_p01 vs sv_02), East ground-level portal renders pitch-black inner side panels with a waist-high mullion crossing the entry & no door handles (ext_p03, ext_08), and 3 East tower exterior glass panes fail the 0.45 m blockage probe."
+    },
+    "materials_landscaping_and_sat": {
+      "score": 7.4,
+      "notes": "Boxwood shrubs read as glossy green cabbage balls in single-file rows (ext_p01, ext_01..05) and generate all 9 diff-mat SAT overlaps (PGH_ShrubBoxwood vs PGH_Mulch/PGH_Foliage); sunlit South/North brick washes slightly pale tan/pink vs sv_01/sv_07; glass shaders lack LightPath shadow-ray bypass."
+    }
+  },
+  "interior_criteria": {
+    "structural_decks_ramps_and_lighting": {
+      "score": 9.3,
+      "notes": "Complete 6-level (B1-L5) walkable coffered concrete frame, continuous sloped central ramp (int_06, int_p05), bright native illumination at strict AgX exposure=0.0 with 0/88 bad visible lights, and readable L1 gate lanes & EV/Clinical stalls (int_01, int_02). Minor: flatten raised 3D floor arrows (~2 cm wedges -> ~3 mm paint)."
+    },
+    "elevator_lobbies_and_vestibules": {
+      "score": 7.4,
+      "notes": "L5 East roof-deck vestibule has a continuous waist-high mullion across all 3 bays with ZERO walkable entry doorway, floating dark sign backing inside right bay blocking 1 glass pane, unjointed right penthouse wall & blank blue call box (int_10, int_p04); L1 East lobby has full-height black vertical gap on right of elevator wall + sideways blank EXIT block (int_03, int_p01); L1 NW lobby has full-width black ceiling slit, missing cove baseboard & missing call button (int_04, int_p02); PGH_IntFrame_Aluminum has 48/60 intra-object same-mat SAT overlaps."
+    },
+    "stairwells_and_detail_craft": {
+      "score": 7.6,
+      "notes": "SW glazed stairwell (int_08, int_p03) shows jagged sawtooth stepped underside cutting into right doorway header, white bottom stair rail slicing straight into the concrete floor on bottom-right, missing upper handrail return, and missing yellow safety tread nosings."
+    }
+  },
+  "evidence": {
+    "inspection_report": "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/inspection_report.json",
+    "object_count": 158,
+    "mesh_objects": 69,
+    "light_objects": 88,
+    "total_vertices": 155270,
+    "total_polygons": 45183,
+    "bounds_min": [
+      -362.6779,
+      -748.2751,
+      -3.54
+    ],
+    "bounds_max": [
+      -303.1536,
+      -662.6541,
+      19.87
+    ],
+    "size_m": [
+      59.5244,
+      85.621,
+      23.41
+    ],
+    "sat_5mm_diff_count": 9,
+    "sat_5mm_same_count": 48,
+    "sat_6mm_diff_count": 9,
+    "sat_6mm_same_count": 60,
+    "glazing_panes_checked": 252,
+    "blocked_glazing_count": 4,
+    "packed_images_count": 8,
+    "unpacked_images_count": 0,
+    "bad_visible_lights_count": 0
+  },
+  "reviewed_views": [
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/esri_z19_gis_overlay_pgh.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_01_south_harrison_center.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_02_sw_corner_harrison_clinic.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_03_se_corner_harrison_lyles.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_05_west_clinic_entry_mid.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_06_nw_clinic_chamfer_tower.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_07_north_clinic_center.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_08_ne_clinic_east_drive.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/sources/sv_09_nw_chamfer_tower_wide.jpg",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_01_sw_hero_harrison_clinic.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_02_south_harrison_facade.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_03_se_lyles_porter_oblique.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_04_west_clinic_entry_portal.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_05_nw_chamfer_tower_hero.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_06_north_clinic_4lane_portal.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_07_ne_corner_east_facade.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_08_east_lyles_core_close.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_09_sw_aerial_oblique.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_10_ne_aerial_oblique.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_11_roof_deck_ramp_oblique.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders/ext_12_roof_aerial_ortho.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_01_l1_west_entry_gates.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_02_l1_ev_charging_clinical.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_03_l1_east_lyles_elevator_lobby.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_04_l1_nw_chamfer_lobby_stair.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_05_b1_subterranean_deck.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_06_l2_center_sloped_ramp.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_07_l3_west_drive_aisle.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_08_sw_glazed_stairwell.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_09_l4_north_cross_aisle.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/int_10_l5_roof_elevator_vestibule.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/plan_00_b1_cutaway.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/plan_01_l1_cutaway.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/plan_02_l3_cutaway.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/revision_r01/renders_interior/plan_03_l5_roof_plan.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/ext_p01_sw_monument_and_shrubs.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/ext_p02_west_portal_and_signage.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/ext_p03_east_lyles_portal_check.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/int_p01_l1_east_lobby_seam.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/int_p02_l1_nw_lobby_ceiling_seam.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/int_p03_sw_stairwell_flight.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/int_p04_l5_east_vestibule_entry.png",
+    "audit/harrison_street_parking_garage_823c7d2/second_pass/review_r01/renders/int_p05_l1_ramp_south_transition.png"
+  ],
+  "findings": [
+    {
+      "id": "SAT-1",
+      "severity": "critical",
+      "scope": "both",
+      "title": "9 diff-mat SAT, 48/60 intra-object same-mat SAT & 4/252 blocked glazing panes",
+      "details": "(a) 9 diff-mat coplanar SAT overlaps @ <= 5mm/6mm on PGH_ExtSite_ShrubBoxwood vs PGH_Mulch (3) and PGH_Foliage (6) [0.32..4.86 mm]; (b) 48 (<=5mm) / 60 (<=6mm) intra-object same-mat coplanar overlaps on PGH_IntFrame_Aluminum [0.06..0.13 mm] across the East elevator lobby storefront frames (X=-306.95..-306.81, Y=-698.21..-697.01, B1-L5); (c) 4/252 blocked glazing panes: 3 on PGH_ExtGlass_Glass at Z=8.8 m East core and 1 on PGH_IntGlass_GlassClear at Z=16.85 m L5 vestibule. Clean to strict 0/0 SAT @ <= 6.0 mm and 0 blocked glazing."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "SW monument sign blocks ground stairwell door, cabbage-ball boxwoods & pale sunlit brick",
+      "details": "(a) SW HARRISON STREET GARAGE monument sign sits inches directly in front of the SW ground-level glass stairwell doorway, physically blocking egress (ext_p01 vs sv_02) \u2014 shift sign Southward clear of the sidewalk/doorway; (b) Replace identical glossy green cabbage-ball boxwoods lined single-file (ext_p01, ext_01..05 \u2014 also causing all 9 diff-mat SAT hits) with irregular multi-cluster shrub hedges; (c) Deepen PGH_Brick albedo ~15% toward richer Purdue red-brown so direct sunlit South/North walls (ext_02, ext_06) match sv_01/sv_07."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Pitch-black inner glass panels & waist-high mullion blocking East Lyles-Porter ground entry",
+      "details": "East ground-level glass portal (ext_p03, ext_08) renders pitch-black inner side glass panels behind the entry (add LightPath Is-Shadow-Ray transparency bypass to PGH_Glass & PGH_GlassClear and clear dark backing), and a horizontal waist-high mullion cuts straight across the doorway with zero door stiles or vertical pull handles."
+    },
+    {
+      "id": "INT-1",
+      "severity": "critical",
+      "scope": "interior",
+      "title": "L5 East elevator vestibule sealed off with NO walkable doorway + floating dark sign box",
+      "details": "L5 East roof-deck vestibule (int_10, int_p04) has a continuous waist-high aluminum mullion across all 3 bays with zero walkable entry doorway; inside the right bay, the dark backside of the level directory floats in front of the elevator door (triggering the blocked glass hit at Z=16.85 m); add matching precast limestone panel joints on the right solid penthouse wall and add EMERGENCY text + speaker/red button detail to the blank blue call box."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "scope": "interior",
+      "title": "L1 East & NW elevator lobby wall/ceiling seam gaps, blank sideways EXIT block & missing trim",
+      "details": "(a) L1 East lobby (int_03, int_p01): seal full-height black vertical wall gap along right edge of elevator shaft wall, and replace sideways floating blank gray/green block over doorway with a crisp readable EXIT sign mounted perpendicular to traffic; (b) L1 NW lobby (int_04, int_p02): seal full-width black horizontal ceiling slit above the white elevator shaft wall, add cove baseboard along the elevator wall bottom, and add the hall call button between the twin doors."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "scope": "interior",
+      "title": "SW stairwell sawtooth underside, floor-slicing bottom rail & missing yellow safety nosings",
+      "details": "Wrap the jagged sawtooth stepped underside of upper stair flights (int_08, int_p03) in a smooth sloped concrete waist soffit clearing the right doorway header; terminate the diagonal white bottom stair rail cleanly into a vertical post/wall instead of slicing into the floor on bottom-right, add horizontal guard return on upper rail, add yellow/charcoal safety tread nosings, and thin raised 3D floor arrows (~2 cm -> ~3 mm)."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "exact_reopen_sha256_match": true,
+    "manifest_collection_and_root_compliance": true,
+    "zero_stray_objects_cameras_fonts": true,
+    "portable_packed_textures_and_no_external_libs": true,
+    "thin_sheet_non_tir_glazing": true,
+    "zero_bad_visible_lights": true,
+    "zero_blocked_exterior_glazing": false,
+    "zero_diff_mat_sat_6mm": false,
+    "zero_same_mat_sat_6mm": false,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

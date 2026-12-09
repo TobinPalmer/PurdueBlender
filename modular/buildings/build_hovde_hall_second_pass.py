@@ -24,8 +24,8 @@ import time
 import bpy
 from mathutils import Matrix, Vector
 
-REV = "r02"
-WC = r"C:\Users\gotse\.t3\scratch\2026-12-07-look-at-my-github-purdue-ceb6a59b\PurdueBlender-next30"
+REV = "r03"
+WC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     HERE = os.path.dirname(os.path.abspath(__file__))
 except NameError:

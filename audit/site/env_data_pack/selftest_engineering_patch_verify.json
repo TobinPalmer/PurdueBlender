@@ -1,0 +1,262 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:12:50Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\engineering_mall_groundwork_patch.blend",
+  "asset_sha256": "2b950d56e300072530c0ad92565568d37ddf21d84dafddc6384b0ea14adb2dcf",
+  "file_size_bytes": 341981,
+  "blender_version": "5.3.0",
+  "module_type": "precinct",
+  "precinct_id": "precinct_engineering_mall",
+  "passed": false,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": false,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 9,
+    "objects_total": 489,
+    "materials_total": 13,
+    "libraries": [
+      {
+        "name": "engineering_foliage_library.blend",
+        "filepath": "//foliage_library\\engineering_foliage_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      }
+    ],
+    "images": {
+      "packed": 39,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 2,
+      "tree_clearance_violation_count": 18,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [
+        {
+          "object": "Plant_888_P.J.M._Rhododendron",
+          "role": "foliage",
+          "xy_m": [
+            42.932,
+            111.358
+          ],
+          "building_id": "mechanical_engineering"
+        },
+        {
+          "object": "Plant_1846_Arborvitae",
+          "role": "foliage",
+          "xy_m": [
+            37.308,
+            109.96
+          ],
+          "building_id": "mechanical_engineering"
+        }
+      ],
+      "sample_tree_violations": [
+        {
+          "object": "Plant_136_Emerald_Green_Arborvitae",
+          "xy_m": [
+            -29.306,
+            195.074
+          ],
+          "dist_m": 0.791,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_1710_Ballerina_Serviceberry",
+          "xy_m": [
+            80.272,
+            253.897
+          ],
+          "dist_m": 1.087,
+          "required_m": 1.5,
+          "building_id": "materials_science_and_electrical_engineering_msee"
+        },
+        {
+          "object": "Plant_1715_Emerald_Green_Arborvitae",
+          "xy_m": [
+            -62.921,
+            236.216
+          ],
+          "dist_m": 0.66,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_2383_Emerald_Green_Arborvitae",
+          "xy_m": [
+            -67.098,
+            241.022
+          ],
+          "dist_m": 0.914,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_4352_Emerald_Green_Arborvitae",
+          "xy_m": [
+            -34.745,
+            201.092
+          ],
+          "dist_m": 1.162,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_5632_Shumard_Oak",
+          "xy_m": [
+            24.956,
+            111.856
+          ],
+          "dist_m": 0.456,
+          "required_m": 1.5,
+          "building_id": "mechanical_engineering"
+        },
+        {
+          "object": "Plant_5813_Eastern_White_Pine",
+          "xy_m": [
+            -98.584,
+            207.432
+          ],
+          "dist_m": 1.053,
+          "required_m": 1.5,
+          "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc"
+        },
+        {
+          "object": "Plant_6904_Eastern_White_Pine",
+          "xy_m": [
+            -96.391,
+            209.707
+          ],
+          "dist_m": 1.379,
+          "required_m": 1.5,
+          "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc"
+        },
+        {
+          "object": "Plant_7147_Eastern_White_Pine",
+          "xy_m": [
+            -101.076,
+            205.321
+          ],
+          "dist_m": 1.045,
+          "required_m": 1.5,
+          "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc"
+        },
+        {
+          "object": "Plant_7633_Eastern_Redbud",
+          "xy_m": [
+            -64.217,
+            250.347
+          ],
+          "dist_m": 0.607,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_7762_Flowering_Crabapple",
+          "xy_m": [
+            -56.382,
+            227.267
+          ],
+          "dist_m": 1.154,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        },
+        {
+          "object": "Plant_8085_Pendulous_Nootka_Falsecypress",
+          "xy_m": [
+            -88.696,
+            117.625
+          ],
+          "dist_m": 0.55,
+          "required_m": 1.5,
+          "building_id": "hovde_hall"
+        },
+        {
+          "object": "Plant_8617_Elite_Rhododendron",
+          "xy_m": [
+            -70.169,
+            184.785
+          ],
+          "dist_m": 0.46,
+          "required_m": 0.5,
+          "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc"
+        },
+        {
+          "object": "Plant_10051_Washington_Hawthorn",
+          "xy_m": [
+            38.628,
+            111.869
+          ],
+          "dist_m": 0.469,
+          "required_m": 1.5,
+          "building_id": "mechanical_engineering"
+        },
+        {
+          "object": "Plant_10315_Emerald_Green_Arborvitae",
+          "xy_m": [
+            -44.263,
+            212.887
+          ],
+          "dist_m": 1.009,
+          "required_m": 1.5,
+          "building_id": "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+        }
+      ],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": 0.002,
+        "max_z_m": 0.075,
+        "checked_objects": 480
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 354,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 126,
+      "static_total_faces": 611,
+      "static_total_verts": 1554,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": true,
+      "precinct_id": "precinct_engineering_mall",
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": [
+    "2 instance(s) placed inside building footprints.",
+    "18 foliage instance(s) violate >= 1.5 m trunk clearance."
+  ]
+}

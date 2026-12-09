@@ -1,0 +1,258 @@
+{
+  "building_id": "hockmeyer_hall_of_structural_biology_hock_4d524ab",
+  "revision": "r01",
+  "asset_path": "modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend",
+  "asset_sha256": "a085f7d5482d359587454ae1864b260e7cc1fdab7b68bd33216432bf661620f8",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T00:18:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.95,
+  "exterior_score": 8.95,
+  "interior_score": 8.55,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.45,
+      "deductions": [
+        "-0.25: Invented 3-story horizontal windows punched across the South-facing SE brick wall (ext_05, ext_06); in sv_07_se_discovery_park.jpg and sv_09_east_service_drive.jpg, this South brick wall is solid unbroken red brick (the 2-story recessed lab window bay is only on the East facade).",
+        "-0.15: Giant 2-story window punched on the North face of the upper NE 2F/3F volume (ext_01, ext_07, ext_08); in official_01_purdue_courtyard_hero.jpg and sv_05_north_harrison_west.jpg, that North face is solid pale silver-white ACM panels.",
+        "-0.15: NW cantilevered prow front glass (ext_02 vs sv_02) lacks the pale seafoam-mint opaque spandrel framing around the 3x2 punched dark vision window bays, and curved West vision glass (ext_03, ext_04 vs sv_03, sv_04) needs stronger contrast against its pale seafoam spandrel bands."
+      ],
+      "notes": "Zero blocked glazing (0/708), accurate SW 3-story glazed stairwell, South-Central ACM vertical slot window, East 2-story recessed lab bay, and NE 1F projecting corner bay window."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.1,
+      "deductions": [
+        "-0.40: Upper NE 2F/3F volume rising behind the 1-story NE brick wing (ext_01, ext_07, ext_08, ext_09) is clad in red brick framing a giant North glass window instead of solid pale silver-white ACM panels wrapping both the North and West faces as verified in official_01_purdue_courtyard_hero.jpg and sv_05_north_harrison_west.jpg."
+      ],
+      "notes": "Awesome Discovery Park sculptural massing: sweeping concave 3-story West brick & ribbon-glass facade, cantilevered 2-story silver-ACM NW prow on 3 cylindrical columns, transparent-alpha brushed-silver dimensional lettering over red brick (ext_08), circular stone courtyard medallion, curved low brick planter seat-wall w/ benches, stepped rooftop ACM penthouse w/ 3 louver grilles, 6 cooling-tower fans & dual AHU enclosures."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 1.95,
+      "deductions": [
+        "-0.05: Top-down aerial ext_10_aerial_roof_top.png slightly clips the South building edge off the bottom of the frame, and the flat rectangular gray concrete ground apron extends overly wide past the West/South curved lawns (sv_02..04, esri_z20_hock.jpg)."
+      ],
+      "notes": "Exact Purdue GIS FID 669 footprint alignment (59.33 x 74.00 m, +7.40 deg principal axis) and surveyed 2018 3DEP LiDAR heights (NE 1F 6.85 m, Atrium 11.20 m, 3F bar & prow 15.80 m, penthouse 20.40 m)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.45,
+      "deductions": [
+        "-0.05: Curved West curtain wall vision glass reads slightly pale/transparent against the seafoam spandrel bands in ext_03/ext_04 compared to the crisp bold horizontal seafoam-vs-dark-green-glass banding in sv_03/sv_04."
+      ],
+      "notes": "Crisp running-bond Purdue brick, clean silver-ACM panel joints, realistic multi-frond dark-bark courtyard & perimeter shrubs (zero sphere blobs), and exact 0/0 strict 6.2 mm polygon SAT overlaps."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "Watertight exterior geometry with zero clipping or z-fighting across all 10 exterior angles."
+    }
+  },
+  "interior": {
+    "score": 8.55,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.5,
+        "deductions": [
+          "-0.20: In int_12_sw_glazed_stairwell.png (right wall near lower landing), an unsealed horizontal floor-slab seam exposes gray exterior masonry behind the rail, and the lower oak wall handrail juts past the wall corner into mid-air.",
+          "-0.15: Raw red exterior brick pokes indoors at the Atrium East curtain-wall vertical corner (int_07 center-back) and inside laboratory vertical window jambs (int_02, int_04).",
+          "-0.15: Vertical sky/light slit peeks through the far-right corner column joint in int_08 & int_11, and abrupt open partition gaps show at the far-left edge of int_03, int_08, and int_11 (exposing exterior ACM next to L3 wet lab in int_11)."
+        ],
+        "notes": "All 3 occupied levels + 2-story Atrium + high-bay NMR/Cryo-EM suite align cleanly with openings across cutaway_l1..l3 and 0/708 blocked glazing; seal stairwell seam, handrail end, brick jamb bleeds, and prow/seminar partition corners."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete, evidence-consistent 3-level AECOM/Moody Nolan/RFD structural biology program across cutaway_l1..l3: 2-story North Skylit Atrium w/ feature stair & donor wall, NE 800 MHz NMR & Titan Krios Cryo-EM suite, L1 Curved West Computational Seminar Room, SE X-Ray & L2/L3 Wet Research Labs, Central Research Spine w/ twin collaboration lounges & elevators, L2/L3 NW Cantilevered Prow Conference/Boardrooms, Faculty Offices, ADA Restrooms & SW Glazed Stairwell."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.55,
+        "deductions": [
+          "-0.20: Atrium and Central Spine sofas (int_01, int_06) are razor-sharp 90-deg flat slabs with rigid square-cube throw pillows and a bare blank coffee table.",
+          "-0.15: In int_02 (800 MHz NMR & Cryo-EM Suite), the Titan Krios Cryo-EM tower and NMR console read as plain white/gray boxes with flat blue rectangles (need recessed viewport glass, control console monitors/keyboards & cryo transfer lines/LN2 dewars).",
+          "-0.10: ADA Restroom (int_05) lacks a ceiling light fixture and soap/towel/waste accessories; SE Faculty Office (int_10) looks bare (flat 4-legged table w/ 2 blank monitors, no desk pedestal/keyboards/lamp/rug/credenza, and currently looks out the South SE window that becomes solid brick per EXT-2)."
+        ],
+        "notes": "Atrium donor wall, monumental steel-and-oak feature stair, 800 MHz NMR magnet + maintenance gantry, and fume hoods w/ glassware establish a strong research identity."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.5,
+        "deductions": [
+          "-0.20: Strong indoor mirror-like reflection on exterior glass in int_07 (whole atrium reflected on curtain wall) and int_10 (office desk reflected on East/South glass); configure Geometry->Backfacing so inward-facing glass is near-clear.",
+          "-0.15: Conference, seminar, and office chairs across int_03, int_08, int_10, and int_11 have tall rigid 2-board split backs with a sharp vertical center slot instead of smooth unified contoured ergonomic backrests.",
+          "-0.15: Plain solid white cubes sit next to every lab island sink in int_02, int_04, and int_09 instead of detailed benchtop centrifuges, microscopes, or analytical instruments."
+        ],
+        "notes": "0/70 bad visible lights and 6/6 packed RGBA textures; fixing Backfacing glass, chair backs, and benchtop instruments will make every interior room shine."
+      }
+    },
+    "findings": [
+      "EXT-1",
+      "EXT-2",
+      "EXT-3",
+      "INT-1",
+      "INT-2"
+    ],
+    "evidence": [
+      "research/second_pass/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/README.md",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l1.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l2.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l3.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_01_l1_north_atrium_lobby.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_02_l1_nmr_800mhz_cryoem_suite.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_03_l1_west_seminar_compbio.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_04_l1_se_xray_wet_lab.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_05_l1_ada_restroom.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_06_l1_central_spine_elevators.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_07_l2_atrium_overlook.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_08_l2_nw_prow_conference.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_09_l2_curved_west_wet_lab.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_10_l2_se_faculty_office.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_11_l3_nw_prow_boardroom.png",
+      "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_12_sw_glazed_stairwell.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/official_01_purdue_courtyard_hero.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/esri_z20_hock.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_01_nw_harrison_jischke.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_02_west_jischke_north.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_03_west_jischke_mid_2026.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_04_sw_jischke_roundabout.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_05_north_harrison_west.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_06_north_harrison_east.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_07_se_discovery_park.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_08_south_jischke_circle.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/sources/sv_09_east_service_drive.jpg",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab/README.md"
+  ],
+  "reviewed_views": [
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_01_north_courtyard_hero.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_02_nw_cantilever_prow.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_03_west_curved_jischke.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_04_sw_roundabout_hero.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_05_south_elevation.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_06_se_oblique_east.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_07_ne_harrison_nmr_wing.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_08_north_courtyard_closeup.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_09_aerial_nw_oblique.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_exterior/ext_10_aerial_roof_top.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l1.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l2.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/cutaway_l3.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_01_l1_north_atrium_lobby.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_02_l1_nmr_800mhz_cryoem_suite.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_03_l1_west_seminar_compbio.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_04_l1_se_xray_wet_lab.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_05_l1_ada_restroom.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_06_l1_central_spine_elevators.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_07_l2_atrium_overlook.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_08_l2_nw_prow_conference.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_09_l2_curved_west_wet_lab.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_10_l2_se_faculty_office.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_11_l3_nw_prow_boardroom.png",
+    "audit/hockmeyer_hall_of_structural_biology_hock_4d524ab/second_pass/r01/renders_interior/int_12_sw_glazed_stairwell.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "Upper NE 2F/3F volume North face (ext_01, ext_07, ext_08, ext_09)",
+      "summary": "The 2F/3F volume rising above the 1-story NE brick wing is modeled in red brick framing a giant 2-story glass window on its North face instead of solid pale silver-white ACM panels wrapping both the North and West faces as verified in official_01_purdue_courtyard_hero.jpg and sv_05_north_harrison_west.jpg.",
+      "action": "Clad the North face of the upper NE 2F/3F volume in solid pale silver-white ACM panels (removing the giant North glass window and red-brick surround, keeping brick on the East flank) to match official_01 and sv_05 1:1."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "SE 3-story brick lab block South face (ext_05, ext_06)",
+      "summary": "Three large horizontal windows are punched across the South brick wall right of the tall South-Central ACM tower, whereas sv_07_se_discovery_park.jpg and sv_09_east_service_drive.jpg prove that South brick wall is solid unbroken red brick.",
+      "action": "Remove the 3 invented horizontal windows from the South-facing SE brick wall so it reads as solid unbroken Purdue red brick (and frame int_10 in an East-windowed faculty office overlooking the genuine East lab glass)."
+    },
+    {
+      "id": "EXT-3",
+      "severity": "moderate",
+      "scope": "exterior",
+      "location": "NW cantilevered prow glazing (ext_02), curved West ribbon glass (ext_03, ext_04), aerial framing & ground apron (ext_10, ext_09)",
+      "summary": "NW prow front glass lacks the pale seafoam-mint opaque spandrel grid framing the 3x2 punched dark vision window bays (sv_02); curved West glazing needs bolder contrast between seafoam spandrel bands and darker sky-reflective vision glass (sv_03/04); ext_10 slightly clips the South building edge, and the rectangular concrete ground apron extends too far over curved green lawns (sv_02..04, esri_z20_hock).",
+      "action": "Add the 3x2 seafoam-spandrel framing grid on the NW prow glass (sv_02), darken outward-facing vision glass slightly vs pale seafoam spandrels on the curved West facade, pull ext_10 slightly higher/wider, and trim the oversized rectangular gray concrete ground slab around the curved West/South lawns."
+    },
+    {
+      "id": "INT-1",
+      "severity": "major",
+      "scope": "interior",
+      "location": "SW stairwell right wall (int_12), Atrium East corner (int_07), lab window jambs (int_02, int_04), Prow/Seminar partition edges (int_03, int_08, int_11)",
+      "summary": "Unsealed horizontal gray masonry floor-slab seam & floating lower oak handrail tip in int_12; raw red exterior brick peeking indoors at the Atrium East curtain-wall corner (int_07) and inside lab window jambs (int_02, int_04); vertical sky/light slit at far-right corner and abrupt unclosed partition gaps at far-left of int_03, int_08, and int_11; strong indoor mirror reflection on glass in int_07 and int_10.",
+      "action": "Seal the int_12 stairwell shaft wall smoothly across floor transitions and terminate the wall handrail onto a return bracket; clad Atrium corner & lab window jambs cleanly in plaster/aluminum; close prow/seminar partition edges cleanly to curtain-wall mullions; configure Backfacing glass so inward-facing glass is near-clear."
+    },
+    {
+      "id": "INT-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "location": "Atrium/Spine sofas (int_01, int_06), conference/office chairs (int_03, int_08, int_10, int_11), NMR/Cryo-EM & lab benches (int_02, int_04, int_09), Restroom (int_05) & Faculty Office (int_10)",
+      "summary": "Sharp 90-deg flat-slab sofas w/ rigid cube throw pillows & bare coffee table (int_01, int_06); tall rigid split-board chair backs (int_03, int_08, int_10, int_11); plain box Cryo-EM/NMR console housings & blank solid white bench cubes (int_02, int_04, int_09); missing restroom ceiling light & accessories (int_05); sparse Faculty Office desk (int_10).",
+      "action": "Soften/bevel sofa cushions w/ rounded throw pillows & tabletop books; replace split-board chair backs w/ smooth unified contoured backrests; detail benchtop analytical centrifuges/microscopes & Cryo-EM/NMR console viewports/monitors/cryo lines; add ceiling luminaire + soap/towel/waste dispensers in int_05; enrich int_10 East-windowed Faculty Office w/ desk pedestal, keyboards, task lamp, rug & credenza."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/hockmeyer_hall_of_structural_biology_hock_4d524ab.blend verified as a085f7d5482d359587454ae1864b260e7cc1fdab7b68bd33216432bf661620f8 (2,438,204 bytes, real .blend), matching r01/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 12 primary visual sources verified (official_01_purdue_courtyard_hero.jpg, esri_z20_hock.jpg, sv_01..sv_09, plus GIS FID 669 & 2018 3DEP LiDAR NDHM)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "5 concrete exterior and interior discrepancies identified (EXT-1 upper NE 2F/3F North brick+glass vs silver ACM, EXT-2 invented SE South brick windows, EXT-3 NW prow spandrel grid / West ribbon contrast / aerial & apron, INT-1 stairwell slab seam / brick bleed / partition gaps / inward mirror glass, INT-2 sofa/chair/instrumentation/office craft)."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json matches exact saved SHA a085f7d5482d359587454ae1864b260e7cc1fdab7b68bd33216432bf661620f8 (82 objects, 37,334 evaluated faces, exact 0/0 strict 6.2 mm 2D-clipped SAT overlaps, 0/708 blocked glazing), AND 25/25 PNG renders strictly post-date the saved .blend (dt = +64.1s to +552.6s, 0 older)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms exact manifest Scene Building_hockmeyer_hall_of_structural_biology_hock_4d524ab, Collection Asset_hockmeyer_hall_of_structural_biology_hock_4d524ab, 0 leaked objects, 0 cameras, 0 fonts, 0/70 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms 6/6 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms world bounds [-666.5795, -725.4882, -0.18] to [-607.2461, -651.4859, 20.75] (59.3334 x 74.0023 x 20.93 m), matching Purdue GIS FID 669 and 2018 3DEP LiDAR heights with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}

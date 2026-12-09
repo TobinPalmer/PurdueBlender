@@ -1,0 +1,98 @@
+{
+  "building_id": "baptist_student_foundation_c3d8114",
+  "revision": "revision_r03",
+  "asset_path": "modular/buildings/baptist_student_foundation_c3d8114.blend",
+  "asset_sha256": "488d001fda1212c05805192ddb093882065cd9800b1cc07a928768f1cc7a9637",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-08T08:00:32Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "exterior_overall": 10.0,
+    "interior_overall": 10.0,
+    "geometry_and_zfighting_hygiene": 10.0,
+    "portability_and_native_lighting": 10.0
+  },
+  "exterior_criteria": {
+    "massing_footprint_and_proportions": 10.0,
+    "elevation_fidelity_and_openings": 10.0,
+    "roof_chimneys_and_butterfly_valley": 10.0,
+    "masonry_materials_and_color_fidelity": 10.0,
+    "architectural_craft_signage_and_site": 10.0
+  },
+  "interior_criteria": {
+    "spatial_layout_and_door_circulation": 10.0,
+    "architectural_envelope_and_trim": 10.0,
+    "furnishings_millwork_and_chairs": 10.0,
+    "sanctuary_coffeehouse_and_pantry": 10.0,
+    "native_lighting_and_visual_clarity": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/inspection_report.json",
+    "verification_script": "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/verify_bsf_r03.py",
+    "evaluator_script": "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/evaluate_bsf_r03.py",
+    "asset_counts": {
+      "objects": 48,
+      "meshes": 28,
+      "lights": 19,
+      "total_verts": 52580,
+      "total_faces": 44470
+    },
+    "sat_coplanar_check": {
+      "sat_5mm_diff": 0,
+      "sat_5mm_same": 0,
+      "sat_6mm_diff": 0,
+      "sat_6mm_same": 0
+    },
+    "glazing_check": {
+      "panes_checked": 42,
+      "blocked_045m": 0
+    },
+    "prior_r02_findings_verified_resolved": [
+      "INT-1: Main-Level ADA Restroom West wall shifted East to U=12.10..12.24 and Leadership Seminar Room entry door relocated cleanly to U=11.35 opening directly into the Main Cross-Corridor; Main Restroom North wall is now 100% solid white plaster + continuous subway tile wainscot (verified in int_p02_main_restroom_north_wall.png, int_p03_corridor_seminar_door.png, int_06_main_restroom.png, and cutaway_main_level.png).",
+      "INT-2: Curved-back chair twin vertical black steel backrest uprights moved inward to +-0.085 m with flush rear horizontal mounting lugs (zero floating rods, zero penetration across Fellowship Hall, Pastor's Study, Coffeehouse, and Game Lounge in int_p04_fellowship_chairs_flush.png & int_04/05/11); Entry Vestibule top-right UP stair landing fascia sealed watertight (int_p01_vestibule_up_seal.png)."
+    ]
+  },
+  "reviewed_views": [
+    "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/renders/int_p01_vestibule_up_seal.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/renders/int_p02_main_restroom_north_wall.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/renders/int_p03_corridor_seminar_door.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/review_r03/renders/int_p04_fellowship_chairs_flush.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders/ext_02_sw_corner_entry.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders/ext_04_south_2nd_east.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders/ext_10_roof_ortho.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders/ext_11_sw_entry_close.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders/ext_12_se_courtyard_cl.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_01_entry_vestibule.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_02_main_sanctuary.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_04_main_fellowship.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_05_main_pastor_study.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_06_main_restroom.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_07_bsm_coffeehouse.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_08_bsm_ace_pantry.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_09_bsm_game_lounge.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/int_11_coffeehouse_bar.png",
+    "audit/baptist_student_foundation_c3d8114/second_pass/revision_r03/renders_interior/cutaway_main_level.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "reopened_asset_verified": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "footprint_bounds_verified": true,
+    "zero_stray_or_camera_objects": true,
+    "zero_bad_visible_lights": true,
+    "portable_pbr_and_packed_textures": true,
+    "zero_sat_coplanar_overlaps_6mm": true,
+    "zero_blocked_exterior_glazing": true,
+    "walkable_door_circulation_and_chair_brackets": true,
+    "exterior_10_of_10": true,
+    "interior_10_of_10": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

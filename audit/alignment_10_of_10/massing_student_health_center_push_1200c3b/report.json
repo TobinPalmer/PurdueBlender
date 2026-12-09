@@ -1,0 +1,121 @@
+{
+  "building_id": "massing_student_health_center_push_1200c3b",
+  "rank": "R43",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_student_health_center_push_1200c3b.blend",
+  "collection_name": "Asset_massing_student_health_center_push_1200c3b",
+  "asset_sha256": "5fc6f6610bf93ba21a5e6dc569897d4db22e67724f4e675adee8168d35bbc15a",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 274,
+    "bldg_abbr": "PUSH",
+    "address": "601 Stadium Mall Drive, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -229.044,
+        -172.689
+      ],
+      [
+        294.146,
+        364.793
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -200.866,
+      329.469
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -200.036,
+      328.557
+    ],
+    "gis_area_m2": 1204.5,
+    "gis_dominant_heading_deg": 39.29
+  },
+  "master_placement_check": {
+    "placement_empty": null,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_student_health_center_push_1200c3b.blend",
+    "collection_name": "Asset_massing_student_health_center_push_1200c3b",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -200.923,
+    329.485
+  ],
+  "after_world_xy_centroid_m": [
+    -200.923,
+    329.485
+  ],
+  "before_world_bounds_m": [
+    [
+      -229.504,
+      -172.615
+    ],
+    [
+      294.02,
+      365.219
+    ],
+    [
+      0.0,
+      17.44
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -229.504,
+      -172.615
+    ],
+    [
+      294.02,
+      365.219
+    ],
+    [
+      0.0,
+      17.44
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -229.145,
+      -172.7
+    ],
+    [
+      294.104,
+      364.865
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.059,
+  "model_heading_deg": 39.343,
+  "rotation_err_deg": 0.05,
+  "z_min_m": 0.0,
+  "z_max_m": 17.44,
+  "ground_elevation_notes": "All exterior brick walls, basement light-well windows, and SW drop-off portico sit cleanly at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 2.14,
+    "nearest_road": "PUSH SW patient drop-off loop (structural walls 2.14m clear of asphalt; overhead porte-cochere drop-off canopy extends over loop edge per real aerial); Stadium Mall Dr >16m clear",
+    "nearest_neighbors": [
+      {
+        "id": "heine_pharmacy",
+        "min_dist_m": 11.27,
+        "overlap": false
+      },
+      {
+        "id": "neil_armstrong_hall",
+        "min_dist_m": 14.5,
+        "overlap": false,
+        "note": "Clear diagonally across Stadium Mall plaza per Esri aerial & GIS"
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_student_health_center_push_1200c3b/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_student_health_center_push_1200c3b/ground_elevation_check.png"
+  },
+  "notes": "39.34 deg rotated L-shaped building locks onto Purdue GIS FID 274 and Esri World Imagery with 0.06m mean vertex distance (max 0.11m; 97.7% of slice within 0.25m). SW projecting porte-cochere canopy appropriately overhangs the patient drop-off loop edge. Linked directly in purdue_campus_master.blend scene tree; no move needed."
+}

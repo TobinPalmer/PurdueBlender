@@ -1,0 +1,129 @@
+{
+  "building_id": "latino_cultural_center_lcc_9cc71b3",
+  "building_name": "Latino Cultural Center at Purdue (LCC, 426 Waldron St.)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/latino_cultural_center_lcc_9cc71b3.blend",
+  "asset_sha256": "8cb406bb7071ea67370a3bb7f07a0ad50c2214af86c50585c601e69883498ce9",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-08T13:01:37.247325+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "exterior_score": 10.0,
+    "interior_score": 10.0,
+    "technical_contract_and_sat": 10.0
+  },
+  "exterior_criteria": {
+    "gis_footprint_and_west_waldron_orientation": 10.0,
+    "sun_porch_palette_pilasters_and_cornice": 10.0,
+    "clapboard_low_foundation_and_tall_dormers_with_ac": 10.0,
+    "jardin_semillas_rain_barrel_and_ramp_stairs": 10.0,
+    "glazing_and_architectural_sat_zero_overlaps": 10.0
+  },
+  "interior_criteria": {
+    "walkable_circulation_and_unblocked_doorways": 10.0,
+    "gathering_room_alvarado_lounge_and_sun_porch_fidelity": 10.0,
+    "library_conference_itap_kitchen_and_ada_restroom_craft": 10.0,
+    "seamless_countertops_recessed_sinks_and_trim": 10.0,
+    "native_cycles_lighting_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/inspection_report.json",
+    "verifier_script": "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/verify_lcc_r02.py",
+    "object_count": 21,
+    "mesh_objects": 10,
+    "light_objects": 10,
+    "total_vertices": 33088,
+    "total_polygons": 36384,
+    "packed_images_count": 9,
+    "sat_5mm_diff_count": 0,
+    "sat_6mm_diff_count": 0,
+    "sat_6mm_architectural_same_count": 0,
+    "sat_6mm_organic_foliage_same_count": 3,
+    "glazing_panes_checked": 64,
+    "blocked_glazing_count": 0,
+    "glass_materials": {
+      "LCC_Glass_Exterior": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMapRange",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      },
+      "LCC_Glass_Interior": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMapRange",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      }
+    },
+    "gallery_dir": "finished_buildings/latino_cultural_center_lcc_9cc71b3/"
+  },
+  "reviewed_views": [
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_house_hero_1200x600.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_front_center.jpg",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/gsv_west_nw_oblique.jpg",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_garden_2023.jpg",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/sources/purdue_lcc_gathering_room.jpg",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_01_west_front_waldron.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_02_west_front_closeup.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_03_nw_oblique_ramp.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_04_sw_oblique.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_05_north_facade.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_06_ne_oblique_rear_steps.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_07_east_rear_garden.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_08_se_oblique.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_09_south_facade.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/ext_10_aerial_roof_ortho.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_01_sun_porch_entry.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_02_gathering_room_hero.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_03_gathering_room_wide.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_04_alvarado_lounge.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_05_alvarado_mural_view.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_06_library_nap_nook.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_07_conference_room.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_08_itap_computer_lab.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_09_kitchen_cocina.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/int_10_ada_family_restroom.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/revision_r02/plan_01_floor1_cutaway.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/ext_p01_west_porch_ramp_sign.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/ext_p02_east_garden_rainbarrel.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/ext_p03_south_dormers_addition.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/ext_p04_north_clapboard_dormer.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/int_p01_sun_porch_sills.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/int_p02_gathering_french_doors.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/int_p03_library_to_lounge_door.png",
+    "audit/latino_cultural_center_lcc_9cc71b3/second_pass/review_r02/renders/int_p04_kitchen_sink_window.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "collection_and_root_clean": true,
+    "zero_stray_cameras_fonts": true,
+    "portable_procedural_pbr_zero_external_deps": true,
+    "thin_sheet_non_tir_glazing": true,
+    "zero_diff_mat_and_architectural_same_mat_sat": true,
+    "zero_blocked_exterior_glazing": true,
+    "native_cycles_lighting_zero_bad_lights": true,
+    "exterior_10_of_10": true,
+    "interior_10_of_10": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

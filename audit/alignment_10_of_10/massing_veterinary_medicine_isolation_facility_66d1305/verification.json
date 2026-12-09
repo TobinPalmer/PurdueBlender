@@ -1,0 +1,38 @@
+{
+  "building_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "rank": 170,
+  "verifier": "verifier-1",
+  "asset_sha256": "3ef4877deac6232fcf7d72c0d8e06401cfa0011605095b778ac7432f412a9984",
+  "passed": true,
+  "xy_error_m": 0.0001,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED 1,049.24m world-origin displacement (was piled on WALC at 0.33,-1.40): translated all 145 world-space objects to Purdue GIS FID 78/237 (VMIF, 402 S University St) & Esri aerial; fresh-open verified world bounds X=[-138.3575,-101.0387], Y=[-1054.0372,-1033.4757], Z=[0.0,4.52] (0.0001m center err, 100% <=0.30m, rot 0.00 deg, flush Z=0.000m), roads >=13.95m & neighbors >=38.6m clear. Integrator: refresh manifest.json bounds_world_m and fresh-open verify master + save master_fresh_open.png.",
+  "findings": {
+    "collection_verified": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+    "mesh_object_count": 145,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "fix_verified_fresh_open": true,
+    "evaluated_world_bounds_m": [
+      [
+        -138.3575,
+        -101.0387
+      ],
+      [
+        -1054.0372,
+        -1033.4757
+      ],
+      [
+        0.0,
+        4.52
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 13.95,
+    "integrator_action_required": "Refresh manifest.json bounds_world_m and fresh-open verify purdue_campus_master.blend + save master_fresh_open.png (moved 1,049.24m from WALC to Vet Med compound).",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; VMIF now lands dead-on GIS FID 237 inside its fenced Vet Med compound and sits flush at Z=0.0."
+  }
+}

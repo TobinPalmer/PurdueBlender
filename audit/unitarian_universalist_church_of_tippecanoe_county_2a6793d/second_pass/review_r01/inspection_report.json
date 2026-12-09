@@ -1,0 +1,193 @@
+{
+  "building_id": "massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+  "asset_sha256": "274d1141e87dda0367245d9b821f7c532463ecac20476e43f1ae5b9b4ca288f7",
+  "expected_sha256": "274d1141e87dda0367245d9b821f7c532463ecac20476e43f1ae5b9b4ca288f7",
+  "sha256_match": true,
+  "scene_name": "Building_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d"
+  ],
+  "only_target_collection": true,
+  "collection_name": "Asset_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "root_name": "AssetRoot_massing_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 62,
+  "mesh_count": 10,
+  "empty_count": 1,
+  "camera_count": 0,
+  "stray_objects": [],
+  "total_verts": 28418,
+  "total_faces": 20605,
+  "material_count": 49,
+  "lights": {
+    "count": 51,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 140.0,
+    "max_energy": 420.0
+  },
+  "packed_images": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      358.1976,
+      418.9047
+    ],
+    "y": [
+      708.8118,
+      756.9557
+    ],
+    "z": [
+      0.0,
+      10.385
+    ],
+    "dx": 60.7071,
+    "dy": 48.144,
+    "dz": 10.385
+  },
+  "baseline_bounds": {
+    "file": "baseline.blend",
+    "x": [
+      360.0464,
+      418.2605
+    ],
+    "y": [
+      710.6449,
+      756.7435
+    ],
+    "z": [
+      0.0,
+      10.39
+    ]
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 635,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "Ext_Limestone_Shell",
+      "verts": 2106,
+      "faces": 1583,
+      "materials": 6,
+      "bounds_z": [
+        0.0,
+        10.25
+      ]
+    },
+    {
+      "name": "Ext_Trim_Canopies_Signage",
+      "verts": 2528,
+      "faces": 1878,
+      "materials": 6,
+      "bounds_z": [
+        0.0,
+        7.05
+      ]
+    },
+    {
+      "name": "Ext_Roofs_Metal_HVAC",
+      "verts": 456,
+      "faces": 318,
+      "materials": 7,
+      "bounds_z": [
+        0.04,
+        10.385
+      ]
+    },
+    {
+      "name": "Ext_Windows_Doors_StainedGlass",
+      "verts": 4440,
+      "faces": 3332,
+      "materials": 8,
+      "bounds_z": [
+        0.168,
+        9.53
+      ]
+    },
+    {
+      "name": "Int_Floors_Ceilings_Trusses",
+      "verts": 820,
+      "faces": 614,
+      "materials": 11,
+      "bounds_z": [
+        0.0,
+        9.95
+      ]
+    },
+    {
+      "name": "Int_Partitions_Doors_Balcony",
+      "verts": 1680,
+      "faces": 1260,
+      "materials": 9,
+      "bounds_z": [
+        0.16,
+        4.85
+      ]
+    },
+    {
+      "name": "Int_Furniture_Sanctuary",
+      "verts": 7040,
+      "faces": 5194,
+      "materials": 14,
+      "bounds_z": [
+        0.16,
+        6.16
+      ]
+    },
+    {
+      "name": "Int_Furniture_Fellowship_Kitchen",
+      "verts": 4224,
+      "faces": 3002,
+      "materials": 8,
+      "bounds_z": [
+        0.16,
+        2.91
+      ]
+    },
+    {
+      "name": "Int_Furniture_Foyer_Admin_RE",
+      "verts": 2852,
+      "faces": 2078,
+      "materials": 22,
+      "bounds_z": [
+        0.16,
+        3.45
+      ]
+    },
+    {
+      "name": "Int_Light_Fixtures",
+      "verts": 2272,
+      "faces": 1346,
+      "materials": 2,
+      "bounds_z": [
+        3.41,
+        7.25
+      ]
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "building_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "revision": "revision_r03",
+  "asset_path": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "asset_sha256": "49b0b3c99ed1af3fb43c082a3cc72d1224e28274d75a4fcd33ed9505acd1fab3",
+  "expected_sha256": "49b0b3c99ed1af3fb43c082a3cc72d1224e28274d75a4fcd33ed9505acd1fab3",
+  "sha256_match": true,
+  "scenes": [
+    "Building_massing_veterinary_medicine_isolation_facility_66d1305"
+  ],
+  "scene_name": "Building_massing_veterinary_medicine_isolation_facility_66d1305",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_veterinary_medicine_isolation_facility_66d1305"
+  ],
+  "collection_name": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+  "sole_collection": true,
+  "root_name": "AssetRoot_massing_veterinary_medicine_isolation_facility_66d1305",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_objects": [],
+  "object_count": 38,
+  "mesh_count": 8,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "curve_object_count": 0,
+  "font_datablocks": [],
+  "curve_datablocks": [],
+  "stray_objects": [],
+  "total_verts": 28380,
+  "total_faces": 20865,
+  "material_count": 49,
+  "lights": {
+    "count": 29,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 190.0,
+    "max_energy": 260.0
+  },
+  "packed_images": [
+    {
+      "name": "VM_Tex_BMS",
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "name": "VM_Tex_CCTV",
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "name": "VM_Tex_Protocol",
+      "size": [
+        512,
+        384
+      ]
+    },
+    {
+      "name": "VM_Tex_Scope",
+      "size": [
+        512,
+        384
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -140.7435,
+      -99.6736
+    ],
+    "y": [
+      -1055.5654,
+      -1031.5172
+    ],
+    "z": [
+      -0.25,
+      6.77
+    ],
+    "dx": 41.0699,
+    "dy": 24.0482,
+    "dz": 7.02
+  },
+  "manifest_bounds_world_m": [
+    [
+      -140.94674682617188,
+      -98.65169525146484
+    ],
+    [
+      -1054.1470947265625,
+      -1033.5491943359375
+    ],
+    [
+      0.0,
+      16.0
+    ]
+  ],
+  "gis_projected_footprint": {
+    "x": [
+      -138.3575,
+      -101.0387
+    ],
+    "y": [
+      -1054.0372,
+      -1033.4758
+    ],
+    "dx": 37.3189,
+    "dy": 20.5614,
+    "area_m2": 491.252,
+    "vertex_count": 12
+  },
+  "baseline_bounds": {
+    "x": [
+      -18.3322,
+      18.9867
+    ],
+    "y": [
+      -11.6856,
+      8.8758
+    ],
+    "z": [
+      -1.0,
+      4.52
+    ]
+  },
+  "interior_protrusion_count": 0,
+  "interior_protrusion_samples": [],
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "cross_obj_same_mat_coplanar_4mm": 0,
+  "cross_obj_same_mat_coplanar_6mm": 0,
+  "coplanar_diff_samples": [],
+  "coplanar_cross_same_samples": [],
+  "exterior_glazing_tris_checked": 186,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "VMIF_ExteriorShell",
+      "verts": 2896,
+      "faces": 2168,
+      "materials": [
+        "VM_Concrete",
+        "VM_EpoxyFloor",
+        "VM_MechFloor",
+        "VM_ExtBrick",
+        "VM_IntCMU",
+        "VM_ExtCMU",
+        "VM_Limestone"
+      ],
+      "bounds_world_x": [
+        -138.3575,
+        -101.0382
+      ],
+      "bounds_world_y": [
+        -1054.0376,
+        -1033.4761
+      ],
+      "bounds_z": [
+        -0.25,
+        4.55
+      ],
+      "bounds_u": [
+        -0.0,
+        37.113
+      ],
+      "bounds_v": [
+        -7.468,
+        12.884
+      ]
+    },
+    {
+      "name": "VMIF_Roofs",
+      "verts": 1072,
+      "faces": 702,
+      "materials": [
+        "VM_CeilingGrid",
+        "VM_WhiteRoof",
+        "VM_StandingSeam",
+        "VM_DarkBronze",
+        "VM_Concrete",
+        "VM_HVACBody",
+        "VM_GalvSteel",
+        "VM_HVACDark"
+      ],
+      "bounds_world_x": [
+        -138.7248,
+        -100.6709
+      ],
+      "bounds_world_y": [
+        -1054.0784,
+        -1033.4353
+      ],
+      "bounds_z": [
+        3.55,
+        6.77
+      ],
+      "bounds_u": [
+        -0.36,
+        37.473
+      ],
+      "bounds_v": [
+        -7.508,
+        12.924
+      ]
+    },
+    {
+      "name": "VMIF_ArchitecturalTrim",
+      "verts": 3588,
+      "faces": 2634,
+      "materials": [
+        "VM_Limestone",
+        "VM_DarkBronze",
+        "VM_HVACDark",
+        "VM_Aluminum",
+        "VM_RubberBlack",
+        "VM_GalvSteel",
+        "VM_Concrete",
+        "VM_SafetyYellow",
+        "VM_LampWarm",
+        "VM_Stainless",
+        "VM_LampLED"
+      ],
+      "bounds_world_x": [
+        -140.7435,
+        -99.6736
+      ],
+      "bounds_world_y": [
+        -1055.5654,
+        -1031.5172
+      ],
+      "bounds_z": [
+        0.0,
+        4.34
+      ],
+      "bounds_u": [
+        -2.45,
+        38.563
+      ],
+      "bounds_v": [
+        -9.068,
+        14.864
+      ]
+    },
+    {
+      "name": "VMIF_Glazing",
+      "verts": 512,
+      "faces": 384,
+      "materials": [
+        "VM_Glass"
+      ],
+      "bounds_world_x": [
+        -138.1795,
+        -101.2781
+      ],
+      "bounds_world_y": [
+        -1046.6941,
+        -1033.652
+      ],
+      "bounds_z": [
+        0.248,
+        2.881
+      ],
+      "bounds_u": [
+        0.15,
+        36.968
+      ],
+      "bounds_v": [
+        0.15,
+        12.739
+      ]
+    },
+    {
+      "name": "VMIF_InteriorStructure",
+      "verts": 2580,
+      "faces": 1932,
+      "materials": [
+        "VM_IntCMU",
+        "VM_DarkBronze",
+        "VM_Aluminum",
+        "VM_Chrome",
+        "VM_WoodOak",
+        "VM_GalvSteel",
+        "VM_BathTileFloor",
+        "VM_SubwayTile"
+      ],
+      "bounds_world_x": [
+        -137.9357,
+        -101.4669
+      ],
+      "bounds_world_y": [
+        -1046.4485,
+        -1033.9099
+      ],
+      "bounds_z": [
+        0.15,
+        3.544
+      ],
+      "bounds_u": [
+        0.35,
+        36.763
+      ],
+      "bounds_v": [
+        0.346,
+        12.538
+      ]
+    },
+    {
+      "name": "VMIF_InteriorFurnishings",
+      "verts": 10900,
+      "faces": 7251,
+      "materials": [
+        "VM_GalvSteel",
+        "VM_StallMat",
+        "VM_CreamSteel",
+        "VM_Stainless",
+        "VM_DarkBronze",
+        "VM_ProtocolCard",
+        "VM_SafetyYellow",
+        "VM_Footbath",
+        "VM_MedicalBlue",
+        "VM_Chrome",
+        "VM_HayGold",
+        "VM_HVACDark",
+        "VM_Aluminum",
+        "VM_LampLED",
+        "VM_MedCartRed",
+        "VM_BioRed",
+        "VM_RubberBlack",
+        "VM_CabGrey",
+        "VM_MonitorScope",
+        "VM_BMSDisplay",
+        "VM_Porcelain",
+        "VM_ShavingsBag",
+        "VM_Glass",
+        "VM_ScrubGreen",
+        "VM_WoodOak",
+        "VM_Mirror",
+        "VM_LampWarm",
+        "VM_Limestone",
+        "VM_MonitorCCTV",
+        "VM_ChairFabric",
+        "VM_Whiteboard",
+        "VM_BookNavy",
+        "VM_BookGreen",
+        "VM_BookGold",
+        "VM_Concrete",
+        "VM_HVACBody",
+        "VM_PipeRed",
+        "VM_PipeBlue"
+      ],
+      "bounds_world_x": [
+        -137.924,
+        -101.4073
+      ],
+      "bounds_world_y": [
+        -1052.3854,
+        -1033.996
+      ],
+      "bounds_z": [
+        0.156,
+        3.542
+      ],
+      "bounds_u": [
+        0.4,
+        36.752
+      ],
+      "bounds_v": [
+        -5.91,
+        12.48
+      ]
+    },
+    {
+      "name": "VMIF_Sign_NorthHeader",
+      "verts": 3976,
+      "faces": 3371,
+      "materials": [
+        "VM_GoldMetal"
+      ],
+      "bounds_world_x": [
+        -124.3116,
+        -117.6806
+      ],
+      "bounds_world_y": [
+        -1033.583,
+        -1033.4194
+      ],
+      "bounds_z": [
+        3.9622,
+        4.1832
+      ],
+      "bounds_u": [
+        13.784,
+        20.415
+      ],
+      "bounds_v": [
+        12.952,
+        12.98
+      ]
+    },
+    {
+      "name": "VMIF_Sign_WestReceiving",
+      "verts": 2856,
+      "faces": 2423,
+      "materials": [
+        "VM_GoldMetal"
+      ],
+      "bounds_world_x": [
+        -139.7513,
+        -139.6852
+      ],
+      "bounds_world_y": [
+        -1041.9885,
+        -1039.7314
+      ],
+      "bounds_z": [
+        3.2732,
+        3.3787
+      ],
+      "bounds_u": [
+        -1.478,
+        -1.458
+      ],
+      "bounds_v": [
+        4.097,
+        6.354
+      ]
+    }
+  ]
+}

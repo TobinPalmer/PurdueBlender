@@ -1,0 +1,192 @@
+{
+  "status": "FAIL",
+  "date": "2026-12-08",
+  "blender_version": "5.3.0",
+  "library_count": 857,
+  "missing_library_count": 57,
+  "master_placement_markers": 111,
+  "pgsc_ok": true,
+  "intruders_near_origin": [],
+  "walc": {
+    "asset_sha256": "cabc5f020fc67303f4cc9d4228c5d70677c6cc452acc169974847028b9fba665",
+    "marker_loc": [
+      28.930004,
+      -1.219994,
+      0.0
+    ],
+    "marker_rot_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "object_count": 68,
+    "objects": [
+      "AssetRoot_walc",
+      "WALC_SP_Walls_brick",
+      "WALC_SP_Walls_theater_wall",
+      "WALC_SP_Walls_glass",
+      "WALC_SP_Walls_wframe",
+      "WALC_SP_Walls_stone",
+      "WALC_SP_Walls_white",
+      "WALC_SP_Walls_canopy",
+      "WALC_SP_Walls_frame",
+      "WALC_SP_Walls_gutter",
+      "WALC_SP_Walls_stainless",
+      "WALC_SP_Walls_slab",
+      "WALC_SP_Walls_brickd",
+      "WALC_SP_Walls_flat",
+      "WALC_SP_WestRange_stone",
+      "WALC_SP_WestRange_white",
+      "WALC_SP_WestRange_glass",
+      "WALC_SP_WestRange_frame",
+      "WALC_SP_WestRange_brick",
+      "WALC_SP_WestRange_canopy",
+      "WALC_SP_WestRange_gutter",
+      "WALC_SP_WestRange_stainless",
+      "WALC_SP_Roofs_roof",
+      "WALC_SP_Roofs_eave",
+      "WALC_SP_Roofs_gutter",
+      "WALC_SP_Roofs_brick",
+      "WALC_SP_Roofs_stone",
+      "WALC_SP_Roofs_flat",
+      "WALC_SP_Roofs_white",
+      "WALC_SP_Roofs_glass",
+      "WALC_SP_Roofs_frame",
+      "WALC_SP_Interior_slab",
+      "WALC_SP_Interior_woodfloor",
+      "WALC_SP_Interior_white",
+      "WALC_SP_Interior_carpet_commons",
+      "WALC_SP_Interior_carpet",
+      "WALC_SP_Interior_tile_walk",
+      "WALC_SP_Interior_steel",
+      "WALC_SP_Interior_railglass",
+      "WALC_SP_Interior_stainless",
+      "WALC_SP_Interior_column",
+      "WALC_SP_Interior_mural",
+      "WALC_SP_Interior_intglass",
+      "WALC_SP_Interior_orange",
+      "WALC_SP_Interior_lime",
+      "WALC_SP_Interior_light",
+      "WALC_SP_Interior_table",
+      "WALC_SP_Interior_monitor",
+      "WALC_SP_Interior_chair",
+      "WALC_SP_Interior_elev_dark",
+      "WALC_SP_Interior_slats",
+      "WALC_SP_Interior_wood",
+      "WALC_SP_Interior_lampshade",
+      "WALC_SP_Interior_painting",
+      "WALC_SP_Interior_tablewood",
+      "WALC_SP_Interior_fabric",
+      "WALC_SP_Interior_eave",
+      "WALC_SP_Interior_red",
+      "WALC_SP_Interior_teal",
+      "WALC_SP_Interior_stone",
+      "WALC_SP_Interior_theater_led",
+      "WALC_SP_Interior_screen",
+      "WALC_SP_Interior_seat",
+      "WALC_SP_Interior_theater_wall",
+      "WALC_SP_Interior_acoustic",
+      "WALC_SP_Interior_curtain",
+      "WALC_SP_Interior_books",
+      "WALC_SP_Name_Letters"
+    ],
+    "local_bounds_m": [
+      [
+        -18.84,
+        43.72
+      ],
+      [
+        -44.44,
+        45.84
+      ],
+      [
+        -5.05,
+        22.536
+      ]
+    ],
+    "bounds_world_m": [
+      [
+        10.09,
+        72.65
+      ],
+      [
+        -45.66,
+        44.62
+      ],
+      [
+        -5.05,
+        22.536
+      ]
+    ],
+    "exterior_bounds_world_m": [
+      [
+        10.09,
+        72.65
+      ],
+      [
+        -45.66,
+        44.62
+      ],
+      [
+        -0.1786,
+        22.536
+      ]
+    ],
+    "wall_slice_0_5_to_4_0_xy": [
+      [
+        11.89,
+        72.59
+      ],
+      [
+        -45.66,
+        43.386
+      ]
+    ],
+    "slice_1_5_to_2_5_xy": [
+      [
+        12.1783,
+        71.15
+      ],
+      [
+        -45.3694,
+        42.68
+      ]
+    ],
+    "gis_fid906_xy": [
+      [
+        12.0678,
+        70.9894
+      ],
+      [
+        -45.4859,
+        45.044
+      ]
+    ],
+    "clearances_m": {
+      "bell_tower": 39.327,
+      "potter_wall_slice": 6.468,
+      "potter_full_eave": 6.119,
+      "rail": 13.716,
+      "mechanical_engineering": 12.973,
+      "wetherill": 26.68
+    }
+  },
+  "render_meta": {
+    "raw_walc_topdown.png": {
+      "center_xy": [
+        30.0,
+        0.0
+      ],
+      "ortho_scale_m": 180.0,
+      "extent_world_m": {
+        "xmin": -60.0,
+        "xmax": 120.0,
+        "ymin": -90.0,
+        "ymax": 90.0
+      }
+    }
+  },
+  "errors": [
+    "Missing libraries: ['//modular\\\\buildings\\\\massing_alpha_chi_rho_0cb591a.blend', '//modular\\\\buildings\\\\massing_baptist_student_foundation_c3d8114.blend', '//modular\\\\buildings\\\\massing_cary_quadrangle_east_cqe_230c813.blend', '//modular\\\\buildings\\\\massing_cary_quadrangle_south_cqs_7ee2283.blend', '//modular\\\\buildings\\\\massing_chi_omega_a9eb08d.blend']"
+  ]
+}

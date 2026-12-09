@@ -1,0 +1,105 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T19:29:05Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\precincts\\precinct_slayter_north_res.blend",
+  "asset_sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e",
+  "file_size_bytes": 912563,
+  "blender_version": "5.3.0",
+  "module_type": "precinct",
+  "precinct_id": "precinct_slayter_north_res",
+  "passed": true,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 64,
+    "objects_total": 1439,
+    "materials_total": 75,
+    "libraries": [
+      {
+        "name": "campus_foliage_library.blend",
+        "filepath": "//..\\libraries\\campus_foliage_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      },
+      {
+        "name": "campus_materials_library.blend",
+        "filepath": "//..\\libraries\\campus_materials_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      },
+      {
+        "name": "campus_props_library.blend",
+        "filepath": "//..\\libraries\\campus_props_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      }
+    ],
+    "images": {
+      "packed": 83,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": -0.45,
+        "max_z_m": 13.4835,
+        "checked_objects": 1344,
+        "terrain_draped_check": true,
+        "max_abs_dz_from_terrain_m": 0.108
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 1278,
+        "prop_instances": 60,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 6,
+      "static_total_faces": 23461,
+      "static_total_verts": 54707,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": true,
+      "precinct_id": "precinct_slayter_north_res",
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

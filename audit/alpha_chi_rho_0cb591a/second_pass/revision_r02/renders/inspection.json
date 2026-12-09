@@ -1,0 +1,47 @@
+{
+  "building_id": "massing_alpha_chi_rho_0cb591a",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/massing_alpha_chi_rho_0cb591a.blend",
+  "asset_sha256": "3801c3dfdfbcf40419c399175a11c1c6635e60f26587e953ad364ef0a43da101",
+  "scene": "Building_massing_alpha_chi_rho_0cb591a",
+  "collection": "Asset_massing_alpha_chi_rho_0cb591a",
+  "coordinate_frame": "campus_world_meters_identity",
+  "object_count": 51,
+  "mesh_objects": 9,
+  "light_objects": 41,
+  "total_polygons": 72981,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "AXP_Addr27_Tex",
+    "AXP_BalconySign_Tex",
+    "AXP_Composite_Tex",
+    "AXP_CrestBanner_Tex",
+    "AXP_Monument_Tex",
+    "AXP_SuiteArt_Tex"
+  ],
+  "external_libraries": [],
+  "coplanar_overlap_count": 0,
+  "coplanar_overlap_pairs": {},
+  "same_mat_overlap_count": 0,
+  "same_mat_overlap_pairs": {},
+  "glazing_panes_checked": 81,
+  "blocked_glazing_count": 0,
+  "bounds_min": [
+    -504.7248,
+    -277.2256,
+    -2.75
+  ],
+  "bounds_max": [
+    -473.8804,
+    -246.0131,
+    12.46
+  ],
+  "size_m": [
+    30.844,
+    31.212,
+    15.21
+  ],
+  "blender": "5.3.0"
+}

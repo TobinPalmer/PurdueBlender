@@ -1,0 +1,56 @@
+{
+  "asset_id": "massing_house_1089875810_8c9b95d",
+  "sha256": "0e74257a0fd3f7cccef06e3ea90fb491f0747d652cc9b13392ddb8fb17bebd75",
+  "scene": "Building_massing_house_1089875810_8c9b95d",
+  "collections": [
+    "Asset_massing_house_1089875810_8c9b95d"
+  ],
+  "root_empty": [
+    "AssetRoot_massing_house_1089875810_8c9b95d"
+  ],
+  "mesh_count": 134,
+  "verts": 69132,
+  "faces": 61071,
+  "light_count": 42,
+  "bad_visible_lights": [],
+  "camera_count": 0,
+  "font_count": 0,
+  "material_count": 92,
+  "packed_images": [
+    "STW_Calendar_Tex",
+    "STW_FaithArt_Tex",
+    "STW_LaundryWall_Tex",
+    "STW_LawnSign_Tex",
+    "STW_MealBoard_Tex",
+    "STW_MemoriesArt_Tex",
+    "STW_PsalmDoor_Tex",
+    "STW_RugBlue_Tex",
+    "STW_RugNeutral_Tex",
+    "STW_RugVintage_Tex",
+    "STW_RugWarmStripe_Tex",
+    "STW_ScriptureArt_Tex"
+  ],
+  "unpacked_images": [],
+  "libraries": [],
+  "bounds_world": {
+    "x": [
+      -109.6268,
+      -90.7265
+    ],
+    "y": [
+      672.2426,
+      702.2074
+    ],
+    "z": [
+      -2.38,
+      13.45
+    ]
+  },
+  "sat_diff_count": 0,
+  "sat_same_count": 0,
+  "sat_diff_top": [],
+  "sat_same_top": [],
+  "glazing_total_panes": 114,
+  "glazing_blocked_count": 0,
+  "glazing_blocked": []
+}

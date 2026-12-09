@@ -1,0 +1,37 @@
+{
+  "sha256": "20786450b0b66d30ada7930b51930fd06338029936b98030008d181756e391ff",
+  "scene": "Building_massing_earhart_hall_0f14209",
+  "collection": "Asset_massing_earhart_hall_0f14209",
+  "objects_in_collection": 96,
+  "lights": 89,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "packed_images": 9,
+  "unpacked_images": 0,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -1001.0724,
+    -213.958,
+    -0.14
+  ],
+  "bounds_world_max": [
+    -907.9324,
+    -135.791,
+    26.63
+  ],
+  "size_m": [
+    93.14,
+    78.167,
+    26.77
+  ],
+  "total_faces": 146686,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 1538,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}

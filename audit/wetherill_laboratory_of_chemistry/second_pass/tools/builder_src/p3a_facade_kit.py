@@ -13,7 +13,7 @@ ROW_C = (3.31, 5.70)
 ROW_B = (7.34, 9.72)
 ROW_A = (11.37, 13.37)
 ROW_D_NE = (-0.24, 1.62)
-ROW_D_SW = (0.45, 2.10)
+ROW_D_SW = (0.32, 2.12)
 CORN0 = 14.19                   # cornice bottom
 RING = [(-38.457, -28.26), (-14.287, -28.26), (-14.287, -31.035), (14.284, -31.035), (14.284, -28.26),
         (38.473, -28.26), (38.473, 20.054), (38.65, 20.054), (38.65, 30.865), (17.547, 30.865),
@@ -76,11 +76,20 @@ def win66(B, face, u0, u1, z0, z1, seed=0, ac=False, blinds=True, sb=0.15, lites
             face.quad(B('WTHR2_Window_Blinds'), u0 + fw, u1 - fw, z1 - fw - f * (z1 - z0 - 0.2), z1 - fw,
                       -sb - 0.14, 'blind')
     if ac:
+        # Compact dark recessed sash-mounted AC unit sitting cleanly at the bottom of the lower sash
+        # (no stark white filler square rising up the glass; matches front_full_1600 / front_pavilion_crop).
         a = B('WTHR2_Window_AC')
         uc = (u0 + u1) / 2
-        face.box(a, uc - 0.33, uc + 0.33, -sb - 0.40, -sb + 0.20, z0 + 0.10, z0 + 0.50, 'ac')
-        face.box(a, uc - 0.30, uc + 0.30, -sb + 0.20, -sb + 0.21, z0 + 0.14, z0 + 0.46, 'louver')
-        face.box(a, uc - 0.38, uc + 0.38, -sb - 0.05, -sb + 0.0, zm - 0.04 - 0.05, z0 + 0.52, 'blind')
+        ac_z0, ac_z1 = z0 + 0.09, z0 + 0.45
+        # Dark accordion side-wing fillers ONLY at AC unit height
+        face.box(a, u0 + fw, uc - 0.30, -sb - 0.06, -sb - 0.015, ac_z0, ac_z1, 'frame')
+        face.box(a, uc + 0.30, u1 - fw, -sb - 0.06, -sb - 0.015, ac_z0, ac_z1, 'frame')
+        # Recessed weathered grey-charcoal chassis and dark louvered front grille
+        face.box(a, uc - 0.30, uc + 0.30, -sb - 0.36, -sb + 0.14, ac_z0, ac_z1, 'ac')
+        face.box(a, uc - 0.27, uc + 0.27, -sb + 0.14, -sb + 0.155, ac_z0 + 0.03, ac_z1 - 0.03, 'louver')
+        for k in range(5):
+            zl = ac_z0 + 0.06 + k * 0.055
+            face.box(a, uc - 0.26, uc + 0.26, -sb + 0.155, -sb + 0.165, zl, zl + 0.014, 'frame')
 
 
 def multipane(B, face, u0, u1, z0, z1, nc=3, nr=2, sb=0.15, glass='glass'):
@@ -287,11 +296,13 @@ def wing_column(fs, c, W=1.6, name=None, ac_rows=(), rowD='panel', d_rows=ROW_D_
         fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime', ac=('A' in ac_rows), lites=(3, 2))
         fs.box(a - a_frame - 0.04, b + a_frame + 0.04, 0.0, 0.07, ROW_A[0] - 0.12, ROW_A[0], 'lime')
     if rowD == 'panel':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'panel', 'brick')
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'panel', 'brick')
+    elif rowD == 'panel_dark':
+        fs.op(a + 0.03, b - 0.03, d_rows[0], d_rows[1], 'panel', 'brick', mat='panel_dark', split=0.58)
     elif rowD == 'multi':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'multi', 'brick', nc=3, nr=2)
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'multi', 'brick', nc=3, nr=2)
     elif rowD == 'win':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'w66', 'brick')
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'w66', 'brick')
 
 
 def quoins(fs, u_corner, direction, z0, z1, long=0.95, short=0.55, course=0.46, proud=0.02, mat='lime'):

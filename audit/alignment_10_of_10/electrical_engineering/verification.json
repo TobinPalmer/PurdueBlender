@@ -1,0 +1,43 @@
+{
+  "building_id": "electrical_engineering",
+  "rank": 7,
+  "verifier": "verifier-1",
+  "asset_sha256": "aa51e3aa841b9be068c12322dcb428af154daa4a41a488cafb6f346e64d9dd1f",
+  "passed": true,
+  "xy_error_m": 0.026,
+  "rotation_err_deg": 0.052,
+  "z_min_m": -0.18,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 292/661 & 109/302 (BHEE, 465 Northwestern Ave) & Esri aerial; wall center err 0.026m (99.7% <=0.30m), rot +0.05 deg (+39.2 deg CCW), exterior walls flush Z=0.00m (intentional -0.18m entry pavers/walkways, -0.14m interior slabs), roads clear (3.65m ground / 0.57m SW canopy), neighbors clear (ME 12.2m, MSEE 16.8m, KNOY 25.8m). Placement_electrical_engineering (143.850, 135.000) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_electrical_engineering",
+    "mesh_object_count": 434,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      143.850006,
+      135.0,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 8e-06,
+    "evaluated_world_bounds_m": [
+      [
+        99.5442,
+        196.3691
+      ],
+      [
+        83.0108,
+        191.8676
+      ],
+      [
+        -0.18,
+        19.15
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.7,
+    "road_clearance_min_m": 3.65,
+    "road_clearance_canopy_m": 0.57,
+    "subgrade_note": "Intentional entry pavers/walkways (-0.18m), interior lab/terrazzo slabs (-0.14m), lightwell (-0.10m), canopy footing (-0.04m); exterior structural walls sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; main quadrangle and Duncan Annex match GIS/aerial cleanly and ground flush on Z=0.0."
+  }
+}

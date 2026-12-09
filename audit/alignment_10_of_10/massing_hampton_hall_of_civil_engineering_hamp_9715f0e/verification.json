@@ -1,0 +1,43 @@
+{
+  "building_id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+  "rank": 33,
+  "verifier": "verifier-2",
+  "asset_sha256": "1104984ac4d4b0d2b649b7895f25422db877f3d5a352860f1788cdd40c418b68",
+  "passed": true,
+  "xy_error_m": 0.017,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS (HAMP, 550 Stadium Mall Dr) & aerial; brick wall center err 0.017m (p90 0.015m), rot 0.00 deg, flush Z=0.00m, roads >=3.27m curb / 5.04m asphalt, neighbors >=16.2m clear. Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
+      "standalone_world_bounds_x": [-142.3349, -38.421],
+      "standalone_world_bounds_y": [259.9254, 370.5708],
+      "standalone_bounds_z": [0.0, 20.65],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+      "master_eval_world_bounds_x": [-142.3349, -38.421],
+      "master_eval_world_bounds_y": [259.9254, 370.5708],
+      "master_eval_world_bounds_z": [0.0, 20.65]
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "HAMP",
+      "address": "550 Stadium Mall Drive",
+      "gis_bbox_x": [-142.0595, -38.67],
+      "gis_bbox_y": [260.1601, 370.3582],
+      "gis_bbox_center": [-90.3647, 315.2592],
+      "structural_wall_obj": "HAMP_Ext_brick",
+      "structural_wall_center": [-90.3779, 315.2481],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.015,
+      "gis_heading_deg": 39.306,
+      "model_heading_deg": 39.306
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms brick base, limestone plinth, and SW portal steps rest flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=5.04m, curb >=3.27m, bike lane >=3.45m; neighbors ARMS, FRNY, and PHYS cleanly separated (>16m actual)."
+  }
+}

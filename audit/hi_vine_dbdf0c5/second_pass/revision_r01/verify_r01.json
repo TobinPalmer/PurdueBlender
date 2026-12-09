@@ -1,0 +1,61 @@
+{
+  "asset_id": "massing_hi_vine_dbdf0c5",
+  "sha256": "070b8da030ab2f8176d89d573524439e22678ab907df095149de578baeaba4da",
+  "scene_name": "Building_massing_hi_vine_dbdf0c5",
+  "collection_name": "Asset_massing_hi_vine_dbdf0c5",
+  "root_name": "AssetRoot_massing_hi_vine_dbdf0c5",
+  "total_objects": 99,
+  "mesh_count": 15,
+  "vertex_count": 198030,
+  "face_count": 146964,
+  "light_count": 83,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "camera_objects": [],
+  "material_count": 70,
+  "packed_images": [
+    "HV_Art_Campus_Tex",
+    "HV_Menu_Java_Tex",
+    "HV_Rug_Modern_Tex",
+    "HV_Sign_302_Tex",
+    "HV_Sign_AJs_Tex",
+    "HV_Sign_Bottle_Tex",
+    "HV_Sign_Everbowl_Tex",
+    "HV_Sign_HiVine_ACM_Tex",
+    "HV_Sign_HiVine_Red_Tex",
+    "HV_Sign_HotBox_Tex",
+    "HV_Sign_JavaHouse_Tex",
+    "HV_Sign_Weida_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "world_bounds_min": [
+    481.5,
+    -172.14,
+    0.0
+  ],
+  "world_bounds_max": [
+    525.165,
+    -89.68,
+    19.7
+  ],
+  "world_size_m": [
+    43.665,
+    82.46,
+    19.7
+  ],
+  "bounds_delta_min": [
+    -0.628,
+    -0.739,
+    0.0
+  ],
+  "bounds_delta_max": [
+    -0.027,
+    0.231,
+    0.0
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "glazing_panes_audited": 532,
+  "blocked_glazing_count": 0
+}

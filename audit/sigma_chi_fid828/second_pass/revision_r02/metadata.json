@@ -1,0 +1,125 @@
+{
+  "asset_id": "massing_sigma_chi_fid828",
+  "building_name": "Sigma Chi Fraternity (Delta Delta Chapter)",
+  "address": "202 Littleton St, West Lafayette, IN 47906",
+  "rank": 176,
+  "revision": "revision_r02",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_sigma_chi_fid828.blend",
+  "builder_script": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/build_massing_sigma_chi_fid828_second_pass.py",
+  "asset_sha256": "f112b03d6dbe5ca072ac6695afaae8c992a37f17107da0a9ac0045418c7d8ad3",
+  "file_size_bytes": 5048135,
+  "contract": {
+    "scenes": [
+      "Building_massing_sigma_chi_fid828"
+    ],
+    "collections": [
+      "Asset_massing_sigma_chi_fid828"
+    ],
+    "cameras": [],
+    "fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      [
+        "SC_ArtComposite",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtCrest",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtLandscape",
+        [
+          1024,
+          768
+        ]
+      ]
+    ],
+    "external_libs": [],
+    "light_count": 47,
+    "bad_lights": [],
+    "mesh_count": 6,
+    "total_triangles": 132060
+  },
+  "sat_coplanar_audit_summary": {
+    "4mm": {
+      "diff_mat_same_facing": 0,
+      "cross_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_same_facing": 0
+    },
+    "6mm": {
+      "diff_mat_same_facing": 0,
+      "cross_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_same_facing": 0
+    }
+  },
+  "interior_protrusions": {
+    "xy_outside_footprint_verts": 0,
+    "above_roof_envelope_verts": 0,
+    "below_floor1_slab_verts": 0
+  },
+  "glazing_audit": {
+    "total_ext_window_panes": 60,
+    "blocked_inward_count": 0,
+    "blocked_outward_count": 0
+  },
+  "f3_and_materials": {
+    "light_placement_issues": [],
+    "has_3f_rear_stair_light": true,
+    "exposed_exterior_material_hits": 0,
+    "exposed_samples": [],
+    "materials_with_bump_or_normal": 44,
+    "total_materials": 53
+  },
+  "findings_resolved": {
+    "F01": "All 3F partition walls extended and clipped tightly to exact sloped/collar ceilings; hermetically sealed Main Wing, Cross-Wing & 3 front gable alcoves (0 gaps, 0 hanging fins, 0 jutting boxes, 0 exposed SC_SlateRoof indoors).",
+    "F02": "Rear gutters moved to true outer fascia drip edge with sloped gooseneck elbows into grounded downspouts; both vestigial stucco triangles replaced with true breaking-the-eave gabled dormers featuring glazed windows, slate valleys & plastered interior dormer alcoves.",
+    "F03": "Added complete left+right oak balustrades, newels & sloped handrails on ascending 2F->3F main stair; grounded all rear stairwell balusters strictly within cased stairwell; clamped all 1F stair vertices strictly >= Z=0.568m (below_floor1_slab_verts=0).",
+    "F04": "Created dedicated 2F South Residential Corridor giving Bed203 & Bed204 independent doors clear of Chapter Hall; relocated Chapter Hall lectern to South focal podium; shortened 2F & 3F bathroom vanities providing 1.25m clear door swing.",
+    "F05": "Eliminated ALL triangulated tangent-plane SAT coplanar overlaps across all 3 categories (diff_mat / cross_obj_same_mat / same_obj_same_mat) = 0 / 0 / 0 at both 4mm and 6mm.",
+    "F06": "Flush-mounted 3F bathroom troffers directly against flat Z=10.15 collar ceiling; added dedicated 3F rear stairwell fixture & native AREA light (LT_3F_RStair), bright 2F North & South corridor lights (LT_2F_Corr_S, LT_2F_Corr_N2), and stair landing lights.",
+    "F07": "Upgraded all interior fixtures & decor: sculpted multi-part porcelain toilets, commercial front-load washers/dryers with seamless annular chrome portholes & glass doors, multi-fold sinusoidal pleated shower curtains, glazed trophy cases with varied loving cups/bowls/shields, stacked charred fireplace logs & wrought-iron grate/andirons, rolled-arm sofas with beveled rectangular pillows, 24-seg dining plates + stemmed glass goblets + flatware + brass candelabras, sculpted urn plants with arched leaf blades, and 1024x768 painterly artwork & 24-portrait composite.",
+    "F08": "Added continuous room/corridor oak baseboards, 4-sided interior wood window casings + stools + aprons on all windows, 3-sided walnut cased openings, framed raised-panel wainscoting, dual-side brass lever handles on every interior door, and seamless corner-closed bathroom subway tile with marble bullnose caps.",
+    "F09": "Added closed cream eave soffits & dark-timber roof/porch overhang undersides, glazed dark-bronze carriage lanterns with warm Edison bulbs, dual-side paneled front doors, detailed East kitchen service door with kickplate & chrome levers, authentic Tudor half-timbering with base sills/flush collar ties/diagonal braces, and crisp 3F eave window clearance.",
+    "F10": "Upgraded 44/53 materials with procedural PBR bump/roughness & anisotropic brushed metal grain; desaturated woven Persian rug eliminating Great Hall pink GI ceiling cast."
+  },
+  "renders_exterior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_01_front_hero_sw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_02_front_nw_three_qtr.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_03_rear_courtyard_se.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_04_rear_ne_crosswing.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_05_portal_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_06_front_gables_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_07_rear_dormers_gutter.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_08_east_service_patio.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_09_aerial_overview_sw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_exterior/ext_10_aerial_overview_ne.png"
+  ],
+  "renders_interior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_01_1f_foyer_stair_doors.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_02_1f_greathall_hearth.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_03_1f_greathall_trophies.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_04_1f_library_reading.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_05_1f_dining_settings.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_06_1f_commercial_kitchen.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_07_1f_powder_toilet.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_08_1f_rear_stairwell.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_09_2f_stair_double_guard.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_10_2f_chapter_hall.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_11_2f_south_corridor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_12_2f_north_corridor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_13_2f_laundry_washers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_14_2f_bath_vanity_shower.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_15_3f_gable_lounge.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_16_3f_bed302_sloped_ceil.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_17_3f_bed305_rear_dormer.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_18_3f_bath_flush_troffer.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r02/renders_interior/int_19_3f_rear_stair_lit.png"
+  ]
+}

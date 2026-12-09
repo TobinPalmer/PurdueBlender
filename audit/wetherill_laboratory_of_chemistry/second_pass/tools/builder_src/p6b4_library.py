@@ -11,7 +11,7 @@
 # 301D stair to 482 and the 301F stack tier are not modelled (deviations.md A15).
 
 MATDEF['lib_wood'] = lambda n: mat_plain(n, (0.15, 0.085, 0.045), 0.42, noise=0.12)
-MATDEF['lib_globe'] = lambda n: mat_plain(n, (0.95, 0.94, 0.90), 0.3, emit=(1.0, 0.94, 0.82), estr=1.6)
+MATDEF['lib_globe'] = lambda n: mat_plain(n, (0.98, 0.96, 0.90), 0.3, emit=(1.0, 0.92, 0.76), estr=3.8)
 MATDEF['lino_brown'] = lambda n: mat_plain(n, (0.29, 0.17, 0.11), 0.6, noise=0.05)
 MATDEF['book_red'] = lambda n: mat_plain(n, (0.34, 0.07, 0.05), 0.7, noise=0.1)
 MATDEF['book_green'] = lambda n: mat_plain(n, (0.08, 0.19, 0.11), 0.7, noise=0.1)

@@ -1,0 +1,161 @@
+{
+  "building_id": "massing_wang_hall_wang_0dac5ab",
+  "rank": "R35",
+  "building_name": "Seng-Liang Wang Hall (WANG)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/massing_wang_hall_wang_0dac5ab.blend",
+  "collection_name": "Asset_massing_wang_hall_wang_0dac5ab",
+  "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
+  "gis_source": {
+    "provider": "OpenStreetMap Way 301932787 (aerial-verified primary) cross-checked against Purdue GIS FID 895 & Esri World Imagery",
+    "osm_way_id": 301932787,
+    "purdue_gis_fid": 895,
+    "bldg_abbr": "WANG",
+    "address": "516 Northwestern Avenue, West Lafayette, IN 47906",
+    "cached_footprint_osm": "audit/massing_wang_hall_wang_0dac5ab/second_pass/sources/wang_hall_osm_way_301932787_full_2026-10-26.json",
+    "cached_footprint_gis": "audit/massing_wang_hall_wang_0dac5ab/second_pass/sources/purdue_gis_wang_fid895_2026-10-26.geojson",
+    "aerial_reference": "audit/massing_wang_hall_wang_0dac5ab/second_pass/sources/footprint_overlay_on_aerial.png",
+    "osm_bbox_world_xy_m": [
+      [
+        51.7684,
+        144.8226
+      ],
+      [
+        290.1142,
+        389.706
+      ]
+    ],
+    "osm_bbox_center_xy_m": [
+      98.2955,
+      339.9101
+    ],
+    "osm_area_m2": 3370.02,
+    "osm_heading_mod90_deg": 39.3643,
+    "gis_fid895_bbox_center_xy_m": [
+      101.8982,
+      338.0747
+    ],
+    "gis_fid895_area_m2": 3032.43,
+    "location_proxy_resolution": "Resolved README 'location proxy' flag: Esri World Imagery overlay proves OSM way 301932787 aligns cleanly with Wang Hall's true NW and SE building walls and matches Purdue's official 147,000 ft^2 4-story gross area (3,370 m^2 x 4 = 145,100 ft^2), whereas Purdue GIS FID 895 is offset ~4.1 m SE into the parking-garage alley and truncates the NW bay."
+  },
+  "master_placement_check": {
+    "mode": "instance_empty",
+    "placement_empty": "Placement_massing_wang_hall_wang_0dac5ab",
+    "linked_ok": true,
+    "hide_viewport": false,
+    "hide_render": false,
+    "master_location_xyz_m": [
+      98.2955,
+      339.9101,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      98.2954902278031,
+      339.9100960000692
+    ],
+    "library_filepath": "//modular\\buildings\\massing_wang_hall_wang_0dac5ab.blend",
+    "live_master_bounds_world_m": [
+      [
+        51.612,
+        144.866
+      ],
+      [
+        289.949,
+        389.939
+      ],
+      [
+        0.0,
+        25.23
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    98.2853,
+    339.9437
+  ],
+  "after_world_xy_centroid": [
+    98.2853,
+    339.9437
+  ],
+  "before_world_bounds_m": [
+    [
+      51.6122,
+      144.8664
+    ],
+    [
+      289.9485,
+      389.9388
+    ],
+    [
+      0.0,
+      25.23
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      51.6122,
+      144.8664
+    ],
+    [
+      289.9485,
+      389.9388
+    ],
+    [
+      0.0,
+      25.23
+    ]
+  ],
+  "structural_wall_objects": [
+    "WANG_ExtWall_Brick",
+    "WANG_ExtTower_SilverTower"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      51.7529,
+      144.8177
+    ],
+    [
+      290.0893,
+      389.7981
+    ],
+    [
+      0.0,
+      20.4
+    ]
+  ],
+  "xy_error_m": 0.0351,
+  "xy_delta_m": [
+    -0.0102,
+    0.0336
+  ],
+  "rotation_err_deg": 0.2069,
+  "z_min_m": 0.0,
+  "z_max_m": 25.23,
+  "ground_elevation_notes": "Ground-floor limestone colonnade piers, SW atrium canopy piers, brick walls, and SE service tower sit flush at Z = 0.000 m. (Note: manifest.json cached z_min=-0.028 is stale; actual saved .blend is Z_min = 0.0000 m.)",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 5.93,
+    "raised_curbs_min_m": 3.75,
+    "bike_lanes_min_m": 3.93,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_mcdonald_s_ab77b70": 16.36,
+      "massing_purdue_graduate_student_center_af9c5c7": 29.52,
+      "physics_building": 38.69
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Placement_massing_wang_hall_wang_0dac5ab [98.295490, 339.910096] is exact and actively visible in purdue_campus_master.blend. Recommend @integrator remove stale manifest fields 'master_visibility: superseded by detailed wang_hall' (no other wang_hall exists in master) and refresh stale cached z_min (-0.028 -> 0.0).",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_wang_hall_wang_0dac5ab/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_wang_hall_wang_0dac5ab/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_wang_hall_wang_0dac5ab/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

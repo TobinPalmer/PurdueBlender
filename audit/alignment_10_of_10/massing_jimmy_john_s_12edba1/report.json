@@ -1,0 +1,116 @@
+{
+  "building_id": "massing_jimmy_john_s_12edba1",
+  "rank": "R141",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_jimmy_john_s_12edba1.blend",
+  "collection_name": "Asset_massing_jimmy_john_s_12edba1",
+  "asset_sha256": "ca649c938a588b879757e07e512a33f1ae3fc6157b230a86eaf392e8aafadd36",
+  "gis_source": {
+    "provider": "Indiana 2018 LiDAR Building Footprints (OBJECTID 443017) + OSM Way 116427223 + Esri World Imagery (private retail at 311 W State St; absent from Purdue-owned GIS)",
+    "fid": "IN_LiDAR:443017 / OSM:116427223",
+    "bldg_abbr": "JJ",
+    "address": "311 W State Street, West Lafayette, IN 47906",
+    "gis_bbox_world_xy_m": [
+      [
+        441.121,
+        457.98
+      ],
+      [
+        -411.675,
+        -390.647
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      449.55,
+      -401.161
+    ],
+    "gis_polygon_centroid_xy_m": [
+      449.55,
+      -401.161
+    ],
+    "gis_area_m2": 258.7,
+    "gis_dominant_heading_deg": -10.315
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "master_link_kind": "direct_collection",
+    "placement_marker": null,
+    "library_filepath": "//modular\\buildings\\massing_jimmy_john_s_12edba1.blend",
+    "collection_name": "Asset_massing_jimmy_john_s_12edba1"
+  },
+  "before_world_xy_centroid_m": [
+    449.492,
+    -401.481
+  ],
+  "after_world_xy_centroid_m": [
+    449.492,
+    -401.481
+  ],
+  "before_world_bounds_m": [
+    [
+      441.12,
+      457.98
+    ],
+    [
+      -411.675,
+      -389.526
+    ],
+    [
+      0.0,
+      5.6194
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      441.12,
+      457.98
+    ],
+    [
+      -411.675,
+      -389.526
+    ],
+    [
+      0.0,
+      5.6194
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      441.87,
+      457.114
+    ],
+    [
+      -411.215,
+      -391.746
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 0.325,
+  "structural_wall_vs_gis_center_err_m": 0.325,
+  "model_heading_deg": -10.315,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "z_max_m": 5.6194,
+  "ground_elevation_notes": "Exterior walls, glazed storefront, outdoor patio railing, and pylon sign post sit dead-flush at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 0.76,
+    "nearest_road": "West Chauncey alley (0.76m clear of asphalt), W State St N (>3m clear)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_von_s_d207e41",
+        "min_dist_m": 7.35,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_jimmy_john_s_12edba1/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_jimmy_john_s_12edba1/ground_elevation_check.png"
+  },
+  "notes": "LOCATION PROXY RESOLVED: Confirmed genuine 311 W State St site (Chauncey Village) matching Indiana 2018 LiDAR OBJECTID 443017 (-10.315 deg), OSM Way 116427223, and Esri World Imagery ortho. Zero master flags, zero building/road overlaps."
+}

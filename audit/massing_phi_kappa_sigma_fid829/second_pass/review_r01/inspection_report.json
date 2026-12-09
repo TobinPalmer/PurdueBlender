@@ -1,0 +1,3113 @@
+{
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_phi_kappa_sigma_fid829.blend",
+  "sha256": "cb7fc72d8304add5c0645f5bcc32e3ff4cd0f322f4344c33dcea3208a0045260",
+  "sha256_matches_expected": true,
+  "contract": {
+    "scenes": [
+      "Building_massing_phi_kappa_sigma_fid829"
+    ],
+    "scene_ok": true,
+    "top_collections": [
+      "Asset_massing_phi_kappa_sigma_fid829"
+    ],
+    "all_collections": [
+      "Asset_massing_phi_kappa_sigma_fid829"
+    ],
+    "sole_collection_ok": true,
+    "root_empty": {
+      "name": "AssetRoot_massing_phi_kappa_sigma_fid829",
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "parent": null
+    },
+    "root_ok": true,
+    "stray_objects": [],
+    "unparented_objects": [],
+    "cameras": [],
+    "font_objects": [],
+    "font_datablocks": [],
+    "external_fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      {
+        "name": "PKS_ChapterComposite",
+        "size": [
+          512,
+          384
+        ]
+      },
+      {
+        "name": "PKS_InteriorCrest",
+        "size": [
+          512,
+          384
+        ]
+      },
+      {
+        "name": "PKS_Mural_SkullsCrest",
+        "size": [
+          512,
+          640
+        ]
+      },
+      {
+        "name": "PKS_WabashLandscape",
+        "size": [
+          512,
+          384
+        ]
+      }
+    ],
+    "external_libraries": [],
+    "bad_visible_lights": [],
+    "light_count": 62,
+    "mesh_count": 6,
+    "total_verts": 85362,
+    "total_polys": 65629
+  },
+  "bounds_world_m": {
+    "x": [
+      875.564,
+      912.5907
+    ],
+    "y": [
+      -218.6447,
+      -178.5191
+    ],
+    "z": [
+      0.0,
+      10.72
+    ],
+    "size": [
+      37.0267,
+      40.1256,
+      10.72
+    ]
+  },
+  "baseline_comparison": {
+    "bounds_world_m": {
+      "x": [
+        875.2744,
+        912.5908
+      ],
+      "y": [
+        -218.9804,
+        -178.7123
+      ],
+      "z": [
+        0.0,
+        10.72
+      ]
+    },
+    "footprint_vertex_count": 13,
+    "footprint_area_m2": 643.1,
+    "footprint_polygon_xy": [
+      [
+        899.5807,
+        -178.7123
+      ],
+      [
+        907.3775,
+        -181.4606
+      ],
+      [
+        905.6522,
+        -185.7508
+      ],
+      [
+        912.5907,
+        -188.4973
+      ],
+      [
+        903.8088,
+        -209.7139
+      ],
+      [
+        901.0804,
+        -208.5373
+      ],
+      [
+        896.9247,
+        -218.5996
+      ],
+      [
+        875.564,
+        -209.9685
+      ],
+      [
+        879.0914,
+        -201.9347
+      ],
+      [
+        881.9757,
+        -203.1897
+      ],
+      [
+        884.0025,
+        -204.0526
+      ],
+      [
+        885.1774,
+        -201.791
+      ],
+      [
+        888.8415,
+        -203.2818
+      ]
+    ]
+  },
+  "manifest_bounds_world_m": [
+    [
+      875.274,
+      912.591
+    ],
+    [
+      -218.98,
+      -178.712
+    ],
+    [
+      0.0,
+      10.72
+    ]
+  ],
+  "meshes": [
+    {
+      "name": "PKS_ArchitecturalTrim",
+      "verts": 44750,
+      "polys": 36844,
+      "materials": [
+        "PKS_WhiteTrim",
+        "PKS_ShutterDark",
+        "PKS_DarkBronze",
+        "PKS_DoorBlack",
+        "PKS_Brass",
+        "PKS_LampWarm",
+        "PKS_Limestone",
+        "PKS_Concrete",
+        "PKS_ExteriorMural",
+        "PKS_OldGold"
+      ],
+      "bounds_world": {
+        "x": [
+          875.752,
+          911.879
+        ],
+        "y": [
+          -218.645,
+          -178.519
+        ],
+        "z": [
+          0.0,
+          10.72
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          0.058,
+          26.86
+        ],
+        "v": [
+          -0.58,
+          38.13
+        ],
+        "z": [
+          0.0,
+          10.72
+        ]
+      }
+    },
+    {
+      "name": "PKS_ExteriorShell",
+      "verts": 7674,
+      "polys": 5751,
+      "materials": [
+        "PKS_Concrete",
+        "PKS_Limestone",
+        "PKS_WhiteBrick",
+        "PKS_PlasterWall",
+        "PKS_WhiteTrim",
+        "PKS_CheckeredMarble",
+        "PKS_PlasterCeiling",
+        "PKS_OakFloor"
+      ],
+      "bounds_world": {
+        "x": [
+          875.564,
+          912.591
+        ],
+        "y": [
+          -218.6,
+          -178.712
+        ],
+        "z": [
+          0.0,
+          10.68
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          0.0,
+          26.286
+        ],
+        "v": [
+          -0.0,
+          38.35
+        ],
+        "z": [
+          0.0,
+          10.68
+        ]
+      }
+    },
+    {
+      "name": "PKS_Glazing",
+      "verts": 752,
+      "polys": 564,
+      "materials": [
+        "PKS_Glass"
+      ],
+      "bounds_world": {
+        "x": [
+          876.755,
+          909.462
+        ],
+        "y": [
+          -217.71,
+          -179.332
+        ],
+        "z": [
+          0.748,
+          9.07
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          0.432,
+          24.699
+        ],
+        "v": [
+          0.168,
+          37.778
+        ],
+        "z": [
+          0.748,
+          9.07
+        ]
+      }
+    },
+    {
+      "name": "PKS_InteriorFurnishings",
+      "verts": 29966,
+      "polys": 20838,
+      "materials": [
+        "PKS_WhiteTrim",
+        "PKS_WarmOak",
+        "PKS_Walnut",
+        "PKS_LeatherCognac",
+        "PKS_OldGold",
+        "PKS_Brass",
+        "PKS_ArtCrest",
+        "PKS_ArtComposite",
+        "PKS_Terracotta",
+        "PKS_LeafGreen",
+        "PKS_LampWarm",
+        "PKS_Limestone",
+        "PKS_FireboxDark",
+        "PKS_Ember",
+        "PKS_RugPersian",
+        "PKS_SofaCharcoal",
+        "PKS_CarpetWarm",
+        "PKS_SofaNavy",
+        "PKS_ArtLandscape",
+        "PKS_BookGold",
+        "PKS_BookBlack",
+        "PKS_BookNavy",
+        "PKS_BookRed",
+        "PKS_BookGreen",
+        "PKS_CastIron",
+        "PKS_BlackFabric",
+        "PKS_SofaCream",
+        "PKS_ScreenDark",
+        "PKS_LeatherDark",
+        "PKS_MarbleWhite",
+        "PKS_Stainless",
+        "PKS_LampCrisp",
+        "PKS_Chrome",
+        "PKS_BilliardGreen",
+        "PKS_Whiteboard",
+        "PKS_BedWhite",
+        "PKS_BedSlate",
+        "PKS_BedBurgundy",
+        "PKS_BedOlive",
+        "PKS_Porcelain",
+        "PKS_Mirror",
+        "PKS_StallPanel",
+        "PKS_Curtain"
+      ],
+      "bounds_world": {
+        "x": [
+          876.964,
+          909.07
+        ],
+        "y": [
+          -217.434,
+          -179.564
+        ],
+        "z": [
+          0.324,
+          9.656
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          1.15,
+          23.302
+        ],
+        "v": [
+          0.69,
+          37.38
+        ],
+        "z": [
+          0.324,
+          9.656
+        ]
+      }
+    },
+    {
+      "name": "PKS_InteriorStructure",
+      "verts": 1848,
+      "polys": 1386,
+      "materials": [
+        "PKS_CheckeredMarble",
+        "PKS_OakFloor",
+        "PKS_BathTileFloor",
+        "PKS_KitchenTile",
+        "PKS_PlasterCeiling",
+        "PKS_PlasterWall",
+        "PKS_LibraryWall",
+        "PKS_DiningWall",
+        "PKS_SubwayTile",
+        "PKS_ChapterWall",
+        "PKS_MarbleWhite"
+      ],
+      "bounds_world": {
+        "x": [
+          876.248,
+          909.786
+        ],
+        "y": [
+          -218.15,
+          -179.196
+        ],
+        "z": [
+          0.3,
+          9.66
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          0.6,
+          23.41
+        ],
+        "v": [
+          0.34,
+          37.61
+        ],
+        "z": [
+          0.3,
+          9.66
+        ]
+      }
+    },
+    {
+      "name": "PKS_Roofs",
+      "verts": 372,
+      "polys": 246,
+      "materials": [
+        "PKS_TerraceDeck",
+        "PKS_PlasterCeiling",
+        "PKS_EPDM",
+        "PKS_Flashing",
+        "PKS_RTU_Body",
+        "PKS_RTU_Louver",
+        "PKS_CastIron"
+      ],
+      "bounds_world": {
+        "x": [
+          876.248,
+          911.853
+        ],
+        "y": [
+          -218.15,
+          -179.196
+        ],
+        "z": [
+          3.38,
+          10.72
+        ]
+      },
+      "bounds_uvz": {
+        "u": [
+          0.6,
+          26.04
+        ],
+        "v": [
+          0.34,
+          37.61
+        ],
+        "z": [
+          3.38,
+          10.72
+        ]
+      }
+    }
+  ],
+  "materials_summary": {
+    "total_materials": 65,
+    "flat_2node_untextured_count": 48,
+    "materials_with_bump_count": 5,
+    "materials_with_bump": [
+      "PKS_Limestone",
+      "PKS_OakFloor",
+      "PKS_SubwayTile",
+      "PKS_WhiteBrick",
+      "PKS_WhiteTrim"
+    ],
+    "flat_2node_untextured": [
+      "PKS_BedBurgundy",
+      "PKS_BedOlive",
+      "PKS_BedSlate",
+      "PKS_BedWhite",
+      "PKS_BilliardGreen",
+      "PKS_BlackFabric",
+      "PKS_BookBlack",
+      "PKS_BookGold",
+      "PKS_BookGreen",
+      "PKS_BookNavy",
+      "PKS_BookRed",
+      "PKS_Brass",
+      "PKS_CarpetWarm",
+      "PKS_CastIron",
+      "PKS_ChapterWall",
+      "PKS_Chrome",
+      "PKS_Concrete",
+      "PKS_Curtain",
+      "PKS_DarkBronze",
+      "PKS_DiningWall",
+      "PKS_DoorBlack",
+      "PKS_Ember",
+      "PKS_FireboxDark",
+      "PKS_Flashing",
+      "PKS_LampCrisp",
+      "PKS_LampWarm",
+      "PKS_LeafGreen",
+      "PKS_LeatherCognac",
+      "PKS_LeatherDark",
+      "PKS_LibraryWall",
+      "PKS_Mirror",
+      "PKS_OldGold",
+      "PKS_PlasterCeiling",
+      "PKS_PlasterWall",
+      "PKS_Porcelain",
+      "PKS_RTU_Body",
+      "PKS_RTU_Louver",
+      "PKS_RugPersian",
+      "PKS_ScreenDark",
+      "PKS_ShutterDark",
+      "PKS_SofaCharcoal",
+      "PKS_SofaCream",
+      "PKS_SofaNavy",
+      "PKS_Stainless",
+      "PKS_StallPanel",
+      "PKS_TerraceDeck",
+      "PKS_Terracotta",
+      "PKS_Whiteboard"
+    ]
+  },
+  "sat_coplanar_audit": {
+    "triangles_tested": 134752,
+    "bvh_candidate_pairs": 76484,
+    "parallel_candidate_pairs": 1899,
+    "elapsed_s": 1.07,
+    "results": {
+      "4mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 537,
+          "total_count": 537,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 198,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_EPDM (oppN)": 91,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 73,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 27,
+            "PKS_ExteriorShell:PKS_PlasterCeiling <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 23,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_TerraceDeck (oppN)": 23,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 21,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_ChapterWall (oppN)": 19,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 13,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 10,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 9,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 9,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterCeiling (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_Stainless <-> PKS_InteriorFurnishings:PKS_Chrome (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_OakFloor (oppN)": 2,
+            "PKS_InteriorFurnishings:PKS_Limestone <-> PKS_InteriorFurnishings:PKS_FireboxDark (oppN)": 1
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 1387.32,
+              "world": [
+                903.196,
+                -204.07,
+                9.818
+              ],
+              "uvz": [
+                23.41,
+                15.821,
+                9.818
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 506.1,
+              "world": [
+                903.091,
+                -204.33,
+                9.685
+              ],
+              "uvz": [
+                23.41,
+                15.541,
+                9.685
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 949.92,
+              "world": [
+                902.986,
+                -204.589,
+                9.815
+              ],
+              "uvz": [
+                23.41,
+                15.261,
+                9.815
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 1870.53,
+              "world": [
+                902.743,
+                -205.192,
+                9.812
+              ],
+              "uvz": [
+                23.41,
+                14.61,
+                9.812
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 480.65,
+              "world": [
+                902.604,
+                -205.535,
+                9.677
+              ],
+              "uvz": [
+                23.41,
+                14.24,
+                9.677
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 1443.34,
+              "world": [
+                902.465,
+                -205.879,
+                9.807
+              ],
+              "uvz": [
+                23.41,
+                13.87,
+                9.807
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 218.18,
+              "world": [
+                902.129,
+                -206.712,
+                9.67
+              ],
+              "uvz": [
+                23.41,
+                12.972,
+                9.67
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 1237.84,
+              "world": [
+                902.024,
+                -206.971,
+                9.8
+              ],
+              "uvz": [
+                23.41,
+                12.692,
+                9.8
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1440.6,
+              "world": [
+                902.234,
+                -206.452,
+                9.803
+              ],
+              "uvz": [
+                23.41,
+                13.252,
+                9.803
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 65.52,
+              "world": [
+                901.382,
+                -208.559,
+                9.645
+              ],
+              "uvz": [
+                23.41,
+                10.979,
+                9.645
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 270.79,
+              "world": [
+                901.409,
+                -208.494,
+                9.18
+              ],
+              "uvz": [
+                23.41,
+                11.049,
+                9.18
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 519.8,
+              "world": [
+                901.407,
+                -208.498,
+                9.063
+              ],
+              "uvz": [
+                23.41,
+                11.046,
+                9.063
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 4049.74,
+              "world": [
+                901.402,
+                -208.511,
+                8.323
+              ],
+              "uvz": [
+                23.41,
+                11.031,
+                8.323
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 305.98,
+              "world": [
+                901.397,
+                -208.523,
+                7.605
+              ],
+              "uvz": [
+                23.41,
+                11.018,
+                7.605
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 2903.04,
+              "world": [
+                901.392,
+                -208.534,
+                6.98
+              ],
+              "uvz": [
+                23.41,
+                11.006,
+                6.98
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 609.32,
+              "world": [
+                901.388,
+                -208.546,
+                6.254
+              ],
+              "uvz": [
+                23.41,
+                10.993,
+                6.254
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 50.06,
+              "world": [
+                901.389,
+                -208.543,
+                6.399
+              ],
+              "uvz": [
+                23.41,
+                10.996,
+                6.399
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 2934.52,
+              "world": [
+                901.38,
+                -208.565,
+                5.223
+              ],
+              "uvz": [
+                23.41,
+                10.973,
+                5.223
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 254.55,
+              "world": [
+                901.386,
+                -208.55,
+                6.063
+              ],
+              "uvz": [
+                23.41,
+                10.989,
+                6.063
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 61.09,
+              "world": [
+                901.374,
+                -208.579,
+                4.421
+              ],
+              "uvz": [
+                23.41,
+                10.958,
+                4.421
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 129,
+          "total_count": 129,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 129
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 258.07,
+              "world": [
+                902.671,
+                -205.37,
+                9.249
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                9.249
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 400.42,
+              "world": [
+                902.673,
+                -205.363,
+                9.509
+              ],
+              "uvz": [
+                23.41,
+                14.426,
+                9.509
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 346.36,
+              "world": [
+                902.659,
+                -205.4,
+                7.983
+              ],
+              "uvz": [
+                23.41,
+                14.386,
+                7.983
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 507.75,
+              "world": [
+                902.685,
+                -205.335,
+                7.948
+              ],
+              "uvz": [
+                23.41,
+                14.456,
+                7.948
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 765.96,
+              "world": [
+                902.666,
+                -205.382,
+                8.723
+              ],
+              "uvz": [
+                23.41,
+                14.405,
+                8.723
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 11.15,
+              "world": [
+                902.656,
+                -205.408,
+                6.954
+              ],
+              "uvz": [
+                23.41,
+                14.378,
+                6.954
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 335.46,
+              "world": [
+                902.674,
+                -205.362,
+                6.535
+              ],
+              "uvz": [
+                23.41,
+                14.427,
+                6.535
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 863.55,
+              "world": [
+                902.677,
+                -205.356,
+                7.236
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                7.236
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 142.91,
+              "world": [
+                902.671,
+                -205.37,
+                6.181
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                6.181
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 209.68,
+              "world": [
+                902.672,
+                -205.367,
+                6.326
+              ],
+              "uvz": [
+                23.41,
+                14.422,
+                6.326
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 878.47,
+              "world": [
+                902.666,
+                -205.382,
+                5.646
+              ],
+              "uvz": [
+                23.41,
+                14.406,
+                5.646
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 391.78,
+              "world": [
+                902.659,
+                -205.4,
+                4.806
+              ],
+              "uvz": [
+                23.41,
+                14.386,
+                4.806
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 577.75,
+              "world": [
+                902.685,
+                -205.335,
+                4.767
+              ],
+              "uvz": [
+                23.41,
+                14.456,
+                4.767
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 529.28,
+              "world": [
+                902.68,
+                -205.347,
+                4.209
+              ],
+              "uvz": [
+                23.41,
+                14.443,
+                4.209
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 420.89,
+              "world": [
+                902.677,
+                -205.356,
+                3.819
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                3.819
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 193.18,
+              "world": [
+                902.672,
+                -205.366,
+                3.306
+              ],
+              "uvz": [
+                23.41,
+                14.423,
+                3.306
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 223.09,
+              "world": [
+                902.677,
+                -205.355,
+                3.069
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                3.069
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 84.69,
+              "world": [
+                902.656,
+                -205.406,
+                3.092
+              ],
+              "uvz": [
+                23.41,
+                14.38,
+                3.092
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 19.97,
+              "world": [
+                902.684,
+                -205.336,
+                2.969
+              ],
+              "uvz": [
+                23.41,
+                14.455,
+                2.969
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 766.88,
+              "world": [
+                902.671,
+                -205.37,
+                2.148
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                2.148
+              ]
+            }
+          ]
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 545,
+          "opp_normal_count": 178,
+          "total_count": 723,
+          "by_pair": {
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (sameN)": 545,
+            "PKS_InteriorStructure:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 92,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 65,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 11,
+            "PKS_InteriorStructure:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 7,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (oppN)": 2,
+            "PKS_InteriorStructure:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 1
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.046,
+              "overlap_cm2": 1.25,
+              "world": [
+                903.37,
+                -204.194,
+                8.763
+              ],
+              "uvz": [
+                23.618,
+                15.771,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.2,
+              "world": [
+                903.367,
+                -204.203,
+                8.085
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.085
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.053,
+              "overlap_cm2": 0.62,
+              "world": [
+                903.367,
+                -204.203,
+                8.094
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.094
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.053,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.231,
+                -204.496,
+                8.772
+              ],
+              "uvz": [
+                23.602,
+                15.439,
+                8.772
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.231,
+                -204.496,
+                8.763
+              ],
+              "uvz": [
+                23.602,
+                15.439,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.21,
+              "world": [
+                903.352,
+                -204.197,
+                8.769
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.769
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.023,
+              "overlap_cm2": 0.63,
+              "world": [
+                903.352,
+                -204.197,
+                8.76
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.76
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.367,
+                -204.204,
+                8.763
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.046,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.367,
+                -204.203,
+                8.772
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.772
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.023,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.352,
+                -204.198,
+                8.091
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.091
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.352,
+                -204.197,
+                8.082
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.082
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.21,
+              "world": [
+                902.378,
+                -206.608,
+                8.769
+              ],
+              "uvz": [
+                23.602,
+                13.161,
+                8.769
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.0,
+              "overlap_cm2": 0.63,
+              "world": [
+                902.378,
+                -206.608,
+                8.76
+              ],
+              "uvz": [
+                23.602,
+                13.161,
+                8.76
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.98,
+              "world": [
+                906.395,
+                -202.912,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                18.093,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.019,
+              "overlap_cm2": 1.98,
+              "world": [
+                906.428,
+                -202.925,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                18.093,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.016,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.834,
+                -204.396,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                16.507,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.043,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.801,
+                -204.383,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                16.507,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.015,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.768,
+                -204.463,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                16.42,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.011,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.802,
+                -204.477,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                16.42,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.016,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.207,
+                -205.948,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                14.833,
+                7.4
+              ]
+            }
+          ]
+        }
+      },
+      "6mm": {
+        "diff_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 537,
+          "total_count": 537,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 198,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_EPDM (oppN)": 91,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 73,
+            "PKS_ExteriorShell:PKS_OakFloor <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 27,
+            "PKS_ExteriorShell:PKS_PlasterCeiling <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 23,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_Roofs:PKS_TerraceDeck (oppN)": 23,
+            "PKS_ExteriorShell:PKS_CheckeredMarble <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 21,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_ChapterWall (oppN)": 19,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 13,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 10,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 9,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_InteriorStructure:PKS_BathTileFloor (oppN)": 9,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_CheckeredMarble (oppN)": 6,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterCeiling (oppN)": 4,
+            "PKS_InteriorFurnishings:PKS_Stainless <-> PKS_InteriorFurnishings:PKS_Chrome (oppN)": 2,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_OakFloor (oppN)": 2,
+            "PKS_InteriorFurnishings:PKS_Limestone <-> PKS_InteriorFurnishings:PKS_FireboxDark (oppN)": 1
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 1387.32,
+              "world": [
+                903.196,
+                -204.07,
+                9.818
+              ],
+              "uvz": [
+                23.41,
+                15.821,
+                9.818
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 506.1,
+              "world": [
+                903.091,
+                -204.33,
+                9.685
+              ],
+              "uvz": [
+                23.41,
+                15.541,
+                9.685
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 949.92,
+              "world": [
+                902.986,
+                -204.589,
+                9.815
+              ],
+              "uvz": [
+                23.41,
+                15.261,
+                9.815
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 1870.53,
+              "world": [
+                902.743,
+                -205.192,
+                9.812
+              ],
+              "uvz": [
+                23.41,
+                14.61,
+                9.812
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 480.65,
+              "world": [
+                902.604,
+                -205.535,
+                9.677
+              ],
+              "uvz": [
+                23.41,
+                14.24,
+                9.677
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 1443.34,
+              "world": [
+                902.465,
+                -205.879,
+                9.807
+              ],
+              "uvz": [
+                23.41,
+                13.87,
+                9.807
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 218.18,
+              "world": [
+                902.129,
+                -206.712,
+                9.67
+              ],
+              "uvz": [
+                23.41,
+                12.972,
+                9.67
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 1237.84,
+              "world": [
+                902.024,
+                -206.971,
+                9.8
+              ],
+              "uvz": [
+                23.41,
+                12.692,
+                9.8
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_WhiteBrick",
+              "obj_b": "PKS_Roofs",
+              "mat_b": "PKS_EPDM",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1440.6,
+              "world": [
+                902.234,
+                -206.452,
+                9.803
+              ],
+              "uvz": [
+                23.41,
+                13.252,
+                9.803
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 65.52,
+              "world": [
+                901.382,
+                -208.559,
+                9.645
+              ],
+              "uvz": [
+                23.41,
+                10.979,
+                9.645
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.046,
+              "overlap_cm2": 270.79,
+              "world": [
+                901.409,
+                -208.494,
+                9.18
+              ],
+              "uvz": [
+                23.41,
+                11.049,
+                9.18
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 519.8,
+              "world": [
+                901.407,
+                -208.498,
+                9.063
+              ],
+              "uvz": [
+                23.41,
+                11.046,
+                9.063
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 4049.74,
+              "world": [
+                901.402,
+                -208.511,
+                8.323
+              ],
+              "uvz": [
+                23.41,
+                11.031,
+                8.323
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 305.98,
+              "world": [
+                901.397,
+                -208.523,
+                7.605
+              ],
+              "uvz": [
+                23.41,
+                11.018,
+                7.605
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 2903.04,
+              "world": [
+                901.392,
+                -208.534,
+                6.98
+              ],
+              "uvz": [
+                23.41,
+                11.006,
+                6.98
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 609.32,
+              "world": [
+                901.388,
+                -208.546,
+                6.254
+              ],
+              "uvz": [
+                23.41,
+                10.993,
+                6.254
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 50.06,
+              "world": [
+                901.389,
+                -208.543,
+                6.399
+              ],
+              "uvz": [
+                23.41,
+                10.996,
+                6.399
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 2934.52,
+              "world": [
+                901.38,
+                -208.565,
+                5.223
+              ],
+              "uvz": [
+                23.41,
+                10.973,
+                5.223
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 254.55,
+              "world": [
+                901.386,
+                -208.55,
+                6.063
+              ],
+              "uvz": [
+                23.41,
+                10.989,
+                6.063
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_ExteriorShell",
+              "mat_b": "PKS_WhiteBrick",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 61.09,
+              "world": [
+                901.374,
+                -208.579,
+                4.421
+              ],
+              "uvz": [
+                23.41,
+                10.958,
+                4.421
+              ]
+            }
+          ]
+        },
+        "cross_obj_same_mat": {
+          "same_normal_count": 0,
+          "opp_normal_count": 129,
+          "total_count": 129,
+          "by_pair": {
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 129
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 258.07,
+              "world": [
+                902.671,
+                -205.37,
+                9.249
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                9.249
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 400.42,
+              "world": [
+                902.673,
+                -205.363,
+                9.509
+              ],
+              "uvz": [
+                23.41,
+                14.426,
+                9.509
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 346.36,
+              "world": [
+                902.659,
+                -205.4,
+                7.983
+              ],
+              "uvz": [
+                23.41,
+                14.386,
+                7.983
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 507.75,
+              "world": [
+                902.685,
+                -205.335,
+                7.948
+              ],
+              "uvz": [
+                23.41,
+                14.456,
+                7.948
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 765.96,
+              "world": [
+                902.666,
+                -205.382,
+                8.723
+              ],
+              "uvz": [
+                23.41,
+                14.405,
+                8.723
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 11.15,
+              "world": [
+                902.656,
+                -205.408,
+                6.954
+              ],
+              "uvz": [
+                23.41,
+                14.378,
+                6.954
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 335.46,
+              "world": [
+                902.674,
+                -205.362,
+                6.535
+              ],
+              "uvz": [
+                23.41,
+                14.427,
+                6.535
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.031,
+              "overlap_cm2": 863.55,
+              "world": [
+                902.677,
+                -205.356,
+                7.236
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                7.236
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 142.91,
+              "world": [
+                902.671,
+                -205.37,
+                6.181
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                6.181
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 209.68,
+              "world": [
+                902.672,
+                -205.367,
+                6.326
+              ],
+              "uvz": [
+                23.41,
+                14.422,
+                6.326
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 878.47,
+              "world": [
+                902.666,
+                -205.382,
+                5.646
+              ],
+              "uvz": [
+                23.41,
+                14.406,
+                5.646
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 391.78,
+              "world": [
+                902.659,
+                -205.4,
+                4.806
+              ],
+              "uvz": [
+                23.41,
+                14.386,
+                4.806
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 577.75,
+              "world": [
+                902.685,
+                -205.335,
+                4.767
+              ],
+              "uvz": [
+                23.41,
+                14.456,
+                4.767
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.015,
+              "overlap_cm2": 529.28,
+              "world": [
+                902.68,
+                -205.347,
+                4.209
+              ],
+              "uvz": [
+                23.41,
+                14.443,
+                4.209
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 420.89,
+              "world": [
+                902.677,
+                -205.356,
+                3.819
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                3.819
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 193.18,
+              "world": [
+                902.672,
+                -205.366,
+                3.306
+              ],
+              "uvz": [
+                23.41,
+                14.423,
+                3.306
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.0,
+              "overlap_cm2": 223.09,
+              "world": [
+                902.677,
+                -205.355,
+                3.069
+              ],
+              "uvz": [
+                23.41,
+                14.434,
+                3.069
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.038,
+              "overlap_cm2": 84.69,
+              "world": [
+                902.656,
+                -205.406,
+                3.092
+              ],
+              "uvz": [
+                23.41,
+                14.38,
+                3.092
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.023,
+              "overlap_cm2": 19.97,
+              "world": [
+                902.684,
+                -205.336,
+                2.969
+              ],
+              "uvz": [
+                23.41,
+                14.455,
+                2.969
+              ]
+            },
+            {
+              "obj_a": "PKS_ExteriorShell",
+              "mat_a": "PKS_PlasterWall",
+              "obj_b": "PKS_InteriorStructure",
+              "mat_b": "PKS_PlasterWall",
+              "same_normal": false,
+              "sep_mm": 0.008,
+              "overlap_cm2": 766.88,
+              "world": [
+                902.671,
+                -205.37,
+                2.148
+              ],
+              "uvz": [
+                23.41,
+                14.419,
+                2.148
+              ]
+            }
+          ]
+        },
+        "same_obj_same_mat": {
+          "same_normal_count": 545,
+          "opp_normal_count": 178,
+          "total_count": 723,
+          "by_pair": {
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (sameN)": 545,
+            "PKS_InteriorStructure:PKS_PlasterWall <-> PKS_InteriorStructure:PKS_PlasterWall (oppN)": 92,
+            "PKS_ExteriorShell:PKS_WhiteBrick <-> PKS_ExteriorShell:PKS_WhiteBrick (oppN)": 65,
+            "PKS_ExteriorShell:PKS_PlasterWall <-> PKS_ExteriorShell:PKS_PlasterWall (oppN)": 11,
+            "PKS_InteriorStructure:PKS_OakFloor <-> PKS_InteriorStructure:PKS_OakFloor (oppN)": 7,
+            "PKS_ArchitecturalTrim:PKS_WhiteTrim <-> PKS_ArchitecturalTrim:PKS_WhiteTrim (oppN)": 2,
+            "PKS_InteriorStructure:PKS_KitchenTile <-> PKS_InteriorStructure:PKS_KitchenTile (oppN)": 1
+          },
+          "samples": [
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.046,
+              "overlap_cm2": 1.25,
+              "world": [
+                903.37,
+                -204.194,
+                8.763
+              ],
+              "uvz": [
+                23.618,
+                15.771,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.2,
+              "world": [
+                903.367,
+                -204.203,
+                8.085
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.085
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.053,
+              "overlap_cm2": 0.62,
+              "world": [
+                903.367,
+                -204.203,
+                8.094
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.094
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.053,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.231,
+                -204.496,
+                8.772
+              ],
+              "uvz": [
+                23.602,
+                15.439,
+                8.772
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.231,
+                -204.496,
+                8.763
+              ],
+              "uvz": [
+                23.602,
+                15.439,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.21,
+              "world": [
+                903.352,
+                -204.197,
+                8.769
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.769
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.023,
+              "overlap_cm2": 0.63,
+              "world": [
+                903.352,
+                -204.197,
+                8.76
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.76
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.367,
+                -204.204,
+                8.763
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.763
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.046,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.367,
+                -204.203,
+                8.772
+              ],
+              "uvz": [
+                23.618,
+                15.761,
+                8.772
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.023,
+              "overlap_cm2": 1.16,
+              "world": [
+                903.352,
+                -204.198,
+                8.091
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.091
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.038,
+              "overlap_cm2": 0.6,
+              "world": [
+                903.352,
+                -204.197,
+                8.082
+              ],
+              "uvz": [
+                23.602,
+                15.761,
+                8.082
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.21,
+              "world": [
+                902.378,
+                -206.608,
+                8.769
+              ],
+              "uvz": [
+                23.602,
+                13.161,
+                8.769
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.0,
+              "overlap_cm2": 0.63,
+              "world": [
+                902.378,
+                -206.608,
+                8.76
+              ],
+              "uvz": [
+                23.602,
+                13.161,
+                8.76
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.008,
+              "overlap_cm2": 1.98,
+              "world": [
+                906.395,
+                -202.912,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                18.093,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.019,
+              "overlap_cm2": 1.98,
+              "world": [
+                906.428,
+                -202.925,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                18.093,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.016,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.834,
+                -204.396,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                16.507,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.043,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.801,
+                -204.383,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                16.507,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.015,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.768,
+                -204.463,
+                7.4
+              ],
+              "uvz": [
+                25.942,
+                16.42,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.011,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.802,
+                -204.477,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                16.42,
+                7.4
+              ]
+            },
+            {
+              "obj_a": "PKS_ArchitecturalTrim",
+              "mat_a": "PKS_WhiteTrim",
+              "obj_b": "PKS_ArchitecturalTrim",
+              "mat_b": "PKS_WhiteTrim",
+              "same_normal": true,
+              "sep_mm": 0.016,
+              "overlap_cm2": 1.98,
+              "world": [
+                905.207,
+                -205.948,
+                7.4
+              ],
+              "uvz": [
+                25.978,
+                14.833,
+                7.4
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "interior_containment_audit": {
+    "exterior_objects": [
+      "PKS_ArchitecturalTrim",
+      "PKS_ExteriorShell",
+      "PKS_Glazing",
+      "PKS_Roofs"
+    ],
+    "interior_objects": {
+      "PKS_InteriorFurnishings": {
+        "z_min": 0.324,
+        "z_max": 9.656,
+        "verts": 29966
+      },
+      "PKS_InteriorStructure": {
+        "z_min": 0.3,
+        "z_max": 9.66,
+        "verts": 1848
+      }
+    },
+    "min_interior_z": 0.3,
+    "max_interior_z": 9.66,
+    "outside_footprint_count": 0,
+    "outside_footprint_samples": [],
+    "above_roof_count": 6,
+    "above_roof_samples": [
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 0.32,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          0.32
+        ]
+      },
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 0.32,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          0.32
+        ]
+      },
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 0.32,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          0.32
+        ]
+      },
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 2.57,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          2.57
+        ]
+      },
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 2.57,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          2.57
+        ]
+      },
+      {
+        "obj": "PKS_InteriorStructure",
+        "z": 3.38,
+        "local_ext_top_z": 0.3,
+        "uvz": [
+          15.0,
+          8.34,
+          3.38
+        ]
+      }
+    ],
+    "below_f1_slab_count": 0,
+    "below_f1_slab_samples": []
+  },
+  "exterior_glazing_audit": {
+    "exterior_panes_found": 94,
+    "blocked_panes_count": 2,
+    "blocked_samples": [
+      {
+        "pane_idx": 92,
+        "size": [
+          1.51,
+          1.41
+        ],
+        "uvz": [
+          17.05,
+          17.1,
+          1.71
+        ],
+        "hits_pos_9": 0,
+        "hits_neg_9": 9,
+        "sample_pos": [],
+        "sample_neg": [
+          [
+            "PKS_InteriorFurnishings",
+            "PKS_Brass",
+            0.136
+          ],
+          [
+            "PKS_InteriorFurnishings",
+            "PKS_Brass",
+            0.102
+          ]
+        ]
+      },
+      {
+        "pane_idx": 93,
+        "size": [
+          1.51,
+          1.41
+        ],
+        "uvz": [
+          17.06,
+          31.2,
+          1.71
+        ],
+        "hits_pos_9": 9,
+        "hits_neg_9": 0,
+        "sample_pos": [
+          [
+            "PKS_InteriorFurnishings",
+            "PKS_Brass",
+            0.136
+          ],
+          [
+            "PKS_InteriorFurnishings",
+            "PKS_Brass",
+            0.103
+          ]
+        ],
+        "sample_neg": []
+      }
+    ],
+    "partial_obstruction_count": 0,
+    "partial_obstruction_samples": []
+  },
+  "probe_renders": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_01_wnw_pavilion_closeup.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_02_ese_colonnade_sunlit.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_03_north_sunporch_terrace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_04_mural_connector_chimney.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_05_roof_rtus_parapet.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_ext_06_south_wing_elev_sunlit.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_01_foyer_stair_upper.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_02_great_room_fireplace.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_03_sunporch_conservatory.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_04_trophy_den_pantry.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_05_dining_hall_detail.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_06_kitchen_sink_coolers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_07_rear_service_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_08_2f_chapter_billiards.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_09_2f_stair_gallery.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_10_2f_south_lounge_conn.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_11_2f_laundry_corridor.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_12_2f_bath_stalls_showers.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_13_3f_lounge_stair.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_14_3f_south_lounge_bed.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_15_2f_laundry_inside.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_phi_kappa_sigma_fid829/second_pass/review_r01/renders/probe_int_16_2f_bath_toilet_shower.png"
+  ]
+}

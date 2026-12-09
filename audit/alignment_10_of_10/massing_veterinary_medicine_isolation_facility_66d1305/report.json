@@ -1,0 +1,116 @@
+{
+  "building_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "rank": 170,
+  "name": "Veterinary Medicine Isolation Facility (VMIF)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "collection_name": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+  "asset_sha256": "3ef4877deac6232fcf7d72c0d8e06401cfa0011605095b778ac7432f412a9984",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 237,
+    "bldg_abbr": "VMIF",
+    "building_name": "Veterinary Medicine Isolation Facility",
+    "address": "402 S University Street",
+    "gis_bbox_world_xy_m": [
+      [
+        -138.3575,
+        -101.0387
+      ],
+      [
+        -1054.0372,
+        -1033.4758
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -119.6981,
+      -1043.7565
+    ],
+    "gis_heading_deg": 88.83
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_veterinary_medicine_isolation_facility_66d1305.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    0.3272,
+    -1.4049
+  ],
+  "after_world_xy_centroid_m": [
+    -119.6981,
+    -1043.7565
+  ],
+  "before_world_bounds_m": [
+    [
+      -18.3322,
+      18.9867
+    ],
+    [
+      -11.6856,
+      8.8758
+    ],
+    [
+      0.0,
+      4.52
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -138.3575,
+      -101.0387
+    ],
+    [
+      -1054.0372,
+      -1033.4757
+    ],
+    [
+      0.0,
+      4.52
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -138.3575,
+      -101.0387
+    ],
+    [
+      -1054.0372,
+      -1033.4757
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.0001,
+  "model_heading_deg": 88.83,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "z_max_m": 4.52,
+  "ground_elevation_notes": "All 145 objects in Asset_massing_veterinary_medicine_isolation_facility_66d1305 rest cleanly on Z = 0.0000 m (continuous concrete perimeter plinth Z=0.00..0.32m); eye-level renders confirm flush Z=0.0 grounding at new Vet Med world location.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 13.95,
+    "min_curb_dist_m": 13.77,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "animal_disease_diagnostic_laboratory": 38.58,
+      "animal_holding_facility_ahf": 45.5,
+      "equine_health_sciences_building_ehsb": 51.07
+    },
+    "neighbor_overlap": false,
+    "notes": "After translating 1,049.24 m from campus origin (0,0) / WALC to live Purdue GIS FID 237 (402 S University St), VMIF sits cleanly in its fenced Vet Med compound with 13.95m road asphalt clearance and >=38.58m clearance to all buildings (zero overlap with WALC or Vet Med neighbors)."
+  },
+  "fixes_applied": [
+    "Translated all 145 objects in world-space collection Asset_massing_veterinary_medicine_isolation_facility_66d1305 by dX = -120.025342 m, dY = -1042.351573 m, dZ = 0.000000 m (1049.24 m displacement from campus origin/WALC to live Purdue GIS FID 237 at 402 S University St) inside modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend; saved and fresh-reopen verified X=[-138.3575,-101.0387], Y=[-1054.0372,-1033.4757], Z=[0.0,4.52], rot_err=0.000 deg, exact collection preserved."
+  ],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "fixed_and_reopen_verified",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_veterinary_medicine_isolation_facility_66d1305/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_veterinary_medicine_isolation_facility_66d1305/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_veterinary_medicine_isolation_facility_66d1305/ground_elevation_check.png"
+  },
+  "notes": "CRITICAL FIX: Resolved 1,049.24 m campus-origin displacement (was piled on WALC at (0.33, -1.40)). World-space .blend now lands dead-on Purdue GIS FID 237 (VMIF, 402 S University St) and Esri z19 aerial within 0.0001 m center / 0.005 m GIS vertex median, rot_err=0.000 deg, Z_min=0.000 m, roads >=13.95 m, neighbors >=38.58 m. Integrator should refresh manifest.json bounds_world_m and fresh-open verify purdue_campus_master.blend."
+}

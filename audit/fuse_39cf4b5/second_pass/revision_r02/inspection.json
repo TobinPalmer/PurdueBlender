@@ -1,0 +1,54 @@
+{
+  "building_id": "massing_fuse_39cf4b5",
+  "revision": "revision_r02",
+  "asset_path": "modular\\buildings\\massing_fuse_39cf4b5.blend",
+  "asset_sha256": "f6e1baba231c5523486450fccb26776b88bc94a159892a1a2aeb32b0654a389e",
+  "scene_name": "Building_massing_fuse_39cf4b5",
+  "collection_exists": true,
+  "object_count": 141,
+  "mesh_count": 6,
+  "lights_in_asset": 135,
+  "bad_lights": [],
+  "stray_objects": [],
+  "cameras_in_asset": 0,
+  "font_objects": [],
+  "packed_images": [
+    "FUSE_Packed_CVSPharmacyInt",
+    "FUSE_Packed_LobbyPlaque",
+    "FUSE_Packed_MenuJJ",
+    "FUSE_Packed_MenuSubway",
+    "FUSE_Packed_ModernArt",
+    "FUSE_Packed_Sign_CVS",
+    "FUSE_Packed_Sign_ExitOnly",
+    "FUSE_Packed_Sign_JimmyJohns",
+    "FUSE_Packed_Sign_ResPark",
+    "FUSE_Packed_Sign_RetPark",
+    "FUSE_Packed_Sign_Subway",
+    "FUSE_Packed_Sign_UBS",
+    "FUSE_Packed_TowerSign"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "materials_count": 72,
+  "total_verts": 282430,
+  "total_faces": 236499,
+  "bounds_min": [
+    -109.2951,
+    558.9332,
+    -6.52
+  ],
+  "bounds_max": [
+    -22.1376,
+    644.2787,
+    24.65
+  ],
+  "size_m": [
+    87.1575,
+    85.3456,
+    31.17
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0,
+  "ext_glass_faces_checked": 2552,
+  "blocked_ext_glass_count": 0
+}

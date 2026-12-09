@@ -1,0 +1,43 @@
+{
+  "building_id": "birck_nanotechnology_center",
+  "rank": 166,
+  "verifier": "verifier-1",
+  "asset_sha256": "18531352028693407d189bb2c6f3875acc41db58603a456d46d410e5199949e7",
+  "passed": true,
+  "xy_error_m": 0.0003,
+  "rotation_err_deg": 0.01,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED +0.20m floating error: lowered all 110 objects by dZ=-0.20m inside birck_nanotechnology_center.blend -> fresh-open verified Z=[0.0000, 16.0000]m flush. Matches Purdue GIS FID 604/322 (BRK, 1205 Mitch Daniels Blvd) & Esri aerial (Z=2m/5m err 0.0003m, 99.7% <=0.30m, rot 0.01 deg), zero road overlap (>=0.02m at S service stubs; master_snapshot 26.38 m2 was convex-hull artifact), Aspire B 18.4m / Bindley 27.7m (joins Birck-Bindley skybridge cleanly). Placement (-927.154, -525.430) verified; refresh manifest.json z_min/z_max.",
+  "findings": {
+    "collection_verified": "Asset_birck_nanotechnology_center",
+    "mesh_object_count": 109,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -927.153992,
+      -525.429993,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.1e-05,
+    "fix_verified_fresh_open": true,
+    "evaluated_world_bounds_m": [
+      [
+        -984.8779,
+        -869.885
+      ],
+      [
+        -575.703,
+        -474.6011
+      ],
+      [
+        0.0,
+        16.0
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.7,
+    "road_clearance_min_m": 0.02,
+    "integrator_action_required": "Refresh manifest.json cached z_min/z_max (0.20..16.20 -> 0.0..16.0) and fresh-open verify master.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; footprint locks onto GIS/aerial and walls now sit flush at Z=0.0."
+  }
+}

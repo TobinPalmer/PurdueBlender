@@ -1,0 +1,224 @@
+{
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "building_name": "R. B. Wetherill Laboratory of Chemistry",
+  "rank": 4,
+  "revision": "r04",
+  "mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+  "asset_size_bytes": 15390506,
+  "asset_is_lfs_pointer": false,
+  "asset_collection": "Asset_wetherill_laboratory_of_chemistry",
+  "asset_scene": "Building_wetherill_laboratory_of_chemistry",
+  "asset_root": "AssetRoot_wetherill_laboratory_of_chemistry",
+  "reviewer": "rev-w1-a (independent visual review swarm)",
+  "reviewed_at": "2026-12-08T18:06:46Z",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 3.0,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_north_service.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_northeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_east.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_east.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.5,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_east.png"
+      ],
+      "deductions": []
+    },
+    "proportions_wings_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_roof_aerial.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/top_roof.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/northeast.png"
+      ],
+      "deductions": []
+    },
+    "materials_color_depth": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.5,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_east.jpg"
+      ],
+      "deductions": []
+    },
+    "whole_building_consistency": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/top_roof.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg"
+      ],
+      "deductions": []
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_cross_x0.5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f1.jpg"
+        ],
+        "deductions": []
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f1.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f2.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f4.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_axo_f3.jpg"
+        ],
+        "deductions": []
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_lobby.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_2h01_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_hall200.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_library.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_room120.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_busts.jpg"
+        ],
+        "deductions": []
+      },
+      "materials_ceilings_lighting": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_lab_n3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_attic_a9.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg"
+        ],
+        "deductions": []
+      }
+    },
+    "findings": [],
+    "uncertainties": [
+      "No public interior photographs of Wetherill wet labs or WTHR 200 were found; standard lab benches and upper-wall acoustic ribs remain documented estimates consistent with CAD plans.",
+      "Basement floor is intentionally omitted per sp_render ground-plane constraint."
+    ]
+  },
+  "evidence": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/change_log.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/fresh_open_check.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/inspection.json",
+    "46-source verified research coverage (purdue_front, optics, oep_wthr_png, earchives_pbuildings 1170/1403/1408/1411/1412/2368, ludomir 2022, streetview N/NW/NE, andrew_se_2019, sergeev 1999, CAD floorplans 1-5, Esri z20, IN 2018 LiDAR, leighty_commons 1-6, registrar seating charts, jwmcq WTHR 104/320) embedded in r04/comparisons/cmp_*.jpg"
+  ],
+  "reviewed_views": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/top_roof.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_roof_aerial.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_plan_f5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/comparisons/cmp_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_lobby.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_attic_a9.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/south.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southeast.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southwest.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_south.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_portico.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_hall200.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_library.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_axo_f3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/m_commons.jpg"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Two SW wing spandrel name panels nearest the pavilion (SW-6, SW-7) are occluded in current front photos and remain blank per documented RR10 archival review.",
+    "Basement floor is intentionally omitted per sp_render ground-plane constraint."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "adequate_reference_coverage": true,
+    "no_unresolved_material_exterior_discrepancies": true,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_scale_regression": true
+  },
+  "recommended_gallery_renders": {
+    "01_ext_southwest_hero.png": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southwest.png",
+    "02_ext_southeast_hero.png": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/southeast.png",
+    "03_ext_south_portico_eye.png": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/renders/eye_south.png",
+    "04_ext_portico_detail.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/det_portico.jpg",
+    "05_ext_roof_aerial.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/top_roof.jpg",
+    "06_int_lobby_sculpture.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_lobby.jpg",
+    "07_int_leighty_commons.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/m_commons.jpg",
+    "08_int_wthr200_hall.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_hall200.jpg",
+    "09_int_mellon_library.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/int_library.jpg",
+    "10_int_cutaway_axo_f3.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_axo_f3.jpg",
+    "11_int_section_long.jpg": "audit/wetherill_laboratory_of_chemistry/second_pass/r04/extra/cut_long_y-6.jpg"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

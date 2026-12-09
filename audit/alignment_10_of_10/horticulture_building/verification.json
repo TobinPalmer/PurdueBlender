@@ -1,0 +1,42 @@
+{
+  "building_id": "horticulture_building",
+  "rank": 105,
+  "verifier": "verifier-1",
+  "asset_sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+  "passed": true,
+  "xy_error_m": 0.023,
+  "rotation_err_deg": -0.06,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 232/539 (HORT, 625 Agriculture Mall Dr) & Esri aerial; wall center err 0.023m (100% <=0.30m), rot -0.06 deg, clean Z_min=0.000m flush, turnaround loop clear (2.09m walls / 0.62m SW steps), neighbors >=11.2m clear. Placement_horticulture_building (-61.825, -630.923) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_horticulture_building",
+    "mesh_object_count": 70,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -61.824944,
+      -630.92334,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.1e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -95.0557,
+        -28.548
+      ],
+      [
+        -653.3361,
+        -609.1776
+      ],
+      [
+        0.0,
+        17.5
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 0.62,
+    "road_clearance_walls_m": 2.09,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; U-shaped brick hall matches GIS/aerial cleanly and grounds flush at Z=0.0."
+  }
+}

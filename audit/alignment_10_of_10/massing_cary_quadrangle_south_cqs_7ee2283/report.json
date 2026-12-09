@@ -1,0 +1,117 @@
+{
+  "building_id": "massing_cary_quadrangle_south_cqs_7ee2283",
+  "rank": 97,
+  "name": "Cary Quadrangle South (CQS)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_cary_quadrangle_south_cqs_7ee2283.blend",
+  "collection_name": "Asset_massing_cary_quadrangle_south_cqs_7ee2283",
+  "asset_sha256": "09241dfad8bd41c117554e95f57e20a69fcb23b346de0a37e4772b57fcae470f",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 429,
+    "bldg_abbr": "CQS",
+    "building_name": "Franklin Levering Cary Quadrangle (South)",
+    "address": "1016 W Stadium Avenue",
+    "gis_bbox_world_xy_m": [
+      [
+        -447.6234,
+        -277.5606
+      ],
+      [
+        477.3015,
+        525.4643
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -362.592,
+      501.3829
+    ],
+    "gis_heading_deg": 88.58
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_cary_quadrangle_south_cqs_7ee2283.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -362.39,
+    501.39
+  ],
+  "after_world_xy_centroid_m": [
+    -362.39,
+    501.39
+  ],
+  "before_world_bounds_m": [
+    [
+      -447.5782,
+      -277.6022
+    ],
+    [
+      477.2347,
+      525.7931
+    ],
+    [
+      0.0,
+      22.1
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -447.5782,
+      -277.6022
+    ],
+    [
+      477.2347,
+      525.7931
+    ],
+    [
+      0.0,
+      22.1
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -447.18,
+      -277.6
+    ],
+    [
+      477.31,
+      525.47
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.202,
+  "model_heading_deg": 88.7,
+  "rotation_err_deg": 0.121,
+  "z_min_m": 0.0,
+  "z_max_m": 22.1,
+  "ground_elevation_notes": "All 15 exterior and interior meshes rest cleanly at Z >= 0.000 m; limestone water-table plinth, Tudor Revival central towers, terrace balustrades, and entry steps meet Z = 0.000 m flush with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_public_street_asphalt_dist_m": 24.96,
+    "min_bike_lane_dist_m": 24.96,
+    "min_curb_dist_m": 0.59,
+    "road_overlap": false,
+    "site_road_context_note": "Public street W Stadium Ave (S) is 24.96m clear. On the NE courtyard edge (X=-292, Y=498), a campus_site.blend service-drive stub between CQS and CQE clips 0.5m into the official Purdue GIS FID 429 polygon itself (site-mesh width artifact; curb clears by 0.59m).",
+    "neighbor_clearances_m": {
+      "massing_cary_quadrangle_east_cqe_230c813": 14.99,
+      "massing_cary_quadrangle_west_cqw_3d47a7d": 18.06,
+      "ford_dining_court": 35.5,
+      "lambert_fieldhouse": 35.99
+    },
+    "neighbor_overlap": false,
+    "notes": "Completely clear of CQE (14.99m NE), CQW (18.06m NW), Ford Dining Court (35.5m W), and Lambert Fieldhouse (36.0m E)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_cary_quadrangle_south_cqs_7ee2283/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_cary_quadrangle_south_cqs_7ee2283/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_cary_quadrangle_south_cqs_7ee2283/ground_elevation_check.png"
+  },
+  "notes": "170m-wide stepped Tudor Revival wing matches live Purdue GIS FID 429 (CQS, 1016 W Stadium Ave) within 0.202m center offset and +0.121 deg heading across 24 matched edges; verified on Esri z18 aerial and live master link. No geometry changes required."
+}

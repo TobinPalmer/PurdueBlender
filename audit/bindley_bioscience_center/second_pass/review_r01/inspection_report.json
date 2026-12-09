@@ -1,0 +1,495 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/bindley_bioscience_center.blend",
+  "asset_sha256": "2ee44268e3f14afcdfd4c00813147b5ddafc33ba6c0d61d0adf616361c68ddc7",
+  "expected_sha256": "2ee44268e3f14afcdfd4c00813147b5ddafc33ba6c0d61d0adf616361c68ddc7",
+  "sha256_match": true,
+  "scene_name": "Scene",
+  "scene_match": true,
+  "collections": [
+    "Asset_bindley_bioscience_center"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_bindley_bioscience_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "unparented_non_root": [],
+  "object_count": 99,
+  "mesh_count": 6,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "total_verts": 145594,
+  "total_faces": 101247,
+  "material_count": 52,
+  "lights": {
+    "count": 92,
+    "types": [
+      "AREA"
+    ],
+    "bad_visible_lights": [],
+    "min_energy": 190.0,
+    "max_energy": 380.0
+  },
+  "packed_images": [
+    {
+      "name": "BIND_Tex_Genomics",
+      "size": [
+        512,
+        320
+      ]
+    },
+    {
+      "name": "BIND_Tex_Microscopy",
+      "size": [
+        512,
+        320
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -16.82,
+      20.05
+    ],
+    "y": [
+      -51.42,
+      47.91
+    ],
+    "z": [
+      0.0,
+      14.42
+    ],
+    "dx": 36.87,
+    "dy": 99.33,
+    "dz": 14.42
+  },
+  "baseline_bounds_m": {
+    "file": "audit/bindley_bioscience_center/second_pass/baseline/baseline.blend",
+    "included_mesh_count": 527,
+    "x": [
+      -16.9233,
+      20.7533
+    ],
+    "y": [
+      -51.4582,
+      47.9088
+    ],
+    "z": [
+      0.0,
+      14.5
+    ],
+    "dx": 37.6766,
+    "dy": 99.367,
+    "dz": 14.5
+  },
+  "manifest_entry": {
+    "kind": "detailed",
+    "file": "buildings/bindley_bioscience_center.blend",
+    "scene": "Scene",
+    "collection": "Asset_bindley_bioscience_center",
+    "local_coordinates": true,
+    "placement_origin_xy_m": [
+      -825.9724870358015,
+      -512.0082823935928
+    ],
+    "local_bounds_m": [
+      [
+        -16.923341751098633,
+        20.75327491760254
+      ],
+      [
+        -51.458152770996094,
+        47.90882110595703
+      ],
+      [
+        0.0,
+        14.5
+      ]
+    ]
+  },
+  "sat_diff_mat_4mm": 0,
+  "sat_diff_mat_6mm": 0,
+  "sat_same_mat_xobj_4mm": 0,
+  "sat_same_mat_xobj_6mm": 0,
+  "coplanar_diff_samples": [],
+  "coplanar_same_xobj_samples": [],
+  "interior_verts_checked": 114918,
+  "interior_protrusions_count": 6,
+  "interior_protrusion_samples": [
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -12.39,
+        34.67,
+        4.35
+      ],
+      "up_hit": false,
+      "down_hit": true
+    },
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -12.39,
+        34.67,
+        4.85
+      ],
+      "up_hit": false,
+      "down_hit": true
+    },
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -12.37,
+        -18.82,
+        4.35
+      ],
+      "up_hit": false,
+      "down_hit": false
+    },
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -12.37,
+        -18.82,
+        4.85
+      ],
+      "up_hit": false,
+      "down_hit": false
+    },
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -15.75,
+        -22.38,
+        4.35
+      ],
+      "up_hit": false,
+      "down_hit": false
+    },
+    {
+      "obj": "BIND_InteriorStructure",
+      "xyz": [
+        -15.75,
+        -22.38,
+        4.85
+      ],
+      "up_hit": false,
+      "down_hit": false
+    }
+  ],
+  "exterior_glazing_tris_checked": 2125,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "near_opaque_behind_glazing_count": 39,
+  "near_opaque_behind_glazing_samples": [
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.742,
+      "xyz": [
+        16.69,
+        25.34,
+        1.16
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.742,
+      "xyz": [
+        16.69,
+        25.34,
+        3.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.718,
+      "xyz": [
+        16.71,
+        24.59,
+        3.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.718,
+      "xyz": [
+        16.71,
+        26.92,
+        1.16
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.742,
+      "xyz": [
+        16.69,
+        27.67,
+        3.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_FacadeDetails",
+      "hit_mat": "BIND_DarkSlate",
+      "dist_m": 0.718,
+      "xyz": [
+        16.71,
+        26.92,
+        3.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_ChairGrey",
+      "dist_m": 0.747,
+      "xyz": [
+        15.49,
+        42.22,
+        1.18
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_OakWood",
+      "dist_m": 0.342,
+      "xyz": [
+        -12.25,
+        41.88,
+        6.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_OakWood",
+      "dist_m": 0.318,
+      "xyz": [
+        -12.23,
+        41.26,
+        6.08
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_OakWood",
+      "dist_m": 0.437,
+      "xyz": [
+        6.23,
+        16.07,
+        5.26
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_OakWood",
+      "dist_m": 0.455,
+      "xyz": [
+        6.25,
+        15.58,
+        5.26
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorStructure",
+      "hit_mat": "BIND_Drywall",
+      "dist_m": 0.391,
+      "xyz": [
+        6.23,
+        17.6,
+        5.26
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorStructure",
+      "hit_mat": "BIND_Drywall",
+      "dist_m": 0.409,
+      "xyz": [
+        6.25,
+        17.11,
+        5.26
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorFurnishings",
+      "hit_mat": "BIND_OakWood",
+      "dist_m": 0.455,
+      "xyz": [
+        6.25,
+        27.81,
+        5.26
+      ]
+    },
+    {
+      "glass_obj": "BIND_Glazing",
+      "glass_mat": "BIND_Glass",
+      "hit_obj": "BIND_InteriorStructure",
+      "hit_mat": "BIND_AccentWall",
+      "dist_m": 0.391,
+      "xyz": [
+        6.23,
+        32.89,
+        5.26
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "name": "BIND_ExteriorShell",
+      "verts": 2842,
+      "faces": 2125,
+      "materials": 8,
+      "bounds_x": [
+        -16.13,
+        20.05
+      ],
+      "bounds_y": [
+        -50.68,
+        46.26
+      ],
+      "bounds_z": [
+        0.0,
+        11.9
+      ]
+    },
+    {
+      "name": "BIND_RoofAndPenthouse",
+      "verts": 1282,
+      "faces": 821,
+      "materials": 9,
+      "bounds_x": [
+        -16.16,
+        19.69
+      ],
+      "bounds_y": [
+        -50.71,
+        46.29
+      ],
+      "bounds_z": [
+        9.05,
+        14.42
+      ]
+    },
+    {
+      "name": "BIND_FacadeDetails",
+      "verts": 21632,
+      "faces": 17754,
+      "materials": 13,
+      "bounds_x": [
+        -16.82,
+        19.882
+      ],
+      "bounds_y": [
+        -51.42,
+        47.91
+      ],
+      "bounds_z": [
+        0.0,
+        12.4
+      ]
+    },
+    {
+      "name": "BIND_Glazing",
+      "verts": 4920,
+      "faces": 3690,
+      "materials": 2,
+      "bounds_x": [
+        -16.002,
+        19.93
+      ],
+      "bounds_y": [
+        -50.552,
+        46.122
+      ],
+      "bounds_z": [
+        0.53,
+        9.113
+      ]
+    },
+    {
+      "name": "BIND_InteriorStructure",
+      "verts": 4150,
+      "faces": 3071,
+      "materials": 11,
+      "bounds_x": [
+        -15.75,
+        19.67
+      ],
+      "bounds_y": [
+        -50.3,
+        45.88
+      ],
+      "bounds_z": [
+        0.45,
+        12.796
+      ]
+    },
+    {
+      "name": "BIND_InteriorFurnishings",
+      "verts": 110768,
+      "faces": 73786,
+      "materials": 37,
+      "bounds_x": [
+        -14.521,
+        17.0
+      ],
+      "bounds_y": [
+        -49.85,
+        44.2
+      ],
+      "bounds_z": [
+        0.45,
+        12.412
+      ]
+    }
+  ]
+}

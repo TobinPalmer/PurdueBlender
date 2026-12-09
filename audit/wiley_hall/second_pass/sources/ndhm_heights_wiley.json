@@ -1,0 +1,107 @@
+{
+  "West_Wing_North": {
+    "n": 225,
+    "p25_m": 10.09,
+    "med_m": 10.11,
+    "p90_m": 10.2,
+    "max_m": 15.82
+  },
+  "West_Wing_South": {
+    "n": 225,
+    "p25_m": 10.1,
+    "med_m": 10.12,
+    "p90_m": 10.16,
+    "max_m": 10.39
+  },
+  "West_Wing_NW_Link": {
+    "n": 225,
+    "p25_m": 5.52,
+    "med_m": 5.53,
+    "p90_m": 5.56,
+    "max_m": 6.3
+  },
+  "East_Wing_North": {
+    "n": 225,
+    "p25_m": 10.12,
+    "med_m": 10.14,
+    "p90_m": 10.2,
+    "max_m": 10.23
+  },
+  "East_Wing_South": {
+    "n": 225,
+    "p25_m": 10.04,
+    "med_m": 10.07,
+    "p90_m": 10.18,
+    "max_m": 10.86
+  },
+  "Central_Commons_Main": {
+    "n": 225,
+    "p25_m": 5.44,
+    "med_m": 5.68,
+    "p90_m": 6.81,
+    "max_m": 7.65
+  },
+  "Central_North_Bumpout": {
+    "n": 222,
+    "p25_m": 0.95,
+    "med_m": 4.03,
+    "p90_m": 4.14,
+    "max_m": 4.16
+  },
+  "Link_NW_Corridor": {
+    "n": 211,
+    "p25_m": 4.28,
+    "med_m": 4.87,
+    "p90_m": 7.23,
+    "max_m": 7.65
+  },
+  "Link_NE_Corridor": {
+    "n": 190,
+    "p25_m": 4.43,
+    "med_m": 5.35,
+    "p90_m": 5.78,
+    "max_m": 5.96
+  },
+  "Link_SW_Corridor": {
+    "n": 225,
+    "p25_m": 5.71,
+    "med_m": 6.43,
+    "p90_m": 6.84,
+    "max_m": 7.34
+  },
+  "Link_SE_Corridor": {
+    "n": 221,
+    "p25_m": 0.74,
+    "med_m": 0.87,
+    "p90_m": 4.8,
+    "max_m": 5.46
+  },
+  "West_Wing_Penthouse_N": {
+    "n": 225,
+    "p25_m": 10.11,
+    "med_m": 10.13,
+    "p90_m": 10.15,
+    "max_m": 10.93
+  },
+  "West_Wing_Penthouse_S": {
+    "n": 225,
+    "p25_m": 10.07,
+    "med_m": 10.09,
+    "p90_m": 10.11,
+    "max_m": 10.13
+  },
+  "East_Wing_Penthouse_N": {
+    "n": 225,
+    "p25_m": 10.13,
+    "med_m": 10.15,
+    "p90_m": 10.17,
+    "max_m": 11.02
+  },
+  "East_Wing_Penthouse_S": {
+    "n": 225,
+    "p25_m": 10.03,
+    "med_m": 10.06,
+    "p90_m": 10.1,
+    "max_m": 10.14
+  }
+}

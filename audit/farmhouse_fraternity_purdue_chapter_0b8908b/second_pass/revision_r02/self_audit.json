@@ -1,0 +1,35 @@
+{
+  "sha256": "77bb15b42274978de7e6763b14fdaca24aa8dfd63fd4fe74a02c0455a47ea1b6",
+  "scene": "Building_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "collection": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "objects_in_collection": 83,
+  "lights": 78,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras": [],
+  "packed_images": 10,
+  "external_libs": 0,
+  "bounds_world_min": [
+    -508.3884,
+    -339.0478,
+    -3.25
+  ],
+  "bounds_world_max": [
+    -476.8402,
+    -299.7442,
+    16.36
+  ],
+  "size_m": [
+    31.5482,
+    39.3035,
+    19.61
+  ],
+  "total_faces": 78411,
+  "diff_mat_coplanar_overlaps": 0,
+  "same_mat_coplanar_overlaps": 0,
+  "diff_samples": [],
+  "same_samples": [],
+  "glass_faces_checked": 594,
+  "blocked_glass_count": 0,
+  "blocked_samples": []
+}

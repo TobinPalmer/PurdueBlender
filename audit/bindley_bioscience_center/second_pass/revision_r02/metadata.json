@@ -1,0 +1,108 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/bindley_bioscience_center.blend",
+  "asset_sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+  "scene_name": "Scene",
+  "collections": [
+    "Asset_bindley_bioscience_center"
+  ],
+  "collection_exact": true,
+  "root_name": "AssetRoot_bindley_bioscience_center",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 104,
+  "mesh_count": 6,
+  "light_count": 97,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "total_verts": 179222,
+  "total_faces": 120695,
+  "material_count": 58,
+  "local_bounds_m": {
+    "x": [
+      -16.82,
+      20.08
+    ],
+    "y": [
+      -51.42,
+      47.55
+    ],
+    "z": [
+      0.0,
+      14.42
+    ],
+    "dx": 36.9,
+    "dy": 98.97,
+    "dz": 14.42
+  },
+  "baseline_bounds_m": {
+    "x": [
+      -16.9233,
+      20.7533
+    ],
+    "y": [
+      -51.4582,
+      47.9088
+    ],
+    "z": [
+      0.0,
+      14.5
+    ]
+  },
+  "sat_diff_mat_4mm": 0,
+  "sat_diff_mat_6mm": 0,
+  "sat_same_mat_xobj_4mm": 0,
+  "sat_same_mat_xobj_6mm": 0,
+  "sat_same_obj_same_mat_4mm": 0,
+  "sat_same_obj_same_mat_6mm": 0,
+  "interior_verts_checked": 152010,
+  "interior_protrusions_count": 0,
+  "coplanar_diff_samples": [],
+  "coplanar_same_xobj_samples": [],
+  "coplanar_same_sobj_samples": [],
+  "interior_protrusion_samples": [],
+  "exterior_glazing_tris_checked": 2320,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "renders_exterior": [
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_01_east_elevation.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_02_west_elevation.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_03_north_elevation.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_04_south_elevation.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_05_ne_hero_oblique.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_06_se_hero_oblique.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_07_ne_tower_signage.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_08_drum_mcrf_louvers.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_09_west_dock_skybridge.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_10_south_se_blade_stair.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_11_rooftop_ducts_stacks.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_exterior/ext_12_roof_ortho.png"
+  ],
+  "renders_interior": [
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_01_cutaway_f1.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_02_cutaway_f2.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_03_cutaway_f3_mech.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_04_ne_atrium_stair.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_05_mcrf_stair_atrium.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_06_open_wet_lab_1f.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_07_core_imaging_suite.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_08_ne_tower_conf_1f.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_09_breakroom_kitchenette.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_10_2f_skybridge_portal.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_11_2f_faculty_pi_office.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_12_ada_restroom_vanity.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_13_ada_restroom_stalls.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_14_2f_elevator_lobby.png",
+    "audit/bindley_bioscience_center/second_pass/revision_r02/renders_interior/int_15_3f_mechanical_plant.png"
+  ]
+}

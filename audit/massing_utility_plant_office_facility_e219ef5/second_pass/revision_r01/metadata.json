@@ -1,0 +1,66 @@
+{
+  "asset_id": "massing_utility_plant_office_facility_e219ef5",
+  "revision": "revision_r01",
+  "blend_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_utility_plant_office_facility_e219ef5.blend",
+  "blend_sha256": "c7933edf2a9ed47778ba94864c6d34dcc117d4ee99ffde711a0f41590a1423eb",
+  "render_engine": "CYCLES",
+  "device": "GPU",
+  "samples": 48,
+  "resolution": [
+    1280,
+    800
+  ],
+  "denoiser": "OPENIMAGEDENOISE",
+  "rendered_count": 25,
+  "rendered_views": [
+    "renders_exterior/ext_closeup_east_entry.png",
+    "renders_exterior/ext_closeup_roof_rtu.png",
+    "renders_exterior/ext_elev_east.png",
+    "renders_exterior/ext_elev_north.png",
+    "renders_exterior/ext_elev_south.png",
+    "renders_exterior/ext_elev_west.png",
+    "renders_exterior/ext_hero_ne.png",
+    "renders_exterior/ext_hero_nw.png",
+    "renders_exterior/ext_hero_se.png",
+    "renders_exterior/ext_hero_sw.png",
+    "renders_exterior/ext_roof_ortho.png",
+    "renders_interior/int_00a_cutaway_f1.png",
+    "renders_interior/int_00b_cutaway_f2.png",
+    "renders_interior/int_01_vestibule_lobby.png",
+    "renders_interior/int_02_room102_conference.png",
+    "renders_interior/int_03_womens_restroom.png",
+    "renders_interior/int_04_mens_restroom.png",
+    "renders_interior/int_05_breakroom_kitchen.png",
+    "renders_interior/int_06_f1_operations_bullpen.png",
+    "renders_interior/int_07_deputy_office_10007.png",
+    "renders_interior/int_08_enclosed_stairwell.png",
+    "renders_interior/int_09_f2_scada_control.png",
+    "renders_interior/int_10_f2_eng_studio.png",
+    "renders_interior/int_11_f2_plan_archive.png",
+    "renders_interior/int_12_f2_mech_server_room.png"
+  ],
+  "audit_summary": {
+    "bounds_world_m": [
+      [
+        95.5425,
+        116.7678
+      ],
+      [
+        -1064.2806,
+        -1040.0612
+      ],
+      [
+        0.0,
+        10.6641
+      ]
+    ],
+    "diff_mat_sat_4mm": 0,
+    "diff_mat_sat_6mm": 0,
+    "cross_obj_same_mat_sat_4mm": 0,
+    "cross_obj_same_mat_sat_6mm": 0,
+    "same_obj_same_mat_sat_4mm": 0,
+    "same_obj_same_mat_sat_6mm": 0,
+    "interior_protrusions": 0,
+    "blocked_exterior_glazing": 0
+  }
+}

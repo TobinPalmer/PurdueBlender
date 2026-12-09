@@ -1,0 +1,57 @@
+{
+  "module_id": "lib_props",
+  "revision": "r01",
+  "asset_path": "modular/site/libraries/campus_props_library.blend",
+  "asset_sha256": "c8671ba5b8317c5e5b5637f634afcd4a7a58eb932c8dc4f6d8da71d8037aa9a6",
+  "builder_script_sha256": "a6036ca4cb52a881bf6860c20787f0d24a3a6aa0b5502b79b91cd60ef3ce8651",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T16:35:00Z",
+  "score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_purdue_identity_and_dimensions": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "All 23 Purdue West Lafayette street-furniture and infrastructure fixtures match real campus proportions and dimensions (4.06-4.22 m historic acorn lampposts, 9.09 m arterial LED poles, 1.83 m steel-slat bench, 0.513 m 20-inch modular brick-and-limestone seatwalls, 2.86 m Blue Light tower, 4.00x2.10x2.63 m CityBus shelter, 2.48 m wayfinding monolith, 6.89 m mast-arm traffic signal with 7.55 m reach, 0.76 m 30-inch MUTCD STOP sign, 0.87 m fire hydrant)."
+    },
+    "hardscape_roadway_and_infrastructure_realism": {
+      "score": 2.5,
+      "max_score": 2.5,
+      "notes": "Roadway and civic fixtures exhibit real-world mechanical detail: black West Lafayette mast-arm signal with MITCH DANIELS BLVD blade, reflective yellow backplates, visors, countdown pedestrian head (12), and push button; solar RRFB crosswalk beacon (W11-2, dual amber lightbar, W16-7P); MUTCD STOP/ALL WAY post; decorative UNIVERSITY ST / THIRD ST blade post; curb-inlet storm grate over dark catch-basin throat with inspection lid; and safety-yellow/silver-bonnet fire hydrant with pentagon nuts and hanging nozzle chains."
+    },
+    "campus_plaza_seating_and_lighting_authenticity": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Signature Purdue historic single and double fluted cast-iron acorn lampposts feature tiered bases with electrical access doors, dual banner cross-arms with gold caps, prismatic glass globes, warm glowing cores, and finials; black powder-coated steel-slat and teak-on-Bedford-limestone benches include anti-sleep center dividers; modular 2 m straight and L-corner brick/limestone seatwalls tile flush at +/-1.000 m with skate-deterrent clips at coping seams; granite and Old-Gold-banded black steel bollards ground cleanly."
+    },
+    "amenities_signage_and_transit_craftsmanship": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "Purdue Code Blue emergency tower displays crisp 4-sided vertical EMERGENCY 911 lettering, stainless faceplate, red call button, and emissive blue dome; paired black/blue waste and recycling station carries legible double-sided LANDFILL / RECYCLE plaques; CityBus transit shelter features curved polycarbonate canopy, tempered glass windscreens with gold safety stripe, backlit CITYBUS - PURDUE CAMPUS TRANSIT fascia, route map/schedule case, and interior bench; Wayfinding monolith is cleanly double-sided with limestone plinth, bronze/gold pinstripes, campus map, and walking directory."
+    },
+    "material_calibration_packaging_and_asset_browser": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "23/23 collections marked as Blender 5.3 Asset Browser assets with instance_offset=(0,0,0), exact MinZ=0.00000 m verified on all transformed vertices, and 400-1,605 faces per prop (16,499 total, 0 zero-area faces, 0 negative scales, 0 hidden objects). 14/14 packed signage/map PNGs (0 external/missing links), 44/44 calibrated Principled BSDF PBR materials (zero plastic stone/brick/concrete/wood). Independently link-tested all 23 collections as instances into a fresh Blender 5.3 scene and passed verify_site_module.py 7/7 gates with 0 errors and 0 warnings."
+    },
+    "whole_library_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Verified across all 8 builder studio catalog and close-up renders plus 2 independent Cycles OPTIX linked-instance renders inspecting backsides, signage legibility, and modular junctions. Every prop reads unmistakably like real Purdue West Lafayette from both front and rear perspectives."
+    }
+  },
+  "findings": [
+    "No defects found. All 23 Asset Browser collections independently verified in Blender 5.3 headless (SHA-256 match, verify_site_module.py 7/7 PASS, per-vertex Z=0.00000 m contact check, 44-material BSDF audit, 23/23 fresh-scene collection-instance link test, and front + rear visual inspection)."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "all_23_assets_marked_browser": true,
+    "all_23_flush_z0_and_within_face_budget": true,
+    "all_14_images_packed_zero_missing": true,
+    "linked_instance_fresh_scene_23_of_23_pass": true,
+    "purdue_visual_authenticity_front_and_rear": true
+  },
+  "accepted": true
+}

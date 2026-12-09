@@ -1,0 +1,41 @@
+{
+  "building_id": "mackey_arena",
+  "rank": 77,
+  "verifier": "verifier-1",
+  "asset_sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+  "passed": true,
+  "xy_error_m": 0.5,
+  "rotation_err_deg": 0.15,
+  "z_min_m": 0.0,
+  "overlap_clear": false,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 873 (MACK, 900 N John R Wooden Dr) & Esri aerial (north semicircular Cardinal Pavilion cap at Y=811.2m matches aerial vs simplified GIS 804.6m); rot +0.15 deg, clean Z_min=0.000m flush, zero real overlap with Brees Center (L-shape convex-hull artifact only). Placement_mackey_arena (-209.590, 671.838) verified; master cleanup required by @integrator to hide un-superseded legacy OSM duplicate Asset_massing_house_195521218_d6f2648.",
+  "findings": {
+    "collection_verified": "Asset_mackey_arena",
+    "mesh_object_count": 84,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -209.589996,
+      671.837524,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 3.1e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -273.8309,
+        -143.5567
+      ],
+      [
+        597.9085,
+        811.3704
+      ],
+      [
+        0.0,
+        28.5269
+      ]
+    ],
+    "brees_center_overlap": false,
+    "integrator_action_required": "Hide/exclude un-superseded legacy OSM duplicate Asset_massing_house_195521218_d6f2648 (18,589 m2 overlap) in purdue_campus_master.blend.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; dome, east complex, and north Cardinal Pavilion lock onto Esri aerial cleanly, zero clash with Brees Center, and base sits flush on Z=0.0."
+  }
+}

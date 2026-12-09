@@ -1,0 +1,28 @@
+{
+  "linked_count": 23,
+  "collections": {
+    "Prop_Bench_Purdue_SteelSlat": 1,
+    "Prop_Bench_Purdue_TeakLimestone": 1,
+    "Prop_BikeRack_UShape": 1,
+    "Prop_BikeRack_Wave5": 1,
+    "Prop_BlueLight_EmergencyPhone": 1,
+    "Prop_Bollard_BlackSteel": 1,
+    "Prop_Bollard_Granite": 1,
+    "Prop_CityBus_Shelter": 1,
+    "Prop_FireHydrant_WL": 1,
+    "Prop_Lamp_Pedestrian_Bollard": 1,
+    "Prop_Lamp_PurdueAcorn_Double": 1,
+    "Prop_Lamp_PurdueAcorn_Single": 1,
+    "Prop_Lamp_StreetLED_Double": 1,
+    "Prop_Lamp_StreetLED_Single": 1,
+    "Prop_Pedestrian_CrossingBeacon": 1,
+    "Prop_Seatwall_Limestone_2m": 1,
+    "Prop_Seatwall_Limestone_Corner": 1,
+    "Prop_StopSign_Post": 1,
+    "Prop_StormGrate_Curb": 1,
+    "Prop_StreetSign_Post": 1,
+    "Prop_TrafficSignal_MastArm": 1,
+    "Prop_TrashRecycling_Station": 1,
+    "Prop_Wayfinding_Monolith": 1
+  }
+}

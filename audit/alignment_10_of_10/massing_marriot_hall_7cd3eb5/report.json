@@ -1,0 +1,120 @@
+{
+  "building_id": "massing_marriot_hall_7cd3eb5",
+  "rank": "R41",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_marriot_hall_7cd3eb5.blend",
+  "collection_name": "Asset_massing_marriot_hall_7cd3eb5",
+  "asset_sha256": "d70e274bb5ed016d723a54f435837a1caf3f9d5f6ea35fda33174fd7a92f0cc2",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 862,
+    "bldg_abbr": "MRRT",
+    "address": "900 Mitch Daniels Blvd, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -299.787,
+        -261.287
+      ],
+      [
+        -343.416,
+        -278.517
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -280.537,
+      -310.966
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -280.936,
+      -311.987
+    ],
+    "gis_area_m2": 1980.4,
+    "gis_dominant_heading_deg": 0.18
+  },
+  "master_placement_check": {
+    "placement_empty": null,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_marriot_hall_7cd3eb5.blend",
+    "collection_name": "Asset_massing_marriot_hall_7cd3eb5",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -280.537,
+    -311.0
+  ],
+  "after_world_xy_centroid_m": [
+    -280.537,
+    -311.0
+  ],
+  "before_world_bounds_m": [
+    [
+      -300.032,
+      -260.576
+    ],
+    [
+      -344.052,
+      -277.162
+    ],
+    [
+      -0.02,
+      12.16
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -300.032,
+      -260.576
+    ],
+    [
+      -344.052,
+      -277.162
+    ],
+    [
+      -0.02,
+      12.16
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -299.874,
+      -261.2
+    ],
+    [
+      -343.5,
+      -278.5
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.034,
+  "model_heading_deg": 0.233,
+  "rotation_err_deg": 0.05,
+  "z_min_m": -0.02,
+  "z_max_m": 12.16,
+  "ground_elevation_notes": "Limestone water-table base, glazed atrium entry columns, and west loading dock sit dead-flush at Z=0.00m (Marriot Hall exterior base skirt Z_min=-0.020m; all interiors Z>=0.004m).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 0.0,
+    "nearest_road": "Mitch Daniels Blvd S (>15m clear), S University St E (>6m clear); Note: campus_site.blend west service-alley asphalt polygon extends 0.4m east into Purdue GIS FID 862 west wall itself (site-mesh width artifact; aerial confirms real alley curb lies ~1.5m west of MRRT)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
+        "min_dist_m": 19.21,
+        "overlap": false
+      },
+      {
+        "id": "massing_matthews_hall_mthw_9326885",
+        "min_dist_m": 19.81,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_marriot_hall_7cd3eb5/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_marriot_hall_7cd3eb5/ground_elevation_check.png"
+  },
+  "notes": "All structural wings (stepped north kitchen/lab wing, wider south dining/atrium hall, SE notch, south patio recess) align cleanly to Purdue GIS FID 862 (+0.23 deg CCW) and Esri World Imagery (96.2% of slice within 0.25m; small N/E canopy/eave overhangs). Linked directly in purdue_campus_master.blend scene tree; no move needed."
+}

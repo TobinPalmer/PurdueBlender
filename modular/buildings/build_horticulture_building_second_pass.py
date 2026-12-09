@@ -89,18 +89,31 @@ class MeshBuf:
         self.verts = []
         self.faces = []
         self.uvs = []
+        self.smooths = []
 
-    def add_poly(self, pts_world, uvs=None):
+    def add_poly(self, pts_world, uvs=None, smooth=False):
         base = len(self.verts)
         self.verts.extend(pts_world)
         self.faces.append(tuple(range(base, base + len(pts_world))))
-        if uvs is not None:
-            self.uvs.append(uvs)
-        else:
-            self.uvs.append(None)
+        self.uvs.append(uvs)
+        self.smooths.append(smooth)
 
-    def add_quad(self, p0, p1, p2, p3, uvs=None):
-        self.add_poly([p0, p1, p2, p3], uvs=uvs)
+    def add_quad(self, p0, p1, p2, p3, uvs=None, smooth=False):
+        self.add_poly([p0, p1, p2, p3], uvs=uvs, smooth=smooth)
+
+    def add_smooth_ring_strip(self, ring0, ring1, closed=True, smooth=True):
+        """Add a shared-vertex quad strip between ring0 and ring1 so smooth shading interpolates seamlessly."""
+        n = len(ring0)
+        b0 = len(self.verts)
+        self.verts.extend(ring0)
+        b1 = len(self.verts)
+        self.verts.extend(ring1)
+        count = n if closed else n - 1
+        for k in range(count):
+            kn = (k + 1) % n
+            self.faces.append((b0 + k, b0 + kn, b1 + kn, b1 + k))
+            self.uvs.append(None)
+            self.smooths.append(smooth)
 
 
 class Builder:
@@ -171,14 +184,19 @@ class Builder:
             j = (i + 1) % n
             b.add_quad(tuple(bpts[i]), tuple(bpts[j]), tuple(wpts[j]), tuple(wpts[i]))
 
-    def cyl(self, grp, mat, cu, cv, z0, z1, r, segs=12):
+    def cyl(self, grp, mat, cu, cv, z0, z1, r, segs=16, smooth=True):
         if z1 <= z0 + 1e-4 or r <= 1e-4:
             return
-        pts = [(cu + r * math.cos(2.0 * math.pi * k / segs),
-                cv + r * math.sin(2.0 * math.pi * k / segs)) for k in range(segs)]
-        self.prism(grp, mat, pts, z0, z1)
+        ring0 = [uvz(cu + r * math.cos(2.0 * math.pi * k / segs),
+                     cv + r * math.sin(2.0 * math.pi * k / segs), z0) for k in range(segs)]
+        ring1 = [uvz(cu + r * math.cos(2.0 * math.pi * k / segs),
+                     cv + r * math.sin(2.0 * math.pi * k / segs), z1) for k in range(segs)]
+        b = self.get(grp, mat)
+        b.add_poly(list(reversed(ring0)), smooth=False)
+        b.add_poly(ring1, smooth=False)
+        b.add_smooth_ring_strip(ring0, ring1, closed=True, smooth=smooth)
 
-    def rod(self, grp, mat, p0_uvz, p1_uvz, r0, r1, segs=8):
+    def rod(self, grp, mat, p0_uvz, p1_uvz, r0, r1, segs=10, smooth=True):
         a = Vector(uvz(*p0_uvz))
         c = Vector(uvz(*p1_uvz))
         d = c - a
@@ -197,11 +215,9 @@ class Builder:
             ring0.append(tuple(a + vdir * r0))
             ring1.append(tuple(c + vdir * r1))
         b = self.get(grp, mat)
-        b.add_poly(list(reversed(ring0)))
-        b.add_poly(ring1)
-        for k in range(segs):
-            kn = (k + 1) % segs
-            b.add_quad(ring0[k], ring0[kn], ring1[kn], ring1[k])
+        b.add_poly(list(reversed(ring0)), smooth=False)
+        b.add_poly(ring1, smooth=False)
+        b.add_smooth_ring_strip(ring0, ring1, closed=True, smooth=smooth)
 
     def uv_panel(self, grp, mat, p0, p1, p2, p3):
         """Quad in UVZ with explicit (0,0)-(1,1) image mapping."""
@@ -215,6 +231,9 @@ class Builder:
                 continue
             me = bpy.data.meshes.new(buf.name + "_Mesh")
             me.from_pydata(buf.verts, [], buf.faces)
+            if any(buf.smooths):
+                for poly, sm in zip(me.polygons, buf.smooths):
+                    poly.use_smooth = sm
             if any(u is not None for u in buf.uvs):
                 uv_layer = me.uv_layers.new(name="UVMap")
                 for poly, f_uv in zip(me.polygons, buf.uvs):
@@ -289,9 +308,9 @@ def make_brick_mat(name):
     brk.inputs["Mortar Smooth"].default_value = 0.12
     brk.inputs["Brick Width"].default_value = 0.58
     brk.inputs["Row Height"].default_value = 0.175
-    brk.inputs["Color1"].default_value = (0.125, 0.030, 0.018, 1.0)
-    brk.inputs["Color2"].default_value = (0.072, 0.016, 0.010, 1.0)
-    brk.inputs["Mortar"].default_value = (0.20, 0.17, 0.13, 1.0)
+    brk.inputs["Color1"].default_value = (0.072, 0.015, 0.0085, 1.0)
+    brk.inputs["Color2"].default_value = (0.036, 0.0075, 0.0045, 1.0)
+    brk.inputs["Mortar"].default_value = (0.145, 0.125, 0.100, 1.0)
     nt.links.new(comb.outputs["Vector"], brk.inputs["Vector"])
 
     # Macro tonal brick weathering variation
@@ -301,10 +320,10 @@ def make_brick_mat(name):
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
-    mix.inputs["Factor"].default_value = 0.22
+    mix.inputs["Factor"].default_value = 0.24
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].color = (0.78, 0.75, 0.72, 1.0)
-    cr.color_ramp.elements[1].color = (1.14, 1.08, 1.02, 1.0)
+    cr.color_ramp.elements[0].color = (0.76, 0.72, 0.68, 1.0)
+    cr.color_ramp.elements[1].color = (1.10, 1.04, 0.98, 1.0)
     nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"])
     nt.links.new(brk.outputs["Color"], mix.inputs["A"])
     nt.links.new(cr.outputs["Color"], mix.inputs["B"])
@@ -346,9 +365,9 @@ def make_terracotta_tile_mat(name):
     brk.inputs["Mortar Smooth"].default_value = 0.35
     brk.inputs["Brick Width"].default_value = 0.72
     brk.inputs["Row Height"].default_value = 0.95
-    brk.inputs["Color1"].default_value = (0.185, 0.052, 0.028, 1.0)
-    brk.inputs["Color2"].default_value = (0.115, 0.030, 0.016, 1.0)
-    brk.inputs["Mortar"].default_value = (0.06, 0.02, 0.012, 1.0)
+    brk.inputs["Color1"].default_value = (0.132, 0.035, 0.017, 1.0)
+    brk.inputs["Color2"].default_value = (0.076, 0.019, 0.009, 1.0)
+    brk.inputs["Mortar"].default_value = (0.040, 0.012, 0.007, 1.0)
     nt.links.new(comb.outputs["Vector"], brk.inputs["Vector"])
     nt.links.new(brk.outputs["Color"], bsdf.inputs["Base Color"])
 
@@ -487,15 +506,16 @@ def build_materials():
     mats = {
         # Exterior Masonry, Stone, Roof & Metals
         "HORT_Brick": make_brick_mat("HORT_Brick"),
-        "HORT_Limestone": make_pbr_mat("HORT_Limestone", (0.55, 0.49, 0.39), rough=0.78, noise_scale=8.0, var=0.06, bump_str=0.07),
-        "HORT_LimestoneLight": make_pbr_mat("HORT_LimestoneLight", (0.64, 0.58, 0.46), rough=0.72, noise_scale=10.0, var=0.05, bump_str=0.06),
+        "HORT_Limestone": make_pbr_mat("HORT_Limestone", (0.52, 0.47, 0.37), rough=0.78, noise_scale=8.0, var=0.06, bump_str=0.07),
+        "HORT_LimestoneLight": make_pbr_mat("HORT_LimestoneLight", (0.60, 0.55, 0.44), rough=0.72, noise_scale=10.0, var=0.05, bump_str=0.06),
         "HORT_TerracottaTile": make_terracotta_tile_mat("HORT_TerracottaTile"),
         "HORT_VerdigrisCopper": make_pbr_mat("HORT_VerdigrisCopper", (0.19, 0.34, 0.28), rough=0.52, metal=0.45, noise_scale=12.0, var=0.14, bump_str=0.04),
         "HORT_EaveBrown": make_pbr_mat("HORT_EaveBrown", (0.095, 0.068, 0.052), rough=0.72, noise_scale=14.0, var=0.05, bump_str=0.03),
         "HORT_DarkBronze": make_pbr_mat("HORT_DarkBronze", (0.045, 0.040, 0.036), rough=0.38, metal=0.65, noise_scale=20.0, var=0.04, bump_str=0.02),
         "HORT_WroughtIron": make_pbr_mat("HORT_WroughtIron", (0.040, 0.042, 0.045), rough=0.42, metal=0.78, noise_scale=24.0, var=0.05, bump_str=0.02),
         "HORT_FlatRoofGray": make_pbr_mat("HORT_FlatRoofGray", (0.36, 0.37, 0.38), rough=0.88, noise_scale=6.0, var=0.08, bump_str=0.06),
-        "HORT_Concrete": make_pbr_mat("HORT_Concrete", (0.50, 0.48, 0.44), rough=0.88, noise_scale=10.0, var=0.07, bump_str=0.06),
+        "HORT_Concrete": make_pbr_mat("HORT_Concrete", (0.46, 0.44, 0.40), rough=0.88, noise_scale=10.0, var=0.07, bump_str=0.06),
+        "HORT_DarkConcrete": make_pbr_mat("HORT_DarkConcrete", (0.24, 0.24, 0.23), rough=0.92, noise_scale=14.0, var=0.09, bump_str=0.08),
         "HORT_GalvSteel": make_pbr_mat("HORT_GalvSteel", (0.56, 0.58, 0.60), rough=0.34, metal=0.82, noise_scale=16.0, var=0.05, bump_str=0.02),
         "HORT_Glass": make_glass_mat("HORT_Glass"),
         # Interior Architectural Surfaces
@@ -527,10 +547,11 @@ def build_materials():
         "HORT_Foliage": make_pbr_mat("HORT_Foliage", (0.06, 0.17, 0.05), rough=0.58, noise_scale=28.0, var=0.20, bump_str=0.06),
         "HORT_TerracottaPot": make_pbr_mat("HORT_TerracottaPot", (0.38, 0.14, 0.075), rough=0.76, noise_scale=20.0, var=0.08, bump_str=0.04),
         "HORT_Soil": make_pbr_mat("HORT_Soil", (0.12, 0.085, 0.055), rough=0.95, noise_scale=42.0, var=0.16, bump_str=0.09),
-        "HORT_BookBlue": make_pbr_mat("HORT_BookBlue", (0.14, 0.25, 0.42), rough=0.72, noise_scale=24.0, var=0.08, bump_str=0.02),
-        "HORT_BookBurgundy": make_pbr_mat("HORT_BookBurgundy", (0.38, 0.10, 0.12), rough=0.72, noise_scale=24.0, var=0.08, bump_str=0.02),
-        "HORT_BookOlive": make_pbr_mat("HORT_BookOlive", (0.19, 0.30, 0.16), rough=0.72, noise_scale=24.0, var=0.08, bump_str=0.02),
-        "HORT_BookTan": make_pbr_mat("HORT_BookTan", (0.54, 0.44, 0.28), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
+        "HORT_BookBlue": make_pbr_mat("HORT_BookBlue", (0.12, 0.20, 0.32), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
+        "HORT_BookBurgundy": make_pbr_mat("HORT_BookBurgundy", (0.30, 0.09, 0.10), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
+        "HORT_BookOlive": make_pbr_mat("HORT_BookOlive", (0.16, 0.24, 0.14), rough=0.74, noise_scale=24.0, var=0.08, bump_str=0.02),
+        "HORT_BookTan": make_pbr_mat("HORT_BookTan", (0.46, 0.37, 0.24), rough=0.76, noise_scale=24.0, var=0.08, bump_str=0.02),
+        "HORT_HerbariumSteel": make_pbr_mat("HORT_HerbariumSteel", (0.28, 0.32, 0.27), rough=0.42, metal=0.45, noise_scale=18.0, var=0.05, bump_str=0.015),
         "HORT_Paper": make_pbr_mat("HORT_Paper", (0.89, 0.87, 0.82), rough=0.84, noise_scale=18.0, var=0.02, bump_str=0.005),
         "HORT_MonitorScreen": make_pbr_mat("HORT_MonitorScreen", (0.18, 0.24, 0.30), rough=0.15, noise_scale=8.0, var=0.04, bump_str=0.0),
         "HORT_LampShadeGreen": make_emissive_mat("HORT_LampShadeGreen", (0.28, 0.65, 0.38), strength=1.8),
@@ -625,25 +646,54 @@ def add_sash_window(B, axis, outer_c, normal_sign, sa, sb, za, zb, ops_list, sil
     bx("IntWall", "HORT_Plaster", sb - 0.026, sb - 0.008, r0, r1, za + 0.030, zb - 0.030)
 
 
+def add_portal_transom_window(B, axis, outer_c, normal_sign, sc, w, za, zb, ops_list):
+    """Recessed 2-pane horizontal glazed transom window right behind West & East wrought-iron Juliet balconies (sv_west_north / sv_east_mid!)."""
+    sa, sb = sc - 0.5 * w, sc + 0.5 * w
+    ops_list.append((sa, sb, za, zb))
+    c_fr = outer_c + 0.14 if normal_sign < 0 else outer_c - 0.14
+    r0, r1 = (outer_c + 0.198, outer_c + WALL_T - 0.008) if normal_sign < 0 else (outer_c - WALL_T + 0.008, outer_c - 0.198)
+
+    def bx(grp, mt, xa, xb, ca, cb, z_a, z_b):
+        if axis == "U":
+            B.box(grp, mt, xa, xb, ca, cb, z_a, z_b)
+        else:
+            B.box(grp, mt, ca, cb, xa, xb, z_a, z_b)
+
+    ft = 0.050
+    bx("ExtTrim", "HORT_DarkBronze", sa + 0.010, sa + 0.010 + ft, c_fr - 0.048, c_fr + 0.048, za + 0.010, zb - 0.010)
+    bx("ExtTrim", "HORT_DarkBronze", sb - 0.010 - ft, sb - 0.010, c_fr - 0.048, c_fr + 0.048, za + 0.010, zb - 0.010)
+    bx("ExtTrim", "HORT_DarkBronze", sa + 0.014 + ft, sb - 0.014 - ft, c_fr - 0.048, c_fr + 0.048, za + 0.010, za + 0.010 + ft)
+    bx("ExtTrim", "HORT_DarkBronze", sa + 0.014 + ft, sb - 0.014 - ft, c_fr - 0.048, c_fr + 0.048, zb - 0.010 - ft, zb - 0.010)
+    # Central vertical mullion dividing into 2 balanced panes
+    bx("ExtTrim", "HORT_DarkBronze", sc - 0.024, sc + 0.024, c_fr - 0.032, c_fr + 0.032, za + 0.016 + ft, zb - 0.016 - ft)
+    bx("ExtGlass", "HORT_Glass", sa + 0.018 + ft, sc - 0.030, c_fr - 0.005, c_fr + 0.005, za + 0.016 + ft, zb - 0.016 - ft)
+    bx("ExtGlass", "HORT_Glass", sc + 0.030, sb - 0.018 - ft, c_fr - 0.005, c_fr + 0.005, za + 0.016 + ft, zb - 0.016 - ft)
+    # 4-sided finished interior plaster reveal
+    bx("IntWall", "HORT_Plaster", sa + 0.008, sb - 0.008, r0, r1, za + 0.008, za + 0.024)
+    bx("IntWall", "HORT_Plaster", sa + 0.008, sb - 0.008, r0, r1, zb - 0.024, zb - 0.008)
+    bx("IntWall", "HORT_Plaster", sa + 0.008, sa + 0.024, r0, r1, za + 0.028, zb - 0.028)
+    bx("IntWall", "HORT_Plaster", sb - 0.024, sb - 0.008, r0, r1, za + 0.028, zb - 0.028)
+
+
 def add_arched_stair_window(B, axis, outer_c, normal_sign, sc, w, z_bot, z_spring, ops_list):
-    """Soaring 2-story semicircular arched staircase fanlight window w/ radial mullions & limestone keystone (sv_west_north / sv_east_mid!)."""
+    """Soaring 2-story semicircular arched staircase fanlight window w/ radial mullions, limestone keystone & seamless curved plaster interior reveal."""
     r_arch = 0.5 * w
     sa, sb = sc - r_arch, sc + r_arch
     z_top = z_spring + r_arch
-    # Punch crisp rectangular opening up to z_spring + stepped arch head clear up to z_top!
+    # Punch crisp rectangular opening up to z_spring + slightly oversized 12-step arch punch so ZERO raw brick teeth protrude inside!
     ops_list.append((sa, sb, z_bot, z_spring))
-    # Approximate semicircular arch opening in masonry with 8 fine stepped punch slices + smooth curved exterior & interior arch rings!
-    n_step = 8
+    r_punch = r_arch + 0.055
+    n_step = 12
     for k in range(n_step):
-        zb0 = z_spring + (k / n_step) * r_arch
-        zb1 = z_spring + ((k + 1) / n_step) * r_arch
+        zb0 = z_spring + (k / n_step) * r_punch
+        zb1 = z_spring + ((k + 1) / n_step) * r_punch
         ym = 0.5 * (zb0 + zb1) - z_spring
-        hw = math.sqrt(max(0.02, r_arch * r_arch - ym * ym))
+        hw = math.sqrt(max(0.02, r_punch * r_punch - ym * ym))
         ops_list.append((sc - hw, sc + hw, zb0, zb1))
 
     c_fr = outer_c + 0.14 if normal_sign < 0 else outer_c - 0.14
     s_out0, s_out1 = (outer_c - 0.075, outer_c - 0.010) if normal_sign < 0 else (outer_c + 0.010, outer_c + 0.075)
-    r0, r1 = (outer_c + 0.205, outer_c + WALL_T - 0.008) if normal_sign < 0 else (outer_c - WALL_T + 0.008, outer_c - 0.205)
+    r0, r1 = (outer_c + 0.198, outer_c + WALL_T - 0.008) if normal_sign < 0 else (outer_c - WALL_T + 0.008, outer_c - 0.198)
 
     def bx(grp, mt, xa, xb, ca, cb, z_a, z_b):
         if axis == "U":
@@ -670,47 +720,57 @@ def add_arched_stair_window(B, axis, outer_c, normal_sign, sc, w, z_bot, z_sprin
         bx("ExtGlass", "HORT_Glass", xa, xb, c_fr - 0.005, c_fr + 0.005, z_bot + 0.016 + ft, zm - 0.028)
         bx("ExtGlass", "HORT_Glass", xa, xb, c_fr - 0.005, c_fr + 0.005, zm + 0.028, z_spring - 0.046)
     # Semicircular fanlight arch rim + 5 radial spokes + semicircular clear glazing!
-    n_arc = 14
+    n_arc = 18
     for k in range(n_arc):
         a0 = math.pi * k / n_arc
         a1 = math.pi * (k + 1) / n_arc
-        s0_a = sc + (r_arch - 0.03) * math.cos(a0); z0_a = z_spring + (r_arch - 0.03) * math.sin(a0)
-        s1_a = sc + (r_arch - 0.03) * math.cos(a1); z1_a = z_spring + (r_arch - 0.03) * math.sin(a1)
+        s0_a = sc + (r_arch - 0.035) * math.cos(a0); z0_a = z_spring + (r_arch - 0.035) * math.sin(a0)
+        s1_a = sc + (r_arch - 0.035) * math.cos(a1); z1_a = z_spring + (r_arch - 0.035) * math.sin(a1)
         p0 = (s0_a, c_fr, z0_a) if axis == "U" else (c_fr, s0_a, z0_a)
         p1 = (s1_a, c_fr, z1_a) if axis == "U" else (c_fr, s1_a, z1_a)
-        B.rod("ExtTrim", "HORT_DarkBronze", p0, p1, 0.034, 0.034, segs=8)
+        B.rod("ExtTrim", "HORT_DarkBronze", p0, p1, 0.034, 0.034, segs=10)
     for ang_d in (30, 60, 90, 120, 150):
         ar = math.radians(ang_d)
-        s_end = sc + (r_arch - 0.06) * math.cos(ar)
-        z_end = z_spring + (r_arch - 0.06) * math.sin(ar)
+        s_end = sc + (r_arch - 0.065) * math.cos(ar)
+        z_end = z_spring + (r_arch - 0.065) * math.sin(ar)
         p0 = (sc, c_fr, z_spring + 0.04) if axis == "U" else (c_fr, sc, z_spring + 0.04)
         p1 = (s_end, c_fr, z_end) if axis == "U" else (c_fr, s_end, z_end)
-        B.rod("ExtTrim", "HORT_DarkBronze", p0, p1, 0.018, 0.018, segs=6)
+        B.rod("ExtTrim", "HORT_DarkBronze", p0, p1, 0.018, 0.018, segs=8)
     # Semicircular fanlight glass sheet
     fan_pts = []
     for k in range(n_arc + 1):
         ar = math.pi * k / n_arc
-        s_g = sc + (r_arch - 0.06) * math.cos(ar)
-        z_g = z_spring + 0.048 + (r_arch - 0.09) * math.sin(ar)
+        s_g = sc + (r_arch - 0.065) * math.cos(ar)
+        z_g = z_spring + 0.048 + (r_arch - 0.095) * math.sin(ar)
         fan_pts.append(uvz(s_g, c_fr, z_g) if axis == "U" else uvz(c_fr, s_g, z_g))
     B.get("ExtGlass", "HORT_Glass").add_poly(fan_pts)
-    # Smooth 16-segment curved exterior limestone arch voussoir ring + smooth interior white plaster arch reveal ring (ZERO stepped brick!)
-    n_ring = 16
-    ext_ca, ext_cb = (outer_c - 0.048, outer_c - 0.012) if normal_sign < 0 else (outer_c + 0.012, outer_c + 0.048)
-    int_ca, int_cb = (outer_c + 0.190, outer_c + WALL_T + 0.012) if normal_sign < 0 else (outer_c - WALL_T - 0.012, outer_c - 0.190)
-    for k in range(n_ring):
-        a0 = math.pi * k / n_ring
-        a1 = math.pi * (k + 1) / n_ring
-        for grp_r, mat_r, ca_r, cb_r, r_in_r, r_out_r in [
-            ("ExtTrim", "HORT_LimestoneLight", ext_ca, ext_cb, r_arch - 0.02, r_arch + 0.16),
-            ("IntWall", "HORT_Plaster", int_ca, int_cb, r_arch - 0.02, r_arch + 0.24),
-        ]:
-            z_sp_use = z_spring + (0.012 if grp_r == "IntWall" else 0.0)
+    # Smooth 20-segment curved exterior limestone arch voussoir ring + seamless interior white plaster curved arch liner (ZERO raw brick teeth!)
+    n_ring = 20
+    ext_ca, ext_cb = (outer_c - 0.052, outer_c - 0.012) if normal_sign < 0 else (outer_c + 0.012, outer_c + 0.052)
+    int_ca, int_cb = (outer_c + 0.198, outer_c + WALL_T + 0.012) if normal_sign < 0 else (outer_c - WALL_T - 0.012, outer_c - 0.198)
+    for grp_r, mat_r, ca_r, cb_r, r_in_r, r_out_r in [
+        ("ExtTrim", "HORT_LimestoneLight", ext_ca, ext_cb, r_arch - 0.025, r_arch + 0.18),
+        ("IntWall", "HORT_Plaster", int_ca, int_cb, r_arch - 0.045, r_arch + 0.28),
+    ]:
+        z_sp_use = z_spring + (0.010 if grp_r == "IntWall" else 0.0)
+        b_r = B.get(grp_r, mat_r)
+        ring_in_a, ring_in_b = [], []
+        for k in range(n_ring + 1):
+            ang = math.pi * k / n_ring
+            si, zi = sc + r_in_r * math.cos(ang), z_sp_use + r_in_r * math.sin(ang)
+            if axis == "U":
+                ring_in_a.append(uvz(si, ca_r, zi)); ring_in_b.append(uvz(si, cb_r, zi))
+            else:
+                ring_in_a.append(uvz(ca_r, si, zi)); ring_in_b.append(uvz(cb_r, si, zi))
+        # Smoothly shaded inner arch barrel (completely covers stepped masonry!)
+        b_r.add_smooth_ring_strip(ring_in_a, ring_in_b, closed=False, smooth=True)
+        for k in range(n_ring):
+            a0 = math.pi * k / n_ring
+            a1 = math.pi * (k + 1) / n_ring
             p00 = (sc + r_in_r * math.cos(a0), z_sp_use + r_in_r * math.sin(a0))
             p10 = (sc + r_out_r * math.cos(a0), z_sp_use + r_out_r * math.sin(a0))
             p11 = (sc + r_out_r * math.cos(a1), z_sp_use + r_out_r * math.sin(a1))
             p01 = (sc + r_in_r * math.cos(a1), z_sp_use + r_in_r * math.sin(a1))
-            b_r = B.get(grp_r, mat_r)
             if axis == "U":
                 wa = [uvz(s, ca_r, z) for s, z in (p00, p10, p11, p01)]
                 wb = [uvz(s, cb_r, z) for s, z in (p00, p10, p11, p01)]
@@ -719,13 +779,15 @@ def add_arched_stair_window(B, axis, outer_c, normal_sign, sc, w, z_bot, z_sprin
                 wb = [uvz(cb_r, s, z) for s, z in (p00, p10, p11, p01)]
             b_r.add_quad(*wa)
             b_r.add_quad(wb[3], wb[2], wb[1], wb[0])
-            for ei in range(4):
-                ej = (ei + 1) % 4
-                b_r.add_quad(wa[ei], wa[ej], wb[ej], wb[ei])
-    # Interior finished plaster reveal liner on jambs & sill
+            b_r.add_quad(wa[1], wa[2], wb[2], wb[1])  # outer rim
+            if k == 0:
+                b_r.add_quad(wa[0], wa[1], wb[1], wb[0])
+            if k == n_ring - 1:
+                b_r.add_quad(wa[2], wa[3], wb[3], wb[2])
+    # Interior finished plaster reveal liner on jambs & sill (extending cleanly from bronze frame to interior wall!)
     bx("IntWall", "HORT_Plaster", sa + 0.008, sb - 0.008, r0, r1, z_bot + 0.008, z_bot + 0.026)
-    bx("IntWall", "HORT_Plaster", sa + 0.008, sa + 0.026, r0, r1, z_bot + 0.030, z_spring - 0.010)
-    bx("IntWall", "HORT_Plaster", sb - 0.026, sb - 0.008, r0, r1, z_bot + 0.030, z_spring - 0.010)
+    bx("IntWall", "HORT_Plaster", sa + 0.008, sa + 0.026, r0, r1, z_bot + 0.030, z_spring - 0.008)
+    bx("IntWall", "HORT_Plaster", sb - 0.026, sb - 0.008, r0, r1, z_bot + 0.030, z_spring - 0.008)
 
 
 def add_limestone_portal(B, axis, outer_c, normal_sign, sc, ops_list, inscribed_hort=False, balcony=True):
@@ -736,8 +798,8 @@ def add_limestone_portal(B, axis, outer_c, normal_sign, sc, ops_list, inscribed_
     ops_list.append((sa, sb, za, zb))
 
     c_fr = outer_c + 0.16 if normal_sign < 0 else outer_c - 0.16
-    p_out0, p_out1 = (outer_c - 0.16, outer_c - 0.012) if normal_sign < 0 else (outer_c + 0.012, outer_c + 0.16)
-    corn0, corn1 = (outer_c - 0.30, outer_c - 0.012) if normal_sign < 0 else (outer_c + 0.012, outer_c + 0.30)
+    p_out0, p_out1 = (outer_c - 0.16, outer_c - 0.014) if normal_sign < 0 else (outer_c + 0.014, outer_c + 0.16)
+    corn0, corn1 = (outer_c - 0.32, outer_c - 0.024) if normal_sign < 0 else (outer_c + 0.024, outer_c + 0.32)
     r0, r1 = (outer_c + 0.225, outer_c + WALL_T - 0.008) if normal_sign < 0 else (outer_c - WALL_T + 0.008, outer_c - 0.225)
 
     def bx(grp, mt, xa, xb, ca, cb, z_a, z_b):
@@ -889,14 +951,14 @@ def add_facade_bands(B, axis, outer_c, normal_sign, s0, s1, gap_intervals=(), pi
     bx("ExtTrim", "HORT_LimestoneLight", s0, s1, b_a, b_b, 11.06, 11.16)
     bx("ExtTrim", "HORT_VerdigrisCopper", s0, s1, b_a, b_b, 11.58, 11.71)
 
-    # Shallow brick pilasters w/ carved limestone capitals & optional dark-bronze downspout (strictly >=12mm clear!)
+    # Shallow brick pilasters w/ carved limestone capitals & optional dark-bronze downspout (strictly >=10mm clear of frieze band!)
+    cap_a, cap_b = (outer_c - 0.128, outer_c - 0.072) if normal_sign < 0 else (outer_c + 0.072, outer_c + 0.128)
     for ps, has_ds in pilasters:
         bx("ExtWall", "HORT_Brick", ps - 0.24, ps + 0.24, pil_a, pil_b, Z_PLINTH + 0.01, 3.86)
         bx("ExtWall", "HORT_Brick", ps - 0.24, ps + 0.24, pil_a, pil_b, 4.10, 11.024)
-        bx("ExtTrim", "HORT_LimestoneLight", ps - 0.28, ps + 0.28, pil_a - (0.02 if normal_sign < 0 else 0.0),
-           pil_b + (0.0 if normal_sign < 0 else 0.02), 11.040, 11.24)
+        bx("ExtTrim", "HORT_LimestoneLight", ps - 0.28, ps + 0.28, cap_a, cap_b, 11.032, 11.24)
         if has_ds:
-            ds_c = outer_c - 0.150 if normal_sign < 0 else outer_c + 0.150
+            ds_c = outer_c - 0.155 if normal_sign < 0 else outer_c + 0.155
             bx("ExtTrim", "HORT_DarkBronze", ps - 0.045, ps + 0.045, ds_c - 0.045, ds_c + 0.045, 0.08, 11.56)
 
     # Dark recessed rectangular attic frieze vents right below copper frieze!
@@ -976,10 +1038,11 @@ def build_exterior(B):
     # 2. WEST FACADE — HORT DRIVE (U_W = -31.78, V = -21.09 .. +20.05, sv_west_north / sv_west_south!)
     # =========================================================================
     w_ops = []
-    # Grand West Limestone Portal + Soaring 2-Story Arched Staircase Window (V = +2.80!)
+    # Grand West Limestone Portal + Juliet-Balcony Recessed 2-Pane Transom + Soaring 2-Story Arched Staircase Window (V = +2.80!)
     add_limestone_portal(B, "V", U_W, -1, 2.80, w_ops, inscribed_hort=False, balcony=True)
-    # Carved limestone spandrel between Juliet balcony & arched window sill (Z = 5.42 .. 6.28)
-    B.box("ExtTrim", "HORT_LimestoneLight", U_W - 0.06, U_W - 0.010, 1.48, 4.12, 5.42, 6.28)
+    add_portal_transom_window(B, "V", U_W, -1, 2.80, 2.36, 4.94, 5.54, w_ops)
+    # Carved limestone spandrel cleanly above transom & below arched window sill (Z = 5.64 .. 6.26)
+    B.box("ExtTrim", "HORT_LimestoneLight", U_W - 0.06, U_W - 0.014, 1.48, 4.12, 5.64, 6.26)
     add_arched_stair_window(B, "V", U_W, -1, 2.80, 2.46, 6.42, 9.42, w_ops)
     # North of West Portal (3 + 3 + 1 bays) & South of West Portal (1 + 3 + 3 bays, 1938 extension!)
     w_wins_all = [
@@ -1006,9 +1069,10 @@ def build_exterior(B):
     # 3. EAST FACADE — MARSTELLER ST (U_E = +31.86, V = -9.25 .. +19.60, sv_east_north / sv_east_mid!)
     # =========================================================================
     e_ops = []
-    # Grand Symmetric East Limestone Portal + Soaring 2-Story Arched Staircase Window (V = +5.20!)
+    # Grand Symmetric East Limestone Portal + Juliet-Balcony Recessed 2-Pane Transom + Soaring 2-Story Arched Staircase Window (V = +5.20!)
     add_limestone_portal(B, "V", U_E, +1, 5.20, e_ops, inscribed_hort=False, balcony=True)
-    B.box("ExtTrim", "HORT_LimestoneLight", U_E + 0.010, U_E + 0.06, 3.88, 6.52, 5.42, 6.28)
+    add_portal_transom_window(B, "V", U_E, +1, 5.20, 2.36, 4.94, 5.54, e_ops)
+    B.box("ExtTrim", "HORT_LimestoneLight", U_E + 0.014, U_E + 0.06, 3.88, 6.52, 5.64, 6.26)
     add_arched_stair_window(B, "V", U_E, +1, 5.20, 2.46, 6.42, 9.42, e_ops)
     # Symmetric 1 + (1-2-1) bays North AND South of East Portal!
     e_wins = [
@@ -1040,11 +1104,30 @@ def build_exterior(B):
                      gap_intervals=[(-21.60, -20.10)],
                      pilasters=[(-31.18, True), (-14.48, True)],
                      vents=[(-28.15, 1.20), (-17.30, 1.20)])
-    # Sunken concrete loading/egress guardrail at SE corner of West Wing (strictly >=16mm clear of plinth!)
-    B.box("ExtTrim", "HORT_Concrete", -20.00, -14.20, V_WS - 1.65, V_WS - 0.062, 0.000, 0.45)
-    B.box("ExtTrim", "HORT_WroughtIron", -19.95, -14.25, V_WS - 1.62, V_WS - 1.56, 1.28, 1.33)
-    for ru in (-19.90, -18.80, -17.70, -16.60, -15.50, -14.30):
-        B.box("ExtTrim", "HORT_WroughtIron", ru - 0.022, ru + 0.022, V_WS - 1.61, V_WS - 1.57, 0.458, 1.272)
+    # Concrete entry stoop strictly in front of South service door (U = -21.65 .. -20.05)
+    B.box("ExtTrim", "HORT_Concrete", -21.65, -20.05, V_WS - 1.15, V_WS - 0.068, 0.000, 0.18)
+    # Recessed dark-concrete sunken basement egress stairwell pit & 3-sided guardrail strictly clear of door jamb (U = -19.65 .. -14.20!)
+    B.box("ExtTrim", "HORT_Concrete", -19.65, -19.45, V_WS - 1.65, V_WS - 0.068, 0.000, 0.38)  # West curb
+    B.box("ExtTrim", "HORT_Concrete", -14.40, -14.20, V_WS - 1.65, V_WS - 0.068, 0.000, 0.38)  # East curb
+    B.box("ExtTrim", "HORT_Concrete", -19.43, -14.42, V_WS - 1.65, V_WS - 1.45, 0.000, 0.38)   # South curb
+    B.box("ExtTrim", "HORT_DarkConcrete", -19.43, -14.42, V_WS - 1.43, V_WS - 0.072, 0.000, 0.06)  # Dark pit floor
+    # 4 descending dark concrete egress steps + bottom slatted iron drain grate inside stairwell pit
+    for sk in range(4):
+        su0 = -19.42 + sk * 0.44
+        B.box("ExtTrim", "HORT_DarkConcrete", su0, su0 + 0.42, V_WS - 1.41, V_WS - 0.10, 0.068, 0.30 - sk * 0.06)
+    for gk in range(6):
+        gv = V_WS - 1.32 + gk * 0.21
+        B.box("ExtTrim", "HORT_WroughtIron", -17.30, -14.60, gv, gv + 0.07, 0.068, 0.095)
+    # 3-sided wrought-iron safety guardrail atop West, South, and East pit curbs (stopping cleanly at U = -19.55, 0.70m clear of South door!)
+    B.box("ExtTrim", "HORT_WroughtIron", -19.58, -14.27, V_WS - 1.58, V_WS - 1.52, 1.24, 1.29)  # South top rail
+    B.box("ExtTrim", "HORT_WroughtIron", -19.58, -14.27, V_WS - 1.57, V_WS - 1.53, 0.80, 0.84)  # South mid rail
+    for ru in (-19.55, -18.50, -17.45, -16.40, -15.35, -14.30):
+        B.box("ExtTrim", "HORT_WroughtIron", ru - 0.020, ru + 0.020, V_WS - 1.57, V_WS - 1.53, 0.388, 1.232)
+    for su_side in (-19.55, -14.30):
+        B.box("ExtTrim", "HORT_WroughtIron", su_side - 0.022, su_side + 0.022, V_WS - 1.51, V_WS - 0.08, 1.24, 1.29)
+        B.box("ExtTrim", "HORT_WroughtIron", su_side - 0.018, su_side + 0.018, V_WS - 1.51, V_WS - 0.08, 0.80, 0.84)
+        for rv_p in (V_WS - 0.85, V_WS - 0.12):
+            B.box("ExtTrim", "HORT_WroughtIron", su_side - 0.020, su_side + 0.020, rv_p - 0.020, rv_p + 0.020, 0.388, 1.232)
 
     # 4b. South End of East Wing (V_ES = -9.25, U = +13.76 .. +31.86, sv_se_garden_oblique.jpg!)
     es_ops = []
@@ -1068,7 +1151,7 @@ def build_exterior(B):
         for wa, wb in cs_wins:
             add_sash_window(B, "U", V_CS, -1, wa, wb, za, zb, cs_ops)
     add_punched_ext_wall(B, "U", V_CS, U_CW + 0.01, U_NE - 0.01, 0.00, Z_WALL_TOP, -1, cs_ops)
-    add_facade_bands(B, "U", V_CS, -1, U_CW + 0.02, U_NE - 0.02,
+    add_facade_bands(B, "U", V_CS, -1, U_CW + 0.08, U_NE - 0.08,
                      gap_intervals=[(-3.88, 0.88)],
                      vents=[(-8.80, 1.30), (-1.50, 1.20), (5.56, 1.30)])
 
@@ -1083,7 +1166,7 @@ def build_exterior(B):
         for wa, wb in cw_wins_all:
             add_sash_window(B, "V", U_CW, +1, wa, wb, za, zb, cw_ops)
     add_punched_ext_wall(B, "V", U_CW, V_WS, V_CS, 0.00, Z_WALL_TOP, +1, cw_ops, pl_lo=0.44, pl_hi=0.44)
-    add_facade_bands(B, "V", U_CW, +1, V_WS + 0.02, V_CS - 0.02,
+    add_facade_bands(B, "V", U_CW, +1, V_WS + 0.02, V_CS - 0.08,
                      gap_intervals=[(-19.96, -3.84)],
                      vents=[(-15.60, 1.30), (-8.60, 1.30), (-1.20, 1.20)])
     # 1-Story Brick Courtyard Loading/Service Annex hugging U_CW (V = -19.80 .. -4.00, brick starts cleanly above limestone plinth!)
@@ -1104,11 +1187,11 @@ def build_exterior(B):
             add_sash_window(B, "V", U_CE, -1, wa, wb, za, zb, ce_ops)
     add_punched_ext_wall(B, "V", U_CE, V_ES, V_CN, 0.00, Z_WALL_TOP, -1, ce_ops, pl_lo=0.44, pl_hi=0.44)
     add_facade_bands(B, "V", U_CE, -1, V_ES + 0.02, V_CN - 0.02, vents=[(-4.04, 1.30)])
-    # NE Courtyard corner jog walls (V_CN = 1.78 runs cleanly to U_CE - 0.008 sealing the concave NE courtyard corner airtight!)
-    add_punched_ext_wall(B, "U", V_CN, U_NE + 0.01, U_CE - 0.008, 0.00, Z_WALL_TOP, -1, [], pl_lo=0.45, pl_hi=0.02)
-    add_facade_bands(B, "U", V_CN, -1, U_NE + 0.02, U_CE - 0.02)
+    # NE Courtyard corner jog walls (V_CN starts strictly east of U_NE brick thickness so ZERO brick SAT overlap!)
+    add_punched_ext_wall(B, "U", V_CN, U_NE + EXT_T + 0.012, U_CE - 0.012, 0.00, Z_WALL_TOP, -1, [], pl_lo=0.10, pl_hi=0.02)
+    add_facade_bands(B, "U", V_CN, -1, U_NE + 0.08, U_CE - 0.08)
     add_punched_ext_wall(B, "V", U_NE, V_CN, V_CS, 0.00, Z_WALL_TOP, -1, [], pl_lo=0.45, pl_hi=0.45)
-    add_facade_bands(B, "V", U_NE, -1, V_CN + 0.02, V_CS - 0.02)
+    add_facade_bands(B, "V", U_NE, -1, V_CN + 0.08, V_CS - 0.08)
 
     # =========================================================================
     # 5. DEEP OVERHANGING BOXED EAVES & TERRACOTTA CLAY-TILE HIPPED ROOF COMPLEX (esri_z20_aerial_hort.jpg!)
@@ -1294,24 +1377,27 @@ def add_int_wall_v(B, vc, u0, u1, z0, z1, doors=(), thick=0.15):
 
 
 def add_switchback_stairwell(B, u_ext, u_in, v0, v1, dir_u, z_floors):
-    """Monumental 3-story historic terrazzo/oak switchback staircase w/ smooth sloped plaster soffits, grounded mid-landing columns & wrought-iron balustrades!
+    """Monumental 3-story historic terrazzo/oak switchback staircase w/ smooth sloped plaster soffits, under-landing columns & grounded guardrails!
     dir_u = +1 for West stairwell (outer window at u_ext, corridor at u_in > u_ext)
     dir_u = -1 for East stairwell (outer window at u_ext, corridor at u_in < u_ext)
     """
     vm = 0.5 * (v0 + v1)
     u_a, u_b = min(u_ext, u_in), max(u_ext, u_in)
-    # Landing sits against exterior arched-window side (1.50 m deep!), flights run parallel to U!
+    # Landing sits against exterior arched-window side (1.66 m deep!), flights run flush to the L2/L3 floor slab edge u_in!
     if dir_u > 0:
-        u_land0, u_land1 = u_a + 0.04, u_a + 1.56
-        u_flt0, u_flt1 = u_land1 + 0.02, u_b - 0.85
+        u_land0, u_land1 = u_a + 0.04, u_a + 1.70
+        u_flt0, u_flt1 = u_land1 + 0.02, u_b - 0.01
     else:
-        u_land0, u_land1 = u_b - 1.56, u_b - 0.04
-        u_flt0, u_flt1 = u_a + 0.85, u_land0 - 0.02
+        u_land0, u_land1 = u_b - 1.70, u_b - 0.04
+        u_flt0, u_flt1 = u_a + 0.01, u_land0 - 0.02
 
-    # Two continuous full-height structural steel/plaster support columns under mid-landings (strictly >=20mm clear of baseboards!)
-    col_u = u_land1 - 0.10 if dir_u > 0 else u_land0 + 0.10
-    for cv_c in (v0 + 0.22, v1 - 0.22):
-        B.box("IntStair", "HORT_Plaster", col_u - 0.09, col_u + 0.09, cv_c - 0.09, cv_c + 0.09, Z_F1 + 0.016, Z_F3 + 0.02)
+    # Structural plaster columns strictly UNDERNEATH each mid-landing slab (never piercing flights, rails, or L3 arched window!)
+    col_u = u_land1 - 0.14 if dir_u > 0 else u_land0 + 0.14
+    zm1 = 0.5 * (z_floors[0] + z_floors[1])
+    zm2 = 0.5 * (z_floors[1] + z_floors[2])
+    for cv_c in (v0 + 0.24, v1 - 0.24):
+        B.box("IntStair", "HORT_Plaster", col_u - 0.08, col_u + 0.08, cv_c - 0.08, cv_c + 0.08, z_floors[0] + 0.016, zm1 - 0.188)
+        B.box("IntStair", "HORT_Plaster", col_u - 0.08, col_u + 0.08, cv_c - 0.08, cv_c + 0.08, zm1 + 0.008, zm2 - 0.188)
 
     for fl in range(len(z_floors) - 1):
         za, zb = z_floors[fl], z_floors[fl + 1]
@@ -1328,7 +1414,7 @@ def add_switchback_stairwell(B, u_ext, u_in, v0, v1, dir_u, z_floors):
             u_end = (u_flt0 if dir_u > 0 else u_flt1) if go_to_win else (u_flt1 if dir_u > 0 else u_flt0)
             du = (u_end - u_start) / n_st
             dz = (z_hi - z_lo) / n_st
-            # Smooth monolithic sloped white plaster stair waist soffit completely concealing step undersides (ZERO sawtooth & Z_min >= 0.015!)
+            # Smooth monolithic sloped white plaster stair waist soffit completely concealing step undersides (ZERO sawtooth!)
             z_bot_lo = max(0.016, z_lo - 0.01)
             z_bot_hi = z_hi - 0.09
             p_lo0 = (u_start, fv0 + 0.010, z_bot_lo)
@@ -1343,32 +1429,31 @@ def add_switchback_stairwell(B, u_ext, u_in, v0, v1, dir_u, z_floors):
                 zt_top = z_lo + (k + 1) * dz
                 zt_bot = z_lo + k * dz + 0.008
                 B.box("IntStair", "HORT_Terrazzo", ua_s, ub_s, fv0, fv1, zt_bot, zt_top)
-            # Closed sloped oak stringer + oak handrail + wrought-iron balusters on inner open edge!
+            # Sloped oak handrail + wrought-iron balusters & grounded end newel posts on inner open edge!
             rv = fv1 - 0.04 if flt_idx == 0 else fv0 + 0.04
-            B.rod("IntStair", "HORT_Oak", (u_start, rv, z_lo + 0.94), (u_end, rv, z_hi + 0.94), 0.032, 0.032, segs=8)
-            B.rod("IntStair", "HORT_WroughtIron", (u_start, rv, z_lo + 0.10), (u_end, rv, z_hi + 0.10), 0.022, 0.022, segs=8)
+            B.rod("IntStair", "HORT_Oak", (u_start, rv, z_lo + 0.94), (u_end, rv, z_hi + 0.94), 0.032, 0.032, segs=12)
+            B.rod("IntStair", "HORT_WroughtIron", (u_start, rv, z_lo + 0.10), (u_end, rv, z_hi + 0.10), 0.020, 0.020, segs=10)
             for k in range(n_st + 1):
                 frac = k / n_st
                 bu = u_start + frac * (u_end - u_start)
                 bz = z_lo + frac * (z_hi - z_lo)
-                B.cyl("IntStair", "HORT_WroughtIron", bu, rv, bz + 0.08, bz + 0.92, 0.012, segs=6)
-        # Mid-landing open inner guardrail
+                rad = 0.022 if k in (0, n_st) else 0.012
+                B.cyl("IntStair", "HORT_WroughtIron", bu, rv, bz + 0.08, bz + 0.92, rad, segs=10)
+        # Mid-landing inner oak rail bridge connecting Flight 1 top to Flight 2 start (strictly on mid-landing!)
         gv_edge = u_land1 - 0.05 if dir_u > 0 else u_land0 + 0.05
-        B.box("IntStair", "HORT_Oak", gv_edge - 0.03, gv_edge + 0.03, vm - 0.14, vm + 0.14, zm + 0.92, zm + 0.98)
+        B.box("IntStair", "HORT_Oak", gv_edge - 0.03, gv_edge + 0.03, vm - 0.15, vm + 0.15, zm + 0.92, zm + 0.98)
+        for bv_m in (vm - 0.11, vm, vm + 0.11):
+            B.cyl("IntStair", "HORT_WroughtIron", gv_edge, bv_m, zm + 0.014, zm + 0.92, 0.014, segs=10)
 
-    # Code-compliant safety guardrail at L2 & L3 top landings protecting the stairwell drop-off!
-    u_guard = u_flt1 + 0.04 if dir_u > 0 else u_flt0 - 0.04
+    # Code-compliant safety guardrail seated solidly ON the L2 & L3 floor slab edge (ZERO floating bar across arched window!)
+    u_guard = u_in + 0.06 if dir_u > 0 else u_in - 0.06
     for zl in (Z_F2, Z_F3):
-        # Protect the South flight drop-off edge (strictly >=25mm clear of stairwell wall!)
-        B.box("IntStair", "HORT_Oak", u_guard - 0.035, u_guard + 0.035, v0 + 0.11, vm + 0.08, zl + 0.95, zl + 1.01)
-        B.box("IntStair", "HORT_WroughtIron", u_guard - 0.025, u_guard + 0.025, v0 + 0.11, vm + 0.08, zl + 0.02, zl + 0.06)
+        B.box("IntStair", "HORT_Oak", u_guard - 0.035, u_guard + 0.035, v0 + 0.11, vm + 0.06, zl + 0.95, zl + 1.01)
+        B.box("IntStair", "HORT_WroughtIron", u_guard - 0.024, u_guard + 0.024, v0 + 0.11, vm + 0.06, zl + 0.016, zl + 0.056)
         for k in range(14):
-            bv = v0 + 0.14 + k * ((vm - v0 - 0.10) / 13.0)
-            B.cyl("IntStair", "HORT_WroughtIron", u_guard, bv, zl + 0.06, zl + 0.94, 0.012, segs=6)
-        # On L3, also protect the full stairwell opening along the North flight!
-        if zl == Z_F3:
-            B.box("IntStair", "HORT_Oak", u_a + 0.06, u_guard + 0.035 if dir_u > 0 else u_b - 0.06,
-                  vm - 0.03, vm + 0.03, zl + 0.95, zl + 1.01)
+            bv = v0 + 0.14 + k * ((vm + 0.03 - (v0 + 0.14)) / 13.0)
+            rad = 0.024 if k in (0, 13) else 0.012
+            B.cyl("IntStair", "HORT_WroughtIron", u_guard, bv, zl + 0.056, zl + 0.946, rad, segs=10)
 
 
 def add_ceiling_fixture(B, cu, cv, z_ceil, style="globe"):
@@ -1411,10 +1496,11 @@ def add_chair(B, cu, cv, zf, yaw_deg=0.0, wood="HORT_Oak", pad="HORT_FabricGreen
 
 
 def add_potted_plant(B, cu, cv, zf, scale=1.0):
-    """Lush multi-tiered organic botanical potted plant in deep terracotta pot w/ 12 gracefully curving fronds."""
-    B.cyl("IntFurn", "HORT_TerracottaPot", cu, cv, zf + 0.014, zf + 0.40 * scale, 0.19 * scale, segs=16)
-    B.cyl("IntFurn", "HORT_TerracottaPot", cu, cv, zf + 0.36 * scale, zf + 0.44 * scale, 0.225 * scale, segs=16)
-    B.cyl("IntFurn", "HORT_Soil", cu, cv, zf + 0.39 * scale, zf + 0.425 * scale, 0.185 * scale, segs=12)
+    """Lush multi-tiered organic botanical potted plant in smooth flared 24-segment terracotta pot w/ 12 gracefully curving fronds."""
+    # Flared smooth terracotta pot body + rolled collar rim + soil disk (24 smooth segments!)
+    B.rod("IntFurn", "HORT_TerracottaPot", (cu, cv, zf + 0.014), (cu, cv, zf + 0.36 * scale), 0.145 * scale, 0.205 * scale, segs=24)
+    B.cyl("IntFurn", "HORT_TerracottaPot", cu, cv, zf + 0.362 * scale, zf + 0.44 * scale, 0.228 * scale, segs=24)
+    B.cyl("IntFurn", "HORT_Soil", cu, cv, zf + 0.44 * scale - 0.022, zf + 0.44 * scale - 0.010, 0.195 * scale, segs=18)
     # 5 upright inner fronds + 7 gracefully arching outer fronds (3-segment organic curves!)
     for tier, n_f, r1, h1, r2, h2, r3, h3 in [
         (0, 5, 0.08, 0.68, 0.18, 0.92, 0.28, 0.84),
@@ -1427,9 +1513,76 @@ def add_potted_plant(B, cu, cv, zf, scale=1.0):
             p1 = (cu + ca * r1 * scale, cv + sa * r1 * scale, zf + h1 * scale)
             p2 = (cu + ca * r2 * scale, cv + sa * r2 * scale, zf + h2 * scale)
             p3 = (cu + ca * r3 * scale, cv + sa * r3 * scale, zf + h3 * scale)
-            B.rod("IntFurn", "HORT_Foliage", p0, p1, 0.012 * scale, 0.042 * scale, segs=6)
-            B.rod("IntFurn", "HORT_Foliage", p1, p2, 0.042 * scale, 0.048 * scale, segs=6)
-            B.rod("IntFurn", "HORT_Foliage", p2, p3, 0.048 * scale, 0.008 * scale, segs=6)
+            B.rod("IntFurn", "HORT_Foliage", p0, p1, 0.012 * scale, 0.042 * scale, segs=8)
+            B.rod("IntFurn", "HORT_Foliage", p1, p2, 0.042 * scale, 0.048 * scale, segs=8)
+            B.rod("IntFurn", "HORT_Foliage", p2, p3, 0.048 * scale, 0.008 * scale, segs=8)
+
+
+def add_curved_bankers_lamp(B, cu, cv, z_base, yaw_deg=0.0):
+    """Authentic 1926 academic brass desk/library banker's lamp w/ smooth 12-segment arched emerald glass shade."""
+    a = math.radians(yaw_deg); ca, sa = math.cos(a), math.sin(a)
+    def pt(lu, lv, lz):
+        return uvz(cu + ca * lu - sa * lv, cv + sa * lu + ca * lv, z_base + lz)
+    B.cyl("IntFurn", "HORT_Brass", cu, cv, z_base + 0.008, z_base + 0.032, 0.078, segs=20)
+    B.cyl("IntFurn", "HORT_Brass", cu, cv, z_base + 0.032, z_base + 0.050, 0.050, segs=18)
+    B.cyl("IntFurn", "HORT_Brass", cu, cv, z_base + 0.050, z_base + 0.305, 0.012, segs=12)
+    # Smooth semi-cylindrical arched emerald glass shade (axis along local U, length 0.26m, radius 0.068m!)
+    n_arc = 12
+    hl, rad = 0.13, 0.068
+    z_ax = 0.295
+    ring_l, ring_r = [], []
+    for k in range(n_arc + 1):
+        ang = math.pi * k / n_arc
+        lv = rad * math.cos(ang)
+        lz = z_ax + rad * math.sin(ang)
+        ring_l.append(pt(-hl, lv, lz))
+        ring_r.append(pt(hl, lv, lz))
+    b_sh = B.get("IntFurn", "HORT_LampShadeGreen")
+    b_sh.add_smooth_ring_strip(ring_l, ring_r, closed=False, smooth=True)
+    # Close flat semicircular shade end-caps
+    b_sh.add_poly(list(reversed(ring_l)), smooth=False)
+    b_sh.add_poly(ring_r, smooth=False)
+
+
+def add_lab_flask(B, cu, cv, z_base, scale=1.0):
+    """Smooth translucent glass Erlenmeyer flask & collar rim for plant-science lab benches."""
+    # Conical glass body + cylindrical neck + flared lip (20 smooth segments!)
+    B.rod("IntGlass", "HORT_Glass", (cu, cv, z_base + 0.008), (cu, cv, z_base + 0.14 * scale), 0.068 * scale, 0.022 * scale, segs=20)
+    B.cyl("IntGlass", "HORT_Glass", cu, cv, z_base + 0.142 * scale, z_base + 0.22 * scale, 0.022 * scale, segs=18)
+    B.cyl("IntGlass", "HORT_Glass", cu, cv, z_base + 0.222 * scale, z_base + 0.236 * scale, 0.028 * scale, segs=18)
+    # Subtle botanical culture liquid disk at bottom of flask
+    B.rod("IntFurn", "HORT_Foliage", (cu, cv, z_base + 0.016), (cu, cv, z_base + 0.058 * scale), 0.056 * scale, 0.044 * scale, segs=18)
+
+
+def add_herbarium_cabinet_bank(B, cu, v0, v1, zf, height=2.22):
+    """Double-sided articulated historic Purdue Herbarium specimen cabinet bank (West & East paneled doors, chrome latches, brass label frames & archival boxes!)."""
+    # Central dark-steel spine + plinth base + overhanging crown cap
+    B.box("IntFurn", "HORT_DarkWood", cu - 0.44, cu + 0.44, v0 + 0.02, v1 - 0.02, zf + 0.016, zf + 0.10)
+    B.box("IntFurn", "HORT_HerbariumSteel", cu - 0.42, cu + 0.42, v0, v1, zf + 0.108, zf + height)
+    B.box("IntFurn", "HORT_Walnut", cu - 0.46, cu + 0.46, v0 - 0.03, v1 + 0.03, zf + height + 0.008, zf + height + 0.065)
+    # 4 articulated specimen bays along V x 2 stacked tiers high on BOTH West (-U) and East (+U) faces!
+    n_bays = 4
+    bay_len = (v1 - v0 - 0.16) / n_bays
+    for kb in range(n_bays):
+        va = v0 + 0.08 + kb * bay_len + 0.025
+        vb = v0 + 0.08 + (kb + 1) * bay_len - 0.025
+        vm_b = 0.5 * (va + vb)
+        for z_lo, z_hi in ((0.15, 1.12), (1.18, height - 0.05)):
+            for sgn in (-1, 1):
+                da = cu - 0.448 if sgn < 0 else cu + 0.428
+                db = cu - 0.428 if sgn < 0 else cu + 0.448
+                # Left & right paired cabinet doors per specimen bay
+                B.box("IntFurn", "HORT_Walnut", da, db, va, vm_b - 0.012, zf + z_lo, zf + z_hi)
+                B.box("IntFurn", "HORT_Walnut", da, db, vm_b + 0.012, vb, zf + z_lo, zf + z_hi)
+                # Brushed stainless vertical latch handle & brass taxonomy card frame!
+                hu = da - 0.016 if sgn < 0 else db + 0.016
+                B.rod("IntFurn", "HORT_Stainless", (hu, vm_b - 0.04, zf + z_lo + 0.34), (hu, vm_b - 0.04, zf + z_lo + 0.62), 0.009, 0.009, segs=8)
+                B.rod("IntFurn", "HORT_Stainless", (hu, vm_b + 0.04, zf + z_lo + 0.34), (hu, vm_b + 0.04, zf + z_lo + 0.62), 0.009, 0.009, segs=8)
+                la0, la1 = (da - 0.014, da - 0.006) if sgn < 0 else (db + 0.006, db + 0.014)
+                B.box("IntFurn", "HORT_Brass", la0, la1, vm_b - 0.16, vm_b - 0.04, zf + z_hi - 0.22, zf + z_hi - 0.12)
+                B.box("IntFurn", "HORT_Brass", la0, la1, vm_b + 0.04, vm_b + 0.16, zf + z_hi - 0.22, zf + z_hi - 0.12)
+        # Archival linen herbarium specimen boxes stacked neatly atop cabinet bank!
+        B.box("IntFurn", "HORT_BookTan", cu - 0.34, cu + 0.34, va + 0.06, vb - 0.06, zf + height + 0.074, zf + height + 0.30)
 
 
 def add_bookcase(B, cu, cv, zf, length=2.40, height=2.15, yaw_deg=0.0, wood="HORT_Walnut"):
@@ -1438,22 +1591,30 @@ def add_bookcase(B, cu, cv, zf, length=2.40, height=2.15, yaw_deg=0.0, wood="HOR
         pts = [(cu + ca * x - sa * y, cv + sa * x + ca * y) for x, y in ((lu0, lv0), (lu1, lv0), (lu1, lv1), (lu0, lv1))]
         B.prism("IntFurn", mt, pts, zf + lz0, zf + lz1)
     hl = 0.5 * length
-    # Solid back panel + side stiles + top + 5 shelves + colorful academic book rows!
+    # Solid back panel + side stiles + top crown + 5 shelves + slender varied archival academic volumes!
     box_rot(-hl, hl, -0.18, -0.14, 0.016, height, wood)
     box_rot(-hl, -hl + 0.04, -0.135, 0.18, 0.016, height, wood)
     box_rot(hl - 0.04, hl, -0.135, 0.18, 0.016, height, wood)
-    box_rot(-hl - 0.02, hl + 0.02, -0.18, 0.20, height + 0.004, height + 0.05, wood)
+    box_rot(-hl - 0.02, hl + 0.02, -0.18, 0.20, height + 0.008, height + 0.055, wood)
     b_mats = ("HORT_BookBlue", "HORT_BookBurgundy", "HORT_BookOlive", "HORT_BookTan")
     for idx_s, sz in enumerate((0.06, 0.46, 0.86, 1.26, 1.66)):
         box_rot(-hl + 0.045, hl - 0.045, -0.132, 0.17, sz, sz + 0.032, wood)
-        # Stocked row of books strictly inside shelf
-        n_bk = max(6, int(length * 4.5))
-        bw = (length - 0.16) / n_bk
-        for kb in range(n_bk):
-            ba = -hl + 0.08 + kb * bw + 0.006
-            bb = ba + bw - 0.014
-            bh = 0.24 + 0.07 * ((kb * 5 + idx_s * 3) % 4) / 3.0
-            box_rot(ba, bb, -0.11, 0.12, sz + 0.038, sz + 0.038 + bh, b_mats[(kb + idx_s) % 4])
+        # Slender varied archival book spines (0.040-0.058 m wide) with natural height & depth variation!
+        cur_x = -hl + 0.075
+        kb = 0
+        while cur_x < hl - 0.12:
+            if (kb + idx_s * 5) % 11 == 9:
+                cur_x += 0.065  # occasional natural shelf gap
+                kb += 1
+                continue
+            bw = 0.036 + 0.022 * ((kb * 7 + idx_s * 3) % 4) / 3.0
+            if cur_x + bw > hl - 0.075:
+                break
+            bh = 0.22 + 0.10 * ((kb * 5 + idx_s * 3) % 5) / 4.0
+            bd = 0.085 + 0.045 * ((kb * 3 + idx_s) % 3) / 2.0
+            box_rot(cur_x + 0.004, cur_x + bw - 0.004, -0.11, -0.11 + bd + 0.10, sz + 0.038, sz + 0.038 + bh, b_mats[(kb * 3 + idx_s) % 4])
+            cur_x += bw
+            kb += 1
 
 
 def add_office_desk(B, cu, cv, zf, yaw_deg=0.0):
@@ -1465,16 +1626,13 @@ def add_office_desk(B, cu, cv, zf, yaw_deg=0.0):
     box_rot(-0.74, -0.32, -0.34, 0.34, 0.016, 0.712, "HORT_Oak")
     box_rot(0.68, 0.74, -0.34, 0.34, 0.016, 0.712, "HORT_Oak")
     box_rot(-0.31, 0.67, 0.28, 0.34, 0.16, 0.712, "HORT_Oak")
-    # Monitor + keyboard + emerald banker's lamp (screen strictly 10mm proud of bezel!)
+    # Monitor + keyboard + smooth arched emerald banker's lamp (screen strictly 10mm proud of bezel!)
     box_rot(-0.28, 0.28, 0.08, 0.12, 0.84, 1.18, "HORT_Charcoal")
     box_rot(-0.25, 0.25, 0.060, 0.069, 0.87, 1.15, "HORT_MonitorScreen")
     box_rot(-0.04, 0.04, 0.08, 0.14, 0.768, 0.835, "HORT_Charcoal")
     box_rot(-0.22, 0.22, -0.16, -0.02, 0.768, 0.786, "HORT_Charcoal")
-    # Banker's lamp on right
     lx, ly = cu + ca * 0.54 - sa * 0.16, cv + sa * 0.54 + ca * 0.16
-    B.cyl("IntFurn", "HORT_Brass", lx, ly, zf + 0.768, zf + 0.795, 0.075, segs=10)
-    B.cyl("IntFurn", "HORT_Brass", lx, ly, zf + 0.795, zf + 1.06, 0.012, segs=8)
-    box_rot(0.42, 0.66, 0.08, 0.24, 1.04, 1.12, "HORT_LampShadeGreen")
+    add_curved_bankers_lamp(B, lx, ly, zf + 0.76, yaw_deg=yaw_deg)
     # Desk chair
     add_chair(B, cu + sa * 0.62, cv - ca * 0.62, zf, yaw_deg=yaw_deg)
 
@@ -1499,11 +1657,12 @@ def add_drafting_table(B, cu, cv, zf, yaw_deg=0.0):
         pt(-0.58, -0.30, 0.842), pt(0.58, -0.30, 0.842), pt(0.58, 0.30, 0.978), pt(-0.58, 0.30, 0.978)
     ], thick=0.008)
     B.rod("IntFurn", "HORT_Stainless", pt(-0.72, -0.08, 0.88), pt(0.72, -0.08, 0.88), 0.014, 0.014, segs=6)
-    # Drafting stool
+    # Smooth 24-segment drafting stool w/ chrome footrest ring
     sx, sy = cu + sa * 0.62, cv - ca * 0.62
-    B.cyl("IntFurn", "HORT_Charcoal", sx, sy, zf + 0.016, zf + 0.60, 0.026, segs=8)
-    B.cyl("IntFurn", "HORT_Charcoal", sx, sy, zf + 0.016, zf + 0.048, 0.22, segs=12)
-    B.cyl("IntFurn", "HORT_Oak", sx, sy, zf + 0.608, zf + 0.65, 0.17, segs=14)
+    B.cyl("IntFurn", "HORT_Charcoal", sx, sy, zf + 0.016, zf + 0.60, 0.024, segs=16)
+    B.cyl("IntFurn", "HORT_Charcoal", sx, sy, zf + 0.016, zf + 0.048, 0.22, segs=24)
+    B.cyl("IntFurn", "HORT_Stainless", sx, sy, zf + 0.22, zf + 0.236, 0.17, segs=24)
+    B.cyl("IntFurn", "HORT_Oak", sx, sy, zf + 0.608, zf + 0.652, 0.175, segs=24)
 
 
 def add_lab_bench(B, cu, cv, zf, length=4.60, width=1.40, with_sink=True):
@@ -1551,69 +1710,106 @@ def add_lab_bench(B, cu, cv, zf, length=4.60, width=1.40, with_sink=True):
         B.box("IntFurn", "HORT_Charcoal", mu - 0.10, mu + 0.10, cv - 0.44, cv - 0.26, zf + 0.928, zf + 0.96)
         B.rod("IntFurn", "HORT_Porcelain", (mu, cv - 0.30, zf + 0.96), (mu, cv - 0.36, zf + 1.24), 0.022, 0.020, segs=8)
         B.rod("IntFurn", "HORT_Charcoal", (mu, cv - 0.36, zf + 1.24), (mu, cv - 0.46, zf + 1.32), 0.015, 0.014, segs=8)
-    # Potted horticultural test specimens on bench
-    for pu in (cu - hl + 1.65, cu - 0.30):
-        B.cyl("IntFurn", "HORT_TerracottaPot", pu, cv + 0.38, zf + 0.928, zf + 1.08, 0.075, segs=10)
-        B.cyl("IntFurn", "HORT_Foliage", pu, cv + 0.38, zf + 1.09, zf + 1.28, 0.11, segs=8)
-    # Lab stools flanking both sides
+    # Miniature organic botanical test specimen + smooth translucent glass Erlenmeyer flasks on lab bench!
+    add_potted_plant(B, cu - hl + 1.65, cv + 0.36, zf + 0.92, scale=0.38)
+    add_lab_flask(B, cu - 0.32, cv + 0.34, zf + 0.92, scale=1.00)
+    add_lab_flask(B, cu - 0.12, cv + 0.42, zf + 0.92, scale=0.72)
+    # Smooth 24-segment lab stools flanking both sides
     for su in (cu - 1.45, cu - 0.35, cu + 0.75):
         for sgn in (-1, 1):
             sv = cv + sgn * (hw + 0.36)
-            B.cyl("IntFurn", "HORT_Charcoal", su, sv, zf + 0.014, zf + 0.58, 0.022, segs=8)
-            B.cyl("IntFurn", "HORT_Charcoal", su, sv, zf + 0.014, zf + 0.044, 0.19, segs=10)
-            B.cyl("IntFurn", "HORT_Oak", su, sv, zf + 0.588, zf + 0.625, 0.16, segs=12)
+            B.cyl("IntFurn", "HORT_Charcoal", su, sv, zf + 0.014, zf + 0.58, 0.022, segs=16)
+            B.cyl("IntFurn", "HORT_Charcoal", su, sv, zf + 0.014, zf + 0.044, 0.19, segs=24)
+            B.cyl("IntFurn", "HORT_Stainless", su, sv, zf + 0.21, zf + 0.226, 0.15, segs=24)
+            B.cyl("IntFurn", "HORT_Oak", su, sv, zf + 0.588, zf + 0.628, 0.165, segs=24)
 
 
-def add_restroom_suite(B, u0, u1, v0, v1, zf, zc, wall_side="north"):
-    """Tiled ADA Restroom w/ white subway wainscot strictly below exterior sills (Z<=0.90), 3D hollow porcelain sinks, goosenecks, mirror & commercial stalls!"""
-    # Floor ceramic tile overlay (strictly above structural slab!)
-    B.box("IntFloor", "HORT_RestroomTile", u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, zf + 0.006, zf + 0.014)
-    # Subway tile wainscot along solid interior wet wall (strictly >=10mm above floor tile overlay!)
-    if wall_side == "north":
-        B.box("IntTrim", "HORT_SubwayTile", u0 + 0.04, u1 - 0.04, v1 - 0.04, v1 - 0.016, zf + 0.025, zf + 1.48)
-        # Double oak & granite vanity w/ 2 true 3D hollow recessed white porcelain sink basins!
-        vu0, vu1 = u0 + 0.45, u0 + 3.05
-        vv0, vv1 = v1 - 0.64, v1 - 0.05
-        B.box("IntFurn", "HORT_DarkWood", vu0 + 0.04, vu1 - 0.04, vv0 + 0.08, vv1, zf + 0.025, zf + 0.12)
-        B.box("IntFurn", "HORT_Oak", vu0, vu1, vv0, vv1, zf + 0.128, zf + 0.68)
-        B.box("IntFurn", "HORT_Oak", vu0, vu0 + 0.04, vv0, vv1, zf + 0.688, zf + 0.84)
-        B.box("IntFurn", "HORT_Oak", vu1 - 0.04, vu1, vv0, vv1, zf + 0.688, zf + 0.84)
-        B.box("IntFurn", "HORT_Oak", vu0 + 0.045, vu1 - 0.045, vv0, vv0 + 0.04, zf + 0.688, zf + 0.84)
-        # Articulated paneled oak vanity doors + stainless pulls!
-        for kv in range(4):
-            va = vu0 + 0.06 + kv * ((vu1 - vu0 - 0.12) / 4.0) + 0.012
-            vb = vu0 + 0.06 + (kv + 1) * ((vu1 - vu0 - 0.12) / 4.0) - 0.012
-            B.box("IntFurn", "HORT_Walnut", va, vb, vv0 - 0.022, vv0 - 0.010, zf + 0.16, zf + 0.66)
-            pu_v = vb - 0.05 if kv % 2 == 0 else va + 0.05
-            B.rod("IntFurn", "HORT_Stainless", (pu_v, vv0 - 0.036, zf + 0.50), (pu_v, vv0 - 0.036, zf + 0.62), 0.008, 0.008, segs=6)
-        # Punched granite vanity top around 2 recessed porcelain basins
-        s1_c, s2_c = vu0 + 0.68, vu1 - 0.68
-        B.box("IntFurn", "HORT_Granite", vu0 - 0.02, s1_c - 0.25, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
-        B.box("IntFurn", "HORT_Granite", s1_c + 0.25, s2_c - 0.25, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
-        B.box("IntFurn", "HORT_Granite", s2_c + 0.25, vu1 + 0.02, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
-        for sc_u in (s1_c, s2_c):
-            B.box("IntFurn", "HORT_Granite", sc_u - 0.24, sc_u + 0.24, vv0 - 0.02, vv0 + 0.10, zf + 0.848, zf + 0.89)
-            B.box("IntFurn", "HORT_Granite", sc_u - 0.24, sc_u + 0.24, vv1 - 0.14, vv1, zf + 0.848, zf + 0.89)
-            B.box("IntFurn", "HORT_Porcelain", sc_u - 0.22, sc_u + 0.22, vv0 + 0.11, vv1 - 0.15, zf + 0.70, zf + 0.72)
-            B.box("IntFurn", "HORT_Porcelain", sc_u - 0.22, sc_u - 0.19, vv0 + 0.11, vv1 - 0.15, zf + 0.726, zf + 0.88)
-            B.box("IntFurn", "HORT_Porcelain", sc_u + 0.19, sc_u + 0.22, vv0 + 0.11, vv1 - 0.15, zf + 0.726, zf + 0.88)
-            B.cyl("IntFurn", "HORT_Stainless", sc_u, vv1 - 0.08, zf + 0.898, zf + 1.12, 0.014, segs=10)
-            B.rod("IntFurn", "HORT_Stainless", (sc_u, vv1 - 0.08, zf + 1.12), (sc_u, vv1 - 0.22, zf + 1.06), 0.010, 0.009, segs=8)
-        # Framed glossy mirror above vanity (strictly 11mm proud of stainless backing!)
-        B.box("IntFurn", "HORT_Stainless", vu0 + 0.08, vu1 - 0.08, v1 - 0.075, v1 - 0.050, zf + 1.18, zf + 2.18)
-        B.box("IntFurn", "HORT_Mirror", vu0 + 0.12, vu1 - 0.12, v1 - 0.092, v1 - 0.086, zf + 1.22, zf + 2.14)
-        # 2 Commercial Toilet Stalls along South interior wall (v0 + 0.06 .. v0 + 1.55)
-        for idx_t in range(2):
-            tu0 = u0 + 0.30 + idx_t * 1.22
-            tu1 = tu0 + 1.16
-            B.box("IntFurn", "HORT_StallSlate", tu0, tu0 + 0.036, v0 + 0.08, v0 + 1.48, zf + 0.28, zf + 1.98)
-            B.box("IntFurn", "HORT_StallSlate", tu0 + 0.04, tu1 - 0.04, v0 + 1.44, v0 + 1.48, zf + 0.28, zf + 1.98)
-            B.box("IntFurn", "HORT_StallSlate", tu1 - 0.036, tu1, v0 + 0.08, v0 + 1.48, zf + 0.28, zf + 1.98)
-            # Porcelain toilet bowl + tank
-            tc_u = 0.5 * (tu0 + tu1)
-            B.box("IntFurn", "HORT_Porcelain", tc_u - 0.20, tc_u + 0.20, v0 + 0.10, v0 + 0.30, zf + 0.42, zf + 0.84)
-            B.cyl("IntFurn", "HORT_Porcelain", tc_u, v0 + 0.48, zf + 0.02, zf + 0.42, 0.18, segs=12)
-        B.box("IntFurn", "HORT_Stainless", u0 + 0.30, u0 + 2.68, v0 + 1.43, v0 + 1.49, zf + 1.99, zf + 2.04)
+def add_restroom_suite(B, u0, u1, v0, v1, zf, zc, ext_walls=(), door_gap=None, stall_u0=None):
+    """Tiled ADA Restroom w/ 4-wall subway wainscot (strictly below exterior sills), grounded floor-pilaster stalls, 3D porcelain sinks, dispensers & waste bin!"""
+    # Floor ceramic tile overlay (strictly >=8mm above structural slab!)
+    B.box("IntFloor", "HORT_RestroomTile", u0 + 0.02, u1 - 0.02, v0 + 0.02, v1 - 0.02, zf + 0.008, zf + 0.016)
+    # Continuous white subway-tile wainscot wrapping ALL 4 walls (split cleanly around doorway & strictly below exterior sills!)
+    zt_lo = zf + 0.024
+    zt_int = zf + 1.48
+    zt_ext = zf + 0.88
+    # North wall (v1)
+    B.box("IntTrim", "HORT_SubwayTile", u0 + 0.036, u1 - 0.036, v1 - 0.030, v1 - 0.008, zt_lo, zt_ext if "north" in ext_walls else zt_int)
+    # South wall (v0)
+    B.box("IntTrim", "HORT_SubwayTile", u0 + 0.036, u1 - 0.036, v0 + 0.008, v0 + 0.030, zt_lo, zt_ext if "south" in ext_walls else zt_int)
+    # West wall (u0)
+    B.box("IntTrim", "HORT_SubwayTile", u0 + 0.008, u0 + 0.030, v0 + 0.036, v1 - 0.036, zt_lo, zt_ext if "west" in ext_walls else zt_int)
+    # East wall (u1) — split around door_gap if doorway is on East wall!
+    zt_e = zt_ext if "east" in ext_walls else zt_int
+    if door_gap and door_gap[0] == "east":
+        _, dg0, dg1 = door_gap
+        if dg0 > v0 + 0.10:
+            B.box("IntTrim", "HORT_SubwayTile", u1 - 0.030, u1 - 0.008, v0 + 0.036, dg0, zt_lo, zt_e)
+        if v1 - 0.10 > dg1:
+            B.box("IntTrim", "HORT_SubwayTile", u1 - 0.030, u1 - 0.008, dg1, v1 - 0.036, zt_lo, zt_e)
+    else:
+        B.box("IntTrim", "HORT_SubwayTile", u1 - 0.030, u1 - 0.008, v0 + 0.036, v1 - 0.036, zt_lo, zt_e)
+
+    # Double oak & granite vanity along North wall (strictly clear of West window & East door!)
+    st_u0 = stall_u0 if stall_u0 is not None else (u0 + 0.45)
+    vu0, vu1 = st_u0, st_u0 + 2.60
+    vv0, vv1 = v1 - 0.64, v1 - 0.042
+    B.box("IntFurn", "HORT_DarkWood", vu0 + 0.04, vu1 - 0.04, vv0 + 0.08, vv1, zf + 0.022, zf + 0.12)
+    B.box("IntFurn", "HORT_Oak", vu0, vu1, vv0, vv1, zf + 0.128, zf + 0.68)
+    B.box("IntFurn", "HORT_Oak", vu0, vu0 + 0.04, vv0, vv1, zf + 0.688, zf + 0.84)
+    B.box("IntFurn", "HORT_Oak", vu1 - 0.04, vu1, vv0, vv1, zf + 0.688, zf + 0.84)
+    B.box("IntFurn", "HORT_Oak", vu0 + 0.045, vu1 - 0.045, vv0, vv0 + 0.04, zf + 0.688, zf + 0.84)
+    # Articulated paneled oak vanity doors + stainless pulls!
+    for kv in range(4):
+        va = vu0 + 0.06 + kv * ((vu1 - vu0 - 0.12) / 4.0) + 0.012
+        vb = vu0 + 0.06 + (kv + 1) * ((vu1 - vu0 - 0.12) / 4.0) - 0.012
+        B.box("IntFurn", "HORT_Walnut", va, vb, vv0 - 0.022, vv0 - 0.010, zf + 0.16, zf + 0.66)
+        pu_v = vb - 0.05 if kv % 2 == 0 else va + 0.05
+        B.rod("IntFurn", "HORT_Stainless", (pu_v, vv0 - 0.036, zf + 0.50), (pu_v, vv0 - 0.036, zf + 0.62), 0.008, 0.008, segs=8)
+    # Punched granite vanity top around 2 recessed porcelain basins + chrome soap dispensers!
+    s1_c, s2_c = vu0 + 0.68, vu1 - 0.68
+    B.box("IntFurn", "HORT_Granite", vu0 - 0.02, s1_c - 0.25, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
+    B.box("IntFurn", "HORT_Granite", s1_c + 0.25, s2_c - 0.25, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
+    B.box("IntFurn", "HORT_Granite", s2_c + 0.25, vu1 + 0.02, vv0 - 0.02, vv1, zf + 0.848, zf + 0.89)
+    for sc_u in (s1_c, s2_c):
+        B.box("IntFurn", "HORT_Granite", sc_u - 0.24, sc_u + 0.24, vv0 - 0.02, vv0 + 0.10, zf + 0.848, zf + 0.89)
+        B.box("IntFurn", "HORT_Granite", sc_u - 0.24, sc_u + 0.24, vv1 - 0.14, vv1, zf + 0.848, zf + 0.89)
+        B.box("IntFurn", "HORT_Porcelain", sc_u - 0.22, sc_u + 0.22, vv0 + 0.11, vv1 - 0.15, zf + 0.70, zf + 0.72)
+        B.box("IntFurn", "HORT_Porcelain", sc_u - 0.22, sc_u - 0.19, vv0 + 0.11, vv1 - 0.15, zf + 0.726, zf + 0.88)
+        B.box("IntFurn", "HORT_Porcelain", sc_u + 0.19, sc_u + 0.22, vv0 + 0.11, vv1 - 0.15, zf + 0.726, zf + 0.88)
+        B.cyl("IntFurn", "HORT_Stainless", sc_u, vv1 - 0.08, zf + 0.898, zf + 1.12, 0.014, segs=12)
+        B.rod("IntFurn", "HORT_Stainless", (sc_u, vv1 - 0.08, zf + 1.12), (sc_u, vv1 - 0.22, zf + 1.06), 0.010, 0.009, segs=10)
+        # Countertop chrome soap pump
+        B.cyl("IntFurn", "HORT_Stainless", sc_u + 0.28, vv1 - 0.09, zf + 0.898, zf + 0.99, 0.018, segs=12)
+    # Framed glossy mirror above vanity (strictly 11mm proud of stainless backing!)
+    B.box("IntFurn", "HORT_Stainless", vu0 + 0.08, vu1 - 0.08, v1 - 0.068, v1 - 0.044, zf + 1.18, zf + 2.18)
+    B.box("IntFurn", "HORT_Mirror", vu0 + 0.12, vu1 - 0.12, v1 - 0.086, v1 - 0.079, zf + 1.22, zf + 2.14)
+    # Wall-mounted stainless paper-towel dispenser & floor-mounted stainless waste bin right beside vanity!
+    B.box("IntFurn", "HORT_Stainless", vu1 + 0.24, vu1 + 0.56, v1 - 0.18, v1 - 0.042, zf + 1.26, zf + 1.70)
+    B.box("IntFurn", "HORT_Stainless", vu1 + 0.22, vu1 + 0.58, v1 - 0.36, v1 - 0.06, zf + 0.022, zf + 0.68)
+    B.box("IntFurn", "HORT_Charcoal", vu1 + 0.26, vu1 + 0.54, v1 - 0.32, v1 - 0.10, zf + 0.688, zf + 0.71)
+
+    # 2 Grounded Commercial Toilet Stalls along South interior wall (3 full-height floor-anchored pilasters + headrail + latches!)
+    pil_us = (st_u0, st_u0 + 1.24, st_u0 + 2.48)
+    for pu_p in pil_us:
+        # Full-height floor-mounted vertical pilaster anchored solidly to ceramic floor tile (zf+0.022 .. zf+2.02) + stainless shoe!
+        B.box("IntFurn", "HORT_Stainless", pu_p - 0.078, pu_p + 0.078, v0 + 1.43, v0 + 1.50, zf + 0.022, zf + 0.12)
+        B.box("IntFurn", "HORT_StallSlate", pu_p - 0.072, pu_p + 0.072, v0 + 1.436, v0 + 1.494, zf + 0.128, zf + 2.02)
+        # Side divider panel spanning from South tile wall to pilaster (strictly >=8mm clear!)
+        B.box("IntFurn", "HORT_StallSlate", pu_p - 0.018, pu_p + 0.018, v0 + 0.044, v0 + 1.424, zf + 0.28, zf + 1.96)
+    # Continuous brushed-stainless headrail capping all 3 grounded pilasters!
+    B.box("IntFurn", "HORT_Stainless", pil_us[0] - 0.08, pil_us[-1] + 0.08, v0 + 1.432, v0 + 1.498, zf + 2.028, zf + 2.075)
+    # 2 articulated stall doors inset between pilasters w/ chrome slide latches + smooth 20-seg porcelain toilets!
+    for idx_t in range(2):
+        tu0 = pil_us[idx_t] + 0.086
+        tu1 = pil_us[idx_t + 1] - 0.086
+        B.box("IntFurn", "HORT_StallSlate", tu0, tu1, v0 + 1.448, v0 + 1.482, zf + 0.28, zf + 1.96)
+        B.box("IntFurn", "HORT_Stainless", tu1 - 0.10, tu1 - 0.02, v0 + 1.490, v0 + 1.512, zf + 1.06, zf + 1.14)
+        # Smooth porcelain toilet tank + base + bowl + stainless wall dispenser
+        tc_u = 0.5 * (tu0 + tu1)
+        B.box("IntFurn", "HORT_Porcelain", tc_u - 0.20, tc_u + 0.20, v0 + 0.056, v0 + 0.25, zf + 0.42, zf + 0.84)
+        B.cyl("IntFurn", "HORT_Porcelain", tc_u, v0 + 0.44, zf + 0.022, zf + 0.42, 0.185, segs=20)
+        B.cyl("IntFurn", "HORT_Porcelain", tc_u, v0 + 0.44, zf + 0.428, zf + 0.452, 0.195, segs=20)
+        B.cyl("IntFurn", "HORT_Stainless", pil_us[idx_t] + 0.06, v0 + 0.65, zf + 0.68, zf + 0.82, 0.065, segs=16)
     add_ceiling_fixture(B, 0.5 * (u0 + u1), 0.5 * (v0 + v1), zc, style="troffer")
 
 
@@ -1675,12 +1871,10 @@ def build_interior(B):
     # =========================================================================
     add_switchback_stairwell(B, U_W + WALL_T, -25.75, 0.42, 5.18, +1, FLOOR_ZS)
     add_switchback_stairwell(B, U_E - WALL_T, 25.75, 2.82, 7.58, -1, FLOOR_ZS)
-    # Stairwell enclosing partitions (cleanly between West & East window piers!) + continuous stairwell floor-band plaster liners (ZERO raw brick band!)
+    # Stairwell enclosing partitions (East stairwell walls + continuous stairwell floor-band plaster liners; West 0.42/5.18 built unbroken per floor!)
     for zf, zc in ((Z_F1, Z_C1), (Z_F2, Z_C2), (Z_F3, Z_C3)):
-        add_int_wall_v(B, 0.42, U_W + WALL_T + 0.02, -25.60, zf, zc)
-        add_int_wall_v(B, 5.18, U_W + WALL_T + 0.02, -25.60, zf, zc)
-        add_int_wall_v(B, 2.82, 25.60, U_E - WALL_T - 0.02, zf, zc)
-        add_int_wall_v(B, 7.58, 25.60, U_E - WALL_T - 0.02, zf, zc)
+        add_int_wall_v(B, 2.82, 25.60, U_E - WALL_T - 0.008, zf, zc)
+        add_int_wall_v(B, 7.58, 25.60, U_E - WALL_T - 0.008, zf, zc)
         # Seal inner West-Courtyard corner U=-14.30, V=3.05..5.18 so zero exterior brick peeks into West Wing corridor!
         B.box("IntWall", "HORT_Plaster", U_CW - WALL_T - 0.02, U_CW - EXT_T - PL_GAP, V_CS + 0.02, 5.10, zf + 0.012, zc - 0.008)
     # Continuous white-plaster stairwell band sealing floor-slab gaps Z=3.84..4.07 & 7.64..7.87 inside BOTH stairwells (clear of arched window!)
@@ -1690,20 +1884,20 @@ def build_interior(B):
             B.box("IntWall", "HORT_Plaster", U_W + EXT_T + PL_GAP, U_W + WALL_T, 0.50, 5.10, z_gap0, z_gap1)
             B.box("IntWall", "HORT_Plaster", U_E - WALL_T, U_E - EXT_T - PL_GAP, 2.90, 7.50, z_gap0, z_gap1)
         else:
-            B.box("IntWall", "HORT_Plaster", U_W + EXT_T + PL_GAP, U_W + WALL_T, 0.50, 1.52, z_gap0, z_gap1)
-            B.box("IntWall", "HORT_Plaster", U_W + EXT_T + PL_GAP, U_W + WALL_T, 4.08, 5.10, z_gap0, z_gap1)
-            B.box("IntWall", "HORT_Plaster", U_E - WALL_T, U_E - EXT_T - PL_GAP, 2.90, 3.92, z_gap0, z_gap1)
-            B.box("IntWall", "HORT_Plaster", U_E - WALL_T, U_E - EXT_T - PL_GAP, 6.48, 7.50, z_gap0, z_gap1)
+            B.box("IntWall", "HORT_Plaster", U_W + EXT_T + PL_GAP, U_W + WALL_T, 0.50, 1.568, z_gap0, z_gap1)
+            B.box("IntWall", "HORT_Plaster", U_W + EXT_T + PL_GAP, U_W + WALL_T, 4.032, 5.10, z_gap0, z_gap1)
+            B.box("IntWall", "HORT_Plaster", U_E - WALL_T, U_E - EXT_T - PL_GAP, 2.90, 3.968, z_gap0, z_gap1)
+            B.box("IntWall", "HORT_Plaster", U_E - WALL_T, U_E - EXT_T - PL_GAP, 6.432, 7.50, z_gap0, z_gap1)
     add_ceiling_fixture(B, -28.40, 2.80, Z_C3, style="globe")
     add_ceiling_fixture(B, 28.40, 5.20, Z_C3, style="globe")
 
     # =========================================================================
     # 2. LEVEL 1 (Z = 0.20 .. 3.85 m): LOBBY, HORT 117 LECTURE HALL, PLANT SCIENCE LAB, CONSERVATORY & RESTROOMS
     # =========================================================================
-    # Central Bar axial partitions separating North Entry Lobby / Central Hall / South Conservatory
-    add_int_wall_u(B, -10.40, 3.55, 18.18, Z_F1, Z_C1, doors=[(9.20, 11.40, 2.55)])  # Wide arched corridor portal to West Wing!
-    add_int_wall_u(B, 10.70, 3.55, 18.18, Z_F1, Z_C1, doors=[(9.20, 11.40, 2.55)])   # Wide portal to East Wing!
-    add_int_wall_v(B, 8.90, -10.30, 10.60, Z_F1, Z_C1, doors=[(-2.90, -0.10, 2.65)]) # Wide Lobby -> South Conservatory opening!
+    # Central Bar axial partitions separating North Entry Lobby / Central Hall / South Conservatory (flush to outer plaster, ZERO vertical seam slits!)
+    add_int_wall_u(B, -10.40, 3.478, 18.232, Z_F1, Z_C1, doors=[(9.20, 11.40, 2.55)])  # Wide arched corridor portal to West Wing!
+    add_int_wall_u(B, 10.70, 3.478, 18.232, Z_F1, Z_C1, doors=[(9.20, 11.40, 2.55)])   # Wide portal to East Wing!
+    add_int_wall_v(B, 8.90, -10.31, 10.61, Z_F1, Z_C1, doors=[(-2.90, -0.10, 2.65)])   # Wide Lobby -> South Conservatory opening!
 
     # --- 2a. GRAND NORTH ENTRY LOBBY & HISTORIC 1926 CENTENNIAL EXHIBIT HALL ---
     # Oak wainscot trim along North Entry Lobby interior walls
@@ -1730,11 +1924,18 @@ def build_interior(B):
         for lu in (bu - 0.95, bu + 0.95):
             B.box("IntFurn", "HORT_Walnut", lu - 0.04, lu + 0.04, 15.14, 15.66, Z_F1 + 0.016, Z_F1 + 0.432)
         add_potted_plant(B, bu + (1.75 if bu < 0 else -1.75), 16.40, Z_F1, scale=1.15)
-    # Central Circular Walnut Botanical Display Kiosk & Seating Pedestal anchoring the Grand 1926 Entry Lobby!
-    B.cyl("IntFurn", "HORT_Walnut", 0.15, 13.60, Z_F1 + 0.016, Z_F1 + 0.48, 1.35, segs=20)
-    B.cyl("IntFurn", "HORT_Oak", 0.15, 13.60, Z_F1 + 0.488, Z_F1 + 0.54, 1.40, segs=20)
-    B.cyl("IntFurn", "HORT_Walnut", 0.15, 13.60, Z_F1 + 0.548, Z_F1 + 1.02, 0.72, segs=18)
-    add_potted_plant(B, 0.15, 13.60, Z_F1 + 1.02, scale=1.22)
+    # Central Circular Walnut Botanical Display Kiosk & Tufted Leather Seating Pedestal (smooth 32-seg w/ fluted oak ribs & brass accent!)
+    B.cyl("IntFurn", "HORT_DarkWood", 0.15, 13.60, Z_F1 + 0.014, Z_F1 + 0.082, 1.24, segs=32)
+    B.cyl("IntFurn", "HORT_Walnut", 0.15, 13.60, Z_F1 + 0.090, Z_F1 + 0.440, 1.34, segs=32)
+    for rk in range(16):
+        ang_r = 2.0 * math.pi * rk / 16.0
+        B.cyl("IntFurn", "HORT_Oak", 0.15 + 1.345 * math.cos(ang_r), 13.60 + 1.345 * math.sin(ang_r), Z_F1 + 0.098, Z_F1 + 0.432, 0.022, segs=10)
+    B.cyl("IntFurn", "HORT_Oak", 0.15, 13.60, Z_F1 + 0.448, Z_F1 + 0.496, 1.42, segs=32)
+    B.cyl("IntFurn", "HORT_Leather", 0.15, 13.60, Z_F1 + 0.504, Z_F1 + 0.562, 1.36, segs=32)
+    B.cyl("IntFurn", "HORT_Brass", 0.15, 13.60, Z_F1 + 0.570, Z_F1 + 0.602, 0.78, segs=28)
+    B.cyl("IntFurn", "HORT_Walnut", 0.15, 13.60, Z_F1 + 0.610, Z_F1 + 1.030, 0.73, segs=28)
+    B.cyl("IntFurn", "HORT_Oak", 0.15, 13.60, Z_F1 + 1.038, Z_F1 + 1.076, 0.77, segs=28)
+    add_potted_plant(B, 0.15, 13.60, Z_F1 + 1.076, scale=1.22)
     # Continuous oak baseboards along North Lobby wall segments (clear of North main portal!)
     B.box("IntTrim", "HORT_DarkWood", -10.22, -1.20, V_NM - WALL_T - 0.020, V_NM - WALL_T - 0.010, Z_F1 + 0.014, Z_F1 + 0.14)
     B.box("IntTrim", "HORT_DarkWood", 1.50, 10.52, V_NM - WALL_T - 0.020, V_NM - WALL_T - 0.010, Z_F1 + 0.014, Z_F1 + 0.14)
@@ -1745,7 +1946,7 @@ def build_interior(B):
     add_ceiling_fixture(B, 0.15, 10.40, Z_C1, style="globe")
 
     # --- 2b. SOUTH COURTYARD CONSERVATORY VESTIBULE (U = -10.30..+10.60, V = 3.55..8.82) ---
-    B.box("IntFloor", "HORT_TerracottaFloor", -10.25, 10.55, 3.55, 8.80, Z_F1 + 0.006, Z_F1 + 0.014)
+    B.box("IntFloor", "HORT_TerracottaFloor", -10.25, 10.55, 3.55, 8.80, Z_F1 + 0.008, Z_F1 + 0.016)
     # Botanical Conservatory Display Benches w/ Lush Terracotta Potted Specimens (strictly >=10mm above floor tile!)
     for cu_b in (-6.60, 5.40):
         B.box("IntFurn", "HORT_Oak", cu_b - 1.80, cu_b + 1.80, 5.70, 6.60, Z_F1 + 0.72, Z_F1 + 0.78)
@@ -1760,9 +1961,9 @@ def build_interior(B):
         add_ceiling_fixture(B, cu_l, 6.15, Z_C1, style="globe")
 
     # --- 2c. HORT 117 — HISTORIC LECTURE HALL (West Wing North, U = -31.34..-14.30, V = 5.26..19.60) ---
-    add_int_wall_u(B, -14.30, 5.26, 19.60, Z_F1, Z_C1, doors=[(9.40, 11.10, 2.40)])
-    # Solid plastered South Lecture Hall wall behind Chalkboard (U = -25.55 .. -14.42, V = 5.18, cased door at -17.8..-15.8!)
-    add_int_wall_v(B, 5.18, -25.55, -14.42, Z_F1, Z_C1, doors=[(-17.80, -15.90, 2.40)])
+    add_int_wall_u(B, -14.30, 5.26, 19.622, Z_F1, Z_C1, doors=[(9.40, 11.10, 2.40)])
+    # SINGLE unbroken South Lecture Hall & West Stairwell wall (U_W+WALL_T+0.012 .. -14.38, V = 5.18 — ZERO vertical seam slit!)
+    add_int_wall_v(B, 5.18, U_W + WALL_T + 0.012, -14.38, Z_F1, Z_C1, doors=[(-17.80, -15.90, 2.40)])
     # Wide framed slate-green chalkboard (`hort_chalkboard_lecture.png`) mounted solidly on V = 5.18 South Lecture Hall wall!
     B.box("IntFurn", "HORT_Walnut", -25.40, -19.20, 5.28, 5.33, Z_F1 + 1.05, Z_F1 + 2.85)
     B.uv_panel("IntFurn", "HORT_Chalkboard",
@@ -1785,23 +1986,28 @@ def build_interior(B):
             add_ceiling_fixture(B, cu_l, cv_l, Z_C1, style="troffer")
 
     # --- 2d. WEST WING SOUTH L1: 1F TILED ADA RESTROOMS & HORTICULTURE SOIL/PROPAGATION PREP LAB ---
-    add_int_wall_u(B, -23.40, -20.62, 0.36, Z_F1, Z_C1, doors=[(-5.60, -4.45, 2.25), (-14.80, -13.65, 2.25)])
-    add_int_wall_v(B, -8.60, -31.34, -23.52, Z_F1, Z_C1)  # Between 1F ADA Restroom & SW Prep Lab (clear of U=-23.40 baseboard!)
-    add_restroom_suite(B, -31.26, -23.52, -8.50, 0.32, Z_F1, Z_C1, wall_side="north")
+    # SINGLE unbroken South West-Stairwell / North 1F Restroom wall (U_W+WALL_T+0.012 .. -23.505, V = 0.42 — ZERO vertical seam slit or baseboard SAT!)
+    add_int_wall_v(B, 0.42, U_W + WALL_T + 0.012, -23.505, Z_F1, Z_C1)
+    add_int_wall_u(B, -23.40, -20.65, 0.48, Z_F1, Z_C1, doors=[(-5.60, -4.45, 2.25), (-14.80, -13.65, 2.25)])
+    add_int_wall_v(B, -8.60, -31.34, -23.505, Z_F1, Z_C1)  # Between 1F ADA Restroom & SW Prep Lab (clear of U=-23.40 baseboard!)
+    add_restroom_suite(B, -31.32, -23.51, -8.49, 0.31, Z_F1, Z_C1, ext_walls=("west",), door_gap=("east", -5.66, -4.39), stall_u0=-28.60)
     # SW Soil & Propagation Prep Lab (West of corridor V = -20.6..-8.7 + East of corridor V = -20.6..0.3)
     add_lab_bench(B, -27.40, -13.60, Z_F1, length=4.40, width=1.30, with_sink=True)
     add_lab_bench(B, -27.40, -17.40, Z_F1, length=4.40, width=1.30, with_sink=False)
     add_lab_bench(B, -18.80, -5.00, Z_F1, length=4.60, width=1.40, with_sink=True)
     add_lab_bench(B, -18.80, -11.50, Z_F1, length=4.60, width=1.40, with_sink=True)
-    # Stainless Walk-In Cold Storage Door & Shelving along South-East wall
-    B.box("IntFurn", "HORT_Stainless", -19.80, -17.80, -20.52, -19.85, Z_F1 + 0.016, Z_F1 + 2.55)
+    # Stainless Walk-In Cold Storage Chamber mounted strictly against solid interior corridor wall (100% clear of ALL South exterior windows!)
+    B.box("IntFurn", "HORT_Stainless", -23.22, -22.28, -19.20, -16.80, Z_F1 + 0.016, Z_F1 + 2.55)
+    B.box("IntFurn", "HORT_Charcoal", -22.27, -22.24, -18.55, -17.45, Z_F1 + 0.14, Z_F1 + 2.25)
+    B.box("IntFurn", "HORT_Stainless", -22.23, -22.20, -18.48, -17.52, Z_F1 + 0.20, Z_F1 + 2.18)
+    B.rod("IntFurn", "HORT_DarkBronze", (-22.18, -17.64, Z_F1 + 1.00), (-22.18, -17.64, Z_F1 + 1.48), 0.015, 0.015, segs=10)
     add_ceiling_fixture(B, -27.40, -15.20, Z_C1, style="troffer")
     add_ceiling_fixture(B, -18.80, -6.50, Z_C1, style="troffer")
     add_ceiling_fixture(B, -18.80, -14.50, Z_C1, style="troffer")
 
     # --- 2e. EAST WING L1: PLANT PHYSIOLOGY & FRUIT-PACKING TEACHING LABORATORY ---
-    add_int_wall_u(B, 14.30, 3.55, 19.12, Z_F1, Z_C1, doors=[(9.40, 11.20, 2.45)])
-    add_int_wall_v(B, 8.00, 14.42, 25.60, Z_F1, Z_C1, doors=[(18.60, 20.00, 2.40)])
+    add_int_wall_u(B, 14.30, 8.08, 19.172, Z_F1, Z_C1, doors=[(9.40, 11.20, 2.45)])
+    add_int_wall_v(B, 8.00, 14.38, 25.60, Z_F1, Z_C1, doors=[(18.60, 20.00, 2.40)])
     # 4 Grand Black-Epoxy Plant Science Teaching Lab Island Benches!
     add_lab_bench(B, 20.50, 11.40, Z_F1, length=4.80, width=1.40, with_sink=True)
     add_lab_bench(B, 20.50, 15.40, Z_F1, length=4.80, width=1.40, with_sink=True)
@@ -1823,23 +2029,49 @@ def build_interior(B):
     # =========================================================================
     # 3. LEVEL 2 (Z = 4.05 .. 7.65 m): LA DRAFTING STUDIO, HLA HEADQUARTERS, SEMINAR 222 & FACULTY OFFICES
     # =========================================================================
-    add_int_wall_u(B, -10.40, 3.55, 18.18, Z_F2, Z_C2, doors=[(9.20, 11.40, 2.45)])
-    add_int_wall_u(B, 10.70, 3.55, 18.18, Z_F2, Z_C2, doors=[(9.20, 11.40, 2.45)])
-    add_int_wall_v(B, 11.80, -10.30, 10.60, Z_F2, Z_C2, doors=[(-0.90, 1.20, 2.40)])
-    add_int_wall_v(B, 8.90, -10.30, 10.60, Z_F2, Z_C2, doors=[(-5.50, -4.40, 2.25), (4.40, 5.50, 2.25)])
+    add_int_wall_u(B, -10.40, 3.478, 18.232, Z_F2, Z_C2, doors=[(9.20, 11.40, 2.45)])
+    add_int_wall_u(B, 10.70, 3.478, 18.232, Z_F2, Z_C2, doors=[(9.20, 11.40, 2.45)])
+    add_int_wall_v(B, 11.80, -10.31, 10.61, Z_F2, Z_C2, doors=[(-0.90, 1.20, 2.40)])
+    add_int_wall_v(B, 8.90, -10.31, 10.61, Z_F2, Z_C2, doors=[(-5.50, -4.40, 2.25), (4.40, 5.50, 2.25)])
 
     # --- 3a. HLA DEPARTMENT MAIN OFFICE & RECEPTION SUITE (Central Bar North, V = 11.88..18.20) ---
     add_office_desk(B, 0.15, 15.20, Z_F2, yaw_deg=0.0)
+    # L-shaped oak reception return wing + visitor seating lounge w/ area rug, coffee table, leather chairs & 4-drawer filing cabinets!
+    B.box("IntFurn", "HORT_Oak", 0.94, 1.48, 14.15, 15.58, Z_F2 + 0.72, Z_F2 + 0.76)
+    B.box("IntFurn", "HORT_Oak", 0.96, 1.46, 14.17, 14.56, Z_F2 + 0.016, Z_F2 + 0.712)
+    B.box("IntFurn", "HORT_Walnut", 0.94, 1.48, 15.54, 15.60, Z_F2 + 0.016, Z_F2 + 1.06)
+    B.box("IntFurn", "HORT_Oak", -0.68, 1.50, 15.54, 15.72, Z_F2 + 1.068, Z_F2 + 1.11)
+    # Warm woven area rug + low walnut coffee table + 2 leather visitor chairs!
+    B.box("IntFurn", "HORT_FabricGold", -3.40, -0.90, 12.80, 14.70, Z_F2 + 0.008, Z_F2 + 0.015)
+    B.box("IntFurn", "HORT_Walnut", -2.65, -1.55, 13.45, 14.10, Z_F2 + 0.42, Z_F2 + 0.46)
+    for lu_c in (-2.55, -1.65):
+        for lv_c in (13.53, 14.02):
+            B.cyl("IntFurn", "HORT_DarkWood", lu_c, lv_c, Z_F2 + 0.018, Z_F2 + 0.415, 0.022, segs=12)
+    add_chair(B, -2.10, 14.45, Z_F2, yaw_deg=180.0, wood="HORT_Walnut", pad="HORT_Leather")
+    add_chair(B, -3.05, 13.78, Z_F2, yaw_deg=-90.0, wood="HORT_Walnut", pad="HORT_Leather")
+    # 2 Charcoal 4-Drawer Steel Filing Cabinets w/ Brass Label Pulls!
+    for fcu in (-9.85, 10.12):
+        B.box("IntFurn", "HORT_Charcoal", fcu - 0.24, fcu + 0.24, 12.20, 12.95, Z_F2 + 0.016, Z_F2 + 1.34)
+        for dr_k in range(4):
+            dz0 = Z_F2 + 0.08 + dr_k * 0.31
+            fa0, fa1 = (fcu + 0.248, fcu + 0.262) if fcu < 0 else (fcu - 0.262, fcu - 0.248)
+            B.box("IntFurn", "HORT_Brass", fa0, fa1, 12.50, 12.65, dz0 + 0.14, dz0 + 0.20)
+    # Framed Botanical Exhibition Artwork on South Main Office Wall (V = 11.92)!
+    for au0, au1, am in ((-5.60, -3.20, "HORT_BotanicalExhibit"), (3.50, 5.90, "HORT_LAMasterplan")):
+        B.box("IntFurn", "HORT_Walnut", au0, au1, 11.90, 11.95, Z_F2 + 1.24, Z_F2 + 2.54)
+        B.uv_panel("IntFurn", am,
+                   (au1 - 0.06, 11.960, Z_F2 + 1.30), (au0 + 0.06, 11.960, Z_F2 + 1.30),
+                   (au0 + 0.06, 11.960, Z_F2 + 2.48), (au1 - 0.06, 11.960, Z_F2 + 2.48))
     add_office_desk(B, -5.80, 14.80, Z_F2, yaw_deg=-90.0)
     add_office_desk(B, 6.20, 14.80, Z_F2, yaw_deg=90.0)
-    add_bookcase(B, -10.05, 15.00, Z_F2, length=3.20, height=2.15, yaw_deg=-90.0)
-    add_bookcase(B, 10.35, 15.00, Z_F2, length=3.20, height=2.15, yaw_deg=90.0)
+    add_bookcase(B, -10.05, 15.20, Z_F2, length=3.20, height=2.15, yaw_deg=-90.0)
+    add_bookcase(B, 10.35, 15.20, Z_F2, length=3.20, height=2.15, yaw_deg=90.0)
     add_potted_plant(B, -3.20, 17.10, Z_F2, scale=0.95)
     add_potted_plant(B, 3.50, 17.10, Z_F2, scale=0.95)
     for cu_l in (-5.50, 0.15, 5.80):
         add_ceiling_fixture(B, cu_l, 15.00, Z_C2, style="chandelier")
-    # South Central Bar Faculty Offices (2 large suites, partition strictly clear of V=8.90 baseboard!)
-    add_int_wall_u(B, 0.0, 3.55, 8.78, Z_F2, Z_C2)
+    # South Central Bar Faculty Offices (2 large suites, flush to South plaster & clear of V=8.90 baseboard!)
+    add_int_wall_u(B, 0.0, 3.478, 8.81, Z_F2, Z_C2)
     add_office_desk(B, -5.20, 5.90, Z_F2, yaw_deg=180.0)
     add_office_desk(B, 5.20, 5.90, Z_F2, yaw_deg=180.0)
     add_bookcase(B, -0.35, 6.00, Z_F2, length=2.60, height=2.15, yaw_deg=90.0)
@@ -1848,8 +2080,8 @@ def build_interior(B):
     add_ceiling_fixture(B, 5.20, 6.20, Z_C2, style="globe")
 
     # --- 3b. GRAND LANDSCAPE ARCHITECTURE DRAFTING & DESIGN STUDIO (West Wing South, U = -31.34..-14.30, V = -20.66..0.36!) ---
-    # Solid plastered North Studio wall behind Cork Pin-Up Masterplan Board (U = -25.55..-14.42, V = 0.42, cased door at -16.4..-14.7!)
-    add_int_wall_v(B, 0.42, -25.55, -14.42, Z_F2, Z_C2, doors=[(-16.40, -14.80, 2.40)])
+    # SINGLE unbroken North Studio & West Stairwell wall (U_W+WALL_T+0.012 .. -14.38, V = 0.42 — ZERO vertical seam slit!)
+    add_int_wall_v(B, 0.42, U_W + WALL_T + 0.012, -14.38, Z_F2, Z_C2, doors=[(-16.40, -14.80, 2.40)])
     # 12 Tilted Oak Architect Drafting Tables w/ Parallel Rules & Stools in bright studio bays!
     for rv in (-3.20, -7.20, -11.20, -15.20):
         for tu_d in (-28.00, -24.20, -18.20):
@@ -1875,9 +2107,9 @@ def build_interior(B):
             add_ceiling_fixture(B, cu_l, cv_l, Z_C2, style="troffer")
 
     # --- 3c. HORT 222 — PLANT SCIENCE & TURFGRASS SEMINAR ROOM (West Wing North, U = -31.34..-14.30, V = 5.26..19.60) ---
-    add_int_wall_u(B, -14.30, 5.26, 19.60, Z_F2, Z_C2, doors=[(9.40, 11.10, 2.40)])
-    # Solid plastered South Seminar Room wall behind Whiteboard (U = -25.55..-14.42, V = 5.18!)
-    add_int_wall_v(B, 5.18, -25.55, -14.42, Z_F2, Z_C2, doors=[(-17.80, -15.90, 2.40)])
+    add_int_wall_u(B, -14.30, 5.26, 19.622, Z_F2, Z_C2, doors=[(9.40, 11.10, 2.40)])
+    # SINGLE unbroken South Seminar Room & West Stairwell wall (U_W+WALL_T+0.012 .. -14.38, V = 5.18 — ZERO vertical seam slit!)
+    add_int_wall_v(B, 5.18, U_W + WALL_T + 0.012, -14.38, Z_F2, Z_C2, doors=[(-17.80, -15.90, 2.40)])
     # Grand Walnut Seminar Conference Table + 14 Upholstered Chairs!
     B.box("IntFurn", "HORT_Walnut", -26.80, -18.20, 11.40, 13.40, Z_F2 + 0.72, Z_F2 + 0.79)
     for lu in (-25.60, -22.50, -19.40):
@@ -1894,25 +2126,31 @@ def build_interior(B):
     for cu_l in (-26.2, -22.5, -18.8):
         add_ceiling_fixture(B, cu_l, 12.40, Z_C2, style="chandelier")
 
-    # --- 3d. EAST WING L2: 4 FURNISHED FACULTY OFFICES + 2F TILED ADA RESTROOM ---
-    add_int_wall_u(B, 21.80, -8.80, 19.12, Z_F2, Z_C2, doors=[
+    # --- 3d. EAST WING L2: PUBLIC N-S CORRIDOR, 4 FACULTY OFFICES, ENCLOSED 2F ADA RESTROOM & ADVISING OFFICE ---
+    # Public East-Wing N-S Corridor runs cleanly between U=19.55 and U=21.80 (2.10 m wide!), feeding Restroom, Advising & ALL 4 East Faculty Offices!
+    add_int_wall_u(B, 21.80, -8.82, 19.172, Z_F2, Z_C2, doors=[
         (-6.20, -5.15, 2.25), (-1.20, -0.15, 2.25), (10.50, 11.55, 2.25), (15.50, 16.55, 2.25)
     ])
-    add_int_wall_v(B, 13.40, 21.92, 31.40, Z_F2, Z_C2)
-    add_int_wall_v(B, -3.20, 21.92, 31.40, Z_F2, Z_C2)
-    add_int_wall_v(B, 8.00, 14.20, 21.68, Z_F2, Z_C2, doors=[(16.60, 17.65, 2.25)])
-    # 4 Furnished Private Faculty Offices on East side!
+    add_int_wall_u(B, 19.55, 8.00, 19.172, Z_F2, Z_C2, doors=[
+        (9.15, 10.20, 2.25), (16.10, 17.15, 2.25)
+    ])
+    add_int_wall_u(B, 14.30, 8.00, 19.172, Z_F2, Z_C2)
+    add_int_wall_v(B, 13.40, 21.89, 31.43, Z_F2, Z_C2)
+    add_int_wall_v(B, -3.20, 21.89, 31.43, Z_F2, Z_C2)
+    add_int_wall_v(B, 8.00, 14.405, 19.445, Z_F2, Z_C2)
+    add_int_wall_v(B, 14.80, 14.405, 19.445, Z_F2, Z_C2)
+    add_ceiling_fixture(B, 20.68, 13.50, Z_C2, style="globe")
+    # 4 Furnished Private Faculty Offices on East side (ALL opening onto the public corridor, ZERO restroom shortcut!)
     for ov_c in (16.20, 10.60, 0.00, -6.00):
         add_office_desk(B, 26.80, ov_c, Z_F2, yaw_deg=90.0)
         add_bookcase(B, 22.22, ov_c + (0.6 if ov_c > 5 else -0.4), Z_F2, length=2.00, height=2.15, yaw_deg=-90.0)
         add_ceiling_fixture(B, 26.60, ov_c, Z_C2, style="globe")
-    # 2F Tiled ADA Restroom in NW corner of East Wing (U = 14.25..21.70, V = 8.08..14.80)!
-    add_int_wall_v(B, 14.80, 14.20, 21.68, Z_F2, Z_C2)
-    add_restroom_suite(B, 14.32, 21.66, 8.12, 14.70, Z_F2, Z_C2, wall_side="north")
-    # 2F Faculty Advising Office (NW East Wing bay U = 14.25..21.70, V = 14.90..19.12)!
-    add_office_desk(B, 18.00, 17.20, Z_F2, yaw_deg=180.0)
-    add_bookcase(B, 21.35, 17.00, Z_F2, length=2.40, height=2.15, yaw_deg=90.0)
-    add_ceiling_fixture(B, 18.00, 17.00, Z_C2, style="globe")
+    # 2F Tiled ADA Restroom fully enclosed (U = 14.41..19.44, V = 8.11..14.69) opening onto public corridor U=19.55!
+    add_restroom_suite(B, 14.41, 19.44, 8.11, 14.69, Z_F2, Z_C2, ext_walls=(), door_gap=("east", 9.08, 10.27), stall_u0=14.65)
+    # 2F Faculty Advising Office (U = 14.41..19.44, V = 14.90..19.12) opening onto public corridor U=19.55!
+    add_office_desk(B, 16.90, 17.20, Z_F2, yaw_deg=180.0)
+    add_bookcase(B, 14.68, 17.00, Z_F2, length=2.40, height=2.15, yaw_deg=-90.0)
+    add_ceiling_fixture(B, 16.90, 17.00, Z_C2, style="globe")
     # 2F Graduate Student Study & Collaboration Lounge (SW East Wing bay U = 14.25..21.70, V = -8.80..+2.80)!
     B.box("IntFurn", "HORT_Oak", 16.40, 19.80, -5.80, -3.80, Z_F2 + 0.72, Z_F2 + 0.78)
     for lu in (16.58, 19.62):
@@ -1929,22 +2167,21 @@ def build_interior(B):
     # =========================================================================
     # 4. LEVEL 3 (Z = 7.85 .. 11.45 m): HERBARIUM & BOTANICAL LIBRARY, MOLECULAR LAB & SENIOR LA STUDIO
     # =========================================================================
-    add_int_wall_u(B, -10.40, 3.55, 18.18, Z_F3, Z_C3, doors=[(9.20, 11.40, 2.45)])
-    add_int_wall_u(B, 10.70, 3.55, 18.18, Z_F3, Z_C3, doors=[(9.20, 11.40, 2.45)])
-    add_int_wall_v(B, 9.00, -10.30, 10.60, Z_F3, Z_C3, doors=[(-1.40, 1.40, 2.55)])
+    add_int_wall_u(B, -10.40, 3.478, 18.232, Z_F3, Z_C3, doors=[(9.20, 11.40, 2.45)])
+    add_int_wall_u(B, 10.70, 3.478, 18.232, Z_F3, Z_C3, doors=[(9.20, 11.40, 2.45)])
+    add_int_wall_v(B, 9.00, -10.31, 10.61, Z_F3, Z_C3, doors=[(-1.40, 1.40, 2.55)])
 
     # --- 4a. HERBARIUM & HISTORIC BOTANICAL REFERENCE LIBRARY (Central Bar North & West Wing North!) ---
     for cu_t in (-5.20, 0.15, 5.50):
         B.box("IntFurn", "HORT_Oak", cu_t - 1.60, cu_t + 1.60, 13.40, 14.60, Z_F3 + 0.72, Z_F3 + 0.78)
         for lu in (cu_t - 1.45, cu_t + 1.45):
             for lv in (13.52, 14.48):
-                B.cyl("IntFurn", "HORT_Walnut", lu, lv, Z_F3 + 0.016, Z_F3 + 0.712, 0.032, segs=10)
+                B.cyl("IntFurn", "HORT_Walnut", lu, lv, Z_F3 + 0.016, Z_F3 + 0.712, 0.032, segs=12)
         for oc in (-0.85, 0.85):
             add_chair(B, cu_t + oc, 12.90, Z_F3, yaw_deg=0.0, pad="HORT_FabricGreen")
             add_chair(B, cu_t + oc, 15.10, Z_F3, yaw_deg=180.0, pad="HORT_FabricGreen")
-        # Emerald banker's reading lamp centered on table!
-        B.cyl("IntFurn", "HORT_Brass", cu_t, 14.00, Z_F3 + 0.788, Z_F3 + 1.08, 0.014, segs=8)
-        B.box("IntFurn", "HORT_LampShadeGreen", cu_t - 0.16, cu_t + 0.16, 13.90, 14.10, Z_F3 + 1.07, Z_F3 + 1.15)
+        # Smooth arched emerald glass banker's reading lamp centered on table!
+        add_curved_bankers_lamp(B, cu_t, 14.00, Z_F3 + 0.78, yaw_deg=0.0)
         add_ceiling_fixture(B, cu_t, 14.00, Z_C3, style="chandelier")
     # Tall Herbarium Bookstacks & Framed Botanical Lithograph Art!
     add_bookcase(B, -10.05, 14.20, Z_F3, length=3.80, height=2.45, yaw_deg=-90.0)
@@ -1953,19 +2190,42 @@ def build_interior(B):
     B.uv_panel("IntFurn", "HORT_BotanicalExhibit",
                (-3.46, 9.170, Z_F3 + 1.24), (-6.14, 9.170, Z_F3 + 1.24),
                (-6.14, 9.170, Z_F3 + 2.62), (-3.46, 9.170, Z_F3 + 2.62))
-    # West Wing North Library Stacks & Study Alcove
-    add_int_wall_u(B, -14.30, 5.26, 19.60, Z_F3, Z_C3, doors=[(9.40, 11.10, 2.40)])
-    for bu_s in (-26.5, -22.5, -18.5):
-        add_bookcase(B, bu_s, 13.20, Z_F3, length=4.80, height=2.35, yaw_deg=-90.0)
-        add_ceiling_fixture(B, bu_s, 13.20, Z_C3, style="globe")
+    # West Wing North: Purdue Herbarium Specimen Vault (3 double-sided articulated cabinet banks + Specimen Examination Table!)
+    add_int_wall_u(B, -14.30, 5.26, 19.622, Z_F3, Z_C3, doors=[(9.40, 11.10, 2.40)])
+    for bu_s in (-27.20, -23.00, -18.80):
+        add_herbarium_cabinet_bank(B, bu_s, 12.60, 17.60, Z_F3, height=2.22)
+    # Herbarium Specimen Examination Table, 4 green chairs, open pressed-plant folios, dissecting microscope & arched banker's lamp!
+    B.box("IntFurn", "HORT_Oak", -25.80, -20.20, 8.20, 9.50, Z_F3 + 0.74, Z_F3 + 0.80)
+    for lu in (-25.62, -23.00, -20.38):
+        for lv in (8.34, 9.36):
+            B.cyl("IntFurn", "HORT_Walnut", lu, lv, Z_F3 + 0.016, Z_F3 + 0.732, 0.032, segs=12)
+    for oc_h in (-24.60, -21.40):
+        add_chair(B, oc_h, 7.68, Z_F3, yaw_deg=0.0, pad="HORT_FabricGreen")
+        add_chair(B, oc_h, 10.02, Z_F3, yaw_deg=180.0, pad="HORT_FabricGreen")
+        # Open archival herbarium folio sheets + pressed botanical specimen
+        B.box("IntFurn", "HORT_Paper", oc_h - 0.34, oc_h + 0.34, 8.56, 9.14, Z_F3 + 0.808, Z_F3 + 0.818)
+        B.box("IntFurn", "HORT_Foliage", oc_h - 0.14, oc_h + 0.14, 8.70, 9.00, Z_F3 + 0.826, Z_F3 + 0.834)
+    add_curved_bankers_lamp(B, -23.00, 8.85, Z_F3 + 0.80, yaw_deg=0.0)
+    # Dissecting microscope on examination table
+    B.box("IntFurn", "HORT_Charcoal", -22.25, -22.05, 8.75, 8.95, Z_F3 + 0.808, Z_F3 + 0.84)
+    B.rod("IntFurn", "HORT_Porcelain", (-22.15, 8.88, Z_F3 + 0.84), (-22.15, 8.82, Z_F3 + 1.12), 0.020, 0.018, segs=10)
+    B.rod("IntFurn", "HORT_Charcoal", (-22.15, 8.82, Z_F3 + 1.12), (-22.15, 8.72, Z_F3 + 1.20), 0.014, 0.013, segs=10)
+    # Framed Botanical Lithograph on South Herbarium wall (V = 5.30)
+    B.box("IntFurn", "HORT_Walnut", -24.80, -21.20, 5.28, 5.33, Z_F3 + 1.18, Z_F3 + 2.68)
+    B.uv_panel("IntFurn", "HORT_BotanicalExhibit",
+               (-21.28, 5.340, Z_F3 + 1.24), (-24.72, 5.340, Z_F3 + 1.24),
+               (-24.72, 5.340, Z_F3 + 2.62), (-21.28, 5.340, Z_F3 + 2.62))
+    for hl_u, hl_v in ((-25.10, 15.10), (-20.90, 15.10), (-23.00, 8.85), (-16.60, 12.20)):
+        add_ceiling_fixture(B, hl_u, hl_v, Z_C3, style="globe")
     # South Central Bar Graduate Seminar / Reading Lounge
     add_office_desk(B, -4.80, 6.00, Z_F3, yaw_deg=180.0)
     add_office_desk(B, 4.80, 6.00, Z_F3, yaw_deg=180.0)
     add_ceiling_fixture(B, 0.0, 6.00, Z_C3, style="globe")
 
     # --- 4b. SENIOR LANDSCAPE ARCHITECTURE STUDIO (West Wing South L3) ---
-    add_int_wall_v(B, 5.18, -25.55, -14.42, Z_F3, Z_C3, doors=[(-17.80, -15.90, 2.40)])
-    add_int_wall_v(B, 0.42, -25.55, -14.42, Z_F3, Z_C3, doors=[(-16.40, -14.80, 2.40)])
+    # SINGLE unbroken L3 West Stairwell / Studio / Herbarium walls (ZERO vertical seam slits!)
+    add_int_wall_v(B, 5.18, U_W + WALL_T + 0.012, -14.38, Z_F3, Z_C3, doors=[(-17.80, -15.90, 2.40)])
+    add_int_wall_v(B, 0.42, U_W + WALL_T + 0.012, -14.38, Z_F3, Z_C3, doors=[(-16.40, -14.80, 2.40)])
     for rv in (-3.60, -8.20, -12.80, -17.00):
         for tu_d in (-27.80, -23.20, -18.20):
             add_drafting_table(B, tu_d, rv, Z_F3, yaw_deg=0.0)
@@ -1974,20 +2234,24 @@ def build_interior(B):
             add_ceiling_fixture(B, cu_l, cv_l, Z_C3, style="troffer")
 
     # --- 4c. MOLECULAR HORTICULTURE & PLANT GENETICS RESEARCH LAB (East Wing L3) ---
-    add_int_wall_u(B, 14.30, 3.55, 19.12, Z_F3, Z_C3, doors=[(9.40, 11.20, 2.45)])
+    add_int_wall_u(B, 14.30, 8.08, 19.172, Z_F3, Z_C3, doors=[(9.40, 11.20, 2.45)])
     add_lab_bench(B, 20.50, 11.40, Z_F3, length=4.80, width=1.40, with_sink=True)
     add_lab_bench(B, 20.50, 15.40, Z_F3, length=4.80, width=1.40, with_sink=True)
     add_lab_bench(B, 27.60, 13.40, Z_F3, length=4.20, width=1.35, with_sink=True)
     add_lab_bench(B, 22.80, -1.60, Z_F3, length=5.20, width=1.40, with_sink=True)
     add_lab_bench(B, 22.80, -5.60, Z_F3, length=5.20, width=1.40, with_sink=True)
-    # Twin Stainless Ultra-Low (-80C) Freezers & Plant Growth Incubators visibly framing L3 Genetics Lab (South & East solid piers!)
-    for fu in (24.6, 26.1):
-        B.box("IntFurn", "HORT_Stainless", fu, fu + 1.15, 7.80, 8.75, Z_F3 + 0.016, Z_F3 + 2.22)
-        B.box("IntFurn", "HORT_Charcoal", fu + 0.08, fu + 1.07, 8.76, 8.79, Z_F3 + 1.78, Z_F3 + 2.04)
-        B.rod("IntFurn", "HORT_DarkBronze", (fu + 0.98, 8.80, Z_F3 + 0.95), (fu + 0.98, 8.80, Z_F3 + 1.55), 0.014, 0.014, segs=8)
-    # Large Genetics Lab Whiteboard on East Stairwell North wall (V = 7.72, U = 28.0..31.0)
-    B.box("IntFurn", "HORT_Walnut", 27.90, 31.10, 7.68, 7.74, Z_F3 + 1.10, Z_F3 + 2.40)
-    B.box("IntFurn", "HORT_Whiteboard", 27.98, 31.02, 7.75, 7.77, Z_F3 + 1.18, Z_F3 + 2.32)
+    # Twin Stainless Ultra-Low (-80C) Freezers seated strictly against solid East Stairwell North wall (V=7.58, U=25.75..27.92 — ZERO overhang!)
+    for fu in (25.75, 26.92):
+        B.box("IntFurn", "HORT_Stainless", fu, fu + 1.00, 7.70, 8.56, Z_F3 + 0.016, Z_F3 + 2.22)
+        B.box("IntFurn", "HORT_Charcoal", fu + 0.08, fu + 0.92, 8.57, 8.60, Z_F3 + 1.78, Z_F3 + 2.04)
+        B.rod("IntFurn", "HORT_DarkBronze", (fu + 0.86, 8.62, Z_F3 + 0.95), (fu + 0.86, 8.62, Z_F3 + 1.55), 0.014, 0.014, segs=10)
+    # Large Genetics Lab Whiteboard strictly clear to the East of freezers (U = 28.25 .. 31.15, 33cm clear!)
+    B.box("IntFurn", "HORT_Walnut", 28.25, 31.15, 7.68, 7.74, Z_F3 + 1.10, Z_F3 + 2.40)
+    B.box("IntFurn", "HORT_Whiteboard", 28.33, 31.07, 7.75, 7.77, Z_F3 + 1.18, Z_F3 + 2.32)
+    # Stainless Biosafety Cabinet along solid West Lab wall (U = 14.44 .. 15.32)
+    B.box("IntFurn", "HORT_Stainless", 14.44, 15.32, 12.60, 14.80, Z_F3 + 0.016, Z_F3 + 2.30)
+    B.box("IntFurn", "HORT_LabBlack", 14.52, 15.28, 12.72, 14.68, Z_F3 + 0.88, Z_F3 + 0.94)
+    B.box("IntGlass", "HORT_Glass", 15.34, 15.37, 12.74, 14.66, Z_F3 + 0.96, Z_F3 + 1.82)
     for cu_l in (19.5, 26.5):
         for cv_l in (13.4, -3.4):
             add_ceiling_fixture(B, cu_l, cv_l, Z_C3, style="troffer")
@@ -2015,35 +2279,54 @@ def add_native_lights(coll, root_obj):
         ("L1_Lab_N1",      20.50, 13.40, 3.52, 4.4, 4.4, 520, (0.97, 0.99, 1.00)),
         ("L1_Lab_N2",      27.60, 13.40, 3.52, 3.8, 4.0, 440, (0.97, 0.99, 1.00)),
         ("L1_Lab_S",       22.80, -3.40, 3.52, 4.8, 4.4, 520, (0.97, 0.99, 1.00)),
-        ("L1_Stair_W",    -28.20,  2.80, 3.52, 2.4, 2.8, 280, (1.0, 0.95, 0.86)),
-        ("L1_Stair_E",     28.20,  5.20, 3.52, 2.4, 2.8, 280, (1.0, 0.95, 0.86)),
+        ("L1_Stair_W",    -28.20,  2.80, 3.52, 2.8, 3.2, 380, (1.0, 0.95, 0.86)),
+        ("L1_Stair_E",     28.20,  5.20, 3.52, 2.8, 3.2, 380, (1.0, 0.95, 0.86)),
+        ("L1_Corr_NW",    -12.40, 11.20, 3.52, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L1_Corr_SW",    -19.80,  2.80, 3.52, 4.6, 2.8, 320, (1.0, 0.95, 0.86)),
+        ("L1_Corr_NE",     12.40, 11.20, 3.52, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L1_Corr_SE",     19.80,  5.20, 3.52, 4.6, 2.8, 320, (1.0, 0.95, 0.86)),
         # Level 2 (Z = 7.32 strictly below ceiling Z_C2 = 7.65!)
-        ("L2_HLA_W",       -5.50, 15.00, 7.32, 3.6, 3.2, 380, (1.0, 0.94, 0.84)),
-        ("L2_HLA_C",        0.15, 15.00, 7.32, 3.8, 3.2, 400, (1.0, 0.94, 0.84)),
-        ("L2_HLA_E",        5.80, 15.00, 7.32, 3.6, 3.2, 380, (1.0, 0.94, 0.84)),
-        ("L2_Off_SW",      -5.20,  6.20, 7.32, 3.2, 2.8, 300, (1.0, 0.94, 0.84)),
-        ("L2_Off_SE",       5.20,  6.20, 7.32, 3.2, 2.8, 300, (1.0, 0.94, 0.84)),
+        ("L2_HLA_W",       -5.50, 15.00, 7.32, 3.6, 3.2, 400, (1.0, 0.94, 0.84)),
+        ("L2_HLA_C",        0.15, 15.00, 7.32, 3.8, 3.2, 440, (1.0, 0.94, 0.84)),
+        ("L2_HLA_E",        5.80, 15.00, 7.32, 3.6, 3.2, 400, (1.0, 0.94, 0.84)),
+        ("L2_Corr_C",       0.15, 10.35, 7.32, 4.8, 2.0, 300, (1.0, 0.95, 0.86)),
+        ("L2_Off_SW",      -5.20,  6.20, 7.32, 3.2, 2.8, 320, (1.0, 0.94, 0.84)),
+        ("L2_Off_SE",       5.20,  6.20, 7.32, 3.2, 2.8, 320, (1.0, 0.94, 0.84)),
         ("L2_Studio_N",   -23.20, -4.50, 7.32, 5.2, 4.4, 560, (0.99, 0.98, 0.95)),
         ("L2_Studio_M",   -23.20,-10.50, 7.32, 5.2, 4.4, 560, (0.99, 0.98, 0.95)),
         ("L2_Studio_S",   -23.20,-16.50, 7.32, 5.2, 4.0, 520, (0.99, 0.98, 0.95)),
-        ("L2_Sem222_W",   -26.20, 12.40, 7.32, 4.2, 4.6, 460, (1.0, 0.95, 0.86)),
-        ("L2_Sem222_E",   -19.20, 12.40, 7.32, 4.2, 4.6, 460, (1.0, 0.95, 0.86)),
+        ("L2_Sem222_W",   -26.20, 12.40, 7.32, 4.2, 4.6, 480, (1.0, 0.95, 0.86)),
+        ("L2_Sem222_E",   -19.20, 12.40, 7.32, 4.2, 4.6, 480, (1.0, 0.95, 0.86)),
         ("L2_EastOff_N",   26.60, 13.40, 7.32, 3.6, 4.6, 420, (1.0, 0.95, 0.86)),
         ("L2_EastOff_S",   26.60, -3.00, 7.32, 3.6, 4.6, 420, (1.0, 0.95, 0.86)),
-        ("L2_Restroom",    18.00, 11.40, 7.32, 3.2, 3.2, 320, (0.98, 0.99, 1.00)),
-        ("L2_Stair_W",    -28.20,  2.80, 7.32, 2.4, 2.8, 300, (1.0, 0.95, 0.86)),
-        ("L2_Stair_E",     28.20,  5.20, 7.32, 2.4, 2.8, 300, (1.0, 0.95, 0.86)),
+        ("L2_Restroom",    16.90, 11.40, 7.32, 3.2, 3.4, 380, (0.98, 0.99, 1.00)),
+        ("L2_Advising",    16.90, 17.00, 7.32, 3.0, 2.8, 320, (1.0, 0.95, 0.86)),
+        ("L2_GradLounge",  18.00, -4.40, 7.32, 4.2, 4.4, 380, (1.0, 0.95, 0.86)),
+        ("L2_Corr_NW",    -12.40, 11.20, 7.32, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L2_Corr_SW",    -19.80,  2.80, 7.32, 4.6, 2.8, 320, (1.0, 0.95, 0.86)),
+        ("L2_Corr_NE",     12.40, 11.20, 7.32, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L2_Corr_SE",     19.80,  5.20, 7.32, 4.6, 2.8, 320, (1.0, 0.95, 0.86)),
+        ("L2_Corr_EN",     20.68, 13.50, 7.32, 1.8, 4.8, 320, (1.0, 0.95, 0.86)),
+        ("L2_Stair_W",    -28.20,  2.80, 7.32, 2.8, 3.2, 400, (1.0, 0.95, 0.86)),
+        ("L2_Stair_E",     28.20,  5.20, 7.32, 2.8, 3.2, 400, (1.0, 0.95, 0.86)),
         # Level 3 (Z = 11.12 strictly below ceiling Z_C3 = 11.45!)
-        ("L3_Lib_W",       -5.20, 14.00,11.12, 3.8, 3.4, 420, (1.0, 0.94, 0.84)),
-        ("L3_Lib_C",        0.15, 14.00,11.12, 3.8, 3.4, 440, (1.0, 0.94, 0.84)),
-        ("L3_Lib_E",        5.50, 14.00,11.12, 3.8, 3.4, 420, (1.0, 0.94, 0.84)),
-        ("L3_Lib_Stacks", -22.50, 13.20,11.12, 5.0, 4.6, 480, (1.0, 0.94, 0.84)),
+        ("L3_Lib_W",       -5.20, 14.00,11.12, 3.8, 3.4, 440, (1.0, 0.94, 0.84)),
+        ("L3_Lib_C",        0.15, 14.00,11.12, 3.8, 3.4, 460, (1.0, 0.94, 0.84)),
+        ("L3_Lib_E",        5.50, 14.00,11.12, 3.8, 3.4, 440, (1.0, 0.94, 0.84)),
+        ("L3_Lib_S",        0.00,  6.00,11.12, 4.8, 3.2, 360, (1.0, 0.94, 0.84)),
+        ("L3_Herb_W",     -25.10, 15.10,11.12, 3.6, 4.2, 460, (1.0, 0.95, 0.86)),
+        ("L3_Herb_E",     -20.90, 15.10,11.12, 3.6, 4.2, 460, (1.0, 0.95, 0.86)),
+        ("L3_Herb_Exam",  -23.00,  8.85,11.12, 5.2, 3.4, 520, (1.0, 0.95, 0.86)),
         ("L3_Studio_N",   -23.20, -5.50,11.12, 5.2, 4.6, 520, (0.99, 0.98, 0.95)),
         ("L3_Studio_S",   -23.20,-14.50,11.12, 5.2, 4.6, 520, (0.99, 0.98, 0.95)),
-        ("L3_GenLab_N",    23.50, 13.40,11.12, 5.0, 4.6, 520, (0.97, 0.99, 1.00)),
-        ("L3_GenLab_S",    22.80, -3.40,11.12, 4.8, 4.4, 480, (0.97, 0.99, 1.00)),
-        ("L3_Stair_W",    -28.20,  2.80,11.12, 2.4, 2.8, 280, (1.0, 0.95, 0.86)),
-        ("L3_Stair_E",     28.20,  5.20,11.12, 2.4, 2.8, 280, (1.0, 0.95, 0.86)),
+        ("L3_GenLab_N",    23.50, 13.40,11.12, 5.0, 4.6, 540, (0.97, 0.99, 1.00)),
+        ("L3_GenLab_S",    22.80, -3.40,11.12, 4.8, 4.4, 500, (0.97, 0.99, 1.00)),
+        ("L3_Corr_NW",    -12.40, 11.20,11.12, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L3_Corr_SW",    -19.80,  2.80,11.12, 4.6, 2.8, 320, (1.0, 0.95, 0.86)),
+        ("L3_Corr_NE",     12.40, 11.20,11.12, 2.8, 4.2, 320, (1.0, 0.95, 0.86)),
+        ("L3_Corr_SE",     19.80,  5.20,11.12, 4.6, 2.8, 340, (1.0, 0.95, 0.86)),
+        ("L3_Stair_W",    -28.20,  2.80,11.12, 2.8, 3.2, 420, (1.0, 0.95, 0.86)),
+        ("L3_Stair_E",     28.20,  5.20,11.12, 2.8, 3.2, 420, (1.0, 0.95, 0.86)),
     ]
     for name, u, v, z, su, sv, energy, col in specs:
         ld = bpy.data.lights.new(f"HORT_Light_{name}", type="AREA")
@@ -2094,7 +2377,7 @@ def main():
     coll["source_feature_id"] = 232
     coll["local_coordinates"] = True
     coll["placement_origin_xy_m"] = PLACEMENT_ORIGIN_XY
-    coll["second_pass_revision"] = "r01"
+    coll["second_pass_revision"] = "r02"
 
     bpy.ops.outliner.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
     bpy.ops.file.pack_all()

@@ -1,0 +1,29 @@
+{
+ "asset": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\hovde_hall.blend",
+ "asset_sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
+ "blender": "5.3.0",
+ "scene_present": true,
+ "collection_present": true,
+ "root_present": true,
+ "root_is_identity": true,
+ "object_count": 416,
+ "mesh_count": 401,
+ "linked_libraries": [],
+ "external_images": [],
+ "objects_without_material": [],
+ "world_bounds": [
+  [
+   -43.544,
+   18.202
+  ],
+  [
+   -19.521,
+   49.124
+  ],
+  [
+   0.0,
+   20.525
+  ]
+ ],
+ "evidence_tag_counts": {}
+}

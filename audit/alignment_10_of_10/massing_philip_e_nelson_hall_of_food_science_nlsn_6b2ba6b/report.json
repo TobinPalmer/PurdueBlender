@@ -1,0 +1,116 @@
+{
+  "building_id": "massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "rank": "R115",
+  "building_name": "Philip E. Nelson Hall of Food Science (NLSN)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+  "collection_name": "Asset_massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+  "asset_sha256": "ec393a443d963e1e3a67396df750eec7571bee80230154fcb38ba78683751b29",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 250,
+    "bldg_abbr": "NLSN",
+    "address": "745 Agriculture Mall Drive, West Lafayette, IN 47907",
+    "cached_footprint": "audit/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/footprint_gis_fid250.json",
+    "aerial_reference": "audit/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/second_pass/sources/esri_z20_fid250_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -179.8848,
+        -124.1099
+      ],
+      [
+        -680.3951,
+        -614.7986
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -151.9973,
+      -647.5968
+    ],
+    "gis_heading_mod90_deg": 88.9163
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+    "live_master_bounds_world_m": [
+      [
+        -181.9044,
+        -121.7224
+      ],
+      [
+        -681.878,
+        -611.2724
+      ],
+      [
+        0.0,
+        20.92
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -151.9721,
+    -647.5823
+  ],
+  "after_world_xy_centroid": [
+    -151.9721,
+    -647.5823
+  ],
+  "before_world_bounds_m": [
+    [
+      -181.9044,
+      -121.7224
+    ],
+    [
+      -681.878,
+      -611.2724
+    ],
+    [
+      0.0,
+      20.92
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -181.9044,
+      -121.7224
+    ],
+    [
+      -681.878,
+      -611.2724
+    ],
+    [
+      0.0,
+      20.92
+    ]
+  ],
+  "structural_wall_objects": [
+    "NLSN_Exterior_Masonry"
+  ],
+  "xy_error_m": 0.0291,
+  "xy_delta_m": [
+    0.0252,
+    0.0145
+  ],
+  "rotation_err_deg": -0.2568,
+  "z_min_m": 0.0,
+  "z_max_m": 20.92,
+  "ground_elevation_notes": "Brick/limestone facades, monumental entry colonnade, lamp posts, monument sign, and shrubs sit flush at Z = 0.000 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "bike_lanes_min_m": 5.36,
+    "road_notes": "Agriculture Mall Dr East + bike lane are >= 5.36 m clear; the 3 asphalt points at SE notch (-127, -672) are strictly where campus_site.blend's loading-dock service driveway stub meets the SE loading dock notch inside GIS FID 250.",
+    "nearest_neighbors_m": {
+      "massing_mri_modular_facility_mri1_a93e22b": 0.876
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

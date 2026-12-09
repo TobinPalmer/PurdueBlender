@@ -1,0 +1,40 @@
+{
+  "verification": {
+    "status": "PASS",
+    "date": "2026-12-08",
+    "blender_version": "5.3.0",
+    "asset_count": 1994,
+    "building_count": 1993,
+    "detailed_asset_count": 110,
+    "master_placement_markers": 110,
+    "library_count": 837,
+    "missing_library_count": 0,
+    "verified_10_of_10_integrated_count": 76,
+    "pgsc_garage_master_override": {
+      "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
+      "status": "PASS"
+    },
+    "errors": []
+  },
+  "checked": {
+    "massing_phi_kappa_sigma_fid829": {
+      "collection": "Asset_massing_phi_kappa_sigma_fid829",
+      "library_filepath": "//modular\\buildings\\massing_phi_kappa_sigma_fid829.blend",
+      "marker_loc": null,
+      "world_bbox_m": [
+        [
+          875.564,
+          912.5907
+        ],
+        [
+          -218.8269,
+          -178.5191
+        ],
+        [
+          0.0,
+          10.72
+        ]
+      ]
+    }
+  }
+}

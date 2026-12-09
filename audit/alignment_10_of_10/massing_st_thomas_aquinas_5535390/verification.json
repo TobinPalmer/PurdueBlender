@@ -1,0 +1,41 @@
+{
+  "building_id": "massing_st_thomas_aquinas_5535390",
+  "rank": 47,
+  "verifier": "verifier-1",
+  "asset_sha256": "29bbf79801d450ed18cfc99b25c64aed4137f8e1b447009d1e5f60e2bd278410",
+  "passed": true,
+  "xy_error_m": 0.08,
+  "rotation_err_deg": 0.392,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 852/826 (SOTAC, 535 Mitch Daniels Blvd) & Esri aerial; Z=2m wall center err 0.080m (95.2% <=0.30m, p95 0.29m), rot +0.39 deg, clean Z_min=0.000m flush, roads clear (0.92m Waldron St), neighbors >23m. Placement_massing_st_thomas_aquinas_5535390 (21.328, -412.214) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_st_thomas_aquinas_5535390",
+    "mesh_object_count": 60,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      21.328238,
+      -412.214142,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 3e-06,
+    "evaluated_world_bounds_m": [
+      [
+        1.4882,
+        44.2282
+      ],
+      [
+        -447.0391,
+        -380.6314
+      ],
+      [
+        0.0,
+        20.1
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 95.2,
+    "road_clearance_min_m": 0.92,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; sanctuary, bell tower, and south wing align cleanly to GIS/aerial and ground flush at Z=0.0."
+  }
+}

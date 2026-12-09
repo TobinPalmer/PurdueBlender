@@ -1,0 +1,41 @@
+{
+  "building_id": "frieda_parker_hall",
+  "rank": 103,
+  "verifier": "verifier-1",
+  "asset_sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+  "passed": true,
+  "xy_error_m": 0.031,
+  "rotation_err_deg": -0.02,
+  "z_min_m": -0.24,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 409/12 (PKRF, 401 N Russell St) & Esri aerial; Z=5m wall center err 0.031m, main-wall rot -0.02 deg, exterior walls flush Z=0.000m (intentional precast footings/slabs/pavers -0.24..0.00m), vehicular roads >=2.72m clear, neighbors clear (Winifred Parker >15m across courtyard). Placement_frieda_parker_hall (-499.725, 97.475) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_frieda_parker_hall",
+    "mesh_object_count": 542,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -499.725006,
+      97.474998,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 0.0,
+    "evaluated_world_bounds_m": [
+      [
+        -535.185,
+        -472.325
+      ],
+      [
+        47.783,
+        147.177
+      ],
+      [
+        -0.24,
+        25.28
+      ]
+    ],
+    "road_clearance_min_m": 2.72,
+    "subgrade_note": "Intentional subgrade precast stair footings (-0.24m), floor slabs (-0.14m), breezeway pavers (-0.06m), and 1F tile finishes (-0.015m); exterior walls sit flush at Z=0.000m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; all residence wings and glass bridge align tightly to GIS/aerial and ground cleanly at Z=0.0."
+  }
+}

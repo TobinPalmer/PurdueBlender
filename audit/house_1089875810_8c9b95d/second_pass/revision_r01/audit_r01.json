@@ -1,0 +1,50 @@
+{
+  "asset_id": "massing_house_1089875810_8c9b95d",
+  "sha256": "1cb83fa3ddf2bfec97b4a171f01f872356bc36a87f032eecf49be872f39c38ba",
+  "scene": "Building_massing_house_1089875810_8c9b95d",
+  "collections": [
+    "Asset_massing_house_1089875810_8c9b95d"
+  ],
+  "root_empty": [
+    "AssetRoot_massing_house_1089875810_8c9b95d"
+  ],
+  "mesh_count": 102,
+  "verts": 36346,
+  "faces": 25925,
+  "light_count": 41,
+  "bad_visible_lights": [],
+  "camera_count": 0,
+  "font_count": 0,
+  "material_count": 72,
+  "packed_images": [
+    "STW_FaithArt_Tex",
+    "STW_LaundryWall_Tex",
+    "STW_LawnSign_Tex",
+    "STW_MealBoard_Tex",
+    "STW_PsalmDoor_Tex",
+    "STW_RugBlue_Tex"
+  ],
+  "unpacked_images": [],
+  "libraries": [],
+  "bounds_world": {
+    "x": [
+      -109.6268,
+      -90.7265
+    ],
+    "y": [
+      672.2426,
+      702.2074
+    ],
+    "z": [
+      -2.4,
+      13.45
+    ]
+  },
+  "sat_diff_count": 0,
+  "sat_same_count": 0,
+  "sat_diff_top": [],
+  "sat_same_top": [],
+  "glazing_total_panes": 116,
+  "glazing_blocked_count": 0,
+  "glazing_blocked": []
+}

@@ -1,0 +1,62 @@
+{
+  "building_id": "massing_hi_vine_dbdf0c5",
+  "rank": 125,
+  "official_name": "Hi Vine (Hi ViNE Apartments & Mixed-Use Retail)",
+  "address": "302 Vine Street, West Lafayette, IN 47906",
+  "architect": "KJG Architecture & Engineering (Completed 2019)",
+  "operator": "Weida Apartments",
+  "style": "Contemporary Urban Mixed-Use (5-Story Brick + 6-Story Glass & ACM Corner Towers + Structured Parking Deck)",
+  "osm_way_id": 860826644,
+  "manifest_placement_transform": "identity (campus world meters)",
+  "scene_name": "Building_massing_hi_vine_dbdf0c5",
+  "export_collection": "Asset_massing_hi_vine_dbdf0c5",
+  "root_empty": "AssetRoot_massing_hi_vine_dbdf0c5",
+  "world_bounds_m": {
+    "x": [482.1281, 525.1923],
+    "y": [-171.4009, -89.9106],
+    "z": [0.0, 19.700]
+  },
+  "as_built_datum": {
+    "stories_main_l_building": 5,
+    "stories_sw_glass_tower": 6,
+    "stories_nw_stair_tower": 6,
+    "stories_ne_parking_structure": "1F covered garage + 2F open-air elevated concrete deck",
+    "z_f1_floor": 0.00,
+    "z_f2_floor": 4.10,
+    "z_f3_floor": 7.20,
+    "z_f4_floor": 10.30,
+    "z_f5_floor": 13.40,
+    "z_main_roof": 16.50,
+    "z_main_parapet": 17.25,
+    "z_nw_stair_tower_top": 19.20,
+    "z_sw_glass_tower_top": 19.70,
+    "z_parking_deck_2f": 3.85,
+    "z_parking_parapet": 4.65
+  },
+  "verified_retail_tenants_2026": [
+    "Java House (SW Corner 302 Vine St, Suite 110)",
+    "HotBox Pizza (West Vine St South Bay)",
+    "AJ's Burgers Beer Beef (West Vine St Recessed Central Bay + Sidewalk Patio)",
+    "everbowl (West Vine St North-Mid Bay)",
+    "Village Bottle Shoppe (NW Corner 190 Vine St & Wiggins St)",
+    "Weida Apartments Leasing Office (South North St 302 Office)"
+  ],
+  "sources": [
+    {"file": "osm_hi_vine_way_860826644.geojson", "type": "footprint", "provider": "OpenStreetMap way/860826644"},
+    {"file": "esri_z19_aerial_hivine.jpg", "type": "aerial_orthophoto", "provider": "Esri World Imagery z19"},
+    {"file": "hivine_orthophoto_footprint_overlay.png", "type": "aerial_overlay", "provider": "Esri z19 + OSM way/860826644"},
+    {"file": "weida_hivine_promo.png", "type": "ground_photo", "provider": "Weida Apartments Official Exterior Photo"},
+    {"file": "weida_hivine_exterior_sign.jpg", "type": "ground_photo", "provider": "Weida Apartments Hi ViNE Vertical Sign Closeup"},
+    {"file": "kjg_hi_vine_project_render.jpg", "type": "architectural_render", "provider": "KJG Architecture & Engineering"},
+    {"file": "sv_01_sw_corner.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — SW Corner Java House & 6F Glass Tower"},
+    {"file": "sv_02_south_north_st.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — South North St Weida Office & Recessed Balconies"},
+    {"file": "sv_03_se_corner.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — SE Corner 2-Story Garage Drive-Through Portal & East Wall"},
+    {"file": "sv_04_west_south_vine.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — West Vine St Recessed Gray-Brick Central Bay & AJ's Patio"},
+    {"file": "sv_05_west_mid_vine.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — West Vine St everbowl Storefront & Striped Brick Rhythm"},
+    {"file": "sv_06_west_north_vine.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — West Vine St Village Bottle Shoppe & Planters"},
+    {"file": "sv_07_nw_corner.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — NW Corner 6F Silver ACM Stair Tower & HI VINE Sign"},
+    {"file": "sv_08_north_wiggins.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — North Wiggins St Striped Brick Wall & 1F Garage Entry (7'-0\" Clearance)"},
+    {"file": "sv_09_ne_courtyard.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — NE Oblique Showing East Courtyard Wing & Concrete Podium"},
+    {"file": "sv_10_east_courtyard.jpg", "type": "street_view", "provider": "Google Street View (March 2026, leaf-off) — East Courtyard Elevations, Recessed Balconies & Parking Deck Wall"}
+  ]
+}

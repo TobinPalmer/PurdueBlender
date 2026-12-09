@@ -1,0 +1,219 @@
+{
+  "building_id": "massing_house_301837281_58ead22",
+  "rank": 127,
+  "official_code": "SOFGD",
+  "official_name": "Phi Gamma Delta (FIJI \u2014 Lambda Iota Chapter)",
+  "address": "640 N Russell Street, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "excluded_from_master": false,
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_house_301837281_58ead22.blend",
+  "collection": "Asset_massing_house_301837281_58ead22",
+  "asset_sha256": "396beeb6b8e1058e902f65de187c4d242997a72d4f3d37133d2c57f36d468c4e",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 695, legacy FID 787 \u2014 pre-2026 historic 1926 C-plan) + OSM Way 301837281 + Esri z=19 aerial + April 2026 GSV & 2025 Luminaut architectural plans (2026 South Lyles Addition)",
+    "live_feature_ids": [
+      695
+    ],
+    "legacy_feature_ids": [
+      787,
+      "OSM Way 301837281"
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_house_301837281_58ead22/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -447.9893,
+        -415.7329
+      ],
+      [
+        380.786,
+        425.7222
+      ],
+      [
+        -3.27,
+        12.42
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -447.675,
+        -417.661
+      ],
+      [
+        383.648,
+        425.215
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -432.668,
+      404.4315
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -442.6678,
+        -417.9699
+      ],
+      [
+        397.9811,
+        423.298
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -430.3188,
+      410.6395
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -430.9837,
+      410.9521
+    ],
+    "gis_primary_area_m2": 562.56,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -5.0072,
+      "dx_max": 0.3089,
+      "dy_min": -14.3331,
+      "dy_max": 1.917
+    },
+    "wall_vs_gis_ref_center_err_m": 6.6376,
+    "all_mesh_vs_gis_center_err_m": 7.5447,
+    "primary_ground_truth_xy_err_m": 0.056,
+    "historic_1926_wing_bbox_m": [
+      [
+        -447.675,
+        -417.661
+      ],
+      [
+        397.602,
+        425.215
+      ]
+    ],
+    "historic_1926_wing_vs_gis_center_err_m": 2.4718,
+    "historic_1926_masonry_bbox_m": [
+      [
+        -443.039,
+        -417.661
+      ],
+      [
+        397.602,
+        423.584
+      ]
+    ],
+    "historic_1926_masonry_vs_gis_center_err_m": 0.056
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -447.9893,
+        -415.7329
+      ],
+      [
+        380.786,
+        425.7222
+      ],
+      [
+        -3.27,
+        12.42
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -447.675,
+        -417.661
+      ],
+      [
+        383.648,
+        425.215
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -432.668,
+      404.4315
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -442.6678,
+        -417.9699
+      ],
+      [
+        397.9811,
+        423.298
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -430.3188,
+      410.6395
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -430.9837,
+      410.9521
+    ],
+    "gis_primary_area_m2": 562.56,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -5.0072,
+      "dx_max": 0.3089,
+      "dy_min": -14.3331,
+      "dy_max": 1.917
+    },
+    "wall_vs_gis_ref_center_err_m": 6.6376,
+    "all_mesh_vs_gis_center_err_m": 7.5447,
+    "primary_ground_truth_xy_err_m": 0.056,
+    "historic_1926_wing_bbox_m": [
+      [
+        -447.675,
+        -417.661
+      ],
+      [
+        397.602,
+        425.215
+      ]
+    ],
+    "historic_1926_wing_vs_gis_center_err_m": 2.4718,
+    "historic_1926_masonry_bbox_m": [
+      [
+        -443.039,
+        -417.661
+      ],
+      [
+        397.602,
+        423.584
+      ]
+    ],
+    "historic_1926_masonry_vs_gis_center_err_m": 0.056
+  },
+  "rotation_err_deg": 0.394,
+  "z_min_m": -3.27,
+  "z_max_m": 12.42,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "Exterior walls, west/north porches, and landscaping sit flush at Z=0.000 m. Subzero geometry (Z_min=-3.270 m) is an intentional modeled walkable lower-level basement (FIJI_B0_* rooms, stairs, and foundation walls to Z=-3.27 m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 1.8,
+      "min_road_dist_upper_m": 1.8,
+      "notes": "Zero overlaps with public streets (W Stadium Ave >15m N, N Russell St >10m W, East alley >1.8m E of X_max=-417.66m). The 125.7 m2 road overlap in master_snapshot.json is strictly an outdated private parking-lot driveway stub (X=-440..-415, Y=385..392) in pre-2026 campus_site.blend that sits beneath the newly built 2026 South Lyles Addition (Y=384.6..398.0m, verified by April 2026 GSV & 2025 Luminaut plans)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (0 building_overlaps in master_snapshot.json; Waldron Square >12m east across alley, 600 Russell St >26m south)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "extra_note": "Historic 1926 masonry house (Y>=397.5m, excluding NW lawn trees/flagpole at X=-447.7m) matches pre-2026 Purdue GIS FID 695 within 0.056m center error (X=[-443.039, -417.661] vs [-442.668, -417.97], Y=[397.602, 423.584] vs [397.981, 423.298]); southern extension Y=384.6..398.0m is the documented 2026 South Lyles Addition.",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_house_301837281_58ead22/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_house_301837281_58ead22/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

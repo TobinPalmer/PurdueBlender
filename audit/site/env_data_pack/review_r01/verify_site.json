@@ -1,0 +1,215 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:17:28Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\campus_site.blend",
+  "asset_sha256": "1b498744fa2e5512d9ccd924b9e4d59e16062caf219519c1bc7a63fadc236322",
+  "file_size_bytes": 1627926,
+  "blender_version": "5.3.0",
+  "module_type": "terrain",
+  "precinct_id": null,
+  "passed": false,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": false,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 1,
+    "objects_total": 287,
+    "materials_total": 26,
+    "libraries": [],
+    "images": {
+      "packed": 0,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 12,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [
+        {
+          "object": "Purdue_Terrain_Ground",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "birck_nanotechnology_center",
+            "flex_lab",
+            "hall_for_discovery_and_learning_research",
+            "massing_3rd_and_west_ffa3d05",
+            "massing_earhart_hall_0f14209",
+            "massing_first_street_towers_east_fste_c9b22d3",
+            "massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+            "massing_herrick_laboratories_2138103",
+            "massing_hillenbrand_hall_a71e418",
+            "massing_hockmeyer_hall_of_structural_biology_hock_4d524ab"
+          ],
+          "count": 20
+        },
+        {
+          "object": "Purdue_Road_Asphalt_Surface",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "massing_house_1034040095_378b714",
+            "massing_house_587549840_07f2e96",
+            "massing_union_club_hotel_0d22460",
+            "massing_young_hall_yong_cae1b95"
+          ],
+          "count": 4
+        },
+        {
+          "object": "Purdue_Dedicated_Green_Bike_Lanes",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "massing_house_117396612_888779e",
+            "massing_house_301958646_8b88cf5"
+          ],
+          "count": 2
+        },
+        {
+          "object": "Purdue_Raised_Concrete_Curbs",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "bechtel_innovation_design_center_bidc",
+            "david_and_bonnie_brunner_farm_animal_hospital",
+            "life_science_plant_and_soils_laboratory",
+            "massing_chauncey_cooperative_fid805",
+            "massing_hawkins_hall_282335f",
+            "massing_house_1034040095_378b714",
+            "massing_house_1089874437_ea476fc",
+            "massing_house_117396612_888779e",
+            "massing_house_301836117_14fb0cb",
+            "massing_house_301836569_223074a"
+          ],
+          "count": 28
+        },
+        {
+          "object": "Purdue_Road_Yellow_Striping",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "massing_house_1034040095_378b714",
+            "massing_house_587549840_07f2e96",
+            "massing_union_club_hotel_0d22460",
+            "massing_young_hall_yong_cae1b95"
+          ],
+          "count": 4
+        },
+        {
+          "object": "Purdue_Intersection_Crosswalk_Stripes",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "purdue_memorial_union",
+            "stewart_center"
+          ],
+          "count": 2
+        },
+        {
+          "object": "WALC_Entrance_Herringbone_Brick_Apron",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "walc"
+          ],
+          "count": 1
+        },
+        {
+          "object": "Purdue_Elevated_Sidewalks_Wide",
+          "role": "hardscape",
+          "overlapping_buildings": [
+            "beering_hall",
+            "brown_laboratory_of_chemistry",
+            "elliott_hall_of_music",
+            "krannert_building",
+            "lyles_porter_hall",
+            "massing_cary_quadrangle_east_cqe_230c813",
+            "massing_cary_quadrangle_northeast_cqne_0a76fca",
+            "massing_cary_quadrangle_south_cqs_7ee2283",
+            "massing_chaney_hale_hall_of_science_chas_6bb9ef7",
+            "massing_france_a_c_rdova_recreational_sports_center_ae69df0"
+          ],
+          "count": 31
+        },
+        {
+          "object": "Fountain_Perimeter_Bench_90",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "Fountain_Perimeter_Bench_135",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "EngFountain_Teak_Bench_Seat_90",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        },
+        {
+          "object": "EngFountain_Teak_Bench_Seat_135",
+          "role": "prop",
+          "overlapping_buildings": [
+            "massing_forney_hall_of_chemical_engineering_frny_d94ba3a"
+          ],
+          "count": 1
+        }
+      ],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": -14.0,
+        "max_z_m": 13.2,
+        "checked_objects": 190
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 0,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 190,
+      "static_total_faces": 48292,
+      "static_total_verts": 97226,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": [
+    "12 mesh object(s) clip inside building footprints."
+  ]
+}

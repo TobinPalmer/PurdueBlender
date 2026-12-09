@@ -1,0 +1,111 @@
+{
+  "asset_id": "massing_sigma_chi_fid828",
+  "building_name": "Sigma Chi Fraternity (Delta Delta Chapter)",
+  "address": "202 Littleton St, West Lafayette, IN 47906",
+  "rank": 176,
+  "revision": "revision_r03",
+  "asset_path": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/massing_sigma_chi_fid828.blend",
+  "builder_script": "/Users/tobin/Documents/Code/Blender/PurdueMap/modular/buildings/build_massing_sigma_chi_fid828_second_pass.py",
+  "asset_sha256": "c6a577a02625a044a8b30f58a50ad51302491be69c2467f231e851bb499e8967",
+  "file_size_bytes": 5286723,
+  "contract": {
+    "scenes": [
+      "Building_massing_sigma_chi_fid828"
+    ],
+    "collections": [
+      "Asset_massing_sigma_chi_fid828"
+    ],
+    "cameras": [],
+    "fonts": [],
+    "unpacked_images": [],
+    "packed_images": [
+      [
+        "SC_ArtComposite",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtCrest",
+        [
+          1024,
+          768
+        ]
+      ],
+      [
+        "SC_ArtLandscape",
+        [
+          1024,
+          768
+        ]
+      ]
+    ],
+    "external_libs": [],
+    "light_count": 47,
+    "bad_lights": [],
+    "mesh_count": 6,
+    "total_triangles": 144546
+  },
+  "sat_coplanar_audit_summary": {
+    "4mm": {
+      "diff_mat_same_facing": 0,
+      "cross_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_same_facing": 0
+    },
+    "6mm": {
+      "diff_mat_same_facing": 0,
+      "cross_obj_same_mat_same_facing": 0,
+      "same_obj_same_mat_same_facing": 0
+    }
+  },
+  "interior_protrusions": {
+    "xy_outside_footprint_verts": 0,
+    "above_roof_envelope_verts": 0,
+    "below_floor1_slab_verts": 0
+  },
+  "glazing_audit": {
+    "total_ext_window_panes": 60,
+    "blocked_inward_count": 0,
+    "blocked_outward_count": 0
+  },
+  "f3_and_materials": {
+    "directions_tested_per_light": 124,
+    "light_placement_issues": [],
+    "has_3f_rear_stair_light": true,
+    "exposed_exterior_material_hits": 0,
+    "exposed_samples": [],
+    "materials_with_bump_or_normal": 44,
+    "total_materials": 53
+  },
+  "r02_findings_resolved": {
+    "R2-E01": "Narrowed rear dormer limestone lintel overhang (0.03m, drip_mold=False) and widened dormer roof gable (1.36m half-eave) providing 19cm clearance below slate roof \u2014 zero lintel protrusion.",
+    "R2-I01": "Applied side_mat='SC_PlasterWall' to all gable & dormer window reveals across front, North, South, East gables and rear dormers \u2014 62-direction x 2 height raycasts from all 47 lights yield 0 exposed SC_Stucco/SC_Brick/SC_SlateRoof hits.",
+    "R2-I02": "Relocated 3F East Stair Hall & 3F Rear Stairwell ceiling drum luminaires cleanly onto flat Z=10.55m collar ceiling (u=11.45 & u=11.65) \u2014 zero sloped-ceiling clipping.",
+    "R2-I03": "Added continuous oak/walnut balustrade guarding the right 3F rear stairwell walkway (u=13.05, v=18.56..22.24) and set top_newel=False on 2F->3F rear stair flight so left side terminates cleanly into one single crisp terminal newel post.",
+    "R2-I04": "Cut true rectangular holes through all 1F/2F/3F marble vanity countertops, hollowed vanity cabinet tops below bowls, built deep concave smooth-shaded rounded-rectangle porcelain undermount basins with chrome drains & dark throats, and replaced blocky faucets with smooth 12-segment curved chrome gooseneck faucets + hot/cold lever handles.",
+    "R2-I05": "Rebuilt Floor 1, 2 & 3 slabs via add_seamless_slab_2d() with exact shared welded vertices and zero internal partition seams \u2014 completely eliminated all white floor-gap seams and flat ceiling seam grooves while preserving 0/0/0 SAT.",
+    "R2-I06": "Restored full white subway-tile kitchen backsplash, range backguard, warming shelf, cast-iron grates, 6 control knobs, twin stainless oven doors/handles & island cookware (stockpot, butcher block + knife, mixing bowl, stacked plates); added continuous exterior-wall oak baseboards across all 6 exterior walls on Floors 1\u20133; upgraded armchairs with rolled armrests, sofas with softly tilted plump superellipsoid throw pillows, and bedroom nightstands with legs, 2 drawer fronts, brass knobs & warm bedside lamps."
+  },
+  "renders_exterior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_exterior/ext_01_front_hero_sw.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_exterior/ext_02_rear_courtyard_se.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_exterior/ext_03_rear_dormer_close.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_exterior/ext_04_portal_close.png"
+  ],
+  "renders_interior": [
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_01_1f_foyer_baseboards.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_02_1f_greathall_lounge.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_03_1f_kitchen_restored.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_04_1f_powder_hollow_sink.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_05_2f_stair_seamless_flr.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_06_2f_north_corr_seamless.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_07_2f_bath_hollow_sinks.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_08_3f_lounge_pillows.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_09_3f_bed303_nightstand.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_10_3f_landing_flush_drum.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_11_3f_rear_stair_guarded.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_12_3f_north_corr_gable.png",
+    "/Users/tobin/Documents/Code/Blender/PurdueMap/audit/massing_sigma_chi_fid828/second_pass/revision_r03/renders_interior/int_13_3f_bath_hollow_sinks.png"
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "building_id": "massing_smalley_center_1902608",
+  "rank": 162,
+  "building_name": "John C. Smalley Center for Housing and Food Services Administration (SMLY)",
+  "revision": "revision_r03",
+  "asset_path": "modular/buildings/massing_smalley_center_1902608.blend",
+  "asset_sha256": "21f2e2a951f79b2ba0fcd8d61b9c49ab3520d5d0ce449ce314675df32b0b0a0b",
+  "scene_name": "Building_massing_smalley_center_1902608",
+  "scene_match": true,
+  "collections": [
+    "Asset_massing_smalley_center_1902608"
+  ],
+  "only_target_collection": true,
+  "root_name": "AssetRoot_massing_smalley_center_1902608",
+  "object_count": 75,
+  "mesh_count": 6,
+  "light_count": 68,
+  "bad_visible_lights": [],
+  "camera_count": 0,
+  "empty_count": 1,
+  "font_objects": [],
+  "stray_objects": [],
+  "total_verts": 90096,
+  "total_faces": 63699,
+  "material_count": 52,
+  "images": [],
+  "external_fonts": [],
+  "all_fonts": [],
+  "external_libs": [],
+  "world_bounds": {
+    "x": [
+      -831.7651,
+      -786.0978
+    ],
+    "y": [
+      -56.4844,
+      -23.8222
+    ],
+    "z": [
+      0.0,
+      8.29
+    ],
+    "dx": 45.6673,
+    "dy": 32.6622,
+    "dz": 8.29
+  },
+  "baseline_bounds": {
+    "x": [
+      -831.7303,
+      -785.9567
+    ],
+    "y": [
+      -56.6238,
+      -23.6828
+    ],
+    "z": [
+      0.0,
+      7.6
+    ]
+  },
+  "sat_coplanar_4mm": 0,
+  "sat_coplanar_6mm": 0,
+  "cross_obj_same_mat_sat_4mm": 0,
+  "cross_obj_same_mat_sat_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 1434,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "SM_ExteriorShell",
+      "verts": 3776,
+      "faces": 2832,
+      "materials": 2,
+      "bounds_z": [
+        0.16,
+        7.52
+      ]
+    },
+    {
+      "name": "SM_RoofAndMechanical",
+      "verts": 2184,
+      "faces": 1488,
+      "materials": 6,
+      "bounds_z": [
+        7.06,
+        8.29
+      ]
+    },
+    {
+      "name": "SM_ArchitecturalTrim",
+      "verts": 13664,
+      "faces": 10939,
+      "materials": 7,
+      "bounds_z": [
+        0.0,
+        7.6
+      ]
+    },
+    {
+      "name": "SM_Glazing",
+      "verts": 3048,
+      "faces": 2286,
+      "materials": 2,
+      "bounds_z": [
+        0.28,
+        6.345
+      ]
+    },
+    {
+      "name": "SM_InteriorStructure",
+      "verts": 5512,
+      "faces": 4088,
+      "materials": 14,
+      "bounds_z": [
+        0.0,
+        6.94
+      ]
+    },
+    {
+      "name": "SM_InteriorFurnishings",
+      "verts": 61912,
+      "faces": 42066,
+      "materials": 37,
+      "bounds_z": [
+        0.16,
+        6.825
+      ]
+    }
+  ],
+  "renders_exterior": [
+    "audit/massing_smalley_center_1902608/second_pass/revision_r03/renders_exterior/ext_01_nw_hero.png",
+    "audit/massing_smalley_center_1902608/second_pass/revision_r03/renders_exterior/ext_08_north_notch_closeup.png"
+  ],
+  "renders_interior": [
+    "audit/massing_smalley_center_1902608/second_pass/revision_r03/renders_interior/int_06_main_stairwell_f1.png",
+    "audit/massing_smalley_center_1902608/second_pass/revision_r03/renders_interior/int_07_main_stairwell_f2.png",
+    "audit/massing_smalley_center_1902608/second_pass/revision_r03/renders_interior/int_07b_f2_landing_north_atrium.png"
+  ]
+}

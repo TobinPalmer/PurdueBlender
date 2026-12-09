@@ -7,24 +7,26 @@
 # Plan outlines are evidence (BCCE 2006 2nd-floor plan); the fit-out is an ESTIMATE (interior_layout.md).
 # ----------------------------------------------------------------------------------------------
 
-def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
-    """Polished veined stone: distorted wave bands; the band troughs give thin light veins."""
+def mat_marble(name, c0, c1, vein, rough=0.14, vscale=0.55, distortion=11.0):
+    """Polished veined stone using 3D Object coordinates (zero UV stretching on sloped balustrades!)."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, c1, rough)
-    uv = _uv(nt)
+    b = _principled(nt, c1, rough, spec=0.65)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    tc.location = (-900, 0)
+    vec = tc.outputs['Object']
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
     w.bands_direction = 'DIAGONAL'
     _set(w, 'Scale', vscale)
     _set(w, 'Distortion', distortion)
-    _set(w, 'Detail', 6.0)
-    _set(w, 'Detail Scale', 1.4)
-    nt.links.new(uv, w.inputs['Vector'])
+    _set(w, 'Detail', 7.0)
+    _set(w, 'Detail Scale', 1.6)
+    nt.links.new(vec, w.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB')
     els = r.color_ramp.elements
     els[0].position, els[0].color = 0.0, _rgba(vein)
-    els[1].position, els[1].color = 0.012, _rgba(c1)
-    for pos, c in ((0.35, c0), (0.75, c1), (1.0, c0)):
+    els[1].position, els[1].color = 0.010, _rgba(c1)
+    for pos, c in ((0.22, c0), (0.60, c1), (1.0, c0)):
         e = els.new(pos)
         e.color = _rgba(c)
     nt.links.new(w.outputs['Fac'], r.inputs['Fac'])
@@ -33,32 +35,35 @@ def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
     return m
 
 
-def mat_reeded(name, color, rough=0.35, scale=15.0):
-    """Translucent reeded (horizontally ribbed) glass: rough transmission plus a banded bump."""
+def mat_reeded(name, color, rough=0.22, scale=15.0):
+    """Smooth semi-frosted translucent architectural glass screen (matches leighty_commons_1.jpg)."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, color, rough)
-    _set(b, ('Transmission Weight', 'Transmission'), 0.9)
-    _set(b, 'IOR', 1.45)
-    uv = _uv(nt)
-    w = nt.nodes.new('ShaderNodeTexWave')
-    w.wave_type = 'BANDS'
-    w.bands_direction = 'Y'
-    _set(w, 'Scale', scale)
-    _set(w, 'Distortion', 0.0)
-    nt.links.new(uv, w.inputs['Vector'])
-    _bump(nt, b, w.outputs['Fac'], 0.3, 0.003)
-    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    tr.inputs['Color'].default_value = _rgba((0.76, 0.78, 0.80))
+    gl = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    _set(gl, 'Base Color', _rgba(color))
+    _set(gl, 'Roughness', rough)
+    _set(gl, ('Specular IOR Level', 'Specular'), 0.6)
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    mix.inputs[0].default_value = 0.52
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(gl.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    try:
+        m.blend_method = 'HASHED'
+    except Exception:
+        pass
     return m
 
 
 MATDEF['display'] = lambda n: mat_emit(n, (0.32, 0.52, 0.75), 1.0)
-# Leighty Commons / lobby finishes read from audit/wetherill_lab/reference_commons.jpg (2014 Commons photo):
-# dark burgundy veined stone piers and bands, white stepped ceiling with warm cove light, glass cylinder
-# pendants, stone-topped study counter with a reeded glass divider on steel posts
-MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.13, 0.035, 0.03), (0.27, 0.085, 0.07), (0.60, 0.52, 0.50))
-MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.82, 0.85, 0.86))
-MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.84, 0.62), 5.0)
-MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.92, 0.78), 4.0)
+# r03 Leighty Commons / lobby finishes calibrated directly against leighty_commons_1.jpg:
+# deep mahogany-burgundy veined marble (3D Object-mapped), smooth frosted glass study screen,
+# warm golden-amber cylinder pendants, stepped smooth white plaster coffer.
+MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.026, 0.007, 0.008), (0.072, 0.019, 0.018), (0.44, 0.38, 0.35))
+MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.86, 0.88, 0.90))
+MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.85, 0.60), 5.5)
+MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.86, 0.58), 4.8)
 MATDEF['counter_stone'] = lambda n: mat_stone(n, (0.58, 0.52, 0.42), (0.68, 0.62, 0.51), 0.35, 6.0, 0.01)
 MATDEF['carpet'] = lambda n: mat_plain(n, (0.17, 0.12, 0.11), 0.95, noise=0.08)
 MATDEF['label_white'] = lambda n: mat_plain(n, (0.85, 0.85, 0.82), 0.5)
@@ -241,12 +246,13 @@ def build_lobby(B):
     cf = B('WTHR2_Lobby_Coffer')
     zc = CEIL[2] - 0.005
     xa, xb, ya, yb = -W, W, y_in, -20.075
+    cf.box(xa, ya, zc - 0.012, xb, yb, zc, 'ceiling_flat')     # smooth white plaster coffer field (no acoustic grid)
     for k, (inset, dz) in enumerate(((0.0, 0.50), (0.75, 0.25))):
         x0, x1, y0, y1 = xa + inset, xb - inset, ya + inset, yb - inset
         w = 0.75
         for (bx0, by0, bx1, by1) in ((x0, y0, x1, y0 + w), (x0, y1 - w, x1, y1), (x0, y0 + w, x0 + w, y1 - w),
                                      (x1 - w, y0 + w, x1, y1 - w)):
-            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling')
+            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling_flat')
         zl = zc - dz + 0.02
         xi0, xi1, yi0, yi1 = x0 + w + 0.005, x1 - w - 0.005, y0 + w + 0.005, y1 - w - 0.005
         lt.poly([(xi0, yi0, zl), (xi1, yi0, zl), (xi1, yi0, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (0, 1, 0))
@@ -324,10 +330,13 @@ def build_commons(B):
         sb.box(xw + 0.68, yp - 0.02, zf, xw + 0.72, yp + 0.02, zf + 0.74, 'steel')
     sb.box(xw, -29.9, zf + 0.78, xw + 0.2, -24.1, zf + 0.95, 'casework')
     sb.box(LOBBY_W - 0.13, -29.9, zf + 0.95, xw + 0.2, -24.1, zf + 0.98, 'phenolic')
-    gl.box(LOBBY_W - 0.01, -29.9, zf + 0.98, LOBBY_W + 0.01, -24.1, zf + 1.45, 'glass_reeded')
-    sb.box(LOBBY_W - 0.02, -29.9, zf + 1.45, LOBBY_W + 0.02, -24.1, zf + 1.48, 'steel')
+    gl.box(LOBBY_W - 0.008, -29.9, zf + 0.98, LOBBY_W + 0.008, -24.1, zf + 1.45, 'glass_reeded')
+    # Slim brushed-chrome clamps and delicate top edge cap matching leighty_commons_1.jpg
+    sb.box(LOBBY_W - 0.012, -29.9, zf + 1.45, LOBBY_W + 0.012, -24.1, zf + 1.468, 'steel')
     for yp in (-29.85, -28.4, -27.0, -25.55, -24.15):
-        sb.box(LOBBY_W - 0.02, yp - 0.02, zf + 0.98, LOBBY_W + 0.02, yp + 0.02, zf + 1.45, 'steel')
+        sb.cyl(LOBBY_W, yp, zf + 0.98, zf + 1.45, 0.011, 'steel', 8)
+        for zcl in (zf + 1.06, zf + 1.38):
+            sb.box(LOBBY_W - 0.018, yp - 0.025, zcl - 0.022, LOBBY_W + 0.018, yp + 0.025, zcl + 0.022, 'steel')
     for k in range(7):
         y = -29.3 + 0.8 * k
         sb.box(xw + 0.2, y - 0.05, zf + 0.83, xw + 0.21, y + 0.05, zf + 0.90, 'label_white')
@@ -409,23 +418,32 @@ def build_display_wall(B, zf):
 
 
 def build_booths(B, zf):
-    """Four high-back booth seats with small round tables on the hall wall between the east WTHR 200 door
-    and the lift (interior_layout.md 6, 2H01; sizes ESTIMATE)."""
+    """Four high-back acoustic charging booths with tailored cushions, oak trim caps, power ports,
+    and round oak pedestal tables on the hall wall between the east WTHR 200 door and lift (2H01)."""
     bo = B('Leighty_Commons_Booths')
     f = Face('y', -17.45, -1)                                # d grows south into 2H01
     for k in range(4):
         u0 = 6.0 + 0.95 * k
-        u1 = u0 + 0.9
-        f.box(bo, u0, u1, 0.0, 0.12, zf, zf + 1.40, 'booth_grey')                  # high back
-        f.box(bo, u0 + 0.06, u1 - 0.06, 0.12, 0.15, zf + 0.62, zf + 1.30, 'teal')   # upholstered back panel
-        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.62, zf, zf + 0.42, 'booth_grey')    # seat base
-        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.60, zf + 0.42, zf + 0.50, 'teal')   # seat cushion
+        u1 = u0 + 0.90
+        # Sculpted acoustic shell with dark plinth kick and oak cap rail
+        f.box(bo, u0, u1, 0.0, 0.11, zf, zf + 1.36, 'booth_grey')                  # back shell
+        f.box(bo, u0 - 0.01, u1 + 0.01, 0.0, 0.13, zf + 1.36, zf + 1.40, 'oak')    # oak top cap
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.11, 0.18, zf + 0.56, zf + 1.28, 'teal')  # plush back cushion
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.16, 0.21, zf + 0.56, zf + 0.78, 'teal')  # lumbar bolster
+        f.box(bo, u0 + 0.06, u1 - 0.06, 0.08, 0.56, zf, zf + 0.10, 'base_dark')    # recessed toe kick
+        f.box(bo, u0 + 0.04, u1 - 0.04, 0.11, 0.60, zf + 0.10, zf + 0.40, 'booth_grey')
+        f.box(bo, u0 + 0.04, u1 - 0.04, 0.11, 0.63, zf + 0.40, zf + 0.50, 'teal')  # rounded seat cushion
+        # Stepped/tapered acoustic side privacy wings with oak trim edge
         for uw in (u0, u1 - 0.05):
-            f.box(bo, uw, uw + 0.05, 0.12, 0.70, zf, zf + 1.25, 'booth_grey')     # side wings
+            f.box(bo, uw, uw + 0.05, 0.11, 0.68, zf, zf + 0.85, 'booth_grey')
+            f.box(bo, uw, uw + 0.05, 0.11, 0.52, zf + 0.85, zf + 1.36, 'booth_grey')
+            f.box(bo, uw - 0.005, uw + 0.055, 0.11, 0.53, zf + 1.36, zf + 1.40, 'oak')
+        # Power/USB outlet faceplate on lower side wing
+        f.box(bo, u0 + 0.05, u0 + 0.06, 0.34, 0.44, zf + 0.22, zf + 0.30, 'steel')
         p = f.p((u0 + u1) / 2.0, 1.05, 0.0)
-        bo.cyl(p[0], p[1], zf + 0.72, zf + 0.75, 0.28, 'oak', 16)                 # round table
-        bo.cyl(p[0], p[1], zf + 0.02, zf + 0.72, 0.03, 'steel', 8)
-        bo.cyl(p[0], p[1], zf, zf + 0.02, 0.2, 'steel', 12)
+        bo.cyl(p[0], p[1], zf + 0.72, zf + 0.755, 0.30, 'oak', 16)                 # round oak table
+        bo.cyl(p[0], p[1], zf + 0.02, zf + 0.72, 0.032, 'steel', 10)
+        bo.cyl(p[0], p[1], zf, zf + 0.02, 0.22, 'steel', 14)
 
 
 def place_font(name, pos, theta_deg, width, height, mat):
@@ -483,20 +501,86 @@ def relocate_commons_fonts():
 
 
 def hang_sculpture():
-    """Caffeine-molecule light sculpture: re-hung in the double-height entrance volume, 0.75 scale."""
-    M4 = (Matrix.Translation(to_local((0.0, -27.2, 5.65))) @ Matrix.Rotation(THETA, 4, 'Z') @
+    """Caffeine-molecule light sculpture (r03): re-hung in the double-height entrance volume, thickened
+    matte-black tubular bonds (2.45x radial), matte-black carbon hubs (C2/C4/C5/C6/C8), vivid glowing
+    emerald-green nitrogens (N1/N3/N7/N9), coral-pink oxygens (O2/O6), and electric-cyan terminal CH3
+    clusters matching leighty_commons_1.jpg!"""
+    M4 = (Matrix.Translation(to_local((0.0, -27.2, 5.55))) @ Matrix.Rotation(THETA, 4, 'Z') @
           Matrix.Scale(0.75, 4) @ Matrix.Translation((0.0, 0.0, -5.6)))
     objs = [o for o in bpy.data.objects if o.name.startswith('Leighty_Commons_Molecular')]
     apply_world(objs, M4)
     n = len(objs)
+    m_black = M('sculpt_black')
+    m_cyan = M('sculpt_cyan')
+    m_green = M('sculpt_green')
+    m_coral = M('sculpt_coral')
+    methyl_centers = []
     for o in objs:
-        for ms in o.material_slots:
-            m = ms.material
-            if m is None or m.node_tree is None:
-                continue
-            for nd in m.node_tree.nodes:
-                for nm in ('Emission Strength', 'Strength'):
-                    s = nd.inputs.get(nm)
-                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 1.0:
-                        s.default_value = 1.0
-    log('sculpture objects re-hung:', n)
+        if o.type != 'MESH' or o.data is None:
+            continue
+        nm = o.name
+        if 'MolecularSculpture_Rod' in nm:
+            # Thicken bond cylinder radially (2.45x) around its local longest axis without altering length!
+            me = o.data
+            if me.users > 1:
+                me = me.copy()
+                o.data = me
+            vs = [v.co.copy() for v in me.vertices]
+            if vs:
+                c = sum(vs, Vector((0, 0, 0))) / len(vs)
+                spans = [max(v[i] for v in vs) - min(v[i] for v in vs) for i in range(3)]
+                axis_i = spans.index(max(spans))
+                for v in me.vertices:
+                    d = v.co - c
+                    for i in range(3):
+                        if i != axis_i:
+                            d[i] *= 2.45
+                    v.co = c + d
+                me.update()
+            o.data.materials.clear()
+            o.data.materials.append(m_black)
+        elif 'MolecularLED_Node_' in nm:
+            me = o.data
+            if me.users > 1:
+                me = me.copy()
+                o.data = me
+            if '_Methyl_' in nm:
+                mat_use, sc = m_black, 1.18          # Methyl C hub is matte black; 3 glowing cyan H globes branch off it!
+                methyl_centers.append(o.matrix_world.translation.copy())
+            elif any(nm.endswith('_' + k) for k in ('C2', 'C4', 'C5', 'C6', 'C8')):
+                mat_use, sc = m_black, 1.24          # Ring carbon junctions are bold matte-black spheres
+            elif any(nm.endswith('_' + k) for k in ('N1', 'N3', 'N7', 'N9')):
+                mat_use, sc = m_green, 1.12          # Ring nitrogen nodes glow vivid emerald-green
+            elif any(nm.endswith('_' + k) for k in ('O2', 'O6')):
+                mat_use, sc = m_coral, 1.18          # Carbonyl oxygens glow vivid coral-pink
+            else:
+                mat_use, sc = m_cyan, 1.15
+            vs = [v.co.copy() for v in me.vertices]
+            if vs:
+                c = sum(vs, Vector((0, 0, 0))) / len(vs)
+                for v in me.vertices:
+                    v.co = c + (v.co - c) * sc
+                me.update()
+            o.data.materials.clear()
+            o.data.materials.append(mat_use)
+    # Add the iconic 3D tetrahedral glowing-cyan hydrogen branches on each Methyl carbon hub (matching
+    # leighty_commons_1.jpg where 3 glowing cyan globes radiate in 3D from each matte-black methyl hub!)
+    if methyl_centers:
+        coll = bpy.data.collections[COLL]
+        root = bpy.data.objects[ROOT]
+        arm_acc = Acc()
+        dirs = [(0.52, 0.36, 0.42), (-0.42, 0.44, -0.45), (0.34, -0.52, -0.32)]
+        # Inverse rotate local world coords back to BF so mesh_from_acc rotates them cleanly into local frame
+        for idx_m, p_loc in enumerate(methyl_centers):
+            bx = p_loc.x * _C + p_loc.y * _S
+            by = -p_loc.x * _S + p_loc.y * _C
+            bz = p_loc.z
+            sgn = 1.0 if idx_m % 2 == 0 else -1.0
+            for dx, dy, dz in dirs:
+                p0 = (bx, by, bz)
+                p1 = (bx + sgn * dx, by + dy, bz + dz)
+                arm_acc.beam(p0, p1, 0.085, 0.085, 'sculpt_black')
+                arm_acc.sphere(p1[0], p1[1], p1[2], 0.145, 'sculpt_cyan', 14, 10)
+        mesh_from_acc('WTHR2_Molecular_MethylArms', arm_acc, coll, root,
+                      bpy.data.objects.get('WTHR2_Molecular_MethylArms'))
+    log('sculpture objects re-hung & upgraded:', n, '| methyl clusters:', len(methyl_centers))

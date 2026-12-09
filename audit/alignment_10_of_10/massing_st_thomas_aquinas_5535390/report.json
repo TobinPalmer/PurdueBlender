@@ -1,0 +1,173 @@
+{
+  "building_id": "massing_st_thomas_aquinas_5535390",
+  "rank": 47,
+  "official_code": "SOTAC",
+  "official_name": "St. Thomas Aquinas Center",
+  "address": "535 Mitch Daniels Blvd (535 W State St), West Lafayette, IN",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_st_thomas_aquinas_5535390.blend",
+  "collection": "Asset_massing_st_thomas_aquinas_5535390",
+  "asset_sha256": "29bbf79801d450ed18cfc99b25c64aed4137f8e1b447009d1e5f60e2bd278410",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 826, legacy FID 852) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      826
+    ],
+    "legacy_feature_ids": [
+      852
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_st_thomas_aquinas_5535390/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    21.32824,
+    -412.21414,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    21.32823749544109,
+    -412.2141452954931
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        1.4882,
+        44.2282
+      ],
+      [
+        -447.0392,
+        -380.6314
+      ],
+      [
+        0.0,
+        20.1
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        1.628,
+        44.228
+      ],
+      [
+        -445.714,
+        -380.734
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      22.928,
+      -413.224
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        1.5902,
+        44.4194
+      ],
+      [
+        -445.8655,
+        -380.6314
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      23.0048,
+      -413.2484
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      21.3282,
+      -412.2141
+    ],
+    "gis_primary_area_m2": 2173.6,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0378,
+      "dx_max": -0.1914,
+      "dy_min": 0.1515,
+      "dy_max": -0.1026
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0806,
+    "primary_ground_truth_xy_err_m": 0.0806
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        1.4882,
+        44.2282
+      ],
+      [
+        -447.0392,
+        -380.6314
+      ],
+      [
+        0.0,
+        20.1
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        1.628,
+        44.228
+      ],
+      [
+        -445.714,
+        -380.734
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      22.928,
+      -413.224
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        1.5902,
+        44.4194
+      ],
+      [
+        -445.8655,
+        -380.6314
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      23.0048,
+      -413.2484
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      21.3282,
+      -412.2141
+    ],
+    "gis_primary_area_m2": 2173.6,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": 0.0378,
+      "dx_max": -0.1914,
+      "dy_min": 0.1515,
+      "dy_max": -0.1026
+    },
+    "wall_vs_gis_ref_center_err_m": 0.0806,
+    "primary_ground_truth_xy_err_m": 0.0806
+  },
+  "rotation_err_deg": 0.392,
+  "z_min_m": 0.0,
+  "z_max_m": 20.1,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 63 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=20.1000 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.924,
+      "min_road_dist_upper_m": 0.955,
+      "notes": "Zero road overlaps. Clears Waldron St (west) by 0.92m, Mitch Daniels Blvd (north) by >6m, and south alley by >1.5m."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Phi Delta Theta 23.1m east, Ag Admin 29.6m west)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_st_thomas_aquinas_5535390/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_st_thomas_aquinas_5535390/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

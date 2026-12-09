@@ -1,0 +1,54 @@
+{
+  "module_id": "roads_mitch_daniels_state",
+  "revision": "r02",
+  "collection": "Roads_Mitch_Daniels_State",
+  "asset_path": "modular/site/roads/roads_mitch_daniels_state.blend",
+  "curbs_path": "research/campus_environment/curbs/roads_mitch_daniels_state_curbs.json",
+  "built_at_utc": "2026-12-08T17:35:24.862161+00:00",
+  "blender_version": "5.3.0",
+  "ways_in_scope": 224,
+  "ways_built": 343,
+  "owned_intersections_in_scope": 323,
+  "intersections_built": 319,
+  "medians_built": 20,
+  "cycletrack_segments_built": 12,
+  "pedestals_added": 449,
+  "static_total_faces": 67732,
+  "static_meshes": {
+    "Road_Asphalt_Fresh": 2699,
+    "Road_Asphalt_Weathered": 14422,
+    "Road_CycleTrack_Smooth": 50,
+    "Road_Bridge_Deck": 440,
+    "Road_Curbs_6in_Concrete": 37361,
+    "Road_ADA_Curb_Ramps": 3710,
+    "Road_Medians_Brick_Nose": 222,
+    "Road_Medians_Turf": 175,
+    "Road_Medians_Mulch": 350,
+    "Road_Paint_White_Thermoplastic": 3102,
+    "Road_Paint_Yellow_DoubleLine": 2538,
+    "Road_Paint_Crosswalks_White": 2568,
+    "Road_Paint_BikeLane_Green": 95
+  },
+  "prop_instances_total": 808,
+  "prop_instances_by_type": {
+    "Prop_CityBus_Shelter": 11,
+    "Prop_FireHydrant_WL": 3,
+    "Prop_Lamp_PurdueAcorn_Single": 5,
+    "Prop_Lamp_StreetLED_Double": 29,
+    "Prop_Lamp_StreetLED_Single": 127,
+    "Prop_Pedestrian_CrossingBeacon": 4,
+    "Prop_StopSign_Post": 20,
+    "Prop_StormGrate_Curb": 319,
+    "Prop_StreetSign_Post": 159,
+    "Prop_TrafficSignal_MastArm": 131
+  },
+  "curbs_counts": {
+    "curb_segments": 689,
+    "intersection_fillets": 1001,
+    "island_rings": 20
+  },
+  "libraries": [
+    "//../libraries/campus_materials_library.blend",
+    "//../libraries/campus_props_library.blend"
+  ]
+}

@@ -1,20 +1,210 @@
 {
   "status": "PASS",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "blender_version": "5.3.0",
+  "master_blend_sha256": "b6af938416820532b8939506020ddcf912da22d51f0f84af6f3994cbd82dbcc6",
   "asset_count": 1994,
   "building_count": 1993,
-  "detailed_asset_count": 110,
-  "master_placement_markers": 110,
-  "library_count": 840,
+  "detailed_asset_count": 111,
+  "master_placement_markers": 111,
+  "library_count": 859,
   "missing_library_count": 0,
-  "verified_10_of_10_integrated_count": 36,
+  "verified_10_of_10_integrated_count": 91,
+  "site_realism_modules_linked": 18,
+  "site_realism_collections": [
+    "Site_00_Terrain_Wabash",
+    "Site_01_Roads_Corridors",
+    "Site_02_Campus_Precincts",
+    "Site_03_Preserved_Fountains_And_Landmarks"
+  ],
+  "site_realism_modules": [
+    {
+      "module_id": "terrain_campus_wabash",
+      "file": "site/terrain/campus_terrain.blend",
+      "collection": "Terrain_Campus_Wabash",
+      "group_collection": "Site_00_Terrain_Wabash",
+      "sha256": "3acda3cd0f32cebb11207fa5e787ec1897e35b5c86a6a4a76e04b06333f0e967"
+    },
+    {
+      "module_id": "roads_mitch_daniels_state",
+      "file": "site/roads/roads_mitch_daniels_state.blend",
+      "collection": "Roads_Mitch_Daniels_State",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "83acf9620db1e22bb56cafd6ff34a76a82f395094932774f32b101249536b96d"
+    },
+    {
+      "module_id": "roads_central_ns",
+      "file": "site/roads/roads_central_ns.blend",
+      "collection": "Roads_Central_NS",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25"
+    },
+    {
+      "module_id": "roads_stadium_northwestern",
+      "file": "site/roads/roads_stadium_northwestern.blend",
+      "collection": "Roads_Stadium_Northwestern",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "a1b8b7152e60dd6cfa46c92e9b5b9f75f60c701f885729799625068cc59c01f0"
+    },
+    {
+      "module_id": "roads_west_south",
+      "file": "site/roads/roads_west_south.blend",
+      "collection": "Roads_West_South",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "08a40351b9fb559dc5a09e0906bd63add70d8cc6e8f139d0f01158b356b4b1ff"
+    },
+    {
+      "module_id": "roads_parking_service",
+      "file": "site/roads/roads_parking_service.blend",
+      "collection": "Roads_Parking_Service",
+      "group_collection": "Site_01_Roads_Corridors",
+      "sha256": "3ac3de5469ecf0ed3b040b3490a4ecb086eb05837f32e5e5af11fc3eac8aa31a"
+    },
+    {
+      "module_id": "precinct_centennial_walc",
+      "file": "site/precincts/precinct_centennial_walc.blend",
+      "collection": "Precinct_Centennial_WALC",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "c9c271fcd67f32acdcbfbed9fbe7c56f60913e39a8f118e91f4b6cc33cfd847a"
+    },
+    {
+      "module_id": "precinct_engineering_mall",
+      "file": "site/precincts/precinct_engineering_mall.blend",
+      "collection": "Precinct_Engineering_Mall",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "f9cab9e25d726dd09d22b38554d756c7db67d474cfe7b849721fe93ca3246749"
+    },
+    {
+      "module_id": "precinct_memorial_mall_union",
+      "file": "site/precincts/precinct_memorial_mall_union.blend",
+      "collection": "Precinct_Memorial_Mall_Union",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "68f3ca6fbfd022f213a7543bbbbb3ea0282da9b43343bd40c0013d718c10b4e2"
+    },
+    {
+      "module_id": "precinct_third_street_promenade",
+      "file": "site/precincts/precinct_third_street_promenade.blend",
+      "collection": "Precinct_Third_Street_Promenade",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "2ec0c8df241f59e6f8a88c2b171e530e29586373303878053b935e97e494de74"
+    },
+    {
+      "module_id": "precinct_north_athletics",
+      "file": "site/precincts/precinct_north_athletics.blend",
+      "collection": "Precinct_North_Athletics",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "c298111c02fa8f1faf3905ebc30c7a4bf6b6a264a8e6845c9a847851bc2b2a78"
+    },
+    {
+      "module_id": "precinct_south_campus_ag",
+      "file": "site/precincts/precinct_south_campus_ag.blend",
+      "collection": "Precinct_South_Campus_Ag",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "5d908a20567cfebc9fdf93daf78ca21c11aacae911ff5b88b233130b8fdb93b5"
+    },
+    {
+      "module_id": "precinct_west_academic_beering",
+      "file": "site/precincts/precinct_west_academic_beering.blend",
+      "collection": "Precinct_West_Academic_Beering",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "91b79b5568b18d7c47142cd0fc4f6a7dad6522565f322aa3156befb44e475570"
+    },
+    {
+      "module_id": "precinct_west_res_corec",
+      "file": "site/precincts/precinct_west_res_corec.blend",
+      "collection": "Precinct_West_Res_CoRec",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3"
+    },
+    {
+      "module_id": "precinct_north_central_quads",
+      "file": "site/precincts/precinct_north_central_quads.blend",
+      "collection": "Precinct_North_Central_Quads",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "885136044c07b9e109a0a0076625a1c2ce10304decdb5ce5c074c734ebc32cec"
+    },
+    {
+      "module_id": "precinct_discovery_park",
+      "file": "site/precincts/precinct_discovery_park.blend",
+      "collection": "Precinct_Discovery_Park",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "9afbb2d7b3354be6ea3894949ec98deaa433d7682907cf09d6dd950bbb806701"
+    },
+    {
+      "module_id": "precinct_chauncey_riverfront",
+      "file": "site/precincts/precinct_chauncey_riverfront.blend",
+      "collection": "Precinct_Chauncey_Riverfront",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "de7c9f4759a7ca19f5edffe0b346f4853a0690b5060268e41a85f283cf9c1dd7"
+    },
+    {
+      "module_id": "precinct_slayter_north_res",
+      "file": "site/precincts/precinct_slayter_north_res.blend",
+      "collection": "Precinct_Slayter_North_Res",
+      "group_collection": "Site_02_Campus_Precincts",
+      "sha256": "b0003c3cabf088ac62ef100d62199a5810cbb0324bef2b79b3724b6c0856c64e"
+    }
+  ],
+  "preserved_legacy_site_objects_count": 264,
+  "excluded_legacy_site_objects_count": 23,
+  "legacy_engineering_mall_patch_retired": true,
   "pgsc_garage_master_override": {
     "collection": "MasterOverride_NorthwesternParkingGarage_PGSC",
     "status": "PASS"
   },
   "errors": [],
   "buildings_10_of_10": [
+    {
+      "building_id": "alpha_chi_rho_0cb591a",
+      "kind": "detailed_world",
+      "collection": "Asset_alpha_chi_rho_0cb591a",
+      "library_filepath": "//modular\\buildings\\alpha_chi_rho_0cb591a.blend",
+      "asset_sha256": "e8a6f92baaf2979d113aa1e05983b33db4d0f7a28e7b0a9630dee536ab185d59",
+      "object_count": 51,
+      "mesh_count": 9,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -504.7247619628906,
+          -473.88037109375
+        ],
+        [
+          -277.2255554199219,
+          -246.01312255859375
+        ],
+        [
+          -2.75,
+          12.460000038146973
+        ]
+      ]
+    },
+    {
+      "building_id": "animal_disease_diagnostic_laboratory",
+      "kind": "detailed",
+      "collection": "Asset_animal_disease_diagnostic_laboratory",
+      "library_filepath": "//modular\\buildings\\animal_disease_diagnostic_laboratory.blend",
+      "asset_sha256": "38deaf1bf061ed5477a1a33df7d1a4f7d371311c573ae034fbae3d761f025262",
+      "object_count": 8,
+      "mesh_count": 8,
+      "placement_origin_xy_m": [
+        -196.3559772433905,
+        -1028.3665309334529
+      ],
+      "bounds_world_m": [
+        [
+          -216.3061954440741,
+          -176.8075916232733
+        ],
+        [
+          -1065.9059214974177,
+          -987.4019160652888
+        ],
+        [
+          0.0,
+          17.723600387573242
+        ]
+      ]
+    },
     {
       "building_id": "armory",
       "kind": "detailed",
@@ -66,6 +256,30 @@
         [
           0.0,
           10.0600004196167
+        ]
+      ]
+    },
+    {
+      "building_id": "baptist_student_foundation_c3d8114",
+      "kind": "detailed_world",
+      "collection": "Asset_baptist_student_foundation_c3d8114",
+      "library_filepath": "//modular\\buildings\\baptist_student_foundation_c3d8114.blend",
+      "asset_sha256": "20fd521dfd629b3e57f637ad4db5c515ba540236fd243c6f9c4b2e8a9b8f38da",
+      "object_count": 48,
+      "mesh_count": 28,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -0.6092581748962402,
+          24.88960075378418
+        ],
+        [
+          -0.4399999976158142,
+          24.038400650024414
+        ],
+        [
+          -1.850000023841858,
+          6.820000171661377
         ]
       ]
     },
@@ -124,6 +338,87 @@
       ]
     },
     {
+      "building_id": "bindley_bioscience_center",
+      "kind": "detailed",
+      "collection": "Asset_bindley_bioscience_center",
+      "library_filepath": "//modular\\buildings\\bindley_bioscience_center.blend",
+      "asset_sha256": "1738fa10e0903544548fa6796cb83b0146def1833ab9f2797a1b52fd86773aef",
+      "object_count": 104,
+      "mesh_count": 6,
+      "placement_origin_xy_m": [
+        -825.9724870358015,
+        -512.0082823935928
+      ],
+      "bounds_world_m": [
+        [
+          -842.7924867306257,
+          -805.8924871120954
+        ],
+        [
+          -563.4282805625381,
+          -464.4582831565323
+        ],
+        [
+          0.0,
+          14.420000076293945
+        ]
+      ]
+    },
+    {
+      "building_id": "birck_nanotechnology_center",
+      "kind": "detailed",
+      "collection": "Asset_birck_nanotechnology_center",
+      "library_filepath": "//modular\\buildings\\birck_nanotechnology_center.blend",
+      "asset_sha256": "40544c277087fa8d43474c65aab81bfe348263ee02a15f7345337b350fd64987",
+      "object_count": 110,
+      "mesh_count": 110,
+      "placement_origin_xy_m": [
+        -927.154,
+        -525.43
+      ],
+      "bounds_world_m": [
+        [
+          -984.8778731384277,
+          -869.8849951782227
+        ],
+        [
+          -575.5958210754394,
+          -474.6011273193359
+        ],
+        [
+          -6.050000190734863,
+          12.800000190734863
+        ]
+      ]
+    },
+    {
+      "building_id": "black_cultural_center",
+      "kind": "detailed",
+      "collection": "Asset_black_cultural_center",
+      "library_filepath": "//modular\\buildings\\black_cultural_center.blend",
+      "asset_sha256": "4551848346f067ab7eb3ead29593b1bc470125020690f38eea9d2009539e93f6",
+      "object_count": 31,
+      "mesh_count": 3,
+      "placement_origin_xy_m": [
+        -493.868,
+        14.068
+      ],
+      "bounds_world_m": [
+        [
+          -511.71013638305664,
+          -476.0845699005127
+        ],
+        [
+          -1.601026374816895,
+          28.874200981140135
+        ],
+        [
+          0.0,
+          12.149999618530273
+        ]
+      ]
+    },
+    {
       "building_id": "brown_laboratory_of_chemistry",
       "kind": "detailed",
       "collection": "Asset_brown_laboratory_of_chemistry",
@@ -147,6 +442,102 @@
         [
           0.0,
           24.079999923706055
+        ]
+      ]
+    },
+    {
+      "building_id": "campus_edge_343e3d8",
+      "kind": "detailed_world",
+      "collection": "Asset_campus_edge_343e3d8",
+      "library_filepath": "//modular\\buildings\\campus_edge_343e3d8.blend",
+      "asset_sha256": "ee755b720c4be2337d60fb1ff89ca7da8762c7f27c53ffea17c82fba8b8ace7a",
+      "object_count": 410,
+      "mesh_count": 60,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          387.8447265625,
+          434.7111511230469
+        ],
+        [
+          -583.0446166992188,
+          -485.5365295410156
+        ],
+        [
+          -0.2199999988079071,
+          38.79999923706055
+        ]
+      ]
+    },
+    {
+      "building_id": "cary_quadrangle_east_cqe_230c813",
+      "kind": "detailed_world",
+      "collection": "Asset_cary_quadrangle_east_cqe_230c813",
+      "library_filepath": "//modular\\buildings\\cary_quadrangle_east_cqe_230c813.blend",
+      "asset_sha256": "a0ccf14c962dab4fe5aca569d7d70dddc7b446d06f7c7a86fdbe79333132f975",
+      "object_count": 108,
+      "mesh_count": 9,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -288.2126770019531,
+          -267.5401306152344
+        ],
+        [
+          508.65869140625,
+          596.5584716796875
+        ],
+        [
+          -1.8300000429153442,
+          18.450000762939453
+        ]
+      ]
+    },
+    {
+      "building_id": "cary_quadrangle_south_cqs_7ee2283",
+      "kind": "detailed_world",
+      "collection": "Asset_cary_quadrangle_south_cqs_7ee2283",
+      "library_filepath": "//modular\\buildings\\cary_quadrangle_south_cqs_7ee2283.blend",
+      "asset_sha256": "862abeddd94f8537e1705f2da3ce4492463cf18311ffbe4a1f85b829ae43073d",
+      "object_count": 165,
+      "mesh_count": 15,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -447.57818603515625,
+          -277.6022033691406
+        ],
+        [
+          477.2347412109375,
+          525.7930908203125
+        ],
+        [
+          0.0,
+          22.100000381469727
+        ]
+      ]
+    },
+    {
+      "building_id": "chi_omega_a9eb08d",
+      "kind": "detailed_world",
+      "collection": "Asset_chi_omega_a9eb08d",
+      "library_filepath": "//modular\\buildings\\chi_omega_a9eb08d.blend",
+      "asset_sha256": "5229e2d553143ea6efaf66b13680836232e3e3b376f90b6e860c02a908f42f37",
+      "object_count": 54,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -337.1365966796875,
+          -310.73388671875
+        ],
+        [
+          113.55536651611328,
+          144.4856719970703
+        ],
+        [
+          -0.25,
+          15.020000457763672
         ]
       ]
     },
@@ -178,8 +569,56 @@
       ]
     },
     {
+      "building_id": "creighton_hall_of_animal_sciences_crtn_a88d450",
+      "kind": "detailed_world",
+      "collection": "Asset_creighton_hall_of_animal_sciences_crtn_a88d450",
+      "library_filepath": "//modular\\buildings\\creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+      "asset_sha256": "f3b9237f311b4423b131944480a6da17e97f656cb8ca64c4f4fb1b9ec55489e0",
+      "object_count": 131,
+      "mesh_count": 5,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -486.92724609375,
+          -386.8872375488281
+        ],
+        [
+          -690.7888793945312,
+          -650.8861694335938
+        ],
+        [
+          0.0,
+          20.299999237060547
+        ]
+      ]
+    },
+    {
+      "building_id": "delta_tau_delta_e06b0b5",
+      "kind": "detailed_world",
+      "collection": "Asset_delta_tau_delta_e06b0b5",
+      "library_filepath": "//modular\\buildings\\delta_tau_delta_e06b0b5.blend",
+      "asset_sha256": "3ba3ae3c7763b8db340bc873bc39a3038d34a43bd679840cfd29994f432ae5dc",
+      "object_count": 91,
+      "mesh_count": 42,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          312.6650085449219,
+          336.20001220703125
+        ],
+        [
+          61.060001373291016,
+          104.22000122070312
+        ],
+        [
+          0.0,
+          17.389999389648438
+        ]
+      ]
+    },
+    {
       "building_id": "dudley_hall",
-      "kind": "massing",
+      "kind": "detailed_world",
       "collection": "Asset_dudley_hall",
       "library_filepath": "//modular\\buildings\\dudley_hall.blend",
       "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
@@ -198,6 +637,30 @@
         [
           0.0,
           26.25
+        ]
+      ]
+    },
+    {
+      "building_id": "duhme_ophelia_residence_hall_1bb4e9c",
+      "kind": "detailed_world",
+      "collection": "Asset_duhme_ophelia_residence_hall_1bb4e9c",
+      "library_filepath": "//modular\\buildings\\duhme_ophelia_residence_hall_1bb4e9c.blend",
+      "asset_sha256": "a7394485142c89838ca450b203f5b43c9b55b957002f04bbafbb3e4c225c0b9a",
+      "object_count": 170,
+      "mesh_count": 4,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -629.1613159179688,
+          -561.0819702148438
+        ],
+        [
+          -223.18946838378906,
+          -183.76974487304688
+        ],
+        [
+          -1.4900000095367432,
+          18.719999313354492
         ]
       ]
     },
@@ -229,6 +692,249 @@
       ]
     },
     {
+      "building_id": "farmhouse_fraternity_purdue_chapter_0b8908b",
+      "kind": "detailed_world",
+      "collection": "Asset_farmhouse_fraternity_purdue_chapter_0b8908b",
+      "library_filepath": "//modular\\buildings\\farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+      "asset_sha256": "8e786fd7e81f225d71ecc7232dbf82c1d428f3ce32c2abaac7a8b537a0500492",
+      "object_count": 83,
+      "mesh_count": 4,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -508.3883972167969,
+          -476.8402404785156
+        ],
+        [
+          -339.0477600097656,
+          -299.7442321777344
+        ],
+        [
+          -3.25,
+          16.360000610351562
+        ]
+      ]
+    },
+    {
+      "building_id": "first_street_towers_central_fstc_929924d",
+      "kind": "detailed_world",
+      "collection": "Asset_first_street_towers_central_fstc_929924d",
+      "library_filepath": "//modular\\buildings\\first_street_towers_central_fstc_929924d.blend",
+      "asset_sha256": "1f56dc5e4b7c1a012cf131e1b5961c673c4597ea99b0c73e422f7cd7f65abc6f",
+      "object_count": 322,
+      "mesh_count": 12,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -958.5474853515625,
+          -884.1044311523438
+        ],
+        [
+          -289.86444091796875,
+          -252.17222595214844
+        ],
+        [
+          0.0,
+          24.68000030517578
+        ]
+      ]
+    },
+    {
+      "building_id": "forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "kind": "detailed_world",
+      "collection": "Asset_forney_hall_of_chemical_engineering_frny_d94ba3a",
+      "library_filepath": "//modular\\buildings\\forney_hall_of_chemical_engineering_frny_d94ba3a.blend",
+      "asset_sha256": "458ef0bacae968cbc57fd5a2ecd6e42e985df93ba8152f621b9974aa4bf133ce",
+      "object_count": 579,
+      "mesh_count": 578,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -70.7331314086914,
+          18.534969329833984
+        ],
+        [
+          -1.850000023841858,
+          279.1116638183594
+        ],
+        [
+          0.0,
+          27.5049991607666
+        ]
+      ]
+    },
+    {
+      "building_id": "france_a_c_rdova_recreational_sports_center_ae69df0",
+      "kind": "detailed_world",
+      "collection": "Asset_france_a_c_rdova_recreational_sports_center_ae69df0",
+      "library_filepath": "//modular\\buildings\\france_a_c_rdova_recreational_sports_center_ae69df0.blend",
+      "asset_sha256": "b1ec43f674f9516be2981d102b155a4e7b9f88228aba6dcb3eb42337753c0499",
+      "object_count": 70,
+      "mesh_count": 28,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -793.3944091796875,
+          -691.4840087890625
+        ],
+        [
+          16.34441566467285,
+          209.63037109375
+        ],
+        [
+          -0.012000000104308128,
+          17.760000228881836
+        ]
+      ]
+    },
+    {
+      "building_id": "frieda_parker_hall",
+      "kind": "detailed",
+      "collection": "Asset_frieda_parker_hall",
+      "library_filepath": "//modular\\buildings\\frieda_parker_hall.blend",
+      "asset_sha256": "36c99a418d78fe99f1d7905d7a347f4af456734ae7f09c21032e13880de9828b",
+      "object_count": 666,
+      "mesh_count": 542,
+      "placement_origin_xy_m": [
+        -499.7250061035156,
+        97.4749984741211
+      ],
+      "bounds_world_m": [
+        [
+          -535.1850051879883,
+          -472.32500648498535
+        ],
+        [
+          47.782997131347656,
+          147.17699813842773
+        ],
+        [
+          -0.23999999463558197,
+          25.280000686645508
+        ]
+      ]
+    },
+    {
+      "building_id": "fuse_39cf4b5",
+      "kind": "detailed_world",
+      "collection": "Asset_fuse_39cf4b5",
+      "library_filepath": "//modular\\buildings\\fuse_39cf4b5.blend",
+      "asset_sha256": "41858a125d90e1993ed3bad1fedbfa6f4334dcf4c30141549450f1c34ba3b41e",
+      "object_count": 141,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -109.29509735107422,
+          -22.1375789642334
+        ],
+        [
+          558.9331665039062,
+          644.2787475585938
+        ],
+        [
+          -6.519999980926514,
+          24.649999618530273
+        ]
+      ]
+    },
+    {
+      "building_id": "grant_street_parking_garage_pgg_f46c894",
+      "kind": "detailed_world",
+      "collection": "Asset_grant_street_parking_garage_pgg_f46c894",
+      "library_filepath": "//modular\\buildings\\grant_street_parking_garage_pgg_f46c894.blend",
+      "asset_sha256": "85086e0bbd77cc49ab92f978a014b63ad1b9cdb2c96bcf2cfbb85ef0000c9a7a",
+      "object_count": 143,
+      "mesh_count": 43,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          295.194091796875,
+          372.452392578125
+        ],
+        [
+          -293.7538146972656,
+          -189.53924560546875
+        ],
+        [
+          -0.2800000011920929,
+          20.309999465942383
+        ]
+      ]
+    },
+    {
+      "building_id": "grissom_hall_01fd0e0",
+      "kind": "detailed_world",
+      "collection": "Asset_grissom_hall_01fd0e0",
+      "library_filepath": "//modular\\buildings\\grissom_hall_01fd0e0.blend",
+      "asset_sha256": "5ba294bc4c7ef6be91e742a5961deaeb8194f434f8b2548ff668a20bdff9957f",
+      "object_count": 129,
+      "mesh_count": 63,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -0.5218199491500854,
+          258.32574462890625
+        ],
+        [
+          -140.34117126464844,
+          0.23165999352931976
+        ],
+        [
+          -0.07000000029802322,
+          20.600000381469727
+        ]
+      ]
+    },
+    {
+      "building_id": "hall_of_data_science_and_ai_dsai_c8a41cc",
+      "kind": "detailed_world",
+      "collection": "Asset_hall_of_data_science_and_ai_dsai_c8a41cc",
+      "library_filepath": "//modular\\buildings\\hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+      "asset_sha256": "f71fc45b73468765fd02814de1d77ae0597317a03cf1e674a2eec5643065b6b3",
+      "object_count": 119,
+      "mesh_count": 102,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -131.1524658203125,
+          2.484380006790161
+        ],
+        [
+          -0.16778500378131866,
+          212.2318115234375
+        ],
+        [
+          -0.02199999988079071,
+          17.639999389648438
+        ]
+      ]
+    },
+    {
+      "building_id": "hampton_hall_of_civil_engineering_hamp_9715f0e",
+      "kind": "detailed_world",
+      "collection": "Asset_hampton_hall_of_civil_engineering_hamp_9715f0e",
+      "library_filepath": "//modular\\buildings\\hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
+      "asset_sha256": "07ea8631a29eaa01bc39927ddc83944c37617d4c71d1d1abe0479cc75b346801",
+      "object_count": 103,
+      "mesh_count": 73,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -142.3349151611328,
+          -38.420963287353516
+        ],
+        [
+          259.9254150390625,
+          370.5707702636719
+        ],
+        [
+          0.0,
+          20.649999618530273
+        ]
+      ]
+    },
+    {
       "building_id": "hansen_life_sciences",
       "kind": "detailed",
       "collection": "Asset_hansen_life_sciences",
@@ -252,6 +958,54 @@
         [
           -4.26200008392334,
           23.308000564575195
+        ]
+      ]
+    },
+    {
+      "building_id": "harrison_street_parking_garage_823c7d2",
+      "kind": "detailed_world",
+      "collection": "Asset_harrison_street_parking_garage_823c7d2",
+      "library_filepath": "//modular\\buildings\\harrison_street_parking_garage_823c7d2.blend",
+      "asset_sha256": "b0831b0b106eebbcdf4b545d4ead3dab2d3b272913bbbdba9f2c1e4f20f66248",
+      "object_count": 159,
+      "mesh_count": 70,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -362.6982727050781,
+          -303.153564453125
+        ],
+        [
+          -749.2853393554688,
+          -662.6541137695312
+        ],
+        [
+          -3.5399999618530273,
+          19.8700008392334
+        ]
+      ]
+    },
+    {
+      "building_id": "hawkins_hall_282335f",
+      "kind": "detailed_world",
+      "collection": "Asset_hawkins_hall_282335f",
+      "library_filepath": "//modular\\buildings\\hawkins_hall_282335f.blend",
+      "asset_sha256": "cc14564a0b533d2def3ca7e897cf7924e2857915d964d163636980123b45e771",
+      "object_count": 82,
+      "mesh_count": 57,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -1.2885701656341553,
+          200.982177734375
+        ],
+        [
+          -557.4219360351562,
+          0.2297818660736084
+        ],
+        [
+          -0.0429999977350235,
+          42.720001220703125
         ]
       ]
     },
@@ -283,6 +1037,378 @@
       ]
     },
     {
+      "building_id": "hi_vine_dbdf0c5",
+      "kind": "detailed_world",
+      "collection": "Asset_hi_vine_dbdf0c5",
+      "library_filepath": "//modular\\buildings\\hi_vine_dbdf0c5.blend",
+      "asset_sha256": "3e0a3c86d83a39499b892a9ea41a79213e115916628616fa8355255e2acdbecd",
+      "object_count": 245,
+      "mesh_count": 15,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          481.4928894042969,
+          525.1649780273438
+        ],
+        [
+          -172.13999938964844,
+          -89.68000030517578
+        ],
+        [
+          0.0,
+          19.700000762939453
+        ]
+      ]
+    },
+    {
+      "building_id": "hillel_36d2ba1",
+      "kind": "detailed_world",
+      "collection": "Asset_hillel_36d2ba1",
+      "library_filepath": "//modular\\buildings\\hillel_36d2ba1.blend",
+      "asset_sha256": "bea62bffefd15779e9dee10dac1d95c2d9f2e604c73894c61e0f58cbb9817c97",
+      "object_count": 84,
+      "mesh_count": 25,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -338.037353515625,
+          0.8602500557899475
+        ],
+        [
+          -342.5906677246094,
+          0.1318800151348114
+        ],
+        [
+          -3.119999885559082,
+          5.420000076293945
+        ]
+      ]
+    },
+    {
+      "building_id": "hockmeyer_hall_of_structural_biology_hock_4d524ab",
+      "kind": "detailed_world",
+      "collection": "Asset_hockmeyer_hall_of_structural_biology_hock_4d524ab",
+      "library_filepath": "//modular\\buildings\\hockmeyer_hall_of_structural_biology_hock_4d524ab.blend",
+      "asset_sha256": "4eb5164dd0a37b6a22691df86d7796e46b1ff51825a06026369a8fc590413bd1",
+      "object_count": 82,
+      "mesh_count": 12,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -662.6138916015625,
+          -607.8578491210938
+        ],
+        [
+          -721.4143676757812,
+          -651.8735961914062
+        ],
+        [
+          -0.18000000715255737,
+          20.75
+        ]
+      ]
+    },
+    {
+      "building_id": "horticulture_building",
+      "kind": "detailed",
+      "collection": "Asset_horticulture_building",
+      "library_filepath": "//modular\\buildings\\horticulture_building.blend",
+      "asset_sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+      "object_count": 133,
+      "mesh_count": 70,
+      "placement_origin_xy_m": [
+        -61.82494487966297,
+        -630.9233289999372
+      ],
+      "bounds_world_m": [
+        [
+          -95.0556882878661,
+          -28.54795208181141
+        ],
+        [
+          -653.3360658926374,
+          -609.1775976461774
+        ],
+        [
+          0.0,
+          17.5
+        ]
+      ]
+    },
+    {
+      "building_id": "house_1089875810_8c9b95d",
+      "kind": "detailed_world",
+      "collection": "Asset_house_1089875810_8c9b95d",
+      "library_filepath": "//modular\\buildings\\house_1089875810_8c9b95d.blend",
+      "asset_sha256": "2597a188cd229257ad4679ffd3934cb293a8eaf5817701d59183e346e28b4fdd",
+      "object_count": 177,
+      "mesh_count": 134,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -109.62683868408203,
+          -90.72654724121094
+        ],
+        [
+          672.2426147460938,
+          702.2073974609375
+        ],
+        [
+          -2.380000114440918,
+          13.449999809265137
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301836574_fff1661",
+      "kind": "detailed_world",
+      "collection": "Asset_house_301836574_fff1661",
+      "library_filepath": "//modular\\buildings\\house_301836574_fff1661.blend",
+      "asset_sha256": "4d0c0f6691f45607e797279b73ade1905b69dacdee883d197ef8b2828d6062be",
+      "object_count": 67,
+      "mesh_count": 13,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -403.13446044921875,
+          -374.4069519042969
+        ],
+        [
+          -116.7722396850586,
+          -74.64088439941406
+        ],
+        [
+          0.0,
+          12.0600004196167
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301837281_58ead22",
+      "kind": "detailed_world",
+      "collection": "Asset_house_301837281_58ead22",
+      "library_filepath": "//modular\\buildings\\house_301837281_58ead22.blend",
+      "asset_sha256": "de8579d60429dfd07f4045056a43e40fae31f639341216091d5ae50504cf4ddb",
+      "object_count": 840,
+      "mesh_count": 762,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -447.9892578125,
+          -415.73291015625
+        ],
+        [
+          380.7860107421875,
+          425.72216796875
+        ],
+        [
+          -3.2699999809265137,
+          12.420000076293945
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301838781_891384f",
+      "kind": "detailed",
+      "collection": "Asset_house_301838781_891384f",
+      "library_filepath": "//modular\\buildings\\house_301838781_891384f.blend",
+      "asset_sha256": "4f209c98793bfa7047b6909257d46d888e7ded59f8d6e49d8785d0d8724c0a82",
+      "object_count": 59,
+      "mesh_count": 7,
+      "placement_origin_xy_m": [
+        -429.57778493112545,
+        -311.88038117902056
+      ],
+      "bounds_world_m": [
+        [
+          -442.35778466409664,
+          -413.5277856940649
+        ],
+        [
+          -336.6803804160811,
+          -295.3403802634932
+        ],
+        [
+          -2.7699999809265137,
+          13.180000305175781
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301840869_1b80ace",
+      "kind": "detailed_world",
+      "collection": "Asset_house_301840869_1b80ace",
+      "library_filepath": "//modular\\buildings\\house_301840869_1b80ace.blend",
+      "asset_sha256": "3858976f4137f4abba0a79052727397e2cfc9aa6a06f2dc9e4ba290373d43d8f",
+      "object_count": 60,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -510.43988037109375,
+          -479.91900634765625
+        ],
+        [
+          162.05862426757812,
+          202.43914794921875
+        ],
+        [
+          -2.3499999046325684,
+          12.819999694824219
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301841248_fe939c7",
+      "kind": "detailed_world",
+      "collection": "Asset_house_301841248_fe939c7",
+      "library_filepath": "//modular\\buildings\\house_301841248_fe939c7.blend",
+      "asset_sha256": "bf00338bda37b3611be982ee8ab937680d74e055d5ccb697f6cd8157c4121717",
+      "object_count": 77,
+      "mesh_count": 36,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -0.4000000059604645,
+          26.14299964904785
+        ],
+        [
+          -0.4000000059604645,
+          28.791000366210938
+        ],
+        [
+          0.0,
+          13.517999649047852
+        ]
+      ]
+    },
+    {
+      "building_id": "house_301841253_f0b3be3",
+      "kind": "detailed_world",
+      "collection": "Asset_house_301841253_f0b3be3",
+      "library_filepath": "//modular\\buildings\\house_301841253_f0b3be3.blend",
+      "asset_sha256": "8ade6a96978ed8af84641081ffd35797751f22f8560decdf78a56290195b81d3",
+      "object_count": 51,
+      "mesh_count": 8,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -16.979999542236328,
+          12.699999809265137
+        ],
+        [
+          -19.865999221801758,
+          20.0
+        ],
+        [
+          -3.049999952316284,
+          13.350000381469727
+        ]
+      ]
+    },
+    {
+      "building_id": "house_860826641_2c90f97",
+      "kind": "detailed",
+      "collection": "Asset_house_860826641_2c90f97",
+      "library_filepath": "//modular\\buildings\\house_860826641_2c90f97.blend",
+      "asset_sha256": "5943e35a65db71882c3176d9f4a04936fe1d9c308800bf5cd42407187558e332",
+      "object_count": 50,
+      "mesh_count": 9,
+      "placement_origin_xy_m": [
+        357.7400581596961,
+        -73.82974158000164
+      ],
+      "bounds_world_m": [
+        [
+          337.6617634056678,
+          378.2584392784705
+        ],
+        [
+          -90.2195273466032,
+          -57.56448279093914
+        ],
+        [
+          0.0,
+          12.180000305175781
+        ]
+      ]
+    },
+    {
+      "building_id": "hovde_hall",
+      "kind": "detailed",
+      "collection": "Asset_hovde_hall",
+      "library_filepath": "//modular\\buildings\\hovde_hall.blend",
+      "asset_sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
+      "object_count": 416,
+      "mesh_count": 401,
+      "placement_origin_xy_m": [
+        -49.802692890167236,
+        78.2442455291748
+      ],
+      "bounds_world_m": [
+        [
+          -93.3470311164856,
+          -31.601084232330322
+        ],
+        [
+          58.7229061126709,
+          127.36810874938965
+        ],
+        [
+          -1.6999998092651367,
+          20.525423049926758
+        ]
+      ]
+    },
+    {
+      "building_id": "islamic_societyof_greater_lafayette_0130012",
+      "kind": "detailed_world",
+      "collection": "Asset_islamic_societyof_greater_lafayette_0130012",
+      "library_filepath": "//modular\\buildings\\islamic_societyof_greater_lafayette_0130012.blend",
+      "asset_sha256": "3447fb2d7e65ebee875ae139c914c3595f3552aeb54c8178f1fd1c5eb634b5c3",
+      "object_count": 82,
+      "mesh_count": 60,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -444.9936828613281,
+          -418.6685791015625
+        ],
+        [
+          -227.32164001464844,
+          -202.6094207763672
+        ],
+        [
+          0.0,
+          9.649999618530273
+        ]
+      ]
+    },
+    {
+      "building_id": "jimmy_john_s_12edba1",
+      "kind": "detailed_world",
+      "collection": "Asset_jimmy_john_s_12edba1",
+      "library_filepath": "//modular\\buildings\\jimmy_john_s_12edba1.blend",
+      "asset_sha256": "94fcebce2667b50339fb9c1962edda48791e17f4fb353e7d51b187938ce73f8c",
+      "object_count": 24,
+      "mesh_count": 9,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          441.1205139160156,
+          457.97967529296875
+        ],
+        [
+          -411.67486572265625,
+          -389.52587890625
+        ],
+        [
+          0.0,
+          5.619416236877441
+        ]
+      ]
+    },
+    {
       "building_id": "krannert_building",
       "kind": "detailed",
       "collection": "Asset_krannert_building",
@@ -306,6 +1432,108 @@
         [
           -0.20000000298023224,
           37.0
+        ]
+      ]
+    },
+    {
+      "building_id": "lambert_fieldhouse",
+      "kind": "detailed",
+      "collection": "Asset_lambert_fieldhouse",
+      "library_filepath": "//modular\\buildings\\lambert_fieldhouse.blend",
+      "asset_sha256": "bf9d8bb7281e115a3d56e8e2987e5cb120d7171a316cf11e49d343add7bc5e74",
+      "object_count": 99,
+      "mesh_count": 6,
+      "placement_origin_xy_m": [
+        -190.035,
+        531.692
+      ],
+      "bounds_world_m": [
+        [
+          -241.61356369018554,
+          -138.46319595336914
+        ],
+        [
+          482.7041192932129,
+          578.879614440918
+        ],
+        [
+          0.0,
+          21.608291625976562
+        ]
+      ]
+    },
+    {
+      "building_id": "latino_cultural_center_lcc_9cc71b3",
+      "kind": "detailed_world",
+      "collection": "Asset_latino_cultural_center_lcc_9cc71b3",
+      "library_filepath": "//modular\\buildings\\latino_cultural_center_lcc_9cc71b3.blend",
+      "asset_sha256": "e0ec5b89496e8840e5e6527d0b036e459ac85064a9c14c4447b9190e6e00c1c0",
+      "object_count": 21,
+      "mesh_count": 10,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -345.4527282714844,
+          -324.29522705078125
+        ],
+        [
+          172.75152587890625,
+          185.7200469970703
+        ],
+        [
+          0.0,
+          8.0600004196167
+        ]
+      ]
+    },
+    {
+      "building_id": "lilly_hall_e7fc13e",
+      "kind": "detailed_world",
+      "collection": "Asset_lilly_hall_e7fc13e",
+      "library_filepath": "//modular\\buildings\\lilly_hall_e7fc13e.blend",
+      "asset_sha256": "1ffffb4e59c1d852c03315e7c5ea1d7aa7e32cbe6c77629cb242a64961668ae3",
+      "object_count": 216,
+      "mesh_count": 11,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -458.9186706542969,
+          -319.0672912597656
+        ],
+        [
+          -518.082275390625,
+          -402.6236572265625
+        ],
+        [
+          -0.25,
+          20.350000381469727
+        ]
+      ]
+    },
+    {
+      "building_id": "lyles_porter_hall",
+      "kind": "detailed",
+      "collection": "Asset_lyles_porter_hall",
+      "library_filepath": "//modular\\buildings\\lyles_porter_hall.blend",
+      "asset_sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+      "object_count": 57,
+      "mesh_count": 6,
+      "placement_origin_xy_m": [
+        -257.675,
+        -717.457
+      ],
+      "bounds_world_m": [
+        [
+          -303.3759735107422,
+          -211.4094093322754
+        ],
+        [
+          -752.81246875,
+          -682.6297027893066
+        ],
+        [
+          0.0,
+          16.450000762939453
         ]
       ]
     },
@@ -337,206 +1565,62 @@
       ]
     },
     {
-      "building_id": "massing_delta_tau_delta_e06b0b5",
-      "kind": "massing",
-      "collection": "Asset_massing_delta_tau_delta_e06b0b5",
-      "library_filepath": "//modular\\buildings\\massing_delta_tau_delta_e06b0b5.blend",
-      "asset_sha256": "eec620e4aa405a791f2f0c119ca702bdf562c49186920f032654583fcd6ffe05",
-      "object_count": 91,
-      "mesh_count": 42,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          312.6650085449219,
-          336.20001220703125
-        ],
-        [
-          61.060001373291016,
-          104.22000122070312
-        ],
-        [
-          0.0,
-          17.389999389648438
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_grissom_hall_01fd0e0",
-      "kind": "massing",
-      "collection": "Asset_massing_grissom_hall_01fd0e0",
-      "library_filepath": "//modular\\buildings\\massing_grissom_hall_01fd0e0.blend",
-      "asset_sha256": "45f03ad6783cdeadcc6f8ed73f6214129adedd34bfa5d4200986cae0ce8b6a0a",
-      "object_count": 129,
-      "mesh_count": 63,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -0.5218199491500854,
-          258.32574462890625
-        ],
-        [
-          -140.34117126464844,
-          0.23165999352931976
-        ],
-        [
-          -0.07000000029802322,
-          20.600000381469727
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc",
-      "kind": "massing",
-      "collection": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
-      "library_filepath": "//modular\\buildings\\massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
-      "asset_sha256": "5b17f875675c49f0d9927f5eac22fbb4d676c2900cabe83e0c6cefd41993d5c0",
-      "object_count": 119,
-      "mesh_count": 102,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -131.1524658203125,
-          2.484380006790161
-        ],
-        [
-          -0.16778500378131866,
-          212.2318115234375
-        ],
-        [
-          -0.02199999988079071,
-          17.639999389648438
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
-      "kind": "massing",
-      "collection": "Asset_massing_hampton_hall_of_civil_engineering_hamp_9715f0e",
-      "library_filepath": "//modular\\buildings\\massing_hampton_hall_of_civil_engineering_hamp_9715f0e.blend",
-      "asset_sha256": "1104984ac4d4b0d2b649b7895f25422db877f3d5a352860f1788cdd40c418b68",
-      "object_count": 103,
-      "mesh_count": 73,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -142.3349151611328,
-          -38.420963287353516
-        ],
-        [
-          259.9254150390625,
-          370.5707702636719
-        ],
-        [
-          0.0,
-          20.649999618530273
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_hawkins_hall_282335f",
-      "kind": "massing",
-      "collection": "Asset_massing_hawkins_hall_282335f",
-      "library_filepath": "//modular\\buildings\\massing_hawkins_hall_282335f.blend",
-      "asset_sha256": "5d9c887bbe1be412bfa7bf40f386a3e84ecb04f368ed9c18015a4f278fb25fd6",
-      "object_count": 82,
-      "mesh_count": 57,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -1.2885701656341553,
-          200.982177734375
-        ],
-        [
-          -557.4219360351562,
-          0.2297818660736084
-        ],
-        [
-          -0.0429999977350235,
-          42.720001220703125
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_hillel_36d2ba1",
-      "kind": "massing",
-      "collection": "Asset_massing_hillel_36d2ba1",
-      "library_filepath": "//modular\\buildings\\massing_hillel_36d2ba1.blend",
-      "asset_sha256": "abd5d33bbddf1c4d89046b41529ae94823e67687d75e8b876bb1564b2be4450b",
-      "object_count": 84,
-      "mesh_count": 25,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -338.037353515625,
-          0.8602500557899475
-        ],
-        [
-          -342.5906677246094,
-          0.1318800151348114
-        ],
-        [
-          -3.119999885559082,
-          5.420000076293945
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_house_860826641_2c90f97",
+      "building_id": "maclure_cooperative",
       "kind": "detailed",
-      "collection": "Asset_massing_house_860826641_2c90f97",
-      "library_filepath": "//modular\\buildings\\massing_house_860826641_2c90f97.blend",
-      "asset_sha256": "7decbd12d1f9d3a3d557fdb9e69ca7d43837f533809601fc5b0a5e193f8365ad",
-      "object_count": 50,
-      "mesh_count": 9,
+      "collection": "Asset_maclure_cooperative",
+      "library_filepath": "//modular\\buildings\\maclure_cooperative.blend",
+      "asset_sha256": "2c1a3ff561099cd09b151c8d85f5ea7d991a6a86bfdbf9435a9ea06e05bcb917",
+      "object_count": 38,
+      "mesh_count": 11,
       "placement_origin_xy_m": [
-        357.7400581596961,
-        -73.82974158000164
+        588.724845,
+        -56.856275
       ],
       "bounds_world_m": [
         [
-          337.6617634056678,
-          378.2584392784705
+          581.224845,
+          595.9248448092651
         ],
         [
-          -90.2195273466032,
-          -57.56448279093914
+          -71.05627480926513,
+          -46.356275
         ],
         [
-          0.0,
-          12.180000305175781
+          -2.172072649002075,
+          13.145000457763672
         ]
       ]
     },
     {
-      "building_id": "massing_lilly_hall_e7fc13e",
-      "kind": "massing",
-      "collection": "Asset_massing_lilly_hall_e7fc13e",
-      "library_filepath": "//modular\\buildings\\massing_lilly_hall_e7fc13e.blend",
-      "asset_sha256": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
-      "object_count": 216,
-      "mesh_count": 11,
+      "building_id": "marc_and_sharon_hagle_hall_hagl_071ffd6",
+      "kind": "detailed_world",
+      "collection": "Asset_marc_and_sharon_hagle_hall_hagl_071ffd6",
+      "library_filepath": "//modular\\buildings\\marc_and_sharon_hagle_hall_hagl_071ffd6.blend",
+      "asset_sha256": "92fe4892ed976a04df0d501d6d49ae76ac9632eacc32f355e673b328dcfc0f0b",
+      "object_count": 54,
+      "mesh_count": 9,
       "placement_origin_xy_m": null,
       "bounds_world_m": [
         [
-          -458.9186706542969,
-          -319.0672912597656
+          -451.0702209472656,
+          -416.2060241699219
         ],
         [
-          -518.082275390625,
-          -402.6236572265625
+          -50.705650329589844,
+          -19.82073402404785
         ],
         [
-          -0.25,
-          20.350000381469727
+          -0.3799999952316284,
+          19.34000015258789
         ]
       ]
     },
     {
-      "building_id": "massing_marriot_hall_7cd3eb5",
-      "kind": "massing",
-      "collection": "Asset_massing_marriot_hall_7cd3eb5",
-      "library_filepath": "//modular\\buildings\\massing_marriot_hall_7cd3eb5.blend",
-      "asset_sha256": "d70e274bb5ed016d723a54f435837a1caf3f9d5f6ea35fda33174fd7a92f0cc2",
+      "building_id": "marriot_hall_7cd3eb5",
+      "kind": "detailed_world",
+      "collection": "Asset_marriot_hall_7cd3eb5",
+      "library_filepath": "//modular\\buildings\\marriot_hall_7cd3eb5.blend",
+      "asset_sha256": "a05be043b0a1b4973919ae7970c5a5c3a0e15fad0d0f6bfb73abf13b1ddd8f7d",
       "object_count": 62,
       "mesh_count": 10,
       "placement_origin_xy_m": null,
@@ -556,11 +1640,140 @@
       ]
     },
     {
-      "building_id": "massing_phi_delta_theta_258cddd",
-      "kind": "massing",
-      "collection": "Asset_massing_phi_delta_theta_258cddd",
-      "library_filepath": "//modular\\buildings\\massing_phi_delta_theta_258cddd.blend",
-      "asset_sha256": "0ff3d5dbd2f1f0230a48a13bb26789cb5af89bea37cfebabad46a7a775c4edbb",
+      "building_id": "materials_science_and_electrical_engineering_msee",
+      "kind": "detailed",
+      "collection": "Asset_materials_science_and_electrical_engineering_msee",
+      "library_filepath": "//modular\\buildings\\materials_science_and_electrical_engineering_msee.blend",
+      "asset_sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+      "object_count": 691,
+      "mesh_count": 690,
+      "placement_origin_xy_m": [
+        87.421,
+        215.992
+      ],
+      "bounds_world_m": [
+        [
+          49.15095376586915,
+          125.6918854675293
+        ],
+        [
+          174.74517764282226,
+          257.24044741821285
+        ],
+        [
+          -0.03200000151991844,
+          19.68000030517578
+        ]
+      ]
+    },
+    {
+      "building_id": "mcdonald_s_ab77b70",
+      "kind": "detailed_world",
+      "collection": "Asset_mcdonald_s_ab77b70",
+      "library_filepath": "//modular\\buildings\\mcdonald_s_ab77b70.blend",
+      "asset_sha256": "41761e42b2f237515d084d949c3af432221a5c27c55135e98190a3110f6d6b76",
+      "object_count": 34,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          29.21457290649414,
+          61.94776916503906
+        ],
+        [
+          390.1869201660156,
+          419.1607360839844
+        ],
+        [
+          0.0,
+          6.889999866485596
+        ]
+      ]
+    },
+    {
+      "building_id": "meredith_hall_4bb4188",
+      "kind": "detailed_world",
+      "collection": "Asset_meredith_hall_4bb4188",
+      "library_filepath": "//modular\\buildings\\meredith_hall_4bb4188.blend",
+      "asset_sha256": "fd7fdbe79dbe2ea626c4f0e79fb7637196bee78eecb4a044c18d1a65a2815177",
+      "object_count": 457,
+      "mesh_count": 22,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -866.7998046875,
+          -766.19873046875
+        ],
+        [
+          -171.4676055908203,
+          -70.50802612304688
+        ],
+        [
+          -0.20000000298023224,
+          17.3799991607666
+        ]
+      ]
+    },
+    {
+      "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+      "kind": "detailed",
+      "collection": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+      "library_filepath": "//modular\\buildings\\morgan_j_burke_boilermaker_aquatic_center.blend",
+      "asset_sha256": "132a6905de49bff4df2a17c51d3aec45be8e50cc5cb5d47c904f68f875b00ab5",
+      "object_count": 1108,
+      "mesh_count": 1087,
+      "placement_origin_xy_m": [
+        -808.683,
+        80.337
+      ],
+      "bounds_world_m": [
+        [
+          -840.1330007629394,
+          -777.2329992370605
+        ],
+        [
+          28.782335388183597,
+          132.13699923706054
+        ],
+        [
+          -28.893756866455078,
+          28.893756866455078
+        ]
+      ]
+    },
+    {
+      "building_id": "owen_hall",
+      "kind": "detailed",
+      "collection": "Asset_owen_hall",
+      "library_filepath": "//modular\\buildings\\owen_hall.blend",
+      "asset_sha256": "100313f1d1ef1aa3e57631ccccdbf7465557b0c9ecee824bab7c001f9dbaa944",
+      "object_count": 524,
+      "mesh_count": 12,
+      "placement_origin_xy_m": [
+        -591.1124877929688,
+        537.5999908447266
+      ],
+      "bounds_world_m": [
+        [
+          -642.3914947509766,
+          -547.4463424682617
+        ],
+        [
+          484.07263946533203,
+          593.3140640258789
+        ],
+        [
+          -1.25,
+          11.0
+        ]
+      ]
+    },
+    {
+      "building_id": "phi_delta_theta_258cddd",
+      "kind": "detailed_world",
+      "collection": "Asset_phi_delta_theta_258cddd",
+      "library_filepath": "//modular\\buildings\\phi_delta_theta_258cddd.blend",
+      "asset_sha256": "4b874554cedf54cb30bb9a800c3971cb74564bc1b88e85c2fdcdc5c3c3f914d7",
       "object_count": 43,
       "mesh_count": 4,
       "placement_origin_xy_m": null,
@@ -580,254 +1793,26 @@
       ]
     },
     {
-      "building_id": "massing_pi_kappa_phi_50e4645",
-      "kind": "massing",
-      "collection": "Asset_massing_pi_kappa_phi_50e4645",
-      "library_filepath": "//modular\\buildings\\massing_pi_kappa_phi_50e4645.blend",
-      "asset_sha256": "4a55858c4dbfc57ccd0ef0ef30ddd9111b2a3e5019f1e35aabed4034a4c34665",
-      "object_count": 100,
-      "mesh_count": 65,
+      "building_id": "philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+      "kind": "detailed_world",
+      "collection": "Asset_philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b",
+      "library_filepath": "//modular\\buildings\\philip_e_nelson_hall_of_food_science_nlsn_6b2ba6b.blend",
+      "asset_sha256": "ba383cb565d9c1ac633fe11bd1e89268b5c241e79fc11cfbc46722667809deac",
+      "object_count": 70,
+      "mesh_count": 14,
       "placement_origin_xy_m": null,
       "bounds_world_m": [
         [
-          300.0026550292969,
-          318.54010009765625
+          -181.90435791015625,
+          -121.72242736816406
         ],
         [
-          -89.39949798583984,
-          -65.55438995361328
-        ],
-        [
-          0.0,
-          10.550000190734863
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_schleman_hall_schm_ad4b05b",
-      "kind": "massing",
-      "collection": "Asset_massing_schleman_hall_schm_ad4b05b",
-      "library_filepath": "//modular\\buildings\\massing_schleman_hall_schm_ad4b05b.blend",
-      "asset_sha256": "f4916886512d3c81dfff61f5776c51bf943ee5f62ba818ded305bde339bd418f",
-      "object_count": 91,
-      "mesh_count": 18,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -141.8705291748047,
-          -113.71037292480469
-        ],
-        [
-          -204.84939575195312,
-          -148.68084716796875
-        ],
-        [
-          -0.15000000596046448,
-          16.729999542236328
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_shoemaker_cooperative_2159ea4",
-      "kind": "massing",
-      "collection": "Asset_massing_shoemaker_cooperative_2159ea4",
-      "library_filepath": "//modular\\buildings\\massing_shoemaker_cooperative_2159ea4.blend",
-      "asset_sha256": "20cb5684390605fffc98e29108122d779d7ceefb082f969404bab4cbf390aafb",
-      "object_count": 47,
-      "mesh_count": 13,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          333.7765808105469,
-          358.4863586425781
-        ],
-        [
-          -60.64765548706055,
-          -32.520931243896484
-        ],
-        [
-          -2.3399999141693115,
-          11.420000076293945
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_st_thomas_aquinas_5535390",
-      "kind": "detailed",
-      "collection": "Asset_massing_st_thomas_aquinas_5535390",
-      "library_filepath": "//modular\\buildings\\massing_st_thomas_aquinas_5535390.blend",
-      "asset_sha256": "29bbf79801d450ed18cfc99b25c64aed4137f8e1b447009d1e5f60e2bd278410",
-      "object_count": 63,
-      "mesh_count": 62,
-      "placement_origin_xy_m": [
-        21.32823749544109,
-        -412.2141452954931
-      ],
-      "bounds_world_m": [
-        [
-          1.4882373428531999,
-          44.22823711397136
-        ],
-        [
-          -447.03914605843255,
-          -380.63143693672845
+          -681.8779907226562,
+          -611.2723999023438
         ],
         [
           0.0,
-          20.100000381469727
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_stone_hall_ston_d3f479a",
-      "kind": "massing",
-      "collection": "Asset_massing_stone_hall_ston_d3f479a",
-      "library_filepath": "//modular\\buildings\\massing_stone_hall_ston_d3f479a.blend",
-      "asset_sha256": "0854b89544edd60a5cab9ea7da7697eab9a6bc6588043e0fd9e0530d6fd689b5",
-      "object_count": 13,
-      "mesh_count": 13,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -171.84506225585938,
-          -113.26715087890625
-        ],
-        [
-          -338.69024658203125,
-          -273.71563720703125
-        ],
-        [
-          0.0,
-          14.510000228881836
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_student_health_center_push_1200c3b",
-      "kind": "massing",
-      "collection": "Asset_massing_student_health_center_push_1200c3b",
-      "library_filepath": "//modular\\buildings\\massing_student_health_center_push_1200c3b.blend",
-      "asset_sha256": "5fc6f6610bf93ba21a5e6dc569897d4db22e67724f4e675adee8168d35bbc15a",
-      "object_count": 67,
-      "mesh_count": 3,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -229.50363159179688,
-          -172.61529541015625
-        ],
-        [
-          294.0196838378906,
-          365.218994140625
-        ],
-        [
-          0.0,
-          17.440000534057617
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_telecommunications_building_tel_8dfaccf",
-      "kind": "massing",
-      "collection": "Asset_massing_telecommunications_building_tel_8dfaccf",
-      "library_filepath": "//modular\\buildings\\massing_telecommunications_building_tel_8dfaccf.blend",
-      "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
-      "object_count": 45,
-      "mesh_count": 8,
-      "placement_origin_xy_m": null,
-      "bounds_world_m": [
-        [
-          -297.4517822265625,
-          -263.68670654296875
-        ],
-        [
-          -163.48980712890625,
-          -143.2737274169922
-        ],
-        [
-          0.0,
-          10.739999771118164
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_university_lutheran_church_20903f1",
-      "kind": "detailed",
-      "collection": "Asset_massing_university_lutheran_church_20903f1",
-      "library_filepath": "//modular\\buildings\\massing_university_lutheran_church_20903f1.blend",
-      "asset_sha256": "8d7976749b73a28b5d30ce1ee3e4debab6859cee38d4893b55c1155ec35dbcee",
-      "object_count": 39,
-      "mesh_count": 19,
-      "placement_origin_xy_m": [
-        223.3721466064453,
-        170.30205535888672
-      ],
-      "bounds_world_m": [
-        [
-          208.17784118652344,
-          238.243577003479
-        ],
-        [
-          155.15889835357666,
-          185.76801681518555
-        ],
-        [
-          -2.8399999141693115,
-          13.9399995803833
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_university_street_parking_garage_pgu_be81bec",
-      "kind": "detailed",
-      "collection": "Asset_massing_university_street_parking_garage_pgu_be81bec",
-      "library_filepath": "//modular\\buildings\\massing_university_street_parking_garage_pgu_be81bec.blend",
-      "asset_sha256": "0ab2aa32de1b64339e40615ff9b1b8c3f5ad0078f71d91889a4b33e6899f315d",
-      "object_count": 110,
-      "mesh_count": 6,
-      "placement_origin_xy_m": [
-        -303.86584469187807,
-        -72.76342594547486
-      ],
-      "bounds_world_m": [
-        [
-          -346.3931655536945,
-          -262.443824733382
-        ],
-        [
-          -122.67808735294557,
-          -24.76262867374635
-        ],
-        [
-          0.0,
-          20.8700008392334
-        ]
-      ]
-    },
-    {
-      "building_id": "massing_wang_hall_wang_0dac5ab",
-      "kind": "detailed",
-      "collection": "Asset_massing_wang_hall_wang_0dac5ab",
-      "library_filepath": "//modular\\buildings\\massing_wang_hall_wang_0dac5ab.blend",
-      "asset_sha256": "e61861322ee1edaab6226c3e87a0cd11167453481766fb425acb8992406759a6",
-      "object_count": 133,
-      "mesh_count": 110,
-      "placement_origin_xy_m": [
-        98.2954902278031,
-        339.9100960000692
-      ],
-      "bounds_world_m": [
-        [
-          51.61214824782263,
-          144.86634441481482
-        ],
-        [
-          289.94850618683677,
-          389.93884355866294
-        ],
-        [
-          -0.02800000086426735,
-          25.229999542236328
+          20.920000076293945
         ]
       ]
     },
@@ -836,7 +1821,7 @@
       "kind": "detailed",
       "collection": "Asset_physics_building",
       "library_filepath": "//modular\\buildings\\physics_building_phys_3bf42f3.blend",
-      "asset_sha256": "9c822c2ffea441014debcc5d1f7b02db258867b6c38ffddf0d279a4fbc9e4461",
+      "asset_sha256": "20b5755eb30fac1c866ecc0b192d17f6fc902803234580f0e812f11c6d03c701",
       "object_count": 466,
       "mesh_count": 465,
       "placement_origin_xy_m": [
@@ -855,6 +1840,30 @@
         [
           -0.18000000715255737,
           19.90999984741211
+        ]
+      ]
+    },
+    {
+      "building_id": "pi_kappa_phi_50e4645",
+      "kind": "detailed_world",
+      "collection": "Asset_pi_kappa_phi_50e4645",
+      "library_filepath": "//modular\\buildings\\pi_kappa_phi_50e4645.blend",
+      "asset_sha256": "f265c16953c90ca8d519aac89cb31f5f776375a09480422d11e299ec09360247",
+      "object_count": 100,
+      "mesh_count": 65,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          300.0026550292969,
+          318.54010009765625
+        ],
+        [
+          -89.39949798583984,
+          -65.55438995361328
+        ],
+        [
+          0.0,
+          10.550000190734863
         ]
       ]
     },
@@ -886,11 +1895,182 @@
       ]
     },
     {
+      "building_id": "schleman_hall_schm_ad4b05b",
+      "kind": "detailed_world",
+      "collection": "Asset_schleman_hall_schm_ad4b05b",
+      "library_filepath": "//modular\\buildings\\schleman_hall_schm_ad4b05b.blend",
+      "asset_sha256": "1a666a1884120486c35b575595d4ed8592fb83a3de3186d2f651d1309db799ad",
+      "object_count": 91,
+      "mesh_count": 18,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -141.8705291748047,
+          -113.71037292480469
+        ],
+        [
+          -204.84939575195312,
+          -148.68084716796875
+        ],
+        [
+          -0.15000000596046448,
+          16.729999542236328
+        ]
+      ]
+    },
+    {
+      "building_id": "shealy_frances_m_residence_hall_a210e50",
+      "kind": "detailed_world",
+      "collection": "Asset_shealy_frances_m_residence_hall_a210e50",
+      "library_filepath": "//modular\\buildings\\shealy_frances_m_residence_hall_a210e50.blend",
+      "asset_sha256": "154939095e44b23332aaf3fbfe83a03a44f2563abc02257adedd89118c671b57",
+      "object_count": 151,
+      "mesh_count": 9,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -629.0541381835938,
+          -561.5046997070312
+        ],
+        [
+          -171.20225524902344,
+          -128.17579650878906
+        ],
+        [
+          -2.619999885559082,
+          19.65999984741211
+        ]
+      ]
+    },
+    {
+      "building_id": "shoemaker_cooperative_2159ea4",
+      "kind": "detailed_world",
+      "collection": "Asset_shoemaker_cooperative_2159ea4",
+      "library_filepath": "//modular\\buildings\\shoemaker_cooperative_2159ea4.blend",
+      "asset_sha256": "a99f347be57a58bb7dfb03ab72d133a056f7e40c12b25ca285ea187e14b27991",
+      "object_count": 47,
+      "mesh_count": 13,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          333.7765808105469,
+          358.4863586425781
+        ],
+        [
+          -60.64765548706055,
+          -32.520931243896484
+        ],
+        [
+          -2.3399999141693115,
+          11.420000076293945
+        ]
+      ]
+    },
+    {
+      "building_id": "sigma_chi_fid828",
+      "kind": "detailed_world",
+      "collection": "Asset_sigma_chi_fid828",
+      "library_filepath": "//modular\\buildings\\sigma_chi_fid828.blend",
+      "asset_sha256": "bf77787825b36c6196f65d3ecb0a3ca84cc6fe93882307777b80ea75fb9f1c71",
+      "object_count": 54,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          860.8793334960938,
+          900.4268798828125
+        ],
+        [
+          -284.544677734375,
+          -250.93031311035156
+        ],
+        [
+          0.0,
+          16.959999084472656
+        ]
+      ]
+    },
+    {
+      "building_id": "slayter_center_for_performing_arts_f45259b",
+      "kind": "detailed_world",
+      "collection": "Asset_slayter_center_for_performing_arts_f45259b",
+      "library_filepath": "//modular\\buildings\\slayter_center_for_performing_arts_f45259b.blend",
+      "asset_sha256": "b88b02f677e760d31712970f20137ad5b6e6a2af058fc654803ab38c5ada2d84",
+      "object_count": 36,
+      "mesh_count": 14,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -782.575927734375,
+          -729.1544189453125
+        ],
+        [
+          474.12127685546875,
+          525.5047607421875
+        ],
+        [
+          0.0,
+          25.399999618530273
+        ]
+      ]
+    },
+    {
+      "building_id": "smalley_center_1902608",
+      "kind": "detailed_world",
+      "collection": "Asset_smalley_center_1902608",
+      "library_filepath": "//modular\\buildings\\smalley_center_1902608.blend",
+      "asset_sha256": "b0214ac6b6a92ebb97cca7627249a8f8ea7f73c16d5e0e2b768aa22ac419da12",
+      "object_count": 75,
+      "mesh_count": 6,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -831.76513671875,
+          -786.0978393554688
+        ],
+        [
+          -56.48439407348633,
+          -23.822189331054688
+        ],
+        [
+          0.0,
+          8.289999961853027
+        ]
+      ]
+    },
+    {
+      "building_id": "st_thomas_aquinas_5535390",
+      "kind": "detailed",
+      "collection": "Asset_st_thomas_aquinas_5535390",
+      "library_filepath": "//modular\\buildings\\st_thomas_aquinas_5535390.blend",
+      "asset_sha256": "bec763bb83cad7ca7cc8896d91bea9c31d6ae8946159b775c590feff781783d1",
+      "object_count": 63,
+      "mesh_count": 62,
+      "placement_origin_xy_m": [
+        21.32823749544109,
+        -412.2141452954931
+      ],
+      "bounds_world_m": [
+        [
+          1.4882373428531999,
+          44.22823711397136
+        ],
+        [
+          -447.03914605843255,
+          -380.63143693672845
+        ],
+        [
+          0.0,
+          20.100000381469727
+        ]
+      ]
+    },
+    {
       "building_id": "stanley_coulter_hall",
       "kind": "detailed",
       "collection": "Asset_stanley_coulter_hall",
       "library_filepath": "//modular\\buildings\\stanley_coulter_hall.blend",
-      "asset_sha256": "87c2c7305191e0849fa391ba1d5048160960d8d97f0589566a4d901ec3a34541",
+      "asset_sha256": "51ec7594be8fcfa46a3ff57845229fc659d56be0de6736c97828170f71ae2678",
       "object_count": 69,
       "mesh_count": 15,
       "placement_origin_xy_m": [
@@ -909,6 +2089,102 @@
         [
           -0.20000000298023224,
           16.25
+        ]
+      ]
+    },
+    {
+      "building_id": "stone_hall_ston_d3f479a",
+      "kind": "detailed_world",
+      "collection": "Asset_stone_hall_ston_d3f479a",
+      "library_filepath": "//modular\\buildings\\stone_hall_ston_d3f479a.blend",
+      "asset_sha256": "a63d170856db545d9730dd190254fa32edac30827051c7a399ea80b20206e0bf",
+      "object_count": 13,
+      "mesh_count": 13,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -171.84506225585938,
+          -113.26715087890625
+        ],
+        [
+          -338.69024658203125,
+          -273.71563720703125
+        ],
+        [
+          0.0,
+          14.510000228881836
+        ]
+      ]
+    },
+    {
+      "building_id": "student_health_center_push_1200c3b",
+      "kind": "detailed_world",
+      "collection": "Asset_student_health_center_push_1200c3b",
+      "library_filepath": "//modular\\buildings\\student_health_center_push_1200c3b.blend",
+      "asset_sha256": "4312c98534222d06e25a9d27bfe19c184802e674c88355f477bd86cb76a5c3ad",
+      "object_count": 67,
+      "mesh_count": 3,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -229.50363159179688,
+          -172.61529541015625
+        ],
+        [
+          294.0196838378906,
+          365.218994140625
+        ],
+        [
+          0.0,
+          17.440000534057617
+        ]
+      ]
+    },
+    {
+      "building_id": "telecommunications_building_tel_8dfaccf",
+      "kind": "detailed_world",
+      "collection": "Asset_telecommunications_building_tel_8dfaccf",
+      "library_filepath": "//modular\\buildings\\telecommunications_building_tel_8dfaccf.blend",
+      "asset_sha256": "afaddef551b5397b3c94e109c7163f91e42b962a77acbc48c448685d36d43d12",
+      "object_count": 45,
+      "mesh_count": 8,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -297.4517822265625,
+          -263.68670654296875
+        ],
+        [
+          -163.48980712890625,
+          -143.2737274169922
+        ],
+        [
+          0.0,
+          10.739999771118164
+        ]
+      ]
+    },
+    {
+      "building_id": "unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "kind": "detailed_world",
+      "collection": "Asset_unitarian_universalist_church_of_tippecanoe_county_2a6793d",
+      "library_filepath": "//modular\\buildings\\unitarian_universalist_church_of_tippecanoe_county_2a6793d.blend",
+      "asset_sha256": "8f2e4b5aaf5045089e830fe77fc6567acc2d6c47ce454c1310345dd4aadd1446",
+      "object_count": 63,
+      "mesh_count": 10,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          358.1650390625,
+          418.90472412109375
+        ],
+        [
+          708.811767578125,
+          756.9557495117188
+        ],
+        [
+          0.0,
+          10.385000228881836
         ]
       ]
     },
@@ -936,6 +2212,243 @@
         [
           -0.003888888983055949,
           30.450000762939453
+        ]
+      ]
+    },
+    {
+      "building_id": "university_lutheran_church_20903f1",
+      "kind": "detailed",
+      "collection": "Asset_university_lutheran_church_20903f1",
+      "library_filepath": "//modular\\buildings\\university_lutheran_church_20903f1.blend",
+      "asset_sha256": "3bb635d20ef255634fea764df6af1721b8ee96bb560d516be1ca03b870e3106d",
+      "object_count": 39,
+      "mesh_count": 19,
+      "placement_origin_xy_m": [
+        223.3721466064453,
+        170.30205535888672
+      ],
+      "bounds_world_m": [
+        [
+          208.17784118652344,
+          238.243577003479
+        ],
+        [
+          155.15889835357666,
+          185.76801681518555
+        ],
+        [
+          -2.8399999141693115,
+          13.9399995803833
+        ]
+      ]
+    },
+    {
+      "building_id": "university_street_parking_garage_pgu_be81bec",
+      "kind": "detailed",
+      "collection": "Asset_university_street_parking_garage_pgu_be81bec",
+      "library_filepath": "//modular\\buildings\\university_street_parking_garage_pgu_be81bec.blend",
+      "asset_sha256": "b53e992dfddfde9f0279b5130235cc4067a139d7d311b2ce7804dd1ce60deee1",
+      "object_count": 110,
+      "mesh_count": 6,
+      "placement_origin_xy_m": [
+        -303.86584469187807,
+        -72.76342594547486
+      ],
+      "bounds_world_m": [
+        [
+          -346.3931655536945,
+          -262.443824733382
+        ],
+        [
+          -122.67808735294557,
+          -24.76262867374635
+        ],
+        [
+          0.0,
+          20.8700008392334
+        ]
+      ]
+    },
+    {
+      "building_id": "veterinary_medicine_isolation_facility_66d1305",
+      "kind": "detailed_world",
+      "collection": "Asset_veterinary_medicine_isolation_facility_66d1305",
+      "library_filepath": "//modular\\buildings\\veterinary_medicine_isolation_facility_66d1305.blend",
+      "asset_sha256": "64b848299e3bbce5771f463d1fbc599fd81b744117b6902dc6b74836ac38e33a",
+      "object_count": 145,
+      "mesh_count": 145,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -18.332189559936523,
+          18.98668098449707
+        ],
+        [
+          -11.685576438903809,
+          8.875843048095703
+        ],
+        [
+          -1.4249999523162842,
+          3.799999952316284
+        ]
+      ]
+    },
+    {
+      "building_id": "walc",
+      "kind": "detailed",
+      "collection": "Asset_walc",
+      "library_filepath": "//modular\\buildings\\walc.blend",
+      "asset_sha256": "cabc5f020fc67303f4cc9d4228c5d70677c6cc452acc169974847028b9fba665",
+      "object_count": 68,
+      "mesh_count": 67,
+      "placement_origin_xy_m": [
+        28.930004119873047,
+        -1.2199935913085938
+      ],
+      "bounds_world_m": [
+        [
+          10.090003967285156,
+          72.6500015258789
+        ],
+        [
+          -45.65998458862305,
+          44.6200065612793
+        ],
+        [
+          -5.050000190734863,
+          22.535999298095703
+        ]
+      ]
+    },
+    {
+      "building_id": "wang_hall_wang_0dac5ab",
+      "kind": "detailed",
+      "collection": "Asset_wang_hall_wang_0dac5ab",
+      "library_filepath": "//modular\\buildings\\wang_hall_wang_0dac5ab.blend",
+      "asset_sha256": "2c8c3429b82112d6e63c1ea0000050d28e1a9db5a2014f23610dfef63c70151d",
+      "object_count": 133,
+      "mesh_count": 110,
+      "placement_origin_xy_m": [
+        98.2954902278031,
+        339.9100960000692
+      ],
+      "bounds_world_m": [
+        [
+          51.61214824782263,
+          144.86634441481482
+        ],
+        [
+          289.94850618683677,
+          389.93884355866294
+        ],
+        [
+          -0.02800000086426735,
+          25.229999542236328
+        ]
+      ]
+    },
+    {
+      "building_id": "wetherill_laboratory_of_chemistry",
+      "kind": "detailed",
+      "collection": "Asset_wetherill_laboratory_of_chemistry",
+      "library_filepath": "//modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+      "asset_sha256": "744115ff56a901079f793d5ec81a0b15341d2207830398cc70a428584a363ed8",
+      "object_count": 208,
+      "mesh_count": 207,
+      "placement_origin_xy_m": [
+        51.0402793884,
+        -103.1483306885
+      ],
+      "bounds_world_m": [
+        [
+          11.715061187716408,
+          90.49341201779453
+        ],
+        [
+          -141.1952476501699,
+          -71.36331176760156
+        ],
+        [
+          -0.8336982727050781,
+          22.299999237060547
+        ]
+      ]
+    },
+    {
+      "building_id": "wiley_dining_court_wdct_8a6c669",
+      "kind": "detailed",
+      "collection": "Asset_wiley_dining_court_wdct_8a6c669",
+      "library_filepath": "//modular\\buildings\\wiley_dining_court_wdct_8a6c669.blend",
+      "asset_sha256": "07eb81d3ad9f9a0b7a076728809b58b21c00916cbb95d217c737eb0447efb8c4",
+      "object_count": 61,
+      "mesh_count": 28,
+      "placement_origin_xy_m": [
+        -597.574,
+        124.804
+      ],
+      "bounds_world_m": [
+        [
+          -638.2439981689453,
+          -556.4340006103515
+        ],
+        [
+          102.554,
+          149.25400076293946
+        ],
+        [
+          0.0,
+          10.8100004196167
+        ]
+      ]
+    },
+    {
+      "building_id": "wiley_hall",
+      "kind": "detailed",
+      "collection": "Asset_wiley_hall",
+      "library_filepath": "//modular\\buildings\\wiley_hall.blend",
+      "asset_sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+      "object_count": 238,
+      "mesh_count": 87,
+      "placement_origin_xy_m": [
+        -447.5852737426758,
+        234.07038116455078
+      ],
+      "bounds_world_m": [
+        [
+          -642.5649948120117,
+          -548.1972808837891
+        ],
+        [
+          174.3739356994629,
+          293.84307861328125
+        ],
+        [
+          -1.149999976158142,
+          11.0600004196167
+        ]
+      ]
+    },
+    {
+      "building_id": "young_hall_yong_cae1b95",
+      "kind": "detailed_world",
+      "collection": "Asset_young_hall_yong_cae1b95",
+      "library_filepath": "//modular\\buildings\\young_hall_yong_cae1b95.blend",
+      "asset_sha256": "16b5b138bd7c60180e3859d50c8dd1721d2a6c1c5ff633ae9cc6d57ec4e7a58d",
+      "object_count": 113,
+      "mesh_count": 17,
+      "placement_origin_xy_m": null,
+      "bounds_world_m": [
+        [
+          -19.280000686645508,
+          13.4399995803833
+        ],
+        [
+          -61.08000183105469,
+          61.08000183105469
+        ],
+        [
+          0.0,
+          34.70000076293945
         ]
       ]
     }

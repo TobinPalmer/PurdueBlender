@@ -1,0 +1,167 @@
+{
+  "building_id": "dudley_hall",
+  "rank": 15,
+  "official_code": "DUDL",
+  "official_name": "Dudley Hall",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/dudley_hall.blend",
+  "collection": "Asset_dudley_hall",
+  "asset_sha256": "055770dc84c600ef16271f233c5fecb25ec327aa054796b18994efece559aea0",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (layer 0, EPSG:4326 -> campus local tangent plane)",
+    "live_feature_ids": [
+      35
+    ],
+    "legacy_feature_ids": [
+      432
+    ],
+    "aerial_reference": "Esri World Imagery MapServer (visually overlaid & verified in overlay_topdown.png)",
+    "research_dossier": "research/second_pass/buildings/dudley_hall/README.md"
+  },
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        159.0552,
+        256.555
+      ],
+      [
+        -42.9764,
+        -10.78
+      ],
+      [
+        0.0,
+        26.25
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        159.275,
+        256.555
+      ],
+      [
+        -42.976,
+        -10.82
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      207.915,
+      -26.898
+    ],
+    "gis_bbox_world_m": [
+      [
+        159.3747,
+        256.5345
+      ],
+      [
+        -42.9764,
+        -10.7502
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      207.9546,
+      -26.8633
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      205.8968,
+      -27.3391
+    ],
+    "gis_primary_area_m2": 2501.67,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0997,
+      "dx_max": 0.0205,
+      "dy_min": 0.0004,
+      "dy_max": -0.0698
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0527
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        159.0552,
+        256.555
+      ],
+      [
+        -42.9764,
+        -10.78
+      ],
+      [
+        0.0,
+        26.25
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        159.275,
+        256.555
+      ],
+      [
+        -42.976,
+        -10.82
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      207.915,
+      -26.898
+    ],
+    "gis_bbox_world_m": [
+      [
+        159.3747,
+        256.5345
+      ],
+      [
+        -42.9764,
+        -10.7502
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      207.9546,
+      -26.8633
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      205.8968,
+      -27.3391
+    ],
+    "gis_primary_area_m2": 2501.67,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0997,
+      "dx_max": 0.0205,
+      "dy_min": 0.0004,
+      "dy_max": -0.0698
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.0527
+  },
+  "rotation_err_deg": 0.286,
+  "z_min_m": 0.0,
+  "z_max_m": 26.25,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 41 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=26.2500 m). Zero floating, zero sinking. Terrain ground at site is Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 21.658,
+      "min_road_dist_upper_m": 21.658,
+      "notes": "Zero road overlaps. Nearest road is Grant St, 21.66m east."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero unintended overlaps. North wall meets connected Gateway Complex partner Lambertus Hall (LMBS, Y_min=-10.8785m vs DUDL Y_max=-10.78m; official Purdue GIS shares the same 0.11m seam between FID 35 and FID 36). Knoy Hall is 2.32m north of DUDL's east wing."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/dudley_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/dudley_hall/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

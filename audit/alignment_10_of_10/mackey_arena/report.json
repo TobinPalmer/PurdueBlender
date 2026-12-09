@@ -1,0 +1,144 @@
+{
+  "building_id": "mackey_arena",
+  "rank": "R77",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/mackey_arena.blend",
+  "collection_name": "Asset_mackey_arena",
+  "asset_sha256": "42ac0153bd93f3a9b3eab155a360ecfa976320bf9099731adbc1afc4a5c184bc",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 873,
+    "bldg_abbr": "MACK",
+    "address": "900 N John R Wooden Drive, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -270.608,
+        -142.622
+      ],
+      [
+        599.145,
+        804.604
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -206.615,
+      701.875
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -193.043,
+      677.282
+    ],
+    "gis_area_m2": 13474.1,
+    "gis_dominant_heading_deg": 3.34
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_mackey_arena",
+    "master_location_xyz_m": [
+      -209.589996,
+      671.837524,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -209.590004,
+      671.837494
+    ],
+    "master_vs_manifest_delta_m": 3.1e-05,
+    "library_filepath": "//modular\\buildings\\mackey_arena.blend",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -208.592,
+    704.597
+  ],
+  "after_world_xy_centroid_m": [
+    -208.592,
+    704.597
+  ],
+  "before_world_bounds_m": [
+    [
+      -273.831,
+      -143.557
+    ],
+    [
+      597.908,
+      811.37
+    ],
+    [
+      0.0,
+      28.5269
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -273.831,
+      -143.557
+    ],
+    [
+      597.908,
+      811.37
+    ],
+    [
+      0.0,
+      28.5269
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -273.484,
+      -143.7
+    ],
+    [
+      597.938,
+      811.257
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 3.364,
+  "structural_wall_vs_gis_center_err_m": 3.364,
+  "model_heading_deg": 3.34,
+  "rotation_err_deg": 0.15,
+  "z_min_m": 0.0,
+  "z_max_m": 28.5269,
+  "ground_elevation_notes": "All exterior brick, concourse entries, metal panels, and arena base sit cleanly at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": false,
+    "min_road_clearance_m": 0.0,
+    "nearest_road": "John R Wooden Dr E (>5m clear); south concourse rim (Y=598.04) grazes north edge of campus_site south service strip (real aerial shows wide pedestrian plaza south of Mackey)",
+    "nearest_neighbors": [
+      {
+        "id": "brees_student_athletic_academic_center",
+        "min_dist_m": 0.12,
+        "overlap": false,
+        "note": "0 Mackey mesh pts inside BRES bbox (master_snapshot 1,140 m2 overlap is solely L-shape convex-hull artifact)"
+      },
+      {
+        "id": "massing_house_195521218_d6f2648",
+        "min_dist_m": 0.0,
+        "overlap": true,
+        "note": "ACTION FOR @integrator: Un-superseded legacy OSM massing duplicate of Mackey Arena itself (18,589 m2) still visible in purdue_campus_master.blend; recommend hiding/excluding Asset_massing_house_195521218_d6f2648"
+      },
+      {
+        "id": "massing_cary_quadrangle_east_cqe_230c813",
+        "min_dist_m": 4.55,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -209.590004,
+    671.837494
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed_master_duplicate_flagged",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/mackey_arena/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/mackey_arena/ground_elevation_check.png"
+  },
+  "notes": "Arena dome, east complex wing, and north Cardinal Pavilion align cleanly to 2023 lean-corrected orthophoto / Esri World Imagery and Purdue GIS FID 873 (north semicircular pavilion cap extends to Y=811.2m matching aerial; GIS FID 873 simplifies north tip at Y=804.6m). Zero actual mesh overlap with Brees Center (convex-hull artifact only). Flagged un-superseded legacy duplicate massing_house_195521218_d6f2648 for @integrator to hide/exclude in master."
+}

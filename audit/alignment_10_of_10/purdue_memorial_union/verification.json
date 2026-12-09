@@ -1,0 +1,42 @@
+{
+  "building_id": "purdue_memorial_union",
+  "rank": 13,
+  "verifier": "verifier-1",
+  "asset_sha256": "f70e762d74659e10b90cb9e8cd413b1abb50e18377ddd315211859da9cd70861",
+  "passed": true,
+  "xy_error_m": 0.202,
+  "rotation_err_deg": 0.118,
+  "z_min_m": -0.2,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 644/403 (PMU, 101 N Grant St) & Esri aerial; wall center err 0.202m (N/E/W <=0.06m, S tower buttress -0.47m; 97.4% <=0.30m), rot +0.12 deg, exterior walls flush Z=0.00m (intentional -0.20m interior terrazzo slab & sunken terrace aprons), roads clear (0.61m NE service drive), joins PMUC cleanly at SE wing. Placement_purdue_memorial_union (205.750, -271.650) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_purdue_memorial_union",
+    "mesh_object_count": 125,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      205.75,
+      -271.649994,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 8e-06,
+    "evaluated_world_bounds_m": [
+      [
+        164.0,
+        266.2
+      ],
+      [
+        -320.25,
+        -208.83
+      ],
+      [
+        -0.2,
+        20.88
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 97.4,
+    "road_clearance_min_m": 0.61,
+    "subgrade_note": "Intentional interior terrazzo slab (-0.20m), sunken SE/SW terrace brick aprons (-0.20m/-0.18m), south tower plaza footing (-0.04m); exterior walls sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; footprint matches GIS/aerial tightly and terraces/walls ground cleanly on Z=0.0."
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "building_id": "massing_wiley_dining_court_wdct_8a6c669",
+  "rank": 119,
+  "official_code": "WDCT",
+  "official_name": "Wiley Dining Court",
+  "address": "498 N Martin Jischke Drive, West Lafayette, IN 47906",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "excluded_from_master": false,
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_wiley_dining_court_wdct_8a6c669.blend",
+  "collection": "Asset_massing_wiley_dining_court_wdct_8a6c669",
+  "asset_sha256": "3ab4b2be366b84f0f52e73bb1903ea7629492813414e595314c350eecee5c44f",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 413, legacy FID 649) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      413
+    ],
+    "legacy_feature_ids": [
+      649
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_wiley_dining_court_wdct_8a6c669/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    -597.574,
+    124.804,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    -597.574,
+    124.804
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -638.244,
+        -556.434
+      ],
+      [
+        102.554,
+        149.254
+      ],
+      [
+        0.0,
+        10.81
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -638.214,
+        -556.474
+      ],
+      [
+        102.732,
+        149.076
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -597.344,
+      125.904
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -638.0461,
+        -556.4414
+      ],
+      [
+        102.5656,
+        149.2104
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -597.2438,
+      125.888
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -597.574,
+      124.8038
+    ],
+    "gis_primary_area_m2": 3052.77,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.1679,
+      "dx_max": -0.0326,
+      "dy_min": 0.1664,
+      "dy_max": -0.1344
+    },
+    "wall_vs_gis_ref_center_err_m": 0.1015,
+    "all_mesh_vs_gis_center_err_m": 0.0965,
+    "primary_ground_truth_xy_err_m": 0.0965
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -638.244,
+        -556.434
+      ],
+      [
+        102.554,
+        149.254
+      ],
+      [
+        0.0,
+        10.81
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -638.214,
+        -556.474
+      ],
+      [
+        102.732,
+        149.076
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -597.344,
+      125.904
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -638.0461,
+        -556.4414
+      ],
+      [
+        102.5656,
+        149.2104
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -597.2438,
+      125.888
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -597.574,
+      124.8038
+    ],
+    "gis_primary_area_m2": 3052.77,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.1679,
+      "dx_max": -0.0326,
+      "dy_min": 0.1664,
+      "dy_max": -0.1344
+    },
+    "wall_vs_gis_ref_center_err_m": 0.1015,
+    "all_mesh_vs_gis_center_err_m": 0.0965,
+    "primary_ground_truth_xy_err_m": 0.0965
+  },
+  "rotation_err_deg": 0.095,
+  "z_min_m": 0.0,
+  "z_max_m": 10.81,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 61 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=10.8100 m; note manifest.json had stale cached Z_min=0.10 from first pass, whereas live .blend and master_snapshot confirm Z_min=0.0000 m flush). Terrain Z=0.00..0.05 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 3.911,
+      "min_road_dist_upper_m": 3.977,
+      "notes": "Zero real road overlaps. Both Z=0.25m and Z=4.5m wall slices clear the east service drive by >=3.91m (master_snapshot.json 13.46 m2 flag was a convex-hull artifact bridging across the recessed SE loading dock)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Wiley Residence Hall >25m north, Winifred Parker Hall >13m SE, Frieda Parker Hall >21m east)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "extra_note": "Full-footprint Z=0.25m/all-mesh bounds X=[-638.244, -556.434], Y=[102.554, 149.254] match GIS FID 413 X=[-638.046, -556.441], Y=[102.566, 149.210] within 0.10m (Z=4.5m excludes the lower <4.5m SE loading dock enclosure).",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_wiley_dining_court_wdct_8a6c669/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_wiley_dining_court_wdct_8a6c669/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

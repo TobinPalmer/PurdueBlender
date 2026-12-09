@@ -30,46 +30,79 @@ def overhead_door(B, face, u0, u1, z0, z1, sb=0.2):
     face.box(d, u0 - 0.06, u1 + 0.06, -sb - 0.05, -sb + 0.04, z1, z1 + 0.08, 'frame')
 
 
+PORTICO_LABELS = ('ANALYTICAL', 'INORGANIC', 'GENERAL', 'ORGANIC', 'PHYSICAL')
+
+
 def relief_motif(acc, face, k, uc, zc, d):
-    """Five chemistry relief motifs (estimate of the carved panels: balance, flask, table, tetrahedron, curve)."""
+    """Five sculpted limestone chemistry bas-relief plaques (front_pavilion_crop.jpg): fuller volumetric
+    stone relief forms inside a recessed moulded frame above the inscribed discipline band."""
     m = 'lime_carved'
-    def bm(u0, z0, u1, z1, w=0.035):
-        acc.beam(face.p(u0, d + 0.02, z0), face.p(u1, d + 0.02, z1), w, 0.04, m, up=face.n())
-    if k == 0:      # balance
-        bm(uc, zc - 0.28, uc, zc + 0.22)
-        bm(uc - 0.36, zc + 0.16, uc + 0.36, zc + 0.16)
+    # Moulded outer frame around the relief field
+    fw = 0.62
+    fh = 0.36
+    face.box(acc, uc - fw, uc + fw, d, d + 0.025, zc - fh, zc - fh + 0.035, m)
+    face.box(acc, uc - fw, uc + fw, d, d + 0.025, zc + fh - 0.035, zc + fh, m)
+    face.box(acc, uc - fw, uc - fw + 0.035, d, d + 0.025, zc - fh, zc + fh, m)
+    face.box(acc, uc + fw - 0.035, uc + fw, d, d + 0.025, zc - fh, zc + fh, m)
+    # Recessed sculpted medallion/backing bed
+    face.box(acc, uc - fw + 0.05, uc + fw - 0.05, d, d + 0.012, zc - fh + 0.05, zc + fh - 0.05, 'lime')
+
+    def bm(u0, z0, u1, z1, w=0.045, dp=0.05):
+        acc.beam(face.p(u0, d + dp * 0.5, z0), face.p(u1, d + dp * 0.5, z1), w, dp, m, up=face.n())
+
+    if k == 0:      # ANALYTICAL: classical sculpted analytical balance on moulded plinth with hanging pans
+        face.prism(acc, [(uc - 0.24, zc - 0.28), (uc + 0.24, zc - 0.28), (uc + 0.16, zc - 0.20),
+                         (uc - 0.16, zc - 0.20)], d, d + 0.055, m)
+        face.prism(acc, [(uc - 0.055, zc - 0.20), (uc + 0.055, zc - 0.20), (uc + 0.035, zc + 0.22),
+                         (uc - 0.035, zc + 0.22)], d, d + 0.052, m)
+        disc(acc, face, uc, zc + 0.21, 0.075, d, d + 0.06, m, 12)
+        face.prism(acc, [(uc - 0.44, zc + 0.15), (uc + 0.44, zc + 0.15), (uc + 0.40, zc + 0.21),
+                         (uc - 0.40, zc + 0.21)], d, d + 0.05, m)
         for s in (-1, 1):
-            bm(uc + s * 0.36, zc + 0.16, uc + s * 0.24, zc - 0.08, 0.02)
-            bm(uc + s * 0.36, zc + 0.16, uc + s * 0.48, zc - 0.08, 0.02)
-            bm(uc + s * 0.22, zc - 0.09, uc + s * 0.50, zc - 0.09)
-        bm(uc - 0.16, zc - 0.29, uc + 0.16, zc - 0.29, 0.05)
-    elif k == 1:    # Erlenmeyer flask with vapour
-        face.prism(acc, [(uc - 0.30, zc - 0.28), (uc + 0.30, zc - 0.28), (uc + 0.07, zc + 0.05), (uc + 0.07, zc + 0.22),
-                         (uc - 0.07, zc + 0.22), (uc - 0.07, zc + 0.05)], d, d + 0.04, m)
+            px = uc + s * 0.36
+            bm(px, zc + 0.16, px - 0.13, zc - 0.08, 0.024, 0.038)
+            bm(px, zc + 0.16, px + 0.13, zc - 0.08, 0.024, 0.038)
+            bm(px, zc + 0.16, px, zc - 0.08, 0.022, 0.035)
+            face.prism(acc, [(px - 0.16, zc - 0.07), (px + 0.16, zc - 0.07), (px + 0.11, zc - 0.15),
+                             (px - 0.11, zc - 0.15)], d, d + 0.055, m)
+    elif k == 1:    # INORGANIC: sculpted retort, Erlenmeyer flask, and curling stone vapour scrolls
+        face.prism(acc, [(uc - 0.32, zc - 0.26), (uc + 0.14, zc - 0.26), (uc - 0.03, zc + 0.06),
+                         (uc - 0.03, zc + 0.24), (uc - 0.15, zc + 0.24), (uc - 0.15, zc + 0.06)], d, d + 0.058, m)
+        face.box(acc, uc - 0.18, uc, d, d + 0.062, zc + 0.22, zc + 0.26, m)
+        disc(acc, face, uc + 0.26, zc - 0.10, 0.14, d, d + 0.055, m, 14)
+        bm(uc + 0.26, zc + 0.02, uc + 0.02, zc + 0.18, 0.04, 0.045)
         for s in (-1, 1):
-            bm(uc + s * 0.12, zc + 0.26, uc + s * 0.2, zc + 0.36, 0.025)
-    elif k == 2:    # periodic grid
+            disc(acc, face, uc - 0.09 + s * 0.14, zc + 0.28, 0.055, d, d + 0.042, m, 10)
+    elif k == 2:    # GENERAL: sculpted classical urn/alembic flanked by laurel scrolls & periodic frieze
+        disc(acc, face, uc, zc - 0.02, 0.22, d, d + 0.055, m, 16)
+        face.prism(acc, [(uc - 0.26, zc - 0.28), (uc + 0.26, zc - 0.28), (uc + 0.16, zc - 0.18),
+                         (uc - 0.16, zc - 0.18)], d, d + 0.055, m)
         for i in range(6):
-            for j in range(3):
-                if j == 0 and 0 < i < 5:
+            for j in range(2):
+                u = uc - 0.46 + i * 0.185
+                z = zc + 0.18 - j * 0.18
+                if abs(u + 0.07 - uc) < 0.14:
                     continue
-                u = uc - 0.40 + i * 0.16
-                z = zc + 0.12 - j * 0.16
-                face.box(acc, u, u + 0.13, d, d + 0.035, z - 0.13, z, m)
-    elif k == 3:    # tetrahedron
-        pts = [(uc - 0.34, zc - 0.25), (uc + 0.34, zc - 0.25), (uc, zc + 0.30)]
-        for i in range(3):
-            bm(pts[i][0], pts[i][1], pts[(i + 1) % 3][0], pts[(i + 1) % 3][1])
-        bm(uc, zc + 0.30, uc + 0.08, zc - 0.08, 0.025)
-        bm(uc - 0.34, zc - 0.25, uc + 0.08, zc - 0.08, 0.025)
-        bm(uc + 0.34, zc - 0.25, uc + 0.08, zc - 0.08, 0.025)
-    else:           # phase diagram: axes and curves
-        bm(uc - 0.38, zc - 0.28, uc - 0.38, zc + 0.30)
-        bm(uc - 0.38, zc - 0.28, uc + 0.40, zc - 0.28)
-        pts = [(uc - 0.36 + 0.07 * i, zc - 0.26 + 0.5 * (1 - math.exp(-0.45 * i))) for i in range(11)]
-        for i in range(10):
-            bm(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 0.025)
-        bm(uc - 0.05, zc + 0.02, uc + 0.10, zc + 0.30, 0.025)
+                face.box(acc, u, u + 0.13, d, d + 0.044, z - 0.13, z, m)
+    elif k == 3:    # ORGANIC: sculpted hexagonal benzene ring & tetrahedral carbon relief with foliate scrolls
+        hex_pts = [(uc + 0.24 * math.cos(math.pi / 6 + i * math.pi / 3),
+                    zc + 0.02 + 0.24 * math.sin(math.pi / 6 + i * math.pi / 3)) for i in range(6)]
+        for i in range(6):
+            p0, p1 = hex_pts[i], hex_pts[(i + 1) % 6]
+            bm(p0[0], p0[1], p1[0], p1[1], 0.05, 0.055)
+            disc(acc, face, p0[0], p0[1], 0.052, d, d + 0.062, m, 10)
+        disc(acc, face, uc, zc + 0.02, 0.11, d, d + 0.045, m, 12)
+        for s in (-1, 1):
+            disc(acc, face, uc + s * 0.42, zc - 0.08, 0.09, d, d + 0.048, m, 12)
+            bm(uc + s * 0.22, zc - 0.04, uc + s * 0.38, zc - 0.08, 0.038, 0.045)
+    else:           # PHYSICAL: sculpted classical scroll waves, phase curves & optical prism relief
+        face.prism(acc, [(uc - 0.42, zc - 0.24), (uc - 0.10, zc - 0.24), (uc - 0.26, zc + 0.18)], d, d + 0.058, m)
+        bm(uc - 0.44, zc - 0.26, uc + 0.44, zc - 0.26, 0.045, 0.05)
+        pts = [(uc - 0.12 + 0.062 * i, zc - 0.16 + 0.34 * (1 - math.exp(-0.42 * i))) for i in range(10)]
+        for i in range(9):
+            bm(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 0.042, 0.052)
+        for sx in (-0.34, 0.06, 0.34):
+            disc(acc, face, uc + sx, zc + 0.14, 0.075, d, d + 0.048, m, 12)
 
 
 def meander(acc, face, u0, u1, z0, z1, d, mat='lime_carved'):
@@ -137,12 +170,13 @@ def face_pavilion(B):
         fs.op(u - 0.62, u + 0.62, ATTIC_WIN[0], ATTIC_WIN[1], 'w66', 'lime', ac=(k in (1, 2, 4)))
         fs.box(a - 0.06, b + 0.06, 0.0, 0.07, ROW_C[0] - 0.08, ROW_C[0], 'lime')
         fs.box(u - 0.68, u + 0.68, 0.0, 0.06, ATTIC_WIN[0] - 0.08, ATTIC_WIN[0], 'lime')
-        # relief panel between C and B: meander band, motif, label band
+        # relief panel between C and B: meander band, sculpted motif plaque, inscribed label band
         pz0, pz1 = ROW_C[1] + 0.12, ROW_B[0] - 0.12
         fs.box(a, b, 0.0, 0.02, pz0, pz1, 'lime')
         meander(tr, f, a + 0.06, b - 0.06, pz1 - 0.24, pz1 - 0.04, 0.02)
-        relief_motif(tr, f, k, u, (pz0 + pz1) / 2 - 0.02, 0.02)
-        f.box(tr, a + 0.15, b - 0.15, 0.02, 0.035, pz0 + 0.06, pz0 + 0.20, 'lime_carved')
+        relief_motif(tr, f, k, u, (pz0 + pz1) / 2 + 0.02, 0.02)
+        f.box(tr, a + 0.10, b - 0.10, 0.02, 0.042, pz0 + 0.04, pz0 + 0.22, 'lime_carved')
+        fs.text(PORTICO_LABELS[k], u, pz0 + 0.13, 0.042, 0.115, 'serif', 'incised', 1.08)
         if u in (-3.3, 0.0, 3.3):
             fs.op(u - 0.85, u + 0.85, 0.80, 2.65, 'door', 'lime', leaves=2, transom=0.45, sb=0.42, glass_frac=0.0)
             # splayed surround, cap and shell crest
@@ -210,28 +244,42 @@ def entrance(B):
         Acc_cheek = [(-37.35, -0.62), (-37.35, 0.05), (-36.7, 0.05), (-33.4, 1.20), (-33.4, -0.62)]
         side = Face('x', c0, -1)
         side.prism(st, Acc_cheek, 0.0, -(c1 - c0), 'lime')
-        # lamp post on a pedestal at the stair foot
+        # monumental fluted lamp post with octagonal bronze lantern cage at stair foot (front_pavilion_crop)
         lx, ly = s * 6.18, -37.05
-        st.box(lx - 0.32, ly - 0.32, 0.05, lx + 0.32, ly + 0.32, 0.45, 'lime')
+        st.box(lx - 0.36, ly - 0.36, 0.05, lx + 0.36, ly + 0.36, 0.42, 'lime')
+        st.box(lx - 0.32, ly - 0.32, 0.42, lx + 0.32, ly + 0.32, 0.48, 'lime')
         lp = B('WTHR2_Lamp_Posts')
-        lp.cyl(lx, ly, 0.45, 0.75, 0.16, 'lamp_green', 16, True, 0.12)
-        lp.cyl(lx, ly, 0.75, 3.25, 0.085, 'lamp_green', 16, True, 0.07)
-        lp.cyl(lx, ly, 3.25, 3.35, 0.13, 'lamp_green', 12)
-        lp.cyl(lx, ly, 3.35, 3.95, 0.19, 'lamp_glass', 8, True, 0.23)
-        lp.cyl(lx, ly, 3.95, 4.10, 0.26, 'lamp_green', 8, True, 0.08)
-        lp.sphere(lx, ly, 4.14, 0.06, 'lamp_green', 8, 4)
-    # white tubular handrails (in front of the piers and along the cheek walls)
+        lp.cyl(lx, ly, 0.48, 0.68, 0.19, 'lamp_green', 16, True, 0.15)
+        lp.cyl(lx, ly, 0.68, 0.92, 0.15, 'lamp_green', 16, True, 0.105)
+        lp.cyl(lx, ly, 0.92, 3.22, 0.09, 'lamp_green', 16, True, 0.072)
+        lp.cyl(lx, ly, 3.22, 3.34, 0.15, 'lamp_green', 12, True, 0.18)
+        lp.cyl(lx, ly, 3.34, 3.96, 0.17, 'lamp_glass', 8, True, 0.21)
+        # 8-ribbed octagonal bronze lantern cage around the glass diffuser
+        for rk in range(8):
+            ang = 2.0 * math.pi * rk / 8.0
+            ca, sa = math.cos(ang), math.sin(ang)
+            lp.beam((lx + 0.185 * ca, ly + 0.185 * sa, 3.34),
+                    (lx + 0.225 * ca, ly + 0.225 * sa, 3.96), 0.02, 0.02, 'lamp_green')
+        lp.cyl(lx, ly, 3.94, 4.00, 0.24, 'lamp_green', 8, True, 0.26)
+        lp.cyl(lx, ly, 4.00, 4.18, 0.25, 'lamp_green', 8, True, 0.07)
+        lp.sphere(lx, ly, 4.22, 0.06, 'lamp_green', 8, 4)
+    # double-bar white tubular handrails (top rail + intermediate lower rail) in front of every pier & cheek wall
+    # matching front_full_1600 / front_pavilion_crop / oep_wthr_southwest_view
     hr = B('WTHR2_Handrails')
-    for x in (-4.95, -1.65, 1.65, 4.95, -5.75, 5.75):
+    for x in (-5.75, -4.95, -1.65, 1.65, 4.95, 5.75):
         ya, yb = -37.3, -33.2
-        za = -0.60 + 0.9
-        zb = 0.80 + 0.9
-        hr.beam((x, ya - 0.3, za), (x, ya, za), 0.045, 0.045, 'rail_white')
-        hr.beam((x, ya, za), (x, yb, zb), 0.045, 0.045, 'rail_white')
-        hr.beam((x, yb, zb), (x, yb + 0.5, zb), 0.045, 0.045, 'rail_white')
-        for t in (0.0, 0.33, 0.66, 1.0):
+        for dz, rad in ((0.92, 0.044), (0.50, 0.032)):
+            za = -0.60 + dz
+            zb = 0.80 + dz
+            hr.beam((x, ya - 0.30, za), (x, ya, za), rad, rad, 'rail_white')
+            hr.beam((x, ya, za), (x, yb, zb), rad, rad, 'rail_white')
+            hr.beam((x, yb, zb), (x, yb + 0.65, zb), rad, rad, 'rail_white')
+        # return loop at bottom & top of each handrail
+        hr.cyl(x, ya - 0.30, -0.60 + 0.50, -0.60 + 0.92, 0.02, 'rail_white', 8)
+        hr.cyl(x, yb + 0.65, 0.80, 0.80 + 0.92, 0.022, 'rail_white', 8)
+        for t in (0.0, 0.25, 0.50, 0.75, 1.0):
             y = ya + (yb - ya) * t
-            ztop = za + (zb - za) * t
+            ztop = (-0.60 + 0.92) + (1.40) * t
             k = min(8, max(0, int((y + 37.0) / 0.4)))
             zbase = -0.60 if y < -37.0 else min(0.80, -0.60 + rise * (k + 1))
             hr.cyl(x, y, zbase, ztop, 0.022, 'rail_white', 8)

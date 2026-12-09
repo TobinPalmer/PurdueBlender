@@ -1,0 +1,196 @@
+{
+  "building_id": "massing_veterinary_animal_isolation_building_2_ebb4142",
+  "building_name": "Veterinary Animal Isolation Building 2 (VA2, 400 S. University St., R155)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend",
+  "asset_sha256": "125553182bf0fef2f65c6e3a0ffadf254f97f78f2b9d9cb9fb58ef0250ad52b1",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T03:18:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Zero regressions from r02 across all 10 fresh post-save exterior renders (ext_01..10): uncropped 38 m East and West elevations (ext_05, ext_06), crisp metal thresholds, kickplates, pull hardware, and Backfacing vision glazing on all 3 exterior doors (ext_07, ext_08, ext_09 — even showing the lit 0.0 KG scale display inside the North receiving airlock in ext_08); 0/27 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Dark-bronze architectural wall-pack sconce with inset diffuser lens (ext_09), rounded dome yellow bollards (ext_08, ext_09), crisp left-to-right Purdue VA2 plaques and ABSL-2 signage (ext_07..09), symmetric recessed North/South canopies, dark-bronze HEPA louver banks, NW twin-fan rooftop chiller, 5 central exhaust stacks + 4 vents, and NE roof hatch with safety-yellow guardrail."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS FID 942 12-vertex footprint (12.894 m E-W x 38.098 m N-S, -1.265 deg rotation) and exact manifest local bounds [-8.515, 9.314] x [-21.44, 21.422] x [-0.22, 6.902]; two-tone dark EPDM central roof membrane + pale-gray outer aprons, NW chiller, and stack array match esri_world_imagery_va2_2026-10-26.jpg."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Crisp multi-frond dark-evergreen rosette foundation shrubs in dark mulch inside all 4 white concrete planters (ext_07, ext_08), variegated running-bond russet brick, Indiana limestone plinth/belt/coping, vertical corrugated pewter mechanical frieze, and expansion-jointed concrete walkway apron."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight seams, exact 0/0 SAT overlaps, uncropped E/W elevations, enlarged Audit_Ground horizon, and clean material continuity across all 10 fresh post-save exterior views."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R2-1 and INT-R2-2 structural findings completely resolved: monolithic unbroken Level 1 ceiling and Level 2 concrete deck carved strictly at the NE stair shaft completely eliminate every East-wing ceiling slit (int_07, int_08, int_09, int_11) and all upward L1 light streaks on the L2 deck (plan_02); seamless drywall partition junctions eliminate wall seams in int_10 and int_07; Level 2 catwalk now features crisp 3D galvanized transverse & longitudinal bar grating over a recessed shadow pan (int_12, plan_02) and illuminated galvanized far-end louver baffles with safety-yellow end rails eliminating the far-end black void in int_12."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "Complete two-level Purdue OEP veterinary biosecurity program across plan_01 and plan_02: Level 1 occupied floor with South vestibule/gowning airlock, tiled reinforced shelter restroom, central biosecurity corridor, 6 specialized ABSL-2 suites (ISO 101 Poultry, ISO 102 Rodent IVC/BSC, ISO 103 Swine, ISO 104 Vet Prep/Diagnostic Lab, ISO 105 Small Ruminants, ISO 106 Autoclave/Cage-Wash), North receiving airlock, feed/bedding storage, BAS monitoring office, and lit NE steel stair rising to the full Level 2 walkable HVAC/HEPA interstitial deck; all interior signage reads crisply left-to-right."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "All INT-R2-3 prop refinements verified at museum quality: wall-mounted stainless washdown hose-reel stations with coiled blue hose loops, brass/stainless spray nozzle holsters, hot/cold mixing valves with red/blue handwheels, and full-height clamped ceiling supply risers (int_06, int_08, int_10); pen drinker pipes anchored with chrome wall escutcheons and red shutoff handles (int_06, int_08); crisp packed '0.0 KG' green digital LCD weigh-scale readout (int_10); yellow/black BIOHAZARD infectious waste decal on the step-on hamper (int_02); chrome push-handle crossbar with black ergonomic grip & retaining rails on the rolling stainless cart plus chrome-bezeled dial steam pressure gauges above the autoclave door (int_09)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "42/42 native invisible Cycles AREA lights (0 bad visible lights), 12/12 packed textures (0 unpacked), clean inward-clear clerestory glazing with zero mirror reflection artifacts, true horizontal (X, Y) galvanized bar-grating shader + 3D grating bars in int_12, illuminated open-web steel bar-joists & overhead trapeze-hung process piping, and balanced clinical AgX lighting across every room and plan cutaway."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_veterinary_animal_isolation_building_2_ebb4142/README.md",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_01_corridor_biosecurity.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_02_south_vestibule_gowning.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_03_shelter_restroom.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_04_iso101_poultry.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_05_iso102_rodent_ivc_bsc.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_06_iso103_swine_pens.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_07_iso104_vet_lab.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_08_iso105_ruminant_pens.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_09_iso106_autoclave_wash.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_10_north_receiving_storage.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_11_clinician_bas_office.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_12_l2_hvac_interstitial.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/plan_01_l1_occupied.png",
+      "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/plan_02_l2_interstitial.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+    "audit/veterinary_animal_isolation_building_2/sources/purdue_va2_fid942.geojson",
+    "audit/veterinary_animal_isolation_building_2/sources/purdue_va2_emergency_plan_2026-10-26.html",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/massing_veterinary_animal_isolation_building_2_ebb4142/README.md"
+  ],
+  "reviewed_views": [
+    "audit/veterinary_animal_isolation_building_2/sources/esri_world_imagery_va2_2026-10-26.jpg",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_01_se_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_02_sw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_03_nw_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_04_ne_hero.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_05_east_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_06_west_elev.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_07_south_entry_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_08_north_receiving_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_09_east_entry_plaque_close.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_10_roof_ortho.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_01_corridor_biosecurity.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_02_south_vestibule_gowning.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_03_shelter_restroom.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_04_iso101_poultry.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_05_iso102_rodent_ivc_bsc.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_06_iso103_swine_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_07_iso104_vet_lab.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_08_iso105_ruminant_pens.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_09_iso106_autoclave_wash.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_10_north_receiving_storage.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_11_clinician_bas_office.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_12_l2_hvac_interstitial.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/plan_01_l1_occupied.png",
+    "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/plan_02_l2_interstitial.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: No public street-level photos exist for VA2 (interior campus veterinary precinct); exterior proportions, recessed N/S alcoves, two-tone EPDM roof, NW chiller, and exhaust stacks are verified from high-resolution Esri aerial imagery (2026-10-26) and Purdue GIS FID 942, while the 2-floor occupied animal isolation + Level 2 walkable HVAC interstitial program is verified from the official Purdue OEP Building Emergency Plan."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_veterinary_animal_isolation_building_2_ebb4142.blend independently verified as 125553182bf0fef2f65c6e3a0ffadf254f97f78f2b9d9cb9fb58ef0250ad52b1 (1,167,306 bytes, real .blend), matching r03/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against esri_world_imagery_va2_2026-10-26.jpg, Purdue GIS FID 942 GeoJSON, and Purdue OEP Building Emergency Plan."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All r01 and r02 findings (EXT-R1-1, INT-R1-1..4, INT-R2-1..3) are 100% resolved and visually verified across all 24 fresh post-save r03 renders."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA 125553182bf0fef2f65c6e3a0ffadf254f97f78f2b9d9cb9fb58ef0250ad52b1 confirms 60 objects (17 meshes, 42 lights, 1 root), 0 strays, 0 cameras, 0 fonts, 0/42 bad visible lights; r03/fresh_open_check.json confirms 0/0 SAT overlaps and 0/27 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +9.5s to +266.8s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_veterinary_animal_isolation_building_2_ebb4142, Collection Asset_massing_veterinary_animal_isolation_building_2_ebb4142, AssetRoot, 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 12/12 packed images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms exact manifest local bounds [-8.515, 9.314] x [-21.44, 21.422] x [-0.22, 6.902] anchored at (-201.170017, -948.451900) matching Purdue GIS FID 942."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_se_hero.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_01_se_hero.png",
+    "02_ext_nw_hero.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_03_nw_hero.png",
+    "03_ext_east_elev.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_05_east_elev.png",
+    "04_ext_south_entry_close.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_07_south_entry_close.png",
+    "05_ext_east_entry_plaque_close.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_09_east_entry_plaque_close.png",
+    "06_ext_roof_ortho.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/ext_10_roof_ortho.png",
+    "07_int_corridor_biosecurity.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_01_corridor_biosecurity.png",
+    "08_int_iso101_poultry.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_04_iso101_poultry.png",
+    "09_int_iso104_vet_lab.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_07_iso104_vet_lab.png",
+    "10_int_iso106_autoclave_wash.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_09_iso106_autoclave_wash.png",
+    "11_int_l2_hvac_interstitial.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/int_12_l2_hvac_interstitial.png",
+    "12_plan_l1_occupied.png": "audit/massing_veterinary_animal_isolation_building_2_ebb4142/second_pass/r03/renders/plan_01_l1_occupied.png"
+  },
+  "valid": true
+}

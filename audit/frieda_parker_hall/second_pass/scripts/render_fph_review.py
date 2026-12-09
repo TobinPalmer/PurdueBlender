@@ -24,7 +24,7 @@ def parse_args():
         argv = []
     out = "audit/frieda_parker_hall/second_pass/revision_r01/renders"
     only = None
-    samples = 32
+    samples = 24
     res_w, res_h = 840, 560
     for i, a in enumerate(argv):
         if a == "--out" and i + 1 < len(argv):
@@ -44,7 +44,7 @@ def setup_cycles(scene, samples=32, w=840, h=560):
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.04
+    scene.cycles.adaptive_threshold = 0.05
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 4
     scene.cycles.diffuse_bounces = 2
@@ -192,6 +192,8 @@ def main():
         ("ext_08_roof_ortho",        "ortho",(-5.0,   0.0, 90.0), ( -5.0,  0.0, 22.0), 152.0, 52.0, 130.0, 0.16, 0.0),
         ("ext_09_aerial_se",         "ext", ( 78.0, -72.0, 52.0), ( -2.0,  0.0, 10.0), 32.0, 42.0, 115.0, 0.16, 0.0),
         ("ext_10_aerial_nw",         "ext", (-72.0,  78.0, 52.0), ( -2.0,  0.0, 10.0), 32.0, 42.0, 295.0, 0.16, 0.0),
+        ("ext_11_tower_top_close",   "ext", ( 34.0,  -4.0, 22.0), ( 17.5,  6.5, 22.8), 32.0, 38.0,  65.0, 0.16, 0.0),
+        ("ext_12_west_1f_close",     "ext", (-44.0,  28.0,  3.2), (-26.0, 18.0,  2.4), 28.0, 36.0, 275.0, 0.16, 0.0),
 
         # --- INTERIORS (100% NATIVE INVISIBLE LIGHTING ONLY — ZERO ADDED REVIEW LIGHTS!) ---
         ("int_01_lobby_desk_g7",     "int", ( 19.8,  10.8,  1.65), (14.2,  22.5,  1.55), 20.0, 30.0,  60.0, 0.08, 0.0),
@@ -202,10 +204,12 @@ def main():
         ("int_06_sky_lounge_g9",     "int", ( 16.5,   8.8, 13.05), ( 22.0, 10.6, 13.00), 18.0, 30.0,  75.0, 0.10, 0.0),
         ("int_07_sky_bridge",        "int", ( 13.4,  -3.6, 13.05), ( 12.6,  4.8, 12.85), 20.0, 34.0, 105.0, 0.10, 0.0),
         ("int_08_exposed_stairwell", "int", (  9.6,  -5.4, 13.10), (  6.2, -8.8, 12.10), 18.0, 34.0, 225.0, 0.10, 0.0),
-        ("int_09_semi_suite_bedroom","int", ( 17.3,  17.4, 13.05), ( 20.5, 15.0, 12.40), 18.0, 32.0,  80.0, 0.10, 0.0),
+        ("int_09_semi_suite_bedroom","int", ( 17.35, 16.0, 13.05), ( 21.2, 15.8, 12.40), 18.0, 32.0,  80.0, 0.10, 0.0),
         ("int_10_semi_suite_bath",   "int", ( 16.7,  16.0, 13.05), ( 15.1, 16.4, 12.60), 17.0, 32.0,  80.0, 0.08, 0.0),
         ("int_11_corner_suite_living","int",( 21.0,  43.8, 13.05), ( 16.8, 46.2, 12.60), 20.0, 32.0,  65.0, 0.10, 0.0),
         ("int_12_f1_public_bath",    "int", (  8.8, -28.4,  1.65), (  9.4, -35.8,  1.35), 20.0, 30.0, 120.0, 0.06, 0.0),
+        ("int_13_semi_suite_reverse","int", ( 21.3,  16.0, 13.05), ( 16.8, 16.0, 12.60), 18.0, 32.0,  80.0, 0.10, 0.0),
+        ("int_14_f1_study_room2",    "int", ( 20.5, -39.0,  1.65), ( 16.8, -42.5,  1.35), 20.0, 32.0, 115.0, 0.08, 0.0),
 
         # --- ORTHOGRAPHIC BISECTED FLOOR-PLAN CUTAWAYS ---
         ("cut_01_floor1_plan",       "cut",  2.40,  (-5.5, 0.5), 152.0, 65.0, 140.0, 0.18, 0.0),

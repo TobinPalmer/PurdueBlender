@@ -1,0 +1,129 @@
+{
+  "building_id": "lyles_porter_hall",
+  "rank": "R111",
+  "building_name": "Lyles-Porter Hall (LYLE)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/lyles_porter_hall.blend",
+  "collection_name": "Asset_lyles_porter_hall",
+  "asset_sha256": "3202fe2495cc3e1348a73f13493d2e7bff26e9d9ece1319c01acb9a3556d74fe",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 891,
+    "bldg_abbr": "LYLE",
+    "address": "715 Clinic Drive, West Lafayette, IN 47907",
+    "cached_footprint": "audit/lyles_porter_hall/gis_feature_891.geojson",
+    "aerial_reference": "audit/lyles_porter_hall/second_pass/sources/indiana_current_ortho_lyle.jpg",
+    "gis_bbox_world_xy_m": [
+      [
+        -303.3302,
+        -212.0189
+      ],
+      [
+        -750.8562,
+        -684.0569
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -257.6746,
+      -717.4565
+    ],
+    "gis_heading_mod90_deg": 89.0405
+  },
+  "master_placement_check": {
+    "mode": "instance_empty",
+    "placement_empty": "Placement_lyles_porter_hall",
+    "linked_ok": true,
+    "master_location_xyz_m": [
+      -257.675,
+      -717.457,
+      0.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -257.675,
+      -717.457
+    ],
+    "library_filepath": "//modular\\buildings\\lyles_porter_hall.blend",
+    "live_master_bounds_world_m": [
+      [
+        -303.376,
+        -211.4094
+      ],
+      [
+        -752.8124,
+        -682.6297
+      ],
+      [
+        0.0,
+        16.45
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -257.4837,
+    -718.3536
+  ],
+  "after_world_xy_centroid": [
+    -257.4837,
+    -718.3536
+  ],
+  "before_world_bounds_m": [
+    [
+      -303.376,
+      -211.4094
+    ],
+    [
+      -752.8124,
+      -682.6297
+    ],
+    [
+      0.0,
+      16.45
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -303.376,
+      -211.4094
+    ],
+    [
+      -752.8124,
+      -682.6297
+    ],
+    [
+      0.0,
+      16.45
+    ]
+  ],
+  "structural_wall_objects": [
+    "LYLE_Exterior_Brick_Limestone",
+    "LYLE_CurtainWalls_Windows"
+  ],
+  "xy_error_m": 0.9171,
+  "xy_delta_m": [
+    0.1909,
+    -0.8971
+  ],
+  "xy_notes": "All 4 main building facades trace GIS FID 891 (132 vertices) cleanly (median vertex distance 0.36 m, rot_err +0.005 deg); the -0.90 m Y bbox offset comes strictly from low south entrance retaining/planter walls.",
+  "rotation_err_deg": 0.0046,
+  "z_min_m": 0.0,
+  "z_max_m": 16.45,
+  "ground_elevation_notes": "Brick/limestone facades, North Clinic Drive entry canopy columns, and corner monument sign sit flush at Z = 0.000 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "raised_curbs_min_m": 0.59,
+    "road_notes": "Clinic Dr, University St, and Harrison St are completely clear; the 10 asphalt-overlap points at NW corner (-300, -692) are strictly where campus_site.blend's Harrison St Parking Garage access driveway stub passes under/adjacent to Lyles-Porter's NW enclosed parking-garage connector inside GIS FID 891 itself.",
+    "nearest_neighbors_m": {
+      "massing_harrison_street_parking_garage_823c7d2": 0.035
+    },
+    "neighbor_notes": "NW enclosed connector cleanly meets Harrison Street Parking Garage at 0.035 m seam matching orthoimagery."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/lyles_porter_hall/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/lyles_porter_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/lyles_porter_hall/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

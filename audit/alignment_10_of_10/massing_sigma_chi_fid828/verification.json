@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_sigma_chi_fid828",
+  "rank": 176,
+  "verifier": "verifier-2",
+  "asset_sha256": "c6a577a02625a044a8b30f58a50ad51302491be69c2467f231e851bb499e8967",
+  "passed": true,
+  "xy_error_m": 0.001,
+  "rotation_err_deg": -0.135,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Updated 5.29 MB 10/10 asset verified (Sigma Chi / SOSC, 202 Littleton St, thesighouse.com + live Purdue GIS FID 778 + Esri z19 aerial): walls match GIS within 0.001m (all GIS verts <=0.049m, p90 0.115m), rot -0.14 deg, flush Z=0.00m (Z_max=16.96m), zero road/neighbor overlaps. Already linked in master; fresh-open verify & refresh manifest sha256/bounds.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_sigma_chi_fid828",
+      "asset_sha256": "c6a577a02625a044a8b30f58a50ad51302491be69c2467f231e851bb499e8967",
+      "standalone_world_bounds_x": [860.8793, 900.4269],
+      "standalone_world_bounds_y": [-284.5447, -250.9303],
+      "standalone_bounds_z": [0.0, 16.96]
+    },
+    "independent_gis_check": {
+      "fid": 778,
+      "bldg_abbr": "SOSC",
+      "address": "202 Littleton St",
+      "gis_bbox_x": [861.3872, 899.8546],
+      "gis_bbox_y": [-283.9963, -251.4737],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.115,
+      "gis_verts_median_dist_to_wall_m": 0.035,
+      "gis_verts_max_dist_to_wall_m": 0.049
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms West Littleton St facade and South Tudor facade rest flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero road polygons within 20m in campus_site.blend (clears Littleton St by >=15m on aerial); zero neighbor overlaps. MASTER ACTION for @integrator: fresh-open verify purdue_campus_master.blend with the updated 5.29 MB LFS asset and refresh manifest.json sha256 and bounds_world_m."
+  }
+}

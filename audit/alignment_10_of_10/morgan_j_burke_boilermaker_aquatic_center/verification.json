@@ -1,0 +1,43 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "rank": 160,
+  "verifier": "verifier-1",
+  "asset_sha256": "132a6905de49bff4df2a17c51d3aec45be8e50cc5cb5d47c904f68f875b00ab5",
+  "passed": true,
+  "xy_error_m": 0.226,
+  "rotation_err_deg": -0.046,
+  "z_min_m": -5.0016,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "FIXED off-site context prop overlap (removed 21 schematic context props extending into CoRec 3,378 m2 & 3rd St roundabout 705 m2): fresh-open verified cleaned .blend (1,069 architectural meshes preserved) matches Purdue GIS FID 896 (AQUA, 1226 3rd St) & Esri aerial (Z=2m wall err 0.226m, rot -0.05 deg), exterior brick/plinth flush Z=0.00m (authentic 17-ft Olympic diving well Z=-5.00m), 0 road overlaps (roundabout >12m, SE drive >=0.21m), meets CoRec cleanly at shared east corridor. Placement (-808.683, 80.337) verified; refresh manifest.json bounds_world_m.",
+  "findings": {
+    "collection_verified": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+    "mesh_object_count": 1069,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -808.682983,
+      80.336998,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.7e-05,
+    "fix_verified_fresh_open": true,
+    "evaluated_world_bounds_m": [
+      [
+        -839.968,
+        -778.229
+      ],
+      [
+        28.7823,
+        132.037
+      ],
+      [
+        -5.0016,
+        12.39
+      ]
+    ],
+    "road_clearance_min_m": 0.21,
+    "subgrade_note": "Authentic 17-ft Olympic diving well (Z=-5.0016m) and competition pool basin (Z=-2.02m); exterior brick walls and concrete plinth sit dead-flush at Z=0.00m.",
+    "integrator_action_required": "Refresh manifest.json bounds_world_m and fresh-open verify master (eliminated CoRec & roundabout overlap).",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; cleaned aquatic center aligns tightly to GIS FID 896 & Esri aerial with zero road/neighbor clash."
+  }
+}

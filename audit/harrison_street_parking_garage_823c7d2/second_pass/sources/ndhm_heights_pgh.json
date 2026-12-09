@@ -1,0 +1,214 @@
+{
+  "reference_grade_navd88_m": 188.72,
+  "source_tile": "audit/batchC_national_soil_erosion/in2018_29951880_12_dsm.tif",
+  "zones_rel_grade_m": {
+    "Grade_HarrisonSt_South": {
+      "min_m": -0.21,
+      "p25_m": -0.07,
+      "med_m": 0.0,
+      "p90_m": 5.15,
+      "max_m": 5.95,
+      "n": 225
+    },
+    "Grade_ClinicDr_West": {
+      "min_m": -0.03,
+      "p25_m": 0.13,
+      "med_m": 0.23,
+      "p90_m": 0.98,
+      "max_m": 2.92,
+      "n": 225
+    },
+    "Grade_ClinicDr_North": {
+      "min_m": 0.19,
+      "p25_m": 0.25,
+      "med_m": 0.28,
+      "p90_m": 0.31,
+      "max_m": 0.34,
+      "n": 225
+    },
+    "Grade_East_LylesPlaza": {
+      "min_m": -0.09,
+      "p25_m": -0.01,
+      "med_m": 0.09,
+      "p90_m": 1.88,
+      "max_m": 2.01,
+      "n": 225
+    },
+    "Roof_WestBay_Deck": {
+      "min_m": 13.29,
+      "p25_m": 13.38,
+      "med_m": 13.43,
+      "p90_m": 13.52,
+      "max_m": 20.08,
+      "n": 225
+    },
+    "Roof_EastBay_Deck": {
+      "min_m": 13.29,
+      "p25_m": 13.4,
+      "med_m": 13.43,
+      "p90_m": 13.53,
+      "max_m": 14.45,
+      "n": 225
+    },
+    "Roof_CenterRamp_South": {
+      "min_m": 12.38,
+      "p25_m": 12.65,
+      "med_m": 12.93,
+      "p90_m": 13.3,
+      "max_m": 14.71,
+      "n": 225
+    },
+    "Roof_CenterRamp_Mid": {
+      "min_m": 11.06,
+      "p25_m": 11.27,
+      "med_m": 11.61,
+      "p90_m": 12.12,
+      "max_m": 20.05,
+      "n": 225
+    },
+    "Roof_CenterRamp_North": {
+      "min_m": 10.48,
+      "p25_m": 10.63,
+      "med_m": 10.83,
+      "p90_m": 14.78,
+      "max_m": 14.8,
+      "n": 225
+    },
+    "Roof_CenterSlot_Drop": {
+      "min_m": 13.31,
+      "p25_m": 13.34,
+      "med_m": 13.38,
+      "p90_m": 13.42,
+      "max_m": 13.45,
+      "n": 225
+    },
+    "Roof_South_Parapet": {
+      "min_m": 0.46,
+      "p25_m": 14.73,
+      "med_m": 14.74,
+      "p90_m": 14.77,
+      "max_m": 15.47,
+      "n": 225
+    },
+    "Roof_North_Parapet": {
+      "min_m": 0.3,
+      "p25_m": 14.69,
+      "med_m": 14.76,
+      "p90_m": 14.79,
+      "max_m": 15.5,
+      "n": 225
+    },
+    "Tower_NW_Chamfered": {
+      "min_m": 0.17,
+      "p25_m": 17.95,
+      "med_m": 18.01,
+      "p90_m": 18.64,
+      "max_m": 19.14,
+      "n": 225
+    },
+    "Tower_SW_Corner": {
+      "min_m": 17.12,
+      "p25_m": 17.14,
+      "med_m": 17.28,
+      "p90_m": 17.78,
+      "max_m": 18.65,
+      "n": 225
+    },
+    "Tower_East_LylesCore": {
+      "min_m": 12.7,
+      "p25_m": 18.06,
+      "med_m": 18.34,
+      "p90_m": 18.52,
+      "max_m": 19.25,
+      "n": 225
+    },
+    "Tower_NE_Annex": {
+      "min_m": 0.24,
+      "p25_m": 2.68,
+      "med_m": 3.08,
+      "p90_m": 3.77,
+      "max_m": 3.78,
+      "n": 225
+    },
+    "Tower_SE_Corner": {
+      "n": 169,
+      "min_m": 0.0,
+      "p25_m": 13.56,
+      "med_m": 15.42,
+      "p90_m": 15.48,
+      "max_m": 15.53
+    },
+    "Tower_NE_Corner": {
+      "n": 169,
+      "min_m": 0.31,
+      "p25_m": 13.56,
+      "med_m": 15.35,
+      "p90_m": 15.57,
+      "max_m": 15.59
+    },
+    "West_Mid_Crest": {
+      "n": 169,
+      "min_m": 13.55,
+      "p25_m": 13.58,
+      "med_m": 14.81,
+      "p90_m": 15.47,
+      "max_m": 15.52
+    },
+    "West_Main_Parapet": {
+      "n": 169,
+      "min_m": 13.51,
+      "p25_m": 13.58,
+      "med_m": 14.71,
+      "p90_m": 14.8,
+      "max_m": 14.8
+    },
+    "East_Main_Parapet": {
+      "n": 169,
+      "min_m": 0.2,
+      "p25_m": 0.28,
+      "med_m": 0.38,
+      "p90_m": 14.8,
+      "max_m": 14.82
+    },
+    "Center_Ramp_Profile_S": {
+      "n": 169,
+      "min_m": 13.1,
+      "p25_m": 13.24,
+      "med_m": 13.3,
+      "p90_m": 13.36,
+      "max_m": 13.38
+    },
+    "Center_Ramp_Profile_1": {
+      "n": 169,
+      "min_m": 12.16,
+      "p25_m": 12.26,
+      "med_m": 12.42,
+      "p90_m": 12.67,
+      "max_m": 12.7
+    },
+    "Center_Ramp_Profile_2": {
+      "n": 169,
+      "min_m": 11.3,
+      "p25_m": 11.43,
+      "med_m": 11.61,
+      "p90_m": 11.86,
+      "max_m": 11.88
+    },
+    "Center_Ramp_Profile_3": {
+      "n": 169,
+      "min_m": 10.55,
+      "p25_m": 10.73,
+      "med_m": 10.83,
+      "p90_m": 11.02,
+      "max_m": 11.1
+    },
+    "Center_Ramp_Profile_N": {
+      "n": 169,
+      "min_m": 10.49,
+      "p25_m": 13.52,
+      "med_m": 13.59,
+      "p90_m": 14.79,
+      "max_m": 14.8
+    }
+  }
+}

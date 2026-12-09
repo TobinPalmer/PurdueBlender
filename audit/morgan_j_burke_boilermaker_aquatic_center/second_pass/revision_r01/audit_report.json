@@ -1,0 +1,177 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "revision": "revision_r01",
+  "asset_path": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "asset_sha256": "a192df21caa9aad58b7da26a1bb73b4d639ad12280ad122540163dd037ed5be1",
+  "scene_name": "Scene",
+  "scene_match": true,
+  "all_collections": [
+    "Asset_morgan_j_burke_boilermaker_aquatic_center"
+  ],
+  "single_collection_only": true,
+  "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+  "root_name": "AssetRoot_morgan_j_burke_boilermaker_aquatic_center",
+  "object_count": 61,
+  "mesh_count": 8,
+  "light_count": 52,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "total_verts": 81108,
+  "total_faces": 63016,
+  "material_count": 51,
+  "packed_images": [
+    {
+      "name": "AQUA_Banner_BigTen",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_Holloway",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_NCAA",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_Purdue",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Daktronics_Scoreboard",
+      "size": [
+        1024,
+        384
+      ]
+    },
+    {
+      "name": "AQUA_Lobby_Crest",
+      "size": [
+        512,
+        256
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -30.1958,
+      30.1787
+    ],
+    "y": [
+      -51.3173,
+      53.6718
+    ],
+    "z": [
+      -5.53,
+      15.71
+    ],
+    "dx": 60.3745,
+    "dy": 104.9892,
+    "dz": 21.24
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "coplanar_samples": [],
+  "exterior_glazing_tris_checked": 1814,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "AQUA_ExteriorShell",
+      "verts": 2944,
+      "faces": 2208,
+      "materials": 4,
+      "bounds_z": [
+        -0.35,
+        15.45
+      ]
+    },
+    {
+      "name": "AQUA_RoofsAndMEP",
+      "verts": 1868,
+      "faces": 1122,
+      "materials": 8,
+      "bounds_z": [
+        4.2,
+        15.2
+      ]
+    },
+    {
+      "name": "AQUA_ArchitecturalTrim",
+      "verts": 5584,
+      "faces": 4138,
+      "materials": 10,
+      "bounds_z": [
+        -0.35,
+        15.71
+      ]
+    },
+    {
+      "name": "AQUA_Glazing",
+      "verts": 3464,
+      "faces": 2598,
+      "materials": 1,
+      "bounds_z": [
+        0.33,
+        14.235
+      ]
+    },
+    {
+      "name": "AQUA_InteriorStructure",
+      "verts": 6284,
+      "faces": 4136,
+      "materials": 12,
+      "bounds_z": [
+        -5.53,
+        14.94
+      ]
+    },
+    {
+      "name": "AQUA_InteriorFurnishings",
+      "verts": 28712,
+      "faces": 19014,
+      "materials": 31,
+      "bounds_z": [
+        -2.6,
+        13.69
+      ]
+    },
+    {
+      "name": "AQUA_PoolWater",
+      "verts": 24,
+      "faces": 18,
+      "materials": 1,
+      "bounds_z": [
+        0.14,
+        0.87
+      ]
+    },
+    {
+      "name": "AQUA_ExteriorSignage",
+      "verts": 32228,
+      "faces": 29782,
+      "materials": 1,
+      "bounds_z": [
+        3.943,
+        8.364
+      ]
+    }
+  ]
+}

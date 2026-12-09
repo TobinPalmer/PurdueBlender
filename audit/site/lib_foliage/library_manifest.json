@@ -1,0 +1,835 @@
+{
+  "library_path": "modular/site/libraries/campus_foliage_library.blend",
+  "total_asset_collections": 59,
+  "packed_images": 74,
+  "total_images": 74,
+  "materials": 38,
+  "assets": [
+    {
+      "collection": "Tree_Oak_Red_A_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 34999,
+      "bounds_xyz_m": [
+        19.668,
+        16.415,
+        16.93
+      ]
+    },
+    {
+      "collection": "Tree_Oak_Red_A_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 10797,
+      "bounds_xyz_m": [
+        20.788,
+        17.135,
+        17.002
+      ]
+    },
+    {
+      "collection": "Tree_Oak_Red_A_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2150,
+      "bounds_xyz_m": [
+        21.496,
+        17.105,
+        17.677
+      ]
+    },
+    {
+      "collection": "Tree_Oak_Red_B_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "B",
+      "lod": "LOD0",
+      "face_count": 32999,
+      "bounds_xyz_m": [
+        15.544,
+        15.643,
+        15.477
+      ]
+    },
+    {
+      "collection": "Tree_Oak_Red_B_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 10197,
+      "bounds_xyz_m": [
+        15.886,
+        16.596,
+        16.305
+      ]
+    },
+    {
+      "collection": "Tree_Oak_Red_B_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_oak",
+      "botanical_name": "Quercus rubra",
+      "variant": "B",
+      "lod": "LOD2",
+      "face_count": 2050,
+      "bounds_xyz_m": [
+        16.409,
+        18.02,
+        16.681
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_A_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 33999,
+      "bounds_xyz_m": [
+        16.015,
+        16.487,
+        16.238
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_A_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 10497,
+      "bounds_xyz_m": [
+        15.891,
+        17.68,
+        15.903
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_A_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2100,
+      "bounds_xyz_m": [
+        15.771,
+        16.888,
+        16.527
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_B_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "B",
+      "lod": "LOD0",
+      "face_count": 31999,
+      "bounds_xyz_m": [
+        13.632,
+        13.992,
+        14.923
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_B_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 9797,
+      "bounds_xyz_m": [
+        14.557,
+        14.735,
+        15.119
+      ]
+    },
+    {
+      "collection": "Tree_Maple_Sugar_B_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_maple",
+      "botanical_name": "Acer saccharum",
+      "variant": "B",
+      "lod": "LOD2",
+      "face_count": 1980,
+      "bounds_xyz_m": [
+        14.519,
+        14.897,
+        14.795
+      ]
+    },
+    {
+      "collection": "Tree_Sycamore_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_sycamore",
+      "botanical_name": "Platanus occidentalis",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 36499,
+      "bounds_xyz_m": [
+        20.2,
+        19.688,
+        18.998
+      ]
+    },
+    {
+      "collection": "Tree_Sycamore_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_sycamore",
+      "botanical_name": "Platanus occidentalis",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 11197,
+      "bounds_xyz_m": [
+        21.474,
+        20.693,
+        19.109
+      ]
+    },
+    {
+      "collection": "Tree_Sycamore_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_sycamore",
+      "botanical_name": "Platanus occidentalis",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2250,
+      "bounds_xyz_m": [
+        21.566,
+        21.454,
+        18.602
+      ]
+    },
+    {
+      "collection": "Tree_Elm_LOD0",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_elm",
+      "botanical_name": "Ulmus americana",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 34999,
+      "bounds_xyz_m": [
+        16.193,
+        16.003,
+        17.627
+      ]
+    },
+    {
+      "collection": "Tree_Elm_LOD1",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_elm",
+      "botanical_name": "Ulmus americana",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 10599,
+      "bounds_xyz_m": [
+        17.538,
+        16.27,
+        17.67
+      ]
+    },
+    {
+      "collection": "Tree_Elm_LOD2",
+      "category": "Foliage/Trees/Broadleaf",
+      "species_family": "broadleaf_elm",
+      "botanical_name": "Ulmus americana",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2149,
+      "bounds_xyz_m": [
+        18.063,
+        16.319,
+        17.892
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_A_LOD0",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 32499,
+      "bounds_xyz_m": [
+        13.999,
+        15.326,
+        13.065
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_A_LOD1",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 9999,
+      "bounds_xyz_m": [
+        15.05,
+        15.343,
+        13.298
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_A_LOD2",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1999,
+      "bounds_xyz_m": [
+        14.618,
+        16.505,
+        13.818
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_B_LOD0",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "B",
+      "lod": "LOD0",
+      "face_count": 30999,
+      "bounds_xyz_m": [
+        12.301,
+        15.436,
+        13.488
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_B_LOD1",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 9599,
+      "bounds_xyz_m": [
+        12.67,
+        16.421,
+        13.868
+      ]
+    },
+    {
+      "collection": "Tree_HoneyLocust_B_LOD2",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_honeylocust",
+      "botanical_name": "Gleditsia triacanthos",
+      "variant": "B",
+      "lod": "LOD2",
+      "face_count": 1949,
+      "bounds_xyz_m": [
+        13.291,
+        15.327,
+        13.567
+      ]
+    },
+    {
+      "collection": "Tree_Ginkgo_LOD0",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_ginkgo",
+      "botanical_name": "Ginkgo biloba",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 31499,
+      "bounds_xyz_m": [
+        9.277,
+        9.376,
+        13.306
+      ]
+    },
+    {
+      "collection": "Tree_Ginkgo_LOD1",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_ginkgo",
+      "botanical_name": "Ginkgo biloba",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 9797,
+      "bounds_xyz_m": [
+        8.93,
+        10.034,
+        13.371
+      ]
+    },
+    {
+      "collection": "Tree_Ginkgo_LOD2",
+      "category": "Foliage/Trees/Mall_Street",
+      "species_family": "mall_ginkgo",
+      "botanical_name": "Ginkgo biloba",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1950,
+      "bounds_xyz_m": [
+        10.053,
+        10.778,
+        13.814
+      ]
+    },
+    {
+      "collection": "Tree_Crabapple_LOD0",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_crabapple",
+      "botanical_name": "Malus spp.",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 29499,
+      "bounds_xyz_m": [
+        7.379,
+        7.474,
+        6.896
+      ]
+    },
+    {
+      "collection": "Tree_Crabapple_LOD1",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_crabapple",
+      "botanical_name": "Malus spp.",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 8797,
+      "bounds_xyz_m": [
+        7.723,
+        7.856,
+        6.894
+      ]
+    },
+    {
+      "collection": "Tree_Crabapple_LOD2",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_crabapple",
+      "botanical_name": "Malus spp.",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1800,
+      "bounds_xyz_m": [
+        8.479,
+        8.421,
+        7.132
+      ]
+    },
+    {
+      "collection": "Tree_Redbud_LOD0",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_redbud",
+      "botanical_name": "Cercis canadensis",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 28999,
+      "bounds_xyz_m": [
+        7.915,
+        8.659,
+        6.188
+      ]
+    },
+    {
+      "collection": "Tree_Redbud_LOD1",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_redbud",
+      "botanical_name": "Cercis canadensis",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 8597,
+      "bounds_xyz_m": [
+        8.732,
+        9.24,
+        6.484
+      ]
+    },
+    {
+      "collection": "Tree_Redbud_LOD2",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_redbud",
+      "botanical_name": "Cercis canadensis",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1780,
+      "bounds_xyz_m": [
+        9.207,
+        10.178,
+        6.738
+      ]
+    },
+    {
+      "collection": "Tree_Serviceberry_LOD0",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_serviceberry",
+      "botanical_name": "Amelanchier spp.",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 28500,
+      "bounds_xyz_m": [
+        7.664,
+        9.199,
+        6.893
+      ]
+    },
+    {
+      "collection": "Tree_Serviceberry_LOD1",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_serviceberry",
+      "botanical_name": "Amelanchier spp.",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 8400,
+      "bounds_xyz_m": [
+        7.983,
+        9.339,
+        7.209
+      ]
+    },
+    {
+      "collection": "Tree_Serviceberry_LOD2",
+      "category": "Foliage/Trees/Ornamental",
+      "species_family": "ornamental_serviceberry",
+      "botanical_name": "Amelanchier spp.",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1750,
+      "bounds_xyz_m": [
+        8.018,
+        9.628,
+        7.518
+      ]
+    },
+    {
+      "collection": "Tree_Pine_White_LOD0",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_pine",
+      "botanical_name": "Pinus strobus",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 33497,
+      "bounds_xyz_m": [
+        11.972,
+        10.717,
+        14.909
+      ]
+    },
+    {
+      "collection": "Tree_Pine_White_LOD1",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_pine",
+      "botanical_name": "Pinus strobus",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 10197,
+      "bounds_xyz_m": [
+        12.717,
+        11.435,
+        14.897
+      ]
+    },
+    {
+      "collection": "Tree_Pine_White_LOD2",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_pine",
+      "botanical_name": "Pinus strobus",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2050,
+      "bounds_xyz_m": [
+        12.256,
+        11.392,
+        15.114
+      ]
+    },
+    {
+      "collection": "Tree_Spruce_Norway_LOD0",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_spruce",
+      "botanical_name": "Picea abies",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 35498,
+      "bounds_xyz_m": [
+        10.779,
+        9.858,
+        15.047
+      ]
+    },
+    {
+      "collection": "Tree_Spruce_Norway_LOD1",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_spruce",
+      "botanical_name": "Picea abies",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 10800,
+      "bounds_xyz_m": [
+        10.276,
+        10.66,
+        15.503
+      ]
+    },
+    {
+      "collection": "Tree_Spruce_Norway_LOD2",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_spruce",
+      "botanical_name": "Picea abies",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 2285,
+      "bounds_xyz_m": [
+        10.751,
+        9.375,
+        15.179
+      ]
+    },
+    {
+      "collection": "Tree_Arborvitae_LOD0",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_arborvitae",
+      "botanical_name": "Thuja occidentalis",
+      "variant": "A",
+      "lod": "LOD0",
+      "face_count": 27999,
+      "bounds_xyz_m": [
+        2.413,
+        2.411,
+        6.983
+      ]
+    },
+    {
+      "collection": "Tree_Arborvitae_LOD1",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_arborvitae",
+      "botanical_name": "Thuja occidentalis",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 8197,
+      "bounds_xyz_m": [
+        2.672,
+        2.589,
+        7.265
+      ]
+    },
+    {
+      "collection": "Tree_Arborvitae_LOD2",
+      "category": "Foliage/Trees/Conifer",
+      "species_family": "conifer_arborvitae",
+      "botanical_name": "Thuja occidentalis",
+      "variant": "A",
+      "lod": "LOD2",
+      "face_count": 1700,
+      "bounds_xyz_m": [
+        2.777,
+        2.916,
+        7.634
+      ]
+    },
+    {
+      "collection": "Shrub_Boxwood_Hedge",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_hedge",
+      "botanical_name": "Buxus sempervirens",
+      "variant": "default",
+      "lod": "LOD1",
+      "face_count": 3000,
+      "bounds_xyz_m": [
+        1.788,
+        1.341,
+        1.259
+      ]
+    },
+    {
+      "collection": "Shrub_Deciduous_A",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_deciduous",
+      "botanical_name": "Viburnum / Spiraea spp.",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 2016,
+      "bounds_xyz_m": [
+        2.243,
+        2.145,
+        1.568
+      ]
+    },
+    {
+      "collection": "Shrub_Deciduous_B",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_deciduous",
+      "botanical_name": "Hydrangea / Cornus spp.",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 2336,
+      "bounds_xyz_m": [
+        2.851,
+        2.846,
+        2.087
+      ]
+    },
+    {
+      "collection": "Shrub_Deciduous_C",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_deciduous",
+      "botanical_name": "Physocarpus opulifolius",
+      "variant": "C",
+      "lod": "LOD1",
+      "face_count": 1936,
+      "bounds_xyz_m": [
+        2.031,
+        2.181,
+        1.304
+      ]
+    },
+    {
+      "collection": "Shrub_Evergreen_A",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_evergreen",
+      "botanical_name": "Juniperus chinensis",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 2016,
+      "bounds_xyz_m": [
+        2.241,
+        2.275,
+        1.297
+      ]
+    },
+    {
+      "collection": "Shrub_Evergreen_B",
+      "category": "Foliage/Shrubs",
+      "species_family": "shrub_evergreen",
+      "botanical_name": "Thuja / Picea dwarf",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 1936,
+      "bounds_xyz_m": [
+        1.629,
+        1.58,
+        1.23
+      ]
+    },
+    {
+      "collection": "Bioswale_OrnamentalGrass_A",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_grass",
+      "botanical_name": "Calamagrostis x acutiflora 'Karl Foerster'",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 204,
+      "bounds_xyz_m": [
+        1.228,
+        1.321,
+        1.156
+      ]
+    },
+    {
+      "collection": "Bioswale_OrnamentalGrass_B",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_grass",
+      "botanical_name": "Pennisetum / Sporobolus spp.",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 228,
+      "bounds_xyz_m": [
+        2.054,
+        1.633,
+        0.801
+      ]
+    },
+    {
+      "collection": "Bioswale_OrnamentalGrass_C",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_grass",
+      "botanical_name": "Carex / Festuca spp.",
+      "variant": "C",
+      "lod": "LOD1",
+      "face_count": 168,
+      "bounds_xyz_m": [
+        0.95,
+        0.937,
+        0.463
+      ]
+    },
+    {
+      "collection": "Bioswale_Perennial_A",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_perennial",
+      "botanical_name": "Rudbeckia fulgida (Black-Eyed Susan)",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 192,
+      "bounds_xyz_m": [
+        1.361,
+        1.512,
+        0.851
+      ]
+    },
+    {
+      "collection": "Bioswale_Perennial_B",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_perennial",
+      "botanical_name": "Echinacea purpurea (Purple Coneflower)",
+      "variant": "B",
+      "lod": "LOD1",
+      "face_count": 192,
+      "bounds_xyz_m": [
+        1.527,
+        1.264,
+        0.859
+      ]
+    },
+    {
+      "collection": "Fern_Cluster",
+      "category": "Foliage/Bioswale",
+      "species_family": "bioswale_fern",
+      "botanical_name": "Matteuccia / Athyrium spp. (Woodland Fern)",
+      "variant": "A",
+      "lod": "LOD1",
+      "face_count": 416,
+      "bounds_xyz_m": [
+        1.455,
+        1.468,
+        0.477
+      ]
+    },
+    {
+      "collection": "Tree_MulchRing",
+      "category": "Foliage/Urban_Details",
+      "species_family": "urban_tree_base",
+      "botanical_name": "Shredded Hardwood Mulch",
+      "variant": "default",
+      "lod": "LOD0",
+      "face_count": 432,
+      "bounds_xyz_m": [
+        1.8,
+        1.8,
+        0.151
+      ]
+    },
+    {
+      "collection": "Tree_Grate_CastIron",
+      "category": "Foliage/Urban_Details",
+      "species_family": "urban_tree_base",
+      "botanical_name": "Purdue Cast-Iron Plaza Tree Grate",
+      "variant": "default",
+      "lod": "LOD0",
+      "face_count": 1944,
+      "bounds_xyz_m": [
+        1.5,
+        1.5,
+        0.041
+      ]
+    }
+  ]
+}

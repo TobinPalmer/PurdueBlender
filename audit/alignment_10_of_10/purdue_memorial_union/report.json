@@ -1,0 +1,170 @@
+{
+  "building_id": "purdue_memorial_union",
+  "rank": 13,
+  "official_code": "PMU",
+  "official_name": "Purdue Memorial Union",
+  "kind": "detailed",
+  "coord_mode": "local",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/purdue_memorial_union.blend",
+  "collection": "Asset_purdue_memorial_union",
+  "asset_sha256": "f70e762d74659e10b90cb9e8cd413b1abb50e18377ddd315211859da9cd70861",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (layer 0, EPSG:4326 -> campus local tangent plane)",
+    "live_feature_ids": [
+      403
+    ],
+    "legacy_feature_ids": [
+      644
+    ],
+    "aerial_reference": "Esri World Imagery MapServer (visually overlaid & verified in overlay_topdown.png)",
+    "research_dossier": "research/second_pass/buildings/purdue_memorial_union/README.md"
+  },
+  "master_placement_world_m": [
+    205.75,
+    -271.64999,
+    0.0
+  ],
+  "manifest_origin_xy_m": [
+    205.75,
+    -271.6500015258789
+  ],
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        164.0,
+        266.2
+      ],
+      [
+        -320.25,
+        -208.83
+      ],
+      [
+        -0.2,
+        20.88
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        165.31,
+        265.89
+      ],
+      [
+        -318.433,
+        -208.86
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      215.6,
+      -263.6465
+    ],
+    "gis_bbox_world_m": [
+      [
+        165.3665,
+        265.8406
+      ],
+      [
+        -317.9662,
+        -208.9233
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      215.6035,
+      -263.4447
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      204.7933,
+      -269.3001
+    ],
+    "gis_primary_area_m2": 6584.67,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0565,
+      "dx_max": 0.0494,
+      "dy_min": -0.4668,
+      "dy_max": 0.0633
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.2018
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        164.0,
+        266.2
+      ],
+      [
+        -320.25,
+        -208.83
+      ],
+      [
+        -0.2,
+        20.88
+      ]
+    ],
+    "structural_wall_z5m_bbox_world_m": [
+      [
+        165.31,
+        265.89
+      ],
+      [
+        -318.433,
+        -208.86
+      ]
+    ],
+    "structural_wall_z5m_bbox_center_xy_m": [
+      215.6,
+      -263.6465
+    ],
+    "gis_bbox_world_m": [
+      [
+        165.3665,
+        265.8406
+      ],
+      [
+        -317.9662,
+        -208.9233
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      215.6035,
+      -263.4447
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      204.7933,
+      -269.3001
+    ],
+    "gis_primary_area_m2": 6584.67,
+    "wall_vs_gis_bbox_delta_m": {
+      "dx_min": -0.0565,
+      "dx_max": 0.0494,
+      "dy_min": -0.4668,
+      "dy_max": 0.0633
+    },
+    "wall_vs_gis_bbox_center_err_m": 0.2018
+  },
+  "rotation_err_deg": 0.089,
+  "z_min_m": -0.2,
+  "z_max_m": 20.88,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All exterior structural walls and limestone terrace seat walls sit cleanly at Z=0.000 m. Subgrade objects (Z_min=-0.200 m) are intentional interior ground-floor terrazzo slab (Z=-0.20..0.00 m), sunken south-east/south-west terrace brick aprons (Z=-0.20..0.00 m / -0.18..-0.015 m), and south tower plaza footing (Z=-0.04..1.32 m). Terrain ground at site is Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 0.608,
+      "min_road_dist_upper_m": 0.608,
+      "notes": "Zero road overlaps. Closest road is the NE service drive clearing PMU's NE service wing by 0.61m. Grant St is >14m east; State St is >25m south."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero unintended overlaps. PMU's SE wing meets Union Club Hotel (PMUC, FID 449) along their real-world physical junction at Y=-284.5m; Stewart Center (STEW) is >10m west."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/purdue_memorial_union/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/purdue_memorial_union/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

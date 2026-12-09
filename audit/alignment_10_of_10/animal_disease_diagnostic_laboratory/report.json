@@ -1,0 +1,133 @@
+{
+  "building_id": "animal_disease_diagnostic_laboratory",
+  "rank": 168,
+  "name": "Animal Disease Diagnostic Laboratory (ADDL)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/animal_disease_diagnostic_laboratory.blend",
+  "collection_name": "Asset_animal_disease_diagnostic_laboratory",
+  "asset_sha256": "38deaf1bf061ed5477a1a33df7d1a4f7d371311c573ae034fbae3d761f025262",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 555,
+    "bldg_abbr": "ADDL",
+    "building_name": "Willie M. Reed Animal Disease Diagnostic Laboratory",
+    "address": "406 S University Street",
+    "gis_bbox_world_xy_m": [
+      [
+        -216.25,
+        -176.8686
+      ],
+      [
+        -1065.8456,
+        -987.465
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -196.5593,
+      -1026.6553
+    ],
+    "gis_heading_deg": 88.48
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_animal_disease_diagnostic_laboratory",
+    "library_filepath": "//modular\\buildings\\animal_disease_diagnostic_laboratory.blend",
+    "location_m": [
+      -196.356,
+      -1028.3666,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -196.5569,
+    -1026.654
+  ],
+  "after_world_xy_centroid_m": [
+    -196.5569,
+    -1026.654
+  ],
+  "before_world_bounds_m": [
+    [
+      -216.3062,
+      -176.8076
+    ],
+    [
+      -1065.906,
+      -987.402
+    ],
+    [
+      0.05,
+      17.7236
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -216.3062,
+      -176.8076
+    ],
+    [
+      -1065.9059,
+      -987.4019
+    ],
+    [
+      0.0,
+      17.6736
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -216.3,
+      -176.81
+    ],
+    [
+      -1065.9,
+      -987.41
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.004,
+  "model_heading_deg": 88.44,
+  "rotation_err_deg": -0.042,
+  "z_min_m": 0.0,
+  "z_max_m": 17.6736,
+  "ground_elevation_notes": "FIXED: ADDL_Base_Plinth previously started at Z = +0.050 m (5 cm floating gap). Lowered all 8 objects in Asset_animal_disease_diagnostic_laboratory cleanly by dZ = -0.050000 m, saved, and fresh-reopen verified Z_min = 0.0000 m, Z_max = 17.6736 m.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 3.259,
+    "min_curb_dist_m": 3.082,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "doyle_laboratory_doyl": 18.8,
+      "veterinary_animal_isolation_2_va2": 19.87,
+      "massing_veterinary_medicine_isolation_facility_66d1305": 38.48,
+      "lynn_hall": 55.43
+    },
+    "neighbor_overlap": false,
+    "notes": "Completely clear of Vet Med perimeter loop road (>=3.08m curb / 3.26m asphalt) and all neighboring buildings (>=18.8m)."
+  },
+  "fixes_applied": [
+    "Lowered all 8 objects in Asset_animal_disease_diagnostic_laboratory by dZ = -0.050000 m inside modular/buildings/animal_disease_diagnostic_laboratory.blend so ADDL_Base_Plinth rests flush at Z = 0.0000 m (eliminating +0.05 m gap); saved and fresh-reopen verified Z = [0.0000, 17.6736] m."
+  ],
+  "proposed_manifest_xy": [
+    -196.356,
+    -1028.3666
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "fixed_and_reopen_verified",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/animal_disease_diagnostic_laboratory/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/animal_disease_diagnostic_laboratory/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/animal_disease_diagnostic_laboratory/ground_elevation_check.png"
+  },
+  "notes": "FIXED +0.05m plinth gap -> now Z_min=0.0000m flush. Structural walls match live Purdue GIS FID 555 (ADDL, 406 S University St) within 0.004m and -0.042 deg via live Placement_animal_disease_diagnostic_laboratory=(-196.356, -1028.3666, 0.0). No manifest XY change required (refresh cached z_min/z_max)."
+}

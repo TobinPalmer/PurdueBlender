@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_marriot_hall_7cd3eb5",
+  "rank": 41,
+  "verifier": "verifier-1",
+  "asset_sha256": "d70e274bb5ed016d723a54f435837a1caf3f9d5f6ea35fda33174fd7a92f0cc2",
+  "passed": true,
+  "xy_error_m": 0.034,
+  "rotation_err_deg": -0.004,
+  "z_min_m": -0.02,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 862 (MRRT, 900 Mitch Daniels Blvd) & Esri aerial; wall center err 0.034m (south covered veranda piers match aerial roof), rot 0.00 deg (+0.23 deg CCW), base flush Z=0.00m (skirt -0.02m), Mitch Daniels Blvd >15m & S University St >6m clear (campus_site W service-alley mesh clips official GIS FID 862 by 0.4m; real alley curb ~1.5m W), neighbors >5.1m. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_marriot_hall_7cd3eb5",
+    "mesh_object_count": 10,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -300.0321,
+        -260.5763
+      ],
+      [
+        -344.0524,
+        -277.1624
+      ],
+      [
+        -0.02,
+        12.16
+      ]
+    ],
+    "road_note": "Mitch Daniels Blvd (>15m S) and S University St (>6m E) clear; campus_site.blend west service-alley asphalt strip overlaps official Purdue GIS FID 862 west wall by ~0.4m (site-mesh width artifact; aerial confirms real alley curb ~1.5m west).",
+    "subgrade_note": "Minor -0.02m exterior water-table base skirt; limestone plinth and atrium columns sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; structural walls match GIS/aerial and veranda piers match aerial hip roof cleanly."
+  }
+}

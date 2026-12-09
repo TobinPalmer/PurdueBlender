@@ -1,0 +1,50 @@
+{
+  "module_id": "precinct_south_campus_ag",
+  "blend": "modular/site/precincts/precinct_south_campus_ag.blend",
+  "bounds_xy_m": [
+    -700.0,
+    280.0,
+    -1250.0,
+    -370.0
+  ],
+  "static_total_faces": 22961,
+  "static_meshes": {
+    "SouthAg_Hero_Plazas_And_Seatwalls": 7683,
+    "SouthAg_OSM_Walkways": 4889,
+    "SouthAg_Campus_Turf": 2593,
+    "SouthAg_Arboretum_MulchBeds": 7685,
+    "SouthAg_Stormwater_Ponds": 111
+  },
+  "total_instances": 3634,
+  "vegetation_stats": {
+    "trees_lod0": 367,
+    "trees_lod1": 933,
+    "trees_lod2": 139,
+    "shrubs": 130,
+    "grates": 184,
+    "mulch_rings": 1020,
+    "planter_plants": 185,
+    "garden_plants": 198,
+    "bed_shrubs": 360,
+    "skipped_blocked": 301
+  },
+  "prop_stats": {
+    "Prop_Wayfinding_Monolith": 5,
+    "Prop_Lamp_PurdueAcorn_Double": 11,
+    "Prop_Lamp_PurdueAcorn_Single": 31,
+    "Prop_Lamp_Pedestrian_Bollard": 9,
+    "Prop_BikeRack_Wave5": 11,
+    "Prop_Bench_Purdue_SteelSlat": 15,
+    "Prop_Bench_Purdue_TeakLimestone": 12,
+    "Prop_BlueLight_EmergencyPhone": 5,
+    "Prop_TrashRecycling_Station": 7,
+    "Prop_BikeRack_UShape": 4,
+    "Prop_Bollard_Granite": 6,
+    "Prop_Bollard_BlackSteel": 2
+  },
+  "libraries": [
+    "//../libraries/campus_foliage_library.blend",
+    "//../libraries/campus_materials_library.blend",
+    "//../libraries/campus_props_library.blend"
+  ]
+}

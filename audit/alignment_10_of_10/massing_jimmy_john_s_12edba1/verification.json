@@ -1,0 +1,36 @@
+{
+  "building_id": "massing_jimmy_john_s_12edba1",
+  "rank": 141,
+  "verifier": "verifier-1",
+  "asset_sha256": "ca649c938a588b879757e07e512a33f1ae3fc6157b230a86eaf392e8aafadd36",
+  "passed": true,
+  "xy_error_m": 0.325,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (Jimmy John's, 311 W State St \u2014 private retail absent from Purdue GIS): verified against Indiana 2018 LiDAR OID 443017, live OSM Way 116427223, & Esri aerial (wall err 0.325m, rot 0.00 deg at -10.32 deg), clean Z_min=0.000m flush, W State St >3m & W alley >=0.83m clear, neighbors >=7.37m. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_jimmy_john_s_12edba1",
+    "mesh_object_count": 9,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "osm_way_verified": 116427223,
+    "evaluated_world_bounds_m": [
+      [
+        441.1205,
+        457.9797
+      ],
+      [
+        -411.6749,
+        -389.5259
+      ],
+      [
+        0.0,
+        5.6194
+      ]
+    ],
+    "road_clearance_min_m": 0.83,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; building locks cleanly onto Chauncey Village LiDAR/aerial footprint and grounds flush at Z=0.0."
+  }
+}

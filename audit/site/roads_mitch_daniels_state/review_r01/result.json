@@ -1,0 +1,64 @@
+{
+  "module_id": "roads_mitch_daniels_state",
+  "revision": "r01",
+  "asset_path": "modular/site/roads/roads_mitch_daniels_state.blend",
+  "reported_asset_sha256": "4463908ee5441d34253e27363d66566439052731e3affb7609cf6d21fbd2d1c9",
+  "reviewer": "reviewer-2",
+  "reviewed_at": "2026-12-08T17:22:00Z",
+  "score": 7.5,
+  "max_score": 10.0,
+  "acceptance_bar": 9.5,
+  "accepted": false,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 1.7,
+      "max_score": 2.0,
+      "notes": "All 224 assigned OSM ways and 320/323 owned intersections built with 0 building-clearance violations reported across 533 footprints and valid roads_mitch_daniels_state_curbs.json schema (690 curb segments, 737 fillets, 20 island rings). Deducted -0.3 for: (1) dual-carriageway Mitch Daniels Blvd west of University St attaching a south cycle track to the north/WB carriageway so it collides with the median/EB lanes (03), (2) missing curbs/cycle-track discontinuity on the straight through-side of T-junctions (07), and (3) Grant St stitch width/crosswalk overlap against roads_central_ns (08)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 1.3,
+      "max_score": 2.5,
+      "notes": "Strong baseline parabolic crown (0.000m..+0.025m), brick-nosed medians, 6-inch curbs, solid 3D ADA ramps, and zero Z-fighting. Major deductions: (-0.5) EVERY two-way stop bar is painted on the wrong/exiting side of the road (left-hand UK driving instead of US right-hand approach; lines 1069-1070 put stop bar on -n instead of +n; confirmed in 02, 03, 04, 06, 08); (-0.5) intersection asphalt star-fan chords protrude as huge dark asphalt triangles behind every curved corner curb fillet (lines 1013-1035; 02, 03, 04, 08) plus disconnected/offset curb stubs at crosswalk corners and curb stabbing into green bike lane in Chauncey (05); (-0.2) missing curbs across straight through-sides of T-junctions (ang_diff ~180 deg skipped at line 1093; visible in 07) and dense crosswalk carpeting in Chauncey (05)."
+    },
+    "vegetation_and_island_turf_calibration": {
+      "score": 1.9,
+      "max_score": 2.0,
+      "notes": "20 Mitch Daniels Blvd raised landscaped medians feature crisp linked Mat_Turf_Midwest_Lush centers, Mat_Mulch_Hardwood_Dark borders, and Mat_Brick_Purdue_Herringbone semicircular bullnoses (03, 04, 06, 08). Minor -0.1 for cycle-track collision along divided carriageway west of University St (03)."
+    },
+    "street_furniture_signage_and_infrastructure": {
+      "score": 1.2,
+      "max_score": 1.5,
+      "notes": "868 linked collection-instance props from campus_props_library.blend with solid poured-concrete foundation pedestals (Z=-0.025..+0.150m) and CityBus concrete boarding pads preventing floating props (03, 06, 07). Deducted -0.3 for: (1) streetlight placed directly inside the south cycle track/pavement west of University St (03) because line 1626 assumes left (+1) is always North even on westbound-digitized OSM ways (and line 1649 puts hydrants on -side_s); (2) SE Grant & State mast-arm signal pole standing abnormally forward on intersection asphalt without a clean corner curb/ADA pad (08)."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.7,
+      "max_score": 1.0,
+      "notes": "Lean 60,931 static faces across 13 merged meshes, 100% linked materials, zero Z-fighting. Deducted -0.2 for Grant & State cross-corridor stitch issues in 08 (S Grant green bike lane from roads_central_ns clips directly into roads_mitch_daniels_state's south crosswalk; N Grant shows pinched curb offset at seam) and -0.1 for Windows-serialized backslash library paths ('//..\\libraries\\...' in verify_report.json; save_as_mainfile needs relative_remap=False)."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 0.7,
+      "max_score": 1.0,
+      "notes": "Good lighting, crisp brick bullnoses, and well-grounded CityBus shelter; deducted -0.3 because inverted stop bars, exposed black asphalt wedges behind corner fillets, broken corner curb stubs, uncurbed T-junction gap in 07, and dual-carriageway cycle-track overlap in 03 break street-level realism across nearly all eye-level renders."
+    }
+  },
+  "findings": [
+    "[BLOCKER 1 - Inverted Stop Bars (02, 03, 04, 06, 08)] In build_intersection_hub (lines 1069-1070), (tx, ty) points outward from intersection center so approaching traffic (-tx, -ty) drives on the +n (left of outward) side. Painting stop bars on [-(hr-0.35), 0.0] puts every two-way stop bar in the exiting/oncoming lane instead of the approaching right-hand lane. Flip to +n ([0.15 or median_edge, hl - 0.35], clipped clear of green bike lanes where present), and for one-way legs only paint stop bars on approaching (inbound) legs.",
+    "[BLOCKER 2 - Protruding Intersection Asphalt Triangles & Broken/Offset Corner Curb Fillets (02, 03, 04, 05, 08)] (a) Lines 1013-1035 fan intersection asphalt directly along the straight chord p_start -> p_end, leaving large dark asphalt triangles protruding BEHIND every curved corner curb fillet; build the hub perimeter from the actual straight-apron + Bezier corner arc points fillet_in so zero asphalt lies outside the curb. (b) Unify leg half-widths between intersection hubs and mid-block ways (instead of differing road_intersections.json width_m vs estimate_way_width) and remove the 0.30m overlap stub (line 1009) so mid-block curbs join straight apron curbs with zero lateral jump or jagged curb sticks. (c) Start corner Bezier fillets at true curb_r (3.5-7.5m) around p_ctrl with straight curb runs along the crosswalk/apron ends instead of curving all the way from al=16-18m.",
+    "[BLOCKER 3 - Missing Curbs & Broken Protected Cycle Track at Straight Side of T-Junctions (07)] Line 1093 (40 <= ang_diff <= 145) skips curb generation completely on the ~180 deg straight through-side of every T-junction, leaving a ~15-25m uncurbed raw asphalt-to-grass void in front of the CityBus shelter in 07 and breaking the protected south cycle track. Emit continuous curbs when 145 < ang_diff <= 215 and maintain unbroken south cycle-track continuity across T-junction through-sides (with CityBus shelter pads cleanly placed outside the cycle track outer curb or on a proper boarding island).",
+    "[BLOCKER 4 - Dual-Carriageway Cycle Track Collision & Streetlight Inside Cycle Track West of University St (03)] (a) West of University St, Mitch Daniels Blvd splits into dual one-way carriageways; line 1489 attaches a south cycle track to BOTH carriageways, dumping the WB/north carriageway's cycle track directly onto the median and EB lanes. Only attach the south cycle track to undivided ways or the southern/EB one-way carriageway (dx_w > 0), and add an asphalt/roadway overlap guard. (b) Line 1626 hardcodes side_s = +1.0 to avoid the south cycle track, assuming left is always North — on westbound-digitized ways, +1.0 IS South, placing LED streetlights directly inside the cycle track (and line 1649 puts hydrants on -side_s). Compute north_sign from polyline dx_w and keep all lamps/hydrants strictly outside the cycle track.",
+    "[BLOCKER 5 - Grant & State Stitch & SE Signal Pole (08) + Chauncey Crosswalk Carpeting (05)] (a) In 08, S Grant St green bike lane from roads_central_ns clips into roads_mitch_daniels_state's south crosswalk and N Grant St has a pinched curb offset at the seam: match Grant St approach width to roads_central_ns and keep crosswalk + stop bar cleanly inside stop_bar_offset_m with zero overlap. (b) SE corner signal pole in 08 sits abnormally forward on intersection asphalt without a visible corner curb/ADA pad: ensure every signal pole sits behind its corner curb on a solid concrete pad and never on asphalt. (c) In 05 background left (Chauncey/Wiggins/Fowler), add a minimum spacing/segment-length guard so minor closely-spaced nodes do not stamp dense overlapping zebra crosswalk carpets.",
+    "[POLISH 6 - Forward-Slash Portable Relative Links] Pass relative_remap=False to bpy.ops.wm.save_as_mainfile() so library links stay cross-platform '//../libraries/...' rather than Windows '//..\\libraries\\...'."
+  ],
+  "gates": {
+    "sha256_verified": "pending_r02_shell_permission",
+    "clean_reopen_blender_53": "pending_r02_shell_permission",
+    "verify_site_module_7_of_7_pass": "builder_reported_pass_pending_independent_r02_rerun",
+    "zero_building_clipping": true,
+    "z_stack_compliance": true,
+    "instance_only_props": true,
+    "zero_duplicated_local_materials": true,
+    "curbs_json_exported_and_valid": true,
+    "visual_geometry_and_stitch_clean": false
+  },
+  "review_note": "Shell execution timed out at 60s waiting for command permission during r01; visual inspection of all 8 renders and direct code inspection of build_roads_mitch_daniels_state.py independently identified 5 clear visual/geometric blockers requiring r02 rebuild before final >=9.5/10 acceptance. Full independent SHA-256 + headless Blender 5.3 reopen + verify_site_module.py rerun will be executed on r02."
+}

@@ -1,0 +1,530 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "revision": "revision_r02",
+  "asset_path": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "asset_sha256": "270062d02a1d982fc222d7e808085b219f5486d11481d44a0631dcf326af5cb7",
+  "scene_name": "Scene",
+  "scene_match": true,
+  "all_collections": [
+    "Asset_morgan_j_burke_boilermaker_aquatic_center"
+  ],
+  "single_collection_only": true,
+  "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+  "root_name": "AssetRoot_morgan_j_burke_boilermaker_aquatic_center",
+  "object_count": 72,
+  "mesh_count": 8,
+  "light_count": 63,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_object_count": 0,
+  "stray_objects": [],
+  "bad_visible_lights": [],
+  "total_verts": 106592,
+  "total_faces": 82368,
+  "material_count": 62,
+  "packed_images": [
+    {
+      "name": "AQUA_Banner_BigTen",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_Holloway",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_NCAA",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Banner_Purdue",
+      "size": [
+        256,
+        512
+      ]
+    },
+    {
+      "name": "AQUA_Daktronics_Scoreboard",
+      "size": [
+        1024,
+        384
+      ]
+    },
+    {
+      "name": "AQUA_Lobby_Crest",
+      "size": [
+        512,
+        256
+      ]
+    },
+    {
+      "name": "AQUA_Pace_Clock",
+      "size": [
+        256,
+        256
+      ]
+    },
+    {
+      "name": "AQUA_Spa_Sign",
+      "size": [
+        256,
+        320
+      ]
+    },
+    {
+      "name": "AQUA_Video_Wall",
+      "size": [
+        512,
+        256
+      ]
+    }
+  ],
+  "unpacked_images": [],
+  "external_fonts": [],
+  "external_libs": [],
+  "local_bounds_m": {
+    "x": [
+      -30.1958,
+      30.1787
+    ],
+    "y": [
+      -51.3173,
+      53.6718
+    ],
+    "z": [
+      -5.53,
+      15.71
+    ],
+    "dx": 60.3745,
+    "dy": 104.9892,
+    "dz": 21.24
+  },
+  "non_ground_diff_mat_coplanar_4mm": 0,
+  "non_ground_diff_mat_coplanar_6mm": 0,
+  "cross_obj_same_mat_coplanar_4mm": 0,
+  "cross_obj_same_mat_coplanar_6mm": 0,
+  "same_obj_same_mat_coplanar_4mm": 556,
+  "same_obj_same_mat_coplanar_6mm": 570,
+  "diff_coplanar_samples": [],
+  "xobj_same_coplanar_samples": [],
+  "sobj_same_coplanar_samples": [
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0312,
+      "uvz": [
+        -1.605,
+        -49.973,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0312,
+      "uvz": [
+        -18.035,
+        -49.507,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0299,
+      "uvz": [
+        -23.485,
+        -44.195,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0318,
+      "uvz": [
+        4.335,
+        -44.195,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.2444,
+      "uvz": [
+        -19.582,
+        -26.747,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.2398,
+      "uvz": [
+        0.03,
+        -26.66,
+        15.45
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.0099,
+      "uvz": [
+        -24.188,
+        -23.623,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.0101,
+      "uvz": [
+        4.538,
+        -23.693,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.0148,
+      "uvz": [
+        -23.707,
+        -23.082,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.1517,
+      "uvz": [
+        4.468,
+        -23.082,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.1515,
+      "uvz": [
+        -24.118,
+        -23.012,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ExteriorShell",
+      "mat_a": "AQUA_Brick",
+      "obj_b": "AQUA_ExteriorShell",
+      "mat_b": "AQUA_Brick",
+      "dist_mm": 0.0,
+      "area_m2": 0.0146,
+      "uvz": [
+        4.047,
+        -23.012,
+        15.2
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.15,
+      "uvz": [
+        -29.33,
+        -12.252,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0202,
+      "uvz": [
+        -29.377,
+        -8.203,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0203,
+      "uvz": [
+        -29.377,
+        -4.038,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.1688,
+      "uvz": [
+        -29.33,
+        0.127,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0202,
+      "uvz": [
+        -29.377,
+        4.292,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0202,
+      "uvz": [
+        -29.377,
+        8.46,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0202,
+      "uvz": [
+        -29.377,
+        12.625,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.018,
+      "uvz": [
+        -29.377,
+        -11.785,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.1688,
+      "uvz": [
+        -29.33,
+        -7.678,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.1688,
+      "uvz": [
+        -29.33,
+        -3.513,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.0202,
+      "uvz": [
+        -29.377,
+        0.652,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.1687,
+      "uvz": [
+        -29.33,
+        4.817,
+        11.9
+      ]
+    },
+    {
+      "obj_a": "AQUA_ArchitecturalTrim",
+      "mat_a": "AQUA_Limestone",
+      "obj_b": "AQUA_ArchitecturalTrim",
+      "mat_b": "AQUA_Limestone",
+      "dist_mm": 0.0,
+      "area_m2": 0.1682,
+      "uvz": [
+        -29.33,
+        8.983,
+        11.9
+      ]
+    }
+  ],
+  "exterior_glazing_tris_checked": 1841,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "meshes": [
+    {
+      "name": "AQUA_ExteriorShell",
+      "verts": 3248,
+      "faces": 2436,
+      "materials": 4,
+      "bounds_z": [
+        -0.35,
+        15.45
+      ]
+    },
+    {
+      "name": "AQUA_RoofsAndMEP",
+      "verts": 2380,
+      "faces": 1444,
+      "materials": 10,
+      "bounds_z": [
+        4.2,
+        15.2
+      ]
+    },
+    {
+      "name": "AQUA_ArchitecturalTrim",
+      "verts": 5932,
+      "faces": 4390,
+      "materials": 10,
+      "bounds_z": [
+        -0.35,
+        15.71
+      ]
+    },
+    {
+      "name": "AQUA_Glazing",
+      "verts": 3568,
+      "faces": 2676,
+      "materials": 1,
+      "bounds_z": [
+        0.33,
+        14.235
+      ]
+    },
+    {
+      "name": "AQUA_InteriorStructure",
+      "verts": 7680,
+      "faces": 5182,
+      "materials": 12,
+      "bounds_z": [
+        -5.53,
+        14.94
+      ]
+    },
+    {
+      "name": "AQUA_InteriorFurnishings",
+      "verts": 51532,
+      "faces": 36440,
+      "materials": 43,
+      "bounds_z": [
+        -2.6,
+        13.69
+      ]
+    },
+    {
+      "name": "AQUA_PoolWater",
+      "verts": 24,
+      "faces": 18,
+      "materials": 1,
+      "bounds_z": [
+        0.14,
+        0.87
+      ]
+    },
+    {
+      "name": "AQUA_ExteriorSignage",
+      "verts": 32228,
+      "faces": 29782,
+      "materials": 1,
+      "bounds_z": [
+        3.943,
+        8.364
+      ]
+    }
+  ]
+}

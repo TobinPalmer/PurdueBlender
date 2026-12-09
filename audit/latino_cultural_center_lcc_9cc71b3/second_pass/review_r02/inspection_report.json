@@ -1,0 +1,100 @@
+{
+  "building_id": "massing_latino_cultural_center_lcc_9cc71b3",
+  "asset_path": "modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend",
+  "asset_sha256": "8cb406bb7071ea67370a3bb7f07a0ad50c2214af86c50585c601e69883498ce9",
+  "scene": "Building_massing_latino_cultural_center_lcc_9cc71b3",
+  "expected_scene": "Building_massing_latino_cultural_center_lcc_9cc71b3",
+  "collection": "Asset_massing_latino_cultural_center_lcc_9cc71b3",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 21,
+  "mesh_objects": 10,
+  "mesh_names": [
+    "LCC_Ceiling_Luminaires",
+    "LCC_Exterior_Glazing_Frames",
+    "LCC_Exterior_Trim_Casings",
+    "LCC_Exterior_Walls",
+    "LCC_Interior_Floors_Ceilings",
+    "LCC_Interior_Furnishings",
+    "LCC_Interior_Kitchen_Restroom_ITaP",
+    "LCC_Interior_Partitions_FrenchDoors",
+    "LCC_Roof_Dormers_Chimney",
+    "LCC_Site_Ramp_Stairs_Garden_Sign"
+  ],
+  "light_objects": 10,
+  "total_vertices": 33088,
+  "total_polygons": 36384,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "lcc_collage_table.png",
+    "lcc_conf_screen.png",
+    "lcc_east_plaque.png",
+    "lcc_exit_sign.png",
+    "lcc_front_sign.png",
+    "lcc_gathering_art.png",
+    "lcc_heritage_mural.png",
+    "lcc_rain_barrel.png",
+    "lcc_woven_rug.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -345.4527,
+    172.7515,
+    0.0
+  ],
+  "bounds_max": [
+    -324.2952,
+    185.72,
+    8.06
+  ],
+  "size_m": [
+    21.1575,
+    12.9685,
+    8.06
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 3,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_diff_pairs": {},
+  "sat_6mm_same_count": 3,
+  "sat_6mm_same_pairs": {
+    "LCC_Garden_Foliage (LCC_Site_Ramp_Stairs_Garden_Sign <-> LCC_Site_Ramp_Stairs_Garden_Sign)": 3
+  },
+  "glazing_panes_checked": 64,
+  "blocked_glazing_count": 0,
+  "glass_materials": {
+    "LCC_Glass_Exterior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "LCC_Glass_Interior": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}

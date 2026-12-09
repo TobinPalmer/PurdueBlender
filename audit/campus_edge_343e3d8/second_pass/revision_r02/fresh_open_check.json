@@ -1,0 +1,39 @@
+{
+  "asset_id": "massing_campus_edge_343e3d8",
+  "blend_path": "modular/buildings/massing_campus_edge_343e3d8.blend",
+  "blend_size_bytes": 7359128,
+  "blend_sha256": "8c4aab4b7b430626fdd1500c228452421d3d8b837b3d5e26a86ad62109f16cf5",
+  "scene_name": "Building_massing_campus_edge_343e3d8",
+  "collection_ok": true,
+  "root_ok": true,
+  "mesh_count": 60,
+  "total_verts": 455648,
+  "total_faces": 345430,
+  "light_count": 319,
+  "bad_lights": [],
+  "camera_count": 0,
+  "font_count": 0,
+  "stray_objects": [],
+  "materials_count": 78,
+  "images_count": 9,
+  "unpacked_images": [],
+  "world_bbox_min": [
+    387.869,
+    -583.078,
+    -0.22
+  ],
+  "world_bbox_max": [
+    434.711,
+    -485.537,
+    38.8
+  ],
+  "sat_checked_polys": 319882,
+  "sat_diff_mat_count": 0,
+  "sat_same_mat_count": 0,
+  "sat_diff_top10": [],
+  "sat_same_top10": [],
+  "glazing_checked": 5828,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_top10": [],
+  "PASS_ALL": true
+}

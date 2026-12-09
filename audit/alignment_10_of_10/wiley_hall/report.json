@@ -1,0 +1,160 @@
+{
+  "building_id": "wiley_hall",
+  "rank": "R123",
+  "building_name": "Harvey W. Wiley Residence Hall (WILY)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/wiley_hall.blend",
+  "collection_name": "Asset_wiley_hall",
+  "asset_sha256": "49510d139c27a1e6724294cd79fe29734bfdfe470fff515824af99754405c732",
+  "gis_source": {
+    "provider": "Purdue University GIS (OBJECTID 290, WILY)",
+    "objectid": 290,
+    "bldg_abbr": "WILY",
+    "address": "500 N. Martin Jischke Drive, West Lafayette, IN 47906",
+    "cached_footprint": "audit/wiley_hall/second_pass/sources/purdue_gis_fid290_wily.json",
+    "aerial_reference": "audit/wiley_hall/second_pass/sources/esri_z19_gis_overlay_wiley.jpg",
+    "gis_bbox_world_xy_m": [
+      [
+        -640.1739,
+        -549.8482
+      ],
+      [
+        174.4929,
+        293.7081
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -595.0111,
+      234.1005
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -595.8201,
+      230.4026
+    ],
+    "gis_area_m2": 5505.43,
+    "gis_heading_mod90_deg": 89.8982,
+    "location_conflict_resolution": "PRIORITY LOCATION CONFLICT RESOLVED: Verified official address is 500 N. Martin Jischke Dr. (confirmed via purdue.edu, Purdue GIS OBJECTID 290 WILY, Esri z19 aerial between Tarkington Hall north and Wiley Dining Court south, across Martin Jischke Dr from CoRec). Root cause of conflict flag was twofold: (1) Placement_wiley_hall is at [-447.5853, 234.0704] while local geometry inside wiley_hall.blend is offset at X_local=[-194.98, -100.61] (centered at X_local=-147.80), so evaluated world XY lands directly on GIS [-640.1, -550.7] x [174.4, 293.8]; (2) modular/manifest.json still carries stale r1 bounds_world_m (X=[-651.05, +39.84]) from before stray foliage/site objects were purged in r02."
+  },
+  "master_placement_check": {
+    "mode": "instance_empty",
+    "placement_empty": "Placement_wiley_hall",
+    "linked_ok": true,
+    "hide_viewport": false,
+    "hide_render": false,
+    "master_location_xyz_m": [
+      -447.5853,
+      234.0704,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -447.5852737426758,
+      234.07038116455078
+    ],
+    "library_filepath": "//modular\\buildings\\wiley_hall.blend",
+    "live_master_bounds_world_m": [
+      [
+        -642.565,
+        -548.197
+      ],
+      [
+        174.374,
+        293.843
+      ],
+      [
+        -1.15,
+        11.06
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -595.4003,
+    234.1085
+  ],
+  "after_world_xy_centroid": [
+    -595.4003,
+    234.1085
+  ],
+  "before_world_bounds_m": [
+    [
+      -642.565,
+      -548.1973
+    ],
+    [
+      174.3739,
+      293.8431
+    ],
+    [
+      -1.15,
+      11.06
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -642.565,
+      -548.1973
+    ],
+    [
+      174.3739,
+      293.8431
+    ],
+    [
+      -1.15,
+      11.06
+    ]
+  ],
+  "structural_wall_objects": [
+    "WILY_ExtWall_Limestone",
+    "WILY_ExtWall_Brick",
+    "WILY_ExtTrim_LimestoneTrim"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -640.1039,
+      -550.6968
+    ],
+    [
+      174.3739,
+      293.8431
+    ],
+    [
+      -1.15,
+      11.06
+    ]
+  ],
+  "xy_error_m": 0.3893,
+  "xy_delta_m": [
+    -0.3892,
+    0.008
+  ],
+  "masonry_only_xy_error_m": 0.8326,
+  "rotation_err_deg": -0.0032,
+  "z_min_m": -1.15,
+  "z_max_m": 11.06,
+  "ground_elevation_notes": "Authentic 1958 split-level grounding verified visually and numerically: all 6 exterior concrete stairwell entry stairs (WILY_ExtTrim_Concrete Z=[0.0, 1.62]), mulch beds (Z=[0.0, 0.06]), and handrails start cleanly flush at exterior grade Z = 0.000 m; daylit lower-level limestone clerestory windows sit cleanly at Z = 0.24..1.45 m above grade; intentional half-submerged lower-level basement slab/walls (Pot N' Derby Lounge, Central Laundry, Ground Dorm Corridor) extend to Z = -1.15 m below campus ground plane.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 3.52,
+    "raised_curbs_min_m": 3.55,
+    "bike_lanes_min_m": 23.7,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "tarkington_hall": 0.0,
+      "massing_wiley_dining_court_wdct_8a6c669": 26.56
+    },
+    "neighbor_notes": "Wiley Hall's NW all-limestone connecting pavilion (Y_max = 293.78 m, matching GIS Y_max = 293.71 m) physically abuts Tarkington Hall's south wing at Y ~ 293.5..293.7 m exactly as shown in Esri aerial imagery. Note: legacy non-10/10 tarkington_hall.blend includes a flat ground walkway slab (Tark_South_Wiley_Connector_Walkway, Y=[278,292], Z=[0.02,0.14]) inside Wiley's open north courtyard; zero building-wall overlap."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Placement_wiley_hall [-447.585266, 234.070374] lands evaluated world geometry directly on GIS OBJECTID 290. Recommend @integrator refresh stale r1 bounds_world_m & local_bounds_m in modular/manifest.json to current r02 evaluated bounds (world X=[-642.565, -548.197], Y=[174.374, 293.843], Z=[-1.15, 11.06]; local X=[-194.980, -100.612], Y=[-59.696, 59.773]).",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/wiley_hall/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/wiley_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/wiley_hall/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

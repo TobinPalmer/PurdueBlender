@@ -1,0 +1,63 @@
+{
+  "module_id": "roads_stadium_northwestern",
+  "revision": "r01",
+  "asset_path": "modular/site/roads/roads_stadium_northwestern.blend",
+  "asset_sha256": "c510ec7948d7b83ef9953fd2512873e9f8ce2d41a7fbeec5baebfd647ec1ad72",
+  "builder_script_sha256": "aab00e6839128fbff9c03d2927bd09157740e61346f5e146a7010bbc238cd9fa",
+  "curbs_json_sha256": "186bf8b5bee88cbefb5930496028ccad995c2f3e2b25b38a965b61b82751609b",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T17:10:00Z",
+  "score": 7.9,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 1.9,
+      "max_score": 2.0,
+      "notes": "89/89 OSM ways, 177 owned intersections, Roundabout 01 at (15.63, 814.55), 0 building-clipping violations across 533 buildings, and clean 1,029-segment curb ring export in roads_stadium_northwestern_curbs.json. Minor deduction (-0.1) for the abruptly terminated parallel carriageway stub right next to Northwestern & Grant in 04_eye_northwestern_grant.png."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 1.6,
+      "max_score": 2.5,
+      "notes": "Crowned asphalt, 6-inch curbs, green bike lanes, and brick roundabout apron are strong foundations, but three visible defects hold this back: (1) overlapping X-crossed crosswalk stripes and rogue curb/ADA-ramp blocks protruding into crosswalks and intersection asphalt at skewed intersections (04_eye_northwestern_grant.png foreground-left, 07_closeup_curb_ada_signal_grate.png center/left); (2) unfilleted roundabout approach curbs with open hollow ends, small gaps to the circular outer curb, mismatched fresh/weathered asphalt seam, and double-yellow centerline crossing over yield shark's teeth (05_eye_roundabout_north_athletics.png); (3) white stop bar cutting across the green bike lane (07)."
+    },
+    "vegetation_turf_medians_and_islands": {
+      "score": 1.9,
+      "max_score": 2.0,
+      "notes": "Linked Mat_Turf_Midwest_Lush looks natural and well-calibrated on Northwestern Ave medians and the mounded Roundabout 01 center island."
+    },
+    "street_furniture_signage_and_props": {
+      "score": 0.9,
+      "max_score": 1.5,
+      "notes": "All 510 props are properly linked collection instances from campus_props_library.blend (0 raw meshes). However, 323 roadside props (14 mast-arm signals, 135 single LED poles, 42 RRFB beacons, 28 stop signs, 56 street signs, 46 hydrants, 2 CityBus shelters) are placed at Z=+0.150 m with no concrete pedestal or sidewalk slab underneath, leaving them visibly floating 15 cm in midair above ground in 03, 07, and 08 (and they would still float 12 cm above Wave 2/3 flush +0.030 m walkways)."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Lean 51,308 static faces, 0 local duplicate materials, 7/7 verify_site_module.py PASS with 0 errors/warnings. Minor deduction (-0.1) for Windows backslash relative paths (//..\\libraries\\...) and abrupt fresh-vs-weathered asphalt seam at roundabout entries."
+    },
+    "whole_module_photorealism_and_consistency": {
+      "score": 0.7,
+      "max_score": 1.0,
+      "notes": "Floating pole baseplates, criss-crossing crosswalks with protruding curbs, and gapped roundabout approach curbs break photorealism at eye level and in close-ups."
+    }
+  },
+  "findings": [
+    "HARD GATE FAIL (zero_floating_or_sunken_assets): 323 roadside props (all mast-arm signals, single LED poles, RRFB beacons, stop/street signs, fire hydrants, CityBus shelters) are placed at Z=+0.150 m floating 15 cm in midair over Z=0.000 m ground (clearly visible in 03, 07, and 08). Fix: either place roadside props on solid poured concrete foundation pedestals/curb-back pads extruded from Z=-0.025 m to Z=+0.150 m (and full boarding pads under CityBus shelters), OR ground verge/turf-side props (hydrants, signs, poles) at Z=0.000..0.030 m with flush base pads (keep only the 14 median double-LED poles at Z=+0.150 m on top of the raised medians).",
+    "DEFECT (skewed intersections & crosswalk/curb collisions): In 04_eye_northwestern_grant.png (foreground-left) and 07_closeup_curb_ada_signal_grate.png (center/left), crosswalk stripes from adjacent legs overlap in an X-pattern and 6-inch curb strips / ADA ramp wedges protrude directly into the crosswalk and intersection asphalt. Fix: push crosswalks & stop bars back cleanly behind the intersection fillet tangent points (clipped strictly against the intersection polygon), verify zero curb/ADA-ramp geometry intrudes inside any asphalt/crosswalk polygon, and stop the white stop bar at the bike-lane line rather than crossing the green bike lane.",
+    "DEFECT (Roundabout 01 approach stitching): In 05_eye_roundabout_north_athletics.png, approach curbs end abruptly with open hollow caps and small gaps against the circular outer curb, approach asphalt switches abruptly from weathered to fresh at a straight line, and the double-yellow centerline crosses over the white yield shark's teeth. Fix: fillet/flare approach curbs cleanly into the roundabout outer curb (closed solid caps, zero gaps), stop double-yellow centerlines cleanly 0.3 m before the yield shark's teeth, and match asphalt tone/material at the roundabout throat.",
+    "MINOR (Northwestern & Grant divided carriageway stub): In 04_eye_northwestern_grant.png background-right, the parallel Northwestern Ave carriageway ends in an abrupt rectangular stub in mid-grass next to the intersection. Tie it cleanly into the intersection/median apron or terminate cleanly at the owned intersection boundary.",
+    "MINOR (cross-platform relative paths): Normalize linked library paths from '//..\\libraries\\...' to forward-slash '//../libraries/...'."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": false,
+    "clean_intersection_and_roundabout_geometry": false,
+    "curbs_json_valid": true
+  },
+  "accepted": false
+}

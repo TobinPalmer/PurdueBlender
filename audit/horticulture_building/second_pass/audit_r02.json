@@ -1,0 +1,338 @@
+{
+  "asset_id": "horticulture_building",
+  "blend_path": "modular/buildings/horticulture_building.blend",
+  "sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+  "scene_name": "Scene",
+  "scene_ok": true,
+  "collection_ok": true,
+  "object_count": 133,
+  "mesh_count": 70,
+  "light_count": 62,
+  "verts": 417558,
+  "faces": 112210,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "hort_botanical_exhibit.png",
+    "hort_chalkboard_lecture.png",
+    "hort_la_masterplan.png",
+    "hort_lobby_directory.png",
+    "hort_portal_inscription.png"
+  ],
+  "unpacked_images": [],
+  "external_libs": [],
+  "external_fonts": [],
+  "bounds_local_m": {
+    "x": [
+      -33.2307,
+      33.277
+    ],
+    "y": [
+      -22.4127,
+      21.7457
+    ],
+    "z": [
+      0.0,
+      17.5
+    ]
+  },
+  "z_min_ok": true,
+  "plane_tol_m": 0.006,
+  "sat_diff_mat_overlaps": 938,
+  "sat_diff_same_dir": 0,
+  "sat_same_mat_overlaps": 4422,
+  "sat_same_same_dir": 0,
+  "top_diff_same_dir_overlaps": [],
+  "top_diff_overlaps": [
+    {
+      "obj1": "HORT_IntFloor_RestroomTile",
+      "mat1": "HORT_RestroomTile",
+      "obj2": "HORT_IntFurn_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.006,
+      "area": 1.3054,
+      "uvz": [
+        -27.357,
+        -2.04,
+        0.219
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntFloor_RestroomTile",
+      "mat1": "HORT_RestroomTile",
+      "obj2": "HORT_IntFurn_Stainless",
+      "mat2": "HORT_Stainless",
+      "same_dir": false,
+      "pdist": 0.006,
+      "area": 0.108,
+      "uvz": [
+        -26.508,
+        -1.995,
+        0.219
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntTrim_DarkWood",
+      "mat1": "HORT_DarkWood",
+      "obj2": "HORT_IntWall_Plaster",
+      "mat2": "HORT_Plaster",
+      "same_dir": false,
+      "pdist": 0.00084,
+      "area": 0.0195,
+      "uvz": [
+        0.0,
+        8.81,
+        4.989
+      ],
+      "n": [
+        -0.023,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.00081,
+      "area": 0.0195,
+      "uvz": [
+        -10.309,
+        7.619,
+        1.152
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.00081,
+      "area": 0.0195,
+      "uvz": [
+        -10.309,
+        7.619,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.0008,
+      "area": 0.0195,
+      "uvz": [
+        -10.31,
+        7.67,
+        8.789
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.00098,
+      "area": 0.0195,
+      "uvz": [
+        -10.309,
+        13.308,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntTrim_DarkWood",
+      "mat1": "HORT_DarkWood",
+      "obj2": "HORT_IntWall_Plaster",
+      "mat2": "HORT_Plaster",
+      "same_dir": false,
+      "pdist": 0.00099,
+      "area": 0.0195,
+      "uvz": [
+        10.609,
+        7.619,
+        1.152
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntTrim_DarkWood",
+      "mat1": "HORT_DarkWood",
+      "obj2": "HORT_IntWall_Plaster",
+      "mat2": "HORT_Plaster",
+      "same_dir": false,
+      "pdist": 0.00099,
+      "area": 0.0195,
+      "uvz": [
+        10.609,
+        7.619,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntTrim_DarkWood",
+      "mat1": "HORT_DarkWood",
+      "obj2": "HORT_IntWall_Plaster",
+      "mat2": "HORT_Plaster",
+      "same_dir": false,
+      "pdist": 0.00099,
+      "area": 0.0195,
+      "uvz": [
+        10.609,
+        7.669,
+        8.789
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntTrim_DarkWood",
+      "mat1": "HORT_DarkWood",
+      "obj2": "HORT_IntWall_Plaster",
+      "mat2": "HORT_Plaster",
+      "same_dir": false,
+      "pdist": 0.00077,
+      "area": 0.0195,
+      "uvz": [
+        10.609,
+        13.308,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.00093,
+      "area": 0.0195,
+      "uvz": [
+        21.89,
+        -3.187,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_IntWall_Plaster",
+      "mat1": "HORT_Plaster",
+      "obj2": "HORT_IntTrim_DarkWood",
+      "mat2": "HORT_DarkWood",
+      "same_dir": false,
+      "pdist": 0.00093,
+      "area": 0.0195,
+      "uvz": [
+        21.89,
+        13.462,
+        4.989
+      ],
+      "n": [
+        -1.0,
+        0.023,
+        0.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtTrim_DarkBronze",
+      "mat1": "HORT_DarkBronze",
+      "obj2": "HORT_ExtGlass_Glass",
+      "mat2": "HORT_Glass",
+      "same_dir": false,
+      "pdist": 0.006,
+      "area": 0.0124,
+      "uvz": [
+        0.15,
+        18.52,
+        8.685
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "obj1": "HORT_ExtGlass_Glass",
+      "mat1": "HORT_Glass",
+      "obj2": "HORT_ExtTrim_DarkBronze",
+      "mat2": "HORT_DarkBronze",
+      "same_dir": false,
+      "pdist": 0.006,
+      "area": 0.0112,
+      "uvz": [
+        -31.64,
+        2.206,
+        7.895
+      ],
+      "n": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "top_same_same_dir_overlaps": [],
+  "glass_faces": 966,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

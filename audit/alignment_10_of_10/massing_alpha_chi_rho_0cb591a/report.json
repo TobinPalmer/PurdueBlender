@@ -1,0 +1,172 @@
+{
+  "building_id": "massing_alpha_chi_rho_0cb591a",
+  "rank": 107,
+  "official_code": "SOACR",
+  "official_name": "Alpha Chi Rho Fraternity (Alpha Phi Chapter)",
+  "address": "27 N Russell St, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_alpha_chi_rho_0cb591a.blend",
+  "collection": "Asset_massing_alpha_chi_rho_0cb591a",
+  "asset_sha256": "3801c3dfdfbcf40419c399175a11c1c6635e60f26587e953ad364ef0a43da101",
+  "gis_source": {
+    "primary_provider": "Purdue BuildingShapesZip4 ArcGIS FeatureServer (live FID 670, legacy FID 775) + Esri World Imagery z=19",
+    "live_feature_ids": [
+      670
+    ],
+    "legacy_feature_ids": [
+      775
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_alpha_chi_rho_0cb591a/README.md"
+  },
+  "location_proxy_resolution": null,
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        -504.7248,
+        -473.8804
+      ],
+      [
+        -277.2256,
+        -246.0131
+      ],
+      [
+        -2.75,
+        12.46
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -504.483,
+        -476.231
+      ],
+      [
+        -276.842,
+        -249.273
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -490.357,
+      -263.0575
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -504.4718,
+        -476.1495
+      ],
+      [
+        -276.8472,
+        -249.9472
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -490.3107,
+      -263.3972
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -488.7976,
+      -260.0301
+    ],
+    "gis_primary_area_m2": 494.29,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0112,
+      "dx_max": -0.0815,
+      "dy_min": 0.0052,
+      "dy_max": 0.6742
+    },
+    "wall_vs_gis_ref_center_err_m": 0.3428,
+    "all_mesh_vs_gis_center_err_m": 2.0438,
+    "primary_ground_truth_xy_err_m": 0.3428
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        -504.7248,
+        -473.8804
+      ],
+      [
+        -277.2256,
+        -246.0131
+      ],
+      [
+        -2.75,
+        12.46
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        -504.483,
+        -476.231
+      ],
+      [
+        -276.842,
+        -249.273
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      -490.357,
+      -263.0575
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        -504.4718,
+        -476.1495
+      ],
+      [
+        -276.8472,
+        -249.9472
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      -490.3107,
+      -263.3972
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      -488.7976,
+      -260.0301
+    ],
+    "gis_primary_area_m2": 494.29,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.0112,
+      "dx_max": -0.0815,
+      "dy_min": 0.0052,
+      "dy_max": 0.6742
+    },
+    "wall_vs_gis_ref_center_err_m": 0.3428,
+    "all_mesh_vs_gis_center_err_m": 2.0438,
+    "primary_ground_truth_xy_err_m": 0.3428
+  },
+  "rotation_err_deg": -0.057,
+  "z_min_m": -2.75,
+  "z_max_m": 12.46,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "Exterior walls, east portico, and monument sign sit flush at Z=0.000 m. Subzero geometry (Z_min=-2.750 m) is an intentional modeled walkable basement level (AXP_Ext_Brick_Tower_Chimneys foundation/basement walls Z=-2.75..12.1m, AXP_Int_Partitions_Stairs_Ceilings Z=-2.65..10.35m, AXP_Int_Furnishings Z=-2.42..9.03m, shrub root bases -0.12m). Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 12.3,
+      "min_road_dist_upper_m": 12.3,
+      "notes": "Zero road overlaps. Clears west/south alleys by 12.30m; N Russell St (east) and W First St (north) sit cleanly outside the property."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (Honors College Residence Hall South >18m north, FarmHouse >22m south)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_alpha_chi_rho_0cb591a/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_alpha_chi_rho_0cb591a/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

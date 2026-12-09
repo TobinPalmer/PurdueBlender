@@ -1,0 +1,127 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:17:14Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\foliage_library\\engineering_foliage_library.blend",
+  "asset_sha256": "1417693a0ba98b030ac00359396511758d64186fbb7f5cbcdf9a759f8eca8a0b",
+  "file_size_bytes": 103512844,
+  "blender_version": "5.3.0",
+  "module_type": "library_foliage",
+  "precinct_id": null,
+  "passed": false,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": false,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 20,
+    "objects_total": 26,
+    "materials_total": 27,
+    "libraries": [],
+    "images": {
+      "packed": 76,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": false,
+      "buildings_loaded": 0,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": -0.0,
+        "max_z_m": 4.7,
+        "checked_objects": 18
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 0,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 26,
+      "static_total_faces": 813605,
+      "static_total_verts": 1471246,
+      "marked_collection_assets": 18,
+      "marked_material_assets": 9,
+      "asset_face_table": {
+        "PH_Fern_02_Variants": 3116,
+        "PH_Fir_Sapling_A_LOD2": 37477,
+        "PH_Fir_Sapling_B_LOD2": 37195,
+        "PH_Fir_Sapling_C_LOD2": 31880,
+        "PH_Grass_Medium_01_Selective_LOD2": 819,
+        "PH_Shrub_02_A_LOD2": 1495,
+        "PH_Shrub_02_B_LOD2": 1030,
+        "PH_Shrub_02_C_LOD2": 1862,
+        "PH_Shrub_02_D_LOD2": 1060,
+        "PH_Shrub_04_A_LOD2": 931,
+        "PH_Shrub_04_B_LOD2": 1646,
+        "PH_Shrub_04_C_LOD2": 1542,
+        "PH_Shrub_04_D_LOD2": 2708,
+        "PH_Tree_Small_02_LOD2": 690758,
+        "PurdueMap_Campus_LampPost_Asset": 36,
+        "PurdueMap_Fountain_Perimeter_Bench_90_Asset": 6,
+        "PurdueMap_LoebFountain_Bollard_Nozzle_Cap_0_Asset": 22,
+        "PurdueMap_LoebFountain_Granite_Bollard_0_Asset": 22
+      },
+      "lod_violations": [
+        {
+          "collection": "PH_Fir_Sapling_A_LOD2",
+          "lod": "LOD2",
+          "faces": 37477,
+          "target": "1000-3000"
+        },
+        {
+          "collection": "PH_Fir_Sapling_B_LOD2",
+          "lod": "LOD2",
+          "faces": 37195,
+          "target": "1000-3000"
+        },
+        {
+          "collection": "PH_Fir_Sapling_C_LOD2",
+          "lod": "LOD2",
+          "faces": 31880,
+          "target": "1000-3000"
+        },
+        {
+          "collection": "PH_Tree_Small_02_LOD2",
+          "lod": "LOD2",
+          "faces": 690758,
+          "target": "1000-3000"
+        }
+      ]
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": [
+    "4 foliage collection(s) exceeded LOD face budgets."
+  ]
+}

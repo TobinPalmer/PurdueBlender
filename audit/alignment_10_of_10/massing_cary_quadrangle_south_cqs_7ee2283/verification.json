@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_cary_quadrangle_south_cqs_7ee2283",
+  "rank": 97,
+  "verifier": "verifier-2",
+  "asset_sha256": "09241dfad8bd41c117554e95f57e20a69fcb23b346de0a37e4772b57fcae470f",
+  "passed": true,
+  "xy_error_m": 0.202,
+  "rotation_err_deg": 0.02,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 429 (CQS, 1016 W Stadium Ave) & Esri z18 aerial; 170m wing matches GIS within 0.202m (p90 0.153m), rot +0.02 deg, flush Z=0.00m, W Stadium Ave >=24.96m clear (NE campus_site service-drive stub clips official GIS poly itself; curb 0.59m clear), neighbors clear (CQE 15.0m, CQW 18.1m). Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_cary_quadrangle_south_cqs_7ee2283",
+      "standalone_world_bounds_x": [-447.5782, -277.6022],
+      "standalone_world_bounds_y": [477.2347, 525.7931],
+      "standalone_bounds_z": [0.0, 22.1],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "fid": 429,
+      "bldg_abbr": "CQS",
+      "address": "1016 W Stadium Avenue",
+      "gis_bbox_x": [-447.6234, -277.5606],
+      "gis_bbox_y": [477.3015, 525.4643],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.153,
+      "heading_delta_deg": 0.02
+    },
+    "ground_elevation_check": "All 15 meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms limestone water-table plinth, central towers, and terrace steps sit flush on Z=0.0.",
+    "road_and_neighbor_check": "W Stadium Ave >=24.96m clear and curbs >=0.59m clear; the NE courtyard campus_site service-drive stub (X=-292, Y=498) clips ~0.5m into the official Purdue GIS FID 429 polygon itself (site-mesh artifact, not a building misalignment). Zero neighbor overlaps (CQE 15.0m, CQW 18.1m)."
+  }
+}

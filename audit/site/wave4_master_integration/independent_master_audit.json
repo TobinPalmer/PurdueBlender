@@ -1,0 +1,66 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\purdue_campus_master.blend",
+  "blender_version": "5.3.0",
+  "total_libraries": 857,
+  "missing_libraries_count": 0,
+  "missing_libraries": [],
+  "non_relative_libraries_count": 0,
+  "non_relative_libraries": [],
+  "site_libraries_count": 23,
+  "site_groups": {
+    "Site_00_Terrain_Wabash": {
+      "child_collections": [],
+      "direct_objects_count": 1,
+      "all_objects_count": 1
+    },
+    "Site_01_Roads_Corridors": {
+      "child_collections": [],
+      "direct_objects_count": 5,
+      "all_objects_count": 5
+    },
+    "Site_02_Campus_Precincts": {
+      "child_collections": [],
+      "direct_objects_count": 12,
+      "all_objects_count": 12
+    },
+    "Site_03_Preserved_Fountains_And_Landmarks": {
+      "child_collections": [],
+      "direct_objects_count": 264,
+      "all_objects_count": 264
+    }
+  },
+  "site_modules_linked_count": 18,
+  "site_modules_linked": [
+    "Precinct_Centennial_WALC",
+    "Precinct_Chauncey_Riverfront",
+    "Precinct_Discovery_Park",
+    "Precinct_Engineering_Mall",
+    "Precinct_Memorial_Mall_Union",
+    "Precinct_North_Athletics",
+    "Precinct_North_Central_Quads",
+    "Precinct_Slayter_North_Res",
+    "Precinct_South_Campus_Ag",
+    "Precinct_Third_Street_Promenade",
+    "Precinct_West_Academic_Beering",
+    "Precinct_West_Res_CoRec",
+    "Roads_Central_NS",
+    "Roads_Mitch_Daniels_State",
+    "Roads_Parking_Service",
+    "Roads_Stadium_Northwestern",
+    "Roads_West_South",
+    "Terrain_Campus_Wabash"
+  ],
+  "site_03_preserved_breakdown": {
+    "loeb": 129,
+    "engineering_fountain": 48,
+    "skybridge": 3,
+    "camera": 84,
+    "other": 0,
+    "sample_other": []
+  },
+  "legacy_conflicts_count": 0,
+  "legacy_conflicts": [],
+  "placement_markers_count": 110,
+  "pgsc_override_present": true,
+  "scene_objects_total": 17544
+}

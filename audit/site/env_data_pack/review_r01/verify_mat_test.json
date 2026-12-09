@@ -1,0 +1,81 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:18:07Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\foliage_library\\engineering_foliage_library.blend",
+  "asset_sha256": "1417693a0ba98b030ac00359396511758d64186fbb7f5cbcdf9a759f8eca8a0b",
+  "file_size_bytes": 103512844,
+  "blender_version": "5.3.0",
+  "module_type": "library_materials",
+  "precinct_id": null,
+  "passed": true,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 20,
+    "objects_total": 26,
+    "materials_total": 27,
+    "libraries": [],
+    "images": {
+      "packed": 76,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": false,
+      "buildings_loaded": 0,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": null,
+        "max_z_m": null,
+        "checked_objects": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 0,
+        "prop_instances": 0,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 26,
+      "static_total_faces": 813605,
+      "static_total_verts": 1471246,
+      "marked_collection_assets": 18,
+      "marked_material_assets": 9,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

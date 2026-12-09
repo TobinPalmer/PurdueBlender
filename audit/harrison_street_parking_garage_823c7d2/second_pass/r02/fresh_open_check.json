@@ -1,0 +1,89 @@
+{
+  "building_id": "massing_harrison_street_parking_garage_823c7d2",
+  "revision": "r02",
+  "asset_path": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+  "asset_sha256": "3ed423d1bdb3c6e12d8f44889a096509f7c1a307167450119eb42bac1681ec8e",
+  "scene": "Building_massing_harrison_street_parking_garage_823c7d2",
+  "expected_scene": "Building_massing_harrison_street_parking_garage_823c7d2",
+  "collection": "Asset_massing_harrison_street_parking_garage_823c7d2",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 159,
+  "mesh_objects": 70,
+  "light_objects": 88,
+  "total_vertices": 159940,
+  "total_polygons": 46249,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "pgh_clearance_bar.png",
+    "pgh_clinical_sign.png",
+    "pgh_do_not_enter.png",
+    "pgh_emergency_box.png",
+    "pgh_ev_sign.png",
+    "pgh_exit_sign.png",
+    "pgh_led_enter.png",
+    "pgh_led_exit.png",
+    "pgh_level_directory.png",
+    "pgh_monument_sign.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_min": [
+    -362.6983,
+    -749.2853,
+    -3.54
+  ],
+  "bounds_max": [
+    -303.1536,
+    -662.6541,
+    19.87
+  ],
+  "size_m": [
+    59.5447,
+    86.6312,
+    23.41
+  ],
+  "sat_5mm_diff_count": 0,
+  "sat_5mm_same_count": 0,
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 235,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "PGH_Glass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false,
+      "has_light_path_bypass": true
+    },
+    "PGH_GlassClear": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false,
+      "has_light_path_bypass": true
+    }
+  },
+  "blender": "5.3.0"
+}

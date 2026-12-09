@@ -1,0 +1,272 @@
+{
+  "building_id": "american_railway_building",
+  "building_name": "American Railway Building",
+  "rank": 22,
+  "revision": "r02",
+  "asset_path": "modular/buildings/american_railway_building.blend",
+  "asset_sha256": "d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d",
+  "reviewer": "rev-w2-a (Independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:15:00Z",
+  "review_type": "primary",
+  "mode": "exterior_only",
+  "review_mode": "exterior_only",
+  "score": 9.5,
+  "exterior_score": 9.5,
+  "max_score": 10.0,
+  "interior_score": null,
+  "interior_status": "partial",
+  "exterior_accepted_10": false,
+  "rossen_9_5_exterior_bar_met": true,
+  "criteria": {
+    "windows_and_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.85,
+      "deducted": 0.15,
+      "citations": [
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_pair.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_corner_se.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_upper_sw.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/spoint02_pair.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/closeups_sheet.jpg",
+        "audit/american_railway_building/second_pass/sources/photo_purdue_reenvisioning_2018_sw_se.jpg",
+        "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_alley.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "SW upper flanking rectangular windows are rendered with uniform opaque frosted-mint glazing, whereas post-2017 photos S10 and S11 (and the left upper window in S03) show clear/dark-reflective glazing with interior depth visible behind.",
+          "evidence": "S10 (photo_purdue_reenvisioning_2018_sw_se.jpg), S11 (photo_flickr_2018_sw_nw_alley.jpg), S03 (s03_crop_upper_sw.jpg)",
+          "view": "r02/comparisons/s03_crop_upper_sw.jpg, r02/comparisons/closeups_sheet.jpg (close_sw_tablet)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Coverage-limited: NE face is never photographed face-on; ground openings below the 1.95 m yard fence rely on 2015 plans plus upper lintel heads visible above the gate in S05, and upper sash relies on foreshortened S05/interior views.",
+          "evidence": "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json (G1), S02 plans, S05",
+          "view": "r02/eye_east.png, r02/eye_north.png, r02/comparisons/spoint02_pair.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Coverage-limited: NW bays 1-4 lack a post-2017 exterior photograph (S11 covers bays 5-6; S12 is 2005 raking pre-renovation), so post-renovation glazing/sash state on bays 1-4 is inferred from bays 5-6 and SE.",
+          "evidence": "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json (G2), S11, S12",
+          "view": "r02/eye_west.png, r02/eye_north.png, r02/comparisons/official_views_sheet.jpg (northwest)"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.4,
+      "deducted": 0.1,
+      "citations": [
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_upper_sw.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_sw_entrance.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/spoint02_pair.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/closeups_sheet.jpg",
+        "audit/american_railway_building/second_pass/sources/proof_sw_tablet_blocks_louver.jpg",
+        "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_alley.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Gooseneck barn lamp shades flanking the SW entrance remain slightly larger/bulkier than the compact fixtures in S03 (visible in the edge overlay of s03_crop_sw_entrance.jpg), and the SW limestone door surround lacks the subtle inner reveal/moulding profile and stone joints visible in S03.",
+          "evidence": "S03 (s03_crop_sw_entrance.jpg), S10 (photo_purdue_reenvisioning_2018_sw_se.jpg)",
+          "view": "r02/comparisons/s03_crop_sw_entrance.jpg, r02/comparisons/closeups_sheet.jpg (close_sw_entrance)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Coverage-limited: NE frieze belts, corner blocks on NE/A corners, absence of NE tablet, and NW bays 1-4 frieze details are inferred by symmetry rather than verified from post-2017 frontal photos.",
+          "evidence": "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json (G1b)",
+          "view": "r02/eye_north.png, r02/eye_west.png"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "citations": [
+        "audit/american_railway_building/second_pass/r02/roof.png",
+        "audit/american_railway_building/second_pass/sources/ortho_indiana_2023_3in.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_pair.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/spoint02_pair.jpg",
+        "audit/american_railway_building/second_pass/r02/fresh_open_check.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Coverage-limited: equipment yard interior condensing units are unphotographed estimates, NE/NW yard fence run colour/picket style is inferred (hidden behind building from S03/S10 stations), and roof pipe vent heights are estimated from aerial shadow lengths.",
+          "evidence": "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json (G3), S14 (ortho_indiana_2023_3in.jpg)",
+          "view": "r02/roof.png, r02/eye_north.png, r02/comparisons/closeups_sheet.jpg (close_ne_yard)"
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.35,
+      "deducted": 0.15,
+      "citations": [
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_upper_sw.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_sw_entrance.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_corner_se.jpg",
+        "audit/american_railway_building/second_pass/sources/photo_purdue_reenvisioning_2018_sw_se.jpg",
+        "audit/american_railway_building/second_pass/HANDOFF.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Brick masonry is much improved over r01, but still reads slightly warmer/redder and more uniform than S03 and S10, which show darker purple-brown/charcoal flashed units and higher brick-to-brick contrast (corroborated by modeler HANDOFF colour-box stats: chroma R 0.505 vs 0.484, per-pixel std 0.07 vs 0.13).",
+          "evidence": "S03 (s03_crop_upper_sw.jpg, s03_crop_corner_se.jpg), S10 (photo_purdue_reenvisioning_2018_sw_se.jpg)",
+          "view": "r02/comparisons/s03_crop_upper_sw.jpg, r02/comparisons/s03_crop_corner_se.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Limestone trim (cornice, tablet, door surround, sills, corner blocks) is clean and uniform pale cream without the subtle weathered tone variation and cornice block joints visible in S03, S10, and S11.",
+          "evidence": "S03 (s03_crop_upper_sw.jpg, s03_crop_sw_entrance.jpg), S10, S11",
+          "view": "r02/comparisons/closeups_sheet.jpg (close_sw_tablet, close_cornice_corner)"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.95,
+      "deducted": 0.05,
+      "citations": [
+        "audit/american_railway_building/second_pass/r02/comparisons/official_views_sheet.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/closeups_sheet.jpg",
+        "audit/american_railway_building/second_pass/r02/comparisons/before_after_r02_vs_r01.jpg",
+        "audit/american_railway_building/second_pass/r02/eye_east.png",
+        "audit/american_railway_building/second_pass/r02/eye_west.png",
+        "audit/american_railway_building/second_pass/r02/eye_north.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Minor visual/evidential consistency limitation on the unphotographed NE/NW equipment-yard fence perimeter (dark pickets inferred on NE/NW vs photographed khaki SE gate) and unphotographed NE lower wall.",
+          "evidence": "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json, S05, S10",
+          "view": "r02/eye_east.png, r02/eye_north.png, r02/comparisons/closeups_sheet.jpg (close_ne_yard)"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "references_inspected": [
+      "audit/american_railway_building/second_pass/sources/photo_purdue_reenvisioning_2018_sw_se.jpg (S10)",
+      "audit/american_railway_building/second_pass/sources/photo_flickr_2018_sw_nw_alley.jpg (S11)",
+      "audit/american_railway_building/second_pass/sources/proof_sw_tablet_blocks_louver.jpg",
+      "audit/american_railway_building/second_pass/sources/ortho_indiana_2023_3in.jpg (S14)",
+      "S03 (embedded in r02/comparisons/s03_pair.jpg and s03_crop_*.jpg)",
+      "S05 Structurepoint 2017 (embedded in r02/comparisons/spoint02_pair.jpg)"
+    ],
+    "metadata_checked": [
+      "audit/american_railway_building/second_pass/status.json",
+      "audit/american_railway_building/second_pass/HANDOFF.md",
+      "audit/american_railway_building/second_pass/r02/change_log.md",
+      "audit/american_railway_building/second_pass/r02/fresh_open_check.json",
+      "audit/american_railway_building/second_pass/r02/inspection.json",
+      "audit/american_railway_building/second_pass/r02/build_summary.json",
+      "audit/american_railway_building/second_pass/review_r01/result.json",
+      "audit/american_railway_building/second_pass/review_r02/PAUSED_NOTES.md",
+      "audit/american_railway_building/second_pass/review_r02/viewpoint_coverage.json"
+    ]
+  },
+  "reviewed_views": [
+    "audit/american_railway_building/second_pass/r02/comparisons/official_views_sheet.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/closeups_sheet.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/s03_pair.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/spoint02_pair.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/before_after_r02_vs_r01.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_corner_se.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_sw_entrance.jpg",
+    "audit/american_railway_building/second_pass/r02/comparisons/s03_crop_upper_sw.jpg",
+    "audit/american_railway_building/second_pass/r02/eye_west.png",
+    "audit/american_railway_building/second_pass/r02/eye_east.png",
+    "audit/american_railway_building/second_pass/r02/eye_north.png",
+    "audit/american_railway_building/second_pass/r02/roof.png",
+    "audit/american_railway_building/second_pass/review_r01/views_cutaways.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Brick masonry material (all faces)",
+      "priority": "medium",
+      "problem": "Brick renders slightly warmer/redder and more uniform than S03 and S10, which show darker purple-brown/charcoal flashed units and stronger unit-to-unit variation.",
+      "required_correction": "Increase dark flashed-unit frequency and shift brick blend slightly cooler/darker toward purple-brown so S03/S10 colour boxes match chroma and contrast."
+    },
+    {
+      "facade_or_feature": "SW upper rectangular windows (flanking central arch)",
+      "priority": "low",
+      "problem": "Modelled with uniform opaque frosted-mint glazing, whereas S10/S11 (and S03 left bay) show clear/dark-reflective glazing with interior visibility.",
+      "required_correction": "Match glass transparency/tint on SW upper flanking windows to the clear/dark-reflective glazing seen in S10/S11."
+    },
+    {
+      "facade_or_feature": "SW gooseneck barn lamps & limestone surround",
+      "priority": "low",
+      "problem": "Dome lamp shades are slightly oversize relative to S03 edge overlay; limestone surround and cornice lack subtle weathering/joint variation.",
+      "required_correction": "Scale down gooseneck lamp domes ~15-20% to match S03 silhouette; add subtle inner chamfer/stone jointing and slight weathering variation to limestone."
+    },
+    {
+      "facade_or_feature": "Interior (exterior-only mode)",
+      "priority": "high_for_campus_10_of_10",
+      "problem": "First-pass partial interior (open-plan desks, stair, slabs; no enclosed rooms/restrooms/evidence-based layout) was left untouched under Wave 2 exterior_only mode.",
+      "required_correction": "Complete an evidence-based interior upgrade (10/10 exterior + 10/10 interior) if full campus 10/10 acceptance is required."
+    }
+  ],
+  "uncertainties": [
+    "NE face below the 1.95 m yard fence is unphotographed externally (opening schedule from 2015 plans + lintel heads visible above gate in S05).",
+    "NW bays 1-4 have no post-2017 exterior photograph (S11 shows bays 5-6; S12 is 2005 pre-renovation).",
+    "Equipment yard interior units and NE/NW dark picket fence returns are inferred rather than photographed directly.",
+    "Roof pipe vent heights are estimated from 2023 orthophoto shadows.",
+    "Independent review conducted from verified r02 renders, comparison sheets, and fresh_open_check.json/PAUSED_NOTES.md inspection records for the exact saved SHA-256 (Linux Blender not installed in WSL)."
+  ],
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Saved asset modular/buildings/american_railway_building.blend SHA-256 d3daff2cde170e842a3b2509231e2f0787f640d3e5be812c22a0643ab7e7051d verified on disk, matching status.json, r02/fresh_open_check.json, r02/inspection.json, and r02/build_summary.json. Three-stone SW tablet 'AMERICAN RAILWAY ASSOCIATION BUILDING' and twin '1926' date stones match S03/S10/S11."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "Strong multi-date coverage on SW (S03/S10/S11/S12/p.104), SE (S05/S10/S03), roof (S14/S15/LiDAR), and NW bays 5-6 (S11); remaining NE lower wall, NW bays 1-4, and yard interior gaps are documented in review_r02/viewpoint_coverage.json and deducted (-0.20)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "pass",
+      "evidence": "Both r01 gate failures are resolved in r02: continuous lower vertical-bond and upper stretcher/rowlock frieze belts wrap all four faces, and SE storefront is widened to 2.44 m with single door + two sidelights and lengthened soldier lintel (verified pixel-aligned in s03_crop_upper_sw.jpg and spoint02_pair.jpg)."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Verified in r02/fresh_open_check.json (Blender 5.2.3 LTS, scene_present=true, collection_present=true, 314 objects, 313 meshes) and corroborated by prior paused reviewer's fresh-open check in review_r02/PAUSED_NOTES.md on identical SHA."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Collection Asset_american_railway_building in scene Building_american_railway_building contains AssetRoot at identity transform and 314 objects (313 meshes), 0 objects without material (r02/fresh_open_check.json, r02/inspection.json)."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "linked_libraries=[], external_images=[], font datablock removed after converting lettering to mesh (r02/fresh_open_check.json, r02/build_summary.json)."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Shell footprint 15.855 x 8.282 m (GIS FID 107), world bounds z 0.0..9.66 m (LiDAR coping), equipment yard FID 110 kept as fenced enclosure rather than building mass (r02/build_summary.json, r02/inspection.json)."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "Per project 10/10 policy (AGENT.md Dec 6-7, 2026), full campus 10/10 acceptance requires BOTH exterior = 10.0 and a verified complete 10.0 interior. Under Rossen's Wave 2 exterior_only mode (2026-12-07), r02 achieves 9.50/10 exterior with all exterior gates passing (meeting the older 9.5/10 exterior bar), but remains accepted: false for full 10/10 campus completion because exterior < 10.0 and interior is partial/unscored.",
+  "accepted": false,
+  "overall_accepted": false,
+  "interior": {
+    "scored": false,
+    "score": null,
+    "status": "partial",
+    "presence": "partial",
+    "accepted": null,
+    "summary": "Unchanged first-pass partial interior (291 kept objects in build_summary.json; verified on review_r01/views_cutaways.jpg): two remeshed floor slabs (z 0.04-0.24 and 3.33-3.52 m), upper ceiling (z 6.40-6.45 m), 13-tread stair, pendant lights, and illustrative open-plan office desks/cafe/lounge furniture without enclosed rooms, restrooms, or evidence-based floor plan layout. No slabs, voids, or clipping visible through exterior glazing.",
+    "reviewed_views": [
+      "audit/american_railway_building/second_pass/review_r01/views_cutaways.jpg",
+      "audit/american_railway_building/second_pass/r02/comparisons/closeups_sheet.jpg"
+    ]
+  },
+  "valid": true
+}

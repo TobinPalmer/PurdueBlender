@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_hawkins_hall_282335f",
+  "rank": 67,
+  "verifier": "verifier-2",
+  "asset_sha256": "5d9c887bbe1be412bfa7bf40f386a3e84ecb04f368ed9c18015a4f278fb25fd6",
+  "passed": true,
+  "xy_error_m": 0.157,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved: confirmed true site 430 W Wood St (HAWK, purdue.edu + live Purdue GIS + orthoimagery). Wall+canopy err 0.157m (p90 0.010m), rot 0.00 deg, flush Z=0.00m, brick tower clears drop-off loop (0.12m) while curved porte-cochere canopy intentionally spans drop-off loop per GIS/aerial (public streets >18m, neighbors >=36.7m). Linked in master; no geometry fix needed (refresh stale manifest bounds).",
+  "findings": {
+    "location_proxy_verification": "Confirmed official address 430 W Wood Street, West Lafayette, IN 47906 via purdue.edu and live Purdue GIS BLDG_ABBR='HAWK' (bbox X=[150.5046,200.9562], Y=[-557.1815,-461.2866]). Root cause of proxy/stale bounds was old manifest bounds_world_m starting near origin (-1.29, 0.23); actual saved .blend and master_snapshot sit cleanly at X=[150.1855, 200.9822], Y=[-557.4219, -461.2015], Z=[0.0, 42.72].",
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_hawkins_hall_282335f",
+      "standalone_world_bounds_x": [150.1855, 200.9822],
+      "standalone_world_bounds_y": [-557.4219, -461.2015],
+      "standalone_bounds_z": [0.0, 42.72],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "bldg_abbr": "HAWK",
+      "address": "430 W Wood Street",
+      "gis_bbox_x": [150.5046, 200.9562],
+      "gis_bbox_y": [-557.1815, -461.2866],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.01,
+      "heading_delta_deg": 0.0
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms brick tower base and curved concrete porte-cochere tulip columns sit flush on Z=0.0.",
+    "road_and_neighbor_check": "HAWK_Ext_brick clears the circular drop-off driveway loop (0.12m); the curved concrete porte-cochere canopy (HAWK_Ext_concrete_arch, inside official GIS footprint) intentionally spans overhead across the drop-off loop per aerial. Public streets >18m and neighbors >=36.7m clear."
+  }
+}

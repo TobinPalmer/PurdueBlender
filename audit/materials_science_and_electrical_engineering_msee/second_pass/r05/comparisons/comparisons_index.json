@@ -1,0 +1,250 @@
+{
+ "revision": "r05",
+ "asset_sha256": "d37ef6b8003d8376454c68131eb2bf3266daf988bae9e5cd0113fe1c7459b2e0",
+ "previous": "r04",
+ "previous_sha256": "9f76c4bb66c841eea27c05ace21b4b9a52688695eb3fdc552e37243514e5a8f0",
+ "sheets": [
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/M01_vs_m_M01.jpg",
+   "size": [
+    1600,
+    565
+   ],
+   "bytes": 180838,
+   "reference": "M01",
+   "reference_path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/research/second_pass/buildings/materials_science_and_electrical_engineering_msee/sources/MSEE_jainrajat11_2007.jpg",
+   "view": "m_M01",
+   "view_path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/m_M01.jpg",
+   "licence": "CC BY-SA 3.0",
+   "committed": true,
+   "overlay": false
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/DD19_vs_m_DD19.jpg",
+   "size": [
+    1599,
+    377
+   ],
+   "bytes": 110145,
+   "reference": "DD19",
+   "reference_path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/sources/DD19_DiegoDelso_2012-10-15_1600.jpg",
+   "view": "m_DD19",
+   "view_path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/m_DD19.jpg",
+   "licence": "CC BY-SA 3.0",
+   "committed": true,
+   "overlay": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_southwest.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 46685,
+   "before_after": "southwest",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/southwest.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/southwest.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_northeast.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 45858,
+   "before_after": "northeast",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/northeast.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/northeast.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_southeast.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 41530,
+   "before_after": "southeast",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/southeast.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/southeast.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_northwest.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 43597,
+   "before_after": "northwest",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/northwest.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/northwest.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_eye_south.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 60978,
+   "before_after": "eye_south",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/eye_south.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/eye_south.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_eye_north.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 58202,
+   "before_after": "eye_north",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/eye_north.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/eye_north.png",
+   "committed": true
+  },
+  {
+   "path": "audit/materials_science_and_electrical_engineering_msee/second_pass/r05/comparisons/before_after_roof.jpg",
+   "size": [
+    1600,
+    548
+   ],
+   "bytes": 89081,
+   "before_after": "roof",
+   "before": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r04/roof.png",
+   "after": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/roof.png",
+   "committed": true
+  }
+ ],
+ "missing": [
+  {
+   "reference": "M04",
+   "ref_exists": false,
+   "view": "m_M04",
+   "view_exists": true
+  },
+  {
+   "reference": "M05",
+   "ref_exists": false,
+   "view": "m_M05",
+   "view_exists": true
+  },
+  {
+   "reference": "ECE2019_BROWN",
+   "ref_exists": false,
+   "view": "m_ECE2019_BROWN",
+   "view_exists": true
+  },
+  {
+   "reference": "PB1137",
+   "ref_exists": false,
+   "view": "m_PB1137",
+   "view_exists": true
+  },
+  {
+   "reference": "ECE2019_RICE",
+   "ref_exists": false,
+   "view": "i_rice",
+   "view_exists": true
+  },
+  {
+   "reference": "ECN_HALL",
+   "ref_exists": false,
+   "view": "i_corridor_1F",
+   "view_exists": true
+  },
+  {
+   "reference": "WANG_NE",
+   "ref_exists": false,
+   "view": "m_WANG_NE",
+   "view_exists": true
+  },
+  {
+   "reference": "WANG_NW",
+   "ref_exists": false,
+   "view": "m_WANG_NW",
+   "view_exists": true
+  },
+  {
+   "reference": "PB2751",
+   "ref_exists": false,
+   "view": "m_PB2751",
+   "view_exists": true
+  },
+  {
+   "reference": "ECE309_RINGS",
+   "ref_exists": false,
+   "view": "m_PB1137",
+   "view_exists": true
+  }
+ ],
+ "contact_sheet": {
+  "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/contact_sheet.jpg",
+  "size": [
+   1600,
+   1100
+  ],
+  "bytes": 111190
+ },
+ "view_contacts": [
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_matched.jpg",
+   "size": [
+    1600,
+    1888
+   ],
+   "bytes": 169781
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_elevations.jpg",
+   "size": [
+    1590,
+    726
+   ],
+   "bytes": 95421
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_closeups.jpg",
+   "size": [
+    1600,
+    832
+   ],
+   "bytes": 263686
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_cutaways.jpg",
+   "size": [
+    1600,
+    868
+   ],
+   "bytes": 105320
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_plans.jpg",
+   "size": [
+    1590,
+    377
+   ],
+   "bytes": 107760
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_1.jpg",
+   "size": [
+    1600,
+    832
+   ],
+   "bytes": 157249
+  },
+  {
+   "path": "/mnt/c/Users/Tobin/Documents/Blender/PurdueMap/audit/materials_science_and_electrical_engineering_msee/second_pass/r05/views/contact_interiors_2.jpg",
+   "size": [
+    1600,
+    832
+   ],
+   "bytes": 170891
+  }
+ ]
+}

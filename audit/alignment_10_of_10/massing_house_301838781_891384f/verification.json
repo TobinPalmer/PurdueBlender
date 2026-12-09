@@ -1,0 +1,42 @@
+{
+  "building_id": "massing_house_301838781_891384f",
+  "rank": 99,
+  "verifier": "verifier-1",
+  "asset_sha256": "3514642a7aee894daab5816cb28c9544b030a0fa23642ae6c0038710fdce84d7",
+  "passed": true,
+  "xy_error_m": 0.157,
+  "rotation_err_deg": 0.014,
+  "z_min_m": -2.77,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 774/668 (Pi Beta Phi / SOPBF, 1012 W State St) & Esri aerial; Z=2m wall center err 0.157m (100% <=0.30m), rot +0.01 deg, exterior walls/porches flush Z=0.000m (intentional walkable basement Z=-2.77..0.00m), roads >=1.48m & neighbors >=6.0m clear. Placement_massing_house_301838781_891384f (-429.578, -311.880) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_house_301838781_891384f",
+    "mesh_object_count": 7,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -429.577789,
+      -311.880371,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 1.1e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -442.2914,
+        -413.5351
+      ],
+      [
+        -336.7254,
+        -295.1043
+      ],
+      [
+        -2.77,
+        13.18
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 100.0,
+    "road_clearance_min_m": 1.48,
+    "subgrade_note": "Intentional walkable basement level (Z=-2.77..0.00m); exterior brick walls and porches sit flush at Z=0.000m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; house locks cleanly onto GIS/aerial and grounds flush at Z=0.0."
+  }
+}

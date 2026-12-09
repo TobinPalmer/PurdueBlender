@@ -1,0 +1,45 @@
+{
+  "asset_id": "horticulture_building",
+  "asset_sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+  "scene_name": "Scene",
+  "collection_present": true,
+  "root_present": true,
+  "total_objects": 133,
+  "mesh_objects": 70,
+  "light_objects": 62,
+  "leaked_objects": [],
+  "cameras": [],
+  "bad_visible_lights": [],
+  "materials_count": 55,
+  "packed_images": [
+    "hort_botanical_exhibit.png",
+    "hort_chalkboard_lecture.png",
+    "hort_la_masterplan.png",
+    "hort_lobby_directory.png",
+    "hort_portal_inscription.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "total_verts": 417558,
+  "total_faces": 112210,
+  "bounds_min": [
+    -33.2307,
+    -22.4127,
+    0.0
+  ],
+  "bounds_max": [
+    33.277,
+    21.7457,
+    17.5
+  ],
+  "sat_5mm_same_facing_diff_count": 0,
+  "sat_5mm_same_facing_same_count": 0,
+  "sat_6mm_same_facing_diff_count": 0,
+  "sat_6mm_same_facing_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_panes_checked": 966,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": []
+}

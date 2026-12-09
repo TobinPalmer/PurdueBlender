@@ -1,0 +1,422 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r02",
+  "asset_path": "modular/buildings/lambertus_hall.blend",
+  "asset_sha256": "74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334",
+  "reviewer": "rev-w1-c (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T16:05:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.3,
+  "exterior_score": 8.3,
+  "interior_score": 7.9,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max": 3.0,
+      "awarded": 2.3,
+      "citations": [
+        "audit/lambertus_hall/second_pass/sources/ennead_0007_vertical_scale.jpg",
+        "audit/lambertus_hall/second_pass/sources/purdue_leed_2023_ext.jpg",
+        "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cu_west_S_letters.jpg",
+        "audit/lambertus_hall/second_pass/r02/extra/glazing/contact_glazing.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.3,
+          "reason": "West L1 storefront vertical mullion count/rhythm mismatch: reference photos (ennead_ext_0007, ennead_0007_vertical_scale, purdue_leed_2023_ext) show L1 vertical mullions aligned 1-to-1 with the L2-L4 vertical fins (7/7/8 lites), whereas r02 models 5 wider L1 storefront lites per segment that do not align with the upper curtain-wall mullions.",
+          "evidence": "sources/ennead_0007_vertical_scale.jpg, sources/purdue_leed_2023_ext.jpg, r02/comparisons/cmp_cu_west_S_letters.jpg",
+          "view": "r02/comparisons/cmp_cu_west_S_letters.jpg, r02/extra/glazing/contact_glazing.jpg (gl_west_S_bay, gl_west_M_bay)"
+        },
+        {
+          "points": 0.15,
+          "reason": "West L2-L4 spandrel zones read as heavy matte-black opaque horizontal stripes in r02, whereas reference photos show reflective blue-grey spandrel glass much closer in value to the vision glazing.",
+          "evidence": "sources/ennead_0007_vertical_scale.jpg, r02/comparisons/cmp_m_ennead_ext_0007.jpg",
+          "view": "r02/comparisons/cmp_eye_west.jpg, r02/extra/glazing/contact_glazing.jpg (gl_west_S_bay, gl_west_M_bay)"
+        },
+        {
+          "points": 0.2,
+          "reason": "North and East elevation windows and storefronts lack ground-level exterior photographic verification; opening counts/positions follow BSA Plans B-F and IE CAD L1, while sill/head heights and transom divisions are transferred from the West face.",
+          "evidence": "research/second_pass/buildings/lambertus_hall/coverage_matrix.md, research_report.md (GAP-01)",
+          "view": "r02/renders/contact_r02.jpg (east, eye_east, north, eye_north), r02/extra/closeups/contact_closeups.jpg (cu_north, cu_east_N_stair, cu_east_canopy)"
+        },
+        {
+          "points": 0.05,
+          "reason": "East notch glazing sits at a narrower 1.67-1.76 m alcove width than the ~2.1 m GIS notch ring documented in research answer 8, and glazing close-ups/interior views (int_l1_nw_lounge, m_bsa_n292) show curved bright reflection/geometry artifacts on curtain-wall glass.",
+          "evidence": "research_report.md (Concerns), r02/comparisons/cmp_m_bsa_n292.jpg",
+          "view": "r02/extra/closeups/contact_closeups.jpg (cu_east_notch_S), r02/extra/interior/contact_interior.jpg (int_l1_nw_lounge)"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "max": 2.5,
+      "awarded": 2.15,
+      "citations": [
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_ext_0007.jpg",
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cu_west_S_letters.jpg",
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_purdue_dedication_2023.jpg",
+        "audit/lambertus_hall/second_pass/r02/extra/closeups/contact_closeups.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Horizontal brick shelf-angle reveals at z=8.02 m and z=12.17 m cut across the West piers as overly bold, dark recessed grooves compared to the subtle flush masonry relief lines in ennead_ext_0007.",
+          "evidence": "r02/comparisons/cmp_m_ennead_ext_0007.jpg, r02/comparisons/cmp_cu_west_S_letters.jpg",
+          "view": "r02/comparisons/cmp_m_ennead_ext_0007.jpg, r02/extra/closeups/contact_closeups.jpg (cu_west_S_letters, cu_west_M)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Raised 'LAMBERTUS HALL' lettering on the SW pier reads slightly brighter/heavier and shifted slightly left relative to the Dudley hinge junction compared with ennead_ext_0007.",
+          "evidence": "r02/comparisons/cmp_cu_west_S_letters.jpg",
+          "view": "r02/comparisons/cmp_cu_west_S_letters.jpg"
+        },
+        {
+          "points": 0.15,
+          "reason": "North NW projection vestibule portal, NE stair massing, and East service canopy detailing lack ground-level exterior photos and cannot earn full verified marks.",
+          "evidence": "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+          "view": "r02/extra/closeups/contact_closeups.jpg (cu_nw_projection, cu_north, cu_east_canopy)"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "max": 2.0,
+      "awarded": 1.8,
+      "citations": [
+        "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_roof.jpg",
+        "audit/lambertus_hall/second_pass/r02/fresh_open_r02.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Roof equipment and membrane details are simplified versus the 2023 6-in Indiana orthophoto: the south RTU is a plain light-grey box with two dark circles instead of a recessed white perimeter curb/screen with internal mechanical units, the N-S exhaust duct omits the south-end curved offset jog, and roof crickets read as crisp white lines.",
+          "evidence": "sources/indiana_ortho_2023_lmbs.jpg, r02/comparisons/cmp_roof.jpg",
+          "view": "r02/comparisons/cmp_roof.jpg, r02/extra/closeups/contact_closeups.jpg (cu_roof_ne, cu_roof_sw)"
+        },
+        {
+          "points": 0.05,
+          "reason": "NW projection roof height (~8.30 m) and parapet profile are estimated without a ground-level north elevation photo.",
+          "evidence": "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+          "view": "r02/renders/contact_r02.jpg (north, northwest), r02/extra/closeups/contact_closeups.jpg (cu_nw_projection)"
+        }
+      ]
+    },
+    "materials_colour": {
+      "max": 1.5,
+      "awarded": 1.2,
+      "citations": [
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_ext_0007.jpg",
+        "audit/lambertus_hall/second_pass/sources/purdue_leed_2023_ext.jpg",
+        "audit/lambertus_hall/second_pass/r02/extra/glazing/contact_glazing.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Procedural brick palette leans too dark/charcoal-speckled brown on the shaded West face and slightly pale pinkish-tan on sunlit East/South faces compared with the warm, vibrant terracotta-red flashed Glen-Gery 160-M brick in ennead_ext_0007 and purdue_leed_2023_ext.",
+          "evidence": "r02/comparisons/cmp_m_ennead_ext_0007.jpg, sources/purdue_leed_2023_ext.jpg",
+          "view": "r02/renders/contact_r02.jpg, r02/comparisons/cmp_cu_west_S_letters.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "West spandrel panels render as matte charcoal rather than reflective spandrel glass, and interior linear ceiling lights show through dark tinted glazing as stark white rectangular dashes.",
+          "evidence": "sources/ennead_0007_vertical_scale.jpg",
+          "view": "r02/extra/glazing/contact_glazing.jpg (gl_west_S_bay, gl_west_M_bay, gl_west_L5_ribbon)"
+        },
+        {
+          "points": 0.05,
+          "reason": "North and East facade brick/trim/door finishes remain unverified by exterior photographs (except East notch brick return in bsa_n292).",
+          "evidence": "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+          "view": "r02/renders/contact_r02.jpg (east, north)"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "max": 1.0,
+      "awarded": 0.85,
+      "citations": [
+        "audit/lambertus_hall/second_pass/r02/renders/contact_r02.jpg",
+        "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_purdue_dedication_2023.jpg",
+        "audit/lambertus_hall/second_pass/r02/extra/glazing/contact_glazing.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "North and East elevations cannot be cross-checked against real exterior photographs, limiting whole-building verification across all four faces.",
+          "evidence": "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+          "view": "r02/renders/contact_r02.jpg (all 13 views)"
+        },
+        {
+          "points": 0.05,
+          "reason": "West L1 vs L2-L4 mullion misalignment and glazing reflection artifacts in notch/lounge views create minor cross-view inconsistencies.",
+          "evidence": "r02/comparisons/cmp_eye_west.jpg, r02/extra/interior/contact_interior.jpg (int_l1_nw_lounge)",
+          "view": "r02/comparisons/cmp_eye_west.jpg, r02/comparisons/cmp_m_bsa_n292.jpg"
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 7.9,
+    "max_score": 10,
+    "scope_exclusions": [
+      "Basement (LMBS B257 fabrication lab & mechanical): fully below grade, documented in interior_layout.md and excluded per brief 1.5 sp_render ground constraint."
+    ],
+    "criteria": {
+      "floor_levels_slabs": {
+        "max": 3.0,
+        "awarded": 2.9,
+        "citations": [
+          "audit/lambertus_hall/second_pass/r02/extra/cutaways/contact_cutaways.jpg",
+          "audit/lambertus_hall/second_pass/sources/ennead_0007_vertical_scale.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.1,
+            "reason": "L2 east-notch overlook wall sits at x=16.60 as a glass partition creating a narrow blind overlook slot (int_l2_alcove_overlook) instead of the real solid L2 corridor wall alignment (x=17.00, header z=3.40-4.05 m), and the high-bay ceiling is a flat drywall plane rather than the exposed structural slab/beam soffit.",
+            "evidence": "research_report.md (Concerns), r02/comparisons/cmp_m_bsa_n266.jpg",
+            "view": "r02/extra/cutaways/contact_cutaways.jpg (cut_y0_section, cut_y29_section), r02/extra/interior/contact_interior.jpg (int_l2_alcove_overlook)"
+          }
+        ]
+      },
+      "layout_follows_evidence": {
+        "max": 3.0,
+        "awarded": 2.55,
+        "citations": [
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L1_plan.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L2_plan.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L3_plan.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L4_plan.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L5_plan.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_int0028.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "North double-height lobby contradicts ennead_int0028 and BSA Plans B/C (REQ 11): r02 closes off the space with a grey partition/doorway instead of the open L1 passage beneath the L2 pale-maple volume, fluted wood-slat wall, white ramp guardrail, three end-to-end Nelson benches, and doorless 8-lite glass wall into the high bay.",
+            "evidence": "r02/comparisons/cmp_m_ennead_int0028.jpg, research_report.md (REQ 11)",
+            "view": "r02/comparisons/cmp_m_ennead_int0028.jpg, r02/comparisons/cmp_cut_z_L1_plan.jpg"
+          },
+          {
+            "points": 0.1,
+            "reason": "L1-L2 east-notch alcoves differ from bsa_n292 and REQ 8 evidence: narrower width (1.67-1.76 m vs ~2.1 m), closed corridor doors instead of open corridor entry, glass instead of solid L2 corridor wall, and unmirrored south alcove.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n292.jpg, research_report.md (Concerns)",
+            "view": "r02/comparisons/cmp_m_bsa_n292.jpg, r02/comparisons/cmp_cut_z_L1_plan.jpg"
+          },
+          {
+            "points": 0.1,
+            "reason": "High-bay floor places 4 identical yellow-based placeholder equipment blocks down the centerline rather than the open flexible workshop floor in bsa_n248/bsa_n266; L3 classrooms and L5 Nuclear Engineering labs lack interior photo verification; int_l1_east_shop camera clips inside a storage rack.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n248.jpg, r02/comparisons/cmp_m_bsa_n266.jpg, coverage_matrix.md",
+            "view": "r02/comparisons/cmp_cut_z_L1_plan.jpg, r02/extra/interior/contact_interior.jpg (int_l1_east_shop)"
+          }
+        ]
+      },
+      "signature_spaces": {
+        "max": 2.0,
+        "awarded": 1.15,
+        "citations": [
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n248.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n266.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_6866.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_int0028.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n292.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_dsc6339.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.35,
+            "reason": "North double-height lobby is missing its defining architectural elements in r02 (pale-maple fluted wood-slat wall and soffit, overhanging L2 maple/glass volume, white guardrail, and 3 Nelson benches).",
+            "evidence": "r02/comparisons/cmp_m_ennead_int0028.jpg",
+            "view": "r02/comparisons/cmp_m_ennead_int0028.jpg, r02/extra/interior/contact_interior.jpg (int_l1_nw_lounge)"
+          },
+          {
+            "points": 0.3,
+            "reason": "Build@Scale high bay omits key visual hallmarks seen in bsa_n248/bsa_n266/ennead_6866: the green catwalk is a solid opaque slab rather than metal bar grating, the ceiling is flat grey drywall with uniform linear light arrays instead of exposed concrete structure/MEP ducts and pendant dome lights, and the corridor curtain-wall frames are heavy black instead of bright clear-anodized/white frames.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n248.jpg, r02/comparisons/cmp_m_bsa_n266.jpg, r02/comparisons/cmp_m_ennead_6866.jpg",
+            "view": "r02/comparisons/cmp_m_bsa_n248.jpg, r02/comparisons/cmp_m_bsa_n266.jpg, r02/comparisons/cmp_m_ennead_6866.jpg"
+          },
+          {
+            "points": 0.15,
+            "reason": "East notch double-height study alcove (m_bsa_n292) lacks the suspended linear LED pendant lights, exposed HVAC ducting, and bright daylight/light-anodized mullion frame palette of bsa_n292.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n292.jpg",
+            "view": "r02/comparisons/cmp_m_bsa_n292.jpg"
+          },
+          {
+            "points": 0.05,
+            "reason": "L4 West teaching lab (m_ennead_dsc6339) captures the butcher-block benches and cord drops well, but uses bulky black ceiling drop boxes and dark window mullions rather than the bright acoustic-tile ceiling and clear-anodized mullions of ennead_dsc6339.",
+            "evidence": "r02/comparisons/cmp_m_ennead_dsc6339.jpg",
+            "view": "r02/comparisons/cmp_m_ennead_dsc6339.jpg"
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "max": 2.0,
+        "awarded": 1.3,
+        "citations": [
+          "audit/lambertus_hall/second_pass/r02/extra/interior/contact_interior.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n292.jpg",
+          "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_dsc6339.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.3,
+            "reason": "Interior lighting and exposure are severely dim/muddy across multiple spaces (m_bsa_n292 is nearly pitch black; m_ennead_int0028, m_ennead_dsc6339, int_l5_nuclear_lab, int_ne_stair are heavily underlit) while linear emissive ceiling panels read as stark white rectangles.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n292.jpg, r02/comparisons/cmp_m_ennead_dsc6339.jpg",
+            "view": "r02/extra/interior/contact_interior.jpg, r02/comparisons/cmp_m_bsa_n292.jpg"
+          },
+          {
+            "points": 0.25,
+            "reason": "Key interior finish mismatches: interior aluminum mullions are rendered black instead of light silver/clear-anodized (bsa_n248, bsa_n292, ennead_dsc6339), the alcove teal wall renders nearly black-navy instead of slate teal, and ceilings lack acoustic tile grids or exposed concrete/MEP texture.",
+            "evidence": "r02/comparisons/cmp_m_bsa_n248.jpg, r02/comparisons/cmp_m_bsa_n292.jpg, r02/comparisons/cmp_m_ennead_dsc6339.jpg",
+            "view": "r02/comparisons/cmp_m_bsa_n248.jpg, r02/comparisons/cmp_m_bsa_n292.jpg"
+          },
+          {
+            "points": 0.15,
+            "reason": "View/glazing defects: int_l1_east_shop camera clips directly inside a storage rack shelf, int_l1_nw_lounge and m_bsa_n292 exhibit curved bright reflection/geometry artifacts on glazing, and int_l2_alcove_overlook is blocked in a narrow blind corridor gap.",
+            "evidence": "r02/extra/interior/contact_interior.jpg, r02/comparisons/cmp_m_bsa_n292.jpg",
+            "view": "r02/extra/interior/contact_interior.jpg (int_l1_east_shop, int_l1_nw_lounge, int_l2_alcove_overlook)"
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "facade_or_feature": "Interior: North double-height lobby",
+        "priority": "high",
+        "problem": "r02 omits the pale-maple fluted wood-slat wall, slatted soffit, overhanging L2 maple/glass volume, white guardrail, 3 Nelson benches, and open doorless glass wall into the high bay shown in ennead_int0028.",
+        "required_correction": "Rebuild the north lobby geometry to match ennead_int0028 and BSA Plans B/C (REQ 11 coordinates) and re-render cmp_m_ennead_int0028."
+      },
+      {
+        "facade_or_feature": "Interior: Build@Scale high bay (catwalk, ceiling, corridor glazing)",
+        "priority": "high",
+        "problem": "Solid opaque green catwalk deck, flat grey drywall ceiling with dense linear strip arrays, dark black corridor frames, and 4 generic yellow-base blocks differ visibly from bsa_n248/bsa_n266/ennead_6866.",
+        "required_correction": "Give the catwalk an open grating material/appearance, add exposed concrete beam/MEP ceiling detail with high-bay pendant fixtures, lighten interior corridor mullions to clear-anodized/white aluminum, and replace placeholder floor blocks with realistic shop equipment/workbenches."
+      },
+      {
+        "facade_or_feature": "Interior: East notch double-height alcoves",
+        "priority": "medium",
+        "problem": "Alcoves are too narrow (1.67-1.76 m vs ~2.1 m), have closed corridor doors and L2 glass instead of open corridor entry + solid L2 header wall, render nearly pitch black with overly dark teal paint, and lack linear LED pendants.",
+        "required_correction": "Apply REQ 8 alcove geometry (open L1 entry, 2.1 m width on GIS ring, solid L2 corridor wall, mirrored south alcove), lift teal paint value, add linear LED pendants, and use clear-anodized interior mullions."
+      },
+      {
+        "facade_or_feature": "Interior: Lighting exposure, glazing artifacts, and camera placement",
+        "priority": "medium",
+        "problem": "Multiple interior views are severely underlit, int_l1_east_shop clips inside a storage rack, int_l2_alcove_overlook is blind, and curved reflection artifacts appear on glass in int_l1_nw_lounge and m_bsa_n292.",
+        "required_correction": "Increase interior ambient/daylight bounce balance, switch interior mullions to light anodized aluminum, diagnose and remove curved glazing artifact, and relocate int_l1_east_shop camera."
+      }
+    ],
+    "evidence": [
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L1_plan.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L2_plan.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L3_plan.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L4_plan.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_cut_z_L5_plan.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n248.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n266.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_bsa_n292.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_6866.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_dsc6339.jpg",
+      "audit/lambertus_hall/second_pass/r02/comparisons/cmp_m_ennead_int0028.jpg",
+      "research/second_pass/buildings/lambertus_hall/interior_layout.md",
+      "research/second_pass/buildings/lambertus_hall/research_report.md"
+    ],
+    "reviewed_views": [
+      "cutaways: cut_x14_oblique, cut_x14_section, cut_y0_section, cut_y29_section, cut_z_L1_plan, cut_z_L2_plan, cut_z_L3_oblique, cut_z_L3_plan, cut_z_L4_plan, cut_z_L5_plan",
+      "matched interior: m_bsa_n248, m_bsa_n266, m_bsa_n292, m_ennead_6866, m_ennead_dsc6339, m_ennead_int0028",
+      "interior rooms: int_highbay_catwalk, int_highbay_south_end, int_l1_corridor_glass, int_l1_east_shop, int_l1_nw_lounge, int_l2_alcove_overlook, int_l2_corridor, int_l2_meeting, int_l2_office, int_l3_classroom, int_l3_lounge_strip, int_l4_conference, int_l4_corridor, int_l4_open_office, int_l5_corridor, int_l5_nuclear_lab, int_ne_stair"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/lambertus_hall/second_pass/status.json",
+    "audit/lambertus_hall/second_pass/HANDOFF.md",
+    "audit/lambertus_hall/second_pass/change_log.md",
+    "audit/lambertus_hall/second_pass/r02/fresh_open_r02.json",
+    "audit/lambertus_hall/second_pass/r02/brush_scan_r02.txt",
+    "audit/lambertus_hall/second_pass/sources/purdue_leed_2023_ext.jpg",
+    "audit/lambertus_hall/second_pass/sources/ennead_0007_vertical_scale.jpg",
+    "audit/lambertus_hall/second_pass/sources/indiana_ortho_2023_lmbs.jpg",
+    "research/second_pass/buildings/lambertus_hall/coverage_matrix.md",
+    "research/second_pass/buildings/lambertus_hall/research_report.md"
+  ],
+  "reviewed_views": [
+    "official 13-view contact sheet: audit/lambertus_hall/second_pass/r02/renders/contact_r02.jpg (east, eye_east, eye_north, eye_south, eye_west, north, northeast, northwest, roof, south, southeast, southwest, west)",
+    "exterior comparisons: cmp_m_ennead_ext_0007.jpg, cmp_m_purdue_dedication_2023.jpg, cmp_roof.jpg, cmp_cu_west_S_letters.jpg, cmp_eye_west.jpg",
+    "close-ups: r02/extra/closeups/contact_closeups.jpg (11 views)",
+    "glazing: r02/extra/glazing/contact_glazing.jpg (5 views)",
+    "cutaways: r02/extra/cutaways/contact_cutaways.jpg (10 views) and cmp_cut_z_L1..L5_plan.jpg",
+    "interior: r02/extra/interior/contact_interior.jpg (17 views) and 6 matched interior comparisons"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "West L1 storefront glazing rhythm",
+      "priority": "high",
+      "problem": "r02 models 5 wide storefront lites per segment on L1 instead of aligning vertical mullions 1-to-1 with the 7/7/8 vertical fins of L2-L4 shown in ennead_0007_vertical_scale.jpg and purdue_leed_2023_ext.jpg.",
+      "required_correction": "Subdivide L1 west storefronts to match the 7/7/8 vertical mullion rhythm of L2-L4 directly above."
+    },
+    {
+      "facade_or_feature": "North and East exterior photo coverage",
+      "priority": "high",
+      "problem": "No ground-level exterior photos exist for the North or East facades (plan + ortho derived only), causing the reference_coverage gate to fail and preventing full verification of N/E window profiles and canopy/portal details.",
+      "required_correction": "Obtain verified ground-level photographs of the North and East elevations (e.g. street-level/campus photos) and verify/correct window sill/head heights, transoms, and NW/East portal details."
+    },
+    {
+      "facade_or_feature": "West L2-L4 spandrels, shelf angles, and brick color",
+      "priority": "medium",
+      "problem": "Spandrel zones read as matte-black opaque bands instead of reflective blue-grey spandrel glass; horizontal shelf angles cut too deeply/darkly across brick piers; procedural brick is too charcoal-speckled/brown in shadow compared to warm terracotta-red Glen-Gery 160-M brick.",
+      "required_correction": "Convert spandrels to reflective grey-tinted spandrel glass, soften shelf-angle relief lines, and warm/brighten the brick albedo while reducing dark charcoal brick frequency."
+    },
+    {
+      "facade_or_feature": "Roof mechanical equipment and crickets",
+      "priority": "low",
+      "problem": "South RTU is a plain box rather than a recessed white curb/screen with internal mechanical units, N-S duct omits the south offset jog, and roof crickets read as bright white stripes.",
+      "required_correction": "Refine south RTU perimeter screen/units, add south exhaust duct jog, and tone down roof cricket seam contrast to match indiana_ortho_2023_lmbs.jpg."
+    },
+    {
+      "facade_or_feature": "Interior: North double-height lobby & Build@Scale high bay",
+      "priority": "high",
+      "problem": "r02 omits the signature pale-maple fluted wood-slat north lobby/L2 box/rail/Nelson benches (ennead_int0028), renders the high-bay catwalk as solid opaque green and ceiling as flat drywall, and has severely underlit interior renders including a clipped int_l1_east_shop camera.",
+      "required_correction": "Complete the r03 north lobby rebuild and REQ 8 east-notch alcove fixes, refine high-bay catwalk grating/exposed ceiling/clear-anodized frames, rebalance interior lighting, and fix the int_l1_east_shop camera."
+    }
+  ],
+  "uncertainties": [
+    "No ground-level exterior photographs of the North or East elevations are available in the sources; opening schedules rest on BSA Plans B-F, IE CAD L1, and 2023 Indiana 6-in orthophoto.",
+    "NW projection roof height (~8.30 m) is an estimate without a ground-level north photo.",
+    "No public interior photos exist inside L3 active-learning classrooms or L5 Nuclear Engineering labs; fit-out follows BSA plan furniture symbols.",
+    "Basement (LMBS B257) is documented and excluded from 3D geometry per brief 1.5 sp_render ground constraint."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/lambertus_hall.blend SHA-256 74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334 verified on disk (621,941 bytes, real ZSTD Blender 5.2 file) matching status.json and r02/fresh_open_r02.json; correctly models Lambertus Hall (FID 433) separated from Dudley Hall hinge (FID 432)."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "West facade and roof are well covered (ennead_ext_0007, purdue_dedication_2023, purdue_leed_2023_ext, 2023 Indiana 6-in ortho), and BSA Plans A-F + IE CAD L1 cover floor layouts, but neither the North nor East exterior elevation has any ground-level exterior photograph (coverage_matrix.md, research_report.md GAP-01)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Material exterior and interior discrepancies remain in r02: West L1 storefronts have 5 wide lites misaligned with the 7/7/8 L2-L4 vertical mullions; North double-height lobby omits the signature maple wood-slat volume, rail, and benches of ennead_int0028; East notch alcoves still have pre-REQ-8 doors/narrow width; high-bay catwalk is solid opaque rather than grating; and int_l1_east_shop clips inside a storage rack."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_r02.json (Blender 5.2.3 LTS) confirms clean fresh reopen of exact SHA 74f6708a050bfa32a389f833535ff5321ec76b8c1cc8f14addb7423ab1341334 with 510 objects / 509 meshes and 0 material errors."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_r02.json confirms scene Building_lambertus_hall, collection Asset_lambertus_hall, and AssetRoot present at identity."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r02/fresh_open_r02.json reports linked_libraries: [], external_images: [], objects_without_material: []; r02/brush_scan_r02.txt confirms no Program Files or essentials_brushes-gp_draw paths."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "World bounds x -4.371..24.65, y -34.197..35.736, z 0.0..23.8 match GIS ring FID 433 and 21.44 m parapet + roof mechanical height; z_min = 0.0 (no ground plinth drop)."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "valid": true
+}

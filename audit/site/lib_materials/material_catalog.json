@@ -1,0 +1,958 @@
+{
+  "module_id": "lib_materials",
+  "asset_path": "modular/site/libraries/campus_materials_library.blend",
+  "asset_sha256": "49632f151476f4c6d2c52400082a1efed029a79879b4cb0577412f93847aa1e0",
+  "asset_size_bytes": 5905966,
+  "verified_at_utc": "2026-12-08T16:19:09.061960+00:00",
+  "blender_version": "5.3.0",
+  "material_count": 37,
+  "packed_image_count": 13,
+  "unpacked_image_count": 0,
+  "all_asset_marked": true,
+  "all_object_space_scaled": true,
+  "materials": [
+    {
+      "name": "Mat_Asphalt_Road_Fresh",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.78-0.88",
+      "provenance": "Procedural campus-meter PBR calibrated against West Lafayette arterial resurfacing references.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "asphalt",
+        "road",
+        "fresh"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Asphalt_Road_Weathered",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.80-0.95 (0.48 in tar-sealed cracks)",
+      "provenance": "Procedural campus-meter PBR calibrated against West Lafayette arterial pavement wear references.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "asphalt",
+        "road",
+        "weathered",
+        "cracks"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Asphalt_CycleTrack_Smooth",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.72-0.82",
+      "provenance": "Procedural campus-meter PBR calibrated against Third Street Promenade cross-section audit (street_view_pavement_audit.md).",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "asphalt",
+        "cycletrack",
+        "third_street",
+        "smooth"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Paint_White_Thermoplastic",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.58-0.72",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "white",
+        "thermoplastic"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Paint_Yellow_DoubleLine",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.58-0.72",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "yellow",
+        "centerline",
+        "thermoplastic"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Paint_BikeLane_Green",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.68-0.82",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "green",
+        "bike_lane",
+        "acrylic"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Paint_Crosswalk_White",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.62-0.78",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "crosswalk",
+        "white",
+        "thermoplastic"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Paint_Parking_ADA_Blue",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.64-0.78",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "parking",
+        "ada",
+        "blue"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_ThirdSt_MotionP",
+      "category": "Roadway & Markings",
+      "coordinate_space": "UV (decal layout) + Object (campus meters micro-relief)",
+      "meter_scale": 2.5,
+      "roughness_range": "0.60-0.74",
+      "provenance": "Packed 2K RGBA decal (thirdst_motion_p.png) using official Purdue brand palette (#CFB991 Boilermaker Gold, #DDB945 Field Gold, #141517 Black) layered with Object-space anti-slip acrylic micro-relief.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "third_street",
+        "decal",
+        "purdue_branding",
+        "motion_p"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_ThirdSt_MotionP",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_ThirdSt_GoldStripe",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.60-0.74",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "third_street",
+        "gold",
+        "purdue_branding"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_ThirdSt_BlackAccent",
+      "category": "Roadway & Markings",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.62-0.75",
+      "provenance": "Procedural campus-meter MUTCD/FHWA roadway marking PBR calibrated for West Lafayette / Purdue corridors.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "paint",
+        "marking",
+        "third_street",
+        "black",
+        "purdue_branding"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_ThirdSt_BoilermakerSpecial",
+      "category": "Roadway & Markings",
+      "coordinate_space": "UV (decal layout) + Object (campus meters micro-relief)",
+      "meter_scale": 3.0,
+      "roughness_range": "0.60-0.74",
+      "provenance": "Packed 2K RGBA decal (thirdst_boilermaker_special.png) using official Purdue brand palette (#CFB991 Boilermaker Gold, #DDB945 Field Gold, #141517 Black) layered with Object-space anti-slip acrylic micro-relief.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "third_street",
+        "decal",
+        "purdue_branding",
+        "boilermaker_special"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_ThirdSt_BoilermakerSpecial",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_ThirdSt_BellTower",
+      "category": "Roadway & Markings",
+      "coordinate_space": "UV (decal layout) + Object (campus meters micro-relief)",
+      "meter_scale": 3.0,
+      "roughness_range": "0.60-0.74",
+      "provenance": "Packed 2K RGBA decal (thirdst_bell_tower.png) using official Purdue brand palette (#CFB991 Boilermaker Gold, #DDB945 Field Gold, #141517 Black) layered with Object-space anti-slip acrylic micro-relief.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "third_street",
+        "decal",
+        "purdue_branding",
+        "bell_tower"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_ThirdSt_BellTower",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_ThirdSt_GiantLeapsText",
+      "category": "Roadway & Markings",
+      "coordinate_space": "UV (decal layout) + Object (campus meters micro-relief)",
+      "meter_scale": 4.0,
+      "roughness_range": "0.60-0.74",
+      "provenance": "Packed 2K RGBA decal (thirdst_giant_leaps_text.png) using official Purdue brand palette (#CFB991 Boilermaker Gold, #DDB945 Field Gold, #141517 Black) layered with Object-space anti-slip acrylic micro-relief.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "roadway_markings",
+        "third_street",
+        "decal",
+        "purdue_branding",
+        "giant_leaps",
+        "typography"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_ThirdSt_GiantLeapsText",
+          "size": [
+            2048,
+            1024
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_Concrete_Sidewalk_Sawcut_5ft",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.524,
+      "roughness_range": "0.82-0.94",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue architectural sidewalk standard (5x5 ft sawcut joints, street_view_pavement_audit.md).",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "concrete",
+        "sidewalk",
+        "sawcut",
+        "5ft"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Concrete_Curb_Weathered",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.84-0.96",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue street curb masonry.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "concrete",
+        "curb",
+        "weathered"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Concrete_Plaza_ExposedAgg",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.78-0.90",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue campus architectural plaza panels.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "concrete",
+        "plaza",
+        "exposed_aggregate"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Concrete_Bridge_Deck",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.80-0.93",
+      "provenance": "Procedural campus-meter PBR calibrated to INDOT structural bridge deck concrete.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "concrete",
+        "bridge",
+        "deck"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Brick_Purdue_Herringbone",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.624,
+      "roughness_range": "0.74-0.96",
+      "provenance": "Packed 2K seamless brick paver PBR (purdue_brick_herringbone) synthesized from Poly Haven CC0 red_brick + brick_wall_001 scans (materials/SOURCES.md), calibrated to Purdue clay pavers with Object-space campus-meter BOX projection and macro breakup.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "brick",
+        "paver",
+        "masonry",
+        "packed_pbr",
+        "herringbone"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_Brick_Purdue_Herringbone_Diffuse",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_Herringbone_Rough",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_Herringbone_Height",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_Brick_Purdue_FlemishBond",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.827,
+      "roughness_range": "0.74-0.96",
+      "provenance": "Packed 2K seamless brick paver PBR (purdue_brick_flemish) synthesized from Poly Haven CC0 red_brick + brick_wall_001 scans (materials/SOURCES.md), calibrated to Purdue clay pavers with Object-space campus-meter BOX projection and macro breakup.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "brick",
+        "paver",
+        "masonry",
+        "packed_pbr",
+        "flemish_bond"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_Brick_Purdue_FlemishBond_Diffuse",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_FlemishBond_Rough",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_FlemishBond_Height",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_Brick_Purdue_SoldierBorder",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.624,
+      "roughness_range": "0.74-0.96",
+      "provenance": "Packed 2K seamless brick paver PBR (purdue_brick_soldier) synthesized from Poly Haven CC0 red_brick + brick_wall_001 scans (materials/SOURCES.md), calibrated to Purdue clay pavers with Object-space campus-meter BOX projection and macro breakup.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "brick",
+        "paver",
+        "masonry",
+        "packed_pbr",
+        "soldier_border"
+      ],
+      "uses_object_coords": true,
+      "packed_images": [
+        {
+          "name": "Tex_Mat_Brick_Purdue_SoldierBorder_Diffuse",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "sRGB",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_SoldierBorder_Rough",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        },
+        {
+          "name": "Tex_Mat_Brick_Purdue_SoldierBorder_Height",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorspace": "Non-Color",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "Mat_Limestone_Bedford_Dressed",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.68-0.82",
+      "provenance": "Procedural campus-meter PBR calibrated to Indiana Bedford limestone architectural coping (WALC, Hovde, Engineering Mall seatwalls).",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "limestone",
+        "bedford",
+        "dressed",
+        "coping"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Limestone_Bedford_SplitFace",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 0.6,
+      "roughness_range": "0.80-0.94",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue split-face Bedford limestone seatwalls & gateway piers.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "limestone",
+        "bedford",
+        "splitface",
+        "seatwall"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Granite_Plaza_Dark",
+      "category": "Concrete & Masonry Hardscape",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.56-0.74",
+      "provenance": "Procedural campus-meter PBR calibrated to Bell Tower Plaza concentric dark granite bands & bollards.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "concrete_masonry_hardscape",
+        "granite",
+        "plaza",
+        "stone",
+        "dark"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Turf_Midwest_Lush",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.82-0.93",
+      "provenance": "Procedural campus-meter PBR calibrated against Purdue Memorial Mall & Engineering Mall spring/summer lawn references (resolving foliage_evaluation.md brown-turf defect).",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "turf",
+        "grass",
+        "lawn",
+        "midwest",
+        "lush"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Turf_Athletic_Striped",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 4.572,
+      "roughness_range": "0.76-0.90",
+      "provenance": "Procedural campus-meter PBR calibrated to NCAA 5-yard (4.572 m) mowed athletic turf stripes.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "turf",
+        "athletic",
+        "striped",
+        "ross_ade"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Mulch_Hardwood_Dark",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.88-0.97",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue Arboretum shredded hardwood tree-ring mulch.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "mulch",
+        "bark",
+        "planting_bed"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Soil_Bioswale_Damp",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.68-0.92",
+      "provenance": "Procedural campus-meter PBR calibrated to WALC & Third Street sunken bioretention basins.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "soil",
+        "bioswale",
+        "rain_garden",
+        "damp"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Gravel_RiverStone_Bioswale",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.58-0.82",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue stormwater bioswale river cobble.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "gravel",
+        "river_stone",
+        "bioswale",
+        "cobble"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Water_Wabash_River",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.04-0.09",
+      "provenance": "Procedural campus-meter PBR calibrated to Wabash River West Lafayette turbidity & surface wave optics.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "water",
+        "river",
+        "wabash"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Riprap_Riverbank_Stone",
+      "category": "Turf, Soil & Water",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.80-0.94",
+      "provenance": "Procedural campus-meter PBR calibrated to INDOT Wabash River bank limestone riprap armor stone.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "turf_soil_water",
+        "riprap",
+        "riverbank",
+        "stone",
+        "boulder"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Metal_PurdueBlack_CastIron",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.34-0.44",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue campus exterior black cast-iron street furniture.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "metal",
+        "cast_iron",
+        "purdue_black",
+        "lamppost"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Metal_Galvanized_Pole",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.26-0.46",
+      "provenance": "Procedural campus-meter PBR calibrated to hot-dip galvanized municipal traffic & sign poles.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "metal",
+        "galvanized",
+        "steel",
+        "pole"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Metal_Weathering_Steel",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.66-0.88",
+      "provenance": "Procedural campus-meter PBR calibrated to architectural Corten A588 weathering steel.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "metal",
+        "corten",
+        "weathering_steel",
+        "rust"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Metal_Bronze_Plaque",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.26-0.42",
+      "provenance": "Procedural campus-meter PBR calibrated to Purdue campus commemorative plaques & statuary bronze.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "metal",
+        "bronze",
+        "plaque",
+        "statuary"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Wood_Teak_BenchSlat",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.56-0.74",
+      "provenance": "Procedural campus-meter PBR calibrated to exterior oiled architectural teak campus benches.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "wood",
+        "teak",
+        "bench",
+        "slat"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    },
+    {
+      "name": "Mat_Glass_BusShelter",
+      "category": "Metals & Fixture Finishes",
+      "coordinate_space": "Object (campus meters, 1 BU = 1.0 m)",
+      "meter_scale": 1.0,
+      "roughness_range": "0.04-0.06",
+      "provenance": "Procedural campus-meter PBR calibrated to 10 mm tempered architectural transit shelter glazing.",
+      "license": "CC0",
+      "asset_marked": true,
+      "asset_tags": [
+        "purdue",
+        "campus_site",
+        "meter_scaled",
+        "metals_fixture_finishes",
+        "glass",
+        "glazing",
+        "bus_shelter",
+        "transit"
+      ],
+      "uses_object_coords": true,
+      "packed_images": []
+    }
+  ]
+}

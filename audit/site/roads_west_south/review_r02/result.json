@@ -1,0 +1,57 @@
+{
+  "module_id": "roads_west_south",
+  "revision": "r02",
+  "asset_path": "modular/site/roads/roads_west_south.blend",
+  "asset_sha256": "08a40351b9fb559dc5a09e0906bd63add70d8cc6e8f139d0f01158b356b4b1ff",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T18:19:00Z",
+  "score": 9.6,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "All 162/162 assigned OSM ways, 61 owned major intersections, 2 stitched roundabouts, 32 raised medians, 0 building clipping across 533 campus buildings, and valid roads_west_south_curbs.json (515 curbs, 195 fillets, 32 islands, 2 roundabouts, 184 ADA ramps)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.3,
+      "max_score": 2.5,
+      "notes": "All r01 geometry issues resolved: seamlessly matched roundabout circulatory/throat asphalt, outward tangent curb return flares, curved concrete bullnose on red-brick splitter islands, flush grounded roundabout ADA landing pad (03, 08), clean 4-corner pinwheel signalized intersections (09), crisp green bike lanes and stop bars (02, 06), and flush +0.005 m crosswalk markings (07). Minor deductions (-0.2): tiny residual triangle seam on left edge of depressed ADA ramp cheek in 07 and slightly angular outer roundabout approach curb miter in 03."
+    },
+    "vegetation_turf_medians_and_islands": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Lush calibrated linked Midwest turf on all 32 raised medians and both mounded roundabout central islands."
+    },
+    "street_furniture_signage_and_props": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "All 701 props are strictly linked collection instances from //../libraries/campus_props_library.blend (0 raw meshes). All r01 floating-prop issues fully resolved: every mid-block LED pole, RRFB beacon, sign, hydrant, corner signal, and CityBus shelter now sits solidly on poured concrete foundation pedestals or grounded boarding pads (Z=-0.025..+0.150 m, confirmed in 03, 04, 07, 09), and co-located RRFB/STOP crowding in 07 is cleanly resolved."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Lean 69,065 static faces across 3 merged meshes, 0 local duplicate materials, clean Blender 5.3 reopen with forward-slash //../libraries/... links confirmed in read logs, and independent verify_site_module.py 7/7 PASS with 0 errors and 0 warnings (min_z_m=-0.025, max_z_m=0.48). Minor (-0.1) for slight polygon facet angle at outer roundabout curb flare."
+    },
+    "whole_module_photorealism_and_consistency": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Reads cohesively and realistically across top-down, eye-level corridor, roundabout, and close-up views with zero floating assets and authentic West Lafayette roadway styling."
+    }
+  },
+  "findings": [
+    "All 3 r01 blocking fixes verified in r02 renders (03, 04, 07, 08), independent SHA-256 check (08a40351...), and independent Blender 5.3 verify_site_module.py --module-type roads (7/7 PASS, 0 errors, 0 warnings). Exceeds >=9.5/10 Wave 1 bar."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "clean_intersection_and_roundabout_geometry": true,
+    "curbs_json_valid": true
+  },
+  "accepted": true
+}

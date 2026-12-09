@@ -1,0 +1,267 @@
+{
+  "building_id": "peirce_hall",
+  "building_name": "Peirce Hall",
+  "rank": 34,
+  "revision": "r02",
+  "asset_path": "modular/buildings/peirce_hall.blend",
+  "asset_sha256": "86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c",
+  "reviewer": "rev-w2-a (Independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:25:00Z",
+  "review_type": "primary",
+  "mode": "exterior_only",
+  "review_mode": "exterior_only",
+  "score": 9.5,
+  "exterior_score": 9.5,
+  "max_score": 10.0,
+  "interior_score": null,
+  "interior_status": "partial",
+  "exterior_accepted_10": false,
+  "rossen_9_5_exterior_bar_met": true,
+  "criteria": {
+    "windows_and_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.8,
+      "deducted": 0.2,
+      "citations": [
+        "audit/peirce_hall/second_pass/r02/comparisons/p1_orig_vs_p1_match.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/sc_sv_vs_sv_match.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/east_face_vs_ortho2013.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/winge_vs_2013_east.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/north_door_vs_ps_sign_wayback.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/south_vs_ortho4way.jpg",
+        "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg",
+        "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Coverage-limited (~30% of 128 modelled openings lack direct eye-level photo verification): North centre-west group (9 openings, x=-11.04..-7.96) remains unphotographed because independent inspection shows WB-BANNER-2010 and WB-BLDG1-2002 actually depict the West face looking South down University Street (yellow hydrant, 3+3+3 bays, Bay 3 panel) rather than the North face; additionally, ground rows on East (9), NE (6), NotchN (7), WingE (3), and WingW (2) remain obscured by shadows/hedges and are modelled by analogy.",
+          "evidence": "sources/wayback_2010_psych_banner_north_face.jpg, sources/wayback_2002_psych_building1_north_nw.jpg, review_r01/cmp_pssign_vs_render.jpg, r02/comparisons/east_face_vs_ortho2013.jpg",
+          "view": "r02/sp/r02_sp_sheet.jpg (north, east, south), r02/views/r02_views_sheet.jpg (cu_notch, cu_winge)"
+        },
+        {
+          "points": 0.05,
+          "reason": "NotchN 3-bay middle glazing and WingE 3-bay upper/middle glazing are confirmed only from 3-inch leaning orthophotos (ORTHO-2023 and ORTHO-2013) without eye-level confirmation of muntin/sill/ground-row details.",
+          "evidence": "r02/comparisons/winge_vs_2013_east.jpg, r02/comparisons/roof_oblique_vs_ortho2023.jpg",
+          "view": "r02/views/r02_views_sheet.jpg (cu_notch, cu_winge)"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.4,
+      "deducted": 0.1,
+      "citations": [
+        "audit/peirce_hall/second_pass/r02/comparisons/p1_orig_vs_p1_match.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/north_door_vs_ps_sign_wayback.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/south_vs_ortho4way.jpg",
+        "audit/peirce_hall/second_pass/r02/views/cu_north_door.jpg",
+        "audit/peirce_hall/second_pass/r02/views/r02_views_sheet.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "South shaft projection (ProjS/ProjW) cladding articulation is inferred solely from 3-inch/6-inch orthophotos without a ground-level photo, rendering as a plain featureless off-white block without panel joints or trim.",
+          "evidence": "r02/comparisons/south_vs_ortho4way.jpg, r02/comparisons/roof_oblique_vs_ortho2023.jpg",
+          "view": "r02/views/r02_views_sheet.jpg (sw_eye, roof_oblique, cu_low_zone)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Coverage-limited on unphotographed elevations (North centre-west, East/NE/Notch ground zones, WingW) and exact NW service door panel/louvre dimensions (PS-SIGN is heavily branch-occluded and WB-BANNER-2010 shows the West face, not North).",
+          "evidence": "review_r01/cmp_pssign_vs_render.jpg, sources/wayback_2010_psych_banner_north_face.jpg",
+          "view": "r02/views/cu_north_door.jpg, r02/sp/r02_sp_sheet.jpg (north)"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "citations": [
+        "audit/peirce_hall/second_pass/r02/comparisons/roof_ortho2018_2013_vs_sp_roof.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/roof_oblique_vs_ortho2023.jpg",
+        "audit/peirce_hall/second_pass/r02/comparisons/south_vs_ortho4way.jpg",
+        "audit/peirce_hall/second_pass/r02/fresh_open_r02.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Secondary rooftop equipment heights and details (middle NW curb unit, NE low hood and mast, exhaust pipe stands and vertical drop down MainS) are aerial estimates rather than directly measured heights.",
+          "evidence": "change_log.md Remaining uncertainties (r02), r02/comparisons/roof_ortho2018_2013_vs_sp_roof.jpg",
+          "view": "r02/sp/r02_sp_sheet.jpg (roof), r02/views/r02_views_sheet.jpg (roof_oblique)"
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.4,
+      "deducted": 0.1,
+      "citations": [
+        "audit/peirce_hall/second_pass/r02/comparisons/p1_orig_vs_p1_match.jpg",
+        "audit/peirce_hall/second_pass/r02/colour_check_p1_match.json",
+        "audit/peirce_hall/second_pass/r02/comparisons/roof_ortho2018_2013_vs_sp_roof.jpg",
+        "audit/peirce_hall/second_pass/r02/views/p1_match.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Brick wall average matches P1-ORIG target cleanly (168.1, 102.3, 88.0), but masonry units and limestone sills/coping remain slightly uniform compared to the subtle weathering and warm-grey stone variation in P1-ORIG.",
+          "evidence": "r02/comparisons/p1_orig_vs_p1_match.jpg, r02/colour_check_p1_match.json",
+          "view": "r02/views/p1_match.jpg, r02/views/r02_views_sheet.jpg (cu_west_upper)"
+        },
+        {
+          "points": 0.05,
+          "reason": "Roof membrane (now correctly darkened to warm mid-dark grey) and ProjS/ProjW off-white cladding render as flat uniform colours without the gravel/weathering mottling seen in ORTHO-2018/ORTHO-2013 or panel joint lines.",
+          "evidence": "r02/comparisons/roof_ortho2018_2013_vs_sp_roof.jpg, r02/comparisons/south_vs_ortho4way.jpg",
+          "view": "r02/sp/r02_sp_sheet.jpg (roof, south), r02/views/r02_views_sheet.jpg (roof_oblique)"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.95,
+      "deducted": 0.05,
+      "citations": [
+        "audit/peirce_hall/second_pass/r02/sp/r02_sp_sheet.jpg",
+        "audit/peirce_hall/second_pass/r02/views/r02_views_sheet.jpg",
+        "audit/peirce_hall/second_pass/r02/coplanar_r02.json",
+        "audit/peirce_hall/second_pass/review_r01/sheet_interior_presence.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Minor visual consistency limits: flat featureless beige ProjS/ProjW box contrasts sharply against surrounding detailed masonry in SW/South views, four closed white blinds on NotchN top row look uniform (hiding retained interior mural), and unverified North centre-west/East ground zones rely on analogy.",
+          "evidence": "r02/sp/r02_sp_sheet.jpg (south, southwest), r02/views/r02_views_sheet.jpg (cu_notch, sw_eye)",
+          "view": "r02/sp/r02_sp_sheet.jpg, r02/views/r02_views_sheet.jpg"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "references_inspected": [
+      "P1-ORIG 1200x799 (embedded in r02/comparisons/p1_orig_vs_p1_match.jpg)",
+      "PS-SIGN 2014 (embedded in review_r01/cmp_pssign_vs_render.jpg and r02/comparisons/north_door_vs_ps_sign_wayback.jpg)",
+      "SC-SV 2017 (embedded in review_r01/cmp_scsv_zoom_ne_corner.jpg and r02/comparisons/sc_sv_vs_sv_match.jpg)",
+      "audit/peirce_hall/second_pass/sources/wayback_2010_psych_banner_north_face.jpg (re-identified as West face looking South)",
+      "audit/peirce_hall/second_pass/sources/wayback_2002_psych_building1_north_nw.jpg (re-identified as West face looking South)",
+      "ORTHO-2013 3-in east lean (embedded in east_face_vs_ortho2013.jpg, winge_vs_2013_east.jpg, roof_ortho2018_2013_vs_sp_roof.jpg)",
+      "ORTHO-2018 6-in nadir (embedded in roof_ortho2018_2013_vs_sp_roof.jpg)",
+      "ORTHO-2023 3-in south lean (embedded in roof_oblique_vs_ortho2023.jpg, south_vs_ortho4way.jpg)",
+      "ORTHO-2005 6-in west lean (embedded in south_vs_ortho4way.jpg)"
+    ],
+    "metadata_checked": [
+      "audit/peirce_hall/second_pass/status.json",
+      "audit/peirce_hall/second_pass/HANDOFF.md",
+      "audit/peirce_hall/second_pass/change_log.md",
+      "audit/peirce_hall/second_pass/reference_index.json",
+      "research/second_pass/buildings/peirce_hall/second_pass_findings.md",
+      "audit/peirce_hall/second_pass/r02/fresh_open_r02.json",
+      "audit/peirce_hall/second_pass/r02/build_report.json",
+      "audit/peirce_hall/second_pass/r02/colour_check_p1_match.json",
+      "audit/peirce_hall/second_pass/r02/coplanar_r02.json",
+      "audit/peirce_hall/second_pass/review_r01/result.json"
+    ]
+  },
+  "reviewed_views": [
+    "audit/peirce_hall/second_pass/r02/sp/r02_sp_sheet.jpg",
+    "audit/peirce_hall/second_pass/r02/views/r02_views_sheet.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/p1_orig_vs_p1_match.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/sc_sv_vs_sv_match.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/north_door_vs_ps_sign_wayback.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/north_face_vs_wayback2010.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/east_face_vs_ortho2013.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/roof_ortho2018_2013_vs_sp_roof.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/roof_oblique_vs_ortho2023.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/south_vs_ortho4way.jpg",
+    "audit/peirce_hall/second_pass/r02/comparisons/winge_vs_2013_east.jpg",
+    "audit/peirce_hall/second_pass/r02/views/cu_north_door.jpg",
+    "audit/peirce_hall/second_pass/r02/views/p1_match.jpg",
+    "audit/peirce_hall/second_pass/review_r01/sheet_interior_presence.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Reference index / coverage (WB-BANNER-2010 & WB-BLDG1-2002)",
+      "priority": "medium",
+      "problem": "reference_index.json and second_pass_findings.md attribute WB-BANNER-2010 and WB-BLDG1-2002 to the North face west segment (claiming they prove the North centre-west group). Geometrically, both photos look South down the University Street sidewalk with Peirce Hall on the left, showing the WEST face (3+3+3 bays, Bay 3 special panel, yellow fire hydrant down the walk), NOT the North face.",
+      "required_correction": "Correct the face tags of WB-BANNER-2010 and WB-BLDG1-2002 in reference_index.json/second_pass_findings.md from North to West, and mark the North centre-west group as still lacking direct photo coverage."
+    },
+    {
+      "facade_or_feature": "South projection cladding (ProjS/ProjW) & roof membrane",
+      "priority": "low",
+      "problem": "ProjS/ProjW renders as a featureless uniform beige box and the roof membrane lacks gravel/weathering mottling seen in ORTHO-2018/ORTHO-2013.",
+      "required_correction": "Add subtle panel/joint articulation to ProjS/ProjW (verified if a ground photo becomes available) and subtle surface variation/weathering to the roof membrane and masonry/limestone."
+    },
+    {
+      "facade_or_feature": "Unphotographed ground rows & WingW",
+      "priority": "low",
+      "problem": "North centre-west group (9 bays), East/NE/NotchN/WingE ground rows (25 bays), and WingW (2 bays) remain modelled by analogy without ground-level photos.",
+      "required_correction": "Seek direct ground-level photographs of the North, East, and SE-notch sides to close remaining coverage deductions."
+    },
+    {
+      "facade_or_feature": "Interior (exterior-only mode)",
+      "priority": "high_for_campus_10_of_10",
+      "problem": "Retained first-pass interpretive interior (660 objects, 12 hidden outside envelope; unevidenced schematic layout) left unupgraded under Wave 2 exterior_only mode.",
+      "required_correction": "Complete an evidence-based interior upgrade (10/10 exterior + 10/10 interior) if full campus 10/10 acceptance is required."
+    }
+  ],
+  "uncertainties": [
+    "North centre-west 3-bay group (x -11.04..-7.96) has no valid exterior photograph (WB-BANNER-2010 and WB-BLDG1-2002 show the West face, not North).",
+    "Ground-level openings on East (9), NE (6), NotchN (7), and WingE (3), plus WingW (2), are obscured or unphotographed and modelled by analogy.",
+    "Exact NW service door panel/louvre proportions remain estimated (+/-0.1 m) from branch-obscured PS-SIGN.",
+    "ProjS/ProjW cladding material (precast/stucco vs ribbed panel) and secondary roof unit heights are inferred from orthophotos.",
+    "Independent review conducted from verified r02 renders, comparison sheets, and r02/fresh_open_r02.json for the exact saved SHA-256 (Linux Blender not installed in WSL)."
+  ],
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Saved asset modular/buildings/peirce_hall.blend SHA-256 86275803271da366792a4215e2e6912135b1f4c3dca27dad23408c276ea68d3c verified on disk, matching status.json, HANDOFF.md, change_log.md (r02 rebuild 2), and r02/fresh_open_r02.json."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "Substantial coverage via P1-ORIG (1200x799 West), PS-SIGN (NW/West), SC-SV & SC-N-FAR (NE/East), ORTHO-2013 3-in (East all 9 bays + WingE 3 bays), ORTHO-2023 3-in (MainS, ProjS, NotchN, WingS), ORTHO-2018 & ORTHO-2005 (roof & ProjW), LIDAR, and GIS-LIVE. Remaining unphotographed zones (including North centre-west after re-attributing WB-BANNER-2010/WB-BLDG1-2002 to West) are deducted (-0.25 total coverage across criteria)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "pass",
+      "evidence": "Both r01 gate-blocking discrepancies are resolved in r02: NE segment middle row now has 6 real tall glazed windows matching SC-SV (r02_sp_sheet.jpg north/northeast), and WingS is now a plain brick party wall abutting CL50 with all 9 invented openings removed (south_vs_ortho4way.jpg). Brick colour, NotchN/MainS/WingE bays, ProjS height/cladding, roof equipment, and roof membrane were also corrected."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Verified in r02/fresh_open_r02.json on exact SHA-256 (Blender 5.2.3 LTS, scene_present=true, collection_present=true, 687 objects, 686 meshes)."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Asset_peirce_hall with AssetRoot_peirce_hall at identity (r02/fresh_open_r02.json, r02/build_report.json)."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "linked_libraries=[], external_images=[], objects_without_material=[], scene render.filepath reset to '//' (r02/fresh_open_r02.json, r02/build_report.json)."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "Visible bounds x -19.755..19.69, y -12.75..12.77, z 0.0..12.84 m match GIS FID 506 outline and LiDAR heights cleanly, with 0 objects below grade (r02/fresh_open_r02.json, change_log.md)."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "Per project 10/10 policy (AGENT.md Dec 6-7, 2026), full campus 10/10 acceptance requires BOTH exterior = 10.0 and a verified complete 10.0 interior. Under Rossen's Wave 2 exterior_only mode (2026-12-07), r02 achieves 9.50/10 exterior with all exterior gates passing (meeting the older 9.5/10 exterior bar), but remains accepted: false for full 10/10 campus completion because exterior < 10.0 and interior is partial/unscored.",
+  "accepted": false,
+  "overall_accepted": false,
+  "interior": {
+    "scored": false,
+    "score": null,
+    "status": "partial",
+    "presence": "partial",
+    "accepted": null,
+    "summary": "Retained first-pass interpretive interior (660 kept objects across three reshaped floor plates at z 0.35/3.95/7.65 m, schematic corridor partitions, two stair cores, classroom/office furnishings, and third-floor mural moved +0.45 m north behind closed NotchN blinds; 12 objects outside second-pass envelope hidden with hide_render). Not an evidence-based room layout. No slabs, voids, or clipping visible through exterior glazing.",
+    "reviewed_views": [
+      "audit/peirce_hall/second_pass/review_r01/sheet_interior_presence.jpg",
+      "audit/peirce_hall/second_pass/r02/views/r02_views_sheet.jpg"
+    ]
+  },
+  "valid": true
+}

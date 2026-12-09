@@ -1,0 +1,117 @@
+{
+  "building_id": "massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "rank": "R143",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+  "collection_name": "Asset_massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "asset_sha256": "5513834689498e8e501d197aacffc04e12d434da1758d8c477c36c58911a6abe",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 914,
+    "bldg_abbr": "CRTN",
+    "address": "270 S Russell Street, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -484.472,
+        -389.545
+      ],
+      [
+        -690.808,
+        -653.338
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -437.008,
+      -672.073
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -436.659,
+      -673.043
+    ],
+    "gis_area_m2": 2660.6,
+    "gis_dominant_heading_deg": -0.5
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "master_link_kind": "direct_collection",
+    "placement_marker": null,
+    "library_filepath": "//modular\\buildings\\massing_creighton_hall_of_animal_sciences_crtn_a88d450.blend",
+    "collection_name": "Asset_massing_creighton_hall_of_animal_sciences_crtn_a88d450"
+  },
+  "before_world_xy_centroid_m": [
+    -436.816,
+    -672.053
+  ],
+  "after_world_xy_centroid_m": [
+    -436.816,
+    -672.053
+  ],
+  "before_world_bounds_m": [
+    [
+      -486.927,
+      -386.887
+    ],
+    [
+      -690.789,
+      -650.886
+    ],
+    [
+      0.0,
+      20.3
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -486.927,
+      -386.887
+    ],
+    [
+      -690.789,
+      -650.886
+    ],
+    [
+      0.0,
+      20.3
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -484.31,
+      -389.322
+    ],
+    [
+      -690.789,
+      -653.316
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 0.193,
+  "structural_wall_vs_gis_center_err_m": 0.193,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": 0.5,
+  "z_min_m": 0.0,
+  "z_max_m": 20.3,
+  "ground_elevation_notes": "Exterior brick/limestone shell, glazed 2-story atrium entrance, and site plinth/shrubs sit cleanly at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 7.59,
+    "nearest_road": "S Russell St W (7.59m clear of asphalt), east service drive >9m clear",
+    "nearest_neighbors": [
+      {
+        "id": "land_o_lakes_center_lolc",
+        "min_dist_m": 0.0,
+        "overlap": false,
+        "note": "Meets Land O Lakes Center (LOLC, FID 910) cleanly along shared south Animal Sciences Complex interface"
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_creighton_hall_of_animal_sciences_crtn_a88d450/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_creighton_hall_of_animal_sciences_crtn_a88d450/ground_elevation_check.png"
+  },
+  "notes": "LOCATION PROXY RESOLVED: Confirmed genuine 270 S Russell St site matching Purdue GIS FID 914 (CRTN) and Esri World Imagery cleanly (CRTN_Exterior_Shell X=[-484.31,-389.32] vs GIS [-484.47,-389.54]; Y=[-690.79,-653.32] vs GIS [-690.81,-653.34], err=0.19m). Zero master flags, zero road/building overlaps."
+}

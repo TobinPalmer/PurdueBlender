@@ -1,0 +1,25 @@
+{
+  "building_id": "massing_creighton_hall_of_animal_sciences_crtn_a88d450",
+  "name": "Hobart and Russell Creighton Hall of Animal Sciences (CRTN)",
+  "address": "270 S. Russell St., West Lafayette, IN 47907",
+  "architect": "BSA LifeStructures (in collaboration with Merrick & Company); General Contractor: Turner Construction Company (completed Dec 2017 / dedicated Mar 2018)",
+  "gis_fid": 914,
+  "center_xy": [-437.0085, -672.0729],
+  "center_latlon": [40.421347, -86.918853],
+  "theta_deg": -0.9459,
+  "verified_sources": [
+    {"file": "footprint_fid914.json", "type": "Purdue GIS FID 914 (50-pt closed ring)", "notes": "Exact 94.93 m x 37.47 m campus footprint in identity world space"},
+    {"file": "ndhm_heights_2018.json", "type": "Indiana 2018 3DEP 5-ft LiDAR NDHM (in2018_29951880_12_ndhm.tif)", "notes": "Main 3F roof 14.85 m, parapet 15.30 m, North 2F atrium 9.95/10.20 m, East stair tower 16.65 m, West stair wing 14.35 m, canopies 4.50-4.60 m, rooftop duct manifold 17.0 m, 4 Strobic stacks 20.3 m"},
+    {"file": "esri_z20_crtn.jpg", "type": "Esri World Imagery z20 Aerial", "notes": "Roof plan, central brushed-aluminum exhaust ductwork + 4 Strobic fans, North V-walkway plaza & lower North atrium roof"},
+    {"file": "esri_z20_crtn_fid914_overlay.jpg", "type": "Esri z20 + FID 914 Overlay", "notes": "Exact GIS polygon alignment verification"},
+    {"file": "official_01.jpg", "type": "Turner Construction Official Hero Photo (NW/North)", "notes": "2-story North Atrium cantilevered canopy, dimensional fascia lettering, 4 limestone-framed louvered bays + 2-story curtain wall, striped vertical side cheek"},
+    {"file": "official_03.jpg", "type": "Purdue Agriculture Official Hero Photo (NE/North)", "notes": "5 paired-window bays on NE brick wing, 3 horizontal limestone belt courses, 2-story glazed atrium corner"},
+    {"file": "sv_01_east_russell_main_entry.jpg", "type": "Google Street View (S. Russell St. East Entry)", "notes": "East 3-story louvered stairwell tower w/ visible switchback stair + East glazed entry vestibule & canopy"},
+    {"file": "sv_04_north_harrison_west_2022.jpg", "type": "Google Street View (NW Harrison & Ahlers)", "notes": "Full North elevation, 4 rooftop Strobic stacks, West stair tower & North atrium"},
+    {"file": "sv_06_nw_harrison_ahlers.jpg", "type": "Google Street View (NW Corner Close)", "notes": "Multi-tone vertical striped West cheek of North Atrium + NW 2-bay brick corner + West tower"},
+    {"file": "sv_07_west_ahlers_entry.jpg", "type": "Google Street View (West Ahlers Dr. Entry)", "notes": "West stair tower w/ visible open switchback stair, metal louvers, angled canopy, steps w/ stainless rails"},
+    {"file": "sv_08_sw_ahlers_south.jpg", "type": "Google Street View (SW Corner & South Facade)", "notes": "South brick paired windows w/ projecting brushed-silver aluminum sunshade eyebrows on L2 & L3 + SW outdoor patio + striped South tower cheek"},
+    {"file": "sv_09_se_russell_south.jpg", "type": "Google Street View (SE S. Russell St.)", "notes": "SE brick facade, East louvered stairwell tower & junction w/ Land O'Lakes Center to South"},
+    {"file": "sv_10_east_russell_close_north.jpg", "type": "Google Street View (East North Half)", "notes": "East 3-window brick bay north of East entry canopy & North lawn"}
+  ]
+}

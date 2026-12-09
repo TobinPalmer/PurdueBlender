@@ -1,0 +1,102 @@
+[
+  {
+    "pano_id": "6IIrvSE9UTPGCvQXpjUgTg",
+    "lat": 40.42857530719006,
+    "lon": -86.92166727313999,
+    "date": "2026-04",
+    "file": "sv_01_east_atrium_hero.jpg",
+    "heading_deg": 275.5,
+    "pitch_deg": 10,
+    "fov_deg": 76
+  },
+  {
+    "pano_id": "rEX4ooQra6Pqx-c4jWZGZQ",
+    "lat": 40.42826767207,
+    "lon": -86.92167637087329,
+    "date": "2026-04",
+    "file": "sv_02_east_se_fitness.jpg",
+    "heading_deg": 279.0,
+    "pitch_deg": 10,
+    "fov_deg": 76
+  },
+  {
+    "pano_id": "Li3aAT2ypxzFoMVidJ65rw",
+    "lat": 40.429053861450974,
+    "lon": -86.92165137121546,
+    "date": "2026-04",
+    "file": "sv_03_ne_brick_gym.jpg",
+    "heading_deg": 267.9,
+    "pitch_deg": 8,
+    "fov_deg": 76
+  },
+  {
+    "pano_id": "07ymJnp9Y7LlWE0EhvxdLQ",
+    "lat": 40.427477998431414,
+    "lon": -86.9219128348857,
+    "date": "2026-04",
+    "file": "sv_04_se_corner_3rd_jisch.jpg",
+    "heading_deg": 325.8,
+    "pitch_deg": 8,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "7D6E3tkMPu9ScQrhtPgG4w",
+    "lat": 40.42734412715572,
+    "lon": -86.92235877243108,
+    "date": "2026-04",
+    "file": "sv_05_south_3rd_center.jpg",
+    "heading_deg": 357.9,
+    "pitch_deg": 8,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "vIgGdwdCmt9fscle50UmbA",
+    "lat": 40.42735447485177,
+    "lon": -86.92286280762478,
+    "date": "2026-04",
+    "file": "sv_06_sw_3rd_aquatic.jpg",
+    "heading_deg": 22.6,
+    "pitch_deg": 8,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "TdL92OGnlFSS8CxGuVLKDA",
+    "lat": 40.42877957146953,
+    "lon": -86.92325912099608,
+    "date": "2023-07",
+    "file": "sv_07_west_roundabout_s.jpg",
+    "heading_deg": 97.6,
+    "pitch_deg": 10,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "x15Vi8emHc-FERjw6Qt_Bw",
+    "lat": 40.42901929017373,
+    "lon": -86.92330147373706,
+    "date": "2023-07",
+    "file": "sv_08_west_roundabout_n.jpg",
+    "heading_deg": 108.1,
+    "pitch_deg": 10,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "ZM4FaFX1_lYX2xW-Iv9u-w",
+    "lat": 40.429365949909226,
+    "lon": -86.92306555167757,
+    "date": "2017-07",
+    "file": "sv_09_nw_north_lot.jpg",
+    "heading_deg": 117.7,
+    "pitch_deg": 8,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "8hE4DJDph_tDFASvglngvQ",
+    "lat": 40.42942553109078,
+    "lon": -86.92164089734885,
+    "date": "2026-04",
+    "file": "sv_10_north_jischke_ne.jpg",
+    "heading_deg": 241.3,
+    "pitch_deg": 8,
+    "fov_deg": 78
+  }
+]

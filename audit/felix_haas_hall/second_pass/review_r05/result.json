@@ -1,0 +1,275 @@
+{
+  "building_id": "felix_haas_hall",
+  "revision": "front_r05",
+  "asset_path": "modular/buildings/felix_haas_hall.blend",
+  "asset_sha256": "0acacaa642066f5c426dff246ceec1d3c1f69902d77048ce769946dfca7bd8de",
+  "reviewer": "rev-w1-d (independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:26:00Z",
+  "mode": "exterior_only",
+  "score": 8.35,
+  "exterior_score": 8.35,
+  "interior_score": null,
+  "interior_status": {
+    "level": "none",
+    "summary": "Exterior-only second pass (front_r05). Pre-rebuild schematic interior (HAAS_PreRebuild_SchematicInterior_Archive, 589 objects) is archived and hidden in both viewport and render; no active or upgraded interior exists.",
+    "evidence": [
+      "audit/felix_haas_hall/second_pass/front_r05/reopen_validation.json",
+      "audit/felix_haas_hall/second_pass/front_r05/README.md"
+    ]
+  },
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "name": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.6,
+      "citations": [
+        "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+        "audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+        "audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+        "audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+        "audit/felix_haas_hall/second_pass/sources/color_southwest_apr2026.png",
+        "audit/felix_haas_hall/second_pass/sources/streetview_north_aug2019.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/west.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/north.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/south.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Unobstructed photographic opening schedules remain unavailable for South, pavilion returns, and tree-occluded portions of North and East wings; mirrored assumptions cannot earn full supported credit.",
+          "evidence": "audit/felix_haas_hall/second_pass/front_r05/README.md; audit/felix_haas_hall/second_pass/sources/color_southwest_apr2026.png; audit/felix_haas_hall/second_pass/sources/streetview_north_aug2019.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/south.png; audit/felix_haas_hall/second_pass/front_r05/renders/north.png; audit/felix_haas_hall/second_pass/front_r05/renders/east.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "East pavilion flanking segmental windows and upper three-light groups read slightly broader/squatter than the taller vertical proportions in the front photographs; West upper paired windows similarly read slightly too wide horizontally.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png; audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+        },
+        {
+          "points": 0.05,
+          "reason": "East pavilion basement windows are modeled as shallow horizontal strips instead of taller recessed stone-framed basement openings.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "name": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 1.95,
+      "citations": [
+        "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+        "audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+        "audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.2,
+          "reason": "Front red-brick fields above the two flanking segmental arches fill too tall a rectangular band up to the stringcourse; photographs show narrow red-brick eyebrow fields hugging the arches with wider pale limestone above and beside them.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png; audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "Central portal frieze ('MEMORIAL GYMNASIUM'), flanking arch console brackets, upper pier relief tablets, and basement window keystones remain blank/simplified rectangular proxies.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png; audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Eave brackets/rafter tails are sparse thin sticks under a shallow eave rather than deep dark-wood paired brackets, and upper window stone surrounds remain isolated frames instead of the continuous stepped linked stone cornice/window-head molding.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png; audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Front stair has narrow steep cheeks and closely spaced twin black rails instead of wide stepped cheek piers with a single offset center-left handrail, and the entry door lacks the deep barrel-vaulted stone vestibule recess.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png; audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png"
+        }
+      ]
+    },
+    "proportions_wings_roof": {
+      "name": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.75,
+      "citations": [
+        "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+        "audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+        "audit/felix_haas_hall/second_pass/front_r05/reopen_validation.json",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/west.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/east.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/roof.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/southeast.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Roof eave overhang is noticeably shallower than the real deep overhanging Prairie/Italianate soffit and the hip roof pitch reads slightly low compared to the elevated 2016 west photo.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png; audit/felix_haas_hall/second_pass/front_r05/renders/west.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "West rear entrance ramp/retaining wall enclosure is simplified to two small cheek stubs, and the east pavilion reads slightly wide relative to its height.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png; audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png; audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png"
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "name": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.25,
+      "citations": [
+        "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+        "audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+        "audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/roof.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Limestone reads too bright chalk-white instead of warm buff/oatmeal Indiana limestone, brick leans slightly orange-terracotta vs deep muted red-brown, and roof.png shows visible texture stretching difference between E/W main slopes and N/S hip ends.",
+          "evidence": "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png; audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png; audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png; audit/felix_haas_hall/second_pass/front_r05/renders/roof.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Glazing reads as opaque flat grey-green surfaces with no interior depth visible (pre-rebuild schematic interior is hidden in render).",
+          "evidence": "audit/felix_haas_hall/second_pass/front_r05/reopen_validation.json",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png; audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "name": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.8,
+      "citations": [
+        "audit/felix_haas_hall/second_pass/front_r05/renders/east.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/west.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/north.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/south.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/southeast.png",
+        "audit/felix_haas_hall/second_pass/front_r05/renders/northwest.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "South, North, and pavilion-return elevations retain unverified mirrored bays due to tree occlusion in available street views.",
+          "evidence": "audit/felix_haas_hall/second_pass/front_r05/README.md",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/south.png; audit/felix_haas_hall/second_pass/front_r05/renders/north.png"
+        },
+        {
+          "points": 0.05,
+          "reason": "Studio renders omit a ground reference plane, leaving base grade transitions at entry stairs uncontextualized.",
+          "evidence": "audit/felix_haas_hall/second_pass/front_r05/render_settings.json",
+          "view": "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png; audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png"
+        }
+      ]
+    }
+  },
+  "interior": {
+    "scored": false,
+    "score": null,
+    "max_score": 10,
+    "note": "Exterior-only second pass (front_r05). Pre-rebuild schematic interior (589 objects in HAAS_PreRebuild_SchematicInterior_Archive) is hidden in viewport and render; full exterior+interior 10/10 acceptance requires a complete verified interior.",
+    "accepted": false
+  },
+  "evidence": [
+    "audit/felix_haas_hall/second_pass/front_r05/README.md",
+    "audit/felix_haas_hall/second_pass/front_r05/reopen_validation.json",
+    "audit/felix_haas_hall/second_pass/review_r04/evaluation.json",
+    "audit/felix_haas_hall/second_pass/sources/user_front_detail_2026-10-28.png",
+    "audit/felix_haas_hall/second_pass/sources/purdue_events_front.jpg",
+    "audit/felix_haas_hall/second_pass/sources/color_west_entry_apr2026.png",
+    "audit/felix_haas_hall/second_pass/sources/maps_side_jay_discovery_2016.png",
+    "audit/felix_haas_hall/second_pass/sources/maps_front_mike_a_2016.png",
+    "audit/felix_haas_hall/second_pass/sources/color_southwest_apr2026.png",
+    "audit/felix_haas_hall/second_pass/sources/streetview_north_aug2019.png"
+  ],
+  "reviewed_views": [
+    "audit/felix_haas_hall/second_pass/front_r05/renders/front_detail.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/front_eye.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/east.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/west.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/north.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/south.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/roof.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/rear_entry.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/southeast.png",
+    "audit/felix_haas_hall/second_pass/front_r05/renders/northwest.png"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "East pavilion brick spandrels, frieze/relief ornament, and stairs",
+      "problem": "Brick fields above flanking arches fill too tall a rectangle up to the stringcourse; central 'MEMORIAL GYMNASIUM' frieze, arch brackets, upper pier reliefs, and basement keystones remain blank/missing; front stair has narrow cheeks and twin rails instead of wide stepped cheeks and a single offset rail.",
+      "required_correction": "Trim arch brick spandrels to narrow eyebrow bands surrounded by limestone, carve/detail frieze/consoles/pier reliefs/basement keystones, deepen entry vestibule recess, and widen front stair cheeks with a single offset handrail.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Roof eave overhang, brackets, and linked window-head molding",
+      "problem": "Roof overhang is shallower than the real deep dark-wood soffit with paired brackets; upper window stone frames are disconnected rather than linked by the continuous stepped stone molding; roof.png shows texture stretching differences across slopes.",
+      "required_correction": "Deepen roof eave overhang with paired rafter brackets, link upper window-head stone moldings continuously, and unify tile scale/UV mapping across all four roof slopes.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Limestone/brick palette and window aspect ratios",
+      "problem": "Limestone reads chalk-white instead of warm buff Indiana limestone; east flanking arches and upper windows read slightly broad/squat; basement east windows are shallow strips.",
+      "required_correction": "Warm limestone albedo to buff/oatmeal tones, deepen brick slightly, and refine east/west window aspect ratios.",
+      "priority": "medium"
+    },
+    {
+      "facade_or_feature": "Unverified South/North facades & absent active interior",
+      "problem": "South, North, and pavilion-return bays remain partly unverified due to foliage occlusion; pre-rebuild interior is archived hidden (no active interior).",
+      "required_correction": "Obtain leaf-off photo coverage of South/North/East-wing bays and build/verify a complete interior before claiming 10/10 acceptance.",
+      "priority": "medium"
+    }
+  ],
+  "uncertainties": [
+    "South elevation, pavilion returns, and tree-covered portions of North and East wing elevations lack unobstructed current photographs.",
+    "Exact carved lettering/relief geometry on the central portal frieze and upper pier panels is resolution-limited in the available front photographs."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/felix_haas_hall.blend (SHA-256 0acacaa642066f5c426dff246ceec1d3c1f69902d77048ce769946dfca7bd8de) matches Felix Haas Hall (former Memorial Gymnasium, Purdue GIS FID 233)."
+    },
+    "reference_coverage": {
+      "result": "fail",
+      "evidence": "East pavilion and West facade have strong photo coverage, but South, pavilion returns, and parts of North/East wings lack unobstructed photo coverage (documented in front_r05/README.md)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Over-tall front arch brick spandrels, uncarved frieze/pier reliefs, shallow eaves, front stair cheek/rail mismatch, chalk-white limestone tone, and hidden/unbuilt interior remain unresolved."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "audit/felix_haas_hall/second_pass/front_r05/reopen_validation.json confirms clean reopen of exact SHA 0acacaa6... (1598 objects, bad_meshes=[], live_modifiers=[])."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "reopen_validation.json confirms collection Asset_felix_haas_hall."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "reopen_validation.json confirms external_libraries=[], unpacked_external_images=[]."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "reopen_validation.json wall extents (X -26.22..12.98, Y -25.98..26.76, Z 0..11.55) preserve the official GIS FID 233 footprint and fixed manifest origin."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

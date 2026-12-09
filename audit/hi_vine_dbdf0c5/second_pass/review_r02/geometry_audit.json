@@ -1,0 +1,109 @@
+{
+  "building_id": "massing_hi_vine_dbdf0c5",
+  "asset_path": "modular/buildings/massing_hi_vine_dbdf0c5.blend",
+  "asset_sha256": "84ff6042b52524340f9bfab37d6c704c9f7f0be49db07e453119cc23b3b0949b",
+  "scene": "Building_massing_hi_vine_dbdf0c5",
+  "expected_scene": "Building_massing_hi_vine_dbdf0c5",
+  "collection": "Asset_massing_hi_vine_dbdf0c5",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 245,
+  "mesh_objects": 15,
+  "mesh_names": [
+    "HV_Ext_ACM_Towers_Canopies",
+    "HV_Ext_Int_Glazing",
+    "HV_Ext_Int_Signage_Art",
+    "HV_Ext_Int_Windows_Doors_Railings",
+    "HV_Ext_Masonry_Walls",
+    "HV_Ext_Parking_Concrete_Balconies",
+    "HV_Ext_Patio_Planters_Shrubs",
+    "HV_Ext_Roofs_HVAC",
+    "HV_Int_Apartments_SkyLounge",
+    "HV_Int_Bathrooms",
+    "HV_Int_Floors_Slabs",
+    "HV_Int_Luminaires",
+    "HV_Int_Partitions_Ceilings",
+    "HV_Int_Retail_Lobby",
+    "HV_Int_Stairwells"
+  ],
+  "light_objects": 229,
+  "total_vertices": 239424,
+  "total_polygons": 166706,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "HV_Art_Campus_Tex",
+    "HV_Menu_Everbowl_Tex",
+    "HV_Menu_HotBox_Tex",
+    "HV_Menu_Java_Tex",
+    "HV_Rug_Modern_Tex",
+    "HV_Sign_302_Tex",
+    "HV_Sign_AJs_Tex",
+    "HV_Sign_Bottle_Tex",
+    "HV_Sign_Everbowl_Tex",
+    "HV_Sign_HiVine_ACM_Tex",
+    "HV_Sign_HiVine_Red_Tex",
+    "HV_Sign_HotBox_Tex",
+    "HV_Sign_JavaHouse_Tex",
+    "HV_Sign_Weida_Tex"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    481.4929,
+    -172.14,
+    0.0
+  ],
+  "bounds_max": [
+    525.165,
+    -89.68,
+    19.7
+  ],
+  "size_m": [
+    43.6721,
+    82.46,
+    19.7
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.005,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "diff_mat_samples": [],
+  "same_mat_overlap_count": 0,
+  "same_mat_overlap_pairs": {},
+  "same_mat_samples": [],
+  "glazing_panes_checked": 532,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "HV_Glass_Clear": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "HV_Glass_Shower": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}

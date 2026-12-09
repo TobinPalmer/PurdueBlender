@@ -1,0 +1,43 @@
+{
+  "asset_id": "horticulture_building",
+  "blend_path": "modular/buildings/horticulture_building.blend",
+  "sha256": "7cfd3e49825d510f55807abc6bb0d77e89fa91e214f994a8b1163dd16d9e714b",
+  "revision": "r02",
+  "exterior_renders": [
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_north_portal.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\ext_p01_north_portal_close.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_nw_ag_mall.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_ne_ag_mall.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\north.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_west_hort_dr.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\ext_p02_west_arched_portal.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_sw_oblique.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\ext_p03_south_annex_egress.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_east_marsteller.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\matched_se_garden.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\south_courtyard.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\west.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\east.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders\\roof_aerial.png"
+  ],
+  "interior_renders": [
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_north_lobby.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_conservatory.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_hort117_lecture.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_plant_science_lab.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_west_stairwell.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L1_restroom.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L2_la_drafting_studio.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L2_hla_main_office.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L2_seminar_222.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L2_east_stairwell_arched.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L3_herbarium_library.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L3_nw_herbarium_stacks.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L3_genetics_lab.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L3_east_stair_and_lab.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\int_L2_east_restroom.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\plan_L1_cutaway.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\plan_L2_cutaway.png",
+    "audit/horticulture_building/second_pass/revision_r02\\renders_interior\\plan_L3_cutaway.png"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "asset_id": "massing_harrison_street_parking_garage_823c7d2",
+  "rank": 147,
+  "official_name": "Harrison Street Parking Garage (PGH)",
+  "address": "719 Clinic Drive, West Lafayette, IN 47907",
+  "built": "2014 (WGI structural/functional design; F.A. Wilhelm Construction; 6 levels incl. 1 below grade; ~855 spaces; 285,500 sq ft)",
+  "manifest_contract": {
+    "asset_file": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+    "scene": "Building_massing_harrison_street_parking_garage_823c7d2",
+    "collection": "Asset_massing_harrison_street_parking_garage_823c7d2",
+    "root_empty": "AssetRoot_massing_harrison_street_parking_garage_823c7d2",
+    "placement_transform": "identity; object coordinates retained in campus world space"
+  },
+  "gis_feature": {
+    "service": "Purdue Campus GIS Layer 0",
+    "fid": 892,
+    "bldg_abbr": "PGH",
+    "vertices": 70,
+    "area_m2": 4523.33,
+    "world_bounds_xy_m": [[-361.5203, -303.2453], [-747.1449, -662.7343]],
+    "center_xy_m": [-332.3828, -704.9396],
+    "principal_angle_deg": -0.945
+  },
+  "lidar_2018_dsm_heights_m": {
+    "source_tile": "in2018_29951880_12_dsm.tif (EPSG:2966, 5-ft 3DEP)",
+    "reference_grade_navd88_m": 188.720,
+    "open_roof_deck_l5": 13.43,
+    "center_ramp_south_to_north": [13.43, 10.17],
+    "main_limestone_parapet": 14.78,
+    "west_mid_entry_crest": 15.50,
+    "se_corner_crown": 15.50,
+    "ne_corner_crown": 15.55,
+    "sw_stair_tower_crown": 17.30,
+    "nw_chamfer_tower_crown": 18.05,
+    "east_lyles_elevator_crown": 18.35
+  },
+  "sources": [
+    {"file": "purdue_gis_fid892_pgh.json", "type": "gis_footprint"},
+    {"file": "ndhm_heights_pgh.json", "type": "lidar_dsm"},
+    {"file": "esri_z19_pgh.jpg", "type": "orthophoto"},
+    {"file": "esri_z19_gis_overlay_pgh.jpg", "type": "gis_overlay"},
+    {"file": "sv_01_south_harrison_center.jpg", "type": "street_view"},
+    {"file": "sv_02_sw_corner_harrison_clinic.jpg", "type": "street_view"},
+    {"file": "sv_03_se_corner_harrison_lyles.jpg", "type": "street_view"},
+    {"file": "sv_04_west_clinic_south.jpg", "type": "street_view"},
+    {"file": "sv_05_west_clinic_entry_mid.jpg", "type": "street_view"},
+    {"file": "sv_06_nw_clinic_chamfer_tower.jpg", "type": "street_view"},
+    {"file": "sv_07_north_clinic_center.jpg", "type": "street_view"},
+    {"file": "sv_08_ne_clinic_east_drive.jpg", "type": "street_view"},
+    {"file": "sv_09_nw_chamfer_tower_wide.jpg", "type": "street_view"},
+    {"file": "sv_10_ne_far_overview.jpg", "type": "street_view"}
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "building_id": "stanley_coulter_hall",
+  "rank": "R9",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/stanley_coulter_hall.blend",
+  "collection_name": "Asset_stanley_coulter_hall",
+  "asset_sha256": "87c2c7305191e0849fa391ba1d5048160960d8d97f0589566a4d901ec3a34541",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 56,
+    "bldg_abbr": "SC",
+    "address": "640 Oval Drive, West Lafayette, IN 47907",
+    "cached_footprint": "research/second_pass/buildings/stanley_coulter_hall/sources/purdue_footprint.json",
+    "aerial_reference": "research/second_pass/buildings/stanley_coulter_hall/sources/aerial_world_imagery.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -85.668,
+        -29.333
+      ],
+      [
+        -124.009,
+        -69.81
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -57.501,
+      -96.909
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -57.596,
+      -96.648
+    ],
+    "gis_area_m2": 2836.7,
+    "gis_dominant_heading_deg": 0.891
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_stanley_coulter_hall",
+    "master_location_xyz_m": [
+      -57.556896,
+      -99.147934,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -57.556895,
+      -99.147936
+    ],
+    "master_vs_manifest_delta_m": 2e-06,
+    "library_filepath": "//modular\\buildings\\stanley_coulter_hall.blend",
+    "instance_collection": "Asset_stanley_coulter_hall",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -57.496,
+    -96.927
+  ],
+  "after_world_xy_centroid_m": [
+    -57.496,
+    -96.927
+  ],
+  "before_world_bounds_m": [
+    [
+      -86.735,
+      -28.266
+    ],
+    [
+      -125.044,
+      -67.613
+    ],
+    [
+      -0.2,
+      16.25
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -86.735,
+      -28.266
+    ],
+    [
+      -125.044,
+      -67.613
+    ],
+    [
+      -0.2,
+      16.25
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -85.734,
+      -29.258
+    ],
+    [
+      -124.043,
+      -69.81
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.019,
+  "model_heading_deg": 0.89,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.2,
+  "z_max_m": 16.25,
+  "ground_elevation_notes": "Intentional below-grade foundation skirt (SC_Foundation_Limestone_Plinth Z_min=-0.20m, SC_South_Main_Portico/SC_North_Service_Enclosure/SC_Exterior_Limestone_Trim Z_min=-0.18m, SC_Interior_Basement_Level Z_min=-0.15m) with finished ground floor & exterior grade contact cleanly at Z=0.00m (confirmed visually in ground_elevation_check.png).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 5.96,
+    "nearest_road": "Service drive / Oval Drive (Purdue_Road_Asphalt_Surface: 8.76m from main walls, 5.96m from SC_North_Service_Enclosure)",
+    "nearest_neighbors": [
+      {
+        "id": "class_of_1950",
+        "min_dist_m": 9.02,
+        "overlap": false
+      },
+      {
+        "id": "peirce_hall",
+        "min_dist_m": 9.71,
+        "overlap": false
+      },
+      {
+        "id": "psychological_sciences",
+        "min_dist_m": 16.17,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -57.556895,
+    -99.147936
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/stanley_coulter_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/stanley_coulter_hall/ground_elevation_check.png"
+  },
+  "notes": "12-vertex foundation ring (SC_Foundation_Limestone_Plinth) matches Purdue GIS FID 56 (+0.89 deg CCW) to 0.00m delta on all 4 cardinal sides; GIS vertex mean distance 0.05m (max 0.09m). SC_North_Service_Enclosure extends +2.20m north (clearing service drive by 5.96m) and roof eaves overhang +-1.07m at Z=10.45-16.25m. Zero overlap with Class of 1950, Peirce Hall, or Psychological Sciences."
+}

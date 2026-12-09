@@ -1,0 +1,42 @@
+{
+  "building_id": "massing_wiley_dining_court_wdct_8a6c669",
+  "rank": 119,
+  "verifier": "verifier-1",
+  "asset_sha256": "3ab4b2be366b84f0f52e73bb1903ea7629492813414e595314c350eecee5c44f",
+  "passed": true,
+  "xy_error_m": 0.017,
+  "rotation_err_deg": 0.027,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 649/413 (WDCT, 498 N Martin Jischke Dr) & Esri aerial; Z=2m wall center err 0.017m (99.1% <=0.30m), rot +0.03 deg, clean Z_min=0.000m flush (note stale manifest.json z_min=0.10), zero road overlap (east service stub clear; master_snapshot 13.46 m2 was SE recess convex-hull artifact), neighbors >12.7m. Placement (-597.574, 124.804) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_wiley_dining_court_wdct_8a6c669",
+    "mesh_object_count": 28,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -597.573975,
+      124.804001,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 2.5e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -638.244,
+        -556.434
+      ],
+      [
+        102.554,
+        149.254
+      ],
+      [
+        0.0,
+        10.81
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.1,
+    "road_clearance_min_m": 0.33,
+    "manifest_metadata_note": "Refresh stale manifest.json z_min=0.10 -> 0.0.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; curved west dining hall and SE service bay align cleanly to GIS/aerial and ground flush at Z=0.0."
+  }
+}

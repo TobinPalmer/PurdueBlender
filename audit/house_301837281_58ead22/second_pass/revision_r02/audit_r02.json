@@ -1,0 +1,61 @@
+{
+  "asset": "modular/buildings/massing_house_301837281_58ead22.blend",
+  "sha256": "396beeb6b8e1058e902f65de187c4d242997a72d4f3d37133d2c57f36d468c4e",
+  "scene": "Building_massing_house_301837281_58ead22",
+  "collection": "Asset_massing_house_301837281_58ead22",
+  "root": "AssetRoot_massing_house_301837281_58ead22",
+  "root_loc": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 840,
+  "mesh_count": 762,
+  "light_count": 77,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "cameras": [],
+  "fonts": [],
+  "materials": 61,
+  "packed_images": 8,
+  "unpacked_images": [],
+  "external_libs": [],
+  "verts": 82792,
+  "faces": 73112,
+  "world_bounds_m": [
+    [
+      -447.9893,
+      -415.7329
+    ],
+    [
+      380.786,
+      425.7222
+    ],
+    [
+      -3.27,
+      12.42
+    ]
+  ],
+  "sat_diff_mat_count": 0,
+  "sat_same_mat_count": 1,
+  "sat_diff_mat_sample": [],
+  "sat_same_mat_sample": [
+    {
+      "obj_a": "FIJI_Site_Shrubs_foliage",
+      "mat_a": "FIJI_Shrub_Foliage",
+      "obj_b": "FIJI_Site_Shrubs_foliage",
+      "mat_b": "FIJI_Shrub_Foliage",
+      "dist_mm": 0.48,
+      "area_m2": 0.0045,
+      "normal": [
+        -0.567,
+        -0.36,
+        0.741
+      ],
+      "plane_d": 2.778
+    }
+  ],
+  "glazing_total_panes": 344,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": []
+}

@@ -1,0 +1,45 @@
+{
+  "asset_path": "modular/buildings/massing_young_hall_yong_cae1b95.blend",
+  "asset_sha256": "0b396b0dd143f1dd9617aef08a8ecbd52508a7b10762b3fe2284d84368036034",
+  "scene_name": "Building_massing_young_hall_yong_cae1b95",
+  "collection_found": true,
+  "objects_in_collection": 113,
+  "mesh_count": 17,
+  "light_count": 95,
+  "empty_count": 1,
+  "camera_count": 0,
+  "objects_outside_collection": 0,
+  "total_verts": 384278,
+  "total_faces": 285017,
+  "bounds_local_m": {
+    "x": [
+      -19.28,
+      13.44
+    ],
+    "y": [
+      -61.08,
+      61.08
+    ],
+    "z": [
+      0.0,
+      34.7
+    ]
+  },
+  "packed_images": [
+    "YONG_CampusArt_Tex.png",
+    "YONG_Directory_Tex.png",
+    "YONG_ExtSign_Tex.png",
+    "YONG_LobbySign_Tex.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "bad_lights": [],
+  "sat_diff_material_total": 0,
+  "sat_same_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "glass_panes_checked": 961,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": []
+}

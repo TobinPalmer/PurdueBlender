@@ -1,0 +1,131 @@
+{
+  "building_id": "hansen_life_sciences",
+  "rank": 65,
+  "name": "Arthur G. Hansen Life Sciences Research Building (HANS)",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/hansen_life_sciences.blend",
+  "collection_name": "Asset_hansen_life_sciences",
+  "asset_sha256": "9ecf27859a148883f99d179d4cddd645514f2bcda608a1416dd5214a790864f7",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 547,
+    "bldg_abbr": "HANS",
+    "building_name": "Arthur G. Hansen Life Sciences Research Building",
+    "address": "201 S University Street",
+    "gis_bbox_world_xy_m": [
+      [
+        -310.8018,
+        -251.0228
+      ],
+      [
+        -590.8211,
+        -544.7726
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -280.9123,
+      -567.7968
+    ],
+    "gis_heading_deg": 0.65
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_hansen_life_sciences",
+    "library_filepath": "//modular\\buildings\\hansen_life_sciences.blend",
+    "location_m": [
+      -288.0,
+      -570.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -280.919,
+    -567.797
+  ],
+  "after_world_xy_centroid_m": [
+    -280.919,
+    -567.797
+  ],
+  "before_world_bounds_m": [
+    [
+      -312.7628,
+      -250.3298
+    ],
+    [
+      -590.8628,
+      -544.7433
+    ],
+    [
+      -4.262,
+      23.308
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -312.7628,
+      -250.3298
+    ],
+    [
+      -590.8628,
+      -544.7433
+    ],
+    [
+      -4.262,
+      23.308
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -310.815,
+      -251.023
+    ],
+    [
+      -590.821,
+      -544.773
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.007,
+  "model_heading_deg": 0.53,
+  "rotation_err_deg": -0.119,
+  "z_min_m": -4.262,
+  "z_max_m": 23.308,
+  "ground_elevation_notes": "Ground-floor glass colonnade, bronze vertical towers (Z_min=0.000m, 170 base vertices at Z=0.00m), entrance plaza (-0.02m pad), and SW loading dock meet Z = 0.000 m flush. Intentional full below-grade basement vivarium/lab floor (HANS_Ext_Masonry_Shell, HANS_Int_Slabs_Stairs, Partitions, Labs) extends cleanly underground to Z = -4.262 m.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 1.34,
+    "min_curb_dist_m": 1.86,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "biochemistry_building": 6.13,
+      "massing_purdue_drug_discovery_facility_fc72a4a": 6.78,
+      "agricultural_and_biological_engineering_abe": 14.64,
+      "massing_lilly_hall_e7fc13e": 26.7
+    },
+    "neighbor_overlap": false,
+    "notes": "Clean clearance to SW service drive asphalt (1.34m) / curb (1.86m) and all neighboring buildings (>=6.13m). Local offset compensates Placement_hansen_life_sciences=(-288.0, -570.0, 0.0) so HANS_Ext_Masonry_Shell lands directly on Purdue GIS FID 547."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -288.0,
+    -570.0
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/hansen_life_sciences/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/hansen_life_sciences/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/hansen_life_sciences/ground_elevation_check.png"
+  },
+  "notes": "HANS_Ext_Masonry_Shell matches live Purdue GIS FID 547 (HANS, 201 S University St) within 0.007m center offset and -0.119 deg heading via live Placement_hansen_life_sciences=(-288.0, -570.0, 0.0) in purdue_campus_master.blend; verified on Esri z19 aerial. No geometry or manifest changes required."
+}

@@ -1,0 +1,149 @@
+{
+  "building_id": "university_hall",
+  "rank": "R5",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/university_hall.blend",
+  "collection_name": "Asset_university_hall",
+  "asset_sha256": "bafb27ff805809caf4eb288acdb509c15c9a5326dc47b13bcc4d9ba37761e02e",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 213,
+    "bldg_abbr": "UNIV",
+    "address": "672 Oval Drive, West Lafayette, IN 47907",
+    "cached_footprint": "research/second_pass/buildings/university_hall/sources/purdue_footprint.json",
+    "aerial_reference": "research/second_pass/buildings/university_hall/sources/aerial_world_imagery.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -137.818,
+        -115.429
+      ],
+      [
+        -257.921,
+        -214.357
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -126.624,
+      -236.139
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -126.603,
+      -236.142
+    ],
+    "gis_area_m2": 844.4,
+    "gis_dominant_heading_deg": 1.024
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_university_hall",
+    "master_location_xyz_m": [
+      -119.095001,
+      -236.529999,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -119.095001,
+      -236.529999
+    ],
+    "master_vs_manifest_delta_m": 0.0,
+    "library_filepath": "//modular\\buildings\\university_hall.blend",
+    "instance_collection": "Asset_university_hall",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -126.659,
+    -236.14
+  ],
+  "after_world_xy_centroid_m": [
+    -126.659,
+    -236.14
+  ],
+  "before_world_bounds_m": [
+    [
+      -138.62,
+      -109.191
+    ],
+    [
+      -258.757,
+      -213.523
+    ],
+    [
+      -0.0039,
+      30.45
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -138.62,
+      -109.191
+    ],
+    [
+      -258.757,
+      -213.523
+    ],
+    [
+      -0.0039,
+      30.45
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -137.897,
+      -115.42
+    ],
+    [
+      -258.034,
+      -214.246
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.035,
+  "model_heading_deg": 1.12,
+  "rotation_err_deg": 0.1,
+  "z_min_m": -0.0039,
+  "z_max_m": 30.45,
+  "ground_elevation_notes": "Exterior limestone plinth (Ext_LimestonePlinth), east stairs (Ext_EastStairs), and floor slabs sit cleanly at Z=0.0000m. Int_Ironwork dips -0.0039m (3.9mm, internal/negligible).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 4.69,
+    "nearest_road": "Oval Drive (Purdue_Road_Asphalt_Surface: 10.93m from structural walls, 4.69m from projecting Ext_EastStairs)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_schleman_hall_schm_ad4b05b",
+        "min_dist_m": 10.63,
+        "overlap": false
+      },
+      {
+        "id": "massing_stone_hall_ston_d3f479a",
+        "min_dist_m": 15.77,
+        "overlap": false
+      },
+      {
+        "id": "beering_hall",
+        "min_dist_m": 31.68,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -119.095001,
+    -236.529999
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/university_hall/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/university_hall/ground_elevation_check.png"
+  },
+  "notes": "All 4 projecting pavilions, recessed central body, and north/south end wings match Purdue GIS FID 213 (+1.12 deg CCW) and Esri World Imagery within <=0.18m (mean 0.06m). Local geometry includes rigid offset (-7.53, +0.39) so Placement_university_hall (-119.095, -236.530) centers structural walls at (-126.625, -236.140) vs GIS center (-126.624, -236.139). Monumental east stairs project +6.24m east onto pedestrian sidewalk, clearing Oval Drive asphalt by 4.69m."
+}

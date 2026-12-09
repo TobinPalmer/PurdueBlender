@@ -1,0 +1,90 @@
+[
+  {
+    "pano_id": "3qj7bfk8ib8jrEuUKTOvNQ",
+    "lat": 40.4204876934962,
+    "lon": -86.91756042700894,
+    "date": "2048-4096",
+    "yaw_deg": 270.65808,
+    "name": "sv_01_south_harrison_center",
+    "heading_deg": 358.5,
+    "pitch_deg": 12,
+    "fov_deg": 72
+  },
+  {
+    "pano_id": "RwjV07aAQTwuPjTpiuDX5Q",
+    "lat": 40.42046016320726,
+    "lon": -86.91827232271478,
+    "date": "2048-4096",
+    "yaw_deg": 264.00833,
+    "name": "sv_02_sw_corner_harrison_clinic",
+    "heading_deg": 44.0,
+    "pitch_deg": 14,
+    "fov_deg": 70
+  },
+  {
+    "pano_id": "IP3FnSx6eeRu6x0QJAo6BQ",
+    "lat": 40.42046903750631,
+    "lon": -86.91694340655374,
+    "date": "2048-4096",
+    "yaw_deg": 271.11255,
+    "name": "sv_03_se_corner_harrison_lyles",
+    "heading_deg": 320.3,
+    "pitch_deg": 14,
+    "fov_deg": 70
+  },
+  {
+    "pano_id": "7-5h_0zyztcx0Ipesn8Kag",
+    "lat": 40.42082449462595,
+    "lon": -86.91806848811487,
+    "date": "2017-08",
+    "yaw_deg": 1.946369,
+    "name": "sv_04_west_clinic_south",
+    "heading_deg": 68.5,
+    "pitch_deg": 14,
+    "fov_deg": 75
+  },
+  {
+    "pano_id": "aITXf908ER63r3tEyDVSBA",
+    "lat": 40.42109685539866,
+    "lon": -86.91805763118406,
+    "date": "2017-08",
+    "yaw_deg": 1.4253556,
+    "name": "sv_05_west_clinic_entry_mid",
+    "heading_deg": 89.2,
+    "pitch_deg": 14,
+    "fov_deg": 78
+  },
+  {
+    "pano_id": "5bziSTcOx2thBDdf0_TfAQ",
+    "lat": 40.42142773541589,
+    "lon": -86.91796312990834,
+    "date": "2017-08",
+    "yaw_deg": 45.048088,
+    "name": "sv_06_nw_clinic_chamfer_tower",
+    "heading_deg": 128.6,
+    "pitch_deg": 15,
+    "fov_deg": 74
+  },
+  {
+    "pano_id": "ME4V20Nd0jg9EHkRwr0yfQ",
+    "lat": 40.421477518045045,
+    "lon": -86.9175829056721,
+    "date": "2017-08",
+    "yaw_deg": 90.14442,
+    "name": "sv_07_north_clinic_center",
+    "heading_deg": 183.3,
+    "pitch_deg": 15,
+    "fov_deg": 76
+  },
+  {
+    "pano_id": "gGLft31PIQOME1r6SNPIVA",
+    "lat": 40.42142002619813,
+    "lon": -86.91708577306404,
+    "date": "2017-08",
+    "yaw_deg": 107.12295,
+    "name": "sv_08_ne_clinic_east_drive",
+    "heading_deg": 226.7,
+    "pitch_deg": 14,
+    "fov_deg": 72
+  }
+]

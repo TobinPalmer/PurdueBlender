@@ -1,0 +1,53 @@
+{
+  "building_id": "massing_duhme_ophelia_residence_hall_1bb4e9c",
+  "rank": 133,
+  "name": "Duhme (Ophelia) Residence Hall (DUHM — Windsor Residence Halls)",
+  "address": "209 N. Russell Street (205 N. Russell St. complex), West Lafayette, IN 47906",
+  "architect": "Walter Scholer & Associates (1934); 2008 Interior Renovation by R&G Collaborative",
+  "gis_source": {
+    "file": "purdue_gis_fid229_duhme.json",
+    "provider": "Purdue University Libraries Maps & GIS (PuGeoDB.DBO.CampusBuilding)",
+    "objectid": 229,
+    "buildingidlong": 351,
+    "outer_ring_vertices": 52,
+    "bounds_world_m": {
+      "x": [-628.8512, -561.5163],
+      "y": [-219.1116, -184.0809]
+    },
+    "span_m": [67.3349, 35.0307],
+    "area_m2": 1051.6231
+  },
+  "lidar_source": {
+    "file": "ndhm_heights_2018.json",
+    "visualization": "ndhm_duhme_2018.png",
+    "tile": "in2018_29951885_12_ndhm.tif",
+    "provider": "Indiana 2018 5-ft 3DEP LiDAR Normalized Digital Height Model (EPSG:2968)",
+    "measured_heights_m": {
+      "wall_eave_true_m": 11.05,
+      "lidar_p10_roof_edge_m": 11.79,
+      "main_v_wing_and_south_gable_ridge_m": 17.00,
+      "stepped_wing_end_ridge_m": 16.05,
+      "north_courtyard_center_bay_ridge_m": 15.40,
+      "nw_wing_chimney_m": 17.35,
+      "ne_wing_chimney_m": 17.81,
+      "south_core_east_chimney_m": 18.20
+    }
+  },
+  "primary_imagery": [
+    {"file": "esri_z20_duhme_aerial.jpg", "type": "aerial", "desc": "Esri World Imagery z20 leaf-off aerial showing full V-plan roof geometry, all cross-gables, wall dormers, chimneys, and Windsor courtyard"},
+    {"file": "esri_z20_duhme_aerial_overlay.jpg", "type": "aerial_overlay", "desc": "Esri z20 aerial with exact 52-vertex Purdue GIS OBJECTID 229 polygon overlay"},
+    {"file": "esri_z19_windsor_context.jpg", "type": "aerial", "desc": "Esri z19 Windsor Residence Halls 5-building courtyard context (Duhme, Shealy, Wood, Warren, Vawter)"},
+    {"file": "purdue_duhme_sq.jpg", "type": "official_photo", "desc": "Purdue University Residences straight-on South Hero Gable photo (owl apex finial, ball kneeler finials, 2-story cantilevered stone oriel, Tudor arch entry, brass DUHME HALL plaque, verdigris lantern)"},
+    {"file": "purdue_archives_ppbuc01766.jpg", "type": "archival_photo", "desc": "Purdue Karnes Archives PPBUC01766 (2004-06-24) oblique SW/South elevation showing V-wing rhythm, copper-roofed bay, wall dormers, and chimney"},
+    {"file": "rgcollaborative_image1.jpg", "type": "interior_photo", "desc": "R&G Collaborative 2008 renovation interior photo of Duhme Hall Main Living Room (arched brick Tudor fireplace, warm golden walls, Purdue crimson accents, transomed windows, floral-red/cream sofas, black leather ottomans, modern chandeliers)"},
+    {"file": "sv_01_south_hero_center.jpg", "type": "street_view", "date": "2023-07", "desc": "South Hero Gable & flanking recessed bays"},
+    {"file": "sv_02_sw_wing_oblique.jpg", "type": "street_view", "date": "2023-07", "desc": "SW diagonal wing oblique showing copper-roofed 1F polygonal bay, wall dormers, and slate roof"},
+    {"file": "sv_03_se_wing_oblique.jpg", "type": "street_view", "date": "2023-07", "desc": "SE diagonal wing oblique showing continuous basement windows, stone water-table, and 1F transomed windows"},
+    {"file": "sv_04_west_end_gable.jpg", "type": "street_view", "date": "2023-07", "desc": "SW to NW end gable context"},
+    {"file": "sv_05_far_west_2026_leafoff.jpg", "type": "street_view", "date": "2026-03", "desc": "Leaf-off March 2026 full unobstructed NW wing & end gable elevation"},
+    {"file": "sv_06_east_end_se.jpg", "type": "street_view", "date": "2023-07", "desc": "Far SE wing lawn & ground-level context"},
+    {"file": "sv_07_nw_wing_2026_closeup.jpg", "type": "street_view", "date": "2026-03", "desc": "Leaf-off March 2026 zoomed NW wing elevation proving stepped end-gable roof, chimney-crowned Tudor cross-gable, 3 wall dormers, and limestone quoining"},
+    {"file": "sv_08_se_wing_gable_closeup.jpg", "type": "street_view", "date": "2023-07", "desc": "SE wing closeup showing 4-light stone-mullioned transomed 1F Living Room window, wall dormer, and upper corbeled stone bay/gable"},
+    {"file": "sv_09_south_bay_closeup.jpg", "type": "street_view", "date": "2023-07", "desc": "Tight zoom on cantilevered 2-story limestone oriel bay (diamond-leaded casements, carved Tudor rose spandrels, crenellated crest, dark louvered attic vent, staggered window quoins)"}
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "sv_01_sw_corner_pierce_wood",
+    "panoid": "M0FCJDkWJRPXcIw7LzLawQ",
+    "lat": 40.42212520087971,
+    "lon": -86.90939195105975,
+    "date": "2023-07",
+    "yaw": 47.9,
+    "pitch": 18
+  },
+  {
+    "name": "sv_02_west_south_pierce",
+    "panoid": "9b0Hj_VgmRriBqH75ExePQ",
+    "lat": 40.4223363406615,
+    "lon": -86.9092235616326,
+    "date": "2023-07",
+    "yaw": 94.5,
+    "pitch": 22
+  },
+  {
+    "name": "sv_03_west_mid_pierce",
+    "panoid": "msyg05mubynKsYQuLkdWpA",
+    "lat": 40.422606436138814,
+    "lon": -86.9092300616895,
+    "date": "2023-07",
+    "yaw": 96.0,
+    "pitch": 22
+  },
+  {
+    "name": "sv_04_west_north_pierce",
+    "panoid": "Byi7bz_vpl0VoGh4rpe-bA",
+    "lat": 40.42288397130175,
+    "lon": -86.90923013816077,
+    "date": "2023-07",
+    "yaw": 104.3,
+    "pitch": 22
+  },
+  {
+    "name": "sv_05_nw_corner_pierce",
+    "panoid": "blu5qJJW1_PxWFhtAnArzA",
+    "lat": 40.42325056197825,
+    "lon": -86.90921721451737,
+    "date": "2023-07",
+    "yaw": 151.4,
+    "pitch": 16
+  },
+  {
+    "name": "sv_06_south_wood_st",
+    "panoid": "zZcJ7h_cWwficWDgKUv2Ow",
+    "lat": 40.422083036715364,
+    "lon": -86.90885336282996,
+    "date": "2023-07",
+    "yaw": 2.7,
+    "pitch": 24
+  },
+  {
+    "name": "sv_07_se_corner_wood_st",
+    "panoid": "ElH5wY2bBiF08Bi5ps07bg",
+    "lat": 40.42207596051052,
+    "lon": -86.9082616200352,
+    "date": "2023-07",
+    "yaw": 321.8,
+    "pitch": 18
+  },
+  {
+    "name": "sv_08_east_chauncey_n",
+    "panoid": "r_Mg7qkaPWgDXTFRNQHgZg",
+    "lat": 40.42298038162981,
+    "lon": -86.9085896871741,
+    "date": "2015-07",
+    "yaw": 192.4,
+    "pitch": 16
+  },
+  {
+    "name": "sv_09_north_state_st_w",
+    "panoid": "o7QmIb-J7-R9fK2A8eLYBQ",
+    "lat": 40.42333827490662,
+    "lon": -86.9092149968504,
+    "date": "2023-07",
+    "yaw": 150.4,
+    "pitch": 16
+  },
+  {
+    "name": "sv_10_north_state_st_e",
+    "panoid": "5_Tj3c_pckzNpXcTK5_MWw",
+    "lat": 40.42332554291313,
+    "lon": -86.90852759165357,
+    "date": "2015-07",
+    "yaw": 201.5,
+    "pitch": 16
+  }
+]

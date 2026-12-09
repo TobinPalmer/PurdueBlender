@@ -1,0 +1,137 @@
+{
+  "building_id": "massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+  "building_name": "France A. C\u00f3rdova Recreational Sports Center (CoRec / CREC)",
+  "gis_objectid": 315,
+  "bldg_abbr": "CREC",
+  "address": "355 N. Martin Jischke Drive, West Lafayette, IN 47906",
+  "architect_renovation": "Moody Nolan (2008-2012, $98M LEED Gold)",
+  "source_count": 18,
+  "sources": [
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/architect_east_entry_reference.jpg",
+      "provider": "Moody Nolan / Purdue Architectural Hero Photo",
+      "description": "Twilight East elevation showcasing the cantilevered angled Atrium prow, 55-ft natural-rock Climbing Pinnacle glowing inside the 3-story glass curtain wall, round silver columns, elevated track, silver entrance canopy w/ FRANCE A. CORDOVA RECREATIONAL SPORTS CENTER lettering & SE glazed fitness wing",
+      "bytes": 448735,
+      "sha256": "a54e1da5c09adc42350658c9f37069c564deb0f13f5508dac23ae2466c202d37"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/esri_z19_fid315_overlay.jpg",
+      "provider": "Esri World Imagery z19 + Purdue GIS Feature 315",
+      "description": "Exact 139-vertex Purdue GIS Feature 315 outline registered 1:1 over Esri z19 aerial with 10 m campus-world X/Y coordinate grid",
+      "bytes": 372970,
+      "sha256": "4d01c45f9a0a97f70b8487f1ef781eb02202ba0440d77fbaef38582f5aa3bf8f"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/esri_z19_stitched.jpg",
+      "provider": "Esri World Imagery z19 (4x5 stitched)",
+      "description": "Leaf-off aerial orthophoto of CoRec showing North brick gym, diagonal white-membrane Atrium spine & SE cantilevered prow, twin high-bay central gyms, SE glazed fitness wing, South wellness pavilion & West roundabout plaza",
+      "bytes": 306431,
+      "sha256": "a28dbee9059dd22eec6841068e7b1428ca1a13918a69431e714bd95b6c311d1e"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/gsv_shots_meta.json",
+      "provider": "Google Street View RPC Metadata",
+      "description": "Panorama IDs, capture dates, coordinates, headings & FOVs for sv_01..sv_10",
+      "bytes": 2397,
+      "sha256": "e4f0643aa0dd26f6ba4cec6bf429237f7dd16dd27470890174c95449d62d3f52"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/indiana_current_orthophoto.jpg",
+      "provider": "Indiana Current Imagery IGIO",
+      "description": "High-resolution statewide orthophoto of CoRec complex & surrounding Jischke Dr / 3rd St / Aquatic Center context",
+      "bytes": 689839,
+      "sha256": "5f638eb72577dbad9dcfa15d729c21286be0a56030e8a359da4d886b315e90b0"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/ndhm_heights_2018.json",
+      "provider": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+      "description": "Measured roof heights across all 11 CoRec zones: North Gym 11.1-11.6 m, NW Angled Wing 13.4-13.7 m, East Atrium Prow 15.2->16.4 m, Central High-Bay Gyms 16.5-17.8 m, SE Glazed Fitness Wing 13.2-13.9 m, South Wellness Pavilion 9.8-10.2 m, SW Brick Wing 11.1-11.2 m, West Aquatic Connector 10.1-10.3 m",
+      "bytes": 23860,
+      "sha256": "7143bb72ae756f92009f5212eaf151b9972456fe798c9fb696255cfd0c2f0727"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/purdue_crec_feature_315.json",
+      "provider": "Purdue BuildingShapes GIS (OBJECTID 315, CREC)",
+      "description": "Official Purdue GIS footprint (139 vertices, 24,565 m2 ground footprint, 394,171 sq ft, 2008-2012 $98M renovation, dedicated 2012-10-12)",
+      "bytes": 10020,
+      "sha256": "a6c67890cbd8976d8d1f38f872a0dfd9a4ee48bc31a6b90f9a3634629d115bcc"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_01_east_atrium_hero.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "East main entrance on N. Martin Jischke Dr.: cantilevered limestone-framed glass Atrium, silver entry canopy lettering, recessed vestibule doors, North brushed-aluminum louver bank, concrete benches & low juniper hedges",
+      "bytes": 132414,
+      "sha256": "775f037455f4783cbdf13472563c0173302115282b67a1d28d48ffb0bb62c83d"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_02_east_se_fitness.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "SE 3-story glazed Fitness Neighborhood wing: 6 tall bays separated by slender Indiana limestone piers, continuous limestone base & cornice fascia, silver curtainwall mullions showing linear ceiling lights inside",
+      "bytes": 135621,
+      "sha256": "63e5ea8e2b66339b72d448b465decefb979e07994fe8f843a791bb4f032fc50e"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_03_ne_brick_gym.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "NE historic 1957 red-brown brick North Gymnasium wall along N. Martin Jischke Dr. with thin limestone coping, recessed dark-bronze louvers & maroon double exit doors",
+      "bytes": 229639,
+      "sha256": "ecbf2bcbbeb22dc5a8a3c44bb652407de9485d6dc90c59cdf08e472c35d6a67f"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_04_se_corner_3rd_jisch.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "SE corner at W. 3rd St. & Jischke Dr.: South cantilevered limestone/glass Wellness Pavilion with horizontal aluminum sunshades & recessed clerestory basement, glazed stair connector & SE red-brick wing bearing PERSISTENTLY PURSUING GIANT LEAPS climber mural",
+      "bytes": 135702,
+      "sha256": "73808c28166cd19802f6d79292da75a03951e0f0427775998046c7489a9d3d01"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_05_south_3rd_center.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "South elevation along W. 3rd St.: full-width cantilevered cream-limestone & silver-mullion glazed Wellness/Admin Pavilion over recessed dark clerestory base with limestone piers & mid-height aluminum solar sunshades",
+      "bytes": 253243,
+      "sha256": "e149002e083983e7ebd5d3ac82415bc6a45286dc72f026a022f51059bc151840"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_06_sw_3rd_aquatic.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "SW corner & service drive: South Wellness Pavilion West limestone end wall w/ vertical slot window, SW historic red-brick wing, and towering projecting silver corrugated-metal Upper Gym mechanical overhang with twin stacked square louvers",
+      "bytes": 117842,
+      "sha256": "d068339b4e2b315217911f5a3a0b9c9a64e73854e01abc43b69b034982299a4e"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_07_west_roundabout_s.jpg",
+      "provider": "Google Street View (2023-07)",
+      "description": "West Roundabout Entrance Plaza: cantilevered cream-limestone West Atrium Portal rising to NW peak, dark-fascia/silver entry canopy bearing FRANCE A. CORDOVA RECREATIONAL SPORTS CENTER over triple glazed vestibule doors, adjacent angled curtainwall wing & concrete benches",
+      "bytes": 122016,
+      "sha256": "965970f63556b77ce85e801b26fcff5f3fc664286f0dded3e7295ca8ab8b1f22"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_08_west_roundabout_n.jpg",
+      "provider": "Google Street View (2023-07)",
+      "description": "NW corner at West Roundabout: full-height angled silver-mullion glass Feature Pavilion with cream limestone cornice, aluminum vertical screen fence & adjacent NW historic brick tower",
+      "bytes": 164673,
+      "sha256": "1455eab30292ac95c5813700263002f8d0498b9f550476f15c2430b76bfd98e5"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_09_nw_north_lot.jpg",
+      "provider": "Google Street View (2017-07)",
+      "description": "NW brick tower & North facade: red-brown brick tower w/ large recessed maroon louver banks, glazed NW entrance doors under slender silver-pillared canopy & North brick wall topped by silver corrugated metal clerestory fascia",
+      "bytes": 99816,
+      "sha256": "38ac8e39e2f8664ccb1a1bca5e4dcecf1992bfb1656bd1c0221c1a83dc19f9c7"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/sv_10_north_jischke_ne.jpg",
+      "provider": "Google Street View (2026-04)",
+      "description": "NE & North parking-lot elevation: twin projecting red-brick corner towers flanking recessed North brick gymnasium wall crowned by continuous tall brushed-silver corrugated metal upper attic fascia & low brick utility bumpouts",
+      "bytes": 219136,
+      "sha256": "953f113246eb909a31f0f4f3b70064a6040731401f308bfa5ca032e332fa9317"
+    },
+    {
+      "file": "audit/massing_france_a_c_rdova_recreational_sports_center_ae69df0/second_pass/sources/wikimedia_exterior_reference.jpg",
+      "provider": "Wikimedia Commons (Julian Herzog, 2018)",
+      "description": "High-resolution SE oblique daylight elevation showing SE limestone-pilastered 3-story fitness curtain wall, cantilevered Atrium prow, entrance canopy & North historic red-brown brick gymnasium",
+      "bytes": 12408102,
+      "sha256": "f742121b02b0afde3ee0753862245969a82d964d755c82f2dcf27daccae99368"
+    }
+  ]
+}

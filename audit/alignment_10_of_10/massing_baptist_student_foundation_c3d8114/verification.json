@@ -1,0 +1,35 @@
+{
+  "building_id": "massing_baptist_student_foundation_c3d8114",
+  "rank": 95,
+  "verifier": "verifier-2",
+  "asset_sha256": "488d001fda1212c05805192ddb093882065cd9800b1cc07a928768f1cc7a9637",
+  "passed": true,
+  "xy_error_m": 0.405,
+  "rotation_err_deg": 0.428,
+  "z_min_m": -1.85,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 657 (SOBSF, 200 N Russell St) & Esri z19 aerial; Ext_Walls err 0.405m (Z=2-5m wall 0.106m), rot +0.43 deg, 1F entry/plinth/sign flush Z=0.00m (intentional modeled lower-level basement ACE Food Pantry to Z=-1.85m), roads >=6.46m curb / 6.64m asphalt, neighbors clear (210 Russell 4.32m, Phi Mu 17.1m). Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_baptist_student_foundation_c3d8114",
+      "standalone_world_bounds_x": [-446.426, -420.5464],
+      "standalone_world_bounds_y": [-113.3399, -88.3483],
+      "standalone_bounds_z": [-1.85, 6.82],
+      "master_snapshot_linked_ok": true,
+      "master_snapshot_building_overlaps": []
+    },
+    "independent_gis_check": {
+      "fid": 657,
+      "bldg_abbr": "SOBSF",
+      "address": "200 RUSSELL ST.",
+      "gis_bbox_x": [-445.2778, -422.7252],
+      "gis_bbox_y": [-111.8197, -90.2683],
+      "structural_wall_obj": "Ext_Walls",
+      "structural_wall_err_m": 0.4049,
+      "notes": "Walls align cleanly over Esri z19 aerial and GIS FID 657; projecting butterfly roof eaves account for outer envelope extent."
+    },
+    "ground_elevation_check": "1F entry curtain wall, brick plinth, monument sign, and rear door sit flush on Z=0.000m (confirmed in ground_elevation_check.png); intentional full modeled lower-level basement (ACE Food Pantry / fellowship hall with grade-level basement windows) extends to Z=-1.85m.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: walls >=7.44m asphalt / 7.26m curb (full footprint >=6.64m / 6.46m); neighbors 210 Russell (4.32m N) and Phi Mu (17.1m E) cleanly clear."
+  }
+}

@@ -15,8 +15,8 @@
     "checked_revision": "r01"
   },
   "phase": "in_review",
-  "current_revision": "r02",
-  "current_asset_sha256": "c5a52a8c579ee4dfc521af3eb1cf7c138efaf049ce3c3965a8dc4e1017f420e8",
+  "current_revision": "r03",
+  "current_asset_sha256": "5fbf50017b24d220a9e152ed12666b12f149890eec4b50562e31298433f4f26c",
   "reviews": [
     {
       "review": "review_r01",
@@ -34,23 +34,40 @@
       "failed_gates": [
         "no_unresolved_material_discrepancy"
       ]
+    },
+    {
+      "review": "review_r02",
+      "revision": "r02",
+      "asset_sha256": "c5a52a8c579ee4dfc521af3eb1cf7c138efaf049ce3c3965a8dc4e1017f420e8",
+      "score": 9.05,
+      "interior_score": 8.5,
+      "accepted": false,
+      "interior_accepted": false,
+      "gates_passed": false,
+      "type": "primary",
+      "reviewer_conversation_id": "rev-w1-b",
+      "result": "audit/hovde_hall/second_pass/review_r02/result.json",
+      "state": "done (result.json written 2026-12-08T16:08:51Z)",
+      "failed_gates": [
+        "no_unresolved_material_discrepancy"
+      ]
     }
   ],
-  "best_score": 6.8,
-  "best_interior_score": 8.3,
+  "best_score": 9.05,
+  "best_interior_score": 8.5,
   "accepted": false,
   "confirmed": false,
   "final_status": null,
   "final_revision": null,
   "final_asset_sha256": null,
   "research_lead_conversation_id": "c47a1bba-7981-4c74-b5d5-28ae019f02ef",
-  "work_in_progress": "r02 complete (SHA c5a52a8c579e): built and fresh-open checked 05:09Z, 30 views + 13 official sp_render views finished 07:33Z, comparisons made. Awaiting review 1 of 3 this session in audit/hovde_hall/second_pass/review_r02/ (spawned by the coordinator workflow).",
+  "work_in_progress": "r03 complete (SHA 5fbf50017b24): built, bounds-checked, fresh-open verified in Blender 5.3.0, and rendered (13 official sp_render views + 40 render_views incl. all 6 plan/section cutaways + comparisons). Ready for independent review_r03 by @rev-w1-b.",
   "blockers": [],
-  "updated_at": "2026-12-08T07:35:00Z",
+  "updated_at": "2026-12-08T17:30:00Z",
   "session_2026_12_08": {
-    "builder_conversation_id": "0e52890e-adbe-4584-9c00-6262e605dbaa",
+    "builder_conversation_id": "build-hovde",
     "review_cap": 3,
-    "reviews_this_session": 0
+    "reviews_this_session": 1
   },
-  "next_review_folder": "audit/hovde_hall/second_pass/review_r02"
+  "next_review_folder": "audit/hovde_hall/second_pass/review_r03"
 }

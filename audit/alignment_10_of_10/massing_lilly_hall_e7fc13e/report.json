@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_lilly_hall_e7fc13e",
+  "rank": 59,
+  "name": "Lilly Hall of Life Sciences (LILY)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_lilly_hall_e7fc13e.blend",
+  "collection_name": "Asset_massing_lilly_hall_e7fc13e",
+  "asset_sha256": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 278,
+    "bldg_abbr": "LILY",
+    "building_name": "Lilly Hall of Life Sciences",
+    "address": "915 Mitch Daniels Blvd",
+    "gis_bbox_world_xy_m": [
+      [
+        -458.888,
+        -320.9999
+      ],
+      [
+        -518.1866,
+        -408.0195
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -389.944,
+      -463.103
+    ],
+    "gis_heading_deg": 0.65
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_lilly_hall_e7fc13e.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -389.8845,
+    -463.0285
+  ],
+  "after_world_xy_centroid_m": [
+    -389.8845,
+    -463.0285
+  ],
+  "before_world_bounds_m": [
+    [
+      -458.9187,
+      -319.0673
+    ],
+    [
+      -518.0823,
+      -402.6237
+    ],
+    [
+      -0.25,
+      20.35
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -458.9187,
+      -319.0673
+    ],
+    [
+      -518.0823,
+      -402.6237
+    ],
+    [
+      -0.25,
+      20.35
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -458.818,
+      -320.951
+    ],
+    [
+      -518.037,
+      -408.02
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.095,
+  "model_heading_deg": 0.67,
+  "rotation_err_deg": 0.023,
+  "z_min_m": -0.25,
+  "z_max_m": 20.35,
+  "ground_elevation_notes": "Main masonry walls (LILY_Ext_Brick, LILY_Ext_Limestone) rest flush on Z = 0.000 m (204 exterior base vertices at Z=0.00m); intentional -0.25 m subgrade foundation skirt on LILY_Ext_Stairs_Ramp_Mech prevents floating at entrance steps and loading dock.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 3.18,
+    "min_curb_dist_m": 3.0,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "life_science_plant_and_soils_laboratory_lsps_connector": 0.12,
+      "massing_house_587540581_cd4d006_skybridge_box": 0.53,
+      "massing_smith_hall_4c2018f": 11.14,
+      "hansen_life_sciences": 26.7
+    },
+    "neighbor_overlap": false,
+    "notes": "Projecting North Entrance steps & colonnade (Y=-402.62m, 5.4m north of main GIS wall) match Esri z18 aerial and stay 3.18m clear of road asphalt / 3.00m clear of curb. Clean 0.12m clearance at the LSPS south-west connector and 0.53m from legacy OSM connector box house_587540581."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_lilly_hall_e7fc13e/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_lilly_hall_e7fc13e/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_lilly_hall_e7fc13e/ground_elevation_check.png"
+  },
+  "notes": "LILY_Ext_Brick matches live Purdue GIS FID 278 (LILY, 915 Mitch Daniels Blvd) within 0.095m center offset and +0.023 deg heading; linked directly in purdue_campus_master.blend with zero overlap. No geometry changes required."
+}

@@ -1,0 +1,40 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "rank": 63,
+  "verifier": "verifier-2",
+  "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
+  "passed": true,
+  "xy_error_m": 0.006,
+  "rotation_err_deg": -0.04,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 473 (TEL, 191 N University St) & Esri z19 aerial; exterior shell center err 0.006m (p90 0.001m), rot -0.04 deg, flush Z=0.00m, roads >=2.56m curb / 2.74m asphalt, neighbors >=9.2m clear. Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_telecommunications_building_tel_8dfaccf",
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_telecommunications_building_tel_8dfaccf.blend",
+      "master_eval_world_bounds_x": [-297.4518, -263.6867],
+      "master_eval_world_bounds_y": [-163.4898, -143.2737],
+      "master_eval_world_bounds_z": [0.0, 10.74]
+    },
+    "independent_gis_check": {
+      "fid": 473,
+      "bldg_abbr": "TEL",
+      "address": "191 N University Street",
+      "gis_bbox_x": [-297.1721, -263.7154],
+      "gis_bbox_y": [-163.4501, -143.3137],
+      "gis_bbox_center": [-280.4437, -153.3819],
+      "structural_wall_obj": "TEL_Exterior_Shell",
+      "structural_wall_err_m": 0.0057,
+      "wall_slice_p90_dist_to_gis_m": 0.001,
+      "gis_heading_deg": -0.108,
+      "model_heading_deg": -0.148
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms curved glass stair tower, brick base, and service doors sit flush on Z=0.0.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: walls >=2.98m asphalt / 2.80m curb (full footprint >=2.74m / 2.56m); neighbors ZTA, PGU, and BRNG cleanly separated (>=9.22m)."
+  }
+}

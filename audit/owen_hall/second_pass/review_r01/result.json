@@ -1,0 +1,271 @@
+{
+  "building_id": "owen_hall",
+  "revision": "r01",
+  "asset_path": "modular/buildings/owen_hall.blend",
+  "asset_sha256": "bb910cad65dd3f8132d29e221557e4256016f2fc57c1be5a05fd54606b65ca8f",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-08T22:55:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.85,
+  "exterior_score": 8.85,
+  "interior_score": 8.2,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 2.5,
+      "deductions": [
+        "-0.40: Severe exterior daylight blowout across residential dorm and stairwell windows (ext_01..07, ext_09): bright interior walls/lights wash through OWEN_Glass_Exterior so windows read as milky white/beige slabs instead of dark sky-reflective architectural glass contrasting against silver-anodized horizontal awning sash bars (official_owen_exterior_purdue.jpg, sv_04, sv_05, sv_12).",
+        "-0.10: South Central Commons lower-level basement windows (ext_02) are frameless single-pane openings showing bright white basement floors straight through, missing the horizontal aluminum awning mullions and dark recessed glazing visible in sv_01 & sv_11; SE Limestone Entrance curtain wall (ext_02) also reads washed-out white instead of dark-tinted recessed glazing in dark mullions (sv_01)."
+      ],
+      "notes": "Correct 24-bay long-facade rhythm (2 + Stair + 10 + Stair + 10 + Stair + 2), 1-column South wing ends (sv_02/03), 2-column North wing ends (sv_07/09), 7-bay South loggia, North dock window layout (sv_08), and 0/1,232 blocked glazing; needs outward-only Backfacing/Fresnel sky-reflective architectural glass (transparent from inside looking out) and basement horizontal mullions."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.25,
+      "deductions": [
+        "-0.15: Exterior stairwell entry steps and railings (ext_06 vs official_owen_exterior_purdue.jpg & sv_04) render stark chalk-white so the thin white handrails nearly vanish against the steps and white doors; real Owen Hall stairs have weathered medium-gray concrete treads/cheek walls and darker brushed galvanized/charcoal steel railings with clear top+mid rails and posts.",
+        "-0.10: South Loggia bays (ext_02 vs sv_11) need crisper silver-anodized horizontal mullion/spandrel trim contrast and deeper recessed shadow under the limestone cornice; North Loading Dock (ext_08 vs sv_08) needs higher-contrast weathered concrete dock platform, black rubber vertical bumpers, and legible brick relief on the shaded North facade."
+      ],
+      "notes": "Strong mid-century Walter Scholer H-plan architectural identity: 6 projecting limestone glazed stairwell towers rising proud of roof parapets, 7-bay South limestone fin loggia with teal porcelain spandrels, SE all-limestone entrance pavilion with bronze plaque, SW glazed link, and North loading dock."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact alignment to Purdue GIS OBJECTID 38 H-plan footprint (with 2 true open-air inner courtyards/lightwells and 4 enclosed bridges verified against esri_z19_aerial_clean.png & esri_z19_footprint_overlay.png) and Indiana 2018 3DEP LiDAR NDHM heights (10.14 m wings, 10.42 m stair towers, 5.68 m commons, 6.75 m South mechanical screen bar, 6.16 m SE pavilion, 4.80 m bridges, 4.22 m North dock)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.15,
+      "deductions": [
+        "-0.20: Sunlit red brick reads too pale pinkish-salmon (ext_05, ext_06, ext_09) while shaded brick collapses to near-black flat brown (ext_03, ext_04, ext_07, ext_08); teal porcelain spandrel reads slightly pastel mint in direct sun vs deeper slate-teal in sv_04/05/12.",
+        "-0.15: Indiana Bedford limestone reads stark chalk-white under direct sunlight (ext_05, ext_06) instead of warm buff-tan limestone (official_owen_exterior_purdue.jpg, sv_11), and flat rooftop membrane in ext_10 lacks weathered gravel/EPDM texture and rooftop curb variation visible in esri_z19_aerial_clean.png."
+      ],
+      "notes": "Zero strict polygon SAT overlaps (0/0) and 6/6 packed RGBA textures; brick roughness/saturation, limestone warmth, and roof gravel/EPDM detail need calibration."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 0.95,
+      "deductions": [
+        "-0.05: Sharp value/hue swing between washed-out sunlit brick/limestone/glass (ext_05, ext_06, ext_09) and overly dark shaded brick (ext_03, ext_04, ext_07, ext_08)."
+      ],
+      "notes": "Clean watertight geometry with zero clipping or z-fighting across all 10 exterior views."
+    }
+  },
+  "interior": {
+    "score": 8.2,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.65,
+        "deductions": [
+          "-0.20: Glazed stairwell balustrade geometry bug in int_12_glazed_stairwell_s2w.png: the dark steel bottom rail on the upper ascending flight floats horizontally in mid-air and overhangs past the stair soffit corner instead of running parallel to the sloped stair stringer, while the lower descending flight lacks an inner-well guardrail.",
+          "-0.15: Missing baseboard segment on the left wall before the first doorway in int_09_west_1f_corridor.png; un-trimmed dark soffit/beam gap visible above the SW link portal header in int_03; raw exterior ashlar limestone block texture bleeding onto the interior basement wall around the window in int_07 (back-right)."
+        ],
+        "notes": "All 4 walkable levels (Lower, 1F, 2F, 3F) align cleanly with exterior openings across plan_00..03 and 0/1,232 blocked glazing; fix the stairwell balustrade geometry, baseboard gap, portal header trim, and interior basement wall finish."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.55,
+        "deductions": [
+          "-0.25: Central Laundry (int_08, plan_00) is a cavernous ~75% empty white room with machines pushed to opposite walls, 1 narrow folding table, 1 tiny cart, 1 ceiling troffer, and missing utility sink, seating bench, lint/trash bins, and wall signage.",
+          "-0.20: Lower-level Hussar Club Rec Lounge (int_06, int_07, plan_00), Lower NE mechanical/utility room (plan_00), 1F North service core (plan_01), and Main Lobby background (int_01) are visibly sparse/under-furnished relative to their floor area (missing lobby mailboxes/package bank, rec-room architectural columns, lounge/game seating zones, vending/trophy displays)."
+        ],
+        "notes": "H-plan wing partitioning into ~240 dorm rooms + stacked central restrooms + 6 stairwells + 4 bridges + Central Commons zones matches official_owen_ground_plan_purdue.png structurally; common rooms need realistic spatial density and program fixtures."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.5,
+        "deductions": [
+          "-0.20: Main Lobby (int_01) and South Main Lounge (int_02, int_03) feel sparse and blocky: upright piano in int_03 is a plain brown box with a single white stripe (no black keys, pedals, or music desk); lounge sofas are sharp-edged slabs; flat bare white ceilings have widely scattered tiny pucks; lobby desk lacks keyboards, task lamps, brochure racks, behind-desk seating, or mailbox/package wall.",
+          "-0.20: Hussar Club Rec Lounge (int_06, int_07) lacks the documented warm wood-paneled wainscot, architectural columns, rich Purdue/Hussar memorabilia & trophy cases, pub/arcade/game tables, and cozy lighting appropriate to Owen Hall's signature student club.",
+          "-0.10: Community Restroom (int_11) fails to actually show any porcelain toilet or shower stall because the left pilaster/stall door still obstructs the interior of every stall."
+        ],
+        "notes": "Crisp packed signage (RICHARD OWEN RESIDENCE HALL plaque in int_01, Owen Hall Hussar Club crest in int_06, Owen Hall architectural print in int_03) gives strong identity; elevate furniture silhouette craft, architectural finishes, and restroom staging."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.5,
+        "deductions": [
+          "-0.20: Interior-side mirror reflection on exterior glazing across int_02 (South Loggia windows), int_10 (dorm window), and int_12 (stairwell curtain wall): OWEN_Glass_Exterior reflects interior walls/lights like a mirror from inside instead of using a Cycles Backfacing switch so glass is sky-reflective outside yet crystal-clear looking outward from inside.",
+          "-0.30: Low-craft placeholder props and corridor/room details: Kitchenette (int_05) has a solid gray cube 'coffee maker', empty white cylinder 'fruit bowl', flat slab cabinet doors (no recessed Shaker rails/stiles), no range hood, and unlit bare rear room; Study Center (int_04) has an empty grooved beige box 'bookshelf' with zero books and lacks keyboards/mice/printer kiosk/glass partitions; Dorm Room (int_10) has stubby beds, drawerless desks, flat gray slab chairs, blank solid-teal pinboard, and stark white bathroom-tile floor; Restroom (int_11) has sharp 90-degree blocky faucets; Residential Corridor (int_09) lacks foreground ceiling lights, EXIT sign, readable room plaques, and realistic brass door hardware."
+        ],
+        "notes": "Zero bad visible lights (0/489 native Cycles AREA lights) and clean 6/6 packed textures; applying Backfacing glazing and upgrading interior prop & material craft will elevate the whole interior dramatically."
+      }
+    },
+    "findings": [
+      "EXT-1",
+      "EXT-2",
+      "INT-1",
+      "INT-2",
+      "INT-3"
+    ],
+    "evidence": [
+      "audit/owen_hall/second_pass/sources/official_owen_ground_plan_purdue.png",
+      "research/second_pass/buildings/owen_hall/README.md",
+      "audit/owen_hall/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/owen_hall/second_pass/r01/plan_00_lower_level.png",
+      "audit/owen_hall/second_pass/r01/plan_01_floor1_main.png",
+      "audit/owen_hall/second_pass/r01/plan_02_floor2_res.png",
+      "audit/owen_hall/second_pass/r01/plan_03_floor3_res.png",
+      "audit/owen_hall/second_pass/r01/int_01_lobby_desk_sign.png",
+      "audit/owen_hall/second_pass/r01/int_02_south_lounge_hero.png",
+      "audit/owen_hall/second_pass/r01/int_03_lounge_piano_art.png",
+      "audit/owen_hall/second_pass/r01/int_04_study_center_comp.png",
+      "audit/owen_hall/second_pass/r01/int_05_kitchenette_sink.png",
+      "audit/owen_hall/second_pass/r01/int_06_rec_lounge_hussar.png",
+      "audit/owen_hall/second_pass/r01/int_07_rec_media_foosball.png",
+      "audit/owen_hall/second_pass/r01/int_08_central_laundry.png",
+      "audit/owen_hall/second_pass/r01/int_09_west_1f_corridor.png",
+      "audit/owen_hall/second_pass/r01/int_10_dorm_room_2f_west.png",
+      "audit/owen_hall/second_pass/r01/int_11_community_restroom_2f.png",
+      "audit/owen_hall/second_pass/r01/int_12_glazed_stairwell_s2w.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/owen_hall/second_pass/sources/official_owen_exterior_purdue.jpg",
+    "audit/owen_hall/second_pass/sources/official_owen_ground_plan_purdue.png",
+    "audit/owen_hall/second_pass/sources/esri_z19_aerial_clean.png",
+    "audit/owen_hall/second_pass/sources/esri_z19_footprint_overlay.png",
+    "audit/owen_hall/second_pass/sources/purdue_gis_fid38.json",
+    "audit/owen_hall/second_pass/sources/ndhm_heights_owen.json",
+    "audit/owen_hall/second_pass/sources/sv_01_south_courtyard_center.jpg",
+    "audit/owen_hall/second_pass/sources/sv_02_sw_oblique_stadium.jpg",
+    "audit/owen_hall/second_pass/sources/sv_03_se_oblique_stadium.jpg",
+    "audit/owen_hall/second_pass/sources/sv_04_west_south_jischke.jpg",
+    "audit/owen_hall/second_pass/sources/sv_05_west_center_jischke.jpg",
+    "audit/owen_hall/second_pass/sources/sv_06_west_north_jischke.jpg",
+    "audit/owen_hall/second_pass/sources/sv_07_nw_corner_tower.jpg",
+    "audit/owen_hall/second_pass/sources/sv_08_north_center_lot.jpg",
+    "audit/owen_hall/second_pass/sources/sv_09_ne_corner_tower.jpg",
+    "audit/owen_hall/second_pass/sources/sv_10_east_ford_walk_south.jpg",
+    "audit/owen_hall/second_pass/sources/sv_11_south_courtyard_close.jpg",
+    "audit/owen_hall/second_pass/sources/sv_12_west_stair_closeup.jpg",
+    "audit/owen_hall/second_pass/r01/fresh_open_check.json",
+    "audit/owen_hall/second_pass/r01/changelog.md",
+    "research/second_pass/buildings/owen_hall/README.md"
+  ],
+  "reviewed_views": [
+    "audit/owen_hall/second_pass/r01/ext_01_south_courtyard_hero.png",
+    "audit/owen_hall/second_pass/r01/ext_02_south_loggia_se_portal.png",
+    "audit/owen_hall/second_pass/r01/ext_03_sw_oblique_stadium.png",
+    "audit/owen_hall/second_pass/r01/ext_04_se_oblique_stadium.png",
+    "audit/owen_hall/second_pass/r01/ext_05_west_jischke_facade.png",
+    "audit/owen_hall/second_pass/r01/ext_06_west_stair_closeup.png",
+    "audit/owen_hall/second_pass/r01/ext_07_nw_oblique_tower.png",
+    "audit/owen_hall/second_pass/r01/ext_08_north_dock_courtyard.png",
+    "audit/owen_hall/second_pass/r01/ext_09_east_ford_facade.png",
+    "audit/owen_hall/second_pass/r01/ext_10_aerial_roof_ortho.png",
+    "audit/owen_hall/second_pass/r01/plan_00_lower_level.png",
+    "audit/owen_hall/second_pass/r01/plan_01_floor1_main.png",
+    "audit/owen_hall/second_pass/r01/plan_02_floor2_res.png",
+    "audit/owen_hall/second_pass/r01/plan_03_floor3_res.png",
+    "audit/owen_hall/second_pass/r01/int_01_lobby_desk_sign.png",
+    "audit/owen_hall/second_pass/r01/int_02_south_lounge_hero.png",
+    "audit/owen_hall/second_pass/r01/int_03_lounge_piano_art.png",
+    "audit/owen_hall/second_pass/r01/int_04_study_center_comp.png",
+    "audit/owen_hall/second_pass/r01/int_05_kitchenette_sink.png",
+    "audit/owen_hall/second_pass/r01/int_06_rec_lounge_hussar.png",
+    "audit/owen_hall/second_pass/r01/int_07_rec_media_foosball.png",
+    "audit/owen_hall/second_pass/r01/int_08_central_laundry.png",
+    "audit/owen_hall/second_pass/r01/int_09_west_1f_corridor.png",
+    "audit/owen_hall/second_pass/r01/int_10_dorm_room_2f_west.png",
+    "audit/owen_hall/second_pass/r01/int_11_community_restroom_2f.png",
+    "audit/owen_hall/second_pass/r01/int_12_glazed_stairwell_s2w.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "scope": "exterior",
+      "location": "All exterior windows (ext_01..07, ext_09), brick/limestone/spandrel shaders, rooftop membrane (ext_10)",
+      "summary": "1) Exterior dorm, stairwell, basement, and SE entrance windows wash out to milky white/beige from bright white interiors/lights while paradoxically showing mirror-like interior reflections from inside (int_02, int_10, int_12). 2) South Loggia lower basement windows (ext_02) lack horizontal aluminum awning mullions. 3) Brick reads pale pinkish-salmon in sun (ext_05/06/09) and near-black in shadow (ext_03/04/07/08); teal spandrel is too pastel in sun; limestone is chalk-white in sun; roof membrane (ext_10) is flat untextured light gray.",
+      "action": "Use Geometry->Backfacing + Is Shadow Ray on OWEN_Glass_Exterior so outward-facing faces are dark sky-reflective architectural glass (eliminating daylight blowout across ext_01..09) while inward-facing faces are crystal-clear transparent (eliminating mirror reflections in int_02, int_10, int_12). Add horizontal aluminum awning mullions to South Loggia basement windows (ext_02). Calibrate brick (richer russet red with balanced roughness/value), teal porcelain spandrel (deeper seafoam-teal), warm buff-tan Indiana limestone, and weathered gravel/EPDM rooftop texture."
+    },
+    {
+      "id": "EXT-2",
+      "severity": "moderate",
+      "scope": "exterior",
+      "location": "6 exterior stairwell entries (ext_06), South Loggia & SE portal (ext_02), North Loading Dock (ext_08)",
+      "summary": "Exterior concrete stairwell steps & handrails (ext_06) are stark chalk-white so the handrails visually vanish against the steps and white doors (vs medium-gray concrete + brushed steel rails in official_owen_exterior_purdue.jpg). North Loading Dock brick wall (ext_08) is near-black in shadow with low-contrast dock bumpers/railings.",
+      "action": "Give exterior stair steps/cheek walls weathered medium-gray concrete and exterior handrails darker brushed galvanized/charcoal steel with visible top+mid rails and posts; sharpen silver aluminum window/spandrel trim contrast on South Loggia (ext_02) and black dock bumpers/steel guardrails + subtle brick relief on North dock wall (ext_08)."
+    },
+    {
+      "id": "INT-1",
+      "severity": "major",
+      "scope": "interior",
+      "location": "Glazed stairwell S2W (int_12), West 1F corridor (int_09), South Lounge SW link opening (int_03), Rec Lounge lower wall (int_07)",
+      "summary": "1) In int_12, the upper ascending stair balustrade has a horizontal bottom rail floating in mid-air and overhanging past the stair soffit corner instead of paralleling the sloped stringer, and the lower descending flight lacks an inner-well guardrail. 2) Left wall baseboard has a missing gap in int_09. 3) Un-trimmed beam/soffit gap shows above the SW link portal in int_03. 4) Raw exterior ashlar limestone wall bleeds directly onto the interior basement wall around the window in int_07 (back-right).",
+      "action": "Rebuild all 6 glazed stairwell balustrades so both top and bottom rails slope cleanly parallel to the stair stringer with zero floating overhang and add continuous inner-well guardrails on every flight. Close the baseboard gap in int_09, trim the SW link portal header cleanly in int_03, and clad the interior basement window wall in int_07 with clean interior painted drywall/trim."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "scope": "interior",
+      "location": "Central Laundry (int_08, plan_00), Hussar Club Rec Lounge (int_06, int_07, plan_00), Main Lobby (int_01), North Service / Lower NE Core (plan_00, plan_01)",
+      "summary": "Major common spaces are cavernous and under-furnished: Central Laundry (int_08) has ~75% empty white floor, 1 narrow table, 1 ceiling light, and no utility sink/bench/trash bins/signage; Hussar Club Rec Lounge (int_06, int_07) lacks wood-paneled wainscot, columns, memorabilia/trophy displays, pub/seating density, and cozy lighting; Main Lobby (int_01) lacks mailbox bank, package room detail, reception equipment, and architectural ceiling detail; 1F North service core & Lower NE room are nearly empty.",
+      "action": "Enrich Central Laundry (add island folding tables, utility sink w/ faucet, seating bench, lint/trash bins, wall 'LAUNDRY' signage, balanced multi-troffer lighting, and closer washer/dryer zoning). Upgrade Hussar Club Rec Lounge with warm walnut wainscot paneling, structural columns, Purdue/Hussar trophy display case, additional pub/lounge seating + vending/game tables, and warm pendant/recessed ceiling lighting. Enrich Main Lobby with brushed-aluminum mailbox bank, package shelves, desk keyboards/lamps/brochure stand/chairs, lounge planter & ceiling soffit/lighting."
+    },
+    {
+      "id": "INT-3",
+      "severity": "major",
+      "scope": "interior",
+      "location": "South Lounge (int_02, int_03), Study Center (int_04), Kitchenette (int_05), Corridor (int_09), Dorm Room (int_10), Community Restroom (int_11)",
+      "summary": "Placeholder low-craft props and room details across multiple interiors: blocky box piano w/ white stripe (int_03); sharp-edged slab sofas & sparse bare ceilings (int_02/03); empty grooved box 'bookshelf' & no keyboards/printer kiosk/glass partition (int_04); solid gray cube 'coffee maker', empty cylinder 'fruit bowl', flat slab cabinet doors, no range hood & dark bare back room (int_05); missing foreground corridor lights/EXIT sign/readable room plaques (int_09); stubby beds, drawerless desks, flat slab chairs, blank teal pinboard & stark white tile floor (int_10); blocky 90-deg faucets and completely hidden toilet/shower in restroom view (int_11).",
+      "action": "Upgrade interior craft across all rooms: detailed upright piano (white+black keys, music desk w/ sheet music, brass pedals) & beveled/pillowed sofas + table decor (int_02/03); real stocked bookshelves, keyboards/mice, printer kiosk, wall art & marker tray in Study Center (int_04); true recessed-panel Shaker cabinet doors, stainless range hood, real coffee maker w/ glass carafe, filled fruit bowl & lit rear room in Kitchenette (int_05); foreground corridor troffers, glowing EXIT sign, readable numbered bronze plaques & realistic brass L-levers (int_09); full-length dorm beds w/ plump pillows/folded throws, desks w/ drawer stacks & lamps, 4-legged contoured chairs, pinned notes/posters on bulletin board & warm LVT/carpet floor (int_10); curved gooseneck faucets and re-angled restroom camera/open stall door clearly showing both porcelain toilet and tiled shower stall (int_11)."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/owen_hall.blend verified as bb910cad65dd3f8132d29e221557e4256016f2fc57c1be5a05fd54606b65ca8f (5,841,374 bytes, real .blend), matching r01/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All 17 primary sources verified (official_owen_exterior_purdue.jpg, official_owen_ground_plan_purdue.png, sv_01..sv_12 April 2026 leaf-off rectilinear GSV, esri_z19_aerial_clean.png, esri_z19_footprint_overlay.png, purdue_gis_fid38.json, ndhm_heights_owen.json)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "5 concrete exterior and interior discrepancies identified (EXT-1, EXT-2, INT-1, INT-2, INT-3): exterior daylight glazing blowout + inward mirror reflections, brick/limestone/spandrel daylight calibration, exterior stair/dock contrast, floating stairwell bottom rail (int_12), sparse Laundry/Rec/Lobby spaces, and low-craft placeholder props."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json matches exact saved .blend SHA bb910cad65dd3f8132d29e221557e4256016f2fc57c1be5a05fd54606b65ca8f (12 meshes, 489 lights, 0/0 strict polygon SAT overlaps, 0/1,232 blocked exterior glazing), and 26/26 PNG renders strictly post-date the saved .blend (dt = +522.1s to +3217.6s, 0 older)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms Building_owen_hall / Asset_owen_hall / AssetRoot_owen_hall, 0 stray objects, 0 cameras, 0 fonts, 0/489 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms 6/6 packed RGBA textures, 0 unpacked external images, 0 linked libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms local bounds X [-51.279, 43.6661], Y [-53.5274, 55.7141], Z [-1.25, 11.0] m matching Purdue GIS OBJECTID 38, local_coordinates: true placement origin [-591.1125, 537.6000] m, and surveyed 2018 3DEP LiDAR heights with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false
+}

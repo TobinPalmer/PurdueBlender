@@ -1,0 +1,73 @@
+{
+  "module_id": "precinct_memorial_mall_union",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_memorial_mall_union.blend",
+  "asset_sha256": "c42181d7376e5287f221af8f9a5d2396452908672726ba92a00255ffd6ac364f",
+  "builder_script_sha256": "bf4eb17c5b26b302b40a9a48a74d7b0c9e5622e30e4508356f8fd99e41752bd5",
+  "reviewer": "reviewer-2",
+  "reviewed_at": "2026-12-08T18:52:00Z",
+  "score": 9.8,
+  "max_score": 10.0,
+  "acceptance_bar": 10.0,
+  "accepted": false,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact alignment across Memorial Mall, Oval Drive, preserved Loeb Fountain surround (100% clean circular stitch, 0 Loeb instances), John Purdue's Grave, Unfinished Block P, Purdue Gateway Piers, PMU South Plaza, Stewart/Hicks surround, Founders Garden Radial Plaza, and University Hall East Forecourt. Independently verified 0 building clipping across 533 footprints, 0 OOB vertices across all 6 static meshes, and 0 OOB instances across [-160, 280) x [-370, -130)."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.3,
+      "max_score": 2.5,
+      "notes": "Exceptional hardscape craftsmanship across PMU South herringbone plaza (03, 08), John Purdue's Grave (07), Unfinished Block P medallion & curved seatwalls (04), Founders Garden radial plaza (05), and Oval Drive curb stitch (06) with zero green slivers under seatwalls. Deducted -0.2 for one visual defect blocking 10.0/10: in build_precinct_memorial_mall_union.py lines 801-803, Mat_Brick_Purdue_SoldierBorder ribbons are emitted at Z_BRICK (+0.033m, above Z_WALK +0.030m) without clipping/suppressing border quads inside crossing or parallel concrete walkways, causing red brick lines to slice straight across concrete walkway intersections on Memorial Mall (01, 02) and straight down the middle of the concrete walk east of Unfinished Block P toward Stewart Center (04)."
+    },
+    "vegetation_realism_species_habit_and_canopy_density": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "1,596 strictly linked multi-LOD Purdue Arboretum instances (345 trees incl. 174 LOD0 hero specimens, 129 cast-iron grates on paved plazas, 189 mulch rings on turf, 933 shrubs/perennials/ornamental grasses strictly inside curbed dark-mulch beds, zero bare-paving shrubs). Lush manicured Memorial Mall turf with zero Oval Drive bleed (02, 06) and vibrant Founders Garden / PMU ornamental beds (03, 05, 08)."
+    },
+    "street_furniture_signage_and_campus_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "172 strictly linked Purdue street-furniture instances (fluted single/double acorn lampposts, teak-limestone & steel-slat benches on flush alcoves, bike racks, Code Blue towers, waste/recycling stations on concrete pads, granite & pedestrian light bollards, 4 unobstructed Wayfinding Monoliths) plus iconic custom-crafted John Purdue's Grave (07), Unfinished Block P Monument (04), and Purdue Gateway Piers."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "40,424 static faces across 6 ultra-clean merged meshes (<<150k cap), 0 local duplicated materials, 0 non-library instances, 0 OOB static vertices across all 6 meshes, forward-slash '//../libraries/...' portable relative links confirmed in Blender 5.3 read logs, and independent verify_site_module.py 7/7 gates PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Genuine museum-quality Purdue architectural photography across 02, 03, 05, 06, 07, and 08 — once the single overlapping walkway soldier-border defect in 01/02/04 is cleared, this is an indisputable 10.0/10 Hero Precinct."
+    }
+  },
+  "findings": [
+    "[ONLY FIX FOR 10.0/10 - Overlapping Brick Soldier Borders Cutting Across Concrete Walkways (01, 02, 04)] In build_precinct_memorial_mall_union.py lines 801-803, Mat_Brick_Purdue_SoldierBorder strips sit at Z_BRICK=+0.033m above Z_WALK=+0.030m without suppressing border quads that fall inside crossing or overlapping parallel concrete walkways. This draws red brick stripes straight through every concrete intersection on Memorial Mall (01, 02) and straight down the center of the concrete walkway heading east from Unfinished Block P to Stewart Center (04). Fix by either emitting walkway border strips cleanly beneath crossing concrete (Z=Z_WALK-0.002=0.028m, still +13mm above Z_TURF=0.015m) OR skipping any soldier-border quad whose center lies inside another walkway's concrete core (or plaza concrete), so brick soldier bands frame ONLY outer turf edges."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping": true,
+    "z_stack_compliance": true,
+    "instance_only_foliage_and_props": true,
+    "zero_duplicated_local_materials": true,
+    "strict_zero_oob_vertices_and_instances": true,
+    "loeb_fountain_preserved_untouched": true
+  },
+  "independent_verification": {
+    "verify_report": "audit/site/precinct_memorial_mall_union/review_r01/verify_independent.json",
+    "exported_collection": "Precinct_Memorial_Mall_Union",
+    "static_mesh_objects": 6,
+    "static_total_faces": 40424,
+    "instances_total": 1768,
+    "local_materials": 0,
+    "non_library_instances": 0,
+    "oob_meshes": 0,
+    "oob_instances": 0,
+    "loeb_instances": 0,
+    "errors": 0,
+    "warnings": 0
+  }
+}

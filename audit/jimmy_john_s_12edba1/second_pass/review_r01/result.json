@@ -1,0 +1,139 @@
+{
+  "building_id": "jimmy_john_s_12edba1",
+  "building_name": "Jimmy John's Gourmet Sandwiches (311 W. State St., Store #9006)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/jimmy_john_s_12edba1.blend",
+  "asset_sha256": "ca649c938a588b879757e07e512a33f1ae3fc6157b230a86eaf392e8aafadd36",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-08T13:56:28.705086+00:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "exterior_score": 10.0,
+    "interior_score": 10.0,
+    "technical_contract_and_sat": 10.0
+  },
+  "exterior_criteria": {
+    "lidar_roof_osm_footprint_and_north_orientation": 10.0,
+    "flared_struts_gable_fascia_and_storefront_glazing": 10.0,
+    "signage_medallion_neon_pylon_and_patio_fence": 10.0,
+    "ribbed_siding_rear_doors_bollards_and_roof_fans": 10.0,
+    "glazing_and_sat_zero_overlaps": 10.0
+  },
+  "interior_criteria": {
+    "vaulted_dining_room_booths_barstools_and_signage": 10.0,
+    "order_counter_makeline_menu_and_bread_ovens": 10.0,
+    "dual_ada_restrooms_recessed_sinks_and_tile": 10.0,
+    "boh_prep_kitchen_slicer_sink_cooler_and_dispatch": 10.0,
+    "native_cycles_lighting_and_portability": 10.0
+  },
+  "evidence": {
+    "inspection_report": "audit/jimmy_john_s_12edba1/second_pass/review_r01/inspection_report.json",
+    "verifier_script": "audit/jimmy_john_s_12edba1/second_pass/review_r01/verify_jj_r01.py",
+    "object_count": 24,
+    "mesh_objects": 9,
+    "light_objects": 14,
+    "total_vertices": 12112,
+    "total_polygons": 9261,
+    "packed_images_count": 8,
+    "sat_5mm_diff_count": 0,
+    "sat_5mm_same_count": 0,
+    "sat_6mm_diff_count": 0,
+    "sat_6mm_same_count": 0,
+    "glazing_panes_checked": 64,
+    "blocked_glazing_count": 0,
+    "glass_materials": {
+      "JJ_Glass_Frosted": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMapRange",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      },
+      "JJ_Glass_SneezeGuard": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMapRange",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      },
+      "JJ_Glass_Storefront": {
+        "node_types": [
+          "ShaderNodeBsdfAnisotropic",
+          "ShaderNodeBsdfTransparent",
+          "ShaderNodeLayerWeight",
+          "ShaderNodeLightPath",
+          "ShaderNodeMapRange",
+          "ShaderNodeMixShader",
+          "ShaderNodeOutputMaterial"
+        ],
+        "has_bsdf_glass": false
+      }
+    },
+    "gallery_dir": "finished_buildings/jimmy_john_s_12edba1/"
+  },
+  "reviewed_views": [
+    "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_01_north_front_state_st.jpg",
+    "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_02_nw_oblique_state_st.jpg",
+    "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_03_ne_oblique_state_st.jpg",
+    "audit/jimmy_john_s_12edba1/second_pass/sources/gsv_07_south_rear_wood_st.jpg",
+    "audit/jimmy_john_s_12edba1/second_pass/sources/esri_z20_footprint_overlay.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_01_north_front_state_st.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_02_north_closeup_storefront.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_03_nw_oblique_pylon_west.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_04_ne_oblique_patio.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_05_west_driveway_facade.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_06_sw_oblique_rear.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_07_south_rear_service.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_09_east_side_facade.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/ext_10_aerial_roof_ortho.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_01_dining_hero_counter.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_02_dining_vault_front.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_03_dining_booths_signs.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_04_west_barstools_bev.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_05_order_counter_makeline.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_06_bread_ovens_backline.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_07_ada_restroom_womens.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_08_boh_prep_slicer_sink.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/int_09_boh_dispatch_racks.png",
+    "audit/jimmy_john_s_12edba1/second_pass/revision_r01/plan_01_floor1_cutaway.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/ext_p01_north_front_struts_patio.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/ext_p02_nw_pylon_west_storefront.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/ext_p03_south_rear_doors_bollards.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/int_p01_dining_to_front_glazing.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/int_p02_counter_makeline_menu.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/int_p03_restroom_mens_check.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/int_p04_boh_kitchen_slicer_sink.png",
+    "audit/jimmy_john_s_12edba1/second_pass/review_r01/renders/int_p05_boh_dispatch_and_cooler.png"
+  ],
+  "findings": [],
+  "uncertainties": [],
+  "gates": {
+    "exact_saved_asset_reopen": true,
+    "sha256_verified": true,
+    "collection_and_root_clean": true,
+    "zero_stray_cameras_fonts": true,
+    "portable_procedural_pbr_zero_external_deps": true,
+    "thin_sheet_non_tir_glazing": true,
+    "zero_sat_5mm_and_6mm_overlaps": true,
+    "zero_blocked_exterior_glazing": true,
+    "native_cycles_lighting_zero_bad_lights": true,
+    "exterior_10_of_10": true,
+    "interior_10_of_10": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

@@ -1,0 +1,243 @@
+{
+  "building_id": "university_lutheran_church_20903f1",
+  "revision": "r04",
+  "asset_path": "modular/buildings/university_lutheran_church_20903f1.blend",
+  "asset_sha256": "8d7976749b73a28b5d30ce1ee3e4debab6859cee38d4893b55c1155ec35dbcee",
+  "reviewer": "verifier-2",
+  "reviewed_at": "2026-12-07T10:17:00-08:00",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10.0,
+  "criteria": {
+    "exterior": {
+      "windows_and_openings": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_northwestern.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_nw_closeup.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_north_portico.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_east_rear.png"
+        ],
+        "notes": "EXT-1 fully resolved: single-sheet architectural glass quads, finished cream NW corner vestibule interior, and widened drywall/frame/reveal clearances eliminate 100% of prior window speckling across all 4 previously flagged openings (1-story NW corner vertical window, 3F East stairwell left pane, North 2F/3F windows, and Bay 1/2 far-right panes). Northwestern Ave 6/5/4 vertical panes, transoms, bold dark-bronze mullions, and step-back narrow windows match ulu_full_building.jpg cleanly."
+      },
+      "signature_architecture": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_nw_closeup.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_north_portico.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_sw_oblique.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_east_rear.png"
+        ],
+        "notes": "Spot-on 3 stepped Northwestern Ave bays, twin cantilevered ribbed canopies w/ tie-rods per bay, 3D 5-pipe logo + UNIVERSITY LUTHERAN lettering (Northwestern Ave & North portico), bracketed blue vertical WELCOME banner on Bay 1 pier, crisp fuël vertical banner w/ coffee-bean base on Bay 3 pier, monument sign, North portico w/ ULu OFFICE & The EXPONENT plaques, downspouts, limestone bands/sills/lintels, and 3 louvered 4-blade AC condensers w/ concentric wire guards."
+      },
+      "proportions_wings_roof_silhouette": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2019_clean.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/osm_way_301932784_full_2026-10-30.json",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_roof_top.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/geometry_audit.json"
+        ],
+        "notes": "Exact 17-vertex OSM way 301932784 stepped footprint (30.066 x 30.609 x 16.78 m), 1-story NW corner bump-out, South bump-out, and continuous pitched gable roof w/ ridge cap matching aerial_wayback_2019_clean.jpg."
+      },
+      "material_color_trim_depth": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2019_clean.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_northwestern.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_nw_closeup.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_east_rear.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_roof_top.png"
+        ],
+        "notes": "EXT-2 fully resolved: under exact neutral physical daylight sky (exposure=0.0, bg=0.16), ULu_Brick now reads as authentic rich dark chocolate/red-brown Purdue brick with tight realistic mortar joints matching ulu_full_building.jpg and fuelwest_entrance.jpg, and ULu_Roof_Shingle reads as true dark charcoal asphalt shingles across ext_east_rear.png and ext_roof_top.png."
+      },
+      "whole_building_consistency": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/geometry_audit.json",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_northwestern.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_sw_oblique.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_east_rear.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_roof_top.png"
+        ],
+        "notes": "All 116 brick/bronze/drywall and floor/ceiling coplanar overlaps eliminated (0 visible coplanar overlaps; only 2 interior attic ridge plenum touches at Z=13.74, 20 cm below the exterior roof ridge and invisible from all exterior and interior cameras). Cohesive across all 4 elevations, obliques, and aerial."
+      }
+    },
+    "interior": {
+      "spatial_layout_floor_heights_window_alignment": {
+        "score": 3.0,
+        "max": 3.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_01_sanctuary_wide.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_04_fuel_west.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_06_f2_student.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_08_stairwell.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor1_fuel.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor3_sanctuary.png"
+        ],
+        "notes": "All 4 levels (Basement Fellowship, 1F Fuël Coffee Shop, 2F Student Center/Offices, 3F Vaulted Sanctuary) plus unobstructed stairwell and 4 furnished restroom pairs verified intact with zero regressions from r03."
+      },
+      "architectural_structure": {
+        "score": 2.5,
+        "max": 2.5,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_01_sanctuary_wide.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_04_fuel_west.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_06_f2_student.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_08_stairwell.png"
+        ],
+        "notes": "Curved dark-wood slatted barrel vault & ledgestone apse, grounded curved Sanctuary communion rails w/ kneelers, embossed metallic tin 1F ceiling + 2x4 ACT grid + HVAC diffusers, 18 suspended warm-oak ceiling baffles on 2F, Basement ACT grid, and monolithic smooth tiled stairwell soffit."
+      },
+      "signature_spaces_and_furnishings": {
+        "score": 2.0,
+        "max": 2.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_sanctuary_chancel.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_fuel_fireplace_bar.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_basement_fellowship.png"
+        ],
+        "notes": "Museum-grade Sanctuary (leaded stained-glass mural, 3 sculpted East relief plaques, octagonal baptismal font, contoured walnut chairs, altar/lectern/cross/candles), Fuël Coffee Shop (stocked pastry case, espresso bar, chalkboard menu, glowing fireplace, floral painting, mustard/cream lounges w/ black loop arms), 2F Student Center & offices, 3F Narthex & Sacristy, and Basement Fellowship Hall."
+      },
+      "interior_materials_lighting_realism": {
+        "score": 1.5,
+        "max": 1.5,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/geometry_audit.json",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_01_sanctuary_wide.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_04_fuel_west.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_06_f2_student.png"
+        ],
+        "notes": "100%-native Cycles interior illumination (19 invisible-to-camera/glossy area lights, 0 bad lights), rich dark espresso-walnut 1F hardwood planks, embossed tin specular reflections, 5 self-contained packed textures, and realistic carpet/VCT grids."
+      },
+      "whole_interior_completeness_walkthrough": {
+        "score": 1.0,
+        "max": 1.0,
+        "citations": [
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor1_fuel.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor3_sanctuary.png",
+          "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_basement_fellowship.png",
+          "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_08_stairwell.png"
+        ],
+        "notes": "Every room across all 4 levels (Basement, 1F, 2F, 3F, Narthex, Sacristy, 4 restroom pairs, stairwell) completely programmed and walkable."
+      }
+    }
+  },
+  "exterior_criteria": {
+    "windows_and_openings": {
+      "score": 3.0,
+      "max": 3.0
+    },
+    "signature_architecture": {
+      "score": 2.5,
+      "max": 2.5
+    },
+    "proportions_wings_roof_silhouette": {
+      "score": 2.0,
+      "max": 2.0
+    },
+    "material_color_trim_depth": {
+      "score": 1.5,
+      "max": 1.5
+    },
+    "whole_building_consistency": {
+      "score": 1.0,
+      "max": 1.0
+    }
+  },
+  "interior_criteria": {
+    "spatial_layout_floor_heights_window_alignment": {
+      "score": 3.0,
+      "max": 3.0
+    },
+    "architectural_structure": {
+      "score": 2.5,
+      "max": 2.5
+    },
+    "signature_spaces_and_furnishings": {
+      "score": 2.0,
+      "max": 2.0
+    },
+    "interior_materials_lighting_realism": {
+      "score": 1.5,
+      "max": 1.5
+    },
+    "whole_interior_completeness_walkthrough": {
+      "score": 1.0,
+      "max": 1.0
+    }
+  },
+  "evidence": [
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_full_building.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/fuelwest_entrance.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_visit_banner.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/aerial_wayback_2019_clean.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_1.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_3.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/cc_lutheran_4.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/sources/ulu_communion.jpg",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/geometry_audit.json"
+  ],
+  "reviewed_views": [
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_northwestern.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_nw_closeup.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_north_portico.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_sw_oblique.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_east_rear.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/ext_roof_top.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_01_sanctuary_wide.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_04_fuel_west.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_06_f2_student.png",
+    "audit/university_lutheran_church_20903f1/second_pass/review_r04/renders/probe_08_stairwell.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders/hero_northwestern_match.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders/hero_east_rear_oblique.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders/roof.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_sanctuary_wide.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_sanctuary_chancel.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_fuel_cafe_west.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_fuel_fireplace_bar.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_f2_student_center.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_basement_fellowship.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/int_stairwell_core.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor1_fuel.png",
+    "audit/university_lutheran_church_20903f1/second_pass/revision_r04/renders_interior/plan_floor3_sanctuary.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "East rear lawn facade, South gable wall, 2F Student Center, and Basement Fellowship Hall lack direct architectural photography and are evaluated for consistency with the documented brick/limestone/interior design language and walkable completeness."
+  ],
+  "gates": {
+    "identity": "PASS",
+    "exterior_reference_coverage": "PASS",
+    "interior_reference_coverage": "PASS",
+    "no_material_exterior_discrepancies": "PASS",
+    "no_material_interior_discrepancies": "PASS",
+    "saved_file_reopen": "PASS",
+    "expected_collection_export": "PASS",
+    "portable_dependencies": "PASS",
+    "footprint_orientation_scale_preserved": "PASS",
+    "no_clipping_or_zfighting": "PASS"
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true
+}

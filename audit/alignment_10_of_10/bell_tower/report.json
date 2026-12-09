@@ -1,0 +1,144 @@
+{
+  "building_id": "bell_tower",
+  "rank": "R3",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/bell_tower.blend",
+  "collection_name": "Asset_bell_tower",
+  "asset_sha256": "c663fd9c3c80b19122e55aadd3439b945166cc79b82b4f1b754e7b53627691c1",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 290,
+    "bldg_abbr": "BELL",
+    "address": "325 Centennial Mall Drive, West Lafayette, IN 47907",
+    "cached_footprint": "research/second_pass/buildings/bell_tower/sources/purdue_footprint.json",
+    "aerial_reference": "research/second_pass/buildings/bell_tower/sources/aerial_world_imagery.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -34.979,
+        -27.258
+      ],
+      [
+        -16.829,
+        -9.134
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -31.118,
+      -12.981
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -31.122,
+      -12.984
+    ],
+    "gis_area_m2": 30.0,
+    "gis_dominant_heading_deg": 39.312
+  },
+  "master_placement_check": {
+    "placement_empty": "Placement_bell_tower",
+    "master_location_xyz_m": [
+      -31.121593,
+      -12.983627,
+      0.0
+    ],
+    "master_rotation_euler_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "master_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "manifest_placement_origin_xy_m": [
+      -31.121594,
+      -12.983627
+    ],
+    "master_vs_manifest_delta_m": 1e-06,
+    "library_filepath": "//modular\\buildings\\bell_tower.blend",
+    "instance_collection": "Asset_bell_tower",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -31.122,
+    -12.984
+  ],
+  "after_world_xy_centroid_m": [
+    -31.122,
+    -12.984
+  ],
+  "before_world_bounds_m": [
+    [
+      -35.376,
+      -26.867
+    ],
+    [
+      -17.238,
+      -8.729
+    ],
+    [
+      0.0,
+      48.768
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -35.376,
+      -26.867
+    ],
+    [
+      -17.238,
+      -8.729
+    ],
+    [
+      0.0,
+      48.768
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -34.983,
+      -27.261
+    ],
+    [
+      -16.845,
+      -9.123
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.005,
+  "model_heading_deg": 39.361,
+  "rotation_err_deg": 0.05,
+  "z_min_m": 0.0,
+  "z_max_m": 48.768,
+  "ground_elevation_notes": "Structural granite plinths (Base_Granite_Plinth_*) and Pavilion_Paver_Floor sit cleanly at Z=0.0000m (zero floating, zero sinking). Note: campus_site.blend Centennial_Mall_WALC_Plaza_Concrete_Base sits at Z=0.10m across X=[-55,85], Y=[-65,65] (site-mesh datum offset; building itself properly grounded at Z=0.0 per campus standard).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 28.87,
+    "nearest_road": "Purdue_Road_Asphalt_Surface (28.87m clear)",
+    "nearest_neighbors": [
+      {
+        "id": "psychological_sciences",
+        "min_dist_m": 36.34,
+        "overlap": false
+      },
+      {
+        "id": "walc",
+        "min_dist_m": 39.74,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -31.121594,
+    -12.983627
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/bell_tower/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/bell_tower/ground_elevation_check.png"
+  },
+  "notes": "All 4 rotated base piers match Purdue GIS FID 290 (39.36 deg CCW) and Esri World Imagery within <=0.05m. Placement_bell_tower in purdue_campus_master.blend matches manifest placement_origin_xy_m with zero rotation/Z error. Note: manifest.json cached local_bounds_m ([-3.13,3.13]) is slightly stale vs actual evaluated bounds ([-4.255,4.255] including cornices/rotated base); no asset or placement move required."
+}

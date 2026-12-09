@@ -1,0 +1,40 @@
+{
+  "building_id": "bindley_bioscience_center",
+  "rank": 172,
+  "verifier": "verifier-1",
+  "asset_sha256": "661ae48a93f24dd40be36b6f7853dce006627483840b59637fec99b2374b7968",
+  "passed": true,
+  "xy_error_m": 0.383,
+  "rotation_err_deg": -0.075,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 605/324 (BIND, 1203 Mitch Daniels Blvd) & Esri aerial; Z=2m/5m err 0.383m (main shell 0.03m X; south canopy & ~0.45m projecting glass bay windows match architecture), rot -0.08 deg, clean Z_min=0.000m flush, roads >=8.46m & neighbors >=20.6m clear (joins Birck-Bindley skybridge cleanly). Placement (-825.972, -512.008) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_bindley_bioscience_center",
+    "mesh_object_count": 527,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -825.972473,
+      -512.008301,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 2.3e-05,
+    "evaluated_world_bounds_m": [
+      [
+        -842.8958,
+        -805.2192
+      ],
+      [
+        -563.4665,
+        -464.0995
+      ],
+      [
+        0.0,
+        14.5
+      ]
+    ],
+    "road_clearance_min_m": 8.46,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; primary shell hugs GIS/aerial cleanly, projecting bay windows match design, and plinth sits flush at Z=0.0."
+  }
+}

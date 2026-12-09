@@ -589,7 +589,7 @@ def mat_plain(name, color, rough=0.6, metal=0.0, spec=0.5, noise=0.0, emit=None,
     return m
 
 
-def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.85):
+def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.84):
     m, nt, out = _new_mat(name)
     b = _principled(nt, c1, rough)
     uv = _uv(nt)
@@ -600,30 +600,53 @@ def mat_brick(name, c1, c2, mortar, bw=0.2127, rh=0.0677, ms=0.0095, rough=0.85)
     br.squash_frequency = 1
     _set(br, 'Scale', 1.0)
     _set(br, 'Mortar Size', ms)
-    _set(br, 'Mortar Smooth', 0.1)
-    _set(br, 'Bias', 0.0)
+    _set(br, 'Mortar Smooth', 0.12)
+    _set(br, 'Bias', -0.08)
     _set(br, 'Brick Width', bw)
     _set(br, 'Row Height', rh)
     nt.links.new(uv, br.inputs['Vector'])
-    f = _noise(nt, uv, 2.5, 3.0)
-    c1b = tuple(k * 0.82 for k in c1)
-    nt.links.new(_ramp(nt, f, c1b, c1, 0.35, 0.65), br.inputs['Color1'])
-    br.inputs['Color2'].default_value = _rgba(c2)
+    # Multi-scale brick variegation: subtle kiln-fired crimson/russet/clinker variation across wall
+    f1 = _noise(nt, uv, 3.2, 4.0, 0.6)
+    f2 = _noise(nt, uv, 0.75, 2.0, 0.5)
+    c1a = tuple(k * 0.72 for k in c1)
+    c1b = tuple(min(1.0, k * 1.18) for k in c1)
+    nt.links.new(_ramp(nt, f1, c1a, c1b, 0.25, 0.75), br.inputs['Color1'])
+    c2a = tuple(k * 0.78 for k in c2)
+    c2b = tuple(min(1.0, k * 1.25) for k in c2)
+    nt.links.new(_ramp(nt, f2, c2a, c2b, 0.30, 0.72), br.inputs['Color2'])
     br.inputs['Mortar'].default_value = _rgba(mortar)
     nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
-    _bump(nt, b, br.outputs['Fac'], 0.25, 0.01, invert=True)
+    _bump(nt, b, br.outputs['Fac'], 0.32, 0.012, invert=True)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
 
-def mat_stone(name, c0, c1, rough=0.7, scale=1.6, bump=0.08):
+def mat_stone(name, c0, c1, rough=0.68, scale=1.6, bump=0.08, joints=False):
     m, nt, out = _new_mat(name)
     b = _principled(nt, c1, rough)
     uv = _uv(nt)
     f = _noise(nt, uv, scale, 5.0, 0.6)
-    nt.links.new(_ramp(nt, f, c0, c1, 0.25, 0.75), b.inputs['Base Color'])
-    f2 = _noise(nt, uv, 40.0, 3.0, 0.5)
-    _bump(nt, b, f2, bump, 0.005)
+    col_out = _ramp(nt, f, c0, c1, 0.22, 0.78)
+    if joints:
+        # Subtle dressed Indiana limestone ashlar joints & per-block tonal nuance
+        br = nt.nodes.new('ShaderNodeTexBrick')
+        br.offset = 0.5
+        br.offset_frequency = 2
+        _set(br, 'Scale', 1.0)
+        _set(br, 'Mortar Size', 0.005)
+        _set(br, 'Mortar Smooth', 0.35)
+        _set(br, 'Brick Width', 1.35)
+        _set(br, 'Row Height', 0.52)
+        nt.links.new(uv, br.inputs['Vector'])
+        nt.links.new(col_out, br.inputs['Color1'])
+        br.inputs['Color2'].default_value = _rgba(tuple(k * 0.94 for k in c1))
+        br.inputs['Mortar'].default_value = _rgba(tuple(k * 0.76 for k in c0))
+        nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+        _bump(nt, b, br.outputs['Fac'], 0.14, 0.006, invert=True)
+    else:
+        nt.links.new(col_out, b.inputs['Base Color'])
+        f2 = _noise(nt, uv, 40.0, 3.0, 0.5)
+        _bump(nt, b, f2, bump, 0.005)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -651,33 +674,79 @@ def mat_ashlar(name, c0, c1, mortar, bw=1.25, rh=0.46, rough=0.7):
     return m
 
 
-def mat_tile(name, c0, c1, period=0.26, course=0.36):
+def mat_tile(name, c0, c1, period=0.22, course=0.34):
+    """Weathered crimson-terracotta ribbed barrel clay roof tile with crisp fluted ribs and course shadow."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, c1, 0.6)
+    b = _principled(nt, c1, 0.58)
     uv = _uv(nt)
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
     w.bands_direction = 'X'
-    _set(w, 'Scale', 1.0 / period / 3.1416 * 3.1416)
+    w.wave_profile = 'SIN'
+    _set(w, 'Scale', 1.0 / period)
     _set(w, 'Distortion', 0.0)
     nt.links.new(uv, w.inputs['Vector'])
     w2 = nt.nodes.new('ShaderNodeTexWave')
     w2.wave_type = 'BANDS'
     w2.bands_direction = 'Y'
+    w2.wave_profile = 'SAW'
     _set(w2, 'Scale', 1.0 / course)
     _set(w2, 'Distortion', 0.0)
     nt.links.new(uv, w2.inputs['Vector'])
-    mx = nt.nodes.new('ShaderNodeMath')
-    mx.operation = 'MULTIPLY'
-    nt.links.new(w.outputs['Fac'], mx.inputs[0])
-    nt.links.new(w2.outputs['Fac'], mx.inputs[1])
-    f = _noise(nt, uv, 0.7, 3.0)
-    add = nt.nodes.new('ShaderNodeMath')
-    add.operation = 'ADD'
-    nt.links.new(mx.outputs[0], add.inputs[0])
-    nt.links.new(f, add.inputs[1])
-    nt.links.new(_ramp(nt, add.outputs[0], c0, c1, 0.25, 1.1), b.inputs['Base Color'])
-    _bump(nt, b, w.outputs['Fac'], 0.45, 0.03)
+    # Combine strong vertical rib shading + horizontal course overlap + subtle weathering mottling
+    m1 = nt.nodes.new('ShaderNodeMath')
+    m1.operation = 'MULTIPLY'
+    nt.links.new(w.outputs['Fac'], m1.inputs[0])
+    m1.inputs[1].default_value = 0.55
+    m2 = nt.nodes.new('ShaderNodeMath')
+    m2.operation = 'MULTIPLY'
+    nt.links.new(w2.outputs['Fac'], m2.inputs[0])
+    m2.inputs[1].default_value = 0.25
+    add1 = nt.nodes.new('ShaderNodeMath')
+    add1.operation = 'ADD'
+    nt.links.new(m1.outputs[0], add1.inputs[0])
+    nt.links.new(m2.outputs[0], add1.inputs[1])
+    f = _noise(nt, uv, 0.9, 4.0, 0.6)
+    m3 = nt.nodes.new('ShaderNodeMath')
+    m3.operation = 'MULTIPLY'
+    nt.links.new(f, m3.inputs[0])
+    m3.inputs[1].default_value = 0.35
+    add2 = nt.nodes.new('ShaderNodeMath')
+    add2.operation = 'ADD'
+    nt.links.new(add1.outputs[0], add2.inputs[0])
+    nt.links.new(m3.outputs[0], add2.inputs[1])
+    nt.links.new(_ramp(nt, add2.outputs[0], c0, c1, 0.15, 0.95), b.inputs['Base Color'])
+    # Strong fluted tile rib bump combined with course lap
+    bh = nt.nodes.new('ShaderNodeMath')
+    bh.operation = 'ADD'
+    nt.links.new(m1.outputs[0], bh.inputs[0])
+    nt.links.new(m2.outputs[0], bh.inputs[1])
+    _bump(nt, b, bh.outputs[0], 0.85, 0.045)
+    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    return m
+
+
+def mat_ceiling_grid(name, c_tile=(0.82, 0.80, 0.76), c_bar=(0.64, 0.63, 0.60), cell=0.61):
+    """2x2 ft suspended acoustic ceiling tile with crisp recessed T-bar grid and subtle warm mineral speckle."""
+    m, nt, out = _new_mat(name)
+    b = _principled(nt, c_tile, 0.88)
+    uv = _uv(nt)
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.0
+    br.offset_frequency = 1
+    _set(br, 'Scale', 1.0)
+    _set(br, 'Mortar Size', 0.018)
+    _set(br, 'Mortar Smooth', 0.08)
+    _set(br, 'Brick Width', cell)
+    _set(br, 'Row Height', cell)
+    nt.links.new(uv, br.inputs['Vector'])
+    f = _noise(nt, uv, 24.0, 5.0, 0.65)
+    c0 = tuple(k * 0.94 for k in c_tile)
+    nt.links.new(_ramp(nt, f, c0, c_tile, 0.3, 0.75), br.inputs['Color1'])
+    br.inputs['Color2'].default_value = _rgba(c_tile)
+    br.inputs['Mortar'].default_value = _rgba(c_bar)
+    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    _bump(nt, b, br.outputs['Fac'], 0.22, 0.008, invert=True)
     nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     return m
 
@@ -728,25 +797,28 @@ MATDEF = {
     # r02: the r01 review measured rendered brick ~156/128/116 (10-25 % light vs photos 118-144/95-113/89-98) and
     # limestone ~186/187/182 (cool vs warm cream 194-231/189-223/183-203), so brick and mortar are ~22 % darker
     # (linear) and the limestone family is warmer and slightly lighter.
-    'brick': lambda n: mat_brick(n, (0.21, 0.066, 0.043), (0.128, 0.039, 0.026), (0.36, 0.30, 0.20)),
+    # r03: enriched variegated Purdue reddish-crimson brick (matching front_full_1600 / streetview_northwest_2017),
+    # deeper weathered crimson-terracotta ribbed tile roof (maps_far_front_georgeon_2017 / oep_wthr_southwest_view),
+    # subtle Indiana limestone ashlar joints, darker recessed AC housings, and gridded warm acoustic ceilings.
+    'brick': lambda n: mat_brick(n, (0.24, 0.048, 0.032), (0.095, 0.022, 0.017), (0.39, 0.34, 0.26)),
     'brick_court': lambda n: mat_brick(n, (0.42, 0.30, 0.19), (0.34, 0.24, 0.15), (0.45, 0.42, 0.37)),
-    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55)),
-    'lime_carved': lambda n: mat_stone(n, (0.53, 0.48, 0.395), (0.65, 0.59, 0.49), 0.75, 3.0, 0.15),
-    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.46, 0.42, 0.35), 1.6, 0.78),
-    'incised': lambda n: mat_plain(n, (0.17, 0.15, 0.12), 0.9),
+    'lime': lambda n: mat_stone(n, (0.58, 0.53, 0.44), (0.74, 0.67, 0.55), joints=True),
+    'lime_carved': lambda n: mat_stone(n, (0.52, 0.47, 0.385), (0.66, 0.60, 0.50), 0.74, 3.2, 0.18),
+    'ashlar': lambda n: mat_ashlar(n, (0.57, 0.52, 0.43), (0.69, 0.625, 0.52), (0.44, 0.40, 0.33), 1.6, 0.78),
+    'incised': lambda n: mat_plain(n, (0.15, 0.13, 0.10), 0.9),
     'copper': lambda n: mat_stone(n, (0.045, 0.072, 0.075), (0.11, 0.19, 0.18), 0.55, 2.5, 0.05),
     'copper_dark': lambda n: mat_plain(n, (0.041, 0.048, 0.042), 0.6, 0.1),
-    'tile': lambda n: mat_tile(n, (0.36, 0.14, 0.085), (0.60, 0.25, 0.15)),
+    'tile': lambda n: mat_tile(n, (0.145, 0.028, 0.020), (0.32, 0.072, 0.044)),
     'membrane': lambda n: mat_plain(n, (0.42, 0.42, 0.40), 0.85, noise=0.12),
     'gravel': lambda n: mat_plain(n, (0.32, 0.31, 0.29), 0.95, noise=0.25),
     'frame': lambda n: mat_plain(n, (0.022, 0.022, 0.022), 0.5),
     'glass': lambda n: mat_glass(n),
-    'panel_dark': lambda n: mat_plain(n, (0.07, 0.075, 0.08), 0.45, 0.2),
-    'panel_grey': lambda n: mat_plain(n, (0.16, 0.165, 0.17), 0.55, 0.3),
+    'panel_dark': lambda n: mat_plain(n, (0.065, 0.070, 0.075), 0.45, 0.2),
+    'panel_grey': lambda n: mat_plain(n, (0.14, 0.145, 0.15), 0.55, 0.3),
     'blind': lambda n: mat_plain(n, (0.62, 0.60, 0.55), 0.8),
-    'ac': lambda n: mat_plain(n, (0.55, 0.55, 0.52), 0.5, 0.2),
-    'louver': lambda n: mat_plain(n, (0.20, 0.20, 0.20), 0.5, 0.5),
-    'galv': lambda n: mat_plain(n, (0.55, 0.56, 0.57), 0.35, 0.9),
+    'ac': lambda n: mat_plain(n, (0.24, 0.24, 0.23), 0.55, 0.25),
+    'louver': lambda n: mat_plain(n, (0.11, 0.11, 0.11), 0.5, 0.45),
+    'galv': lambda n: mat_plain(n, (0.62, 0.64, 0.65), 0.32, 0.85),
     'door_dark': lambda n: mat_plain(n, (0.03, 0.028, 0.025), 0.45, 0.3),
     'bronze': lambda n: mat_plain(n, (0.13, 0.08, 0.04), 0.4, 0.8),
     'iron': lambda n: mat_plain(n, (0.015, 0.015, 0.015), 0.5, 0.6),
@@ -759,12 +831,14 @@ MATDEF = {
     # interior
     'terrazzo': lambda n: mat_stone(n, (0.50, 0.46, 0.40), (0.62, 0.58, 0.51), 0.3, 25.0, 0.01),
     'vinyl': lambda n: mat_plain(n, (0.46, 0.45, 0.42), 0.5, noise=0.05),
-    'plaster': lambda n: mat_plain(n, (0.72, 0.70, 0.65), 0.9),
-    'ceiling': lambda n: mat_plain(n, (0.80, 0.80, 0.78), 0.9),
-    'partition': lambda n: mat_plain(n, (0.68, 0.67, 0.62), 0.85),
-    'light_panel': lambda n: mat_emit(n, (1.0, 0.96, 0.88), 1.6),
-    'lobby_light': lambda n: mat_emit(n, (1.0, 0.93, 0.82), 4.0),
-    'plaster_warm': lambda n: mat_plain(n, (0.80, 0.76, 0.68), 0.85),
+    'plaster': lambda n: mat_plain(n, (0.76, 0.73, 0.67), 0.88),
+    'ceiling': lambda n: mat_ceiling_grid(n, (0.84, 0.82, 0.77), (0.64, 0.62, 0.58)),
+    'ceiling_flat': lambda n: mat_plain(n, (0.85, 0.83, 0.79), 0.88),
+    'partition': lambda n: mat_plain(n, (0.72, 0.70, 0.64), 0.85),
+    'light_panel': lambda n: mat_emit(n, (1.0, 0.95, 0.86), 2.4),
+    'hall_light': lambda n: mat_emit(n, (1.0, 0.94, 0.82), 5.5),
+    'lobby_light': lambda n: mat_emit(n, (1.0, 0.91, 0.76), 4.5),
+    'plaster_warm': lambda n: mat_plain(n, (0.84, 0.80, 0.72), 0.84),
     'casework': lambda n: mat_plain(n, (0.42, 0.40, 0.35), 0.6),
     'phenolic': lambda n: mat_plain(n, (0.03, 0.03, 0.03), 0.35),
     'hood': lambda n: mat_plain(n, (0.66, 0.66, 0.62), 0.45),
@@ -779,8 +853,11 @@ MATDEF = {
     'teal': lambda n: mat_plain(n, (0.0, 0.17, 0.18), 0.5),
     'accent_green': lambda n: mat_plain(n, (0.08, 0.30, 0.10), 0.5),
     'oak': lambda n: mat_plain(n, (0.45, 0.30, 0.16), 0.5, noise=0.1),
-    'sculpt_black': lambda n: mat_plain(n, (0.02, 0.02, 0.02), 0.35, 0.6),
-    'sculpt_cyan': lambda n: mat_emit(n, (0.25, 0.85, 1.0), 6.0),
+    'sculpt_black': lambda n: mat_plain(n, (0.015, 0.015, 0.017), 0.42, 0.25),
+    # Tuned for AgX +2.0 EV interior exposure (4x linear -> ~3.1) for vivid neon cyan/emerald/coral matching leighty_commons_1.jpg.
+    'sculpt_cyan': lambda n: mat_emit(n, (0.0, 0.58, 1.0), 0.78),
+    'sculpt_green': lambda n: mat_emit(n, (0.0, 0.85, 0.16), 0.76),
+    'sculpt_coral': lambda n: mat_emit(n, (1.0, 0.14, 0.22), 0.78),
     'mech': lambda n: mat_plain(n, (0.30, 0.30, 0.29), 0.6, 0.4),
     'stair_tread': lambda n: mat_stone(n, (0.48, 0.46, 0.42), (0.56, 0.54, 0.50), 0.5, 10.0, 0.02),
     'black_mat': lambda n: mat_plain(n, (0.01, 0.01, 0.01), 0.9),
@@ -880,9 +957,17 @@ class Builder:
 
     def flush(self):
         made = 0
+        removed = 0
         for name in self.order:
             acc = self.accs[name]
             if not acc.f:
+                old_obj = bpy.data.objects.get(name)
+                if old_obj is not None and old_obj.type == 'MESH':
+                    old_me = old_obj.data
+                    bpy.data.objects.remove(old_obj, do_unlink=True)
+                    if old_me is not None and old_me.users == 0:
+                        bpy.data.meshes.remove(old_me)
+                    removed += 1
                 continue
             obj = bpy.data.objects.get(name)
             if obj is not None and obj.type != 'MESH':
@@ -890,7 +975,7 @@ class Builder:
                 name = name + '_m'
             mesh_from_acc(name, acc, self.coll, self.root, obj)
             made += 1
-        log('meshes written:', made)
+        log('meshes written:', made, '| empty base meshes removed:', removed)
 
 
 
@@ -908,7 +993,7 @@ ROW_C = (3.31, 5.70)
 ROW_B = (7.34, 9.72)
 ROW_A = (11.37, 13.37)
 ROW_D_NE = (-0.24, 1.62)
-ROW_D_SW = (0.45, 2.10)
+ROW_D_SW = (0.32, 2.12)
 CORN0 = 14.19                   # cornice bottom
 RING = [(-38.457, -28.26), (-14.287, -28.26), (-14.287, -31.035), (14.284, -31.035), (14.284, -28.26),
         (38.473, -28.26), (38.473, 20.054), (38.65, 20.054), (38.65, 30.865), (17.547, 30.865),
@@ -971,11 +1056,20 @@ def win66(B, face, u0, u1, z0, z1, seed=0, ac=False, blinds=True, sb=0.15, lites
             face.quad(B('WTHR2_Window_Blinds'), u0 + fw, u1 - fw, z1 - fw - f * (z1 - z0 - 0.2), z1 - fw,
                       -sb - 0.14, 'blind')
     if ac:
+        # Compact dark recessed sash-mounted AC unit sitting cleanly at the bottom of the lower sash
+        # (no stark white filler square rising up the glass; matches front_full_1600 / front_pavilion_crop).
         a = B('WTHR2_Window_AC')
         uc = (u0 + u1) / 2
-        face.box(a, uc - 0.33, uc + 0.33, -sb - 0.40, -sb + 0.20, z0 + 0.10, z0 + 0.50, 'ac')
-        face.box(a, uc - 0.30, uc + 0.30, -sb + 0.20, -sb + 0.21, z0 + 0.14, z0 + 0.46, 'louver')
-        face.box(a, uc - 0.38, uc + 0.38, -sb - 0.05, -sb + 0.0, zm - 0.04 - 0.05, z0 + 0.52, 'blind')
+        ac_z0, ac_z1 = z0 + 0.09, z0 + 0.45
+        # Dark accordion side-wing fillers ONLY at AC unit height
+        face.box(a, u0 + fw, uc - 0.30, -sb - 0.06, -sb - 0.015, ac_z0, ac_z1, 'frame')
+        face.box(a, uc + 0.30, u1 - fw, -sb - 0.06, -sb - 0.015, ac_z0, ac_z1, 'frame')
+        # Recessed weathered grey-charcoal chassis and dark louvered front grille
+        face.box(a, uc - 0.30, uc + 0.30, -sb - 0.36, -sb + 0.14, ac_z0, ac_z1, 'ac')
+        face.box(a, uc - 0.27, uc + 0.27, -sb + 0.14, -sb + 0.155, ac_z0 + 0.03, ac_z1 - 0.03, 'louver')
+        for k in range(5):
+            zl = ac_z0 + 0.06 + k * 0.055
+            face.box(a, uc - 0.26, uc + 0.26, -sb + 0.155, -sb + 0.165, zl, zl + 0.014, 'frame')
 
 
 def multipane(B, face, u0, u1, z0, z1, nc=3, nr=2, sb=0.15, glass='glass'):
@@ -1182,11 +1276,13 @@ def wing_column(fs, c, W=1.6, name=None, ac_rows=(), rowD='panel', d_rows=ROW_D_
         fs.op(a, b, ROW_A[0], ROW_A[1], 'w66', 'lime', ac=('A' in ac_rows), lites=(3, 2))
         fs.box(a - a_frame - 0.04, b + a_frame + 0.04, 0.0, 0.07, ROW_A[0] - 0.12, ROW_A[0], 'lime')
     if rowD == 'panel':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'panel', 'brick')
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'panel', 'brick')
+    elif rowD == 'panel_dark':
+        fs.op(a + 0.03, b - 0.03, d_rows[0], d_rows[1], 'panel', 'brick', mat='panel_dark', split=0.58)
     elif rowD == 'multi':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'multi', 'brick', nc=3, nr=2)
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'multi', 'brick', nc=3, nr=2)
     elif rowD == 'win':
-        fs.op(a + 0.1, b - 0.1, d_rows[0], d_rows[1], 'w66', 'brick')
+        fs.op(a + 0.06, b - 0.06, d_rows[0], d_rows[1], 'w66', 'brick')
 
 
 def quoins(fs, u_corner, direction, z0, z1, long=0.95, short=0.55, course=0.46, proud=0.02, mat='lime'):
@@ -1301,7 +1397,7 @@ def face_south_wings(B):
     fs.rect(-37.457, -36.607, BB[1], CORN0, 'lime')
     for c in S_W_COLS:
         ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
-        wing_column(fs, c, 1.6, S_W_NAMES.get(c), ac, 'panel', ROW_D_SW)
+        wing_column(fs, c, 1.6, S_W_NAMES.get(c), ac, 'panel_dark', ROW_D_SW)
     build_face(B, fs)
     f = Face('y', -28.26, -1, 'S_E')
     fs = FaceSpec(f, 13.834, 38.473)
@@ -1309,7 +1405,7 @@ def face_south_wings(B):
     fs.rect(38.473 - 0.5, 38.473, BB[1], CORN0, 'lime')
     for c in S_E_COLS:
         ac = tuple(r for (cc, r) in AC_SOUTH if cc == c)
-        wing_column(fs, c, 1.6, S_E_NAMES.get(c), ac, 'panel', ROW_D_SW)
+        wing_column(fs, c, 1.6, S_E_NAMES.get(c), ac, 'panel_dark', ROW_D_SW)
     build_face(B, fs)
 
 
@@ -1353,21 +1449,35 @@ def west_door(B, fs, c):
     z0, z1 = FFL[1], FFL[1] + 2.30
     fs.op(c - hw, c + hw, z0, z1, 'door', 'lime', leaves=2, transom=0.0, mat='panel_grey')
     fs.rect(c - hw - 0.26, c + hw + 0.26, ZB, DB[0], 'lime')
-    fs.box(c - hw - 0.26, c - hw, 0.0, 0.10, z0, z1 + 0.24, 'lime')            # jambs
-    fs.box(c + hw, c + hw + 0.26, 0.0, 0.10, z0, z1 + 0.24, 'lime')
-    fs.box(c - hw, c + hw, 0.0, 0.10, z1, z1 + 0.24, 'lime')                    # head
-    fs.box(c - hw - 0.36, c + hw + 0.36, 0.0, 0.20, z1 + 0.24, z1 + 0.38, 'lime')   # cornice
+    fs.box(c - hw - 0.26, c - hw, 0.0, 0.11, z0, z1 + 0.24, 'lime')            # jambs
+    fs.box(c + hw, c + hw + 0.26, 0.0, 0.11, z0, z1 + 0.24, 'lime')
+    fs.box(c - hw - 0.26, c - hw - 0.19, 0.11, 0.145, z0, z1 + 0.24, 'lime_carved')   # moulded outer architrave
+    fs.box(c + hw + 0.19, c + hw + 0.26, 0.11, 0.145, z0, z1 + 0.24, 'lime_carved')
+    fs.box(c - hw, c + hw, 0.0, 0.11, z1, z1 + 0.24, 'lime')                    # head
+    fs.box(c - hw - 0.26, c + hw + 0.26, 0.11, 0.145, z1 + 0.18, z1 + 0.24, 'lime_carved')
+    # console brackets supporting the flat cornice hood
+    for sg in (-1, 1):
+        bu = c + sg * (hw + 0.15)
+        fs.box(bu - 0.07, bu + 0.07, 0.11, 0.25, z1 + 0.02, z1 + 0.24, 'lime_carved')
+    fs.box(c - hw - 0.36, c + hw + 0.36, 0.0, 0.26, z1 + 0.24, z1 + 0.36, 'lime')   # cornice
+    fs.box(c - hw - 0.40, c + hw + 0.40, 0.0, 0.30, z1 + 0.36, z1 + 0.42, 'lime')   # cornice cap
     fs.box(c - hw - 0.30, c + hw + 0.30, 0.0, 0.60, ZB, z0 + 0.02, 'lime')         # sill / landing
     f = fs.face
     lp = B('WTHR2_Lamp_Posts')
     za = 2.60                                       # bracket arm from the D-belt fascia
     lp.beam(f.p(c, 0.0, za), f.p(c, 0.42, za), 0.05, 0.05, 'lamp_green')
+    lp.beam(f.p(c, 0.0, za - 0.22), f.p(c, 0.30, za), 0.03, 0.03, 'lamp_green')
     q = f.p(c, 0.40, 0.0)
     zb = za - 0.10
     lp.cyl(q[0], q[1], zb, za, 0.015, 'lamp_green', 6, True)
-    lp.cyl(q[0], q[1], zb - 0.10, zb, 0.13, 'lamp_green', 8, True, 0.05)
-    lp.cyl(q[0], q[1], zb - 0.50, zb - 0.10, 0.10, 'lamp_glass', 8, True, 0.12)
-    lp.cyl(q[0], q[1], zb - 0.58, zb - 0.50, 0.05, 'lamp_green', 8, True, 0.10)
+    lp.cyl(q[0], q[1], zb - 0.10, zb, 0.14, 'lamp_green', 8, True, 0.05)
+    lp.cyl(q[0], q[1], zb - 0.50, zb - 0.10, 0.095, 'lamp_glass', 8, True, 0.115)
+    for k in range(4):
+        ang = math.pi * k / 2.0 + math.pi / 4.0
+        dx, dy = math.cos(ang), math.sin(ang)
+        lp.beam((q[0] + 0.105 * dx, q[1] + 0.105 * dy, zb - 0.50),
+                (q[0] + 0.125 * dx, q[1] + 0.125 * dy, zb - 0.10), 0.014, 0.014, 'lamp_green')
+    lp.cyl(q[0], q[1], zb - 0.58, zb - 0.50, 0.05, 'lamp_green', 8, True, 0.105)
     lp.sphere(q[0], q[1], zb - 0.61, 0.03, 'lamp_green', 6, 3)
 
 
@@ -1573,27 +1683,39 @@ def east_door(B, fs, c):
     z0, z1 = FFL[1], FFL[1] + 2.15
     fs.op(c - hw, c + hw, z0, z1, 'door', 'lime', leaves=2, transom=0.0, mat='door_dark', glass_frac=0.55)
     fs.rect(c - s, c + s, ZB, DB[0], 'lime')
-    fs.box(c - s, c - hw, 0.0, 0.10, z0, z1 + 0.12, 'lime')                  # jambs
-    fs.box(c + hw, c + s, 0.0, 0.10, z0, z1 + 0.12, 'lime')
-    fs.box(c - s, c - s + 0.06, 0.10, 0.13, z0, z1 + 0.12, 'lime')           # jamb mouldings
-    fs.box(c + s - 0.06, c + s, 0.10, 0.13, z0, z1 + 0.12, 'lime')
-    fs.box(c - hw, c + hw, 0.0, 0.10, z1, z1 + 0.12, 'lime')                 # architrave
-    fs.box(c - s, c + s, 0.0, 0.08, z1 + 0.12, z1 + 0.38, 'lime')            # frieze
-    fs.text('CHEMISTRY', c, z1 + 0.25, 0.08, 0.15, 'serif', 'incised', 1.1)
-    fs.box(c - s, c + s, 0.0, 0.30, z1 + 0.38, z1 + 0.50, 'lime')            # cornice hood
-    fs.box(c - s - 0.03, c + s + 0.03, 0.0, 0.34, z1 + 0.50, z1 + 0.55, 'lime')   # hood cap
+    fs.box(c - s, c - hw, 0.0, 0.12, z0, z1 + 0.12, 'lime')                  # jambs
+    fs.box(c + hw, c + s, 0.0, 0.12, z0, z1 + 0.12, 'lime')
+    fs.box(c - s, c - s + 0.07, 0.12, 0.16, z0, z1 + 0.12, 'lime_carved')    # stepped jamb mouldings
+    fs.box(c + s - 0.07, c + s, 0.12, 0.16, z0, z1 + 0.12, 'lime_carved')
+    fs.box(c - hw, c + hw, 0.0, 0.12, z1, z1 + 0.12, 'lime')                 # architrave
+    fs.box(c - s, c + s, 0.12, 0.155, z1 + 0.07, z1 + 0.12, 'lime_carved')   # architrave cap
+    fs.box(c - s, c + s, 0.0, 0.10, z1 + 0.12, z1 + 0.38, 'lime')            # frieze
+    fs.text('CHEMISTRY', c, z1 + 0.25, 0.10, 0.15, 'serif', 'incised', 1.1)
+    # carved stone console brackets flanking the CHEMISTRY frieze under the projecting hood
+    for sg in (-1, 1):
+        bu = c + sg * (s - 0.08)
+        fs.box(bu - 0.07, bu + 0.07, 0.10, 0.28, z1 + 0.06, z1 + 0.38, 'lime_carved')
+        fs.box(bu - 0.055, bu + 0.055, 0.28, 0.33, z1 + 0.18, z1 + 0.38, 'lime_carved')
+    fs.box(c - s - 0.05, c + s + 0.05, 0.0, 0.34, z1 + 0.38, z1 + 0.49, 'lime')       # cornice hood
+    fs.box(c - s - 0.10, c + s + 0.10, 0.0, 0.40, z1 + 0.49, z1 + 0.56, 'lime')       # hood cap
     fs.box(c - hw - 0.30, c + hw + 0.30, 0.0, 0.60, ZB, z0 + 0.02, 'lime')   # landing slab
     f = fs.face
     lp = B('WTHR2_Lamp_Posts')
     for sg in (-1, 1):
-        u = c + sg * (hw + 0.12)
+        u = c + sg * (hw + 0.13)
         zb = z1 - 0.25
-        lp.beam(f.p(u, 0.10, zb + 0.12), f.p(u, 0.32, zb + 0.12), 0.04, 0.04, 'lamp_green')
-        q = f.p(u, 0.32, 0.0)
-        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.05, 'lamp_green', 8, True, 0.08)
-        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.08, 'lamp_glass', 8, True, 0.10)
-        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.08, 0.11, 'lamp_green', 8, True, 0.05)
-        lp.sphere(q[0], q[1], zb + 0.11, 0.03, 'lamp_green', 6, 3)
+        lp.beam(f.p(u, 0.12, zb + 0.12), f.p(u, 0.34, zb + 0.12), 0.04, 0.04, 'lamp_green')
+        lp.beam(f.p(u, 0.12, zb - 0.10), f.p(u, 0.28, zb + 0.12), 0.025, 0.025, 'lamp_green')
+        q = f.p(u, 0.34, 0.0)
+        lp.cyl(q[0], q[1], zb - 0.48, zb - 0.40, 0.05, 'lamp_green', 8, True, 0.085)
+        lp.cyl(q[0], q[1], zb - 0.40, zb - 0.02, 0.075, 'lamp_glass', 8, True, 0.095)
+        for k in range(4):
+            ang = math.pi * k / 2.0 + math.pi / 4.0
+            dx, dy = math.cos(ang), math.sin(ang)
+            lp.beam((q[0] + 0.085 * dx, q[1] + 0.085 * dy, zb - 0.40),
+                    (q[0] + 0.105 * dx, q[1] + 0.105 * dy, zb - 0.02), 0.012, 0.012, 'lamp_green')
+        lp.cyl(q[0], q[1], zb - 0.02, zb + 0.09, 0.115, 'lamp_green', 8, True, 0.045)
+        lp.sphere(q[0], q[1], zb + 0.12, 0.03, 'lamp_green', 6, 3)
 
 
 def breezeway_door(B, fs, c):
@@ -1652,21 +1774,46 @@ def face_east(B):
             multipane(B, face, u0, u1, z0, z1, 3, 2)
         elif kind == 'panel':
             panel_infill(B, face, u0, u1, z0, z1)
-    # connector to Brown (modern limestone + dark glazing): only the bridge abutment over the open 1st-floor
-    # breezeway is modelled (r02 C6, streetview_northeast_connection_2017: the bridge rests on piers several
-    # metres east, outside the asset); edge beam at the soffit, glazed bays on floors 2-4
+    # connector to Brown (modern limestone + finely mullioned dark curtain-wall glazing, matching
+    # southeast_andrew_2019_crop): fluted limestone piers, closely-spaced vertical aluminum mullions,
+    # dark reflective spandrel glass bands, and stepped limestone cornice over the open 1st-floor breezeway.
     c = B('WTHR2_Connector_Stub')
-    c.box(38.473, 4.10, STUB_Z0 + 0.15, 39.30, 20.31, 13.9, 'lime')
-    c.box(38.473, 4.0, STUB_Z0, 39.40, 20.41, STUB_Z0 + 0.15, 'lime')
+    c.box(38.473, 4.10, STUB_Z0 + 0.18, 39.30, 20.31, 13.85, 'lime')
+    c.box(38.473, 3.98, STUB_Z0, 39.42, 20.43, STUB_Z0 + 0.18, 'lime')          # stepped soffit fascia
+    c.box(38.473, 4.02, STUB_Z0 + 0.18, 39.38, 20.39, STUB_Z0 + 0.32, 'lime')
+    # fluted vertical limestone piers flanking the curtain-wall bays along east face
+    for k in range(7):
+        yp = 4.35 + k * 2.60
+        c.box(39.26, yp - 0.28, STUB_Z0 + 0.32, 39.38, yp + 0.28, 13.85, 'lime')
+        for fl in (-0.14, 0.0, 0.14):
+            c.box(39.38, yp + fl - 0.035, STUB_Z0 + 0.45, 39.41, yp + fl + 0.035, 13.72, 'lime_carved')
+    # finely divided curtain-wall bays on east face (4 narrow vertical lites per bay, crisp aluminum mullions)
     for k in range(6):
-        y = 5.0 + k * 2.6
-        for (za, zb) in ((3.0, 6.0), (7.0, 10.0), (11.0, 13.2)):     # glazed bays, stone spandrels
-            c.box(39.30, y, za, 39.31, y + 1.3, zb, 'panel_dark')
-        for zm in (4.5, 8.5, 12.1):
-            c.box(39.31, y, zm - 0.03, 39.33, y + 1.3, zm + 0.03, 'frame')
-        c.box(39.31, y + 0.62, 3.0, 39.33, y + 0.68, 13.2, 'frame')
-    c.box(38.473, 4.0, 13.9, 39.40, 20.41, 14.1, 'lime')
-    c.box(38.65, 4.09, 3.0, 39.2, 4.10, 13.4, 'panel_dark')
+        y0, y1 = 4.63 + k * 2.60, 6.67 + k * 2.60
+        c.box(39.29, y0, 2.85, 39.31, y1, 13.55, 'panel_dark')
+        # spandrel bands at floor slabs
+        for (sa, sb) in ((5.95, 6.95), (9.95, 10.95)):
+            c.box(39.31, y0, sa, 39.34, y1, sb, 'panel_grey')
+            c.box(39.34, y0, sa - 0.025, 39.365, y1, sa + 0.025, 'steel')
+            c.box(39.34, y0, sb - 0.025, 39.365, y1, sb + 0.025, 'steel')
+        # perimeter frame & intermediate transoms
+        for zm in (2.85, 4.45, 8.45, 12.25, 13.55):
+            c.box(39.31, y0, zm - 0.028, 39.36, y1, zm + 0.028, 'steel')
+        # 4 closely-spaced vertical aluminum mullions per bay
+        for j in range(5):
+            ym = y0 + (y1 - y0) * j / 4.0
+            c.box(39.31, ym - 0.026, 2.85, 39.365, ym + 0.026, 13.55, 'steel')
+    # stepped cornice & parapet coping at roof of connector stub
+    c.box(38.473, 3.96, 13.85, 39.44, 20.45, 14.02, 'lime')
+    c.box(38.473, 3.92, 14.02, 39.48, 20.49, 14.16, 'lime')
+    # south & north return faces of connector stub: finely mullioned vertical glass bay matching southeast photo
+    for yr, sgn in ((4.09, -1), (20.32, 1)):
+        ya, yb = sorted((yr, yr + sgn * 0.04))
+        c.box(38.62, ya, 2.85, 39.24, yb, 13.55, 'panel_dark')
+        for zm in (2.85, 5.95, 6.95, 9.95, 10.95, 13.55):
+            c.box(38.60, ya - 0.015, zm - 0.028, 39.26, yb + 0.015, zm + 0.028, 'steel')
+        for xm in (38.62, 38.82, 39.03, 39.24):
+            c.box(xm - 0.022, ya - 0.015, 2.85, xm + 0.022, yb + 0.015, 13.55, 'steel')
 
 
 def plinth_and_belts(B):
@@ -1739,46 +1886,79 @@ def overhead_door(B, face, u0, u1, z0, z1, sb=0.2):
     face.box(d, u0 - 0.06, u1 + 0.06, -sb - 0.05, -sb + 0.04, z1, z1 + 0.08, 'frame')
 
 
+PORTICO_LABELS = ('ANALYTICAL', 'INORGANIC', 'GENERAL', 'ORGANIC', 'PHYSICAL')
+
+
 def relief_motif(acc, face, k, uc, zc, d):
-    """Five chemistry relief motifs (estimate of the carved panels: balance, flask, table, tetrahedron, curve)."""
+    """Five sculpted limestone chemistry bas-relief plaques (front_pavilion_crop.jpg): fuller volumetric
+    stone relief forms inside a recessed moulded frame above the inscribed discipline band."""
     m = 'lime_carved'
-    def bm(u0, z0, u1, z1, w=0.035):
-        acc.beam(face.p(u0, d + 0.02, z0), face.p(u1, d + 0.02, z1), w, 0.04, m, up=face.n())
-    if k == 0:      # balance
-        bm(uc, zc - 0.28, uc, zc + 0.22)
-        bm(uc - 0.36, zc + 0.16, uc + 0.36, zc + 0.16)
+    # Moulded outer frame around the relief field
+    fw = 0.62
+    fh = 0.36
+    face.box(acc, uc - fw, uc + fw, d, d + 0.025, zc - fh, zc - fh + 0.035, m)
+    face.box(acc, uc - fw, uc + fw, d, d + 0.025, zc + fh - 0.035, zc + fh, m)
+    face.box(acc, uc - fw, uc - fw + 0.035, d, d + 0.025, zc - fh, zc + fh, m)
+    face.box(acc, uc + fw - 0.035, uc + fw, d, d + 0.025, zc - fh, zc + fh, m)
+    # Recessed sculpted medallion/backing bed
+    face.box(acc, uc - fw + 0.05, uc + fw - 0.05, d, d + 0.012, zc - fh + 0.05, zc + fh - 0.05, 'lime')
+
+    def bm(u0, z0, u1, z1, w=0.045, dp=0.05):
+        acc.beam(face.p(u0, d + dp * 0.5, z0), face.p(u1, d + dp * 0.5, z1), w, dp, m, up=face.n())
+
+    if k == 0:      # ANALYTICAL: classical sculpted analytical balance on moulded plinth with hanging pans
+        face.prism(acc, [(uc - 0.24, zc - 0.28), (uc + 0.24, zc - 0.28), (uc + 0.16, zc - 0.20),
+                         (uc - 0.16, zc - 0.20)], d, d + 0.055, m)
+        face.prism(acc, [(uc - 0.055, zc - 0.20), (uc + 0.055, zc - 0.20), (uc + 0.035, zc + 0.22),
+                         (uc - 0.035, zc + 0.22)], d, d + 0.052, m)
+        disc(acc, face, uc, zc + 0.21, 0.075, d, d + 0.06, m, 12)
+        face.prism(acc, [(uc - 0.44, zc + 0.15), (uc + 0.44, zc + 0.15), (uc + 0.40, zc + 0.21),
+                         (uc - 0.40, zc + 0.21)], d, d + 0.05, m)
         for s in (-1, 1):
-            bm(uc + s * 0.36, zc + 0.16, uc + s * 0.24, zc - 0.08, 0.02)
-            bm(uc + s * 0.36, zc + 0.16, uc + s * 0.48, zc - 0.08, 0.02)
-            bm(uc + s * 0.22, zc - 0.09, uc + s * 0.50, zc - 0.09)
-        bm(uc - 0.16, zc - 0.29, uc + 0.16, zc - 0.29, 0.05)
-    elif k == 1:    # Erlenmeyer flask with vapour
-        face.prism(acc, [(uc - 0.30, zc - 0.28), (uc + 0.30, zc - 0.28), (uc + 0.07, zc + 0.05), (uc + 0.07, zc + 0.22),
-                         (uc - 0.07, zc + 0.22), (uc - 0.07, zc + 0.05)], d, d + 0.04, m)
+            px = uc + s * 0.36
+            bm(px, zc + 0.16, px - 0.13, zc - 0.08, 0.024, 0.038)
+            bm(px, zc + 0.16, px + 0.13, zc - 0.08, 0.024, 0.038)
+            bm(px, zc + 0.16, px, zc - 0.08, 0.022, 0.035)
+            face.prism(acc, [(px - 0.16, zc - 0.07), (px + 0.16, zc - 0.07), (px + 0.11, zc - 0.15),
+                             (px - 0.11, zc - 0.15)], d, d + 0.055, m)
+    elif k == 1:    # INORGANIC: sculpted retort, Erlenmeyer flask, and curling stone vapour scrolls
+        face.prism(acc, [(uc - 0.32, zc - 0.26), (uc + 0.14, zc - 0.26), (uc - 0.03, zc + 0.06),
+                         (uc - 0.03, zc + 0.24), (uc - 0.15, zc + 0.24), (uc - 0.15, zc + 0.06)], d, d + 0.058, m)
+        face.box(acc, uc - 0.18, uc, d, d + 0.062, zc + 0.22, zc + 0.26, m)
+        disc(acc, face, uc + 0.26, zc - 0.10, 0.14, d, d + 0.055, m, 14)
+        bm(uc + 0.26, zc + 0.02, uc + 0.02, zc + 0.18, 0.04, 0.045)
         for s in (-1, 1):
-            bm(uc + s * 0.12, zc + 0.26, uc + s * 0.2, zc + 0.36, 0.025)
-    elif k == 2:    # periodic grid
+            disc(acc, face, uc - 0.09 + s * 0.14, zc + 0.28, 0.055, d, d + 0.042, m, 10)
+    elif k == 2:    # GENERAL: sculpted classical urn/alembic flanked by laurel scrolls & periodic frieze
+        disc(acc, face, uc, zc - 0.02, 0.22, d, d + 0.055, m, 16)
+        face.prism(acc, [(uc - 0.26, zc - 0.28), (uc + 0.26, zc - 0.28), (uc + 0.16, zc - 0.18),
+                         (uc - 0.16, zc - 0.18)], d, d + 0.055, m)
         for i in range(6):
-            for j in range(3):
-                if j == 0 and 0 < i < 5:
+            for j in range(2):
+                u = uc - 0.46 + i * 0.185
+                z = zc + 0.18 - j * 0.18
+                if abs(u + 0.07 - uc) < 0.14:
                     continue
-                u = uc - 0.40 + i * 0.16
-                z = zc + 0.12 - j * 0.16
-                face.box(acc, u, u + 0.13, d, d + 0.035, z - 0.13, z, m)
-    elif k == 3:    # tetrahedron
-        pts = [(uc - 0.34, zc - 0.25), (uc + 0.34, zc - 0.25), (uc, zc + 0.30)]
-        for i in range(3):
-            bm(pts[i][0], pts[i][1], pts[(i + 1) % 3][0], pts[(i + 1) % 3][1])
-        bm(uc, zc + 0.30, uc + 0.08, zc - 0.08, 0.025)
-        bm(uc - 0.34, zc - 0.25, uc + 0.08, zc - 0.08, 0.025)
-        bm(uc + 0.34, zc - 0.25, uc + 0.08, zc - 0.08, 0.025)
-    else:           # phase diagram: axes and curves
-        bm(uc - 0.38, zc - 0.28, uc - 0.38, zc + 0.30)
-        bm(uc - 0.38, zc - 0.28, uc + 0.40, zc - 0.28)
-        pts = [(uc - 0.36 + 0.07 * i, zc - 0.26 + 0.5 * (1 - math.exp(-0.45 * i))) for i in range(11)]
-        for i in range(10):
-            bm(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 0.025)
-        bm(uc - 0.05, zc + 0.02, uc + 0.10, zc + 0.30, 0.025)
+                face.box(acc, u, u + 0.13, d, d + 0.044, z - 0.13, z, m)
+    elif k == 3:    # ORGANIC: sculpted hexagonal benzene ring & tetrahedral carbon relief with foliate scrolls
+        hex_pts = [(uc + 0.24 * math.cos(math.pi / 6 + i * math.pi / 3),
+                    zc + 0.02 + 0.24 * math.sin(math.pi / 6 + i * math.pi / 3)) for i in range(6)]
+        for i in range(6):
+            p0, p1 = hex_pts[i], hex_pts[(i + 1) % 6]
+            bm(p0[0], p0[1], p1[0], p1[1], 0.05, 0.055)
+            disc(acc, face, p0[0], p0[1], 0.052, d, d + 0.062, m, 10)
+        disc(acc, face, uc, zc + 0.02, 0.11, d, d + 0.045, m, 12)
+        for s in (-1, 1):
+            disc(acc, face, uc + s * 0.42, zc - 0.08, 0.09, d, d + 0.048, m, 12)
+            bm(uc + s * 0.22, zc - 0.04, uc + s * 0.38, zc - 0.08, 0.038, 0.045)
+    else:           # PHYSICAL: sculpted classical scroll waves, phase curves & optical prism relief
+        face.prism(acc, [(uc - 0.42, zc - 0.24), (uc - 0.10, zc - 0.24), (uc - 0.26, zc + 0.18)], d, d + 0.058, m)
+        bm(uc - 0.44, zc - 0.26, uc + 0.44, zc - 0.26, 0.045, 0.05)
+        pts = [(uc - 0.12 + 0.062 * i, zc - 0.16 + 0.34 * (1 - math.exp(-0.42 * i))) for i in range(10)]
+        for i in range(9):
+            bm(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 0.042, 0.052)
+        for sx in (-0.34, 0.06, 0.34):
+            disc(acc, face, uc + sx, zc + 0.14, 0.075, d, d + 0.048, m, 12)
 
 
 def meander(acc, face, u0, u1, z0, z1, d, mat='lime_carved'):
@@ -1846,12 +2026,13 @@ def face_pavilion(B):
         fs.op(u - 0.62, u + 0.62, ATTIC_WIN[0], ATTIC_WIN[1], 'w66', 'lime', ac=(k in (1, 2, 4)))
         fs.box(a - 0.06, b + 0.06, 0.0, 0.07, ROW_C[0] - 0.08, ROW_C[0], 'lime')
         fs.box(u - 0.68, u + 0.68, 0.0, 0.06, ATTIC_WIN[0] - 0.08, ATTIC_WIN[0], 'lime')
-        # relief panel between C and B: meander band, motif, label band
+        # relief panel between C and B: meander band, sculpted motif plaque, inscribed label band
         pz0, pz1 = ROW_C[1] + 0.12, ROW_B[0] - 0.12
         fs.box(a, b, 0.0, 0.02, pz0, pz1, 'lime')
         meander(tr, f, a + 0.06, b - 0.06, pz1 - 0.24, pz1 - 0.04, 0.02)
-        relief_motif(tr, f, k, u, (pz0 + pz1) / 2 - 0.02, 0.02)
-        f.box(tr, a + 0.15, b - 0.15, 0.02, 0.035, pz0 + 0.06, pz0 + 0.20, 'lime_carved')
+        relief_motif(tr, f, k, u, (pz0 + pz1) / 2 + 0.02, 0.02)
+        f.box(tr, a + 0.10, b - 0.10, 0.02, 0.042, pz0 + 0.04, pz0 + 0.22, 'lime_carved')
+        fs.text(PORTICO_LABELS[k], u, pz0 + 0.13, 0.042, 0.115, 'serif', 'incised', 1.08)
         if u in (-3.3, 0.0, 3.3):
             fs.op(u - 0.85, u + 0.85, 0.80, 2.65, 'door', 'lime', leaves=2, transom=0.45, sb=0.42, glass_frac=0.0)
             # splayed surround, cap and shell crest
@@ -1919,28 +2100,42 @@ def entrance(B):
         Acc_cheek = [(-37.35, -0.62), (-37.35, 0.05), (-36.7, 0.05), (-33.4, 1.20), (-33.4, -0.62)]
         side = Face('x', c0, -1)
         side.prism(st, Acc_cheek, 0.0, -(c1 - c0), 'lime')
-        # lamp post on a pedestal at the stair foot
+        # monumental fluted lamp post with octagonal bronze lantern cage at stair foot (front_pavilion_crop)
         lx, ly = s * 6.18, -37.05
-        st.box(lx - 0.32, ly - 0.32, 0.05, lx + 0.32, ly + 0.32, 0.45, 'lime')
+        st.box(lx - 0.36, ly - 0.36, 0.05, lx + 0.36, ly + 0.36, 0.42, 'lime')
+        st.box(lx - 0.32, ly - 0.32, 0.42, lx + 0.32, ly + 0.32, 0.48, 'lime')
         lp = B('WTHR2_Lamp_Posts')
-        lp.cyl(lx, ly, 0.45, 0.75, 0.16, 'lamp_green', 16, True, 0.12)
-        lp.cyl(lx, ly, 0.75, 3.25, 0.085, 'lamp_green', 16, True, 0.07)
-        lp.cyl(lx, ly, 3.25, 3.35, 0.13, 'lamp_green', 12)
-        lp.cyl(lx, ly, 3.35, 3.95, 0.19, 'lamp_glass', 8, True, 0.23)
-        lp.cyl(lx, ly, 3.95, 4.10, 0.26, 'lamp_green', 8, True, 0.08)
-        lp.sphere(lx, ly, 4.14, 0.06, 'lamp_green', 8, 4)
-    # white tubular handrails (in front of the piers and along the cheek walls)
+        lp.cyl(lx, ly, 0.48, 0.68, 0.19, 'lamp_green', 16, True, 0.15)
+        lp.cyl(lx, ly, 0.68, 0.92, 0.15, 'lamp_green', 16, True, 0.105)
+        lp.cyl(lx, ly, 0.92, 3.22, 0.09, 'lamp_green', 16, True, 0.072)
+        lp.cyl(lx, ly, 3.22, 3.34, 0.15, 'lamp_green', 12, True, 0.18)
+        lp.cyl(lx, ly, 3.34, 3.96, 0.17, 'lamp_glass', 8, True, 0.21)
+        # 8-ribbed octagonal bronze lantern cage around the glass diffuser
+        for rk in range(8):
+            ang = 2.0 * math.pi * rk / 8.0
+            ca, sa = math.cos(ang), math.sin(ang)
+            lp.beam((lx + 0.185 * ca, ly + 0.185 * sa, 3.34),
+                    (lx + 0.225 * ca, ly + 0.225 * sa, 3.96), 0.02, 0.02, 'lamp_green')
+        lp.cyl(lx, ly, 3.94, 4.00, 0.24, 'lamp_green', 8, True, 0.26)
+        lp.cyl(lx, ly, 4.00, 4.18, 0.25, 'lamp_green', 8, True, 0.07)
+        lp.sphere(lx, ly, 4.22, 0.06, 'lamp_green', 8, 4)
+    # double-bar white tubular handrails (top rail + intermediate lower rail) in front of every pier & cheek wall
+    # matching front_full_1600 / front_pavilion_crop / oep_wthr_southwest_view
     hr = B('WTHR2_Handrails')
-    for x in (-4.95, -1.65, 1.65, 4.95, -5.75, 5.75):
+    for x in (-5.75, -4.95, -1.65, 1.65, 4.95, 5.75):
         ya, yb = -37.3, -33.2
-        za = -0.60 + 0.9
-        zb = 0.80 + 0.9
-        hr.beam((x, ya - 0.3, za), (x, ya, za), 0.045, 0.045, 'rail_white')
-        hr.beam((x, ya, za), (x, yb, zb), 0.045, 0.045, 'rail_white')
-        hr.beam((x, yb, zb), (x, yb + 0.5, zb), 0.045, 0.045, 'rail_white')
-        for t in (0.0, 0.33, 0.66, 1.0):
+        for dz, rad in ((0.92, 0.044), (0.50, 0.032)):
+            za = -0.60 + dz
+            zb = 0.80 + dz
+            hr.beam((x, ya - 0.30, za), (x, ya, za), rad, rad, 'rail_white')
+            hr.beam((x, ya, za), (x, yb, zb), rad, rad, 'rail_white')
+            hr.beam((x, yb, zb), (x, yb + 0.65, zb), rad, rad, 'rail_white')
+        # return loop at bottom & top of each handrail
+        hr.cyl(x, ya - 0.30, -0.60 + 0.50, -0.60 + 0.92, 0.02, 'rail_white', 8)
+        hr.cyl(x, yb + 0.65, 0.80, 0.80 + 0.92, 0.022, 'rail_white', 8)
+        for t in (0.0, 0.25, 0.50, 0.75, 1.0):
             y = ya + (yb - ya) * t
-            ztop = za + (zb - za) * t
+            ztop = (-0.60 + 0.92) + (1.40) * t
             k = min(8, max(0, int((y + 37.0) / 0.4)))
             zbase = -0.60 if y < -37.0 else min(0.80, -0.60 + rise * (k + 1))
             hr.cyl(x, y, zbase, ztop, 0.022, 'rail_white', 8)
@@ -2094,7 +2289,20 @@ def court_walls(B):
     for (nm, x0, y0, x1, y1, zr, floors) in COURTS:
         zbot = COURT_WALL_Z0[nm]
         zc = zr - 0.35
-        flat_box(rf, x0, y0, x1, y1, zc, zr, 'roof_white' if nm == 'H' else 'gravel', 'ceiling')  # aerial: white hall roof
+        if nm == 'H':
+            # Aerial_esri_z20_plain shows a distinct tonal split on WTHR 200's roof: dark charcoal membrane
+            # over the south third (Balcony 300 zone, y -17.0..-10.2) and bright white membrane north of it.
+            flat_box(rf, x0, y0, x1, -10.2, zc, zr, 'roof_dark_h', 'ceiling')
+            flat_box(rf, x0, -10.2, x1, y1, zc, zr, 'roof_white', 'ceiling')
+            rf.box(x0, -10.28, zr, x1, -10.12, zr + 0.06, 'galv')              # seam flashing strip
+            for dx in (-6.0, 0.0, 6.0):
+                rf.cyl(dx, -13.5, zr, zr + 0.06, 0.22, 'iron', 10)             # roof drains
+                rf.cyl(dx, -2.5, zr, zr + 0.06, 0.22, 'iron', 10)
+        else:
+            flat_box(rf, x0, y0, x1, y1, zc, zr, 'gravel', 'ceiling')
+            # perimeter gravel-stop flashing and court roof drain/walkway pads seen in aerial_esri_z20_plain
+            rf.box(x0 + 0.8, y0 + 0.8, zr, x1 - 0.8, y0 + 1.5, zr + 0.04, 'concrete')
+            rf.cyl((x0 + x1) / 2.0, (y0 + y1) / 2.0, zr, zr + 0.05, 0.20, 'iron', 10)
         faces = [(Face('y', y0, 1, 'C%s_S' % nm), x0, x1, True), (Face('y', y1, -1, 'C%s_N' % nm), x0, x1, True),
                  (Face('x', x0, 1, 'C%s_W' % nm), y0, y1, False), (Face('x', x1, -1, 'C%s_E' % nm), y0, y1, False)]
         for (f, a, b, ext) in faces:
@@ -2209,59 +2417,74 @@ def build_roof(B):
 # The fictional first-pass air-handler boxes are deleted (p7 DELETE_PREFIXES) in favour of these.
 # ----------------------------------------------------------------------------------------------
 
-MATDEF['roof_dark'] = lambda n: mat_plain(n, (0.26, 0.25, 0.21), 0.9, noise=0.14)   # aerial flat roof (143,140,126)
-MATDEF['roof_white'] = lambda n: mat_plain(n, (0.72, 0.70, 0.66), 0.8, noise=0.06)  # aerial hall roof (234,228,220)
+MATDEF['roof_dark'] = lambda n: mat_plain(n, (0.26, 0.25, 0.21), 0.9, noise=0.14)    # aerial flat roof (143,140,126)
+MATDEF['roof_dark_h'] = lambda n: mat_plain(n, (0.14, 0.145, 0.155), 0.88, noise=0.10)  # south hall roof membrane
+MATDEF['roof_white'] = lambda n: mat_plain(n, (0.72, 0.70, 0.66), 0.8, noise=0.06)   # aerial hall roof (234,228,220)
+MATDEF['duct_silver'] = lambda n: mat_plain(n, (0.76, 0.78, 0.79), 0.28, 0.80)       # bright galvanized rooftop ducts
 
 # overruns: x0, y0, x1, y1, top (LiDAR blobs x -14.9..-9.4 / 8.6..14.1, y -17.9..-10.4; medians 20.42 / 22.15),
 # trimmed to clear the court walls of the model (W court east wall -13.55, well walls -9.95 / 9.95)
-OVERRUNS = ((-13.45, -17.3, -10.05, -10.5, 20.4), (10.05, -17.2, 14.0, -10.3, 22.1))
+OVERRUNS = ((-13.45, -17.3, -10.05, -10.5, 20.4), (10.05, -17.2, 14.0, -10.3, 22.0))
 # high-plume lab exhaust fan clusters: name, fan x centres, fan y centres, top (LiDAR red cells 22.0-22.5;
 # the aerial shows round fan discs: 2x2 N1, 2x3 N2, N3, S1 and a 2x2 group W1 on the west duct)
 FANS = (('N1', (-16.5, -14.3), (14.6, 16.8), 22.2), ('N2', (-10.3, -8.9, -7.5), (14.4, 16.4), 22.3),
         ('N3', (-4.0, -2.8, -1.6), (8.9, 10.6), 22.2), ('W1', (-30.7, -28.6), (6.7, 8.8), 22.0),
         ('S1', (-3.9, -2.5, -1.1), (-22.3, -20.4), 22.1))
-# exhaust ducts: x0, y0, x1, y1, top (LiDAR bands: yellow 19.0-19.6, orange 19.6-20.3, blue 18.3-19.0), depth
-DUCTS = ((-30.4, -19.4, -29.0, 6.2, 19.9, 1.2), (-30.4, 9.3, -29.0, 19.7, 19.9, 1.2),      # west run
-         (-30.4, -20.8, -4.4, -19.4, 19.9, 1.2), (-0.6, -20.8, 31.0, -19.4, 19.8, 1.1),    # south run
-         (30.6, -19.4, 31.8, 2.4, 19.3, 0.9), (12.5, 1.0, 30.6, 2.4, 18.2, 0.55),          # east runs
-         (-23.5, 20.5, 9.0, 22.0, 19.3, 1.0), (-29.0, 14.2, -17.0, 15.5, 19.8, 1.1),       # north runs
-         (-24.0, 9.8, -4.5, 11.2, 19.3, 1.0), (-24.5, 7.0, -10.0, 8.4, 19.3, 1.0),
-         (-2.0, 11.0, -0.6, 20.6, 19.3, 1.0), (-29.0, 0.6, -13.0, 1.9, 18.7, 0.7),
-         (-13.4, -8.0, -12.2, 0.6, 18.6, 0.7))
-# (run ends stop on the first fan housing of their cluster, so no duct ends in the air)
-NW_MANIFOLD = (-31.8, 19.6, -27.0, 24.4, 19.6)
+# r03 slimmed & branched rooftop exhaust ducts: kept low (top 18.12..18.42 m, tucked below/at the 18.05 m
+# hipped tile ridge from ground/elevation views so they NEVER loom as a solid grey parapet wall above the roof;
+# width 0.65..0.85 m, depth 0.50..0.68 m) matching aerial_esri_z20_plain and maps_far_front_georgeon_2017.
+DUCTS = (
+    # west trunk & branches
+    (-30.1, -19.6, -29.35, 6.2, 18.35, 0.62), (-30.1, 9.3, -29.35, 19.7, 18.35, 0.62),
+    # south collector runs (split & low so only S1 exhaust stacks project cleanly above the ridge)
+    (-29.9, -20.35, -4.4, -19.60, 18.22, 0.55), (-0.6, -20.35, 29.8, -19.65, 18.20, 0.54),
+    # east branches feeding S1 & east stacks
+    (30.4, -19.65, 31.1, 2.2, 18.22, 0.55), (12.8, 1.4, 30.4, 2.05, 18.12, 0.48),
+    # north collector manifolds & branched feeders into N1 / N2 / N3
+    (-23.2, 20.7, 8.8, 21.45, 18.32, 0.58), (-29.35, 14.5, -17.0, 15.2, 18.35, 0.60),
+    (-23.8, 10.0, -4.5, 10.75, 18.28, 0.56), (-24.0, 7.2, -10.2, 7.90, 18.24, 0.54),
+    (-1.8, 11.0, -1.05, 20.7, 18.30, 0.56), (-29.35, 0.9, -13.0, 1.55, 18.18, 0.50),
+    (-13.3, -7.8, -12.6, 0.9, 18.16, 0.48),
+    # smaller feeder spurs matching the dense branched white duct pattern in aerial_esri_z20_plain
+    (-28.8, 17.5, -20.5, 18.05, 18.15, 0.45), (-22.0, 18.05, -21.45, 20.7, 18.15, 0.45),
+    (8.8, 20.8, 26.5, 21.35, 18.20, 0.48), (26.0, 17.2, 26.55, 21.35, 18.20, 0.48),
+    (-26.5, -19.6, -26.0, -17.4, 18.14, 0.44), (-17.8, -19.6, -17.3, -17.4, 18.14, 0.44),
+    (18.5, -19.65, 19.0, -17.4, 18.14, 0.44), (25.5, -19.65, 26.0, -17.4, 18.14, 0.44),
+)
+# NW roof intake manifold (slimmed from a giant 4.8x4.8 solid cube to compact duct manifold curb)
+NW_MANIFOLD = (-31.0, 20.0, -28.0, 23.0, 18.55)
 # small vent stacks (LiDAR single blobs 19.9-20.6 on the east half): x, y, top
 VENTS = ((16.1, 19.4, 20.5), (20.1, 21.9, 20.2), (24.6, 24.1, 20.5), (25.4, 5.6, 20.0), (25.9, -21.4, 20.1),
          (7.1, -23.4, 20.6), (31.2, -1.4, 20.2), (31.2, -7.1, 20.3), (31.2, -17.4, 19.9), (-11.9, -11.0, 22.1))
 
 
 def duct_run(acc, x0, y0, x1, y1, top, depth):
-    zb = max(Z_FLAT + 0.15, top - depth)
-    acc.box(x0, y0, zb, x1, y1, top, 'galv')
+    zb = max(Z_FLAT + 0.14, top - depth)
+    acc.box(x0, y0, zb, x1, y1, top, 'duct_silver')
     along_x = (x1 - x0) >= (y1 - y0)
     a0, a1 = (x0, x1) if along_x else (y0, y1)
-    n = max(1, int((a1 - a0) / 2.4))
+    n = max(1, int((a1 - a0) / 2.2))
     for k in range(1, n):                                  # flanged joints
         u = a0 + (a1 - a0) * k / n
         if along_x:
-            acc.box(u - 0.03, y0 - 0.03, zb - 0.03, u + 0.03, y1 + 0.03, top + 0.03, 'galv')
+            acc.box(u - 0.022, y0 - 0.025, zb - 0.022, u + 0.022, y1 + 0.025, top + 0.022, 'galv')
         else:
-            acc.box(x0 - 0.03, u - 0.03, zb - 0.03, x1 + 0.03, u + 0.03, top + 0.03, 'galv')
-    m = max(1, int((a1 - a0) / 3.0))                       # steel stands (sleepers under the low runs)
+            acc.box(x0 - 0.025, u - 0.022, zb - 0.022, x1 + 0.025, u + 0.022, top + 0.022, 'galv')
+    m = max(1, int((a1 - a0) / 3.2))                       # steel stands (sleepers under the low runs)
     for k in range(m + 1):
-        u = a0 + 0.3 + (a1 - a0 - 0.6) * k / m
+        u = a0 + 0.25 + (a1 - a0 - 0.5) * k / m
         if along_x:
-            acc.box(u - 0.04, y0 - 0.1, Z_FLAT, u + 0.04, y1 + 0.1, zb, 'steel')
+            acc.box(u - 0.03, y0 - 0.06, Z_FLAT, u + 0.03, y1 + 0.06, zb, 'steel')
         else:
-            acc.box(x0 - 0.1, u - 0.04, Z_FLAT, x1 + 0.1, u + 0.04, zb, 'steel')
+            acc.box(x0 - 0.06, u - 0.03, Z_FLAT, x1 + 0.06, u + 0.03, zb, 'steel')
 
 
 def exhaust_fan(acc, cx, cy, zb, top):
-    acc.cyl(cx, cy, zb, zb + 1.1, 0.50, 'galv', 16)                       # fan and motor housing
-    acc.cyl(cx, cy, zb + 1.1, zb + 1.55, 0.50, 'galv', 16, r1=0.34)       # transition
-    acc.cyl(cx, cy, zb + 1.55, top - 0.45, 0.34, 'galv', 16, r1=0.30)     # discharge nozzle
-    acc.cyl(cx, cy, top - 0.45, top, 0.52, 'galv', 16, cap=False, r1=0.56)  # open wind band
-    acc.cyl(cx, cy, top - 0.30, top - 0.29, 0.50, 'door_dark', 16)       # dark throat seen from above
+    acc.cyl(cx, cy, zb, zb + 1.1, 0.46, 'duct_silver', 16)                 # fan and motor housing
+    acc.cyl(cx, cy, zb + 1.1, zb + 1.55, 0.46, 'duct_silver', 16, r1=0.32) # transition
+    acc.cyl(cx, cy, zb + 1.55, top - 0.45, 0.32, 'duct_silver', 16, r1=0.28)  # discharge nozzle
+    acc.cyl(cx, cy, top - 0.45, top, 0.48, 'duct_silver', 16, cap=False, r1=0.52)  # open wind band
+    acc.cyl(cx, cy, top - 0.30, top - 0.29, 0.46, 'door_dark', 16)         # dark throat seen from above
 
 
 def roof_equipment(B):
@@ -2276,11 +2499,11 @@ def roof_equipment(B):
         fn.box(ov, cx - 0.6, cx + 0.6, 0.0, 0.07, Z_FLAT + 2.15, Z_FLAT + 2.25, 'frame')
     nf = 0
     for (nm, xs, ys, top) in FANS:
-        px0, px1 = min(xs) - 0.9, max(xs) + 0.9
-        py0, py1 = min(ys) - 0.9, max(ys) + 0.9
-        zb = Z_FLAT + 1.3
-        acc.box(px0, py0, Z_FLAT, px1, py1, Z_FLAT + 0.2, 'concrete')              # curb
-        acc.box(px0 + 0.05, py0 + 0.05, Z_FLAT + 0.2, px1 - 0.05, py1 - 0.05, zb, 'galv')   # plenum
+        px0, px1 = min(xs) - 0.8, max(xs) + 0.8
+        py0, py1 = min(ys) - 0.8, max(ys) + 0.8
+        zb = Z_FLAT + 1.15
+        acc.box(px0, py0, Z_FLAT, px1, py1, Z_FLAT + 0.18, 'concrete')                 # curb
+        acc.box(px0 + 0.05, py0 + 0.05, Z_FLAT + 0.18, px1 - 0.05, py1 - 0.05, zb, 'duct_silver')  # plenum
         for x in xs:
             for y in ys:
                 exhaust_fan(acc, x, y, zb, top)
@@ -2289,7 +2512,7 @@ def roof_equipment(B):
         duct_run(acc, *d)
     x0, y0, x1, y1, top = NW_MANIFOLD
     acc.box(x0, y0, Z_FLAT, x1, y1, Z_FLAT + 0.15, 'concrete')
-    acc.box(x0 + 0.1, y0 + 0.1, Z_FLAT + 0.15, x1 - 0.1, y1 - 0.1, top, 'galv')
+    acc.box(x0 + 0.1, y0 + 0.1, Z_FLAT + 0.15, x1 - 0.1, y1 - 0.1, top, 'duct_silver')
     for (x, y, top) in VENTS:
         zb = Z_FLAT
         for d in DUCTS:
@@ -2320,8 +2543,29 @@ HALL_X = (-9.95, -17.45, 9.95, 5.75)
 LOBBY = (-4.95, -30.585, 4.95, -23.6)
 DOCK = (10.45, 24.4, 16.25, 28.02)        # drive-under loading bay (east end of the north recess)
 ELEV = (10.025, -17.45, 12.5, -15.05)
-CORRIDORS = [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 19.6),
-             (-26.95, 17.7, 26.45, 19.6), (-26.95, 5.75, 26.45, 8.7)]
+CORRIDORS_BY_FLOOR = {
+    # Per-floor CAD corridors read directly from wthr_floorplan_1..5.jpg (r03):
+    # F1: south/west/east/middle ring + east breezeway vestibule + short N/NE stubs; NO north corridor
+    #     (Store Room 127 and Shop 141A span full north depth y 8.7..28.02).
+    1: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 8.7), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 29.6, 8.7), (29.6, 5.75, 38.023, 9.15), (-26.95, 8.7, -24.8, 19.6),
+        (17.9, 8.7, 20.6, 17.7)],
+    # F2: south/west/middle ring + north corridor ONLY west of x 17.9 (NE block is Biology/Tasker 216/217)
+    #     + east corridor ONLY south of y 8.7; middle corridor 2H02 runs east to the Brown connector.
+    2: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 17.7, 17.9, 19.6), (-26.95, 5.75, 38.023, 8.7)],
+    # F3: NO north perimeter corridor and NO east corridor north of middle corridor 3H02 (occupied by
+    #     large Biology/research suites 316, 317, 327, 333, 345, 357-359); short stubs 3H05 & 3H04.
+    3: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 19.6), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 38.023, 8.7), (-2.4, 8.7, 0.2, 18.0)],
+    # F4: NO north perimeter corridor and NO east corridor north of middle corridor 499C (occupied by
+    #     large suites 415/417, 419/423, 427, 430, 440, 450); short west stub 499H.
+    4: [(-29.5, -20.0, 29.6, -17.45), (-29.5, -17.45, -26.95, 18.0), (26.45, -17.45, 29.6, 8.7),
+        (-26.95, 5.75, 38.023, 8.7)],
+    # F5: Open column-grid attic mechanical/storage floor; ONLY short TA-office south corridor 599A!
+    5: [(-10.5, -21.8, 4.2, -19.8)],
+}
+CORRIDORS = CORRIDORS_BY_FLOOR[2]
 # name, hole box, run axis, floor-landing side (-1 = low end), mid-landing depth
 STAIRS = [('S1', (-5.0, 10.5, -2.4, 16.3), 'y', 1, 1.3),
           ('S2', (-13.55, -15.95, -9.95, -11.5), 'y', -1, 1.3),
@@ -2345,7 +2589,7 @@ E_CUTS = [-17.75, -11.41, -5.08, 0.665, 10.0, 17.7]     # on piers of the r02 ea
 E_CUTS_F1 = [-17.75, -11.41, -5.08, 0.665, 12.2, 15.3, 17.7]
 N_CUTS = [-24.78, -17.914, -10.65, -4.65, 1.35, 7.35, 10.35, 13.35, 17.997, 24.9]
 I_CUTS = [-26.95, -20.2, -13.55, -5.0, -2.4, 2.2, 6.8, 13.4, 20.0, 26.45]
-TOP_STAIRS = ('S1', 'S2', 'S6')        # stairs that reach the attic storey (S3 stops at the 4th floor)
+TOP_STAIRS = ('S1', 'S2', 'S3', 'S6')  # CAD wthr_floorplan_5.jpg: S1, S2(599S), S3(599J), S6 reach F5; SW/SE stop at F4
 KNEE, KNEE_FLAT = 2.72, 4.544          # attic knee wall and start of the flat ceiling (from the wall line)
 
 
@@ -2410,8 +2654,48 @@ def attic_partition(acc, axis, c, u_corr, u_wall, z0, sgn):
 
 
 def corridor_lines(n):
-    """(axis, c, a, b, entries) for the corridor walls of floor n."""
+    """(axis, c, a, b, entries) for the corridor walls of floor n, matched to CAD plans wthr_floorplan_1..5.jpg."""
     L = []
+    # ---- Floor 5: Open column-grid attic (wthr_floorplan_5.jpg) ----
+    if n == 5:
+        # TA offices 501-505 south of WTHR 200 well (x -9.5..3.8, y -19.8..-17.45) + corridor 599A (-21.8..-19.8)
+        L.append(('y', -19.8, -9.95, 3.8, [D(-8.17), D(-5.51), D(-2.85), D(-0.19), D(2.47)]))
+        L.append(('y', -21.8, -10.5, 4.2, [D(-1.5)]))
+        L.append(('x', -9.95, -21.8, -17.45, [D(-20.8)]))
+        L.append(('x', 3.8, -21.8, -17.45, [D(-20.8)]))
+        # Library storage 506 south of East court (x 14.0..26.5, y -19.6..-15.45)
+        L.append(('y', -19.6, 12.5, 26.5, [D(19.5)]))
+        L.append(('x', 14.0, -19.6, -15.45, [D(-17.5)]))
+        L.append(('x', 26.5, -19.6, -15.45, [D(-17.5)]))
+        # Swihart/Safety 560 & Wolinsky 562 north of West court (x -26.5..-9.95, y -2.85..5.75)
+        L.append(('x', -26.5, -2.85, 5.75, [D(1.5)]))
+        L.append(('y', 5.75, -26.5, -9.95, [D(-18.0), D(-11.8)]))
+        L.append(('x', -13.625, -2.85, 5.75, [D(3.0)]))
+        L.append(('y', 1.4, -13.625, -9.95, [D(-11.8)]))
+        # North attic storage rooms 537 (-17.5..-11.2) & 535 (-11.2..-4.8) along y 21.5..25.7
+        L.append(('y', 21.5, -17.5, 4.0, [D(-14.3), D(-8.0)]))
+        L.append(('x', -17.5, 21.5, 25.7, []))
+        L.append(('x', -11.2, 21.5, 25.7, []))
+        L.append(('x', -4.8, 21.5, 25.7, []))
+        # Room 527 partial L-partition (x 4.0..12.8, y 16.5..25.7)
+        L.append(('x', 4.0, 16.5, 21.5, []))
+        # West room 565 (x -35.68..-31.5, y -2.5..5.75)
+        L.append(('x', -31.5, -2.5, 5.75, [D(1.5)]))
+        L.append(('y', -2.5, -35.68, -31.5, []))
+        L.append(('y', 5.75, -35.68, -31.5, []))
+        # East rooms 516 (x 30.2..35.7, y 5.5..9.2) & 513 (x 28.0..31.5, y -10.5..-7.5)
+        L.append(('x', 30.2, 5.5, 9.2, [D(7.35)]))
+        L.append(('y', 5.5, 30.2, 35.7, []))
+        L.append(('y', 9.2, 30.2, 35.7, []))
+        L.append(('x', 28.0, -10.5, -7.5, [D(-9.0)]))
+        L.append(('x', 31.5, -10.5, -7.5, []))
+        L.append(('y', -10.5, 28.0, 31.5, []))
+        L.append(('y', -7.5, 28.0, 31.5, []))
+        # Core doors (S2, lift, S3/599J)
+        L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
+        L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
+        return L
+
     dS = [-26.735, -20.725, -15.696, -9.394, 17.70, 24.735, 28.79]
     if n in (1, 2):
         # 2nd floor west doors read on the RR11d grid: 273, 277, 281 and the 281 alcove (r02)
@@ -2423,9 +2707,7 @@ def corridor_lines(n):
         else:
             L.append(('y', -20.0, 4.95, 29.675, [D(u) for u in [9.394] + dS if u > 0]))
     elif n == 3:
-        # Mellon Library floor (p6b4; interior_layout.md:78-79): no corridor doors at x 0 / 9.394; the 301
-        # entrance is a recess x -0.8..1.0 to a double door at y -22.8; 301A door (ESTIMATE); the S3_1 door
-        # moves off the new x -20.2 partition
+        # Mellon Library floor (p6b4; interior_layout.md:78-79)
         ds = [(-21.6 if abs(u + 20.725) < 1e-6 else u) for u in dS] + [-4.5]
         L.append(('y', -20.0, -29.575, 29.675, sorted([D(u) for u in ds] + [(-0.725, 0.925, 0.0, 2.6, 'open')])))
         L.append(('x', -4.95, -30.585, -22.8, [D(-29.2)]))
@@ -2433,11 +2715,9 @@ def corridor_lines(n):
         for x in (-14.1, -8.2, -0.8, 1.0):
             L.append(('x', x, -22.8, -20.075, []))
     else:
-        L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [0.0, 9.394])]))
+        # Floor 4: 475 SW, 482/401/402 library upper, 405/409/410 SE
+        L.append(('y', -20.0, -29.575, 29.675, [D(u) for u in sorted(dS + [-2.0, 2.0, 9.394])]))
     if n == 1:
-        # 1st-floor lecture rooms (r02, p6b3; interior_layout.md:68-72, deviations.md B7): WTHR 172 rear-corner,
-        # rear-west double, front-west and prep doors; 160 rear-NW and prep doors; 104 rear, mid-east double,
-        # front-east and prep doors; 120 east door. The strip y -17.45..-15.6 east of the lift joins 1H02.
         L.append(('y', -17.45, -26.95, -13.55, [D(-25.6), D(-14.9)]))
         L.append(('y', -15.525, 12.5, 26.45, [D(13.55), D(15.7), D(25.35)]))
         L.append(('x', -26.95, -17.45, 5.75, [D(-12.75, 1.5), D(-4.1), D(4.65)]))
@@ -2450,38 +2730,81 @@ def corridor_lines(n):
         L.append(('x', -26.95, -2.85, 5.75, [D(1.45)]))
         L.append(('x', 26.45, -17.45, -15.45, []))
         L.append(('x', 26.45, -2.55, 5.75, [D(1.6)]))
-        if n == 2:      # 281 | 277 with its door at y -22.6..-21.6 (RESEARCH ANSWER 12c, RR11d grid reading)
+        if n == 2:      # 281 | 277 + 281 north alcove and 285 remnant
             L.append(('x', -21.1, -27.81, -20.075, [D(-22.1)]))
-            # 281 north alcove and the enclosed 285 remnant (RESEARCH ANSWER 12f): partition at x -13.3 to a
-            # square column at y -22.5 (p6b2), room x -8.0..lobby wall, y -22.6..corridor, south door at x -6.0
             L.append(('x', -13.3, -22.3, -20.075, []))
             L.append(('x', -8.0, -22.6, -20.075, []))
             L.append(('y', -22.6, -8.075, -5.05, [D(-6.0)]))
     L.append(('y', -17.45, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', -17.45, 10.025, 12.5, [(10.76, 11.76, 0.0, 2.15, 'elev')]))
-    L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
-    if n == 1:      # r02 C6: the 1H02 corridor runs on east to the breezeway double door (vestibule 5.825..9.075)
-        L.append(('x', 29.6, -20.075, 19.675, sorted([D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.3, 10.7,
-                                                                       13.75, 16.5)] + [(5.825, 9.075, 0.0, 2.5, 'open')])))
-        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))          # 114 (north end) | vestibule
-        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))          # vestibule | 116B
+
+    # West corridor outer wall (x = -29.5)
+    if n == 1:
+        L.append(('x', -29.5, -20.075, 8.775, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18)]))
+        # Short NW stub corridor 1H04 (x -26.95..-24.8, y 8.7..19.6)
+        L.append(('x', -26.95, 8.7, 19.675, [D(10.5), D(15.2)]))
+        L.append(('x', -24.8, 8.7, 19.675, [D(11.0), D(15.8)]))
+        L.append(('y', 19.6, -26.95, -24.8, [D(-25.87)]))
+    elif n == 2:
+        L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 10.135, 15.67)]))
+        L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
+    elif n == 3:
+        # West corridor runs to 3H05 stub (y 19.6) serving 352/354/358/355/353
+        L.append(('x', -29.5, -20.075, 19.675, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 11.0, 16.5)]))
+        L.append(('x', -26.95, 8.7, 19.675, [D(11.2), D(16.2)]))
+        L.append(('y', 19.6, -29.575, -26.95, [D(-28.25)]))
+        # Short central north stub 3H04 (x -2.4..0.2, y 8.7..18.0) serving 333/327/331
+        L.append(('x', 0.2, 8.7, 18.0, [D(11.5), D(15.8)]))
+        L.append(('y', 18.0, -2.4, 0.2, [D(-1.1)]))
+    else:  # Floor 4
+        L.append(('x', -29.5, -20.075, 18.0, [D(u) for u in (-18.95, -12.41, -2.51, 4.285, 7.18, 13.5)]))
+        L.append(('x', -26.95, 8.7, 18.0, [D(13.0)]))
+        L.append(('y', 18.0, -29.575, -26.95, [D(-28.25)]))
+
+    # East corridor outer wall (x = 29.6): stops at middle corridor y = 8.7 on ALL floors F1-F4!
+    if n == 1:
+        # 1H02 runs east through the breezeway vestibule (5.75..9.15) to the east door; 116/117 NE north stub
+        L.append(('x', 29.6, -20.075, 9.15, sorted([D(u) for u in (-18.95, -11.0, -2.0, 3.0)] +
+                                                    [(5.825, 9.075, 0.0, 2.5, 'open')])))
+        L.append(('y', 5.75, 29.675, 38.023, [D(31.4)]))
+        L.append(('y', 9.15, 29.675, 38.023, [D(31.4)]))
+        # Short 1H02 north stub into 116/117 Resource Room (x 17.9..20.6, y 8.7..17.7)
+        L.append(('x', 17.9, 8.7, 17.7, [D(12.5)]))
+        L.append(('x', 20.6, 8.7, 17.7, [D(12.5), D(16.0)]))
+        L.append(('y', 17.7, 17.9, 20.6, [D(19.25)]))
     else:
-        L.append(('x', 29.6, -20.075, 19.675, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 5.63, 11.35, 15.2)]))
-    L.append(('x', -26.95, 8.7, 17.7, [D(13.2)]))
-    L.append(('x', 26.45, 8.7, 17.7, [D(13.2)]))
-    inner = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 16.7, 23.225)
-    L.append(('y', 17.7, -26.95, 26.45, [D(u) for u in inner]))
-    L.append(('y', 19.6, -29.575, 29.675, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
-                                                              15.67, 21.45, 27.3)]))
+        # F2-F4: east corridor stops at y = 8.7; middle corridor runs east to Brown link (y 5.75..8.7, x 29.6..38.023)
+        L.append(('x', 29.6, -20.075, 5.75, [D(u) for u in (-18.95, -14.58, -8.245, -1.91, 3.0)]))
+        L.append(('y', 5.75, 29.6, 38.023, [D(32.5)]))
+        L.append(('y', 8.7, 29.6, 38.023, [D(33.5)]))
+
+    # North corridor walls: ONLY Floor 2 has the north corridor (y 17.7..19.6, x -26.95..17.9)
+    if n == 2:
+        inner2 = (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 15.5)
+        L.append(('y', 17.7, -26.95, 17.9, [D(u) for u in inner2]))
+        L.append(('y', 19.6, -29.575, 17.9, [D(u) for u in (-27.2, -21.35, -14.28, -7.65, -1.65, 4.35, 8.85, 11.85,
+                                                              15.67)]))
+        L.append(('x', 17.9, 8.7, 19.675, [D(18.65)]))         # closes east end of 2H03 at NE block 217
+
+    # Middle corridor south & north walls (y = 5.75 and y = 8.7)
     L.append(('y', 5.75, -26.95, -13.55, [D(-14.9)] if n == 1 else [D(-20.25)]))
     L.append(('y', 5.75, -13.55, -9.95, [D(-11.75)]))
     L.append(('y', 5.75, 9.95, 26.45, [D(12.3), D(20.5)]))
-    L.append(('y', 8.7, -26.95, 26.45, [D(u) for u in inner]))
+    if n == 1:
+        L.append(('y', 8.7, -24.8, 17.9, [D(-20.0), D(-11.0), D(-3.7), D(4.5), D(13.5)]))
+        L.append(('y', 8.7, 20.6, 29.6, [D(25.0)]))
+    elif n == 2:
+        L.append(('y', 8.7, -26.95, 29.6, [D(u) for u in (-23.575, -16.875, -9.275, -3.7, -0.1, 4.5, 10.1, 15.5, 23.2)]))
+    elif n == 3:
+        L.append(('y', 8.7, -26.95, -2.4, [D(-22.0), D(-13.5), D(-7.2), D(-3.7)]))
+        L.append(('y', 8.7, 0.2, 29.6, [D(5.5), D(13.5), D(23.0)]))
+    else:  # Floor 4
+        L.append(('y', 8.7, -26.95, 29.6, [D(-21.5), D(-12.5), D(-6.5), D(-3.7), D(5.5), D(13.5), D(23.0)]))
     return L
 
 
 def suite_lines(n):
-    """(axis, c, a, b) cross partitions of floor n (5th floor handled by attic_partition)."""
+    """(axis, c, a, b) cross partitions of floor n, matched to CAD plans wthr_floorplan_1..4.jpg."""
     L = []
     for x in s_cuts(n)[1:-1]:
         if n in (1, 2) and abs(abs(x) - 4.95) < 1e-6:
@@ -2491,25 +2814,98 @@ def suite_lines(n):
         if n == 3 and abs(x + 4.95) < 1e-6:
             continue                      # 301 | 301D is built in corridor_lines with its door
         if n == 2 and abs(x + 13.837) < 1e-6:
-            continue                      # room 281 runs on west past this line (Commons photo 3)
+            continue                      # room 281 runs west past this line
+        if n == 1 and abs(x + 23.895) < 1e-6:
+            continue                      # F1: WTHR 175 is one large SW teaching lab (x -32.5..-17.55)
+        if n == 4 and abs(x + 23.895) < 1e-6:
+            continue                      # F4: WTHR 475 is one large SW lab (x -33..-17.55)
         y0 = -30.585 if abs(x) < 13.8 else -27.81
         L.append(('x', x, y0, -20.075))
-    for y in W_CUTS:
+    # West range cross partitions per floor
+    if n in (1, 4):
+        # F1: 165/168 Mass Spec + 144/148/152 NW; F4: 465 large Mei lab (y -17..5.8) + 454/450 NW
+        w_cuts_n = [-17.06, -5.0, 5.83, 8.53, 19.6] if n == 1 else [-17.06, 5.83, 8.53, 19.6]
+    elif n == 3:
+        # F3: NMR 365/367B/369 + 352/354/358 NW
+        w_cuts_n = [-17.06, -11.0, -3.5, 5.83, 8.53, 13.5, 19.6]
+    else:
+        w_cuts_n = W_CUTS
+    for y in w_cuts_n:
         if y in (5.83, 8.53):
             continue
         L.append(('y', y, -38.007, -29.575))
-    for y in (E_CUTS_F1 if n == 1 else E_CUTS):
-        L.append(('y', y, 29.675, 38.023))
-    for x in N_CUTS:
-        if x in (7.35, 10.35):
-            continue
-        y1 = 28.02 if -17.95 < x < 18.0 else 30.415
-        if n == 1 and DOCK[0] < x < DOCK[2]:
-            y1 = 24.3                     # stops at the back wall of the loading bay
-        L.append(('x', x, 19.675, y1))
-    for x in I_CUTS[1:-1]:
-        if x not in (-5.0, -2.4):
+
+    # East range cross partitions (south of middle corridor y = 5.75)
+    if n == 1:
+        # 111 + large open 114 ITaP (y -14.2..5.75) + NE 116 offices north of y 9.15
+        L.append(('y', -14.2, 29.675, 38.023))
+        for y in (12.2, 15.3, 19.6, 24.5):
+            L.append(('y', y, 29.675, 38.023))
+    elif n == 2:
+        # 211 + large 214 ITaP (y -13.0..5.75)
+        L.append(('y', -13.0, 29.675, 38.023))
+        L.append(('y', -3.5, 29.675, 38.023))
+    elif n == 3:
+        # 311 + 312/313 Biology + 314
+        for y in (-14.0, -3.5):
+            L.append(('y', y, 29.675, 38.023))
+    else:  # Floor 4: 411 + large 413 Wei lab (y -14.0..5.75)
+        L.append(('y', -14.0, 29.675, 38.023))
+
+    # North & NE suites per floor (TRUE CAD layouts!)
+    if n == 1:
+        # Shop 141A (-17.9..-5.0, y 8.7..28.02), Store Room 127 (-2.4..17.9, y 8.7..28.02),
+        # NW Mass Spec 152/151/149/148/150, NE 117/116 Resource Room (x 20.6..38.02)
+        L.append(('x', -17.914, 8.775, 30.415))
+        L.append(('x', -24.8, 19.675, 30.415))
+        L.append(('y', 19.6, -24.8, -17.914))
+        L.append(('x', 17.9, 17.7, 30.415))
+        L.append(('x', 29.6, 9.15, 30.415))                   # 117 | 116 spine
+        for y in (15.5, 22.0):
+            L.append(('y', y, 20.6, 29.6))                    # 117A/B/C/D
+    elif n == 2:
+        # North range (west of x 17.9) + inner north band (west of x 17.9) + large NE Biology 217 & Tasker 216
+        for x in (-24.78, -17.914, -10.65, -4.65, 1.35, 13.35):
+            y1 = 28.02 if -17.95 < x < 18.0 else 30.415
+            L.append(('x', x, 19.675, y1))
+        for x in (-20.2, -13.55, 2.2, 6.8, 13.4):
             L.append(('x', x, 8.775, 17.625))
+        # NE block (x 17.9..38.023, y 8.7..30.415): 217 Biology (17.9..28.5) | 216 Tasker (28.5..38.023)
+        L.append(('x', 28.5, 8.775, 30.415))
+        L.append(('y', 21.5, 17.9, 28.5))
+        L.append(('y', 19.6, 28.5, 38.023))
+    elif n == 3:
+        # F3 CAD (wthr_floorplan_3.jpg): NO north corridor! Large suites spanning y 8.7..28.02/30.415:
+        # NW 358/359 Mao (-38..-24.8, y 19.6..30.4), 357 Mei (-24.8..-17.9, y 19.6..30.4),
+        # 345/333 Skrynnikov (-26.95..-5.0, y 8.7..28.02), 327 Tantama (0.2..17.9, y 8.7..28.02),
+        # 317 Biology (17.9..28.5, y 8.7..30.415), 316 Biology (28.5..38.023, y 8.7..30.415)
+        L.append(('x', -24.8, 19.6, 30.415))
+        L.append(('x', -17.914, 8.775, 30.415))
+        L.append(('y', 19.6, -26.95, -17.914))
+        L.append(('y', 19.0, -17.914, -5.0))                  # 345 | 333A/B/C sub-division
+        L.append(('x', -11.0, 19.0, 28.02))                   # 333C | 333B
+        L.append(('x', -5.0, 17.625, 28.02))                  # 333B | 331/327 (closes east wall of 333B!)
+        L.append(('x', 6.5, 8.775, 28.02))                    # 327 west | 327 east
+        L.append(('y', 19.675, 6.5, 10.35))                   # closes south of S6 stair bay in 327
+        L.append(('x', 10.35, 8.775, 19.675))                 # divides 327e clear of S6
+        L.append(('x', 17.997, 8.775, 30.415))                # 327 | 317 Biology
+        L.append(('x', 28.5, 8.775, 30.415))                  # 317 | 316 Biology
+        L.append(('y', 14.5, 28.5, 38.023))                   # 316A | 316 main
+    else:
+        # F4 CAD (wthr_floorplan_4.jpg): NO north corridor! Large suites spanning y 8.7..28.02/30.415:
+        # 450 Negishi (NW), 442/440 Chmielewski, 430 Darkroom/Wei, 427 Wei, 419/423 Uyeda, 415/417 Negishi
+        L.append(('y', 19.6, -38.007, -17.914))               # 454 | 450
+        L.append(('x', -24.8, 19.6, 30.415))                  # 450A | 450D
+        L.append(('x', -17.914, 8.775, 30.415))               # 442/450 | 440
+        L.append(('y', 19.6, -17.914, 6.5))                   # 440/428 | 440B/430C
+        L.append(('x', -9.0, 8.775, 28.02))                   # 440 | 430
+        L.append(('x', 0.5, 8.775, 28.02))                    # 430 | 428
+        L.append(('x', 10.5, 8.775, 28.02))                   # 428/430 | 427 Wei
+        L.append(('x', 17.997, 8.775, 30.415))                # 427 | 419/423 Uyeda
+        L.append(('x', 28.5, 8.775, 30.415))                  # 419/423 | 415/417 Negishi
+        L.append(('y', 20.5, 17.997, 38.023))                 # 419/417 | 423/415
+
+    # Central strip (between light courts and WTHR 200)
     if n == 1:
         L.append(('y', -3.0, -26.95, -9.95))           # 172 | 160 and 162; 162B | 162
         L.append(('x', 14.625, -15.525, -2.475))       # 104 | shafts 199 and the 121 south leg
@@ -2522,17 +2918,8 @@ def suite_lines(n):
 
 
 def attic_lines():
-    """5th floor: (axis, c, corridor-side u, wall-line u, sgn)."""
-    L = []
-    for x in (-23.895, -4.95, 4.95, 21.565):
-        L.append(('x', x, -20.075, wall_line_y_south(x), 1))
-    for y in (-7.76, 11.74):
-        L.append(('y', y, -29.575, -38.457, 1))
-    for y in (-11.41, 0.665):
-        L.append(('y', y, 29.675, 38.473, -1))
-    for x in (-24.78, -4.65, 13.35, 24.9):
-        L.append(('x', x, 19.675, wall_line_y_north(x), -1))
-    return L
+    """5th floor CAD rooms (wthr_floorplan_5.jpg): open attic; only TA offices 501-505 cross-walls."""
+    return []
 
 
 def core_lines(n=1):
@@ -2543,8 +2930,13 @@ def core_lines(n=1):
     if n < 5:
         L += [('y', 5.83, -38.007, -29.575), ('y', 8.53, -38.007, -29.575),                       # S3
               ('x', 7.35, 19.675, 28.02), ('x', 10.35, 19.675, 28.02), ('y', 25.6, 7.35, 10.35),  # S6
-              ('y', -20.175, 29.675, 36.4), ('x', 36.5, -20.275, -17.825),                         # S7
+              ('y', -20.175, 29.675, 38.023), ('y', -17.75, 29.675, 38.023),                       # S7 full enclosure
               ('y', -20.175, -38.007, -29.575)]                                                    # S8
+        if n > 1:
+            L.append(('x', 36.5, -20.275, -17.825))
+    else:
+        # F5: S3 (599J) reaches F5 inside knee wall (-35.68..-31.5, y 5.83..8.53) -> clipped below roof slope
+        L += [('y', 5.83, -33.8, -31.5), ('y', 8.53, -33.8, -31.5)]
     return L
 
 
@@ -2552,19 +2944,31 @@ def slab_holes(n):
     if n == 1:
         return [HALL_X, DOCK]
     H = [(c[1] - TW, c[2] - TW, c[3] + TW, c[4] + TW) for c in COURTS]
-    H += [HOLE_OVR.get(s[0], s[1]) for s in STAIRS if n < 5 or s[0] in TOP_STAIRS] + [ELEV]
+    for s in STAIRS:
+        if n == 5 and s[0] not in TOP_STAIRS:
+            continue
+        if n == 2 and s[0] == 'S7':
+            H.append((31.4, -20.075, 36.6, -17.825))          # F1 straight flight 1S02 from grade landing
+        else:
+            H.append(HOLE_OVR.get(s[0], s[1]))
+    H.append(ELEV)
     if n == 2:
         H.append(LOBBY)
     return H
 
 
-def floor_mat(x, y):
-    for r in CORRIDORS:
-        if in_rect(x, y, r):
+def floor_mat_for(n):
+    corrs = CORRIDORS_BY_FLOOR[n]
+    def _fn(x, y):
+        for r in corrs:
+            if in_rect(x, y, r):
+                return 'terrazzo'
+        if n in (1, 2) and in_rect(x, y, (-4.95, -30.6, 4.95, -20.0)):
             return 'terrazzo'
-    if in_rect(x, y, (-4.95, -30.6, 4.95, -20.0)):
-        return 'terrazzo'
-    return 'vinyl'
+        if n == 1 and in_rect(x, y, (36.4, -20.1, 38.05, -17.8)):
+            return 'terrazzo'                                  # 1S02 at-grade east entrance landing
+        return 'concrete' if n == 5 else 'vinyl'
+    return _fn
 
 
 def hole_edge(acc, rect, side, z0, z1, mat='plaster'):
@@ -2581,13 +2985,14 @@ def hole_edge(acc, rect, side, z0, z1, mat='plaster'):
 
 
 def build_slabs(B):
-    ex = [r[0] for r in CORRIDORS] + [r[2] for r in CORRIDORS] + [-4.95, 4.95]
-    ey = [r[1] for r in CORRIDORS] + [r[3] for r in CORRIDORS]
     for n in range(1, 6):
+        corrs = CORRIDORS_BY_FLOOR[n]
+        ex = [r[0] for r in corrs] + [r[2] for r in corrs] + [-4.95, 4.95, 36.4]
+        ey = [r[1] for r in corrs] + [r[3] for r in corrs] + [-20.1, -17.8]
         acc = B('WTHR_InteriorFloor_%d' % n)
         z0, z1 = (ZB, FFL[1]) if n == 1 else (CEIL[n - 1], FFL[n])
         slab_cells(acc, INNER, slab_holes(n), z0, z1, None, 'ceiling' if n > 1 else None, None, ex, ey,
-                   top_fn=floor_mat, sides=False)
+                   top_fn=floor_mat_for(n), sides=False)
         if n == 1:
             continue
         for (nm, box, run, land, LD) in STAIRS:
@@ -2668,6 +3073,24 @@ def build_stairs_and_cores(B):
                 if n == 4 and nm not in TOP_STAIRS:
                     well_guard(rail, box, run, land, LD, FFL[4])
                     continue
+                if n == 1 and nm == 'S7':
+                    # 1S02 dedicated at-grade east entrance landing (x 36.6..38.023, FFL[1] = -0.60) + straight
+                    # CAD flight rising WEST from x = 36.6 to Floor 2 landing x = 31.4 (wthr_floorplan_1.jpg)
+                    nr = 18
+                    rise = (FFL[2] - FFL[1]) / nr
+                    tr_w = (36.6 - 31.4) / nr
+                    for k in range(nr):
+                        xa = 36.6 - (k + 1) * tr_w
+                        xb = 36.6 - k * tr_w
+                        zt = FFL[1] + (k + 1) * rise
+                        tr.box(xa, -20.02, max(zt - rise - 0.20, ZB), xb, -17.88, zt, 'stair_tread')
+                    for yr in (-19.95, -17.95):
+                        rail.beam((36.6, yr, FFL[1] + 0.92), (31.4, yr, FFL[2] + 0.92), 0.045, 0.045, 'steel')
+                        for t in (0.0, 0.33, 0.66, 1.0):
+                            xr = 36.6 - 5.2 * t
+                            zr = FFL[1] + (FFL[2] - FFL[1]) * t
+                            rail.box(xr - 0.015, yr - 0.015, zr, xr + 0.015, yr + 0.015, zr + 0.92, 'steel')
+                    continue
                 stair_flight_set(tr, rail, box, run, land, LD, FFL[n], FFL[n + 1])
                 if nm in HOLE_OVR:  # S3/S8: glass guard on the free west edge of the mid-landing, 0.6 m off the glass
                     zm = (FFL[n] + FFL[n + 1]) / 2.0
@@ -2687,14 +3110,6 @@ def build_stairs_and_cores(B):
         cw = B('WTHR_StairCoreWall_F%d' % n)
         z0 = ZB if n == 1 else FFL[n] - 0.35
         for (axis, c, a, b) in core_lines(n):
-            if n == 1 and axis == 'x' and abs(c - 36.5) < 0.01:
-                # 1S02 grade exit (wthr_floorplan_1.jpg; research README.md:200-201): the glazed east door (p3b
-                # east_door, y -18.85) opens into a vestibule closed by this wall, with a door through to the
-                # stair, and by a short wall to the SE room. Simplification (deviations.md A13): the real stair
-                # has its landing at grade at this end; the model's S7 mid-landing sits over it instead.
-                thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], [D(-18.85)], mat='plaster', t=0.2, leaf=cw)
-                thin_wall(cw, 'y', -20.175, 36.6, 38.023, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
-                continue
             thin_wall(cw, axis, c, a, b, z0, CEIL[n], FFL[n], mat='plaster', t=0.2)
         if n == 5:
             # S6 stands under the north roof slope: its walls follow the attic ceiling profile
@@ -2721,13 +3136,56 @@ def build_partitions(B):
         z0, z1 = FFL[n] - 0.02, CEIL[n]
         for (axis, c, a, b, entries) in corridor_lines(n):
             ents = [e for e in entries if a + 0.1 < e[0] and e[1] < b - 0.1]
-            thin_wall(cp, axis, c, a, b, z0, z1, FFL[n], ents, leaf=cp, glass=glass)
+            # On Floor 5, clip walls that enter the sloped-roof perimeter band (outside KNEE_FLAT) to z = 16.15
+            # so no partition edge ever pokes through the sloped terracotta tile roof!
+            wz1 = z1
+            if n == 5:
+                mx = (a + b) / 2.0 if axis == 'y' else c
+                my = c if axis == 'y' else (a + b) / 2.0
+                if not (under_flat(mx, my) and (under_flat(a, c) if axis == 'y' else under_flat(c, a))
+                        and (under_flat(b, c) if axis == 'y' else under_flat(c, b))):
+                    wz1 = 16.15
+            thin_wall(cp, axis, c, a, b, z0, wz1, FFL[n], ents, leaf=cp, glass=glass)
         if n < 5:
             for (axis, c, a, b) in suite_lines(n):
                 thin_wall(sp, axis, c, a, b, z0, z1, FFL[n])
         else:
-            for (axis, c, uc, uw, sgn) in attic_lines():
-                attic_partition(sp, axis, c, uc, uw, z0, sgn)
+            # Floor 5 (wthr_floorplan_5.jpg): TA offices 501-505 cross-partitions + open column grid!
+            for xc in (-6.84, -4.18, -1.52, 1.14):
+                thin_wall(sp, 'x', xc, -19.8, -17.45, z0, z1, FFL[5])
+            # Structural attic column grid (~6.3 m spacing across open attic floor per wthr_floorplan_5.jpg)
+            cols = B('WTHR2_Attic_Columns')
+            col_xs = (-31.5, -25.2, -18.9, -12.6, -6.3, 0.0, 6.3, 12.6, 18.9, 25.2, 31.5)
+            col_ys = (-23.8, -16.8, -10.2, -3.6, 3.0, 9.6, 16.2, 22.8)
+            for cx in col_xs:
+                for cy in col_ys:
+                    if not under_flat(cx, cy):
+                        continue
+                    if any(in_rect(cx, cy, h, 0.6) for h in slab_holes(5)):
+                        continue
+                    if -9.9 < cx < 3.8 and -21.8 < cy < -17.4:
+                        continue
+                    cols.box(cx - 0.18, cy - 0.18, FFL[5], cx + 0.18, cy + 0.18, Z_FLAT_U, 'concrete')
+            # Attic mechanical air handlers & ductwork in open NW / NE / S bays (matching wthr_floorplan_5.jpg)
+            mech = B('WTHR2_Attic_Mech')
+            for (mx0, my0, mx1, my1, mz1) in (
+                (-31.0, 12.0, -24.5, 16.8, FFL[5] + 2.1),    # NW AHU
+                (-22.0, 12.0, -15.5, 15.8, FFL[5] + 1.9),    # N-W fan unit
+                (21.0, 18.0, 29.0, 23.5, FFL[5] + 2.1),      # NE attic AHU
+                (21.0, 10.5, 27.5, 14.2, FFL[5] + 1.8),      # NE fan unit
+                (-31.0, -15.5, -28.0, -6.0, FFL[5] + 1.7),   # West duct plenum
+                (-23.0, -24.2, -13.5, -21.8, FFL[5] + 1.7),  # SW attic mechanical
+                (17.0, -24.2, 27.5, -21.6, FFL[5] + 1.6),    # 596A library storage racks
+            ):
+                mech.box(mx0, my0, FFL[5], mx1, my1, mz1, 'mech')
+                mech.box(mx0 + 0.2, my0 + 0.2, mz1, mx1 - 0.2, my1 - 0.2, mz1 + 0.18, 'galv')
+            # Exposed overhead galvanized supply trunks running beneath the flat roof
+            for (dx0, dy0, dx1, dy1) in (
+                (-28.0, 14.0, 24.0, 15.0),
+                (-29.5, -22.5, -28.6, 14.5),
+                (27.5, -18.5, 28.4, 21.0),
+            ):
+                mech.box(dx0, dy0, Z_FLAT_U - 0.65, dx1, dy1, Z_FLAT_U - 0.10, 'galv')
     # attic storey: knee wall and sloped ceiling under the tile band
     at = B('WTHR2_Attic_Ceiling')
     sweep(at, RING_ROOF, [(-ROOF_IN - 0.10, Z_FLAT_U), (-KNEE_FLAT, Z_FLAT_U), (-KNEE, 16.2), (-KNEE, FFL[5] - 0.02)],
@@ -2743,24 +3201,26 @@ def build_partitions(B):
 # Plan outlines are evidence (BCCE 2006 2nd-floor plan); the fit-out is an ESTIMATE (interior_layout.md).
 # ----------------------------------------------------------------------------------------------
 
-def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
-    """Polished veined stone: distorted wave bands; the band troughs give thin light veins."""
+def mat_marble(name, c0, c1, vein, rough=0.14, vscale=0.55, distortion=11.0):
+    """Polished veined stone using 3D Object coordinates (zero UV stretching on sloped balustrades!)."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, c1, rough)
-    uv = _uv(nt)
+    b = _principled(nt, c1, rough, spec=0.65)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    tc.location = (-900, 0)
+    vec = tc.outputs['Object']
     w = nt.nodes.new('ShaderNodeTexWave')
     w.wave_type = 'BANDS'
     w.bands_direction = 'DIAGONAL'
     _set(w, 'Scale', vscale)
     _set(w, 'Distortion', distortion)
-    _set(w, 'Detail', 6.0)
-    _set(w, 'Detail Scale', 1.4)
-    nt.links.new(uv, w.inputs['Vector'])
+    _set(w, 'Detail', 7.0)
+    _set(w, 'Detail Scale', 1.6)
+    nt.links.new(vec, w.inputs['Vector'])
     r = nt.nodes.new('ShaderNodeValToRGB')
     els = r.color_ramp.elements
     els[0].position, els[0].color = 0.0, _rgba(vein)
-    els[1].position, els[1].color = 0.012, _rgba(c1)
-    for pos, c in ((0.35, c0), (0.75, c1), (1.0, c0)):
+    els[1].position, els[1].color = 0.010, _rgba(c1)
+    for pos, c in ((0.22, c0), (0.60, c1), (1.0, c0)):
         e = els.new(pos)
         e.color = _rgba(c)
     nt.links.new(w.outputs['Fac'], r.inputs['Fac'])
@@ -2769,32 +3229,35 @@ def mat_marble(name, c0, c1, vein, rough=0.2, vscale=0.7, distortion=14.0):
     return m
 
 
-def mat_reeded(name, color, rough=0.35, scale=15.0):
-    """Translucent reeded (horizontally ribbed) glass: rough transmission plus a banded bump."""
+def mat_reeded(name, color, rough=0.22, scale=15.0):
+    """Smooth semi-frosted translucent architectural glass screen (matches leighty_commons_1.jpg)."""
     m, nt, out = _new_mat(name)
-    b = _principled(nt, color, rough)
-    _set(b, ('Transmission Weight', 'Transmission'), 0.9)
-    _set(b, 'IOR', 1.45)
-    uv = _uv(nt)
-    w = nt.nodes.new('ShaderNodeTexWave')
-    w.wave_type = 'BANDS'
-    w.bands_direction = 'Y'
-    _set(w, 'Scale', scale)
-    _set(w, 'Distortion', 0.0)
-    nt.links.new(uv, w.inputs['Vector'])
-    _bump(nt, b, w.outputs['Fac'], 0.3, 0.003)
-    nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    tr.inputs['Color'].default_value = _rgba((0.76, 0.78, 0.80))
+    gl = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    _set(gl, 'Base Color', _rgba(color))
+    _set(gl, 'Roughness', rough)
+    _set(gl, ('Specular IOR Level', 'Specular'), 0.6)
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    mix.inputs[0].default_value = 0.52
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(gl.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    try:
+        m.blend_method = 'HASHED'
+    except Exception:
+        pass
     return m
 
 
 MATDEF['display'] = lambda n: mat_emit(n, (0.32, 0.52, 0.75), 1.0)
-# Leighty Commons / lobby finishes read from audit/wetherill_lab/reference_commons.jpg (2014 Commons photo):
-# dark burgundy veined stone piers and bands, white stepped ceiling with warm cove light, glass cylinder
-# pendants, stone-topped study counter with a reeded glass divider on steel posts
-MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.13, 0.035, 0.03), (0.27, 0.085, 0.07), (0.60, 0.52, 0.50))
-MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.82, 0.85, 0.86))
-MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.84, 0.62), 5.0)
-MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.92, 0.78), 4.0)
+# r03 Leighty Commons / lobby finishes calibrated directly against leighty_commons_1.jpg:
+# deep mahogany-burgundy veined marble (3D Object-mapped), smooth frosted glass study screen,
+# warm golden-amber cylinder pendants, stepped smooth white plaster coffer.
+MATDEF['marble_dark'] = lambda n: mat_marble(n, (0.026, 0.007, 0.008), (0.072, 0.019, 0.018), (0.44, 0.38, 0.35))
+MATDEF['glass_reeded'] = lambda n: mat_reeded(n, (0.86, 0.88, 0.90))
+MATDEF['cove_light'] = lambda n: mat_emit(n, (1.0, 0.85, 0.60), 5.5)
+MATDEF['pendant_glow'] = lambda n: mat_emit(n, (1.0, 0.86, 0.58), 4.8)
 MATDEF['counter_stone'] = lambda n: mat_stone(n, (0.58, 0.52, 0.42), (0.68, 0.62, 0.51), 0.35, 6.0, 0.01)
 MATDEF['carpet'] = lambda n: mat_plain(n, (0.17, 0.12, 0.11), 0.95, noise=0.08)
 MATDEF['label_white'] = lambda n: mat_plain(n, (0.85, 0.85, 0.82), 0.5)
@@ -2977,12 +3440,13 @@ def build_lobby(B):
     cf = B('WTHR2_Lobby_Coffer')
     zc = CEIL[2] - 0.005
     xa, xb, ya, yb = -W, W, y_in, -20.075
+    cf.box(xa, ya, zc - 0.012, xb, yb, zc, 'ceiling_flat')     # smooth white plaster coffer field (no acoustic grid)
     for k, (inset, dz) in enumerate(((0.0, 0.50), (0.75, 0.25))):
         x0, x1, y0, y1 = xa + inset, xb - inset, ya + inset, yb - inset
         w = 0.75
         for (bx0, by0, bx1, by1) in ((x0, y0, x1, y0 + w), (x0, y1 - w, x1, y1), (x0, y0 + w, x0 + w, y1 - w),
                                      (x1 - w, y0 + w, x1, y1 - w)):
-            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling')
+            cf.box(bx0, by0, zc - dz, bx1, by1, zc, 'ceiling_flat')
         zl = zc - dz + 0.02
         xi0, xi1, yi0, yi1 = x0 + w + 0.005, x1 - w - 0.005, y0 + w + 0.005, y1 - w - 0.005
         lt.poly([(xi0, yi0, zl), (xi1, yi0, zl), (xi1, yi0, zl + 0.05), (xi0, yi0, zl + 0.05)], 'cove_light', (0, 1, 0))
@@ -3060,10 +3524,13 @@ def build_commons(B):
         sb.box(xw + 0.68, yp - 0.02, zf, xw + 0.72, yp + 0.02, zf + 0.74, 'steel')
     sb.box(xw, -29.9, zf + 0.78, xw + 0.2, -24.1, zf + 0.95, 'casework')
     sb.box(LOBBY_W - 0.13, -29.9, zf + 0.95, xw + 0.2, -24.1, zf + 0.98, 'phenolic')
-    gl.box(LOBBY_W - 0.01, -29.9, zf + 0.98, LOBBY_W + 0.01, -24.1, zf + 1.45, 'glass_reeded')
-    sb.box(LOBBY_W - 0.02, -29.9, zf + 1.45, LOBBY_W + 0.02, -24.1, zf + 1.48, 'steel')
+    gl.box(LOBBY_W - 0.008, -29.9, zf + 0.98, LOBBY_W + 0.008, -24.1, zf + 1.45, 'glass_reeded')
+    # Slim brushed-chrome clamps and delicate top edge cap matching leighty_commons_1.jpg
+    sb.box(LOBBY_W - 0.012, -29.9, zf + 1.45, LOBBY_W + 0.012, -24.1, zf + 1.468, 'steel')
     for yp in (-29.85, -28.4, -27.0, -25.55, -24.15):
-        sb.box(LOBBY_W - 0.02, yp - 0.02, zf + 0.98, LOBBY_W + 0.02, yp + 0.02, zf + 1.45, 'steel')
+        sb.cyl(LOBBY_W, yp, zf + 0.98, zf + 1.45, 0.011, 'steel', 8)
+        for zcl in (zf + 1.06, zf + 1.38):
+            sb.box(LOBBY_W - 0.018, yp - 0.025, zcl - 0.022, LOBBY_W + 0.018, yp + 0.025, zcl + 0.022, 'steel')
     for k in range(7):
         y = -29.3 + 0.8 * k
         sb.box(xw + 0.2, y - 0.05, zf + 0.83, xw + 0.21, y + 0.05, zf + 0.90, 'label_white')
@@ -3145,23 +3612,32 @@ def build_display_wall(B, zf):
 
 
 def build_booths(B, zf):
-    """Four high-back booth seats with small round tables on the hall wall between the east WTHR 200 door
-    and the lift (interior_layout.md 6, 2H01; sizes ESTIMATE)."""
+    """Four high-back acoustic charging booths with tailored cushions, oak trim caps, power ports,
+    and round oak pedestal tables on the hall wall between the east WTHR 200 door and lift (2H01)."""
     bo = B('Leighty_Commons_Booths')
     f = Face('y', -17.45, -1)                                # d grows south into 2H01
     for k in range(4):
         u0 = 6.0 + 0.95 * k
-        u1 = u0 + 0.9
-        f.box(bo, u0, u1, 0.0, 0.12, zf, zf + 1.40, 'booth_grey')                  # high back
-        f.box(bo, u0 + 0.06, u1 - 0.06, 0.12, 0.15, zf + 0.62, zf + 1.30, 'teal')   # upholstered back panel
-        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.62, zf, zf + 0.42, 'booth_grey')    # seat base
-        f.box(bo, u0 + 0.05, u1 - 0.05, 0.12, 0.60, zf + 0.42, zf + 0.50, 'teal')   # seat cushion
+        u1 = u0 + 0.90
+        # Sculpted acoustic shell with dark plinth kick and oak cap rail
+        f.box(bo, u0, u1, 0.0, 0.11, zf, zf + 1.36, 'booth_grey')                  # back shell
+        f.box(bo, u0 - 0.01, u1 + 0.01, 0.0, 0.13, zf + 1.36, zf + 1.40, 'oak')    # oak top cap
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.11, 0.18, zf + 0.56, zf + 1.28, 'teal')  # plush back cushion
+        f.box(bo, u0 + 0.05, u1 - 0.05, 0.16, 0.21, zf + 0.56, zf + 0.78, 'teal')  # lumbar bolster
+        f.box(bo, u0 + 0.06, u1 - 0.06, 0.08, 0.56, zf, zf + 0.10, 'base_dark')    # recessed toe kick
+        f.box(bo, u0 + 0.04, u1 - 0.04, 0.11, 0.60, zf + 0.10, zf + 0.40, 'booth_grey')
+        f.box(bo, u0 + 0.04, u1 - 0.04, 0.11, 0.63, zf + 0.40, zf + 0.50, 'teal')  # rounded seat cushion
+        # Stepped/tapered acoustic side privacy wings with oak trim edge
         for uw in (u0, u1 - 0.05):
-            f.box(bo, uw, uw + 0.05, 0.12, 0.70, zf, zf + 1.25, 'booth_grey')     # side wings
+            f.box(bo, uw, uw + 0.05, 0.11, 0.68, zf, zf + 0.85, 'booth_grey')
+            f.box(bo, uw, uw + 0.05, 0.11, 0.52, zf + 0.85, zf + 1.36, 'booth_grey')
+            f.box(bo, uw - 0.005, uw + 0.055, 0.11, 0.53, zf + 1.36, zf + 1.40, 'oak')
+        # Power/USB outlet faceplate on lower side wing
+        f.box(bo, u0 + 0.05, u0 + 0.06, 0.34, 0.44, zf + 0.22, zf + 0.30, 'steel')
         p = f.p((u0 + u1) / 2.0, 1.05, 0.0)
-        bo.cyl(p[0], p[1], zf + 0.72, zf + 0.75, 0.28, 'oak', 16)                 # round table
-        bo.cyl(p[0], p[1], zf + 0.02, zf + 0.72, 0.03, 'steel', 8)
-        bo.cyl(p[0], p[1], zf, zf + 0.02, 0.2, 'steel', 12)
+        bo.cyl(p[0], p[1], zf + 0.72, zf + 0.755, 0.30, 'oak', 16)                 # round oak table
+        bo.cyl(p[0], p[1], zf + 0.02, zf + 0.72, 0.032, 'steel', 10)
+        bo.cyl(p[0], p[1], zf, zf + 0.02, 0.22, 'steel', 14)
 
 
 def place_font(name, pos, theta_deg, width, height, mat):
@@ -3219,23 +3695,89 @@ def relocate_commons_fonts():
 
 
 def hang_sculpture():
-    """Caffeine-molecule light sculpture: re-hung in the double-height entrance volume, 0.75 scale."""
-    M4 = (Matrix.Translation(to_local((0.0, -27.2, 5.65))) @ Matrix.Rotation(THETA, 4, 'Z') @
+    """Caffeine-molecule light sculpture (r03): re-hung in the double-height entrance volume, thickened
+    matte-black tubular bonds (2.45x radial), matte-black carbon hubs (C2/C4/C5/C6/C8), vivid glowing
+    emerald-green nitrogens (N1/N3/N7/N9), coral-pink oxygens (O2/O6), and electric-cyan terminal CH3
+    clusters matching leighty_commons_1.jpg!"""
+    M4 = (Matrix.Translation(to_local((0.0, -27.2, 5.55))) @ Matrix.Rotation(THETA, 4, 'Z') @
           Matrix.Scale(0.75, 4) @ Matrix.Translation((0.0, 0.0, -5.6)))
     objs = [o for o in bpy.data.objects if o.name.startswith('Leighty_Commons_Molecular')]
     apply_world(objs, M4)
     n = len(objs)
+    m_black = M('sculpt_black')
+    m_cyan = M('sculpt_cyan')
+    m_green = M('sculpt_green')
+    m_coral = M('sculpt_coral')
+    methyl_centers = []
     for o in objs:
-        for ms in o.material_slots:
-            m = ms.material
-            if m is None or m.node_tree is None:
-                continue
-            for nd in m.node_tree.nodes:
-                for nm in ('Emission Strength', 'Strength'):
-                    s = nd.inputs.get(nm)
-                    if s is not None and isinstance(getattr(s, 'default_value', None), float) and s.default_value > 1.0:
-                        s.default_value = 1.0
-    log('sculpture objects re-hung:', n)
+        if o.type != 'MESH' or o.data is None:
+            continue
+        nm = o.name
+        if 'MolecularSculpture_Rod' in nm:
+            # Thicken bond cylinder radially (2.45x) around its local longest axis without altering length!
+            me = o.data
+            if me.users > 1:
+                me = me.copy()
+                o.data = me
+            vs = [v.co.copy() for v in me.vertices]
+            if vs:
+                c = sum(vs, Vector((0, 0, 0))) / len(vs)
+                spans = [max(v[i] for v in vs) - min(v[i] for v in vs) for i in range(3)]
+                axis_i = spans.index(max(spans))
+                for v in me.vertices:
+                    d = v.co - c
+                    for i in range(3):
+                        if i != axis_i:
+                            d[i] *= 2.45
+                    v.co = c + d
+                me.update()
+            o.data.materials.clear()
+            o.data.materials.append(m_black)
+        elif 'MolecularLED_Node_' in nm:
+            me = o.data
+            if me.users > 1:
+                me = me.copy()
+                o.data = me
+            if '_Methyl_' in nm:
+                mat_use, sc = m_black, 1.18          # Methyl C hub is matte black; 3 glowing cyan H globes branch off it!
+                methyl_centers.append(o.matrix_world.translation.copy())
+            elif any(nm.endswith('_' + k) for k in ('C2', 'C4', 'C5', 'C6', 'C8')):
+                mat_use, sc = m_black, 1.24          # Ring carbon junctions are bold matte-black spheres
+            elif any(nm.endswith('_' + k) for k in ('N1', 'N3', 'N7', 'N9')):
+                mat_use, sc = m_green, 1.12          # Ring nitrogen nodes glow vivid emerald-green
+            elif any(nm.endswith('_' + k) for k in ('O2', 'O6')):
+                mat_use, sc = m_coral, 1.18          # Carbonyl oxygens glow vivid coral-pink
+            else:
+                mat_use, sc = m_cyan, 1.15
+            vs = [v.co.copy() for v in me.vertices]
+            if vs:
+                c = sum(vs, Vector((0, 0, 0))) / len(vs)
+                for v in me.vertices:
+                    v.co = c + (v.co - c) * sc
+                me.update()
+            o.data.materials.clear()
+            o.data.materials.append(mat_use)
+    # Add the iconic 3D tetrahedral glowing-cyan hydrogen branches on each Methyl carbon hub (matching
+    # leighty_commons_1.jpg where 3 glowing cyan globes radiate in 3D from each matte-black methyl hub!)
+    if methyl_centers:
+        coll = bpy.data.collections[COLL]
+        root = bpy.data.objects[ROOT]
+        arm_acc = Acc()
+        dirs = [(0.52, 0.36, 0.42), (-0.42, 0.44, -0.45), (0.34, -0.52, -0.32)]
+        # Inverse rotate local world coords back to BF so mesh_from_acc rotates them cleanly into local frame
+        for idx_m, p_loc in enumerate(methyl_centers):
+            bx = p_loc.x * _C + p_loc.y * _S
+            by = -p_loc.x * _S + p_loc.y * _C
+            bz = p_loc.z
+            sgn = 1.0 if idx_m % 2 == 0 else -1.0
+            for dx, dy, dz in dirs:
+                p0 = (bx, by, bz)
+                p1 = (bx + sgn * dx, by + dy, bz + dz)
+                arm_acc.beam(p0, p1, 0.085, 0.085, 'sculpt_black')
+                arm_acc.sphere(p1[0], p1[1], p1[2], 0.145, 'sculpt_cyan', 14, 10)
+        mesh_from_acc('WTHR2_Molecular_MethylArms', arm_acc, coll, root,
+                      bpy.data.objects.get('WTHR2_Molecular_MethylArms'))
+    log('sculpture objects re-hung & upgraded:', n, '| methyl clusters:', len(methyl_centers))
 
 
 
@@ -3327,9 +3869,14 @@ def lecture_place(st, x, Rc, z, chair):
     pbox(st, x, fy, t, b, -hd, hd, 0.04, 0.07, z, z + 0.70, 'wood_panel')
     if not chair:
         return 0
-    pbox(st, x, fy, t, b, -0.24, 0.24, 0.40, 0.70, z + 0.40, z + 0.46, 'seat_fabric')
-    pbox(st, x, fy, t, b, -0.24, 0.24, 0.66, 0.72, z + 0.46, z + 0.95, 'seat_fabric')
-    pbox(st, x, fy, t, b, -0.03, 0.03, 0.48, 0.62, z, z + 0.40, 'steel')
+    # Contoured upholstered auditorium seat: angled seat pan, lumbar-contoured backrest with oak top cap, armrests
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.38, 0.68, z + 0.40, z + 0.47, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.62, 0.70, z + 0.47, z + 0.72, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.23, 0.23, 0.66, 0.74, z + 0.72, z + 0.94, 'seat_fabric')
+    pbox(st, x, fy, t, b, -0.24, 0.24, 0.66, 0.75, z + 0.94, z + 0.97, 'oak')
+    for sgn in (-1, 1):
+        pbox(st, x, fy, t, b, sgn * 0.24 - 0.02, sgn * 0.24 + 0.02, 0.42, 0.68, z + 0.60, z + 0.64, 'seat_arm')
+    pbox(st, x, fy, t, b, -0.035, 0.035, 0.48, 0.60, z, z + 0.40, 'steel')
     return 1
 
 
@@ -3399,6 +3946,13 @@ def build_hall200(B):
     fn.box(fr, -5.0, 5.0, 0.0, 0.20, 8.80, 9.00, 'frame')
     for f in (Face('x', x1, -1), Face('x', x0, 1)):
         fume_hood((fr, fr, fr, fr), f, 2.0, 3.8, zp)
+        # Warm vertical oak acoustic wall ribs & sconce washes along WTHR 200 side walls
+        for yw in (-14.5, -11.5, -8.5, -5.5, -2.5, 0.5):
+            f.box(fr, yw - 0.14, yw + 0.14, 0.0, 0.08, 0.2, H_CEIL - 0.1, 'oak')
+            f.box(fr, yw - 0.10, yw + 0.10, 0.08, 0.14, 4.4, 5.1, 'hall_light')
+    # Stage wash light strip illuminating the 35 ft chalkboard & demonstration bench
+    fr.poly([(-5.2, 3.8, H_CEIL - 0.02), (5.2, 3.8, H_CEIL - 0.02),
+             (5.2, 4.4, H_CEIL - 0.02), (-5.2, 4.4, H_CEIL - 0.02)], 'hall_light', (0, 0, -1))
     # projection booth 200A on the back landing, under the balcony
     bt = B('WTHR2_Hall200_Booth')
     bx0, byf, bx1 = BOOTH
@@ -3412,38 +3966,45 @@ def build_hall200(B):
     B('WTHR2_Interior_Glass').poly([(bx0 + 0.12, byf - 0.06, zf2 + 1.0), (bx1 - 0.12, byf - 0.06, zf2 + 1.0),
                                     (bx1 - 0.12, byf - 0.06, zf2 + 1.55), (bx0 + 0.12, byf - 0.06, zf2 + 1.55)],
                                    'glass', (0, 1, 0))
-    # Balcony 300: four tiers stepping down from the rear aisle, stepped plaster soffit, panelled parapet
+    # Balcony 300: four tiers stepping down from the rear aisle, bright warm plaster soffit & oak fascia
+    # (eliminates heavy dark under-balcony band in int_hall200.jpg)
     bl = B('WTHR2_Hall200_Balcony')
     for k in range(5):
         Rf = BAL_R[k + 1]
         Rb = BAL_R[k + 2] if k < 4 else None
         ztop, zbot = BAL_Z[k], BAL_Z[k] - 0.30
         arc_band(bl, xs, Rf, Rb, ztop, 'carpet', (0, 0, 1), y0)
-        arc_band(bl, xs, Rf, Rb, zbot, 'plaster', (0, 0, -1), y0)
+        arc_band(bl, xs, Rf, Rb, zbot, 'plaster_warm', (0, 0, -1), y0)
         if k > 0:
-            arc_wall(bl, xs, Rf, BAL_Z[k - 1], ztop, 'wood_panel', (0, 1, 0))
+            arc_wall(bl, xs, Rf, BAL_Z[k - 1], ztop, 'oak', (0, 1, 0))
         if Rb is not None:
-            arc_wall(bl, xs, Rb, zbot, ztop, 'plaster', (0, -1, 0))
+            arc_wall(bl, xs, Rb, zbot, ztop, 'plaster_warm', (0, -1, 0))
     p0, p1 = BAL_PAR
-    arc_wall(bl, xs, BAL_R[0], p0, p1, 'wood_panel', (0, 1, 0))
-    arc_wall(bl, xs, BAL_R[1], p0, p1, 'plaster', (0, -1, 0))
-    arc_band(bl, xs, BAL_R[0], BAL_R[1], p0, 'plaster', (0, 0, -1))
+    arc_wall(bl, xs, BAL_R[0], p0, p1, 'oak', (0, 1, 0))
+    arc_wall(bl, xs, BAL_R[1], p0, p1, 'plaster_warm', (0, -1, 0))
+    arc_band(bl, xs, BAL_R[0], BAL_R[1], p0, 'plaster_warm', (0, 0, -1))
     ca, cb = arc_off(BAL_R[0], -0.03), arc_off(BAL_R[1], 0.03)
     arc_band(bl, xs, ca, cb, p1 + 0.05, 'oak', (0, 0, 1))
     arc_band(bl, xs, ca, cb, p1, 'oak', (0, 0, -1))
     arc_wall(bl, xs, ca, p1, p1 + 0.05, 'oak', (0, 1, 0))
     arc_wall(bl, xs, cb, p1, p1 + 0.05, 'oak', (0, -1, 0))
     arc_wall(bl, xs, arc_off(BAL_R[0], -0.005), p0, p0 + 0.08, 'oak', (0, 1, 0))  # base rail of the parapet
-    for (Rl, zl) in ((arc_off(BAL_R[2], 0.45), BAL_Z[1] - 0.30), (arc_off(BAL_R[4], 0.45), BAL_Z[3] - 0.30)):
-        for x in (-6.4, -2.1, 2.1, 6.4):
-            bl.cyl(x, arc_y(Rl, x), zl - 0.02, zl - 0.002, 0.11, 'light_panel', 12)  # soffit downlights
-    # plaster ceiling with light panels (interior_layout.md:88; the court roof deck is at 11.3)
+    # Bright warm recessed soffit downlights across EVERY under-balcony tier + continuous warm cove wash
+    for (Rl, zl) in ((arc_off(BAL_R[1], 0.45), BAL_Z[0] - 0.30),
+                     (arc_off(BAL_R[2], 0.45), BAL_Z[1] - 0.30),
+                     (arc_off(BAL_R[3], 0.45), BAL_Z[2] - 0.30),
+                     (arc_off(BAL_R[4], 0.45), BAL_Z[3] - 0.30)):
+        for x in (-7.5, -4.5, -1.5, 1.5, 4.5, 7.5):
+            bl.cyl(x, arc_y(Rl, x), zl - 0.025, zl - 0.002, 0.16, 'hall_light', 14)
+    # Continuous subtle warm linear light cove along the underside front of Balcony 300
+    arc_band(bl, xs, arc_off(BAL_R[0], 0.04), arc_off(BAL_R[0], 0.14), p0 - 0.004, 'hall_light', (0, 0, -1))
+    # Acoustic ceiling with bright warm auditorium light panels (interior_layout.md:88)
     cl = B('WTHR2_Hall200_Ceiling')
     cl.box(x0, y0, H_CEIL, x1, y1, H_CEIL + 0.1, 'ceiling')
     for cx in (-6.75, -2.25, 2.25, 6.75):
         for cy in (-15.0, -11.5, -8.0, -4.5, -1.0, 2.5):
-            cl.poly([(cx - 0.6, cy - 0.6, H_CEIL - 0.01), (cx + 0.6, cy - 0.6, H_CEIL - 0.01),
-                     (cx + 0.6, cy + 0.6, H_CEIL - 0.01), (cx - 0.6, cy + 0.6, H_CEIL - 0.01)], 'light_panel', (0, 0, -1))
+            cl.poly([(cx - 0.72, cy - 0.72, H_CEIL - 0.01), (cx + 0.72, cy - 0.72, H_CEIL - 0.01),
+                     (cx + 0.72, cy + 0.72, H_CEIL - 0.01), (cx - 0.72, cy + 0.72, H_CEIL - 0.01)], 'hall_light', (0, 0, -1))
 
 
 
@@ -3461,7 +4022,7 @@ MATDEF['instrument'] = lambda n: mat_plain(n, (0.78, 0.76, 0.70), 0.45)
 MATDEF['instrument_dark'] = lambda n: mat_plain(n, (0.12, 0.13, 0.14), 0.4)
 MATDEF['amber'] = lambda n: mat_plain(n, (0.35, 0.14, 0.03), 0.15)
 MATDEF['reagent'] = lambda n: mat_plain(n, (0.80, 0.82, 0.84), 0.2)
-MATDEF['strip_light'] = lambda n: mat_emit(n, (1.0, 0.97, 0.92), 2.5)
+MATDEF['strip_light'] = lambda n: mat_emit(n, (1.0, 0.93, 0.83), 3.2)
 MATDEF['desk'] = lambda n: mat_plain(n, (0.52, 0.40, 0.27), 0.5, noise=0.06)
 MATDEF['stool'] = lambda n: mat_plain(n, (0.06, 0.06, 0.07), 0.6)
 MATDEF['carton'] = lambda n: mat_plain(n, (0.45, 0.33, 0.20), 0.85, noise=0.1)
@@ -3662,10 +4223,16 @@ def island(F, zf, wc, sa, sb, cab, top, fit, stools_lr, seed):
         while s < se - 0.6:
             k = (k * 37 + 11) % 1000
             if k % 4 == 0:
-                w = 0.35 + (k % 3) * 0.1
-                F.box(fit, wc + g * 0.25, wc + g * 0.62, s, s + w, zf + 0.90, zf + 1.12 + (k % 5) * 0.06,
-                      ('instrument', 'instrument_dark')[k % 2])
-                s += w + 0.3
+                # Detailed benchtop analytical instrument: stepped chassis, recessed dark LCD display & keypad
+                w = 0.36 + (k % 3) * 0.10
+                ih = 0.22 + (k % 4) * 0.06
+                wa, wb = sorted((wc + g * 0.24, wc + g * 0.62))
+                F.box(fit, wa, wb, s, s + w, zf + 0.90, zf + 0.90 + ih, ('instrument', 'instrument_dark')[k % 2])
+                F.box(fit, wa + 0.02, wb - 0.02, s + 0.03, s + w - 0.03, zf + 0.90 + ih, zf + 0.90 + ih + 0.04, 'steel')
+                face_w = wb if g > 0 else wa
+                F.box(fit, face_w - 0.015, face_w + 0.015, s + 0.05, s + w * 0.58, zf + 0.90 + ih * 0.42,
+                      zf + 0.90 + ih * 0.86, 'display')
+                s += w + 0.32
             elif k % 4 == 1:
                 for j in range(2 + k % 3):
                     q = F.P(wc + g * 0.1, s + j * 0.09)
@@ -3821,6 +4388,34 @@ def fit_room(R, A):
         blk = [(p - 0.35, q + 0.35) for (p, q) in R.doors(fc)]
         for (s, t) in free_iv(a, b, blk):
             wall_bench(R, fc, s, t, cab, top, fit)
+    # Lab wall architectural trim & fixtures on side walls (prevents bare blank walls in int_lab_n3/w3):
+    # dark vinyl cove base, wall service raceway, dry-erase whiteboard + drying pegboard + safety sign
+    for idx_s, sd in enumerate(('u0', 'u1')):
+        fc = R.face(sd)
+        a, b = R.side_range(0.15, R.V - 0.15)
+        blk = [(p - 0.15, q + 0.15) for (p, q) in R.doors(fc)]
+        for (s, t) in free_iv(a, b, blk):
+            if t - s < 0.4:
+                continue
+            fc.box(fit, s, t, 0.0, 0.015, zf, zf + 0.10, 'base_dark')
+            if sd not in sides:
+                fc.box(fit, s, t, 0.0, 0.03, zf + 1.12, zf + 1.18, 'steel')          # lab utility/gas raceway
+                if t - s >= 2.2:
+                    um = (s + t) / 2.0
+                    if idx_s == 0:
+                        # Framed dry-erase whiteboard + marker tray
+                        fc.box(fit, um - 0.95, um + 0.95, 0.0, 0.028, zf + 1.24, zf + 2.28, 'steel')
+                        fc.box(fit, um - 0.91, um + 0.91, 0.022, 0.032, zf + 1.28, zf + 2.24, 'label_white')
+                        fc.box(fit, um - 0.95, um + 0.95, 0.0, 0.08, zf + 1.22, zf + 1.25, 'steel')
+                    else:
+                        # Glassware drying pegboard + chemical safety placard + wall cabinet
+                        fc.box(fit, um - 0.65, um + 0.25, 0.0, 0.035, zf + 1.26, zf + 2.06, 'phenolic')
+                        for px in range(4):
+                            for pz in range(3):
+                                fc.box(fit, um - 0.56 + px * 0.22, um - 0.52 + px * 0.22, 0.035, 0.11,
+                                       zf + 1.38 + pz * 0.24, zf + 1.41 + pz * 0.24, 'label_white')
+                        fc.box(fit, um + 0.40, um + 0.85, 0.0, 0.025, zf + 1.45, zf + 1.95, 'accent_green')
+                        fc.box(fit, um + 0.45, um + 0.80, 0.022, 0.030, zf + 1.62, zf + 1.88, 'label_white')
     if not R.win and R.v0 >= 1.5:
         fr = R.face('front')
         blk = [(p - 0.35, q + 0.35) for (p, q) in R.doors(fr)]
@@ -3889,67 +4484,156 @@ ATTIC = [  # key, rect, front, hood limits (5th floor under the tile band; knee 
 
 
 def rooms_of(n):
+    """Per-floor CAD rooms matched directly to wthr_floorplan_1..5.jpg (r03)."""
     R = []
     lob = n in (1, 2)
-    if n < 5:
-        cuts = s_cuts(n)
-        last = len(cuts) - 2
-        for i in range(last + 1):
-            a, b = cuts[i], cuts[i + 1]
-            if lob and (abs(a + 4.95) < 1e-6 or abs(a - 4.95) < 1e-6):
-                continue                                  # lobby; store (1st) / Leighty Commons (2nd)
-            ia = 0.1 if (lob and abs(abs(a) - 4.95) < 1e-6) else 0.075
-            ib = 0.1 if (lob and abs(abs(b) - 4.95) < 1e-6) else 0.075
-            x0 = a if i == 0 else a + ia
-            x1 = b if i == last else b - ib
-            y0 = -30.585 if abs((a + b) / 2.0) < 13.837 else -27.81
-            hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
-            # 277 "Brown Archive" (wthr_floorplan_2.jpg label) is fitted as an office, not a lab
-            kind = 'office' if (n == 2 and i == 1) else None
-            R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
-        # the SW corner of the west range holds stair S8 (interior_layout.md:85); no SWL lab room any more (r02)
-        # the SE end of the south range holds stair S7 (2006 plan); no lab room there any more
-        R.append(Room(n, 'NEL%d' % n, (29.675, 17.775, 38.023, 19.675), 'E', islands=False, side_bench='u0'))
-        for k, (a, b) in enumerate(W_RANGE):
-            R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W',
-                          hood=(11.915, 19.5) if k == len(W_RANGE) - 1 else None))
-        R.append(Room(n, 'NW%d' % n, (-38.007, 19.675, -24.855, 30.415), 'N', hood=(-29.475, -24.955), tv1=8.5))
-        for k, (a, b) in enumerate(E_RANGE_F1 if n == 1 else E_RANGE):
-            R.append(Room(n, 'E%d_%d' % (n, k), (29.675, a, 38.023, b), 'E'))
-        if n == 1:
-            for k, (a, b) in enumerate(E_OFFICES_F1):
-                R.append(Room(1, 'E116_%d' % k, (29.675, a, 38.023, b), 'E', kind='office'))
-        R.append(Room(n, 'NE%d' % n, (24.975, 19.675, 38.023, 30.415), 'N', hood=(25.075, 29.575)))
-        for k, (a, b) in enumerate(N_RANGE):
-            y1 = 30.415 if k in (0, len(N_RANGE) - 1) else 28.02
-            win = True
-            if n == 1 and k in (5, 6):
-                y1, win = 24.25, False                        # south of the loading bay (DOCK)
-            R.append(Room(n, 'N%d_%d' % (n, k), (a, 19.675, b, y1), 'N', win=win))
-    else:
-        for (key, rect, front, hood) in ATTIC:
-            R.append(Room(5, key, rect, front, win=False, hood=hood, islands=False, attic=True))
-    for k, (a, b) in enumerate(I_BAND):
-        if n == 5 and k == 6:
-            R.append(Room(n, 'I5_6', (a, 8.775, b, 17.625), 'S', win=False, v0=1.6, islands=False,
-                          avoid=((14.7, 12.0, 16.5, 16.0),)))
-        else:
-            R.append(Room(n, 'I%d_%d' % (n, k), (a, 8.775, b, 17.625), 'S', win=False, v0=1.6))
+    if n == 5:
+        # Floor 5 (wthr_floorplan_5.jpg): open column-grid attic with ONLY the real CAD partitioned rooms!
+        ta_xs = [-9.875, -6.84, -4.18, -1.52, 1.14, 3.725]
+        for k in range(5):
+            R.append(Room(5, 'T50%d' % (k + 1), (ta_xs[k] + 0.06, -19.725, ta_xs[k + 1] - 0.06, -17.525),
+                          'N', win=True, kind='office'))
+        R.append(Room(5, 'L506', (14.075, -19.525, 26.425, -15.525), 'S', win=False, kind='office'))
+        R.append(Room(5, 'S560', (-26.425, -2.775, -13.70, 5.675), 'S', win=True, kind='office'))
+        R.append(Room(5, 'S561', (-13.55, 1.475, -10.025, 5.675), 'N', win=False, kind='office'))
+        R.append(Room(5, 'S562', (-13.55, -2.775, -10.025, 1.325), 'S', win=False, kind='office'))
+        R.append(Room(5, 'N537', (-17.425, 21.575, -11.275, 25.625), 'N', win=False, kind='office', attic=True))
+        R.append(Room(5, 'N535', (-11.125, 21.575, -4.875, 25.625), 'N', win=False, kind='office', attic=True))
+        R.append(Room(5, 'W565', (-35.60, -2.425, -31.575, 5.675), 'W', win=False, kind='office', attic=True))
+        R.append(Room(5, 'E516', (30.275, 5.575, 35.60, 9.125), 'E', win=False, kind='office', attic=True))
+        R.append(Room(5, 'E513', (28.075, -10.425, 31.425, -7.575), 'E', win=False, kind='office'))
+        # Open attic column-grid lighting zones (no fake benches/walls!)
+        for k, rect in enumerate((
+            (-33.5, 9.0, -5.5, 21.0), (-2.0, 9.0, 17.5, 21.0), (18.5, 9.5, 33.5, 25.5),
+            (-33.5, -24.5, -11.0, -20.2), (14.5, -24.5, 33.5, -20.0),
+            (-33.5, -17.0, -27.5, -3.0), (27.5, -15.0, 33.5, 5.0),
+        )):
+            R.append(Room(5, 'ATT_OPEN_%d' % k, rect, 'S', win=False, kind='none', attic=True,
+                          avoid=((14.5, 11.8, 16.8, 16.2),)))
+        return R
+
+    # ---- South range (Floors 1-4) ----
+    cuts = s_cuts(n)
+    if n in (1, 4):
+        cuts = [x for x in cuts if abs(x + 23.895) > 1e-6]   # 175 / 475 large SW lab
+    last = len(cuts) - 2
+    for i in range(last + 1):
+        a, b = cuts[i], cuts[i + 1]
+        if lob and (abs(a + 4.95) < 1e-6 or abs(a - 4.95) < 1e-6):
+            continue
+        ia = 0.1 if (lob and abs(abs(a) - 4.95) < 1e-6) else 0.075
+        ib = 0.1 if (lob and abs(abs(b) - 4.95) < 1e-6) else 0.075
+        x0 = a if i == 0 else a + ia
+        x1 = b if i == last else b - ib
+        y0 = -30.585 if abs((a + b) / 2.0) < 13.837 else -27.81
+        hood = (-29.475, x1 - 0.1) if i == 0 else ((x0 + 0.1, 29.575) if i == last else None)
+        kind = None
+        if n == 2 and i == 1:
+            kind = 'office'                                  # 277 Brown Archive
+        elif n == 4 and -14.0 <= a <= 14.0:
+            kind = 'office'                                  # 482 / 401A-C / 402 Library upper offices
+        R.append(Room(n, 'S%d_%d' % (n, i), (x0, y0, x1, -20.075), 'S', hood=hood, kind=kind))
+
+    # ---- West range (Floors 1-4) ----
     if n == 1:
-        # interior_layout.md:68-72: 121 Demo Prep is L-shaped (121A north leg + 121B south leg), shafts 199
-        # (SH1) south of it, 162 prep east of 160. Lecture rooms 172/160/104/120 are built in p6b3.
+        w_ranges = [(-16.985, -5.075), (-4.925, 5.73), (8.63, 19.525)]
+    elif n == 3:
+        w_ranges = [(-16.985, -11.075), (-10.925, -3.575), (-3.425, 5.73), (8.63, 13.425), (13.575, 19.525)]
+    elif n == 4:
+        w_ranges = [(-16.985, 5.73), (8.63, 19.525)]         # 465 large Mei lab + 454 Negishi
+    else:
+        w_ranges = W_RANGE
+    for k, (a, b) in enumerate(w_ranges):
+        kind = 'office' if (n == 2 and k == 1) else None     # 265 Theory offices
+        R.append(Room(n, 'W%d_%d' % (n, k), (-38.007, a, -29.575, b), 'W', kind=kind,
+                      hood=(11.915, 19.5) if k == len(w_ranges) - 1 else None))
+
+    # ---- East range (south of middle corridor y = 5.75) ----
+    if n == 1:
+        R.append(Room(1, 'E1_111', (29.675, -17.675, 38.023, -14.275), 'E', kind='office'))
+        R.append(Room(1, 'E1_114', (29.675, -14.125, 38.023, 5.675), 'E', kind='office'))     # 114 ITaP computer lab
+        for k, (a, b) in enumerate(((9.225, 12.125), (12.275, 15.225), (15.375, 19.525),
+                                    (19.675, 24.425), (24.575, 30.415))):
+            R.append(Room(1, 'E116_%d' % k, (29.675, a, 38.023, b), 'E', kind='office'))
+    elif n == 2:
+        R.append(Room(2, 'E2_211', (29.675, -17.675, 38.023, -13.075), 'E', kind='office'))
+        R.append(Room(2, 'E2_214a', (29.675, -12.925, 38.023, -3.575), 'E', kind='office'))   # 214 ITaP
+        R.append(Room(2, 'E2_214b', (29.675, -3.425, 38.023, 5.675), 'E', kind='office'))
+    elif n == 3:
+        R.append(Room(3, 'E3_311', (29.675, -17.675, 38.023, -14.075), 'E', kind='office'))
+        R.append(Room(3, 'E3_312', (29.675, -13.925, 38.023, -3.575), 'E'))                   # 312/313 Biology
+        R.append(Room(3, 'E3_314', (29.675, -3.425, 38.023, 5.675), 'E'))
+    else:  # Floor 4
+        R.append(Room(4, 'E4_411', (29.675, -17.675, 38.023, -14.075), 'E', kind='office'))
+        R.append(Room(4, 'E4_413', (29.675, -13.925, 38.023, 5.675), 'E'))                    # 413 large Wei lab
+
+    # ---- North & NE suites per floor (TRUE CAD layouts!) ----
+    if n == 1:
+        R.append(Room(1, 'NW1_152', (-38.007, 19.675, -24.875, 30.415), 'N', tv1=8.5))
+        R.append(Room(1, 'NW1_151', (-24.725, 19.675, -17.989, 30.415), 'N'))
+        R.append(Room(1, 'NW1_149', (-24.725, 8.775, -17.989, 19.525), 'S', win=False))
+        R.append(Room(1, 'N1_141A', (-17.839, 8.775, -5.075, 28.02), 'N'))                    # 141A Shop
+        R.append(Room(1, 'N1_127', (-2.325, 8.775, 17.825, 24.25), 'S', win=False))           # 127 Store Room
+        for k, (a, b) in enumerate(((8.775, 15.425), (15.575, 21.925), (22.075, 30.415))):
+            R.append(Room(1, 'NE1_117_%d' % k, (20.675, a, 29.525, b), 'N', win=(k == 2), kind='office'))
+    elif n == 2:
+        R.append(Room(2, 'NW2', (-38.007, 19.675, -24.855, 30.415), 'N', hood=(-29.475, -24.955), tv1=8.5))
+        for k, (a, b) in enumerate(((-24.705, -17.989), (-17.839, -10.725), (-10.575, -4.725),
+                                    (-4.575, 1.275), (1.425, 7.25), (10.45, 13.275), (13.425, 17.825))):
+            y1 = 30.415 if k == 0 else 28.02
+            R.append(Room(2, 'N2_%d' % k, (a, 19.675, b, y1), 'N', kind=('office' if k >= 4 else None)))
+        for k, (a, b) in enumerate(((-26.875, -20.275), (-20.125, -13.625), (-13.475, -5.1),
+                                    (-2.3, 2.125), (2.275, 6.725), (6.875, 13.325), (13.475, 17.825))):
+            R.append(Room(2, 'I2_%d' % k, (a, 8.775, b, 17.625), 'S', win=False, v0=1.6,
+                          kind=('office' if k >= 3 else None)))
+        # NE block (x 17.98..38.023, y 8.775..30.415): Biology 217 + Tasker 216
+        R.append(Room(2, 'NE2_217s', (17.975, 8.775, 28.425, 21.425), 'S', win=False))
+        R.append(Room(2, 'NE2_217n', (17.975, 21.575, 28.425, 30.415), 'N'))
+        R.append(Room(2, 'NE2_216s', (28.575, 8.775, 38.023, 19.525), 'E'))
+        R.append(Room(2, 'NE2_216n', (28.575, 19.675, 38.023, 30.415), 'N'))
+    elif n == 3:
+        # F3 CAD (wthr_floorplan_3.jpg): NO north corridor; large suites 358/359, 357, 345, 333, 327, 317, 316!
+        R.append(Room(3, 'NW3_358', (-38.007, 19.675, -24.875, 30.415), 'N', tv1=8.5))
+        R.append(Room(3, 'NW3_357', (-24.725, 19.675, -17.989, 30.415), 'N'))
+        R.append(Room(3, 'I3_353', (-26.875, 8.775, -17.989, 19.525), 'S', win=False))
+        R.append(Room(3, 'N3_345', (-17.839, 8.775, -5.075, 18.925), 'S', win=False))
+        R.append(Room(3, 'N3_333C', (-17.839, 19.075, -11.075, 28.02), 'N'))
+        R.append(Room(3, 'N3_333B', (-10.925, 19.075, -5.075, 28.02), 'N'))
+        R.append(Room(3, 'N3_327w', (0.275, 8.775, 6.425, 28.02), 'N'))
+        R.append(Room(3, 'N3_327m', (6.575, 8.775, 10.275, 19.60), 'S', win=False))          # south of S6 stair
+        R.append(Room(3, 'N3_327e', (10.45, 8.775, 17.922, 28.02), 'N'))                     # east of S6 stair
+        R.append(Room(3, 'NE3_317', (18.072, 8.775, 28.425, 30.415), 'N'))                   # large Biology 317
+        R.append(Room(3, 'NE3_316A', (28.575, 8.775, 38.023, 14.425), 'E', kind='office'))
+        R.append(Room(3, 'NE3_316', (28.575, 14.575, 38.023, 30.415), 'N'))                   # large Biology 316
+    else:
+        # F4 CAD (wthr_floorplan_4.jpg): NO north corridor; large suites 450, 442, 440, 430, 428, 427, 419/423, 415/417!
+        R.append(Room(4, 'NW4_450A', (-38.007, 19.675, -24.875, 30.415), 'N', tv1=8.5))
+        R.append(Room(4, 'NW4_450D', (-24.725, 19.675, -17.989, 30.415), 'N'))
+        R.append(Room(4, 'I4_442', (-26.875, 8.775, -17.989, 19.525), 'S', win=False))
+        R.append(Room(4, 'I4_440', (-17.839, 8.775, -9.075, 19.525), 'S', win=False))
+        R.append(Room(4, 'N4_440B', (-17.839, 19.675, -9.075, 28.02), 'N'))
+        R.append(Room(4, 'N4_430C', (-8.925, 19.675, 0.425, 28.02), 'N'))
+        R.append(Room(4, 'I4_428', (0.575, 8.775, 10.425, 19.525), 'S', win=False))
+        R.append(Room(4, 'N4_427', (10.575, 8.775, 17.922, 28.02), 'N', avoid=((7.2, 19.5, 10.5, 28.1),)))
+        R.append(Room(4, 'NE4_419', (18.072, 8.775, 28.425, 20.425), 'S', win=False))
+        R.append(Room(4, 'NE4_423', (18.072, 20.575, 28.425, 30.415), 'N'))
+        R.append(Room(4, 'NE4_417', (28.575, 8.775, 38.023, 20.425), 'E'))
+        R.append(Room(4, 'NE4_415', (28.575, 20.575, 38.023, 30.415), 'N'))
+
+    # ---- Central strip between light courts and WTHR 200 ----
+    if n == 1:
         R.append(Room(1, 'P121A', (9.95, -2.4, 19.325, 5.675), 'S', win=False))
         R.append(Room(1, 'P121B', (9.95, -8.325, 14.55, -2.4), 'N', win=False, islands=False, side_bench='u0'))
         R.append(Room(1, 'SH1', (9.95, -14.95, 14.55, -8.475), 'S', win=False, kind='none'))
         R.append(Room(1, 'R162', (-16.175, -2.925, -9.95, 5.675), 'S', win=False))
-    else:
-        R.append(Room(n, 'WS%d' % n, (-26.875, -2.85, -13.7, 5.675), 'S'))
-        R.append(Room(n, 'ES%d' % n, (14.7, -2.55, 26.375, 5.675), 'S', win=n >= 3))
-        R.append(Room(n, 'LONG%d' % n, (9.95, -14.95, 14.55, 5.675), 'S', win=False))
-        R.append(Room(n, 'SVC%d' % n, (14.55, -17.375, 26.375, -15.45), 'N', win=n >= 3, islands=False))
-    if n == 1:      # 162B prep behind 172 (front-east door), north end closed by the 172 | 160 line
         R.append(Room(1, 'NAR1', (-13.55, -11.4, -9.95, -3.075), 'S', win=False, hood=(-12.5, -10.05)))
     else:
+        R.append(Room(n, 'WS%d' % n, (-26.875, -2.85, -13.7, 5.675), 'S'))
+        # WTHR 320 on Floor 3 is a classroom (fitted with tables/chairs below)
+        R.append(Room(n, 'ES%d' % n, (14.7, -2.55, 26.375, 5.675), 'S', win=n >= 3,
+                      kind=('none' if n == 3 else None)))
+        R.append(Room(n, 'LONG%d' % n, (9.95, -14.95, 14.55, 5.675), 'S', win=False))
+        R.append(Room(n, 'SVC%d' % n, (14.55, -17.375, 26.375, -15.45), 'N', win=n >= 3, islands=False))
         R.append(Room(n, 'NAR%d' % n, (-13.55, -11.4, -9.95, 5.675), 'S', win=False))
     return R
 
@@ -3976,6 +4660,10 @@ def build_labs(B):
             fit_room(R, A)
             cnt[R.kind] = cnt.get(R.kind, 0) + 1
     store_racks(B('WTHR2_Lab_Fittings_F1'), FFL[1])
+    # WTHR 320 classroom fit-out (Floor 3, north of East court; jwmcq_wthr104_wthr320_sheet.jpg)
+    c320 = B('WTHR2_Lab_Fittings_F3')
+    board_wall(c320, Face('x', 14.7, 1), -1.8, 4.8, FFL[3])
+    table_room(c320, c320, [16.5 + 1.45 * k for k in range(6)], ((-1.9, 1.0), (2.4, 5.1)), FFL[3])
     l1, l2 = B('WTHR2_Lab_Lights_F1'), B('WTHR2_Lab_Lights_F2')
     troffers(Room(1, 'ST', (5.05, -30.585, 13.762, -20.075), 'S', kind='none'), l1)
     troffers(Room(2, 'CM', (5.05, -30.585, 13.762, -20.075), 'S', kind='none'), l2)
@@ -3989,12 +4677,18 @@ def build_labs(B):
 # ---------------------------------------------------------------------------------------------- corridors
 
 CZ = {1: 1.95, 2: 5.85, 3: 9.85, 4: 13.5}
-CORR_CEIL = [(-29.425, -19.925, 29.525, -17.525), (-29.425, -17.525, -27.025, 19.525),
-             (26.525, -17.525, 29.525, 19.525), (-27.025, 17.775, 26.525, 19.525), (-27.025, 5.825, 26.525, 8.625)]
-CORR_LIGHTS = [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 18.8), ('x', 28.025, -17.0, 18.8),
-               ('y', 18.65, -26.5, 26.0), ('y', 7.225, -26.5, 26.0)]       # (fixed axis, value, run from, to)
-# strips stay 0.1 m clear of the corridor end walls (the old runs poked 0.045 m through x +-29.5 / y 19.6)
-STAIR_LIGHTS = [(30.5, -19.025, 31.7, -18.875)]            # S7 floor landings (ceiling = slab underside)
+CORR_LIGHTS_BY_FLOOR = {
+    1: [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 8.0), ('x', 28.025, -17.0, 8.0),
+        ('y', 7.225, -26.5, 37.3), ('x', -25.875, 9.2, 18.8), ('x', 19.25, 9.2, 17.0)],
+    2: [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 18.8), ('x', 28.025, -17.0, 8.0),
+        ('y', 18.65, -26.5, 17.2), ('y', 7.225, -26.5, 37.3)],
+    3: [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 18.8), ('x', 28.025, -17.0, 8.0),
+        ('y', 7.225, -26.5, 37.3), ('x', -1.1, 9.2, 17.2)],
+    4: [('y', -18.725, -28.7, 28.8), ('x', -28.225, -17.0, 17.2), ('x', 28.025, -17.0, 8.0),
+        ('y', 7.225, -26.5, 37.3)],
+    5: [('y', -20.8, -9.8, 3.6)],
+}
+STAIR_LIGHTS = [(30.5, -19.025, 31.7, -18.875), (36.8, -19.025, 37.6, -18.875)]
 
 
 def build_ceilings_and_lights(B):
@@ -4002,12 +4696,12 @@ def build_ceilings_and_lights(B):
         lt = B('WTHR_CorridorLight_F%d' % n)
         if n < 5:
             cs = B('WTHR_CeilingSlab_%d' % n)
-            for (x0, y0, x1, y1) in CORR_CEIL + ([(29.675, 5.825, 38.0, 9.075)] if n == 1 else []):
-                cs.box(x0, y0, CZ[n], x1, y1, CZ[n] + 0.04, 'ceiling')
+            for (x0, y0, x1, y1) in CORRIDORS_BY_FLOOR[n]:
+                cs.box(x0 + 0.075, y0 + 0.075, CZ[n], x1 - 0.075, y1 - 0.075, CZ[n] + 0.04, 'ceiling')
             z = CZ[n] - 0.005
         else:
             z = Z_FLAT_U - 0.01
-        for (ax, c, a, b) in CORR_LIGHTS + ([('y', 7.45, 30.4, 37.3)] if n == 1 else []):
+        for (ax, c, a, b) in CORR_LIGHTS_BY_FLOOR[n]:
             k = max(1, int((b - a) / 2.4))
             for i in range(k + 1):
                 m = a + (b - a) * i / k
@@ -4499,8 +5193,13 @@ def lr_seats(acc, F):
                 u0 = (a + b) / 2.0 - m * F.sp / 2.0
                 for j in range(m):
                     uc = u0 + F.sp * (j + 0.5)
-                    F.box(acc, uc - hw, uc + hw, vb - 0.60, vb - 0.16, z + 0.40, z + 0.48, 'seat_tan')
-                    F.box(acc, uc - hw, uc + hw, vb - 0.17, vb - 0.08, z + 0.42, z + 0.98, 'seat_tan')
+                    # Contoured upholstered lecture theatre seat with sculpted lumbar back, wood shell & dark rail
+                    F.box(acc, uc - hw, uc + hw, vb - 0.58, vb - 0.18, z + 0.40, z + 0.48, 'seat_tan')
+                    F.box(acc, uc - hw + 0.01, uc + hw - 0.01, vb - 0.21, vb - 0.12, z + 0.46, z + 0.72, 'seat_tan')
+                    F.box(acc, uc - hw + 0.015, uc + hw - 0.015, vb - 0.17, vb - 0.09, z + 0.72, z + 0.96, 'seat_tan')
+                    F.box(acc, uc - hw, uc + hw, vb - 0.12, vb - 0.075, z + 0.44, z + 0.98, 'seat_arm')  # wood shell back
+                    F.box(acc, uc - hw, uc + hw, vb - 0.18, vb - 0.075, z + 0.96, z + 0.99, 'oak')       # top trim rail
+                    F.box(acc, uc - hw + 0.02, uc + hw - 0.02, vb - 0.54, vb - 0.22, z + 0.36, z + 0.40, 'seat_arm')
                 for j in range(m + 1):
                     ue = u0 + F.sp * j
                     if j in (0, m):                       # aisle-end standard
@@ -4651,7 +5350,7 @@ def build_room120(B):
 # 301D stair to 482 and the 301F stack tier are not modelled (deviations.md A15).
 
 MATDEF['lib_wood'] = lambda n: mat_plain(n, (0.15, 0.085, 0.045), 0.42, noise=0.12)
-MATDEF['lib_globe'] = lambda n: mat_plain(n, (0.95, 0.94, 0.90), 0.3, emit=(1.0, 0.94, 0.82), estr=1.6)
+MATDEF['lib_globe'] = lambda n: mat_plain(n, (0.98, 0.96, 0.90), 0.3, emit=(1.0, 0.92, 0.76), estr=3.8)
 MATDEF['lino_brown'] = lambda n: mat_plain(n, (0.29, 0.17, 0.11), 0.6, noise=0.05)
 MATDEF['book_red'] = lambda n: mat_plain(n, (0.34, 0.07, 0.05), 0.7, noise=0.1)
 MATDEF['book_green'] = lambda n: mat_plain(n, (0.08, 0.19, 0.11), 0.7, noise=0.1)
@@ -4885,6 +5584,10 @@ DELETE_PREFIXES = (
     'WTHR_StonePilaster', 'WTHR_PilasterBase', 'WTHR_PilasterCapital', 'WTHR_MainEntry_',
     'WTHR_Chemistry', 'WTHR_EngravedName_', 'WTHR_CopperCornice', 'WTHR_CorniceMolding', 'WTHR_RoofDeck',
     'WTHR_Rooftop',   # first-pass air handlers, louvers, lids and fan cowls: no LiDAR/aerial support (C7, p5b)
+    # first-pass Floor-5 lab benches/fume hoods (r04 WTHR-R03-01): Floor 5 is an open CAD column-grid attic
+    # with 0 wet-lab rooms, so these 6 base objects must be deleted rather than left floating in the light courts.
+    'WTHR_LabBaseCabinet_F5', 'WTHR_LabBenchTop_F5',
+    'WTHR_FumeHoodBody_F5', 'WTHR_FumeHoodSash_F5', 'WTHR_FumeHoodSill_F5', 'WTHR_FumeHoodMullion_F5',
 )
 # first-pass objects that are handled without a Builder accumulator (moved, re-placed or relabelled)
 HANDLED_SUBSTR = ('Rooftop', 'Molecular', 'CafeLabel', 'CubbyNumber', 'DisplayTitle', 'DisplaySubtitle',

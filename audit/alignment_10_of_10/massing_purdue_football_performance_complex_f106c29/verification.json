@@ -1,0 +1,60 @@
+{
+  "building_id": "massing_purdue_football_performance_complex_f106c29",
+  "rank": 179,
+  "verifier": "alignment-fixer",
+  "asset_sha256": "c22443f6751e276cd93dc41ffec119e151f88997dde3e6258e5b6a709259d93a",
+  "passed": true,
+  "xy_error_m": 0.0001,
+  "rotation_err_deg": 0.0,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": [
+    -266.617178,
+    982.336821
+  ],
+  "readme_notes": "Fixed critical 1,015m misplacement: moved Placement_massing_purdue_football_performance_complex_f106c29 from (-5.572, 0.000) in Centennial Mall to (-266.617, 982.337, 0.0) rot=0 deg (compensating +5.5725m local plinth X offset), locking all 22 structural plinth vertices to Purdue GIS FID 1202/937 within 0.055 mm, flush Z=0.000m, 41.3m clear of Ross-Ade Stadium structure and clean against practice fields/roads; removed stale master_visibility tag.",
+  "findings": {
+    "collection_verified": "Asset_massing_purdue_football_performance_complex_f106c29",
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -266.617188,
+      982.336792,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 3.1e-05,
+    "plinth_max_vertex_err_m": 5.5e-05,
+    "plinth_mean_vertex_err_m": 3e-05,
+    "clearance_to_ross_ade_structure_m": 41.308,
+    "overlap_with_ross_ade_structure_m2": 0.0,
+    "clearance_to_bell_tower_m": 978.429,
+    "clearance_to_walc_m": 935.244,
+    "stale_master_visibility_removed": true,
+    "independent_blender_check": {
+      "master_eval_world_bounds_x": [
+        -356.0401,
+        -177.1942
+      ],
+      "master_eval_world_bounds_y": [
+        954.9788,
+        1009.6948
+      ],
+      "master_eval_world_bounds_z": [
+        0.0,
+        14.55
+      ],
+      "standalone_local_bounds_x": [
+        -89.423,
+        89.423
+      ],
+      "standalone_local_bounds_y": [
+        -27.358,
+        27.358
+      ],
+      "standalone_bounds_z": [
+        0.0,
+        14.55
+      ]
+    },
+    "visual_check": "Fresh-open overlay_topdown.png and master_fresh_open.png inspected directly; structural footprint locks pixel-perfect inside GIS FID 1202/937 between practice fields, John R. Wooden Dr, and parking lots, flush Z=0.0, zero overlap with Ross-Ade Stadium."
+  }
+}

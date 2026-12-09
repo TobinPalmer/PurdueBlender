@@ -1,0 +1,300 @@
+{
+  "building_id": "wetherill_laboratory_of_chemistry",
+  "building_name": "R. B. Wetherill Laboratory of Chemistry",
+  "rank": 4,
+  "revision": "r03",
+  "mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "40429da9215ca44d4c379af4f6403aaf4ce31e87d21979efa5f72f47531a4c0c",
+  "asset_size_bytes": 15419812,
+  "asset_is_lfs_pointer": false,
+  "asset_collection": "Asset_wetherill_laboratory_of_chemistry",
+  "asset_scene": "Building_wetherill_laboratory_of_chemistry",
+  "asset_root": "AssetRoot_wetherill_laboratory_of_chemistry",
+  "reviewer": "rev-w1-a (independent visual review swarm)",
+  "reviewed_at": "2026-12-08T17:46:46Z",
+  "score": 9.65,
+  "exterior_score": 9.65,
+  "interior_score": 9.25,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 3.00,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_north_service.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_northeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_east.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/eye_east.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md"
+      ],
+      "deductions": []
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.50,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southeast.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/eye_south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/eye_east.png"
+      ],
+      "deductions": []
+    },
+    "proportions_wings_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.75,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_roof_aerial.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/northeast.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "Orphaned first-pass Floor-5 lab benches and fume hoods (WTHR_LabBaseCabinet_F5, WTHR_LabBenchTop_F5, WTHR_FumeHood*_F5) remain un-deleted in the saved .blend because Floor 5 no longer builds lab rooms and Builder.flush() (p2_materials_mesh.py:472) skips empty accumulators (`if not acc.f: continue`). These stale first-pass meshes visibly float in mid-air across both the West and East exterior light courts in top_roof.jpg (cmp_roof_aerial.jpg) and cut_long_y-6.jpg.",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_roof_aerial.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/p2_materials_mesh.py"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_roof_aerial.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+          ]
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.50,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_far_south.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_northwest.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_portico.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_cornice_sw.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_south_wing.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_east.jpg"
+      ],
+      "deductions": []
+    },
+    "whole_building_consistency": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.90,
+      "citations": [
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/south.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/west.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southwest.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/northeast.png",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+        "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.10,
+          "reason": "The orphaned first-pass Floor-5 lab/fume-hood meshes floating across the open West and East light courts break architectural consistency in aerial and longitudinal cutaway views (top_roof.jpg, cut_long_y-6.jpg).",
+          "evidence": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_roof_aerial.jpg"
+          ],
+          "views": [
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+            "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+          ]
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 9.25,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.00,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_cross_x0.5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f1.jpg"
+        ],
+        "deductions": []
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.50,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f1.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f2.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f4.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f5.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_axo_f3.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.50,
+            "reason": "While Floors 1-5 CAD partitions and the open column-grid Floor-5 attic match wthr_floorplan_1..5.jpg accurately, converting Floor 5 to an open attic left the 6 first-pass Floor-5 lab accumulators (WTHR_LabBaseCabinet_F5, WTHR_LabBenchTop_F5, WTHR_FumeHoodBody_F5, WTHR_FumeHoodSash_F5, WTHR_FumeHoodSill_F5, WTHR_FumeHoodMullion_F5) empty; because Builder.flush() skips empty accumulators (`if not acc.f: continue`), those stale first-pass lab benches and fume hoods survive intact from the base .blend, floating across both light courts and intersecting the Floor-5 open attic (cmp_plan_f5.jpg, top_roof.jpg, cut_long_y-6.jpg).",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f5.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/p2_materials_mesh.py"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f5.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.00,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_lobby.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_commons.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_2h01_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_hall200.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_library.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_room120.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_busts.jpg"
+        ],
+        "deductions": []
+      },
+      "materials_ceilings_lighting": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.75,
+        "citations": [
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_south_wing.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_east.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_lab_n3.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_attic_a9.jpg",
+          "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "The orphaned first-pass Floor-5 fume hoods visibly protrude directly in front of four Floor-4/5 exterior light-court windows in cut_long_y-6.jpg, creating floating obstruction geometry directly against court glazing.",
+            "evidence": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg"
+            ],
+            "views": [
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg",
+              "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "findings": [
+      "CRITICAL BUG (only remaining blocker to 10.0/10): Builder.flush() (p2_materials_mesh.py:472) skips empty accumulators (`if not acc.f: continue`), leaving 6 stale first-pass Floor-5 lab/fume-hood objects (WTHR_LabBaseCabinet_F5, WTHR_LabBenchTop_F5, WTHR_FumeHoodBody_F5, WTHR_FumeHoodSash_F5, WTHR_FumeHoodSill_F5, WTHR_FumeHoodMullion_F5) un-deleted from base_e94d053c69ce.blend. They float in mid-air inside both West and East light courts in cmp_plan_f5.jpg, top_roof.jpg, and cut_long_y-6.jpg.",
+      "Optional minor polish (non-blocking): slightly boost cyan/emerald emission saturation on the caffeine-molecule spheres in m_commons to match leighty_commons_1 even more vividly."
+    ],
+    "uncertainties": [
+      "No public interior photographs of Wetherill wet labs or WTHR 200 were found; standard lab benches and upper-wall acoustic ribs remain documented estimates consistent with CAD plans.",
+      "Basement floor is intentionally omitted per sp_render ground-plane constraint."
+    ]
+  },
+  "evidence": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/coverage_matrix.md",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/fresh_open_check.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/inspection.json",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/p2_materials_mesh.py",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/tools/builder_src/p6c3_rooms_corridors.py",
+    "46-source verified research coverage (purdue_front, optics, oep_wthr_png, earchives_pbuildings 1170/1403/1408/1411/1412/2368, ludomir 2022, streetview N/NW/NE, andrew_se_2019, sergeev 1999, CAD floorplans 1-5, Esri z20, IN 2018 LiDAR, leighty_commons 1-6, registrar seating charts, jwmcq WTHR 104/320) embedded in r03/comparisons/cmp_*.jpg"
+  ],
+  "reviewed_views": [
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_portico.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_far_south.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southwest.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_southeast.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_north_service.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_northwest.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_northeast.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_roof_aerial.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f1.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f2.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f4.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/comparisons/cmp_plan_f5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/south.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/west.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southeast.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/southwest.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/northeast.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/eye_south.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/renders/eye_east.png",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/top_roof.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_portico.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/det_cornice_sw.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_south_wing.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/glz_east.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_cross_x0.5.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_long_y-6.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_axo_f3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/cut_plan_f4.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_hall200.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_lobby.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_commons.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_2h01_east.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_lab_n3.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_library.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_room120.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_attic_a9.jpg",
+    "audit/wetherill_laboratory_of_chemistry/second_pass/r03/extra/int_busts.jpg"
+  ],
+  "findings": [
+    {
+      "id": "WTHR-R03-01",
+      "severity": "critical",
+      "facade": "West & East exterior light courts / Floor 5 open attic",
+      "feature": "Orphaned first-pass Floor-5 lab benches and fume hoods floating in mid-air inside both light courts",
+      "issue": "When Floor 5 was converted to the true CAD open column-grid attic (0 lab rooms), the 6 Floor-5 lab accumulators (WTHR_LabBaseCabinet_F5, WTHR_LabBenchTop_F5, WTHR_FumeHoodBody_F5, WTHR_FumeHoodSash_F5, WTHR_FumeHoodSill_F5, WTHR_FumeHoodMullion_F5) became empty (`acc.f == []`). Because Builder.flush() in p2_materials_mesh.py:472 executes `if not acc.f: continue`, it left those 6 first-pass objects from base_e94d053c69ce.blend untouched! They visibly float in mid-air across both the West and East light courts in top_roof.jpg (cmp_roof_aerial.jpg), cmp_plan_f5.jpg, and cut_long_y-6.jpg (blocking four Floor-4/5 light-court windows).",
+      "required_correction": "In Builder.flush() (p2_materials_mesh.py:472) and/or DELETE_PREFIXES (p7_cleanup_main.py), remove or clear any existing base mesh object whose accumulator has `not acc.f` (and verify zero stale first-pass F5/ceiling/bench objects remain in check_kept), then rebuild r04 and re-verify top_roof.jpg, cmp_roof_aerial.jpg, cmp_plan_f5.jpg, and cut_long_y-6.jpg are 100% free of floating geometry inside both light courts."
+    }
+  ],
+  "uncertainties": [
+    "Two SW wing spandrel name panels nearest the pavilion (SW-6, SW-7) are occluded in current front photos and remain blank per documented RR10 archival review.",
+    "Basement floor is intentionally omitted per sp_render ground-plane constraint."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "adequate_reference_coverage": true,
+    "no_unresolved_material_exterior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

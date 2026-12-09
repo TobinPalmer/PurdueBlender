@@ -1,0 +1,23 @@
+{
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\wetherill_laboratory_of_chemistry.blend",
+  "asset_sha256": "40429da9215ca44d4c379af4f6403aaf4ce31e87d21979efa5f72f47531a4c0c",
+  "collection": "Asset_wetherill_laboratory_of_chemistry",
+  "object_count": 214,
+  "mesh_objects": 197,
+  "bounds_min": [
+    -39.325218200683594,
+    -38.04691696166992,
+    -0.6200000047683716
+  ],
+  "bounds_max": [
+    39.45313262939453,
+    31.785018920898438,
+    22.299999237060547
+  ],
+  "size_m": [
+    78.77835083007812,
+    69.83193969726562,
+    22.920000076293945
+  ],
+  "blender": "5.3.0"
+}

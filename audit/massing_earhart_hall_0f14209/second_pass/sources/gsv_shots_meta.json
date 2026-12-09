@@ -1,0 +1,319 @@
+[
+  {
+    "name": "sv_01_south_center_colonnade",
+    "file": "sv_01_south_center_colonnade.jpg",
+    "pano_id": "bZjJL5WG5qIkuqVgsQ1Ang",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.42532480415222,
+    "lon": -86.92494853839916,
+    "xy": [
+      -954.0,
+      -230.43
+    ],
+    "pano_yaw": 88.51,
+    "heading": 1.66,
+    "pitch": 12.0,
+    "fov": 76.0,
+    "dist_m": 34.4
+  },
+  {
+    "name": "sv_02_sw_dining_entrance",
+    "file": "sv_02_sw_dining_entrance.jpg",
+    "pano_id": "HUugYKghHA0zVV-MitWXsQ",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.42532136060934,
+    "lon": -86.92519652970981,
+    "xy": [
+      -975.03,
+      -230.81
+    ],
+    "pano_yaw": 89.32,
+    "heading": 10.11,
+    "pitch": 14.0,
+    "fov": 74.0,
+    "dist_m": 34.3
+  },
+  {
+    "name": "sv_03_sw_corner_tower",
+    "file": "sv_03_sw_corner_tower.jpg",
+    "pano_id": "yzkEUBJmB0NJFlVv8VGX5A",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.425398103227025,
+    "lon": -86.92577078829291,
+    "xy": [
+      -1023.73,
+      -222.29
+    ],
+    "pano_yaw": 157.91,
+    "heading": 54.03,
+    "pitch": 16.0,
+    "fov": 74.0,
+    "dist_m": 51.6
+  },
+  {
+    "name": "sv_04_se_corner_tower",
+    "file": "sv_04_se_corner_tower.jpg",
+    "pano_id": "CJS3lwmjxl_7pD_P0SYY3w",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.425342587843126,
+    "lon": -86.92423383620918,
+    "xy": [
+      -893.38,
+      -228.46
+    ],
+    "pano_yaw": 91.88,
+    "heading": 314.86,
+    "pitch": 16.0,
+    "fov": 74.0,
+    "dist_m": 48.8
+  },
+  {
+    "name": "sv_05_west_south_macarthur",
+    "file": "sv_05_west_south_macarthur.jpg",
+    "pano_id": "UVqstSkuUvrzjJKm5Q7E6w",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.4255969705959,
+    "lon": -86.92578936443482,
+    "xy": [
+      -1025.31,
+      -200.21
+    ],
+    "pano_yaw": 179.85,
+    "heading": 74.85,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 31.4
+  },
+  {
+    "name": "sv_06_west_mid_macarthur",
+    "file": "sv_06_west_mid_macarthur.jpg",
+    "pano_id": "yFIdN6z8-GK3t0tozd-7lw",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42586151372906,
+    "lon": -86.92578615374414,
+    "xy": [
+      -1025.03,
+      -170.83
+    ],
+    "pano_yaw": 180.73,
+    "heading": 96.02,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 30.2
+  },
+  {
+    "name": "sv_07_west_north_macarthur",
+    "file": "sv_07_west_north_macarthur.jpg",
+    "pano_id": "fSipNkD3nb73IVO3uuGfUg",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.426137107301436,
+    "lon": -86.92578378394849,
+    "xy": [
+      -1024.83,
+      -140.23
+    ],
+    "pano_yaw": 180.2,
+    "heading": 116.34,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 33.3
+  },
+  {
+    "name": "sv_08_nw_corner_macarthur",
+    "file": "sv_08_nw_corner_macarthur.jpg",
+    "pano_id": "ESF6ctuVpr7Vhvl8BaUdMA",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42632016631554,
+    "lon": -86.92578332527836,
+    "xy": [
+      -1024.79,
+      -119.9
+    ],
+    "pano_yaw": 179.34,
+    "heading": 123.29,
+    "pitch": 14.0,
+    "fov": 74.0,
+    "dist_m": 51.2
+  },
+  {
+    "name": "sv_09_east_south_earhartdr",
+    "file": "sv_09_east_south_earhartdr.jpg",
+    "pano_id": "_jF1NzD-D4dgC7cy1q6oKg",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42563545052623,
+    "lon": -86.92410937955198,
+    "xy": [
+      -882.83,
+      -195.94
+    ],
+    "pano_yaw": 359.26,
+    "heading": 277.2,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 31.4
+  },
+  {
+    "name": "sv_10_east_mid_earhartdr",
+    "file": "sv_10_east_mid_earhartdr.jpg",
+    "pano_id": "lzYQRuSJ6KJD1Of6Z3rh8Q",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42582159283472,
+    "lon": -86.92411090850548,
+    "xy": [
+      -882.96,
+      -175.27
+    ],
+    "pano_yaw": 359.41,
+    "heading": 272.34,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 31.1
+  },
+  {
+    "name": "sv_11_east_north_earhartdr",
+    "file": "sv_11_east_north_earhartdr.jpg",
+    "pano_id": "7Ik5_XG0Ew33CFJn_H4Ncg",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42609701551846,
+    "lon": -86.92411381351702,
+    "xy": [
+      -883.2,
+      -144.68
+    ],
+    "pano_yaw": 359.77,
+    "heading": 251.48,
+    "pitch": 18.0,
+    "fov": 78.0,
+    "dist_m": 32.5
+  },
+  {
+    "name": "sv_12_ne_corner_earhartdr",
+    "file": "sv_12_ne_corner_earhartdr.jpg",
+    "pano_id": "MWXBdknudcvmccd9t3ikrA",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42637561797858,
+    "lon": -86.92411366062169,
+    "xy": [
+      -883.19,
+      -113.75
+    ],
+    "pano_yaw": 359.56,
+    "heading": 232.61,
+    "pitch": 14.0,
+    "fov": 74.0,
+    "dist_m": 56.4
+  },
+  {
+    "name": "sv_14_south_far_full_elev",
+    "file": "sv_14_south_far_full_elev.jpg",
+    "pano_id": "bZjJL5WG5qIkuqVgsQ1Ang",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.42532480415222,
+    "lon": -86.92494853839916,
+    "xy": [
+      -954.0,
+      -230.43
+    ],
+    "pano_yaw": 88.51,
+    "heading": 359.99,
+    "pitch": 14.0,
+    "fov": 82.0,
+    "dist_m": 45.4
+  },
+  {
+    "name": "sv_13_sw_tower_first_st",
+    "file": "sv_13_sw_tower_first_st.jpg",
+    "pano_id": "EHAUkNeSNylQyrGiaysWIA",
+    "date": [
+      2019,
+      8
+    ],
+    "lat": 40.42531782398888,
+    "lon": -86.92544688955748,
+    "xy": [
+      -996.26,
+      -231.2
+    ],
+    "pano_yaw": 90.59,
+    "heading": 15.79,
+    "pitch": 16.0,
+    "fov": 74.0
+  },
+  {
+    "name": "sv_15_se_colonnade_entry",
+    "file": "sv_15_se_colonnade_entry.jpg",
+    "pano_id": "nNau6waAz8tJAFSsfO0JKg",
+    "date": [
+      2026,
+      3
+    ],
+    "lat": 40.42533019329427,
+    "lon": -86.92459527853782,
+    "xy": [
+      -924.04,
+      -229.83
+    ],
+    "pano_yaw": 87.45,
+    "heading": 342.53,
+    "pitch": 10.0,
+    "fov": 74.0
+  },
+  {
+    "name": "sv_16_north_ne_dock_view",
+    "file": "sv_16_north_ne_dock_view.jpg",
+    "pano_id": "ExjCcvKhCsurR40rTJP4GA",
+    "date": [
+      2023,
+      7
+    ],
+    "lat": 40.42619011907357,
+    "lon": -86.92411289614499,
+    "xy": [
+      -883.12,
+      -134.35
+    ],
+    "pano_yaw": 359.96,
+    "heading": 255.8,
+    "pitch": 8.0,
+    "fov": 70.0
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "building_id": "massing_shealy_frances_m_residence_hall_a210e50",
+  "name": "Frances M. Shealy Residence Hall (Windsor Halls — Unit B / North Hall)",
+  "address": "207 N. Russell St. (facing 3rd St. Plaza & Windsor Courtyard), West Lafayette, IN 47906-4238",
+  "rank": 129,
+  "gis_fid": 277,
+  "bldg_abbr": "SHLY",
+  "year_built": 1937,
+  "architect": "Walter Scholer / Scholer Corporation (2000s interior renovation: A2SO4 Architecture)",
+  "style": "English Collegiate Tudor Revival (red-brown brick, Indiana limestone quoins/oriels/portals, steep variegated charcoal slate roof, copper flashing & cupola)",
+  "compiled_date": "2026-12-08",
+  "coordinate_contract": {
+    "scene": "Building_massing_shealy_frances_m_residence_hall_a210e50",
+    "collection": "Asset_massing_shealy_frances_m_residence_hall_a210e50",
+    "root": "AssetRoot_massing_shealy_frances_m_residence_hall_a210e50",
+    "coordinate_frame": "campus_world_meters_identity",
+    "symmetry_origin_north_center_m": [-595.416, -134.392],
+    "ew_axis_tilt_deg": 0.2917,
+    "world_bounds_baseline_m": {
+      "x": [-629.063, -561.496],
+      "y": [-169.567, -134.168],
+      "z": [0.0, 18.300]
+    }
+  },
+  "gis_floor_elevations_ft_m": {
+    "B": {"ft": -7.9, "m": -2.41},
+    "G": {"ft": 0.0, "m": 0.00},
+    "F01": {"ft": 4.0, "m": 1.22},
+    "F02": {"ft": 15.9, "m": 4.85},
+    "F03": {"ft": 26.0, "m": 7.92},
+    "F04": {"ft": 36.1, "m": 11.00},
+    "R": {"ft": 53.0, "m": 16.15}
+  },
+  "lidar_2018_ndhm_heights_m": {
+    "source": "Indiana 2018 5-ft QL2 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif)",
+    "main_wing_eave_wall_line": 10.20,
+    "main_wing_near_eave_sample": 11.95,
+    "main_continuous_slate_ridge": 17.00,
+    "central_north_crow_stepped_gable_peak": 18.37,
+    "central_south_courtyard_gable_peak": 16.30,
+    "north_east_center_chimney": 17.40,
+    "west_wing_outer_chimney": 17.42,
+    "east_wing_outer_chimney": 17.94,
+    "wing_end_parapet_gable_peaks": 17.00
+  },
+  "sources": [
+    {"id": "S1", "file": "sv_01_north_center_3rd_st.jpg", "date": "2007-09", "coverage": "Shealy Hall North main entrance on 3rd St. Plaza: crow-stepped Indiana limestone-coped central gable, cantilevered 2-story 3-sided limestone oriel bay on corbels, Tudor-arched limestone entrance portal with carved lion-and-shield overdoor relief, limestone steps w/ iron rails, flanking stone-quoined casements & basement windows."},
+    {"id": "S2", "file": "sv_02_nw_wing_3rd_st.jpg", "date": "2007-09", "coverage": "Full NW oblique of Shealy Hall from 3rd St. Plaza showing central crow-stepped gable + entire West Wing NW elevation: 1F copper-roofed polygonal bay, 5 tall transomed F01 study/dining windows, F02 paired casements, F03 wall-gables (incl. 4-light mullioned cross-gable), 2-story crenellated oriel bay, tall brick chimney, and outer 2-bay cross-gable."},
+    {"id": "S3", "file": "sv_03_ne_wing_3rd_st.jpg", "date": "2007-09", "coverage": "NE oblique of Shealy Hall along 3rd St. confirming matching brick-and-limestone NE wing elevation, tall transomed F01 lounge/common windows, continuous limestone water table, basement windows, and stepped cross-gables."},
+    {"id": "S4", "file": "sv_04_west_wing_nw_close.jpg", "date": "2007-09", "coverage": "Close-up of Shealy Hall West Wing NW facade detailing the 4-light mullioned F03 cross-gable, intermediate wall-gable, small crenellated stone dormer, 2-story crenellated oriel bay with carved stone spandrels, tall rectangular brick chimney with limestone cap, and large outer cross-gable with F04 attic slit window."},
+    {"id": "S5", "file": "sv_05_south_courtyard_2023.jpg", "date": "2023-07", "coverage": "High-res 16K reference of Duhme Hall (Shealy's 1934-1937 Walter Scholer mirror-twin directly across Windsor Courtyard) confirming exact crisp material palette: variegated dark Purdue russet-red brick, warm buff Indiana limestone quoins/corbels/carved Gothic spandrel shields, dark bronze casements, copper-roofed 1F polygonal bay, hanging verdigris gothic lantern, bronze name plaque & black wrought-iron entry rails."},
+    {"id": "S6", "file": "sv_06_sw_wing_2023.jpg", "date": "2023-07", "coverage": "High-res 16K twin-hall wing reference showing crisp limestone water table, paired basement windows, quoined casements, and 2-story projecting crenellated bay proportions."},
+    {"id": "S7", "file": "sv_07_se_wing_2023.jpg", "date": "2023-07", "coverage": "High-res 16K twin-hall F01 transomed study/dining window and basement plinth rhythm."},
+    {"id": "S8", "file": "sv_09_sw_courtyard_2023.jpg", "date": "2023-07", "coverage": "Ultra-sharp 16K full-wing elevation of Windsor twin hall confirming variegated charcoal-gray slate shingle roof, dark copper box gutters & vertical downspouts, stone gable finials, carved double-shield crenellated oriel bay, 4-light cross-gable, and faceted standing-seam copper roof on 1F polygonal bay."},
+    {"id": "S9", "file": "purdue_housing_windsor_exterior.jpg", "date": "official", "coverage": "Official Purdue University Housing Windsor Halls courtyard exterior photograph confirming English Tudor brick/limestone vocabulary, formal courtyard sightline, central entrance alignment, and slate gable roofs."},
+    {"id": "A1", "file": "esri_z20_shealy_aerial.jpg", "date": "leaf-off", "coverage": "High-resolution Esri z20 leaf-off aerial directly over Shealy Hall confirming continuous chevron slate ridge, central North & South parapet gables, 4 courtyard roof dormers (2 per wing), 2 outer courtyard cross-gables, SW & SE end parapet gables, 3 brick chimneys, oxidized copper cupola on SW wing ridge, and formal courtyard walkways."},
+    {"id": "A2", "file": "esri_z20_footprint_overlay.jpg", "date": "leaf-off", "coverage": "Exact 56-vertex Purdue GIS FID 277 footprint overlaid on Esri z20 aerial verifying sub-decimeter correspondence of central lobby block, both 45-deg chevron wings, NW & NE 1F polygonal bays, and stepped outer cross-gables."},
+    {"id": "A3", "file": "esri_z19_windsor_context.jpg", "date": "leaf-off", "coverage": "Wider Esri z19 aerial of the Windsor Residence Halls complex confirming Shealy Hall's exact North-Courtyard position mirroring Duhme Hall across the octagonal courtyard and fronting 3rd St. circular fountain plaza."},
+    {"id": "G1", "file": "purdue_gis_FID277_shealy_hall.json", "date": "2026-10-22", "coverage": "Official Purdue BuildingShapes ArcGIS FID 277 (SHLY, 207 N. Russell St.) 56-vertex WGS84 polygon (1,815.01 m²) and official floor elevation attributes (B=-7.9 ft, F01=4.0 ft, F02=15.9 ft, F03=26.0 ft, F04=36.1 ft, R=53.0 ft)."},
+    {"id": "L1", "file": "ndhm_heights_2018.json", "date": "2018", "coverage": "Exact 2018 Indiana QL2 3DEP 5-ft LiDAR NDHM height matrix over Shealy Hall (17.00 m continuous main ridge, 18.37 m central North gable apex, 16.30 m South courtyard gable, 17.42 m West chimney, 17.94 m East chimney)."}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "building_id": "massing_hillel_36d2ba1",
+  "rank": 61,
+  "name": "Hillel Foundation (SOHIL)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_hillel_36d2ba1.blend",
+  "collection_name": "Asset_massing_hillel_36d2ba1",
+  "asset_sha256": "abd5d33bbddf1c4d89046b41529ae94823e67687d75e8b876bb1564b2be4450b",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 729,
+    "bldg_abbr": "SOHIL",
+    "building_name": "Hillel Foundation",
+    "address": "912 W. STATE ST.",
+    "gis_bbox_world_xy_m": [
+      [
+        -337.3959,
+        -305.9977
+      ],
+      [
+        -341.5393,
+        -315.9576
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -321.6968,
+      -328.7484
+    ],
+    "gis_heading_deg": 1.35
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_hillel_36d2ba1.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -321.7185,
+    -328.738
+  ],
+  "after_world_xy_centroid_m": [
+    -321.7185,
+    -328.738
+  ],
+  "before_world_bounds_m": [
+    [
+      -338.0374,
+      -305.1602
+    ],
+    [
+      -342.5907,
+      -315.4879
+    ],
+    [
+      -3.12,
+      5.42
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -338.0374,
+      -305.1602
+    ],
+    [
+      -342.5907,
+      -315.4879
+    ],
+    [
+      -3.12,
+      5.42
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -337.426,
+      -306.011
+    ],
+    [
+      -341.529,
+      -315.947
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.024,
+  "model_heading_deg": 1.78,
+  "rotation_err_deg": 0.426,
+  "z_min_m": -3.12,
+  "z_max_m": 5.42,
+  "ground_elevation_notes": "Hillel_Exterior_Limestone_Shell and Hillel_Entry_Terrace_And_Sign sit flush on Z = 0.000 m; intentional full lower-level basement (Hillel_Lower_Level_Architecture, Stairwell, Furnishing, Lighting) extends cleanly below grade to Z = -3.12 m. Eye-level renders confirm zero floating or unintended sinking.",
+  "neighbor_road_clearance": {
+    "min_wall_asphalt_dist_m": 0.184,
+    "min_wall_curb_dist_m": 0.004,
+    "min_public_street_asphalt_dist_m": 15.2,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_marriot_hall_7cd3eb5": 5.13,
+      "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451": 8.77
+    },
+    "neighbor_overlap": false,
+    "notes": "Location proxy RESOLVED & VERIFIED: live Purdue GIS FID 729 (SOHIL, 912 W. State St. / 912 Mitch Daniels Blvd, NE corner Russell St & Mitch Daniels Blvd) + Esri z19 aerial confirm exact site. Structural walls clear Mitch Daniels Blvd (S) and Russell St (W) by >15m, and clear the narrow east alley asphalt by 0.184m (only the 0.85m projecting roof fascia overhangs the alley curb edge at X=-305.16m). Note: manifest.json cached bounds_world_m had stale X_max=+0.86, Y_max=+0.13 from an untransformed local object; evaluated world bounds in Blender 5.3 & master are cleanly X=[-338.04,-305.16], Y=[-342.59,-315.49], Z=[-3.12,5.42]."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_hillel_36d2ba1/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_hillel_36d2ba1/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_hillel_36d2ba1/ground_elevation_check.png"
+  },
+  "notes": "Location proxy verified against live Purdue GIS FID 729 (SOHIL, 912 Mitch Daniels Blvd) and Esri z19 aerial; Hillel_Exterior_Limestone_Shell matches GIS within 0.024m center offset and +0.426 deg heading, grounded flush on Z=0.00m with intentional modeled basement to Z=-3.12m. Linked in purdue_campus_master.blend; no geometry changes required."
+}

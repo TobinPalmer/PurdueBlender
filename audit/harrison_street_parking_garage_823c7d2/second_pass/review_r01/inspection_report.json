@@ -1,0 +1,487 @@
+{
+  "building_id": "massing_harrison_street_parking_garage_823c7d2",
+  "asset_path": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+  "asset_sha256": "75ad84c306bc90f9b276e4f412d6cd054c6b63ce2844b7bbd54aa9ac99b41e56",
+  "scene": "Building_massing_harrison_street_parking_garage_823c7d2",
+  "expected_scene": "Building_massing_harrison_street_parking_garage_823c7d2",
+  "collection": "Asset_massing_harrison_street_parking_garage_823c7d2",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 158,
+  "mesh_objects": 69,
+  "light_objects": 88,
+  "total_vertices": 155270,
+  "total_polygons": 45183,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "packed_images": [
+    "pgh_clearance_bar.png",
+    "pgh_clinical_sign.png",
+    "pgh_do_not_enter.png",
+    "pgh_ev_sign.png",
+    "pgh_led_enter.png",
+    "pgh_led_exit.png",
+    "pgh_level_directory.png",
+    "pgh_monument_sign.png"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_min": [
+    -362.6779,
+    -748.2751,
+    -3.54
+  ],
+  "bounds_max": [
+    -303.1536,
+    -662.6541,
+    19.87
+  ],
+  "size_m": [
+    59.5244,
+    85.621,
+    23.41
+  ],
+  "sat_5mm_diff_count": 9,
+  "sat_5mm_same_count": 48,
+  "sat_6mm_diff_count": 9,
+  "sat_6mm_same_count": 60,
+  "sat_6mm_diff_samples": [
+    {
+      "pair": [
+        "PGH_Mulch",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Mulch",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0076,
+      "plane_delta_mm": 3.13,
+      "pos": [
+        -354.068,
+        -746.884,
+        0.166
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0217,
+      "plane_delta_mm": 0.33,
+      "pos": [
+        -351.197,
+        -747.296,
+        0.61
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Mulch",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Mulch",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0074,
+      "plane_delta_mm": 0.9,
+      "pos": [
+        -315.256,
+        -747.484,
+        0.168
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0128,
+      "plane_delta_mm": 3.33,
+      "pos": [
+        -361.963,
+        -732.96,
+        0.908
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0166,
+      "plane_delta_mm": 4.17,
+      "pos": [
+        -361.888,
+        -730.278,
+        0.757
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.018,
+      "plane_delta_mm": 3.13,
+      "pos": [
+        -361.653,
+        -724.626,
+        0.779
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Mulch",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Mulch",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0073,
+      "plane_delta_mm": 0.32,
+      "pos": [
+        -361.769,
+        -723.294,
+        0.168
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0114,
+      "plane_delta_mm": 2.37,
+      "pos": [
+        -361.435,
+        -724.423,
+        0.445
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Foliage",
+        "PGH_ShrubBoxwood"
+      ],
+      "objs": [
+        "PGH_ExtSite_Foliage",
+        "PGH_ExtSite_ShrubBoxwood"
+      ],
+      "intra_obj": false,
+      "area_m2": 0.0092,
+      "plane_delta_mm": 4.86,
+      "pos": [
+        -360.971,
+        -696.397,
+        0.464
+      ]
+    }
+  ],
+  "sat_6mm_same_samples": [
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.13,
+      "pos": [
+        -306.948,
+        -698.208,
+        -1.358
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.11,
+      "pos": [
+        -306.828,
+        -698.21,
+        -1.358
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.08,
+      "pos": [
+        -306.929,
+        -697.008,
+        -1.358
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.06,
+      "pos": [
+        -306.809,
+        -697.01,
+        -1.358
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.13,
+      "pos": [
+        -306.948,
+        -698.208,
+        5.565
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.11,
+      "pos": [
+        -306.828,
+        -698.21,
+        5.565
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.08,
+      "pos": [
+        -306.929,
+        -697.008,
+        5.565
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.06,
+      "pos": [
+        -306.809,
+        -697.01,
+        5.565
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.1,
+      "pos": [
+        -306.948,
+        -698.208,
+        8.835
+      ]
+    },
+    {
+      "pair": [
+        "PGH_Aluminum",
+        "PGH_Aluminum"
+      ],
+      "objs": [
+        "PGH_IntFrame_Aluminum",
+        "PGH_IntFrame_Aluminum"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.008,
+      "plane_delta_mm": 0.11,
+      "pos": [
+        -306.828,
+        -698.21,
+        8.835
+      ]
+    }
+  ],
+  "glazing_panes_checked": 252,
+  "blocked_glazing_count": 4,
+  "blocked_glazing_samples": [
+    {
+      "obj": "PGH_ExtGlass_Glass",
+      "mat": "PGH_Glass",
+      "pos": [
+        -303.457,
+        -697.616,
+        8.8
+      ],
+      "normal": [
+        1.0,
+        -0.02,
+        0.0
+      ],
+      "hits": 3
+    },
+    {
+      "obj": "PGH_ExtGlass_Glass",
+      "mat": "PGH_Glass",
+      "pos": [
+        -305.197,
+        -709.03,
+        8.8
+      ],
+      "normal": [
+        -0.02,
+        -1.0,
+        0.0
+      ],
+      "hits": 3
+    },
+    {
+      "obj": "PGH_ExtGlass_Glass",
+      "mat": "PGH_Glass",
+      "pos": [
+        -304.936,
+        -693.21,
+        8.8
+      ],
+      "normal": [
+        0.02,
+        1.0,
+        0.0
+      ],
+      "hits": 3
+    },
+    {
+      "obj": "PGH_IntGlass_GlassClear",
+      "mat": "PGH_GlassClear",
+      "pos": [
+        -306.881,
+        -697.499,
+        16.85
+      ],
+      "normal": [
+        -1.0,
+        0.02,
+        0.0
+      ],
+      "hits": 3
+    }
+  ],
+  "glass_materials": {
+    "PGH_Glass": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "PGH_GlassClear": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}

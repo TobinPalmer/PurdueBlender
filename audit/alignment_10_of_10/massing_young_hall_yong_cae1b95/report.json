@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_young_hall_yong_cae1b95",
+  "rank": "R113",
+  "building_name": "Ernest C. Young Hall (YONG)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_young_hall_yong_cae1b95.blend",
+  "collection_name": "Asset_massing_young_hall_yong_cae1b95",
+  "asset_sha256_before": "0b396b0dd143f1dd9617aef08a8ecbd52508a7b10762b3fe2284d84368036034",
+  "asset_sha256": "0db598de892ac2d99bb85012c5f469e8f1d743094e27eaffcd6cd64f3aa3c26f",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 70,
+    "bldg_abbr": "YONG",
+    "address": "155 S. Grant Street, West Lafayette, IN 47907",
+    "cached_footprint": "audit/massing_young_hall_yong_cae1b95/second_pass/baseline/footprint_gis_fid70.json",
+    "aerial_reference": "audit/massing_young_hall_yong_cae1b95/second_pass/sources/aerial_esri_z20_gis_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        241.6241,
+        274.3473
+      ],
+      [
+        -564.6024,
+        -442.4308
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      257.9857,
+      -503.5166
+    ],
+    "gis_heading_mod90_deg": 0.4844
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_young_hall_yong_cae1b95.blend",
+    "issue_found": "Second-pass build script left AssetRoot_massing_young_hall_yong_cae1b95 at local origin (0, 0, 0), causing the direct-linked world-space collection in purdue_campus_master.blend to pile on top of WALC / Bell Tower (~566 m from 155 S. Grant St.)."
+  },
+  "before_world_xy_centroid": [
+    -2.92,
+    0.0
+  ],
+  "after_world_xy_centroid": [
+    257.9857,
+    -503.5166
+  ],
+  "before_world_bounds_m": [
+    [
+      -19.28,
+      13.44
+    ],
+    [
+      -61.08,
+      61.08
+    ],
+    [
+      0.0,
+      34.7
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      241.6257,
+      274.3457
+    ],
+    [
+      -564.5966,
+      -442.4366
+    ],
+    [
+      0.0,
+      34.7
+    ]
+  ],
+  "structural_wall_objects": [
+    "YONG_Ext_Limestone_Brick_Walls",
+    "YONG_Ext_Canopy_Trim_Signage"
+  ],
+  "xy_error_before_m": 566.76,
+  "xy_error_m": 0.0,
+  "xy_delta_m": [
+    0.0,
+    -0.0
+  ],
+  "rotation_err_deg": -0.4844,
+  "z_min_m": 0.0,
+  "z_max_m": 34.7,
+  "ground_elevation_notes": "Limestone piers, brick walls, East 5-barrel scalloped porte-cochere canopy columns, and ground planter wall sit flush at Z = 0.000 m after fresh reopen.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "bike_lanes_min_m": 4.74,
+    "road_notes": "Grant St bike lane is 4.74 m clear and Wood St is clear south; the East 5-barrel scalloped porte-cochere canopy (X=[261.3,274.3], Y=[-509.0,-499.6], Z=3.42..3.98 m, included in GIS FID 70) intentionally spans directly over the semicircular Grant St drop-off driveway exactly as shown in Esri z20 aerial imagery.",
+    "nearest_neighbors_m": {
+      "krannert_building": 4.31,
+      "rawls_hall": 6.58,
+      "wood_street_garage_pgw": 19.81,
+      "dauch_alumni_center": 36.65,
+      "massing_hawkins_hall_282335f": 40.64
+    }
+  },
+  "fixes_applied": [
+    "Translated AssetRoot_massing_young_hall_yong_cae1b95.location from (0.0, 0.0, 0.0) to (260.9056854248047, -503.5166015625, 0.0) in modular/buildings/massing_young_hall_yong_cae1b95.blend (all 17 meshes + 95 lights parented to AssetRoot, 4/4 packed images preserved, Asset_massing_young_hall_yong_cae1b95 collection preserved).",
+    "Updated modular/buildings/build_massing_young_hall_yong_cae1b95_second_pass.py root.location to (260.9056854248047, -503.5166015625, 0.0).",
+    "Saved and fresh-reopened modular/buildings/massing_young_hall_yong_cae1b95.blend in Blender 5.3 confirming world bounds X=[241.6257, 274.3457], Y=[-564.5966, -442.4366], Z=[0.0, 34.7], 0.0000 m bbox center error vs Purdue GIS FID 70."
+  ],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Direct-linked world-space asset fixed inside modular/buildings/massing_young_hall_yong_cae1b95.blend; @integrator should fresh-open verify purdue_campus_master.blend and refresh bounds_world_m to [[241.6257, 274.3457], [-564.5966, -442.4366], [0.0, 34.7]] and asset_sha256.",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_young_hall_yong_cae1b95/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_young_hall_yong_cae1b95/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_young_hall_yong_cae1b95/ground_elevation_check.png"
+  },
+  "status": "FIXED_AND_REOPEN_VERIFIED"
+}

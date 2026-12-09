@@ -1,0 +1,141 @@
+{
+  "building_id": "massing_latino_cultural_center_lcc_9cc71b3",
+  "rank": "R131",
+  "building_name": "Latino Cultural Center at Purdue (LCC / LCCP, 426 Waldron St)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_latino_cultural_center_lcc_9cc71b3.blend",
+  "collection_name": "Asset_massing_latino_cultural_center_lcc_9cc71b3",
+  "asset_sha256": "8cb406bb7071ea67370a3bb7f07a0ad50c2214af86c50585c601e69883498ce9",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 925,
+    "bldg_abbr": "LCCP",
+    "other_abbr": "426W",
+    "address": "426 Waldron Street, West Lafayette, IN 47906",
+    "cached_footprint": "audit/massing_latino_cultural_center_lcc_9cc71b3/second_pass/sources/footprint_gis_fid925.json",
+    "aerial_reference": "audit/massing_latino_cultural_center_lcc_9cc71b3/second_pass/sources/esri_z20_fid925_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -342.7321,
+        -324.817
+      ],
+      [
+        173.4352,
+        183.3527
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -333.7746,
+      178.3939
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -334.083,
+      178.456
+    ],
+    "gis_area_m2": 162.03,
+    "gis_heading_mod90_deg": 89.8258,
+    "location_conflict_resolution": "PRIORITY LOCATION CONFLICT RESOLVED: Verified current Latino Cultural Center address is 426 Waldron St (confirmed via purdue.edu, Purdue GIS FID 925 LCCP/426W, Esri z20 aerial, and 8 Google Street View panoramas). Purdue GIS also retains historical FID 743 (600 N. Russell St, [-439.15, 346.23]), which was demolished in 2017 and is already properly excluded in modular/manifest.json as massing_latino_cultural_center_5f0d139. Current model faces West onto Waldron St at exact FID 925 coordinates."
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_latino_cultural_center_lcc_9cc71b3.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -345.453,
+        -324.295
+      ],
+      [
+        172.752,
+        185.72
+      ],
+      [
+        0.0,
+        8.06
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -333.775,
+    178.5423
+  ],
+  "after_world_xy_centroid": [
+    -333.775,
+    178.5423
+  ],
+  "before_world_bounds_m": [
+    [
+      -345.4527,
+      -324.2952
+    ],
+    [
+      172.7515,
+      185.72
+    ],
+    [
+      0.0,
+      8.06
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -345.4527,
+      -324.2952
+    ],
+    [
+      172.7515,
+      185.72
+    ],
+    [
+      0.0,
+      8.06
+    ]
+  ],
+  "structural_wall_objects": [
+    "LCC_Exterior_Walls"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -342.7462,
+      -324.8037
+    ],
+    [
+      173.5612,
+      183.5233
+    ],
+    [
+      0.0,
+      3.98
+    ]
+  ],
+  "xy_error_m": 0.1484,
+  "xy_delta_m": [
+    -0.0004,
+    0.1484
+  ],
+  "rotation_err_deg": 0.0042,
+  "z_min_m": 0.0,
+  "z_max_m": 8.06,
+  "ground_elevation_notes": "Brick foundation base, West front entry stairs, switchback ADA ramp posts, Purdue LCC pole sign, and foundation shrubs all sit flush at Z = 0.000 m. (Note: manifest.json cached z_min=0.01 is stale from r1; actual saved r02 .blend is Z_min = 0.0000 m.)",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 9.78,
+    "raised_curbs_min_m": 9.6,
+    "bike_lanes_min_m": 17.96,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "asian_american_resource_and_cultural_center": 2.76
+    },
+    "neighbor_notes": "North structural wall clears AARCC by 2.76 m; projecting NW ADA ramp deck (Y_max = 185.72 m) clears AARCC (Y_min = 186.29 m) by 0.57 m (wall-grid min 0.90 m). Generic procedural campus_site footpath quad (Purdue_Elevated_Sidewalks_Wide) touches the parcel edge; public street asphalt (Waldron St) is 9.78 m clear."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Recommend @integrator refresh stale r1 bounds_world_m & z_min (0.01 -> 0.0) in modular/manifest.json to current r02 bounds [[-345.4527, -324.2952], [172.7515, 185.72], [0.0, 8.06]].",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_latino_cultural_center_lcc_9cc71b3/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_latino_cultural_center_lcc_9cc71b3/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_latino_cultural_center_lcc_9cc71b3/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

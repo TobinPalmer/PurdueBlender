@@ -1,0 +1,135 @@
+{
+ "building_id": "wetherill_laboratory_of_chemistry",
+ "revision": "r03",
+ "asset_sha256": "40429da9215ca44d4c379af4f6403aaf4ce31e87d21979efa5f72f47531a4c0c",
+ "asset_unchanged_after_renders": true,
+ "created": "2026-12-08T09:36:28-0800",
+ "blender": "5.3.0 (Cycles OPTIX GPU)",
+ "official_views": {
+  "dir": "r03/renders",
+  "script": "scripts/second_pass/sp_render.py",
+  "res": 1100,
+  "samples": 24,
+  "settings_file": "r03/renders/render_settings.json"
+ },
+ "extra_views": {
+  "dir": "r03/extra",
+  "script": "audit/wetherill_laboratory_of_chemistry/second_pass/tools/render_extra.py",
+  "scale": 0.65,
+  "samples": 16,
+  "cameras_file": "r03/extra/render_meta_extra.json"
+ },
+ "comparisons": [
+  {
+   "sheet": "comparisons/cmp_north_service.jpg",
+   "reference": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_north_service_2017.png",
+   "render": "extra/m_north_service.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_northwest.jpg",
+   "reference": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_northwest_2017.png",
+   "render": "extra/m_northwest.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_northeast.jpg",
+   "reference": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/streetview_northeast_connection_2017.png",
+   "render": "extra/m_northeast.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_far_south.jpg",
+   "reference": "research/second_pass/buildings/wetherill_laboratory_of_chemistry/sources/maps_far_front_georgeon_2017.png",
+   "render": "extra/m_far_south.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_southwest.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/oep_wthr_southwest_view.jpg",
+   "render": "extra/m_southwest.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_southeast.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/southeast_andrew_2019_crop.jpg",
+   "render": "extra/m_southeast.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_roof_aerial.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/aerial_esri_z20_plain.jpg",
+   "render": "extra/top_roof.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f1.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_1.jpg",
+   "render": "extra/cut_plan_f1.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f2.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_2.jpg",
+   "render": "extra/cut_plan_f2.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f3.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_3.jpg",
+   "render": "extra/cut_plan_f3.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f4.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_4.jpg",
+   "render": "extra/cut_plan_f4.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_plan_f5.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/wthr_floorplan_5.jpg",
+   "render": "extra/cut_plan_f5.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_portico.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/front_full_1600.jpg",
+   "render": "extra/det_portico.jpg"
+  },
+  {
+   "sheet": "comparisons/cmp_commons.jpg",
+   "reference": "audit/wetherill_laboratory_of_chemistry/second_pass/sources/leighty_commons_1.jpg",
+   "render": "extra/m_commons.jpg"
+  },
+  {
+   "sheet": "comparisons/before_after_elevations.jpg",
+   "left": "r02/renders",
+   "right": "r03/renders",
+   "views": [
+    "north",
+    "south",
+    "east",
+    "west"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_obliques.jpg",
+   "left": "r02/renders",
+   "right": "r03/renders",
+   "views": [
+    "northeast",
+    "northwest",
+    "southeast",
+    "southwest"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_eye_level.jpg",
+   "left": "r02/renders",
+   "right": "r03/renders",
+   "views": [
+    "eye_south",
+    "eye_north",
+    "eye_east",
+    "eye_west"
+   ]
+  },
+  {
+   "sheet": "comparisons/before_after_roof.jpg",
+   "left": "r02/renders",
+   "right": "r03/renders",
+   "views": [
+    "roof"
+   ]
+  }
+ ]
+}

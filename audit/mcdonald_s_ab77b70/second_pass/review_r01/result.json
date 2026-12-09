@@ -1,0 +1,111 @@
+{
+  "building_id": "mcdonald_s_ab77b70",
+  "revision": "r01",
+  "asset_path": "modular/buildings/mcdonald_s_ab77b70.blend",
+  "asset_sha256": "3ce87b9b4c4fdb230d51e8a83a135119f7c314b84c9a259fd967cdec2bd1dd73",
+  "reviewer": "verifier-3",
+  "reviewed_at": "2026-12-07T22:28:00-08:00",
+  "score": 8.05,
+  "exterior_score": 8.75,
+  "interior_score": 7.4,
+  "max_score": 10,
+  "criteria": {
+    "footprint_and_massing": 9.8,
+    "exterior_materials_and_fenestration": 8.3,
+    "exterior_details_and_site": 8.4,
+    "interior_envelope_and_structure": 7.0,
+    "interior_program_and_craftsmanship": 7.6,
+    "lighting_and_portability": 9.8,
+    "technical_gates": 7.0
+  },
+  "evidence": {
+    "inspection_report": "audit/mcdonald_s_ab77b70/second_pass/review_r01/inspection_report.json",
+    "evaluator_script": "audit/mcdonald_s_ab77b70/second_pass/review_r01/inspect_and_render.py",
+    "independent_probes": [
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/ext_p01_nw_canopies_close.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/ext_p02_sw_drivethru_close.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p01_dining_ceiling_step.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p02_drink_bar_close.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p03_dry_storage_bib.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p04_womens_restroom.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p05_crew_break_room.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p06_back_kitchen_walkin.png",
+      "audit/mcdonald_s_ab77b70/second_pass/review_r01/renders/int_p07_counter_pastry_close.png"
+    ]
+  },
+  "reviewed_views": [
+    "revision_r01/renders/ext_01_se_eyebrow_hero.png",
+    "revision_r01/renders/ext_02_se_entry_closeup.png",
+    "revision_r01/renders/ext_03_ne_parking_front.png",
+    "revision_r01/renders/ext_04_se_ne_oblique.png",
+    "revision_r01/renders/ext_05_sw_drivethru_wall.png",
+    "revision_r01/renders/ext_06_nw_drivethru_canop.png",
+    "revision_r01/renders/ext_07_ne_nw_oblique.png",
+    "revision_r01/renders/ext_08_roof_aerial_ortho.png",
+    "revision_r01/renders_interior/int_01_counter_and_se_entry.png",
+    "revision_r01/renders_interior/int_02_banquette_and_drinks.png",
+    "revision_r01/renders_interior/int_03_dining_kiosks_counter.png",
+    "revision_r01/renders_interior/int_04_se_eyebrow_dining.png",
+    "revision_r01/renders_interior/int_05_kitchen_fry_grill.png",
+    "revision_r01/renders_interior/int_06_kitchen_drivethru.png",
+    "revision_r01/renders_interior/int_07_ada_restroom_mens.png",
+    "revision_r01/renders_interior/int_08_office_and_crew.png",
+    "revision_r01/renders_interior/plan_01_floor.png",
+    "review_r01/renders/ext_p01_nw_canopies_close.png",
+    "review_r01/renders/ext_p02_sw_drivethru_close.png",
+    "review_r01/renders/int_p01_dining_ceiling_step.png",
+    "review_r01/renders/int_p02_drink_bar_close.png",
+    "review_r01/renders/int_p03_dry_storage_bib.png",
+    "review_r01/renders/int_p04_womens_restroom.png",
+    "review_r01/renders/int_p05_crew_break_room.png",
+    "review_r01/renders/int_p06_back_kitchen_walkin.png",
+    "review_r01/renders/int_p07_counter_pastry_close.png"
+  ],
+  "findings": [
+    {
+      "id": "TECH-1",
+      "severity": "blocker",
+      "area": "Geometry Hygiene — SAT Coplanar Overlaps (51 diff-mat / 60 same-mat at <= 5.0 mm)",
+      "description": "Independent shared-basis center-relative Sutherland-Hodgman SAT audit detected 51 diff-material and 60 same-material coplanar overlaps at <= 5.0 mm (51 / 62 at <= 6.0 mm), which the builder's script missed because it skipped m1 == m2 and buckets with len(faces) > 1500. Key overlap clusters: (1) MCD_Concrete vs MCD_Mulch (0.0 mm, 0.21 m2 at Z=0.16 on NW drive-thru island curb/mulch top); (2) MCD_WhiteSteel vs MCD_LEDWarm (4.0 mm on recessed downlight lenses at Z=3.43); (3) MCD_WalkPad vs MCD_DarkSteel (0.0 mm, 0.15 m2 at Z=3.76 under roof RTUs); (4) MCD_Stainless vs MCD_WhiteSteel (1.0 mm at Z=3.45 kitchen hood top); (5) MCD_StoneBuff vs MCD_SilverMetal (1.0 mm on SE bay piers); (6) MCD_IntWall vs MCD_KitchenWall (0.0 mm at Z=3.45); and same-material clusters on MCD_WarmOak chair seats (Z=0.57), MCD_BrickEspresso parapet top (Z=4.62), MCD_IntWall tops (Z=3.45), and MCD_WhiteSteel gantry (Z=3.25).",
+      "remediation": "Eliminate all diff-material and same-material coplanar overlaps down to 0 / 0 at <= 6.0 mm: inset NW mulch bed >= 15 mm below/inside concrete curb, separate recessed LED lens faces >= 8 mm from downlight trim rings, terminate roof walkway pads cleanly outside RTU curbs, offset hood/partition/parapet/chair/gantry overlapping faces cleanly, and remove the > 1500 bucket cap in verify_report."
+    },
+    {
+      "id": "EXT-1",
+      "severity": "major",
+      "area": "Exterior Yellow Calibration, Service Doors & NW Clearance Bar",
+      "description": "(1) Under neutral daylight (bg=0.16, AgX 0.0), MCD_Yellow (curved SE eyebrow arch, Golden Arches M logos, NE/SE window canopies, NW drive-thru canopies, yellow bollards & curb) renders noticeably pale pastel butter/peach-cream rather than rich saturated McDonald's Golden Yellow (sv_01, sv_03, real_ext_01). (2) Both exterior utility/service doors (NE north step-back in ext_03 and SW drive-thru wall in ext_05) are flat featureless gray rectangles lacking recessed door frames, thresholds, kickplates, or lever handles. (3) The NW drive-thru overhead clearance gantry hanging bar (ext_06, ext_p01) is blank with no '9\\'-0\" CLEARANCE' lettering.",
+      "remediation": "Deepen and saturate MCD_Yellow to authentic rich McDonald's Golden Yellow under neutral AgX daylight; articulate both NE & SW exterior service doors with recessed steel frames, thresholds, stainless kickplates, and lever hardware; add crisp packed '9\\'-0\" CLEARANCE' graphics to the NW gantry bar and smooth/ruffle the NW planter shrubs."
+    },
+    {
+      "id": "INT-1",
+      "severity": "blocker",
+      "area": "Dining Ceiling Step-Back Holes, Walk-In Cooler Floating Shelves & Unframed Restroom Doors",
+      "description": "(1) In int_p01_dining_ceiling_step.png and int_04_se_eyebrow_dining.png, BOTH SE perimeter exterior wall step-back interior corners (U~10.0, V~-1.6 and U~16.2, V~-0.1) have open black holes in the ACT ceiling grid opening directly into the dark parapet plenum above. (2) In int_p06_back_kitchen_walkin.png, all 6 stainless shelves inside the NW Walk-In Cooler/Freezer room float mid-air with ZERO vertical corner posts/legs or wall brackets and are completely empty. (3) In int_p02_drink_bar_close.png (right edge) and both restroom mirror reflections (int_p04_womens_restroom.png, int_07_ada_restroom_mens.png), the Men's and Women's restroom doors have no door frames/jambs, leaving a visible vertical light gap along the hinge side; back rooms (Office, Crew Break, Dry Storage, Walk-In Cooler) also lack door casings and baseboards.",
+      "remediation": "Extend the ACT ceiling polygon cleanly over every interior step-back corner to seal all ceiling holes 100% airtight; ground all NW Walk-In Cooler Metro shelving with 4 vertical stainless corner posts + stocked food crates/boxes + overhead evaporator unit; add 3-sided door frames/casings + lever hardware to both Restrooms, Manager's Office, and Crew Break Room plus continuous baseboards throughout back-of-house rooms."
+    },
+    {
+      "id": "INT-2",
+      "severity": "major",
+      "area": "Front Counter Pastry Case, Back-of-House Props & Dining TV/Drink Bar Polish",
+      "description": "(1) In int_p07_counter_pastry_close.png and int_01, the McCafe pastry display case is made of frosted opaque gray material that hides the pastries like a foggy solid block instead of clear glossy acrylic/glass showcasing tiered muffins/pies (real_int_01). (2) In int_p05_crew_break_room.png and int_08_office_and_crew.png, the 4 crew lockers are completely featureless smooth gray blocks, the microwave is a blank white cube on a blank brown cube, and the Manager's filing cabinet, drop safe, and crew whiteboard are plain solid cubes/slabs with zero drawer pulls, safe dial, frame, or printed schedule. (3) In int_02/int_03, the hanging TV displays an abstract beige circle placeholder graphic; in int_06_kitchen_drivethru.png, the kitchen HLZ KVS monitor reuses the customer 'PICK UP HERE' texture and the 3-compartment dish sink is a solid stainless box without recessed basins/pre-rinse sprayer; in int_p02, the yellow WET FLOOR cone is a blank prism and the 3 soda dispensers have blank red panels without drip grates/cup stacks.",
+      "remediation": "Switch the McCafe pastry case enclosure to ultra-clear low-roughness glass/acrylic with visible interior shelves & baked goods; detail the Crew Break Room lockers (door seams, louvers, handles), microwave (dark glass door, keypad, handle), and Manager's Office (drawer fronts/pulls on filing cabinet, dial on drop safe, aluminum-framed schedule whiteboard); upgrade the dining TV graphic, give the kitchen HLZ monitor a kitchen-order KVS screen + recessed 3-compartment dish sink w/ gooseneck pre-rinse sprayer, and add caution graphics to the WET FLOOR cone + drip grates/cup organizers at the drink bar."
+    }
+  ],
+  "uncertainties": [],
+  "gates": {
+    "reopened_asset_verified": true,
+    "sha256_verified": true,
+    "scene_collection_root_contract": true,
+    "footprint_bounds_verified": true,
+    "zero_stray_or_camera_objects": true,
+    "zero_bad_visible_lights": true,
+    "portable_pbr_and_packed_textures": true,
+    "zero_sat_coplanar_overlaps_6mm": false,
+    "zero_blocked_exterior_glazing": true,
+    "exterior_10_of_10": false,
+    "interior_10_of_10": false
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

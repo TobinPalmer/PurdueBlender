@@ -1,0 +1,122 @@
+{
+  "building_id": "massing_islamic_societyof_greater_lafayette_0130012",
+  "rank": "R87",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_islamic_societyof_greater_lafayette_0130012.blend",
+  "collection_name": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+  "asset_sha256": "deedef827921e73c4d02bfa65a3c7c5b86d5d096ce21a78b732dea240ddef8bc",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 771,
+    "bldg_abbr": "SOMSA",
+    "address": "1022 First Street (NE corner of N Russell St & First St), West Lafayette, IN 47906",
+    "gis_bbox_world_xy_m": [
+      [
+        -441.816,
+        -419.202
+      ],
+      [
+        -225.008,
+        -203.251
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -430.509,
+      -214.13
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -430.513,
+      -214.223
+    ],
+    "gis_area_m2": 463.3,
+    "gis_dominant_heading_deg": -1.608
+  },
+  "master_placement_check": {
+    "placement_empty": null,
+    "in_scene_tree": true,
+    "library_filepath": "//modular\\buildings\\massing_islamic_societyof_greater_lafayette_0130012.blend",
+    "collection_name": "Asset_massing_islamic_societyof_greater_lafayette_0130012",
+    "visible_in_master": true
+  },
+  "before_world_xy_centroid_m": [
+    -430.51,
+    -214.13
+  ],
+  "after_world_xy_centroid_m": [
+    -430.51,
+    -214.13
+  ],
+  "before_world_bounds_m": [
+    [
+      -444.994,
+      -418.669
+    ],
+    [
+      -227.322,
+      -202.609
+    ],
+    [
+      0.0,
+      9.65
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -444.994,
+      -418.669
+    ],
+    [
+      -227.322,
+      -202.609
+    ],
+    [
+      0.0,
+      9.65
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -441.82,
+      -419.2
+    ],
+    [
+      -225.01,
+      -203.25
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 0.001,
+  "structural_wall_vs_gis_center_err_m": 0.001,
+  "model_heading_deg": -1.61,
+  "rotation_err_deg": 0.05,
+  "z_min_m": 0.0,
+  "z_max_m": 9.65,
+  "ground_elevation_notes": "All buff-tan masonry plinths, brick walls, concrete entry stoops, and SW corner domed gazebo sit cleanly at Z=0.0000m (zero below-zero meshes, zero floating).",
+  "neighbor_road_clearance": {
+    "overlap_clear": false,
+    "min_road_clearance_m": 4.18,
+    "nearest_road": "First St S (4.18m clear), N Russell St W (>6m clear), east alley (>6m clear)",
+    "nearest_neighbors": [
+      {
+        "id": "massing_house_1089328580_bcd08c0",
+        "min_dist_m": 0.0,
+        "overlap": true,
+        "note": "ACTION FOR @integrator: Un-superseded legacy OSM massing cube (4.23 m2) of ISGLs own SW corner domed gazebo; recommend hiding/excluding Asset_massing_house_1089328580_bcd08c0 in master"
+      },
+      {
+        "id": "massing_house_1035795838_d0eb5ac",
+        "min_dist_m": 12.68,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_no_fix_needed_master_duplicate_flagged",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_islamic_societyof_greater_lafayette_0130012/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_islamic_societyof_greater_lafayette_0130012/ground_elevation_check.png"
+  },
+  "notes": "LOCATION PROXY RESOLVED: Confirmed true real-world site at 1022 First St (NE corner of N Russell St & First St), matching Purdue GIS BuildingShapesZip4 FID 771 (BLDG_ABBR=SOMSA, legacy label Muslim Student Association) and Esri aerial with 0.04m mean vertex distance (max 0.05m). SW projection to (-444.99,-227.32) is the iconic real-world SW corner green-domed gazebo visible on aerial. Flagged legacy OSM gazebo box massing_house_1089328580_bcd08c0 for @integrator to hide/exclude."
+}

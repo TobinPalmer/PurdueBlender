@@ -1,0 +1,172 @@
+{
+  "building_id": "massing_hi_vine_dbdf0c5",
+  "rank": 125,
+  "official_code": "HIVINE",
+  "official_name": "Hi Vine (Hi ViNE Apartments & Retail)",
+  "address": "302 Vine Street, West Lafayette, IN 47906",
+  "kind": "massing",
+  "coord_mode": "world",
+  "excluded_from_master": false,
+  "inspector": "align-2",
+  "asset_file": "modular/buildings/massing_hi_vine_dbdf0c5.blend",
+  "collection": "Asset_massing_hi_vine_dbdf0c5",
+  "asset_sha256": "84ff6042b52524340f9bfab37d6c704c9f7f0be49db07e453119cc23b3b0949b",
+  "gis_source": {
+    "primary_provider": "OpenStreetMap Way 860826644 (302 Vine St, private mixed-use building absent from Purdue-owned GIS) + Esri World Imagery z=19",
+    "live_feature_ids": [],
+    "legacy_feature_ids": [
+      "OSM Way 860826644"
+    ],
+    "research_dossier": "research/second_pass/buildings/massing_hi_vine_dbdf0c5/README.md"
+  },
+  "location_proxy_resolution": "Resolved: verified genuine Hi Vine site at 302 Vine St (NE corner Vine & North St, OSM Way 860826644 + Esri z=19 aerial; Z=2.5m wall center err 0.239m, rot_err -0.151 deg, L-shaped 5F tower + NE 2-level parking deck lock onto aerial).",
+  "master_placement_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "manifest_origin_xy_m": null,
+  "before": {
+    "all_mesh_bbox_world_m": [
+      [
+        481.4929,
+        525.165
+      ],
+      [
+        -172.14,
+        -89.68
+      ],
+      [
+        0.0,
+        19.7
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        481.8,
+        525.165
+      ],
+      [
+        -171.3,
+        -89.7
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      503.4825,
+      -130.5
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        482.2161,
+        525.1133
+      ],
+      [
+        -171.3125,
+        -89.9979
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      503.6647,
+      -130.6552
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      501.4929,
+      -133.6048
+    ],
+    "gis_primary_area_m2": 2847.22,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.4161,
+      "dx_max": 0.0517,
+      "dy_min": 0.0125,
+      "dy_max": 0.2979
+    },
+    "wall_vs_gis_ref_center_err_m": 0.2393,
+    "all_mesh_vs_gis_center_err_m": 0.4215,
+    "primary_ground_truth_xy_err_m": 0.2393
+  },
+  "after": {
+    "all_mesh_bbox_world_m": [
+      [
+        481.4929,
+        525.165
+      ],
+      [
+        -172.14,
+        -89.68
+      ],
+      [
+        0.0,
+        19.7
+      ]
+    ],
+    "structural_wall_slice_bbox_world_m": [
+      [
+        481.8,
+        525.165
+      ],
+      [
+        -171.3,
+        -89.7
+      ]
+    ],
+    "structural_wall_slice_center_xy_m": [
+      503.4825,
+      -130.5
+    ],
+    "gis_ref_bbox_world_m": [
+      [
+        482.2161,
+        525.1133
+      ],
+      [
+        -171.3125,
+        -89.9979
+      ]
+    ],
+    "gis_ref_bbox_center_xy_m": [
+      503.6647,
+      -130.6552
+    ],
+    "gis_primary_polygon_centroid_xy_m": [
+      501.4929,
+      -133.6048
+    ],
+    "gis_primary_area_m2": 2847.22,
+    "wall_vs_gis_ref_delta_m": {
+      "dx_min": -0.4161,
+      "dx_max": 0.0517,
+      "dy_min": 0.0125,
+      "dy_max": 0.2979
+    },
+    "wall_vs_gis_ref_center_err_m": 0.2393,
+    "all_mesh_vs_gis_center_err_m": 0.4215,
+    "primary_ground_truth_xy_err_m": 0.2393
+  },
+  "rotation_err_deg": -0.151,
+  "z_min_m": 0.0,
+  "z_max_m": 19.7,
+  "z_structural_wall_base_m": 0.0,
+  "z_grounding_notes": "All 245 objects sit cleanly at or above Z=0.000 m (Z_min=0.0000 m, Z_max=19.7000 m). Zero floating, zero sinking. Terrain Z=0.000 m.",
+  "neighbor_road_clearance": {
+    "roads": {
+      "overlaps": 0,
+      "min_road_dist_ground_m": 3.695,
+      "min_road_dist_upper_m": 4.789,
+      "notes": "Zero road overlaps (confirmed both in standalone check >=3.70m and master_snapshot.json min_road_distance_m=1.653m, 0.0 m2 overlap). Clears Vine St (west), Wiggins/Fowler (north), and North St (south)."
+    },
+    "neighbors": {
+      "overlaps": 0,
+      "notes": "Zero overlaps with neighbors (0 building_overlaps and 0 nearest_buildings_within_5m in master_snapshot.json)."
+    },
+    "overlap_clear": true
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_update_required": false,
+  "extra_note": null,
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/massing_hi_vine_dbdf0c5/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_hi_vine_dbdf0c5/ground_elevation_check.png"
+  },
+  "status": "aligned_no_fix_needed"
+}

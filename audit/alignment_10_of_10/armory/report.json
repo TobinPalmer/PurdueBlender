@@ -1,0 +1,131 @@
+{
+  "building_id": "armory",
+  "rank": 17,
+  "name": "Armory",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/armory.blend",
+  "collection_name": "Asset_armory",
+  "asset_sha256": "eab5f5e2bb66b349f2036042a278af8e4f63213aff472d96a21cd59f5f820e9e",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 587,
+    "bldg_abbr": "AR",
+    "building_name": "Armory",
+    "address": "812 3rd Street",
+    "gis_bbox_world_xy_m": [
+      [
+        -244.0101,
+        -193.1342
+      ],
+      [
+        24.3526,
+        112.9649
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -218.5721,
+      68.6588
+    ],
+    "gis_heading_deg": 0.31
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": "Placement_armory",
+    "library_filepath": "//modular\\buildings\\armory.blend",
+    "location_m": [
+      -208.774994,
+      68.349998,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -218.5721,
+    68.6889
+  ],
+  "after_world_xy_centroid_m": [
+    -218.5721,
+    68.6889
+  ],
+  "before_world_bounds_m": [
+    [
+      -245.4601,
+      -192.7762
+    ],
+    [
+      23.4627,
+      113.11
+    ],
+    [
+      0.0,
+      18.74
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -245.4601,
+      -192.7762
+    ],
+    [
+      23.4627,
+      113.11
+    ],
+    [
+      0.0,
+      18.74
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -244.0101,
+      -193.1342
+    ],
+    [
+      24.3827,
+      112.995
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.03,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": -0.31,
+  "z_min_m": 0.0,
+  "z_max_m": 18.74,
+  "ground_elevation_notes": "All 4 exterior and interior meshes rest flush on Z = 0.000 m (332 exterior base vertices at Z=0.00m); limestone water-table plinth meets grade cleanly with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 8.43,
+    "min_curb_dist_m": 1.61,
+    "min_bike_lane_dist_m": 8.39,
+    "third_street_promenade_dist_m": 1.89,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_chaney_hale_hall_of_science_chas_6bb9ef7": 10.41,
+      "lawson_hall": 19.2
+    },
+    "neighbor_overlap": false,
+    "notes": "Clean separation from Third Street Promenade (N), University St (W), Lawson Hall (19.20m W), and Chaney-Hale Hall (10.41m NE). West exterior side-entry concrete stair projects 1.45m west of X0 and South Headhouse entrance portal projects 0.92m south of Y0, both clear of roads/curbs."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": [
+    -208.774994,
+    68.349998
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/armory/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/armory/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/armory/ground_elevation_check.png"
+  },
+  "notes": "Structural Headhouse + Drill Hall brick walls match live Purdue GIS FID 587 (AR, 812 3rd Street) within 0.030m center offset and -0.31 deg heading; verified against Esri World Imagery aerial and live Placement_armory=(-208.775, 68.350, 0.0) in purdue_campus_master.blend. No geometry or manifest changes required."
+}

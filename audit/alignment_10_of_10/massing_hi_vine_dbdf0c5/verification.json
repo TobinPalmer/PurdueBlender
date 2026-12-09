@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_hi_vine_dbdf0c5",
+  "rank": 125,
+  "verifier": "verifier-1",
+  "asset_sha256": "84ff6042b52524340f9bfab37d6c704c9f7f0be49db07e453119cc23b3b0949b",
+  "passed": true,
+  "xy_error_m": 0.063,
+  "rotation_err_deg": -0.151,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (Hi ViNE, 302 Vine St \u2014 private mixed-use absent from Purdue GIS): live OSM Way 860826644 & Esri aerial confirm exact site (Z=5m err 0.063m, Z=2m 0.239m, 96.7% <=0.30m, rot -0.15 deg), clean Z_min=0.000m flush, roads >=3.69m & neighbors clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_hi_vine_dbdf0c5",
+    "mesh_object_count": 15,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "osm_way_verified": 860826644,
+    "evaluated_world_bounds_m": [
+      [
+        481.4929,
+        525.165
+      ],
+      [
+        -172.14,
+        -89.68
+      ],
+      [
+        0.0,
+        19.7
+      ]
+    ],
+    "slice_pts_within_030m_osm_pct": 96.7,
+    "road_clearance_min_m": 3.69,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; 5F L-tower and NE parking deck lock onto OSM/aerial and ground cleanly at Z=0.0."
+  }
+}

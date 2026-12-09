@@ -1,0 +1,38 @@
+{
+  "building_id": "massing_fuse_39cf4b5",
+  "rank": 121,
+  "verifier": "verifier-1",
+  "asset_sha256": "f6e1baba231c5523486450fccb26776b88bc94a159892a1a2aeb32b0654a389e",
+  "passed": true,
+  "xy_error_m": 0.097,
+  "rotation_err_deg": -0.014,
+  "z_min_m": -6.52,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved & master exclusion confirmed (FUSE, 720 Northwestern Ave \u2014 private residential excluded from master per scope): standalone .blend matches live OSM Way 256639574 & Esri aerial (Z=5m err 0.097m, 96.5% <=0.30m, rot -0.01 deg), 1F storefronts flush Z=0.000m (intentional 2-level underground parking garage to Z=-6.52m), roads >=3.40m clear; confirmed cleanly absent/excluded in purdue_campus_master.blend.",
+  "findings": {
+    "collection_verified": "Asset_massing_fuse_39cf4b5",
+    "mesh_object_count": 6,
+    "excluded_from_master_verified": true,
+    "coord_mode": "world",
+    "osm_way_verified": 256639574,
+    "evaluated_world_bounds_m": [
+      [
+        -109.2951,
+        -22.1376
+      ],
+      [
+        558.9332,
+        644.2787
+      ],
+      [
+        -6.52,
+        24.65
+      ]
+    ],
+    "slice_pts_within_030m_osm_pct": 96.5,
+    "road_clearance_min_m": 3.4,
+    "subgrade_note": "Intentional 2-level underground parking garage B1/B2 to Z=-6.52m; 1F retail storefronts sit flush at Z=0.000m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; standalone apartment block aligns tightly to OSM/aerial and grounds cleanly at Z=0.0."
+  }
+}

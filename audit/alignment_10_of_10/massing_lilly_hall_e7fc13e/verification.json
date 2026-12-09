@@ -1,0 +1,40 @@
+{
+  "building_id": "massing_lilly_hall_e7fc13e",
+  "rank": 59,
+  "verifier": "verifier-2",
+  "asset_sha256": "d0b09502f94852a18c6d9e84f4b856a4815159a9ba86c00ce73ffa212fe774ba",
+  "passed": true,
+  "xy_error_m": 0.096,
+  "rotation_err_deg": 0.0,
+  "z_min_m": -0.25,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 278 (LILY, 915 Mitch Daniels Blvd) & Esri z18 aerial; brick wall center err 0.096m (p90 0.079m), rot 0.00 deg, walls flush Z=0.00m (intentional -0.25m subgrade skirt on LILY_Ext_Stairs_Ramp_Mech), roads >=3.03m curb / 3.21m asphalt, LSPS connector & neighbors clear. Linked in master; no fix needed.",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_lilly_hall_e7fc13e",
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_lilly_hall_e7fc13e.blend",
+      "master_eval_world_bounds_x": [-458.9187, -319.0673],
+      "master_eval_world_bounds_y": [-518.0823, -402.6237],
+      "master_eval_world_bounds_z": [-0.25, 20.35]
+    },
+    "independent_gis_check": {
+      "fid": 278,
+      "bldg_abbr": "LILY",
+      "address": "915 Mitch Daniels Blvd",
+      "gis_bbox_x": [-458.888, -320.9999],
+      "gis_bbox_y": [-518.1866, -408.0195],
+      "gis_bbox_center": [-389.944, -463.103],
+      "structural_wall_obj": "LILY_Ext_Brick",
+      "structural_wall_err_m": 0.0958,
+      "wall_slice_p90_dist_to_gis_m": 0.079,
+      "gis_heading_deg": -0.596,
+      "model_heading_deg": -0.596
+    },
+    "ground_elevation_check": "LILY_Ext_Brick and LILY_Ext_Limestone rest flush at Z=0.000m; only LILY_Ext_Stairs_Ramp_Mech extends to Z=-0.25m as an intentional subgrade skirt. ground_elevation_check.png confirms clean Z=0.0 contact at North main steps and SW loading dock.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: asphalt >=3.21m, curb >=3.03m; LSPS connector cleanly separated (0.12m), Smith Hall 11.14m."
+  }
+}

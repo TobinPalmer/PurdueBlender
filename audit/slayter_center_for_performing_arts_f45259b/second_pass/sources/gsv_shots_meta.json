@@ -1,0 +1,79 @@
+[
+  {
+    "name": "sv_01_south_stadium_center",
+    "pano": "qHcMz010zeGi9LX2c8L51Q",
+    "lat": 40.4315131,
+    "lon": -86.9225379,
+    "date": "2019-08",
+    "pano_yaw": 271.27,
+    "heading": 352.37,
+    "fov": 75,
+    "pitch": 14
+  },
+  {
+    "name": "sv_02_se_stadium_entry",
+    "pano": "Ybo9jAw3vlfY36gWxQZVxg",
+    "lat": 40.4315078,
+    "lon": -86.9222967,
+    "date": "2019-08",
+    "pano_yaw": 270.93,
+    "heading": 328.43,
+    "fov": 75,
+    "pitch": 12
+  },
+  {
+    "name": "sv_03_sw_stadium",
+    "pano": "grBch6kxVKusO4wk1yqMTA",
+    "lat": 40.4315199,
+    "lon": -86.9228942,
+    "date": "2019-08",
+    "pano_yaw": 270.86,
+    "heading": 30.95,
+    "fov": 75,
+    "pitch": 12
+  },
+  {
+    "name": "sv_04_se_stadium_far",
+    "pano": "kv29RZT3a6H-OUSdcTdXSg",
+    "lat": 40.4314979,
+    "lon": -86.9218009,
+    "date": "2019-08",
+    "pano_yaw": 272.25,
+    "heading": 302.57,
+    "fov": 62,
+    "pitch": 10
+  },
+  {
+    "name": "sv_05_sw_stadium_far",
+    "pano": "xO5T3CUfsIyox-56GvF2YA",
+    "lat": 40.4315273,
+    "lon": -86.9233703,
+    "date": "2019-08",
+    "pano_yaw": 271.26,
+    "heading": 58.24,
+    "fov": 62,
+    "pitch": 10
+  },
+  {
+    "name": "sv_06_east_jischke",
+    "pano": "Uu1mdasvVbiJoZqMN7yCcw",
+    "lat": 40.4319348,
+    "lon": -86.9215495,
+    "date": "2023-07",
+    "pano_yaw": 0.2,
+    "heading": 266.79,
+    "fov": 58,
+    "pitch": 8
+  },
+  {
+    "name": "sv_07_ne_jischke",
+    "pano": "CrEJNUjHaCTT2WnwiBOfmQ",
+    "lat": 40.4324819,
+    "lon": -86.9215347,
+    "date": "2023-07",
+    "pano_yaw": 1.61,
+    "heading": 234.04,
+    "fov": 58,
+    "pitch": 6
+  }
+]

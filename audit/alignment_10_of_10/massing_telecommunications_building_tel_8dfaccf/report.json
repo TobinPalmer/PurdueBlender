@@ -1,0 +1,115 @@
+{
+  "building_id": "massing_telecommunications_building_tel_8dfaccf",
+  "rank": 63,
+  "name": "Telecommunications Building (TEL)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_telecommunications_building_tel_8dfaccf.blend",
+  "collection_name": "Asset_massing_telecommunications_building_tel_8dfaccf",
+  "asset_sha256": "cada651daa39afebb30fa99b0472d5cbf8d4da39f0e1d24d60c50f4689fafbc8",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 473,
+    "bldg_abbr": "TEL",
+    "building_name": "Telecommunications Building",
+    "address": "191 N University Street",
+    "gis_bbox_world_xy_m": [
+      [
+        -297.1721,
+        -263.7154
+      ],
+      [
+        -163.4501,
+        -143.3137
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -280.4437,
+      -153.3819
+    ],
+    "gis_heading_deg": 0.3
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_telecommunications_building_tel_8dfaccf.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -280.4495,
+    -153.382
+  ],
+  "after_world_xy_centroid_m": [
+    -280.4495,
+    -153.382
+  ],
+  "before_world_bounds_m": [
+    [
+      -297.4518,
+      -263.6867
+    ],
+    [
+      -163.4898,
+      -143.2737
+    ],
+    [
+      0.0,
+      10.74
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -297.4518,
+      -263.6867
+    ],
+    [
+      -163.4898,
+      -143.2737
+    ],
+    [
+      0.0,
+      10.74
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -297.172,
+      -263.727
+    ],
+    [
+      -163.45,
+      -143.314
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.006,
+  "model_heading_deg": 0.1,
+  "rotation_err_deg": -0.201,
+  "z_min_m": 0.0,
+  "z_max_m": 10.74,
+  "ground_elevation_notes": "All 8 exterior and interior meshes rest flush on Z = 0.000 m (216 exterior base vertices at Z=0.00m); curved glass stair tower, diamond-brick base, and service entrances meet grade cleanly with zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 2.74,
+    "min_curb_dist_m": 2.56,
+    "min_bike_lane_dist_m": 12.53,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "massing_zeta_tau_alpha_af8a443": 9.22,
+      "massing_university_street_parking_garage_pgu_be81bec": 20.59,
+      "beering_hall": 24.88
+    },
+    "neighbor_overlap": false,
+    "notes": "Clean clearance to University St (E) and west service drive (>=2.56m curb / 2.74m asphalt) and all neighboring buildings (>=9.22m)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_telecommunications_building_tel_8dfaccf/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_telecommunications_building_tel_8dfaccf/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_telecommunications_building_tel_8dfaccf/ground_elevation_check.png"
+  },
+  "notes": "TEL_Exterior_Shell matches live Purdue GIS FID 473 (TEL, 191 N University St, 29-vertex curved-corner polygon) within 0.006m center offset and -0.201 deg heading; verified on Esri z19 aerial and live master link. No geometry changes required."
+}

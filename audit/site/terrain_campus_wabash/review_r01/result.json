@@ -1,0 +1,57 @@
+{
+  "module_id": "terrain_campus_wabash",
+  "revision": "r01",
+  "asset_path": "modular/site/terrain/campus_terrain.blend",
+  "asset_sha256": "3acda3cd0f32cebb11207fa5e787ec1897e35b5c86a6a4a76e04b06333f0e967",
+  "builder_script_sha256": "c82a7aee5a3ea81b1c9d23227ee286250feb0b6f4af23d417d2f01d05274e154",
+  "reviewer": "reviewer-0",
+  "reviewed_at": "2026-12-08T16:56:00Z",
+  "score": 9.8,
+  "max_score": 10.0,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Exact OSM Wabash River multipolygon (rel 1603405) and exact OSM bridge alignments for John T. Myers Pedestrian Bridge, Columbia WB & South EB State St Bridges, and Harrison St / US-231 Bridge. Strict Z = -0.020 m building-pad lock verified across all 836 active buildings via verify_site_module.py (0 violations) and visually confirmed with WALC, Bell Tower, ME, and Slayter Center sitting flush with zero floating or clipping."
+    },
+    "terrain_relief_and_bridge_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Smooth, artifact-free Slayter Hill amphitheater (+11.5 m NW rise), realistic State Street Hill descent east of Chauncey into the Wabash Valley (-17.5 m river water surface), and 4 well-proportioned bridges with cutwater piers, abutments, brick pedestrian deck, lane markings, Jersey parapets, and railings. Minor -0.1 for simplified far-east Lafayette floodplain beyond the river."
+    },
+    "subgrade_turf_and_riparian_calibration": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Lush Midwest turf subgrade, damp soil transitions, dual-bank 3D riprap stone revetment, and reflective muddy-olive-teal Wabash River surface all strictly linked from Wave 0 campus_materials_library.blend."
+    },
+    "bridge_fixtures_and_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "John T. Myers gateway steel arch portals, observation overlooks, herringbone brick center promenade, pedestrian lamps, and highway bridge light standards read cleanly and accurately."
+    },
+    "material_calibration_seamless_boundaries_and_performance": {
+      "score": 0.9,
+      "max_score": 1.0,
+      "notes": "Single clean collection Terrain_Campus_Wabash, 7 meshes, 97,288 faces (well under 350k terrain cap), 0 duplicated local materials (13/13 linked from campus_materials_library.blend), 7/7 verify_site_module.py gates PASS with 0 errors and 0 warnings. Minor -0.1 advisory note: Windows Blender saved relative library path with backslashes ('//..\\libraries\\campus_materials_library.blend'); forward slashes ('//../') are preferred for macOS/Linux portability."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "All 8 Cycles OPTIX verification renders (top-down ortho, Slayter Hill oblique, Wabash Valley overview, 3 bridge close-ups, and 2 live building-pad contact checks) hold up crisply with realistic reflections, lighting, and grounded contact."
+    }
+  },
+  "findings": [
+    "Passed Wave 1 threshold (>=9.5/10) at 9.8/10 with all 7 automated QA gates PASS.",
+    "Advisory note (non-blocking): Windows Blender serialized the relative library link with backslashes ('//..\\libraries\\campus_materials_library.blend'); future re-saves should normalize to forward slashes ('//../') for cross-OS portability."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "zero_building_clipping_and_pad_lock": true,
+    "zero_duplicated_local_materials": true,
+    "portable_relative_links": true,
+    "face_budget_compliant": true
+  },
+  "accepted": true
+}

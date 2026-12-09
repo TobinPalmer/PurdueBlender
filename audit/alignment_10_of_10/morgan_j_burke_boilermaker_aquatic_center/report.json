@@ -1,0 +1,145 @@
+{
+  "building_id": "morgan_j_burke_boilermaker_aquatic_center",
+  "rank": "R160",
+  "kind": "detailed",
+  "coordinate_frame": "local",
+  "asset_file": "modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend",
+  "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center",
+  "asset_sha256": "132a6905de49bff4df2a17c51d3aec45be8e50cc5cb5d47c904f68f875b00ab5",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4 / official_purdue_buildings_wgs84.json)",
+    "fid": 896,
+    "bldg_abbr": "AQUA",
+    "address": "1226 3rd Street, West Lafayette, IN 47907",
+    "gis_bbox_world_xy_m": [
+      [
+        -838.78,
+        -778.585
+      ],
+      [
+        29.085,
+        131.589
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -808.683,
+      80.337
+    ],
+    "gis_polygon_centroid_xy_m": [
+      -811.24,
+      78.892
+    ],
+    "gis_area_m2": 5254.9,
+    "gis_dominant_heading_deg": 0.45
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "master_link_kind": "detailed_instance",
+    "placement_marker": {
+      "name": "Placement_morgan_j_burke_boilermaker_aquatic_center",
+      "location_m": [
+        -808.683,
+        80.337,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "library_filepath": "//modular\\buildings\\morgan_j_burke_boilermaker_aquatic_center.blend",
+    "collection_name": "Asset_morgan_j_burke_boilermaker_aquatic_center"
+  },
+  "before_world_xy_centroid_m": [
+    -809.133,
+    90.385
+  ],
+  "after_world_xy_centroid_m": [
+    -809.099,
+    80.41
+  ],
+  "before_world_bounds_m": [
+    [
+      -868.683,
+      -748.683
+    ],
+    [
+      28.782,
+      172.737
+    ],
+    [
+      -5.0016,
+      12.39
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -839.968,
+      -778.229
+    ],
+    [
+      28.782,
+      132.037
+    ],
+    [
+      -5.0016,
+      12.39
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -839.968,
+      -778.229
+    ],
+    [
+      28.782,
+      132.037
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_before_m": 10.058,
+  "structural_wall_vs_gis_center_err_m": 0.422,
+  "model_heading_deg": 0.0,
+  "rotation_err_deg": 0.45,
+  "z_min_m": -5.0016,
+  "z_max_m": 12.39,
+  "ground_elevation_notes": "All exterior brick walls, concrete water-table plinth, and entry doors sit dead-flush at Z=0.00m. Evaluated Z_min=-5.0016m is strictly the authentic interior 17-ft Olympic diving well (AQUA R1 | dive pool basin 17ft deep) and competition pool basin (-2.02m).",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "min_road_clearance_m": 0.2,
+    "nearest_road": "SE service drive (0.20m clear, 0 overlaps!); northern 3rd St roundabout now >12m clear after removing off-site schematic context props",
+    "nearest_neighbors": [
+      {
+        "id": "massing_france_a_c_rdova_recreational_sports_center_ae69df0",
+        "min_dist_m": 0.0,
+        "overlap": false,
+        "note": "Physically connected to CoRec along real shared east corridor seam (eliminated 3,378 m2 false overlap from off-site context trees/roadway!)"
+      },
+      {
+        "id": "massing_purdue_fire_department_520430b",
+        "min_dist_m": 19.93,
+        "overlap": false
+      }
+    ]
+  },
+  "fixes_applied": [
+    "Removed 21 off-site standalone-preview schematic/generic context props (AQUA R5 | nearby campus roadway context, north greenspace context, north sidewalk ribbon, pedestrian approach path, entry forecourt/planting beds, generic context tree 1 & 2, generic shrubs 1..6) from modular/buildings/morgan_j_burke_boilermaker_aquatic_center.blend that were extending 120m x 144m straight into CoRec (3,378 m2 overlap) and across the northern 3rd St roundabout (705 m2 road overlap).",
+    "Preserved all 1,069 architectural building meshes, collection Asset_morgan_j_burke_boilermaker_aquatic_center, 17-ft diving well, competition pool, and exact local frame; saved and fresh-reopen verified in Blender 5.3."
+  ],
+  "proposed_manifest_xy": [
+    -808.683,
+    80.337
+  ],
+  "manifest_xy_change_needed": false,
+  "status": "fixed_and_verified",
+  "evidence_files": {
+    "overlay_topdown": "audit/alignment_10_of_10/morgan_j_burke_boilermaker_aquatic_center/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/morgan_j_burke_boilermaker_aquatic_center/ground_elevation_check.png"
+  },
+  "notes": "Cleaned Boilermaker Aquatic Center matches Purdue GIS FID 896 (X=[-839.97,-778.23] vs GIS [-838.78,-778.59]; Y=[28.78,132.04] vs GIS [29.08,131.59]) and Esri aerial with 0 road overlaps and clean connection to CoRec along shared east corridor seam. Placement_morgan_j_burke_boilermaker_aquatic_center (-808.683, 80.337) verified; recommend @integrator refresh manifest.json bounds_world_m."
+}

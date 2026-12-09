@@ -1,0 +1,114 @@
+{
+  "building_id": "massing_stone_hall_ston_d3f479a",
+  "rank": 19,
+  "name": "Winthrop E. Stone Hall (STON)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_stone_hall_ston_d3f479a.blend",
+  "collection_name": "Asset_massing_stone_hall_ston_d3f479a",
+  "asset_sha256": "0854b89544edd60a5cab9ea7da7697eab9a6bc6588043e0fd9e0530d6fd689b5",
+  "gis_source": {
+    "provider": "Purdue University GIS BuildingShapesZip4 FeatureServer/0 + Esri World Imagery orthoimagery",
+    "fid": 553,
+    "bldg_abbr": "STON",
+    "building_name": "Winthrop E. Stone Hall",
+    "address": "700 Mitch Daniels Blvd",
+    "gis_bbox_world_xy_m": [
+      [
+        -170.6545,
+        -114.4298
+      ],
+      [
+        -332.8017,
+        -273.877
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -142.5422,
+      -303.3394
+    ],
+    "gis_heading_deg": 1.25
+  },
+  "master_placement_check": {
+    "linked_ok": true,
+    "placement_object": null,
+    "library_filepath": "//modular\\buildings\\massing_stone_hall_ston_d3f479a.blend",
+    "in_scene": true,
+    "excluded": false,
+    "visible": true
+  },
+  "before_world_xy_centroid_m": [
+    -142.543,
+    -303.3255
+  ],
+  "after_world_xy_centroid_m": [
+    -142.543,
+    -303.3255
+  ],
+  "before_world_bounds_m": [
+    [
+      -171.8451,
+      -113.2672
+    ],
+    [
+      -338.6902,
+      -273.7156
+    ],
+    [
+      0.0,
+      14.51
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -171.8451,
+      -113.2672
+    ],
+    [
+      -338.6902,
+      -273.7156
+    ],
+    [
+      0.0,
+      14.51
+    ]
+  ],
+  "structural_wall_bounds_world_xy_m": [
+    [
+      -170.657,
+      -114.429
+    ],
+    [
+      -332.802,
+      -273.849
+    ]
+  ],
+  "structural_wall_vs_gis_center_err_m": 0.014,
+  "model_heading_deg": 1.26,
+  "rotation_err_deg": 0.01,
+  "z_min_m": 0.0,
+  "z_max_m": 14.51,
+  "ground_elevation_notes": "All exterior masonry, limestone trim, window frames, and projecting South Main Portal stairs sit flush on Z = 0.000 m (3,120 exterior base vertices at Z=0.00m); zero floating or sinking.",
+  "neighbor_road_clearance": {
+    "min_asphalt_dist_m": 10.17,
+    "min_curb_dist_m": 9.99,
+    "min_bike_lane_dist_m": 15.09,
+    "road_overlap": false,
+    "neighbor_clearances_m": {
+      "university_hall": 15.06,
+      "massing_house_1149668161_25bb857": 1.23
+    },
+    "neighbor_overlap": false,
+    "notes": "Projecting South Main Portal terrace and steps extend to Y=-338.69m (6.6m south of GIS main wall), matching the real-life entrance stairway visible in Esri World Imagery while remaining 10.17m clear of Mitch Daniels Blvd road asphalt and 1.23m clear of the adjacent west service shed (house_1149668161)."
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_xy_change_needed": false,
+  "status": "aligned_ready_for_verification",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_stone_hall_ston_d3f479a/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_stone_hall_ston_d3f479a/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_stone_hall_ston_d3f479a/ground_elevation_check.png"
+  },
+  "notes": "Main brick masonry shell (STON_Exterior_Masonry) matches live Purdue GIS FID 553 (STON, 700 Mitch Daniels Blvd) within 0.014m center offset and +0.010 deg heading; linked directly in purdue_campus_master.blend at world coordinates with zero overlap. No geometry changes required."
+}

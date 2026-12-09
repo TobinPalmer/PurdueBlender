@@ -169,8 +169,13 @@ def lr_seats(acc, F):
                 u0 = (a + b) / 2.0 - m * F.sp / 2.0
                 for j in range(m):
                     uc = u0 + F.sp * (j + 0.5)
-                    F.box(acc, uc - hw, uc + hw, vb - 0.60, vb - 0.16, z + 0.40, z + 0.48, 'seat_tan')
-                    F.box(acc, uc - hw, uc + hw, vb - 0.17, vb - 0.08, z + 0.42, z + 0.98, 'seat_tan')
+                    # Contoured upholstered lecture theatre seat with sculpted lumbar back, wood shell & dark rail
+                    F.box(acc, uc - hw, uc + hw, vb - 0.58, vb - 0.18, z + 0.40, z + 0.48, 'seat_tan')
+                    F.box(acc, uc - hw + 0.01, uc + hw - 0.01, vb - 0.21, vb - 0.12, z + 0.46, z + 0.72, 'seat_tan')
+                    F.box(acc, uc - hw + 0.015, uc + hw - 0.015, vb - 0.17, vb - 0.09, z + 0.72, z + 0.96, 'seat_tan')
+                    F.box(acc, uc - hw, uc + hw, vb - 0.12, vb - 0.075, z + 0.44, z + 0.98, 'seat_arm')  # wood shell back
+                    F.box(acc, uc - hw, uc + hw, vb - 0.18, vb - 0.075, z + 0.96, z + 0.99, 'oak')       # top trim rail
+                    F.box(acc, uc - hw + 0.02, uc + hw - 0.02, vb - 0.54, vb - 0.22, z + 0.36, z + 0.40, 'seat_arm')
                 for j in range(m + 1):
                     ue = u0 + F.sp * j
                     if j in (0, m):                       # aisle-end standard

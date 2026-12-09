@@ -1,0 +1,503 @@
+{
+  "building_id": "mechanical_engineering",
+  "building_name": "Mechanical Engineering Building",
+  "rank": 2,
+  "revision": "r04",
+  "mode": "exterior_and_interior",
+  "asset_path": "modular/buildings/mechanical_engineering.blend",
+  "asset_sha256": "bd651d9006e5c55939c5a9f9fd7900458cea290ab17d12b271deafbfa9d9a608",
+  "asset_size_bytes": 3536785,
+  "asset_is_lfs_pointer": false,
+  "asset_collection": "Asset_mechanical_engineering",
+  "asset_scene": "Building_mechanical_engineering",
+  "asset_root": "AssetRoot_mechanical_engineering",
+  "reviewer": "rev-w1-a (independent visual review swarm)",
+  "reviewed_at": "2026-12-08T16:07:00Z",
+  "score": 8.05,
+  "exterior_score": 8.05,
+  "interior_score": 8.70,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.40,
+      "citations": [
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M11_old_portal.jpg",
+        "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg",
+        "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+        "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "1932 portal pavilion Floor 3 triple window is severely undersized and cramped: modeled as three narrow white vertical slots squeezed into less than half the pavilion bay width with thick cream mullions, whereas M01, M05, and ren22_p01 show three substantially wider dark-framed openings with slender carved limestone mullions and a full-width stone sill spanning nearly the width of the portal arch below.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+            "audit/mechanical_engineering/second_pass/r04/eye_north.png"
+          ]
+        },
+        {
+          "points": 0.20,
+          "reason": "Gatewood Wing Floor 2 and Floor 3 windows use heavy 2x3 six-pane historic-style grids rather than the sleek modern aluminum 3-column x 3-row mullion configuration (narrow side lights flanking a wide central pane with slender horizontal transoms) clearly documented in scholer_0727-35_gatewood_exterior.jpg and M02.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+            "audit/mechanical_engineering/second_pass/r04/eye_west.png",
+            "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "1932 NE end ground-floor basement/grade openings show translucent glass-block infill panels in M05 (match_M05_ne_corner_2015.jpg) but are modeled as clear dark-framed sash windows; additionally, Gatewood west/south, 1929 SE/SW, and 1932 SE elevations lack direct current ground photography and remain estimated per coverage_matrix.md.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+            "audit/mechanical_engineering/second_pass/coverage_matrix.md"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+            "audit/mechanical_engineering/second_pass/r04/northeast.png",
+            "audit/mechanical_engineering/second_pass/r04/eye_north.png"
+          ]
+        }
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 1.95,
+      "citations": [
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M11_old_portal.jpg",
+        "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+        "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/gallery_10.jpg",
+        "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/msktd_06.jpg",
+        "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "1932 portal carved limestone crest/tablet above the arch is incorrect in shape, size, and vertical placement: modeled as a small horizontal oval/pill floating high in a large brick field, whereas ren22_p01_portal_carving_closeup.jpg and M01 show a large chamfered octagonal/rectangular limestone relief tablet seated closely above the arch keystone.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "1932 portal arched fanlight lunette is shorter/squatter than in gallery_10.jpg and msktd_06.jpg, the carved foliate architrave and rosettes are rough geometric blocks, and the doorway opening lacks the stepped shouldered stone head profile seen in gallery_10.jpg.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/gallery_10.jpg",
+            "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/msktd_06.jpg",
+            "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M11_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "Gatewood portal arch keystone steps out as an overly abrupt blocky notch, the bronze lintel plaque ('Roger B. Gatewood Wing of Mechanical Engineering') and '2011' limestone date block lack lettering, and the wide glazed side vestibule opening visible behind the right pier in M02 is compressed into a narrow frosted slit.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+            "audit/mechanical_engineering/second_pass/r04/eye_west.png"
+          ]
+        }
+      ]
+    },
+    "proportions_wings_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.65,
+      "citations": [
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+        "audit/mechanical_engineering/second_pass/r04/roof.png",
+        "audit/mechanical_engineering/second_pass/r04/southeast.png",
+        "audit/mechanical_engineering/second_pass/r04/southwest.png",
+        "audit/mechanical_engineering/second_pass/r04/northeast.png",
+        "audit/mechanical_engineering/second_pass/r04/northwest.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.20,
+          "reason": "1929 wing roof form disagrees clearly with M13 aerial reference: M13 shows a full-width low-pitched/gabled dark reddish-brown roof spanning out to the brick side parapets, whereas r04 models only a narrow bright-red hipped strip down the centerline flanked by wide light-grey flat roof decks on both sides.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+            "audit/mechanical_engineering/second_pass/r04/roof.png",
+            "audit/mechanical_engineering/second_pass/r04/southeast.png"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "1932 flat roof crown/central stair penthouse junction and Gatewood SW mechanical penthouse are oversimplified relative to M13: M13 shows the charcoal membrane crown extending continuously rearward into a brick-clad penthouse volume and a complex brick-and-louver mechanical penthouse with multiple cooling/exhaust units on Gatewood SW, whereas r04 reduces these to plain light-grey/cream boxes and omits secondary rooftop mechanical curbs on 1942/Gatewood.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+            "audit/mechanical_engineering/second_pass/r04/roof.png",
+            "audit/mechanical_engineering/second_pass/r04/southeast.png"
+          ]
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.20,
+      "citations": [
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+        "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+        "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg",
+        "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+        "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Gatewood wing brick renders noticeably pale and washed-out salmon-terracotta on sunlit faces compared to the deeper, variegated warm reddish-brown brick with crisp dark mortar in M02 and scholer_0727-35_gatewood_exterior.jpg.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+            "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+            "audit/mechanical_engineering/second_pass/r04/eye_west.png",
+            "audit/mechanical_engineering/second_pass/r04/southwest.png"
+          ]
+        },
+        {
+          "points": 0.15,
+          "reason": "1932 roof eave gutter/cornice fascia reads as an overly bright pastel mint-green band rather than dark oxidized bronze/weathered copper (ren22_p01, M01); 1932 flat roof crown is medium-light grey instead of dark charcoal-black membrane (M13); and terracotta tile slopes are slightly brighter/flatter orange-red than M13.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+            "audit/mechanical_engineering/second_pass/r04/roof.png"
+          ]
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.85,
+      "citations": [
+        "audit/mechanical_engineering/second_pass/r04/contact_official.jpg",
+        "audit/mechanical_engineering/second_pass/r04/contact_matched.jpg",
+        "audit/mechanical_engineering/second_pass/coverage_matrix.md"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "Multiple rear and side elevations (Gatewood west/south, 1929 SE/SW, 1932 SE, courtyard light well) remain unverified by direct current ground photographs; the elevated duct/bridge between 1942 and 1929 is unconfirmed in detail against M13; and minor proportion drift appears at the 1932-to-Gatewood corner and portal ramp depth.",
+          "evidence": [
+            "audit/mechanical_engineering/second_pass/coverage_matrix.md",
+            "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg"
+          ],
+          "views": [
+            "audit/mechanical_engineering/second_pass/r04/southeast.png",
+            "audit/mechanical_engineering/second_pass/r04/southwest.png",
+            "audit/mechanical_engineering/second_pass/r04/eye_south.png",
+            "audit/mechanical_engineering/second_pass/r04/eye_east.png"
+          ]
+        }
+      ]
+    }
+  },
+  "interior": {
+    "score": 8.70,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.80,
+        "citations": [
+          "audit/mechanical_engineering/second_pass/r04/contact_cutaways.jpg",
+          "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg",
+          "audit/mechanical_engineering/second_pass/sources/plans_2022/ren22_p03_wing_heights_section.jpg",
+          "audit/mechanical_engineering/second_pass/change_log.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.20,
+            "reason": "Level transition/step at connector 1023 between the 1929 wing and 1932 bar/Gatewood is not modeled (doors shown closed); basement level is omitted per sp_render ground constraint; bar floor-2 slab fascia behind the portal flanking windows is ~0.60 m vs ~0.38-0.45 m in photos; and Gatewood floor-1 level retains minor section uncertainty vs I22.",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/change_log.md",
+              "audit/mechanical_engineering/second_pass/sources/plans_2022/ren22_p03_wing_heights_section.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/contact_cutaways.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I11_2025_p13_first.jpg"
+            ]
+          }
+        ]
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.70,
+        "citations": [
+          "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I10_2025_p12_ground.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I11_2025_p13_first.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I12_2025_p14_second.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I13_2025_p15_third.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I28_1929_f1_corridor.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.30,
+            "reason": "1932 bar rooms are snapped to exterior piers (~1.2-1.5 m offset from the 2025 plan room reads per change_log.md); 1929 F1 corridor pier/storefront proportions shift relative to I28; and unphotographed lab/shop/office rooms (1929 shop, 1942 wing, upper bar offices, Gatewood upper labs) use generic repeated blocky desks/cubes rather than differentiated equipment.",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/change_log.md",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I28_1929_f1_corridor.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I11_2025_p13_first.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I28_1929_f1_corridor.jpg",
+              "audit/mechanical_engineering/second_pass/r04/contact_interior.jpg",
+              "audit/mechanical_engineering/second_pass/r04/contact_cutaways.jpg"
+            ]
+          }
+        ]
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.60,
+        "citations": [
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I15_classroom.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I18_atrium_clock.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I25_clock.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I35_1929_g_corridor.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I38_history_wall.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I40_bar_f1_donor_wall.jpg"
+        ],
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "1932 portal switch-back stair (match_I27_portal_stair.jpg) renders as an enclosed, dim, narrow tunnel with dark opaque guard rails and a tiny arched fanlight peephole ahead, missing the open bright multi-level daylight stair landing and large clear exterior windows documented in I27.",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+              "audit/mechanical_engineering/second_pass/r04/contact_interior.jpg"
+            ]
+          },
+          {
+            "points": 0.15,
+            "reason": "Hollander Atrium right ground-floor wall (match_I18_atrium_clock.jpg) shows a bare black-outlined rectangle instead of the real wood-framed glazed storefront bays, display cases, and stepped ceiling soffit; classroom 1130 (match_I15_classroom.jpg) omits the dark-slate chalkboard below the projection screen, horizontal-banded acoustic wall panels, and linear pendant fixtures.",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I18_atrium_clock.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I15_classroom.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I18_atrium_clock.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I15_classroom.jpg"
+            ]
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.60,
+        "citations": [
+          "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg",
+          "audit/mechanical_engineering/second_pass/r04/contact_interior.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg",
+          "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg",
+          "audit/mechanical_engineering/second_pass/change_log.md"
+        ],
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "Interior lighting across Hollander Atrium, clock landing, portal stair, and 1929 pods is noticeably dim/muddy relative to bright reference photographs, and interior glass balustrades/partitions render excessively dark/opaque-black at oblique angles (match_I14, match_I27, match_I31).",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg"
+            ]
+          },
+          {
+            "points": 0.15,
+            "reason": "Six pre-existing behind-glass geometry hits persist per change_log.md (Gatewood skirtings behind door glass, Gatewood W F3 board/chairs, 1929 SE stair wall 0.06 m sliver); classroom/pod/shop furniture uses crude blocky slabs; and room 1057 leaves the exterior window wall beige rather than matching the green walls and omits the left whiteboard (match_I32).",
+            "evidence": [
+              "audit/mechanical_engineering/second_pass/change_log.md",
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg"
+            ],
+            "views": [
+              "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg",
+              "audit/mechanical_engineering/second_pass/r04/contact_interior.jpg"
+            ]
+          }
+        ]
+      }
+    },
+    "findings": [
+      "Portal stair (I27) is enclosed and dim instead of bright and open to exterior landing windows.",
+      "Hollander Atrium (I14/I18) and classroom 1130 (I15) lack wall storefront/display detailing, acoustic wall bands, and bright natural lighting; glass balustrades render overly dark.",
+      "Six behind-glass geometry hits remain in Gatewood and 1929 SE stair; connector 1023 level step is omitted; bar rooms are shifted ~1.2-1.5 m onto exterior piers."
+    ],
+    "uncertainties": [
+      "Basement level not modeled (documented ground-plane constraint).",
+      "Room uses, lab equipment, and furniture in unphotographed rooms (1929 machine shop, 1942 wing, upper bar offices, Gatewood upper labs) remain labelled estimates.",
+      "Gatewood floor-1 level vs I22 section and exact 1929 H-column framing remain unverified."
+    ]
+  },
+  "evidence": [
+    "audit/mechanical_engineering/second_pass/status.json",
+    "audit/mechanical_engineering/second_pass/HANDOFF.md",
+    "audit/mechanical_engineering/second_pass/change_log.md",
+    "audit/mechanical_engineering/second_pass/coverage_matrix.md",
+    "audit/mechanical_engineering/second_pass/discrepancy_checklist.md",
+    "audit/mechanical_engineering/second_pass/r04/fresh_open_r04.json",
+    "audit/mechanical_engineering/second_pass/r04/diag_bounds_r04.json",
+    "audit/mechanical_engineering/second_pass/r04/inspection.json",
+    "audit/mechanical_engineering/second_pass/sources/portal_2025/ren22_p01_portal_carving_closeup.jpg",
+    "audit/mechanical_engineering/second_pass/sources/plans_2022/ren22_p03_wing_heights_section.jpg",
+    "audit/mechanical_engineering/second_pass/sources/scholer/scholer_0727-35_gatewood_exterior.jpg",
+    "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/gallery_10.jpg",
+    "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/gallery_12.jpg",
+    "audit/mechanical_engineering/second_pass/additional_sources_2026-11-03/msktd_06.jpg",
+    "M01, M02, M05-M07, M11, M13 exterior references embedded in r04/comparisons/match_M*.jpg",
+    "I10-I15, I18, I25, I27, I28, I31, I32, I35, I38, I40 interior/plan references embedded in r04/comparisons/match_I*.jpg and plan_I*.jpg"
+  ],
+  "reviewed_views": [
+    "audit/mechanical_engineering/second_pass/r04/contact_official.jpg",
+    "audit/mechanical_engineering/second_pass/r04/contact_matched.jpg",
+    "audit/mechanical_engineering/second_pass/r04/contact_glazing.jpg",
+    "audit/mechanical_engineering/second_pass/r04/contact_interior.jpg",
+    "audit/mechanical_engineering/second_pass/r04/contact_cutaways.jpg",
+    "audit/mechanical_engineering/second_pass/r04/northwest.png",
+    "audit/mechanical_engineering/second_pass/r04/southeast.png",
+    "audit/mechanical_engineering/second_pass/r04/southwest.png",
+    "audit/mechanical_engineering/second_pass/r04/northeast.png",
+    "audit/mechanical_engineering/second_pass/r04/roof.png",
+    "audit/mechanical_engineering/second_pass/r04/eye_north.png",
+    "audit/mechanical_engineering/second_pass/r04/eye_west.png",
+    "audit/mechanical_engineering/second_pass/r04/eye_east.png",
+    "audit/mechanical_engineering/second_pass/r04/eye_south.png",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_M01_old_portal.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_M02_gatewood.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_M05_ne_corner_2015.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_M11_old_portal.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_M13_aerial.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I14_atrium.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I15_classroom.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I18_atrium_clock.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I25_clock.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I27_portal_stair.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I28_1929_f1_corridor.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I31_pod_1034.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I32_room_1057.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I35_1929_g_corridor.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I38_history_wall.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/match_I40_bar_f1_donor_wall.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I10_2025_p12_ground.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I11_2025_p13_first.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I12_2025_p14_second.jpg",
+    "audit/mechanical_engineering/second_pass/r04/comparisons/plan_I13_2025_p15_third.jpg"
+  ],
+  "findings": [
+    {
+      "id": "ME-EXT-01",
+      "severity": "major",
+      "facade": "1932 NW mall pavilion (Floor 3)",
+      "feature": "Triple upper window and carved limestone crest tablet",
+      "issue": "Triple attic window is cramped to narrow white slots under half the portal width; carved crest tablet is modeled as a small horizontal oval floating too high rather than a large chamfered octagonal relief tablet directly above the keystone.",
+      "required_correction": "Widen the three Floor 3 pavilion openings with slender carved limestone mullions and full-width sill to match M01/ren22_p01; rebuild the crest tablet as a larger chamfered octagonal stone panel seated closely above the portal keystone."
+    },
+    {
+      "id": "ME-EXT-02",
+      "severity": "major",
+      "facade": "1929 central wing roof and rooftop penthouses",
+      "feature": "1929 gabled roof span and 1932/Gatewood penthouses",
+      "issue": "1929 wing roof is modeled as a narrow bright-red central hipped strip flanked by wide grey flat decks instead of a full-width low-pitched dark reddish-brown gabled roof reaching the side parapets (M13); 1932 crown and Gatewood SW mechanical penthouse are oversimplified.",
+      "required_correction": "Extend the 1929 wing roof to full parapet width in darker brownish-red roofing matching M13; darken the 1932 flat crown membrane and refine the 1932 central penthouse and Gatewood SW louvered mechanical enclosure."
+    },
+    {
+      "id": "ME-EXT-03",
+      "severity": "moderate",
+      "facade": "Gatewood NW mall facade",
+      "feature": "Window mullions, portal arch/vestibule, and brick shader",
+      "issue": "Gatewood Floor 2/3 windows use 2x3 historic-style grids instead of slender 3-column x 3-row modern aluminum frames; portal keystone is an abrupt blocky notch with blank lintel/2011 plaques and compressed right vestibule glazing; Gatewood brick reads too pale/salmon.",
+      "required_correction": "Update Gatewood window mullions to 3-column x 3-row modern frames per scholer_0727-35; smooth the arch keystone, add 'Roger B. Gatewood Wing of Mechanical Engineering' and '2011' lettering, open the recessed vestibule sidelight bay, and deepen/variegate the Gatewood brick shader."
+    },
+    {
+      "id": "ME-EXT-04",
+      "severity": "moderate",
+      "facade": "1932 NW portal, eave cornice, and NE ground floor",
+      "feature": "Fanlight lunette proportion, oxidized copper gutter tone, NE glass-block windows",
+      "issue": "1932 portal lunette is shorter/squatter than gallery_10/msktd_06 and lacks stepped shouldered door-head profile; eave gutter is bright pastel mint-green instead of dark oxidized copper; NE end ground-floor glass-block openings are modeled as standard clear sash windows.",
+      "required_correction": "Enlarge and refine the 1932 portal fanlight lunette and shouldered door architrave; darken the copper gutter/fascia shader to weathered bronze-patina; replace NE ground-floor sashes with translucent glass-block infill matching M05."
+    },
+    {
+      "id": "ME-INT-01",
+      "severity": "moderate",
+      "facade": "Interior: 1932 portal stair, Hollander Atrium, Classroom 1130",
+      "feature": "Portal stair enclosure, atrium/classroom architectural details, lighting & glass balustrades",
+      "issue": "Portal stair renders as a dim enclosed tunnel instead of open daylight stair landings (I27); atrium glass rails and interior lighting are too dark; classroom 1130 lacks dark chalkboard and horizontal wall paneling; 6 behind-glass hits persist.",
+      "required_correction": "Open the portal stair hall to exterior glazing and brighten interior illumination/clear glass shaders; add atrium ground storefront glazing/display cases and classroom 1130 chalkboard/wall panels; clear the 6 drycheck behind-glass hits."
+    }
+  ],
+  "uncertainties": [
+    "No current ground-level photographs exist in the source archive for Gatewood west/south faces, 1929 SE/SW faces, 1932 SE face, or the courtyard light well; those facades remain estimated.",
+    "Exact 1942/1929 elevated duct/bridge detailing and 1942 east-entrance exact dimensions are inferred from aerial/oblique imagery.",
+    "Basement is intentionally unmodeled due to the sp_render ground constraint; unphotographed interior rooms (1929 machine shop, 1942 wing, upper bar offices) use labelled estimates."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "adequate_reference_coverage": false,
+    "no_unresolved_material_exterior_discrepancies": false,
+    "saved_file_reopen": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

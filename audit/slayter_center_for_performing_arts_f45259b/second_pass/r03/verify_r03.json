@@ -1,0 +1,55 @@
+{
+  "asset_id": "massing_slayter_center_for_performing_arts_f45259b",
+  "sha256": "ecc2f7e7a5305d5ee4280faead2af764f684a8c287934eea8708749d42ec5d7a",
+  "scene_name": "Building_massing_slayter_center_for_performing_arts_f45259b",
+  "collection_name": "Asset_massing_slayter_center_for_performing_arts_f45259b",
+  "root_name": "AssetRoot_massing_slayter_center_for_performing_arts_f45259b",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "total_objects": 36,
+  "mesh_count": 14,
+  "vertex_count": 62454,
+  "face_count": 49586,
+  "light_count": 21,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "camera_objects": [],
+  "font_objects": [],
+  "material_count": 63,
+  "packed_images": [
+    "SCPA_Backstage_Sign_Tex",
+    "SCPA_Callboard_Tex",
+    "SCPA_Console_Screen_Tex",
+    "SCPA_DalleDeVerre_Tex",
+    "SCPA_Exit_Sign_Tex",
+    "SCPA_Fieldstone_Tex",
+    "SCPA_Plaque_Dedication_Tex",
+    "SCPA_Poster_Arch_Tex",
+    "SCPA_Poster_Concert_Tex",
+    "SCPA_Rug_Tex",
+    "SCPA_SheetMusic_Tex",
+    "SCPA_Wayfinding_Tex"
+  ],
+  "external_images": [],
+  "external_libraries": [],
+  "world_bounds_min": [
+    -782.5759,
+    474.1213,
+    0.0
+  ],
+  "world_bounds_max": [
+    -729.1544,
+    525.5048,
+    25.4
+  ],
+  "world_size_m": [
+    53.422,
+    51.383,
+    25.4
+  ],
+  "sat_diff_material_overlaps": 0,
+  "sat_same_material_overlaps": 0
+}

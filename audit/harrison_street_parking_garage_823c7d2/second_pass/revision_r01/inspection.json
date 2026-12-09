@@ -1,0 +1,80 @@
+{
+  "asset_id": "massing_harrison_street_parking_garage_823c7d2",
+  "revision": "r01",
+  "blend_path": "modular/buildings/massing_harrison_street_parking_garage_823c7d2.blend",
+  "sha256": "75ad84c306bc90f9b276e4f412d6cd054c6b63ce2844b7bbd54aa9ac99b41e56",
+  "audit_sha256_match": true,
+  "exterior_renders": [
+    "ext_01_sw_hero_harrison_clinic.png",
+    "ext_02_south_harrison_facade.png",
+    "ext_03_se_lyles_porter_oblique.png",
+    "ext_04_west_clinic_entry_portal.png",
+    "ext_05_nw_chamfer_tower_hero.png",
+    "ext_06_north_clinic_4lane_portal.png",
+    "ext_07_ne_corner_east_facade.png",
+    "ext_08_east_lyles_core_close.png",
+    "ext_09_sw_aerial_oblique.png",
+    "ext_10_ne_aerial_oblique.png",
+    "ext_11_roof_deck_ramp_oblique.png",
+    "ext_12_roof_aerial_ortho.png"
+  ],
+  "interior_renders": [
+    "int_01_l1_west_entry_gates.png",
+    "int_02_l1_ev_charging_clinical.png",
+    "int_03_l1_east_lyles_elevator_lobby.png",
+    "int_04_l1_nw_chamfer_lobby_stair.png",
+    "int_05_b1_subterranean_deck.png",
+    "int_06_l2_center_sloped_ramp.png",
+    "int_07_l3_west_drive_aisle.png",
+    "int_08_sw_glazed_stairwell.png",
+    "int_09_l4_north_cross_aisle.png",
+    "int_10_l5_roof_elevator_vestibule.png"
+  ],
+  "floor_plan_cutaways": [
+    "plan_00_b1_cutaway.png",
+    "plan_01_l1_cutaway.png",
+    "plan_02_l3_cutaway.png",
+    "plan_03_l5_roof_plan.png"
+  ],
+  "audit_summary": {
+    "object_count": 158,
+    "mesh_count": 69,
+    "light_count": 88,
+    "verts": 155270,
+    "faces": 45183,
+    "bounds_world_m": {
+      "x": [
+        -362.6779,
+        -303.1536
+      ],
+      "y": [
+        -748.2751,
+        -662.6541
+      ],
+      "z": [
+        -3.54,
+        19.87
+      ]
+    },
+    "sat_diff_same_dir": 0,
+    "sat_same_same_dir": 0,
+    "glass_faces": 44,
+    "blocked_glazing_count": 0,
+    "leaked_objects": [],
+    "cameras": [],
+    "bad_visible_lights": [],
+    "packed_images": [
+      "pgh_clearance_bar.png",
+      "pgh_clinical_sign.png",
+      "pgh_do_not_enter.png",
+      "pgh_ev_sign.png",
+      "pgh_led_enter.png",
+      "pgh_led_exit.png",
+      "pgh_level_directory.png",
+      "pgh_monument_sign.png"
+    ],
+    "unpacked_images": [],
+    "external_libs": [],
+    "external_fonts": []
+  }
+}

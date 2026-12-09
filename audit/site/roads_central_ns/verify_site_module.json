@@ -1,0 +1,96 @@
+{
+  "tool": "verify_site_module.py",
+  "tool_version": "1.0.0",
+  "checked_at_utc": "2026-12-08T16:55:47Z",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\site\\roads\\roads_central_ns.blend",
+  "asset_sha256": "98335f997ba497e1257f0072247a0390af8112e613fc0ccced5896423a73dd25",
+  "file_size_bytes": 2260017,
+  "blender_version": "5.3.0",
+  "module_type": "roads",
+  "precinct_id": null,
+  "passed": true,
+  "gates": {
+    "clean_reopen": true,
+    "portable_links": true,
+    "zero_building_clipping": true,
+    "z_stack_bounds": true,
+    "instance_only_foliage_props": true,
+    "face_lod_budgets": true,
+    "boundary_clipping": true
+  },
+  "metrics": {
+    "collections_total": 11,
+    "objects_total": 594,
+    "materials_total": 40,
+    "libraries": [
+      {
+        "name": "campus_materials_library.blend",
+        "filepath": "//..\\libraries\\campus_materials_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      },
+      {
+        "name": "campus_props_library.blend",
+        "filepath": "//..\\libraries\\campus_props_library.blend",
+        "is_relative": true,
+        "exists": true,
+        "is_missing": false
+      }
+    ],
+    "images": {
+      "packed": 10,
+      "external_valid_relative": 0,
+      "issues": []
+    },
+    "building_clearance": {
+      "checked": true,
+      "buildings_loaded": 533,
+      "mesh_inside_count": 0,
+      "instance_inside_count": 0,
+      "tree_clearance_violation_count": 0,
+      "prop_clearance_violation_count": 0,
+      "terrain_pad_violation_count": 0,
+      "sample_mesh_violations": [],
+      "sample_instance_violations": [],
+      "sample_tree_violations": [],
+      "sample_prop_violations": [],
+      "sample_terrain_pad_violations": []
+    },
+    "z_stack": {
+      "stats": {
+        "min_z_m": -0.025,
+        "max_z_m": 0.22,
+        "checked_objects": 585
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "instancing": {
+      "counts": {
+        "foliage_instances": 305,
+        "prop_instances": 271,
+        "other_instances": 0
+      },
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    "budgets": {
+      "static_mesh_objects": 9,
+      "static_total_faces": 83540,
+      "static_total_verts": 143219,
+      "marked_collection_assets": 0,
+      "marked_material_assets": 0,
+      "asset_face_table": {},
+      "lod_violations": []
+    },
+    "boundary": {
+      "checked": false,
+      "precinct_id": null,
+      "violation_count": 0,
+      "sample_violations": []
+    }
+  },
+  "warnings": [],
+  "errors": []
+}

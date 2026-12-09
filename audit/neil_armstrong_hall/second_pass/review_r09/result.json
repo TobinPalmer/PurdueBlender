@@ -1,0 +1,401 @@
+{
+  "building_id": "neil_armstrong_hall",
+  "revision": "r09",
+  "asset_path": "modular/buildings/neil_armstrong_hall.blend",
+  "asset_sha256": "98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543",
+  "reviewer": "rev-w1-d (independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:10:00Z",
+  "mode": "exterior_and_interior",
+  "score": 6.2,
+  "exterior_score": 6.2,
+  "interior_score": 7.25,
+  "max_score": 10,
+  "criteria": {
+    "windows_and_openings": {
+      "name": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.0,
+      "citations": [
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png",
+        "audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.35,
+          "reason": "NW entrance doors bay reads as an opaque white wall with six solid white panels under the canopy and an opaque grey/white band above instead of transparent multi-storey atrium glazing with two pairs of glazed double doors inside a Sea Wolf vestibule.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png"
+        },
+        {
+          "points": 0.35,
+          "reason": "East entrance, east stair tower curtain wall (5-pane SE + 4-pane NE wrap), and 2.2 m SE door bay (Research Answer 8) are not implemented in r09 and have no committed r09 renders covering the East or NE elevations.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg; research/second_pass/buildings/neil_armstrong_hall/README.md",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png (partial SE wing only; no East/NE elevation renders exist in r09)"
+        },
+        {
+          "points": 0.2,
+          "reason": "South courtyard rear entrance has four pairs of doors (8 leaves, ~8 m wide) with a black top-right corner artifact instead of two door pairs in an angled vestibule; West Wing courtyard brick return shows two rows of bare frameless punched windows without sills, lintels, or sunshade fins.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "SW West Wing pair of upper brick windows have projecting grey hoods/sills rather than flush pale limestone lintels/sills with recessed transom fins.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "name": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 1.65,
+      "citations": [
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.35,
+          "reason": "East glazed stair tower and cantilevered East red roof prow are unimplemented per Research Answer 8 and unrendered in r09.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg; audit/neil_armstrong_hall/second_pass/change_log.md",
+          "view": "No r09 east/NE render exists"
+        },
+        {
+          "points": 0.25,
+          "reason": "South atrium horizontal sunshades read as heavy opaque box-like shelves forming deep egg-crate pockets rather than open slatted Versoleil metal sunshade fins on outriggers.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "SW West Wing brick name wall has a spurious horizontal limestone belt course (absent in DD_24.jpg) and a stray floating vertical white bar beside the tall limestone pier.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png"
+        },
+        {
+          "points": 0.1,
+          "reason": "Neil Armstrong statue/plinth proxy is undersized and tucked inside the shadowed NW entrance bay instead of standing forward on the plaza.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg; audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png"
+        }
+      ]
+    },
+    "proportions_wings_roof": {
+      "name": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.0,
+      "citations": [
+        "audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/na_ortho_2023_hr.jpg",
+        "audit/neil_armstrong_hall/second_pass/HANDOFF.md",
+        "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.45,
+          "reason": "West wing and NW roof point overshoot ~12.8 m west relative to Purdue GIS FID 399 ARMS (X_min -202.81 m vs GIS -189.97 m; centroid error 8.86 m, IoU 0.722), visibly distorting West Wing proportions.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/HANDOFF.md (Placement audit finding); audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png; audit/neil_armstrong_hall/second_pass/r09/plans/plan_L1.png"
+        },
+        {
+          "points": 0.35,
+          "reason": "Main-bar mechanical penthouse (~100 m long louvered volume) and open east roof court with white steel trusses are missing; r09 shows a flat blank grey deck with one small placeholder box at the east end and lacks a top/roof orthographic render.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg; audit/neil_armstrong_hall/second_pass/sources/na_ortho_2023_hr.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png"
+        },
+        {
+          "points": 0.2,
+          "reason": "Hidden first-pass strays (ARMS_Apollo_Service_Module, ARMS_Apollo_Engine_Nozzle) evaluate at Z = -1.40 m on fresh open, pushing ground to -1.42 m so the entire building floats ~1.3 m above grade in every exterior view.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json; audit/neil_armstrong_hall/second_pass/change_log.md",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png; audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png"
+        }
+      ]
+    },
+    "materials_color_depth": {
+      "name": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.15,
+      "citations": [
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+        "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png",
+        "audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.2,
+          "reason": "Opaque white panels in NW entrance doors bay and glaring uniform square ceiling-light grids shining harshly through the W3 curved glass ribbon.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg; audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png"
+        },
+        {
+          "points": 0.15,
+          "reason": "Black corner shading/geometry artifact on the south courtyard entrance frame and flat untextured grey roof/vestibule surfaces.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png; audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png"
+        }
+      ]
+    },
+    "whole_building_consistency": {
+      "name": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.4,
+      "citations": [
+        "audit/neil_armstrong_hall/second_pass/change_log.md",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png",
+        "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png"
+      ],
+      "deductions": [
+        {
+          "points": 0.45,
+          "reason": "Official 13-view sp_render set (north, south, east, west, 4 obliques, roof, 4 eye-level views) never ran for r09; East elevation, NE diagonal face, full South elevation, and Roof plan have no committed r09 renders.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/change_log.md (r09 status); audit/neil_armstrong_hall/second_pass/r09/ directory listing",
+          "view": "Missing audit/neil_armstrong_hall/second_pass/r09/views/ (only 11 matched + wip/check views exist)"
+        },
+        {
+          "points": 0.15,
+          "reason": "Visible ~1.3 m floating shadow gap under the entire building shell and entry pads across every exterior render.",
+          "evidence": "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json",
+          "view": "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png; audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png"
+        }
+      ]
+    }
+  },
+  "interior": {
+    "scored": true,
+    "score": 7.25,
+    "max_score": 10,
+    "criteria": {
+      "levels_and_slabs": {
+        "name": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.5,
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "Hidden first-pass strays evaluate at Z = -1.40 m and NW stair stringer foot reaches Z = -0.25 m, violating the grade-level floor constraint despite documenting below-grade levels as excluded.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json; audit/neil_armstrong_hall/second_pass/HANDOFF.md",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/section_N_w.png"
+          },
+          {
+            "points": 0.25,
+            "reason": "NW lobby has a single side-wall gallery + straight stair instead of two stacked open angled L2/L3 skywalk bridges; east lobby is closed off from the 3-storey glazed east tower.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg; audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/nw_lobby.png; audit/neil_armstrong_hall/second_pass/r09/interior/east_lobby.png"
+          }
+        ]
+      },
+      "layout": {
+        "name": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.2,
+        "deductions": [
+          {
+            "points": 0.45,
+            "reason": "West Wing L1 conflicts with verified architectural plan and virtual tour: missing Amelia's Cafe (1033), missing angled SE atrium vestibule (1036), and ARMS 1010 is a small straight-row rectangular room (~36 block chairs) instead of the 150-seat 3-segment faceted amphitheater.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/purdue_engr_vibrant_arts_l1_plan.jpg; audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_arms1010.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L1.png; audit/neil_armstrong_hall/second_pass/r09/interior/arms1010.png"
+          },
+          {
+            "points": 0.2,
+            "reason": "W3 glass top floor is modeled as one uniform open grid of ~100 identical desks rather than Suite 3000 Dean of Engineering executive offices/conference rooms with an inset south terrace.",
+            "evidence": "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L3.png"
+          },
+          {
+            "points": 0.15,
+            "reason": "West wing ~12.8 m footprint overshoot distorts West Wing L1/W2/W3 room proportions; plan_L2 shows opaque black ceiling blocks over L1 West Wing rooms.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/HANDOFF.md",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L1.png; audit/neil_armstrong_hall/second_pass/r09/plans/plan_L2.png"
+          }
+        ]
+      },
+      "signature_spaces": {
+        "name": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.15,
+        "deductions": [
+          {
+            "points": 0.45,
+            "reason": "ARMS 1010 lecture hall is a bare white box with two faint rectangles, a cube podium, and straight tan plank rows with sparse blue cube chairs — missing the 30-ft screen over chalkboard, warm maple wood right acoustic wall, 3-segment faceted seating tiers, perforated grey modesty panels, and black swivel chairs.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_arms1010.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/arms1010.png"
+          },
+          {
+            "points": 0.25,
+            "reason": "NW lobby lacks the chamfered silver-grey ACM entrance vestibule, suspended black X-37B spaceplane model, stacked terrazzo skywalk bridges, and Hall of Heroes Apollo 1 photomural / lunar sample display.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg; research/second_pass/buildings/neil_armstrong_hall/interior_layout.md",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/nw_lobby.png"
+          },
+          {
+            "points": 0.15,
+            "reason": "Kurz Atrium Apollo 1 capsule profile is bulbous with four thick pale rods instead of thin stay cables; legacy black-and-gold compass disk does not match reference floor, and south vestibule is a plain grey box instead of a chamfered silver-ACM panel vestibule.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_sw.png; audit/neil_armstrong_hall/second_pass/r09/interior/atrium_balcony.png"
+          }
+        ]
+      },
+      "materials_ceilings_lighting": {
+        "name": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.4,
+        "deductions": [
+          {
+            "points": 0.25,
+            "reason": "L2 corridor is a monotonous grey tunnel without warm cream terrazzo, 3-tier aluminum lab storefront glazing, mustard-yellow accent piers, or exposed concrete columns; east lobby is a bare dim grey room with blocky benches.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_l2_corridor_lab.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/corridor_l2.png; audit/neil_armstrong_hall/second_pass/r09/interior/east_lobby.png"
+          },
+          {
+            "points": 0.2,
+            "reason": "High-bay stair flight looks visually skewed/malformed with a floating dark-blue side slab and blank white walls rather than painted CMU/industrial finishes.",
+            "evidence": "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/high_bay.png"
+          },
+          {
+            "points": 0.15,
+            "reason": "Through-glazing issues: bright emissive white monitor/laptop screens at the north curtain-wall base, opaque white NW entrance wall blocking atrium view, and harsh ceiling-light grids through W3 glass.",
+            "evidence": "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+            "view": "audit/neil_armstrong_hall/second_pass/r09/interior/north_glass_ext.png; audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png; audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png"
+          }
+        ]
+      }
+    },
+    "accepted": false
+  },
+  "evidence": [
+    "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json",
+    "audit/neil_armstrong_hall/second_pass/HANDOFF.md",
+    "audit/neil_armstrong_hall/second_pass/change_log.md",
+    "audit/neil_armstrong_hall/second_pass/status.json",
+    "research/second_pass/buildings/neil_armstrong_hall/README.md",
+    "research/second_pass/buildings/neil_armstrong_hall/interior_layout.md",
+    "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_01.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/Neil_Armstrong_Hall_of_Engineering_Purdue_University_2016_02.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/Purdue_University_West_Lafayette_Indiana_Estados_Unidos_2012-10-15_DD_24.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/user_provided_drone_NW.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/dbwm_neil_armstrong_1.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/commons_interior_capsule_2025.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_arms1010.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/purdue_engr_vibrant_arts_l1_plan.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/frp_nw_lobby_bridges_02.jpg",
+    "audit/neil_armstrong_hall/second_pass/sources/purdue_ofe_360tour_l2_corridor_lab.jpg"
+  ],
+  "reviewed_views": [
+    "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_01_NW.png",
+    "audit/neil_armstrong_hall/second_pass/r09/matched/drone_NW.png",
+    "audit/neil_armstrong_hall/second_pass/r09/matched/match_2016_02_courtyard.png",
+    "audit/neil_armstrong_hall/second_pass/r09/matched/dd24_wing_side.png",
+    "audit/neil_armstrong_hall/second_pass/r09/wip/check/close_SE_wing.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_sw.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/atrium_balcony.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/arms1010.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/nw_lobby.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/corridor_l2.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/high_bay.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/east_lobby.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/section_N_w.png",
+    "audit/neil_armstrong_hall/second_pass/r09/interior/north_glass_ext.png",
+    "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L1.png",
+    "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L2.png",
+    "audit/neil_armstrong_hall/second_pass/r09/plans/plan_L3.png"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "Whole building bounds / hidden first-pass strays",
+      "problem": "Viewport-disabled first-pass strays (ARMS_Apollo_Service_Module, ARMS_Apollo_Engine_Nozzle) evaluate at Z = -1.40 m on fresh open, causing the entire building to float ~1.3 m above grade in every exterior render.",
+      "required_correction": "Bake or fix stray transforms so world z_min sits at grade (~-0.10 m) and re-render all exterior views.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "West wing & NW roof prow footprint",
+      "problem": "West wing and NW prow overshoot ~12.8 m west relative to Purdue GIS FID 399 ARMS (centroid error 8.86 m, IoU 0.722).",
+      "required_correction": "Pull back west wing and NW roof overhang geometry to match the verified Purdue GIS footprint without moving the Tobin-owned master marker.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Main-bar roof penthouse & east roof court",
+      "problem": "Long louvered mechanical penthouse (~100 m) and open east roof court with white steel trusses are missing; r09 shows a flat grey roof with a small placeholder box.",
+      "required_correction": "Build the full mechanical penthouse with louver banks and the open east roof court with trusses, and render the complete 13-view sp_render set including roof.png.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "East tower, SE door bay, and missing East/NE render coverage",
+      "problem": "r09 lacks the Research Answer 8 east glazed stair tower (5-pane SE + 4-pane NE wrap), 2.2 m SE door bay, and all 13 standard sp_render views.",
+      "required_correction": "Complete East tower/door bay geometry and render all 13 sp_render elevations/obliques/roof views.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "NW entrance doors bay & lobby interior",
+      "problem": "Lower NW entrance doors bay renders as an opaque white wall; lobby lacks the silver-ACM vestibule, stacked L2/L3 terrazzo skywalk bridges, and suspended X-37B model.",
+      "required_correction": "Replace opaque white lower bay with transparent curtain-wall glazing, 2 pairs of glazed doors inside a Sea Wolf vestibule, stacked skywalk bridges, and X-37B.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "Interior: ARMS 1010 lecture hall",
+      "problem": "Bare white rectangular box with straight tan plank tables and ~36 blue block chairs instead of the 150-seat 3-segment faceted amphitheater.",
+      "required_correction": "Rebuild ARMS 1010 with 9 curved/faceted seating tiers, white tables with grey perforated modesty panels, black swivel chairs, 30-ft screen over chalkboard, and warm maple wood right acoustic wall.",
+      "priority": "high"
+    },
+    {
+      "facade_or_feature": "South courtyard curtain wall, rear doors, and SW wing trim",
+      "problem": "Sunshades read as heavy opaque shelves; rear entrance has 4 door pairs instead of 2 with a corner black artifact; SW brick wall has a spurious middle limestone belt course and stray vertical white bar.",
+      "required_correction": "Refine sunshades to open slatted blades, reduce rear entrance to 2 door pairs in an angled vestibule, remove spurious SW belt course and stray white bar.",
+      "priority": "medium"
+    }
+  ],
+  "uncertainties": [
+    "No official 13-view sp_render set (north, south, east, west, obliques, roof, eye-level) exists for r09 because the render job was interrupted; East, NE, and roof top evaluations rely on partial matched/wip views and documented builder state.",
+    "Upper-level interior floor plans (L2/L3) are not publicly published by Purdue; room partitions beyond verified signature spaces and L1 vibrant arts plan remain plausible estimates."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "modular/buildings/neil_armstrong_hall.blend (SHA-256 98cdcb520153ca09ddbf7d3d1cf1ac5848e89022a260a666ef736f4ff2b7c543) matches Neil Armstrong Hall of Engineering (ARMS, FID 642)."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "68 source files in audit/neil_armstrong_hall/second_pass/sources/ including Wikimedia Commons, drone NW, DBWM east/SE daylight photos, 2023 ortho, L1 CAD plan, and Purdue OFE 360 tour photos."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Unresolved major defects: ~1.3 m floating bounds (Z=-1.40 strays), missing ~100 m roof penthouse and east court, missing east glazed stair tower, opaque NW entrance doors bay, inaccurate ARMS 1010 hall, and missing 13-view sp_render coverage."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "audit/neil_armstrong_hall/second_pass/r09/fresh_open_r09.json confirms clean Blender 5.2.3 LTS reopen of exact SHA 98cdcb52... (1672 objects, 1638 meshes)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "fresh_open_r09.json confirms scene_present=true, collection_present=true, root_present=true, root_is_identity=true."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "fresh_open_r09.json confirms linked_libraries=[], external_images=[], objects_without_material=[]."
+    },
+    "no_footprint_regression": {
+      "result": "fail",
+      "evidence": "Placement audit recorded in HANDOFF.md shows west wing and NW prow overshoot ~12.8 m west vs Purdue GIS FID 399 ARMS (centroid 8.86 m, IoU 0.722), and world_bounds Z_min reaches -1.40 m."
+    }
+  },
+  "acceptance_threshold": 10.0,
+  "accepted": false
+}

@@ -1,0 +1,293 @@
+{
+  "building_id": "hicks_library",
+  "building_name": "Hicks Undergraduate Library",
+  "rank": 28,
+  "revision": "r03",
+  "asset_path": "modular/buildings/hicks_library.blend",
+  "asset_sha256": "4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd",
+  "reviewer": "rev-w2-a (Independent second-pass visual review agent)",
+  "reviewed_at": "2026-12-08T16:20:00Z",
+  "review_type": "primary",
+  "mode": "exterior_only",
+  "review_mode": "exterior_only",
+  "score": 9.05,
+  "exterior_score": 9.05,
+  "max_score": 10.0,
+  "interior_score": null,
+  "interior_status": "partial",
+  "exterior_accepted_10": false,
+  "criteria": {
+    "windows_and_openings": {
+      "label": "Window/opening placement, counts, rhythm, proportions, frames and glazing divisions on all elevations",
+      "max": 3.0,
+      "awarded": 2.7,
+      "deducted": 0.3,
+      "citations": [
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_edoor.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_eslot.jpg",
+        "audit/hicks_library/second_pass/r03/closeups/c_erecess2.jpg",
+        "audit/hicks_library/second_pass/r03/closeups/c_nrecess.jpg",
+        "audit/hicks_library/second_pass/r03/closeups/w_elev.jpg",
+        "audit/hicks_library/second_pass/r03/closeups/s_elev.jpg",
+        "audit/hicks_library/second_pass/sources/lib17_west_1200x1200.jpg",
+        "audit/hicks_library/second_pass/sources/earchives_pulibraries_150.jpg",
+        "audit/hicks_library/second_pass/sources/earchives_pulibraries_151.jpg",
+        "audit/hicks_library/second_pass/sources/earchives_pulibraries_205.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.15,
+          "reason": "East entrance storefront glazing north of the door pair uses uneven mullion spacing (y=0.0..0.45..1.25..2.50..3.75..4.755), creating an unsupported 0.45 m narrow sliver bay directly beside the door jamb that visibly produces a double-bar mullion in hp_edoor.jpg and c_erecess2.jpg absent from WILCOX15_NE.",
+          "evidence": "WILCOX15_NE (hp_edoor.jpg left), r03/build_log.json storefront_layouts.E",
+          "view": "r03/comparisons/hp/hp_edoor.jpg, r03/closeups/c_erecess2.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Entrance door signage uses blocky placeholder grey bars for text and duplicates the East yellow notice card onto the West entrance door, whereas LIB17_WEST shows clean white lettering near the south jamb without the yellow card.",
+          "evidence": "WILCOX15_NE (hp_edoor.jpg), LIB17_WEST (lib17_west_1200x1200.jpg)",
+          "view": "r03/closeups/c_erecess2.jpg, r03/closeups/w_elev.jpg"
+        },
+        {
+          "points": 0.1,
+          "reason": "Coverage-limited: South face lacks a post-1982 eye-level photograph (EA150 is 1982/elevated with foliage screening the recess) and North face lacks a modern frontal photo (EA205 is 1982; WILCOX15_NE is grazing).",
+          "evidence": "EA150 (earchives_pulibraries_150.jpg), EA205 (earchives_pulibraries_205.jpg), WILCOX15_NE",
+          "view": "r03/closeups/s_elev.jpg, r03/closeups/c_nrecess.jpg"
+        }
+      ]
+    },
+    "signature_architecture": {
+      "label": "Signature architecture: arches, entrances, columns, towers, ornament and other defining details",
+      "max": 2.5,
+      "awarded": 2.15,
+      "deducted": 0.35,
+      "citations": [
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_edoor.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_eslot.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_nface.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_toecap.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_ecorner_top.jpg",
+        "audit/hicks_library/second_pass/sources/lib17_west_1200x1200.jpg",
+        "audit/hicks_library/second_pass/sources/earchives_pulibraries_205.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.25,
+          "reason": "A prominent, smooth dark-grey fascia slab (HIKS_SP_Fascia_Dark_Band, ~10-14 cm tall) is modelled across the outer lintel face beneath a proud soldier course on all four recesses (E, W, N, S). Every real reference (WILCOX15_NE in hp_edoor/hp_eslot/hp_nface, LIB17_WEST, EA205) shows the flush brick soldier course itself terminating cleanly at the recessed soffit with no exterior grey fascia slab.",
+          "evidence": "WILCOX15_NE (hp_edoor.jpg, hp_eslot.jpg, hp_nface.jpg), LIB17_WEST (lib17_west_1200x1200.jpg), EA205 (earchives_pulibraries_205.jpg)",
+          "view": "r03/comparisons/hp/hp_edoor.jpg, r03/comparisons/hp/hp_eslot.jpg, r03/comparisons/hp/hp_nface.jpg, r03/closeups/c_erecess2.jpg, r03/closeups/c_nrecess.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Berm corner limestone toe-cap sits atop an oversized smooth dark-grey block pedestal rather than the compact weathered triangular cap recessed directly into the brick toe curb seen in WILCOX15_NE.",
+          "evidence": "WILCOX15_NE (hp_toecap.jpg left)",
+          "view": "r03/comparisons/hp/hp_toecap.jpg, r03/comparisons/cmp_phys23.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Minor detailing omissions and current-state uncertainty: light metal flashing drip line above slot/recess soldier courses (visible in hp_eslot.jpg), coping vertical lap seams (~3 m), and undocumented 2026 masonry/berm covering renovation (D9).",
+          "evidence": "WILCOX15_NE (hp_eslot.jpg), change_log.md Remaining uncertainties",
+          "view": "r03/comparisons/hp/hp_eslot.jpg, r03/closeups/c_coping.jpg"
+        }
+      ]
+    },
+    "proportions_massing_roof": {
+      "label": "Overall proportions, wings/setbacks, roof form and silhouette",
+      "max": 2.0,
+      "awarded": 1.95,
+      "deducted": 0.05,
+      "citations": [
+        "audit/hicks_library/second_pass/r03/comparisons/cmp_phys23.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/cmp_plan_orthophoto.jpg",
+        "audit/hicks_library/second_pass/r03/fresh_open.json",
+        "audit/hicks_library/second_pass/r03/build_log.json"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "Minor dimensional/site uncertainties: berm crest at 1.75 m lies at the low edge of research reading 1.85 +/- 0.10 m, and the south planting island is truncated at the -14.70 m site boundary vs -14.92 m in the 2023 orthophoto.",
+          "evidence": "change_log.md Remaining uncertainties, cmp_plan_orthophoto.jpg",
+          "view": "r03/comparisons/cmp_plan_orthophoto.jpg, r03/comparisons/cmp_phys23.jpg"
+        }
+      ]
+    },
+    "materials_and_colour": {
+      "label": "Material/color fidelity, surface scale, trim and facade depth",
+      "max": 1.5,
+      "awarded": 1.35,
+      "deducted": 0.15,
+      "citations": [
+        "audit/hicks_library/second_pass/r03/comparisons/photo_stats.txt",
+        "audit/hicks_library/second_pass/r03/comparisons/cmp_phys23.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_ecorner_top.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_toecap.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/hp/hp_edoor.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.1,
+          "reason": "Berm pavers render noticeably darker/duller brown than the bright warm terracotta-buff pavers in WILCOX15_NE (photo_stats.txt: berm_E_sunlit render median 185,152,130 vs photo 231,215,206; berm_hipmid 167,136,117 vs photo 218,179,155), and the toe-cap base renders flat dark charcoal-grey rather than weathered brick/limestone.",
+          "evidence": "r03/comparisons/photo_stats.txt, WILCOX15_NE (cmp_phys23.jpg, hp_toecap.jpg)",
+          "view": "r03/comparisons/cmp_phys23.jpg, r03/comparisons/hp/hp_toecap.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Wall brick unit-to-unit variegation remains flatter than WILCOX15_NE (photo_stats.txt: Ewall_upper CV 0.05 vs photo 0.14; Ewall_slotband CV 0.05 vs photo 0.30), and the non-existent flat grey fascia band disrupts masonry continuity above every recess.",
+          "evidence": "r03/comparisons/photo_stats.txt, WILCOX15_NE (hp_ecorner_top.jpg, hp_edoor.jpg)",
+          "view": "r03/comparisons/hp/hp_ecorner_top.jpg, r03/comparisons/hp/hp_edoor.jpg"
+        }
+      ]
+    },
+    "consistency_across_views": {
+      "label": "Whole-building visual consistency across all elevations and matched oblique views",
+      "max": 1.0,
+      "awarded": 0.9,
+      "deducted": 0.1,
+      "citations": [
+        "audit/hicks_library/second_pass/r03/contact_renders_grade_01.jpg",
+        "audit/hicks_library/second_pass/r03/contact_closeups_01.jpg",
+        "audit/hicks_library/second_pass/r03/comparisons/cmp_phys23.jpg",
+        "audit/hicks_library/second_pass/r03/interior_cuts/cut_x.jpg"
+      ],
+      "deductions": [
+        {
+          "points": 0.05,
+          "reason": "The spurious grey fascia band and proud soldier course repeat across all four recesses, creating a noticeable visual mismatch in every close-up and matched view.",
+          "evidence": "WILCOX15_NE, LIB17_WEST, EA205",
+          "view": "r03/contact_closeups_01.jpg, r03/comparisons/hp/hp_edoor.jpg, r03/comparisons/hp/hp_nface.jpg"
+        },
+        {
+          "points": 0.05,
+          "reason": "Reduced r03 render coverage: renders_grade contains only 4 cardinal elevations (no SW, SE, or NW 3/4 oblique views) and reduced 8-10 sample renders soften fine masonry detail in warped close-ups.",
+          "evidence": "r03/change_log.md Render settings, r03/contact_renders_grade_01.jpg",
+          "view": "r03/contact_renders_grade_01.jpg, r03/comparisons/hp/hp_ecorner_top.jpg"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "references_inspected": [
+      "audit/hicks_library/second_pass/sources/lib17_west_1200x1200.jpg (2017 West)",
+      "audit/hicks_library/second_pass/sources/earchives_pulibraries_150.jpg (1982 South aerial)",
+      "audit/hicks_library/second_pass/sources/earchives_pulibraries_151.jpg (1982 West)",
+      "audit/hicks_library/second_pass/sources/earchives_pulibraries_205.jpg (1982 North)",
+      "WILCOX15_NE / PHYS23 1920x1278 (embedded in cmp_phys23.jpg and hp/hp_*.jpg)",
+      "Esri/IndianaMap 2023-02-11 orthophoto (embedded in cmp_plan_orthophoto.jpg)"
+    ],
+    "metadata_checked": [
+      "audit/hicks_library/second_pass/status.json",
+      "audit/hicks_library/second_pass/HANDOFF.md",
+      "audit/hicks_library/second_pass/change_log.md",
+      "audit/hicks_library/second_pass/r03/fresh_open.json",
+      "audit/hicks_library/second_pass/r03/build_log.json",
+      "audit/hicks_library/second_pass/r03/comparisons/photo_stats.txt",
+      "audit/hicks_library/second_pass/review_r01/result.json"
+    ]
+  },
+  "reviewed_views": [
+    "audit/hicks_library/second_pass/r03/contact_renders_grade_01.jpg",
+    "audit/hicks_library/second_pass/r03/contact_closeups_01.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/cmp_phys23.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/cmp_plan_orthophoto.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/hp/hp_edoor.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/hp/hp_eslot.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/hp/hp_nface.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/hp/hp_toecap.jpg",
+    "audit/hicks_library/second_pass/r03/comparisons/hp/hp_ecorner_top.jpg",
+    "audit/hicks_library/second_pass/r03/closeups/c_erecess2.jpg",
+    "audit/hicks_library/second_pass/r03/closeups/c_nrecess.jpg",
+    "audit/hicks_library/second_pass/r03/closeups/w_elev.jpg",
+    "audit/hicks_library/second_pass/r03/closeups/s_elev.jpg",
+    "audit/hicks_library/second_pass/r03/closeups/c_coping.jpg",
+    "audit/hicks_library/second_pass/r03/interior_cuts/cut_x.jpg"
+  ],
+  "findings": [
+    {
+      "facade_or_feature": "All four recesses (E, W, N, S) — lintel fascia & soldier course",
+      "priority": "high",
+      "problem": "A prominent ~10-14 cm smooth dark-grey fascia slab sits on the outer wall plane below a proud soldier course on every recess; WILCOX15_NE, LIB17_WEST, and EA205 all show a flush brick soldier course running directly to the recessed soffit with no exterior grey fascia band.",
+      "required_correction": "Remove the exterior dark-grey fascia slab (or tuck only a thin recessed lintel angle behind the brick face), make the soldier course flush with the wall brick, and let the brick soldier course terminate directly at the recess soffit edge."
+    },
+    {
+      "facade_or_feature": "East entrance storefront glazing (north of door pair)",
+      "priority": "high",
+      "problem": "Mullion spacing (y=0.0, 0.45, 1.25, 2.50, 3.75, 4.755) creates an unsupported 0.45 m sliver bay right beside the door frame, producing a conspicuous double vertical bar in hp_edoor.jpg and c_erecess2.jpg not present in WILCOX15_NE.",
+      "required_correction": "Re-divide the East glazing north of the door into regular equal bays (~1.15-1.20 m each, eliminating the 0.45 m sliver) verified directly against WILCOX15_NE."
+    },
+    {
+      "facade_or_feature": "Berm pavers & corner limestone toe-cap",
+      "priority": "medium",
+      "problem": "Berm pavers render noticeably darker/duller than WILCOX15_NE sunlit terracotta-buff pavers, and the triangular limestone toe-cap sits on an oversized smooth dark-grey block pedestal instead of being set flush into the brick toe curb.",
+      "required_correction": "Brighten/warm the berm paver albedo toward WILCOX15_NE and reshape the corner toe-cap base to sit flush with the brick toe curb with weathered limestone colour."
+    },
+    {
+      "facade_or_feature": "Wall brick variegation & door signage",
+      "priority": "low",
+      "problem": "Wall brick CV is low (0.05 vs 0.14-0.30 in WILCOX15_NE); door text is blocky grey bars and the East yellow notice card is unnecessarily duplicated onto the West door.",
+      "required_correction": "Increase per-brick dark header/value variation; replace bar placeholders with crisp signage and remove the yellow notice card from the West door."
+    },
+    {
+      "facade_or_feature": "Interior (exterior-only mode)",
+      "priority": "high_for_campus_10_of_10",
+      "problem": "Partial subterranean first-pass interior + shallow lobby backing (no researched room layout) left unupgraded under Wave 2 exterior_only mode.",
+      "required_correction": "Complete an evidence-based interior build (10/10 exterior + 10/10 interior) if full campus 10/10 acceptance is required."
+    }
+  ],
+  "uncertainties": [
+    "South elevation lacks a post-1982 eye-level photograph; S recess bay/door arrangement relies on 1982 EA150/EA198/EA146.",
+    "North elevation lacks a modern frontal photograph (EA205 is 1982; WILCOX15_NE is grazing).",
+    "2026 planned berm masonry/metal covering work (D9) has no public photos or drawings.",
+    "r03 reduced render set omits SW, SE, and NW 3/4 oblique views (only NE matched view, 4 cardinal elevations, plan, close-ups, and cuts rendered).",
+    "Independent review conducted from verified r03 renders, hi-res comparison crops, and r03/fresh_open.json for the exact saved SHA-256 (Linux Blender not installed in WSL)."
+  ],
+  "gates": {
+    "identity": {
+      "status": "pass",
+      "evidence": "Saved asset modular/buildings/hicks_library.blend SHA-256 4baa83081fa49493ecbef387f492ee957ddf61b43449d771534745949f0d5cfd verified on disk, matching status.json, r03/fresh_open.json, and r03/build_log.json."
+    },
+    "reference_coverage": {
+      "status": "pass",
+      "evidence": "All four faces and roof covered via WILCOX15_NE (E/N), LIB17_WEST (W 2017), EA150/151/198/205 (S/W/N 1982), 2023 orthophoto, 2018 LiDAR, and GIS FID 197; S/N modern-photo gaps are explicitly deducted."
+    },
+    "no_unresolved_material_discrepancy": {
+      "status": "fail",
+      "evidence": "Two material visual discrepancies remain on primary public elevations: (1) a conspicuous ~10-14 cm smooth dark-grey fascia slab sits below a proud soldier course across all four recesses, contradicting WILCOX15_NE, LIB17_WEST, and EA205 where flush brick soldier courses terminate directly at the soffit; (2) the East main-entrance glazing includes an unsupported 0.45 m narrow sliver bay directly beside the door frame (hp_edoor.jpg, c_erecess2.jpg)."
+    },
+    "reopen": {
+      "status": "pass",
+      "evidence": "Verified in r03/fresh_open.json on exact SHA-256 (Blender 5.2.3 LTS, scene_present=true, collection_present=true, 347 objects, 338 meshes)."
+    },
+    "collection": {
+      "status": "pass",
+      "evidence": "Asset_hicks_library with AssetRoot_hicks_library at identity; r03 resolved r01 hygiene finding F13 by parenting all 311 loose furnishings to AssetRoot_hicks_library (r03/build_log.json, r03/fresh_open.json)."
+    },
+    "portability": {
+      "status": "pass",
+      "evidence": "linked_libraries=[], external_images=[], objects_without_material=[] (r03/fresh_open.json)."
+    },
+    "no_footprint_regression": {
+      "status": "pass",
+      "evidence": "GIS FID 197 berm-toe footprint and 26.21 x 13.90 m box (4.80 m coping) align accurately with the 2023 orthophoto in r03/comparisons/cmp_plan_orthophoto.jpg and cmp_phys23.jpg."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": "Per project 10/10 policy (AGENT.md Dec 6-7, 2026), full campus 10/10 acceptance requires BOTH exterior = 10.0 and a verified complete 10.0 interior. Even on exterior alone, r03 scores 9.05/10 with no_unresolved_material_discrepancy failing, so accepted: false.",
+  "accepted": false,
+  "overall_accepted": false,
+  "interior": {
+    "scored": false,
+    "score": null,
+    "status": "partial",
+    "presence": "partial",
+    "accepted": null,
+    "summary": "Retained first-pass subterranean partial interior (two below-grade slabs at z -5.65 and -9.95 m, columns, spiral stair in central atrium, book stacks, Stewart Center tunnel stub, and 311 lounge furniture objects now parented to AssetRoot) plus shallow grade-level lobby backing (floor z 0.03 m, ceiling z 3.0 m with 23 light panels, core backing) preventing exterior glazing voids. No evidence-based room partition layout. Verified cleanly on r03/interior_cuts/cut_x.jpg and exterior recess close-ups with no clipping or voids visible through glazing.",
+    "reviewed_views": [
+      "audit/hicks_library/second_pass/r03/interior_cuts/cut_x.jpg",
+      "audit/hicks_library/second_pass/r03/closeups/c_erecess2.jpg",
+      "audit/hicks_library/second_pass/r03/closeups/c_nrecess.jpg"
+    ]
+  },
+  "valid": true
+}

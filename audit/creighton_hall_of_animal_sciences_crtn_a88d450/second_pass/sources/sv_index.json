@@ -1,0 +1,92 @@
+[
+  {
+    "file": "sv_01_east_russell_main_entry.jpg",
+    "panoid": "gcdxF-p2KN2ZQBUYgyGHZg",
+    "lat": 40.42127468715565,
+    "lon": -86.91804990899936,
+    "date": "2017-08",
+    "heading": 276.9,
+    "fov": 75
+  },
+  {
+    "file": "sv_02_ne_russell_harrison.jpg",
+    "panoid": "LDqT1qqQo96lHtTmfV_H-Q",
+    "lat": 40.42139414970935,
+    "lon": -86.91836537070613,
+    "date": "2007-09",
+    "heading": 268.6,
+    "fov": 72
+  },
+  {
+    "file": "sv_03_north_harrison_east.jpg",
+    "panoid": "kwXk1pRlWY83VcChg5YhEg",
+    "lat": 40.42140079501383,
+    "lon": -86.91860666770135,
+    "date": "2007-09",
+    "heading": 335.2,
+    "fov": 75
+  },
+  {
+    "file": "sv_04_north_harrison_center.jpg",
+    "panoid": "sWPRGxMj0FFF_kuuCJojMA",
+    "lat": 40.42140989450509,
+    "lon": -86.91884972197816,
+    "date": "2007-09",
+    "heading": 359.3,
+    "fov": 75
+  },
+  {
+    "file": "sv_05_north_harrison_west.jpg",
+    "panoid": "0e7F7Gau6OhgG_0dGxWI5w",
+    "lat": 40.42141850129776,
+    "lon": -86.91921166338501,
+    "date": "2007-09",
+    "heading": 55.8,
+    "fov": 75
+  },
+  {
+    "file": "sv_06_nw_harrison_ahlers.jpg",
+    "panoid": "IuvlUJBavjhCBcO6_bL92Q",
+    "lat": 40.42170484217491,
+    "lon": -86.91954584895241,
+    "date": "2017-08",
+    "heading": 140.7,
+    "fov": 72
+  },
+  {
+    "file": "sv_07_west_ahlers_entry.jpg",
+    "panoid": "hKSp5Syc_yCIT9yVsWGj1A",
+    "lat": 40.42131110448912,
+    "lon": -86.91954615477204,
+    "date": "2017-08",
+    "heading": 87.9,
+    "fov": 75
+  },
+  {
+    "file": "sv_08_sw_ahlers_south.jpg",
+    "panoid": "Exb1wCOhwEQCk9Wno0oNTg",
+    "lat": 40.42101996708797,
+    "lon": -86.91955487063089,
+    "date": "2017-08",
+    "heading": 51.2,
+    "fov": 72
+  },
+  {
+    "file": "sv_09_se_russell_south.jpg",
+    "panoid": "aITXf908ER63r3tEyDVSBA",
+    "lat": 40.42109685539866,
+    "lon": -86.91805763118406,
+    "date": "2017-08",
+    "heading": 292.7,
+    "fov": 72
+  },
+  {
+    "file": "sv_10_east_russell_close_north.jpg",
+    "panoid": "CQkDS8LwDEhpSe8XotIQmg",
+    "lat": 40.42135739489836,
+    "lon": -86.9180258249501,
+    "date": "2017-08",
+    "heading": 285.4,
+    "fov": 70
+  }
+]

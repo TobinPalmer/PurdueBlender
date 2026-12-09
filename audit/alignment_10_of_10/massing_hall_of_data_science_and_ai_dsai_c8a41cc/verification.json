@@ -1,0 +1,46 @@
+{
+  "building_id": "massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+  "rank": 21,
+  "verifier": "verifier-2",
+  "asset_sha256": "5b17f875675c49f0d9927f5eac22fbb4d676c2900cabe83e0c6cefd41993d5c0",
+  "passed": true,
+  "xy_error_m": 0.088,
+  "rotation_err_deg": -0.023,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to live Purdue GIS FID 467 (DSAI, 475 Stadium Mall Dr) & aerial; wall center err 0.088m (p90 0.075m), rot -0.02 deg, flush Z=0.00m, roads >=0.57m curb / 2.34m asphalt, neighbors >21m clear. Linked in master; no geometry fix needed (manifest cached bounds_world_m stale).",
+  "findings": {
+    "independent_blender_check": {
+      "collection_name": "Asset_massing_hall_of_data_science_and_ai_dsai_c8a41cc",
+      "standalone_world_bounds_x": [-131.1525, -64.6043],
+      "standalone_world_bounds_y": [138.366, 212.2318],
+      "standalone_bounds_z": [0.0, 17.64],
+      "master_linked_in_scene": true,
+      "master_excluded": false,
+      "master_visible": true,
+      "master_library_filepath": "//modular\\buildings\\massing_hall_of_data_science_and_ai_dsai_c8a41cc.blend",
+      "master_eval_world_bounds_x": [-131.1525, -64.6043],
+      "master_eval_world_bounds_y": [138.366, 212.2318],
+      "master_eval_world_bounds_z": [0.0, 17.64],
+      "manifest_stale_metadata_note": "modular/manifest.json cached bounds_world_m [[-131.15, 2.48], [-0.17, 212.23], [-0.022, 17.64]] is stale from untransformed local sign vertices; evaluated world bounds in both .blend and master are clean."
+    },
+    "independent_gis_check": {
+      "fid": 467,
+      "bldg_abbr": "DSAI",
+      "building_name": "Hall of Data Science and AI",
+      "address": "475 Stadium Mall Drive",
+      "gis_bbox_x": [-129.8575, -65.9004],
+      "gis_bbox_y": [139.6624, 210.9352],
+      "gis_bbox_center": [-97.8789, 175.2988],
+      "wall_slice_bbox_center": [-97.9501, 175.2478],
+      "wall_slice_p50_dist_to_gis_m": 0.0,
+      "wall_slice_p90_dist_to_gis_m": 0.075,
+      "gis_verts_median_dist_to_wall_m": 0.048,
+      "gis_longest_edge_heading_deg": 40.107,
+      "notes": "Diagonal multi-wing footprint aligns cleanly with live GIS FID 467 and Esri aerial."
+    },
+    "ground_elevation_check": "All meshes sit at Z>=0.000m (zero neg-Z objects); ground_elevation_check.png confirms limestone plinth and SW/NE portals meet Z=0.0 flush.",
+    "road_and_neighbor_check": "Zero overlaps. Independent campus_site.blend check: Stadium Mall Dr asphalt >=2.34m, bike lane >=0.75m, curb >=0.57m, Third St Promenade curb >=4.06m; neighboring buildings >21m clear."
+  }
+}

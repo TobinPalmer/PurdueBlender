@@ -1,0 +1,114 @@
+{
+  "building_id": "massing_house_301837281_58ead22",
+  "asset_path": "modular/buildings/massing_house_301837281_58ead22.blend",
+  "asset_sha256": "396beeb6b8e1058e902f65de187c4d242997a72d4f3d37133d2c57f36d468c4e",
+  "scene": "Building_massing_house_301837281_58ead22",
+  "expected_scene": "Building_massing_house_301837281_58ead22",
+  "collection": "Asset_massing_house_301837281_58ead22",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "object_count": 840,
+  "mesh_objects": 762,
+  "light_objects": 77,
+  "total_vertices": 82792,
+  "total_polygons": 73112,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": [],
+  "unpacked_images": [],
+  "packed_images": [
+    "tex_fiji_chapter_banner.png",
+    "tex_fiji_composite.png",
+    "tex_fiji_crest_stone.png",
+    "tex_fiji_monument.png",
+    "tex_fiji_purdue_art.png",
+    "tex_fiji_rug.png",
+    "tex_fiji_tv_game.png",
+    "tex_fiji_whiteboard.png"
+  ],
+  "external_libraries": [],
+  "bounds_min": [
+    -447.9893,
+    380.786,
+    -3.27
+  ],
+  "bounds_max": [
+    -415.7329,
+    425.7222,
+    12.42
+  ],
+  "size_m": [
+    32.2564,
+    44.9362,
+    15.69
+  ],
+  "sat_threshold_mm": 6.0,
+  "sat_min_area_m2": 0.004,
+  "diff_mat_overlap_count": 0,
+  "diff_mat_overlap_pairs": {},
+  "same_mat_overlap_count_004": 1,
+  "same_mat_overlap_count_005": 0,
+  "same_mat_overlap_pairs": {
+    "FIJI_Shrub_Foliage (FIJI_Site_Shrubs_foliage <-> FIJI_Site_Shrubs_foliage)": 1
+  },
+  "same_mat_samples": [
+    {
+      "pair": [
+        "FIJI_Shrub_Foliage",
+        "FIJI_Shrub_Foliage"
+      ],
+      "objs": [
+        "FIJI_Site_Shrubs_foliage",
+        "FIJI_Site_Shrubs_foliage"
+      ],
+      "intra_obj": true,
+      "area_m2": 0.0045,
+      "plane_delta_mm": 0.5,
+      "sample_pt": [
+        -446.665,
+        397.542,
+        0.693
+      ],
+      "normal": [
+        -0.57,
+        -0.36,
+        0.74
+      ]
+    }
+  ],
+  "glazing_panes_checked": 352,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_samples": [],
+  "glass_materials": {
+    "FIJI_Glass_Arch": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    },
+    "FIJI_Glass_Clear": {
+      "node_types": [
+        "ShaderNodeBsdfAnisotropic",
+        "ShaderNodeBsdfTransparent",
+        "ShaderNodeLayerWeight",
+        "ShaderNodeLightPath",
+        "ShaderNodeMapRange",
+        "ShaderNodeMixShader",
+        "ShaderNodeOutputMaterial"
+      ],
+      "has_bsdf_glass": false
+    }
+  },
+  "blender": "5.3.0"
+}

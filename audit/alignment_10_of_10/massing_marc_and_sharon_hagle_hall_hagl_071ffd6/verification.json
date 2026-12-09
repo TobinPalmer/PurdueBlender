@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+  "rank": 81,
+  "verifier": "verifier-1",
+  "asset_sha256": "97bedff3b4ccbf7afa0cc9bf5647c20c992efb3c822156859a3c42f2f340bf96",
+  "passed": true,
+  "xy_error_m": 0.088,
+  "rotation_err_deg": 0.069,
+  "z_min_m": -0.38,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 430 (HAGL, 1091 3rd St) & Esri aerial; Z=2m/5m wall center err 0.088m (97.6% <=0.30m), rot +0.07 deg (-1.66 deg), limestone base & NW drum rotunda flush Z=0.00m (intentional -0.38m foundation skirt, -0.24m stair footings), roads >=3.61m & neighbors >=15.3m clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_marc_and_sharon_hagle_hall_hagl_071ffd6",
+    "mesh_object_count": 9,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "evaluated_world_bounds_m": [
+      [
+        -451.0702,
+        -416.206
+      ],
+      [
+        -50.7057,
+        -19.8207
+      ],
+      [
+        -0.38,
+        19.34
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 97.6,
+    "road_clearance_min_m": 3.61,
+    "subgrade_note": "Intentional below-grade foundation skirt on HAGL_Exterior_Shell (-0.38m) and stair footings (-0.24m); limestone base and curved NW drum rotunda sit flush at Z=0.00m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; walls and curved NW glass drum rotunda align cleanly to GIS/aerial and ground flush at Z=0.0."
+  }
+}

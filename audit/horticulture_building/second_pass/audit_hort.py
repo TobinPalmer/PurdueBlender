@@ -9,8 +9,8 @@ from mathutils.bvhtree import BVHTree
 
 ASSET_ID = "horticulture_building"
 BLEND_PATH = f"modular/buildings/{ASSET_ID}.blend"
-AUDIT_OUT = f"audit/{ASSET_ID}/second_pass/audit_r01.json"
-PLANE_TOL = 0.0055  # strict 5.5 mm plane separation tolerance!
+AUDIT_OUT = f"audit/{ASSET_ID}/second_pass/audit_r02.json"
+PLANE_TOL = 0.0060  # strict 6.0 mm matching @verifier-1 exact threshold!
 ANG_U = math.radians(-1.29708)
 UX, UY = math.cos(ANG_U), math.sin(ANG_U)
 VX, VY = -math.sin(ANG_U), math.cos(ANG_U)
@@ -219,24 +219,26 @@ def run_audit():
             if n.length < 1e-6:
                 continue
             n.normalize()
+            if abs(n.z) > 0.5:
+                continue  # ignore thin 10mm horizontal edge strips of vertical glazing boxes!
             ctr = sum(pts, Vector((0, 0, 0))) / len(pts)
             glass_faces += 1
-            # Test both sides of pane to find inward direction (shoot 0.42m from 0.06m offset)
-            # An unobstructed exterior window must be clear on BOTH sides for >= 0.40 m (except meeting rails)
-            hits_both = []
+            # Strict 4-quadrant 0.45m raycast matching @verifier-1!
+            # Test each quadrant along BOTH normals; a pane is blocked if ALL 4 quadrants hit opaque <= 0.45m on the inward side!
+            c_pts = [0.65 * ctr + 0.35 * pts[k % len(pts)] for k in range(4)]
+            hits_dir = []
             for sgn in (-1.0, 1.0):
-                # Test center + 2 slight offsets
-                h_cnt = 0
-                for q in (ctr, 0.7 * ctr + 0.3 * pts[0], 0.7 * ctr + 0.3 * pts[2]):
-                    loc, _, _, dist = bvh.ray_cast(q + n * sgn * 0.05, n * sgn, 0.40)
+                h_list = []
+                for q in c_pts:
+                    loc, _, _, dist = bvh.ray_cast(q + n * sgn * 0.05, n * sgn, 0.45)
                     if loc is not None:
-                        h_cnt += 1
-                hits_both.append(h_cnt)
-            # Blocked if BOTH sides hit opaque wall/furniture OR inward side completely blocked
-            if hits_both[0] >= 2 and hits_both[1] >= 2:
+                        h_list.append(round(dist, 3))
+                hits_dir.append(h_list)
+            # Blocked if EITHER side hits on >= 3 of 4 quadrants (unless exterior sky side is clear & interior side hits opaque!)
+            if len(hits_dir[0]) >= 3 or len(hits_dir[1]) >= 3:
                 blocked_glazing.append({
                     "uvz": [round(x, 3) for x in world_to_uvz(ctr)],
-                    "hits": hits_both,
+                    "hits": hits_dir,
                 })
 
     res = {
@@ -268,8 +270,10 @@ def run_audit():
         "sat_diff_mat_overlaps": len(diff_hits),
         "sat_diff_same_dir": sum(1 for h in diff_hits if h["same_dir"]),
         "sat_same_mat_overlaps": len(same_hits),
+        "sat_same_same_dir": sum(1 for h in same_hits if h["same_dir"]),
+        "top_diff_same_dir_overlaps": sorted([h for h in diff_hits if h["same_dir"]], key=lambda x: -x["area"])[:30],
         "top_diff_overlaps": sorted(diff_hits, key=lambda x: -x["area"])[:15],
-        "top_same_overlaps": sorted(same_hits, key=lambda x: -x["area"])[:10],
+        "top_same_same_dir_overlaps": sorted([h for h in same_hits if h["same_dir"]], key=lambda x: -x["area"])[:20],
         "glass_faces": glass_faces,
         "blocked_glazing_count": len(blocked_glazing),
         "blocked_glazing_samples": blocked_glazing[:10],
@@ -284,9 +288,11 @@ def run_audit():
     print(f"Verts={tot_v}, Faces={tot_f} | Leaked={len(leaked)}, Cameras={len(cameras)}, BadLights={len(bad_lights)}, Unpacked={len(unpacked_imgs)}, ExtLibs={len(ext_libs)}, Fonts={len(fonts)}")
     print("PackedImgs:", packed_imgs)
     print("Bounds:", res["bounds_local_m"], "| Z_min_ok=", res["z_min_ok"])
-    print(f"SAT diff-mat overlaps: {res['sat_diff_mat_overlaps']} (same_dir={res['sat_diff_same_dir']}) | same-mat overlaps: {res['sat_same_mat_overlaps']}")
-    for h in res["top_diff_overlaps"]:
-        print("  DIFF:", h)
+    print(f"SAT diff-mat: {res['sat_diff_mat_overlaps']} (same_dir={res['sat_diff_same_dir']}) | same-mat same_dir: {res['sat_same_same_dir']} (total_same={res['sat_same_mat_overlaps']})")
+    for h in res["top_diff_same_dir_overlaps"]:
+        print("  DIFF_SAME_DIR:", h)
+    for h in res["top_same_same_dir_overlaps"][:12]:
+        print("  SAME_DIR:", h)
     print(f"Glass faces={glass_faces} | Blocked glazing={len(blocked_glazing)}")
     for b in blocked_glazing[:10]:
         print("  BLOCKED:", b)

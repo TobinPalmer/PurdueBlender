@@ -1,0 +1,59 @@
+{
+  "module_id": "precinct_west_res_corec",
+  "revision": "r01",
+  "asset_path": "modular/site/precincts/precinct_west_res_corec.blend",
+  "asset_sha256": "3c73a18bb0d9ee87744756b50ac4e33985eb81f27f1f4dfc466d9ba947ccbcf3",
+  "builder_script_sha256": "90996c1cf6748b835810e849f77646ef4bb6a236acc47dd80871f89f67fad342",
+  "reviewer": "reviewer-1",
+  "reviewed_at": "2026-12-08T19:12:00Z",
+  "score": 9.6,
+  "max_score": 10.0,
+  "acceptance_threshold": 9.5,
+  "criteria": {
+    "geographic_gis_osm_alignment_and_building_clearance": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "Complete GIS/OSM coverage across X[-1500.0, -700.0) x Y[-370.0, 380.0): Co-Rec, Boilermaker Aquatic Center, TREC, 7 striped Gold Intramural fields, Hull Field, 6 tennis courts, 2 basketball courts, 5 sand volleyball courts, Rankin Track south half stitching to precinct_north_athletics at Y=380, and all West Residence Hall quads (First Street Towers, Earhart, Shreve, Meredith, Hillenbrand, Harrison, McCutcheon). Independent Blender 5.3 per-vertex check verified 0.0000 m boundary overshoot across all 17 static meshes, 0 OOB instances (2,997/2,997 inside bounds), and 0 building-clipping violations across 533 footprints."
+    },
+    "roadway_plaza_and_cross_section_realism": {
+      "score": 2.4,
+      "max_score": 2.5,
+      "notes": "Strong athletic and residential hardscape: herringbone brick Co-Rec/Aquatic concourse with twin Bedford limestone seatwall rain gardens and flush concrete collars (02, 07), Hillenbrand/Harrison mall with recessed dark-mulch + river-stone limestone rain gardens (04), crisp striped football/soccer fields (06), 6 green acrylic tennis courts and Hull Field marching-band grid (05), First Street Towers Flemish-bond brick promenade (08), and zero overlap with Wave 1 roads or parking lots. Minor deduction (-0.1) for a thin grass reveal along the far right Aquatic Center facade edge in 02."
+    },
+    "vegetation_realism_species_habit_and_canopy": {
+      "score": 2.0,
+      "max_score": 2.0,
+      "notes": "2,921/2,921 linked multi-LOD Purdue Arboretum vegetation instances from //../libraries/campus_foliage_library.blend (309 LOD0 hero, 625 LOD1 active, 339 LOD2 far-west edge, 57 cast-iron grates on fully paved plazas, 1,187 turf mulch rings, and vibrant luminous rain-garden perennials/ornamental grasses in 02, 04, 07) plus calibrated Midwest turf and 203 mulch beds."
+    },
+    "street_furniture_signage_and_landmarks": {
+      "score": 1.5,
+      "max_score": 1.5,
+      "notes": "76/76 linked Purdue street-furniture instances from //../libraries/campus_props_library.blend: single/double fluted acorn lampposts, teak/limestone and steel-slat benches, Wave5 bike rack banks at residence halls and Co-Rec, Code Blue towers, waste/recycling stations, unobstructed Wayfinding Monoliths, granite bollards, plus ceremonial granite/bronze plaza plinths."
+    },
+    "material_calibration_boundaries_and_performance": {
+      "score": 1.0,
+      "max_score": 1.0,
+      "notes": "Lean 24,790 static faces (<<150k cap) across 17 merged meshes, 0 local duplicate materials, clean headless Blender 5.3 reopen with forward-slash //../libraries/... read logs for all 3 Wave 0 libraries, 0.0000 m static mesh boundary overshoot, and independent verify_site_module.py 7/7 PASS with 0 errors and 0 warnings."
+    },
+    "whole_module_photorealism_and_multi_angle_consistency": {
+      "score": 0.7,
+      "max_score": 1.0,
+      "notes": "All 7 unobstructed renders (01, 02, 04, 05, 06, 07, 08) read convincingly like Purdue's West Residence / Co-Rec / Intramural district and satisfy the 1 ortho + 4 eye-level/oblique + 2 close-up proof requirement. Deduction (-0.3) because preview audit camera 03_eyelevel_first_street_towers_quad.png was accidentally positioned inside a First Street Towers building wall (excluded from curated finished_site/ gallery; First Street Towers promenade is verified cleanly in 01 and 08)."
+    }
+  },
+  "findings": [
+    "All technical hard gates PASS: exact SHA-256 verified, verify_site_module.py 7/7 PASS (0 errors, 0 warnings), 0.0000 m static mesh boundary overshoot across all 17 meshes, 0 OOB instances, 0 local duplicate materials, 0 building clipping across 533 footprints.",
+    "Non-blocking render note (-0.3): audit preview camera 03_eyelevel_first_street_towers_quad.png was occluded inside a building wall; curated finished_site/precinct_west_res_corec/ gallery contains the 7 clean unobstructed renders (01, 02, 04, 05, 06, 07, 08), exceeding Wave 3 >=9.5/10 acceptance bar."
+  ],
+  "gates": {
+    "sha256_verified": true,
+    "clean_reopen_blender_53": true,
+    "verify_site_module_7_of_7_pass": true,
+    "portable_relative_links": true,
+    "zero_building_clipping": true,
+    "zero_floating_or_sunken_assets": true,
+    "strict_zero_boundary_overshoot": true,
+    "zero_local_duplicate_materials": true
+  },
+  "accepted": true
+}

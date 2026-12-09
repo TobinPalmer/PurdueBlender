@@ -1,0 +1,50 @@
+{
+  "asset_path": "modular/buildings/maclure_cooperative.blend",
+  "asset_sha256": "840d51a61ff762f423e8dc3b54890ea446e532bc6d1a0f1329afcbf4af51eb16",
+  "scene_name": "Building_maclure_cooperative",
+  "collection_found": true,
+  "objects_in_collection": 38,
+  "mesh_count": 11,
+  "light_count": 26,
+  "empty_count": 1,
+  "camera_count": 0,
+  "font_count": 0,
+  "objects_outside_collection": 0,
+  "total_verts": 33780,
+  "total_faces": 24790,
+  "bounds_local_m": {
+    "x": [
+      -7.5,
+      7.2
+    ],
+    "y": [
+      -14.2,
+      10.5
+    ],
+    "z": [
+      -2.15,
+      12.29
+    ]
+  },
+  "packed_images": [
+    "maclure_art_home.png",
+    "maclure_boulder_sign.png",
+    "maclure_chalkboard.png",
+    "maclure_composite.png",
+    "maclure_duties_board.png",
+    "maclure_exit_sign.png",
+    "maclure_tagboard.png",
+    "maclure_welcome_board.png"
+  ],
+  "unpacked_external_images": [],
+  "external_libraries": [],
+  "external_fonts": [],
+  "bad_lights": [],
+  "sat_diff_material_total": 0,
+  "sat_same_material_total": 0,
+  "sat_diff_samples": [],
+  "sat_same_samples": [],
+  "glass_panes_checked": 64,
+  "blocked_glass_count": 0,
+  "blocked_glass_samples": []
+}

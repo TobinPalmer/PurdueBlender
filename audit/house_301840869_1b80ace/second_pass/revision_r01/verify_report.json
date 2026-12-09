@@ -1,0 +1,45 @@
+{
+  "asset_id": "massing_house_301840869_1b80ace",
+  "asset_path": "modular\\buildings\\massing_house_301840869_1b80ace.blend",
+  "sha256": "c8ad7ec04b34a050a774dae79950112e544e398982e4d53e9c763d110d07eca6",
+  "scene": "Building_massing_house_301840869_1b80ace",
+  "collection": "Asset_massing_house_301840869_1b80ace",
+  "object_count": 57,
+  "mesh_count": 6,
+  "total_verts": 56800,
+  "total_faces": 47715,
+  "light_count": 50,
+  "bad_visible_lights": [],
+  "stray_objects": [],
+  "materialless_meshes": [],
+  "material_count": 54,
+  "packed_images": [
+    "SK_AddressPlaque_Tex",
+    "SK_ArtBotanical_Tex",
+    "SK_ArtCampus_Tex",
+    "SK_HeritagePlaque_Tex",
+    "SK_RugMedallion_Tex",
+    "SK_SigKapBench_Tex"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "bounds_world_m": {
+    "min": [
+      -510.4399,
+      161.9986,
+      -2.35
+    ],
+    "max": [
+      -479.919,
+      202.4391,
+      12.82
+    ]
+  },
+  "sat_6mm_diff_count": 0,
+  "sat_6mm_same_count": 0,
+  "sat_6mm_diff_samples": [],
+  "sat_6mm_same_samples": [],
+  "glazing_checked": 338,
+  "blocked_glazing_count": 0,
+  "blocked_glazing_sample": []
+}

@@ -1,0 +1,331 @@
+{
+  "building_id": "maclure_cooperative",
+  "building_name": "Maclure Cooperative (128 Wiggins St., R137)",
+  "revision": "r02",
+  "asset_path": "modular/buildings/maclure_cooperative.blend",
+  "asset_sha256": "84a4448328c9e642531b159a0e3bcf3391b2418cdf5e309aee7deff950ce48ab",
+  "reviewer": "v-2",
+  "reviewed_at": "2026-12-08T20:35:00Z",
+  "score": 8.8,
+  "exterior_score": 8.8,
+  "interior_score": 9.05,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "max_points": 3.0,
+      "awarded": 2.8,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_01_south_hero_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_02_south_front_straight.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_05_west_chauncey_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_06_nw_corner.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_07_north_rear_parking.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_08_east_elev.png"
+      ],
+      "deductions": [
+        "-0.20: West 1F dining-room bay window (ext_01, ext_05, ext_06) is modeled as a boxy rectangular projection with a flat dark slab cap and undivided side panes showing raw pink interior wall, whereas 35_EXT_img-8619.jpg shows a 3-sided canted (angled) Victorian bay with angled framed sash windows and a sloped/hipped gray shingle roof."
+      ]
+    },
+    "signature_architecture": {
+      "max_points": 2.5,
+      "awarded": 2.05,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_01_south_hero_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_02_south_front_straight.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_03_se_porch_boulder_closeup.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p01_south_deck_swing_boulder.png"
+      ],
+      "deductions": [
+        "-0.20: Missing prominent Queen Anne closed-pediment horizontal eave-return cornices across the base of BOTH the SE front South cross-gable (ext_01, ext_02) and the SW West gable (ext_01, ext_05), clearly visible above the 2F windows in 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg.",
+        "-0.15: SE covered entry porch roof (ext_02, ext_03) is a flat-ended shed roof showing a white triangular gable end facing South, whereas 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg show a hipped SE porch roof with a sloped gray-shingle front hip wrapping smoothly around the SE corner.",
+        "-0.10: Central red-brick chimney (ext_01, ext_02, ext_05, ext_08) is noticeably too short/squat above the ridge flashing and topped with an oversized pale concrete cap; 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg show a tall, slender exposed red-brick shaft (~1.7-1.9 m above the ridge, comparable to a 2F window's height) with a flush brick top and narrow dark metal flue hood."
+      ]
+    },
+    "proportions_wings_roof": {
+      "max_points": 2.0,
+      "awarded": 1.9,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/esri_z20_fid822_overlay.png",
+        "audit/maclure_cooperative/second_pass/sources/ndhm_heights_2018.json",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_07_north_rear_parking.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_08_east_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_09_aerial_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_10_aerial_ne.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p02_east_recess_roof_junction.png"
+      ],
+      "deductions": [
+        "-0.10: Minor roof valley step/crease visible at the junction where the East cross-gable South slope meets the main East roof slope (ext_p02_east_recess_roof_junction.png), plus flat cap instead of hipped roof on West bay window."
+      ]
+    },
+    "materials_color_depth": {
+      "max_points": 1.5,
+      "awarded": 1.15,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_05_west_chauncey_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_06_nw_corner.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_08_east_elev.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p02_east_recess_roof_junction.png"
+      ],
+      "deductions": [
+        "-0.25: Procedural roof shingle brick courses are rotated 90 degrees (running vertically up-and-down the roof slope instead of horizontally parallel to the eaves) on ALL East-facing and West-facing roof planes — clearly visible on the main East slope and SE porch roof (ext_08, ext_p02, ext_10, plan_02) and main West slope (ext_05, ext_09, plan_03).",
+        "-0.10: Grazing-angle specular washout on the main West asphalt shingle roof slope in ext_06_nw_corner.png causes the shingles to read as a flat smooth beige plane; increase shingle roughness (~0.88-0.93) and lower Specular IOR Level (~0.20-0.25) so asphalt shingles stay crisp matte charcoal from every angle."
+      ]
+    },
+    "whole_building_consistency": {
+      "max_points": 1.0,
+      "awarded": 0.9,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_09_aerial_sw.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_10_aerial_ne.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p02_east_recess_roof_junction.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p03_north_backdoor_stoop.png"
+      ],
+      "deductions": [
+        "-0.10: Perpendicular roof slopes display inconsistent horizontal vs. vertical shingle coursing when viewed together at oblique corners (ext_09, ext_10, ext_p02)."
+      ]
+    }
+  },
+  "interior": {
+    "floor_levels_slabs": {
+      "max_points": 3.0,
+      "awarded": 2.8,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_00_bsm_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_01_1f_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_02_2f_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_03_3f_cad_cutaway.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_03_1f_living_sofa_windows.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_06_1f_office_guest.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p02_2f_hall_and_stair.png"
+      ],
+      "deductions": [
+        "-0.10: Full-height thin dark vertical wall seam runs straight down the 2F Community Bath North wall behind the mirror and vanity light bar (int_09b_2f_bath_vanity.png), plus a faint ceiling seam line in 2F Yeehaw (int_08).",
+        "-0.05: Baseboard stops ~8 cm short of the right corner in 1F Office (int_06_1f_office_guest.png) and shows a small stop gap at the SW notch corner in 1F Living (int_03_1f_living_sofa_windows.png).",
+        "-0.05: Small dark notch gap at the upper junction where the sloped 2F->3F stair stringer meets the 2F ceiling cutout (int_p02_2f_hall_and_stair.png)."
+      ]
+    },
+    "layout_evidence": {
+      "max_points": 3.0,
+      "awarded": 2.8,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/30_BSM_img-8303.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_01_1f_foyer_entry.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_08_2f_yeehaw_se.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09_2f_community_bath.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p03_2f_community_bath_check.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p05_bsm_bum_and_boiler.png"
+      ],
+      "deductions": [
+        "-0.10: 1F Foyer cast-iron radiator overlaps the right edge of the South window trim (int_01_1f_foyer_entry.png) instead of sitting cleanly on the solid wall beside the window (01_1F_img-8297.jpg), and int_01 crops most of the signature floor M tile inlay out of frame.",
+        "-0.10: Camera framing gaps: int_09 and int_p03 both stare directly into the solid shower end-wall and solid toilet-stall end panel instead of looking down the bath aisle showing the patterned shower curtains, showerheads, and stall doors (26_2F_1_2.jpg); int_p05 duplicates int_11 instead of showing the BUM TV console/barn door or Boiler Room; int_08 hides the Yeehaw dresser's 5 sculpted drawers/pulls behind its side panel."
+      ]
+    },
+    "signature_spaces": {
+      "max_points": 2.0,
+      "awarded": 1.7,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/04_1F_img-8289.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/11_1F_img-0562-wecompress-com.png",
+        "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/30_BSM_img-8303.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_02_1f_living_fireplace_piano.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_03_1f_living_sofa_windows.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_06_1f_office_guest.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_11_bsm_bum_lounge.png"
+      ],
+      "deductions": [
+        "-0.10: 1F Office desk chair (int_06) is a stiff 90-degree dark-gray slab with stick arms and the office lacks the printer stand/printer and wall decor seen in 11_1F_img-0562-wecompress-com.png.",
+        "-0.10: 1F Living parlor chairs (int_02, int_03) are boxy square blocks instead of Victorian oval-back chairs (04_1F_img-8289.jpg) with a bare flat coffee table, and Basement BUM seating (int_11) is two separate sofas colliding at their corner arms instead of a continuous L-shaped sectional with chaise (30_BSM_img-8303.jpg).",
+        "-0.10: 2F Bath double vanity sinks (int_09b) are chunky raised rectangular white blocks on top of the counter with stick faucets instead of recessed undermount/drop-in oval/rectangular basins with curved chrome faucets."
+      ]
+    },
+    "materials_ceilings_lighting": {
+      "max_points": 2.0,
+      "awarded": 1.75,
+      "citations": [
+        "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/04_1F_img-8289.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+        "audit/maclure_cooperative/second_pass/sources/tour/28_CAD_img-0228-orig.jpg",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09_2f_community_bath.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09b_2f_bath_vanity.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_10_3f_cad_dorm.png",
+        "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p04_3f_cad_dorm_reverse.png"
+      ],
+      "deductions": [
+        "-0.15: 2F Community Bath floor (int_09, int_09b, int_p03) renders as a completely smooth untextured light-gray sheet instead of the dark charcoal ceramic slate tile grid with grout lines shown in 26_2F_1_2.jpg.",
+        "-0.05: Key 1F/2F windows (especially Foyer 01_1F, Living 04_1F, Kitchen 12_1F) lack curtains or blinds despite crisp gathered curtains being modeled in Basement BUM.",
+        "-0.05: 3F CAD painted midnight-navy floor and sloped ceiling (int_10, int_p04) lack subtle painted tongue-and-groove plank / beadboard coursing visible in 28_CAD_img-0228-orig.jpg."
+      ]
+    }
+  },
+  "evidence": {
+    "fresh_open_check": "audit/maclure_cooperative/second_pass/revision_r02/fresh_open_check.json",
+    "verify_report": "audit/maclure_cooperative/second_pass/revision_r02/verify_r02.json",
+    "research_dossier": "research/second_pass/buildings/maclure_cooperative/README.md",
+    "sha256_verified_on_disk": "84a4448328c9e642531b159a0e3bcf3391b2418cdf5e309aee7deff950ce48ab",
+    "object_count": 38,
+    "mesh_count": 11,
+    "light_count": 26,
+    "empty_count": 1,
+    "camera_count": 0,
+    "font_count": 0,
+    "objects_outside_collection": 0,
+    "total_verts": 41567,
+    "total_faces": 31230,
+    "bounds_local_m": {
+      "x": [-7.5, 7.2],
+      "y": [-14.2, 10.5],
+      "z": [-2.172, 12.29]
+    },
+    "packed_images_count": 8,
+    "unpacked_external_images": 0,
+    "external_libraries": 0,
+    "external_fonts": 0,
+    "bad_lights": 0,
+    "sat_diff_material_total": 0,
+    "sat_same_material_total": 0,
+    "glass_panes_checked": 64,
+    "blocked_glass_count": 0
+  },
+  "reviewed_views": [
+    "audit/maclure_cooperative/second_pass/sources/esri_z20_fid822_overlay.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/35_EXT_img-8619.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/36_EXT_img-6426.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/37_EXT_img-6427.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/38_EXT_img-6430.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/39_EXT_12_1.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/01_1F_img-8297.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/02_1F_img-8298.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/04_1F_img-8289.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/07_1F_img-8294.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/11_1F_img-0562-wecompress-com.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/12_1F_img-0563-wecompress-com.png",
+    "audit/maclure_cooperative/second_pass/sources/tour/18_2F_img-8186.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/22_2F_img-8502-1.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/26_2F_1_2.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/28_CAD_img-0228-orig.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/30_BSM_img-8303.jpg",
+    "audit/maclure_cooperative/second_pass/sources/tour/33_BSM_laundry-room.jpg",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_01_south_hero_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_02_south_front_straight.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_03_se_porch_boulder_closeup.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_04_sw_deck_swing_closeup.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_05_west_chauncey_elev.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_06_nw_corner.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_07_north_rear_parking.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_08_east_elev.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_09_aerial_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_10_aerial_ne.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p01_south_deck_swing_boulder.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p02_east_recess_roof_junction.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_exterior/ext_p03_north_backdoor_stoop.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_01_1f_foyer_entry.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_02_1f_living_fireplace_piano.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_03_1f_living_sofa_windows.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_04_1f_study_dining_pocket.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_05_1f_kitchen_remodel.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_06_1f_office_guest.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_07_2f_the_tea_sw.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_08_2f_yeehaw_se.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09_2f_community_bath.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_09b_2f_bath_vanity.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_10_3f_cad_dorm.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_11_bsm_bum_lounge.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_12_bsm_laundry.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p01_1f_kitchen_sink_ranges.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p02_2f_hall_and_stair.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p03_2f_community_bath_check.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p04_3f_cad_dorm_reverse.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/int_p05_bsm_bum_and_boiler.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_00_bsm_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_01_1f_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_02_2f_cutaway.png",
+    "audit/maclure_cooperative/second_pass/revision_r02/renders_interior/plan_03_3f_cad_cutaway.png"
+  ],
+  "findings": [
+    {
+      "id": "EXT-R2-1",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "East & West roof shingle courses rotated 90 degrees vertically + grazing specular washout",
+      "details": "On ALL East-facing and West-facing roof planes (main East slope, SE porch roof, main West slope in ext_05, ext_08, ext_09, ext_10, ext_p02, plan_02, plan_03), procedural asphalt shingle bricks run vertically up-and-down the slope rather than horizontally parallel to the eaves. Assign proper slope-aligned UVs (U horizontal along eave, V up slope) or per-axis shingle material mapping so every single roof plane has horizontal shingle courses, and raise shingle roughness (~0.88-0.93) / lower Specular IOR Level (~0.20-0.25) to eliminate the smooth beige grazing washout on the West slope in ext_06_nw_corner.png."
+    },
+    {
+      "id": "EXT-R2-2",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "Missing Queen Anne horizontal pediment eave-return cornices on SE front gable & West gable",
+      "details": "In 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg, BOTH the projecting SE South front cross-gable and the front West gable have a continuous horizontal pent-eave / closed-pediment cornice projecting across the full base of the gable triangle directly above the 2F windows. Add crisp horizontal white cornice/fascia returns with subtle gray shingle pent flashing across both front gables (ext_01, ext_02, ext_05)."
+    },
+    {
+      "id": "EXT-R2-3",
+      "severity": "major",
+      "scope": "exterior",
+      "title": "SE covered entry porch roof should be hipped rather than shed with South gable end",
+      "details": "In 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg, the SE covered porch roof wraps cleanly as a hipped shingle slope on the South front corner (with level white fascia/gutter), not a shed roof exposing a flat white triangular siding gable facing South (ext_02, ext_03). Rebuild the SE porch roof as a clean hipped roof matching the reference photos."
+    },
+    {
+      "id": "EXT-R2-4",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "Central red-brick chimney proportions too short/squat & oversized concrete cap",
+      "details": "In 35_EXT_img-8619.jpg and 36_EXT_img-6426.jpg, the red-brick chimney rises tall and slender (~1.7-1.9 m above the main ridge, roughly as tall as a 2F window above the dark base flashing) with a flush brick top and narrow dark flue cap. Increase chimney height above the ridge (note: 5-ft LiDAR averages thin chimneys downward) and replace the wide pale overhanging cap with a flush brick top and slim metal flue hood."
+    },
+    {
+      "id": "EXT-R2-5",
+      "severity": "moderate",
+      "scope": "exterior",
+      "title": "West dining-room bay window geometry & East cross-gable valley crease",
+      "details": "(a) Convert the rectangular flat-capped West 1F dining bay window (ext_01, ext_05, ext_06) to a 3-sided canted Victorian bay with angled framed sash windows (including muntins/sills so raw interior pink wall does not show through undivided side glass) and a sloped/hipped gray shingle cap matching 35_EXT_img-8619.jpg; (b) tighten the minor step/crease along the East cross-gable South valley junction seen at the top center of ext_p02_east_recess_roof_junction.png."
+    },
+    {
+      "id": "INT-R2-1",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "2F Bath North wall vertical seam, 1F Office/Living baseboard corner gaps & 2F->3F stair ceiling notch",
+      "details": "(a) Eliminate the full-height dark vertical wall seam behind the mirror and vanity light on the 2F Community Bath North wall (int_09b_2f_bath_vanity.png) and the faint ceiling seam in 2F Yeehaw (int_08); (b) close the ~8 cm missing baseboard gap at the right corner of 1F Office (int_06) and the small baseboard stop gap at the SW notch corner in 1F Living (int_03); (c) seal the small dark notch where the 2F->3F stair stringer meets the 2F ceiling cutout (int_p02)."
+    },
+    {
+      "id": "INT-R2-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "2F Bath dark slate tile floor, recessed vanity sinks & unobstructed aisle/BUM/Yeehaw verification views",
+      "details": "(a) Give MC_Floor_Slate a dark charcoal ceramic tile grid with subtle grout lines matching 26_2F_1_2.jpg (currently renders as flat untextured light-gray plastic in int_09, int_09b, int_p03); (b) replace the chunky raised rectangular white vanity sink blocks in int_09b with recessed undermount/drop-in basins and curved chrome faucets; (c) re-aim int_09/int_p03 down the 2F Bath aisle from the North vanity end so the patterned shower curtains, showerheads, and toilet stall doors are clearly visible (not blocked by solid end walls), re-aim int_p05 to show the BUM TV console/barn door & Boiler Room (not a duplicate of int_11), pull int_01 slightly back so the full M foyer inlay is visible, and angle int_08 slightly to show the Yeehaw dresser's 5 sculpted drawers/brass pulls."
+    },
+    {
+      "id": "INT-R2-3",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "1F Foyer radiator placement, hero furniture polish (Office chair, Living parlor chairs, BUM sectional) & curtains/CAD planks",
+      "details": "(a) Shift the 1F Foyer dark-green radiator clear of the South window casing (int_01 vs 01_1F); (b) soften the rigid 90-degree 1F Office desk chair and add the printer stand/printer & wall art from 11_1F (int_06); (c) upgrade the 1F Living parlor chairs to Victorian oval-back silhouettes and add a wood serving tray on the espresso coffee table (04_1F); (d) merge the Basement BUM twin sofas into a cohesive L-shaped sectional without arm collision (30_BSM); (e) add window curtains/blinds in Foyer, Living, and Kitchen (matching Basement BUM quality) and subtle painted plank/beadboard texture to the 3F CAD navy floor and sloped ceiling (28_CAD)."
+    }
+  ],
+  "uncertainties": [
+    "Exact North and East exterior rear/side elevations have no street-level tour photos; window counts/placement on North and East are derived consistently from interior room photos (Kitchen, Office, Guest Bath/Bed, 2F Bath, 2F Boxcar/Pink Room) and Esri Z20 aerial roof outline."
+  ],
+  "gates": {
+    "correct_identity": true,
+    "reference_coverage": true,
+    "no_unresolved_material_discrepancies": false,
+    "fresh_open_check": true,
+    "expected_collection_export": true,
+    "portable_dependencies": true,
+    "no_footprint_orientation_scale_regression": true
+  },
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false
+}

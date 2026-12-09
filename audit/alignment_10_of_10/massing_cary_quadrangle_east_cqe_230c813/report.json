@@ -1,0 +1,135 @@
+{
+  "building_id": "massing_cary_quadrangle_east_cqe_230c813",
+  "rank": "R73",
+  "building_name": "Franklin Levering Cary Quadrangle East (CQE)",
+  "kind": "massing",
+  "coordinate_frame": "world",
+  "asset_file": "modular/buildings/massing_cary_quadrangle_east_cqe_230c813.blend",
+  "collection_name": "Asset_massing_cary_quadrangle_east_cqe_230c813",
+  "asset_sha256": "0231cdc1079c3ce5b66235039fda3eb90efbfb51ebf51239e91da540753d6604",
+  "gis_source": {
+    "provider": "Purdue University GIS (BuildingShapesZip4)",
+    "fid": 639,
+    "bldg_abbr": "CQE",
+    "address": "1016 W. Stadium Avenue, West Lafayette, IN 47906",
+    "cached_footprint": "audit/massing_cary_quadrangle_east_cqe_230c813/sources/purdue_building_shapes_fid639_cqe_2026-10-25.geojson",
+    "aerial_reference": "audit/massing_cary_quadrangle_east_cqe_230c813/second_pass/sources/cqe_orthophoto_footprint_overlay.png",
+    "gis_bbox_world_xy_m": [
+      [
+        -284.8783,
+        -270.8745
+      ],
+      [
+        510.8767,
+        592.9309
+      ]
+    ],
+    "gis_bbox_center_xy_m": [
+      -277.8764,
+      551.9038
+    ],
+    "gis_heading_mod90_deg": 0.2846
+  },
+  "master_placement_check": {
+    "mode": "direct_collection",
+    "linked_ok": true,
+    "library_filepath": "//modular\\buildings\\massing_cary_quadrangle_east_cqe_230c813.blend",
+    "in_scene_tree": true,
+    "live_master_bounds_world_m": [
+      [
+        -288.213,
+        -267.54
+      ],
+      [
+        508.659,
+        596.558
+      ],
+      [
+        -1.83,
+        18.45
+      ]
+    ]
+  },
+  "before_world_xy_centroid": [
+    -277.8764,
+    551.9038
+  ],
+  "after_world_xy_centroid": [
+    -277.8764,
+    551.9038
+  ],
+  "before_world_bounds_m": [
+    [
+      -288.2127,
+      -267.5401
+    ],
+    [
+      508.6587,
+      596.5585
+    ],
+    [
+      -1.83,
+      18.45
+    ]
+  ],
+  "after_world_bounds_m": [
+    [
+      -288.2127,
+      -267.5401
+    ],
+    [
+      508.6587,
+      596.5585
+    ],
+    [
+      -1.83,
+      18.45
+    ]
+  ],
+  "structural_wall_objects": [
+    "CQE_Exterior_Masonry"
+  ],
+  "structural_wall_bounds_world_m": [
+    [
+      -284.8786,
+      -270.8742
+    ],
+    [
+      510.7523,
+      593.0553
+    ],
+    [
+      -1.83,
+      17.61
+    ]
+  ],
+  "xy_error_m": 0.0,
+  "xy_delta_m": [
+    0.0,
+    0.0
+  ],
+  "rotation_err_deg": -0.0001,
+  "z_min_m": -1.83,
+  "z_max_m": 18.45,
+  "ground_elevation_notes": "Authentic 1928 Collegiate Gothic English-basement grounding verified visually and numerically: limestone entry steps & base trim (CQE_Exterior_Trim_Stone Z=[0.0, 18.45]) start cleanly flush at exterior grade Z = 0.000 m, daylit basement windows (CQE_Exterior_Glazing Z_min=0.11 m) sit cleanly above grade, and the intentional modeled walkable English basement (CQE_Interior_Basement / CQE_Exterior_Masonry) extends below grade to Z = -1.83 m.",
+  "neighbor_road_clearance": {
+    "overlap_clear": true,
+    "road_asphalt_min_m": 8.64,
+    "raised_curbs_min_m": 8.46,
+    "nearest_neighbors_mesh_to_mesh_m": {
+      "massing_cary_quadrangle_northeast_cqne_0a76fca": 9.76,
+      "massing_cary_quadrangle_south_cqs_7ee2283": 15.7,
+      "lambert_fieldhouse": 29.14,
+      "mackey_arena": 35.53
+    }
+  },
+  "fixes_applied": [],
+  "proposed_manifest_xy": null,
+  "manifest_notes": "Recommend @integrator refresh stale r1 bounds_world_m in manifest.json to current r02 bounds [[-288.2127, -267.5401], [508.6587, 596.5585], [-1.83, 18.45]].",
+  "evidence_files": {
+    "report": "audit/alignment_10_of_10/massing_cary_quadrangle_east_cqe_230c813/report.json",
+    "overlay_topdown": "audit/alignment_10_of_10/massing_cary_quadrangle_east_cqe_230c813/overlay_topdown.png",
+    "ground_elevation_check": "audit/alignment_10_of_10/massing_cary_quadrangle_east_cqe_230c813/ground_elevation_check.png"
+  },
+  "status": "ALIGNED_NO_FIX_NEEDED"
+}

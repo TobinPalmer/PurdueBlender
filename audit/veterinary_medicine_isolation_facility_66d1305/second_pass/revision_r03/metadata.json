@@ -1,0 +1,60 @@
+{
+  "asset_id": "massing_veterinary_medicine_isolation_facility_66d1305",
+  "rank": 170,
+  "building_name": "Veterinary Medicine Isolation Facility (VMIF)",
+  "address": "402 S University Street, West Lafayette, IN 47907",
+  "revision": "revision_r03",
+  "builder": "Tobin Mac",
+  "blender_version": "5.3.0",
+  "asset_path": "modular/buildings/massing_veterinary_medicine_isolation_facility_66d1305.blend",
+  "builder_script": "modular/buildings/build_massing_veterinary_medicine_isolation_facility_66d1305_second_pass.py",
+  "blend_sha256": "49b0b3c99ed1af3fb43c082a3cc72d1224e28274d75a4fcd33ed9505acd1fab3",
+  "addressed_review_r02_findings": {
+    "TECH-1": "Tucked all 4 VM_DarkBronze triangular mansard end-cap counter-flashing wedges strictly 25-32 mm beneath the VM_StandingSeam sloped mansard plane (and 13 mm above VM_WhiteRoof underside), eliminating all 3 triangulated tangent-plane diff-material SAT overlaps at 4 mm and 6 mm while keeping every re-entrant mansard junction completely sealed and visually watertight."
+  },
+  "contract": {
+    "scene": "Building_massing_veterinary_medicine_isolation_facility_66d1305",
+    "collection": "Asset_massing_veterinary_medicine_isolation_facility_66d1305",
+    "sole_collection": true,
+    "root_empty": "AssetRoot_massing_veterinary_medicine_isolation_facility_66d1305",
+    "root_location": [0.0, 0.0, 0.0],
+    "cameras": 0,
+    "stray_objects": 0,
+    "font_objects": 0,
+    "curve_datablocks": 0,
+    "font_datablocks": 0,
+    "external_libraries": 0,
+    "unpacked_images": 0,
+    "bad_visible_lights": 0
+  },
+  "geometry_and_lighting": {
+    "total_objects": 38,
+    "mesh_objects": 8,
+    "native_invisible_area_lights": 29,
+    "root_empties": 1,
+    "total_vertices": 28380,
+    "total_faces": 20865,
+    "triangulated_faces_audited": 43189,
+    "bounds_world_m": [
+      [-140.7435, -99.6736],
+      [-1055.5654, -1031.5172],
+      [-0.25, 6.77]
+    ]
+  },
+  "strict_triangulated_sat_audit": {
+    "audit_script": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/self_audit.py",
+    "audit_report": "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/audit_report.json",
+    "sat_4mm_diff_material": 0,
+    "sat_4mm_cross_same_material": 0,
+    "sat_6mm_diff_material": 0,
+    "sat_6mm_cross_same_material": 0,
+    "ext_glazing_faces_checked": 86,
+    "blocked_exterior_glazing": 0
+  },
+  "renders_confirmation": [
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/renders_exterior/ext_closeup_roof_reentrant_hvac.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/renders_exterior/ext_hero_nw.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/renders_exterior/ext_hero_ne.png",
+    "audit/massing_veterinary_medicine_isolation_facility_66d1305/second_pass/revision_r03/renders_exterior/ext_roof_ortho.png"
+  ]
+}

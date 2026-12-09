@@ -1,0 +1,37 @@
+{
+  "building_id": "massing_mcdonald_s_ab77b70",
+  "rank": 101,
+  "verifier": "verifier-1",
+  "asset_sha256": "360a84ac5816ee0013fe552a93f85a9f27c2a272789c69502f46c9c0de208f51",
+  "passed": true,
+  "xy_error_m": 0.545,
+  "rotation_err_deg": 0.08,
+  "z_min_m": 0.0,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Location proxy resolved (McDonald's, 605 Stadium Ave \u2014 private retail absent from Purdue GIS): live OSM Way 256640455 & Esri z=19 aerial confirm exact site (100% Z=2m walls <=0.30m, E/S walls <=0.07m, full-mesh center err 0.545m incl. NW corral, rot +0.08 deg at 37.90 deg). Clean Z_min=0.000m flush, drive-thru loop wraps cleanly (>=0.37m clear), neighbors clear. Linked in master; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_massing_mcdonald_s_ab77b70",
+    "mesh_object_count": 6,
+    "master_link_verified": true,
+    "coord_mode": "world",
+    "osm_way_verified": 256640455,
+    "evaluated_world_bounds_m": [
+      [
+        29.2146,
+        61.9478
+      ],
+      [
+        390.1869,
+        419.1607
+      ],
+      [
+        0.0,
+        6.89
+      ]
+    ],
+    "slice_pts_within_030m_osm_pct": 100.0,
+    "road_clearance_min_m": 0.37,
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; building and drive-thru loop align tightly to OSM/aerial and ground cleanly at Z=0.0."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "building_id": "university_hall",
+  "rank": 5,
+  "verifier": "verifier-1",
+  "asset_sha256": "bafb27ff805809caf4eb288acdb509c15c9a5326dc47b13bcc4d9ba37761e02e",
+  "passed": true,
+  "xy_error_m": 0.035,
+  "rotation_err_deg": 0.088,
+  "z_min_m": -0.0039,
+  "overlap_clear": true,
+  "proposed_manifest_xy": null,
+  "readme_notes": "Aligned to Purdue GIS FID 213 (UNIV, 672 Oval Dr) & Esri aerial; wall/plinth center err <=0.04m (Z=5m slice 0.13m, 99.7% <=0.30m), rot +0.09 deg (+1.12 deg CCW), exterior plinth/stairs flush Z=0.000m (Int_Ironwork -3.9mm internal), Oval Dr clear 4.68m from east stairs / 10.61m from walls, neighbors >10.6m. Placement_university_hall (-119.095, -236.530) verified; no fix needed.",
+  "findings": {
+    "collection_verified": "Asset_university_hall",
+    "mesh_object_count": 54,
+    "master_link_verified": true,
+    "master_placement_xyz_m": [
+      -119.095001,
+      -236.529999,
+      0.0
+    ],
+    "manifest_vs_master_delta_m": 0.0,
+    "evaluated_world_bounds_m": [
+      [
+        -138.6204,
+        -109.1911
+      ],
+      [
+        -258.7573,
+        -213.5227
+      ],
+      [
+        -0.0039,
+        30.45
+      ]
+    ],
+    "slice_pts_within_030m_gis_pct": 99.7,
+    "road_clearance_min_m": 4.68,
+    "subgrade_note": "Single internal object Int_Ironwork dips -0.0039m; exterior limestone plinth and east entry stairs sit flush at Z=0.000m.",
+    "visual_check": "overlay_topdown.png and ground_elevation_check.png inspected directly; all pavilions and projecting east stairs match aerial/GIS and ground cleanly on Z=0.0."
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "building_id": "massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "asset_path": "modular/buildings/massing_farmhouse_fraternity_purdue_chapter_0b8908b.blend",
+  "asset_sha256": "3887fdf5283833593c30768a5304163dd6a66f83d32b1c7d382c3af392aff1cb",
+  "scene_name": "Building_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "scene_matches": true,
+  "collection_name": "Asset_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "collection_exists": true,
+  "root_name": "AssetRoot_massing_farmhouse_fraternity_purdue_chapter_0b8908b",
+  "root_exists": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "objects_in_collection": 68,
+  "mesh_objects": [
+    "FH_Exterior_Shell",
+    "FH_Interior_Walkable",
+    "FH_Glazing",
+    "FH_Signage_Art"
+  ],
+  "total_verts": 76090,
+  "total_faces": 56128,
+  "light_count": 63,
+  "bad_visible_lights": [],
+  "leaked_objects": [],
+  "cameras_in_asset": [],
+  "packed_images": [
+    "FH_Tex_Art_Img",
+    "FH_Tex_Banner_Img",
+    "FH_Tex_Belt_Img",
+    "FH_Tex_Composite_Img",
+    "FH_Tex_Court_Img",
+    "FH_Tex_Crest_Img",
+    "FH_Tex_Exit_Img",
+    "FH_Tex_Flag_Img",
+    "FH_Tex_Monument_Img",
+    "FH_Tex_Portico_Img"
+  ],
+  "unpacked_images": [],
+  "external_libraries": [],
+  "unpacked_fonts": [],
+  "bounds_world_min": [
+    -508.3884,
+    -339.0478,
+    -3.25
+  ],
+  "bounds_world_max": [
+    -477.5363,
+    -299.7442,
+    16.18
+  ],
+  "bounds_local_min": [
+    -15.78,
+    -19.6864,
+    -3.25
+  ],
+  "bounds_local_max": [
+    14.9723,
+    19.62,
+    16.18
+  ],
+  "size_local_m": [
+    30.7523,
+    39.3064,
+    19.43
+  ],
+  "sat_diff_5mm": 0,
+  "sat_same_5mm": 0,
+  "sat_diff_6mm": 18,
+  "sat_same_6mm": 0,
+  "sat_diff_6mm_samples": [
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Ceiling_White",
+      "mat_b": "FH_Concrete",
+      "local_center": [
+        -12.715,
+        -7.246,
+        -1.675
+      ],
+      "plane_dist_mm": 5.988,
+      "area_m2": 0.11109
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Ceiling_White",
+      "mat_b": "FH_Concrete",
+      "local_center": [
+        -12.715,
+        -7.246,
+        1.73
+      ],
+      "plane_dist_mm": 5.988,
+      "area_m2": 0.13866
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Ceiling_White",
+      "mat_b": "FH_Concrete",
+      "local_center": [
+        -12.715,
+        -7.246,
+        5.07
+      ],
+      "plane_dist_mm": 5.988,
+      "area_m2": 0.10085
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Ceiling_White",
+      "mat_b": "FH_Concrete",
+      "local_center": [
+        -12.715,
+        -7.246,
+        8.12
+      ],
+      "plane_dist_mm": 5.988,
+      "area_m2": 0.09297
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Concrete",
+      "mat_b": "FH_Ceiling_White",
+      "local_center": [
+        -11.347,
+        -8.96,
+        0.041
+      ],
+      "plane_dist_mm": 5.989,
+      "area_m2": 0.11109
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Concrete",
+      "mat_b": "FH_Ceiling_White",
+      "local_center": [
+        -11.347,
+        -8.96,
+        3.608
+      ],
+      "plane_dist_mm": 5.989,
+      "area_m2": 0.13866
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Concrete",
+      "mat_b": "FH_Ceiling_White",
+      "local_center": [
+        -11.347,
+        -8.96,
+        6.725
+      ],
+      "plane_dist_mm": 5.989,
+      "area_m2": 0.10084
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Concrete",
+      "mat_b": "FH_Ceiling_White",
+      "local_center": [
+        -11.347,
+        -8.96,
+        9.729
+      ],
+      "plane_dist_mm": 5.989,
+      "area_m2": 0.09297
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Limestone_Trim",
+      "mat_b": "FH_Limestone_Split",
+      "local_center": [
+        11.458,
+        7.65,
+        1.021
+      ],
+      "plane_dist_mm": 5.955,
+      "area_m2": 0.099
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Limestone_Trim",
+      "mat_b": "FH_Trim_White",
+      "local_center": [
+        11.458,
+        7.65,
+        3.134
+      ],
+      "plane_dist_mm": 5.955,
+      "area_m2": 0.1782
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Limestone_Split",
+      "mat_b": "FH_Limestone_Trim",
+      "local_center": [
+        11.464,
+        5.2,
+        0.51
+      ],
+      "plane_dist_mm": 5.982,
+      "area_m2": 0.099
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Limestone_Split",
+      "mat_b": "FH_Limestone_Trim",
+      "local_center": [
+        11.464,
+        5.2,
+        0.51
+      ],
+      "plane_dist_mm": 5.963,
+      "area_m2": 0.099
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Trim_White",
+      "mat_b": "FH_Limestone_Trim",
+      "local_center": [
+        11.464,
+        5.2,
+        3.43
+      ],
+      "plane_dist_mm": 5.982,
+      "area_m2": 0.1782
+    },
+    {
+      "obj_a": "FH_Exterior_Shell",
+      "obj_b": "FH_Exterior_Shell",
+      "mat_a": "FH_Trim_White",
+      "mat_b": "FH_Limestone_Trim",
+      "local_center": [
+        11.464,
+        5.2,
+        3.43
+      ],
+      "plane_dist_mm": 5.963,
+      "area_m2": 0.1782
+    },
+    {
+      "obj_a": "FH_Interior_Walkable",
+      "obj_b": "FH_Interior_Walkable",
+      "mat_a": "FH_Ceiling_White",
+      "mat_b": "FH_Concrete",
+      "local_center": [
+        -0.015,
+        14.234,
+        -1.675
+      ],
+      "plane_dist_mm": 5.988,
+      "area_m2": 0.11109
+    }
+  ],
+  "sat_same_6mm_samples": [],
+  "glass_ext_faces": 588,
+  "blocked_glass_45cm": 0,
+  "blocked_glass_samples": []
+}
