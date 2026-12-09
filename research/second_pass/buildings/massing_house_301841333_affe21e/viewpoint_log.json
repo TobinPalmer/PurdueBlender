@@ -1,0 +1,72 @@
+{
+  "building_id": "massing_house_301841333_affe21e",
+  "building_name": "Delta Delta Delta Sorority — Gamma Iota Chapter House",
+  "rank": 194,
+  "address": "1200 Tower Dr, West Lafayette, IN 47906",
+  "coordinates_wgs84": {
+    "lat": 40.433633,
+    "lon": -86.923775
+  },
+  "purdue_gis": {
+    "fid": 627,
+    "bldg_abbr": "SODDD",
+    "building_n": "Delta Delta Delta",
+    "extrusion_ft": 35,
+    "extrusion_m": 10.67
+  },
+  "osm_way_id": 301841333,
+  "local_coordinates": true,
+  "placement_origin_xy_m": [-855.1682348028055, 694.7302276340654],
+  "rotation_deg": -4.98,
+  "sources": [
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/esri_z19_aerial.png",
+      "type": "orthophoto_top_down",
+      "provider": "Esri World Imagery (zoom 19)",
+      "view": "Top-down nadir",
+      "verified": ["double-cross-gabled roof ridges & 8 valleys", "semicircular South portico flat roof", "North rear vestibule", "curved front entry courtyard & steps"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/esri_z19_gis_overlay.png",
+      "type": "orthophoto_footprint_overlay",
+      "provider": "Esri World Imagery + OSM way 301841333",
+      "view": "Top-down nadir with yellow footprint polygon",
+      "verified": ["exact 55-vertex perimeter alignment"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_south_closeup.jpg",
+      "type": "oblique_aerial_45deg",
+      "provider": "Microsoft Bing Bird's Eye (dir=0, z21)",
+      "view": "South front elevation looking North",
+      "verified": ["4-column 2-story semicircular classical portico", "dark flat portico roof with white parapet rim", "arched 1F sunburst windows", "SW & SE triangular front gables", "two-tone buff brick & white limestone belt course", "curved plaza & central front steps"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_east_closeup.jpg",
+      "type": "oblique_aerial_45deg",
+      "provider": "Microsoft Bing Bird's Eye (dir=270, z21)",
+      "view": "East elevation looking West",
+      "verified": ["SE wing 1F arched windows", "East end triangular gable & ground-level enclosed brick exit stair", "NE wing rectangular 1F/2F windows", "East ridge exhaust vent"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_north_closeup.jpg",
+      "type": "oblique_aerial_45deg",
+      "provider": "Microsoft Bing Bird's Eye (dir=180, z21)",
+      "view": "North rear elevation looking South",
+      "verified": ["NW & NE rear triangular gables", "recessed North bay windows", "flat-roofed 1-story rear entry vestibule", "rear concrete walkway"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/bing_birdseye_z21_west_closeup.jpg",
+      "type": "oblique_aerial_45deg",
+      "provider": "Microsoft Bing Bird's Eye (dir=90, z21)",
+      "view": "West elevation looking East",
+      "verified": ["West end triangular gable", "NW kitchen roof exhaust vent & stack", "SW/NW ridge intersection", "portico side profile"]
+    },
+    {
+      "file": "audit/massing_house_301841333_affe21e/second_pass/sources/panhellenic_ddd_exterior_arched_windows.jpg",
+      "type": "street_level_closeup",
+      "provider": "Purdue Panhellenic Association (purduepanhellenic.com/cost/delta-delta-delta)",
+      "view": "Close-up of South front courtyard exterior wall",
+      "verified": ["pale cream-buff running-bond brick", "tall semicircular-arched 1F windows with white radial sunburst mullions", "recessed brick arch surrounds", "white limestone horizontal belt course", "black wrought-iron patio seating"]
+    }
+  ]
+}
