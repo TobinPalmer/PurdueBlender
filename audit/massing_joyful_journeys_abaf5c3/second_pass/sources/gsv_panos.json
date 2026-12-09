@@ -1,0 +1,65 @@
+{
+  "SVkbJsrBcb2AhXiYgzqpQA": {
+    "label": "south_lindberg_mid",
+    "lat": 40.44574994658146,
+    "lon": -86.91468964745546,
+    "date": "3-4",
+    "dist_m": 29.7
+  },
+  "XXjRUVDsSVbC7VRuKuAsCw": {
+    "label": "south_lindberg_se",
+    "lat": 40.44562460538595,
+    "lon": -86.91429785148073,
+    "date": "3-2",
+    "dist_m": 54.1
+  },
+  "-10EmyfjJqVL9BOIosqMhg": {
+    "label": "south_lindberg_sw",
+    "lat": 40.44575152293544,
+    "lon": -86.91505819580104,
+    "date": "3-4",
+    "dist_m": 43.8
+  },
+  "OL3q-bWLE3ZgxciYkVTQDA": {
+    "label": "south_lindberg_far_e",
+    "lat": 40.445793658782726,
+    "lon": -86.913837693599,
+    "date": "3-4",
+    "dist_m": 75.2
+  },
+  "ASSImOmvFf723IRPO1MtRg": {
+    "label": "south_lindberg_far_w",
+    "lat": 40.445766248527704,
+    "lon": -86.91554747378946,
+    "date": "3-4",
+    "dist_m": 78.9
+  },
+  "dwLo36gmVMy2rOfDQxRVlg": {
+    "label": "east_road_mid",
+    "lat": 40.446004477040525,
+    "lon": -86.914293263687,
+    "date": "3-4",
+    "dist_m": 32.4
+  },
+  "iomXNUX8DeavlIn3P7hjmw": {
+    "label": "east_road_ne",
+    "lat": 40.44641551962223,
+    "lon": -86.9143893014112,
+    "date": "3-4",
+    "dist_m": 50.5
+  },
+  "ELjSOwp8fUGPgRwRw3NqHg": {
+    "label": "west_road_mid",
+    "lat": 40.445756412556904,
+    "lon": -86.91530325595427,
+    "date": "3-4",
+    "dist_m": 60.5
+  },
+  "vVFv8awSJ7dt1jXrx8PHQA": {
+    "label": "north_drive",
+    "lat": 40.44667272582718,
+    "lon": -86.91451370668226,
+    "date": "3-4",
+    "dist_m": 74.1
+  }
+}
