@@ -2,7 +2,7 @@
   "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
   "building_name": "Ralph & Bettye Bailey Hall (BALY)",
   "mode": "exterior_only",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "coordinate_note": "Local XY in metres relative to manifest placement_origin_xy_m [308.008896, -22.748264]; +X East, +Y North, Z=0 at West sidewalk datum (187.20 m NAVD88). Camera positions without GPS are estimated from perspective geometry and labeled accordingly.",
   "viewpoints": [
     {
@@ -204,25 +204,57 @@
       "heading_deg": 155.0,
       "perspective": "NNW oblique architectural rendering",
       "lighting": "synthetic",
-      "limitations": "DESIGN INTENT ONLY — excluded from as-built counts where built photos P1/P2/P4/P5 differ (rendering had 5 curtain-wall rows vs 6 built)."
+      "limitations": "DESIGN INTENT ONLY — excluded from as-built counts where built photos P1/P2/P4/P5 differ (rendering had 5 curtain-wall rows vs 8 built)."
+    },
+    {
+      "id": "P9",
+      "source_file": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P9_repo_351_northwestern_east_se_2026.jpg",
+      "provider": "Existing repository street-level capture (origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/351_northwestern_hREHEY1Bc2p97mZ0kGFryg_yaw270.jpg)",
+      "url": "repo://origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/351_northwestern_hREHEY1Bc2p97mZ0kGFryg_yaw270.jpg",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09 (from origin/master)",
+      "resolution_px": [900, 600],
+      "faces_covered": ["east (outer 1-story wall e4, E_W4..E_W1, recessed NE wall e2)", "east C-notch spine (x=+1.50 m) & SE well west wall (x=+7.85 m)"],
+      "camera_position_local_xy_m": [60.34, -19.95],
+      "camera_position_status": "measured (GPS [-86.9093469, 40.4270105] refined to 0.59 px RMS on 5 roof/window corners)",
+      "camera_height_m": 2.80,
+      "distance_m": 46.4,
+      "heading_deg": 270.14,
+      "perspective": "90-deg HFOV rectilinear ground view from 351 Northwestern Ave looking due West",
+      "lighting": "clear sunny March daylight from SSE",
+      "limitations": "Southern end of e4 (y < -5 m) is behind 351 Northwestern house porch; leafless saplings and detached campus yard screen (x > +15.5 m) partially cross lower E_W1..E_W3, while E_W4 (Z=+2.31..+3.75 m, silver transom +3.35 m) and the entire x=+1.50 m C-notch spine are unobstructed."
+    },
+    {
+      "id": "P10",
+      "source_file": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P10_repo_372_northwestern_east_ne_2026.jpg",
+      "provider": "Existing repository street-level capture (origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/372_northwestern_p96xZR5Qx7JJ1MCKPoKlpQ_yaw180.jpg)",
+      "url": "repo://origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/372_northwestern_p96xZR5Qx7JJ1MCKPoKlpQ_yaw180.jpg",
+      "capture_date": "2026-03",
+      "retrieval_date": "2026-12-09 (from origin/master)",
+      "resolution_px": [900, 600],
+      "faces_covered": ["east (full 13.01 m recessed NE 2-story wall e2, 1-story north return e3, outer 1-story wall e4)", "north-facing 2-story C-notch arm (y=-5.30 m)"],
+      "camera_position_local_xy_m": [34.15, 46.05],
+      "camera_position_status": "measured (GPS [-86.9096698, 40.4276120] refined to 0.77 px RMS on 5 building corners)",
+      "camera_height_m": 2.80,
+      "distance_m": 37.8,
+      "heading_deg": 180.62,
+      "perspective": "90-deg HFOV rectilinear ground view from 372 Northwestern Ave looking due South across Northwestern Ave",
+      "lighting": "clear sunny March daylight",
+      "limitations": "Steep foreshortening on e4; completely unobstructed leafless view of the entire 13.01 m e2 wall (proving 0 windows on both F1 and F2), e3 return, and y=-5.30 m upper C-notch parapet."
     }
   ],
   "missing_viewpoints": [
     {
-      "target": "Ground-level frontal/oblique view of outer 1-story East wall (e4) along Northwestern Ave lawn/drive and east-facing C-notch spine (x=+1.5 m)",
+      "target": "Close frontal ground view of South Floor-1 Vestibule doors (e11) and Storage overhead door (e7) beneath the South loading canopy, and lower half of East service door E_D1",
       "sources_checked": [
-        "Purdue Newsroom & Purdue Today (2013-2015 construction & dedication releases), PMO website & newsletter archive, Purdue OEP",
-        "Purdue University Libraries Digital Collections, Campus Buildings Historic DB (#304), and Quartex e-Archives",
-        "Purdue Board of Trustees Physical Facilities Committee agendas, minutes, and bid tabulations 2010-2014 (bot/36366, bot/37380, bot/42972, bot/46130, bot/50365, bot/54660)",
-        "Purdue University ArcGIS Online organization catalog (2,479 public services, including BuildingShapesZip4, BldgAccessibleEntry_view, Merge Bailey campus_buildings_4_29, and spatial photo layers)",
-        "IGIO IndianaMap multi-year ImageServers 2014-2025 (lossless PNG exports of Indiana_2018_Imagery & Indiana_2023_Imagery resolved South F2 windows S2_W5..S2_W7, e5 red-brick screen wall, windowless south-facing C-notch arm, and SE 4-fan AHU; see D4)",
-        "Schmidt Associates (project/post sitemaps & WP REST API), LHB Engineering, and Kettelhut Construction",
-        "Purdue Exponent, WBAA Public Radio, WLFI TV-18, Journal & Courier (ungated), Inside Indiana Business, Building Indiana, and Purdue/PMO YouTube tour/dedication metadata",
-        "Neighboring property photo galleries (Pi Kappa Phi 330 N Grant St purduepikapps.com; Weida 331 Northwestern Ave weidaapartments.com)",
-        "Wikimedia Commons (500m geosearch & categories), Flickr public search/API, KartaView, Panoramax",
-        "Tippecanoe County Beacon (HTTP 403 bot-gated — skipped per brief); OnBoard BOT portal (login-gated — skipped)"
+        "Purdue Newsroom & Purdue Today (2013-2015 construction & dedication releases), PMO website & newsletter archive, Purdue OEP (including BALY & Dudley EAA photos)",
+        "Existing PurdueBlender repository neighbor dossiers & sources in origin/master (kappa_delta 351/358/372 Northwestern Ave views resolved e2, e3, e4, E_W4, and all C-notch upper walls in P9, P10, D6!)",
+        "Purdue University Libraries Digital Collections, Campus Buildings Historic DB (#304), Quartex e-Archives, and BOT Physical Facilities agendas/minutes 2010-2014",
+        "Purdue University ArcGIS Online catalog (2,479 services) and IGIO IndianaMap multi-year ImageServers 2014-2025 (lossless PNGs D4 & D5)",
+        "Schmidt Associates, LHB Engineering, Kettelhut Construction, Purdue Exponent, WBAA, WLFI, Building Indiana, YouTube tours, Pi Kappa Phi & Weida galleries, Commons, Flickr, KartaView, Panoramax",
+        "Tippecanoe County Beacon (HTTP 403 bot-gated — skipped per brief); unofficial Google Street View network endpoints (prohibited by brief §6 — never queried)"
       ],
-      "mitigation": "South F2 above the canopy (3 single office windows S2_W5..S2_W7), e5 red-brick screen wall, SE 4-fan AHU, and south-facing C-notch arm are now directly resolved via lossless off-nadir 2023/2018 IGIO PNGs (D4). Remaining unseen e4 ground wall is tightly constrained by FID 411 (G2), Schmidt Associates First Floor Plan (P3: 4 LR1 windows + 2 doors), 2018 3DEP LiDAR 1m grid (L4: Z=+8.00 m 1-story parapet), D4 concrete stoops/pads, and P5 NE photo confirming red brick + twin cast-stone frieze bands + coping on e3."
+      "mitigation": "Every principal elevation (North, West, East, South), all 4 corners, all 3 roof levels, and all 4 C-notch upper walls now have direct photographic or lossless off-nadir aerial verification (P1-P10, A1-A2, D1-D7). Only the shaded Floor-1 door heads inside the South canopy notches (e11, e7) and E_D1/E_D2 exact leaf heights remain constrained by calibrated Schmidt Associates Floor 1 Plan (P3), FID 411 (G2), and Purdue dedication records (H4, H5)."
     }
   ]
 }

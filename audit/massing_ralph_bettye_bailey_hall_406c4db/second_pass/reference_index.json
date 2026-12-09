@@ -2,7 +2,7 @@
   "building_id": "massing_ralph_bettye_bailey_hall_406c4db",
   "building_name": "Ralph & Bettye Bailey Hall (BALY)",
   "address": "359 Northwestern Avenue, West Lafayette, IN 47906",
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-09",
   "additional_data_sources": [
     {
       "id": "G2",
@@ -198,8 +198,8 @@
       "features_shown": [
         "Near-orthogonal frontal elevation of entire North face",
         "NE logo block: buff-brick panel in cast-stone border, 3D black/white eighth-note sculpture, RALPH & BETTYE BAILEY HALL dimensional letters",
-        "North recessed 7-column x 6-row clear-anodized silver aluminum curtain wall on low buff-brick curb, buff-brick spandrel above",
-        "NW Lounge wing: 2 wide 3-column windows per floor (F1 3x3 sitting on watertable, F2 3x2), twin cast-stone frieze bands, coping"
+        "North recessed 9-column x 8-row clear-anodized silver aluminum curtain wall on low buff-brick curb, buff-brick spandrel above",
+        "NW Lounge wing: 2 wide 3-column windows per floor (F1 3x3 sitting on watertable, F2 3x3), twin cast-stone frieze bands, coping"
       ],
       "approximate_viewpoint": {
         "position_local_xy_m": [
@@ -671,6 +671,162 @@
         "heading_deg": 0.0,
         "perspective": "orthographic 0.5m local XY grid with point-elevation labels + P5 oblique crop",
         "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P9",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P9_repo_351_northwestern_east_se_2026.jpg",
+        "bytes": 90173,
+        "width_px": 900,
+        "height_px": 600,
+        "original_width_px": 900,
+        "original_height_px": 600,
+        "sha256": "d1b2ece7e4a4b9ea3114f96bbbd883c0341d65538581ae7546121688cb5d7c78"
+      },
+      "url": "repo://origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/351_northwestern_hREHEY1Bc2p97mZ0kGFryg_yaw270.jpg",
+      "page_url": null,
+      "provider": "PurdueBlender repository existing source (origin/master kappa_delta streetview station 351 Northwestern Ave, GPS [-86.9093469, 40.4270105])",
+      "author_license": "Existing committed repository reference (Google Street View capture, March 2026; read via git show per AGENT_BRIEF.md section 6)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "east (outer 1-story wall e4, E_W4..E_W1, recessed NE 2-story wall e2)",
+        "east C-notch spine (x=+1.50 m) and SE well west wall (x=+7.85 m)"
+      ],
+      "features_shown": [
+        "Direct ESE street-level view of outer 1-story East wall e4 and window E_W4 (measured Z=+2.31..+3.75 m, silver horizontal transom Z=+3.35 m, 1 col x 2 rows)",
+        "Direct unobstructed view of the stepped-back 2-story East-facing C-notch spine (x=+1.50 m, y=-5.30..+5.94 m) confirming solid red brick, twin cast-stone frieze bands, coping, and 0 windows",
+        "Distinguishes detached campus service/dumpster screen at x > +15.5 m from Bailey Hall wall e4"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          60.34,
+          -19.95
+        ],
+        "camera_height_m": 2.8,
+        "heading_deg": 270.14,
+        "perspective": "90-deg HFOV rectilinear ground view looking due West from 351 Northwestern Ave",
+        "basis": "GPS [-86.9093469, 40.4270105] refined to 0.59 px RMS on 5 FID 411/LiDAR corners"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "P10",
+      "kind": "photo",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/P10_repo_372_northwestern_east_ne_2026.jpg",
+        "bytes": 117522,
+        "width_px": 900,
+        "height_px": 600,
+        "original_width_px": 900,
+        "original_height_px": 600,
+        "sha256": "5703943840129dccd112dedd54a3365ad0c365b6c77b043df9f63564334a37b8"
+      },
+      "url": "repo://origin/master:research/second_pass/buildings/kappa_delta/sources/streetview/372_northwestern_p96xZR5Qx7JJ1MCKPoKlpQ_yaw180.jpg",
+      "page_url": null,
+      "provider": "PurdueBlender repository existing source (origin/master kappa_delta streetview station 372 Northwestern Ave, GPS [-86.9096698, 40.4276120])",
+      "author_license": "Existing committed repository reference (Google Street View capture, March 2026; read via git show per AGENT_BRIEF.md section 6)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-03",
+      "faces_shown": [
+        "east (full 13.01 m recessed NE 2-story wall e2, 1-story north return e3, outer 1-story wall e4)",
+        "north-facing 2-story C-notch arm (y=-5.30 m)"
+      ],
+      "features_shown": [
+        "Leafless March 2026 NNE view exposing the ENTIRE 13.01 m recessed NE 2-story East wall e2 (both northern and southern halves of F1 and F2) and proving 0 windows and 0 doors",
+        "Confirms 1-story North return e3 (0 openings, Z=+8.00 m coping) and windowless North-facing 2-story C-notch upper parapet at y=-5.30 m"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          34.15,
+          46.05
+        ],
+        "camera_height_m": 2.8,
+        "heading_deg": 180.62,
+        "perspective": "90-deg HFOV rectilinear ground view looking due South from 372 Northwestern Ave",
+        "basis": "GPS [-86.9096698, 40.4276120] refined to 0.77 px RMS on 5 FID 411/LiDAR corners"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D6",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D6_east_and_cnotch_repo_verification.jpg",
+        "bytes": 260448,
+        "width_px": 1600,
+        "height_px": 1140,
+        "original_width_px": 1600,
+        "original_height_px": 1140,
+        "sha256": "ba2585efff59900f40a4468e3effeaa78ec6f1a8f10575012b52866a9e33d629"
+      },
+      "url": "Derived from P9 (351 Northwestern yaw270) + P10 (372 Northwestern yaw180) + A1 IGIO 2023 orthophoto + FID 411/LiDAR 3D camera calibration",
+      "page_url": null,
+      "provider": "Derived 3D photogrammetric East & C-notch verification sheet by second-pass research agent",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Computed 2026-12-09",
+      "faces_shown": [
+        "east (e2, e3, e4)",
+        "east C-notch upper walls (x=+1.50 m, y=-5.30 m)"
+      ],
+      "features_shown": [
+        "Sub-pixel 3D wireframe overlays on P9 (0.59 px RMS) and P10 (0.77 px RMS) closing review_r01 reference_coverage gate",
+        "10x zoom and radiometric profile of E_W4 proving Z=+2.31..+3.75 m window box and Z=+3.35 m silver aluminum transom bar (1 col x 2 rows)",
+        "Verifies 0 windows on entire e2 wall and all C-notch upper walls, and separates detached East campus yard screen (x > +15.5 m) from e4"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": null,
+        "perspective": "composite calibrated ground-view wireframe overlays + aerial context + 10x window zoom",
+        "basis": "calibrated to FID 411 and 2018 3DEP LiDAR"
+      },
+      "design_intent_only": false
+    },
+    {
+      "id": "D7",
+      "kind": "derived_analysis",
+      "file_meta": {
+        "local_path": "audit/massing_ralph_bettye_bailey_hall_406c4db/second_pass/sources/D7_west_recess_signage_sculpture_and_optics.jpg",
+        "bytes": 334723,
+        "width_px": 1600,
+        "height_px": 1180,
+        "original_width_px": 1600,
+        "original_height_px": 1180,
+        "sha256": "a22f81c9b21e9f2e29486c19a7c8e3bfe4ca2231f51b314779801f2cd5abce43"
+      },
+      "url": "Derived from P1, P2, P4, P5, P7, P8, L4 LiDAR, and sp_render radiometric calibration",
+      "page_url": null,
+      "provider": "Derived stereo photogrammetric & shader calibration sheet by second-pass research agent",
+      "author_license": "Derived academic measurement sheet",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Computed 2026-12-09",
+      "faces_shown": [
+        "west entrance bay (e15-e17)",
+        "north logo panel (e1)",
+        "signage, 3-layer sculpture, and brick/glazing materials"
+      ],
+      "features_shown": [
+        "Stereo P1+P2 proof (0.007 m convergence) that West upper buff wall (Z >= +4.35 m) sits at x=-12.05 m (0.22 m 1-brick setback) while only the Floor-1 storefront vestibule recesses 1.104 m to x=-11.166 m with red-brick jamb piers (resolving r01/r04 West lettering clip)",
+        "Exact 3-layer 3D eighth-note sculpture vertex/arc coordinates (d=+0.28 m pierced black wedge w/ R=0.315 m circular cutout, d=+0.14 m recessed white notehead + hook backing, d=+0.22 m foreground white curved flag + stem blade)",
+        "Exact P7 (3924x2472) geometric sans-serif glyph table (stroke 0.182 H, span 7.50 H) and co-illuminated brick/recessed-mortar/specular/low-E-glazing + CW Row 5 shadow-box calibration"
+      ],
+      "approximate_viewpoint": {
+        "position_local_xy_m": [
+          0.0,
+          0.0
+        ],
+        "camera_height_m": null,
+        "heading_deg": null,
+        "perspective": "composite close-up photogrammetric & radiometric specification",
+        "basis": "calibrated to FID 411, 2018 LiDAR, and P1-P8 native pixel arrays"
       },
       "design_intent_only": false
     }
