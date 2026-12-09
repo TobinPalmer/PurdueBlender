@@ -1,0 +1,40 @@
+{
+  "building_id": "owen_hall",
+  "asset_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\owen_hall.blend",
+  "sha256": "100313f1d1ef1aa3e57631ccccdbf7465557b0c9ecee824bab7c001f9dbaa944",
+  "meshes": 12,
+  "lights": 511,
+  "stray_objects": [],
+  "cameras_in_saved_file": [],
+  "fonts_in_saved_file": [],
+  "bad_visible_lights": 0,
+  "packed_images": [
+    "owen_art_1.png",
+    "owen_art_2.png",
+    "owen_exit_sign.png",
+    "owen_ext_plaque.png",
+    "owen_hussar_crest.png",
+    "owen_laundry_sign.png",
+    "owen_lobby_sign.png"
+  ],
+  "unpacked_external_images": [],
+  "linked_libraries": [],
+  "bounds_local_m": {
+    "x": [
+      -51.279,
+      43.6661
+    ],
+    "y": [
+      -53.5274,
+      55.7141
+    ],
+    "z": [
+      -1.25,
+      11.0
+    ]
+  },
+  "sat_polygon_diff_count": 0,
+  "sat_polygon_same_count": 0,
+  "exterior_glass_faces_checked": 616,
+  "blocked_exterior_glazing": 0
+}

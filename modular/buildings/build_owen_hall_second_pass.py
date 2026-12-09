@@ -208,9 +208,9 @@ def make_brick_mat(name="OWEN_Purdue_Red_Brick"):
     nt = mat.node_tree; nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.90
+    bsdf.inputs["Roughness"].default_value = 0.92
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.12
+        bsdf.inputs["Specular IOR Level"].default_value = 0.08
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     add_xy = nt.nodes.new("ShaderNodeMath"); add_xy.operation = "ADD"
@@ -223,9 +223,9 @@ def make_brick_mat(name="OWEN_Purdue_Red_Brick"):
 
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.offset = 0.5
-    br.inputs["Color1"].default_value = (0.145, 0.034, 0.018, 1.0)
-    br.inputs["Color2"].default_value = (0.095, 0.022, 0.012, 1.0)
-    br.inputs["Mortar"].default_value = (0.30, 0.27, 0.23, 1.0)
+    br.inputs["Color1"].default_value = (0.090, 0.015, 0.0075, 1.0)
+    br.inputs["Color2"].default_value = (0.058, 0.009, 0.0045, 1.0)
+    br.inputs["Mortar"].default_value = (0.24, 0.21, 0.18, 1.0)
     br.inputs["Scale"].default_value = 3.6
     br.inputs["Mortar Size"].default_value = 0.022
     br.inputs["Brick Width"].default_value = 0.82
@@ -579,8 +579,8 @@ def build_materials():
     M["dark_bronze"] = make_pbr_mat("OWEN_Dark_Bronze", (0.048, 0.042, 0.036), roughness=0.34, metallic=0.78)
     M["galv_mech"]   = make_pbr_mat("OWEN_Roof_Mechanical", (0.46, 0.48, 0.50), roughness=0.46, metallic=0.72)
     M["black_iron"]  = make_pbr_mat("OWEN_Black_Steel", (0.032, 0.034, 0.038), roughness=0.38, metallic=0.78)
-    M["glass_ext"]   = make_glass_mat("OWEN_Glass_Exterior", ext_tint=(0.14, 0.19, 0.23), int_tint=(0.94, 0.96, 0.98), alpha=0.36, rough=0.020, min_refl=0.26, max_refl=0.72)
-    M["glass_frost"] = make_glass_mat("OWEN_Glass_Frosted", ext_tint=(0.30, 0.36, 0.39), int_tint=(0.82, 0.86, 0.88), alpha=0.34, rough=0.18, min_refl=0.18, max_refl=0.48)
+    M["glass_ext"]   = make_glass_mat("OWEN_Glass_Exterior", ext_tint=(0.048, 0.075, 0.102), int_tint=(0.94, 0.96, 0.98), alpha=0.38, rough=0.018, min_refl=0.30, max_refl=0.78)
+    M["glass_frost"] = make_glass_mat("OWEN_Glass_Frosted", ext_tint=(0.18, 0.24, 0.28), int_tint=(0.82, 0.86, 0.88), alpha=0.34, rough=0.18, min_refl=0.22, max_refl=0.52)
     M["boxwood"]     = make_pbr_mat("OWEN_Boxwood_Shrub", (0.020, 0.072, 0.016), roughness=0.88, bump_scale=34.0, bump_strength=0.42, noise_var=0.32)
     M["mulch"]       = make_pbr_mat("OWEN_Dark_Mulch", (0.08, 0.052, 0.032), roughness=0.95, bump_scale=32.0, bump_strength=0.32, noise_var=0.22)
     M["turf"]        = make_pbr_mat("OWEN_Courtyard_Turf", (0.085, 0.19, 0.055), roughness=0.92, bump_scale=24.0, bump_strength=0.18, noise_var=0.20)
@@ -613,13 +613,14 @@ def build_materials():
     M["lum_diff"]    = make_pbr_mat("OWEN_Luminaire_Diffuser", (0.98, 0.96, 0.92), roughness=0.22, emission_col=(1.0, 0.97, 0.90), emission_str=2.8)
     M["det_red"]     = make_pbr_mat("OWEN_Accent_Crimson", (0.48, 0.04, 0.04), roughness=0.40)
 
-    # 6 Self-Contained Packed RGBA Image Textures!
-    M["ext_plaque"]  = make_image_mat("OWEN_Ext_Plaque", "owen_ext_plaque.png", roughness=0.34, metallic=0.35)
-    M["lobby_sign"]  = make_image_mat("OWEN_Lobby_Sign", "owen_lobby_sign.png", roughness=0.30, coat=0.15)
-    M["hussar_sign"] = make_image_mat("OWEN_Hussar_Crest", "owen_hussar_crest.png", roughness=0.32, coat=0.15)
-    M["art_1"]       = make_image_mat("OWEN_Art_Print_1", "owen_art_1.png", roughness=0.42)
-    M["art_2"]       = make_image_mat("OWEN_Art_Print_2", "owen_art_2.png", roughness=0.42)
-    M["exit_sign"]   = make_image_mat("OWEN_Exit_Sign", "owen_exit_sign.png", roughness=0.30, emission=1.8)
+    # 7 Self-Contained Packed RGBA Image Textures!
+    M["ext_plaque"]   = make_image_mat("OWEN_Ext_Plaque", "owen_ext_plaque.png", roughness=0.34, metallic=0.35)
+    M["lobby_sign"]   = make_image_mat("OWEN_Lobby_Sign", "owen_lobby_sign.png", roughness=0.30, coat=0.15)
+    M["laundry_sign"] = make_image_mat("OWEN_Laundry_Sign", "owen_laundry_sign.png", roughness=0.30, coat=0.15)
+    M["hussar_sign"]  = make_image_mat("OWEN_Hussar_Crest", "owen_hussar_crest.png", roughness=0.32, coat=0.15)
+    M["art_1"]        = make_image_mat("OWEN_Art_Print_1", "owen_art_1.png", roughness=0.42)
+    M["art_2"]        = make_image_mat("OWEN_Art_Print_2", "owen_art_2.png", roughness=0.42)
+    M["exit_sign"]    = make_image_mat("OWEN_Exit_Sign", "owen_exit_sign.png", roughness=0.30, emission=1.8)
     return M
 
 
@@ -1175,10 +1176,10 @@ def build_wing_shell(mg_wall, mg_win, mg_roof, mg_stair, u0, u1, is_west, M):
                     tu1 = tu0 + du_s - 0.004
                     zt = za_f + (k + 1) * dz_s
                     mg_stair.add_box(tu0, tu1, fv0, fv1, zt - dz_s - 0.008, zt, M["terrazzo"])
-                # Sloped open tubular-steel & brushed-aluminum balustrade strictly parallel to flight stringer (BOTH flights!)
+                # Sloped open tubular-steel & brushed-aluminum balustrade strictly parallel to flight stringer, terminating FLUSH on end newel posts (ZERO stub overhang!)
                 za_u0, za_u1 = (za_f, zb_f) if go_right_f else (zb_f, za_f)
                 v_rail = (vm_mid - 0.032) if ifl == 0 else (vm_mid + 0.032)
-                ru_a, ru_b = fl_u0 + 0.03, fl_u1 - 0.03
+                ru_a, ru_b = fl_u0 + 0.09, fl_u1 - 0.09
                 f_span = fl_u1 - fl_u0
                 zp_a = za_u0 + ((ru_a - fl_u0) / f_span) * (za_u1 - za_u0)
                 zp_b = za_u0 + ((ru_b - fl_u0) / f_span) * (za_u1 - za_u0)
@@ -1187,9 +1188,14 @@ def build_wing_shell(mg_wall, mg_win, mg_roof, mg_stair, u0, u1, is_west, M):
                 mg_stair.add_prism_uz(bot_poly, v_rail - 0.018, v_rail + 0.018, M["black_iron"])
                 mg_stair.add_prism_uz(top_poly, v_rail - 0.022, v_rail + 0.022, M["aluminum"])
                 for ib in range(7):
-                    bu = fl_u0 + 0.09 + ib * ((fl_u1 - fl_u0 - 0.18) / 6.0)
+                    bu = ru_a + ib * ((ru_b - ru_a) / 6.0)
                     zpb = za_u0 + ((bu - fl_u0) / f_span) * (za_u1 - za_u0)
-                    mg_stair.add_cylinder(bu, v_rail, zpb + 0.062, zpb + 0.890, 0.013, 8, M["black_iron"])
+                    is_end = (ib == 0 or ib == 6)
+                    if is_end:
+                        # Solid steel end newel post cleanly terminating both sloped rails (ZERO rail stub!)
+                        mg_stair.add_cylinder(bu, v_rail, zpb + 0.008, zpb + 0.946, 0.022, 10, M["black_iron"])
+                    else:
+                        mg_stair.add_cylinder(bu, v_rail, zpb + 0.062, zpb + 0.890, 0.013, 8, M["black_iron"])
 
 
 # ---------------------------------------------------------------------------
@@ -2441,10 +2447,10 @@ def build_central_commons_interior(coll, root, M):
             mg_fn.add_cylinder(lx_s, ly_s, Z_BSMT_FL + 0.012, Z_BSMT_FL + 0.775, 0.022, 8, M["stainless"])
     mg_fn.add_cylinder(-13.40, 4.78, Z_BSMT_FL + 0.885, Z_BSMT_FL + 1.16, 0.015, 10, M["stainless"])
     mg_fn.add_cylinder(-13.40, (4.78, 4.96), Z_BSMT_FL + 1.15, 0.0, 0.014, 8, M["stainless"], axis="V")
-    # Framed Wall Sign & Rules Board on South Wall East of Doorway (-7.9..-4.5)
+    # Framed Dedicated "OWEN HALL CENTRAL LAUNDRY" Wall Sign on South Wall East of Doorway (-5.6..-3.4)
     mg_fn.add_box(-5.60, -3.40, 4.63, 4.67, Z_BSMT_FL + 1.35, Z_BSMT_FL + 2.15, M["walnut"])
     mg_fn.add_uv_quad((-3.48, 4.68, Z_BSMT_FL + 1.42), (-5.52, 4.68, Z_BSMT_FL + 1.42),
-                      (-5.52, 4.68, Z_BSMT_FL + 2.08), (-3.48, 4.68, Z_BSMT_FL + 2.08), M["lobby_sign"])
+                      (-5.52, 4.68, Z_BSMT_FL + 2.08), (-3.48, 4.68, Z_BSMT_FL + 2.08), M["laundry_sign"])
     # TWO Parallel Central Stainless Laundry Folding Islands (v = 9.2..10.6 AND v = 13.8..15.2 -> breaks up cavernous empty floor!)
     for iv_fi, v_mid_fi in enumerate((9.90, 14.50)):
         mg_fn.add_box(-14.40, -7.60, v_mid_fi - 0.72, v_mid_fi + 0.72, Z_BSMT_FL + 0.86, Z_BSMT_FL + 0.92, M["stainless"])
