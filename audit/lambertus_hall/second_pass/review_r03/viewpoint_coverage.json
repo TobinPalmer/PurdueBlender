@@ -1,0 +1,22 @@
+{
+  "building_id": "lambertus_hall",
+  "revision": "r03",
+  "note": "Reviewer viewpoint coverage. All renders are on the reviewer cache copy (SHA 2010f030...51f2). Full-resolution PNGs are in cache/lambertus_hall/review_r03/{official,rv/*}; downscaled sheets are in review_r03/renders.",
+  "facades": {
+    "west": {"references": ["ennead_exterior_0007 / crop_e0007_brick / ennead_0007_vertical_scale", "zoom_ded_west", "purdue_dedication_2023", "purdue_leed_2023_ext"], "renders": ["official/west", "official/southwest", "official/northwest", "official/eye_west", "rv_west_front_S", "rv_west_front_M", "rv_west_front_N", "rv_west_obl_sw", "rv_west_obl_nw", "rv_m_dedication", "rv_m_zoom_ded_west", "rv_gl_west_S_L2L4", "rv_gl_west_N_L1", "m_ennead_ext_0007"], "coverage": "photo, matched"},
+    "north": {"references": ["BSA plans B-F", "zoom_north_walls", "purdue_ie_l1_cad_plan", "indiana_ortho_2023_lmbs"], "renders": ["official/north", "official/eye_north", "official/northeast", "official/northwest", "rv_north_front", "rv_gl_north_lobby"], "coverage": "plan + ortho only; no ground-level photo (GAP-01)"},
+    "east": {"references": ["BSA plans B-F", "cs_eastM_BDEF", "cs_east_C", "plan_B_cores_canopy_grid", "indiana_ortho_2023_lmbs", "bsa_n292 (from inside, north notch return)"], "renders": ["official/east", "official/eye_east", "official/northeast", "official/southeast", "rv_east_front", "rv_east_obl_ne", "rv_east_obl_se", "rv_gl_east_notch_N"], "coverage": "plan + ortho + one interior-out photo; no ground-level exterior photo (GAP-01)"},
+    "south": {"references": ["GIS FID 432/433 party line"], "renders": ["official/south", "official/eye_south"], "coverage": "party wall with the Dudley hinge; blank brick is correct"},
+    "roof": {"references": ["indiana_ortho_2023_lmbs", "aerial20_ring"], "renders": ["official/roof", "rv_roof_obl_nw", "rv_roof_obl_se", "cmp_ortho_roof.jpg"], "coverage": "ortho, measured"}
+  },
+  "interior": {
+    "north_lobby": {"references": ["ennead_int0028", "bsa_n290", "plan_BC_north_lobby_grid"], "renders": ["m_ennead_int0028", "rv_int_north_lobby_E"]},
+    "build_at_scale_high_bay": {"references": ["ennead_int0028 (through north glass)", "purdue_ie_lightsout", "plan_B_level1", "plan_C_level2"], "renders": ["rv_int_highbay_from_N", "m_bsa_n266 (Dudley photo; context only)", "rv_cut_x6_section", "rv_cut_y_m15_section", "rv_cut_west_oblique"]},
+    "east_notch_alcoves": {"references": ["bsa_n292", "plan_BC_east_alcoves_grid"], "renders": ["m_bsa_n292", "rv_int_alcove_N", "rv_cut_y12_section"]},
+    "l4_teaching_lab": {"references": ["ennead_dsc6339", "plan_E_level4"], "renders": ["m_ennead_dsc6339", "rv_int_l4_teaching", "rv_cut_z_L4"]},
+    "l3_classrooms_lounge": {"references": ["plan_D_level3"], "renders": ["rv_int_l3_corridor", "rv_cut_x6_section"]},
+    "l5_nuclear_labs": {"references": ["plan_F_level5"], "renders": ["rv_int_l5_lab", "rv_cut_x6_section"]},
+    "plans": {"references": ["plan_B_level1", "plan_C_level2", "plan_E_level4"], "renders": ["rv_cut_z_L1", "rv_cut_z_L2", "rv_cut_z_L4"]}
+  },
+  "unusable_reviewer_views": ["rv_int_highbay_L2_view (the camera at x 12, y 0, z 6.4 sits behind a solid L2 strip wall; it shows only the wall)"]
+}

@@ -1,0 +1,11320 @@
+{
+ "file": "C:\\Users\\gotse\\.t3\\scratch\\2026-12-07-look-at-my-github-purdue-ceb6a59b\\cache\\lambertus_hall\\review_r03\\lambertus_hall_r03.blend",
+ "sha256": "2010f0304f4c65fdfc03112d6064ce3d0b2fa658b8971d220207b4e7d40e51f2",
+ "file_saved_version": [
+  5,
+  2,
+  45
+ ],
+ "blender": "5.2.3 LTS",
+ "scenes": [
+  "Building_lambertus_hall"
+ ],
+ "libraries": [],
+ "images": [],
+ "n_objects": 515,
+ "n_mesh": 514,
+ "n_materials": 53,
+ "root_identity": true,
+ "root_in_coll": true,
+ "unparented_non_root": [],
+ "z_min": 0.0,
+ "below_zero": [],
+ "objects": [
+  [
+   "Lambertus Hall | GIS perimeter shell",
+   [
+    -4.33,
+    -34.16,
+    0.0
+   ],
+   [
+    21.98,
+    32.88,
+    21.12
+   ],
+   [
+    "LMBS brick (Glen-Gery 160-M blend, procedural)",
+    "LMBS int painted wall, white"
+   ],
+   1659,
+   1
+  ],
+  [
+   "Exterior | NW projection brick walls",
+   [
+    -2.33,
+    32.8,
+    0.0
+   ],
+   [
+    8.4,
+    35.69,
+    8.9
+   ],
+   [
+    "LMBS brick (Glen-Gery 160-M blend, procedural)",
+    "LMBS int painted wall, white"
+   ],
+   92,
+   1
+  ],
+  [
+   "Exterior | curtain wall and window glass",
+   [
+    -3.91,
+    -33.65,
+    0.0
+   ],
+   [
+    21.76,
+    35.24,
+    19.6
+   ],
+   [
+    "LMBS exterior glass"
+   ],
+   96,
+   1
+  ],
+  [
+   "Exterior | mullions, fins, transoms and spandrels",
+   [
+    -4.1,
+    -33.7,
+    0.0
+   ],
+   [
+    22.03,
+    35.29,
+    19.6
+   ],
+   [
+    "LMBS frames and fins, dark bronze",
+    "LMBS spandrel panel, reflective blue-grey glass",
+    "LMBS metal sill, aluminium"
+   ],
+   4884,
+   1
+  ],
+  [
+   "Exterior | west brick shelf angles",
+   [
+    -4.34,
+    -34.14,
+    8.01
+   ],
+   [
+    -2.78,
+    32.77,
+    12.18
+   ],
+   [
+    "LMBS steel shelf angle, painted brick-dark"
+   ],
+   120,
+   1
+  ],
+  [
+   "Exterior | east service overhead door and doors",
+   [
+    20.35,
+    -3.26,
+    0.0
+   ],
+   [
+    21.86,
+    31.85,
+    3.45
+   ],
+   [
+    "LMBS overhead door panels",
+    "LMBS frames and fins, dark bronze",
+    "LMBS canopy and door frames, dark metal",
+    "LMBS metal sill, aluminium"
+   ],
+   120,
+   1
+  ],
+  [
+   "Exterior | parapet coping",
+   [
+    -4.37,
+    -34.2,
+    8.9
+   ],
+   [
+    22.02,
+    35.74,
+    21.44
+   ],
+   [
+    "LMBS coping, dark metal"
+   ],
+   134,
+   1
+  ],
+  [
+   "Roof | NW projection roof",
+   [
+    -2.05,
+    32.81,
+    7.95
+   ],
+   [
+    8.12,
+    35.09,
+    8.3
+   ],
+   [
+    "LMBS roof membrane, dark grey",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   10,
+   1
+  ],
+  [
+   "Exterior | east service canopy",
+   [
+    21.91,
+    -3.85,
+    0.0
+   ],
+   [
+    24.65,
+    2.8,
+    4.4
+   ],
+   [
+    "LMBS canopy and door frames, dark metal"
+   ],
+   18,
+   1
+  ],
+  [
+   "Exterior | bollards",
+   [
+    22.59,
+    -6.61,
+    0.0
+   ],
+   [
+    22.81,
+    -4.39,
+    1.0
+   ],
+   [
+    "LMBS bollard, dark grey"
+   ],
+   56,
+   1
+  ],
+  [
+   "Roof | lab exhaust duct trunk, branch and north manifold",
+   [
+    -3.7,
+    -33.3,
+    20.3
+   ],
+   [
+    4.9,
+    25.2,
+    22.8
+   ],
+   [
+    "LMBS exhaust duct, galvanised",
+    "LMBS int structural steel, grey"
+   ],
+   384,
+   1
+  ],
+  [
+   "Roof | west lab exhaust hoods",
+   [
+    -3.5,
+    -27.9,
+    20.3
+   ],
+   [
+    -0.4,
+    -25.6,
+    21.68
+   ],
+   [
+    "LMBS int structural steel, grey",
+    "LMBS exhaust duct, galvanised"
+   ],
+   30,
+   1
+  ],
+  [
+   "Roof | south mechanical enclosure, white screen with units",
+   [
+    1.35,
+    -33.25,
+    20.3
+   ],
+   [
+    10.45,
+    -27.65,
+    22.2
+   ],
+   [
+    "LMBS rooftop equipment enclosure, white",
+    "LMBS concrete curb and base",
+    "LMBS rooftop unit casing",
+    "LMBS mechanical screen louvres"
+   ],
+   134,
+   1
+  ],
+  [
+   "Roof | south-east corner box on the parapet line (estimate)",
+   [
+    17.27,
+    -34.06,
+    20.3
+   ],
+   [
+    21.51,
+    -31.97,
+    22.16
+   ],
+   [
+    "LMBS rooftop unit casing",
+    "LMBS coping, dark metal"
+   ],
+   12,
+   1
+  ],
+  [
+   "Roof | cricket and valley strips",
+   [
+    -2.14,
+    -33.56,
+    20.3
+   ],
+   [
+    19.64,
+    32.26,
+    20.32
+   ],
+   [
+    "LMBS roof cricket strip, membrane seam"
+   ],
+   48,
+   1
+  ],
+  [
+   "Interior | L1 floor",
+   [
+    -3.85,
+    -33.68,
+    0.0
+   ],
+   [
+    21.5,
+    35.09,
+    0.0
+   ],
+   [
+    "LMBS int polished concrete floor"
+   ],
+   26,
+   1
+  ],
+  [
+   "Interior | L2 floor slab",
+   [
+    -3.62,
+    -33.68,
+    4.05
+   ],
+   [
+    21.5,
+    32.4,
+    4.4
+   ],
+   [
+    "LMBS int polished concrete floor",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   387,
+   1
+  ],
+  [
+   "Interior | L3 floor slab",
+   [
+    -3.85,
+    -33.68,
+    8.05
+   ],
+   [
+    21.5,
+    32.4,
+    8.4
+   ],
+   [
+    "LMBS int polished concrete floor",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   288,
+   1
+  ],
+  [
+   "Interior | L4 floor slab",
+   [
+    -3.85,
+    -33.68,
+    12.05
+   ],
+   [
+    21.5,
+    32.4,
+    12.4
+   ],
+   [
+    "LMBS int polished concrete floor",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   288,
+   1
+  ],
+  [
+   "Interior | L5 floor slab",
+   [
+    -3.85,
+    -33.68,
+    15.85
+   ],
+   [
+    21.5,
+    32.4,
+    16.2
+   ],
+   [
+    "LMBS int polished concrete floor",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   288,
+   1
+  ],
+  [
+   "Roof | main roof deck",
+   [
+    -3.85,
+    -33.68,
+    19.95
+   ],
+   [
+    21.5,
+    32.4,
+    20.3
+   ],
+   [
+    "LMBS roof membrane, dark grey",
+    "LMBS int exposed ceiling, light grey"
+   ],
+   24,
+   1
+  ],
+  [
+   "Interior | glass partitions",
+   [
+    -2.03,
+    -27.6,
+    0.0
+   ],
+   [
+    18.38,
+    33.5,
+    17.2
+   ],
+   [
+    "LMBS interior glass"
+   ],
+   5,
+   1
+  ],
+  [
+   "Interior | partition frames and bases",
+   [
+    -2.03,
+    -27.6,
+    0.0
+   ],
+   [
+    10.89,
+    33.54,
+    8.05
+   ],
+   [
+    "LMBS frames and fins, dark bronze",
+    "LMBS int partition mullions, clear anodised"
+   ],
+   468,
+   1
+  ],
+  [
+   "Interior | NW projection meeting room and airlock",
+   [
+    -2.04,
+    32.76,
+    0.0
+   ],
+   [
+    8.1,
+    35.08,
+    4.05
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int exposed ceiling, light grey",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   210,
+   1
+  ],
+  [
+   "Interior | carpet tile areas",
+   [
+    -3.85,
+    -33.6,
+    0.01
+   ],
+   [
+    21.5,
+    35.06,
+    16.21
+   ],
+   [
+    "LMBS int carpet tile, blue-grey"
+   ],
+   105,
+   1
+  ],
+  [
+   "Interior | L1-L2 light fixtures",
+   [
+    -1.58,
+    33.82,
+    3.69
+   ],
+   [
+    7.35,
+    34.03,
+    7.94
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   30,
+   1
+  ],
+  [
+   "Interior | stair flight",
+   [
+    16.75,
+    27.4,
+    0.0
+   ],
+   [
+    20.05,
+    30.8,
+    16.2
+   ],
+   [
+    "LMBS int stair concrete"
+   ],
+   224,
+   1
+  ],
+  [
+   "Interior | stair landing",
+   [
+    16.6,
+    26.0,
+    1.98
+   ],
+   [
+    20.12,
+    27.4,
+    14.3
+   ],
+   [
+    "LMBS int stair concrete"
+   ],
+   24,
+   1
+  ],
+  [
+   "Interior | stair handrails and guards",
+   [
+    16.62,
+    27.38,
+    0.0
+   ],
+   [
+    18.44,
+    30.83,
+    17.3
+   ],
+   [
+    "LMBS int structural steel, grey"
+   ],
+   168,
+   1
+  ],
+  [
+   "Interior | stair core walls",
+   [
+    16.48,
+    25.88,
+    0.0
+   ],
+   [
+    20.13,
+    32.4,
+    19.95
+   ],
+   [
+    "LMBS int painted wall, white"
+   ],
+   120,
+   1
+  ],
+  [
+   "Interior | stair light fixtures",
+   [
+    16.92,
+    31.52,
+    3.99
+   ],
+   [
+    19.77,
+    31.68,
+    19.94
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   50,
+   1
+  ],
+  [
+   "High-bay | crane columns",
+   [
+    -2.17,
+    -27.17,
+    0.0
+   ],
+   [
+    10.77,
+    25.77,
+    8.05
+   ],
+   [
+    "LMBS int structural steel, grey"
+   ],
+   120,
+   1
+  ],
+  [
+   "High-bay | catwalk platform",
+   [
+    9.0,
+    -27.6,
+    3.25
+   ],
+   [
+    10.6,
+    26.4,
+    4.4
+   ],
+   [
+    "LMBS int catwalk green steel",
+    "LMBS int catwalk bar grating, green (open)"
+   ],
+   343,
+   1
+  ],
+  [
+   "Structure | west perimeter columns",
+   [
+    -3.55,
+    -22.66,
+    0.0
+   ],
+   [
+    -3.15,
+    26.37,
+    19.95
+   ],
+   [
+    "LMBS int structural steel, grey"
+   ],
+   18,
+   1
+  ],
+  [
+   "High-bay | overhead crane runway beam",
+   [
+    -2.17,
+    -27.3,
+    6.85
+   ],
+   [
+    10.77,
+    25.9,
+    7.3
+   ],
+   [
+    "LMBS int structural steel, grey"
+   ],
+   12,
+   1
+  ],
+  [
+   "High-bay | yellow overhead bridge crane",
+   [
+    -2.3,
+    0.9,
+    7.3
+   ],
+   [
+    10.8,
+    3.1,
+    7.72
+   ],
+   [
+    "LMBS int crane and safety yellow",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   24,
+   1
+  ],
+  [
+   "High-bay | hanging crane trolley",
+   [
+    3.4,
+    1.55,
+    3.98
+   ],
+   [
+    4.4,
+    2.45,
+    7.35
+   ],
+   [
+    "LMBS int crane and safety yellow",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   36,
+   1
+  ],
+  [
+   "High-bay | catwalk guard rail",
+   [
+    9.02,
+    -27.62,
+    4.4
+   ],
+   [
+    9.09,
+    26.42,
+    5.47
+   ],
+   [
+    "LMBS int catwalk green steel"
+   ],
+   240,
+   1
+  ],
+  [
+   "Interior | L1 service cores (estimate)",
+   [
+    10.85,
+    -10.55,
+    0.0
+   ],
+   [
+    18.6,
+    8.95,
+    4.05
+   ],
+   [
+    "LMBS int service core, grey"
+   ],
+   177,
+   1
+  ],
+  [
+   "Interior | service core doors",
+   [
+    12.93,
+    -11.78,
+    0.0
+   ],
+   [
+    18.64,
+    8.61,
+    18.35
+   ],
+   [
+    "LMBS int light wood (slats, panels)"
+   ],
+   66,
+   1
+  ],
+  [
+   "High-bay | exposed roof beams",
+   [
+    -3.1,
+    -27.09,
+    7.75
+   ],
+   [
+    10.42,
+    25.69,
+    8.05
+   ],
+   [
+    "LMBS int structural steel, grey"
+   ],
+   180,
+   1
+  ],
+  [
+   "High-bay | spiral duct and pipes",
+   [
+    9.38,
+    -27.3,
+    6.47
+   ],
+   [
+    10.43,
+    25.9,
+    7.17
+   ],
+   [
+    "LMBS int spiral duct, galvanised",
+    "LMBS int structural steel, grey",
+    "LMBS int white guard rail"
+   ],
+   322,
+   1
+  ],
+  [
+   "High-bay | round high-bay pendants",
+   [
+    0.36,
+    -24.24,
+    7.8
+   ],
+   [
+    8.14,
+    23.04,
+    8.05
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int machine casing, grey-white",
+    "LMBS int round high-bay LED lens"
+   ],
+   1404,
+   1
+  ],
+  [
+   "Interior | L1 light fixtures",
+   [
+    -2.23,
+    -32.25,
+    3.99
+   ],
+   [
+    19.13,
+    30.1,
+    8.04
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   295,
+   1
+  ],
+  [
+   "Interior | high-bay north partition",
+   [
+    -3.83,
+    26.34,
+    0.0
+   ],
+   [
+    8.07,
+    26.56,
+    8.05
+   ],
+   [
+    "LMBS int painted wall, white",
+    "LMBS int white guard rail",
+    "LMBS interior glass",
+    "LMBS frames and fins, dark bronze"
+   ],
+   79,
+   1
+  ],
+  [
+   "Interior | high-bay south partition",
+   [
+    -3.62,
+    -27.65,
+    0.0
+   ],
+   [
+    13.8,
+    -27.55,
+    8.05
+   ],
+   [
+    "LMBS interior glass",
+    "LMBS int partition mullions, clear anodised",
+    "LMBS int light wood (slats, panels)"
+   ],
+   206,
+   1
+  ],
+  [
+   "Interior | high-bay east partition",
+   [
+    13.75,
+    -27.6,
+    0.0
+   ],
+   [
+    13.85,
+    26.45,
+    4.05
+   ],
+   [
+    "LMBS interior glass",
+    "LMBS int partition mullions, clear anodised",
+    "LMBS int light wood (slats, panels)"
+   ],
+   369,
+   1
+  ],
+  [
+   "Interior | L1 partitions",
+   [
+    6.99,
+    -33.6,
+    0.0
+   ],
+   [
+    21.5,
+    31.97,
+    4.05
+   ],
+   [
+    "LMBS int painted wall, white"
+   ],
+   360,
+   1
+  ],
+  [
+   "Interior | north lobby maple jamb and box fascia",
+   [
+    8.06,
+    26.37,
+    0.0
+   ],
+   [
+    8.22,
+    32.4,
+    4.85
+   ],
+   [
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   30,
+   1
+  ],
+  [
+   "Interior | north lobby fluted maple slat wall",
+   [
+    8.22,
+    26.39,
+    0.0
+   ],
+   [
+    11.5,
+    26.65,
+    4.05
+   ],
+   [
+    "LMBS int painted wall, white",
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)"
+   ],
+   798,
+   1
+  ],
+  [
+   "Interior | north lobby slatted maple soffit",
+   [
+    8.22,
+    26.61,
+    3.24
+   ],
+   [
+    11.47,
+    31.85,
+    3.31
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int linear LED fixture"
+   ],
+   191,
+   1
+  ],
+  [
+   "Interior | north lobby passage guard rail",
+   [
+    3.93,
+    27.71,
+    0.0
+   ],
+   [
+    10.75,
+    27.75,
+    0.9
+   ],
+   [
+    "LMBS int white guard rail"
+   ],
+   54,
+   1
+  ],
+  [
+   "Interior | notch alcove accent walls",
+   [
+    16.62,
+    -15.12,
+    0.0
+   ],
+   [
+    18.7,
+    14.07,
+    8.05
+   ],
+   [
+    "LMBS int alcove accent wall, teal blue"
+   ],
+   4,
+   1
+  ],
+  [
+   "Interior | notch alcove inset carpet",
+   [
+    16.9,
+    -15.09,
+    0.01
+   ],
+   [
+    18.68,
+    14.04,
+    0.01
+   ],
+   [
+    "LMBS int alcove inset carpet, blue"
+   ],
+   2,
+   1
+  ],
+  [
+   "Interior | notch alcove pendants",
+   [
+    17.02,
+    -14.27,
+    3.3
+   ],
+   [
+    18.26,
+    13.22,
+    8.05
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int linear LED fixture"
+   ],
+   36,
+   1
+  ],
+  [
+   "Interior | L2 partitions",
+   [
+    7.79,
+    -33.6,
+    4.05
+   ],
+   [
+    21.5,
+    32.46,
+    8.05
+   ],
+   [
+    "LMBS int painted wall, white",
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int light wood (slats, panels)"
+   ],
+   546,
+   1
+  ],
+  [
+   "Interior | L2 light fixtures",
+   [
+    -0.53,
+    -33.44,
+    7.99
+   ],
+   [
+    19.12,
+    31.42,
+    8.04
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   255,
+   1
+  ],
+  [
+   "Interior | L2 service cores (estimate)",
+   [
+    10.92,
+    5.73,
+    4.4
+   ],
+   [
+    14.38,
+    7.68,
+    8.05
+   ],
+   [
+    "LMBS int service core, grey"
+   ],
+   30,
+   1
+  ],
+  [
+   "Interior | L3 service cores (estimate)",
+   [
+    10.74,
+    -12.8,
+    8.4
+   ],
+   [
+    13.84,
+    8.53,
+    12.05
+   ],
+   [
+    "LMBS int service core, grey"
+   ],
+   60,
+   1
+  ],
+  [
+   "Interior | L3 partitions",
+   [
+    -3.78,
+    -33.6,
+    8.4
+   ],
+   [
+    21.5,
+    32.4,
+    12.05
+   ],
+   [
+    "LMBS int painted wall, white"
+   ],
+   324,
+   1
+  ],
+  [
+   "Interior | L3 light fixtures",
+   [
+    -0.58,
+    -32.25,
+    11.99
+   ],
+   [
+    19.1,
+    31.05,
+    12.04
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   565,
+   1
+  ],
+  [
+   "Interior | classroom accent walls",
+   [
+    -2.18,
+    -33.5,
+    8.4
+   ],
+   [
+    16.61,
+    32.3,
+    19.2
+   ],
+   [
+    "LMBS int classroom accent wall, blue"
+   ],
+   12,
+   1
+  ],
+  [
+   "Interior | L3 operable partition track and stack",
+   [
+    -3.78,
+    -21.35,
+    8.4
+   ],
+   [
+    10.6,
+    26.47,
+    12.05
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int light wood (slats, panels)"
+   ],
+   36,
+   1
+  ],
+  [
+   "Interior | L4 partitions",
+   [
+    -3.84,
+    -33.6,
+    12.4
+   ],
+   [
+    21.5,
+    32.4,
+    15.85
+   ],
+   [
+    "LMBS int painted wall, white"
+   ],
+   732,
+   1
+  ],
+  [
+   "Interior | L4 service cores (estimate)",
+   [
+    11.0,
+    -10.5,
+    12.4
+   ],
+   [
+    14.78,
+    8.5,
+    15.85
+   ],
+   [
+    "LMBS int service core, grey"
+   ],
+   60,
+   1
+  ],
+  [
+   "Interior | L4 light fixtures",
+   [
+    -2.83,
+    -32.99,
+    15.79
+   ],
+   [
+    19.12,
+    31.45,
+    15.84
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   630,
+   1
+  ],
+  [
+   "Interior | acoustic lay-in ceilings",
+   [
+    -3.74,
+    -15.23,
+    15.84
+   ],
+   [
+    7.13,
+    2.12,
+    15.84
+   ],
+   [
+    "LMBS int acoustic lay-in ceiling, white grid"
+   ],
+   2,
+   1
+  ],
+  [
+   "Interior | teaching lab cord drops",
+   [
+    -2.76,
+    -14.02,
+    14.02
+   ],
+   [
+    5.56,
+    0.04,
+    15.84
+   ],
+   [
+    "LMBS int cord-drop reel, white"
+   ],
+   252,
+   1
+  ],
+  [
+   "Interior | L5 service cores (estimate)",
+   [
+    10.6,
+    -10.6,
+    16.2
+   ],
+   [
+    12.93,
+    8.3,
+    19.95
+   ],
+   [
+    "LMBS int service core, grey"
+   ],
+   60,
+   1
+  ],
+  [
+   "Interior | L5 partitions",
+   [
+    -3.83,
+    -33.6,
+    16.2
+   ],
+   [
+    21.5,
+    32.4,
+    19.95
+   ],
+   [
+    "LMBS int painted wall, white"
+   ],
+   424,
+   1
+  ],
+  [
+   "Interior | L5 light fixtures",
+   [
+    -2.11,
+    -32.99,
+    19.89
+   ],
+   [
+    19.1,
+    30.94,
+    19.94
+   ],
+   [
+    "LMBS int linear LED fixture"
+   ],
+   535,
+   1
+  ],
+  [
+   "Interior | projection meeting table",
+   [
+    -1.74,
+    33.05,
+    0.0
+   ],
+   [
+    0.04,
+    34.83,
+    0.85
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Build@Scale | machine shop engine lathe 01",
+   [
+    0.67,
+    -25.6,
+    0.0
+   ],
+   [
+    1.32,
+    -23.25,
+    1.6
+   ],
+   [
+    "LMBS int machine casing, grey-white",
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int crane and safety yellow"
+   ],
+   70,
+   2
+  ],
+  [
+   "Build@Scale | machine shop engine lathe 02",
+   [
+    0.67,
+    -21.8,
+    0.0
+   ],
+   [
+    1.32,
+    -19.45,
+    1.6
+   ],
+   [
+    "LMBS int machine casing, grey-white",
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int crane and safety yellow"
+   ],
+   70,
+   2
+  ],
+  [
+   "Build@Scale | machine shop knee mill 03",
+   [
+    3.55,
+    -24.72,
+    0.0
+   ],
+   [
+    4.85,
+    -23.65,
+    1.95
+   ],
+   [
+    "LMBS int machine casing, grey-white",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   53,
+   2
+  ],
+  [
+   "Build@Scale | machine shop knee mill 04",
+   [
+    3.55,
+    -21.72,
+    0.0
+   ],
+   [
+    4.85,
+    -20.65,
+    1.95
+   ],
+   [
+    "LMBS int machine casing, grey-white",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   53,
+   2
+  ],
+  [
+   "Build@Scale | timber wall frames 01",
+   [
+    2.35,
+    -10.8,
+    0.0
+   ],
+   [
+    4.85,
+    -7.2,
+    0.37
+   ],
+   [
+    "LMBS int light wood (slats, panels)"
+   ],
+   234,
+   2
+  ],
+  [
+   "Build@Scale | timber wall frames 02",
+   [
+    2.35,
+    5.2,
+    0.0
+   ],
+   [
+    4.85,
+    8.8,
+    0.37
+   ],
+   [
+    "LMBS int light wood (slats, panels)"
+   ],
+   234,
+   2
+  ],
+  [
+   "Build@Scale | workbench 01",
+   [
+    6.55,
+    -25.2,
+    0.0
+   ],
+   [
+    7.45,
+    -22.8,
+    1.7
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int structural steel, grey",
+    "LMBS int lab casework, light grey"
+   ],
+   38,
+   5
+  ],
+  [
+   "Build@Scale | workbench 02",
+   [
+    6.55,
+    -15.2,
+    0.0
+   ],
+   [
+    7.45,
+    -12.8,
+    1.7
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int structural steel, grey",
+    "LMBS int lab casework, light grey"
+   ],
+   38,
+   5
+  ],
+  [
+   "Build@Scale | workbench 03",
+   [
+    6.55,
+    -3.2,
+    0.0
+   ],
+   [
+    7.45,
+    -0.8,
+    1.7
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int structural steel, grey",
+    "LMBS int lab casework, light grey"
+   ],
+   38,
+   5
+  ],
+  [
+   "Build@Scale | workbench 04",
+   [
+    6.55,
+    8.8,
+    0.0
+   ],
+   [
+    7.45,
+    11.2,
+    1.7
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int structural steel, grey",
+    "LMBS int lab casework, light grey"
+   ],
+   38,
+   5
+  ],
+  [
+   "Build@Scale | workbench 05",
+   [
+    6.55,
+    18.8,
+    0.0
+   ],
+   [
+    7.45,
+    21.2,
+    1.7
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int structural steel, grey",
+    "LMBS int lab casework, light grey"
+   ],
+   38,
+   5
+  ],
+  [
+   "Build@Scale | storage rack 01",
+   [
+    1.1,
+    -27.05,
+    0.0
+   ],
+   [
+    3.5,
+    -26.45,
+    2.2
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Build@Scale | storage rack 02",
+   [
+    3.7,
+    -27.05,
+    0.0
+   ],
+   [
+    6.1,
+    -26.45,
+    2.2
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | lobby slatted bench 01",
+   [
+    4.05,
+    27.82,
+    0.0
+   ],
+   [
+    5.98,
+    28.29,
+    0.39
+   ],
+   [
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   117,
+   3
+  ],
+  [
+   "Interior | lobby slatted bench 02",
+   [
+    5.98,
+    27.82,
+    0.0
+   ],
+   [
+    7.91,
+    28.29,
+    0.39
+   ],
+   [
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   117,
+   3
+  ],
+  [
+   "Interior | lobby slatted bench 03",
+   [
+    7.91,
+    27.82,
+    0.0
+   ],
+   [
+    9.84,
+    28.29,
+    0.39
+   ],
+   [
+    "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   117,
+   3
+  ],
+  [
+   "Interior | L1 lounge sofa 001",
+   [
+    -3.28,
+    27.91,
+    0.0
+   ],
+   [
+    -1.28,
+    28.75,
+    0.8
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L1 lounge sofa 002",
+   [
+    -3.28,
+    30.22,
+    0.0
+   ],
+   [
+    -1.28,
+    31.06,
+    0.8
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L1 lounge low table 001",
+   [
+    -2.88,
+    29.19,
+    0.0
+   ],
+   [
+    -1.68,
+    29.78,
+    0.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L1 lounge sofa 003",
+   [
+    0.15,
+    27.91,
+    0.0
+   ],
+   [
+    2.15,
+    28.75,
+    0.8
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L1 lounge sofa 004",
+   [
+    0.15,
+    30.22,
+    0.0
+   ],
+   [
+    2.15,
+    31.06,
+    0.8
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L1 lounge low table 002",
+   [
+    0.55,
+    29.19,
+    0.0
+   ],
+   [
+    1.75,
+    29.78,
+    0.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L1 conf conference table 001",
+   [
+    11.31,
+    22.48,
+    0.0
+   ],
+   [
+    13.43,
+    25.48,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L1 conf display screen 001",
+   [
+    11.37,
+    26.3,
+    1.0
+   ],
+   [
+    13.37,
+    26.36,
+    2.15
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L1 office desk set 001",
+   [
+    11.57,
+    14.25,
+    0.0
+   ],
+   [
+    13.17,
+    15.71,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 office desk set 002",
+   [
+    11.27,
+    19.07,
+    0.0
+   ],
+   [
+    12.87,
+    20.53,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 office desk set 003",
+   [
+    11.57,
+    -21.09,
+    0.0
+   ],
+   [
+    13.17,
+    -19.63,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 office desk set 004",
+   [
+    11.27,
+    -17.13,
+    0.0
+   ],
+   [
+    12.87,
+    -15.67,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 office desk set 005",
+   [
+    11.57,
+    3.89,
+    0.0
+   ],
+   [
+    13.17,
+    5.35,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 office desk set 006",
+   [
+    11.57,
+    -6.35,
+    0.0
+   ],
+   [
+    13.17,
+    -4.89,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 open office bench desks 01",
+   [
+    8.2,
+    22.99,
+    0.0
+   ],
+   [
+    10.4,
+    25.31,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 02",
+   [
+    8.2,
+    20.54,
+    0.0
+   ],
+   [
+    10.4,
+    22.86,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 03",
+   [
+    8.2,
+    18.09,
+    0.0
+   ],
+   [
+    10.4,
+    20.41,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 04",
+   [
+    8.2,
+    15.64,
+    0.0
+   ],
+   [
+    10.4,
+    17.96,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 05",
+   [
+    8.2,
+    13.19,
+    0.0
+   ],
+   [
+    10.4,
+    15.51,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 06",
+   [
+    8.2,
+    -17.46,
+    0.0
+   ],
+   [
+    10.4,
+    -15.14,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 07",
+   [
+    8.2,
+    -19.91,
+    0.0
+   ],
+   [
+    10.4,
+    -17.59,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 08",
+   [
+    8.4,
+    -24.16,
+    0.0
+   ],
+   [
+    10.6,
+    -21.84,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 09",
+   [
+    8.4,
+    -26.61,
+    0.0
+   ],
+   [
+    10.6,
+    -24.29,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 10",
+   [
+    11.0,
+    -24.16,
+    0.0
+   ],
+   [
+    13.2,
+    -21.84,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 open office bench desks 11",
+   [
+    11.0,
+    -26.61,
+    0.0
+   ],
+   [
+    13.2,
+    -24.29,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 lab fume hood 001",
+   [
+    6.05,
+    -33.1,
+    0.0
+   ],
+   [
+    6.97,
+    -31.3,
+    2.4
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L1 lab lab bench 001",
+   [
+    -0.12,
+    -33.05,
+    0.0
+   ],
+   [
+    3.48,
+    -31.55,
+    1.75
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L1 lab lab bench 002",
+   [
+    -0.12,
+    -30.0,
+    0.0
+   ],
+   [
+    3.48,
+    -28.5,
+    1.75
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L1 lab fume hood 002",
+   [
+    7.15,
+    -33.1,
+    0.0
+   ],
+   [
+    8.07,
+    -31.3,
+    2.4
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L1 lab lab bench 003",
+   [
+    9.23,
+    -33.05,
+    0.0
+   ],
+   [
+    12.83,
+    -31.55,
+    1.75
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L1 lab lab bench 004",
+   [
+    9.23,
+    -29.7,
+    0.0
+   ],
+   [
+    12.83,
+    -28.2,
+    1.75
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L1 conf conference table 002",
+   [
+    17.75,
+    -32.11,
+    0.0
+   ],
+   [
+    19.87,
+    -29.11,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L1 conf display screen 002",
+   [
+    17.81,
+    -27.7,
+    1.0
+   ],
+   [
+    19.81,
+    -27.64,
+    2.15
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L1 bench bench desks, 4 seats 001",
+   [
+    17.7,
+    -27.12,
+    0.0
+   ],
+   [
+    19.9,
+    -24.8,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 bench bench desks, 4 seats 002",
+   [
+    17.7,
+    -24.35,
+    0.0
+   ],
+   [
+    19.9,
+    -22.03,
+    1.16
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L1 team desk set 001",
+   [
+    16.89,
+    -21.5,
+    0.0
+   ],
+   [
+    18.49,
+    -20.04,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 team desk set 002",
+   [
+    19.08,
+    -16.76,
+    0.0
+   ],
+   [
+    20.68,
+    -15.3,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 team desk set 003",
+   [
+    19.08,
+    -21.5,
+    0.0
+   ],
+   [
+    20.68,
+    -20.04,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 team meeting table",
+   [
+    17.29,
+    -19.46,
+    0.0
+   ],
+   [
+    20.29,
+    -17.34,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L1 alcove banquette set 001",
+   [
+    16.94,
+    -15.08,
+    0.0
+   ],
+   [
+    18.38,
+    -13.47,
+    0.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, blue",
+    "LMBS int table top, white laminate"
+   ],
+   116,
+   2
+  ],
+  [
+   "Interior | L1 alcove lounge group 001",
+   [
+    16.77,
+    -12.44,
+    0.0
+   ],
+   [
+    18.55,
+    -10.66,
+    0.78
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   206,
+   2
+  ],
+  [
+   "Interior | L1 office desk set 007",
+   [
+    19.15,
+    -9.06,
+    0.0
+   ],
+   [
+    20.75,
+    -7.6,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 loading storage rack 001",
+   [
+    16.66,
+    -6.53,
+    0.0
+   ],
+   [
+    17.26,
+    -4.13,
+    2.2
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | L1 loading storage rack 002",
+   [
+    18.3,
+    -6.77,
+    0.0
+   ],
+   [
+    20.7,
+    -6.17,
+    2.2
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | L1 store storage rack",
+   [
+    17.82,
+    3.79,
+    0.0
+   ],
+   [
+    20.22,
+    4.39,
+    2.2
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | L1 office desk set 008",
+   [
+    18.67,
+    6.44,
+    0.0
+   ],
+   [
+    20.27,
+    7.9,
+    1.22
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L1 alcove banquette set 002",
+   [
+    16.9,
+    12.42,
+    0.0
+   ],
+   [
+    18.34,
+    14.03,
+    0.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, blue",
+    "LMBS int table top, white laminate"
+   ],
+   116,
+   2
+  ],
+  [
+   "Interior | L1 alcove lounge group 002",
+   [
+    16.73,
+    9.36,
+    0.0
+   ],
+   [
+    18.51,
+    11.14,
+    0.78
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   206,
+   2
+  ],
+  [
+   "Interior | L1 conf conference table 003",
+   [
+    17.38,
+    15.25,
+    0.0
+   ],
+   [
+    19.4,
+    17.55,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   202,
+   3
+  ],
+  [
+   "Interior | L1 conf display screen 003",
+   [
+    17.39,
+    18.5,
+    1.0
+   ],
+   [
+    19.39,
+    18.57,
+    2.15
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L1 conf conference table 004",
+   [
+    17.38,
+    19.24,
+    0.0
+   ],
+   [
+    19.68,
+    21.26,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   202,
+   3
+  ],
+  [
+   "Interior | L1 conf display screen 004",
+   [
+    17.38,
+    21.7,
+    1.0
+   ],
+   [
+    19.38,
+    21.77,
+    2.15
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L1 conf conference table 005",
+   [
+    17.36,
+    22.75,
+    0.0
+   ],
+   [
+    19.38,
+    25.05,
+    0.86
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   202,
+   3
+  ],
+  [
+   "Interior | L1 conf display screen 005",
+   [
+    17.37,
+    25.8,
+    1.0
+   ],
+   [
+    19.37,
+    25.86,
+    2.15
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L2 office desk set 001",
+   [
+    11.85,
+    -26.84,
+    4.4
+   ],
+   [
+    13.45,
+    -25.38,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 001",
+   [
+    11.55,
+    -24.13,
+    4.4
+   ],
+   [
+    13.75,
+    -21.81,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 002",
+   [
+    11.4,
+    -21.02,
+    4.4
+   ],
+   [
+    13.6,
+    -18.7,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 002",
+   [
+    11.85,
+    -17.43,
+    4.4
+   ],
+   [
+    13.45,
+    -15.97,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 conf conference table",
+   [
+    11.44,
+    -14.01,
+    4.4
+   ],
+   [
+    13.56,
+    -11.01,
+    5.26
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L2 conf display screen",
+   [
+    11.65,
+    -10.09,
+    5.4
+   ],
+   [
+    13.65,
+    -10.03,
+    6.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L2 office desk set 003",
+   [
+    11.85,
+    -9.16,
+    4.4
+   ],
+   [
+    13.45,
+    -7.7,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 003",
+   [
+    11.55,
+    -6.43,
+    4.4
+   ],
+   [
+    13.75,
+    -4.11,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 004",
+   [
+    11.4,
+    -3.26,
+    4.4
+   ],
+   [
+    13.6,
+    -0.94,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 005",
+   [
+    11.55,
+    -0.08,
+    4.4
+   ],
+   [
+    13.75,
+    2.24,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 006",
+   [
+    11.4,
+    2.91,
+    4.4
+   ],
+   [
+    13.6,
+    5.23,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 004",
+   [
+    11.85,
+    8.62,
+    4.4
+   ],
+   [
+    13.45,
+    10.09,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 007",
+   [
+    11.55,
+    11.45,
+    4.4
+   ],
+   [
+    13.75,
+    13.77,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 008",
+   [
+    11.4,
+    14.44,
+    4.4
+   ],
+   [
+    13.6,
+    16.76,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 009",
+   [
+    11.55,
+    17.62,
+    4.4
+   ],
+   [
+    13.75,
+    19.94,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 010",
+   [
+    11.4,
+    20.79,
+    4.4
+   ],
+   [
+    13.6,
+    23.11,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 005",
+   [
+    11.85,
+    24.21,
+    4.4
+   ],
+   [
+    13.45,
+    25.67,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 meeting room table 01",
+   [
+    8.72,
+    27.62,
+    4.4
+   ],
+   [
+    10.78,
+    29.68,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 meeting room table 02",
+   [
+    8.72,
+    29.92,
+    4.4
+   ],
+   [
+    10.78,
+    31.98,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 meeting room display screen",
+   [
+    11.16,
+    28.55,
+    5.4
+   ],
+   [
+    11.22,
+    30.55,
+    6.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L2 huddle round table 001",
+   [
+    12.56,
+    30.36,
+    4.4
+   ],
+   [
+    14.34,
+    32.14,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L2 huddle round table 002",
+   [
+    12.56,
+    28.11,
+    4.4
+   ],
+   [
+    14.34,
+    29.89,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L2 collab commons table 001",
+   [
+    -2.13,
+    -33.3,
+    4.4
+   ],
+   [
+    -0.07,
+    -31.24,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 002",
+   [
+    -2.13,
+    -30.03,
+    4.4
+   ],
+   [
+    -0.07,
+    -27.97,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 003",
+   [
+    0.41,
+    -33.3,
+    4.4
+   ],
+   [
+    2.47,
+    -31.24,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 004",
+   [
+    0.41,
+    -30.03,
+    4.4
+   ],
+   [
+    2.47,
+    -27.97,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 005",
+   [
+    2.96,
+    -33.3,
+    4.4
+   ],
+   [
+    5.02,
+    -31.24,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 006",
+   [
+    2.96,
+    -30.03,
+    4.4
+   ],
+   [
+    5.02,
+    -27.97,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 007",
+   [
+    5.5,
+    -33.3,
+    4.4
+   ],
+   [
+    7.56,
+    -31.24,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 collab commons table 008",
+   [
+    5.5,
+    -30.03,
+    4.4
+   ],
+   [
+    7.56,
+    -27.97,
+    5.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L2 office desk set 006",
+   [
+    8.5,
+    -32.44,
+    4.4
+   ],
+   [
+    9.96,
+    -30.85,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 office desk set 007",
+   [
+    11.66,
+    -31.9,
+    4.4
+   ],
+   [
+    13.26,
+    -30.44,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 store storage rack",
+   [
+    11.26,
+    -33.54,
+    4.4
+   ],
+   [
+    13.66,
+    -32.94,
+    6.6
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | L2 office desk set 008",
+   [
+    19.54,
+    -33.24,
+    4.4
+   ],
+   [
+    21.0,
+    -31.64,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 011",
+   [
+    17.71,
+    -30.77,
+    4.4
+   ],
+   [
+    19.91,
+    -28.45,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 012",
+   [
+    17.71,
+    -27.55,
+    4.4
+   ],
+   [
+    19.91,
+    -25.23,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 013",
+   [
+    17.69,
+    -24.37,
+    4.4
+   ],
+   [
+    19.89,
+    -22.05,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 014",
+   [
+    17.69,
+    -21.25,
+    4.4
+   ],
+   [
+    19.89,
+    -18.93,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 009",
+   [
+    17.99,
+    -17.61,
+    4.4
+   ],
+   [
+    19.59,
+    -16.15,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 office desk set 010",
+   [
+    18.24,
+    -8.91,
+    4.4
+   ],
+   [
+    19.84,
+    -7.45,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 015",
+   [
+    17.93,
+    -4.91,
+    4.4
+   ],
+   [
+    20.13,
+    -2.59,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 016",
+   [
+    17.92,
+    -0.47,
+    4.4
+   ],
+   [
+    20.12,
+    1.85,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 017",
+   [
+    17.92,
+    2.85,
+    4.4
+   ],
+   [
+    20.12,
+    5.17,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 011",
+   [
+    18.22,
+    6.39,
+    4.4
+   ],
+   [
+    19.82,
+    7.85,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 office desk set 012",
+   [
+    17.59,
+    14.86,
+    4.4
+   ],
+   [
+    19.19,
+    16.33,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 018",
+   [
+    17.28,
+    17.53,
+    4.4
+   ],
+   [
+    19.48,
+    19.85,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 bench bench desks, 4 seats 019",
+   [
+    17.43,
+    20.55,
+    4.4
+   ],
+   [
+    19.63,
+    22.87,
+    5.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L2 office desk set 013",
+   [
+    18.65,
+    23.83,
+    4.4
+   ],
+   [
+    20.11,
+    25.42,
+    5.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L3 class display screen 001",
+   [
+    10.53,
+    -25.49,
+    9.4
+   ],
+   [
+    10.59,
+    -23.49,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 001",
+   [
+    9.18,
+    -23.31,
+    8.4
+   ],
+   [
+    9.82,
+    -22.06,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 001",
+   [
+    -1.48,
+    -32.98,
+    8.4
+   ],
+   [
+    0.32,
+    -31.12,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 002",
+   [
+    -1.48,
+    -29.95,
+    8.4
+   ],
+   [
+    0.32,
+    -28.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 003",
+   [
+    -1.48,
+    -26.93,
+    8.4
+   ],
+   [
+    0.32,
+    -25.07,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 004",
+   [
+    -1.48,
+    -23.9,
+    8.4
+   ],
+   [
+    0.32,
+    -22.04,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 005",
+   [
+    -1.48,
+    -20.88,
+    8.4
+   ],
+   [
+    0.32,
+    -19.02,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 006",
+   [
+    -1.48,
+    -17.85,
+    8.4
+   ],
+   [
+    0.32,
+    -15.99,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 007",
+   [
+    2.18,
+    -32.98,
+    8.4
+   ],
+   [
+    3.99,
+    -31.12,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 008",
+   [
+    2.18,
+    -29.95,
+    8.4
+   ],
+   [
+    3.99,
+    -28.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 009",
+   [
+    2.18,
+    -26.93,
+    8.4
+   ],
+   [
+    3.99,
+    -25.07,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 010",
+   [
+    2.18,
+    -23.9,
+    8.4
+   ],
+   [
+    3.99,
+    -22.04,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 011",
+   [
+    2.18,
+    -20.88,
+    8.4
+   ],
+   [
+    3.99,
+    -19.02,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 012",
+   [
+    2.18,
+    -17.85,
+    8.4
+   ],
+   [
+    3.99,
+    -15.99,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 013",
+   [
+    5.85,
+    -32.98,
+    8.4
+   ],
+   [
+    7.65,
+    -31.12,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 014",
+   [
+    5.85,
+    -29.95,
+    8.4
+   ],
+   [
+    7.65,
+    -28.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 015",
+   [
+    5.85,
+    -26.93,
+    8.4
+   ],
+   [
+    7.65,
+    -25.07,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 016",
+   [
+    5.85,
+    -23.9,
+    8.4
+   ],
+   [
+    7.65,
+    -22.04,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 017",
+   [
+    5.85,
+    -20.88,
+    8.4
+   ],
+   [
+    7.65,
+    -19.02,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 018",
+   [
+    5.85,
+    -17.85,
+    8.4
+   ],
+   [
+    7.65,
+    -15.99,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class display screen 002",
+   [
+    4.74,
+    -15.22,
+    9.4
+   ],
+   [
+    6.74,
+    -15.16,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 002",
+   [
+    6.92,
+    -14.93,
+    8.4
+   ],
+   [
+    8.16,
+    -14.29,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 019",
+   [
+    -1.33,
+    -12.95,
+    8.4
+   ],
+   [
+    0.47,
+    -11.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 020",
+   [
+    2.78,
+    -12.95,
+    8.4
+   ],
+   [
+    4.58,
+    -11.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 021",
+   [
+    6.9,
+    -12.95,
+    8.4
+   ],
+   [
+    8.7,
+    -11.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class display screen 003",
+   [
+    10.53,
+    1.45,
+    9.4
+   ],
+   [
+    10.59,
+    3.45,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 003",
+   [
+    9.18,
+    3.63,
+    8.4
+   ],
+   [
+    9.82,
+    4.87,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 022",
+   [
+    -1.48,
+    -9.01,
+    8.4
+   ],
+   [
+    0.32,
+    -7.15,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 023",
+   [
+    -1.48,
+    -6.0,
+    8.4
+   ],
+   [
+    0.32,
+    -4.14,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 024",
+   [
+    -1.48,
+    -2.99,
+    8.4
+   ],
+   [
+    0.32,
+    -1.13,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 025",
+   [
+    -1.48,
+    0.03,
+    8.4
+   ],
+   [
+    0.32,
+    1.89,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 026",
+   [
+    -1.48,
+    3.04,
+    8.4
+   ],
+   [
+    0.32,
+    4.9,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 027",
+   [
+    -1.48,
+    6.05,
+    8.4
+   ],
+   [
+    0.32,
+    7.91,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 028",
+   [
+    2.18,
+    -9.01,
+    8.4
+   ],
+   [
+    3.99,
+    -7.15,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 029",
+   [
+    2.18,
+    -6.0,
+    8.4
+   ],
+   [
+    3.99,
+    -4.14,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 030",
+   [
+    2.18,
+    -2.99,
+    8.4
+   ],
+   [
+    3.99,
+    -1.13,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 031",
+   [
+    2.18,
+    0.03,
+    8.4
+   ],
+   [
+    3.99,
+    1.89,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 032",
+   [
+    2.18,
+    3.04,
+    8.4
+   ],
+   [
+    3.99,
+    4.9,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 033",
+   [
+    2.18,
+    6.05,
+    8.4
+   ],
+   [
+    3.99,
+    7.91,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 034",
+   [
+    5.85,
+    -9.01,
+    8.4
+   ],
+   [
+    7.65,
+    -7.15,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 035",
+   [
+    5.85,
+    -6.0,
+    8.4
+   ],
+   [
+    7.65,
+    -4.14,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 036",
+   [
+    5.85,
+    -2.99,
+    8.4
+   ],
+   [
+    7.65,
+    -1.13,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 037",
+   [
+    5.85,
+    0.03,
+    8.4
+   ],
+   [
+    7.65,
+    1.89,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 038",
+   [
+    5.85,
+    3.04,
+    8.4
+   ],
+   [
+    7.65,
+    4.9,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 039",
+   [
+    5.85,
+    6.05,
+    8.4
+   ],
+   [
+    7.65,
+    7.91,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class display screen 004",
+   [
+    13.7,
+    8.77,
+    9.4
+   ],
+   [
+    13.76,
+    10.77,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 004",
+   [
+    12.35,
+    10.95,
+    8.4
+   ],
+   [
+    12.99,
+    12.19,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 040",
+   [
+    -1.41,
+    10.44,
+    8.4
+   ],
+   [
+    0.39,
+    12.31,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 041",
+   [
+    2.07,
+    10.44,
+    8.4
+   ],
+   [
+    3.87,
+    12.31,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 042",
+   [
+    5.54,
+    10.44,
+    8.4
+   ],
+   [
+    7.34,
+    12.31,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 043",
+   [
+    9.02,
+    10.44,
+    8.4
+   ],
+   [
+    10.82,
+    12.31,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class display screen 005",
+   [
+    10.53,
+    22.31,
+    9.4
+   ],
+   [
+    10.59,
+    24.31,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 005",
+   [
+    9.18,
+    24.49,
+    8.4
+   ],
+   [
+    9.82,
+    25.73,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 044",
+   [
+    -1.48,
+    14.84,
+    8.4
+   ],
+   [
+    0.32,
+    16.7,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 045",
+   [
+    -1.48,
+    17.86,
+    8.4
+   ],
+   [
+    0.32,
+    19.72,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 046",
+   [
+    -1.48,
+    20.87,
+    8.4
+   ],
+   [
+    0.32,
+    22.73,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 047",
+   [
+    -1.48,
+    23.89,
+    8.4
+   ],
+   [
+    0.32,
+    25.75,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 048",
+   [
+    -1.48,
+    26.9,
+    8.4
+   ],
+   [
+    0.32,
+    28.76,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 049",
+   [
+    -1.48,
+    29.92,
+    8.4
+   ],
+   [
+    0.32,
+    31.78,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 050",
+   [
+    2.18,
+    14.84,
+    8.4
+   ],
+   [
+    3.99,
+    16.7,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 051",
+   [
+    2.18,
+    17.86,
+    8.4
+   ],
+   [
+    3.99,
+    19.72,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 052",
+   [
+    2.18,
+    20.87,
+    8.4
+   ],
+   [
+    3.99,
+    22.73,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 053",
+   [
+    2.18,
+    23.89,
+    8.4
+   ],
+   [
+    3.99,
+    25.75,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 054",
+   [
+    2.18,
+    26.9,
+    8.4
+   ],
+   [
+    3.99,
+    28.76,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 055",
+   [
+    2.18,
+    29.92,
+    8.4
+   ],
+   [
+    3.99,
+    31.78,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 056",
+   [
+    5.85,
+    14.84,
+    8.4
+   ],
+   [
+    7.65,
+    16.7,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 057",
+   [
+    5.85,
+    17.86,
+    8.4
+   ],
+   [
+    7.65,
+    19.72,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 058",
+   [
+    5.85,
+    20.87,
+    8.4
+   ],
+   [
+    7.65,
+    22.73,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 059",
+   [
+    5.85,
+    23.89,
+    8.4
+   ],
+   [
+    7.65,
+    25.75,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 060",
+   [
+    5.85,
+    26.9,
+    8.4
+   ],
+   [
+    7.65,
+    28.76,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 061",
+   [
+    5.85,
+    29.92,
+    8.4
+   ],
+   [
+    7.65,
+    31.78,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 office desk set 001",
+   [
+    18.01,
+    -33.06,
+    8.4
+   ],
+   [
+    19.61,
+    -31.6,
+    9.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L3 office desk set 002",
+   [
+    18.01,
+    -30.13,
+    8.4
+   ],
+   [
+    19.61,
+    -28.67,
+    9.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L3 meet meeting table 001",
+   [
+    17.77,
+    -25.83,
+    8.4
+   ],
+   [
+    19.83,
+    -23.77,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L3 office desk set 003",
+   [
+    17.99,
+    -20.99,
+    8.4
+   ],
+   [
+    19.59,
+    -19.53,
+    9.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L3 office desk set 004",
+   [
+    17.99,
+    -17.33,
+    8.4
+   ],
+   [
+    19.59,
+    -15.87,
+    9.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L3 study study bench 001",
+   [
+    18.02,
+    -13.95,
+    8.4
+   ],
+   [
+    18.62,
+    -10.95,
+    9.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | L3 study study seat 001",
+   [
+    17.57,
+    -13.7,
+    8.4
+   ],
+   [
+    17.97,
+    -13.3,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 002",
+   [
+    17.57,
+    -13.0,
+    8.4
+   ],
+   [
+    17.97,
+    -12.6,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 003",
+   [
+    17.57,
+    -12.3,
+    8.4
+   ],
+   [
+    17.97,
+    -11.9,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 004",
+   [
+    17.57,
+    -11.6,
+    8.4
+   ],
+   [
+    17.97,
+    -11.2,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 class display screen 006",
+   [
+    16.61,
+    -1.5,
+    9.4
+   ],
+   [
+    16.68,
+    0.5,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 class teaching station 006",
+   [
+    16.9,
+    0.68,
+    8.4
+   ],
+   [
+    17.54,
+    1.92,
+    9.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L3 class class table group 062",
+   [
+    18.59,
+    -9.01,
+    8.4
+   ],
+   [
+    20.39,
+    -7.15,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 063",
+   [
+    18.59,
+    -5.98,
+    8.4
+   ],
+   [
+    20.39,
+    -4.12,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 064",
+   [
+    18.59,
+    -2.95,
+    8.4
+   ],
+   [
+    20.39,
+    -1.09,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 065",
+   [
+    18.59,
+    0.09,
+    8.4
+   ],
+   [
+    20.39,
+    1.95,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 066",
+   [
+    18.59,
+    3.12,
+    8.4
+   ],
+   [
+    20.39,
+    4.98,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 class class table group 067",
+   [
+    18.59,
+    6.15,
+    8.4
+   ],
+   [
+    20.39,
+    8.01,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L3 study study bench 002",
+   [
+    17.93,
+    9.93,
+    8.4
+   ],
+   [
+    18.53,
+    12.93,
+    9.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | L3 study study seat 005",
+   [
+    17.48,
+    10.18,
+    8.4
+   ],
+   [
+    17.88,
+    10.57,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 006",
+   [
+    17.48,
+    10.88,
+    8.4
+   ],
+   [
+    17.88,
+    11.27,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 007",
+   [
+    17.48,
+    11.57,
+    8.4
+   ],
+   [
+    17.88,
+    11.97,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 study study seat 008",
+   [
+    17.48,
+    12.28,
+    8.4
+   ],
+   [
+    17.88,
+    12.68,
+    9.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L3 conf conference table",
+   [
+    17.32,
+    15.77,
+    8.4
+   ],
+   [
+    19.44,
+    18.77,
+    9.26
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L3 conf display screen",
+   [
+    17.38,
+    20.25,
+    9.4
+   ],
+   [
+    19.38,
+    20.32,
+    10.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L3 meet meeting table 002",
+   [
+    17.5,
+    20.74,
+    8.4
+   ],
+   [
+    19.56,
+    22.81,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L3 meet meeting table 003",
+   [
+    17.49,
+    23.52,
+    8.4
+   ],
+   [
+    19.55,
+    25.58,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L3 lounge strip sofa 001",
+   [
+    10.85,
+    -31.0,
+    8.4
+   ],
+   [
+    11.69,
+    -29.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip sofa 002",
+   [
+    13.05,
+    -31.0,
+    8.4
+   ],
+   [
+    13.89,
+    -29.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip table 001",
+   [
+    12.07,
+    -30.6,
+    8.4
+   ],
+   [
+    12.67,
+    -29.4,
+    8.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip round table 001",
+   [
+    11.48,
+    -25.39,
+    8.4
+   ],
+   [
+    13.26,
+    -23.61,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L3 lounge strip sofa 003",
+   [
+    10.85,
+    -20.0,
+    8.4
+   ],
+   [
+    11.69,
+    -18.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip sofa 004",
+   [
+    13.05,
+    -20.0,
+    8.4
+   ],
+   [
+    13.89,
+    -18.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip table 002",
+   [
+    12.07,
+    -19.6,
+    8.4
+   ],
+   [
+    12.67,
+    -18.4,
+    8.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip round table 002",
+   [
+    11.48,
+    -7.39,
+    8.4
+   ],
+   [
+    13.26,
+    -5.61,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L3 lounge strip sofa 005",
+   [
+    10.85,
+    -2.0,
+    8.4
+   ],
+   [
+    11.69,
+    0.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip sofa 006",
+   [
+    13.05,
+    -2.0,
+    8.4
+   ],
+   [
+    13.89,
+    0.0,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip table 003",
+   [
+    12.07,
+    -1.6,
+    8.4
+   ],
+   [
+    12.67,
+    -0.4,
+    8.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip round table 003",
+   [
+    11.48,
+    2.61,
+    8.4
+   ],
+   [
+    13.26,
+    4.39,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L3 lounge strip sofa 007",
+   [
+    10.85,
+    16.5,
+    8.4
+   ],
+   [
+    11.69,
+    18.5,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip sofa 008",
+   [
+    13.05,
+    16.5,
+    8.4
+   ],
+   [
+    13.89,
+    18.5,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip table 004",
+   [
+    12.07,
+    16.9,
+    8.4
+   ],
+   [
+    12.67,
+    18.1,
+    8.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip round table 004",
+   [
+    11.48,
+    22.11,
+    8.4
+   ],
+   [
+    13.26,
+    23.89,
+    9.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   166,
+   7
+  ],
+  [
+   "Interior | L3 lounge strip sofa 009",
+   [
+    10.85,
+    27.5,
+    8.4
+   ],
+   [
+    11.69,
+    29.5,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip sofa 010",
+   [
+    13.05,
+    27.5,
+    8.4
+   ],
+   [
+    13.89,
+    29.5,
+    9.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L3 lounge strip table 005",
+   [
+    12.07,
+    27.9,
+    8.4
+   ],
+   [
+    12.67,
+    29.1,
+    8.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L4 office desk set 001",
+   [
+    -2.37,
+    30.09,
+    12.4
+   ],
+   [
+    -0.77,
+    31.56,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 002",
+   [
+    2.24,
+    30.09,
+    12.4
+   ],
+   [
+    3.84,
+    31.56,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 003",
+   [
+    5.87,
+    30.09,
+    12.4
+   ],
+   [
+    7.47,
+    31.56,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 004",
+   [
+    8.89,
+    30.09,
+    12.4
+   ],
+   [
+    10.49,
+    31.56,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 meet meeting table 001",
+   [
+    12.91,
+    29.82,
+    12.4
+   ],
+   [
+    14.97,
+    31.89,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L4 office desk set 005",
+   [
+    -2.49,
+    2.95,
+    12.4
+   ],
+   [
+    -0.89,
+    4.41,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 006",
+   [
+    -2.5,
+    6.16,
+    12.4
+   ],
+   [
+    -0.9,
+    7.62,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 meet meeting table 002",
+   [
+    -2.03,
+    10.35,
+    12.4
+   ],
+   [
+    0.03,
+    12.4,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L4 office desk set 007",
+   [
+    -2.14,
+    14.91,
+    12.4
+   ],
+   [
+    -0.54,
+    16.38,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 008",
+   [
+    -2.14,
+    17.94,
+    12.4
+   ],
+   [
+    -0.54,
+    19.4,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 009",
+   [
+    -2.53,
+    20.87,
+    12.4
+   ],
+   [
+    -0.93,
+    22.33,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 010",
+   [
+    -2.53,
+    24.63,
+    12.4
+   ],
+   [
+    -0.93,
+    26.09,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 011",
+   [
+    3.21,
+    21.29,
+    12.4
+   ],
+   [
+    4.81,
+    22.75,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 012",
+   [
+    3.21,
+    25.06,
+    12.4
+   ],
+   [
+    4.81,
+    26.52,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 conf conference table 001",
+   [
+    7.18,
+    22.76,
+    12.4
+   ],
+   [
+    13.57,
+    25.17,
+    13.26
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   455,
+   1
+  ],
+  [
+   "Interior | L4 conf display screen 001",
+   [
+    9.38,
+    27.58,
+    13.4
+   ],
+   [
+    11.38,
+    27.65,
+    14.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L4 meet meeting table 003",
+   [
+    11.9,
+    17.37,
+    12.4
+   ],
+   [
+    13.95,
+    19.43,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 001",
+   [
+    2.55,
+    14.8,
+    12.4
+   ],
+   [
+    4.75,
+    17.12,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 002",
+   [
+    2.55,
+    17.45,
+    12.4
+   ],
+   [
+    4.75,
+    19.77,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 003",
+   [
+    5.47,
+    14.8,
+    12.4
+   ],
+   [
+    7.66,
+    17.12,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 004",
+   [
+    5.47,
+    17.45,
+    12.4
+   ],
+   [
+    7.66,
+    19.77,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 005",
+   [
+    8.38,
+    14.8,
+    12.4
+   ],
+   [
+    10.58,
+    17.12,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 006",
+   [
+    7.93,
+    17.45,
+    12.4
+   ],
+   [
+    10.13,
+    19.77,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 lounge sofa 001",
+   [
+    2.75,
+    10.65,
+    12.4
+   ],
+   [
+    4.75,
+    11.49,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge sofa 002",
+   [
+    2.75,
+    12.95,
+    12.4
+   ],
+   [
+    4.75,
+    13.79,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge low table 001",
+   [
+    3.15,
+    11.92,
+    12.4
+   ],
+   [
+    4.35,
+    12.52,
+    12.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L4 lounge sofa 003",
+   [
+    6.6,
+    10.65,
+    12.4
+   ],
+   [
+    8.6,
+    11.49,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge sofa 004",
+   [
+    6.6,
+    12.95,
+    12.4
+   ],
+   [
+    8.6,
+    13.79,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge low table 002",
+   [
+    7.0,
+    11.92,
+    12.4
+   ],
+   [
+    8.2,
+    12.52,
+    12.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L4 lounge sofa 005",
+   [
+    10.45,
+    10.65,
+    12.4
+   ],
+   [
+    12.45,
+    11.49,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, orange"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge sofa 006",
+   [
+    10.45,
+    12.95,
+    12.4
+   ],
+   [
+    12.45,
+    13.79,
+    13.2
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lounge fabric, blue"
+   ],
+   27,
+   10
+  ],
+  [
+   "Interior | L4 lounge low table 003",
+   [
+    10.85,
+    11.92,
+    12.4
+   ],
+   [
+    12.05,
+    12.52,
+    12.8
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   26,
+   10
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 007",
+   [
+    2.41,
+    2.46,
+    12.4
+   ],
+   [
+    4.73,
+    4.66,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 008",
+   [
+    2.41,
+    5.03,
+    12.4
+   ],
+   [
+    4.73,
+    7.23,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 009",
+   [
+    2.41,
+    7.6,
+    12.4
+   ],
+   [
+    4.73,
+    9.8,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 010",
+   [
+    5.41,
+    2.46,
+    12.4
+   ],
+   [
+    7.72,
+    4.66,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 011",
+   [
+    5.41,
+    5.03,
+    12.4
+   ],
+   [
+    7.72,
+    7.23,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 012",
+   [
+    5.41,
+    7.6,
+    12.4
+   ],
+   [
+    7.72,
+    9.8,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 013",
+   [
+    8.25,
+    2.46,
+    12.4
+   ],
+   [
+    10.57,
+    4.66,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 014",
+   [
+    8.25,
+    5.03,
+    12.4
+   ],
+   [
+    10.57,
+    7.23,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 bench bench desks, 4 seats 015",
+   [
+    8.25,
+    7.6,
+    12.4
+   ],
+   [
+    10.57,
+    9.8,
+    13.56
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int task chair, dark fabric",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   200,
+   47
+  ],
+  [
+   "Interior | L4 store storage rack",
+   [
+    11.57,
+    3.13,
+    12.4
+   ],
+   [
+    13.97,
+    3.73,
+    14.6
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int lounge fabric, orange",
+    "LMBS int structural steel, grey",
+    "LMBS int light wood (slats, panels)"
+   ],
+   111,
+   7
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 001",
+   [
+    -2.86,
+    -2.7,
+    12.4
+   ],
+   [
+    -1.46,
+    0.9,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 002",
+   [
+    0.41,
+    -2.7,
+    12.4
+   ],
+   [
+    1.81,
+    0.9,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 003",
+   [
+    3.68,
+    -2.7,
+    12.4
+   ],
+   [
+    5.08,
+    0.9,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 class display screen 001",
+   [
+    14.7,
+    -3.83,
+    13.4
+   ],
+   [
+    14.76,
+    -1.83,
+    14.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L4 class teaching station 001",
+   [
+    13.36,
+    -1.65,
+    12.4
+   ],
+   [
+    14.0,
+    -0.41,
+    13.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L4 class class table group 001",
+   [
+    6.52,
+    -1.84,
+    12.4
+   ],
+   [
+    8.32,
+    0.03,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 002",
+   [
+    10.03,
+    -1.84,
+    12.4
+   ],
+   [
+    11.83,
+    0.03,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 004",
+   [
+    -1.43,
+    -14.88,
+    12.4
+   ],
+   [
+    -0.03,
+    -11.28,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 005",
+   [
+    -1.43,
+    -8.02,
+    12.4
+   ],
+   [
+    -0.03,
+    -4.42,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 006",
+   [
+    1.97,
+    -14.88,
+    12.4
+   ],
+   [
+    3.37,
+    -11.28,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 007",
+   [
+    1.97,
+    -8.02,
+    12.4
+   ],
+   [
+    3.37,
+    -4.42,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 008",
+   [
+    5.38,
+    -14.88,
+    12.4
+   ],
+   [
+    6.78,
+    -11.28,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 tlab teaching lab bench 009",
+   [
+    4.93,
+    -8.02,
+    12.4
+   ],
+   [
+    6.33,
+    -4.42,
+    14.02
+   ],
+   [
+    "LMBS int teaching bench top, butcher-block maple",
+    "LMBS int white guard rail",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black"
+   ],
+   175,
+   9
+  ],
+  [
+   "Interior | L4 lab fume hood",
+   [
+    13.84,
+    -14.73,
+    12.4
+   ],
+   [
+    14.76,
+    -12.93,
+    14.8
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L4 lab lab bench 001",
+   [
+    8.62,
+    -14.68,
+    12.4
+   ],
+   [
+    12.23,
+    -13.18,
+    14.15
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L4 lab lab bench 002",
+   [
+    8.62,
+    -5.97,
+    12.4
+   ],
+   [
+    12.23,
+    -4.47,
+    14.15
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L4 class display screen 002",
+   [
+    14.7,
+    -22.3,
+    13.4
+   ],
+   [
+    14.76,
+    -20.3,
+    14.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L4 class teaching station 002",
+   [
+    13.36,
+    -20.12,
+    12.4
+   ],
+   [
+    14.0,
+    -18.88,
+    13.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L4 class class table group 003",
+   [
+    -2.67,
+    -26.61,
+    12.4
+   ],
+   [
+    -0.87,
+    -24.75,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 004",
+   [
+    -2.67,
+    -22.23,
+    12.4
+   ],
+   [
+    -0.87,
+    -20.37,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 005",
+   [
+    -2.67,
+    -17.85,
+    12.4
+   ],
+   [
+    -0.87,
+    -15.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 006",
+   [
+    1.57,
+    -26.61,
+    12.4
+   ],
+   [
+    3.37,
+    -24.75,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 007",
+   [
+    1.57,
+    -22.23,
+    12.4
+   ],
+   [
+    3.37,
+    -20.37,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 008",
+   [
+    1.57,
+    -17.85,
+    12.4
+   ],
+   [
+    3.37,
+    -15.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 009",
+   [
+    5.8,
+    -26.61,
+    12.4
+   ],
+   [
+    7.6,
+    -24.75,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 010",
+   [
+    5.8,
+    -22.23,
+    12.4
+   ],
+   [
+    7.6,
+    -20.37,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 011",
+   [
+    5.8,
+    -17.85,
+    12.4
+   ],
+   [
+    7.6,
+    -15.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 012",
+   [
+    10.03,
+    -26.61,
+    12.4
+   ],
+   [
+    11.83,
+    -24.75,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 013",
+   [
+    10.03,
+    -22.23,
+    12.4
+   ],
+   [
+    11.83,
+    -20.37,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 014",
+   [
+    10.03,
+    -17.85,
+    12.4
+   ],
+   [
+    11.83,
+    -15.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class display screen 003",
+   [
+    9.31,
+    -33.5,
+    13.4
+   ],
+   [
+    9.36,
+    -31.5,
+    14.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L4 class teaching station 003",
+   [
+    7.96,
+    -31.32,
+    12.4
+   ],
+   [
+    8.6,
+    -30.08,
+    13.7
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L4 class class table group 015",
+   [
+    -1.48,
+    -32.98,
+    12.4
+   ],
+   [
+    0.32,
+    -31.12,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 016",
+   [
+    -1.48,
+    -29.85,
+    12.4
+   ],
+   [
+    0.32,
+    -27.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 017",
+   [
+    4.63,
+    -32.98,
+    12.4
+   ],
+   [
+    6.43,
+    -31.12,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 class class table group 018",
+   [
+    4.63,
+    -29.85,
+    12.4
+   ],
+   [
+    6.43,
+    -27.99,
+    13.25
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L4 conf conference table 002",
+   [
+    11.09,
+    -31.99,
+    12.4
+   ],
+   [
+    13.21,
+    -28.99,
+    13.26
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int task chair, dark fabric"
+   ],
+   264,
+   6
+  ],
+  [
+   "Interior | L4 conf display screen 002",
+   [
+    11.15,
+    -27.45,
+    13.4
+   ],
+   [
+    13.15,
+    -27.39,
+    14.55
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L4 office desk set 013",
+   [
+    19.54,
+    -33.18,
+    12.4
+   ],
+   [
+    21.0,
+    -31.58,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 014",
+   [
+    18.01,
+    -30.49,
+    12.4
+   ],
+   [
+    19.61,
+    -29.03,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 015",
+   [
+    18.01,
+    -26.93,
+    12.4
+   ],
+   [
+    19.61,
+    -25.47,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 016",
+   [
+    17.99,
+    -24.19,
+    12.4
+   ],
+   [
+    19.59,
+    -22.73,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 017",
+   [
+    17.99,
+    -20.63,
+    12.4
+   ],
+   [
+    19.59,
+    -19.17,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 018",
+   [
+    17.99,
+    -17.61,
+    12.4
+   ],
+   [
+    19.59,
+    -16.15,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 study study bench 001",
+   [
+    18.02,
+    -13.95,
+    12.4
+   ],
+   [
+    18.62,
+    -10.95,
+    13.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | L4 study study seat 001",
+   [
+    17.57,
+    -13.7,
+    12.4
+   ],
+   [
+    17.97,
+    -13.3,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 002",
+   [
+    17.57,
+    -13.0,
+    12.4
+   ],
+   [
+    17.97,
+    -12.6,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 003",
+   [
+    17.57,
+    -12.3,
+    12.4
+   ],
+   [
+    17.97,
+    -11.9,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 004",
+   [
+    17.57,
+    -11.6,
+    12.4
+   ],
+   [
+    17.97,
+    -11.2,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 office desk set 019",
+   [
+    18.24,
+    -9.09,
+    12.4
+   ],
+   [
+    19.84,
+    -7.63,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 020",
+   [
+    18.24,
+    -5.88,
+    12.4
+   ],
+   [
+    19.84,
+    -4.42,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 021",
+   [
+    18.23,
+    -3.14,
+    12.4
+   ],
+   [
+    19.83,
+    -1.68,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 022",
+   [
+    18.23,
+    0.35,
+    12.4
+   ],
+   [
+    19.83,
+    1.81,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 023",
+   [
+    18.22,
+    3.09,
+    12.4
+   ],
+   [
+    19.82,
+    4.55,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 024",
+   [
+    18.22,
+    6.57,
+    12.4
+   ],
+   [
+    19.82,
+    8.03,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 study study bench 002",
+   [
+    17.93,
+    9.93,
+    12.4
+   ],
+   [
+    18.53,
+    12.93,
+    13.4
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | L4 study study seat 005",
+   [
+    17.48,
+    10.18,
+    12.4
+   ],
+   [
+    17.88,
+    10.57,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 006",
+   [
+    17.48,
+    10.88,
+    12.4
+   ],
+   [
+    17.88,
+    11.27,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 007",
+   [
+    17.48,
+    11.57,
+    12.4
+   ],
+   [
+    17.88,
+    11.97,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 study study seat 008",
+   [
+    17.48,
+    12.28,
+    12.4
+   ],
+   [
+    17.88,
+    12.68,
+    13.15
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L4 office desk set 025",
+   [
+    17.59,
+    14.84,
+    12.4
+   ],
+   [
+    19.19,
+    16.3,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 026",
+   [
+    17.58,
+    17.97,
+    12.4
+   ],
+   [
+    19.18,
+    19.43,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 027",
+   [
+    17.58,
+    21.01,
+    12.4
+   ],
+   [
+    19.18,
+    22.48,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L4 office desk set 028",
+   [
+    17.57,
+    23.79,
+    12.4
+   ],
+   [
+    19.17,
+    25.25,
+    13.62
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 class display screen 001",
+   [
+    12.86,
+    -26.24,
+    17.2
+   ],
+   [
+    12.91,
+    -24.24,
+    18.35
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L5 class teaching station 001",
+   [
+    11.51,
+    -24.06,
+    16.2
+   ],
+   [
+    12.15,
+    -22.82,
+    17.5
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L5 class class table group 001",
+   [
+    -1.48,
+    -32.98,
+    16.2
+   ],
+   [
+    0.32,
+    -31.12,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 002",
+   [
+    -1.48,
+    -29.58,
+    16.2
+   ],
+   [
+    0.32,
+    -27.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 003",
+   [
+    -1.48,
+    -26.17,
+    16.2
+   ],
+   [
+    0.32,
+    -24.31,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 004",
+   [
+    -1.48,
+    -22.76,
+    16.2
+   ],
+   [
+    0.32,
+    -20.9,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 005",
+   [
+    -1.48,
+    -19.36,
+    16.2
+   ],
+   [
+    0.32,
+    -17.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 006",
+   [
+    3.35,
+    -32.98,
+    16.2
+   ],
+   [
+    5.15,
+    -31.12,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 007",
+   [
+    3.35,
+    -29.58,
+    16.2
+   ],
+   [
+    5.15,
+    -27.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 008",
+   [
+    3.35,
+    -26.17,
+    16.2
+   ],
+   [
+    5.15,
+    -24.31,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 009",
+   [
+    3.35,
+    -22.76,
+    16.2
+   ],
+   [
+    5.15,
+    -20.9,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 010",
+   [
+    3.35,
+    -19.36,
+    16.2
+   ],
+   [
+    5.15,
+    -17.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 011",
+   [
+    8.18,
+    -32.98,
+    16.2
+   ],
+   [
+    9.98,
+    -31.12,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 012",
+   [
+    8.18,
+    -29.58,
+    16.2
+   ],
+   [
+    9.98,
+    -27.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 013",
+   [
+    8.18,
+    -26.17,
+    16.2
+   ],
+   [
+    9.98,
+    -24.31,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 014",
+   [
+    8.18,
+    -22.76,
+    16.2
+   ],
+   [
+    9.98,
+    -20.9,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 015",
+   [
+    8.18,
+    -19.36,
+    16.2
+   ],
+   [
+    9.98,
+    -17.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class display screen 002",
+   [
+    12.86,
+    -5.31,
+    17.2
+   ],
+   [
+    12.91,
+    -3.31,
+    18.35
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L5 class teaching station 002",
+   [
+    11.51,
+    -3.13,
+    16.2
+   ],
+   [
+    12.15,
+    -1.89,
+    17.5
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L5 class class table group 016",
+   [
+    -1.33,
+    -16.12,
+    16.2
+   ],
+   [
+    0.47,
+    -14.26,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 017",
+   [
+    -1.33,
+    -12.97,
+    16.2
+   ],
+   [
+    0.47,
+    -11.11,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 018",
+   [
+    -1.33,
+    -9.82,
+    16.2
+   ],
+   [
+    0.47,
+    -7.96,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 019",
+   [
+    -1.33,
+    -6.67,
+    16.2
+   ],
+   [
+    0.47,
+    -4.81,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 020",
+   [
+    -1.33,
+    -3.52,
+    16.2
+   ],
+   [
+    0.47,
+    -1.66,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 021",
+   [
+    -1.33,
+    -0.36,
+    16.2
+   ],
+   [
+    0.47,
+    1.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 022",
+   [
+    3.42,
+    -16.12,
+    16.2
+   ],
+   [
+    5.22,
+    -14.26,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 023",
+   [
+    3.42,
+    -12.97,
+    16.2
+   ],
+   [
+    5.22,
+    -11.11,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 024",
+   [
+    3.42,
+    -9.82,
+    16.2
+   ],
+   [
+    5.22,
+    -7.96,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 025",
+   [
+    3.42,
+    -6.67,
+    16.2
+   ],
+   [
+    5.22,
+    -4.81,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 026",
+   [
+    3.42,
+    -3.52,
+    16.2
+   ],
+   [
+    5.22,
+    -1.66,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 027",
+   [
+    3.42,
+    -0.36,
+    16.2
+   ],
+   [
+    5.22,
+    1.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 028",
+   [
+    8.18,
+    -16.12,
+    16.2
+   ],
+   [
+    9.98,
+    -14.26,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 029",
+   [
+    8.18,
+    -12.97,
+    16.2
+   ],
+   [
+    9.98,
+    -11.11,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 030",
+   [
+    8.03,
+    -9.82,
+    16.2
+   ],
+   [
+    9.83,
+    -7.96,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 031",
+   [
+    8.18,
+    -6.67,
+    16.2
+   ],
+   [
+    9.98,
+    -4.81,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 032",
+   [
+    8.18,
+    -3.52,
+    16.2
+   ],
+   [
+    9.98,
+    -1.66,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 033",
+   [
+    8.18,
+    -0.36,
+    16.2
+   ],
+   [
+    9.98,
+    1.5,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 lab lab bench 001",
+   [
+    -3.19,
+    2.81,
+    16.2
+   ],
+   [
+    0.41,
+    4.31,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 002",
+   [
+    -3.19,
+    6.48,
+    16.2
+   ],
+   [
+    0.41,
+    7.98,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 003",
+   [
+    2.2,
+    2.81,
+    16.2
+   ],
+   [
+    5.8,
+    4.31,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 004",
+   [
+    2.2,
+    6.48,
+    16.2
+   ],
+   [
+    5.8,
+    7.98,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 005",
+   [
+    7.58,
+    2.81,
+    16.2
+   ],
+   [
+    11.18,
+    4.31,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 006",
+   [
+    6.68,
+    6.48,
+    16.2
+   ],
+   [
+    10.28,
+    7.98,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 001",
+   [
+    -1.81,
+    10.34,
+    16.2
+   ],
+   [
+    1.79,
+    11.84,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 002",
+   [
+    2.84,
+    10.34,
+    16.2
+   ],
+   [
+    6.44,
+    11.84,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 003",
+   [
+    7.48,
+    10.34,
+    16.2
+   ],
+   [
+    11.08,
+    11.84,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab fume hood 001",
+   [
+    12.79,
+    14.0,
+    16.2
+   ],
+   [
+    13.71,
+    15.8,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 nuclab fume hood 002",
+   [
+    12.79,
+    16.2,
+    16.2
+   ],
+   [
+    13.71,
+    18.0,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 nuclab lab bench 004",
+   [
+    -1.83,
+    14.05,
+    16.2
+   ],
+   [
+    1.77,
+    15.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 005",
+   [
+    3.27,
+    14.05,
+    16.2
+   ],
+   [
+    6.87,
+    15.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 006",
+   [
+    8.38,
+    14.05,
+    16.2
+   ],
+   [
+    11.98,
+    15.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 007",
+   [
+    8.38,
+    17.63,
+    16.2
+   ],
+   [
+    11.98,
+    19.13,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab fume hood 003",
+   [
+    12.59,
+    20.32,
+    16.2
+   ],
+   [
+    13.51,
+    22.12,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 nuclab fume hood 004",
+   [
+    12.59,
+    22.52,
+    16.2
+   ],
+   [
+    13.51,
+    24.32,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 nuclab lab bench 008",
+   [
+    -3.25,
+    20.37,
+    16.2
+   ],
+   [
+    0.35,
+    21.87,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 009",
+   [
+    -3.25,
+    24.05,
+    16.2
+   ],
+   [
+    0.35,
+    25.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 010",
+   [
+    2.46,
+    20.37,
+    16.2
+   ],
+   [
+    6.06,
+    21.87,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 011",
+   [
+    2.46,
+    24.05,
+    16.2
+   ],
+   [
+    6.06,
+    25.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 012",
+   [
+    8.18,
+    20.37,
+    16.2
+   ],
+   [
+    11.78,
+    21.87,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 nuclab lab bench 013",
+   [
+    8.18,
+    24.05,
+    16.2
+   ],
+   [
+    11.78,
+    25.55,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 class display screen 003",
+   [
+    14.01,
+    26.34,
+    17.2
+   ],
+   [
+    14.06,
+    28.34,
+    18.35
+   ],
+   [
+    "LMBS int display screen, black"
+   ],
+   6,
+   22
+  ],
+  [
+   "Interior | L5 class teaching station 003",
+   [
+    12.66,
+    28.52,
+    16.2
+   ],
+   [
+    13.3,
+    29.76,
+    17.5
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int table top, white laminate",
+    "LMBS int display screen, black"
+   ],
+   17,
+   12
+  ],
+  [
+   "Interior | L5 class class table group 034",
+   [
+    -2.23,
+    26.86,
+    16.2
+   ],
+   [
+    -0.43,
+    28.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 035",
+   [
+    -2.23,
+    29.92,
+    16.2
+   ],
+   [
+    -0.43,
+    31.78,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 036",
+   [
+    1.62,
+    26.86,
+    16.2
+   ],
+   [
+    3.42,
+    28.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 037",
+   [
+    1.62,
+    29.92,
+    16.2
+   ],
+   [
+    3.42,
+    31.78,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 038",
+   [
+    5.48,
+    26.86,
+    16.2
+   ],
+   [
+    7.28,
+    28.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 039",
+   [
+    5.48,
+    29.92,
+    16.2
+   ],
+   [
+    7.28,
+    31.78,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 040",
+   [
+    9.33,
+    26.86,
+    16.2
+   ],
+   [
+    11.13,
+    28.72,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 class class table group 041",
+   [
+    9.33,
+    29.92,
+    16.2
+   ],
+   [
+    11.13,
+    31.78,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, blue"
+   ],
+   212,
+   126
+  ],
+  [
+   "Interior | L5 shielded room lab bench",
+   [
+    0.2,
+    18.0,
+    16.2
+   ],
+   [
+    3.8,
+    19.5,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 office desk set 001",
+   [
+    19.54,
+    -33.18,
+    16.2
+   ],
+   [
+    21.0,
+    -31.58,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 002",
+   [
+    18.01,
+    -30.49,
+    16.2
+   ],
+   [
+    19.61,
+    -29.03,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 003",
+   [
+    18.01,
+    -26.93,
+    16.2
+   ],
+   [
+    19.61,
+    -25.47,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 004",
+   [
+    17.99,
+    -24.19,
+    16.2
+   ],
+   [
+    19.59,
+    -22.73,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 005",
+   [
+    17.99,
+    -20.63,
+    16.2
+   ],
+   [
+    19.59,
+    -19.17,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 006",
+   [
+    17.99,
+    -17.61,
+    16.2
+   ],
+   [
+    19.59,
+    -16.15,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | fifth-floor nuclear engineering study bench 001",
+   [
+    18.02,
+    -13.95,
+    16.2
+   ],
+   [
+    18.62,
+    -10.95,
+    17.2
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | fifth-floor study seat 001",
+   [
+    17.57,
+    -13.7,
+    16.2
+   ],
+   [
+    17.97,
+    -13.3,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 002",
+   [
+    17.57,
+    -13.0,
+    16.2
+   ],
+   [
+    17.97,
+    -12.6,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 003",
+   [
+    17.57,
+    -12.3,
+    16.2
+   ],
+   [
+    17.97,
+    -11.9,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 004",
+   [
+    17.57,
+    -11.6,
+    16.2
+   ],
+   [
+    17.97,
+    -11.2,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L5 lab fume hood 001",
+   [
+    16.62,
+    -9.13,
+    16.2
+   ],
+   [
+    17.54,
+    -7.33,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab fume hood 002",
+   [
+    16.62,
+    -6.93,
+    16.2
+   ],
+   [
+    17.54,
+    -5.13,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab fume hood 003",
+   [
+    16.62,
+    -4.73,
+    16.2
+   ],
+   [
+    17.54,
+    -2.93,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab fume hood 004",
+   [
+    16.62,
+    -2.53,
+    16.2
+   ],
+   [
+    17.54,
+    -0.73,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab fume hood 005",
+   [
+    16.62,
+    -0.33,
+    16.2
+   ],
+   [
+    17.54,
+    1.47,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab fume hood 006",
+   [
+    16.62,
+    1.87,
+    16.2
+   ],
+   [
+    17.54,
+    3.67,
+    18.6
+   ],
+   [
+    "LMBS int lab casework, light grey",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   30,
+   13
+  ],
+  [
+   "Interior | L5 lab lab bench 007",
+   [
+    18.87,
+    -9.28,
+    16.2
+   ],
+   [
+    20.37,
+    -5.68,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 008",
+   [
+    18.87,
+    -3.8,
+    16.2
+   ],
+   [
+    20.37,
+    -0.2,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 lab lab bench 009",
+   [
+    18.87,
+    1.68,
+    16.2
+   ],
+   [
+    20.37,
+    5.28,
+    17.95
+   ],
+   [
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int lab casework, light grey",
+    "LMBS int lab bench top, black epoxy",
+    "LMBS int structural steel, grey"
+   ],
+   82,
+   29
+  ],
+  [
+   "Interior | L5 office desk set 007",
+   [
+    18.22,
+    6.44,
+    16.2
+   ],
+   [
+    19.82,
+    7.9,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | fifth-floor nuclear engineering study bench 002",
+   [
+    17.93,
+    9.93,
+    16.2
+   ],
+   [
+    18.53,
+    12.93,
+    17.2
+   ],
+   [
+    "LMBS int light wood (slats, panels)",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int structural steel, grey"
+   ],
+   22,
+   6
+  ],
+  [
+   "Interior | fifth-floor study seat 005",
+   [
+    17.48,
+    10.18,
+    16.2
+   ],
+   [
+    17.88,
+    10.57,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 006",
+   [
+    17.48,
+    10.88,
+    16.2
+   ],
+   [
+    17.88,
+    11.27,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 007",
+   [
+    17.48,
+    11.57,
+    16.2
+   ],
+   [
+    17.88,
+    11.97,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | fifth-floor study seat 008",
+   [
+    17.48,
+    12.28,
+    16.2
+   ],
+   [
+    17.88,
+    12.68,
+    16.95
+   ],
+   [
+    "LMBS int chair, blue",
+    "LMBS int dark metal (legs, frames)"
+   ],
+   18,
+   24
+  ],
+  [
+   "Interior | L5 meet meeting table",
+   [
+    17.35,
+    16.24,
+    16.2
+   ],
+   [
+    19.41,
+    18.31,
+    17.05
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int chair, green"
+   ],
+   142,
+   17
+  ],
+  [
+   "Interior | L5 office desk set 008",
+   [
+    17.58,
+    21.01,
+    16.2
+   ],
+   [
+    19.18,
+    22.48,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Interior | L5 office desk set 009",
+   [
+    17.57,
+    23.79,
+    16.2
+   ],
+   [
+    19.17,
+    25.25,
+    17.42
+   ],
+   [
+    "LMBS int table top, white laminate",
+    "LMBS int dark metal (legs, frames)",
+    "LMBS int display screen, black",
+    "LMBS int task chair, dark fabric"
+   ],
+   72,
+   65
+  ],
+  [
+   "Exterior | LAMBERTUS HALL letters",
+   [
+    -4.11,
+    -34.05,
+    2.37
+   ],
+   [
+    -4.09,
+    -30.42,
+    2.66
+   ],
+   [
+    "LMBS letters, brushed aluminium"
+   ],
+   1429,
+   1
+  ]
+ ],
+ "shell_vs_ring": {
+  "n_verts": 1928,
+  "median_d": 0.0030848062759211313,
+  "p95_d": 0.5033956603438426,
+  "max_d": 0.7071270047507665,
+  "ring_vertex_to_nearest_shell_vertex_max": 5.26148896808391
+ },
+ "materials": {
+  "LMBS bollard, dark grey": {
+   "users": 1,
+   "base": [
+    0.07,
+    0.07,
+    0.075,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.3,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS brick (Glen-Gery 160-M blend, procedural)": {
+   "users": 2,
+   "base": [
+    0.36,
+    0.13,
+    0.08,
+    1.0
+   ],
+   "rough": 0.86,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BUMP",
+    "COMBXYZ",
+    "MATH",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "SEPXYZ",
+    "TEX_BRICK",
+    "TEX_COORD",
+    "VALTORGB"
+   ]
+  },
+  "LMBS canopy and door frames, dark metal": {
+   "users": 2,
+   "base": [
+    0.04,
+    0.04,
+    0.045,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.5,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS concrete curb and base": {
+   "users": 1,
+   "base": [
+    0.42,
+    0.41,
+    0.39,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS coping, dark metal": {
+   "users": 2,
+   "base": [
+    0.03,
+    0.03,
+    0.032,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.5,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS exhaust duct, galvanised": {
+   "users": 2,
+   "base": [
+    0.52,
+    0.53,
+    0.54,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS exterior glass": {
+   "users": 1,
+   "base": [
+    0.55,
+    0.58,
+    0.6,
+    1.0
+   ],
+   "rough": 0.03,
+   "metal": 1.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "FRESNEL",
+    "MATH",
+    "MIX_SHADER",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS frames and fins, dark bronze": {
+   "users": 4,
+   "base": [
+    0.035,
+    0.032,
+    0.03,
+    1.0
+   ],
+   "rough": 0.4,
+   "metal": 0.6,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int acoustic lay-in ceiling, white grid": {
+   "users": 1,
+   "base": [
+    0.76,
+    0.76,
+    0.74,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL",
+    "TEX_BRICK",
+    "TEX_COORD"
+   ]
+  },
+  "LMBS int alcove accent wall, teal blue": {
+   "users": 1,
+   "base": [
+    0.06,
+    0.16,
+    0.22,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int alcove inset carpet, blue": {
+   "users": 1,
+   "base": [
+    0.025,
+    0.085,
+    0.25,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int carpet tile, blue-grey": {
+   "users": 1,
+   "base": [
+    0.075,
+    0.085,
+    0.1,
+    1.0
+   ],
+   "rough": 1.0,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int catwalk bar grating, green (open)": {
+   "users": 1,
+   "base": [
+    0.06,
+    0.2,
+    0.11,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.2,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "MIX_SHADER",
+    "OUTPUT_MATERIAL",
+    "TEX_BRICK",
+    "TEX_COORD"
+   ]
+  },
+  "LMBS int catwalk green steel": {
+   "users": 2,
+   "base": [
+    0.06,
+    0.2,
+    0.11,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.2,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int chair, blue": {
+   "users": 4,
+   "base": [
+    0.06,
+    0.12,
+    0.3,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int chair, green": {
+   "users": 2,
+   "base": [
+    0.1,
+    0.25,
+    0.14,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int classroom accent wall, blue": {
+   "users": 1,
+   "base": [
+    0.07,
+    0.15,
+    0.34,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int cord-drop reel, white": {
+   "users": 1,
+   "base": [
+    0.8,
+    0.8,
+    0.78,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int crane and safety yellow": {
+   "users": 3,
+   "base": [
+    0.85,
+    0.55,
+    0.03,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.1,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int dark metal (legs, frames)": {
+   "users": 30,
+   "base": [
+    0.035,
+    0.035,
+    0.038,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.4,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int display screen, black": {
+   "users": 5,
+   "base": [
+    0.01,
+    0.01,
+    0.012,
+    1.0
+   ],
+   "rough": 0.2,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int exposed ceiling, light grey": {
+   "users": 7,
+   "base": [
+    0.62,
+    0.62,
+    0.61,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int lab bench top, black epoxy": {
+   "users": 2,
+   "base": [
+    0.025,
+    0.025,
+    0.027,
+    1.0
+   ],
+   "rough": 0.3,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int lab casework, light grey": {
+   "users": 5,
+   "base": [
+    0.62,
+    0.63,
+    0.63,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int light wood (slats, panels)": {
+   "users": 15,
+   "base": [
+    0.46,
+    0.31,
+    0.17,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int linear LED fixture": {
+   "users": 9,
+   "node_types": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int lounge fabric, blue": {
+   "users": 3,
+   "base": [
+    0.05,
+    0.11,
+    0.28,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int lounge fabric, orange": {
+   "users": 2,
+   "base": [
+    0.72,
+    0.25,
+    0.04,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int machine casing, grey-white": {
+   "users": 3,
+   "base": [
+    0.55,
+    0.57,
+    0.58,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.2,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int painted wall, white": {
+   "users": 10,
+   "base": [
+    0.78,
+    0.78,
+    0.76,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int pale maple (north lobby slat wall, soffit, box fascia, benches)": {
+   "users": 5,
+   "base": [
+    0.6,
+    0.42,
+    0.24,
+    1.0
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int partition mullions, clear anodised": {
+   "users": 3,
+   "base": [
+    0.62,
+    0.62,
+    0.61,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.8,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int polished concrete floor": {
+   "users": 5,
+   "base": [
+    0.34,
+    0.33,
+    0.31,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int round high-bay LED lens": {
+   "users": 1,
+   "node_types": [
+    "EMISSION",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int service core, grey": {
+   "users": 5,
+   "base": [
+    0.4,
+    0.4,
+    0.41,
+    1.0
+   ],
+   "rough": 0.8,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int spiral duct, galvanised": {
+   "users": 1,
+   "base": [
+    0.6,
+    0.61,
+    0.62,
+    1.0
+   ],
+   "rough": 0.3,
+   "metal": 0.9,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int stair concrete": {
+   "users": 2,
+   "base": [
+    0.44,
+    0.43,
+    0.41,
+    1.0
+   ],
+   "rough": 0.7,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int structural steel, grey": {
+   "users": 14,
+   "base": [
+    0.3,
+    0.31,
+    0.32,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.4,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int table top, white laminate": {
+   "users": 8,
+   "base": [
+    0.74,
+    0.73,
+    0.7,
+    1.0
+   ],
+   "rough": 0.4,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int task chair, dark fabric": {
+   "users": 5,
+   "base": [
+    0.06,
+    0.06,
+    0.065,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS int teaching bench top, butcher-block maple": {
+   "users": 1,
+   "base": [
+    0.58,
+    0.38,
+    0.18,
+    1.0
+   ],
+   "rough": 0.55,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS int white guard rail": {
+   "users": 5,
+   "base": [
+    0.8,
+    0.8,
+    0.78,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS interior glass": {
+   "users": 4,
+   "base": [
+    0.6,
+    0.62,
+    0.62,
+    1.0
+   ],
+   "rough": 0.03,
+   "metal": 1.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "BSDF_TRANSPARENT",
+    "FRESNEL",
+    "MATH",
+    "MIX_SHADER",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS letters, brushed aluminium": {
+   "users": 1,
+   "base": [
+    0.72,
+    0.72,
+    0.7,
+    1.0
+   ],
+   "rough": 0.3,
+   "metal": 1.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS mechanical screen louvres": {
+   "users": 1,
+   "base": [
+    0.5,
+    0.51,
+    0.51,
+    1.0
+   ],
+   "rough": 0.5,
+   "metal": 0.3,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS metal sill, aluminium": {
+   "users": 2,
+   "base": [
+    0.42,
+    0.42,
+    0.41,
+    1.0
+   ],
+   "rough": 0.35,
+   "metal": 0.8,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS overhead door panels": {
+   "users": 1,
+   "base": [
+    0.46,
+    0.48,
+    0.49,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.4,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS roof cricket strip, membrane seam": {
+   "users": 1,
+   "base": [
+    0.16,
+    0.16,
+    0.16,
+    1.0
+   ],
+   "rough": 0.85,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS roof membrane, dark grey": {
+   "users": 2,
+   "base": [
+    0.105,
+    0.105,
+    0.11,
+    1.0
+   ],
+   "rough": 0.9,
+   "metal": 0.0,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": true,
+   "node_types": [
+    "BRIGHTCONTRAST",
+    "BSDF_PRINCIPLED",
+    "MIX",
+    "OUTPUT_MATERIAL",
+    "TEX_COORD",
+    "TEX_NOISE"
+   ]
+  },
+  "LMBS rooftop equipment enclosure, white": {
+   "users": 1,
+   "base": [
+    0.78,
+    0.78,
+    0.76,
+    1.0
+   ],
+   "rough": 0.6,
+   "metal": 0.1,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS rooftop unit casing": {
+   "users": 2,
+   "base": [
+    0.6,
+    0.61,
+    0.6,
+    1.0
+   ],
+   "rough": 0.45,
+   "metal": 0.2,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS spandrel panel, reflective blue-grey glass": {
+   "users": 1,
+   "base": [
+    0.09,
+    0.105,
+    0.12,
+    1.0
+   ],
+   "rough": 0.08,
+   "metal": 0.35,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  },
+  "LMBS steel shelf angle, painted brick-dark": {
+   "users": 1,
+   "base": [
+    0.16,
+    0.07,
+    0.05,
+    1.0
+   ],
+   "rough": 0.7,
+   "metal": 0.2,
+   "transm": 0.0,
+   "alpha": 1.0,
+   "emis": 0.0,
+   "linked_base": false,
+   "node_types": [
+    "BSDF_PRINCIPLED",
+    "OUTPUT_MATERIAL"
+   ]
+  }
+ }
+}

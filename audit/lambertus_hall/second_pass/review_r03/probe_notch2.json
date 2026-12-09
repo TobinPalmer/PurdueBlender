@@ -1,0 +1,571 @@
+{
+ "S x-4.0": [],
+ "S x-3.5": [],
+ "S x-3.0": [],
+ "S x-2.6": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   16.2,
+   "Interior | L5 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   12.4,
+   "Interior | L4 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   8.4,
+   "Interior | L3 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "S x-2.45": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   16.2,
+   "Interior | L5 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   12.4,
+   "Interior | L4 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   8.4,
+   "Interior | L3 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "S2 x-4.0": [],
+ "S2 x-3.5": [],
+ "S2 x-3.0": [],
+ "S2 x-2.6": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "S2 x-2.45": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   16.2,
+   "Interior | L5 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   12.4,
+   "Interior | L4 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   8.4,
+   "Interior | L3 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "M_N x-4.0": [],
+ "M_N x-3.5": [],
+ "M_N x-3.0": [],
+ "M_N x-2.6": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "M_N x-2.45": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.54,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   16.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   15.8,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.93,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.87,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.36,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ]
+ ],
+ "N2 x-4.0": [],
+ "N2 x-3.5": [],
+ "N2 x-3.0": [],
+ "N2 x-2.6": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "N2 x-2.45": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.54,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   16.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   15.8,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.93,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.87,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.36,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ]
+ ],
+ "ES x18.7": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   20.3,
+   "Roof | main roof deck",
+   "LMBS roof membrane, dark grey"
+  ],
+  [
+   19.95,
+   "Roof | main roof deck",
+   "LMBS roof membrane, dark grey"
+  ],
+  [
+   16.206,
+   "Interior | carpet tile areas",
+   "LMBS int carpet tile, blue-grey"
+  ],
+  [
+   16.2,
+   "Interior | L5 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   15.85,
+   "Interior | L5 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   12.406,
+   "Interior | carpet tile areas",
+   "LMBS int carpet tile, blue-grey"
+  ],
+  [
+   12.4,
+   "Interior | L4 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   12.05,
+   "Interior | L4 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   8.406,
+   "Interior | carpet tile areas",
+   "LMBS int carpet tile, blue-grey"
+  ],
+  [
+   8.4,
+   "Interior | L3 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   8.05,
+   "Interior | L3 floor slab",
+   "LMBS int polished concrete floor"
+  ],
+  [
+   0.0,
+   "Interior | L1 floor",
+   "LMBS int polished concrete floor"
+  ]
+ ],
+ "ES x18.8": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.54,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   16.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   15.8,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.93,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.87,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.36,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "ES x18.9": [],
+ "ES x19.0": [],
+ "ES x19.3": [],
+ "ES x20.0": [],
+ "EN x18.7": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.6,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ],
+  [
+   19.54,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   16.3,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   15.8,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   12.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.5,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   8.0,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.93,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   2.87,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.36,
+   "Exterior | mullions, fins, transoms and spandrels",
+   "LMBS frames and fins, dark bronze"
+  ],
+  [
+   0.3,
+   "Lambertus Hall | GIS perimeter shell",
+   "LMBS brick (Glen-Gery 160-M blend, procedural)"
+  ]
+ ],
+ "EN x18.8": [
+  [
+   21.44,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ],
+  [
+   21.12,
+   "Exterior | parapet coping",
+   "LMBS coping, dark metal"
+  ]
+ ],
+ "EN x18.9": [],
+ "EN x19.0": [],
+ "EN x19.3": [],
+ "EN x20.0": []
+}
