@@ -1,0 +1,33 @@
+# R202 Alpha Chi Omega (`alpha_chi_omega_fid765`) — `revision_r01` Changelog
+
+- **Asset:** `modular/buildings/alpha_chi_omega_fid765.blend`
+- **Builder:** `modular/buildings/build_alpha_chi_omega_fid765_second_pass.py`
+- **Verified SHA-256:** `6db3576f1a1be8fb0e44de513755afc2e4337224f501c90b1d51e49af67ffd39` (`2,284,429` bytes)
+- **Blender Version:** `5.3.1` (Cycles Metal GPU)
+- **Coordinate Contract:** Local coordinates (`local_coordinates: true`, origin at Purdue GIS `FID 765` centroid `[-1081.086544, +817.239655]`, `θ = +46.28°`, `Z >= 0.000 m`), Scene `Building_alpha_chi_omega_fid765`, Collection `Asset_alpha_chi_omega_fid765`, Root `AssetRoot_alpha_chi_omega_fid765` at `(0, 0, 0)`.
+
+## Architectural Upgrades (V1 Massing -> Second-Pass `revision_r01`)
+1. **True French Second Empire Mansard Architecture (851 David Ross Rd, Alpha Beta Chapter):**
+   - Replaced the V1 flat box, fake white horizontal belt courses, and oversized fake central roof block with the authentic **2-story russet-red brick + 3rd-story steep charcoal-slate French Second Empire mansard roof (`Z = 7.22..10.16 m`, matching GIS `Extrution = 33 ft`)** around a flat charcoal EPDM upper roof deck (`Z = 10.08 m`) with compact rooftop vents and small central brick flue matching `esri_z20_aerial.png`.
+   - Built continuous mitered red-brick masonry corners over an Indiana limestone foundation plinth (`0` fake white corner boards, `0` exterior brick showing indoors on re-entrant corners), hollow perimeter-only dark hunter-green eave cornice (`0` 3F floor intrusion), tall projecting SW end red-brick chimney (`Z = 12.14 m`), and 23 white-cased segmental-arch French mansard dormers (built from convex voussoirs, `0` blocked glazing).
+2. **Post-2017 Signature Cream Classical Front Portico & Pediment:**
+   - Built the recessed 3-arch cream-limestone ground arcade (`2` wrought-iron porch benches, mahogany glazed double entry doors w/ brass pull standoffs, flanking paired porch windows, exterior porch lanterns), 2F 4-column covered balcony loggia w/ central segmental arch, black wrought-iron balustrade, and Alpha Chi Omega scarlet/gold lyre crest, crowned by the cream triangular pediment seated flush on the eave cornice with pure-mesh 3D dark-bronze **`ΑΧΩ`** letters (`0` Blender `FONT` objects).
+3. **Renovated NE Rear Brick Courtyard Patio & Monumental Outdoor Fireplace:**
+   - Built directly outside the Dining Room's floor-to-ceiling black-mullioned windows & French doors (strictly inside manifest `local_bounds_m`): herringbone red-brick pavers, low brick courtyard wall w/ limestone coping, monumental stacked-stone outdoor fireplace w/ raised stone hearth bench & glowing fire/logs, and 2 wrought-iron patio dining sets under crimson octagonal umbrellas (`axo_2016_dining_crop.png`, `esri_z20_aerial.png`).
+4. **Complete 3-Story Furnished Interiors (Direct KJG Architecture Photo Fidelity):**
+   - **1F:** Grand Front Foyer (checkerboard marble, sweeping oak-and-white staircase w/ structural mid-landing support wall, mahogany console w/ 9-blossom red carnation bouquet, Centennial Est. 1918 plaque, composite art, brass chandelier), Formal Living Room/Parlor (SW classical fireplace w/ glowing fire & logs, crimson/cream sofas w/ tailored throw pillows on Persian rug, ebony baby grand piano, twin mahogany bookcases), Chapter Library (Persian rug, walnut study table, 6 leather chairs, twin emerald-green banker's lamps, bookcases, composite art), Executive Office, Guest Powder Room, House Director's Suite (queen bed, area rug, bedside lamp, desk, dresser-mirror, en-suite bath), Commercial Kitchen (6-burner range w/ grates & red knobs, stainless exhaust hood, recessed prep sink w/ gooseneck faucet, prep island w/ cutting board & stockpots, double stainless refrigerators w/ vertical handles), **Renovated Rec/Billiard Common Lounge** (direct recreation of `axo_2016_lounge_crop.png`: slate walls w/ white chair rail/wainscoting, solid back wall w/ chalkboard quote mural & arched white snack bar + 3-panel botanical triptych, mahogany billiard & green ping-pong tables under 4 red cone pendants, charcoal sofas w/ olive throw & chevron pillows, linen table lamp, white `Alpha Chi Omega` lyre stair wall), and **Renovated Dining Room** (direct recreation of `axo_2016_dining_crop.png`: 4 dark-walnut sorority dining tables, 24 crimson spindle-back chairs, walnut serving buffet, floor-to-ceiling black-mullioned windows framed by pleated white drapes overlooking the stone-fireplace patio).
+   - **2F:** Central Gallery Lounge opening onto the Covered Balcony Loggia, **Signature Carnation Bathroom** (blush-cream walls, 4-sink quartz vanity w/ brass mirror, open-front oak bathroom-bucket cubby shelving w/ 16 rose/sage shower buckets, 3 private toilet stalls w/ pilasters & doors, 3 tiled walk-in showers w/ chrome shower arms, Carnation botanical art), and **10 fully furnished sorority study-bedrooms** (grounded beds, desks, chairs, dressers clear of windows, area rugs, baseboards, crown molding).
+   - **3F (Mansard Level):** Two **Cold-Air Sleeping Dorms** (SW & NE, 16 total dressed twin beds w/ nightstands, baseboards, crown & Purdue art), fully enclosed **3F Communal Bathroom** (vanity, 3 private toilet stalls, 2 tiled showers, open oak bucket shelving), fully enclosed **3F Resident Laundry Room** (6 front-load commercial washers/dryers w/ chrome bezels, dark drum glass & dials, oak folding table w/ laundry baskets), and 3F NW study/resident suites.
+
+## Fresh-Open Blender 5.3.1 Technical Gate Proof (ALL LITERAL ZEROES)
+- **Scene/Collection/Root Contract:** `Building_alpha_chi_omega_fid765` / `Asset_alpha_chi_omega_fid765` / `AssetRoot_alpha_chi_omega_fid765` (`67` objects: `11` meshes = `59,457` verts / `45,873` faces, `55/55` invisible Cycles AREA lights).
+- **Hygiene:** `0` cameras, `0` fonts, `0` external libraries, `12/12` packed RGBA textures (`0` unpacked), `0/75` flat 2-node shaders.
+- **Local Bounds:** `X=[-17.2355, 19.8835]`, `Y=[-20.0414, 17.1050]`, `Z=[0.0000, 12.1400]`.
+- **Geometry & Raycast Gates:**
+  - Strict 2D-clipped SAT (`4 mm` same-normal): **`diff=0, cross=0, same=0`**
+  - Strict 2D-clipped SAT (`6 mm` same-normal): **`diff=0, cross=0, same=0`**
+  - Closed-shell outward normals: **`0 / 4,685` inverted**
+  - Exterior glazing blockage (3×3 grid): **`0 / 84` blocked**
+  - Image-textured UV orientation: **`0 / 468` mirrored**
+  - Floating islands (`> 18 mm` nearest gap): **`0 / 5,553` floating**
+- **Renders:** 26 fresh Cycles Metal GPU views (`11` exterior + `12` interior + `3` bisect-sliced uncropped floorplan cutaways), `stale_renders = 0`.

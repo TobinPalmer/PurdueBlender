@@ -1,0 +1,56 @@
+{
+  "asset_id": "alpha_chi_omega_fid765",
+  "blend_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+  "blend_sha256": "6db3576f1a1be8fb0e44de513755afc2e4337224f501c90b1d51e49af67ffd39",
+  "blend_bytes": 2284429,
+  "blender_version": "5.3.1",
+  "scene_name": "Building_alpha_chi_omega_fid765",
+  "collection_name": "Asset_alpha_chi_omega_fid765",
+  "root_name": "AssetRoot_alpha_chi_omega_fid765",
+  "object_count": 67,
+  "mesh_count": 11,
+  "light_count": 55,
+  "invisible_lights": 55,
+  "total_verts": 59457,
+  "total_faces": 45873,
+  "cameras_in_blend": 0,
+  "fonts_in_blend": 0,
+  "libraries_in_blend": 0,
+  "packed_images": 12,
+  "unpacked_images": [],
+  "materials_total": 75,
+  "flat_2node_materials": 0,
+  "local_bounds_m": {
+    "x": [
+      -17.2355,
+      19.8835
+    ],
+    "y": [
+      -20.0414,
+      17.105
+    ],
+    "z": [
+      0.0,
+      12.14
+    ]
+  },
+  "closed_shells_total": 4685,
+  "closed_shells_inverted": 0,
+  "exterior_glazing_panes": 84,
+  "exterior_glazing_blocked": 0,
+  "sat_4mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "sat_6mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "image_uv_quads_total": 468,
+  "image_uv_quads_mirrored": 0,
+  "floating_islands_total": 5553,
+  "floating_islands_gt18mm": 0,
+  "all_gates_pass": true
+}

@@ -1,0 +1,305 @@
+{
+  "asset_id": "alpha_chi_omega_fid765",
+  "revision": "revision_r01",
+  "timestamp_utc": "2026-12-09T20:01:29.762001+00:00",
+  "blend_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+  "blend_sha256": "6db3576f1a1be8fb0e44de513755afc2e4337224f501c90b1d51e49af67ffd39",
+  "blend_bytes": 2284429,
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES_METAL_GPU",
+  "total_render_seconds": 774.07,
+  "exterior_renders": [
+    {
+      "file": "renders_exterior/ext_01_front_se_hero.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 48,
+      "sec": 12.92
+    },
+    {
+      "file": "renders_exterior/ext_02_sw_oblique_hero.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 48,
+      "sec": 11.42
+    },
+    {
+      "file": "renders_exterior/ext_03_ne_oblique_patio.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 48,
+      "sec": 12.95
+    },
+    {
+      "file": "renders_exterior/ext_04_nw_rear_golf.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 8.37
+    },
+    {
+      "file": "renders_exterior/ext_05_sw_end_elev.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 14.38
+    },
+    {
+      "file": "renders_exterior/ext_06_ne_end_elev.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 18.02
+    },
+    {
+      "file": "renders_exterior/ext_07_closeup_portico_pediment.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 48,
+      "sec": 23.65
+    },
+    {
+      "file": "renders_exterior/ext_08_closeup_rear_patio_fireplace.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 48,
+      "sec": 23.78
+    },
+    {
+      "file": "renders_exterior/ext_09_aerial_oblique_se.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 10.83
+    },
+    {
+      "file": "renders_exterior/ext_10_aerial_oblique_nw.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 11.59
+    },
+    {
+      "file": "renders_exterior/ext_11_aerial_nadir_top.png",
+      "res": [
+        1100,
+        1100
+      ],
+      "samples": 40,
+      "sec": 17.12
+    }
+  ],
+  "interior_renders": [
+    {
+      "file": "renders_interior/int_01_1f_grand_foyer.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 48,
+      "sec": 41.59
+    },
+    {
+      "file": "renders_interior/int_02_1f_formal_living.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 48,
+      "sec": 32.77
+    },
+    {
+      "file": "renders_interior/int_03_1f_rec_billiard_lounge.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 52,
+      "sec": 42.23
+    },
+    {
+      "file": "renders_interior/int_04_1f_dining_room_patio.png",
+      "res": [
+        1440,
+        900
+      ],
+      "samples": 52,
+      "sec": 32.6
+    },
+    {
+      "file": "renders_interior/int_05_1f_chapter_library.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 48,
+      "sec": 35.63
+    },
+    {
+      "file": "renders_interior/int_06_1f_commercial_kitchen.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 49.81
+    },
+    {
+      "file": "renders_interior/int_07_1f_house_director.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 42.05
+    },
+    {
+      "file": "renders_interior/int_08_2f_gallery_balcony.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 48,
+      "sec": 57.15
+    },
+    {
+      "file": "renders_interior/int_09_2f_carnation_bathroom.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 48,
+      "sec": 53.68
+    },
+    {
+      "file": "renders_interior/int_10_2f_bedroom_suite.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 42.28
+    },
+    {
+      "file": "renders_interior/int_11_3f_cold_air_dorm.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 51.31
+    },
+    {
+      "file": "renders_interior/int_12_3f_laundry_room.png",
+      "res": [
+        1280,
+        800
+      ],
+      "samples": 44,
+      "sec": 54.39
+    },
+    {
+      "file": "renders_interior/cutaway_f1.png",
+      "res": [
+        1400,
+        1100
+      ],
+      "samples": 44,
+      "sec": 24.3
+    },
+    {
+      "file": "renders_interior/cutaway_f2.png",
+      "res": [
+        1400,
+        1100
+      ],
+      "samples": 44,
+      "sec": 21.84
+    },
+    {
+      "file": "renders_interior/cutaway_f3.png",
+      "res": [
+        1400,
+        1100
+      ],
+      "samples": 44,
+      "sec": 21.54
+    }
+  ],
+  "technical_gates": {
+    "asset_id": "alpha_chi_omega_fid765",
+    "blend_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+    "blend_sha256": "6db3576f1a1be8fb0e44de513755afc2e4337224f501c90b1d51e49af67ffd39",
+    "blend_bytes": 2284429,
+    "blender_version": "5.3.1",
+    "scene_name": "Building_alpha_chi_omega_fid765",
+    "collection_name": "Asset_alpha_chi_omega_fid765",
+    "root_name": "AssetRoot_alpha_chi_omega_fid765",
+    "object_count": 67,
+    "mesh_count": 11,
+    "light_count": 55,
+    "invisible_lights": 55,
+    "total_verts": 59457,
+    "total_faces": 45873,
+    "cameras_in_blend": 0,
+    "fonts_in_blend": 0,
+    "libraries_in_blend": 0,
+    "packed_images": 12,
+    "unpacked_images": [],
+    "materials_total": 75,
+    "flat_2node_materials": 0,
+    "local_bounds_m": {
+      "x": [
+        -17.2355,
+        19.8835
+      ],
+      "y": [
+        -20.0414,
+        17.105
+      ],
+      "z": [
+        0.0,
+        12.14
+      ]
+    },
+    "closed_shells_total": 4685,
+    "closed_shells_inverted": 0,
+    "exterior_glazing_panes": 84,
+    "exterior_glazing_blocked": 0,
+    "sat_4mm_sameN": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "sat_6mm_sameN": {
+      "diff": 0,
+      "cross": 0,
+      "same": 0
+    },
+    "image_uv_quads_total": 468,
+    "image_uv_quads_mirrored": 0,
+    "floating_islands_total": 5553,
+    "floating_islands_gt18mm": 0,
+    "all_gates_pass": true
+  }
+}
