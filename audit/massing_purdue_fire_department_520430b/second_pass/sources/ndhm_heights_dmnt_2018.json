@@ -1,0 +1,69 @@
+{
+  "tile": "in2018_29951885_12_ndhm.tif",
+  "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+  "zones": {
+    "west_wing": {
+      "n": 100,
+      "min_m": 3.49,
+      "p25_m": 3.615,
+      "median_m": 3.661,
+      "p75_m": 3.734,
+      "p90_m": 3.746,
+      "max_m": 4.721
+    },
+    "center_3bay_hall": {
+      "n": 100,
+      "min_m": 4.697,
+      "p25_m": 4.721,
+      "median_m": 4.746,
+      "p75_m": 4.776,
+      "p90_m": 4.798,
+      "max_m": 4.889
+    },
+    "east_south_admin": {
+      "n": 100,
+      "min_m": 3.054,
+      "p25_m": 3.161,
+      "median_m": 3.286,
+      "p75_m": 4.712,
+      "p90_m": 4.74,
+      "max_m": 4.816
+    },
+    "east_mid_quarters": {
+      "n": 100,
+      "min_m": 3.063,
+      "p25_m": 3.167,
+      "median_m": 3.755,
+      "p75_m": 4.688,
+      "p90_m": 4.73,
+      "max_m": 4.773
+    },
+    "east_north_wing": {
+      "n": 100,
+      "min_m": 3.752,
+      "p25_m": 3.825,
+      "median_m": 3.856,
+      "p75_m": 3.895,
+      "p90_m": 3.95,
+      "max_m": 4.545
+    },
+    "south_apron_grade": {
+      "n": 100,
+      "min_m": -0.021,
+      "p25_m": -0.003,
+      "median_m": 0.006,
+      "p75_m": 0.015,
+      "p90_m": 0.024,
+      "max_m": 0.037
+    },
+    "north_lot_grade": {
+      "n": 100,
+      "min_m": 0.003,
+      "p25_m": 0.021,
+      "median_m": 0.034,
+      "p75_m": 0.04,
+      "p90_m": 0.049,
+      "max_m": 0.055
+    }
+  }
+}

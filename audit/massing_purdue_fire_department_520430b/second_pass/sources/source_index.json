@@ -1,0 +1,84 @@
+{
+  "building_id": "massing_purdue_fire_department_520430b",
+  "building_name": "Clayton W. Dement Fire Station (Purdue Fire Department, DMNT)",
+  "address": "1250 W. Third Street, West Lafayette, IN 47907",
+  "gis_fid": 211,
+  "source_count": 15,
+  "sources": [
+    {
+      "filename": "dmnt_gis_fid211.geojson",
+      "bytes": 1668,
+      "sha256": "81f9c1108cd754b6a5a323c1dbf6d954776fc64b1a22f94c2935b961f446b088"
+    },
+    {
+      "filename": "esri_z19_dmnt_clean.png",
+      "bytes": 314736,
+      "sha256": "a8a529677dd4a89985307dfb326265c613eda09ff69d44de2c6d66ffeb4f672f"
+    },
+    {
+      "filename": "esri_z19_dmnt_gis_overlay.png",
+      "bytes": 315954,
+      "sha256": "9816a30a66aac3c139202b7ef90cebeda1e4c1ab8537787b9517f2ff4e30ca70"
+    },
+    {
+      "filename": "gsv_shots_meta.json",
+      "bytes": 1759,
+      "sha256": "c33a372282ff10dac1210d4e9a4f9b6798d590d9577f527a4434d6be09d9dc0d"
+    },
+    {
+      "filename": "in2018_29951885_12_ndhm.tif",
+      "bytes": 3646344,
+      "sha256": "765836e9b05a70d8b2bd80e8395189415fc2e371981685a9de66e4792768545b"
+    },
+    {
+      "filename": "ndhm_heights_dmnt_2018.json",
+      "bytes": 1461,
+      "sha256": "b5504aa153c3eec4c8c1a43d2c2495aecef9211e2077585665a10bd85b40f5fa"
+    },
+    {
+      "filename": "pufd_engine11_ladder_bay_2013.jpg",
+      "bytes": 2900163,
+      "sha256": "28e4b34039516e617975a4cd26d77f16720d4296d0aed01d6570af028bde74f6"
+    },
+    {
+      "filename": "sv_01_south_front_wide.jpg",
+      "bytes": 137771,
+      "sha256": "deefc41d62d95da78e9482564a5d090dc6777fed6d795be36e42b257217623dd"
+    },
+    {
+      "filename": "sv_02_sw_oblique_west_wing.jpg",
+      "bytes": 125072,
+      "sha256": "e6139097d10de989602adb22101d1177ca4e7c8c433d4aa8956a767b7a9ab153"
+    },
+    {
+      "filename": "sv_03_se_oblique_east_wing.jpg",
+      "bytes": 139705,
+      "sha256": "69d5cd5ee91e68ad3f92bca905c7009f97ed1dc585eaabef70a3f28ecda8b607"
+    },
+    {
+      "filename": "sv_04_closeup_3bays_canopy.jpg",
+      "bytes": 129596,
+      "sha256": "5d4e32cc850ad5c9e7ae846633772c75494a827e82fa83c2b997add6b5486277"
+    },
+    {
+      "filename": "sv_05_closeup_east_plaque.jpg",
+      "bytes": 153979,
+      "sha256": "425d64597194a7558d4ac5ec13d8c73a89befa8bcced5ba0b2c45674b382f683"
+    },
+    {
+      "filename": "sv_06_closeup_west_wing.jpg",
+      "bytes": 147238,
+      "sha256": "2059e0795ae36c8d26cdd1b97ecd2a6859348a3e883ff55d58bf8a75176bf2e9"
+    },
+    {
+      "filename": "sv_07_far_sw_third_st.jpg",
+      "bytes": 103921,
+      "sha256": "30800bfb4b5ff201b341d0afcbda8f3d31eb92d3fc1ef5b72a90b60eafaca0df"
+    },
+    {
+      "filename": "sv_08_far_se_third_st.jpg",
+      "bytes": 201023,
+      "sha256": "77fd878539d2f9edc73d22d0d19730c64010cfd0a8942defeead3d25fa04bfd3"
+    }
+  ]
+}
