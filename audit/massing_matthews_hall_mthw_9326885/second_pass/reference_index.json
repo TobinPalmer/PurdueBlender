@@ -2,8 +2,8 @@
   "building_id": "massing_matthews_hall_mthw_9326885",
   "building_name": "Matthews Hall (MTHW)",
   "address": "812 Mitch Daniels Blvd (formerly 812 W. State Street), West Lafayette, IN 47907",
-  "compiled_at": "2026-12-09T08:25:00Z",
-  "compiled_by": "Rossen second-pass research lead (Split research mode, brief 1.7 & 1.8; exterior-only, brief 1.6)",
+  "compiled_at": "2026-12-09T09:40:00Z",
+  "compiled_by": "Rossen second-pass research lead (exterior dossier S01-S25 + second-pass interior evidence pass S26-S32)",
   "coordinate_frame": "Campus coordinate frame retained (kind=massing in manifest.json; no local placement offset): metres, +X east, +Y north, +Z up above perimeter South/East reference grade (190.25 m NAVD88 = 624.18 ft). Geographic origin (40.4274, -86.9137); X=(lon+86.9137)*111412.84*cos(radians(40.4274)), Y=(lat-40.4274)*111040.0.",
   "sources": [
     {
@@ -16,11 +16,28 @@
       "license": "Copyright Purdue University; downscaled reference snapshot retained for campus review",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. March 2022 (published 2022-03-25; leaf-off late winter)",
-      "faces_shown": ["south (frontal, all 5 bays)", "west (SW corner return sliver)"],
-      "viewpoint_approx": {"position_campus_m": [-227.5, -355.0, 1.6], "heading_deg": 0, "type": "ground frontal"},
+      "faces_shown": [
+        "south (frontal, all 5 bays)",
+        "west (SW corner return sliver)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.5,
+          -355.0,
+          1.6
+        ],
+        "heading_deg": 0,
+        "type": "ground frontal"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s01_purdue_hhs_south_frontal_2022.jpg",
-      "size_px": [2048, 1536],
-      "original_size_px": [4032, 3024],
+      "size_px": [
+        2048,
+        1536
+      ],
+      "original_size_px": [
+        4032,
+        3024
+      ],
       "sha256": "561c4ad39d96558650eb86362b35ee183aad7ca0d2e85a80daa04498a351db05"
     },
     {
@@ -33,10 +50,24 @@
       "license": "Copyright Purdue University; official venue reference",
       "retrieval_date": "2026-12-07 (card crop retrieved 2026-10-26 in prior audit as M1)",
       "capture_date": "c. June 2022 or earlier (uploaded 2022-06-12)",
-      "faces_shown": ["south (all 5 bays, portico, eave coffers)", "west (SW corner return)"],
-      "viewpoint_approx": {"position_campus_m": [-236.0, -354.0, 1.5], "heading_deg": 22, "type": "ground oblique"},
+      "faces_shown": [
+        "south (all 5 bays, portico, eave coffers)",
+        "west (SW corner return)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -236.0,
+          -354.0,
+          1.5
+        ],
+        "heading_deg": 22,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s02_purdue_events_south_oblique.jpg",
-      "size_px": [1200, 798],
+      "size_px": [
+        1200,
+        798
+      ],
       "sha256": "925222b521772eb2dc6a43ec8d5d6fb34dbf9e0490abfddba2ade60115f155c3"
     },
     {
@@ -49,11 +80,29 @@
       "license": "Public domain (US pre-1978 without renewal, BPL Tichnor collection)",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1930-1945 (colorized historic postcard)",
-      "faces_shown": ["south (oblique portico)", "east (all 15 bays 6+P+8 of main block + central portico P + 2-story arched stair window)", "north_wing_east"],
-      "viewpoint_approx": {"position_campus_m": [-185.0, -345.0, 1.7], "heading_deg": 320, "type": "ground oblique"},
+      "faces_shown": [
+        "south (oblique portico)",
+        "east (all 15 bays 6+P+8 of main block + central portico P + 2-story arched stair window)",
+        "north_wing_east"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -185.0,
+          -345.0,
+          1.7
+        ],
+        "heading_deg": 320,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s03_commons_tichnor_se_postcard.jpg",
-      "size_px": [2048, 1326],
-      "original_size_px": [3365, 2179],
+      "size_px": [
+        2048,
+        1326
+      ],
+      "original_size_px": [
+        3365,
+        2179
+      ],
       "sha256": "0fb6c9695e1c54be0f67f25822be8f11cefa810eb7614522cc920e54dbf9304e"
     },
     {
@@ -66,10 +115,25 @@
       "license": "Purdue University Archives educational/historical reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1923-1928 (shows State St trolley tracks, original 15-bay East facade 6+P+8, 2-story North Wing, and 1-story NE projection unobstructed by trees)",
-      "faces_shown": ["south (5 bays + portico)", "east (all 15 bays 6+P+8, central portico P, arched stair window, Bay N7 door)", "north_wing_east (2F windows + NE 1-story projection + rooftop junction penthouse)"],
-      "viewpoint_approx": {"position_campus_m": [-196.0, -348.0, 1.7], "heading_deg": 328, "type": "ground oblique"},
+      "faces_shown": [
+        "south (5 bays + portico)",
+        "east (all 15 bays 6+P+8, central portico P, arched stair window, Bay N7 door)",
+        "north_wing_east (2F windows + NE 1-story projection + rooftop junction penthouse)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -196.0,
+          -348.0,
+          1.7
+        ],
+        "heading_deg": 328,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s04_purdue_archives_msp43_se_1923.jpg",
-      "size_px": [1200, 786],
+      "size_px": [
+        1200,
+        786
+      ],
       "sha256": "e1391349d599a99e30fa306353f9ceb7d317f5df08454ebf076e09a18491771f"
     },
     {
@@ -82,10 +146,23 @@
       "license": "Purdue University Archives educational reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1923-1940 (pre-1976 rename; shows original 'HOME ECONOMICS BVILDING' frieze inscription and original 3 stone approach steps)",
-      "faces_shown": ["south (portico close-up)"],
-      "viewpoint_approx": {"position_campus_m": [-222.0, -346.0, 1.6], "heading_deg": 340, "type": "ground close-up"},
+      "faces_shown": [
+        "south (portico close-up)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -222.0,
+          -346.0,
+          1.6
+        ],
+        "heading_deg": 340,
+        "type": "ground close-up"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s05_earchives_583_south_portico_hist.jpg",
-      "size_px": [390, 510],
+      "size_px": [
+        390,
+        510
+      ],
       "sha256": "428cdc16ebaac9375d0207d2be4773c5b314af842675268a5bd8c8e184a99ecf"
     },
     {
@@ -98,10 +175,23 @@
       "license": "Purdue University Archives educational reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1925-1940",
-      "faces_shown": ["south (all 5 bays + hip roof slope)"],
-      "viewpoint_approx": {"position_campus_m": [-227.2, -365.0, 1.6], "heading_deg": 0, "type": "ground frontal"},
+      "faces_shown": [
+        "south (all 5 bays + hip roof slope)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.2,
+          -365.0,
+          1.6
+        ],
+        "heading_deg": 0,
+        "type": "ground frontal"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s06_earchives_584_south_frontal_hist.jpg",
-      "size_px": [639, 484],
+      "size_px": [
+        639,
+        484
+      ],
       "sha256": "288ca4435f21ad5dfb6db2a813050101d845f05f35733353287761bbd048fad3"
     },
     {
@@ -114,10 +204,24 @@
       "license": "Purdue University Archives educational reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1930s",
-      "faces_shown": ["east (all 15 bays 6+P+8 + central portico P + 2-story arched stair window + Bay N7 door)", "north_wing_east"],
-      "viewpoint_approx": {"position_campus_m": [-155.0, -308.0, 1.6], "heading_deg": 275, "type": "ground frontal"},
+      "faces_shown": [
+        "east (all 15 bays 6+P+8 + central portico P + 2-story arched stair window + Bay N7 door)",
+        "north_wing_east"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -155.0,
+          -308.0,
+          1.6
+        ],
+        "heading_deg": 275,
+        "type": "ground frontal"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s07_earchives_586_east_broadside_hist.jpg",
-      "size_px": [639, 480],
+      "size_px": [
+        639,
+        480
+      ],
       "sha256": "78c57cdb13de55efd58b36cf1500e5440288e698be0286ddf39b293347146ec0"
     },
     {
@@ -130,10 +234,25 @@
       "license": "Purdue University Archives educational reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. 1922-1923 (completion winter)",
-      "faces_shown": ["south", "east", "north_wing_east"],
-      "viewpoint_approx": {"position_campus_m": [-188.0, -352.0, 1.7], "heading_deg": 325, "type": "ground oblique"},
+      "faces_shown": [
+        "south",
+        "east",
+        "north_wing_east"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -188.0,
+          -352.0,
+          1.7
+        ],
+        "heading_deg": 325,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s08_earchives_2506_se_snow_1923.jpg",
-      "size_px": [591, 510],
+      "size_px": [
+        591,
+        510
+      ],
       "sha256": "f89bec87de60d75104ccfab4a907e7807ddd78fac139ff452bcff4e9889f2c86"
     },
     {
@@ -146,10 +265,24 @@
       "license": "Public domain (published 1924 in US)",
       "retrieval_date": "2026-12-07",
       "capture_date": "1923-1924",
-      "faces_shown": ["south (oblique portico + original wood sash detail)", "east (marginal drawing of central portal + arched window)"],
-      "viewpoint_approx": {"position_campus_m": [-238.0, -350.0, 1.6], "heading_deg": 28, "type": "ground oblique"},
+      "faces_shown": [
+        "south (oblique portico + original wood sash detail)",
+        "east (marginal drawing of central portal + arched window)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -238.0,
+          -350.0,
+          1.6
+        ],
+        "heading_deg": 28,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s09_debris_1924_south_plate.jpg",
-      "size_px": [1246, 1800],
+      "size_px": [
+        1246,
+        1800
+      ],
       "sha256": "2c92b1016cf175eb10776bbef640e8dfeda9dfb1fd21c4ea3713b10d6eb918df"
     },
     {
@@ -162,10 +295,25 @@
       "license": "Flickr public page (copyright Lisa Pasquinelli Rickey; downscaled review snapshot)",
       "retrieval_date": "2026-12-07",
       "capture_date": "c. December 2009 (uploaded December 2009; leaf-off)",
-      "faces_shown": ["east (Bays N5-N8 including Bay N7 glazed door w/ soldier jack arch & transom sign)", "main_north_return (V10->V9 1-bay window column)", "north_wing_east (full 2-story brick mass, 1.40 m water table, blind 2F paired recesses over 6.56..6.68 m stone sills, 1F blind openings, dark rooftop junction penthouse, and 1-story NE brick projection)"],
-      "viewpoint_approx": {"position_campus_m": [-160.0, -271.0, 1.6], "heading_deg": 270, "type": "ground frontal"},
+      "faces_shown": [
+        "east (Bays N5-N8 including Bay N7 glazed door w/ soldier jack arch & transom sign)",
+        "main_north_return (V10->V9 1-bay window column)",
+        "north_wing_east (full 2-story brick mass, 1.40 m water table, blind 2F paired recesses over 6.56..6.68 m stone sills, 1F blind openings, dark rooftop junction penthouse, and 1-story NE brick projection)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -160.0,
+          -271.0,
+          1.6
+        ],
+        "heading_deg": 270,
+        "type": "ground frontal"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s10_flickr_4176959774_east_northwing_leafoff.jpg",
-      "size_px": [2048, 1536],
+      "size_px": [
+        2048,
+        1536
+      ],
       "sha256": "aa66175169aebfc1544a133233fc5923853edf39c64c750574e44c12a2d796a1"
     },
     {
@@ -178,10 +326,23 @@
       "license": "Flickr public page (copyright author; downscaled review snapshot)",
       "retrieval_date": "2026-12-07",
       "capture_date": "2013-08-04",
-      "faces_shown": ["east (central Pavilion P limestone portico columns + 2-story round-arch stair window + Bays N1-N8 + red clay-tile hip roof)"],
-      "viewpoint_approx": {"position_campus_m": [-162.0, -282.0, 1.6], "heading_deg": 255, "type": "ground oblique"},
+      "faces_shown": [
+        "east (central Pavilion P limestone portico columns + 2-story round-arch stair window + Bays N1-N8 + red clay-tile hip roof)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -162.0,
+          -282.0,
+          1.6
+        ],
+        "heading_deg": 255,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s11_flickr_13189932723_east_center_arch.jpg",
-      "size_px": [2048, 1480],
+      "size_px": [
+        2048,
+        1480
+      ],
       "sha256": "0fa076cfa6f7ccc35e372aaea790a6a5e24be6529d6fb6f2c50bad16885302bf"
     },
     {
@@ -194,10 +355,23 @@
       "license": "All Rights Reserved (Flickr public page; downscaled review snapshot)",
       "retrieval_date": "2026-12-07",
       "capture_date": "2023-05-29",
-      "faces_shown": ["east (Bays N1-N8, modern olive-taupe 4x4/4x6 sub-muntin sash, F2 soldier jack arches, limestone belt & 3F sill band, Bay N7 'Matthews Hall' doorway, single-console eave, clay-tile hip roof)"],
-      "viewpoint_approx": {"position_campus_m": [-158.0, -278.0, 1.6], "heading_deg": 265, "type": "ground oblique"},
+      "faces_shown": [
+        "east (Bays N1-N8, modern olive-taupe 4x4/4x6 sub-muntin sash, F2 soldier jack arches, limestone belt & 3F sill band, Bay N7 'Matthews Hall' doorway, single-console eave, clay-tile hip roof)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -158.0,
+          -278.0,
+          1.6
+        ],
+        "heading_deg": 265,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s12_flickr_52960416347_east_ne_2023.jpg",
-      "size_px": [2047, 1365],
+      "size_px": [
+        2047,
+        1365
+      ],
       "sha256": "5e00c1a8f20ef4939f7f8ee8fce7c171ae53b1d5c379c83677f038dc8195a41a"
     },
     {
@@ -210,10 +384,24 @@
       "license": "CC BY-NC-ND 2.0",
       "retrieval_date": "2026-12-07",
       "capture_date": "2008-08-10",
-      "faces_shown": ["east (upper 2F/3F & full hip roof)", "main_north_return (upper hip corner)"],
-      "viewpoint_approx": {"position_campus_m": [-160.0, -270.0, 1.6], "heading_deg": 248, "type": "ground oblique"},
+      "faces_shown": [
+        "east (upper 2F/3F & full hip roof)",
+        "main_north_return (upper hip corner)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -160.0,
+          -270.0,
+          1.6
+        ],
+        "heading_deg": 248,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s13_flickr_3608655909_east_hip_roof.jpg",
-      "size_px": [2048, 1536],
+      "size_px": [
+        2048,
+        1536
+      ],
       "sha256": "1aa53d327530c544f908bbb3dea50e4f3ef48d5f60dbef43dcc70532ed43bd89"
     },
     {
@@ -226,10 +414,24 @@
       "license": "CC BY-NC-SA 2.0",
       "retrieval_date": "2026-12-07",
       "capture_date": "2008-10-20",
-      "faces_shown": ["east (NE corner)", "main_north_return (3F window & bracketed north hip)"],
-      "viewpoint_approx": {"position_campus_m": [-172.0, -295.0, 1.6], "heading_deg": 350, "type": "ground context"},
+      "faces_shown": [
+        "east (NE corner)",
+        "main_north_return (3F window & bracketed north hip)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -172.0,
+          -295.0,
+          1.6
+        ],
+        "heading_deg": 350,
+        "type": "ground context"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s14_flickr_3146707011_ne_corner_context.jpg",
-      "size_px": [1023, 687],
+      "size_px": [
+        1023,
+        687
+      ],
       "sha256": "d96774a3814c8946996acd4d59de057396ea1b449e8c6d352fde08ae6cd8043b"
     },
     {
@@ -241,10 +443,23 @@
       "license": "Public domain / Indiana Open Data",
       "retrieval_date": "2026-12-07",
       "capture_date": "Spring 2023 (leaf-off)",
-      "faces_shown": ["roof (truncated clay-tile hip skirt, flat central grey membrane deck, skylight/penthouse, exhaust fans, North Wing dark flat roof & white parapet coping, junction penthouse, 1-story NE projection roof, South portico roof, West central steps/ramp, East entry walks)"],
-      "viewpoint_approx": {"position_campus_m": [-227.3, -294.4, 800.0], "heading_deg": 0, "type": "nadir orthophoto"},
+      "faces_shown": [
+        "roof (truncated clay-tile hip skirt, flat central grey membrane deck, skylight/penthouse, exhaust fans, North Wing dark flat roof & white parapet coping, junction penthouse, 1-story NE projection roof, South portico roof, West central steps/ramp, East entry walks)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -294.4,
+          800.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir orthophoto"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s15_indiana_2023_leafoff_ortho_mthw.jpg",
-      "size_px": [1600, 2000],
+      "size_px": [
+        1600,
+        2000
+      ],
       "sha256": "a7a98e5130fa336fc990ec934ef2a7f810c32a33c5716232544ff0f5ad37ebef"
     },
     {
@@ -256,10 +471,24 @@
       "license": "Public domain / Indiana Open Data",
       "retrieval_date": "2026-12-07",
       "capture_date": "Spring 2023 (leaf-off)",
-      "faces_shown": ["roof", "site_context"],
-      "viewpoint_approx": {"position_campus_m": [-195.0, -285.0, 1000.0], "heading_deg": 0, "type": "nadir orthophoto"},
+      "faces_shown": [
+        "roof",
+        "site_context"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -195.0,
+          -285.0,
+          1000.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir orthophoto"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s16_indiana_2023_leafoff_ortho_context.jpg",
-      "size_px": [1800, 1550],
+      "size_px": [
+        1800,
+        1550
+      ],
       "sha256": "9617ecaf02fe6310eed8dc19743648e3d57844b55e63eeb6407e6178a7dc772d"
     },
     {
@@ -271,10 +500,24 @@
       "license": "Esri World Imagery terms + Purdue GIS public layer",
       "retrieval_date": "2026-12-07",
       "capture_date": "Recent leaf-off aerial mosaic; GIS layer edited 2026-08-31",
-      "faces_shown": ["roof", "footprint_verification"],
-      "viewpoint_approx": {"position_campus_m": [-227.3, -294.4, 800.0], "heading_deg": 0, "type": "nadir aerial overlay"},
+      "faces_shown": [
+        "roof",
+        "footprint_verification"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -294.4,
+          800.0
+        ],
+        "heading_deg": 0,
+        "type": "nadir aerial overlay"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s17_esri_z20_gis_fid235_overlay.jpg",
-      "size_px": [659, 1059],
+      "size_px": [
+        659,
+        1059
+      ],
       "sha256": "f46df81bff1d505732495e9508d60577c62cb284ba8a13c7b4640ea9e8fef2e9"
     },
     {
@@ -286,10 +529,24 @@
       "license": "Public domain (US Government work)",
       "retrieval_date": "2026-12-07",
       "capture_date": "2017-2018 leaf-off",
-      "faces_shown": ["roof", "height_sections (Main Block hip slopes, flat deck, central penthouse, North Wing roof/parapet, junction box, NE 1-story projection, perimeter grade)"],
-      "viewpoint_approx": {"position_campus_m": [-227.3, -294.4, 800.0], "heading_deg": 0, "type": "lidar point cloud DSM & profiles"},
+      "faces_shown": [
+        "roof",
+        "height_sections (Main Block hip slopes, flat deck, central penthouse, North Wing roof/parapet, junction box, NE 1-story projection, perimeter grade)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -294.4,
+          800.0
+        ],
+        "heading_deg": 0,
+        "type": "lidar point cloud DSM & profiles"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s18_usgs_3dep_2017_lidar_sections.jpg",
-      "size_px": [1500, 1100],
+      "size_px": [
+        1500,
+        1100
+      ],
       "sha256": "ccee9386092b099d26bae2162ed82521ce8656353f26363c36c46b1b479966da"
     },
     {
@@ -302,10 +559,24 @@
       "license": "Purdue University Archives educational reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "1961-1962",
-      "faces_shown": ["north_wing_north (distant)", "west (distant upper mass & hip roof)"],
-      "viewpoint_approx": {"position_campus_m": [-480.0, -180.0, 140.0], "heading_deg": 115, "type": "distant aerial oblique"},
+      "faces_shown": [
+        "north_wing_north (distant)",
+        "west (distant upper mass & hip roof)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -480.0,
+          -180.0,
+          140.0
+        ],
+        "heading_deg": 115,
+        "type": "distant aerial oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s19_earchives_2176_nw_aerial_1961.jpg",
-      "size_px": [598, 510],
+      "size_px": [
+        598,
+        510
+      ],
       "sha256": "bb537cbb9d008b222d032bd99d7eb98d4e9ea31e384bb5e0013145e5e4da5fa8"
     },
     {
@@ -317,8 +588,19 @@
       "license": "Public official university GIS & emergency plan data",
       "retrieval_date": "2026-10-26 / 2026-12-07",
       "capture_date": "GIS edited 2026-08-31; BEP revised 2026-09-22",
-      "faces_shown": ["footprint", "east_accessible_entry_MTHW6"],
-      "viewpoint_approx": {"position_campus_m": [-227.3, -294.4, 0.0], "heading_deg": 0, "type": "vector GIS & text"},
+      "faces_shown": [
+        "footprint",
+        "east_accessible_entry_MTHW6"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -294.4,
+          0.0
+        ],
+        "heading_deg": 0,
+        "type": "vector GIS & text"
+      },
       "local_path": "audit/matthews_hall_mthw_9326885/sources/feature_235_wgs84.json",
       "size_px": null,
       "sha256": "f8e659a20a22a0a73747bff0e4bb171e3e0b82d5d2810a7e859bda15ca9577b8"
@@ -333,10 +615,23 @@
       "license": "Architect portfolio image; retained as review reference",
       "retrieval_date": "2026-12-07",
       "capture_date": "post-2012 (modern summer daylight)",
-      "faces_shown": ["west (SW corner pier, southernmost 2 bays W_S1 & W_S2 on 1F & 2F, 4x4/4x6 sub-muntin olive-taupe windows with 2F directly on 5.73 m belt, 1F & 2F soldier-brick flat jack arches, 1F soldier-brick tablets, 1.40 m beveled water table, 1F/2F belt course, 3F sill band, and South 1.05 m eave + hanging gutter profile; note interior cafe mullion crosses pier between W_S2 and W_S1, and wide-angle lens stretches horizontal margin)"],
-      "viewpoint_approx": {"position_campus_m": [-266.0, -326.0, 2.2], "heading_deg": 90, "type": "eye-level close frontal"},
+      "faces_shown": [
+        "west (SW corner pier, southernmost 2 bays W_S1 & W_S2 on 1F & 2F, 4x4/4x6 sub-muntin olive-taupe windows with 2F directly on 5.73 m belt, 1F & 2F soldier-brick flat jack arches, 1F soldier-brick tablets, 1.40 m beveled water table, 1F/2F belt course, 3F sill band, and South 1.05 m eave + hanging gutter profile; note interior cafe mullion crosses pier between W_S2 and W_S1, and wide-angle lens stretches horizontal margin)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -266.0,
+          -326.0,
+          2.2
+        ],
+        "heading_deg": 90,
+        "type": "eye-level close frontal"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s21_cso_marriott_09_west_facade_close.jpg",
-      "size_px": [1920, 1080],
+      "size_px": [
+        1920,
+        1080
+      ],
       "sha256": "f52c3e2288c0f46327cc6d66a5d5be5ad20e8480ef4fb725968f3cd13b05ca39"
     },
     {
@@ -349,10 +644,23 @@
       "license": "Flickr public page (courthouselover architectural archive; downscaled review snapshot)",
       "retrieval_date": "2026-12-09",
       "capture_date": "c. Spring 2024 (leaf-off direct midday sunlight)",
-      "faces_shown": ["south (all 5 bays in direct sunlight, 1-story limestone portico, 4x4/4x6 sub-muntins, 1F/2F soldier jack arches, 26 single eave consoles + ochre frieze panels & diamond coffers, internal-bored South downspouts behind unbroken 1F/2F belt, 2 black plaza benches)"],
-      "viewpoint_approx": {"position_campus_m": [-225.5, -353.0, 1.6], "heading_deg": 355, "type": "ground frontal-oblique"},
+      "faces_shown": [
+        "south (all 5 bays in direct sunlight, 1-story limestone portico, 4x4/4x6 sub-muntins, 1F/2F soldier jack arches, 26 single eave consoles + ochre frieze panels & diamond coffers, internal-bored South downspouts behind unbroken 1F/2F belt, 2 black plaza benches)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -225.5,
+          -353.0,
+          1.6
+        ],
+        "heading_deg": 355,
+        "type": "ground frontal-oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s22_flickr_53920151835_south_sunlit_2024.jpg",
-      "size_px": [1024, 761],
+      "size_px": [
+        1024,
+        761
+      ],
       "sha256": "b1cc02b674be08f591aae5b6a5dcfab662236c1616b3a391355cdccde900aef1"
     },
     {
@@ -365,11 +673,30 @@
       "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
       "retrieval_date": "2026-12-09",
       "capture_date": "2007-10-30",
-      "faces_shown": ["roof (Main NE clay-tile hip + flat grey membrane deck, North Wing dark EPDM flat roof + 2 exhaust curbs + continuous pale limestone parapet coping, NE 1-story projection)", "east (northern Bays N4-N8 + N7 doorway)", "main_north_return (V10->V09)", "north_wing_north (W. Third St sidewalk border opposite Beering Hall West Wing)"],
-      "viewpoint_approx": {"position_campus_m": [-95.0, -490.0, 210.0], "heading_deg": 335, "type": "elevated helicopter aerial oblique"},
+      "faces_shown": [
+        "roof (Main NE clay-tile hip + flat grey membrane deck, North Wing dark EPDM flat roof + 2 exhaust curbs + continuous pale limestone parapet coping, NE 1-story projection)",
+        "east (northern Bays N4-N8 + N7 doorway)",
+        "main_north_return (V10->V09)",
+        "north_wing_north (W. Third St sidewalk border opposite Beering Hall West Wing)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -95.0,
+          -490.0,
+          210.0
+        ],
+        "heading_deg": 335,
+        "type": "elevated helicopter aerial oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s23_earchives_2618_ne_aerial_2007.jpg",
-      "size_px": [2048, 1285],
-      "original_size_px": [2400, 1506],
+      "size_px": [
+        2048,
+        1285
+      ],
+      "original_size_px": [
+        2400,
+        1506
+      ],
       "sha256": "2525ec26ec17eab53c8b2940ec2fab4ffd3152caa1d91e029de3195f88821ab5"
     },
     {
@@ -382,10 +709,25 @@
       "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
       "retrieval_date": "2026-12-09",
       "capture_date": "c. 1923-1930",
-      "faces_shown": ["south (5 bays + portico + internal-bored right South leader)", "east (all 15 bays 6+P+8, central tripartite portal P, 2-story round-arch stair window, N7 doorway, all 4 East leaders crossing belt & water table)", "north_wing_east (2-story wing + NE 1-story projection)"],
-      "viewpoint_approx": {"position_campus_m": [-192.0, -349.0, 1.7], "heading_deg": 326, "type": "ground oblique"},
+      "faces_shown": [
+        "south (5 bays + portico + internal-bored right South leader)",
+        "east (all 15 bays 6+P+8, central tripartite portal P, 2-story round-arch stair window, N7 doorway, all 4 East leaders crossing belt & water table)",
+        "north_wing_east (2-story wing + NE 1-story projection)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -192.0,
+          -349.0,
+          1.7
+        ],
+        "heading_deg": 326,
+        "type": "ground oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s24_earchives_588_se_oblique_hist.jpg",
-      "size_px": [639, 449],
+      "size_px": [
+        639,
+        449
+      ],
       "sha256": "b63fe98d6d4c59c0b1c5f1a091fd1a1e2c6b8682d6cb83c8a143343f0e61d3c6"
     },
     {
@@ -398,11 +740,230 @@
       "license": "Architect portfolio image; retained as review reference",
       "retrieval_date": "2026-12-09",
       "capture_date": "post-2012 (modern summer daylight)",
-      "faces_shown": ["west (central West 3F brick wall, continuous 3F limestone sill band, bracketed eave, and red clay-tile hip slope above S. Russell St summer trees)"],
-      "viewpoint_approx": {"position_campus_m": [-266.0, -310.0, 5.5], "heading_deg": 82, "type": "elevated 2F oblique"},
+      "faces_shown": [
+        "west (central West 3F brick wall, continuous 3F limestone sill band, bracketed eave, and red clay-tile hip slope above S. Russell St summer trees)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -266.0,
+          -310.0,
+          5.5
+        ],
+        "heading_deg": 82,
+        "type": "elevated 2F oblique"
+      },
       "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s25_cso_marriott_06_west_upper_oblique.jpg",
-      "size_px": [1920, 1080],
+      "size_px": [
+        1920,
+        1080
+      ],
       "sha256": "bc2dc915b4afe52abfd8afca3687f55f74a808fad2f887620e153f96c5f3c793"
+    },
+    {
+      "id": "S26",
+      "title": "Purdue Office of the Registrar official seating chart & equipment schedule for MTHW 210 Auditorium",
+      "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/mthw-210/",
+      "image_url": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/MTHW-210-seating-chart.png",
+      "provider": "Purdue University Office of the Registrar (Classroom Database)",
+      "author": "Purdue Office of the Registrar",
+      "license": "Public official Purdue scheduling documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-07",
+      "faces_shown": [
+        "interior_2f_auditorium_mthw_210 (11 tiered rows A-K split by 2 aisles into 3 sections [6 + 10 + 6 = 22 seats/row in A-I], 220 physical seats / 210 scheduled stations incl. 19 left-handed aisle stations [A6-J6, B16-I16, J13], 111 exam stations, 2 rear wheelchair spaces X in Row J, central rear projection/entry cutout in Row K, 18-ft AV screen)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.4,
+          -265.6,
+          7.5
+        ],
+        "heading_deg": 0,
+        "type": "seating plan diagram"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s26_registrar_mthw_210_seating_chart_2026.jpg",
+      "size_px": [
+        974,
+        451
+      ],
+      "original_size_px": [
+        974,
+        451
+      ],
+      "sha256": "3b1264a690768ce00485de33b4a91ca31382453067ff02bdbcba66530290ce27"
+    },
+    {
+      "id": "S27",
+      "title": "Purdue HHS News interior photograph of Mary L. Matthews portrait & bronze plaque in 1F entryway",
+      "url": "https://www.purdue.edu/hhs/news/2022/03/matthews-hall-celebrates-100-years-of-history-and-memories/",
+      "image_url": "https://www.purdue.edu/hhs/news/wp-content/uploads/2022/03/Mary-Matthews.jpg",
+      "provider": "Purdue University College of Health and Human Sciences",
+      "author": "Rebecca Hoffa / Purdue University",
+      "license": "Copyright Purdue University; downscaled reference snapshot retained for campus review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. March 2022 (published 2022-03-25; portrait installed 2012)",
+      "faces_shown": [
+        "interior_1f_south_lobby (warm cream/eggshell painted plaster wall sRGB ~(191,175,153), black-framed portrait of Dean Mary L. Matthews with cream/gold double mat, dark bronze dedication plaque below)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -327.0,
+          2.2
+        ],
+        "heading_deg": 90,
+        "type": "interior close-up"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s27_purdue_hhs_entryway_mary_matthews_portrait_2022.jpg",
+      "size_px": [
+        1200,
+        1600
+      ],
+      "original_size_px": [
+        3024,
+        4032
+      ],
+      "sha256": "c9ce0567aa9da3a69cdd4de4fba2785c07f519bc94717c2432a22c06043a24ad"
+    },
+    {
+      "id": "S28",
+      "title": "Purdue HHS photograph of Center for Professional Selling reception wall & oak door (MTHW 302, 3rd floor)",
+      "url": "https://hhs.purdue.edu/",
+      "image_url": "https://hhs.purdue.edu/wp-content/uploads/2022/03/center-for-prof-selling.jpg",
+      "provider": "Purdue University College of Health and Human Sciences",
+      "author": "Purdue University HHS",
+      "license": "Copyright Purdue University; reference snapshot retained for campus review",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "c. March 2022",
+      "faces_shown": [
+        "interior_3f_mthw_302_selling_center (warm cream painted drywall, dimensional brushed-bronze lettering 'Purdue | Center for Professional Selling', flush natural light-oak office door in painted cream hollow-metal frame)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -225.0,
+          -315.0,
+          11.2
+        ],
+        "heading_deg": 45,
+        "type": "interior eye-level"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s28_purdue_hhs_mthw_302_selling_center_2022.jpg",
+      "size_px": [
+        960,
+        640
+      ],
+      "sha256": "c085cbb48ce2ad72834598426f9cc77b7e9c6edc395e12e015dea50d672042b1"
+    },
+    {
+      "id": "S29",
+      "title": "Purdue e-Archives psd/3896 (1938) Applied Design classroom inside Home Economics Building (Matthews Hall)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/psd/id/3896",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3896/full/1400,/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (Collection psd)",
+      "author": "Purdue University Archives",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections; educational/review reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1938",
+      "faces_shown": [
+        "interior_upper_classroom_windows (two tall multi-pane sash windows in ~0.30 m deep plastered masonry reveals, ~0.75-0.80 m sill height above floor, dark painted casings/aprons, light painted plaster walls, oak work tables)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -234.0,
+          -315.0,
+          6.6
+        ],
+        "heading_deg": 240,
+        "type": "interior oblique toward exterior window wall"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s29_earchives_psd3896_applied_design_classroom_1938.jpg",
+      "size_px": [
+        1399,
+        990
+      ],
+      "sha256": "0abc27c7b7c0d19f293310e899d2016ad35e4929f644c249dd80eae917c81303"
+    },
+    {
+      "id": "S30",
+      "title": "Purdue e-Archives 1953-1955 Matthews Hall (Home Economics Building) laboratories & demonstration classroom composite (psd/3890, psd/3872, psd/3919)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/psd/id/3890",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/psd/3890/full/1400,/0/default.jpg",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (psd/3890 [1955-08-02], psd/3872 [1955-03-29], psd/3919 [1953])",
+      "author": "Purdue University Archives",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections; downscaled composite reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1953 to 1955-08-02 (pre-1957 Stone Hall opening)",
+      "faces_shown": [
+        "interior_labs_and_classrooms (1F lab looking onto Oval Drive w/ venetian blind headbox & ~0.70 m sill height; nutrition chemistry lab w/ under-sill cast-iron multi-column radiator, dark wood glazed cabinet & black phenolic/soapstone bench; 1953 food demonstration classroom w/ overhead mirror & student tablet chairs)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -220.0,
+          -300.0,
+          2.3
+        ],
+        "heading_deg": 90,
+        "type": "interior 3-panel archival composite"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s30_earchives_psd_labs_1953_1955_composite.jpg",
+      "size_px": [
+        1600,
+        620
+      ],
+      "sha256": "b5b11aa414c9ec90981a3c28c715288d630d70d3263e6e4a157a0af2fb3f648f"
+    },
+    {
+      "id": "S31",
+      "title": "Through-glazing interior feature diagnostics extracted from S01 (2022 4K South) and S10 (2009 East)",
+      "url": "https://www.purdue.edu/hhs/news/wp-content/uploads/2022/03/MTHW-2.jpg",
+      "provider": "Derived diagnostic crops from S01 (Purdue HHS 2022) and S10 (Flickr bellanox 2009)",
+      "author": "Rebecca Hoffa / Purdue University (S01) & Lisa Pasquinelli Rickey (S10)",
+      "license": "Diagnostic research crops of S01 & S10 retained for glazing-transmission verification",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2022-03 (A-C) & 2009-12 (D)",
+      "faces_shown": [
+        "interior_through_glazing (A: South Portico doors showing straight central vestibule steps, flanking inner vestibule doors w/ lit glass panes, and curved white vaulted ceiling soffit; B: South 2F Bays 4-5 warm N-S 2x4 ceiling troffers above Z=8.38 m window heads; C: South 2F Bay 1 clear vs pale blind contrast; D: East N7 foyer interior wall + 2F/3F Bay N8 ceiling troffers & interior partition)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.5,
+          -355.0,
+          1.6
+        ],
+        "heading_deg": 0,
+        "type": "4-panel exterior-to-interior glazing diagnostic"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s31_exterior_glazing_interior_diagnostics.jpg",
+      "size_px": [
+        1600,
+        980
+      ],
+      "sha256": "650cbacaf81cab7d94c6bb342e0ffe19bea2e1e92b16dcef2aff1023a5b60652"
+    },
+    {
+      "id": "S32",
+      "title": "Purdue OEP 2026 MTHW BEP, Purdue IT TIC/Lab Directories, Purdue Libraries Structure #68, & Board of Trustees Minutes (1921-2012)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/mthw/",
+      "provider": "Purdue OEP (rev. 2026-09-22), Purdue IT (TIC & Instructional Labs), Purdue Libraries e-Archives (Collection bot: 1921-07-01 ptr 755, 1922-09-02 ptr 1787, 1926-10-13 ptr 9125, 1932-01-19 ptr 28949, 1957-06-01 ptr 13896/13902, 1967-09-19 ptr 30539, 1973-11-08 ptr 317, 1974-01-10 ptr 2735, 1976-11-05 ptr 1055, 1977-07-28 ptr 3057, 1979-03-16 ptr 3560, 2012-01-10 ptr 46235)",
+      "author": "Purdue University",
+      "license": "Public official university emergency, scheduling, and archival textual records",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1921 to 2026-09-22",
+      "faces_shown": [
+        "interior_program_and_history (confirms central N-S hallway on all 3 floors, 1st-floor elevator & AED hallway, MTHW 110/111/117/122 on 1F, MTHW 210 Auditorium [220 cap, 2F North Wing above original 1F Cafeteria] & PUBH 223/228/229 on 2F, MTHW 301 Compton Computer Lab [30-31 stations], MTHW 302 Selling Center, MTHW 304 classroom [~55 seats], MTHW 303/309/311 wet labs w/ fume hoods & -80C freezers on 3F, Walter Scholer 1957 interior remodeling, 1974 2F fire corridor/lab reconstruction, and 1979 Graham bronze-anodized windows)"
+      ],
+      "viewpoint_approx": {
+        "position_campus_m": [
+          -227.3,
+          -294.4,
+          0.0
+        ],
+        "heading_deg": 0,
+        "type": "archival & official text records"
+      },
+      "local_path": "audit/massing_matthews_hall_mthw_9326885/second_pass/sources/s32_purdue_oep_bep_it_bot_interior_records.json",
+      "size_px": null,
+      "sha256": "a26c3d4e97596e70bae84b922f6f08e4fee0f0e06246e19345ac9dcef5d12cf2"
     }
   ]
 }

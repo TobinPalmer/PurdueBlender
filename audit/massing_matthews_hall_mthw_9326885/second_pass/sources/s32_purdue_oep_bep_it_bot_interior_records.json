@@ -1,0 +1,99 @@
+{
+  "building_id": "massing_matthews_hall_mthw_9326885",
+  "compiled_at": "2026-12-09",
+  "oep_bep_2026": {
+    "url": "https://www.purdue.edu/operations/emergency-preparedness/mthw/",
+    "revision_date": "2026-09-22",
+    "building_description": "Matthews Hall is a three story, rectangular building with hallway down the center. There are two chemical labs (303 & 309), auditorium that holds 220 people (210), and larger class rooms (301 & 304). The rest of the building is offices, research labs, and small class rooms.",
+    "aed_location": "1st Floor hallway by elevator",
+    "alarms": [
+      "Fire Alarm - pulls are by stairwell entrances and exit doors.",
+      "Elevator Alarm - button pushed inside of elevator.",
+      "AED Alarm - when door is opened to cabinet.",
+      "Fume Hoods & freezers (negative 80 degrees) in room 303, 309 and 311."
+    ],
+    "documented_rooms": {
+      "MTHW 110": "HHS Extension (Michele Baker, Safety Coordinator)",
+      "MTHW 210": "Auditorium (220 people capacity)",
+      "MTHW 223": "PUBH Senior Administrative Assistant (Chelsey Fink)",
+      "MTHW 228": "PUBH Executive Assistant & Safety Manager / Backup Building Deputy (Jill Moss)",
+      "MTHW 229": "PUBH Department Head (Randolph Hubach)",
+      "MTHW 301": "Larger classroom / Norma H. Compton Computer Center",
+      "MTHW 303": "Chemical laboratory with fume hoods & -80C freezers",
+      "MTHW 304": "Larger general-assignment classroom (~55 seats)",
+      "MTHW 309": "Chemical laboratory with fume hoods & -80C freezers",
+      "MTHW 311": "Research laboratory with fume hoods & -80C freezers"
+    }
+  },
+  "purdue_it_and_libraries_records": {
+    "MTHW 210": "TIC classroom: wireless mic, BoilerCast capture of all projector sources; Registrar: 210 stations (19 left-handed), exam capacity 111, 18-ft AV screen, fixed tiered seating, 2 rear wheelchair spaces",
+    "MTHW 301": "Purdue IT Instructional Computer Lab / Norma H. Compton Computer Center (dedicated 2008): 30-31 Windows enterprise stations with built-in monitor webcams, instructor station, projector, printer, scanner",
+    "MTHW 302": "Purdue Center for Professional Selling (3rd floor)",
+    "MTHW 304": "TIC classroom: desktop PC, cameras, no microphone (~55 seats)",
+    "MTHW 111": "Pearson Conference Room (1st floor, dedicated 1995)",
+    "MTHW 117": "HHS Office of Student Services / Academic Advising (1st floor)",
+    "MTHW 122": "Department of Public Health office (1st floor)",
+    "MTHW 319": "HHS Extension offices (3rd floor)",
+    "1st_floor_portraits": [
+      "Mary L. Matthews framed portrait & bronze plaque in 1F entryway (2012, Mary L. Matthews Club & Purdue Women's Club)",
+      "Lella R. Gaddis portrait/plaque on Floor 1 (2008, Indiana Home Economics Association)"
+    ]
+  },
+  "board_of_trustees_minutes_earchives": [
+    {
+      "date": "1921-07-01",
+      "ptr": "bot/755",
+      "fact": "Architect R. F. Daggett prepared three sets of floor plans and final plans/specifications (~$200,000 estimate)."
+    },
+    {
+      "date": "1922-09-02",
+      "ptr": "bot/1782,1787",
+      "fact": "General contractor H. B. Krauel ($161,535), Brassie-Bowers Electric ($7,700), Lane-Pyke-Werkhoff Plumbing & Heating ($22,648); original rooms comprised classrooms, offices, auditorium, cafeteria, and 8 laboratories (Home Nursing, Management, Textiles, Clothing, Food, Nutrition, Research, Cafeteria)."
+    },
+    {
+      "date": "1926-10-13",
+      "ptr": "bot/9125,9128",
+      "fact": "Interior painting ($4,500-$5,000), 'Remodel Attic, for work in Design ($3,500)', and Nash vacuum heating pump in 15-ft steam tunnel."
+    },
+    {
+      "date": "1932-01-19 & 1932-04-05",
+      "ptr": "bot/28949,29203",
+      "fact": "Indiana Inspection Bureau recommendations confirm North Wing layout: Floor 2 = Auditorium ('north end of auditorium leading to ground level without openings to first floor') directly above Floor 1 = Home Economics Cafeteria ('north end of the cafeteria leading directly to the outside')."
+    },
+    {
+      "date": "1957-06-01",
+      "ptr": "bot/13896,13902",
+      "fact": "Architects Walter Scholer, Sr. & Walter Scholer, Jr. and contractor Kemmer Construction Co. ($718,908 base / $775,408 total) executed comprehensive interior remodeling after Stone Hall opened."
+    },
+    {
+      "date": "1967-09-19 & 1968-01-16",
+      "ptr": "bot/30539,25849",
+      "fact": "Air conditioning installed in Room 210 Auditorium (Miles A. Nelson & Co.), corresponding to the North Wing rooftop junction AHU penthouse."
+    },
+    {
+      "date": "1973-11-08, 1974-01-10, 1974-09-12",
+      "ptr": "bot/317,2735,2346",
+      "fact": "Following March 1972 second-floor fire, Kemmer Construction & Purdue Planning/Engineering reconstructed ~2,850 sq ft of 2nd-floor office/teaching lab space, restored ~1,400 sq ft of the 2nd-floor main corridor, and extended air conditioning ($135,200 total)."
+    },
+    {
+      "date": "1976-11-05",
+      "ptr": "bot/1055",
+      "fact": "Home Economics Building Two officially renamed Matthews Hall honoring Dean Mary L. Matthews."
+    },
+    {
+      "date": "1977-07-28",
+      "ptr": "bot/3057",
+      "fact": "Main flat roof deck Roof 'A' dimensioned at 48 ft x 154 ft (14.63 x 46.94 m)."
+    },
+    {
+      "date": "1979-03-16",
+      "ptr": "bot/3559,3560",
+      "fact": "Graham Architectural Products Corp. ($137,312 contract / $145,000 total) replaced exterior/interior windows with bronze-anodized aluminum units."
+    },
+    {
+      "date": "2012-01-10",
+      "ptr": "bot/46235",
+      "fact": "Burns & McDonnell Comprehensive Energy Master Plan Table 3-11 lists MTHW at 47,400 gross sq ft, built 1922, Zone 8, Classroom facility."
+    }
+  ]
+}
