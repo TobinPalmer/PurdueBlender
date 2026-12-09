@@ -2,8 +2,8 @@
   "building_id": "massing_house_301841249_f827941",
   "building_name": "Glenwood Cooperative",
   "rank": 64,
-  "updated_at": "2026-12-08",
-  "distinct_camera_positions_count": 9,
+  "updated_at": "2026-12-09",
+  "distinct_camera_positions_count": 15,
   "note": "Street View yaw rotations from the same panorama ID or re-captures at the exact same station are grouped under one camera position rather than counted as separate viewpoints.",
   "viewpoints": [
     {
@@ -190,6 +190,130 @@
         "audit/massing_house_301841249_f827941/second_pass/sources/lidar_2018_roof_and_sections.jpg"
       ],
       "visibility_limits": "~0.4-0.6 m horizontal point spacing; cannot measure window muntins or post-2018 porch roof."
+    },
+    {
+      "position_id": "VP-10",
+      "primary_source_id": "GLEN-WEEBLY-INT1",
+      "related_source_ids": ["GLEN-DEBRIS-98-03-ROOMS"],
+      "description": "Interior 1F East Formal Living Room eye-level view looking East at Chimney B fireplace, fluted white mantel, round wood clock, and twin white 15-lite French doors into East Sunroom",
+      "location_label": "Interior 1F Formal Living Room center (u ~ 22.5 m, v ~ 4.8 m)",
+      "lat": 40.42943,
+      "lon": -86.91696,
+      "campus_xy_m": [-277.3, 226.0],
+      "heading_deg": 91.7,
+      "perspective": "interior_frontal",
+      "camera_height_m_est": 1.45,
+      "distance_m": 3.4,
+      "faces_covered": ["interior_1F_living_room_east_wall", "interior_sunroom_french_doors"],
+      "capture_dates": ["ca. 2018", "1998"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_living_room_fireplace_french_doors.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1998_p261_2003_p180_parlor_stair_basement.jpg"
+      ],
+      "visibility_limits": "Lower firebox partially behind standing members; mantel pilasters verified in 1998 Debris view."
+    },
+    {
+      "position_id": "VP-11",
+      "primary_source_id": "GLEN-WEEBLY-INT2",
+      "related_source_ids": [],
+      "description": "Interior 1F Entrance Foyer / Parlor transition showing wide white-cased portal, sage-gray walls, and honey-oak strip flooring",
+      "location_label": "Interior 1F Entrance Foyer (u ~ 20.0 m, v ~ 3.2 m)",
+      "lat": 40.42942,
+      "lon": -86.91700,
+      "campus_xy_m": [-279.8, 224.8],
+      "heading_deg": 75.0,
+      "perspective": "interior_portal",
+      "camera_height_m_est": 1.5,
+      "distance_m": 2.4,
+      "faces_covered": ["interior_1F_foyer_portal"],
+      "capture_dates": ["ca. 2018"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_foyer_cased_portal_oak_floor.jpg"
+      ],
+      "visibility_limits": "Close portrait framing."
+    },
+    {
+      "position_id": "VP-12",
+      "primary_source_id": "GLEN-DEBRIS-93-STAIR",
+      "related_source_ids": ["GLEN-DEBRIS-88-STAIR", "GLEN-DEBRIS-98-03-ROOMS"],
+      "description": "Interior Main Staircase views showing ~1.35 m flight width, dark-stained oak newel post & handrail, square white vertical balusters, and horizontal 2F landing guardrail",
+      "location_label": "Interior 1F/2F Main Stair Hall (u ~ 19.2 m, v ~ 3.5 m)",
+      "lat": 40.42942,
+      "lon": -86.91699,
+      "campus_xy_m": [-279.5, 224.2],
+      "heading_deg": 2.0,
+      "perspective": "interior_stair",
+      "camera_height_m_est": 1.5,
+      "distance_m": 3.5,
+      "faces_covered": ["interior_main_staircase", "interior_2F_landing_gallery"],
+      "capture_dates": ["1988", "1993", "2003"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1988_p204_interior_staircase_balustrade.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1993_p256_interior_main_stair_and_landing.jpg"
+      ],
+      "visibility_limits": "Archival B&W halftones; lower treads partly occupied by seated group."
+    },
+    {
+      "position_id": "VP-13",
+      "primary_source_id": "GLEN-WEEBLY-INT4",
+      "related_source_ids": ["GLEN-DEBRIS-92-KITCH-DIN"],
+      "description": "Interior 1F Communal Dining / Study Room views showing wide white-cased South tripartite window bay, honey-oak strip floor, and communal wood dining/study tables",
+      "location_label": "Interior 1F Dining Hall (u ~ 11.5 m, v ~ 3.0 m)",
+      "lat": 40.42942,
+      "lon": -86.91708,
+      "campus_xy_m": [-286.5, 224.5],
+      "heading_deg": 180.0,
+      "perspective": "interior_room",
+      "camera_height_m_est": 1.5,
+      "distance_m": 2.8,
+      "faces_covered": ["interior_1F_common_dining_window_bay", "interior_1F_dining_study_room"],
+      "capture_dates": ["ca. 2018", "1992"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_common_room_tripartite_casing.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1992_p244_p247_dining_study_and_kitchen.jpg"
+      ],
+      "visibility_limits": "Does not capture full 12 m E-W room span in a single wide-angle frame."
+    },
+    {
+      "position_id": "VP-14",
+      "primary_source_id": "GLEN-DEBRIS-92-KITCH-DIN",
+      "related_source_ids": [],
+      "description": "Interior 1F NW Cooperative Commercial Kitchen dishwashing line (stainless-steel counter, deep sink, overhead pre-rinse sprayer, and pass-through window)",
+      "location_label": "Interior 1F NW Commercial Kitchen (u ~ 9.0 m, v ~ 7.5 m)",
+      "lat": 40.42945,
+      "lon": -86.91712,
+      "campus_xy_m": [-290.0, 227.5],
+      "heading_deg": null,
+      "perspective": "interior_kitchen",
+      "camera_height_m_est": 1.5,
+      "distance_m": 2.5,
+      "faces_covered": ["interior_1F_commercial_kitchen"],
+      "capture_dates": ["1992"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1992_p244_p247_dining_study_and_kitchen.jpg"
+      ],
+      "visibility_limits": "1992 B&W halftone scan covering dish-sink & prep-counter stations."
+    },
+    {
+      "position_id": "VP-15",
+      "primary_source_id": "GLEN-WEEBLY-INT3",
+      "related_source_ids": ["GLEN-DEBRIS-98-03-ROOMS"],
+      "description": "Interior 2F Composite Gallery hallway wall (stained oak trim & rows of framed Glenwood composites) plus archival 2F study desk & below-grade basement TV lounge",
+      "location_label": "Interior 2F Hallway / Study & Basement TV Lounge",
+      "lat": 40.42944,
+      "lon": -86.91704,
+      "campus_xy_m": [-283.0, 226.0],
+      "heading_deg": null,
+      "perspective": "interior_detail",
+      "camera_height_m_est": 1.5,
+      "distance_m": 1.8,
+      "faces_covered": ["interior_composite_gallery_hall", "interior_2F_study_room", "interior_basement_tv_lounge"],
+      "capture_dates": ["ca. 2018", "2003"],
+      "local_files": [
+        "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_composite_gallery_wood_trim.jpg",
+        "audit/massing_house_301841249_f827941/second_pass/sources/debris_1998_p261_2003_p180_parlor_stair_basement.jpg"
+      ],
+      "visibility_limits": "Close framing; private 2F bedroom and 3F cold-air dorm wide views are not publicly published."
     }
   ]
 }
