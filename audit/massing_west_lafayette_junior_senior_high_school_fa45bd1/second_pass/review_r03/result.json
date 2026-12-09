@@ -1,0 +1,201 @@
+{
+  "building_id": "massing_west_lafayette_junior_senior_high_school_fa45bd1",
+  "building_name": "West Lafayette Junior-Senior High School (WLJSHS, R183)",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend",
+  "asset_sha256": "1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T15:28:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "0/246 blocked exterior glazing; tall 2-story bronze-mullioned center bay centered directly above the East Grant St Main Entrance Portico with 5 classroom bays south and clear glazed double entry doors (ext_02, ext_08); finished 2-story interiors behind West wing windows (ext_09); 3-story curved Learning Stair glass prow revealing the atrium, mural & Media Center cleanly (ext_01)."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "WEST LAFAYETTE JUNIOR / SENIOR HIGH SCHOOL (ext_02) and JAMES R. GUY ACADEMIC WING (ext_03) rendered as crisp transparent-alpha raised-look lettering directly on buff-brick and limestone panels with zero protruding backing slabs; crisp MAIN ENTRANCE plaque & WL digital monument marquee (ext_08); monolithic L-wrapped NE Limestone Corner Tower (ext_01); multi-scale deciduous trees seated in square limestone-curbed mulch planters."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "100% watertight exterior shell across all 10 exterior views (ext_01..10): sealed NW loading bay & roof-grounded mechanical screen (ext_04), sealed South Dining-Commons/Varsity-Gym junction & Door 12 (ext_06), sealed Central Academic Core upper West wall (ext_09), sealed SW Aux Gym & East Wing roof steps (ext_10), continuous SE Varsity Gym parapet coping (ext_07). Exact OSM way 283537867 footprint X=[83.05, 236.5], Y=[892.71, 1034.0], Z=[0.0, 11.44]."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Rich variegated red-brown brick, warm buff brick with crimson horizontal stripe, pale limestone precast panels, brushed aluminum curtain-wall mullions, crisp digital marquee & masonry lettering."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 10 exterior renders strictly post-date .blend mtime (dt = +63.7s to +413.1s, 0 stale), watertight and consistent across all elevations and aerials, with 0/0 SAT overlaps."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R2-3 resolved: dedicated WLJSHS_Upper_Floors_L2 mesh clipped cleanly in PLAN cutaways (Z=3.72 m) with all NW/Central/East suites fully furnished and warmly illuminated — zero pitch-black rooms anywhere in plan_01 & plan_02. All ceiling-wall gaps & sky slits 100% sealed across Varsity Gym (int_12), Locker Corridor (int_05), Main Lobby (int_03), PAC Lobby (int_10), and Kelly Auditorium (int_09); framed bronze doorway casings and dark baseboards throughout."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "INT-R2-1 & INT-R2-3 resolved: KJG Learning Stair Atrium wall mural (int_01) cleanly displays 'WL / RED DEVIL PRIDE / JAMES R. GUY ACADEMIC WING' on bright white center field framed by black/crimson diagonal chevrons strictly on the margins; Varsity Gym scoreboard ('RED DEVILS 68 | 04:12 | 54 GUEST') completely clear of hoop support pole alongside 5 IHSAA State Champions banners (int_12); PAC Slate Lobby sign & 3-poster Playbill case cleanly on unbroken dark-slate wall (int_10); human-scale ADA Student Restroom with reflective mirror, 8-door oak vanity, brushed-stainless towel/bin, closed framed privacy door & wide-open ADA Stall 1 showcasing sculpted porcelain toilet/flushometer/grab bars/TP dispenser (int_06); Aquatic Center crimson wall stripes cleanly between clerestories (int_07, int_08)."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "INT-R2-2 resolved: Dining Commons floating horizontal bar completely removed, showcasing the iconic crimson corrugated ceiling canopy w/ dual LED ribbons, 'RDP SKILLET EXPRESS Pizzeria' servery w/ angled glass sneeze guards & stainless tray rail, oak booths & terrazzo (int_11). Museum-grade showcase spaces directly grounded in 16 official KJG Architecture photos: James R. Guy Learning Stair Atrium (int_01), Media Center (int_02), Main Lobby & Trophy Cases (int_03), STEM Physics Lab (int_04), Locker Spine (int_05), ADA Restroom (int_06), Richard Wachs Aquatic Center w/ 8-lane pool, diving well, backstroke pennants & ladders (int_07, int_08), Bob Kelly Auditorium & PAC Slate Lobby (int_09, int_10), and Varsity Red Devils Gym (int_12)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "Acoustic ceiling tile grids across academic/lobby/restroom rooms, recessed downlights in Auditorium ceiling clouds & PAC wood tray, high-bay LEDs in Varsity Gym & Aquatic Center, 74/74 invisible native Cycles lights (0 bad visible lights), 27/27 packed RGBA images (0 unpacked), 0/246 blocked exterior glazing."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/fresh_open_check.json",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg"
+    ],
+    "reviewed_views": [
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_01_learning_stair_atrium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_02_library_media_center.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_03_main_lobby_trophy_cases.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_04_stem_physics_classroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_05_locker_corridor_spine.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_06_ada_student_restroom.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_07_aquatic_center_natatorium.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_08_aquatic_deck_lanes.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_09_kelly_auditorium_stage.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_10_pac_slate_lobby.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_11_dining_commons_cafeteria.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_12_varsity_red_devils_gym.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/plan_01_campus_l1_cutaway.png",
+      "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/plan_02_east_academic_zoom.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/esri_z19_wljshs_overlay.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_contact_sheet.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/kjg_images/1ef8ff260e0c444887bfb229d99c1537.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_02_east_main_grant.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_04_north_leslie_e.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_05_north_leslie_w.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_07_west_aquatic_sw.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/sources/sv_08_south_athletic.jpg",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_01_ne_james_guy_photo_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_02_east_grant_main_match.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_03_north_james_guy_tower.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_04_nw_leslie_loading_bay.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_05_sw_aquatic_center_hero.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_06_south_athletic_door12.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_07_se_varsity_gym_colonnade.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_08_east_canopy_marquee.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_09_west_elevation_full.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_10_aerial_roof_hvac.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_01_learning_stair_atrium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_02_library_media_center.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_03_main_lobby_trophy_cases.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_04_stem_physics_classroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_05_locker_corridor_spine.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_06_ada_student_restroom.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_07_aquatic_center_natatorium.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_08_aquatic_deck_lanes.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_09_kelly_auditorium_stage.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_10_pac_slate_lobby.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_11_dining_commons_cafeteria.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_12_varsity_red_devils_gym.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/plan_01_campus_l1_cutaway.png",
+    "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/plan_02_east_academic_zoom.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking reconstruction note: Interior corridor/classroom/restroom partition layouts beyond the 16 photographed KJG Architecture showcase spaces are evidence-consistent reconstructions anchored to OSM way 283537867, S-4749 site survey, and real exterior fenestration."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_west_lafayette_junior_senior_high_school_fa45bd1.blend independently verified as 1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4 (2,680,303 bytes, real .blend), exact match to r03/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against 16 official KJG Architecture post-renovation photographs (kjg_contact_sheet.jpg, 1ef8ff260e), 8 Google Street View captures (sv_01..08), esri_z19_wljshs_overlay.jpg, OSM way 283537867, and Tippecanoe County S-4749 survey."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All r01 and r02 findings (EXT-R1-1..3, INT-R1-1..4, INT-R2-1..3) independently verified resolved across all 24 post-save renders with 0 remaining discrepancies."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check on exact saved SHA 1e89a79b1268a9690339ef9354edc099ac7d8839c24555e2266eb0b3bed588c4 confirms 84 objects (9 meshes / 63,061 faces, 1 empty AssetRoot, 74/74 invisible native Cycles lights, 0 bad), 0 leaked objects, 0 cameras, 0 fonts; r03/fresh_open_check.json confirms 0/0 SAT overlaps and 0/246 blocked exterior glazing; 24/24 PNG renders strictly post-date .blend mtime (dt = +63.7s to +647.3s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms exact manifest Scene Building_massing_west_lafayette_junior_senior_high_school_fa45bd1, Collection Asset_massing_west_lafayette_junior_senior_high_school_fa45bd1, and AssetRoot_massing_west_lafayette_junior_senior_high_school_fa45bd1 with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender 5.3 check confirms 27/27 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "Campus World bounds X=[83.0465, 236.5], Y=[892.713, 1034.0], Z=[0.0, 11.44] match OSM way 283537867 and esri_z19_wljshs_overlay.jpg."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_ne_james_guy_photo_match.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_01_ne_james_guy_photo_match.png",
+    "02_ext_east_grant_main_match.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_02_east_grant_main_match.png",
+    "03_ext_north_james_guy_tower.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_03_north_james_guy_tower.png",
+    "04_ext_east_canopy_marquee.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_08_east_canopy_marquee.png",
+    "05_ext_sw_aquatic_center_hero.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_05_sw_aquatic_center_hero.png",
+    "06_ext_aerial_roof_hvac.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/ext_10_aerial_roof_hvac.png",
+    "07_int_learning_stair_atrium.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_01_learning_stair_atrium.png",
+    "08_int_library_media_center.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_02_library_media_center.png",
+    "09_int_aquatic_center_natatorium.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_07_aquatic_center_natatorium.png",
+    "10_int_kelly_auditorium_stage.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_09_kelly_auditorium_stage.png",
+    "11_int_dining_commons_cafeteria.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/int_11_dining_commons_cafeteria.png",
+    "12_plan_campus_l1_cutaway.png": "audit/massing_west_lafayette_junior_senior_high_school_fa45bd1/second_pass/r03/plan_01_campus_l1_cutaway.png"
+  },
+  "valid": true
+}
