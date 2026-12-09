@@ -1,0 +1,97 @@
+{
+  "building_id": "mccutcheon_hall",
+  "revision": "revision_r01",
+  "verified_utc": "2026-12-09T18:58:46.122605+00:00",
+  "blender_version": "5.3.1",
+  "asset_path": "modular/buildings/mccutcheon_hall.blend",
+  "asset_size_bytes": 9573563,
+  "asset_sha256": "6f8f7fc2fe089f2c003a2170469cfd7683fb738a7bb864d2a6bb3839e9db2f47",
+  "scene_name": "Building_mccutcheon_hall",
+  "collection_name": "Asset_mccutcheon_hall",
+  "root_name": "AssetRoot_mccutcheon_hall",
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_scale": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "object_count": 97,
+  "mesh_objects": [
+    "MCUT_Commons_Interior_Architecture",
+    "MCUT_Commons_Interior_Furnishings",
+    "MCUT_Exterior_Commons_Glazing",
+    "MCUT_Exterior_Commons_Shell",
+    "MCUT_Exterior_Signage_And_Courtyards",
+    "MCUT_Exterior_Towers_Fenestration",
+    "MCUT_Exterior_Towers_Penthouses",
+    "MCUT_Exterior_Towers_Shell",
+    "MCUT_NorthTower_Interior_Rooms_Furnishings",
+    "MCUT_NorthTower_Interior_Structure",
+    "MCUT_Sign_FrontDesk_Sub",
+    "MCUT_Sign_FrontDesk_Title",
+    "MCUT_Sign_NorthTower_West",
+    "MCUT_Sign_SouthTower_West",
+    "MCUT_SouthTower_Interior_Rooms_Furnishings",
+    "MCUT_SouthTower_Interior_Structure"
+  ],
+  "total_vertices": 396264,
+  "total_faces": 310214,
+  "zero_area_faces": 0,
+  "packed_images": 19,
+  "unpacked_images": [],
+  "external_libraries": [],
+  "flat_materials": [],
+  "bounds_local_m": {
+    "x": [
+      -37.744,
+      33.692
+    ],
+    "y": [
+      -43.91,
+      42.608
+    ],
+    "z": [
+      -0.03,
+      25.95
+    ]
+  },
+  "gates": {
+    "fresh_open_ok": true,
+    "scene_match": true,
+    "collection_match": true,
+    "root_at_origin": true,
+    "zero_unpacked_images": true,
+    "zero_external_libraries": true,
+    "zero_flat_materials": true
+  },
+  "rendered_views": [
+    "ext_01_west_hero_frontal.png",
+    "ext_02_sw_hero_oblique.png",
+    "ext_03_nw_hero_oblique.png",
+    "ext_04_south_frontal.png",
+    "ext_05_north_frontal.png",
+    "ext_06_east_ne_oblique.png",
+    "ext_07_aerial_topdown.png",
+    "ext_08_aerial_sw_iso.png",
+    "ext_09_closeup_west_solar_screen.png",
+    "ext_10_closeup_nw_entrance_sign.png",
+    "int_01_nw_lobby_front_desk.png",
+    "int_02_grand_lounge_solar_screen.png",
+    "int_03_piano_study_lounge.png",
+    "int_04_rec_room_billiards_pingpong.png",
+    "int_05_computer_lab.png",
+    "int_06_kitchenette_cafe.png",
+    "int_07_central_laundry.png",
+    "int_08_tower_corridor_elevators.png",
+    "int_09_double_dorm_room.png",
+    "int_10_community_restroom_showers.png",
+    "int_11_dorm_built_in_closets.png",
+    "int_12_elevator_lobby.png",
+    "cut_01_commons_floorplan_cutaway.png",
+    "cut_02_tower_floors_cutaway.png"
+  ]
+}
