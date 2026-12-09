@@ -2,8 +2,8 @@
   "building_id": "massing_house_301841249_f827941",
   "building_name": "Glenwood Cooperative",
   "rank": 64,
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "sources": [
     {
       "id": "GLEN-SV-S26",
@@ -16,8 +16,15 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_south_front.jpg",
       "sha256": "ab5de41135ceeaf69ed73ec175fd5c27b5bd7fb82c58ac6a2f4260e3b7541634",
-      "resolution_px": [900, 600],
-      "shows_faces": ["south", "roof_south", "east_wing_south_partial"],
+      "resolution_px": [
+        900,
+        600
+      ],
+      "shows_faces": [
+        "south",
+        "roof_south",
+        "east_wing_south_partial"
+      ],
       "shows_features": [
         "Current post-2024 triangular-gable front portico with barrel-arched soffit and 2 Tuscan columns",
         "South 2F 6-bay window run (S2-1 paired sash behind branches, S2-2..S2-6 single 1/1 sash with black shutters)",
@@ -31,7 +38,10 @@
         "station": "903 W 5th St",
         "lat": 40.4292582,
         "lon": -86.9170921,
-        "campus_xy_m": [-287.64, 206.33],
+        "campus_xy_m": [
+          -287.64,
+          206.33
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": 2.5,
         "distance_to_wall_m": 15.1
@@ -49,8 +59,14 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2023_07_south_front_prior_porch.jpg",
       "sha256": "d0e0d30e7a87af28ed78b4b3272666acd7a950a8b892af4267377d2789f6975d",
-      "resolution_px": [900, 600],
-      "shows_faces": ["south", "roof_south"],
+      "resolution_px": [
+        900,
+        600
+      ],
+      "shows_faces": [
+        "south",
+        "roof_south"
+      ],
       "shows_features": [
         "Pre-August-2024 curved/segmental-arch entry canopy with purple Glenwood plaque (superseded in current 2026 state)",
         "Direct sunny-daylight comparison of pale/white horizontal lap siding, black shutters, and gray-brown asphalt roof shingles"
@@ -59,7 +75,10 @@
         "station": "903 W 5th St",
         "lat": 40.4292582,
         "lon": -86.9170921,
-        "campus_xy_m": [-287.64, 206.33],
+        "campus_xy_m": [
+          -287.64,
+          206.33
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": 2.5,
         "distance_to_wall_m": 15.1
@@ -77,8 +96,18 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_ne_east_and_north.jpg",
       "sha256": "fcb4c2f6ad4cb0ba033594022ce3810e87bc587891b7630dfac228031370c3e9",
-      "resolution_px": [900, 600],
-      "shows_faces": ["east", "east_wing_east", "east_wing_north", "north", "roof_east", "roof_north"],
+      "resolution_px": [
+        900,
+        600
+      ],
+      "shows_faces": [
+        "east",
+        "east_wing_east",
+        "east_wing_north",
+        "north",
+        "roof_east",
+        "roof_north"
+      ],
       "shows_features": [
         "1-story East sunroom wing with 3-sided hip roof, multi-mulled East windows, paired North return window, concrete block base, and white vinyl patio fence",
         "2F East main wall with central red-brown brick chimney breast bearing white-and-purple inverted triangular Glenwood crest, flanked by shuttered 2F windows",
@@ -89,7 +118,10 @@
         "station": "509 N University St",
         "lat": 40.4295484,
         "lon": -86.916706,
-        "campus_xy_m": [-255.12, 238.55],
+        "campus_xy_m": [
+          -255.12,
+          238.55
+        ],
         "heading_deg": 270.0,
         "camera_height_m_est": 2.5,
         "distance_to_wall_m": 18.0
@@ -107,8 +139,15 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_sw_west_alley.jpg",
       "sha256": "0c142a6f5a2303fb9894391b8b1c20a0b5ca970d44a1d64bd724a7977cce545e",
-      "resolution_px": [1200, 780],
-      "shows_faces": ["west", "south_west_corner", "roof_west"],
+      "resolution_px": [
+        1200,
+        780
+      ],
+      "shows_faces": [
+        "west",
+        "south_west_corner",
+        "roof_west"
+      ],
       "shows_features": [
         "West hipped attic dormer flush with West wall plane",
         "Black steel external fire-escape balcony (X-braced railing), stairs, and support posts on north-central West wall",
@@ -119,7 +158,10 @@
         "station": "W 5th St & West Alley (SW of Glenwood)",
         "lat": 40.42929,
         "lon": -86.91736,
-        "campus_xy_m": [-310.2, 209.9],
+        "campus_xy_m": [
+          -310.2,
+          209.9
+        ],
         "heading_deg": 25.0,
         "camera_height_m_est": 2.5,
         "distance_to_wall_m": 15.5
@@ -137,8 +179,15 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/sv_2026_04_nw_west_alley.jpg",
       "sha256": "af75d4dfa6a962b90c38356f9820ae96b13d2e2487b5a04c8fec03d18636bb79",
-      "resolution_px": [1200, 780],
-      "shows_faces": ["west", "north_west_corner", "roof_west"],
+      "resolution_px": [
+        1200,
+        780
+      ],
+      "shows_faces": [
+        "west",
+        "north_west_corner",
+        "roof_west"
+      ],
       "shows_features": [
         "North half of West wall: blank 1F white lap siding, single unshuttered 2F 1/1 window, continuous 2F boxed eave",
         "West hipped attic dormer above 2F eave and black steel fire escape descending southward across West wall",
@@ -148,7 +197,10 @@
         "station": "West Alley north of Alpha Xi Delta",
         "lat": 40.42982,
         "lon": -86.91735,
-        "campus_xy_m": [-309.4, 268.7],
+        "campus_xy_m": [
+          -309.4,
+          268.7
+        ],
         "heading_deg": 168.0,
         "camera_height_m_est": 2.5,
         "distance_to_wall_m": 39.0
@@ -165,8 +217,14 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/purdue_fscl_south_oblique.jpg",
       "sha256": "db8fb17a97c46c18803632dfe1929ca539495fb58881bb1cde1cee7e577485de",
-      "resolution_px": [1600, 900],
-      "shows_faces": ["south", "roof_south"],
+      "resolution_px": [
+        1600,
+        900
+      ],
+      "shows_faces": [
+        "south",
+        "roof_south"
+      ],
       "shows_features": [
         "High-resolution close oblique of South facade from SE lawn",
         "Confirms Westmost 2F bay S2-1 is a paired double-hung window ([1/1][1/1]) with shutters, above S1-1 shuttered window",
@@ -176,7 +234,10 @@
         "station": "SE front lawn on berm",
         "lat": 40.42934,
         "lon": -86.91696,
-        "campus_xy_m": [-276.5, 215.4],
+        "campus_xy_m": [
+          -276.5,
+          215.4
+        ],
         "heading_deg": 295.0,
         "camera_height_m_est": 1.6,
         "distance_to_wall_m": 6.5
@@ -193,8 +254,15 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/purdue_ag_se_corner_and_sign.jpg",
       "sha256": "e0c1cc22ab40714972431a6524f145009093827f9b191de8be0f7e5499550b92",
-      "resolution_px": [1111, 1468],
-      "shows_faces": ["east_wing_south", "east", "south_east_corner"],
+      "resolution_px": [
+        1111,
+        1468
+      ],
+      "shows_faces": [
+        "east_wing_south",
+        "east",
+        "south_east_corner"
+      ],
       "shows_features": [
         "SE corner yard monument sign ('Glenwood COOPERATIVE SINCE 1939' teal/purple/white oval sign on CMU wall)",
         "1-story East sunroom South wall (shuttered window, concrete stoop steps, downspout, white vinyl patio fence)",
@@ -204,7 +272,10 @@
         "station": "SE corner at N University St & W 5th St",
         "lat": 40.42932,
         "lon": -86.91683,
-        "campus_xy_m": [-265.6, 213.2],
+        "campus_xy_m": [
+          -265.6,
+          213.2
+        ],
         "heading_deg": 315.0,
         "camera_height_m_est": 1.5,
         "distance_to_wall_m": 11.0
@@ -221,8 +292,14 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_entry_and_east_wing.jpg",
       "sha256": "992877e3151a877ee9466f3fa5be545f322028896671d095356380f7a0def82c",
-      "resolution_px": [1600, 1200],
-      "shows_faces": ["south", "east_wing_south"],
+      "resolution_px": [
+        1600,
+        1200
+      ],
+      "shows_faces": [
+        "south",
+        "east_wing_south"
+      ],
       "shows_features": [
         "High-res frontal view of East half of South facade AND full South wall of 1-story East sunroom wing",
         "1-story East wing South wall: 2-light horizontal sliding/casement window with right black louvered shutter, concrete stoop at junction, SE downspout",
@@ -230,9 +307,12 @@
       ],
       "viewpoint": {
         "station": "South sidewalk at entry stair foot",
-        "lat": 40.42930,
+        "lat": 40.4293,
         "lon": -86.91699,
-        "campus_xy_m": [-279.0, 211.0],
+        "campus_xy_m": [
+          -279.0,
+          211.0
+        ],
         "heading_deg": 2.0,
         "camera_height_m_est": 1.6,
         "distance_to_wall_m": 10.2
@@ -249,8 +329,13 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_south_portico_closeup.jpg",
       "sha256": "361f4f275838a22ec611def2dc70a102fabb8803392df1e577739f06f241a347",
-      "resolution_px": [1600, 1066],
-      "shows_faces": ["south"],
+      "resolution_px": [
+        1600,
+        1066
+      ],
+      "shows_faces": [
+        "south"
+      ],
       "shows_features": [
         "Close-up of front door assembly (9-lite glass over 2 vertical panels, sidelights, 3-part transom, '5 0 3' vertical numbers, carriage light)",
         "Close-up of horizontal lap siding exposure (~18-20 cm course height), shutter louver count, and brick foundation bond"
@@ -258,8 +343,11 @@
       "viewpoint": {
         "station": "South berm in front of entry",
         "lat": 40.42933,
-        "lon": -86.91700,
-        "campus_xy_m": [-279.9, 214.3],
+        "lon": -86.917,
+        "campus_xy_m": [
+          -279.9,
+          214.3
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": 1.6,
         "distance_to_wall_m": 6.8
@@ -276,8 +364,15 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2023_ortho_3in_clean.jpg",
       "sha256": "4a22e26e44dd77bdfd17c1d3e7b6f4882c8fec1836bf989df8e9f913b6555bae",
-      "resolution_px": [1400, 1070],
-      "shows_faces": ["roof", "south_oblique_nadir", "site_context"],
+      "resolution_px": [
+        1400,
+        1070
+      ],
+      "shows_faces": [
+        "roof",
+        "south_oblique_nadir",
+        "site_context"
+      ],
       "shows_features": [
         "Sharp 7.6 cm/px leaf-off roof plan: 4-sided main hip roof, 3 South dormers (2 eyebrow + 1 box), 15.8 m North shed dormer, West hipped dormer, 1-story East hipped sunroom wing, both chimneys, East fenced patio, West fire-escape landing, North parking lot"
       ],
@@ -285,7 +380,10 @@
         "station": "Nadir orthophoto (slight south-looking sensor angle)",
         "lat": 40.42944,
         "lon": -86.91707,
-        "campus_xy_m": [-285.57, 226.22],
+        "campus_xy_m": [
+          -285.57,
+          226.22
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": null,
         "distance_to_wall_m": null
@@ -302,8 +400,14 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2023_ortho_footprint_overlay.jpg",
       "sha256": "0e6c652bd7a9a439db0b8f63944a399b17b44d60c06ccd218f3ecfa32004a811",
-      "resolution_px": [1400, 1070],
-      "shows_faces": ["roof", "footprint"],
+      "resolution_px": [
+        1400,
+        1070
+      ],
+      "shows_faces": [
+        "roof",
+        "footprint"
+      ],
       "shows_features": [
         "Registered v0..v7 GIS vertices (cyan) and OSM way 301841249 (yellow) confirming v0-v1-v2-v3 = 2.5-story main block and v4-v5-v6-v7 = 1-story East sunroom wing"
       ],
@@ -311,7 +415,10 @@
         "station": "Nadir orthophoto overlay",
         "lat": 40.42944,
         "lon": -86.91707,
-        "campus_xy_m": [-285.57, 226.22],
+        "campus_xy_m": [
+          -285.57,
+          226.22
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": null,
         "distance_to_wall_m": null
@@ -328,8 +435,14 @@
       "retrieval_date": "2026-12-08",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/esri_world_imagery_z20_aerial.jpg",
       "sha256": "21ab2b1ff727650cd6464a576a5426dbaa181839a34efda7d6c4b8a1f0374602",
-      "resolution_px": [768, 512],
-      "shows_faces": ["roof", "south_oblique_nadir"],
+      "resolution_px": [
+        768,
+        512
+      ],
+      "shows_faces": [
+        "roof",
+        "south_oblique_nadir"
+      ],
       "shows_features": [
         "Independent leaf-off aerial corroborating roof hips, dormers, chimneys, East patio, and West fire escape"
       ],
@@ -337,7 +450,10 @@
         "station": "Zoom-20 tile mosaic",
         "lat": 40.42944,
         "lon": -86.91707,
-        "campus_xy_m": [-285.57, 226.22],
+        "campus_xy_m": [
+          -285.57,
+          226.22
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": null,
         "distance_to_wall_m": null
@@ -354,8 +470,14 @@
       "retrieval_date": "2026-10-30",
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/indiana_2018_ortho_context.jpg",
       "sha256": "a71b3a5c10c37ab91f370add0a5ae662703f77c736978a1a991a8b107c5df069",
-      "resolution_px": [1400, 1400],
-      "shows_faces": ["roof", "site_context"],
+      "resolution_px": [
+        1400,
+        1400
+      ],
+      "shows_faces": [
+        "roof",
+        "site_context"
+      ],
       "shows_features": [
         "Broader block context showing N University St, W 5th St, West alley, and separation from Alpha Xi Delta"
       ],
@@ -363,7 +485,10 @@
         "station": "Nadir orthophoto",
         "lat": 40.42944,
         "lon": -86.91707,
-        "campus_xy_m": [-285.57, 226.22],
+        "campus_xy_m": [
+          -285.57,
+          226.22
+        ],
         "heading_deg": 0.0,
         "camera_height_m_est": null,
         "distance_to_wall_m": null
@@ -381,8 +506,15 @@
       "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/lidar_2018_roof_and_sections.jpg",
       "raw_las_path": "research/second_pass/buildings/massing_house_301841249_f827941/sources/indiana_2018_copc_glenwood_12m_buffer.las",
       "sha256": "a421119b63f9f423203ab42a84bddf5d05e896230b984ef925108ba3db246c26",
-      "resolution_px": [1500, 1080],
-      "shows_faces": ["roof", "elevations_metric", "site_grade"],
+      "resolution_px": [
+        1500,
+        1080
+      ],
+      "shows_faces": [
+        "roof",
+        "elevations_metric",
+        "site_grade"
+      ],
       "shows_features": [
         "Measured single/last-return roof plane & dormer elevations above immediate foundation grade z0=190.64 m NAVD88",
         "Main ridge h=10.02 m (u=5.0..21.0 m), main eaves h=6.49-6.52 m, South/North pitch 33.2 deg, East/West hip pitch ~31 deg",
@@ -394,7 +526,10 @@
         "station": "Airborne LiDAR point cloud plan + E-W & S-N sections",
         "lat": 40.42944,
         "lon": -86.91707,
-        "campus_xy_m": [-285.57, 226.22],
+        "campus_xy_m": [
+          -285.57,
+          226.22
+        ],
         "heading_deg": null,
         "camera_height_m_est": null,
         "distance_to_wall_m": null
@@ -411,12 +546,344 @@
       "retrieval_date": "2026-10-30",
       "local_path": "research/second_pass/buildings/massing_house_301841249_f827941/sources/west_lafayette_building_permits_august_2024_page28.pdf",
       "sha256": "afa39c100722389c05092db56bb6dfeab4a5fe2d905a2e72b1595662db8f21f4",
-      "shows_faces": ["south"],
+      "shows_faces": [
+        "south"
+      ],
       "shows_features": [
         "Permit #27013 issued 2024-08-14 to Glenwood Co-Op / Heartland Contractors Inc., 503 N University St, parcel 79-07-19-127-060.000-026, scope: 'Place front porch, electrical upgrade, insulation' ($83,000)"
       ],
       "viewpoint": null,
       "limitations": "Tabular permit log only; architectural construction drawings are not published online."
+    },
+    {
+      "id": "GLEN-WEEBLY-INT1",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly \u2014 uncropped _orig upload)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/real-recruitment-photo_orig.jpg",
+      "page_url": "https://glenwoodcooperative.weebly.com/",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media (reference snapshot)",
+      "capture_date": "ca. 2018 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_living_room_fireplace_french_doors.jpg",
+      "sha256": "69f57705aa809de2aa09c30adacb1c49f3988b4976cedfb1f79161edeab2abe6",
+      "resolution_px": [
+        960,
+        720
+      ],
+      "shows_faces": [
+        "interior_1F_living_room_east_wall",
+        "interior_sunroom_french_doors"
+      ],
+      "shows_features": [
+        "1st-floor East Formal Living Room / Parlor looking East onto Chimney B wall (u = 25.91 m)",
+        "Central painted off-white brick fireplace with white classical wood mantel, dark firebox, and ~0.78 m slatted natural-wood round wall clock",
+        "Symmetric pair of white 15-lite glazed French doors (North left v~6.8 m, South right v~2.7 m) with brass lever handles opening into the 1-story East Sunroom",
+        "Cool dove-gray painted walls (#A6AAAE), crisp white crown molding (~0.12 m) under ~2.60 m clear white ceiling (z_ceil = +3.22 m), white baseboards, and dark walnut/espresso hardwood strip flooring (#3B2B22)"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F East Formal Living Room center looking East",
+        "lat": 40.42943,
+        "lon": -86.91696,
+        "campus_xy_m": [
+          -277.3,
+          226.0
+        ],
+        "heading_deg": 91.7,
+        "camera_height_m_est": 1.45,
+        "distance_to_wall_m": 3.4
+      },
+      "limitations": "9 members stand across lower fireplace hearth; lower mantel pilaster flutes corroborated by GLEN-DEBRIS-98-03-ROOMS."
+    },
+    {
+      "id": "GLEN-WEEBLY-INT2",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly \u2014 uncropped _orig upload)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/kylie-fam-tree_orig.jpg",
+      "page_url": "https://glenwoodcooperative.weebly.com/about-us.html",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media (reference snapshot)",
+      "capture_date": "ca. 2018 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_foyer_cased_portal_oak_floor.jpg",
+      "sha256": "7d3e087fa6d15501f7ca33dc35f4fa4069d60fa7e49aa738db86a5dce23a6ddd",
+      "resolution_px": [
+        718,
+        960
+      ],
+      "shows_faces": [
+        "interior_1F_foyer_portal"
+      ],
+      "shows_features": [
+        "1st-floor Entrance Foyer / Parlor transition showing wide white-painted wood cased portal (~1.6 m W), soft sage-gray painted plaster walls (#B4C0BA), white baseboards, warm honey-oak hardwood strip flooring (#A87948), and adjoining parlor window trim"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F Foyer / Parlor doorway",
+        "lat": 40.42942,
+        "lon": -86.917,
+        "campus_xy_m": [
+          -279.8,
+          224.8
+        ],
+        "heading_deg": 75.0,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 2.4
+      },
+      "limitations": "Close portrait framing; shows portal jamb/head trim, wall paint, and oak strip floor."
+    },
+    {
+      "id": "GLEN-WEEBLY-INT3",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly \u2014 uncropped _orig upload)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/tay-hailee-erin-j_orig.jpg",
+      "page_url": "https://glenwoodcooperative.weebly.com/about-us.html",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media (reference snapshot)",
+      "capture_date": "ca. 2018 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_composite_gallery_wood_trim.jpg",
+      "sha256": "38c27b5ce6ce259a404f3d5efbf2d5d8e20d1a7e7d495fb639eee0a0cbde6df0",
+      "resolution_px": [
+        960,
+        720
+      ],
+      "shows_faces": [
+        "interior_composite_gallery_hall"
+      ],
+      "shows_features": [
+        "Interior hallway / lounge Composite Gallery wall featuring medium-stained natural oak door/window casings (#7A4B2A), cream walls (#E5DEC9), and multi-row wooden-framed annual Glenwood Cooperative house composites"
+      ],
+      "viewpoint": {
+        "station": "Interior Composite Gallery wall",
+        "lat": 40.42944,
+        "lon": -86.91704,
+        "campus_xy_m": [
+          -283.0,
+          226.0
+        ],
+        "heading_deg": null,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 1.8
+      },
+      "limitations": "Tight selfie framing; documents wood-stained trim family and composite gallery wall."
+    },
+    {
+      "id": "GLEN-WEEBLY-INT4",
+      "provider": "Glenwood Cooperative Official Student Website (Weebly \u2014 uncropped _orig upload)",
+      "url": "https://glenwoodcooperative.weebly.com/uploads/1/2/3/9/123953351/newmems_orig.jpg",
+      "page_url": "https://glenwoodcooperative.weebly.com/about-us.html",
+      "author": "Glenwood Cooperative",
+      "license": "Public organization web media (reference snapshot)",
+      "capture_date": "ca. 2018 (uploaded Jan 2019)",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/weebly_interior_common_room_tripartite_casing.jpg",
+      "sha256": "704568d068ef0fe458d036a58b888b13ad5e28814f9e8fc6d19510b583208b5e",
+      "resolution_px": [
+        720,
+        960
+      ],
+      "shows_faces": [
+        "interior_1F_common_dining_window_bay"
+      ],
+      "shows_features": [
+        "1st-floor Common / Dining Room wide white-cased window bay (~1.85 m W matching South tripartite bays S1-2..S1-4) and natural honey-oak strip flooring (#A87948)"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F Common / Dining Room looking toward wide window bay",
+        "lat": 40.42942,
+        "lon": -86.91708,
+        "campus_xy_m": [
+          -286.5,
+          224.5
+        ],
+        "heading_deg": 180.0,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 2.8
+      },
+      "limitations": "Temporary painted new-member banner hangs inside window opening."
+    },
+    {
+      "id": "GLEN-DEBRIS-88-STAIR",
+      "provider": "Purdue University Libraries e-Archives (1988 Purdue Debris Yearbook, p. 204)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/57965",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/debris/57965/full/1600,/0/default.jpg",
+      "author": "Purdue Debris Yearbook (Peter Reale photo)",
+      "license": "Public university archival educational reference",
+      "capture_date": "1987-1988",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/debris_1988_p204_interior_staircase_balustrade.jpg",
+      "sha256": "9d4c2dfa0cf3ed6dc070ec143face2a03b97b9b51817af1e321a7c6e9b633f92",
+      "resolution_px": [
+        752,
+        777
+      ],
+      "shows_faces": [
+        "interior_main_staircase"
+      ],
+      "shows_features": [
+        "Close detail of Glenwood's main interior staircase ('Melissa McFarland and Kathy Taylor pose on the stairs of Glenwood'): square dark-stained wood newel post with molded cap, dark-stained handrail, closely spaced square white vertical balusters, and white stairwell trim"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F/2F Main Staircase",
+        "lat": 40.42944,
+        "lon": -86.91699,
+        "campus_xy_m": [
+          -279.5,
+          226.5
+        ],
+        "heading_deg": null,
+        "camera_height_m_est": 1.6,
+        "distance_to_wall_m": 2.0
+      },
+      "limitations": "Black-and-white halftone print; wood vs white paint contrast corroborated by 2003 & 2018 photos."
+    },
+    {
+      "id": "GLEN-DEBRIS-93-STAIR",
+      "provider": "Purdue University Libraries e-Archives (1993 Purdue Debris Yearbook, p. 256)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/63081",
+      "image_url": "https://earchives.lib.purdue.edu/digital/iiif/debris/63081/full/1600,/0/default.jpg",
+      "author": "Purdue Debris Yearbook (M. Hebda photo)",
+      "license": "Public university archival educational reference",
+      "capture_date": "1992-1993",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/debris_1993_p256_interior_main_stair_and_landing.jpg",
+      "sha256": "aa7124c7750ba3b9a86cad0c1b81b54b45d953d8fa86509c13cb21ce53e21d6c",
+      "resolution_px": [
+        784,
+        787
+      ],
+      "shows_faces": [
+        "interior_main_staircase",
+        "interior_2F_landing_gallery"
+      ],
+      "shows_features": [
+        "Full-width frontal view of Glenwood's main staircase (~1.35 m clear flight width seating 7 members abreast) rising to the 2nd-floor horizontal landing guardrail with white vertical balusters, dark top rail, and light stairwell walls"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F Entrance Stair Hall looking up main stair flight",
+        "lat": 40.42942,
+        "lon": -86.91699,
+        "campus_xy_m": [
+          -279.5,
+          224.2
+        ],
+        "heading_deg": 2.0,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 3.5
+      },
+      "limitations": "Black-and-white yearbook halftone; lower treads covered by seated house members."
+    },
+    {
+      "id": "GLEN-DEBRIS-92-KITCH-DIN",
+      "provider": "Purdue University Libraries e-Archives (1992 Purdue Debris Yearbook, pp. 244 & 247)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/54393",
+      "related_url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/54396",
+      "author": "Purdue Debris Yearbook (Michell Barnett photos)",
+      "license": "Public university archival educational reference",
+      "capture_date": "1991-1992",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/debris_1992_p244_p247_dining_study_and_kitchen.jpg",
+      "sha256": "45df8f1fa3be75198c52b5a9e83de8434fa40330fbc0c6b9da7642866b57c3c9",
+      "resolution_px": [
+        1576,
+        575
+      ],
+      "shows_faces": [
+        "interior_1F_dining_study_room",
+        "interior_1F_commercial_kitchen"
+      ],
+      "shows_features": [
+        "p. 244 ('The diningrooms in the co-ops were often utilized as study rooms'): stained-wood communal dining/study table and wood cabinetry/prep counter inside Glenwood",
+        "p. 247 ('Finishing up the clean-up detail, this member of Glenwood Cooperative House...'): commercial stainless-steel dishwashing counter, deep sink, overhead pre-rinse sprayer, dish racks, and interior pass-through window"
+      ],
+      "viewpoint": {
+        "station": "Interior 1F Dining Room & NW Commercial Kitchen",
+        "lat": 40.42945,
+        "lon": -86.91712,
+        "campus_xy_m": [
+          -290.0,
+          227.5
+        ],
+        "heading_deg": null,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 2.5
+      },
+      "limitations": "1992 B&W halftone scans; documents cooperative dining/study and commercial kitchen equipment."
+    },
+    {
+      "id": "GLEN-DEBRIS-98-03-ROOMS",
+      "provider": "Purdue University Libraries e-Archives (1998 Purdue Debris p. 261 & 2003 Purdue Debris p. 180)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/61808",
+      "related_url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/65232",
+      "author": "Purdue Debris Yearbook",
+      "license": "Public university archival educational reference",
+      "capture_date": "1997-1998 & 2002-2003",
+      "retrieval_date": "2026-12-09",
+      "local_path": "audit/massing_house_301841249_f827941/second_pass/sources/debris_1998_p261_2003_p180_parlor_stair_basement.jpg",
+      "sha256": "16f47cda07afed1ea1c5dd77cd3e56ab542cb834840b698140fbbe9da3f660ed",
+      "resolution_px": [
+        1564,
+        752
+      ],
+      "shows_faces": [
+        "interior_1F_living_room_east_wall",
+        "interior_main_staircase",
+        "interior_2F_study_room",
+        "interior_basement_tv_lounge"
+      ],
+      "shows_features": [
+        "1998 p. 261: East Living Room fireplace showing classical fluted white wood mantel pilasters, painted brick surround, and multi-lite white French door on right (confirming architectural permanence with 2018 GLEN-WEEBLY-INT1)",
+        "2003 p. 180: Main staircase balustrade, 2F member study-desk room, and basement TV lounge documentation ('gathering around the TV in the basement to watch their favorite soap Operas'; required study tables & 7:00 p.m.-10:30 a.m. Sun-Thu quiet hours)"
+      ],
+      "viewpoint": {
+        "station": "Composite archival interior verification sheet",
+        "lat": 40.42944,
+        "lon": -86.91705,
+        "campus_xy_m": [
+          -284.0,
+          226.0
+        ],
+        "heading_deg": null,
+        "camera_height_m_est": 1.5,
+        "distance_to_wall_m": 3.0
+      },
+      "limitations": "B&W yearbook halftones; pair with color GLEN-WEEBLY-INT1..INT4 for post-2018 paint palette."
+    },
+    {
+      "id": "GLEN-DEBRIS-87-96-TEXT",
+      "provider": "Purdue University Libraries e-Archives (1987 Purdue Debris p. 200 id/56302 & 1996 Purdue Debris p. 148 id/60811)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/56302",
+      "related_url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/60811",
+      "author": "Purdue Debris Yearbook (Heather Byus, 1987; Jenny Lothamer, 1996)",
+      "license": "Public university archival educational reference",
+      "capture_date": "1986-1987 & 1995-1996",
+      "retrieval_date": "2026-12-09",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301841249_f827941/refs/debris_hires/debris_1987_56302_1600.jpg",
+      "shows_faces": [
+        "interior_1F_sitting_room_sunroom",
+        "interior_3F_cold_air_dorm"
+      ],
+      "shows_features": [
+        "1987 p. 200: Documents that 503 University St was purchased in 1969 from a prior Greek chapter ('whose crest is still inlaid in the tile of the sitting room floor')",
+        "1996 p. 148: Documents pledge renovation of 'Glenwood's sitting room' (painting & curtains) and explicitly confirms the 3rd-floor attic functions as a 'cold air dorm' ('The walkout makes sure everyone stays warm in the cold air dorm')"
+      ],
+      "viewpoint": null,
+      "limitations": "Textual room-use & material evidence from digitized yearbook pages."
+    },
+    {
+      "id": "GLEN-TIPP-PARCEL",
+      "provider": "Tippecanoe County GIS Public ArcGIS REST (Parcels2/MapServer/10 & Assessor2/MapServer/100)",
+      "url": "https://maps.tippecanoe.in.gov/server/rest/services/Parcels2/MapServer/10/query?geometry=-86.91707,40.42944&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "author": "Tippecanoe County Assessor / GIS",
+      "license": "Public government property record",
+      "capture_date": "2026",
+      "retrieval_date": "2026-12-09",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_house_301841249_f827941/refs/tipp_Parcels2_10_Parcels.json",
+      "shows_faces": [
+        "parcel_ownership"
+      ],
+      "shows_features": [
+        "Confirms private cooperative ownership: deeded owner 'GLENWOOD COOPERATIVE ASSOCIATION INC', Address '503 N UNIVERSITY ST', Parcel '79-07-19-127-060.000-026' (PIN 164018000773, Assessor Record 709316110, Property Class 699 Exempt Other, Legal 'UNIV PK 3RD ADDN LOT 32 & S 1/2 LOT 31'), explaining why Purdue Facilities does not host public floor plans or BEP evacuation diagrams"
+      ],
+      "viewpoint": null,
+      "limitations": "Tax-exempt property class 699 omits commercial CAMA bedroom/sqft breakdown in public REST layer."
     }
   ]
 }
