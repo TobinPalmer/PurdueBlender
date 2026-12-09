@@ -1,0 +1,222 @@
+[
+  {
+    "file": "sv_01_wide.jpg",
+    "panoid": "WZRE_sK1Ay6wpi27FgK-kQ",
+    "date": "2019-08",
+    "cam_lat": 40.43437722772663,
+    "cam_lon": -86.92561965620587,
+    "yaw": 351.9,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 77.2
+  },
+  {
+    "file": "sv_01_zoom.jpg",
+    "panoid": "WZRE_sK1Ay6wpi27FgK-kQ",
+    "date": "2019-08",
+    "cam_lat": 40.43437722772663,
+    "cam_lon": -86.92561965620587,
+    "yaw": 351.9,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 77.2
+  },
+  {
+    "file": "sv_02_wide.jpg",
+    "panoid": "PdT9zrUxH5TxJAINWDg4ug",
+    "date": "2019-08",
+    "cam_lat": 40.43457921882215,
+    "cam_lon": -86.92537350176733,
+    "yaw": 329.6,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 62.7
+  },
+  {
+    "file": "sv_02_zoom.jpg",
+    "panoid": "PdT9zrUxH5TxJAINWDg4ug",
+    "date": "2019-08",
+    "cam_lat": 40.43457921882215,
+    "cam_lon": -86.92537350176733,
+    "yaw": 329.6,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 62.7
+  },
+  {
+    "file": "sv_03_wide.jpg",
+    "panoid": "GcIzc-_fRRnEW74jxmQsQA",
+    "date": "2019-08",
+    "cam_lat": 40.43473375766789,
+    "cam_lon": -86.9252444612988,
+    "yaw": 310.9,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 56.4
+  },
+  {
+    "file": "sv_03_zoom.jpg",
+    "panoid": "GcIzc-_fRRnEW74jxmQsQA",
+    "date": "2019-08",
+    "cam_lat": 40.43473375766789,
+    "cam_lon": -86.9252444612988,
+    "yaw": 310.9,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 56.4
+  },
+  {
+    "file": "sv_04_wide.jpg",
+    "panoid": "tUkf59k-bPJaL1VO2wzWsA",
+    "date": "2019-08",
+    "cam_lat": 40.43481492015255,
+    "cam_lon": -86.92518911445175,
+    "yaw": 300.5,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 54.9
+  },
+  {
+    "file": "sv_04_zoom.jpg",
+    "panoid": "tUkf59k-bPJaL1VO2wzWsA",
+    "date": "2019-08",
+    "cam_lat": 40.43481492015255,
+    "cam_lon": -86.92518911445175,
+    "yaw": 300.5,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 54.9
+  },
+  {
+    "file": "sv_05_wide.jpg",
+    "panoid": "PZbKE-L_cvfsY5JptoXyXw",
+    "date": "2019-08",
+    "cam_lat": 40.43498073750147,
+    "cam_lon": -86.92508713542634,
+    "yaw": 279.6,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 56.8
+  },
+  {
+    "file": "sv_05_zoom.jpg",
+    "panoid": "PZbKE-L_cvfsY5JptoXyXw",
+    "date": "2019-08",
+    "cam_lat": 40.43498073750147,
+    "cam_lon": -86.92508713542634,
+    "yaw": 279.6,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 56.8
+  },
+  {
+    "file": "sv_06_wide.jpg",
+    "panoid": "Pfs5-HKw8MjwHX9qsWUQhw",
+    "date": "2019-08",
+    "cam_lat": 40.43506278967443,
+    "cam_lon": -86.92503606938655,
+    "yaw": 270.3,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 60.3
+  },
+  {
+    "file": "sv_06_zoom.jpg",
+    "panoid": "Pfs5-HKw8MjwHX9qsWUQhw",
+    "date": "2019-08",
+    "cam_lat": 40.43506278967443,
+    "cam_lon": -86.92503606938655,
+    "yaw": 270.3,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 60.3
+  },
+  {
+    "file": "sv_07_wide.jpg",
+    "panoid": "qK5GazOp8mPYAs3RBOi4kA",
+    "date": "2019-08",
+    "cam_lat": 40.435222958528485,
+    "cam_lon": -86.92492904457684,
+    "yaw": 255.8,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 71.6
+  },
+  {
+    "file": "sv_07_zoom.jpg",
+    "panoid": "qK5GazOp8mPYAs3RBOi4kA",
+    "date": "2019-08",
+    "cam_lat": 40.435222958528485,
+    "cam_lon": -86.92492904457684,
+    "yaw": 255.8,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 71.6
+  },
+  {
+    "file": "sv_08_wide.jpg",
+    "panoid": "-ajSYiIY3zITZylW1dLZVw",
+    "date": "2019-08",
+    "cam_lat": 40.43532127824764,
+    "cam_lon": -86.92491451976294,
+    "yaw": 248.0,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 76.2
+  },
+  {
+    "file": "sv_08_zoom.jpg",
+    "panoid": "-ajSYiIY3zITZylW1dLZVw",
+    "date": "2019-08",
+    "cam_lat": 40.43532127824764,
+    "cam_lon": -86.92491451976294,
+    "yaw": 248.0,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 76.2
+  },
+  {
+    "file": "sv_09_wide.jpg",
+    "panoid": "recFOBZiuq-DOlMzljHXsg",
+    "date": "2019-08",
+    "cam_lat": 40.43541260494651,
+    "cam_lon": -86.92485886675126,
+    "yaw": 242.8,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 84.7
+  },
+  {
+    "file": "sv_09_zoom.jpg",
+    "panoid": "recFOBZiuq-DOlMzljHXsg",
+    "date": "2019-08",
+    "cam_lat": 40.43541260494651,
+    "cam_lon": -86.92485886675126,
+    "yaw": 242.8,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 84.7
+  },
+  {
+    "file": "sv_10_wide.jpg",
+    "panoid": "VHPCfKjkBjHgA41H83PyyA",
+    "date": "2019-08",
+    "cam_lat": 40.43416398877497,
+    "cam_lon": -86.92601281269205,
+    "yaw": 12.6,
+    "pitch": -4,
+    "fov": 80,
+    "dist_m": 102.7
+  },
+  {
+    "file": "sv_10_zoom.jpg",
+    "panoid": "VHPCfKjkBjHgA41H83PyyA",
+    "date": "2019-08",
+    "cam_lat": 40.43416398877497,
+    "cam_lon": -86.92601281269205,
+    "yaw": 12.6,
+    "pitch": -6,
+    "fov": 46,
+    "dist_m": 102.7
+  }
+]
