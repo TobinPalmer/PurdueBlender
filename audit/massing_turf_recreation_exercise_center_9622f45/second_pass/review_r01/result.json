@@ -1,0 +1,287 @@
+{
+  "building_id": "massing_turf_recreation_exercise_center_9622f45",
+  "building_name": "Turf Recreation Exercise Center / TREC (1252 Third St., R167)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend",
+  "asset_sha256": "d9d4fade3af4fc37f2964df36f75d0c8f43879ddb7c52db0eed53843a5f2fea6",
+  "reviewer": "verifier-2 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T09:16:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.35,
+  "exterior_score": 10.0,
+  "interior_score": 8.35,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "Carbon-copy 360-degree exterior opening match verified across ext_01..12 against sv_01..11 and sv_ne_* photos: 2-story NE glazed corner lobby curtain wall (3 East bays, 2 North bays) with brushed-silver aluminum mullions and single-sheet Backfacing glazing revealing interior lobby/stair/turf depth; continuous East & West high clerestory glazing ribbons (Z=7.35..8.95); exact GIS-verified North 2x2 Control Office punched window, recessed brick hi-lo stainless drinking fountain alcove w/ red FDC, deeply recessed brick exterior restroom vestibule w/ soffit light & maroon doors, 3 slatted horizontal North gable HVAC louver banks, vertical East/West wall louvers, maroon service/exit doors, and West white sectional roll-up garage door; 0/7 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Uncanny 1:1 architectural match to Moody Nolan & BSA LifeStructures' 2011 TREC facility: cantilevered silver ACM NE corner canopy w/ recessed soffit downlights, brushed-silver ADA push-button bollard, crisp TREC bronze pier plaque, 8-bay white square exterior downspouts w/ dark boots, West NW gas meter + standpipe + pad-mounted transformer + yellow pipe bollards (ext_10 vs sv_06), East benches & U-loop bike racks, and 5 lush organic multi-frond shrubs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact Purdue GIS OBJECTID 312 footprint (43.06 x 73.76 m, YAW = -1.44609 deg) and 2018 3DEP LiDAR symmetric 3:12 standing-seam gable roof (Z_RIDGE = 14.48 m <= 14.51 m) with transverse E-W standing-seam ribs matching esri_z19_trec_aerial.jpg cleanly in ext_11 and ext_12."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Variegated dark red-brown Purdue running-bond brick with projecting vertical soldier-course cap, pale warm-cream vertical standing-rib upper metal panels, silver ACM canopy, light-gray standing-seam roof, crushed gravel splash strips, and lush organic shrubs."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight exterior seams, clean uncropped framing, and crisp horizon across all 12 fresh post-save exterior renders (ext_01..12); exact 0/0 strict 2D-clipped SAT overlaps across 10,540 audited faces."
+    }
+  },
+  "interior": {
+    "score": 8.35,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.55,
+        "deductions": [
+          {
+            "amount": 0.25,
+            "reason": "INT-R1-1: In int_07_lobby_stair_and_turf.png (left side behind open stair), the Control Office partition wall has an awkward stepped unframed wall cutout with a partial protruding knee-wall stub; in int_04 and int_05, the North turf-wall doorways to NW Equipment Storage and Locker/Restroom are raw unframed rectangular cutouts."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-2: In int_11_nw_equipment_mech.png (right side), the yellow and red vertical safety riser pipes stop floating ~10 cm above the floor slab instead of anchoring cleanly into the floor/housekeeping pad."
+          }
+        ],
+        "notes": "Clear-span tapered haunched steel portal frames, Z-purlins, X-bracing, HVAC ducts, insulated roof liner, and zero raw exterior brick indoors are super cleanly engineered."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.7,
+        "deductions": [
+          {
+            "amount": 0.3,
+            "reason": "INT-R1-1: In int_08_control_office.png, lines 1, 2, 4, and 8 of the framed PURDUE RECWELL / TREC TURF FIELD POLICIES wall sign clip against/past the right black frame border ('...AT CHECK-I', '...MOLDED CLEATS O', '...SUGARY DR', '...HAVE PRIORI')."
+          }
+        ],
+        "notes": "60x40 yd lined synthetic turf pitch (matching purduesports_trec_interior_01..03.jpg), NE glazed lobby/check-in, Control Office aligned to North 2x2 window, Purdue Black & Gold locker room, 4-sink ADA restroom, NW storage/mech, and L2 mezzanine gallery match RecWell program closely."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.25,
+        "deductions": [
+          {
+            "amount": 0.4,
+            "reason": "INT-R1-2: In int_11_nw_equipment_mech.png, the 'detailed galvanized AHU' is a flat grey stepped slab with a single blank black rectangle on front (no access door seams, handles, louver grille, gauge, or duct flanges), and shelving holds low-poly lone faceted balls, blank dark-grey cubes, and inverted-T orange cone stubs."
+          },
+          {
+            "amount": 0.2,
+            "reason": "INT-R1-3: In int_08_control_office.png, the desk chair is a sharp 90-deg flat-plank box chair and the left brown credenza is a featureless solid slab with two plain rectangular blocks on top."
+          },
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-3: In int_12_l2_mezzanine_gallery.png, barstools are flat discs on thin vertical sticks without footrest rings or backrests, and the large tiled mezzanine foreground feels sparse."
+          }
+        ],
+        "notes": "Turf hall (int_01..05), Lobby stair/check-in (int_06), Locker Room (int_09), and 4-sink ADA Restroom (int_10) are already near-10/10 showcases!"
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.85,
+        "deductions": [
+          {
+            "amount": 0.15,
+            "reason": "INT-R1-3: In int_12_l2_mezzanine_gallery.png (upper right behind the banner), the half-height West mechanical wall exposes a dark unlit void under the upper roof purlins."
+          }
+        ],
+        "notes": "27/27 invisible native Cycles AREA lights (0 bad_visible_lights), 7/7 packed RGBA textures, crystal-clear inward clerestory & lobby glazing."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "major",
+        "views": [
+          "int_08_control_office.png",
+          "int_07_lobby_stair_and_turf.png",
+          "int_04_turf_north_glass_wall.png",
+          "int_05_turf_sideline_bleachers.png"
+        ],
+        "summary": "Un-clip TREC Turf Field Policies sign text, clean up stepped unframed Control Office partition cutout, and frame North turf-wall doorways.",
+        "details": "1) In trec_rules_sign.png (int_08), shrink font size/increase right margin so zero text clips off the right border ('AT CHECK-IN', 'MOLDED CLEATS ON TURF', 'SUGARY DRINKS', 'HAVE PRIORITY'). 2) In int_07_lobby_stair_and_turf.png (left side behind the open stair), replace the awkward stepped unframed wall cutout and protruding partial knee-wall stub with a clean framed glazed Control Office window (aluminum sill/frame + glass) and framed doorway. 3) In int_04 and int_05, add crisp steel/aluminum door frames (and ajar/recessed service doors) to the North turf-wall openings into NW Equipment Storage and Locker/Restroom."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "major",
+        "views": [
+          "int_11_nw_equipment_mech.png"
+        ],
+        "summary": "Ground floating yellow/red safety riser pipes, detail the galvanized AHU, and upgrade shelving sports equipment in NW Storage/Mech.",
+        "details": "In int_11_nw_equipment_mech.png: 1) Extend the yellow and red vertical safety riser pipes cleanly down into the floor/housekeeping pad with floor escutcheon flanges (currently floating ~10 cm off the floor) and connect them cleanly into the AHU/wall manifold. 2) Detail the galvanized AHU with recessed access-panel seams, latch handles, intake louver slats, pressure dial gauge, electrical disconnect box, and top supply duct collar. 3) Upgrade the shelving props from lone faceted balls, blank cubes, and T-stubs to realistic clustered soccer/volleyball bins, lidded labeled storage totes, tapered traffic cones, and stacked agility gear."
+      },
+      {
+        "id": "INT-R1-3",
+        "severity": "moderate",
+        "views": [
+          "int_08_control_office.png",
+          "int_12_l2_mezzanine_gallery.png"
+        ],
+        "summary": "Upgrade Control Office chair & credenza and polish L2 Mezzanine barstools, seating, and upper West mechanical wall closure.",
+        "details": "1) In int_08_control_office.png, replace the 90-deg flat-plank box office chair with a smooth curved ergonomic task chair, and articulate the left credenza with cabinet doors/drawers, chrome pulls, toe-kick, and realistic office binders/phone/lamp. 2) In int_12_l2_mezzanine_gallery.png, upgrade the high-top barstools with chrome footrest rings and curved low backrests, add a sleek spectator lounge bench or high-top bistro group to balance the wide tiled gallery, and extend or cleanly cap/enclose the West mechanical wall behind the banner so no dark unlit roof cavern sits above it."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_turf_recreation_exercise_center_9622f45/README.md",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_01.jpg",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_02.jpg",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/plan_l1_cutaway.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/plan_l2_cutaway.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_01_turf_hero_from_ne.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_02_turf_mezz_overlook.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_03_turf_south_scoreboard.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_04_turf_north_glass_wall.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_05_turf_sideline_bleachers.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_06_lobby_checkin_desk.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_07_lobby_stair_and_turf.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_08_control_office.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_09_locker_room_suite.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_10_restroom_vanity_stalls.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_11_nw_equipment_mech.png",
+      "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_12_l2_mezzanine_gallery.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/esri_z19_trec_aerial.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_01_ne_corner_entry.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_04_north_gable_full.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/sv_06_west_wall_nw.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_01.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/sources/purduesports_trec_interior_02.jpg",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_turf_recreation_exercise_center_9622f45/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_01_ne_entry_hero.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_02_ne_canopy_close.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_03_north_gable_elev.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_04_north_niches_close.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_05_east_elevation.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_06_se_oblique.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_07_south_gable_elev.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_08_sw_oblique.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_09_west_elevation.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_10_nw_service_close.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_11_aerial_ne.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_exterior/ext_12_roof_ortho.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/plan_l1_cutaway.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/plan_l2_cutaway.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_01_turf_hero_from_ne.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_02_turf_mezz_overlook.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_03_turf_south_scoreboard.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_04_turf_north_glass_wall.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_05_turf_sideline_bleachers.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_06_lobby_checkin_desk.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_07_lobby_stair_and_turf.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_08_control_office.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_09_locker_room_suite.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_10_restroom_vanity_stalls.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_11_nw_equipment_mech.png",
+    "audit/massing_turf_recreation_exercise_center_9622f45/second_pass/r01/renders_interior/int_12_l2_mezzanine_gallery.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "views": [
+        "int_08_control_office.png",
+        "int_07_lobby_stair_and_turf.png",
+        "int_04_turf_north_glass_wall.png",
+        "int_05_turf_sideline_bleachers.png"
+      ],
+      "summary": "Un-clip TREC Turf Field Policies sign text, clean up stepped unframed Control Office partition cutout, and frame North turf-wall doorways.",
+      "details": "See interior.findings INT-R1-1."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "major",
+      "views": [
+        "int_11_nw_equipment_mech.png"
+      ],
+      "summary": "Ground floating yellow/red safety riser pipes, detail the galvanized AHU, and upgrade shelving sports equipment in NW Storage/Mech.",
+      "details": "See interior.findings INT-R1-2."
+    },
+    {
+      "id": "INT-R1-3",
+      "severity": "moderate",
+      "views": [
+        "int_08_control_office.png",
+        "int_12_l2_mezzanine_gallery.png"
+      ],
+      "summary": "Upgrade Control Office chair & credenza and polish L2 Mezzanine barstools, seating, and upper West mechanical wall closure.",
+      "details": "See interior.findings INT-R1-3."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: North support core interior rooms (Control Office, Locker Room, ADA Restroom, NW Equipment/Mech) without public interior photos are plausible RecWell reconstructions aligned to exact GIS OBJECTID 312 openings and exterior niches."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_turf_recreation_exercise_center_9622f45.blend independently verified as d9d4fade3af4fc37f2964df36f75d0c8f43879ddb7c52db0eed53843a5f2fea6 (868,818 bytes), matching r01/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "27 primary visual sources verified (18 Street View panoramas, 3 Purdue Athletics interior turf photos, Esri z19 aerial + GIS OBJECTID 312 overlay, 2018 3DEP LiDAR profile)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior earns 10.0/10.0 on first pass; 3 interior-only finding groups (INT-R1-1..3 in int_04, int_05, int_07, int_08, int_11, int_12) remain for r02."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json matches exact saved SHA (49 objects, 22 meshes, 21,372 verts / 14,644 faces, 0/0 strict 6.0 mm SAT overlaps across 10,540 faces, 0/7 blocked glazing), AND 26/26 PNG renders strictly post-date .blend mtime (dt = +155s to +2317s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms exact manifest Scene Building_massing_turf_recreation_exercise_center_9622f45, Collection Asset_massing_turf_recreation_exercise_center_9622f45, 0 leaked objects, 0 cameras, 0 fonts, 0/27 bad visible lights."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms 7/7 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms identity world bounds [-924.2326, 83.8084, 0.0] to [-871.7678, 163.1836, 14.48] aligned to Purdue GIS OBJECTID 312 and 2018 3DEP LiDAR ridge envelope (<= 14.51 m)."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
