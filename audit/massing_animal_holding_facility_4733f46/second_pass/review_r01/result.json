@@ -1,0 +1,228 @@
+{
+  "building_id": "massing_animal_holding_facility_4733f46",
+  "building_name": "Animal Holding Facility (AHF, 410 S. University St., R161)",
+  "revision": "r01",
+  "asset_path": "modular/buildings/massing_animal_holding_facility_4733f46.blend",
+  "asset_sha256": "ea15ec1b9807f98355ae8ed9b82f43abcab884901e7c12b3ae29f553694f1820",
+  "reviewer": "verifier-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T06:09:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 8.85,
+  "exterior_score": 10.0,
+  "interior_score": 8.85,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All 81 exterior openings crisp across ext_01..11 with 0/81 blocked glazing: dark-bronze West entry storefront showing interior corridor & AHF 1090 bookcases cleanly (ext_09), sectional steel overhead loading dock door w/ 4 glazed lites & yellow safety frame (ext_10), clerestory windows, recessed dark-bronze HEPA louver banks, and paddock access doors."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "Carbon-copy match to Esri aerial imagery (esri_aerial_ahf_detail.jpg, esri_aerial_ahf_roof_zoom.jpg): North Phase III silver standing-seam metal roof w/ 36 physical ribs, central exhaust manifold/stacks & hatch; South Phase I/II dark charcoal EPDM roof w/ SW AHU penthouse & stacks; 3 fenced East canine exercise paddocks; recessed West service courtyard w/ loading dock & yellow guide stripes; West entry vestibule w/ cantilevered canopy, sconces, Purdue AHF plaque, ABSL-2 sign, dome bollards & multi-frond shrubs."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact 16-vertex Purdue GIS FID 266 stepped L-wing footprint anchored in identity campus world space (WorldX [-68.097, -21.876], WorldY [-1032.297, -953.838], WorldZ [-0.24, 7.495]) and exact roof plane proportions verified top-down in ext_11_roof_ortho.png."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Crisp running-bond russet brick, limestone plinth & belt course, standing-seam silver metal roof, weathered charcoal EPDM, organic multi-frond evergreen planter shrubs in dark mulch, and expansion-jointed concrete walks."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "All 4 elevations (ext_05..08) cleanly uncropped with generous framing, 0/0 SAT overlaps, 100% consistent across all 11 fresh post-save exterior views."
+    }
+  },
+  "interior": {
+    "score": 8.85,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 2.5,
+        "deductions": [
+          "-0.25: Unsealed 1.50 m wide pitch-black plenum hole in upper-left wall of Cage-Wash/Autoclave (int_11, u=2.30..3.80, v=-18.00, z=3.68..z_hb between louver hood and drop-wall), plus ceiling linear LED troffer clipping straight through the vertical galvanized steam exhaust pipe (hu=4.50, v=-20.20).",
+          "-0.20: Two large LOWER South intake louvers (z=1.0..3.1) in the HVAC/HEPA Plant (int_13) lack interior galvanized plenum backing hoods, leaving two stark pitch-black rectangular holes behind the stainless BIBO HEPA cabinets on the left wall.",
+          "-0.05: Subtle dark hairline seam at the top-left wall panel junction in Office 1090A (int_02)."
+        ],
+        "notes": "Slotted stainless floor trench drains, high-bay open-web roof bar-joists, and clean room-to-room slab continuity across all 8 programmatic zones are otherwise strong."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 2.8,
+        "deductions": [
+          "-0.10: Unused empty tiled alcove behind the left ADA stall divider in int_06_ada_restroom.png and a very sparse mid-right room (south of Vet Exam Suite) visible in plan_01_full_floor.png.",
+          "-0.10: Bright coral-red chemical drum top cropped awkwardly across the bottom center foreground of int_11_cage_wash_autoclave.png, and an abrupt yellow floor clearance stripe ending mid-floor in int_13_hvac_hepa_plant.png."
+        ],
+        "notes": "Comprehensive single-floor AHF-EVPR + AHF-VCS veterinary program verified against OEP BEPs (72 canine runs across Suites A & B, CMU Shelter Locker Rooms 2 & 3, AHF 1090 offices, clinical exam/surgery suite, large-animal pens, cage-wash/autoclave, receiving dock, HVAC/HEPA plant) with crisp left-to-right signage throughout."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 1.8,
+        "deductions": [
+          "-0.10: Plain blank red waste bin in back-left of Locker Room (int_05) lacks a biohazard decal and foot pedal; left tunnel cage washer in int_11 has 3 flat unframed dark-gray inspection rectangles without door frames/latches/gauges.",
+          "-0.10: Wall washdown hose reels in Kennel Suite B (int_08) and Large-Animal Wing (int_10) read small and low-contrast from the aisle view."
+        ],
+        "notes": "Standout signature detailing in Vet Exam Suite (int_09: live ECG monitor, canine thorax X-ray viewer, dual surgical lights, hydraulic tables, articulated blue casework), Receiving Dock (int_12: 245.5 KG digital scale, pallet jack, stocked orange racking), STERIS bulk autoclave w/ 6-spoke handwheel & bezeled steam dial gauges (int_11), and 72 canine kennel runs (int_07, int_08)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 1.75,
+        "deductions": [
+          "-0.25: Pitch-black unbacked louver/plenum voids in int_11 and int_13 and glowing white LED troffer dots intersecting straight through the cylindrical steam exhaust stack in int_11."
+        ],
+        "notes": "54/54 native invisible Cycles lights (0 bad visible lights), 16/16 packed RGBA textures (0 unpacked), balanced AgX clinical lighting, and clear inward glazing across all offices, suites, and vestibule."
+      }
+    },
+    "findings": [
+      {
+        "id": "INT-R1-1",
+        "severity": "major",
+        "scope": "interior",
+        "title": "Unsealed pitch-black plenum/louver voids & LED-vs-pipe clip in Cage-Wash (int_11) and HVAC Plant (int_13)",
+        "details": "(a) In int_11_cage_wash_autoclave.png, close the 1.50 m wide pitch-black gap along v=-18.00, u=2.30..3.80, z=3.68..z_hb between the louver hood and East Connector drop-wall; shift the ceiling linear LED troffer clear of the vertical galvanized steam exhaust cylinder at (hu=4.50, v=-20.20) so white light does not clip through the duct wall; and adjust camera framing or drum position so the bright coral-red chemical drum top is not cropped across the bottom edge of int_11; (b) in int_13_hvac_hepa_plant.png, add interior galvanized plenum damper hoods/backing behind the two large LOWER South intake louvers (z=1.0..3.1 behind the stainless BIBO HEPA cabinets) to eliminate both pitch-black rectangular holes on the left wall, and complete/box the yellow floor safety clearance zone around the NEMA panels cleanly; (c) tighten the subtle top-left wall-panel hairline seam in int_02_office_1090a.png."
+      },
+      {
+        "id": "INT-R1-2",
+        "severity": "moderate",
+        "scope": "interior",
+        "title": "Minor interior prop & room polish (int_05, int_06, int_08/10, int_11, plan_01)",
+        "details": "(a) In int_05_locker_shelter.png, add a crisp BIOHAZARD decal and foot pedal/stepped lip to the blank red waste bin in the back-left corner; (b) in int_06_ada_restroom.png, populate or enclose the empty tiled back-left alcove behind the ADA stall divider (e.g., a second toilet stall or tiled decon shower with chrome fixtures/curtain) so the divider doesn't end mid-room over empty floor; (c) in int_11_cage_wash_autoclave.png, add stainless window frames, latch handles, and temp/pressure gauges to the left tunnel cage washer; (d) give wall washdown hose reels in int_08 and int_10 slightly higher-contrast coiled blue hose loops + spray nozzles readable down the aisle; (e) furnish the mostly empty mid-right room south of the Vet Exam Suite in plan_01_full_floor.png with prep/pharmacy shelving and worktables."
+      }
+    ],
+    "evidence": [
+      "research/second_pass/buildings/massing_animal_holding_facility_4733f46/README.md",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_01_vestibule_reception.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_02_office_1090a.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_03_office_1090b_wb.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_04_corridor_north.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_05_locker_shelter.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_06_ada_restroom.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_07_kennel_suite_a.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_08_kennel_suite_b.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_09_vet_exam_suite.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_10_large_animal_wing.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_11_cage_wash_autoclave.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_12_receiving_dock.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_13_hvac_hepa_plant.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/plan_01_full_floor.png",
+      "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/plan_02_south_detail.png"
+    ],
+    "accepted": false
+  },
+  "evidence": [
+    "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_detail.jpg",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/sources/esri_aerial_ahf_roof_zoom.jpg",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/fresh_open_check.json",
+    "research/second_pass/buildings/massing_animal_holding_facility_4733f46/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_01_sw_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_02_nw_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_03_ne_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_04_se_hero.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_05_west_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_06_east_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_07_north_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_08_south_elev.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_09_west_entry_close.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_10_courtyard_dock_close.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/ext_11_roof_ortho.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_01_vestibule_reception.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_02_office_1090a.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_03_office_1090b_wb.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_04_corridor_north.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_05_locker_shelter.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_06_ada_restroom.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_07_kennel_suite_a.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_08_kennel_suite_b.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_09_vet_exam_suite.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_10_large_animal_wing.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_11_cage_wash_autoclave.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_12_receiving_dock.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/int_13_hvac_hepa_plant.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/plan_01_full_floor.png",
+    "audit/massing_animal_holding_facility_4733f46/second_pass/r01/renders/plan_02_south_detail.png"
+  ],
+  "findings": [
+    {
+      "id": "INT-R1-1",
+      "severity": "major",
+      "scope": "interior",
+      "title": "Unsealed pitch-black plenum/louver voids & LED-vs-pipe clip in Cage-Wash (int_11) and HVAC Plant (int_13)",
+      "details": "(a) In int_11_cage_wash_autoclave.png, close the 1.50 m wide pitch-black gap along v=-18.00, u=2.30..3.80, z=3.68..z_hb between the louver hood and East Connector drop-wall; shift the ceiling linear LED troffer clear of the vertical galvanized steam exhaust cylinder at (hu=4.50, v=-20.20) so white light does not clip through the duct wall; and adjust camera framing or drum position so the bright coral-red chemical drum top is not cropped across the bottom edge of int_11; (b) in int_13_hvac_hepa_plant.png, add interior galvanized plenum damper hoods/backing behind the two large LOWER South intake louvers (z=1.0..3.1 behind the stainless BIBO HEPA cabinets) to eliminate both pitch-black rectangular holes on the left wall, and complete/box the yellow floor safety clearance zone around the NEMA panels cleanly; (c) tighten the subtle top-left wall-panel hairline seam in int_02_office_1090a.png."
+    },
+    {
+      "id": "INT-R1-2",
+      "severity": "moderate",
+      "scope": "interior",
+      "title": "Minor interior prop & room polish (int_05, int_06, int_08/10, int_11, plan_01)",
+      "details": "(a) In int_05_locker_shelter.png, add a crisp BIOHAZARD decal and foot pedal/stepped lip to the blank red waste bin in the back-left corner; (b) in int_06_ada_restroom.png, populate or enclose the empty tiled back-left alcove behind the ADA stall divider (e.g., a second toilet stall or tiled decon shower with chrome fixtures/curtain) so the divider doesn't end mid-room over empty floor; (c) in int_11_cage_wash_autoclave.png, add stainless window frames, latch handles, and temp/pressure gauges to the left tunnel cage washer; (d) give wall washdown hose reels in int_08 and int_10 slightly higher-contrast coiled blue hose loops + spray nozzles readable down the aisle; (e) furnish the mostly empty mid-right room south of the Vet Exam Suite in plan_01_full_floor.png with prep/pharmacy shelving and worktables."
+    }
+  ],
+  "uncertainties": [
+    "Non-blocking reconstruction note: No public street-level photos exist inside the restricted veterinary precinct for AHF; exterior multi-phase roofs, SW AHU penthouse, East canine paddocks, and West service courtyard are verified from Esri aerial imagery and Purdue GIS FID 266, while single-floor room zoning is calibrated to Purdue OEP AHF-EVPR & AHF-VCS Building Emergency Plans."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_animal_holding_facility_4733f46.blend independently verified as ea15ec1b9807f98355ae8ed9b82f43abcab884901e7c12b3ae29f553694f1820 (2,348,240 bytes, real .blend), matching r01/fresh_open_check.json."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "Verified against esri_aerial_ahf_detail.jpg, esri_aerial_ahf_roof_zoom.jpg, Purdue GIS FID 266, and Purdue OEP AHF-EVPR & AHF-VCS Building Emergency Plans."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "fail",
+      "evidence": "Exterior earns 10.0/10.0 on first pass, but 2 targeted interior findings (INT-R1-1 unsealed black plenum/louver voids & LED-vs-pipe clip in int_11/int_13; INT-R1-2 minor prop/room polish) remain for r02."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check on exact saved SHA ea15ec1b9807f98355ae8ed9b82f43abcab884901e7c12b3ae29f553694f1820 confirms 79 objects (24 meshes, 54/54 invisible lights, 1 root), 0 strays, 0 cameras, 0 fonts; r01/fresh_open_check.json confirms 0/0 SAT overlaps and 0/81 blocked exterior glazing; 26/26 PNG renders strictly post-date .blend mtime (dt = +45.0s to +853.4s, 0 stale)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms exact manifest Scene Building_massing_animal_holding_facility_4733f46, Collection Asset_massing_animal_holding_facility_4733f46, and AssetRoot with 0 leaked objects."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "Independent fresh-open Blender check confirms 16/16 packed RGBA images, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r01/fresh_open_check.json confirms identity world bounds WorldX [-68.097, -21.876], WorldY [-1032.297, -953.838], WorldZ [-0.24, 7.495] matching Purdue GIS FID 266 with zero regression."
+    }
+  },
+  "failed_gates": [
+    "no_unresolved_material_discrepancy"
+  ],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": false,
+  "overall_accepted": false,
+  "recommended_gallery_renders": {},
+  "valid": true
+}
