@@ -1,0 +1,283 @@
+{
+  "building_id": "tarkington_hall",
+  "building_name": "Newton Booth Tarkington Residence Hall (TARK)",
+  "rank": 130,
+  "mode": "exterior_only",
+  "updated_utc": "2026-12-09",
+  "distinct_viewpoint_count": 11,
+  "viewpoint_policy_note": "Derived zoom crops (such as S04b cropped from S04) are logged under derived_crops of their parent camera position and are NOT counted as independent viewpoints. Walter Scholer's 1956 architectural drawing (S07) is logged as design documentation rather than a real-building photograph. Purdue e-Archives pbuildings:1378 (looking north at Wiley Hall H-3 with Slayter Hill ridge behind and Tarkington's West Wing in far-left background) is recorded under sibling_or_excluded_archive_items so its Wiley foreground is not conflated with Tarkington.",
+  "viewpoints": [
+    {
+      "view_id": "V01",
+      "source_id": "S01",
+      "file": "audit/tarkington_hall/second_pass/sources/src_01_purdue_housing_tarkington_hero.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Residences (housing.purdue.edu)",
+      "capture_date": "circa 2018-2023 (late winter / early spring leaf-off)",
+      "camera_position_campus_xy_m_approx": [-558.5, 422.0],
+      "camera_position_local_xy_m_approx": [33.1, 74.0],
+      "camera_height_m_approx": 1.65,
+      "distance_to_building_m_approx": 42.0,
+      "view_heading_deg_approx": 205.0,
+      "perspective": "ground_eye_level_close_to_medium_from_nne",
+      "faces_visible": [
+        "East Wing North End Wall (inner NW corner pier)",
+        "Central Commons North Facade (Bays 1-6 of 7-bay Loggia + rooftop mechanical screen)",
+        "West Wing East (Courtyard) upper 3F corner"
+      ],
+      "features_resolved": [
+        "True daylight color and masonry scale: warm russet-red running-bond brick, pale warm-buff 2-course Indiana Bedford Limestone ashlar lower-level base + beveled water-table sill + thin floor stringcourse, raised brushed-aluminum '[TA]RKINGTON HALL' sign letters on East Wing NW corner, vibrant coral-vermilion porcelain enamel spandrels (2 per bay) framed by silver-anodized aluminum mullions inside 7-bay recessed limestone Loggia, 3-pane lower-level windows, overhanging roof fascia, and set-back rooftop mechanical screen"
+      ],
+      "visibility_limits": "East Wing North End Wall is cropped ~3.3 m east of inner NW corner (just west of its centered window column); NE Breezeway Link is screened behind the foreground East Wing corner and evergreen tree; Bay 7 (westernmost bay) of the Loggia is past the right frame edge."
+    },
+    {
+      "view_id": "V02",
+      "source_id": "S02",
+      "file": "audit/tarkington_hall/second_pass/sources/src_02_earchives_1380_north_full_elevation.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Libraries e-Archives (pbuildings:1380)",
+      "capture_date": "circa 1958",
+      "camera_position_campus_xy_m_approx": [-594.5, 434.0],
+      "camera_position_local_xy_m_approx": [-2.9, 86.0],
+      "camera_height_m_approx": 1.65,
+      "distance_to_building_m_approx": 52.0,
+      "view_heading_deg_approx": 180.0,
+      "perspective": "ground_eye_level_frontal_from_north",
+      "faces_visible": [
+        "Central Commons North Facade (full width)",
+        "NE Breezeway Link North Facade",
+        "NW Breezeway Link North Facade",
+        "East Wing West (Inner) Elevation (steep oblique)",
+        "West Wing East (Inner) Elevation + Rooftop Penthouse"
+      ],
+      "features_resolved": [
+        "Full bilateral symmetry of the North Courtyard composition: all 7 recessed limestone Loggia bays + 7 lower-level 3-pane windows, symmetric 3-bay full-height glazed lobby entrances on the inner halves of both NE and NW Breezeway Links (adjacent to Central Commons) with smooth limestone outer halves (adjacent to the brick wings) and wide exterior concrete stairs, plus 6 visible 1F bays north of NW Breezeway"
+      ],
+      "visibility_limits": "Monochrome 1958 print (predates post-1958 Central Commons rooftop AC screen and East Wing 'TARKINGTON HALL' sign letters); outer East and West street facades are hidden."
+    },
+    {
+      "view_id": "V03",
+      "source_id": "S03",
+      "file": "audit/tarkington_hall/second_pass/sources/src_03_earchives_1377_nne_oblique_wing_and_loggia.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Libraries e-Archives (pbuildings:1377)",
+      "capture_date": "circa 1958",
+      "camera_position_campus_xy_m_approx": [-560.0, 428.0],
+      "camera_position_local_xy_m_approx": [31.6, 80.0],
+      "camera_height_m_approx": 1.65,
+      "distance_to_building_m_approx": 58.0,
+      "view_heading_deg_approx": 212.0,
+      "perspective": "ground_eye_level_oblique_from_nne",
+      "faces_visible": [
+        "East Wing North End Wall (inner half)",
+        "Central Commons North Facade (Bays 2-7)",
+        "NW Breezeway Link North Facade",
+        "West Wing East (Inner Courtyard) Elevation + Rooftop Penthouse"
+      ],
+      "features_resolved": [
+        "Complete inner-courtyard bay sequence on West Wing: 5 bays between NW Breezeway (Y=+28.34m) and the 0.91 m recessed wall step (Y=+49.55m), 1 bay north of the step before photo border, 1 bay (2F-3F) above NW Breezeway, 3 bays in North Courtyard half, +1.05 m projecting Central Restroom/Core shaft (Y=+8.31..+12.64m) with half-height restroom windows directly under the centered brick Rooftop Penthouse, and 3 bays in South Courtyard half + 1 bay above SW Breezeway"
+      ],
+      "visibility_limits": "Monochrome 1958 print; northernmost 2 bays of West Wing and eastern half of East Wing North End Wall are outside the photo borders; Ground-1F inside the West Courtyard are occluded behind the 1-story Central Commons and NW Breezeway."
+    },
+    {
+      "view_id": "V04",
+      "source_id": "S04",
+      "file": "audit/tarkington_hall/second_pass/sources/src_04_earchives_1381_nw_stadium_jischke_oblique.jpg",
+      "derived_crops": [
+        "audit/tarkington_hall/second_pass/sources/src_04b_earchives_1381_tarkington_crop.jpg"
+      ],
+      "provider": "Purdue University Libraries e-Archives (pbuildings:1381)",
+      "capture_date": "circa 1958",
+      "camera_position_campus_xy_m_approx": [-678.0, 482.0],
+      "camera_position_local_xy_m_approx": [-86.4, 134.0],
+      "camera_height_m_approx": 1.8,
+      "distance_to_building_m_approx": 115.0,
+      "view_heading_deg_approx": 140.0,
+      "perspective": "ground_eye_level_distant_oblique_from_nw",
+      "faces_visible": [
+        "West Wing North End Wall (full)",
+        "West Wing West (N. Martin Jischke Dr) Elevation (north & center segments)",
+        "East Wing North End Wall (full, distant left)",
+        "East Wing West (Inner Courtyard) Elevation (north & center segments)",
+        "Central Commons North Loggia & NE Breezeway Link"
+      ],
+      "features_resolved": [
+        "Proves 1 centered vertical window column across all 4 tiers on BOTH the West Wing North End Wall and East Wing North End Wall",
+        "Resolves West outer facade composition: 2 residential bays north of Stairwell Tower S3W -> projecting full-height limestone-framed 3-bay glazed Stairwell Tower S3W -> 2 residential bays on stepped-out north pavilion shoulder -> 0.91 m step-in to recessed center shaft",
+        "Resolves East Wing inner facade northern 8 bays (3 north of Y=+49.44m step + 5 between step and NE Breezeway)"
+      ],
+      "visibility_limits": "Monochrome 1958 print at ~115 m distance; foreground trees on right partially screen southern third of West Wing."
+    },
+    {
+      "view_id": "V05",
+      "source_id": "S05",
+      "file": "audit/tarkington_hall/second_pass/sources/src_05_earchives_1382_loggia_fins_and_wing_detail.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Libraries e-Archives (pbuildings:1382)",
+      "capture_date": "circa 1958",
+      "camera_position_campus_xy_m_approx": [-616.0, 386.0],
+      "camera_position_local_xy_m_approx": [-24.4, 38.0],
+      "camera_height_m_approx": 1.65,
+      "distance_to_building_m_approx": 18.0,
+      "view_heading_deg_approx": 82.0,
+      "perspective": "ground_eye_level_close_raking_profile",
+      "faces_visible": [
+        "Central Commons Loggia projecting stone box & 8 vertical fins (raking view)",
+        "Residential Wing 4-tier courtyard wall (frontal medium close-up)"
+      ],
+      "features_resolved": [
+        "Exact architectural relief and jointing of Scholer's H-2/H-3 Central Commons Loggia (~0.90 m forward box projection, ~1.15 m total reveal to lounge glass, 7 courses of large-format Indiana limestone ashlar + coping cap, recessed 3-pane lower-level awning windows) and exact 4-pane horizontal awning sash proportions on the 4-tier residential wing"
+      ],
+      "visibility_limits": "Close detail framing; monochrome print."
+    },
+    {
+      "view_id": "V06",
+      "source_id": "S06",
+      "file": "audit/tarkington_hall/second_pass/sources/src_06_earchives_1383_breezeway_entrance_detail.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Libraries e-Archives (pbuildings:1383)",
+      "capture_date": "circa 1958",
+      "camera_position_campus_xy_m_approx": [-572.0, 392.0],
+      "camera_position_local_xy_m_approx": [19.6, 44.0],
+      "camera_height_m_approx": 1.55,
+      "distance_to_building_m_approx": 14.0,
+      "view_heading_deg_approx": 208.0,
+      "perspective": "ground_eye_level_entrance_closeup",
+      "faces_visible": [
+        "Breezeway Main Entrance Portal & Exterior Stairs",
+        "Central Commons 5.94 m Side Return Wall & Loggia Corner"
+      ],
+      "features_resolved": [
+        "Exact entrance detailing: 6 wide concrete steps to 1F terrazzo landing, flanking limestone/concrete planter cheek wall with conical mid-century bollard light, 3-bay full-height silver-aluminum curtain wall (glazed double doors with push bars + side lights + tall transoms, interior stair flight visible inside), and 1 stacked pair of 3-pane upper + lower awning windows on the 5.94 m limestone side return of the Central Commons"
+      ],
+      "visibility_limits": "Close entrance detail framing; monochrome print."
+    },
+    {
+      "view_id": "V07",
+      "source_id": "S08",
+      "file": "audit/tarkington_hall/second_pass/sources/src_08_earchives_puhistphot_218_1965_north_lawn.jpg",
+      "derived_crops": [],
+      "provider": "Purdue University Libraries e-Archives (puhistphot:218)",
+      "capture_date": "1965",
+      "camera_position_campus_xy_m_approx": [-592.0, 405.0],
+      "camera_position_local_xy_m_approx": [-0.4, 57.0],
+      "camera_height_m_approx": 1.65,
+      "distance_to_building_m_approx": 24.0,
+      "view_heading_deg_approx": 195.0,
+      "perspective": "ground_eye_level_medium_from_north",
+      "faces_visible": [
+        "Central Commons North Loggia (Bays 3-7)",
+        "NW Breezeway Link North Facade",
+        "West Wing East (Inner) Elevation + Rooftop Penthouse"
+      ],
+      "features_resolved": [
+        "Dated 1965 confirmation of Tarkington Hall (H-2) North Lawn orientation, 2-spandrel-per-bay Loggia muntin grid, NW Breezeway 3-bay glazed entrance on east half + smooth limestone panel on west half, and centered brick Rooftop Penthouse on West Wing"
+      ],
+      "visibility_limits": "Temporary 1965 Homecoming Churchill statue & banner in foreground partially cross Bay 5 of the Loggia; monochrome print."
+    },
+    {
+      "view_id": "V08",
+      "source_id": "S09",
+      "file": "audit/tarkington_hall/second_pass/sources/src_09_wikimedia_2021_ross_ade_aerial_crop.jpg",
+      "derived_crops": [],
+      "provider": "Wikimedia Commons (File:Ross-Ade_Stadium.jpg, CC BY-SA 4.0)",
+      "capture_date": "2021-06-27",
+      "camera_position_campus_xy_m_approx": [-395.0, 960.0],
+      "camera_position_local_xy_m_approx": [196.6, 612.0],
+      "camera_height_m_approx": 95.0,
+      "distance_to_building_m_approx": 645.0,
+      "view_heading_deg_approx": 198.0,
+      "perspective": "distant_elevated_drone_oblique_from_nne",
+      "faces_visible": [
+        "East Wing, Central Commons & West Wing Flat Roofs",
+        "Upper North/East Parapet Silhouettes"
+      ],
+      "features_resolved": [
+        "True daylight color verification that Tarkington's wing and Central Commons roofs are light-gray/off-white reflective EPDM membrane (not dark charcoal), with visible rooftop mechanical units on Central Commons and dense mature summer tree canopy surrounding the lower facades"
+      ],
+      "visibility_limits": "Long focal distance (~645 m) and summer foliage screen lower walls."
+    },
+    {
+      "view_id": "V09",
+      "source_id": "S10",
+      "file": "audit/tarkington_hall/second_pass/sources/src_10_indianamap_2023_ortho_tarkington.jpg",
+      "derived_crops": [],
+      "provider": "Indiana Geographic Information Office / IndianaMap (Indiana_2023_Imagery)",
+      "capture_date": "Spring 2023 (leaf-off)",
+      "camera_position_campus_xy_m_approx": [-591.6, 180.0],
+      "camera_position_local_xy_m_approx": [0.0, -168.0],
+      "camera_height_m_approx": 1200.0,
+      "distance_to_building_m_approx": 1212.0,
+      "view_heading_deg_approx": 0.0,
+      "perspective": "high_altitude_near_nadir_from_south",
+      "faces_visible": [
+        "Complete Roof Plan (all wings, commons, 4 links, SW link, penthouses & HVAC)",
+        "East Wing South End Wall (steep oblique)",
+        "West Wing South End Wall above SW Link (steep oblique)",
+        "Central Commons South Service / Loading Dock Wall & Canopy (steep oblique)",
+        "SW & SE Breezeway South Walls (steep oblique)"
+      ],
+      "features_resolved": [
+        "6-inch resolution layout of all rooftop equipment (central wing penthouses, exhaust curbs, Commons North mechanical screen & ductwork, SW/SE chillers), 2 open-air courtyards, all 9 exterior entrance stairs/walks, SW Tarkington-Wiley limestone link west steps, and South service/loading dock apron & canopy"
+      ],
+      "visibility_limits": "~0.15 m/px aerial resolution shows South wall brick/limestone massing and canopy projection clearly, but cannot resolve small South-dock door hardware or individual window muntins."
+    },
+    {
+      "view_id": "V10",
+      "source_id": "S11",
+      "file": "audit/tarkington_hall/second_pass/sources/src_11_indianamap_2018_ortho_tarkington.jpg",
+      "derived_crops": [],
+      "provider": "Indiana Geographic Information Office / IndianaMap (Indiana_2018_Imagery)",
+      "capture_date": "Spring 2018 (leaf-off)",
+      "camera_position_campus_xy_m_approx": [-591.6, 348.0],
+      "camera_position_local_xy_m_approx": [0.0, 0.0],
+      "camera_height_m_approx": 1500.0,
+      "distance_to_building_m_approx": 1500.0,
+      "view_heading_deg_approx": 0.0,
+      "perspective": "true_nadir_ortho",
+      "faces_visible": [
+        "Complete Roof Plan & Perimeter Stairs/Walks (zero relief lean)"
+      ],
+      "features_resolved": [
+        "Zero-parallax nadir check contemporaneous with 2018 3DEP LiDAR proving exact plan alignment of roofs, penthouses, ductwork, 4 breezeways, 2 courtyards, and all 9 exterior stair landings"
+      ],
+      "visibility_limits": "True nadir perspective shows minimal vertical wall area."
+    },
+    {
+      "view_id": "V11",
+      "source_id": "S12",
+      "file": "audit/tarkington_hall/second_pass/sources/src_12_esri_world_imagery_z19_tarkington.jpg",
+      "derived_crops": [],
+      "provider": "Esri World Imagery (zoom 19 tile mosaic)",
+      "capture_date": "recent leaf-off aerial",
+      "camera_position_campus_xy_m_approx": [-591.6, 348.0],
+      "camera_position_local_xy_m_approx": [0.0, 0.0],
+      "camera_height_m_approx": 1500.0,
+      "distance_to_building_m_approx": 1500.0,
+      "view_heading_deg_approx": 0.0,
+      "perspective": "nadir_ortho_context",
+      "faces_visible": [
+        "Roof plan and wider Stadium Ave / Martin Jischke Dr / Tarkington Dr / Wiley Hall context"
+      ],
+      "features_resolved": [
+        "Confirms street setbacks, North X-walkway lawn, South parking drive, and seamless abutment of Tarkington SW link with Wiley NW link"
+      ],
+      "visibility_limits": "Zoom-19 resolution (~0.30 m/px)."
+    }
+  ],
+  "sibling_or_excluded_archive_items": [
+    {
+      "archive_id": "pbuildings:1378",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1378/",
+      "note": "Cataloged under joint folder 'Tarkington & Wiley Residence Halls', but foreground building is Wiley Hall (H-3) looking north toward the wooded Slayter Hill ridge, with Tarkington Hall's West Wing visible only in the far-left background behind the shared 1-story limestone inter-hall pavilion. Excluded from Tarkington's saved sources to prevent foreground confusion."
+    },
+    {
+      "repo_cross_check_file": "audit/wiley_hall/second_pass/sources/sv_01_west_north_link.jpg",
+      "note": "Existing committed repository audit reference for adjacent Wiley Hall (Rank 123, verified 10.0/10); directly captures the shared Tarkington-Wiley 7-bay all-limestone connecting pavilion from N. Martin Jischke Dr (showing Tarkington's northern 2 limestone window bays, central 3-bay glazed entrance & steps at the party line, and 2 symmetric vertical window columns + coral spandrels on Tarkington's West Wing South End Wall). Inspected read-only via git show; not re-saved into Tarkington's sources/."
+    }
+  ],
+  "missing_viewpoint_coverage": [
+    "Close ground-level eye-level frontal photography of the Central Commons South Service / Loading Dock facade (Y = -13.90..-17.89 m) inside the South Parking Court: plan bumpouts (5.18 m & 9.14 m steps), heights (5.69 m main roof + lower dock canopy), and brick upper wall are measured/observed in S10/S13/S14, but exact service-door/overhead-door arrangement under the dock canopy is estimated from S10 + S15 (BEP room C144 kitchen/freezer receiving) + sibling H-1/H-3 docks because unofficial Street View endpoints are prohibited.",
+    "Close ground-level eye-level photography along Tarkington Drive (outer East facade, X = +40.0..+42.0 m) and southern N. Martin Jischke Drive: northern outer facade (S04) + 2018/2023 leaf-off orthophotos (S10, S11) + GIS FID 662 + OSM entrance nodes (S13) + sibling H-1/H-3 symmetry prove identical 2+[S3]+10+[S2]+10+[S1]+2 bay rhythm and 3 projecting glazed stairwell towers on both outer facades, while East Wing South End Wall column count (estimated 2 symmetric columns matching West Wing South End, or 1 centered column) lacks a close ground-level photo."
+  ]
+}

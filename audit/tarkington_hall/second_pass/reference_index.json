@@ -1,0 +1,441 @@
+{
+  "building_id": "tarkington_hall",
+  "building_name": "Newton Booth Tarkington Residence Hall (TARK)",
+  "rank": 130,
+  "mode": "exterior_only",
+  "updated_utc": "2026-12-09",
+  "identity_and_sibling_note": "Newton Booth Tarkington Residence Hall (TARK, Purdue GIS FID 662, Bldg #1212, 1165 W. Stadium Avenue) was constructed 1956-1958 by Walter Scholer & Associates as Men's Residence Hall H-2 and renamed in 1965. It is the central building of Scholer's three Mid-Century Modern H-plan residence halls along N. Martin Jischke Drive: Owen Hall (H-1, 1160 W. Stadium Ave, facing South toward Stadium Ave), Tarkington Hall (H-2, 1165 W. Stadium Ave, mirrored North-South relative to Owen so its 7-bay Central Commons Loggia faces North toward Stadium Ave), and Wiley Hall (H-3, 500 N. Martin Jischke Dr, immediately south of Tarkington, sharing a 23.8 m 1-story+basement Indiana limestone inter-hall connecting pavilion split at Tarkington local Y = -54.349 m / Campus Y = 293.651 m). Note: Purdue e-Archives pbuildings:1378 depicts Wiley Hall (H-3) looking north toward Slayter Hill (with Tarkington's West Wing visible in left background) and is excluded from Tarkington's primary facade set.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Purdue University Residences Official Hero Exterior Photograph of Tarkington Hall",
+      "provider": "Purdue University Residences (housing.purdue.edu)",
+      "url": "https://housing.purdue.edu/images/_hero/tarkington-exterior.jpg",
+      "page_url": "https://www.housing.purdue.edu/my-housing/options/residence-halls/tarkington.html",
+      "author": "Purdue University Marketing and Media / University Residences",
+      "license": "Purdue University official web media (retained as research reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 2018-2023 (late winter / early spring leaf-off daylight)",
+      "faces_and_features": [
+        "East Residential Wing North End Wall (inner NW corner X=+28.92m, Y=+64.24m): smooth 2-course Indiana Bedford Limestone ashlar lower-level base, beveled limestone water-table sill, russet running-bond brick shaft, thin limestone stringcourse, and raised brushed-aluminum '[TA]RKINGTON HALL' sign letters",
+        "Central Commons North Facade (Bays 1-6 from East to West of the 7-bay recessed Indiana limestone shadow-box Loggia at Y=+34.22m): 8 projecting vertical limestone fins, vibrant coral-vermilion porcelain enamel spandrel panels (2 per bay), silver-anodized aluminum mullions/transoms, 2-pane tall clear upper lounge glazing, 3-pane lower-level aluminum windows in smooth limestone base, overhanging fascia/gutter, and set-back rooftop mechanical screen wall",
+        "West Residential Wing East (Courtyard) upper 3F corner peeking above right side of Central Commons roof"
+      ],
+      "viewpoint": {
+        "view_id": "V01",
+        "position_campus_xy_m_approx": [-558.5, 422.0],
+        "position_local_xy_m_approx": [33.1, 74.0],
+        "camera_height_m_approx": 1.65,
+        "heading_deg_approx": 205.0,
+        "perspective": "ground_eye_level_from_nne",
+        "distance_m_approx": 42.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_01_purdue_housing_tarkington_hero.jpg",
+      "saved_resolution": [1920, 1080],
+      "saved_bytes": 655232,
+      "saved_sha256": "fbcd812f2fce66b1d8e8fc28280cde8c019656f45203cf7d46104966b224cdd9",
+      "raw_resolution": [1920, 1080],
+      "raw_sha256": "65d9724e8d3f30d992b06495dfad3d7a9d7863b649573d1abfacc860b395558a"
+    },
+    {
+      "id": "S02",
+      "title": "Purdue e-Archives pbuildings:1380 — Full North Courtyard Elevation of Tarkington Hall (H-2)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1380/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1380/full/1600,/0/default.jpg",
+      "author": "Purdue University News Service / Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections (academic research reference)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 1958 (shortly after completion, tree-free North Lawn)",
+      "faces_and_features": [
+        "Complete North Courtyard composition looking south from W. Stadium Avenue: East Wing West (inner) face on left, NE Breezeway Link (3-bay glazed lobby entrance + smooth limestone panel), 37.17 m wide Central Commons North Facade with 7-bay recessed limestone Loggia & lower-level windows, NW Breezeway Link (3-bay glazed lobby entrance + smooth limestone panel + concrete steps), and West Wing East (inner) face + centered rooftop brick exhaust penthouse on right"
+      ],
+      "viewpoint": {
+        "view_id": "V02",
+        "position_campus_xy_m_approx": [-594.5, 434.0],
+        "position_local_xy_m_approx": [-2.9, 86.0],
+        "camera_height_m_approx": 1.65,
+        "heading_deg_approx": 180.0,
+        "perspective": "ground_eye_level_frontal_from_north",
+        "distance_m_approx": 52.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_02_earchives_1380_north_full_elevation.jpg",
+      "saved_resolution": [594, 510],
+      "saved_bytes": 38413,
+      "saved_sha256": "8bcf64d2d3da71190e192d13b02883acc19dbbe2423839133ea16c61a6ebcf14",
+      "raw_resolution": [594, 510],
+      "raw_sha256": "622ddf167e59508b3c53aeee7c836442c28862011787d7683174e824e8b4e834"
+    },
+    {
+      "id": "S03",
+      "title": "Purdue e-Archives pbuildings:1377 — NNE Oblique View of East Wing Corner, North Loggia, NW Link, and West Wing Inner Facade",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1377/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1377/full/1600,/0/default.jpg",
+      "author": "Purdue University News Service / Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 1958",
+      "faces_and_features": [
+        "East Wing North End Wall inner half (solid brick over smooth limestone base with 3 continuous limestone stringcourses and parapet coping)",
+        "Central Commons North Loggia (Bays 2-7) and NW Breezeway Link",
+        "Unoccluded bay-by-bay view of West Wing East (Inner Courtyard) Elevation resolving: 5 bays north of NW Breezeway (Y=+28.34..+49.55m), the 0.91 m recessed wall step at Y=+49.55m, 1 bay (2F-3F) above NW Breezeway, 3 bays in North Courtyard half, the +1.05 m projecting Central Restroom/Core shaft (Y=+8.31..+12.64m) with half-height restroom windows directly beneath the centered brick Rooftop Penthouse, and 3 bays in South Courtyard half + 1 bay above SW Breezeway"
+      ],
+      "viewpoint": {
+        "view_id": "V03",
+        "position_campus_xy_m_approx": [-560.0, 428.0],
+        "position_local_xy_m_approx": [31.6, 80.0],
+        "camera_height_m_approx": 1.65,
+        "heading_deg_approx": 212.0,
+        "perspective": "ground_eye_level_oblique_from_nne",
+        "distance_m_approx": 58.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_03_earchives_1377_nne_oblique_wing_and_loggia.jpg",
+      "saved_resolution": [585, 510],
+      "saved_bytes": 40933,
+      "saved_sha256": "89269967535b08d348c9cb1ee045454ae57cfa1fcf243d25eb9718ec342f661b",
+      "raw_resolution": [585, 510],
+      "raw_sha256": "17317153dbab6ef10c691d40d29a3bf872b390965eac52fd26bf3929efc7f718"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue e-Archives pbuildings:1381 — NW Oblique Across W. Stadium Ave & N. Martin Jischke Dr",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1381/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1381/full/1600,/0/default.jpg",
+      "derived_detail_crop": "audit/tarkington_hall/second_pass/sources/src_04b_earchives_1381_tarkington_crop.jpg",
+      "derived_crop_sha256": "4272db8559027a623d70ec4125dd8ab6d4245066b8147c40d948fdd605faee62",
+      "author": "Purdue University News Service / Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 1958",
+      "faces_and_features": [
+        "West Wing North End Wall (Y=+64.37m): 1 centered vertical window column across all 4 tiers (1 limestone ground window + 3 upper brick/spandrel windows)",
+        "East Wing North End Wall (Y=+64.23m, far left): symmetric 1 centered vertical window column across all 4 tiers",
+        "West Wing West (N. Martin Jischke Dr) Elevation northern run: 2 residential bays north of Stairwell Tower S3W -> projecting full-height limestone-framed 3-bay glazed Stairwell Tower S3W (Y=+52.81..+57.03m) -> 2 bays on stepped-out shoulder (Y=+45.46..+52.81m) -> 0.91 m wall step-in -> recessed main shaft running south",
+        "East Wing West (Inner Courtyard) Elevation northern half: 3 bays north of Y=+49.44m step + 5 bays between Y=+49.44m step and NE Breezeway (Y=+28.24m) + NE Breezeway glazed entrance + Central Commons North Loggia"
+      ],
+      "viewpoint": {
+        "view_id": "V04",
+        "position_campus_xy_m_approx": [-678.0, 482.0],
+        "position_local_xy_m_approx": [-86.4, 134.0],
+        "camera_height_m_approx": 1.8,
+        "heading_deg_approx": 140.0,
+        "perspective": "ground_eye_level_distant_oblique_from_nw",
+        "distance_m_approx": 115.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_04_earchives_1381_nw_stadium_jischke_oblique.jpg",
+      "saved_resolution": [594, 510],
+      "saved_bytes": 70969,
+      "saved_sha256": "369d61f58502385e13a8771db54788453b478210f1487a24d9a673dc7120808e",
+      "raw_resolution": [594, 510],
+      "raw_sha256": "7f99b6e80d0bd97d72080701ad7ed65445ef223ceaf4c96765711d89d5bf5302"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue e-Archives pbuildings:1382 — Architectural Close-Up of 7-Bay Limestone Loggia Depth & Wing Window Module",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1382/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1382/full/1600,/0/default.jpg",
+      "author": "Purdue University News Service / Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 1958",
+      "faces_and_features": [
+        "Raking oblique profile of Walter Scholer's H-2/H-3 7-bay Central Commons Loggia: smooth large-format Indiana Bedford Limestone ashlar coursing (7 courses high + projecting stone coping), cantilevered box frame projecting ~0.85-0.95 m forward of main limestone wall and ~1.15 m proud of recessed lounge glazing, 8 vertical limestone mullion fins, and recessed 3-pane lower-level awning windows",
+        "Close frontal detail of 4-tier residential wing bays: horizontal 4-pane (3-hopper/awning) aluminum sashes, recessed spandrel panel plane below 1F-3F sills, flush vertical aluminum frame jambs, and continuous thin limestone floor stringcourses"
+      ],
+      "viewpoint": {
+        "view_id": "V05",
+        "position_campus_xy_m_approx": [-616.0, 386.0],
+        "position_local_xy_m_approx": [-24.4, 38.0],
+        "camera_height_m_approx": 1.65,
+        "heading_deg_approx": 82.0,
+        "perspective": "ground_eye_level_close_raking_profile",
+        "distance_m_approx": 18.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_05_earchives_1382_loggia_fins_and_wing_detail.jpg",
+      "saved_resolution": [594, 510],
+      "saved_bytes": 36725,
+      "saved_sha256": "daa0709665efa10e6251fb16bb8c849d4150e907072a8be866120127ec0904cf",
+      "raw_resolution": [594, 510],
+      "raw_sha256": "a1c1b7292744dec4dce2fb68b543d26125a5f6819e0902072110e533ce8b80e0"
+    },
+    {
+      "id": "S06",
+      "title": "Purdue e-Archives pbuildings:1383 — Architectural Close-Up of Breezeway Glazed Entrance & Commons Side Return",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1383/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1383/full/1600,/0/default.jpg",
+      "author": "Purdue University News Service / Photographic Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "circa 1958",
+      "faces_and_features": [
+        "Close detail of H-2/H-3 Breezeway Main Entrance Portal: 6 wide concrete steps rising to 1F terrazzo landing, flanking limestone/concrete planter cheek wall with conical mid-century bollard lamp, 3-bay full-height silver-aluminum glass curtain wall (double doors in left/inner bay + 2 wide glazed side bays + tall upper transoms, interior stair/handrail visible through glass), smooth limestone outer wall panel, and Central Commons 5.94 m side return wall (X=+-21.4/15.8m, Y=+28.3..+34.2m) featuring 1 stacked pair of upper + lower 3-pane awning windows"
+      ],
+      "viewpoint": {
+        "view_id": "V06",
+        "position_campus_xy_m_approx": [-572.0, 392.0],
+        "position_local_xy_m_approx": [19.6, 44.0],
+        "camera_height_m_approx": 1.55,
+        "heading_deg_approx": 208.0,
+        "perspective": "ground_eye_level_entrance_closeup",
+        "distance_m_approx": 14.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_06_earchives_1383_breezeway_entrance_detail.jpg",
+      "saved_resolution": [594, 510],
+      "saved_bytes": 39876,
+      "saved_sha256": "c021db825e21a9eb4e7509f4cda8287da190586c182775a5a92adfa779566481",
+      "raw_resolution": [594, 510],
+      "raw_sha256": "15661eec8dadb1579363a60e55f01e2946221e44ec2abfb3f66edb5571cd2b1f"
+    },
+    {
+      "id": "S07",
+      "title": "Purdue e-Archives pbuildings:1384 — Walter Scholer & Associates 1956 Architectural Rendering (Comm. #5508)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1384/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/1384/full/1600,/0/default.jpg",
+      "author": "Walter Scholer & Associates, Architects (dated June 4, 1956, Comm. #5508)",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1956-06-04 (architectural presentation drawing)",
+      "faces_and_features": [
+        "Original architect's front perspective ('RESIDENCE HALLS FOR MEN, PURDUE UNIVERSITY, Walter Scholer & Associates, Archts., Comm #5508, June 4th 1956') confirming overall symmetric H-plan composition: twin 4-tier flanking brick residential wings with 1 centered window column on both front end walls, twin recessed 1-story glazed entrance links, and low 1-story limestone Central Commons with 7-bay recessed loggia"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_07_earchives_1384_scholer_1956_rendering.jpg",
+      "saved_resolution": [589, 510],
+      "saved_bytes": 49803,
+      "saved_sha256": "7726738c4d92ac7660f90d312847f4d3bbccc1d04308f5bcacb8d11b794d80c5",
+      "raw_resolution": [589, 510],
+      "raw_sha256": "f456ca8e33bab0986d7c04290db273dcc654471bed0d7eab016b4446894f3d2e"
+    },
+    {
+      "id": "S08",
+      "title": "Purdue e-Archives puhistphot:218 — 1965 Homecoming Display on Tarkington Hall (H-2) North Lawn",
+      "provider": "Purdue University Libraries, Archives and Special Collections (e-Archives)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/puhistphot/id/218/",
+      "direct_file_url": "https://earchives.lib.purdue.edu/digital/iiif/puhistphot/218/full/1600,/0/default.jpg",
+      "author": "Purdue University News Service",
+      "license": "Courtesy Purdue University Libraries, Archives and Special Collections",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1965 (Homecoming)",
+      "faces_and_features": [
+        "Explicitly captioned 'Tarkington Hall (H-2)' view across the North Front Lawn looking SSW at the North Central Commons 7-bay Loggia, the NW Breezeway Link (3-bay glazed entrance next to Central Commons + smooth limestone outer panel), and the West Residential Wing inner courtyard facade + centered rooftop penthouse"
+      ],
+      "viewpoint": {
+        "view_id": "V07",
+        "position_campus_xy_m_approx": [-592.0, 405.0],
+        "position_local_xy_m_approx": [-0.4, 57.0],
+        "camera_height_m_approx": 1.65,
+        "heading_deg_approx": 195.0,
+        "perspective": "ground_eye_level_medium_from_north",
+        "distance_m_approx": 24.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_08_earchives_puhistphot_218_1965_north_lawn.jpg",
+      "saved_resolution": [639, 495],
+      "saved_bytes": 40552,
+      "saved_sha256": "d2f5acb28c18872e82517edfc941b51e3ec583afa77783f4586ad5ca93a7c97f",
+      "raw_resolution": [639, 495],
+      "raw_sha256": "0b3c7ba5b86217c9f7799029c148b5db97e877386fdbb3972f514976a1781ff6"
+    },
+    {
+      "id": "S09",
+      "title": "Wikimedia Commons Ross-Ade Stadium Southward Drone Aerial Crop Showing Owen, Tarkington & Wiley Roofs",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Ross-Ade_Stadium.jpg",
+      "direct_file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ross-Ade_Stadium.jpg",
+      "author": "Wikimedia Commons contributor (File:Ross-Ade_Stadium.jpg)",
+      "license": "CC BY-SA 4.0",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2021-06-27 (summer leaf-on)",
+      "faces_and_features": [
+        "Elevated NNE drone oblique showing Tarkington Hall's light-gray/off-white EPDM flat roofs across East Wing, Central Commons (with rooftop mechanical ductwork/units), and West Wing in true color daylight alongside sister halls Owen and Wiley"
+      ],
+      "viewpoint": {
+        "view_id": "V08",
+        "position_campus_xy_m_approx": [-395.0, 960.0],
+        "position_local_xy_m_approx": [196.6, 612.0],
+        "camera_height_m_approx": 95.0,
+        "heading_deg_approx": 198.0,
+        "perspective": "distant_elevated_drone_oblique_from_nne",
+        "distance_m_approx": 645.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_09_wikimedia_2021_ross_ade_aerial_crop.jpg",
+      "saved_resolution": [922, 345],
+      "saved_bytes": 106774,
+      "saved_sha256": "c8c9a732a3812183d36e4f0fcb0721fe9c901a1162ea2a84cc80d0a2f9a1d7a6",
+      "raw_resolution": [4000, 2250],
+      "raw_sha256": "45375f06f35db950b5a7da0377320eaf6ed271c563b945fe9028921f9e52a3b9"
+    },
+    {
+      "id": "S10",
+      "title": "IndianaMap Spring 2023 6-Inch Leaf-Off Orthophoto of Tarkington Hall",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2023_Imagery/ImageServer/exportImage?bbox=-86.92160,40.42980,-86.91980,40.43140&bboxSR=4326&size=1400,1600&imageSR=4326&format=jpg&f=image",
+      "author": "State of Indiana Geographic Information Office",
+      "license": "Public domain / IndianaMap open state geospatial data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2023 (leaf-off, slight south-of-nadir camera angle exposing South elevations)",
+      "crs": "EPSG:4326 export from EPSG:3857 service",
+      "faces_and_features": [
+        "Complete 6-inch roof plan: light-gray EPDM membranes, West & East central brick penthouses + exhaust curbs, Central Commons North mechanical screen & insulated ductwork + SW/SE packaged chillers, 4 narrow breezeways, 2 open-air inner courtyards, SW Tarkington-Wiley limestone pavilion, and all 9 exterior entrance stairs/walks",
+        "High-angle oblique visibility of South elevations: East Wing South End brick wall (Y=-43.39m), West Wing South End brick wall above SW Link roof (Y=-42.55m), SW & SE Breezeway south faces, and Central Commons South service/loading dock wall & canopy (Y=-13.90..-17.89m)"
+      ],
+      "viewpoint": {
+        "view_id": "V09",
+        "position_campus_xy_m_approx": [-591.6, 180.0],
+        "position_local_xy_m_approx": [0.0, -168.0],
+        "camera_height_m_approx": 1200.0,
+        "heading_deg_approx": 0.0,
+        "perspective": "high_altitude_near_nadir_from_south",
+        "distance_m_approx": 1212.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_10_indianamap_2023_ortho_tarkington.jpg",
+      "saved_resolution": [1400, 1600],
+      "saved_bytes": 277578,
+      "saved_sha256": "67df7f95efea564b821b156b9072322be6e4503431a3f9a21436d25537cea410",
+      "raw_resolution": [1400, 1600],
+      "raw_sha256": "535f2df2443f71dc7edec8a2ed11de590364fd25fdc9cfe599e948893ae5fde1"
+    },
+    {
+      "id": "S11",
+      "title": "IndianaMap Spring 2018 True-Nadir Leaf-Off Orthophoto of Tarkington Hall",
+      "provider": "Indiana Geographic Information Office (IGIO) / IndianaMap",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer/exportImage?bbox=-86.92160,40.42980,-86.91980,40.43140&bboxSR=4326&size=1400,1600&imageSR=4326&format=jpg&f=image",
+      "author": "State of Indiana Geographic Information Office",
+      "license": "Public domain / IndianaMap open state geospatial data",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "Spring 2018 (leaf-off, contemporaneous with 2018 3DEP LiDAR)",
+      "crs": "EPSG:4326 export",
+      "faces_and_features": [
+        "True-nadir zero-relief-lean plan view confirming zero structural footprint or roof changes between 2018 and 2023, exact roof equipment footprints, NW/NE lobby stair landings, all 6 stairwell tower stairs, and North X-walkway lawn geometry"
+      ],
+      "viewpoint": {
+        "view_id": "V10",
+        "position_campus_xy_m_approx": [-591.6, 348.0],
+        "position_local_xy_m_approx": [0.0, 0.0],
+        "camera_height_m_approx": 1500.0,
+        "heading_deg_approx": 0.0,
+        "perspective": "true_nadir_ortho",
+        "distance_m_approx": 1500.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_11_indianamap_2018_ortho_tarkington.jpg",
+      "saved_resolution": [1400, 1600],
+      "saved_bytes": 315947,
+      "saved_sha256": "139e699fa0f5628700d98727aae18e0c4b064514002299bb21902c3e37fbc639",
+      "raw_resolution": [1400, 1600],
+      "raw_sha256": "770e25c2656215e8f97bc57861a715443b9aaabaf1180558de86df87886f7bf1"
+    },
+    {
+      "id": "S12",
+      "title": "Esri World Imagery Zoom-19 Tile Mosaic Covering Tarkington Hall",
+      "provider": "Esri World Imagery (Maxar / Earthstar Geographics)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/197660/135556",
+      "author": "Maxar / Earthstar Geographics / GIS User Community",
+      "license": "Esri World Imagery terms of use (via tools/tiles.py)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "recent leaf-off aerial",
+      "crs": "Web Mercator z19 tiles mapped to project campus XY",
+      "faces_and_features": [
+        "Wider campus block verification: W. Stadium Ave to North, N. Martin Jischke Dr & CoRec to West, Tarkington Dr & Russell St residences to East, and direct SW link abutment with Wiley Hall to South"
+      ],
+      "viewpoint": {
+        "view_id": "V11",
+        "position_campus_xy_m_approx": [-591.6, 348.0],
+        "position_local_xy_m_approx": [0.0, 0.0],
+        "camera_height_m_approx": 1500.0,
+        "heading_deg_approx": 0.0,
+        "perspective": "nadir_ortho_context",
+        "distance_m_approx": 1500.0
+      },
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_12_esri_world_imagery_z19_tarkington.jpg",
+      "saved_resolution": [768, 768],
+      "saved_bytes": 124247,
+      "saved_sha256": "037fd48150b4897291d8331f08962e50a92e459c72d25531c09ebc02fa36a060",
+      "raw_resolution": [768, 768],
+      "raw_sha256": "4c2079f0146f500d01e43cf8053fdc5328a02c33d972f3dcf96ee79c5da55300"
+    },
+    {
+      "id": "S13",
+      "title": "Purdue Campus GIS FID 662 (TARK) + OpenStreetMap Relation 12647702 Inner Courtyards & Entrances Overlay",
+      "provider": "Purdue University GIS (BuildingShapesZip4 Layer 0, FID 662) + OpenStreetMap Contributors (v0.6 API)",
+      "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/662?f=pjson",
+      "osm_url": "https://www.openstreetmap.org/relation/12647702",
+      "gis_snapshot_path": "audit/tarkington_hall/gis_feature_662.json",
+      "author": "Purdue University Facilities GIS & OpenStreetMap Contributors",
+      "license": "Public ArcGIS FeatureServer & ODbL (OpenStreetMap)",
+      "retrieval_date": "2026-12-09 (GIS snapshot 2026-10-22)",
+      "capture_date": "campus photogrammetric/CAD survey + OSM courtyard/entrance survey",
+      "crs": "EPSG:4326 -> project local XY meters around origin [-591.612488, 348.0]",
+      "faces_and_features": [
+        "73-vertex outer building footprint (X in [-48.554, +42.004] m, Y in [-54.349, +64.382] m, principal angle -0.127 deg) resolving 12.19 m (40 ft) wing widths, 0.91 m (3 ft) end-pavilion steps, 6x 4.22 m x 0.91 m stairwell towers, 37.17 m wide Central Commons, South loading bumpouts, and SW Wiley link",
+        "OSM inner courtyard ways 936823973 (West: X=[-33.77,-21.17], Y=[-2.77,+23.02] with +1.05m central core projection) & 936823974 (East: X=[+15.49,+27.87], Y=[-2.89,+22.73] with +1.03m central core projection) missing from single-ring GIS FID 662, plus all 9 entrance=yes nodes"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_13_gis_fid662_osm_courtyard_overlay.jpg",
+      "saved_resolution": [1400, 1600],
+      "saved_bytes": 342832,
+      "saved_sha256": "3aff177dc250bcef5ce1a21dd0a4d167d468e454ff64752ecfb0745b27598e68",
+      "raw_resolution": [1400, 1600],
+      "raw_sha256": "baa46ffea49968ddf8e1934d9d7c06b0bd0ba30fbe379f58c8273026295d3088"
+    },
+    {
+      "id": "S14",
+      "title": "USGS 3DEP / Indiana Statewide 2018 LiDAR Point-Cloud Segmentation (in2018_29951885_12)",
+      "provider": "USGS 3DEP / Indiana Geographic Information Office",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+      "point_cloud_tile": "USGS_LPC_IN_Indiana_Statewide_LiDAR_2017_B17_in2018_29951885_12.laz",
+      "author": "State of Indiana / USGS 3DEP",
+      "license": "Public domain government LiDAR dataset",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2018 (LAS file creation 2018-10-19)",
+      "crs": "EPSG:2966 NAD83(HARN) / Indiana West (ftUS) + NAVD88 height (ftUS), converted by 1200/3937 m/ftUS",
+      "faces_and_features": [
+        "61,482 LiDAR returns clipped across Tarkington Hall: Perimeter bare-earth ground median = 189.888 m NAVD88 (622.99 ftUS); West & East 4-tier wing roofs = 10.14-10.17 m HAG; 6 stairwell parapets = 10.48-10.53 m; West & East central brick penthouses = 12.34 / 12.36 m; Central Commons roof = 5.69 m; Commons North mech screen & chillers = 6.73-7.62 m; 4 breezeway links = 4.76-4.78 m; SW Tarkington-Wiley pavilion = 5.56 m; 2 inner courtyards = bare earth ~0.00 m HAG"
+      ],
+      "viewpoint": null,
+      "local_path": "audit/tarkington_hall/second_pass/sources/src_14_lidar_2018_3dep_hag_analysis.jpg",
+      "saved_resolution": [1100, 1620],
+      "saved_bytes": 855757,
+      "saved_sha256": "6c15dd58f759a68e7190de97a056303647f3448c1e2276fe1e9a19a5e6d0eeb0",
+      "raw_resolution": [1100, 1620],
+      "raw_sha256": "f3bacd965ea74f3dbed3847f8e4f43eaab53807dd8f137a2bb99f243d8532fe9"
+    },
+    {
+      "id": "S15",
+      "title": "Purdue Official Building Program & Room Documentation (Purdue Housing, Emergency Preparedness BEP, Dining)",
+      "provider": "Purdue University Residences, Office of Emergency Preparedness, and Purdue Dining & Culinary",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/tark/",
+      "housing_url": "https://www.housing.purdue.edu/my-housing/options/residence-halls/tarkington.html",
+      "dining_url": "https://dining.purdue.edu/ResidentialDining/locations/petes_za-tarkington.html",
+      "room_svg_snapshot": "audit/tarkington_hall/purdue_standard_room_layout_source.svg",
+      "author": "Purdue University",
+      "license": "Purdue University public institutional documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "BEP revised 2026-10-13; Housing accessed 2026-12-09",
+      "faces_and_features": [
+        "Documents 1165 W. Stadium Ave address, 1958 opening, North Front Lawn as Primary Emergency Assembly Area, 790 students across East & West wings (4 occupied levels = Lower/Ground + Floors 1-3, ~50 rooms/floor, standard double 11'7\" x 16'2\" = 3.53 m x 4.93 m, non-air-conditioned student rooms), and air-conditioned Central Commons hosting reception/mail (C209), lounge, Pete's Za dining, study/IT lab, recreation, laundry, and mechanical/freezer rooms (C144)"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "S16",
+      "title": "Verified 10.0/10 Repository Sibling Dossiers & Audits: Wiley Hall (Rank 123) & Owen Hall (Rank 149)",
+      "provider": "PurdueBlender Repository (origin/master)",
+      "url": "research/second_pass/buildings/wiley_hall/README.md",
+      "secondary_url": "research/second_pass/buildings/owen_hall/README.md",
+      "git_master_path": "research/second_pass/buildings/wiley_hall/README.md (read via git show origin/master:...)",
+      "local_path": null,
+      "author": "PurdueBlender Second-Pass Research/Modeling",
+      "license": "Repository internal verified reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-08",
+      "faces_and_features": [
+        "Architectural sibling calibration for Walter Scholer's 1957-1958 Men's Residence Halls H-1 (Owen), H-2 (Tarkington), and H-3 (Wiley): confirms shared Tarkington-Wiley 1-story+basement all-limestone inter-hall connecting pavilion along N. Martin Jischke Dr (Wiley NW half Z=5.53m meeting Tarkington SW half Z=5.56m at Campus Y=293.65..293.70m, plus 2 symmetric window columns on Tarkington West Wing South End Wall above the link in audit/wiley_hall/second_pass/sources/sv_01_west_north_link.jpg), identical coral-vermilion spandrel palette to Wiley (vs. teal on Owen), 6 projecting glazed limestone stairwell towers, and 4-tier split-level elevation geometry"
+      ],
+      "viewpoint": null
+    }
+  ]
+}
