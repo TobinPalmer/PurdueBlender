@@ -1,0 +1,97 @@
+[
+  {
+    "file": "esri_world_imagery_fid431_z20_mosaic.jpg",
+    "bytes": 123496,
+    "sha256": "936105208005621d7dd69ab14bdc224db71049a6d6afeba0bb2973f03ebc9e77"
+  },
+  {
+    "file": "gis_footprint_overlay.jpg",
+    "bytes": 127097,
+    "sha256": "28e6c8ca3e28fb7ec918be5da3634a490da85a72332f122987e5d277a3845ca5"
+  },
+  {
+    "file": "gsv_auto_3rd_w1.jpg",
+    "bytes": 86326,
+    "sha256": "a07b6f0f88e81f37c7f3a32c91ac0a3da5c110b56a1735defd90497a76d54796"
+  },
+  {
+    "file": "gsv_auto_3rd_w2.jpg",
+    "bytes": 86148,
+    "sha256": "28aa7c0fa4cb3dafa0aaf47aac353a7b37b1ca91e50ac9d49f8b6cab06af3e45"
+  },
+  {
+    "file": "gsv_auto_east_dr2.jpg",
+    "bytes": 124564,
+    "sha256": "7c33836e295bdbdfb9d643434a6053a64658fbb03f2e6cf713c609a1f05e0e34"
+  },
+  {
+    "file": "gsv_auto_east_dr3.jpg",
+    "bytes": 133431,
+    "sha256": "992e117de058236200592fd2dbee48f02880aebf36106afae6cf1bd2b4010361"
+  },
+  {
+    "file": "gsv_discovered_panoids.json",
+    "bytes": 1505,
+    "sha256": "a5575df96ff2257774fb739db6aa436cd018b684e5e4cbb9af7c713d41b3249d"
+  },
+  {
+    "file": "gsv_hull_bldg_zoom.jpg",
+    "bytes": 106279,
+    "sha256": "8e2da980890c6702a46bfe947f3c74d424d00237dfe6a7e59a323dbfefd522f2"
+  },
+  {
+    "file": "gsv_hull_s_third_near_wide.jpg",
+    "bytes": 122427,
+    "sha256": "d90de69b3a6cb97d0ac800bcaae77685c7bc09bf88e775a4944679ba073f7acb"
+  },
+  {
+    "file": "gsv_hull_s_third_near_zoom.jpg",
+    "bytes": 112443,
+    "sha256": "70df85c8e13829d0b8e16a175c11044d3235a8e7a9d386c1a63b90f3caf28d2b"
+  },
+  {
+    "file": "gsv_hull_sign_zoom.jpg",
+    "bytes": 106380,
+    "sha256": "63bd6dd5f8ee123b3c42d1a4909fca7001e9d5227b22ceac978eff57d57f9250"
+  },
+  {
+    "file": "gsv_hull_sw_third_far_wide.jpg",
+    "bytes": 103451,
+    "sha256": "a36d3e0749587a4018043628cafc70a70f0f01819ffc10f4648811821b65f11c"
+  },
+  {
+    "file": "gsv_hull_sw_third_far_zoom.jpg",
+    "bytes": 98475,
+    "sha256": "b29199c30307b2f26434d22113eb313cdee9be317395c2c5edff4a5ac92c4eff"
+  },
+  {
+    "file": "gsv_hull_sw_third_mid_wide.jpg",
+    "bytes": 120920,
+    "sha256": "b251433b8fdba0f2c6e366139b2c9a9a7ea44537073de1ea77fdb4f9d97b77eb"
+  },
+  {
+    "file": "gsv_hull_sw_third_mid_zoom.jpg",
+    "bytes": 113381,
+    "sha256": "f10953086a9fd149d2b4394ca4636b27a6f2070b736fcc3b7d9ca0f2f3196c33"
+  },
+  {
+    "file": "gsv_pano_yaw340_toward_hull.jpg",
+    "bytes": 112336,
+    "sha256": "d2a273851ebd539fde1ff3d4168f7d3eb538453f1ba015129910a3e2e3883d45"
+  },
+  {
+    "file": "gsv_pano_yaw350_zoom.jpg",
+    "bytes": 108403,
+    "sha256": "5bdc96ee958f88ede1d4eed3f401738c8434f69427acd394556b55779adec560"
+  },
+  {
+    "file": "lidar_2018_in_samples.json",
+    "bytes": 652,
+    "sha256": "2eab61e753e3710120391ddf3153dd7c2dd5c6b88b958c7eca362b6ef9bd01a4"
+  },
+  {
+    "file": "purdue_gis_fid431.json",
+    "bytes": 15044,
+    "sha256": "2c04970337eea545987a68b2bf87cd86c08c2e8dae60bae246602f4559973d22"
+  }
+]
