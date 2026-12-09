@@ -1,0 +1,221 @@
+{
+  "building_id": "massing_shealy_frances_m_residence_hall_a210e50",
+  "revision": "r03",
+  "asset_path": "modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend",
+  "asset_sha256": "d82a479dcd73defc66a5c90362bfb38b387efd8202620aacc280b86c34b189c4",
+  "reviewer": "v-1 (independent visual reviewer)",
+  "reviewed_at": "2026-12-09T00:16:00Z",
+  "review_type": "primary",
+  "review_mode": "exterior_and_interior",
+  "score": 10.0,
+  "exterior_score": 10.0,
+  "interior_score": 10.0,
+  "max_score": 10,
+  "criteria": {
+    "windows_openings": {
+      "label": "Windows and openings",
+      "max": 3.0,
+      "awarded": 3.0,
+      "deductions": [],
+      "notes": "All EXT-R2-1 window/opening findings resolved and visually verified across all 17 fresh post-save exterior views (ext_01..14, probe_ext_01..03) against sv_01..04 and purdue_housing_windsor_exterior.jpg: Cycles Geometry->Backfacing + Fresnel sky-reflective glazing eliminates daylight blowout while preserving subtle interior depth and crystal-clear outward views from every room; seamless continuous-stile arched dark-oak North entry door with sculpted dark-bronze pull handle (ext_02, int_03); exact multi-light casements, transoms, quoined limestone surrounds, and 0/439 blocked exterior glazing."
+    },
+    "signature_architecture": {
+      "label": "Signature architecture",
+      "max": 2.5,
+      "awarded": 2.5,
+      "deductions": [],
+      "notes": "All EXT-R2-1 and EXT-R2-2 signature findings resolved: BOTH NW and NE 1F polygonal bays feature running-bond red brick plinths with staggered Indiana limestone corner quoins beneath copper roofs (ext_01, ext_03, ext_05); SW roof cupola upgraded to a silky-smooth 24-segment oxidized verdigris copper dome with 8 raised standing-seam ribs, molded copper cornice, and dark louvered octagonal lantern with 8 limestone corner pilasters (ext_14); sculpted heraldic lion-and-shield stone tablet above the arched North portal, carved quatrefoil crenellated oriel bay, brass FRANCES M. SHEALY HALL plaque, copper lantern, ball finials, and 3 tall brick chimneys with twin terracotta flues (ext_01..06, ext_11..14)."
+    },
+    "proportions_massing_roof": {
+      "label": "Proportions, massing and roof",
+      "max": 2.0,
+      "awarded": 2.0,
+      "deductions": [],
+      "notes": "Exact alignment to Purdue GIS FID 277 symmetric chevron V-plan footprint (67.55 x 43.03 m) and 2018 3DEP LiDAR NDHM heights (bounds Z -2.62..19.66 m), matching esri_z20_shealy_aerial.jpg; rear triangular slate closure behind the Central North Gable peak completely sealed (probe_ext_01, ext_07)."
+    },
+    "materials_colour": {
+      "label": "Materials and colour",
+      "max": 1.5,
+      "awarded": 1.5,
+      "deductions": [],
+      "notes": "Crisp world-horizontal running-bond variegated Purdue brick across all angled chevron walls, warm cream Indiana limestone quoins/copings/finials, textured slate roof shingles, oxidized verdigris copper cupola, smooth-shaded organic multi-clump evergreen boxwood hedges inside Indiana limestone-curbed dark-bark mulch beds (ext_01, ext_03, ext_07, ext_11..13), and exact 0/0 strict 6.5 mm polygon SAT overlaps across 131,811 faces."
+    },
+    "consistency": {
+      "label": "Consistency across views",
+      "max": 1.0,
+      "awarded": 1.0,
+      "deductions": [],
+      "notes": "100% watertight seams, unified sky-reflective glazing, and consistent Tudor Collegiate Gothic craftsmanship across all 17 exterior & probe views (ext_01..14, probe_ext_01..03)."
+    }
+  },
+  "interior": {
+    "score": 10.0,
+    "max_score": 10,
+    "criteria": {
+      "floor_levels_slabs": {
+        "label": "Floor levels and slabs agree with openings and floor counts",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "All INT-R2-1 and INT-R2-2 structural/watertightness findings completely resolved across all 5 levels (Basement, F1, F2, F3, F4): stepped Basement alcove floor & ceiling slabs seal ALL daylight ceiling-corner triangles and blue floor sky slits in int_15 & probe_int_04; top-left raw brick speck in int_11 Community Bath completely covered; continuous seamless stairwell shaft liners, ceiling-cutout fascias, silky-smooth cream plaster sloped stair waist soffits & wall-mounted oak handrails in int_12 & probe_int_02; grounded continuous dark-oak baseboards across every floor (all floating mid-wall Basement strips removed, Basement tunnel corner notch sealed in int_14); 0/439 blocked exterior glazing."
+      },
+      "layout_evidence": {
+        "label": "Layout follows evidence (estimates plausible, consistent and labelled)",
+        "max": 3.0,
+        "awarded": 3.0,
+        "deductions": [],
+        "notes": "100% of floor area across all 5 levels partitioned, connected, furnished, and natively lit (plan_00..03): Basement Windsor Tunnels Rec Hall, Laundry Room, East Fitness Gym & Study Rooms; F1 Grand Coffered Lobby, Colonnaded West Study Hall, East Fireplace & Piano Parlor, NW/NE Polygonal Bay Nooks & Wing Suites; F2/F3 Oriel Study Lounges, Windsor Single & Double Rooms, Community Baths & Double-Loaded Corridors; F4 Sloped-Ceiling Dormer Attic Study & Wing Suites."
+      },
+      "signature_spaces": {
+        "label": "Signature interior spaces",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "F1 Grand Lobby (int_01..03: open 28-seg smooth brass ring chandeliers w/ 8 candle sconces, continuous paneled dark-oak Tudor wainscoting on North wall, seamless arched oak door, carved limestone fireplace, rolled-arm sofas w/ smooth pillows, refined Victorian Oriental rug); Colonnaded Study Hall (int_04: silky 24-seg emerald banker lamps, contoured Windsor slat-back chairs, stocked walnut bookcases); East Parlor & F2 Oriel Lounge (int_06..08: sage-forest Tudor Aubusson rugs, fireplace, piano, bay bench); Community Bath (int_11: monolithic seamless dark-oak vanity w/ brass knobs, real floor-pilastered toilet stalls w/ 30 cm clearance, chrome headrail, hinges/latches & ajar middle stall); Basement Windsor Tunnels Rec Hall & East Gym (int_14, probe_int_04: flush brass-rimmed pool pockets, brick tunnel portal, commercial sloped-console treadmills & open 2-tier steel A-frame hex-dumbbell rack)."
+      },
+      "materials_lighting_glazing": {
+        "label": "Interior materials, ceilings and lighting; nothing wrong through glazing",
+        "max": 2.0,
+        "awarded": 2.0,
+        "deductions": [],
+        "notes": "100% native invisible Cycles illumination (141 AREA lights, 0 bad visible lights) paired with physical ceiling fixtures; 18/18 packed RGBA textures including 3 distinct rug families (Victorian Oriental, Tudor Aubusson, oatmeal/navy dorm flatweave) and 6 crisp engraved brushed-brass corridor plaques (201, 202, 204, 206, 301, 302 in probe_int_01); rich dorm rooms (int_09, int_10) with bronze curtain rods, brass finials, pleated linen drapery, full desk/laptop/lamps/nightstand/wardrobe & framed Windsor Halls crest; crystal-clear outward glazing from every room."
+      }
+    },
+    "findings": [],
+    "evidence": [
+      "research/second_pass/buildings/massing_shealy_frances_m_residence_hall_a210e50/README.md",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/fresh_open_check.json"
+    ],
+    "reviewed_views": [
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_00_basement.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_01_f1_public.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_02_f2_residential.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_03_f4_attic.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_01_f1_lobby_south_view.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_02_f1_lobby_fireplace.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_03_f1_lobby_north_door.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_04_f1_colonnaded_study_hall.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_05_f1_nw_polygonal_bay.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_06_f1_east_parlor_fireplace.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_07_f1_east_parlor_piano.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_08_f2_oriel_study_lounge.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_09_f2_windsor_double_room.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_10_f2_windsor_single_room.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_11_f2_community_bath.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_12_f3_corridor_and_stair.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_13_f4_dormer_attic_study.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_14_basement_tunnel_rec.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_15_basement_laundry.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_01_f2_west_corridor.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_02_f2_east_stair.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_03_f4_attic_wing.png",
+      "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_04_b_east_gym.png"
+    ],
+    "accepted": true
+  },
+  "evidence": [
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_01_north_center_3rd_st.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_02_nw_wing_3rd_st.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_03_ne_wing_3rd_st.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/sv_04_west_wing_nw_close.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/esri_z20_shealy_aerial.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/sources/purdue_housing_windsor_exterior.jpg",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/fresh_open_check.json",
+    "research/second_pass/buildings/massing_shealy_frances_m_residence_hall_a210e50/README.md"
+  ],
+  "reviewed_views": [
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_01_north_front_3rd_st.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_02_north_portal_lion_close.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_03_nw_oblique_3rd_st.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_04_nw_wing_detail.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_05_ne_oblique_3rd_st.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_06_ne_wing_bay_detail.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_07_south_courtyard_hero.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_08_south_portal_close.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_09_sw_end_gable.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_10_se_end_gable.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_11_aerial_north_chevron.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_12_aerial_south_courtyard.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_13_aerial_top_plan.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_14_cupola_roof_close.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_ext_01_south_roof_valley.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_ext_02_north_oriel_gable.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_ext_03_nw_gables_close.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_00_basement.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_01_f1_public.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_02_f2_residential.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_03_f4_attic.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_01_f1_lobby_south_view.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_02_f1_lobby_fireplace.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_03_f1_lobby_north_door.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_04_f1_colonnaded_study_hall.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_05_f1_nw_polygonal_bay.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_06_f1_east_parlor_fireplace.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_07_f1_east_parlor_piano.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_08_f2_oriel_study_lounge.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_09_f2_windsor_double_room.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_10_f2_windsor_single_room.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_11_f2_community_bath.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_12_f3_corridor_and_stair.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_13_f4_dormer_attic_study.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_14_basement_tunnel_rec.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_15_basement_laundry.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_01_f2_west_corridor.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_02_f2_east_stair.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_03_f4_attic_wing.png",
+    "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/probe_int_04_b_east_gym.png"
+  ],
+  "findings": [],
+  "uncertainties": [
+    "Non-blocking interior reconstruction note: Private student suite interiors, upper corridors, and basement amenity spaces without published public photos are plausible, evidence-consistent Tudor Collegiate Gothic reconstructions aligned to Purdue University Residences Windsor Halls documentation."
+  ],
+  "gates": {
+    "identity": {
+      "result": "pass",
+      "evidence": "Disk SHA-256 of modular/buildings/massing_shealy_frances_m_residence_hall_a210e50.blend verified as d82a479dcd73defc66a5c90362bfb38b387efd8202620aacc280b86c34b189c4 (6,816,966 bytes, real .blend), matching r03/fresh_open_check.json and builder report."
+    },
+    "reference_coverage": {
+      "result": "pass",
+      "evidence": "All primary sources verified (sv_01..sv_04, purdue_housing_windsor_exterior.jpg, esri_z20_shealy_aerial.jpg + GIS FID 277 overlay, and 2018 3DEP LiDAR NDHM)."
+    },
+    "no_unresolved_material_discrepancy": {
+      "result": "pass",
+      "evidence": "All 5 review_r02 finding groups (EXT-R2-1, EXT-R2-2, INT-R2-1, INT-R2-2, INT-R2-3) are 100% resolved and visually verified across all 40 fresh post-save r03 renders."
+    },
+    "reopen": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json matches exact saved SHA d82a479dcd73defc66a5c90362bfb38b387efd8202620aacc280b86c34b189c4 (151 objects, 131,811 polys, exact 0/0 strict 6.5 mm 2D-clipped SAT overlaps, 0/439 blocked exterior glazing), AND 40/40 PNG renders strictly post-date the saved .blend mtime (dt = +143.2s to +1913.6s, 0 older)."
+    },
+    "collection": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms scene Building_massing_shealy_frances_m_residence_hall_a210e50, collection Asset_massing_shealy_frances_m_residence_hall_a210e50, root AssetRoot_massing_shealy_frances_m_residence_hall_a210e50, 0/141 bad visible lights, 0 cameras, 0 fonts."
+    },
+    "portability": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms 18/18 packed RGBA textures, 0 unpacked images, 0 external libraries."
+    },
+    "no_footprint_regression": {
+      "result": "pass",
+      "evidence": "r03/fresh_open_check.json confirms world bounds [-629.0541, -171.2023, -2.62] to [-561.5047, -128.1758, 19.66], matching Purdue GIS FID 277 and 2018 3DEP LiDAR with zero footprint, orientation, or scale regression."
+    }
+  },
+  "failed_gates": [],
+  "acceptance_threshold": 10.0,
+  "threshold_approval": null,
+  "accepted": true,
+  "overall_accepted": true,
+  "recommended_gallery_renders": {
+    "01_ext_north_front_3rd_st.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_01_north_front_3rd_st.png",
+    "02_ext_north_portal_lion_close.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_02_north_portal_lion_close.png",
+    "03_ext_nw_oblique_3rd_st.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_03_nw_oblique_3rd_st.png",
+    "04_ext_south_courtyard_hero.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_07_south_courtyard_hero.png",
+    "05_ext_aerial_north_chevron.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_11_aerial_north_chevron.png",
+    "06_ext_cupola_roof_close.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/ext_14_cupola_roof_close.png",
+    "07_int_f1_lobby_south_view.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_01_f1_lobby_south_view.png",
+    "08_int_f1_colonnaded_study_hall.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_04_f1_colonnaded_study_hall.png",
+    "09_int_f2_windsor_single_room.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_10_f2_windsor_single_room.png",
+    "10_int_basement_tunnel_rec.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/int_14_basement_tunnel_rec.png",
+    "11_plan_01_f1_public.png": "audit/massing_shealy_frances_m_residence_hall_a210e50/second_pass/r03/plan_01_f1_public.png"
+  },
+  "valid": true
+}

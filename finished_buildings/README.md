@@ -90,3 +90,4 @@ Curated exterior and interior renders of every Tobin-assigned building independe
 | Duhme (Ophelia) Residence Hall (DUHM, Windsor Halls) | `massing_duhme_ophelia_residence_hall_1bb4e9c` | `r04` | 11 |
 | Campus Edge on Pierce (134 Pierce St.) | `massing_campus_edge_343e3d8` | `r03` | 11 |
 | Stewart Cooperative House (SOST, 800 Northwestern Ave.) | `massing_house_1089875810_8c9b95d` | `r02` | 11 |
+| Frances M. Shealy Residence Hall (SHLY, Windsor Halls) | `massing_shealy_frances_m_residence_hall_a210e50` | `r03` | 11 |
