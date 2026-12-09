@@ -1,0 +1,475 @@
+{
+  "building_id": "ray_w_herrick_laboratories",
+  "building_name": "Ray W. Herrick Laboratories (HLAB \u2014 2013 Center for High Performance Buildings Facility)",
+  "official_gis_fid": 878,
+  "official_building_number": "1675",
+  "official_code": "HLAB",
+  "address": "177 S. Russell Street, West Lafayette, IN 47907-2099",
+  "distinct_from": "massing_herrick_laboratories_2138103 (Purdue GIS FID 246 / live FID 566, code HERL, bldg #1077, 140 S. Martin Jischke Drive \u2014 original 1920s/1958 Herrick Acoustics barn facility located ~42 m WNW)",
+  "mode": "exterior_only",
+  "compiled_at": "2026-12-09",
+  "local_coordinate_frame": "metres, +X east, +Y north, +Z up above Class-2 perimeter ground median G0 = 188.708 m NAVD88 (619.12 ftUS); placement_origin_xy_m = [-531.9590659304099, -569.0631943790936] (WGS84 40.422275, -86.919972)",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Indiana GIO 2023-02-11 3-inch leaf-off orthophoto + annotated local-XY grid & Purdue GIS FID 878 footprint",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
+      "citation_url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/4",
+      "gis_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D878&outFields=*&outSR=4326&f=pjson",
+      "accessible_entry_url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BldgAccessibleEntry_view/FeatureServer/0",
+      "provider": "Indiana Geographic Information Office (IGIO) / Esri World Imagery + Purdue University Campus GIS",
+      "author_license": "Public statewide orthophoto reference (IGIO) and Purdue Campus GIS vector footprint",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "2023-02-11 (World_Imagery/MapServer/4 OBJECTID 1294854: SRC_DATE=20230211, SRC_RES=0.0762 m, SRC_ACC=0.15 m, NICE_NAME=Indiana2023)",
+      "faces_covered": [
+        "all_98_simplified_and_126_raw_fid878_perimeter_edges",
+        "all_roof_tiers_north_wing_central_penthouse_living_labs_and_se_zinc_cube",
+        "rooftop_chillers_skylight_exhaust_curbs_and_solar_trellis",
+        "south_accessible_entrance_HLAB1_and_surrounding_sidewalks_and_russell_street"
+      ],
+      "approximate_viewpoint": {
+        "type": "nadir_orthophoto",
+        "position_local_xyz_m": [
+          0.0,
+          0.0,
+          600.0
+        ],
+        "heading_deg": 0.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s01_esri_2023_z20_ortho_and_fid878_grid.jpg",
+      "size": [
+        1600,
+        1020
+      ],
+      "bytes": 286468,
+      "sha256": "1dfec233c9b425bdc88daf2e7e2d5ce68eb7c889c4eb42139c70914a010821fa"
+    },
+    {
+      "id": "S02",
+      "title": "USGS / Indiana Statewide 2018-04-20 3DEP QL2 LiDAR DSM & orthographic N-S / E-W elevation cross-sections (in2018_29951880_12.copc.laz)",
+      "url": "https://lidar.digitalforestry.org/QL2_3DEP_LiDAR_IN_2017_2019/Tippecanoe_Co_2018_3DEP/Elev18_LAS1.4SPW_IN/copc/in2018_29951880_12.copc.laz",
+      "provider": "Indiana Geographic Information Office / USGS 3DEP QL2 Airborne LiDAR",
+      "author_license": "Public domain (State of Indiana / USGS 3DEP)",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "2018-04-20 leaf-off acquisition (EPSG:2968 + NAVD88 ftUS, 54,133 cropped returns)",
+      "faces_covered": [
+        "perimeter_class2_ground_datum_188.708m_navd88",
+        "north_2story_roof_deck_9.501m_parapet_10.686m_and_chillers_11.177m",
+        "east_and_west_highbay_2story_roof_decks_9.553m",
+        "central_3story_penthouse_and_living_labs_roof_deck_15.045m",
+        "central_atrium_skylight_15.812m_and_south_solar_trellis_16.671m",
+        "south_2story_brick_parapet_10.659m_and_south_entry_canopy_3.956m",
+        "se_dark_zinc_cube_deck_9.693m_and_parapet_10.888m"
+      ],
+      "approximate_viewpoint": {
+        "type": "airborne_lidar_dsm_and_sections",
+        "position_local_xyz_m": [
+          0.0,
+          0.0,
+          1000.0
+        ],
+        "heading_deg": null
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s02_lidar_3dep_2018_dsm_and_sections.jpg",
+      "size": [
+        1600,
+        1120
+      ],
+      "bytes": 318729,
+      "sha256": "a2db395a1338e46cdc7262e589ac00144e95a649ff2d31b1561c34c6fccb6177"
+    },
+    {
+      "id": "S03",
+      "title": "Indiana GIO 4-epoch orthophoto comparison (2005 pre-construction, 2013 newly completed 3-in, 2018 leaf-off, 2023 current 3-in)",
+      "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2011_2013_Imagery/ImageServer",
+      "alt_urls": [
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2005_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_2018_Imagery/ImageServer",
+        "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer"
+      ],
+      "provider": "Indiana Geographic Information Office (IGIO)",
+      "author_license": "Public domain / State of Indiana public GIS imagery",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "2005 / 2013 / 2018 / 2023-02-11",
+      "faces_covered": [
+        "chronological_site_evolution_2005_to_2023",
+        "roof_skylight_4x2_grid_walk_pads_goosenecks_and_two_8fan_chiller_banks",
+        "west_plaza_2015_sculpture_addition_outside_building_footprint"
+      ],
+      "approximate_viewpoint": {
+        "type": "orthophoto_series",
+        "position_local_xyz_m": [
+          0.0,
+          0.0,
+          800.0
+        ],
+        "heading_deg": 0.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s03_igio_multiyear_orthos_2005_2013_2018_2023.jpg",
+      "size": [
+        1600,
+        1040
+      ],
+      "bytes": 211487,
+      "sha256": "c27361f7bd05099d95947800b31bb18d38bc6f7010a769c6174f2a7393988514"
+    },
+    {
+      "id": "S04",
+      "title": "Purdue University News Service 2013 opening hero photograph from SSE sidewalk (Mark Simons)",
+      "url": "https://www.purdue.edu/newsroom/archive/releases/2013/Q4/purdues-new-herrick-labs-building-open-for-business.html",
+      "image_url": "https://www.purdue.edu/uns/images/2013/herrick-newbuilding.jpg",
+      "provider": "Purdue University News Service",
+      "author_license": "Purdue University photo / Mark Simons; institutional press photograph downscaled for research verification",
+      "retrieved_date": "2026-10-25 / verified 2026-12-09",
+      "capture_date": "2013-10 (published 2013-10-31)",
+      "faces_covered": [
+        "south_facade_full_width_E97_to_E14",
+        "sw_2story_curtainwall_corner_bay_3x4",
+        "south_2story_brick_frame_3_bays_of_4x2_ribbon_windows",
+        "3rd_floor_living_labs_3bay_double_skin_and_1bay_louvered_single_skin",
+        "south_recessed_main_entrance_and_tie_rod_canopy_E09",
+        "tall_south_brick_blade_pier_E11_E13",
+        "se_dark_zinc_cube_south_and_east_faces_E14_E15"
+      ],
+      "approximate_viewpoint": {
+        "type": "ground_photo",
+        "position_local_xyz_m": [
+          28.0,
+          -52.0,
+          1.65
+        ],
+        "heading_deg": 318.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s04_purdue_2013_sw_to_se_hero_mark_simons.jpg",
+      "size": [
+        1600,
+        861
+      ],
+      "bytes": 323482,
+      "sha256": "407e25e2024de0faa50fedc70b67893cc019173c06b832e43073f9d3d3eae217"
+    },
+    {
+      "id": "S05",
+      "title": "Purdue Center for High Performance Buildings (CHPB) elevated SE-to-NW drone hero oblique + native East/Roof detail crop",
+      "url": "https://chpb.engineering.purdue.edu/",
+      "image_url": "https://chpb.engineering.purdue.edu/wp-content/uploads/2025/02/banner-herrick-aerial.jpg",
+      "provider": "Purdue University Center for High Performance Buildings (CHPB)",
+      "author_license": "Purdue University institutional media; downscaled reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "ca. 2019-2024 summer daylight",
+      "faces_covered": [
+        "east_russell_street_facade_full_length_E15_to_E53",
+        "south_facade_full_length_E97_to_E14",
+        "3rd_floor_east_silver_metal_wall_and_4x2_atrium_skylight",
+        "east_stepped_brick_piers_and_3story_east_stairwell_vertical_window_E29_E35",
+        "east_recessed_highbay_curtainwall_E37_and_central_corrugated_penthouse",
+        "east_thermal_wing_3bay_floor1_ribbon_windows_E45_and_ne_loading_portal_E47_E52",
+        "ne_solid_brick_engine_bay_E53_and_rooftop_exhaust_stacks"
+      ],
+      "approximate_viewpoint": {
+        "type": "elevated_drone_oblique",
+        "position_local_xyz_m": [
+          68.0,
+          -78.0,
+          22.0
+        ],
+        "heading_deg": 322.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s05_purdue_chpb_se_drone_aerial_and_zoom.jpg",
+      "size": [
+        1600,
+        1080
+      ],
+      "bytes": 418477,
+      "sha256": "24485b7bf4735c58d2c9a2067f5d610f2233ef3611365fb32b90469055e460c4"
+    },
+    {
+      "id": "S06",
+      "title": "Multi-light SE comparison: Nov 2026 Purdue Newsroom daylight view (S. Russell St) & CHPB sunset/dusk view",
+      "url": "https://www.purdue.edu/newsroom/2026/Q4/purdue-engineering-lab-specializing-in-hvac-engines-building-systems-earns-international-quality-management-certification/",
+      "image_url": "https://www.purdue.edu/newsroom/wp-content/uploads/2026/11/herrick-isocert.jpg",
+      "alt_image_url": "https://chpb.engineering.purdue.edu/wp-content/uploads/2025/02/Herrick_Exterior-Night_1920x1080-1024x576.jpg",
+      "provider": "Purdue University Newsroom / Center for High Performance Buildings",
+      "author_license": "Purdue University photos (daylight & dusk); downscaled comparison plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "2026-11 (top) / ca. 2020-2024 dusk (bottom)",
+      "faces_covered": [
+        "south_and_east_facades_in_direct_sun_vs_sunset_dusk",
+        "interior_glazing_transmission_living_labs_east_stairwell_se_corner_and_highbay"
+      ],
+      "approximate_viewpoint": {
+        "type": "ground_photos_day_and_dusk",
+        "position_local_xyz_m": [
+          48.0,
+          -68.0,
+          1.65
+        ],
+        "heading_deg": 324.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s06_purdue_2026_se_street_and_chpb_dusk_comparison.jpg",
+      "size": [
+        1400,
+        1560
+      ],
+      "bytes": 395708,
+      "sha256": "9a73fafc4a863119986b3d3a12ac2c17ee897cb50da87bfaa029a6226a119ae9"
+    },
+    {
+      "id": "S07",
+      "title": "Herrick Newsletters (Summer 2013 & Winter 2014): Frontal West Elevation, South Main Entry Close-Up, SW Oblique & Dedication",
+      "url": "https://engineering.purdue.edu/Herrick/about/news/Newsletter/2013-summer-newsletter_color.pdf",
+      "alt_url": "https://engineering.purdue.edu/Herrick/about/news/Newsletter/2014-winter_color.pdf",
+      "provider": "Purdue University Ray W. Herrick Laboratories Official Newsletter",
+      "author_license": "Purdue University Herrick Laboratories publication; downscaled reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "Summer 2013 & November 2013",
+      "faces_covered": [
+        "west_facade_frontal_E76_to_E96",
+        "west_solid_brick_thermal_wing_wall_and_basement_areaway_E76",
+        "west_highbay_8x6_curtainwall_and_bifold_door_E78",
+        "west_corrugated_penthouse_with_2_vertical_clerestory_slots",
+        "west_3story_stair_tower_E80_and_recessed_west_entrance_E81_E82",
+        "west_2story_brick_and_silver_metal_2bay_office_facade_E88",
+        "west_3rd_floor_smooth_silver_metal_wall_and_double_skin_west_end_profile",
+        "sw_corner_west_curtainwall_return_E92_and_south_entry_vestibule_5col_grid_E09"
+      ],
+      "approximate_viewpoint": {
+        "type": "ground_and_elevated_photos",
+        "position_local_xyz_m": [
+          -56.0,
+          -14.0,
+          1.7
+        ],
+        "heading_deg": 88.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s07_herrick_2013_west_elevation_and_sw_oblique.jpg",
+      "size": [
+        1440,
+        1180
+      ],
+      "bytes": 370261,
+      "sha256": "b8445ed2b6d5150f8ac66334ccbc8fe216bf6f5ea8f21ae9f391a5bdb1318d9a"
+    },
+    {
+      "id": "S08",
+      "title": "Herrick Newsletters (Winter 2014-2015 & Summer 2015): West High-Bay/Entry Close-Up & NW Loading Portal / NW Engine Brick Wall",
+      "url": "https://engineering.purdue.edu/Herrick/about/news/Newsletter/2015-spring-summer_color.pdf",
+      "alt_url": "https://engineering.purdue.edu/Herrick/about/news/Newsletter/2014-2015-winter-color.pdf",
+      "provider": "Purdue University Ray W. Herrick Laboratories Official Newsletter",
+      "author_license": "Purdue University Herrick Laboratories publication; downscaled reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "July 2014 (bottom) & July 17, 2015 (top)",
+      "faces_covered": [
+        "west_highbay_bifold_curtainwall_penthouse_maintenance_door_stair_and_west_canopy",
+        "nw_loading_portal_E71_E75_overhead_door_with_2_transoms_and_exit_door_in_silver_metal",
+        "nw_engine_test_cell_solid_brick_west_wall_E70_and_wall_sconce"
+      ],
+      "approximate_viewpoint": {
+        "type": "ground_closeups",
+        "position_local_xyz_m": [
+          -28.0,
+          26.0,
+          1.65
+        ],
+        "heading_deg": 75.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s08_herrick_2014_2015_west_entry_and_nw_loading_bay.jpg",
+      "size": [
+        1300,
+        1580
+      ],
+      "bytes": 534556,
+      "sha256": "5598d83242f2d28f9bf2852feda01b51bdc5246bba20b914e800c69a727f1d6e"
+    },
+    {
+      "id": "S09",
+      "title": "Flad Architects portfolio photographs: East (E37) & West (E78) High-Bay Hydraulic Bi-Fold Glazed Overhead Doors & Curtainwalls",
+      "url": "https://www.flad.com/work/?page=purdue-center-high-performance-buildings",
+      "image_urls": [
+        "https://www.flad.com/content/images/purdue-center-high-performance-buildings_4.jpg",
+        "https://www.flad.com/content/images/purdue-center-high-performance-buildings_2.jpg"
+      ],
+      "provider": "Flad Architects (Design Architect)",
+      "author_license": "Copyright Flad Architects; downscaled architectural reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "ca. 2014 post-completion architectural photography",
+      "faces_covered": [
+        "east_highbay_curtainwall_E37_8col_x_6row_with_4x4_bifold_overhead_door",
+        "west_highbay_curtainwall_E78_see_through_alignment_to_mjis",
+        "highbay_interior_glazing_partitions_and_exposed_trusses_visible_through_glass"
+      ],
+      "approximate_viewpoint": {
+        "type": "exterior_and_through_portal_closeups",
+        "position_local_xyz_m": [
+          25.0,
+          -4.2,
+          1.65
+        ],
+        "heading_deg": 270.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s09_flad_highbay_east_west_bifold_curtainwalls.jpg",
+      "size": [
+        1320,
+        1580
+      ],
+      "bytes": 527810,
+      "sha256": "835e6ea2a64cab6121a2029e4fd8585aeea759a75a63cfda0456616acc243245"
+    },
+    {
+      "id": "S10",
+      "title": "Pepper Construction, Herrick Facilities & Flad Architects close-ups: 3rd-Floor Double-Skin vs Single-Skin Facade, Catwalk & Canopy Tie Rods",
+      "url": "https://www.pepperconstruction.com/project/purdue-university-center-high-performance-buildings",
+      "alt_urls": [
+        "https://engineering.purdue.edu/Herrick/about/facilities/livinglabs",
+        "https://www.flad.com/work/?page=purdue-center-high-performance-buildings"
+      ],
+      "provider": "Pepper Construction / Purdue Herrick Laboratories / Flad Architects",
+      "author_license": "Copyright Pepper Construction, Purdue University & Flad Architects; downscaled reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "ca. 2014",
+      "faces_covered": [
+        "3rd_floor_living_labs_west_3bays_9col_x_4row_projected_double_skin_curtainwall",
+        "double_skin_east_return_glazed_maintenance_door_and_walkable_grating_cavity",
+        "3rd_floor_living_labs_east_4th_bay_3col_recessed_single_skin_and_louver_trellis",
+        "2nd_floor_south_terrace_brick_parapet_coping_and_pipe_guardrails",
+        "south_entry_canopy_diagonal_tie_rods_and_tall_brick_blade_pier_E11_E13"
+      ],
+      "approximate_viewpoint": {
+        "type": "terrace_and_cavity_closeups",
+        "position_local_xyz_m": [
+          11.5,
+          -33.2,
+          11.2
+        ],
+        "heading_deg": 295.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s10_pepper_and_herrick_living_lab_double_skin_details.jpg",
+      "size": [
+        1440,
+        1340
+      ],
+      "bytes": 374375,
+      "sha256": "e2ffbb16432799bb7ab4b82577216fb2bbf0df951b1d0b8ff40e64ed72ff6ee5"
+    },
+    {
+      "id": "S11",
+      "title": "Herrick Newsletters (Spring/Fall 2012 & Summer 2013): North Engine Test Cells Translucent Kalwall Panels, Double Doors & Structural Framing",
+      "url": "https://engineering.purdue.edu/Herrick/about/news/Newsletter/2013-summer-newsletter_color.pdf",
+      "alt_urls": [
+        "https://engineering.purdue.edu/Herrick/about/news/Newsletter/fall2012-c.pdf",
+        "https://engineering.purdue.edu/Herrick/about/news/Newsletter/spr2012-c.pdf"
+      ],
+      "provider": "Purdue University Ray W. Herrick Laboratories Official Newsletter",
+      "author_license": "Purdue University Herrick Laboratories publication; downscaled reference plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "Spring 2012, Fall 2012 & Summer 2013",
+      "faces_covered": [
+        "north_facade_4_engine_test_cells_E56_E68_translucent_kalwall_grids_and_double_doors",
+        "north_structural_frame_and_east_cmu_steel_framing_of_se_cube_and_stair_core"
+      ],
+      "approximate_viewpoint": {
+        "type": "north_portal_and_construction_views",
+        "position_local_xyz_m": [
+          -22.0,
+          52.0,
+          8.0
+        ],
+        "heading_deg": 145.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s11_north_engine_cells_kalwall_and_construction_sheet.jpg",
+      "size": [
+        1400,
+        1020
+      ],
+      "bytes": 258688,
+      "sha256": "ea7b44d859ee3503c50e0bf6fe29e04246d9b03f22516805ef3e94348aac54af"
+    },
+    {
+      "id": "S12",
+      "title": "Herrick Laboratories 2011-2012 Annual Report p. 15: 1st, 2nd & 3rd Floor Architectural Plans (1/16\"=1'-0\" w/ Column Grids) & Elevations",
+      "url": "https://engineering.purdue.edu/Herrick/about/news/AnnualReports/2012%20fall.pdf",
+      "provider": "Purdue University Ray W. Herrick Laboratories (AEI & Flad Architects drawings)",
+      "author_license": "Purdue University Herrick Laboratories Annual Report; 400-DPI vector extraction downscaled to 1600 px",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "Fall 2012 (design-stage architectural plans & elevations; reconciled against 2013-2026 photos)",
+      "faces_covered": [
+        "architectural_column_grids_A_to_V_and_1_to_15_with_exact_imperial_dimensions",
+        "floor_1_2_3_exterior_wall_door_window_stair_and_overhead_door_locations",
+        "south_and_east_design_elevations_and_sw_aerial_massing"
+      ],
+      "approximate_viewpoint": {
+        "type": "architectural_plans_and_elevations",
+        "position_local_xyz_m": [
+          0.0,
+          0.0,
+          500.0
+        ],
+        "heading_deg": 0.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s12_herrick_2012_architectural_plans_and_elevations.jpg",
+      "size": [
+        1600,
+        1572
+      ],
+      "bytes": 404935,
+      "sha256": "b9e6d529d2f3053524fd9f752ce766375e9cdaaa975bc66b0e55977161f1549b"
+    },
+    {
+      "id": "S13",
+      "title": "Contemporary West & NW Context: MJIS Upper Lounge View (Education Snapshots) & 2026 Purdue ECN Cam 92 NW Brick Corner",
+      "url": "https://educationsnapshots.com/projects/13508/purdue-university-martin-c-jischke-hall-innovation-wing/",
+      "provider": "Education Snapshots (BSA LifeStructures / MJIS) & Purdue Engineering Computer Network (ECN Cam 92)",
+      "author_license": "Downscaled contextual verification plate",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "ca. 2020 (top) & 2026 (bottom)",
+      "faces_covered": [
+        "west_courtyard_context_between_mjis_herl_and_hlab",
+        "nw_solid_brick_corner_E69_E70_and_north_apron"
+      ],
+      "approximate_viewpoint": {
+        "type": "elevated_west_and_sw_roof_views",
+        "position_local_xyz_m": [
+          -42.0,
+          12.0,
+          11.5
+        ],
+        "heading_deg": 55.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s13_mjis_elevated_west_context_and_ecn_nw_cam.jpg",
+      "size": [
+        1400,
+        1480
+      ],
+      "bytes": 436018,
+      "sha256": "836045a325821a5f020e6b7dd803daa4e7fd73dd2cc6b5145a81f24b58a6b79c"
+    },
+    {
+      "id": "S14",
+      "title": "First-pass R2 baseline asset renders (SHA 5dfe15ad317d..., 80 objects, 8.1/10 first-pass grade)",
+      "url": "audit/ray_w_herrick_refine/BUILD_RECORD_R2.md",
+      "provider": "PurdueBlender repository first-pass audit (audit/ray_w_herrick_refine/preview_r2.png & south_r2.png)",
+      "author_license": "Project internal baseline audit renders",
+      "retrieved_date": "2026-12-09",
+      "capture_date": "2026-10-25",
+      "faces_covered": [
+        "baseline_model_se_oblique_and_south_elevation_for_discrepancy_audit"
+      ],
+      "approximate_viewpoint": {
+        "type": "baseline_renders",
+        "position_local_xyz_m": [
+          48.0,
+          -65.0,
+          22.0
+        ],
+        "heading_deg": 325.0
+      },
+      "path": "audit/ray_w_herrick_laboratories/second_pass/sources/s14_first_pass_r2_baseline_renders_and_discrepancy_map.jpg",
+      "size": [
+        1400,
+        1560
+      ],
+      "bytes": 139986,
+      "sha256": "3e14c0490aabac306d3646a2e9c109fdd02a6b3869eb58c21cc4e4b26f9b781b"
+    }
+  ]
+}
