@@ -1,0 +1,436 @@
+{
+  "asset_id": "massing_earhart_hall_0f14209",
+  "rank": 165,
+  "official_name": "Amelia Earhart Residence Hall (ERHT)",
+  "address": "1275 First Street, West Lafayette, IN 47906",
+  "built": "1964 (Architect: Walter Scholer & Associates; Earhart Dining Court 2003 award-winning marketplace renovation by Scholer Corp. & Ricca Newmark Design)",
+  "manifest_contract": {
+    "asset_file": "modular/buildings/massing_earhart_hall_0f14209.blend",
+    "scene": "Building_massing_earhart_hall_0f14209",
+    "collection": "Asset_massing_earhart_hall_0f14209",
+    "kind": "massing",
+    "coordinate_frame": "identity_campus_world_m",
+    "baseline_sha256": "4a5e0da6703f732583ffffc7a8697cd9515f84c6b9be1e0aefa0a0b1ec5f9994"
+  },
+  "gis_feature": {
+    "service": "Purdue ArcGIS BuildingShapes",
+    "fid": 61,
+    "bldg_abbr": "ERHT",
+    "vertices": 109,
+    "world_bounds_xy_m": [
+      [
+        -997.573,
+        -911.43
+      ],
+      [
+        -209.65,
+        -139.099
+      ]
+    ],
+    "span_xy_m": [
+      86.144,
+      70.551
+    ],
+    "principal_angle_deg": -0.103
+  },
+  "lidar_2018_ndhm_heights_m": {
+    "source_tile": "in2018_29951885_12_ndhm.tif (Indiana 2018 5-ft 3DEP LiDAR NDHM, EPSG:2966)",
+    "west_east_tower_roof_parapet": 21.0,
+    "west_east_tower_rooftop_penthouse": 25.85,
+    "central_south_colonnade_parapet": 6.45,
+    "sw_dining_entrance_pavilion_parapet": 6.45,
+    "sw_se_covered_portico_roof": 5.1,
+    "central_dining_mid_zone_roof": 7.5,
+    "central_ns_spine_roof": 8.4,
+    "central_rooftop_mech_penthouse": 11.45,
+    "nw_ne_low_kitchen_wings_roof": 4.2,
+    "nw_north_service_block_roof": 4.5
+  },
+  "source_count": 24,
+  "sources": [
+    {
+      "file": "earhart_standard_room_layout.svg",
+      "type": "official_plan",
+      "date": "2026-10-26",
+      "sha256": "f0d75f3d54b3c745faa2d7ac4a8dc6a3843c5866dad50111cf2faf42d8a76409",
+      "bytes": 58753,
+      "view": "Official Purdue University Residences Earhart Hall standard double room layout (11'6.5\" x 16'4\" x 8'1\" ceiling)"
+    },
+    {
+      "file": "esri_z19_earhart_clean.png",
+      "type": "orthophoto",
+      "date": "leaf-off",
+      "sha256": "9eb583495875f26cb3670651209855caa0b0482158fc294fec8429aa750b4089",
+      "bytes": 789793,
+      "view": "Esri World Imagery z19 leaf-off aerial showing exact H-plan massing, twin rooftop mechanical penthouses, central 11.4m dining-hub mechanical penthouse, 4.1m NW/NE low kitchen wings, north loading dock, circular Earhart statue plaza & courtyard paths"
+    },
+    {
+      "file": "esri_z19_earhart_gis_overlay.png",
+      "type": "gis_overlay",
+      "date": "leaf-off",
+      "sha256": "3c77532cf40e414537367d384d787769999f2ab6ba0096144bc6d4232b340ba6",
+      "bytes": 787589,
+      "view": "Purdue GIS FID 61 polygon overlaid on Esri z19 aerial confirming sub-decimeter alignment of towers, south colonnade fins, SW dining entrance pavilion, and north service wings"
+    },
+    {
+      "file": "ndhm_heights_earhart_2018.json",
+      "type": "lidar_ndhm",
+      "date": "2018",
+      "sha256": "429136c133ee09a671199395dc4b988597e5e772ee77288175355b41cafece18",
+      "bytes": 12298,
+      "view": "Indiana 2018 5-ft 3DEP LiDAR NDHM (in2018_29951885_12_ndhm.tif, EPSG:2966) sampled across 14 zones + 4m grid"
+    },
+    {
+      "file": "odyssey_earhart_exterior_2015.jpg",
+      "type": "published_photo",
+      "date": "2015",
+      "sha256": "a3a64c4c06cb8989cda5cb0420a24b2c5c2ab5cecf773bbfd1f2321a1bc37140",
+      "bytes": 204643,
+      "view": "SE First Street view showing brushed-silver EARHART HALL dimensional lettering on East Tower South end wall, limestone watertable, 10-bay South limestone fin colonnade, and West Tower rooftop fluted-metal penthouse"
+    },
+    {
+      "file": "pinola_earhart_daw05955_L_2026-10-12.jpg",
+      "type": "published_photo",
+      "date": "2026-10-12",
+      "sha256": "a2a51a5a6152fd7e499bf2d7325ed8de3d117a559173ee23e902ae63aa1ba63d",
+      "bytes": 196043,
+      "view": "Dave Wegiel / Pinola Photo closeup of Earhart Dining Court SW entrance canopy, EARHART DINING COURT lettering, 8-ft bronze Amelia Earhart statue on inscribed rounded limestone pedestal, brick pavers, SW covered portico, and West Tower inner vertical ribbon windows"
+    },
+    {
+      "file": "purdue_building_shapes_erht_2026-10-26.geojson",
+      "type": "gis_footprint",
+      "date": "2026-10-26",
+      "sha256": "a71efa4d8300e731bcfea505e77be97cb4cb6b89261d01726b2a4c4fc74ffa9e",
+      "bytes": 5141,
+      "view": "Purdue ArcGIS BuildingShapes FID 61 (ERHT) exact 109-vertex footprint polygon in EPSG:4326"
+    },
+    {
+      "file": "purdue_building_shapes_layer_metadata_2026-10-26.json",
+      "type": "gis_metadata",
+      "date": "2026-10-26",
+      "sha256": "d2a7d5c51143397c63ab420ae284f06f22b8db773e8c167643b78a9e050ce07f",
+      "bytes": 32256,
+      "view": "Purdue ArcGIS BuildingShapes layer metadata"
+    },
+    {
+      "file": "sv_01_south_center_colonnade.jpg",
+      "type": "street_view",
+      "date": "2026-03",
+      "sha256": "1b5b1532e73e9b9130688b518866e939ad2ae6a5b6aa54f90a26b2174adb8f8a",
+      "bytes": 264213,
+      "view": "Straight-on South view across First Street showing full 10-bay limestone-fin colonnade, SW Dining Court entrance, SE covered portico, blank brick inner tower cores above dining court, and twin rooftop penthouses",
+      "gsv": {
+        "pano_id": "bZjJL5WG5qIkuqVgsQ1Ang",
+        "lat": 40.42532480415222,
+        "lon": -86.92494853839916,
+        "xy": [
+          -954.0,
+          -230.43
+        ],
+        "heading": 1.66,
+        "pitch": 12.0,
+        "fov": 76.0
+      }
+    },
+    {
+      "file": "sv_02_sw_dining_entrance.jpg",
+      "type": "street_view",
+      "date": "2026-03",
+      "sha256": "55600170fe59dbc68b1b4839c03cd77e773fb3a186450e1a0ce905eecc9e9aed",
+      "bytes": 177639,
+      "view": "SW courtyard oblique showing SW covered residential portico (5 steps + recessed glazed doors), 3-bay Dining Court entrance pavilion with canopy/lettering/statue, central 11.4m rooftop penthouse peeking behind, and 5 vertical window columns on West Tower south inner wing",
+      "gsv": {
+        "pano_id": "HUugYKghHA0zVV-MitWXsQ",
+        "lat": 40.42532136060934,
+        "lon": -86.92519652970981,
+        "xy": [
+          -975.03,
+          -230.81
+        ],
+        "heading": 10.11,
+        "pitch": 14.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_03_sw_corner_tower.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "8a249dd1369b0c03211d32b8da129811fde101a25a982b19afe0319d71d04468",
+      "bytes": 313265,
+      "view": "SW corner from First St & MacArthur Dr showing bus shelter, boxwood perimeter hedges, limestone base, and West Tower SW brick corner",
+      "gsv": {
+        "pano_id": "yzkEUBJmB0NJFlVv8VGX5A",
+        "lat": 40.425398103227025,
+        "lon": -86.92577078829291,
+        "xy": [
+          -1023.73,
+          -222.29
+        ],
+        "heading": 54.03,
+        "pitch": 16.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_04_se_corner_tower.jpg",
+      "type": "street_view",
+      "date": "2026-03",
+      "sha256": "fed57c51b93cb397492d8dfcf68a18f2b14d6d3bbceeabcb2d423253f0d9273d",
+      "bytes": 193813,
+      "view": "SE corner leaf-off hero oblique showing full 8-story East Tower (1 limestone ground floor + 7 upper brick floors), centered vertical window column + EARHART HALL lettering on South end wall, 18-column East facade with S stair door, and rooftop penthouse",
+      "gsv": {
+        "pano_id": "CJS3lwmjxl_7pD_P0SYY3w",
+        "lat": 40.425342587843126,
+        "lon": -86.92423383620918,
+        "xy": [
+          -893.38,
+          -228.46
+        ],
+        "heading": 314.86,
+        "pitch": 16.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_05_west_south_macarthur.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "e1804a23d6981a1eb9529d6d3f89476062b7958d71f3159871363881568a1e79",
+      "bytes": 378738,
+      "view": "West facade south half from MacArthur Dr showing limestone base, South stairwell white double exit door + 5 steps + solid brick shaft above, vertical pale-taupe spandrel ribbons, and rooftop ribbed-metal penthouse w/ caged steel ladder",
+      "gsv": {
+        "pano_id": "UVqstSkuUvrzjJKm5Q7E6w",
+        "lat": 40.4255969705959,
+        "lon": -86.92578936443482,
+        "xy": [
+          -1025.31,
+          -200.21
+        ],
+        "heading": 74.85,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_06_west_mid_macarthur.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "c2030811d8b672d623fc4e906094d882f5edfcdea4a8e723ac4e8eedb15e31be",
+      "bytes": 331685,
+      "view": "West facade mid-section clearly showing all 8 tiers (1 limestone base + 7 brick upper stories), 3-tier silver-aluminum awning windows, pale-taupe vertical spandrels, and rooftop penthouse",
+      "gsv": {
+        "pano_id": "yFIdN6z8-GK3t0tozd-7lw",
+        "lat": 40.42586151372906,
+        "lon": -86.92578615374414,
+        "xy": [
+          -1025.03,
+          -170.83
+        ],
+        "heading": 96.02,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_07_west_north_macarthur.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "25e749ce83ae7b1c1003ea29497745a20d556c44e128c60ed6382360cf9a0d36",
+      "bytes": 381485,
+      "view": "West facade north half confirming North stairwell door + 2 northernmost window columns",
+      "gsv": {
+        "pano_id": "fSipNkD3nb73IVO3uuGfUg",
+        "lat": 40.426137107301436,
+        "lon": -86.92578378394849,
+        "xy": [
+          -1024.83,
+          -140.23
+        ],
+        "heading": 116.34,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_08_nw_corner_macarthur.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "43d6f0535bb86dfab46865dcffbeb11c267b464d32e61b753f253adc308a8ad0",
+      "bytes": 370367,
+      "view": "NW corner from MacArthur Dr confirming solid brick corner + centered North end window strip and north service parking lot",
+      "gsv": {
+        "pano_id": "ESF6ctuVpr7Vhvl8BaUdMA",
+        "lat": 40.42632016631554,
+        "lon": -86.92578332527836,
+        "xy": [
+          -1024.79,
+          -119.9
+        ],
+        "heading": 123.29,
+        "pitch": 14.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_09_east_south_earhartdr.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "b2fe94999c86c2e52fe79b20cb4b87078fa80055966fd928fe53d0e6365a87b9",
+      "bytes": 204399,
+      "view": "Unobstructed East facade south half from Earhart Dr confirming exact 2 + [2-bay solid brick Stair S w/ white double door & 5 steps] + 14 middle bays rhythm, 1 limestone base + 7 brick floors, and rooftop ribbed-metal penthouse w/ caged ladder",
+      "gsv": {
+        "pano_id": "_jF1NzD-D4dgC7cy1q6oKg",
+        "lat": 40.42563545052623,
+        "lon": -86.92410937955198,
+        "xy": [
+          -882.83,
+          -195.94
+        ],
+        "heading": 277.2,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_10_east_mid_earhartdr.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "5254919289f0fed6e8396a125a83551c30dcf121656799390763f8a9a70d22c5",
+      "bytes": 252736,
+      "view": "East facade mid-section showing continuous 14-column middle window rhythm and rooftop penthouse",
+      "gsv": {
+        "pano_id": "lzYQRuSJ6KJD1Of6Z3rh8Q",
+        "lat": 40.42582159283472,
+        "lon": -86.92411090850548,
+        "xy": [
+          -882.96,
+          -175.27
+        ],
+        "heading": 272.34,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_11_east_north_earhartdr.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "acdc6f6f698420d9ebaf435102dca9f91781ddc69e4e2a3d10bcc664e2c7fe4d",
+      "bytes": 242359,
+      "view": "Unobstructed East facade north half confirming symmetric [2-bay solid brick Stair N w/ white double door & 5 steps] + 2 North end window columns",
+      "gsv": {
+        "pano_id": "7Ik5_XG0Ew33CFJn_H4Ncg",
+        "lat": 40.42609701551846,
+        "lon": -86.92411381351702,
+        "xy": [
+          -883.2,
+          -144.68
+        ],
+        "heading": 251.48,
+        "pitch": 18.0,
+        "fov": 78.0
+      }
+    },
+    {
+      "file": "sv_12_ne_corner_earhartdr.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "f514b42b324bead429e03266702cad2ad4d93a127e15bab2be8a384e5a0c2c08",
+      "bytes": 272141,
+      "view": "NE corner oblique confirming centered single vertical window column on East Tower North end wall, low red-brick 1-story NE kitchen wing + central 2-story brick massing behind, and north parking lot retaining wall",
+      "gsv": {
+        "pano_id": "MWXBdknudcvmccd9t3ikrA",
+        "lat": 40.42637561797858,
+        "lon": -86.92411366062169,
+        "xy": [
+          -883.19,
+          -113.75
+        ],
+        "heading": 232.61,
+        "pitch": 14.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_13_sw_tower_first_st.jpg",
+      "type": "street_view",
+      "date": "2019-08",
+      "sha256": "ace0f54ddb7e04527b51d63778e86deb6ce289db39c47749fd6eea071d374b3b",
+      "bytes": 361124,
+      "view": "South end wall of West Tower from First Street confirming centered single vertical window column (1 limestone base + 7 brick floors) and NO lettering on West Tower",
+      "gsv": {
+        "pano_id": "EHAUkNeSNylQyrGiaysWIA",
+        "lat": 40.42531782398888,
+        "lon": -86.92544688955748,
+        "xy": [
+          -996.26,
+          -231.2
+        ],
+        "heading": 15.79,
+        "pitch": 16.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_14_south_far_full_elev.jpg",
+      "type": "street_view",
+      "date": "2026-03",
+      "sha256": "57869b5f4bd1bfe953b20c5cbb571ebda1bdf7614001bef01555799c67ae2169",
+      "bytes": 254824,
+      "view": "Wide South elevation from First Street confirming full H-plan symmetry, 10-bay colonnade, SW/SE porticos, twin rooftop penthouses, and South courtyard boxwood hedges",
+      "gsv": {
+        "pano_id": "bZjJL5WG5qIkuqVgsQ1Ang",
+        "lat": 40.42532480415222,
+        "lon": -86.92494853839916,
+        "xy": [
+          -954.0,
+          -230.43
+        ],
+        "heading": 359.99,
+        "pitch": 14.0,
+        "fov": 82.0
+      }
+    },
+    {
+      "file": "sv_15_se_colonnade_entry.jpg",
+      "type": "street_view",
+      "date": "2026-03",
+      "sha256": "32a556c13bef273a3f5f315204674743ed84523caf3b87ad9c3c2b520b2c3d51",
+      "bytes": 259622,
+      "view": "Close SE oblique showing narrow glazed exit bay between 10-bay colonnade and SE covered portico, 5 concrete steps + recessed white double doors inside SE portico, central rooftop penthouse, and EARHART HALL lettering on East Tower",
+      "gsv": {
+        "pano_id": "nNau6waAz8tJAFSsfO0JKg",
+        "lat": 40.42533019329427,
+        "lon": -86.92459527853782,
+        "xy": [
+          -924.04,
+          -229.83
+        ],
+        "heading": 342.53,
+        "pitch": 10.0,
+        "fov": 74.0
+      }
+    },
+    {
+      "file": "sv_16_north_ne_dock_view.jpg",
+      "type": "street_view",
+      "date": "2023-07",
+      "sha256": "938eb30e45905b6b88496ee871428271d5c1246f4b67efddb75db97a8eb8117a",
+      "bytes": 259454,
+      "view": "NE view along Earhart Dr showing East Tower North stairwell door, 2 North end bays, bike railing, and North service court",
+      "gsv": {
+        "pano_id": "ExjCcvKhCsurR40rTJP4GA",
+        "lat": 40.42619011907357,
+        "lon": -86.92411289614499,
+        "xy": [
+          -883.12,
+          -134.35
+        ],
+        "heading": 255.8,
+        "pitch": 8.0,
+        "fov": 70.0
+      }
+    }
+  ]
+}
