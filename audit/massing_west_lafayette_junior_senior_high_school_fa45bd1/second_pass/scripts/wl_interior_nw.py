@@ -39,8 +39,11 @@ def _furnish_classroom(b_furn, x0, x1, y0, y1, z0, board_wall="+X"):
             add_curved_chair(b_furn, rx, ry - 0.72, z0 + 0.010, yaw=0.0, mat_seat="fabric_charcoal", style="cafe")
 
 
-def build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn):
-    """Populate NW 2-story wing, Central Commons/Guidance & North classrooms (0/0 SAT!)."""
+def build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn, b_l2):
+    """Populate NW 2-story wing, Central Commons/Guidance & North classrooms (0/0 SAT!).
+    All L2 structure & furnishings go cleanly into `b_l2` so L1 cutaway plans (`plan_01`, `plan_02`)
+    hide L2 completely without casting overhead dark shadows on L1 rooms!
+    """
     z0 = Z_L1_TOP
     z2 = Z_L2_TOP
 
@@ -107,6 +110,8 @@ def build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn):
     _furnish_classroom(b_furn, 93.0, 114.2, 978.8, 986.4, z0, "-X")
     _furnish_classroom(b_furn, 93.0, 114.2, 987.2, 998.0, z0, "-X")
     _furnish_classroom(b_furn, 93.0, 114.2, 998.8, 1005.2, z0, "-X")
+    for cy_w in (982.5, 992.5, 1002.0):
+        add_area_light(col, root, f"L_WestCls_{int(cy_w)}", 103.5, cy_w, Z_L1_CEIL - 0.20, 3.0, 4.0, 260.0)
 
     # Commercial Kitchen Stainless Prep Islands & Coolers (X=115.2..127.8, Y=978.8..995.6)
     for ky in (982.5, 987.5, 992.5):
@@ -115,6 +120,7 @@ def build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn):
             for ky_l in (-0.52, 0.52):
                 b_furn.cylinder_z(kx_l, ky + ky_l, z0 + 0.018, z0 + 0.822, 0.025, "chrome", segs=6)
     b_furn.box(115.4, 116.6, 980.0, 994.0, z0 + 0.018, z0 + 2.25, "galv")  # Walk-in stainless coolers
+    add_area_light(col, root, "L_Kitchen_1", 121.5, 987.5, Z_L1_CEIL - 0.20, 3.0, 5.0, 260.0)
 
     # Central Student Commons & Guidance Suite (X=138.6..161.6, Y=987.0..1002.6)
     for tx in (142.2, 146.8, 153.5, 158.2):
@@ -124,33 +130,35 @@ def build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn):
             b_furn.cylinder_z(tx + 0.75, ty, z0 + 0.018, z0 + 0.702, 0.03, "steel_dark", segs=6)
             add_curved_chair(b_furn, tx - 0.45, ty - 0.92, z0 + 0.010, yaw=0.0, mat_seat="fabric_navy", style="cafe")
             add_curved_chair(b_furn, tx + 0.45, ty + 0.92, z0 + 0.010, yaw=math.pi, mat_seat="fabric_navy", style="cafe")
-    add_troffer(b_ceil, col, root, "L_Commons_1", 144.0, 994.5, Z_L1_CEIL, 0.65, 1.30, 180.0)
-    add_troffer(b_ceil, col, root, "L_Commons_2", 156.0, 994.5, Z_L1_CEIL, 0.65, 1.30, 180.0)
+    add_troffer(b_ceil, col, root, "L_Commons_1", 144.0, 994.5, Z_L1_CEIL, 0.65, 1.30, 220.0)
+    add_troffer(b_ceil, col, root, "L_Commons_2", 156.0, 994.5, Z_L1_CEIL, 0.65, 1.30, 220.0)
 
-    # North Academic Classrooms (X=129.0..161.6, Y=1003.4..1024.8)
+    # North Academic Classrooms (X=129.0..161.6, Y=1003.4..1024.8) + South Collab Classroom (X=162.4..185.2, Y=978.4..1002.6)
     _furnish_classroom(b_furn, 129.2, 149.4, 1003.6, 1024.4, z0, "+X")
     _furnish_classroom(b_furn, 150.2, 161.6, 1003.6, 1024.4, z0, "-Y")
+    _furnish_classroom(b_furn, 163.0, 184.6, 979.0, 1002.0, z0, "+X")
+    add_area_light(col, root, "L_NorthCls_1", 139.0, 1014.0, Z_L1_CEIL - 0.20, 3.5, 5.0, 260.0)
+    add_area_light(col, root, "L_NorthCls_2", 156.0, 1014.0, Z_L1_CEIL - 0.20, 3.0, 5.0, 260.0)
+    add_area_light(col, root, "L_SouthCollab", 173.8, 990.5, Z_L1_CEIL - 0.20, 4.0, 5.0, 280.0)
 
     # -----------------------------------------------------------------------
-    # 4. L2 WEST & NORTH ACADEMIC CLASSROOMS (VISIBLE THROUGH EXT_09 & PLAN_02!)
+    # 4. L2 WEST & NORTH ACADEMIC CLASSROOMS (STRICTLY IN `b_l2` -> ZERO L1 PLAN SHADOWS!)
     # -----------------------------------------------------------------------
-    # L2 interior partitions & ceilings strictly >= 20 mm above L2 floor slabs (z = 3.69 -> 3.71..3.735!)
-    b_int.box(92.6, 134.2, 977.8, 1014.8, 3.710, 3.735, "carpet")
-    b_int.box(135.2, 209.4, 1003.4, 1025.0, 3.710, 3.735, "carpet")
-    b_int.box(135.2, 221.0, 976.8, 1002.6, 3.710, 3.735, "terrazzo")
-    build_seamless_partition(b_int, "X", 114.8, 978.0, 1014.6, doors=[(983.0, 984.6, "door"), (993.0, 994.6, "door"), (1003.0, 1004.6, "door")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "Y", 986.8, 92.8, 114.6, z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "Y", 998.4, 92.8, 114.6, z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "Y", 1003.0, 135.4, 161.8, doors=[(150.0, 153.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "Y", 1003.0, 162.2, 187.8, doors=[(174.0, 177.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "Y", 1003.0, 188.2, 209.2, doors=[(196.0, 199.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "X", 162.0, 977.0, 1024.8, doors=[(990.0, 992.5, "open"), (1012.0, 1014.5, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    build_seamless_partition(b_int, "X", 188.0, 977.0, 1024.8, doors=[(990.0, 992.5, "open"), (1012.0, 1014.5, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
-    # Furnish L2 classrooms along West & North & East wings so `plan_02` and `ext_09` windows look rich!
-    _furnish_classroom(b_furn, 93.2, 114.2, 978.4, 986.4, 3.745, "-X")
-    _furnish_classroom(b_furn, 93.2, 114.2, 987.2, 998.0, 3.745, "-X")
-    _furnish_classroom(b_furn, 93.2, 114.2, 998.8, 1014.2, 3.745, "-X")
-    _furnish_classroom(b_furn, 136.0, 161.4, 1003.6, 1024.4, 3.745, "-Y")
-    _furnish_classroom(b_furn, 162.6, 187.4, 1003.6, 1024.4, 3.745, "-Y")
-    _furnish_classroom(b_furn, 188.6, 209.0, 1003.6, 1024.4, 3.745, "-Y")
-    _furnish_classroom(b_furn, 188.6, 220.4, 977.4, 1002.2, 3.745, "+X")
+    b_l2.box(92.6, 134.2, 977.8, 1014.8, 3.710, 3.735, "carpet")
+    b_l2.box(135.2, 209.4, 1003.4, 1025.0, 3.710, 3.735, "carpet")
+    b_l2.box(135.2, 221.0, 976.8, 1002.6, 3.710, 3.735, "terrazzo")
+    build_seamless_partition(b_l2, "X", 114.8, 978.0, 1014.6, doors=[(983.0, 984.6, "door"), (993.0, 994.6, "door"), (1003.0, 1004.6, "door")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "Y", 986.8, 92.8, 114.6, z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "Y", 998.4, 92.8, 114.6, z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "Y", 1003.0, 135.4, 161.8, doors=[(150.0, 153.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "Y", 1003.0, 162.2, 187.8, doors=[(174.0, 177.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "Y", 1003.0, 188.2, 209.2, doors=[(196.0, 199.0, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "X", 162.0, 977.0, 1024.8, doors=[(990.0, 992.5, "open"), (1012.0, 1014.5, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    build_seamless_partition(b_l2, "X", 188.0, 977.0, 1024.8, doors=[(990.0, 992.5, "open"), (1012.0, 1014.5, "open")], z0=3.755, z1=Z_L2_CEIL - 0.02)
+    _furnish_classroom(b_l2, 93.2, 114.2, 978.4, 986.4, 3.745, "-X")
+    _furnish_classroom(b_l2, 93.2, 114.2, 987.2, 998.0, 3.745, "-X")
+    _furnish_classroom(b_l2, 93.2, 114.2, 998.8, 1014.2, 3.745, "-X")
+    _furnish_classroom(b_l2, 136.0, 161.4, 1003.6, 1024.4, 3.745, "-Y")
+    _furnish_classroom(b_l2, 162.6, 187.4, 1003.6, 1024.4, 3.745, "-Y")
+    _furnish_classroom(b_l2, 188.6, 209.0, 1003.6, 1024.4, 3.745, "-Y")
+    _furnish_classroom(b_l2, 188.6, 220.4, 977.4, 1002.2, 3.745, "+X")

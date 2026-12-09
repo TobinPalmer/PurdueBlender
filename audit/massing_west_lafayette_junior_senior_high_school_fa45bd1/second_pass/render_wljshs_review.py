@@ -345,7 +345,7 @@ def get_camera_specs():
         ("int_09_kelly_auditorium_stage",   (174.0, 961.0, 4.6),  (124.0, 961.0, 2.2),  20, "INT", 1280, 720),
         ("int_10_pac_slate_lobby",          (184.4, 951.2, 1.62), (179.0, 959.5, 1.65), 20, "INT", 1280, 720),
         ("int_11_dining_commons_cafeteria", (171.5, 908.5, 2.0),  (171.5, 938.0, 2.2),  20, "INT", 1280, 720),
-        ("int_12_varsity_red_devils_gym",   (198.8, 947.5, 3.6),  (208.2, 910.0, 3.3),  20, "INT", 1280, 720),
+        ("int_12_varsity_red_devils_gym",   (197.2, 947.5, 3.6),  (208.2, 910.0, 3.4),  20, "INT", 1280, 720),
         # --- FLOORPLAN CUTAWAYS (2 views) ---
         ("plan_01_campus_l1_cutaway",       (155.0, 962.0, 180.0),(155.0, 962.0, 0.5), 165, "PLAN", 1200, 1200),
         ("plan_02_east_academic_zoom",      (192.0, 995.0, 80.0), (192.0, 995.0, 0.5),  68, "PLAN", 1200, 1200),
@@ -364,9 +364,10 @@ def render_views(rev_dir, shard_idx, shard_total):
     scene.collection.objects.link(cam)
     scene.camera = cam
 
-    # Prepare cutaway visibility toggling (hide roofs & ceilings only for PLAN shots!)
+    # Prepare cutaway visibility toggling (hide roofs, ceilings & L2 upper floors only for L1 PLAN shots!)
     ceil_obj = bpy.data.objects.get("WLJSHS_Interior_Ceilings")
     roof_obj = bpy.data.objects.get("WLJSHS_Exterior_Roofs")
+    l2_obj = bpy.data.objects.get("WLJSHS_Upper_Floors_L2")
 
     specs = get_camera_specs()
     my_specs = [s for idx, s in enumerate(specs) if idx % shard_total == shard_idx]
@@ -380,8 +381,10 @@ def render_views(rev_dir, shard_idx, shard_total):
                 ceil_obj.hide_render = True
             if roof_obj:
                 roof_obj.hide_render = True
-            # True horizontal architectural section cut cleanly at Z = 3.20 m (slices off L2/L3 cleanly!)
-            cam_data.clip_start = float(loc[2]) - 3.20
+            if l2_obj:
+                l2_obj.hide_render = True
+            # True horizontal section cut at Z = 3.72 m (keeps Learning Stair landing bright, zero L2 shadows!)
+            cam_data.clip_start = float(loc[2]) - 3.72
         else:
             cam_data.type = "PERSP"
             cam_data.lens = float(lens)
@@ -390,6 +393,8 @@ def render_views(rev_dir, shard_idx, shard_total):
                 ceil_obj.hide_render = False
             if roof_obj:
                 roof_obj.hide_render = False
+            if l2_obj:
+                l2_obj.hide_render = False
 
         cam.location = Vector(loc)
         cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()

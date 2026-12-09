@@ -390,19 +390,23 @@ def make_signage():
     save_rgba(im, "wl_sign_stem_screen.png")
 
     # 14. Learning Stair KJG Bold Diagonal Black/White Architectural Mural + Red Devil Pride (int_01!)
+    # Diagonal stripes sit strictly on left (x<350) & right (x>1250) margins -> 100% unobstructed center lettering!
     W, H = 1600, 512
-    im = Image.new("RGBA", (W, H), (240, 240, 236, 255))
+    im = Image.new("RGBA", (W, H), (242, 242, 238, 255))
     d = ImageDraw.Draw(im)
-    # Bold geometric diagonal black architectural stripes matching KJG photo d552257c5d & 3434078b21!
-    d.polygon([(0, 0), (340, 0), (140, 512), (0, 512)], fill=(26, 30, 38, 255))
-    d.polygon([(410, 0), (540, 0), (310, 512), (185, 512)], fill=(26, 30, 38, 255))
-    d.polygon([(590, 120), (740, 512), (610, 512), (485, 190)], fill=(26, 30, 38, 255))
-    d.polygon([(1260, 0), (1440, 0), (1600, 380), (1600, 512), (1460, 512)], fill=(26, 30, 38, 255))
-    # Crisp crimson WL & RED DEVIL PRIDE centerpiece
+    # Left bold architectural chevrons (strictly x <= 350)
+    d.polygon([(0, 0), (210, 0), (90, 512), (0, 512)], fill=(26, 30, 38, 255))
+    d.polygon([(255, 0), (350, 0), (210, 512), (125, 512)], fill=(26, 30, 38, 255))
+    d.polygon([(368, 0), (392, 0), (252, 512), (228, 512)], fill=(168, 24, 30, 255))
+    # Right bold architectural chevrons (strictly x >= 1210)
+    d.polygon([(1208, 0), (1232, 0), (1372, 512), (1348, 512)], fill=(168, 24, 30, 255))
+    d.polygon([(1250, 0), (1345, 0), (1475, 512), (1390, 512)], fill=(26, 30, 38, 255))
+    d.polygon([(1390, 0), (1600, 0), (1600, 512), (1510, 512)], fill=(26, 30, 38, 255))
+    # Crisp unobstructed crimson WL & RED DEVIL PRIDE centerpiece
     draw_centered(d, W, 62, "WL", get_font(168, True), (168, 24, 30, 255))
-    draw_centered(d, W, 256, "RED DEVIL PRIDE", get_font(76, True), (28, 30, 36, 255))
-    d.rectangle([580, 362, 1020, 376], fill=(168, 24, 30, 255))
-    draw_centered(d, W, 396, "JAMES R. GUY ACADEMIC WING", get_font(36, True), (96, 98, 104, 255))
+    draw_centered(d, W, 256, "RED DEVIL PRIDE", get_font(74, True), (28, 30, 36, 255))
+    d.rectangle([560, 362, 1040, 376], fill=(168, 24, 30, 255))
+    draw_centered(d, W, 396, "JAMES R. GUY ACADEMIC WING", get_font(36, True), (86, 88, 94, 255))
     save_rgba(im, "wl_sign_learning_mural.png")
 
 

@@ -58,16 +58,17 @@ def main():
     b_int = MeshBucket("WLJSHS_Interior_Structure", mats)
     b_ceil = MeshBucket("WLJSHS_Interior_Ceilings", mats)
     b_furn = MeshBucket("WLJSHS_Interior_Furnishings", mats)
+    b_l2 = MeshBucket("WLJSHS_Upper_Floors_L2", mats)
     b_glass = MeshBucket("WLJSHS_Exterior_Glazing", mats)
     b_iglass = MeshBucket("WLJSHS_Interior_Glazing", mats)
     b_site = MeshBucket("WLJSHS_Site_Landscaping", mats)
 
     build_exterior_shell(pts, b_ext, b_roof, b_int, b_glass, b_site)
     build_east_academic_interiors(col, root, b_int, b_ceil, b_furn, b_iglass)
-    build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn)
+    build_nw_and_central_interiors(col, root, b_int, b_ceil, b_furn, b_l2)
     build_west_athletic_pac_dining(col, root, b_int, b_ceil, b_furn, b_iglass)
 
-    for bucket in (b_ext, b_roof, b_int, b_ceil, b_furn, b_glass, b_iglass, b_site):
+    for bucket in (b_ext, b_roof, b_int, b_ceil, b_furn, b_l2, b_glass, b_iglass, b_site):
         bucket.to_object(col, root)
 
     # Configure clean Cycles CPU defaults (zero cameras/strays saved in asset!)

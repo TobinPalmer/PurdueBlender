@@ -236,7 +236,6 @@ def build_west_athletic_pac_dining(col, root, b_int, b_ceil, b_furn, b_iglass):
         b_furn.pipe((sx_sg, 940.65, z0 + 1.56), (sx_sg, 940.30, z0 + 1.40), 0.015, "chrome", segs=8)
     b_iglass.quad_uv((157.5, 940.32, z0 + 1.40), (182.5, 940.32, z0 + 1.40),
                      (182.5, 940.64, z0 + 1.56), (157.5, 940.64, z0 + 1.56), "glass_int")
-    b_furn.box(156.5, 185.5, 940.8, 941.1, z0 + 2.38, z0 + 2.45, "emit_warm")
     b_furn.sign_on_wall("-Y", 171.5, 944.6, 3.05, 14.0, 2.40, "WL_Sign_Servery", frame_mat="oak_light")
     # Blonde-Oak Dining Tables w/ Smooth Curved Black Cafe Chairs + Paneled Oak Banquette Booths!
     for tx in (166.5, 171.5, 176.5):
@@ -311,7 +310,7 @@ def build_west_athletic_pac_dining(col, root, b_int, b_ceil, b_furn, b_iglass):
     b_furn.quad_uv((121.0, 909.0, z0 + 0.018), (146.0, 909.0, z0 + 0.018),
                    (146.0, 940.0, z0 + 0.018), (121.0, 940.0, z0 + 0.018), "gym_court")
     # Unobstructed Elevated Glowing Red Devils LED Scoreboard + 5 IHSAA State Championship Banners!
-    b_furn.sign_on_wall("+Y", 207.9, 901.6, 7.15, 6.40, 2.40, "WL_Sign_Scoreboard", frame_mat="steel_dark")
+    b_furn.sign_on_wall("+Y", 207.9, 901.6, 7.35, 6.40, 2.35, "WL_Sign_Scoreboard", frame_mat="steel_dark")
     b_furn.sign_on_wall("-Y", 207.9, 954.3, 6.20, 4.40, 4.40, "WL_Sign_Pride", frame_mat="crimson")
     for k in range(5):
         bx = 199.5 + k * 4.2
