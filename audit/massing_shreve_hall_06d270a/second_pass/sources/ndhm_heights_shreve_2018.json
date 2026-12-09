@@ -1,0 +1,143 @@
+{
+  "tile": "in2018_29951885_12_ndhm.tif",
+  "source_url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951885_12_ndhm.tif",
+  "crs": "EPSG:2966",
+  "zones": {
+    "West_Tower_North": {
+      "n": 225,
+      "p10_m": 20.66,
+      "med_m": 20.78,
+      "p90_m": 25.85,
+      "max_m": 26.06
+    },
+    "West_Tower_Mid": {
+      "n": 225,
+      "p10_m": 20.75,
+      "med_m": 20.83,
+      "p90_m": 25.84,
+      "max_m": 25.89
+    },
+    "West_Tower_South": {
+      "n": 225,
+      "p10_m": 20.67,
+      "med_m": 20.75,
+      "p90_m": 20.82,
+      "max_m": 21.07
+    },
+    "East_Tower_North": {
+      "n": 225,
+      "p10_m": 20.63,
+      "med_m": 20.78,
+      "p90_m": 25.8,
+      "max_m": 25.99
+    },
+    "East_Tower_Mid": {
+      "n": 225,
+      "p10_m": 20.68,
+      "med_m": 21.04,
+      "p90_m": 25.88,
+      "max_m": 26.11
+    },
+    "East_Tower_South": {
+      "n": 225,
+      "p10_m": 20.65,
+      "med_m": 20.71,
+      "p90_m": 20.75,
+      "max_m": 20.94
+    },
+    "North_Center_Colonnade": {
+      "n": 225,
+      "p10_m": 6.28,
+      "med_m": 6.42,
+      "p90_m": 6.65,
+      "max_m": 6.83
+    },
+    "NW_Entry_Portico": {
+      "n": 225,
+      "p10_m": 5.02,
+      "med_m": 5.12,
+      "p90_m": 7.33,
+      "max_m": 20.63
+    },
+    "NE_Entry_Portico": {
+      "n": 225,
+      "p10_m": 5.09,
+      "med_m": 5.22,
+      "p90_m": 7.56,
+      "max_m": 20.77
+    },
+    "Center_Main_Commons": {
+      "n": 225,
+      "p10_m": 3.91,
+      "med_m": 7.37,
+      "p90_m": 10.88,
+      "max_m": 11.38
+    },
+    "Center_South_Core": {
+      "n": 225,
+      "p10_m": 7.48,
+      "med_m": 7.84,
+      "p90_m": 11.55,
+      "max_m": 11.68
+    },
+    "Center_South_Projecting_Wing": {
+      "n": 225,
+      "p10_m": 4.26,
+      "med_m": 7.89,
+      "p90_m": 8.69,
+      "max_m": 8.72
+    },
+    "SW_Low_Wing": {
+      "n": 225,
+      "p10_m": 3.08,
+      "med_m": 3.96,
+      "p90_m": 4.7,
+      "max_m": 8.7
+    },
+    "SE_Low_Wing": {
+      "n": 225,
+      "p10_m": 3.87,
+      "med_m": 4.15,
+      "p90_m": 4.93,
+      "max_m": 21.38
+    }
+  },
+  "penthouses": {
+    "west_tower_penthouse": {
+      "x": [
+        -994.0,
+        -987.0
+      ],
+      "y": [
+        -65.0,
+        -46.0
+      ],
+      "med_m": 25.83,
+      "max_m": 26.06
+    },
+    "east_tower_penthouse": {
+      "x": [
+        -924.0,
+        -916.0
+      ],
+      "y": [
+        -64.0,
+        -45.0
+      ],
+      "med_m": 25.81,
+      "max_m": 26.11
+    },
+    "center_penthouse": {
+      "x": [
+        -976.0,
+        -952.0
+      ],
+      "y": [
+        -99.0,
+        -57.0
+      ],
+      "med_m": 11.26,
+      "max_m": 11.68
+    }
+  }
+}

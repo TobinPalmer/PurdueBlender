@@ -1,0 +1,157 @@
+{
+  "asset_id": "massing_shreve_hall_06d270a",
+  "building_name": "Eleanor B. Shreve Residence Hall (SHRV, Rank 169)",
+  "source_count": 30,
+  "sources": [
+    {
+      "file": "esri_z19_shreve_clean.png",
+      "bytes": 767807,
+      "sha256": "9374c814d42d0bb3e2bd85122eb4192ac6626261cf61f4592bb773e1df89671f"
+    },
+    {
+      "file": "esri_z19_shreve_gis_overlay.png",
+      "bytes": 761844,
+      "sha256": "1977d8b81aff4d002e7c166dfe1101be1b01bafc48c182d589bf2b22a2392934"
+    },
+    {
+      "file": "gsv_shots_meta.json",
+      "bytes": 5444,
+      "sha256": "4f211298f2dcce604dd997d4fedde49ea97319b3173157aaa3a314ccd0ae04f9"
+    },
+    {
+      "file": "ndhm_heights_shreve_2018.json",
+      "bytes": 2673,
+      "sha256": "33d11d3be5afc68eebec683782e748a63e896611b05ce1a798eaf19138604ffa"
+    },
+    {
+      "file": "ndhm_shreve_height_map.png",
+      "bytes": 2668,
+      "sha256": "0e908bf9c2f5ae6d6f1d06f0dd3f4fe1993061ef38b047cd09147be68040a471"
+    },
+    {
+      "file": "purdue_building_shapes_shrv_fid258.json",
+      "bytes": 3468,
+      "sha256": "7d58c575973c92f2b2ed547a0cc776bfe9c02d2440b53af113712f863fefe2bb"
+    },
+    {
+      "file": "purdue_shreve_bed.jpg",
+      "bytes": 118444,
+      "sha256": "1e3782ddafe5a116973c3e414db8ae956665e1b08b79690efa4df8672ebdb48e"
+    },
+    {
+      "file": "purdue_shreve_closet_diagram.png",
+      "bytes": 817052,
+      "sha256": "7658637352a85a3961b1a8bed3ca110c7bbff5ee05deb5dfeafc98b3128fbfad"
+    },
+    {
+      "file": "purdue_shreve_desk.jpg",
+      "bytes": 58879,
+      "sha256": "f7a6b1a77cc2998224d9ca2d8d91cd3bb0c92be0a76f6aa5cf995288a4660ab6"
+    },
+    {
+      "file": "purdue_shreve_loft.jpg",
+      "bytes": 130595,
+      "sha256": "ec8bb88b1b47f262d1d20e080a9d587c34ed35eca8890270f90ec38f2405916c"
+    },
+    {
+      "file": "purdue_shreve_page.html",
+      "bytes": 54717,
+      "sha256": "0f487664a3ae154db69a0044f24e9397548bac43dfbd722114690804c16c8175"
+    },
+    {
+      "file": "purdue_shreve_room_dto.jpg",
+      "bytes": 80905,
+      "sha256": "23df154dd6a6a7799a0628118effcd4de414dc3e216a138d338deea4b144872f"
+    },
+    {
+      "file": "purdue_shreve_ursc_interior_2021.jpg",
+      "bytes": 687299,
+      "sha256": "ac9ef4df07ba8f1c6620700f8c472053838ba1a2c5cfcfea2dc566a312357d34"
+    },
+    {
+      "file": "purdue_ursc_banner.jpg",
+      "bytes": 86364,
+      "sha256": "435069b35eb4c66f15bf4fd101788b06030cb9e536285754fbdb20fd711cff56"
+    },
+    {
+      "file": "purdue_ursc_page.html",
+      "bytes": 49478,
+      "sha256": "ba79f1ece33fc276a67ca3720945e2f8961be1ecb39c068f753a6e1292870929"
+    },
+    {
+      "file": "shreve_entrance_photo_ref.jpg",
+      "bytes": 47936,
+      "sha256": "32ae7f662e9c894078826a686bded0fe2646ebb19333c614f4890b7e8a4ab179"
+    },
+    {
+      "file": "sv_01_north_center_colonnade.jpg",
+      "bytes": 170185,
+      "sha256": "f24baf47c0c172ab46d0ac4ee12482867d384dfe5429bd997dfb2f96fade3c28"
+    },
+    {
+      "file": "sv_02_nw_entry_tower.jpg",
+      "bytes": 191861,
+      "sha256": "41617920e5353ab087f4c8644fc9225ac25acb7389da826cff91a0f49f95ced4"
+    },
+    {
+      "file": "sv_03_ne_entry_tower.jpg",
+      "bytes": 204565,
+      "sha256": "1df61850b68494d314dd4ac6b4bc6f5b36f669821bfcf521ff1f69fe92fe0643"
+    },
+    {
+      "file": "sv_04_nw_corner_3rd_macarthur.jpg",
+      "bytes": 260619,
+      "sha256": "b5b07ebe3c53cfc6825ea5ad663331fec3b2786a31636370944cc53f6740a849"
+    },
+    {
+      "file": "sv_05_ne_corner_3rd_earhartdr.jpg",
+      "bytes": 182071,
+      "sha256": "51eab95ee9c00e0d32edee923018aeb1b40e630f71e8ad5d5c275184267a269f"
+    },
+    {
+      "file": "sv_06_north_west_oblique.jpg",
+      "bytes": 194174,
+      "sha256": "57bde4a4e856c744abbdd52d0b0b9967dae0eb090eb31b6ca21778ff3096b150"
+    },
+    {
+      "file": "sv_07_west_north_macarthur.jpg",
+      "bytes": 364163,
+      "sha256": "3011f305f56055404c6937570019ed0ac813a1f1da82b884e605acfc53811436"
+    },
+    {
+      "file": "sv_08_west_mid_macarthur.jpg",
+      "bytes": 354075,
+      "sha256": "9bd10b360c799b947bad74b4d0f3b561cbda79c0a4136082ee09247e586c06a5"
+    },
+    {
+      "file": "sv_09_west_south_macarthur.jpg",
+      "bytes": 333875,
+      "sha256": "53e60a6e75663d01e783f32897a78378c1887a0c07c60957a0f22d40738ea764"
+    },
+    {
+      "file": "sv_10_sw_corner_macarthur.jpg",
+      "bytes": 379973,
+      "sha256": "594019f5c260e650f07ffd21f9665eb43c063e51d20a93395ad123a66f6dc947"
+    },
+    {
+      "file": "sv_11_east_north_earhartdr.jpg",
+      "bytes": 321502,
+      "sha256": "5264312599d1c4321e2dbed76c5f5e827c073d6b5c4b89f8e1e57f7ef24546ec"
+    },
+    {
+      "file": "sv_12_east_mid_earhartdr.jpg",
+      "bytes": 338461,
+      "sha256": "8f9c9918f11c683ea3137e454abc34907642681638d202c32645a180f7362e53"
+    },
+    {
+      "file": "sv_13_east_south_earhartdr.jpg",
+      "bytes": 295498,
+      "sha256": "1b2939b00a89bde9ee6eff43545be6ca2c7a62ba8bc5702b4e82aebba6fd08b3"
+    },
+    {
+      "file": "sv_14_se_corner_earhartdr.jpg",
+      "bytes": 327616,
+      "sha256": "e5ccca6a7dbc427082cdd72c2c5624b164b22c150f05278603262d306542d43a"
+    }
+  ]
+}
