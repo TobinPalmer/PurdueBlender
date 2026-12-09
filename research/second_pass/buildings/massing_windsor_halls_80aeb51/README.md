@@ -1,14 +1,14 @@
 # Windsor Halls (`massing_windsor_halls_80aeb51`) — Second-Pass Exterior Research Dossier
 
 - **Queue rank:** 102 · **Stable ID:** `massing_windsor_halls_80aeb51` · **Second-pass owner:** Rossen
-- **Mode:** `exterior_only` (`AGENT_BRIEF.md` §1.6 & `SESSION_2026-12-08.md` §A/§C)
+- **Scope / Mode:** `exterior_and_interior` (`AGENT.md` 10/10 exterior & interior target; exterior dossier 2026-12-08, interior dossier extended 2026-12-09 in [interior_layout.md](interior_layout.md))
 - **Official Purdue GIS identity (`BuildingShapesZip4`, `FIDs 63–66`):**
   - **`FID 63` (`WARN`):** **Martha E. & Eugene K. Warren Residence Hall** (`Bldg #1271`, `4000-WHFS-1271`), **203 N. Russell Street**, West Lafayette, IN 47906-4240.
   - **`FID 64` (`WOOD`):** **Elizabeth G. & William R. Wood Residence Hall** (`Bldg #1279`, `4000-WHFS-1279`), **205 N. Russell Street**, West Lafayette, IN 47906-4241 (houses the Windsor Halls Main Office, Room 147 / 131).
   - **`FID 65` (`VAWT`):** **Everett B. Vawter Residence Hall** (`Bldg #1257`, `4000-WHFS-1257`), **211 N. Russell Street**, West Lafayette, IN 47906-4238.
   - **`FID 66` (`WDC`):** **Windsor Dining Court** (`Bldg #1271`, `WDC`), **203 / 205 N. Russell Street**, West Lafayette, IN 47906.
 - **Dossier date:** 2026-12-08 · **Status:** Construction-ready exterior dossier with explicit `Measured` vs. `Photo-calibrated` vs. `Estimated` classifications and a bounded gap register (§8).
-- **Companion files:** [coverage_matrix.md](coverage_matrix.md), [viewpoint_log.json](viewpoint_log.json), [discrepancy_checklist.md](discrepancy_checklist.md), [research_report.md](research_report.md), and [reference_index.json](../../../../audit/massing_windsor_halls_80aeb51/second_pass/reference_index.json) (`S01`–`S18`).
+- **Companion files:** [interior_layout.md](interior_layout.md), [coverage_matrix.md](coverage_matrix.md), [viewpoint_log.json](viewpoint_log.json), [discrepancy_checklist.md](discrepancy_checklist.md), [research_report.md](research_report.md), and [reference_index.json](../../../../audit/massing_windsor_halls_80aeb51/second_pass/reference_index.json) (`S01`–`S29`).
 
 ---
 
@@ -285,17 +285,12 @@ Cross-checked across neutral daylight (`S04`, `S06`), direct afternoon sun (`S07
 
 ---
 
-## 7. Exterior-Only Interior Note & Glazing-Backing Requirements (`AGENT_BRIEF.md` §1.6)
+## 7. Interior Layout Cross-Reference & Glazing-Backing Rules (`AGENT.md` & `AGENT_BRIEF.md` §1.5)
 
-- **Mode:** `exterior_only` — **do NOT author `interior_layout.md` or expand interior room modeling**.
-- **Existing First-Pass Interior Status (`build_windsor_halls.py` L323–371):** The baseline asset contains small low-wall schematic cutaway slices (`"SCHEMATIC INTERIOR (not a surveyed floor plan)"` in Warren, Wood, and Vawter at `floor_z = zbase + 3.2 m`, plus `"SCHEMATIC DINING INTERIOR"` in `FID 66` at **`z = -2.65 m`**), corresponding to provisional level **`placeholder`** (generic isolated vignette boxes, not full-building floor slabs).
-  - **CRITICAL Subgrade Fix Allowed by `AGENT_BRIEF.md` §1.5 & §1.6:** Baseline's `"SCHEMATIC DINING INTERIOR"` sits at **`z = -2.65 m`**, which drops `SP_Ground` below grade and causes a visible exterior plinth defect! When carrying existing interior objects forward (`§1.6`), raise/clamp the dining interior slice to **`Z >= +0.05 m`** so `min_z >= 0.000 m`, and ensure none of the schematic slices clip through exterior walls or windows.
-- **What Must Show Through Glazing (`§1.6` Exterior Rubric Rule):** Add continuous horizontal dark-neutral **floor slabs** (`Z = +1.22, +4.85, +7.93, +11.01 m`) and **recessed interior backing planes / subtle warm-taupe drapery/blind planes** (`~0.35 m` behind glass — matching the pale curtains visible inside casements in `S04, S07, S10, S13`!) with semi-reflective architectural glass (`IOR 1.50`, low transmission/dark interior backing) so exterior renders show zero hollow black voids, sky see-throughs, or slab-cuts across windows.
-- **Catalog of Public Interior Evidence Found (for future interior pass reference only):**
-  1. **Wood Hall (`FID 64`):** `RGCollaborative` (`Image1–Image3` cached in `cache/.../refs/photos/`, `S07b`): lower-level blue/orange study lounge (`2×2` transomed casements), purple/green main living room with ornamental plaster ceiling, stone fireplace & oak bookcases.
-  2. **Warren Hall (`FID 63`):** `SchoolDesigns` (`1208asu064a–066a`, `1208asu065a–e` cached): restored ornamental/coffered lounge with limestone mantel & quarter-sawn oak wainscot, polychrome lobby tile, basement laundry/lounge supergraphics.
-  3. **Windsor Dining Court (`FID 66`):** `Purdue e-Archives` (`pbuildings/2836, 2995, 3037`) & `SchoolDesigns` (`611asu027b–d`, `808asu075b–e`): earth-toned clay tile, oak-paneled dining rooms, gas fireplace lounge, and open-kitchen curved wood-slat servery stations.
-  4. **Generic Room Diagrams:** `Purdue Housing` (`windsor_rmlayout_1.svg`, `windsor_rmlayout_2.svg` — generic `14 × 16 ft` single/double room furniture illustrations).
+- **Full Interior Dossier:** See [interior_layout.md](interior_layout.md) (`S07b`, `S19`–`S29`) for the complete 4-component level schedule, sub-grade omission inventory (`Z < 0.000 m`), double-loaded chevron corridor cross-sections (`11.28 m` / `13.31 m`), straight N–S/E–W lobby axes, 9 stairwells & 4 passenger elevators, signature lounges (*Wood 1F plaster living room*, *Wood SW lower study/media lounge*, *Warren 1F coffered living room*, *Vawter On-The-Go!*, and *Windsor Dining Court's 8-station marketplace, East cathedral pavilion, Fireside lounge & 100-seat Betty Arnsman Room*), calibrated interior materials, and measured student room modules (`S28`). *(Note: sidebar thumbnails `1208asu064a` & `1208asu066a` on Warren's SchoolDesigns page depict Chase Legacy Center and Shealy Hall and are excluded from Warren evidence; `1208asu065a–b/c/e` [`S21`–`S22`] are Warren's authentic interiors.)*
+- **Existing First-Pass Interior Status (`build_windsor_halls.py` L323–371):** The baseline asset contains small low-wall schematic cutaway slices (`"SCHEMATIC INTERIOR (not a surveyed floor plan)"` in Warren, Wood, and Vawter at `floor_z = zbase + 3.2 m`, plus `"SCHEMATIC DINING INTERIOR"` in `FID 66` at **`z = -2.65 m`**), corresponding to provisional level **`placeholder`**.
+  - **CRITICAL Subgrade Rule (`Z >= 0.000 m`):** Baseline's `"SCHEMATIC DINING INTERIOR"` at `z = -2.65 m` drops `SP_Ground` by `2.80 m`. Replace/upgrade it into the full above-grade interior layout in [interior_layout.md](interior_layout.md) with `FID 66` and Wood `D14–D20` finished floors clamped strictly at **`Z = +0.08 m`** (`min_z >= 0.000 m`), and main hall floor slabs at **`Z = +1.22, +4.85, +7.93, +11.01 m`**.
+- **What Must Show Through Glazing (`interior_layout.md` §6):** Clear/semi-reflective architectural glass (`IOR 1.50`) revealing recessed vestibule foyers behind portals, open pier-free interiors inside projecting limestone/copper bay windows, short transom-bar valances in `1F` formal lounges, vaulted oak/slate-blue dining architecture behind `WDC` `C15–C29`, and varied pale cream curtains (`#DCD5C6`) + honey-oak student room furniture behind `1F–3F` bedroom casements (`zero slab/wall cuts across windows`).
 
 ---
 
