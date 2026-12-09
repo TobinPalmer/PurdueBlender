@@ -1,11 +1,11 @@
 # The Church of Jesus Christ of Latter-day Saints Institute of Religion — Second-Pass Exterior Construction Dossier
 
-- **Second-pass rank:** 58 (`Rossen`, mode: `exterior_only`)
+- **Second-pass rank:** 58 (`Rossen`, target: `exterior_and_interior` per `AGENT.md` — see [interior_layout.md](interior_layout.md) for full interior dossier)
 - **Stable building/asset ID:** `massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451`
 - **Mapped identity:** The Church of Jesus Christ of Latter-day Saints Institute of Religion (Purdue LDSSA / Lafayette YSA Ward), **14 Waldron Street, West Lafayette, IN 47906**; Purdue Campus Map `BuildingShapesZip4` **`FID 779`** (live service re-indexed as `FID 678`, `BLDG_ABBR = SOLDS`, `BUILDING_1 = 5014`)
 - **Parcel & legal title (`REF-09`):** Lots 6 & 7 of Stockton's Plat of West Lafayette, State Parcel ID `79-07-19-176-028.000-026` (Deed Book `313`, Pages `17` & `18`, owned by *Corporation of the Presiding Bishop of the Church of Jesus Christ of Latter-day Saints*)
 - **Reference condition:** Current post-2010 exterior condition verified across **2023 IndianaMap `3.05 cm/px` leaf-off orthophotography** (`REF-05`), **July 2023 Street View** (`REF-02`, `REF-03`, `REF-04`, `REF-06`), **2018 USGS/Indiana QL2 LiDAR** (`REF-05`), **Sept 2017 orthogonal Street View** (`REF-01`), and **2005 leaf-off orthophotography** (`REF-07`), confirming **zero exterior footprint, roof, or fenestration changes between 2005 and 2023**.
-- **Status:** Construction-ready second-pass exterior brief (`2026-12-08`, extending and preserving the `2026-10-30` provisional brief). Research only; no asset or builder modified.
+- **Status:** Construction-ready second-pass exterior + interior brief (`2026-12-09`, adding full interior evidence in [interior_layout.md](interior_layout.md) to the `2026-12-08` exterior brief and `2026-10-30` provisional brief). Research only; no asset or builder modified.
 
 ---
 
@@ -134,9 +134,9 @@ Observed across `REF-04` (`~21°` grazing oblique) and `REF-05` (`3.05 cm/px` or
 
 ---
 
-## 6. Interior Presence Note (`exterior_only` Mode) & Remaining Gaps
+## 6. Interior Dossier Cross-Reference & Remaining Gaps
 
-- **Current baseline interior status (`SHA 415a63df6bdb`):** `none` (single hollow shell mesh, zero interior slabs/walls, opaque zero-transmission glass). No public floor plan (`SOLDS.html` is internal-only; `PU_Occupie=N`) or public interior photograph was found. Under `AGENT_BRIEF.md` §1.6, do not model rooms, but **add clean glazing-support geometry** (`z = +0.32 m` floor slab, `z = +2.85 m` ceiling plane, and recessed foyer/corridor backing walls/blinds) so exterior renders show zero voids or sky leaks.
+- **Current baseline interior status (`SHA 415a63df6bdb`):** `none` (single hollow shell mesh, zero interior slabs/walls, opaque zero-transmission glass). Full second-pass interior evidence (`2026-12-09`) is documented in **[interior_layout.md](interior_layout.md)** (`REF-12`–`REF-16`, `AEC-01`, `BOILERLINK-01`), including five `1975–1981 Purdue Debris` interior photographs taken inside 14 Waldron St (`Student Lounge`, `Chapel / Combined Classroom Assembly Hall` with `2×4` ACT ceiling troffers and full-height accordion folding partitions, `12"×12"` VCT serving transition, oak-arm furniture, and window draperies; note `1978 Debris` p. 212 `REF-12C` also confirms the building opened by **1974–1975** with pin-mounted aluminum letters prior to the current limestone tablet), official Church `59'-0"` Domestic Institute Standard Plans (`INS05-02`/`INS05-03`, matching `FID 779`'s `58.96 ft` E–W width), through-glazing drapery/plant backing (`REF-14`), and a collision-free room schedule (`z_FFE = +0.32 m`, ACT ceilings `+2.76 / +2.94 m`, `z >= 0.00 m`).
 - **Explicit remaining gaps (documented honestly after bounded search):**
   1. **South elevation central/eastern wall (`s_SW = 4.54 .. 17.97 m`):** Vertical wall hidden behind mature trees from all public streets; `REF-05` ortho resolves the `s_SW ≈ 11.0 m` concrete threshold pad and `s_SW ≈ 12.1..16.1 m` 2-unit condenser pad, leaving whether any small high bathroom/utility window exists between `4.54 m` and `17.97 m` unverified.
   2. **East elevation close orthogonal stationing (`E-1..E-6`):** `REF-04` confirms 6 openings and `REF-05` confirms 7 inter-window shrubs, but the `~21°` oblique viewing angle leaves `±0.6–0.9 m` horizontal position uncertainty and conceals whether `E-4` (`near the parking walk spur`) is a window or a flush secondary door.

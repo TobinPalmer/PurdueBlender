@@ -2,8 +2,8 @@
   "building_id": "massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451",
   "building_name": "The Church of Jesus Christ of Latter-day Saints Institute of Religion",
   "address": "14 Waldron Street, West Lafayette, IN 47906",
-  "updated_at": "2026-12-08",
-  "mode": "exterior_only",
+  "updated_at": "2026-12-09",
+  "mode": "exterior_and_interior",
   "sources": [
     {
       "id": "REF-01",
@@ -409,6 +409,161 @@
       "local_path": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/sources/church_location_index.html",
       "bytes": 68469,
       "sha256": "3766a0a25076488eb3ad648d62b8c523cf0b0a7c0dd1e73f1cbc3f53bd35603f"
+    },
+    {
+      "id": "REF-12",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/46369/full/1200,/0/default.jpg",
+      "source_page": "https://earchives.lib.purdue.edu/digital/collection/debris/id/46369 (1978 Debris p. 212) and id/49204 (1975 Debris p. 109)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Debris Yearbooks Digital Collection)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Purdue University Libraries digital archives reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1974-1978",
+      "faces_shown": [
+        "Interior Student Lounge of 14 Waldron St Institute of Religion (1978 Debris p. 212): borderless commercial loop carpet, vertical-weave/sisal wallcovering, rectangular window with full-height pinch-pleat draperies, stained-oak open-arm upholstered armchairs/sofa, and drum-shade end-table lamps",
+        "Interior Multi-Purpose / Serving Lounge zone (1975 Debris p. 109): 12x12 in marbled vinyl composition tile (VCT) flooring, dark vinyl cove base, centered window with pleated drapery, and solid-oak 3-seat institutional sofa",
+        "Original 1978 exterior brick wall signage ('INSTITUTE OF RELIGION / THE CHURCH OF JESUS CHRIST OF LATTER-DAY SAINTS') prior to installation of the current flush limestone plaque"
+      ],
+      "viewpoint": {
+        "type": "historical interior photographs (Student Lounge & VCT Multi-Purpose zone)"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref12_debris_1975_1978_institute_lounge_and_sign.jpg",
+      "bytes": 282231,
+      "sha256": "c9fc86fb2c5d2836de996aba32bbe75e584ba15d670dc1ce72c3f64619700b23",
+      "dimensions_px": [
+        1560,
+        1020
+      ]
+    },
+    {
+      "id": "REF-13",
+      "url": "https://earchives.lib.purdue.edu/digital/iiif/debris/47130/full/1200,/0/default.jpg",
+      "source_page": "https://earchives.lib.purdue.edu/digital/collection/debris/id/47130 (1980 Debris p. 387), id/47542 (1979 Debris p. 176), and id/48326 (1981 Debris p. 389)",
+      "provider": "Purdue University Libraries, Archives and Special Collections (Debris Yearbooks Digital Collection)",
+      "author": "Purdue Debris Yearbook Staff",
+      "license": "Purdue University Libraries digital archives reference",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "1979-1981",
+      "faces_shown": [
+        "Interior Chapel / Multi-Purpose Combined Classroom Hall of 14 Waldron St Institute of Religion across 1979, 1980, and 1981",
+        "White 2x4 ft (0.61 x 1.22 m) suspended acoustic ceiling tile (ACT) T-bar grid (~2.6 m / 8'-7\" AFF) with recessed 2x4 ft prismatic troffer luminaires spaced 4 tiles (2.44 m / 8'-0\") on center",
+        "Flush white ceiling track header soffit and full-height pleated sound-attenuating accordion folding operable partition (~0.15 m pleat pitch) dividing Chapel/Classroom bays",
+        "Continuous speckled commercial loop-pile carpet and solid-oak open-arm upholstered institutional seating"
+      ],
+      "viewpoint": {
+        "type": "historical interior photographs (Chapel / Accordion-Divided Assembly Hall)"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref13_debris_1979_1980_1981_chapel_accordion_hall.jpg",
+      "bytes": 261329,
+      "sha256": "a95c18338426f6dd10422ada685fab14e3484a1003a77f7d5ade8461fac97144",
+      "dimensions_px": [
+        1580,
+        980
+      ]
+    },
+    {
+      "id": "REF-14",
+      "url": "Derived high-magnification through-glazing inspection sheet from REF-01 (2017), REF-03 (2023), REF-04 (2023), and REF-06 (2023)",
+      "source_page": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/reference_index.json",
+      "provider": "Derived second-pass through-glazing inspection graphic",
+      "author": "Second-pass interior research inspection",
+      "license": "Derived reference verification graphic",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2017-09 / 2023-07",
+      "faces_shown": [
+        "Through-glazing details across all visible openings: West 3-bay recessed entrance (foyer depth + green potted plant in South sidelight), drawn off-white/cream casement draperies in W-4 and W-6, parted draperies and shaded room depth in W-1, W-2, W-3, and W-5, and North 1.58 m secondary glazed corridor vestibule"
+      ],
+      "viewpoint": {
+        "type": "multi-view through-glazing pixel inspection sheet"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref14_through_glazing_west_north_east_inspection.jpg",
+      "bytes": 270816,
+      "sha256": "1dcc7f52dfdf66883f83a0eb023cff4bde0a5a9d87a4d978d2f1f7a81c65d6cc",
+      "dimensions_px": [
+        1140,
+        1250
+      ]
+    },
+    {
+      "id": "REF-15",
+      "url": "https://aec.churchofjesuschrist.org/seminary-institute/Seminary_and_Institute_Planning_Brochure.pdf",
+      "source_page": "https://aec.churchofjesuschrist.org/seminary-institute/",
+      "provider": "The Church of Jesus Christ of Latter-day Saints \u2014 Architecture, Engineering & Construction (AEC) Division / Church Educational System (CES)",
+      "author": "Church Educational System / MFD AEC Division",
+      "license": "Publicly posted official AEC planning brochure (Pages 22, 24, 26)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2019-07-01 release",
+      "faces_shown": [
+        "Official Domestic Institute Standard Plans summary table (Page 22) and sample floor plans for INS05-02 (95' x 59', 5,322-5,412 SF, 2 combined classrooms) and INS05-03 (119' x 59', 6,686-6,735 SF, 3 combined classrooms)",
+        "Proves the standard 59'-0\" (17.98 m) CES Institute building width matching 14 Waldron St (58.96' x 106.65' = 6,288 SF) and documents standard room zoning: Vestibule, Foyer, Secretary/Reception, Director & Instructor Offices, Workroom, Quiet Study, Women/Men Restrooms, Custodial, Fire/Mech room, Serving Area, Multi-Purpose Lounge/Ping-Pong/Game Room, and Accordion-Divided Classrooms"
+      ],
+      "viewpoint": {
+        "type": "official architectural planning brochure & standard floor-plan templates"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref15_aec_domestic_institute_59ft_standard_plans.jpg",
+      "bytes": 240879,
+      "sha256": "e003c19893d55a909a03b04682a32d93a2a3605012cac3a4e11e636ff8bd2ded",
+      "dimensions_px": [
+        1580,
+        1080
+      ]
+    },
+    {
+      "id": "REF-16",
+      "url": "Derived metric-registered interior floor-plan zoning & vertical section diagram locked to Purdue GIS FID 779 and REF-01..REF-15",
+      "source_page": "research/second_pass/buildings/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/interior_layout.md",
+      "provider": "Derived second-pass interior layout & section synthesis diagram",
+      "author": "Second-pass interior research synthesis",
+      "license": "Derived reference construction diagram",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-09",
+      "faces_shown": [
+        "1:1 metric-registered interior floor-plan layout (17.970 m E-W x 32.506 m N-S) and E-W cross-section reconciling FID 779, exterior windows/doors (W-1..W-6, West 3-bay entry, North 1.58m corridor door, E-1..E-6, South service pad), SE rooftop plumbing vents, South HVAC condensers, 1975-1981 Debris interior photos, and CES 59'-0\" Institute plan standards with zero window-partition collisions and z >= 0.00 m"
+      ],
+      "viewpoint": {
+        "type": "metric-calibrated architectural plan and section diagram"
+      },
+      "local_path": "audit/massing_the_church_of_jesus_christ_of_latter_day_saints_6f2a451/second_pass/sources/ref16_14_waldron_calibrated_interior_zoning_diagram.jpg",
+      "bytes": 249870,
+      "sha256": "44815b626e8ef02923db28929a2a6d85787f2c695d62c93649e833f1be67cb5d",
+      "dimensions_px": [
+        1560,
+        1160
+      ]
+    },
+    {
+      "id": "AEC-01",
+      "url": "https://aec.churchofjesuschrist.org/design_guidelines/AECDesignGuidelines.pdf",
+      "source_page": "https://aec.churchofjesuschrist.org/design_guidelines/ (plus /docs/Pre-set_Interior_Color_Scheme_Schedules.pdf and /standard_plans/Standard_Light_Fixture_Schedule.pdf)",
+      "provider": "The Church of Jesus Christ of Latter-day Saints \u2014 Meetinghouse Facilities Department (MFD) AEC Division",
+      "author": "MFD Architecture, Engineering & Construction Division",
+      "license": "Publicly posted official AEC Design Guidelines & Finish/Lighting Schedules",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2024-2025",
+      "faces_shown": [
+        "Official interior material, ceiling, millwork, drapery, partition, and lighting standards: 8'-0\" (2.44 m) standard ACT ceilings with raised Foyer/Assembly ceilings, stained red-oak chair rail & trim (09 9300), sisal wainscot (09 7200), SW6070 light orange-peel painted drywall (09 9123), borderless commercial carpet (09 6816), 12\"x12\" porcelain/paver tile in wet/serving zones (09 3000), Won-Door/Modernfold accordion partitions (10 2233, White ML-885 / Sandalwood PN-163), off-white casement/blackout drapery (12 2216), and 3500K 2'x4' LED troffers (26 5100)"
+      ],
+      "viewpoint": {
+        "type": "official architectural design guidelines and finish/lighting schedules"
+      },
+      "local_path": null
+    },
+    {
+      "id": "BOILERLINK-01",
+      "url": "https://boilerlink.purdue.edu/organization/ldssa",
+      "source_page": "https://boilerlink.purdue.edu/api/discovery/organization/bykey/ldssa (and linked public ICS calendar 6e6d1436e868826d8f5796c05fb0a740e9307d07de1334fe2d9b04f41059ad14@group.calendar.google.com)",
+      "provider": "Purdue University BoilerLink Student Organization Directory & Purdue LDSSA Public Calendar",
+      "author": "Latter-day Saint Student Association at Purdue University",
+      "license": "Public university student organization directory & public ICS feed",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2025-2026",
+      "faces_shown": [
+        "Confirms Purdue LDSSA / Institute of Religion unit ID 60429 at 14 Waldron St and verifies active weekly 'Board Game Night' inside 14 Waldron St versus 'Sports Night' (basketball/gym) held off-campus at 3224 Jasper St \u2014 corroborating that 14 Waldron St contains a low-ceiling carpeted Multi-Purpose Lounge/Game Room rather than a high-bay athletic gymnasium"
+      ],
+      "viewpoint": {
+        "type": "public student organization record & event calendar"
+      },
+      "local_path": null
     }
   ]
 }
