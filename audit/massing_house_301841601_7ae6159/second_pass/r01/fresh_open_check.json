@@ -1,0 +1,48 @@
+{
+  "asset_id": "massing_house_301841601_7ae6159",
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\massing_house_301841601_7ae6159.blend",
+  "blend_bytes": 1603471,
+  "blend_sha256": "cd4b4d7861267bbf2ba5118088d40657f72a98817b71f38216e66a91920a36b1",
+  "blend_mtime": 1796837456.8855882,
+  "PASS_ALL": true,
+  "scenes": [
+    "Building_massing_house_301841601_7ae6159"
+  ],
+  "expected_scene": "Building_massing_house_301841601_7ae6159",
+  "collections": [
+    "Asset_massing_house_301841601_7ae6159"
+  ],
+  "root_found": true,
+  "mesh_count": 15,
+  "vert_count": 51751,
+  "poly_count": 31183,
+  "light_count": 20,
+  "bad_lights": [],
+  "image_count": 12,
+  "unpacked_images": [],
+  "cameras": [],
+  "fonts": [],
+  "external_libs": [],
+  "strays": [],
+  "bounds_world_m": {
+    "x": [
+      -882.5666,
+      -790.3744
+    ],
+    "y": [
+      702.8726,
+      780.5307
+    ],
+    "z": [
+      -0.042,
+      13.55
+    ]
+  },
+  "sat_inter_count": 0,
+  "sat_intra_count": 0,
+  "sat_inter_sample": [],
+  "sat_intra_sample": [],
+  "glazing_total_panes": 315,
+  "glazing_blocked_count": 0,
+  "glazing_blocked_sample": []
+}
