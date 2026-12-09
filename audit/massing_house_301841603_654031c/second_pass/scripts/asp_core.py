@@ -345,29 +345,41 @@ def add_shrub(mb: MeshBuilder, cu, cv, z0, h, rad, mat_bark, mat_leaf, seed=1):
 
 
 def add_campus_tree(mb: MeshBuilder, cu, cv, z0, mats, scale=1.0, seed=1):
-    """Balanced multi-limb deciduous Purdue campus oak/maple tree w/ 600 dense green/olive leaf fronds!"""
-    z_fork = z0 + 2.30 * scale
-    mb.add_cyl_z(cu, cv, z0 + GAP, z_fork, 0.23 * scale, mats["bark"], segs=10, r_top=0.14 * scale)
-    limbs = [(1.60, 0.95, 4.35), (-1.50, 1.10, 4.55), (0.75, -1.60, 4.20), (-1.40, -1.20, 4.45), (0.08, 0.12, 5.25)]
+    """Photorealistic Purdue campus oak/maple w/ 15 branching limbs/sub-twigs & 1,050 fine tightly-clustered 3-tone leaves!"""
+    z_fork = z0 + 2.25 * scale
+    mb.add_cyl_z(cu, cv, z0 + GAP, z_fork, 0.23 * scale, mats["bark"], segs=10, r_top=0.145 * scale)
+    limbs = [(1.50, 0.88, 4.30), (-1.42, 1.02, 4.50), (0.70, -1.50, 4.15), (-1.32, -1.12, 4.40), (0.08, 0.12, 5.15)]
+    leaf_mats = [mats["leaf_green"], mats["leaf_mid"], mats["leaf_sun"]]
     for li, (du, dv, zh) in enumerate(limbs):
-        p0 = (cu + du * 0.06 * scale, cv + dv * 0.06 * scale, z_fork - 0.06 * scale)
+        p0 = (cu + du * 0.05 * scale, cv + dv * 0.05 * scale, z_fork - 0.06 * scale)
         p1 = (cu + du * scale, cv + dv * scale, z0 + zh * scale)
-        _add_branch_seg(mb, p0, p1, 0.088 * scale, 0.026 * scale, mats["bark"], segs=7)
+        _add_branch_seg(mb, p0, p1, 0.088 * scale, 0.028 * scale, mats["bark"], segs=7)
         bu, bv, bz = p1
-        for k in range(120):
-            ang = seed * 3.7 + li * 2.1 + k * 2.39996
-            frac = k / 119.0
-            ca, sa = math.cos(ang), math.sin(ang); pu, pv = -sa, ca
-            rr = (0.12 + 1.55 * math.sqrt(frac)) * scale
-            lz = bz + (1.15 * math.sin(frac * math.pi) - 0.52 + 0.30 * math.cos(k * 1.7)) * scale
-            L = (0.42 + 0.18 * math.sin(k * 2.1)) * scale
-            W = (0.24 + 0.09 * math.cos(k * 1.3)) * scale
-            ml = mats["leaf_green"] if (k % 3 != 0) else mats["leaf_mid"]
-            p0l = (bu + rr * 0.56 * ca, bv + rr * 0.56 * sa, lz)
-            p1l = (bu + (rr * 0.56 + L * 0.5) * ca + W * pu, bv + (rr * 0.56 + L * 0.5) * sa + W * pv, lz + 0.12 * scale)
-            p2l = (bu + (rr * 0.56 + L) * ca, bv + (rr * 0.56 + L) * sa, lz - 0.05 * scale)
-            p3l = (bu + (rr * 0.56 + L * 0.5) * ca - W * pu, bv + (rr * 0.56 + L * 0.5) * sa - W * pv, lz + 0.08 * scale)
-            mb.add_quad_uv(p0l, p1l, p2l, p3l, ml)
+        sub_pts = [(bu, bv, bz + 0.12 * scale)]
+        for si in (-1, 1):
+            ang_s = math.atan2(dv, du) + si * 0.62
+            su = bu + 0.78 * math.cos(ang_s) * scale
+            sv = bv + 0.78 * math.sin(ang_s) * scale
+            sz = bz + (0.42 + 0.14 * si) * scale
+            _add_branch_seg(mb, (bu - du * 0.22 * scale, bv - dv * 0.22 * scale, bz - 0.28 * scale),
+                            (su, sv, sz), 0.042 * scale, 0.015 * scale, mats["bark"], segs=6)
+            sub_pts.append((su, sv, sz))
+        # 70 fine compact 3-tone leaf sprigs tightly clustered around each of the 15 limb/twig tips (1,050 leaves/tree!)
+        for pi, (pu, pv, pz) in enumerate(sub_pts):
+            for k in range(70):
+                ang = seed * 3.7 + li * 2.1 + pi * 1.7 + k * 2.39996
+                frac = k / 69.0
+                ca, sa = math.cos(ang), math.sin(ang); tx, ty = -sa, ca
+                rr = (0.06 + 0.84 * math.sqrt(frac)) * scale
+                lz = pz + (0.58 * math.sin(frac * math.pi) - 0.26 + 0.18 * math.cos(k * 1.9 + pi)) * scale
+                L = (0.22 + 0.07 * math.sin(k * 2.3)) * scale
+                W = (0.12 + 0.04 * math.cos(k * 1.7)) * scale
+                ml = leaf_mats[(k + li + pi) % 3]
+                p0l = (pu + rr * 0.58 * ca, pv + rr * 0.58 * sa, lz)
+                p1l = (pu + (rr * 0.58 + L * 0.45) * ca + W * tx, pv + (rr * 0.58 + L * 0.45) * sa + W * ty, lz + 0.08 * scale)
+                p2l = (pu + (rr * 0.58 + L) * ca, pv + (rr * 0.58 + L) * sa, lz - 0.03 * scale)
+                p3l = (pu + (rr * 0.58 + L * 0.45) * ca - W * tx, pv + (rr * 0.58 + L * 0.45) * sa - W * ty, lz + 0.05 * scale)
+                mb.add_quad_uv(p0l, p1l, p2l, p3l, ml)
 
 
 def build_materials():
@@ -398,14 +410,14 @@ def build_materials():
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         return m
 
-    def make_brick_mat(name, col1, col2, mort, scale, bw, rh, rough=0.80, bump=0.32, offset=0.5, coat=0.0, map_scale=1.0):
+    def make_brick_mat(name, col1, col2, mort, scale, bw, rh, rough=0.80, bump=0.32, offset=0.5, coat=0.0, map_scale=1.0, mort_sz=0.024):
         m = bpy.data.materials.new(name); m.use_nodes = True
         nt = m.node_tree; nt.nodes.clear()
         out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
         tc = nt.nodes.new("ShaderNodeTexCoord"); brk = nt.nodes.new("ShaderNodeTexBrick"); brk.offset = offset
         brk.inputs["Color1"].default_value = (*col1, 1.0); brk.inputs["Color2"].default_value = (*col2, 1.0)
         brk.inputs["Mortar"].default_value = (*mort, 1.0); brk.inputs["Scale"].default_value = scale
-        brk.inputs["Mortar Size"].default_value = 0.024; brk.inputs["Brick Width"].default_value = bw; brk.inputs["Row Height"].default_value = rh
+        brk.inputs["Mortar Size"].default_value = mort_sz; brk.inputs["Brick Width"].default_value = bw; brk.inputs["Row Height"].default_value = rh
         if map_scale != 1.0:
             mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (map_scale, map_scale, map_scale)
             nt.links.new(tc.outputs["UV"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], brk.inputs["Vector"])
@@ -419,8 +431,8 @@ def build_materials():
         nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
         return m
 
-    # 1. Authentic 1966 Purdue Warm Reddish-Brown Brick, Charcoal Shingles & Coursed Limestone Patio Wall (sv_01..06!)
-    mats["brick"]       = make_brick_mat("ASP_Brick_RedBrown", (0.21, 0.078, 0.044), (0.125, 0.046, 0.026), (0.34, 0.30, 0.26), 3.2, 0.52, 0.18, 0.80, 0.36, 0.5, 0.0, 2.4)
+    # 1. Authentic 1966 Purdue Rich Warm Reddish-Brown Brick (sv_02/sv_04!), Charcoal Shingles & Coursed Limestone Wall
+    mats["brick"]       = make_brick_mat("ASP_Brick_RedBrown", (0.24, 0.052, 0.026), (0.14, 0.030, 0.015), (0.22, 0.18, 0.15), 3.2, 0.52, 0.18, 0.82, 0.36, 0.5, 0.0, 2.4, 0.015)
     mats["shingle"]     = make_brick_mat("ASP_Roof_Charcoal", (0.048, 0.050, 0.054), (0.028, 0.030, 0.034), (0.018, 0.019, 0.021), 5.5, 0.65, 0.24, 0.85, 0.28, 0.5)
     mats["stone_wall"]  = make_brick_mat("ASP_Limestone_PatioWall", (0.40, 0.37, 0.32), (0.26, 0.24, 0.20), (0.18, 0.17, 0.15), 3.6, 0.72, 0.22, 0.86, 0.42, 0.5)
     mats["tile_floor"]  = make_brick_mat("ASP_Floor_CeramicTile", (0.86, 0.85, 0.83), (0.81, 0.80, 0.78), (0.48, 0.48, 0.50), 2.8, 0.5, 0.5, 0.22, 0.20, 0.0, 0.30)
@@ -459,10 +471,24 @@ def build_materials():
     mats["concrete"]     = make_pbr("ASP_Concrete_Walk", (0.58, 0.56, 0.52), rough=0.76, noise=16.0, bump=0.06)
     mats["asphalt"]      = make_pbr("ASP_Asphalt_Drive", (0.11, 0.115, 0.12), rough=0.86, noise=32.0, bump=0.10)
     mats["lawn"]         = make_pbr("ASP_Lawn_Turf", (0.08, 0.19, 0.048), rough=0.92, noise=12.0, bump=0.08)
-    mats["gravel"]       = make_pbr("ASP_Gravel_Bed", (0.36, 0.33, 0.29), rough=0.88, noise=48.0, bump=0.18)
+    # Textured Multi-Scale River-Gravel Bed (Voronoi pebbles + granular bump for sv_04/05 East ornamental bed!)
+    mg = bpy.data.materials.new("ASP_Gravel_Bed"); mg.use_nodes = True
+    nt = mg.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); vor = nt.nodes.new("ShaderNodeTexVoronoi")
+    vor.inputs["Scale"].default_value = 46.0
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = 'RGBA'
+    mix.inputs["A"].default_value = (0.28, 0.25, 0.22, 1.0); mix.inputs["B"].default_value = (0.48, 0.44, 0.38, 1.0)
+    nt.links.new(vor.outputs["Color"], mix.inputs["Factor"]); nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.55; bp.inputs["Distance"].default_value = 0.018
+    nt.links.new(vor.outputs["Distance"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    bsdf.inputs["Roughness"].default_value = 0.88; nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    mats["gravel"] = mg
     mats["bark"]         = make_pbr("ASP_Tree_Bark", (0.11, 0.078, 0.052), rough=0.90, noise=22.0, bump=0.16)
-    mats["leaf_green"]   = make_pbr("ASP_Leaf_DarkGreen", (0.042, 0.145, 0.036), rough=0.56)
-    mats["leaf_mid"]     = make_pbr("ASP_Leaf_MidGreen", (0.075, 0.20, 0.052), rough=0.58)
+    mats["leaf_green"]   = make_pbr("ASP_Leaf_DarkGreen", (0.042, 0.145, 0.036), rough=0.62)
+    mats["leaf_mid"]     = make_pbr("ASP_Leaf_MidGreen", (0.072, 0.195, 0.048), rough=0.62)
+    mats["leaf_sun"]     = make_pbr("ASP_Leaf_SunOlive", (0.105, 0.235, 0.058), rough=0.64)
     mats["iron_black"]   = make_pbr("ASP_Iron_Black", (0.055, 0.058, 0.062), rough=0.34, metal=0.82)
     mats["granite_blk"]  = make_pbr("ASP_Granite_Black", (0.04, 0.042, 0.046), rough=0.16, coat=0.55)
     mats["drywall"]      = make_pbr("ASP_Drywall_Warm", (0.86, 0.84, 0.80), rough=0.78, noise=8.0, bump=0.02)
@@ -490,22 +516,24 @@ def build_materials():
     mats["hearth_glow"]  = make_pbr("ASP_Hearth_Embers", (0.96, 0.42, 0.08), rough=0.40, emit=3.4)
     mats["flag_blue"]    = make_pbr("ASP_Flag_Navy", (0.04, 0.08, 0.28), rough=0.75)
 
-    # 4. Pack all 14 crisp 2x-supersampled RGBA textures
+    # 4. Pack all 16 crisp 2x-supersampled RGBA textures
     for key, fname, rough, emit in [
-        ("tex_monument",  "ASP_Monument_Sign_Tex.png",    0.65, 0.0),
-        ("tex_alphasig",  "ASP_AlphaSig_Bench_Tex.png",   0.38, 0.0),
-        ("tex_entry",     "ASP_Entry_Crest_Tex.png",      0.32, 0.0),
-        ("tex_composite", "ASP_Composite_Tex.png",        0.32, 0.0),
-        ("tex_phoenix",   "ASP_Phoenix_Crest_Tex.png",    0.34, 0.0),
-        ("tex_banner",    "ASP_Ritual_Banner_Tex.png",    0.72, 0.0),
-        ("tex_study",     "ASP_Study_Board_Tex.png",      0.30, 0.0),
-        ("tex_belltower", "ASP_Dining_BellTower_Tex.png", 0.38, 0.0),
-        ("tex_rossade",   "ASP_Dining_RossAde_Tex.png",   0.38, 0.0),
-        ("tex_bulletin",  "ASP_Hall_Bulletin_Tex.png",    0.55, 0.0),
-        ("tex_suiteart",  "ASP_Suite_Art_Tex.png",        0.38, 0.0),
-        ("tex_sheet",     "ASP_Sheet_Music_Tex.png",      0.45, 0.0),
-        ("tex_laptop",    "ASP_Laptop_Screen_Tex.png",    0.18, 0.95),
-        ("tex_tv",        "ASP_TV_Screen_Tex.png",        0.18, 0.90),
+        ("tex_monument",     "ASP_Monument_Sign_Tex.png",    0.65, 0.0),
+        ("tex_alphasig",     "ASP_AlphaSig_Bench_Tex.png",   0.38, 0.0),
+        ("tex_entry",        "ASP_Entry_Crest_Tex.png",      0.32, 0.0),
+        ("tex_composite",    "ASP_Composite_Tex.png",        0.32, 0.0),
+        ("tex_phoenix",      "ASP_Phoenix_Crest_Tex.png",    0.34, 0.0),
+        ("tex_banner",       "ASP_Ritual_Banner_Tex.png",    0.72, 0.0),
+        ("tex_study",        "ASP_Study_Board_Tex.png",      0.30, 0.0),
+        ("tex_belltower",    "ASP_Dining_BellTower_Tex.png", 0.38, 0.0),
+        ("tex_rossade",      "ASP_Dining_RossAde_Tex.png",   0.38, 0.0),
+        ("tex_bulletin",     "ASP_Hall_Bulletin_Tex.png",    0.55, 0.0),
+        ("tex_suiteart",     "ASP_Suite_Art_Tex.png",        0.38, 0.0),
+        ("tex_suite_purdue", "ASP_Suite_Purdue_Tex.png",     0.38, 0.0),
+        ("tex_sheet",        "ASP_Sheet_Music_Tex.png",      0.45, 0.0),
+        ("tex_laptop",       "ASP_Laptop_Screen_Tex.png",    0.18, 0.95),
+        ("tex_tv",           "ASP_TV_Screen_Tex.png",        0.18, 0.90),
+        ("tex_usflag",       "ASP_US_Flag_Tex.png",          0.72, 0.0),
     ]:
         img = bpy.data.images.load(str(TEX_DIR / fname), check_existing=True)
         img.pack()

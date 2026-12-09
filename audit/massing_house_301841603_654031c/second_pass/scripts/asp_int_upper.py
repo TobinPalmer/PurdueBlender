@@ -70,10 +70,46 @@ def _add_desk_laptop(mb: MeshBuilder, cu, cv, z0, face_south: bool, mats):
     mb.add_cyl_z(cu + 0.44, cv, z0 + 0.985, z0 + 1.16, 0.095, mats["led_warm"], segs=12, r_top=0.065)
 
 
-def _add_nightstand(mb: MeshBuilder, cu, cv, z0, mats):
-    mb.add_box(cu - 0.24, cu + 0.24, cv - 0.22, cv + 0.22, z0 + GAP, z0 + 0.56, mats["oak"])
-    mb.add_cyl_z(cu, cv, z0 + 0.565, z0 + 0.76, 0.04, mats["brass"], segs=10)
-    mb.add_cyl_z(cu, cv, z0 + 0.765, z0 + 0.96, 0.11, mats["led_warm"], segs=12, r_top=0.075)
+def _add_nightstand(mb: MeshBuilder, cu, cv, z0, mats, face_axis="+v"):
+    """Articulated oak nightstand w/ recessed toe-kick, 2 walnut drawer fronts, brass pulls, top molding & warm lamp!"""
+    mb.add_box(cu - 0.22, cu + 0.22, cv - 0.20, cv + 0.20, z0 + GAP, z0 + 0.055, mats["iron_black"])
+    mb.add_box(cu - 0.24, cu + 0.24, cv - 0.22, cv + 0.22, z0 + 0.058, z0 + 0.54, mats["oak"])
+    mb.add_box(cu - 0.26, cu + 0.26, cv - 0.24, cv + 0.24, z0 + 0.544, z0 + 0.575, mats["walnut"])
+    for dz0, dz1 in [(0.09, 0.29), (0.32, 0.51)]:
+        if face_axis == "+v":
+            mb.add_box(cu - 0.20, cu + 0.20, cv + 0.224, cv + 0.242, z0 + dz0, z0 + dz1, mats["walnut"])
+            mb.add_box(cu - 0.06, cu + 0.06, cv + 0.246, cv + 0.264, z0 + 0.5 * (dz0 + dz1) - 0.012, z0 + 0.5 * (dz0 + dz1) + 0.012, mats["brass"])
+        elif face_axis == "+u":
+            mb.add_box(cu + 0.244, cu + 0.262, cv - 0.18, cv + 0.18, z0 + dz0, z0 + dz1, mats["walnut"])
+            mb.add_box(cu + 0.266, cu + 0.284, cv - 0.06, cv + 0.06, z0 + 0.5 * (dz0 + dz1) - 0.012, z0 + 0.5 * (dz0 + dz1) + 0.012, mats["brass"])
+        elif face_axis == "-u":
+            mb.add_box(cu - 0.262, cu - 0.244, cv - 0.18, cv + 0.18, z0 + dz0, z0 + dz1, mats["walnut"])
+            mb.add_box(cu - 0.284, cu - 0.266, cv - 0.06, cv + 0.06, z0 + 0.5 * (dz0 + dz1) - 0.012, z0 + 0.5 * (dz0 + dz1) + 0.012, mats["brass"])
+    mb.add_cyl_z(cu, cv, z0 + 0.579, z0 + 0.77, 0.04, mats["brass"], segs=10)
+    mb.add_cyl_z(cu, cv, z0 + 0.775, z0 + 0.97, 0.11, mats["led_warm"], segs=12, r_top=0.075)
+
+
+def _add_wardrobe(mb: MeshBuilder, u0, u1, v0, v1, z0, face_axis: str, mats):
+    """Articulated fraternity oak armoire w/ dark toe-kick, twin raised panel doors, center reveal, bronze handles & walnut crown!"""
+    mb.add_box(u0 + 0.03, u1 - 0.03, v0 + 0.03, v1 - 0.03, z0 + GAP, z0 + 0.085, mats["iron_black"])
+    mb.add_box(u0, u1, v0, v1, z0 + 0.09, z0 + 1.98, mats["oak"])
+    mb.add_box(u0 - 0.025, u1 + 0.025, v0 - 0.025, v1 + 0.025, z0 + 1.985, z0 + 2.06, mats["walnut"])
+    um, vm = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
+    if face_axis == "+u":
+        for dv0, dv1, hv in [(v0 + 0.03, vm - 0.012, vm - 0.07), (vm + 0.012, v1 - 0.03, vm + 0.07)]:
+            mb.add_box(u1 + 0.004, u1 + 0.026, dv0, dv1, z0 + 0.13, z0 + 1.93, mats["walnut"])
+            mb.add_box(u1 + 0.028, u1 + 0.038, dv0 + 0.05, dv1 - 0.05, z0 + 0.22, z0 + 1.84, mats["oak"])
+            mb.add_box(u1 + 0.040, u1 + 0.062, hv - 0.014, hv + 0.014, z0 + 0.92, z0 + 1.18, mats["brass"])
+    elif face_axis == "-u":
+        for dv0, dv1, hv in [(v0 + 0.03, vm - 0.012, vm - 0.07), (vm + 0.012, v1 - 0.03, vm + 0.07)]:
+            mb.add_box(u0 - 0.026, u0 - 0.004, dv0, dv1, z0 + 0.13, z0 + 1.93, mats["walnut"])
+            mb.add_box(u0 - 0.038, u0 - 0.028, dv0 + 0.05, dv1 - 0.05, z0 + 0.22, z0 + 1.84, mats["oak"])
+            mb.add_box(u0 - 0.062, u0 - 0.040, hv - 0.014, hv + 0.014, z0 + 0.92, z0 + 1.18, mats["brass"])
+    elif face_axis == "-v":
+        for du0, du1, hu in [(u0 + 0.03, um - 0.012, um - 0.07), (um + 0.012, u1 - 0.03, um + 0.07)]:
+            mb.add_box(du0, du1, v0 - 0.026, v0 - 0.004, z0 + 0.13, z0 + 1.93, mats["walnut"])
+            mb.add_box(du0 + 0.05, du1 - 0.05, v0 - 0.038, v0 - 0.028, z0 + 0.22, z0 + 1.84, mats["oak"])
+            mb.add_box(hu - 0.014, hu + 0.014, v0 - 0.062, v0 - 0.040, z0 + 0.92, z0 + 1.18, mats["brass"])
 
 
 def _add_communal_bath(mb: MeshBuilder, zf: float, zc: float, mats):
@@ -86,50 +122,48 @@ def _add_communal_bath(mb: MeshBuilder, zf: float, zc: float, mats):
     mb.add_box(7.35, 7.38, 4.49, 6.07, zf + GAP, zf + 1.72, mats["subway_tile"])
     mb.add_box(7.38, 11.98, 2.28, 2.325, zf + 1.724, zf + 1.76, mats["marble_wht"])
     mb.add_box(7.38, 11.98, 6.075, 6.12, zf + 1.724, zf + 1.76, mats["marble_wht"])
-    # 3-Sink Walnut/Marble Recessed Porcelain Vanity along South Wall (U=7.55..11.25, V=2.34..2.98)
-    mb.add_box(7.60, 11.20, 2.36, 2.88, zf + GAP, zf + 0.095, mats["iron_black"])
-    mb.add_box(7.60, 11.20, 2.36, 2.94, zf + 0.10, zf + 0.71, mats["walnut"])
+    # 3-Sink Walnut/Marble Recessed Porcelain Vanity along South Wall (U=7.75..11.35, V=2.34..2.98)
+    mb.add_box(7.80, 11.30, 2.36, 2.88, zf + GAP, zf + 0.095, mats["iron_black"])
+    mb.add_box(7.80, 11.30, 2.36, 2.94, zf + 0.10, zf + 0.71, mats["walnut"])
     for k in range(5):
-        du0 = 7.66 + k * 0.70
-        mb.add_box(du0, du0 + 0.65, 2.944, 2.964, zf + 0.14, zf + 0.68, mats["oak"])
-        mb.add_box(du0 + 0.52, du0 + 0.55, 2.968, 2.988, zf + 0.52, zf + 0.64, mats["brass"])
-    _add_recessed_vanity(mb, 7.55, 11.25, 2.34, 2.98, zf + 0.88, [8.25, 9.40, 10.55], mats)
-    mb.add_box(7.60, 11.20, 2.33, 2.36, zf + 1.14, zf + 2.08, mats["brass"])
-    mb.add_box(7.65, 11.15, 2.364, 2.382, zf + 1.19, zf + 2.03, mats["mirror"])
-    mb.add_box(7.80, 11.00, 2.36, 2.44, zf + 2.12, zf + 2.22, mats["led_warm"])
+        du0 = 7.86 + k * 0.68
+        mb.add_box(du0, du0 + 0.63, 2.944, 2.964, zf + 0.14, zf + 0.68, mats["oak"])
+        mb.add_box(du0 + 0.50, du0 + 0.53, 2.968, 2.988, zf + 0.52, zf + 0.64, mats["brass"])
+    _add_recessed_vanity(mb, 7.75, 11.35, 2.34, 2.98, zf + 0.88, [8.40, 9.55, 10.70], mats)
+    mb.add_box(7.80, 11.30, 2.33, 2.36, zf + 1.14, zf + 2.08, mats["brass"])
+    mb.add_box(7.85, 11.25, 2.364, zf + 0.0 + 2.382 - zf, zf + 1.19, zf + 2.03, mats["mirror"])
+    mb.add_box(8.00, 11.10, 2.36, 2.44, zf + 2.12, zf + 2.22, mats["led_warm"])
     # Prominently Visible Brushed-Stainless Paper Towel Dispenser & Waste Bin on solid East pier (V=2.65..3.10!)
     mb.add_box(11.80, 11.94, 2.65, 3.10, zf + 1.15, zf + 1.58, mats["stainless"])
     mb.add_box(11.64, 11.94, 2.65, 3.10, zf + GAP, zf + 0.64, mats["stainless"])
-    # Grounded Charcoal Toilet Stalls along North Wall (U=7.40..10.55, V=4.62..6.06): Stall 1 closed, Stall 2 ADA open!
-    for pu in (7.48, 8.95, 10.48):
-        mb.add_box(pu - 0.07, pu + 0.07, 4.62, 4.68, zf + GAP, zf + 2.10, mats["charcoal_fab"])
-    mb.add_box(8.92, 8.98, 4.69, 6.06, zf + 0.24, zf + 2.06, mats["charcoal_fab"])
-    mb.add_box(10.45, 10.51, 4.69, 6.06, zf + 0.02, zf + 2.18, mats["subway_tile"])  # full-height shower divider wall!
-    mb.add_cyl_z(8.95, 5.38, zf + GAP, zf + 0.236, 0.022, mats["chrome"], segs=10)
-    mb.add_box(7.42, 10.54, 4.62, 4.68, zf + 2.105, zf + 2.16, mats["chrome"])
-    mb.add_box(7.57, 8.86, 4.63, 4.67, zf + 0.26, zf + 2.04, mats["charcoal_fab"])
-    mb.add_rot_box(9.20, 5.14, zf + 1.15, 0.76, 0.036, 1.76, 72.0, mats["charcoal_fab"])
-    for tu in (8.22, 9.72):
-        mb.add_cyl_z(tu, 5.54, zf + GAP, zf + 0.34, 0.14, mats["porcelain"], segs=18, r_top=0.11)
-        mb.add_cyl_z(tu, 5.50, zf + 0.344, zf + 0.44, 0.195, mats["porcelain"], segs=22, r_top=0.20)
-        mb.add_cyl_z(tu, 5.50, zf + 0.444, zf + 0.465, 0.19, mats["porcelain"], segs=22)
-        mb.add_box(tu - 0.22, tu + 0.22, 5.76, 6.02, zf + 0.445, zf + 0.86, mats["porcelain"])
-        mb.add_cyl_z(tu, 5.70, zf + 0.47, zf + 0.70, 0.022, mats["chrome"], segs=10)
-        mb.add_cyl_u(tu - 0.52, tu + 0.52, 6.04, zf + 0.90, 0.020, mats["chrome"], segs=10)
-    mb.add_cyl_v(10.38, 4.90, 5.85, zf + 0.90, 0.020, mats["chrome"], segs=10)
-    mb.add_box(10.32, 10.42, 5.12, 5.30, zf + 0.64, zf + 0.76, mats["stainless"])
-    # NE Tiled Walk-In Shower Stall (U=10.55..11.95, V=4.98..6.06, well North of V=4.92 East window!)
-    mb.add_box(10.55, 11.95, 4.98, 6.06, zf + GAP, zf + 0.09, mats["porcelain"])      # shower pan curb
-    mb.add_box(10.55, 11.95, 6.02, 6.06, zf + 0.095, zf + 2.25, mats["subway_tile"])  # shower back tile
-    mb.add_cyl_u(10.54, 11.94, 5.02, zf + 2.08, 0.016, mats["chrome"], segs=10)       # chrome curtain rod
-    for pk in range(6):                                                               # softly pleated white curtain!
-        pu = 10.62 + pk * 0.13
-        pv = 5.02 + (0.045 if pk % 2 == 0 else -0.045)
-        mb.add_box(pu, pu + 0.11, pv - 0.025, pv + 0.025, zf + 0.14, zf + 2.04, mats["fabric_cream"])
-    mb.add_cyl_z(11.30, 5.95, zf + 1.05, zf + 1.15, 0.042, mats["chrome"], segs=12)   # chrome mixing valve
-    mb.add_cyl_v(11.30, 5.75, 6.01, zf + 2.02, 0.015, mats["chrome"], segs=8)         # shower arm
-    mb.add_cyl_z(11.30, 5.75, zf + 1.93, zf + 2.002, 0.065, mats["chrome"], segs=12, r_top=0.022)
-    mb.add_box(8.80, 10.60, 3.80, 4.40, zc - 0.025, zc - GAP, mats["led_warm"])
+    # WIDE-OPEN ADA Toilet Stall flush against tiled West wall (U=7.38..9.60 -> ZERO foreground panel!) + Wide NE Walk-In Shower!
+    mb.add_box(9.54, 9.66, 4.96, 5.02, zf + GAP, zf + 2.10, mats["charcoal_fab"])
+    mb.add_box(9.57, 9.63, 5.03, 6.06, zf + 0.02, zf + 2.18, mats["subway_tile"])     # full-height tiled shower divider!
+    mb.add_box(7.38, 9.66, 4.96, 5.02, zf + 2.105, zf + 2.16, mats["chrome"])
+    mb.add_rot_box(9.44, 5.44, zf + 1.15, 0.74, 0.036, 1.76, 84.0, mats["charcoal_fab"])  # door swung cleanly open!
+    tu = 8.48
+    mb.add_cyl_z(tu, 5.58, zf + GAP, zf + 0.34, 0.14, mats["porcelain"], segs=18, r_top=0.11)
+    mb.add_cyl_z(tu, 5.54, zf + 0.344, zf + 0.44, 0.195, mats["porcelain"], segs=22, r_top=0.20)
+    mb.add_cyl_z(tu, 5.54, zf + 0.444, zf + 0.465, 0.19, mats["porcelain"], segs=22)
+    mb.add_box(tu - 0.22, tu + 0.22, 5.80, 6.04, zf + 0.445, zf + 0.86, mats["porcelain"])
+    mb.add_cyl_z(tu, 5.74, zf + 0.47, zf + 0.70, 0.022, mats["chrome"], segs=10)
+    mb.add_cyl_u(tu - 0.52, tu + 0.52, 6.04, zf + 0.90, 0.020, mats["chrome"], segs=10)
+    mb.add_cyl_v(7.42, 5.10, 5.95, zf + 0.90, 0.020, mats["chrome"], segs=10)
+    mb.add_box(7.39, 7.49, 5.28, 5.46, zf + 0.64, zf + 0.76, mats["stainless"])
+    # Wide NE Tiled Walk-In Shower Stall (U=9.68..11.95, V=4.98..6.06) w/ half-drawn pleated curtain revealing chrome showerhead/valve!
+    mb.add_box(9.68, 11.95, 4.98, 6.06, zf + GAP, zf + 0.09, mats["porcelain"])       # shower pan curb
+    mb.add_box(9.68, 11.95, 6.02, 6.06, zf + 0.095, zf + 2.25, mats["subway_tile"])   # shower back tile
+    mb.add_cyl_u(9.66, 11.94, 5.02, zf + 2.08, 0.016, mats["chrome"], segs=10)        # chrome curtain rod
+    for pk in range(5):                                                               # half-drawn pleated curtain on left!
+        pu = 9.72 + pk * 0.115
+        pv = 5.02 + (0.042 if pk % 2 == 0 else -0.042)
+        mb.add_box(pu, pu + 0.095, pv - 0.022, pv + 0.022, zf + 0.14, zf + 2.04, mats["fabric_cream"])
+    mb.add_cyl_z(11.35, 5.95, zf + 1.05, zf + 1.15, 0.042, mats["chrome"], segs=12)   # visible chrome mixing valve!
+    mb.add_cyl_v(11.35, 5.72, 6.01, zf + 2.02, 0.015, mats["chrome"], segs=8)         # visible chrome shower arm!
+    mb.add_cyl_z(11.35, 5.72, zf + 1.93, zf + 2.002, 0.068, mats["chrome"], segs=12, r_top=0.022)
+    # Visible Brushed-Brass & Warm LED Flush Ceiling Fixture clearly in upper camera frame!
+    mb.add_box(8.85, 10.55, 3.65, 4.35, zc - 0.035, zc - GAP, mats["brass"])
+    mb.add_box(8.92, 10.48, 3.72, 4.28, zc - 0.052, zc - 0.038, mats["led_warm"])
 
 
 def _add_ceremonial_flag(mb: MeshBuilder, cu, cv, z0, dir_u: float, mat_flag, mats):
@@ -303,30 +337,41 @@ def build_interior_upper(coll, root_obj, mats):
     # SHOWCASE L2 SE CORNER SUITE (U=7.34..12.00, V=-10.92..-5.88, int_09!)
     mb_l2_fu.add_box(8.05, 11.40, -10.30, -6.50, zf2 + 0.002, zf2 + 0.014, mats["rug_stone"])
     _add_bed_v(mb_l2_fu, 9.65, 10.85, -10.86, -8.76, zf2 + 0.016, True, mats["cardinal_fab"], mats)
-    _add_nightstand(mb_l2_fu, 11.30, -10.60, zf2 + 0.016, mats)
+    _add_nightstand(mb_l2_fu, 11.30, -10.60, zf2 + 0.016, mats, face_axis="+v")
     _add_desk_laptop(mb_l2_fu, 8.40, -10.50, zf2 + 0.016, False, mats)
-    mb_l2_fu.add_box(7.38, 7.98, -8.30, -6.70, zf2 + GAP, zf2 + 2.05, mats["oak"])   # wardrobe
+    _add_wardrobe(mb_l2_fu, 9.45, 10.95, -6.48, -5.92, zf2 + GAP, "-v", mats)         # articulated armoire clear of camera!
     # Unmirrored "BOILER UP • Α Σ Φ" wall art on South blind wall (facing North +V -> u_max to u_min!)
     mb_l2_fu.add_box(9.40, 11.10, -10.92, -10.86, zf2 + 1.32, zf2 + 2.38, mats["walnut"])
     mb_l2_fu.add_quad_uv((11.04, -10.854, zf2 + 1.38), (9.46, -10.854, zf2 + 1.38),
                           (9.46, -10.854, zf2 + 2.32), (11.04, -10.854, zf2 + 2.32), mats["tex_suiteart"])
-    mb_l2_fu.add_box(7.38, 11.98, -10.92, -10.89, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
-    _add_flush_light(mb_l2_fu, 9.6, -8.4, zc2, mats)
+    # Continuous white baseboards along ALL 4 REAL walls of L2 SE Suite (West wall is at U=5.61, NOT 7.34!)
+    mb_l2_fu.add_box(5.65, 11.98, -10.92, -10.89, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box(11.96, 11.99, -10.88, -5.90, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box(5.61, 5.64, -10.88, -5.90, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box(5.65, 8.15, -5.90, -5.87, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    _add_flush_light(mb_l2_fu, 9.65, -8.85, zc2, mats)
 
     # SHOWCASE L2 SW DOUBLE SUITE (U=-13.34..-6.66, V=-9.68..-5.18, int_10!)
     mb_l2_fu.add_box(-12.60, -7.40, -9.10, -5.80, zf2 + 0.002, zf2 + 0.014, mats["rug_stone"])
     _add_bed_u(mb_l2_fu, -13.28, -11.18, -8.90, -7.70, zf2 + 0.016, True, mats["cardinal_fab"], mats)
     _add_bed_u(mb_l2_fu,  -8.82,  -6.72, -8.90, -7.70, zf2 + 0.016, False, mats["stone_fab"], mats)
-    _add_nightstand(mb_l2_fu, -13.00, -7.25, zf2 + 0.016, mats)
-    _add_nightstand(mb_l2_fu,  -7.00, -7.25, zf2 + 0.016, mats)
-    _add_desk_laptop(mb_l2_fu, -11.95, -5.56, zf2 + 0.016, True, mats)
-    _add_desk_laptop(mb_l2_fu,  -8.05, -5.56, zf2 + 0.016, True, mats)
-    mb_l2_fu.add_box(-13.28, -12.68, -6.70, -5.40, zf2 + GAP, zf2 + 2.05, mats["oak"])
-    mb_l2_fu.add_box( -7.32,  -6.72, -6.70, -5.40, zf2 + GAP, zf2 + 2.05, mats["oak"])
+    _add_nightstand(mb_l2_fu, -13.00, -7.25, zf2 + 0.016, mats, face_axis="+u")
+    _add_nightstand(mb_l2_fu,  -7.00, -7.25, zf2 + 0.016, mats, face_axis="-u")
+    _add_desk_laptop(mb_l2_fu, -11.90, -5.58, zf2 + 0.016, True, mats)
+    _add_desk_laptop(mb_l2_fu,  -8.10, -5.58, zf2 + 0.016, True, mats)
+    _add_wardrobe(mb_l2_fu, -13.28, -12.68, -6.70, -5.42, zf2 + GAP, "+u", mats)
+    _add_wardrobe(mb_l2_fu,  -7.32,  -6.72, -6.70, -5.42, zf2 + GAP, "-u", mats)
+    # UNIQUE Vintage Purdue Boilermakers Wall Art ("EVER GRATEFUL • EVER TRUE") on West Wall of int_10!
     mb_l2_fu.add_box(-13.32, -13.26, -8.95, -7.65, zf2 + 1.32, zf2 + 2.28, mats["walnut"])
     mb_l2_fu.add_quad_uv((-13.254, -8.89, zf2 + 1.38), (-13.254, -7.71, zf2 + 1.38),
-                          (-13.254, -7.71, zf2 + 2.22), (-13.254, -8.89, zf2 + 2.22), mats["tex_suiteart"])
-    _add_flush_light(mb_l2_fu, -10.0, -7.4, zc2, mats)
+                          (-13.254, -7.71, zf2 + 2.22), (-13.254, -8.89, zf2 + 2.22), mats["tex_suite_purdue"])
+    # Continuous white baseboards along ALL 4 walls of L2 SW Suite (clear of wardrobes & North doorway -11.0..-10.0)!
+    mb_l2_fu.add_box(-13.32, -13.29, -9.66, -6.75, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box(-13.28,  -6.70, -9.67, -9.64, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box( -6.70,  -6.67, -9.66, -6.75, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box(-12.60, -11.08, -5.20, -5.17, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    mb_l2_fu.add_box( -9.92,  -7.40, -5.20, -5.17, zf2 + GAP, zf2 + 0.14, mats["trim_white"])
+    _add_flush_light(mb_l2_fu, -10.85, -7.45, zc2, mats)
 
     # Furnishing ALL remaining L2 & L3 Member Suites end-to-end (ZERO empty rooms anywhere in the house!)
     for mb_f, zf, zc, is_l3 in [(mb_l2_fu, zf2, zc2, False), (mb_l3_fu, zf3, zc3, True)]:
