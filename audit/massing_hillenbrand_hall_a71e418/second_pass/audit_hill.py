@@ -21,6 +21,11 @@ ROOT_NAME = f"AssetRoot_{ASSET_ID}"
 BLEND_PATH = os.path.join(BASE, "modular", "buildings", f"{ASSET_ID}.blend")
 
 REV = os.environ.get("HILL_REV", "r01")
+if "--" in sys.argv:
+    _args = sys.argv[sys.argv.index("--") + 1:]
+    for _i, _a in enumerate(_args):
+        if _a == "--rev" and _i + 1 < len(_args):
+            REV = _args[_i + 1]
 OUT_DIR = os.path.join(BASE, "audit", ASSET_ID, "second_pass", REV)
 os.makedirs(OUT_DIR, exist_ok=True)
 OUT_JSON = os.path.join(OUT_DIR, "fresh_open_check.json")

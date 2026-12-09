@@ -258,6 +258,182 @@ def make_suite_plaque():
     save_2x(im, "hill_suite_door_plaques.png")
 
 
+def make_canopy_sign_alpha():
+    """Smooth brushed-silver sans-serif 'HILLENBRAND HALL' on 100% transparent alpha (matches purdue_hill_01)."""
+    W, H = 3072, 384
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    font = fnt(F_BOLD, 168)
+    text = "H I L L E N B R A N D   H A L L"
+    bb = d.textbbox((0, 0), text, font=font)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx = (W - tw) // 2
+    ty = (H - th) // 2 - bb[1]
+    # Crisp dark drop-shadow offset for realistic dimensional standoff depth on brick fascia
+    d.text((tx + 6, ty + 8), text, font=font, fill=(18, 14, 12, 210))
+    # Brushed silver lettering
+    d.text((tx, ty), text, font=font, fill=(224, 228, 232, 255))
+    save_2x(im, "hill_canopy_sign_alpha.png")
+
+
+def make_sheet_music():
+    """Realistic printed grand-staff sheet music for the Music Room music stand."""
+    W, H = 1024, 768
+    im = Image.new("RGBA", (W, H), (248, 244, 232, 255))
+    d = ImageDraw.Draw(im)
+    d.line([W // 2, 24, W // 2, H - 24], fill=(180, 172, 158, 255), width=4)
+    for page_x in (36, W // 2 + 28):
+        pw = W // 2 - 64
+        draw_centered(d, "CLAIR DE LUNE — C. DEBUSSY", page_x + pw // 2, 42, fnt(F_SERIF, 24), (28, 24, 20, 255))
+        for st in range(4):
+            y0 = 115 + st * 155
+            for ln in range(5):
+                d.line([page_x, y0 + ln * 14, page_x + pw, y0 + ln * 14], fill=(42, 38, 34, 255), width=2)
+            # Bar lines & musical notes
+            for bx in (0, pw // 3, 2 * pw // 3, pw):
+                d.line([page_x + bx, y0, page_x + bx, y0 + 56], fill=(32, 28, 24, 255), width=3)
+            for ni in range(11):
+                nx = page_x + 28 + ni * ((pw - 52) // 10)
+                ny = y0 + ((ni * 19 + st * 13) % 52)
+                d.ellipse([nx - 8, ny - 6, nx + 8, ny + 6], fill=(22, 20, 18, 255))
+                d.line([nx + 7, ny, nx + 7, ny - 36], fill=(22, 20, 18, 255), width=3)
+                if ni % 2 == 0 and ni < 10:
+                    nx2 = page_x + 28 + (ni + 1) * ((pw - 52) // 10)
+                    ny2 = y0 + (((ni + 1) * 19 + st * 13) % 52)
+                    d.line([nx + 7, ny - 36, nx2 + 7, ny2 - 36], fill=(22, 20, 18, 255), width=6)
+    save_2x(im, "hill_sheet_music.png")
+
+
+def make_laundry_sign():
+    """Crisp wall plaque for Hillenbrand Central Laundry."""
+    W, H = 1600, 640
+    im = Image.new("RGBA", (W, H), (26, 36, 46, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([20, 20, W - 20, H - 20], outline=(207, 185, 145, 255), width=10)
+    d.rectangle([42, 42, W - 42, 230], fill=(18, 24, 32, 255))
+    draw_centered(d, "HILLENBRAND CENTRAL LAUNDRY", W // 2, 74, fnt(F_BOLD, 74), (244, 240, 232, 255))
+    draw_centered(d, "BOILEREXPRESS CARD  •  SPEED QUEEN APP  •  HE DETERGENT ONLY", W // 2, 168, fnt(F_BOLD, 30), (207, 185, 145, 255))
+    rows = [
+        "1. Load Washer Loosely — Use High-Efficiency (HE) Detergent Only",
+        "2. Clean Lint Screen Before & After Every Dryer Cycle",
+        "3. Track Live Machine Status via Purdue Residence Hall Laundry App",
+    ]
+    y = 285
+    for r in rows:
+        d.text((92, y), r, font=fnt(F_REG, 36), fill=(228, 234, 240, 255))
+        y += 96
+    save_2x(im, "hill_laundry_sign.png")
+
+
+def make_music_poster():
+    """Framed Purdue Bands & Orchestras poster for Hillenbrand Music Room."""
+    W, H = 1200, 1600
+    im = Image.new("RGBA", (W, H), (24, 22, 26, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([36, 36, W - 36, H - 36], outline=(207, 185, 145, 255), width=10)
+    d.rectangle([72, 72, W - 72, 1140], fill=(38, 34, 42, 255))
+    # Stylized golden clef rings & staff lines
+    for i in range(5):
+        y = 340 + i * 70
+        d.line([120, y, W - 120, y], fill=(140, 126, 98, 255), width=6)
+    d.ellipse([360, 240, 840, 720], outline=(207, 185, 145, 255), width=18)
+    d.ellipse([440, 320, 760, 640], outline=(112, 178, 152, 255), width=12)
+    draw_centered(d, "PURDUE MUSIC", W // 2, 820, fnt(F_SERIF, 86), (244, 236, 218, 255))
+    draw_centered(d, "HILLENBRAND PRACTICE STUDIO", W // 2, 950, fnt(F_BOLD, 42), (207, 185, 145, 255))
+    draw_centered(d, "KEY CHECKOUT AT 24-HOUR MAIN DESK", W // 2, 1250, fnt(F_BOLD, 38), (224, 228, 232, 255))
+    draw_centered(d, "BABY GRAND PIANO  •  ACOUSTIC PRACTICE", W // 2, 1340, fnt(F_REG, 34), (178, 198, 188, 255))
+    save_2x(im, "hill_music_poster.png")
+
+
+def make_whiteboard_datamine():
+    """Realistic student whiteboard w/ Data Mine analytics sketches & equations."""
+    W, H = 1600, 900
+    im = Image.new("RGBA", (W, H), (244, 246, 248, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([16, 16, W - 16, H - 16], outline=(140, 148, 156, 255), width=14)
+    d.text((70, 58), "THE DATA MINE — SPRINT 4 PIPELINE", font=fnt(F_BOLD, 44), fill=(26, 56, 98, 255))
+    d.line([70, 118, 920, 118], fill=(26, 56, 98, 255), width=5)
+    # Flow boxes
+    boxes = [("INGEST\nSQL/CSV", 80, 190), ("CLEAN &\nFEATURES", 390, 190), ("XGBOOST\nTRAIN", 700, 190), ("DEPLOY\nDASHBOARD", 1010, 190)]
+    for lbl, bx, by in boxes:
+        d.rectangle([bx, by, bx + 240, by + 160], outline=(38, 112, 94, 255), width=7)
+        d.text((bx + 24, by + 34), lbl, font=fnt(F_BOLD, 34), fill=(34, 42, 52, 255))
+    for ax in (320, 630, 940):
+        d.line([ax, 270, ax + 68, 270], fill=(168, 52, 42, 255), width=7)
+    # Equations & scatter plot
+    d.text((80, 430), "L(θ) = Σ (y_i - f(x_i; θ))² + λ||θ||₂²", font=fnt(F_BOLD, 42), fill=(32, 36, 44, 255))
+    d.text((80, 520), "• Val RMSE = 0.042  |  Recall@10 = 0.94", font=fnt(F_REG, 36), fill=(36, 86, 68, 255))
+    d.text((80, 600), "• Corporate Partner Demo: Friday 2:00 PM", font=fnt(F_REG, 36), fill=(158, 54, 44, 255))
+    # Mini plot on bottom right
+    d.line([960, 780, 1480, 780], fill=(42, 46, 52, 255), width=5)
+    d.line([960, 440, 960, 780], fill=(42, 46, 52, 255), width=5)
+    pts = [(990, 740), (1060, 680), (1140, 640), (1230, 560), (1320, 510), (1440, 470)]
+    d.line(pts, fill=(32, 96, 158, 255), width=8)
+    for px, py in pts:
+        d.ellipse([px - 10, py - 10, px + 10, py + 10], fill=(168, 52, 42, 255))
+    save_2x(im, "hill_whiteboard_datamine.png")
+
+
+def make_oak_planks_tex():
+    """Seamless warm honey-oak hardwood plank flooring texture w/ subtle plank seams & grain."""
+    W, H = 1024, 1024
+    im = Image.new("RGBA", (W, H), (168, 124, 78, 255))
+    d = ImageDraw.Draw(im)
+    rows = 8
+    rh = H // rows
+    shades = [(174, 130, 82), (162, 118, 72), (182, 138, 88), (154, 110, 66), (170, 126, 78)]
+    for r in range(rows):
+        y0, y1 = r * rh, (r + 1) * rh
+        off = (r * 317) % W
+        for seg in range(3):
+            x0 = (off + seg * (W // 2)) % W
+            c = shades[(r * 3 + seg) % len(shades)]
+            d.rectangle([0, y0, W, y1], fill=c + (255,))
+            # Subtle longitudinal wood grain lines
+            for g in range(6):
+                gy = y0 + 14 + g * (rh // 6)
+                gc = (max(0, c[0] - 18), max(0, c[1] - 16), max(0, c[2] - 12), 255)
+                d.line([0, gy, W, gy], fill=gc, width=2)
+            # End joint
+            d.line([x0, y0, x0, y1], fill=(92, 66, 40, 255), width=3)
+        d.line([0, y0, W, y0], fill=(86, 60, 36, 255), width=4)
+    save_2x(im, "hill_oak_planks.png")
+
+
+def make_ceramic_floor_tex():
+    """Clean 12-inch square ceramic floor tile grid for Laundry, ADA Restroom & Suite Bathroom."""
+    W, H = 1024, 1024
+    im = Image.new("RGBA", (W, H), (142, 146, 150, 255))
+    d = ImageDraw.Draw(im)
+    n = 4
+    s = W // n
+    tones = [(186, 190, 192), (178, 182, 185), (192, 195, 196), (182, 186, 188)]
+    for r in range(n):
+        for c in range(n):
+            t = tones[(r * 3 + c) % len(tones)]
+            d.rectangle([c * s + 6, r * s + 6, (c + 1) * s - 6, (r + 1) * s - 6], fill=t + (255,))
+    save_2x(im, "hill_ceramic_floor.png")
+
+
+def make_terrazzo_floor_tex():
+    """Architectural terrazzo floor tile grid w/ brass divider strips & subtle aggregate flecks."""
+    W, H = 1024, 1024
+    im = Image.new("RGBA", (W, H), (188, 180, 166, 255))
+    d = ImageDraw.Draw(im)
+    # 2x2 architectural terrazzo slab grid w/ thin brass divider strips
+    d.rectangle([0, 0, W, H], outline=(168, 148, 108, 255), width=10)
+    d.line([W // 2, 0, W // 2, H], fill=(168, 148, 108, 255), width=8)
+    d.line([0, H // 2, W, H // 2], fill=(168, 148, 108, 255), width=8)
+    # Subtle stone aggregate flecks
+    fleck_cols = [(152, 144, 130, 255), (214, 206, 192, 255), (128, 122, 114, 255), (174, 156, 124, 255)]
+    for i in range(260):
+        fx = (i * 197 + 41) % (W - 24) + 12
+        fy = (i * 313 + 73) % (H - 24) + 12
+        fr = 4 + (i % 6)
+        d.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=fleck_cols[i % len(fleck_cols)])
+    save_2x(im, "hill_terrazzo_floor.png")
+
+
 def main():
     make_dining_sign()
     make_menu_board(
@@ -307,6 +483,14 @@ def main():
     make_monitor_desk()
     make_campus_art()
     make_suite_plaque()
+    make_canopy_sign_alpha()
+    make_sheet_music()
+    make_laundry_sign()
+    make_music_poster()
+    make_whiteboard_datamine()
+    make_oak_planks_tex()
+    make_ceramic_floor_tex()
+    make_terrazzo_floor_tex()
 
 
 if __name__ == "__main__":

@@ -15,6 +15,7 @@ ASSET_ID = "massing_hillenbrand_hall_a71e418"
 BLEND_PATH = os.path.join(BASE, "modular", "buildings", f"{ASSET_ID}.blend")
 REV = "r01"
 MODE_FILTER = "all"
+SLICE_RANGE = None
 if "--" in sys.argv:
     args = sys.argv[sys.argv.index("--") + 1:]
     for i, a in enumerate(args):
@@ -22,6 +23,9 @@ if "--" in sys.argv:
             REV = args[i + 1]
         elif a == "--mode" and i + 1 < len(args):
             MODE_FILTER = args[i + 1]
+        elif a == "--slice" and i + 1 < len(args):
+            p0, p1 = args[i + 1].split(":")
+            SLICE_RANGE = (int(p0), int(p1))
 OUT_DIR = os.path.join(BASE, "audit", ASSET_ID, "second_pass", REV, "renders")
 os.makedirs(OUT_DIR, exist_ok=True)
 
@@ -152,45 +156,47 @@ def render_shots(shots, mode_tag):
 
 EXT_SHOTS = [
     ("ext_01_ne_hero_photo_match", (-1060.0, -14.0, 4.5), (-1095.0, -56.0, 9.5), 26.0),
-    ("ext_02_north_canopy_detail", (-1082.8, -26.5, 2.6), (-1083.1, -41.5, 3.3), 34.0),
+    ("ext_02_north_canopy_detail", (-1082.8, -26.5, 2.5), (-1083.1, -40.5, 3.2), 34.0),
     ("ext_03_east_dining_plaza", (-1032.0, -56.0, 5.2), (-1078.0, -62.0, 8.0), 26.0),
     ("ext_04_se_tower_corner", (-1018.0, -158.0, 12.0), (-1076.0, -104.0, 13.5), 26.0),
     ("ext_05_south_rotunda_entry", (-1122.0, -162.0, 5.5), (-1118.0, -112.0, 8.5), 26.0),
     ("ext_06_sw_diagonal_gable", (-1182.0, -146.0, 10.0), (-1128.0, -96.0, 7.5), 26.0),
-    ("ext_07_west_nw_tower", (-1198.0, -68.0, 12.0), (-1132.0, -56.0, 13.5), 26.0),
-    ("ext_08_nw_corner_3rd_st", (-1158.0, -2.0, 11.5), (-1118.0, -48.0, 12.5), 26.0),
+    ("ext_07_west_nw_tower", (-1216.0, -70.0, 14.5), (-1132.0, -56.0, 14.5), 24.0),
+    ("ext_08_nw_corner_3rd_st", (-1174.0, 12.0, 14.0), (-1118.0, -48.0, 13.5), 24.0),
     ("ext_09_aerial_ne_iso", (-996.0, 18.0, 74.0), (-1102.0, -78.0, 8.0), 28.0),
     ("ext_10_aerial_top_plan", (-1102.5, -78.5, 245.0), (-1102.5, -78.5, 0.0), 34.0),
 ]
 
 INT_SHOTS = [
     ("int_01_dining_ne_octagon_hero", (-1065.6, -42.2, 2.0), (-1074.5, -51.0, 3.6), 20.0),
-    ("int_02_dining_entry_and_sign", (-1083.1, -41.6, 1.75), (-1083.1, -55.0, 2.55), 22.0),
-    ("int_03_dining_servery_safebytes", (-1086.0, -55.2, 1.8), (-1090.5, -63.0, 1.9), 22.0),
-    ("int_04_dining_grill_and_kitchen", (-1087.5, -63.5, 1.8), (-1082.0, -68.0, 1.8), 22.0),
+    ("int_02_dining_entry_and_sign", (-1083.1, -42.4, 1.72), (-1083.1, -55.0, 2.30), 20.0),
+    ("int_03_dining_servery_safebytes", (-1086.0, -55.2, 1.8), (-1090.5, -63.0, 1.85), 22.0),
+    ("int_04_dining_grill_and_kitchen", (-1086.2, -67.6, 1.85), (-1090.8, -76.0, 1.50), 21.0),
     ("int_05_south_rotunda_main_desk", (-1124.2, -128.4, 1.9), (-1120.2, -120.8, 2.4), 21.0),
     ("int_06_datamine_hub_mural", diag_pt(28.5, 5.2, 1.8), diag_pt(14.5, 0.5, 2.3), 21.0),
     ("int_07_datamine_phoenix_study", diag_pt(22.5, -2.2, 1.8), diag_pt(37.5, 1.0, 2.2), 21.0),
     ("int_08_music_room_piano", diag_pt(39.4, -7.8, 1.65), diag_pt(44.2, -12.6, 1.15), 23.0),
     ("int_09_central_laundry", diag_pt(24.6, -8.2, 1.65), diag_pt(15.0, -13.2, 1.15), 22.0),
-    ("int_10_ada_restroom", diag_pt(31.8, -7.2, 1.65), diag_pt(30.8, -13.2, 1.25), 18.0),
+    ("int_10_ada_restroom", diag_pt(33.2, -7.2, 1.65), diag_pt(33.6, -13.6, 1.25), 18.5),
     ("int_11_fireplace_living_room", (-1135.5, -54.5, 1.7), (-1145.5, -58.0, 1.4), 22.0),
-    ("int_12_billiards_rec_lounge", (-1147.2, -53.2, 1.7), (-1152.5, -58.2, 1.15), 23.0),
-    ("int_13_2f_dorm_suite_210a", (-1124.8, -46.8, 5.45), (-1128.6, -47.6, 4.95), 21.0),
-    ("int_14_2f_suite_bathroom", (-1124.6, -40.6, 5.4), (-1128.0, -43.2, 4.95), 21.0),
+    ("int_12_billiards_rec_lounge", (-1147.2, -53.2, 1.7), (-1152.8, -58.8, 1.15), 21.0),
+    ("int_13_2f_dorm_suite_210a", (-1124.2, -47.2, 5.45), (-1128.2, -47.2, 4.90), 18.5),
+    ("int_14_2f_suite_bathroom", (-1129.3, -43.5, 5.45), (-1126.3, -41.6, 4.92), 16.5),
 ]
 
 PLAN_SHOTS = [
     ("plan_01_f1_dining_lobby_cutaway", (-1052.0, -28.0, 62.0), (-1100.0, -82.0, 1.5), 32.0, 3.60),
-    ("plan_02_f2_tower_suites_cutaway", (-1105.0, -22.0, 28.0), (-1125.0, -45.0, 4.8), 32.0, 6.40),
+    ("plan_02_f2_tower_suites_cutaway", (-1100.0, -16.0, 34.0), (-1129.0, -47.0, 4.8), 28.0, 6.40),
 ]
 
 
 def main():
     if MODE_FILTER in ("all", "ext"):
-        render_shots(EXT_SHOTS, "ext")
+        s = EXT_SHOTS[SLICE_RANGE[0]:SLICE_RANGE[1]] if (SLICE_RANGE and MODE_FILTER == "ext") else EXT_SHOTS
+        render_shots(s, "ext")
     if MODE_FILTER in ("all", "int"):
-        render_shots(INT_SHOTS, "int")
+        s = INT_SHOTS[SLICE_RANGE[0]:SLICE_RANGE[1]] if (SLICE_RANGE and MODE_FILTER == "int") else INT_SHOTS
+        render_shots(s, "int")
     if MODE_FILTER in ("all", "plan"):
         render_shots(PLAN_SHOTS, "plan")
 
