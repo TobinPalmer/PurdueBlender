@@ -1,6 +1,6 @@
 # Roy L. Whistler Hall of Agricultural Research (`WSLR` · `massing_whistler_hall_6f6bf8d`) — Second-Pass Exterior Research Dossier
 
-- **Stable Asset ID:** `massing_whistler_hall_6f6bf8d` (Queue Rank `78`, Rossen second-pass `exterior_only` mode)
+- **Stable Asset ID:** `massing_whistler_hall_6f6bf8d` (Queue Rank `78`, Rossen second-pass exterior + interior 10/10 target; full interior dossier in [`interior_layout.md`](interior_layout.md))
 - **Official Name & Abbreviation:** Roy L. Whistler Hall of Agricultural Research (`WSLR`, Purdue Building `#1008`; dedicated 1983 as *Agricultural Research Building*, renamed Sept. 19, 1997)
 - **Street Address:** `170 S. University Street, West Lafayette, IN 47907-2072`
 - **Purdue Enterprise GIS Identifiers:** `BuildingShapesZip4` `FID = 84` (`BuildingShapes_view` `FID = 249`; `Campus_Map_image_update_4_1_16` `FID = 79`); Accessible Entrances `BldgAccessibleEntry_view` `FID = 88` (`WSLR5`, NW Main Entrance) & `FID = 89` (`WSLR7`, SW Entrance) (`S13`)
@@ -176,9 +176,9 @@ Sampled across **four distinct lighting regimes** (`S03/S04` neutral overcast di
 
 ---
 
-## 7. Interior Evidence & Baseline Asset Status (`exterior_only` Mode Note — Brief 1.6)
+## 7. Interior Layout & Evidence Summary (Full Specification in [`interior_layout.md`](interior_layout.md))
 
-Per `SESSION_2026-12-08.md` Section C and `AGENT_BRIEF.md` Section 1.6, `massing_whistler_hall_6f6bf8d` is assigned **`exterior_only`** mode (no `interior_layout.md` or room-level modeling required; only interior evidence presence and baseline asset compatibility must be recorded):
+Updated `2026-12-09` for the `AGENT.md` **10/10 exterior + interior** target — see [`interior_layout.md`](interior_layout.md) for the complete room-by-room CAD coordinates (`S15`), 1st-floor & section schedules (`S16`), interior finish/casework palette (`S12, S17–S20`), and 2026 room roster (`S21`):
 
 1. **Interior Presence in Current Baseline Asset (`ce3c33048ac7...`):** **`partial` / `placeholder` (`schematic`)** — subcollection `Whistler Hall | schematic lab interior` currently contains **4 full-perimeter concrete floor slabs at `Z = 3.68, 7.38, 11.08, and 14.78 m`** plus generic lab benches, islands, and partitions on levels `1, 2, 3` (`build_massing_whistler_hall_6f6bf8d.py` lines 223–237).
    - **CRITICAL COMPATIBILITY WARNING FOR MODELER:** Because the real building roof deck sits at **`Z = +9.07 m`** (and 1-story wings at **`+4.80 m`**, Greenhouse ridge at **`+6.70 m`**), the existing baseline interior slabs/furniture at **`Z = 7.38 m, 11.08 m, and 14.78 m` would poke right through the `4.80 m` 1-story roofs, the `6.70 m` glass greenhouse, and the `9.07 m` main roof**! During rebuild, **clip/replace the interior backing slabs** so only a single **Second-Floor slab at `Z = +4.27 m`** (`+14.0 ft`, trimmed solely to the 2-story footprint `Y = -27.7..+34.0 m`, sitting cleanly inside the `2.84..5.74 m` brick spandrel so zero slabs bisect any window!) and a ground floor slab at `Z = +0.02 m` (plus low potting tables inside the transparent South Greenhouse and warm lobby backing behind `WSLR5`) remain.

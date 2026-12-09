@@ -2,8 +2,8 @@
   "building_id": "massing_whistler_hall_6f6bf8d",
   "building_name": "Roy L. Whistler Hall of Agricultural Research (WSLR)",
   "address": "170 S. University Street, West Lafayette, IN 47907-2072",
-  "compiled": "2026-12-08",
-  "compiled_by": "Rossen second-pass research agent (exterior_only mode, addendum section C & brief 1.6/1.7/6)",
+  "compiled": "2026-12-08 (updated 2026-12-09 with second-pass interior layout, CAD plans & interior photo evidence S15-S21)",
+  "compiled_by": "Rossen second-pass research agent (exterior + interior evidence dossier, AGENT.md 10/10 exterior+interior standard)",
   "local_frame": "Detailed building-local coordinates (metres, +X east, +Y north, +Z up above reference perimeter ground Z0 = 188.848 m NAVD88 / 619.58 ftUS), centered on FID 84/249 bounding-box midpoint placement_origin_xy_m = [-156.3101549800784, -497.011397804896]. Bounded on West by S. University Street (opposite Biochemistry Building, 175 S. University St), on North by David C. Pfendler Hall of Agriculture (715 Mitch Daniels Blvd, physically linked via 2004 2-story connector hyphen), on East by N-S service drive opposite Forest Products Building (175 Marsteller St), and on South by attached Whistler Hall Conservatory Greenhouse, parking lot, and Agriculture Mall Drive (opposite Philip E. Nelson Hall of Food Science, 745 Agriculture Mall Dr).",
   "sources": [
     {
@@ -262,6 +262,133 @@
       "features": "Documents: (1) May 16, 1980 construction contract award ($9,425,000 total budget; James S. Jackson Co. general contractor) from plans by Walter Scholer and Associates, Inc. dated March 14, 1980 (bot/4138-4141); (2) 1983 & 1988 laboratory completion contracts (bot/9916-9917, bot/5609); (3) Sept. 19, 1997 unanimous resolution renaming the Agricultural and Research Building as the Roy L. Whistler Hall of Agricultural Research (bot/7170); (4) Dec. 15, 2001\u2013April 2004 Pfendler Hall Renovation/Addition by Schmidt Associates & Hagerman Construction connecting into WSLR's North end (bot/9561, 30797); (5) ca. 2022 $12.5M Mechanical Systems Renovation replacing ~100 legacy exhaust fans with the central rooftop manifold exhaust system and 3 new AHUs.",
       "viewpoint": "Archival text transcripts (cached in refs/).",
       "local_path": "audit/whistler_hall/source_register.md"
+    },
+    {
+      "id": "S15",
+      "title": "Purdue Office of Emergency Preparedness / Space Management Official CAD Floor Plan — Building WSLR-1008, 2nd Floor (19,629 GSF, AED #1) & FID 84 Local-XY Registration",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wslr/",
+      "image_url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/03/AED-location-1.jpg",
+      "provider": "Purdue University Office of Emergency Preparedness & Space Management",
+      "author_license": "Purdue University public Building Emergency Plan floor map",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-03-16 (BEP revision date)",
+      "faces": [
+        "Second Floor complete interior room layout (19,629 Exterior Gross Sq Ft)",
+        "Main N-S corridor 2H01, cross-alcove 2H02, North stair 2S1 & passenger elevator 2E1, South stair 2S2 & freight elevator 2E2",
+        "2004 North 2nd-floor connector doorway to Pfendler Hall",
+        "East mechanical chase 251 (full 61.7 m length) & 1-story wing 'ROOF' outlines"
+      ],
+      "features": "Authoritative vector CAD floor plan of Building WSLR-1008 2nd Floor (isotropic 0.0735 m/px; 2D affine registration to FID 84 RMSE = 0.121 m): proves exact 30 ft (9.144 m) structural steel H-column bay grid, 2.74 m-wide N-S main corridor 2H01 (X = -5.90..-3.15 m), 4.33 m-wide East perimeter mechanical/fume-hood chase 251 (X = +11.42..+15.75 m), 12 equal 10 ft (3.05 m) West-clerestory faculty offices 220-242 (even), 5 West-clerestory offices 206A-E + bullpen 206 + Conference Room 216 + labs 204 & 218 in the NW E26 wing, wet research labs 201, 211, 221, 225, 231, 237, 241, autoclave/glassware prep room, microscope/darkroom suites 217 & 219, grad/support rooms 203, 205, 207, 211A-B, 235, 235A, 237A-B, 241B-D, 283, and AED #1 outside 241B.",
+      "viewpoint": "Orthographic CAD floor plan (North = Left) + 5 m/10 m local-XY georegistered overlay (1250x1060).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/plan_oep_2026_wslr_2f_cad_and_local_grid.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_whistler_hall_6f6bf8d/refs/oep_wslr_aed_location_orig.jpg",
+      "sha256": "c3d2599d87a04d5fe0dc0bb0db6065ef03897cdd1c4c400f41fcffd90dfb9d4f"
+    },
+    {
+      "id": "S16",
+      "title": "Calibrated 4-Panel Walter Scholer & Associates 1979 First Floor Plan, Second Floor Plan, E-W Cross-Section & N/S Elevations (Project 7721)",
+      "url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1895",
+      "secondary_url": "https://earchives.lib.purdue.edu/digital/collection/pbuildings/id/1894",
+      "provider": "Purdue University Libraries, Karnes Archives and Special Collections (derived from S06 & S07)",
+      "author_license": "Walter Scholer and Associates, Inc. / Courtesy Purdue University Libraries; archival reference",
+      "retrieved": "2026-12-09",
+      "capture_date": "1979-08-31",
+      "faces": [
+        "First Floor complete interior layout (WSLR5 lobby, WSLR 116 seminar room, 1H01 corridor, NE restrooms, NW/SW 1F office wings, 9 West courtyard offices, East labs & SE dock, WSLR 141, Headhouse & Conservatory Greenhouse)",
+        "Four-level E-W Building Cross-Section (SB = -28 ft, B = -14 ft + West sunken court, 1F = 0 ft, 2F = +14 ft, Roof = +30 ft)"
+      ],
+      "features": "High-zoom side-by-side calibration of Scholer's 1979 First Floor Plan against the 2026 2F CAD plan (S15) and E-W Cross-Section: confirms identical structural column grid, 1H01 corridor spine, North & South stairs/elevators, East mechanical/service chase, Men's & Women's Restrooms in the windowless NE 1-story wing, NW 1-story office suite, WSLR5 entrance vestibule & lobby, large WSLR 116 seminar/conference room along E26 South storefront, 9 modular faculty offices along E24, SW 1-story office suite (138A-D), WSLR 141 South lab/growth room, South Headhouse potting/workrooms, and attached Conservatory Greenhouse.",
+      "viewpoint": "Four-panel orthographic plan & section calibration sheet (1510x980).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/plan_scholer_1979_1f_2f_and_cross_section_calibrated.jpg",
+      "sha256": "a5edf4e82a330fe557dc10a96f76282092a9e421ce58c5adca3c0dc83ca74067"
+    },
+    {
+      "id": "S17",
+      "title": "Purdue Plant Growth Chamber Center (PGCC) Official Interior Photographs & Specifications — WSLR Room 141 First-Floor Plant Growth Room",
+      "url": "https://ag.purdue.edu/department/hla/plant_growth_facility/_docs/whistler-plant-growth-room.pdf",
+      "secondary_url": "https://ag.purdue.edu/department/hla/plant-growth-chamber-center/index.html",
+      "provider": "Purdue University College of Agriculture, Department of Horticulture & Landscape Architecture (PGCC)",
+      "author_license": "Purdue University official facility specification brochure",
+      "retrieved": "2026-12-09",
+      "capture_date": "2021-12 (renovated 2010, refitted 2021; recharge effective 2022-01-01)",
+      "faces": [
+        "First Floor Room WSLR 141 interior (adjacent to South Headhouse/Greenhouse)"
+      ],
+      "features": "Documents interior finishes and equipment of WSLR 141 (1,152 sq ft growing area across 36 shelves): smooth tan/taupe sheet-vinyl floor (#A38B6E) with recessed floor drains and 4-inch dark-brown vinyl cove base (#3D2B24), cream-painted CMU/drywall walls (#DDD5B8) with white PVC 24V solenoid irrigation manifolds, exposed white-painted structural steel ceiling/duct plenum with suspended 4-ft industrial LED strip lights and Liebert 22 C HVAC, 3-tier slotted galvanized steel racks holding 4x8 ft gray Staalplast ebb-and-flow trays under 720x 4000K Philips TLED tubes, and a 4 C walk-in stratification cooler on the west side of the room.",
+      "viewpoint": "Four interior room & equipment photographs (Figs. 1-4 from official PDF, 1440x1040).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pgcc_wslr_141_plant_growth_room_2021.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_whistler_hall_6f6bf8d/refs/whistler_plant_growth_room.pdf",
+      "sha256": "46bf9237034f8e117dbda32e022c0db85e265fd1ef7dcc5f95287c899d8d8281"
+    },
+    {
+      "id": "S18",
+      "title": "Purdue Electron Microscopy Center (PEMC) Interior Photograph — WSLR Room S046 Tecnai T12 TEM Laboratory (1980 Scholer Finishes, Ceiling, Floor & Casework)",
+      "url": "https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/microscopy-equipment.html",
+      "image_url": "https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/_media/tecnai-t12-wslr-s046.png",
+      "provider": "Purdue Electron Microscopy Center (PEMC), Office of Agricultural Research and Graduate Education",
+      "author_license": "Purdue University official core facility photograph",
+      "retrieved": "2026-12-09",
+      "capture_date": "Contemporary (ca. 2021-2024)",
+      "faces": [
+        "WSLR interior laboratory finishes: VCT floor, cove base, painted CMU & plaster walls, built-in walnut tall cabinetry, and 2x4 ACT ceiling grid"
+      ],
+      "features": "Clearest full-height floor-to-ceiling interior photograph inside Whistler Hall (Suite S042-S062, original 1980 Walter Scholer fit-out): establishes 12x12 in speckled beige-tan VCT floor tile (#B5A68E), 4-inch dark chocolate-brown rubber cove base (#3D2B24), warm cream-painted 8x16 running-bond CMU & smooth plaster walls (#DDD0A8), original built-in dark walnut/espresso stained flush wood tall laboratory storage cabinets (#3B281E) with satin-chrome wire pulls (matching S12 base cabinets), and 2x4 ft white fissured acoustic ceiling tile (#EAE6DC) in white T-bar grid with recessed 1x4/2x4 fluorescent/LED troffers and chrome fire-sprinkler pendants.",
+      "viewpoint": "Eye-level wide interior view inside WSLR S046 (1095x1460).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pemc_wslr_s046_tecnai_tem_lab.jpg",
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_whistler_hall_6f6bf8d/refs/pemc_tecnai_t12_wslr_s046.png",
+      "sha256": "90c7b40e4522aedc8d2a10c54e6dc7832dc2ab0411ad859ff4c940edfa877ef6"
+    },
+    {
+      "id": "S19",
+      "title": "Purdue Electron Microscopy Center (PEMC) 4-Room Interior Reference Sheet — WSLR S044, S048, S050 & S062 (Dry-Lab Carpet, CMU & Black Epoxy Wet Bench)",
+      "url": "https://ag.purdue.edu/department/arge/facilities-and-research/microscopy/microscopy-equipment.html",
+      "provider": "Purdue Electron Microscopy Center (PEMC), Office of Agricultural Research and Graduate Education",
+      "author_license": "Purdue University official core facility photographs",
+      "retrieved": "2026-12-09",
+      "capture_date": "Contemporary (ca. 2016-2024)",
+      "faces": [
+        "WSLR dry-lab instrumentation suites (S044, S048, S050) and wet sample-prep bench (S062)"
+      ],
+      "features": "Four interior views across WSLR Suite S042-S062: (A) S044 Apreo 2S SEM & (B) S048 Quanta 3D Dual-Beam showing brown-tan tweed commercial loop-pile carpet tile (#6E604E), black/dark-brown cove base (#25211E), cream-painted 8x16 CMU walls (#DCD3BA), and surface-mounted chilled-water/nitrogen/compressed-air piping; (C) S050 Teneo Volumescope showing recessed dark-walnut upper wall cabinets; (D) S062 sample-prep lab showing black chemical-resistant epoxy-resin benchtop (#1B1D1F) over light-almond painted casework (#DDD6BD) and buff CMU wall (#CFC496).",
+      "viewpoint": "Four-panel interior room reference sheet (1440x1040).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/interior_pemc_wslr_s044_s048_s050_s062_sheet.jpg",
+      "sha256": "313f2086aec94b6d0811a19da7c6cbc984e5ab834891045224f86865c5fe08f2"
+    },
+    {
+      "id": "S20",
+      "title": "Exterior-to-Interior Glazing Through-View Detail Sheet — WSLR5 Main Entrance Lobby, E26 1F Storefront & E26 2F Clerestory Ribbon",
+      "url": "https://events.purdue.edu/roy_l_whistler_hall_of_agricultural_rsh",
+      "provider": "Derived 4x interior-through-glazing analysis sheet from S03 (Purdue University Localist original)",
+      "author_license": "Purdue University reference crop",
+      "retrieved": "2026-12-09",
+      "capture_date": "Contemporary spring overcast neutral daylight",
+      "faces": [
+        "WSLR5 NW Main Entrance Lobby interior visible through 6-bay storefront (X = -13.09 m)",
+        "Edge E26 1st-floor South storefront (WSLR 116 Seminar Room / NW corridor)",
+        "Edge E26 2nd-floor clerestory ribbon (204, 206A-E, 218)"
+      ],
+      "features": "Documents exact exterior-visible interior features through Whistler Hall's dark-bronze tinted glazing: (A) through WSLR5 storefront: russet-brick loggia paving, warm ~3000K amber-lit lobby interior, round/rectangular lounge table with yellow-upholstered chairs in Bays 3-5, framed portrait/plaque on East lobby wall, and inner vestibule glass doors; (B) through E26 1F South storefront: reflective bronze-gray glass with faint vertical mullions/blinds and warm ceiling depth; (C) through E26 2F clerestory (Z = 5.74..6.74 m): upper ceiling/wall plane only, confirming the Z = +4.27 m 2nd-floor slab is 100% concealed inside the brick spandrel.",
+      "viewpoint": "Three-panel 4x zoom detail crop from V03_NW_ENTRANCE_HERO_UNIV_ST (1440x1010).",
+      "local_path": "audit/massing_whistler_hall_6f6bf8d/second_pass/sources/glazing_throughview_wslr5_lobby_and_clerestory_crop.jpg",
+      "sha256": "431237b8c53caa9a53fca5971d48e840700692be8b8388d8f4f5bdc72831fd0e"
+    },
+    {
+      "id": "S21",
+      "title": "Purdue WSLR Building Emergency Plan (Rev. 2026-03-16), CoA 2026 Staff/Faculty Directory JSON, PGCC User Manual & Greenhouse Bench Allocation Map, and PEMC Staff Roster",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/wslr/",
+      "secondary_url": "https://ag.purdue.edu/department/hla/plant_growth_facility/resources/space-allocation-maps1.html",
+      "provider": "Purdue Office of Emergency Preparedness & Purdue College of Agriculture (HLA / ARGE / CoA Directory API)",
+      "author_license": "Purdue University public administrative, safety & facility records",
+      "retrieved": "2026-12-09",
+      "capture_date": "2026-03-16 / 2026-12-09",
+      "faces": [
+        "Whole-building 4-level program (33 laboratories, common dry labs, PGCC growth facilities, attached South Conservatory Greenhouse)",
+        "Room-by-room departmental & faculty assignments across Sub-Basement (S004-S062), Basement (B014-B036B), 1st Floor (111-141), 2nd Floor (201-251), and South Greenhouse (Benches 1-6)"
+      ],
+      "features": "Confirms: (1) 2026 OEP BEP: 4 floors (Sub-Basement tornado shelter, Basement, 1st Floor, 2nd Floor), 33 research labs, attached South Greenhouse, Building Deputy Rebecca Stevenson in WSLR 132, Safety Committee across Agronomy (B018), Biochemistry (B020), Botany & Plant Pathology (124), Entomology (228), and Horticulture (132); (2) CoA Directory API (58 WSLR personnel): exact room assignments on Basement (B018, B020, B022, B023, B024, B026, B032, B036B), 1st Floor (111, 120, 124, 128/132, 130, 138B + seminar room 116 & growth room 141), and 2nd Floor (205-242); (3) PGCC Manual & Space Allocation Map: 2016 $1M Science Initiative renovation of WSLR B014 (9 Percival chambers + 1 walk-in Conviron), 38 manual-irrigation light racks in S004-S040 (plus harvest hold S037A), 36 automated trays in WSLR 141, and 6 plant benches (Benches 1-4 Furze, Bench 5 Ma, Bench 6 Szymanski) inside the attached South Conservatory Greenhouse; (4) PEMC Staff Roster: microscopy offices & labs in S042, S044, S046, S048, S050, S052, S054, S058, S060, S062.",
+      "viewpoint": "Official HTML/JSON/text administrative records cached in refs/.",
+      "local_path": null,
+      "cache_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_whistler_hall_6f6bf8d/refs/coa_wslr_roster_2026.json"
     }
   ]
 }
