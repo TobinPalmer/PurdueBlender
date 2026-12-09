@@ -1,0 +1,256 @@
+{
+  "building_id": "ray_w_herrick_laboratories",
+  "coordinate_frame": "building-local coordinates in metres (+X east, +Y north, +Z up above reference Class-2 perimeter ground datum G0 = 188.708 m NAVD88 / 619.12 ftUS), centered on Purdue GIS FID 878 bounding-box midpoint placement_origin_xy_m = [-531.9590659304099, -569.0631943790936] (WGS84 40.422275, -86.919972); campus world XYZ = (X_local - 531.9591, Y_local - 569.0632, Z_local)",
+  "placement_origin_xy_m": [
+    -531.9590659304099,
+    -569.0631943790936
+  ],
+  "viewpoints": [
+    {
+      "view_id": "V01_ORTHO_IGIO_ESRI_2023_Z20",
+      "source_id": "S01",
+      "type": "nadir_orthophoto",
+      "capture_date": "2023-02-11",
+      "approx_local_xyz_m": [0.0, 0.0, 600.0],
+      "approx_campus_xyz_m": [-531.96, -569.06, 600.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "all_98_simplified_and_126_raw_fid878_perimeter_edges",
+        "north_2story_tpo_roof_and_2x8_fan_chiller_arrays",
+        "central_3story_penthouse_and_living_labs_tpo_roof_and_4x2_skylight",
+        "south_cantilevered_solar_trellis_and_2story_terrace_parapet",
+        "se_dark_zinc_cube_roof_terrace_and_south_entry_recess"
+      ],
+      "limitations": "Near-nadir 0.0762 m/px (3-inch) leaf-off winter orthophoto; resolves horizontal roof equipment, paver walkways, and perimeter piers to <0.15 m, while vertical wall openings require oblique/ground views."
+    },
+    {
+      "view_id": "V02_LIDAR_3DEP_2018_QL2",
+      "source_id": "S02",
+      "type": "airborne_lidar",
+      "capture_date": "2018-04-20",
+      "approx_local_xyz_m": [0.0, 0.0, 1000.0],
+      "approx_campus_xyz_m": [-531.96, -569.06, 1000.0],
+      "compass_bearing_deg": null,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "perimeter_class2_ground_datum_188.708m_navd88",
+        "north_roof_deck_9.501m_parapet_10.686m_chillers_11.177m",
+        "east_and_west_highbay_side_roof_decks_9.553m",
+        "central_penthouse_and_3rd_floor_living_labs_deck_15.045m",
+        "atrium_skylight_15.812m_and_south_solar_trellis_16.671m",
+        "south_2story_brick_parapet_10.659m_and_entry_canopy_3.956m",
+        "se_dark_zinc_cube_deck_9.693m_and_parapet_10.888m"
+      ],
+      "limitations": "54,133 cropped QL2 returns from tile in2018_29951880_12.copc.laz; establishes +/-0.05 m vertical heights across every roof tier and canopy of the completed 2013 building, with sparse vertical wall returns."
+    },
+    {
+      "view_id": "V03_IGIO_MULTIYEAR_2005_TO_2023",
+      "source_id": "S03",
+      "type": "orthophoto_series",
+      "capture_date": "2005 / 2013 / 2018 / 2023-02-11",
+      "approx_local_xyz_m": [0.0, 0.0, 800.0],
+      "approx_campus_xyz_m": [-531.96, -569.06, 800.0],
+      "compass_bearing_deg": 0.0,
+      "focal_mm_35mm_equiv": null,
+      "faces_covered": [
+        "2013_newly_completed_high_contrast_tpo_roof_skylight_goosenecks_and_chillers",
+        "2015_addition_of_west_plaza_cupola_sculpture_outside_footprint"
+      ],
+      "limitations": "Nadir multi-epoch imagery; confirms zero structural alterations to the building shell between 2013 completion and 2023."
+    },
+    {
+      "view_id": "V04_SSE_OPENING_HERO_2013_MARK_SIMONS",
+      "source_id": "S04",
+      "type": "ground_photo",
+      "capture_date": "2013-10",
+      "approx_local_xyz_m": [28.0, -52.0, 1.65],
+      "approx_campus_xyz_m": [-503.96, -621.06, 1.65],
+      "compass_bearing_deg": 318.0,
+      "blender_camera_estimate": {
+        "image_size": [1600, 861],
+        "location_local_xyz_m": [28.0, -52.0, 1.65],
+        "target_local_xyz_m": [2.0, -28.0, 7.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 24.0,
+        "note": "Eye-level wide-angle shot from the SSE pedestrian walk junction west of S. Russell St, looking NW across the SE dark-zinc cube and full South facade."
+      },
+      "faces_covered": [
+        "south_facade_E97_to_E14_all_3_levels",
+        "sw_2story_curtainwall_corner_bay_3x4",
+        "south_2story_brick_frame_3_bays_of_4x2_ribbon_windows",
+        "3rd_floor_living_labs_3bay_double_skin_and_1bay_louvered_single_skin",
+        "south_recessed_main_entrance_and_tie_rod_canopy_E09",
+        "tall_south_brick_blade_pier_E11_E13",
+        "se_dark_zinc_cube_south_E14_and_east_E15_lower_facades"
+      ],
+      "limitations": "Wide-angle perspective foreshortens the northern half of the East S. Russell St wing behind the SE dark-zinc cube."
+    },
+    {
+      "view_id": "V05_SE_DRONE_AERIAL_HERO_CHPB",
+      "source_id": "S05",
+      "type": "elevated_drone_oblique",
+      "capture_date": "ca. 2019-2024",
+      "approx_local_xyz_m": [68.0, -78.0, 22.0],
+      "approx_campus_xyz_m": [-463.96, -647.06, 22.0],
+      "compass_bearing_deg": 322.0,
+      "blender_camera_estimate": {
+        "image_size": [2000, 625],
+        "location_local_xyz_m": [68.0, -78.0, 22.0],
+        "target_local_xyz_m": [4.0, -4.0, 8.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 42.0,
+        "note": "Elevated drone view above the S. Russell St / Life Sciences walk intersection looking NW across the full South and East facades and upper roof volumes."
+      },
+      "faces_covered": [
+        "east_russell_st_facade_full_length_E15_to_E53",
+        "south_facade_full_length_E97_to_E14",
+        "3rd_floor_east_silver_metal_wall_and_4x2_skylight",
+        "east_stepped_brick_piers_and_3story_east_stairwell_slot_E29_E35",
+        "east_highbay_curtainwall_E37_and_central_corrugated_penthouse_with_2_clerestory_slots",
+        "east_thermal_wing_3bay_floor1_ribbon_windows_E45_and_ne_loading_portal_E47_E52",
+        "ne_solid_brick_engine_bay_E53_and_4_white_rooftop_exhaust_stacks"
+      ],
+      "limitations": "Young street trees along S. Russell St partially overlap two columns of the East Thermal Floor-1 ribbon windows, which are cross-verified with S06A and S12."
+    },
+    {
+      "view_id": "V06_SE_RUSSELL_INTERSECTION_DAY_AND_DUSK",
+      "source_id": "S06",
+      "type": "ground_photos_day_and_dusk",
+      "capture_date": "2026-11 (day) & ca. 2020-2024 (dusk)",
+      "approx_local_xyz_m": [48.0, -68.0, 1.65],
+      "approx_campus_xyz_m": [-483.96, -637.06, 1.65],
+      "compass_bearing_deg": 324.0,
+      "blender_camera_estimate": {
+        "image_size": [1360, 765],
+        "location_local_xyz_m": [48.0, -68.0, 1.65],
+        "target_local_xyz_m": [6.0, -18.0, 7.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 38.0,
+        "note": "Eye-level perspective from the east curb of S. Russell St south of the crosswalk, looking NW in both crisp autumn daylight and warm sunset/dusk."
+      },
+      "faces_covered": [
+        "se_dark_zinc_cube_8_horizontal_panel_courses_and_ground_floor_5x2_south_and_2x2_east_windows",
+        "se_east_white_service_door_and_stepped_brick_fin_piers",
+        "dusk_glazing_transparency_of_living_labs_east_stairwell_and_highbay"
+      ],
+      "limitations": "Ground-level perspective conceals flat roof decks behind parapets."
+    },
+    {
+      "view_id": "V07_WEST_FRONTAL_ELEVATION_2013",
+      "source_id": "S07",
+      "type": "ground_photo",
+      "capture_date": "2013-07",
+      "approx_local_xyz_m": [-56.0, -14.0, 1.7],
+      "approx_campus_xyz_m": [-587.96, -583.06, 1.7],
+      "compass_bearing_deg": 88.0,
+      "blender_camera_estimate": {
+        "image_size": [940, 680],
+        "location_local_xyz_m": [-56.0, -14.0, 1.7],
+        "target_local_xyz_m": [-16.0, -12.0, 7.5],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 32.0,
+        "note": "Nearly straight-on frontal view looking East down the west approach walk prior to tree growth and 2015 plaza sculpture installation."
+      },
+      "faces_covered": [
+        "west_solid_brick_thermal_wing_wall_and_basement_areaway_E76",
+        "west_highbay_8x6_curtainwall_and_bifold_door_E78",
+        "west_corrugated_penthouse_with_2_vertical_slots_and_maintenance_door",
+        "west_3story_stair_tower_2col_curtainwall_E80",
+        "west_recessed_entrance_slot_and_canopy_E81_E82",
+        "west_2story_brick_and_silver_metal_2bay_office_facade_E88",
+        "west_3rd_floor_windowless_silver_metal_wall_and_double_skin_west_profile"
+      ],
+      "limitations": "Left crop ends around Y=+22 m just south of the NW loading portal (which is covered close-up in V09 / S08B)."
+    },
+    {
+      "view_id": "V08_SW_ELEVATED_OBLIQUE_AND_SOUTH_ENTRY_CLOSEUP",
+      "source_id": "S07",
+      "type": "elevated_and_ground_closeups",
+      "capture_date": "2013-07 to 2013-11",
+      "approx_local_xyz_m": [-28.0, -54.0, 5.5],
+      "approx_campus_xyz_m": [-559.96, -623.06, 5.5],
+      "compass_bearing_deg": 42.0,
+      "blender_camera_estimate": {
+        "image_size": [700, 420],
+        "location_local_xyz_m": [-28.0, -54.0, 5.5],
+        "target_local_xyz_m": [-4.0, -32.0, 6.0],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 30.0,
+        "note": "Slightly elevated SW dedication group view showing both the West return (E92) and South face (E97) of the SW corner curtainwall, paired with a close frontal shot of the South Main Entry (X=+8.5, Y=-41.0, Z=1.65)."
+      },
+      "faces_covered": [
+        "sw_corner_curtainwall_west_2col_return_E92_and_south_3col_face_E97",
+        "south_main_entrance_5col_curtainwall_paired_doors_canopy_3_tie_rods_and_2_bollards_E09"
+      ],
+      "limitations": "Dedication attendees stand in front of the lowest ~1.8 m sill apron of E03 in S07C, which is fully unobstructed in S04 and S07B."
+    },
+    {
+      "view_id": "V09_WEST_ENTRY_CLOSEUP_AND_NW_LOADING_PORTAL",
+      "source_id": "S08",
+      "type": "ground_closeups",
+      "capture_date": "2014-07 & 2015-07-17",
+      "approx_local_xyz_m": [-28.0, 26.0, 1.65],
+      "approx_campus_xyz_m": [-559.96, -543.06, 1.65],
+      "compass_bearing_deg": 75.0,
+      "faces_covered": [
+        "nw_engine_test_cell_solid_brick_west_wall_E70_and_wall_pack_sconce",
+        "nw_loading_portal_E71_E75_overhead_door_with_2_transom_lites_and_exit_door_with_2_transoms",
+        "west_highbay_curtainwall_corrugated_penthouse_stair_tower_and_west_canopy_closeup"
+      ],
+      "limitations": "Two close-range pedestrian views along the West sidewalk; conference visitors stand near the open NW overhead doorway threshold."
+    },
+    {
+      "view_id": "V10_EAST_HIGHBAY_THROUGH_PORTAL_CLOSEUP_FLAD",
+      "source_id": "S09",
+      "type": "architectural_closeup",
+      "capture_date": "ca. 2014",
+      "approx_local_xyz_m": [25.0, -4.2, 1.65],
+      "approx_campus_xyz_m": [-506.96, -573.26, 1.65],
+      "compass_bearing_deg": 270.0,
+      "blender_camera_estimate": {
+        "image_size": [1280, 750],
+        "location_local_xyz_m": [25.0, -4.2, 1.65],
+        "target_local_xyz_m": [0.0, -4.2, 4.2],
+        "sensor_width_mm": 36.0,
+        "focal_length_mm": 35.0,
+        "note": "Orthographic shift-lens architectural close-up looking straight West along the High-Bay axis (Y=-4.2 m) through both East (E37) and West (E78) hydraulic bi-fold glass doors."
+      },
+      "faces_covered": [
+        "east_highbay_curtainwall_E37_8col_x_6row_mullions_bifold_frame_and_north_exit_door",
+        "west_highbay_curtainwall_E78_aligned_bifold_door_and_south_exit_door"
+      ],
+      "limitations": "Tight framing on the 11.66 m High-Bay curtainwall recess."
+    },
+    {
+      "view_id": "V11_2F_TERRACE_LIVING_LAB_DOUBLE_SKIN_CLOSEUP",
+      "source_id": "S10",
+      "type": "elevated_terrace_closeup",
+      "capture_date": "ca. 2014",
+      "approx_local_xyz_m": [11.5, -33.2, 11.2],
+      "approx_campus_xyz_m": [-520.46, -602.26, 11.2],
+      "compass_bearing_deg": 295.0,
+      "faces_covered": [
+        "3rd_floor_double_skin_outer_and_inner_curtainwalls_9col_x_4row",
+        "double_skin_east_return_glazed_maintenance_door_and_walkable_grating_catwalk",
+        "4th_bay_recessed_single_skin_3col_x_4row_and_open_louver_trellis_on_posts",
+        "2nd_floor_terrace_coping_and_pipe_guardrails"
+      ],
+      "limitations": "Close oblique from the East end of the 2nd-floor South terrace."
+    },
+    {
+      "view_id": "V12_NORTH_ENGINE_CELLS_PORTAL_AND_NW_ECN_CAM",
+      "source_id": "S11",
+      "type": "portal_construction_and_roofcam",
+      "capture_date": "2012-2013 & 2026",
+      "approx_local_xyz_m": [-22.0, 52.0, 8.0],
+      "approx_campus_xyz_m": [-553.96, -517.06, 8.0],
+      "compass_bearing_deg": 145.0,
+      "faces_covered": [
+        "north_facade_4_engine_test_cells_E56_E68_translucent_kalwall_grids_and_double_doors",
+        "nw_brick_corner_E69_E70_in_2026_ecn_cam92_S13B"
+      ],
+      "limitations": "No post-2013 close frontal pedestrian photo of the full North service-yard wall from the Judging Pavilion apron was published; exact 4-bay Kalwall + double-door layout is verified jointly by the GIS 6-inch door recesses (S01), 1st/2nd/3rd floor architectural plans (S12), and inside-out open-door photographs (S11A-S11B)."
+    }
+  ]
+}
