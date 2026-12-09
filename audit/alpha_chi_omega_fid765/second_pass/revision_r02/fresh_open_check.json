@@ -1,0 +1,92 @@
+{
+  "asset_id": "alpha_chi_omega_fid765",
+  "revision": "revision_r02",
+  "blend_path": "modular/buildings/alpha_chi_omega_fid765.blend",
+  "blend_sha256": "409a6c9da2448c77ea2bb5dfbaf0f8b898a8e6233bbe082c901c22e386d98c23",
+  "blend_bytes": 2961746,
+  "blender_version": "5.3.1",
+  "scene_name": "Building_alpha_chi_omega_fid765",
+  "collection_name": "Asset_alpha_chi_omega_fid765",
+  "root_name": "AssetRoot_alpha_chi_omega_fid765",
+  "object_count": 71,
+  "mesh_count": 11,
+  "light_count": 59,
+  "invisible_lights": 59,
+  "total_verts": 86192,
+  "total_faces": 65742,
+  "cameras_in_blend": 0,
+  "fonts_in_blend": 0,
+  "libraries_in_blend": 0,
+  "packed_images": 12,
+  "unpacked_images": [],
+  "materials_total": 75,
+  "flat_2node_materials": 0,
+  "local_bounds_m": {
+    "x": [
+      -17.2355,
+      19.8835
+    ],
+    "y": [
+      -20.0414,
+      17.105
+    ],
+    "z": [
+      0.0,
+      12.14
+    ]
+  },
+  "closed_shells_total": 6753,
+  "closed_shells_inverted": 0,
+  "exterior_glazing_panes": 85,
+  "exterior_glazing_short_blocked": 0,
+  "dormer_3f_total": 23,
+  "dormer_3f_roof_blocked": 0,
+  "dormer_3f_wall_blocked": 0,
+  "sat_4mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "sat_6mm_sameN": {
+    "diff": 0,
+    "cross": 0,
+    "same": 0
+  },
+  "image_uv_quads_total": 480,
+  "image_uv_quads_mirrored": 0,
+  "furnishing_islands_total": 4213,
+  "floating_groups_gt18mm": 0,
+  "floor_diagnostics": {
+    "AXO_F1_Structure": {
+      "AXO_Int_HardwoodOak@z=0.35": 564.49,
+      "AXO_Int_BedroomCarpet@z=3.65": 548.1,
+      "AXO_Int_CreamPlaster@z=3.45": 8.29,
+      "AXO_Int_LoungeSlate@z=3.45": 1.57,
+      "AXO_Wood_WarmOak@z=2.0": 0.99,
+      "AXO_Int_FoyerMarble@z=0.35": 0.87,
+      "AXO_Int_CrispWhite@z=1.83": 0.76,
+      "AXO_Wood_WarmOak@z=0.62": 0.6
+    },
+    "AXO_F2_Structure": {
+      "AXO_Int_BedroomCarpet@z=6.95": 548.1,
+      "AXO_Int_CreamPlaster@z=6.75": 17.94,
+      "AXO_Int_CarnationBlush@z=6.75": 2.78,
+      "AXO_Wood_Mahogany@z=4.61": 1.02,
+      "AXO_Wood_WarmOak@z=5.3": 0.99,
+      "AXO_Int_MillworkWhite@z=3.7": 0.82,
+      "AXO_Int_CrispWhite@z=5.13": 0.76,
+      "AXO_Int_MillworkWhite@z=5.77": 0.65
+    },
+    "AXO_F3_Structure": {
+      "AXO_Int_CeilingPlaster@z=10.02": 463.71,
+      "AXO_Int_MillworkWhite@z=7.56": 42.99,
+      "AXO_Int_CeilingPlaster@z=9.47": 38.86,
+      "AXO_Int_CreamPlaster@z=9.92": 23.0,
+      "AXO_Int_CreamPlaster@z=7.56": 3.95,
+      "AXO_Int_CarnationBlush@z=9.92": 2.5,
+      "AXO_Int_CreamPlaster@z=9.43": 2.28,
+      "AXO_Wood_Mahogany@z=7.91": 1.27
+    }
+  },
+  "all_gates_pass": true
+}
