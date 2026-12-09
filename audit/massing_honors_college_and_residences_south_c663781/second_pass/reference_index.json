@@ -2,8 +2,8 @@
   "building_id": "massing_honors_college_and_residences_south_c663781",
   "building_name": "Honors College and Residences South (John Martinson Honors College South Building)",
   "address": "1101 Third Street (201 N. Russell Street / NW corner of First St. & N. Russell St.), West Lafayette, IN 47906",
-  "mode": "exterior_only",
-  "updated_at": "2026-12-08",
+  "mode": "exterior_and_interior",
+  "updated_at": "2026-12-09",
   "coordinate_frame_note": "Simple massing retained in campus world coordinates (X east, Y north, Z up in metres from geographic origin 40.4274 N, -86.9137 W; KX=84812.6335 m/deg, KY=111040.0 m/deg). Vertical datum Z = 0.00 m = 190.00 m NAVD88 (East Russell St sidewalk median = 190.004 m; strict min Z >= 0.00 m per sp_render.py SP_Ground rule).",
   "references": [
     {
@@ -36,10 +36,13 @@
         "Faint warm interior ceiling lighting and window blinds behind N0/N1 glazing"
       ],
       "viewpoint": {
-        "world_xy_m": [-528.0, -118.0],
+        "world_xy_m": [
+          -528.0,
+          -118.0
+        ],
         "position_basis": "estimated on NW Second St / Windsor Walk looking SE across Outdoor Plaza toward N0/N1 corner",
         "heading_deg": 148.0,
-        "camera_height_m": 1.70,
+        "camera_height_m": 1.7,
         "perspective": "medium eye-level NW-to-SE architectural oblique"
       }
     },
@@ -68,7 +71,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-452.0, -124.0],
+        "world_xy_m": [
+          -452.0,
+          -124.0
+        ],
         "position_basis": "estimated on East curb of Russell St at 2nd St / Outdoor Plaza crosswalk looking West",
         "heading_deg": 265.0,
         "camera_height_m": 1.65,
@@ -102,7 +108,10 @@
         "Horizontal interior venetian blinds visible behind 1F SE corner window"
       ],
       "viewpoint": {
-        "world_xy_m": [-471.5, -231.0],
+        "world_xy_m": [
+          -471.5,
+          -231.0
+        ],
         "position_basis": "calibrated on West sidewalk of Russell St just north of First St looking NNW past SE monument sign",
         "heading_deg": 348.0,
         "camera_height_m": 1.65,
@@ -137,7 +146,10 @@
         "Pod study lounge ceiling and glass partitions visible through 2F-6F Curtain-Wall Monitor #1"
       ],
       "viewpoint": {
-        "world_xy_m": [-532.0, -202.0],
+        "world_xy_m": [
+          -532.0,
+          -202.0
+        ],
         "position_basis": "estimated in Windsor Grove lawn looking NNE toward M1 West Monitor #1 and N1 South gable step",
         "heading_deg": 32.0,
         "camera_height_m": 1.65,
@@ -171,7 +183,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-462.0, -245.0],
+        "world_xy_m": [
+          -462.0,
+          -245.0
+        ],
         "position_basis": "estimated at SE corner of First St & Russell St intersection looking NW",
         "heading_deg": 332.0,
         "camera_height_m": 1.75,
@@ -206,7 +221,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-415.0, -75.0],
+        "world_xy_m": [
+          -415.0,
+          -75.0
+        ],
         "position_basis": "elevated helicopter oblique over NE block (Russell & 2nd/3rd) looking SW",
         "heading_deg": 218.0,
         "camera_height_m": 115.0,
@@ -239,7 +257,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-575.0, -275.0],
+        "world_xy_m": [
+          -575.0,
+          -275.0
+        ],
         "position_basis": "elevated helicopter oblique over SW First St / Windsor Grove looking NE",
         "heading_deg": 45.0,
         "camera_height_m": 125.0,
@@ -294,7 +315,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-485.0, 2.0],
+        "world_xy_m": [
+          -485.0,
+          2.0
+        ],
         "position_basis": "standing on north side of Third St near Russell St looking South",
         "heading_deg": 185.0,
         "camera_height_m": 1.65,
@@ -326,7 +350,10 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": {
-        "world_xy_m": [-489.0, -180.0],
+        "world_xy_m": [
+          -489.0,
+          -180.0
+        ],
         "position_basis": "georeferenced EPSG:3857 3-inch state orthophoto with slight northward off-nadir slant",
         "heading_deg": 0.0,
         "camera_height_m": null,
@@ -411,6 +438,407 @@
       ],
       "interior_spaces_shown": [],
       "viewpoint": null
+    },
+    {
+      "id": "I01",
+      "kind": "official_university_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I01_jmhc_tour_hcrs_1021_computer_collaboratory.jpg",
+        "bytes": 383846,
+        "width_px": 1560,
+        "height_px": 1170,
+        "sha256": "f7d1a79e675d29cb67a6664728f5aca998a5afbff3755e7c58af8719ef743f37"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/Computer%20Collaboratory.JPG",
+      "provider": "Purdue University John Martinson Honors College \u2014 Official Guided Walking Tour (walking-tour.php)",
+      "author_license": "Official Purdue University web tour photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "interior_1f_east_wall (N1 East, X = -481.55 m)"
+      ],
+      "features_shown": [
+        "East window sightline directly across N. Russell St to Sigma Pi (130 N. Russell St, FID 672, purple Greek letters visible), pinning HCRS 1021 to N1 East",
+        "Large-scale black-and-white binary (010010...) wall graphic across East window wall, horizontal venetian blinds, 2x2 tegular ACT ceiling, 4 suspended tubular aluminum direct/indirect linear LEDs, grey commercial carpet tiles, espresso-walnut computer desks, and circular white/walnut WeWatt pedal-power bike desk"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1021 \u2014 1F Computer Collaboratory & Purdue IT Print Station"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -488.5,
+          -148.5
+        ],
+        "position_basis": "calibrated inside HCRS 1021 looking ENE through two 1F East punched windows toward Sigma Pi",
+        "heading_deg": 78.0,
+        "camera_height_m": 1.6,
+        "perspective": "wide eye-level interior view"
+      }
+    },
+    {
+      "id": "I02",
+      "kind": "official_university_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I02_jmhc_tour_hcrs_1f_community_living_room.jpg",
+        "bytes": 442131,
+        "width_px": 1560,
+        "height_px": 1170,
+        "sha256": "bce9f82e01465d51adf32cc2249f71251d15c0923e3951cdb24f4cf2eb30a12a"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/HCRS%20Living%20Room%20-%202.JPG",
+      "provider": "Purdue University John Martinson Honors College \u2014 Official Guided Walking Tour (walking-tour.php)",
+      "author_license": "Official Purdue University web tour photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "interior_1f_east_wall (N1 East South bays, X = -481.50 m)"
+      ],
+      "features_shown": [
+        "HCRS 1F Community Living Room: traditional dark cherry/mahogany wainscoting (~1.05 m tall) with deep planter sills, black-and-gold swag valances over 1F punched windows with white horizontal blinds",
+        "Sculpted stepped/curved drywall ceiling soffit with cherry crown trim, glowing circular drum LED ceiling fixture + recessed downlights, warm beige woven carpet, cherry dining/study tables and chairs, and glazed corridor/vestibule partition with JMHC shield decal"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1F Community Living Room & adjacent Corridor/Vestibule"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -487.5,
+          -161.0
+        ],
+        "position_basis": "estimated inside HCRS Community Living Room looking NNE/SW along East window wall and corridor",
+        "heading_deg": 25.0,
+        "camera_height_m": 1.55,
+        "perspective": "wide eye-level interior view"
+      }
+    },
+    {
+      "id": "I03",
+      "kind": "official_university_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I03_jmhc_tour_hcrs_1060_reading_room_west.jpg",
+        "bytes": 202274,
+        "width_px": 1000,
+        "height_px": 750,
+        "sha256": "c03e7418c27d90b77d8d5a6b4200caad19845bb34709e88ae688768cd5b76da8"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/reading-room.jpg",
+      "provider": "Purdue University John Martinson Honors College \u2014 Official Guided Walking Tour & Garmong Portfolio",
+      "author_license": "Official Purdue University / project portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. 2016-2023",
+      "faces_shown": [
+        "interior_1f_west_monitor_w1 (X = -498.14 m, Y = -185.25..-179.10 m)"
+      ],
+      "features_shown": [
+        "Sightline West through 3-bay [2-pane sidelight | double glass doors | 2-pane sidelight] portal of Monitor W1 directly aligned with the lawn gap between Duhme Hall (left, FID 632) and Shealy Hall (right, FID 630)",
+        "Traditional collegiate club finishes: dark cherry raised-panel wainscoting (~1.05 m), cherry frieze/picture rail, coffered white ACT ceiling with heavy cherry beam/crown moldings, 4 suspended alabaster-bowl chandeliers, dark stained Indiana hardwood floor, Persian-style area rug, striped navy/gold camelback sofa, navy leather armchairs, and solid cherry reading tables"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1060 \u2014 1F Reading Room (looking West)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -490.5,
+          -182.2
+        ],
+        "position_basis": "georegistered at East bookcase doorway of HCRS 1060 looking due West out Monitor W1",
+        "heading_deg": 270.0,
+        "camera_height_m": 1.55,
+        "perspective": "axial one-point interior elevation looking West"
+      }
+    },
+    {
+      "id": "I04",
+      "kind": "contractor_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I04_powers_hcrs_1060_reading_room_east_cross_axis.jpg",
+        "bytes": 216387,
+        "width_px": 1380,
+        "height_px": 920,
+        "sha256": "81cb013cba9e3730447ed3020e3ed72fc3eab89760ea688effb1981dad029f4a"
+      },
+      "url": "https://powersandsons.com/wp-content/uploads/sites/14/2020/09/18.jpg",
+      "provider": "Powers & Sons Construction Co. (CMc Joint Venture) Portfolio",
+      "author_license": "Published contractor portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "Late Summer / Autumn 2016",
+      "faces_shown": [
+        "interior_1f_east_west_cross_axis (Y ~ -182.2 m from X = -497.5 m across corridor to M1 East storefront at X = -476.68 m)"
+      ],
+      "features_shown": [
+        "Full-height built-in cherry lending-library bookcases framing open double doorway on East wall of HCRS 1060 Reading Room",
+        "Direct East sightline across central N-S hallway (~3.4 m wide, large-format cream porcelain floor tiles) and across wood-floored M1 East storefront foyer (patterned club armchairs) out the 3-bay Russell St storefront to curbside cars and Sigma Pi / 115W across Russell St"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1060 \u2014 1F Reading Room (looking East)",
+        "HCRS 1F Central N-S Tiled Corridor",
+        "HCRS 1F M1 East Storefront Lounge / Foyer"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -496.8,
+          -182.2
+        ],
+        "position_basis": "georegistered just inside Monitor W1 West glass doors looking due East across entire 20.5 m M1 bar",
+        "heading_deg": 90.0,
+        "camera_height_m": 1.55,
+        "perspective": "axial one-point cross-building interior view looking East"
+      }
+    },
+    {
+      "id": "I05",
+      "kind": "official_university_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I05_jmhc_tour_hcrs_1056_niso_reception_and_corridor.jpg",
+        "bytes": 289318,
+        "width_px": 1560,
+        "height_px": 1170,
+        "sha256": "e04785a505a44bb5e3f896dadcfe0a601fef12d61ca26dc368e1a295f0a49903"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/NISO.jpg",
+      "provider": "Purdue University John Martinson Honors College \u2014 Official Guided Walking Tour (walking-tour.php)",
+      "author_license": "Official Purdue University web tour photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. 2024-2025",
+      "faces_shown": [
+        "interior_1f_niso_suite (M1 East side, X ~ -486..-477 m, Y ~ -183..-193 m)"
+      ],
+      "features_shown": [
+        "Built-in reception counter (white panel front with dark cherry cap and vertical corner trim) bearing Spark Your Success NISO shield and directional wayfinding sign 'HCRS 1063 & 1064 ->'",
+        "Warm ochre/old-gold painted accent walls (#8e733e), cork scholarship bulletin board ('WELCOME Purdue Honors College National and International Scholarships Office'), recessed linear LED soffit slot, dark hardwood floor, and cherry-trimmed 2x2 ACT ceiling adjacent to M1 East foyer"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1056 \u2014 NISO Reception & Office Suite Corridor (HCRS 1063, 1064)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -486.8,
+          -188.0
+        ],
+        "position_basis": "estimated in 1F central corridor looking SE into NISO reception HCRS 1056",
+        "heading_deg": 125.0,
+        "camera_height_m": 1.55,
+        "perspective": "close interior reception view"
+      }
+    },
+    {
+      "id": "I06",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I06_cso_hcrs_1f_learning_studio_west.jpg",
+        "bytes": 346110,
+        "width_px": 1560,
+        "height_px": 878,
+        "sha256": "54256221707b232ece1031b70acab4d9e592b8cfe8fb603abb760f35794ecf1d"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/10_Honors.jpg",
+      "provider": "CSO Architects Portfolio (10_Honors.jpg)",
+      "author_license": "Published architectural portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. Autumn 2016-2017",
+      "faces_shown": [
+        "interior_1f_west_wall (M1/C2 West Learning Studio, X = -497.12 m)"
+      ],
+      "features_shown": [
+        "Two tall 1F punched brick-wall windows (W_1F, olive-charcoal 2x2 mullions + roll/venetian blinds) looking West across Windsor Grove lawn toward Windsor Halls",
+        "Signature Learning Studio palette: olive/chartreuse-green exterior accent wall (#6b7d34), warm mustard-ochre media wall (#b4964f) with dual wall-mounted monitors & white speakers, cream speckled VCT floor, 2x2 ACT ceiling (~Z = +3.35 m), suspended white linear direct/indirect LEDs, and mobile beige collaborative tables with rolling task chairs"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1052 / 1054 \u2014 1F Active Learning Studio"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -490.5,
+          -193.5
+        ],
+        "position_basis": "estimated near NE corner of West Learning Studio looking SW toward Windsor Grove",
+        "heading_deg": 235.0,
+        "camera_height_m": 1.6,
+        "perspective": "medium interior classroom oblique"
+      }
+    },
+    {
+      "id": "I07",
+      "kind": "official_university_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I07_jmhc_tour_hcrs_1076_steam_lab.jpg",
+        "bytes": 384110,
+        "width_px": 1560,
+        "height_px": 1170,
+        "sha256": "f3ab9f308743066d30a2598605d6cb950599408ca1224b995c39683d0fcca89b"
+      },
+      "url": "https://www.honors.purdue.edu/images/admissions/walking-tour-img/STEAM%20Lab.JPG",
+      "provider": "Purdue University John Martinson Honors College \u2014 Official Guided Walking Tour (corroborated by CSO 09_Honors.jpg & Powers 17.jpg)",
+      "author_license": "Official Purdue University web tour photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. 2023-2025",
+      "faces_shown": [
+        "interior_1f_steam_lab (S1 1st Floor column-free/transfer bay, Z = 0.00..+4.35 m)"
+      ],
+      "features_shown": [
+        "Exposed cast-in-place reinforced-concrete 2F transfer podium slab and beams (Z = +4.35 m, painted matte white) directly verifying FRP structural narrative",
+        "Exposed white-painted HVAC ducts/conduit and red fire-sprinkler mains, suspended tubular linear LEDs, ceiling projectors, two square grey-clad concrete transfer columns (~0.65 m) with stainless corner guards, olive-charcoal aluminum interior observation storefront partitions, dual pull-down screens + whiteboards, butcher-block rear workbenches, mobile grey-top lab tables, and olive-green KI Strive chairs on cream VCT flooring"
+      ],
+      "interior_spaces_shown": [
+        "HCRS 1076 \u2014 1F STEAM Lab (Wet/Dry Interdisciplinary Makerspace & Class Lab)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -494.0,
+          -210.0
+        ],
+        "position_basis": "estimated inside SW quadrant of HCRS 1076 STEAM Lab looking NE toward interior corridor storefront",
+        "heading_deg": 45.0,
+        "camera_height_m": 1.6,
+        "perspective": "wide interior laboratory oblique"
+      }
+    },
+    {
+      "id": "I08",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I08_cso_curtain_monitor_pod_lounge_south_view.jpg",
+        "bytes": 387631,
+        "width_px": 1560,
+        "height_px": 878,
+        "sha256": "484703d435891e89e98871c3304fc0e4427b70598e0cb196a7ea7aaad9306808"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/14_Honors.jpg",
+      "provider": "CSO Architects Portfolio (14_Honors.jpg)",
+      "author_license": "Published architectural portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. Autumn 2016",
+      "faces_shown": [
+        "interior_pod_lounge_curtain_monitor (standard 3-bay cantilevered Curtain-Wall Monitor lounge matching HCRS E1, W1, W2 on 2F-6F)",
+        "north (through glazing: sharp elevated oblique of HCRS N0 + N1 North Stepped Double-Gable, 1F limestone portal, and N1 West bike racks across Second St Outdoor Plaza)"
+      ],
+      "features_shown": [
+        "Exact interior geometry of the ~0.90 m cantilevered Curtain-Wall Monitor Pod Lounge: 3 full-height glazed front bays + 0.90 m glazed side returns, olive-charcoal aluminum mullions with horizontal rail at Z_rel ~ +0.90 m, top roll-down solar shades, 2x2 white ACT ceiling (Z_rel ~ +2.75 m)",
+        "Warm House colorway: crimson/terracotta/ochre multi-tone patterned 24x24 carpet tiles, modular crimson/orange-striped lounge sectionals & ottoman, cool light-grey side walls, and deep-crimson pod hallway wall with stainless drinking fountain on left"
+      ],
+      "interior_spaces_shown": [
+        "Standard 24-Student Residential Pod Study/Social Lounge inside Projecting Curtain-Wall Monitor (2F-6F)"
+      ],
+      "viewpoint": {
+        "world_xy_m": [
+          -491.5,
+          -111.5
+        ],
+        "position_basis": "shot from 3F/4F South Monitor of HCRN looking South at HCRS; documents the exact shared Monitor Pod Lounge detail verified inside HCRS Monitor W1 in P4",
+        "heading_deg": 172.0,
+        "camera_height_m": 12.8,
+        "perspective": "interior monitor pod lounge oblique with exterior cross-view of HCRS North Gable"
+      }
+    },
+    {
+      "id": "I09",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I09_cso_curtain_monitor_pod_lounge_tv_and_bar.jpg",
+        "bytes": 415262,
+        "width_px": 1560,
+        "height_px": 878,
+        "sha256": "a4eafda4dd5ac7b5c332f156fa71df7acdbc8ac4095084b722c83cea44e59d10"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/06_Honors.jpg",
+      "provider": "CSO Architects Portfolio (06_Honors.jpg)",
+      "author_license": "Published architectural portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. Autumn 2016",
+      "faces_shown": [
+        "interior_pod_lounge_curtain_monitor (full 3-bay width + side walls, 2F-6F standard)"
+      ],
+      "features_shown": [
+        "Complete furniture & lighting program of the ~6.15-6.52 m wide Curtain-Wall Monitor Pod Lounge ('study lounge and TV lounge on each floor' per Purdue Residences): flat-screen TV on espresso media console at left wall, modular slate-blue/striped lounge sofa + round teal ottomans at center, high-top counter bar table + metal barstools at right, and 4-top study table by window",
+        "Cool House colorway: cobalt/teal/navy brushstroke carpet tiles, medium cool-grey drywall side walls (#8d9196) with dark navy cove base, and 2x2 ACT grid with recessed 2x4 volumetric LED troffers"
+      ],
+      "interior_spaces_shown": [
+        "Standard 24-Student Residential Pod TV & Study Lounge (Cool House Colorway, 2F-6F)"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I10",
+      "kind": "architect_portfolio_interior_photo",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I10_cso_typical_double_bedroom_2f_5f.jpg",
+        "bytes": 386498,
+        "width_px": 1560,
+        "height_px": 1055,
+        "sha256": "fb5beff758f8b33e61dc4d6f61e07770f838afce10fc3ec92fb61c60c96d35b9"
+      },
+      "url": "https://www.csoinc.net/wp-content/uploads/2026/02/15_Honors.jpg",
+      "provider": "CSO Architects Portfolio (15_Honors.jpg) & Garmong Portfolio",
+      "author_license": "Published architectural portfolio photograph; downscaled copy retained for academic reference",
+      "retrieval_date": "2026-12-08 (staged 2026-12-09)",
+      "capture_date": "ca. Autumn 2016",
+      "faces_shown": [
+        "interior_2f_5f_bedroom_window (W_SGL 1.25x2.00 m window looking West through oaks toward Windsor Halls)"
+      ],
+      "features_shown": [
+        "Typical Floors 2-5 Double Bedroom (11'-8\" W x 17'-6\"..18'-8\" D = 3.56 x 5.45 m): centered W_SGL 2x2 olive-charcoal window (sill Z_rel = +0.90 m, head +2.90 m, white solid-surface sill, 1\" white horizontal mini-blinds)",
+        "Warm camel-tan exterior accent wall (#9d8a68), warm off-white side walls (#c8c4b8), smooth white ceiling (Z_rel ~ +3.05 m), 12x12 cream speckled VCT floor with taupe cove base, grey fabric closet curtain (foreground right), and solid golden-oak Brill lofted beds, 3-drawer dressers, and hutch desks"
+      ],
+      "interior_spaces_shown": [
+        "Typical 2F-5F Residential Double Bedroom (HCRS West Wing)"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I11",
+      "kind": "official_room_plan_sheet",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I11_purdue_housing_official_room_layouts_sheet.jpg",
+        "bytes": 239457,
+        "width_px": 1560,
+        "height_px": 1020,
+        "sha256": "90ec9f375f9c2184b6cc5af6505ae6ef10c02bbf732ed8064cb06e1a8efa3d42"
+      },
+      "url": "https://www.housing.purdue.edu/my-housing/options/residence-halls/honors-college.html",
+      "provider": "Purdue University Residences Official Room Layouts (2015-10-14-double-room-a/b.jpg, single-room.jpg, hcrn-3017/3054.png)",
+      "author_license": "Official Purdue University Residences public housing reference diagrams",
+      "retrieval_date": "2026-12-08 (compiled 2026-12-09)",
+      "capture_date": "2015-10-14 design plans (published 2016-2026)",
+      "faces_shown": [
+        "interior_2f_6f_unit_plans"
+      ],
+      "features_shown": [
+        "Axonometric and orthographic unit plans with official imperial/metric dimensions: 2F-5F Double (11'-8\" x 17'-6\"..18'-8\"), 6F Attic Dormer Double (19'-0\" x 11'-8\"..17'-0\" with 8'-8\" paired dormer), 6F Attic Dormer Single (11'-6\" x 11'-8\"..17'-0\" with 4'-0\" single dormer), Paired-Window Triple/Quad (18'-2\" x 18'-0\"), and Two-Window Divided Triple/Quad (19'-10\" x 18'-3\")",
+        "Mathematically reconciles unit depths (2 x 5.45 m) with 20.51 m N1/M1/S1 bars (leaving 8.77 m central restroom/core pod + twin 1.80 m racetrack corridors) and 15.06 m C1 connector (single 2.00 m central corridor)"
+      ],
+      "interior_spaces_shown": [
+        "2F-5F Double, Triple, and Quad Student Bedrooms",
+        "6F Attic Sloped-Wall Single and Double Dormer Bedrooms"
+      ],
+      "viewpoint": null
+    },
+    {
+      "id": "I12",
+      "kind": "derived_georegistered_interior_zoning_diagram",
+      "file_meta": {
+        "local_path": "audit/massing_honors_college_and_residences_south_c663781/second_pass/sources/I12_hcrs_georegistered_interior_zoning_plans.jpg",
+        "bytes": 236467,
+        "width_px": 1600,
+        "height_px": 1080,
+        "sha256": "14663dbae9e66785d1bff051c4c48f6c3cc0605dbf0c3e7e28a1f186cc512585"
+      },
+      "url": "local_derived_synthesis",
+      "provider": "Synthesized from Purdue GIS FID 905 + OSM way/518434567, Context Design Site Plan (P8), Purdue OEP BEP (B1), JMHC Walking Tour & Directory (B2), and window sightlines (I01-I11)",
+      "author_license": "Repository second-pass research synthesis diagram",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-12-09",
+      "faces_shown": [
+        "interior_1f_plan",
+        "interior_2f_5f_plan",
+        "interior_6f_plan"
+      ],
+      "features_shown": [
+        "Side-by-side campus-world (X, Y) zoning plans for Level 1 Academic/Common Podium (Z=0.00..+4.35 m), Typical Levels 2-5 Three-Pod Residential Floors (Z=+4.35..+18.15 m @ 3.45 m), and Level 6 Steep-Gable Attic & Curtain-Wall Monitor Floor (Z=+18.15..+28.40 m), explicitly distinguishing [E] directly evidenced zones from [Est] architectural estimates"
+      ],
+      "interior_spaces_shown": [
+        "Complete above-grade 1F-6F interior layout and vertical core synthesis"
+      ],
+      "viewpoint": null
     }
   ],
   "additional_gis_and_archival_sources": [
@@ -439,12 +867,20 @@
       "notes": "Confirms April 2026 post-construction Russell St streetscape and unchanged slate/brick silhouette of Honors College complex across Russell St."
     },
     {
-      "id": "I1",
-      "provider": "Purdue John Martinson Honors College Official Walking Tour & Garmong / CSO Interior Portfolios",
-      "url": "https://www.honors.purdue.edu/admissions/walking-tour.php",
-      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_honors_college_and_residences_south_c663781/refs/web_photos/honors_wt_HCRS_Living_Room_-_2.JPG",
-      "retrieval_date": "2026-12-08",
-      "notes": "Documents South-specific 1F interior spaces (HCRS Community Living Room/Kitchen, Reading Room, Computer Collaboratory, STEAM Lab, Learning Studios, Advising/Offices) and residential pod lounges (cso_14_honors.jpg); unscored in exterior-only mode."
+      "id": "B1",
+      "provider": "Purdue University Office of Emergency Preparedness \u2014 HCR Building Emergency Plan (BEP, Revision Date 3/2026)",
+      "url": "https://www.purdue.edu/operations/emergency-preparedness/hcr/",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_honors_college_and_residences_south_c663781/refs/www_purdue_edu_operations_emergency_preparedness_hcr_.html",
+      "retrieval_date": "2026-12-09",
+      "notes": "Confirms both buildings are 6 stories + basement connected underground by a tunnel beneath Second St Outdoor Plaza; 38 offices on 1st floor of each building; singles/doubles/triples/quads on 2F-6F with all shared restrooms outside student rooms in hallways; AED at elevator 1E01; basement contains student laundry, rec lounge, music practice rooms, leadership space, club storage, kitchenette, vending, art room, and staff locker/break/laundry/woodshop/paint/mechanical rooms (no CAD floorplan PNGs attached to public HCR BEP)."
+    },
+    {
+      "id": "B2",
+      "provider": "Purdue John Martinson Honors College Official Staff, Core Faculty, Advising & NISO Directories + Purdue IT Lab Directory",
+      "url": "https://www.honors.purdue.edu/about/faculty.php",
+      "local_path": "C:/Users/gotse/.t3/scratch/2026-12-07-look-at-my-github-purdue-ceb6a59b/cache/massing_honors_college_and_residences_south_c663781/refs/www_honors_purdue_edu_about_faculty_php.html",
+      "retrieval_date": "2026-12-09",
+      "notes": "Establishes North-to-South 1st-floor room numbering progression in HCRS: HCRS 1018 (Faculty), HCRS 1021 (Computer Collaboratory / IT print station hcrs1021-1), HCRS 1022 (Staff), HCRS 1052 & 1054 (Learning Studios), HCRS 1056 (NISO Reception) + HCRS 1063 & 1064 (NISO inner offices, verified on plaque in I05), HCRS 1060 (Reading Room), HCRS 1072, 1074 & 1085 (Honors Advising), HCRS 1076 (STEAM Lab), and HCRS 1081, 1083 & 1091 (Core Faculty offices)."
     }
   ]
 }
