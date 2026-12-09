@@ -1,0 +1,210 @@
+{
+  "asset_id": "massing_utility_plant_office_facility_e219ef5",
+  "rank": 184,
+  "building_name": "Utility Plant Office Facility (UPOF)",
+  "address": "419 S Grant St, West Lafayette, IN 47906",
+  "review_id": "review_r02",
+  "reviewed_revision": "revision_r02",
+  "reviewer": "verifier-1",
+  "reviewed_at": "2026-12-09T04:17:14+00:00",
+  "asset_path": "modular/buildings/massing_utility_plant_office_facility_e219ef5.blend",
+  "asset_sha256": "c62c61b41011e9761c3e7ce3f644b3c582a779339779298fd4151cfdbbdccd1f",
+  "max_score": 10,
+  "acceptance_threshold": 9.9,
+  "threshold_approval": null,
+  "accepted": false,
+  "verdict": "NOT ACCEPTED (below 9.9) - all r01 critical/major geometry and furniture-collision defects are resolved and technical gates pass; remaining deductions are generic/placeholder furniture and art, a mirrored wall-display texture, plain facade detail, and absence of ground-level photo references.",
+  "overall_score": 8.23,
+  "exterior_score": 8.6,
+  "interior_score": 7.87,
+  "criterion_scores": {
+    "exterior_windows_openings": 2.6,
+    "exterior_signature_architecture": 2.1,
+    "exterior_proportions_roof_silhouette": 1.7,
+    "exterior_materials_trim_depth": 1.3,
+    "exterior_whole_building_consistency": 0.9,
+    "interior_enclosure_trim": 8.0,
+    "interior_circulation_stairs": 8.2,
+    "interior_kitchen_bath_fixtures": 7.4,
+    "interior_furniture_props_artwork": 7.0,
+    "interior_materials_lighting": 7.8,
+    "interior_technical_hygiene": 8.8
+  },
+  "r01_findings_status": {
+    "EXT-CRIT-01_west_downspouts": "resolved (x12: downspouts on piers, clear of windows, grounded with elbows)",
+    "EXT-CRIT-04_sign_canopy_lights": "resolved (x10/x19: letters inside backing panel, tie-rods clear, 0 out-of-bounds lights)",
+    "EXT-MAJ-01_cladding_ribs": "resolved (x16/x03: continuous ribs, only interrupted at openings)",
+    "EXT-MAJ-02_rtu_curbs_louvers": "resolved (x13: RTUs on curbs, louvers/fan rings/access panels); tiny shadow notch at one curb, cosmetic",
+    "EXT-MAJ-03_ada_terrace_ramp": "mostly resolved (x11: guard rails and landings present; curb/edge-protection returns not exhaustively verifiable)",
+    "INT-CRIT-02_vestibule_exposed_wall": "resolved (i02/i29: interior-finished wall, trim frame)",
+    "INT-CRIT-03_scada_door_bookcase": "resolved (i21/i22: bookcase beside the door, doorway clear)",
+    "INT-MAJ-04_exec_desks_chairs": "resolved/improved (i19/i20 orientation plausible)",
+    "INT-MAJ-05_plotter_flat_file": "resolved (i23: flat-file drawers accessible, one drawer open)",
+    "INT-MAJ-06_placeholder_fixtures": "partially resolved (restrooms tile/stalls/sinks, breakroom appliances, server/mech present; chairs, sofas and urinals remain blocky)",
+    "TECH-MAJ-07_sat_overlaps": "resolved (0 same-facing coplanar overlaps at 4 mm and 6 mm; 128,446 tris)",
+    "INT-MIN-01_low_res_textures": "mostly resolved (10 packed images, 0 flat materials; wall art still clipart-like)"
+  },
+  "technical_gates": {
+    "sha256_match": true,
+    "scene_ok": true,
+    "collection_ok": true,
+    "root_empty_ok": true,
+    "unparented": 0,
+    "cameras": [],
+    "font_objects": [],
+    "unpacked_images": 0,
+    "packed_images": 10,
+    "light_count": 41,
+    "bad_visible_lights": [],
+    "out_of_bounds_lights": [],
+    "sat_overlaps": {
+      "diff_mat_4mm": 0,
+      "diff_mat_6mm": 0,
+      "cross_obj_same_mat_4mm": 0,
+      "cross_obj_same_mat_6mm": 0,
+      "same_obj_same_mat_4mm": 0,
+      "same_obj_same_mat_6mm": 0
+    },
+    "interior_protrusions": 0,
+    "below_f1_slab": 0,
+    "glazing_panes_checked": 342,
+    "glazing_blocked_lt45cm": 2,
+    "exposed_exterior_materials_indoors": 1,
+    "bounds_world_m": [
+      [
+        95.5729,
+        116.7578
+      ],
+      [
+        -1064.2106,
+        -1040.1313
+      ],
+      [
+        0.0,
+        10.6623
+      ]
+    ],
+    "bounds_delta_vs_manifest_m": {
+      "x_min_diff": 0.0253,
+      "x_max_diff": -0.0094,
+      "y_min_diff": 0.0301,
+      "y_max_diff": -0.0307,
+      "z_min": 0.0,
+      "z_max": 10.6623
+    },
+    "pbr_summary": {
+      "total": 65,
+      "full_pbr_bump_rough": 45,
+      "partial_pbr": 3,
+      "emissive_or_glass_or_image": 17,
+      "flat_untextured": 0
+    }
+  },
+  "reviewed_views": [
+    "x01-x22 exterior (4 elevations, 4 hero obliques, aerial, sign, ADA ramp, west downspouts, RTU, eaves, doors, canopy, east pavilion)",
+    "i01-i29 interior (vestibule, reception, Room 102, restrooms, breakroom, bullpen, offices, stair, F2 SCADA, plan archive, mech/server, studio, corridors)",
+    "c1-c3 F2 plan/iso cutaways (roof + F2 ceiling hidden)"
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "moderate",
+      "category": "interior_props",
+      "location": "Vestibule wall display (i02, i01)",
+      "summary": "The 'ELECTRICAL DISTRIBUTION 12.47 kV' one-line wall display texture is mirrored (reads right-to-left) when viewed from the room; inverted UV/plane facing.",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i02_vestibule_nw_corner.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i01_vestibule_directory.png"
+      ],
+      "fix": "Flip the U coordinate (or rotate the plane 180 deg about Z) on the vestibule display so text reads left-to-right; re-check every other screen/sign for mirrored text."
+    },
+    {
+      "id": "F02",
+      "severity": "moderate",
+      "category": "interior_props",
+      "location": "Lounge, task and conference chairs, urinals (i02, i06, i04, i11)",
+      "summary": "Lounge chairs are plain cube-with-back blocks, task/conference chairs are slab-back shapes without arms/base detail, urinals are crude open boxes.",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i02_vestibule_nw_corner.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i06_mens_urinal_stall.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i11_f1_bullpen.png"
+      ],
+      "fix": "Model chairs with seat cushion, tapered back, arms and 5-star base; give urinals a bowl shape, flush valve and privacy dividers."
+    },
+    {
+      "id": "F03",
+      "severity": "minor",
+      "category": "interior_artwork",
+      "location": "Corridors/offices (i26, i13)",
+      "summary": "Wall art is clipart-like (repeated house/landscape picture) and bookshelf books are uniform colour blocks.",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i26_f2_corridor.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i21_f2_scada.png"
+      ],
+      "fix": "Use varied textured prints/utility-plant photos and vary book heights/colours."
+    },
+    {
+      "id": "F04",
+      "severity": "minor",
+      "category": "interior_materials",
+      "location": "Whole interior",
+      "summary": "Walls, floors and ceilings are largely uniform white/grey; little per-room finish variation (accent walls, carpet vs tile zones, wall base variety).",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i14_f1_corridor_s_n.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i11_f1_bullpen.png"
+      ],
+      "fix": "Add per-room finish variation (carpet tile in offices, accent paint, resilient flooring in corridors)."
+    },
+    {
+      "id": "F05",
+      "severity": "minor",
+      "category": "glazing_clearance",
+      "location": "East pavilion window u~19.9 v~6.9",
+      "summary": "My glazing audit flags 2 east-pavilion panes with the Int_Plant_Leaf of UPOF_Furniture_F1 0.41 m behind the glass (builder reported 0); not a hard block but leaves touch the sill zone.",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i29_vestibule_door_back.png"
+      ],
+      "fix": "Move plants 0.15+ m inboard or confirm the leaf does not intersect the glass plane."
+    },
+    {
+      "id": "F06",
+      "severity": "minor",
+      "category": "interior_materials",
+      "location": "Breakroom (u~3.9, v~10.6, z~1.8)",
+      "summary": "One light ray hits Ext_Limestone_Plinth on UPOF_Furniture_F1 indoors; likely a countertop/furniture reusing the exterior limestone material. Not visibly objectionable in i10.",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/i10_breakroom_wide.png"
+      ],
+      "fix": "Assign an interior countertop material to that piece."
+    },
+    {
+      "id": "F07",
+      "severity": "minor",
+      "category": "exterior_detail",
+      "location": "East/south/west facades",
+      "summary": "Facade is clean but simple: panel-rib cladding and window frames are uniform; no visible reveal/shadow-gap details, vents or conduit/utility penetrations expected on a utility office; small shadow notch near one RTU curb (x13).",
+      "evidence": [
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x13_roof_rtu_close.png",
+        "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders/x03_north_elev.png"
+      ],
+      "fix": "Add reveal/trim detail, a few wall louvers/conduits as seen in reference photos once available."
+    },
+    {
+      "id": "F08",
+      "severity": "moderate",
+      "category": "reference_evidence",
+      "location": "Whole building",
+      "summary": "sources/ contains only Esri aerials, OSM and GIS data; no ground-level photos. Window rhythm, cladding colour, sign wording and interior cannot be photo-verified.",
+      "evidence": [],
+      "fix": "Add dated street-view/ground photo crops and an annotated comparison sheet to sources/."
+    }
+  ],
+  "uncertainties": [
+    "No ground-level photo references: facade/window detail beyond aerial massing, roof colour and pavilion/terrace layout is unverified.",
+    "Interior layout is scored for plausibility/completeness only; no real interior documentation.",
+    "ADA ramp edge-protection curbs/returns not exhaustively verified at close range.",
+    "Several probe cameras for stalls/stair landings were inside partitions (i05, i09, i16, i18, i24); substitute views used."
+  ],
+  "inspection_report": "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/inspection_report.json",
+  "independent_probe_renders_dir": "audit/massing_utility_plant_office_facility_e219ef5/second_pass/review_r02/renders"
+}
