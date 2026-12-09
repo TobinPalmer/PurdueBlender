@@ -19,3 +19,10 @@
   - Exact source polygon for `manifest.json` `bounds_world_m: [[95.5476, 116.7672], [-1064.2407, -1040.1006], [0.0, 16.0]]`.
 - **Purdue Office of Emergency Preparedness (OEP) Building Emergency Plan (BEP)** & Purdue Physical Facilities Public Notices:
   - Confirms 2 floors, no elevator, East main entrance, Southwest Floor 1 restrooms, Room 102 pre-bid/conference room, Building Deputy Office 100.07, open cubicle offices, and Floor 2 Utility Engineering / BAS (Building Automation Systems) operations.
+
+## Ground-Level Photo Reference Status (review_r02 F08) — honest disclosure
+No ground-level (street-level / site-visit) photographs of UPOF could be legally obtained for this revision: Google Street View and similar viewers are not downloadable under their terms, Purdue's public pages carry no UPOF exterior or interior photos, and no openly licensed (Wikimedia Commons / Flickr CC) photo of 419 S. Grant St. exists. Scraping or screenshot-harvesting restricted imagery was deliberately **not** done. The exterior and interior therefore remain evidence-driven *reconstructions*, not photo-matched:
+- **Footprint, orientation, height, roof form** — OSM Way `301832277`, Purdue GIS `FID 296` (`F02 = 13.3 ft`, `R = 32.5 ft`) and the Esri z19 aerial shadow geometry (files above).
+- **Program and room names/numbers** — Purdue OEP Building Emergency Plan (2 floors, no elevator, east main entrance, SW restrooms, Room 102, Deputy Office 100.07, BAS/Utility Engineering on F2).
+- **Typical-detail choices** (meter/disconnect, Knox box, wall-pack lights, louvers, wainscot, hydration station, extinguishers, evacuation-map frames, ADA plates) follow standard code-required items for a 2000-built two-story institutional office/utility building; they are plausible, not claimed as photographed. Any future photo evidence should replace these.
+- r03 adds these ground-level service details on the main facades and varies interior finishes/art/furniture per room to address the "simple facade / uniform interior" findings (F04, F07).

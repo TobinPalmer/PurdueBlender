@@ -1,0 +1,1255 @@
+{
+ "panels_checked": 96,
+ "mirrored_suspects": 0,
+ "suspects": [],
+ "all": [
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 6,
+   "mat": "Tex_Plate_102",
+   "center": [
+    105.659,
+    -1058.056,
+    1.7
+   ],
+   "front_clear_m": 2.367,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13,
+   "mat": "Tex_Plate_104",
+   "center": [
+    103.427,
+    -1055.238,
+    1.7
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 20,
+   "mat": "Tex_Plate_106",
+   "center": [
+    98.049,
+    -1059.466,
+    1.7
+   ],
+   "front_clear_m": 1.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 27,
+   "mat": "Tex_Plate_107",
+   "center": [
+    100.004,
+    -1059.455,
+    1.7
+   ],
+   "front_clear_m": 1.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 34,
+   "mat": "Tex_Plate_110",
+   "center": [
+    105.547,
+    -1051.008,
+    1.7
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 41,
+   "mat": "Tex_Plate_100_07",
+   "center": [
+    108.345,
+    -1044.636,
+    1.7
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 48,
+   "mat": "Tex_Plate_STAIR_A",
+   "center": [
+    108.371,
+    -1049.256,
+    1.7
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 239,
+   "mat": "Tex_Directory_Map",
+   "center": [
+    105.679,
+    -1061.636,
+    1.75
+   ],
+   "front_clear_m": 2.204,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 270,
+   "mat": "Tex_WallArt3",
+   "center": [
+    105.672,
+    -1060.336,
+    1.75
+   ],
+   "front_clear_m": 2.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 301,
+   "mat": "Tex_WallArt4",
+   "center": [
+    103.464,
+    -1061.798,
+    1.75
+   ],
+   "front_clear_m": 2.204,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 332,
+   "mat": "Tex_WallArt5",
+   "center": [
+    99.615,
+    -1053.417,
+    1.75
+   ],
+   "front_clear_m": 2.387,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 363,
+   "mat": "Tex_WallArt6",
+   "center": [
+    98.202,
+    -1051.049,
+    1.75
+   ],
+   "front_clear_m": 2.387,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 370,
+   "mat": "Tex_Directory_Map",
+   "center": [
+    113.717,
+    -1051.891,
+    1.6
+   ],
+   "front_clear_m": 2.566,
+   "back_clear_m": 0.034,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 1185,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    109.557,
+    -1054.384,
+    1.23
+   ],
+   "front_clear_m": 5.824,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 1210,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    109.554,
+    -1053.784,
+    1.23
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 1889,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    111.152,
+    -1051.026,
+    2.0
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.048,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 5100,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    110.239,
+    -1057.611,
+    1.94
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10103,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    98.333,
+    -1048.249,
+    1.24
+   ],
+   "front_clear_m": 2.507,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10128,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    98.33,
+    -1047.603,
+    1.24
+   ],
+   "front_clear_m": 2.318,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10529,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    99.037,
+    -1047.599,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10554,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    99.041,
+    -1048.245,
+    1.24
+   ],
+   "front_clear_m": 5.124,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10967,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    98.321,
+    -1046.049,
+    1.24
+   ],
+   "front_clear_m": 2.507,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 10992,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    98.318,
+    -1045.403,
+    1.24
+   ],
+   "front_clear_m": 2.507,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 11393,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    99.025,
+    -1045.399,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 11418,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    99.029,
+    -1046.045,
+    1.24
+   ],
+   "front_clear_m": 5.122,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 11831,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    98.309,
+    -1043.849,
+    1.24
+   ],
+   "front_clear_m": 2.507,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 11856,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    98.306,
+    -1043.203,
+    1.24
+   ],
+   "front_clear_m": 2.507,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 12257,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    99.013,
+    -1043.199,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 12282,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    99.017,
+    -1043.845,
+    1.24
+   ],
+   "front_clear_m": 5.122,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 12707,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    104.033,
+    -1048.218,
+    1.24
+   ],
+   "front_clear_m": 5.123,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 12732,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    104.03,
+    -1047.571,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13133,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    104.737,
+    -1047.567,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13158,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    104.741,
+    -1048.214,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13571,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    104.021,
+    -1046.018,
+    1.24
+   ],
+   "front_clear_m": 5.124,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13596,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    104.018,
+    -1045.371,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 13997,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    104.725,
+    -1045.367,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 14022,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    104.729,
+    -1046.014,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 14435,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    104.009,
+    -1043.818,
+    1.24
+   ],
+   "front_clear_m": 5.124,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 14460,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    104.005,
+    -1043.171,
+    1.24
+   ],
+   "front_clear_m": 5.357,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 14861,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    104.713,
+    -1043.167,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 14886,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    104.717,
+    -1043.814,
+    1.24
+   ],
+   "front_clear_m": 3.671,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 16373,
+   "mat": "Tex_WallArt3",
+   "center": [
+    108.328,
+    -1041.571,
+    1.8
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 16470,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    111.48,
+    -1042.657,
+    1.24
+   ],
+   "front_clear_m": 3.742,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 16495,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    110.833,
+    -1042.661,
+    1.24
+   ],
+   "front_clear_m": 3.742,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F1",
+   "poly": 18264,
+   "mat": "Tex_WallArt0",
+   "center": [
+    110.877,
+    -1046.355,
+    1.8
+   ],
+   "front_clear_m": 5.974,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 6,
+   "mat": "Tex_Plate_200",
+   "center": [
+    105.279,
+    -1056.826,
+    5.55
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 13,
+   "mat": "Tex_Plate_202",
+   "center": [
+    105.633,
+    -1053.241,
+    5.55
+   ],
+   "front_clear_m": 2.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 20,
+   "mat": "Tex_Plate_204",
+   "center": [
+    105.581,
+    -1043.921,
+    5.55
+   ],
+   "front_clear_m": 2.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 27,
+   "mat": "Tex_Plate_206",
+   "center": [
+    103.389,
+    -1048.303,
+    5.55
+   ],
+   "front_clear_m": 5.035,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 34,
+   "mat": "Tex_Plate_208",
+   "center": [
+    103.422,
+    -1054.253,
+    5.55
+   ],
+   "front_clear_m": 2.275,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 41,
+   "mat": "Tex_Plate_210",
+   "center": [
+    103.449,
+    -1059.203,
+    5.55
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 48,
+   "mat": "Tex_Plate_STAIR_A",
+   "center": [
+    108.359,
+    -1047.196,
+    5.55
+   ],
+   "front_clear_m": 4.987,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 239,
+   "mat": "Tex_Directory_Map",
+   "center": [
+    105.626,
+    -1051.986,
+    5.6
+   ],
+   "front_clear_m": 2.186,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 270,
+   "mat": "Tex_WallArt3",
+   "center": [
+    103.411,
+    -1052.298,
+    5.6
+   ],
+   "front_clear_m": 2.204,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 301,
+   "mat": "Tex_WallArt4",
+   "center": [
+    103.375,
+    -1045.698,
+    5.6
+   ],
+   "front_clear_m": 2.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 332,
+   "mat": "Tex_WallArt5",
+   "center": [
+    105.571,
+    -1041.986,
+    5.6
+   ],
+   "front_clear_m": 2.227,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 339,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    106.545,
+    -1057.051,
+    5.81
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 346,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    107.825,
+    -1057.044,
+    5.81
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 353,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    109.105,
+    -1057.037,
+    5.81
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 360,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    110.385,
+    -1057.03,
+    5.81
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 367,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    111.665,
+    -1057.023,
+    5.81
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.058,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 464,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    107.746,
+    -1059.918,
+    5.09
+   ],
+   "front_clear_m": 3.993,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 489,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    107.103,
+    -1059.844,
+    5.09
+   ],
+   "front_clear_m": 4.212,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 864,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    109.675,
+    -1060.068,
+    5.09
+   ],
+   "front_clear_m": 3.681,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 889,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    109.029,
+    -1060.071,
+    5.09
+   ],
+   "front_clear_m": 3.87,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 1264,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    111.598,
+    -1059.82,
+    5.09
+   ],
+   "front_clear_m": 4.038,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 1289,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    110.957,
+    -1059.901,
+    5.09
+   ],
+   "front_clear_m": 3.993,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2090,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    97.253,
+    -1050.508,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2115,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    97.257,
+    -1051.155,
+    5.09
+   ],
+   "front_clear_m": 3.626,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2516,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    97.237,
+    -1047.508,
+    5.09
+   ],
+   "front_clear_m": 4.736,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2541,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    97.24,
+    -1048.155,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2942,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    97.22,
+    -1044.509,
+    5.09
+   ],
+   "front_clear_m": 3.977,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 2967,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    97.224,
+    -1045.155,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 3368,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    97.205,
+    -1041.809,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 3393,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    97.209,
+    -1042.455,
+    5.09
+   ],
+   "front_clear_m": 3.626,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 3794,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    101.953,
+    -1051.779,
+    5.09
+   ],
+   "front_clear_m": 5.973,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 3819,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    101.949,
+    -1051.133,
+    5.09
+   ],
+   "front_clear_m": 3.626,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 4220,
+   "mat": "Tex_SCADA_Alarms",
+   "center": [
+    101.929,
+    -1047.53,
+    5.09
+   ],
+   "front_clear_m": 4.736,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 4245,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    101.926,
+    -1046.883,
+    5.09
+   ],
+   "front_clear_m": 3.977,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 4646,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    101.917,
+    -1045.33,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 4671,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    101.914,
+    -1044.683,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 5072,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    101.905,
+    -1043.129,
+    5.09
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 5097,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    101.902,
+    -1042.483,
+    5.09
+   ],
+   "front_clear_m": 3.626,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 5558,
+   "mat": "Tex_Blueprint",
+   "center": [
+    99.684,
+    -1047.718,
+    5.002
+   ],
+   "front_clear_m": 2.186,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 5617,
+   "mat": "Tex_WallArt5",
+   "center": [
+    103.167,
+    -1041.299,
+    5.75
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 5918,
+   "mat": "Tex_Blueprint",
+   "center": [
+    98.141,
+    -1058.026,
+    4.362
+   ],
+   "front_clear_m": 0.078,
+   "back_clear_m": 0.023,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 6339,
+   "mat": "Tex_Blueprint",
+   "center": [
+    98.635,
+    -1055.424,
+    5.023
+   ],
+   "front_clear_m": 2.306,
+   "back_clear_m": 0.032,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 16348,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    102.789,
+    -1063.202,
+    5.78
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.008,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 16447,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    102.785,
+    -1062.402,
+    5.78
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.008,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 16546,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    102.78,
+    -1061.602,
+    5.78
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.008,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 16745,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    111.08,
+    -1042.66,
+    5.09
+   ],
+   "front_clear_m": 3.388,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 16770,
+   "mat": "Tex_SCADA_Map",
+   "center": [
+    110.433,
+    -1042.663,
+    5.09
+   ],
+   "front_clear_m": 3.429,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 20495,
+   "mat": "Tex_WallArt6",
+   "center": [
+    105.755,
+    -1042.085,
+    5.8
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 20592,
+   "mat": "Tex_SCADA_Electric",
+   "center": [
+    110.917,
+    -1054.28,
+    5.09
+   ],
+   "front_clear_m": 2.798,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 20617,
+   "mat": "Tex_SCADA_Trend",
+   "center": [
+    110.913,
+    -1053.633,
+    5.09
+   ],
+   "front_clear_m": 5.155,
+   "back_clear_m": 0.026,
+   "ok": true
+  },
+  {
+   "obj": "UPOF_Furniture_F2",
+   "poly": 23308,
+   "mat": "Tex_WallArt4",
+   "center": [
+    105.811,
+    -1052.235,
+    5.75
+   ],
+   "front_clear_m": 6.0,
+   "back_clear_m": 0.01,
+   "ok": true
+  }
+ ]
+}
