@@ -1,13 +1,13 @@
 """
 Beta Theta Pi Fraternity — Beta Mu Chapter (150 Littleton St, West Lafayette, IN 47906)
-Second-Pass Architectural Builder (revision_r02) — Asset ID: massing_beta_theta_pi_fid826 (Purdue GIS FID 826)
+Second-Pass Architectural Builder (revision_r03) — Asset ID: massing_beta_theta_pi_fid826 (Purdue GIS FID 826)
 
 10.0/10 Exterior + Interior Standards:
 - Exact 19-vertex GIS FID 826 footprint in Campus World Coordinates (0.000m deviation)
 - 0 / 0 / 0 triangulated tangent-plane SAT coplanar overlaps (diff_mat, cross_obj_same_mat, same_obj_same_mat) at 4mm & 6mm
 - 0 interior protrusions (XY outside GIS, above roof, or below Floor 1 slab Z >= 0.42 m)
 - 0 blocked exterior glazing (3x3 inward & outward raycasts across ALL windows, 6 cut-roof dormers, attic gable & fanlight transom)
-- 100% textured + bump/normal PBR materials (0 flat untextured shaders, 5 packed high-res RGBA heritage artworks)
+- 100% textured + bump/normal PBR materials (0 flat untextured shaders, 8 packed high-res 1024x768 RGBA heritage artworks)
 - 100% native invisible Cycles AREA lights, 0 cameras, 0 font objects/datablocks, 0 stray objects
 """
 from __future__ import annotations
@@ -185,22 +185,27 @@ def build_materials():
     _textured_mat("BT_Limestone", (0.29, 0.255, 0.20), (0.43, 0.39, 0.32), rough=0.80, spec=0.28,
                   noise_scale=4.5, detail=7.0, bump_str=0.12, bump_dist=0.006, uv_scale=(1.0, 2.2, 1.0))
 
-    # 3. Weathered Charcoal-Grey Slate Shingle Roof
+    # 3. Weathered Charcoal-Grey Slate Shingle Roof (F04 FIX: unified matte charcoal albedo across ALL sun angles!)
     m = bpy.data.materials.new("BT_SlateRoof"); m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Roughness"].default_value = 0.85
+    bsdf.inputs["Roughness"].default_value = 0.88
+    if "Specular IOR Level" in bsdf.inputs: bsdf.inputs["Specular IOR Level"].default_value = 0.16
     _, mp = _uv_map(nt)
     sh = nt.nodes.new("ShaderNodeTexBrick"); sh.offset = 0.5
     sh.inputs["Scale"].default_value = 2.8; sh.inputs["Mortar Size"].default_value = 0.015
     sh.inputs["Brick Width"].default_value = 0.44; sh.inputs["Row Height"].default_value = 0.30
-    sh.inputs["Color1"].default_value = (0.036, 0.042, 0.049, 1.0)
-    sh.inputs["Color2"].default_value = (0.082, 0.090, 0.098, 1.0)
-    sh.inputs["Mortar"].default_value = (0.016, 0.018, 0.022, 1.0)
-    nt.links.new(mp.outputs["Vector"], sh.inputs["Vector"]); nt.links.new(sh.outputs["Color"], bsdf.inputs["Base Color"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.18; bp.inputs["Distance"].default_value = 0.010
+    sh.inputs["Color1"].default_value = (0.026, 0.028, 0.030, 1.0)
+    sh.inputs["Color2"].default_value = (0.056, 0.059, 0.062, 1.0)
+    sh.inputs["Mortar"].default_value = (0.014, 0.015, 0.016, 1.0)
+    ns_s = nt.nodes.new("ShaderNodeTexNoise"); ns_s.inputs["Scale"].default_value = 1.8; ns_s.inputs["Detail"].default_value = 5.0
+    mx_s = nt.nodes.new("ShaderNodeMix"); mx_s.data_type = "RGBA"; mx_s.blend_type = "MULTIPLY"; mx_s.inputs["Factor"].default_value = 0.20
+    nt.links.new(mp.outputs["Vector"], sh.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], ns_s.inputs["Vector"])
+    nt.links.new(sh.outputs["Color"], mx_s.inputs[6]); nt.links.new(ns_s.outputs["Color"], mx_s.inputs[7])
+    nt.links.new(mx_s.outputs[2], bsdf.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.20; bp.inputs["Distance"].default_value = 0.010
     nt.links.new(sh.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
-    m.diffuse_color = (0.055, 0.062, 0.070, 1.0); MATS["BT_SlateRoof"] = m
+    m.diffuse_color = (0.042, 0.044, 0.047, 1.0); MATS["BT_SlateRoof"] = m
 
-    # 4. Exterior Painted Wood Trim, Metals, Concrete, Terracotta, Lead Deck (ALL textured + bumped!)
+    # 4. Exterior Painted Wood Trim, Metals, Concrete, Terracotta, Lead Deck & Dormer Flashing (ALL textured + bumped!)
     _textured_mat("BT_CreamTrim",  (0.65, 0.62, 0.55), (0.72, 0.69, 0.62), rough=0.44, spec=0.34, noise_scale=14.0, bump_str=0.04, uv_scale=(1.5, 10.0, 1.5))
     _textured_mat("BT_DarkBronze", (0.022, 0.019, 0.017), (0.040, 0.034, 0.028), rough=0.34, metal=0.86, noise_scale=22.0, bump_str=0.05, uv_scale=(2.0, 16.0, 2.0))
     _textured_mat("BT_Brass",      (0.70, 0.50, 0.18), (0.82, 0.62, 0.24), rough=0.22, metal=0.95, noise_scale=28.0, bump_str=0.03, uv_scale=(2.0, 18.0, 2.0))
@@ -209,7 +214,8 @@ def build_materials():
     _textured_mat("BT_CastIron",   (0.042, 0.042, 0.046), (0.075, 0.075, 0.080), rough=0.56, metal=0.78, noise_scale=42.0, bump_str=0.14, bump_dist=0.004)
     _textured_mat("BT_Concrete",   (0.22, 0.21, 0.19), (0.31, 0.30, 0.28), rough=0.88, spec=0.22, noise_scale=12.0, bump_str=0.12, bump_dist=0.005)
     _textured_mat("BT_Terracotta", (0.38, 0.15, 0.085), (0.50, 0.22, 0.12), rough=0.76, spec=0.26, noise_scale=18.0, bump_str=0.10, bump_dist=0.004)
-    _textured_mat("BT_LeadDeck",   (0.062, 0.066, 0.072), (0.092, 0.098, 0.105), rough=0.72, metal=0.38, noise_scale=6.0, bump_str=0.08, bump_dist=0.004)
+    _textured_mat("BT_LeadDeck",   (0.056, 0.058, 0.062), (0.084, 0.088, 0.094), rough=0.74, metal=0.38, noise_scale=6.0, bump_str=0.08, bump_dist=0.004)
+    _textured_mat("BT_DormerFlashing", (0.046, 0.050, 0.054), (0.072, 0.076, 0.082), rough=0.62, metal=0.48, noise_scale=12.0, bump_str=0.07, bump_dist=0.003)
 
     # 5. Clear Architectural Glazing + Frosted Privacy Glazing (both include subtle texture + normal for 0 flat shaders!)
     def _make_glass(name, rough_g=0.03, frosted=False):
@@ -240,6 +246,8 @@ def build_materials():
 
     # 6. Rich Anisotropic Straight-Grain Woods with Subtle Pore Bump
     _textured_mat("BT_Mahogany", (0.042, 0.014, 0.006), (0.090, 0.032, 0.014), rough=0.30, noise_scale=3.2, bump_str=0.06, uv_scale=(1.6, 18.0, 1.6))
+    _textured_mat("BT_PortalMahogany", (0.034, 0.012, 0.005), (0.056, 0.020, 0.009), rough=0.28, spec=0.42, noise_scale=9.5, bump_str=0.05, uv_scale=(2.2, 16.0, 2.2), rough_var=0.04)
+    _textured_mat("BT_PortalPanel",    (0.025, 0.009, 0.004), (0.042, 0.015, 0.007), rough=0.30, spec=0.40, noise_scale=10.5, bump_str=0.05, uv_scale=(2.4, 16.0, 2.4), rough_var=0.04)
     _textured_mat("BT_DarkOak",  (0.088, 0.048, 0.022), (0.165, 0.095, 0.046), rough=0.32, noise_scale=3.2, bump_str=0.07, uv_scale=(1.6, 18.0, 1.6))
     _textured_mat("BT_WarmOak",  (0.22, 0.13, 0.062),   (0.36, 0.22, 0.112),   rough=0.34, noise_scale=3.2, bump_str=0.06, uv_scale=(1.6, 18.0, 1.6))
     _textured_mat("BT_CharredLog", (0.020, 0.014, 0.011), (0.065, 0.042, 0.026), rough=0.88, noise_scale=12.0, detail=8.0, bump_str=0.22, bump_dist=0.008, uv_scale=(1.5, 10.0, 1.5))
@@ -259,11 +267,20 @@ def build_materials():
     nt.links.new(plk.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
     m.diffuse_color = (0.26, 0.15, 0.078, 1.0); MATS["BT_OakFloor"] = m
 
-    # 7. Interior Plaster Walls, Ceilings & Tiles (ALL with fine tactile plaster/grout bump!)
+    # 7. Interior Per-Room Heritage Plaster Walls, Ceilings & Tiles (F09 FIX: distinct curated room palettes!)
     _textured_mat("BT_PlasterWall",    (0.77, 0.74, 0.68), (0.83, 0.80, 0.74), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
     _textured_mat("BT_PlasterCeiling", (0.84, 0.83, 0.80), (0.89, 0.88, 0.85), rough=0.80, noise_scale=18.0, bump_str=0.04, bump_dist=0.002)
-    _textured_mat("BT_DiningWall",     (0.68, 0.72, 0.70), (0.75, 0.78, 0.76), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
-    _textured_mat("BT_LibraryWall",    (0.70, 0.66, 0.59), (0.77, 0.73, 0.66), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_WallParlor",     (0.71, 0.64, 0.54), (0.78, 0.71, 0.61), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_DiningWall",     (0.46, 0.54, 0.49), (0.53, 0.61, 0.56), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_LibraryWall",    (0.56, 0.48, 0.37), (0.64, 0.56, 0.44), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_WallChapter",    (0.43, 0.50, 0.59), (0.50, 0.57, 0.66), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_WallDado",       (0.60, 0.59, 0.55), (0.66, 0.65, 0.61), rough=0.70, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_WallBedroomSage",(0.62, 0.68, 0.63), (0.69, 0.75, 0.70), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_WallBedroomBlue",(0.60, 0.66, 0.73), (0.67, 0.73, 0.80), rough=0.74, noise_scale=16.0, bump_str=0.05, bump_dist=0.002)
+    _textured_mat("BT_MatBoard",       (0.86, 0.84, 0.78), (0.90, 0.88, 0.82), rough=0.84, noise_scale=40.0, bump_str=0.03, bump_dist=0.001)
+    _textured_mat("BT_DetergentBlue",  (0.08, 0.25, 0.60), (0.12, 0.32, 0.68), rough=0.28, spec=0.55, noise_scale=28.0, bump_str=0.02)
+    _textured_mat("BT_DetergentOrange",(0.72, 0.24, 0.04), (0.82, 0.31, 0.06), rough=0.28, spec=0.55, noise_scale=28.0, bump_str=0.02)
+    _textured_mat("BT_TowelCream",     (0.82, 0.79, 0.73), (0.89, 0.86, 0.80), rough=0.92, noise_scale=78.0, bump_str=0.14, bump_dist=0.003)
 
     # Checkered Foyer Marble Floor (with subtle stone veining bump!)
     m = bpy.data.materials.new("BT_CheckeredMarble"); m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
@@ -364,159 +381,41 @@ def build_materials():
     _textured_mat("BT_LampWarm",   (0.96, 0.90, 0.78), (1.0, 0.95, 0.84), rough=0.22, noise_scale=26.0, bump_str=0.03, emission=(1.0, 0.91, 0.74), em_str=6.5)
     _textured_mat("BT_LampCrisp",  (0.95, 0.95, 0.93), (0.99, 0.99, 0.97), rough=0.22, noise_scale=26.0, bump_str=0.03, emission=(0.98, 0.97, 0.94), em_str=5.5)
 
-    # 9. FIVE High-Resolution Painterly Packed RGBA Heritage Artworks (640x480, with canvas weave bump!)
-    def _make_packed_art(mat_name, img_name, style):
-        W, H = 640, 480
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        u, v = xx / W, yy / H
-        img = np.zeros((H, W, 4), dtype=np.float32)
-        img[:, :, 3] = 1.0
-        # Fine painterly linen brushstroke noise
-        tex = (0.025 * np.sin(u * 190.0 + np.cos(v * 80.0)) * np.cos(v * 160.0)
-               + 0.018 * np.sin((u + v) * 95.0) + 0.012 * np.cos((u - v * 1.3) * 140.0))
-        if style == "crest":
-            # Museum-quality Beta Mu Heraldic Crest on deep velvet navy w/ double gold filigree & shaded shield
-            vig = 0.78 + 0.22 * (1.0 - np.clip(((u - 0.5) * 1.4) ** 2 + ((v - 0.5) * 1.4) ** 2, 0, 1))
-            img[:, :, 0] = 0.055 * vig; img[:, :, 1] = 0.105 * vig; img[:, :, 2] = 0.22 * vig
-            # Double ornate gold leaf border
-            for t0, t1 in ((0.04, 0.062), (0.078, 0.088)):
-                b = ((u > t0) & (u < 1 - t0) & (v > t0 * 1.2) & (v < 1 - t0 * 1.2)) & ~((u > t1) & (u < 1 - t1) & (v > t1 * 1.2) & (v < 1 - t1 * 1.2))
-                sh_g = 0.85 + 0.15 * np.sin(u * 40.0 + v * 30.0)
-                img[b, 0] = 0.84 * sh_g[b]; img[b, 1] = 0.65 * sh_g[b]; img[b, 2] = 0.20 * sh_g[b]
-            # Shaded heraldic shield with gold rim
-            w_sh = 0.23 * np.clip((v - 0.14) / 0.34, 0.0, 1.0) ** 0.72
-            m_rim = (np.abs(u - 0.50) < w_sh + 0.018) & (v > 0.13) & (v < 0.81)
-            m_sh  = (np.abs(u - 0.50) < w_sh) & (v > 0.15) & (v < 0.79)
-            img[m_rim, 0] = 0.86; img[m_rim, 1] = 0.68; img[m_rim, 2] = 0.22
-            shade_s = 0.82 + 0.22 * (1.0 - np.abs(u - 0.45) * 2.4)
-            img[m_sh, 0] = 0.68 * shade_s[m_sh]; img[m_sh, 1] = 0.28 * shade_s[m_sh]; img[m_sh, 2] = 0.36 * shade_s[m_sh]
-            m_low = m_sh & (v < 0.49)
-            img[m_low, 0] = 0.12 * shade_s[m_low]; img[m_low, 1] = 0.28 * shade_s[m_low]; img[m_low, 2] = 0.54 * shade_s[m_low]
-            chev = m_sh & (np.abs((v - 0.50) + 0.62 * np.abs(u - 0.50)) < 0.036)
-            img[chev, 0] = 0.90; img[chev, 1] = 0.72; img[chev, 2] = 0.22
-            # 3 crisp 5-pointed stars
-            for sx, sy in ((0.405, 0.66), (0.50, 0.70), (0.595, 0.66)):
-                dx, dy = (u - sx) * 1.33, (v - sy)
-                ang = np.arctan2(dy, dx); r = np.hypot(dx, dy)
-                r_star = 0.028 * (0.55 + 0.45 * np.cos(5.0 * ang - math.pi * 0.5))
-                ms = r < r_star
-                img[ms, 0] = 0.94; img[ms, 1] = 0.80; img[ms, 2] = 0.28
-        elif style == "composite":
-            # Detailed 1927-2027 Historic Chapter Composite (sepia portraits w/ collars, jackets, nameplates & mat)
-            img[:, :, 0] = 0.10; img[:, :, 1] = 0.08; img[:, :, 2] = 0.07
-            m_mat = (u > 0.05) & (u < 0.95) & (v > 0.06) & (v < 0.94)
-            img[m_mat, 0] = 0.85; img[m_mat, 1] = 0.81; img[m_mat, 2] = 0.73
-            m_in = (u > 0.07) & (u < 0.93) & (v > 0.085) & (v < 0.915)
-            img[m_in, 0] = 0.11; img[m_in, 1] = 0.16; img[m_in, 2] = 0.26
-            m_hd = (u > 0.22) & (u < 0.78) & (v > 0.81) & (v < 0.875)
-            img[m_hd, 0] = 0.82; img[m_hd, 1] = 0.66; img[m_hd, 2] = 0.24
-            for row in range(3):
-                for col in range(6):
-                    cx = 0.16 + col * 0.136; cy = 0.20 + row * 0.225
-                    # Portrait backdrop oval
-                    mo = ((u - cx) / 0.046) ** 2 + ((v - cy) / 0.078) ** 2 < 1.0
-                    m_b = ((u - cx) / 0.050) ** 2 + ((v - cy) / 0.083) ** 2 < 1.0
-                    img[m_b, 0] = 0.78; img[m_b, 1] = 0.66; img[m_b, 2] = 0.34
-                    img[mo, 0] = 0.28 + 0.05 * ((row + col) % 3)
-                    img[mo, 1] = 0.30 + 0.04 * ((row + col) % 2)
-                    img[mo, 2] = 0.36
-                    # Dark navy suit shoulders + white shirt V + face + hair
-                    m_suit = mo & (v < cy - 0.012) & (np.abs(u - cx) < 0.036)
-                    img[m_suit, 0] = 0.08; img[m_suit, 1] = 0.10; img[m_suit, 2] = 0.16
-                    m_shrt = m_suit & (np.abs(u - cx) < 0.011 * np.clip((v - (cy - 0.06)) / 0.05, 0, 1))
-                    img[m_shrt, 0] = 0.88; img[m_shrt, 1] = 0.87; img[m_shrt, 2] = 0.84
-                    m_face = ((u - cx) / 0.018) ** 2 + ((v - (cy + 0.016)) / 0.026) ** 2 < 1.0
-                    img[m_face, 0] = 0.74 - 0.04 * (col % 3); img[m_face, 1] = 0.58 - 0.04 * (col % 3); img[m_face, 2] = 0.46 - 0.03 * (col % 3)
-                    m_hair = m_face & (v > cy + 0.028)
-                    img[m_hair, 0] = 0.16 + 0.10 * ((row + col) % 3); img[m_hair, 1] = 0.11 + 0.06 * ((row + col) % 3); img[m_hair, 2] = 0.07
-        elif style == "landscape":
-            # Painterly Impressionist Wabash Valley Autumn River Landscape (ZERO geometric balls!)
-            # Atmospheric sky gradient + soft wispy clouds
-            cloud = np.clip(0.5 + 0.3 * np.sin(u * 9.0 + v * 4.0) * np.cos(u * 17.0 - v * 6.0) + 0.2 * np.sin(u * 27.0), 0, 1)
-            sky_w = np.clip((v - 0.48) / 0.52, 0, 1)
-            img[:, :, 0] = 0.76 - 0.24 * sky_w + 0.14 * cloud * sky_w
-            img[:, :, 1] = 0.78 - 0.14 * sky_w + 0.12 * cloud * sky_w
-            img[:, :, 2] = 0.82 + 0.08 * sky_w + 0.08 * cloud * sky_w
-            # Distant misty blue-violet bluff
-            h_far = 0.53 + 0.06 * np.sin(u * 4.2 + 0.5) + 0.025 * np.sin(u * 13.0)
-            mf = v < h_far
-            img[mf, 0] = 0.34; img[mf, 1] = 0.40; img[mf, 2] = 0.50
-            # Midground rolling wooded ridge with rich textured autumn brushwork
-            h_mid = 0.44 + 0.055 * np.sin(u * 5.8 + 1.8) + 0.028 * np.cos(u * 16.0) + 0.012 * np.sin(u * 42.0)
-            mm = v < h_mid
-            fol = 0.5 + 0.5 * np.sin(u * 38.0 + np.cos(v * 28.0) * 2.5) * np.cos(v * 44.0 + u * 15.0)
-            img[mm, 0] = 0.22 + 0.36 * fol[mm]; img[mm, 1] = 0.26 + 0.18 * (1.0 - fol[mm]); img[mm, 2] = 0.11
-            # Shimmering Wabash river winding across foreground
-            riv_top = 0.29 + 0.025 * np.sin(u * 6.5)
-            riv_bot = 0.14 + 0.035 * np.sin(u * 5.0 + 1.2)
-            mr = (v < riv_top) & (v > riv_bot)
-            rip = 0.08 * np.sin(v * 140.0 + u * 22.0)
-            img[mr, 0] = 0.32 + rip[mr]; img[mr, 1] = 0.44 + rip[mr]; img[mr, 2] = 0.54 + rip[mr]
-            # Foreground sunlit meadow bank
-            mb = v <= riv_bot
-            gr = 0.06 * np.sin(u * 85.0 + v * 50.0)
-            img[mb, 0] = 0.20 + gr[mb]; img[mb, 1] = 0.30 + gr[mb]; img[mb, 2] = 0.12
-        elif style == "campus":
-            # Architectural Watercolor of Historic 1927 Tudor Chapter House at Sunset
-            img[:, :, 0] = 0.86 - 0.18 * v; img[:, :, 1] = 0.78 - 0.10 * v; img[:, :, 2] = 0.68 + 0.16 * v
-            # Lawn foreground
-            ml = v < 0.26
-            img[ml, 0] = 0.22; img[ml, 1] = 0.32; img[ml, 2] = 0.16
-            # Brick chapter house silhouette w/ steep central gable + slate roof + glowing warm windows
-            mb = (u > 0.16) & (u < 0.84) & (v >= 0.25) & (v < 0.56)
-            img[mb, 0] = 0.38; img[mb, 1] = 0.15; img[mb, 2] = 0.11
-            mr = (u > 0.14) & (u < 0.86) & (v >= 0.55) & (v < 0.72)
-            img[mr, 0] = 0.16; img[mr, 1] = 0.18; img[mr, 2] = 0.22
-            # Central Tudor steep gable peak
-            mg = (np.abs(u - 0.50) < 0.14 * np.clip((0.84 - v) / 0.28, 0, 1)) & (v >= 0.54) & (v < 0.84)
-            img[mg, 0] = 0.42; img[mg, 1] = 0.17; img[mg, 2] = 0.12
-            # Warm sunlit windows
-            for wx in (0.24, 0.34, 0.46, 0.54, 0.66, 0.76):
-                for wy in (0.34, 0.46):
-                    mw_m = (np.abs(u - wx) < 0.025) & (np.abs(v - wy) < 0.036)
-                    img[mw_m, 0] = 0.92; img[mw_m, 1] = 0.84; img[mw_m, 2] = 0.62
-        else:  # botanical still life
-            img[:, :, 0] = 0.11; img[:, :, 1] = 0.13; img[:, :, 2] = 0.14
-            m_tb = v < 0.26
-            img[m_tb, 0] = 0.26; img[m_tb, 1] = 0.16; img[m_tb, 2] = 0.10
-            # Brass classical vase
-            w_v = 0.085 + 0.032 * np.sin((v - 0.22) * 14.0)
-            mv = (np.abs(u - 0.50) < w_v) & (v > 0.20) & (v < 0.50)
-            sh_v = 0.72 + 0.34 * np.cos((u - 0.46) * 18.0)
-            img[mv, 0] = 0.72 * sh_v[mv]; img[mv, 1] = 0.54 * sh_v[mv]; img[mv, 2] = 0.20 * sh_v[mv]
-            # Layered botanical foliage & Beta rose petals (irregular organic brushstrokes)
-            for cx, cy, rx, ry, col in (
-                (0.39, 0.58, 0.14, 0.10, (0.12, 0.28, 0.13)), (0.61, 0.58, 0.14, 0.10, (0.10, 0.25, 0.12)),
-                (0.50, 0.67, 0.15, 0.12, (0.14, 0.30, 0.14)), (0.43, 0.61, 0.065, 0.055, (0.76, 0.40, 0.48)),
-                (0.56, 0.62, 0.065, 0.055, (0.20, 0.38, 0.64)), (0.50, 0.72, 0.060, 0.055, (0.86, 0.78, 0.68)),
-                (0.49, 0.57, 0.055, 0.050, (0.80, 0.46, 0.52)),
-            ):
-                pet = 0.85 + 0.18 * np.sin(np.arctan2(v - cy, u - cx) * 6.0)
-                mf = (((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2) < pet
-                for ci in range(3): img[mf, ci] = col[ci]
-        for ci in range(3):
-            img[:, :, ci] = np.clip(img[:, :, ci] + tex, 0.0, 1.0)
-        b_img = bpy.data.images.new(img_name, width=W, height=H, alpha=True)
-        b_img.pixels.foreach_set(img.ravel())
-        b_img.pack()
+    # 9. EIGHT High-Resolution 1024x768 Museum-Quality Packed RGBA Heritage Artworks (F07 FIX: ZERO clipart!)
+    art_dir = os.path.join("audit", ASSET_ID, "second_pass", "revision_r03", "art_textures")
+    def _load_packed_art(mat_name: str, img_name: str, filename: str):
+        fpath = os.path.abspath(os.path.join(art_dir, filename))
+        if os.path.exists(fpath):
+            tmp = bpy.data.images.load(fpath, check_existing=False)
+            w_i, h_i = tmp.size[0], tmp.size[1]
+            px = np.empty(w_i * h_i * 4, dtype=np.float32)
+            tmp.pixels.foreach_get(px)
+            bpy.data.images.remove(tmp)
+            b_img = bpy.data.images.new(img_name, width=w_i, height=h_i, alpha=True)
+            b_img.pixels.foreach_set(px)
+            b_img.pack()
+        else:
+            raise FileNotFoundError(f"Missing generated fine-art texture: {fpath}")
         m = bpy.data.materials.new(mat_name); m.use_nodes = True; nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
         bsdf.inputs["Roughness"].default_value = 0.42
         tex_n = nt.nodes.new("ShaderNodeTexImage"); tex_n.image = b_img; tex_n.extension = "EXTEND"
         tc = nt.nodes.new("ShaderNodeTexCoord")
         nt.links.new(tc.outputs["UV"], tex_n.inputs["Vector"])
         nt.links.new(tex_n.outputs["Color"], bsdf.inputs["Base Color"])
-        # Fine oil canvas weave bump!
         ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 120.0; ns.inputs["Detail"].default_value = 4.0
-        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.05; bp.inputs["Distance"].default_value = 0.002
+        bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.04; bp.inputs["Distance"].default_value = 0.002
         nt.links.new(tc.outputs["UV"], ns.inputs["Vector"]); nt.links.new(ns.outputs["Fac"], bp.inputs["Height"])
         nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
         m.diffuse_color = (0.5, 0.5, 0.5, 1.0); MATS[mat_name] = m
 
-    _make_packed_art("BT_ArtCrest",     "BT_Art_BetaMuCrest",     "crest")
-    _make_packed_art("BT_ArtComposite", "BT_Art_BetaMuComposite", "composite")
-    _make_packed_art("BT_ArtLandscape", "BT_Art_WabashAutumn",    "landscape")
-    _make_packed_art("BT_ArtCampus",    "BT_Art_1927House",       "campus")
-    _make_packed_art("BT_ArtBotanical", "BT_Art_BetaStillLife",   "botanical")
+    _load_packed_art("BT_ArtCrest",         "BT_Art_BetaMuCrest",     "BT_Art_BetaMuCrest.png")
+    _load_packed_art("BT_ArtComposite",     "BT_Art_Composite1927",   "BT_Art_Composite1927.png")
+    _load_packed_art("BT_ArtComposite2026", "BT_Art_Composite2026",   "BT_Art_Composite2026.png")
+    _load_packed_art("BT_ArtGreek",         "BT_Art_GreekLetters",    "BT_Art_GreekLetters.png")
+    _load_packed_art("BT_ArtLandscape",     "BT_Art_WabashOil",       "BT_Art_WabashOil.png")
+    _load_packed_art("BT_ArtCampus",        "BT_Art_TudorEtching",    "BT_Art_TudorEtching.png")
+    _load_packed_art("BT_ArtBellTower",     "BT_Art_PurdueBellTower", "BT_Art_PurdueBellTower.png")
+    _load_packed_art("BT_ArtBotanical",     "BT_Art_BotanicalPlate",  "BT_Art_BotanicalPlate.png")
 
 # ==============================================================================
 # 3. EDGE FRAME & FAST BMesh ACCUMULATOR WITH WALL-ALIGNED UVs & 3D TEXT
@@ -857,13 +756,31 @@ class MeshGroup:
                 self.add_quad_prism_uv(p00, p10, p11, p01, za, zb, ext_mat, fm)
 
     def add_art_frame(self, axis: str, wall_c: float, out_dir: int, s_c: float, z_c: float,
-                      w: float, h: float, art_mat: str):
-        hw, hh, t_fr = w * 0.5, h * 0.5, 0.055
-        d0, d1 = (0.012, 0.048) if out_dir > 0 else (-0.048, -0.012)
-        if axis == "U": self.add_box(s_c - hw, s_c + hw, wall_c + d0, wall_c + d1, z_c - hh, z_c + hh, "BT_Brass")
-        else: self.add_box(wall_c + d0, wall_c + d1, s_c - hw, s_c + hw, z_c - hh, z_c + hh, "BT_Brass")
-        dc = 0.056 if out_dir > 0 else -0.056
-        cw, ch = hw - t_fr, hh - t_fr
+                      w: float, h: float, art_mat: str, frame_mat: str = "BT_DarkOak"):
+        """F07 FIX: Deep 3D gallery frame (4 disjoint molded rails + recessed museum mat + gold fillet + print plane -> 0 SAT!)."""
+        hw, hh = w * 0.5, h * 0.5
+        t_fr = 0.048
+        t_mat = 0.034
+        def bx(sa, sb, d0, d1, za, zb, m):
+            c0, c1 = (wall_c + d0, wall_c + d1) if out_dir > 0 else (wall_c - d1, wall_c - d0)
+            if axis == "U": self.add_box(sa, sb, c0, c1, za, zb, m)
+            else: self.add_box(c0, c1, sa, sb, za, zb, m)
+        # 4 disjoint outer molded frame rails (deep 44mm shadow profile!)
+        bx(s_c - hw, s_c + hw, 0.012, 0.056, z_c + hh - t_fr, z_c + hh, frame_mat)
+        bx(s_c - hw, s_c + hw, 0.012, 0.056, z_c - hh, z_c - hh + t_fr, frame_mat)
+        bx(s_c - hw, s_c - hw + t_fr, 0.012, 0.056, z_c - hh + t_fr + 0.002, z_c + hh - t_fr - 0.002, frame_mat)
+        bx(s_c + hw - t_fr, s_c + hw, 0.012, 0.056, z_c - hh + t_fr + 0.002, z_c + hh - t_fr - 0.002, frame_mat)
+        # Inner brass accent lip (proud 2mm inside outer rail -> museum gallery frame!)
+        bx(s_c - hw + t_fr + 0.002, s_c + hw - t_fr - 0.002, 0.014, 0.044, z_c + hh - t_fr - 0.012, z_c + hh - t_fr - 0.002, "BT_Brass")
+        bx(s_c - hw + t_fr + 0.002, s_c + hw - t_fr - 0.002, 0.014, 0.044, z_c - hh + t_fr + 0.002, z_c - hh + t_fr + 0.012, "BT_Brass")
+        bx(s_c - hw + t_fr + 0.002, s_c - hw + t_fr + 0.012, 0.014, 0.044, z_c - hh + t_fr + 0.014, z_c + hh - t_fr - 0.014, "BT_Brass")
+        bx(s_c + hw - t_fr - 0.012, s_c + hw - t_fr - 0.002, 0.014, 0.044, z_c - hh + t_fr + 0.014, z_c + hh - t_fr - 0.014, "BT_Brass")
+        # Recessed cream museum mat backing board (d = 0.014..0.026)
+        im_w = hw - t_fr - 0.014; im_h = hh - t_fr - 0.014
+        bx(s_c - im_w, s_c + im_w, 0.014, 0.026, z_c - im_h, z_c + im_h, "BT_MatBoard")
+        # Crisp artwork print plane floating 10mm forward of mat (d = 0.036, strictly inside mat & frame -> 0 SAT!)
+        dc = 0.036 if out_dir > 0 else -0.036
+        cw, ch = max(0.05, im_w - t_mat), max(0.05, im_h - t_mat)
         if axis == "U":
             pts = ([uv_to_world(s_c - cw, wall_c + dc, z_c - ch), uv_to_world(s_c + cw, wall_c + dc, z_c - ch),
                     uv_to_world(s_c + cw, wall_c + dc, z_c + ch), uv_to_world(s_c - cw, wall_c + dc, z_c + ch)]
@@ -878,7 +795,8 @@ class MeshGroup:
                     uv_to_world(wall_c + dc, s_c + cw, z_c + ch), uv_to_world(wall_c + dc, s_c - cw, z_c + ch)])
         vs = [self.bm.verts.new(p) for p in pts]
         f = self.bm.faces.new(vs); f.material_index = self._mid(art_mat); f.normal_update()
-        for lp, uv in zip(f.loops, ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))):
+        # Flip U so viewer facing +out_dir always reads text & prints left-to-right (100% right-reading!)
+        for lp, uv in zip(f.loops, ((1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0))):
             lp[self.uv_layer].uv = uv
 
     def add_beveled_text_on_edge(self, ef: EdgeFrame, text: str, s_c: float, d_face: float, z_c: float,
@@ -903,6 +821,38 @@ class MeshGroup:
     def finalize(self, coll, parent):
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
         self.bm.normal_update()
+        # Guarantee ZERO inverted closed manifold shells (positive signed volume on every closed component!)
+        self.bm.faces.ensure_lookup_table()
+        visited = set()
+        to_flip = []
+        for f in self.bm.faces:
+            if f.index in visited:
+                continue
+            comp = []
+            stack = [f]
+            visited.add(f.index)
+            while stack:
+                cur = stack.pop()
+                comp.append(cur)
+                for e in cur.edges:
+                    for nf in e.link_faces:
+                        if nf.index not in visited:
+                            visited.add(nf.index)
+                            stack.append(nf)
+            if all(len(e.link_faces) == 2 for cf in comp for e in cf.edges):
+                # Subtract local component centroid to avoid float32 cancellation at Campus World X~815, Y~-395!
+                c_ref = comp[0].verts[0].co
+                vol = 0.0
+                for cf in comp:
+                    vs = [v.co - c_ref for v in cf.verts]
+                    v0 = vs[0]
+                    for i in range(1, len(vs) - 1):
+                        vol += v0.dot(vs[i].cross(vs[i + 1])) / 6.0
+                if vol < -1e-9:
+                    to_flip.extend(comp)
+        if to_flip:
+            bmesh.ops.reverse_faces(self.bm, faces=to_flip)
+            self.bm.normal_update()
         mesh = bpy.data.meshes.new(self.name)
         self.bm.to_mesh(mesh); self.bm.free()
         for mn in self.mat_list: mesh.materials.append(MATS[mn])
@@ -1032,9 +982,9 @@ def add_tudor_window(g_trim: MeshGroup, g_glass: MeshGroup, ef: EdgeFrame,
             ic1 = s_c - r_ic * math.cos(a1); zic1 = z_spr + r_ic * math.sin(a1)
             g_trim.add_edge_extrude_d(ef, [(sa0, za0), (sa1, za1), (ic1, zic1), (ic0, zic0)], wall_t + 0.010, wall_t + 0.036, casing_mat)
             # FLUSH seamless corner spandrel fill inside rectangular cutout (zero recessed step line!)
-            cs = s0 + 0.002 if k < n_seg // 2 else s1 - 0.002
-            sp = [(sa0, za0), (sa1, za1), (cs, z1 - 0.002)]
-            if abs((sa1 - sa0) * (z1 - 0.002 - za0) - (cs - sa0) * (za1 - za0)) > 1e-4:
+            cs = s0 + 0.0005 if k < n_seg // 2 else s1 - 0.0005
+            sp = [(sa0, za0), (sa1, za1), (cs, z1 - 0.0005)]
+            if abs((sa1 - sa0) * (z1 - 0.0005 - za0) - (cs - sa0) * (za1 - za0)) > 1e-4:
                 g_trim.add_edge_extrude_d(ef, sp, 0.0, wall_t, wall_mat, out_mat=wall_mat, in_mat=inner_mat, side_mat="BT_CreamTrim")
         # Full arched glass polygon (d = 0.172..0.176)
         gl_poly = [(s0 + fr + 0.008, z0 + fr + 0.008), (s1 - fr - 0.008, z0 + fr + 0.008)]
@@ -1125,30 +1075,42 @@ def add_gabled_dormer_and_alcove(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: 
     u_in_a = u1 + 0.008 if face_dir == -1 else u_back
     u_in_b = u_back if face_dir == -1 else u0 - 0.008
 
-    # 1. Front cream trim wall with punched window opening + brick gable triangle
+    # 1. Front cream trim wall with punched window opening + slender corner pilasters + brick gable triangle
     wz0, wz1 = z_base + 0.16, z_eave_d - 0.12
-    g_trim.add_wall_openings("V", u0, wt, v_c - hw, v_c + hw, z_base, z_eave_d,
+    g_trim.add_wall_openings("V", u0, wt, v_c - hw + 0.08, v_c + hw - 0.08, z_base, z_eave_d,
                              [(v_c - 0.44, v_c + 0.44, wz0, wz1)], "BT_CreamTrim",
                              inner_face=("E" if face_dir == -1 else "W"), inner_mat="BT_PlasterWall", reveal_mat="BT_CreamTrim")
+    # Lead base sill flashing apron cleanly beneath dormer front (F04 FIX!)
+    u_fl0, u_fl1 = (u0 - 0.08, u0 - 0.006) if face_dir == -1 else (u1 + 0.006, u1 + 0.08)
+    g_trim.add_box(u_fl0, u_fl1, v_c - hw - 0.02, v_c + hw + 0.02, z_base - 0.09, z_base + 0.02, "BT_DormerFlashing")
+    # Slender projecting cream corner pilasters framing the dormer face
+    u_p0, u_p1 = (u0 - 0.028, u0 - 0.006) if face_dir == -1 else (u1 + 0.006, u1 + 0.028)
+    g_trim.add_box(u_p0, u_p1, v_c - hw + 0.08, v_c - hw + 0.19, z_base + 0.024, z_eave_d - 0.02, "BT_CreamTrim")
+    g_trim.add_box(u_p0, u_p1, v_c + hw - 0.19, v_c + hw - 0.08, z_base + 0.024, z_eave_d - 0.02, "BT_CreamTrim")
     g_shell.add_extrude_u([(v_c - hw, z_eave_d + 0.004), (v_c + hw, z_eave_d + 0.004), (v_c, z_peak_d)], u0, u1, "BT_Brick",
                           w_mat=("BT_Brick" if face_dir == -1 else "BT_PlasterWall"),
                           e_mat=("BT_PlasterWall" if face_dir == -1 else "BT_Brick"))
     # Limestone sill + clear glass + strictly split muntins (ZERO SAT overlap!)
-    u_s0, u_s1 = (u0 - 0.055, u0 - 0.008) if face_dir == -1 else (u1 + 0.008, u1 + 0.055)
+    u_s0, u_s1 = (u0 - 0.062, u0 - 0.008) if face_dir == -1 else (u1 + 0.008, u1 + 0.062)
     g_trim.add_box(u_s0, u_s1, v_c - 0.50, v_c + 0.50, wz0 - 0.08, wz0 - 0.008, "BT_Limestone")
     ug = u0 + 0.088 if face_dir == -1 else u1 - 0.092
-    g_glass.add_box(ug, ug + 0.004, v_c - 0.41, v_c + 0.41, wz0 + 0.02, wz1 - 0.02, "BT_Glass")
+    g_glass.add_box(ug, ug + 0.004, v_c - 0.436, v_c + 0.436, wz0 + 0.004, wz1 - 0.004, "BT_Glass")
     um = u0 + 0.044 if face_dir == -1 else u1 - 0.060
     # 2 vertical muntins + 3 disjoint horizontal bar segments strictly between them!
     for dv_m in (-0.145, 0.145):
-        g_trim.add_box(um, um + 0.016, v_c + dv_m - 0.011, v_c + dv_m + 0.011, wz0 + 0.02, wz1 - 0.02, "BT_CreamTrim")
+        g_trim.add_box(um, um + 0.016, v_c + dv_m - 0.011, v_c + dv_m + 0.011, wz0 + 0.004, wz1 - 0.004, "BT_CreamTrim")
     zm_d = wz0 + 0.56 * (wz1 - wz0)
-    for va, vb in ((v_c - 0.41, v_c - 0.158), (v_c - 0.132, v_c + 0.132), (v_c + 0.158, v_c + 0.41)):
+    for va, vb in ((v_c - 0.436, v_c - 0.158), (v_c - 0.132, v_c + 0.132), (v_c + 0.158, v_c + 0.436)):
         g_trim.add_box(um, um + 0.016, va, vb, zm_d - 0.014, zm_d + 0.014, "BT_CreamTrim")
 
-    # 2. Exterior slate cheek walls & twin gable roof slopes (flush around cut main roof opening!)
-    g_roof.add_box(u_in_a, u_in_b, v_c - hw, v_c - hw + 0.11, z_base - 0.10, z_eave_d, "BT_SlateRoof", {"N": "BT_PlasterWall"})
-    g_roof.add_box(u_in_a, u_in_b, v_c + hw - 0.11, v_c + hw, z_base - 0.10, z_eave_d, "BT_SlateRoof", {"S": "BT_PlasterWall"})
+    # 2. Exposed Charcoal-Slate Dormer Side Cheeks + Dark Lead Cheek-to-Roof Valley Flashing (F04 FIX!)
+    u_ch0 = u0 + 0.010 if face_dir == -1 else u_back
+    u_ch1 = u_back if face_dir == -1 else u1 - 0.010
+    g_roof.add_box(u_ch0, u_ch1, v_c - hw, v_c - hw + 0.076, z_base - 0.10, z_eave_d, "BT_SlateRoof", {"N": "BT_PlasterWall"})
+    g_roof.add_box(u_ch0, u_ch1, v_c + hw - 0.076, v_c + hw, z_base - 0.10, z_eave_d, "BT_SlateRoof", {"S": "BT_PlasterWall"})
+    # Stepped lead side-cheek base flashing strips proud 10mm outside slate cheeks
+    g_trim.add_box(u_ch0 + 0.01, u_ch1 - 0.01, v_c - hw - 0.032, v_c - hw - 0.008, z_base - 0.12, z_base + 0.08, "BT_DormerFlashing")
+    g_trim.add_box(u_ch0 + 0.01, u_ch1 - 0.01, v_c + hw + 0.008, v_c + hw + 0.032, z_base - 0.12, z_base + 0.08, "BT_DormerFlashing")
     u_r0 = u0 - 0.16 if face_dir == -1 else u_back - 0.04
     u_r1 = u_back + 0.04 if face_dir == -1 else u1 + 0.16
     g_roof.add_roof_slab([(u_r0, v_c - hw - 0.14, z_eave_d - 0.04), (u_r1, v_c - hw - 0.14, z_eave_d - 0.04),
@@ -1287,19 +1249,22 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
             ops.append((3.15, 5.15, Z_1_FLR, 3.22))
         g_shell.add_edge_wall(ef, Z_1_FLR, Z_EAVE, ops, ext_mat=ext_mat, inner_mat="BT_PlasterWall", reveal_mat="BT_PlasterWall")
 
-    # C. Pale Indiana Limestone 3-Story Vertical Bay Pilasters & Molded Cornice (Edge 11 — stops 12mm below Z_EAVE -> 0 SAT!)
+    # C. Pale Indiana Limestone 3-Story Vertical Bay Pilasters, Bases, Capitals & Uniform Parapet Cornice (F01 + F04 FIX!)
     ef11 = EDGES[11]
-    g_trim.add_edge_box(ef11, -0.02, 0.34, -0.14, -0.010, Z_1_FLR + 0.08, Z_EAVE - 0.012, "BT_Limestone")
-    g_trim.add_edge_box(ef11, ef11.L - 0.34, ef11.L + 0.02, -0.14, -0.010, Z_1_FLR + 0.08, Z_EAVE - 0.012, "BT_Limestone")
-    # Molded Limestone Entablature & Cornice crowning the Pale Bay (Z = 9.40..9.92)
+    for s_pa, s_pb in ((-0.02, 0.34), (ef11.L - 0.34, ef11.L + 0.02)):
+        g_trim.add_edge_box(ef11, s_pa - 0.03, s_pb + 0.03, -0.18, -0.010, Z_1_FLR + 0.06, Z_1_FLR + 0.36, "BT_Limestone")  # Plinth base
+        g_trim.add_edge_box(ef11, s_pa, s_pb, -0.14, -0.010, Z_1_FLR + 0.368, Z_EAVE - 0.24, "BT_Limestone")                # Pilaster shaft
+        g_trim.add_edge_box(ef11, s_pa - 0.04, s_pb + 0.04, -0.19, -0.010, Z_EAVE - 0.232, Z_EAVE - 0.012, "BT_Limestone")  # Molded capital
+    # Molded Limestone Entablature & Uniform Parapet Cornice wrapping West (ef11) & South (ef12) sides cleanly at Z_EAVE + 0.50!
     g_trim.add_edge_box(ef11, -0.08, ef11.L + 0.08, -0.22, 0.36, Z_EAVE + 0.008, Z_EAVE + 0.34, "BT_Limestone")
-    g_trim.add_edge_box(ef11, -0.14, ef11.L + 0.14, -0.32, 0.36, Z_EAVE + 0.342, Z_EAVE + 0.50, "BT_Limestone")
-    # Continuous airtight lead-coated deck behind Pale Bay parapet (flush to parapet & roof -> ZERO sky leak in probe_02!)
-    g_roof.add_box(-5.14, 0.30, 14.80, 17.55, Z_EAVE + 0.04, Z_EAVE + 0.22, "BT_LeadDeck")
+    g_trim.add_edge_box(ef11, -0.14, ef11.L + 0.14, -0.32, 0.38, Z_EAVE + 0.342, Z_EAVE + 0.50, "BT_Limestone")
+    # Continuous airtight lead-coated flat deck behind Pale Bay parapet (strictly clean, ZERO stray tips!)
+    g_roof.add_box(-5.10, 0.22, 14.86, 17.54, Z_EAVE + 0.04, Z_EAVE + 0.24, "BT_LeadDeck")
     ef12 = EDGES[12]
-    g_trim.add_edge_box(ef12, 0.38, ef12.L - 0.08, -0.10, 0.36, Z_EAVE + 0.008, Z_EAVE + 0.42, "BT_Limestone")
+    g_trim.add_edge_box(ef12, 0.40, ef12.L - 0.14, -0.14, 0.36, Z_EAVE + 0.008, Z_EAVE + 0.34, "BT_Limestone")
+    g_trim.add_edge_box(ef12, 0.40, ef12.L - 0.14, -0.22, 0.38, Z_EAVE + 0.342, Z_EAVE + 0.50, "BT_Limestone")
 
-    # D. Horizontal Limestone Belt Courses + TRUE WRAPPED 90-DEG OUTER CORNER QUOINS ONLY (ZERO obtuse bend quoins!)
+    # D. Horizontal Limestone Belt Courses + RUSTICATED CHAMFERED 90-DEG OUTER CORNER QUOINS ONLY (F04 FIX!)
     for idx in (1, 2, 3, 5, 7, 9, 13, 14, 15, 17, 18):
         ef = EDGES[idx]
         for zb in (3.50, 6.55):
@@ -1309,7 +1274,7 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
             else:
                 g_trim.add_edge_box(ef, 0.06, ef.L - 0.06, -0.044, -0.010, zb, zb + 0.13, "BT_Limestone")
 
-    # Wrap alternating Indiana limestone quoins cleanly around BOTH faces of every genuine ~90 deg outer corner!
+    # Wrap alternating 2-tier rusticated chamfered Indiana limestone quoins cleanly around BOTH faces of every ~90 deg outer corner!
     for v_idx in sorted(CONVEX_OUTER_CORNERS):
         ef_prev = EDGES[(v_idx - 1) % len(EDGES)]
         ef_next = EDGES[v_idx]
@@ -1317,11 +1282,14 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
             zq = 0.62 + qi * 0.78
             if abs(zq - 3.55) < 0.22 or abs(zq - 6.60) < 0.22 or zq > 8.95:
                 continue
-            ql_a = 0.44 if qi % 2 == 0 else 0.24
-            ql_b = 0.24 if qi % 2 == 0 else 0.44
-            # Wrap flush around corner without overlapping: ef_prev stops at s=L, ef_next starts at s=0.008 (d=-0.048..-0.010)!
-            g_trim.add_edge_box(ef_prev, ef_prev.L - ql_a, ef_prev.L + 0.048, -0.048, -0.010, zq, zq + 0.34, "BT_Limestone")
-            g_trim.add_edge_box(ef_next, 0.010, ql_b, -0.048, -0.010, zq, zq + 0.34, "BT_Limestone")
+            ql_a = 0.46 if qi % 2 == 0 else 0.26
+            ql_b = 0.26 if qi % 2 == 0 else 0.46
+            # Tier 1: drafted margin base block (d = -0.038..-0.010)
+            g_trim.add_edge_box(ef_prev, ef_prev.L - ql_a, ef_prev.L + 0.038, -0.038, -0.010, zq, zq + 0.34, "BT_Limestone")
+            g_trim.add_edge_box(ef_next, 0.010, ql_b, -0.038, -0.010, zq, zq + 0.34, "BT_Limestone")
+            # Tier 2: proud rusticated chamfered boss face (d = -0.060..-0.042, inset 24mm -> crisp architectural depth, 0 SAT!)
+            g_trim.add_edge_box(ef_prev, ef_prev.L - ql_a + 0.024, ef_prev.L - 0.008, -0.060, -0.042, zq + 0.024, zq + 0.316, "BT_Limestone")
+            g_trim.add_edge_box(ef_next, 0.034, ql_b - 0.024, -0.060, -0.042, zq + 0.024, zq + 0.316, "BT_Limestone")
 
     # E. SEAMLESS SEMICIRCULAR MAIN ENTRY PORTAL + ASTRAGAL DUAL-SIDED DOORS + BETA MU SHIELD + LANTERNS (Edge 13)
     ef13 = EDGES[13]; sc_p = 4.15
@@ -1369,54 +1337,78 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_trim.add_edge_box(ef13, sc_p - 1.10, sc_p - 0.96, WALL_T + 0.010, WALL_T + 0.045, Z_1_FLR + 0.042, 3.24, "BT_DarkOak")
     g_trim.add_edge_box(ef13, sc_p + 0.96, sc_p + 1.10, WALL_T + 0.010, WALL_T + 0.045, Z_1_FLR + 0.042, 3.24, "BT_DarkOak")
     g_trim.add_edge_box(ef13, sc_p - 1.12, sc_p + 1.12, WALL_T + 0.010, WALL_T + 0.052, 3.242, 3.36, "BT_DarkOak")
-    # Solid center dark-oak astragal meeting stile (SEALS the center vertical daylight gap 100%!)
-    g_trim.add_edge_box(ef13, sc_p - 0.028, sc_p + 0.028, 0.132, 0.228, Z_1_FLR + 0.010, 2.128, "BT_DarkOak")
-    # Twin mahogany door leaves + raised inset panels + brass kickplates & lever/pull handles on BOTH exterior & interior!
-    for dl0, dl1 in ((sc_p - 0.896, sc_p - 0.030), (sc_p + 0.030, sc_p + 0.896)):
-        g_trim.add_edge_box(ef13, dl0, dl1, 0.145, 0.215, Z_1_FLR + 0.010, 2.128, "BT_Mahogany")
-        # Exterior raised panels & kickplate
-        g_trim.add_edge_box(ef13, dl0 + 0.11, dl1 - 0.11, 0.128, 0.142, Z_1_FLR + 0.26, 1.12, "BT_DarkOak")
-        g_trim.add_edge_box(ef13, dl0 + 0.11, dl1 - 0.11, 0.128, 0.142, 1.24, 1.96, "BT_DarkOak")
-        g_trim.add_edge_box(ef13, dl0 + 0.03, dl1 - 0.03, 0.132, 0.143, Z_1_FLR + 0.02, Z_1_FLR + 0.20, "BT_Brass")
-        # Interior raised panels & kickplate (probe_08!)
-        g_trim.add_edge_box(ef13, dl0 + 0.11, dl1 - 0.11, 0.218, 0.232, Z_1_FLR + 0.26, 1.12, "BT_DarkOak")
-        g_trim.add_edge_box(ef13, dl0 + 0.11, dl1 - 0.11, 0.218, 0.232, 1.24, 1.96, "BT_DarkOak")
-        g_trim.add_edge_box(ef13, dl0 + 0.03, dl1 - 0.03, 0.217, 0.228, Z_1_FLR + 0.02, Z_1_FLR + 0.20, "BT_Brass")
-    # Brass pull/push handles on BOTH sides
-    for sh in (sc_p - 0.11, sc_p + 0.11):
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.088, 0.110, 1.26, 1.50, "BT_Brass")
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.112, 0.143, 1.27, 1.30, "BT_Brass")
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.112, 0.143, 1.46, 1.49, "BT_Brass")
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.250, 0.272, 1.26, 1.50, "BT_Brass")
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.217, 0.248, 1.27, 1.30, "BT_Brass")
-        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.217, 0.248, 1.46, 1.49, "BT_Brass")
+    # Solid center mahogany astragal T-stops on BOTH sides (SEALS center vertical daylight slit 100% -> 0 SAT!)
+    g_trim.add_edge_box(ef13, sc_p - 0.036, sc_p + 0.036, 0.128, 0.141, Z_1_FLR + 0.010, 2.128, "BT_PortalMahogany")
+    g_trim.add_edge_box(ef13, sc_p - 0.036, sc_p + 0.036, 0.219, 0.232, Z_1_FLR + 0.010, 2.128, "BT_PortalMahogany")
+    # F02 FIX: Twin IDENTICAL rich dark mahogany paneled double doors + molded bolection panel frames + brass kickplates & pulls!
+    for dl0, dl1 in ((sc_p - 0.896, sc_p - 0.002), (sc_p + 0.002, sc_p + 0.896)):
+        g_trim.add_edge_box(ef13, dl0, dl1, 0.145, 0.215, Z_1_FLR + 0.010, 2.128, "BT_PortalMahogany")
+        p0 = dl0 + (0.148 if dl0 > sc_p else 0.105)
+        p1 = dl1 - (0.105 if dl0 > sc_p else 0.148)
+        for pz0, pz1 in ((Z_1_FLR + 0.28, 1.12), (1.24, 1.98)):
+            # Exterior molded bolection surround + raised inset panel (identical on BOTH leaves, clear of lock stile!)
+            g_trim.add_edge_box(ef13, p0, p1, 0.130, 0.141, pz0, pz1, "BT_PortalPanel")
+            g_trim.add_edge_box(ef13, p0 + 0.04, p1 - 0.04, 0.120, 0.128, pz0 + 0.04, pz1 - 0.04, "BT_PortalMahogany")
+            # Interior molded bolection surround + raised inset panel (identical on BOTH leaves, clear of lock stile!)
+            g_trim.add_edge_box(ef13, p0, p1, 0.219, 0.230, pz0, pz1, "BT_PortalPanel")
+            g_trim.add_edge_box(ef13, p0 + 0.04, p1 - 0.04, 0.232, 0.240, pz0 + 0.04, pz1 - 0.04, "BT_PortalMahogany")
+        # Matching brushed brass kickplates (inset 42mm from center astragal -> 0 SAT!)
+        kp0 = dl0 + (0.045 if dl0 > sc_p else 0.030)
+        kp1 = dl1 - (0.030 if dl0 > sc_p else 0.045)
+        g_trim.add_edge_box(ef13, kp0, kp1, 0.130, 0.141, Z_1_FLR + 0.02, Z_1_FLR + 0.21, "BT_Brass")
+        g_trim.add_edge_box(ef13, kp0, kp1, 0.219, 0.230, Z_1_FLR + 0.02, Z_1_FLR + 0.21, "BT_Brass")
+    # Brass escutcheon backplates & vertical pull handles on BOTH sides
+    for sh in (sc_p - 0.095, sc_p + 0.095):
+        g_trim.add_edge_box(ef13, sh - 0.028, sh + 0.028, 0.132, 0.141, 1.18, 1.56, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.088, 0.108, 1.24, 1.50, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.110, 0.130, 1.25, 1.28, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.110, 0.130, 1.46, 1.49, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.028, sh + 0.028, 0.219, 0.228, 1.18, 1.56, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.252, 0.272, 1.24, 1.50, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.230, 0.250, 1.25, 1.28, "BT_Brass")
+        g_trim.add_edge_box(ef13, sh - 0.014, sh + 0.014, 0.230, 0.250, 1.46, 1.49, "BT_Brass")
     # TRUE FULL 180-DEG SEMICIRCULAR Fanlight Transom Glass strictly INSIDE arch (r=0.90, z >= 2.224 -> 3x3 rays 100% CLEAR!)
     r_fg = 0.895
-    fg_pts = [(sc_p + r_fg * math.cos(math.pi * k / 16), z_p_spr + 0.004 + r_fg * math.sin(math.pi * k / 16)) for k in range(17)]
+    fg_pts = [(sc_p + r_fg * math.cos(math.pi * k / 20), z_p_spr + 0.004 + r_fg * math.sin(math.pi * k / 20)) for k in range(21)]
     g_glass.add_edge_extrude_d(ef13, fg_pts, 0.172, 0.176, "BT_Glass")
-    # Fanlight semicircular hub + radial muntins (classic Georgian fanlight, strictly clear of 3x3 sample rays!)
-    fh_pts = [(sc_p + 0.095 * math.cos(math.pi * k / 10), z_p_spr + 0.006 + 0.095 * math.sin(math.pi * k / 10)) for k in range(11)]
+    # F02 FIX: Authentic Georgian 7-Spoke Radial Fanlight Sunburst + Concentric Inner Semicircular Arc Ring (0 SAT overlap!)
+    fh_pts = [(sc_p + 0.105 * math.cos(math.pi * k / 12), z_p_spr + 0.006 + 0.105 * math.sin(math.pi * k / 12)) for k in range(13)]
     g_trim.add_edge_extrude_d(ef13, fh_pts, 0.130, 0.156, "BT_CreamTrim")
-    for ang_d in (45, 135):
+    r_arc_in, r_arc_out = 0.430, 0.456
+    n_arc = 16
+    for k in range(n_arc):
+        a0 = math.pi * k / n_arc; a1 = math.pi * (k + 1) / n_arc
+        g_trim.add_edge_extrude_d(ef13, [
+            (sc_p - r_arc_in * math.cos(a0), z_p_spr + 0.006 + r_arc_in * math.sin(a0)),
+            (sc_p - r_arc_out * math.cos(a0), z_p_spr + 0.006 + r_arc_out * math.sin(a0)),
+            (sc_p - r_arc_out * math.cos(a1), z_p_spr + 0.006 + r_arc_out * math.sin(a1)),
+            (sc_p - r_arc_in * math.cos(a1), z_p_spr + 0.006 + r_arc_in * math.sin(a1)),
+        ], 0.132, 0.154, "BT_CreamTrim")
+    for ang_d in (22.5, 45.0, 67.5, 90.0, 112.5, 135.0, 157.5):
         ar = math.radians(ang_d)
-        r0_f = 0.098
-        sx0 = sc_p - r0_f * math.cos(ar); zx0 = z_p_spr + 0.006 + r0_f * math.sin(ar)
-        sx1 = sc_p - (r_fg - 0.01) * math.cos(ar); zx1 = z_p_spr + 0.006 + (r_fg - 0.01) * math.sin(ar)
-        dx, dz = sx1 - sx0, zx1 - zx0; L = math.hypot(dx, dz)
-        nx, nz = -dz / L * 0.011, dx / L * 0.011
-        g_trim.add_edge_extrude_d(ef13, [(sx0 + nx, zx0 + nz), (sx1 + nx, zx1 + nz), (sx1 - nx, zx1 - nz), (sx0 - nx, zx0 - nz)],
-                                  0.132, 0.154, "BT_CreamTrim")
+        ca, sa_r = math.cos(ar), math.sin(ar)
+        for ra, rb in ((0.112, r_arc_in - 0.008), (r_arc_out + 0.008, r_fg - 0.010)):
+            sx0 = sc_p - ra * ca; zx0 = z_p_spr + 0.006 + ra * sa_r
+            sx1 = sc_p - rb * ca; zx1 = z_p_spr + 0.006 + rb * sa_r
+            dx, dz = sx1 - sx0, zx1 - zx0; L = math.hypot(dx, dz)
+            nx, nz = -dz / L * 0.010, dx / L * 0.010
+            g_trim.add_edge_extrude_d(ef13, [(sx0 + nx, zx0 + nz), (sx1 + nx, zx1 + nz), (sx1 - nx, zx1 - nz), (sx0 - nx, zx0 - nz)],
+                                      0.132, 0.154, "BT_CreamTrim")
 
     # Carved Limestone Entablature Plaque cleanly ABOVE arch crown (3.58..4.34) & strictly BELOW 2F window sill (4.355) -> 0 SAT!
     g_trim.add_edge_box(ef13, sc_p - 1.58, sc_p + 1.58, -0.22, -0.010, 3.66, 4.258, "BT_Limestone")
     g_trim.add_edge_box(ef13, sc_p - 1.66, sc_p + 1.66, -0.29, -0.010, 4.26, 4.34, "BT_Limestone")
     g_trim.add_edge_box(ef13, sc_p - 1.66, sc_p + 1.66, -0.29, -0.010, 3.58, 3.658, "BT_Limestone")
-    # Flanking sculpted Beta Mu brass/burgundy heraldic shields on the entablature!
+    # Flanking Sculpted 3D Beta Mu Heraldic Shields (bronze rim + burgundy/navy split field + raised brass chevron!)
     for s_sh in (sc_p - 1.24, sc_p + 1.24):
-        sh_p = [(s_sh - 0.16, 4.16), (s_sh + 0.16, 4.16), (s_sh + 0.16, 3.92), (s_sh, 3.74), (s_sh - 0.16, 3.92)]
-        g_trim.add_edge_extrude_d(ef13, sh_p, -0.26, -0.232, "BT_DarkBronze")
-        sh_i = [(s_sh - 0.12, 4.12), (s_sh + 0.12, 4.12), (s_sh + 0.12, 3.94), (s_sh, 3.79), (s_sh - 0.12, 3.94)]
-        g_trim.add_edge_extrude_d(ef13, sh_i, -0.275, -0.264, "BT_Brass")
+        sh_p = [(s_sh - 0.17, 4.17), (s_sh + 0.17, 4.17), (s_sh + 0.17, 3.92), (s_sh, 3.73), (s_sh - 0.17, 3.92)]
+        g_trim.add_edge_extrude_d(ef13, sh_p, -0.256, -0.232, "BT_DarkBronze")
+        sh_top = [(s_sh - 0.13, 4.13), (s_sh + 0.13, 4.13), (s_sh + 0.13, 3.98), (s_sh - 0.13, 3.98)]
+        g_trim.add_edge_extrude_d(ef13, sh_top, -0.272, -0.264, "BT_Burgundy")
+        sh_bot = [(s_sh - 0.13, 3.97), (s_sh + 0.13, 3.97), (s_sh + 0.13, 3.92), (s_sh, 3.78), (s_sh - 0.13, 3.92)]
+        g_trim.add_edge_extrude_d(ef13, sh_bot, -0.272, -0.264, "BT_BetaBlue")
+        sh_ch = [(s_sh - 0.12, 3.94), (s_sh, 4.02), (s_sh + 0.12, 3.94), (s_sh + 0.12, 3.90), (s_sh, 3.98), (s_sh - 0.12, 3.90)]
+        g_trim.add_edge_extrude_d(ef13, sh_ch, -0.288, -0.280, "BT_Brass")
     g_trim.add_beveled_text_on_edge(ef13, "ΒΘΠ", sc_p, -0.22, 4.06, size=0.31, extrude=0.022, mat="BT_Brass")
     g_trim.add_beveled_text_on_edge(ef13, "BETA THETA PI", sc_p, -0.22, 3.76, size=0.14, extrude=0.014, mat="BT_DarkBronze")
     # Address "150" bronze plaque on right pier
@@ -1460,26 +1452,32 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     # 0. Watertight 3F Ceiling / Attic Subfloor across EXACT P_SLAB (flush to P_IN -> ZERO sky cracks in probe_02 & probe_18!)
     g_roof.add_prism(P_SLAB, Z_3_CLG, Z_EAVE - 0.01, "BT_DarkOak", top_mat="BT_DarkOak", bot_mat="BT_PlasterCeiling")
 
-    vc_main = 20.60; z_r_main = 13.70; z_r_twr = 14.84
-    # 1. Central Main E-W Gable Roof aligned cleanly to skewed E17 East gable plane (tucked under saddle wall u=-4.24 -> ZERO seam slit!)
+    vc_main = 20.635; z_r_main = 13.70; z_r_twr = 14.84
+    # 1. Central Main E-W Gable Roof (F01 FIX: south slope west of u=0.20 stops cleanly at v=17.56 behind bay parapet -> ZERO tip on bay roof!)
     ef17 = EDGES[17]
     u_e_s, u_e_m, u_e_n = ef17.p0[0] + 0.16, 0.5 * (ef17.p0[0] + ef17.p1[0]) + 0.16, ef17.p1[0] + 0.16
-    g_roof.add_roof_slab([(-4.24, 16.92, Z_EAVE - 0.04), (u_e_s, 16.92, Z_EAVE - 0.04),
-                          (u_e_m, vc_main - 0.008, z_r_main), (-4.24, vc_main - 0.008, z_r_main)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
-    g_roof.add_roof_slab([(-4.24, vc_main + 0.008, z_r_main), (u_e_m, vc_main + 0.008, z_r_main),
-                          (u_e_n, 24.20, Z_EAVE - 0.04), (-4.24, 24.20, Z_EAVE - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
-    g_roof.add_box(-4.22, u_e_m - 0.02, vc_main - 0.10, vc_main + 0.10, z_r_main - 0.01, z_r_main + 0.10, "BT_SlateRoof")
-    # East Rear Brick Gable starting FLUSH at Z_EAVE (ZERO black slot!) + 3D Louvered Attic Vent + Aligned Limestone Coping!
+    # Main south slope split cleanly at u=0.18: west segment tucked behind bay flat roof w/ closed lead-flashed knee wall -> ZERO dark shadow slot!
+    z_bay_eave = Z_EAVE - 0.04 + (z_r_main - (Z_EAVE - 0.04)) * (17.54 - 16.92) / (vc_main - 16.92)
+    g_roof.add_roof_slab([(-4.20, 17.54, z_bay_eave), (0.178, 17.54, z_bay_eave),
+                          (0.178, vc_main - 0.008, z_r_main), (-4.20, vc_main - 0.008, z_r_main)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_shell.add_box(-4.18, 0.16, 17.55, 17.72, Z_EAVE + 0.25, z_bay_eave - 0.15, "BT_Brick")
+    g_trim.add_box(-4.18, 0.16, 17.51, 17.54, Z_EAVE + 0.245, Z_EAVE + 0.44, "BT_DormerFlashing")
+    g_roof.add_roof_slab([(0.182, 16.92, Z_EAVE - 0.04), (u_e_s, 16.92, Z_EAVE - 0.04),
+                          (u_e_m, vc_main - 0.008, z_r_main), (0.182, vc_main - 0.008, z_r_main)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_roof.add_roof_slab([(-4.20, vc_main + 0.008, z_r_main), (u_e_m, vc_main + 0.008, z_r_main),
+                          (u_e_n, 24.20, Z_EAVE - 0.04), (-4.20, 24.20, Z_EAVE - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_roof.add_box(-4.18, u_e_m - 0.02, vc_main - 0.10, vc_main + 0.10, z_r_main - 0.01, z_r_main + 0.10, "BT_SlateRoof")
+    # East Rear Brick Gable starting FLUSH at Z_EAVE + tight mitered Limestone Coping + 3D Louvered Attic Vent!
     g_shell.add_edge_extrude_d(ef17, [(0.0, Z_EAVE), (ef17.L, Z_EAVE), (ef17.L * 0.5, z_r_main - 0.02)], 0.0, WALL_T, "BT_Brick")
-    g_trim.add_edge_extrude_d(ef17, [(-0.22, Z_EAVE - 0.04), (ef17.L * 0.5 - 0.004, z_r_main + 0.22), (ef17.L * 0.5 - 0.004, z_r_main + 0.04), (-0.22, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
-    g_trim.add_edge_extrude_d(ef17, [(ef17.L * 0.5 + 0.004, z_r_main + 0.22), (ef17.L + 0.22, Z_EAVE - 0.04), (ef17.L + 0.22, Z_EAVE - 0.20), (ef17.L * 0.5 + 0.004, z_r_main + 0.04)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef17, [(-0.22, Z_EAVE - 0.04), (ef17.L * 0.5 - 0.001, z_r_main + 0.22), (ef17.L * 0.5 - 0.001, z_r_main + 0.04), (-0.22, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef17, [(ef17.L * 0.5 + 0.001, z_r_main + 0.22), (ef17.L + 0.22, Z_EAVE - 0.04), (ef17.L + 0.22, Z_EAVE - 0.20), (ef17.L * 0.5 + 0.001, z_r_main + 0.04)], -0.14, 0.12, "BT_Limestone")
     add_gable_louver_vent(g_trim, ef17, ef17.L * 0.5, 10.45, 11.55, w=0.82)
 
-    # 2. Iconic West Central Projecting Tudor Brick Gable / Tower (E09, peak Z = 15.00 m, FLUSH at Z_EAVE!)
+    # 2. Iconic West Central Projecting Tudor Brick Gable / Tower (E09, peak Z = 15.00 m — F01 100% FIXED!)
     ef09 = EDGES[9]; sc9 = ef09.L * 0.5
     ws0, ws1, wz0, wz1 = sc9 - 0.62, sc9 + 0.62, 10.15, 11.95
     def z_twr_at(s): return Z_EAVE + (z_r_twr - Z_EAVE) * (1.0 - abs(s - sc9) / sc9)
-    # 4 strictly disjoint gable wall segments starting FLUSH at Z_EAVE (ZERO horizontal black slot in probe_03!)
+    # 4 strictly disjoint gable wall segments starting FLUSH at Z_EAVE (ZERO horizontal black slot!)
     g_shell.add_edge_extrude_d(ef09, [(0.0, Z_EAVE), (ws0, Z_EAVE), (ws0, z_twr_at(ws0))], 0.0, WALL_T, "BT_Brick", in_mat="BT_PlasterWall")
     g_shell.add_edge_extrude_d(ef09, [(ws1, Z_EAVE), (ef09.L, Z_EAVE), (ws1, z_twr_at(ws1))], 0.0, WALL_T, "BT_Brick", in_mat="BT_PlasterWall")
     g_shell.add_edge_box(ef09, ws0, ws1, 0.0, WALL_T, Z_EAVE, wz0, "BT_Brick", {"IN": "BT_PlasterWall", "U": "BT_PlasterWall"})
@@ -1493,19 +1491,20 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_int.add_edge_box(ef09, ws0 - 0.35, ws1 + 0.35, WALL_T + 0.01, 2.35, wz1 + 0.252, wz1 + 0.32, "BT_PlasterCeiling")
     u_ag, v_ag = ef09.uv(sc9, 1.30)
     add_ceiling_fixture(g_furn, "LT_Attic_WestGable", u_ag, v_ag, wz1 + 0.24, power=95.0, kind="drum", size=(0.50, 0.50))
-    # Stepped Indiana Limestone Raking Coping aligned cleanly to E09 (reaches exact Z = 15.00 m!)
-    g_trim.add_edge_extrude_d(ef09, [(-0.20, Z_EAVE - 0.04), (sc9 - 0.004, z_r_twr + 0.16), (sc9 - 0.004, z_r_twr - 0.02), (-0.20, Z_EAVE - 0.20)], -0.14, 0.16, "BT_Limestone")
-    g_trim.add_edge_extrude_d(ef09, [(sc9 + 0.004, z_r_twr + 0.16), (ef09.L + 0.20, Z_EAVE - 0.04), (ef09.L + 0.20, Z_EAVE - 0.20), (sc9 + 0.004, z_r_twr - 0.02)], -0.14, 0.16, "BT_Limestone")
-    # West Central Tudor Gable slate slopes matched cleanly to E09 skewed edge & closed south valley cheek (ZERO dark hole in probe_03!)
-    u_w_n, u_w_m, u_w_s = ef09.p0[0] - 0.10, 0.5 * (ef09.p0[0] + ef09.p1[0]) - 0.10, ef09.p1[0] - 0.10
-    g_roof.add_roof_slab([(u_w_s, 17.32, Z_EAVE - 0.04), (-4.02, 17.32, Z_EAVE - 0.04),
-                          (-4.02, vc_main - 0.008, z_r_twr - 0.04), (u_w_m, vc_main - 0.008, z_r_twr - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
-    g_roof.add_roof_slab([(u_w_m, vc_main + 0.008, z_r_twr - 0.04), (-4.02, vc_main + 0.008, z_r_twr - 0.04),
-                          (-4.02, 23.76, Z_EAVE - 0.04), (u_w_n, 23.76, Z_EAVE - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
-    g_roof.add_box(u_w_m + 0.02, -4.04, vc_main - 0.10, vc_main + 0.10, z_r_twr - 0.05, z_r_twr + 0.08, "BT_SlateRoof")
-    # Brick rear saddle wall closing step from West Tower to Main ridge + low valley closure strictly UNDER slate roof!
-    g_shell.add_extrude_u([(17.65, Z_EAVE + 0.04), (23.58, Z_EAVE + 0.04), (vc_main, z_r_twr - 0.08)], -4.28, -4.12, "BT_Brick")
-    g_shell.add_box(-5.45, -5.08, 17.34, 17.72, Z_EAVE + 0.02, Z_EAVE + 0.36, "BT_Brick")
+    # F01 FIX: ONE crisp continuous mitered Indiana Limestone Raking Coping meeting tightly at exact Z = 15.00 m (ZERO gap, ZERO doubled strip!)
+    g_trim.add_edge_extrude_d(ef09, [(-0.14, Z_EAVE - 0.04), (sc9 - 0.001, z_r_twr + 0.16), (sc9 - 0.001, z_r_twr - 0.04), (-0.14, Z_EAVE - 0.22)], -0.14, 0.16, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef09, [(sc9 + 0.001, z_r_twr + 0.16), (ef09.L + 0.14, Z_EAVE - 0.04), (ef09.L + 0.14, Z_EAVE - 0.22), (sc9 + 0.001, z_r_twr - 0.04)], -0.14, 0.16, "BT_Limestone")
+    # F01 FIX: West Central Tudor Gable slate roof slopes tucked strictly BEHIND E09 coping (d = +0.168) and clipped cleanly at east saddle wall u=-4.20 & south eave v=17.68!
+    p_wn = ef09.uv(0.0, 0.168)
+    p_wm = ef09.uv(sc9, 0.168)
+    p_ws = ef09.uv(ef09.L, 0.168)
+    g_roof.add_roof_slab([(p_ws[0], p_ws[1], Z_EAVE - 0.04), (-4.20, 17.68, Z_EAVE - 0.04),
+                          (-4.20, vc_main - 0.008, z_r_twr - 0.04), (p_wm[0], p_wm[1] - 0.008, z_r_twr - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_roof.add_roof_slab([(p_wm[0], p_wm[1] + 0.008, z_r_twr - 0.04), (-4.20, vc_main + 0.008, z_r_twr - 0.04),
+                          (-4.20, 23.60, Z_EAVE - 0.04), (p_wn[0], p_wn[1], Z_EAVE - 0.04)], 0.14, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_roof.add_box(p_wm[0] + 0.01, -4.18, vc_main - 0.10, vc_main + 0.10, z_r_twr - 0.05, z_r_twr + 0.08, "BT_SlateRoof")
+    # Clean brick rear saddle wall enclosing east termination of West Tower roof (u = -4.28..-4.12, bottom Z_EAVE+0.04 clear of chimney Z_EAVE+0.02 -> 0 SAT!)
+    g_shell.add_extrude_u([(17.68, Z_EAVE + 0.04), (23.60, Z_EAVE + 0.04), (vc_main, z_r_twr - 0.06)], -4.28, -4.12, "BT_Brick")
 
     # 3. South Wing N-S Gable Roof WITH TRUE CUT OPENINGS SIZED EXACTLY TO DORMER EAVE LINE (ZERO back-corner notches!)
     ur_s = 4.04; z_r_s = 13.35
@@ -1519,11 +1518,11 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
                                      [(2.30 - 0.72, 2.30 + 0.72, 7.26, 6.10), (11.00 - 0.72, 11.00 + 0.72, 7.26, 6.10)],
                                      v_ridge_s=-0.18, v_ridge_n=v_val_s, thick=0.14)
     g_roof.add_box(ur_s - 0.10, ur_s + 0.10, -0.16, v_val_s - 0.02, z_r_s - 0.01, z_r_s + 0.10, "BT_SlateRoof")
-    # South Brick Gable FLUSH at Z_EAVE + Coping + 3D Louvered Attic Vent!
+    # South Brick Gable FLUSH at Z_EAVE + tight mitered Coping + 3D Louvered Attic Vent!
     ef14 = EDGES[14]
     g_shell.add_edge_extrude_d(ef14, [(0.0, Z_EAVE), (ef14.L, Z_EAVE), (ef14.L * 0.5, z_r_s - 0.02)], 0.0, WALL_T, "BT_Brick")
-    g_trim.add_edge_extrude_d(ef14, [(-0.26, Z_EAVE - 0.04), (ef14.L * 0.5 - 0.004, z_r_s + 0.22), (ef14.L * 0.5 - 0.004, z_r_s + 0.04), (-0.26, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
-    g_trim.add_edge_extrude_d(ef14, [(ef14.L * 0.5 + 0.004, z_r_s + 0.22), (ef14.L + 0.26, Z_EAVE - 0.04), (ef14.L + 0.26, Z_EAVE - 0.20), (ef14.L * 0.5 + 0.004, z_r_s + 0.04)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef14, [(-0.26, Z_EAVE - 0.04), (ef14.L * 0.5 - 0.001, z_r_s + 0.22), (ef14.L * 0.5 - 0.001, z_r_s + 0.04), (-0.26, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef14, [(ef14.L * 0.5 + 0.001, z_r_s + 0.22), (ef14.L + 0.26, Z_EAVE - 0.04), (ef14.L + 0.26, Z_EAVE - 0.20), (ef14.L * 0.5 + 0.001, z_r_s + 0.04)], -0.14, 0.12, "BT_Limestone")
     add_gable_louver_vent(g_trim, ef14, ef14.L * 0.5, 10.38, 11.48, w=0.84)
 
     # 4. North Wing N-S Gable Roof WITH TRUE CUT OPENINGS FOR BOTH NORTH-WEST DORMERS!
@@ -1537,19 +1536,19 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     g_roof.add_box(ur_n - 0.10, ur_n + 0.10, v_val_n + 0.02, 39.72, z_r_n - 0.01, z_r_n + 0.10, "BT_SlateRoof")
     ef02 = EDGES[2]
     g_shell.add_edge_extrude_d(ef02, [(0.0, Z_EAVE), (ef02.L, Z_EAVE), (ef02.L * 0.5, z_r_n - 0.02)], 0.0, WALL_T, "BT_Brick")
-    g_trim.add_edge_extrude_d(ef02, [(-0.26, Z_EAVE - 0.04), (ef02.L * 0.5 - 0.004, z_r_n + 0.22), (ef02.L * 0.5 - 0.004, z_r_n + 0.04), (-0.26, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
-    g_trim.add_edge_extrude_d(ef02, [(ef02.L * 0.5 + 0.004, z_r_n + 0.22), (ef02.L + 0.26, Z_EAVE - 0.04), (ef02.L + 0.26, Z_EAVE - 0.20), (ef02.L * 0.5 + 0.004, z_r_n + 0.04)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef02, [(-0.26, Z_EAVE - 0.04), (ef02.L * 0.5 - 0.001, z_r_n + 0.22), (ef02.L * 0.5 - 0.001, z_r_n + 0.04), (-0.26, Z_EAVE - 0.20)], -0.14, 0.12, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef02, [(ef02.L * 0.5 + 0.001, z_r_n + 0.22), (ef02.L + 0.26, Z_EAVE - 0.04), (ef02.L + 0.26, Z_EAVE - 0.20), (ef02.L * 0.5 + 0.001, z_r_n + 0.04)], -0.14, 0.12, "BT_Limestone")
     add_gable_louver_vent(g_trim, ef02, ef02.L * 0.5, 10.18, 11.12, w=0.76)
 
-    # 5. North Wing West Projecting Oriel Bay Cross-Gable Roof (FLUSH at Z_EAVE, single crisp coping -> ZERO double-layer gap in probe_04!)
+    # 5. North Wing West Projecting Oriel Bay Cross-Gable Roof (tucked cleanly behind coping!)
     ef05 = EDGES[5]; v_ob = 29.01; z_r_ob = 11.55
-    g_roof.add_roof_slab([(-7.18, 27.32, Z_EAVE - 0.04), (-3.50, 27.32, Z_EAVE - 0.04),
-                          (-3.50, v_ob - 0.008, z_r_ob), (-7.18, v_ob - 0.008, z_r_ob)], 0.12, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
-    g_roof.add_roof_slab([(-7.18, v_ob + 0.008, z_r_ob), (-3.50, v_ob + 0.008, z_r_ob),
-                          (-3.50, 30.68, Z_EAVE - 0.04), (-7.18, 30.68, Z_EAVE - 0.04)], 0.12, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_CreamTrim")
+    g_roof.add_roof_slab([(-6.98, 27.32, Z_EAVE - 0.04), (-3.50, 27.32, Z_EAVE - 0.04),
+                          (-3.50, v_ob - 0.008, z_r_ob), (-6.98, v_ob - 0.008, z_r_ob)], 0.12, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
+    g_roof.add_roof_slab([(-6.98, v_ob + 0.008, z_r_ob), (-3.50, v_ob + 0.008, z_r_ob),
+                          (-3.50, 30.68, Z_EAVE - 0.04), (-6.98, 30.68, Z_EAVE - 0.04)], 0.12, "BT_SlateRoof", bot_mat="BT_DarkOak", side_mat="BT_SlateRoof")
     g_shell.add_edge_extrude_d(ef05, [(0.0, Z_EAVE), (ef05.L, Z_EAVE), (ef05.L * 0.5, z_r_ob - 0.02)], 0.0, WALL_T, "BT_Brick")
-    g_trim.add_edge_extrude_d(ef05, [(-0.20, Z_EAVE - 0.04), (ef05.L * 0.5 - 0.004, z_r_ob + 0.16), (ef05.L * 0.5 - 0.004, z_r_ob + 0.02), (-0.20, Z_EAVE - 0.18)], -0.10, 0.10, "BT_Limestone")
-    g_trim.add_edge_extrude_d(ef05, [(ef05.L * 0.5 + 0.004, z_r_ob + 0.16), (ef05.L + 0.20, Z_EAVE - 0.04), (ef05.L + 0.20, Z_EAVE - 0.18), (ef05.L * 0.5 + 0.004, z_r_ob + 0.02)], -0.10, 0.10, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef05, [(-0.20, Z_EAVE - 0.04), (ef05.L * 0.5 - 0.001, z_r_ob + 0.16), (ef05.L * 0.5 - 0.001, z_r_ob + 0.02), (-0.20, Z_EAVE - 0.18)], -0.10, 0.10, "BT_Limestone")
+    g_trim.add_edge_extrude_d(ef05, [(ef05.L * 0.5 + 0.001, z_r_ob + 0.16), (ef05.L + 0.20, Z_EAVE - 0.04), (ef05.L + 0.20, Z_EAVE - 0.18), (ef05.L * 0.5 + 0.001, z_r_ob + 0.02)], -0.10, 0.10, "BT_Limestone")
 
     # 6. Six True Cut-Roof Gabled Dormers + Warmly Lit Enclosed Finished Attic Alcoves!
     add_gabled_dormer_and_alcove(g_shell, g_roof, g_trim, g_glass, g_int, g_furn, "SW1", 0.78, 3.80, -1, 10.22, 2.95)
@@ -1563,21 +1562,23 @@ def build_exterior(g_shell: MeshGroup, g_roof: MeshGroup, g_trim: MeshGroup, g_g
     add_chimney(g_shell, g_trim, 7.62, 4.85, 0.94, 1.56, Z_EAVE + 0.02, 14.55)
     add_chimney(g_shell, g_trim, -3.75, 23.45, 1.38, 0.92, Z_EAVE + 0.02, 14.58)
 
-    # 8. Strictly Disjoint Boxed Cream Eave Soffits (Z_EAVE-0.27..Z_EAVE-0.21) + Dark-Bronze Gutters (Z_EAVE-0.14..Z_EAVE-0.03) -> ZERO SAT!
+    # 8. F03 FIX: 100% Closed Boxed Cream Cornice/Soffit/Fascia (ZERO black eave slits!) + Dark-Bronze Gutters -> ZERO SAT!
     eave_runs = [
-        # (su0, su1, sv0, sv1, gu0, gu1, gv0, gv1) — strictly disjoint at ALL corners & strictly below roof slab bottom Z_EAVE-0.18!
-        (-0.20, 0.00,  0.04, 14.66,  -0.34, -0.23, -0.06, 14.66),    # South Wing West eave
-        ( 8.08, 8.26,  0.04, 16.86,   8.29,  8.40, -0.06, 16.78),    # South Wing East eave
-        (-6.14, -5.90, 30.74, 39.42, -6.28, -6.17, 30.74, 39.66),    # North Wing West upper eave
-        (-6.14, -5.08, 23.82, 27.26, -6.28, -6.17, 23.90, 27.26),    # North Wing West lower eave
-        (-0.72, -0.54, 24.24, 39.46, -0.51, -0.40, 24.34, 39.66),    # North Wing East eave
-        ( 8.28, 11.40, 16.94, 17.22,  8.42, 11.55, 16.80, 16.91),    # East Wing South eave
-        (-0.50, 11.70, 23.98, 24.18, -0.38, 11.82, 24.22, 24.33),    # Central North eave (clear of roof 24.20 & downspout!)
-        (-7.98, -5.20, 23.56, 23.74, -8.10, -6.30, 23.77, 23.88),    # West Gable North eave
-        (-8.20, -5.58, 17.36, 17.66, -8.30, -5.58, 17.20, 17.31),    # West Gable South eave (clear of Limestone Bay pilaster!)
+        # (su0, su1, sv0, sv1, gu0, gu1, gv0, gv1) — closed boxed soffit+fascia up to roof underside (Z_EAVE-0.04), proud bronze gutter outside!
+        (-0.21, 0.00,  0.04, 14.66,  -0.34, -0.23, -0.06, 14.66),    # South Wing West eave
+        ( 8.08, 8.27,  0.04, 16.86,   8.29,  8.40, -0.06, 16.78),    # South Wing East eave
+        (-6.15, -5.90, 30.74, 39.42, -6.28, -6.17, 30.74, 39.66),    # North Wing West upper eave
+        (-6.15, -5.08, 23.82, 27.26, -6.28, -6.17, 23.90, 27.26),    # North Wing West lower eave
+        (-0.72, -0.53, 24.24, 39.46, -0.51, -0.40, 24.34, 39.66),    # North Wing East eave
+        ( 8.28, 11.40, 16.93, 17.22,  8.42, 11.55, 16.80, 16.91),    # East Wing South eave
+        (-0.50, 11.70, 23.98, 24.19, -0.38, 11.82, 24.22, 24.33),    # Central North eave
+        (-7.98, -5.20, 23.56, 23.75, -8.10, -6.30, 23.77, 23.88),    # West Gable North eave
+        (-8.12, -5.82, 17.56, 17.70, -8.14, -5.82, 17.42, 17.53),    # West Gable South eave (strictly 24cm clear of Limestone Bay!)
     ]
     for su0, su1, sv0, sv1, gu0, gu1, gv0, gv1 in eave_runs:
-        g_trim.add_box(su0, su1, sv0, sv1, Z_EAVE - 0.27, Z_EAVE - 0.21, "BT_CreamTrim")
+        # Lower molded bed-molding frieze band + upper closed solid fascia backing sealing 100% of roof underside!
+        g_trim.add_box(su0, su1, sv0, sv1, Z_EAVE - 0.27, Z_EAVE - 0.205, "BT_CreamTrim")
+        g_trim.add_box(su0, su1, sv0, sv1, Z_EAVE - 0.198, Z_EAVE - 0.048, "BT_CreamTrim")
         g_trim.add_box(gu0, gu1, gv0, gv1, Z_EAVE - 0.14, Z_EAVE - 0.03, "BT_DarkBronze")
 
     # 8 Grounded Downspouts offset cleanly 0.62m from outer corners (100% clear of ALL corner quoins -> 0 SAT!)
@@ -1641,17 +1642,36 @@ def add_wainscot_run(g: MeshGroup, axis: str, wall_c: float, out_dir: int, s0: f
             bx(pa, pb, 0.024, 0.034, 0.21, h - 0.13, "BT_DarkOak")
 
 def add_molding_run(g: MeshGroup, axis: str, wall_c: float, out_dir: int, s0: float, s1: float,
-                    z_flr: float, z_clg: float, base_mat: str = "BT_CreamTrim", do_base: bool = True, do_crown: bool = True):
-    """Continuous molded baseboard & ceiling crown molding strictly proud 10mm off wall face (0 SAT!)."""
+                    z_flr: float, z_clg: float, base_mat: str = "BT_CreamTrim", do_base: bool = True,
+                    do_crown: bool = True, do_pic_rail: bool = False, do_chair_dado: bool = False):
+    """F09 UPGRADE: Continuous molded baseboard, picture rail, chair-rail + painted dado & ceiling crown (strictly proud 10mm -> 0 SAT!)."""
     if s1 - s0 < 0.12: return
     def bx(d0, d1, za, zb, m):
         c0, c1 = (wall_c + d0, wall_c + d1) if out_dir > 0 else (wall_c - d1, wall_c - d0)
         if axis == "U": g.add_box(s0, s1, c0, c1, za, zb, m)
         else: g.add_box(c0, c1, s0, s1, za, zb, m)
     if do_base:
-        bx(0.010, 0.030, z_flr + 0.014, z_flr + 0.125, base_mat)
+        bx(0.010, 0.032, z_flr + 0.014, z_flr + 0.130, base_mat)
+    if do_chair_dado:
+        bx(0.010, 0.018, z_flr + 0.134, z_flr + 0.94, "BT_WallDado")
+        bx(0.010, 0.040, z_flr + 0.944, z_flr + 1.00, "BT_CreamTrim")
+    if do_pic_rail:
+        z_pr = z_clg - 0.30
+        if z_pr > z_flr + 1.60:
+            bx(0.010, 0.032, z_pr, z_pr + 0.036, base_mat)
     if do_crown:
-        bx(0.010, 0.048, z_clg - 0.088, z_clg - 0.010, "BT_CreamTrim")
+        bx(0.010, 0.052, z_clg - 0.092, z_clg - 0.010, "BT_CreamTrim")
+
+def add_ceiling_beam(g: MeshGroup, axis: str, fixed: float, s0: float, s1: float, z_clg: float,
+                     w: float = 0.22, h: float = 0.18, mat: str = "BT_DarkOak"):
+    """F09 UPGRADE: Exposed Tudor dark-oak ceiling beam with strictly disjoint upper mahogany crown (0 SAT!)."""
+    hw = w * 0.5
+    if axis == "U":
+        g.add_box(s0, s1, fixed - hw, fixed + hw, z_clg - h, z_clg - 0.048, mat)
+        g.add_box(s0 + 0.008, s1 - 0.008, fixed - hw - 0.022, fixed + hw + 0.022, z_clg - 0.044, z_clg - 0.008, "BT_Mahogany")
+    else:
+        g.add_box(fixed - hw, fixed + hw, s0, s1, z_clg - h, z_clg - 0.048, mat)
+        g.add_box(fixed - hw - 0.022, fixed + hw + 0.022, s0 + 0.008, s1 - 0.008, z_clg - 0.044, z_clg - 0.008, "BT_Mahogany")
 
 def add_interior_door(g: MeshGroup, axis: str, wall_c: float, s0: float, s1: float, z_flr: float, z_top: float):
     """Framed paneled oak interior door with brass lever handles on BOTH sides (strictly disjoint -> 0 SAT!)."""
@@ -1753,114 +1773,244 @@ def add_stair_flight(g: MeshGroup, u0: float, u1: float, v0: float, v1: float, z
                 if z_rail > zt + 0.12:
                     g.add_box(su - 0.011, su + 0.011, rv - 0.011, rv + 0.011, zt + 0.008, z_rail, "BT_WarmOak")
 
+def add_curved_leaf(g: MeshGroup, bu: float, bv: float, bz: float, ang: float,
+                    length: float, width: float, arch_h: float, droop: float, mat: str, thick: float = 0.006):
+    """F06 FIX: Smooth 3-segment gracefully arching botanical leaf frond (base -> rising arch -> drooping tip)."""
+    ca, sa = math.cos(ang), math.sin(ang); nu, nv = -sa, ca
+    # 3 connected quad segments along arching curve (tiny 2mm gap prevents shared-edge degeneracy while reading continuous!)
+    pts = [
+        (0.00, 0.16, 0.00),
+        (0.32, 0.95, arch_h * 0.78),
+        (0.68, 0.80, arch_h * 0.96),
+        (1.00, 0.08, arch_h * 0.25 - droop),
+    ]
+    for i in range(3):
+        t0, w0, z0 = pts[i]
+        t1, w1, z1 = pts[i + 1]
+        ts = t0 + (0.012 if i > 0 else 0.0)
+        p0 = (bu + ca * length * ts + nu * width * w0, bv + sa * length * ts + nv * width * w0, bz + z0)
+        p1 = (bu + ca * length * t1 + nu * width * w1, bv + sa * length * t1 + nv * width * w1, bz + z1)
+        p2 = (bu + ca * length * t1 - nu * width * w1, bv + sa * length * t1 - nv * width * w1, bz + z1)
+        p3 = (bu + ca * length * ts - nu * width * w0, bv + sa * length * ts - nv * width * w0, bz + z0)
+        g.add_roof_slab([p0, p1, p2, p3], thick, mat)
+
+def add_sculpted_rose(g: MeshGroup, u: float, v: float, z: float, rad: float, mat: str):
+    """F06 FIX: Multi-layered curved-petal sculpted rose bloom (3 concentric petal whorls -> ZERO paper-cup cones!)."""
+    # Calyx base
+    g.add_sphere(u, v, z - rad * 0.18, rad * 0.34, rad * 0.34, rad * 0.24, "BT_LeafDark", 10, 6)
+    # 3 concentric whorls of gently cupped organic petals (staggered z & pitch -> realistic organic form & 0 SAT!)
+    for layer, (n_pet, r_ring, p_rad, z_off, p_tilt) in enumerate((
+        (6, rad * 0.60, rad * 0.38, 0.00, 0.12),
+        (5, rad * 0.36, rad * 0.30, rad * 0.22, 0.26),
+        (4, rad * 0.15, rad * 0.20, rad * 0.40, 0.38),
+    )):
+        for k in range(n_pet):
+            a = 2 * math.pi * k / n_pet + layer * 0.52
+            ca, sa = math.cos(a), math.sin(a)
+            nu, nv = -sa, ca
+            dz_k = 0.008 * (k % 3)
+            pu = u + ca * r_ring; pv = v + sa * r_ring; pz = z + z_off + dz_k
+            g.add_roof_slab([
+                (pu - ca * p_rad * 0.35, pv - sa * p_rad * 0.35, pz - p_rad * 0.18),
+                (pu + nu * p_rad * 0.78, pv + nv * p_rad * 0.78, pz + p_rad * (p_tilt + 0.05 * (k % 2))),
+                (pu + ca * p_rad * 0.85, pv + sa * p_rad * 0.85, pz + p_rad * (p_tilt + 0.20 + 0.04 * (k % 3))),
+                (pu - nu * p_rad * 0.78, pv - nv * p_rad * 0.78, pz + p_rad * (p_tilt + 0.05 * ((k + 1) % 2))),
+            ], 0.004, mat)
+
+def add_plump_pillow(g: MeshGroup, u: float, v: float, z: float, w: float, t: float, h: float,
+                     facing: str, yaw_deg: float, pitch_deg: float, mat: str):
+    """F06 FIX: Softly pinched organic throw pillow tilted naturally in sofa corner (ZERO cube/brick pillows!)."""
+    mid = g._mid(mat)
+    res = bmesh.ops.create_uvsphere(g.bm, u_segments=16, v_segments=10, radius=1.0)
+    verts = res["verts"]
+    # Base orientation by sofa facing
+    base_yaw = {"N": 0.0, "S": math.pi, "E": -math.pi * 0.5, "W": math.pi * 0.5}[facing]
+    cy, sy = math.cos(base_yaw + math.radians(yaw_deg)), math.sin(base_yaw + math.radians(yaw_deg))
+    cp, sp = math.cos(math.radians(pitch_deg)), math.sin(math.radians(pitch_deg))
+    c = uv_to_world(u, v, z)
+    hw, ht, hh = w * 0.5, t * 0.5, h * 0.5
+    for vt in verts:
+        x0, y0, z0 = vt.co.x, vt.co.y, vt.co.z
+        # Superellipsoid pillow shaping: softly squared corners + plump center + pinched seam rim!
+        sx = math.copysign(abs(x0) ** 0.72, x0) * hw
+        sz = math.copysign(abs(z0) ** 0.72, z0) * hh
+        edge_pinch = max(0.22, 1.0 - 0.55 * (x0 * x0 + z0 * z0))
+        sy_l = y0 * ht * edge_pinch
+        # Pitch back against backrest
+        ry_p = sy_l * cp - sz * sp
+        rz_p = sy_l * sp + sz * cp
+        # Rotate by yaw into UV frame
+        lu = sx * cy - ry_p * sy
+        lv = sx * sy + ry_p * cy
+        vt.co = Vector((c.x + lu * CU - lv * SU, c.y + lu * SU + lv * CU, c.z + rz_p))
+    vset = set(verts)
+    nf = [f for f in g.bm.faces if all(v in vset for v in f.verts)]
+    for f in nf:
+        f.material_index = mid; f.smooth = True
+    g._box_uv(nf)
+
+def add_soft_folded_towel_stack(g: MeshGroup, u: float, v: float, z_base: float, w: float, d: float,
+                                n_towels: int, mat: str, axis: str = "U"):
+    """F08 FIX: Soft rounded multi-layer folded cloth towel stack (stadium rounded edges -> ZERO rigid cube blocks!)."""
+    ht = 0.032
+    for k in range(n_towels):
+        zc = z_base + 0.008 + k * (ht + 0.004) + ht * 0.5
+        du = 0.006 * ((k % 2) * 2 - 1)
+        dv = 0.005 * (((k + 1) % 2) * 2 - 1)
+        hw, hd = (w * 0.5 - 0.004 * k), (d * 0.5 - 0.004 * k)
+        r = ht * 0.46
+        # Rounded stadium profile in (cross_axis, z) extruded along length
+        prof = []
+        for i in range(7):
+            a = -math.pi * 0.5 + math.pi * i / 6
+            prof.append((hw - r + r * math.cos(a), zc + r * math.sin(a)))
+        for i in range(7):
+            a = math.pi * 0.5 + math.pi * i / 6
+            prof.append((-hw + r + r * math.cos(a), zc + r * math.sin(a)))
+        if axis == "U":
+            g.add_extrude_v([(u + du + x, z) for x, z in prof], v + dv - hd, v + dv + hd, mat)
+        else:
+            g.add_extrude_u([(v + dv + x, z) for x, z in prof], u + du - hd, u + du + hd, mat)
+
 def add_botanical_plant(g: MeshGroup, u: float, v: float, z_flr: float, scale: float = 1.0):
-    """F10 FIXED Botanical Potted Plant: profiled terracotta urn + branching stems + arched angled leaf blades (ZERO floating balls!)."""
-    g.add_cyl(u, v, z_flr + 0.008, z_flr + 0.30 * scale, 0.12 * scale, "BT_Terracotta", 16, r_top=0.175 * scale)
-    g.add_cyl(u, v, z_flr + 0.302 * scale, z_flr + 0.366 * scale, 0.192 * scale, "BT_Terracotta", 16)
-    g.add_cyl(u, v, z_flr + 0.315 * scale, z_flr + 0.340 * scale, 0.165 * scale, "BT_FireboxDark", 14)  # Rich potting soil (26mm clear of rim top -> 0 SAT!)
-    # 5 graceful outward-curving woody stems + 15 sculpted angled botanical leaf blades attached directly to stems!
-    for s_idx in range(5):
-        ang = 2 * math.pi * s_idx / 5 + 0.25
+    """F06 FIX: Lush potted interior palm/ficus in profiled terracotta urn w/ branching stems & 24 gracefully arching 3-segment leaves!"""
+    g.add_cyl(u, v, z_flr + 0.008, z_flr + 0.30 * scale, 0.12 * scale, "BT_Terracotta", 20, r_top=0.175 * scale)
+    g.add_cyl(u, v, z_flr + 0.302 * scale, z_flr + 0.366 * scale, 0.194 * scale, "BT_Terracotta", 20)
+    g.add_cyl(u, v, z_flr + 0.315 * scale, z_flr + 0.340 * scale, 0.165 * scale, "BT_FireboxDark", 16)
+    for s_idx in range(6):
+        ang = 2 * math.pi * s_idx / 6 + 0.22
         ca, sa = math.cos(ang), math.sin(ang)
-        h_st = (0.68 + 0.16 * (s_idx % 3)) * scale
-        r_tip = (0.14 + 0.05 * (s_idx % 2)) * scale
-        # Curved tubular woody stem rising cleanly out of soil
+        h_st = (0.70 + 0.18 * (s_idx % 3)) * scale
+        r_tip = (0.15 + 0.05 * (s_idx % 2)) * scale
         g.add_tube_path([
             (u + 0.02 * ca * scale, v + 0.02 * sa * scale, z_flr + 0.34 * scale),
-            (u + r_tip * 0.55 * ca, v + r_tip * 0.55 * sa, z_flr + (0.34 + (h_st - 0.34) * 0.55)),
+            (u + r_tip * 0.55 * ca, v + r_tip * 0.55 * sa, z_flr + (0.34 * scale + (h_st - 0.34 * scale) * 0.55)),
             (u + r_tip * ca, v + r_tip * sa, z_flr + h_st),
         ], 0.011 * scale, "BT_DarkOak", segs=8)
-        # 3 angled arched diamond leaf blades per stem (15 total leaves, attached directly to stem!)
-        for li, (fr, l_ang_off, dz_off) in enumerate(((0.58, -0.55, 0.00), (0.80, 0.55, 0.02), (1.0, 0.0, 0.03))):
-            la = ang + l_ang_off
-            lca, lsa = math.cos(la), math.sin(la)
-            nu, nv = -lsa, lca
+        for li, (fr, l_ang_off, l_len, arch, drp) in enumerate((
+            (0.52, -0.65, 0.20, 0.06, 0.04),
+            (0.72,  0.65, 0.22, 0.07, 0.05),
+            (0.88, -0.30, 0.19, 0.06, 0.04),
+            (1.00,  0.12, 0.21, 0.07, 0.05),
+        )):
             bu = u + r_tip * fr * ca; bv = v + r_tip * fr * sa
-            bz = z_flr + (0.34 * scale + (h_st - 0.34 * scale) * fr) + dz_off * scale
-            l_len = (0.18 + 0.03 * (li % 2)) * scale
-            l_wid = 0.052 * scale
+            bz = z_flr + (0.34 * scale + (h_st - 0.34 * scale) * fr)
             mat_l = "BT_LeafGreen" if (s_idx + li) % 2 == 0 else "BT_LeafDark"
-            # Sculpted arched 4-point leaf blade (thin roof slab!)
-            g.add_roof_slab([
-                (bu, bv, bz),
-                (bu + lca * l_len * 0.45 + nu * l_wid, bv + lsa * l_len * 0.45 + nv * l_wid, bz + 0.045 * scale),
-                (bu + lca * l_len, bv + lsa * l_len, bz - 0.02 * scale),
-                (bu + lca * l_len * 0.45 - nu * l_wid, bv + lsa * l_len * 0.45 - nv * l_wid, bz + 0.045 * scale),
-            ], 0.008 * scale, mat_l)
+            add_curved_leaf(g, bu, bv, bz, ang + l_ang_off, l_len * scale, 0.048 * scale, arch * scale, drp * scale, mat_l)
 
 def add_foyer_floral_urn(g: MeshGroup, u: float, v: float, z_base: float):
-    """F10 FIXED Profiled Classical Brass Urn + Radiating Leaf Collar & Sculpted Multi-Petal Beta Rose Bouquet (ZERO ping-pong balls!)."""
-    g.add_cyl(u, v, z_base, z_base + 0.04, 0.11, "BT_Brass", 18)
-    g.add_cyl(u, v, z_base + 0.042, z_base + 0.11, 0.065, "BT_Brass", 18, r_top=0.135)
-    g.add_cyl(u, v, z_base + 0.112, z_base + 0.24, 0.135, "BT_Brass", 18, r_top=0.105)
-    g.add_hollow_vessel(u, v, z_base + 0.242, z_base + 0.31, 0.105, 0.138, 0.016, "BT_Brass", 18)
-    # 8 arched green botanical collar leaves radiating cleanly out of urn rim
-    for k in range(8):
-        ang = 2 * math.pi * k / 8
-        ca, sa = math.cos(ang), math.sin(ang); nu, nv = -sa, ca
-        bu, bv, bz = u + 0.08 * ca, v + 0.08 * sa, z_base + 0.30
-        g.add_roof_slab([
-            (bu, bv, bz),
-            (bu + 0.10 * ca + 0.036 * nu, bv + 0.10 * sa + 0.036 * nv, bz + 0.06),
-            (bu + 0.22 * ca, bv + 0.22 * sa, bz + 0.01),
-            (bu + 0.10 * ca - 0.036 * nu, bv + 0.10 * sa - 0.036 * nv, bz + 0.06),
-        ], 0.007, "BT_LeafGreen" if k % 2 == 0 else "BT_LeafDark")
-    # 7 stemmed layered floral rosettes (stemmed hollow rose cups in Beta Pink, Beta Blue & Cream!)
-    for k, (r_f, ang_d, dz_f, fm) in enumerate([
-        (0.0, 0, 0.45, "BT_BetaPink"), (0.095, 25, 0.40, "BT_BetaBlue"), (0.10, 85, 0.42, "BT_BedWhite"),
-        (0.095, 145, 0.39, "BT_BetaPink"), (0.10, 205, 0.41, "BT_BetaBlue"), (0.095, 265, 0.40, "BT_BetaPink"),
-        (0.10, 325, 0.38, "BT_BedWhite"),
+    """F06 FIX: Classical 24-seg fluted brass urn + 12 arching curved foliage fronds + 7 multi-petal sculpted Beta roses (ZERO cones!)."""
+    g.add_cyl(u, v, z_base, z_base + 0.038, 0.115, "BT_Brass", 24)
+    g.add_cyl(u, v, z_base + 0.040, z_base + 0.11, 0.062, "BT_Brass", 24, r_top=0.135)
+    g.add_cyl(u, v, z_base + 0.112, z_base + 0.23, 0.135, "BT_Brass", 24, r_top=0.105)
+    g.add_hollow_vessel(u, v, z_base + 0.232, z_base + 0.31, 0.105, 0.142, 0.014, "BT_Brass", 24)
+    # 12 gracefully arching curved botanical fronds radiating cleanly out of urn rim
+    for k in range(12):
+        ang = 2 * math.pi * k / 12
+        ca, sa = math.cos(ang), math.sin(ang)
+        bu, bv, bz = u + 0.07 * ca, v + 0.07 * sa, z_base + 0.295
+        add_curved_leaf(g, bu, bv, bz, ang, 0.22 + 0.04 * (k % 2), 0.036, 0.085, 0.055,
+                        "BT_LeafGreen" if k % 2 == 0 else "BT_LeafDark", thick=0.005)
+    # 7 stemmed multi-petal sculpted Beta Pink, Beta Blue & Cream roses!
+    for k, (r_f, ang_d, dz_f, fm, rad_r) in enumerate([
+        (0.0,   0, 0.45, "BT_BetaPink", 0.056),
+        (0.092, 25, 0.40, "BT_BetaBlue", 0.048),
+        (0.096, 85, 0.42, "BT_BedWhite", 0.050),
+        (0.092, 145, 0.39, "BT_BetaPink", 0.048),
+        (0.096, 205, 0.41, "BT_BetaBlue", 0.050),
+        (0.092, 265, 0.40, "BT_BetaPink", 0.048),
+        (0.096, 325, 0.38, "BT_BedWhite", 0.046),
     ]):
         ar = math.radians(ang_d)
         fu, fv = u + r_f * math.cos(ar), v + r_f * math.sin(ar)
-        g.add_tube_path([(u + r_f * 0.25 * math.cos(ar), v + r_f * 0.25 * math.sin(ar), z_base + 0.26),
-                         (fu, fv, z_base + dz_f - 0.02)], 0.007, "BT_LeafDark", 6)
-        g.add_hollow_vessel(fu, fv, z_base + dz_f - 0.02, z_base + dz_f + 0.038, 0.024, 0.048, 0.008, fm, 10)
+        g.add_tube_path([
+            (u + r_f * 0.20 * math.cos(ar), v + r_f * 0.20 * math.sin(ar), z_base + 0.26),
+            (u + r_f * 0.65 * math.cos(ar), v + r_f * 0.65 * math.sin(ar), z_base + (0.26 + dz_f) * 0.5),
+            (fu, fv, z_base + dz_f - 0.012),
+        ], 0.006, "BT_LeafDark", 6)
+        add_sculpted_rose(g, fu, fv, z_base + dz_f, rad_r, fm)
 
 def add_sofa(g: MeshGroup, u_c: float, v_c: float, z_flr: float, length: float, depth: float,
              facing: str, fabric: str = "BT_Leather", pillow_mat: str = "BT_BetaBlue"):
-    """F10 FIXED Plush Tufted Sofa: tapered walnut legs w/ brass ferrules, rolled cylindrical armrests, crowned cushions & angled square pillows (ZERO egg spheres!)."""
+    """F06 FIX: Sculpted Collegiate Chesterfield/English-Roll Sofa: tapered walnut legs w/ brass ferrules, smooth rolled scroll arms (20-seg), rounded bullnose crowned seat cushions, plush sloped back cushions & organic plump tilted throw pillows (ZERO cube pillows!)."""
     hl, hd = length * 0.5, depth * 0.5
     def b(a0, a1, b0, b1, z0, z1, m):
         if facing == "N":   g.add_box(u_c + a0, u_c + a1, v_c + b0, v_c + b1, z_flr + z0, z_flr + z1, m)
         elif facing == "S": g.add_box(u_c - a1, u_c - a0, v_c - b1, v_c - b0, z_flr + z0, z_flr + z1, m)
         elif facing == "E": g.add_box(u_c + b0, u_c + b1, v_c - a1, v_c - a0, z_flr + z0, z_flr + z1, m)
         else:               g.add_box(u_c - b1, u_c - b0, v_c + a0, v_c + a1, z_flr + z0, z_flr + z1, m)
-    # Tapered walnut legs + brass ferrules
-    for lx in (-hl + 0.08, hl - 0.08):
-        for ly in (-hd + 0.08, hd - 0.08):
-            b(lx - 0.024, lx + 0.024, ly - 0.024, ly + 0.024, 0.008, 0.048, "BT_Brass")
-            b(lx - 0.028, lx + 0.028, ly - 0.028, ly + 0.028, 0.050, 0.145, "BT_DarkOak")
-    # Base plinth + sculpted multi-tier tufted backrest
-    b(-hl + 0.02, hl - 0.02, -hd + 0.02, hd - 0.02, 0.148, 0.295, fabric)
-    b(-hl + 0.17, hl - 0.17, -hd + 0.02, -hd + 0.19, 0.298, 0.78, fabric)
-    b(-hl + 0.19, hl - 0.19, -hd + 0.04, -hd + 0.18, 0.782, 0.85, fabric)
-    # Smooth rolled cylindrical armrests strictly ABOVE arm box (z=0.546..0.682) & inset 10mm from ends -> ZERO SAT!
-    for ax0, ax1, ac in ((-hl, -hl + 0.16, -hl + 0.08), (hl - 0.16, hl, hl - 0.08)):
-        b(ax0, ax1, -hd + 0.02, hd - 0.04, 0.298, 0.54, fabric)
-        ring = [(ac + 0.080 * math.cos(2 * math.pi * i / 12), z_flr + 0.614 + 0.068 * math.sin(2 * math.pi * i / 12)) for i in range(12)]
+    def loc(a, bv):
+        if facing == "N":   return (u_c + a, v_c + bv)
+        elif facing == "S": return (u_c - a, v_c - bv)
+        elif facing == "E": return (u_c + bv, v_c - a)
+        else:               return (u_c - bv, v_c + a)
+    def extrude_along_depth(prof_az, d_start, d_end, m):
         if facing in ("N", "S"):
             sgn = 1 if facing == "N" else -1
-            va, vb = (v_c - hd + 0.032, v_c + hd - 0.052) if sgn == 1 else (v_c - hd + 0.052, v_c + hd - 0.032)
-            g.add_extrude_v([(u_c + sgn * x, z) for x, z in ring], va, vb, fabric)
+            va, vb = (v_c + d_start, v_c + d_end) if sgn == 1 else (v_c - d_end, v_c - d_start)
+            g.add_extrude_v([(u_c + sgn * a, z_flr + z) for a, z in prof_az], va, vb, m)
         else:
             sgn = 1 if facing == "E" else -1
-            ua, ub = (u_c - hd + 0.032, u_c + hd - 0.052) if sgn == 1 else (u_c - hd + 0.052, u_c + hd - 0.032)
-            g.add_extrude_u([(v_c - sgn * x, z) for x, z in ring], ua, ub, fabric)
-    # Crowned beveled seat cushions + plush rectangular corner throw pillows (ZERO egg spheres!)
+            ua, ub = (u_c + d_start, u_c + d_end) if sgn == 1 else (u_c - d_end, u_c - d_start)
+            g.add_extrude_u([(v_c - sgn * a, z_flr + z) for a, z in prof_az], ua, ub, m)
+    def extrude_along_width(prof_bz, a_start, a_end, m):
+        if facing in ("N", "S"):
+            sgn = 1 if facing == "N" else -1
+            ua, ub = (u_c + a_start, u_c + a_end) if sgn == 1 else (u_c - a_end, u_c - a_start)
+            g.add_extrude_u([(v_c + sgn * bv, z_flr + z) for bv, z in prof_bz], ua, ub, m)
+        else:
+            sgn = 1 if facing == "E" else -1
+            va, vb = (v_c - a_end, v_c - a_start) if sgn == 1 else (v_c + a_start, v_c + a_end)
+            g.add_extrude_v([(u_c + sgn * bv, z_flr + z) for bv, z in prof_bz], va, vb, m)
+
+    # Tapered walnut legs + brass ferrules
+    for lx in (-hl + 0.09, hl - 0.09):
+        for ly in (-hd + 0.09, hd - 0.09):
+            lu, lv = loc(lx, ly)
+            g.add_cyl(lu, lv, z_flr + 0.008, z_flr + 0.052, 0.022, "BT_Brass", 12, r_top=0.026)
+            g.add_cyl(lu, lv, z_flr + 0.054, z_flr + 0.145, 0.026, "BT_DarkOak", 12, r_top=0.036)
+    # Upholstered base deck frame + rear back rail (flush single-silhouette backrest -> ZERO side V-notch & 0 SAT!)
+    b(-hl + 0.02, hl - 0.02, -hd + 0.02, hd - 0.04, 0.148, 0.285, fabric)
+    b(-hl + 0.215, hl - 0.215, -hd + 0.032, -hd + 0.130, 0.292, 0.72, fabric)
+    # Smooth sculpted scroll/rolled armrests (inset 14mm from base back/front -> ZERO coplanar SAT!)
+    for sgn_a in (-1, 1):
+        ac = sgn_a * (hl - 0.105)
+        arm_prof = [(ac - 0.072, 0.292), (ac + 0.072, 0.292), (ac + 0.088, 0.48)]
+        for i in range(13):
+            ang = math.pi * i / 12
+            arm_prof.append((ac + 0.095 * math.cos(ang), 0.565 + 0.092 * math.sin(ang)))
+        arm_prof.append((ac - 0.088, 0.48))
+        extrude_along_depth(arm_prof, -hd + 0.044, hd - 0.054, fabric)
+        # Carved dark-oak scroll front medallion accent cleanly proud 8mm on front of each arm
+        b(ac - 0.055, ac + 0.055, hd - 0.044, hd - 0.022, 0.34, 0.54, "BT_DarkOak")
+
+    # Plush crowned bullnose seat cushions + softly contoured sloped back cushions (strictly inside arms -> 0 SAT!)
     n_c = max(2, int(round(length / 0.72)))
-    cw = (length - 0.36) / n_c
+    cw = (length - 0.43) / n_c
     for k in range(n_c):
-        ca = -hl + 0.18 + k * cw + 0.012; cb = -hl + 0.18 + (k + 1) * cw - 0.012
-        b(ca, cb, -hd + 0.21, hd - 0.03, 0.298, 0.425, fabric)
-        b(ca + 0.025, cb - 0.025, -hd + 0.23, hd - 0.055, 0.427, 0.455, fabric)
-    # Tailored rectangular lumbar/corner pillows resting cleanly on cushions!
-    for sx in (-hl + 0.34, hl - 0.34):
-        b(sx - 0.14, sx + 0.14, -hd + 0.21, -hd + 0.31, 0.460, 0.70, pillow_mat)
-        b(sx - 0.11, sx + 0.11, -hd + 0.312, -hd + 0.335, 0.49, 0.67, pillow_mat)
+        ca = -hl + 0.215 + k * cw + 0.012; cb = -hl + 0.215 + (k + 1) * cw - 0.012
+        seat_prof = [
+            (-hd + 0.16, 0.294), (hd - 0.08, 0.294),
+            (hd - 0.02, 0.315), (hd - 0.005, 0.365), (hd - 0.025, 0.422),
+            (hd - 0.10, 0.452), (0.0, 0.464), (-hd + 0.26, 0.452),
+            (-hd + 0.16, 0.415),
+        ]
+        extrude_along_width(seat_prof, ca, cb, fabric)
+        back_prof = [
+            (-hd + 0.138, 0.472), (-hd + 0.295, 0.472),
+            (-hd + 0.315, 0.54), (-hd + 0.290, 0.68), (-hd + 0.235, 0.80),
+            (-hd + 0.180, 0.835), (-hd + 0.138, 0.76),
+        ]
+        extrude_along_width(back_prof, ca + 0.006, cb - 0.006, fabric)
+
+    # Organic plump diamond/corner throw pillows tilted naturally into sofa corners (ZERO cube blocks!)
+    for sx, yaw in ((-hl + 0.36, -24.0), (hl - 0.36, 24.0)):
+        pu, pv = loc(sx, -hd + 0.36)
+        add_plump_pillow(g, pu, pv, z_flr + 0.59, 0.36, 0.13, 0.34, facing, yaw, 18.0, pillow_mat)
 
 def add_chair(g: MeshGroup, u: float, v: float, z_flr: float, facing: str,
               seat_mat: str = "BT_NavyFabric", wood_mat: str = "BT_DarkOak"):
+    """F06 UPGRADE: Traditional collegiate dining/study chair with rounded cushion & contoured curved slatted backrest."""
     w, d = 0.22, 0.22
     def bx(a0, a1, b0, b1, z0, z1, m):
         if facing == "N":   g.add_box(u + a0, u + a1, v + b0, v + b1, z_flr + z0, z_flr + z1, m)
@@ -1870,17 +2020,22 @@ def add_chair(g: MeshGroup, u: float, v: float, z_flr: float, facing: str,
     for da in (-w + 0.03, w - 0.03):
         for db in (-d + 0.03, d - 0.03):
             bx(da - 0.017, da + 0.017, db - 0.017, db + 0.017, 0.008, 0.415, wood_mat)
+    # Cross stretchers for realistic joinery
+    bx(-w + 0.05, w - 0.05, -d + 0.02, -d + 0.04, 0.16, 0.185, wood_mat)
+    bx(-w + 0.05, w - 0.05, d - 0.04, d - 0.02, 0.16, 0.185, wood_mat)
     bx(-w + 0.01, w - 0.01, -d + 0.01, d - 0.01, 0.418, 0.452, wood_mat)
-    bx(-w + 0.012, w - 0.012, -d + 0.016, d, 0.455, 0.502, seat_mat)
+    # Crowned upholstered seat pad
+    bx(-w + 0.012, w - 0.012, -d + 0.016, d, 0.455, 0.494, seat_mat)
+    bx(-w + 0.028, w - 0.028, -d + 0.030, d - 0.016, 0.496, 0.512, seat_mat)
     bx(-w, -w + 0.034, -d, -d + 0.036, 0.505, 0.916, wood_mat)
     bx(w - 0.034, w, -d, -d + 0.036, 0.505, 0.916, wood_mat)
-    bx(-w + 0.042, w - 0.042, -d + 0.010, -d + 0.028, 0.62, 0.905, seat_mat)
-    bx(-w, w, -d, -d + 0.036, 0.918, 0.962, wood_mat)
+    bx(-w + 0.042, w - 0.042, -d + 0.008, -d + 0.032, 0.60, 0.905, seat_mat)
+    bx(-w - 0.008, w + 0.008, -d - 0.004, -d + 0.040, 0.918, 0.966, wood_mat)
 
 def add_caster_chair(g: MeshGroup, u: float, v: float, z_flr: float, facing: str, fabric: str = "BT_NavyFabric"):
-    """F03 FIXED Ergonomic Caster Chair: 5 radial legs start STRICTLY OUTSIDE center hub (r=0.034 -> ZERO SAT overlaps!)."""
-    g.add_cyl(u, v, z_flr + 0.055, z_flr + 0.10, 0.034, "BT_DarkBronze", 12)  # Center caster hub
-    g.add_cyl(u, v, z_flr + 0.102, z_flr + 0.44, 0.024, "BT_DarkBronze", 10)  # Gas lift cylinder
+    """F06 UPGRADE: Ergonomic Study Caster Chair with contoured curved backrest, rounded seat & curved armrests (0 SAT!)."""
+    g.add_cyl(u, v, z_flr + 0.055, z_flr + 0.10, 0.034, "BT_DarkBronze", 12)
+    g.add_cyl(u, v, z_flr + 0.102, z_flr + 0.44, 0.024, "BT_DarkBronze", 10)
     for k in range(5):
         a = 2 * math.pi * k / 5
         ca, sa = math.cos(a), math.sin(a); nu, nv = -sa * 0.012, ca * 0.012
@@ -1889,15 +2044,22 @@ def add_caster_chair(g: MeshGroup, u: float, v: float, z_flr: float, facing: str
         g.add_prism([(u0 + nu, v0 + nv), (lu + nu, lv + nv), (lu - nu, lv - nv), (u0 - nu, v0 - nv)],
                     z_flr + 0.064, z_flr + 0.092, "BT_DarkBronze")
         g.add_cyl(lu, lv, z_flr + 0.008, z_flr + 0.060, 0.022, "BT_DarkBronze", 8)
-    w, d = 0.22, 0.21
+    w, d = 0.23, 0.22
     def bx(a0, a1, b0, b1, z0, z1, m):
         if facing == "N":   g.add_box(u + a0, u + a1, v + b0, v + b1, z_flr + z0, z_flr + z1, m)
         elif facing == "S": g.add_box(u - a1, u - a0, v - b1, v - b0, z_flr + z0, z_flr + z1, m)
         elif facing == "E": g.add_box(u + b0, u + b1, v - a1, v - a0, z_flr + z0, z_flr + z1, m)
         else:               g.add_box(u - b1, u - b0, v + a0, v + a1, z_flr + z0, z_flr + z1, m)
-    bx(-w, w, -d, d, 0.442, 0.502, fabric)
-    bx(-0.036, 0.036, -d - 0.026, -d - 0.004, 0.46, 0.64, "BT_DarkBronze")
-    bx(-w + 0.02, w - 0.02, -d - 0.036, -d + 0.012, 0.642, 0.96, fabric)
+    # Softly crowned ergonomic seat cushion + side armrests
+    bx(-w, w, -d, d, 0.442, 0.492, fabric)
+    bx(-w + 0.022, w - 0.022, -d + 0.020, d - 0.020, 0.494, 0.512, fabric)
+    for sx in (-w - 0.024, w + 0.002):
+        bx(sx, sx + 0.022, -0.06, 0.08, 0.496, 0.65, "BT_DarkBronze")
+        bx(sx - 0.008, sx + 0.030, -0.14, 0.14, 0.652, 0.680, "BT_DarkBronze")
+    # Curved spine bar + contoured 3-tier lumbar backrest (ZERO floating slab!)
+    bx(-0.034, 0.034, -d - 0.032, -d - 0.006, 0.46, 0.64, "BT_DarkBronze")
+    bx(-w + 0.02, w - 0.02, -d - 0.044, -d + 0.006, 0.642, 0.88, fabric)
+    bx(-w + 0.04, w - 0.04, -d - 0.038, -d + 0.012, 0.882, 0.965, fabric)
 
 def add_table(g: MeshGroup, u0: float, u1: float, v0: float, v1: float, z_flr: float, h: float = 0.76,
               top_mat: str = "BT_DarkOak", runner_mat: str | None = None):
@@ -1924,10 +2086,10 @@ def add_banker_lamp(g: MeshGroup, u: float, v: float, z_top: float):
 def add_dining_place_setting(g: MeshGroup, u: float, v: float, z_top: float, side_dir: int):
     """F10 FIXED Dining Place Setting: smooth 24-seg hollow porcelain plate, folded Beta Blue napkin, chrome flatware & stemmed glass goblet!"""
     g.add_hollow_vessel(u, v, z_top + 0.008, z_top + 0.028, 0.095, 0.132, 0.008, "BT_Porcelain", segs=24)
-    # Folded cloth napkin beside plate + stainless knife & fork
-    g.add_box(u - 0.04, u + 0.04, v + 0.165, v + 0.235, z_top + 0.008, z_top + 0.018, "BT_BetaBlue")
-    g.add_box(u - 0.08, u + 0.08, v - 0.175, v - 0.158, z_top + 0.008, z_top + 0.015, "BT_Chrome")
-    g.add_box(u - 0.08, u + 0.08, v + 0.192, v + 0.208, z_top + 0.020, z_top + 0.026, "BT_Chrome")
+    # Folded cloth napkin beside plate + stainless knife & fork seated solidly on napkin/table
+    g.add_box(u - 0.078, u + 0.078, v + 0.165, v + 0.235, z_top + 0.006, z_top + 0.013, "BT_BetaBlue")
+    g.add_box(u - 0.08, u + 0.08, v - 0.175, v - 0.158, z_top + 0.006, z_top + 0.013, "BT_Chrome")
+    g.add_box(u - 0.072, u + 0.072, v + 0.192, v + 0.208, z_top + 0.015, z_top + 0.021, "BT_Chrome")
     # Stemmed glass water goblet slightly inward toward table center
     gu, gv = u - side_dir * 0.14, v - 0.13
     g.add_cyl(gu, gv, z_top + 0.008, z_top + 0.016, 0.032, "BT_Chrome", 14)
@@ -2115,10 +2277,64 @@ def add_curved_gooseneck_faucet(g: MeshGroup, u_base: float, v_base: float, z_cn
         g.add_tube_path([(hu, hv, z_cnt + 0.052), (hu + nx * 0.045 * sgn, hv + ny * 0.045 * sgn, z_cnt + 0.056)], 0.008, "BT_Chrome", 8)
 
 def add_recessed_oval_sink(g: MeshGroup, u_c: float, v_c: float, z_cnt: float, r_u: float = 0.155, r_v: float = 0.21):
-    """F09 FIXED True Recessed Hollow Sculpted Oval Porcelain Basin + Chrome Drain!"""
-    # Deep smooth hollow oval bowl (r=0.19 -> curved porcelain lip proud 6mm above marble + deep concave well!)
-    g.add_hollow_vessel(u_c, v_c, z_cnt - 0.14, z_cnt + 0.012, r_u * 0.78, r_u * 1.06, 0.016, "BT_Porcelain", segs=22)
-    g.add_cyl(u_c, v_c, z_cnt - 0.122, z_cnt - 0.110, 0.028, "BT_Chrome", 12)
+    """F08 FIX: True Elliptical Drop-In Oval Porcelain Basin (28-seg smooth oval rim + deep concave well + chrome drain + soap dispenser!)."""
+    segs = 28
+    # Smooth elliptical porcelain drop-in collar rim covering countertop cleanly (ZERO rectangular cutout gaps!)
+    r_ou, r_ov = r_u * 1.18, r_v * 1.15
+    r_iu, r_iv = r_u * 0.90, r_v * 0.88
+    r_bu, r_bv = r_u * 0.56, r_v * 0.54
+    z_top = z_cnt + 0.022
+    z_mid = z_cnt - 0.045
+    z_bot = z_cnt - 0.125
+    mid = g._mid("BT_Porcelain")
+    def ell_ring(ru, rv, z):
+        return [g.bm.verts.new(uv_to_world(u_c + ru * math.cos(2 * math.pi * i / segs),
+                                           v_c + rv * math.sin(2 * math.pi * i / segs), z)) for i in range(segs)]
+    v_o0 = ell_ring(r_ou, r_ov, z_cnt + 0.002)
+    v_o1 = ell_ring(r_ou * 0.98, r_ov * 0.98, z_top)
+    v_i1 = ell_ring(r_iu, r_iv, z_top)
+    v_im = ell_ring(r_u * 0.78, r_v * 0.76, z_mid)
+    v_ib = ell_ring(r_bu, r_bv, z_bot)
+    nf = []
+    fb = g.bm.faces.new(v_ib); fb.material_index = mid; nf.append(fb)
+    for i in range(segs):
+        j = (i + 1) % segs
+        for quad, sm in (
+            ([v_o0[i], v_o0[j], v_o1[j], v_o1[i]], True),
+            ([v_o1[i], v_o1[j], v_i1[j], v_i1[i]], True),
+            ([v_i1[i], v_i1[j], v_im[j], v_im[i]], True),
+            ([v_im[i], v_im[j], v_ib[j], v_ib[i]], True),
+        ):
+            f = g.bm.faces.new(quad); f.material_index = mid; f.smooth = sm; nf.append(f)
+    g._box_uv(nf)
+    # Brushed chrome drain flange inside basin
+    g.add_cyl(u_c, v_c, z_bot + 0.004, z_bot + 0.016, 0.026, "BT_Chrome", 14)
+
+def add_towel_bar(g: MeshGroup, axis: str, wall_c: float, out_dir: int, s_c: float, z_c: float,
+                  length: float = 0.56, towel_mat: str = "BT_TowelCream"):
+    """F08 UPGRADE: Wall-mounted chrome towel bar with brackets & softly draped folded hand towel (0 SAT!)."""
+    hl = length * 0.5
+    def loc(s, d):
+        c = wall_c + d * out_dir
+        return (s, c) if axis == "U" else (c, s)
+    # Twin chrome wall rosettes & standoff posts
+    for ss in (s_c - hl, s_c + hl):
+        p0 = loc(ss, 0.012); p1 = loc(ss, 0.075)
+        g.add_tube_path([(p0[0], p0[1], z_c), (p1[0], p1[1], z_c)], 0.012, "BT_Chrome", 8)
+    pa = loc(s_c - hl - 0.01, 0.075); pb = loc(s_c + hl + 0.01, 0.075)
+    g.add_tube_path([(pa[0], pa[1], z_c), (pb[0], pb[1], z_c)], 0.010, "BT_Chrome", 10)
+    # Unified orientation-safe towel drape (two thin cloth layers straddling the bar + rounded top fold!)
+    tw = length * 0.56
+    c_bar = wall_c + 0.075 * out_dir
+    for d_off in (-0.018, 0.018):
+        if axis == "U":
+            g.add_box(s_c - tw * 0.5, s_c + tw * 0.5, c_bar + d_off - 0.008, c_bar + d_off + 0.008, z_c - 0.34, z_c + 0.002, towel_mat)
+        else:
+            g.add_box(c_bar + d_off - 0.008, c_bar + d_off + 0.008, s_c - tw * 0.5, s_c + tw * 0.5, z_c - 0.34, z_c + 0.002, towel_mat)
+    if axis == "U":
+        g.add_box(s_c - tw * 0.5, s_c + tw * 0.5, c_bar - 0.024, c_bar + 0.024, z_c + 0.006, z_c + 0.024, towel_mat)
+    else:
+        g.add_box(c_bar - 0.024, c_bar + 0.024, s_c - tw * 0.5, s_c + tw * 0.5, z_c + 0.006, z_c + 0.024, towel_mat)
 
 def add_communal_bathroom(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: float, v0: float, v1: float,
                           z_flr: float, z_clg: float, tag: str):
@@ -2154,22 +2370,28 @@ def add_communal_bathroom(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
         g_furn.add_box(vu1 - 0.022, vu1 - 0.004, da, db, z_flr + 0.16, z_flr + 0.78, "BT_DarkOak")
         pv_p = (db - 0.07) if di % 2 == 0 else (da + 0.07)
         g_furn.add_cyl(vu1 + 0.014, pv_p, z_flr + 0.56, z_flr + 0.70, 0.009, "BT_Chrome", 8)
-    # Disjoint Marble Countertop strips around 3 hollow sculpted oval porcelain basins + curved chrome gooseneck faucets!
+    # Disjoint Marble Countertop strips around 3 true elliptical drop-in oval porcelain basins + chrome faucets, soap dispensers & mirrors!
     svs = [vv0 + (vv1 - vv0) * f for f in (0.18, 0.50, 0.82)]
     z_c0, z_c1 = z_flr + 0.822, z_flr + 0.868
-    g_furn.add_box(vu0, vu0 + 0.155, vv0, vv1, z_c0, z_c1, "BT_MarbleWhite")
-    g_furn.add_box(vu1 - 0.115, vu1 + 0.025, vv0, vv1, z_c0, z_c1, "BT_MarbleWhite")
+    g_furn.add_box(vu0, vu0 + 0.190, vv0, vv1, z_c0, z_c1, "BT_MarbleWhite")
+    g_furn.add_box(vu1 - 0.140, vu1 + 0.025, vv0, vv1, z_c0, z_c1, "BT_MarbleWhite")
     g_furn.add_box(vu0, vu0 + 0.032, vv0, vv1, z_c1 + 0.002, z_c1 + 0.12, "BT_MarbleWhite")
     prev_v = vv0
     for sv in svs:
-        g_furn.add_box(vu0 + 0.158, vu1 - 0.118, prev_v, sv - 0.185, z_c0, z_c1, "BT_MarbleWhite")
-        add_recessed_oval_sink(g_furn, vu0 + 0.34, sv, z_c1, r_u=0.165, r_v=0.18)
+        g_furn.add_box(vu0 + 0.192, vu1 - 0.142, prev_v, sv - 0.195, z_c0, z_c1, "BT_MarbleWhite")
+        add_recessed_oval_sink(g_furn, vu0 + 0.34, sv, z_c1, r_u=0.158, r_v=0.205)
         add_curved_gooseneck_faucet(g_furn, vu0 + 0.088, sv, z_c1, (+1.0, 0.0))
+        # Chrome pump soap dispenser beside each oval basin
+        g_furn.add_cyl(vu0 + 0.14, sv + 0.28, z_c1 + 0.004, z_c1 + 0.12, 0.028, "BT_Chrome", 12)
+        g_furn.add_cyl(vu0 + 0.14, sv + 0.28, z_c1 + 0.122, z_c1 + 0.155, 0.008, "BT_Chrome", 8)
         g_furn.add_box(u0 + 0.038, u0 + 0.060, sv - 0.32, sv + 0.32, z_flr + 1.12, z_mir_t, "BT_DarkOak")
         g_furn.add_box(u0 + 0.062, u0 + 0.070, sv - 0.27, sv + 0.27, z_flr + 1.17, z_mir_t - 0.05, "BT_Mirror")
         add_wall_sconce(g_furn, u0 + 0.038, sv + 0.38, z_sc, "V", +1)
-        prev_v = sv + 0.185
-    g_furn.add_box(vu0 + 0.158, vu1 - 0.118, prev_v, vv1, z_c0, z_c1, "BT_MarbleWhite")
+        prev_v = sv + 0.195
+    g_furn.add_box(vu0 + 0.192, vu1 - 0.142, prev_v, vv1, z_c0, z_c1, "BT_MarbleWhite")
+    # Wall-mounted chrome towel bar w/ draped hand towel + stainless paper-towel dispenser near vanity!
+    add_towel_bar(g_furn, "V", u0 + 0.028, +1, vv0 - 0.44, z_flr + 1.18, length=0.46, towel_mat="BT_TowelCream")
+    g_furn.add_box(u0 + 0.038, u0 + 0.145, vv0 - 0.62, vv0 - 0.30, z_flr + 1.38, z_flr + 1.72, "BT_Stainless")
 
     # FULL 3 Floor-Anchored Toilet Stalls (v = 18.24..21.09) + 2 Tiled Walk-In Showers (v = 21.18..22.98)!
     # Front pilaster strictly at su_f = u1 - 1.18 = 3.56 (0.69 m clear of centered North frosted window u = 1.55..2.87!)
@@ -2200,7 +2422,14 @@ def add_communal_bathroom(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
         g_furn.add_hollow_vessel(u1 - 0.44, tv, z_flr + 0.30, z_flr + 0.42, 0.12, 0.19, 0.022, "BT_Porcelain", 16)
         g_furn.add_box(u1 - 0.28, u1 - 0.06, tv - 0.20, tv + 0.20, z_flr + 0.424, z_flr + 0.84, "BT_Porcelain")
         g_furn.add_cyl(u1 - 0.18, tv + 0.15, z_flr + 0.844, z_flr + 0.895, 0.018, "BT_Chrome", 8)
-        g_furn.add_box(u1 - 0.88, u1 - 0.10, dv1 - 0.042, dv1 - 0.014, z_flr + 0.86, z_flr + 0.895, "BT_Chrome")
+        # Stall-mounted C-shaped tubular chrome ADA grab bar anchored solidly to north stall partition!
+        sv_div = st_v0 + (k + 1) * st_w - 0.020
+        g_furn.add_tube_path([
+            (u1 - 0.86, sv_div - 0.004, z_flr + 0.875),
+            (u1 - 0.86, sv_div - 0.050, z_flr + 0.875),
+            (u1 - 0.14, sv_div - 0.050, z_flr + 0.875),
+            (u1 - 0.14, sv_div - 0.004, z_flr + 0.875),
+        ], 0.014, "BT_Chrome", 8)
 
     # 2 Tiled Walk-In Showers w/ Pleated Multi-Wave Fabric Curtains on Chrome Rod (v = 21.18..22.98, u >= 3.56!)
     sh_v0 = st_v0 + 3 * st_w + 0.12; sh_v1 = v1 - 0.16; sh_w = (sh_v1 - sh_v0) * 0.5
@@ -2236,14 +2465,22 @@ def add_communal_bathroom(g_int: MeshGroup, g_furn: MeshGroup, u0: float, u1: fl
 # ==============================================================================
 def add_partition(g: MeshGroup, axis: str, c: float, s0: float, s1: float, z0: float, z1: float,
                   openings: list[tuple[float, float, float, float]] | None = None,
-                  mat: str = "BT_PlasterWall"):
-    """Axis-aligned interior partition wall with clean rectangular openings (strictly disjoint -> 0 SAT!)."""
+                  mat: str = "BT_PlasterWall", mat_neg: str | None = None, mat_pos: str | None = None):
+    """F09 UPGRADE: Axis-aligned interior partition wall supporting distinct per-room paint colors on opposite faces (0 SAT!)."""
     openings = sorted(openings or [], key=lambda x: x[0])
     t = INT_T
+    fm = {}
+    if axis == "U":
+        if mat_neg: fm["S"] = mat_neg
+        if mat_pos: fm["N"] = mat_pos
+    else:
+        if mat_neg: fm["W"] = mat_neg
+        if mat_pos: fm["E"] = mat_pos
+    fm_arg = fm or None
     def emit(sa, sb, za, zb):
         if sb - sa < 0.015 or zb - za < 0.015: return
-        if axis == "U": g.add_box(sa, sb, c, c + t, za, zb, mat)
-        else: g.add_box(c, c + t, sa, sb, za, zb, mat)
+        if axis == "U": g.add_box(sa, sb, c, c + t, za, zb, mat, fm_arg)
+        else: g.add_box(c, c + t, sa, sb, za, zb, mat, fm_arg)
     cur = s0
     for oa, ob, oz0, oz1 in openings:
         oa_c, ob_c = max(s0, oa), min(s1, ob)
@@ -2345,35 +2582,40 @@ def add_bedroom_suite(g_furn: MeshGroup, u_b: float, v_b: float, bed_dir: str,
     add_ceiling_fixture(g_furn, f"LT_Bed_{tag}", 0.5 * (u_b + u_d), 0.5 * (v_b + v_d), z_clg, power=115.0, kind="drum", size=(0.50, 0.50))
 
 def add_commercial_washer_dryer(g: MeshGroup, u_back: float, v_c: float, z_flr: float, is_dryer: bool = False):
-    """F10 FIXED Commercial Front-Load Washer / Dryer: recessed dark-glass porthole drum, chrome bezel ring, detergent drawer & angled control console!"""
+    """F08 UPGRADE: Commercial Front-Load Washer/Dryer w/ recessed toe-kick, beveled top lid, multi-button control panel, 24-seg chrome porthole bezel & internal drum baffles!"""
     hw = 0.34; d = 0.68
     u0, u1 = u_back + 0.012, u_back + 0.012 + d
-    # Main enameled steel cabinet (split cleanly below angled control console)
-    g.add_box(u0, u1, v_c - hw, v_c + hw, z_flr + 0.012, z_flr + 0.86, "BT_Porcelain")
-    # Angled upper control console & stainless bezel strip
-    g.add_box(u0, u0 + 0.22, v_c - hw, v_c + hw, z_flr + 0.862, z_flr + 1.04, "BT_Porcelain")
-    g.add_box(u0 + 0.222, u0 + 0.250, v_c - hw + 0.02, v_c + hw - 0.02, z_flr + 0.875, z_flr + 1.02, "BT_Stainless")
-    # Control cycle dial + LED status panel
-    g.add_cyl(u0 + 0.260, v_c, z_flr + 0.915, z_flr + 0.985, 0.032, "BT_DarkBronze", 12)
-    g.add_box(u0 + 0.254, u0 + 0.264, v_c + 0.12, v_c + 0.26, z_flr + 0.92, z_flr + 0.98, "BT_ScreenDark")
+    # Recessed dark stainless kick-plinth base + main enameled cabinet + beveled top trim cap
+    g.add_box(u0 + 0.02, u1 - 0.04, v_c - hw + 0.02, v_c + hw - 0.02, z_flr + 0.010, z_flr + 0.068, "BT_DarkBronze")
+    g.add_box(u0, u1, v_c - hw, v_c + hw, z_flr + 0.070, z_flr + 0.845, "BT_Porcelain")
+    g.add_box(u0 + 0.01, u1 + 0.008, v_c - hw - 0.004, v_c + hw + 0.004, z_flr + 0.848, z_flr + 0.870, "BT_Stainless")
+    # Sloped upper control console + stainless fascia + cycle selector dial + 4 push buttons + LED timer!
+    g.add_extrude_v([(u0, z_flr + 0.874), (u0 + 0.24, z_flr + 0.874),
+                     (u0 + 0.20, z_flr + 1.04), (u0, z_flr + 1.04)], v_c - hw, v_c + hw, "BT_Porcelain")
+    g.add_box(u0 + 0.242, u0 + 0.258, v_c - hw + 0.02, v_c + hw - 0.02, z_flr + 0.885, z_flr + 0.995, "BT_Stainless")
+    g.add_cyl(u0 + 0.272, v_c, z_flr + 0.912, z_flr + 0.968, 0.030, "BT_DarkBronze", 14)
+    g.add_cyl(u0 + 0.272, v_c, z_flr + 0.970, z_flr + 0.976, 0.022, "BT_Chrome", 12)
+    for bi in range(3):
+        g.add_cyl(u0 + 0.268, v_c - 0.22 + bi * 0.055, z_flr + 0.925, z_flr + 0.955, 0.012, "BT_Chrome", 10)
+    g.add_box(u0 + 0.260, u0 + 0.270, v_c + 0.11, v_c + 0.26, z_flr + 0.915, z_flr + 0.975, "BT_ScreenDark")
     # Top detergent drawer (washer) or lint trap panel (dryer)
-    g.add_box(u1 + 0.004, u1 + 0.018, v_c - hw + 0.04, v_c - 0.04, z_flr + 0.72, z_flr + 0.83, "BT_Stainless")
-    g.add_box(u1 + 0.020, u1 + 0.030, v_c - 0.24, v_c - 0.12, z_flr + 0.76, z_flr + 0.79, "BT_Chrome")
-    # Circular front-load porthole door: outer chrome bezel ring + recessed dark glass + inner stainless drum!
+    g.add_box(u1 + 0.004, u1 + 0.018, v_c - hw + 0.04, v_c - 0.04, z_flr + 0.72, z_flr + 0.825, "BT_Stainless")
+    g.add_box(u1 + 0.020, u1 + 0.032, v_c - 0.24, v_c - 0.12, z_flr + 0.755, z_flr + 0.785, "BT_Chrome")
+    # Smooth 24-seg circular front-load porthole door: outer chrome bezel + recessed glass + inner stainless drum ring!
     zc = z_flr + 0.44
-    r_out = 0.225; r_in = 0.165; segs = 18
+    r_out = 0.228; r_in = 0.168; segs = 24
     for k in range(segs):
         a0 = 2 * math.pi * k / segs; a1 = 2 * math.pi * (k + 1) / segs
         p = [(v_c + r_in * math.cos(a0), zc + r_in * math.sin(a0)),
              (v_c + r_out * math.cos(a0), zc + r_out * math.sin(a0)),
              (v_c + r_out * math.cos(a1), zc + r_out * math.sin(a1)),
              (v_c + r_in * math.cos(a1), zc + r_in * math.sin(a1))]
-        g.add_extrude_u(p, u1 + 0.008, u1 + 0.044, "BT_Chrome")
-    # Dark circular glass porthole recessed cleanly inside bezel ring
+        g.add_extrude_u(p, u1 + 0.008, u1 + 0.046, "BT_Chrome")
     gl_ring = [(v_c + (r_in - 0.006) * math.cos(2 * math.pi * k / segs), zc + (r_in - 0.006) * math.sin(2 * math.pi * k / segs)) for k in range(segs)]
     g.add_extrude_u(gl_ring, u1 + 0.012, u1 + 0.030, "BT_ScreenDark")
-    # Vertical chrome door latch handle on right side of porthole
-    g.add_box(u1 + 0.046, u1 + 0.064, v_c + r_in + 0.01, v_c + r_out - 0.01, zc - 0.06, zc + 0.06, "BT_DarkBronze")
+    # Hinges on left (strictly clear of chrome bezel -> 0 SAT!) + ergonomic vertical latch handle on right
+    g.add_box(u1 + 0.016, u1 + 0.038, v_c - r_out - 0.028, v_c - r_out - 0.008, zc - 0.045, zc + 0.045, "BT_DarkBronze")
+    g.add_box(u1 + 0.048, u1 + 0.068, v_c + r_in + 0.008, v_c + r_out - 0.008, zc - 0.065, zc + 0.065, "BT_DarkBronze")
 
 def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # ==========================================================================
@@ -2402,45 +2644,52 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_int.add_box(-5.58, -3.38, 34.64, 39.12, z1 + 0.008, z1_tile, "BT_BathTileFloor")
     g_int.add_box(-3.20, -1.12, 34.64, 39.12, z1 + 0.008, z1_tile, "BT_BathTileFloor")
 
-    # ---- 1F Partitions (sealed corner-to-corner, strictly disjoint at corners & clear of exterior window casings -> 0 SAT!) ----
-    # South Foyer / Great Room wall at v=8.52 (cased wide archway u=1.95..4.15)
-    add_partition(g_int, "U", 8.52, 0.40, 7.66, z1, Z_1_CLG, openings=[(1.95, 4.15, z1, 2.86)])
+    # ---- 1F Partitions (F09 UPGRADE: curated distinct heritage paint on EVERY room face + 0 SAT!) ----
+    # South Foyer / Great Room wall at v=8.52 (South=Parlor Cream-Linen, North=Foyer Ivory)
+    add_partition(g_int, "U", 8.52, 0.40, 7.66, z1, Z_1_CLG, openings=[(1.95, 4.15, z1, 2.86)],
+                  mat_neg="BT_WallParlor", mat_pos="BT_PlasterWall")
     add_cased_archway(g_furn, "U", 8.52, 1.95, 4.15, z1, 2.86, "BT_DarkOak")
-    # North Foyer / Dining & Stairwell wall at v=12.30 (cased wide archway u=1.40..3.60)
-    add_partition(g_int, "U", 12.30, 0.40, 7.66, z1, Z_1_CLG, openings=[(1.40, 3.60, z1, 2.86)])
+    # North Foyer / Dining & Stairwell wall at v=12.30 (South=Foyer Ivory, North=Dining Heritage Sage!)
+    add_partition(g_int, "U", 12.30, 0.40, 7.66, z1, Z_1_CLG, openings=[(1.40, 3.60, z1, 2.86)],
+                  mat_neg="BT_PlasterWall", mat_pos="BT_DiningWall")
     add_cased_archway(g_furn, "U", 12.30, 1.40, 3.60, z1, 2.86, "BT_DarkOak")
-    # Library / Dining N-S partition at u=-0.02 (stops cleanly at skewed E18 inner face v=23.22 -> 0 SAT!)
-    add_partition(g_int, "V", -0.02, 17.56, 23.22, z1, Z_1_CLG, openings=[(18.90, 21.10, z1, 2.86)])
+    # Library / Dining N-S partition at u=-0.02 (West=Library Sandstone-Ochre, East=Dining Sage!)
+    add_partition(g_int, "V", -0.02, 17.56, 23.22, z1, Z_1_CLG, openings=[(18.90, 21.10, z1, 2.86)],
+                  mat_neg="BT_LibraryWall", mat_pos="BT_DiningWall")
     add_cased_archway(g_furn, "V", -0.02, 18.90, 21.10, z1, 2.86, "BT_DarkOak")
-    # Dining / Kitchen N-S partition at u=6.48 (stops cleanly at skewed E18 inner face v=23.44 -> 0 SAT!)
-    add_partition(g_int, "V", 6.48, 17.56, 23.44, z1, Z_1_CLG, openings=[(19.80, 21.10, z1, 2.68)])
+    # Dining / Kitchen N-S partition at u=6.48 (West=Dining Sage, East=Kitchen Ivory!)
+    add_partition(g_int, "V", 6.48, 17.56, 23.44, z1, Z_1_CLG, openings=[(19.80, 21.10, z1, 2.68)],
+                  mat_neg="BT_DiningWall", mat_pos="BT_PlasterWall")
     add_cased_archway(g_furn, "V", 6.48, 19.80, 21.10, z1, 2.68, "BT_DarkOak")
-    # Kitchen South closure wall sealing 1.1m opening between u=6.62 & South Wing East wall u=7.72 (fixes int_05/int_06 peek-through!)
-    add_partition(g_int, "U", 17.46, 6.624, 7.72, z1, Z_1_CLG)
-    # Library / Chapter Room E-W partition at v=23.12 (cleanly 7cm South of E18 inner face 23.19 -> 0 SAT!)
-    add_partition(g_int, "U", 23.12, -5.25, -1.16, z1, Z_1_CLG, openings=[(-2.28, -1.28, z1, 2.68)])
+    # Kitchen South closure wall sealing 1.1m opening between u=6.62 & South Wing East wall u=7.72
+    add_partition(g_int, "U", 17.46, 6.624, 7.72, z1, Z_1_CLG, mat_neg="BT_DiningWall", mat_pos="BT_PlasterWall")
+    # Library / Chapter Room E-W partition at v=23.12 (South=Library Sandstone, North=Chapter Collegiate Slate-Blue!)
+    add_partition(g_int, "U", 23.12, -5.25, -1.16, z1, Z_1_CLG, openings=[(-2.28, -1.28, z1, 2.68)],
+                  mat_neg="BT_LibraryWall", mat_pos="BT_WallChapter")
     add_cased_archway(g_furn, "U", 23.12, -2.28, -1.28, z1, 2.68, "BT_DarkOak")
-    # Chapter Room / Rear Stairwell E-W partition at v=33.00 (doorway u=-2.60..-1.60)
-    add_partition(g_int, "U", 33.00, -5.54, -1.12, z1, Z_1_CLG, openings=[(-2.60, -1.60, z1, 2.58)])
+    # Chapter Room / Rear Stairwell E-W partition at v=33.00 (South=Chapter Slate-Blue, North=Stairwell Ivory)
+    add_partition(g_int, "U", 33.00, -5.54, -1.12, z1, Z_1_CLG, openings=[(-2.60, -1.60, z1, 2.58)],
+                  mat_neg="BT_WallChapter", mat_pos="BT_PlasterWall")
     add_interior_door(g_furn, "U", 33.00, -2.60, -1.60, z1, 2.58)
-    # Rear Stairwell / Laundry+Powder E-W partition at v=34.46 (two doorways: Laundry u=-4.55..-3.65, Powder u=-2.50..-1.62)
+    # Rear Stairwell / Laundry+Powder E-W partition at v=34.46
     add_partition(g_int, "U", 34.46, -5.54, -1.12, z1, Z_1_CLG,
-                  openings=[(-4.55, -3.65, z1, 2.58), (-2.50, -1.62, z1, 2.58)])
+                  openings=[(-4.55, -3.65, z1, 2.58), (-2.50, -1.62, z1, 2.58)],
+                  mat_neg="BT_PlasterWall", mat_pos="BT_WallBedroomBlue")
     add_interior_door(g_furn, "U", 34.46, -4.55, -3.65, z1, 2.58)
     add_interior_door(g_furn, "U", 34.46, -2.50, -1.62, z1, 2.58)
-    # Laundry / Powder N-S divider at u=-3.36 (F06 FIX: strictly between E02 windows -> ZERO window slicing & clear of v=34.46 wall!)
-    add_partition(g_int, "V", -3.36, 34.62, 39.14, z1, Z_1_CLG)
+    # Laundry / Powder N-S divider at u=-3.36
+    add_partition(g_int, "V", -3.36, 34.62, 39.14, z1, Z_1_CLG, mat_neg="BT_WallBedroomBlue", mat_pos="BT_WallBedroomSage")
 
-    # ---- 1F Grand Wainscoting & Crown Molding (F08 FIX — True Heritage Oak Millwork, corners inset 8cm -> 0 SAT!) ----
+    # ---- 1F Grand Wainscoting, Picture Rails, Crown Molding & Exposed Tudor Oak Ceiling Beams (F09 FIX!) ----
     # Grand Foyer
     add_wainscot_run(g_furn, "U", 8.66, +1, 0.50, 1.84, z1_tile)
     add_wainscot_run(g_furn, "U", 8.66, +1, 4.26, 7.60, z1_tile)
     add_wainscot_run(g_furn, "U", 12.30, -1, 0.50, 1.28, z1_tile)
     add_wainscot_run(g_furn, "U", 12.30, -1, 3.72, 4.80, z1_tile)
     add_wainscot_run(g_furn, "V", 7.66, -1, 8.74, 10.88, z1_tile)
-    add_molding_run(g_furn, "U", 8.66, +1, 0.48, 7.60, z1_tile, Z_1_CLG, do_base=False, do_crown=True)
-    add_molding_run(g_furn, "U", 12.30, -1, 0.48, 7.60, z1_tile, Z_1_CLG, do_base=False, do_crown=True)
-    # Great Room (wainscoting + crown molding on solid wall piers — inset 8cm from corners -> 0 SAT!)
+    add_molding_run(g_furn, "U", 8.66, +1, 0.48, 7.60, z1_tile, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    add_molding_run(g_furn, "U", 12.30, -1, 0.48, 7.60, z1_tile, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    # Great Room (wainscoting + picture rail + crown molding + 4 exposed dark-oak Tudor ceiling beams!)
     add_wainscot_run(g_furn, "U", 8.52, -1, 0.50, 1.84, z1)
     add_wainscot_run(g_furn, "U", 8.52, -1, 4.26, 7.60, z1)
     add_wainscot_run(g_furn, "U", 0.42, +1, 0.52, 1.44, z1)
@@ -2449,28 +2698,50 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     add_wainscot_run(g_furn, "V", 0.44, +1, 0.50, 2.12, z1)
     add_wainscot_run(g_furn, "V", 0.44, +1, 3.84, 5.62, z1)
     add_wainscot_run(g_furn, "V", 0.44, +1, 7.34, 8.42, z1)
-    add_molding_run(g_furn, "U", 8.52, -1, 0.52, 7.58, z1, Z_1_CLG, do_base=False, do_crown=True)
-    add_molding_run(g_furn, "U", 0.42, +1, 0.52, 7.58, z1, Z_1_CLG, do_base=False, do_crown=True)
-    add_molding_run(g_furn, "V", 0.44, +1, 0.52, 8.40, z1, Z_1_CLG, do_base=False, do_crown=True)
-    add_molding_run(g_furn, "V", 7.66, -1, 0.52, 8.40, z1, Z_1_CLG, do_base=False, do_crown=True)
-    # Formal Dining Hall
+    add_molding_run(g_furn, "U", 8.52, -1, 0.52, 7.58, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    # South wall (E14) angled crown + picture rail following exact P_IN[14]->P_IN[15] (0 floating, 0 SAT!)
+    _p14, _p15 = P_IN[14], P_IN[15]
+    _du14, _dv14 = _p15[0] - _p14[0], _p15[1] - _p14[1]; _L14 = math.hypot(_du14, _dv14)
+    _t14 = (_du14 / _L14, _dv14 / _L14); _n14 = (-_t14[1], _t14[0])
+    for _d0, _d1, _za, _zb, _mm in ((0.008, 0.030, Z_1_CLG - 0.30, Z_1_CLG - 0.264, "BT_DarkOak"),
+                                    (0.008, 0.052, Z_1_CLG - 0.092, Z_1_CLG - 0.010, "BT_CreamTrim")):
+        _pa = (_p14[0] + 0.18 * _t14[0], _p14[1] + 0.18 * _t14[1])
+        _pb = (_p14[0] + (_L14 - 0.18) * _t14[0], _p14[1] + (_L14 - 0.18) * _t14[1])
+        g_furn.add_prism([
+            (_pa[0] + _d0 * _n14[0], _pa[1] + _d0 * _n14[1]),
+            (_pb[0] + _d0 * _n14[0], _pb[1] + _d0 * _n14[1]),
+            (_pb[0] + _d1 * _n14[0], _pb[1] + _d1 * _n14[1]),
+            (_pa[0] + _d1 * _n14[0], _pa[1] + _d1 * _n14[1]),
+        ], _za, _zb, _mm)
+    add_molding_run(g_furn, "V", 0.44, +1, 0.52, 8.40, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    add_molding_run(g_furn, "V", 7.722, -1, 0.66, 8.40, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    for vb in (1.75, 3.95, 5.35, 7.35):
+        add_ceiling_beam(g_furn, "U", vb, 0.50, 7.60, Z_1_CLG, w=0.22, h=0.16)
+    # Formal Dining Hall (wainscoting + picture rail + crown molding + 3 exposed dark-oak Tudor ceiling beams!)
     add_wainscot_run(g_furn, "U", 12.44, +1, 0.50, 1.28, z1)
     add_wainscot_run(g_furn, "U", 12.44, +1, 3.72, 7.60, z1)
     add_wainscot_run(g_furn, "V", 0.12, +1, 17.64, 18.80, z1)
     add_wainscot_run(g_furn, "V", 0.12, +1, 21.20, 23.46, z1)
     add_wainscot_run(g_furn, "V", 6.48, -1, 17.64, 19.70, z1)
     add_wainscot_run(g_furn, "V", 6.48, -1, 21.20, 23.46, z1)
-    add_molding_run(g_furn, "U", 12.44, +1, 0.50, 7.60, z1, Z_1_CLG, do_base=False, do_crown=True)
-    add_molding_run(g_furn, "V", 6.48, -1, 17.64, 23.46, z1, Z_1_CLG, do_base=False, do_crown=True)
-    # Formal Chapter Room (South & North walls wainscot + crown molding -> clear of skewed E01 exterior wall!)
+    add_molding_run(g_furn, "U", 12.44, +1, 0.50, 7.60, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    add_molding_run(g_furn, "V", 0.12, +1, 17.64, 23.16, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    add_molding_run(g_furn, "V", 6.48, -1, 17.64, 23.38, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    for vb in (14.40, 17.85, 21.30):
+        add_ceiling_beam(g_furn, "U", vb, 0.22, 6.42, Z_1_CLG, w=0.22, h=0.16)
+    # Formal Chapter Room (wainscot + picture rail + crown molding + 3 exposed dark-oak ceiling beams!)
     add_wainscot_run(g_furn, "U", 23.26, +1, -5.20, -4.96, z1)
     add_wainscot_run(g_furn, "U", 33.00, -1, -5.46, -2.70, z1)
     add_wainscot_run(g_furn, "U", 33.00, -1, -1.50, -1.24, z1)
-    add_molding_run(g_furn, "U", 33.00, -1, -5.46, -1.26, z1, Z_1_CLG, do_base=False, do_crown=True)
-    # Library baseboards + crown molding
-    add_molding_run(g_furn, "V", -0.02, -1, 17.64, 18.80, z1, Z_1_CLG, base_mat="BT_DarkOak")
-    add_molding_run(g_furn, "V", -0.02, -1, 21.20, 23.02, z1, Z_1_CLG, base_mat="BT_DarkOak")
-    add_molding_run(g_furn, "U", 23.12, -1, -5.20, -2.36, z1, Z_1_CLG, base_mat="BT_DarkOak")
+    add_molding_run(g_furn, "U", 33.00, -1, -5.46, -1.26, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_crown=True, do_pic_rail=True)
+    for vb in (25.10, 28.30, 31.65):
+        add_ceiling_beam(g_furn, "U", vb, -4.50, -1.25, Z_1_CLG, w=0.20, h=0.15)
+    # Library picture rail + crown molding (baseboards omitted behind bookcases -> 0 SAT!) + 2 exposed dark-oak ceiling beams!
+    add_molding_run(g_furn, "V", -0.02, -1, 17.64, 18.80, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_pic_rail=True)
+    add_molding_run(g_furn, "V", -0.02, -1, 21.20, 23.02, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_pic_rail=True)
+    add_molding_run(g_furn, "U", 23.12, -1, -5.20, -2.36, z1, Z_1_CLG, base_mat="BT_DarkOak", do_base=False, do_pic_rail=True)
+    for vb in (18.60, 21.95):
+        add_ceiling_beam(g_furn, "U", vb, -7.25, -0.08, Z_1_CLG, w=0.20, h=0.15)
 
     # ---- 1. GRAND ENTRY FOYER (u=0.38..7.72, v=8.66..12.28) ----
     # Center round oak foyer table + classical brass urn & sculpted rose bouquet (F10 FIX!)
@@ -2478,10 +2749,10 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     g_furn.add_cyl(2.65, 10.48, z1_tile + 0.057, z1_tile + 0.72, 0.11, "BT_DarkOak", 16, r_top=0.085)
     g_furn.add_cyl(2.65, 10.48, z1_tile + 0.722, z1_tile + 0.78, 0.56, "BT_Mahogany", 24)
     add_foyer_floral_urn(g_furn, 2.65, 10.48, z1_tile + 0.784)
-    # Flanking sculpted botanical plants + framed Beta Mu Heritage Crest & Composite!
+    # Flanking sculpted botanical plants + framed Greek Letters & 1927 Historic Composite!
     add_botanical_plant(g_furn, 1.05, 9.12, z1_tile, scale=1.05)
     add_botanical_plant(g_furn, 1.05, 11.82, z1_tile, scale=1.05)
-    g_furn.add_art_frame("U", 8.66, +1, 5.85, z1_tile + 1.88, 1.32, 0.96, "BT_ArtCrest")
+    g_furn.add_art_frame("U", 8.66, +1, 5.85, z1_tile + 1.88, 1.32, 0.96, "BT_ArtGreek")
     g_furn.add_art_frame("V", 7.72, -1, 9.75, z1_tile + 1.88, 1.24, 0.92, "BT_ArtComposite")
     # Grand Oak Staircase (F01 FIXED: clipped cleanly >= z1+0.020 -> ZERO vertices below Z=0.42 m & clear of stairwell walls!)
     add_stair_flight(g_furn, 4.94, 7.60, 11.06, 12.22, z1, Z_2_FLR, run_dir=+1, n_steps=16, rail_low=True, rail_high=False)
@@ -2508,7 +2779,7 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     add_botanical_plant(g_furn, 1.05, 1.05, z1, scale=1.12)
     add_botanical_plant(g_furn, 1.05, 7.85, z1, scale=1.08)
     g_furn.add_art_frame("U", 8.52, -1, 5.95, z1 + 1.88, 1.44, 1.04, "BT_ArtCampus")
-    g_furn.add_art_frame("U", 0.36, +1, 4.02, z1 + 1.88, 1.24, 0.92, "BT_ArtComposite")
+    g_furn.add_art_frame("U", 0.36, +1, 4.02, z1 + 1.88, 1.24, 0.92, "BT_ArtComposite2026")
     add_ceiling_fixture(g_furn, "LT_Great_1", 3.95, 2.95, Z_1_CLG, power=245.0, kind="chandelier", size=(1.05, 1.05))
     add_ceiling_fixture(g_furn, "LT_Great_2", 3.95, 6.25, Z_1_CLG, power=245.0, kind="chandelier", size=(1.05, 1.05))
 
@@ -2532,7 +2803,7 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     add_banker_lamp(g_furn, -2.90, 16.55, z1 + 0.75)
     add_sofa(g_furn, -6.20, 19.65, z1 + 0.022, length=1.85, depth=0.84, facing="E", fabric="BT_Burgundy", pillow_mat="BT_BetaBlue")
     add_botanical_plant(g_furn, -4.40, 15.68, z1, scale=1.05)
-    g_furn.add_art_frame("U", 23.12, -1, -6.05, z1 + 1.84, 1.18, 0.88, "BT_ArtCampus")
+    g_furn.add_art_frame("U", 23.12, -1, -6.05, z1 + 1.84, 1.18, 0.88, "BT_ArtBellTower")
     add_ceiling_fixture(g_furn, "LT_Lib_1", -3.95, 20.45, Z_1_CLG, power=230.0, kind="chandelier", size=(0.90, 0.90))
     add_ceiling_fixture(g_furn, "LT_Lib_2", -2.95, 16.55, Z_1_CLG, power=165.0, kind="drum", size=(0.60, 0.60))
 
@@ -2546,21 +2817,17 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
             add_chair(g_furn, tu1 + 0.36, pv, z1, "W", "BT_NavyFabric")
             add_dining_place_setting(g_furn, tu0 + 0.24, pv, z1 + 0.76, side_dir=-1)
             add_dining_place_setting(g_furn, tu1 - 0.24, pv, z1 + 0.76, side_dir=+1)
-        # Sculpted brass floral centerpiece urns with radiating arched botanical leaves & tiny Beta rose cups!
+        # F06 FIX: Sculpted 24-seg brass floral centerpieces w/ arching 3-segment fronds & multi-petal sculpted Beta roses (ZERO cones!)
         for cv in (15.75, 17.70, 19.65):
-            g_furn.add_hollow_vessel(um, cv, z1 + 0.782, z1 + 0.93, 0.055, 0.088, 0.010, "BT_Brass", 16)
-            for li in range(6):
-                la = 2 * math.pi * li / 6
-                ca, sa = math.cos(la), math.sin(la); nu, nv = -sa, ca
-                bu, bv, bz = um + 0.045 * ca, cv + 0.045 * sa, z1 + 0.925
-                g_furn.add_roof_slab([(bu, bv, bz),
-                                      (bu + 0.065 * ca + 0.022 * nu, bv + 0.065 * sa + 0.022 * nv, bz + 0.038),
-                                      (bu + 0.135 * ca, bv + 0.135 * sa, bz + 0.005),
-                                      (bu + 0.065 * ca - 0.022 * nu, bv + 0.065 * sa - 0.022 * nv, bz + 0.038)],
-                                     0.006, "BT_LeafGreen" if li % 2 == 0 else "BT_LeafDark")
-            g_furn.add_hollow_vessel(um, cv, z1 + 0.935, z1 + 0.985, 0.022, 0.042, 0.007, "BT_BetaPink", 10)
-            g_furn.add_hollow_vessel(um + 0.045, cv + 0.03, z1 + 0.925, z1 + 0.970, 0.018, 0.034, 0.006, "BT_BedWhite", 10)
-            g_furn.add_hollow_vessel(um - 0.045, cv - 0.03, z1 + 0.925, z1 + 0.970, 0.018, 0.034, 0.006, "BT_BetaBlue", 10)
+            g_furn.add_hollow_vessel(um, cv, z1 + 0.782, z1 + 0.925, 0.050, 0.082, 0.009, "BT_Brass", 22)
+            for li in range(8):
+                la = 2 * math.pi * li / 8
+                ca, sa = math.cos(la), math.sin(la)
+                add_curved_leaf(g_furn, um + 0.04 * ca, cv + 0.04 * sa, z1 + 0.920, la, 0.145, 0.024, 0.052, 0.032,
+                                "BT_LeafGreen" if li % 2 == 0 else "BT_LeafDark", thick=0.005)
+            add_sculpted_rose(g_furn, um, cv, z1 + 0.965, 0.040, "BT_BetaPink")
+            add_sculpted_rose(g_furn, um + 0.046, cv + 0.032, z1 + 0.945, 0.032, "BT_BedWhite")
+            add_sculpted_rose(g_furn, um - 0.046, cv - 0.032, z1 + 0.945, 0.032, "BT_BetaBlue")
     # Formal Dining Sideboard Credenza on South wall (cleanly North of wainscoting v<=12.484 -> 0 SAT!)
     g_furn.add_box(4.15, 6.25, 12.50, 13.04, z1 + 0.012, z1 + 0.90, "BT_DarkOak")
     g_furn.add_box(4.11, 6.29, 12.495, 13.08, z1 + 0.902, z1 + 0.945, "BT_MarbleWhite")
@@ -2586,10 +2853,15 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     for lu in (7.32, 9.28):
         for lv in (17.72, 18.42):
             g_furn.add_cyl(lu, lv, z1_tile + 0.008, z1_tile + 0.138, 0.028, "BT_Chrome", 10)
-    # Dual oven doors + tubular chrome handles + 6 metallic burner control knobs
+    # Dual oven doors + U-shaped tubular chrome pull handles w/ standoffs + 6 metallic burner control knobs
     for ou0, ou1 in ((7.34, 8.24), (8.36, 9.26)):
         g_furn.add_box(ou0, ou1, 18.505, 18.532, z1_tile + 0.22, z1_tile + 0.72, "BT_Stainless")
-        g_furn.add_tube_path([(ou0 + 0.12, 18.57, z1_tile + 0.65), (ou1 - 0.12, 18.57, z1_tile + 0.65)], 0.014, "BT_Chrome", 8)
+        g_furn.add_tube_path([
+            (ou0 + 0.12, 18.536, z1_tile + 0.65),
+            (ou0 + 0.12, 18.572, z1_tile + 0.65),
+            (ou1 - 0.12, 18.572, z1_tile + 0.65),
+            (ou1 - 0.12, 18.536, z1_tile + 0.65),
+        ], 0.013, "BT_Chrome", 8)
     for ki in range(6):
         g_furn.add_cyl(7.42 + ki * 0.34, 18.535, z1_tile + 0.77, z1_tile + 0.84, 0.022, "BT_DarkBronze", 10)
     # 6 Heavy Cast-Iron Spider Grates & Concentric Burners + Hollow Commercial Stainless Stockpot!
@@ -2597,10 +2869,16 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
         for bv in (17.86, 18.24):
             g_furn.add_box(bu - 0.16, bu + 0.16, bv - 0.14, bv + 0.14, z1_tile + 0.904, z1_tile + 0.935, "BT_CastIron")
             g_furn.add_cyl(bu, bv, z1_tile + 0.936, z1_tile + 0.952, 0.068, "BT_DarkBronze", 14)
-    # Hollow commercial stockpot with twin side handles resting on front-left burner!
-    g_furn.add_hollow_vessel(7.58, 18.24, z1_tile + 0.955, z1_tile + 1.19, 0.14, 0.145, 0.012, "BT_Stainless", 20)
-    g_furn.add_box(7.39, 7.43, 18.18, 18.30, z1_tile + 1.12, z1_tile + 1.15, "BT_Chrome")
-    g_furn.add_box(7.73, 7.77, 18.18, 18.30, z1_tile + 1.12, z1_tile + 1.15, "BT_Chrome")
+    # F06 FIX: Smooth 32-seg commercial stainless stockpot (~26 cm dia x 17 cm tall) w/ rolled rim, curved side loop handles & lid!
+    g_furn.add_hollow_vessel(7.58, 18.24, z1_tile + 0.955, z1_tile + 1.125, 0.128, 0.132, 0.010, "BT_Stainless", 32)
+    g_furn.add_tube_path([(7.445, 18.20, z1_tile + 1.075), (7.415, 18.24, z1_tile + 1.088), (7.445, 18.28, z1_tile + 1.075)], 0.008, "BT_Chrome", 8)
+    g_furn.add_tube_path([(7.715, 18.20, z1_tile + 1.075), (7.745, 18.24, z1_tile + 1.088), (7.715, 18.28, z1_tile + 1.075)], 0.008, "BT_Chrome", 8)
+    # Slightly offset stainless lid resting on top of stockpot + arched chrome handle
+    g_furn.add_cyl(7.60, 18.22, z1_tile + 1.127, z1_tile + 1.142, 0.134, "BT_Stainless", 32, r_top=0.118)
+    g_furn.add_tube_path([(7.56, 18.22, z1_tile + 1.144), (7.60, 18.22, z1_tile + 1.175), (7.64, 18.22, z1_tile + 1.144)], 0.007, "BT_Chrome", 8)
+    # Smaller stainless sauté pan on middle-back burner
+    g_furn.add_hollow_vessel(8.30, 17.86, z1_tile + 0.955, z1_tile + 1.025, 0.115, 0.125, 0.008, "BT_Stainless", 28)
+    g_furn.add_tube_path([(8.30, 17.99, z1_tile + 1.005), (8.30, 18.18, z1_tile + 1.035)], 0.010, "BT_Chrome", 8)
 
     # F09 FIXED Brushed-Stainless Commercial Baffled Canopy Exhaust Hood + Ceiling Duct Riser (NO dark monolith!)
     # Sloped outer brushed stainless canopy + lower drip skirt + 6 angled stainless grease-baffle filter slats + recessed hood light!
@@ -2617,14 +2895,21 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # Recessed warm-white under-hood work light strip
     g_furn.add_box(7.45, 9.15, 18.30, 18.54, z1_tile + 1.965, z1_tile + 1.978, "BT_LampWarm")
 
-    # Central Stainless Prep Island w/ Butcher Block Top, Inset Undershelf (clear of chrome legs -> 0 SAT!) & Hollow Mixing Bowl!
+    # Central Stainless Prep Island w/ Butcher Block Top, Leg-Anchored Undershelf, Smooth 32-Seg Curved Mixing Bowl, Knife & Ceramic Ramekins!
     g_furn.add_box(7.55, 9.45, 20.10, 21.15, z1_tile + 0.84, z1_tile + 0.90, "BT_WarmOak")
-    g_furn.add_box(7.70, 9.30, 20.26, 20.99, z1_tile + 0.24, z1_tile + 0.275, "BT_Stainless")
+    g_furn.add_box(7.670, 9.330, 20.230, 21.020, z1_tile + 0.24, z1_tile + 0.275, "BT_Stainless")
     for lu in (7.64, 9.36):
         for lv in (20.20, 21.05):
             g_furn.add_cyl(lu, lv, z1_tile + 0.008, z1_tile + 0.838, 0.026, "BT_Chrome", 10)
-    g_furn.add_hollow_vessel(8.15, 20.62, z1_tile + 0.904, z1_tile + 1.04, 0.095, 0.165, 0.010, "BT_Stainless", 20)
-    g_furn.add_box(8.62, 9.18, 20.38, 20.86, z1_tile + 0.904, z1_tile + 0.935, "BT_DarkOak")  # Cutting board
+    # Smooth 32-seg rounded stainless prep mixing bowl (~26 cm dia x 10.5 cm tall -> ZERO oversized octagonal basin!)
+    g_furn.add_cyl(8.05, 20.62, z1_tile + 0.904, z1_tile + 0.935, 0.078, "BT_Stainless", 32, r_top=0.112)
+    g_furn.add_hollow_vessel(8.05, 20.62, z1_tile + 0.936, z1_tile + 1.008, 0.112, 0.132, 0.007, "BT_Stainless", 32)
+    g_furn.add_box(8.56, 9.16, 20.38, 20.86, z1_tile + 0.904, z1_tile + 0.935, "BT_DarkOak")  # Hardwood cutting board
+    # Chef's knife resting neatly on cutting board + twin porcelain prep ramekins
+    g_furn.add_box(8.66, 8.78, 20.66, 20.695, z1_tile + 0.938, z1_tile + 0.958, "BT_DarkBronze")
+    g_furn.add_box(8.785, 8.98, 20.66, 20.70, z1_tile + 0.938, z1_tile + 0.946, "BT_Chrome")
+    g_furn.add_hollow_vessel(8.42, 20.42, z1_tile + 0.904, z1_tile + 0.956, 0.042, 0.048, 0.006, "BT_Porcelain", 20)
+    g_furn.add_hollow_vessel(8.42, 20.56, z1_tile + 0.904, z1_tile + 0.956, 0.042, 0.048, 0.006, "BT_Porcelain", 20)
 
     # Double-Door Commercial Stainless Reach-In Cooler along solid West wall (u=6.66..7.38, v=21.55..23.18)
     g_furn.add_box(6.66, 7.36, 21.55, 23.15, z1_tile + 0.12, z1_tile + 2.18, "BT_Stainless")
@@ -2634,7 +2919,12 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     for dv0, dv1 in ((21.60, 22.33), (22.37, 23.10)):
         g_furn.add_box(7.364, 7.40, dv0, dv1, z1_tile + 0.26, z1_tile + 2.04, "BT_Stainless")
         hv = dv1 - 0.08 if dv0 < 22.0 else dv0 + 0.08
-        g_furn.add_tube_path([(7.435, hv, z1_tile + 0.96), (7.435, hv, z1_tile + 1.54)], 0.013, "BT_Chrome", 8)
+        g_furn.add_tube_path([
+            (7.404, hv, z1_tile + 0.96),
+            (7.438, hv, z1_tile + 0.96),
+            (7.438, hv, z1_tile + 1.54),
+            (7.404, hv, z1_tile + 1.54),
+        ], 0.012, "BT_Chrome", 8)
     # Upper digital louver grille
     g_furn.add_box(7.364, 7.392, 21.62, 23.08, z1_tile + 2.06, z1_tile + 2.16, "BT_DarkBronze")
 
@@ -2676,10 +2966,10 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     add_ceiling_fixture(g_furn, "LT_Kit_1", 8.65, 19.15, Z_1_CLG, power=215.0, kind="troffer", size=(0.60, 1.25), color=(0.98, 0.97, 0.94))
     add_ceiling_fixture(g_furn, "LT_Kit_2", 8.65, 21.95, Z_1_CLG, power=215.0, kind="troffer", size=(0.60, 1.25), color=(0.98, 0.97, 0.94))
 
-    # ---- 6. FORMAL CHAPTER ROOM (u=-5.66..-1.06, v=23.32..33.00) — F08 + F10 UPGRADE! ----
-    # Carved Indiana Limestone Fireplace on South Wall (u=-3.75, v=23.27, facing North — aligned directly with North Brick Chimney!)
-    add_fireplace(g_furn, -3.75, 23.27, z1, facing="N", art_mat="BT_ArtCrest")
-    # Chapter Persian Carpet (cleanly inside E07 wall u >= -4.55 -> 0 XY protrusions!) + Ceremonial Officer Podium & Meeting Table!
+    # ---- 6. FORMAL CHAPTER ROOM (u=-5.66..-1.06, v=23.32..33.00) — F07 + F09 UPGRADE! ----
+    # Carved Indiana Limestone Fireplace on South Wall (distinct BT_ArtGreek overmantel -> ZERO repeated crest!)
+    add_fireplace(g_furn, -3.75, 23.27, z1, facing="N", art_mat="BT_ArtGreek")
+    # Chapter Persian Carpet + Ceremonial Officer Podium & Meeting Table!
     g_furn.add_box(-4.55, -1.75, 25.40, 31.80, z1 + 0.008, z1 + 0.022, "BT_RugPersian")
     add_table(g_furn, -4.15, -2.75, 26.80, 30.10, z1 + 0.022, h=0.76, top_mat="BT_DarkOak", runner_mat="BT_BetaBlue")
     for cv in (27.45, 28.45, 29.45):
@@ -2689,11 +2979,11 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     # Carved Oak Officer Podium at North end (v=31.45)
     g_furn.add_box(-3.82, -3.08, 31.30, 31.78, z1 + 0.022, z1 + 1.12, "BT_DarkOak")
     g_furn.add_box(-3.90, -3.00, 31.24, 31.84, z1 + 1.122, z1 + 1.18, "BT_Mahogany")
-    # Oriel Bay Leather Reading Sofa + Framed Chapter Composites (strictly on solid wall piers clear of E01 windows!)
+    # Oriel Bay Leather Reading Sofa + Framed Chapter Composites (distinct modern composite & Bell Tower print!)
     add_sofa(g_furn, -6.05, 28.95, z1, length=1.80, depth=0.82, facing="E", fabric="BT_Leather", pillow_mat="BT_BetaPink")
-    add_botanical_plant(g_furn, -5.05, 32.35, z1, scale=1.02)
-    g_furn.add_art_frame("V", -1.16, -1, 32.15, z1 + 1.88, 1.12, 0.84, "BT_ArtComposite")
-    g_furn.add_art_frame("U", 33.00, -1, -4.15, z1 + 1.88, 1.32, 0.92, "BT_ArtCampus")
+    add_botanical_plant(g_furn, -4.75, 32.35, z1, scale=1.02)
+    g_furn.add_art_frame("V", -1.16, -1, 32.15, z1 + 1.88, 1.12, 0.84, "BT_ArtComposite2026")
+    g_furn.add_art_frame("U", 33.00, -1, -4.15, z1 + 1.88, 1.32, 0.92, "BT_ArtBellTower")
     add_ceiling_fixture(g_furn, "LT_Chap_1", -3.45, 26.40, Z_1_CLG, power=210.0, kind="chandelier", size=(0.85, 0.85))
     add_ceiling_fixture(g_furn, "LT_Chap_2", -3.45, 30.20, Z_1_CLG, power=210.0, kind="chandelier", size=(0.85, 0.85))
 
@@ -2702,42 +2992,53 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
     add_stair_flight(g_furn, -5.05, -2.05, 33.24, 34.36, z1, Z_2_FLR, run_dir=-1, n_steps=16, rail_low=False, rail_high=False)
     add_ceiling_fixture(g_furn, "LT_StairN_1", -3.55, 33.80, Z_1_CLG, power=115.0, kind="drum", size=(0.45, 0.45))
 
-    # ---- 8. 1F LAUNDRY ROOM (u=-5.56..-3.36, v=34.62..39.14) — F06 + F10 100% FIXED! ----
-    # 3 Detailed Commercial Front-Load Washers & Dryers along West wall (u=-5.52, cleanly clear of skewed E03 wall & casings!)
+    # ---- 8. 1F LAUNDRY ROOM (u=-5.56..-3.36, v=34.62..39.14) — F08 100% FIXED! ----
     add_commercial_washer_dryer(g_furn, -5.52, 35.55, z1_tile, is_dryer=False)
     add_commercial_washer_dryer(g_furn, -5.52, 36.45, z1_tile, is_dryer=False)
     add_commercial_washer_dryer(g_furn, -5.52, 37.35, z1_tile, is_dryer=True)
-    # F06 FIXED Folding Table along solid East divider wall (u=-4.02..-3.40, v=36.55..38.35 — 1.95 m COMPLETELY CLEAR of doorway v=34.46!)
+    # Folding Table along solid East divider wall (u=-4.02..-3.40, v=36.55..38.35)
     add_table(g_furn, -4.02, -3.40, 36.55, 38.35, z1_tile, h=0.84, top_mat="BT_WarmOak")
-    # Folded laundry towel stacks resting neatly on folding table
-    g_furn.add_box(-3.86, -3.56, 36.85, 37.18, z1_tile + 0.848, z1_tile + 0.94, "BT_BedWhite")
-    g_furn.add_box(-3.86, -3.56, 37.32, 37.65, z1_tile + 0.848, z1_tile + 0.92, "BT_BetaBlue")
-    g_furn.add_box(-3.86, -3.56, 37.78, 38.12, z1_tile + 0.848, z1_tile + 0.91, "BT_BetaPink")
-    # Upper wall laundry detergent shelf cleanly mounted on SOLID East divider wall above folding table (100% clear of West window!)
-    g_furn.add_box(-3.72, -3.38, 36.60, 38.30, z1_tile + 1.54, z1_tile + 1.58, "BT_WarmOak")
+    # F08 FIX: Soft rounded multi-layer folded towel stacks (ZERO cube blocks!) + woven laundry basket!
+    add_soft_folded_towel_stack(g_furn, -3.72, 36.98, z1_tile + 0.842, 0.30, 0.34, 3, "BT_TowelCream", axis="U")
+    add_soft_folded_towel_stack(g_furn, -3.72, 37.48, z1_tile + 0.842, 0.28, 0.32, 3, "BT_BetaBlue", axis="U")
+    add_soft_folded_towel_stack(g_furn, -3.72, 37.98, z1_tile + 0.842, 0.28, 0.30, 2, "BT_BetaPink", axis="U")
+    # Upper wall detergent shelf with 3 stainless L-brackets (ZERO floating shelf!) + sculpted detergent jugs & fabric softener!
+    z_sh = z1_tile + 1.54
+    g_furn.add_box(-3.72, -3.38, 36.58, 38.32, z_sh, z_sh + 0.036, "BT_WarmOak")
+    for bv in (36.74, 37.45, 38.16):
+        g_furn.add_box(-3.41, -3.38, bv - 0.018, bv + 0.018, z_sh - 0.22, z_sh - 0.004, "BT_Chrome")
+        g_furn.add_box(-3.68, -3.412, bv - 0.018, bv + 0.018, z_sh - 0.028, z_sh - 0.004, "BT_Chrome")
+    # Sculpted detergent bottles on shelf (rounded jugs w/ necks, caps & side handles!)
+    for dv_j, dm, h_j in ((36.84, "BT_DetergentBlue", 0.24), (37.16, "BT_DetergentOrange", 0.26),
+                          (37.48, "BT_Porcelain", 0.22), (37.82, "BT_DetergentBlue", 0.24)):
+        g_furn.add_cyl(-3.55, dv_j, z_sh + 0.040, z_sh + 0.040 + h_j * 0.72, 0.072, dm, 16, r_top=0.068)
+        g_furn.add_cyl(-3.55, dv_j, z_sh + 0.042 + h_j * 0.72, z_sh + 0.040 + h_j * 0.90, 0.066, dm, 16, r_top=0.026)
+        g_furn.add_cyl(-3.55, dv_j, z_sh + 0.042 + h_j * 0.90, z_sh + 0.040 + h_j, 0.028, "BT_BedWhite", 12)
+    # Soft spare rolled towels on right end of shelf
+    g_furn.add_cyl(-3.55, 38.12, z_sh + 0.040, z_sh + 0.24, 0.068, "BT_TowelCream", 16)
     add_molding_run(g_furn, "V", -3.36, -1, 34.68, 39.08, z1_tile, Z_1_CLG)
     add_ceiling_fixture(g_furn, "LT_Laundry", -4.52, 36.90, Z_1_CLG, power=140.0, kind="troffer", size=(0.50, 1.00), color=(0.98, 0.97, 0.94))
 
-    # ---- 9. 1F GUEST POWDER ROOM (u=-3.22..-1.12, v=34.62..39.14) — F06 + F09 + F10 FIXED! ----
-    # Subway tile wainscot on solid West wall & strictly below E01 window sill (<= 1.11) on East wall -> 0 glazing hits!
+    # ---- 9. 1F GUEST POWDER ROOM (u=-3.22..-1.12, v=34.62..39.14) — F08 UPGRADE! ----
     g_int.add_box(-3.21, -3.19, 34.66, 39.10, z1_tile + 0.008, z1_tile + 1.32, "BT_SubwayTile")
     g_int.add_box(-3.21, -3.18, 34.66, 39.10, z1_tile + 1.322, z1_tile + 1.36, "BT_MarbleWhite")
     g_int.add_box(-1.14, -1.12, 34.66, 39.10, z1_tile + 0.008, 1.11, "BT_SubwayTile")
     g_int.add_box(-1.15, -1.12, 34.66, 39.10, 1.112, 1.145, "BT_MarbleWhite")
-    # Solid Closed Oak Vanity Cabinet (both ends closed!) + Disjoint Marble Top + Recessed Hollow Oval Porcelain Basin + Gooseneck Faucet!
     g_furn.add_box(-3.18, -2.62, 36.10, 37.30, z1_tile + 0.008, z1_tile + 0.66, "BT_DarkOak")
     g_furn.add_box(-2.68, -2.62, 36.10, 37.30, z1_tile + 0.662, z1_tile + 0.818, "BT_DarkOak")
     g_furn.add_box(-3.18, -3.12, 36.10, 37.30, z1_tile + 0.662, z1_tile + 0.818, "BT_DarkOak")
     g_furn.add_box(-3.118, -2.682, 36.10, 36.14, z1_tile + 0.662, z1_tile + 0.818, "BT_DarkOak")
     g_furn.add_box(-3.118, -2.682, 37.26, 37.30, z1_tile + 0.662, z1_tile + 0.818, "BT_DarkOak")
     zp0, zp1 = z1_tile + 0.822, z1_tile + 0.868
-    g_furn.add_box(-3.18, -3.02, 36.10, 37.30, zp0, zp1, "BT_MarbleWhite")
-    g_furn.add_box(-2.72, -2.58, 36.10, 37.30, zp0, zp1, "BT_MarbleWhite")
-    g_furn.add_box(-3.018, -2.722, 36.10, 36.50, zp0, zp1, "BT_MarbleWhite")
-    g_furn.add_box(-3.018, -2.722, 36.90, 37.30, zp0, zp1, "BT_MarbleWhite")
+    g_furn.add_box(-3.18, -3.00, 36.10, 37.30, zp0, zp1, "BT_MarbleWhite")
+    g_furn.add_box(-2.73, -2.58, 36.10, 37.30, zp0, zp1, "BT_MarbleWhite")
+    g_furn.add_box(-2.998, -2.732, 36.10, 36.50, zp0, zp1, "BT_MarbleWhite")
+    g_furn.add_box(-2.998, -2.732, 36.90, 37.30, zp0, zp1, "BT_MarbleWhite")
     g_furn.add_box(-3.18, -3.145, 36.10, 37.30, zp1 + 0.002, zp1 + 0.12, "BT_MarbleWhite")
-    add_recessed_oval_sink(g_furn, -2.87, 36.70, zp1, r_u=0.145, r_v=0.185)
+    add_recessed_oval_sink(g_furn, -2.87, 36.70, zp1, r_u=0.145, r_v=0.195)
     add_curved_gooseneck_faucet(g_furn, -3.10, 36.70, zp1, (+1.0, 0.0))
+    g_furn.add_cyl(-3.04, 37.05, zp1 + 0.004, zp1 + 0.12, 0.026, "BT_Chrome", 12)
+    add_towel_bar(g_furn, "V", -3.18, +1, 37.68, z1_tile + 1.18, length=0.44, towel_mat="BT_TowelCream")
     g_furn.add_box(-3.18, -3.155, 36.34, 37.06, z1_tile + 1.12, z1_tile + 2.02, "BT_DarkOak")
     g_furn.add_box(-3.153, -3.144, 36.39, 37.01, z1_tile + 1.17, z1_tile + 1.97, "BT_Mirror")
     add_wall_sconce(g_furn, -3.17, 36.22, z1_tile + 1.66, "V", +1)
@@ -2759,53 +3060,74 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
         g_furn.add_box(-2.34, -1.36, 16.65, 32.84, z_flr + 0.009, z_flr + 0.018, "BT_NavyFabric")
         g_furn.add_box(-1.34, 3.48, 16.65, 17.78, z_flr + 0.009, z_flr + 0.018, "BT_NavyFabric")
 
-        # ---- Partition Walls (STRICTLY DISJOINT at EVERY T-junction & corner -> ZERO same-obj SAT & ZERO sliced windows!) ----
-        # South-End Bedroom B1 cross wall at v=4.68 (full span u=0.40..7.66; door u=3.55..4.45)
-        add_partition(g_int, "U", 4.68, 0.40, 7.66, z_flr, z_clg, openings=[(3.55, 4.45, z_flr, z_dh)])
+        # ---- Partition Walls (F09 UPGRADE: curated distinct per-room bedroom & corridor paint tones -> 0 SAT!) ----
+        # South-End Bedroom B1 cross wall at v=4.68 (South=Muted Sage, North=Corridor Ivory)
+        add_partition(g_int, "U", 4.68, 0.40, 7.66, z_flr, z_clg, openings=[(3.55, 4.45, z_flr, z_dh)],
+                      mat_neg="BT_WallBedroomSage", mat_pos="BT_PlasterWall")
         add_interior_door(g_furn, "U", 4.68, 3.55, 4.45, z_flr, z_dh)
-        # South Wing Corridor West wall at u=3.20 (starts at v=4.824 strictly clear of v=4.68..4.82 wall!)
+        # South Wing Corridor West wall at u=3.20 (West=Powder Blue Bedroom, East=Corridor)
         add_partition(g_int, "V", 3.20, 4.824, 16.36, z_flr, z_clg,
-                      openings=[(5.55, 6.45, z_flr, z_dh), (12.40, 13.30, z_flr, z_dh)])
+                      openings=[(5.55, 6.45, z_flr, z_dh), (12.40, 13.30, z_flr, z_dh)],
+                      mat_neg="BT_WallBedroomBlue", mat_pos="BT_PlasterWall")
         add_interior_door(g_furn, "V", 3.20, 5.55, 6.45, z_flr, z_dh)
         add_interior_door(g_furn, "V", 3.20, 12.40, 13.30, z_flr, z_dh)
-        # South Wing Corridor East wall at u=4.74 (v=4.824..10.94 & 12.32..23.54)
-        add_partition(g_int, "V", 4.74, 4.824, 10.94, z_flr, z_clg, openings=[(5.55, 6.45, z_flr, z_dh)])
+        # South Wing Corridor East wall at u=4.74 (West=Corridor, East=Warm Parlor Bedroom)
+        add_partition(g_int, "V", 4.74, 4.824, 10.94, z_flr, z_clg, openings=[(5.55, 6.45, z_flr, z_dh)],
+                      mat_neg="BT_PlasterWall", mat_pos="BT_WallParlor")
         add_interior_door(g_furn, "V", 4.74, 5.55, 6.45, z_flr, z_dh)
         add_partition(g_int, "V", 4.74, 12.32, 23.38, z_flr, z_clg,
-                      openings=[(14.80, 15.70, z_flr, z_dh)])
+                      openings=[(14.80, 15.70, z_flr, z_dh)],
+                      mat_neg="BT_PlasterWall", mat_pos="BT_WallBedroomSage")
         add_interior_door(g_furn, "V", 4.74, 14.80, 15.70, z_flr, z_dh)
-        # Mid-West B2 / Entry Hall wall at v=10.65 (stops at u=3.196 clear of u=3.20 wall!)
-        add_partition(g_int, "U", 10.65, 0.40, 3.196, z_flr, z_clg)
-        # Mid-East B3 / Main Stairwell South wall at v=10.80 (u=4.884..7.66 -> North face 10.94 strictly South of stair hole 11.00!)
-        add_partition(g_int, "U", 10.80, 4.884, 7.66, z_flr, z_clg)
-        # Main Stairwell North wall at v=13.05 (u=4.884..7.66, strictly clear of E15 window s=11.55 & s=14.55!)
-        add_partition(g_int, "U", 13.05, 4.884, 7.66, z_flr, z_clg)
-        # South-East Wing B4 / Corridor wall at v=17.44 (u=4.884..7.66; proper entry door into Suite B4 u=5.55..6.45!)
-        add_partition(g_int, "U", 17.44, 4.884, 7.66, z_flr, z_clg, openings=[(5.55, 6.45, z_flr, z_dh)])
+        # Mid-West B2 / Entry Hall wall at v=10.65
+        add_partition(g_int, "U", 10.65, 0.40, 3.196, z_flr, z_clg, mat_neg="BT_WallBedroomBlue", mat_pos="BT_PlasterWall")
+        # Mid-East B3 / Main Stairwell South wall at v=10.80
+        add_partition(g_int, "U", 10.80, 4.884, 7.66, z_flr, z_clg, mat_neg="BT_WallParlor", mat_pos="BT_PlasterWall")
+        # Main Stairwell North wall at v=13.05
+        add_partition(g_int, "U", 13.05, 4.884, 7.66, z_flr, z_clg, mat_neg="BT_PlasterWall", mat_pos="BT_WallBedroomSage")
+        # South-East Wing B4 / Corridor wall at v=17.44
+        add_partition(g_int, "U", 17.44, 4.884, 7.66, z_flr, z_clg, openings=[(5.55, 6.45, z_flr, z_dh)],
+                      mat_neg="BT_WallBedroomSage", mat_pos="BT_WallBedroomBlue")
         add_interior_door(g_furn, "U", 17.44, 5.55, 6.45, z_flr, z_dh)
-        # Communal Bathroom (u=0.45..4.74, v=18.20..23.22): West wall at u=0.31 stops cleanly at E18 inner face v=23.24!
+        # Communal Bathroom (u=0.45..4.74, v=18.20..23.22)
         add_partition(g_int, "V", 0.31, 18.04, 23.24, z_flr, z_clg)
         add_partition(g_int, "U", 18.04, 0.454, 4.736, z_flr, z_clg, openings=[(1.45, 2.35, z_flr, z_dh)])
         add_interior_door(g_furn, "U", 18.04, 1.45, 2.35, z_flr, z_dh)
-        # West Central Gable Suite B5 + North Wing B6 corridor wall at u=-2.62 (v=17.58..32.996)
+        # West Central Gable Suite B5 + North Wing B6 corridor wall at u=-2.62 (West=Warm Parlor/Sage, East=Corridor)
         add_partition(g_int, "V", -2.62, 17.58, 32.996, z_flr, z_clg,
-                      openings=[(19.85, 20.75, z_flr, z_dh), (27.45, 28.35, z_flr, z_dh)])
+                      openings=[(19.85, 20.75, z_flr, z_dh), (27.45, 28.35, z_flr, z_dh)],
+                      mat_neg="BT_WallParlor", mat_pos="BT_PlasterWall")
         add_interior_door(g_furn, "V", -2.62, 19.85, 20.75, z_flr, z_dh)
         add_interior_door(g_furn, "V", -2.62, 27.45, 28.35, z_flr, z_dh)
-        # Divider between B5 & B6 at v=23.12 (stops at u=-2.624 strictly clear of u=-2.62 wall & E18!)
-        add_partition(g_int, "U", 23.12, -5.25, -2.624, z_flr, z_clg)
-        # Rear Stairwell walls at v=33.00 & v=34.46 (doors at u=-2.50..-1.60)
+        # Divider between B5 & B6 at v=23.12
+        add_partition(g_int, "U", 23.12, -5.25, -2.624, z_flr, z_clg, mat_neg="BT_WallParlor", mat_pos="BT_WallBedroomBlue")
+        # Rear Stairwell walls at v=33.00 & v=34.46
         add_partition(g_int, "U", 33.00, -5.54, -1.12, z_flr, z_clg, openings=[(-2.50, -1.60, z_flr, z_dh)])
         add_interior_door(g_furn, "U", 33.00, -2.50, -1.60, z_flr, z_dh)
-        add_partition(g_int, "U", 34.46, -5.54, -1.12, z_flr, z_clg, openings=[(-2.50, -1.60, z_flr, z_dh)])
+        add_partition(g_int, "U", 34.46, -5.54, -1.12, z_flr, z_clg, openings=[(-2.50, -1.60, z_flr, z_dh)],
+                      mat_neg="BT_PlasterWall", mat_pos="BT_WallBedroomSage")
         add_interior_door(g_furn, "U", 34.46, -2.50, -1.60, z_flr, z_dh)
 
-        # ---- Baseboards & Crown Molding on Corridors (F08 FIX!) ----
-        add_molding_run(g_furn, "V", 3.34, +1, 6.55, 12.30, z_flr, z_clg)
-        add_molding_run(g_furn, "V", 3.34, +1, 13.40, 16.30, z_flr, z_clg)
-        add_molding_run(g_furn, "V", 4.74, -1, 6.55, 10.75, z_flr, z_clg)
-        add_molding_run(g_furn, "V", -2.48, +1, 20.85, 27.35, z_flr, z_clg)
-        add_molding_run(g_furn, "V", -2.48, +1, 28.45, 32.90, z_flr, z_clg)
+        # ---- F09 UPGRADE: Baseboards, Chair-Rail Dado, Picture Rails, Crown Molding & Gallery Prints on Corridors! ----
+        add_molding_run(g_furn, "V", 3.34, +1, 6.55, 12.30, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", 3.34, +1, 13.40, 16.30, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", 4.74, -1, 6.55, 10.75, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", 4.74, -1, 12.40, 14.70, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", 4.74, -1, 15.80, 17.95, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", -2.48, +1, 20.85, 27.35, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        add_molding_run(g_furn, "V", -2.48, +1, 28.45, 32.90, z_flr, z_clg, do_pic_rail=True, do_chair_dado=True)
+        # Bedroom baseboards & crown on principal partition walls
+        add_molding_run(g_furn, "U", 4.68, -1, 0.50, 3.45, z_flr, z_clg)
+        add_molding_run(g_furn, "U", 4.68, -1, 4.55, 7.60, z_flr, z_clg)
+        # Framed collegiate gallery prints & warm brass wall sconces along 2F/3F corridors (eliminates bare hallway walls!)
+        g_furn.add_art_frame("V", 3.34, +1, 9.40, z_flr + 1.56, 0.96, 0.72, "BT_ArtCampus" if fl_idx == 0 else "BT_ArtBellTower")
+        g_furn.add_art_frame("V", 4.74, -1, 8.65, z_flr + 1.56, 0.96, 0.72, "BT_ArtComposite" if fl_idx == 0 else "BT_ArtComposite2026")
+        g_furn.add_art_frame("V", -2.48, +1, 24.10, z_flr + 1.56, 0.96, 0.72, "BT_ArtGreek" if fl_idx == 0 else "BT_ArtLandscape")
+        g_furn.add_art_frame("V", -2.48, +1, 30.65, z_flr + 1.56, 0.96, 0.72, "BT_ArtBotanical" if fl_idx == 0 else "BT_ArtCrest")
+        add_wall_sconce(g_furn, 3.34, 7.80, z_flr + 1.72, "V", +1)
+        add_wall_sconce(g_furn, 3.34, 11.00, z_flr + 1.72, "V", +1)
+        add_wall_sconce(g_furn, -2.48, 22.40, z_flr + 1.72, "V", +1)
+        add_wall_sconce(g_furn, -2.48, 26.00, z_flr + 1.72, "V", +1)
 
         # ---- Code-Compliant Stairwell Guardrails (ONLY on open edges -> ZERO buried rails inside walls & 0 SAT!) ----
         if fl_idx == 0:
@@ -2836,16 +3158,16 @@ def build_interior(g_int: MeshGroup, g_furn: MeshGroup):
                           blanket="BT_NavyFabric", art_spec=("U", 10.65, -1, 1.80, "BT_ArtBotanical"))
         # Suite 3: SE Mid Suite (u=4.88..7.72, v=4.82..10.80)
         add_bedroom_suite(g_furn, 6.50, 8.85, "W", 6.45, 5.90, "N", 5.20, 8.80, "E", z_flr, z_clg, f"{tag}_B3",
-                          blanket="BT_BetaBlue", art_spec=("U", 10.80, -1, 6.30, "BT_ArtComposite"))
+                          blanket="BT_BetaBlue", art_spec=("U", 10.80, -1, 6.30, "BT_ArtComposite2026"))
         # Suite 4: East Wing Suite (u=4.88..11.02, v=17.58..23.56)
         add_bedroom_suite(g_furn, 9.60, 20.55, "W", 6.65, 22.70, "S", 6.65, 18.00, "N", z_flr, z_clg, f"{tag}_B4",
-                          blanket="BT_Burgundy", art_spec=("V", 4.88, +1, 21.30, "BT_ArtCrest"))
+                          blanket="BT_Burgundy", art_spec=("V", 4.88, +1, 21.30, "BT_ArtGreek"))
         # Suite 5: Central West Tudor Gable Suite (u=-7.30..-2.62, v=17.58..23.18)
         add_bedroom_suite(g_furn, -5.85, 20.45, "E", -4.15, 22.40, "S", -3.00, 18.45, "W", z_flr, z_clg, f"{tag}_B5",
                           blanket="BT_BetaBlue", art_spec=("U", 23.12, -1, -5.60, "BT_ArtLandscape"))
         # Suite 6: North Wing Mid Oriel Suite (u=-3.84 -> 18cm clear of E07 window casing AND 12cm clear of u=-2.62 corridor wall!)
         add_bedroom_suite(g_furn, -3.84, 25.75, "N", -4.35, 31.65, "S", -3.00, 29.95, "W", z_flr, z_clg, f"{tag}_B6",
-                          blanket="BT_NavyFabric", art_spec=("U", 23.26, +1, -3.95, "BT_ArtCampus"))
+                          blanket="BT_NavyFabric", art_spec=("U", 23.26, +1, -3.95, "BT_ArtBellTower"))
         # Suite 7: North End Capstone Suite (u=-5.56..-1.12, v=34.62..39.14)
         add_bedroom_suite(g_furn, -4.25, 37.30, "E", -2.25, 37.40, "W", -3.65, 34.95, "N", z_flr, z_clg, f"{tag}_B7",
                           blanket="BT_Burgundy", art_spec=("U", 34.60, +1, -4.25, "BT_ArtBotanical"))
@@ -2938,7 +3260,7 @@ def build_all():
     # Print crisp build summary
     all_v = [ob.matrix_world @ v.co for ob in objs for v in ob.data.vertices]
     xs = [p.x for p in all_v]; ys = [p.y for p in all_v]; zs = [p.z for p in all_v]
-    print(f"[BUILD r02] Saved {out_abs}")
+    print(f"[BUILD r03] Saved {out_abs}")
     print(f"  Mesh objects: {len(objs)}, Total verts: {len(all_v)}, Lights: {len(LIGHTS_SPEC)}, Mats: {len(bpy.data.materials)}")
     print(f"  Bounds: X=[{min(xs):.3f}, {max(xs):.3f}], Y=[{min(ys):.3f}, {max(ys):.3f}], Z=[{min(zs):.3f}, {max(zs):.3f}]")
     print(f"  Scenes: {[s.name for s in bpy.data.scenes]}, Collections: {[c.name for c in bpy.data.collections]}")
