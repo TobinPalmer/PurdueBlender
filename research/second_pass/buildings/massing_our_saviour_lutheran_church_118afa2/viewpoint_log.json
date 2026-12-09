@@ -2,7 +2,7 @@
   "building_id": "massing_our_saviour_lutheran_church_118afa2",
   "building_name": "Our Saviour Lutheran Church",
   "coordinate_frame": "Campus world space in metres (+X east, +Y north, +Z up above Z0=186.550 m NAVD88 perimeter Class-2 ground median; manifest kind='massing', identity transform). Building spans X=[426.63, 453.93] m (456.78 m with SE flat wing), Y=[33.39, 62.74] m.",
-  "updated_at": "2026-12-08T02:45:00-05:00",
+  "updated_at": "2026-12-09T06:40:00-05:00",
   "viewpoints": [
     {
       "id": "VP01_FOWLER_SOUTH_OBLIQUE",
@@ -13,10 +13,17 @@
         "make_model": "Panasonic DC-ZS70",
         "focal_length_mm": 4.3,
         "focal_length_35mm_eq": 24,
-        "resolution_px": [1048, 695]
+        "resolution_px": [
+          1048,
+          695
+        ]
       },
       "estimated_pose_campus_m": {
-        "position_xyz": [441.5, 19.5, 1.85],
+        "position_xyz": [
+          441.5,
+          19.5,
+          1.85
+        ],
         "distance_to_facade_m": 16.5,
         "heading_deg_cw_from_north": 352.0,
         "pitch_deg": 11.0,
@@ -43,10 +50,17 @@
         "make_model": "Panasonic DC-ZS70",
         "focal_length_mm": 7.2,
         "focal_length_35mm_eq": 40,
-        "resolution_px": [3646, 4855]
+        "resolution_px": [
+          3646,
+          4855
+        ]
       },
       "estimated_pose_campus_m": {
-        "position_xyz": [448.2, 16.5, 1.85],
+        "position_xyz": [
+          448.2,
+          16.5,
+          1.85
+        ],
         "distance_to_facade_m": 19.2,
         "heading_deg_cw_from_north": 356.0,
         "pitch_deg": 15.0,
@@ -71,10 +85,17 @@
         "make_model": "Samsung SM-G930V",
         "focal_length_mm": 4.2,
         "focal_length_35mm_eq": 26,
-        "resolution_px": [4032, 3024]
+        "resolution_px": [
+          4032,
+          3024
+        ]
       },
       "estimated_pose_campus_m": {
-        "position_xyz": [447.2, 31.2, 1.85],
+        "position_xyz": [
+          447.2,
+          31.2,
+          1.85
+        ],
         "distance_to_facade_m": 4.5,
         "heading_deg_cw_from_north": 1.0,
         "pitch_deg": 42.0,
@@ -96,10 +117,17 @@
         "make_model": "Samsung SM-G930V",
         "focal_length_mm": 4.2,
         "focal_length_35mm_eq": 26,
-        "resolution_px": [4032, 3024]
+        "resolution_px": [
+          4032,
+          3024
+        ]
       },
       "estimated_pose_campus_m": {
-        "position_xyz": [450.5, 31.2, 1.85],
+        "position_xyz": [
+          450.5,
+          31.2,
+          1.85
+        ],
         "distance_to_facade_m": 4.8,
         "heading_deg_cw_from_north": 345.0,
         "pitch_deg": 28.0,
@@ -121,10 +149,17 @@
         "make_model": "Panasonic DC-ZS70",
         "focal_length_mm": 4.3,
         "focal_length_35mm_eq": 26,
-        "resolution_px": [5184, 2920]
+        "resolution_px": [
+          5184,
+          2920
+        ]
       },
       "estimated_pose_campus_m": {
-        "position_xyz": [418.5, 31.8, 1.80],
+        "position_xyz": [
+          418.5,
+          31.8,
+          1.8
+        ],
         "distance_to_facade_m": 14.3,
         "heading_deg_cw_from_north": 48.0,
         "pitch_deg": 6.0,
@@ -145,7 +180,11 @@
       "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S07_ortho_multi_epoch_campus_xy_grid.jpg",
       "capture_date": "2005 and 2018 (leaf-off)",
       "estimated_pose_campus_m": {
-        "position_xyz": [440.0, 46.0, 1500.0],
+        "position_xyz": [
+          440.0,
+          46.0,
+          1500.0
+        ],
         "heading_deg_cw_from_north": 0.0,
         "pitch_deg": -90.0,
         "perspective_type": "overhead true-nadir orthophotos (0.15 m and 0.30 m native, reprojected 0.05 m/px)",
@@ -186,6 +225,132 @@
         "All roof ridges, concave/planar slopes, eave heights, SE/SW flat-roof parapet heights, North chimney height (9.47 m), South cross top (20.40 m), South stone planter height (1.15-1.35 m), and N-to-S ground grade"
       ],
       "visibility_limits": "~0.5-0.7 m pulse spacing cannot resolve thin mullions or vertical windows beneath eaves."
+    },
+    {
+      "id": "VP09_SANCTUARY_NAVE_NORTH_TO_CHANCEL",
+      "source_id": "S12_SANCTUARY_NORTH_AND_WALLS",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S12_oslc_sanctuary_nave_north_chancel_and_walls.jpg",
+      "capture_date": "2020-04-20 and 2023-07-16",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          447.5,
+          40.5,
+          2.85
+        ],
+        "heading_deg_cw_from_north": 1.0,
+        "pitch_deg": 4.0,
+        "perspective_type": "interior central-aisle & West-nave views toward North Chancel",
+        "status": "calibrated to 11.4 m interior Sanctuary width and ~3.80 m glulam bay spacing"
+      },
+      "faces_and_features_visible": [
+        "6-bay curved dark-walnut glulam arches, honey-tan horizontal T&G wood roof deck, raised North Chancel (+1.59 m), windowless wood reredos at Y~58.6 m with Pohlmann Tree of Life, oak pews w/ teal cushions, marble Baptismal Font, flush West Bay 5 Narthex portal, 7 Fakeye wood reliefs, NW EXIT door, and East Bay 2/4 clear windows + Last Supper"
+      ],
+      "visibility_limits": "Back-of-chancel Sacristy/Robing rooms behind Y~58.6 m reredos wall are behind closed doors."
+    },
+    {
+      "id": "VP10_SANCTUARY_CHANCEL_SOUTH_TO_BALCONY",
+      "source_id": "S13_SANCTUARY_SOUTH_BALCONY",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S13_oslc_sanctuary_south_balcony_and_family_room.jpg",
+      "capture_date": "2020-04-19 / 2020-04-20",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          450.2,
+          55.8,
+          3.05
+        ],
+        "heading_deg_cw_from_north": 195.0,
+        "pitch_deg": 6.0,
+        "perspective_type": "interior wide-angle view from East pulpit looking SSW down nave",
+        "status": "estimated from pulpit position on +1.59 m Chancel platform"
+      },
+      "faces_and_features_visible": [
+        "Cantilevered South Choir/AV Balcony (Z=+4.35 m), white vertical-baluster guardrail (+4.35..5.40 m), 2019 South stained glass, glazed under-balcony Family Room partition + EXIT sign + 5-head track bar, P&P Walnut organ console on SE floor, SE/SW wing oak doors, and West Bay 5 portals"
+      ],
+      "visibility_limits": "Bright daylight through stained glass clips highlights in S13 (resolved in S03 exterior & S14D chromatic floor cast)."
+    },
+    {
+      "id": "VP11_SOUTH_BALCONY_AV_BOOTH",
+      "source_id": "S14_ORGAN_BALCONY_AV_AND_STAINED_LIGHT",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S14_oslc_organ_family_room_balcony_av_and_glass_light.jpg",
+      "capture_date": "2023-07-16 and 2023-08",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          443.2,
+          37.8,
+          5.95
+        ],
+        "heading_deg_cw_from_north": 25.0,
+        "pitch_deg": -8.0,
+        "perspective_type": "elevated interior views on South Choir/AV Balcony (Z_floor=+4.35 m)",
+        "status": "estimated from West end of balcony loft"
+      },
+      "faces_and_features_visible": [
+        "Balcony grey loop carpet, wood AV desk, horizontal T&G wood roof planks meeting sloped glulam bents, white vertical guardrail balusters, and downward view NNE to Chancel"
+      ],
+      "visibility_limits": "Tight framing around West AV station of balcony."
+    },
+    {
+      "id": "VP12_NW_CLASSROOM_AND_EVACUATION_PLAN",
+      "source_id": "S15_EVACUATION_FLOOR_PLAN_IN_SITU",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S15_oslc_classroom_evacuation_floor_plan_and_zoom.jpg",
+      "capture_date": "2023-08",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          435.2,
+          60.8,
+          2.8
+        ],
+        "heading_deg_cw_from_north": 175.0,
+        "pitch_deg": -10.0,
+        "perspective_type": "interior classroom view toward South corridor door & wall-mounted evacuation map",
+        "status": "located directly from red 'You Are Here' evacuation route on framed plan"
+      },
+      "faces_and_features_visible": [
+        "Main-Level Sunday School classroom finishes (2x4 acoustic ceiling, striped carpet tile, cool-grey drywall, oak vision-lite door) and framed Main-Level Fire-Evacuation Floor Plan of entire church"
+      ],
+      "visibility_limits": "Fine room text labels on evacuation plan are ~2-3 px tall in 1536x2048 original, though partition walls, doors, stairs, and red egress arrow are crisp."
+    },
+    {
+      "id": "VP13_WEST_WING_NURSERY_AND_CLASSROOM",
+      "source_id": "S16_NURSERY_AND_CLASSROOM",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S16_oslc_education_wing_nursery_and_classroom.jpg",
+      "capture_date": "2023-07-21 and 2023-08",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          433.5,
+          49.5,
+          2.75
+        ],
+        "heading_deg_cw_from_north": 90.0,
+        "pitch_deg": -5.0,
+        "perspective_type": "interior room views in 1994 West Education/Office Wing (Z_floor=+1.25 m)",
+        "status": "estimated within West outer room bank"
+      },
+      "faces_and_features_visible": [
+        "Nursery tree mural, oak cubbies, white rocker, commercial loop carpet, 2x4 drop ceiling, and adjacent Sunday School classroom TV/Prayer Wall"
+      ],
+      "visibility_limits": "Exterior West windows are behind camera in both room views."
+    },
+    {
+      "id": "VP14_LOWER_LEVEL_FELLOWSHIP_HALL_TURNAROUND",
+      "source_id": "S17_LOWER_FELLOWSHIP_HALL_AND_KITCHEN",
+      "reference": "audit/massing_our_saviour_lutheran_church_118afa2/second_pass/sources/S17_oslc_lower_fellowship_hall_and_kitchen.jpg",
+      "capture_date": "2023-08 and 2024-08",
+      "estimated_pose_campus_m": {
+        "position_xyz": [
+          436.2,
+          50.0,
+          -0.05
+        ],
+        "heading_deg_cw_from_north": 0.0,
+        "pitch_deg": 0.0,
+        "perspective_type": "4-corner interior turnaround of Lower-Level Fellowship Hall & Kitchen (Z_real=-1.60 m)",
+        "status": "vertical datum calibrated to +/-0.03 m from 13 CMU courses (2.64 m) below Z=+1.05 m West window heads"
+      },
+      "faces_and_features_visible": [
+        "All 4 walls of Fellowship Hall (W high grade windows + PTACs + buffet shelf; N Kitchen oak half-lite door + pass-through counter + white cabinets; E CMU pilasters + quilts + pews; S double doorway to yellow Restrooms/stair corridor + upright piano), 2x4 drop ceiling, and mottled brown resilient floor"
+      ],
+      "visibility_limits": "Interior of Kitchen beyond pass-through counter and closed mechanical/furnace room are only partially seen."
     }
   ]
 }
