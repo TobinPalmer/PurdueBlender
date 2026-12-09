@@ -1,0 +1,58 @@
+{
+  "county_parcel_416_chauncey.json": {
+    "bytes": 1486,
+    "sha256": "c0acd82cf635df5df5326d5a84194b188f907c2ea19e0aee807b282492901ecc"
+  },
+  "esri_z19_pkt_aerial.jpg": {
+    "bytes": 173772,
+    "sha256": "735b5515430c9c45060a8a1c240a13bd9343de09a7ec7370ac53c75d63997bac"
+  },
+  "fid820_arcgis_snapshot.json": {
+    "bytes": 14334,
+    "sha256": "25776243ee7d19e7a5d112c5e4cac15fb7d9f31f9a5862936ce619d148989a07"
+  },
+  "fid820_geometry_summary.json": {
+    "bytes": 1849,
+    "sha256": "fd76b0f7a1472b0e86a95bca81006d8d527aadd0c67a73c5c77fdd60c742eb69"
+  },
+  "gsv_01_north_st_2026-03.jpg": {
+    "bytes": 173923,
+    "sha256": "6e5703aee7f34f10bf93431cf14da93fc2a2cb3b838bb1c1bcc6b7324df931a7"
+  },
+  "gsv_02_west_front_2023-07.jpg": {
+    "bytes": 231714,
+    "sha256": "c020675d4154725e19081c22c2ca5a184a0b47e6e8478b1ff12f8edebb18ff9e"
+  },
+  "gsv_03_south_st_2026-03.jpg": {
+    "bytes": 197077,
+    "sha256": "174e37af688beb901fe312e39ae22b2fe9621109131fa8ba79826a5de946a653"
+  },
+  "gsv_04_sw_chauncey_2023-07.jpg": {
+    "bytes": 221218,
+    "sha256": "2eaf165285685f0236fbd21d1c4b33b9b40eeba7b957ec735c5d3f45602d5bdd"
+  },
+  "gsv_05_nw_chauncey_2026-03.jpg": {
+    "bytes": 211217,
+    "sha256": "eeae7998441915c115e38d97bed4a27f82f93f2ecf1598613ecac69be409d7fa"
+  },
+  "gsv_06_east_alley_2026-03.jpg": {
+    "bytes": 185578,
+    "sha256": "803696175b56b96acf5e59c0c12a54315dd3beee95b229a2f95bc503a63b9dc5"
+  },
+  "lidar_ndhm_pkt.json": {
+    "bytes": 1401,
+    "sha256": "2c1aa94022877bebfaa762bac59307619f5209dede477009d05a0625303b1b1f"
+  },
+  "new_letters_at_416_chauncey.jpg": {
+    "bytes": 2692361,
+    "sha256": "f87274bc65ddebc314b063ec3f9a9522c315c31465e4e68ac2ab3228894cdac7"
+  },
+  "pkt_gis_fid820_overlay.jpg": {
+    "bytes": 178039,
+    "sha256": "6b4967823e5ce87caa862b3daf180542e826aed8d83ca345a0edc225a15e992d"
+  },
+  "pkt_house_416_chauncey.png": {
+    "bytes": 2577194,
+    "sha256": "c86dc9b68a45681e77f39719aa2368c6127306e06bf5854ae4aa43812243a0fb"
+  }
+}
