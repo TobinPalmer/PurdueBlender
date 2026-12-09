@@ -326,5 +326,79 @@
       "bytes": 359866,
       "sha256": "aec38151ef76be92dcb3c83bd4c27c9a585e6b20db9457faa9f1212cc501b41c"
     }
+  ],
+  "second_pass_interior_research_2026_12_09": [
+    {
+      "id": "INT_F03_PLAN_NORTH",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/09.%20oct/pfc/Libraries%20Study%20Space%20Reno.pdf",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_f03_cad_plan_north_zoom.jpg",
+      "bytes": 114790,
+      "sha256": "8cd2cfaf676f50e80cdc69f76acb9264df90ccadd2f2437fd2d0763d3ac0c35d"
+    },
+    {
+      "id": "INT_F03_PLAN_SOUTH",
+      "url": "https://www.purdue.edu/bot/meetings/past-meetings/2022/09.%20oct/pfc/Libraries%20Study%20Space%20Reno.pdf",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_f03_cad_plan_south_zoom.jpg",
+      "bytes": 145837,
+      "sha256": "772320a4cf32befe9b0be552cfbbb1b2d4c77465342e460e904ab58b7a4cb1da"
+    },
+    {
+      "id": "INT_LIB_2025",
+      "url": "https://blogs.lib.purdue.edu/news/2025/09/09/mathematical-sciences-library-math-partially-reopened-with-refresh-and-a-new-testing-room/",
+      "image_url": "https://i0.wp.com/blogs.lib.purdue.edu/news/files/2025/09/IMG_1969-edited-scaled.jpg?ssl=1",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_f03_library_reopening_2025.jpg",
+      "bytes": 211729,
+      "sha256": "b5afe0c2ce1e83369947a6d7e3f7f88555c6a1442405d8c2e37b6e8a71a3ec52"
+    },
+    {
+      "id": "INT_MATH175_CHART",
+      "url": "https://www.purdue.edu/registrar/faculty-staff/scheduling/seating-charts/math-175/",
+      "image_url": "https://www.purdue.edu/registrar/wp-content/uploads/2026/07/MATH-175-seating-chart.png",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_math_175_registrar_seating_chart.jpg",
+      "bytes": 95419,
+      "sha256": "1e6dd3d1733fa8ec69cf351101af0b149d1a8c5cbf6abcd48bd036c6f2775c8f"
+    },
+    {
+      "id": "INT_DC_SHOWCASE_2026",
+      "url": "https://db.rcac.purdue.edu/news/7787",
+      "image_url": "https://www.rcac.purdue.edu/files/MATH-DC-Renovation-Article/Math-DC-New.png",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_ground_dc_showcase_corridor_2026.jpg",
+      "bytes": 161219,
+      "sha256": "a014bd7ba8f06151514d7fdbfc1fdf6b741d72f53aa62b4b720f24a4874a3a08"
+    },
+    {
+      "id": "INT_DC_1967",
+      "url": "https://www.rcac.purdue.edu/news/6807",
+      "image_url": "https://www.rcac.purdue.edu/files/MATH-DC-Renovation-Article/Data%20center%20floor%202.png",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_ground_dc_1967_raised_floor.jpg",
+      "bytes": 166482,
+      "sha256": "218d857ba17bd3fd8a9528a8a3c20ed210b9823dc3d56d11f6592eab1c30f5ce"
+    },
+    {
+      "id": "INT_DC_COLLAGE",
+      "url": "https://www.rcac.purdue.edu/news/6807",
+      "image_url": "https://www.rcac.purdue.edu/files/MATH-DC-Renovation-Article/Jonathan_Comp_collage.png",
+      "retained_path": "audit/math_sciences/second_pass/sources/int_ground_dc_hpc_corridors_collage.jpg",
+      "bytes": 188402,
+      "sha256": "8992948243e3c19bf3da80de2e9bde016bcdda70813846964b81fd821d6a2808"
+    },
+    {
+      "id": "IT_TIC_MATH",
+      "url": "https://it.purdue.edu/facilities/classrooms/locations.php",
+      "retained_path": null,
+      "note": "Confirms MATH 175 in North Wing opposite elevators and TIC classrooms 205, 211, 215."
+    },
+    {
+      "id": "MATH_ROOM_SCHED",
+      "url": "https://www.math.purdue.edu/files/resources/Room-scheduling-instructions.pdf",
+      "retained_path": null,
+      "note": "Identifies reservable rooms MATH 311, 407, 431, 731, and 817."
+    },
+    {
+      "id": "MATH_STAT_DIRS",
+      "url": "https://www.math.purdue.edu/people/gradstudents.html",
+      "retained_path": null,
+      "note": "145+ active room numbers across B, G, Main, F02-F10, proving F10 houses shared Math graduate offices MATH 1026-1048."
+    }
   ]
 }
