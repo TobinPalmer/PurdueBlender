@@ -3,7 +3,7 @@
   "building_name": "Purdue Graduate Student Center",
   "address": "504 Northwestern Avenue, West Lafayette, IN 47906",
   "updated_at": "2026-12-09",
-  "mode": "exterior_only",
+  "mode": "exterior_and_interior",
   "sources": [
     {
       "id": "REF-01",
@@ -440,7 +440,7 @@
       "viewpoint": {
         "local_xy_m_approx": [
           -15.94,
-          -46.20
+          -46.2
         ],
         "heading_deg_approx": 349.0,
         "height_m_approx": 1.65,
@@ -565,29 +565,6 @@
       "sha256": "8cce37013a2ee686e2752263de21ab7d77abaf552af6b83c5e2f0c5af9c90f41"
     },
     {
-      "id": "REF-20",
-      "url": "https://www.purdue.edu/operations/emergency-preparedness/wp-content/uploads/sites/3/2026/04/20260410_131221-1536x1410.jpg",
-      "source_page": "https://www.purdue.edu/operations/emergency-preparedness/wang/",
-      "provider": "Purdue University Office of Emergency Preparedness / Space Management",
-      "author": "Purdue University",
-      "license": "Purdue University public emergency preparedness map (reference snapshot)",
-      "retrieval_date": "2026-12-09",
-      "capture_date": "2026-04-10",
-      "faces_shown": [
-        "Official 2026 Space Management vector boundary of PGSC nested at the SW corner of PGNW, confirming unbroken S exterior wall (v2-v1) and emergency assembly point in front of PGSC"
-      ],
-      "viewpoint": {
-        "type": "2D official facility/emergency plan"
-      },
-      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref20_purdue_bep_2026_space_map_pgsc_pgnw.jpg",
-      "dimensions_px": [
-        1400,
-        1285
-      ],
-      "bytes": 329159,
-      "sha256": "13440b8f8375355dabca57c47c1d735c2776603f379be5f6dd48ea87ae82fdb9"
-    },
-    {
       "id": "GIS-01",
       "url": "https://services1.arcgis.com/mLNdQKiKsj5Z5YMN/arcgis/rest/services/BuildingShapesZip4/FeatureServer/0/query?where=FID%3D526&outFields=*&returnGeometry=true&outSR=4326&f=geojson",
       "provider": "Purdue University BuildingShapesZip4 ArcGIS FeatureServer",
@@ -672,6 +649,419 @@
         "type": "retained legacy panorama projection"
       },
       "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/google_streetview_tiles_mosaic_2025-08.jpg"
+    },
+    {
+      "id": "REF-21",
+      "url": "https://web.archive.org/web/20141017165511id_/https://www.purdue.edu/gradschool/student/PGSC-Lobby.jpg",
+      "source_page": "https://web.archive.org/web/20141017065058/https://www.purdue.edu/gradschool/student/pgsc.cfm",
+      "provider": "Purdue University Graduate School (archived official PGSC page via Internet Archive)",
+      "author": "Purdue University Graduate School",
+      "license": "Purdue University public web media (archived reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2014-08 to 2014-10 (archived 2014-10-17)",
+      "faces_shown": [
+        "Interior Ground Floor (100 level) \u2014 Main Lobby: curved natural-maple & dark-laminate reception desk, 6 hanging amber-glass mini-pendants, 3 tan fluted decorative columns with dark capitals/bases, porcelain floor tile, 2x2 ft acoustic ceiling with 2x4 troffers, and interior corridor portal with wall-mounted drinking fountain"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -12.2,
+          -3.4
+        ],
+        "heading_deg_approx": 45.0,
+        "height_m_approx": 1.55,
+        "type": "interior lobby perspective from main entry doors looking NE"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref21_purdue_gradschool_2014_pgsc_lobby.jpg",
+      "dimensions_px": [
+        800,
+        600
+      ],
+      "bytes": 89512,
+      "sha256": "e386d1ec2eafb98dd5389ef420ff1e53769da55c942351126147fab3d409b6bd"
+    },
+    {
+      "id": "REF-22",
+      "url": "https://web.archive.org/web/20141017165516id_/https://www.purdue.edu/gradschool/student/PGSC-FrontDoor.jpg",
+      "source_page": "https://web.archive.org/web/20141017065058/https://www.purdue.edu/gradschool/student/pgsc.cfm",
+      "provider": "Purdue University Graduate School (archived official PGSC page via Internet Archive)",
+      "author": "Purdue University Graduate School",
+      "license": "Purdue University public web media (archived reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2014-08 to 2014-10 (archived 2014-10-17)",
+      "faces_shown": [
+        "Exterior/Interior Glazing Interface \u2014 Main Entry Doors & Transom (Bay 1): shows '504 / NORTHWESTERN AVE.' lettering, 2014 transom script, and direct see-through into Lobby 2x2 ft acoustic ceiling (aligned at z ~ 2.72 m with exterior soffit), 2x4 troffers, linear HVAC diffuser, and pendant light canopy"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -13.6,
+          -2.5
+        ],
+        "heading_deg_approx": 55.0,
+        "height_m_approx": 1.65,
+        "type": "close upward oblique through Bay 1 entry transom into Lobby ceiling"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref22_purdue_gradschool_2014_frontdoor_transom.jpg",
+      "dimensions_px": [
+        640,
+        480
+      ],
+      "bytes": 98392,
+      "sha256": "b8ed3822ec26a0764af613b71f48d7b59e259efcc2ce0e37543b4de56dae4344"
+    },
+    {
+      "id": "REF-23",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/the-lounge-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University Office of the Vice Provost for Graduate Students and Postdoctoral Scholars (OGSPS)",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF Lightroom export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 The Lounge (Room 120, view 1): windowless ~11x14-tile (6.7x8.5 m) student lounge, dark walnut/mahogany wood-frame sofas with sage-green & cocoa-brown cushions, coffee tables, high-top & study tables, wall-mounted flat-screen TV, corkboards, computer desks, bookshelf, 2x2 ft acoustic ceiling with 2x4 troffers, and warm tan-orange striped modular carpet tile"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          9.4,
+          -4.0
+        ],
+        "heading_deg_approx": 145.0,
+        "height_m_approx": 1.5,
+        "type": "interior wide-angle room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref23_purdue_ogsps_2023_the_lounge_1.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 438149,
+      "sha256": "212cc76015a91c86f1fd3a7f1acd103f6c97cc3c0337054a6f32e09fbf616ee1"
+    },
+    {
+      "id": "REF-24",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/the-lounge-2.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 The Lounge (Room 120, opposing view 2): olive-green corridor accent wall with recessed maple sink/coffee alcove, twin natural-maple doors, sightline through open right door to terracotta-rust central corridor wall, white floor-standing Purdue IT printer (pgsc120-1), and wood-framed lounge seating"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          14.6,
+          -7.4
+        ],
+        "heading_deg_approx": 270.0,
+        "height_m_approx": 1.45,
+        "type": "interior opposing wide-angle room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref24_purdue_ogsps_2023_the_lounge_2.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 329549,
+      "sha256": "52f035ebe7e31be811143a6fffe773e0281364ce93dcfafe5afe547788cb4e03"
+    },
+    {
+      "id": "REF-25",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-105-a-and-b-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 Room 105 A & B (60-person divisible multipurpose conference room, view 1): ~14x16.5-tile (8.53x10.06 m) hall, two white projection screens & AV podium on West wall, ceiling track for operable partition between Side A (30p) & Side B (18p), two ceiling Epson projectors, rolling flip-top tables with lime-green & grey perforated chairs, grey entry walk-off carpet zones, and two 0.61x1.22 m dark-bronze exterior windows (5 tiles = 3.05 m apart) on South wall (v2-v1)"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          5.8,
+          -4.2
+        ],
+        "heading_deg_approx": 215.0,
+        "height_m_approx": 1.5,
+        "type": "interior wide-angle room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref25_purdue_ogsps_2023_room_105ab_1.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 403534,
+      "sha256": "6ec7616de2ad0b954d4bc2287f41d032e74e0238e31e3cd3cdb0596059fb9ccc"
+    },
+    {
+      "id": "REF-26",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-105-a-and-b-2.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 Room 105 A & B (opposing view 2): terracotta-rust East corridor wall with natural-maple Doors 105A & 105B (green EXIT signs above), white double-door pocket storage closet for the folding partition wall, open sightline across central corridor into The Lounge, and South courtyard trees outside the two South exterior windows"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -0.8,
+          -6.5
+        ],
+        "heading_deg_approx": 125.0,
+        "height_m_approx": 1.45,
+        "type": "interior opposing wide-angle room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref26_purdue_ogsps_2023_room_105ab_2.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 444404,
+      "sha256": "8ebcfa00c7fc30e74cf5fbc8003a1cf5d00d08dd3a3a896a83e808965ae1394a"
+    },
+    {
+      "id": "REF-27",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/kitchen-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 The Kitchen (view 1): snack & Coca-Cola vending machines, maple base cabinets with charcoal speckled laminate counter, microwave & coffee station, stainless roll-up shutter catering pass-through window looking directly South across Room 105 A & B to its two South courtyard windows, cream sheet-vinyl floor, and 1x4 ceiling strip troffers"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          1.8,
+          0.8
+        ],
+        "heading_deg_approx": 200.0,
+        "height_m_approx": 1.5,
+        "type": "interior wide-angle room view proving Kitchen-to-Rm105 pass-through adjacency"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref27_purdue_ogsps_2023_kitchen_1.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 251195,
+      "sha256": "980df60660832ca892a5d1d2f76ad7f9208a9a20292eeed7edbc436d93960d49"
+    },
+    {
+      "id": "REF-28",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/kitchen-2.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 The Kitchen (opposing view 2): black Whirlpool refrigerator/freezer, L-shaped natural-maple upper & lower cabinetry, charcoal speckled laminate countertop with stainless sink & gooseneck faucet, microwave, and cream speckled sheet-vinyl floor with tan cove base"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          2.8,
+          -2.4
+        ],
+        "heading_deg_approx": 320.0,
+        "height_m_approx": 1.45,
+        "type": "interior opposing wide-angle room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref28_purdue_ogsps_2023_kitchen_2.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 198652,
+      "sha256": "8de0061802cc70f7d9fce3cdfa5665567785cb501a2b99523e7e8284a9fbfd93"
+    },
+    {
+      "id": "REF-29",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-108-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 Room 108 (12-person boardroom & media-recording room behind SW Bay 2 Window 1): ~8x10-tile (4.88x6.10 m) room, single 0.61x1.22 m dark-bronze window with horizontal mini-blinds (2.5 tiles from NW step wall, 4.3 tiles from SE wall, looking SW across Northwestern Ave to MSEE), boat-shaped charcoal boardroom table with 12 black rolling chairs, whiteboard, corner dual-monitor PC desk, large wall TV, and slate-blue/teal textured carpet tile"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -5.2,
+          -5.8
+        ],
+        "heading_deg_approx": 230.0,
+        "height_m_approx": 1.5,
+        "type": "interior wide-angle room view looking SW toward Bay 2 Window 1"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref29_purdue_ogsps_2023_room_108.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 335618,
+      "sha256": "043050acfd078cddf5b29a08713450454f3c51caa8e2155deb2dee1060513489"
+    },
+    {
+      "id": "REF-30",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-112-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Interior Ground Floor \u2014 Room 112 (4-person private meeting/interview room): windowless ~5x7-tile (3.05x4.27 m) enclosed room, small rectangular charcoal laminate table with 4 black/olive-seat chairs, cream side walls with olive-green end accent wall & whiteboard, dark taupe-brown textured carpet, and single continuous 1x8 ft recessed ceiling troffer"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -2.0,
+          4.5
+        ],
+        "heading_deg_approx": 45.0,
+        "height_m_approx": 1.45,
+        "type": "interior room view (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref30_purdue_ogsps_2023_room_112.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 232892,
+      "sha256": "830794d82a4ce3233b73fd4cb28d2b2d36fa59147274a13b34c639ef19e81334"
+    },
+    {
+      "id": "REF-31",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/basement-study-area-1-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Below-Grade Basement Level (not modelled per sp_render ground constraint) \u2014 Basement Study Area (view 1): windowless lower-level study room (~4.5x9.8 m), painted cream 8x16 in CMU block walls, full-height Boilermaker Special #7 locomotive wall mural, beige steel exit door with green EXIT sign, silver/gold dimensional 'PURDUE' emblem, exposed dark slate-navy structural concrete beams & ductwork, suspended 4 ft LED strip fixtures, and grey/gold plank carpet tile"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          0.0,
+          2.0
+        ],
+        "heading_deg_approx": 310.0,
+        "height_m_approx": -1.7,
+        "type": "below-grade interior perspective (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref31_purdue_ogsps_2023_basement_study_1.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 329711,
+      "sha256": "0ec3604e0fd974c0545e88e599c90941ec1bf4abd135944faf41195183f7f9f9"
+    },
+    {
+      "id": "REF-32",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/basement-study-area-2-1.jpg",
+      "source_page": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS",
+      "author": "Purdue University OGSPS",
+      "license": "Purdue University official public web media (reference snapshot)",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "faces_shown": [
+        "Below-Grade Basement Level (not modelled per sp_render ground constraint) \u2014 Basement Study Area (opposing view 2): painted cream CMU courses (~15 courses = 3.05 m wall height to exposed dark slate-navy concrete deck/beams), open beige hollow-metal door revealing bright teal basement corridor/stair vestibule wall, surface electrical conduit, movable grey study tables with black/teal chairs, and grey/gold plank carpet tile"
+      ],
+      "viewpoint": {
+        "local_xy_m_approx": [
+          -3.0,
+          5.0
+        ],
+        "heading_deg_approx": 130.0,
+        "height_m_approx": -1.7,
+        "type": "below-grade opposing interior perspective (Google Pixel 7)"
+      },
+      "local_path": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref32_purdue_ogsps_2023_basement_study_2.jpg",
+      "dimensions_px": [
+        1600,
+        900
+      ],
+      "bytes": 306342,
+      "sha256": "f9889aa180f1c2186e5c088de3f2aec9719eb8a64396f1b679f5401aefd05732"
+    },
+    {
+      "id": "TEXT-01",
+      "url": "https://www.purdue.edu/academics/ogsps/current-graduate-student-resources/purdue-graduate-student-center-pgsc/",
+      "provider": "Purdue University OGSPS (Official PGSC Facility & Guidelines Pages)",
+      "author": "Purdue University OGSPS",
+      "license": "Public university web documentation",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-05-26 (page last updated)",
+      "faces_shown": [
+        "Official room descriptions & capacities: Lobby desk (Building Deputy Jill Spencer), Room 105 A & B (60 total; Side A 30, Side B 18 via wall separator; 2 overhead projectors & PCs), The Lounge (study tables, printer, PC, TV, Xbox, piano keyboard), The Kitchen (vending machines, microwave, fridge/freezer, coffee urns), Room 108 (12-person boardroom, whiteboard, PC/TV, media recording), Room 112 (4-person quiet interview room), Basement Study Area (Wi-Fi, study tables, group meetings), PGSG & BGSA headquarters"
+      ],
+      "viewpoint": {
+        "type": "official facility webpage"
+      },
+      "local_path": "research/second_pass/buildings/massing_purdue_graduate_student_center_af9c5c7/sources/purdue_pgsc_official_page_2026-10-26.html"
+    },
+    {
+      "id": "TEXT-02",
+      "url": "https://service.purdue.edu/TDClient/32/Purdue/KB/Article/2428/Where-are-student-accessible-printers-located",
+      "provider": "Purdue University Information Technology (Purdue IT Knowledge Base Article 2428)",
+      "author": "Purdue IT",
+      "license": "Public university IT directory record",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-09-24",
+      "faces_shown": [
+        "Identifies student-accessible PaperCut printer 'pgsc120-1' as 'Located in the Purdue Graduate Student Center on the main level of the Northwestern Parking Garage, room 120', establishing that The Lounge (housing the public student printer in REF-24) is Room 120"
+      ],
+      "viewpoint": {
+        "type": "IT room-number record"
+      },
+      "local_path": null
+    },
+    {
+      "id": "TEXT-03",
+      "url": "https://www.purdue.edu/caps/about/hours-and-locations.php",
+      "provider": "Purdue University Counseling and Psychological Services (CAPS)",
+      "author": "Purdue University CAPS",
+      "license": "Public university clinical directory record",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026",
+      "faces_shown": [
+        "Identifies 'Purdue Graduate Student Center (PGSC) Rooms 101 and 103 \u2014 Located at 504 Northwestern Avenue inside the Northwestern Parking Garage. There are two chairs in the building lobby for you to wait for your appointment.'"
+      ],
+      "viewpoint": {
+        "type": "campus room-use record"
+      },
+      "local_path": null
+    },
+    {
+      "id": "TEXT-04",
+      "url": "https://boilerlink.purdue.edu/organization/bgsa",
+      "source_page": "https://purduegradstudents.com/about-us/",
+      "provider": "Purdue University BoilerLink & Purdue Graduate Student Government (PGSG)",
+      "author": "Purdue University / BGSA / PGSG",
+      "license": "Public university student-organization directory record",
+      "retrieval_date": "2026-12-09",
+      "capture_date": "2026-08-27 / 2026-10-01",
+      "faces_shown": [
+        "Documents Room 125 at 504 Northwestern Ave as the Black Graduate Student Association (BGSA) office/space alongside PGSG headquarters, Room 108 portable-camera virtual video recording setup, and remodeled Basement Study Area"
+      ],
+      "viewpoint": {
+        "type": "organization directory record"
+      },
+      "local_path": null
     }
   ]
 }

@@ -3,7 +3,7 @@
   "building_name": "Purdue Graduate Student Center",
   "updated_at": "2026-12-09",
   "coordinate_frame": "Local asset metres (+X east, +Y north, +Z up above pier-base plaza ~190.28 m / outer curb 190.18 m NAVD88; origin at campus XY [153.0099, 261.4364])",
-  "distinct_camera_stations_count": 10,
+  "distinct_camera_stations_count": 22,
   "viewpoints": [
     {
       "view_id": "REF-01",
@@ -13,12 +13,22 @@
       "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/PGSC-Main-Photo.jpg",
       "capture_date": "2018-2025 (uploaded 2025-09-04)",
       "camera_station_type": "ground_perspective",
-      "position_local_xy_m_estimated": [-19.29, -20.37],
-      "position_local_xy_m_alt_unshifted_pnp": [-26.16, -13.99],
+      "position_local_xy_m_estimated": [
+        -19.29,
+        -20.37
+      ],
+      "position_local_xy_m_alt_unshifted_pnp": [
+        -26.16,
+        -13.99
+      ],
       "height_m_estimated": 1.05,
       "heading_deg_estimated": 14.1,
       "solved_lens_36mm_mm": 16.9,
-      "faces_resolved": ["SW frontage (Piers 1-3, Bay 1 2x4 graphics/doors/'504 NORTHWESTERN AVE.' transom/sign, Bay 2 brick wall + Windows 1-2 + planters & slab bench)", "NW return fascia, open walk-through portal, 1.06m jamb pier & ~1.05m precast knee wall", "Host garage SW spandrels"],
+      "faces_resolved": [
+        "SW frontage (Piers 1-3, Bay 1 2x4 graphics/doors/'504 NORTHWESTERN AVE.' transom/sign, Bay 2 brick wall + Windows 1-2 + planters & slab bench)",
+        "NW return fascia, open walk-through portal, 1.06m jamb pier & ~1.05m precast knee wall",
+        "Host garage SW spandrels"
+      ],
       "limitations": "No EXIF GPS; black crosswalk signal pole partially overlaps left edge of Pier 2 (resolved by Pier 1 and REF-02); background 1.06m NW jamb pier at (-10.30, -7.85..-6.79) projects right beside the 90-deg bronze lobby corner post (resolved by REF-02 & REF-15); crops right at Pier 3."
     },
     {
@@ -29,11 +39,20 @@
       "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/08/pgsc.jpg",
       "capture_date": "2014-2025 (uploaded 2025-08-11)",
       "camera_station_type": "close_ground_oblique",
-      "position_local_xy_m_estimated": [-18.88, -2.73],
+      "position_local_xy_m_estimated": [
+        -18.88,
+        -2.73
+      ],
       "height_m_estimated": 2.0,
       "heading_deg_estimated": 100.2,
       "solved_lens_36mm_mm": 21.1,
-      "faces_resolved": ["Bay 1 recessed storefront (2x4 left grid, paired doors + wide transom, 1x4 right sidelight, NW glazed return)", "Bay 1 soffit lights & brick return wall to Pier 2", "Raised lettering relief", "Bay 2 recessed brick wall", "SE freestanding arcade Piers 3-6"],
+      "faces_resolved": [
+        "Bay 1 recessed storefront (2x4 left grid, paired doors + wide transom, 1x4 right sidelight, NW glazed return)",
+        "Bay 1 soffit lights & brick return wall to Pier 2",
+        "Raised lettering relief",
+        "Bay 2 recessed brick wall",
+        "SE freestanding arcade Piers 3-6"
+      ],
       "limitations": "Steep SE foreshortening on Bay 2 (Window 2 partly hidden behind Pier 2/planter; resolved by REF-01); REF-03 (560x324 WebP on PGSG) is a slightly wider right crop from the same camera frame, not a separate station."
     },
     {
@@ -44,10 +63,18 @@
       "url": "https://earchives.lib.purdue.edu/digital/iiif/pbuildings/2613/full/max/0/default.jpg",
       "capture_date": "2007-10-30",
       "camera_station_type": "oblique_aerial",
-      "position_local_xy_m_estimated": [-380.0, -340.0],
+      "position_local_xy_m_estimated": [
+        -380.0,
+        -340.0
+      ],
       "height_m_estimated": 140.0,
       "heading_deg_estimated": 48,
-      "faces_resolved": ["Projecting 1-story flat tan roof along SW frontage", "3-bay SE freestanding brick arcade across courtyard", "South face (v2-v1) dark brick infill beneath 2-bay concrete garage south return", "South stair/elevator tower"],
+      "faces_resolved": [
+        "Projecting 1-story flat tan roof along SW frontage",
+        "3-bay SE freestanding brick arcade across courtyard",
+        "South face (v2-v1) dark brick infill beneath 2-bay concrete garage south return",
+        "South stair/elevator tower"
+      ],
       "limitations": "Distant oblique crop (PGNW in upper-right quadrant); pre-2014 (shows VIC era prior to Wang Hall, though brick massing/arcade matches current condition); autumn trees partially screen lower S face."
     },
     {
@@ -58,10 +85,15 @@
       "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Purdue_University_from_Hawkins_Hall.jpg",
       "capture_date": "post-2014",
       "camera_station_type": "distant_elevated_building_view",
-      "position_local_xy_m_measured": [35.0, -760.0],
+      "position_local_xy_m_measured": [
+        35.0,
+        -760.0
+      ],
       "height_m_estimated": 42.0,
       "heading_deg_estimated": 357,
-      "faces_resolved": ["Host garage upper deck & stair/elevator tower roof silhouette from south"],
+      "faces_resolved": [
+        "Host garage upper deck & stair/elevator tower roof silhouette from south"
+      ],
       "limitations": "Low 1-story PGSC shell is occluded by foreground campus buildings (BHEE/Knoy)."
     },
     {
@@ -72,10 +104,18 @@
       "url": "https://di-ingov.img.arcgis.com/arcgis/rest/services/DynamicWebMercator/Indiana_Current_Imagery/ImageServer",
       "capture_date": "2023-2025 leaf-off cycle",
       "camera_station_type": "nadir_orthophoto",
-      "position_local_xy_m_measured": [-1.5, 0.0],
+      "position_local_xy_m_measured": [
+        -1.5,
+        0.0
+      ],
       "height_m_estimated": 1500.0,
       "heading_deg_measured": 0,
-      "faces_resolved": ["Collinear 1-story flat tan roof & outer parapet coping", "SE freestanding arcade beam & crisp shadows of Piers 3-6 across south courtyard", "NW vehicle entry apron", "S courtyard trees & stair tower"],
+      "faces_resolved": [
+        "Collinear 1-story flat tan roof & outer parapet coping",
+        "SE freestanding arcade beam & crisp shadows of Piers 3-6 across south courtyard",
+        "NW vehicle entry apron",
+        "S courtyard trees & stair tower"
+      ],
       "limitations": "Minor radial relief lean (~0.5 m NW); vertical walls behind garage overhang not visible from nadir."
     },
     {
@@ -86,10 +126,15 @@
       "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
       "capture_date": "unknown",
       "camera_station_type": "nadir_ortho_mosaic",
-      "position_local_xy_m_measured": [40.0, 0.0],
+      "position_local_xy_m_measured": [
+        40.0,
+        0.0
+      ],
       "height_m_estimated": 2000.0,
       "heading_deg_measured": 0,
-      "faces_resolved": ["Overall site context of PGNW, PGSC, MSEE, Wang Hall, and streetscape medians"],
+      "faces_resolved": [
+        "Overall site context of PGNW, PGSC, MSEE, Wang Hall, and streetscape medians"
+      ],
       "limitations": "Lower sharpness than REF-06; main PGSC interior area covered by upper garage parking deck."
     },
     {
@@ -100,10 +145,15 @@
       "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/IN_Statewide_Opt2_B2_2017/ept.json",
       "capture_date": "2017-2018 (published 2021-01-18)",
       "camera_station_type": "airborne_lidar_point_cloud",
-      "position_local_xy_m_measured": [0.0, 0.0],
+      "position_local_xy_m_measured": [
+        0.0,
+        0.0
+      ],
       "height_m_measured": 0.0,
       "heading_deg_measured": 0,
-      "faces_resolved": ["True nadir plan & vertical elevations: outer curb 190.18 m / pier-base plaza ~190.28 m NAVD88, sloped flat roof +3.72..3.98 m above pier base, outer parapet coping +4.04..4.07 m above pier base (+4.14 m median / +4.32 m p75 above curb), SE arcade top, garage slab +14.37 m"],
+      "faces_resolved": [
+        "True nadir plan & vertical elevations: outer curb 190.18 m / pier-base plaza ~190.28 m NAVD88, sloped flat roof +3.72..3.98 m above pier base, outer parapet coping +4.04..4.07 m above pier base (+4.14 m median / +4.32 m p75 above curb), SE arcade top, garage slab +14.37 m"
+      ],
       "limitations": "Captures exposed outer 6.95-7.15 m roof/parapet projection and SE arcade; interior PGSC roof beneath concrete garage decks is occluded by upper decks."
     },
     {
@@ -114,10 +164,15 @@
       "url": "https://www.google.com/maps/@40.4297506,-86.9124408,192a,75y,84.93193297159961h,90t",
       "capture_date": "2025-08",
       "camera_station_type": "retained_legacy_street_panorama",
-      "position_local_xy_m_measured": [-46.216, -0.426],
+      "position_local_xy_m_measured": [
+        -46.216,
+        -0.426
+      ],
       "height_m_estimated": 2.5,
       "heading_deg_measured": 84.93,
-      "faces_resolved": ["Distant wide context of NW garage portal, SW PGSC frontage, and SE 3-bay freestanding arcade"],
+      "faces_resolved": [
+        "Distant wide context of NW garage portal, SW PGSC frontage, and SE 3-bay freestanding arcade"
+      ],
       "limitations": "Single camera center (SV60/90/120 are projections of the same pano, not extra stations); retained from prior git history only, not re-queried in second pass."
     },
     {
@@ -128,10 +183,17 @@
       "url": "https://www.csoarchitects.com/projects/wang-hall-purdue-university",
       "capture_date": "2013-2014 site plan",
       "camera_station_type": "architectural_cad_ground_plan",
-      "position_local_xy_m_measured": [30.0, -5.0],
+      "position_local_xy_m_measured": [
+        30.0,
+        -5.0
+      ],
       "height_m_measured": 0.0,
       "heading_deg_measured": 0,
-      "faces_resolved": ["Exact 9-vertex ground-floor enclosed wall plan of PGSC", "Collinear colonnade dashed line & 6 square pier symbols (Piers 1-6)", "60-deg parking stalls directly abutting v7-v6 & v8-v7, drive aisle east of v1-v0, and elevator/stair core at v1"],
+      "faces_resolved": [
+        "Exact 9-vertex ground-floor enclosed wall plan of PGSC",
+        "Collinear colonnade dashed line & 6 square pier symbols (Piers 1-6)",
+        "60-deg parking stalls directly abutting v7-v6 & v8-v7, drive aisle east of v1-v0, and elevator/stair core at v1"
+      ],
       "limitations": "2D ground plan without elevation heights or window mullions."
     },
     {
@@ -142,11 +204,20 @@
       "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_05_09/DSC01135.jpg",
       "capture_date": "2013-05-09",
       "camera_station_type": "opposing_ground_telephoto_oblique",
-      "position_local_xy_m_estimated": [-15.94, -46.20],
+      "position_local_xy_m_estimated": [
+        -15.94,
+        -46.2
+      ],
       "height_m_estimated": 1.65,
       "heading_deg_estimated": 349.0,
       "solved_lens_36mm_mm": 70.2,
-      "faces_resolved": ["Pier 1 SW face & SE return face", "Opposing SSE->NNW view through Bay 1 walkway & 4.79m NW portal", "90-deg dark-bronze lobby corner post & clear see-through NW-facing lobby glazing (2+ bays)", "1.06m NW brick jamb pier & ~1.05m precast concrete garage knee wall", "Unbroken 19-course brick fascia prior to 2014 PGSC sign"],
+      "faces_resolved": [
+        "Pier 1 SW face & SE return face",
+        "Opposing SSE->NNW view through Bay 1 walkway & 4.79m NW portal",
+        "90-deg dark-bronze lobby corner post & clear see-through NW-facing lobby glazing (2+ bays)",
+        "1.06m NW brick jamb pier & ~1.05m precast concrete garage knee wall",
+        "Unbroken 19-course brick fascia prior to 2014 PGSC sign"
+      ],
       "limitations": "Captured May 2013 between Jan 2013 VIC relocation and Aug 2014 PGSC opening (pre-signage, pre-vinyl graphics); crops right at Bay 1 left grid column."
     },
     {
@@ -157,10 +228,17 @@
       "url": "https://engineering.purdue.edu/ECE/Research/Facilities/Labs/Wang_construction_photos/Wang_photos_2013_11_06/IMG_1754.jpg",
       "capture_date": "2013-11-06",
       "camera_station_type": "elevated_rooftop_oblique_nw",
-      "position_local_xy_m_estimated": [-42.0, 48.0],
+      "position_local_xy_m_estimated": [
+        -42.0,
+        48.0
+      ],
       "height_m_estimated": 18.5,
       "heading_deg_estimated": 132.0,
-      "faces_resolved": ["PGNW upper parking deck & parapet spandrels from NW", "South concrete elevator/stair tower (at v1) NW & SW faces", "Northwestern Ave tree/sidewalk corridor alongside PGSC"],
+      "faces_resolved": [
+        "PGNW upper parking deck & parapet spandrels from NW",
+        "South concrete elevator/stair tower (at v1) NW & SW faces",
+        "Northwestern Ave tree/sidewalk corridor alongside PGSC"
+      ],
       "limitations": "Upper garage parapet and street trees partially screen the lower 1-story PGSC roof deck from this angle."
     },
     {
@@ -171,11 +249,248 @@
       "url": "https://earchives.lib.purdue.edu/digital/collection/debris/id/55191",
       "capture_date": "1985-12 to 1986-02 (winter 1985-1986)",
       "camera_station_type": "historic_elevated_building_view",
-      "position_local_xy_m_estimated": [-185.0, -145.0],
+      "position_local_xy_m_estimated": [
+        -185.0,
+        -145.0
+      ],
       "height_m_estimated": 14.0,
       "heading_deg_estimated": 52.0,
-      "faces_resolved": ["Full unobstructed SW elevation of newly built 5-level Parking Garage VI west wing prior to MSEE construction", "All 6 collinear ground-level Visitor Information Center / colonnade bays (Piers 1-6) running to the south stair/elevator core (v1)", "1973 4-tier eastern garage wing behind v1"],
+      "faces_resolved": [
+        "Full unobstructed SW elevation of newly built 5-level Parking Garage VI west wing prior to MSEE construction",
+        "All 6 collinear ground-level Visitor Information Center / colonnade bays (Piers 1-6) running to the south stair/elevator core (v1)",
+        "1973 4-tier eastern garage wing behind v1"
+      ],
       "limitations": "Halftone monochrome yearbook print; Visitor Information Center ground floor is in final winter fit-out (completed Spring 1986 per bot/4847)."
+    },
+    {
+      "view_id": "REF-21",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref21_purdue_gradschool_2014_pgsc_lobby.jpg",
+      "raw_resolution": "800x600",
+      "provider": "Purdue University Graduate School (archived official PGSC page via Internet Archive)",
+      "url": "https://web.archive.org/web/20141017165511id_/https://www.purdue.edu/gradschool/student/PGSC-Lobby.jpg",
+      "capture_date": "2014-08 to 2014-10 (archived 2014-10-17)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        -12.2,
+        -3.4
+      ],
+      "height_m_estimated": 1.55,
+      "heading_deg_estimated": 45.0,
+      "faces_resolved": [
+        "Interior Ground Floor (100 level) \u2014 Main Lobby: curved natural-maple & dark-laminate reception desk, 6 hanging amber-glass mini-pendants, 3 tan fluted decorative columns with dark capitals/bases, porcelain floor tile, 2x2 ft acoustic ceiling with 2x4 troffers, and interior corridor portal with wall-mounted drinking fountain"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-22",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref22_purdue_gradschool_2014_frontdoor_transom.jpg",
+      "raw_resolution": "640x480",
+      "provider": "Purdue University Graduate School (archived official PGSC page via Internet Archive)",
+      "url": "https://web.archive.org/web/20141017165516id_/https://www.purdue.edu/gradschool/student/PGSC-FrontDoor.jpg",
+      "capture_date": "2014-08 to 2014-10 (archived 2014-10-17)",
+      "camera_station_type": "glazing_transom_closeup",
+      "position_local_xy_m_estimated": [
+        -13.6,
+        -2.5
+      ],
+      "height_m_estimated": 1.65,
+      "heading_deg_estimated": 55.0,
+      "faces_resolved": [
+        "Exterior/Interior Glazing Interface \u2014 Main Entry Doors & Transom (Bay 1): shows '504 / NORTHWESTERN AVE.' lettering, 2014 transom script, and direct see-through into Lobby 2x2 ft acoustic ceiling (aligned at z ~ 2.72 m with exterior soffit), 2x4 troffers, linear HVAC diffuser, and pendant light canopy"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-23",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref23_purdue_ogsps_2023_the_lounge_1.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University Office of the Vice Provost for Graduate Students and Postdoctoral Scholars (OGSPS)",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/the-lounge-1.jpg",
+      "capture_date": "2023-05-24 (EXIF Lightroom export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        9.4,
+        -4.0
+      ],
+      "height_m_estimated": 1.5,
+      "heading_deg_estimated": 145.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 The Lounge (Room 120, view 1): windowless ~11x14-tile (6.7x8.5 m) student lounge, dark walnut/mahogany wood-frame sofas with sage-green & cocoa-brown cushions, coffee tables, high-top & study tables, wall-mounted flat-screen TV, corkboards, computer desks, bookshelf, 2x2 ft acoustic ceiling with 2x4 troffers, and warm tan-orange striped modular carpet tile"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-24",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref24_purdue_ogsps_2023_the_lounge_2.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/the-lounge-2.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        14.6,
+        -7.4
+      ],
+      "height_m_estimated": 1.45,
+      "heading_deg_estimated": 270.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 The Lounge (Room 120, opposing view 2): olive-green corridor accent wall with recessed maple sink/coffee alcove, twin natural-maple doors, sightline through open right door to terracotta-rust central corridor wall, white floor-standing Purdue IT printer (pgsc120-1), and wood-framed lounge seating"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-25",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref25_purdue_ogsps_2023_room_105ab_1.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-105-a-and-b-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        5.8,
+        -4.2
+      ],
+      "height_m_estimated": 1.5,
+      "heading_deg_estimated": 215.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 Room 105 A & B (60-person divisible multipurpose conference room, view 1): ~14x16.5-tile (8.53x10.06 m) hall, two white projection screens & AV podium on West wall, ceiling track for operable partition between Side A (30p) & Side B (18p), two ceiling Epson projectors, rolling flip-top tables with lime-green & grey perforated chairs, grey entry walk-off carpet zones, and two 0.61x1.22 m dark-bronze exterior windows (5 tiles = 3.05 m apart) on South wall (v2-v1)"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-26",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref26_purdue_ogsps_2023_room_105ab_2.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-105-a-and-b-2.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        -0.8,
+        -6.5
+      ],
+      "height_m_estimated": 1.45,
+      "heading_deg_estimated": 125.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 Room 105 A & B (opposing view 2): terracotta-rust East corridor wall with natural-maple Doors 105A & 105B (green EXIT signs above), white double-door pocket storage closet for the folding partition wall, open sightline across central corridor into The Lounge, and South courtyard trees outside the two South exterior windows"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-27",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref27_purdue_ogsps_2023_kitchen_1.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/kitchen-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        1.8,
+        0.8
+      ],
+      "height_m_estimated": 1.5,
+      "heading_deg_estimated": 200.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 The Kitchen (view 1): snack & Coca-Cola vending machines, maple base cabinets with charcoal speckled laminate counter, microwave & coffee station, stainless roll-up shutter catering pass-through window looking directly South across Room 105 A & B to its two South courtyard windows, cream sheet-vinyl floor, and 1x4 ceiling strip troffers"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-28",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref28_purdue_ogsps_2023_kitchen_2.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/kitchen-2.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        2.8,
+        -2.4
+      ],
+      "height_m_estimated": 1.45,
+      "heading_deg_estimated": 320.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 The Kitchen (opposing view 2): black Whirlpool refrigerator/freezer, L-shaped natural-maple upper & lower cabinetry, charcoal speckled laminate countertop with stainless sink & gooseneck faucet, microwave, and cream speckled sheet-vinyl floor with tan cove base"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-29",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref29_purdue_ogsps_2023_room_108.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-108-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        -5.2,
+        -5.8
+      ],
+      "height_m_estimated": 1.5,
+      "heading_deg_estimated": 230.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 Room 108 (12-person boardroom & media-recording room behind SW Bay 2 Window 1): ~8x10-tile (4.88x6.10 m) room, single 0.61x1.22 m dark-bronze window with horizontal mini-blinds (2.5 tiles from NW step wall, 4.3 tiles from SE wall, looking SW across Northwestern Ave to MSEE), boat-shaped charcoal boardroom table with 12 black rolling chairs, whiteboard, corner dual-monitor PC desk, large wall TV, and slate-blue/teal textured carpet tile"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-30",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref30_purdue_ogsps_2023_room_112.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/room-112-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        -2.0,
+        4.5
+      ],
+      "height_m_estimated": 1.45,
+      "heading_deg_estimated": 45.0,
+      "faces_resolved": [
+        "Interior Ground Floor \u2014 Room 112 (4-person private meeting/interview room): windowless ~5x7-tile (3.05x4.27 m) enclosed room, small rectangular charcoal laminate table with 4 black/olive-seat chairs, cream side walls with olive-green end accent wall & whiteboard, dark taupe-brown textured carpet, and single continuous 1x8 ft recessed ceiling troffer"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-31",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref31_purdue_ogsps_2023_basement_study_1.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/basement-study-area-1-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        0.0,
+        2.0
+      ],
+      "height_m_estimated": -1.7,
+      "heading_deg_estimated": 310.0,
+      "faces_resolved": [
+        "Below-Grade Basement Level (not modelled per sp_render ground constraint) \u2014 Basement Study Area (view 1): windowless lower-level study room (~4.5x9.8 m), painted cream 8x16 in CMU block walls, full-height Boilermaker Special #7 locomotive wall mural, beige steel exit door with green EXIT sign, silver/gold dimensional 'PURDUE' emblem, exposed dark slate-navy structural concrete beams & ductwork, suspended 4 ft LED strip fixtures, and grey/gold plank carpet tile"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
+    },
+    {
+      "view_id": "REF-32",
+      "source_file": "audit/massing_purdue_graduate_student_center_af9c5c7/second_pass/sources/ref32_purdue_ogsps_2023_basement_study_2.jpg",
+      "raw_resolution": "1920x1080",
+      "provider": "Purdue University OGSPS",
+      "url": "https://www.purdue.edu/academics/ogsps/wp-content/uploads/2025/09/basement-study-area-2-1.jpg",
+      "capture_date": "2023-05-24 (EXIF export 2023-05-26; uploaded 2025-09-04)",
+      "camera_station_type": "interior_perspective",
+      "position_local_xy_m_estimated": [
+        -3.0,
+        5.0
+      ],
+      "height_m_estimated": -1.7,
+      "heading_deg_estimated": 130.0,
+      "faces_resolved": [
+        "Below-Grade Basement Level (not modelled per sp_render ground constraint) \u2014 Basement Study Area (opposing view 2): painted cream CMU courses (~15 courses = 3.05 m wall height to exposed dark slate-navy concrete deck/beams), open beige hollow-metal door revealing bright teal basement corridor/stair vestibule wall, surface electrical conduit, movable grey study tables with black/teal chairs, and grey/gold plank carpet tile"
+      ],
+      "limitations": "No indoor CAD floorplan published on Purdue OEP/BEP; room coordinates estimated from 2x2 ft (0.610 m) ceiling grid counts, exterior window positions, and inter-room doorway/pass-through sightlines."
     }
-  ]
+  ],
+  "exterior_distinct_camera_stations_count": 10,
+  "interior_distinct_camera_stations_count": 12
 }
