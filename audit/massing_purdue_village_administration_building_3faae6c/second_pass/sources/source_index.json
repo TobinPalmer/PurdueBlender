@@ -1,0 +1,216 @@
+{
+  "asset_id": "massing_purdue_village_administration_building_3faae6c",
+  "source_count": 30,
+  "sources": [
+    {
+      "file": "arcgis_fid524_raw.json",
+      "bytes": 9350,
+      "sha256": "5455a977fc05df0b09cc761f6b88ee036a442489a88446d7fc641822d5dd2318",
+      "url": "Purdue ArcGIS FID 524",
+      "note": "Authoritative Purdue Campus GIS FID 524 14-vertex footprint for PVAB"
+    },
+    {
+      "file": "esri_z19_pvab_current.jpg",
+      "bytes": 126174,
+      "sha256": "e055f7b267370bd413ff1430efc827972d858975a1f581d5a47aa24786b282db",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "note": "Esri World Imagery z19 current clean"
+    },
+    {
+      "file": "esri_z19_pvab_current_gis_overlay.jpg",
+      "bytes": 133150,
+      "sha256": "3a6d6ba3e4f647a126f0d202e12009a2e1268db019229ca3d47851c039236fb6",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "note": "Esri World Imagery z19 current + FID 524 V0..V13 overlay"
+    },
+    {
+      "file": "esri_z19_pvab_wayback_2019.jpg",
+      "bytes": 82694,
+      "sha256": "fccef645bf8d9253b99cc85773189f244c9f8d50b2eb79cbfba248c9daea817f",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11135/{z}/{y}/{x}",
+      "note": "Esri Wayback 2019 z19 clean"
+    },
+    {
+      "file": "esri_z19_pvab_wayback_2019_gis_overlay.jpg",
+      "bytes": 91817,
+      "sha256": "7cdb09192d5ffc990706d43906806e12a7f6d7f0f5439fb7dec5e8583090308e",
+      "url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/11135/{z}/{y}/{x}",
+      "note": "Esri Wayback 2019 z19 + FID 524 V0..V13 overlay"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 2102,
+      "sha256": "365b78697237655e77cc5a25cf4360ed47b69fbec6d881481a039bc8399fddfe",
+      "url": "Google Street View SingleImageSearch",
+      "note": "Discovered GSV panoramas surrounding PVAB (250 Harrison St)"
+    },
+    {
+      "file": "historic_database_record74_payload.json",
+      "bytes": 5398,
+      "sha256": "9609c89ac45112c42caf331daaeae0d4cd10829878fb3df4b3303466fdcb1006",
+      "url": "https://collections.lib.purdue.edu/campus/buildings/74",
+      "note": "Official Purdue Archives historic database record 74 (1980, 23,360 sq ft)"
+    },
+    {
+      "file": "ndhm_2018_pvab_heightmap.png",
+      "bytes": 18200,
+      "sha256": "c5a960d4f8d7cf457a414e906b4d35138fc3150d45e4eda9cfe444cdfc6d0cca",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951880_12_ndhm.tif",
+      "note": "2018 Indiana 5-ft 3DEP NDHM heightmap (0-10m) with GIS FID 524 polygon"
+    },
+    {
+      "file": "ndhm_heights_pvab_2018.json",
+      "bytes": 1661,
+      "sha256": "444f5670d49439532e64e0c54cfd36ac8c17b6372a071f2da28dcac1a307e299",
+      "url": "https://giselevationingov.s3.us-east-2.amazonaws.com/ndhmoptimized/statewide/2018/SPW/5ft/in2018_29951880_12_ndhm.tif",
+      "note": "Per-zone 2018 3DEP LiDAR NDHM heights for PVAB"
+    },
+    {
+      "file": "osm_way_283274993_raw.json",
+      "bytes": 2011,
+      "sha256": "a3b579db66a10497999f8fc715ecc9cc3471352dabc72799d09d8fbadb2620be",
+      "url": "https://www.openstreetmap.org/way/283274993",
+      "note": "OSM way 283274993 footprint corroboration"
+    },
+    {
+      "file": "purdue_archives_building74.jpeg",
+      "bytes": 231971,
+      "sha256": "fc0e8e17362d16e613f670bd91689f80442da0a9bf820bd1d7990fbea4088c7d",
+      "url": "https://collections.lib.purdue.edu/campus/images/buildings/74-purdue-village-administration-building.jpeg",
+      "note": "Official Purdue Archives exterior entrance photograph of PVAB"
+    },
+    {
+      "file": "pvab_gis_vertices_analysis.json",
+      "bytes": 1912,
+      "sha256": "d7a39cd2d71f8bed9534c7eb7a5cfb26f991eeb354aea6a16823b86f21300e85",
+      "url": "Derived from arcgis_fid524_raw.json",
+      "note": "Exact 14-vertex campus coordinate and edge-angle breakdown"
+    },
+    {
+      "file": "sv_01_airport_w_wide.jpg",
+      "bytes": 238696,
+      "sha256": "93cd109d18bb2034fb20334ef99d9e81a33d30f62673ea6ee711e0d7275a14db",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=SoB_5wug-kL8SDUPukG1cg&yaw=92.4&thumbfov=62",
+      "note": "GSV airport_w (wide, date=2017-08, dist=59.2m, yaw=92.4\u00b0)"
+    },
+    {
+      "file": "sv_01_airport_w_zoom.jpg",
+      "bytes": 169930,
+      "sha256": "35b68d82db99a4664ce025ffa312effa1cd221c1e93906c598b562ac8494a7c4",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=SoB_5wug-kL8SDUPukG1cg&yaw=92.4&thumbfov=32",
+      "note": "GSV airport_w (zoom, date=2017-08, dist=59.2m, yaw=92.4\u00b0)"
+    },
+    {
+      "file": "sv_02_airport_sw_wide.jpg",
+      "bytes": 217856,
+      "sha256": "8449aa08f8465eb8a730d37836fdbd29e2437eb4ba2dd76da28069cd2c52a3f9",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=d8Uh1AvGVa0fI302GBsj9A&yaw=67.6&thumbfov=62",
+      "note": "GSV airport_sw (wide, date=2017-08, dist=65.9m, yaw=67.6\u00b0)"
+    },
+    {
+      "file": "sv_02_airport_sw_zoom.jpg",
+      "bytes": 137880,
+      "sha256": "3e281bac2581ec24e4c53934246161f40a7f635e8b90914ba73fda6f4d1a22ee",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=d8Uh1AvGVa0fI302GBsj9A&yaw=67.6&thumbfov=32",
+      "note": "GSV airport_sw (zoom, date=2017-08, dist=65.9m, yaw=67.6\u00b0)"
+    },
+    {
+      "file": "sv_03_east_harrison_wide.jpg",
+      "bytes": 53031,
+      "sha256": "74fc3d3c4bc6cd78fa966704a4df80e7c6d8a391a4dcf5b65a366fa997f73f22",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=fbHOs2U-ozrkjTumw5AD0Q&yaw=246.4&thumbfov=62",
+      "note": "GSV east_harrison (wide, date=2009-06, dist=66.8m, yaw=246.4\u00b0)"
+    },
+    {
+      "file": "sv_03_east_harrison_zoom.jpg",
+      "bytes": 49141,
+      "sha256": "b070fc71589643a56048383f13e11c84ae90ab038f9db8b484a1a90bdbfe9ccc",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=fbHOs2U-ozrkjTumw5AD0Q&yaw=246.4&thumbfov=32",
+      "note": "GSV east_harrison (zoom, date=2009-06, dist=66.8m, yaw=246.4\u00b0)"
+    },
+    {
+      "file": "sv_04_north_lot_w_wide.jpg",
+      "bytes": 159452,
+      "sha256": "52a63e9b052f6b6bed19879c8b59b37403e95a7affe0640b5742ff32811e8d4f",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=W2ZtawTPDlWPihLRaVUKYg&yaw=162.7&thumbfov=62",
+      "note": "GSV north_lot_w (wide, date=2019-08, dist=73.1m, yaw=162.7\u00b0)"
+    },
+    {
+      "file": "sv_04_north_lot_w_zoom.jpg",
+      "bytes": 113909,
+      "sha256": "5dbd35352378d98576e6d2eb57cdee4489dda6d20167c088a74d12f15479db63",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=W2ZtawTPDlWPihLRaVUKYg&yaw=162.7&thumbfov=32",
+      "note": "GSV north_lot_w (zoom, date=2019-08, dist=73.1m, yaw=162.7\u00b0)"
+    },
+    {
+      "file": "sv_05_ne_harrison_wide.jpg",
+      "bytes": 64729,
+      "sha256": "934ef25867c1b825681d649954130b756ca9d40c8ebd45fc7d81ab8d21b6a389",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=2WMlAL-rTR2sXPl8X9iYAA&yaw=247.2&thumbfov=62",
+      "note": "GSV ne_harrison (wide, date=2007-09, dist=73.7m, yaw=247.2\u00b0)"
+    },
+    {
+      "file": "sv_05_ne_harrison_zoom.jpg",
+      "bytes": 58716,
+      "sha256": "36b5882735cf8f567f3cec3f20870cdec55f1ace7d9bba79a4740c8770038ee7",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=2WMlAL-rTR2sXPl8X9iYAA&yaw=247.2&thumbfov=32",
+      "note": "GSV ne_harrison (zoom, date=2007-09, dist=73.7m, yaw=247.2\u00b0)"
+    },
+    {
+      "file": "sv_06_airport_nw_wide.jpg",
+      "bytes": 222655,
+      "sha256": "4f1227715da95c4272782b9759a1d084757df56559405634ca6f867368961091",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=-KdfkAQzxgsh797ePHjnXA&yaw=120.0&thumbfov=62",
+      "note": "GSV airport_nw (wide, date=2017-08, dist=75.1m, yaw=120.0\u00b0)"
+    },
+    {
+      "file": "sv_06_airport_nw_zoom.jpg",
+      "bytes": 171962,
+      "sha256": "fdfee561a528ffa542a36504379ecf7ede369e79f07622dc76e424ecd26d86a2",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=-KdfkAQzxgsh797ePHjnXA&yaw=120.0&thumbfov=32",
+      "note": "GSV airport_nw (zoom, date=2017-08, dist=75.1m, yaw=120.0\u00b0)"
+    },
+    {
+      "file": "sv_07_north_lot_e_wide.jpg",
+      "bytes": 160725,
+      "sha256": "3e260ceba420e753c581bb09824bbb5d254a04c92bc8c4bd371aae4c3f1b5da8",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=C-MWZpSCEElyP3lQ6KXvBA&yaw=199.2&thumbfov=62",
+      "note": "GSV north_lot_e (wide, date=2019-08, dist=75.3m, yaw=199.2\u00b0)"
+    },
+    {
+      "file": "sv_07_north_lot_e_zoom.jpg",
+      "bytes": 126292,
+      "sha256": "71695caa11b53beca275ecff88cb1a6561df7ccf2647ed551b7cb74d32849b5a",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=C-MWZpSCEElyP3lQ6KXvBA&yaw=199.2&thumbfov=32",
+      "note": "GSV north_lot_e (zoom, date=2019-08, dist=75.3m, yaw=199.2\u00b0)"
+    },
+    {
+      "file": "sv_08_south_harrison_wide.jpg",
+      "bytes": 187092,
+      "sha256": "fec9692d873f08c88efa62167e73ee8faa91f9d80e646cea25b6b10e74b71858",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=dm6Zvkt8aTyob1PI7qfXOQ&yaw=37.7&thumbfov=62",
+      "note": "GSV south_harrison (wide, date=2017-08, dist=97.6m, yaw=37.7\u00b0)"
+    },
+    {
+      "file": "sv_08_south_harrison_zoom.jpg",
+      "bytes": 132680,
+      "sha256": "439522ec997d661363134e1f43686ead593bda3ce73f83b3bb0a5074ab8f11ba",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=dm6Zvkt8aTyob1PI7qfXOQ&yaw=37.7&thumbfov=32",
+      "note": "GSV south_harrison (zoom, date=2017-08, dist=97.6m, yaw=37.7\u00b0)"
+    },
+    {
+      "file": "sv_09_se_harrison_2_wide.jpg",
+      "bytes": 173823,
+      "sha256": "c00a97f4c2adfccf00f0b260673b075913ce3bf7c4919769c85a322481428bb7",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=2&panoid=mC9POkx98z668rqFa-0jPA&yaw=36.6&thumbfov=62",
+      "note": "GSV se_harrison_2 (wide, date=2017-08, dist=106.8m, yaw=36.6\u00b0)"
+    },
+    {
+      "file": "sv_09_se_harrison_2_zoom.jpg",
+      "bytes": 136211,
+      "sha256": "543bcc62d7ce9d65adb9034f7cb6e2e60c6e7be473505f345b2f6905c60a0133",
+      "url": "https://streetviewpixels-pa.clients6.google.com/v1/thumbnail?cb_client=maps_sv.tactile&w=1200&h=800&pitch=3&panoid=mC9POkx98z668rqFa-0jPA&yaw=36.6&thumbfov=32",
+      "note": "GSV se_harrison_2 (zoom, date=2017-08, dist=106.8m, yaw=36.6\u00b0)"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "panoid": "SoB_5wug-kL8SDUPukG1cg",
+    "lat": 40.42030407090752,
+    "lon": -86.92464366940538,
+    "date": "2017-08",
+    "x": -928.14,
+    "y": -787.93,
+    "dist_m": 59.2,
+    "yaw": 92.4,
+    "label": "airport_w"
+  },
+  {
+    "panoid": "d8Uh1AvGVa0fI302GBsj9A",
+    "lat": 40.4199399197957,
+    "lon": -86.92463816523332,
+    "date": "2017-08",
+    "x": -927.67,
+    "y": -828.37,
+    "dist_m": 65.9,
+    "yaw": 67.6,
+    "label": "airport_sw"
+  },
+  {
+    "panoid": "fbHOs2U-ozrkjTumw5AD0Q",
+    "lat": 40.4204400231657,
+    "lon": -86.92322104936684,
+    "date": "2009-06",
+    "x": -807.49,
+    "y": -772.84,
+    "dist_m": 66.8,
+    "yaw": 246.4,
+    "label": "east_harrison"
+  },
+  {
+    "panoid": "W2ZtawTPDlWPihLRaVUKYg",
+    "lat": 40.4208601358462,
+    "lon": -86.92416197552491,
+    "date": "2019-08",
+    "x": -887.29,
+    "y": -726.19,
+    "dist_m": 73.1,
+    "yaw": 162.7,
+    "label": "north_lot_w"
+  },
+  {
+    "panoid": "2WMlAL-rTR2sXPl8X9iYAA",
+    "lat": 40.420536279780116,
+    "lon": -86.92318932298618,
+    "date": "2007-09",
+    "x": -804.8,
+    "y": -762.15,
+    "dist_m": 73.7,
+    "yaw": 247.2,
+    "label": "ne_harrison"
+  },
+  {
+    "panoid": "-KdfkAQzxgsh797ePHjnXA",
+    "lat": 40.42064916000978,
+    "lon": -86.92463931193589,
+    "date": "2017-08",
+    "x": -927.77,
+    "y": -749.61,
+    "dist_m": 75.1,
+    "yaw": 120.0,
+    "label": "airport_nw"
+  },
+  {
+    "panoid": "C-MWZpSCEElyP3lQ6KXvBA",
+    "lat": 40.42086670714501,
+    "lon": -86.9236834876642,
+    "date": "2019-08",
+    "x": -846.71,
+    "y": -725.46,
+    "dist_m": 75.3,
+    "yaw": 199.2,
+    "label": "north_lot_e"
+  },
+  {
+    "panoid": "dm6Zvkt8aTyob1PI7qfXOQ",
+    "lat": 40.41951781861813,
+    "lon": -86.92464443387368,
+    "date": "2017-08",
+    "x": -928.2,
+    "y": -875.24,
+    "dist_m": 97.6,
+    "yaw": 37.7,
+    "label": "south_harrison"
+  },
+  {
+    "panoid": "mC9POkx98z668rqFa-0jPA",
+    "lat": 40.419424494574855,
+    "lon": -86.92466086993903,
+    "date": "2017-08",
+    "x": -929.6,
+    "y": -885.6,
+    "dist_m": 106.8,
+    "yaw": 36.6,
+    "label": "se_harrison_2"
+  }
+]
