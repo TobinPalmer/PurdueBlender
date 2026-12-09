@@ -1,0 +1,114 @@
+{
+  "asset_id": "northwest_chiller_plant",
+  "source_count": 18,
+  "sources": [
+    {
+      "file": "esri_z19_clean.png",
+      "bytes": 626067,
+      "sha256": "298f1e4f25ae19fedb2674ec7146343889acebe72473d5faed4c74c4d1b6e3e4",
+      "note": "Esri World Imagery z19 wide campus aerial of NWCP & surrounding cooling towers/substation"
+    },
+    {
+      "file": "esri_z19_gis_overlay.png",
+      "bytes": 629850,
+      "sha256": "b370368f9a2d64ce987dc0fe432139792c47f68c98b47a881c91d38b2d1ec0a9",
+      "note": "Esri z19 aerial with registered 6-vertex Purdue GIS FID 74 L-shaped footprint overlay"
+    },
+    {
+      "file": "esri_z20_clean.png",
+      "bytes": 508121,
+      "sha256": "daeba87cab9ad1d45cdc3265cc2e9ceb22734e8a8319842c6f6197f1e64caff9",
+      "note": "Esri World Imagery z20 close aerial revealing dual curved standing-seam bronze-taupe roofs & NE notch pad"
+    },
+    {
+      "file": "esri_z20_gis_overlay.png",
+      "bytes": 512240,
+      "sha256": "7f660067549862739d67d084ffbee5dfd87e02a6e3c22a153c79bdac10792c92",
+      "note": "Esri z20 close aerial with labeled V0..V5 Purdue GIS FID 74 vertices in local meters"
+    },
+    {
+      "file": "gis_feature_74.json",
+      "bytes": 1981,
+      "sha256": "8ec3ff62b32b3db7120cc6c175095650da48a01a5ece534ca10108bd7e90f864",
+      "note": "Authoritative Purdue ArcGIS BuildingShapesZip4 FID 74 (NWCP, 1254 3rd Street, 6-vertex L-polygon)"
+    },
+    {
+      "file": "gsv_panos_discovered.json",
+      "bytes": 1660,
+      "sha256": "c69f28d43aa655a22c6faaa526adb750e0e01c44ea7a88f767db4d8d33ded660",
+      "note": "Google Street View panoramas surrounding 1254 3rd Street (NWCP) across 3rd St, McCormick Rd & N drive"
+    },
+    {
+      "file": "ndhm_heights_nwcp_2018.json",
+      "bytes": 1658,
+      "sha256": "0e48891fea0ccc149da1daa2412d95132e354713ce9fe2f52ec6d265d6975b6d",
+      "note": "2018 Indiana 5-ft 3DEP LiDAR NDHM heights (in2018_29951885_12_ndhm.tif, EPSG:2966) across 9 NWCP zones"
+    },
+    {
+      "file": "ndhm_nwcp_heatmap.png",
+      "bytes": 6462,
+      "sha256": "3e37e6c799cb4c4e4827f295b110d20129b7b90e018f02095e9f9826e37e3c6e",
+      "note": "2018 3DEP LiDAR NDHM heightmap proving sloped curved South High Bay (7.5->10.84m) & lower North Wing (6.8->4.86m)"
+    },
+    {
+      "file": "sv_01_south_3rd_mid.jpg",
+      "bytes": 214445,
+      "sha256": "643bdb2fec6ead58f2334bd565ade0b4ff35d0cdba04e1e1b121c17531b8e58a",
+      "note": "GSV South 3rd St center: brown sectional overhead door, twin bollards, driveway, brick soldier frieze, SE window"
+    },
+    {
+      "file": "sv_02_west_mccormick_mid.jpg",
+      "bytes": 259163,
+      "sha256": "a0607a03449dade9168dd8d2cbef2d17505c07e55bdb114d06e90d82dd72932e",
+      "note": "GSV West McCormick Rd center: red brick, limestone belt course, tall 4x5 windows, red hydrant & gray standpipe"
+    },
+    {
+      "file": "sv_03_west_mccormick_sw.jpg",
+      "bytes": 266119,
+      "sha256": "54e58f3c232561a9ef7f191f422186dff1ad72d9f2a8d9221e55d252f372157a",
+      "note": "GSV West McCormick Rd SW: tree-lined West lawn & 3 tall multi-pane industrial windows along South High Bay"
+    },
+    {
+      "file": "sv_04_south_3rd_sw.jpg",
+      "bytes": 238201,
+      "sha256": "097ce9ebc2d13a8ba07f95357ad6f08aafaebe020779a4f8cafb547830964a79",
+      "note": "GSV SW corner (3rd St & McCormick): huge 6x5 South & 4x5 West industrial windows, limestone sills/lintels, soldier frieze"
+    },
+    {
+      "file": "sv_05_south_3rd_se.jpg",
+      "bytes": 194289,
+      "sha256": "34ec94a3dc9d176b063c20235ce4553790cccfb79414d7305754af7b1d4ef02c",
+      "note": "GSV SE oblique (3rd St): dramatic convex curved barrel-vault bronze roof profile, SE 6x5 window, East brick wall & fence"
+    },
+    {
+      "file": "sv_06_west_mccormick_nw.jpg",
+      "bytes": 143788,
+      "sha256": "4522ce34e602b0ee3c264d96cc3d71d2efe5017a0e70ea9d8ffff7032e223b12",
+      "note": "GSV NW oblique: full-width 24-bay North clerestory window, curved lower North roof, exposed white truss & NW staff door"
+    },
+    {
+      "file": "sv_07_east_drive_s.jpg",
+      "bytes": 160257,
+      "sha256": "ab0b73c7b4da4839b3fffd7b251211e86ea35a18b63e679d875ed520711c51fa",
+      "note": "GSV East/SE oblique: curved roof crest & separation from adjacent East cooling tower structure"
+    },
+    {
+      "file": "sv_08_south_3rd_far_se.jpg",
+      "bytes": 150173,
+      "sha256": "d6e7730c8c6cdc19f727ee0609ff76ad958c4e1475c4fb7764f12709962e60bf",
+      "note": "GSV far SE along 3rd St: street-level context & separation from East cooling tower"
+    },
+    {
+      "file": "sv_09_north_stadium_nw.jpg",
+      "bytes": 129014,
+      "sha256": "4fac6f7dc712a6c16b66a5f3dae4200acfa5129d7359305cf0c80ae33abfde04",
+      "note": "GSV full NW architectural view: dual curved standing-seam roofs, 24-bay clerestory, NW staff entrance, West windows & trees"
+    },
+    {
+      "file": "sv_10_north_stadium_ne.jpg",
+      "bytes": 130271,
+      "sha256": "85a946a569ed30f5fd142bfd171ee316d97539a7d12bc660a1d9a66a20524243",
+      "note": "GSV wide NW architectural overview confirming curved barrel-vault profile, clerestory & North utility screen wall"
+    }
+  ]
+}

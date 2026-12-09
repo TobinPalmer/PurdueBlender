@@ -1,0 +1,72 @@
+{
+  "_b5uD4q5sieQkVSMEYRl7g": {
+    "label": "south_3rd_mid",
+    "lat": 40.42890011050828,
+    "lon": -86.92541417084817,
+    "date": "3-4",
+    "dist_m": 36.1
+  },
+  "sQd9Qgr7oMwDnYKG3EJFBA": {
+    "label": "south_3rd_se",
+    "lat": 40.42890307428322,
+    "lon": -86.92493722433855,
+    "date": "3-4",
+    "dist_m": 51.5
+  },
+  "R3C-xtg3bD5OWkeicjZA_g": {
+    "label": "south_3rd_sw",
+    "lat": 40.428936508488,
+    "lon": -86.92577927369196,
+    "date": "3-4",
+    "dist_m": 46.8
+  },
+  "_KebNrPXPeRqs8_fNo9aWA": {
+    "label": "south_3rd_far_se",
+    "lat": 40.428902974874795,
+    "lon": -86.92458205322116,
+    "date": "3-4",
+    "dist_m": 76.1
+  },
+  "xIsqTpUAgqVRCdEUe1_cqA": {
+    "label": "west_mccormick_sw",
+    "lat": 40.429049368118704,
+    "lon": -86.92584111768129,
+    "date": "3-4",
+    "dist_m": 43.9
+  },
+  "2UgrGAm6SKxyYE6KoHDlRA": {
+    "label": "west_mccormick_mid",
+    "lat": 40.429224806013664,
+    "lon": -86.92584356391903,
+    "date": "3-4",
+    "dist_m": 39.6
+  },
+  "kxmBgsLil-wxN_kiT915VA": {
+    "label": "west_mccormick_nw",
+    "lat": 40.42968543539906,
+    "lon": -86.92583133272905,
+    "date": "3-4",
+    "dist_m": 64.2
+  },
+  "Y0Pi3QMotbEaE7Wl5yg2cw": {
+    "label": "east_drive_s",
+    "lat": 40.4289033728243,
+    "lon": -86.92469955200562,
+    "date": "3-4",
+    "dist_m": 67.4
+  },
+  "k6ffnF4Hp9GcChmJle9TzA": {
+    "label": "north_stadium_nw",
+    "lat": 40.4298668077756,
+    "lon": -86.92582919227048,
+    "date": "3-4",
+    "dist_m": 81.1
+  },
+  "DPWy_Giba57QlFZs9cifxg": {
+    "label": "north_stadium_ne",
+    "lat": 40.42994839332839,
+    "lon": -86.92583347318752,
+    "date": "3-4",
+    "dist_m": 89.3
+  }
+}
