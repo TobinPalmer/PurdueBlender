@@ -249,6 +249,54 @@ def main():
     draw_centered(dr, 472, "951 DAVID ROSS ROAD  •  TO BETTER THE MAN", fnt(FONT_REG, 34), GOLD, W)
     save_2x(im, "ASP_TV_Screen_Tex.png", 640, 360)
 
+    # 15. Crisp 50-Star American Flag Texture for Exterior Flagpole (ext_01, ext_08!)
+    W, H = 1280, 720
+    im = Image.new("RGBA", (W, H), (248, 248, 246, 255))
+    dr = ImageDraw.Draw(im)
+    sh = H / 13.0
+    for si in range(13):
+        if si % 2 == 0:
+            dr.rectangle([0, int(si * sh), W, int((si + 1) * sh) + 1], fill=(162, 24, 38, 255))
+    cw, ch = int(W * 0.40), int(7 * sh)
+    dr.rectangle([0, 0, cw, ch], fill=(22, 42, 92, 255))
+    # 50 crisp white 5-pointed stars in 9 staggered rows (6-5-6-5-6-5-6-5-6)
+    import math
+    def _draw_star(cx, cy, r_out, r_in):
+        pts = []
+        for k in range(10):
+            ang = -math.pi / 2 + k * math.pi / 5.0
+            rr = r_out if k % 2 == 0 else r_in
+            pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+        dr.polygon(pts, fill=(252, 252, 250, 255))
+    for row in range(9):
+        n_cols = 6 if row % 2 == 0 else 5
+        cy = (row + 0.75) * (ch / 9.5)
+        for col in range(n_cols):
+            cx = (col + (0.65 if n_cols == 6 else 1.15)) * (cw / 6.3)
+            _draw_star(cx, cy, 15.0, 6.2)
+    save_2x(im, "ASP_US_Flag_Tex.png", 640, 360)
+
+    # 16. Unique Second Suite Artwork ("EVER GRATEFUL, EVER TRUE" Purdue Vintage Poster for int_10!)
+    W, H = 1024, 1280
+    im = Image.new("RGBA", (W, H), (26, 26, 30, 255))
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([42, 42, W - 42, H - 42], outline=GOLD, width=14)
+    dr.rectangle([74, 74, W - 74, H - 74], outline=CARDINAL, width=6)
+    draw_centered(dr, 145, "PURDUE", fnt(FONT_SERIF, 138), GOLD, W)
+    draw_centered(dr, 315, "BOILERMAKERS", fnt(FONT_BOLD, 74), CREAM, W)
+    # Stylized vintage Boilermaker gold locomotive wheel & rail crest
+    dr.ellipse([372, 465, 652, 745], fill=(42, 38, 34, 255), outline=GOLD, width=14)
+    dr.ellipse([438, 531, 586, 679], fill=CARDINAL, outline=GOLD, width=8)
+    for sp in range(8):
+        ang = sp * math.pi / 4.0
+        dr.line([512 + 74 * math.cos(ang), 605 + 74 * math.sin(ang),
+                 512 + 136 * math.cos(ang), 605 + 136 * math.sin(ang)], fill=GOLD, width=8)
+    draw_centered(dr, 578, "P", fnt(FONT_SERIF, 74), GOLD, W)
+    draw_centered(dr, 815, "EVER GRATEFUL • EVER TRUE", fnt(FONT_BOLD, 46), GOLD, W)
+    draw_centered(dr, 920, "ALPHA PI HOUSE  •  EST. 1939", fnt(FONT_REG, 40), CREAM, W)
+    draw_centered(dr, 1025, "WEST LAFAYETTE, INDIANA", fnt(FONT_BOLD, 42), (218, 120, 132, 255), W)
+    save_2x(im, "ASP_Suite_Purdue_Tex.png", 512, 640)
+
 
 if __name__ == "__main__":
     main()

@@ -191,7 +191,7 @@ def run_fresh_open_audit(rev_dir: Path):
     gates = {
         "manifest_scene_coll_root": (scene.name == SCENE_NAME and coll is not None and root_ok),
         "zero_strays_cameras_fonts_libs": (not strays and not unparented and not cameras and not fonts and not libs),
-        "all_images_packed": (len(bpy.data.images) == 14 and len(unpacked) == 0),
+        "all_images_packed": (len(bpy.data.images) == 16 and len(unpacked) == 0),
         "all_lights_invisible_area": (len(lights) >= 12 and len(bad_lights) == 0),
         "sat_zero_inter_zero_intra": (len(inter_hits) == 0 and len(intra_hits) == 0),
         "zero_blocked_glazing": (len(blocked_glazing) == 0),
@@ -272,8 +272,8 @@ def _setup_render_env(scene, samples: int, res_x=1280, res_y=800):
     nt.links.new(sky.outputs["Color"], bg.inputs["Color"]); nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
     scene.world = w
 
-    # Lush campus lawn surround plane for exterior/plan rendering (never saved!)
-    bpy.ops.mesh.primitive_plane_add(size=180.0, location=(0.0, 0.0, -0.029))
+    # Wide 800m campus lawn surround plane for exterior/plan rendering (eliminates dark horizon strip in ext_10; never saved!)
+    bpy.ops.mesh.primitive_plane_add(size=800.0, location=(0.0, 0.0, -0.029))
     gnd = bpy.context.active_object; gnd.name = "_TempGround"
     gm = bpy.data.materials.new("_TempLawn"); gm.use_nodes = True
     bsdf = gm.node_tree.nodes.get("Principled BSDF")
@@ -335,7 +335,7 @@ def render_views(rev_dir: Path, mode: str, samples: int):
         ("ext_01_se_hero_david_ross",        (-18.5, -34.0,  2.8), ( -6.5,  -8.0,  4.8), 28.0),
         ("ext_02_se_patio_alphasig_closeup", (-15.0, -23.5,  2.1), (-13.6, -11.5,  1.8), 32.0),
         ("ext_03_se_east_oblique",           ( 24.0, -28.0,  3.2), (  5.5,  -3.5,  4.6), 28.0),
-        ("ext_04_ne_flank_ribbons",          ( 31.0,   4.0,  3.6), ( 11.5,   4.0,  4.8), 26.0),
+        ("ext_04_ne_flank_ribbons",          ( 38.5,   4.0,  4.0), ( 11.5,   4.0,  4.8), 24.0),
         ("ext_05_nw_rear_gable",             ( 10.5,  36.5,  3.8), (  6.5,  17.0,  4.8), 26.0),
         ("ext_06_west_courtyard_lot",        (-22.0,  22.0,  4.2), ( -4.0,   2.0,  4.6), 26.0),
         ("ext_07_sw_end_gable_drive",        (-39.0, -16.5,  3.2), (-16.5,  -5.0,  4.8), 26.0),
@@ -350,11 +350,11 @@ def render_views(rev_dir: Path, mode: str, samples: int):
         ("int_04_grand_dining_hall",         (  2.0,   1.4,  1.70), (  6.8, -10.5,  1.40), 22.0),
         ("int_05_commercial_kitchen",        (  2.6,  17.4,  1.68), (  7.8,  11.0,  1.25), 22.0),
         ("int_06_academic_study_library",    (  2.2,   6.8,  1.65), (  7.4,   9.6,  1.35), 22.0),
-        ("int_07_l1_guest_ada_restroom",     (  8.25,  3.45,  1.50), ( 10.35,   5.25,  1.05), 19.0),
+        ("int_07_l1_guest_ada_restroom",     (  6.95,  3.25,  1.54), ( 10.30,   4.25,  1.28), 16.0),
         ("int_08_l2_corridor_bulletin",      (  6.75,  4.20,  4.65), (  5.95,  -0.80,  4.55), 22.0),
-        ("int_09_l2_suite_se",               (  8.35, -6.55,  4.65), (  9.90, -10.60,  4.25), 22.0),
-        ("int_10_l2_suite_sw",               ( -7.65, -5.50,  4.65), (-12.50,  -8.10,  4.15), 22.0),
-        ("int_11_l2_communal_bathroom",      (  8.35,  3.45,  4.60), ( 10.75,   5.30,  4.20), 19.0),
+        ("int_09_l2_suite_se",               (  8.25, -6.25,  4.65), (  9.95, -10.50,  4.55), 20.0),
+        ("int_10_l2_suite_sw",               ( -7.65, -5.50,  4.68), (-12.50,  -8.10,  4.45), 20.0),
+        ("int_11_l2_communal_bathroom",      (  7.52,  3.25,  4.64), ( 10.50,   4.30,  4.38), 16.0),
         ("int_12_l3_chapter_ritual_room",    (  6.4,  -2.2,  7.85), (  6.4, -10.8,  7.55), 22.0),
     ]
 

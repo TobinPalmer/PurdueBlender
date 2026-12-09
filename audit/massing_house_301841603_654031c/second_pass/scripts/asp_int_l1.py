@@ -145,11 +145,10 @@ def build_interior_l1(coll, root_obj, mats):
     add_wall_u(mb_shell, 6.14, 6.26, 1.17, 12.00, 0.024, Z_L1_CEIL - GAP, mats["drywall"],
                openings=[(2.8, 4.8, 0.024, 2.35)])
     _add_door_casing_u(mb_shell, 2.8, 4.8, 6.12, 6.28, 0.024, 2.35, mats)
-    # Study Library / Commercial Kitchen wall (V = +10.20)
+    # Study Library / Commercial Kitchen wall (V = +10.20) — single West service doorway so South cooking wall is 100% solid!
     add_wall_u(mb_shell, 10.14, 10.26, 1.17, 12.00, 0.024, Z_L1_CEIL - GAP, mats["drywall"],
-               openings=[(2.4, 3.8, 0.024, 2.35), (9.2, 10.6, 0.024, 2.35)])
+               openings=[(2.4, 3.8, 0.024, 2.35)])
     _add_door_casing_u(mb_shell, 2.4, 3.8, 10.12, 10.28, 0.024, 2.35, mats)
-    _add_door_casing_u(mb_shell, 9.2, 10.6, 10.12, 10.28, 0.024, 2.35, mats)
 
     # Continuous Crisp White L1 Baseboards across all main rooms (strictly clear of doorways & counters!)
     for bu0, bu1, bv0, bv1 in [
@@ -338,8 +337,8 @@ def build_interior_l1(coll, root_obj, mats):
     # =========================================================================
     # 6. COMMERCIAL FRATERNITY KITCHEN (U = +1.15..+12.02, V = +10.26..+18.61, int_05!)
     # =========================================================================
-    # Subway backsplash + 6-burner commercial range + hood + dual-door fridge along SOLID South Wall (V = 10.28)!
-    mb_dine.add_box(4.20, 8.80, 10.28, 10.34, 0.92, 2.35, mats["subway_tile"])
+    # Subway backsplash proportionately behind 6-burner range & exhaust hood (U=4.78..7.42) + fridge cleanly on solid wall!
+    mb_dine.add_box(4.78, 7.42, 10.28, 10.34, 0.90, 2.04, mats["subway_tile"])
     mb_dine.add_box(5.00, 7.20, 10.36, 11.24, 0.024, 0.90, mats["stainless"])          # 6-burner range
     mb_dine.add_box(5.30, 6.90, 11.245, 11.28, 0.24, 0.68, mats["granite_blk"])
     mb_dine.add_box(5.35, 6.85, 11.28, 11.31, 0.72, 0.76, mats["chrome"])
@@ -349,8 +348,8 @@ def build_interior_l1(coll, root_obj, mats):
         mb_dine.add_box(gu - 0.24, gu + 0.24, 10.48, 11.12, 0.904, 0.93, mats["iron_black"])
     mb_dine.add_box(4.80, 7.40, 10.34, 11.36, 2.02, 2.48, mats["stainless"])           # exhaust hood
     mb_dine.add_box(5.80, 6.40, 10.50, 11.00, 2.484, Z_L1_CEIL - GAP, mats["stainless"])
-    mb_dine.add_box(7.60, 8.90, 10.36, 11.26, 0.024, 2.22, mats["stainless"])          # commercial fridge
-    for fu in (8.18, 8.32):
+    mb_dine.add_box(7.80, 9.10, 10.36, 11.26, 0.024, 2.22, mats["stainless"])          # commercial fridge on 100% solid wall!
+    for fu in (8.38, 8.52):
         mb_dine.add_box(fu - 0.02, fu + 0.02, 11.265, 11.30, 1.05, 1.72, mats["chrome"])
     # Central Stainless Prep Island w/ Toe-kick, Articulated Oak Shaker Doors, Brass Pulls, Sink & Cutting Board!
     mb_dine.add_box(4.66, 8.54, 13.86, 15.34, 0.024, 0.095, mats["iron_black"])
@@ -438,26 +437,28 @@ def build_interior_l1(coll, root_obj, mats):
     # Prominently visible Brushed Stainless Paper Towel Dispenser & Waste Bin on solid East pier (V = 2.65..3.15!)
     mb_study.add_box(11.80, 11.94, 2.65, 3.10, 1.15, 1.58, mats["stainless"])
     mb_study.add_box(11.64, 11.94, 2.65, 3.10, 0.024, 0.64, mats["stainless"])
-    # Grounded Charcoal Toilet Stalls along North Wall (V = 4.65..6.06): Stall 1 closed, Stall 2 ADA wide-open!
-    for pu in (6.84, 8.74, 10.74):
-        mb_study.add_box(pu - 0.08, pu + 0.08, 4.62, 4.68, 0.024, 2.10, mats["charcoal_fab"])
-    mb_study.add_box(8.71, 8.77, 4.69, 6.06, 0.24, 2.06, mats["charcoal_fab"])
-    mb_study.add_box(10.71, 10.77, 4.69, 6.06, 0.24, 2.06, mats["charcoal_fab"])
-    for fu in (8.74, 10.74):
-        mb_study.add_cyl_z(fu, 5.38, 0.024, 0.236, 0.022, mats["chrome"], segs=10)
-    mb_study.add_box(6.76, 10.82, 4.62, 4.68, 2.105, 2.16, mats["chrome"])
-    mb_study.add_box(6.94, 8.64, 4.63, 4.67, 0.26, 2.04, mats["charcoal_fab"])
-    mb_study.add_rot_box(9.00, 5.18, 1.15, 0.82, 0.036, 1.76, 72.0, mats["charcoal_fab"])
-    for tu in (7.80, 9.74):
-        mb_study.add_cyl_z(tu, 5.54, 0.024, 0.34, 0.14, mats["porcelain"], segs=18, r_top=0.11)
-        mb_study.add_cyl_z(tu, 5.50, 0.344, 0.44, 0.195, mats["porcelain"], segs=22, r_top=0.20)
-        mb_study.add_cyl_z(tu, 5.50, 0.444, 0.465, 0.19, mats["porcelain"], segs=22)
-        mb_study.add_box(tu - 0.22, tu + 0.22, 5.76, 6.02, 0.445, 0.86, mats["porcelain"])
-        mb_study.add_cyl_z(tu, 5.70, 0.47, 0.70, 0.022, mats["chrome"], segs=10)
-        mb_study.add_cyl_u(tu - 0.58, tu + 0.58, 6.04, 0.90, 0.020, mats["chrome"], segs=10)
-    mb_study.add_cyl_v(10.66, 4.90, 5.85, 0.90, 0.020, mats["chrome"], segs=10)
-    mb_study.add_box(10.60, 10.70, 5.12, 5.30, 0.64, 0.76, mats["stainless"])
-    mb_study.add_box(8.50, 10.10, 3.80, 4.40, Z_L1_CEIL - 0.025, Z_L1_CEIL - GAP, mats["led_warm"])
+    # Grounded Charcoal Toilet Stalls along North Wall (U=6.74..11.88, V=4.96..6.06, clear of East window!):
+    # Stall 1 (LEFT, flush against tiled West wall U=6.74..9.45 -> ZERO foreground panel!) = WIDE-OPEN ADA; Stall 2 = closed!
+    for pu in (9.45, 11.84):
+        mb_study.add_box(pu - 0.07, pu + 0.07, 4.96, 5.02, 0.024, 2.10, mats["charcoal_fab"])
+    mb_study.add_box(9.42, 9.48, 5.03, 6.06, 0.24, 2.06, mats["charcoal_fab"])
+    mb_study.add_cyl_z(9.45, 5.55, 0.024, 0.236, 0.022, mats["chrome"], segs=10)
+    mb_study.add_box(6.74, 11.91, 4.96, 5.02, 2.105, 2.16, mats["chrome"])
+    # Stall 1 ADA door hinged on center divider swung cleanly open along divider (0% obstruction!) + Stall 2 closed door!
+    mb_study.add_rot_box(9.28, 5.44, 1.15, 0.78, 0.036, 1.76, 84.0, mats["charcoal_fab"])
+    mb_study.add_box(9.54, 11.75, 4.97, 5.01, 0.26, 2.04, mats["charcoal_fab"])
+    for tu in (8.15, 10.65):
+        mb_study.add_cyl_z(tu, 5.58, 0.024, 0.34, 0.14, mats["porcelain"], segs=18, r_top=0.11)
+        mb_study.add_cyl_z(tu, 5.54, 0.344, 0.44, 0.195, mats["porcelain"], segs=22, r_top=0.20)
+        mb_study.add_cyl_z(tu, 5.54, 0.444, 0.465, 0.19, mats["porcelain"], segs=22)
+        mb_study.add_box(tu - 0.22, tu + 0.22, 5.80, 6.04, 0.445, 0.86, mats["porcelain"])
+        mb_study.add_cyl_z(tu, 5.74, 0.47, 0.70, 0.022, mats["chrome"], segs=10)
+        mb_study.add_cyl_u(tu - 0.54, tu + 0.54, 6.04, 0.90, 0.020, mats["chrome"], segs=10)
+    mb_study.add_cyl_v(6.78, 5.10, 5.95, 0.90, 0.020, mats["chrome"], segs=10)
+    mb_study.add_box(6.74, 6.84, 5.28, 5.46, 0.64, 0.76, mats["stainless"])
+    # Visible Brushed-Brass & Warm LED Flush Ceiling Fixture clearly in upper camera frame!
+    mb_study.add_box(8.55, 10.25, 3.65, 4.35, Z_L1_CEIL - 0.035, Z_L1_CEIL - GAP, mats["brass"])
+    mb_study.add_box(8.62, 10.18, 3.72, 4.28, Z_L1_CEIL - 0.052, Z_L1_CEIL - 0.038, mats["led_warm"])
 
     # 1F Hallway Connector Furnishing (U=1.2..6.5, V=2.2..6.1 -> 100% populated L1 plan!)
     mb_study.add_box(2.30, 5.40, 2.75, 5.65, 0.022, 0.032, mats["rug_stone"])

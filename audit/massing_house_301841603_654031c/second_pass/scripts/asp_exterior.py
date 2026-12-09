@@ -189,12 +189,12 @@ def build_exterior_and_site(coll, root_obj, mats):
         mb_int_w.add_box(U_W_MIN + T_BRK + GAP, U_W_MIN + T_TOT, -1.78, 1.33, za, zb, mats["drywall"], 0.5)
         mb_int_w.add_box(U_W_MIN + T_TOT + GAP, -16.82, V_NW_SW - T_TOT, V_NW_SW - T_BRK - GAP, za, zb, mats["drywall"], 0.5)
 
-    # Dark-bronze perimeter roof fascia eaves & aluminum downspouts on SOLID brick piers (sv_02..06!)
-    mb_trim.add_box(U_W_MIN - 0.34, U_STEP - 0.02, V_SE_IN - 0.34, V_SE_IN - 0.02, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
-    mb_trim.add_box(U_STEP - 0.34, U_E_MAX + 0.34, V_SE_OUT - 0.34, V_SE_OUT - 0.02, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
-    mb_trim.add_box(U_E_MAX + 0.02, U_E_MAX + 0.34, V_SE_OUT - 0.01, V_N_MAX + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
-    mb_trim.add_box(U_W_MIN - 0.34, U_IN - 0.02, V_NW_SW + 0.02, V_NW_SW + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
-    mb_trim.add_box(U_IN - 0.34, U_IN - 0.02, V_NW_SW + 0.35, V_N_MAX + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
+    # Dark-bronze perimeter roof fascia eaves flush (GAP=4mm) outside brick walls so 0 sky/white sliver shows in ext_09!
+    mb_trim.add_box(U_W_MIN - 0.34, U_STEP - 0.02, V_SE_IN - 0.34, V_SE_IN - GAP, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
+    mb_trim.add_box(U_STEP - 0.34, U_E_MAX + 0.34, V_SE_OUT - 0.34, V_SE_OUT - GAP, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
+    mb_trim.add_box(U_E_MAX + GAP, U_E_MAX + 0.34, V_SE_OUT, V_N_MAX + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
+    mb_trim.add_box(U_W_MIN - 0.34, U_IN - 0.02, V_NW_SW + GAP, V_NW_SW + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
+    mb_trim.add_box(U_IN - 0.34, U_IN - GAP, V_NW_SW + 0.35, V_N_MAX + 0.34, Z_EAVE - 0.16, Z_EAVE + 0.02, mats["bronze"])
     for dsu, dsv in [(U_W_MIN - 0.06, 1.48), (U_E_MAX + 0.06, -11.0),
                      (U_E_MAX + 0.06, -1.80), (U_E_MAX + 0.06, 6.20), (U_E_MAX + 0.06, 18.6)]:
         mb_trim.add_box(dsu - 0.04, dsu + 0.04, dsv - 0.04, dsv + 0.04, 0.065, Z_EAVE - 0.17, mats["bronze"])
@@ -233,10 +233,10 @@ def build_exterior_and_site(coll, root_obj, mats):
     # SW Wing North & South slopes joining exact 90-deg valley into NE/NW ridge!
     _add_roof_face([(u_in_e, v1_sw, ze), (u0_sw, v1_sw, ze), (u0_sw, vm_sw, zr), (um_ne, vm_sw, zr)], mats["shingle"])
     _add_roof_face([(u0_sw, v0_sw, ze), (u_st_e, v0_sw, ze), (um_ne, vm_sw, zr), (u0_sw, vm_sw, zr)], mats["shingle"])
-    # 3 Brick Gable End Triangles w/ horizontal running-bond brick UVs (SE blind gable, NW rear gable, SW end gable!)
-    _add_roof_face([(U_STEP, V_SE_OUT, ze), (U_E_MAX, V_SE_OUT, ze), (um_ne, V_SE_OUT, zr)], mats["brick"], brick_wall=True)
-    _add_roof_face([(U_E_MAX, V_N_MAX, ze), (U_IN, V_N_MAX, ze), (um_ne, V_N_MAX, zr)], mats["brick"], brick_wall=True)
-    _add_roof_face([(U_W_MIN, V_NW_SW, ze), (U_W_MIN, V_SE_IN, ze), (U_W_MIN, vm_sw, zr)], mats["brick"], brick_wall=True)
+    # 3 Brick Gable End Triangles starting flush at Z_EAVE (0mm white eave sliver!) w/ horizontal running-bond brick UVs!
+    _add_roof_face([(U_STEP, V_SE_OUT, Z_EAVE), (U_E_MAX, V_SE_OUT, Z_EAVE), (um_ne, V_SE_OUT, zr)], mats["brick"], brick_wall=True)
+    _add_roof_face([(U_E_MAX, V_N_MAX, Z_EAVE), (U_IN, V_N_MAX, Z_EAVE), (um_ne, V_N_MAX, zr)], mats["brick"], brick_wall=True)
+    _add_roof_face([(U_W_MIN, V_NW_SW, Z_EAVE), (U_W_MIN, V_SE_IN, Z_EAVE), (U_W_MIN, vm_sw, zr)], mats["brick"], brick_wall=True)
     # Dark-bronze gable rake bargeboards on all 3 gable ends!
     for pA, pB in [
         ((u_st_e, v0_se - 0.02, ze), (um_ne, v0_se - 0.02, zr)), ((um_ne, v0_se - 0.02, zr), (u1_ne, v0_se - 0.02, ze)),
@@ -279,8 +279,19 @@ def build_exterior_and_site(coll, root_obj, mats):
     for sv in (-10.0, -7.0, -4.0, -1.0, 4.5, 7.5, 10.5, 13.5):
         mb_site.add_box(-26.0, -22.2, sv - 0.045, sv + 0.045, -0.002, 0.004, mats["trim_white"])
     mb_site.add_box(U_E_MAX + 0.8, U_E_MAX + 4.4, -16.5, 18.5, -0.024, -0.004, mats["asphalt"])  # NE service drive (sv_05!)
-    # Crushed river-gravel ornamental bed on East lawn cleanly clear of NE drive (sv_04, sv_05!)
-    mb_site.add_cyl_z(10.35, V_SE_OUT - 4.2, -0.022, 0.012, 2.35, mats["gravel"], segs=20)
+    # Textured crushed river-gravel ornamental bed centered on East SE tree w/ circular cobblestone border curbing (sv_04/05!)
+    gu_c, gv_c, gr = 10.95, -15.20, 1.85
+    mb_site.add_cyl_z(gu_c, gv_c, -0.022, 0.016, gr, mats["gravel"], segs=24)
+    for k in range(20):
+        ang = k * (2 * math.pi / 20.0)
+        su, sv = gu_c + (gr + 0.14) * math.cos(ang), gv_c + (gr + 0.14) * math.sin(ang)
+        mb_site.add_rot_box(su, sv, 0.032, 0.20, 0.42, 0.09, math.degrees(ang), mats["limestone"])
+    for k in range(12):
+        ang = 0.4 + k * 2.39996
+        rr = 0.58 + (k % 4) * 0.28
+        rc = 0.058 + (k % 3) * 0.016
+        mb_site.add_sphere(gu_c + rr * math.cos(ang), gv_c + rr * math.sin(ang), 0.020 + rc, rc,
+                           mats["stone_wall"] if k % 2 == 0 else mats["limestone"], u_segs=8, v_segs=6)
 
     # Coursed Indiana Limestone Front Terrace Retaining Wall + Patio Slab + Entry Walk (sv_01..04!)
     mb_site.add_box(-20.70, -6.90, -12.00, -10.02, -0.02, 0.04, mats["concrete"])    # patio floor slab inside wall
@@ -318,17 +329,15 @@ def build_exterior_and_site(coll, root_obj, mats):
     mb_site.add_quad_uv((-16.42, -15.556, 0.44), (-14.18, -15.556, 0.44),
                         (-14.18, -15.556, 1.56), (-16.42, -15.556, 1.56), mats["tex_monument"])
 
-    # Tall Brushed-Aluminum Flagpole w/ Gold Finial & Striped American Flag beside SW Drive on lawn (sv_02!)
+    # Tall Brushed-Aluminum Flagpole w/ Gold Finial & Crisp 50-Star American Flag beside SW Drive on lawn (sv_02!)
     mb_site.add_cyl_z(-20.35, -14.60, -0.02, 0.25, 0.22, mats["concrete"], segs=12)
     mb_site.add_cyl_z(-20.35, -14.60, 0.255, 9.20, 0.055, mats["stainless"], segs=12, r_top=0.032)
     mb_site.add_cyl_z(-20.35, -14.60, 9.205, 9.36, 0.075, mats["brass"], segs=12, r_top=0.02)
-    mb_site.add_box(-20.31, -19.72, -14.62, -14.58, 8.60, 9.08, mats["flag_blue"])
-    for si in range(7):
-        sz0 = 8.60 + si * 0.0685
-        mb_site.add_box(-19.71, -18.85, -14.62, -14.58, sz0, sz0 + 0.064, mats["cardinal"] if si % 2 == 0 else mats["trim_white"])
-    for si in range(6):
-        sz0 = 8.18 + si * 0.0685
-        mb_site.add_box(-20.31, -18.85, -14.62, -14.58, sz0, sz0 + 0.064, mats["cardinal"] if si % 2 == 0 else mats["trim_white"])
+    mb_site.add_box(-20.31, -18.75, -14.612, -14.588, 8.20, 9.08, mats["trim_white"])
+    mb_site.add_quad_uv((-20.31, -14.616, 8.20), (-18.75, -14.616, 8.20),
+                        (-18.75, -14.616, 9.08), (-20.31, -14.616, 9.08), mats["tex_usflag"])
+    mb_site.add_quad_uv((-18.75, -14.584, 8.20), (-20.31, -14.584, 8.20),
+                        (-20.31, -14.584, 9.08), (-18.75, -14.584, 9.08), mats["tex_usflag"])
 
     # Lush 80-frond Boxwood Shrubs flanking monument sign & foundations + 3 Balanced Deciduous Campus Trees!
     for idx_s, (su, sv, sh, sr) in enumerate([
@@ -339,7 +348,7 @@ def build_exterior_and_site(coll, root_obj, mats):
     ]):
         add_shrub(mb_fol, su, sv, -0.025, sh, sr, mats["bark"], mats["leaf_green"], seed=idx_s + 1)
     # 3 Mature Multi-Limb Deciduous Campus Trees framed cleanly without blocking SE hero elevation!
-    add_campus_tree(mb_fol, 11.2, -15.2, -0.025, mats, scale=1.22, seed=3)   # East gravel-bed tree (sv_04/05!)
+    add_campus_tree(mb_fol, 10.95, -15.20, 0.018, mats, scale=1.18, seed=3)   # East gravel-bed tree centered in stone curb!
     add_campus_tree(mb_fol,  4.2, -17.2, -0.025, mats, scale=1.18, seed=11)  # SE lawn mature oak (sv_02!)
     add_campus_tree(mb_fol, -3.2,  18.2, -0.025, mats, scale=1.12, seed=19)  # North lawn tree clear of asphalt lot!
 

@@ -1,0 +1,75 @@
+{
+  "asset_id": "massing_house_301841603_654031c",
+  "blend_sha256": "1aae3f06df5b5172ecc5fe03d3feb18d1337bf3caea1a06f69e63a86259c7718",
+  "blend_mtime": 1796852133.6545584,
+  "PASS_ALL": true,
+  "gates": {
+    "manifest_scene_coll_root": true,
+    "zero_strays_cameras_fonts_libs": true,
+    "all_images_packed": true,
+    "all_lights_invisible_area": true,
+    "sat_zero_inter_zero_intra": true,
+    "zero_blocked_glazing": true,
+    "shell_bounds_match_gis": true
+  },
+  "counts": {
+    "total_objects": 32,
+    "meshes": 15,
+    "lights": 16,
+    "images": 16,
+    "unpacked_images": 0,
+    "sat_inter": 0,
+    "sat_intra": 0,
+    "blocked_glazing": 0
+  },
+  "brick_bounds_local_m": {
+    "x": [
+      -14.873,
+      16.5542
+    ],
+    "y": [
+      -22.1575,
+      21.7143
+    ],
+    "z": [
+      0.0,
+      9.35
+    ]
+  },
+  "shell_bounds_local_m": {
+    "x": [
+      -15.3528,
+      17.034
+    ],
+    "y": [
+      -22.6373,
+      22.1941
+    ],
+    "z": [
+      0.0,
+      12.25
+    ]
+  },
+  "total_bounds_local_m": {
+    "x": [
+      -30.0758,
+      23.4197
+    ],
+    "y": [
+      -31.0285,
+      24.7574
+    ],
+    "z": [
+      -0.028,
+      12.25
+    ]
+  },
+  "strays": [],
+  "unparented": [],
+  "bad_lights": [],
+  "sat_inter_by_pair": {},
+  "sat_intra_by_obj": {},
+  "sat_inter_samples": [],
+  "sat_intra_samples": [],
+  "blocked_glazing_samples": []
+}
