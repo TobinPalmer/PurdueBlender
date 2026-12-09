@@ -1,0 +1,42 @@
+{
+  "blend_path": "C:\\Users\\Tobin\\Documents\\Blender\\PurdueMap\\modular\\buildings\\benjamin_harrison_hall.blend",
+  "blend_sha256": "43fe3767703a161e2d6d83fa362cc75b79097ee824b9483a9d27db58b27e3726",
+  "blend_mtime": 1796832900.2460434,
+  "scene_name": "Building_benjamin_harrison_hall",
+  "collection_present": true,
+  "root_empty_present": true,
+  "root_location": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mesh_objects": 2,
+  "light_objects": 28,
+  "bad_visible_lights": [],
+  "leaked_cameras": 0,
+  "leaked_fonts": 0,
+  "packed_images": 14,
+  "unpacked_images": [],
+  "total_verts": 128300,
+  "total_faces": 56348,
+  "local_bounds_m": {
+    "x": [
+      -38.5,
+      44.7795
+    ],
+    "y": [
+      -50.0183,
+      48.9672
+    ],
+    "z": [
+      -0.06,
+      26.08
+    ]
+  },
+  "sat_overlap_count": 0,
+  "sat_overlaps_sample": [],
+  "glass_face_count": 1592,
+  "blocked_glass_count": 0,
+  "blocked_glass_sample": [],
+  "PASS_ALL": true
+}
